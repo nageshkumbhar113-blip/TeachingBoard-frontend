@@ -158,10 +158,27 @@ const WEEKLY = (() => {
     wrap.classList.toggle('wk-one', n === 1);
     const dots = wrap.lastElementChild;
     if (n > 1) {
-      dots.innerHTML = Array.from({ length: n }, (_, i) => `<i${i ? '' : ' class="on"'}></i>`).join('') + '<span>⇠ बाजूला सरकवा ⇢</span>';
+      // arrows + dots + the hint are all clickable, so a computer mouse (no swipe) can move the row too (owner 2026-11-28)
+      dots.removeAttribute('aria-hidden');
+      dots.innerHTML = '<button type="button" class="wk-arw" data-go="-1" aria-label="मागे">‹</button>'
+        + Array.from({ length: n }, (_, i) => `<i data-to="${i}"${i ? '' : ' class="on"'}></i>`).join('')
+        + '<button type="button" class="wk-arw" data-go="1" aria-label="पुढे">›</button><span data-go="1">⇠ बाजूला सरकवा ⇢</span>';
+      const curIdx = () => Math.abs(Math.round(strip.scrollLeft / Math.max(1, strip.firstElementChild.offsetWidth + 10)));
+      const goTo = i => {
+        const kids = strip.children;
+        i = (i + kids.length) % kids.length;
+        const c = kids[i], sr = strip.getBoundingClientRect(), cr = c.getBoundingClientRect();
+        strip.scrollTo({ left: strip.scrollLeft + (cr.left - sr.left) - (strip.clientWidth - cr.width) / 2, behavior: 'smooth' });
+      };
+      dots.addEventListener('click', e => {
+        const t = e.target.closest('[data-go], [data-to]');
+        if (!t) return;
+        e.stopPropagation();
+        goTo(t.dataset.to != null ? +t.dataset.to : curIdx() + +t.dataset.go);
+      });
       strip.addEventListener('scroll', () => {
-        const i = Math.round(strip.scrollLeft / Math.max(1, strip.firstElementChild.offsetWidth + 10));
-        dots.querySelectorAll('i').forEach((d, j) => d.classList.toggle('on', j === Math.abs(i)));
+        const i = curIdx();
+        dots.querySelectorAll('i').forEach((d, j) => d.classList.toggle('on', j === i));
       }, { passive: true });
     }
     home.insertBefore(wrap, home.querySelector('.gx-guide')?.nextSibling || home.firstElementChild);

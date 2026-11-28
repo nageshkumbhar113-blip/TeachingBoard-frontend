@@ -229,6 +229,7 @@ const TEACHER_PAPER_BUILDER = (() => {
         })
       );
       _renderChapterChecklist(perSubject.flat());
+      _compPrefetch();
     } catch (err) {
       console.error('Failed to load chapters:', err);
     }
@@ -433,6 +434,26 @@ const TEACHER_PAPER_BUILDER = (() => {
   const _shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const _usable = r => (r.type || 'mcq') === 'mcq' && ['A', 'B', 'C', 'D'].includes(String(r.answer || '').toUpperCase())
     && (String(r.question || '').trim() || r.image) && ['A', 'B', 'C', 'D'].filter(k => (r.options || {})[k] || (r.option_images || {})[k]).length >= 2;
+  // Downloads for the competitive test (owner 2026-11-28: "तयार होत आहे" took very long): kept for 10 min per class /
+  // subject, all asked at the same time, and started as soon as the subjects are ticked — so by the time the teacher
+  // presses ✨ Test तयार करा the questions are usually already on the phone.
+  const _compCache = new Map();
+  function _compGet(key, load) {
+    const hit = _compCache.get(key);
+    if (hit && Date.now() - hit.at < 10 * 60e3) return hit.p;
+    const p = load();
+    _compCache.set(key, { at: Date.now(), p });
+    p.catch(() => { if (_compCache.get(key)?.p === p) _compCache.delete(key); });
+    return p;
+  }
+  const _compBank = (batch, subject) => _compGet(`bank|${batch}|${subject}`, () => API.fetchMcqBankTeacher({ batch, subject, type: 'mcq' }));
+  const _compQuizzes = batch => _compGet(`quiz|${batch}`, () => API.fetchQuizzesTeacher(batch));
+  function _compPrefetch() {
+    if (!_isExam || !_batch || !_subjects.length || !navigator.onLine) return;
+    _subjects.forEach(s => _compBank(_batch, s).catch(() => {}));
+    _compQuizzes(_batch).catch(() => {});
+  }
+
   async function _createCompetitive() {
     const n = Math.max(1, Math.min(200, parseInt($('tpb-comp-count')?.value, 10) || 0));
     const status = $('tpb-comp-status'), btn = $('tpb-comp-btn');
@@ -442,9 +463,13 @@ const TEACHER_PAPER_BUILDER = (() => {
     try {
       // one request per subject; a question with no lesson (made from a whole-subject quiz) counts for that
       // subject when all of its lessons are chosen
+      if (status) status.textContent = '⏳ प्रश्न आणत आहे…';
       const groups = new Map(_chapters.map(c => [c.chapterId, []]));
-      for (const subject of [...new Set(_chapters.map(c => c.subject))]) {
-        const rows = (await API.fetchMcqBankTeacher({ batch: _batch, subject, type: 'mcq' })).filter(_usable);
+      const subjectsUsed = [...new Set(_chapters.map(c => c.subject))];
+      const quizzesP = _compQuizzes(_batch).catch(() => []);
+      const banks = await Promise.all(subjectsUsed.map(subject => _compBank(_batch, subject)));
+      for (const [si, subject] of subjectsUsed.entries()) {
+        const rows = banks[si].filter(_usable);
         const chosen = _chapters.filter(c => c.subject === subject);
         const allLessons = (await DB.getChaptersByBatchSubject(_batch, subject).catch(() => [])).length <= chosen.length;
         for (const r of rows) {
@@ -459,7 +484,7 @@ const TEACHER_PAPER_BUILDER = (() => {
       }
       // + the questions inside every published test of this class (same lessons), not already in the bank
       const haveQ = new Set([...groups.values()].flat().map(r => r.q_id).filter(Boolean));
-      const quizzes = (await API.fetchQuizzesTeacher(_batch).catch(() => [])).filter(qz => qz.batch === _batch);
+      const quizzes = (await quizzesP).filter(qz => qz.batch === _batch);
       for (const qz of quizzes) {
         for (const qq of qz.questions || []) {
           const r = { ...qq, _id: `quiz:${qz.quiz_id}:${qq.q_id}`, quizRef: { quizId: qz.quiz_id, qId: qq.q_id }, subject: qq.subject || qz.subject, chapter: qq.chapter || qz.chapter };
@@ -487,8 +512,9 @@ const TEACHER_PAPER_BUILDER = (() => {
         chapterId: _makeChapterId(_batch, r.subject, r.chapter || ''),
       }));
       _renderSelectedList();
-      if (status) status.textContent = picked.length < n ? `फक्त ${picked.length} प्रश्न मिळाले (या धड्यांत एवढेच आहेत).` : `✅ ${picked.length} प्रश्न तयार.`;
+      if (status) status.textContent = '⏳ Paper save होत आहे…';
       await _savePaper();
+      if (status) status.textContent = picked.length < n ? `फक्त ${picked.length} प्रश्न मिळाले (या धड्यांत एवढेच आहेत).` : `✅ ${picked.length} प्रश्न तयार.`;
     } catch (err) {
       console.error('competitive test failed', err);
       if (status) status.textContent = '❌ Test तयार करता आला नाही. Internet तपासा.';
@@ -739,6 +765,10 @@ const TEACHER_PAPER_BUILDER = (() => {
     const show = async withAns => {
       document.querySelectorAll('.tpb-preview-mode-btn').forEach(b => b.classList.toggle('active', (b.dataset.mode === 'answer') === withAns));
       if (body) body.innerHTML = `<div class="tpb-prev-page">${await QUIZ_PDF.previewHtml(await _localPics(_quizFromPaper(full)), withAns, { institutionName, language })}</div>`;
+      // the maths ($\dfrac{1}{3}$ …) was shown as raw text in this preview (owner 2026-11-28) — draw it like the PDF does
+      if (body && QUIZ_PDF.ensureKatex) {
+        try { await QUIZ_PDF.ensureKatex(); QUIZ_PDF.renderMath(body); } catch (e) { console.warn('KaTeX unavailable in preview:', e.message); }
+      }
       _fitPreview();
     };
     document.querySelectorAll('.tpb-preview-mode-btn').forEach(b => { b.onclick = () => show(b.dataset.mode === 'answer'); });

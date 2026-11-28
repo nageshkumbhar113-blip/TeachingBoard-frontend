@@ -797,7 +797,7 @@ const QUIZ_PDF = (() => {
     return paper.sections.length ? _buildHtml(paper, withAnswers) : '<p>No questions</p>';
   }
 
-  return { exportQuizPaper, exportById, previewHtml, exportTestBookPdf, _normalizeQuizForPdf, _renderToBlob, _buildHtml, _buildBookGroups, _renderGroupsToBlob };
+  return { exportQuizPaper, exportById, previewHtml, ensureKatex: _ensureKatex, renderMath: _renderMath, exportTestBookPdf, _normalizeQuizForPdf, _renderToBlob, _buildHtml, _buildBookGroups, _renderGroupsToBlob };
 })();
 
 window.QUIZ_PDF = QUIZ_PDF;

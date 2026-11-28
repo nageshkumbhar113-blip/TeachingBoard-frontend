@@ -1,0 +1,797 @@
+<!doctype html>
+<html lang="mr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>शिक्षकांसाठी NKs EduOrbit</title>
+<meta name="description" content="शिक्षकांचं काम कमी, मुलांचे मार्क जास्त — NKs EduOrbit Teacher आणि Student app ची ओळख." />
+<meta name="robots" content="noindex" />
+<link rel="icon" href="icons/icon-72.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap">
+<style>
+  /* 🎓 Teacher tour (owner 2026-11-28): one page for the Sunday Live Demo (Google Meet) and for teachers to open again
+     later. Left = the points, right = one point at a time (अडचण → उपाय → app picture). ?live=1 (owner only) adds
+     "App मध्ये उघडा" buttons that open the real app on the owner's own logins: Student on nkseduorbit.in, Teacher on
+     teachingboard-frontend.vercel.app (another site = its own login in the same browser). No server, no form.
+     Words for teachers: only "सूट" (no percent), never commission / कमाई / free. */
+  :root {
+    --bg: #f6f3ee; --bg2: #fffaf3; --card: #ffffff; --ink: #1d2233; --muted: #5d6478; --line: #e7ddd0;
+    --brand: #e8650f; --brand2: #ff9a1f; --brand-ink: #ffffff; --soft: #fff0e2; --navy: #17213a;
+    --ok: #138a4b; --ok-bg: #e4f5ea; --bad: #c2341d; --bad-bg: #fde9e4; --blue: #2563eb; --blue-bg: #e7efff;
+    --gold: #f2b01e; --shadow: 0 18px 40px -18px rgba(60, 35, 10, .28);
+    --display: 'Mukta', 'Noto Sans Devanagari', system-ui, sans-serif;
+    --body: 'Noto Sans Devanagari', 'Mukta', system-ui, sans-serif;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+    --bg: #11141d; --bg2: #161a26; --card: #1c2130; --ink: #eef0f6; --muted: #a2a9bd; --line: #2c3346;
+    --brand: #ff8a3d; --brand2: #ffb347; --brand-ink: #1a1208; --soft: #2a2018; --navy: #0b0f19;
+    --ok: #4fd08a; --ok-bg: #17301f; --bad: #ff8a75; --bad-bg: #3a1c17; --blue: #7aa7ff; --blue-bg: #1b2744;
+    --gold: #ffc94d; --shadow: 0 18px 40px -18px rgba(0, 0, 0, .7); color-scheme: dark } }
+  :root[data-theme="dark"] {
+    --bg: #11141d; --bg2: #161a26; --card: #1c2130; --ink: #eef0f6; --muted: #a2a9bd; --line: #2c3346;
+    --brand: #ff8a3d; --brand2: #ffb347; --brand-ink: #1a1208; --soft: #2a2018; --navy: #0b0f19;
+    --ok: #4fd08a; --ok-bg: #17301f; --bad: #ff8a75; --bad-bg: #3a1c17; --blue: #7aa7ff; --blue-bg: #1b2744;
+    --gold: #ffc94d; --shadow: 0 18px 40px -18px rgba(0, 0, 0, .7); color-scheme: dark }
+
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { height: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 var(--body); overflow: hidden; }
+  button { font: inherit; color: inherit; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; border-radius: 8px; }
+
+  .app { display: grid; grid-template-columns: 300px 1fr; height: 100dvh; }
+
+  /* ── left: the points ── */
+  .side { background: var(--navy); color: #e9ecf5; display: flex; flex-direction: column; min-height: 0; position: relative; overflow: hidden; }
+  .side::before { content: ''; position: absolute; inset: -40% -60% auto auto; width: 380px; height: 380px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,138,61,.28), transparent 65%); pointer-events: none; }
+  .brand { display: flex; align-items: center; gap: 12px; padding: 22px 20px 14px; position: relative; }
+  .brand img { width: 46px; height: 46px; border-radius: 12px; box-shadow: 0 6px 18px rgba(255,120,30,.35); }
+  .brand b { font-family: var(--display); font-size: 20px; font-weight: 800; letter-spacing: .01em; display: block; line-height: 1.1; }
+  .brand small { color: #aab3cc; font-size: 12.5px; }
+  .live-tag { margin: 0 20px 6px; display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: #ffd7b8;
+    background: rgba(255,138,61,.16); border: 1px solid rgba(255,138,61,.4); border-radius: 999px; padding: 3px 10px; align-self: flex-start; }
+  .live-tag i { width: 8px; height: 8px; border-radius: 50%; background: #ff5a36; animation: blink 1.4s infinite; }
+  @keyframes blink { 50% { opacity: .25; } }
+  nav.points { flex: 1; overflow-y: auto; padding: 6px 12px 12px; position: relative; scrollbar-width: thin; }
+  nav.points ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; }
+  nav.points button { width: 100%; display: grid; grid-template-columns: 30px 1fr auto; align-items: center; gap: 10px; text-align: left;
+    background: transparent; border: 0; border-radius: 12px; padding: 8px 10px; cursor: pointer; color: #c9d0e2; transition: background .2s, color .2s, transform .2s; }
+  nav.points button:hover { background: rgba(255,255,255,.06); color: #fff; }
+  nav.points .ic { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; background: rgba(255,255,255,.07); font-size: 16px; }
+  nav.points .t { font-size: 14.5px; font-weight: 600; line-height: 1.3; }
+  nav.points .t small { display: block; font-weight: 400; font-size: 11.5px; color: #8e97b2; }
+  nav.points .tick { font-size: 12px; color: #6fdc9d; opacity: 0; transition: opacity .3s; }
+  nav.points li.seen .tick { opacity: 1; }
+  nav.points li.cur button { background: linear-gradient(90deg, rgba(255,138,61,.28), rgba(255,138,61,.06)); color: #fff; transform: translateX(3px); }
+  nav.points li.cur .ic { background: linear-gradient(135deg, var(--brand2), #e8650f); }
+  nav.points li.cur .tick { opacity: 0; }
+  .side-foot { padding: 12px 18px 18px; border-top: 1px solid rgba(255,255,255,.08); font-size: 12.5px; color: #aab3cc; position: relative; }
+  .side-foot a { color: #ffc79a; text-decoration: none; font-weight: 600; }
+  .setup { display: grid; gap: 6px; }
+  .setup b { color: #fff; font-size: 13px; }
+
+  /* ── right: one point at a time ── */
+  .main { position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 0; background:
+    radial-gradient(900px 500px at 95% -10%, var(--soft), transparent 60%), var(--bg); }
+  .progress { height: 4px; background: var(--line); }
+  .progress i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--brand2), var(--brand)); transition: width .5s cubic-bezier(.2,.8,.2,1); }
+  .topbar, .scrim { display: none; }
+  .stage { flex: 1; position: relative; overflow: hidden; }
+  .slide { position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; padding: clamp(22px, 4vw, 48px) clamp(18px, 4.5vw, 60px) 30px;
+    opacity: 0; visibility: hidden; transform: translateX(40px); transition: opacity .45s ease, transform .55s cubic-bezier(.2,.8,.2,1), visibility 0s .55s; }
+  .slide.back { transform: translateX(-40px); }
+  .slide.on { opacity: 1; visibility: visible; transform: none; transition: opacity .45s ease, transform .55s cubic-bezier(.2,.8,.2,1), visibility 0s; }
+  .inner { max-width: 1120px; margin: 0 auto; }
+
+  /* entrance: each .a comes up one after another */
+  .a { opacity: 0; transform: translateY(18px); transition: opacity .55s ease, transform .6s cubic-bezier(.2,.8,.2,1); transition-delay: calc(var(--d, 0) * 110ms + 120ms); }
+  .on .a { opacity: 1; transform: none; }
+
+  .kicker { display: inline-flex; align-items: center; gap: 8px; font-family: var(--display); font-weight: 700; font-size: 14px; color: var(--brand);
+    background: var(--soft); border-radius: 999px; padding: 4px 14px; }
+  h1, h2 { font-family: var(--display); font-weight: 800; line-height: 1.15; margin: 10px 0 6px; text-wrap: balance; }
+  h2 { font-size: clamp(28px, 3.6vw, 44px); }
+  h2 em { font-style: normal; background: linear-gradient(90deg, var(--brand), var(--brand2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lead { color: var(--muted); font-size: clamp(16px, 1.5vw, 19px); margin: 0 0 22px; max-width: 62ch; }
+
+  .grid2 { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(18px, 3vw, 40px); align-items: center; }
+  .flow { display: grid; gap: 14px; }
+  .box { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 16px 18px; box-shadow: var(--shadow); display: grid; grid-template-columns: 44px 1fr; gap: 14px; align-items: start; }
+  .box .bi { width: 44px; height: 44px; border-radius: 13px; display: grid; place-items: center; font-size: 22px; }
+  .box h3 { margin: 0 0 2px; font-family: var(--display); font-size: 19px; font-weight: 800; }
+  .box p, .box ul { margin: 0; color: var(--muted); font-size: 15.5px; }
+  .box ul { padding-left: 18px; }
+  .box li { margin: 2px 0; }
+  .box li b, .box p b { color: var(--ink); }
+  .box.prob .bi { background: var(--bad-bg); }
+  .box.prob h3 { color: var(--bad); }
+  .box.sol .bi { background: var(--ok-bg); }
+  .box.sol h3 { color: var(--ok); }
+  .box.demo .bi { background: var(--blue-bg); }
+  .box.demo h3 { color: var(--blue); }
+  .feat { display: inline-block; font-family: var(--display); font-weight: 700; color: var(--ink); background: var(--soft); border-radius: 7px; padding: 0 7px; font-size: .95em; }
+
+  .acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; font-family: var(--display); font-weight: 700; font-size: 16px; border-radius: 12px; padding: 11px 18px;
+    text-decoration: none; border: 0; cursor: pointer; transition: transform .15s, box-shadow .2s; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn.pri { background: linear-gradient(135deg, var(--brand2), var(--brand)); color: #fff; box-shadow: 0 10px 22px -10px rgba(232,101,15,.8); }
+  .btn.sec { background: var(--card); color: var(--ink); border: 1.5px solid var(--line); }
+  .btn.wa { background: #1f9d55; color: #fff; }
+
+  /* ── phone picture (looks like the app) ── */
+  .phone-wrap { display: grid; place-items: center; position: relative; }
+  .phone-wrap::before { content: ''; position: absolute; width: 78%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(255,154,31,.35), transparent 68%); filter: blur(6px); }
+  .phone { position: relative; width: min(290px, 100%); aspect-ratio: 9 / 18.5; background: #0f1320; border-radius: 38px; padding: 10px; box-shadow: 0 30px 60px -24px rgba(20,20,40,.55), inset 0 0 0 2px #2a3042; }
+  .phone::after { content: ''; position: absolute; top: 16px; left: 50%; translate: -50% 0; width: 70px; height: 8px; border-radius: 6px; background: #000; opacity: .7; }
+  .scr { height: 100%; border-radius: 30px; overflow: hidden; background: #f7f5f2; color: #1d2233; display: flex; flex-direction: column; font-size: 12.5px; line-height: 1.4; }
+  .scr .bar { background: linear-gradient(135deg, #ff9a1f, #e8650f); color: #fff; padding: 26px 14px 10px; font-family: var(--display); font-weight: 700; font-size: 14.5px; display: flex; align-items: center; gap: 8px; }
+  .scr .bar small { margin-left: auto; font-weight: 500; opacity: .9; font-size: 11px; }
+  .scr .body { flex: 1; padding: 10px; display: grid; align-content: start; gap: 8px; position: relative; overflow: hidden; }
+  .row { background: #fff; border-radius: 10px; padding: 8px 10px; display: flex; align-items: center; gap: 8px; box-shadow: 0 1px 0 rgba(0,0,0,.05); }
+  .row .gr { margin-left: auto; font-weight: 700; }
+  .chip { display: inline-block; border-radius: 999px; padding: 2px 9px; font-size: 11px; font-weight: 700; background: #fff0e2; color: #b4500c; }
+  .chip.g { background: #e4f5ea; color: #138a4b; }
+  .chip.r { background: #fde9e4; color: #c2341d; }
+  .chip.b { background: #e7efff; color: #2563eb; }
+  .lbl { font-size: 10.5px; color: #6b7286; font-weight: 600; }
+  .pbtn { background: linear-gradient(135deg, #ff9a1f, #e8650f); color: #fff; text-align: center; border-radius: 10px; padding: 9px; font-weight: 700; font-family: var(--display); font-size: 13.5px; }
+
+  /* little loops inside the phones — run only while their slide is shown */
+  .on .loop-press { animation: press 6s infinite; }
+  @keyframes press { 0%, 22% { transform: none; filter: none; } 25% { transform: scale(.94); filter: brightness(1.15); } 30%, 100% { transform: none; } }
+  .fillbar { height: 8px; border-radius: 6px; background: #eee6dc; overflow: hidden; }
+  .fillbar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #ff9a1f, #e8650f); }
+  .on .fillbar.loop i { animation: fill 6s infinite; }
+  @keyframes fill { 0%, 28% { width: 0; } 55%, 100% { width: 100%; } }
+  .on .pop { animation: popin 6s infinite; }
+  @keyframes popin { 0%, 55% { opacity: 0; transform: translateY(10px) scale(.95); } 62%, 94% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+  .bars { display: grid; gap: 7px; }
+  .bars .bl { display: grid; grid-template-columns: 62px 1fr 30px; align-items: center; gap: 6px; font-size: 11.5px; }
+  .bars .track { height: 9px; background: #eee6dc; border-radius: 6px; overflow: hidden; }
+  .bars .track i { display: block; height: 100%; width: var(--w); background: var(--c, #138a4b); border-radius: 6px; transform-origin: left; transform: scaleX(0); transition: transform 1s cubic-bezier(.2,.8,.2,1); transition-delay: calc(var(--d,0) * 120ms + 400ms); }
+  .on .bars .track i { transform: scaleX(1); }
+  .opt { background: #fff; border: 1.5px solid #ece4da; border-radius: 10px; padding: 7px 10px; display: flex; gap: 8px; align-items: center; }
+  .on .opt.right { animation: right 5s infinite; }
+  @keyframes right { 0%, 40% { border-color: #ece4da; background: #fff; } 48%, 95% { border-color: #138a4b; background: #e4f5ea; } }
+  .on .opt.right .ok { animation: okshow 5s infinite; }
+  .opt .ok { margin-left: auto; opacity: 0; color: #138a4b; font-weight: 800; }
+  @keyframes okshow { 0%, 45% { opacity: 0; } 50%, 95% { opacity: 1; } }
+
+  .podium { display: grid; grid-template-columns: repeat(3, 1fr); align-items: end; gap: 6px; height: 128px; padding-top: 6px; }
+  .podium div { border-radius: 10px 10px 4px 4px; display: grid; align-content: start; justify-items: center; padding-top: 6px; font-weight: 700; color: #fff; font-size: 11px;
+    transform: scaleY(0); transform-origin: bottom; transition: transform .8s cubic-bezier(.3,1.4,.5,1); }
+  .podium .p1 { height: 100%; background: linear-gradient(#ffcf4d, #f2a91e); transition-delay: 1.1s; }
+  .podium .p2 { height: 74%; background: linear-gradient(#cfd6e2, #9aa6b8); transition-delay: .8s; }
+  .podium .p3 { height: 56%; background: linear-gradient(#f0b58a, #c97a45); transition-delay: .5s; }
+  .on .podium div { transform: none; }
+  .podium span { font-size: 22px; line-height: 1.1; }
+
+  .notif { position: absolute; left: 10px; right: 10px; top: 8px; background: #fff; border-radius: 14px; padding: 9px 11px; box-shadow: 0 12px 26px -10px rgba(0,0,0,.35);
+    display: grid; grid-template-columns: 28px 1fr; gap: 8px; align-items: center; opacity: 0; transform: translateY(-120%); }
+  .on .notif { animation: drop 6s infinite; }
+  @keyframes drop { 0%, 40% { opacity: 0; transform: translateY(-120%); } 48%, 88% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-120%); } }
+  .notif img { width: 28px; height: 28px; border-radius: 7px; }
+
+  .vthumb { border-radius: 10px; overflow: hidden; background: linear-gradient(135deg, #2b3350, #1c2235); color: #fff; aspect-ratio: 16 / 8; position: relative; display: grid; place-items: center; }
+  .vthumb .play { width: 38px; height: 38px; border-radius: 50%; background: #ff2e2e; display: grid; place-items: center; font-size: 15px; box-shadow: 0 0 0 0 rgba(255,46,46,.6); }
+  .on .vthumb .play { animation: ring 2s infinite; }
+  @keyframes ring { 70% { box-shadow: 0 0 0 14px rgba(255,46,46,0); } 100% { box-shadow: 0 0 0 0 rgba(255,46,46,0); } }
+  .vthumb small { position: absolute; left: 8px; bottom: 6px; font-size: 10.5px; opacity: .9; }
+
+  .board { background: #1f3b2c; border-radius: 10px; flex: 1; min-height: 210px; position: relative; overflow: hidden; }
+  .board svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .board path { fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 600; stroke-dashoffset: 600; }
+  .board path.y { stroke: #ffd84d; }
+  .on .board path { animation: draw 5s infinite; }
+  .on .board path.y { animation-delay: .8s; }
+  @keyframes draw { 0% { stroke-dashoffset: 600; } 45%, 90% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+
+  /* ── welcome ── */
+  .welcome { display: grid; place-items: center; text-align: center; min-height: 100%; }
+  .orbit { position: relative; width: min(330px, 72vw); aspect-ratio: 1; margin: 0 auto 10px; display: grid; place-items: center; }
+  .orbit .ring { position: absolute; inset: 0; border-radius: 50%; border: 2px dashed rgba(232,101,15,.35); }
+  .orbit .ring.r2 { inset: 15%; border-style: solid; border-color: rgba(232,101,15,.18); }
+  .on .orbit .spin { animation: spin 24s linear infinite; }
+  .orbit .spin { position: absolute; inset: 0; }
+  .orbit .sat { position: absolute; width: 48px; height: 48px; margin: -24px; border-radius: 14px; background: var(--card); box-shadow: var(--shadow); display: grid; place-items: center; font-size: 22px; border: 1px solid var(--line); }
+  .on .orbit .sat { animation: spin 24s linear infinite reverse; }
+  .orbit .s1 { left: 50%; top: 0; } .orbit .s2 { left: 100%; top: 50%; } .orbit .s3 { left: 50%; top: 100%; } .orbit .s4 { left: 0; top: 50%; }
+  .orbit .s5 { left: 85.4%; top: 14.6%; } .orbit .s6 { left: 14.6%; top: 85.4%; }
+  @keyframes spin { to { rotate: 360deg; } }
+  .logo-big { width: 44%; aspect-ratio: 1; border-radius: 28%; box-shadow: 0 24px 50px -16px rgba(232,101,15,.7); transform: scale(.3) rotate(-25deg); opacity: 0; transition: transform 1s cubic-bezier(.3,1.5,.5,1) .15s, opacity .5s .15s; }
+  .on .logo-big { transform: none; opacity: 1; }
+  .on .logo-big.float { animation: float 4s ease-in-out 1.3s infinite; }
+  @keyframes float { 50% { transform: translateY(-8px); } }
+  .welcome h1 { font-size: clamp(38px, 6vw, 72px); margin: 6px 0 0; letter-spacing: .01em; }
+  .welcome h1 span { display: inline-block; opacity: 0; transform: translateY(24px); transition: opacity .5s, transform .6s cubic-bezier(.2,.8,.2,1); transition-delay: calc(var(--i) * 50ms + 700ms); }
+  .on.welcome-slide h1 span { opacity: 1; transform: none; }
+  .welcome h1 .o { color: var(--brand); }
+  .tag { font-family: var(--display); font-size: clamp(19px, 2.3vw, 28px); font-weight: 700; margin: 4px 0 6px; }
+  .tag em { font-style: normal; color: var(--brand); }
+  .welcome .lead { margin: 0 auto 22px; }
+  .hint-keys { color: var(--muted); font-size: 13px; margin-top: 14px; }
+  .hint-keys kbd { font: 600 12px var(--body); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 6px; padding: 1px 6px; background: var(--card); }
+
+  /* ── cards / tables ── */
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+  .pc { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px; box-shadow: var(--shadow); }
+  .pc .em { font-size: 30px; }
+  .pc h3 { font-family: var(--display); font-size: 20px; margin: 6px 0 2px; }
+  .pc p { margin: 0; color: var(--muted); font-size: 15px; }
+  .pc .clock { font-family: var(--display); font-weight: 800; color: var(--bad); font-size: 15px; margin-top: 8px; }
+  .ask { margin-top: 18px; background: linear-gradient(135deg, var(--brand2), var(--brand)); color: #fff; border-radius: 18px; padding: 16px 20px; display: flex; gap: 14px; align-items: center; font-family: var(--display); font-size: clamp(17px, 1.8vw, 22px); font-weight: 700; }
+  .ask .hand { font-size: 32px; }
+  .on .ask .hand { animation: wave 1.6s ease-in-out infinite; transform-origin: 70% 80%; }
+  @keyframes wave { 0%, 60%, 100% { rotate: 0deg; } 15% { rotate: 18deg; } 30% { rotate: -10deg; } 45% { rotate: 12deg; } }
+
+  .cmp-wrap { overflow-x: auto; border-radius: 18px; box-shadow: var(--shadow); border: 1px solid var(--line); }
+  table.cmp { width: 100%; border-collapse: collapse; background: var(--card); font-size: 15px; min-width: 640px; }
+  .cmp th, .cmp td { padding: 11px 14px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .cmp th { font-family: var(--display); font-size: 16px; background: var(--bg2); }
+  .cmp th.us, .cmp td.us { background: var(--soft); font-weight: 600; }
+  .cmp th.us { color: var(--brand); }
+  .cmp td:first-child { font-weight: 700; }
+  .cmp td.old { color: var(--muted); }
+  .cmp tbody tr { opacity: 0; transform: translateX(-14px); transition: opacity .45s, transform .5s; transition-delay: calc(var(--d) * 140ms + 300ms); }
+  .on .cmp tbody tr { opacity: 1; transform: none; }
+  .quote { margin-top: 18px; font-family: var(--display); font-size: clamp(18px, 2vw, 24px); font-weight: 700; border-left: 5px solid var(--brand); padding: 6px 0 6px 16px; }
+
+  .bgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .bc { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 16px 18px; box-shadow: var(--shadow); display: grid; grid-template-columns: 50px 1fr; gap: 12px; align-items: center; }
+  .bc .em { width: 50px; height: 50px; border-radius: 15px; background: var(--soft); display: grid; place-items: center; font-size: 26px; }
+  .bc h3 { margin: 0; font-family: var(--display); font-size: 18px; }
+  .bc p { margin: 0; color: var(--muted); font-size: 14px; }
+
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; counter-reset: s; }
+  .step { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px; box-shadow: var(--shadow); position: relative; }
+  .step b { font-family: var(--display); font-size: 40px; line-height: 1; color: var(--brand); }
+  .step h3 { margin: 6px 0 2px; font-family: var(--display); font-size: 19px; }
+  .step p { margin: 0; color: var(--muted); font-size: 14.5px; }
+  .gift { margin-top: 16px; background: var(--card); border: 2px dashed var(--brand); border-radius: 18px; padding: 14px 18px; display: flex; gap: 12px; align-items: center; }
+  .gift .em { font-size: 30px; }
+  .cta { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 12px; }
+  .cta .btn { font-size: 17px; padding: 13px 20px; }
+  .bye { margin-top: 20px; font-family: var(--display); font-size: clamp(20px, 2.4vw, 30px); font-weight: 800; }
+  .bye em { font-style: normal; color: var(--brand); }
+
+  /* ── bottom controls ── */
+  .ctrl { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 10px 16px 14px; }
+  .ctrl button { border: 1px solid var(--line); background: var(--card); border-radius: 12px; height: 44px; min-width: 44px; padding: 0 16px; cursor: pointer; font-family: var(--display); font-weight: 700; font-size: 15px; box-shadow: 0 4px 12px -8px rgba(0,0,0,.3); }
+  .ctrl button.next { background: linear-gradient(135deg, var(--brand2), var(--brand)); color: #fff; border-color: transparent; }
+  .ctrl button[disabled] { opacity: .4; cursor: default; }
+  .ctrl .count { min-width: 70px; text-align: center; color: var(--muted); font-weight: 600; font-size: 14px; }
+  .ctrl .fs { position: absolute; right: 16px; bottom: 14px; }
+
+  /* ── phones / small screens ── */
+  @media (max-width: 900px) {
+    .grid2 { grid-template-columns: 1fr; }
+    .phone { width: min(250px, 78vw); }
+    .steps { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 820px) {
+    body { overflow: auto; }
+    .app { grid-template-columns: 1fr; height: 100dvh; }
+    .side { position: fixed; inset: 0 auto 0 0; width: min(310px, 86vw); z-index: 30; transform: translateX(-102%); transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+    .side.open { transform: none; box-shadow: 20px 0 50px rgba(0,0,0,.35); }
+    .scrim { display: block; position: fixed; inset: 0; background: rgba(0,0,0,.4); z-index: 25; opacity: 0; pointer-events: none; transition: opacity .3s; }
+    .scrim.open { opacity: 1; pointer-events: auto; }
+    .topbar { display: flex; align-items: center; gap: 10px; padding: 10px 16px; background: var(--card); border-bottom: 1px solid var(--line); }
+    .topbar img { width: 30px; height: 30px; border-radius: 8px; }
+    .topbar .tt { font-family: var(--display); font-weight: 700; font-size: 15px; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .topbar button { border: 1px solid var(--line); background: var(--bg); border-radius: 10px; width: 40px; height: 40px; font-size: 18px; cursor: pointer; }
+    .slide { padding: 20px 16px 24px; }
+    .ctrl .fs, .hint-keys { display: none; }
+    .cards, .bgrid { grid-template-columns: 1fr; }
+    /* comparison: one card per point on phones (the NKs column must never be scrolled away) */
+    .cmp-wrap { overflow: visible; border: 0; box-shadow: none; }
+    table.cmp, .cmp tbody, .cmp tr, .cmp td { display: block; min-width: 0; background: none; }
+    .cmp thead { display: none; }
+    .cmp tbody { display: grid; gap: 10px; }
+    .cmp tr { background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); }
+    .cmp td { border: 0; padding: 4px 14px; font-size: 14.5px; }
+    .cmp td:first-child { padding-top: 10px; font-family: var(--display); font-size: 17px; }
+    .cmp td.old::before, .cmp td.us::before { content: attr(data-l) ': '; font-weight: 700; color: var(--muted); }
+    .cmp td.us { background: var(--soft); padding-block: 8px 10px; margin-top: 4px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side" id="side" aria-label="मुद्दे">
+    <div class="brand"><img src="icons/icon-192.png" alt="" width="46" height="46" /><div><b>NKs EduOrbit</b><small>शिक्षकांसाठी ओळख</small></div></div>
+    <span class="live-tag" id="live-tag" hidden><i></i> Live demo mode</span>
+    <nav class="points"><ol id="points"></ol></nav>
+    <div class="side-foot">
+      <div class="setup" id="setup" hidden>
+        <b>Meet आधी एकदा login करा:</b>
+        <a href="https://nkseduorbit.in/student" data-app="s" data-what="">🎓 Student app उघडा ›</a>
+        <a href="https://teachingboard-frontend.vercel.app/student" data-app="t" data-what="">👩‍🏫 Teacher app उघडा ›</a>
+        <span>(याच page वरून उघडा — मग Meet मध्ये PIN पुन्हा लागणार नाही)</span>
+      </div>
+      <div id="foot-normal">📞 <a href="tel:+918390484545">8390484545</a> · <a href="https://nkseduorbit.in">nkseduorbit.in</a></div>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <main class="main">
+    <div class="topbar"><img src="icons/icon-72.png" alt="" width="30" height="30" /><span class="tt" id="tt">NKs EduOrbit</span><button type="button" id="menu" aria-label="सगळे मुद्दे">☰</button></div>
+    <div class="progress" aria-hidden="true"><i id="prog"></i></div>
+    <div class="stage" id="stage">
+
+      <!-- 1 · welcome -->
+      <section class="slide welcome-slide" data-id="welcome" data-icon="👋" data-title="स्वागत" data-sub="NKs EduOrbit">
+        <div class="welcome">
+          <div>
+            <div class="orbit" aria-hidden="true">
+              <div class="ring"></div><div class="ring r2"></div>
+              <div class="spin">
+                <div class="sat s1">📄</div><div class="sat s2">📊</div><div class="sat s3">🏆</div>
+                <div class="sat s4">🔔</div><div class="sat s5">💰</div><div class="sat s6">🎬</div>
+              </div>
+              <img class="logo-big float" src="icons/icon-192.png" alt="NKs EduOrbit logo" />
+            </div>
+            <h1 id="wtitle" aria-label="NKs EduOrbit">NKs EduOrbit</h1>
+            <p class="tag a" style="--d:8">शिक्षकांचं काम <em>कमी</em>, मुलांचे मार्क <em>जास्त</em></p>
+            <p class="lead a" style="--d:9">पेपर, तपासणी, मुलांचा सराव, Rank, Videos, निरोप आणि फी — सगळं एका app मध्ये, तुमच्या मोबाईलवर.</p>
+            <div class="a" style="--d:10"><button type="button" class="btn pri" data-go="next" style="font-size:19px;padding:14px 28px">सुरू करा ▶</button></div>
+            <p class="hint-keys a" style="--d:11">पुढे जाण्यासाठी <kbd>→</kbd> किंवा <kbd>Space</kbd> · मागे <kbd>←</kbd></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2 · the problems -->
+      <section class="slide" data-id="time" data-icon="⏱️" data-title="तुमचा वेळ कुठे जातो?" data-sub="रोजच्या अडचणी">
+        <div class="inner">
+          <span class="kicker a">⏱️ सुरुवात</span>
+          <h2 class="a" style="--d:1">तुमचा आठवड्याचा <em>वेळ</em> कुठे जातो?</h2>
+          <p class="lead a" style="--d:2">शिकवण्यापेक्षा जास्त वेळ या कामांमध्ये जातो:</p>
+          <div class="cards">
+            <div class="pc a" style="--d:3"><div class="em">📝</div><h3>प्रश्नपत्रिका</h3><p>टायपिंग, board pattern, marks जुळवणं</p><div class="clock">⏳ एक पेपर ≈ 1 तास</div></div>
+            <div class="pc a" style="--d:4"><div class="em">✅</div><h3>तपासणी</h3><p>40 वह्या — आणि तरी कोणाचा कोणता धडा कच्चा, ते कळत नाही</p><div class="clock">⏳ दर test ला तास</div></div>
+            <div class="pc a" style="--d:5"><div class="em">📞</div><h3>पालकांशी संपर्क</h3><p>Group मध्ये निरोप हरवतो, प्रत्येकाला वेगळा call</p><div class="clock">⏳ रोज</div></div>
+            <div class="pc a" style="--d:6"><div class="em">💰</div><h3>फी चा हिशोब</h3><p>कोणी भरली, कोणाची बाकी — वहीत नोंद, वारंवार आठवण</p><div class="clock">⏳ दर महिना</div></div>
+          </div>
+          <div class="ask a" style="--d:8"><span class="hand">✋</span><span>पेपर काढायला तुम्हाला 1 तासापेक्षा जास्त वेळ लागतो का? — हो असेल तर हात वर करा!</span></div>
+        </div>
+      </section>
+
+      <!-- 3 · paper -->
+      <section class="slide" data-id="paper" data-icon="📄" data-title="Paper Builder" data-sub="8th NMMS · 10th Board">
+        <div class="inner grid2">
+          <div class="flow">
+            <div><span class="kicker a">📄 Teacher app · Paper</span>
+            <h2 class="a" style="--d:1">पूर्ण पेपर — <em>2 मिनिटांत</em></h2></div>
+            <div class="box prob a" style="--d:2"><div class="bi">😟</div><div><h3>अडचण</h3><p>एक प्रश्नपत्रिका बनवायला 45 मिनिटं ते 1 तास — टायपिंग, pattern आणि marks हाताने.</p></div></div>
+            <div class="box sol a" style="--d:3"><div class="bi">💡</div><div><h3>उपाय · <span class="feat">Paper Builder</span></h3>
+              <ul><li>वर्ग, विषय आणि धडे निवडा</li><li>प्रश्नांची संख्या आणि marks ठरवा</li><li><b>Board pattern</b> चा पेपर तयार — <b>PDF</b> download, छापा आणि वर्गात द्या</li><li><b>8th NMMS</b> आणि <b>10th Board</b> — दोन्ही</li></ul></div></div>
+            <div class="box demo a" style="--d:4"><div class="bi">▶️</div><div><h3>आता पाहू</h3><p>8th NMMS आणि 10th Board पेपर live बनवून download करून दाखवतो.</p><div class="acts" data-live="t:papers" data-demo="1"></div></div></div>
+          </div>
+          <div class="phone-wrap a" style="--d:3"><div class="phone"><div class="scr">
+            <div class="bar">📄 Paper <small>Teacher</small></div>
+            <div class="body">
+              <div><div class="lbl">वर्ग</div><div class="row">🎓 10वी · Board <span class="gr">▾</span></div></div>
+              <div><div class="lbl">विषय आणि धडे</div><div class="row" style="flex-wrap:wrap;gap:5px"><span class="chip">गणित</span><span class="chip">धडा 1</span><span class="chip">धडा 2</span><span class="chip">धडा 3</span></div></div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div><div class="lbl">प्रश्न</div><div class="row">25</div></div><div><div class="lbl">Marks</div><div class="row">40</div></div></div>
+              <div class="pbtn loop-press">⚡ पेपर बनवा</div>
+              <div class="fillbar loop"><i></i></div>
+              <div class="row pop" style="border:1.5px solid #138a4b;background:#e4f5ea">✅ <b>पेपर तयार</b><span class="gr" style="color:#e8650f">PDF ⬇</span></div>
+              <div class="row pop" style="animation-delay:.25s">🧠 8th NMMS · MAT + SAT <span class="gr chip g">तयार</span></div>
+            </div>
+          </div></div></div>
+        </div>
+      </section>
+
+      <!-- 4 · students + analytics -->
+      <section class="slide" data-id="analytics" data-icon="📊" data-title="Students आणि Analytics" data-sub="कच्चा भाग लगेच">
+        <div class="inner grid2">
+          <div class="flow">
+            <div><span class="kicker a">📊 Teacher app · Students · Analytics</span>
+            <h2 class="a" style="--d:1">तपासणी app करतं, <em>कच्चा भाग</em> तुम्हाला दिसतो</h2></div>
+            <div class="box prob a" style="--d:2"><div class="bi">😟</div><div><h3>अडचण</h3><p>वह्या तपासायला तास जातात — तरी कोणत्या मुलाचा कोणता धडा कच्चा, ते कळत नाही.</p></div></div>
+            <div class="box sol a" style="--d:3"><div class="bi">💡</div><div><h3>उपाय</h3>
+              <ul><li>Test <b>app मध्येच तपासली जाते</b> — गुण लगेच</li><li><span class="feat">Students</span> — प्रत्येक मुलाचे सगळे tests</li><li><span class="feat">Analytics</span> — वर्गाचे आणि प्रत्येक मुलाचे कच्चे धडे</li><li><span class="feat">Vocab Scores</span> — शब्दांच्या test चे गुण</li></ul></div></div>
+            <div class="box demo a" style="--d:4"><div class="bi">▶️</div><div><h3>आता पाहू</h3><p>एका मुलावर टॅप — त्याचे गुण आणि कच्चा धडा.</p><div class="acts" data-live="t:analytics,t:students" data-demo="1"></div></div></div>
+          </div>
+          <div class="phone-wrap a" style="--d:3"><div class="phone"><div class="scr">
+            <div class="bar">📊 Analytics <small>10वी · गणित</small></div>
+            <div class="body">
+              <div class="row">👦 आर्यन पाटील <span class="gr" style="color:#138a4b">88%</span></div>
+              <div class="bars" style="background:#fff;border-radius:10px;padding:10px">
+                <div class="bl"><span>धडा 1</span><span class="track"><i style="--w:92%;--d:0"></i></span><b>92</b></div>
+                <div class="bl"><span>धडा 2</span><span class="track"><i style="--w:81%;--d:1"></i></span><b>81</b></div>
+                <div class="bl"><span>धडा 3</span><span class="track"><i style="--w:38%;--c:#c2341d;--d:2"></i></span><b>38</b></div>
+                <div class="bl"><span>धडा 4</span><span class="track"><i style="--w:74%;--d:3"></i></span><b>74</b></div>
+              </div>
+              <div class="row pop" style="border:1.5px solid #c2341d;background:#fde9e4">⚠️ <b>कच्चा: धडा 3</b><span class="gr chip r">सराव द्या</span></div>
+              <div class="row">👧 सई जाधव <span class="gr" style="color:#138a4b">91%</span></div>
+              <div class="row">👦 ओम शिंदे <span class="gr" style="color:#e8650f">64%</span></div>
+            </div>
+          </div></div></div>
+        </div>
+      </section>
+
+      <!-- 5 · home practice (student app) -->
+      <section class="slide" data-id="practice" data-icon="🏠" data-title="घरचा सराव" data-sub="Student app">
+        <div class="inner grid2">
+          <div class="flow">
+            <div><span class="kicker a">🎓 Student app</span>
+            <h2 class="a" style="--d:1">मूल घरी सराव करतं, <em>रिझल्ट तुमच्या मोबाईलवर</em></h2></div>
+            <div class="box prob a" style="--d:2"><div class="bi">😟</div><div><h3>अडचण</h3><p>मुलं घरी अभ्यास करतात का, ते कळत नाही; रोज मार्गदर्शन द्यायला वेळ नसतो.</p></div></div>
+            <div class="box sol a" style="--d:3"><div class="bi">💡</div><div><h3>उपाय</h3>
+              <ul><li>प्रत्येक धड्यात <span class="feat">Notes</span> · <span class="feat">Exercise</span> · <span class="feat">Tests</span> · 🎯 सराव</li>
+              <li><span class="feat">Paper Pattern Practice</span> — परीक्षेसारखे सराव पेपर</li>
+              <li><span class="feat">Deep Study</span> (flashcards) · <span class="feat">Words</span> (शब्दसंग्रह, Dictionary)</li>
+              <li><span class="feat">Personal Digital Teacher</span> — रोजचा Study Plan</li>
+              <li>📥 <b>Offline</b> सुद्धा · शिष्यवृत्ती आणि NMMS तयारी</li></ul></div></div>
+            <div class="box demo a" style="--d:4"><div class="bi">▶️</div><div><h3>आता पाहू</h3><p>सराव पेपर उघडा → एका test वर टॅप → test सुरू.</p><div class="acts" data-live="s:course,s:words" data-demo="1"></div></div></div>
+          </div>
+          <div class="phone-wrap a" style="--d:3"><div class="phone"><div class="scr">
+            <div class="bar">📝 सराव Test <small>धडा 3</small></div>
+            <div class="body">
+              <div style="display:flex;gap:6px"><span class="chip">Notes</span><span class="chip b">Test</span><span class="chip">Exercise</span><span class="chip g">🎯 सराव</span></div>
+              <div class="row" style="display:block"><div class="lbl">प्रश्न 4 / 20</div><b>3/4 + 1/8 = ?</b></div>
+              <div class="opt">A · 4/12</div>
+              <div class="opt right">B · 7/8 <span class="ok">✓</span></div>
+              <div class="opt">C · 1</div>
+              <div class="opt">D · 4/8</div>
+              <div class="row pop" style="border:1.5px solid #138a4b;background:#e4f5ea">🎉 बरोबर! <span class="gr chip g">+1</span></div>
+            </div>
+          </div></div></div>
+        </div>
+      </section>
+
+      <!-- 6 · rank board -->
+      <section class="slide" data-id="rank" data-icon="🏆" data-title="Rank Board" data-sub="मुलांना प्रेरणा">
+        <div class="inner grid2">
+          <div class="flow">
+            <div><span class="kicker a">🏆 Student app · महा-Test</span>
+            <h2 class="a" style="--d:1">Rank दिसला की मूल <em>स्वतःहून</em> पुढचा test मागतं</h2></div>
+            <div class="box prob a" style="--d:2"><div class="bi">😟</div><div><h3>अडचण</h3><p>मुलं सराव करायला कंटाळा करतात — स्पर्धेची भावना नसते.</p></div></div>
+            <div class="box sol a" style="--d:3"><div class="bi">💡</div><div><h3>उपाय</h3>
+              <ul><li><span class="feat">महा-Test</span> — परीक्षेसारखा पेपर, ठरलेल्या वेळी</li>
+              <li><span class="feat">Rank Board</span> — Top 10, 🥇🥈🥉 आणि "माझा क्रमांक #"</li>
+              <li><span class="feat">Topper Certificate</span> 🏅</li>
+              <li><span class="feat">Status Photo</span> — पालक rank WhatsApp status ला ठेवतात → <b>तुमच्या class चं नाव गावात</b></li></ul></div></div>
+            <div class="box demo a" style="--d:4"><div class="bi">▶️</div><div><h3>आता पाहू</h3><p>महा-Test चा Rank Board आणि Topper Certificate.</p><div class="acts" data-live="s:rank,s:maha" data-demo="1"></div></div></div>
+          </div>
+          <div class="phone-wrap a" style="--d:3"><div class="phone"><div class="scr">
+            <div class="bar">🏆 Rank Board <small>महा-Test</small></div>
+            <div class="body">
+              <div class="podium"><div class="p2"><span>🥈</span>सई</div><div class="p1"><span>🥇</span>आर्यन</div><div class="p3"><span>🥉</span>ओम</div></div>
+              <div class="row">🎖️ #4 · प्रिया <span class="gr">36/40</span></div>
+              <div class="row">🎖️ #5 · वेदांत <span class="gr">35/40</span></div>
+              <div class="row pop" style="border:1.5px solid #f2b01e;background:#fff7dc">🏅 <b>Topper Certificate</b><span class="gr chip">📸 Share</span></div>
+            </div>
+          </div></div></div>
+        </div>
+      </section>
+
+      <!-- 7 · videos -->
+      <section class="slide" data-id="videos" data-icon="🎬" data-title="तुमचे Videos" data-sub="YouTube → तुमची मुलं">
+        <div class="inner grid2">
+          <div class="flow">
+            <div><span class="kicker a">🎬 Teacher app · Videos</span>
+            <h2 class="a" style="--d:1">तुमचा video, तुमच्या आवाजात, <em>तुमच्या मुलांना</em></h2></div>
+            <div class="box prob a" style="--d:2"><div class="bi">😟</div><div><h3>अडचण</h3><p>YouTube वर videos टाकता, पण तुमचेच विद्यार्थी ते नीट पाहत नाहीत — links हरवतात.</p></div></div>
+            <div class="box sol a" style="--d:3"><div class="bi">💡</div><div><h3>उपाय · <span class="feat">Videos</span></h3>
+              <ul><li>YouTube link टाका — <b>धडा, Exercise, Notes किंवा Test</b> ला जोडा</li><li>तुमच्या मुलांच्या app मध्ये, योग्य धड्याजवळ दिसतो</li><li>एका batch ला किंवा सगळ्या मुलांना</li></ul></div></div>
+            <div class="box demo a" style="--d:4"><div class="bi">▶️</div><div><h3>आता पाहू</h3><p>एक video जोडा → Student app मध्ये उघडा.</p><div class="acts" data-live="t:videos" data-demo="0"></div></div></div>
+          </div>
+          <div class="phone-wrap a" style="--d:3"><div class="phone"><div class="scr">
+            <div class="bar">🎬 माझ्या सरांचे Videos</div>
+            <div class="body">
+              <div class="vthumb"><div class="play">▶</div><small>धडा 3 · अपूर्णांक — भाग 1</small></div>
+              <div class="row">📐 Exercise 3.2 · उकल <span class="gr chip b">Video</span></div>
+              <div class="vthumb" style="background:linear-gradient(135deg,#5a2f12,#2b1a0c)"><div class="play">▶</div><small>NMMS · MAT सराव</small></div>
+              <div class="row">📝 Test नंतर पाहा <span class="gr chip">नवीन</span></div>
+            </div>
+          </div></div></div>
+        </div>
+      </section>
+
+      <!-- 8 · notify + share -->
+      <section class="slide" data-id="notify" data-icon="🔔" data-title="Notify आणि Share" data-sub="एका क्लिकवर निरोप">
+        <div class="inner grid2">
+          <div class="flow">
+            <div><span class="kicker a">🔔 Teacher app · Notify · Share</span>
+            <h2 class="a" style="--d:1">एका क्लिकवर <em>मुलांना आणि पालकांना</em> निरोप</h2></div>
+            <div class="box prob a" style="--d:2"><div class="bi">😟</div><div><h3>अडचण</h3><p>WhatsApp group मध्ये निरोप हरवतो; प्रत्येक पालकाला वेगळा call.</p></div></div>
+            <div class="box sol a" style="--d:3"><div class="bi">💡</div><div><h3>उपाय</h3>
+              <ul><li><span class="feat">Batch Notification</span> — पूर्ण batch ला test, सुट्टी, सूचना</li>
+              <li><span class="feat">Parent Notify</span> — एका मुलाच्या पालकांना थेट निरोप + इतिहास</li>
+              <li><span class="feat">Share</span> — तुमचा <b>Teacher Code</b> आणि तयार WhatsApp message; मुलं code टाकतात आणि आपोआप तुमच्या यादीत</li></ul></div></div>
+            <div class="box demo a" style="--d:4"><div class="bi">▶️</div><div><h3>आता पाहू</h3><p>Notification पाठवा → Student app मध्ये लगेच येते.</p><div class="acts" data-live="t:notifications,t:share" data-demo="1"></div></div></div>
+          </div>
+          <div class="phone-wrap a" style="--d:3"><div class="phone"><div class="scr">
+            <div class="bar">🔔 Notify <small>10वी batch</small></div>
+            <div class="body">
+              <div class="notif"><img src="icons/icon-72.png" alt="" /><div><b>NKs EduOrbit</b><br>📝 उद्या सकाळी 10 वाजता धडा 3 चा test</div></div>
+              <div style="height:62px"></div>
+              <div><div class="lbl">निरोप</div><div class="row" style="min-height:58px;align-items:flex-start">📝 उद्या सकाळी 10 वाजता धडा 3 चा test</div></div>
+              <div class="row">👥 10वी batch · 32 मुलं <span class="gr">✓</span></div>
+              <div class="pbtn loop-press">📤 पाठवा</div>
+              <div class="row pop" style="border:1.5px solid #138a4b;background:#e4f5ea">✅ 32 मुलांना पाठवलं</div>
+            </div>
+          </div></div></div>
+        </div>
+      </section>
+
+      <!-- 9 · fee -->
+      <section class="slide" data-id="fee" data-icon="💰" data-title="Fee" data-sub="फी वसुली सोपी">
+        <div class="inner grid2">
+          <div class="flow">
+            <div><span class="kicker a">💰 Teacher app · Fee</span>
+            <h2 class="a" style="--d:1">फी चा हिशोब — <em>वही नको</em></h2></div>
+            <div class="box prob a" style="--d:2"><div class="bi">😟</div><div><h3>अडचण</h3><p>कोणी फी भरली, कोणाची बाकी — वहीत नोंद आणि वारंवार आठवण.</p></div></div>
+            <div class="box sol a" style="--d:3"><div class="bi">💡</div><div><h3>उपाय · <span class="feat">Fee</span></h3>
+              <ul><li>नवीन फी तयार करा — batch आणि रक्कम</li><li>⚙️ <span class="feat">UPI Settings</span> — फी <b>तुमच्या UPI</b> वर</li><li>भरलेले ✅ आणि बाकी ⏳ — यादी आणि एकूण आकडा समोर</li></ul></div></div>
+            <div class="box demo a" style="--d:4"><div class="bi">▶️</div><div><h3>आता पाहू</h3><p>एक फी तयार करा → भरलेले आणि बाकी.</p><div class="acts" data-live="t:fee" data-demo="1"></div></div></div>
+          </div>
+          <div class="phone-wrap a" style="--d:3"><div class="phone"><div class="scr">
+            <div class="bar">💰 Fee <small>नोव्हेंबर</small></div>
+            <div class="body">
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+                <div class="row" style="display:block;text-align:center"><div class="lbl">भरली</div><b style="color:#138a4b;font-size:18px">24</b></div>
+                <div class="row" style="display:block;text-align:center"><div class="lbl">बाकी</div><b style="color:#c2341d;font-size:18px">8</b></div>
+              </div>
+              <div class="fillbar" style="height:10px"><i style="width:75%"></i></div>
+              <div class="row">👦 आर्यन पाटील <span class="gr chip g">✅ भरली</span></div>
+              <div class="row">👧 सई जाधव <span class="gr chip g">✅ भरली</span></div>
+              <div class="row">👦 ओम शिंदे <span class="gr chip r">⏳ बाकी</span></div>
+              <div class="row">💳 UPI: sir@upi <span class="gr chip b">तुमचा</span></div>
+            </div>
+          </div></div></div>
+        </div>
+      </section>
+
+      <!-- 10 · board mode -->
+      <section class="slide" data-id="board" data-icon="✏️" data-title="Board Mode" data-sub="वर्गात screen वर">
+        <div class="inner grid2">
+          <div class="flow">
+            <div><span class="kicker a">✏️ वर्गात वापर</span>
+            <h2 class="a" style="--d:1">Smart board वर <em>प्रश्न आणि Pen</em></h2></div>
+            <div class="box sol a" style="--d:2"><div class="bi">💡</div><div><h3><span class="feat">Board Mode</span> आणि Pen</h3>
+              <ul><li>Projector / smart board वर प्रश्न दाखवा आणि त्यावर लिहा</li><li>Whiteboard · Blackboard · Highlighter</li><li>Ruler · Protractor · Compass · Graph paper</li><li>उत्तर "✅ उत्तर दाखवा" ने — मुलं आधी विचार करतात</li></ul></div></div>
+            <div class="box demo a" style="--d:3"><div class="bi">▶️</div><div><h3>आता पाहू</h3><p>एक प्रश्न board वर उघडा आणि Pen ने सोडवा.</p><div class="acts" data-live="s:course" data-demo="0"></div></div></div>
+          </div>
+          <div class="phone-wrap a" style="--d:3"><div class="phone"><div class="scr">
+            <div class="bar">⬛ Blackboard <small>Pen</small></div>
+            <div class="body" style="display:flex;flex-direction:column">
+              <div class="row"><b>त्रिकोणाचे क्षेत्रफळ = ?</b></div>
+              <div class="board"><svg viewBox="0 0 240 220" aria-hidden="true">
+                <path d="M40 170 L120 50 L200 170 Z" />
+                <path class="y" d="M120 50 L120 170" />
+                <path d="M60 200 C 90 190, 150 190, 180 200" />
+              </svg></div>
+              <div style="display:flex;gap:6px;justify-content:center"><span class="chip">✏️</span><span class="chip">🖍️</span><span class="chip">📏</span><span class="chip">🧭</span><span class="chip">🧽</span></div>
+            </div>
+          </div></div></div>
+        </div>
+      </section>
+
+      <!-- 11 · comparison -->
+      <section class="slide" data-id="compare" data-icon="⚖️" data-title="फरक" data-sub="जुनी पद्धत · इतर apps · NKs">
+        <div class="inner">
+          <span class="kicker a">⚖️ तुलना</span>
+          <h2 class="a" style="--d:1">NKs EduOrbit <em>वेगळं का?</em></h2>
+          <div class="cmp-wrap a" style="--d:2">
+            <table class="cmp">
+              <thead><tr><th>मुद्दा</th><th>जुनी पद्धत</th><th>इतर सर्वसाधारण apps</th><th class="us">NKs EduOrbit</th></tr></thead>
+              <tbody>
+                <tr style="--d:0"><td>पेपर</td><td class="old">1 तास, हाताने</td><td class="old">बहुतेकदा शिक्षकासाठी सोय नाही</td><td class="us">✅ 2 मिनिटांत, board pattern, PDF</td></tr>
+                <tr style="--d:1"><td>तपासणी आणि कच्चा भाग</td><td class="old">हाताने, कच्चा भाग कळत नाही</td><td class="old">बहुतेकदा फक्त मूल पाहतं</td><td class="us">✅ <b>शिक्षकाला</b> प्रत्येक मुलाचा कच्चा धडा</td></tr>
+                <tr style="--d:2"><td>प्रेरणा</td><td class="old">तोंडी कौतुक</td><td class="old">काही apps मध्ये</td><td class="us">✅ Rank Board, Certificate, Status Photo</td></tr>
+                <tr style="--d:3"><td>Videos</td><td class="old">—</td><td class="old">दुसऱ्यांचे videos</td><td class="us">✅ <b>तुमचे</b> videos, तुमच्या मुलांना</td></tr>
+                <tr style="--d:4"><td>पालकांशी संपर्क</td><td class="old">Group, calls</td><td class="old">बहुतेकदा नाही</td><td class="us">✅ Batch आणि Parent Notify</td></tr>
+                <tr style="--d:5"><td>फी</td><td class="old">वही, रोख</td><td class="old">नाही</td><td class="us">✅ Fee, तुमचा UPI, बाकीची यादी</td></tr>
+                <tr style="--d:6"><td>अभ्यासक्रम</td><td class="old">—</td><td class="old">बहुतेक English / CBSE</td><td class="us">✅ महाराष्ट्र बोर्ड · मराठी, Semi, English · शिष्यवृत्ती, NMMS</td></tr>
+                <tr style="--d:7"><td>वर्गात</td><td class="old">फळा</td><td class="old">क्वचित</td><td class="us">✅ Board Mode आणि Pen</td></tr>
+                <tr style="--d:8"><td>मदत</td><td class="old">—</td><td class="old">ईमेल / ticket</td><td class="us">✅ थेट call · 8390484545</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="quote a" style="--d:6">इतर apps मुलांसाठी बनलेले — NKs EduOrbit <span style="color:var(--brand)">शिक्षकासाठी</span>: मुलं, पेपर, videos, निरोप आणि फी तुमच्या हातात.</p>
+        </div>
+      </section>
+
+      <!-- 12 · benefits -->
+      <section class="slide" data-id="benefits" data-icon="🎯" data-title="तुमचे फायदे" data-sub="एका नजरेत">
+        <div class="inner">
+          <span class="kicker a">🎯 फायदे</span>
+          <h2 class="a" style="--d:1">तुम्हाला <em>काय मिळतं?</em></h2>
+          <div class="bgrid">
+            <div class="bc a" style="--d:2"><div class="em">⏱️</div><div><h3>आठवड्याचे तास वाचतात</h3><p>पेपर, तपासणी आणि हिशोब app करतं</p></div></div>
+            <div class="bc a" style="--d:3"><div class="em">📈</div><div><h3>मुलांचे मार्क वाढतात</h3><p>कच्चा भाग लगेच, घरी रोज सराव</p></div></div>
+            <div class="bc a" style="--d:4"><div class="em">🏆</div><div><h3>मुलांना प्रेरणा</h3><p>Rank Board आणि Topper Certificate</p></div></div>
+            <div class="bc a" style="--d:5"><div class="em">🎬</div><div><h3>तुमचे Videos</h3><p>तुमच्या मुलांपर्यंत, योग्य धड्याजवळ</p></div></div>
+            <div class="bc a" style="--d:6"><div class="em">🔔</div><div><h3>एका क्लिकवर निरोप</h3><p>मुलांना आणि पालकांना</p></div></div>
+            <div class="bc a" style="--d:7"><div class="em">💰</div><div><h3>फी वसुली सोपी</h3><p>तुमच्या UPI वर, बाकीची यादी समोर</p></div></div>
+            <div class="bc a" style="--d:8"><div class="em">🤝</div><div><h3>पालकांचा विश्वास</h3><p>प्रगती आकड्यांमध्ये दाखवा</p></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 13 · start -->
+      <section class="slide" data-id="start" data-icon="🚀" data-title="सुरुवात करा" data-sub="3 पायऱ्या">
+        <div class="inner">
+          <span class="kicker a">🚀 सुरुवात</span>
+          <h2 class="a" style="--d:1">आजच सुरू करा — <em>फक्त 3 पायऱ्या</em></h2>
+          <div class="steps">
+            <div class="step a" style="--d:2"><b>1</b><h3>Account उघडा</h3><p>WhatsApp वर "teacher" पाठवा — account लगेच मिळतं.</p></div>
+            <div class="step a" style="--d:3"><b>2</b><h3>तुमचा वर्ग निवडा</h3><p>Teacher Code मुलांना पाठवा — ती तुमच्या यादीत येतात.</p></div>
+            <div class="step a" style="--d:4"><b>3</b><h3>पहिला पेपर बनवा</h3><p>Paper tab → 2 मिनिटांत PDF.</p></div>
+          </div>
+          <div class="gift a" style="--d:5"><span class="em">🎁</span><div><b>Students बनवा</b> — तुम्ही स्वतः मुलांची accounts बनवू शकता. <b>शिक्षकांसाठी खास सूट</b> — माहितीसाठी call करा 📞 8390484545.</div></div>
+          <div class="cta a" style="--d:6">
+            <a class="btn wa" href="https://wa.me/919226719313?text=teacher" target="_blank" rel="noopener">💬 WhatsApp — Account उघडा</a>
+            <a class="btn sec" href="tel:+918390484545">📞 8390484545</a>
+            <a class="btn sec" href="https://wa.me/919226719313?text=MEET" target="_blank" rel="noopener">📅 पुढचा Live Demo बुक करा</a>
+            <a class="btn sec" id="try-demo" href="/demo" target="_blank" rel="noopener">▶ App स्वतः करून बघा</a>
+          </div>
+          <p class="bye a" style="--d:7">पेपर, तपासणी, फी आणि निरोप — आम्ही सांभाळतो. <em>तुम्ही फक्त शिकवा.</em> 🙏</p>
+        </div>
+      </section>
+
+    </div>
+    <div class="ctrl">
+      <button type="button" id="prev" aria-label="मागे">◀ मागे</button>
+      <span class="count" id="count" aria-live="polite">1 / 13</span>
+      <button type="button" class="next" id="next" aria-label="पुढे">पुढे ▶</button>
+      <button type="button" class="fs" id="fs" aria-label="Full screen" title="Full screen (F)">⛶</button>
+    </div>
+  </main>
+</div>
+
+<script>
+(() => {
+  const LIVE = new URLSearchParams(location.search).has('live');
+  // Student app keeps the owner's student login on nkseduorbit.in; the teacher login lives on the other address of the same site
+  const S_URL = 'https://nkseduorbit.in/student?open=';
+  const T_URL = 'https://teachingboard-frontend.vercel.app/student?tdtab=';
+  const LABEL = {
+    't:papers': '📄 Paper उघडा', 't:analytics': '📊 Analytics उघडा', 't:students': '👨‍🎓 Students उघडा', 't:videos': '🎬 Videos उघडा',
+    't:notifications': '🔔 Notify उघडा', 't:share': '📤 Share उघडा', 't:fee': '💰 Fee उघडा',
+    's:course': '🎓 सराव पेपर उघडा', 's:words': '📚 Words उघडा', 's:rank': '🏆 Rank Board उघडा', 's:maha': '📝 महा-Test उघडा',
+  };
+  const $ = id => document.getElementById(id);
+  const slides = [...document.querySelectorAll('.slide')];
+  const list = $('points');
+  let cur = -1;
+
+  // welcome title: letters come up one by one
+  const wt = $('wtitle');
+  wt.innerHTML = [...'NKs EduOrbit'].map((ch, i) => `<span aria-hidden="true" class="${i >= 4 && i <= 6 ? 'o' : ''}" style="--i:${i}">${ch === ' ' ? '&nbsp;' : ch}</span>`).join('');
+
+  // left list
+  slides.forEach((s, i) => {
+    const li = document.createElement('li');
+    li.innerHTML = `<button type="button"><span class="ic">${s.dataset.icon}</span><span class="t">${s.dataset.title}<small>${s.dataset.sub || ''}</small></span><span class="tick">✓</span></button>`;
+    li.firstChild.addEventListener('click', () => { go(i); closeMenu(); });
+    list.appendChild(li);
+  });
+
+  // buttons on each point: live = the real app (owner's logins), otherwise the /demo page
+  document.querySelectorAll('.acts').forEach(box => {
+    const html = [];
+    if (LIVE) {
+      (box.dataset.live || '').split(',').filter(Boolean).forEach((k, n) => {
+        const [app, what] = k.split(':');
+        const href = (app === 't' ? T_URL : S_URL) + what;
+        html.push(`<a class="btn ${n ? 'sec' : 'pri'}" href="${href}" data-app="${app}" data-what="${what}">${LABEL[k] || 'App उघडा'}</a>`);
+      });
+    } else if (box.dataset.demo === '1') {
+      html.push('<a class="btn sec" href="/demo" target="_blank" rel="noopener">▶ स्वतः करून बघा</a>');
+    }
+    if (html.length) box.innerHTML = html.join(''); else box.remove();
+  });
+  if (LIVE) { $('live-tag').hidden = false; $('setup').hidden = false; } else $('setup').remove();
+
+  // Live: the first click opens the app in its own tab (login + PIN once); later clicks only tell that open tab
+  // which screen to show (no reload, no PIN again). The app accepts these messages only from our two addresses.
+  const ORIGIN = { s: 'https://nkseduorbit.in', t: 'https://teachingboard-frontend.vercel.app' };
+  function openApp(app, what) {
+    const name = app === 't' ? 'nks-teacher' : 'nks-student';
+    const url = (app === 't' ? T_URL : S_URL) + what;
+    let w = null;
+    try { w = window.open('', name); } catch {}
+    if (!w) { location.href = url; return; }
+    let fresh = false;
+    try { fresh = !w.location.href || w.location.href === 'about:blank'; } catch { fresh = false; }   // our app tab: another site, can't be read
+    if (fresh) w.location.href = what ? url : url.split('?')[0];
+    else w.postMessage({ tbTour: 1, what }, ORIGIN[app]);
+    try { w.focus(); } catch {}
+  }
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[data-app]');
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
+    e.preventDefault();
+    openApp(a.dataset.app, a.dataset.what || '');
+  });
+  // comparison: each cell knows its column name (shown on phones, where the table becomes cards)
+  const heads = [...document.querySelectorAll('.cmp thead th')].map(th => th.textContent.trim());
+  document.querySelectorAll('.cmp tbody tr').forEach(tr => [...tr.children].forEach((td, k) => td.setAttribute('data-l', heads[k] || '')));
+
+  function go(i, fromHash) {
+    i = Math.max(0, Math.min(slides.length - 1, i));
+    if (i === cur) return;
+    const back = i < cur;
+    slides.forEach((s, k) => {
+      s.classList.toggle('back', k < i);
+      if (k === i) {
+        s.classList.remove('on'); void s.offsetWidth;   // restart its animations
+        s.classList.add('on'); s.scrollTop = 0;
+        s.removeAttribute('inert'); s.setAttribute('aria-hidden', 'false');
+      } else { s.classList.remove('on'); s.setAttribute('inert', ''); s.setAttribute('aria-hidden', 'true'); }
+    });
+    [...list.children].forEach((li, k) => {
+      li.classList.toggle('cur', k === i);
+      if (k === cur && cur >= 0) li.classList.add('seen');
+    });
+    list.children[i].scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    cur = i;
+    $('count').textContent = `${i + 1} / ${slides.length}`;
+    $('prev').disabled = i === 0;
+    $('next').textContent = i === slides.length - 1 ? '🙏 धन्यवाद' : 'पुढे ▶';
+    $('next').disabled = i === slides.length - 1;
+    $('prog').style.width = `${(i / (slides.length - 1)) * 100}%`;
+    $('tt').textContent = `${slides[i].dataset.icon} ${slides[i].dataset.title}`;
+    const id = slides[i].dataset.id;
+    if (!fromHash && location.hash.slice(1) !== id) history.replaceState(null, '', (i ? '#' + id : location.pathname + location.search));
+    void back;
+  }
+  const idx = () => Math.max(0, slides.findIndex(s => s.dataset.id === decodeURIComponent(location.hash.slice(1))));
+
+  $('prev').addEventListener('click', () => go(cur - 1));
+  $('next').addEventListener('click', () => go(cur + 1));
+  document.querySelectorAll('[data-go="next"]').forEach(b => b.addEventListener('click', () => go(cur + 1)));
+  window.addEventListener('hashchange', () => go(idx(), true));
+
+  // keyboard + presentation clickers (they send PageDown / PageUp)
+  document.addEventListener('keydown', e => {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    const k = e.key;
+    if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(k) && !(k === 'Enter' && e.target.closest('a,button'))) {
+      if (k === ' ' && e.target.closest('a,button')) return;
+      e.preventDefault(); go(cur + 1);
+    } else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(k)) { e.preventDefault(); go(cur - 1); }
+    else if (k === 'Home') go(0);
+    else if (k === 'End') go(slides.length - 1);
+    else if (k === 'f' || k === 'F') toggleFs();
+    else if (k === 'Escape') closeMenu();
+  });
+
+  // swipe on phones
+  let sx = 0, sy = 0;
+  $('stage').addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+  $('stage').addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) go(cur + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+
+  // full screen (for Google Meet)
+  function toggleFs() {
+    try { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen(); } catch {}
+  }
+  $('fs').addEventListener('click', toggleFs);
+
+  // phone menu
+  const openMenu = () => { $('side').classList.add('open'); $('scrim').classList.add('open'); };
+  function closeMenu() { $('side').classList.remove('open'); $('scrim').classList.remove('open'); }
+  $('menu').addEventListener('click', openMenu);
+  $('scrim').addEventListener('click', closeMenu);
+
+  go(idx(), true);
+})();
+</script>
+</body>
+</html>

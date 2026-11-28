@@ -20,6 +20,7 @@
     { "source": "/book-demo",    "destination": "/teacher-demo.html" },
     { "source": "/teacher-guide", "destination": "/teacher-guide.html" },
     { "source": "/live-demo", "destination": "/live-demo.html" },
+    { "source": "/teacher-tour", "destination": "/teacher-tour.html" },
     { "source": "/exams",        "destination": "/exams/index.html" },
     { "source": "/exams/:slug",  "destination": "/exams/:slug/index.html" },
     { "source": "/student/:path*",  "destination": "/student-app/index.html" },

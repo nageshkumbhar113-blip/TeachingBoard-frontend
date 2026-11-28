@@ -1889,9 +1889,13 @@ const APP = (() => {
     $('btn-back')?.classList.add('hidden');
     _setBottomNavVisible(false);
     window.TEACHER_DASHBOARD?.init?.();
+    // ?tdtab=fee etc. — a teacher-tour link opens that tab (read once, then removed from the address)
+    const linkTab = new URLSearchParams(window.location.search).get('tdtab');
+    if (linkTab) window.history.replaceState({}, '', window.location.pathname);
+    const openLinkTab = () => { if (linkTab) _openTeacherTab(linkTab); };
     if (window.TEACHER_DASHBOARD?.loadDashboard) {
-      TEACHER_DASHBOARD.loadDashboard().catch(err => console.warn('teacher dashboard load failed', err));
-    }
+      TEACHER_DASHBOARD.loadDashboard().catch(err => console.warn('teacher dashboard load failed', err)).finally(openLinkTab);
+    } else openLinkTab();
     _setupPushNotifications('teacher');
   }
 
@@ -3140,11 +3144,68 @@ const APP = (() => {
       return;
     }
 
+    const open = params.get('open');
+    if (open) {
+      window.history.replaceState({}, '', window.location.pathname);
+      await _openFromLink(open, params).catch(err => console.warn('link open failed', err));
+      return;
+    }
+
     if (!quizId || !window.TEST_PLAYER?.startTest) return;
 
     await TEST_PLAYER.startTest(quizId, mode);
     window.history.replaceState({}, '', window.location.pathname);
   }
+
+  // 🎓 Teacher-tour links (owner 2026-11-28): nkseduorbit.in/teacher-tour?live=1 opens one screen of the app on the
+  // presenter's own login — ?open=course[&batch=<class>] | maha | rank | words | me. Uses the app's own buttons.
+  async function _openFromLink(open, params) {
+    const waitFor = async (find, ms = 10000) => {
+      for (const end = Date.now() + ms; Date.now() < end; await new Promise(r => setTimeout(r, 200))) {
+        const v = find();
+        if (v) return v;
+      }
+      return null;
+    };
+    const home = $('screen-home');
+    if (open === 'course') {
+      const want = String(params.get('batch') || '').trim().toLowerCase();
+      const cards = await waitFor(() => { const c = [...document.querySelectorAll('#batch-grid .batch-card')]; return c.length ? c : null; });
+      if (!cards) return;
+      const name = c => (c.querySelector('.batch-name')?.textContent || '').trim().toLowerCase();
+      (want && (cards.find(c => name(c) === want) || cards.find(c => name(c).includes(want))) || cards[0]).click();
+    } else if (open === 'maha' || open === 'rank') {
+      if (open === 'rank' && typeof WEEKLY !== 'undefined') {
+        await waitFor(() => home?.querySelector('.wk-card, .wk-strip-wrap'), 8000);
+        const slide = (await WEEKLY.bannerSlides().catch(() => []))[0];
+        if (slide?.ev) { await WEEKLY.showResult(slide.ev); return; }
+      }
+      const card = await waitFor(() => home?.querySelector('.wk-card, .wk-strip-wrap'));
+      card?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    } else if (open === 'words') {
+      $('bnav-vocab')?.click();
+    } else if (open === 'me') {
+      $('bnav-me')?.click();
+    }
+  }
+
+  function _openTeacherTab(tab) {
+    if (!/^[a-z]+$/.test(String(tab || ''))) return;
+    const btn = document.querySelector(`#screen-teacher-dashboard [data-tdtab="${tab}"]`);
+    if (btn && !btn.classList.contains('hidden')) btn.click();
+  }
+
+  // The tour page sends the next screen to an app tab it opened before, so the app is not loaded again (no PIN
+  // again in the middle of the Meet). Only our two site addresses, only the screen names above — nothing else.
+  const _TOUR_ORIGINS = ['https://nkseduorbit.in', 'https://teachingboard-frontend.vercel.app'];
+  window.addEventListener('message', e => {
+    const d = e.data;
+    if (!_TOUR_ORIGINS.includes(e.origin) || !d || d.tbTour !== 1 || !/^[a-z]+$/.test(String(d.what || ''))) return;
+    if (_dashboardRole === 'teacher') { _openTeacherTab(d.what); return; }
+    if (_isTeacherOrParentMode || !window.__tbBooted || window.TEST_PLAYER?.isActive?.()) return;
+    if (d.what !== 'words' && d.what !== 'me') showScreen('home');
+    _openFromLink(d.what, new URLSearchParams()).catch(err => console.warn('tour open failed', err));
+  });
 
   // ════════════════════════
   // THEME
