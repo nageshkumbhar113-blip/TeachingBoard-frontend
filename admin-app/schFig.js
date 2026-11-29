@@ -157,9 +157,151 @@
     return q1;
   } };
 
-  // lessons: 4थी भूमिती, 7वी क्षेत्रफळ (first in the list so the panel shows it)
+  // two different question kinds on one figure → q1 with q1.pair = q2
+  function pairUp(R, fig, Q, order, icon) {
+    for (let t = 0; t < 12; t++) {
+      const [a, b] = R.pick(order), q1 = Q[a] && Q[a](), q2 = Q[b] && Q[b]();
+      if (!q1 || !q2) continue;
+      q1.q = `${icon} आकृतीवरून प्रश्न (1/2) — ` + q1.q; q2.q = `${icon} आकृतीवरून प्रश्न (2/2) — ` + q2.q;
+      q1.fig = q2.fig = fig; q1.pair = q2;
+      return q1;
+    }
+    return null;
+  }
+
+  // ═════════════ 📊 चित्रालेख: एका चित्रालेखावर 2 प्रश्न (paper: "प्रश्न 74 व 75 साठी सूचना") ═════════════
+  const ICON = {
+    face: (x, y) => `<circle cx="${x}" cy="${y}" r="9" fill="#ffd54f" stroke="#222" stroke-width="1.3"/><circle cx="${x - 3}" cy="${y - 2}" r="1.3" fill="#222"/><circle cx="${x + 3}" cy="${y - 2}" r="1.3" fill="#222"/><path d="M${x - 4},${y + 3} Q${x},${y + 7} ${x + 4},${y + 3}" fill="none" stroke="#222" stroke-width="1.3"/>`,
+    tree: (x, y) => `<rect x="${x - 2}" y="${y + 2}" width="4" height="8" fill="#8d6e63"/><circle cx="${x}" cy="${y - 2}" r="8" fill="#43a047" stroke="#1b5e20" stroke-width="1"/>`,
+    house: (x, y) => `<rect x="${x - 7}" y="${y - 1}" width="14" height="10" fill="#ffcc80" stroke="#222" stroke-width="1.2"/><path d="M${x - 9},${y} L${x},${y - 9} L${x + 9},${y} Z" fill="#e57373" stroke="#222" stroke-width="1.2"/>`,
+    book: (x, y) => `<rect x="${x - 8}" y="${y - 8}" width="16" height="16" rx="1" fill="#64b5f6" stroke="#222" stroke-width="1.2"/><line x1="${x}" y1="${y - 8}" x2="${x}" y2="${y + 8}" stroke="#222" stroke-width="1.2"/>`,
+    sack: (x, y) => `<path d="M${x - 7},${y - 6} Q${x},${y - 11} ${x + 7},${y - 6} L${x + 8},${y + 8} L${x - 8},${y + 8} Z" fill="#d7ccc8" stroke="#222" stroke-width="1.2"/>`,
+    bus: (x, y) => `<rect x="${x - 9}" y="${y - 6}" width="18" height="11" rx="2" fill="#ffb74d" stroke="#222" stroke-width="1.2"/><circle cx="${x - 5}" cy="${y + 6}" r="2.2" fill="#222"/><circle cx="${x + 5}" cy="${y + 6}" r="2.2" fill="#222"/>`,
+    fruit: (x, y) => `<circle cx="${x}" cy="${y + 1}" r="8" fill="#ef5350" stroke="#222" stroke-width="1.2"/><path d="M${x},${y - 7} q3,-4 6,-3" fill="none" stroke="#2e7d32" stroke-width="1.6"/>`,
+  };
+  // [शीर्षक, ओळी, चित्र, काय मोजतो, वाक्य]
+  const PICT = [
+    ['खेळ', ['क्रिकेट', 'कबड्डी', 'खो-खो', 'फुटबॉल', 'हॉकी'], 'face', 'विद्यार्थी', 'एका शाळेत कोणता खेळ किती विद्यार्थी खेळतात ते चित्रालेखात दाखवले आहे.'],
+    ['वाद्य', ['तबला', 'हार्मोनियम', 'बासरी', 'गिटार'], 'face', 'विद्यार्थी', 'संगीत वर्गात वाद्य शिकणारे विद्यार्थी चित्रालेखात दाखवले आहेत.'],
+    ['शाळा', ['ज्ञानदा विद्यालय', 'विद्यानिकेतन', 'जि.प. शाळा', 'साधना विद्यालय'], 'tree', 'झाडे', 'वृक्षारोपण कार्यक्रमात शाळांनी लावलेली झाडे चित्रालेखात दाखवली आहेत.'],
+    ['रेशनकार्ड', ['पांढरे', 'पिवळे', 'केशरी'], 'house', 'घरे', 'एका गावात कोणत्या रंगाचे रेशनकार्ड किती घरांकडे आहे ते चित्रालेखात दाखवले आहे.'],
+    ['वार', ['सोमवार', 'मंगळवार', 'बुधवार', 'गुरुवार', 'शुक्रवार'], 'book', 'पुस्तके', 'वाचनालयातून दररोज दिलेली पुस्तके चित्रालेखात दाखवली आहेत.'],
+    ['शेतकरी', ['रामराव', 'सुदाम', 'गणपत', 'बाळू'], 'sack', 'पोती', 'शेतकऱ्यांनी बाजारात विकलेली धान्याची पोती चित्रालेखात दाखवली आहेत.'],
+    ['गाव', ['शिरूर', 'वडगाव', 'पिंपळगाव', 'नांदगाव', 'केळगाव'], 'bus', 'प्रवासी', 'एका दिवसात प्रत्येक गावातून एस.टी.ने गेलेले प्रवासी चित्रालेखात दाखवले आहेत.'],
+    ['फळ', ['आंबा', 'चिकू', 'पेरू', 'संत्री'], 'fruit', 'डझन', 'एका फळविक्रेत्याने आठवड्यात विकलेली फळे (डझन) चित्रालेखात दाखवली आहेत.'],
+  ];
+  function pictoSvg(title, cats, icon, what, n, sc) {
+    const LW = 136, RH = 30, IW = 24, cols = Math.max(...n.map(Math.ceil)), W = LW + cols * IW + 20, H = (cats.length + 1) * RH + 40;
+    let b = `<rect x="1" y="1" width="${W - 2}" height="${(cats.length + 1) * RH}" fill="#fff" stroke="#222" stroke-width="1.5"/><line x1="${LW}" y1="1" x2="${LW}" y2="${(cats.length + 1) * RH + 1}" stroke="#222" stroke-width="1.5"/>`;
+    b += `<text x="${LW / 2}" y="${RH / 2 + 5}" font-size="14" font-weight="700" text-anchor="middle" ${FONT}>${title}</text><text x="${LW + (W - LW) / 2}" y="${RH / 2 + 5}" font-size="14" font-weight="700" text-anchor="middle" ${FONT}>${what}</text>`;
+    cats.forEach((c, i) => {
+      const y = (i + 1) * RH; b += `<line x1="1" y1="${y}" x2="${W - 1}" y2="${y}" stroke="#222" stroke-width="1"/><text x="8" y="${y + RH / 2 + 5}" font-size="13" ${FONT}>${c}</text>`;
+      const full = Math.floor(n[i]);
+      for (let k = 0; k < full; k++) b += ICON[icon](LW + 14 + k * IW, y + RH / 2);
+      if (n[i] > full) { const x = LW + 14 + full * IW, id = 'h' + i + Math.round(x); b += `<clipPath id="${id}"><rect x="${x - 12}" y="${y}" width="12" height="${RH}"/></clipPath><g clip-path="url(#${id})">${ICON[icon](x, y + RH / 2)}</g>`; }
+    });
+    const sy = (cats.length + 1) * RH + 24;
+    b += `<text x="4" y="${sy}" font-size="13" ${FONT}>प्रमाण: 1</text>${ICON[icon](72, sy - 5)}<text x="86" y="${sy}" font-size="13" ${FONT}>= ${sc} ${what}</text>`;
+    return svg(W, H, b);
+  }
+  T.pictoPair = { name: 'चित्रालेख — एका चित्रालेखावर 2 प्रश्न', gen(R, L, g7) {
+    L = L || 2;
+    const [title, cats0, icon, what, intro] = R.pick(PICT), cats = R.shuffle(cats0).slice(0, R.ri(Math.min(4, cats0.length), cats0.length));
+    // प्रमाण that fits the story (no 3,500 students in a music class): easy → the first ones
+    const SC = { 'विद्यार्थी': [2, 5, 10, 20, 25, 50], 'झाडे': [5, 10, 20, 25, 50, 100], 'घरे': [5, 10, 20, 50, 100], 'पुस्तके': [2, 5, 10, 20], 'पोती': [2, 5, 10, 20, 25], 'प्रवासी': [5, 10, 20, 25, 50], 'डझन': [2, 5, 10, 20] }[what];
+    const sc = R.pick(L === 1 && !g7 ? SC.slice(0, 3) : L === 2 ? SC.slice(1, 5) : SC.slice(2));
+    const half = L >= 2 && sc % 2 === 0 && R.r() < 0.5;   // अर्धे चित्र = अर्धी संख्या
+    const n = cats.map(() => R.ri(1, 7) + (half && R.r() < 0.4 ? 0.5 : 0));
+    if (new Set(n).size < n.length) return null;
+    const fig = pictoSvg(title, cats, icon, what, n, sc), v = i => n[i] * sc, tot = n.reduce((a, b) => a + b, 0) * sc;
+    const pic = x => (x % 1 ? `${Math.floor(x)} पूर्ण व 1 अर्धे` : x) + ' चित्रे';
+    const hi = n.indexOf(Math.max(...n)), lo = n.indexOf(Math.min(...n));
+    const [i, j] = R.shuffle([...cats.keys()]).slice(0, 2);
+    const k4 = cats.length >= 4 ? R.shuffle([...cats.keys()]).slice(0, 4) : null;
+    const halfNote = half ? ` (अर्धे चित्र = ${sc / 2} ${what})` : '';
+    const Q = {
+      row: () => mk(R, { q: `${intro} "${cats[i]}" साठी किती ${what} आहेत?${halfNote}`, a: v(i), w: [n[i], v(i) + sc, Math.max(sc, v(i) - sc), Math.floor(n[i]) * sc], steps: [`${pic(n[i])} × ${sc} = ${v(i)}`] }),
+      total: () => mk(R, { q: `${intro} एकूण ${what} किती?`, a: tot, w: [tot / sc, tot + sc, tot - sc, tot + 2 * sc], step: sc, steps: [`एकूण चित्रे = ${n.reduce((a, b) => a + b, 0)}`, `× ${sc} = ${tot}`] }),
+      diff: () => mk(R, { q: `${intro} "${cats[i]}" आणि "${cats[j]}" यांत किती ${what} चा फरक आहे?`, a: Math.abs(v(i) - v(j)), w: [Math.abs(n[i] - n[j]), v(i) + v(j), Math.abs(v(i) - v(j)) + sc], step: sc, steps: [`चित्रांचा फरक = ${Math.abs(n[i] - n[j])}`, `× ${sc} = ${Math.abs(v(i) - v(j))}`] }),
+      times: () => { const p = R.shuffle([...cats.keys()]).find(a => cats.some((_, b) => b !== a && n[a] % n[b] === 0 && n[a] / n[b] >= 2)); if (p === undefined) return null; const q = [...cats.keys()].find(b => b !== p && n[p] % n[b] === 0 && n[p] / n[b] >= 2); const t = n[p] / n[q];
+        return mk(R, { q: `${intro} "${cats[p]}" च्या ${what}, "${cats[q]}" च्या ${what} च्या किती पट आहेत?`, a: t, fmt: x => x + ' पट', w: [t + 1, t - 1 || t + 2, n[p] + n[q], t * 2], steps: [`${v(p)} ÷ ${v(q)} = ${t}`] }); },
+      most: () => mk(R, { q: `${intro} सर्वांत जास्त आणि सर्वांत कमी ${what} यांतील फरक किती?`, a: v(hi) - v(lo), w: [n[hi] - n[lo], v(hi) + v(lo), v(hi)], step: sc, steps: [`जास्त: ${cats[hi]} = ${v(hi)}, कमी: ${cats[lo]} = ${v(lo)}`, `${v(hi)} − ${v(lo)} = ${v(hi) - v(lo)}`] }),
+      four: () => { if (!k4) return null; const [a, b, c, d] = k4, s1 = v(a) + v(b), s2 = v(c) + v(d); if (s1 === s2) return null;
+        return mk(R, { q: `${intro} "${cats[a]}" व "${cats[b]}" यांच्या एकूण ${what}, "${cats[c]}" व "${cats[d]}" यांच्या एकूण ${what} पेक्षा किती ${s1 > s2 ? 'जास्त' : 'कमी'} आहेत?`, a: Math.abs(s1 - s2), w: [Math.abs(s1 - s2) / sc, s1 + s2, Math.abs(s1 - s2) + sc], step: sc,
+          steps: [`${cats[a]} + ${cats[b]} = ${v(a)} + ${v(b)} = ${s1}`, `${cats[c]} + ${cats[d]} = ${v(c)} + ${v(d)} = ${s2}`, `फरक = ${Math.abs(s1 - s2)}`] }); },
+      draw: () => { const add = R.ri(2, 6) * sc; return mk(R, { q: `${intro} "${cats[i]}" मध्ये आणखी ${add} ${what} वाढले तर त्या ओळीत एकूण किती चित्रे काढावी लागतील?`, a: n[i] + add / sc, fmt: x => x + ' चित्रे', w: [add / sc, n[i] + add / sc + 1, (n[i] + add / sc) * sc], steps: [`आधी ${pic(n[i])}`, `${add} ÷ ${sc} = ${add / sc} चित्रे जास्त`, `एकूण ${n[i] + add / sc} चित्रे`] }); },
+    };
+    const order = L === 1 ? [['row', 'total'], ['row', 'diff'], ['total', 'most']] : L === 2 ? [['row', 'diff'], ['total', 'times'], ['most', 'four'], ['row', 'times'], ['diff', 'total']] : [['four', 'times'], ['draw', 'four'], ['times', 'most'], ['draw', 'total']];
+    return pairUp(R, fig, Q, order, '📊');
+  } };
+
+  // ═════════════ 🕒 घड्याळ: घड्याळे वेगवेगळी (अंक / रोमन / फक्त खुणा / 12-3-6-9) + 2 प्रश्न ═════════════
+  const ROM = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
+  function clockFace(cx, cy, h, m, style, label) {
+    let b = `<circle cx="${cx}" cy="${cy}" r="66" fill="#fff" stroke="#222" stroke-width="3"/>`;
+    for (let i = 1; i <= 60; i++) { const a = i * Math.PI / 30 - Math.PI / 2, big = i % 5 === 0; if (style === 'ticks' || big) b += `<line x1="${(cx + (big ? 56 : 60) * Math.cos(a)).toFixed(1)}" y1="${(cy + (big ? 56 : 60) * Math.sin(a)).toFixed(1)}" x2="${(cx + 64 * Math.cos(a)).toFixed(1)}" y2="${(cy + 64 * Math.sin(a)).toFixed(1)}" stroke="#222" stroke-width="${big ? 2.5 : 1}"/>`; }
+    for (let i = 1; i <= 12; i++) {
+      if (style === 'ticks' || (style === 'quarter' && i % 3)) continue;
+      const a = i * Math.PI / 6 - Math.PI / 2, t = style === 'roman' ? ROM[i] : i;
+      b += `<text x="${(cx + 45 * Math.cos(a)).toFixed(1)}" y="${(cy + 5 + 45 * Math.sin(a)).toFixed(1)}" font-size="${style === 'roman' ? 11 : 14}" text-anchor="middle" font-family="Times New Roman, serif" font-weight="700">${t}</text>`;
+    }
+    const ha = ((h % 12) + m / 60) * Math.PI / 6 - Math.PI / 2, ma = m * Math.PI / 30 - Math.PI / 2;
+    b += `<line x1="${cx}" y1="${cy}" x2="${(cx + 32 * Math.cos(ha)).toFixed(1)}" y2="${(cy + 32 * Math.sin(ha)).toFixed(1)}" stroke="#222" stroke-width="5" stroke-linecap="round"/>`;
+    b += `<line x1="${cx}" y1="${cy}" x2="${(cx + 52 * Math.cos(ma)).toFixed(1)}" y2="${(cy + 52 * Math.sin(ma)).toFixed(1)}" stroke="#222" stroke-width="3" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="4"/>`;
+    if (label) b += `<text x="${cx}" y="${cy + 88}" font-size="14" font-weight="700" text-anchor="middle" ${FONT}>${label}</text>`;
+    return b;
+  }
+  const tm = (h, m) => `${h}:${String(m).padStart(2, '0')}`;
+  const h12 = x => ((x % 12) + 12) % 12 || 12;
+  const addMin = (h, m, d) => { const t = ((h % 12) * 60 + m + d + 720 * 4) % 720; return [h12(Math.floor(t / 60)), t % 60]; };
+  const dur = d => d >= 60 ? `${Math.floor(d / 60)} तास${d % 60 ? ' ' + (d % 60) + ' मिनिटे' : ''}` : d + ' मिनिटे';
+  const sayTime = (h, m) => m === 15 ? `सव्वा ${h}` : m === 30 ? (h === 1 ? 'दीड' : h === 2 ? 'अडीच' : `साडे ${h}`) : m === 45 ? `पावणे ${h12(h + 1)}` : m === 0 ? `${h} वाजले` : tm(h, m);
+  T.clockPair = { name: 'घड्याळ — वेगवेगळी घड्याळे, एका आकृतीवर 2 प्रश्न', gen(R, L, g7) {
+    L = L || 2;
+    const style = R.pick(L === 1 ? ['arabic', 'arabic', 'roman'] : ['arabic', 'roman', 'quarter', 'ticks']);
+    const step = L === 1 && !g7 ? 15 : 5;
+    const h = R.ri(1, 12), m = R.ri(0, 59 / step | 0) * step;
+    const part = R.pick(h >= 6 && h <= 11 ? ['सकाळी'] : h === 12 || h <= 4 ? ['दुपारी'] : ['संध्याकाळी']);
+    const pm = part !== 'सकाळी' && !(part === 'दुपारी' && h === 12) ? 12 : 0;
+    const two = L >= 2 && R.r() < 0.5;
+    const [who, f] = R.pick([['रिया', 1], ['समीर', 0], ['आर्यन', 0], ['सई', 1], ['ओम', 0], ['प्राची', 1]]);
+    const g = (a, b) => f ? a : b;
+    const act = R.pick([[`अभ्यासाला ${g('बसली', 'बसला')}`, 'अभ्यास संपवला'], [`शाळेत ${g('पोहोचली', 'पोहोचला')}`, 'शाळा सुटली'], [`बागेत खेळायला ${g('गेली', 'गेला')}`, `घरी परत ${g('आली', 'आला')}`], ['प्रवास सुरू केला', `गावाला ${g('पोहोचली', 'पोहोचला')}`]]);
+    const d = two ? R.ri(L === 2 ? 3 : 5, L === 2 ? 30 : 60) * 5 : 0, [h2, m2] = addMin(h, m, d);
+    const sw = (hh, mm) => mm % 5 === 0 && mm / 5 >= 1 && mm / 5 <= 12 ? tm(mm / 5, (hh % 12) * 5) : tm(h12(hh + 1), mm);   // काटे उलटे वाचले
+    let fig, intro;
+    if (two) { fig = svg(340, 180, clockFace(80, 76, h, m, style, 'सुरुवात') + clockFace(255, 76, h2, m2, style, 'शेवट')); intro = `${who} ${part} ${act[0]} ती वेळ पहिल्या घड्याळात आणि ${act[1]} ती वेळ दुसऱ्या घड्याळात दाखवली आहे.`; }
+    else { fig = svg(160, 160, clockFace(80, 80, h, m, style)); intro = `आकृतीतील घड्याळ ${part}ची वेळ दाखवते.`; }
+    const after = R.pick([20, 25, 35, 40, 45, 50, 70, 85, 95]), before = R.pick([10, 20, 25, 35, 40, 55]);
+    const [ah, am] = addMin(h, m, after), [bh, bm] = addMin(h, m, -before);
+    const angle = m === 0 ? ({ 3: 'काटकोन', 9: 'काटकोन', 6: 'सरळकोन', 12: 'शून्य कोन (काटे एकावर एक)' })[h] || ([1, 2, 10, 11].includes(h) ? 'लघुकोन' : 'विशालकोन') : null;
+    const Q = {
+      read: () => mk(R, { q: `${intro} घड्याळात किती वाजले आहेत?`, a: m % 15 === 0 && L === 1 ? sayTime(h, m) : tm(h, m), w: m % 15 === 0 && L === 1 ? [sayTime(h12(h + 1), m), sayTime(h, (m + 30) % 60), sayTime(h12(h - 1), m), `${h} वाजले`] : [sw(h, m), tm(h12(h + 1), m), tm(h, (m + 30) % 60), tm(h12(h - 1), m)],
+        steps: ['लहान काटा = तास, मोठा काटा = मिनिटे', `मोठा काटा ${m / 5 || 12} वर → ${m} मिनिटे`, `उत्तर: ${tm(h, m)}`] }),
+      after: () => mk(R, { q: `${two ? 'पहिल्या घड्याळातल्या वेळेनंतर' : intro + ' या वेळेनंतर'} ${dur(after)}नी किती वाजतील?`, a: tm(ah, am), w: [tm(h12(ah + 1), am), tm(ah, (am + 10) % 60), tm(h12(ah - 1), am), tm(...addMin(h, m, -after))], steps: [`${tm(h, m)} + ${dur(after)} = ${tm(ah, am)}`] }),
+      before: () => mk(R, { q: `${intro} ${dur(before)}पूर्वी किती वाजले होते?`, a: tm(bh, bm), w: [tm(...addMin(h, m, before)), tm(h12(bh - 1), bm), tm(bh, (bm + 10) % 60)], steps: [`${tm(h, m)} − ${dur(before)} = ${tm(bh, bm)}`] }),
+      h24: () => mk(R, { q: `${intro} ही वेळ 24 तासांच्या पद्धतीने कशी लिहाल?`, a: tm(h + pm === 24 ? 12 : h + pm, m).padStart(5, '0'), w: [tm(h, m).padStart(5, '0'), tm((h + 12) % 24, m).padStart(5, '0'), tm(h + pm + 1 > 23 ? 1 : h + pm + 1, m).padStart(5, '0'), tm(h + pm === 24 ? 12 : h + pm, (m + 30) % 60).padStart(5, '0')],
+        steps: [part === 'सकाळी' || h === 12 ? 'म.पू. (सकाळ) आणि दुपारचे 12 तसेच लिहितात' : `म.उ. वेळेत 12 मिळवा: ${h} + 12 = ${h + 12}`, `उत्तर: ${tm(h + pm === 24 ? 12 : h + pm, m).padStart(5, '0')}`] }),
+      toHour: () => m && mk(R, { q: `${intro} पुढचा पूर्ण तास (${h12(h + 1)} वाजायला) किती मिनिटे बाकी आहेत?`, a: 60 - m, fmt: v => v + ' मिनिटे', w: [m, 60 - m + 5, Math.abs(60 - m - 5) || 55], steps: [`60 − ${m} = ${60 - m} मिनिटे`] }),
+      angle: () => angle && mk(R, { q: `${intro} दोन्ही काट्यांमध्ये कोणत्या प्रकारचा कोन झाला आहे?`, a: angle, w: ['काटकोन', 'लघुकोन', 'विशालकोन', 'सरळकोन'], steps: ['3 किंवा 9 वाजता काटकोन, 6 वाजता सरळकोन', `${h} वाजता: ${angle}`] }),
+      dur: () => two && mk(R, { q: `${intro} यासाठी किती वेळ लागला?`, a: dur(d), w: [dur(d + 60), dur(Math.abs(d - 5) || d + 10), dur(d + 5), dur(Math.max(5, 60 - d % 60) + Math.floor(d / 60) * 60)], steps: [`${tm(h, m)} ते ${tm(h2, m2)}`, `= ${dur(d)}`] }),
+      end: () => two && mk(R, { q: `${intro} शेवटची वेळ 24 तासांच्या पद्धतीने कोणती?`, a: (() => { const t = (h + pm) * 60 + m + d; return tm(Math.floor(t / 60) % 24, t % 60).padStart(5, '0'); })(),
+        w: [tm(h2, m2).padStart(5, '0'), tm((h2 + 11) % 24 || 12, m2).padStart(5, '0'), tm(h2, (m2 + 5) % 60).padStart(5, '0')], steps: [`सुरुवात ${tm(h, m)} + ${dur(d)}`, 'दुपारी 12 नंतरच्या वेळेत 12 मिळवा'] }),
+      half: () => two && mk(R, { q: `${intro} ${who}ने अर्धा तास आधी सुरुवात केली असती तर किती वेळ लागला असता?`, a: dur(d + 30), w: [dur(d), dur(Math.max(5, d - 30)), dur(d + 60)], steps: [`आधीचा वेळ ${dur(d)}`, `+ 30 मिनिटे = ${dur(d + 30)}`] }),
+    };
+    const order = two ? (L === 2 ? [['read', 'dur'], ['dur', 'after'], ['read', 'end']] : [['dur', 'end'], ['dur', 'half'], ['end', 'half']])
+      : L === 1 ? [['read', 'after'], ['read', 'toHour'], ['read', 'angle']] : [['read', 'h24'], ['after', 'before'], ['h24', 'toHour'], ['read', 'angle'], ['before', 'h24']];
+    return pairUp(R, fig, Q, order, '🕒');
+  } };
+
+  // lessons (first in the list so the panel shows them)
   const add = (exam, sub, lessonStart, key) => { const g = S.GROUPS[exam] && S.GROUPS[exam][sub]; if (!g) return; const row = g.find(([l]) => l.startsWith(lessonStart)); if (row && !row[1].includes(key)) row[1].unshift(key); };
   add(4, 'गणित', 'भूमिती', 'figRect2');
   add(7, 'गणित', 'क्षेत्रफळ', 'figRect2');
-  Object.assign(S.WEIGHT, { figRect2: 4 });   // ≈ 2 places in a 50-question paper = one figure with its 2 questions
+  add(4, 'गणित', 'माहितीचे वाचन', 'pictoPair');
+  add(7, 'गणित', 'सांख्यिकी', 'pictoPair');
+  add(4, 'गणित', 'वेळ व दिनदर्शिका', 'clockPair');
+  add(7, 'बुद्धिमत्ता', 'घड्याळ', 'clockPair');
+  // ≈ 2 places in a 50-question paper = one figure with its 2 questions
+  Object.assign(S.WEIGHT, { figRect2: 4, pictoPair: 4, clockPair: 4 });
 })(this);
