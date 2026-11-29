@@ -586,18 +586,20 @@
     const n = pts.length, conn = pts.map(() => new Array(n).fill(false));
     LS.forEach(L => L.iv.forEach(v => { const on = pts.map((p, i) => i).filter(i => onL(L, pts[i]) && tOf(L, pts[i]) >= v[0] - 1e-5 && tOf(L, pts[i]) <= v[1] + 1e-5); on.forEach(i => on.forEach(j => { if (i !== j) conn[i][j] = true; })); }));
     const cross = (a, b, c) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
-    let tri = 0;
-    for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) if (conn[i][j]) for (let k = j + 1; k < n; k++) if (conn[i][k] && conn[j][k] && Math.abs(cross(pts[i], pts[j], pts[k])) > 1e-4) tri++;
+    let tri = 0; const triA = [];
+    for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) if (conn[i][j]) for (let k = j + 1; k < n; k++) { const cr = Math.abs(cross(pts[i], pts[j], pts[k])); if (conn[i][k] && conn[j][k] && cr > 1e-4) { tri++; triA.push(cr / 2); } }
     const groups = new Map();
     for (let i = 0; i < n; i++) for (let k = i + 1; k < n; k++) { const m = [(pts[i][0] + pts[k][0]) / 2, (pts[i][1] + pts[k][1]) / 2], d = Math.hypot(pts[i][0] - pts[k][0], pts[i][1] - pts[k][1]); const key = [m[0], m[1], d].map(v => Math.round(v * 1e4)).join(','); if (!groups.has(key)) groups.set(key, []); groups.get(key).push([i, k]); }
-    let rect = 0, sq = 0;
+    let rect = 0, sq = 0; const recs = [];
     for (const g of groups.values()) for (let a = 0; a < g.length; a++) for (let b = a + 1; b < g.length; b++) {
       const [i, k] = g[a], [j, l] = g[b];
       if (!(conn[i][j] && conn[j][k] && conn[k][l] && conn[l][i])) continue;
       if (Math.abs(cross(pts[i], pts[j], pts[k])) < 1e-4) continue;
-      rect++; if (Math.abs(Math.hypot(pts[i][0] - pts[j][0], pts[i][1] - pts[j][1]) - Math.hypot(pts[j][0] - pts[k][0], pts[j][1] - pts[k][1])) < 1e-4) sq++;
+      const a1 = Math.hypot(pts[i][0] - pts[j][0], pts[i][1] - pts[j][1]), a2 = Math.hypot(pts[j][0] - pts[k][0], pts[j][1] - pts[k][1]), isSq = Math.abs(a1 - a2) < 1e-4;
+      rect++; if (isSq) sq++;
+      recs.push({ area: a1 * a2, sq: isSq, side: isSq ? a1 : 0, tilt: Math.abs(pts[i][0] - pts[j][0]) > 1e-4 && Math.abs(pts[i][1] - pts[j][1]) > 1e-4 });
     }
-    return { tri, rect, sq };
+    return { tri, rect, sq, triA, recs };
   }
   const COUNT_FAM = {
     // rectangle cut by lines (equal squares or unequal strips), some cells with one or two diagonals
@@ -605,46 +607,80 @@
       const s = [[0, 0, wx[W], 0], [0, H, wx[W], H], ...wx.map(x => [x, 0, x, H]), ...Array.from({ length: H - 1 }, (_, i) => [0, i + 1, wx[W], i + 1])];
       const nd = R.ri(1, L === 1 ? 1 : L === 2 ? 2 : 4);
       for (let d = 0; d < nd; d++) { const cx = R.ri(0, W - 1), cy = R.ri(0, H - 1), both = L >= 2 && R.r() < 0.4; s.push(R.r() < 0.5 ? [wx[cx], cy, wx[cx + 1], cy + 1] : [wx[cx], cy + 1, wx[cx + 1], cy]); if (both) s.push([wx[cx], cy, wx[cx + 1], cy + 1], [wx[cx], cy + 1, wx[cx + 1], cy]); }
-      if (L === 3 && R.r() < 0.4) s.push([0, 0, wx[W], H]);   // one long diagonal over the whole figure
+      const long = L === 3 && R.r() < 0.4; if (long) s.push([0, 0, wx[W], H]);   // one long diagonal over the whole figure
+      const cell = new Map(); s.slice(4 + (W - 1) + (H - 1)).forEach(([a, b, c, d]) => { if (long && a === 0 && b === 0 && c === wx[W] && d === H) return; const k = Math.min(a, c) + ',' + Math.min(b, d); if (!cell.has(k)) cell.set(k, new Set()); cell.get(k).add((c - a) * (d - b) > 0 ? 'd' : 'u'); });
+      s.meta = { V: W + 1, H: H + 1, one: [...cell.values()].filter(x => x.size === 1).length, X: [...cell.values()].filter(x => x.size === 2).length };
       return s; },
     // triangle with lines from the top to the base, and lines across
     fan: (R, L) => { const s = [[0, 0, -4, 4], [0, 0, 4, 4], [-4, 4, 4, 4]], xs = R.shuffle([-3, -2, -1, 0, 1, 2, 3]).slice(0, R.ri(1, L === 1 ? 2 : 3));
-      xs.forEach(x => s.push([0, 0, x, 4])); const hs = R.shuffle([1, 2, 3]).slice(0, L === 1 ? R.ri(0, 1) : R.ri(1, 2)); hs.forEach(y => s.push([-y, y, y, y])); return s; },
+      xs.forEach(x => s.push([0, 0, x, 4])); const hs = R.shuffle([1, 2, 3]).slice(0, L === 1 ? R.ri(0, 1) : R.ri(1, 2)); hs.forEach(y => s.push([-y, y, y, y])); s.meta = { n: xs.length + 2, layers: hs.length + 1 }; return s; },
     // rectangle / square with diagonals, middle lines, the diamond joining the middles
     rectX: (R, L) => { const W = R.pick([2, 4]), H = 2, s = [[0, 0, W, 0], [W, 0, W, H], [W, H, 0, H], [0, H, 0, 0]], o = R.shuffle(['d1', 'd2', 'mv', 'mh', 'dia']).slice(0, L === 1 ? 2 : L === 2 ? 3 : 4);
       if (o.includes('d1')) s.push([0, 0, W, H]); if (o.includes('d2')) s.push([W, 0, 0, H]); if (o.includes('mv')) s.push([W / 2, 0, W / 2, H]); if (o.includes('mh')) s.push([0, 1, W, 1]);
-      if (o.includes('dia')) s.push([W / 2, 0, W, 1], [W, 1, W / 2, H], [W / 2, H, 0, 1], [0, 1, W / 2, 0]); return s; },
+      if (o.includes('dia')) s.push([W / 2, 0, W, 1], [W, 1, W / 2, H], [W / 2, H, 0, 1], [0, 1, W / 2, 0]);
+      s.meta = { V: 2 + (o.includes('mv') ? 1 : 0), H: 2 + (o.includes('mh') ? 1 : 0), o }; return s; },
     // triangle with the triangle of its middles, medians
     // (not a right angle at the top: no tilted squares hidden in it)
     triMid: (R, L) => { const s = [[0, 5, 8, 5], [8, 5, 3, 0], [3, 0, 0, 5]], o = R.shuffle(['m1', 'm2', 'm3', 'med', 'h']).slice(0, L === 1 ? 2 : L === 2 ? 3 : 4);
-      if (o.includes('m1')) s.push([1.5, 2.5, 5.5, 2.5]); if (o.includes('m2')) s.push([1.5, 2.5, 4, 5]); if (o.includes('m3')) s.push([5.5, 2.5, 4, 5]); if (o.includes('med')) s.push([3, 0, 4, 5]); if (o.includes('h')) s.push([0.75, 3.75, 6.75, 3.75]); return s; },
+      if (o.includes('m1')) s.push([1.5, 2.5, 5.5, 2.5]); if (o.includes('m2')) s.push([1.5, 2.5, 4, 5]); if (o.includes('m3')) s.push([5.5, 2.5, 4, 5]); if (o.includes('med')) s.push([3, 0, 4, 5]); if (o.includes('h')) s.push([0.75, 3.75, 6.75, 3.75]); s.meta = { o }; return s; },
     // a house: rectangle + roof
     house: (R, L) => { const s = [[0, 2, 4, 2], [4, 2, 4, 6], [4, 6, 0, 6], [0, 6, 0, 2], [0, 2, 2, 0.5], [2, 0.5, 4, 2]], o = R.shuffle(['mid', 'd1', 'd2', 'mh', 'roofMid']).slice(0, L === 1 ? 1 : L === 2 ? 2 : 3);
-      if (o.includes('mid')) s.push([2, 0.5, 2, 6]); if (o.includes('d1')) s.push([0, 2, 4, 6]); if (o.includes('d2')) s.push([4, 2, 0, 6]); if (o.includes('mh')) s.push([0, 4, 4, 4]); if (o.includes('roofMid')) s.push([1, 1.25, 3, 1.25]); return s; },
+      if (o.includes('mid')) s.push([2, 0.5, 2, 6]); if (o.includes('d1')) s.push([0, 2, 4, 6]); if (o.includes('d2')) s.push([4, 2, 0, 6]); if (o.includes('mh')) s.push([0, 4, 4, 4]); if (o.includes('roofMid')) s.push([1, 1.25, 3, 1.25]); s.meta = { V: 2 + (o.includes('mid') ? 1 : 0), H: 2 + (o.includes('mh') ? 1 : 0), o }; return s; },
   };
   T.countPair = { name: 'आकृती मोजणी — किती त्रिकोण / आयत / चौरस (एका आकृतीवर 2 प्रश्न)', gen(R, L, g7) {
     L = L || 2;
     const lim = [0, 12, 24, 44][L];
     for (let t = 0; t < 30; t++) {
       const fam = R.pick(L === 1 ? ['grid', 'fan', 'rectX', 'triMid', 'house'] : ['grid', 'grid', 'fan', 'rectX', 'triMid', 'house']);
-      let segs = COUNT_FAM[fam](R, L);
+      let segs = COUNT_FAM[fam](R, L); const meta = { ...segs.meta };
       // turn / mirror (the count does not change, the picture does)
       const fx = R.r() < 0.5, fy = fam !== 'house' && R.r() < 0.4, sw = (fam === 'grid' || fam === 'rectX') && R.r() < 0.3;
       segs = segs.map(([a, b, c, d]) => { let p = [a, b, c, d]; if (sw) p = [b, a, d, c]; if (fx) p = [-p[0], p[1], -p[2], p[3]]; if (fy) p = [p[0], -p[1], p[2], -p[3]]; return p; });
+      if (sw && meta.V) [meta.V, meta.H] = [meta.H, meta.V];
       const c = countFig(segs);
       if (c.tri > lim || c.rect > lim || c.tri + c.rect < 3) continue;
+      // "remove the red line": only when it changes the triangles (the figure then shows that line in red)
+      const c2 = countFig(segs.slice(0, -1)), redLine = c.tri >= 3 && c2.tri < c.tri && c2.tri >= 1 && R.r() < (fam === 'fan' || fam === 'triMid' ? 0.9 : 0.35);
       const xs = segs.flatMap(s => [s[0], s[2]]), ys = segs.flatMap(s => [s[1], s[3]]), x0 = Math.min(...xs), y0 = Math.min(...ys), sc = Math.min(240 / ((Math.max(...xs) - x0) || 1), 170 / ((Math.max(...ys) - y0) || 1));
       const X = x => 14 + (x - x0) * sc, Y = y => 14 + (y - y0) * sc;
-      const fig = svg(Math.ceil(28 + (Math.max(...xs) - x0) * sc), Math.ceil(28 + (Math.max(...ys) - y0) * sc), segs.map(([a, b, cc, d]) => `<line x1="${X(a).toFixed(1)}" y1="${Y(b).toFixed(1)}" x2="${X(cc).toFixed(1)}" y2="${Y(d).toFixed(1)}" stroke="#222" stroke-width="2.4" stroke-linecap="round"/>`).join(''));
+      const fig = svg(Math.ceil(28 + (Math.max(...xs) - x0) * sc), Math.ceil(28 + (Math.max(...ys) - y0) * sc), segs.map(([a, b, cc, d], i) => `<line x1="${X(a).toFixed(1)}" y1="${Y(b).toFixed(1)}" x2="${X(cc).toFixed(1)}" y2="${Y(d).toFixed(1)}" stroke="${redLine && i === segs.length - 1 ? '#d32f2f' : '#222'}" stroke-width="${redLine && i === segs.length - 1 ? 3.2 : 2.4}" stroke-linecap="round"/>`).join(''));
       const hint = { tri: 'एकेक लहान त्रिकोण मोजा, मग दोन-दोन, तीन-तीन भाग मिळून होणारे मोठे त्रिकोण; प्रत्येक बाजू काढलेल्या रेषेवरच हवी', rect: 'आडव्या व उभ्या रेषांच्या जोड्या निवडा: प्रत्येक जोडी एक आयत देते (चौरसही आयतच)', sq: 'लहान चौरस, मग 2 × 2 चे, 3 × 3 चे … असे मोजा' };
       const near = a => [a + 1, Math.max(1, a - 1), a + 2, a + 3, Math.max(1, a - 2)];
+      // ── युक्ती (quick way) for this very figure: a formula only when it gives the counted answer, else "आकारानुसार" ──
+      const C2 = k => k * (k - 1) / 2;
+      // a triangle with lines only from the top and only across = the same पंखा rule
+      const F = fam === 'fan' ? meta : fam === 'triMid' && !meta.o.includes('m2') && !meta.o.includes('m3') ? { n: 2 + (meta.o.includes('med') ? 1 : 0), layers: 1 + (meta.o.includes('m1') ? 1 : 0) + (meta.o.includes('h') ? 1 : 0) } : null;
+      const bySize = list => { const m = new Map(); list.forEach(v => { const k = Math.round(v * 1e3); m.set(k, (m.get(k) || 0) + 1); }); return [...m.entries()].sort((a, b) => a[0] - b[0]).map(e => e[1]); };
+      const sizeLine = (list, what) => { const g = bySize(list); return g.length > 1 ? `आकारानुसार (लहान → मोठे) मोजा: ${g.join(' + ')} = ${list.length} ${what}` : `सगळे ${what} एकाच आकाराचे: ${list.length}`; };
+      const triTrick = () => {
+        if (F && C2(F.n) * F.layers === c.tri) return [`युक्ती: शिरोबिंदूपासून तळाला जाणाऱ्या रेषा मोजा (दोन बाजू धरून) = ${F.n}`, `एका थरात त्रिकोण = ${F.n} × ${F.n - 1} ÷ 2 = ${C2(F.n)}`, F.layers > 1 ? `आडव्या रेषांमुळे ${F.layers} थर → ${C2(F.n)} × ${F.layers} = ${c.tri}` : `उत्तर ${c.tri}`];
+        if (fam === 'grid' && meta.one * 2 + meta.X * 8 === c.tri) return ['युक्ती: एक कर्ण असलेल्या खोलीत 2 त्रिकोण; दोन्ही कर्ण (×) असलेल्या खोलीत 8 (4 लहान + 4 अर्धे)', `${meta.one ? meta.one + ' × 2' : ''}${meta.one && meta.X ? ' + ' : ''}${meta.X ? meta.X + ' × 8' : ''} = ${c.tri}`];
+        if (fam === 'rectX' && c.tri === 8 && meta.o.includes('d1') && meta.o.includes('d2')) return ['युक्ती: दोन्ही कर्ण असलेल्या आयतात नेहमी 8 त्रिकोण (4 लहान + कर्णाने केलेले 4 अर्धे)', `उत्तर ${c.tri}`];
+        if (fam === 'rectX' && c.tri === 16 && meta.o.includes('d1') && meta.o.includes('d2') && meta.V === 3 && meta.H === 3 && !meta.o.includes('dia')) return ['युक्ती: कर्ण + दोन्ही मधल्या रेषा = नेहमी 16 त्रिकोण', sizeLine(c.triA, 'त्रिकोण')];
+        if (fam === 'triMid' && c.tri === 5) return ['युक्ती: बाजूंचे मध्यबिंदू जोडले की 4 लहान + 1 मोठा = 5 त्रिकोण', `उत्तर ${c.tri}`];
+        return [hint.tri, sizeLine(c.triA, 'त्रिकोण')];
+      };
+      const rectTrick = () => {
+        const ax = c.recs.filter(r => !r.tilt).length, tl = c.rect - ax;
+        if (meta.V && C2(meta.V) * C2(meta.H) === ax && ax) return [`युक्ती: उभ्या रेषा ${meta.V} → जोड्या ${meta.V} × ${meta.V - 1} ÷ 2 = ${C2(meta.V)}`, `आडव्या रेषा ${meta.H} → जोड्या ${meta.H} × ${meta.H - 1} ÷ 2 = ${C2(meta.H)}`, `एक उभी जोडी + एक आडवी जोडी = एक आयत → ${C2(meta.V)} × ${C2(meta.H)} = ${ax}`, tl ? `+ तिरके चौरस ${tl} (समभुज चौकोनामुळे) = ${c.rect}` : `उत्तर ${c.rect}${c.sq ? ` (त्यांपैकी ${c.sq} चौरस)` : ''}`];
+        return [hint.rect, sizeLine(c.recs.map(r => r.area), 'आयत')];
+      };
+      const sqTrick = () => { const s2 = c.recs.filter(r => r.sq), tl = s2.filter(r => r.tilt).length, st = s2.filter(r => !r.tilt);
+        const g = bySize(st.map(r => r.side)); return ['युक्ती: लहान चौरस, मग 2 × 2 चे, 3 × 3 चे … असे आकारानुसार मोजा', `सरळ चौरस: ${g.length > 1 ? g.join(' + ') + ' = ' : ''}${st.length}${tl ? `; तिरके चौरस ${tl} (विसरू नका!)` : ''}`, `एकूण ${c.sq}`]; };
+      const lessTrick = () => {
+        const last = segs[segs.length - 1], hor = Math.abs(last[1] - last[3]) < 1e-6 && !sw;
+        if (F && hor && C2(F.n) * (F.layers - 1) === c2.tri) return [`आत्ता ${F.layers} थर × ${C2(F.n)} = ${c.tri} त्रिकोण`, `लाल आडवी रेषा काढली की ${F.layers - 1} थर उरतात`, `${C2(F.n)} × ${F.layers - 1} = ${c2.tri}`];
+        if (F && !hor && C2(F.n - 1) * F.layers === c2.tri) return [`शिरोबिंदूपासूनची एक रेषा कमी: ${F.n - 1} रेषा → ${F.n - 1} × ${F.n - 2} ÷ 2 = ${C2(F.n - 1)}`, F.layers > 1 ? `${F.layers} थर → ${C2(F.n - 1)} × ${F.layers} = ${c2.tri}` : `उत्तर ${c2.tri}`];
+        return ['लाल रेषा नसलेली आकृती डोळ्यासमोर आणा; त्या रेषेवर बाजू असलेले त्रिकोण आता मोडतात', sizeLine(c2.triA, 'त्रिकोण'), `${c.tri} पैकी ${c.tri - c2.tri} मोडले → उत्तर ${c2.tri}`];
+      };
       const Q = {
-        tri: () => c.tri >= 2 && mk(R, { q: 'खालील आकृतीत एकूण किती त्रिकोण आहेत?', a: c.tri, w: [...near(c.tri), c.rect].filter(v => v !== c.tri), steps: [hint.tri, `एकूण त्रिकोण = ${c.tri}`] }),
-        rect: () => c.rect >= 2 && mk(R, { q: 'खालील आकृतीत एकूण किती आयत आहेत? (चौरसही आयतच मोजा)', a: c.rect, w: [...near(c.rect), c.rect - c.sq || c.rect + 4].filter(v => v !== c.rect), steps: [hint.rect, `एकूण आयत = ${c.rect}${c.sq ? ` (त्यांपैकी ${c.sq} चौरस)` : ''}`] }),
-        sq: () => c.sq >= 2 && c.sq < c.rect && mk(R, { q: 'खालील आकृतीत एकूण किती चौरस आहेत?', a: c.sq, w: [c.rect, ...near(c.sq)].filter(v => v !== c.sq), steps: [hint.sq, `एकूण चौरस = ${c.sq}`] }),
+        less: () => redLine && mk(R, { q: 'खालील आकृतीतील लाल रेषा काढून टाकली तर किती त्रिकोण उरतील?', a: c2.tri, w: [c.tri, ...near(c2.tri), c.tri - c2.tri].filter(v => v !== c2.tri), steps: lessTrick() }),
+        tri: () => c.tri >= 2 && mk(R, { q: `खालील आकृतीत एकूण किती त्रिकोण आहेत?${redLine ? ' (लाल रेषाही धरून)' : ''}`, a: c.tri, w: [...near(c.tri), c.rect].filter(v => v !== c.tri), steps: triTrick() }),
+        rect: () => c.rect >= 2 && mk(R, { q: 'खालील आकृतीत एकूण किती आयत आहेत? (चौरसही आयतच मोजा)', a: c.rect, w: [...near(c.rect), c.rect - c.sq || c.rect + 4].filter(v => v !== c.rect), steps: rectTrick() }),
+        sq: () => c.sq >= 2 && c.sq < c.rect && mk(R, { q: 'खालील आकृतीत एकूण किती चौरस आहेत?', a: c.sq, w: [c.rect, ...near(c.sq)].filter(v => v !== c.sq), steps: sqTrick() }),
         more: () => c.tri && c.rect && c.tri !== c.rect && mk(R, { q: `खालील आकृतीत त्रिकोण आणि आयत (चौरसांसह) यांच्या संख्येत किती फरक आहे?`, a: Math.abs(c.tri - c.rect), w: [c.tri + c.rect, ...near(Math.abs(c.tri - c.rect))].filter(v => v !== Math.abs(c.tri - c.rect)), steps: [`त्रिकोण ${c.tri}, आयत ${c.rect}`, `फरक = ${Math.abs(c.tri - c.rect)}`] }),
       };
-      const q = pairUp(R, fig, Q, [['tri', 'rect'], ['rect', 'sq'], ['tri', 'sq'], ...(L === 3 ? [['tri', 'more'], ['sq', 'more']] : [])], '🔺');
+      const q = pairUp(R, fig, Q, redLine ? [['tri', 'less']] : [['tri', 'rect'], ['rect', 'sq'], ['tri', 'sq'], ...(L === 3 ? [['tri', 'more'], ['sq', 'more']] : [])], '🔺');
       if (q) { q.cnt = c; return q; }
     }
     return null;
