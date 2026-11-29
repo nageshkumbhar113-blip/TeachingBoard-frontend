@@ -149,8 +149,9 @@ const _ORD = { 1: '1ली', 2: '2री', 3: '3री', 4: '4थी' };
     clearInterval(deskTimer);
     const kept = JSON.parse(ls.get('nks_team_desk') || 'null');
     if (kept) drawHome(kept, true); else shell('<p class="empty">⏳ उघडत आहे…</p>', 'आजचं काम');
-    const [d, tp] = await Promise.all([crm('/crm/desk/home'), crm('/crm/templates').catch(() => null)]);
+    const [d, tp, one] = await Promise.all([crm('/crm/desk/home'), crm('/crm/templates').catch(() => null), crm('/crm/list?list=one').catch(() => null)]);
     if (Array.isArray(tp) && tp.length) tpls = tp;
+    if (Array.isArray(one)) d.one = one;
     desk = d; ls.set('nks_team_desk', JSON.stringify(d));
     if (tab === 'home' && !queue) drawHome(d, false);
     setTimeout(setupPush, 2000);   // after the screen settles (asking at once crashes some Android phones)
@@ -169,6 +170,7 @@ const _ORD = { 1: '1ली', 2: '2री', 3: '3री', 4: '4थी' };
         <span>${d.tStuck.slice(0, 3).map(x => esc((x.name || 'शिक्षक') + ' — ' + (x.why || x.stage || ''))).join(' · ')}</span></button>` : ''}
       ${d.meet && d.meet.teachers ? `<button type="button" class="dk-alert t" data-go="teacher"><b>📅 रविवार Live Demo — ${d.meet.booked} शिक्षक बुक</b>
         <span>${esc(d.meet.when || '')} · ${d.meet.teachers} पैकी · यादीत "📅 Demo बुक"</span></button>` : ''}
+      ${oneCard(d.one)}
       <button type="button" class="dk-today" data-go="list">
         <span class="dk-top"><span>🎯 आजचं काम</span><b>${day.done}/${day.total}</b></span>
         <span class="dk-prog"><i style="width:${day.total ? day.done / day.total * 100 : 0}%"></i></span>
@@ -191,7 +193,39 @@ const _ORD = { 1: '1ली', 2: '2री', 3: '3री', 4: '4थी' };
       if (g === 'q') { tab = 'q'; return route(); }
       if (g === 'mt') return mtQueue();
       if (g === 'teacher') return teacherList();
+      if (g === 'one') return oneList();
     });
+  }
+  // 📞 1-to-1 demo (owner 2026-11-29): today's / the coming booked times — WhatsApp video call, then ✅ / 📵 / ❌
+  function oneCard(rows) {
+    const b = (rows || []).filter(r => r.status === 'booked');
+    if (!b.length) return '';
+    const today = new Date().toDateString(), t = b.filter(r => new Date(r.at).toDateString() === today), nx = b[0];
+    return `<button type="button" class="dk-alert t" data-go="one"><b>📞 1-to-1 Demo — आज ${t.length} · एकूण ${b.length}</b>
+      <span>▶ पुढचा: ${esc(nx.when)} · ${esc(nx.name || 'शिक्षक')}</span></button>`;
+  }
+  async function oneList() {
+    const rows = await crm('/crm/list?list=one').catch(e => { toast(e.message, true); return null; });
+    if (!rows) return;
+    const ST = { booked: '🕒 बुक', done: '✅ झाला', noans: '📵 उचलला नाही', cancel: '❌ रद्द', old: '↪️ वेळ बदलली' };
+    shell(rows.length ? rows.map(r => `<div class="box" style="margin-bottom:10px">
+        <h3 style="margin:0 0 4px">${esc(r.when)} · ${ST[r.status] || ''}</h3>
+        <p class="mt" style="margin:0 0 8px"><b>${esc(r.name || '—')}</b>${r.school ? ' · ' + esc(r.school) : ''}${r.village ? ', ' + esc(r.village) : ''}${r.course ? ' · ' + esc(r.course) : ''}${r.students ? ' · 👨‍🎓 ' + esc(r.students) : ''}${r.code ? ' · Code ' + esc(r.code) + (r.login ? ' ✅ login' : ' ❌ login नाही') : ''}</p>
+        <div style="display:flex;flex-wrap:wrap;gap:6px">
+          ${r.mobile ? `<a class="btn pri" href="https://wa.me/91${esc(r.mobile)}" target="_blank" rel="noopener">💬 WhatsApp → 📹 video call</a><a class="btn" href="tel:+91${esc(r.mobile)}">📞 Call</a>` : ''}
+          ${r.status === 'booked' ? `<button type="button" class="btn" data-one="done" data-g="${esc(r.gid)}">✅ झाला</button><button type="button" class="btn" data-one="noans" data-g="${esc(r.gid)}">📵 उचलला नाही</button><button type="button" class="btn" data-one="cancel" data-g="${esc(r.gid)}">❌ रद्द</button>` : ''}
+          <button type="button" class="btn" data-card="${esc(r.gid)}">📋 माहिती</button>
+        </div></div>`).join('') : '<p class="empty">अजून कोणी 1-to-1 demo बुक केला नाही</p>',
+      '📞 1-to-1 Demo', `${rows.filter(r => r.status === 'booked').length} बुक · WhatsApp video call`);
+    app.querySelectorAll('[data-one]').forEach(b => b.onclick = async () => {
+      b.disabled = true;
+      try {
+        await crm(`/crm/lead/${b.dataset.g}/one`, { action: b.dataset.one });
+        toast(b.dataset.one === 'done' ? '✅ झाला — शिक्षकाला 3 प्रश्न गेले' : b.dataset.one === 'noans' ? '📵 शिक्षकाला नवी वेळ निवडायला सांगितलं' : '❌ रद्द झाला');
+        oneList();
+      } catch (e) { b.disabled = false; toast(e.message, true); }
+    });
+    app.querySelectorAll('[data-card]').forEach(b => b.onclick = () => { queue = null; openCard(b.dataset.card); });
   }
   // 👩‍🏫 the teachers, numbered (owner 2026-11-27: one after another the same teachers kept coming) — tap a number to
   // open that teacher; after the card the list comes back

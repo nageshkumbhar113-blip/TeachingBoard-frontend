@@ -453,6 +453,47 @@ const _ORD = { 1: '1ली', 2: '2री', 3: '3री', 4: '4थी' };
     if (which === 'check') return _panelCheck(box);
     if (which === 'desk') return _panelDesk(box);
   }
+  // 📞 1-to-1 demo (owner 2026-11-29): who booked which time (today on) + ✅ / 📵 / ❌, and the times teachers can pick
+  const DOW = ['रवि', 'सोम', 'मंगळ', 'बुध', 'गुरु', 'शुक्र', 'शनि'];
+  const hhmm = (h, m) => String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0');
+  async function _oneBox(el) {
+    if (!el) return;
+    let rows, c;
+    try { [rows, c] = await Promise.all([_call('/crm/list?list=one'), _call('/crm/one-cfg')]); } catch (e) { el.innerHTML = '<h4>📞 1-to-1 Demo</h4><p class="crm-meta">⚠️ ' + esc(e.message) + '</p>'; return; }
+    const ST = { booked: '🕒 बुक', done: '✅ झाला', noans: '📵 उचलला नाही', cancel: '❌ रद्द', old: '↪️ वेळ बदलली' };
+    el.innerHTML = `<h4>📞 1-to-1 Demo — आजपासून ${rows.filter(r => r.status === 'booked').length} बुक</h4>
+      ${rows.length ? rows.map(r => `<div class="crm-row-mini"><b>${esc(r.when)}</b> · ${esc(r.name || '—')}${r.school ? ' · ' + esc(r.school) : ''}${r.village ? ', ' + esc(r.village) : ''}${r.course ? ' · ' + esc(r.course) : ''}${r.code ? ' · ' + esc(r.code) + (r.login ? ' ✅ login' : ' ❌ login नाही') : ''} · ${ST[r.status] || esc(r.status || '')}
+        ${r.mobile ? `<a class="admin-btn-secondary" target="_blank" rel="noopener" href="https://wa.me/91${esc(r.mobile)}">💬 WhatsApp (video call)</a> <a class="admin-btn-secondary" href="tel:+91${esc(r.mobile)}">📞</a>` : ''}
+        ${r.status === 'booked' ? `<button type="button" class="admin-btn-primary" data-one="done" data-g="${esc(r.gid)}">✅ झाला</button> <button type="button" class="admin-btn-secondary" data-one="noans" data-g="${esc(r.gid)}">📵 उचलला नाही</button> <button type="button" class="admin-btn-secondary" data-one="cancel" data-g="${esc(r.gid)}">❌ रद्द</button>` : ''}</div>`).join('') : '<p class="crm-meta">अजून कोणी बुक केलं नाही.</p>'}
+      <details style="margin-top:8px"><summary>⚙️ 1-to-1 वेळा (शिक्षक या वेळा निवडतात)</summary>
+        <div class="crm-rules">
+          <label><input type="checkbox" id="one-on" ${c.on ? 'checked' : ''}> 1-to-1 चालू</label>
+          <label>एक demo (मिनिटं)<input class="admin-input" id="one-mins" type="number" min="5" max="120" value="${c.mins}"></label>
+          <label>मध्ये gap (मिनिटं)<input class="admin-input" id="one-gap" type="number" min="0" max="120" value="${c.gap}"></label>
+          <label>एका वेळी किती calls<input class="admin-input" id="one-seats" type="number" min="1" max="10" value="${c.seats}"></label>
+          <label>पुढचे किती दिवस<input class="admin-input" id="one-ahead" type="number" min="1" max="30" value="${c.ahead}"></label>
+          <label>आत्तापासून किमान (मिनिटं)<input class="admin-input" id="one-lead" type="number" min="0" max="1440" value="${c.minLead}"></label>
+          <label>वेळा (उदा. 11:00-13:00, 17:00-20:00)<input class="admin-input" id="one-win" value="${esc((c.windows || []).map(w => hhmm(w[0], w[1]) + '-' + hhmm(w[2], w[3])).join(', '))}"></label>
+          <div><span class="crm-meta">दिवस:</span> ${DOW.map((n, i) => `<label style="display:inline-flex;gap:4px;margin-right:8px"><input type="checkbox" class="one-dow" value="${i}" ${(c.days || []).includes(i) ? 'checked' : ''}>${n}</label>`).join('')}</div>
+        </div>
+        <div class="crm-acts"><button type="button" class="admin-btn-primary" id="one-save">💾 वेळा Save</button></div>
+      </details>`;
+    el.querySelectorAll('[data-one]').forEach(b => b.onclick = async () => {
+      b.disabled = true;
+      try { await _call(`/crm/lead/${b.dataset.g}/one`, { action: b.dataset.one }); APP.toast(b.dataset.one === 'done' ? '✅ झाला — शिक्षकाला 3 प्रश्न गेले' : b.dataset.one === 'noans' ? '📵 शिक्षकाला नवी वेळ निवडायला सांगितलं' : '❌ रद्द', 'success'); _oneBox(el); }
+      catch (e) { b.disabled = false; APP.toast(e.message, 'error'); }
+    });
+    $('one-save').onclick = async () => {
+      const windows = String($('one-win').value || '').split(',').map(x => x.trim()).filter(Boolean).map(x => {
+        const m = x.match(/^(\d{1,2}):(\d{2})\s*-\s*(\d{1,2}):(\d{2})$/); return m ? [+m[1], +m[2], +m[3], +m[4]] : null; });
+      if (!windows.length || windows.some(w => !w)) { APP.toast('वेळा अशा लिहा: 11:00-13:00, 17:00-20:00', 'error'); return; }
+      try {
+        await _call('/crm/one-cfg', { on: $('one-on').checked, mins: $('one-mins').value, gap: $('one-gap').value, seats: $('one-seats').value, ahead: $('one-ahead').value, minLead: $('one-lead').value,
+          windows, days: [...el.querySelectorAll('.one-dow:checked')].map(x => +x.value) });
+        APP.toast('⚙️ 1-to-1 वेळा save झाल्या', 'success'); _oneBox(el);
+      } catch (e) { APP.toast(e.message, 'error'); }
+    };
+  }
   // 🛡️ the call desk (wa-worker/src/desk.js): how the team is doing today, what brings payments, why families go
   async function _panelDesk(box, day) {
     let d;
@@ -468,6 +509,7 @@ const _ORD = { 1: '1ली', 2: '2री', 3: '3री', 4: '4थी' };
       </tbody></table></div>
       ${(d.approvals || []).length ? '<h4>🎁 सूट परवानगी</h4>' + d.approvals.map(a => `<div class="crm-row-mini"><b>${a.pct}%</b> · ${esc(a.gid)} · ${esc(a.by)}${a.why ? ' — ' + esc(a.why) : ''} <button type="button" class="admin-btn-primary" data-ok="${esc(a.gid)}" data-p="${a.pct}">✓ द्या (3 तास)</button> <button type="button" class="admin-btn-secondary" data-no="${esc(a.gid)}">✗ नाही</button></div>`).join('') : ''}
       ${d.meet ? `<h4>📅 रविवार Live Demo — ${esc(d.meet.when || '')}: ${d.meet.booked} बुक / ${d.meet.teachers} शिक्षक</h4>` + (d.meet.list || []).map(x => `<div class="crm-row-mini">${esc(x.name || '—')} · ${esc(x.school || '')}${x.village ? ', ' + esc(x.village) : ''}${x.district ? ' (' + esc(x.district) + ')' : ''} · 👨‍🎓 ${esc(x.students || '?')}${x.mobile ? ' · 📞 ' + esc(x.mobile) : ''}</div>`).join('') : ''}
+      <div id="dk-one"><h4>📞 1-to-1 Demo</h4><p class="crm-meta">⏳ उघडत आहे…</p></div>
       ${(d.teachers || []).length ? '<h4>👩‍🏫 Team ने पाठवलेले शिक्षक</h4>' + d.teachers.map(x => `<div class="crm-row-mini">${esc(x.name || '—')} · 📞 ${esc(x.mobile || '')}${x.fwd ? ' · ' + esc(x.fwd.by) + (x.fwd.note ? ' — "' + esc(x.fwd.note) + '"' : '') : ''} <a class="admin-btn-secondary" href="tel:+91${esc(x.mobile || '')}">📞</a> <a class="admin-btn-secondary" target="_blank" rel="noopener" href="https://wa.me/91${esc(x.mobile || '')}?text=${encodeURIComponent('नमस्कार 🙏 NKs EduOrbit कडून. शिक्षकांसाठी demo 👇\nhttps://nkseduorbit.in/book-demo?src=team')}">🎬 Demo link</a></div>`).join('') : ''}
       <h4>📣 कुठून आले → pay</h4>
       <div style="overflow-x:auto"><table class="crm-table"><thead><tr><th>कुठून</th><th>पालक</th><th>test</th><th>app</th><th>paid</th><th>₹</th><th>☎️ चुकीचे</th></tr></thead><tbody>
@@ -488,6 +530,7 @@ const _ORD = { 1: '1ली', 2: '2री', 3: '3री', 4: '4थी' };
       </div>
       <div class="crm-acts"><button type="button" class="admin-btn-primary" id="dk-save">💾 नियम Save</button></div>`;
     $('dk-day').onchange = e => _panelDesk(box, e.target.value);
+    _oneBox($('dk-one'));
     const list = v => String(v || '').split(',').map(x => x.trim()).filter(Boolean);
     $('dk-save').onclick = async () => {
       try {
