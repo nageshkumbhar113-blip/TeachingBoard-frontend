@@ -2528,7 +2528,7 @@ const ADMIN = (() => {
         st(`⏳ ${done + 1}–${done + want} / ${n}: प्रश्न बनत आहेत…`);
         const items = SCHGEN.generate(_wkGenExam, g.gen, keys, want, 3, true);
         const recs = await SCHGEN.toBankQuestions(items, { exam: _wkGenExam, batch, subject: g.subject }, (stage, a, b) => st(`⏳ ${done + 1}–${done + want} / ${n}: ${stage === 'draw' ? 'आकृत्या' : stage === 'upload' ? 'चित्रं upload' : 'save'} ${a || ''}${b ? '/' + b : ''}`));
-        const out = recs.map(r => ({ ...r, batch, subject: g.subject, q_id: 'sch' + _wkGenExam + '_' + _wkHash([batch, g.subject, r.question, JSON.stringify(r.options), /* a figure-reasoning picture is the question itself; a scholarship picture (clock, chart) is redrawn each time */ (r.tags || []).includes('reasoning') ? JSON.stringify(r.option_images || {}) + (r.image || '') : ''].join('|')) }));
+        const out = recs.map(r => ({ ...r, batch, subject: g.subject, q_id: 'sch' + _wkGenExam + '_' + _wkHash([batch, g.subject, r.question, JSON.stringify(r.options), /* a figure-reasoning picture is the question itself; a scholarship picture (clock, chart) is redrawn each time */ (r.tags || []).includes('reasoning') || Object.values(r.option_images || {}).some(Boolean) ? JSON.stringify(r.option_images || {}) + (r.image || '') : ''].join('|')) }));
         await API.bulkSaveQuestions(out);
         saved += out.length;
       }
