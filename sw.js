@@ -1,4 +1,4 @@
-const SW_VERSION = 'v333';
+const SW_VERSION = 'v334';
 const CACHE_PREFIX = 'nkseduorbit';
 const LEGACY_CACHE_PREFIX = 'teachingboard';
 const STATIC_CACHE = `${CACHE_PREFIX}-static-${SW_VERSION}`;
@@ -117,7 +117,11 @@ self.addEventListener('install', event => {
   event.waitUntil(
     (async () => {
       const cache = await caches.open(STATIC_CACHE);
-      await Promise.all(CORE_ASSETS.map(asset => cache.add(asset).catch(() => null)));
+      // A new version re-downloads ONLY the files that really changed (owner 2026-11-29: "app downloads
+      // again and again → slow"). Every unchanged file is copied from the previous version's cache after
+      // a tiny "same as before?" check (ETag → 304, a few hundred bytes) instead of downloading ~5 MB again.
+      const old = await _previousStaticCache();
+      await Promise.all(CORE_ASSETS.map(asset => _installAsset(cache, old, asset).catch(() => null)));
       await self.skipWaiting();
     })()
   );
@@ -170,6 +174,22 @@ self.addEventListener('message', event => {
     self.skipWaiting();
   }
 });
+
+async function _previousStaticCache() {
+  const keys = (await caches.keys()).filter(k => k.startsWith(`${CACHE_PREFIX}-static-`) && k !== STATIC_CACHE);
+  return keys.length ? caches.open(keys[keys.length - 1]) : null;
+}
+
+async function _installAsset(cache, old, asset) {
+  const prev = old && await old.match(asset);
+  const etag = prev && prev.headers.get('etag');
+  if (etag) {
+    const res = await fetch(asset, { headers: { 'If-None-Match': etag }, cache: 'no-store' });
+    if (res.status === 304) return cache.put(asset, prev);   // unchanged → keep the copy we already have
+    if (res.ok) return cache.put(asset, res);
+  }
+  return cache.add(asset);
+}
 
 async function _handleNavigationRequest(request) {
   try {
