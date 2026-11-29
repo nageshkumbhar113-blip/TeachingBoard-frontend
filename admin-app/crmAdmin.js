@@ -465,6 +465,8 @@ const _ORD = { 1: '1ली', 2: '2री', 3: '3री', 4: '4थी' };
       ${rows.length ? rows.map(r => `<div class="crm-row-mini"><b>${esc(r.when)}</b> · ${esc(r.name || '—')}${r.school ? ' · ' + esc(r.school) : ''}${r.village ? ', ' + esc(r.village) : ''}${r.course ? ' · ' + esc(r.course) : ''}${r.code ? ' · ' + esc(r.code) + (r.login ? ' ✅ login' : ' ❌ login नाही') : ''} · ${ST[r.status] || esc(r.status || '')}
         ${r.mobile ? `<a class="admin-btn-secondary" target="_blank" rel="noopener" href="https://wa.me/91${esc(r.mobile)}">💬 WhatsApp (video call)</a> <a class="admin-btn-secondary" href="tel:+91${esc(r.mobile)}">📞</a>` : ''}
         ${r.status === 'booked' ? `<button type="button" class="admin-btn-primary" data-one="done" data-g="${esc(r.gid)}">✅ झाला</button> <button type="button" class="admin-btn-secondary" data-one="noans" data-g="${esc(r.gid)}">📵 उचलला नाही</button> <button type="button" class="admin-btn-secondary" data-one="cancel" data-g="${esc(r.gid)}">❌ रद्द</button>` : ''}</div>`).join('') : '<p class="crm-meta">अजून कोणी बुक केलं नाही.</p>'}
+      <div class="crm-acts" style="margin-top:8px"><button type="button" class="admin-btn-primary" id="tn-dry">📣 शिक्षकांना message (आधी पाहा)</button></div>
+      <div id="tn-box"></div>
       <details style="margin-top:8px"><summary>⚙️ 1-to-1 वेळा (शिक्षक या वेळा निवडतात)</summary>
         <div class="crm-rules">
           <label><input type="checkbox" id="one-on" ${c.on ? 'checked' : ''}> 1-to-1 चालू</label>
@@ -483,6 +485,26 @@ const _ORD = { 1: '1ली', 2: '2री', 3: '3री', 4: '4थी' };
       try { await _call(`/crm/lead/${b.dataset.g}/one`, { action: b.dataset.one }); APP.toast(b.dataset.one === 'done' ? '✅ झाला — शिक्षकाला 3 प्रश्न गेले' : b.dataset.one === 'noans' ? '📵 शिक्षकाला नवी वेळ निवडायला सांगितलं' : '❌ रद्द', 'success'); _oneBox(el); }
       catch (e) { b.disabled = false; APP.toast(e.message, 'error'); }
     });
+    // 📣 one message to every teacher (owner 2026-11-29): first who gets what (nothing sent), then ✅ पाठवा
+    const KIND = { follow: '🙏 रविवार demo बुक केलेले — follow-up + 1-to-1 वेळ', login: '📲 login बाकी — Code + PIN + 1-to-1 वेळ', invite: '📅 बुक नाही — रविवार / 1-to-1', form: '📋 form बाकी — form + demo वेळ', closed: '⛔ 72 तास संपले (जाणार नाही)', sent: '✔️ आज आधीच गेला', one: '📞 1-to-1 आधीच बुक', answered: '✔️ demo नंतर उत्तरं दिली', skip: '— बंद / STOP' };
+    $('tn-dry').onclick = async () => {
+      const b = $('tn-dry'); b.disabled = true;
+      try {
+        const d = await _call('/crm/teacher-nudge', { dry: true });
+        const go = ['follow', 'login', 'invite', 'form'].reduce((n, k) => n + (d.count[k] || 0), 0);
+        const ex = {}; for (const x of d.rows) if (x.text && !ex[x.kind]) ex[x.kind] = x;
+        $('tn-box').innerHTML = `<div class="crm-row-mini">${Object.entries(d.count).map(([k, n]) => `${esc(KIND[k] || k)}: <b>${n}</b>`).join('<br>')}</div>
+          ${Object.values(ex).map(x => `<details><summary>नमुना: ${esc(KIND[x.kind] || x.kind)} — ${esc(x.name || '')}</summary><pre style="white-space:pre-wrap;font:inherit">${esc(x.text.replace(/PIN \*\d+\*/g, 'PIN *….*'))}
+[${esc((x.btn && x.btn.label) || '')}]</pre></details>`).join('')}
+          ${go ? `<div class="crm-acts"><button type="button" class="admin-btn-primary" id="tn-send">✅ ${go} शिक्षकांना पाठवा (मोफत)</button></div>` : '<p class="crm-meta">आत्ता पाठवण्यासारखं कोणी नाही.</p>'}`;
+        if ($('tn-send')) $('tn-send').onclick = async () => {
+          $('tn-send').disabled = true; $('tn-send').textContent = '⏳ पाठवत आहे…';
+          try { const r = await _call('/crm/teacher-nudge', { dry: false }); const n = ['follow', 'login', 'invite', 'form'].reduce((a, k) => a + (r.count[k] || 0), 0); $('tn-box').innerHTML = `<p class="crm-meta">✅ ${n} शिक्षकांना message गेला.</p>`; APP.toast(`✅ ${n} शिक्षकांना message गेला`, 'success'); }
+          catch (e) { $('tn-send').disabled = false; APP.toast(e.message, 'error'); }
+        };
+      } catch (e) { APP.toast(e.message, 'error'); }
+      b.disabled = false;
+    };
     $('one-save').onclick = async () => {
       const windows = String($('one-win').value || '').split(',').map(x => x.trim()).filter(Boolean).map(x => {
         const m = x.match(/^(\d{1,2}):(\d{2})\s*-\s*(\d{1,2}):(\d{2})$/); return m ? [+m[1], +m[2], +m[3], +m[4]] : null; });
