@@ -484,12 +484,12 @@
       const N = makeNet(R); if (!N) return null;
       const style = R.pick(L === 1 ? ['num', 'color', 'sym'] : ['num', 'num', 'let', 'sym', 'color']);
       const pool = style === 'num' ? ['1', '2', '3', '4', '5', '6'] : style === 'let' ? R.shuffle('ABCDEFGHKMPRST'.split('')).slice(0, 6) : style === 'sym' ? ['★', '●', '▲', '■', '♥', '✚'] : COLORS.map(c => c[0]);
-      const lab = R.shuffle(pool.slice()), s = 40, W = (Math.max(...N.cells.map(c => c[0])) + 1) * s + 8, H = (Math.max(...N.cells.map(c => c[1])) + 1) * s + 8;
+      const lab = R.shuffle(pool.slice()), s = 50, W = (Math.max(...N.cells.map(c => c[0])) + 1) * s + 8, H = (Math.max(...N.cells.map(c => c[1])) + 1) * s + 8;
       let b = '';
       N.cells.forEach(([x, y], i) => {
         const col = style === 'color' ? COLORS.find(c => c[0] === lab[i])[1] : '#fff';
         b += `<rect x="${4 + s * x}" y="${4 + s * y}" width="${s}" height="${s}" fill="${col}" stroke="#222" stroke-width="2"/>`;
-        b += style === 'color' ? `<text x="${4 + s * x + s / 2}" y="${4 + s * y + s / 2 + 4}" font-size="11" text-anchor="middle" ${FONT} font-weight="700">${lab[i]}</text>` : `<text x="${4 + s * x + s / 2}" y="${4 + s * y + s / 2 + 7}" font-size="20" text-anchor="middle" font-family="Times New Roman, serif" font-weight="700">${lab[i]}</text>`;
+        b += style === 'color' ? `<text x="${4 + s * x + s / 2}" y="${4 + s * y + s / 2 + 4}" font-size="13" text-anchor="middle" ${FONT} font-weight="700">${lab[i]}</text>` : `<text x="${4 + s * x + s / 2}" y="${4 + s * y + s / 2 + 9}" font-size="${'●■'.includes(lab[i]) ? 36 : 26}" text-anchor="middle" font-family="Times New Roman, serif" font-weight="700">${lab[i]}</text>`;
       });
       const fig = svg(W, H, b);
       const w = style === 'color' ? 'रंग' : style === 'num' ? 'संख्या' : style === 'let' ? 'अक्षर' : 'चिन्ह';
@@ -507,6 +507,13 @@
         adjSum: () => style === 'num' && mk(R, { q: `${intro} तर ${lab[Z]} च्या शेजारच्या चार बाजूंवरील संख्यांची बेरीज किती?`, a: 21 - +lab[Z] - +lab[Zo], w: [21 - +lab[Z], 21 - +lab[Zo], 21, 21 - +lab[Z] - +lab[Zo] + 1], steps: ['1 ते 6 ची बेरीज = 21', `${lab[Z]} आणि त्याची विरुद्ध बाजू ${lab[Zo]} वगळा`, `21 − ${lab[Z]} − ${lab[Zo]} = ${21 - +lab[Z] - +lab[Zo]}`] }),
         oppSum: () => style === 'num' && mk(R, { q: `${intro} तर ${lab[X]} आणि ${lab[Y]} यांच्या विरुद्ध बाजूंवरील संख्यांची बेरीज किती?`, a: +lab[Xo] + +lab[Yo], w: [+lab[X] + +lab[Y], +lab[Xo] + +lab[Y], +lab[X] + +lab[Yo], +lab[Zo] + +lab[Z]], steps: [`${lab[X]} ↔ ${lab[Xo]}, ${lab[Y]} ↔ ${lab[Yo]}`, `${lab[Xo]} + ${lab[Yo]} = ${+lab[Xo] + +lab[Yo]}`] }),
       };
+      // options drawn like the net's own squares (owner 2026-11-29: "fig madhe ahet tasech square madhe")
+      const box = vals => { const S2 = 58, g = 10, W2 = vals.length * S2 + (vals.length - 1) * g + 4; let o = '';
+        vals.forEach((t, i) => { const x = 2 + i * (S2 + g), c = style === 'color' ? COLORS.find(k => k[0] === t)[1] : '#fff';
+          o += `<rect x="${x}" y="2" width="${S2}" height="${S2}" fill="${c}" stroke="#222" stroke-width="2.4"/>` + (style === 'color' ? `<text x="${x + S2 / 2}" y="${S2 / 2 + 7}" font-size="15" text-anchor="middle" ${FONT} font-weight="700">${t}</text>` : `<text x="${x + S2 / 2}" y="${S2 / 2 + 13}" font-size="${'●■'.includes(t) ? 46 : 32}" text-anchor="middle" font-family="Times New Roman, serif" font-weight="700">${t}</text>`); });
+        return svg(W2, S2 + 4, o); };
+      const withBox = f => () => { const q = f(); if (!q) return q; q.ofig = {}; for (const k of 'ABCD') q.ofig[k] = box(q.options[k].split(' – ')); return q; };
+      ['opp', 'top', 'notNb', 'pairQ'].forEach(k => { Q[k] = withBox(Q[k]); });
       const order = L === 1 ? [['opp', 'top'], ['opp', 'notNb'], ['top', 'pairQ']] : L === 2 ? [['opp', 'pairQ'], ['notNb', 'adjSum'], ['top', 'oppSum'], ['opp', 'notNb'], ['pairQ', 'adjSum']] : [['oppSum', 'adjSum'], ['pairQ', 'oppSum'], ['notNb', 'adjSum'], ['opp', 'pairQ']];
       return pairUp(R, fig, Q, order, '🧊');
     }

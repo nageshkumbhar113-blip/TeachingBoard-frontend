@@ -1357,7 +1357,9 @@ const SCHGEN = (() => {
   function moveAnswer(it, to) {
     const from = ansIdx(it); if (from === to) return;
     const q = it.q;
-    if (it.src === 'sch') { const o = { ...q.options }; [o[OPTL[from]], o[OPTL[to]]] = [o[OPTL[to]], o[OPTL[from]]]; q.options = o; q.answer = OPTL[to]; return; }
+    if (it.src === 'sch') { const o = { ...q.options }; [o[OPTL[from]], o[OPTL[to]]] = [o[OPTL[to]], o[OPTL[from]]]; q.options = o; q.answer = OPTL[to];
+      if (q.ofig) { const f = { ...q.ofig }; [f[OPTL[from]], f[OPTL[to]]] = [f[OPTL[to]], f[OPTL[from]]]; q.ofig = f; }   // option pictures move with their text
+      return; }
     const sw = a => { if (!a) return a; const b = a.slice(); [b[from], b[to]] = [b[to], b[from]]; return b; };
     q.opts = sw(q.opts); q.raw = sw(q.raw); q.why = sw(q.why); q.note = sw(q.note); q.ans = to;
   }
@@ -1420,22 +1422,28 @@ const SCHGEN = (() => {
     const tag = (EXAMS.find(e => e.id === meta.exam) || EXAMS[0]).tag;
     const sch = items.filter(it => it.src === 'sch'), fig = items.filter(it => it.src === 'fig');
     // question pictures and उकल pictures (the solution drawn: path, compass, queue, bar model…)
-    const png = new Map(), spng = new Map(), withFig = sch.filter(it => it.q.fig || it.q.sfig);
+    const png = new Map(), spng = new Map(), opng = new Map(), withFig = sch.filter(it => it.q.fig || it.q.sfig || it.q.ofig);
     for (let i = 0; i < withFig.length; i++) {
       const it = withFig[i];
       if (it.q.fig) { const same = it.part === 2 && withFig[i - 1]?.grp === it.grp && withFig[i - 1].q.fig === it.q.fig; png.set(it, same ? png.get(withFig[i - 1]) : await svgToPng(it.q.fig)); }
       if (it.q.sfig) spng.set(it, await svgToPng(it.q.sfig));
+      // options drawn as pictures (e.g. the net's squares) → option_images
+      if (it.q.ofig) { const o = {}; for (const k of OPTL) o[k] = it.q.ofig[k] ? await svgToPng(it.q.ofig[k]) : null; opng.set(it, o); }
       onProgress?.('draw', i + 1, withFig.length);
     }
     const figRecs = fig.length ? await window.FIGGEN.toBankQuestions(fig.map(it => it.q), { ...meta, level: 1 }, onProgress) : [];
-    const urls = png.size || spng.size ? await window.FIGGEN.uploadAll([...new Set([...png.values(), ...spng.values()])], (a, b) => onProgress?.('upload', a, b)) : new Map();
+    const allPng = [...png.values(), ...spng.values(), ...[...opng.values()].flatMap(o => Object.values(o))].filter(Boolean);
+    const urls = allPng.length ? await window.FIGGEN.uploadAll([...new Set(allPng)], (a, b) => onProgress?.('upload', a, b)) : new Map();
     let k = 0;
     return items.map(it => {
       const base = { difficulty: LEVELS[it.L - 1] || 'medium', batch: meta.batch || '', subject: meta.subject || '', chapter: meta.chapter || it.lesson };
       if (it.src === 'fig') { const r = figRecs[k++]; return { ...r, ...base, tags: [...(r.tags || []), 'qgen', tag] }; }
       const q = it.q;
       return { ...base, question: q.q, image: png.has(it) ? urls.get(png.get(it)) || null : null, type: 'mcq', tags: ['qgen', tag, it.key, ...(it.grp ? ['grp:' + it.grp, 'grp' + it.part] : [])],
-        options: { ...q.options }, option_images: { A: null, B: null, C: null, D: null }, answer: q.answer,
+        ...(() => { const o = opng.get(it), im = o && Object.fromEntries(OPTL.map(k => [k, o[k] ? urls.get(o[k]) || null : null])), all = im && OPTL.every(k => im[k]);
+          // all four pictures uploaded → picture options only (text would show twice); else the text options
+          return all ? { options: { A: '', B: '', C: '', D: '' }, option_images: im } : { options: { ...q.options }, option_images: { A: null, B: null, C: null, D: null } }; })(),
+        answer: q.answer,
         // "🖼 <url>" on its own line: the app draws it as a picture under the उकल
         explanation: explText(q) + (spng.has(it) && urls.get(spng.get(it)) ? `
 
@@ -1465,6 +1473,7 @@ const SCHGEN = (() => {
 .sg-fig svg{display:block;max-width:100%;height:auto}
 .sg-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
 .sg-opt{font-size:.82rem;border:1.5px solid var(--border);border-radius:6px;padding:2px 8px}
+.sg-ofig{display:inline-block;vertical-align:middle;background:#fff;border-radius:4px;padding:2px}
 .sg-opt.ans{border-color:#15803d;background:rgba(21,128,61,.14);font-weight:700}
 .sg-steps{font-size:.78rem;color:var(--text2);margin:0;padding-left:1.2em}
 .sg-status{font-size:.78rem;color:var(--text2)}
@@ -1495,7 +1504,7 @@ const SCHGEN = (() => {
         <ol class="sg-steps">${q.steps.map(s => `<li>${esc(strip(s))}</li>`).join('')}</ol></div>`;
     }
     return `<div class="sg-card">${head}<p class="sg-q">${esc(q.q)}</p>${q.fig ? `<div class="sg-fig">${q.fig}</div>` : ''}
-      <div class="sg-opts">${OPTL.map(k => `<span class="sg-opt${k === q.answer ? ' ans' : ''}">${k}) ${esc(q.options[k])}</span>`).join('')}</div>
+      <div class="sg-opts">${OPTL.map(k => `<span class="sg-opt${k === q.answer ? ' ans' : ''}">${k}) ${q.ofig && q.ofig[k] ? `<span class="sg-ofig">${q.ofig[k]}</span>` : esc(q.options[k])}</span>`).join('')}</div>
       <ol class="sg-steps">${q.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>${q.sfig ? `<div class="sg-fig" title="उकलीतील आकृती">${q.sfig}</div>` : ''}</div>`;
   }
 
