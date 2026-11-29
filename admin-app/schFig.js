@@ -294,6 +294,151 @@
     return pairUp(R, fig, Q, order, '🕒');
   } };
 
+  // ═════════════ ⭕ वर्तुळ: 3 प्रकारच्या आकृत्या, प्रत्येकीवर 2 प्रश्न ═════════════
+  //  parts — केंद्र, व्यास, त्रिज्या, जीवा, आत/बाहेरचे बिंदू (बिंदू दरवेळी वेगळ्या जागी, अक्षरे वेगळी)
+  //  box   — आयतात एकमेकांना स्पर्श करणारी समान वर्तुळे (ओळी × स्तंभ)
+  //  ring  — एककेंद्री वर्तुळे (आतली/बाहेरची त्रिज्या, कड्याची रुंदी)
+  const LET = 'ABCDEFGHJKLMNPQRSTUVWXYZ'.split('');
+  const segD = (p, a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], t = Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / (dx * dx + dy * dy))); return Math.hypot(p[0] - a[0] - t * dx, p[1] - a[1] - t * dy); };
+  const angGap = (a, b) => { const d = Math.abs(((a - b) % 360 + 360) % 360); return Math.min(d, 360 - d); };
+  const lbl = (x, y, t, o) => `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" font-size="${(o && o.fs) || 14}" text-anchor="middle" ${FONT}${o && o.red ? ' font-weight="700" fill="#c62828"' : ' font-weight="700"'}>${t}</text>`;
+  const dot = (x, y) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3" fill="#222"/>`;
+  const line = (a, b, dash) => `<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}" stroke="#222" stroke-width="2"${dash ? ' stroke-dasharray="5 4"' : ''}/>`;
+  // a length written beside a segment (on the side away from the centre point c)
+  const sideLbl = (a, b, t, c) => { const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2; let nx = -(b[1] - a[1]), ny = b[0] - a[0]; const l = Math.hypot(nx, ny); nx /= l; ny /= l; if (c && (mx + nx - c[0]) ** 2 + (my + ny - c[1]) ** 2 < (mx - nx - c[0]) ** 2 + (my - ny - c[1]) ** 2) { nx = -nx; ny = -ny; } return lbl(mx + nx * 14, my + ny * 14 + 5, t, { fs: 12, red: t.startsWith('?') }); };
+
+  function circleParts(R, L, g7) {
+    const cx = 150, cy = 130, r = 85, C = [cx, cy], P = (a, k) => [cx + k * r * Math.cos(a * Math.PI / 180), cy + k * r * Math.sin(a * Math.PI / 180)];
+    for (let t = 0; t < 80; t++) {
+      const d0 = R.ri(0, 179), tri = L === 3;
+      const ang = [d0, d0 + 180];
+      const put = (min) => { for (let k = 0; k < 40; k++) { const a = R.ri(0, 359); if (ang.every(b => angGap(a, b) >= min)) { ang.push(a); return a; } } return null; };
+      const r1 = put(28), r2 = put(28); if (r1 === null || r2 === null) continue;
+      if (angGap(r1, r2) < (tri ? 50 : 40) || angGap(r1, r2) > (tri ? 140 : 150)) continue;   // two radii in one line would look like a second diameter
+      const ch = [];
+      if (tri) ch.push([r1, r2]);
+      while (ch.length < 2) { const a = put(24); if (a === null) break; const b = put(24); if (b === null) break; if (angGap(a, b) < 50 || angGap(a, b) > 145) { ang.splice(-2); continue; } ch.push([a, b]); }
+      if (ch.length < 2) continue;
+      const extra = R.r() < 0.4 ? put(24) : null;
+      // segments: [name points, kind]
+      const names = R.shuffle(LET.slice()), O = R.pick(['O', 'P', 'M', 'K', 'C']), used = names.filter(x => x !== O);
+      const nameOf = new Map(); ang.forEach((a, i) => nameOf.set(a, used[i]));
+      const segs = [[nameOf.get(d0), nameOf.get(d0 + 180), 'diam', P(d0, 1), P(d0 + 180, 1)], [O, nameOf.get(r1), 'rad', C, P(r1, 1)], [O, nameOf.get(r2), 'rad', C, P(r2, 1)],
+        ...ch.map(([a, b]) => [nameOf.get(a), nameOf.get(b), 'chord', P(a, 1), P(b, 1)])];
+      // points inside / outside, away from every segment and label
+      let k = ang.length; const inP = [], outP = [], nIn = R.ri(1, L === 1 ? 1 : 2), nOut = R.ri(1, 2);
+      for (let z = 0; z < 60 && (inP.length < nIn || outP.length < nOut); z++) {
+        const isIn = inP.length < nIn, a = R.ri(0, 359), p = P(a, isIn ? 0.35 + R.r() * 0.35 : 1.24 + R.r() * 0.08);
+        if (p[0] < 16 || p[0] > 284 || p[1] < 18 || p[1] > 244) continue;
+        if (segs.some(s => segD(p, s[3], s[4]) < 16) || [...inP, ...outP].some(q => Math.hypot(p[0] - q[1][0], p[1] - q[1][1]) < 30)) continue;
+        if (!isIn && ang.some(b => angGap(a, b) < 16)) continue;
+        if (isIn && Math.hypot(p[0] - cx, p[1] - cy) < 28) continue;
+        (isIn ? inP : outP).push([used[k++], p]);
+      }
+      if (inP.length < nIn || outP.length < nOut) continue;
+      // centre letter in the widest gap between the lines that leave the centre
+      const dirs = [d0, d0 + 180, r1, r2].map(a => ((a % 360) + 360) % 360).sort((a, b) => a - b);
+      let best = 0, bd = 0; dirs.forEach((a, i) => { const b = i + 1 < dirs.length ? dirs[i + 1] : dirs[0] + 360; if (b - a > bd) { bd = b - a; best = a + (b - a) / 2; } });
+      const ol = [cx + 17 * Math.cos(best * Math.PI / 180), cy + 17 * Math.sin(best * Math.PI / 180) + 5];
+      if (inP.some(q => Math.hypot(q[1][0] - ol[0], q[1][1] - ol[1]) < 22)) continue;
+      return { C, P, r, O, d0, r1, r2, ch, extra, segs, nameOf, inP, outP, ol, ang };
+    }
+    return null;
+  }
+
+  T.circlePair = { name: 'वर्तुळ — केंद्र, त्रिज्या, व्यास, जीवा, आयतातील वर्तुळे, एककेंद्री वर्तुळे (2 प्रश्न)', gen(R, L, g7) {
+    L = L || 2;
+    const kind = R.pick(L === 1 ? ['parts', 'parts', 'box'] : g7 ? ['parts', 'box', 'box', 'ring'] : ['parts', 'parts', 'box', 'ring']);
+    const cm = v => nf(v) + ' सेमी', cm2 = v => nf(v) + ' चौसेमी', rx = x => 'रेख ' + x;
+    if (kind === 'parts') {
+      const f = circleParts(R, L, g7); if (!f) return null;
+      const rad = g7 ? R.ri(3, 21) : R.ri(L === 1 ? 2 : 3, L === 1 ? 9 : 15), c = R.ri(rad + 1, 2 * rad - 1);
+      const [, , , ra, rb] = f.segs[1];
+      let b = `<circle cx="${f.C[0]}" cy="${f.C[1]}" r="${f.r}" fill="#f3f8ff" stroke="#222" stroke-width="2.4"/>`;
+      f.segs.forEach(s => { b += line(s[3], s[4]); });
+      f.ang.forEach(a => { const p = f.P(a, 1), q = f.P(a, 1.16); b += dot(p[0], p[1]) + lbl(q[0], q[1] + 5, f.nameOf.get(a)); });
+      [...f.inP, ...f.outP].forEach(([n, p]) => { b += dot(p[0], p[1]) + lbl(p[0] + 11, p[1] - 6, n); });
+      b += dot(f.C[0], f.C[1]) + lbl(f.ol[0], f.ol[1], f.O);
+      b += sideLbl(ra, rb, rad + ' सेमी', null);
+      if (L === 3) b += sideLbl(f.segs[3][3], f.segs[3][4], c + ' सेमी', f.C);
+      const fig = svg(300, 262, b);
+      const diam = rx(f.segs[0][0] + f.segs[0][1]), radN = f.segs.filter(s => s[2] === 'rad').map(s => rx(s[0] + s[1])), chN = f.segs.filter(s => s[2] === 'chord').map(s => rx(s[0] + s[1]));
+      const onN = f.ang.length, X = f.nameOf.get(f.r1), Y = f.nameOf.get(f.r2), D1 = f.segs[0][0], D2 = f.segs[0][1];
+      const intro = `आकृतीत ${f.O} हे वर्तुळाचे केंद्र आहे आणि ${f.O}${X} = ${rad} सेमी.`;
+      const Q = {
+        diam: () => mk(R, { q: `${intro} आकृतीतील वर्तुळाचा व्यास कोणता?`, a: diam, w: [...radN, ...chN], steps: ['व्यास = केंद्रातून जाणारी, वर्तुळावरील दोन बिंदूंना जोडणारी जीवा', `${diam} केंद्र ${f.O} मधून जातो`] }),
+        radius: () => mk(R, { q: `${intro} खालीलपैकी कोणता रेषाखंड वर्तुळाची त्रिज्या आहे?`, a: radN[1], w: [diam, ...chN], steps: ['त्रिज्या = केंद्र आणि वर्तुळावरील बिंदू जोडणारा रेषाखंड', `${radN[1]}: केंद्र ${f.O} ते वर्तुळावरील बिंदू`] }),
+        chord: () => mk(R, { q: `${intro} खालीलपैकी कोणता रेषाखंड जीवा आहे पण व्यास नाही?`, a: chN[R.ri(0, 1)], w: [diam, ...radN], steps: ['जीवा = वर्तुळावरील कोणतेही दोन बिंदू जोडणारा रेषाखंड', 'जी जीवा केंद्रातून जात नाही ती व्यास नाही', 'त्रिज्येचे एक टोक केंद्रात असते — ती जीवा नाही'] }),
+        countOn: () => mk(R, { q: `${intro} आकृतीत किती बिंदू वर्तुळावर आहेत?`, a: onN, w: [onN + f.inP.length + f.outP.length + 1, onN - 1, onN + f.outP.length, onN + 1], steps: [`वर्तुळावरचे बिंदू: ${f.ang.map(a => f.nameOf.get(a)).join(', ')}`, `एकूण ${onN} (केंद्र आणि आत-बाहेरचे बिंदू मोजायचे नाहीत)`] }),
+        outside: () => mk(R, { q: `${intro} खालीलपैकी कोणता बिंदू वर्तुळाच्या बाह्यभागात आहे?`, a: f.outP[0][0], w: [f.inP[0][0], f.O, D1, X], steps: ['केंद्रापासूनचे अंतर त्रिज्येपेक्षा जास्त → बाह्यभाग', `${f.outP[0][0]} वर्तुळाच्या बाहेर आहे`] }),
+        countIn: () => mk(R, { q: `${intro} केंद्र सोडून वर्तुळाच्या अंतर्भागात किती बिंदू आहेत?`, a: f.inP.length, w: [f.inP.length + 1, f.inP.length + f.outP.length + 1, onN, f.inP.length + 2], steps: [`अंतर्भागातील बिंदू: ${f.inP.map(x => x[0]).join(', ')}`, 'वर्तुळावरचे बिंदू अंतर्भागात मोजत नाहीत'] }),
+        diamLen: () => mk(R, { q: `${intro} तर ${diam} ची लांबी किती?`, a: 2 * rad, fmt: cm, w: [rad, 4 * rad, rad + 2, 3 * rad], steps: ['व्यास = 2 × त्रिज्या', `2 × ${rad} = ${2 * rad} सेमी`] }),
+        countRadii: () => mk(R, { q: `${intro} आकृतीत एकूण किती त्रिज्या दिसतात?`, a: 4, w: [2, 3, 5, 6], steps: [`${radN.join(', ')} — 2 त्रिज्या`, `व्यासाचे दोन भाग ${f.O}${D1} आणि ${f.O}${D2} याही त्रिज्या`, 'एकूण 4'] }),
+        sumRad: () => mk(R, { q: `${intro} तर ${f.O}${D1} + ${f.O}${X} + ${f.O}${Y} + ${D1}${D2} = किती?`, a: 5 * rad, fmt: cm, step: rad, w: [4 * rad, 3 * rad, 6 * rad], steps: [`त्रिज्या ${f.O}${D1}, ${f.O}${X}, ${f.O}${Y} = प्रत्येकी ${rad}`, `व्यास ${D1}${D2} = ${2 * rad}`, `${rad} × 3 + ${2 * rad} = ${5 * rad} सेमी`] }),
+        chordCan: () => { const ch = chN[L === 3 ? 1 : 0], A = R.ri(rad + 1, 2 * rad - 1);
+          return mk(R, { q: `${intro} तर जीवा ${ch.slice(4)} ची लांबी खालीलपैकी कोणती असू शकते?`, a: A, fmt: cm, w: [2 * rad + R.ri(1, 4), 3 * rad, 4 * rad, 2 * rad + 10], steps: ['सर्वांत मोठी जीवा = व्यास', `व्यास = ${2 * rad} सेमी → कोणतीही (व्यास नसलेली) जीवा ${2 * rad} पेक्षा लहान`, `म्हणून ${A} सेमी`] }); },
+        tri: () => mk(R, { q: `${intro} जीवा ${X}${Y} = ${c} सेमी असेल तर △${f.O}${X}${Y} ची परिमिती किती?`, a: 2 * rad + c, fmt: cm, w: [rad + c, 2 * c + rad, 4 * rad + c, 2 * rad], steps: [`${f.O}${X} = ${f.O}${Y} = ${rad} (दोन्ही त्रिज्या)`, `${rad} + ${rad} + ${c} = ${2 * rad + c} सेमी`] }),
+      };
+      const order = L === 1 ? [['diam', 'diamLen'], ['radius', 'outside'], ['chord', 'countOn'], ['diam', 'radius'], ['countIn', 'diamLen']]
+        : L === 2 ? [['countRadii', 'diamLen'], ['chord', 'chordCan'], ['outside', 'countOn'], ['diam', 'sumRad'], ['countIn', 'chordCan'], ['radius', 'countRadii']]
+          : [['tri', 'chordCan'], ['countRadii', 'tri'], ['sumRad', 'chordCan'], ['tri', 'sumRad']];
+      return pairUp(R, fig, Q, order, '⭕');
+    }
+    if (kind === 'box') {
+      const rows = L === 1 ? 1 : R.ri(1, L === 2 ? 2 : 3), cols = R.ri(rows === 1 ? 2 : 2, L === 1 ? 3 : 4);
+      const r = g7 ? R.pick([7, 7, 14, 3.5 * 2]) : R.pick(L === 1 ? [1, 2, 3, 4, 5] : [2, 3, 4, 5, 6, 7, 10]);
+      const pr = Math.min(30, Math.floor(200 / (2 * cols))), ox = 30, oy = 34, W = cols * 2 * pr, H = rows * 2 * pr;
+      const L1 = 2 * r * cols, W1 = 2 * r * rows, per = 2 * (L1 + W1), area = L1 * W1, n = rows * cols;
+      const rev = L >= 2 && R.r() < 0.4;   // the figure gives the length of the box, the radius is to be found
+      const [A, B, C2, D] = R.pick([['A', 'B', 'C', 'D'], ['P', 'Q', 'R', 'S'], ['W', 'X', 'Y', 'Z'], ['K', 'L', 'M', 'N']]);
+      let b = `<rect x="${ox}" y="${oy}" width="${W}" height="${H}" fill="#fff8e1" stroke="#222" stroke-width="2.4"/>`;
+      for (let i = 0; i < rows; i++) for (let j = 0; j < cols; j++) b += `<circle cx="${ox + pr + 2 * pr * j}" cy="${oy + pr + 2 * pr * i}" r="${pr}" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.8"/>`;
+      const c1 = [ox + pr, oy + pr], c2 = [ox + pr + 2 * pr * (cols - 1), oy + pr];
+      b += dot(c1[0], c1[1]) + dot(c2[0], c2[1]) + line(c1, c2, true) + lbl(c1[0] - 3, c1[1] + 16, 'E', { fs: 12 }) + lbl(c2[0] + 3, c2[1] + 16, 'F', { fs: 12 });
+      if (!rev) b += line(c1, [c1[0], oy]) + `<text x="${c1[0] + 4}" y="${oy + pr / 2 + 4}" font-size="11" ${FONT}>${nf(r)} सेमी</text>`;
+      else b += lbl(ox + W / 2, oy + H + 20, nf(L1) + ' सेमी', { fs: 12 });
+      b += lbl(ox - 10, oy - 6, A) + lbl(ox + W + 10, oy - 6, B) + lbl(ox + W + 10, oy + H + 16, C2) + lbl(ox - 10, oy + H + 16, D);
+      const fig = svg(W + 2 * ox, H + oy + 34, b);
+      const intro = `आयत ${A}${B}${C2}${D} मध्ये ${n} समान वर्तुळे एकमेकांना व आयताच्या बाजूंना स्पर्श करतात${rev ? ` आणि ${A}${B} = ${nf(L1)} सेमी` : ` (प्रत्येक वर्तुळाची त्रिज्या ${nf(r)} सेमी)`}. E व F ही वर्तुळांची केंद्रे आहेत.`;
+      const pi = g7 && r % 7 === 0, circ = pi ? 44 * r / 7 : 0, cA = pi ? 22 * r * r / 7 : 0;
+      const Q = {
+        len: () => !rev && mk(R, { q: `${intro} तर ${A}${B} ची लांबी किती?`, a: L1, fmt: cm, step: r, w: [r * cols, L1 + 2 * r, 2 * r, W1 === L1 ? L1 + r : W1], steps: [`एका वर्तुळाचा व्यास = ${2 * r}`, `${cols} वर्तुळे → ${cols} × ${2 * r} = ${L1} सेमी`] }),
+        wid: () => mk(R, { q: `${intro} तर ${B}${C2} ची लांबी किती?`, a: W1, fmt: cm, step: r, w: [r * rows, W1 + 2 * r, L1, W1 + r], steps: [`उंचीत ${rows} वर्तुळे`, `${rows} × ${2 * r} = ${W1} सेमी`] }),
+        per: () => mk(R, { q: `${intro} तर आयताची परिमिती किती?`, a: per, fmt: cm, step: 2 * r, w: [L1 + W1, per / 2 + L1, 2 * (r * cols + r * rows), area], steps: [`लांबी ${L1}, रुंदी ${W1}`, `2 × (${L1} + ${W1}) = ${per} सेमी`] }),
+        area: () => mk(R, { q: `${intro} तर आयताचे क्षेत्रफळ किती?`, a: area, fmt: cm2, step: 4 * r * r > 40 ? r * r : 4, w: [per, r * r * n, area / 2, cm(area)], steps: [`${L1} × ${W1} = ${area} चौसेमी`] }),
+        rev: () => rev && mk(R, { q: `${intro} तर प्रत्येक वर्तुळाची त्रिज्या किती?`, a: r, fmt: cm, w: [2 * r, L1 / cols * 2, r / 2 >= 1 ? r / 2 : r + 3, r + 1], steps: [`${cols} व्यास = ${L1} → व्यास = ${L1} ÷ ${cols} = ${2 * r}`, `त्रिज्या = ${2 * r} ÷ 2 = ${r} सेमी`] }),
+        centers: () => mk(R, { q: `${intro} तर रेख EF ची लांबी किती?`, a: 2 * r * (cols - 1), fmt: cm, step: r, w: [L1, 2 * r * cols - r, 2 * r * (cols - 1) + 2 * r === L1 ? L1 - r : L1], steps: ['शेजारच्या दोन केंद्रांतील अंतर = 2 त्रिज्या = व्यास', `${cols - 1} अंतरे × ${2 * r} = ${2 * r * (cols - 1)} सेमी`] }),
+        circ: () => pi && mk(R, { q: `${intro} तर एका वर्तुळाचा परीघ किती? (π = 22/7)`, a: circ, fmt: cm, w: [cA, 22 * r / 7, circ * 2], steps: [`परीघ = 2πr = 2 × 22/7 × ${r} = ${circ} सेमी`] }),
+        shade: () => pi && mk(R, { q: `${intro} तर आयतातील वर्तुळांबाहेरच्या भागाचे क्षेत्रफळ किती? (π = 22/7)`, a: area - n * cA, fmt: cm2, w: [area - cA, n * cA, area], steps: [`आयत = ${area}`, `${n} वर्तुळे = ${n} × 22/7 × ${r} × ${r} = ${n * cA}`, `${area} − ${n * cA} = ${area - n * cA} चौसेमी`] }),
+      };
+      const order = L === 1 ? [['len', 'wid'], ['len', 'per'], ['wid', 'centers']] : L === 2 ? [['len', 'per'], ['wid', 'centers'], ['rev', 'per'], ['area', 'len'], ['rev', 'wid']]
+        : [['per', 'area'], ['rev', 'area'], ['centers', 'per'], ['rev', 'centers'], ...(pi ? [['shade', 'circ'], ['area', 'shade']] : [])];
+      return pairUp(R, fig, Q, order, '⭕');
+    }
+    // ring
+    const a = g7 ? R.pick([7, 14]) : R.ri(2, 8), bR = g7 ? a + R.pick([7, 14]) : a + R.ri(2, 7);
+    const O = R.pick(['O', 'M', 'K']), [Pn, An, Qn] = R.pick([['P', 'A', 'Q'], ['B', 'C', 'D'], ['X', 'Y', 'Z'], ['S', 'T', 'U']]);
+    const cx = 130, cy = 120, ro = 95, ri = Math.round(95 * Math.max(0.45, Math.min(0.7, a / bR))), t1 = R.ri(0, 359), t2 = t1 + R.pick([110, 130, 230, 250]);
+    const pt = (t, k) => [cx + k * Math.cos(t * Math.PI / 180), cy + k * Math.sin(t * Math.PI / 180)];
+    let b = `<circle cx="${cx}" cy="${cy}" r="${ro}" fill="#fff3e0" stroke="#222" stroke-width="2.4"/><circle cx="${cx}" cy="${cy}" r="${ri}" fill="#fff" stroke="#222" stroke-width="2.2"/>`;
+    const p1 = pt(t1, ro), a1 = pt(t1, ri), q2 = pt(t2, ri);
+    b += line([cx, cy], p1) + line([cx, cy], q2) + dot(cx, cy) + dot(p1[0], p1[1]) + dot(a1[0], a1[1]) + dot(q2[0], q2[1]);
+    const L1 = pt(t1, ro + 14), L2 = pt(t1 + 14, ri - 12), L3 = pt(t2, ri + 14), Lo = pt(t1 + 180 + (t2 - t1) / 2 + 90, 16);
+    b += lbl(L1[0], L1[1] + 5, Pn) + lbl(L2[0], L2[1] + 5, An) + lbl(L3[0], L3[1] + 5, Qn) + (() => { const ux = Math.cos(t1 * Math.PI / 180) + Math.cos(t2 * Math.PI / 180), uy = Math.sin(t1 * Math.PI / 180) + Math.sin(t2 * Math.PI / 180), l = Math.hypot(ux, uy); return lbl(cx - ux / l * 17, cy - uy / l * 17 + 5, O); })();
+    b += sideLbl(a1, p1, '?', [cx, cy]) + sideLbl([cx, cy], q2, a + ' सेमी', null);
+    const fig = svg(260, 240, b);
+    const intro = `आकृतीत ${O} केंद्र असलेली दोन वर्तुळे आहेत. ${O}${Qn} = ${a} सेमी (आतल्या वर्तुळाची त्रिज्या) आणि ${O}${Pn} = ${bR} सेमी (बाहेरच्या वर्तुळाची त्रिज्या).`;
+    const Q = {
+      width: () => mk(R, { q: `${intro} तर रेख ${An}${Pn} ('?') ची लांबी किती?`, a: bR - a, fmt: cm, w: [bR + a, 2 * (bR - a), bR, a], steps: [`${O}${An} = ${O}${Qn} = ${a} (आतल्या वर्तुळाची त्रिज्या)`, `${An}${Pn} = ${bR} − ${a} = ${bR - a} सेमी`] }),
+      outD: () => mk(R, { q: `${intro} तर बाहेरच्या वर्तुळाचा व्यास किती?`, a: 2 * bR, fmt: cm, w: [bR, 2 * a, 2 * (bR - a), bR + a], steps: [`2 × ${bR} = ${2 * bR} सेमी`] }),
+      inD: () => mk(R, { q: `${intro} तर आतल्या वर्तुळाचा व्यास किती?`, a: 2 * a, fmt: cm, w: [a, 2 * bR, bR - a, a + 2], steps: [`2 × ${a} = ${2 * a} सेमी`] }),
+      diffD: () => mk(R, { q: `${intro} तर दोन्ही वर्तुळांच्या व्यासांतील फरक किती?`, a: 2 * (bR - a), fmt: cm, w: [bR - a, 2 * (bR + a), bR + a], steps: [`${2 * bR} − ${2 * a} = ${2 * (bR - a)} सेमी`] }),
+      ringA: () => g7 && mk(R, { q: `${intro} तर दोन वर्तुळांमधल्या (रंगवलेल्या) भागाचे क्षेत्रफळ किती? (π = 22/7)`, a: 22 * (bR * bR - a * a) / 7, fmt: cm2, w: [22 * bR * bR / 7, 22 * (bR - a) * (bR - a) / 7, 22 * a * a / 7], steps: [`π(R² − r²) = 22/7 × (${bR * bR} − ${a * a}) = ${22 * (bR * bR - a * a) / 7} चौसेमी`] }),
+    };
+    const order = L === 1 ? [['width', 'outD'], ['inD', 'outD']] : L === 2 ? [['width', 'outD'], ['diffD', 'inD'], ['width', 'diffD']] : g7 ? [['ringA', 'width'], ['ringA', 'diffD']] : [['diffD', 'width'], ['width', 'outD']];
+    return pairUp(R, fig, Q, order, '⭕');
+  } };
+
   // lessons (first in the list so the panel shows them)
   const add = (exam, sub, lessonStart, key) => { const g = S.GROUPS[exam] && S.GROUPS[exam][sub]; if (!g) return; const row = g.find(([l]) => l.startsWith(lessonStart)); if (row && !row[1].includes(key)) row[1].unshift(key); };
   add(4, 'गणित', 'भूमिती', 'figRect2');
@@ -302,6 +447,8 @@
   add(7, 'गणित', 'सांख्यिकी', 'pictoPair');
   add(4, 'गणित', 'वेळ व दिनदर्शिका', 'clockPair');
   add(7, 'बुद्धिमत्ता', 'घड्याळ', 'clockPair');
+  add(4, 'गणित', 'भूमिती', 'circlePair');
+  add(7, 'गणित', 'क्षेत्रफळ', 'circlePair');
   // ≈ 2 places in a 50-question paper = one figure with its 2 questions
-  Object.assign(S.WEIGHT, { figRect2: 4, pictoPair: 4, clockPair: 4 });
+  Object.assign(S.WEIGHT, { figRect2: 4, pictoPair: 4, clockPair: 4, circlePair: 4 });
 })(this);
