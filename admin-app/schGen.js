@@ -1345,7 +1345,13 @@ const SCHGEN = (() => {
       return q ? { src: 'fig', key, L, lesson, q } : null;
     }
     const q = S.make(key, L, exam === '7', R);
-    return q ? { src: 'sch', key, L, lesson, q } : null;
+    if (!q) return null;
+    if (q.pair) {   // 📐 one figure, two questions (schFig.js): both items carry the figure + one group id
+      const grp = 'g' + Math.floor(R.r() * 1e9).toString(36), q2 = { ...q.pair, key: q.key, L: q.L, topic: q.topic };
+      delete q.pair;
+      return { src: 'sch', key, L, lesson, q, grp, part: 1, next: { src: 'sch', key, L, lesson, q: q2, grp, part: 2 } };
+    }
+    return { src: 'sch', key, L, lesson, q };
   }
   const ansIdx = it => it.src === 'fig' ? it.q.ans : OPTL.indexOf(it.q.answer);
   function moveAnswer(it, to) {
@@ -1377,17 +1383,22 @@ const SCHGEN = (() => {
       for (let i = 0, tries = 0; i < c && tries < c * 15; tries++) {
         const it = makeOne(exam, sub, k, lv(), R); if (!it) continue;
         const sig = it.src === 'sch' ? it.q.q + it.q.fig : it.q.q + it.q.opts.join('');
-        if (seen.has(sig)) continue;
+        if (seen.has(sig) || (it.next && i + 2 > c)) continue;   // a figure's 2 questions need 2 places
         seen.add(sig); out.push(it); i++;
+        if (it.next) { out.push(it.next); i++; delete it.next; }
       }
     }
     // some types have few distinct questions (fact banks): fill the rest from the other chosen types
     for (let tries = 0; out.length < total && tries < total * 20; tries++) {
       const it = makeOne(exam, sub, keys[Math.floor(Math.random() * keys.length)], lv(), R); if (!it) continue;
       const sig = it.src === 'sch' ? it.q.q + it.q.fig : it.q.q + it.q.opts.join('');
-      if (!seen.has(sig)) { seen.add(sig); out.push(it); }
+      if (seen.has(sig) || (it.next && out.length + 2 > total)) continue;
+      seen.add(sig); out.push(it);
+      if (it.next) { out.push(it.next); delete it.next; }
     }
-    const order = shuffle(out);
+    // mix the questions, but the two questions of one figure stay side by side (1 then 2)
+    const units = []; for (const it of out) { if (it.part === 2 && units.length && units[units.length - 1][0].grp === it.grp) units[units.length - 1].push(it); else units.push([it]); }
+    const order = shuffle(units).flat();
     balanceAnswers(order);
     return order;
   }
@@ -1412,18 +1423,18 @@ const SCHGEN = (() => {
     const png = new Map(), spng = new Map(), withFig = sch.filter(it => it.q.fig || it.q.sfig);
     for (let i = 0; i < withFig.length; i++) {
       const it = withFig[i];
-      if (it.q.fig) png.set(it, await svgToPng(it.q.fig));
+      if (it.q.fig) { const same = it.part === 2 && withFig[i - 1]?.grp === it.grp && withFig[i - 1].q.fig === it.q.fig; png.set(it, same ? png.get(withFig[i - 1]) : await svgToPng(it.q.fig)); }
       if (it.q.sfig) spng.set(it, await svgToPng(it.q.sfig));
       onProgress?.('draw', i + 1, withFig.length);
     }
     const figRecs = fig.length ? await window.FIGGEN.toBankQuestions(fig.map(it => it.q), { ...meta, level: 1 }, onProgress) : [];
-    const urls = png.size || spng.size ? await window.FIGGEN.uploadAll([...png.values(), ...spng.values()], (a, b) => onProgress?.('upload', a, b)) : new Map();
+    const urls = png.size || spng.size ? await window.FIGGEN.uploadAll([...new Set([...png.values(), ...spng.values()])], (a, b) => onProgress?.('upload', a, b)) : new Map();
     let k = 0;
     return items.map(it => {
       const base = { difficulty: LEVELS[it.L - 1] || 'medium', batch: meta.batch || '', subject: meta.subject || '', chapter: meta.chapter || it.lesson };
       if (it.src === 'fig') { const r = figRecs[k++]; return { ...r, ...base, tags: [...(r.tags || []), 'qgen', tag] }; }
       const q = it.q;
-      return { ...base, question: q.q, image: png.has(it) ? urls.get(png.get(it)) || null : null, type: 'mcq', tags: ['qgen', tag, it.key],
+      return { ...base, question: q.q, image: png.has(it) ? urls.get(png.get(it)) || null : null, type: 'mcq', tags: ['qgen', tag, it.key, ...(it.grp ? ['grp:' + it.grp, 'grp' + it.part] : [])],
         options: { ...q.options }, option_images: { A: null, B: null, C: null, D: null }, answer: q.answer,
         // "🖼 <url>" on its own line: the app draws it as a picture under the उकल
         explanation: explText(q) + (spng.has(it) && urls.get(spng.get(it)) ? `
@@ -1559,11 +1570,19 @@ const SCHGEN = (() => {
       if (t.id === 'sg-stock') { window.SCHSTOCK.open({ sub: st.sub, exam: st.exam }); return; }
       if (t.id === 'sg-paper') { readSel(); run(S.PAPER_N?.[st.sub] || 50, true); return; }
       if (t.id === 'sg-addall') { add(st.items.slice()); return; }
-      if (d.sgAdd) { add([st.items[+d.sgAdd]]); return; }
+      if (d.sgAdd) { const it = st.items[+d.sgAdd]; add(it.grp ? st.items.filter(x => x.grp === it.grp) : [it]); return; }   // a figure's 2 questions go together
       if (d.sgRe) {
         const i = +d.sgRe, old = st.items[i], to = ansIdx(old), R = S.tools(Math.floor(Math.random() * 1e9));
         for (let k = 0; k < 20; k++) {
           const nx = makeOne(st.exam, st.sub, old.key, old.L, R);
+          if (nx && old.grp && nx.next) {   // 📐 a new figure → both of its questions change
+            const j = st.items.findIndex((x, n) => n !== i && x.grp === old.grp), first = old.part === 1 ? i : j, second = old.part === 1 ? j : i;
+            const nx2 = nx.next; delete nx.next;
+            moveAnswer(nx, ansIdx(st.items[first])); st.items[first] = nx;
+            if (second >= 0) { moveAnswer(nx2, ansIdx(st.items[second])); st.items[second] = nx2; }
+            break;
+          }
+          if (nx && nx.next) continue;
           if (nx && !(nx.src === 'sch' && st.items.some(x => x.src === 'sch' && x.q.q === nx.q.q && x.q.fig === nx.q.fig))) { moveAnswer(nx, to); st.items[i] = nx; break; }
         }
         render();

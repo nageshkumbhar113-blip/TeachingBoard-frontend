@@ -96,6 +96,7 @@ const CORE_ASSETS = [
   './admin-app/sch7.js',
   './admin-app/sch7Mr.js',
   './admin-app/sch7En.js',
+  './admin-app/schFig.js',
   './admin-app/schStock.js',
   './admin-app/figureImport.js',
   './admin-app/testBuilder.js',
