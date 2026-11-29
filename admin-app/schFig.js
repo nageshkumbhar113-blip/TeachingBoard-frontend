@@ -439,6 +439,119 @@
     return pairUp(R, fig, Q, order, '⭕');
   } };
 
+  // ═════════════ 🧊 घन: घडी (net) / घनांची रास / रंगवलेला घन — एका आकृतीवर 2 प्रश्न ═════════════
+  // net: 6 squares grown at random (every one of the 11 nets, turned and flipped); it is a net only when
+  // folding (rolling a cube over the squares) gives 6 different faces → the opposite faces come from the fold
+  const vadd = (a, k) => a.map(x => x * k), veq = (a, b) => a.every((x, i) => x === b[i]);
+  function makeNet(R) {
+    for (let t = 0; t < 400; t++) {
+      const cells = [[0, 0]], has = (x, y) => cells.some(c => c[0] === x && c[1] === y);
+      while (cells.length < 6) { const [x, y] = R.pick(cells), [dx, dy] = R.pick([[1, 0], [-1, 0], [0, 1], [0, -1]]); if (!has(x + dx, y + dy)) cells.push([x + dx, y + dy]); }
+      const mx = Math.min(...cells.map(c => c[0])), my = Math.min(...cells.map(c => c[1]));
+      cells.forEach(c => { c[0] -= mx; c[1] -= my; });
+      if (Math.max(...cells.map(c => c[0])) > 4 || Math.max(...cells.map(c => c[1])) > 4) continue;
+      // fold: n = the cube face this square becomes, ex/ey = the square's x/y directions on the cube
+      const st = new Map([[cells[0].join(','), { n: [0, 0, -1], ex: [1, 0, 0], ey: [0, 1, 0] }]]), q = [cells[0]];
+      while (q.length) {
+        const [x, y] = q.shift(), f = st.get(x + ',' + y);
+        for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+          const k = (x + dx) + ',' + (y + dy); if (!has(x + dx, y + dy) || st.has(k)) continue;
+          const g = dx === 1 ? { n: f.ex, ex: vadd(f.n, -1), ey: f.ey } : dx === -1 ? { n: vadd(f.ex, -1), ex: f.n, ey: f.ey } : dy === 1 ? { n: f.ey, ex: f.ex, ey: vadd(f.n, -1) } : { n: vadd(f.ey, -1), ex: f.ex, ey: f.n };
+          st.set(k, g); q.push([x + dx, y + dy]);
+        }
+      }
+      const ns = cells.map(c => st.get(c[0] + ',' + c[1]).n);
+      if (ns.some((a, i) => ns.some((b, j) => j > i && veq(a, b)))) continue;
+      const opp = cells.map((_, i) => ns.findIndex(b => veq(b, vadd(ns[i], -1))));
+      return { cells, opp };
+    }
+    return null;
+  }
+  const COLORS = [['लाल', '#ef5350'], ['निळा', '#42a5f5'], ['हिरवा', '#66bb6a'], ['पिवळा', '#ffee58'], ['केशरी', '#ffa726'], ['जांभळा', '#ab47bc']];
+  // isometric unit cube at (x, y, z): x to the right-down, y to the left-down, z up
+  const isoP = (ox, oy, s) => (x, y, z) => [ox + (x - y) * s * 0.866, oy + (x + y) * s * 0.5 - z * s];
+  function isoCubeAt(P, x, y, z, fill) {
+    const pts = a => a.map(p => p.map(v => v.toFixed(1)).join(',')).join(' ');
+    const top = [P(x, y, z + 1), P(x + 1, y, z + 1), P(x + 1, y + 1, z + 1), P(x, y + 1, z + 1)];
+    const right = [P(x + 1, y, z + 1), P(x + 1, y + 1, z + 1), P(x + 1, y + 1, z), P(x + 1, y, z)];
+    const left = [P(x, y + 1, z + 1), P(x + 1, y + 1, z + 1), P(x + 1, y + 1, z), P(x, y + 1, z)];
+    return `<polygon points="${pts(top)}" fill="${fill[0]}" stroke="#222" stroke-width="1.3"/><polygon points="${pts(right)}" fill="${fill[1]}" stroke="#222" stroke-width="1.3"/><polygon points="${pts(left)}" fill="${fill[2]}" stroke="#222" stroke-width="1.3"/>`;
+  }
+  T.cubePair = { name: 'घन — घडी (net), घनांची रास, रंगवलेला घन (2 प्रश्न)', gen(R, L, g7) {
+    L = L || 2;
+    const kind = R.pick(L === 1 ? ['net', 'stack', 'paint'] : ['net', 'net', 'stack', 'stack', 'paint']);
+    if (kind === 'net') {
+      const N = makeNet(R); if (!N) return null;
+      const style = R.pick(L === 1 ? ['num', 'color', 'sym'] : ['num', 'num', 'let', 'sym', 'color']);
+      const pool = style === 'num' ? ['1', '2', '3', '4', '5', '6'] : style === 'let' ? R.shuffle('ABCDEFGHKMPRST'.split('')).slice(0, 6) : style === 'sym' ? ['★', '●', '▲', '■', '♥', '✚'] : COLORS.map(c => c[0]);
+      const lab = R.shuffle(pool.slice()), s = 40, W = (Math.max(...N.cells.map(c => c[0])) + 1) * s + 8, H = (Math.max(...N.cells.map(c => c[1])) + 1) * s + 8;
+      let b = '';
+      N.cells.forEach(([x, y], i) => {
+        const col = style === 'color' ? COLORS.find(c => c[0] === lab[i])[1] : '#fff';
+        b += `<rect x="${4 + s * x}" y="${4 + s * y}" width="${s}" height="${s}" fill="${col}" stroke="#222" stroke-width="2"/>`;
+        b += style === 'color' ? `<text x="${4 + s * x + s / 2}" y="${4 + s * y + s / 2 + 4}" font-size="11" text-anchor="middle" ${FONT} font-weight="700">${lab[i]}</text>` : `<text x="${4 + s * x + s / 2}" y="${4 + s * y + s / 2 + 7}" font-size="20" text-anchor="middle" font-family="Times New Roman, serif" font-weight="700">${lab[i]}</text>`;
+      });
+      const fig = svg(W, H, b);
+      const w = style === 'color' ? 'रंग' : style === 'num' ? 'संख्या' : style === 'let' ? 'अक्षर' : 'चिन्ह';
+      const qt = x => style === 'color' ? `${x} रंगाच्या` : `"${x}"`;
+      // three opposite pairs, in random order: X–X', Y–Y', Z–Z'
+      const ax = []; N.opp.forEach((j, i) => { if (i < j) ax.push([i, j]); }); R.shuffle(ax).forEach(p => R.r() < 0.5 && p.reverse());
+      const [[X, Xo], [Y, Yo], [Z, Zo]] = ax, nbs = i => lab.filter((_, k) => k !== i && k !== N.opp[i]);
+      const intro = `आकृतीतील घडी (net) दुमडून घन तयार केला.`;
+      const pairT = (a, c) => `${lab[a]} – ${lab[c]}`;
+      const Q = {
+        opp: () => mk(R, { q: `${intro} तर ${qt(lab[X])} बाजूच्या विरुद्ध बाजूला कोणते ${w} येईल?`, a: lab[Xo], w: nbs(X), steps: ['घडीत एका ओळीत एक आड एक असलेल्या बाजू विरुद्ध येतात', `${lab[X]} च्या विरुद्ध: ${lab[Xo]}`, `${nbs(X).join(', ')} हे ${lab[X]} च्या शेजारी येतात`] }),
+        top: () => mk(R, { q: `${intro} ${qt(lab[Y])} बाजू तळाशी (खाली) ठेवली तर वरच्या बाजूला कोणते ${w} दिसेल?`, a: lab[Yo], w: nbs(Y), steps: ['तळ आणि वरची बाजू एकमेकांच्या विरुद्ध', `${lab[Y]} च्या विरुद्ध: ${lab[Yo]}`] }),
+        notNb: () => mk(R, { q: `${intro} तर ${qt(lab[Y])} बाजूच्या शेजारी खालीलपैकी कोणते ${w} येणार नाही?`, a: lab[Yo], w: nbs(Y), steps: ['प्रत्येक बाजूला 4 शेजारी आणि 1 विरुद्ध बाजू', `${lab[Y]} च्या विरुद्ध ${lab[Yo]} — ती शेजारी येत नाही`] }),
+        pairQ: () => mk(R, { q: `${intro} खालीलपैकी कोणती जोडी घनाच्या विरुद्ध बाजूंची आहे?`, a: pairT(Z, Zo), w: [pairT(Z, X), pairT(Zo, Y), pairT(X, Yo), pairT(Y, Z)], steps: [`विरुद्ध जोड्या: ${pairT(X, Xo)}, ${pairT(Y, Yo)}, ${pairT(Z, Zo)}`] }),
+        adjSum: () => style === 'num' && mk(R, { q: `${intro} तर ${lab[Z]} च्या शेजारच्या चार बाजूंवरील संख्यांची बेरीज किती?`, a: 21 - +lab[Z] - +lab[Zo], w: [21 - +lab[Z], 21 - +lab[Zo], 21, 21 - +lab[Z] - +lab[Zo] + 1], steps: ['1 ते 6 ची बेरीज = 21', `${lab[Z]} आणि त्याची विरुद्ध बाजू ${lab[Zo]} वगळा`, `21 − ${lab[Z]} − ${lab[Zo]} = ${21 - +lab[Z] - +lab[Zo]}`] }),
+        oppSum: () => style === 'num' && mk(R, { q: `${intro} तर ${lab[X]} आणि ${lab[Y]} यांच्या विरुद्ध बाजूंवरील संख्यांची बेरीज किती?`, a: +lab[Xo] + +lab[Yo], w: [+lab[X] + +lab[Y], +lab[Xo] + +lab[Y], +lab[X] + +lab[Yo], +lab[Zo] + +lab[Z]], steps: [`${lab[X]} ↔ ${lab[Xo]}, ${lab[Y]} ↔ ${lab[Yo]}`, `${lab[Xo]} + ${lab[Yo]} = ${+lab[Xo] + +lab[Yo]}`] }),
+      };
+      const order = L === 1 ? [['opp', 'top'], ['opp', 'notNb'], ['top', 'pairQ']] : L === 2 ? [['opp', 'pairQ'], ['notNb', 'adjSum'], ['top', 'oppSum'], ['opp', 'notNb'], ['pairQ', 'adjSum']] : [['oppSum', 'adjSum'], ['pairQ', 'oppSum'], ['notNb', 'adjSum'], ['opp', 'pairQ']];
+      return pairUp(R, fig, Q, order, '🧊');
+    }
+    if (kind === 'stack') {
+      // heights never grow towards the front → every column's top is seen, nothing hidden
+      const nx = R.ri(2, L === 1 ? 2 : 3), ny = R.ri(2, L === 1 ? 2 : 3), maxH = R.ri(2, L === 1 ? 3 : 4);
+      const h = []; for (let x = 0; x < nx; x++) { h.push([]); for (let y = 0; y < ny; y++) { const lim = Math.min(x ? h[x - 1][y] : maxH, y ? h[x][y - 1] : maxH); h[x].push(x + y === 0 ? maxH : R.ri(L === 1 ? 1 : 0, lim)); } }
+      const total = h.flat().reduce((a, c) => a + c, 0), cols = h.flat().filter(v => v).length;
+      if (total < 5 || total === nx * ny * maxH) return null;
+      const s = 26, P = isoP(20 + ny * s * 0.866, 16 + maxH * s, s);
+      let b = '';
+      const list = []; for (let x = 0; x < nx; x++) for (let y = 0; y < ny; y++) for (let z = 0; z < h[x][y]; z++) list.push([x, y, z]);
+      list.sort((a, c) => (a[0] + a[1]) - (c[0] + c[1]) || a[2] - c[2]).forEach(([x, y, z]) => { b += isoCubeAt(P, x, y, z, ['#fff9c4', '#90caf9', '#cfd8dc']); });
+      const Wd = 40 + (nx + ny) * s * 0.866, Hd = 32 + maxH * s + (nx + ny) * s * 0.5;
+      const fig = svg(Math.ceil(Wd), Math.ceil(Hd), b);
+      const box = nx * ny * maxH, big = Math.max(nx, ny, maxH), e = g7 ? R.pick([2, 3, 4, 5]) : R.pick([1, 2, 3]);
+      const intro = `आकृतीत समान आकाराचे लहान घन एकमेकांवर रचले आहेत (मागे लपलेला एकही घन नाही; प्रत्येक घन खालच्या घनावर किंवा जमिनीवर आहे).`;
+      const Q = {
+        total: () => mk(R, { q: `${intro} आकृतीत एकूण किती घन आहेत?`, a: total, w: [total - cols + 1, cols, total + R.ri(1, 3), total - 1], steps: [`प्रत्येक रांगेची उंची मोजा: ${h.flat().filter(v => v).join(' + ')}`, `= ${total} घन`] }),
+        topVis: () => mk(R, { q: `${intro} वरून पाहिल्यास किती घनांचे वरचे पृष्ठ दिसेल?`, a: cols, w: [total, nx * ny === cols ? cols + 1 : nx * ny, cols - 1 || cols + 2, maxH], steps: ['वरून प्रत्येक रांगेचा फक्त सर्वांत वरचा घन दिसतो', `घन असलेल्या रांगा = ${cols}`] }),
+        fill: () => mk(R, { q: `${intro} ही रास ${nx} × ${ny} × ${maxH} अशी पूर्ण इष्टिकाचिती (ठोकळा) बनवायला आणखी किमान किती घन लागतील?`, a: box - total, w: [box, total, box - total + 1, box - total - 1 || box - total + 2], steps: [`पूर्ण ठोकळा = ${nx} × ${ny} × ${maxH} = ${box}`, `आता ${total}`, `${box} − ${total} = ${box - total}`] }),
+        cube: () => mk(R, { q: `${intro} या घनांत आणखी घन मिळवून ${big} × ${big} × ${big} असा मोठा घन बनवायचा आहे. आणखी किती घन लागतील?`, a: big ** 3 - total, w: [big ** 3, box - total, 3 * big - total > 0 ? big * big - total + big : big ** 3 - total + big, big ** 3 - total - 1], steps: [`मोठा घन = ${big} × ${big} × ${big} = ${big ** 3}`, `${big ** 3} − ${total} = ${big ** 3 - total}`] }),
+        vol: () => mk(R, { q: `${intro} प्रत्येक लहान घनाची कडा ${e} सेमी असेल तर संपूर्ण रचनेचे घनफळ किती?`, a: total * e ** 3, fmt: v => nf(v) + ' घसेमी', w: [total * e, total * e * e, total * e ** 3 + e ** 3, box * e ** 3], steps: [`एका घनाचे घनफळ = ${e} × ${e} × ${e} = ${e ** 3} घसेमी`, `${total} घन × ${e ** 3} = ${total * e ** 3} घसेमी`] }),
+      };
+      const order = L === 1 ? [['total', 'topVis'], ['total', 'fill']] : L === 2 ? [['total', 'fill'], ['fill', 'topVis'], ['total', 'vol'], ['topVis', 'cube']] : [['fill', 'cube'], ['vol', 'fill'], ['cube', 'vol'], ['total', 'cube']];
+      return pairUp(R, fig, Q, order, '🧊');
+    }
+    // paint: a painted n×n×n cube cut into small cubes
+    const n = L === 1 ? 3 : R.ri(L === 2 ? 3 : 4, L === 2 ? 4 : 6), col = R.pick(COLORS.slice(0, 3));
+    const s = Math.round(120 / n), P = isoP(20 + n * s * 0.866, 16 + n * s, s);
+    const pts = a => a.map(p => p.map(v => v.toFixed(1)).join(',')).join(' ');
+    let b = `<polygon points="${pts([P(0, 0, n), P(n, 0, n), P(n, n, n), P(0, n, n)])}" fill="${col[1]}" stroke="#222" stroke-width="2"/><polygon points="${pts([P(n, 0, n), P(n, n, n), P(n, n, 0), P(n, 0, 0)])}" fill="${col[1]}" fill-opacity="0.75" stroke="#222" stroke-width="2"/><polygon points="${pts([P(0, n, n), P(n, n, n), P(n, n, 0), P(0, n, 0)])}" fill="${col[1]}" fill-opacity="0.55" stroke="#222" stroke-width="2"/>`;
+    const ln = (a, c) => `<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${c[0].toFixed(1)}" y2="${c[1].toFixed(1)}" stroke="#222" stroke-width="1"/>`;
+    for (let k = 1; k < n; k++) b += ln(P(k, 0, n), P(k, n, n)) + ln(P(0, k, n), P(n, k, n)) + ln(P(n, k, n), P(n, k, 0)) + ln(P(n, 0, k), P(n, n, k)) + ln(P(k, n, n), P(k, n, 0)) + ln(P(0, n, k), P(n, n, k));
+    const fig = svg(Math.ceil(40 + 2 * n * s * 0.866), Math.ceil(32 + 2 * n * s), b);
+    const v = { 3: 8, 2: 12 * (n - 2), 1: 6 * (n - 2) ** 2, 0: (n - 2) ** 3 }, nm = { 3: 'तीन बाजू', 2: 'फक्त दोन बाजू', 1: 'फक्त एक बाजू', 0: 'एकही बाजू' };
+    const intro = `एका मोठ्या घनाच्या सर्व बाजू ${col[0]} रंगाने रंगवल्या आणि आकृतीत दाखवल्याप्रमाणे त्याचे ${n ** 3} समान लहान घन केले.`;
+    const why = { 3: 'तीन बाजू रंगलेले = कोपरे = 8', 2: `दोन बाजू = कडांवरचे (कोपरे सोडून) = 12 × (${n} − 2) = ${v[2]}`, 1: `एक बाजू = प्रत्येक पृष्ठाच्या मधले = 6 × (${n} − 2)² = ${v[1]}`, 0: `एकही नाही = आतले = (${n} − 2)³ = ${v[0]}` };
+    const kq = k => () => mk(R, { q: `${intro} ${nm[k]} रंगलेले लहान घन किती?`, a: v[k], w: [...[3, 2, 1, 0].filter(j => j !== k).map(j => v[j]), n ** 3, v[k] + 4, 6 * n].filter(x => x !== v[k]), steps: [`प्रत्येक कडेवर ${n} लहान घन`, why[k]] });
+    const Q = { v3: kq(3), v2: kq(2), v1: kq(1), v0: kq(0),
+      some: () => mk(R, { q: `${intro} कमीत कमी एक बाजू रंगलेले लहान घन किती?`, a: n ** 3 - v[0], w: [v[1], n ** 3, v[1] + v[2], v[0]], steps: [`एकूण ${n ** 3} − एकही न रंगलेले ${v[0]}`, `= ${n ** 3 - v[0]}`] }) };
+    const order = L === 1 ? [['v3', 'v2'], ['v2', 'v1'], ['v3', 'v1'], ['v1', 'v0']] : [['v2', 'v0'], ['v1', 'some'], ['v3', 'v1'], ['v0', 'some'], ['v2', 'v1']];
+    return pairUp(R, fig, Q, order, '🧊');
+  } };
+
   // lessons (first in the list so the panel shows them)
   const add = (exam, sub, lessonStart, key) => { const g = S.GROUPS[exam] && S.GROUPS[exam][sub]; if (!g) return; const row = g.find(([l]) => l.startsWith(lessonStart)); if (row && !row[1].includes(key)) row[1].unshift(key); };
   add(4, 'गणित', 'भूमिती', 'figRect2');
@@ -449,6 +562,9 @@
   add(7, 'बुद्धिमत्ता', 'घड्याळ', 'clockPair');
   add(4, 'गणित', 'भूमिती', 'circlePair');
   add(7, 'गणित', 'क्षेत्रफळ', 'circlePair');
+  add(4, 'बुद्धिमत्ता', 'कागदाची घडी', 'cubePair');
+  add(7, 'बुद्धिमत्ता', 'कागदाची घडी', 'cubePair');
+  add(7, 'गणित', 'घनफळ', 'cubePair');
   // ≈ 2 places in a 50-question paper = one figure with its 2 questions
-  Object.assign(S.WEIGHT, { figRect2: 4, pictoPair: 4, clockPair: 4, circlePair: 4 });
+  Object.assign(S.WEIGHT, { figRect2: 4, pictoPair: 4, clockPair: 4, circlePair: 4, cubePair: 4 });
 })(this);
