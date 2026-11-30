@@ -376,7 +376,7 @@ const TEST_PLAYER = (() => {
             _decorateQuestionForPlay(question, quiz, { label: 'Section A', type: question.type || 'mcq' }, index)
           );
 
-      return quiz.shuffle ? _shuffle(uniqueFlat) : uniqueFlat;
+      return _mixFig(quiz, uniqueFlat);
     }
 
     // an old-style test that only lists bank question ids: its chapter's bank must be on the phone
@@ -394,7 +394,13 @@ const TEST_PLAYER = (() => {
       });
     });
 
-    return quiz.shuffle ? _shuffle(flat) : flat;
+    return _mixFig(quiz, flat);
+  }
+
+  // shuffled tests: questions on one figure stay together, 1 then 2 (core/figPairs.js)
+  function _mixFig(quiz, list) {
+    if (!quiz.shuffle) return list;
+    return window.FIG_PAIRS ? FIG_PAIRS.mix(list, _shuffle) : _shuffle(list);
   }
 
   function _shuffle(arr) {
@@ -467,7 +473,17 @@ const TEST_PLAYER = (() => {
     }
 
     // Question text
-    _setText('tp-q-text', q.question || '');
+    _setText('tp-q-text', window.FIG_PAIRS ? FIG_PAIRS.strip(q.question || '') : (q.question || ''));
+    // the paper's line for questions on one figure: "प्रश्न क्र. 4 व 5 साठी सूचना: …"
+    {
+      const run = window.FIG_PAIRS ? FIG_PAIRS.runs(state.questions)[state.current] : null;
+      let fi = $('tp-figins');
+      if (run) {
+        if (!fi) { fi = document.createElement('div'); fi.id = 'tp-figins'; fi.className = 'wk-figins'; $('tp-q-text')?.before(fi); }
+        fi.textContent = '📐 ' + FIG_PAIRS.label(run, /english/i.test(state.quiz?.batch || '') ? 'en' : 'mr');
+        fi.style.display = '';
+      } else if (fi) fi.style.display = 'none';
+    }
 
     // Image
     const imgWrap = $('tp-q-image-wrap');
@@ -1281,7 +1297,7 @@ const TEST_PLAYER = (() => {
           <span class="tp-wrong-num">✗ ${i + 1}</span>
           <span class="tp-wrong-sec">${q._secLabel || ''}</span>
         </div>
-        <div class="tp-wrong-qtext">${q.question || (q.image ? '[Image Question]' : '')}</div>
+        <div class="tp-wrong-qtext">${(window.FIG_PAIRS ? FIG_PAIRS.strip(q.question) : q.question) || (q.image ? '[Image Question]' : '')}</div>
         <div class="tp-wrong-ans-row">
           <span class="tp-ans-given">Your: ${a.given || '—'}</span>
           <span class="tp-ans-correct">

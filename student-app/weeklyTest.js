@@ -451,7 +451,9 @@ const WEEKLY = (() => {
     // same order every time for this person (seeded by their code)
     const seed = String((await API.getStudentProfile?.().catch(() => null))?.student_code || 'x');
     let h = 0; for (const c of seed + ev.event_id) h = (h * 31 + c.charCodeAt(0)) >>> 0;
-    const mix = arr => arr.slice().sort((a, b) => ((h ^ _hash(a.q_id)) >>> 0) - ((h ^ _hash(b.q_id)) >>> 0));
+    const hq = q => (h ^ _hash(q.q_id)) >>> 0;
+    // questions on one figure stay together, 1 then 2 (like the printed paper)
+    const mix = arr => window.FIG_PAIRS ? FIG_PAIRS.mix(arr, us => us.slice().sort((a, b) => hq(a[0]) - hq(b[0]))) : arr.slice().sort((a, b) => hq(a) - hq(b));
     let qs;
     if (ev.paper_order === 'sections') {
       const groups = new Map();
@@ -459,6 +461,8 @@ const WEEKLY = (() => {
       qs = [...groups.values()].flatMap(mix);
     } else qs = mix(questions);
     const paperMode = !!ev.paper_order;
+    const figRuns = window.FIG_PAIRS ? FIG_PAIRS.runs(qs) : [], figLang = /english/i.test(ev.batch || '') ? 'en' : 'mr';
+    const qText = t => window.FIG_PAIRS ? FIG_PAIRS.strip(t) : t;
     const deadline = Math.min(st.startedAt + ev.duration_minutes * 60000, new Date(ev.ends_at).getTime());
     const save = () => DB.setSetting(_stateKey(ev.event_id), { startedAt: st.startedAt, answers: st.answers, leave: st.leave }).catch(() => {});
     save();
@@ -487,7 +491,8 @@ const WEEKLY = (() => {
         .map(k => [k, String((q.options || {})[k] ?? '').trim(), String(oi[k] || '').trim()]).filter(([, v, im]) => v || im);
       el.querySelector('#wk-q').innerHTML = `
         <div class="wk-qn">प्रश्न ${st.i + 1} / ${qs.length}${paperMode && q.subject ? ` · <span class="wk-subj">${_esc(q.subject)}</span>` : ''}${paperMode && q.marks && q.marks !== 1 ? ` · ${q.marks} गुण` : ''}</div>
-        <div class="wk-qt">${_esc(q.question)}</div>
+        ${figRuns[st.i] ? `<div class="wk-figins">📐 ${_esc(FIG_PAIRS.label(figRuns[st.i], figLang))}</div>` : ''}
+        <div class="wk-qt">${_esc(qText(q.question))}</div>
         ${q.image ? `<img class="wk-img" src="${_esc(q.image)}" alt="">` : ''}
         ${q.type === 'fib'
           ? `<input class="gx-input" id="wk-fib" value="${_esc(given)}" placeholder="उत्तर लिहा" />`
@@ -666,10 +671,10 @@ const WEEKLY = (() => {
           ${me ? `<button type="button" class="gx-btn gx-cool" id="wk-photo">${me.rank && me.rank <= 10 ? '🏅 Topper certificate' : '📸 Status photo'}</button>` : ''}
         </div>
         ${d.review_locked ? `<button type="button" class="gx-btn gx-cool wk-review-lock" id="wk-unlock" style="width:100%;margin-top:10px">🔒 बरोबर उत्तरं आणि उकल पाहण्यासाठी Course घ्या</button>` : `<details class="wk-review"><summary>📖 बरोबर उत्तरं बघा</summary>
-          ${d.review.map((q, i) => {
+          ${d.review.map((q, i, all) => { const rvRuns = window.FIG_PAIRS ? FIG_PAIRS.runs(all) : [];
             const tx = k => String((q.options || {})[k] ?? k).trim().toLowerCase(), ok = q.given && (q.given === q.answer || (tx(q.given) !== '' && tx(q.given) === tx(q.answer)));
             const show = k => { const t = (q.options || {})[k] ?? k, im = (q.option_images || {})[k]; return `${String(t).trim() ? _esc(t) : _esc(k)}${im ? ` <img class="wk-oimg sm" src="${_esc(im)}" alt="">` : ''}`; };
-            return `<div class="wk-rv ${q.given ? (ok ? 'ok' : 'bad') : 'skip'}">${q.subject && (i === 0 || d.review[i - 1].subject !== q.subject) && d.paper_order === 'sections' ? `<div class="wk-sec">${_esc(q.subject)}</div>` : ''}<b>${i + 1}. ${_esc(q.question)}</b>
+            return `<div class="wk-rv ${q.given ? (ok ? 'ok' : 'bad') : 'skip'}">${q.subject && (i === 0 || d.review[i - 1].subject !== q.subject) && d.paper_order === 'sections' ? `<div class="wk-sec">${_esc(q.subject)}</div>` : ''}${rvRuns[i] && rvRuns[i].first ? `<div class="wk-figins">📐 ${_esc(FIG_PAIRS.label(rvRuns[i], /english/i.test(d.batch || '') ? 'en' : 'mr'))}</div>` : ''}<b>${i + 1}. ${_esc(window.FIG_PAIRS ? FIG_PAIRS.strip(q.question) : q.question)}</b>
               <div>✅ ${show(q.answer)}${q.given && !ok ? ` · ❌ तुमचं: ${show(q.given)}` : ''}${!q.given ? ' · ⏭ सोडला' : ''}</div>
               ${q.explanation ? `<small>${_esc(q.explanation).replace(/(^|\n)\s*🖼\s+(https:\/\/[^\s"'<>]+\.(?:png|jpe?g|webp|gif))[ \t]*(?=\n|$)/gi, '$1<img class="sol-fig" src="$2" alt="उकलीतील आकृती" loading="lazy">')}</small>` : ''}</div>`;
           }).join('')}

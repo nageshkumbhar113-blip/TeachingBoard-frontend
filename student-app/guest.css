@@ -398,3 +398,5 @@ a.gx-btn { display: block; text-align: center; text-decoration: none; box-sizing
 .wk-dots i { cursor: pointer; }
 .wk-dots .wk-arw { width: 26px; height: 26px; border-radius: 50%; border: 1px solid #c9bdf3; background: #f3effe; color: #7b2ff7; font-size: 1.1rem; font-weight: 800; line-height: 1; padding: 0; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
 .wk-dots .wk-arw:hover { background: #7b2ff7; color: #fff; }
+/* questions on one figure: the paper's "प्रश्न क्र. 12 व 13 साठी सूचना" line */
+.wk-figins { margin: 4px 0 6px; padding: 6px 10px; border-left: 4px solid #1565c0; background: #e3f2fd; color: #0d47a1; border-radius: 6px; font-size: .92rem; font-weight: 600; line-height: 1.4; }

@@ -494,13 +494,14 @@ const TEACHER_PAPER_BUILDER = (() => {
           haveQ.add(qq.q_id); groups.get(c.chapterId).push(r);
         }
       }
-      const pools = [...groups.values()].map(_shuffle).filter(p => p.length);
+      // questions on one figure are one unit: both or none, 1 then 2 (core/figPairs.js)
+      const pools = [...groups.values()].map(p => _shuffle(window.FIG_PAIRS ? FIG_PAIRS.units(p) : p.map(r => [r]))).filter(p => p.length);
       const picked = []; const seen = new Set();
       while (picked.length < n && pools.some(p => p.length)) {
         for (const p of pools) {
           if (picked.length >= n) break;
-          const r = p.shift(); if (!r || seen.has(r._id)) continue;
-          seen.add(r._id); picked.push(r);
+          const u = (p.shift() || []).filter(r => !seen.has(r._id)); if (!u.length || picked.length + u.length > n) continue;
+          u.forEach(r => { seen.add(r._id); picked.push(r); });
         }
       }
       if (!picked.length) { if (status) status.textContent = '❌ या धड्यांत अजून MCQ प्रश्न नाहीत. दुसरे धडे निवडा.'; return; }

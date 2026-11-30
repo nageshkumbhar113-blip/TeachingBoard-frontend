@@ -251,9 +251,12 @@ const QUIZ_PDF = (() => {
 
   // One question item — extracted so both the single continuous _buildHtml
   // and the per-section grouped book renderer below build identical markup.
-  function _questionItemHtml(question, qNum, section, withAnswers) {
+  // run = questions on one figure (core/figPairs.js): the first prints the paper's line
+  // "प्रश्न क्र. 12 व 13 साठी सूचना" + the figure once; the next ones print only the question.
+  function _questionItemHtml(question, qNum, section, withAnswers, run = null, lang = '') {
     const options = _getOptionEntries(question);
-    const questionImageHtml = question._pdfImageSrc
+    const runHtml = run && run.first ? `<div style="font-size:13px;font-weight:700;margin-bottom:2px">${_esc(window.FIG_PAIRS.label(run, lang))}</div>` : '';
+    const questionImageHtml = question._pdfImageSrc && !(run && !run.first)
       ? `<div style="margin-top:6px"><img src="${_esc(question._pdfImageSrc)}" crossorigin="anonymous" style="max-width:100%;max-height:220px;display:block;border:1px solid #ddd;border-radius:4px"/></div>`
       : '';
     const optionsHtml = options.length ? `
@@ -277,8 +280,9 @@ const QUIZ_PDF = (() => {
       : '';
     return `
       <div style="margin-bottom:14px;break-inside:avoid;page-break-inside:avoid">
-        <div style="font-size:14px;line-height:1.5;white-space:pre-line"><b>${qNum}.</b> ${_esc(question.question)} <span style="color:#e16b13;font-weight:600;font-size:12px">[${_formatMarks(section.marks)}]</span></div>
-        ${questionImageHtml}
+        ${run ? runHtml + questionImageHtml + '<div style="height:6px"></div>' : ''}
+        <div style="font-size:14px;line-height:1.5;white-space:pre-line"><b>${qNum}.</b> ${_esc(window.FIG_PAIRS ? window.FIG_PAIRS.strip(question.question) : question.question)} <span style="color:#e16b13;font-weight:600;font-size:12px">[${_formatMarks(section.marks)}]</span></div>
+        ${run ? '' : questionImageHtml}
         ${optionsHtml}
         ${answerHtml}
       </div>`;
@@ -287,10 +291,13 @@ const QUIZ_PDF = (() => {
   function _sectionBlockHtml(section, qNumStart, withAnswers) {
     let qNum = qNumStart;
     const flatAnswers = [];
-    const itemsHtml = section.questions.map(question => {
+    const runs = window.FIG_PAIRS ? window.FIG_PAIRS.runs(section.questions) : [];
+    const lang = /english/i.test(section._batch || '') ? 'en' : 'mr';
+    const itemsHtml = section.questions.map((question, i) => {
       qNum++;
       flatAnswers.push({ num: qNum, answer: question.answer });
-      return _questionItemHtml(question, qNum, section, withAnswers);
+      const run = runs[i] ? { from: runs[i].from + qNumStart, to: runs[i].to + qNumStart, first: runs[i].first, fig: runs[i].fig } : null;
+      return _questionItemHtml(question, qNum, section, withAnswers, run, lang);
     }).join('');
     const totalSectionMarks = section.questions.length * section.marks;
     const html = `
@@ -329,7 +336,7 @@ const QUIZ_PDF = (() => {
     let qNum = 0;
     const flatAnswers = [];
     const sectionsHtml = paper.sections.map(section => {
-      const block = _sectionBlockHtml(section, qNum, withAnswers);
+      const block = _sectionBlockHtml({ ...section, _batch: paper.batch }, qNum, withAnswers);
       qNum = block.qNumEnd;
       flatAnswers.push(...block.flatAnswers);
       return block.html;

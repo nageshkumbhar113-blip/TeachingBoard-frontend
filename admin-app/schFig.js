@@ -150,8 +150,7 @@
     if (!two) return null;
     const q1 = Q[two[0]](), q2 = Q[two[1]]();
     if (!q1 || !q2) return null;
-    const head = n => `📐 आकृतीवरून प्रश्न (${n}/2) — `;
-    q1.q = head(1) + q1.q; q2.q = head(2) + q2.q;
+    // no '(1/2)' in the text: the app / PDF print the paper's line 'प्रश्न क्र. 12 व 13 साठी सूचना' (core/figPairs.js)
     q1.fig = q2.fig = fig;
     q1.pair = q2;
     return q1;
@@ -162,7 +161,6 @@
     for (let t = 0; t < 12; t++) {
       const [a, b] = R.pick(order), q1 = Q[a] && Q[a](), q2 = Q[b] && Q[b]();
       if (!q1 || !q2) continue;
-      q1.q = `${icon} आकृतीवरून प्रश्न (1/2) — ` + q1.q; q2.q = `${icon} आकृतीवरून प्रश्न (2/2) — ` + q2.q;
       q1.fig = q2.fig = fig; q1.pair = q2;
       return q1;
     }
@@ -832,7 +830,6 @@
         tenth: () => mk(R, { q: `खालील संख्या आकृतिबंध असाच पुढे चालू ठेवल्यास 10 वे पद कोणते? ${shown.join(', ')}, …`, a: T10, w: [term(8), term(10), T10 + 1, T10 - 2].filter(v => v >= 0), steps: [`युक्ती: ${rule}`, `6 वे ते 10 वे: ${seq.slice(5).join(', ')}, ${term(8)}, ${T10}`] }),
       };
       const q = pairUp(R, '', Q, [['next3', 'tenth']], '🔷');
-      if (q) [q, q.pair].forEach(x => { x.q = x.q.replace('आकृतीवरून प्रश्न', 'संख्या आकृतिबंध'); });   // no picture here
       return q;
     }
     // build: growing figures 1, 2, 3 drawn
