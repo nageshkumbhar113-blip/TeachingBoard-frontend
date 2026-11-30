@@ -12,6 +12,11 @@
   'use strict';
   const S = root.SCH; if (!S) return;
   const T = S.T;
+  // 🌐 भाषा (owner 2026-11-30): S.lang = 'mr' | 'en'. t(मराठी, English) only picks words — numbers, the random draws and the
+  // option order never depend on it, so one seed gives the same question (same answer letter) in every language.
+  S.lang = S.lang || 'mr';
+  const t = (mr, en) => (S.lang === 'en' && en !== undefined ? en : mr);
+  S.withLang = (lang, fn) => { const old = S.lang; S.lang = lang; try { return fn(); } finally { S.lang = old; } };
 
   function mk(R, o) {
     const fmt = o.fmt || (v => String(v));
@@ -1320,147 +1325,161 @@
     return pairUp(R, net, Q, [['pick', 'count']], '🧊');
   } };
 
-  // ═════════════ 🕗 दिवस बदलणारी वेळ (2026 paper Q62) + ⏱ वेळेची एकके (Q58) — साधे प्रश्न, आकृती नाही ═════════════
-  const VAR = ['रविवार', 'सोमवार', 'मंगळवार', 'बुधवार', 'गुरुवार', 'शुक्रवार', 'शनिवार'];
-  // minutes since Sunday 00:00 → "मंगळवार, म.पू. 1:00"
-  const wk = t => { t = ((t % 10080) + 10080) % 10080; const d = Math.floor(t / 1440), m = t % 1440, h = Math.floor(m / 60), mi = m % 60, h12v = h % 12 || 12;
-    return { d, h, mi, s: `${VAR[d]}, ${h < 12 ? 'म.पू.' : 'म.उ.'} ${h12v}:${String(mi).padStart(2, '0')}` }; };
-  const part = h => h < 4 ? 'रात्री' : h < 12 ? 'सकाळी' : h < 16 ? 'दुपारी' : h < 20 ? 'संध्याकाळी' : 'रात्री';
-  const hmTxt = m => `${Math.floor(m / 60) ? Math.floor(m / 60) + ' तास' : ''}${m % 60 ? (Math.floor(m / 60) ? ' ' : '') + (m % 60) + ' मिनिटे' : ''}` || '0 मिनिटे';
+  // ═════════════ 🕗 दिवस बदलणारी वेळ (2026 paper Q62) + ⏱ वेळेची एकके (Q58) — साधे प्रश्न, आकृती नाही · मराठी + English ═════════════
+  const VAR = ['रविवार', 'सोमवार', 'मंगळवार', 'बुधवार', 'गुरुवार', 'शुक्रवार', 'शनिवार'], DAY_EN = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const dayN = d => t(VAR[d], DAY_EN[d]), AM = () => t('म.पू.', 'a.m.'), PM = () => t('म.उ.', 'p.m.');
+  // minutes since Sunday 00:00 → "मंगळवार, म.पू. 1:00" / "Tuesday, 1:00 a.m."
+  const wk = x => { x = ((x % 10080) + 10080) % 10080; const d = Math.floor(x / 1440), m = x % 1440, h = Math.floor(m / 60), mi = m % 60, hm = `${h % 12 || 12}:${String(mi).padStart(2, '0')}`;
+    const tm2 = t(`${h < 12 ? 'म.पू.' : 'म.उ.'} ${hm}`, `${hm} ${h < 12 ? 'a.m.' : 'p.m.'}`); return { d, h, mi, tm: tm2, s: `${dayN(d)}, ${tm2}` }; };
+  const part = h => h < 4 || h >= 20 ? t('रात्री', 'at night') : h < 12 ? t('सकाळी', 'in the morning') : h < 16 ? t('दुपारी', 'in the afternoon') : t('संध्याकाळी', 'in the evening');
+  const hmTxt = m => { const H = Math.floor(m / 60), M = m % 60; return t(`${H ? H + ' तास' : ''}${M ? (H ? ' ' : '') + M + ' मिनिटे' : ''}` || '0 मिनिटे', `${H ? H + (H === 1 ? ' hour' : ' hours') : ''}${M ? (H ? ' ' : '') + M + ' minutes' : ''}` || '0 minutes'); };
   const c24 = m => `${String(Math.floor(((m % 1440) + 1440) % 1440 / 60)).padStart(2, '0')}:${String(((m % 60) + 60) % 60).padStart(2, '0')}`;
   T.dayTime = { name: 'दिवस बदलणारी वेळ — उशिरा आलेली गाडी, आधी निघालेली बस, रात्रीची झोप, 24 तासांचे घड्याळ', gen(R, L) {
     L = L || 2;
     const step = L === 1 ? 60 : L === 2 ? 15 : 5, kind = R.pick(L === 1 ? ['late', 'sleep'] : ['late', 'before', 'sleep', 'h24']);
-    const swapAP = s => s.includes('म.पू.') ? s.replace('म.पू.', 'म.उ.') : s.replace('म.उ.', 'म.पू.');
-    const trick = 'युक्ती: रात्री 12 नंतर दिवस बदलतो आणि वेळ परत म.पू. 12 पासून सुरू होते — आधी 12 पर्यंतचा वेळ, मग उरलेला वेळ';
+    const swapAP = (x, y) => wk(x + (Math.floor(((x % 1440) + 1440) % 1440 / 720) ? -720 : 720) + (y || 0)).s;
+    const trick = t('युक्ती: रात्री 12 नंतर दिवस बदलतो आणि वेळ परत म.पू. 12 पासून सुरू होते — आधी 12 पर्यंतचा वेळ, मग उरलेला वेळ', 'Trick: after 12 midnight the day changes and the time starts again from 12 a.m. — first take the time up to 12, then the rest');
     if (kind === 'late' || kind === 'before') {
       const day = R.ri(0, 6), late = kind === 'late';
       const t0 = day * 1440 + (late ? R.ri(Math.ceil(18 * 60 / step), Math.floor(23 * 60 / step)) * step : R.ri(1, Math.floor(5 * 60 / step)) * step);
       const d = (late ? R.ri(3, 8) * 60 : R.ri(3, 9) * 60) + (L === 1 ? 0 : R.ri(0, 59 / step | 0) * step);
       const t1 = late ? t0 + d : t0 - d, A0 = wk(t0), A1 = wk(t1);
       if (A0.d === A1.d) return null;
-      const sameDay = `${VAR[A0.d]}, ${A1.s.split(', ')[1]}`, ans = A1.s;
-      const who = R.pick(['चेन्नम्मा एक्सप्रेस', 'देवगिरी एक्सप्रेस', 'सह्याद्री एक्सप्रेस', 'महालक्ष्मी एक्सप्रेस', 'एस.टी. बस', 'खासगी बस']);
-      const q = late ? `${who} ${VAR[A0.d]}ी ${A0.s.split(', ')[1]} (${part(A0.h)} ${A0.h % 12 || 12}:${String(A0.mi).padStart(2, '0')}) वाजता स्टेशनवर येणार होती. ती ${hmTxt(d)} उशिरा आली, तर ती केव्हा आली?`
-        : `${who} ${VAR[A0.d]}ी ${A0.s.split(', ')[1]} वाजता पोहोचली. प्रवासाला ${hmTxt(d)} लागले, तर ती केव्हा निघाली होती?`;
-      return mk(R, { q, a: ans, w: [sameDay, swapAP(ans), swapAP(sameDay)],
-        steps: [late ? `${A0.s} पासून रात्री 12 पर्यंत ${hmTxt(1440 - (t0 % 1440))}` : `${A0.s} पासून मागे रात्री 12 पर्यंत ${hmTxt(t0 % 1440)}`,
-          late ? `उरलेले ${hmTxt(d - (1440 - (t0 % 1440)))} → दुसऱ्या दिवशी` : `उरलेले ${hmTxt(d - (t0 % 1440))} → आदल्या दिवशी`, `उत्तर: ${ans}`, trick] });
+      const ans = A1.s, sameDay = wk(t1 + (late ? -1440 : 1440)).s;
+      const wi = R.ri(0, 5), who = t(['चेन्नम्मा एक्सप्रेस', 'देवगिरी एक्सप्रेस', 'सह्याद्री एक्सप्रेस', 'महालक्ष्मी एक्सप्रेस', 'एस.टी. बस', 'खासगी बस'][wi], ['Chennamma Express', 'Devagiri Express', 'Sahyadri Express', 'Mahalaxmi Express', 'The S.T. bus', 'The private bus'][wi]);
+      const q = late ? t(`${who} ${VAR[A0.d]}ी ${A0.tm} (${part(A0.h)} ${A0.h % 12 || 12}:${String(A0.mi).padStart(2, '0')}) वाजता स्टेशनवर येणार होती. ती ${hmTxt(d)} उशिरा आली, तर ती केव्हा आली?`, `${who} was to arrive at the station on ${DAY_EN[A0.d]} at ${A0.tm}. It arrived ${hmTxt(d)} late. When did it arrive?`)
+        : t(`${who} ${VAR[A0.d]}ी ${A0.tm} वाजता पोहोचली. प्रवासाला ${hmTxt(d)} लागले, तर ती केव्हा निघाली होती?`, `${who} reached on ${DAY_EN[A0.d]} at ${A0.tm}. The journey took ${hmTxt(d)}. When did it start?`);
+      return mk(R, { q, a: ans, w: [sameDay, swapAP(t1), swapAP(t1, late ? -1440 : 1440)],
+        steps: [late ? t(`${A0.s} पासून रात्री 12 पर्यंत ${hmTxt(1440 - (t0 % 1440))}`, `From ${A0.s} to 12 midnight: ${hmTxt(1440 - (t0 % 1440))}`) : t(`${A0.s} पासून मागे रात्री 12 पर्यंत ${hmTxt(t0 % 1440)}`, `From ${A0.s} back to 12 midnight: ${hmTxt(t0 % 1440)}`),
+          late ? t(`उरलेले ${hmTxt(d - (1440 - (t0 % 1440)))} → दुसऱ्या दिवशी`, `The remaining ${hmTxt(d - (1440 - (t0 % 1440)))} → on the next day`) : t(`उरलेले ${hmTxt(d - (t0 % 1440))} → आदल्या दिवशी`, `The remaining ${hmTxt(d - (t0 % 1440))} → on the day before`), t(`उत्तर: ${ans}`, `Answer: ${ans}`), trick] });
     }
     if (kind === 'sleep') {
       const sl = R.ri(Math.ceil(20 * 60 / step), Math.floor(23.5 * 60 / step)) * step, up = R.ri(Math.ceil(5 * 60 / step), Math.floor(7.5 * 60 / step)) * step, dd = 1440 - sl + up;
-      const who = R.pick(['आर्यन', 'सई', 'राधा', 'ओम', 'समर्थ', 'प्राची']);
+      const wi = R.ri(0, 5), who = t(['आर्यन', 'सई', 'राधा', 'ओम', 'समर्थ', 'प्राची'][wi], ['Aryan', 'Sai', 'Radha', 'Om', 'Samarth', 'Prachi'][wi]), girl = [1, 2, 5].includes(wi);
       const tx = m => `${m % 720 === 0 ? 12 : Math.floor((m % 720) / 60) || 12}:${String(m % 60).padStart(2, '0')}`;
-      return mk(R, { q: `${who} रात्री ${tx(sl)} वाजता झोपला/झोपली आणि सकाळी ${tx(up)} वाजता उठला/उठली. तर झोप किती वेळ झाली?`.replace(/झोपला\/झोपली/, ['सई', 'राधा', 'प्राची'].includes(who) ? 'झोपली' : 'झोपला').replace(/उठला\/उठली/, ['सई', 'राधा', 'प्राची'].includes(who) ? 'उठली' : 'उठला'),
+      return mk(R, { q: t(`${who} रात्री ${tx(sl)} वाजता ${girl ? 'झोपली' : 'झोपला'} आणि सकाळी ${tx(up)} वाजता ${girl ? 'उठली' : 'उठला'}. तर झोप किती वेळ झाली?`, `${who} went to sleep at ${tx(sl)} p.m. and woke up at ${tx(up)} a.m. For how long did ${girl ? 'she' : 'he'} sleep?`),
         a: hmTxt(dd), w: [hmTxt(Math.abs((sl % 720) - up)), hmTxt(dd + 60), hmTxt(dd - 60), hmTxt(720 - (sl % 720) + up + 60)].filter(s => s !== hmTxt(dd)),
-        steps: [`रात्री ${tx(sl)} ते रात्री 12: ${hmTxt(1440 - sl)}`, `रात्री 12 ते सकाळी ${tx(up)}: ${hmTxt(up)}`, `एकूण ${hmTxt(dd)}`, 'युक्ती: रात्री 12 ला तुकडे करा — 12 पर्यंत + 12 नंतर'] });
+        steps: [t(`रात्री ${tx(sl)} ते रात्री 12: ${hmTxt(1440 - sl)}`, `${tx(sl)} p.m. to 12 midnight: ${hmTxt(1440 - sl)}`), t(`रात्री 12 ते सकाळी ${tx(up)}: ${hmTxt(up)}`, `12 midnight to ${tx(up)} a.m.: ${hmTxt(up)}`), t(`एकूण ${hmTxt(dd)}`, `Total ${hmTxt(dd)}`), t('युक्ती: रात्री 12 ला तुकडे करा — 12 पर्यंत + 12 नंतर', 'Trick: break the time at 12 midnight — before 12 + after 12')] });
     }
     // 24-hour clock across midnight
     const s = R.ri(Math.ceil(20 * 60 / step), Math.floor(23.75 * 60 / step)) * step, d = R.ri(2, 6) * 60 + R.ri(0, 59 / step | 0) * step, e = s + d;
     if (e < 1440) return null;
-    const bad24 = `${Math.floor(e / 60)}:${String(e % 60).padStart(2, '0')}`;
-    return mk(R, { q: `एक विमान ${c24(s)} वाजता निघाले. प्रवासाला ${hmTxt(d)} लागले. तर ते 24 तासांच्या घड्याळानुसार केव्हा पोहोचले?`, a: `दुसऱ्या दिवशी ${c24(e)}`, w: [`त्याच दिवशी ${c24(e)}`, `त्याच दिवशी ${bad24}`, `दुसऱ्या दिवशी ${c24(e + 60)}`],
-      steps: [`${c24(s)} + ${hmTxt(d)} = ${bad24}`, `24:00 नंतर दिवस बदलतो → ${bad24} − 24:00 = ${c24(e)}`, 'युक्ती: 24 पेक्षा जास्त तास आले तर 24 वजा करा आणि "दुसऱ्या दिवशी" म्हणा'] });
+    const bad24 = `${Math.floor(e / 60)}:${String(e % 60).padStart(2, '0')}`, ND = t('दुसऱ्या दिवशी', 'next day'), SD = t('त्याच दिवशी', 'same day');
+    return mk(R, { q: t(`एक विमान ${c24(s)} वाजता निघाले. प्रवासाला ${hmTxt(d)} लागले. तर ते 24 तासांच्या घड्याळानुसार केव्हा पोहोचले?`, `A plane took off at ${c24(s)}. The journey took ${hmTxt(d)}. When did it land, by the 24-hour clock?`), a: `${ND} ${c24(e)}`, w: [`${SD} ${c24(e)}`, `${SD} ${bad24}`, `${ND} ${c24(e + 60)}`],
+      steps: [`${c24(s)} + ${hmTxt(d)} = ${bad24}`, t(`24:00 नंतर दिवस बदलतो → ${bad24} − 24:00 = ${c24(e)}`, `After 24:00 the day changes → ${bad24} − 24:00 = ${c24(e)}`), t('युक्ती: 24 पेक्षा जास्त तास आले तर 24 वजा करा आणि "दुसऱ्या दिवशी" म्हणा', 'Trick: if the hours go past 24, subtract 24 and say "next day"')] });
   } };
   // ⏱ वेळेची एकके: तास, मिनिटे, सेकंद, पाव / अर्धा / पाऊण / दीड तास
-  const TU = [[15, 'पाव तास'], [30, 'अर्धा तास'], [45, 'पाऊण तास'], [90, 'दीड तास'], [60, '1 तास'], [150, 'अडीच तास']];
-  const secTxt = m => `${m * 60} सेकंद`;
+  const TU = [[15, 'पाव तास', 'a quarter of an hour'], [30, 'अर्धा तास', 'half an hour'], [45, 'पाऊण तास', 'three quarters of an hour'], [90, 'दीड तास', 'one and a half hours'], [60, '1 तास', '1 hour'], [150, 'अडीच तास', 'two and a half hours']];
+  const MIN = v => t(`${v} मिनिटे`, `${v} minutes`), SEC = v => t(`${v} सेकंद`, `${v} seconds`);
   T.timeUnits = { name: 'वेळेची एकके — तास, मिनिटे, सेकंद, पाव / अर्धा / पाऊण तास', gen(R, L) {
     L = L || 2;
     const kind = R.pick(L === 1 ? ['odd', 'conv'] : ['odd', 'most', 'conv', 'conv']);
-    const forms = m => { const f = [`${m} मिनिटे`, secTxt(m)]; TU.forEach(([v, t]) => v === m && f.push(t)); if (m > 60 && m % 60) f.push(`1 तास ${m - 60} मिनिटे`); return f; };
-    const names = R.shuffle(['शिवम', 'सीमा', 'सोनाली', 'राहुल', 'अमर', 'पूजा', 'निखिल']);
+    const forms = m => { const f = [MIN(m), SEC(m * 60)]; TU.forEach(([v, a, b]) => v === m && f.push(t(a, b))); if (m > 60 && m % 60) f.push(t(`1 तास ${m - 60} मिनिटे`, `1 hour ${m - 60} minutes`)); return f; };
+    const NM = [['शिवम', 'Shivam'], ['सीमा', 'Seema'], ['सोनाली', 'Sonali'], ['राहुल', 'Rahul'], ['अमर', 'Amar'], ['पूजा', 'Pooja'], ['निखिल', 'Nikhil']], names = R.shuffle(NM).map(([a, b]) => t(a, b));
     if (kind === 'odd') {   // three forms of one time, one different (paper Q58)
       const m = R.pick([15, 30, 45, 90]), F = R.shuffle(forms(m)).slice(0, 3), other = R.pick([m + 5, m - 5, m * 2, m + 15].filter(v => v > 0 && v !== m)), O = R.pick(forms(other));
       if (F.length < 3) return null;
-      return mk(R, { q: 'खालीलपैकी कोणती वेळ बाकीच्या तीन वेळांपेक्षा वेगळी आहे?', a: O, w: F, steps: [`${F.join(' = ')} = ${m} मिनिटे`, `${O} = ${other} मिनिटे`, 'युक्ती: सगळ्या वेळा मिनिटांत बदला — 1 मिनिट = 60 सेकंद, पाव तास = 15 मिनिटे'] });
+      return mk(R, { q: t('खालीलपैकी कोणती वेळ बाकीच्या तीन वेळांपेक्षा वेगळी आहे?', 'Which of the following times is different from the other three?'), a: O, w: F,
+        steps: [`${F.join(' = ')} = ${MIN(m)}`, `${O} = ${MIN(other)}`, t('युक्ती: सगळ्या वेळा मिनिटांत बदला — 1 मिनिट = 60 सेकंद, पाव तास = 15 मिनिटे', 'Trick: change every time into minutes — 1 minute = 60 seconds, a quarter of an hour = 15 minutes')] });
     }
     if (kind === 'most') {   // who took the longest / shortest
       const ms = R.shuffle([15, 30, 45, 60, 90, 20, 40, 50]).slice(0, 4); if (new Set(ms).size < 4) return null;
       const big = R.r() < 0.5, best = big ? Math.max(...ms) : Math.min(...ms);
       const sayM = ms.map(m => R.pick(forms(m)));
-      const job = R.pick(['शाळेची बाग पाणी घालायला', 'वर्ग झाडायला', 'गृहपाठ करायला', 'सायकलवरून शाळेत जायला']);
-      return mk(R, { q: `${job} ${names[0]}ला ${sayM[0]}, ${names[1]}ला ${sayM[1]}, ${names[2]}ला ${sayM[2]} आणि ${names[3]}ला ${sayM[3]} लागतात. तर सर्वांत ${big ? 'जास्त' : 'कमी'} वेळ कोणाला लागतो?`, a: names[ms.indexOf(best)], w: names.slice(0, 4).filter((_, i) => ms[i] !== best),
-        steps: [ms.map((m, i) => `${names[i]}: ${sayM[i]} = ${m} मिनिटे`).join(' · '), `सर्वांत ${big ? 'जास्त' : 'कमी'}: ${best} मिनिटे`, 'युक्ती: आधी सगळ्या वेळा मिनिटांत बदला, मग तुलना करा'] });
+      const ji = R.ri(0, 3), job = t(['शाळेची बाग पाणी घालायला', 'वर्ग झाडायला', 'गृहपाठ करायला', 'सायकलवरून शाळेत जायला'][ji], ['to water the school garden', 'to sweep the classroom', 'to finish the homework', 'to cycle to school'][ji]);
+      return mk(R, { q: t(`${job} ${names[0]}ला ${sayM[0]}, ${names[1]}ला ${sayM[1]}, ${names[2]}ला ${sayM[2]} आणि ${names[3]}ला ${sayM[3]} लागतात. तर सर्वांत ${big ? 'जास्त' : 'कमी'} वेळ कोणाला लागतो?`,
+        `${names[0]} takes ${sayM[0]}, ${names[1]} takes ${sayM[1]}, ${names[2]} takes ${sayM[2]} and ${names[3]} takes ${sayM[3]} ${job}. Who takes the ${big ? 'longest' : 'shortest'} time?`), a: names[ms.indexOf(best)], w: names.slice(0, 4).filter((_, i) => ms[i] !== best),
+        steps: [ms.map((m, i) => `${names[i]}: ${sayM[i]} = ${MIN(m)}`).join(' · '), t(`सर्वांत ${big ? 'जास्त' : 'कमी'}: ${best} मिनिटे`, `The ${big ? 'longest' : 'shortest'}: ${best} minutes`), t('युक्ती: आधी सगळ्या वेळा मिनिटांत बदला, मग तुलना करा', 'Trick: first change every time into minutes, then compare')] });
     }
     const c = R.pick(['h2m', 's2m', 'm2s', 'frac']);
-    if (c === 'h2m') { const h = R.ri(1, 4), m = R.pick([10, 15, 20, 25, 30, 40, 45]); return mk(R, { q: `${h} तास ${m} मिनिटे म्हणजे किती मिनिटे?`, a: h * 60 + m, w: [h * 100 + m, h * 60, h + m, (h + 1) * 60 + m], fmt: v => v + ' मिनिटे', step: 10, steps: [`1 तास = 60 मिनिटे → ${h} × 60 = ${h * 60}`, `${h * 60} + ${m} = ${h * 60 + m}`, 'युक्ती: तासाला 100 नाही, 60 ने गुणा'] }); }
-    if (c === 's2m') { const m = R.ri(2, 15); return mk(R, { q: `${m * 60} सेकंद म्हणजे किती मिनिटे?`, a: m, w: [m * 10, m * 6, m + 1, m + 2], fmt: v => v + ' मिनिटे', steps: [`60 सेकंद = 1 मिनिट`, `${m * 60} ÷ 60 = ${m}`, 'युक्ती: सेकंदांतून शेवटचा 0 काढा व 6 ने भागा'] }); }
-    if (c === 'm2s') { const m = R.ri(1, 5), s = R.pick([10, 15, 20, 30, 40, 45]); return mk(R, { q: `${m} मिनिटे ${s} सेकंद म्हणजे किती सेकंद?`, a: m * 60 + s, w: [m * 100 + s, m + s, m * 60, (m + 1) * 60 + s], fmt: v => v + ' सेकंद', step: 10, steps: [`${m} × 60 = ${m * 60}`, `${m * 60} + ${s} = ${m * 60 + s}`, 'युक्ती: 1 मिनिट = 60 सेकंद'] }); }
-    const [v, t] = R.pick(TU.filter(x => x[0] !== 60)); return mk(R, { q: `${t} म्हणजे किती मिनिटे?`, a: v, w: [v + 15, v - 15, v * 2, 25, 50].filter(x => x > 0 && x !== v), fmt: x => x + ' मिनिटे', steps: [`1 तास = 60 मिनिटे`, `${t} = ${v} मिनिटे`, 'युक्ती: पाव = 60 ÷ 4 = 15, अर्धा = 30, पाऊण = 45, दीड = 60 + 30'] });
+    if (c === 'h2m') { const h = R.ri(1, 4), m = R.pick([10, 15, 20, 25, 30, 40, 45]); return mk(R, { q: t(`${h} तास ${m} मिनिटे म्हणजे किती मिनिटे?`, `How many minutes are there in ${h} ${h === 1 ? 'hour' : 'hours'} ${m} minutes?`), a: h * 60 + m, w: [h * 100 + m, h * 60, h + m, (h + 1) * 60 + m], fmt: MIN, step: 10,
+      steps: [t(`1 तास = 60 मिनिटे → ${h} × 60 = ${h * 60}`, `1 hour = 60 minutes → ${h} × 60 = ${h * 60}`), `${h * 60} + ${m} = ${h * 60 + m}`, t('युक्ती: तासाला 100 नाही, 60 ने गुणा', 'Trick: multiply hours by 60, not by 100')] }); }
+    if (c === 's2m') { const m = R.ri(2, 15); return mk(R, { q: t(`${m * 60} सेकंद म्हणजे किती मिनिटे?`, `How many minutes are there in ${m * 60} seconds?`), a: m, w: [m * 10, m * 6, m + 1, m + 2], fmt: MIN,
+      steps: [t('60 सेकंद = 1 मिनिट', '60 seconds = 1 minute'), `${m * 60} ÷ 60 = ${m}`, t('युक्ती: सेकंदांतून शेवटचा 0 काढा व 6 ने भागा', 'Trick: drop the last 0 and divide by 6')] }); }
+    if (c === 'm2s') { const m = R.ri(1, 5), s = R.pick([10, 15, 20, 30, 40, 45]); return mk(R, { q: t(`${m} मिनिटे ${s} सेकंद म्हणजे किती सेकंद?`, `How many seconds are there in ${m} ${m === 1 ? 'minute' : 'minutes'} ${s} seconds?`), a: m * 60 + s, w: [m * 100 + s, m + s, m * 60, (m + 1) * 60 + s], fmt: SEC, step: 10,
+      steps: [`${m} × 60 = ${m * 60}`, `${m * 60} + ${s} = ${m * 60 + s}`, t('युक्ती: 1 मिनिट = 60 सेकंद', 'Trick: 1 minute = 60 seconds')] }); }
+    const [v, a, b] = R.pick(TU.filter(x => x[0] !== 60)), nm = t(a, b);
+    return mk(R, { q: t(`${nm} म्हणजे किती मिनिटे?`, `How many minutes are there in ${nm}?`), a: v, w: [v + 15, v - 15, v * 2, 25, 50].filter(x => x > 0 && x !== v), fmt: MIN,
+      steps: [t('1 तास = 60 मिनिटे', '1 hour = 60 minutes'), `${nm} = ${MIN(v)}`, t('युक्ती: पाव = 60 ÷ 4 = 15, अर्धा = 30, पाऊण = 45, दीड = 60 + 30', 'Trick: a quarter = 60 ÷ 4 = 15, half = 30, three quarters = 45, one and a half = 60 + 30')] });
   } };
 
-  // ═════════════ A7–A10: क्रियेतील चूक (Q53), सम-विषम दोन पायऱ्या (Q34), चाके / डोकी-पाय (Q45), कोण बरोबर लिहिलं (Q38) ═════════════
-  const KIDS = ['सूरज', 'अमेय', 'सफा', 'तन्वी', 'आर्या', 'ओंकार', 'मीरा', 'कबीर', 'स्नेहा', 'यश'];
-  const GIRLS = new Set(['सफा', 'तन्वी', 'आर्या', 'मीरा', 'स्नेहा']);
-  const ne = (k, m, f) => GIRLS.has(k) ? f : m;   // ने/ली endings: "सूरजने … केला", "मीराने … केली"
+  // ═════════════ A7–A10: क्रियेतील चूक (Q53), सम-विषम दोन पायऱ्या (Q34), चाके / डोकी-पाय (Q45), कोण बरोबर लिहिलं (Q38) · मराठी + English ═════════════
+  const KIDS = [['सूरज', 'Suraj', 0], ['अमेय', 'Ameya', 0], ['सफा', 'Safa', 1], ['तन्वी', 'Tanvi', 1], ['आर्या', 'Arya', 1], ['ओंकार', 'Omkar', 0], ['मीरा', 'Meera', 1], ['कबीर', 'Kabir', 0], ['स्नेहा', 'Sneha', 1], ['यश', 'Yash', 0]];
+  const kidN = k => t(k[0], k[1]), his = (k, mrM, mrF) => t(k[2] ? mrF : mrM, k[2] ? 'her' : 'his');
   T.opErr = { name: 'क्रियेतील चूक — ऐवजी भागले / गुणले / वजा केले, उत्तर किती ने चुकले', gen(R, L) {
     L = L || 2;
-    const kid = R.pick(KIDS), kind = R.pick(L === 1 ? ['div', 'addsub'] : ['div', 'mul', 'addsub', 'addmul']);
+    const K = R.pick(KIDS), kid = kidN(K), kind = R.pick(L === 1 ? ['div', 'addsub'] : ['div', 'mul', 'addsub', 'addmul']);
     if (kind === 'div') {
       const pairs = L === 1 ? [[2, 4], [3, 6], [2, 8], [4, 8], [3, 9], [5, 10]] : [[6, 16], [4, 14], [3, 13], [5, 15], [6, 12], [8, 18], [4, 24], [7, 14], [9, 18]];
       const [p, q] = R.shuffle(R.pick(pairs)), l = p * q / gcdF(p, q), N = l * R.ri(1, L === 1 ? 5 : 8);
       if (N > (L === 1 ? 100 : 999)) return null;
       const a = N / p, b = N / q, d = Math.abs(a - b);
-      return mk(R, { q: `${kid}ने ${N} ला ${p} ने भागण्याऐवजी चुकून ${q} ने भागले. तर ${ne(kid, 'त्याचा', 'तिचा')} भागाकार किती ने चुकला?`, a: d, w: [a, b, a + b, Math.abs(q - p)],
-        steps: [`बरोबर: ${N} ÷ ${p} = ${a}`, `चुकीचे: ${N} ÷ ${q} = ${b}`, `फरक: ${Math.max(a, b)} − ${Math.min(a, b)} = ${d}`, 'युक्ती: दोन्ही भागाकार काढा आणि मग वजा करा — भाजकांतील फरक (' + Math.abs(q - p) + ') हे उत्तर नाही'] });
+      return mk(R, { q: t(`${kid}ने ${N} ला ${p} ने भागण्याऐवजी चुकून ${q} ने भागले. तर ${his(K, 'त्याचा', 'तिचा')} भागाकार किती ने चुकला?`, `${kid} divided ${N} by ${q} instead of by ${p} by mistake. By how much was ${his(K)} answer wrong?`), a: d, w: [a, b, a + b, Math.abs(q - p)],
+        steps: [t(`बरोबर: ${N} ÷ ${p} = ${a}`, `Correct: ${N} ÷ ${p} = ${a}`), t(`चुकीचे: ${N} ÷ ${q} = ${b}`, `Wrong: ${N} ÷ ${q} = ${b}`), t(`फरक: ${Math.max(a, b)} − ${Math.min(a, b)} = ${d}`, `Difference: ${Math.max(a, b)} − ${Math.min(a, b)} = ${d}`),
+          t(`युक्ती: दोन्ही भागाकार काढा आणि मग वजा करा — भाजकांतील फरक (${Math.abs(q - p)}) हे उत्तर नाही`, `Trick: find both answers, then subtract — the difference of the divisors (${Math.abs(q - p)}) is not the answer`)] });
     }
     if (kind === 'mul') {
       const x = R.ri(1, 9), y = R.ri(1, 9); if (x === y) return null;
       const p = 10 * x + y, q = 10 * y + x, n = R.ri(L === 3 ? 12 : 3, L === 3 ? 48 : 15), d = n * Math.abs(p - q);
-      return mk(R, { q: `${kid}ने ${n} ला ${p} ऐवजी चुकून ${q} ने गुणले. तर ${ne(kid, 'त्याचे', 'तिचे')} उत्तर बरोबर उत्तरापेक्षा किती ने ${q > p ? 'जास्त' : 'कमी'} आले?`, a: d, w: [Math.abs(p - q), n * p, n * q, d + n],
-        steps: [`बरोबर: ${n} × ${p} = ${n * p}`, `चुकीचे: ${n} × ${q} = ${n * q}`, `फरक = ${d}`, `युक्ती: फरक = ${n} × (${Math.max(p, q)} − ${Math.min(p, q)}) = ${n} × ${Math.abs(p - q)} = ${d}`] });
+      return mk(R, { q: t(`${kid}ने ${n} ला ${p} ऐवजी चुकून ${q} ने गुणले. तर ${his(K, 'त्याचे', 'तिचे')} उत्तर बरोबर उत्तरापेक्षा किती ने ${q > p ? 'जास्त' : 'कमी'} आले?`, `${kid} multiplied ${n} by ${q} instead of ${p} by mistake. By how much was ${his(K)} answer ${q > p ? 'more' : 'less'} than the correct answer?`), a: d, w: [Math.abs(p - q), n * p, n * q, d + n],
+        steps: [t(`बरोबर: ${n} × ${p} = ${n * p}`, `Correct: ${n} × ${p} = ${n * p}`), t(`चुकीचे: ${n} × ${q} = ${n * q}`, `Wrong: ${n} × ${q} = ${n * q}`), t(`फरक = ${d}`, `Difference = ${d}`), t(`युक्ती: फरक = ${n} × (${Math.max(p, q)} − ${Math.min(p, q)}) = ${n} × ${Math.abs(p - q)} = ${d}`, `Trick: difference = ${n} × (${Math.max(p, q)} − ${Math.min(p, q)}) = ${n} × ${Math.abs(p - q)} = ${d}`)] });
     }
     if (kind === 'addsub') {
       const k = L === 1 ? R.ri(2, 9) * 5 : R.ri(11, 99), got = R.ri(k + 5, L === 1 ? 150 : 900), x = got + k, right = x + k;
-      return mk(R, { q: `एका संख्येत ${k} मिळवायचे होते, पण ${kid}ने चुकून ${k} वजा केले आणि उत्तर ${got} आले. तर बरोबर उत्तर किती?`, a: right, w: [x, got + k * 3, got - k, got],
-        steps: [`आधी संख्या शोधा: ${got} + ${k} = ${x}`, `बरोबर उत्तर: ${x} + ${k} = ${right}`, `युक्ती: वजा ऐवजी मिळवायचे होते → चुकीच्या उत्तरात ${k} दोनदा मिळवा: ${got} + ${2 * k} = ${right}`] });
+      return mk(R, { q: t(`एका संख्येत ${k} मिळवायचे होते, पण ${kid}ने चुकून ${k} वजा केले आणि उत्तर ${got} आले. तर बरोबर उत्तर किती?`, `${kid} had to add ${k} to a number, but subtracted ${k} by mistake and got ${got}. What is the correct answer?`), a: right, w: [x, got + k * 3, got - k, got],
+        steps: [t(`आधी संख्या शोधा: ${got} + ${k} = ${x}`, `First find the number: ${got} + ${k} = ${x}`), t(`बरोबर उत्तर: ${x} + ${k} = ${right}`, `Correct answer: ${x} + ${k} = ${right}`), t(`युक्ती: वजा ऐवजी मिळवायचे होते → चुकीच्या उत्तरात ${k} दोनदा मिळवा: ${got} + ${2 * k} = ${right}`, `Trick: it was to be added, not subtracted → add ${k} twice to the wrong answer: ${got} + ${2 * k} = ${right}`)] });
     }
     const n = R.ri(6, 40), k = R.ri(3, 9), d = n * k - (n + k);
-    return mk(R, { q: `${kid}ने ${n} मध्ये ${k} मिळवण्याऐवजी ${n} ला ${k} ने गुणले. तर ${ne(kid, 'त्याचे', 'तिचे')} उत्तर किती ने जास्त आले?`, a: d, w: [n * k, n + k, d + k, d - 1],
-      steps: [`बरोबर: ${n} + ${k} = ${n + k}`, `चुकीचे: ${n} × ${k} = ${n * k}`, `फरक: ${n * k} − ${n + k} = ${d}`, 'युक्ती: दोन्ही उत्तरे काढून मोठ्यातून लहान वजा करा'] });
+    return mk(R, { q: t(`${kid}ने ${n} मध्ये ${k} मिळवण्याऐवजी ${n} ला ${k} ने गुणले. तर ${his(K, 'त्याचे', 'तिचे')} उत्तर किती ने जास्त आले?`, `${kid} multiplied ${n} by ${k} instead of adding ${k} to ${n}. By how much was ${his(K)} answer more?`), a: d, w: [n * k, n + k, d + k, d - 1],
+      steps: [t(`बरोबर: ${n} + ${k} = ${n + k}`, `Correct: ${n} + ${k} = ${n + k}`), t(`चुकीचे: ${n} × ${k} = ${n * k}`, `Wrong: ${n} × ${k} = ${n * k}`), t(`फरक: ${n * k} − ${n + k} = ${d}`, `Difference: ${n * k} − ${n + k} = ${d}`), t('युक्ती: दोन्ही उत्तरे काढून मोठ्यातून लहान वजा करा', 'Trick: find both answers and subtract the smaller from the bigger')] });
   } };
   // सम-विषम: सर्वांत मोठी / लहान k-अंकी सम / विषम संख्या, दोन पायऱ्या
-  const KW = ['', 'एक', 'दोन', 'तीन'];
-  const OE = { 'सर्वांत मोठी विषम': k => 10 ** k - 1, 'सर्वांत लहान विषम': k => k === 1 ? 1 : 10 ** (k - 1) + 1, 'सर्वांत मोठी सम': k => 10 ** k - 2, 'सर्वांत लहान सम': k => k === 1 ? 2 : 10 ** (k - 1) };
+  const KW = ['', 'एक', 'दोन', 'तीन'], KW_EN = ['', 'one', 'two', 'three'];
+  // [id, मराठी, English, f(k)]
+  const OE = [['gOdd', 'सर्वांत मोठी विषम', 'greatest', 'odd', k => 10 ** k - 1], ['sOdd', 'सर्वांत लहान विषम', 'smallest', 'odd', k => k === 1 ? 1 : 10 ** (k - 1) + 1], ['gEven', 'सर्वांत मोठी सम', 'greatest', 'even', k => 10 ** k - 2], ['sEven', 'सर्वांत लहान सम', 'smallest', 'even', k => k === 1 ? 2 : 10 ** (k - 1)]];
+  const oeTxt = (o, k) => t(`${KW[k]} अंकी ${o[1]} संख्या`, `the ${o[2]} ${k}-digit ${o[3]} number`);
   T.oddEven2 = { name: 'सम-विषम संख्या — दोन पायऱ्या (कवायतीच्या रांगा, बेरीज, फरक) व नियम', gen(R, L) {
     L = L || 2;
     const kind = R.pick(L === 1 ? ['story', 'rule'] : ['story', 'story', 'calc', 'rule']);
     if (kind === 'rule') {
-      const R2 = [['दोन विषम संख्यांची बेरीज नेहमी सम असते', true], ['दोन सम संख्यांची बेरीज नेहमी सम असते', true], ['एक सम व एक विषम संख्येची बेरीज नेहमी विषम असते', true], ['दोन विषम संख्यांचा गुणाकार नेहमी विषम असतो', true], ['सम व विषम संख्येचा गुणाकार नेहमी सम असतो', true],
-        ['दोन विषम संख्यांची बेरीज नेहमी विषम असते', false], ['दोन सम संख्यांचा गुणाकार विषम असतो', false], ['एक सम व एक विषम संख्येची बेरीज सम असते', false], ['दोन विषम संख्यांचा गुणाकार सम असतो', false], ['0 ही विषम संख्या आहे', false], ['सम व विषम संख्येचा गुणाकार विषम असतो', false]];
-      const want = R.r() < 0.5, one = R.pick(R2.filter(r => r[1] === want)), rest = R.shuffle(R2.filter(r => r[1] !== want)).slice(0, 3);
-      return mk(R, { q: `खालीलपैकी कोणते विधान ${want ? 'बरोबर' : 'चूक'} आहे?`, a: one[0], w: rest.map(r => r[0]), steps: ['युक्ती: लहान उदाहरण घेऊन पाहा — 3 + 5 = 8 (सम), 3 × 5 = 15 (विषम), 2 × 3 = 6 (सम), 2 + 3 = 5 (विषम)', `"${one[0]}" — ${want ? 'बरोबर' : 'चूक'}`] });
+      const R2 = [['दोन विषम संख्यांची बेरीज नेहमी सम असते', 'The sum of two odd numbers is always even', true], ['दोन सम संख्यांची बेरीज नेहमी सम असते', 'The sum of two even numbers is always even', true], ['एक सम व एक विषम संख्येची बेरीज नेहमी विषम असते', 'The sum of an even and an odd number is always odd', true], ['दोन विषम संख्यांचा गुणाकार नेहमी विषम असतो', 'The product of two odd numbers is always odd', true], ['सम व विषम संख्येचा गुणाकार नेहमी सम असतो', 'The product of an even and an odd number is always even', true],
+        ['दोन विषम संख्यांची बेरीज नेहमी विषम असते', 'The sum of two odd numbers is always odd', false], ['दोन सम संख्यांचा गुणाकार विषम असतो', 'The product of two even numbers is odd', false], ['एक सम व एक विषम संख्येची बेरीज सम असते', 'The sum of an even and an odd number is even', false], ['दोन विषम संख्यांचा गुणाकार सम असतो', 'The product of two odd numbers is even', false], ['0 ही विषम संख्या आहे', '0 is an odd number', false], ['सम व विषम संख्येचा गुणाकार विषम असतो', 'The product of an even and an odd number is odd', false]];
+      const want = R.r() < 0.5, one = R.pick(R2.filter(r => r[2] === want)), rest = R.shuffle(R2.filter(r => r[2] !== want)).slice(0, 3), S1 = r => t(r[0], r[1]);
+      return mk(R, { q: t(`खालीलपैकी कोणते विधान ${want ? 'बरोबर' : 'चूक'} आहे?`, `Which of the following statements is ${want ? 'true' : 'false'}?`), a: S1(one), w: rest.map(S1),
+        steps: [t('युक्ती: लहान उदाहरण घेऊन पाहा — 3 + 5 = 8 (सम), 3 × 5 = 15 (विषम), 2 × 3 = 6 (सम), 2 + 3 = 5 (विषम)', 'Trick: try small examples — 3 + 5 = 8 (even), 3 × 5 = 15 (odd), 2 × 3 = 6 (even), 2 + 3 = 5 (odd)'), `"${S1(one)}" — ${want ? t('बरोबर', 'true') : t('चूक', 'false')}`] });
     }
-    const names = Object.keys(OE), n1 = R.pick(names), n2 = R.pick(names), k1 = R.ri(1, L === 3 ? 3 : 2), k2 = R.ri(L === 1 ? 1 : 2, L === 3 ? 3 : 2);
-    const a = OE[n1](k1), b = OE[n2](k2), d1 = `${KW[k1]} अंकी ${n1} संख्या`, d2 = `${KW[k2]} अंकी ${n2} संख्या`;
-    const flip = n => n.includes('विषम') ? n.replace('विषम', 'सम') : n.replace('सम', 'विषम'), a2 = OE[flip(n1)](k1), b2 = OE[flip(n2)](k2);
+    const o1 = R.pick(OE), o2 = R.pick(OE), k1 = R.ri(1, L === 3 ? 3 : 2), k2 = R.ri(L === 1 ? 1 : 2, L === 3 ? 3 : 2);
+    const a = o1[4](k1), b = o2[4](k2), d1 = oeTxt(o1, k1), d2 = oeTxt(o2, k2);
+    const flip = o => OE.find(x => x[2] === o[2] && x[3] !== o[3]), a2 = flip(o1)[4](k1), b2 = flip(o2)[4](k2);
+    const cap = s => s[0].toUpperCase() + s.slice(1);
     if (kind === 'story') {
       if (a * b > 2000 || a < 2 || b < 2) return null;
-      const ctxs = [['संगीत कवायतीसाठी विद्यार्थी रांगेत उभे आहेत. रांगांची संख्या', 'प्रत्येक रांगेतील विद्यार्थी', 'कवायतीसाठी एकूण किती विद्यार्थी उभे आहेत?'], ['बागेत झाडांच्या ओळी लावल्या आहेत. ओळींची संख्या', 'प्रत्येक ओळीतील झाडे', 'बागेत एकूण किती झाडे आहेत?'], ['सभागृहात खुर्च्यांच्या रांगा आहेत. रांगांची संख्या', 'प्रत्येक रांगेतील खुर्च्या', 'सभागृहात एकूण किती खुर्च्या आहेत?']];
-      const [c0, c1, c2] = R.pick(ctxs);
-      return mk(R, { q: `${c0} ${d1} आहे. ${c1} ${d2} आहे. ${c2}`, a: a * b, w: [a2 * b, a * b2, a + b, a2 * b2].filter(v => v !== a * b), fmt: nf,
-        steps: [`${d1} = ${a}`, `${d2} = ${b}`, `एकूण = ${a} × ${b} = ${a * b}`, 'युक्ती: विषम संख्येचा एकक अंक 1, 3, 5, 7, 9; सम संख्येचा 0, 2, 4, 6, 8 — सर्वांत लहान 2-अंकी विषम 11, सर्वांत मोठी 2-अंकी सम 98'] });
+      const ci = R.ri(0, 2), C = [[['संगीत कवायतीसाठी विद्यार्थी रांगेत उभे आहेत. रांगांची संख्या', 'प्रत्येक रांगेतील विद्यार्थी', 'कवायतीसाठी एकूण किती विद्यार्थी उभे आहेत?'], ['Students stand in rows for a music drill. The number of rows is', 'The number of students in each row is', 'How many students are standing for the drill?']],
+        [['बागेत झाडांच्या ओळी लावल्या आहेत. ओळींची संख्या', 'प्रत्येक ओळीतील झाडे', 'बागेत एकूण किती झाडे आहेत?'], ['Trees are planted in rows in a garden. The number of rows is', 'The number of trees in each row is', 'How many trees are there in the garden?']],
+        [['सभागृहात खुर्च्यांच्या रांगा आहेत. रांगांची संख्या', 'प्रत्येक रांगेतील खुर्च्या', 'सभागृहात एकूण किती खुर्च्या आहेत?'], ['A hall has rows of chairs. The number of rows is', 'The number of chairs in each row is', 'How many chairs are there in the hall?']]][ci];
+      return mk(R, { q: t(`${C[0][0]} ${d1} आहे. ${C[0][1]} ${d2} आहे. ${C[0][2]}`, `${C[1][0]} ${d1}. ${C[1][1]} ${d2}. ${C[1][2]}`), a: a * b, w: [a2 * b, a * b2, a + b, a2 * b2].filter(v => v !== a * b), fmt: nf,
+        steps: [`${cap(d1)} = ${a}`, `${cap(d2)} = ${b}`, t(`एकूण = ${a} × ${b} = ${a * b}`, `Total = ${a} × ${b} = ${a * b}`), t('युक्ती: विषम संख्येचा एकक अंक 1, 3, 5, 7, 9; सम संख्येचा 0, 2, 4, 6, 8 — सर्वांत लहान 2-अंकी विषम 11, सर्वांत मोठी 2-अंकी सम 98', 'Trick: an odd number ends in 1, 3, 5, 7, 9; an even number in 0, 2, 4, 6, 8 — the smallest 2-digit odd number is 11, the greatest 2-digit even number is 98')] });
     }
-    const op = R.pick(['बेरीज', 'फरक']), v = op === 'बेरीज' ? a + b : Math.abs(a - b);
+    const sum = R.r() < 0.5, v = sum ? a + b : Math.abs(a - b);
     if (!v) return null;
-    return mk(R, { q: `${d1} आणि ${d2} ${op === 'फरक' ? 'यांतील फरक' : 'यांची बेरीज'} किती?`, a: v, w: [op === 'बेरीज' ? a2 + b : Math.abs(a2 - b), op === 'बेरीज' ? a + b2 : Math.abs(a - b2), op === 'बेरीज' ? Math.abs(a - b) : a + b, v + 2].filter(x => x !== v), fmt: nf,
-      steps: [`${d1} = ${a}`, `${d2} = ${b}`, `${op} = ${v}`, 'युक्ती: आधी दोन्ही संख्या स्वतंत्र लिहा, मग क्रिया करा'] });
+    return mk(R, { q: t(`${d1} आणि ${d2} ${sum ? 'यांची बेरीज' : 'यांतील फरक'} किती?`, `What is the ${sum ? 'sum' : 'difference'} of ${d1} and ${d2}?`), a: v, w: [sum ? a2 + b : Math.abs(a2 - b), sum ? a + b2 : Math.abs(a - b2), sum ? Math.abs(a - b) : a + b, v + 2].filter(x => x !== v), fmt: nf,
+      steps: [`${cap(d1)} = ${a}`, `${cap(d2)} = ${b}`, `${sum ? t('बेरीज', 'Sum') : t('फरक', 'Difference')} = ${v}`, t('युक्ती: आधी दोन्ही संख्या स्वतंत्र लिहा, मग क्रिया करा', 'Trick: first write both numbers separately, then do the operation')] });
   } };
   T.wheels = { name: 'चाके / डोकी-पाय — तीनचाकी-चारचाकी, सायकली-रिक्षा, कोंबड्या-शेळ्या', gen(R, L) {
     L = L || 2;
     const kind = R.pick(L === 3 ? ['known', 'known', 'heads'] : ['known']);
     if (kind === 'known') {
-      const [w1, w2, n1nm, n2nm, place] = R.pick([[3, 4, 'तीनचाकी', 'चारचाकी', 'एका कंपनीच्या आवारात'], [2, 3, 'सायकली', 'तीनचाकी रिक्षा', 'एका दुकानात'], [2, 4, 'दुचाकी', 'चारचाकी', 'एका वाहनतळावर'], [3, 4, 'रिक्षा', 'मोटारी', 'एका स्टँडवर']]);
+      const V = R.pick([[3, 4, ['तीनचाकी', 'three-wheelers'], ['चारचाकी', 'four-wheelers'], ['एका कंपनीच्या आवारात', 'In a company yard there are']], [2, 3, ['सायकली', 'bicycles'], ['तीनचाकी रिक्षा', 'auto-rickshaws'], ['एका दुकानात', 'In a shop there are']], [2, 4, ['दुचाकी', 'two-wheelers'], ['चारचाकी', 'four-wheelers'], ['एका वाहनतळावर', 'In a parking lot there are']], [3, 4, ['रिक्षा', 'rickshaws'], ['मोटारी', 'cars'], ['एका स्टँडवर', 'At a stand there are']]]);
+      const [w1, w2] = V, n1nm = t(...V[2]), n2nm = t(...V[3]), place = t(...V[4]);
       const askFirst = R.r() < 0.5, a = R.ri(L === 1 ? 3 : 8, L === 1 ? 12 : 30), b = R.ri(L === 1 ? 2 : 5, L === 1 ? 10 : 30), tot = a * w1 + b * w2;
-      if (!askFirst) return mk(R, { q: `${place} ${a} ${n1nm} आणि काही ${n2nm} आहेत. सर्व वाहनांची मिळून एकूण चाके ${tot} आहेत. तर ${n2nm} किती?`, a: b, w: [a * w1, tot - a * w1, (tot - a * w1) / w1 | 0, b + 2].filter(v => v !== b),
-        steps: [`${a} ${n1nm} × ${w1} चाके = ${a * w1}`, `उरलेली चाके: ${tot} − ${a * w1} = ${tot - a * w1}`, `${n2nm}: ${tot - a * w1} ÷ ${w2} = ${b}`, 'युक्ती: माहीत असलेल्या वाहनांची चाके आधी वजा करा, मग उरलेल्यांना एका वाहनाच्या चाकांनी भागा'] });
-      return mk(R, { q: `${place} ${a} ${n1nm} आणि ${b} ${n2nm} आहेत. तर एकूण चाके किती?`, a: tot, w: [(a + b) * w1, (a + b) * w2, a * w2 + b * w1, a + b].filter(v => v !== tot),
-        steps: [`${a} × ${w1} = ${a * w1}`, `${b} × ${w2} = ${b * w2}`, `एकूण ${tot}`, 'युक्ती: प्रत्येक प्रकाराची चाके वेगळी मोजा आणि मग बेरीज करा'] });
+      if (!askFirst) return mk(R, { q: t(`${place} ${a} ${n1nm} आणि काही ${n2nm} आहेत. सर्व वाहनांची मिळून एकूण चाके ${tot} आहेत. तर ${n2nm} किती?`, `${place} ${a} ${n1nm} and some ${n2nm}. All the vehicles together have ${tot} wheels. How many ${n2nm} are there?`), a: b, w: [a * w1, tot - a * w1, (tot - a * w1) / w1 | 0, b + 2].filter(v => v !== b),
+        steps: [t(`${a} ${n1nm} × ${w1} चाके = ${a * w1}`, `${a} ${n1nm} × ${w1} wheels = ${a * w1}`), t(`उरलेली चाके: ${tot} − ${a * w1} = ${tot - a * w1}`, `Wheels left: ${tot} − ${a * w1} = ${tot - a * w1}`), `${n2nm}: ${tot - a * w1} ÷ ${w2} = ${b}`, t('युक्ती: माहीत असलेल्या वाहनांची चाके आधी वजा करा, मग उरलेल्यांना एका वाहनाच्या चाकांनी भागा', 'Trick: first subtract the wheels of the known vehicles, then divide the rest by the wheels of one vehicle')] });
+      return mk(R, { q: t(`${place} ${a} ${n1nm} आणि ${b} ${n2nm} आहेत. तर एकूण चाके किती?`, `${place} ${a} ${n1nm} and ${b} ${n2nm}. How many wheels are there in all?`), a: tot, w: [(a + b) * w1, (a + b) * w2, a * w2 + b * w1, a + b].filter(v => v !== tot),
+        steps: [`${a} × ${w1} = ${a * w1}`, `${b} × ${w2} = ${b * w2}`, t(`एकूण ${tot}`, `Total ${tot}`), t('युक्ती: प्रत्येक प्रकाराची चाके वेगळी मोजा आणि मग बेरीज करा', 'Trick: count the wheels of each kind separately, then add')] });
     }
     const H = R.ri(10, 30), g = R.ri(2, H - 2), legs = (H - g) * 2 + g * 4;
-    return mk(R, { q: `एका शेतात काही कोंबड्या व काही शेळ्या आहेत. त्यांची एकूण डोकी ${H} व एकूण पाय ${legs} आहेत. तर शेळ्या किती?`, a: g, w: [H - g, legs / 4 | 0, legs - 2 * H, g + 1].filter(v => v !== g),
-      steps: [`सगळे कोंबड्या मानले तर पाय = ${H} × 2 = ${2 * H}`, `जास्तीचे पाय = ${legs} − ${2 * H} = ${legs - 2 * H}`, `प्रत्येक शेळीला 2 पाय जास्त → ${legs - 2 * H} ÷ 2 = ${g}`, 'युक्ती: आधी सगळ्यांना 2 पाय द्या, उरलेले पाय 2-2 वाटा'] });
+    return mk(R, { q: t(`एका शेतात काही कोंबड्या व काही शेळ्या आहेत. त्यांची एकूण डोकी ${H} व एकूण पाय ${legs} आहेत. तर शेळ्या किती?`, `On a farm there are some hens and some goats. Together they have ${H} heads and ${legs} legs. How many goats are there?`), a: g, w: [H - g, legs / 4 | 0, legs - 2 * H, g + 1].filter(v => v !== g),
+      steps: [t(`सगळे कोंबड्या मानले तर पाय = ${H} × 2 = ${2 * H}`, `If all were hens, legs = ${H} × 2 = ${2 * H}`), t(`जास्तीचे पाय = ${legs} − ${2 * H} = ${legs - 2 * H}`, `Extra legs = ${legs} − ${2 * H} = ${legs - 2 * H}`), t(`प्रत्येक शेळीला 2 पाय जास्त → ${legs - 2 * H} ÷ 2 = ${g}`, `Each goat has 2 extra legs → ${legs - 2 * H} ÷ 2 = ${g}`), t('युक्ती: आधी सगळ्यांना 2 पाय द्या, उरलेले पाय 2-2 वाटा', 'Trick: first give everyone 2 legs, then share the remaining legs 2 at a time')] });
   } };
   T.whoRight = { name: 'कोण बरोबर लिहिलं? — दिलेल्या अंकांपासून संख्या, चार मुलांची उत्तरे', gen(R, L) {
     L = L || 2;
@@ -1477,10 +1496,12 @@
     const wrongs = { small: [lead0, bigS, swapLast(String(ans))], big: [swapLast(String(ans)), smallS, desc.slice().reverse().join('')], smallOdd: [smallS, String(best(ds, any, lt) === ans ? swapLast(String(ans)) : best(ds, any, lt)), lead0], bigEven: [bigS === String(ans) ? swapLast(bigS) : bigS, String(best(ds, odd, gt)), swapLast(String(ans))] }[target];
     const W = [...new Set(wrongs.map(String))].filter(s => s !== String(ans)).slice(0, 3);
     if (W.length < 3) return null;
-    const kids = R.shuffle(KIDS).slice(0, 4), vals = R.shuffle([String(ans), ...W]), right = kids[vals.indexOf(String(ans))];
-    const what = { small: 'लहानात लहान', big: 'मोठ्यात मोठी', smallOdd: 'लहानात लहान विषम', bigEven: 'मोठ्यात मोठी सम' }[target];
-    return mk(R, { q: `${R.shuffle(ds).join(', ')} हे अंक एकदाच वापरून ${KW[n] || n} अंकी ${what} संख्या लिहायची होती. ${kids.map((k, i) => `${k}ने ${vals[i]}`).join(', ')} अशी संख्या लिहिली. तर कोणी बरोबर संख्या लिहिली?`, a: right, w: kids.filter(k => k !== right),
-      steps: [`बरोबर संख्या: ${ans}`, ...kids.map((k, i) => vals[i] === String(ans) ? `${k} — बरोबर` : `${k} — ${vals[i]} ${vals[i][0] === '0' ? '(सुरुवातीला 0 चालत नाही, ती ' + n + ' अंकी संख्या होत नाही)' : '(चूक)'}`), 'युक्ती: लहानात लहान — 0 सोडून सर्वांत लहान अंक पहिल्या जागी, मग 0, मग चढत्या क्रमाने; मोठ्यात मोठी — उतरत्या क्रमाने; विषम/सम साठी आधी एकक स्थानाचा अंक ठरवा'] });
+    const ks = R.shuffle(KIDS).slice(0, 4), kids = ks.map(kidN), vals = R.shuffle([String(ans), ...W]), right = kids[vals.indexOf(String(ans))];
+    const what = t({ small: 'लहानात लहान', big: 'मोठ्यात मोठी', smallOdd: 'लहानात लहान विषम', bigEven: 'मोठ्यात मोठी सम' }[target], { small: 'smallest', big: 'greatest', smallOdd: 'smallest odd', bigEven: 'greatest even' }[target]);
+    const dl = R.shuffle(ds).join(', ');
+    return mk(R, { q: t(`${dl} हे अंक एकदाच वापरून ${n} अंकी ${what} संख्या लिहायची होती. ${kids.map((k, i) => `${k}ने ${vals[i]}`).join(', ')} अशी संख्या लिहिली. तर कोणी बरोबर संख्या लिहिली?`, `Using the digits ${dl} only once, the ${what} ${n}-digit number had to be written. ${kids.map((k, i) => `${k} wrote ${vals[i]}`).join(', ')}. Who wrote the correct number?`), a: right, w: kids.filter(k => k !== right),
+      steps: [t(`बरोबर संख्या: ${ans}`, `Correct number: ${ans}`), ...kids.map((k, i) => vals[i] === String(ans) ? `${k} — ${t('बरोबर', 'correct')}` : `${k} — ${vals[i]} ${vals[i][0] === '0' ? t('(सुरुवातीला 0 चालत नाही, ती ' + n + ' अंकी संख्या होत नाही)', `(a number cannot start with 0 — it is not a ${n}-digit number)`) : t('(चूक)', '(wrong)')}`),
+        t('युक्ती: लहानात लहान — 0 सोडून सर्वांत लहान अंक पहिल्या जागी, मग 0, मग चढत्या क्रमाने; मोठ्यात मोठी — उतरत्या क्रमाने; विषम/सम साठी आधी एकक स्थानाचा अंक ठरवा', 'Trick: smallest — the smallest digit except 0 first, then 0, then the rest in increasing order; greatest — in decreasing order; for odd/even, first fix the units digit')] });
   } };
 
   // ═════════════ बुद्धिमत्ता A13–A17 (2026 paper 2: Q33–34, Q55–56, Q51, Q59, Q38) ═════════════
@@ -1516,19 +1537,19 @@
     const base = { frame, marks: ms, center: L === 1 ? null : R.pick(['ring', 'ring', 'dot']), extra: false, noLine: -1 };
     const filled = ms.map((m, i) => m ? i : -1).filter(i => i >= 0);
     const V = {
-      mark: () => { const i = R.pick(filled.filter(j => MK_SWAP[ms[j]])); if (i === undefined) return null; const m = ms.slice(); m[i] = MK_SWAP[ms[i]]; return [{ ...base, marks: m }, `एका खुणेचा आकार बदललेला`]; },
-      move: () => { const [i, j] = R.shuffle(filled).slice(0, 2); const m = ms.slice(); [m[i], m[j]] = [m[j], m[i]]; return [{ ...base, marks: m }, 'दोन खुणांच्या जागा बदललेल्या']; },
-      line: () => [{ ...base, extra: true }, 'कोपऱ्यात जास्तीची रेषा'],
-      gone: () => { const i = R.pick(filled); const m = ms.slice(); m[i] = null; return [{ ...base, marks: m }, 'एक खूण गायब']; },
-      center: () => base.center ? [{ ...base, center: base.center === 'ring' ? 'ringS' : 'ring' }, 'मधल्या वर्तुळात बदल'] : null,
-      noline: () => [{ ...base, noLine: R.ri(0, 1) }, 'एक रेषा नाही'],
+      mark: () => { const i = R.pick(filled.filter(j => MK_SWAP[ms[j]])); if (i === undefined) return null; const m = ms.slice(); m[i] = MK_SWAP[ms[i]]; return [{ ...base, marks: m }, t('एका खुणेचा आकार बदललेला', 'one mark has a different shape')]; },
+      move: () => { const [i, j] = R.shuffle(filled).slice(0, 2); const m = ms.slice(); [m[i], m[j]] = [m[j], m[i]]; return [{ ...base, marks: m }, t('दोन खुणांच्या जागा बदललेल्या', 'two marks have changed places')]; },
+      line: () => [{ ...base, extra: true }, t('कोपऱ्यात जास्तीची रेषा', 'an extra line in a corner')],
+      gone: () => { const i = R.pick(filled); const m = ms.slice(); m[i] = null; return [{ ...base, marks: m }, t('एक खूण गायब', 'one mark is missing')]; },
+      center: () => base.center ? [{ ...base, center: base.center === 'ring' ? 'ringS' : 'ring' }, t('मधल्या वर्तुळात बदल', 'the middle circle is changed')] : null,
+      noline: () => [{ ...base, noLine: R.ri(0, 1) }, t('एक रेषा नाही', 'one line is missing')],
     };
     const picks = R.shuffle(Object.keys(V)).map(k => V[k]()).filter(Boolean).slice(0, 3);
     if (picks.length < 3) return null;
-    const map = {}, ok = putPic(map, 'हुबेहूब तीच आकृती', svg(100, 100, simFig(base)));
+    const map = {}, ok = putPic(map, t('हुबेहूब तीच आकृती', 'exactly the same figure'), svg(100, 100, simFig(base)));
     const wr = picks.map(([f, d]) => putPic(map, d, svg(100, 100, simFig(f))));
-    return figOpts(mk(R, { q: 'प्रश्नआकृतीसारखी हुबेहूब आकृती पर्यायांतून निवडा.', fig: svg(100, 100, simFig(base)), a: ok, w: wr,
-      steps: ['युक्ती: एकेक भाग क्रमाने तपासा — आधी चौकटीतील रेषा, मग मधले वर्तुळ, मग प्रत्येक कोपऱ्यातील खूण व तिची जागा', `बाकीच्या पर्यायांत: ${picks.map(p => p[1]).join('; ')}`] }), map);
+    return figOpts(mk(R, { q: t('प्रश्नआकृतीसारखी हुबेहूब आकृती पर्यायांतून निवडा.', 'Find the figure exactly the same as the question figure from the options.'), fig: svg(100, 100, simFig(base)), a: ok, w: wr,
+      steps: [t('युक्ती: एकेक भाग क्रमाने तपासा — आधी चौकटीतील रेषा, मग मधले वर्तुळ, मग प्रत्येक कोपऱ्यातील खूण व तिची जागा', 'Trick: check one part at a time — first the lines of the frame, then the middle circle, then each mark and its place'), t(`बाकीच्या पर्यायांत: ${picks.map(p => p[1]).join('; ')}`, `In the other options: ${picks.map(p => p[1]).join('; ')}`)] }), map);
   } };
 
   // A14 🔣 चिन्ह-तक्ता संकेत: अक्षर ↔ चिन्ह (पेपरमध्ये तक्ता + 2 प्रश्न)
@@ -1536,36 +1557,40 @@
   // [कोडे, शब्द] — मात्रा नसलेले शब्द
   const RIDDLE = [['पाण्यात उगवणारे सुंदर फूल', 'कमल'], ['पाण्यात राहणारा मोठ्या जबड्याचा प्राणी', 'मगर'], ['वाऱ्याचे दुसरे नाव', 'पवन'], ['डोळ्यांचे दुसरे नाव', 'नयन'], ['पाण्यात पोहणारा पक्षी', 'बदक'],
     ['गाई-म्हशी खातात ते हिरवे', 'गवत'], ['देवाचे गाणे', 'भजन'], ['मोठे गाव', 'नगर'], ['आपण राहतो ते', 'घर'], ['पिण्याचे पाणी', 'जल'], ['झाडाला लागणारे', 'फळ'], ['जंगलाचे दुसरे नाव', 'वन'], ['घोडे जोडलेले जुन्या काळचे वाहन', 'रथ'], ['पैसा-संपत्ती', 'धन'], ['पाणी भरायचे तांब्याचे भांडे', 'कलश'], ['उन्हाळ्यातले थंड गोड पेय', 'सरबत']];
+  // English medium: its own riddles and letters (a code table is about the letters of that language)
+  const RIDDLE_EN = [['the young one of a sheep', 'LAMB'], ['the young one of a cow', 'CALF'], ['the young one of a horse', 'FOAL'], ['the young one of a lion', 'CUB'], ['the young one of a deer', 'FAWN'], ['the home of a bird', 'NEST'], ['the home of a lion', 'DEN'], ['the home of bees', 'HIVE'],
+    ['a black bird that says caw', 'CROW'], ['it lives in water and has fins', 'FISH'], ['it twinkles in the night sky', 'STAR'], ['a bird that swims and quacks', 'DUCK'], ['it jumps and croaks', 'FROG'], ['the white drink we get from a cow', 'MILK'], ['it carries people on water', 'BOAT'], ['we write with it', 'PEN']];
   const splitAk = w => [...w];   // these words have no matras: one letter = one character
   T.symTable = { name: 'चिन्ह-तक्ता सांकेतिक भाषा — अक्षर ↔ चिन्ह, कोडे-शब्द (2 प्रश्न)', gen(R, L) {
     L = L || 2;
-    const [rid, word] = R.pick(RIDDLE), letters = [...new Set(splitAk(word))];
-    const extraPool = R.shuffle(['क', 'म', 'ल', 'ग', 'र', 'प', 'व', 'न', 'य', 'ब', 'द', 'त', 'भ', 'ज', 'घ', 'फ', 'ळ', 'थ', 'ध', 'श', 'स'].filter(c => !letters.includes(c)));
+    const EN = S.lang === 'en', RID = EN ? RIDDLE_EN : RIDDLE;
+    const [rid, word] = R.pick(RID), letters = [...new Set(splitAk(word))];
+    const extraPool = R.shuffle((EN ? [...'ABCDEFGHIKLMNOPRSTUW'] : ['क', 'म', 'ल', 'ग', 'र', 'प', 'व', 'न', 'य', 'ब', 'द', 'त', 'भ', 'ज', 'घ', 'फ', 'ळ', 'थ', 'ध', 'श', 'स']).filter(c => !letters.includes(c)));
     const tab = [...letters, ...extraPool.slice(0, (L === 1 ? 7 : 9) - letters.length)];
     const order = R.shuffle(tab), sym = R.shuffle(SYMS).slice(0, order.length), code = {}; order.forEach((c, i) => { code[c] = sym[i]; });
     const enc = w => splitAk(w).map(c => code[c]).join(' ');   
-    const fig = svg(order.length * 36 + 4, 74, order.map((c, i) => `<rect x="${2 + i * 36}" y="2" width="36" height="34" fill="#f5f5f5" stroke="#111"/><rect x="${2 + i * 36}" y="36" width="36" height="34" fill="#fff" stroke="#111"/><text x="${20 + i * 36}" y="26" font-size="18" text-anchor="middle" ${FONT}>${c}</text><text x="${20 + i * 36}" y="61" font-size="19" text-anchor="middle" font-family="Segoe UI Symbol, Noto Sans Symbols 2, DejaVu Sans, Arial">${sym[i]}</text>`).join(''));
+    const fig = svg(order.length * 36 + 4, 74, order.map((c, i) => `<rect x="${2 + i * 36}" y="2" width="36" height="34" fill="#f5f5f5" stroke="#111"/><rect x="${2 + i * 36}" y="36" width="36" height="34" fill="#fff" stroke="#111"/><text x="${20 + i * 36}" y="26" font-size="18" text-anchor="middle" ${EN ? 'font-family="Arial"' : FONT}>${c}</text><text x="${20 + i * 36}" y="61" font-size="19" text-anchor="middle" font-family="Segoe UI Symbol, Noto Sans Symbols 2, DejaVu Sans, Arial">${sym[i]}</text>`).join(''));
     const right = enc(word), w2 = right.split(' ');
     const sw = w2.length > 1 ? [w2[1], w2[0], ...w2.slice(2)].join(' ') : null, rev = w2.slice().reverse().join(' ');
     const oneOff = () => { const i = R.ri(0, w2.length - 1), o = w2.slice(); o[i] = R.pick(sym.filter(s => s !== w2[i])); return o.join(' '); };
     // other words writable with the table's letters (for the reverse question)
-    const canW = RIDDLE.map(r => r[1]).filter(w => w !== word && splitAk(w).every(c => code[c]));
-    const other = R.pick(RIDDLE.filter(r => r[1] !== word && splitAk(r[1]).every(c => code[c]))) || null;
+    const canW = RID.map(r => r[1]).filter(w => w !== word && splitAk(w).every(c => code[c]));
+    const other = R.pick(RID.filter(r => r[1] !== word && splitAk(r[1]).every(c => code[c]))) || null;
     const Q = {
-      toCode: () => mk(R, { q: `"${rid}" — हा शब्द तक्त्यातील चिन्हांत कसा लिहाल?`, a: right, w: [sw, rev, oneOff(), oneOff()].filter(Boolean),
-        steps: [`शब्द: ${word}`, ...splitAk(word).map(c => `${c} → ${code[c]}`), `= ${right}`, 'युक्ती: आधी कोड्याचा शब्द ओळखा, मग प्रत्येक अक्षराखालचे चिन्ह क्रमाने लिहा'] }),
+      toCode: () => mk(R, { q: t(`"${rid}" — हा शब्द तक्त्यातील चिन्हांत कसा लिहाल?`, `How will you write "${rid}" in the signs of the table?`), a: right, w: [sw, rev, oneOff(), oneOff()].filter(Boolean),
+        steps: [t(`शब्द: ${word}`, `Word: ${word}`), ...splitAk(word).map(c => `${c} → ${code[c]}`), `= ${right}`, t('युक्ती: आधी कोड्याचा शब्द ओळखा, मग प्रत्येक अक्षराखालचे चिन्ह क्रमाने लिहा', 'Trick: first find the word of the riddle, then write the sign under each letter in order')] }),
       toWord: () => { const tw = other ? other[1] : word, tc = enc(tw), dec = s => s.split(' ').map(x => order[sym.indexOf(x)]).join('');
         const ws = [...canW.filter(w => w !== tw), ...[1, 2, 3].map(() => { const o = splitAk(tw); const i = R.ri(0, o.length - 1); o[i] = R.pick(tab.filter(c => c !== o[i])); return o.join(''); })];
-        return mk(R, { q: `"${tc}" या चिन्हांनी कोणता शब्द दर्शवला आहे?`, a: tw, w: R.shuffle([...new Set(ws)]).filter(w => w !== tw), steps: [...tc.split(' ').map(x => `${x} → ${order[sym.indexOf(x)]}`), `= ${dec(tc)}`, 'युक्ती: प्रत्येक चिन्हाच्या वरचे अक्षर तक्त्यातून वाचा'] }); },
+        return mk(R, { q: t(`"${tc}" या चिन्हांनी कोणता शब्द दर्शवला आहे?`, `Which word do the signs "${tc}" stand for?`), a: tw, w: R.shuffle([...new Set(ws)]).filter(w => w !== tw), steps: [...tc.split(' ').map(x => `${x} → ${order[sym.indexOf(x)]}`), `= ${dec(tc)}`, t('युक्ती: प्रत्येक चिन्हाच्या वरचे अक्षर तक्त्यातून वाचा', 'Trick: read the letter above each sign in the table')] }); },
     };
     return pairUp(R, fig, Q, [['toCode', 'toWord']], '🔣');
   } };
 
   // A15 🔢 अंकांची सांकेतिक भाषा: 625 = 32, 234 = 11, 941 = 13 → 387 = ?  (नियम: पहिला × शेवटचा + मधला)
   const DRULE = [
-    ['पहिला × शेवटचा + मधला', (a, b, c) => a * c + b], ['तिन्ही अंकांची बेरीज', (a, b, c) => a + b + c], ['पहिला × मधला + शेवटचा', (a, b, c) => a * b + c],
-    ['पहिला + मधला × शेवटचा', (a, b, c) => a + b * c], ['(पहिला + शेवटचा) × मधला', (a, b, c) => (a + c) * b], ['तिन्ही अंकांची बेरीज × 2', (a, b, c) => 2 * (a + b + c)],
-    ['पहिला × मधला − शेवटचा', (a, b, c) => a * b - c], ['मधला × शेवटचा − पहिला', (a, b, c) => b * c - a],
+    [['पहिला × शेवटचा + मधला', 'first × last + middle'], (a, b, c) => a * c + b], [['तिन्ही अंकांची बेरीज', 'sum of the three digits'], (a, b, c) => a + b + c], [['पहिला × मधला + शेवटचा', 'first × middle + last'], (a, b, c) => a * b + c],
+    [['पहिला + मधला × शेवटचा', 'first + middle × last'], (a, b, c) => a + b * c], [['(पहिला + शेवटचा) × मधला', '(first + last) × middle'], (a, b, c) => (a + c) * b], [['तिन्ही अंकांची बेरीज × 2', 'sum of the three digits × 2'], (a, b, c) => 2 * (a + b + c)],
+    [['पहिला × मधला − शेवटचा', 'first × middle − last'], (a, b, c) => a * b - c], [['मधला × शेवटचा − पहिला', 'middle × last − first'], (a, b, c) => b * c - a],
   ];
   T.digitCode = { name: 'अंकांची सांकेतिक भाषा — 625 = 32 सारखे नियम', gen(R, L) {
     L = L || 2;
@@ -1577,8 +1602,9 @@
     if (DRULE.some(([, g], j) => j !== ri && ex.every(d => g(...d) === f(...d)))) return null;
     const A = f(...ask), w = DRULE.filter((_, j) => j !== ri).map(([, g]) => g(...ask)).filter(v => v >= 0 && v !== A);
     const s = d => d.join('');
-    return mk(R, { q: `एका सांकेतिक भाषेत ${ex.map(d => `${s(d)} = ${f(...d)}`).join(', ')} असे लिहितात, तर त्याच भाषेत ${s(ask)} = ?`, a: A, w: [...new Set(w)].slice(0, 3).concat([A + 1, A + 2]),
-      steps: [`नियम: ${txt}`, ...ex.map(d => `${s(d)} → ${f(...d)}`), `${s(ask)} → ${A}`, 'युक्ती: पहिल्या उदाहरणावर बेरीज, गुणाकार, पहिला × शेवटचा असे नियम लावून पाहा; जो नियम तिन्ही उदाहरणांना लागू पडतो तोच घ्या'] });
+    const exS = ex.map(d => `${s(d)} = ${f(...d)}`).join(', ');
+    return mk(R, { q: t(`एका सांकेतिक भाषेत ${exS} असे लिहितात, तर त्याच भाषेत ${s(ask)} = ?`, `In a certain code language ${exS}. In the same code, ${s(ask)} = ?`), a: A, w: [...new Set(w)].slice(0, 3).concat([A + 1, A + 2]),
+      steps: [t(`नियम: ${txt[0]}`, `Rule: ${txt[1]}`), ...ex.map(d => `${s(d)} → ${f(...d)}`), `${s(ask)} → ${A}`, t('युक्ती: पहिल्या उदाहरणावर बेरीज, गुणाकार, पहिला × शेवटचा असे नियम लावून पाहा; जो नियम तिन्ही उदाहरणांना लागू पडतो तोच घ्या', 'Trick: try rules like the sum, the product, first × last on the first example; take the rule that fits all three examples')] });
   } };
 
   // A16 📝 कवितेतील शब्द मोजणी (आपल्या स्वतःच्या छोट्या कविता)
@@ -1595,8 +1621,38 @@
   // अक्षरे मोजणे: व्यंजन + (्‌ + व्यंजन)… + मात्रा = एक अक्षर; स्वतंत्र स्वर = एक अक्षर
   const isCons = c => /[क-हक़-य़ळ]/.test(c), isVow = c => /[ऄ-औॠॡॲ]/.test(c);
   function akCount(w) { let n = 0; const a = [...w]; for (let i = 0; i < a.length; i++) { if (isVow(a[i])) n++; else if (isCons(a[i]) && a[i - 1] !== '्') n++; } return n; }
+  // English medium: our own short English poems; letters are counted (paper Q59 "How many 4 letter words")
+  const POEMS_EN = [
+    ['The sun comes up, the birds all sing,', 'I wash my face and start the day,', 'My mother gives me milk and bread,', 'Then off to school I go to play.'],
+    ['Rain, rain, falling on the ground,', 'Green trees dancing all around,', 'The farmer smiles to see the rain,', 'His fields will grow their food again.'],
+    ['My school is big, my school is fine,', 'We sit and learn in a neat line,', 'We read and write and sing a song,', 'We help our friends the whole day long.'],
+    ['Little sparrow at my door,', 'Rain is falling more and more,', 'Your babies wait inside the nest,', 'Come inside and take a rest.'],
+    ['Stars are shining in the sky,', 'The moon is smiling up so high,', 'Grandma tells a story sweet,', 'Then I sleep from head to feet.'],
+    ['Red roses bloom in the garden green,', 'The prettiest flowers I have seen,', 'The busy bee is humming low,', 'The world is lovely, row by row.'],
+    ['Our village sits beside the river,', 'The temple bell rings every morning,', 'People meet and talk together,', 'Children laugh and play all day.'],
+    ['Plant a tree and help it grow,', 'Save the water, drop by drop,', 'Keep our homes and streets so clean,', 'Happy people, happy scene.'],
+  ];
+  function poemEn(R, L) {
+    const P = R.pick(POEMS_EN), words = P.join(' ').replace(/[^A-Za-z ]/g, ' ').split(/\s+/).filter(Boolean), lw = words.map(w => w.toLowerCase());
+    const fig = svg(330, P.length * 26 + 14, P.map((l, i) => `<text x="14" y="${26 + i * 26}" font-size="16" font-family="Georgia, Times New Roman, serif">${l}</text>`).join(''));
+    const kind = R.pick(L === 1 ? ['len', 'start'] : ['len', 'start', 'repeat', 'longest']);
+    if (kind === 'len') { const k = R.pick([3, 4, 5].filter(k => words.some(w => w.length === k))), list = words.filter(w => w.length === k), c = list.length;
+      return mk(R, { fig, q: `How many ${k}-letter words are there in the poem given below? (count a repeated word again)`, a: c, w: [c + 1, c - 1, c + 2, words.length], fmt: String,
+        steps: [`${k}-letter words: ${list.join(', ')}`, `Total ${c}`, 'Trick: go line by line and count the letters of every word; commas and full stops are not letters'] }); }
+    if (kind === 'start') { const ch = R.pick([...new Set(lw.map(w => w[0]))]), list = words.filter(w => w[0].toLowerCase() === ch), c = list.length;
+      return mk(R, { fig, q: `How many words in the poem below begin with the letter "${ch.toUpperCase()}"?`, a: c, w: [c + 1, c + 2, c - 1, lw.filter(w => w.includes(ch)).length], fmt: String,
+        steps: [`Words beginning with "${ch.toUpperCase()}": ${list.join(', ')}`, `Total ${c}`, 'Trick: look only at the first letter of every word, capital or small'] }); }
+    if (kind === 'repeat') { const cnt = {}; lw.forEach(w => { cnt[w] = (cnt[w] || 0) + 1; }); const rep = Object.keys(cnt).filter(w => cnt[w] > 1);
+      if (!rep.length) return null; const w0 = R.pick(rep);
+      return mk(R, { fig, q: `How many times does the word "${w0}" appear in the poem below?`, a: cnt[w0], w: [cnt[w0] + 1, cnt[w0] - 1, cnt[w0] + 2, 1], fmt: String, steps: [`"${w0}" — ${cnt[w0]} times`, 'Trick: keep a finger on each line and count'] }); }
+    const mx = Math.max(...words.map(w => w.length)), longest = [...new Set(words.filter(w => w.length === mx))];
+    if (longest.length !== 1) return null;
+    return mk(R, { fig, q: 'Which word in the poem below has the most letters?', a: longest[0], w: R.shuffle([...new Set(words.filter(w => w.length < mx && w.length >= mx - 2))]).slice(0, 3),
+      steps: [`"${longest[0]}" — ${mx} letters`, 'Trick: count the letters of the long-looking words first'] });
+  }
   T.poemCount = { name: 'कवितेतील शब्द मोजणी — 3 अक्षरी शब्द किती, ठरावीक अक्षराने सुरू होणारे, शब्द किती वेळा', gen(R, L) {
     L = L || 2;
+    if (S.lang === 'en') return poemEn(R, L);
     const P = R.pick(POEMS), words = P.join(' ').split(/\s+/).filter(Boolean), fig = svg(300, P.length * 26 + 14, P.map((l, i) => `<text x="14" y="${26 + i * 26}" font-size="17" ${FONT}>${l}</text>`).join(''));
     const kind = R.pick(L === 1 ? ['len', 'start'] : ['len', 'start', 'repeat', 'longest']);
     if (kind === 'len') { const k = R.pick([2, 3, 4].filter(k => words.some(w => akCount(w) === k))), c = words.filter(w => akCount(w) === k).length;
@@ -1625,9 +1681,10 @@
     const seq = [s]; for (let i = 0; i < 3; i++) seq.push(step(seq[i], i));
     const ans = seq[3].join(''), J = x => x.join('');
     const wr = [J(rules.left(seq[2])), J(rules.right(seq[2])), J(rules.rev(seq[2])), J(rules.swap(seq[2])), J(seq[1]), J(rules.right(seq[3]))].filter(v => v !== ans);
-    const say = { right: 'प्रत्येक पायरीत शेवटचे चिन्ह पुढे (पहिल्या जागी) येते', left: 'प्रत्येक पायरीत पहिले चिन्ह शेवटी जाते', swapRight: 'एकदा लगतच्या जोड्यांची अदलाबदल, एकदा शेवटचे चिन्ह पुढे' }[rk];
-    return mk(R, { q: `खालील मालिकेत "?" च्या जागी काय येईल?  ${seq.slice(0, 3).map(J).join(' ,  ')} ,  ?`, a: ans, w: [...new Set(wr)],
-      steps: [`नियम: ${say}`, `${J(seq[2])} → ${ans}`, 'युक्ती: एकाच चिन्हाचा (उदा. ' + s[0] + ') प्रवास पाहा — तो दर पायरीत कुठे जातो'] });
+    const say = t({ right: 'प्रत्येक पायरीत शेवटचे चिन्ह पुढे (पहिल्या जागी) येते', left: 'प्रत्येक पायरीत पहिले चिन्ह शेवटी जाते', swapRight: 'एकदा लगतच्या जोड्यांची अदलाबदल, एकदा शेवटचे चिन्ह पुढे' }[rk], { right: 'at every step the last sign comes to the front', left: 'at every step the first sign goes to the end', swapRight: 'once the neighbouring pairs swap, once the last sign comes to the front' }[rk]);
+    const ser = `${seq.slice(0, 3).map(J).join(' ,  ')} ,  ?`;
+    return mk(R, { q: t(`खालील मालिकेत "?" च्या जागी काय येईल?  ${ser}`, `What comes in place of "?" in the series below?  ${ser}`), a: ans, w: [...new Set(wr)],
+      steps: [t(`नियम: ${say}`, `Rule: ${say}`), `${J(seq[2])} → ${ans}`, t(`युक्ती: एकाच चिन्हाचा (उदा. ${s[0]}) प्रवास पाहा — तो दर पायरीत कुठे जातो`, `Trick: follow one sign (e.g. ${s[0]}) — see where it moves at every step`)] });
   } };
 
   // lessons (first in the list so the panel shows them)
