@@ -1330,7 +1330,8 @@
   const dayN = d => t(VAR[d], DAY_EN[d]), AM = () => t('म.पू.', 'a.m.'), PM = () => t('म.उ.', 'p.m.');
   // minutes since Sunday 00:00 → "मंगळवार, म.पू. 1:00" / "Tuesday, 1:00 a.m."
   const wk = x => { x = ((x % 10080) + 10080) % 10080; const d = Math.floor(x / 1440), m = x % 1440, h = Math.floor(m / 60), mi = m % 60, hm = `${h % 12 || 12}:${String(mi).padStart(2, '0')}`;
-    const tm2 = t(`${h < 12 ? 'म.पू.' : 'म.उ.'} ${hm}`, `${hm} ${h < 12 ? 'a.m.' : 'p.m.'}`); return { d, h, mi, tm: tm2, s: `${dayN(d)}, ${tm2}` }; };
+    // English as in the English-medium paper (Q62): "Tuesday 1.00 a.m."
+    const tm2 = t(`${h < 12 ? 'म.पू.' : 'म.उ.'} ${hm}`, `${hm.replace(':', '.')} ${h < 12 ? 'a.m.' : 'p.m.'}`); return { d, h, mi, tm: tm2, s: t(`${dayN(d)}, ${tm2}`, `${dayN(d)} ${tm2}`) }; };
   const part = h => h < 4 || h >= 20 ? t('रात्री', 'at night') : h < 12 ? t('सकाळी', 'in the morning') : h < 16 ? t('दुपारी', 'in the afternoon') : t('संध्याकाळी', 'in the evening');
   const hmTxt = m => { const H = Math.floor(m / 60), M = m % 60; return t(`${H ? H + ' तास' : ''}${M ? (H ? ' ' : '') + M + ' मिनिटे' : ''}` || '0 मिनिटे', `${H ? H + (H === 1 ? ' hour' : ' hours') : ''}${M ? (H ? ' ' : '') + M + ' minutes' : ''}` || '0 minutes'); };
   const c24 = m => `${String(Math.floor(((m % 1440) + 1440) % 1440 / 60)).padStart(2, '0')}:${String(((m % 60) + 60) % 60).padStart(2, '0')}`;
@@ -1346,9 +1347,10 @@
       const t1 = late ? t0 + d : t0 - d, A0 = wk(t0), A1 = wk(t1);
       if (A0.d === A1.d) return null;
       const ans = A1.s, sameDay = wk(t1 + (late ? -1440 : 1440)).s;
-      const wi = R.ri(0, 5), who = t(['चेन्नम्मा एक्सप्रेस', 'देवगिरी एक्सप्रेस', 'सह्याद्री एक्सप्रेस', 'महालक्ष्मी एक्सप्रेस', 'एस.टी. बस', 'खासगी बस'][wi], ['Chennamma Express', 'Devagiri Express', 'Sahyadri Express', 'Mahalaxmi Express', 'The S.T. bus', 'The private bus'][wi]);
-      const q = late ? t(`${who} ${VAR[A0.d]}ी ${A0.tm} (${part(A0.h)} ${A0.h % 12 || 12}:${String(A0.mi).padStart(2, '0')}) वाजता स्टेशनवर येणार होती. ती ${hmTxt(d)} उशिरा आली, तर ती केव्हा आली?`, `${who} was to arrive at the station on ${DAY_EN[A0.d]} at ${A0.tm}. It arrived ${hmTxt(d)} late. When did it arrive?`)
-        : t(`${who} ${VAR[A0.d]}ी ${A0.tm} वाजता पोहोचली. प्रवासाला ${hmTxt(d)} लागले, तर ती केव्हा निघाली होती?`, `${who} reached on ${DAY_EN[A0.d]} at ${A0.tm}. The journey took ${hmTxt(d)}. When did it start?`);
+      const wi = R.ri(0, 5), who = t(['चेन्नम्मा एक्सप्रेस', 'देवगिरी एक्सप्रेस', 'सह्याद्री एक्सप्रेस', 'महालक्ष्मी एक्सप्रेस', 'एस.टी. बस', 'खासगी बस'][wi], ['Chennamma Express', 'Devagiri Express', 'Sahyadri Express', 'Mahalaxmi Express', 'the S.T. bus', 'the private bus'][wi]);
+      const q0 = late ? t(`${who} ${VAR[A0.d]}ी ${A0.tm} (${part(A0.h)} ${A0.h % 12 || 12}:${String(A0.mi).padStart(2, '0')}) वाजता स्टेशनवर येणार होती. ती ${hmTxt(d)} उशिरा आली, तर ती केव्हा आली?`, `The arrival time of ${who} at the station was ${A0.tm} on ${DAY_EN[A0.d]}. If it arrived ${hmTxt(d)} late, then at what time did it arrive?`)
+        : t(`${who} ${VAR[A0.d]}ी ${A0.tm} वाजता पोहोचली. प्रवासाला ${hmTxt(d)} लागले, तर ती केव्हा निघाली होती?`, `${who} reached at ${A0.tm} on ${DAY_EN[A0.d]}. The journey took ${hmTxt(d)}. At what time did it start?`);
+      const q = q0[0].toUpperCase() + q0.slice(1);
       return mk(R, { q, a: ans, w: [sameDay, swapAP(t1), swapAP(t1, late ? -1440 : 1440)],
         steps: [late ? t(`${A0.s} पासून रात्री 12 पर्यंत ${hmTxt(1440 - (t0 % 1440))}`, `From ${A0.s} to 12 midnight: ${hmTxt(1440 - (t0 % 1440))}`) : t(`${A0.s} पासून मागे रात्री 12 पर्यंत ${hmTxt(t0 % 1440)}`, `From ${A0.s} back to 12 midnight: ${hmTxt(t0 % 1440)}`),
           late ? t(`उरलेले ${hmTxt(d - (1440 - (t0 % 1440)))} → दुसऱ्या दिवशी`, `The remaining ${hmTxt(d - (1440 - (t0 % 1440)))} → on the next day`) : t(`उरलेले ${hmTxt(d - (t0 % 1440))} → आदल्या दिवशी`, `The remaining ${hmTxt(d - (t0 % 1440))} → on the day before`), t(`उत्तर: ${ans}`, `Answer: ${ans}`), trick] });
@@ -1357,7 +1359,7 @@
       const sl = R.ri(Math.ceil(20 * 60 / step), Math.floor(23.5 * 60 / step)) * step, up = R.ri(Math.ceil(5 * 60 / step), Math.floor(7.5 * 60 / step)) * step, dd = 1440 - sl + up;
       const wi = R.ri(0, 5), who = t(['आर्यन', 'सई', 'राधा', 'ओम', 'समर्थ', 'प्राची'][wi], ['Aryan', 'Sai', 'Radha', 'Om', 'Samarth', 'Prachi'][wi]), girl = [1, 2, 5].includes(wi);
       const tx = m => `${m % 720 === 0 ? 12 : Math.floor((m % 720) / 60) || 12}:${String(m % 60).padStart(2, '0')}`;
-      return mk(R, { q: t(`${who} रात्री ${tx(sl)} वाजता ${girl ? 'झोपली' : 'झोपला'} आणि सकाळी ${tx(up)} वाजता ${girl ? 'उठली' : 'उठला'}. तर झोप किती वेळ झाली?`, `${who} went to sleep at ${tx(sl)} p.m. and woke up at ${tx(up)} a.m. For how long did ${girl ? 'she' : 'he'} sleep?`),
+      return mk(R, { q: t(`${who} रात्री ${tx(sl)} वाजता ${girl ? 'झोपली' : 'झोपला'} आणि सकाळी ${tx(up)} वाजता ${girl ? 'उठली' : 'उठला'}. तर झोप किती वेळ झाली?`, `${who} went to sleep at ${tx(sl).replace(':', '.')} p.m. and woke up at ${tx(up).replace(':', '.')} a.m. For how long did ${girl ? 'she' : 'he'} sleep?`),
         a: hmTxt(dd), w: [hmTxt(Math.abs((sl % 720) - up)), hmTxt(dd + 60), hmTxt(dd - 60), hmTxt(720 - (sl % 720) + up + 60)].filter(s => s !== hmTxt(dd)),
         steps: [t(`रात्री ${tx(sl)} ते रात्री 12: ${hmTxt(1440 - sl)}`, `${tx(sl)} p.m. to 12 midnight: ${hmTxt(1440 - sl)}`), t(`रात्री 12 ते सकाळी ${tx(up)}: ${hmTxt(up)}`, `12 midnight to ${tx(up)} a.m.: ${hmTxt(up)}`), t(`एकूण ${hmTxt(dd)}`, `Total ${hmTxt(dd)}`), t('युक्ती: रात्री 12 ला तुकडे करा — 12 पर्यंत + 12 नंतर', 'Trick: break the time at 12 midnight — before 12 + after 12')] });
     }
