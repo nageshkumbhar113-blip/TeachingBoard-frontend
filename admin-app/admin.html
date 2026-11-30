@@ -775,13 +775,33 @@ For Fill in the blank use Type: fib and put ___ in the question</pre>
 
             <section class="import-section admin-card" aria-label="Student List">
               <div class="admin-toolbar">
-                <input id="student-search" class="admin-input" type="search" placeholder="Search code / name / mobile" aria-label="Search students" />
+                <input id="student-search" class="admin-input" type="search" placeholder="Search: नाव / code / mobile (शेवटचे 4 अंकही) / शाळा" aria-label="Search students" />
                 <select id="student-course-filter" class="admin-select" aria-label="Filter by course">
                   <option value="">All Courses</option>
                 </select>
+                <select id="student-status-filter" class="admin-select" aria-label="Filter by status">
+                  <option value="">सगळे (Active + Inactive)</option>
+                  <option value="active">✅ Active</option>
+                  <option value="inactive">⛔ Inactive</option>
+                </select>
+                <select id="student-plan-filter" class="admin-select" aria-label="Filter by plan">
+                  <option value="">सगळे plan</option>
+                  <option value="paid">💳 Paid</option>
+                  <option value="free">🆓 Free plan</option>
+                  <option value="expired">🔴 Expired</option>
+                  <option value="soon">🟡 7 दिवसांत संपणार</option>
+                </select>
+                <select id="student-device-filter" class="admin-select" aria-label="Filter by device">
+                  <option value="">सगळे (Bound / नाही)</option>
+                  <option value="bound">🔒 Bound (app मध्ये login)</option>
+                  <option value="none">🔓 Bound नाही</option>
+                  <option value="shared">👨‍👩‍👧 Shared</option>
+                </select>
+                <button id="btn-student-filters-clear" class="admin-btn-secondary" type="button">✖ Filters काढा</button>
                 <button id="btn-refresh-students" class="admin-btn-secondary" type="button">Refresh</button>
                 <button id="btn-export-students-csv" class="admin-btn-secondary" type="button">📤 Export CSV</button>
               </div>
+              <p id="student-count-line" class="import-hint" style="margin:-6px 0 10px;font-weight:600"></p>
               <div id="student-admin-list" class="batch-admin-list" role="list" aria-label="Student list"></div>
             </section>
 

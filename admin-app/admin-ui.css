@@ -3054,3 +3054,6 @@ body.crm-lead-open { overflow: hidden; }
 
 /* 💳 one student's plan box (admin.js _studentPlan*): its parts are shown / hidden with [hidden] */
 #student-plan-box [hidden] { display: none !important; }
+
+/* Students list: number before the name (owner 2026-11-30) */
+.student-no{display:inline-block;min-width:2.2em;color:var(--accent,#e8711a);font-weight:800;font-variant-numeric:tabular-nums}

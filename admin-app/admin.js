@@ -1565,7 +1565,8 @@ const ADMIN = (() => {
     const text = await blob.text();
     const dateStr = new Date().toISOString().slice(0, 10);
     const brandRow = `"NKS EduOrbit — Exported ${dateStr}"\n\n`;
-    return new Blob([brandRow + text], { type: blob.type });
+    // \uFEFF first: Excel then reads मराठी / हिंदी names correctly
+    return new Blob(['\uFEFF' + brandRow + text.replace(/^\uFEFF/, '')], { type: blob.type });
   }
 
   // ════════════════════════
@@ -3505,23 +3506,62 @@ const ADMIN = (() => {
     _studentPlanMode(student || null);
   }
 
-  function _renderStudentList(query = '', courseFilter = '') {
+  // ── Students: one filter for the list and the CSV (owner 2026-11-30: numbers, Paid / Free plan / Bound /
+  //    Active / Expired filters, proper search, export what is shown) ──
+  const _stuDays = s => s.expiry_date ? Math.ceil((new Date(s.expiry_date) - Date.now()) / 86400000) : null;
+  // plan: paid = full access today; expired = a date that has passed (not a free-plan account); free = free plan
+  const _stuPlan = s => { const d = _stuDays(s); if (s.free_tier || (s.access_level === 'free' && !(d !== null && d < 0))) return 'free'; if (d !== null && d < 0) return 'expired'; return 'paid'; };
+  const _stuDevice = s => s.shared_device ? 'shared' : s.device_bound ? 'bound' : 'none';
+  const _STU_PLAN = { paid: '💳 Paid', free: '🆓 Free plan', expired: '🔴 Expired', soon: '🟡 7 दिवसांत संपणार' };
+  const _STU_DEV = { bound: '🔒 Bound (app मध्ये login)', none: '🔓 Bound नाही', shared: '👨‍👩‍👧 Shared' };
+  const _digits = v => String(v || '').replace(/\D/g, '');
+  function _studentFilters() {
+    return {
+      q: String($('student-search')?.value || '').trim().toLowerCase(),
+      course: String($('student-course-filter')?.value || '').trim(),
+      status: String($('student-status-filter')?.value || ''),
+      plan: String($('student-plan-filter')?.value || ''),
+      device: String($('student-device-filter')?.value || ''),
+    };
+  }
+  function _filteredStudents(f = _studentFilters(), skip = '') {
+    const q = f.q, qd = _digits(q), words = q.split(/\s+/).filter(Boolean);
+    return (_studentsCache || []).filter(s => {
+      if (q) {
+        const hay = [s.student_code, s.name, s.mobile, s.school_name, ...(s.assigned_batches || [])].map(v => String(v || '').toLowerCase()).join(' | ');
+        // every word anywhere (name + school), or the number by its digits (+91 / spaces / last 4 digits)
+        const byWords = words.every(w => hay.includes(w));
+        const byNum = qd.length >= 3 && _digits(s.mobile).includes(qd.length > 10 ? qd.slice(-10) : qd);
+        if (!byWords && !byNum) return false;
+      }
+      if (f.course && skip !== 'course' && !(s.assigned_batches || []).includes(f.course)) return false;
+      if (f.status && skip !== 'status' && (f.status === 'active' ? s.status !== 'active' : s.status === 'active')) return false;
+      if (f.plan && skip !== 'plan') {
+        if (f.plan === 'soon') { const d = _stuDays(s); if (!(d !== null && d >= 0 && d <= 7 && _stuPlan(s) === 'paid')) return false; }
+        else if (_stuPlan(s) !== f.plan) return false;
+      }
+      if (f.device && skip !== 'device' && _stuDevice(s) !== f.device) return false;
+      return true;
+    });
+  }
+  // the option labels show how many each choice would give (with the other filters as they are)
+  function _studentFilterCounts() {
+    const f = _studentFilters();
+    const put = (id, key, opts) => { const sel = $(id); if (!sel) return; const base = _filteredStudents(f, key);
+      [...sel.options].forEach(o => { const v = o.value, n = !v ? base.length : base.filter(opts(v)).length; o.textContent = `${o.dataset.label || (o.dataset.label = o.textContent)} (${n})`; }); };
+    put('student-status-filter', 'status', v => s => v === 'active' ? s.status === 'active' : s.status !== 'active');
+    put('student-plan-filter', 'plan', v => s => v === 'soon' ? (_stuDays(s) !== null && _stuDays(s) >= 0 && _stuDays(s) <= 7 && _stuPlan(s) === 'paid') : _stuPlan(s) === v);
+    put('student-device-filter', 'device', v => s => _stuDevice(s) === v);
+  }
+
+  function _renderStudentList() {
     const list = $('student-admin-list');
     if (!list) return;
 
-    const cleanQuery = String(query || '').trim().toLowerCase();
-    const cleanCourse = String(courseFilter !== undefined ? courseFilter : ($('student-course-filter')?.value || '')).trim();
-
-    let students = _studentsCache;
-    if (cleanQuery) {
-      students = students.filter(s =>
-        [s.student_code, s.name, s.mobile, ...(s.assigned_batches || [])]
-          .some(v => String(v || '').toLowerCase().includes(cleanQuery))
-      );
-    }
-    if (cleanCourse) {
-      students = students.filter(s => (s.assigned_batches || []).includes(cleanCourse));
-    }
+    const students = _filteredStudents();
+    _studentFilterCounts();
+    const cnt = $('student-count-line');
+    if (cnt) cnt.textContent = `दाखवत आहे ${students.length} / ${(_studentsCache || []).length} students — 📤 Export CSV मध्ये हेच ${students.length} जातील`;
 
     if (!students.length) {
       list.innerHTML = '<p class="empty-hint">No student accounts found.</p>';
@@ -3529,7 +3569,7 @@ const ADMIN = (() => {
     }
 
     list.innerHTML = '';
-    students.forEach(student => {
+    students.forEach((student, idx) => {
       const isShared = !!student.shared_device;
       const deviceBadge = isShared
         ? '<span class="device-badge shared" title="Shared device — multiple students allowed">👨‍👩‍👧 Shared</span>'
@@ -3549,6 +3589,7 @@ const ADMIN = (() => {
       item.innerHTML = `
         <div class="student-card-info">
           <div class="batch-admin-name">
+            <span class="student-no" title="क्रमांक (या यादीत)">#${idx + 1}</span>
             ${_escHtml(student.name)}
             <span class="student-status-badge ${_escHtml(student.status || 'active')}">${_escHtml(student.status || 'active')}</span>
             ${deviceBadge}
@@ -3608,12 +3649,12 @@ const ADMIN = (() => {
       `<option value="${_escHtml(b.name)}">${_escHtml((b.icon || '') + ' ' + b.name)}</option>`
     ).join('');
 
-    pending.forEach(student => {
+    pending.forEach((student, idx) => {
       const item = document.createElement('div');
       item.className = 'batch-admin-item';
       item.innerHTML = `
         <div style="flex:1;min-width:0">
-          <div class="batch-admin-name">${_escHtml(student.name)}</div>
+          <div class="batch-admin-name"><span class="student-no">#${idx + 1}</span> ${_escHtml(student.name)}</div>
           <div class="student-meta-row">
             <span>📞 ${_escHtml(student.mobile || '—')}</span>
             <span>🏫 ${_escHtml(student.school_name || '—')}</span>
@@ -3663,40 +3704,37 @@ const ADMIN = (() => {
   // Exports the CURRENTLY FILTERED student list (same search/course filter
   // as what's on screen) — Name, Mobile, Std/Batches, Expiry, Status.
   async function _exportStudentsCSV() {
-    const cleanQuery  = String($('student-search')?.value || '').trim().toLowerCase();
-    const cleanCourse = String($('student-course-filter')?.value || '').trim();
-
-    let students = _studentsCache || [];
-    if (cleanQuery) {
-      students = students.filter(s =>
-        [s.student_code, s.name, s.mobile, ...(s.assigned_batches || [])]
-          .some(v => String(v || '').toLowerCase().includes(cleanQuery))
-      );
-    }
-    if (cleanCourse) {
-      students = students.filter(s => (s.assigned_batches || []).includes(cleanCourse));
-    }
+    const f = _studentFilters(), students = _filteredStudents(f);
 
     if (!students.length) {
       APP.toast('No students to export', 'info');
       return;
     }
 
-    const header = ['Student Code', 'Name', 'Mobile Number', 'Std / Batches', 'Expiry Date', 'Status'];
-    const rows = students.map(s => [
+    const header = ['No.', 'Student Code', 'Name', 'Mobile Number', 'Std / Batches', 'Plan', 'Device', 'Expiry Date', 'Status', 'School', 'Last login', 'Joined'];
+    const day = v => v ? new Date(v).toISOString().slice(0, 10) : '';
+    const rows = students.map((s, i) => [
+      i + 1,
       s.student_code || '',
       s.name || '',
       s.mobile || '',
       (s.assigned_batches || []).join('; '),
-      s.expiry_date ? new Date(s.expiry_date).toISOString().slice(0, 10) : '',
+      _STU_PLAN[_stuPlan(s)].replace(/^\S+ /, ''),
+      _STU_DEV[_stuDevice(s)].replace(/^\S+ /, ''),
+      day(s.expiry_date),
       s.status || '',
+      s.school_name || '',
+      day(s.last_login_at),
+      day(s.created_at),
     ]);
 
     const csv = [header, ...rows]
       .map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(','))
       .join('\n');
+    // the file name says which filter it is
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-    await _downloadBlob(blob, `students_${new Date().toISOString().slice(0, 10)}.csv`);
+    const tag = [f.status, f.plan, f.device, f.course && f.course.replace(/[^\w\u0900-\u097F]+/g, '-')].filter(Boolean).join('_');
+    await _downloadBlob(blob, `students_${tag ? tag + '_' : ''}${new Date().toISOString().slice(0, 10)}.csv`);
     APP.toast(`Exported ${students.length} student(s)`, 'success');
   }
 
@@ -3715,7 +3753,7 @@ const ADMIN = (() => {
       _leadsCache = pending;
       await _renderPendingStudents(pending);
       await _populateCourseFilter();
-      _renderStudentList($('student-search')?.value || '');
+      _renderStudentList();
     } catch (err) {
       list.innerHTML = `<p class="empty-hint">${_escHtml(err.message || 'Could not load students')}</p>`;
     }
@@ -4996,11 +5034,15 @@ const ADMIN = (() => {
     });
     $('student-search')?.addEventListener('input', e => {
       clearTimeout(_studentSearchTimer);
-      _studentSearchTimer = setTimeout(() => _renderStudentList(e.target.value), 120);
+      _studentSearchTimer = setTimeout(() => _renderStudentList(), 120);
     });
-    $('student-course-filter')?.addEventListener('change', () => {
+    ['student-course-filter', 'student-status-filter', 'student-plan-filter', 'student-device-filter'].forEach(id => $(id)?.addEventListener('change', () => {
       clearTimeout(_studentSearchTimer);
-      _renderStudentList($('student-search')?.value || '');
+      _renderStudentList();
+    }));
+    $('btn-student-filters-clear')?.addEventListener('click', () => {
+      ['student-search', 'student-course-filter', 'student-status-filter', 'student-plan-filter', 'student-device-filter'].forEach(id => { const el = $(id); if (el) el.value = ''; });
+      _renderStudentList();
     });
 
     // Student drawer close

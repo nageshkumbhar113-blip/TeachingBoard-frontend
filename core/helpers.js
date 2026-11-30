@@ -1731,10 +1731,17 @@ const API = (() => {
 
   async function fetchStudents(pin = '') {
     const token = await ensureAdminSession(pin);
-    const payload = await request('/students', {
-      headers: { Authorization: `Bearer ${token}` },
-    });
-    return payload?.data || [];
+    // the server gives 500 by default (1000 max) — read page after page so no student is missing
+    const all = [];
+    for (let skip = 0; skip < 50000; skip += 1000) {
+      const payload = await request(`/students?limit=1000&skip=${skip}`, {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      const page = payload?.data || [];
+      all.push(...page);
+      if (page.length < 1000) break;
+    }
+    return all;
   }
 
   async function createStudent(student, pin = '') {
