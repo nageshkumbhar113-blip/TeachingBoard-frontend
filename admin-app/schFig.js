@@ -1114,6 +1114,127 @@
   T.anglePair = { name: 'कोन — घड्याळांतील कोन, कोनांचे प्रकार, आकृतीत किती कोन (2 प्रश्न)', gen(R, L) { return angleGen(R, L, ['clocks', 'types', 'count']); } };
   T.angleCount = { name: 'आकृतीत किती कोन (2 प्रश्न)', gen(R, L) { return angleGen(R, L, ['count']); } };
 
+  // ═════════════ 🪞 सममिती (2026 paper Q35: वर्तुळाला किती सममिती रेषा) ═════════════
+  //  lines    — (अ)–(ड) आकृत्या: कोणत्या आकृतीला सममिती रेषा नाही / सर्वांत जास्त / बरोबर N + एका आकृतीला किती
+  //  dashed   — (अ)–(ड) आकृत्यांत तुटक रेषा: कोणत्या आकृतीत ती सममिती रेषा आहे / नाही (आयताचा कर्ण हा सापळा)
+  //  complete — चौकटीत अर्धी आकृती + सममिती रेषा → पूर्ण आकृती कोणती (पर्याय चित्रांत) + पूर्ण आकृतीत किती चौरस
+  //  letters  — इंग्रजी अक्षरे: उभी / आडवी सममिती रेषा, एकही नाही
+  const INF = 'अगणित (असंख्य)', symW = n => n === Infinity ? INF : n === 0 ? 'एकही नाही' : String(n);
+  const ngon = (n, r = 44) => Array.from({ length: n }, (_, i) => [50 + r * Math.cos(-Math.PI / 2 + 2 * Math.PI * i / n), 52 + r * Math.sin(-Math.PI / 2 + 2 * Math.PI * i / n)]);
+  // [name, symmetry lines, points (100×100 box) | 'circle' | 'semi', level from which it appears]
+  const SYMSH = {
+    square: ['चौरस', 4, [[15, 15], [85, 15], [85, 85], [15, 85]], 1],
+    rect: ['आयत', 2, [[5, 28], [95, 28], [95, 76], [5, 76]], 1],
+    equi: ['समभुज त्रिकोण', 3, [[50, 12], [90, 81.3], [10, 81.3]], 1],
+    iso: ['समद्विभुज त्रिकोण', 1, [[50, 6], [78, 92], [22, 92]], 1],
+    scalene: ['विषमभुज त्रिकोण', 0, [[12, 88], [92, 88], [32, 14]], 1],
+    circle: ['वर्तुळ', Infinity, 'circle', 1],
+    para: ['समांतरभुज चौकोन', 0, [[28, 25], [96, 25], [72, 77], [4, 77]], 2],
+    rhombus: ['समभुज चौकोन', 2, [[50, 4], [86, 50], [50, 96], [14, 50]], 2],
+    kite: ['पतंग', 1, [[50, 4], [80, 36], [50, 96], [20, 36]], 2],
+    trap: ['समलंब चौकोन', 1, [[32, 24], [68, 24], [94, 78], [6, 78]], 2],
+    semi: ['अर्धवर्तुळ', 1, 'semi', 2],
+    penta: ['सुसम पंचकोन', 5, ngon(5), 3],
+    hexa: ['सुसम षट्कोन', 6, ngon(6), 3],
+  };
+  const shapeSvg = (x, y, k, fill = '#e3f2fd') => { const p = SYMSH[k][2];
+    if (p === 'circle') return `<circle cx="${x + 50}" cy="${y + 50}" r="42" fill="${fill}" stroke="#111" stroke-width="2"/>`;
+    if (p === 'semi') return `<path d="M${x + 6},${y + 72} A44,44 0 0,1 ${x + 94},${y + 72} Z" fill="${fill}" stroke="#111" stroke-width="2"/>`;
+    return `<polygon points="${p.map(([a, b]) => `${(x + a).toFixed(1)},${(y + b).toFixed(1)}`).join(' ')}" fill="${fill}" stroke="#111" stroke-width="2"/>`; };
+  const dash = (x, y, [a, b, c, d]) => `<line x1="${x + a}" y1="${y + b}" x2="${x + c}" y2="${y + d}" stroke="#c62828" stroke-width="2.2" stroke-dasharray="6,4"/>`;
+  // dashed line cases: [shape, line (box coords), is it a symmetry line, words]
+  const DASH = [
+    ['square', [50, 4, 50, 96], true, 'चौरसाची उभी मधली रेषा'], ['square', [8, 8, 92, 92], true, 'चौरसाचा कर्ण'], ['square', [35, 4, 35, 96], false, 'चौरसात मध्यातून न जाणारी रेषा'],
+    ['rect', [50, 18, 50, 86], true, 'आयताची उभी मधली रेषा'], ['rect', [0, 52, 100, 52], true, 'आयताची आडवी मधली रेषा'], ['rect', [5, 28, 95, 76], false, 'आयताचा कर्ण'],
+    ['iso', [50, 2, 50, 96], true, 'समद्विभुज त्रिकोणाची शिरोलंब रेषा'], ['iso', [22, 92, 64, 49], false, 'समद्विभुज त्रिकोणात कोपऱ्यातून समोरच्या बाजूवर रेषा'],
+    ['equi', [50, 6, 50, 88], true, 'समभुज त्रिकोणाची मधली रेषा'], ['scalene', [32, 14, 52, 88], false, 'विषमभुज त्रिकोणाची मध्यगा'],
+    ['circle', [8, 50, 92, 50], true, 'वर्तुळाचा व्यास'], ['circle', [16, 30, 84, 30], false, 'वर्तुळाची जीवा (केंद्रातून न जाणारी)'],
+    ['kite', [50, 0, 50, 100], true, 'पतंगाचा लांब कर्ण'], ['kite', [14, 36, 86, 36], false, 'पतंगाचा आखूड कर्ण'],
+    ['para', [50, 18, 50, 84], false, 'समांतरभुज चौकोनाची उभी मधली रेषा'], ['rhombus', [50, 0, 50, 100], true, 'समभुज चौकोनाचा कर्ण'], ['trap', [50, 16, 50, 86], true, 'समलंब चौकोनाची मधली उभी रेषा'],
+  ];
+  const LTR = { v: ['A', 'M', 'T', 'U', 'V', 'W', 'Y'], h: ['B', 'C', 'D', 'E', 'K'], none: ['F', 'G', 'J', 'L', 'N', 'P', 'Q', 'R', 'S', 'Z'], both: ['H', 'I', 'O', 'X'] };
+  T.symPair = { name: 'सममिती — सममिती रेषा किती, तुटक रेषा सममिती आहे का, अर्धी आकृती पूर्ण करा, अक्षरे (2 प्रश्न)', gen(R, L) {
+    L = L || 2;
+    const LB = ['अ', 'ब', 'क', 'ड'];
+    const kind = R.pick(L === 1 ? ['lines', 'dashed', 'complete'] : ['lines', 'dashed', 'complete', 'letters']);
+    const panel = (i, body) => `<g transform="translate(${(i % 2) * 150 + 20},${Math.floor(i / 2) * 135 + 6})">${body}</g><text x="${(i % 2) * 150 + 70}" y="${Math.floor(i / 2) * 135 + 124}" font-size="14" text-anchor="middle" ${FONT}>(${LB[i]})</text>`;
+    const trick = 'युक्ती: आकृती रेषेवर दुमडली तर दोन्ही भाग तंतोतंत जुळले पाहिजेत — वर्तुळ अगणित, चौरस 4, समभुज त्रिकोण 3, आयत 2, समद्विभुज त्रिकोण 1';
+    if (kind === 'lines') {
+      const avail = Object.keys(SYMSH).filter(k => SYMSH[k][3] <= L), four = [];
+      for (const k of R.shuffle(avail)) if (four.length < 4 && !four.some(f => SYMSH[f][1] === SYMSH[k][1])) four.push(k);
+      if (four.length < 4) return null;
+      const cnt = four.map(k => SYMSH[k][1]), fig = svg(320, 272, four.map((k, i) => panel(i, shapeSvg(0, 0, k))).join(''));
+      const v = R.pick([...(cnt.includes(0) ? ['none'] : []), 'most', 'exact']);
+      const ai = v === 'none' ? cnt.indexOf(0) : v === 'most' ? cnt.indexOf(Math.max(...cnt)) : R.ri(0, 3);
+      const q1 = v === 'none' ? 'खालीलपैकी कोणत्या आकृतीला एकही सममिती रेषा नाही?' : v === 'most' ? 'खालीलपैकी कोणत्या आकृतीला सर्वांत जास्त सममिती रेषा आहेत?' : `खालीलपैकी कोणत्या आकृतीला ${cnt[ai] === Infinity ? 'अगणित' : 'बरोबर ' + cnt[ai]} सममिती रेषा आहेत?`;
+      const oi = R.pick([0, 1, 2, 3].filter(i => i !== ai)), K = four[oi];
+      const Q = {
+        which: () => mk(R, { q: q1, a: `आकृती (${LB[ai]})`, w: [0, 1, 2, 3].filter(i => i !== ai).map(i => `आकृती (${LB[i]})`), steps: [trick, ...four.map((k, i) => `(${LB[i]}) ${SYMSH[k][0]} — ${symW(SYMSH[k][1])}`)] }),
+        count: () => mk(R, { q: `आकृती (${LB[oi]}) ला किती सममिती रेषा आहेत?`, a: symW(SYMSH[K][1]), w: [0, 1, 2, 3, 4, Infinity].filter(n => n !== SYMSH[K][1]).map(symW).sort(() => R.r() - 0.5),
+          steps: [`(${LB[oi]}) ${SYMSH[K][0]}`, trick] }),
+      };
+      return pairUp(R, fig, Q, [['which', 'count']], '🪞');
+    }
+    if (kind === 'dashed') {
+      const neg = L > 1 && R.r() < 0.4, yes = R.shuffle(DASH.filter(d => d[2] && SYMSH[d[0]][3] <= L)), no = R.shuffle(DASH.filter(d => !d[2] && SYMSH[d[0]][3] <= L));
+      const pickDistinct = (arr, n, used) => { const out = []; for (const d of arr) if (out.length < n && !used.includes(d[0]) && !out.some(o => o[0] === d[0])) out.push(d); return out; };
+      const one = (neg ? no : yes)[0], rest = pickDistinct(neg ? yes : no, 3, [one[0]]);
+      if (!one || rest.length < 3) return null;
+      const set = R.shuffle([one, ...rest]), ai = set.indexOf(one);
+      const fig = svg(320, 272, set.map((d, i) => panel(i, shapeSvg(0, 0, d[0]) + dash(0, 0, d[1]))).join(''));
+      const oi = R.pick([0, 1, 2, 3].filter(i => i !== ai)), K = set[oi][0];
+      const Q = {
+        which: () => mk(R, { q: `खालीलपैकी कोणत्या आकृतीत तुटक रेषा ही सममिती रेषा ${neg ? 'नाही' : 'आहे'}?`, a: `आकृती (${LB[ai]})`, w: [0, 1, 2, 3].filter(i => i !== ai).map(i => `आकृती (${LB[i]})`),
+          steps: ['युक्ती: तुटक रेषेवर आकृती दुमडल्यावर दोन्ही भाग एकमेकांवर तंतोतंत बसतात का ते पाहा — आयताचा कर्ण सममिती रेषा नसतो!', ...set.map((d, i) => `(${LB[i]}) ${d[3]} — ${d[2] ? 'सममिती रेषा' : 'सममिती रेषा नाही'}`)] }),
+        count: () => mk(R, { q: `आकृती (${LB[oi]}) मधील आकृतीला एकूण किती सममिती रेषा आहेत?`, a: symW(SYMSH[K][1]), w: [0, 1, 2, 3, 4, Infinity].filter(n => n !== SYMSH[K][1]).map(symW).sort(() => R.r() - 0.5), steps: [`(${LB[oi]}) ${SYMSH[K][0]}`, trick] }),
+      };
+      return pairUp(R, fig, Q, [['which', 'count']], '🪞');
+    }
+    if (kind === 'complete') {
+      const W = L === 1 ? 3 : 4, H = L === 1 ? 4 : 5, vert = L < 3 || R.r() < 0.6;   // vert: mirror line upright (right half missing)
+      const cells = new Set(); let c0 = [W - 1, R.ri(0, H - 1)]; cells.add(c0.join(','));
+      const want = L === 1 ? R.ri(4, 6) : R.ri(6, 10);
+      for (let t = 0; t < 200 && cells.size < want; t++) { const [x, y] = [...cells][R.ri(0, cells.size - 1)].split(',').map(Number), [dx, dy] = R.pick([[1, 0], [-1, 0], [0, 1], [0, -1]]); if (x + dx >= 0 && x + dx < W && y + dy >= 0 && y + dy < H) cells.add(`${x + dx},${y + dy}`); }
+      const half = [...cells].map(s => s.split(',').map(Number));
+      const cs = 18, draw = (on, gw, gh, line) => { let s = ''; for (let y = 0; y < gh; y++) for (let x = 0; x < gw; x++) s += `<rect x="${3 + x * cs}" y="${3 + y * cs}" width="${cs}" height="${cs}" fill="${on.has(x + ',' + y) ? '#1e88e5' : '#fff'}" stroke="#999" stroke-width="1"/>`; return svg(gw * cs + 6, gh * cs + 6, s + (line ? line : '')); };
+      // full grid: 2W × H (vertical line) — or W×2H for a flat line (half on top)
+      const tr = vert ? ([x, y]) => [x, y] : ([x, y]) => [y, x];   // flat version: transpose the half (W↔H)
+      const GW = vert ? 2 * W : H, GH = vert ? H : 2 * W;
+      const hset = half.map(tr);
+      const mirror = ([x, y]) => vert ? [2 * W - 1 - x, y] : [x, 2 * W - 1 - y];
+      const copy = ([x, y]) => vert ? [x + W, y] : [x, y + W];
+      const flipO = ([x, y]) => vert ? [2 * W - 1 - x, H - 1 - y] : [GW - 1 - x, 2 * W - 1 - y];
+      const S2 = f => new Set([...hset.map(c => c.join(',')), ...hset.map(f).map(c => c.join(','))]);
+      const okS = S2(mirror), opts = { ok: okS, copy: S2(copy), flip: S2(flipO) };
+      { const m = hset.map(mirror), k = R.ri(0, m.length - 1), [x, y] = m[k], cand = vert ? [[x, (y + 1) % H], [x, (y + H - 1) % H]] : [[(x + 1) % GW, y], [(x + GW - 1) % GW, y]];
+        const moved = cand.find(c => !m.some(z => z[0] === c[0] && z[1] === c[1])); if (moved) { const mm = m.slice(); mm[k] = moved; opts.off = new Set([...hset.map(c => c.join(',')), ...mm.map(c => c.join(','))]); } }
+      const key = s => [...s].sort().join(';'), uniq = []; for (const [k, s] of Object.entries(opts)) if (!uniq.some(([, u]) => key(u) === key(s))) uniq.push([k, s]);
+      if (uniq.length < 4 || uniq[0][0] !== 'ok') return null;
+      const lineSvg = vert ? `<line x1="${3 + W * cs}" y1="0" x2="${3 + W * cs}" y2="${H * cs + 6}" stroke="#c62828" stroke-width="2.4" stroke-dasharray="6,4"/>` : `<line x1="0" y1="${3 + W * cs}" x2="${GW * cs + 6}" y2="${3 + W * cs}" stroke="#c62828" stroke-width="2.4" stroke-dasharray="6,4"/>`;
+      const fig = draw(new Set(hset.map(c => c.join(','))), GW, GH, lineSvg);
+      const DESC = { ok: 'रेषेच्या पलीकडे आरशासारखी उलटी', copy: 'पलीकडे तशीच (न उलटता) सरकवलेली', flip: 'पलीकडे उलटी पण वर-खाली फिरवलेली', off: 'पलीकडे उलटी पण एक चौरस चुकलेला' };
+      const map = {}, txt = {}; uniq.forEach(([k, s]) => { txt[k] = putPic(map, DESC[k], draw(s, GW, GH, lineSvg)); });
+      const n2 = okS.size;
+      const Q = {
+        pick: () => figOpts(mk(R, { q: `तुटक रेषा ही सममिती रेषा आहे. रेषेच्या पलीकडे आकृती पूर्ण केली तर पूर्ण आकृती कोणती दिसेल?`, a: txt.ok, w: uniq.filter(([k]) => k !== 'ok').map(([k]) => txt[k]),
+          steps: ['युक्ती: प्रत्येक रंगवलेला चौरस रेषेपासून जितक्या अंतरावर आहे, तितक्याच अंतरावर पलीकडे — आरशात दिसते तसा', 'वर-खाली (किंवा डावी-उजवी) जागा बदलत नाही — फक्त रेषेच्या बाजूने उलटते'] }), map),
+        count: () => mk(R, { q: 'रेषेच्या पलीकडे आकृती पूर्ण केली तर पूर्ण आकृतीत एकूण किती चौरस रंगवलेले असतील?', a: n2, w: [hset.length, n2 + 1, n2 - 1, n2 + 2], steps: [`अर्ध्या आकृतीत ${hset.length} चौरस`, `युक्ती: सममिती रेषेमुळे दुप्पट → ${hset.length} × 2 = ${n2}`] }),
+      };
+      return pairUp(R, fig, Q, [['pick', 'count']], '🪞');
+    }
+    // letters
+    const v = R.pick(LTR.v), h1 = R.shuffle(LTR.h).slice(0, 2), no = R.pick(LTR.none), set = R.shuffle([v, ...h1, no]);
+    const fig = svg(320, 80, set.map((c, i) => `<text x="${40 + i * 80}" y="52" font-size="46" font-weight="700" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">${c}</text><text x="${40 + i * 80}" y="76" font-size="13" text-anchor="middle" ${FONT}>(${LB[i]})</text>`).join(''));
+    const at = c => `अक्षर (${LB[set.indexOf(c)]}) ${c}`;
+    const ltrTrick = 'युक्ती: अक्षराच्या मधोमध उभा आरसा ठेवा — दोन्ही बाजू सारख्या दिसल्या तर उभी सममिती रेषा (A, M, T, U…); आडवा आरसा → आडवी सममिती रेषा (B, C, D, E…)';
+    const Q = {
+      vert: () => mk(R, { q: 'खालीलपैकी कोणत्या अक्षराला उभी सममिती रेषा आहे?', a: at(v), w: set.filter(c => c !== v).map(at), steps: [ltrTrick, `${v} — उभी; ${h1.join(', ')} — आडवी; ${no} — एकही नाही`] }),
+      none: () => mk(R, { q: 'खालीलपैकी कोणत्या अक्षराला एकही सममिती रेषा नाही?', a: at(no), w: set.filter(c => c !== no).map(at), steps: [ltrTrick, `${no} — कसाही दुमडला तरी दोन्ही भाग जुळत नाहीत`] }),
+      horiz: () => mk(R, { q: 'वरील अक्षरांपैकी किती अक्षरांना आडवी सममिती रेषा आहे?', a: 2, w: [1, 3, 4, 0], fmt: String, steps: [ltrTrick, `आडवी: ${h1.join(', ')} → 2`] }),
+    };
+    return pairUp(R, fig, Q, [['vert', 'none'], ['vert', 'horiz'], ['none', 'horiz']], '🪞');
+  } };
+
   // lessons (first in the list so the panel shows them)
   const add = (exam, sub, lessonStart, key) => { const g = S.GROUPS[exam] && S.GROUPS[exam][sub]; if (!g) return; const row = g.find(([l]) => l.startsWith(lessonStart)); if (row && !row[1].includes(key)) row[1].unshift(key); };
   add(4, 'गणित', 'भूमिती', 'figRect2');
@@ -1132,9 +1253,10 @@
   add(4, 'गणित', 'भूमिती', 'countPair');
   add(4, 'गणित', 'अपूर्णांक', 'fracPair');
   add(4, 'गणित', 'भूमिती', 'anglePair');
+  add(4, 'गणित', 'भूमिती', 'symPair');
   add(4, 'बुद्धिमत्ता', 'आकृती मोजणी', 'angleCount');
   // 🔷 आकृतिबंध: its own lesson in 4थी गणित (official syllabus part, 8%)
   { const g = S.GROUPS[4] && S.GROUPS[4]['गणित']; if (g && !g.some(([l]) => l === 'आकृतिबंध')) g.push(['आकृतिबंध', ['patternPair']]); }
   // ≈ 2 places in a 50-question paper = one figure with its 2 questions
-  Object.assign(S.WEIGHT, { anglePair: 4, angleCount: 4, fracPair: 4, figRect2: 4, pictoPair: 4, clockPair: 4, circlePair: 4, cubePair: 4, countPair: 4, patternPair: 4 });
+  Object.assign(S.WEIGHT, { symPair: 4, anglePair: 4, angleCount: 4, fracPair: 4, figRect2: 4, pictoPair: 4, clockPair: 4, circlePair: 4, cubePair: 4, countPair: 4, patternPair: 4 });
 })(this);
