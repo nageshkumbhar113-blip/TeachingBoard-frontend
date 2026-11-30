@@ -3512,6 +3512,8 @@ const ADMIN = (() => {
   // plan: paid = full access today; expired = a date that has passed (not a free-plan account); free = free plan
   const _stuPlan = s => { const d = _stuDays(s); if (s.free_tier || (s.access_level === 'free' && !(d !== null && d < 0))) return 'free'; if (d !== null && d < 0) return 'expired'; return 'paid'; };
   const _stuDevice = s => s.shared_device ? 'shared' : s.device_bound ? 'bound' : 'none';
+  // free plan: the server says till when its free days run (free_until); past = everything locked except महा-Test
+  const _stuFreeLock = s => !s.free_until ? 'none' : new Date(s.free_until) <= new Date() ? 'locked' : 'open';
   const _STU_PLAN = { paid: '💳 Paid', free: '🆓 Free plan', expired: '🔴 Expired', soon: '🟡 7 दिवसांत संपणार' };
   const _STU_DEV = { bound: '🔒 Bound (app मध्ये login)', none: '🔓 Bound नाही', shared: '👨‍👩‍👧 Shared' };
   const _digits = v => String(v || '').replace(/\D/g, '');
@@ -3537,7 +3539,8 @@ const ADMIN = (() => {
       if (f.course && skip !== 'course' && !(s.assigned_batches || []).includes(f.course)) return false;
       if (f.status && skip !== 'status' && (f.status === 'active' ? s.status !== 'active' : s.status === 'active')) return false;
       if (f.plan && skip !== 'plan') {
-        if (f.plan === 'soon') { const d = _stuDays(s); if (!(d !== null && d >= 0 && d <= 7 && _stuPlan(s) === 'paid')) return false; }
+        if (f.plan === 'freeLocked' || f.plan === 'freeOpen') { if (_stuPlan(s) !== 'free' || _stuFreeLock(s) !== (f.plan === 'freeLocked' ? 'locked' : 'open')) return false; }
+        else if (f.plan === 'soon') { const d = _stuDays(s); if (!(d !== null && d >= 0 && d <= 7 && _stuPlan(s) === 'paid')) return false; }
         else if (_stuPlan(s) !== f.plan) return false;
       }
       if (f.device && skip !== 'device' && _stuDevice(s) !== f.device) return false;
@@ -3550,7 +3553,7 @@ const ADMIN = (() => {
     const put = (id, key, opts) => { const sel = $(id); if (!sel) return; const base = _filteredStudents(f, key);
       [...sel.options].forEach(o => { const v = o.value, n = !v ? base.length : base.filter(opts(v)).length; o.textContent = `${o.dataset.label || (o.dataset.label = o.textContent)} (${n})`; }); };
     put('student-status-filter', 'status', v => s => v === 'active' ? s.status === 'active' : s.status !== 'active');
-    put('student-plan-filter', 'plan', v => s => v === 'soon' ? (_stuDays(s) !== null && _stuDays(s) >= 0 && _stuDays(s) <= 7 && _stuPlan(s) === 'paid') : _stuPlan(s) === v);
+    put('student-plan-filter', 'plan', v => s => v === 'freeLocked' || v === 'freeOpen' ? _stuPlan(s) === 'free' && _stuFreeLock(s) === (v === 'freeLocked' ? 'locked' : 'open') : v === 'soon' ? (_stuDays(s) !== null && _stuDays(s) >= 0 && _stuDays(s) <= 7 && _stuPlan(s) === 'paid') : _stuPlan(s) === v);
     put('student-device-filter', 'device', v => s => _stuDevice(s) === v);
   }
 
@@ -3594,6 +3597,8 @@ const ADMIN = (() => {
             <span class="student-status-badge ${_escHtml(student.status || 'active')}">${_escHtml(student.status || 'active')}</span>
             ${deviceBadge}
             ${student.access_level === 'free' ? '<span class="expiry-badge soon" title="Only free chapters until they subscribe">🆓 Free plan</span>' : ''}
+            ${_stuPlan(student) === 'free' && _stuFreeLock(student) === 'locked' ? `<span class="expiry-badge expired" title="Free दिवस संपले: सगळं बंद, फक्त महा-Test खुला">🔒 बंद (${_escHtml(new Date(student.free_until).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }))} पासून)</span>` : ''}
+            ${_stuPlan(student) === 'free' && _stuFreeLock(student) === 'open' ? `<span class="expiry-badge soon" title="Free chapters अजून चालू">⏳ free ${Math.max(1, Math.ceil((new Date(student.free_until) - Date.now()) / 86400000))} दिवस बाकी</span>` : ''}
           </div>
           <div class="student-meta-row">
             <span>${_escHtml(student.student_code || '')}</span>
@@ -3711,7 +3716,7 @@ const ADMIN = (() => {
       return;
     }
 
-    const header = ['No.', 'Student Code', 'Name', 'Mobile Number', 'Std / Batches', 'Plan', 'Device', 'Expiry Date', 'Status', 'School', 'Last login', 'Joined'];
+    const header = ['No.', 'Student Code', 'Name', 'Mobile Number', 'Std / Batches', 'Plan', 'Device', 'Expiry Date', 'Status', 'School', 'Last login', 'Joined', 'Free till'];
     const day = v => v ? new Date(v).toISOString().slice(0, 10) : '';
     const rows = students.map((s, i) => [
       i + 1,
@@ -3719,13 +3724,14 @@ const ADMIN = (() => {
       s.name || '',
       s.mobile || '',
       (s.assigned_batches || []).join('; '),
-      _STU_PLAN[_stuPlan(s)].replace(/^\S+ /, ''),
+      _STU_PLAN[_stuPlan(s)].replace(/^\S+ /, '') + (_stuPlan(s) === 'free' && _stuFreeLock(s) !== 'none' ? (_stuFreeLock(s) === 'locked' ? ' — बंद' : ' — चालू') : ''),
       _STU_DEV[_stuDevice(s)].replace(/^\S+ /, ''),
       day(s.expiry_date),
       s.status || '',
       s.school_name || '',
       day(s.last_login_at),
       day(s.created_at),
+      day(s.free_until),
     ]);
 
     const csv = [header, ...rows]
