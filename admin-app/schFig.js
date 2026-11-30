@@ -1235,6 +1235,91 @@
     return pairUp(R, fig, Q, [['vert', 'none'], ['vert', 'horiz'], ['none', 'horiz']], '🪞');
   } };
 
+  // ═════════════ 🧊 घनाकृती: घन, इष्टिकाचिती, दंडगोल, शंकू, गोल (2026 paper Q61 घडी → घनाकृती, Q75 दंडगोलाच्या कडा व शिरोबिंदू) ═════════════
+  //  facts — (अ)–(ड) घनाकृती: कोणत्या घनाकृतीला N कडा / शिरोबिंदू / पृष्ठे + "कडा शिरोबिंदूंपेक्षा किती ने जास्त/कमी" (Q75)
+  //  real  — (अ)–(ड) घनाकृती: लाडू / वीट / आइस्क्रीमचा कोन कोणत्या आकाराचा + त्या आकाराला किती …
+  //  net   — घडी (घन, लांब/चपटी इष्टिकाचिती, दंडगोल, शंकू) → कोणती घनाकृती बनेल (पर्याय चित्रांत, Q61) + तिला किती कडा/पृष्ठे
+  // [नाव, कडा, शिरोबिंदू, पृष्ठे, सपाट पृष्ठे, वक्र पृष्ठे] — पाठ्यपुस्तकाप्रमाणे: दंडगोलाला 2 वक्र कडा, शंकूला 1 कडा व 1 शिरोबिंदू
+  const SOL = { cube: ['घन', 12, 8, 6, 6, 0], cuboid: ['इष्टिकाचिती', 12, 8, 6, 6, 0], cyl: ['दंडगोल (वृत्तचिती)', 2, 0, 3, 2, 1], cone: ['शंकू', 1, 1, 2, 1, 1], sphere: ['गोल', 0, 0, 1, 0, 1] };
+  const OBJ = { sphere: ['लाडू', 'चेंडू', 'संत्रे', 'काचेची गोटी'], cyl: ['पाण्याचे पिंप', 'पेन्सिल सेल (बॅटरी)', 'गोल डबा', 'पाइपचा तुकडा'], cone: ['आइस्क्रीमचा कोन', 'वाढदिवसाची टोपी', 'जोकरची टोपी'], cube: ['फासा (सापशिडीचा)', 'साखरेचा चौकोनी खडा', 'रुबिक क्यूब'], cuboid: ['वीट', 'आगपेटी', 'डस्टर', 'जाड पुस्तक'] };
+  // a solid drawn in a 100×100 box; dims for the box shapes [w, h, d]
+  function solidSvg(k, x, y, dims) {
+    const st = 'stroke="#111" stroke-width="1.8" stroke-linejoin="round"';
+    if (k === 'cube' || k === 'cuboid') {
+      const [w, h, d] = dims || (k === 'cube' ? [1, 1, 1] : [2, 1, 1]), sc = 52 / Math.max(w + d * 0.55, h + d * 0.45), W = w * sc, H = h * sc, D = d * sc * 0.5;
+      const x0 = x + (100 - W - D) / 2, y0 = y + (100 - H - D) / 2 + D;
+      return `<polygon points="${x0},${y0} ${x0 + D},${y0 - D} ${x0 + D + W},${y0 - D} ${x0 + W},${y0}" fill="#bbdefb" ${st}/><polygon points="${x0 + W},${y0} ${x0 + W + D},${y0 - D} ${x0 + W + D},${y0 - D + H} ${x0 + W},${y0 + H}" fill="#90caf9" ${st}/><rect x="${x0}" y="${y0}" width="${W}" height="${H}" fill="#e3f2fd" ${st}/>`;
+    }
+    if (k === 'cyl') return `<path d="M${x + 25},${y + 22} L${x + 25},${y + 80} A25,9 0 0,0 ${x + 75},${y + 80} L${x + 75},${y + 22}" fill="#e3f2fd" ${st}/><ellipse cx="${x + 50}" cy="${y + 22}" rx="25" ry="9" fill="#bbdefb" ${st}/>`;
+    if (k === 'cone') return `<path d="M${x + 50},${y + 8} L${x + 22},${y + 82} A28,9 0 0,0 ${x + 78},${y + 82} Z" fill="#e3f2fd" ${st}/><path d="M${x + 22},${y + 82} A28,9 0 0,1 ${x + 78},${y + 82}" fill="none" stroke="#111" stroke-width="1.2" stroke-dasharray="4,3"/>`;
+    return `<circle cx="${x + 50}" cy="${y + 50}" r="36" fill="#e3f2fd" ${st}/><path d="M${x + 14},${y + 50} A36,11 0 0,0 ${x + 86},${y + 50}" fill="none" stroke="#111" stroke-width="1.2"/><path d="M${x + 14},${y + 50} A36,11 0 0,1 ${x + 86},${y + 50}" fill="none" stroke="#111" stroke-width="1.1" stroke-dasharray="4,3"/>`;
+  }
+  // nets
+  function netSvg(R, k, dims) {
+    const st = 'fill="#fff8e1" stroke="#111" stroke-width="1.8"';
+    if (k === 'cube') { const n = makeNet(R); if (!n) return null; const c = 30, W = (Math.max(...n.cells.map(z => z[0])) + 1) * c, H = (Math.max(...n.cells.map(z => z[1])) + 1) * c; return svg(W + 8, H + 8, n.cells.map(([a, b]) => `<rect x="${4 + a * c}" y="${4 + b * c}" width="${c}" height="${c}" ${st}/>`).join('')); }
+    if (k === 'cuboid') { // cross net of a box w×h×d (units → px)
+      const [w, h, d] = dims, u = 22, X = [0, d, d + w, 2 * d + w, 2 * d + 2 * w].map(v => v * u), Y = [0, d, d + h, 2 * d + h].map(v => v * u);
+      const r = (x0, y0, x1, y1) => `<rect x="${4 + x0}" y="${4 + y0}" width="${x1 - x0}" height="${y1 - y0}" ${st}/>`;
+      return svg(X[4] + 8, Y[3] + 8, r(X[1], Y[0], X[2], Y[1]) + r(X[0], Y[1], X[1], Y[2]) + r(X[1], Y[1], X[2], Y[2]) + r(X[2], Y[1], X[3], Y[2]) + r(X[3], Y[1], X[4], Y[2]) + r(X[1], Y[2], X[2], Y[3]));
+    }
+    if (k === 'cyl') { const r = 18, Wd = Math.round(2 * Math.PI * r), H = 70, x0 = 10; return svg(Wd + 20, H + 4 * r + 10, `<rect x="${x0}" y="${2 * r + 4}" width="${Wd}" height="${H}" ${st}/><circle cx="${x0 + 30}" cy="${r + 4}" r="${r}" ${st}/><circle cx="${x0 + Wd - 30}" cy="${2 * r + 4 + H + r}" r="${r}" ${st}/>`); }
+    // cone: sector + base circle
+    const R0 = 80, a0 = Math.PI / 2 + 1.1, a1 = Math.PI / 2 - 1.1, cx = 90, cy = 8, p = a => `${(cx + R0 * Math.cos(a)).toFixed(1)},${(cy + R0 * Math.sin(a)).toFixed(1)}`;
+    return svg(180, 150, `<path d="M${cx},${cy} L${p(a0)} A${R0},${R0} 0 0,0 ${p(a1)} Z" ${st}/><circle cx="${cx}" cy="${cy + R0 + 26}" r="26" ${st}/>`);
+  }
+  const DIFF = (a, b) => a === b ? 'सारखीच आहे' : `${Math.abs(a - b)} ने ${a > b ? 'जास्त' : 'कमी'} आहे`;
+  T.solidPair = { name: 'घनाकृती — घन, इष्टिकाचिती, दंडगोल, शंकू, गोल: कडा / शिरोबिंदू / पृष्ठे, वस्तूंचे आकार, घडी (2 प्रश्न)', gen(R, L) {
+    L = L || 2;
+    const LB = ['अ', 'ब', 'क', 'ड'], kind = R.pick(['facts', 'real', 'net']);
+    const trick = 'युक्ती: घन/इष्टिकाचिती — 12 कडा, 8 शिरोबिंदू, 6 पृष्ठे; दंडगोल — 2 कडा, 0 शिरोबिंदू, 3 पृष्ठे; शंकू — 1 कडा, 1 शिरोबिंदू, 2 पृष्ठे; गोल — 0, 0, 1 पृष्ठ';
+    const A = { 1: 'कडा', 2: 'शिरोबिंदू', 3: 'पृष्ठे' }, OBL = { 1: 'कडां', 2: 'शिरोबिंदूं', 3: 'पृष्ठां' }, POS = { 1: 'च्या', 2: 'चे', 3: 'ची' };
+    if (kind === 'facts' || kind === 'real') {
+      const set = R.shuffle([R.pick(['cube', 'cuboid']), 'cyl', 'cone', 'sphere']);
+      const fig = svg(320, 250, set.map((k, i) => `<g>${solidSvg(k, (i % 2) * 160 + 10, Math.floor(i / 2) * 122)}</g><text x="${(i % 2) * 160 + 60}" y="${Math.floor(i / 2) * 122 + 112}" font-size="14" text-anchor="middle" ${FONT}>(${LB[i]})</text>`).join(''));
+      const at = i => `घनाकृती (${LB[i]})`;
+      const others = i => [0, 1, 2, 3].filter(j => j !== i).map(at);
+      // Q: which solid has N <attr>
+      const which = () => { for (let t = 0; t < 10; t++) { const a = R.pick([1, 2, 3]), vals = set.map(k => SOL[k][a]), i = R.ri(0, 3); if (vals.filter(v => v === vals[i]).length !== 1) continue;
+        const N = vals[i]; return mk(R, { q: N === 0 ? `खालीलपैकी कोणत्या घनाकृतीला एकही ${A[a] === 'पृष्ठे' ? 'पृष्ठ' : A[a]} नाही?` : `खालीलपैकी कोणत्या घनाकृतीला ${N} ${A[a]} आहेत?`.replace(' 1 कडा आहेत', ' फक्त 1 कडा आहे').replace(' 1 शिरोबिंदू आहेत', ' फक्त 1 शिरोबिंदू आहे').replace(' 1 पृष्ठे आहेत', ' फक्त 1 (वक्र) पृष्ठ आहे'), a: at(i), w: others(i),
+          steps: [trick, ...set.map((k, j) => `(${LB[j]}) ${SOL[k][0]} — ${SOL[k][a]} ${A[a]}`)] }); } return null; };
+      const oi = R.ri(0, 3), K = set[oi];
+      const Q = {
+        which,
+        flat: () => { const i = set.indexOf('sphere'); return mk(R, { q: 'खालीलपैकी कोणत्या घनाकृतीला एकही सपाट पृष्ठ नाही?', a: at(i), w: others(i), steps: ['युक्ती: गोलाचे पूर्ण पृष्ठ वक्र — टेबलावर ठेवला तर घरंगळतो', trick] }); },
+        diff: () => { const a = R.pick([[1, 2], [3, 1], [3, 2]]), x = SOL[K][a[0]], y = SOL[K][a[1]], ans = DIFF(x, y);
+          return mk(R, { q: `घनाकृती (${LB[oi]}) च्या ${OBL[a[0]]}ची संख्या तिच्या ${OBL[a[1]]}च्या संख्येपेक्षा …`, a: ans, w: ['2 ने जास्त आहे', '2 ने कमी आहे', '1 ने जास्त आहे', '1 ने कमी आहे', '4 ने जास्त आहे', 'सारखीच आहे', '6 ने जास्त आहे'].filter(s => s !== ans).sort(() => R.r() - 0.5),
+            steps: [`(${LB[oi]}) ${SOL[K][0]}: ${A[a[0]]} ${x}, ${A[a[1]]} ${y}`, `${x} − ${y} → ${ans}`, trick] }); },
+        sum: () => { const j = R.pick([0, 1, 2, 3].filter(z => z !== oi)), a = R.pick([1, 2, 3]), b = R.pick([1, 2, 3]), v = SOL[K][a] + SOL[set[j]][b];
+          return mk(R, { q: `घनाकृती (${LB[oi]}) ${POS[a]} ${A[a]} आणि घनाकृती (${LB[j]}) ${POS[b]} ${A[b]} यांची बेरीज किती?`, a: v, w: [v + 1, v + 2, v - 1, v + 4], fmt: String,
+            steps: [`(${LB[oi]}) ${SOL[K][0]}: ${SOL[K][a]} ${A[a]}`, `(${LB[j]}) ${SOL[set[j]][0]}: ${SOL[set[j]][b]} ${A[b]}`, `${SOL[K][a]} + ${SOL[set[j]][b]} = ${v}`, trick] }); },
+        obj: () => { const t = R.pick(set), i = set.indexOf(t), o = R.pick(OBJ[t]); return mk(R, { q: `${o} याचा आकार खालीलपैकी कोणत्या घनाकृतीसारखा आहे?`, a: at(i), w: others(i), steps: [`${o} → ${SOL[t][0]}`, 'युक्ती: वस्तू डोळ्यासमोर आणा — घरंगळते (गोल), उभी गोल व वर-खाली सपाट (दंडगोल), टोक असलेली (शंकू), सगळ्या बाजू चौरस (घन), आयताकृती बाजू (इष्टिकाचिती)'] }); },
+      };
+      const order = kind === 'facts' ? [['which', 'diff'], ['which', 'sum'], ['flat', 'diff']] : [['obj', 'diff'], ['obj', 'which']];
+      return pairUp(R, fig, Q, L === 1 ? (kind === 'facts' ? [['which', 'flat']] : [['obj', 'which']]) : order, '🧊');
+    }
+    // net → solid (picture options)
+    const nk = R.pick(['cube', 'cuboidLong', 'cuboidFlat', 'cyl', 'cone']);
+    const DIMS = { cuboidLong: [1, 3, 1], cuboidFlat: [2.4, 0.8, 2.4] };   // box w × h × d as drawn
+    const net = nk === 'cube' ? netSvg(R, 'cube') : nk.startsWith('cuboid') ? netSvg(R, 'cuboid', nk === 'cuboidLong' ? [1, 3, 1] : [2.4, 1, 2.4]) : netSvg(R, nk);
+    if (!net) return null;
+    const PIC = {
+      cube: ['घन (सगळ्या बाजू सारख्या)', 'cube', [1, 1, 1]], cuboidLong: ['उभी लांब इष्टिकाचिती', 'cuboid', DIMS.cuboidLong], cuboidFlat: ['चपटी इष्टिकाचिती', 'cuboid', DIMS.cuboidFlat],
+      cyl: ['दंडगोल', 'cyl'], cone: ['शंकू', 'cone'], sphere: ['गोल', 'sphere'],
+    };
+    const wrongBy = { cube: ['cuboidLong', 'cuboidFlat', 'cyl'], cuboidLong: ['cube', 'cuboidFlat', 'cyl'], cuboidFlat: ['cube', 'cuboidLong', 'cone'], cyl: ['cone', 'cuboidLong', 'sphere'], cone: ['cyl', 'sphere', 'cube'] };
+    const map = {}, txt = {}; [nk, ...wrongBy[nk]].forEach(k => { txt[k] = putPic(map, PIC[k][0], svg(104, 104, solidSvg(PIC[k][1], 2, 2, PIC[k][2]))); });
+    const solid = PIC[nk][1], nm = SOL[solid][0];
+    const why = { cube: '6 सारखे चौरस → घन', cuboidLong: '4 लांब आयत + 2 लहान चौरस → उभी लांब इष्टिकाचिती', cuboidFlat: '2 मोठे चौरस + 4 अरुंद आयत → चपटी इष्टिकाचिती', cyl: '1 आयत + 2 वर्तुळे → दंडगोल (आयत गुंडाळला की नळी, वर्तुळे झाकणे)', cone: '1 वर्तुळाकार पाकळी (वर्तुळखंड) + 1 वर्तुळ → शंकू' }[nk];
+    const a = R.pick([1, 2, 3]);
+    const Q = {
+      pick: () => figOpts(mk(R, { q: 'खालील घडी (आकृती) दुमडल्यावर कोणती घनाकृती तयार होईल?', a: txt[nk], w: wrongBy[nk].map(k => txt[k]), steps: [`युक्ती: घडीतले आकार मोजा — ${why}`] }), map),
+      count: () => mk(R, { q: `ही घडी दुमडून तयार होणाऱ्या घनाकृतीला किती ${A[a]} असतील?`, a: SOL[solid][a], w: [SOL[solid][a] + 1, SOL[solid][a] + 2, SOL[solid][a] === 0 ? 3 : SOL[solid][a] - 1, a === 3 ? SOL[solid][1] : SOL[solid][3]], fmt: String,
+        steps: [`घडीपासून ${nm} तयार होतो`, `${nm}: ${SOL[solid][1]} कडा, ${SOL[solid][2]} शिरोबिंदू, ${SOL[solid][3]} पृष्ठे`, trick] }),
+    };
+    return pairUp(R, net, Q, [['pick', 'count']], '🧊');
+  } };
+
   // lessons (first in the list so the panel shows them)
   const add = (exam, sub, lessonStart, key) => { const g = S.GROUPS[exam] && S.GROUPS[exam][sub]; if (!g) return; const row = g.find(([l]) => l.startsWith(lessonStart)); if (row && !row[1].includes(key)) row[1].unshift(key); };
   add(4, 'गणित', 'भूमिती', 'figRect2');
@@ -1254,9 +1339,10 @@
   add(4, 'गणित', 'अपूर्णांक', 'fracPair');
   add(4, 'गणित', 'भूमिती', 'anglePair');
   add(4, 'गणित', 'भूमिती', 'symPair');
+  add(4, 'गणित', 'भूमिती', 'solidPair');
   add(4, 'बुद्धिमत्ता', 'आकृती मोजणी', 'angleCount');
   // 🔷 आकृतिबंध: its own lesson in 4थी गणित (official syllabus part, 8%)
   { const g = S.GROUPS[4] && S.GROUPS[4]['गणित']; if (g && !g.some(([l]) => l === 'आकृतिबंध')) g.push(['आकृतिबंध', ['patternPair']]); }
   // ≈ 2 places in a 50-question paper = one figure with its 2 questions
-  Object.assign(S.WEIGHT, { symPair: 4, anglePair: 4, angleCount: 4, fracPair: 4, figRect2: 4, pictoPair: 4, clockPair: 4, circlePair: 4, cubePair: 4, countPair: 4, patternPair: 4 });
+  Object.assign(S.WEIGHT, { solidPair: 4, symPair: 4, anglePair: 4, angleCount: 4, fracPair: 4, figRect2: 4, pictoPair: 4, clockPair: 4, circlePair: 4, cubePair: 4, countPair: 4, patternPair: 4 });
 })(this);
