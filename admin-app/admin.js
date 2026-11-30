@@ -3480,7 +3480,7 @@ const ADMIN = (() => {
     const deleteBtn = _mkBtn('🗑️', 'Delete Student', true);
     deleteBtn.addEventListener('click', async () => {
       _closeStudentDrawer();
-      if (!await APP.confirmAsync(`"${student.name}" (${student.student_code}) ला permanently delete करायचं?\n\nहे action undo होणार नाही!`)) return;
+      if (!await APP.confirmAsync(`"${student.name}" (${student.student_code}) ला delete करायचं?\n\n🗑️ Deleted मध्ये जाईल — चुकून झालं तर तिथून ♻️ Restore करता येईल (तोच code, तोच PIN).`)) return;
       try {
         const r = await API.deleteStudent(student.id);
         if (r?.blocked) APP.toast(r.message || `${student.name} Block केलं`, 'info');
@@ -3742,6 +3742,69 @@ const ADMIN = (() => {
     const tag = [f.status, f.plan, f.device, f.course && f.course.replace(/[^\w\u0900-\u097F]+/g, '-')].filter(Boolean).join('_');
     await _downloadBlob(blob, `students_${tag ? tag + '_' : ''}${new Date().toISOString().slice(0, 10)}.csv`);
     APP.toast(`Exported ${students.length} student(s)`, 'success');
+  }
+
+  // ── 🧹 साफ करा / 🗑️ Deleted / ♻️ Restore (owner 2026-11-30) ──
+  const _stuDay = v => v ? new Date(v).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : '—';
+  let _cleanRows = [];
+  function _stuToolsOpen(html) { const el = $('student-tools'); if (!el) return null; el.innerHTML = html; el.classList.remove('hidden'); el.scrollIntoView({ block: 'nearest' }); return el; }
+  async function _stuCsv(rows, cols, name) {
+    const csv = [cols.map(c => c[0]), ...rows.map((r, i) => cols.map(c => c[1](r, i)))].map(r => r.map(c => `"${String(c ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
+    await _downloadBlob(new Blob([csv], { type: 'text/csv;charset=utf-8;' }), name);
+  }
+  const _CLEAN_COLS = [['No.', (r, i) => i + 1], ['Student Code', r => r.student_code], ['Name', r => r.name], ['Mobile Number', r => r.mobile], ['Std / Batches', r => (r.assigned_batches || []).join('; ')], ['School', r => r.school_name], ['Joined', r => (r.created_at || r.joined_at || '').slice(0, 10)]];
+  async function _openCleanup(days) {
+    days = Math.max(1, parseInt(days) || 30);
+    const el = _stuToolsOpen(`<div class="stu-tools-head"><b>🧹 साफ करा</b><button type="button" class="admin-btn-secondary" data-a="close">✖</button></div><p class="import-hint">⏳ यादी बनत आहे…</p>`); if (!el) return;
+    el.querySelector('[data-a="close"]').onclick = () => el.classList.add('hidden');
+    let r; try { r = await API.studentCleanupList(days); } catch (err) { el.querySelector('.import-hint').textContent = '⚠️ ' + (err.message || 'यादी आली नाही'); return; }
+    _cleanRows = r.data || [];
+    el.innerHTML = `<div class="stu-tools-head"><b>🧹 साफ करा</b><button type="button" class="admin-btn-secondary" data-a="close">✖</button></div>
+      <p class="import-hint">फक्त असे students: 🆓 free plan, free दिवस संपले, <b>app कधी उघडलं नाही</b> (Bound नाही), <b>एकही test नाही</b>, कधी पैसे भरले नाहीत, आणि नोंदणी
+        <input id="stu-clean-days" class="admin-input" type="number" min="1" max="3650" value="${days}" style="width:70px;display:inline-block"> दिवसांपूर्वीची.
+        <button type="button" class="admin-btn-secondary" data-a="reload">🔄 यादी पाहा</button></p>
+      <p class="stu-tools-sum"><b>${_cleanRows.length}</b> students सापडले. नको असलेल्यांची ✔ काढा. Delete आधी त्यांची CSV (नाव, नंबर) आपोआप download होते, आणि सगळे 🗑️ Deleted मध्ये राहतात — ♻️ Restore करता येतं.</p>
+      ${_cleanRows.length ? `<label class="stu-tools-all"><input type="checkbox" data-a="all" checked> सगळे निवडा</label>
+      <div class="stu-tools-list">${_cleanRows.map((s, i) => `<label class="stu-tools-row"><input type="checkbox" data-i="${i}" checked> <span class="student-no">#${i + 1}</span> <b>${_escHtml(s.name)}</b> <span>${_escHtml(s.student_code)}</span> <span>${_escHtml(s.mobile)}</span> <span>${_escHtml((s.assigned_batches || []).join(', '))}</span> <span class="stu-tools-dim">नोंदणी ${_stuDay(s.created_at)}</span></label>`).join('')}</div>
+      <div class="stu-tools-act"><input id="stu-clean-reason" class="admin-input" placeholder="कारण (उदा. call केला, उत्तर नाही)" maxlength="200">
+        <button type="button" class="admin-btn-secondary" data-a="csv">📤 CSV</button>
+        <button type="button" class="admin-btn-primary" data-a="run">🗑️ निवडलेले Delete करा</button></div>` : '<p class="empty-hint">असे कोणी नाहीत ✅</p>'}`;
+    el.querySelector('[data-a="close"]').onclick = () => el.classList.add('hidden');
+    el.querySelector('[data-a="reload"]').onclick = () => _openCleanup($('stu-clean-days')?.value);
+    const picked = () => [...el.querySelectorAll('.stu-tools-list input[data-i]')].filter(x => x.checked).map(x => _cleanRows[+x.dataset.i]);
+    const sum = () => { const b = el.querySelector('[data-a="run"]'); if (b) b.textContent = `🗑️ निवडलेले ${picked().length} Delete करा`; };
+    el.querySelector('[data-a="all"]')?.addEventListener('change', e => { el.querySelectorAll('.stu-tools-list input[data-i]').forEach(x => { x.checked = e.target.checked; }); sum(); });
+    el.querySelectorAll('.stu-tools-list input[data-i]').forEach(x => x.addEventListener('change', sum)); sum();
+    el.querySelector('[data-a="csv"]')?.addEventListener('click', () => _stuCsv(picked(), _CLEAN_COLS, `saaf-yadi_${new Date().toISOString().slice(0, 10)}.csv`));
+    el.querySelector('[data-a="run"]')?.addEventListener('click', async () => {
+      const list = picked(); if (!list.length) { APP.toast('कोणीही निवडलेलं नाही', 'info'); return; }
+      if (!await APP.confirmAsync(`${list.length} students Delete करायचे?\n\nत्यांची CSV आधी download होईल. सगळे 🗑️ Deleted मध्ये राहतील — ♻️ Restore करता येईल.`)) return;
+      await _stuCsv(list, _CLEAN_COLS, `deleted-backup_${new Date().toISOString().slice(0, 10)}.csv`);   // नंबर कायम तुमच्याकडे
+      try {
+        const res = await API.studentCleanupRun(list.map(s => s.student_code), days, $('stu-clean-reason')?.value || '');
+        APP.toast(`🗑️ ${res.deleted} Deleted${res.skipped ? ` · ${res.skipped} राहिले (यादीनंतर login / test केली)` : ''}`, 'success');
+        await _loadStudentsAdmin(); _openDeleted();
+      } catch (err) { APP.toast(err.message || 'झालं नाही', 'error'); }
+    });
+  }
+  async function _openDeleted() {
+    const el = _stuToolsOpen(`<div class="stu-tools-head"><b>🗑️ Deleted</b><button type="button" class="admin-btn-secondary" data-a="close">✖</button></div><p class="import-hint">⏳…</p>`); if (!el) return;
+    el.querySelector('[data-a="close"]').onclick = () => el.classList.add('hidden');
+    let r; try { r = await API.fetchDeletedStudents(); } catch (err) { el.querySelector('.import-hint').textContent = '⚠️ ' + (err.message || 'आलं नाही'); return; }
+    const rows = r.data || [];
+    el.innerHTML = `<div class="stu-tools-head"><b>🗑️ Deleted (${rows.length})</b><button type="button" class="admin-btn-secondary" data-a="close">✖</button></div>
+      <p class="import-hint">यांचं account बंद आहे (login होत नाही, कुठल्याही यादीत / मोजणीत नाहीत). नाव, नंबर, class आणि जुनी पूर्ण माहिती इथे राहते. ♻️ Restore = account परत, तोच code आणि तोच PIN.</p>
+      ${rows.length ? `<div class="stu-tools-act"><input id="stu-del-q" class="admin-input" type="search" placeholder="Search नाव / code / mobile"><button type="button" class="admin-btn-secondary" data-a="csv">📤 CSV</button></div>
+      <div class="stu-tools-list">${rows.map((s, i) => `<div class="stu-tools-row" data-q="${_escHtml([s.name, s.student_code, s.mobile].join(' ').toLowerCase())}"><span class="student-no">#${i + 1}</span> <b>${_escHtml(s.name)}</b> <span>${_escHtml(s.student_code)}</span> <span>${_escHtml(s.mobile)}</span> <span>${_escHtml((s.assigned_batches || []).join(', '))}</span>
+        <span class="stu-tools-dim">🗑️ ${_stuDay(s.deleted_at)} · ${_escHtml(s.reason || '')} · tests ${s.tests || 0}</span> <button type="button" class="admin-btn-secondary" data-restore="${_escHtml(s.id)}">♻️ Restore</button></div>`).join('')}</div>` : '<p class="empty-hint">कोणीही delete केलेलं नाही.</p>'}`;
+    el.querySelector('[data-a="close"]').onclick = () => el.classList.add('hidden');
+    el.querySelector('#stu-del-q')?.addEventListener('input', e => { const q = e.target.value.trim().toLowerCase(); el.querySelectorAll('.stu-tools-row').forEach(x => { x.style.display = !q || x.dataset.q.includes(q) ? '' : 'none'; }); });
+    el.querySelector('[data-a="csv"]')?.addEventListener('click', () => _stuCsv(rows, [..._CLEAN_COLS, ['Deleted', r => (r.deleted_at || '').slice(0, 10)], ['Reason', r => r.reason], ['Tests', r => r.tests || 0]], `deleted-students_${new Date().toISOString().slice(0, 10)}.csv`));
+    el.querySelectorAll('[data-restore]').forEach(b => b.addEventListener('click', async () => {
+      b.disabled = true;
+      try { const res = await API.restoreDeletedStudent(b.dataset.restore); APP.toast(res.message || '♻️ परत आला', 'success'); await _loadStudentsAdmin(); _openDeleted(); }
+      catch (err) { b.disabled = false; APP.toast(err.message || 'Restore झालं नाही', 'error'); }
+    }));
   }
 
   async function _loadStudentsAdmin() {
@@ -5046,6 +5109,8 @@ const ADMIN = (() => {
       clearTimeout(_studentSearchTimer);
       _renderStudentList();
     }));
+    $('btn-student-cleanup')?.addEventListener('click', () => _openCleanup(30));
+    $('btn-student-deleted')?.addEventListener('click', () => _openDeleted());
     $('btn-student-filters-clear')?.addEventListener('click', () => {
       ['student-search', 'student-course-filter', 'student-status-filter', 'student-plan-filter', 'student-device-filter'].forEach(id => { const el = $(id); if (el) el.value = ''; });
       _renderStudentList();

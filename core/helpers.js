@@ -1861,6 +1861,16 @@ const API = (() => {
     });
   }
 
+  // 🧹 साफ करा list / run, 🗑️ Deleted list, ♻️ Restore (owner 2026-11-30)
+  async function _adminJson(path, method = 'GET', body) {
+    const token = await ensureAdminSession();
+    return request(path, { method, headers: { Authorization: `Bearer ${token}` }, ...(body ? { body: JSON.stringify(body) } : {}) });
+  }
+  const studentCleanupList = days => _adminJson(`/students/cleanup?days=${encodeURIComponent(days)}`);
+  const studentCleanupRun = (codes, days, reason) => _adminJson('/students/cleanup', 'POST', { codes, days, reason });
+  const fetchDeletedStudents = () => _adminJson('/students/deleted');
+  const restoreDeletedStudent = id => _adminJson(`/students/deleted/${encodeURIComponent(id)}/restore`, 'POST', {});
+
   async function deleteStudent(studentId) {
     const token = await ensureAdminSession();
     return request(`/students/${encodeURIComponent(studentId)}`, {
@@ -3455,6 +3465,7 @@ const API = (() => {
     fetchLessons, fetchQuestions, fetchAttempts,
     addQuestion, updateQuestion, deleteQuestion, deleteQuiz, bulkSaveQuestions, uploadFigures,
     fetchStudents, createStudent, updateStudent, resetStudentDevice, deleteStudent, selfRegister,
+    studentCleanupList, studentCleanupRun, fetchDeletedStudents, restoreDeletedStudent,
     previewStudentImport, runStudentImport, fetchTeacherRules,
     getPaymentConfig, getBatchPlans, createPaymentOrder, startTrial, getSubscriptionStatus, verifyPayment, previewPaymentPrice,
     fetchPendingPayments, fetchRevenueSummary,
