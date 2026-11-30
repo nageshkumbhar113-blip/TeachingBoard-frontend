@@ -957,7 +957,8 @@
           <div class="td-tab-row hidden" role="tablist" aria-label="Dashboard sections" id="td-tab-row">
             <button class="td-tab active" data-tdtab="students" role="tab" aria-selected="true">👨‍🎓 Students</button>
             <button class="td-tab" data-tdtab="create" role="tab" aria-selected="false">➕ Students बनवा</button>
-            <button class="td-tab" data-tdtab="analytics" role="tab" aria-selected="false">📊 Analytics</button>
+            <button class="td-tab" data-tdtab="report" role="tab" aria-selected="false">📊 आठवड्याचा अहवाल</button>
+            <button class="td-tab" data-tdtab="analytics" role="tab" aria-selected="false">📈 Analytics</button>
             <button class="td-tab" data-tdtab="notifications" role="tab" aria-selected="false">🔔 Notify</button>
             <button class="td-tab" data-tdtab="vocab" role="tab" aria-selected="false">📚 Vocab</button>
             <button class="td-tab" data-tdtab="fee" role="tab" aria-selected="false">💰 Fee</button>
@@ -989,6 +990,9 @@
         </div>
 
         <!-- Analytics tab -->
+        <!-- 📊 weekly class report (teacherReport.js; counted on the server once a week) -->
+        <div id="td-tab-report" class="td-tab-pane hidden"><div id="td-report-content"></div></div>
+
         <div id="td-tab-analytics" class="td-tab-pane hidden">
           <div id="td-analytics-content">
             <p class="td-hint" id="td-analytics-loading">Loading analytics...</p>
@@ -1607,6 +1611,7 @@
   <script src="deepStudy.js" defer></script>
   <script src="tts.js" defer></script>
   <script src="teacherDashboard.js" defer></script>
+  <script src="teacherReport.js" defer></script>
   <script src="teacherPaperBuilder.js" defer></script>
   <script src="partnerEarnings.js" defer></script>
   <script src="referEarn.js" defer></script>

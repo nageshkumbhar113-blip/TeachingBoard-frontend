@@ -57,6 +57,7 @@ const CORE_ASSETS = [
   './student-app/deepStudy.js',
   './student-app/tts.js',
   './student-app/teacherDashboard.js',
+  './student-app/teacherReport.js',
   './student-app/partnerEarnings.js',
   './student-app/referEarn.js',
   './student-app/studyPlan.js',

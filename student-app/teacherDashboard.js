@@ -109,6 +109,8 @@ const TEACHER_DASHBOARD = (() => {
     _closeTabDrawer();
     $('td-tab-students')?.classList.toggle('hidden', tab !== 'students');
     $('td-tab-analytics')?.classList.toggle('hidden', tab !== 'analytics');
+    $('td-tab-report')?.classList.toggle('hidden', tab !== 'report');
+    if (tab === 'report') { $('td-back-btn')?.classList.add('hidden'); $('td-detail-name').textContent = '📊 आठवड्याचा अहवाल'; window.TEACHER_REPORT?.load(); }
     $('td-tab-notifications')?.classList.toggle('hidden', tab !== 'notifications');
     $('td-tab-vocab')?.classList.toggle('hidden', tab !== 'vocab');
     $('td-tab-fee')?.classList.toggle('hidden', tab !== 'fee');
@@ -274,7 +276,9 @@ const TEACHER_DASHBOARD = (() => {
   }
 
   function _handleRefresh() {
-    if (_activeTab === 'analytics') {
+    if (_activeTab === 'report') {
+      window.TEACHER_REPORT?.load(true);
+    } else if (_activeTab === 'analytics') {
       _analyticsLoaded = false;
       _loadAnalytics();
     } else if (_activeTab === 'notifications') {

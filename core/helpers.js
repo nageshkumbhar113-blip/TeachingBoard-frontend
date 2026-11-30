@@ -1110,6 +1110,13 @@ const API = (() => {
     });
   }
 
+  // 📊 the weekly class report (made on the server on Sunday evening; last 12 weeks, newest first)
+  async function fetchTeacherWeeklyReport() {
+    const token = await ensureTeacherSession();
+    const payload = await request('/teacher/weekly-report', { headers: { Authorization: `Bearer ${token}` } });
+    return payload?.data || [];
+  }
+
   async function sendTeacherNotification({ type, batch, student_code, title, body }) {
     const token = await ensureTeacherSession();
     return request('/teacher/send-notification', {
@@ -3484,7 +3491,7 @@ const API = (() => {
     fetchParents, createParent, updateParent, deleteParent,
     fetchTeacherWeekly, fetchTeacherMonthly, fetchTeacherWeakTopics, fetchTeacherStrongTopics, fetchTeacherRanking,
     fetchTeacherStudents, fetchStudentAttemptsForTeacher, updateTeacherDeviceToken,
-    sendTeacherNotification, fetchTeacherNotificationHistory,
+    fetchTeacherWeeklyReport, sendTeacherNotification, fetchTeacherNotificationHistory,
     autoFillWord, suggestEmoji, uploadWordImage, fetchAdminWords, fetchAdminTestWords, resequenceAdminWords, createAdminWord, updateAdminWord, deleteAdminWord, bulkCreateAdminWords,
     getVocabConfig, saveVocabConfig,
     // ─── Word Tests (Admin) ───────────────────────────────────────
