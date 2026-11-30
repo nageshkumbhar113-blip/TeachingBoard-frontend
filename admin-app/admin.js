@@ -3787,6 +3787,41 @@ const ADMIN = (() => {
       } catch (err) { APP.toast(err.message || 'झालं नाही', 'error'); }
     });
   }
+  // 📱 one number + one class = one account: the old duplicates, keep one (💳 paid first), the rest → 🗑️ Deleted
+  async function _openDupes() {
+    const el = _stuToolsOpen(`<div class="stu-tools-head"><b>📱 एकाच नंबरचे</b><button type="button" class="admin-btn-secondary" data-a="close">✖</button></div><p class="import-hint">⏳ शोधत आहे…</p>`); if (!el) return;
+    el.querySelector('[data-a="close"]').onclick = () => el.classList.add('hidden');
+    let r; try { r = await API.fetchDuplicateStudents(); } catch (err) { el.querySelector('.import-hint').textContent = '⚠️ ' + (err.message || 'आलं नाही'); return; }
+    const groups = r.data || [];
+    const bad = g => g.paid_count > 1;
+    const badge = x => [x.paid ? '<span class="expiry-badge" style="background:#dcfce7;color:#166534">💳 पैसे भरले</span>' : x.full ? '<span class="expiry-badge">full access</span>' : '<span class="expiry-badge soon">🆓 free</span>',
+      x.bound ? '🔒 app' : '🔓', `tests ${x.tests}`, x.last_login_at ? `login ${_stuDay(x.last_login_at)}` : 'login नाही', `नोंदणी ${_stuDay(x.created_at)}`].join(' · ');
+    el.innerHTML = `<div class="stu-tools-head"><b>📱 एकाच नंबरचे (${groups.length} गट)</b><button type="button" class="admin-btn-secondary" data-a="close">✖</button></div>
+      <p class="import-hint">एका नंबरवर <b>एकाच class</b> ची एकापेक्षा जास्त accounts. प्रत्येक गटात कोणता ठेवायचा ते ● निवडा (आपोआप: 💳 पैसे भरलेला, मग जास्त tests, app वापरणारा). बाकीचे 🗑️ Deleted मध्ये जातात — ♻️ Restore करता येतं. 💳 पैसे भरलेलं account कधीच delete होत नाही. दुसऱ्या class चं भावंड इथे येत नाही.</p>
+      ${groups.length ? `<div class="stu-tools-act"><button type="button" class="admin-btn-primary" data-a="all">✅ सगळ्या गटांत निवडलेलं ठेवा (${groups.filter(g => !bad(g)).length} गट)</button><button type="button" class="admin-btn-secondary" data-a="csv">📤 CSV</button></div>
+      <div class="stu-tools-list">${groups.map((g, gi) => `<div class="stu-dupe" data-g="${gi}"><div class="stu-dupe-head"><span class="student-no">#${gi + 1}</span> <b>📱 ${_escHtml(g.mobile)}</b> · ${_escHtml(g.cls || 'class नाही')} · ${g.rows.length} accounts${bad(g) ? ' <span class="expiry-badge expired">⚠️ दोन्ही 💳 paid — हाताने पाहा</span>' : ''}</div>
+        ${g.rows.map(x => `<label class="stu-tools-row"><input type="radio" name="dk${gi}" value="${_escHtml(x.student_code)}" ${x.student_code === g.keep ? 'checked' : ''}> <b>${_escHtml(x.name)}</b> <span>${_escHtml(x.student_code)}</span> <span>${_escHtml((x.assigned_batches || []).join(', '))}</span> <span class="stu-tools-dim">${badge(x)}</span></label>`).join('')}
+        <button type="button" class="admin-btn-secondary" data-one="${gi}">हा ठेवा, बाकी Delete</button></div>`).join('')}</div>` : '<p class="empty-hint">एकाच नंबरवर एकाच class ची duplicate accounts नाहीत ✅</p>'}`;
+    el.querySelector('[data-a="close"]').onclick = () => el.classList.add('hidden');
+    const pick = gi => { const g = groups[gi], keep = el.querySelector(`input[name="dk${gi}"]:checked`)?.value || g.keep; return { keep, remove: g.rows.map(x => x.student_code).filter(c => c !== keep), g }; };
+    const rowsOf = items => items.flatMap(({ keep, remove, g }) => g.rows.filter(x => remove.includes(x.student_code)).map(x => ({ ...x, mobile: g.mobile, keep })));
+    const COLS = [['No.', (r, i) => i + 1], ['Mobile', r => r.mobile], ['Student Code', r => r.student_code], ['Name', r => r.name], ['Std / Batches', r => (r.assigned_batches || []).join('; ')], ['Paid', r => r.paid ? 'yes' : ''], ['Tests', r => r.tests], ['Kept instead', r => r.keep]];
+    const run = async items => {
+      const n = items.reduce((a, it) => a + it.remove.length, 0); if (!n) return;
+      if (!await APP.confirmAsync(`${items.length} गटांत ${n} duplicate accounts Delete करायची?\n\nत्यांची CSV आधी download होईल. सगळी 🗑️ Deleted मध्ये राहतील — ♻️ Restore करता येईल. 💳 पैसे भरलेलं account delete होणार नाही.`)) return;
+      await _stuCsv(rowsOf(items), COLS, `duplicates-backup_${new Date().toISOString().slice(0, 10)}.csv`);
+      try {
+        const res = await API.resolveDuplicateStudents(items.map(({ keep, remove }) => ({ keep, remove })));
+        APP.toast(`🗑️ ${res.deleted} duplicate Deleted${res.skipped?.length ? ` · ${res.skipped.length} राहिले` : ''}`, 'success');
+        if (res.skipped?.length) console.info('duplicates skipped', res.skipped);
+        await _loadStudentsAdmin(); _openDupes();
+      } catch (err) { APP.toast(err.message || 'झालं नाही', 'error'); }
+    };
+    el.querySelectorAll('[data-one]').forEach(b => b.addEventListener('click', () => run([pick(+b.dataset.one)])));
+    el.querySelector('[data-a="all"]')?.addEventListener('click', () => run(groups.map((g, gi) => gi).filter(gi => !bad(groups[gi])).map(pick)));
+    el.querySelector('[data-a="csv"]')?.addEventListener('click', () => _stuCsv(groups.flatMap(g => g.rows.map(x => ({ ...x, mobile: g.mobile, keep: g.keep }))), COLS, `same-number_${new Date().toISOString().slice(0, 10)}.csv`));
+  }
+
   async function _openDeleted() {
     const el = _stuToolsOpen(`<div class="stu-tools-head"><b>🗑️ Deleted</b><button type="button" class="admin-btn-secondary" data-a="close">✖</button></div><p class="import-hint">⏳…</p>`); if (!el) return;
     el.querySelector('[data-a="close"]').onclick = () => el.classList.add('hidden');
@@ -5111,6 +5146,7 @@ const ADMIN = (() => {
     }));
     $('btn-student-cleanup')?.addEventListener('click', () => _openCleanup(30));
     $('btn-student-deleted')?.addEventListener('click', () => _openDeleted());
+    $('btn-student-dupes')?.addEventListener('click', () => _openDupes());
     $('btn-student-filters-clear')?.addEventListener('click', () => {
       ['student-search', 'student-course-filter', 'student-status-filter', 'student-plan-filter', 'student-device-filter'].forEach(id => { const el = $(id); if (el) el.value = ''; });
       _renderStudentList();

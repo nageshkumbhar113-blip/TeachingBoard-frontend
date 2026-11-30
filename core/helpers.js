@@ -1870,6 +1870,8 @@ const API = (() => {
   const studentCleanupRun = (codes, days, reason) => _adminJson('/students/cleanup', 'POST', { codes, days, reason });
   const fetchDeletedStudents = () => _adminJson('/students/deleted');
   const restoreDeletedStudent = id => _adminJson(`/students/deleted/${encodeURIComponent(id)}/restore`, 'POST', {});
+  const fetchDuplicateStudents = () => _adminJson('/students/duplicates');
+  const resolveDuplicateStudents = items => _adminJson('/students/duplicates', 'POST', { items });
 
   async function deleteStudent(studentId) {
     const token = await ensureAdminSession();
@@ -3465,7 +3467,7 @@ const API = (() => {
     fetchLessons, fetchQuestions, fetchAttempts,
     addQuestion, updateQuestion, deleteQuestion, deleteQuiz, bulkSaveQuestions, uploadFigures,
     fetchStudents, createStudent, updateStudent, resetStudentDevice, deleteStudent, selfRegister,
-    studentCleanupList, studentCleanupRun, fetchDeletedStudents, restoreDeletedStudent,
+    studentCleanupList, studentCleanupRun, fetchDeletedStudents, restoreDeletedStudent, fetchDuplicateStudents, resolveDuplicateStudents,
     previewStudentImport, runStudentImport, fetchTeacherRules,
     getPaymentConfig, getBatchPlans, createPaymentOrder, startTrial, getSubscriptionStatus, verifyPayment, previewPaymentPrice,
     fetchPendingPayments, fetchRevenueSummary,
