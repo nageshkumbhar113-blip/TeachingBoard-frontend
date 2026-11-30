@@ -1483,6 +1483,153 @@
       steps: [`बरोबर संख्या: ${ans}`, ...kids.map((k, i) => vals[i] === String(ans) ? `${k} — बरोबर` : `${k} — ${vals[i]} ${vals[i][0] === '0' ? '(सुरुवातीला 0 चालत नाही, ती ' + n + ' अंकी संख्या होत नाही)' : '(चूक)'}`), 'युक्ती: लहानात लहान — 0 सोडून सर्वांत लहान अंक पहिल्या जागी, मग 0, मग चढत्या क्रमाने; मोठ्यात मोठी — उतरत्या क्रमाने; विषम/सम साठी आधी एकक स्थानाचा अंक ठरवा'] });
   } };
 
+  // ═════════════ बुद्धिमत्ता A13–A17 (2026 paper 2: Q33–34, Q55–56, Q51, Q59, Q38) ═════════════
+  // A13 🔍 समान आकृती ओळखा — चौकटीत खुणा; पर्यायांत एकच हुबेहूब, बाकीच्यांत एकच छोटा बदल (पर्याय चित्रांत)
+  const SLOT = { sqX: [[50, 18], [18, 50], [82, 50], [50, 82]], sqPlus: [[27, 27], [73, 27], [27, 73], [73, 73]], circX: [[50, 22], [22, 50], [78, 50], [50, 78]] };
+  const MK = {
+    ell: (x, y) => `<ellipse cx="${x}" cy="${y}" rx="7" ry="4.5" fill="none" stroke="#111" stroke-width="1.5"/>`,
+    sq: (x, y) => `<rect x="${x - 5.5}" y="${y - 5.5}" width="11" height="11" fill="none" stroke="#111" stroke-width="1.5"/>`,
+    sqs: (x, y) => `<rect x="${x - 5.5}" y="${y - 5.5}" width="11" height="11" fill="none" stroke="#111" stroke-width="1.5"/><line x1="${x - 5.5}" y1="${y + 5.5}" x2="${x + 5.5}" y2="${y - 5.5}" stroke="#111" stroke-width="1.3"/>`,
+    tri: (x, y) => `<polygon points="${x},${y - 6} ${x + 6.5},${y + 5} ${x - 6.5},${y + 5}" fill="none" stroke="#111" stroke-width="1.5"/>`,
+    tdn: (x, y) => `<polygon points="${x},${y + 6} ${x + 6.5},${y - 5} ${x - 6.5},${y - 5}" fill="none" stroke="#111" stroke-width="1.5"/>`,
+    x: (x, y) => `<path d="M${x - 5},${y - 5} L${x + 5},${y + 5} M${x + 5},${y - 5} L${x - 5},${y + 5}" stroke="#111" stroke-width="1.6"/>`,
+    plus: (x, y) => `<path d="M${x - 6},${y} L${x + 6},${y} M${x},${y - 6} L${x},${y + 6}" stroke="#111" stroke-width="1.6"/>`,
+    dot: (x, y) => `<circle cx="${x}" cy="${y}" r="3.2" fill="#111"/>`,
+    ring: (x, y) => `<circle cx="${x}" cy="${y}" r="5" fill="none" stroke="#111" stroke-width="1.5"/>`,
+    half: (x, y) => `<path d="M${x - 6},${y + 2} A6,6 0 0,1 ${x + 6},${y + 2} Z" fill="#111"/>`,
+  };
+  const MK_SWAP = { x: 'plus', plus: 'x', tri: 'tdn', tdn: 'tri', sq: 'sqs', sqs: 'sq', dot: 'ring', ring: 'dot', ell: 'ring', half: 'dot' };
+  function simFig(f) {   // f = { frame, marks: [slot mark | null] ×4, center: 'ring'|'ringS'|'dot'|null, extra: corner line, noLine }
+    let b = `<rect x="2" y="2" width="96" height="96" fill="#fff" stroke="#111" stroke-width="1.8"/>`;
+    if (f.frame === 'sqX') { if (f.noLine !== 0) b += `<line x1="2" y1="2" x2="98" y2="98" stroke="#111" stroke-width="1.4"/>`; if (f.noLine !== 1) b += `<line x1="98" y1="2" x2="2" y2="98" stroke="#111" stroke-width="1.4"/>`; }
+    if (f.frame === 'sqPlus') { if (f.noLine !== 0) b += `<line x1="50" y1="2" x2="50" y2="98" stroke="#111" stroke-width="1.4"/>`; if (f.noLine !== 1) b += `<line x1="2" y1="50" x2="98" y2="50" stroke="#111" stroke-width="1.4"/>`; }
+    if (f.frame === 'circX') { b = `<circle cx="50" cy="50" r="47" fill="#fff" stroke="#111" stroke-width="1.8"/>`; if (f.noLine !== 0) b += `<line x1="17" y1="17" x2="83" y2="83" stroke="#111" stroke-width="1.4"/>`; if (f.noLine !== 1) b += `<line x1="83" y1="17" x2="17" y2="83" stroke="#111" stroke-width="1.4"/>`; }
+    if (f.center) b += `<circle cx="50" cy="50" r="8" fill="${f.center === 'dot' ? '#111' : '#fff'}" stroke="#111" stroke-width="1.5"/>` + (f.center === 'ringS' ? `<line x1="44" y1="56" x2="56" y2="44" stroke="#111" stroke-width="1.3"/>` : '');
+    f.marks.forEach((m, i) => { if (m) b += MK[m](...SLOT[f.frame][i]); });
+    if (f.extra) b += f.frame === 'circX' ? `<line x1="24" y1="34" x2="34" y2="24" stroke="#111" stroke-width="1.4"/>` : `<line x1="6" y1="20" x2="20" y2="6" stroke="#111" stroke-width="1.4"/>`;
+    return b;
+  }
+  T.sameFig = { name: 'समान आकृती ओळखा — एकच पर्याय हुबेहूब (पर्याय चित्रांत)', gen(R, L) {
+    L = L || 2;
+    const frame = R.pick(['sqX', 'sqPlus', 'circX']), pool = R.shuffle(Object.keys(MK)), nm = L === 1 ? 3 : 4;
+    const marks = [...pool.slice(0, nm), ...Array(4 - nm).fill(null)]; const ms = R.shuffle(marks);
+    const base = { frame, marks: ms, center: L === 1 ? null : R.pick(['ring', 'ring', 'dot']), extra: false, noLine: -1 };
+    const filled = ms.map((m, i) => m ? i : -1).filter(i => i >= 0);
+    const V = {
+      mark: () => { const i = R.pick(filled.filter(j => MK_SWAP[ms[j]])); if (i === undefined) return null; const m = ms.slice(); m[i] = MK_SWAP[ms[i]]; return [{ ...base, marks: m }, `एका खुणेचा आकार बदललेला`]; },
+      move: () => { const [i, j] = R.shuffle(filled).slice(0, 2); const m = ms.slice(); [m[i], m[j]] = [m[j], m[i]]; return [{ ...base, marks: m }, 'दोन खुणांच्या जागा बदललेल्या']; },
+      line: () => [{ ...base, extra: true }, 'कोपऱ्यात जास्तीची रेषा'],
+      gone: () => { const i = R.pick(filled); const m = ms.slice(); m[i] = null; return [{ ...base, marks: m }, 'एक खूण गायब']; },
+      center: () => base.center ? [{ ...base, center: base.center === 'ring' ? 'ringS' : 'ring' }, 'मधल्या वर्तुळात बदल'] : null,
+      noline: () => [{ ...base, noLine: R.ri(0, 1) }, 'एक रेषा नाही'],
+    };
+    const picks = R.shuffle(Object.keys(V)).map(k => V[k]()).filter(Boolean).slice(0, 3);
+    if (picks.length < 3) return null;
+    const map = {}, ok = putPic(map, 'हुबेहूब तीच आकृती', svg(100, 100, simFig(base)));
+    const wr = picks.map(([f, d]) => putPic(map, d, svg(100, 100, simFig(f))));
+    return figOpts(mk(R, { q: 'प्रश्नआकृतीसारखी हुबेहूब आकृती पर्यायांतून निवडा.', fig: svg(100, 100, simFig(base)), a: ok, w: wr,
+      steps: ['युक्ती: एकेक भाग क्रमाने तपासा — आधी चौकटीतील रेषा, मग मधले वर्तुळ, मग प्रत्येक कोपऱ्यातील खूण व तिची जागा', `बाकीच्या पर्यायांत: ${picks.map(p => p[1]).join('; ')}`] }), map);
+  } };
+
+  // A14 🔣 चिन्ह-तक्ता संकेत: अक्षर ↔ चिन्ह (पेपरमध्ये तक्ता + 2 प्रश्न)
+  const SYMS = ['○', '●', '△', '▲', '□', '■', '◇', '◆', '☆', '★', '♡', '×', '+', '↓', '↑'];
+  // [कोडे, शब्द] — मात्रा नसलेले शब्द
+  const RIDDLE = [['पाण्यात उगवणारे सुंदर फूल', 'कमल'], ['पाण्यात राहणारा मोठ्या जबड्याचा प्राणी', 'मगर'], ['वाऱ्याचे दुसरे नाव', 'पवन'], ['डोळ्यांचे दुसरे नाव', 'नयन'], ['पाण्यात पोहणारा पक्षी', 'बदक'],
+    ['गाई-म्हशी खातात ते हिरवे', 'गवत'], ['देवाचे गाणे', 'भजन'], ['मोठे गाव', 'नगर'], ['आपण राहतो ते', 'घर'], ['पिण्याचे पाणी', 'जल'], ['झाडाला लागणारे', 'फळ'], ['जंगलाचे दुसरे नाव', 'वन'], ['घोडे जोडलेले जुन्या काळचे वाहन', 'रथ'], ['पैसा-संपत्ती', 'धन'], ['पाणी भरायचे तांब्याचे भांडे', 'कलश'], ['उन्हाळ्यातले थंड गोड पेय', 'सरबत']];
+  const splitAk = w => [...w];   // these words have no matras: one letter = one character
+  T.symTable = { name: 'चिन्ह-तक्ता सांकेतिक भाषा — अक्षर ↔ चिन्ह, कोडे-शब्द (2 प्रश्न)', gen(R, L) {
+    L = L || 2;
+    const [rid, word] = R.pick(RIDDLE), letters = [...new Set(splitAk(word))];
+    const extraPool = R.shuffle(['क', 'म', 'ल', 'ग', 'र', 'प', 'व', 'न', 'य', 'ब', 'द', 'त', 'भ', 'ज', 'घ', 'फ', 'ळ', 'थ', 'ध', 'श', 'स'].filter(c => !letters.includes(c)));
+    const tab = [...letters, ...extraPool.slice(0, (L === 1 ? 7 : 9) - letters.length)];
+    const order = R.shuffle(tab), sym = R.shuffle(SYMS).slice(0, order.length), code = {}; order.forEach((c, i) => { code[c] = sym[i]; });
+    const enc = w => splitAk(w).map(c => code[c]).join(' ');   
+    const fig = svg(order.length * 36 + 4, 74, order.map((c, i) => `<rect x="${2 + i * 36}" y="2" width="36" height="34" fill="#f5f5f5" stroke="#111"/><rect x="${2 + i * 36}" y="36" width="36" height="34" fill="#fff" stroke="#111"/><text x="${20 + i * 36}" y="26" font-size="18" text-anchor="middle" ${FONT}>${c}</text><text x="${20 + i * 36}" y="61" font-size="19" text-anchor="middle" font-family="Segoe UI Symbol, Noto Sans Symbols 2, DejaVu Sans, Arial">${sym[i]}</text>`).join(''));
+    const right = enc(word), w2 = right.split(' ');
+    const sw = w2.length > 1 ? [w2[1], w2[0], ...w2.slice(2)].join(' ') : null, rev = w2.slice().reverse().join(' ');
+    const oneOff = () => { const i = R.ri(0, w2.length - 1), o = w2.slice(); o[i] = R.pick(sym.filter(s => s !== w2[i])); return o.join(' '); };
+    // other words writable with the table's letters (for the reverse question)
+    const canW = RIDDLE.map(r => r[1]).filter(w => w !== word && splitAk(w).every(c => code[c]));
+    const other = R.pick(RIDDLE.filter(r => r[1] !== word && splitAk(r[1]).every(c => code[c]))) || null;
+    const Q = {
+      toCode: () => mk(R, { q: `"${rid}" — हा शब्द तक्त्यातील चिन्हांत कसा लिहाल?`, a: right, w: [sw, rev, oneOff(), oneOff()].filter(Boolean),
+        steps: [`शब्द: ${word}`, ...splitAk(word).map(c => `${c} → ${code[c]}`), `= ${right}`, 'युक्ती: आधी कोड्याचा शब्द ओळखा, मग प्रत्येक अक्षराखालचे चिन्ह क्रमाने लिहा'] }),
+      toWord: () => { const tw = other ? other[1] : word, tc = enc(tw), dec = s => s.split(' ').map(x => order[sym.indexOf(x)]).join('');
+        const ws = [...canW.filter(w => w !== tw), ...[1, 2, 3].map(() => { const o = splitAk(tw); const i = R.ri(0, o.length - 1); o[i] = R.pick(tab.filter(c => c !== o[i])); return o.join(''); })];
+        return mk(R, { q: `"${tc}" या चिन्हांनी कोणता शब्द दर्शवला आहे?`, a: tw, w: R.shuffle([...new Set(ws)]).filter(w => w !== tw), steps: [...tc.split(' ').map(x => `${x} → ${order[sym.indexOf(x)]}`), `= ${dec(tc)}`, 'युक्ती: प्रत्येक चिन्हाच्या वरचे अक्षर तक्त्यातून वाचा'] }); },
+    };
+    return pairUp(R, fig, Q, [['toCode', 'toWord']], '🔣');
+  } };
+
+  // A15 🔢 अंकांची सांकेतिक भाषा: 625 = 32, 234 = 11, 941 = 13 → 387 = ?  (नियम: पहिला × शेवटचा + मधला)
+  const DRULE = [
+    ['पहिला × शेवटचा + मधला', (a, b, c) => a * c + b], ['तिन्ही अंकांची बेरीज', (a, b, c) => a + b + c], ['पहिला × मधला + शेवटचा', (a, b, c) => a * b + c],
+    ['पहिला + मधला × शेवटचा', (a, b, c) => a + b * c], ['(पहिला + शेवटचा) × मधला', (a, b, c) => (a + c) * b], ['तिन्ही अंकांची बेरीज × 2', (a, b, c) => 2 * (a + b + c)],
+    ['पहिला × मधला − शेवटचा', (a, b, c) => a * b - c], ['मधला × शेवटचा − पहिला', (a, b, c) => b * c - a],
+  ];
+  T.digitCode = { name: 'अंकांची सांकेतिक भाषा — 625 = 32 सारखे नियम', gen(R, L) {
+    L = L || 2;
+    const rules = L === 1 ? DRULE.slice(0, 3) : DRULE, ri = R.ri(0, rules.length - 1), [txt, f] = rules[ri];
+    const num = () => [R.ri(1, 9), R.ri(1, 9), R.ri(1, 9)];
+    const ex = [num(), num(), num()], ask = num();
+    if (ex.some(d => f(...d) < 0) || f(...ask) < 0) return null;
+    // the examples must rule out every other rule in the list
+    if (DRULE.some(([, g], j) => j !== ri && ex.every(d => g(...d) === f(...d)))) return null;
+    const A = f(...ask), w = DRULE.filter((_, j) => j !== ri).map(([, g]) => g(...ask)).filter(v => v >= 0 && v !== A);
+    const s = d => d.join('');
+    return mk(R, { q: `एका सांकेतिक भाषेत ${ex.map(d => `${s(d)} = ${f(...d)}`).join(', ')} असे लिहितात, तर त्याच भाषेत ${s(ask)} = ?`, a: A, w: [...new Set(w)].slice(0, 3).concat([A + 1, A + 2]),
+      steps: [`नियम: ${txt}`, ...ex.map(d => `${s(d)} → ${f(...d)}`), `${s(ask)} → ${A}`, 'युक्ती: पहिल्या उदाहरणावर बेरीज, गुणाकार, पहिला × शेवटचा असे नियम लावून पाहा; जो नियम तिन्ही उदाहरणांना लागू पडतो तोच घ्या'] });
+  } };
+
+  // A16 📝 कवितेतील शब्द मोजणी (आपल्या स्वतःच्या छोट्या कविता)
+  const POEMS = [
+    ['सकाळ झाली उठा उठा', 'पक्षी गाती गोड गाणी', 'आई देते दूध भाकरी', 'चला शाळेत जाऊ आपण'],
+    ['पाऊस आला धो धो धो', 'झाडे झाली हिरवीगार', 'शेतकरी दादा हसला', 'मातीला आला सुगंध फार'],
+    ['माझी शाळा छान छान', 'बाई शिकवती गोड गाणी', 'मित्र मैत्रिणी खेळ खेळू', 'अभ्यास करू मन लावूनी'],
+    ['चिऊताई चिऊताई दार उघड', 'बाहेर पडला मोठा पाऊस', 'घरट्यात बसली तुझी पिल्ले', 'दाणे आणले खाऊ घाल'],
+    ['आभाळात चमकले तारे', 'चांदोबा आला हसत हसत', 'आजी सांगते छान गोष्टी', 'झोप आली डोळ्यांत भरत'],
+    ['बागेत फुलले लाल गुलाब', 'फुलपाखरे आली रंगीत', 'मधमाशी गाते गुणगुण', 'सारे जग दिसते सुंदर'],
+    ['नदीकाठी माझे गाव', 'गावात आहे मोठे देऊळ', 'देवळात वाजते घंटा', 'सगळे जमती रोज सकाळ'],
+    ['झाडे लावू झाडे जगवू', 'पाणी वाचवू थेंब थेंब', 'स्वच्छ ठेवू आपले घर', 'आनंदी राहू आपण सगळे'],
+  ];
+  // अक्षरे मोजणे: व्यंजन + (्‌ + व्यंजन)… + मात्रा = एक अक्षर; स्वतंत्र स्वर = एक अक्षर
+  const isCons = c => /[क-हक़-य़ळ]/.test(c), isVow = c => /[ऄ-औॠॡॲ]/.test(c);
+  function akCount(w) { let n = 0; const a = [...w]; for (let i = 0; i < a.length; i++) { if (isVow(a[i])) n++; else if (isCons(a[i]) && a[i - 1] !== '्') n++; } return n; }
+  T.poemCount = { name: 'कवितेतील शब्द मोजणी — 3 अक्षरी शब्द किती, ठरावीक अक्षराने सुरू होणारे, शब्द किती वेळा', gen(R, L) {
+    L = L || 2;
+    const P = R.pick(POEMS), words = P.join(' ').split(/\s+/).filter(Boolean), fig = svg(300, P.length * 26 + 14, P.map((l, i) => `<text x="14" y="${26 + i * 26}" font-size="17" ${FONT}>${l}</text>`).join(''));
+    const kind = R.pick(L === 1 ? ['len', 'start'] : ['len', 'start', 'repeat', 'longest']);
+    if (kind === 'len') { const k = R.pick([2, 3, 4].filter(k => words.some(w => akCount(w) === k))), c = words.filter(w => akCount(w) === k).length;
+      return mk(R, { fig, q: `खालील कवितेत ${k} अक्षरी शब्द किती आहेत? (पुन्हा आलेला शब्द पुन्हा मोजा)`, a: c, w: [c + 1, c - 1, c + 2, words.length], fmt: String,
+        steps: [`${k} अक्षरी शब्द: ${words.filter(w => akCount(w) === k).join(', ')}`, `एकूण ${c}`, 'युक्ती: जोडाक्षर एकच अक्षर (उदा. "पक्षी" = प + क्षी = 2 अक्षरे); मात्रा, अनुस्वार वेगळे मोजू नका'] }); }
+    if (kind === 'start') { const fa = w => { const a = [...w]; let j = 1; while (j < a.length && !(isVow(a[j]) || (isCons(a[j]) && a[j - 1] !== '्'))) j++; return a.slice(0, j).join(''); };
+      const firsts = [...new Set(words.map(fa))], ch = R.pick(firsts), c = words.filter(w => fa(w) === ch).length;
+      return mk(R, { fig, q: `खालील कवितेत "${ch}" या अक्षराने सुरू होणारे शब्द किती आहेत?`, a: c, w: [c + 1, c + 2, c - 1, words.filter(w => w.includes(ch)).length], fmt: String,
+        steps: [`"${ch}" ने सुरू होणारे: ${words.filter(w => fa(w) === ch).join(', ')}`, `एकूण ${c}`, 'युक्ती: ओळीने ओळ, फक्त प्रत्येक शब्दाचे पहिले अक्षर पाहा'] }); }
+    if (kind === 'repeat') { const cnt = {}; words.forEach(w => { cnt[w] = (cnt[w] || 0) + 1; }); const rep = Object.keys(cnt).filter(w => cnt[w] > 1);
+      if (!rep.length) return null; const w0 = R.pick(rep);
+      return mk(R, { fig, q: `खालील कवितेत "${w0}" हा शब्द किती वेळा आला आहे?`, a: cnt[w0], w: [cnt[w0] + 1, cnt[w0] - 1, cnt[w0] + 2, 1], fmt: String, steps: [`"${w0}" — ${cnt[w0]} वेळा`, 'युक्ती: बोट ठेवून ओळीने ओळ मोजा'] }); }
+    const lens = words.map(akCount), mx = Math.max(...lens), longest = [...new Set(words.filter(w => akCount(w) === mx))];
+    if (longest.length !== 1) return null;
+    return mk(R, { fig, q: 'खालील कवितेतील सर्वांत जास्त अक्षरे असलेला शब्द कोणता?', a: longest[0], w: R.shuffle([...new Set(words.filter(w => akCount(w) < mx && akCount(w) >= mx - 2))]).slice(0, 3),
+      steps: [`"${longest[0]}" — ${mx} अक्षरे`, 'युक्ती: जोडाक्षर एकच अक्षर, मात्रा वेगळी मोजत नाहीत'] });
+  } };
+
+  // A17 ●♡☆○ चिन्ह मालिका: दर पायरीत चिन्हे एका जागेने फिरतात / अदलाबदल होते
+  T.symSeries = { name: 'चिन्ह मालिका — ●♡☆○, ○●♡☆, … पुढचे पद', gen(R, L) {
+    L = L || 2;
+    const n = L === 1 ? 3 : 4, s = R.shuffle(['●', '♡', '☆', '○', '□', '△', '◇', '■']).slice(0, n);
+    const rules = { right: x => [x[x.length - 1], ...x.slice(0, -1)], left: x => [...x.slice(1), x[0]], swap: x => x.length === 4 ? [x[1], x[0], x[3], x[2]] : [x[1], x[0], x[2]], rev: x => x.slice().reverse() };
+    const rk = R.pick(L === 1 ? ['right', 'left'] : ['right', 'left', 'right', 'swapRight']);
+    const step = rk === 'swapRight' ? (x, i) => (i % 2 ? rules.right(x) : rules.swap(x)) : (x) => rules[rk](x);
+    const seq = [s]; for (let i = 0; i < 3; i++) seq.push(step(seq[i], i));
+    const ans = seq[3].join(''), J = x => x.join('');
+    const wr = [J(rules.left(seq[2])), J(rules.right(seq[2])), J(rules.rev(seq[2])), J(rules.swap(seq[2])), J(seq[1]), J(rules.right(seq[3]))].filter(v => v !== ans);
+    const say = { right: 'प्रत्येक पायरीत शेवटचे चिन्ह पुढे (पहिल्या जागी) येते', left: 'प्रत्येक पायरीत पहिले चिन्ह शेवटी जाते', swapRight: 'एकदा लगतच्या जोड्यांची अदलाबदल, एकदा शेवटचे चिन्ह पुढे' }[rk];
+    return mk(R, { q: `खालील मालिकेत "?" च्या जागी काय येईल?  ${seq.slice(0, 3).map(J).join(' ,  ')} ,  ?`, a: ans, w: [...new Set(wr)],
+      steps: [`नियम: ${say}`, `${J(seq[2])} → ${ans}`, 'युक्ती: एकाच चिन्हाचा (उदा. ' + s[0] + ') प्रवास पाहा — तो दर पायरीत कुठे जातो'] });
+  } };
+
   // lessons (first in the list so the panel shows them)
   const add = (exam, sub, lessonStart, key) => { const g = S.GROUPS[exam] && S.GROUPS[exam][sub]; if (!g) return; const row = g.find(([l]) => l.startsWith(lessonStart)); if (row && !row[1].includes(key)) row[1].unshift(key); };
   add(4, 'गणित', 'भूमिती', 'figRect2');
@@ -1509,9 +1656,14 @@
   add(4, 'गणित', 'संख्याज्ञान', 'oddEven2');
   add(4, 'गणित', 'संख्याज्ञान', 'whoRight');
   add(4, 'गणित', 'व्यवहारी उदाहरणे', 'wheels');
+  add(4, 'बुद्धिमत्ता', 'अपूर्ण व लपलेली', 'sameFig');
+  add(4, 'बुद्धिमत्ता', 'सांकेतिक भाषा', 'symTable');
+  add(4, 'बुद्धिमत्ता', 'सांकेतिक भाषा', 'digitCode');
+  add(4, 'बुद्धिमत्ता', 'अक्षर-अंक मोजणी', 'poemCount');
+  add(4, 'बुद्धिमत्ता', 'मालिका', 'symSeries');
   add(4, 'बुद्धिमत्ता', 'आकृती मोजणी', 'angleCount');
   // 🔷 आकृतिबंध: its own lesson in 4थी गणित (official syllabus part, 8%)
   { const g = S.GROUPS[4] && S.GROUPS[4]['गणित']; if (g && !g.some(([l]) => l === 'आकृतिबंध')) g.push(['आकृतिबंध', ['patternPair']]); }
   // ≈ 2 places in a 50-question paper = one figure with its 2 questions
-  Object.assign(S.WEIGHT, { opErr: 2, oddEven2: 2, whoRight: 2, wheels: 2, dayTime: 2, timeUnits: 2, solidPair: 4, symPair: 4, anglePair: 4, angleCount: 4, fracPair: 4, figRect2: 4, pictoPair: 4, clockPair: 4, circlePair: 4, cubePair: 4, countPair: 4, patternPair: 4 });
+  Object.assign(S.WEIGHT, { sameFig: 2, symTable: 4, digitCode: 2, poemCount: 2, symSeries: 2, opErr: 2, oddEven2: 2, whoRight: 2, wheels: 2, dayTime: 2, timeUnits: 2, solidPair: 4, symPair: 4, anglePair: 4, angleCount: 4, fracPair: 4, figRect2: 4, pictoPair: 4, clockPair: 4, circlePair: 4, cubePair: 4, countPair: 4, patternPair: 4 });
 })(this);
