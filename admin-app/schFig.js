@@ -1320,6 +1320,76 @@
     return pairUp(R, net, Q, [['pick', 'count']], '🧊');
   } };
 
+  // ═════════════ 🕗 दिवस बदलणारी वेळ (2026 paper Q62) + ⏱ वेळेची एकके (Q58) — साधे प्रश्न, आकृती नाही ═════════════
+  const VAR = ['रविवार', 'सोमवार', 'मंगळवार', 'बुधवार', 'गुरुवार', 'शुक्रवार', 'शनिवार'];
+  // minutes since Sunday 00:00 → "मंगळवार, म.पू. 1:00"
+  const wk = t => { t = ((t % 10080) + 10080) % 10080; const d = Math.floor(t / 1440), m = t % 1440, h = Math.floor(m / 60), mi = m % 60, h12v = h % 12 || 12;
+    return { d, h, mi, s: `${VAR[d]}, ${h < 12 ? 'म.पू.' : 'म.उ.'} ${h12v}:${String(mi).padStart(2, '0')}` }; };
+  const part = h => h < 4 ? 'रात्री' : h < 12 ? 'सकाळी' : h < 16 ? 'दुपारी' : h < 20 ? 'संध्याकाळी' : 'रात्री';
+  const hmTxt = m => `${Math.floor(m / 60) ? Math.floor(m / 60) + ' तास' : ''}${m % 60 ? (Math.floor(m / 60) ? ' ' : '') + (m % 60) + ' मिनिटे' : ''}` || '0 मिनिटे';
+  const c24 = m => `${String(Math.floor(((m % 1440) + 1440) % 1440 / 60)).padStart(2, '0')}:${String(((m % 60) + 60) % 60).padStart(2, '0')}`;
+  T.dayTime = { name: 'दिवस बदलणारी वेळ — उशिरा आलेली गाडी, आधी निघालेली बस, रात्रीची झोप, 24 तासांचे घड्याळ', gen(R, L) {
+    L = L || 2;
+    const step = L === 1 ? 60 : L === 2 ? 15 : 5, kind = R.pick(L === 1 ? ['late', 'sleep'] : ['late', 'before', 'sleep', 'h24']);
+    const swapAP = s => s.includes('म.पू.') ? s.replace('म.पू.', 'म.उ.') : s.replace('म.उ.', 'म.पू.');
+    const trick = 'युक्ती: रात्री 12 नंतर दिवस बदलतो आणि वेळ परत म.पू. 12 पासून सुरू होते — आधी 12 पर्यंतचा वेळ, मग उरलेला वेळ';
+    if (kind === 'late' || kind === 'before') {
+      const day = R.ri(0, 6), late = kind === 'late';
+      const t0 = day * 1440 + (late ? R.ri(Math.ceil(18 * 60 / step), Math.floor(23 * 60 / step)) * step : R.ri(1, Math.floor(5 * 60 / step)) * step);
+      const d = (late ? R.ri(3, 8) * 60 : R.ri(3, 9) * 60) + (L === 1 ? 0 : R.ri(0, 59 / step | 0) * step);
+      const t1 = late ? t0 + d : t0 - d, A0 = wk(t0), A1 = wk(t1);
+      if (A0.d === A1.d) return null;
+      const sameDay = `${VAR[A0.d]}, ${A1.s.split(', ')[1]}`, ans = A1.s;
+      const who = R.pick(['चेन्नम्मा एक्सप्रेस', 'देवगिरी एक्सप्रेस', 'सह्याद्री एक्सप्रेस', 'महालक्ष्मी एक्सप्रेस', 'एस.टी. बस', 'खासगी बस']);
+      const q = late ? `${who} ${VAR[A0.d]}ी ${A0.s.split(', ')[1]} (${part(A0.h)} ${A0.h % 12 || 12}:${String(A0.mi).padStart(2, '0')}) वाजता स्टेशनवर येणार होती. ती ${hmTxt(d)} उशिरा आली, तर ती केव्हा आली?`
+        : `${who} ${VAR[A0.d]}ी ${A0.s.split(', ')[1]} वाजता पोहोचली. प्रवासाला ${hmTxt(d)} लागले, तर ती केव्हा निघाली होती?`;
+      return mk(R, { q, a: ans, w: [sameDay, swapAP(ans), swapAP(sameDay)],
+        steps: [late ? `${A0.s} पासून रात्री 12 पर्यंत ${hmTxt(1440 - (t0 % 1440))}` : `${A0.s} पासून मागे रात्री 12 पर्यंत ${hmTxt(t0 % 1440)}`,
+          late ? `उरलेले ${hmTxt(d - (1440 - (t0 % 1440)))} → दुसऱ्या दिवशी` : `उरलेले ${hmTxt(d - (t0 % 1440))} → आदल्या दिवशी`, `उत्तर: ${ans}`, trick] });
+    }
+    if (kind === 'sleep') {
+      const sl = R.ri(Math.ceil(20 * 60 / step), Math.floor(23.5 * 60 / step)) * step, up = R.ri(Math.ceil(5 * 60 / step), Math.floor(7.5 * 60 / step)) * step, dd = 1440 - sl + up;
+      const who = R.pick(['आर्यन', 'सई', 'राधा', 'ओम', 'समर्थ', 'प्राची']);
+      const tx = m => `${m % 720 === 0 ? 12 : Math.floor((m % 720) / 60) || 12}:${String(m % 60).padStart(2, '0')}`;
+      return mk(R, { q: `${who} रात्री ${tx(sl)} वाजता झोपला/झोपली आणि सकाळी ${tx(up)} वाजता उठला/उठली. तर झोप किती वेळ झाली?`.replace(/झोपला\/झोपली/, ['सई', 'राधा', 'प्राची'].includes(who) ? 'झोपली' : 'झोपला').replace(/उठला\/उठली/, ['सई', 'राधा', 'प्राची'].includes(who) ? 'उठली' : 'उठला'),
+        a: hmTxt(dd), w: [hmTxt(Math.abs((sl % 720) - up)), hmTxt(dd + 60), hmTxt(dd - 60), hmTxt(720 - (sl % 720) + up + 60)].filter(s => s !== hmTxt(dd)),
+        steps: [`रात्री ${tx(sl)} ते रात्री 12: ${hmTxt(1440 - sl)}`, `रात्री 12 ते सकाळी ${tx(up)}: ${hmTxt(up)}`, `एकूण ${hmTxt(dd)}`, 'युक्ती: रात्री 12 ला तुकडे करा — 12 पर्यंत + 12 नंतर'] });
+    }
+    // 24-hour clock across midnight
+    const s = R.ri(Math.ceil(20 * 60 / step), Math.floor(23.75 * 60 / step)) * step, d = R.ri(2, 6) * 60 + R.ri(0, 59 / step | 0) * step, e = s + d;
+    if (e < 1440) return null;
+    const bad24 = `${Math.floor(e / 60)}:${String(e % 60).padStart(2, '0')}`;
+    return mk(R, { q: `एक विमान ${c24(s)} वाजता निघाले. प्रवासाला ${hmTxt(d)} लागले. तर ते 24 तासांच्या घड्याळानुसार केव्हा पोहोचले?`, a: `दुसऱ्या दिवशी ${c24(e)}`, w: [`त्याच दिवशी ${c24(e)}`, `त्याच दिवशी ${bad24}`, `दुसऱ्या दिवशी ${c24(e + 60)}`],
+      steps: [`${c24(s)} + ${hmTxt(d)} = ${bad24}`, `24:00 नंतर दिवस बदलतो → ${bad24} − 24:00 = ${c24(e)}`, 'युक्ती: 24 पेक्षा जास्त तास आले तर 24 वजा करा आणि "दुसऱ्या दिवशी" म्हणा'] });
+  } };
+  // ⏱ वेळेची एकके: तास, मिनिटे, सेकंद, पाव / अर्धा / पाऊण / दीड तास
+  const TU = [[15, 'पाव तास'], [30, 'अर्धा तास'], [45, 'पाऊण तास'], [90, 'दीड तास'], [60, '1 तास'], [150, 'अडीच तास']];
+  const secTxt = m => `${m * 60} सेकंद`;
+  T.timeUnits = { name: 'वेळेची एकके — तास, मिनिटे, सेकंद, पाव / अर्धा / पाऊण तास', gen(R, L) {
+    L = L || 2;
+    const kind = R.pick(L === 1 ? ['odd', 'conv'] : ['odd', 'most', 'conv', 'conv']);
+    const forms = m => { const f = [`${m} मिनिटे`, secTxt(m)]; TU.forEach(([v, t]) => v === m && f.push(t)); if (m > 60 && m % 60) f.push(`1 तास ${m - 60} मिनिटे`); return f; };
+    const names = R.shuffle(['शिवम', 'सीमा', 'सोनाली', 'राहुल', 'अमर', 'पूजा', 'निखिल']);
+    if (kind === 'odd') {   // three forms of one time, one different (paper Q58)
+      const m = R.pick([15, 30, 45, 90]), F = R.shuffle(forms(m)).slice(0, 3), other = R.pick([m + 5, m - 5, m * 2, m + 15].filter(v => v > 0 && v !== m)), O = R.pick(forms(other));
+      if (F.length < 3) return null;
+      return mk(R, { q: 'खालीलपैकी कोणती वेळ बाकीच्या तीन वेळांपेक्षा वेगळी आहे?', a: O, w: F, steps: [`${F.join(' = ')} = ${m} मिनिटे`, `${O} = ${other} मिनिटे`, 'युक्ती: सगळ्या वेळा मिनिटांत बदला — 1 मिनिट = 60 सेकंद, पाव तास = 15 मिनिटे'] });
+    }
+    if (kind === 'most') {   // who took the longest / shortest
+      const ms = R.shuffle([15, 30, 45, 60, 90, 20, 40, 50]).slice(0, 4); if (new Set(ms).size < 4) return null;
+      const big = R.r() < 0.5, best = big ? Math.max(...ms) : Math.min(...ms);
+      const sayM = ms.map(m => R.pick(forms(m)));
+      const job = R.pick(['शाळेची बाग पाणी घालायला', 'वर्ग झाडायला', 'गृहपाठ करायला', 'सायकलवरून शाळेत जायला']);
+      return mk(R, { q: `${job} ${names[0]}ला ${sayM[0]}, ${names[1]}ला ${sayM[1]}, ${names[2]}ला ${sayM[2]} आणि ${names[3]}ला ${sayM[3]} लागतात. तर सर्वांत ${big ? 'जास्त' : 'कमी'} वेळ कोणाला लागतो?`, a: names[ms.indexOf(best)], w: names.slice(0, 4).filter((_, i) => ms[i] !== best),
+        steps: [ms.map((m, i) => `${names[i]}: ${sayM[i]} = ${m} मिनिटे`).join(' · '), `सर्वांत ${big ? 'जास्त' : 'कमी'}: ${best} मिनिटे`, 'युक्ती: आधी सगळ्या वेळा मिनिटांत बदला, मग तुलना करा'] });
+    }
+    const c = R.pick(['h2m', 's2m', 'm2s', 'frac']);
+    if (c === 'h2m') { const h = R.ri(1, 4), m = R.pick([10, 15, 20, 25, 30, 40, 45]); return mk(R, { q: `${h} तास ${m} मिनिटे म्हणजे किती मिनिटे?`, a: h * 60 + m, w: [h * 100 + m, h * 60, h + m, (h + 1) * 60 + m], fmt: v => v + ' मिनिटे', step: 10, steps: [`1 तास = 60 मिनिटे → ${h} × 60 = ${h * 60}`, `${h * 60} + ${m} = ${h * 60 + m}`, 'युक्ती: तासाला 100 नाही, 60 ने गुणा'] }); }
+    if (c === 's2m') { const m = R.ri(2, 15); return mk(R, { q: `${m * 60} सेकंद म्हणजे किती मिनिटे?`, a: m, w: [m * 10, m * 6, m + 1, m + 2], fmt: v => v + ' मिनिटे', steps: [`60 सेकंद = 1 मिनिट`, `${m * 60} ÷ 60 = ${m}`, 'युक्ती: सेकंदांतून शेवटचा 0 काढा व 6 ने भागा'] }); }
+    if (c === 'm2s') { const m = R.ri(1, 5), s = R.pick([10, 15, 20, 30, 40, 45]); return mk(R, { q: `${m} मिनिटे ${s} सेकंद म्हणजे किती सेकंद?`, a: m * 60 + s, w: [m * 100 + s, m + s, m * 60, (m + 1) * 60 + s], fmt: v => v + ' सेकंद', step: 10, steps: [`${m} × 60 = ${m * 60}`, `${m * 60} + ${s} = ${m * 60 + s}`, 'युक्ती: 1 मिनिट = 60 सेकंद'] }); }
+    const [v, t] = R.pick(TU.filter(x => x[0] !== 60)); return mk(R, { q: `${t} म्हणजे किती मिनिटे?`, a: v, w: [v + 15, v - 15, v * 2, 25, 50].filter(x => x > 0 && x !== v), fmt: x => x + ' मिनिटे', steps: [`1 तास = 60 मिनिटे`, `${t} = ${v} मिनिटे`, 'युक्ती: पाव = 60 ÷ 4 = 15, अर्धा = 30, पाऊण = 45, दीड = 60 + 30'] });
+  } };
+
   // lessons (first in the list so the panel shows them)
   const add = (exam, sub, lessonStart, key) => { const g = S.GROUPS[exam] && S.GROUPS[exam][sub]; if (!g) return; const row = g.find(([l]) => l.startsWith(lessonStart)); if (row && !row[1].includes(key)) row[1].unshift(key); };
   add(4, 'गणित', 'भूमिती', 'figRect2');
@@ -1340,9 +1410,11 @@
   add(4, 'गणित', 'भूमिती', 'anglePair');
   add(4, 'गणित', 'भूमिती', 'symPair');
   add(4, 'गणित', 'भूमिती', 'solidPair');
+  add(4, 'गणित', 'वेळ', 'dayTime');
+  add(4, 'गणित', 'वेळ', 'timeUnits');
   add(4, 'बुद्धिमत्ता', 'आकृती मोजणी', 'angleCount');
   // 🔷 आकृतिबंध: its own lesson in 4थी गणित (official syllabus part, 8%)
   { const g = S.GROUPS[4] && S.GROUPS[4]['गणित']; if (g && !g.some(([l]) => l === 'आकृतिबंध')) g.push(['आकृतिबंध', ['patternPair']]); }
   // ≈ 2 places in a 50-question paper = one figure with its 2 questions
-  Object.assign(S.WEIGHT, { solidPair: 4, symPair: 4, anglePair: 4, angleCount: 4, fracPair: 4, figRect2: 4, pictoPair: 4, clockPair: 4, circlePair: 4, cubePair: 4, countPair: 4, patternPair: 4 });
+  Object.assign(S.WEIGHT, { dayTime: 2, timeUnits: 2, solidPair: 4, symPair: 4, anglePair: 4, angleCount: 4, fracPair: 4, figRect2: 4, pictoPair: 4, clockPair: 4, circlePair: 4, cubePair: 4, countPair: 4, patternPair: 4 });
 })(this);
