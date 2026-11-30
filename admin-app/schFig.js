@@ -858,6 +858,168 @@
     return pairUp(R, fig, Q, [['nth', 'which']], '🔷');
   } };
 
+  // ═════════════ 🟦 आकृती आणि अपूर्णांक (2026 paper Q50, 57, 68, 69) ═════════════
+  //  pick    — दिलेला अपूर्णांक कोणती आकृती दाखवते (पर्याय चित्रांत: समान भाग / असमान भाग / उलटे भाग / रेखांकित:न रेखांकित)
+  //  proper  — (अ)(ब)(क)(ड) आकृत्या: कोणती 1 पेक्षा लहान अपूर्णांक दाखवते + एका आकृतीचा अपूर्णांक
+  //  words   — पूर्ण आकृत्या + अर्धी/पाव/पाऊण → "कोणता पर्याय हा अपूर्णांक दाखवत नाही" (दीड, अडीच, सव्वा, पावणे…)
+  //  forms   — रेखांकित a/b: "चुकीचं रूप कोणतं" (a × 1/b, 1/b + 1/b …, a + 1/b ✗) + सममूल्य नाही
+  //  cards   — अपूर्णांकांची यादी: सम-छेद / सम-अंश / 1 पेक्षा मोठे किती
+  const gcdF = (a, b) => b ? gcdF(b, a % b) : a;
+  const SH = '#90caf9';
+  const fr = (a, b) => `${a}/${b}`, mx = (w, a, b) => `${w} ${a}/${b}`;
+  // a bar of parts (widths = relative sizes), shaded = Set of indexes
+  const barF = (x, y, W, H, widths, on) => { const tot = widths.reduce((s, v) => s + v, 0); let cx = x, s = ''; widths.forEach((w, i) => { const ww = W * w / tot; s += `<rect x="${cx.toFixed(1)}" y="${y}" width="${ww.toFixed(1)}" height="${H}" fill="${on.has(i) ? SH : '#fff'}" stroke="#111" stroke-width="1.5"/>`; cx += ww; }); return s; };
+  const pieF = (cx, cy, r, widths, on) => { const tot = widths.reduce((s, v) => s + v, 0); let a = -Math.PI / 2, s = ''; const p = t => `${(cx + r * Math.cos(t)).toFixed(1)},${(cy + r * Math.sin(t)).toFixed(1)}`;
+    if (widths.length === 1) return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${on.has(0) ? SH : '#fff'}" stroke="#111" stroke-width="1.5"/>`;
+    widths.forEach((w, i) => { const b = a + 2 * Math.PI * w / tot; s += `<path d="M${cx},${cy} L${p(a)} A${r},${r} 0 ${b - a > Math.PI ? 1 : 0},1 ${p(b)} Z" fill="${on.has(i) ? SH : '#fff'}" stroke="#111" stroke-width="1.5"/>`; a = b; }); return s; };
+  const gridF = (x, y, rows, cols, c, on) => { let s = ''; for (let r = 0; r < rows; r++) for (let k = 0; k < cols; k++) s += `<rect x="${x + k * c}" y="${y + r * c}" width="${c}" height="${c}" fill="${on.has(r * cols + k) ? SH : '#fff'}" stroke="#111" stroke-width="1.5"/>`; return s; };
+  const GRID = { 4: [2, 2], 6: [2, 3], 8: [2, 4], 9: [3, 3], 10: [2, 5], 12: [3, 4] };
+  // one whole cut in n parts (equal or not), k of them shaded → small picture
+  function fracPic(R, kind, n, k, equal, spread) {
+    const idx = spread ? R.shuffle([...Array(n).keys()]).slice(0, k) : [...Array(k).keys()], on = new Set(idx);
+    let widths = Array(n).fill(1);
+    if (!equal) { for (let t = 0; t < 30; t++) { widths = Array.from({ length: n }, () => R.pick([1, 1, 2, 3])); if (Math.max(...widths) >= 2 * Math.min(...widths) && new Set(widths).size > 1) break; } }
+    if (kind === 'pie') return svg(96, 96, pieF(48, 48, 42, widths, on));
+    if (kind === 'grid' && equal && GRID[n]) { const [r, c] = GRID[n], cs = Math.min(26, Math.floor(110 / c)); return svg(c * cs + 6, r * cs + 6, gridF(3, 3, r, c, cs, on)); }
+    const W = Math.max(110, n * 18); return svg(W + 6, 34, barF(3, 3, W, 28, widths, on));
+  }
+  // पूर्ण आकृती + भाग (½, ¼, ¾) — the paper draws only the piece
+  function piece(kind, x, y, part) {   // part: 1 = पूर्ण, 0.5, 0.25, 0.75
+    if (kind === 'pie') { const cx = x + 30, cy = y + 30, r = 28; if (part === 1) return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${SH}" stroke="#111" stroke-width="1.5"/>`;
+      if (part === 0.5) return `<path d="M${cx},${cy - r} A${r},${r} 0 0,0 ${cx},${cy + r} Z" fill="${SH}" stroke="#111" stroke-width="1.5"/>`;
+      if (part === 0.25) return `<path d="M${cx},${cy} L${cx},${cy - r} A${r},${r} 0 0,0 ${cx - r},${cy} Z" fill="${SH}" stroke="#111" stroke-width="1.5"/>`;
+      return `<path d="M${cx},${cy} L${cx + r},${cy} A${r},${r} 0 1,1 ${cx},${cy - r} Z" fill="${SH}" stroke="#111" stroke-width="1.5"/>`; }
+    const w = 56 * part; return `<rect x="${x}" y="${y + 2}" width="${w}" height="56" fill="${SH}" stroke="#111" stroke-width="1.5"/>`;
+  }
+  const NUMW = ['', 'एक', 'दोन', 'तीन', 'चार', 'पाच'];
+  // मराठी नावे: 1½ दीड, 2½ अडीच, 3½ साडेतीन; w¼ सव्वा…; w¾ पावणे (w+1)
+  const fracName = (w, p) => p === 0.5 ? (w === 1 ? 'दीड' : w === 2 ? 'अडीच' : 'साडे' + NUMW[w]) : p === 0.25 ? (w === 1 ? 'सव्वा' : 'सव्वा' + NUMW[w]) : (w === 0 ? 'पाऊण' : 'पावणे' + NUMW[w + 1]);
+  const partWord = p => p === 0.5 ? 'अर्धा' : p === 0.25 ? 'पाव' : 'पाऊण';
+  const partFr = p => p === 0.5 ? [1, 2] : p === 0.25 ? [1, 4] : [3, 4];
+  // fraction cards a/b written like in the paper
+  const cardsSvg = fs => svg(fs.length * 46 + 8, 62, fs.map(([a, b], i) => { const x = 27 + i * 46; return `<text x="${x}" y="24" font-size="19" text-anchor="middle" font-family="Arial">${a}</text><line x1="${x - 11}" y1="31" x2="${x + 11}" y2="31" stroke="#111" stroke-width="1.6"/><text x="${x}" y="51" font-size="19" text-anchor="middle" font-family="Arial">${b}</text>${i < fs.length - 1 ? `<text x="${x + 21}" y="38" font-size="18" font-family="Arial">,</text>` : ''}`; }).join(''));
+
+  T.fracPair = { name: 'आकृती आणि अपूर्णांक — कोणती आकृती, 1 पेक्षा लहान, दीड/अडीच, चुकीचं रूप, सम-छेद (2 प्रश्न)', gen(R, L, g7) {
+    L = L || 2;
+    const kind = R.pick(L === 1 ? ['pick', 'words', 'cards', 'proper'] : ['pick', 'proper', 'words', 'forms', 'cards']);
+    if (kind === 'pick') {
+      const b = R.pick(L === 1 ? [2, 3, 4, 5, 6] : L === 2 ? [3, 4, 5, 6, 8] : [5, 6, 7, 8, 9, 10, 12]), a = R.ri(1, b - 1);
+      const shape = R.pick(b <= 10 ? ['bar', 'pie'] : ['bar']), spread = L > 1;
+      const C = [['ok', b, a, true], ['rest', b, b - a, true], ['unequal', b, a, false], ['ratio', a + b, a, true], ['more', b + 1, a, true]];
+      const seen = new Set(), map = {}, txt = {}; const uniq = [];
+      for (const [k, n, s, eq] of C) { const key = `${n}|${s}|${eq}`; if (seen.has(key) || s < 1 || s >= n) continue; seen.add(key); uniq.push(k);
+        txt[k] = putPic(map, `${n} ${eq ? 'समान' : 'असमान'} भाग, ${s} रेखांकित`, fracPic(R, shape, n, s, eq, spread)); }
+      if (!uniq.includes('ok') || uniq.length < 4) return null;
+      const fig = cardsSvg([[a, b]]);
+      const Q = {
+        pick: () => figOpts(mk(R, { q: `खाली दिलेला अपूर्णांक कोणती आकृती दाखवते?`, a: txt.ok, w: R.shuffle(uniq.filter(k => k !== 'ok')).map(k => txt[k]),
+          steps: [`युक्ती: छेद ${b} = एकूण समान भाग, अंश ${a} = रेखांकित भाग`, 'भाग समान असले तरच अपूर्णांक — असमान भागांची आकृती चालत नाही', `रेखांकित ${a} व न रेखांकित ${b - a} यांची अदलाबदल करू नका`] }), map),
+        toOne: () => mk(R, { q: `हा अपूर्णांक 1 पूर्ण होण्यासाठी त्यात आणखी किती मिळवावे लागतील?`, a: fr(b - a, b), w: [fr(a, b), fr(1, b), fr(b - a, a), fr(b, b - a)],
+          steps: [`1 = ${fr(b, b)}`, `${fr(b, b)} − ${fr(a, b)} = ${fr(b - a, b)}`, 'युक्ती: आकृतीतील न रेखांकित भाग मोजा'] }),
+      };
+      return pairUp(R, fig, Q, [['pick', 'toOne']], '🟦');
+    }
+    if (kind === 'proper') {
+      const LB = ['अ', 'ब', 'क', 'ड'], ask = L === 1 || R.r() < 0.65 ? 'proper' : 'improper';
+      const ns = R.shuffle(L === 1 ? [3, 4, 5, 6] : [3, 4, 5, 6, 7]).slice(0, 4);
+      const one = R.ri(0, 3), panels = ns.map((n, i) => {
+        const small = ask === 'proper' ? i === one : i !== one;
+        if (small) return { w: 0, j: R.ri(1, n - 1), n };
+        if (L === 3 && R.r() < 0.25) return { w: 1, j: 0, n };    // पूर्ण पट्टी = n/n → 1 पेक्षा लहान नाही
+        return { w: L === 3 && R.r() < 0.3 ? 2 : 1, j: R.ri(1, n - 1), n };
+      });
+      const cw = 12, pw = p => (p.w + (p.j ? 1 : 0)) * (p.n * cw + 10);
+      const PW = Math.max(...panels.map(pw)) + 24, cols = PW > 170 ? 1 : 2;   // phone width: wide panels one below the other
+      let b = '';
+      panels.forEach((p, i) => { const x0 = (i % cols) * (PW + 14) + 4, y0 = Math.floor(i / cols) * 70 + 4; b += `<rect x="${x0}" y="${y0}" width="${PW}" height="44" fill="none" stroke="#555" stroke-width="1.2"/>`;
+        let x = x0 + 12; for (let k = 0; k < p.w; k++) { b += barF(x, y0 + 11, p.n * cw, 22, Array(p.n).fill(1), new Set([...Array(p.n).keys()])); x += p.n * cw + 10; }
+        if (p.j) b += barF(x, y0 + 11, p.n * cw, 22, Array(p.n).fill(1), new Set([...Array(p.j).keys()]));
+        b += `<text x="${x0 + PW / 2}" y="${y0 + 62}" font-size="14" text-anchor="middle" ${FONT}>(${LB[i]})</text>`; });
+      const fig = svg(cols * (PW + 14) + 8, Math.ceil(4 / cols) * 70 + 6, b);
+      const val = p => p.w === 0 ? fr(p.j, p.n) : p.j === 0 ? fr(p.n * p.w, p.n) : mx(p.w, p.j, p.n);
+      const others = [0, 1, 2, 3].filter(i => i !== one), qi = R.pick(others.filter(i => panels[i].j) .length ? others.filter(i => panels[i].j) : others), P = panels[qi];
+      const Q = {
+        which: () => mk(R, { q: ask === 'proper' ? 'खालील आकृत्यांपैकी कोणत्या आकृतीतील रेखांकित भाग 1 पेक्षा लहान अपूर्णांक (छेदापेक्षा अंश लहान) दाखवतो?' : 'खालील आकृत्यांपैकी कोणत्या आकृतीतील रेखांकित भाग 1 किंवा 1 पेक्षा मोठा अपूर्णांक दाखवतो?',
+          a: `आकृती (${LB[one]})`, w: others.map(i => `आकृती (${LB[i]})`),
+          steps: ['युक्ती: एखादी पूर्ण पट्टी रेखांकित असेल तर तो भाग 1 किंवा 1 पेक्षा मोठा', ...panels.map((p, i) => `(${LB[i]}) = ${val(p)}`)] }),
+        value: () => {
+          if (P.w === 0) return mk(R, { q: `आकृती (${LB[qi]}) मधील रेखांकित भाग कोणता अपूर्णांक दाखवतो?`, a: fr(P.j, P.n), w: [fr(P.n - P.j, P.n), fr(P.j, P.n - P.j), mx(1, P.j, P.n), fr(P.n, P.j)], steps: [`${P.n} समान भागांपैकी ${P.j} रेखांकित → ${fr(P.j, P.n)}`, 'युक्ती: छेद = एकूण समान भाग, अंश = रेखांकित भाग'] });
+          if (P.j === 0) return mk(R, { q: `आकृती (${LB[qi]}) मधील रेखांकित भाग कोणता अपूर्णांक दाखवतो?`, a: fr(P.n * P.w, P.n), w: [fr(P.n - 1, P.n), fr(1, P.n), fr(P.n, P.n + 1), mx(1, 1, P.n)], steps: [`संपूर्ण पट्टी रेखांकित: ${fr(P.n, P.n)} = 1`, 'युक्ती: अंश = छेद असेल तर अपूर्णांक = 1'] });
+          const imp = P.w * P.n + P.j;
+          if (R.r() < 0.5) return mk(R, { q: `आकृती (${LB[qi]}) मधील रेखांकित भाग पूर्णांकयुक्त अपूर्णांकात कोणता?`, a: mx(P.w, P.j, P.n), w: [fr(P.j, P.n), P.n - P.j !== P.j ? mx(P.w, P.n - P.j, P.n) : mx(P.w + 1, P.j, P.n), mx(P.w + 1, P.j, P.n), fr(imp, (P.w + 1) * P.n)],
+            steps: [`${P.w} पूर्ण पट्टी${P.w > 1 ? 'या' : ''} + ${P.n} पैकी ${P.j} भाग`, `= ${mx(P.w, P.j, P.n)}`, 'युक्ती: पूर्ण रेखांकित पट्ट्या = पूर्णांक, उरलेल्या पट्टीचा भाग = अपूर्णांक'] });
+          return mk(R, { q: `आकृती (${LB[qi]}) मधील रेखांकित भाग साध्या (अंश/छेद) रूपात कोणता?`, a: fr(imp, P.n), w: [fr(imp, (P.w + 1) * P.n), fr(P.j, P.n), fr(P.w + P.j, P.n), fr(P.n, imp)],
+            steps: [`प्रत्येक पट्टीत ${P.n} भाग → रेखांकित भाग मोजा: ${P.w} × ${P.n} + ${P.j} = ${imp}`, `छेद ${P.n} च (एका पट्टीचे भाग) → ${fr(imp, P.n)}`, 'युक्ती: छेदासाठी सर्व पट्ट्यांचे भाग मोजू नका'] });
+        },
+      };
+      return pairUp(R, fig, Q, [['which', 'value']], '🟦');
+    }
+    if (kind === 'words') {
+      const w = R.ri(1, L === 1 ? 2 : 3), p = L === 1 ? 0.5 : R.pick([0.5, 0.5, 0.25, 0.75]), shape = R.pick(['pie', 'bar']);
+      let b = '', x = 4; for (let i = 0; i < w; i++) { b += piece(shape, x, 4, 1); x += 70; } b += piece(shape, x, 4, p);
+      const fig = svg(x + 66, 66, b);
+      const [pn, pd] = partFr(p), imp = w * pd + pn;
+      const right = [fracName(w, p), `${NUMW[w]} पूर्ण आणि ${partWord(p)}`, mx(w, pn, pd), fr(imp, pd)];
+      const wrongs = [w > 1 ? fracName(w - 1, p) : fracName(w + 1, p), fracName(w, p === 0.5 ? 0.25 : 0.5), mx(w + 1, pn, pd), fr(w + pn, pd), `${NUMW[w + 1]} पूर्ण आणि ${partWord(p)}`, fr(imp, pd * (w + 1))].filter(s => !right.includes(s));
+      const Q = {
+        not: () => { const bad = R.pick(wrongs.slice(0, 3)); return mk(R, { q: 'खालीलपैकी कोणता पर्याय आकृतीने दाखवलेला अपूर्णांक दाखवत नाही?', a: bad, w: R.shuffle(right),
+          steps: [`${w} पूर्ण + ${partWord(p)} = ${mx(w, pn, pd)}`, `म्हणजे ${right.join(' = ')}`, `युक्ती: ½ → दीड, अडीच, साडे…; ¼ → सव्वा…; ¾ → पावणे (पुढची संख्या)`, `"${bad}" बरोबर नाही`] }); },
+        name: () => mk(R, { q: 'आकृतीतील रेखांकित भाग मराठीत कसा म्हणतात?', a: fracName(w, p), w: [w > 1 ? fracName(w - 1, p) : fracName(w + 1, p), ...[0.5, 0.25, 0.75].filter(t => t !== p).map(t => fracName(w, t))],
+          steps: [`${w} पूर्ण + ${partWord(p)} = ${mx(w, pn, pd)}`, 'युक्ती: पावणे म्हणजे पुढच्या संख्येतून पाव कमी (पावणेतीन = 2¾)'] }),
+        imp: () => mk(R, { q: 'आकृतीतील रेखांकित भाग साध्या (अंश/छेद) रूपात कोणता?', a: fr(imp, pd), w: [fr(w + pn, pd), fr(imp, pd * (w + 1)), fr(pd, imp), fr(imp + 1, pd)],
+          steps: [`${w} पूर्ण = ${fr(w * pd, pd)}`, `${fr(w * pd, pd)} + ${fr(pn, pd)} = ${fr(imp, pd)}`, `युक्ती: पूर्ण × छेद + अंश`] }),
+        fill: () => mk(R, { q: `शेवटच्या आकृतीचा आणखी किती भाग रेखांकित केला तर ${w + 1} पूर्ण आकृत्या होतील?`, a: fr(pd - pn, pd), w: ['1/2', '1/4', '3/4', '1', '2/3'].filter(s => s !== fr(pd - pn, pd)),
+          steps: [`शेवटच्या आकृतीचा ${partWord(p)} भाग आहे`, `1 − ${fr(pn, pd)} = ${fr(pd - pn, pd)}`, 'युक्ती: अर्धा + अर्धा = 1, पाव + पाऊण = 1'] }),
+      };
+      return pairUp(R, fig, Q, [['not', 'imp'], ['not', 'fill'], ['name', 'imp']], '🟦');
+    }
+    if (kind === 'forms') {
+      let a, b; do { b = R.ri(3, L === 3 ? 9 : 7); a = R.ri(2, b - 1); } while (gcdF(a, b) !== 1);
+      const shape = R.pick(['bar', 'pie']), fig = fracPic(R, GRID[b] && R.r() < 0.4 ? 'grid' : shape, b, a, true, L > 1);
+      const unit = fr(1, b), sum = a <= 4 ? Array(a).fill(unit).join(' + ') : null;
+      const right = [`${a} × ${unit}`, `${a} वेळा ${unit}`, ...(sum ? [sum] : []), `1 − ${fr(b - a, b)}`, fr(2 * a, 2 * b), `${a} ÷ ${b}`];
+      const wrong = [`${a} + ${unit}`, `${b} × ${fr(1, a)}`, fr(b, a), `${a} − ${unit}`, `1 + ${fr(b - a, b)}`];
+      const k = R.pick([2, 3, 4]), d = R.ri(1, 3);
+      const Q = {
+        wrongForm: () => mk(R, { q: `आकृतीतील रेखांकित भाग ${fr(a, b)} आहे. खालीलपैकी कोणता पर्याय ${fr(a, b)} हा अपूर्णांक चुकीच्या रूपात दाखवतो?`, a: R.pick(wrong.slice(0, L === 1 ? 1 : 3)), w: R.shuffle(right),
+          steps: [`${fr(a, b)} म्हणजे ${unit} असे ${a} भाग → ${a} × ${unit} = ${sum || a + ' वेळा ' + unit}`, 'युक्ती: पूर्ण संख्या + अपूर्णांक (उदा. 3 + 1/4) हा 1 पेक्षा मोठा असतो, तो 1 पेक्षा लहान अपूर्णांक होऊ शकत नाही'] }),
+        rightForm: () => mk(R, { q: `आकृतीतील रेखांकित भाग ${fr(a, b)} आहे. खालीलपैकी कोणता पर्याय ${fr(a, b)} बरोबर दाखवतो?`, a: R.pick(right.slice(0, 3)), w: R.shuffle(wrong),
+          steps: [`${fr(a, b)} = ${unit} असे ${a} भाग`, `= ${a} × ${unit}`, 'युक्ती: अ/ब म्हणजे 1/ब चे अ भाग — पूर्ण संख्या मिळवली (3 + 1/4) तर 1 पेक्षा मोठे होते'] }),
+        notEq: () => mk(R, { q: `खालीलपैकी कोणता अपूर्णांक ${fr(a, b)} चा सममूल्य नाही?`, a: fr(a + d, b + d), w: [fr(a * k, b * k), fr(a * (k + 1), b * (k + 1)), fr(a * (k + 3), b * (k + 3))],
+          steps: [`युक्ती: अंश व छेद दोघांनाही एकाच संख्येने गुणले तरच सममूल्य`, `${fr(a + d, b + d)} मध्ये दोघांत ${d} मिळवले — हे चुकीचे`] }),
+        rest: () => mk(R, { q: 'आकृतीत रेखांकित न केलेला भाग कोणता अपूर्णांक दाखवतो?', a: fr(b - a, b), w: [fr(a, b), fr(b - a, a), fr(1, b), fr(a, b - a)], steps: [`एकूण ${b} भाग, रेखांकित ${a}`, `उरलेले ${b} − ${a} = ${b - a} → ${fr(b - a, b)}`, 'युक्ती: छेद तोच राहतो, फक्त न रेखांकित भाग मोजा'] }),
+      };
+      return pairUp(R, fig, Q, L === 1 ? [['rightForm', 'rest']] : [['wrongForm', 'notEq'], ['wrongForm', 'rest'], ['rightForm', 'notEq']], '🟦');
+    }
+    // cards — सम-छेद / सम-अंश
+    for (let t = 0; t < 40; t++) {
+      const N = L === 1 ? 6 : 7, dens = R.shuffle([2, 3, 4, 5, 6, 7, 8, 9]), nums = R.shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9]);
+      const D = dens[0], A1 = nums[0], A2 = nums[1];   // सम-छेद: A1/D, A2/D
+      const M = nums[2], E1 = dens[1], E2 = dens[2];   // सम-अंश: M/E1, M/E2
+      const rest = []; for (let i = 3; rest.length < N - 4 && i < 9; i++) rest.push([nums[i], dens[i % 8]]);
+      const list = R.shuffle([[A1, D], [A2, D], [M, E1], [M, E2], ...rest.map(([n, d]) => [n, d])]);
+      if (list.some(([n, d]) => n === d) || rest.length < N - 4) continue;
+      const cntD = d => list.filter(x => x[1] === d).length, cntN = n => list.filter(x => x[0] === n).length;
+      if (list.some(([n, d]) => (d !== D && cntD(d) > 1) || (n !== M && cntN(n) > 1)) || cntD(D) !== 2 || cntN(M) !== 2) continue;
+      const S2 = (x, y) => `${fr(...x)}, ${fr(...y)}`;
+      const others = list.filter(x => !(x[1] === D) && !(x[0] === M));
+      if (others.length < 2) continue;
+      const big = list.filter(([n, d]) => n > d).length;
+      const fig = cardsSvg(list);
+      const Q = {
+        sameD: () => mk(R, { q: 'खालील अपूर्णांकांपैकी सम-छेद अपूर्णांक ओळखा.', a: S2([A1, D], [A2, D]), w: [S2([M, E1], [M, E2]), S2([A1, D], others[0]), S2(others[0], others[1])],
+          steps: ['युक्ती: सम-छेद = खालची संख्या (छेद) सारखी', `${fr(A1, D)} व ${fr(A2, D)} — दोघांचा छेद ${D}`, `${fr(M, E1)}, ${fr(M, E2)} यांचा अंश सारखा आहे (सम-अंश), छेद नाही`] }),
+        sameN: () => mk(R, { q: 'खालील अपूर्णांकांपैकी सम-अंश अपूर्णांक ओळखा.', a: S2([M, E1], [M, E2]), w: [S2([A1, D], [A2, D]), S2([M, E1], others[0]), S2(others[0], others[1])],
+          steps: ['युक्ती: सम-अंश = वरची संख्या (अंश) सारखी', `${fr(M, E1)} व ${fr(M, E2)} — दोघांचा अंश ${M}`] }),
+        big: () => mk(R, { q: 'खालील अपूर्णांकांपैकी किती अपूर्णांक 1 पेक्षा मोठे आहेत?', a: big, w: [big + 1, list.length - big, big - 1, big + 2],
+          steps: ['युक्ती: अंश > छेद असेल तर अपूर्णांक 1 पेक्षा मोठा', `असे अपूर्णांक: ${list.filter(([n, d]) => n > d).map(x => fr(...x)).join(', ') || 'एकही नाही'}`] }),
+      };
+      const q = pairUp(R, fig, Q, L === 1 ? [['sameD', 'sameN']] : [['sameD', 'sameN'], ['sameD', 'big'], ['sameN', 'big']], '🟦');
+      if (q) return q;
+    }
+    return null;
+  } };
+
   // lessons (first in the list so the panel shows them)
   const add = (exam, sub, lessonStart, key) => { const g = S.GROUPS[exam] && S.GROUPS[exam][sub]; if (!g) return; const row = g.find(([l]) => l.startsWith(lessonStart)); if (row && !row[1].includes(key)) row[1].unshift(key); };
   add(4, 'गणित', 'भूमिती', 'figRect2');
@@ -874,8 +1036,9 @@
   add(4, 'बुद्धिमत्ता', 'आकृती मोजणी', 'countPair');
   add(7, 'बुद्धिमत्ता', 'आकृती मोजणी', 'countPair');
   add(4, 'गणित', 'भूमिती', 'countPair');
+  add(4, 'गणित', 'अपूर्णांक', 'fracPair');
   // 🔷 आकृतिबंध: its own lesson in 4थी गणित (official syllabus part, 8%)
   { const g = S.GROUPS[4] && S.GROUPS[4]['गणित']; if (g && !g.some(([l]) => l === 'आकृतिबंध')) g.push(['आकृतिबंध', ['patternPair']]); }
   // ≈ 2 places in a 50-question paper = one figure with its 2 questions
-  Object.assign(S.WEIGHT, { figRect2: 4, pictoPair: 4, clockPair: 4, circlePair: 4, cubePair: 4, countPair: 4, patternPair: 4 });
+  Object.assign(S.WEIGHT, { fracPair: 4, figRect2: 4, pictoPair: 4, clockPair: 4, circlePair: 4, cubePair: 4, countPair: 4, patternPair: 4 });
 })(this);
