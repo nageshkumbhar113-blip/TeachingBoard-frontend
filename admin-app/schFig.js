@@ -1017,6 +1017,103 @@
     return null;
   } };
 
+  // ═════════════ 📐 कोन (2026 paper: गणित Q60 घड्याळांत विशालकोन नाही, बुद्धिमत्ता Q66 आकृतीत किती कोन) ═════════════
+  //  clocks — (अ)–(ड) घड्याळे: कोणत्या घड्याळात … कोन होतो / होत नाही + एका घड्याळातील कोन
+  //  count  — एका बिंदूतून रेषा / त्रिकोणात रेषा / सरळ रेषेवर किरण → एकूण किती कोन + आणखी एक रेषा काढली तर
+  //  types  — (अ)–(ड) कोन काढलेले: कोणता विशालकोन + किती लघुकोन / एका कोनाचा प्रकार
+  const KON = { acute: 'लघुकोन', right: 'काटकोन', obtuse: 'विशालकोन', straight: 'सरळकोन' };
+  const konOf = d => d === 90 ? 'right' : d === 180 ? 'straight' : d < 90 ? 'acute' : 'obtuse';
+  const handDeg = (h, m) => { const d = Math.abs(30 * (h % 12) - 5.5 * m) % 360; return Math.min(d, 360 - d); };
+  const tri2 = n => n * (n - 1) / 2;
+  function angleSvg(x, y, deg, rot, kind) {   // vertex at (x+20, y+70), arms 70 long
+    const vx = x + (deg > 120 ? 60 : 22), vy = y + 66, r = 62, a0 = -rot * Math.PI / 180, a1 = -(rot + deg) * Math.PI / 180;
+    const p = a => [vx + r * Math.cos(a), vy + r * Math.sin(a)].map(v => v.toFixed(1)).join(',');
+    let s = `<polyline points="${p(a0)} ${vx},${vy} ${p(a1)}" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/><circle cx="${vx}" cy="${vy}" r="2.6" fill="#111"/>`;
+    if (kind === 'right') { const q = 11, u = [Math.cos(a0), Math.sin(a0)], w = [Math.cos(a1), Math.sin(a1)];
+      s += `<polyline points="${(vx + q * u[0]).toFixed(1)},${(vy + q * u[1]).toFixed(1)} ${(vx + q * (u[0] + w[0])).toFixed(1)},${(vy + q * (u[1] + w[1])).toFixed(1)} ${(vx + q * w[0]).toFixed(1)},${(vy + q * w[1]).toFixed(1)}" fill="none" stroke="#c62828" stroke-width="1.6"/>`; }
+    else { const rr = 16, big = deg > 180 ? 1 : 0; s += `<path d="M${(vx + rr * Math.cos(a0)).toFixed(1)},${(vy + rr * Math.sin(a0)).toFixed(1)} A${rr},${rr} 0 ${big},0 ${(vx + rr * Math.cos(a1)).toFixed(1)},${(vy + rr * Math.sin(a1)).toFixed(1)}" fill="none" stroke="#c62828" stroke-width="1.6"/>`; }
+    return s;
+  }
+  function angleGen(R, L, kinds) {
+    L = L || 2;
+    const kind = R.pick(kinds);
+    const LB = ['अ', 'ब', 'क', 'ड'];
+    if (kind === 'clocks') {
+      const pool = []; for (let h = 1; h <= 12; h++) for (const m of L === 1 ? [0] : L === 2 ? [0, 0, 30] : [0, 10, 15, 20, 30, 40, 45, 50]) { const d = handDeg(h, m); if (d === 0) continue; if (d !== 90 && d !== 180 && (Math.abs(d - 90) < 20 || d > 165 || d < 20)) continue; pool.push([h, m, d]); }
+      const target = R.pick(L === 1 ? ['acute', 'right', 'obtuse'] : ['acute', 'right', 'obtuse', 'obtuse', 'straight']), neg = L > 1 && R.r() < 0.5;   // neg: "…होत नाही"
+      const yes = R.shuffle(pool.filter(t => konOf(t[2]) === target)), no = R.shuffle(pool.filter(t => konOf(t[2]) !== target));
+      const four = neg ? [...yes.slice(0, 3), no[0]] : [yes[0], ...no.slice(0, 3)];
+      if (four.length < 4 || four.some(x => !x)) return null;
+      const set = R.shuffle(four), ans = set.findIndex(t => neg ? konOf(t[2]) !== target : konOf(t[2]) === target);
+      const style = R.pick(['arabic', 'arabic', 'roman', 'quarter']);
+      let b = ''; set.forEach(([h, m], i) => { b += `<g transform="translate(${(i % 2) * 165},${Math.floor(i / 2) * 175}) scale(0.95)">${clockFace(80, 74, h, m, style, `(${LB[i]})`)}</g>`; });
+      const fig = svg(330, 350, b);
+      const tmS = ([h, m]) => tm(h, m);
+      const other = R.pick([0, 1, 2, 3].filter(i => i !== ans)), O = set[other];
+      const Q = {
+        which: () => mk(R, { q: `खालील आकृतीतील कोणत्या घड्याळात काट्यांमध्ये ${KON[target]} ${neg ? 'होत नाही' : 'होतो'}?`, a: `घड्याळ (${LB[ans]})`, w: [0, 1, 2, 3].filter(i => i !== ans).map(i => `घड्याळ (${LB[i]})`),
+          steps: ['युक्ती: दोन लगतच्या अंकांमध्ये 30° — 3 अंकांचे अंतर = 90° (काटकोन), 6 अंकांचे = 180° (सरळकोन)', 'काटकोनापेक्षा लहान = लघुकोन, काटकोन व सरळकोनाच्या मध्ये = विशालकोन', ...set.map((t, i) => `(${LB[i]}) ${tmS(t)} → ${KON[konOf(t[2])]}`)] }),
+        kind: () => mk(R, { q: `घड्याळ (${LB[other]}) मध्ये काट्यांमध्ये कोणता कोन झाला आहे?`, a: KON[konOf(O[2])], w: Object.values(KON).filter(k => k !== KON[konOf(O[2])]),
+          steps: [`(${LB[other]}) मध्ये ${tmS(O)} वाजले आहेत`, `काट्यांमधील अंतर ≈ ${Math.round(O[2] / 30 * 10) / 10} अंकांचे → ${KON[konOf(O[2])]}`, 'युक्ती: 3 अंकांपेक्षा कमी अंतर = लघुकोन, बरोबर 3 = काटकोन, 3 ते 6 = विशालकोन'] }),
+        deg: () => O[1] === 0 && mk(R, { q: `घड्याळ (${LB[other]}) मधील काट्यांमधील लहान कोन किती अंशांचा आहे?`, a: O[2], fmt: v => v + '°', w: [O[2] + 30, O[2] - 30, 360 - O[2], O[2] + 60], step: 30,
+          steps: [`${O[0]} वाजले: काट्यांमध्ये ${O[2] / 30} अंकांचे अंतर`, `युक्ती: प्रत्येक अंतर 30° → ${O[2] / 30} × 30 = ${O[2]}°`] }),
+      };
+      return pairUp(R, fig, Q, L === 3 ? [['which', 'deg'], ['which', 'kind']] : [['which', 'kind']], '📐');
+    }
+    if (kind === 'count') {
+      const fam = R.pick(L === 1 ? ['rays', 'rays', 'tri'] : ['rays', 'tri', 'line']);
+      const k = fam === 'line' ? R.ri(1, L === 3 ? 4 : 3) : R.ri(3, L === 1 ? 4 : L === 2 ? 5 : 6);   // rays (line: rays above the line)
+      let b = '', total, apex = null, more, steps0;
+      if (fam === 'rays') {
+        const spread = R.ri(100, 165), start = R.ri(0, 175 - spread), flip = R.r() < 0.5, vy = 150, vx = 170;
+        const angs = Array.from({ length: k }, (_, i) => { const d = start + spread * i / (k - 1) + (i && i < k - 1 ? R.ri(-3, 3) : 0); return -(flip ? 180 - d : d) * Math.PI / 180; });
+        angs.forEach(a => { b += `<line x1="${vx}" y1="${vy}" x2="${(vx + 140 * Math.cos(a)).toFixed(1)}" y2="${(vy + 140 * Math.sin(a)).toFixed(1)}" stroke="#111" stroke-width="2"/>`; });
+        b += `<circle cx="${vx}" cy="${vy}" r="3" fill="#111"/><text x="${vx - 6}" y="${vy + 18}" font-size="14" ${FONT}>O</text>`;
+        total = tri2(k); more = tri2(k + 1); steps0 = `युक्ती: O मधून ${k} रेषा → लहान कोन ${k - 1} → एकूण 1 + 2 + … + ${k - 1} = ${total}`;
+      } else if (fam === 'tri') {
+        const ax = 170, ay = 12, bl = 20, br = 320, by = 150, pts = Array.from({ length: k }, (_, i) => bl + (br - bl) * (i / (k - 1)) + (i && i < k - 1 ? R.ri(-12, 12) : 0));
+        b += `<line x1="${bl}" y1="${by}" x2="${br}" y2="${by}" stroke="#111" stroke-width="2"/>`;
+        pts.forEach(x => { b += `<line x1="${ax}" y1="${ay}" x2="${x.toFixed(1)}" y2="${by}" stroke="#111" stroke-width="2"/>`; });
+        total = tri2(k) + 2 * (k - 2) + 2; apex = tri2(k); more = tri2(k + 1) + 2 * (k - 1) + 2;
+        steps0 = `युक्ती: वरच्या शिरोबिंदूजवळ ${k} रेषा → 1 + 2 + … + ${k - 1} = ${apex}; पायावरच्या मधल्या ${k - 2} बिंदूंजवळ प्रत्येकी 2 = ${2 * (k - 2)}; दोन कोपरे 2 → ${total}`;
+      } else {
+        const vx = 170, vy = 140; b += `<line x1="10" y1="${vy}" x2="330" y2="${vy}" stroke="#111" stroke-width="2"/>`;
+        for (let i = 1; i <= k; i++) { const a = -Math.PI * i / (k + 1) + R.ri(-6, 6) * Math.PI / 180; b += `<line x1="${vx}" y1="${vy}" x2="${(vx + 130 * Math.cos(a)).toFixed(1)}" y2="${(vy + 130 * Math.sin(a)).toFixed(1)}" stroke="#111" stroke-width="2"/>`; }
+        b += `<circle cx="${vx}" cy="${vy}" r="3" fill="#111"/><text x="${vx - 4}" y="${vy + 18}" font-size="14" ${FONT}>O</text>`;
+        total = tri2(k + 2) - 1; more = tri2(k + 3) - 1;
+        steps0 = `युक्ती: सरळ रेषेचे 2 भाग + ${k} किरण = ${k + 2} किरण → 1 + 2 + … + ${k + 1} = ${tri2(k + 2)}, त्यातून 1 सरळकोन वजा = ${total}`;
+      }
+      const fig = svg(340, 172, b);
+      const q1 = fam === 'line' ? 'आकृतीत सरळकोन सोडून एकूण किती कोन आहेत?' : 'आकृतीत एकूण किती कोन आहेत?';
+      const Q = {
+        total: () => mk(R, { q: q1, a: total, w: [fam === 'tri' ? apex : k - 1 + (fam === 'line' ? 2 : 0), total + 2, fam === 'line' ? total + 1 : total - 2, k * 2], steps: [steps0] }),
+        more: () => mk(R, { q: fam === 'tri' ? 'वरच्या शिरोबिंदूपासून पायापर्यंत आणखी एक रेषा काढली, तर आकृतीत एकूण किती कोन होतील?' : `O बिंदूतून आणखी एक ${fam === 'line' ? 'किरण (रेषेच्या वर)' : 'रेषा'} काढला, तर ${fam === 'line' ? 'सरळकोन सोडून ' : ''}एकूण किती कोन होतील?`, a: more, w: [total + 1, more + 1, more - 1, total + 2], steps: [`आता ${fam === 'line' ? k + 3 : k + 1} रेषा`, steps0.replace('युक्ती: ', 'आधी: '), `युक्ती: नवीन रेषा जुन्या प्रत्येक रेषेबरोबर एक नवीन कोन करते → ${more}`] }),
+        apex: () => apex && mk(R, { q: 'आकृतीत फक्त वरच्या शिरोबिंदूजवळ किती कोन आहेत?', a: apex, w: [k - 1, k, apex + 1, total], steps: [`युक्ती: ${k} रेषा एका बिंदूत → 1 + 2 + … + ${k - 1} = ${apex}`] }),
+      };
+      return pairUp(R, fig, Q, fam === 'tri' ? [['total', 'apex'], ['total', 'more']] : [['total', 'more']], '📐');
+    }
+    // types
+    const kindsAll = L === 1 ? ['acute', 'right', 'obtuse'] : ['acute', 'right', 'obtuse', 'straight'];
+    const target = R.pick(kindsAll.filter(x => x !== 'straight'));
+    const others = R.shuffle(kindsAll.filter(x => x !== target)), set = R.shuffle([target, others[0], others[1 % others.length], R.pick(others)]);
+    if (set.filter(x => x === target).length !== 1) return null;
+    const degOf = t => t === 'right' ? 90 : t === 'straight' ? 180 : t === 'acute' ? R.ri(25, 65) : R.ri(115, 155);
+    const degs = set.map(degOf);
+    let b = ''; set.forEach((t, i) => { const rot = L === 1 ? 0 : R.pick([0, 0, 15, 30, 60, 90].filter(r => r + degs[i] <= 180)); b += `<g>${angleSvg((i % 2) * 165 + 8, Math.floor(i / 2) * 110 + 4, degs[i], t === 'straight' ? 0 : rot, t)}</g><text x="${(i % 2) * 165 + 80}" y="${Math.floor(i / 2) * 110 + 100}" font-size="14" text-anchor="middle" ${FONT}>(${LB[i]})</text>`; });
+    const fig = svg(330, 222, b);
+    const ai = set.indexOf(target), cnt = set.filter(t => t === 'acute').length, oi = R.pick([0, 1, 2, 3].filter(i => i !== ai));
+    const Q = {
+      which: () => mk(R, { q: `खालील कोनांपैकी ${KON[target]} कोणता?`, a: `कोन (${LB[ai]})`, w: [0, 1, 2, 3].filter(i => i !== ai).map(i => `कोन (${LB[i]})`),
+        steps: ['युक्ती: वहीच्या कोपऱ्याएवढा = काटकोन; त्यापेक्षा निमुळता = लघुकोन; त्यापेक्षा उघडा = विशालकोन; एकाच रेषेत = सरळकोन', ...set.map((t, i) => `(${LB[i]}) ${KON[t]}`)] }),
+      count: () => mk(R, { q: 'खालील कोनांपैकी किती लघुकोन आहेत?', a: cnt, w: [cnt + 1, cnt + 2, cnt - 1 < 0 ? 4 : cnt - 1, 4 - cnt].filter(v => v !== cnt), fmt: String,
+        steps: ['युक्ती: काटकोनापेक्षा लहान (निमुळते) कोन मोजा', `लघुकोन: ${set.map((t, i) => t === 'acute' ? '(' + LB[i] + ')' : '').filter(Boolean).join(', ') || 'एकही नाही'}`] }),
+      kind: () => mk(R, { q: `कोन (${LB[oi]}) कोणत्या प्रकारचा आहे?`, a: KON[set[oi]], w: Object.values(KON).filter(k => k !== KON[set[oi]]), steps: ['युक्ती: वहीचा कोपरा ठेवून पाहा — बरोबर बसला तर काटकोन, आत राहिला तर लघुकोन, बाहेर गेला तर विशालकोन', `(${LB[oi]}) = ${KON[set[oi]]}`] }),
+    };
+    return pairUp(R, fig, Q, [['which', 'count'], ['which', 'kind']], '📐');
+  }
+  T.anglePair = { name: 'कोन — घड्याळांतील कोन, कोनांचे प्रकार, आकृतीत किती कोन (2 प्रश्न)', gen(R, L) { return angleGen(R, L, ['clocks', 'types', 'count']); } };
+  T.angleCount = { name: 'आकृतीत किती कोन (2 प्रश्न)', gen(R, L) { return angleGen(R, L, ['count']); } };
+
   // lessons (first in the list so the panel shows them)
   const add = (exam, sub, lessonStart, key) => { const g = S.GROUPS[exam] && S.GROUPS[exam][sub]; if (!g) return; const row = g.find(([l]) => l.startsWith(lessonStart)); if (row && !row[1].includes(key)) row[1].unshift(key); };
   add(4, 'गणित', 'भूमिती', 'figRect2');
@@ -1034,8 +1131,10 @@
   add(7, 'बुद्धिमत्ता', 'आकृती मोजणी', 'countPair');
   add(4, 'गणित', 'भूमिती', 'countPair');
   add(4, 'गणित', 'अपूर्णांक', 'fracPair');
+  add(4, 'गणित', 'भूमिती', 'anglePair');
+  add(4, 'बुद्धिमत्ता', 'आकृती मोजणी', 'angleCount');
   // 🔷 आकृतिबंध: its own lesson in 4थी गणित (official syllabus part, 8%)
   { const g = S.GROUPS[4] && S.GROUPS[4]['गणित']; if (g && !g.some(([l]) => l === 'आकृतिबंध')) g.push(['आकृतिबंध', ['patternPair']]); }
   // ≈ 2 places in a 50-question paper = one figure with its 2 questions
-  Object.assign(S.WEIGHT, { fracPair: 4, figRect2: 4, pictoPair: 4, clockPair: 4, circlePair: 4, cubePair: 4, countPair: 4, patternPair: 4 });
+  Object.assign(S.WEIGHT, { anglePair: 4, angleCount: 4, fracPair: 4, figRect2: 4, pictoPair: 4, clockPair: 4, circlePair: 4, cubePair: 4, countPair: 4, patternPair: 4 });
 })(this);

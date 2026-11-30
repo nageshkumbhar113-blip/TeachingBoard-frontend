@@ -479,7 +479,13 @@ const TEST_PLAYER = (() => {
       const run = window.FIG_PAIRS ? FIG_PAIRS.runs(state.questions)[state.current] : null;
       let fi = $('tp-figins');
       if (run) {
-        if (!fi) { fi = document.createElement('div'); fi.id = 'tp-figins'; fi.className = 'wk-figins'; $('tp-q-text')?.before(fi); }
+        if (!fi) {
+          fi = document.createElement('div'); fi.id = 'tp-figins'; fi.className = 'wk-figins';
+          // above the figure when the figure comes before the question text (like the paper)
+          const t = $('tp-q-text'), w = $('tp-q-image-wrap');
+          const first = w && t && (w.compareDocumentPosition(t) & Node.DOCUMENT_POSITION_FOLLOWING) ? w : t;
+          first?.before(fi);
+        }
         fi.textContent = '📐 ' + FIG_PAIRS.label(run, /english/i.test(state.quiz?.batch || '') ? 'en' : 'mr');
         fi.style.display = '';
       } else if (fi) fi.style.display = 'none';
