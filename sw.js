@@ -1,4 +1,4 @@
-const SW_VERSION = 'v341';
+const SW_VERSION = 'v342';
 const CACHE_PREFIX = 'nkseduorbit';
 const LEGACY_CACHE_PREFIX = 'teachingboard';
 const STATIC_CACHE = `${CACHE_PREFIX}-static-${SW_VERSION}`;
