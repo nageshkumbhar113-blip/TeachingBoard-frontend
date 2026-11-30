@@ -1390,6 +1390,99 @@
     const [v, t] = R.pick(TU.filter(x => x[0] !== 60)); return mk(R, { q: `${t} म्हणजे किती मिनिटे?`, a: v, w: [v + 15, v - 15, v * 2, 25, 50].filter(x => x > 0 && x !== v), fmt: x => x + ' मिनिटे', steps: [`1 तास = 60 मिनिटे`, `${t} = ${v} मिनिटे`, 'युक्ती: पाव = 60 ÷ 4 = 15, अर्धा = 30, पाऊण = 45, दीड = 60 + 30'] });
   } };
 
+  // ═════════════ A7–A10: क्रियेतील चूक (Q53), सम-विषम दोन पायऱ्या (Q34), चाके / डोकी-पाय (Q45), कोण बरोबर लिहिलं (Q38) ═════════════
+  const KIDS = ['सूरज', 'अमेय', 'सफा', 'तन्वी', 'आर्या', 'ओंकार', 'मीरा', 'कबीर', 'स्नेहा', 'यश'];
+  const GIRLS = new Set(['सफा', 'तन्वी', 'आर्या', 'मीरा', 'स्नेहा']);
+  const ne = (k, m, f) => GIRLS.has(k) ? f : m;   // ने/ली endings: "सूरजने … केला", "मीराने … केली"
+  T.opErr = { name: 'क्रियेतील चूक — ऐवजी भागले / गुणले / वजा केले, उत्तर किती ने चुकले', gen(R, L) {
+    L = L || 2;
+    const kid = R.pick(KIDS), kind = R.pick(L === 1 ? ['div', 'addsub'] : ['div', 'mul', 'addsub', 'addmul']);
+    if (kind === 'div') {
+      const pairs = L === 1 ? [[2, 4], [3, 6], [2, 8], [4, 8], [3, 9], [5, 10]] : [[6, 16], [4, 14], [3, 13], [5, 15], [6, 12], [8, 18], [4, 24], [7, 14], [9, 18]];
+      const [p, q] = R.shuffle(R.pick(pairs)), l = p * q / gcdF(p, q), N = l * R.ri(1, L === 1 ? 5 : 8);
+      if (N > (L === 1 ? 100 : 999)) return null;
+      const a = N / p, b = N / q, d = Math.abs(a - b);
+      return mk(R, { q: `${kid}ने ${N} ला ${p} ने भागण्याऐवजी चुकून ${q} ने भागले. तर ${ne(kid, 'त्याचा', 'तिचा')} भागाकार किती ने चुकला?`, a: d, w: [a, b, a + b, Math.abs(q - p)],
+        steps: [`बरोबर: ${N} ÷ ${p} = ${a}`, `चुकीचे: ${N} ÷ ${q} = ${b}`, `फरक: ${Math.max(a, b)} − ${Math.min(a, b)} = ${d}`, 'युक्ती: दोन्ही भागाकार काढा आणि मग वजा करा — भाजकांतील फरक (' + Math.abs(q - p) + ') हे उत्तर नाही'] });
+    }
+    if (kind === 'mul') {
+      const x = R.ri(1, 9), y = R.ri(1, 9); if (x === y) return null;
+      const p = 10 * x + y, q = 10 * y + x, n = R.ri(L === 3 ? 12 : 3, L === 3 ? 48 : 15), d = n * Math.abs(p - q);
+      return mk(R, { q: `${kid}ने ${n} ला ${p} ऐवजी चुकून ${q} ने गुणले. तर ${ne(kid, 'त्याचे', 'तिचे')} उत्तर बरोबर उत्तरापेक्षा किती ने ${q > p ? 'जास्त' : 'कमी'} आले?`, a: d, w: [Math.abs(p - q), n * p, n * q, d + n],
+        steps: [`बरोबर: ${n} × ${p} = ${n * p}`, `चुकीचे: ${n} × ${q} = ${n * q}`, `फरक = ${d}`, `युक्ती: फरक = ${n} × (${Math.max(p, q)} − ${Math.min(p, q)}) = ${n} × ${Math.abs(p - q)} = ${d}`] });
+    }
+    if (kind === 'addsub') {
+      const k = L === 1 ? R.ri(2, 9) * 5 : R.ri(11, 99), got = R.ri(k + 5, L === 1 ? 150 : 900), x = got + k, right = x + k;
+      return mk(R, { q: `एका संख्येत ${k} मिळवायचे होते, पण ${kid}ने चुकून ${k} वजा केले आणि उत्तर ${got} आले. तर बरोबर उत्तर किती?`, a: right, w: [x, got + k * 3, got - k, got],
+        steps: [`आधी संख्या शोधा: ${got} + ${k} = ${x}`, `बरोबर उत्तर: ${x} + ${k} = ${right}`, `युक्ती: वजा ऐवजी मिळवायचे होते → चुकीच्या उत्तरात ${k} दोनदा मिळवा: ${got} + ${2 * k} = ${right}`] });
+    }
+    const n = R.ri(6, 40), k = R.ri(3, 9), d = n * k - (n + k);
+    return mk(R, { q: `${kid}ने ${n} मध्ये ${k} मिळवण्याऐवजी ${n} ला ${k} ने गुणले. तर ${ne(kid, 'त्याचे', 'तिचे')} उत्तर किती ने जास्त आले?`, a: d, w: [n * k, n + k, d + k, d - 1],
+      steps: [`बरोबर: ${n} + ${k} = ${n + k}`, `चुकीचे: ${n} × ${k} = ${n * k}`, `फरक: ${n * k} − ${n + k} = ${d}`, 'युक्ती: दोन्ही उत्तरे काढून मोठ्यातून लहान वजा करा'] });
+  } };
+  // सम-विषम: सर्वांत मोठी / लहान k-अंकी सम / विषम संख्या, दोन पायऱ्या
+  const KW = ['', 'एक', 'दोन', 'तीन'];
+  const OE = { 'सर्वांत मोठी विषम': k => 10 ** k - 1, 'सर्वांत लहान विषम': k => k === 1 ? 1 : 10 ** (k - 1) + 1, 'सर्वांत मोठी सम': k => 10 ** k - 2, 'सर्वांत लहान सम': k => k === 1 ? 2 : 10 ** (k - 1) };
+  T.oddEven2 = { name: 'सम-विषम संख्या — दोन पायऱ्या (कवायतीच्या रांगा, बेरीज, फरक) व नियम', gen(R, L) {
+    L = L || 2;
+    const kind = R.pick(L === 1 ? ['story', 'rule'] : ['story', 'story', 'calc', 'rule']);
+    if (kind === 'rule') {
+      const R2 = [['दोन विषम संख्यांची बेरीज नेहमी सम असते', true], ['दोन सम संख्यांची बेरीज नेहमी सम असते', true], ['एक सम व एक विषम संख्येची बेरीज नेहमी विषम असते', true], ['दोन विषम संख्यांचा गुणाकार नेहमी विषम असतो', true], ['सम व विषम संख्येचा गुणाकार नेहमी सम असतो', true],
+        ['दोन विषम संख्यांची बेरीज नेहमी विषम असते', false], ['दोन सम संख्यांचा गुणाकार विषम असतो', false], ['एक सम व एक विषम संख्येची बेरीज सम असते', false], ['दोन विषम संख्यांचा गुणाकार सम असतो', false], ['0 ही विषम संख्या आहे', false], ['सम व विषम संख्येचा गुणाकार विषम असतो', false]];
+      const want = R.r() < 0.5, one = R.pick(R2.filter(r => r[1] === want)), rest = R.shuffle(R2.filter(r => r[1] !== want)).slice(0, 3);
+      return mk(R, { q: `खालीलपैकी कोणते विधान ${want ? 'बरोबर' : 'चूक'} आहे?`, a: one[0], w: rest.map(r => r[0]), steps: ['युक्ती: लहान उदाहरण घेऊन पाहा — 3 + 5 = 8 (सम), 3 × 5 = 15 (विषम), 2 × 3 = 6 (सम), 2 + 3 = 5 (विषम)', `"${one[0]}" — ${want ? 'बरोबर' : 'चूक'}`] });
+    }
+    const names = Object.keys(OE), n1 = R.pick(names), n2 = R.pick(names), k1 = R.ri(1, L === 3 ? 3 : 2), k2 = R.ri(L === 1 ? 1 : 2, L === 3 ? 3 : 2);
+    const a = OE[n1](k1), b = OE[n2](k2), d1 = `${KW[k1]} अंकी ${n1} संख्या`, d2 = `${KW[k2]} अंकी ${n2} संख्या`;
+    const flip = n => n.includes('विषम') ? n.replace('विषम', 'सम') : n.replace('सम', 'विषम'), a2 = OE[flip(n1)](k1), b2 = OE[flip(n2)](k2);
+    if (kind === 'story') {
+      if (a * b > 2000 || a < 2 || b < 2) return null;
+      const ctxs = [['संगीत कवायतीसाठी विद्यार्थी रांगेत उभे आहेत. रांगांची संख्या', 'प्रत्येक रांगेतील विद्यार्थी', 'कवायतीसाठी एकूण किती विद्यार्थी उभे आहेत?'], ['बागेत झाडांच्या ओळी लावल्या आहेत. ओळींची संख्या', 'प्रत्येक ओळीतील झाडे', 'बागेत एकूण किती झाडे आहेत?'], ['सभागृहात खुर्च्यांच्या रांगा आहेत. रांगांची संख्या', 'प्रत्येक रांगेतील खुर्च्या', 'सभागृहात एकूण किती खुर्च्या आहेत?']];
+      const [c0, c1, c2] = R.pick(ctxs);
+      return mk(R, { q: `${c0} ${d1} आहे. ${c1} ${d2} आहे. ${c2}`, a: a * b, w: [a2 * b, a * b2, a + b, a2 * b2].filter(v => v !== a * b), fmt: nf,
+        steps: [`${d1} = ${a}`, `${d2} = ${b}`, `एकूण = ${a} × ${b} = ${a * b}`, 'युक्ती: विषम संख्येचा एकक अंक 1, 3, 5, 7, 9; सम संख्येचा 0, 2, 4, 6, 8 — सर्वांत लहान 2-अंकी विषम 11, सर्वांत मोठी 2-अंकी सम 98'] });
+    }
+    const op = R.pick(['बेरीज', 'फरक']), v = op === 'बेरीज' ? a + b : Math.abs(a - b);
+    if (!v) return null;
+    return mk(R, { q: `${d1} आणि ${d2} ${op === 'फरक' ? 'यांतील फरक' : 'यांची बेरीज'} किती?`, a: v, w: [op === 'बेरीज' ? a2 + b : Math.abs(a2 - b), op === 'बेरीज' ? a + b2 : Math.abs(a - b2), op === 'बेरीज' ? Math.abs(a - b) : a + b, v + 2].filter(x => x !== v), fmt: nf,
+      steps: [`${d1} = ${a}`, `${d2} = ${b}`, `${op} = ${v}`, 'युक्ती: आधी दोन्ही संख्या स्वतंत्र लिहा, मग क्रिया करा'] });
+  } };
+  T.wheels = { name: 'चाके / डोकी-पाय — तीनचाकी-चारचाकी, सायकली-रिक्षा, कोंबड्या-शेळ्या', gen(R, L) {
+    L = L || 2;
+    const kind = R.pick(L === 3 ? ['known', 'known', 'heads'] : ['known']);
+    if (kind === 'known') {
+      const [w1, w2, n1nm, n2nm, place] = R.pick([[3, 4, 'तीनचाकी', 'चारचाकी', 'एका कंपनीच्या आवारात'], [2, 3, 'सायकली', 'तीनचाकी रिक्षा', 'एका दुकानात'], [2, 4, 'दुचाकी', 'चारचाकी', 'एका वाहनतळावर'], [3, 4, 'रिक्षा', 'मोटारी', 'एका स्टँडवर']]);
+      const askFirst = R.r() < 0.5, a = R.ri(L === 1 ? 3 : 8, L === 1 ? 12 : 30), b = R.ri(L === 1 ? 2 : 5, L === 1 ? 10 : 30), tot = a * w1 + b * w2;
+      if (!askFirst) return mk(R, { q: `${place} ${a} ${n1nm} आणि काही ${n2nm} आहेत. सर्व वाहनांची मिळून एकूण चाके ${tot} आहेत. तर ${n2nm} किती?`, a: b, w: [a * w1, tot - a * w1, (tot - a * w1) / w1 | 0, b + 2].filter(v => v !== b),
+        steps: [`${a} ${n1nm} × ${w1} चाके = ${a * w1}`, `उरलेली चाके: ${tot} − ${a * w1} = ${tot - a * w1}`, `${n2nm}: ${tot - a * w1} ÷ ${w2} = ${b}`, 'युक्ती: माहीत असलेल्या वाहनांची चाके आधी वजा करा, मग उरलेल्यांना एका वाहनाच्या चाकांनी भागा'] });
+      return mk(R, { q: `${place} ${a} ${n1nm} आणि ${b} ${n2nm} आहेत. तर एकूण चाके किती?`, a: tot, w: [(a + b) * w1, (a + b) * w2, a * w2 + b * w1, a + b].filter(v => v !== tot),
+        steps: [`${a} × ${w1} = ${a * w1}`, `${b} × ${w2} = ${b * w2}`, `एकूण ${tot}`, 'युक्ती: प्रत्येक प्रकाराची चाके वेगळी मोजा आणि मग बेरीज करा'] });
+    }
+    const H = R.ri(10, 30), g = R.ri(2, H - 2), legs = (H - g) * 2 + g * 4;
+    return mk(R, { q: `एका शेतात काही कोंबड्या व काही शेळ्या आहेत. त्यांची एकूण डोकी ${H} व एकूण पाय ${legs} आहेत. तर शेळ्या किती?`, a: g, w: [H - g, legs / 4 | 0, legs - 2 * H, g + 1].filter(v => v !== g),
+      steps: [`सगळे कोंबड्या मानले तर पाय = ${H} × 2 = ${2 * H}`, `जास्तीचे पाय = ${legs} − ${2 * H} = ${legs - 2 * H}`, `प्रत्येक शेळीला 2 पाय जास्त → ${legs - 2 * H} ÷ 2 = ${g}`, 'युक्ती: आधी सगळ्यांना 2 पाय द्या, उरलेले पाय 2-2 वाटा'] });
+  } };
+  T.whoRight = { name: 'कोण बरोबर लिहिलं? — दिलेल्या अंकांपासून संख्या, चार मुलांची उत्तरे', gen(R, L) {
+    L = L || 2;
+    const n = L === 1 ? 4 : 5, ds = R.shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9]).slice(0, n - 1).concat([0]);
+    const target = R.pick(L === 1 ? ['small', 'big'] : ['small', 'big', 'smallOdd', 'bigEven']);
+    const sorted = ds.slice().sort((a, b) => a - b), desc = ds.slice().sort((a, b) => b - a);
+    const smallest = (arr) => { const nz = arr.filter(x => x).sort((a, b) => a - b)[0], rest = arr.slice(); rest.splice(rest.indexOf(nz), 1); return [nz, ...rest.sort((a, b) => a - b)]; };
+    const best = (pool, pred, cmp) => { let b = null; const go = (pre, left) => { if (!left.length) { if (pre[0] !== 0 && pred(pre)) { const v = +pre.join(''); if (b === null || cmp(v, b)) b = v; } return; } left.forEach((x, i) => go([...pre, x], [...left.slice(0, i), ...left.slice(i + 1)])); }; go([], pool); return b; };
+    const any = () => true, odd = p => p[p.length - 1] % 2 === 1, even = p => p[p.length - 1] % 2 === 0, lt = (a, b) => a < b, gt = (a, b) => a > b;
+    const ans = target === 'small' ? best(ds, any, lt) : target === 'big' ? best(ds, any, gt) : target === 'smallOdd' ? best(ds, odd, lt) : best(ds, even, gt);
+    if (ans === null) return null;
+    const lead0 = '0' + sorted.filter(x => x).join(''), bigS = desc.join(''), smallS = smallest(ds).join('');
+    const swapLast = s => s.slice(0, -2) + s.slice(-1) + s.slice(-2, -1);
+    const wrongs = { small: [lead0, bigS, swapLast(String(ans))], big: [swapLast(String(ans)), smallS, desc.slice().reverse().join('')], smallOdd: [smallS, String(best(ds, any, lt) === ans ? swapLast(String(ans)) : best(ds, any, lt)), lead0], bigEven: [bigS === String(ans) ? swapLast(bigS) : bigS, String(best(ds, odd, gt)), swapLast(String(ans))] }[target];
+    const W = [...new Set(wrongs.map(String))].filter(s => s !== String(ans)).slice(0, 3);
+    if (W.length < 3) return null;
+    const kids = R.shuffle(KIDS).slice(0, 4), vals = R.shuffle([String(ans), ...W]), right = kids[vals.indexOf(String(ans))];
+    const what = { small: 'लहानात लहान', big: 'मोठ्यात मोठी', smallOdd: 'लहानात लहान विषम', bigEven: 'मोठ्यात मोठी सम' }[target];
+    return mk(R, { q: `${R.shuffle(ds).join(', ')} हे अंक एकदाच वापरून ${KW[n] || n} अंकी ${what} संख्या लिहायची होती. ${kids.map((k, i) => `${k}ने ${vals[i]}`).join(', ')} अशी संख्या लिहिली. तर कोणी बरोबर संख्या लिहिली?`, a: right, w: kids.filter(k => k !== right),
+      steps: [`बरोबर संख्या: ${ans}`, ...kids.map((k, i) => vals[i] === String(ans) ? `${k} — बरोबर` : `${k} — ${vals[i]} ${vals[i][0] === '0' ? '(सुरुवातीला 0 चालत नाही, ती ' + n + ' अंकी संख्या होत नाही)' : '(चूक)'}`), 'युक्ती: लहानात लहान — 0 सोडून सर्वांत लहान अंक पहिल्या जागी, मग 0, मग चढत्या क्रमाने; मोठ्यात मोठी — उतरत्या क्रमाने; विषम/सम साठी आधी एकक स्थानाचा अंक ठरवा'] });
+  } };
+
   // lessons (first in the list so the panel shows them)
   const add = (exam, sub, lessonStart, key) => { const g = S.GROUPS[exam] && S.GROUPS[exam][sub]; if (!g) return; const row = g.find(([l]) => l.startsWith(lessonStart)); if (row && !row[1].includes(key)) row[1].unshift(key); };
   add(4, 'गणित', 'भूमिती', 'figRect2');
@@ -1412,9 +1505,13 @@
   add(4, 'गणित', 'भूमिती', 'solidPair');
   add(4, 'गणित', 'वेळ', 'dayTime');
   add(4, 'गणित', 'वेळ', 'timeUnits');
+  add(4, 'गणित', 'मूलभूत क्रिया', 'opErr');
+  add(4, 'गणित', 'संख्याज्ञान', 'oddEven2');
+  add(4, 'गणित', 'संख्याज्ञान', 'whoRight');
+  add(4, 'गणित', 'व्यवहारी उदाहरणे', 'wheels');
   add(4, 'बुद्धिमत्ता', 'आकृती मोजणी', 'angleCount');
   // 🔷 आकृतिबंध: its own lesson in 4थी गणित (official syllabus part, 8%)
   { const g = S.GROUPS[4] && S.GROUPS[4]['गणित']; if (g && !g.some(([l]) => l === 'आकृतिबंध')) g.push(['आकृतिबंध', ['patternPair']]); }
   // ≈ 2 places in a 50-question paper = one figure with its 2 questions
-  Object.assign(S.WEIGHT, { dayTime: 2, timeUnits: 2, solidPair: 4, symPair: 4, anglePair: 4, angleCount: 4, fracPair: 4, figRect2: 4, pictoPair: 4, clockPair: 4, circlePair: 4, cubePair: 4, countPair: 4, patternPair: 4 });
+  Object.assign(S.WEIGHT, { opErr: 2, oddEven2: 2, whoRight: 2, wheels: 2, dayTime: 2, timeUnits: 2, solidPair: 4, symPair: 4, anglePair: 4, angleCount: 4, fracPair: 4, figRect2: 4, pictoPair: 4, clockPair: 4, circlePair: 4, cubePair: 4, countPair: 4, patternPair: 4 });
 })(this);
