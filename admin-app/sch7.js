@@ -83,6 +83,8 @@
     r7alphaPos: [[null, 'युक्ती: EJOTY (5, 10, 15, 20, 25) लक्षात ठेवा; उजवीकडून n वे = डावीकडून (27 − n) वे', 'Trick: remember EJOTY (5, 10, 15, 20, 25); n-th from the right = (27 − n)-th from the left']],
     r7triNum: [[null, 'युक्ती: n वी त्रिकोणी संख्या = n(n+1)/2 (A=1, B=3, C=6, D=10, E=15 …)', 'Trick: n-th triangular number = n(n+1)/2 (A=1, B=3, C=6, D=10, E=15 …)']],
     r7syllog: [[null, 'युक्ती: वेन आकृती काढा — "सर्व" म्हणजे वर्तुळ आत, "काही" म्हणजे छेद; जे प्रत्येक आकृतीत खरे तेच निश्चित', 'Trick: draw Venn circles — "all" means one inside the other, "some" means overlapping; only what is true in every drawing definitely follows']],
+    r7unitAnalogy: [[null, 'युक्ती: SI एकके शास्त्रज्ञांच्या नावावरून — न्यूटन (बल), ज्यूल (कार्य), वॅट (शक्ती), पास्कल (दाब), अँपिअर, ओहम, व्होल्ट; जोडीतला संबंध तोच ठेवा', 'Trick: SI units named after scientists — Newton (force), Joule (work), Watt (power), Pascal (pressure), Ampere, Ohm, Volt; keep the same relation as in the first pair']],
+    r7capital: [[null, 'युक्ती: प्रत्येक शहरापुढे मनात राज्य लिहा — जे शहर कुठल्याही राज्याची राजधानी नाही ते वेगळे (अमृतसर, नागपूर, पुणे)', 'Trick: say the state next to each city — the city that is no state’s capital is the odd one (Amritsar, Nagpur, Pune)']],
     r7headstand: [[/शीर्षासन|Shirshasana/, 'युक्ती: शीर्षासनात (पुढे वाकून डोके खाली) हात जागा बदलत नाहीत — उभा असताना जो हात जिकडे, तोच उत्तर; एकाच बाजूला दोनदा काटकोन = तोंड उलट दिशेला', 'Trick: in Shirshasana (bending forward, head down) the hands do not change sides — the direction of the hand while standing is the answer; two right angles to one side = facing the opposite way'], [null, 'युक्ती: उजवा हात = तोंडाच्या दिशेपासून घड्याळाच्या दिशेने 90°, डावा = उलट 90°; दोनदा एकाच बाजूला काटकोन = उलट दिशा', 'Trick: right hand = 90° clockwise from the facing direction, left = 90° anticlockwise; two right angles to one side = the opposite direction']],
     r7setCode: [[null, 'युक्ती: तिन्ही संकेतांत असलेला अंक/चिन्ह = तिन्ही शब्दांतील सामाईक अक्षर; फक्त दोन संकेतांत सामाईक = त्या दोन शब्दांतील दुसरे सामाईक अक्षर; उरलेले आपोआप', 'Trick: the digit/symbol in all three codes = the letter in all three words; common to only two codes = the other letter common to those two words; the rest follow']],
     r7symCalc: [[null, 'युक्ती: आधी प्रत्येक चिन्हाखाली त्याची संख्या लिहा; मग BODMAS — × व ÷ आधी (डावीकडून), नंतर + व −; उत्तराची संख्या तक्त्यात पाहून चिन्हात बदला', 'Trick: first write the number under each symbol; then BODMAS — × and ÷ first (from the left), then + and −; turn the answer back into its symbol from the table']],
@@ -745,6 +747,13 @@
   });
 
   def('m7euler', 'घनाकृती: पृष्ठे, शिरोबिंदू, कडा', (R, Lv) => {
+    if (R.r() < 0.3) {   // 2026 पेपर 1 प्र. 74: गटात न बसणारे पद (घनाकृती की सपाट आकृती)
+      const SOL = [LNG('घन', 'Cube'), LNG('इष्टिकाचिती', 'Cuboid'), LNG('प्रिझम', 'Prism'), LNG('शंकू', 'Cone'), LNG('वृत्तचिती', 'Cylinder'), LNG('गोल', 'Sphere'), LNG('पिरॅमिड', 'Pyramid')];
+      const PL = [LNG('चौरस', 'Square'), LNG('आयत', 'Rectangle'), LNG('त्रिकोण', 'Triangle'), LNG('वर्तुळ', 'Circle'), LNG('समभुज चौकोन', 'Rhombus')];
+      const flatOdd = R.r() < 0.7, three = R.shuffle(flatOdd ? SOL : PL).slice(0, 3), odd = R.pick(flatOdd ? PL : SOL);
+      return mk(R, { q: LNG(`गटात न बसणारे पद निवडा: ${R.shuffle([...three, odd]).join(', ')}`, `Select the odd term: ${R.shuffle([...three, odd]).join(', ')}`), a: odd, w: three,
+        steps: [flatOdd ? LNG(`${three.join(', ')} या घनाकृती (लांबी, रुंदी, उंची); ${odd} ही सपाट आकृती`, `${three.join(', ')} are solids (length, breadth, height); ${odd} is a flat figure`) : LNG(`${three.join(', ')} या सपाट आकृत्या; ${odd} ही घनाकृती`, `${three.join(', ')} are flat figures; ${odd} is a solid`)] });
+    }
     const s = R.pick([[LNG('इष्टिकाचिती', "cuboid"), 6, 8, 12], [LNG('त्रिकोणी प्रिझम', "triangular prism"), 5, 6, 9], [LNG('चौरसाकार पिरॅमिड', "square pyramid"), 5, 5, 8], [LNG('त्रिकोणी पिरॅमिड', "triangular pyramid"), 4, 4, 6], [LNG('पंचकोनी प्रिझम', "pentagonal prism"), 7, 10, 15]]);
     const ask = R.ri(0, 2), nm = [LNG('पृष्ठे', "faces"), LNG('शिरोबिंदू', "vertices"), LNG('कडा', "edges")][ask], v = s[1 + ask];
     const given = [0, 1, 2].filter(i => i !== ask).map(i => LNG(`${s[1 + i]} ${['पृष्ठे', 'शिरोबिंदू', 'कडा'][i]}`, `${s[1 + i]} ${['faces', 'vertices', 'edges'][i]}`)).join(LNG(' व ', " and "));
@@ -1453,6 +1462,29 @@
     return mk(R, { fig: draw(false), sfig: draw(true), q, a, w, steps: [LNG(`त्रिकोण (${T_}): ${tris.map(nmS).join(', ')}`, `Triangles (${T_}): ${tris.map(nmS).join(', ')}`), LNG(`चौकोन (${Q}): ${quads.map(nmS).join(', ')}`, `Quadrilaterals (${Q}): ${quads.map(nmS).join(', ')}`)].concat(t === 3 ? [`${Q} − ${T_} = ${Q - T_}`.replace(`${Q} − ${T_} = −`, `${T_} − ${Q} = `)] : []) });
   });
 
+  // 2026 पेपर 2 प्र. 47: Work : Joule :: Force : ? — राशी व तिचे SI एकक
+  const UNITS = () => [[LNG('कार्य', 'Work'), LNG('ज्यूल', 'Joule')], [LNG('बल', 'Force'), LNG('न्यूटन', 'Newton')], [LNG('शक्ती', 'Power'), LNG('वॅट', 'Watt')], [LNG('दाब', 'Pressure'), LNG('पास्कल', 'Pascal')],
+    [LNG('विद्युतधारा', 'Electric current'), LNG('अँपिअर', 'Ampere')], [LNG('रोध', 'Resistance'), LNG('ओहम', 'Ohm')], [LNG('विभवांतर', 'Potential difference'), LNG('व्होल्ट', 'Volt')], [LNG('वारंवारता', 'Frequency'), LNG('हर्ट्झ', 'Hertz')],
+    [LNG('लांबी', 'Length'), LNG('मीटर', 'Metre')], [LNG('वस्तुमान', 'Mass'), LNG('किलोग्रॅम', 'Kilogram')], [LNG('काल', 'Time'), LNG('सेकंद', 'Second')], [LNG('तापमान', 'Temperature'), LNG('केल्विन', 'Kelvin')]];
+  def('r7unitAnalogy', 'सहसंबंध: राशी व एकक (कार्य : ज्यूल)', (R, Lv) => {
+    const U = UNITS(), [x, y, z] = R.shuffle(U.slice()).slice(0, 3), back = Lv > 1 && R.r() < 0.35, others = R.shuffle(U.filter(u => u !== y)).slice(0, 4);
+    if (!back) return mk(R, { q: `${x[0]} : ${x[1]} :: ${y[0]} : ?`, a: y[1], w: others.map(u => u[1]).concat([LNG('डाईन', 'Dyne'), LNG('अर्ग', 'Erg')]), steps: [LNG(`${x[1]} हे ${x[0]}चे SI एकक; तसेच ${y[0]}चे SI एकक ${y[1]}`, `${x[1]} is the SI unit of ${x[0].toLowerCase()}; so the SI unit of ${y[0].toLowerCase()} is ${y[1]}`)] });
+    return mk(R, { q: `${x[0]} : ${x[1]} :: ? : ${z[1]}`, a: z[0], w: others.filter(u => u !== z).map(u => u[0]), steps: [LNG(`${z[1]} हे ${z[0]}चे SI एकक`, `${z[1]} is the SI unit of ${z[0].toLowerCase()}`)] });
+  });
+  // 2026 पेपर 2 प्र. 58: Lucknow, Jaipur, Ranchi, Amritsar — राज्यांच्या राजधान्या
+  const CAPS = () => [[LNG('महाराष्ट्र', 'Maharashtra'), LNG('मुंबई', 'Mumbai')], [LNG('उत्तर प्रदेश', 'Uttar Pradesh'), LNG('लखनौ', 'Lucknow')], [LNG('राजस्थान', 'Rajasthan'), LNG('जयपूर', 'Jaipur')], [LNG('झारखंड', 'Jharkhand'), LNG('रांची', 'Ranchi')],
+    [LNG('गुजरात', 'Gujarat'), LNG('गांधीनगर', 'Gandhinagar')], [LNG('कर्नाटक', 'Karnataka'), LNG('बंगळुरू', 'Bengaluru')], [LNG('तमिळनाडू', 'Tamil Nadu'), LNG('चेन्नई', 'Chennai')], [LNG('केरळ', 'Kerala'), LNG('तिरुवनंतपुरम', 'Thiruvananthapuram')],
+    [LNG('पश्चिम बंगाल', 'West Bengal'), LNG('कोलकाता', 'Kolkata')], [LNG('बिहार', 'Bihar'), LNG('पाटणा', 'Patna')], [LNG('मध्य प्रदेश', 'Madhya Pradesh'), LNG('भोपाळ', 'Bhopal')], [LNG('ओडिशा', 'Odisha'), LNG('भुवनेश्वर', 'Bhubaneswar')],
+    [LNG('आसाम', 'Assam'), LNG('दिसपूर', 'Dispur')], [LNG('गोवा', 'Goa'), LNG('पणजी', 'Panaji')], [LNG('हिमाचल प्रदेश', 'Himachal Pradesh'), LNG('शिमला', 'Shimla')], [LNG('उत्तराखंड', 'Uttarakhand'), LNG('डेहराडून', 'Dehradun')], [LNG('छत्तीसगड', 'Chhattisgarh'), LNG('रायपूर', 'Raipur')]];
+  const NOTCAP = () => [LNG('अमृतसर', 'Amritsar'), LNG('नागपूर', 'Nagpur'), LNG('पुणे', 'Pune'), LNG('इंदूर', 'Indore'), LNG('सुरत', 'Surat'), LNG('आग्रा', 'Agra'), LNG('वाराणसी', 'Varanasi'), LNG('कानपूर', 'Kanpur'), LNG('म्हैसूर', 'Mysuru'), LNG('उदयपूर', 'Udaipur'), LNG('नाशिक', 'Nashik')];
+  def('r7capital', 'वर्गीकरण व सहसंबंध: राज्ये व राजधान्या', (R, Lv) => {
+    const C = R.shuffle(CAPS().slice()), f = Lv === 1 ? 1 : R.ri(1, 2);
+    if (f === 1) { const three = C.slice(0, 3).map(x => x[1]), odd = R.pick(NOTCAP());
+      return mk(R, { q: LNG(`गटात न बसणारे पद निवडा: ${R.shuffle([...three, odd]).join(', ')}`, `Find the odd term: ${R.shuffle([...three, odd]).join(', ')}`), a: odd, w: three, steps: [LNG(`${C.slice(0, 3).map(x => `${x[1]} — ${x[0]}`).join('; ')} या राजधान्या; ${odd} राजधानी नाही`, `${C.slice(0, 3).map(x => `${x[1]} — ${x[0]}`).join('; ')} are state capitals; ${odd} is not`)] }); }
+    const [x, y] = C;
+    return mk(R, { q: `${x[0]} : ${x[1]} :: ${y[0]} : ?`, a: y[1], w: C.slice(2, 5).map(c => c[1]).concat(NOTCAP().slice(0, 2)), steps: [LNG(`${x[1]} ही ${x[0]}ची राजधानी; ${y[0]}ची राजधानी ${y[1]}`, `${x[1]} is the capital of ${x[0]}; the capital of ${y[0]} is ${y[1]}`)] });
+  });
+
   /* ───────────── lessons and paper weights ───────────── */
   const B = S.GROUPS[4]['बुद्धिमत्ता'];
   S.GROUPS[7] = {
@@ -1474,7 +1506,8 @@
       .concat([['घड्याळ, गुण, डोकी-पाय', ['r7clock', 'r7score', 'r7legs']], ['घन रंगवणे व अक्षरमाला', ['r7cubePaint', 'r7alphaPos', 'r7triNum']], ['विधाने व शब्द मोजणी', ['r7syllog', 'r7words']]]),
   };
   // ब्लॉक 7-4: नवे प्रकार त्या त्या धड्यात (एका धड्यात अनेक प्रकार)
-  [['सांकेतिक भाषा', ['r7setCode', 'r7symCalc']], ['दिशा', ['r7headstand']], ['मालिका', ['r7rhythm']], ['अक्षर-अंक', ['r7groupLetters']], ['सहसंबंध', ['r7pyramid']], ['आकृती मोजणी', ['r7triQuad']]]
+  [['सहसंबंध', ['r7unitAnalogy', 'r7capital']], ['दिनदर्शिका व वय', ['m7ageRatio']], ['घड्याळ, गुण, डोकी-पाय', ['m7boat']],
+   ['सांकेतिक भाषा', ['r7setCode', 'r7symCalc']], ['दिशा', ['r7headstand']], ['मालिका', ['r7rhythm']], ['अक्षर-अंक', ['r7groupLetters']], ['सहसंबंध', ['r7pyramid']], ['आकृती मोजणी', ['r7triQuad']]]
     .forEach(([l, ks]) => { const row = S.GROUPS[7]['बुद्धिमत्ता'].find(([n]) => n.startsWith(l)); if (row) ks.forEach(k => row[1].includes(k) || row[1].push(k)); });
   Object.assign(S.WEIGHT, {
     m7oddSum: 1, m7recur: 1, m7between: 1, m7numLine: 1, m7lcmOdd: 1, m7greatest: 1, m7divisible: 1, m7cycStmt: 1, m7stmt: 1, m7inverse: 1, m7index: 2, m7nested: 1, m7sqFrac: 1,
@@ -1483,5 +1516,5 @@
     m7polygon: 1, m7angles: 2, m7parallel: 1, m7triAngle: 1, m7cyclic: 2, m7pyth: 2, m7lineStmt: 1, m7quad: 1, m7sqArea: 2, m7road: 1, m7circle: 2, m7squareCircle: 1, m7eqTri: 1, m7perimCut: 1,
     m7solid: 3, m7soil: 1, m7tank: 1, m7euler: 1, m7graph: 2, m7pie: 1,
     r7clock: 2, r7score: 1, r7legs: 1, r7cubePaint: 1, r7alphaPos: 2, r7triNum: 1, r7syllog: 2, r7words: 2,
-    r7setCode: 2, r7symCalc: 1, r7headstand: 1, r7rhythm: 1, r7groupLetters: 1, r7pyramid: 2, r7triQuad: 1 });
+    r7setCode: 2, r7symCalc: 1, r7headstand: 1, r7rhythm: 1, r7groupLetters: 1, r7pyramid: 2, r7triQuad: 1, r7unitAnalogy: 1, r7capital: 1 });
 })(this);

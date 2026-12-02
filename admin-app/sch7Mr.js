@@ -526,12 +526,12 @@
 
   // प्र. 3, 7, 24, 25 (पेपर 2): अयोग्य / योग्य जोडी
   def('m7mrPairWrong', 'जोड्या: अयोग्य / योग्य जोडी ओळखा', (R, Lv) => {
-    const B = S.LANG7_B, src = R.pick(['syn', 'ant', 'idiom', 'mean', 'alank']);
-    const pairs = { syn: B.SYN7.map(([a, b]) => [a, b[0]]), ant: B.ANT7, idiom: B.IDIOM7, mean: B.MEAN7, alank: B.ALANK7 }[src];
-    const sep = src === 'ant' ? ' × ' : ' – ', nm = { syn: 'समानार्थी शब्दांची', ant: 'विरुद्धार्थी शब्दांची', idiom: 'वाक्प्रचार व त्यांचा अर्थ यानुसार', mean: 'शब्द व त्याचा अर्थ यानुसार', alank: 'आलंकारिक शब्द व त्याचा अर्थ यानुसार' }[src];
+    const B = S.LANG7_B, src = R.pick(['syn', 'ant', 'idiom', 'mean', 'alank', 'vachan']);
+    const pairs = { syn: B.SYN7.map(([a, b]) => [a, b[0]]), ant: B.ANT7, idiom: B.IDIOM7, mean: B.MEAN7, alank: B.ALANK7, vachan: B.NUM7 }[src];
+    const sep = src === 'ant' ? ' × ' : ' – ', nm = { vachan: 'वचन बदलानुसार', syn: 'समानार्थी शब्दांची', ant: 'विरुद्धार्थी शब्दांची', idiom: 'वाक्प्रचार व त्यांचा अर्थ यानुसार', mean: 'शब्द व त्याचा अर्थ यानुसार', alank: 'आलंकारिक शब्द व त्याचा अर्थ यानुसार' }[src];
     const pk = pickN(R, pairs, 5), good = pk.slice(0, 3).map(([a, b]) => a + sep + b), bad = pk[3][0] + sep + pk[4][1];
     const wrongQ = Lv === 1 || R.r() < 0.6;
-    if (wrongQ) return mk(R, { q: `${nm} अयोग्य जोडी निवडा.`, a: bad, w: good, steps: [`${pk[3][0]}${sep}${pk[3][1]} अशी जोडी हवी.`, `${Q(pk[4][1])} हा ${Q(pk[4][0])} या शब्दाचा ${src === 'ant' ? 'विरुद्धार्थी शब्द' : src === 'syn' ? 'समानार्थी शब्द' : 'अर्थ'} आहे.`] });
+    if (wrongQ) return mk(R, { q: `${nm} अयोग्य जोडी निवडा.`, a: bad, w: good, steps: [`${pk[3][0]}${sep}${pk[3][1]} अशी जोडी हवी.`, `${Q(pk[4][1])} हा ${Q(pk[4][0])} या शब्दाचा ${src === 'ant' ? 'विरुद्धार्थी शब्द' : src === 'syn' ? 'समानार्थी शब्द' : src === 'vachan' ? 'अनेकवचन' : 'अर्थ'} आहे.`] });
     const pk2 = pickN(R, pairs, 7), ok = pk2[0][0] + sep + pk2[0][1], bads = [1, 2, 3].map(i => pk2[i][0] + sep + pk2[i + 3][1]);
     return mk(R, { q: `${nm} योग्य जोडी निवडा.`, a: ok, w: bads, steps: [`${ok} ✔`] });
   });
