@@ -1821,6 +1821,71 @@
       a: ones, w: [T0 - a - b, ones + 1, ones - 1, T0 - a * 0.5], steps: [t(`अर्ध्याच्या पेट्या: ${a} × ½ = ${a * 0.5} कि.ग्रॅ.`, `Half-kg boxes: ${a} × ½ = ${a * 0.5} kg`), t(`पावच्या पेट्या: ${b} × ¼ = ${b * 0.25} कि.ग्रॅ.`, `Quarter-kg boxes: ${b} × ¼ = ${b * 0.25} kg`), t(`उरले = ${T0} − ${used} = ${ones} कि.ग्रॅ. ⇒ ${ones} पेट्या`, `Left = ${T0} − ${used} = ${ones} kg ⇒ ${ones} boxes`), t('युक्ती: दोन अर्धे = 1, चार पाव = 1 — असे जोडून पटकन मोजा', 'Trick: two halves = 1, four quarters = 1 — group them to count fast')] });
   } };
 
+  // ═════════════ B2 (2026 paper P1 Q27, 67 · P2 Q47, 54): 📅 सणांच्या तारखांवरून वार ═════════════
+  // [मराठी नाव, English, महिना 0–11, तारीख]
+  const FEST = [['स्वातंत्र्य दिन', 'Independence Day', 7, 15], ['प्रजासत्ताक दिन', 'Republic Day', 0, 26], ['महाराष्ट्र दिन', 'Maharashtra Day', 4, 1], ['गांधी जयंती', 'Gandhi Jayanti', 9, 2],
+    ['शिक्षक दिन', "Teachers' Day", 8, 5], ['बालदिन', "Children's Day", 10, 14], ['नाताळ', 'Christmas', 11, 25], ['मराठी भाषा गौरव दिन', 'Marathi Bhasha Gaurav Din', 1, 27], ['जागतिक पर्यावरण दिन', 'World Environment Day', 5, 5], ['राष्ट्रीय विज्ञान दिन', 'National Science Day', 1, 28]];
+  const MONMR = ['जानेवारी', 'फेब्रुवारी', 'मार्च', 'एप्रिल', 'मे', 'जून', 'जुलै', 'ऑगस्ट', 'सप्टेंबर', 'ऑक्टोबर', 'नोव्हेंबर', 'डिसेंबर'], MONEN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const monN = m => t(MONMR[m], MONEN[m]), dayNo = (y, m, d) => Date.UTC(y, m, d) / 864e5, mLen = (y, m) => new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+  const dateN = (m, d) => t(`${d} ${MONMR[m]}`, `${d} ${MONEN[m]}`), festN = f => t(`${f[0]} (${f[3]} ${MONMR[f[2]]})`, `${f[1]} (${f[3]} ${MONEN[f[2]]})`);
+  const WK = n => ((n % 7) + 7) % 7;
+  T.festDay = { name: 'सणांच्या तारखांवरून वार — 5 वेळा येणारे वार, दुसरा सण, वाढदिवस', gen(R, L) {
+    L = L || 2;
+    const kind = R.pick(L === 1 ? ['five', 'other'] : L === 2 ? ['five', 'notFive', 'other'] : ['notFive', 'other', 'birth']);
+    const trick = t('युक्ती: 7 दिवसांनी तोच वार येतो — फक्त 7 ने भागून उरलेले दिवस पुढे / मागे मोजा', 'Trick: the same day comes again after 7 days — divide by 7 and count only the remainder forward or back');
+    if (kind === 'five' || kind === 'notFive') {
+      const f = R.pick(FEST.filter(x => mLen(2025, x[2]) > 28)), w = R.ri(0, 6), n = mLen(2025, f[2]), first = WK(w - (f[3] - 1)), k = n - 28;
+      const five = [...Array(k).keys()].map(i => WK(first + i)), set = s => [...Array(k).keys()].map(i => dayN(WK(s + i))).join(', ');
+      const st = [t(`${f[3] - 1} दिवस मागे → 1 तारखेला ${dayN(first)}`, `${f[3] - 1} day${f[3] === 2 ? '' : 's'} back → the 1st is a ${dayN(first)}`), t(`${monN(f[2])} मध्ये ${n} दिवस: 28 दिवसांत प्रत्येक वार 4 वेळा, उरलेले ${k} दिवस 1 तारखेपासूनचे वार`, `${monN(f[2])} has ${n} days: in 28 days every day comes 4 times; the other ${k} days are the days from the 1st`), t(`5 वेळा येणारे: ${set(first)}`, `Five times: ${set(first)}`), trick];
+      if (kind === 'five') return mk(R, { q: t(`जर ${festN(f)} ${dayN(w)} असेल, तर त्याच महिन्यात कोणते वार 5 वेळा येतील?`, `If ${festN(f)} is on ${dayN(w)}, then which days will occur 5 times in the same month?`), a: set(first), w: [set(first + 1), set(first + 6), set(first + 2), set(w)], steps: st });
+      const not = [0, 1, 2, 3, 4, 5, 6].filter(d => !five.includes(d)), ans = R.pick(not);
+      return mk(R, { q: t(`जर ${festN(f)} ${dayN(w)} असेल, तर त्याच महिन्यात कोणता वार 5 वेळा येणार नाही?`, `If ${festN(f)} falls on ${dayN(w)}, then in the same month which day will not occur five times?`), a: dayN(ans), w: five.map(dayN), steps: st });
+    }
+    if (kind === 'other') {   // two festivals of the same year, the first one earlier
+      const y = R.ri(2024, 2027), [f1, f2] = R.shuffle(FEST).slice(0, 2).sort((a, b) => dayNo(y, a[2], a[3]) - dayNo(y, b[2], b[3])), w = R.ri(0, 6);
+      const d = dayNo(y, f2[2], f2[3]) - dayNo(y, f1[2], f1[3]); if (d <= 0) return null;
+      const ans = WK(w + d), leapNote = f1[2] <= 1 && f2[2] >= 2 ? t(` (${y} मध्ये फेब्रुवारी ${mLen(y, 1)} दिवसांचा)`, ` (February ${y} has ${mLen(y, 1)} days)`) : '';
+      return mk(R, { q: t(`जर ${y} मध्ये ${festN(f1)} ${dayN(w)} असेल, तर त्याच वर्षी ${festN(f2)} कोणत्या वारी येईल?`, `If ${festN(f1)} in ${y} falls on ${dayN(w)}, then on which day will ${festN(f2)} be in the same year?`), a: dayN(ans), w: [dayN(WK(ans + 1)), dayN(WK(ans - 1)), dayN(w), dayN(WK(ans + 2))],
+        steps: [t(`${dateN(f1[2], f1[3])} ते ${dateN(f2[2], f2[3])}: ${d} दिवस${leapNote}`, `${dateN(f1[2], f1[3])} to ${dateN(f2[2], f2[3])}: ${d} days${leapNote}`), t(`${d} ÷ 7 → बाकी ${d % 7}`, `${d} ÷ 7 → remainder ${d % 7}`), `${dayN(w)} + ${d % 7} = ${dayN(ans)}`, trick] });
+    }
+    // birth (P2 Q54): the k-th birthday was one day before a festival in year Y; the festival was on day w → day of birth
+    const f = R.pick(FEST.filter(x => x[3] > 1 && x[2] >= 2)), k = R.ri(2, 4), Y = R.ri(2016, 2019), w = R.ri(0, 6), kid = R.pick(KIDS);
+    const bd = dayNo(Y, f[2], f[3] - 1), born = dayNo(Y - k, f[2], f[3] - 1), back = bd - born, dBirthday = WK(w - 1), ans = WK(dBirthday - back);
+    const ORDM = ['', 'पहिला', 'दुसरा', 'तिसरा', 'चौथा'], ORDE = ['', 'first', 'second', 'third', 'fourth'];
+    const leaps = [...Array(k).keys()].map(i => Y - k + 1 + i).filter(yy => mLen(yy, 1) === 29);
+    return mk(R, { q: t(`${kidN(kid)}चा ${ORDM[k]} वाढदिवस ${Y} मध्ये ${f[0]}च्या एक दिवस आधी साजरा झाला. त्या वर्षी ${festN(f)} ${dayN(w)} होता, तर ${kidN(kid)}चा जन्म कोणत्या वारी झाला?`, `${kidN(kid)}'s ${ORDE[k]} birthday was celebrated in ${Y}, one day before ${f[1]}. If that year ${festN(f)} occurred on ${dayN(w)}, then on which day was ${kidN(kid)} born?`),
+      a: dayN(ans), w: [dayN(WK(ans + 1)), dayN(WK(ans - 1)), dayN(dBirthday), dayN(WK(dBirthday - k))],
+      steps: [t(`वाढदिवस = ${dayN(dBirthday)} (सणाच्या एक दिवस आधी)`, `Birthday = ${dayN(dBirthday)} (one day before the festival)`), t(`${k} वर्षे मागे: प्रत्येक साध्या वर्षाला 1 वार मागे, लीप वर्षाच्या फेब्रुवारीमुळे 2 वार मागे${leaps.length ? ` (${leaps.join(', ')} लीप)` : ''}`, `${k} years back: 1 day back for each ordinary year, 2 days back when a leap February comes in between${leaps.length ? ` (${leaps.join(', ')} leap)` : ''}`), t(`${Y - k} ते ${Y}: ${back} दिवस मागे → ${back} ÷ 7 बाकी ${back % 7} → ${dayN(dBirthday)} − ${back % 7} = ${dayN(ans)}`, `${Y - k} to ${Y}: ${back} days back → ${back} ÷ 7 remainder ${back % 7} → ${dayN(dBirthday)} − ${back % 7} = ${dayN(ans)}`), trick] });
+  } };
+
+  // ═════════════ B2 (2026 paper P2 Q26–28): 🧩 गटाशी जुळणारे पद — शब्द, संख्या, अक्षरजोड्या ═════════════
+  const GRPW = [[['बेडूक', 'मगर', 'खेकडा', 'कासव', 'पाणसाप'], ['Frog', 'Crocodile', 'Crab', 'Tortoise', 'Water snake'], 'पाण्यात आणि जमिनीवर दोन्हीकडे राहणारे', 'live both in water and on land'],
+    [['आंबा', 'पेरू', 'चिकू', 'डाळिंब', 'सफरचंद'], ['Mango', 'Guava', 'Chikoo', 'Pomegranate', 'Apple'], 'फळे', 'fruits'], [['वांगी', 'भेंडी', 'कोबी', 'गाजर', 'बटाटा'], ['Brinjal', 'Lady finger', 'Cabbage', 'Carrot', 'Potato'], 'भाज्या', 'vegetables'],
+    [['तबला', 'बासरी', 'सतार', 'वीणा', 'ढोलकी'], ['Tabla', 'Flute', 'Sitar', 'Veena', 'Dholki'], 'वाद्ये', 'musical instruments'], [['बुध', 'शुक्र', 'मंगळ', 'शनी', 'गुरू'], ['Mercury', 'Venus', 'Mars', 'Saturn', 'Jupiter'], 'ग्रह', 'planets'],
+    [['लोखंड', 'तांबे', 'सोने', 'चांदी', 'जस्त'], ['Iron', 'Copper', 'Gold', 'Silver', 'Zinc'], 'धातू', 'metals'], [['करवत', 'हातोडी', 'पक्कड', 'पटाशी', 'स्क्रू ड्रायव्हर'], ['Saw', 'Hammer', 'Pliers', 'Chisel', 'Screwdriver'], 'हत्यारे', 'tools'],
+    [['कावळा', 'चिमणी', 'पोपट', 'मोर', 'कबूतर'], ['Crow', 'Sparrow', 'Parrot', 'Peacock', 'Pigeon'], 'पक्षी', 'birds'], [['गुलाब', 'मोगरा', 'झेंडू', 'कमळ', 'जाई'], ['Rose', 'Mogra', 'Marigold', 'Lotus', 'Jasmine'], 'फुले', 'flowers'],
+    [['डोळा', 'कान', 'नाक', 'जीभ', 'त्वचा'], ['Eye', 'Ear', 'Nose', 'Tongue', 'Skin'], 'ज्ञानेंद्रिये', 'sense organs']];
+  T.groupMatch = { name: 'गटाशी जुळणारे पद — शब्द, संख्या, अक्षरजोड्या (एक समान संबंध)', gen(R, L) {
+    L = L || 2;
+    const kind = R.pick(L === 1 ? ['word', 'num'] : ['word', 'num', 'letter']);
+    const head = t('दिलेल्या पदांच्या गटाशी जुळणारे पद शोधा. या पदांमध्ये एक समान संबंध आहे.', 'Find the term to match the given group of terms. There is a common relation in these terms.');
+    const trick = t('युक्ती: आधी गटातील तिघांचे "समान काय?" ते एका शब्दात सांगा, मग फक्त तेच पर्यायात शोधा', 'Trick: first say in one word what the three have in common, then look for only that in the options');
+    if (kind === 'word') {
+      const gi = R.ri(0, GRPW.length - 1), G = GRPW[gi], ix = R.shuffle([0, 1, 2, 3, 4]), three = ix.slice(0, 3), ans = ix[3];
+      const w = R.shuffle(GRPW.filter((_, j) => j !== gi && !(gi === 0 && j === 0))).slice(0, 4).map(g => { const r = R.ri(0, 4); return t(g[0][r], g[1][r]); });
+      return mk(R, { q: `${head}\n${three.map(i => t(G[0][i], G[1][i])).join(', ')}`, a: t(G[0][ans], G[1][ans]), w, steps: [t(`${three.map(i => G[0][i]).join(', ')} — सर्व ${G[2]}`, `${three.map(i => G[1][i]).join(', ')} — all ${G[3]}`), t(`पर्यायांत ${G[2]} फक्त: ${G[0][ans]}`, `The only one of the ${G[3]} in the options: ${G[1][ans]}`), trick] });
+    }
+    if (kind === 'num') {
+      const k = R.pick(L === 1 ? [5, 9, 11] : [7, 11, 12, 13, 17]), lo = L === 1 ? 2 : 4, picks = R.shuffle([...Array(10).keys()].map(i => i + lo)).slice(0, 4), three = picks.slice(0, 3).map(x => x * k).sort((a, b) => b - a), ans = picks[3] * k;
+      const g3 = (x, y) => y ? g3(y, x % y) : x; if (g3(g3(picks[0], picks[1]), picks[2]) !== 1) return null;   // 110, 88, 66 would also be 'multiples of 22' — keep k the only rule
+      const w = [ans + 1, ans - 2, ans + k - 1, ans + 2, three[0] + 1].filter(x => x % k !== 0);
+      return mk(R, { q: `${head}\n${three.join(', ')}`, a: ans, w, steps: [t(`${three.map(x => `${x} = ${k} × ${x / k}`).join(', ')} — सर्व ${k} च्या पटीत`, `${three.map(x => `${x} = ${k} × ${x / k}`).join(', ')} — all multiples of ${k}`), t(`पर्यायांत ${k} ने भाग जाणारी फक्त ${ans} (= ${k} × ${ans / k})`, `The only multiple of ${k} in the options is ${ans} (= ${k} × ${ans / k})`), trick] });
+    }
+    const AB = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', g = R.ri(1, 4), pr = s => AB[s] + AB[s + g], st = R.shuffle([...Array(26 - g).keys()]).slice(0, 4), three = st.slice(0, 3).map(pr), ans = pr(st[3]);
+    const wr = [1, 2, 3, 4, 5].filter(x => x !== g).map(x => { const s = R.ri(0, 25 - x); return AB[s] + AB[s + x]; });
+    return mk(R, { q: `${head}\n${three.join(', ')}`, a: ans, w: wr, steps: [t(`प्रत्येक जोडीत दुसरे अक्षर पहिल्यापासून ${g} जागा पुढे: ${three.map(p => `${p[0]} +${g} → ${p[1]}`).join(', ')}`, `In each pair the second letter is ${g} place${g > 1 ? 's' : ''} after the first: ${three.map(p => `${p[0]} +${g} → ${p[1]}`).join(', ')}`), t(`पर्यायांत असे फक्त ${ans}`, `Only ${ans} in the options is like that`), trick] });
+  } };
+
   // lessons (first in the list so the panel shows them)
   // every type registered here speaks मराठी + English (S.lang) → Admin shows only these for an English paper
   S.EN_TYPES = S.EN_TYPES || new Set();
@@ -1852,6 +1917,9 @@
   add(4, 'गणित', 'व्यवहारी उदाहरणे', 'wheels');
   add(4, 'गणित', 'व्यवहारी उदाहरणे', 'wordStory');
   add(4, 'गणित', 'अपूर्णांक', 'fracStory');
+  add(4, 'गणित', 'वेळ व दिनदर्शिका', 'festDay');
+  add(4, 'बुद्धिमत्ता', 'दिनदर्शिका', 'festDay');
+  add(4, 'बुद्धिमत्ता', 'वर्गीकरण', 'groupMatch');
   add(4, 'बुद्धिमत्ता', 'अपूर्ण व लपलेली', 'sameFig');
   add(4, 'बुद्धिमत्ता', 'सांकेतिक भाषा', 'symTable');
   add(4, 'बुद्धिमत्ता', 'सांकेतिक भाषा', 'digitCode');
@@ -1864,5 +1932,5 @@
   for (const ex of Object.keys(S.GROUPS)) for (const [, ks] of (S.GROUPS[ex]['English'] || [])) ks.forEach(k => S.EN_TYPES.add(k));
   { const g = S.GROUPS[4] && S.GROUPS[4]['गणित']; if (g && !g.some(([l]) => l === 'आकृतिबंध')) g.push(['आकृतिबंध', ['patternPair']]); }
   // ≈ 2 places in a 50-question paper = one figure with its 2 questions
-  Object.assign(S.WEIGHT, { wordStory: 5, fracStory: 3, pictoSet: 3, sameFig: 2, symTable: 4, digitCode: 2, poemCount: 2, symSeries: 2, opErr: 2, oddEven2: 2, whoRight: 2, wheels: 2, dayTime: 2, timeUnits: 2, solidPair: 4, symPair: 4, anglePair: 4, angleCount: 4, fracPair: 4, figRect2: 4, pictoPair: 4, clockPair: 4, circlePair: 4, cubePair: 4, countPair: 4, patternPair: 4 });
+  Object.assign(S.WEIGHT, { festDay: 3, groupMatch: 3, wordStory: 5, fracStory: 3, pictoSet: 3, sameFig: 2, symTable: 4, digitCode: 2, poemCount: 2, symSeries: 2, opErr: 2, oddEven2: 2, whoRight: 2, wheels: 2, dayTime: 2, timeUnits: 2, solidPair: 4, symPair: 4, anglePair: 4, angleCount: 4, fracPair: 4, figRect2: 4, pictoPair: 4, clockPair: 4, circlePair: 4, cubePair: 4, countPair: 4, patternPair: 4 });
 })(this);
