@@ -153,4 +153,5 @@
   - `vercel.json`: manifest no-cache, packs immutable, CORS (app च्या origin साठी).
   - तपासणी: दोन वेगळ्या build मध्ये Test 1–4 तंतोतंत सारख्या; एका प्रश्नाचा मजकूर बदलला → build थांबला (त्या धड्याच्या 16 tests दाखवल्या); release → rollback → परत; browser (WebCrypto, app सारखे): खरा पॅक चालतो; पॅकचा 1 byte बदलला / शेवटी code जोडला / manifest मधील file, sha256, killed बदलले / दुसरी किल्ली → सगळे नाकारले.
   - `engine/` फोल्डर आत्ता नाही (चाचणीचे काढले); खरा पहिला पॅक P10 मध्ये build + release + push.
-- पुढे: **P2** साठा sync (stock_version + हलका public route).
+- **P2 पूर्ण (local commits, push नाही; backend + app):** sync-state मध्ये `sch_stock` (प्रत्येक इयत्तेची साठा-आवृत्ती, फक्त वापरातील batches; Admin बदलताच लगेच नवी); `GET /api/sch-stock/public?exam=` (विद्यार्थी / guest login); app: `core/engineStock.js` — आवृत्ती बदलली तरच download, phone वर साठवण, इंजिनला देणे. E2E 9/9 (जोडले → phone + इंजिन; तीच आवृत्ती → download नाही; थांबवले → गायब; login नसेल → 401). Render वर backend push P10 मध्ये, app सोबत.
+- पुढे: **P3** app loader (बांधलेली प्रत + पॅक cache + सही तपास + kill switch + SVG दाखवणे).
