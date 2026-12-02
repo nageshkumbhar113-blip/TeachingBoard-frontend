@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phone तपासणी · Nks EduOrbit</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/icons/icon-72.png">
+<style>
+  :root { --bg:#f5f6fa; --card:#fff; --ink:#1d2433; --mute:#667085; --line:#e4e7ec;
+          --ok:#12805c; --okbg:#e7f6ef; --warn:#b54708; --warnbg:#fef3e2; --bad:#c01048; --badbg:#fdeef3; --brand:#f06a1b; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0f131a; --card:#171c25; --ink:#e7eaf0; --mute:#98a2b3; --line:#2a313d;
+            --okbg:#0f2a21; --warnbg:#2c1e0c; --badbg:#2d0f1a; --ok:#4fd1a1; --warn:#fdb022; --bad:#f97099; }
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif; }
+  main { max-width:560px; margin:0 auto; padding:16px; }
+  h1 { font-size:22px; margin:8px 0 4px; }
+  .sub { color:var(--mute); margin:0 0 16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 16px; margin:0 0 12px; }
+  .row { display:flex; justify-content:space-between; align-items:flex-start; padding:8px 0; border-bottom:1px solid var(--line); }
+  .row > span:first-child { margin-right:12px; }
+  .row:last-child { border-bottom:0; }
+  .row b { text-align:right; }
+  .st-ok { color:var(--ok); } .st-warn { color:var(--warn); } .st-bad { color:var(--bad); } .st-run { color:var(--mute); }
+  .verdict { border-radius:14px; padding:16px; margin:0 0 12px; font-weight:700; font-size:18px; }
+  .v-ok { background:var(--okbg); color:var(--ok); } .v-warn { background:var(--warnbg); color:var(--warn); } .v-bad { background:var(--badbg); color:var(--bad); }
+  .verdict small { display:block; font-weight:400; font-size:15px; color:var(--ink); margin-top:4px; }
+  .fix { border-left:4px solid var(--brand); }
+  .fix h3 { margin:0 0 6px; font-size:17px; }
+  .fix p, .fix ol { margin:0 0 10px; }
+  .fix ol { padding-left:20px; }
+  .btn { display:block; width:100%; text-align:center; text-decoration:none; border:0; border-radius:12px; padding:13px 14px;
+         font:700 16px/1.2 inherit; font-family:inherit; cursor:pointer; margin:8px 0 0; }
+  .b-main { background:var(--brand); color:#fff; } .b-wa { background:#1fa855; color:#fff; } .b-ghost { background:transparent; color:var(--ink); border:1px solid var(--line); }
+  input { width:100%; font:inherit; padding:11px 12px; border-radius:10px; border:1px solid var(--line); background:var(--bg); color:var(--ink); text-transform:uppercase; }
+  .mute { color:var(--mute); font-size:14px; }
+  .bar { height:6px; background:var(--line); border-radius:6px; overflow:hidden; margin:10px 0 2px; }
+  .bar i { display:block; height:100%; width:0; background:var(--brand); transition:width .2s; }
+</style>
+</head>
+<body>
+<main>
+  <h1>🩺 Phone तपासणी</h1>
+  <p class="sub">App उघडतं पण test चालत / submit होत नाही? हे पान तुमचा phone तपासून काय करायचं ते सांगेल. (1 मिनिट)</p>
+
+  <div class="card" id="codeCard" hidden>
+    <label for="code" class="mute">Student code (असेल तर)</label>
+    <input id="code" maxlength="12" autocomplete="off" placeholder="उदा. ANK5326">
+  </div>
+
+  <button class="btn b-main" id="start">▶️ तपासणी सुरू करा</button>
+
+  <div id="out" hidden>
+    <div class="card">
+      <div class="bar"><i id="prog"></i></div>
+      <div id="rows"></div>
+    </div>
+    <div id="verdict"></div>
+    <div id="fixes"></div>
+    <div class="card" id="share" hidden>
+      <p style="margin:0 0 4px"><b>हा रिपोर्ट आम्हाला पाठवा</b></p>
+      <p class="mute" style="margin:0">म्हणजे आम्ही तुमची अडचण लगेच पाहू शकू.</p>
+      <a class="btn b-wa" id="wa" target="_blank" rel="noopener">💬 WhatsApp वर रिपोर्ट पाठवा</a>
+      <button class="btn b-ghost" id="again">🔁 पुन्हा तपासा</button>
+    </div>
+  </div>
+</main>
+
+<script>
+(function () {
+  var API = 'https://teachingboard-backend.onrender.com/api';
+  var WA = '918390484545';
+  var WEBVIEW = 'https://play.google.com/store/apps/details?id=com.google.android.webview';
+  var CHROME = 'https://play.google.com/store/apps/details?id=com.android.chrome';
+  var $ = function (id) { return document.getElementById(id); };
+  var q = new URLSearchParams(location.search);
+  var code = (q.get('c') || q.get('code') || '').trim().toUpperCase().slice(0, 12);
+  if (!code) $('codeCard').hidden = false;
+
+  var ua = navigator.userAgent || '';
+  var chrome = +((ua.match(/Chrome\/(\d+)/) || [])[1] || 0);
+  var android = (ua.match(/Android\s([\d.]+)/) || [])[1] || '';
+  var model = ((ua.match(/Android[^;)]*;\s*([^;)]+?)(?:\sBuild|\)|;)/) || [])[1] || '').trim();
+  var report = { checks: {}, issues: [] };
+  var rowsEl, total = 9, done = 0;
+
+  function row(label) {
+    var r = document.createElement('div'); r.className = 'row';
+    r.innerHTML = '<span></span><b class="st-run">तपासत आहे…</b>';
+    r.firstChild.textContent = label; rowsEl.appendChild(r);
+    return function (state, text) {
+      r.lastChild.className = 'st-' + state; r.lastChild.textContent = text;
+      done++; $('prog').style.width = Math.round(done / total * 100) + '%';
+    };
+  }
+  function issue(k) { if (report.issues.indexOf(k) < 0) report.issues.push(k); }
+  function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  function timeout(p, ms) { return Promise.race([p, wait(ms).then(function () { throw new Error('timeout'); })]); }
+
+  async function run() {
+    var c = ($('code').value || '').trim().toUpperCase(); if (c) code = c;
+    $('start').hidden = true; $('codeCard').hidden = true; $('out').hidden = false; $('share').hidden = true;
+    rowsEl = $('rows'); rowsEl.innerHTML = ''; $('verdict').innerHTML = ''; $('fixes').innerHTML = '';
+    report = { checks: {}, issues: [] }; done = 0; $('prog').style.width = '0';
+
+    // 1. Android
+    var s = row('Android version');
+    var av = parseFloat(android) || 0;
+    report.checks.android = android || '?';
+    if (!android) s('warn', 'कळलं नाही');
+    else if (av < 8) { s('bad', 'Android ' + android + ' (खूप जुना)'); issue('old_android'); }
+    else s('ok', 'Android ' + android);
+
+    // 2. Chrome / WebView engine
+    s = row('Chrome / WebView version');
+    report.checks.chrome = chrome;
+    if (!chrome) s('warn', 'कळलं नाही');
+    else if (chrome < 100) { s('bad', chrome + ' — खूप जुनं'); issue('old_chrome'); }
+    else if (chrome < 125) { s('warn', chrome + ' — जुनं'); issue('aging_chrome'); }
+    else s('ok', chrome + ' ✓');
+    if (/;\s*wv\)/.test(ua)) report.checks.inApp = true;
+
+    // 3. Storage on this phone (app keeps login + tests here)
+    s = row('Phone storage (login ठेवण्यासाठी)');
+    try { localStorage.setItem('_chk', '1'); localStorage.removeItem('_chk'); s('ok', 'चालतं'); report.checks.ls = true; }
+    catch (e) { s('bad', 'चालत नाही'); issue('no_storage'); report.checks.ls = false; }
+
+    // 4. Offline database (tests are saved here before sending)
+    s = row('Offline database (tests साठी)');
+    try {
+      await timeout(new Promise(function (res, rej) {
+        var r = indexedDB.open('_chk_db', 1);
+        r.onsuccess = function () { r.result.close(); try { indexedDB.deleteDatabase('_chk_db'); } catch (e) {} res(); };
+        r.onerror = function () { rej(r.error); };
+      }), 6000);
+      s('ok', 'चालतं'); report.checks.idb = true;
+    } catch (e) { s('bad', 'चालत नाही'); issue('no_idb'); report.checks.idb = false; }
+
+    // 5. Free space
+    s = row('मोकळी जागा');
+    try {
+      var est = navigator.storage && navigator.storage.estimate ? await navigator.storage.estimate() : null;
+      var mb = est && est.quota ? Math.round((est.quota - (est.usage || 0)) / 1048576) : -1;
+      report.checks.freeMB = mb;
+      if (mb < 0) s('ok', '—');
+      else if (mb < 150) { s('warn', 'कमी (' + mb + ' MB)'); issue('low_space'); }
+      else s('ok', mb > 2048 ? 'पुरेशी' : mb + ' MB');
+    } catch (e) { s('ok', '—'); }
+
+    // 6. Server reachable + speed
+    s = row('Server शी संपर्क');
+    var serverTs = 0, t0 = Date.now();
+    try {
+      var r = await timeout(fetch(API + '/health', { cache: 'no-store' }), 45000);
+      var j = await r.json(); serverTs = j.ts || 0;
+      var ms = Date.now() - t0; report.checks.pingMs = ms;
+      if (ms > 8000) { s('warn', 'हळू (' + Math.round(ms / 1000) + ' sec)'); issue('slow_net'); }
+      else s('ok', 'चालतो (' + (ms < 1000 ? ms + ' ms' : (ms / 1000).toFixed(1) + ' sec') + ')');
+    } catch (e) { s('bad', 'होत नाही'); issue('no_server'); report.checks.pingMs = -1; }
+
+    // 7. Phone clock
+    s = row('Phone मधली वेळ / तारीख');
+    if (!serverTs) s('warn', 'तपासता आली नाही');
+    else {
+      var diff = Math.round((Date.now() - serverTs) / 60000); report.checks.clockMin = diff;
+      if (Math.abs(diff) > 10) { s('bad', 'चुकीची (' + (diff > 0 ? '+' : '') + diff + ' मिनिटं)'); issue('clock'); }
+      else s('ok', 'बरोबर');
+    }
+
+    // 8. The app's real code: does every file of the student app run on this phone?
+    s = row('App चा code या phone वर चालतो का');
+    try {
+      var html = await (await timeout(fetch('/student-app/index.html', { cache: 'no-store' }), 20000)).text();
+      var base = new URL('/student-app/index.html', location.href);
+      var srcs = [], m, re = /<script[^>]+src="([^"]+)"/g;
+      while ((m = re.exec(html))) if (!/katex/.test(m[1])) srcs.push(new URL(m[1], base).href);
+      var bad = [];
+      for (var i = 0; i < srcs.length; i++) {
+        try {
+          var js = await (await timeout(fetch(srcs[i]), 20000)).text();
+          new Function(js);   // only reads the code (does not run it): a SyntaxError = this phone cannot run that file
+        } catch (e) {
+          if (e && e.name === 'SyntaxError') bad.push(srcs[i].split('/').pop() + ': ' + String(e.message).slice(0, 60));
+        }
+      }
+      report.checks.files = srcs.length;
+      if (bad.length) { s('bad', bad.length + ' files चालत नाहीत'); issue('code_fails'); report.checks.badFiles = bad.slice(0, 5).join(' | '); }
+      else if (!srcs.length) s('warn', 'तपासता आलं नाही');
+      else s('ok', 'सगळं चालतं (' + srcs.length + ' files)');
+    } catch (e) { s('warn', 'तपासता आलं नाही'); }
+
+    // 9. Sending a result (same way a test submit goes)
+    s = row('Test result पाठवता येतो का');
+    var verdict = report.issues.some(function (k) { return ['old_android', 'old_chrome', 'no_storage', 'no_idb', 'no_server', 'clock', 'code_fails'].indexOf(k) >= 0; }) ? 'bad'
+                : report.issues.length ? 'warn' : 'ok';
+    var rid = '';
+    try {
+      var pr = await timeout(fetch(API + '/help/diag', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ code: code, ua: ua, chrome: chrome, android: android, model: model, verdict: verdict, issues: report.issues, checks: report.checks })
+      }), 30000);
+      var pj = await pr.json(); rid = pj.id || '';
+      if (pj.ok) s('ok', 'हो ✓'); else { s('bad', 'नाही'); issue('no_post'); verdict = 'bad'; }
+    } catch (e) { s('bad', 'नाही'); issue('no_post'); verdict = 'bad'; }
+
+    show(verdict, rid);
+  }
+
+  function fixCard(title, body, links) {
+    var d = document.createElement('div'); d.className = 'card fix';
+    d.innerHTML = '<h3></h3>' + body;
+    d.firstChild.textContent = title;
+    (links || []).forEach(function (l) {
+      var a = document.createElement('a'); a.className = 'btn ' + (l[2] || 'b-main'); a.href = l[1]; a.target = '_blank'; a.rel = 'noopener'; a.textContent = l[0];
+      d.appendChild(a);
+    });
+    $('fixes').appendChild(d);
+  }
+
+  function show(verdict, rid) {
+    var I = report.issues, has = function (k) { return I.indexOf(k) >= 0; };
+    var v = $('verdict');
+    var head = verdict === 'ok' ? ['✅ Phone ठीक आहे', 'खालच्या 3 सोप्या गोष्टी करून app पुन्हा वापरा.']
+             : verdict === 'warn' ? ['⚠️ थोडी अडचण आहे', 'खाली दिलेलं करा — मग app नीट चालेल.']
+             : ['❌ अडचण सापडली', 'खाली दिलेला उपाय क्रमाने करा.'];
+    v.innerHTML = '<div class="verdict v-' + verdict + '"></div>';
+    v.firstChild.innerHTML = head[0] + '<small></small>'; v.firstChild.lastChild.textContent = head[1];
+
+    if (has('old_chrome') || has('aging_chrome') || has('code_fails')) {
+      fixCard('1️⃣ Android System WebView आणि Chrome update करा',
+        '<p>App आतून "Android System WebView" वापरतं. ते जुनं असलं की test उघडते पण submit होत नाही.</p>' +
+        '<ol><li>खालचं पहिलं बटण दाबा → Play Store मध्ये <b>Update</b> दाबा.</li><li>दुसरं बटण दाबा → Chrome <b>Update</b>.</li>' +
+        '<li>"Update" ऐवजी फक्त "Open" दिसलं तर ते आधीच नवीन आहे.</li><li>Phone <b>restart</b> करा आणि app उघडा.</li></ol>',
+        [['⬆️ Android System WebView update', WEBVIEW], ['⬆️ Chrome update', CHROME, 'b-ghost']]);
+    }
+    if (has('old_android')) {
+      fixCard('📱 Phone चं Android खूप जुनं आहे',
+        '<p>या Android वर नवीन WebView मिळत नाही. शक्य असेल तर Settings → System → <b>Software update</b> करा, नाहीतर घरातला दुसरा (नवीन) phone वापरा — त्याच code आणि PIN ने login होईल.</p>');
+    }
+    if (has('clock')) {
+      fixCard('🕒 Phone ची वेळ / तारीख चुकीची आहे',
+        '<ol><li>Settings → <b>Date &amp; time</b> (किंवा Additional settings → Date &amp; time).</li><li><b>Automatic date &amp; time</b> आणि <b>Automatic time zone</b> चालू करा.</li><li>App बंद करून पुन्हा उघडा.</li></ol>');
+    }
+    if (has('no_server') || has('no_post') || has('slow_net')) {
+      fixCard('📶 Internet ची अडचण',
+        '<ol><li>Mobile data / Wi-Fi बंद करून पुन्हा चालू करा, किंवा दुसरं नेटवर्क वापरा.</li><li><b>Data saver</b> बंद करा (Settings → SIM / Mobile network → Data saver).</li><li>पहिल्यांदा server उठायला 1 मिनिट लागू शकतो — 1 मिनिटाने पुन्हा तपासा.</li></ol>');
+    }
+    if (has('no_storage') || has('no_idb') || has('low_space')) {
+      fixCard('💾 Phone मध्ये जागा / storage',
+        '<ol><li>Gallery / WhatsApp मधले नको असलेले videos काढून <b>जागा मोकळी</b> करा (कमीत कमी 500 MB).</li><li>Phone restart करा.</li></ol>');
+    }
+    fixCard((verdict === 'ok' ? '' : '➕ ') + 'App साठी 3 सोप्या गोष्टी',
+      '<ol><li>Settings → Apps → <b>Nks EduOrbit</b> → Storage → <b>Clear cache</b> (Clear data नको).</li>' +
+      '<li>त्याच पानावर Battery saver → <b>No restrictions</b> निवडा.</li>' +
+      '<li>App पूर्ण बंद करा (recent मधून swipe) आणि पुन्हा उघडा. Test submit करताना internet चालू ठेवा.</li></ol>' +
+      '<p class="mute">तरी अडचण आली तर खालून रिपोर्ट पाठवा.</p>');
+
+    var lines = ['🩺 Phone तपासणी' + (code ? ' – ' + code : ''),
+      'Android ' + (android || '?') + ' · Chrome ' + (chrome || '?') + (model ? ' · ' + model : ''),
+      'निकाल: ' + verdict.toUpperCase() + (I.length ? ' (' + I.join(', ') + ')' : ''),
+      rid ? 'ID ' + rid : ''];
+    $('wa').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(lines.filter(Boolean).join('\n'));
+    $('share').hidden = false;
+  }
+
+  $('start').addEventListener('click', run);
+  $('again').addEventListener('click', run);
+})();
+</script>
+</body>
+</html>
