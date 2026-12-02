@@ -2064,6 +2064,36 @@
       steps: [t(`क्रम (उंच → ठेंगणी): ${[A, B, C, D].map(n).join(' > ')}`, `Order (tall → short): ${[A, B, C, D].map(n).join(' > ')}`), t('युक्ती: "पण … पेक्षा उंच नाही" म्हणजे ती त्या व्यक्तीच्या खाली येते', 'Trick: "but not taller than …" means she comes below that person')] });
   } };
 
+  // ═════════════ 7-1 (7वी 2026 पेपर 1 प्र. 42, 54, 72) ═════════════
+  T.m7lossTimes = { name: 'नफा-तोटा: एका किमतीला तोटा = दुसऱ्या किमतीला नफ्याच्या k पट (प्र. 42 सारखे)', gen(R, L) {
+    L = L || 2;
+    const k = R.pick(L === 1 ? [2, 3] : [3, 4, 5]), CP = R.ri(30, 150), p = R.ri(2, 12), S2 = CP + p, S1 = CP - k * p;
+    if (S1 <= 0) return null;
+    const rs = v => t(`${v} रुपये`, `Rs. ${v}`), KM = ['', '', 'दुप्पट', 'तिप्पट', 'चौपट', 'पाचपट'], KE = ['', '', 'twice', 'three times', 'four times', 'five times'];
+    return mk(R, { q: t(`एक वस्तू ${S1} रुपयांना विकल्यामुळे होणारा तोटा, ती वस्तू ${S2} रुपयांना विकल्यामुळे होणाऱ्या नफ्याच्या ${KM[k]} आहे. तर वस्तूची खरेदी किंमत किती?`, `If an item is sold for Rs. ${S1}, the loss incurred is ${KE[k]} the profit gained by selling the same item at Rs. ${S2}. What is the cost price of the item?`),
+      a: CP, fmt: rs, w: [Math.round((S1 + S2) / 2), CP + k, CP - k, Math.round((S1 + k * S2) / (k + 1)) + 1, S2 - p * 2],
+      steps: [t(`खरेदी = x मानू: तोटा = x − ${S1}, नफा = ${S2} − x`, `Let cost price = x: loss = x − ${S1}, profit = ${S2} − x`), `x − ${S1} = ${k}(${S2} − x) ⇒ ${k + 1}x = ${S1 + k * S2} ⇒ x = ${CP}`, t(`तपासा: तोटा ${CP - S1}, नफा ${S2 - CP} — ${KM[k]} ✔`, `Check: loss ${CP - S1}, profit ${S2 - CP} — ${KE[k]} ✔`), t('युक्ती: खरेदी किंमत दोन्ही विक्री किमतींच्या मध्ये असते; (k × मोठी किंमत + लहान किंमत) ÷ (k + 1)', 'Trick: the cost price lies between the two selling prices; (k × bigger price + smaller price) ÷ (k + 1)')] });
+  } };
+
+  T.m7intDiff = { name: 'नैसर्गिक, पूर्ण व पूर्णांक संख्या — सर्वात लहान/मोठी (प्र. 54 सारखे)', gen(R) {
+    const F = [[t('सर्वात लहान नैसर्गिक संख्या', 'smallest natural number'), 1], [t('सर्वात लहान पूर्ण संख्या', 'smallest whole number'), 0], [t('सर्वात मोठी ऋण पूर्णांक संख्या', 'greatest negative integer'), -1], [t('सर्वात लहान धन पूर्णांक संख्या', 'smallest positive integer'), 1], [t('सर्वात लहान दोन अंकी नैसर्गिक संख्या', 'smallest two-digit natural number'), 10], [t('सर्वात मोठी दोन अंकी ऋण पूर्णांक संख्या', 'greatest two-digit negative integer'), -10]];
+    const [a, b] = R.shuffle(F).slice(0, 2), op = R.pick(['diff', 'sum', 'prod']), v = op === 'diff' ? Math.abs(a[1] - b[1]) : op === 'sum' ? a[1] + b[1] : a[1] * b[1];
+    const OPM = { diff: 'फरक', sum: 'बेरीज', prod: 'गुणाकार' }, OPE = { diff: 'difference', sum: 'sum', prod: 'product' };
+    return mk(R, { q: t(`${a[0]} व ${b[0]} यांच्यातील ${OPM[op]} किती?`, `What is the ${OPE[op]} of the ${a[0]} and the ${b[0]}?`), a: String(v), w: [String(v + 1), String(v - 1), String(-v), String(v + 2), '0'].filter(x => x !== String(v)),
+      steps: [`${a[0]} = ${a[1]}, ${b[0]} = ${b[1]}`, `${OPE[op] === 'difference' ? `|${a[1]} − (${b[1]})|` : op === 'sum' ? `${a[1]} + (${b[1]})` : `${a[1]} × (${b[1]})`} = ${v}`, t('युक्ती: नैसर्गिक संख्या 1 पासून, पूर्ण संख्या 0 पासून; सर्वात मोठी ऋण पूर्णांक संख्या −1', 'Trick: natural numbers start at 1, whole numbers at 0; the greatest negative integer is −1')] });
+  } };
+
+  T.m7midSquare = { name: 'चौरसाच्या बाजूंचे मध्यबिंदू जोडून बनणारा चौरस (प्र. 72 सारखे)', gen(R, L) {
+    L = L || 2;
+    const s = R.pick([10, 12, 14, 16, 20, 24, 30, 40]), A = s * s, ask = R.pick(L === 1 ? ['inner'] : ['inner', 'outer', 'side']);
+    const fig = svg(150, 150, `<rect x="15" y="15" width="120" height="120" fill="#fff" stroke="#111" stroke-width="2"/><path d="M75,15 L135,75 L75,135 L15,75 Z" fill="#dbeafe" stroke="#1e3a8a" stroke-width="2"/>${[['P', 6, 12], ['Q', 138, 12], ['R', 138, 146], ['S', 6, 146], ['A', 70, 11], ['B', 139, 79], ['C', 70, 148], ['D', 3, 79]].map(([l, x, y]) => `<text x="${x}" y="${y}" font-size="12" font-family="Arial">${l}</text>`).join('')}`);
+    const SQ = v => t(`${v} चौ.सेमी`, `${v} sq.cm.`);
+    const st = [t('मध्यबिंदू जोडून बनलेल्या चौरसाचे क्षेत्रफळ = मोठ्या चौरसाच्या क्षेत्रफळाच्या निम्मे', 'The square formed by joining the midpoints has half the area of the big square'), t('युक्ती: आतील चौरस मोठ्या चौरसाचे 4 कोपऱ्यातील त्रिकोण कापून उरतो — ते त्रिकोण मिळून बरोबर निम्मा भाग', 'Trick: the inner square is what is left after cutting the 4 corner triangles — together they are exactly half')];
+    if (ask === 'inner') return mk(R, { fig, q: t(`आकृतीत चौरस PQRS चे क्षेत्रफळ ${A} चौ.सेमी आहे. त्याच्या बाजूंचे मध्यबिंदू जोडून बनलेल्या चौरस ABCD चे क्षेत्रफळ किती?`, `In the figure, the area of square PQRS is ${A} sq.cm. What is the area of square ABCD formed by joining the midpoints of the sides of PQRS?`), a: A / 2, fmt: SQ, w: [A, A / 4, (A * 2) / 3, A / 2 + s], steps: [`${A} ÷ 2 = ${A / 2}`, ...st] });
+    if (ask === 'outer') return mk(R, { fig, q: t(`आकृतीत मध्यबिंदू जोडून बनलेल्या चौरस ABCD चे क्षेत्रफळ ${A / 2} चौ.सेमी आहे. तर चौरस PQRS चे क्षेत्रफळ किती?`, `In the figure, the area of square ABCD formed by joining the midpoints is ${A / 2} sq.cm. What is the area of square PQRS?`), a: A, fmt: SQ, w: [A / 4, A / 2 + 2 * s, 2 * A, A + s], steps: [`${A / 2} × 2 = ${A}`, ...st] });
+    return mk(R, { fig, q: t(`आकृतीत चौरस PQRS ची बाजू ${s} सेमी आहे. मध्यबिंदू जोडून बनलेल्या चौरस ABCD चे क्षेत्रफळ किती?`, `In the figure, the side of square PQRS is ${s} cm. What is the area of square ABCD formed by joining the midpoints?`), a: A / 2, fmt: SQ, w: [A, A / 4, s * 2, A / 2 + s], steps: [`PQRS = ${s} × ${s} = ${A}`, `${A} ÷ 2 = ${A / 2}`, ...st] });
+  } };
+
   // lessons (first in the list so the panel shows them)
   // every type registered here speaks मराठी + English (S.lang) → Admin shows only these for an English paper
   S.EN_TYPES = S.EN_TYPES || new Set();
@@ -2112,6 +2142,22 @@
   add(4, 'बुद्धिमत्ता', 'दिशा', 'compare2');
   add(4, 'बुद्धिमत्ता', 'मालिका', 'seriesDown');
   add(4, 'बुद्धिमत्ता', 'मालिका', 'wrongAlt');
+  // 7वी (2026 पेपर): 4थीसाठी बनवलेले प्रकार 7वीलाही लागू + 7-1 चे नवे
+  add(7, 'गणित', 'शेकडेवारी', 'm7lossTimes');
+  add(7, 'गणित', 'संख्याज्ञान', 'm7intDiff');
+  add(7, 'गणित', 'क्षेत्रफळ', 'm7midSquare');
+  add(7, 'बुद्धिमत्ता', 'मालिका', 'symSeries');
+  add(7, 'बुद्धिमत्ता', 'मालिका', 'seriesDown');
+  add(7, 'बुद्धिमत्ता', 'मालिका', 'wrongAlt');
+  add(7, 'बुद्धिमत्ता', 'वर्गीकरण', 'groupMatch');
+  add(7, 'बुद्धिमत्ता', 'दिनदर्शिका', 'festDay');
+  add(7, 'बुद्धिमत्ता', 'अक्षर-अंक मोजणी', 'alphaWord');
+  add(7, 'बुद्धिमत्ता', 'अक्षर-अंक मोजणी', 'pairCond');
+  add(7, 'बुद्धिमत्ता', 'अक्षर-अंक मोजणी', 'letterFreq');
+  add(7, 'बुद्धिमत्ता', 'दिशा', 'compare2');
+  add(7, 'बुद्धिमत्ता', 'दिशा', 'poles');
+  add(7, 'बुद्धिमत्ता', 'सांकेतिक भाषा', 'symTable');
+  add(7, 'बुद्धिमत्ता', 'सांकेतिक भाषा', 'digitCode');
   add(4, 'बुद्धिमत्ता', 'अपूर्ण व लपलेली', 'sameFig');
   add(4, 'बुद्धिमत्ता', 'सांकेतिक भाषा', 'symTable');
   add(4, 'बुद्धिमत्ता', 'सांकेतिक भाषा', 'digitCode');
@@ -2124,5 +2170,5 @@
   for (const ex of Object.keys(S.GROUPS)) for (const [, ks] of (S.GROUPS[ex]['English'] || [])) ks.forEach(k => S.EN_TYPES.add(k));
   { const g = S.GROUPS[4] && S.GROUPS[4]['गणित']; if (g && !g.some(([l]) => l === 'आकृतिबंध')) g.push(['आकृतिबंध', ['patternPair']]); }
   // ≈ 2 places in a 50-question paper = one figure with its 2 questions
-  Object.assign(S.WEIGHT, { pairCond: 1, letterFreq: 1, alphaWord: 1, poles: 1, compare2: 1, seriesDown: 1, wrongAlt: 1, numWords: 1, expandMix: 1, orderPick: 2, digitCmp: 2, sqStory: 1, next3: 1, notesQuire: 2, festDay: 3, groupMatch: 3, wordStory: 5, fracStory: 3, pictoSet: 3, sameFig: 2, symTable: 4, digitCode: 2, poemCount: 2, symSeries: 2, opErr: 2, oddEven2: 2, whoRight: 2, wheels: 2, dayTime: 2, timeUnits: 2, solidPair: 4, symPair: 4, anglePair: 4, angleCount: 4, fracPair: 4, figRect2: 4, pictoPair: 4, clockPair: 4, circlePair: 4, cubePair: 4, countPair: 4, patternPair: 4 });
+  Object.assign(S.WEIGHT, { m7lossTimes: 1, m7intDiff: 1, m7midSquare: 1, pairCond: 1, letterFreq: 1, alphaWord: 1, poles: 1, compare2: 1, seriesDown: 1, wrongAlt: 1, numWords: 1, expandMix: 1, orderPick: 2, digitCmp: 2, sqStory: 1, next3: 1, notesQuire: 2, festDay: 3, groupMatch: 3, wordStory: 5, fracStory: 3, pictoSet: 3, sameFig: 2, symTable: 4, digitCode: 2, poemCount: 2, symSeries: 2, opErr: 2, oddEven2: 2, whoRight: 2, wheels: 2, dayTime: 2, timeUnits: 2, solidPair: 4, symPair: 4, anglePair: 4, angleCount: 4, fracPair: 4, figRect2: 4, pictoPair: 4, clockPair: 4, circlePair: 4, cubePair: 4, countPair: 4, patternPair: 4 });
 })(this);
