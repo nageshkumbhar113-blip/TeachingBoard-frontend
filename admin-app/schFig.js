@@ -1459,6 +1459,7 @@
   // ═════════════ A7–A10: क्रियेतील चूक (Q53), सम-विषम दोन पायऱ्या (Q34), चाके / डोकी-पाय (Q45), कोण बरोबर लिहिलं (Q38) · मराठी + English ═════════════
   const KIDS = [['सूरज', 'Suraj', 0], ['अमेय', 'Ameya', 0], ['सफा', 'Safa', 1], ['तन्वी', 'Tanvi', 1], ['आर्या', 'Arya', 1], ['ओंकार', 'Omkar', 0], ['मीरा', 'Meera', 1], ['कबीर', 'Kabir', 0], ['स्नेहा', 'Sneha', 1], ['यश', 'Yash', 0]];
   const kidN = k => t(k[0], k[1]), his = (k, mrM, mrF) => t(k[2] ? mrF : mrM, k[2] ? 'her' : 'his');
+  const gp = (k, m, f) => k[2] ? f : m;   // inside an English sentence: he/she, him/her
   T.opErr = { name: 'क्रियेतील चूक — ऐवजी भागले / गुणले / वजा केले, उत्तर किती ने चुकले', gen(R, L) {
     L = L || 2;
     const K = R.pick(KIDS), kid = kidN(K), kind = R.pick(L === 1 ? ['div', 'addsub'] : ['div', 'mul', 'addsub', 'addmul']);
@@ -1771,7 +1772,7 @@
     }
     if (k === 'mulAdd') {
       const b = R.ri(L === 1 ? 6 : 12, L === 1 ? 12 : 25), e = R.ri(10, 24), r = R.ri(1, e - 1), N = b * e + r;
-      return mk(R, { q: t(`${nm}ने ${b} पेट्यांत प्रत्येकी ${e} आंबे भरले. ${his(kid, 'त्याच्याकडे', 'तिच्याकडे')} ${r} आंबे उरले. तर ${his(kid, 'त्याच्याकडे', 'तिच्याकडे')} एकूण किती आंबे होते?`, `${nm} filled ${b} boxes with ${e} mangoes in each box. ${r} mangoes remained with ${his(kid, 'him', 'her')}. How many mangoes did ${nm} have?`),
+      return mk(R, { q: t(`${nm}ने ${b} पेट्यांत प्रत्येकी ${e} आंबे भरले. ${his(kid, 'त्याच्याकडे', 'तिच्याकडे')} ${r} आंबे उरले. तर ${his(kid, 'त्याच्याकडे', 'तिच्याकडे')} एकूण किती आंबे होते?`, `${nm} filled ${b} boxes with ${e} mangoes in each box. ${r} mangoes remained with ${gp(kid, 'him', 'her')}. How many mangoes did ${nm} have?`),
         a: N, w: [b * e, N + r, b * e - r, b + e + r], steps: [`${b} × ${e} = ${b * e}`, `${b * e} + ${r} = ${N}`, t('युक्ती: भरलेले = पेट्या × प्रत्येकी; उरलेले नेहमी मिळवायचे', 'Trick: filled = boxes × each; always add what remained')] });
     }
     if (k === 'mulSub') {
@@ -1784,7 +1785,7 @@
       const note = R.pick([500, 500, 1000]), c = R.pick([50, 100]), q = R.ri(2, 3), p = R.pick([75, 125, 150, 175, 225, 250].filter(x => x * q < note && (note - x * q) % c === 0));
       if (!p) return null;
       const back = (note - p * q) / c;
-      return mk(R, { q: t(`${nm}ने गणित प्रावीण्य परीक्षेची ${q} पुस्तके प्रत्येकी ${rsx(p)} ला घेतली. ${his(kid, 'त्याने', 'तिने')} दुकानदाराला ${rsx(note)} ची नोट दिली. दुकानदाराने ${his(kid, 'त्याला', 'तिला')} ${rsx(c)} च्या काही नोटा परत केल्या. तर किती नोटा परत केल्या?`, `${nm} bought ${q} books for the Ganit Pravinya exam at ${rsx(p)} each. ${cap1(his(kid, 'he', 'she'))} gave a ${rsx(note)} note to the shopkeeper. He returned some ${rsx(c)} notes. How many ${rsx(c)} notes did the shopkeeper return?`),
+      return mk(R, { q: t(`${nm}ने गणित प्रावीण्य परीक्षेची ${q} पुस्तके प्रत्येकी ${rsx(p)} ला घेतली. ${his(kid, 'त्याने', 'तिने')} दुकानदाराला ${rsx(note)} ची नोट दिली. दुकानदाराने ${his(kid, 'त्याला', 'तिला')} ${rsx(c)} च्या काही नोटा परत केल्या. तर किती नोटा परत केल्या?`, `${nm} bought ${q} books for the Ganit Pravinya exam at ${rsx(p)} each. ${cap1(gp(kid, 'he', 'she'))} gave a ${rsx(note)} note to the shopkeeper. He returned some ${rsx(c)} notes. How many ${rsx(c)} notes did the shopkeeper return?`),
         a: back, w: [note - p * q, back + 1, back - 1, (note - p) / c], steps: [t(`खर्च = ${q} × ${p} = ${p * q}`, `Cost = ${q} × ${p} = ${p * q}`), t(`परत = ${note} − ${p * q} = ${note - p * q}`, `Returned = ${note} − ${p * q} = ${note - p * q}`), `${note - p * q} ÷ ${c} = ${back}`, t('युक्ती: खर्च → परत रक्कम → नोटेच्या किमतीने भागा', 'Trick: cost → money returned → divide by the value of the note')] });
     }
     // perKg: earned ₹E by selling flowers at ₹r per kg → kg
@@ -1802,7 +1803,7 @@
       const a = R.ri(1, 3) + 0.5, b = R.ri(1, 2) + 0.5, roll = R.pick([10, 12, 15]), used = a + 2 * b, left = roll - used;
       if (left <= 0) return null;
       const M = v => t(`${v} मीटर`, `${v} metres`);
-      return mk(R, { q: t(`${nm}ला कुर्ता शिवण्यासाठी ${fracName(Math.floor(a), 0.5)} मीटर कापड लागते आणि ${his(kid, 'त्याच्या', 'तिच्या')} दोन बहिणींना प्रत्येकी ${fracName(Math.floor(b), 0.5)} मीटर कापड लागते. दुकानदाराने ${roll} मीटरच्या कापडाच्या ताग्यातून तिघींचे कापड कापून दिले. तर ताग्यात किती कापड उरले?`.replace('तिघींचे', kid[2] ? 'तिघींचे' : 'तिघांचे'), `${nm} needs ${fracName(Math.floor(a), 0.5).toLowerCase()} metres of fabric to stitch a kurta and ${his(kid, 'his', 'her')} two sisters need ${fracName(Math.floor(b), 0.5).toLowerCase()} metres of fabric each. The shopkeeper cut the fabric for the three of them from a roll of ${roll} metres. How much fabric is left in the roll?`),
+      return mk(R, { q: t(`${nm}ला कुर्ता शिवण्यासाठी ${fracName(Math.floor(a), 0.5)} मीटर कापड लागते आणि ${his(kid, 'त्याच्या', 'तिच्या')} दोन बहिणींना प्रत्येकी ${fracName(Math.floor(b), 0.5)} मीटर कापड लागते. दुकानदाराने ${roll} मीटरच्या कापडाच्या ताग्यातून तिघींचे कापड कापून दिले. तर ताग्यात किती कापड उरले?`.replace('तिघींचे', kid[2] ? 'तिघींचे' : 'तिघांचे'), `${nm} needs ${fracName(Math.floor(a), 0.5).toLowerCase()} metres of fabric to stitch a kurta and ${gp(kid, 'his', 'her')} two sisters need ${fracName(Math.floor(b), 0.5).toLowerCase()} metres of fabric each. The shopkeeper cut the fabric for the three of them from a roll of ${roll} metres. How much fabric is left in the roll?`),
         a: left, fmt: M, w: [roll - a - b, used, left + 1, left - 1, left + 0.5], steps: [t(`लागलेले = ${a} + ${b} + ${b} = ${used} मीटर`, `Used = ${a} + ${b} + ${b} = ${used} metres`), t(`उरले = ${roll} − ${used} = ${left} मीटर`, `Left = ${roll} − ${used} = ${left} metres`), t('युक्ती: "प्रत्येकी" दिसले की दोघींसाठी दोनदा मोजा; दीड = 1.5, अडीच = 2.5', 'Trick: "each" means count it for both sisters; one and a half = 1.5, two and a half = 2.5')] });
     }
     if (k === 'bottle') {   // Q70: answer in words (दीड लीटर / two and a quarter litres)
@@ -1817,7 +1818,7 @@
     // boxes (Q73): T kg; a boxes of ½ kg, b boxes of ¼ kg, the rest in 1 kg boxes
     const b = R.pick([2, 4]), a = b === 4 ? R.pick([2, 4]) : R.pick([1, 3]), used = a * 0.5 + b * 0.25, ones = R.ri(1, 5), T0 = used + ones;   // always a whole number of kg
     if (T0 % 1) return null;
-    return mk(R, { q: t(`${nm}ने द्राक्षाच्या बागेतून ${T0} कि.ग्रॅ. द्राक्षे तोडली. ${his(kid, 'त्याने', 'तिने')} ${a} पेट्यांत प्रत्येकी अर्धा कि.ग्रॅ., ${b} पेट्यांत प्रत्येकी पाव कि.ग्रॅ. आणि उरलेली द्राक्षे 1 कि.ग्रॅ.च्या पेट्यांत भरली. तर 1 कि.ग्रॅ.च्या किती पेट्या भरल्या?`, `${nm} plucked ${T0} kg of grapes from a vineyard. ${cap1(his(kid, 'he', 'she'))} filled ${a} boxes with half a kg each, ${b} boxes with a quarter kg each and the rest in 1 kg boxes. How many 1 kg boxes were filled?`),
+    return mk(R, { q: t(`${nm}ने द्राक्षाच्या बागेतून ${T0} कि.ग्रॅ. द्राक्षे तोडली. ${his(kid, 'त्याने', 'तिने')} ${a} पेट्यांत प्रत्येकी अर्धा कि.ग्रॅ., ${b} पेट्यांत प्रत्येकी पाव कि.ग्रॅ. आणि उरलेली द्राक्षे 1 कि.ग्रॅ.च्या पेट्यांत भरली. तर 1 कि.ग्रॅ.च्या किती पेट्या भरल्या?`, `${nm} plucked ${T0} kg of grapes from a vineyard. ${cap1(gp(kid, 'he', 'she'))} filled ${a} boxes with half a kg each, ${b} boxes with a quarter kg each and the rest in 1 kg boxes. How many 1 kg boxes were filled?`),
       a: ones, w: [T0 - a - b, ones + 1, ones - 1, T0 - a * 0.5], steps: [t(`अर्ध्याच्या पेट्या: ${a} × ½ = ${a * 0.5} कि.ग्रॅ.`, `Half-kg boxes: ${a} × ½ = ${a * 0.5} kg`), t(`पावच्या पेट्या: ${b} × ¼ = ${b * 0.25} कि.ग्रॅ.`, `Quarter-kg boxes: ${b} × ¼ = ${b * 0.25} kg`), t(`उरले = ${T0} − ${used} = ${ones} कि.ग्रॅ. ⇒ ${ones} पेट्या`, `Left = ${T0} − ${used} = ${ones} kg ⇒ ${ones} boxes`), t('युक्ती: दोन अर्धे = 1, चार पाव = 1 — असे जोडून पटकन मोजा', 'Trick: two halves = 1, four quarters = 1 — group them to count fast')] });
   } };
 
@@ -1886,6 +1887,107 @@
     return mk(R, { q: `${head}\n${three.join(', ')}`, a: ans, w: wr, steps: [t(`प्रत्येक जोडीत दुसरे अक्षर पहिल्यापासून ${g} जागा पुढे: ${three.map(p => `${p[0]} +${g} → ${p[1]}`).join(', ')}`, `In each pair the second letter is ${g} place${g > 1 ? 's' : ''} after the first: ${three.map(p => `${p[0]} +${g} → ${p[1]}`).join(', ')}`), t(`पर्यायांत असे फक्त ${ans}`, `Only ${ans} in the options is like that`), trick] });
   } };
 
+  // ═════════════ B3 (2026 paper P1 Q28, 30, 31, 37, 40, 43, 55, 63, 64, 72) ═════════════
+  const MR99 = ['', 'एक', 'दोन', 'तीन', 'चार', 'पाच', 'सहा', 'सात', 'आठ', 'नऊ', 'दहा', 'अकरा', 'बारा', 'तेरा', 'चौदा', 'पंधरा', 'सोळा', 'सतरा', 'अठरा', 'एकोणीस', 'वीस',
+    'एकवीस', 'बावीस', 'तेवीस', 'चोवीस', 'पंचवीस', 'सव्वीस', 'सत्तावीस', 'अठ्ठावीस', 'एकोणतीस', 'तीस', 'एकतीस', 'बत्तीस', 'तेहतीस', 'चौतीस', 'पस्तीस', 'छत्तीस', 'सदतीस', 'अडतीस', 'एकोणचाळीस', 'चाळीस',
+    'एक्केचाळीस', 'बेचाळीस', 'त्रेचाळीस', 'चव्वेचाळीस', 'पंचेचाळीस', 'सेहेचाळीस', 'सत्तेचाळीस', 'अठ्ठेचाळीस', 'एकोणपन्नास', 'पन्नास', 'एक्कावन्न', 'बावन्न', 'त्रेपन्न', 'चोपन्न', 'पंचावन्न', 'छप्पन्न', 'सत्तावन्न', 'अठ्ठावन्न', 'एकोणसाठ', 'साठ',
+    'एकसष्ट', 'बासष्ट', 'त्रेसष्ट', 'चौसष्ट', 'पासष्ट', 'सहासष्ट', 'सदुसष्ट', 'अडुसष्ट', 'एकोणसत्तर', 'सत्तर', 'एकाहत्तर', 'बाहत्तर', 'त्र्याहत्तर', 'चौऱ्याहत्तर', 'पंचाहत्तर', 'शहात्तर', 'सत्याहत्तर', 'अठ्ठ्याहत्तर', 'एकोणऐंशी', 'ऐंशी',
+    'एक्याऐंशी', 'ब्याऐंशी', 'त्र्याऐंशी', 'चौऱ्याऐंशी', 'पंच्याऐंशी', 'शहाऐंशी', 'सत्याऐंशी', 'अठ्ठ्याऐंशी', 'एकोणनव्वद', 'नव्वद', 'एक्याण्णव', 'ब्याण्णव', 'त्र्याण्णव', 'चौऱ्याण्णव', 'पंच्याण्णव', 'शहाण्णव', 'सत्त्याण्णव', 'अठ्ठ्याण्णव', 'नव्व्याण्णव'];
+  const EN19 = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'], ENT = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
+  const en99 = n => n < 20 ? EN19[n] : ENT[Math.floor(n / 10)] + (n % 10 ? ' ' + EN19[n % 10] : '');
+  // 64389 → "चौसष्ट हजार तीनशे एकोणनव्वद" / "Sixty four thousand three hundred and eighty nine"
+  const numWordsMr = n => { const L = Math.floor(n / 100000), H = Math.floor(n / 1000) % 100, h = Math.floor(n / 100) % 10, r = n % 100; return [L ? `${MR99[L]} लाख` : '', H ? `${MR99[H]} हजार` : '', h ? `${h === 1 ? 'एक' : MR99[h]}शे` : '', r ? MR99[r] : ''].filter(Boolean).join(' '); };
+  const numWordsEn = n => { const L = Math.floor(n / 100000), H = Math.floor(n / 1000) % 100, h = Math.floor(n / 100) % 10, r = n % 100, p = [L ? `${en99(L)} lakh` : '', H ? `${en99(H)} thousand` : '', h ? `${EN19[h]} hundred` : ''].filter(Boolean).join(' '); const s = p + (r ? (p ? ' and ' : '') + en99(r) : ''); return s[0].toUpperCase() + s.slice(1); };
+  const numW = n => t(numWordsMr(n), numWordsEn(n));
+  T.numWords = { name: 'संख्या अक्षरांत — धनादेशावर रक्कम (प्र. 55 सारखे)', gen(R, L) {
+    L = L || 2;
+    const n = L === 1 ? R.ri(1001, 9999) : L === 2 ? R.ri(10001, 99999) : R.ri(100001, 999999), r = n % 100, kid = R.pick(KIDS);
+    if (r < 21 || r % 10 === 0) return null;   // the last two digits must be able to swap
+    const sw = Math.floor(n / 100) * 100 + (r % 10) * 10 + Math.floor(r / 10), w = [sw, n - 10, n + 10 * (r % 10 < 9 ? 1 : -1), n - 1000].filter(x => x !== n);
+    const item = R.pick([['फ्रिज', 'a refrigerator'], ['सायकल', 'a bicycle'], ['कपाट', 'a cupboard'], ['टीव्ही', 'a TV'], ['शिलाई मशीन', 'a sewing machine']]);
+    return mk(R, { q: t(`${item[0]} विकत घेताना ${kidN(kid)}ने दुकानदाराला ₹${n}/- चा धनादेश दिला. धनादेशावर ही रक्कम अक्षरांत कशी लिहावी?`, `While purchasing ${item[1]}, ${kidN(kid)} gave a cheque of Rs. ${n}/- to the shopkeeper. How will the amount be written in words on the cheque?`),
+      a: numW(n), w: w.map(numW), steps: [t(`${n} → ${numW(n)}`, `${n} → ${numW(n)}`), t('युक्ती: आधी शेवटच्या दोन अंकांचे नाव नीट पाहा — 89 (एकोणनव्वद) आणि 98 (अठ्ठ्याण्णव) यांत गोंधळ होतो', 'Trick: look at the name of the last two digits first — 89 (eighty nine) and 98 (ninety eight) are easy to mix up')] });
+  } };
+
+  const PL5 = [['एकक', 'unit', 'units'], ['दशक', 'ten', 'tens'], ['शतक', 'hundred', 'hundreds'], ['हजार', 'thousand', 'thousands'], ['दशहजार', 'ten thousand', 'ten thousands']];
+  T.expandMix = { name: 'विस्तारित रूप उलटसुलट क्रमाने — शून्य विसरले तर किती फरक (प्र. 43 सारखे)', gen(R, L) {
+    L = L || 2;
+    const len = L === 1 ? 4 : 5, z = R.ri(1, len - 2), ds = [...Array(len).keys()].map(i => i === z ? 0 : R.ri(1, 9));   // ds[i] = digit in place i (0 = units); place z is the forgotten 0
+    const N = +[...ds].reverse().join(''), parts = R.shuffle(ds.map((d, p) => [d, p]).filter(([d]) => d)), wrong = +[...ds].reverse().filter(d => d).join(''), kid = R.pick(KIDS);
+    const txt = ps => ps.map(([d, p]) => t(`${d} ${PL5[p][0]}`, `${d} ${d === 1 ? PL5[p][1] : PL5[p][2]}`)).join(' + ');
+    const askDiff = L > 1 || R.r() < 0.5;
+    const st = [t(`स्थानानुसार मांडा: ${N} (${PL5[z][0]} स्थानी 0)`, `Place by place: ${N} (0 in the ${PL5[z][2]} place)`), ...(askDiff ? [t(`${kidN(kid)}ने लिहिली ${wrong}; फरक = ${N} − ${wrong} = ${N - wrong}`, `${kidN(kid)} wrote ${wrong}; difference = ${N} − ${wrong} = ${N - wrong}`)] : []), t('युक्ती: सर्वात मोठे स्थान आधी लिहा आणि जे स्थान दिलेले नाही तिथे 0 ठेवा', 'Trick: write the biggest place first and put 0 in any place that is not given')];
+    if (!askDiff) return mk(R, { q: t(`${txt(parts)} = ?`, `${txt(parts)} = ?`), a: N, w: [wrong, +[...parts.map(p => p[0])].join(''), N + 10 ** z, N - 10 ** (z + 1)], steps: st });
+    return mk(R, { q: t(`${kidN(kid)}ने "${txt(parts)}" ही संख्या ${wrong} अशी लिहिली. बरोबर संख्या आणि ${his(kid, 'त्याने', 'तिने')} लिहिलेली संख्या यांतील फरक किती?`, `${kidN(kid)} wrote ${txt(parts)} as ${wrong}. What is the difference between the number and ${gp(kid, 'his', 'her')} written number?`),
+      a: N - wrong, w: [0, N, wrong, (N - wrong) / 10, N - wrong + 10 ** z], steps: st });
+  } };
+
+  T.sqStory = { name: 'वर्गसंख्येची गोष्ट — मित्रांइतकी पेने प्रत्येकाला, रांगा = प्रत्येक रांगेतील मुले (प्र. 37 सारखे)', gen(R, L) {
+    L = L || 2;
+    const n = R.ri(L === 1 ? 4 : 6, L === 1 ? 9 : 15), kid = R.pick(KIDS), sq = n * n, ask = R.pick(['total', 'total', 'side']);
+    const non = [sq - 2, sq + 2, sq + n, sq - n + 1, (n + 1) * (n + 1) - 3, n * (n + 1)].filter(x => !Number.isInteger(Math.sqrt(x)));
+    if (ask === 'total') return mk(R, { q: t(`${kidN(kid)}ने ${his(kid, 'त्याच्या', 'तिच्या')} मित्रांना प्रत्येकी मित्रांच्या संख्येइतकी पेने वाटली. तर ${his(kid, 'त्याने', 'तिने')} एकूण किती पेने वाटली असतील?`, `${kidN(kid)} gave every friend as many pens as the number of friends. How many pens could ${gp(kid, 'he', 'she')} have given in all?`),
+      a: sq, w: R.shuffle(non), steps: [t('मित्र × मित्र = एकूण पेने, म्हणजे उत्तर वर्गसंख्या असते', 'friends × friends = total pens, so the answer is a square number'), t(`पर्यायांत वर्गसंख्या फक्त ${sq} = ${n} × ${n}`, `The only square number in the options is ${sq} = ${n} × ${n}`), t('युक्ती: 1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144 — या वर्गसंख्या पाठ करा', 'Trick: learn the squares 1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144')] });
+    return mk(R, { q: t(`कवायतीसाठी ${sq} मुले उभी केली. जितक्या रांगा तितकीच मुले प्रत्येक रांगेत आहेत. तर रांगा किती?`, `${sq} children stand for a drill. There are as many children in each row as there are rows. How many rows are there?`), a: n, w: [n + 1, n - 1, sq / 2 === Math.floor(sq / 2) ? sq / 2 : n + 2, n * 2],
+      steps: [t(`रांगा × रांगा = ${sq} ⇒ ${n} × ${n} = ${sq}`, `rows × rows = ${sq} ⇒ ${n} × ${n} = ${sq}`), t('युक्ती: कोणत्या संख्येला तिनेच गुणले की ही संख्या येते ते शोधा', 'Trick: find the number which multiplied by itself gives this number')] });
+  } };
+
+  T.orderPick = { name: 'क्रमाने मांडल्यावर अमुक स्थानावरील संख्या / अपूर्णांक (प्र. 28, 30 सारखे)', gen(R, L) {
+    L = L || 2;
+    if (R.r() < 0.5) {   // Q28: 40405, 45005, 45050, 40504 → second last in descending order
+      const a = R.ri(1, 9), b = R.pick([...'0123456789'].map(Number).filter(x => x !== a)), pool = new Set();
+      for (let k = 0; pool.size < 4 && k < 50; k++) { const ds = R.shuffle([a, a, b, b, R.pick([a, b, 0])]); if (ds[0]) pool.add(+ds.join('')); }
+      if (pool.size < 4) return null;
+      const xs = [...pool], desc = R.r() < 0.5, s = xs.slice().sort((p, q) => desc ? q - p : p - q), pos = R.pick([[1, t('दुसरी', 'second')], [2, t('तिसरी', 'third')], [3, t('शेवटची', 'last')], [2, t('शेवटून दुसरी', 'second last')]]), ans = s[pos[0]];
+      return mk(R, { q: t(`खालील संख्या ${desc ? 'उतरत्या' : 'चढत्या'} क्रमाने लिहिल्यास ${pos[1]} संख्या कोणती? ${xs.join(', ')}`, `Which will be the ${pos[1]} number if the following numbers are written in ${desc ? 'descending' : 'ascending'} order? ${xs.join(', ')}`), a: ans, w: xs.filter(x => x !== ans),
+        steps: [t(`${desc ? 'उतरता' : 'चढता'} क्रम: ${s.join(', ')}`, `${desc ? 'Descending' : 'Ascending'} order: ${s.join(', ')}`), t('युक्ती: डावीकडून एकेक अंक तुलना करा — पहिला अंक सारखा असेल तर दुसरा पाहा', 'Trick: compare digit by digit from the left — if the first digits are equal, look at the second')] });
+    }
+    // Q30: same numerators, descending → first and last
+    const p = R.ri(1, 5), dens = R.shuffle([...Array(9).keys()].map(i => i + p + 1)).slice(0, 5), fr = d => `${p}/${d}`, desc = R.r() < 0.5, s = dens.slice().sort((x, y) => desc ? x - y : y - x).map(fr);
+    const pr = (x, y) => t(`${x} आणि ${y}`, `${x} and ${y}`);
+    return mk(R, { q: t(`${dens.map(fr).join(', ')} हे अपूर्णांक ${desc ? 'उतरत्या' : 'चढत्या'} क्रमाने मांडल्यास पहिला व शेवटचा अपूर्णांक कोणते?`, `If the fractions ${dens.map(fr).join(', ')} are arranged in ${desc ? 'descending' : 'ascending'} order, which fractions will come first and last?`), a: pr(s[0], s[4]), w: [pr(s[4], s[0]), pr(s[0], s[3]), pr(s[1], s[4]), pr(fr(dens[0]), fr(dens[4]))],
+      steps: [t(`अंश सारखे → छेद लहान तो अपूर्णांक मोठा: ${s.join(', ')}`, `Same numerators → the smaller denominator gives the bigger fraction: ${s.join(', ')}`), t('युक्ती: अंश सारखे असताना छेदाचा क्रम उलटा करा', 'Trick: with equal numerators, simply reverse the order of the denominators')] });
+  } };
+
+  const countD = (d, lo, hi) => { let c = 0; for (let x = lo; x <= hi; x++) c += [...String(x)].filter(ch => +ch === d).length; return c; };
+  const isPr = x => x > 1 && [...Array(Math.floor(Math.sqrt(x)) - 1).keys()].every(i => x % (i + 2));
+  T.digitCmp = { name: '1 ते 100 मधील अंकांची तुलना, मूळ संख्यांचा फरक (प्र. 31, 72 सारखे)', gen(R, L) {
+    L = L || 2;
+    if (R.r() < 0.5) {
+      const [a, b] = R.shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9, 0].slice(0, L === 1 ? 3 : 10)).slice(0, 2), ca = countD(a, 1, 100), cb = countD(b, 1, 100), d = Math.abs(ca - cb);
+      const say = (x, y, k) => k ? t(`${x} हा अंक ${y} पेक्षा ${k} वेळा जास्त येतो`, `digit ${x} occurs ${k} more time${k > 1 ? 's' : ''} than ${y}`) : t(`${x} आणि ${y} सारख्याच वेळा येतात`, `digits ${x} and ${y} occur equal number of times`);
+      const ans = ca >= cb ? say(a, b, d) : say(b, a, d);
+      return mk(R, { q: t(`1 ते 100 मध्ये ${a} आणि ${b} यांपैकी कोणता अंक जास्त वेळा येतो आणि किती वेळा जास्त?`, `Between 1 to 100, which digit out of ${a} and ${b} occurs more number of times and by how much?`), a: ans, w: [ca >= cb ? say(b, a, d || 1) : say(a, b, d || 1), say(a, b, 0), ca >= cb ? say(a, b, d + 1) : say(b, a, d + 1), ca >= cb ? say(b, a, d + 1) : say(a, b, d + 1)],
+        steps: [t(`${a}: ${ca} वेळा, ${b}: ${cb} वेळा`, `${a}: ${ca} times, ${b}: ${cb} times`), t('युक्ती: 1 ते 99 मध्ये प्रत्येक अंक (1–9) 20 वेळा येतो; 100 मध्ये 1 एकदा आणि 0 दोनदा जास्त; 0 फक्त 9 + 2 = 11 वेळा', 'Trick: from 1 to 99 each digit 1–9 comes 20 times; 100 adds one more 1 and two more 0s; 0 comes only 9 + 2 = 11 times')] });
+    }
+    const N = R.pick([20, 30, 50, 100]), pr = [...Array(N).keys()].map(i => i + 1).filter(isPr), big = pr[pr.length - 1], ask = R.pick(['diff', 'sum']), a = ask === 'diff' ? big - 2 : big + 2;
+    return mk(R, { q: t(`1 ते ${N} मधील सर्वात मोठी मूळ संख्या सर्वात लहान मूळ संख्येपेक्षा ${ask === 'diff' ? 'किती ने मोठी आहे' : 'मिळून (बेरीज) किती'}?`, ask === 'diff' ? `Between 1 to ${N}, by how much is the biggest prime number greater than the smallest prime number?` : `Between 1 to ${N}, what is the sum of the biggest and the smallest prime numbers?`),
+      a, w: ask === 'diff' ? [big - 1, big - 3, big, N - 2] : [big + 1, big + 3, N + 2, big], steps: [t(`सर्वात लहान मूळ संख्या 2 (1 मूळ नाही), सर्वात मोठी ${big}`, `Smallest prime 2 (1 is not prime), biggest ${big}`), ask === 'diff' ? `${big} − 2 = ${a}` : `${big} + 2 = ${a}`, t('युक्ती: 1 ही मूळ संख्या नाही — सर्वात लहान मूळ संख्या नेहमी 2', 'Trick: 1 is not a prime number — the smallest prime is always 2')] });
+  } };
+
+  T.next3 = { name: 'मालिकेतील पुढची तीन पदे (प्र. 40 सारखे)', gen(R, L) {
+    L = L || 2;
+    const start = R.ri(L === 1 ? 20 : 60, 120), d0 = R.ri(1, 3), up = R.r() < 0.5, k = R.pick([1, 1, 2]), seq = [start];
+    for (let i = 0; i < 7; i++) seq.push(seq[i] + (up ? 1 : -1) * (d0 + i * k));
+    if (seq.some(x => x <= 0)) return null;
+    const show = seq.slice(0, 5), A = seq.slice(5, 8), f = x => x.join(', ');
+    const alt = [seq[5] + (up ? 1 : -1) * k, seq[6] + (up ? 1 : -1) * k, seq[7] + (up ? 1 : -1) * k], one = [seq[5], seq[5] + (up ? 1 : -1) * (d0 + 4 * k), seq[5] + 2 * (up ? 1 : -1) * (d0 + 4 * k)];
+    return mk(R, { q: t(`खालील आकृतिबंधातील पुढील 3 संख्या ओळखा.  ${f(show)}, ____, ____, ____`, `Identify the 3 numbers occurring next in the following pattern.  ${f(show)}, ____, ____, ____`), a: f(A), w: [f(alt), f(one), f([A[0], A[1], A[2] + (up ? 1 : -1)]), f([A[0] + (up ? 1 : -1), A[1], A[2]])],
+      steps: [t(`फरक: ${show.slice(1).map((x, i) => (x - show[i] > 0 ? '+' : '') + (x - show[i])).join(', ')} — फरकात दर वेळी ${k} ची भर`, `Differences: ${show.slice(1).map((x, i) => (x - show[i] > 0 ? '+' : '') + (x - show[i])).join(', ')} — growing by ${k} each time`), `→ ${f(A)}`, t('युक्ती: लगतच्या पदांतील फरक लिहा; फरकांचाच नियम दिसतो', 'Trick: write the differences between neighbouring terms; the rule is in the differences')] });
+  } };
+
+  T.notesQuire = { name: 'सारख्या संख्येच्या नोटा, रीम-दस्ता (प्र. 63, 64 सारखे)', gen(R, L) {
+    L = L || 2;
+    if (R.r() < 0.5) {
+      const ks = R.pick([[50, 100, 200, 500], [10, 20, 50, 100], [100, 200, 500], [20, 50, 100, 200]]), each = R.ri(2, 6), S1 = ks.reduce((a, b) => a + b, 0), tot = S1 * each, kid = R.pick(KIDS);
+      return mk(R, { q: t(`${kidN(kid)}कडे ${ks.map(k => `₹${k}`).join(', ')} च्या सारख्याच संख्येने नोटा आहेत. एकूण रक्कम ₹${tot} आहे. तर ${his(kid, 'त्याच्याकडे', 'तिच्याकडे')} एकूण किती नोटा आहेत?`, `${kidN(kid)} has equal number of notes of ${ks.map(k => `Rs. ${k}`).join(', ')}. The total amount is Rs. ${tot}/-. How many notes does ${gp(kid, 'he', 'she')} have in all?`),
+        a: each * ks.length, w: [each, each * ks.length + ks.length, each * 2, tot / 100], steps: [t(`प्रत्येकी एक नोट = ${ks.join(' + ')} = ₹${S1}`, `One note of each = ${ks.join(' + ')} = Rs. ${S1}`), t(`${tot} ÷ ${S1} = ${each} संच → प्रत्येक प्रकारच्या ${each} नोटा`, `${tot} ÷ ${S1} = ${each} sets → ${each} notes of each kind`), `${each} × ${ks.length} = ${each * ks.length}`, t('युक्ती: "सारख्या संख्येने" दिसले की प्रत्येकी एक नोटेचा एक संच करा', 'Trick: when it says "equal number", make a set of one note of each kind')] });
+    }
+    const r = R.ri(1, 3), per = R.pick([1, 2]), kid = R.pick(KIDS), files = r * 20 / per;
+    return mk(R, { q: t(`${kidN(kid)}कडे ${r} रीम कागद आहेत. प्रत्येक फाईलमध्ये ${per} दस्ता कागद लावायचे आहेत. तर सर्व कागद लावण्यासाठी किती फायली लागतील?`, `${kidN(kid)} has ${r} ream${r > 1 ? 's' : ''} of paper. ${per} quire${per > 1 ? 's' : ''} of paper must be filed in each file. How many files will be needed to file all the papers?`),
+      a: files, w: [r * 24 / per, r * 480, r * 40 / per, files + 4], steps: [t('1 रीम = 20 दस्ते, 1 दस्ता = 24 कागद (1 रीम = 480 कागद)', '1 ream = 20 quires, 1 quire = 24 sheets (1 ream = 480 sheets)'), `${r} × 20 ÷ ${per} = ${files}`, t('युक्ती: रीम → दस्ते (× 20) एवढेच लागते; कागदांची संख्या मोजायची गरज नाही', 'Trick: only ream → quires (× 20) is needed; no need to count the sheets')] });
+  } };
+
   // lessons (first in the list so the panel shows them)
   // every type registered here speaks मराठी + English (S.lang) → Admin shows only these for an English paper
   S.EN_TYPES = S.EN_TYPES || new Set();
@@ -1918,6 +2020,13 @@
   add(4, 'गणित', 'व्यवहारी उदाहरणे', 'wordStory');
   add(4, 'गणित', 'अपूर्णांक', 'fracStory');
   add(4, 'गणित', 'वेळ व दिनदर्शिका', 'festDay');
+  add(4, 'गणित', 'संख्याज्ञान', 'numWords');
+  add(4, 'गणित', 'संख्याज्ञान', 'expandMix');
+  add(4, 'गणित', 'संख्याज्ञान', 'orderPick');
+  add(4, 'गणित', 'संख्याज्ञान', 'digitCmp');
+  add(4, 'गणित', 'मूलभूत क्रिया', 'sqStory');
+  add(4, 'गणित', 'आकृतिबंध', 'next3');
+  add(4, 'गणित', 'व्यवहारी उदाहरणे', 'notesQuire');
   add(4, 'बुद्धिमत्ता', 'दिनदर्शिका', 'festDay');
   add(4, 'बुद्धिमत्ता', 'वर्गीकरण', 'groupMatch');
   add(4, 'बुद्धिमत्ता', 'अपूर्ण व लपलेली', 'sameFig');
@@ -1932,5 +2041,5 @@
   for (const ex of Object.keys(S.GROUPS)) for (const [, ks] of (S.GROUPS[ex]['English'] || [])) ks.forEach(k => S.EN_TYPES.add(k));
   { const g = S.GROUPS[4] && S.GROUPS[4]['गणित']; if (g && !g.some(([l]) => l === 'आकृतिबंध')) g.push(['आकृतिबंध', ['patternPair']]); }
   // ≈ 2 places in a 50-question paper = one figure with its 2 questions
-  Object.assign(S.WEIGHT, { festDay: 3, groupMatch: 3, wordStory: 5, fracStory: 3, pictoSet: 3, sameFig: 2, symTable: 4, digitCode: 2, poemCount: 2, symSeries: 2, opErr: 2, oddEven2: 2, whoRight: 2, wheels: 2, dayTime: 2, timeUnits: 2, solidPair: 4, symPair: 4, anglePair: 4, angleCount: 4, fracPair: 4, figRect2: 4, pictoPair: 4, clockPair: 4, circlePair: 4, cubePair: 4, countPair: 4, patternPair: 4 });
+  Object.assign(S.WEIGHT, { numWords: 1, expandMix: 1, orderPick: 2, digitCmp: 2, sqStory: 1, next3: 1, notesQuire: 2, festDay: 3, groupMatch: 3, wordStory: 5, fracStory: 3, pictoSet: 3, sameFig: 2, symTable: 4, digitCode: 2, poemCount: 2, symSeries: 2, opErr: 2, oddEven2: 2, whoRight: 2, wheels: 2, dayTime: 2, timeUnits: 2, solidPair: 4, symPair: 4, anglePair: 4, angleCount: 4, fracPair: 4, figRect2: 4, pictoPair: 4, clockPair: 4, circlePair: 4, cubePair: 4, countPair: 4, patternPair: 4 });
 })(this);
