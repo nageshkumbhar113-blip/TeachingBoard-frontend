@@ -1231,6 +1231,14 @@
     ['रस्त्यावर एक जखमी पक्षी दिसला. तुम्ही काय कराल?', 'मोठ्यांच्या मदतीने त्याला सुरक्षित जागी नेऊन उपचार कराल', ['त्याला दगड माराल', 'त्याच्याकडे दुर्लक्ष कराल', 'त्याला पकडून पिंजऱ्यात ठेवाल']],
     ['तुमच्या मित्राला गणितातील एक उदाहरण समजत नाही. तुम्ही काय कराल?', 'त्याला उदाहरण समजावून सांगाल', ['त्याला "तुला काही येत नाही" म्हणाल', 'त्याची वही घेऊन ते सोडवून द्याल', 'त्याला दुसऱ्याकडे जायला सांगाल']],
     ['दुकानदाराने चुकून तुम्हाला ₹10 जास्त परत दिले. तुम्ही काय कराल?', 'जास्तीचे ₹10 दुकानदाराला परत कराल', ['ते पैसे खाऊसाठी वापराल', 'काहीच न बोलता घरी जाल', 'मित्रांना सांगून हसाल']],
+    ['ग्रंथालयातून आणलेल्या पुस्तकाचे पान चुकून फाटले. तुम्ही काय कराल?', 'ग्रंथपालांना खरे सांगून पान चिकटवून द्याल', ['पुस्तक गुपचूप परत ठेवाल', 'ते पान काढून टाकाल', 'पुस्तक परतच करणार नाही']],
+    ['घरी कोणी नसताना दारावर अनोळखी व्यक्ती येऊन दार उघडायला सांगते. तुम्ही काय कराल?', 'दार न उघडता घरच्यांना फोन करून सांगाल', ['लगेच दार उघडाल', 'त्याला घरात बसायला सांगाल', 'घरात कोणी नाही असे त्याला सांगाल']],
+    ['तुमचा मित्र रस्त्यावरच्या भटक्या कुत्र्याला दगड मारत आहे. तुम्ही काय कराल?', 'त्याला थांबवून प्राण्यांना त्रास देऊ नये असे समजावाल', ['तुम्हीही दगड माराल', 'हसत पाहत राहाल', 'कुत्र्याला हाकलून लावाल']],
+    ['वर्गात शिक्षकांनी शिकवलेले तुम्हाला समजले नाही. तुम्ही काय कराल?', 'शिक्षकांना नम्रपणे पुन्हा समजावून सांगायला विनंती कराल', ['समजल्यासारखे गप्प बसाल', 'तो भाग सोडून द्याल', 'शेजाऱ्याशी गप्पा माराल']],
+    ['शाळेत खेळताना तुमच्या मित्राच्या पायाला लागून रक्त येत आहे. तुम्ही काय कराल?', 'लगेच शिक्षकांना सांगून प्रथमोपचार करायला मदत कराल', ['खेळ सुरूच ठेवाल', 'त्याला घरी जायला सांगाल', 'इतरांना बोलावून गर्दी कराल']],
+    ['वर्गातील एका मुलाला सगळे त्याच्या रंगावरून चिडवतात. तुम्ही काय कराल?', 'चिडवणे चुकीचे आहे असे सांगून त्याची बाजू घ्याल', ['तुम्हीही त्याला चिडवाल', 'गंमत म्हणून पाहत राहाल', 'त्याच्याशी बोलणे टाळाल']],
+    ['तुम्ही खोलीतून बाहेर जाताना पंखा आणि दिवा सुरू आहेत. तुम्ही काय कराल?', 'बाहेर पडण्यापूर्वी पंखा आणि दिवा बंद कराल', ['तसेच सुरू ठेवाल', 'परत आल्यावर बंद कराल', 'दुसऱ्या कोणाला बंद करायला सांगाल']],
+    ['परीक्षेत तुम्हाला कमी गुण मिळाले. तुम्ही काय कराल?', 'झालेल्या चुका समजून घेऊन जास्त अभ्यास कराल', ['उत्तरपत्रिका लपवून ठेवाल', 'शिक्षकांना दोष द्याल', 'अभ्यास सोडून द्याल']],
   ];
   const BEH_EN = [
     ['On your way to school you see a purse full of money lying on the road. What will you do?', 'Hand it over to the teacher or the police', ['Take it home', 'Share the money with friends', 'Ignore it and walk on']],
@@ -1249,6 +1257,14 @@
     ['You see an injured bird on the road. What will you do?', 'With the help of elders, take it to a safe place and treat it', ['Throw stones at it', 'Ignore it', 'Catch it and keep it in a cage']],
     ['Your friend cannot understand a maths problem. What will you do?', 'Explain the problem to him', ['Tell him "you know nothing"', 'Take his notebook and solve it for him', 'Tell him to go to someone else']],
     ['A shopkeeper gives you ₹10 more by mistake. What will you do?', 'Return the extra ₹10 to the shopkeeper', ['Spend it on snacks', 'Go home without saying anything', 'Tell friends and laugh']],
+    ['A page of a library book tears by mistake. What will you do?', 'Tell the librarian the truth and stick the page back', ['Put the book back quietly', 'Pull that page out', 'Never return the book']],
+    ['You are alone at home and a stranger at the door asks you to open it. What will you do?', 'Keep the door shut and phone your family', ['Open the door at once', 'Ask him to sit inside', 'Tell him nobody is at home']],
+    ['Your friend is throwing stones at a stray dog. What will you do?', 'Stop him and explain that animals must not be hurt', ['Throw stones too', 'Laugh and watch', 'Chase the dog away']],
+    ['You did not understand what the teacher taught in class. What will you do?', 'Politely ask the teacher to explain it again', ['Keep quiet as if you understood', 'Leave that part', 'Chat with the student next to you']],
+    ["While playing at school your friend's leg is hurt and bleeding. What will you do?", 'Tell a teacher at once and help with first aid', ['Go on playing', 'Tell him to go home', 'Call others and make a crowd']],
+    ['Everyone in the class teases a boy about his skin colour. What will you do?', 'Say that teasing is wrong and stand by him', ['Tease him too', 'Watch it for fun', 'Avoid talking to him']],
+    ['The fan and the light are on as you leave the room. What will you do?', 'Switch off the fan and the light before going out', ['Leave them on', 'Switch them off when you come back', 'Ask someone else to switch them off']],
+    ['You got low marks in the examination. What will you do?', 'Understand your mistakes and study harder', ['Hide the answer sheet', 'Blame the teacher', 'Give up studying']],
   ];
   T.behaviour = { name: 'वर्तनविषयक प्रश्न', gen(R) {
     const [q, a, w] = ln(BEH, BEH_EN)[R.ri(0, BEH.length - 1)];

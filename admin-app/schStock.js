@@ -375,6 +375,15 @@ const SCHSTOCK = (() => {
     const on = new Set(st.batches.filter(x => x.status === 'live').map(x => x.id));
     st.items.forEach(it => { const k = kindOf(it.kind); if (k && k.exam === ex && on.has(it.batch_id)) try { k.apply(it.entry); } catch (e) { console.warn('stock', it.kind, e); } });
   }
+  // Student app (engine door): stock that came with the app's sync, no server call here
+  function useStock(ex, d) { const st = ST[String(ex)]; if (!st || !d) return; st.batches = d.batches || []; st.items = d.items || []; st.loaded = true; rebuild(String(ex)); }
+  // run fn on the base banks only (lesson Test 1–4 must be the same for every student, whatever stock was added later)
+  function withBase(fn) {
+    const keep = {};
+    for (const ex of ['4', '7']) { keep[ex] = ST[ex].batches; if (ST[ex].items.length) { ST[ex].batches = []; rebuild(ex); } }
+    try { return fn(); }
+    finally { for (const ex of ['4', '7']) { ST[ex].batches = keep[ex]; if (ST[ex].items.length) rebuild(ex); } }
+  }
   // load(force) → both exams; load(force, '7') → one
   async function load(force, ex) {
     if (!ex) { await Promise.all(['4', '7'].map(x => load(force, x))); return ST['4']; }
@@ -565,6 +574,6 @@ const SCHSTOCK = (() => {
     w.document.open(); w.document.write(html); w.document.close(); setTimeout(() => { w.focus(); w.print(); }, 300);
   }
 
-  return { load, open, check, prompt, rebuild, KINDS: K, _st: ST['4'], _ST: ST, _norm: nk };
+  return { load, open, check, prompt, rebuild, useStock, withBase, KINDS: K, _st: ST['4'], _ST: ST, _norm: nk };
 })();
 window.SCHSTOCK = SCHSTOCK;

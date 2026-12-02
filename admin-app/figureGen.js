@@ -909,12 +909,17 @@ function make(t,l){for(let i=0;i<300;i++){const q=t.fn(l);if(q)return plain(q);}
     if (el.children.length === 1) return layout(el.children[0]);
     return null;
   }
-  async function htmlToPng(html) {
+  // figure HTML → one SVG text (no measuring, no canvas: the app shows it as it is — small, sharp, offline)
+  function htmlToSvg(html) {
     const box = document.createElement('div'); box.innerHTML = html;
     const L = box.children.length === 1 ? layout(box.children[0]) : layout(Object.assign(document.createElement('div'), { className: 'qrow', innerHTML: html }));
     if (!L) return null;
     const P = 8, W = Math.ceil(L.w + 2 * P), H = Math.ceil(L.h + 2 * P);
-    const svgTxt = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><rect width="${W}" height="${H}" fill="#fff"/>${L.draw(P, P)}</svg>`;
+    return { svg: `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><rect width="${W}" height="${H}" fill="#fff"/>${L.draw(P, P)}</svg>`, W, H };
+  }
+  async function htmlToPng(html) {
+    const r = htmlToSvg(html); if (!r) return null;
+    const { svg: svgTxt, W, H } = r;
     const img = new Image(); img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgTxt); await img.decode();
     const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
     const g = cv.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, W, H); g.drawImage(img, 0, 0, W, H);
@@ -1059,7 +1064,7 @@ function make(t,l){for(let i=0;i<300;i++){const q=t.fn(l);if(q)return plain(q);}
     render();
   }
 
-  return { TYPES, DIR, TRICK, make, gVennSet, gManoraSet, explText, questionText, balanceAnswers, htmlToPng, uploadAll, toBankQuestions, mountPanel };
+  return { TYPES, DIR, TRICK, make, gVennSet, gManoraSet, explText, questionText, balanceAnswers, htmlToSvg, htmlToPng, uploadAll, toBankQuestions, mountPanel };
 })();
 
 window.FIGGEN = FIGGEN;
