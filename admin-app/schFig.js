@@ -1736,7 +1736,9 @@
   } };
 
   // lessons (first in the list so the panel shows them)
-  const add = (exam, sub, lessonStart, key) => { const g = S.GROUPS[exam] && S.GROUPS[exam][sub]; if (!g) return; const row = g.find(([l]) => l.startsWith(lessonStart)); if (row && !row[1].includes(key)) row[1].unshift(key); };
+  // every type registered here speaks मराठी + English (S.lang) → Admin shows only these for an English paper
+  S.EN_TYPES = S.EN_TYPES || new Set();
+  const add = (exam, sub, lessonStart, key) => { S.EN_TYPES.add(key); const g = S.GROUPS[exam] && S.GROUPS[exam][sub]; if (!g) return; const row = g.find(([l]) => l.startsWith(lessonStart)); if (row && !row[1].includes(key)) row[1].unshift(key); };
   add(4, 'गणित', 'भूमिती', 'figRect2');
   add(7, 'गणित', 'क्षेत्रफळ', 'figRect2');
   add(4, 'गणित', 'माहितीचे वाचन', 'pictoPair');

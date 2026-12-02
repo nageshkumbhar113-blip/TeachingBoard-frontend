@@ -1336,15 +1336,42 @@ const SCHGEN = (() => {
   const groupsOf = (exam, sub) => S.GROUPS[exam][sub];
   const lessonOf = (exam, sub, key) => (groupsOf(exam, sub).find(([, ks]) => ks.includes(key)) || [''])[0];
 
+  // माध्यम (owner 2026-11-30/12-02): 'mr' मराठी (अंक 1 2 3), 'mrd' मराठी (अंक १ २ ३ — as the Marathi-medium paper prints them), 'en' English
+  // (only the types in S.EN_TYPES speak English). The same random draws in every language → same question, same answer letter.
+  let LANG = 'mr';
+  const setLang = l => { LANG = l === 'en' || l === 'mrd' ? l : 'mr'; };
+  // LANG is set only for the length of one generate / 🔄 call (other callers, e.g. सराव बँक, always get मराठी)
+  const withL = (l, fn) => { const o = LANG; setLang(l); try { return fn(); } finally { LANG = o; } };
+  const langOk = (k, l = LANG) => l !== 'en' || (!isFig(k) && !!S.EN_TYPES?.has(k));
+  const DEV = '०१२३४५६७८९', dev = s => String(s).replace(/[0-9]/g, d => DEV[d]);
+  // markup (SVG / HTML): only the text between tags — never the coordinates in the attributes
+  const devAny = s => s == null || s === '' ? s : /<(svg|div|span|text|tspan|b|i|br)\b/i.test(s) ? String(s).replace(/>([^<]+)</g, (m, x) => '>' + dev(x) + '<') : dev(s);
+  function toDevItem(it) {
+    const q = it.q;
+    for (const f of ['q', 'fig', 'sfig']) if (typeof q[f] === 'string') q[f] = devAny(q[f]);
+    if (q.options) q.options = Object.fromEntries(Object.entries(q.options).map(([k, v]) => [k, devAny(v)]));
+    if (q.ofig) q.ofig = Object.fromEntries(Object.entries(q.ofig).map(([k, v]) => [k, devAny(v)]));
+    if (Array.isArray(q.opts)) q.opts = q.opts.map(devAny);
+    if (Array.isArray(q.steps)) q.steps = q.steps.map(devAny);
+    q.lang = 'mrd';
+    if (it.next) toDevItem(it.next);
+    return it;
+  }
   // one question of a type; L = 1..3
   function makeOne(exam, sub, key, L, R) {
+    if (!langOk(key)) return null;
+    const it = makeOne0(exam, sub, key, L, R);
+    if (it && LANG === 'en') { it.q.lang = 'en'; if (it.next) it.next.q.lang = 'en'; }
+    return it && LANG === 'mrd' ? toDevItem(it) : it;
+  }
+  function makeOne0(exam, sub, key, L, R) {
     const lesson = lessonOf(exam, sub, key);
     if (isFig(key)) {
       const t = figType(key); if (!t || !t.fn) return null;
       const q = window.FIGGEN.make(t, (FIG_LEVEL[exam] || FIG_LEVEL[4])[L - 1]);
       return q ? { src: 'fig', key, L, lesson, q } : null;
     }
-    const q = S.make(key, L, exam === '7', R);
+    const q = S.withLang ? S.withLang(LANG === 'en' ? 'en' : 'mr', () => S.make(key, L, exam === '7', R)) : S.make(key, L, exam === '7', R);
     if (!q) return null;
     if (q.pair) {   // 📐 one figure, two questions (schFig.js): both items carry the figure + one group id
       const grp = 'g' + Math.floor(R.r() * 1e9).toString(36), q2 = { ...q.pair, key: q.key, L: q.L, topic: q.topic };
@@ -1378,7 +1405,8 @@ const SCHGEN = (() => {
     raw.map((x, i) => [x - n[i] + Math.random() * 1e-6, i]).sort((a, b) => b[0] - a[0]).forEach(([, i]) => { if (left > 0) { n[i]++; left--; } });
     return keys.map((k, i) => [k, n[i]]).filter(([, c]) => c > 0);
   }
-  function generate(exam, sub, keys, total, level, weighted) {
+  function generate(exam, sub, keys, total, level, weighted, lang = 'mr') { return withL(lang, () => generate0(exam, sub, keys, total, level, weighted)); }
+  function generate0(exam, sub, keys, total, level, weighted) {
     const R = S.tools(Math.floor(Math.random() * 1e9)), out = [], seen = new Set();
     const lv = () => level === 3 ? 1 + Math.floor(Math.random() * 3) : level + 1;
     for (const [k, c] of plan(shuffle(keys), total, weighted)) {
@@ -1406,7 +1434,8 @@ const SCHGEN = (() => {
   }
 
   // ── saved as the question's "explanation" (student app shows it in 💡) ──
-  const explText = q => `उत्तर: ${q.answer}) ${q.options[q.answer]}\n\n**उत्तर कसं आलं**\n` + q.steps.map((x, i) => `${i + 1}. ${x}`).join('\n');
+  const explText = q => q.lang === 'en' ? `Answer: ${q.answer}) ${q.options[q.answer]}\n\n**How we get it**\n` + q.steps.map((x, i) => `${i + 1}. ${x}`).join('\n') : explMr(q);
+  const explMr = q => `उत्तर: ${q.answer}) ${q.options[q.answer]}\n\n**उत्तर कसं आलं**\n` + q.steps.map((x, i) => `${i + 1}. ${x}`).join('\n');
   // inline SVG figure → PNG (white background, 2× for sharp lines)
   async function svgToPng(svg, scale = 2) {
     const m = svg.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/); if (!m) return null;
@@ -1439,7 +1468,7 @@ const SCHGEN = (() => {
       const base = { difficulty: LEVELS[it.L - 1] || 'medium', batch: meta.batch || '', subject: meta.subject || '', chapter: meta.chapter || it.lesson };
       if (it.src === 'fig') { const r = figRecs[k++]; return { ...r, ...base, tags: [...(r.tags || []), 'qgen', tag] }; }
       const q = it.q;
-      return { ...base, question: q.q, image: png.has(it) ? urls.get(png.get(it)) || null : null, type: 'mcq', tags: ['qgen', tag, it.key, ...(it.grp ? ['grp:' + it.grp, 'grp' + it.part] : [])],
+      return { ...base, question: q.q, image: png.has(it) ? urls.get(png.get(it)) || null : null, type: 'mcq', tags: ['qgen', tag, it.key, ...(q.lang ? ['lang:' + q.lang] : []), ...(it.grp ? ['grp:' + it.grp, 'grp' + it.part] : [])],
         ...(() => { const o = opng.get(it), im = o && Object.fromEntries(OPTL.map(k => [k, o[k] ? urls.get(o[k]) || null : null])), all = im && OPTL.every(k => im[k]);
           // all four pictures uploaded → picture options only (text would show twice); else the text options
           return all ? { options: { A: '', B: '', C: '', D: '' }, option_images: im } : { options: { ...q.options }, option_images: { A: null, B: null, C: null, D: null } }; })(),
@@ -1513,8 +1542,8 @@ const SCHGEN = (() => {
     _css();
     window.SCHSTOCK?.load();   // 📚 the admin's saved stock joins the built-in banks
     const subjects = ex => Object.keys(S.GROUPS[ex]);
-    const st = { exam: EXAMS[0].id, sub: subjects(EXAMS[0].id)[0], lessons: new Set(), types: new Set(), level: 3, count: 20, items: [], busy: false };
-    const okKey = k => !isFig(k) || !!figType(k)?.fn;
+    const st = { lang: 'mr', exam: EXAMS[0].id, sub: subjects(EXAMS[0].id)[0], lessons: new Set(), types: new Set(), level: 3, count: 20, items: [], busy: false };
+    const okKey = k => (!isFig(k) || !!figType(k)?.fn) && langOk(k, st.lang);
     const selectAll = () => { const g = groupsOf(st.exam, st.sub); st.lessons = new Set(g.map(x => x[0])); st.types = new Set(g.flatMap(x => x[1]).filter(okKey)); };
     selectAll();
     const selKeys = () => groupsOf(st.exam, st.sub).filter(([l]) => st.lessons.has(l)).flatMap(([, ks]) => ks).filter(k => st.types.has(k) && okKey(k));
@@ -1533,6 +1562,7 @@ const SCHGEN = (() => {
           ${G.filter(([l]) => st.lessons.has(l)).flatMap(([, ks]) => ks).filter(okKey).map(k => `<button type="button" class="sg-chip sm" aria-pressed="${st.types.has(k)}" data-sg-type="${k}">${esc(typeName(k))}${isFig(k) || /^आकृती/.test(typeName(k)) || ['picto', 'venn', 'matrix', 'clock'].includes(k) ? ' 🖼' : ''}</button>`).join('')}</div></div>
         <div class="sg-row">
           <label class="sg-lab">पातळी<br><select class="admin-select" id="sg-level">${[...LVN, 'मिश्र (paper सारखी)'].map((x, i) => `<option value="${i}"${i === st.level ? ' selected' : ''}>${x}</option>`).join('')}</select></label>
+          <label class="sg-lab">माध्यम<br><select class="admin-select" id="sg-lang">${[['mr', 'मराठी (अंक 1 2 3)'], ['mrd', 'मराठी (अंक १ २ ३)'], ['en', 'English']].map(([v, n]) => `<option value="${v}"${v === st.lang ? ' selected' : ''}>${n}</option>`).join('')}</select></label>
           <label class="sg-lab">प्रश्न<br><select class="admin-select" id="sg-count">${[5, 10, 20, 25, 50].map(x => `<option${x === st.count ? ' selected' : ''}>${x}</option>`).join('')}</select></label>
           <button type="button" class="admin-btn-primary" id="sg-go">🎲 तयार करा</button>
           <button type="button" class="admin-btn-secondary" id="sg-paper" title="निवडलेल्या प्रकारांतून, 2020–2024 च्या papers मध्ये जितक्या वेळा आले त्या प्रमाणात">📄 Paper सारखे ${S.PAPER_N?.[st.sub] || 50}</button>
@@ -1559,7 +1589,7 @@ const SCHGEN = (() => {
     function run(total, weighted) {
       const keys = selKeys();
       if (!keys.length) { render('⚠️ किमान एक प्रकार निवडा.'); return; }
-      st.items = generate(st.exam, st.sub, keys, total, st.level, weighted);
+      st.items = generate(st.exam, st.sub, keys, total, st.level, weighted, st.lang);
       render(st.items.length < total ? `${st.items.length} प्रश्न तयार झाले (काही प्रकारांत एवढेच वेगळे प्रश्न बनतात).` : '');
     }
     host.addEventListener('click', e => {
@@ -1583,7 +1613,7 @@ const SCHGEN = (() => {
       if (d.sgRe) {
         const i = +d.sgRe, old = st.items[i], to = ansIdx(old), R = S.tools(Math.floor(Math.random() * 1e9));
         for (let k = 0; k < 20; k++) {
-          const nx = makeOne(st.exam, st.sub, old.key, old.L, R);
+          const nx = withL(st.lang, () => makeOne(st.exam, st.sub, old.key, old.L, R));
           if (nx && old.grp && nx.next) {   // 📐 a new figure → both of its questions change
             const j = st.items.findIndex((x, n) => n !== i && x.grp === old.grp), first = old.part === 1 ? i : j, second = old.part === 1 ? j : i;
             const nx2 = nx.next; delete nx.next;
@@ -1600,6 +1630,7 @@ const SCHGEN = (() => {
     host.addEventListener('change', e => {
       if (e.target.id === 'sg-level') st.level = +e.target.value;
       if (e.target.id === 'sg-count') st.count = +e.target.value;
+      if (e.target.id === 'sg-lang') { st.lang = e.target.value; st.items = []; selectAll(); render(st.lang === 'en' && !selKeys().length ? '⚠️ या विषयाचे English प्रश्न अजून तयार नाहीत (आकृती / नवे प्रकार तयार आहेत).' : ''); }
       if (e.target.id === 'sg-exam') { st.exam = e.target.value; st.sub = subjects(st.exam)[0]; st.items = []; selectAll(); render(); }
     });
     render();
