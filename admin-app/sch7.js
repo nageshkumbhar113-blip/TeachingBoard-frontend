@@ -1204,6 +1204,23 @@
   // a few unique answers; a seeded shuffle-and-pick that never repeats
   const uniq = a => a.filter((x, i) => x !== undefined && x !== null && a.indexOf(x) === i);
 
+  // उकल: दिशादर्शक — राखाडी = आधीची तोंडे, नारिंगी = शेवटचे तोंड, हिरवा = विचारलेला हात
+  const sfDir = (path, hand, hm, head) => {
+    const c = 120, R0 = 70, P = (i, r) => [c + r * Math.sin(i * Math.PI / 4), c - r * Math.cos(i * Math.PI / 4)];
+    const AB = ['उ', 'ई', 'पू', 'आ', 'द', 'नै', 'प', 'वा'], AE = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
+    const arrow = (i, r, col, w) => { const [x, y] = P(i, r), [l1, l2] = [P(i - 0.25, r - 12), P(i + 0.25, r - 12)]; return ln(c, c, x, y, `stroke="${col}" stroke-width="${w}"`) + pg([[x, y], l1, l2], `fill="${col}"`); };
+    let b = `<circle cx="${c}" cy="${c}" r="${R0 + 6}" fill="#fafafa" stroke="#ccc"/>`;
+    for (let i = 0; i < 8; i++) { const [x, y] = P(i, R0 + 20); b += tx(x, y + 5, LNG(AB[i], AE[i]), 'font-size="13" font-weight="700"'); }
+    b += arrow(path[path.length - 1], R0, '#ea580c', 4) + arrow(hand, R0, '#16a34a', 4);
+    // आधीची तोंडे वर, तुटक रेषेने व क्रमांकासह — हिरव्या/नारिंगी बाणाखाली लपत नाहीत
+    path.slice(0, -1).forEach((i, k) => { const [x, y] = P(i, R0 - 26); b += ln(c, c, x, y, 'stroke="#6b7280" stroke-width="2" stroke-dasharray="4 3"') + `<circle cx="${r2(x)}" cy="${r2(y)}" r="8" fill="#fff" stroke="#6b7280"/>` + tx(x, y + 4, k + 1, 'font-size="11"'); });
+    b += dot(c, c);
+    b += `<circle cx="257" cy="43" r="7" fill="#fff" stroke="#6b7280"/>${tx(270, 47, LNG('1, 2 = आधीची तोंडे', '1, 2 = earlier facings'), 'text-anchor="start" font-size="12"')}`;
+    b += `<rect x="250" y="66" width="14" height="6" fill="#ea580c"/>${tx(270, 73, LNG('शेवटी तोंड', 'final facing'), 'text-anchor="start" font-size="12"')}`;
+    b += `<rect x="250" y="92" width="14" height="6" fill="#16a34a"/>${tx(270, 99, LNG(`${hm} हात → योग्य पर्याय`, `${hm} hand → correct option`), 'text-anchor="start" font-size="12" font-weight="700"')}`;
+    if (head) b += tx(250, 130, LNG('शीर्षासन: हात जागीच', 'Shirshasana: hands stay'), 'text-anchor="start" font-size="12"');
+    return svg(470, 240, b);
+  };
   // प्र. 34: वळणे + शीर्षासन. शीर्षासनात माणूस पुढे वाकून डोके खाली ठेवतो — हात त्याच दिशेला राहतात (मंडळाची उत्तरसूची: ईशान्य)
   def('r7headstand', 'दिशा: वळणे, हात व शीर्षासन', (R, Lv) => {
     const D = DIR8(), f0 = Lv === 1 ? 2 * R.ri(0, 3) : R.ri(0, 7);
@@ -1220,11 +1237,11 @@
     const same = nT === 2 && turns[0][0] === turns[1][0] && turns[0][1] === 2 && turns[1][1] === 2;
     const tt = same ? LNG(`${turns[0][0] > 0 ? 'उजवीकडे' : 'डावीकडे'} काटकोनात दोन वेळा वळला`, `turned to the ${turns[0][0] > 0 ? 'right' : 'left'} in a right angle two times`) : turns.map(tw).join(LNG(', नंतर ', ', then '));
     const hm = right ? LNG('उजवा', 'right') : LNG('डावा', 'left');
-    return mk(R, { q: LNG(`${nm[0]} ${D[f0]} दिशेकडे तोंड करून उभा आहे. तो ${tt}.${head ? ' नंतर त्याने शीर्षासन केले.' : ''} आता त्याचा ${hm} हात कोणत्या दिशेला असेल?`, `${nm[1]} is standing facing ${D[f0]}. He ${tt}.${head ? " Then he did 'Shirshasana'." : ''} Now in which direction will his ${hm} hand be?`),
+    return mk(R, { sfig: sfDir(path, hand, hm, head), q: LNG(`${nm[0]} ${D[f0]} दिशेकडे तोंड करून उभा आहे. तो ${tt}.${head ? ' नंतर त्याने शीर्षासन केले.' : ''} आता त्याचा ${hm} हात कोणत्या दिशेला असेल?`, `${nm[1]} is standing facing ${D[f0]}. He ${tt}.${head ? " Then he did 'Shirshasana'." : ''} Now in which direction will his ${hm} hand be?`),
       a: D[hand], w: [D[(hand + 4) % 8], D[f], D[(f + 4) % 8], D[(f0 + (right ? 2 : 6)) % 8]],
       steps: [LNG(`तोंड: ${path.map(i => D[i]).join(' → ')}`, `Facing: ${path.map(i => D[i]).join(' → ')}`), LNG(`तोंड ${D[f]} दिशेला → ${hm} हात ${D[hand]} दिशेला`, `Facing ${D[f]} → ${hm} hand towards ${D[hand]}`)]
         .concat(head ? [LNG('शीर्षासनात तो पुढे वाकून डोके जमिनीवर ठेवतो — हात त्याच दिशेला राहतात', 'In Shirshasana he bends forward and puts his head on the ground — the hands stay in the same directions')] : [])
-        .concat([LNG(`उत्तर: ${D[hand]}`, `Answer: ${D[hand]}`)]) });
+        .concat([LNG(`योग्य पर्याय: ${D[hand]}`, `Answer: ${D[hand]}`)]) });
   });
 
   // प्र. 35 / 44: सामाईक अक्षरांवरून सांकेतिक भाषा — 538 = abc, 365 = bcd, 695 = cde; CAN = ○△□, ANT = △□✱, NOT = □+✱
@@ -1394,21 +1411,40 @@
     return { P, tris, quads, concave };
   };
   def('r7triQuad', 'आकृतीतील त्रिकोण व चौकोन मोजणी', (R, Lv) => {
-    const W = 240, H = 110, v = R.pick([110, 120, 130, 140, 150]), segs = [[0, 0, W, 0], [W, 0, W, H], [W, H, 0, H], [0, H, 0, 0], [v, 0, v, H]];
-    const top = R.r() < 0.5, O = top ? [0, 0] : [0, H], far = top ? H : 0;
-    const tg = Lv === 1 ? [R.pick([[v, far], [v, H / 2]])] : [[v, far], [v, H / 2]];
-    tg.forEach(p => segs.push([O[0], O[1], p[0], p[1]]));
-    const right = R.pick(Lv === 1 ? ['h', 'd', 'n'] : ['h', 'd', 'hd', 'x']);
-    if (right.includes('h')) segs.push([v, H / 2, W, H / 2]);
-    if (right.includes('d')) segs.push(R.r() < 0.5 ? [v, 0, W, H] : [v, H, W, 0]);
-    if (right === 'x') segs.push([v, 0, W, H], [v, H, W, 0]);
-    if (Lv === 3 && R.r() < 0.4) segs.push([0, H / 2, v, H / 2]);
+    // प्रत्येक प्रश्नाला नवी आकृती: आयत / चौरस / त्रिकोण + कोपरे, मध्यबिंदू, बाजूंवरील बिंदू जोडणाऱ्या रेषा (पेपरसारखी आकृतीही कधी कधी)
+    const base = R.pick(['rect', 'rect', 'sq', 'tri', 'paper']);
+    let W = R.pick([200, 220, 240]), H = R.pick([100, 110, 120]), segs;
+    if (base === 'paper') {
+      const v = R.pick([110, 120, 130, 140, 150]); W = 240; H = 110; segs = [[0, 0, W, 0], [W, 0, W, H], [W, H, 0, H], [0, H, 0, 0], [v, 0, v, H]];
+      const top = R.r() < 0.5, O = top ? [0, 0] : [0, H], far = top ? H : 0;
+      (Lv === 1 ? [R.pick([[v, far], [v, H / 2]])] : [[v, far], [v, H / 2]]).forEach(p => segs.push([O[0], O[1], p[0], p[1]]));
+      const right = R.pick(['h', 'd', 'n', 'x']);
+      if (right === 'h') segs.push([v, H / 2, W, H / 2]);
+      if (right === 'd') segs.push(R.r() < 0.5 ? [v, 0, W, H] : [v, H, W, 0]);
+      if (right === 'x') segs.push([v, 0, W, H], [v, H, W, 0]);
+    } else {
+      if (base === 'sq') W = H = 140;
+      if (base === 'tri') { W = 220; H = 150; }
+      const C = base === 'tri' ? [[0, H], [W / 2, 0], [W, H]] : [[0, 0], [W, 0], [W, H], [0, H]];
+      const fr = Lv === 3 ? [0, 1 / 3, 1 / 2, 2 / 3] : [0, 1 / 2];
+      const bp = []; C.forEach((a, k) => { const b = C[(k + 1) % C.length]; fr.forEach(f => bp.push({ p: [a[0] + f * (b[0] - a[0]), a[1] + f * (b[1] - a[1])], sides: f === 0 ? [k, (k + C.length - 1) % C.length] : [k] })); });
+      segs = C.map((a, k) => [a[0], a[1], C[(k + 1) % C.length][0], C[(k + 1) % C.length][1]]);
+      const nC = Lv === 1 ? 2 : Lv === 2 ? R.ri(2, 3) : R.ri(3, 4), used = new Set();
+      for (let t = 0; t < 60 && used.size < nC; t++) {
+        const a = R.pick(bp), b = R.pick(bp); if (a === b || a.sides.some(x => b.sides.includes(x))) continue;
+        const key = [bp.indexOf(a), bp.indexOf(b)].sort().join(); if (used.has(key)) continue;
+        used.add(key); segs.push([a.p[0], a.p[1], b.p[0], b.p[1]]);
+      }
+      if (used.size < nC) return null;
+    }
     const { P, tris, quads, concave } = shapeCount(segs);
-    if (concave || tris.length > 16 || quads.length > 16 || tris.length < 2 || quads.length < 2) return null;
+    if (concave || tris.length > 18 || quads.length > 18 || tris.length < 2 || quads.length < 2) return null;
+    const dPS = (p, q) => { const [x1, y1, x2, y2] = q, L2 = (x2 - x1) ** 2 + (y2 - y1) ** 2, t = Math.max(0, Math.min(1, ((p[0] - x1) * (x2 - x1) + (p[1] - y1) * (y2 - y1)) / L2)); return Math.hypot(p[0] - x1 - t * (x2 - x1), p[1] - y1 - t * (y2 - y1)); };
+    if (P.some((p, i) => P.some((q, j) => j > i && Math.hypot(p[0] - q[0], p[1] - q[1]) < 14) || segs.some(q => { const d = dPS(p, q); return d > 1e-3 && d < 8; }))) return null;   // बिंदू खूप जवळ किंवा रेषेला जवळजवळ चिकटलेला — मुलांना गोंधळ
     const T_ = tris.length, Q = quads.length, t = Lv === 1 ? R.ri(1, 2) : R.pick([1, 2, 3, 3]);
     if (t === 3 && T_ === Q) return null;
-    const X = 20, Y = 15, LB = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', lab = i => LB[i];
-    const draw = labels => svg(W + 2 * X + (labels ? 10 : 0), H + 2 * Y + (labels ? 12 : 0), segs.map(s => ln(s[0] + X, s[1] + Y, s[2] + X, s[3] + Y)).join('') + (labels ? P.map((p, i) => tx(p[0] + X + (p[0] <= 0 ? -9 : p[0] >= W ? 9 : 8), p[1] + Y + (p[1] <= 0 ? -4 : p[1] >= H ? 14 : -5), lab(i), 'font-size="12" fill="#b45309" font-weight="700"')).join('') : ''));
+    const X = 20, Y = 22, LB = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', lab = i => LB[i];
+    const draw = labels => svg(W + 2 * X + 10, H + 2 * Y + 12, segs.map(s => ln(s[0] + X, s[1] + Y, s[2] + X, s[3] + Y)).join('') + (labels ? P.map((p, i) => { const dx = p[0] - W / 2, dy = p[1] - H / 2, d = Math.hypot(dx, dy) || 1; return [p[0] + 12 * dx / d, p[1] + 12 * dy / d + 4]; }).map((p, i) => tx(p[0] + X, p[1] + Y, lab(i), 'font-size="12" fill="#b45309" font-weight="700"')).join('') : ''));
     const nmS = sh => sh.map(lab).join('');
     const less = Q > T_, d = Math.abs(Q - T_), by = x => LNG(`${x} ने`, `by ${x}`);
     const q = t === 1 ? LNG('खालील आकृतीत एकूण त्रिकोण किती आहेत?', 'How many triangles are there in the following figure?') : t === 2 ? LNG('खालील आकृतीत एकूण चौकोन किती आहेत?', 'How many quadrilaterals are there in the following figure?')
