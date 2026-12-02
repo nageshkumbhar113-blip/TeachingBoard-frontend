@@ -704,11 +704,11 @@
     cross: (x, y) => `<path d="M${x - 3},${y - 3} L${x + 3},${y + 3} M${x + 3},${y - 3} L${x - 3},${y + 3}" stroke="#111" stroke-width="1.6"/>`,
   };
   const SHP = {
-    tri: { d: (x, y) => `<polygon points="${x + 16},${y + 3} ${x + 30},${y + 29} ${x + 2},${y + 29}" fill="#fff" stroke="#111" stroke-width="1.6"/>`, at: [[16, 15], [16, 24]], nm: 'त्रिकोण' },
-    tdn: { d: (x, y) => `<polygon points="${x + 2},${y + 3} ${x + 30},${y + 3} ${x + 16},${y + 29}" fill="#fff" stroke="#111" stroke-width="1.6"/>`, at: [[16, 9], [16, 17]], nm: 'उलटा त्रिकोण' },
-    sq: { d: (x, y) => `<rect x="${x + 4}" y="${y + 4}" width="24" height="24" fill="#fff" stroke="#111" stroke-width="1.6"/>`, at: [[16, 10], [16, 23]], nm: 'चौरस' },
-    ci: { d: (x, y) => `<circle cx="${x + 16}" cy="${y + 16}" r="13" fill="#fff" stroke="#111" stroke-width="1.6"/>`, at: [[16, 9], [16, 23]], nm: 'वर्तुळ' },
-    dia: { d: (x, y) => `<polygon points="${x + 16},${y + 2} ${x + 30},${y + 16} ${x + 16},${y + 30} ${x + 2},${y + 16}" fill="#fff" stroke="#111" stroke-width="1.6"/>`, at: [[16, 10], [16, 22]], nm: 'समभुज चौकोन' },
+    tri: { d: (x, y) => `<polygon points="${x + 16},${y + 3} ${x + 30},${y + 29} ${x + 2},${y + 29}" fill="#fff" stroke="#111" stroke-width="1.6"/>`, at: [[16, 15], [16, 24]], nm: 'त्रिकोण', en: 'triangles' },
+    tdn: { d: (x, y) => `<polygon points="${x + 2},${y + 3} ${x + 30},${y + 3} ${x + 16},${y + 29}" fill="#fff" stroke="#111" stroke-width="1.6"/>`, at: [[16, 9], [16, 17]], nm: 'उलटा त्रिकोण', en: 'upside-down triangles' },
+    sq: { d: (x, y) => `<rect x="${x + 4}" y="${y + 4}" width="24" height="24" fill="#fff" stroke="#111" stroke-width="1.6"/>`, at: [[16, 10], [16, 23]], nm: 'चौरस', en: 'squares' },
+    ci: { d: (x, y) => `<circle cx="${x + 16}" cy="${y + 16}" r="13" fill="#fff" stroke="#111" stroke-width="1.6"/>`, at: [[16, 9], [16, 23]], nm: 'वर्तुळ', en: 'circles' },
+    dia: { d: (x, y) => `<polygon points="${x + 16},${y + 2} ${x + 30},${y + 16} ${x + 16},${y + 30} ${x + 2},${y + 16}" fill="#fff" stroke="#111" stroke-width="1.6"/>`, at: [[16, 10], [16, 22]], nm: 'समभुज चौकोन', en: 'rhombuses' },
   };
   const cellSvg = (x, y, it) => SHP[it.s].d(x, y) + (it.m ? MARK[it.m](x + SHP[it.s].at[it.p][0], y + SHP[it.s].at[it.p][1]) : '');
   const strip = (items, q) => { const W = items.length * 34 + (q ? 30 : 0) + 4; return svg(W, 36, items.map((it, i) => cellSvg(2 + i * 34, 2, it)).join('') + (q ? `<text x="${W - 16}" y="27" font-size="24" font-weight="700" text-anchor="middle" font-family="Arial">?</text>` : '')); };
@@ -729,10 +729,12 @@
     <text x="${x + 55}" y="${y + 13}" font-size="14" text-anchor="middle" font-family="Arial">${t[0]}</text><text x="${x + 17}" y="${y + 88}" font-size="14" text-anchor="end" font-family="Arial">${t[1]}</text>
     <text x="${x + 93}" y="${y + 88}" font-size="14" text-anchor="start" font-family="Arial">${t[2]}</text><text x="${x + 55}" y="${y + 60}" font-size="14" text-anchor="middle" font-family="Arial">${t[3]}</text>`;
 
+  const shN = k => t(SHP[k].nm, SHP[k].en);
+  const ordE = n => n + (n % 100 >= 11 && n % 100 <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');
   T.patternPair = { name: 'आकृतिबंध — चित्रांचे गट, संख्या-त्रिकोण, चेहऱ्यांचा क्रम, संख्या आकृतिबंध, वाढणारी आकृती (2 प्रश्न)', gen(R, L, g7) {
     L = L || 2;
     const kind = R.pick(L === 1 ? ['grow', 'faces', 'numSeq', 'build'] : ['grow', 'numTri', 'faces', 'numSeq', 'build']);
-    const ord = n => n + ' वे';
+    const ord = n => t(n + ' वे', ordE(n));
     if (kind === 'grow') {
       const [A, B] = R.shuffle(['tri', 'sq', 'ci', 'dia']).slice(0, 2), marks = L === 1 ? [null, null] : R.shuffle(['dot', 'star', 'cross']).slice(0, 2);
       const step = L === 3 && R.r() < 0.5 ? 2 : 1, groups = 3;   // sizes 1,2,3 (or 1,3,5 at L3)
@@ -756,14 +758,18 @@
       if (uniq.length < 4) return null;
       // the option's words (the picture is what the child sees; these words go in the उकल)
       const desc = v => { const f = v[0].s, nF = v.filter(x => x.s === f).length, g = v.find(x => x.s !== f), nG = g ? v.filter(x => x.s === g.s).length : 0;
-        const mk2 = v[0].m ? (v.every(x => x.p === 0) ? ' — खूण सगळीकडे वर' : v.every(x => x.p === 1) ? ' — खूण सगळीकडे खाली' : ` — खूण ${v.map(x => x.p ? 'खाली' : 'वर').slice(0, 2).join(', ')}…`) : '';
-        return `${nF} ${SHP[f].nm}, मग ${nG} ${g ? SHP[g.s].nm : ''}${mk2}`; };
+        const up = t('वर', 'top'), dn = t('खाली', 'bottom');
+        const mk2 = v[0].m ? (v.every(x => x.p === 0) ? t(' — खूण सगळीकडे वर', ' — mark always at the top') : v.every(x => x.p === 1) ? t(' — खूण सगळीकडे खाली', ' — mark always at the bottom') : t(` — खूण ${v.map(x => x.p ? dn : up).slice(0, 2).join(', ')}…`, ` — mark ${v.map(x => x.p ? dn : up).slice(0, 2).join(', ')}…`)) : '';
+        return t(`${nF} ${SHP[f].nm}, मग ${nG} ${g ? SHP[g.s].nm : ''}${mk2}`, `${nF} ${SHP[f].en}, then ${nG} ${g ? SHP[g.s].en : ''}${mk2}`); };
       const map = {}, txt = (k, v) => putPic(map, desc(v), strip(v, false));
       const okT = txt('ok', W.ok), wrongT = uniq.filter(([k]) => k !== 'ok').map(([k, v]) => txt(k, v));
       const total = (groups + 1) * (2 + step * groups) / 2;   // 1+2+3+4 (or 1+3+5+7)
+      const sizes = Array.from({ length: groups }, (_, g) => size(g)).join(', ');
       const Q = {
-        next: () => figOpts(mk(R, { q: 'खालील चित्रांचा आकृतिबंध पूर्ण करा. "?" च्या जागी कोणती चित्रे येतील?', a: okT, w: wrongT, steps: [`युक्ती: गट मोजा — ${Array.from({ length: groups }, (_, g) => size(g)).join(', ')} … म्हणून पुढचा गट ${n} चा`, `आधी ${SHP[A].nm}, मग ${SHP[B].nm}`, ...(alt ? ['प्रत्येक आकृतीतील खूण आलटून पालटून वर-खाली येते (त्याच आकाराच्या मागच्या आकृतीपासून पुढे)'] : [])] }), map),
-        total: () => mk(R, { q: `खालील चित्रांच्या आकृतिबंधात "?" च्या जागचा गट धरून एकूण किती ${SHP[A].nm} होतील?`, a: total, w: [total - n, total + 1, n, total * 2], steps: [`${SHP[A].nm} चे गट: ${Array.from({ length: groups + 1 }, (_, g) => size(g)).join(' + ')}`, `= ${total}`] }),
+        next: () => figOpts(mk(R, { q: t('खालील चित्रांचा आकृतिबंध पूर्ण करा. "?" च्या जागी कोणती चित्रे येतील?', 'Complete the picture pattern given below. Which pictures will come in place of "?"?'), a: okT, w: wrongT,
+          steps: [t(`युक्ती: गट मोजा — ${sizes} … म्हणून पुढचा गट ${n} चा`, `Trick: count the groups — ${sizes} … so the next group has ${n}`), t(`आधी ${shN(A)}, मग ${shN(B)}`, `First ${shN(A)}, then ${shN(B)}`), ...(alt ? [t('प्रत्येक आकृतीतील खूण आलटून पालटून वर-खाली येते (त्याच आकाराच्या मागच्या आकृतीपासून पुढे)', 'The mark inside goes top and bottom by turns (continue from the last shape of the same kind)')] : [])] }), map),
+        total: () => mk(R, { q: t(`खालील चित्रांच्या आकृतिबंधात "?" च्या जागचा गट धरून एकूण किती ${shN(A)} होतील?`, `In the picture pattern below, how many ${shN(A)} will there be in all, including the group in place of "?"?`), a: total, w: [total - n, total + 1, n, total * 2],
+          steps: [t(`${shN(A)} चे गट: ${Array.from({ length: groups + 1 }, (_, g) => size(g)).join(' + ')}`, `Groups of ${shN(A)}: ${Array.from({ length: groups + 1 }, (_, g) => size(g)).join(' + ')}`), `= ${total}`, t('युक्ती: सगळे गट (? सह) लिहून बेरीज करा', 'Trick: write all the groups (with ?) and add')] }),
       };
       return pairUp(R, fig, Q, [['next', 'total']], '🔷');
     }
@@ -773,21 +779,25 @@
       const tops = [R.ri(1, L === 2 ? 4 : 3)]; for (let i = 0; i < 3; i++) tops.push(tops[i] * m + c);
       if (tops[3] > 400) return null;
       const midRule = L === 3 && R.r() < 0.5 ? 'lr' : 'sum';
-      const tri = t => { const l = t - d, r = t + d, mid = midRule === 'sum' ? t + l + r : l + r; return [t, l, r, mid]; };
+      const tri = tp => { const l = tp - d, r = tp + d, mid = midRule === 'sum' ? tp + l + r : l + r; return [tp, l, r, mid]; };
       const T4 = tri(tops[3]);
       const fig = svg(3 * 125 + 60, 96, [0, 1, 2].map(i => triSvg(i * 125, 2, tri(tops[i]))).join('') + `<text x="${3 * 125 + 30}" y="60" font-size="28" text-anchor="middle" font-family="Arial">?</text>`);
-      const one = t => svg(118, 94, triSvg(2, 2, t)), map = {};
+      const one = tt => svg(118, 94, triSvg(2, 2, tt)), map = {};
       const v = { ok: T4, swap: [T4[0], T4[2], T4[1], T4[3]], mid: [T4[0], T4[1], T4[2], T4[3] - 10], top: [T4[1] + 2 * d + 1, T4[1], T4[1] + 1, T4[3]], ruleW: tri(tops[2] * m) };
-      const key = t => t.join(',');
-      const items = Object.entries(v).filter(([k, t], i, a) => a.findIndex(([, u]) => key(u) === key(t)) === i);
+      const key = tt => tt.join(',');
+      const items = Object.entries(v).filter(([k, tt], i, a) => a.findIndex(([, u]) => key(u) === key(tt)) === i);
       if (items.length < 4) return null;
-      const tx = t => putPic(map, `वर ${t[0]}, कोपरे ${t[1]} व ${t[2]}, मध्ये ${t[3]}`, one(t));
-      const okT = tx(v.ok), wr = items.filter(([k]) => k !== 'ok').map(([, t]) => tx(t));
-      const ruleText = m === 1 ? `वरची संख्या + ${c}` : `वरची संख्या × ${m}${c ? ' + ' + c : ''}`, opT = m === 1 ? `+ ${c}` : `× ${m}${c ? ' + ' + c : ''}`, midText = midRule === 'sum' ? 'तिन्ही कोपऱ्यांतील संख्यांची बेरीज' : 'खालच्या दोन संख्यांची बेरीज';
+      const tx = tt => putPic(map, t(`वर ${tt[0]}, कोपरे ${tt[1]} व ${tt[2]}, मध्ये ${tt[3]}`, `top ${tt[0]}, corners ${tt[1]} and ${tt[2]}, middle ${tt[3]}`), one(tt));
+      const okT = tx(v.ok), wr = items.filter(([k]) => k !== 'ok').map(([, tt]) => tx(tt));
+      const ruleText = m === 1 ? t(`वरची संख्या + ${c}`, `top number + ${c}`) : t(`वरची संख्या × ${m}${c ? ' + ' + c : ''}`, `top number × ${m}${c ? ' + ' + c : ''}`), opT = m === 1 ? `+ ${c}` : `× ${m}${c ? ' + ' + c : ''}`;
+      const SUM3 = t('तिन्ही कोपऱ्यांतील संख्यांची बेरीज', 'the sum of the numbers at the three corners'), SUM2 = t('खालच्या दोन संख्यांची बेरीज', 'the sum of the two lower numbers'), midText = midRule === 'sum' ? SUM3 : SUM2;
       const Q = {
-        next: () => figOpts(mk(R, { q: 'खालील संख्या-आकृतिबंधात "?" च्या जागी कोणती आकृती येईल?', a: okT, w: wr, steps: [`युक्ती: आधी वरच्या संख्या पाहा: ${tops.slice(0, 3).join(' → ')} → (${ruleText}) → ${tops[3]}`, `खालचे कोपरे = वरची ${d > 0 ? '− ' + d + ' व + ' + d : ''}`, `मधली संख्या = ${midText} = ${T4[3]}`] }), map),
-        rule: () => mk(R, { q: `खालील संख्या-आकृतिबंधात त्रिकोणाच्या मधली संख्या कशी मिळते?`, a: midText, w: [midRule === 'sum' ? 'खालच्या दोन संख्यांची बेरीज' : 'तिन्ही कोपऱ्यांतील संख्यांची बेरीज', 'वरची संख्या × 2', 'खालच्या दोन संख्यांचा गुणाकार', 'वरची संख्या × 3'].filter(x => x !== midText), steps: [`उदा. पहिल्या त्रिकोणात ${tri(tops[0]).slice(0, 3).join(', ')} → ${tri(tops[0])[3]}`, midText] }),
-        top: () => mk(R, { q: `खालील संख्या-आकृतिबंधात "?" च्या आकृतीत सर्वांत वरची संख्या कोणती असेल?`, a: tops[3], w: [tops[2] * m, tops[3] + 1, tops[3] - c || tops[3] + 2, tops[2] + tops[1]], steps: [`युक्ती: ${tops.slice(0, 3).join(', ')} — प्रत्येक पुढची = मागची ${opT}`, `${tops[2]} ${opT} = ${tops[3]}`] }),
+        next: () => figOpts(mk(R, { q: t('खालील संख्या-आकृतिबंधात "?" च्या जागी कोणती आकृती येईल?', 'Which figure will replace "?" in the figure pattern given below?'), a: okT, w: wr,
+          steps: [t(`युक्ती: आधी वरच्या संख्या पाहा: ${tops.slice(0, 3).join(' → ')} → (${ruleText}) → ${tops[3]}`, `Trick: first look at the top numbers: ${tops.slice(0, 3).join(' → ')} → (${ruleText}) → ${tops[3]}`), t(`खालचे कोपरे = वरची − ${d} व + ${d}`, `Lower corners = top − ${d} and + ${d}`), t(`मधली संख्या = ${midText} = ${T4[3]}`, `Middle number = ${midText} = ${T4[3]}`)] }), map),
+        rule: () => mk(R, { q: t('खालील संख्या-आकृतिबंधात त्रिकोणाच्या मधली संख्या कशी मिळते?', 'In the figure pattern below, how is the number inside the triangle found?'), a: midText, w: [midRule === 'sum' ? SUM2 : SUM3, t('वरची संख्या × 2', 'top number × 2'), t('खालच्या दोन संख्यांचा गुणाकार', 'the product of the two lower numbers'), t('वरची संख्या × 3', 'top number × 3')].filter(x => x !== midText),
+          steps: [t(`उदा. पहिल्या त्रिकोणात ${tri(tops[0]).slice(0, 3).join(', ')} → ${tri(tops[0])[3]}`, `e.g. in the first triangle ${tri(tops[0]).slice(0, 3).join(', ')} → ${tri(tops[0])[3]}`), midText, t('युक्ती: पहिल्या त्रिकोणावर नियम तपासा, मग दुसऱ्यावर', 'Trick: test the rule on the first triangle, then on the second')] }),
+        top: () => mk(R, { q: t('खालील संख्या-आकृतिबंधात "?" च्या आकृतीत सर्वांत वरची संख्या कोणती असेल?', 'In the figure pattern below, what will be the top number of the figure in place of "?"?'), a: tops[3], w: [tops[2] * m, tops[3] + 1, tops[3] - c || tops[3] + 2, tops[2] + tops[1]],
+          steps: [t(`युक्ती: ${tops.slice(0, 3).join(', ')} — प्रत्येक पुढची = मागची ${opT}`, `Trick: ${tops.slice(0, 3).join(', ')} — each next one = the one before ${opT}`), `${tops[2]} ${opT} = ${tops[3]}`] }),
       };
       return pairUp(R, fig, Q, [['next', 'rule'], ['top', 'next']], '🔷');
     }
@@ -798,7 +808,7 @@
       const vals = { h: [0, 1, 2], e: [0, 1], m: [0, 1, 2], b: [0, 1], n: [0, 1] };
       const cyc = []; for (let i = 0; i < P; i++) { const f = { ...base }; change.forEach((a, j) => { f[a] = vals[a][(vals[a].indexOf(base[a]) + i * (j + 1)) % vals[a].length]; }); cyc.push(f); }
       if (new Set(cyc.map(f => JSON.stringify(f))).size !== P) return null;
-      const shown = P === 2 ? 6 : 6, seq = Array.from({ length: shown }, (_, i) => cyc[i % P]);
+      const shown = 6, seq = Array.from({ length: shown }, (_, i) => cyc[i % P]);
       const fig = faceRow(seq, true), ask = 2, nxt = [cyc[shown % P], cyc[(shown + 1) % P]];
       const tweak = (f, a) => ({ ...f, [a]: vals[a][(vals[a].indexOf(f[a]) + 1) % vals[a].length] });
       const other = attrs.filter(a => !change.includes(a));
@@ -806,7 +816,7 @@
       const key = p => JSON.stringify(p);
       const uniq = Object.entries(cands).filter(([k, p], i, a) => a.findIndex(([, u]) => key(u) === key(p)) === i);
       if (uniq.length < 4) return null;
-      const fd = f => [['', 'काटेरी केस', 'कुरळे केस'][f.h], f.e ? 'गोल डोळे' : 'ठिपके डोळे', f.n ? 'ठिपका नाक' : 'रेघ नाक', ['हसरा', 'उदास', 'सरळ तोंड'][f.m], f.b ? 'दाढी' : ''].filter(Boolean).join(', ');
+      const fd = f => [t(['', 'काटेरी केस', 'कुरळे केस'][f.h], ['', 'spiky hair', 'curly hair'][f.h]), f.e ? t('गोल डोळे', 'ring eyes') : t('ठिपके डोळे', 'dot eyes'), f.n ? t('ठिपका नाक', 'dot nose') : t('रेघ नाक', 'line nose'), t(['हसरा', 'उदास', 'सरळ तोंड'][f.m], ['smiling', 'sad', 'straight mouth'][f.m]), f.b ? t('दाढी', 'beard') : ''].filter(Boolean).join(', ');
       const map = {}, tx = (k, p) => putPic(map, p.map((f, i) => `${i + 1}) ${fd(f)}`).join(' · '), faceRow(p, false));
       const okT = tx('ok', cands.ok), wr = uniq.filter(([k]) => k !== 'ok').map(([k, p]) => tx(k, p));
       const N = R.ri(12, 25), fN = cyc[(N - 1) % P];
@@ -814,8 +824,10 @@
       const su = Object.entries(singles).filter(([k, f], i, a) => a.findIndex(([, u]) => key(u) === key(f)) === i);
       const map2 = {}, tx2 = (k, f) => putPic(map2, fd(f), faceRow([f], false));
       const Q = {
-        next: () => figOpts(mk(R, { q: `खालील चेहऱ्यांच्या आकृतिबंधात "?" च्या जागी पुढचे ${ask} चेहरे कोणते?`, a: okT, w: wr, steps: [`युक्ती: किती चेहऱ्यांनंतर तोच चेहरा परत येतो ते शोधा → दर ${P} चेहऱ्यांनी पुनरावृत्ती`, `${shown} चेहरे दिले आहेत → पुढचा ${shown + 1} वा = ${(shown % P) + 1} वा, मग ${((shown + 1) % P) + 1} वा`] }), map),
-        nth: () => su.length >= 4 ? figOpts(mk(R, { q: `खालील चेहऱ्यांचा आकृतिबंध असाच पुढे चालू ठेवला तर ${ord(N)} चेहरा कोणता असेल?`, a: tx2('ok', fN), w: su.filter(([k]) => k !== 'ok').map(([k, f]) => tx2(k, f)), steps: [`युक्ती: दर ${P} चेहऱ्यांनी पुनरावृत्ती → ${N} ÷ ${P} ची बाकी = ${N % P || P}`, `म्हणून ${ord(N)} चेहरा = ${ord(N % P || P)} चेहरा`] }), map2) : null,
+        next: () => figOpts(mk(R, { q: t(`खालील चेहऱ्यांच्या आकृतिबंधात "?" च्या जागी पुढचे ${ask} चेहरे कोणते?`, `Which ${ask} faces will come next in place of "?" in the picture pattern below?`), a: okT, w: wr,
+          steps: [t(`युक्ती: किती चेहऱ्यांनंतर तोच चेहरा परत येतो ते शोधा → दर ${P} चेहऱ्यांनी पुनरावृत्ती`, `Trick: find after how many faces the same face comes again → it repeats every ${P} faces`), t(`${shown} चेहरे दिले आहेत → पुढचा ${shown + 1} वा = ${(shown % P) + 1} वा, मग ${((shown + 1) % P) + 1} वा`, `${shown} faces are given → the ${ordE(shown + 1)} = the ${ordE((shown % P) + 1)}, then the ${ordE(((shown + 1) % P) + 1)}`)] }), map),
+        nth: () => su.length >= 4 ? figOpts(mk(R, { q: t(`खालील चेहऱ्यांचा आकृतिबंध असाच पुढे चालू ठेवला तर ${ord(N)} चेहरा कोणता असेल?`, `If the face pattern below goes on in the same way, which will be the ${ordE(N)} face?`), a: tx2('ok', fN), w: su.filter(([k]) => k !== 'ok').map(([k, f]) => tx2(k, f)),
+          steps: [t(`युक्ती: दर ${P} चेहऱ्यांनी पुनरावृत्ती → ${N} ÷ ${P} ची बाकी = ${N % P || P}`, `Trick: it repeats every ${P} faces → remainder of ${N} ÷ ${P} = ${N % P || P}`), t(`म्हणून ${ord(N)} चेहरा = ${ord(N % P || P)} चेहरा`, `So the ${ordE(N)} face = the ${ordE(N % P || P)} face`)] }), map2) : null,
       };
       return pairUp(R, fig, Q, [['next', 'nth']], '🔷');
     }
@@ -828,34 +840,37 @@
       if (seq.some(v => v < 0 || v > 5000)) return null;
       const shown = seq.slice(0, 5), nxt = seq.slice(5, 8), T10 = term(9);
       const diffs = shown.slice(1).map((v, i) => v - shown[i]);
-      const tri3 = t => t.join(', ');
-      const rule = fam === 'inc' ? `फरक ${diffs.join(', ')} … दरवेळी 1 ने वाढतो` : fam === 'dec' ? `कमी होणे ${diffs.map(v => -v).join(', ')} … दरवेळी 1 ने वाढते` : fam === 'alt' ? `आलटून पालटून + ${x}, − ${y}` : fam === 'dbl' ? 'प्रत्येक पद मागच्याच्या दुप्पट' : fam === 'sq' ? `वर्गसंख्या: ${R0}², ${R0 + 1}², ${R0 + 2}² …` : `फरक ${diffs.join(', ')} … दरवेळी 4 ने वाढतो`;
+      const tri3 = tt => tt.join(', ');
+      const rule = fam === 'inc' ? t(`फरक ${diffs.join(', ')} … दरवेळी 1 ने वाढतो`, `differences ${diffs.join(', ')} … grow by 1 every time`) : fam === 'dec' ? t(`कमी होणे ${diffs.map(v => -v).join(', ')} … दरवेळी 1 ने वाढते`, `the drops ${diffs.map(v => -v).join(', ')} … grow by 1 every time`) : fam === 'alt' ? t(`आलटून पालटून + ${x}, − ${y}`, `by turns + ${x}, − ${y}`) : fam === 'dbl' ? t('प्रत्येक पद मागच्याच्या दुप्पट', 'each term is double the one before') : fam === 'sq' ? t(`वर्गसंख्या: ${R0}², ${R0 + 1}², ${R0 + 2}² …`, `square numbers: ${R0}², ${R0 + 1}², ${R0 + 2}² …`) : t(`फरक ${diffs.join(', ')} … दरवेळी 4 ने वाढतो`, `differences ${diffs.join(', ')} … grow by 4 every time`);
       const Q = {
-        next3: () => mk(R, { q: `खालील संख्या आकृतिबंधातील पुढच्या 3 संख्या ओळखा. ${shown.join(', ')}, ___, ___, ___`, a: tri3(nxt), w: [tri3(nxt.map(v => v + 1)), tri3([nxt[0], nxt[1] + 1, nxt[2] + 2]), tri3([seq[4] + (seq[4] - seq[3]), seq[4] + 2 * (seq[4] - seq[3]), seq[4] + 3 * (seq[4] - seq[3])]), tri3([nxt[0] - 1, nxt[1] - 1, nxt[2] - 1])], steps: [`युक्ती: लगतच्या संख्यांतील फरक लिहा → ${rule}`, `पुढे: ${tri3(nxt)}`] }),
-        tenth: () => mk(R, { q: `खालील संख्या आकृतिबंध असाच पुढे चालू ठेवल्यास 10 वे पद कोणते? ${shown.join(', ')}, …`, a: T10, w: [term(8), term(10), T10 + 1, T10 - 2].filter(v => v >= 0), steps: [`युक्ती: ${rule}`, `6 वे ते 10 वे: ${seq.slice(5).join(', ')}, ${term(8)}, ${T10}`] }),
+        next3: () => mk(R, { q: t(`खालील संख्या आकृतिबंधातील पुढच्या 3 संख्या ओळखा. ${shown.join(', ')}, ___, ___, ___`, `Identify the next 3 numbers in the following pattern. ${shown.join(', ')}, ___, ___, ___`), a: tri3(nxt), w: [tri3(nxt.map(v => v + 1)), tri3([nxt[0], nxt[1] + 1, nxt[2] + 2]), tri3([seq[4] + (seq[4] - seq[3]), seq[4] + 2 * (seq[4] - seq[3]), seq[4] + 3 * (seq[4] - seq[3])]), tri3([nxt[0] - 1, nxt[1] - 1, nxt[2] - 1])],
+          steps: [t(`युक्ती: लगतच्या संख्यांतील फरक लिहा → ${rule}`, `Trick: write the differences of neighbouring numbers → ${rule}`), t(`पुढे: ${tri3(nxt)}`, `Next: ${tri3(nxt)}`)] }),
+        tenth: () => mk(R, { q: t(`खालील संख्या आकृतिबंध असाच पुढे चालू ठेवल्यास 10 वे पद कोणते? ${shown.join(', ')}, …`, `If the pattern goes on in the same way, what will be the 10th term? ${shown.join(', ')}, …`), a: T10, w: [term(8), term(10), T10 + 1, T10 - 2].filter(v => v >= 0),
+          steps: [t(`युक्ती: ${rule}`, `Trick: ${rule}`), t(`6 वे ते 10 वे: ${seq.slice(5).join(', ')}, ${term(8)}, ${T10}`, `6th to 10th: ${seq.slice(5).join(', ')}, ${term(8)}, ${T10}`)] }),
       };
-      const q = pairUp(R, '', Q, [['next3', 'tenth']], '🔷');
-      return q;
+      return pairUp(R, '', Q, [['next3', 'tenth']], '🔷');
     }
     // build: growing figures 1, 2, 3 drawn
     const fam = R.pick(L === 1 ? ['sticks', 'dots'] : ['sticks', 'dots', 'Lshape', 'tri']);
     const count = n => fam === 'sticks' ? 3 * n + 1 : fam === 'dots' ? n * (n + 1) / 2 : fam === 'Lshape' ? 2 * n + 1 : 2 * n + 1;
-    const what = fam === 'sticks' ? 'काड्या' : fam === 'dots' ? 'ठिपके' : fam === 'Lshape' ? 'चौरस' : 'काड्या';
+    const what = fam === 'sticks' ? t('काड्या', 'sticks') : fam === 'dots' ? t('ठिपके', 'dots') : fam === 'Lshape' ? t('चौरस', 'squares') : t('काड्या', 'sticks');
     let b = '', x0 = 6;
     for (let n = 1; n <= 3; n++) {
       if (fam === 'sticks') { for (let i = 0; i <= n; i++) b += `<line x1="${x0 + i * 20}" y1="10" x2="${x0 + i * 20}" y2="30" stroke="#b45309" stroke-width="3" stroke-linecap="round"/>`; for (let i = 0; i < n; i++) b += `<line x1="${x0 + i * 20}" y1="10" x2="${x0 + i * 20 + 20}" y2="10" stroke="#b45309" stroke-width="3" stroke-linecap="round"/><line x1="${x0 + i * 20}" y1="30" x2="${x0 + i * 20 + 20}" y2="30" stroke="#b45309" stroke-width="3" stroke-linecap="round"/>`; }
       if (fam === 'dots') for (let r = 0; r < n; r++) for (let c = 0; c <= r; c++) b += `<circle cx="${x0 + 30 + (c - r / 2) * 14}" cy="${8 + r * 13}" r="4" fill="#1565c0"/>`;
       if (fam === 'Lshape') for (let i = 0; i <= n; i++) { b += `<rect x="${x0}" y="${8 + i * 12}" width="12" height="12" fill="#bbdefb" stroke="#111"/>`; if (i) b += `<rect x="${x0 + i * 12}" y="${8 + n * 12}" width="12" height="12" fill="#bbdefb" stroke="#111"/>`; }
       if (fam === 'tri') { for (let i = 0; i < n; i++) { const ax = x0 + i * 8, up = i % 2 === 0; b += `<polygon points="${ax},${up ? 34 : 10} ${ax + 16},${up ? 34 : 10} ${ax + 8},${up ? 10 : 34}" fill="none" stroke="#b45309" stroke-width="2.6" stroke-linejoin="round"/>`; } }
-      b += `<text x="${x0 + 20}" y="${fam === 'dots' ? 60 : 56}" font-size="12" text-anchor="middle" ${FONT}>आकृती ${n}</text>`;
+      b += `<text x="${x0 + 20}" y="${fam === 'dots' ? 60 : 56}" font-size="12" text-anchor="middle" ${FONT}>${t('आकृती', 'Figure')} ${n}</text>`;
       x0 += fam === 'sticks' ? n * 20 + 40 : fam === 'dots' ? 70 : fam === 'Lshape' ? (n + 1) * 12 + 34 : n * 8 + 50;
     }
     const fig = svg(x0 + 10, 66, b);
     const N5 = R.pick([5, 6, 7, 8, 10]), target = R.ri(8, fam === 'dots' ? 12 : 20), tc = count(target);
-    const steps0 = fam === 'sticks' ? 'युक्ती: पहिल्या चौरसाला 4, नंतर प्रत्येक नवीन चौरसाला 3 काड्या → 3n + 1' : fam === 'dots' ? 'युक्ती: n व्या आकृतीत 1 + 2 + … + n ठिपके' : fam === 'Lshape' ? 'युक्ती: प्रत्येक आकृतीत 2 चौरस वाढतात → 2n + 1' : 'युक्ती: प्रत्येक नवीन त्रिकोणाला 2 काड्या → 2n + 1';
+    const steps0 = fam === 'sticks' ? t('युक्ती: पहिल्या चौरसाला 4, नंतर प्रत्येक नवीन चौरसाला 3 काड्या → 3n + 1', 'Trick: 4 sticks for the first square, then 3 for every new square → 3n + 1') : fam === 'dots' ? t('युक्ती: n व्या आकृतीत 1 + 2 + … + n ठिपके', 'Trick: the nth figure has 1 + 2 + … + n dots') : fam === 'Lshape' ? t('युक्ती: प्रत्येक आकृतीत 2 चौरस वाढतात → 2n + 1', 'Trick: every figure grows by 2 squares → 2n + 1') : t('युक्ती: प्रत्येक नवीन त्रिकोणाला 2 काड्या → 2n + 1', 'Trick: every new triangle needs 2 sticks → 2n + 1');
     const Q = {
-      nth: () => mk(R, { q: `खालील वाढणाऱ्या आकृत्या पाहा. याच क्रमाने ${N5} व्या आकृतीत किती ${what} लागतील?`, a: count(N5), w: [count(N5) + 1, count(N5 - 1), count(N5 + 1), N5 * 4].filter(v => v !== count(N5)), steps: [steps0, `आकृती 1, 2, 3: ${count(1)}, ${count(2)}, ${count(3)}`, `${N5} वी: ${count(N5)}`] }),
-      which: () => mk(R, { q: `खालील वाढणाऱ्या आकृत्या पाहा. याच क्रमाने कितव्या आकृतीत ${tc} ${what} असतील?`, a: target, fmt: v => ord(v), w: [target + 1, target - 1, tc, target + 2].filter(v => v > 0), steps: [steps0, `${count(target - 1)} (आकृती ${target - 1}) → ${tc} (आकृती ${target})`] }),
+      nth: () => mk(R, { q: t(`खालील वाढणाऱ्या आकृत्या पाहा. याच क्रमाने ${N5} व्या आकृतीत किती ${what} लागतील?`, `Look at the growing figures below. In the same way, how many ${what} will the ${ordE(N5)} figure need?`), a: count(N5), w: [count(N5) + 1, count(N5 - 1), count(N5 + 1), N5 * 4].filter(v => v !== count(N5)),
+        steps: [steps0, t(`आकृती 1, 2, 3: ${count(1)}, ${count(2)}, ${count(3)}`, `Figures 1, 2, 3: ${count(1)}, ${count(2)}, ${count(3)}`), t(`${N5} वी: ${count(N5)}`, `${ordE(N5)}: ${count(N5)}`)] }),
+      which: () => mk(R, { q: t(`खालील वाढणाऱ्या आकृत्या पाहा. याच क्रमाने कितव्या आकृतीत ${tc} ${what} असतील?`, `Look at the growing figures below. In the same way, which figure will have ${tc} ${what}?`), a: target, fmt: v => t(ord(v), `the ${ordE(v)} figure`), w: [target + 1, target - 1, tc, target + 2].filter(v => v > 0),
+        steps: [steps0, t(`${count(target - 1)} (आकृती ${target - 1}) → ${tc} (आकृती ${target})`, `${count(target - 1)} (figure ${target - 1}) → ${tc} (figure ${target})`)] }),
     };
     return pairUp(R, fig, Q, [['nth', 'which']], '🔷');
   } };
@@ -893,11 +908,17 @@
       return `<path d="M${cx},${cy} L${cx + r},${cy} A${r},${r} 0 1,1 ${cx},${cy - r} Z" fill="${SH}" stroke="#111" stroke-width="1.5"/>`; }
     const w = 56 * part; return `<rect x="${x}" y="${y + 2}" width="${w}" height="56" fill="${SH}" stroke="#111" stroke-width="1.5"/>`;
   }
-  const NUMW = ['', 'एक', 'दोन', 'तीन', 'चार', 'पाच'];
-  // मराठी नावे: 1½ दीड, 2½ अडीच, 3½ साडेतीन; w¼ सव्वा…; w¾ पावणे (w+1)
-  const fracName = (w, p) => p === 0.5 ? (w === 1 ? 'दीड' : w === 2 ? 'अडीच' : 'साडे' + NUMW[w]) : p === 0.25 ? (w === 1 ? 'सव्वा' : 'सव्वा' + NUMW[w]) : (w === 0 ? 'पाऊण' : 'पावणे' + NUMW[w + 1]);
-  const partWord = p => p === 0.5 ? 'अर्धा' : p === 0.25 ? 'पाव' : 'पाऊण';
+  const NUMW = ['', 'एक', 'दोन', 'तीन', 'चार', 'पाच'], NUMW_EN = ['', 'one', 'two', 'three', 'four', 'five'];
+  const cap1 = s => s ? s[0].toUpperCase() + s.slice(1) : s;
+  // मराठी नावे: 1½ दीड, 2½ अडीच, 3½ साडेतीन; w¼ सव्वा…; w¾ पावणे (w+1) · English: "two and a half", "one and a quarter", "one and three quarters"
+  const fracName = (w, p) => t(p === 0.5 ? (w === 1 ? 'दीड' : w === 2 ? 'अडीच' : 'साडे' + NUMW[w]) : p === 0.25 ? (w === 1 ? 'सव्वा' : 'सव्वा' + NUMW[w]) : (w === 0 ? 'पाऊण' : 'पावणे' + NUMW[w + 1]),
+    cap1(`${w ? NUMW_EN[w] + ' and ' : ''}${p === 0.5 ? 'a half' : p === 0.25 ? 'a quarter' : 'three quarters'}`));
+  const partWord = p => t(p === 0.5 ? 'अर्धा' : p === 0.25 ? 'पाव' : 'पाऊण', p === 0.5 ? 'a half' : p === 0.25 ? 'a quarter' : 'three quarters');
+  const fullAnd = (w, p) => t(`${NUMW[w]} पूर्ण आणि ${partWord(p)}`, cap1(`${NUMW_EN[w]} full and ${partWord(p)}`));
   const partFr = p => p === 0.5 ? [1, 2] : p === 0.25 ? [1, 4] : [3, 4];
+  // (अ)(ब)(क)(ड) in Marathi, (a)(b)(c)(d) in English — as the papers print them
+  const LBL = () => t(['अ', 'ब', 'क', 'ड'], ['a', 'b', 'c', 'd']);
+  const FIGW = l => t(`आकृती (${l})`, `figure (${l})`);
   // fraction cards a/b written like in the paper
   const cardsSvg = fs => svg(fs.length * 46 + 8, 62, fs.map(([a, b], i) => { const x = 27 + i * 46; return `<text x="${x}" y="24" font-size="19" text-anchor="middle" font-family="Arial">${a}</text><line x1="${x - 11}" y1="31" x2="${x + 11}" y2="31" stroke="#111" stroke-width="1.6"/><text x="${x}" y="51" font-size="19" text-anchor="middle" font-family="Arial">${b}</text>${i < fs.length - 1 ? `<text x="${x + 21}" y="38" font-size="18" font-family="Arial">,</text>` : ''}`; }).join(''));
 
@@ -910,19 +931,19 @@
       const C = [['ok', b, a, true], ['rest', b, b - a, true], ['unequal', b, a, false], ['ratio', a + b, a, true], ['more', b + 1, a, true]];
       const seen = new Set(), map = {}, txt = {}; const uniq = [];
       for (const [k, n, s, eq] of C) { const key = `${n}|${s}|${eq}`; if (seen.has(key) || s < 1 || s >= n) continue; seen.add(key); uniq.push(k);
-        txt[k] = putPic(map, `${n} ${eq ? 'समान' : 'असमान'} भाग, ${s} रेखांकित`, fracPic(R, shape, n, s, eq, spread)); }
+        txt[k] = putPic(map, t(`${n} ${eq ? 'समान' : 'असमान'} भाग, ${s} रेखांकित`, `${n} ${eq ? 'equal' : 'unequal'} parts, ${s} shaded`), fracPic(R, shape, n, s, eq, spread)); }
       if (!uniq.includes('ok') || uniq.length < 4) return null;
       const fig = cardsSvg([[a, b]]);
       const Q = {
-        pick: () => figOpts(mk(R, { q: `खाली दिलेला अपूर्णांक कोणती आकृती दाखवते?`, a: txt.ok, w: R.shuffle(uniq.filter(k => k !== 'ok')).map(k => txt[k]),
-          steps: [`युक्ती: छेद ${b} = एकूण समान भाग, अंश ${a} = रेखांकित भाग`, 'भाग समान असले तरच अपूर्णांक — असमान भागांची आकृती चालत नाही', `रेखांकित ${a} व न रेखांकित ${b - a} यांची अदलाबदल करू नका`] }), map),
-        toOne: () => mk(R, { q: `हा अपूर्णांक 1 पूर्ण होण्यासाठी त्यात आणखी किती मिळवावे लागतील?`, a: fr(b - a, b), w: [fr(a, b), fr(1, b), fr(b - a, a), fr(b, b - a)],
-          steps: [`1 = ${fr(b, b)}`, `${fr(b, b)} − ${fr(a, b)} = ${fr(b - a, b)}`, 'युक्ती: आकृतीतील न रेखांकित भाग मोजा'] }),
+        pick: () => figOpts(mk(R, { q: t('खाली दिलेला अपूर्णांक कोणती आकृती दाखवते?', 'Which figure shows the fraction given below?'), a: txt.ok, w: R.shuffle(uniq.filter(k => k !== 'ok')).map(k => txt[k]),
+          steps: [t(`युक्ती: छेद ${b} = एकूण समान भाग, अंश ${a} = रेखांकित भाग`, `Trick: denominator ${b} = total equal parts, numerator ${a} = shaded parts`), t('भाग समान असले तरच अपूर्णांक — असमान भागांची आकृती चालत नाही', 'The parts must be equal — a figure with unequal parts does not show a fraction'), t(`रेखांकित ${a} व न रेखांकित ${b - a} यांची अदलाबदल करू नका`, `Do not mix up the ${a} shaded and the ${b - a} unshaded parts`)] }), map),
+        toOne: () => mk(R, { q: t('हा अपूर्णांक 1 पूर्ण होण्यासाठी त्यात आणखी किती मिळवावे लागतील?', 'How much must be added to this fraction to make 1 whole?'), a: fr(b - a, b), w: [fr(a, b), fr(1, b), fr(b - a, a), fr(b, b - a)],
+          steps: [`1 = ${fr(b, b)}`, `${fr(b, b)} − ${fr(a, b)} = ${fr(b - a, b)}`, t('युक्ती: आकृतीतील न रेखांकित भाग मोजा', 'Trick: count the unshaded parts of the figure')] }),
       };
       return pairUp(R, fig, Q, [['pick', 'toOne']], '🟦');
     }
     if (kind === 'proper') {
-      const LB = ['अ', 'ब', 'क', 'ड'], ask = L === 1 || R.r() < 0.65 ? 'proper' : 'improper';
+      const LB = LBL(), ask = L === 1 || R.r() < 0.65 ? 'proper' : 'improper';
       const ns = R.shuffle(L === 1 ? [3, 4, 5, 6] : [3, 4, 5, 6, 7]).slice(0, 4);
       const one = R.ri(0, 3), panels = ns.map((n, i) => {
         const small = ask === 'proper' ? i === one : i !== one;
@@ -939,19 +960,21 @@
         b += `<text x="${x0 + PW / 2}" y="${y0 + 62}" font-size="14" text-anchor="middle" ${FONT}>(${LB[i]})</text>`; });
       const fig = svg(cols * (PW + 14) + 8, Math.ceil(4 / cols) * 70 + 6, b);
       const val = p => p.w === 0 ? fr(p.j, p.n) : p.j === 0 ? fr(p.n * p.w, p.n) : mx(p.w, p.j, p.n);
-      const others = [0, 1, 2, 3].filter(i => i !== one), qi = R.pick(others.filter(i => panels[i].j) .length ? others.filter(i => panels[i].j) : others), P = panels[qi];
+      const others = [0, 1, 2, 3].filter(i => i !== one), qi = R.pick(others.filter(i => panels[i].j).length ? others.filter(i => panels[i].j) : others), P = panels[qi];
       const Q = {
-        which: () => mk(R, { q: ask === 'proper' ? 'खालील आकृत्यांपैकी कोणत्या आकृतीतील रेखांकित भाग 1 पेक्षा लहान अपूर्णांक (छेदापेक्षा अंश लहान) दाखवतो?' : 'खालील आकृत्यांपैकी कोणत्या आकृतीतील रेखांकित भाग 1 किंवा 1 पेक्षा मोठा अपूर्णांक दाखवतो?',
-          a: `आकृती (${LB[one]})`, w: others.map(i => `आकृती (${LB[i]})`),
-          steps: ['युक्ती: एखादी पूर्ण पट्टी रेखांकित असेल तर तो भाग 1 किंवा 1 पेक्षा मोठा', ...panels.map((p, i) => `(${LB[i]}) = ${val(p)}`)] }),
+        which: () => mk(R, { q: ask === 'proper' ? t('खालील आकृत्यांपैकी कोणत्या आकृतीतील रेखांकित भाग 1 पेक्षा लहान अपूर्णांक (छेदापेक्षा अंश लहान) दाखवतो?', 'In the figures given below, which shaded portion shows a fraction less than 1 (a proper fraction)?')
+          : t('खालील आकृत्यांपैकी कोणत्या आकृतीतील रेखांकित भाग 1 किंवा 1 पेक्षा मोठा अपूर्णांक दाखवतो?', 'In the figures given below, which shaded portion shows a fraction equal to or more than 1?'),
+          a: FIGW(LB[one]), w: others.map(i => FIGW(LB[i])),
+          steps: [t('युक्ती: एखादी पूर्ण पट्टी रेखांकित असेल तर तो भाग 1 किंवा 1 पेक्षा मोठा', 'Trick: if a whole strip is shaded, the portion is 1 or more'), ...panels.map((p, i) => `(${LB[i]}) = ${val(p)}`)] }),
         value: () => {
-          if (P.w === 0) return mk(R, { q: `आकृती (${LB[qi]}) मधील रेखांकित भाग कोणता अपूर्णांक दाखवतो?`, a: fr(P.j, P.n), w: [fr(P.n - P.j, P.n), fr(P.j, P.n - P.j), mx(1, P.j, P.n), fr(P.n, P.j)], steps: [`${P.n} समान भागांपैकी ${P.j} रेखांकित → ${fr(P.j, P.n)}`, 'युक्ती: छेद = एकूण समान भाग, अंश = रेखांकित भाग'] });
-          if (P.j === 0) return mk(R, { q: `आकृती (${LB[qi]}) मधील रेखांकित भाग कोणता अपूर्णांक दाखवतो?`, a: fr(P.n * P.w, P.n), w: [fr(P.n - 1, P.n), fr(1, P.n), fr(P.n, P.n + 1), mx(1, 1, P.n)], steps: [`संपूर्ण पट्टी रेखांकित: ${fr(P.n, P.n)} = 1`, 'युक्ती: अंश = छेद असेल तर अपूर्णांक = 1'] });
+          const QV = t(`आकृती (${LB[qi]}) मधील रेखांकित भाग कोणता अपूर्णांक दाखवतो?`, `Which fraction does the shaded portion in figure (${LB[qi]}) show?`);
+          if (P.w === 0) return mk(R, { q: QV, a: fr(P.j, P.n), w: [fr(P.n - P.j, P.n), fr(P.j, P.n - P.j), mx(1, P.j, P.n), fr(P.n, P.j)], steps: [t(`${P.n} समान भागांपैकी ${P.j} रेखांकित → ${fr(P.j, P.n)}`, `${P.j} of ${P.n} equal parts shaded → ${fr(P.j, P.n)}`), t('युक्ती: छेद = एकूण समान भाग, अंश = रेखांकित भाग', 'Trick: denominator = total equal parts, numerator = shaded parts')] });
+          if (P.j === 0) return mk(R, { q: QV, a: fr(P.n * P.w, P.n), w: [fr(P.n - 1, P.n), fr(1, P.n), fr(P.n, P.n + 1), mx(1, 1, P.n)], steps: [t(`संपूर्ण पट्टी रेखांकित: ${fr(P.n, P.n)} = 1`, `The whole strip is shaded: ${fr(P.n, P.n)} = 1`), t('युक्ती: अंश = छेद असेल तर अपूर्णांक = 1', 'Trick: if numerator = denominator, the fraction = 1')] });
           const imp = P.w * P.n + P.j;
-          if (R.r() < 0.5) return mk(R, { q: `आकृती (${LB[qi]}) मधील रेखांकित भाग पूर्णांकयुक्त अपूर्णांकात कोणता?`, a: mx(P.w, P.j, P.n), w: [fr(P.j, P.n), P.n - P.j !== P.j ? mx(P.w, P.n - P.j, P.n) : mx(P.w + 1, P.j, P.n), mx(P.w + 1, P.j, P.n), fr(imp, (P.w + 1) * P.n)],
-            steps: [`${P.w} पूर्ण पट्टी${P.w > 1 ? 'या' : ''} + ${P.n} पैकी ${P.j} भाग`, `= ${mx(P.w, P.j, P.n)}`, 'युक्ती: पूर्ण रेखांकित पट्ट्या = पूर्णांक, उरलेल्या पट्टीचा भाग = अपूर्णांक'] });
-          return mk(R, { q: `आकृती (${LB[qi]}) मधील रेखांकित भाग साध्या (अंश/छेद) रूपात कोणता?`, a: fr(imp, P.n), w: [fr(imp, (P.w + 1) * P.n), fr(P.j, P.n), fr(P.w + P.j, P.n), fr(P.n, imp)],
-            steps: [`प्रत्येक पट्टीत ${P.n} भाग → रेखांकित भाग मोजा: ${P.w} × ${P.n} + ${P.j} = ${imp}`, `छेद ${P.n} च (एका पट्टीचे भाग) → ${fr(imp, P.n)}`, 'युक्ती: छेदासाठी सर्व पट्ट्यांचे भाग मोजू नका'] });
+          if (R.r() < 0.5) return mk(R, { q: t(`आकृती (${LB[qi]}) मधील रेखांकित भाग पूर्णांकयुक्त अपूर्णांकात कोणता?`, `Write the shaded portion of figure (${LB[qi]}) as a mixed number.`), a: mx(P.w, P.j, P.n), w: [fr(P.j, P.n), P.n - P.j !== P.j ? mx(P.w, P.n - P.j, P.n) : mx(P.w + 1, P.j, P.n), mx(P.w + 1, P.j, P.n), fr(imp, (P.w + 1) * P.n)],
+            steps: [t(`${P.w} पूर्ण पट्टी${P.w > 1 ? 'या' : ''} + ${P.n} पैकी ${P.j} भाग`, `${P.w} whole ${P.w > 1 ? 'strips' : 'strip'} + ${P.j} of ${P.n} parts`), `= ${mx(P.w, P.j, P.n)}`, t('युक्ती: पूर्ण रेखांकित पट्ट्या = पूर्णांक, उरलेल्या पट्टीचा भाग = अपूर्णांक', 'Trick: whole shaded strips = the whole number, the part of the last strip = the fraction')] });
+          return mk(R, { q: t(`आकृती (${LB[qi]}) मधील रेखांकित भाग साध्या (अंश/छेद) रूपात कोणता?`, `Write the shaded portion of figure (${LB[qi]}) as a fraction (numerator/denominator).`), a: fr(imp, P.n), w: [fr(imp, (P.w + 1) * P.n), fr(P.j, P.n), fr(P.w + P.j, P.n), fr(P.n, imp)],
+            steps: [t(`प्रत्येक पट्टीत ${P.n} भाग → रेखांकित भाग मोजा: ${P.w} × ${P.n} + ${P.j} = ${imp}`, `Each strip has ${P.n} parts → count the shaded parts: ${P.w} × ${P.n} + ${P.j} = ${imp}`), t(`छेद ${P.n} च (एका पट्टीचे भाग) → ${fr(imp, P.n)}`, `The denominator stays ${P.n} (parts of one strip) → ${fr(imp, P.n)}`), t('युक्ती: छेदासाठी सर्व पट्ट्यांचे भाग मोजू नका', 'Trick: for the denominator do not count the parts of all the strips')] });
         },
       };
       return pairUp(R, fig, Q, [['which', 'value']], '🟦');
@@ -961,17 +984,17 @@
       let b = '', x = 4; for (let i = 0; i < w; i++) { b += piece(shape, x, 4, 1); x += 70; } b += piece(shape, x, 4, p);
       const fig = svg(x + 66, 66, b);
       const [pn, pd] = partFr(p), imp = w * pd + pn;
-      const right = [fracName(w, p), `${NUMW[w]} पूर्ण आणि ${partWord(p)}`, mx(w, pn, pd), fr(imp, pd)];
-      const wrongs = [w > 1 ? fracName(w - 1, p) : fracName(w + 1, p), fracName(w, p === 0.5 ? 0.25 : 0.5), mx(w + 1, pn, pd), fr(w + pn, pd), `${NUMW[w + 1]} पूर्ण आणि ${partWord(p)}`, fr(imp, pd * (w + 1))].filter(s => !right.includes(s));
+      const right = [fracName(w, p), fullAnd(w, p), mx(w, pn, pd), fr(imp, pd)];
+      const wrongs = [w > 1 ? fracName(w - 1, p) : fracName(w + 1, p), fracName(w, p === 0.5 ? 0.25 : 0.5), mx(w + 1, pn, pd), fr(w + pn, pd), fullAnd(w + 1, p), fr(imp, pd * (w + 1))].filter(s => !right.includes(s));
       const Q = {
-        not: () => { const bad = R.pick(wrongs.slice(0, 3)); return mk(R, { q: 'खालीलपैकी कोणता पर्याय आकृतीने दाखवलेला अपूर्णांक दाखवत नाही?', a: bad, w: R.shuffle(right),
-          steps: [`${w} पूर्ण + ${partWord(p)} = ${mx(w, pn, pd)}`, `म्हणजे ${right.join(' = ')}`, `युक्ती: ½ → दीड, अडीच, साडे…; ¼ → सव्वा…; ¾ → पावणे (पुढची संख्या)`, `"${bad}" बरोबर नाही`] }); },
-        name: () => mk(R, { q: 'आकृतीतील रेखांकित भाग मराठीत कसा म्हणतात?', a: fracName(w, p), w: [w > 1 ? fracName(w - 1, p) : fracName(w + 1, p), ...[0.5, 0.25, 0.75].filter(t => t !== p).map(t => fracName(w, t))],
-          steps: [`${w} पूर्ण + ${partWord(p)} = ${mx(w, pn, pd)}`, 'युक्ती: पावणे म्हणजे पुढच्या संख्येतून पाव कमी (पावणेतीन = 2¾)'] }),
-        imp: () => mk(R, { q: 'आकृतीतील रेखांकित भाग साध्या (अंश/छेद) रूपात कोणता?', a: fr(imp, pd), w: [fr(w + pn, pd), fr(imp, pd * (w + 1)), fr(pd, imp), fr(imp + 1, pd)],
-          steps: [`${w} पूर्ण = ${fr(w * pd, pd)}`, `${fr(w * pd, pd)} + ${fr(pn, pd)} = ${fr(imp, pd)}`, `युक्ती: पूर्ण × छेद + अंश`] }),
-        fill: () => mk(R, { q: `शेवटच्या आकृतीचा आणखी किती भाग रेखांकित केला तर ${w + 1} पूर्ण आकृत्या होतील?`, a: fr(pd - pn, pd), w: ['1/2', '1/4', '3/4', '1', '2/3'].filter(s => s !== fr(pd - pn, pd)),
-          steps: [`शेवटच्या आकृतीचा ${partWord(p)} भाग आहे`, `1 − ${fr(pn, pd)} = ${fr(pd - pn, pd)}`, 'युक्ती: अर्धा + अर्धा = 1, पाव + पाऊण = 1'] }),
+        not: () => { const bad = R.pick(wrongs.slice(0, 3)); return mk(R, { q: t('खालीलपैकी कोणता पर्याय आकृतीने दाखवलेला अपूर्णांक दाखवत नाही?', 'Which of the following options does not indicate the fraction shown in the figure?'), a: bad, w: R.shuffle(right),
+          steps: [t(`${w} पूर्ण + ${partWord(p)} = ${mx(w, pn, pd)}`, `${w} whole + ${partWord(p)} = ${mx(w, pn, pd)}`), t(`म्हणजे ${right.join(' = ')}`, `That is ${right.join(' = ')}`), t('युक्ती: ½ → दीड, अडीच, साडे…; ¼ → सव्वा…; ¾ → पावणे (पुढची संख्या)', 'Trick: ½ = a half, ¼ = a quarter, ¾ = three quarters — first count the whole figures'), t(`"${bad}" बरोबर नाही`, `"${bad}" is not correct`)] }); },
+        name: () => mk(R, { q: t('आकृतीतील रेखांकित भाग मराठीत कसा म्हणतात?', 'How do we say the shaded part of the figure in words?'), a: fracName(w, p), w: [w > 1 ? fracName(w - 1, p) : fracName(w + 1, p), ...[0.5, 0.25, 0.75].filter(x => x !== p).map(x => fracName(w, x))],
+          steps: [t(`${w} पूर्ण + ${partWord(p)} = ${mx(w, pn, pd)}`, `${w} whole + ${partWord(p)} = ${mx(w, pn, pd)}`), t('युक्ती: पावणे म्हणजे पुढच्या संख्येतून पाव कमी (पावणेतीन = 2¾)', 'Trick: say the whole figures first, then the part — 2¾ = two and three quarters')] }),
+        imp: () => mk(R, { q: t('आकृतीतील रेखांकित भाग साध्या (अंश/छेद) रूपात कोणता?', 'Write the shaded part of the figure as a fraction (numerator/denominator).'), a: fr(imp, pd), w: [fr(w + pn, pd), fr(imp, pd * (w + 1)), fr(pd, imp), fr(imp + 1, pd)],
+          steps: [t(`${w} पूर्ण = ${fr(w * pd, pd)}`, `${w} whole = ${fr(w * pd, pd)}`), `${fr(w * pd, pd)} + ${fr(pn, pd)} = ${fr(imp, pd)}`, t('युक्ती: पूर्ण × छेद + अंश', 'Trick: whole × denominator + numerator')] }),
+        fill: () => mk(R, { q: t(`शेवटच्या आकृतीचा आणखी किती भाग रेखांकित केला तर ${w + 1} पूर्ण आकृत्या होतील?`, `How much more of the last figure must be shaded to make ${w + 1} whole figures?`), a: fr(pd - pn, pd), w: ['1/2', '1/4', '3/4', '1', '2/3'].filter(s => s !== fr(pd - pn, pd)),
+          steps: [t(`शेवटच्या आकृतीचा ${partWord(p)} भाग आहे`, `The last figure is ${partWord(p)}`), `1 − ${fr(pn, pd)} = ${fr(pd - pn, pd)}`, t('युक्ती: अर्धा + अर्धा = 1, पाव + पाऊण = 1', 'Trick: a half + a half = 1, a quarter + three quarters = 1')] }),
       };
       return pairUp(R, fig, Q, [['not', 'imp'], ['not', 'fill'], ['name', 'imp']], '🟦');
     }
@@ -979,22 +1002,23 @@
       let a, b; do { b = R.ri(3, L === 3 ? 9 : 7); a = R.ri(2, b - 1); } while (gcdF(a, b) !== 1);
       const shape = R.pick(['bar', 'pie']), fig = fracPic(R, GRID[b] && R.r() < 0.4 ? 'grid' : shape, b, a, true, L > 1);
       const unit = fr(1, b), sum = a <= 4 ? Array(a).fill(unit).join(' + ') : null;
-      const right = [`${a} × ${unit}`, `${a} वेळा ${unit}`, ...(sum ? [sum] : []), `1 − ${fr(b - a, b)}`, fr(2 * a, 2 * b), `${a} ÷ ${b}`];
+      const right = [`${a} × ${unit}`, t(`${a} वेळा ${unit}`, `${a} times ${unit}`), ...(sum ? [sum] : []), `1 − ${fr(b - a, b)}`, fr(2 * a, 2 * b), `${a} ÷ ${b}`];
       const wrong = [`${a} + ${unit}`, `${b} × ${fr(1, a)}`, fr(b, a), `${a} − ${unit}`, `1 + ${fr(b - a, b)}`];
       const k = R.pick([2, 3, 4]), d = R.ri(1, 3);
       const Q = {
-        wrongForm: () => mk(R, { q: `आकृतीतील रेखांकित भाग ${fr(a, b)} आहे. खालीलपैकी कोणता पर्याय ${fr(a, b)} हा अपूर्णांक चुकीच्या रूपात दाखवतो?`, a: R.pick(wrong.slice(0, L === 1 ? 1 : 3)), w: R.shuffle(right),
-          steps: [`${fr(a, b)} म्हणजे ${unit} असे ${a} भाग → ${a} × ${unit} = ${sum || a + ' वेळा ' + unit}`, 'युक्ती: पूर्ण संख्या + अपूर्णांक (उदा. 3 + 1/4) हा 1 पेक्षा मोठा असतो, तो 1 पेक्षा लहान अपूर्णांक होऊ शकत नाही'] }),
-        rightForm: () => mk(R, { q: `आकृतीतील रेखांकित भाग ${fr(a, b)} आहे. खालीलपैकी कोणता पर्याय ${fr(a, b)} बरोबर दाखवतो?`, a: R.pick(right.slice(0, 3)), w: R.shuffle(wrong),
-          steps: [`${fr(a, b)} = ${unit} असे ${a} भाग`, `= ${a} × ${unit}`, 'युक्ती: अ/ब म्हणजे 1/ब चे अ भाग — पूर्ण संख्या मिळवली (3 + 1/4) तर 1 पेक्षा मोठे होते'] }),
-        notEq: () => mk(R, { q: `खालीलपैकी कोणता अपूर्णांक ${fr(a, b)} चा सममूल्य नाही?`, a: fr(a + d, b + d), w: [fr(a * k, b * k), fr(a * (k + 1), b * (k + 1)), fr(a * (k + 3), b * (k + 3))],
-          steps: [`युक्ती: अंश व छेद दोघांनाही एकाच संख्येने गुणले तरच सममूल्य`, `${fr(a + d, b + d)} मध्ये दोघांत ${d} मिळवले — हे चुकीचे`] }),
-        rest: () => mk(R, { q: 'आकृतीत रेखांकित न केलेला भाग कोणता अपूर्णांक दाखवतो?', a: fr(b - a, b), w: [fr(a, b), fr(b - a, a), fr(1, b), fr(a, b - a)], steps: [`एकूण ${b} भाग, रेखांकित ${a}`, `उरलेले ${b} − ${a} = ${b - a} → ${fr(b - a, b)}`, 'युक्ती: छेद तोच राहतो, फक्त न रेखांकित भाग मोजा'] }),
+        wrongForm: () => mk(R, { q: t(`आकृतीतील रेखांकित भाग ${fr(a, b)} आहे. खालीलपैकी कोणता पर्याय ${fr(a, b)} हा अपूर्णांक चुकीच्या रूपात दाखवतो?`, `The shaded part of the figure is ${fr(a, b)}. Which of the following options expresses the fraction ${fr(a, b)} in incorrect form?`), a: R.pick(wrong.slice(0, L === 1 ? 1 : 3)), w: R.shuffle(right),
+          steps: [t(`${fr(a, b)} म्हणजे ${unit} असे ${a} भाग → ${a} × ${unit} = ${sum || a + ' वेळा ' + unit}`, `${fr(a, b)} means ${a} parts of ${unit} → ${a} × ${unit} = ${sum || a + ' times ' + unit}`), t('युक्ती: पूर्ण संख्या + अपूर्णांक (उदा. 3 + 1/4) हा 1 पेक्षा मोठा असतो, तो 1 पेक्षा लहान अपूर्णांक होऊ शकत नाही', 'Trick: a whole number + a fraction (e.g. 3 + 1/4) is more than 1, so it cannot be a fraction less than 1')] }),
+        rightForm: () => mk(R, { q: t(`आकृतीतील रेखांकित भाग ${fr(a, b)} आहे. खालीलपैकी कोणता पर्याय ${fr(a, b)} बरोबर दाखवतो?`, `The shaded part of the figure is ${fr(a, b)}. Which of the following options expresses ${fr(a, b)} correctly?`), a: R.pick(right.slice(0, 3)), w: R.shuffle(wrong),
+          steps: [t(`${fr(a, b)} = ${unit} असे ${a} भाग`, `${fr(a, b)} = ${a} parts of ${unit}`), `= ${a} × ${unit}`, t('युक्ती: अ/ब म्हणजे 1/ब चे अ भाग — पूर्ण संख्या मिळवली (3 + 1/4) तर 1 पेक्षा मोठे होते', 'Trick: a/b means a parts of 1/b — adding a whole number (3 + 1/4) makes it more than 1')] }),
+        notEq: () => mk(R, { q: t(`खालीलपैकी कोणता अपूर्णांक ${fr(a, b)} चा सममूल्य नाही?`, `Which of the following fractions is not equivalent to ${fr(a, b)}?`), a: fr(a + d, b + d), w: [fr(a * k, b * k), fr(a * (k + 1), b * (k + 1)), fr(a * (k + 3), b * (k + 3))],
+          steps: [t('युक्ती: अंश व छेद दोघांनाही एकाच संख्येने गुणले तरच सममूल्य', 'Trick: a fraction is equivalent only when the numerator and the denominator are multiplied by the same number'), t(`${fr(a + d, b + d)} मध्ये दोघांत ${d} मिळवले — हे चुकीचे`, `In ${fr(a + d, b + d)}, ${d} was added to both — that is wrong`)] }),
+        rest: () => mk(R, { q: t('आकृतीत रेखांकित न केलेला भाग कोणता अपूर्णांक दाखवतो?', 'Which fraction does the unshaded part of the figure show?'), a: fr(b - a, b), w: [fr(a, b), fr(b - a, a), fr(1, b), fr(a, b - a)],
+          steps: [t(`एकूण ${b} भाग, रेखांकित ${a}`, `${b} parts in all, ${a} shaded`), t(`उरलेले ${b} − ${a} = ${b - a} → ${fr(b - a, b)}`, `Unshaded ${b} − ${a} = ${b - a} → ${fr(b - a, b)}`), t('युक्ती: छेद तोच राहतो, फक्त न रेखांकित भाग मोजा', 'Trick: the denominator stays the same, just count the unshaded parts')] }),
       };
       return pairUp(R, fig, Q, L === 1 ? [['rightForm', 'rest']] : [['wrongForm', 'notEq'], ['wrongForm', 'rest'], ['rightForm', 'notEq']], '🟦');
     }
     // cards — सम-छेद / सम-अंश
-    for (let t = 0; t < 40; t++) {
+    for (let tr = 0; tr < 40; tr++) {
       const N = L === 1 ? 6 : 7, dens = R.shuffle([2, 3, 4, 5, 6, 7, 8, 9]), nums = R.shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9]);
       const D = dens[0], A1 = nums[0], A2 = nums[1];   // सम-छेद: A1/D, A2/D
       const M = nums[2], E1 = dens[1], E2 = dens[2];   // सम-अंश: M/E1, M/E2
@@ -1009,12 +1033,12 @@
       const big = list.filter(([n, d]) => n > d).length;
       const fig = cardsSvg(list);
       const Q = {
-        sameD: () => mk(R, { q: 'खालील अपूर्णांकांपैकी सम-छेद अपूर्णांक ओळखा.', a: S2([A1, D], [A2, D]), w: [S2([M, E1], [M, E2]), S2([A1, D], others[0]), S2(others[0], others[1])],
-          steps: ['युक्ती: सम-छेद = खालची संख्या (छेद) सारखी', `${fr(A1, D)} व ${fr(A2, D)} — दोघांचा छेद ${D}`, `${fr(M, E1)}, ${fr(M, E2)} यांचा अंश सारखा आहे (सम-अंश), छेद नाही`] }),
-        sameN: () => mk(R, { q: 'खालील अपूर्णांकांपैकी सम-अंश अपूर्णांक ओळखा.', a: S2([M, E1], [M, E2]), w: [S2([A1, D], [A2, D]), S2([M, E1], others[0]), S2(others[0], others[1])],
-          steps: ['युक्ती: सम-अंश = वरची संख्या (अंश) सारखी', `${fr(M, E1)} व ${fr(M, E2)} — दोघांचा अंश ${M}`] }),
-        big: () => mk(R, { q: 'खालील अपूर्णांकांपैकी किती अपूर्णांक 1 पेक्षा मोठे आहेत?', a: big, w: [big + 1, list.length - big, big - 1, big + 2],
-          steps: ['युक्ती: अंश > छेद असेल तर अपूर्णांक 1 पेक्षा मोठा', `असे अपूर्णांक: ${list.filter(([n, d]) => n > d).map(x => fr(...x)).join(', ') || 'एकही नाही'}`] }),
+        sameD: () => mk(R, { q: t('खालील अपूर्णांकांपैकी सम-छेद अपूर्णांक ओळखा.', 'Identify the fractions with a common denominator.'), a: S2([A1, D], [A2, D]), w: [S2([M, E1], [M, E2]), S2([A1, D], others[0]), S2(others[0], others[1])],
+          steps: [t('युक्ती: सम-छेद = खालची संख्या (छेद) सारखी', 'Trick: common denominator = the same lower number'), t(`${fr(A1, D)} व ${fr(A2, D)} — दोघांचा छेद ${D}`, `${fr(A1, D)} and ${fr(A2, D)} — both have denominator ${D}`), t(`${fr(M, E1)}, ${fr(M, E2)} यांचा अंश सारखा आहे (सम-अंश), छेद नाही`, `${fr(M, E1)}, ${fr(M, E2)} have the same numerator, not the same denominator`)] }),
+        sameN: () => mk(R, { q: t('खालील अपूर्णांकांपैकी सम-अंश अपूर्णांक ओळखा.', 'Identify the fractions with a common numerator.'), a: S2([M, E1], [M, E2]), w: [S2([A1, D], [A2, D]), S2([M, E1], others[0]), S2(others[0], others[1])],
+          steps: [t('युक्ती: सम-अंश = वरची संख्या (अंश) सारखी', 'Trick: common numerator = the same upper number'), t(`${fr(M, E1)} व ${fr(M, E2)} — दोघांचा अंश ${M}`, `${fr(M, E1)} and ${fr(M, E2)} — both have numerator ${M}`)] }),
+        big: () => mk(R, { q: t('खालील अपूर्णांकांपैकी किती अपूर्णांक 1 पेक्षा मोठे आहेत?', 'How many of the fractions below are greater than 1?'), a: big, w: [big + 1, list.length - big, big - 1, big + 2],
+          steps: [t('युक्ती: अंश > छेद असेल तर अपूर्णांक 1 पेक्षा मोठा', 'Trick: if numerator > denominator, the fraction is greater than 1'), t(`असे अपूर्णांक: ${list.filter(([n, d]) => n > d).map(x => fr(...x)).join(', ') || 'एकही नाही'}`, `Such fractions: ${list.filter(([n, d]) => n > d).map(x => fr(...x)).join(', ') || 'none'}`)] }),
       };
       const q = pairUp(R, fig, Q, L === 1 ? [['sameD', 'sameN']] : [['sameD', 'sameN'], ['sameD', 'big'], ['sameN', 'big']], '🟦');
       if (q) return q;
@@ -1026,7 +1050,8 @@
   //  clocks — (अ)–(ड) घड्याळे: कोणत्या घड्याळात … कोन होतो / होत नाही + एका घड्याळातील कोन
   //  count  — एका बिंदूतून रेषा / त्रिकोणात रेषा / सरळ रेषेवर किरण → एकूण किती कोन + आणखी एक रेषा काढली तर
   //  types  — (अ)–(ड) कोन काढलेले: कोणता विशालकोन + किती लघुकोन / एका कोनाचा प्रकार
-  const KON = { acute: 'लघुकोन', right: 'काटकोन', obtuse: 'विशालकोन', straight: 'सरळकोन' };
+  const KON_MR = { acute: 'लघुकोन', right: 'काटकोन', obtuse: 'विशालकोन', straight: 'सरळकोन' }, KON_EN = { acute: 'acute angle', right: 'right angle', obtuse: 'obtuse angle', straight: 'straight angle' };
+  const KONn = k => t(KON_MR[k], KON_EN[k]), KONall = () => Object.keys(KON_MR).map(KONn);
   const konOf = d => d === 90 ? 'right' : d === 180 ? 'straight' : d < 90 ? 'acute' : 'obtuse';
   const handDeg = (h, m) => { const d = Math.abs(30 * (h % 12) - 5.5 * m) % 360; return Math.min(d, 360 - d); };
   const tri2 = n => n * (n - 1) / 2;
@@ -1042,26 +1067,27 @@
   function angleGen(R, L, kinds) {
     L = L || 2;
     const kind = R.pick(kinds);
-    const LB = ['अ', 'ब', 'क', 'ड'];
+    const LB = LBL();
     if (kind === 'clocks') {
       const pool = []; for (let h = 1; h <= 12; h++) for (const m of L === 1 ? [0] : L === 2 ? [0, 0, 30] : [0, 10, 15, 20, 30, 40, 45, 50]) { const d = handDeg(h, m); if (d === 0) continue; if (d !== 90 && d !== 180 && (Math.abs(d - 90) < 20 || d > 165 || d < 20)) continue; pool.push([h, m, d]); }
       const target = R.pick(L === 1 ? ['acute', 'right', 'obtuse'] : ['acute', 'right', 'obtuse', 'obtuse', 'straight']), neg = L > 1 && R.r() < 0.5;   // neg: "…होत नाही"
-      const yes = R.shuffle(pool.filter(t => konOf(t[2]) === target)), no = R.shuffle(pool.filter(t => konOf(t[2]) !== target));
+      const yes = R.shuffle(pool.filter(c => konOf(c[2]) === target)), no = R.shuffle(pool.filter(c => konOf(c[2]) !== target));
       const four = neg ? [...yes.slice(0, 3), no[0]] : [yes[0], ...no.slice(0, 3)];
       if (four.length < 4 || four.some(x => !x)) return null;
-      const set = R.shuffle(four), ans = set.findIndex(t => neg ? konOf(t[2]) !== target : konOf(t[2]) === target);
+      const set = R.shuffle(four), ans = set.findIndex(c => neg ? konOf(c[2]) !== target : konOf(c[2]) === target);
       const style = R.pick(['arabic', 'arabic', 'roman', 'quarter']);
       let b = ''; set.forEach(([h, m], i) => { b += `<g transform="translate(${(i % 2) * 165},${Math.floor(i / 2) * 175}) scale(0.95)">${clockFace(80, 74, h, m, style, `(${LB[i]})`)}</g>`; });
       const fig = svg(330, 350, b);
-      const tmS = ([h, m]) => tm(h, m);
+      const tmS = ([h, m]) => tm(h, m), CLK = l => t(`घड्याळ (${l})`, `clock (${l})`);
       const other = R.pick([0, 1, 2, 3].filter(i => i !== ans)), O = set[other];
       const Q = {
-        which: () => mk(R, { q: `खालील आकृतीतील कोणत्या घड्याळात काट्यांमध्ये ${KON[target]} ${neg ? 'होत नाही' : 'होतो'}?`, a: `घड्याळ (${LB[ans]})`, w: [0, 1, 2, 3].filter(i => i !== ans).map(i => `घड्याळ (${LB[i]})`),
-          steps: ['युक्ती: दोन लगतच्या अंकांमध्ये 30° — 3 अंकांचे अंतर = 90° (काटकोन), 6 अंकांचे = 180° (सरळकोन)', 'काटकोनापेक्षा लहान = लघुकोन, काटकोन व सरळकोनाच्या मध्ये = विशालकोन', ...set.map((t, i) => `(${LB[i]}) ${tmS(t)} → ${KON[konOf(t[2])]}`)] }),
-        kind: () => mk(R, { q: `घड्याळ (${LB[other]}) मध्ये काट्यांमध्ये कोणता कोन झाला आहे?`, a: KON[konOf(O[2])], w: Object.values(KON).filter(k => k !== KON[konOf(O[2])]),
-          steps: [`(${LB[other]}) मध्ये ${tmS(O)} वाजले आहेत`, `काट्यांमधील अंतर ≈ ${Math.round(O[2] / 30 * 10) / 10} अंकांचे → ${KON[konOf(O[2])]}`, 'युक्ती: 3 अंकांपेक्षा कमी अंतर = लघुकोन, बरोबर 3 = काटकोन, 3 ते 6 = विशालकोन'] }),
-        deg: () => O[1] === 0 && mk(R, { q: `घड्याळ (${LB[other]}) मधील काट्यांमधील लहान कोन किती अंशांचा आहे?`, a: O[2], fmt: v => v + '°', w: [O[2] + 30, O[2] - 30, 360 - O[2], O[2] + 60], step: 30,
-          steps: [`${O[0]} वाजले: काट्यांमध्ये ${O[2] / 30} अंकांचे अंतर`, `युक्ती: प्रत्येक अंतर 30° → ${O[2] / 30} × 30 = ${O[2]}°`] }),
+        which: () => mk(R, { q: t(`खालील आकृतीतील कोणत्या घड्याळात काट्यांमध्ये ${KONn(target)} ${neg ? 'होत नाही' : 'होतो'}?`, `In the figure given below, in which clock ${neg ? 'are the hands not forming' : 'are the hands forming'} ${target === 'acute' || target === 'obtuse' ? 'an' : 'a'} ${KONn(target)}?`), a: CLK(LB[ans]), w: [0, 1, 2, 3].filter(i => i !== ans).map(i => CLK(LB[i])),
+          steps: [t('युक्ती: दोन लगतच्या अंकांमध्ये 30° — 3 अंकांचे अंतर = 90° (काटकोन), 6 अंकांचे = 180° (सरळकोन)', 'Trick: there are 30° between two neighbouring numbers — a gap of 3 numbers = 90° (right angle), 6 numbers = 180° (straight angle)'),
+            t('काटकोनापेक्षा लहान = लघुकोन, काटकोन व सरळकोनाच्या मध्ये = विशालकोन', 'Less than a right angle = acute, between a right and a straight angle = obtuse'), ...set.map((c, i) => `(${LB[i]}) ${tmS(c)} → ${KONn(konOf(c[2]))}`)] }),
+        kind: () => mk(R, { q: t(`घड्याळ (${LB[other]}) मध्ये काट्यांमध्ये कोणता कोन झाला आहे?`, `Which angle do the hands of clock (${LB[other]}) form?`), a: KONn(konOf(O[2])), w: KONall().filter(k => k !== KONn(konOf(O[2]))),
+          steps: [t(`(${LB[other]}) मध्ये ${tmS(O)} वाजले आहेत`, `Clock (${LB[other]}) shows ${tmS(O)}`), t(`काट्यांमधील अंतर ≈ ${Math.round(O[2] / 30 * 10) / 10} अंकांचे → ${KONn(konOf(O[2]))}`, `The hands are about ${Math.round(O[2] / 30 * 10) / 10} numbers apart → ${KONn(konOf(O[2]))}`), t('युक्ती: 3 अंकांपेक्षा कमी अंतर = लघुकोन, बरोबर 3 = काटकोन, 3 ते 6 = विशालकोन', 'Trick: less than 3 numbers apart = acute, exactly 3 = right, between 3 and 6 = obtuse')] }),
+        deg: () => O[1] === 0 && mk(R, { q: t(`घड्याळ (${LB[other]}) मधील काट्यांमधील लहान कोन किती अंशांचा आहे?`, `How many degrees is the smaller angle between the hands of clock (${LB[other]})?`), a: O[2], fmt: v => v + '°', w: [O[2] + 30, O[2] - 30, 360 - O[2], O[2] + 60], step: 30,
+          steps: [t(`${O[0]} वाजले: काट्यांमध्ये ${O[2] / 30} अंकांचे अंतर`, `${O[0]} o'clock: the hands are ${O[2] / 30} numbers apart`), t(`युक्ती: प्रत्येक अंतर 30° → ${O[2] / 30} × 30 = ${O[2]}°`, `Trick: each gap is 30° → ${O[2] / 30} × 30 = ${O[2]}°`)] }),
       };
       return pairUp(R, fig, Q, L === 3 ? [['which', 'deg'], ['which', 'kind']] : [['which', 'kind']], '📐');
     }
@@ -1074,26 +1100,28 @@
         const angs = Array.from({ length: k }, (_, i) => { const d = start + spread * i / (k - 1) + (i && i < k - 1 ? R.ri(-3, 3) : 0); return -(flip ? 180 - d : d) * Math.PI / 180; });
         angs.forEach(a => { b += `<line x1="${vx}" y1="${vy}" x2="${(vx + 140 * Math.cos(a)).toFixed(1)}" y2="${(vy + 140 * Math.sin(a)).toFixed(1)}" stroke="#111" stroke-width="2"/>`; });
         b += `<circle cx="${vx}" cy="${vy}" r="3" fill="#111"/><text x="${vx - 6}" y="${vy + 18}" font-size="14" ${FONT}>O</text>`;
-        total = tri2(k); more = tri2(k + 1); steps0 = `युक्ती: O मधून ${k} रेषा → लहान कोन ${k - 1} → एकूण 1 + 2 + … + ${k - 1} = ${total}`;
+        total = tri2(k); more = tri2(k + 1); steps0 = t(`युक्ती: O मधून ${k} रेषा → लहान कोन ${k - 1} → एकूण 1 + 2 + … + ${k - 1} = ${total}`, `Trick: ${k} lines from O → ${k - 1} small angles → in all 1 + 2 + … + ${k - 1} = ${total}`);
       } else if (fam === 'tri') {
         const ax = 170, ay = 12, bl = 20, br = 320, by = 150, pts = Array.from({ length: k }, (_, i) => bl + (br - bl) * (i / (k - 1)) + (i && i < k - 1 ? R.ri(-12, 12) : 0));
         b += `<line x1="${bl}" y1="${by}" x2="${br}" y2="${by}" stroke="#111" stroke-width="2"/>`;
         pts.forEach(x => { b += `<line x1="${ax}" y1="${ay}" x2="${x.toFixed(1)}" y2="${by}" stroke="#111" stroke-width="2"/>`; });
         total = tri2(k) + 2 * (k - 2) + 2; apex = tri2(k); more = tri2(k + 1) + 2 * (k - 1) + 2;
-        steps0 = `युक्ती: वरच्या शिरोबिंदूजवळ ${k} रेषा → 1 + 2 + … + ${k - 1} = ${apex}; पायावरच्या मधल्या ${k - 2} बिंदूंजवळ प्रत्येकी 2 = ${2 * (k - 2)}; दोन कोपरे 2 → ${total}`;
+        steps0 = t(`युक्ती: वरच्या शिरोबिंदूजवळ ${k} रेषा → 1 + 2 + … + ${k - 1} = ${apex}; पायावरच्या मधल्या ${k - 2} बिंदूंजवळ प्रत्येकी 2 = ${2 * (k - 2)}; दोन कोपरे 2 → ${total}`, `Trick: ${k} lines meet at the top vertex → 1 + 2 + … + ${k - 1} = ${apex}; 2 at each of the ${k - 2} middle points of the base = ${2 * (k - 2)}; 2 at the two corners → ${total}`);
       } else {
         const vx = 170, vy = 140; b += `<line x1="10" y1="${vy}" x2="330" y2="${vy}" stroke="#111" stroke-width="2"/>`;
         for (let i = 1; i <= k; i++) { const a = -Math.PI * i / (k + 1) + R.ri(-6, 6) * Math.PI / 180; b += `<line x1="${vx}" y1="${vy}" x2="${(vx + 130 * Math.cos(a)).toFixed(1)}" y2="${(vy + 130 * Math.sin(a)).toFixed(1)}" stroke="#111" stroke-width="2"/>`; }
         b += `<circle cx="${vx}" cy="${vy}" r="3" fill="#111"/><text x="${vx - 4}" y="${vy + 18}" font-size="14" ${FONT}>O</text>`;
         total = tri2(k + 2) - 1; more = tri2(k + 3) - 1;
-        steps0 = `युक्ती: सरळ रेषेचे 2 भाग + ${k} किरण = ${k + 2} किरण → 1 + 2 + … + ${k + 1} = ${tri2(k + 2)}, त्यातून 1 सरळकोन वजा = ${total}`;
+        steps0 = t(`युक्ती: सरळ रेषेचे 2 भाग + ${k} किरण = ${k + 2} किरण → 1 + 2 + … + ${k + 1} = ${tri2(k + 2)}, त्यातून 1 सरळकोन वजा = ${total}`, `Trick: 2 parts of the straight line + ${k} rays = ${k + 2} rays → 1 + 2 + … + ${k + 1} = ${tri2(k + 2)}, minus 1 straight angle = ${total}`);
       }
       const fig = svg(340, 172, b);
-      const q1 = fam === 'line' ? 'आकृतीत सरळकोन सोडून एकूण किती कोन आहेत?' : 'आकृतीत एकूण किती कोन आहेत?';
+      const q1 = fam === 'line' ? t('आकृतीत सरळकोन सोडून एकूण किती कोन आहेत?', 'How many angles are there in the figure, leaving out the straight angle?') : t('आकृतीत एकूण किती कोन आहेत?', 'How many angles are there in the given figure?');
       const Q = {
         total: () => mk(R, { q: q1, a: total, w: [fam === 'tri' ? apex : k - 1 + (fam === 'line' ? 2 : 0), total + 2, fam === 'line' ? total + 1 : total - 2, k * 2], steps: [steps0] }),
-        more: () => mk(R, { q: fam === 'tri' ? 'वरच्या शिरोबिंदूपासून पायापर्यंत आणखी एक रेषा काढली, तर आकृतीत एकूण किती कोन होतील?' : `O बिंदूतून आणखी एक ${fam === 'line' ? 'किरण (रेषेच्या वर)' : 'रेषा'} काढला, तर ${fam === 'line' ? 'सरळकोन सोडून ' : ''}एकूण किती कोन होतील?`, a: more, w: [total + 1, more + 1, more - 1, total + 2], steps: [`आता ${fam === 'line' ? k + 3 : k + 1} रेषा`, steps0.replace('युक्ती: ', 'आधी: '), `युक्ती: नवीन रेषा जुन्या प्रत्येक रेषेबरोबर एक नवीन कोन करते → ${more}`] }),
-        apex: () => apex && mk(R, { q: 'आकृतीत फक्त वरच्या शिरोबिंदूजवळ किती कोन आहेत?', a: apex, w: [k - 1, k, apex + 1, total], steps: [`युक्ती: ${k} रेषा एका बिंदूत → 1 + 2 + … + ${k - 1} = ${apex}`] }),
+        more: () => mk(R, { q: fam === 'tri' ? t('वरच्या शिरोबिंदूपासून पायापर्यंत आणखी एक रेषा काढली, तर आकृतीत एकूण किती कोन होतील?', 'If one more line is drawn from the top vertex to the base, how many angles will there be in all?')
+          : t(`O बिंदूतून आणखी एक ${fam === 'line' ? 'किरण (रेषेच्या वर)' : 'रेषा'} काढला, तर ${fam === 'line' ? 'सरळकोन सोडून ' : ''}एकूण किती कोन होतील?`, `If one more ${fam === 'line' ? 'ray (above the line)' : 'line'} is drawn from O, how many angles will there be in all${fam === 'line' ? ', leaving out the straight angle' : ''}?`), a: more, w: [total + 1, more + 1, more - 1, total + 2],
+          steps: [t(`आता ${fam === 'line' ? k + 3 : k + 1} रेषा`, `Now ${fam === 'line' ? k + 3 : k + 1} lines`), steps0.replace(t('युक्ती: ', 'Trick: '), t('आधी: ', 'Before: ')), t(`युक्ती: नवीन रेषा जुन्या प्रत्येक रेषेबरोबर एक नवीन कोन करते → ${more}`, `Trick: the new line makes one new angle with every old line → ${more}`)] }),
+        apex: () => apex && mk(R, { q: t('आकृतीत फक्त वरच्या शिरोबिंदूजवळ किती कोन आहेत?', 'How many angles are there only at the top vertex of the figure?'), a: apex, w: [k - 1, k, apex + 1, total], steps: [t(`युक्ती: ${k} रेषा एका बिंदूत → 1 + 2 + … + ${k - 1} = ${apex}`, `Trick: ${k} lines meet at one point → 1 + 2 + … + ${k - 1} = ${apex}`)] }),
       };
       return pairUp(R, fig, Q, fam === 'tri' ? [['total', 'apex'], ['total', 'more']] : [['total', 'more']], '📐');
     }
@@ -1102,17 +1130,18 @@
     const target = R.pick(kindsAll.filter(x => x !== 'straight'));
     const others = R.shuffle(kindsAll.filter(x => x !== target)), set = R.shuffle([target, others[0], others[1 % others.length], R.pick(others)]);
     if (set.filter(x => x === target).length !== 1) return null;
-    const degOf = t => t === 'right' ? 90 : t === 'straight' ? 180 : t === 'acute' ? R.ri(25, 65) : R.ri(115, 155);
+    const degOf = c => c === 'right' ? 90 : c === 'straight' ? 180 : c === 'acute' ? R.ri(25, 65) : R.ri(115, 155);
     const degs = set.map(degOf);
-    let b = ''; set.forEach((t, i) => { const rot = L === 1 ? 0 : R.pick([0, 0, 15, 30, 60, 90].filter(r => r + degs[i] <= 180)); b += `<g>${angleSvg((i % 2) * 165 + 8, Math.floor(i / 2) * 110 + 4, degs[i], t === 'straight' ? 0 : rot, t)}</g><text x="${(i % 2) * 165 + 80}" y="${Math.floor(i / 2) * 110 + 100}" font-size="14" text-anchor="middle" ${FONT}>(${LB[i]})</text>`; });
+    let b = ''; set.forEach((c, i) => { const rot = L === 1 ? 0 : R.pick([0, 0, 15, 30, 60, 90].filter(r => r + degs[i] <= 180)); b += `<g>${angleSvg((i % 2) * 165 + 8, Math.floor(i / 2) * 110 + 4, degs[i], c === 'straight' ? 0 : rot, c)}</g><text x="${(i % 2) * 165 + 80}" y="${Math.floor(i / 2) * 110 + 100}" font-size="14" text-anchor="middle" ${FONT}>(${LB[i]})</text>`; });
     const fig = svg(330, 222, b);
-    const ai = set.indexOf(target), cnt = set.filter(t => t === 'acute').length, oi = R.pick([0, 1, 2, 3].filter(i => i !== ai));
+    const ai = set.indexOf(target), cnt = set.filter(c => c === 'acute').length, oi = R.pick([0, 1, 2, 3].filter(i => i !== ai)), ANG = l => t(`कोन (${l})`, `angle (${l})`);
     const Q = {
-      which: () => mk(R, { q: `खालील कोनांपैकी ${KON[target]} कोणता?`, a: `कोन (${LB[ai]})`, w: [0, 1, 2, 3].filter(i => i !== ai).map(i => `कोन (${LB[i]})`),
-        steps: ['युक्ती: वहीच्या कोपऱ्याएवढा = काटकोन; त्यापेक्षा निमुळता = लघुकोन; त्यापेक्षा उघडा = विशालकोन; एकाच रेषेत = सरळकोन', ...set.map((t, i) => `(${LB[i]}) ${KON[t]}`)] }),
-      count: () => mk(R, { q: 'खालील कोनांपैकी किती लघुकोन आहेत?', a: cnt, w: [cnt + 1, cnt + 2, cnt - 1 < 0 ? 4 : cnt - 1, 4 - cnt].filter(v => v !== cnt), fmt: String,
-        steps: ['युक्ती: काटकोनापेक्षा लहान (निमुळते) कोन मोजा', `लघुकोन: ${set.map((t, i) => t === 'acute' ? '(' + LB[i] + ')' : '').filter(Boolean).join(', ') || 'एकही नाही'}`] }),
-      kind: () => mk(R, { q: `कोन (${LB[oi]}) कोणत्या प्रकारचा आहे?`, a: KON[set[oi]], w: Object.values(KON).filter(k => k !== KON[set[oi]]), steps: ['युक्ती: वहीचा कोपरा ठेवून पाहा — बरोबर बसला तर काटकोन, आत राहिला तर लघुकोन, बाहेर गेला तर विशालकोन', `(${LB[oi]}) = ${KON[set[oi]]}`] }),
+      which: () => mk(R, { q: t(`खालील कोनांपैकी ${KONn(target)} कोणता?`, `Which of the angles below is ${target === 'acute' || target === 'obtuse' ? 'an' : 'a'} ${KONn(target)}?`), a: ANG(LB[ai]), w: [0, 1, 2, 3].filter(i => i !== ai).map(i => ANG(LB[i])),
+        steps: [t('युक्ती: वहीच्या कोपऱ्याएवढा = काटकोन; त्यापेक्षा निमुळता = लघुकोन; त्यापेक्षा उघडा = विशालकोन; एकाच रेषेत = सरळकोन', 'Trick: as big as the corner of a notebook = right angle; narrower = acute; wider = obtuse; in one straight line = straight angle'), ...set.map((c, i) => `(${LB[i]}) ${KONn(c)}`)] }),
+      count: () => mk(R, { q: t('खालील कोनांपैकी किती लघुकोन आहेत?', 'How many of the angles below are acute angles?'), a: cnt, w: [cnt + 1, cnt + 2, cnt - 1 < 0 ? 4 : cnt - 1, 4 - cnt].filter(v => v !== cnt), fmt: String,
+        steps: [t('युक्ती: काटकोनापेक्षा लहान (निमुळते) कोन मोजा', 'Trick: count the angles smaller (narrower) than a right angle'), t(`लघुकोन: ${set.map((c, i) => c === 'acute' ? '(' + LB[i] + ')' : '').filter(Boolean).join(', ') || 'एकही नाही'}`, `Acute angles: ${set.map((c, i) => c === 'acute' ? '(' + LB[i] + ')' : '').filter(Boolean).join(', ') || 'none'}`)] }),
+      kind: () => mk(R, { q: t(`कोन (${LB[oi]}) कोणत्या प्रकारचा आहे?`, `What type of angle is angle (${LB[oi]})?`), a: KONn(set[oi]), w: KONall().filter(k => k !== KONn(set[oi])),
+        steps: [t('युक्ती: वहीचा कोपरा ठेवून पाहा — बरोबर बसला तर काटकोन, आत राहिला तर लघुकोन, बाहेर गेला तर विशालकोन', 'Trick: place the corner of a notebook — if it fits exactly it is a right angle, if the angle is inside it is acute, if it goes outside it is obtuse'), `(${LB[oi]}) = ${KONn(set[oi])}`] }),
     };
     return pairUp(R, fig, Q, [['which', 'count'], ['which', 'kind']], '📐');
   }
@@ -1124,24 +1153,25 @@
   //  dashed   — (अ)–(ड) आकृत्यांत तुटक रेषा: कोणत्या आकृतीत ती सममिती रेषा आहे / नाही (आयताचा कर्ण हा सापळा)
   //  complete — चौकटीत अर्धी आकृती + सममिती रेषा → पूर्ण आकृती कोणती (पर्याय चित्रांत) + पूर्ण आकृतीत किती चौरस
   //  letters  — इंग्रजी अक्षरे: उभी / आडवी सममिती रेषा, एकही नाही
-  const INF = 'अगणित (असंख्य)', symW = n => n === Infinity ? INF : n === 0 ? 'एकही नाही' : String(n);
+  const symW = n => n === Infinity ? t('अगणित (असंख्य)', 'infinite') : n === 0 ? t('एकही नाही', 'none') : String(n);
   const ngon = (n, r = 44) => Array.from({ length: n }, (_, i) => [50 + r * Math.cos(-Math.PI / 2 + 2 * Math.PI * i / n), 52 + r * Math.sin(-Math.PI / 2 + 2 * Math.PI * i / n)]);
   // [name, symmetry lines, points (100×100 box) | 'circle' | 'semi', level from which it appears]
   const SYMSH = {
-    square: ['चौरस', 4, [[15, 15], [85, 15], [85, 85], [15, 85]], 1],
-    rect: ['आयत', 2, [[5, 28], [95, 28], [95, 76], [5, 76]], 1],
-    equi: ['समभुज त्रिकोण', 3, [[50, 12], [90, 81.3], [10, 81.3]], 1],
-    iso: ['समद्विभुज त्रिकोण', 1, [[50, 6], [78, 92], [22, 92]], 1],
-    scalene: ['विषमभुज त्रिकोण', 0, [[12, 88], [92, 88], [32, 14]], 1],
-    circle: ['वर्तुळ', Infinity, 'circle', 1],
-    para: ['समांतरभुज चौकोन', 0, [[28, 25], [96, 25], [72, 77], [4, 77]], 2],
-    rhombus: ['समभुज चौकोन', 2, [[50, 4], [86, 50], [50, 96], [14, 50]], 2],
-    kite: ['पतंग', 1, [[50, 4], [80, 36], [50, 96], [20, 36]], 2],
-    trap: ['समलंब चौकोन', 1, [[32, 24], [68, 24], [94, 78], [6, 78]], 2],
-    semi: ['अर्धवर्तुळ', 1, 'semi', 2],
-    penta: ['सुसम पंचकोन', 5, ngon(5), 3],
-    hexa: ['सुसम षट्कोन', 6, ngon(6), 3],
+    square: [['चौरस', 'square'], 4, [[15, 15], [85, 15], [85, 85], [15, 85]], 1],
+    rect: [['आयत', 'rectangle'], 2, [[5, 28], [95, 28], [95, 76], [5, 76]], 1],
+    equi: [['समभुज त्रिकोण', 'equilateral triangle'], 3, [[50, 12], [90, 81.3], [10, 81.3]], 1],
+    iso: [['समद्विभुज त्रिकोण', 'isosceles triangle'], 1, [[50, 6], [78, 92], [22, 92]], 1],
+    scalene: [['विषमभुज त्रिकोण', 'scalene triangle'], 0, [[12, 88], [92, 88], [32, 14]], 1],
+    circle: [['वर्तुळ', 'circle'], Infinity, 'circle', 1],
+    para: [['समांतरभुज चौकोन', 'parallelogram'], 0, [[28, 25], [96, 25], [72, 77], [4, 77]], 2],
+    rhombus: [['समभुज चौकोन', 'rhombus'], 2, [[50, 4], [86, 50], [50, 96], [14, 50]], 2],
+    kite: [['पतंग', 'kite'], 1, [[50, 4], [80, 36], [50, 96], [20, 36]], 2],
+    trap: [['समलंब चौकोन', 'isosceles trapezium'], 1, [[32, 24], [68, 24], [94, 78], [6, 78]], 2],
+    semi: [['अर्धवर्तुळ', 'semicircle'], 1, 'semi', 2],
+    penta: [['सुसम पंचकोन', 'regular pentagon'], 5, ngon(5), 3],
+    hexa: [['सुसम षट्कोन', 'regular hexagon'], 6, ngon(6), 3],
   };
+  const symN = k => t(...SYMSH[k][0]);
   const shapeSvg = (x, y, k, fill = '#e3f2fd') => { const p = SYMSH[k][2];
     if (p === 'circle') return `<circle cx="${x + 50}" cy="${y + 50}" r="42" fill="${fill}" stroke="#111" stroke-width="2"/>`;
     if (p === 'semi') return `<path d="M${x + 6},${y + 72} A44,44 0 0,1 ${x + 94},${y + 72} Z" fill="${fill}" stroke="#111" stroke-width="2"/>`;
@@ -1149,21 +1179,21 @@
   const dash = (x, y, [a, b, c, d]) => `<line x1="${x + a}" y1="${y + b}" x2="${x + c}" y2="${y + d}" stroke="#c62828" stroke-width="2.2" stroke-dasharray="6,4"/>`;
   // dashed line cases: [shape, line (box coords), is it a symmetry line, words]
   const DASH = [
-    ['square', [50, 4, 50, 96], true, 'चौरसाची उभी मधली रेषा'], ['square', [8, 8, 92, 92], true, 'चौरसाचा कर्ण'], ['square', [35, 4, 35, 96], false, 'चौरसात मध्यातून न जाणारी रेषा'],
-    ['rect', [50, 18, 50, 86], true, 'आयताची उभी मधली रेषा'], ['rect', [0, 52, 100, 52], true, 'आयताची आडवी मधली रेषा'], ['rect', [5, 28, 95, 76], false, 'आयताचा कर्ण'],
-    ['iso', [50, 2, 50, 96], true, 'समद्विभुज त्रिकोणाची शिरोलंब रेषा'], ['iso', [22, 92, 64, 49], false, 'समद्विभुज त्रिकोणात कोपऱ्यातून समोरच्या बाजूवर रेषा'],
-    ['equi', [50, 6, 50, 88], true, 'समभुज त्रिकोणाची मधली रेषा'], ['scalene', [32, 14, 52, 88], false, 'विषमभुज त्रिकोणाची मध्यगा'],
-    ['circle', [8, 50, 92, 50], true, 'वर्तुळाचा व्यास'], ['circle', [16, 30, 84, 30], false, 'वर्तुळाची जीवा (केंद्रातून न जाणारी)'],
-    ['kite', [50, 0, 50, 100], true, 'पतंगाचा लांब कर्ण'], ['kite', [14, 36, 86, 36], false, 'पतंगाचा आखूड कर्ण'],
-    ['para', [50, 18, 50, 84], false, 'समांतरभुज चौकोनाची उभी मधली रेषा'], ['rhombus', [50, 0, 50, 100], true, 'समभुज चौकोनाचा कर्ण'], ['trap', [50, 16, 50, 86], true, 'समलंब चौकोनाची मधली उभी रेषा'],
+    ['square', [50, 4, 50, 96], true, ['चौरसाची उभी मधली रेषा', 'the upright middle line of a square']], ['square', [8, 8, 92, 92], true, ['चौरसाचा कर्ण', 'a diagonal of a square']], ['square', [35, 4, 35, 96], false, ['चौरसात मध्यातून न जाणारी रेषा', 'a line in a square not through its middle']],
+    ['rect', [50, 18, 50, 86], true, ['आयताची उभी मधली रेषा', 'the upright middle line of a rectangle']], ['rect', [0, 52, 100, 52], true, ['आयताची आडवी मधली रेषा', 'the flat middle line of a rectangle']], ['rect', [5, 28, 95, 76], false, ['आयताचा कर्ण', 'a diagonal of a rectangle']],
+    ['iso', [50, 2, 50, 96], true, ['समद्विभुज त्रिकोणाची शिरोलंब रेषा', 'the line from the top of an isosceles triangle to the middle of its base']], ['iso', [22, 92, 64, 49], false, ['समद्विभुज त्रिकोणात कोपऱ्यातून समोरच्या बाजूवर रेषा', 'a line from a base corner of an isosceles triangle to the opposite side']],
+    ['equi', [50, 6, 50, 88], true, ['समभुज त्रिकोणाची मधली रेषा', 'the middle line of an equilateral triangle']], ['scalene', [32, 14, 52, 88], false, ['विषमभुज त्रिकोणाची मध्यगा', 'a median of a scalene triangle']],
+    ['circle', [8, 50, 92, 50], true, ['वर्तुळाचा व्यास', 'a diameter of a circle']], ['circle', [16, 30, 84, 30], false, ['वर्तुळाची जीवा (केंद्रातून न जाणारी)', 'a chord of a circle (not through the centre)']],
+    ['kite', [50, 0, 50, 100], true, ['पतंगाचा लांब कर्ण', 'the long diagonal of a kite']], ['kite', [14, 36, 86, 36], false, ['पतंगाचा आखूड कर्ण', 'the short diagonal of a kite']],
+    ['para', [50, 18, 50, 84], false, ['समांतरभुज चौकोनाची उभी मधली रेषा', 'the upright middle line of a parallelogram']], ['rhombus', [50, 0, 50, 100], true, ['समभुज चौकोनाचा कर्ण', 'a diagonal of a rhombus']], ['trap', [50, 16, 50, 86], true, ['समलंब चौकोनाची मधली उभी रेषा', 'the upright middle line of an isosceles trapezium']],
   ];
   const LTR = { v: ['A', 'M', 'T', 'U', 'V', 'W', 'Y'], h: ['B', 'C', 'D', 'E', 'K'], none: ['F', 'G', 'J', 'L', 'N', 'P', 'Q', 'R', 'S', 'Z'], both: ['H', 'I', 'O', 'X'] };
   T.symPair = { name: 'सममिती — सममिती रेषा किती, तुटक रेषा सममिती आहे का, अर्धी आकृती पूर्ण करा, अक्षरे (2 प्रश्न)', gen(R, L) {
     L = L || 2;
-    const LB = ['अ', 'ब', 'क', 'ड'];
+    const LB = LBL();
     const kind = R.pick(L === 1 ? ['lines', 'dashed', 'complete'] : ['lines', 'dashed', 'complete', 'letters']);
     const panel = (i, body) => `<g transform="translate(${(i % 2) * 150 + 20},${Math.floor(i / 2) * 135 + 6})">${body}</g><text x="${(i % 2) * 150 + 70}" y="${Math.floor(i / 2) * 135 + 124}" font-size="14" text-anchor="middle" ${FONT}>(${LB[i]})</text>`;
-    const trick = 'युक्ती: आकृती रेषेवर दुमडली तर दोन्ही भाग तंतोतंत जुळले पाहिजेत — वर्तुळ अगणित, चौरस 4, समभुज त्रिकोण 3, आयत 2, समद्विभुज त्रिकोण 1';
+    const trick = t('युक्ती: आकृती रेषेवर दुमडली तर दोन्ही भाग तंतोतंत जुळले पाहिजेत — वर्तुळ अगणित, चौरस 4, समभुज त्रिकोण 3, आयत 2, समद्विभुज त्रिकोण 1', 'Trick: when the figure is folded on the line, both parts must match exactly — circle infinite, square 4, equilateral triangle 3, rectangle 2, isosceles triangle 1');
     if (kind === 'lines') {
       const avail = Object.keys(SYMSH).filter(k => SYMSH[k][3] <= L), four = [];
       for (const k of R.shuffle(avail)) if (four.length < 4 && !four.some(f => SYMSH[f][1] === SYMSH[k][1])) four.push(k);
@@ -1171,12 +1201,12 @@
       const cnt = four.map(k => SYMSH[k][1]), fig = svg(320, 272, four.map((k, i) => panel(i, shapeSvg(0, 0, k))).join(''));
       const v = R.pick([...(cnt.includes(0) ? ['none'] : []), 'most', 'exact']);
       const ai = v === 'none' ? cnt.indexOf(0) : v === 'most' ? cnt.indexOf(Math.max(...cnt)) : R.ri(0, 3);
-      const q1 = v === 'none' ? 'खालीलपैकी कोणत्या आकृतीला एकही सममिती रेषा नाही?' : v === 'most' ? 'खालीलपैकी कोणत्या आकृतीला सर्वांत जास्त सममिती रेषा आहेत?' : `खालीलपैकी कोणत्या आकृतीला ${cnt[ai] === Infinity ? 'अगणित' : 'बरोबर ' + cnt[ai]} सममिती रेषा आहेत?`;
+      const q1 = v === 'none' ? t('खालीलपैकी कोणत्या आकृतीला एकही सममिती रेषा नाही?', 'Which of the following figures has no line of symmetry?') : v === 'most' ? t('खालीलपैकी कोणत्या आकृतीला सर्वांत जास्त सममिती रेषा आहेत?', 'Which of the following figures has the most lines of symmetry?') : t(`खालीलपैकी कोणत्या आकृतीला ${cnt[ai] === Infinity ? 'अगणित' : 'बरोबर ' + cnt[ai]} सममिती रेषा आहेत?`, `Which of the following figures has ${cnt[ai] === Infinity ? 'infinite lines' : 'exactly ' + cnt[ai] + (cnt[ai] === 1 ? ' line' : ' lines')} of symmetry?`);
       const oi = R.pick([0, 1, 2, 3].filter(i => i !== ai)), K = four[oi];
       const Q = {
-        which: () => mk(R, { q: q1, a: `आकृती (${LB[ai]})`, w: [0, 1, 2, 3].filter(i => i !== ai).map(i => `आकृती (${LB[i]})`), steps: [trick, ...four.map((k, i) => `(${LB[i]}) ${SYMSH[k][0]} — ${symW(SYMSH[k][1])}`)] }),
-        count: () => mk(R, { q: `आकृती (${LB[oi]}) ला किती सममिती रेषा आहेत?`, a: symW(SYMSH[K][1]), w: [0, 1, 2, 3, 4, Infinity].filter(n => n !== SYMSH[K][1]).map(symW).sort(() => R.r() - 0.5),
-          steps: [`(${LB[oi]}) ${SYMSH[K][0]}`, trick] }),
+        which: () => mk(R, { q: q1, a: FIGW(LB[ai]), w: [0, 1, 2, 3].filter(i => i !== ai).map(i => FIGW(LB[i])), steps: [trick, ...four.map((k, i) => `(${LB[i]}) ${symN(k)} — ${symW(SYMSH[k][1])}`)] }),
+        count: () => mk(R, { q: t(`आकृती (${LB[oi]}) ला किती सममिती रेषा आहेत?`, `How many lines of symmetry does figure (${LB[oi]}) have?`), a: symW(SYMSH[K][1]), w: [0, 1, 2, 3, 4, Infinity].filter(n => n !== SYMSH[K][1]).map(symW).sort(() => R.r() - 0.5),
+          steps: [`(${LB[oi]}) ${symN(K)}`, trick] }),
       };
       return pairUp(R, fig, Q, [['which', 'count']], '🪞');
     }
@@ -1189,9 +1219,9 @@
       const fig = svg(320, 272, set.map((d, i) => panel(i, shapeSvg(0, 0, d[0]) + dash(0, 0, d[1]))).join(''));
       const oi = R.pick([0, 1, 2, 3].filter(i => i !== ai)), K = set[oi][0];
       const Q = {
-        which: () => mk(R, { q: `खालीलपैकी कोणत्या आकृतीत तुटक रेषा ही सममिती रेषा ${neg ? 'नाही' : 'आहे'}?`, a: `आकृती (${LB[ai]})`, w: [0, 1, 2, 3].filter(i => i !== ai).map(i => `आकृती (${LB[i]})`),
-          steps: ['युक्ती: तुटक रेषेवर आकृती दुमडल्यावर दोन्ही भाग एकमेकांवर तंतोतंत बसतात का ते पाहा — आयताचा कर्ण सममिती रेषा नसतो!', ...set.map((d, i) => `(${LB[i]}) ${d[3]} — ${d[2] ? 'सममिती रेषा' : 'सममिती रेषा नाही'}`)] }),
-        count: () => mk(R, { q: `आकृती (${LB[oi]}) मधील आकृतीला एकूण किती सममिती रेषा आहेत?`, a: symW(SYMSH[K][1]), w: [0, 1, 2, 3, 4, Infinity].filter(n => n !== SYMSH[K][1]).map(symW).sort(() => R.r() - 0.5), steps: [`(${LB[oi]}) ${SYMSH[K][0]}`, trick] }),
+        which: () => mk(R, { q: t(`खालीलपैकी कोणत्या आकृतीत तुटक रेषा ही सममिती रेषा ${neg ? 'नाही' : 'आहे'}?`, `In which of the following figures is the dotted line ${neg ? 'not ' : ''}a line of symmetry?`), a: FIGW(LB[ai]), w: [0, 1, 2, 3].filter(i => i !== ai).map(i => FIGW(LB[i])),
+          steps: [t('युक्ती: तुटक रेषेवर आकृती दुमडल्यावर दोन्ही भाग एकमेकांवर तंतोतंत बसतात का ते पाहा — आयताचा कर्ण सममिती रेषा नसतो!', 'Trick: fold the figure on the dotted line and see whether both parts fit exactly — the diagonal of a rectangle is not a line of symmetry!'), ...set.map((d, i) => `(${LB[i]}) ${t(...d[3])} — ${d[2] ? t('सममिती रेषा', 'line of symmetry') : t('सममिती रेषा नाही', 'not a line of symmetry')}`)] }),
+        count: () => mk(R, { q: t(`आकृती (${LB[oi]}) मधील आकृतीला एकूण किती सममिती रेषा आहेत?`, `How many lines of symmetry does the shape in figure (${LB[oi]}) have in all?`), a: symW(SYMSH[K][1]), w: [0, 1, 2, 3, 4, Infinity].filter(n => n !== SYMSH[K][1]).map(symW).sort(() => R.r() - 0.5), steps: [`(${LB[oi]}) ${symN(K)}`, trick] }),
       };
       return pairUp(R, fig, Q, [['which', 'count']], '🪞');
     }
@@ -1199,7 +1229,7 @@
       const W = L === 1 ? 3 : 4, H = L === 1 ? 4 : 5, vert = L < 3 || R.r() < 0.6;   // vert: mirror line upright (right half missing)
       const cells = new Set(); let c0 = [W - 1, R.ri(0, H - 1)]; cells.add(c0.join(','));
       const want = L === 1 ? R.ri(4, 6) : R.ri(6, 10);
-      for (let t = 0; t < 200 && cells.size < want; t++) { const [x, y] = [...cells][R.ri(0, cells.size - 1)].split(',').map(Number), [dx, dy] = R.pick([[1, 0], [-1, 0], [0, 1], [0, -1]]); if (x + dx >= 0 && x + dx < W && y + dy >= 0 && y + dy < H) cells.add(`${x + dx},${y + dy}`); }
+      for (let it = 0; it < 200 && cells.size < want; it++) { const [x, y] = [...cells][R.ri(0, cells.size - 1)].split(',').map(Number), [dx, dy] = R.pick([[1, 0], [-1, 0], [0, 1], [0, -1]]); if (x + dx >= 0 && x + dx < W && y + dy >= 0 && y + dy < H) cells.add(`${x + dx},${y + dy}`); }
       const half = [...cells].map(s => s.split(',').map(Number));
       const cs = 18, draw = (on, gw, gh, line) => { let s = ''; for (let y = 0; y < gh; y++) for (let x = 0; x < gw; x++) s += `<rect x="${3 + x * cs}" y="${3 + y * cs}" width="${cs}" height="${cs}" fill="${on.has(x + ',' + y) ? '#1e88e5' : '#fff'}" stroke="#999" stroke-width="1"/>`; return svg(gw * cs + 6, gh * cs + 6, s + (line ? line : '')); };
       // full grid: 2W × H (vertical line) — or W×2H for a flat line (half on top)
@@ -1217,25 +1247,25 @@
       if (uniq.length < 4 || uniq[0][0] !== 'ok') return null;
       const lineSvg = vert ? `<line x1="${3 + W * cs}" y1="0" x2="${3 + W * cs}" y2="${H * cs + 6}" stroke="#c62828" stroke-width="2.4" stroke-dasharray="6,4"/>` : `<line x1="0" y1="${3 + W * cs}" x2="${GW * cs + 6}" y2="${3 + W * cs}" stroke="#c62828" stroke-width="2.4" stroke-dasharray="6,4"/>`;
       const fig = draw(new Set(hset.map(c => c.join(','))), GW, GH, lineSvg);
-      const DESC = { ok: 'रेषेच्या पलीकडे आरशासारखी उलटी', copy: 'पलीकडे तशीच (न उलटता) सरकवलेली', flip: 'पलीकडे उलटी पण वर-खाली फिरवलेली', off: 'पलीकडे उलटी पण एक चौरस चुकलेला' };
+      const DESC = { ok: t('रेषेच्या पलीकडे आरशासारखी उलटी', 'turned over the line like a mirror image'), copy: t('पलीकडे तशीच (न उलटता) सरकवलेली', 'slid across without turning'), flip: t('पलीकडे उलटी पण वर-खाली फिरवलेली', 'turned over, but also upside down'), off: t('पलीकडे उलटी पण एक चौरस चुकलेला', 'turned over, but one square is wrong') };
       const map = {}, txt = {}; uniq.forEach(([k, s]) => { txt[k] = putPic(map, DESC[k], draw(s, GW, GH, lineSvg)); });
       const n2 = okS.size;
       const Q = {
-        pick: () => figOpts(mk(R, { q: `तुटक रेषा ही सममिती रेषा आहे. रेषेच्या पलीकडे आकृती पूर्ण केली तर पूर्ण आकृती कोणती दिसेल?`, a: txt.ok, w: uniq.filter(([k]) => k !== 'ok').map(([k]) => txt[k]),
-          steps: ['युक्ती: प्रत्येक रंगवलेला चौरस रेषेपासून जितक्या अंतरावर आहे, तितक्याच अंतरावर पलीकडे — आरशात दिसते तसा', 'वर-खाली (किंवा डावी-उजवी) जागा बदलत नाही — फक्त रेषेच्या बाजूने उलटते'] }), map),
-        count: () => mk(R, { q: 'रेषेच्या पलीकडे आकृती पूर्ण केली तर पूर्ण आकृतीत एकूण किती चौरस रंगवलेले असतील?', a: n2, w: [hset.length, n2 + 1, n2 - 1, n2 + 2], steps: [`अर्ध्या आकृतीत ${hset.length} चौरस`, `युक्ती: सममिती रेषेमुळे दुप्पट → ${hset.length} × 2 = ${n2}`] }),
+        pick: () => figOpts(mk(R, { q: t('तुटक रेषा ही सममिती रेषा आहे. रेषेच्या पलीकडे आकृती पूर्ण केली तर पूर्ण आकृती कोणती दिसेल?', 'The dotted line is a line of symmetry. If the figure is completed on the other side of the line, which will be the complete figure?'), a: txt.ok, w: uniq.filter(([k]) => k !== 'ok').map(([k]) => txt[k]),
+          steps: [t('युक्ती: प्रत्येक रंगवलेला चौरस रेषेपासून जितक्या अंतरावर आहे, तितक्याच अंतरावर पलीकडे — आरशात दिसते तसा', 'Trick: every coloured square goes to the other side at the same distance from the line — like in a mirror'), t('वर-खाली (किंवा डावी-उजवी) जागा बदलत नाही — फक्त रेषेच्या बाजूने उलटते', 'The up-down (or left-right) place does not change — it only turns over the line')] }), map),
+        count: () => mk(R, { q: t('रेषेच्या पलीकडे आकृती पूर्ण केली तर पूर्ण आकृतीत एकूण किती चौरस रंगवलेले असतील?', 'If the figure is completed on the other side of the line, how many squares will be coloured in all?'), a: n2, w: [hset.length, n2 + 1, n2 - 1, n2 + 2], steps: [t(`अर्ध्या आकृतीत ${hset.length} चौरस`, `The half figure has ${hset.length} squares`), t(`युक्ती: सममिती रेषेमुळे दुप्पट → ${hset.length} × 2 = ${n2}`, `Trick: the line of symmetry doubles them → ${hset.length} × 2 = ${n2}`)] }),
       };
       return pairUp(R, fig, Q, [['pick', 'count']], '🪞');
     }
     // letters
     const v = R.pick(LTR.v), h1 = R.shuffle(LTR.h).slice(0, 2), no = R.pick(LTR.none), set = R.shuffle([v, ...h1, no]);
     const fig = svg(320, 80, set.map((c, i) => `<text x="${40 + i * 80}" y="52" font-size="46" font-weight="700" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">${c}</text><text x="${40 + i * 80}" y="76" font-size="13" text-anchor="middle" ${FONT}>(${LB[i]})</text>`).join(''));
-    const at = c => `अक्षर (${LB[set.indexOf(c)]}) ${c}`;
-    const ltrTrick = 'युक्ती: अक्षराच्या मधोमध उभा आरसा ठेवा — दोन्ही बाजू सारख्या दिसल्या तर उभी सममिती रेषा (A, M, T, U…); आडवा आरसा → आडवी सममिती रेषा (B, C, D, E…)';
+    const at = c => t(`अक्षर (${LB[set.indexOf(c)]}) ${c}`, `letter (${LB[set.indexOf(c)]}) ${c}`);
+    const ltrTrick = t('युक्ती: अक्षराच्या मधोमध उभा आरसा ठेवा — दोन्ही बाजू सारख्या दिसल्या तर उभी सममिती रेषा (A, M, T, U…); आडवा आरसा → आडवी सममिती रेषा (B, C, D, E…)', 'Trick: hold a mirror upright in the middle of the letter — if both sides look the same it has a vertical line of symmetry (A, M, T, U…); a flat mirror → a horizontal line (B, C, D, E…)');
     const Q = {
-      vert: () => mk(R, { q: 'खालीलपैकी कोणत्या अक्षराला उभी सममिती रेषा आहे?', a: at(v), w: set.filter(c => c !== v).map(at), steps: [ltrTrick, `${v} — उभी; ${h1.join(', ')} — आडवी; ${no} — एकही नाही`] }),
-      none: () => mk(R, { q: 'खालीलपैकी कोणत्या अक्षराला एकही सममिती रेषा नाही?', a: at(no), w: set.filter(c => c !== no).map(at), steps: [ltrTrick, `${no} — कसाही दुमडला तरी दोन्ही भाग जुळत नाहीत`] }),
-      horiz: () => mk(R, { q: 'वरील अक्षरांपैकी किती अक्षरांना आडवी सममिती रेषा आहे?', a: 2, w: [1, 3, 4, 0], fmt: String, steps: [ltrTrick, `आडवी: ${h1.join(', ')} → 2`] }),
+      vert: () => mk(R, { q: t('खालीलपैकी कोणत्या अक्षराला उभी सममिती रेषा आहे?', 'Which of the following letters has a vertical line of symmetry?'), a: at(v), w: set.filter(c => c !== v).map(at), steps: [ltrTrick, t(`${v} — उभी; ${h1.join(', ')} — आडवी; ${no} — एकही नाही`, `${v} — vertical; ${h1.join(', ')} — horizontal; ${no} — none`)] }),
+      none: () => mk(R, { q: t('खालीलपैकी कोणत्या अक्षराला एकही सममिती रेषा नाही?', 'Which of the following letters has no line of symmetry?'), a: at(no), w: set.filter(c => c !== no).map(at), steps: [ltrTrick, t(`${no} — कसाही दुमडला तरी दोन्ही भाग जुळत नाहीत`, `${no} — however it is folded, the two parts do not match`)] }),
+      horiz: () => mk(R, { q: t('वरील अक्षरांपैकी किती अक्षरांना आडवी सममिती रेषा आहे?', 'How many of the letters above have a horizontal line of symmetry?'), a: 2, w: [1, 3, 4, 0], fmt: String, steps: [ltrTrick, t(`आडवी: ${h1.join(', ')} → 2`, `Horizontal: ${h1.join(', ')} → 2`)] }),
     };
     return pairUp(R, fig, Q, [['vert', 'none'], ['vert', 'horiz'], ['none', 'horiz']], '🪞');
   } };
@@ -1246,6 +1276,8 @@
   //  net   — घडी (घन, लांब/चपटी इष्टिकाचिती, दंडगोल, शंकू) → कोणती घनाकृती बनेल (पर्याय चित्रांत, Q61) + तिला किती कडा/पृष्ठे
   // [नाव, कडा, शिरोबिंदू, पृष्ठे, सपाट पृष्ठे, वक्र पृष्ठे] — पाठ्यपुस्तकाप्रमाणे: दंडगोलाला 2 वक्र कडा, शंकूला 1 कडा व 1 शिरोबिंदू
   const SOL = { cube: ['घन', 12, 8, 6, 6, 0], cuboid: ['इष्टिकाचिती', 12, 8, 6, 6, 0], cyl: ['दंडगोल (वृत्तचिती)', 2, 0, 3, 2, 1], cone: ['शंकू', 1, 1, 2, 1, 1], sphere: ['गोल', 0, 0, 1, 0, 1] };
+  const SOL_EN = { cube: 'cube', cuboid: 'cuboid', cyl: 'cylinder', cone: 'cone', sphere: 'sphere' }, solN = k => t(SOL[k][0], SOL_EN[k]);
+  const OBJ_EN = { sphere: ['a laddoo', 'a ball', 'an orange', 'a glass marble'], cyl: ['a water drum', 'a pencil cell (battery)', 'a round tin', 'a piece of pipe'], cone: ['an ice-cream cone', 'a birthday cap', "a joker's cap"], cube: ['a dice (of snakes and ladders)', 'a sugar cube', 'a Rubik cube'], cuboid: ['a brick', 'a matchbox', 'a duster', 'a thick book'] };
   const OBJ = { sphere: ['लाडू', 'चेंडू', 'संत्रे', 'काचेची गोटी'], cyl: ['पाण्याचे पिंप', 'पेन्सिल सेल (बॅटरी)', 'गोल डबा', 'पाइपचा तुकडा'], cone: ['आइस्क्रीमचा कोन', 'वाढदिवसाची टोपी', 'जोकरची टोपी'], cube: ['फासा (सापशिडीचा)', 'साखरेचा चौकोनी खडा', 'रुबिक क्यूब'], cuboid: ['वीट', 'आगपेटी', 'डस्टर', 'जाड पुस्तक'] };
   // a solid drawn in a 100×100 box; dims for the box shapes [w, h, d]
   function solidSvg(k, x, y, dims) {
@@ -1273,32 +1305,37 @@
     const R0 = 80, a0 = Math.PI / 2 + 1.1, a1 = Math.PI / 2 - 1.1, cx = 90, cy = 8, p = a => `${(cx + R0 * Math.cos(a)).toFixed(1)},${(cy + R0 * Math.sin(a)).toFixed(1)}`;
     return svg(180, 150, `<path d="M${cx},${cy} L${p(a0)} A${R0},${R0} 0 0,0 ${p(a1)} Z" ${st}/><circle cx="${cx}" cy="${cy + R0 + 26}" r="26" ${st}/>`);
   }
-  const DIFF = (a, b) => a === b ? 'सारखीच आहे' : `${Math.abs(a - b)} ने ${a > b ? 'जास्त' : 'कमी'} आहे`;
+  const DIFF = (a, b) => a === b ? t('सारखीच आहे', 'the same as') : t(`${Math.abs(a - b)} ने ${a > b ? 'जास्त' : 'कमी'} आहे`, `${a > b ? 'more' : 'less'} by ${Math.abs(a - b)}`);
+  const DIFFS = () => [[2, 0], [0, 2], [1, 0], [0, 1], [4, 0], [0, 0], [6, 0]].map(([p, q]) => DIFF(p, q));
   T.solidPair = { name: 'घनाकृती — घन, इष्टिकाचिती, दंडगोल, शंकू, गोल: कडा / शिरोबिंदू / पृष्ठे, वस्तूंचे आकार, घडी (2 प्रश्न)', gen(R, L) {
     L = L || 2;
-    const LB = ['अ', 'ब', 'क', 'ड'], kind = R.pick(['facts', 'real', 'net']);
-    const trick = 'युक्ती: घन/इष्टिकाचिती — 12 कडा, 8 शिरोबिंदू, 6 पृष्ठे; दंडगोल — 2 कडा, 0 शिरोबिंदू, 3 पृष्ठे; शंकू — 1 कडा, 1 शिरोबिंदू, 2 पृष्ठे; गोल — 0, 0, 1 पृष्ठ';
-    const A = { 1: 'कडा', 2: 'शिरोबिंदू', 3: 'पृष्ठे' }, OBL = { 1: 'कडां', 2: 'शिरोबिंदूं', 3: 'पृष्ठां' }, POS = { 1: 'च्या', 2: 'चे', 3: 'ची' };
+    const LB = LBL(), kind = R.pick(['facts', 'real', 'net']);
+    const trick = t('युक्ती: घन/इष्टिकाचिती — 12 कडा, 8 शिरोबिंदू, 6 पृष्ठे; दंडगोल — 2 कडा, 0 शिरोबिंदू, 3 पृष्ठे; शंकू — 1 कडा, 1 शिरोबिंदू, 2 पृष्ठे; गोल — 0, 0, 1 पृष्ठ', 'Trick: cube/cuboid — 12 edges, 8 vertices, 6 faces; cylinder — 2 edges, 0 vertices, 3 faces; cone — 1 edge, 1 vertex, 2 faces; sphere — 0, 0, 1 face');
+    const A_MR = { 1: 'कडा', 2: 'शिरोबिंदू', 3: 'पृष्ठे' }, A_EN = { 1: 'edges', 2: 'vertices', 3: 'faces' }, A1_EN = { 1: 'edge', 2: 'vertex', 3: 'face' }, OBL = { 1: 'कडां', 2: 'शिरोबिंदूं', 3: 'पृष्ठां' }, POS = { 1: 'च्या', 2: 'चे', 3: 'ची' };
+    const A = new Proxy({}, { get: (_, k) => t(A_MR[k], A_EN[k]) });
     if (kind === 'facts' || kind === 'real') {
       const set = R.shuffle([R.pick(['cube', 'cuboid']), 'cyl', 'cone', 'sphere']);
       const fig = svg(320, 250, set.map((k, i) => `<g>${solidSvg(k, (i % 2) * 160 + 10, Math.floor(i / 2) * 122)}</g><text x="${(i % 2) * 160 + 60}" y="${Math.floor(i / 2) * 122 + 112}" font-size="14" text-anchor="middle" ${FONT}>(${LB[i]})</text>`).join(''));
-      const at = i => `घनाकृती (${LB[i]})`;
+      const at = i => t(`घनाकृती (${LB[i]})`, `solid (${LB[i]})`);
       const others = i => [0, 1, 2, 3].filter(j => j !== i).map(at);
       // Q: which solid has N <attr>
-      const which = () => { for (let t = 0; t < 10; t++) { const a = R.pick([1, 2, 3]), vals = set.map(k => SOL[k][a]), i = R.ri(0, 3); if (vals.filter(v => v === vals[i]).length !== 1) continue;
-        const N = vals[i]; return mk(R, { q: N === 0 ? `खालीलपैकी कोणत्या घनाकृतीला एकही ${A[a] === 'पृष्ठे' ? 'पृष्ठ' : A[a]} नाही?` : `खालीलपैकी कोणत्या घनाकृतीला ${N} ${A[a]} आहेत?`.replace(' 1 कडा आहेत', ' फक्त 1 कडा आहे').replace(' 1 शिरोबिंदू आहेत', ' फक्त 1 शिरोबिंदू आहे').replace(' 1 पृष्ठे आहेत', ' फक्त 1 (वक्र) पृष्ठ आहे'), a: at(i), w: others(i),
-          steps: [trick, ...set.map((k, j) => `(${LB[j]}) ${SOL[k][0]} — ${SOL[k][a]} ${A[a]}`)] }); } return null; };
+      const which = () => { for (let it = 0; it < 10; it++) { const a = R.pick([1, 2, 3]), vals = set.map(k => SOL[k][a]), i = R.ri(0, 3); if (vals.filter(v => v === vals[i]).length !== 1) continue;
+        const N = vals[i];
+        const qMr = N === 0 ? `खालीलपैकी कोणत्या घनाकृतीला एकही ${A_MR[a] === 'पृष्ठे' ? 'पृष्ठ' : A_MR[a]} नाही?` : `खालीलपैकी कोणत्या घनाकृतीला ${N} ${A_MR[a]} आहेत?`.replace(' 1 कडा आहेत', ' फक्त 1 कडा आहे').replace(' 1 शिरोबिंदू आहेत', ' फक्त 1 शिरोबिंदू आहे').replace(' 1 पृष्ठे आहेत', ' फक्त 1 (वक्र) पृष्ठ आहे');
+        const qEn = N === 0 ? `Which of the following solids has no ${A_EN[a]}?` : N === 1 ? `Which of the following solids has only 1 ${a === 3 ? '(curved) face' : A1_EN[a]}?` : `Which of the following solids has ${N} ${A_EN[a]}?`;
+        return mk(R, { q: t(qMr, qEn), a: at(i), w: others(i),
+          steps: [trick, ...set.map((k, j) => `(${LB[j]}) ${solN(k)} — ${SOL[k][a]} ${A[a]}`)] }); } return null; };
       const oi = R.ri(0, 3), K = set[oi];
       const Q = {
         which,
-        flat: () => { const i = set.indexOf('sphere'); return mk(R, { q: 'खालीलपैकी कोणत्या घनाकृतीला एकही सपाट पृष्ठ नाही?', a: at(i), w: others(i), steps: ['युक्ती: गोलाचे पूर्ण पृष्ठ वक्र — टेबलावर ठेवला तर घरंगळतो', trick] }); },
+        flat: () => { const i = set.indexOf('sphere'); return mk(R, { q: t('खालीलपैकी कोणत्या घनाकृतीला एकही सपाट पृष्ठ नाही?', 'Which of the following solids has no flat face?'), a: at(i), w: others(i), steps: [t('युक्ती: गोलाचे पूर्ण पृष्ठ वक्र — टेबलावर ठेवला तर घरंगळतो', 'Trick: the whole face of a sphere is curved — put on a table, it rolls'), trick] }); },
         diff: () => { const a = R.pick([[1, 2], [3, 1], [3, 2]]), x = SOL[K][a[0]], y = SOL[K][a[1]], ans = DIFF(x, y);
-          return mk(R, { q: `घनाकृती (${LB[oi]}) च्या ${OBL[a[0]]}ची संख्या तिच्या ${OBL[a[1]]}च्या संख्येपेक्षा …`, a: ans, w: ['2 ने जास्त आहे', '2 ने कमी आहे', '1 ने जास्त आहे', '1 ने कमी आहे', '4 ने जास्त आहे', 'सारखीच आहे', '6 ने जास्त आहे'].filter(s => s !== ans).sort(() => R.r() - 0.5),
-            steps: [`(${LB[oi]}) ${SOL[K][0]}: ${A[a[0]]} ${x}, ${A[a[1]]} ${y}`, `${x} − ${y} → ${ans}`, trick] }); },
+          return mk(R, { q: t(`घनाकृती (${LB[oi]}) च्या ${OBL[a[0]]}ची संख्या तिच्या ${OBL[a[1]]}च्या संख्येपेक्षा …`, `The number of ${A_EN[a[0]]} of solid (${LB[oi]}) is ______ the number of its ${A_EN[a[1]]}.`), a: ans, w: DIFFS().filter(s => s !== ans).sort(() => R.r() - 0.5),
+            steps: [`(${LB[oi]}) ${solN(K)}: ${A[a[0]]} ${x}, ${A[a[1]]} ${y}`, `${x} − ${y} → ${ans}`, trick] }); },
         sum: () => { const j = R.pick([0, 1, 2, 3].filter(z => z !== oi)), a = R.pick([1, 2, 3]), b = R.pick([1, 2, 3]), v = SOL[K][a] + SOL[set[j]][b];
-          return mk(R, { q: `घनाकृती (${LB[oi]}) ${POS[a]} ${A[a]} आणि घनाकृती (${LB[j]}) ${POS[b]} ${A[b]} यांची बेरीज किती?`, a: v, w: [v + 1, v + 2, v - 1, v + 4], fmt: String,
-            steps: [`(${LB[oi]}) ${SOL[K][0]}: ${SOL[K][a]} ${A[a]}`, `(${LB[j]}) ${SOL[set[j]][0]}: ${SOL[set[j]][b]} ${A[b]}`, `${SOL[K][a]} + ${SOL[set[j]][b]} = ${v}`, trick] }); },
-        obj: () => { const t = R.pick(set), i = set.indexOf(t), o = R.pick(OBJ[t]); return mk(R, { q: `${o} याचा आकार खालीलपैकी कोणत्या घनाकृतीसारखा आहे?`, a: at(i), w: others(i), steps: [`${o} → ${SOL[t][0]}`, 'युक्ती: वस्तू डोळ्यासमोर आणा — घरंगळते (गोल), उभी गोल व वर-खाली सपाट (दंडगोल), टोक असलेली (शंकू), सगळ्या बाजू चौरस (घन), आयताकृती बाजू (इष्टिकाचिती)'] }); },
+          return mk(R, { q: t(`घनाकृती (${LB[oi]}) ${POS[a]} ${A_MR[a]} आणि घनाकृती (${LB[j]}) ${POS[b]} ${A_MR[b]} यांची बेरीज किती?`, `What is the sum of the number of ${A_EN[a]} of solid (${LB[oi]}) and the number of ${A_EN[b]} of solid (${LB[j]})?`), a: v, w: [v + 1, v + 2, v - 1, v + 4], fmt: String,
+            steps: [`(${LB[oi]}) ${solN(K)}: ${SOL[K][a]} ${A[a]}`, `(${LB[j]}) ${solN(set[j])}: ${SOL[set[j]][b]} ${A[b]}`, `${SOL[K][a]} + ${SOL[set[j]][b]} = ${v}`, trick] }); },
+        obj: () => { const tk = R.pick(set), i = set.indexOf(tk), oi2 = R.ri(0, OBJ[tk].length - 1), o = t(OBJ[tk][oi2], OBJ_EN[tk][oi2]); return mk(R, { q: t(`${o} याचा आकार खालीलपैकी कोणत्या घनाकृतीसारखा आहे?`, `The shape of ${o} is like which of the following solids?`), a: at(i), w: others(i), steps: [`${o} → ${solN(tk)}`, t('युक्ती: वस्तू डोळ्यासमोर आणा — घरंगळते (गोल), उभी गोल व वर-खाली सपाट (दंडगोल), टोक असलेली (शंकू), सगळ्या बाजू चौरस (घन), आयताकृती बाजू (इष्टिकाचिती)', 'Trick: picture the thing — it rolls (sphere), round with flat top and bottom (cylinder), has a pointed tip (cone), all sides squares (cube), rectangle sides (cuboid)')] }); },
       };
       const order = kind === 'facts' ? [['which', 'diff'], ['which', 'sum'], ['flat', 'diff']] : [['obj', 'diff'], ['obj', 'which']];
       return pairUp(R, fig, Q, L === 1 ? (kind === 'facts' ? [['which', 'flat']] : [['obj', 'which']]) : order, '🧊');
@@ -1309,18 +1346,19 @@
     const net = nk === 'cube' ? netSvg(R, 'cube') : nk.startsWith('cuboid') ? netSvg(R, 'cuboid', nk === 'cuboidLong' ? [1, 3, 1] : [2.4, 1, 2.4]) : netSvg(R, nk);
     if (!net) return null;
     const PIC = {
-      cube: ['घन (सगळ्या बाजू सारख्या)', 'cube', [1, 1, 1]], cuboidLong: ['उभी लांब इष्टिकाचिती', 'cuboid', DIMS.cuboidLong], cuboidFlat: ['चपटी इष्टिकाचिती', 'cuboid', DIMS.cuboidFlat],
-      cyl: ['दंडगोल', 'cyl'], cone: ['शंकू', 'cone'], sphere: ['गोल', 'sphere'],
+      cube: [t('घन (सगळ्या बाजू सारख्या)', 'cube (all sides the same)'), 'cube', [1, 1, 1]], cuboidLong: [t('उभी लांब इष्टिकाचिती', 'tall, long cuboid'), 'cuboid', DIMS.cuboidLong], cuboidFlat: [t('चपटी इष्टिकाचिती', 'flat cuboid'), 'cuboid', DIMS.cuboidFlat],
+      cyl: [t('दंडगोल', 'cylinder'), 'cyl'], cone: [t('शंकू', 'cone'), 'cone'], sphere: [t('गोल', 'sphere'), 'sphere'],
     };
     const wrongBy = { cube: ['cuboidLong', 'cuboidFlat', 'cyl'], cuboidLong: ['cube', 'cuboidFlat', 'cyl'], cuboidFlat: ['cube', 'cuboidLong', 'cone'], cyl: ['cone', 'cuboidLong', 'sphere'], cone: ['cyl', 'sphere', 'cube'] };
     const map = {}, txt = {}; [nk, ...wrongBy[nk]].forEach(k => { txt[k] = putPic(map, PIC[k][0], svg(104, 104, solidSvg(PIC[k][1], 2, 2, PIC[k][2]))); });
-    const solid = PIC[nk][1], nm = SOL[solid][0];
-    const why = { cube: '6 सारखे चौरस → घन', cuboidLong: '4 लांब आयत + 2 लहान चौरस → उभी लांब इष्टिकाचिती', cuboidFlat: '2 मोठे चौरस + 4 अरुंद आयत → चपटी इष्टिकाचिती', cyl: '1 आयत + 2 वर्तुळे → दंडगोल (आयत गुंडाळला की नळी, वर्तुळे झाकणे)', cone: '1 वर्तुळाकार पाकळी (वर्तुळखंड) + 1 वर्तुळ → शंकू' }[nk];
+    const solid = PIC[nk][1], nm = solN(solid);
+    const why = t({ cube: '6 सारखे चौरस → घन', cuboidLong: '4 लांब आयत + 2 लहान चौरस → उभी लांब इष्टिकाचिती', cuboidFlat: '2 मोठे चौरस + 4 अरुंद आयत → चपटी इष्टिकाचिती', cyl: '1 आयत + 2 वर्तुळे → दंडगोल (आयत गुंडाळला की नळी, वर्तुळे झाकणे)', cone: '1 वर्तुळाकार पाकळी (वर्तुळखंड) + 1 वर्तुळ → शंकू' }[nk],
+      { cube: '6 equal squares → cube', cuboidLong: '4 long rectangles + 2 small squares → tall, long cuboid', cuboidFlat: '2 big squares + 4 narrow rectangles → flat cuboid', cyl: '1 rectangle + 2 circles → cylinder (the rolled rectangle is the tube, the circles are the lids)', cone: '1 curved piece (sector) + 1 circle → cone' }[nk]);
     const a = R.pick([1, 2, 3]);
     const Q = {
-      pick: () => figOpts(mk(R, { q: 'खालील घडी (आकृती) दुमडल्यावर कोणती घनाकृती तयार होईल?', a: txt[nk], w: wrongBy[nk].map(k => txt[k]), steps: [`युक्ती: घडीतले आकार मोजा — ${why}`] }), map),
-      count: () => mk(R, { q: `ही घडी दुमडून तयार होणाऱ्या घनाकृतीला किती ${A[a]} असतील?`, a: SOL[solid][a], w: [SOL[solid][a] + 1, SOL[solid][a] + 2, SOL[solid][a] === 0 ? 3 : SOL[solid][a] - 1, a === 3 ? SOL[solid][1] : SOL[solid][3]], fmt: String,
-        steps: [`घडीपासून ${nm} तयार होतो`, `${nm}: ${SOL[solid][1]} कडा, ${SOL[solid][2]} शिरोबिंदू, ${SOL[solid][3]} पृष्ठे`, trick] }),
+      pick: () => figOpts(mk(R, { q: t('खालील घडी (आकृती) दुमडल्यावर कोणती घनाकृती तयार होईल?', 'Which 3 dimensional figure is formed when the paper is folded at the given lines?'), a: txt[nk], w: wrongBy[nk].map(k => txt[k]), steps: [t(`युक्ती: घडीतले आकार मोजा — ${why}`, `Trick: count the shapes in the net — ${why}`)] }), map),
+      count: () => mk(R, { q: t(`ही घडी दुमडून तयार होणाऱ्या घनाकृतीला किती ${A_MR[a]} असतील?`, `How many ${A_EN[a]} will the solid made by folding this net have?`), a: SOL[solid][a], w: [SOL[solid][a] + 1, SOL[solid][a] + 2, SOL[solid][a] === 0 ? 3 : SOL[solid][a] - 1, a === 3 ? SOL[solid][1] : SOL[solid][3]], fmt: String,
+        steps: [t(`घडीपासून ${nm} तयार होतो`, `The net makes a ${nm}`), t(`${nm}: ${SOL[solid][1]} कडा, ${SOL[solid][2]} शिरोबिंदू, ${SOL[solid][3]} पृष्ठे`, `${nm}: ${SOL[solid][1]} edges, ${SOL[solid][2]} vertices, ${SOL[solid][3]} faces`), trick] }),
     };
     return pairUp(R, net, Q, [['pick', 'count']], '🧊');
   } };
