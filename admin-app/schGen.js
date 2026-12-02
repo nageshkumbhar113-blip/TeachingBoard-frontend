@@ -1438,13 +1438,13 @@ const SCHGEN = (() => {
   const setLang = l => { LANG = l === 'en' || l === 'mrd' ? l : 'mr'; };
   // LANG is set only for the length of one generate / 🔄 call (other callers, e.g. सराव बँक, always get मराठी)
   const withL = (l, fn) => { const o = LANG; setLang(l); try { return fn(); } finally { LANG = o; } };
-  const langOk = (k, l = LANG) => l !== 'en' || (!isFig(k) && !!S.EN_TYPES?.has(k));
+  const langOk = (k, l = LANG) => l !== 'en' || (isFig(k) ? !!window.FIGGEN : !!S.EN_TYPES?.has(k));   // figure types (figureGen.js) all speak English
   const DEV = '०१२३४५६७८९', dev = s => String(s).replace(/[0-9]/g, d => DEV[d]);
   // markup (SVG / HTML): only the text between tags — never the coordinates in the attributes
   const devAny = s => s == null || s === '' ? s : /<(svg|div|span|text|tspan|b|i|br)\b/i.test(s) ? String(s).replace(/>([^<]+)</g, (m, x) => '>' + dev(x) + '<') : dev(s);
   function toDevItem(it) {
     const q = it.q;
-    for (const f of ['q', 'fig', 'sfig']) if (typeof q[f] === 'string') q[f] = devAny(q[f]);
+    for (const f of ['q', 'fig', 'sfig', 'text', 'head']) if (typeof q[f] === 'string') q[f] = devAny(q[f]);
     if (q.options) q.options = Object.fromEntries(Object.entries(q.options).map(([k, v]) => [k, devAny(v)]));
     if (q.ofig) q.ofig = Object.fromEntries(Object.entries(q.ofig).map(([k, v]) => [k, devAny(v)]));
     if (Array.isArray(q.opts)) q.opts = q.opts.map(devAny);
@@ -1464,7 +1464,7 @@ const SCHGEN = (() => {
     const lesson = lessonOf(exam, sub, key);
     if (isFig(key)) {
       const t = figType(key); if (!t || !t.fn) return null;
-      const q = window.FIGGEN.make(t, (FIG_LEVEL[exam] || FIG_LEVEL[4])[L - 1]);
+      const mkF = () => window.FIGGEN.make(t, (FIG_LEVEL[exam] || FIG_LEVEL[4])[L - 1]), q = S.withLang ? S.withLang(LANG === 'en' ? 'en' : 'mr', mkF) : mkF();
       return q ? { src: 'fig', key, L, lesson, q } : null;
     }
     const q = S.withLang ? S.withLang(LANG === 'en' ? 'en' : 'mr', () => S.make(key, L, exam === '7', R)) : S.make(key, L, exam === '7', R);
@@ -1562,7 +1562,10 @@ const SCHGEN = (() => {
     let k = 0;
     return items.map(it => {
       const base = { difficulty: LEVELS[it.L - 1] || 'medium', batch: meta.batch || '', subject: meta.subject || '', chapter: meta.chapter || it.lesson };
-      if (it.src === 'fig') { const r = figRecs[k++]; return { ...r, ...base, tags: [...(r.tags || []), 'qgen', tag] }; }
+      if (it.src === 'fig') { const r = figRecs[k++], lg = it.q.lang;
+        // मराठी (अंक १ २ ३): the instruction and the युक्ती are added only now, so turn their digits too
+        const d = lg === 'mrd' ? { question: devAny(r.question), explanation: devAny(r.explanation), options: Object.fromEntries(Object.entries(r.options || {}).map(([o, v]) => [o, devAny(v)])) } : {};
+        return { ...r, ...d, ...base, tags: [...(r.tags || []), 'qgen', tag, ...(lg ? ['lang:' + lg] : [])] }; }
       const q = it.q;
       return { ...base, question: q.q, image: png.has(it) ? urls.get(png.get(it)) || null : null, type: 'mcq', tags: ['qgen', tag, it.key, ...(q.lang ? ['lang:' + q.lang] : []), ...(it.grp ? ['grp:' + it.grp, 'grp' + it.part] : [])],
         ...(() => { const o = opng.get(it), im = o && Object.fromEntries(OPTL.map(k => [k, o[k] ? urls.get(o[k]) || null : null])), all = im && OPTL.every(k => im[k]);
@@ -1570,7 +1573,7 @@ const SCHGEN = (() => {
           return all ? { options: { A: '', B: '', C: '', D: '' }, option_images: im } : { options: { ...q.options }, option_images: { A: null, B: null, C: null, D: null } }; })(),
         answer: q.answer,
         // "🖼 <url>" on its own line: the app draws it as a picture under the उकल
-        explanation: explText(q) + (spng.has(it) && urls.get(spng.get(it)) ? `
+        explanation: (q.lang === 'mrd' ? devAny(explText(q)) : explText(q)) + (spng.has(it) && urls.get(spng.get(it)) ? `
 
 🖼 ${urls.get(spng.get(it))}` : '') };
     });
