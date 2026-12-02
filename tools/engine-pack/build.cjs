@@ -1,0 +1,75 @@
+// Engine pack BUILD:  node tools/engine-pack/build.cjs [--minApp=9.2.0] [--accept=<key>,<key>|all] [--no-audit]
+// 1) gates: engine audit + same-value check must PASS
+// 2) one file engine/packs/engine-<version>.js (the admin-app engine files, as they are)
+// 3) the built file itself is loaded ALONE in a browser: ENGINE works, every lesson × Test 1–4 × medium is made
+// 4) Test 1–4 fingerprints compared with the RELEASED pack: a changed Test stops the build (teachers' videos
+//    are made on them) unless the owner accepts it by name (--accept=<key> or --accept=all)
+// Nothing goes live here: release.cjs signs the manifest; the website push makes it public.
+const { fs, path, ROOT, PACKS, HISTORY, FILES, API_VERSION, sha256, readJson } = require('./common.cjs');
+const { execFileSync } = require('child_process');
+const arg = n => (process.argv.find(a => a.startsWith(`--${n}=`)) || '').split('=').slice(1).join('=');
+const has = n => process.argv.includes(`--${n}`);
+const minApp = arg('minApp') || '9.2.0', accept = new Set((arg('accept') || '').split(',').filter(Boolean));
+const FPDIR = path.join(__dirname, 'fp');
+
+(async () => {
+  // 1) gates
+  if (!has('no-audit')) for (const [f, a] of [['audit.cjs', ['30']], ['sameval.cjs', []]]) {
+    process.stdout.write(`gate ${f} … `);
+    try { const out = execFileSync(process.execPath, [path.join(__dirname, f), ...a], { encoding: 'utf8', maxBuffer: 64e6 }); console.log((out.match(/GATE: \w+/) || ['?'])[0]); }
+    catch (e) { console.log('FAIL'); console.log(String(e.stdout || '').split('\n').filter(l => /CRASH|SAME AS|GATE|not defined|empty|missing|undefined/.test(l)).slice(0, 20).join('\n')); process.exit(1); }
+  }
+  // 2) bundle
+  const d = new Date(), day = `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
+  fs.mkdirSync(PACKS, { recursive: true }); fs.mkdirSync(FPDIR, { recursive: true });
+  let n = 1; while (fs.existsSync(path.join(PACKS, `engine-${day}-${n}.js`))) n++;
+  const version = `${day}-${n}`, file = `packs/engine-${version}.js`;
+  const parts = FILES.map(f => `\n/* ── ${path.basename(f)} ── */\n` + fs.readFileSync(f, 'utf8'));
+  const code = `/* NKs EduOrbit question engine pack ${version} (apiVersion ${API_VERSION}) — made by tools/engine-pack/build.cjs; do not edit */\n` +
+    `(function () {\nwindow.ENGINE_PACK_VERSION = ${JSON.stringify(version)};\n${parts.join('\n')}\n})();\n`;
+  const tmp = path.join(PACKS, `.engine-${version}.tmp.js`); fs.writeFileSync(tmp, code);
+
+  // 3) the built file alone, in a browser
+  const { chromium } = require(path.join(ROOT, 'node_modules/playwright'));
+  const br = await chromium.launch(), pg = await br.newPage(), errs = [];
+  pg.on('pageerror', e => errs.push(e.message)); pg.on('console', m => m.type() === 'error' && errs.push(m.text()));
+  await pg.setContent('<!doctype html><meta charset="utf-8"><body></body>');
+  await pg.addScriptTag({ content: code });
+  const r = await pg.evaluate(async () => {
+    const E = window.ENGINE, out = { fp: {}, fails: [], n: 0 };
+    if (!E) return { fails: ['ENGINE missing'] };
+    out.api = E.apiVersion; out.version = E.version;
+    for (const c of E.catalog()) for (const s of c.subjects) for (const l of s.lessons) for (const lang of ['mr', 'mrd', 'en', 'semi']) {
+      if (lang === 'en' && s.subject === 'मराठी') continue;
+      for (const no of [1, 2, 3, 4]) {
+        const key = [c.exam, s.subject, l.name, no, lang].join('|');
+        try { const qs = await E.fixedTest({ exam: c.exam, subject: s.subject, lesson: l.name, no, lang }); out.n += qs.length; if (qs.length !== 20) out.fails.push(`${key}: ${qs.length} questions`); out.fp[key] = E.fingerprint(qs); }
+        catch (e) { out.fails.push(`${key}: ${e.message}`); }
+      }
+    }
+    // a new (random) test and a paper still work
+    try { const c = E.catalog('4')[0]; await E.make({ exam: '4', subject: c.subjects[0].subject, count: 20, level: 3 }); await E.paper({ exam: '4', parts: c.subjects.map(s => ({ subject: s.subject, count: 5 })) }); } catch (e) { out.fails.push('make/paper: ' + e.message); }
+    return out;
+  });
+  await br.close(); fs.unlinkSync(tmp);
+  if (errs.length) r.fails.push(...errs.map(e => 'page: ' + e));
+  if (r.api !== API_VERSION) r.fails.push(`apiVersion ${r.api} ≠ ${API_VERSION}`);
+  if (r.version !== version) r.fails.push(`version ${r.version} ≠ ${version}`);
+  if (r.fails.length) { console.log('BUILD FAIL:\n' + r.fails.slice(0, 30).join('\n')); process.exit(1); }
+  console.log(`pack works alone: ${Object.keys(r.fp).length} fixed tests (${r.n} questions)`);
+
+  // 4) Test 1–4 must equal the released pack's
+  const hist = readJson(HISTORY, { releases: [] }), cur = hist.releases[hist.releases.length - 1];
+  const base = cur ? readJson(path.join(FPDIR, `${cur.version}.json`), null) : null;
+  if (base) {
+    const changed = Object.keys(base.fingerprints).filter(k => r.fp[k] !== base.fingerprints[k]);
+    const bad = changed.filter(k => !accept.has('all') && !accept.has(k));
+    console.log(`Test 1–4 vs released ${cur.version}: ${changed.length} changed${changed.length ? ', accepted ' + (changed.length - bad.length) : ''}`);
+    if (bad.length) { console.log('BUILD STOPPED — these Test 1–4 changed (videos may not match):\n' + bad.slice(0, 40).map(k => '  ' + k + (r.fp[k] ? '' : '  (gone: lesson renamed / removed?)')).join('\n') + (bad.length > 40 ? `\n  … ${bad.length - 40} more` : '') + '\nIf this is on purpose: --accept=<key>,<key> (or --accept=all)'); process.exit(1); }
+  } else console.log('no released pack yet — fingerprints become the first baseline at release');
+
+  const buf = Buffer.from(code), meta = { version, apiVersion: API_VERSION, minApp, file, sha256: sha256(buf), size: buf.length, builtAt: new Date().toISOString(), fingerprints: r.fp };
+  fs.writeFileSync(path.join(PACKS, `engine-${version}.js`), buf);
+  fs.writeFileSync(path.join(FPDIR, `${version}.json`), JSON.stringify(meta, null, 1));
+  console.log(`BUILT ${file}  ${(buf.length / 1024).toFixed(0)} KB  sha256 ${meta.sha256.slice(0, 16)}…\nnext: node tools/engine-pack/release.cjs ${version}`);
+})().catch(e => { console.error(e); process.exit(1); });

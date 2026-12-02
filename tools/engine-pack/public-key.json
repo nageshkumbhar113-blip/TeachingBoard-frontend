@@ -1,0 +1,10 @@
+{
+  "kid": "nks-engine-1",
+  "created": "2026-12-02",
+  "jwk": {
+    "kty": "EC",
+    "x": "UJH1WSr2nP_4gSHt2Uw0IJHtuwQhiBVuuxisKKrSze4",
+    "y": "kjED8U8yqIg5C4wT8iaiL4UAz1qzuY2DmLYekFXD54k",
+    "crv": "P-256"
+  }
+}

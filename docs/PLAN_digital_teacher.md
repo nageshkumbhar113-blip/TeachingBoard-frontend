@@ -146,4 +146,11 @@
   - 4थी वर्तनविषयक: 16 → 24 प्रश्न (20 च्या test साठी).
   - तपासणी: 4थी + 7वीचा प्रत्येक धडा × Test 1–4 × मराठी/English (12,080 प्रश्न): सगळ्या 20/20, दोनदा बनवल्या तरी तंतोतंत सारख्या, 1416 आकृती-प्रश्न SVG, 895 चित्रे खरी उघडली; साठा टाकल्यावरही Test 1–4 बदलल्या नाहीत, साठा 🎲 tests मध्ये येतो; सगळ्या tests ≈ 5 सेकंदात (एक test ≈ 10 ms). Admin → server → Student E2E 13/13.
 - डेमो: scratchpad `dtdemo/` (artifact वर publish).
-- पुढे: **P1** पॅक build + सही + manifest (Test 1–4 fingerprints) + Vercel `/engine/`.
+- **P1 पूर्ण (local commit, push नाही):** `tools/engine-pack/`
+  - `keys.cjs` (एकदाच): खाजगी किल्ली `C:UsersA.nks-engineengine-signing-key.pem` (git मध्ये नाही; pen-drive backup), सार्वजनिक `public-key.json` (app मध्ये जाईल).
+  - `build.cjs [--minApp=9.2.0] [--accept=…]`: audit + sameval gate → एक फाइल `engine/packs/engine-<YYYY.MM.DD-n>.js` (≈1.6 MB, gzip ≈460 KB) → ती फाइल एकटी browser मध्ये चालवून 4 माध्यमे × सगळे धडे × Test 1–4 (1276 tests) → released पॅकशी ओळख-खुणा तुलना; बदल असेल तर build थांबतो व यादी दाखवतो.
+  - `release.cjs <v> | rollback | kill | unkill | status`: `engine/manifest.json` (seq, version, apiVersion, minApp, file, sha256, size, killed) सही करतो; rollback मध्ये परत घेतलेला पॅक पुन्हा कधीच निवडला जात नाही.
+  - `vercel.json`: manifest no-cache, packs immutable, CORS (app च्या origin साठी).
+  - तपासणी: दोन वेगळ्या build मध्ये Test 1–4 तंतोतंत सारख्या; एका प्रश्नाचा मजकूर बदलला → build थांबला (त्या धड्याच्या 16 tests दाखवल्या); release → rollback → परत; browser (WebCrypto, app सारखे): खरा पॅक चालतो; पॅकचा 1 byte बदलला / शेवटी code जोडला / manifest मधील file, sha256, killed बदलले / दुसरी किल्ली → सगळे नाकारले.
+  - `engine/` फोल्डर आत्ता नाही (चाचणीचे काढले); खरा पहिला पॅक P10 मध्ये build + release + push.
+- पुढे: **P2** साठा sync (stock_version + हलका public route).
