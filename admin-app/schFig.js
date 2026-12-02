@@ -1988,6 +1988,82 @@
       a: files, w: [r * 24 / per, r * 480, r * 40 / per, files + 4], steps: [t('1 रीम = 20 दस्ते, 1 दस्ता = 24 कागद (1 रीम = 480 कागद)', '1 ream = 20 quires, 1 quire = 24 sheets (1 ream = 480 sheets)'), `${r} × 20 ÷ ${per} = ${files}`, t('युक्ती: रीम → दस्ते (× 20) एवढेच लागते; कागदांची संख्या मोजायची गरज नाही', 'Trick: only ream → quires (× 20) is needed; no need to count the sheets')] });
   } };
 
+  // ═════════════ B4 (2026 paper P2 Q36, 40, 41, 42, 45, 58, 73): बुद्धिमत्ता ═════════════
+  T.pairCond = { name: 'मालिकेत लगतच्या दोन संख्यांच्या अटीनुसार जोड्या (प्र. 41 सारखे)', gen(R, L) {
+    L = L || 2;
+    const prod = R.r() < 0.6, P = prod ? R.pick([12, 18, 24, 20, 36]) : R.pick([9, 10, 11, 12]), fits = (a, b) => prod ? a * b === P : a + b === P;
+    const fac = [...Array(9).keys()].map(i => i + 1).filter(a => prod ? P % a === 0 && P / a <= 9 : P - a >= 1 && P - a <= 9);
+    const seq = []; for (let i = 0; i < (L === 1 ? 12 : 16); i++) seq.push(R.r() < 0.45 && i ? (prod ? (P % seq[i - 1] === 0 && P / seq[i - 1] <= 9 ? P / seq[i - 1] : R.pick(fac)) : (P - seq[i - 1] >= 1 && P - seq[i - 1] <= 9 ? P - seq[i - 1] : R.pick(fac))) : R.ri(1, 9));
+    let n = 0; const hits = []; for (let i = 0; i + 1 < seq.length; i++) if (fits(seq[i], seq[i + 1])) { n++; hits.push(`${seq[i]} ${seq[i + 1]}`); }
+    if (n < 2) return null;
+    return mk(R, { q: t(`${seq.join(' ')}\nदिलेल्या संख्यामालिकेत लगतच्या दोन संख्यांचा ${prod ? 'गुणाकार' : 'बेरीज'} ${P} असणाऱ्या किती जोड्या आहेत?`, `${seq.join(' ')}\nIn the given number series, how many pairs are such that the ${prod ? 'product' : 'sum'} of two consecutive numbers is ${P}?`), a: n, w: [n + 1, n - 1, n + 2, n * 2],
+      steps: [t(`जोड्या: ${hits.join(', ')}`, `Pairs: ${hits.join(', ')}`), t(`एकूण ${n}`, `In all ${n}`), t('युक्ती: डावीकडून दोन-दोन संख्यांवर बोट ठेवत पुढे सरका — एकही जोडी सुटत नाही', 'Trick: move a two-finger window from the left one step at a time — no pair is missed')] });
+  } };
+
+  const AW = [['GOAT', 'शेळी'], ['LION', 'सिंह'], ['WOLF', 'लांडगा'], ['LAMB', 'कोकरू'], ['FROG', 'बेडूक'], ['CRAB', 'खेकडा'], ['DUCK', 'बदक'], ['CROW', 'कावळा'], ['HARE', 'ससा'], ['MOLE', 'चिचुंद्री'], ['MULE', 'खेचर'], ['DOVE', 'कबूतर'], ['BEAR', 'अस्वल'], ['CALF', 'वासरू']];
+  const ABx = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  T.alphaWord = { name: 'अक्षरमालेतील स्थानांवरून प्राण्याचे नाव (प्र. 42 सारखे)', gen(R, L) {
+    L = L || 2;
+    const [w, wm] = R.pick(AW), cl = [...w].map(c => { const i = ABx.indexOf(c); return R.r() < 0.5 ? [i + 1, t('डावीकडून', 'from the left')] : [26 - i, t('उजवीकडून', 'from the right')]; });
+    const order = R.shuffle([0, 1, 2, 3]), clue = order.map(k => t(`${cl[k][1]} ${cl[k][0]} वे`, `${cl[k][0]}${['th', 'st', 'nd', 'rd'][cl[k][0] % 10 < 4 && Math.floor(cl[k][0] / 10) !== 1 ? cl[k][0] % 10 : 0]} ${cl[k][1]}`)).join(', ');
+    const pos = R.ri(1, 3), POSN2 = [t('पहिले', 'first'), t('दुसरे', 'second'), t('तिसरे', 'third'), t('चौथे', 'fourth')], ask = L === 1 ? 'word' : 'letter';
+    const head = t(`इंग्रजी वर्णमालेत (A–Z) ${clue} अक्षर घेऊन एका प्राण्याचे नाव तयार होते.`, `In the English alphabet (A–Z), the ${clue} letters form the name of an animal.`);
+    const st = [t(`अक्षरे: ${order.map(k => w[k]).join(', ')}`, `Letters: ${order.map(k => w[k]).join(', ')}`), t(`प्राणी: ${w} (${wm})`, `Animal: ${w}`), t('युक्ती: उजवीकडून n वे अक्षर = डावीकडून (27 − n) वे', 'Trick: n-th from the right = (27 − n)-th from the left')];
+    if (ask === 'word') return mk(R, { q: t(`${head} तो प्राणी कोणता?`, `${head} Which is the animal?`), a: w, w: R.shuffle(AW.filter(x => x[0] !== w)).slice(0, 4).map(x => x[0]), steps: st });
+    return mk(R, { q: t(`${head} त्या शब्दातील ${POSN2[pos]} अक्षर कोणते?`, `${head} Which is the ${POSN2[pos]} letter of that word?`), a: w[pos], w: [...new Set([...w].filter((_, j) => j !== pos))].concat([ABx[(ABx.indexOf(w[pos]) + 1) % 26]]), steps: st });
+  } };
+
+  T.poles = { name: 'खांबांमधील अंतर (प्र. 45 सारखे)', gen(R, L) {
+    L = L || 2;
+    const N = R.pick([9, 11, 15, 21, 25, 31]), d = R.pick([2, 3, 4, 5, 10]), mid = (N + 1) / 2, M = v => t(`${v} मीटर`, `${v} metres`);
+    if (L === 1 || R.r() < 0.3) return mk(R, { q: t(`एका रस्त्यावर ${N} खांब प्रत्येकी ${d} मीटर अंतरावर लावले आहेत. पहिल्या आणि शेवटच्या खांबातील अंतर किती?`, `On a street ${N} poles are placed at a distance of ${d} metres each. What is the distance between the first and the last pole?`), a: (N - 1) * d, fmt: M, w: [N * d, (N - 2) * d, (N + 1) * d],
+      steps: [t(`${N} खांबांमध्ये ${N - 1} अंतरे`, `${N} poles have ${N - 1} gaps`), `${N - 1} × ${d} = ${(N - 1) * d}`, t('युक्ती: खांब n असतील तर अंतरे n − 1', 'Trick: n poles → n − 1 gaps')] });
+    const k = R.ri(mid + 2, N), g = k - mid;
+    return mk(R, { q: t(`एका रस्त्यावर ${N} खांब प्रत्येकी ${d} मीटर अंतरावर लावले आहेत. मधला खांब आणि ${k} वा खांब यांच्यातील अंतर किती?`, `On a street ${N} poles are placed at a distance of ${d} metres each. What is the distance between the middle pole and the ${k}${['th', 'st', 'nd', 'rd'][k % 10 < 4 && Math.floor(k / 10) !== 1 ? k % 10 : 0]} pole?`), a: g * d, fmt: M, w: [(g + 1) * d, (g - 1) * d || d * 2 + g, k * d, (k - 1) * d],
+      steps: [t(`${N} खांब → मधला खांब ${mid} वा`, `${N} poles → the middle pole is the ${mid}th`), t(`${mid} वा ते ${k} वा: ${g} अंतरे`, `${mid}th to ${k}th: ${g} gaps`), `${g} × ${d} = ${g * d}`, t('युक्ती: मधला खांब = (एकूण + 1) ÷ 2; दोन खांबांमधील अंतरे = क्रमांकांचा फरक', 'Trick: middle pole = (total + 1) ÷ 2; gaps between two poles = difference of their numbers')] });
+  } };
+
+  T.letterFreq = { name: 'अक्षरमालिकेत सारख्या वेळा येणारी अक्षरे (प्र. 58 सारखे)', gen(R, L) {
+    L = L || 2;
+    const ls = R.shuffle([0, 1, 2, 3, 4, 5, 6, 7]).slice(0, 4).map(i => t(['प', 'भ', 'स', 'र', 'म', 'त', 'क', 'ल'][i], 'PBSRMTKL'[i])),   // मराठी माध्यम: मराठी अक्षरे (paper Q58)
+      cnts = R.shuffle(L === 1 ? [2, 3, 4] : [2, 3, 5]).concat([0]), same = R.ri(0, 2); cnts[3] = cnts[same];
+    const seq = R.shuffle(ls.flatMap((c, i) => Array(cnts[i]).fill(c))), pr = (a, b) => `${a} - ${b}`, ans = pr(ls[same], ls[3]);
+    const others = []; for (let i = 0; i < 4; i++) for (let j = i + 1; j < 4; j++) if (cnts[i] !== cnts[j]) others.push(pr(ls[i], ls[j]));
+    return mk(R, { q: t(`${seq.join(' ')}\nवरील अक्षरमालिकेत कोणती अक्षरे सारख्याच वेळा आली आहेत?`, `${seq.join(' ')}\nIn the above letter series, which letters occur the same number of times?`), a: ans, w: R.shuffle(others),
+      steps: [ls.map((c, i) => `${c}: ${cnts[i]}`).join(', '), t(`सारखी: ${ans}`, `Same: ${ans}`), t('युक्ती: प्रत्येक अक्षरावर एकदाच खूण करत मोजा आणि खाली संख्या लिहा', 'Trick: tick each letter once while counting and write the totals below')] });
+  } };
+
+  T.seriesDown = { name: 'उतरती मालिका — फरक बदलतो (प्र. 36 सारखे)', gen(R, L) {
+    L = L || 2;
+    const d0 = R.ri(L === 1 ? 3 : 15, L === 1 ? 9 : 30), k = R.pick([1, 2, 3]), start = R.ri(100, 200), s = [start];
+    for (let i = 0; i < 6; i++) s.push(s[i] - (d0 - i * k));
+    if (d0 - 5 * k <= 0 || s.some(x => x <= 0)) return null;
+    const show = s.slice(0, 6), A = s[6];
+    return mk(R, { q: t(`मालिकेतील पुढील संख्या कोणती?  ${show.join(', ')}, ?`, `Which number comes next in the series?  ${show.join(', ')}, ?`), a: A, w: [A - k, A + k, A - 1, s[5] - (d0 - 4 * k)],
+      steps: [t(`फरक: ${show.slice(1).map((x, i) => show[i] - x).map(v => '−' + v).join(', ')} — दर वेळी ${k} ने कमी`, `Differences: ${show.slice(1).map((x, i) => show[i] - x).map(v => '−' + v).join(', ')} — ${k} less each time`), `${s[5]} − ${d0 - 5 * k} = ${A}`, t('युक्ती: फरकांची मालिका आधी लिहा', 'Trick: first write the series of differences')] });
+  } };
+
+  T.wrongAlt = { name: 'आलटून-पालटून मालिकेतील चुकीचे पद (प्र. 40 सारखे)', gen(R, L) {
+    L = L || 2;
+    const a = R.ri(4, 9), b = R.ri(2, a - 1), st = R.ri(60, 99), s = [st];
+    for (let i = 1; i < 8; i++) s.push(s[i - 1] + (i % 2 ? -a : b));
+    const i = R.ri(2, 6), bad = s[i] + R.pick([-3, -2, 2, 3]); if (s.includes(bad)) return null;
+    const shown = s.slice(); shown[i] = bad;
+    return mk(R, { q: t(`दिलेल्या संख्यामालिकेतील चुकीचे पद निवडा.  ${shown.join(', ')}`, `Select the wrong term in the given number series.  ${shown.join(', ')}`), a: bad, w: R.shuffle(shown.filter((_, j) => j !== i)),
+      steps: [t(`नियम: −${a}, +${b} आलटून-पालटून`, `Rule: −${a}, +${b} alternately`), t(`${bad} च्या जागी ${s[i]} हवे`, `${s[i]} should be in place of ${bad}`), t('युक्ती: एकाआड एक पदे घ्या — दोन सोप्या मालिका दिसतात', 'Trick: take every other term — you will see two simple series')] });
+  } };
+
+  const NAMES4 = [['आना', 'Aanna'], ['रिना', 'Rina'], ['सारा', 'Sara'], ['रिंकू', 'Rinku'], ['मोना', 'Mona'], ['टीना', 'Tina']];
+  T.compare2 = { name: 'तुलना — "…पेक्षा उंच, पण …पेक्षा नाही" (प्र. 73 सारखे)', gen(R, L) {
+    L = L || 2;
+    const ix = R.shuffle([0, 1, 2, 3, 4, 5]).slice(0, 4), n = i => t(NAMES4[i][0], NAMES4[i][1]);
+    const [A, B, C, D] = ix;   // order tall → short: A > B > C > D
+    const s1 = t(`${n(A)} ही ${n(B)}पेक्षा उंच आहे`, `${n(A)} is taller than ${n(B)}`), s2 = t(`${n(C)} ही ${n(D)}पेक्षा उंच आहे, पण ${n(B)}पेक्षा उंच नाही`, `${n(C)} is taller than ${n(D)} but not taller than ${n(B)}`);
+    const tallQ = R.r() < 0.5, ans = tallQ ? A : D;
+    return mk(R, { q: t(`${s1}. ${s2}. तर त्यांच्यात सर्वात ${tallQ ? 'उंच' : 'ठेंगणी'} कोण?`, `${s1}. ${s2}. Who is the ${tallQ ? 'tallest' : 'shortest'} among them?`), a: n(ans), w: ix.filter(x => x !== ans).map(n),
+      steps: [t(`क्रम (उंच → ठेंगणी): ${[A, B, C, D].map(n).join(' > ')}`, `Order (tall → short): ${[A, B, C, D].map(n).join(' > ')}`), t('युक्ती: "पण … पेक्षा उंच नाही" म्हणजे ती त्या व्यक्तीच्या खाली येते', 'Trick: "but not taller than …" means she comes below that person')] });
+  } };
+
   // lessons (first in the list so the panel shows them)
   // every type registered here speaks मराठी + English (S.lang) → Admin shows only these for an English paper
   S.EN_TYPES = S.EN_TYPES || new Set();
@@ -2029,6 +2105,13 @@
   add(4, 'गणित', 'व्यवहारी उदाहरणे', 'notesQuire');
   add(4, 'बुद्धिमत्ता', 'दिनदर्शिका', 'festDay');
   add(4, 'बुद्धिमत्ता', 'वर्गीकरण', 'groupMatch');
+  add(4, 'बुद्धिमत्ता', 'अक्षर-अंक मोजणी', 'pairCond');
+  add(4, 'बुद्धिमत्ता', 'अक्षर-अंक मोजणी', 'letterFreq');
+  add(4, 'बुद्धिमत्ता', 'अक्षर-अंक मोजणी', 'alphaWord');
+  add(4, 'बुद्धिमत्ता', 'दिशा', 'poles');
+  add(4, 'बुद्धिमत्ता', 'दिशा', 'compare2');
+  add(4, 'बुद्धिमत्ता', 'मालिका', 'seriesDown');
+  add(4, 'बुद्धिमत्ता', 'मालिका', 'wrongAlt');
   add(4, 'बुद्धिमत्ता', 'अपूर्ण व लपलेली', 'sameFig');
   add(4, 'बुद्धिमत्ता', 'सांकेतिक भाषा', 'symTable');
   add(4, 'बुद्धिमत्ता', 'सांकेतिक भाषा', 'digitCode');
@@ -2041,5 +2124,5 @@
   for (const ex of Object.keys(S.GROUPS)) for (const [, ks] of (S.GROUPS[ex]['English'] || [])) ks.forEach(k => S.EN_TYPES.add(k));
   { const g = S.GROUPS[4] && S.GROUPS[4]['गणित']; if (g && !g.some(([l]) => l === 'आकृतिबंध')) g.push(['आकृतिबंध', ['patternPair']]); }
   // ≈ 2 places in a 50-question paper = one figure with its 2 questions
-  Object.assign(S.WEIGHT, { numWords: 1, expandMix: 1, orderPick: 2, digitCmp: 2, sqStory: 1, next3: 1, notesQuire: 2, festDay: 3, groupMatch: 3, wordStory: 5, fracStory: 3, pictoSet: 3, sameFig: 2, symTable: 4, digitCode: 2, poemCount: 2, symSeries: 2, opErr: 2, oddEven2: 2, whoRight: 2, wheels: 2, dayTime: 2, timeUnits: 2, solidPair: 4, symPair: 4, anglePair: 4, angleCount: 4, fracPair: 4, figRect2: 4, pictoPair: 4, clockPair: 4, circlePair: 4, cubePair: 4, countPair: 4, patternPair: 4 });
+  Object.assign(S.WEIGHT, { pairCond: 1, letterFreq: 1, alphaWord: 1, poles: 1, compare2: 1, seriesDown: 1, wrongAlt: 1, numWords: 1, expandMix: 1, orderPick: 2, digitCmp: 2, sqStory: 1, next3: 1, notesQuire: 2, festDay: 3, groupMatch: 3, wordStory: 5, fracStory: 3, pictoSet: 3, sameFig: 2, symTable: 4, digitCode: 2, poemCount: 2, symSeries: 2, opErr: 2, oddEven2: 2, whoRight: 2, wheels: 2, dayTime: 2, timeUnits: 2, solidPair: 4, symPair: 4, anglePair: 4, angleCount: 4, fracPair: 4, figRect2: 4, pictoPair: 4, clockPair: 4, circlePair: 4, cubePair: 4, countPair: 4, patternPair: 4 });
 })(this);
