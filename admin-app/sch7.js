@@ -76,14 +76,21 @@
     m7euler: [[null, 'युक्ती: ऑयलर — पृष्ठे + शिरोबिंदू = कडा + 2 (इष्टिकाचिती: 6 + 8 = 12 + 2)', "Trick: Euler — faces + vertices = edges + 2 (cuboid: 6 + 8 = 12 + 2)"]],
     m7graph: [[null, 'युक्ती: स्तंभांचे आकडे आधी एका ओळीत लिहा, मग फक्त विचारलेले स्तंभ मिळवा; गुणोत्तर सोपे करायला म.सा.वि.', 'Trick: write the bar values in one line first, then add only the bars asked; simplify the ratio with the H.C.F.']],
     m7pie: [[null, 'युक्ती: उरलेला % = 100 − दिलेले; ज्याची संख्या दिली त्याच्या % वरून 1% = ?, मग एकूण', 'Trick: missing % = 100 − the given ones; from the item whose number is given find 1%, then the total']],
-    r7clock: [[/ओलांडतो|cross/, 'युक्ती: 12 तासांत काटे 11 वेळा एकत्र येतात — 12 ते 1 मध्ये एकदाही नाही', 'Trick: in 12 hours the hands meet 11 times — not once between 12 and 1'], [null, 'युक्ती: कोन = |30 × तास − 5.5 × मिनिटे|; 180 पेक्षा जास्त आला तर 360 मधून वजा करा', 'Trick: angle = |30 × hours − 5.5 × minutes|; if more than 180, subtract from 360']],
+    r7clock: [[/ओलांडतो|cross/, 'युक्ती: काटे प्रत्येक तासात एकदा भेटतात (h वाजून सुमारे 5½ × h मिनिटांनी) — फक्त 11 ते 12 च्या तासात भेट नाही (ती 12:00 ला); म्हणून तास मोजा व 11–12 चा तास वगळा', 'Trick: the hands meet once in every hour (about 5½ × h minutes past h) — except in the hour 11 to 12 (that meeting is at 12:00); so count the hours and leave out 11–12'], [null, 'युक्ती: कोन = |30 × तास − 5.5 × मिनिटे|; 180 पेक्षा जास्त आला तर 360 मधून वजा करा', 'Trick: angle = |30 × hours − 5.5 × minutes|; if more than 180, subtract from 360']],
     r7score: [[null, 'युक्ती: सर्व बरोबर मानून गुण काढा; प्रत्येक चूक (बरोबरचे + कापलेले) गुण कमी करते', 'Trick: assume all correct; each wrong shot reduces (marks for correct + marks cut)']],
     r7legs: [[null, 'युक्ती: सर्व 2 पायांचे मानून पाय मोजा; जादा पाय ÷ 2 = 4 पायांचे प्राणी', 'Trick: assume all have 2 legs; extra legs ÷ 2 = four-legged animals']],
     r7cubePaint: [[null, 'युक्ती: 3 बाजू = 8, 2 बाजू = 12(n−2), 1 बाजू = 6(n−2)², 0 बाजू = (n−2)³', 'Trick: 3 faces = 8, 2 faces = 12(n−2), 1 face = 6(n−2)², 0 faces = (n−2)³']],
     r7alphaPos: [[null, 'युक्ती: EJOTY (5, 10, 15, 20, 25) लक्षात ठेवा; उजवीकडून n वे = डावीकडून (27 − n) वे', 'Trick: remember EJOTY (5, 10, 15, 20, 25); n-th from the right = (27 − n)-th from the left']],
     r7triNum: [[null, 'युक्ती: n वी त्रिकोणी संख्या = n(n+1)/2 (A=1, B=3, C=6, D=10, E=15 …)', 'Trick: n-th triangular number = n(n+1)/2 (A=1, B=3, C=6, D=10, E=15 …)']],
     r7syllog: [[null, 'युक्ती: वेन आकृती काढा — "सर्व" म्हणजे वर्तुळ आत, "काही" म्हणजे छेद; जे प्रत्येक आकृतीत खरे तेच निश्चित', 'Trick: draw Venn circles — "all" means one inside the other, "some" means overlapping; only what is true in every drawing definitely follows']],
-    r7words: [[null, 'युक्ती: प्रत्येक शब्दाखाली पेन्सिलने खूण करत मोजा — एकही शब्द सुटत नाही', 'Trick: tick each word with a pencil as you count — no word is missed']],
+    r7headstand: [[/शीर्षासन|Shirshasana/, 'युक्ती: शीर्षासनात (पुढे वाकून डोके खाली) हात जागा बदलत नाहीत — उभा असताना जो हात जिकडे, तोच उत्तर; एकाच बाजूला दोनदा काटकोन = तोंड उलट दिशेला', 'Trick: in Shirshasana (bending forward, head down) the hands do not change sides — the direction of the hand while standing is the answer; two right angles to one side = facing the opposite way'], [null, 'युक्ती: उजवा हात = तोंडाच्या दिशेपासून घड्याळाच्या दिशेने 90°, डावा = उलट 90°; दोनदा एकाच बाजूला काटकोन = उलट दिशा', 'Trick: right hand = 90° clockwise from the facing direction, left = 90° anticlockwise; two right angles to one side = the opposite direction']],
+    r7setCode: [[null, 'युक्ती: तिन्ही संकेतांत असलेला अंक/चिन्ह = तिन्ही शब्दांतील सामाईक अक्षर; फक्त दोन संकेतांत सामाईक = त्या दोन शब्दांतील दुसरे सामाईक अक्षर; उरलेले आपोआप', 'Trick: the digit/symbol in all three codes = the letter in all three words; common to only two codes = the other letter common to those two words; the rest follow']],
+    r7symCalc: [[null, 'युक्ती: आधी प्रत्येक चिन्हाखाली त्याची संख्या लिहा; मग BODMAS — × व ÷ आधी (डावीकडून), नंतर + व −; उत्तराची संख्या तक्त्यात पाहून चिन्हात बदला', 'Trick: first write the number under each symbol; then BODMAS — × and ÷ first (from the left), then + and −; turn the answer back into its symbol from the table']],
+    r7pyramid: [[null, 'युक्ती: पहिल्या जोडीतील एक पद कुठे गेले ते पाहा — मधल्या रेषेचा आरसा (डावीकडून k वे ↔ उजवीकडून k वे), उजवीकडचा शेजारी किंवा खाली तिरपे; मधल्या रेषेवरचे पद आरशात तसेच राहते', 'Trick: see where one term of the first pair went — mirror about the middle line (k-th from left ↔ k-th from right), next one to the right, or diagonally below; a term on the middle line stays in a mirror']],
+    r7groupLetters: [[null, 'युक्ती: प्रत्येक गटातून 2 अक्षरे → गट k ची अक्षरे 2k−1 व 2k व्या स्थानी; 10 पर्यंत मूळ संख्या फक्त 2, 3, 5, 7', 'Trick: 2 letters from each group → group k gives places 2k−1 and 2k; the primes up to 10 are only 2, 3, 5, 7']],
+    r7rhythm: [[null, 'युक्ती: पहिले पद पुन्हा कुठे येते ते पाहा → गटाची लांबी; मालिका गटांत तोडा व प्रत्येक ? खाली दुसऱ्या गटातील त्याच जागेचे पद लिहा', 'Trick: see where the first term comes again → length of the group; break the series into groups and under each ? write the term at the same place in another group']],
+    r7triQuad: [[null, 'युक्ती: सर्व बिंदूंना अक्षरे द्या; आधी एका भागाचे, मग 2 भाग जोडून, 3 भाग जोडून होणारे आकार मोजा — त्रिकोण (3 कोपरे) व चौकोन (4 कोपरे) वेगवेगळ्या ओळीत लिहा', 'Trick: name every point with a letter; count the shapes of one part, then of 2 parts joined, 3 parts joined — write triangles (3 corners) and quadrilaterals (4 corners) in separate lists']],
+    r7words: [[/स्वर|vowel/, 'युक्ती: प्रत्येक शब्दातील a, e, i, o, u वर गोल करा व वेगवेगळे स्वर मोजा — y स्वर नाही; information, about सारख्या शब्दांत 3 स्वर येतात', 'Trick: circle a, e, i, o, u in each word and count the different ones — y is not a vowel; words like information, about have 3'], [null, 'युक्ती: प्रत्येक शब्दाखाली पेन्सिलने खूण करत मोजा — एकही शब्द सुटत नाही', 'Trick: tick each word with a pencil as you count — no word is missed']],
   };
   const addTrick = (key, q) => {
     if (!q || (q.steps || []).some(s => /युक्ती|Trick/.test(String(s)))) return q;
@@ -1037,11 +1044,19 @@
       const h = R.ri(1, 11), m = R.pick(Lv === 1 ? [0, 30] : [10, 20, 30, 40, 50]), ang = Math.abs(30 * h - 5.5 * m), A = ang > 180 ? 360 - ang : ang;
       if (!Number.isInteger(A) || A === 0) return null;
       const wrong = Math.abs(30 * h - 6 * m) > 180 ? 360 - Math.abs(30 * h - 6 * m) : Math.abs(30 * h - 6 * m);
-      return mk(R, { fig: clock(h, m), q: LNG(`आकृतीतील घड्याळात ${h} वाजून ${m} मिनिटे झाली आहेत. तास काटा व मिनिट काटा यांच्यातील (लहान) कोन किती?`, `The clock in the figure shows ${h}:${String(m).padStart(2, '0')}. What is the (smaller) angle between the hour hand and the minute hand?`), a: deg(A), w: [deg(wrong), deg(360 - A), deg(A + 15), deg(Math.abs(A - 30) || 45)],
+      return mk(R, { fig: clock(h, m), q: LNG(`आकृतीतील घड्याळात ${m ? `${h} वाजून ${m} मिनिटे झाली` : `${h} वाजले`} आहेत. तास काटा व मिनिट काटा यांच्यातील (लहान) कोन किती?`, `The clock in the figure shows ${h}:${String(m).padStart(2, '0')}. What is the (smaller) angle between the hour hand and the minute hand?`), a: deg(A), w: [deg(wrong), deg(360 - A), deg(A + 15), deg(Math.abs(A - 30) || 45)],
         steps: [LNG('तास काटा मिनिटाला ½° व मिनिट काटा 6° फिरतो', "The hour hand turns ½° and the minute hand 6° per minute"), LNG('कोन = |30 × तास − 5.5 × मिनिटे|', "Angle = |30 × hours − 5.5 × minutes|"), `= |${30 * h} − ${5.5 * m}| = ${ang}°${ang > 180 ? ` → 360 − ${ang} = ${A}°` : ''}`] });
     }
-    const a = R.ri(6, 11), span = R.ri(6, 12), crosses = Math.floor((span * 11) / 12);
-    return mk(R, { q: LNG(`घड्याळात ${a}:30 पासून पुढील ${span} तासांत मिनिट काटा तास काट्याला किती वेळा ओलांडतो?`, `From ${a}:30, how many times does the minute hand cross the hour hand in the next ${span} hours?`), a: crosses, w: [span, span - 2, crosses + 1, crosses - 1].filter(v => v > 0), steps: [LNG('12 तासांत काटे 11 वेळा एकत्र येतात (सुमारे दर 65 5/11 मिनिटांनी)', "In 12 hours the hands come together 11 times (about every 65 5/11 minutes)"), LNG(`${span} तासांत ${crosses} वेळा`, `${crosses} times in ${span} hours`)] });
+    // प्र. 64: सकाळी 11:30 ते रात्री 10:30 — काटे k × 720/11 मिनिटांनी एकत्र येतात; त्या वेळेतील भेटी नेमक्या मोजून
+    const S0 = R.ri(5, 14) * 60 + R.pick([0, 30]), span = R.ri(Lv === 1 ? 3 : 6, Lv === 1 ? 6 : 13), E0 = S0 + span * 60;
+    if (E0 > 23 * 60 + 30 || S0 % 720 === 0 || E0 % 720 === 0) return null;
+    const meet = []; for (let k = 0; k * 720 / 11 < E0; k++) { const t = k * 720 / 11; if (t > S0 && t < E0) meet.push(t); }
+    const hm = t => { const h = Math.floor(t / 60) % 24, m = Math.floor(t % 60); return `${h % 12 || 12}:${String(m).padStart(2, '0')}`; };
+    const part = t => { const h = Math.floor(t / 60); return LNG(h < 12 ? 'सकाळी' : h < 16 ? 'दुपारी' : h < 20 ? 'सायंकाळी' : 'रात्री', h < 12 ? 'a.m.' : 'p.m.'); };
+    const when = t => LNG(`${part(t)} ${hm(t)}`, `${hm(t)} ${part(t)}`), n = meet.length;
+    const tm = v => LNG(`${v} वेळा`, `${v} times`);
+    return mk(R, { q: LNG(`${when(S0)} ते ${when(E0)} या वेळेत मिनिट काटा तास काट्याला किती वेळा ओलांडतो?`, `From ${when(S0)} to ${when(E0)}, how many times does the minute hand cross the hour hand?`), a: tm(n), w: [tm(span), tm(n + 1), tm(n - 1), tm(n + 2)],
+      steps: [LNG('काटे दर 65 5/11 मिनिटांनी एकत्र येतात: 12:00, 1:05, 2:10, 3:16, 4:21, 5:27, 6:32, 7:38, 8:43, 9:49, 10:54 (11 ते 12 मध्ये भेट नाही)', 'The hands meet every 65 5/11 minutes: 12:00, 1:05, 2:10, 3:16, 4:21, 5:27, 6:32, 7:38, 8:43, 9:49, 10:54 (no meeting between 11 and 12)'), LNG(`या वेळेतील भेटी: ${meet.map(hm).join(', ')}`, `Meetings in this time: ${meet.map(hm).join(', ')}`), `→ ${tm(n)}`] });
   });
 
   /* ───── आकृती: पायथागोरस, कोन (रेषीय जोडी, पूरक/कोटिकोनांच्या जोड्या), संख्यारेषा ───── */
@@ -1182,6 +1197,226 @@
       steps: [`P = ${F(S1)}, Q = ${F(S2)}`, LNG(`अंतर = ${F(S2)} − (${F(S1)}) = ${D}/${d}${fr(D, d) !== `${D}/${d}` ? ` = ${fr(D, d)}` : ''}`, `Distance = ${F(S2)} − (${F(S1)}) = ${D}/${d}${fr(D, d) !== `${D}/${d}` ? ` = ${fr(D, d)}` : ''}`)] });
   });
 
+  /* ═════════════ 7वी बुद्धिमत्ता — ब्लॉक 7-4 (2026 पेपर 2 प्र. 34, 35, 41, 43, 44, 63, 64, 65, 66, 67); प्रत्येक प्रकारात अनेक रूपे ═════════════ */
+  const ordMr = n => n + ({ 1: 'ले', 2: 'रे', 3: 'रे', 4: 'थे' }[n] || 'वे');
+  const ordEn = n => n + (n % 10 === 1 && n !== 11 ? 'st' : n % 10 === 2 && n !== 12 ? 'nd' : n % 10 === 3 && n !== 13 ? 'rd' : 'th');
+  const DIR8 = () => [LNG('उत्तर', 'North'), LNG('ईशान्य (उत्तर-पूर्व)', 'North-East'), LNG('पूर्व', 'East'), LNG('आग्नेय (दक्षिण-पूर्व)', 'South-East'), LNG('दक्षिण', 'South'), LNG('नैर्ऋत्य (दक्षिण-पश्चिम)', 'South-West'), LNG('पश्चिम', 'West'), LNG('वायव्य (उत्तर-पश्चिम)', 'North-West')];
+  // a few unique answers; a seeded shuffle-and-pick that never repeats
+  const uniq = a => a.filter((x, i) => x !== undefined && x !== null && a.indexOf(x) === i);
+
+  // प्र. 34: वळणे + शीर्षासन. शीर्षासनात माणूस पुढे वाकून डोके खाली ठेवतो — हात त्याच दिशेला राहतात (मंडळाची उत्तरसूची: ईशान्य)
+  def('r7headstand', 'दिशा: वळणे, हात व शीर्षासन', (R, Lv) => {
+    const D = DIR8(), f0 = Lv === 1 ? 2 * R.ri(0, 3) : R.ri(0, 7);
+    // वळण: [दिशा ±1, एककात 45°]: काटकोन = 2, अर्धा काटकोन = 1, मागे वळणे = 4
+    const kinds = Lv === 1 ? [2] : Lv === 2 ? [2, 2, 4] : [2, 1, 3, 4];
+    const nT = Lv === 1 ? R.ri(1, 2) : R.ri(2, 3);
+    const turns = Array.from({ length: nT }, () => [R.r() < 0.5 ? 1 : -1, R.pick(kinds)]);
+    if (Lv === 1 && nT === 2) turns[1] = turns[0].slice();
+    if (turns.some((t, i) => i && t[1] === 4 && turns[i - 1][1] === 4)) return null;   // दोनदा मागे वळणे = काहीच बदल नाही
+    let f = f0; const path = [f0]; turns.forEach(([s, k]) => { f = (f + s * k + 8) % 8; path.push(f); });
+    const right = R.r() < 0.6, hand = (f + (right ? 2 : 6)) % 8, head = Lv > 1 ? R.r() < 0.75 : R.r() < 0.6;
+    const nm = R.pick([['कैलास', 'Kailas'], ['राहुल', 'Rahul'], ['अमित', 'Amit'], ['सुनील', 'Sunil'], ['विहान', 'Vihan']]);
+    const tw = ([s, k]) => k === 4 ? LNG('मागे वळला', 'turned back') : LNG(`${s > 0 ? 'उजवीकडे' : 'डावीकडे'} ${k === 2 ? 'काटकोनात (90°)' : k === 1 ? '45° ने' : '135° ने'} वळला`, `turned ${s > 0 ? 'right' : 'left'} through ${k * 45}°`);
+    const same = nT === 2 && turns[0][0] === turns[1][0] && turns[0][1] === 2 && turns[1][1] === 2;
+    const tt = same ? LNG(`${turns[0][0] > 0 ? 'उजवीकडे' : 'डावीकडे'} काटकोनात दोन वेळा वळला`, `turned to the ${turns[0][0] > 0 ? 'right' : 'left'} in a right angle two times`) : turns.map(tw).join(LNG(', नंतर ', ', then '));
+    const hm = right ? LNG('उजवा', 'right') : LNG('डावा', 'left');
+    return mk(R, { q: LNG(`${nm[0]} ${D[f0]} दिशेकडे तोंड करून उभा आहे. तो ${tt}.${head ? ' नंतर त्याने शीर्षासन केले.' : ''} आता त्याचा ${hm} हात कोणत्या दिशेला असेल?`, `${nm[1]} is standing facing ${D[f0]}. He ${tt}.${head ? " Then he did 'Shirshasana'." : ''} Now in which direction will his ${hm} hand be?`),
+      a: D[hand], w: [D[(hand + 4) % 8], D[f], D[(f + 4) % 8], D[(f0 + (right ? 2 : 6)) % 8]],
+      steps: [LNG(`तोंड: ${path.map(i => D[i]).join(' → ')}`, `Facing: ${path.map(i => D[i]).join(' → ')}`), LNG(`तोंड ${D[f]} दिशेला → ${hm} हात ${D[hand]} दिशेला`, `Facing ${D[f]} → ${hm} hand towards ${D[hand]}`)]
+        .concat(head ? [LNG('शीर्षासनात तो पुढे वाकून डोके जमिनीवर ठेवतो — हात त्याच दिशेला राहतात', 'In Shirshasana he bends forward and puts his head on the ground — the hands stay in the same directions')] : [])
+        .concat([LNG(`उत्तर: ${D[hand]}`, `Answer: ${D[hand]}`)]) });
+  });
+
+  // प्र. 35 / 44: सामाईक अक्षरांवरून सांकेतिक भाषा — 538 = abc, 365 = bcd, 695 = cde; CAN = ○△□, ANT = △□✱, NOT = □+✱
+  const SETW = [['CAN', 'ANT', 'NOT', ['COT', 'CAT', 'COAT']], ['PEN', 'TEN', 'NOT', ['PET', 'TOP', 'NOTE', 'OPEN']], ['RAT', 'TAP', 'PAN', ['RAN', 'PART', 'TRAP', 'PANT']], ['SUN', 'NUT', 'TUB', ['BUS', 'BUN', 'STUN']],
+    ['DOG', 'GOT', 'TOP', ['DOT', 'POD']], ['CAR', 'ARM', 'MAP', ['CAP', 'RAP', 'CAMP', 'RAMP']], ['BAT', 'TAN', 'NAP', ['PAT', 'BAN', 'TAP']], ['LOT', 'TOP', 'POD', ['PLOT', 'DOT', 'TOLD']]];
+  const CODE_S = ['○', '△', '□', '✱', '+', '●', '◇', '☆', '▲', '■'];
+  def('r7setCode', 'सामाईक अक्षरांवरून सांकेतिक भाषा (538 = abc, CAN = ○△□)', (R, Lv) => {
+    const sym = R.r() < 0.45; let X, words, asks;
+    if (sym) {
+      const [w1, w2, w3, ask] = R.pick(SETW), s1 = new Set(w1), s3 = new Set(w3), x2 = [...w2].find(c => s1.has(c) && s3.has(c));
+      const x1 = [...w1].find(c => c !== x2 && w2.includes(c)), x3 = [...w3].find(c => c !== x2 && w2.includes(c));
+      X = [[...w1].find(c => c !== x1 && c !== x2), x1, x2, x3, [...w3].find(c => c !== x2 && c !== x3)]; words = [w1, w2, w3]; asks = ask;
+    } else {
+      X = R.pick(['abcde', 'pqrst', 'klmno', 'uvwxy']).split('');
+      words = [0, 1, 2].map(i => X.slice(i, i + 3).join(''));
+      const all = []; for (let a = 0; a < 5; a++) for (let b = 0; b < 5; b++) for (let c = 0; c < 5; c++) if (a !== b && b !== c && a !== c) all.push(X[a] + X[b] + X[c]);
+      asks = all.filter(w => !words.some(v => [...v].sort().join('') === [...w].sort().join('')));
+    }
+    const V = sym ? R.shuffle(CODE_S).slice(0, 5) : R.shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9]).slice(0, 5).map(String);
+    const val = c => V[X.indexOf(c)], J = sym ? ' ' : '';
+    const enc = w => [...w].map(val).join(J);
+    const shown = w => (Lv === 1 && sym ? [...w].map(val) : R.shuffle([...w].map(val))).join(J);
+    const given = words.map(w => [w, shown(w)]);
+    const ask = R.pick(asks), back = !sym && R.r() < 0.35, which = Lv > 1 && R.r() < 0.25;
+    const qw = sym ? s => s : s => `'${s}'`;
+    const intro = LNG(`एका सांकेतिक भाषेत ${given.map(([w, c]) => `${w} हे ${qw(c)}`).join(', ')} असे लिहितात.`, `In a certain code language ${given.map(([w, c]) => `${w} is written as ${qw(c)}`).join(', ')}.`);
+    const conf = c => { const m = { [X[0]]: X[1], [X[1]]: X[0], [X[3]]: X[4], [X[4]]: X[3] }; return val(m[c] || c); };
+    const steps = [LNG(`तिन्ही संकेतांत असलेले ${val(X[2])} = तिन्ही शब्दांतील ${X[2]}`, `${val(X[2])}, in all three codes = ${X[2]}, in all three words`),
+      LNG(`पहिल्या दोनांत सामाईक: ${X[1]} = ${val(X[1])}; शेवटच्या दोनांत: ${X[3]} = ${val(X[3])}`, `Common to the first two: ${X[1]} = ${val(X[1])}; to the last two: ${X[3]} = ${val(X[3])}`),
+      LNG(`उरलेले: ${X[0]} = ${val(X[0])}, ${X[4]} = ${val(X[4])}`, `The rest: ${X[0]} = ${val(X[0])}, ${X[4]} = ${val(X[4])}`)];
+    if (which) {
+      const i = R.pick([0, 1, 3, 4]);
+      return mk(R, { q: intro + LNG(` तर ${qw(val(X[i]))} हा संकेत कोणत्या अक्षरासाठी आहे?`, ` Then which letter is coded as ${qw(val(X[i]))}?`), a: X[i], w: uniq([X[[1, 0, 2, 4, 3][i]], X[2], ...X]).filter(c => c !== X[i]), steps });
+    }
+    if (back) {
+      const code = enc(ask), wr = uniq([[...ask].reverse().join(''), [...ask].map(c => X[X.indexOf(conf(c) === val(c) ? c : X[V.indexOf(conf(c))])]).join(''), ask[1] + ask[0] + ask[2], ask[0] + ask[2] + ask[1]]).filter(w => w !== ask);
+      return mk(R, { q: intro + LNG(` तर ${qw(code)} हा संकेत कोणत्या शब्दाचा आहे?`, ` Then which word is written as ${qw(code)}?`), a: ask, w: wr, steps: steps.concat([`${qw(code)} → ${ask}`]) });
+    }
+    const a = enc(ask), arr = [...ask].map(val);
+    const wr = uniq([arr.slice().reverse().join(J), [...ask].map(conf).join(J), [arr[1], arr[0], ...arr.slice(2)].join(J), [arr[0], ...arr.slice(2), arr[1]].join(J), [...arr.slice(0, -1), V.find(v => !arr.includes(v))].join(J)]).filter(w => w !== a);
+    return mk(R, { q: intro + LNG(` तर त्याच भाषेत ${ask} कसे लिहाल?`, ` In the same code how will ${ask} be written?`), a, w: wr, steps: steps.concat([`${ask} → ${a}`]) });
+  });
+
+  // प्र. 65: संख्या ↔ चिन्ह तक्ता + BODMAS
+  const CALC_S = ['△', '□', '○', '●', '☆', '◇', '▲', '■', 'Ψ', 'Ω', '♦', '✱'];
+  const OPS = { '×': (a, b) => a * b, '÷': (a, b) => a / b, '+': (a, b) => a + b, '−': (a, b) => a - b };
+  const evalT = (tk, bod) => { const t = tk.slice(); if (bod) for (let i = 1; i < t.length;) { if (t[i] === '×' || t[i] === '÷') { const r = OPS[t[i]](t[i - 1], t[i + 1]); if (!Number.isInteger(r)) return [NaN, t]; t.splice(i - 1, 3, r); } else i += 2; } const red = t.slice(); let v = t[0]; for (let i = 1; i < t.length; i += 2) v = OPS[t[i]](v, t[i + 1]); return [v, red]; };
+  def('r7symCalc', 'संख्या ↔ चिन्ह तक्ता: चिन्हांची क्रिया (BODMAS)', (R, Lv) => {
+    const nums = R.shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9]).slice(0, 8), sy = R.shuffle(CALC_S).slice(0, 8), S_ = n => sy[nums.indexOf(n)];
+    const [a, b, c, d, e] = R.shuffle(nums).slice(0, 5);
+    const F = [[a, '+', b, '×', c, '−', d], [a, '×', b, '−', c, '+', d], [a, '×', b, '÷', c, '−', d, '+', e], [a, '÷', b, '×', c, '+', d, '−', e], [a, '+', b, '÷', c, '×', d, '−', e]];
+    const tk = F[Lv === 1 ? R.ri(0, 1) : R.ri(1, 4)], [v, red] = evalT(tk, true), [lr] = evalT(tk, false);
+    if (!Number.isInteger(v) || !nums.includes(v)) return null;
+    const symQ = tk.map((x, i) => (i % 2 ? x : S_(x))).join(' '), numQ = tk.join(' ');
+    let fig = `<rect x="2" y="2" width="${88 + 8 * 34}" height="62" fill="#fff" stroke="#222"/>${ln(2, 33, 90 + 8 * 34, 33, 'stroke="#222"')}`;
+    for (let i = 0; i <= 8; i++) fig += ln(88 + i * 34, 2, 88 + i * 34, 64, 'stroke="#222"');
+    fig += tx(45, 23, LNG('संख्या', 'Numbers')) + tx(45, 54, LNG('चिन्हे', 'Symbols'));
+    nums.forEach((n, i) => { fig += tx(105 + i * 34, 23, n, 'font-size="15"') + tx(105 + i * 34, 55, sy[i], 'font-size="19"'); });
+    const toNum = R.r() < 0.3;   // रूप 2: उत्तर संख्येत
+    const wN = uniq([lr, v + 1, v - 1, v + 2, v - 2, a]).filter(x => Number.isInteger(x) && nums.includes(x) && x !== v);
+    const steps = [LNG(`चिन्हांच्या जागी संख्या: ${numQ}`, `Numbers in place of the symbols: ${numQ}`), LNG(`आधी × व ÷ (डावीकडून): ${red.join(' ')}`, `First × and ÷ (from the left): ${red.join(' ')}`), `= ${v}${toNum ? '' : ` → ${S_(v)}`}`];
+    return mk(R, { fig: svg(94 + 8 * 34, 68, fig), q: LNG(`खालील तक्त्यात संख्यांच्या जागी चिन्हे दिली आहेत. तक्त्याचे निरीक्षण करून उत्तर द्या:\n${symQ} = ?${toNum ? ' (उत्तर संख्येत)' : ''}`, `In the following table numbers are replaced by symbols. Observe the table and answer:\n${symQ} = ?${toNum ? ' (answer as a number)' : ''}`),
+      a: toNum ? v : S_(v), w: toNum ? wN : wN.map(S_).concat(R.shuffle(sy).filter(s => s !== S_(v))), steps });
+  });
+
+  // प्र. 66, 67: मनोरा (पिरॅमिड) — अक्षरे व चिन्हांचे स्थान-संबंध: आरसा (मधली उभी रेषा) किंवा त्याच ओळीत एक जागा उजवीकडे
+  const PYR_S = ['☆', '△', '□', '✱', '●', '◇', '▲', 'Ψ', 'Ω', '■', '♦', '○'];
+  def('r7pyramid', 'मनोरा (पिरॅमिड): अक्षरे व चिन्हांचे स्थान-संबंध', (R, Lv) => {
+    const sy = R.shuffle(PYR_S).slice(0, 9); let si = 0, li = 0;
+    const rows = [1, 2, 3, 4, 5, 6].map(n => Array.from({ length: n }, () => (n % 2 ? sy[si++] : 'ABCDEFGHIJKL'[li++])));
+    const cells = rows.flatMap((r, ri) => r.map((_, i) => [ri, i]));
+    const at = ([ri, i]) => rows[ri][i], mir = ([ri, i]) => [ri, rows[ri].length - 1 - i], sh = ([ri, i]) => [ri, i + 1], dn = ([ri, i]) => [ri + 1, i + 1];
+    const rule = Lv === 1 ? 0 : R.pick([0, 0, 1, 2]);   // 0 आरसा, 1 उजवीकडील शेजारी, 2 खालच्या ओळीत उजवीकडे तिरपे
+    const f = [mir, sh, dn][rule], ok = c => (rule === 0 ? true : rule === 1 ? c[1] < rows[c[0]].length - 1 : c[0] < 5);
+    const k = Lv === 3 ? 5 : 4, pool = cells.filter(ok);
+    const term = () => { const t = R.shuffle(pool).slice(0, k); return rule || t.filter(c => mir(c)[1] !== c[1]).length >= 2 ? t : null; };
+    const t1 = term(), t3 = term(); if (!t1 || !t3) return null;
+    // the example pair must not fit another rule too
+    const show = t => t.map(at).join(' ');
+    const alt = [mir, sh, dn].filter((g, j) => j !== rule);
+    if (alt.some(g => t1.every(c => { try { const m = g(c); return rows[m[0]] && rows[m[0]][m[1]] === at(f(c)); } catch (e) { return false; } }))) return null;
+    const ans = show(t3.map(f)), fwd = R.r() < 0.5, nm = t3.map(f);
+    const j = R.ri(0, k - 1), other = alt[0](t3[j]);
+    const w = [show(nm.slice().reverse()), show(nm.map((c, i) => (i === j ? t3[i] : c))), show(t3),
+      rows[other[0]] && rows[other[0]][other[1]] ? show(nm.map((c, i) => (i === j ? other : c))) : null, show(nm.map((c, i) => (i === (j + 1) % k ? t3[i] : c)))];
+    const rName = [LNG('मधल्या उभ्या रेषेचा आरसा: डावीकडून k वे ↔ उजवीकडून k वे; मधल्या रेषेवरचे पद तसेच राहते', 'Mirror about the middle vertical line: k-th from the left ↔ k-th from the right; a term on the middle line stays'),
+      LNG('त्याच ओळीत लगेच उजवीकडचे पद', 'The very next term to the right in the same row'), LNG('खालच्या ओळीत उजवीकडे तिरपे (↘) असलेले पद', 'The term diagonally below to the right (↘) in the next row')][rule];
+    let b = ''; rows.forEach((r, ri) => r.forEach((c, i) => { b += tx(160 + (i - (r.length - 1) / 2) * 46, 26 + ri * 29, c, 'font-size="17"'); }));
+    return mk(R, { fig: svg(320, 186, b), q: LNG(`खालील मनोऱ्याचे (पिरॅमिडचे) निरीक्षण करा. अक्षरे व चिन्हे यांच्या स्थानांमधील संबंध ओळखून गाळलेले पद शोधा.\n${show(t1)} : ${show(t1.map(f))} :: ${fwd ? show(t3) + ' : ?' : '? : ' + show(nm)}`, `Observe the pyramid below carefully. Find the positional relation between the letters and symbols and find the missing term.\n${show(t1)} : ${show(t1.map(f))} :: ${fwd ? show(t3) + ' : ?' : '? : ' + show(nm)}`),
+      a: fwd ? ans : show(t3), w: fwd ? w : [ans, show(t3.slice().reverse()), show(t3.map((c, i) => (i === j ? nm[i] : c))), rows[other[0]] && rows[other[0]][other[1]] ? show(t3.map((c, i) => (i === j ? other : c))) : null],
+      steps: [LNG(`पहिली जोडी: ${at(t1[0])} → ${at(f(t1[0]))}, ${at(t1[1])} → ${at(f(t1[1]))}`, `First pair: ${at(t1[0])} → ${at(f(t1[0]))}, ${at(t1[1])} → ${at(f(t1[1]))}`), LNG(`नियम: ${rName}`, `Rule: ${rName}`), fwd ? `${show(t3)} → ${ans}` : LNG(`उलट नियम: ${show(nm)} ← ${show(t3)}`, `Rule backwards: ${show(t3)} → ${show(nm)}`)] });
+  });
+
+  // प्र. 63: पाच-पाच अक्षरांच्या गटांतून नवी मालिका
+  def('r7groupLetters', 'अक्षरगटांतून नवी मालिका (स्थान, मूळ संख्या स्थाने)', (R, Lv) => {
+    const AB = 'ABCDEFGHIJKLMNOPQRSTUVWXY', G = [0, 1, 2, 3, 4].map(g => AB.slice(5 * g, 5 * g + 5));
+    const [p, q] = R.shuffle([1, 2, 3, 4, 5]).slice(0, 2).sort((x, y) => x - y), s = G.flatMap(g => [g[p - 1], g[q - 1]]);
+    const head = G.map(g => g.split('').join(' ')).join(' | ');
+    const intro = LNG(`इंग्रजी अक्षरमाला पाच-पाच अक्षरांच्या गटांत दिली आहे: ${head}. प्रत्येक गटातील ${ordMr(p)} व ${ordMr(q)} अक्षर घेऊन नवी अक्षरमालिका तयार केली.`, `The English alphabet is given in groups of five: ${head}. A new series is formed by taking the ${ordEn(p)} and ${ordEn(q)} letter from every group.`);
+    const st = [LNG(`नवी मालिका: ${s.join(' ')}`, `New series: ${s.join(' ')}`), s.map((c, i) => `${i + 1}-${c}`).join(', ')];
+    const pr = [2, 3, 5, 7], pair = (i, j) => s[i - 1] + s[j - 1];
+    const t = Lv === 1 ? R.pick([1, 2]) : R.ri(1, 5);
+    if (t === 1 || t === 2) {   // n वे स्थान डावीकडून / उजवीकडून
+      const n = R.ri(3, 9), fromR = t === 2, i = fromR ? 10 - n : n - 1;
+      return mk(R, { q: intro + LNG(` तर नव्या मालिकेत ${fromR ? 'उजवीकडून' : 'डावीकडून'} ${ordMr(n)} अक्षर कोणते?`, ` Which is the ${ordEn(n)} letter from the ${fromR ? 'right' : 'left'} in the new series?`), a: s[i], w: [s[i - 1], s[i + 1], AB[n - 1], s[9 - i], AB[25 - n]], steps: st.concat([`→ ${s[i]}`]) });
+    }
+    if (t === 3) {   // मूळ संख्या स्थाने (पेपरसारखे)
+      const k = R.ri(0, 2), a = pair(pr[k], pr[k + 1]);
+      const bad = R.shuffle([[1, 3], [3, 4], [7, 9], [4, 6], [6, 8], [8, 10], [1, 2], [5, 6], [9, 10], [2, 4]]).map(([x, y]) => pair(x, y));
+      return mk(R, { q: intro + LNG(' तर कोणत्या पर्यायातील दोन्ही अक्षरे नव्या मालिकेत मूळ संख्येच्या स्थानी आहेत?', ' Which option has both letters at prime-number places in the new series?'), a, w: bad, steps: st.concat([LNG(`मूळ संख्या स्थाने 2, 3, 5, 7: ${pr.map(x => s[x - 1]).join(', ')} → ${a}`, `Prime places 2, 3, 5, 7: ${pr.map(x => s[x - 1]).join(', ')} → ${a}`)]) });
+    }
+    if (t === 4) {   // किती स्वर
+      const n = s.filter(c => 'AEIOU'.includes(c)).length;
+      return mk(R, { q: intro + LNG(' तर नव्या मालिकेत स्वर (A, E, I, O, U) किती आहेत?', ' How many vowels (A, E, I, O, U) are there in the new series?'), a: n, w: [n + 1, n + 2, 5, 0, 1].filter(x => x !== n), steps: st.concat([LNG(`स्वर: ${s.filter(c => 'AEIOU'.includes(c)).join(', ') || 'एकही नाही'} → ${n}`, `Vowels: ${s.filter(c => 'AEIOU'.includes(c)).join(', ') || 'none'} → ${n}`)]) });
+    }
+    const x = R.ri(0, 9), y = R.ri(0, 9); if (x === y) return null;   // दोन अक्षरांमधील अंतर
+    const lo = Math.min(x, y), hi = Math.max(x, y), n = hi - lo - 1;
+    return mk(R, { q: intro + LNG(` तर नव्या मालिकेत ${s[lo]} व ${s[hi]} यांच्या मध्ये किती अक्षरे आहेत?`, ` How many letters are there between ${s[lo]} and ${s[hi]} in the new series?`), a: n, w: [n + 1, n + 2, AB.indexOf(s[hi]) - AB.indexOf(s[lo]) - 1, Math.max(0, n - 1)], steps: st.concat([`${s[lo]} (${lo + 1}) … ${s[hi]} (${hi + 1}) → ${hi + 1} − ${lo + 1} − 1 = ${n}`]) });
+  });
+
+  // प्र. 41, 42: लय ओळखा — अनेक ? असलेली मालिका (अंक, अक्षरे, चिन्हे)
+  def('r7rhythm', 'लय ओळखा: अनेक ? असलेली मालिका', (R, Lv) => {
+    const kind = R.pick(['n', 'n', 'l', 's']), P = kind === 'n' ? '123456789'.split('') : kind === 'l' ? 'ABCDEFGHKMPRST'.split('') : ['○', '△', '□', '♡', '☆', '◇'];
+    const p = Lv === 1 ? R.ri(3, 4) : R.ri(4, 5), reps = Lv === 3 ? 5 : 4, nH = Lv === 1 ? 3 : 4;
+    const block = Array.from({ length: p }, () => R.pick(P));
+    for (let k = 1; k < p; k++) if (p % k === 0 && block.every((x, i) => x === block[i % k])) return null;
+    if (new Set(block).size < Math.min(3, p)) return null;
+    const seq = Array.from({ length: p * reps }, (_, i) => block[i % p]);
+    const js = R.shuffle([...Array(p).keys()]).slice(0, nH), bs = R.shuffle([...Array(reps).keys()]).slice(0, nH).sort((x, y) => x - y);
+    const hid = bs.map((b, i) => b * p + js[i]).sort((x, y) => x - y);
+    const next = Lv > 1 && R.r() < 0.25;   // रूप 2: पुढील दोन पदे
+    if (next) {
+      const a = [block[0], block[1]].join(' '), w = uniq([[block[1], block[0]].join(' '), [block[p - 1], block[0]].join(' '), [block[1], block[2]].join(' '), [block[0], block[2]].join(' ')]).filter(x => x !== a);
+      return mk(R, { q: LNG(`खालील मालिकेतील लय ओळखा व पुढील दोन पदे निवडा:\n${seq.join(' ')} ? ?`, `Identify the rhythm in the series and choose the next two terms:\n${seq.join(' ')} ? ?`), a, w, steps: [LNG(`पुन्हा येणारा गट (${p} पदे): ${block.join(' ')}`, `Repeating group (${p} terms): ${block.join(' ')}`), LNG(`मालिका गटाच्या शेवटी थांबली → पुढे ${a}`, `The series stops at the end of a group → next ${a}`)] });
+    }
+    const ansA = hid.map(i => seq[i]), a = ansA.join(' ');
+    const w = []; for (let t = 0; t < 30 && w.length < 4; t++) { const x = R.shuffle(ansA).join(' '); if (x !== a && !w.includes(x)) w.push(x); }
+    for (let t = 0; t < 30 && w.length < 4; t++) { const z = ansA.slice(), i = R.ri(0, nH - 1); z[i] = R.pick(block); const x = z.join(' '); if (x !== a && !w.includes(x)) w.push(x); }
+    const shown = seq.map((x, i) => (hid.includes(i) ? '?' : x)).join(' ');
+    return mk(R, { q: LNG(`खालील मालिकेतील पदांची लय ओळखा व प्रश्नचिन्हांच्या जागी येणारी पदे क्रमाने निवडा:\n${shown}`, `Identify the rhythm in the terms of the series and choose the terms at the places of the question marks, in order:\n${shown}`), a, w,
+      steps: [LNG(`पुन्हा येणारा गट (${p} पदे): ${block.join(' ')}`, `Repeating group (${p} terms): ${block.join(' ')}`), Array.from({ length: reps }, (_, r) => seq.slice(r * p, r * p + p).map((x, i) => (hid.includes(r * p + i) ? `[${x}]` : x)).join(' ')).join(' | '), LNG(`? च्या जागी: ${a}`, `In place of ?: ${a}`)] });
+  });
+
+  // प्र. 43: आकृतीतील त्रिकोण व चौकोन मोजणी — रेषांवरून सर्व आकार संगणकाने मोजून (सगळे बहिर्वक्र; अंतर्वक्र चौकोन आल्यास आकृती बदलली)
+  const shapeCount = segs => {
+    const P = [], cr = (a, b, c) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
+    const addP = p => { if (!P.some(q => Math.abs(q[0] - p[0]) < 1e-4 && Math.abs(q[1] - p[1]) < 1e-4)) P.push(p); };
+    segs.forEach(s => { addP([s[0], s[1]]); addP([s[2], s[3]]); });
+    segs.forEach((a, i) => segs.slice(i + 1).forEach(b => {
+      const [x1, y1, x2, y2] = a, [x3, y3, x4, y4] = b, d = (x2 - x1) * (y4 - y3) - (y2 - y1) * (x4 - x3); if (Math.abs(d) < 1e-9) return;
+      const t = ((x3 - x1) * (y4 - y3) - (y3 - y1) * (x4 - x3)) / d, u = ((x3 - x1) * (y2 - y1) - (y3 - y1) * (x2 - x1)) / d;
+      if (t > -1e-9 && t < 1 + 1e-9 && u > -1e-9 && u < 1 + 1e-9) addP([x1 + t * (x2 - x1), y1 + t * (y2 - y1)]);
+    }));
+    const on = (p, s) => Math.abs(cr([s[0], s[1]], [s[2], s[3]], p)) / Math.hypot(s[2] - s[0], s[3] - s[1]) < 1e-3 && p[0] >= Math.min(s[0], s[2]) - 1e-3 && p[0] <= Math.max(s[0], s[2]) + 1e-3 && p[1] >= Math.min(s[1], s[3]) - 1e-3 && p[1] <= Math.max(s[1], s[3]) + 1e-3;
+    const n = P.length, C = P.map((p, i) => P.map((q, j) => i !== j && segs.some(s => on(p, s) && on(q, s))));
+    const col = (a, b, c) => Math.abs(cr(P[a], P[b], P[c])) < 1e-2;
+    const xs = (a, b, c, d) => { const s1 = cr(P[a], P[b], P[c]), s2 = cr(P[a], P[b], P[d]), s3 = cr(P[c], P[d], P[a]), s4 = cr(P[c], P[d], P[b]); return s1 * s2 < -1e-6 && s3 * s4 < -1e-6; };
+    const tris = [], quads = []; let concave = 0;
+    for (let a = 0; a < n; a++) for (let b = a + 1; b < n; b++) for (let c = b + 1; c < n; c++) if (C[a][b] && C[b][c] && C[a][c] && !col(a, b, c)) tris.push([a, b, c]);
+    for (let a = 0; a < n; a++) for (let b = a + 1; b < n; b++) for (let c = b + 1; c < n; c++) for (let d = c + 1; d < n; d++) for (const o of [[a, b, c, d], [a, b, d, c], [a, c, b, d]]) {
+      if (!o.every((v, i) => C[v][o[(i + 1) % 4]])) continue;
+      if (o.some((v, i) => col(o[(i + 3) % 4], v, o[(i + 1) % 4]))) continue;
+      if (xs(o[0], o[1], o[2], o[3]) || xs(o[1], o[2], o[3], o[0])) continue;
+      const sg = o.map((v, i) => Math.sign(cr(P[v], P[o[(i + 1) % 4]], P[o[(i + 2) % 4]])));
+      if (sg.every(x => x === sg[0])) quads.push(o); else concave++;
+    }
+    return { P, tris, quads, concave };
+  };
+  def('r7triQuad', 'आकृतीतील त्रिकोण व चौकोन मोजणी', (R, Lv) => {
+    const W = 240, H = 110, v = R.pick([110, 120, 130, 140, 150]), segs = [[0, 0, W, 0], [W, 0, W, H], [W, H, 0, H], [0, H, 0, 0], [v, 0, v, H]];
+    const top = R.r() < 0.5, O = top ? [0, 0] : [0, H], far = top ? H : 0;
+    const tg = Lv === 1 ? [R.pick([[v, far], [v, H / 2]])] : [[v, far], [v, H / 2]];
+    tg.forEach(p => segs.push([O[0], O[1], p[0], p[1]]));
+    const right = R.pick(Lv === 1 ? ['h', 'd', 'n'] : ['h', 'd', 'hd', 'x']);
+    if (right.includes('h')) segs.push([v, H / 2, W, H / 2]);
+    if (right.includes('d')) segs.push(R.r() < 0.5 ? [v, 0, W, H] : [v, H, W, 0]);
+    if (right === 'x') segs.push([v, 0, W, H], [v, H, W, 0]);
+    if (Lv === 3 && R.r() < 0.4) segs.push([0, H / 2, v, H / 2]);
+    const { P, tris, quads, concave } = shapeCount(segs);
+    if (concave || tris.length > 16 || quads.length > 16 || tris.length < 2 || quads.length < 2) return null;
+    const T_ = tris.length, Q = quads.length, t = Lv === 1 ? R.ri(1, 2) : R.pick([1, 2, 3, 3]);
+    if (t === 3 && T_ === Q) return null;
+    const X = 20, Y = 15, LB = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', lab = i => LB[i];
+    const draw = labels => svg(W + 2 * X + (labels ? 10 : 0), H + 2 * Y + (labels ? 12 : 0), segs.map(s => ln(s[0] + X, s[1] + Y, s[2] + X, s[3] + Y)).join('') + (labels ? P.map((p, i) => tx(p[0] + X + (p[0] <= 0 ? -9 : p[0] >= W ? 9 : 8), p[1] + Y + (p[1] <= 0 ? -4 : p[1] >= H ? 14 : -5), lab(i), 'font-size="12" fill="#b45309" font-weight="700"')).join('') : ''));
+    const nmS = sh => sh.map(lab).join('');
+    const less = Q > T_, d = Math.abs(Q - T_), by = x => LNG(`${x} ने`, `by ${x}`);
+    const q = t === 1 ? LNG('खालील आकृतीत एकूण त्रिकोण किती आहेत?', 'How many triangles are there in the following figure?') : t === 2 ? LNG('खालील आकृतीत एकूण चौकोन किती आहेत?', 'How many quadrilaterals are there in the following figure?')
+      : LNG(`खालील आकृतीत त्रिकोणांची संख्या चौकोनांच्या संख्येपेक्षा किती ने ${less ? 'कमी' : 'जास्त'} आहे?`, `By how much is the number of triangles ${less ? 'less' : 'more'} than the number of quadrilaterals in the following figure?`);
+    const a = t === 1 ? T_ : t === 2 ? Q : by(d), w = t === 3 ? [by(d + 1), by(d + 2), by(Math.max(1, d - 1)) , by(d + 3)] : [(t === 1 ? T_ : Q) + 1, (t === 1 ? T_ : Q) - 1, (t === 1 ? T_ : Q) + 2, t === 1 ? Q : T_];
+    return mk(R, { fig: draw(false), sfig: draw(true), q, a, w, steps: [LNG(`त्रिकोण (${T_}): ${tris.map(nmS).join(', ')}`, `Triangles (${T_}): ${tris.map(nmS).join(', ')}`), LNG(`चौकोन (${Q}): ${quads.map(nmS).join(', ')}`, `Quadrilaterals (${Q}): ${quads.map(nmS).join(', ')}`)].concat(t === 3 ? [`${Q} − ${T_} = ${Q - T_}`.replace(`${Q} − ${T_} = −`, `${T_} − ${Q} = `)] : []) });
+  });
+
   /* ───────────── lessons and paper weights ───────────── */
   const B = S.GROUPS[4]['बुद्धिमत्ता'];
   S.GROUPS[7] = {
@@ -1202,11 +1437,15 @@
     'बुद्धिमत्ता': B.map(([l, ks]) => [l, ks.filter(k => k !== 'behaviour')]).filter(([, ks]) => ks.length)
       .concat([['घड्याळ, गुण, डोकी-पाय', ['r7clock', 'r7score', 'r7legs']], ['घन रंगवणे व अक्षरमाला', ['r7cubePaint', 'r7alphaPos', 'r7triNum']], ['विधाने व शब्द मोजणी', ['r7syllog', 'r7words']]]),
   };
+  // ब्लॉक 7-4: नवे प्रकार त्या त्या धड्यात (एका धड्यात अनेक प्रकार)
+  [['सांकेतिक भाषा', ['r7setCode', 'r7symCalc']], ['दिशा', ['r7headstand']], ['मालिका', ['r7rhythm']], ['अक्षर-अंक', ['r7groupLetters']], ['सहसंबंध', ['r7pyramid']], ['आकृती मोजणी', ['r7triQuad']]]
+    .forEach(([l, ks]) => { const row = S.GROUPS[7]['बुद्धिमत्ता'].find(([n]) => n.startsWith(l)); if (row) ks.forEach(k => row[1].includes(k) || row[1].push(k)); });
   Object.assign(S.WEIGHT, {
     m7oddSum: 1, m7recur: 1, m7between: 1, m7numLine: 1, m7lcmOdd: 1, m7greatest: 1, m7divisible: 1, m7cycStmt: 1, m7stmt: 1, m7inverse: 1, m7index: 2, m7nested: 1, m7sqFrac: 1,
     m7identity: 2, m7factor: 2, m7perfect: 1, m7polyDeg: 1, m7polyAdd: 1, m7value: 1, m7linear: 2, m7ageRatio: 1, m7ratioPct: 1, m7share: 1, m7coins: 1, m7birds: 1,
     m7pctEq: 1, m7priceSale: 1, m7votes: 1, m7mix: 1, m7profit: 3, m7disc: 2, m7comm: 1, m7si: 2, m7ci: 2, m7deprec: 1, m7avg: 2, m7avgTable: 1, m7workers: 2, m7train: 1, m7boat: 1, m7timeAdd: 1, m7unit: 1,
     m7polygon: 1, m7angles: 2, m7parallel: 1, m7triAngle: 1, m7cyclic: 2, m7pyth: 2, m7lineStmt: 1, m7quad: 1, m7sqArea: 2, m7road: 1, m7circle: 2, m7squareCircle: 1, m7eqTri: 1, m7perimCut: 1,
     m7solid: 3, m7soil: 1, m7tank: 1, m7euler: 1, m7graph: 2, m7pie: 1,
-    r7clock: 2, r7score: 1, r7legs: 1, r7cubePaint: 1, r7alphaPos: 2, r7triNum: 1, r7syllog: 2, r7words: 2 });
+    r7clock: 2, r7score: 1, r7legs: 1, r7cubePaint: 1, r7alphaPos: 2, r7triNum: 1, r7syllog: 2, r7words: 2,
+    r7setCode: 2, r7symCalc: 1, r7headstand: 1, r7rhythm: 1, r7groupLetters: 1, r7pyramid: 2, r7triQuad: 1 });
 })(this);
