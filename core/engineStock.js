@@ -28,6 +28,8 @@ const ENGINE_STOCK = (() => {
   function sync(vs) {
     if (_running) return _running;
     _running = (async () => {
+      // only on a phone where the Digital Teacher's engine was opened once (8वी NMMS etc. never download anything)
+      if (!(await DB.getSetting('engine_used', false).catch(() => false))) return [];
       const have = (await DB.getSetting(VER_KEY, null).catch(() => null)) || {}, changed = {};
       for (const ex of new Set([...Object.keys(vs || {}), ...Object.keys(have)])) {
         if (!EXAM.test(ex) || (vs[ex] || '') === (have[ex] || '')) continue;
