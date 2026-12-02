@@ -11,7 +11,9 @@
   if (!S || !G) return;
   const API_VERSION = 1, OPTL = ['A', 'B', 'C', 'D'];
   const LEVELS = ['सोपी', 'मध्यम', 'कठीण', 'मिक्स'], LEVELS_EN = ['Easy', 'Medium', 'Hard', 'Mix'];
-  const svgUrl = s => (s ? 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(String(s).replace(' class="qfig"', '').replace('<svg ', '<svg style="background:#fff" ')) : null);
+  // base64: no quotes / spaces inside, so it also fits a '🖼 <url>' line of the उकल
+  const b64 = t => (typeof btoa === 'function' ? btoa(unescape(encodeURIComponent(t))) : Buffer.from(t, 'utf8').toString('base64'));
+  const svgUrl = s => (s ? 'data:image/svg+xml;base64,' + b64(String(s).replace(' class="qfig"', '').replace('<svg ', '<svg style="background:#fff" ')) : null);
   const trickOf = steps => (steps || []).find(x => /युक्ती|Trick/.test(String(x))) || '';
   const hash = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); };
 

@@ -1,4 +1,4 @@
-// Engine pack BUILD:  node tools/engine-pack/build.cjs [--minApp=9.2.0] [--accept=<key>,<key>|all] [--no-audit]
+// Engine pack BUILD:  node tools/engine-pack/build.cjs [--bundle] [--minApp=9.2.0] [--accept=<key>,<key>|all] [--no-audit]
 // 1) gates: engine audit + same-value check must PASS
 // 2) one file engine/packs/engine-<version>.js (the admin-app engine files, as they are)
 // 3) the built file itself is loaded ALONE in a browser: ENGINE works, every lesson × Test 1–4 × medium is made
@@ -71,5 +71,12 @@ const FPDIR = path.join(__dirname, 'fp');
   const buf = Buffer.from(code), meta = { version, apiVersion: API_VERSION, minApp, file, sha256: sha256(buf), size: buf.length, builtAt: new Date().toISOString(), fingerprints: r.fp };
   fs.writeFileSync(path.join(PACKS, `engine-${version}.js`), buf);
   fs.writeFileSync(path.join(FPDIR, `${version}.json`), JSON.stringify(meta, null, 1));
+  // --bundle: this pack also becomes the app's own copy (student-app/engine/, goes into the next AAB)
+  if (has('bundle')) {
+    const BD = path.join(ROOT, 'student-app', 'engine'); fs.mkdirSync(BD, { recursive: true });
+    fs.writeFileSync(path.join(BD, 'engine-bundled.js'), buf);
+    fs.writeFileSync(path.join(BD, 'bundled.json'), JSON.stringify({ version, sha256: meta.sha256, size: buf.length, builtAt: meta.builtAt }, null, 1) + '\n');
+    console.log('app copy → student-app/engine/engine-bundled.js');
+  }
   console.log(`BUILT ${file}  ${(buf.length / 1024).toFixed(0)} KB  sha256 ${meta.sha256.slice(0, 16)}…\nnext: node tools/engine-pack/release.cjs ${version}`);
 })().catch(e => { console.error(e); process.exit(1); });

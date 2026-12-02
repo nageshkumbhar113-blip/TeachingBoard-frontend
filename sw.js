@@ -37,6 +37,7 @@ const CORE_ASSETS = [
   './core/sync.js',
   './core/qbank.js',
   './core/engineStock.js',
+  './student-app/engineLoader.js',
   './core/paperPdf.js',
   './core/figPairs.js',
   './core/quizPdf.js',
@@ -153,6 +154,7 @@ self.addEventListener('fetch', event => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
   if (url.pathname.includes('/api/')) return;
+  if (url.pathname.startsWith('/engine/')) return;   // engine packs: student-app/engineLoader.js checks and keeps them itself
 
   if (_isNavigationRequest(request)) {
     event.respondWith(_handleNavigationRequest(request));
