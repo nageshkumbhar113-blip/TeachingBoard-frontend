@@ -1531,7 +1531,7 @@ const SCHGEN = (() => {
   // माध्यम (owner 2026-11-30/12-02): 'mr' मराठी (अंक 1 2 3), 'mrd' मराठी (अंक १ २ ३ — as the Marathi-medium paper prints them), 'en' English
   // (only the types in S.EN_TYPES speak English). The same random draws in every language → same question, same answer letter.
   let LANG = 'mr';
-  const setLang = l => { LANG = l === 'en' || l === 'mrd' ? l : 'mr'; };
+  const setLang = l => { LANG = l === 'en' || l === 'mrd' || l === 'semi' ? l : 'mr'; };   // 'semi' (owner 2026-12-03): गणित English + मराठी, बाकी मराठी — the 2026 सेमी paper = मराठी paper
   // LANG is set only for the length of one generate / 🔄 call (other callers, e.g. सराव बँक, always get मराठी)
   const withL = (l, fn) => { const o = LANG; setLang(l); try { return fn(); } finally { LANG = o; } };
   const langOk = (k, l = LANG) => l !== 'en' || (isFig(k) ? !!window.FIGGEN : !!S.EN_TYPES?.has(k));   // figure types (figureGen.js) all speak English
@@ -1550,7 +1550,25 @@ const SCHGEN = (() => {
     return it;
   }
   // one question of a type; L = 1..3
+  // सेमी इंग्रजी: the same draw in English and in मराठी, shown one under the other (answer letter is the same in both)
+  function semiMerge(en, mr) {
+    const out = [];
+    for (let a = en, b = mr; a || b; a = a && a.next, b = b && b.next) {
+      if (!a || !b || a.src !== 'sch' || b.src !== 'sch' || a.q.answer !== b.q.answer) return null;
+      const o = {}; for (const k of OPTL) { const x = String(a.q.options[k]), y = String(b.q.options[k]); o[k] = x === y ? x : `${x} / ${y}`; }
+      if (new Set(Object.values(o)).size < 4) return null;
+      out.push({ ...b, q: { ...b.q, q: a.q.q === b.q.q ? b.q.q : `${a.q.q}
+${b.q.q}`, options: o, fig: a.q.fig || b.q.fig, lang: 'semi' } });
+    }
+    out.forEach((it, i) => { it.next = out[i + 1]; if (!it.next) delete it.next; });
+    return out[0];
+  }
   function makeOne(exam, sub, key, L, R) {
+    if (LANG === 'semi') {
+      if (sub !== 'गणित' || isFig(key) || !S.EN_TYPES?.has(key)) return withL('mr', () => makeOne(exam, sub, key, L, R));
+      const seed = Math.floor(R.r() * 1e9), en = withL('en', () => makeOne(exam, sub, key, L, S.tools(seed))), mr = withL('mr', () => makeOne(exam, sub, key, L, S.tools(seed)));
+      return en && mr ? semiMerge(en, mr) || mr : mr;
+    }
     if (!langOk(key)) return null;
     const it = makeOne0(exam, sub, key, L, R);
     if (it && LANG === 'en') for (let x = it; x; x = x.next) x.q.lang = 'en';
@@ -1760,7 +1778,7 @@ const SCHGEN = (() => {
           ${G.filter(([l]) => st.lessons.has(l)).flatMap(([, ks]) => ks).filter(okKey).map(k => `<button type="button" class="sg-chip sm" aria-pressed="${st.types.has(k)}" data-sg-type="${k}">${esc(typeName(k))}${isFig(k) || /^आकृती/.test(typeName(k)) || ['picto', 'venn', 'matrix', 'clock'].includes(k) ? ' 🖼' : ''}</button>`).join('')}</div></div>
         <div class="sg-row">
           <label class="sg-lab">पातळी<br><select class="admin-select" id="sg-level">${[...LVN, 'मिश्र (paper सारखी)'].map((x, i) => `<option value="${i}"${i === st.level ? ' selected' : ''}>${x}</option>`).join('')}</select></label>
-          <label class="sg-lab">माध्यम<br><select class="admin-select" id="sg-lang">${[['mr', 'मराठी (अंक 1 2 3)'], ['mrd', 'मराठी (अंक १ २ ३)'], ['en', 'English']].map(([v, n]) => `<option value="${v}"${v === st.lang ? ' selected' : ''}>${n}</option>`).join('')}</select></label>
+          <label class="sg-lab">माध्यम<br><select class="admin-select" id="sg-lang">${[['mr', 'मराठी (अंक 1 2 3)'], ['mrd', 'मराठी (अंक १ २ ३)'], ['en', 'English'], ['semi', 'सेमी इंग्रजी (गणित English + मराठी)']].map(([v, n]) => `<option value="${v}"${v === st.lang ? ' selected' : ''}>${n}</option>`).join('')}</select></label>
           <label class="sg-lab">प्रश्न<br><select class="admin-select" id="sg-count">${[5, 10, 20, 25, 50].map(x => `<option${x === st.count ? ' selected' : ''}>${x}</option>`).join('')}</select></label>
           <button type="button" class="admin-btn-primary" id="sg-go">🎲 तयार करा</button>
           <button type="button" class="admin-btn-secondary" id="sg-paper" title="निवडलेल्या प्रकारांतून, 2020–2024 च्या papers मध्ये जितक्या वेळा आले त्या प्रमाणात">📄 Paper सारखे ${S.PAPER_N?.[st.sub] || 50}</button>
