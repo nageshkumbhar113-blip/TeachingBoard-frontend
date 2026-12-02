@@ -93,7 +93,7 @@
     for (let i = 0; i < E.length; i++) {
       const e = E[i]; if (hide.has(i) && i !== ask) continue;
       const mx = (X(e.a[0]) + X(e.b[0])) / 2, my = (Y(e.a[1]) + Y(e.b[1])) / 2, dx = Math.sign(e.b[0] - e.a[0]), dy = Math.sign(e.b[1] - e.a[1]);
-      const nx = dy, ny = -dx, t = i === ask ? '?' : `${e.len * scale} ${unit}`, w = i === ask ? 10 : 7 * t.length + 4;
+      const nx = dy, ny = -dx, t = i === ask ? '?' : `${e.len * scale} ${unit}`, w = i === ask ? 10 : 7 * (String(e.len * scale).length + 5) + 4;   // same width in every language (so the same figures are kept)
       let x, y, anchor;
       if (e.hor) { x = mx; y = ny < 0 ? my - 7 : my + 17; anchor = 'middle'; }
       else { x = mx + nx * 6; y = my + 5; anchor = nx > 0 ? 'start' : 'end'; }
@@ -113,10 +113,10 @@
   T.figRect2 = { name: 'आकृती: जोड-आकृती (परिमिती, क्षेत्रफळ, ? बाजू) — 2 प्रश्न', gen(R, L, g7) {
     L = L || 2;
     let sh, E, field, unit, sq, scale, hide, ask, fig = '';
-    for (let t = 0; t < 25 && !fig; t++) {
+    for (let tr = 0; tr < 25 && !fig; tr++) {
       sh = makeShape(R, L); if (!sh) return null;
       E = edges(sh.poly); field = R.r() < 0.45;
-      unit = field ? 'मी' : 'सेमी'; sq = field ? 'चौ.मी.' : 'चौसेमी';
+      unit = field ? t('मी', 'm') : t('सेमी', 'cm'); sq = field ? t('चौ.मी.', 'sq.m') : t('चौसेमी', 'sq.cm');
       scale = field ? R.pick(g7 ? [3, 4, 5, 6, 8, 10] : [2, 3, 4, 5, 10]) : R.pick(L === 1 && !g7 ? [1, 2] : [1, 2, 3, 4, 5]);
     // hide one horizontal and (level 2+) one vertical side — each one comes from the others
       const hor = E.map((e, i) => e.hor ? i : -1).filter(i => i >= 0), ver = E.map((e, i) => !e.hor ? i : -1).filter(i => i >= 0);
@@ -127,28 +127,29 @@
     if (!fig) return null;
     const per = E.reduce((a, e) => a + e.len, 0) * scale, area = sh.cells * scale * scale;
     const boxP = 2 * (sh.W + sh.H) * scale, boxA = sh.W * sh.H * scale * scale, shown = E.filter((e, i) => !hide.has(i)).reduce((a, e) => a + e.len, 0) * scale;
-    const what = field ? R.pick(['एका शेताचा', 'एका बागेचा', 'शाळेच्या मैदानाचा', 'एका भूखंडाचा']) + ' आराखडा आकृतीत दिला आहे.' : 'दिलेल्या आकृतीतील सर्व कोन काटकोन आहेत.';
+    const wi = field ? R.ri(0, 3) : 0, what = field ? t(['एका शेताचा', 'एका बागेचा', 'शाळेच्या मैदानाचा', 'एका भूखंडाचा'][wi] + ' आराखडा आकृतीत दिला आहे.', `The plan of ${['a field', 'a garden', 'the school ground', 'a plot'][wi]} is given in the figure.`) : t('दिलेल्या आकृतीतील सर्व कोन काटकोन आहेत.', 'All the angles in the given figure are right angles.');
+    const RS = v => t('₹' + nf(v), 'Rs. ' + nf(v));
     const askLen = E[ask].len * scale;
     const u = v => nf(v) + ' ' + unit, a2 = v => nf(v) + ' ' + sq;
     const rate = field ? R.pick([10, 20, 25, 40, 50, 60, 75, 100]) : 0, rows = field ? R.pick([2, 3, 4]) : 1;
     const why = {
-      sides: `लपलेली बाजू: समोरासमोरच्या बाजूंची बेरीज सारखी असते`,
-      per: `परिमिती = सर्व बाजूंची बेरीज = ${E.map(e => e.len * scale).join(' + ')} = ${per} ${unit}`,
-      area: `आकृतीचे आयतांत तुकडे करा (किंवा मोठ्या आयतातून कापलेला भाग वजा करा): ${sh.W * scale} × ${sh.H * scale} = ${boxA}; कापलेला भाग ${boxA - area}; ${boxA} − ${boxA - area} = ${area} ${sq}`,
+      sides: t('लपलेली बाजू: समोरासमोरच्या बाजूंची बेरीज सारखी असते', 'Hidden side: the sides facing each other add up to the same length'),
+      per: t(`परिमिती = सर्व बाजूंची बेरीज = ${E.map(e => e.len * scale).join(' + ')} = ${per} ${unit}`, `Perimeter = sum of all the sides = ${E.map(e => e.len * scale).join(' + ')} = ${per} ${unit}`),
+      area: t(`आकृतीचे आयतांत तुकडे करा (किंवा मोठ्या आयतातून कापलेला भाग वजा करा): ${sh.W * scale} × ${sh.H * scale} = ${boxA}; कापलेला भाग ${boxA - area}; ${boxA} − ${boxA - area} = ${area} ${sq}`, `Cut the figure into rectangles (or take the cut-away part from the big rectangle): ${sh.W * scale} × ${sh.H * scale} = ${boxA}; cut-away part ${boxA - area}; ${boxA} − ${boxA - area} = ${area} ${sq}`),
     };
     const Q = {
-      side: () => mk(R, { q: `${what} '?' ने दाखवलेल्या बाजूची लांबी किती?`, a: askLen, fmt: u, w: [askLen + scale, Math.abs(askLen - scale) || 2 * askLen, sh.W * scale, sh.H * scale, 2 * askLen],
-        steps: [why.sides, `उत्तर: ${askLen} ${unit}`] }),
-      per: () => mk(R, { q: `${what} तर आकृतीची परिमिती किती?`, a: per, fmt: u, step: scale, w: [shown, boxP === per ? per + 2 * scale : boxP, a2(per), area],
-        steps: [why.sides, why.per, sh.kind === 'U' || sh.kind === 'H' || sh.kind === 'notch' ? `(आत गेलेल्या खाचेच्या दोन्ही बाजूही मोजायच्या)` : `(बाहेरच्या आयताची परिमिती ${boxP} ${unit} — जिन्यासारखी आकृती असेल तर तेवढीच येते)`] }),
-      area: () => mk(R, { q: `${what} तर आकृतीचे क्षेत्रफळ किती?`, a: area, fmt: a2, step: scale * scale, w: [boxA, u(area), per, area + scale * scale * R.ri(1, 3)],
+      side: () => mk(R, { q: t(`${what} '?' ने दाखवलेल्या बाजूची लांबी किती?`, `${what} What is the length of the side marked '?'?`), a: askLen, fmt: u, w: [askLen + scale, Math.abs(askLen - scale) || 2 * askLen, sh.W * scale, sh.H * scale, 2 * askLen],
+        steps: [why.sides, t(`उत्तर: ${askLen} ${unit}`, `Answer: ${askLen} ${unit}`)] }),
+      per: () => mk(R, { q: t(`${what} तर आकृतीची परिमिती किती?`, `${what} What is the perimeter of the figure?`), a: per, fmt: u, step: scale, w: [shown, boxP === per ? per + 2 * scale : boxP, a2(per), area],
+        steps: [why.sides, why.per, sh.kind === 'U' || sh.kind === 'H' || sh.kind === 'notch' ? t('(आत गेलेल्या खाचेच्या दोन्ही बाजूही मोजायच्या)', '(count both sides of the notch that goes inside too)') : t(`(बाहेरच्या आयताची परिमिती ${boxP} ${unit} — जिन्यासारखी आकृती असेल तर तेवढीच येते)`, `(the outer rectangle's perimeter is ${boxP} ${unit} — a staircase figure has the same)`)] }),
+      area: () => mk(R, { q: t(`${what} तर आकृतीचे क्षेत्रफळ किती?`, `${what} What is the area of the figure?`), a: area, fmt: a2, step: scale * scale, w: [boxA, u(area), per, area + scale * scale * R.ri(1, 3)],
         steps: [why.sides, why.area] }),
-      fill: () => mk(R, { q: `${what} या आकृतीचा पूर्ण आयत बनवण्यासाठी आणखी किती क्षेत्रफळ जोडावे लागेल?`, a: boxA - area, fmt: a2, step: scale * scale, w: [area, boxA, boxP],
-        steps: [`पूर्ण आयत = ${sh.W * scale} × ${sh.H * scale} = ${boxA} ${sq}`, `आकृती = ${area} ${sq}`, `${boxA} − ${area} = ${boxA - area} ${sq}`] }),
-      fence: () => field && mk(R, { q: `${what} त्याच्याभोवती ${['', 'एक', 'दोन', 'तीन', 'चार'][rows]} पदरी तारेचे कुंपण घालायचे आहे. तारेचा दर ₹${rate} प्रति मीटर असल्यास एकूण खर्च किती?`, a: per * rows * rate, fmt: v => '₹' + nf(v), step: rate * rows,
-        w: [per * rate, boxP * rows * rate, area * rate, shown * rows * rate], steps: [why.per, `${rows} पदरी तार = ${per} × ${rows} = ${per * rows} मी`, `खर्च = ${per * rows} × ${rate} = ₹${nf(per * rows * rate)}`] }),
-      tile: () => field && mk(R, { q: `${what} त्यात ₹${rate} प्रति चौ.मी. दराने फरशी बसवायची आहे. एकूण खर्च किती?`, a: area * rate, fmt: v => '₹' + nf(v), step: rate,
-        w: [boxA * rate, per * rate, (area + scale * scale) * rate], steps: [why.area, `खर्च = ${area} × ${rate} = ₹${nf(area * rate)}`] }),
+      fill: () => mk(R, { q: t(`${what} या आकृतीचा पूर्ण आयत बनवण्यासाठी आणखी किती क्षेत्रफळ जोडावे लागेल?`, `${what} How much more area must be added to make the figure a full rectangle?`), a: boxA - area, fmt: a2, step: scale * scale, w: [area, boxA, boxP],
+        steps: [t(`पूर्ण आयत = ${sh.W * scale} × ${sh.H * scale} = ${boxA} ${sq}`, `Full rectangle = ${sh.W * scale} × ${sh.H * scale} = ${boxA} ${sq}`), t(`आकृती = ${area} ${sq}`, `Figure = ${area} ${sq}`), `${boxA} − ${area} = ${boxA - area} ${sq}`, t('युक्ती: पूर्ण आयत − आकृती = उरलेला भाग', 'Trick: full rectangle − figure = the missing part')] }),
+      fence: () => field && mk(R, { q: t(`${what} त्याच्याभोवती ${['', 'एक', 'दोन', 'तीन', 'चार'][rows]} पदरी तारेचे कुंपण घालायचे आहे. तारेचा दर ₹${rate} प्रति मीटर असल्यास एकूण खर्च किती?`, `${what} A fence of ${rows} rounds of wire is to be put around it. If the wire costs Rs. ${rate} per metre, what is the total cost?`), a: per * rows * rate, fmt: RS, step: rate * rows,
+        w: [per * rate, boxP * rows * rate, area * rate, shown * rows * rate], steps: [why.per, t(`${rows} पदरी तार = ${per} × ${rows} = ${per * rows} मी`, `${rows} rounds of wire = ${per} × ${rows} = ${per * rows} m`), t(`खर्च = ${per * rows} × ${rate} = ₹${nf(per * rows * rate)}`, `Cost = ${per * rows} × ${rate} = Rs. ${nf(per * rows * rate)}`), t('युक्ती: कुंपण = परिमिती × पदर', 'Trick: fence = perimeter × rounds')] }),
+      tile: () => field && mk(R, { q: t(`${what} त्यात ₹${rate} प्रति चौ.मी. दराने फरशी बसवायची आहे. एकूण खर्च किती?`, `${what} Tiles are to be laid in it at Rs. ${rate} per sq.m. What is the total cost?`), a: area * rate, fmt: RS, step: rate,
+        w: [boxA * rate, per * rate, (area + scale * scale) * rate], steps: [why.area, t(`खर्च = ${area} × ${rate} = ₹${nf(area * rate)}`, `Cost = ${area} × ${rate} = Rs. ${nf(area * rate)}`), t('युक्ती: फरशी = क्षेत्रफळ × दर', 'Trick: tiles = area × rate')] }),
     };
     const order = (L === 1 ? [['side', 'per'], ['per', 'area'], ['side', 'area']] : L === 2 ? [['side', 'per'], ['per', 'area'], ['side', 'area'], ['area', 'fill'], ['per', 'fence'], ['area', 'tile']] : [['per', 'area'], ['area', 'fill'], ['per', 'fence'], ['area', 'tile'], ['fence', 'tile'], ['side', 'fill']]);
     const two = R.pick(order.filter(([a, b]) => Q[a]() !== false && Q[b]() !== false && (field || !['fence', 'tile'].includes(a) && !['fence', 'tile'].includes(b))));
@@ -184,14 +185,14 @@
   };
   // [शीर्षक, ओळी, चित्र, काय मोजतो, वाक्य]
   const PICT = [
-    ['खेळ', ['क्रिकेट', 'कबड्डी', 'खो-खो', 'फुटबॉल', 'हॉकी'], 'face', 'विद्यार्थी', 'एका शाळेत कोणता खेळ किती विद्यार्थी खेळतात ते चित्रालेखात दाखवले आहे.'],
-    ['वाद्य', ['तबला', 'हार्मोनियम', 'बासरी', 'गिटार'], 'face', 'विद्यार्थी', 'संगीत वर्गात वाद्य शिकणारे विद्यार्थी चित्रालेखात दाखवले आहेत.'],
-    ['शाळा', ['ज्ञानदा विद्यालय', 'विद्यानिकेतन', 'जि.प. शाळा', 'साधना विद्यालय'], 'tree', 'झाडे', 'वृक्षारोपण कार्यक्रमात शाळांनी लावलेली झाडे चित्रालेखात दाखवली आहेत.'],
-    ['रेशनकार्ड', ['पांढरे', 'पिवळे', 'केशरी'], 'house', 'घरे', 'एका गावात कोणत्या रंगाचे रेशनकार्ड किती घरांकडे आहे ते चित्रालेखात दाखवले आहे.'],
-    ['वार', ['सोमवार', 'मंगळवार', 'बुधवार', 'गुरुवार', 'शुक्रवार'], 'book', 'पुस्तके', 'वाचनालयातून दररोज दिलेली पुस्तके चित्रालेखात दाखवली आहेत.'],
-    ['शेतकरी', ['रामराव', 'सुदाम', 'गणपत', 'बाळू'], 'sack', 'पोती', 'शेतकऱ्यांनी बाजारात विकलेली धान्याची पोती चित्रालेखात दाखवली आहेत.'],
-    ['गाव', ['शिरूर', 'वडगाव', 'पिंपळगाव', 'नांदगाव', 'केळगाव'], 'bus', 'प्रवासी', 'एका दिवसात प्रत्येक गावातून एस.टी.ने गेलेले प्रवासी चित्रालेखात दाखवले आहेत.'],
-    ['फळ', ['आंबा', 'चिकू', 'पेरू', 'संत्री'], 'fruit', 'डझन', 'एका फळविक्रेत्याने आठवड्यात विकलेली फळे (डझन) चित्रालेखात दाखवली आहेत.'],
+    ['खेळ', ['क्रिकेट', 'कबड्डी', 'खो-खो', 'फुटबॉल', 'हॉकी'], 'face', 'विद्यार्थी', 'एका शाळेत कोणता खेळ किती विद्यार्थी खेळतात ते चित्रालेखात दाखवले आहे.', 'Game', ['Cricket', 'Kabaddi', 'Kho-kho', 'Football', 'Hockey'], 'students', 'The pictograph shows how many students of a school play each game.'],
+    ['वाद्य', ['तबला', 'हार्मोनियम', 'बासरी', 'गिटार'], 'face', 'विद्यार्थी', 'संगीत वर्गात वाद्य शिकणारे विद्यार्थी चित्रालेखात दाखवले आहेत.', 'Instrument', ['Tabla', 'Harmonium', 'Flute', 'Guitar'], 'students', 'The pictograph shows the students learning each instrument in a music class.'],
+    ['शाळा', ['ज्ञानदा विद्यालय', 'विद्यानिकेतन', 'जि.प. शाळा', 'साधना विद्यालय'], 'tree', 'झाडे', 'वृक्षारोपण कार्यक्रमात शाळांनी लावलेली झाडे चित्रालेखात दाखवली आहेत.', 'School', ['Dnyanada Vidyalaya', 'Vidyaniketan', 'Z.P. School', 'Sadhana Vidyalaya'], 'trees', 'The pictograph shows the trees planted by schools in a tree-planting programme.'],
+    ['रेशनकार्ड', ['पांढरे', 'पिवळे', 'केशरी'], 'house', 'घरे', 'एका गावात कोणत्या रंगाचे रेशनकार्ड किती घरांकडे आहे ते चित्रालेखात दाखवले आहे.', 'Ration card', ['White', 'Yellow', 'Saffron'], 'houses', 'The pictograph shows how many houses in a village have each colour of ration card.'],
+    ['वार', ['सोमवार', 'मंगळवार', 'बुधवार', 'गुरुवार', 'शुक्रवार'], 'book', 'पुस्तके', 'वाचनालयातून दररोज दिलेली पुस्तके चित्रालेखात दाखवली आहेत.', 'Day', ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], 'books', 'The pictograph shows the books given out by a library each day.'],
+    ['शेतकरी', ['रामराव', 'सुदाम', 'गणपत', 'बाळू'], 'sack', 'पोती', 'शेतकऱ्यांनी बाजारात विकलेली धान्याची पोती चित्रालेखात दाखवली आहेत.', 'Farmer', ['Ramrao', 'Sudam', 'Ganpat', 'Balu'], 'sacks', 'The pictograph shows the sacks of grain the farmers sold in the market.'],
+    ['गाव', ['शिरूर', 'वडगाव', 'पिंपळगाव', 'नांदगाव', 'केळगाव'], 'bus', 'प्रवासी', 'एका दिवसात प्रत्येक गावातून एस.टी.ने गेलेले प्रवासी चित्रालेखात दाखवले आहेत.', 'Village', ['Shirur', 'Vadgaon', 'Pimpalgaon', 'Nandgaon', 'Kelgaon'], 'passengers', 'The pictograph shows the passengers who travelled by S.T. bus from each village in a day.'],
+    ['फळ', ['आंबा', 'चिकू', 'पेरू', 'संत्री'], 'fruit', 'डझन', 'एका फळविक्रेत्याने आठवड्यात विकलेली फळे (डझन) चित्रालेखात दाखवली आहेत.', 'Fruit', ['Mango', 'Chikoo', 'Guava', 'Orange'], 'dozens', 'The pictograph shows the fruits (in dozens) a fruit seller sold in a week.'],
   ];
   function pictoSvg(title, cats, icon, what, n, sc) {
     const LW = 136, RH = 30, IW = 24, cols = Math.max(...n.map(Math.ceil)), W = LW + cols * IW + 20, H = (cats.length + 1) * RH + 40;
@@ -204,35 +205,36 @@
       if (n[i] > full) { const x = LW + 14 + full * IW, id = 'h' + i + Math.round(x); b += `<clipPath id="${id}"><rect x="${x - 12}" y="${y}" width="12" height="${RH}"/></clipPath><g clip-path="url(#${id})">${ICON[icon](x, y + RH / 2)}</g>`; }
     });
     const sy = (cats.length + 1) * RH + 24;
-    b += `<text x="4" y="${sy}" font-size="13" ${FONT}>प्रमाण: 1</text>${ICON[icon](72, sy - 5)}<text x="86" y="${sy}" font-size="13" ${FONT}>= ${sc} ${what}</text>`;
+    b += `<text x="4" y="${sy}" font-size="13" ${FONT}>${t('प्रमाण', 'Scale')}: 1</text>${ICON[icon](72, sy - 5)}<text x="86" y="${sy}" font-size="13" ${FONT}>= ${sc} ${what}</text>`;
     return svg(W, H, b);
   }
   T.pictoPair = { name: 'चित्रालेख — एका चित्रालेखावर 2 प्रश्न', gen(R, L, g7) {
     L = L || 2;
-    const [title, cats0, icon, what, intro] = R.pick(PICT), cats = R.shuffle(cats0).slice(0, R.ri(Math.min(4, cats0.length), cats0.length));
+    const PK = R.pick(PICT), [, cats0, icon, whatMr] = PK, ix = R.shuffle([...cats0.keys()]).slice(0, R.ri(Math.min(4, cats0.length), cats0.length));
+    const title = t(PK[0], PK[5]), cats = ix.map(k => t(cats0[k], PK[6][k])), what = t(whatMr, PK[7]), intro = t(PK[4], PK[8]);
     // प्रमाण that fits the story (no 3,500 students in a music class): easy → the first ones
-    const SC = { 'विद्यार्थी': [2, 5, 10, 20, 25, 50], 'झाडे': [5, 10, 20, 25, 50, 100], 'घरे': [5, 10, 20, 50, 100], 'पुस्तके': [2, 5, 10, 20], 'पोती': [2, 5, 10, 20, 25], 'प्रवासी': [5, 10, 20, 25, 50], 'डझन': [2, 5, 10, 20] }[what];
+    const SC = { 'विद्यार्थी': [2, 5, 10, 20, 25, 50], 'झाडे': [5, 10, 20, 25, 50, 100], 'घरे': [5, 10, 20, 50, 100], 'पुस्तके': [2, 5, 10, 20], 'पोती': [2, 5, 10, 20, 25], 'प्रवासी': [5, 10, 20, 25, 50], 'डझन': [2, 5, 10, 20] }[whatMr];
     const sc = R.pick(L === 1 && !g7 ? SC.slice(0, 3) : L === 2 ? SC.slice(1, 5) : SC.slice(2));
     const half = L >= 2 && sc % 2 === 0 && R.r() < 0.5;   // अर्धे चित्र = अर्धी संख्या
     const n = cats.map(() => R.ri(1, 7) + (half && R.r() < 0.4 ? 0.5 : 0));
     if (new Set(n).size < n.length) return null;
     const fig = pictoSvg(title, cats, icon, what, n, sc), v = i => n[i] * sc, tot = n.reduce((a, b) => a + b, 0) * sc;
-    const pic = x => (x % 1 ? `${Math.floor(x)} पूर्ण व 1 अर्धे` : x) + ' चित्रे';
+    const pic = x => x % 1 ? t(`${Math.floor(x)} पूर्ण व 1 अर्धे चित्रे`, `${Math.floor(x)} full and 1 half pictures`) : t(`${x} चित्रे`, `${x} pictures`);
     const hi = n.indexOf(Math.max(...n)), lo = n.indexOf(Math.min(...n));
     const [i, j] = R.shuffle([...cats.keys()]).slice(0, 2);
     const k4 = cats.length >= 4 ? R.shuffle([...cats.keys()]).slice(0, 4) : null;
-    const halfNote = half ? ` (अर्धे चित्र = ${sc / 2} ${what})` : '';
+    const halfNote = half ? t(` (अर्धे चित्र = ${sc / 2} ${what})`, ` (half picture = ${sc / 2} ${what})`) : '';
     const Q = {
-      row: () => mk(R, { q: `${intro} "${cats[i]}" साठी किती ${what} आहेत?${halfNote}`, a: v(i), w: [n[i], v(i) + sc, Math.max(sc, v(i) - sc), Math.floor(n[i]) * sc], steps: [`${pic(n[i])} × ${sc} = ${v(i)}`] }),
-      total: () => mk(R, { q: `${intro} एकूण ${what} किती?`, a: tot, w: [tot / sc, tot + sc, tot - sc, tot + 2 * sc], step: sc, steps: [`एकूण चित्रे = ${n.reduce((a, b) => a + b, 0)}`, `× ${sc} = ${tot}`] }),
-      diff: () => mk(R, { q: `${intro} "${cats[i]}" आणि "${cats[j]}" यांत किती ${what} चा फरक आहे?`, a: Math.abs(v(i) - v(j)), w: [Math.abs(n[i] - n[j]), v(i) + v(j), Math.abs(v(i) - v(j)) + sc], step: sc, steps: [`चित्रांचा फरक = ${Math.abs(n[i] - n[j])}`, `× ${sc} = ${Math.abs(v(i) - v(j))}`] }),
-      times: () => { const p = R.shuffle([...cats.keys()]).find(a => cats.some((_, b) => b !== a && n[a] % n[b] === 0 && n[a] / n[b] >= 2)); if (p === undefined) return null; const q = [...cats.keys()].find(b => b !== p && n[p] % n[b] === 0 && n[p] / n[b] >= 2); const t = n[p] / n[q];
-        return mk(R, { q: `${intro} "${cats[p]}" च्या ${what}, "${cats[q]}" च्या ${what} च्या किती पट आहेत?`, a: t, fmt: x => x + ' पट', w: [t + 1, t - 1 || t + 2, n[p] + n[q], t * 2], steps: [`${v(p)} ÷ ${v(q)} = ${t}`] }); },
-      most: () => mk(R, { q: `${intro} सर्वांत जास्त आणि सर्वांत कमी ${what} यांतील फरक किती?`, a: v(hi) - v(lo), w: [n[hi] - n[lo], v(hi) + v(lo), v(hi)], step: sc, steps: [`जास्त: ${cats[hi]} = ${v(hi)}, कमी: ${cats[lo]} = ${v(lo)}`, `${v(hi)} − ${v(lo)} = ${v(hi) - v(lo)}`] }),
+      row: () => mk(R, { q: t(`${intro} "${cats[i]}" साठी किती ${what} आहेत?${halfNote}`, `${intro} How many ${what} are there for "${cats[i]}"?${halfNote}`), a: v(i), w: [n[i], v(i) + sc, Math.max(sc, v(i) - sc), Math.floor(n[i]) * sc], steps: [`${pic(n[i])} × ${sc} = ${v(i)}`, t('युक्ती: चित्रे मोजा आणि प्रमाणाने गुणा', 'Trick: count the pictures and multiply by the scale')] }),
+      total: () => mk(R, { q: t(`${intro} एकूण ${what} किती?`, `${intro} How many ${what} are there in all?`), a: tot, w: [tot / sc, tot + sc, tot - sc, tot + 2 * sc], step: sc, steps: [t(`एकूण चित्रे = ${n.reduce((a, b) => a + b, 0)}`, `Total pictures = ${n.reduce((a, b) => a + b, 0)}`), `× ${sc} = ${tot}`, t('युक्ती: आधी सगळी चित्रे मोजा, मग एकदाच प्रमाणाने गुणा', 'Trick: first count all the pictures, then multiply by the scale once')] }),
+      diff: () => mk(R, { q: t(`${intro} "${cats[i]}" आणि "${cats[j]}" यांत किती ${what} चा फरक आहे?`, `${intro} What is the difference between the ${what} of "${cats[i]}" and "${cats[j]}"?`), a: Math.abs(v(i) - v(j)), w: [Math.abs(n[i] - n[j]), v(i) + v(j), Math.abs(v(i) - v(j)) + sc], step: sc, steps: [t(`चित्रांचा फरक = ${Math.abs(n[i] - n[j])}`, `Difference in pictures = ${Math.abs(n[i] - n[j])}`), `× ${sc} = ${Math.abs(v(i) - v(j))}`, t('युक्ती: आधी चित्रांचा फरक, मग प्रमाणाने गुणा', 'Trick: first the difference in pictures, then multiply by the scale')] }),
+      times: () => { const p = R.shuffle([...cats.keys()]).find(a => cats.some((_, b) => b !== a && n[a] % n[b] === 0 && n[a] / n[b] >= 2)); if (p === undefined) return null; const q = [...cats.keys()].find(b => b !== p && n[p] % n[b] === 0 && n[p] / n[b] >= 2); const tm2 = n[p] / n[q];
+        return mk(R, { q: t(`${intro} "${cats[p]}" च्या ${what}, "${cats[q]}" च्या ${what} च्या किती पट आहेत?`, `${intro} The ${what} of "${cats[p]}" are how many times the ${what} of "${cats[q]}"?`), a: tm2, fmt: x => t(x + ' पट', x + ' times'), w: [tm2 + 1, tm2 - 1 || tm2 + 2, n[p] + n[q], tm2 * 2], steps: [`${v(p)} ÷ ${v(q)} = ${tm2}`, t('युक्ती: चित्रांची संख्याच भागली तरी चालते', 'Trick: you can simply divide the numbers of pictures')] }); },
+      most: () => mk(R, { q: t(`${intro} सर्वांत जास्त आणि सर्वांत कमी ${what} यांतील फरक किती?`, `${intro} What is the difference between the most and the fewest ${what}?`), a: v(hi) - v(lo), w: [n[hi] - n[lo], v(hi) + v(lo), v(hi)], step: sc, steps: [t(`जास्त: ${cats[hi]} = ${v(hi)}, कमी: ${cats[lo]} = ${v(lo)}`, `Most: ${cats[hi]} = ${v(hi)}, fewest: ${cats[lo]} = ${v(lo)}`), `${v(hi)} − ${v(lo)} = ${v(hi) - v(lo)}`, t('युक्ती: सर्वांत लांब व सर्वांत लहान ओळ शोधा', 'Trick: find the longest and the shortest row')] }),
       four: () => { if (!k4) return null; const [a, b, c, d] = k4, s1 = v(a) + v(b), s2 = v(c) + v(d); if (s1 === s2) return null;
-        return mk(R, { q: `${intro} "${cats[a]}" व "${cats[b]}" यांच्या एकूण ${what}, "${cats[c]}" व "${cats[d]}" यांच्या एकूण ${what} पेक्षा किती ${s1 > s2 ? 'जास्त' : 'कमी'} आहेत?`, a: Math.abs(s1 - s2), w: [Math.abs(s1 - s2) / sc, s1 + s2, Math.abs(s1 - s2) + sc], step: sc,
-          steps: [`${cats[a]} + ${cats[b]} = ${v(a)} + ${v(b)} = ${s1}`, `${cats[c]} + ${cats[d]} = ${v(c)} + ${v(d)} = ${s2}`, `फरक = ${Math.abs(s1 - s2)}`] }); },
-      draw: () => { const add = R.ri(2, 6) * sc; return mk(R, { q: `${intro} "${cats[i]}" मध्ये आणखी ${add} ${what} वाढले तर त्या ओळीत एकूण किती चित्रे काढावी लागतील?`, a: n[i] + add / sc, fmt: x => x + ' चित्रे', w: [add / sc, n[i] + add / sc + 1, (n[i] + add / sc) * sc], steps: [`आधी ${pic(n[i])}`, `${add} ÷ ${sc} = ${add / sc} चित्रे जास्त`, `एकूण ${n[i] + add / sc} चित्रे`] }); },
+        return mk(R, { q: t(`${intro} "${cats[a]}" व "${cats[b]}" यांच्या एकूण ${what}, "${cats[c]}" व "${cats[d]}" यांच्या एकूण ${what} पेक्षा किती ${s1 > s2 ? 'जास्त' : 'कमी'} आहेत?`, `${intro} By how much are the ${what} of "${cats[a]}" and "${cats[b]}" together ${s1 > s2 ? 'more' : 'less'} than those of "${cats[c]}" and "${cats[d]}" together?`), a: Math.abs(s1 - s2), w: [Math.abs(s1 - s2) / sc, s1 + s2, Math.abs(s1 - s2) + sc], step: sc,
+          steps: [`${cats[a]} + ${cats[b]} = ${v(a)} + ${v(b)} = ${s1}`, `${cats[c]} + ${cats[d]} = ${v(c)} + ${v(d)} = ${s2}`, t(`फरक = ${Math.abs(s1 - s2)}`, `Difference = ${Math.abs(s1 - s2)}`), t('युक्ती: दोन्ही जोड्यांची बेरीज वेगळी करा, मग वजा करा', 'Trick: add each pair separately, then subtract')] }); },
+      draw: () => { const add = R.ri(2, 6) * sc; return mk(R, { q: t(`${intro} "${cats[i]}" मध्ये आणखी ${add} ${what} वाढले तर त्या ओळीत एकूण किती चित्रे काढावी लागतील?`, `${intro} If ${add} more ${what} are added to "${cats[i]}", how many pictures will that row have in all?`), a: n[i] + add / sc, fmt: x => t(x + ' चित्रे', x + ' pictures'), w: [add / sc, n[i] + add / sc + 1, (n[i] + add / sc) * sc], steps: [t(`आधी ${pic(n[i])}`, `Before: ${pic(n[i])}`), t(`${add} ÷ ${sc} = ${add / sc} चित्रे जास्त`, `${add} ÷ ${sc} = ${add / sc} more pictures`), t(`एकूण ${n[i] + add / sc} चित्रे`, `In all ${n[i] + add / sc} pictures`), t('युक्ती: वाढलेली संख्या ÷ प्रमाण = वाढलेली चित्रे', 'Trick: added number ÷ scale = added pictures')] }); },
     };
     const order = L === 1 ? [['row', 'total'], ['row', 'diff'], ['total', 'most']] : L === 2 ? [['row', 'diff'], ['total', 'times'], ['most', 'four'], ['row', 'times'], ['diff', 'total']] : [['four', 'times'], ['draw', 'four'], ['times', 'most'], ['draw', 'total']];
     return pairUp(R, fig, Q, order, '📊');
@@ -257,40 +259,42 @@
   const tm = (h, m) => `${h}:${String(m).padStart(2, '0')}`;
   const h12 = x => ((x % 12) + 12) % 12 || 12;
   const addMin = (h, m, d) => { const t = ((h % 12) * 60 + m + d + 720 * 4) % 720; return [h12(Math.floor(t / 60)), t % 60]; };
-  const dur = d => d >= 60 ? `${Math.floor(d / 60)} तास${d % 60 ? ' ' + (d % 60) + ' मिनिटे' : ''}` : d + ' मिनिटे';
-  const sayTime = (h, m) => m === 15 ? `सव्वा ${h}` : m === 30 ? (h === 1 ? 'दीड' : h === 2 ? 'अडीच' : `साडे ${h}`) : m === 45 ? `पावणे ${h12(h + 1)}` : m === 0 ? `${h} वाजले` : tm(h, m);
+  const dur = d => t(d >= 60 ? `${Math.floor(d / 60)} तास${d % 60 ? ' ' + (d % 60) + ' मिनिटे' : ''}` : d + ' मिनिटे', d >= 60 ? `${Math.floor(d / 60)} ${Math.floor(d / 60) === 1 ? 'hour' : 'hours'}${d % 60 ? ' ' + (d % 60) + ' minutes' : ''}` : d + ' minutes');
+  const sayTime = (h, m) => t(m === 15 ? `सव्वा ${h}` : m === 30 ? (h === 1 ? 'दीड' : h === 2 ? 'अडीच' : `साडे ${h}`) : m === 45 ? `पावणे ${h12(h + 1)}` : m === 0 ? `${h} वाजले` : tm(h, m),
+    m === 15 ? `quarter past ${h}` : m === 30 ? `half past ${h}` : m === 45 ? `quarter to ${h12(h + 1)}` : m === 0 ? `${h} o'clock` : tm(h, m));
   T.clockPair = { name: 'घड्याळ — वेगवेगळी घड्याळे, एका आकृतीवर 2 प्रश्न', gen(R, L, g7) {
     L = L || 2;
     const style = R.pick(L === 1 ? ['arabic', 'arabic', 'roman'] : ['arabic', 'roman', 'quarter', 'ticks']);
     const step = L === 1 && !g7 ? 15 : 5;
     const h = R.ri(1, 12), m = R.ri(0, 59 / step | 0) * step;
-    const part = R.pick(h >= 6 && h <= 11 ? ['सकाळी'] : h === 12 || h <= 4 ? ['दुपारी'] : ['संध्याकाळी']);
+    const part = R.pick(h >= 6 && h <= 11 ? ['सकाळी'] : h === 12 || h <= 4 ? ['दुपारी'] : ['संध्याकाळी']), partW = t(part, { 'सकाळी': 'morning', 'दुपारी': 'afternoon', 'संध्याकाळी': 'evening' }[part]);
     const pm = part !== 'सकाळी' && !(part === 'दुपारी' && h === 12) ? 12 : 0;
     const two = L >= 2 && R.r() < 0.5;
-    const [who, f] = R.pick([['रिया', 1], ['समीर', 0], ['आर्यन', 0], ['सई', 1], ['ओम', 0], ['प्राची', 1]]);
+    const [whoMr, f, whoEn] = R.pick([['रिया', 1, 'Riya'], ['समीर', 0, 'Sameer'], ['आर्यन', 0, 'Aryan'], ['सई', 1, 'Sai'], ['ओम', 0, 'Om'], ['प्राची', 1, 'Prachi']]), who = t(whoMr, whoEn), pron = f ? 'she' : 'he';
     const g = (a, b) => f ? a : b;
-    const act = R.pick([[`अभ्यासाला ${g('बसली', 'बसला')}`, 'अभ्यास संपवला'], [`शाळेत ${g('पोहोचली', 'पोहोचला')}`, 'शाळा सुटली'], [`बागेत खेळायला ${g('गेली', 'गेला')}`, `घरी परत ${g('आली', 'आला')}`], ['प्रवास सुरू केला', `गावाला ${g('पोहोचली', 'पोहोचला')}`]]);
+    const act = R.pick([[`अभ्यासाला ${g('बसली', 'बसला')}`, 'अभ्यास संपवला', 'sat down to study', `${pron} finished studying`], [`शाळेत ${g('पोहोचली', 'पोहोचला')}`, 'शाळा सुटली', 'reached school', 'school got over'], [`बागेत खेळायला ${g('गेली', 'गेला')}`, `घरी परत ${g('आली', 'आला')}`, 'went to play in the garden', `${pron} came back home`], ['प्रवास सुरू केला', `गावाला ${g('पोहोचली', 'पोहोचला')}`, 'started a journey', `${pron} reached the village`]]);
     const d = two ? R.ri(L === 2 ? 3 : 5, L === 2 ? 30 : 60) * 5 : 0, [h2, m2] = addMin(h, m, d);
     const sw = (hh, mm) => mm % 5 === 0 && mm / 5 >= 1 && mm / 5 <= 12 ? tm(mm / 5, (hh % 12) * 5) : tm(h12(hh + 1), mm);   // काटे उलटे वाचले
     let fig, intro;
-    if (two) { fig = svg(340, 180, clockFace(80, 76, h, m, style, 'सुरुवात') + clockFace(255, 76, h2, m2, style, 'शेवट')); intro = `${who} ${part} ${act[0]} ती वेळ पहिल्या घड्याळात आणि ${act[1]} ती वेळ दुसऱ्या घड्याळात दाखवली आहे.`; }
-    else { fig = svg(160, 160, clockFace(80, 80, h, m, style)); intro = `आकृतीतील घड्याळ ${part}ची वेळ दाखवते.`; }
+    if (two) { fig = svg(340, 180, clockFace(80, 76, h, m, style, t('सुरुवात', 'Start')) + clockFace(255, 76, h2, m2, style, t('शेवट', 'End'))); intro = t(`${who} ${part} ${act[0]} ती वेळ पहिल्या घड्याळात आणि ${act[1]} ती वेळ दुसऱ्या घड्याळात दाखवली आहे.`, `The first clock shows the time when ${who} ${act[2]} in the ${partW}, and the second clock shows the time when ${act[3]}.`); }
+    else { fig = svg(160, 160, clockFace(80, 80, h, m, style)); intro = t(`आकृतीतील घड्याळ ${part}ची वेळ दाखवते.`, `The clock in the figure shows a time in the ${partW}.`); }
     const after = R.pick([20, 25, 35, 40, 45, 50, 70, 85, 95]), before = R.pick([10, 20, 25, 35, 40, 55]);
     const [ah, am] = addMin(h, m, after), [bh, bm] = addMin(h, m, -before);
-    const angle = m === 0 ? ({ 3: 'काटकोन', 9: 'काटकोन', 6: 'सरळकोन', 12: 'शून्य कोन (काटे एकावर एक)' })[h] || ([1, 2, 10, 11].includes(h) ? 'लघुकोन' : 'विशालकोन') : null;
+    const AN = k => t({ r: 'काटकोन', s: 'सरळकोन', z: 'शून्य कोन (काटे एकावर एक)', a: 'लघुकोन', o: 'विशालकोन' }[k], { r: 'right angle', s: 'straight angle', z: 'zero angle (hands one on the other)', a: 'acute angle', o: 'obtuse angle' }[k]);
+    const angle = m === 0 ? AN(({ 3: 'r', 9: 'r', 6: 's', 12: 'z' })[h] || ([1, 2, 10, 11].includes(h) ? 'a' : 'o')) : null;
     const Q = {
-      read: () => mk(R, { q: `${intro} घड्याळात किती वाजले आहेत?`, a: m % 15 === 0 && L === 1 ? sayTime(h, m) : tm(h, m), w: m % 15 === 0 && L === 1 ? [sayTime(h12(h + 1), m), sayTime(h, (m + 30) % 60), sayTime(h12(h - 1), m), `${h} वाजले`] : [sw(h, m), tm(h12(h + 1), m), tm(h, (m + 30) % 60), tm(h12(h - 1), m)],
-        steps: ['लहान काटा = तास, मोठा काटा = मिनिटे', `मोठा काटा ${m / 5 || 12} वर → ${m} मिनिटे`, `उत्तर: ${tm(h, m)}`] }),
-      after: () => mk(R, { q: `${two ? 'पहिल्या घड्याळातल्या वेळेनंतर' : intro + ' या वेळेनंतर'} ${dur(after)}नी किती वाजतील?`, a: tm(ah, am), w: [tm(h12(ah + 1), am), tm(ah, (am + 10) % 60), tm(h12(ah - 1), am), tm(...addMin(h, m, -after))], steps: [`${tm(h, m)} + ${dur(after)} = ${tm(ah, am)}`] }),
-      before: () => mk(R, { q: `${intro} ${dur(before)}पूर्वी किती वाजले होते?`, a: tm(bh, bm), w: [tm(...addMin(h, m, before)), tm(h12(bh - 1), bm), tm(bh, (bm + 10) % 60)], steps: [`${tm(h, m)} − ${dur(before)} = ${tm(bh, bm)}`] }),
-      h24: () => mk(R, { q: `${intro} ही वेळ 24 तासांच्या पद्धतीने कशी लिहाल?`, a: tm(h + pm === 24 ? 12 : h + pm, m).padStart(5, '0'), w: [tm(h, m).padStart(5, '0'), tm((h + 12) % 24, m).padStart(5, '0'), tm(h + pm + 1 > 23 ? 1 : h + pm + 1, m).padStart(5, '0'), tm(h + pm === 24 ? 12 : h + pm, (m + 30) % 60).padStart(5, '0')],
-        steps: [part === 'सकाळी' || h === 12 ? 'म.पू. (सकाळ) आणि दुपारचे 12 तसेच लिहितात' : `म.उ. वेळेत 12 मिळवा: ${h} + 12 = ${h + 12}`, `उत्तर: ${tm(h + pm === 24 ? 12 : h + pm, m).padStart(5, '0')}`] }),
-      toHour: () => m && mk(R, { q: `${intro} पुढचा पूर्ण तास (${h12(h + 1)} वाजायला) किती मिनिटे बाकी आहेत?`, a: 60 - m, fmt: v => v + ' मिनिटे', w: [m, 60 - m + 5, Math.abs(60 - m - 5) || 55], steps: [`60 − ${m} = ${60 - m} मिनिटे`] }),
-      angle: () => angle && mk(R, { q: `${intro} दोन्ही काट्यांमध्ये कोणत्या प्रकारचा कोन झाला आहे?`, a: angle, w: ['काटकोन', 'लघुकोन', 'विशालकोन', 'सरळकोन'], steps: ['3 किंवा 9 वाजता काटकोन, 6 वाजता सरळकोन', `${h} वाजता: ${angle}`] }),
-      dur: () => two && mk(R, { q: `${intro} यासाठी किती वेळ लागला?`, a: dur(d), w: [dur(d + 60), dur(Math.abs(d - 5) || d + 10), dur(d + 5), dur(Math.max(5, 60 - d % 60) + Math.floor(d / 60) * 60)], steps: [`${tm(h, m)} ते ${tm(h2, m2)}`, `= ${dur(d)}`] }),
-      end: () => two && mk(R, { q: `${intro} शेवटची वेळ 24 तासांच्या पद्धतीने कोणती?`, a: (() => { const t = (h + pm) * 60 + m + d; return tm(Math.floor(t / 60) % 24, t % 60).padStart(5, '0'); })(),
-        w: [tm(h2, m2).padStart(5, '0'), tm((h2 + 11) % 24 || 12, m2).padStart(5, '0'), tm(h2, (m2 + 5) % 60).padStart(5, '0')], steps: [`सुरुवात ${tm(h, m)} + ${dur(d)}`, 'दुपारी 12 नंतरच्या वेळेत 12 मिळवा'] }),
-      half: () => two && mk(R, { q: `${intro} ${who}ने अर्धा तास आधी सुरुवात केली असती तर किती वेळ लागला असता?`, a: dur(d + 30), w: [dur(d), dur(Math.max(5, d - 30)), dur(d + 60)], steps: [`आधीचा वेळ ${dur(d)}`, `+ 30 मिनिटे = ${dur(d + 30)}`] }),
+      read: () => mk(R, { q: t(`${intro} घड्याळात किती वाजले आहेत?`, `${intro} What time does the clock show?`), a: m % 15 === 0 && L === 1 ? sayTime(h, m) : tm(h, m), w: m % 15 === 0 && L === 1 ? [sayTime(h12(h + 1), m), sayTime(h, (m + 30) % 60), sayTime(h12(h - 1), m), t(`${h} वाजले`, `${h} o'clock`)] : [sw(h, m), tm(h12(h + 1), m), tm(h, (m + 30) % 60), tm(h12(h - 1), m)],
+        steps: [t('लहान काटा = तास, मोठा काटा = मिनिटे', 'Short hand = hours, long hand = minutes'), t(`मोठा काटा ${m / 5 || 12} वर → ${m} मिनिटे`, `The long hand is on ${m / 5 || 12} → ${m} minutes`), t(`उत्तर: ${tm(h, m)}`, `Answer: ${tm(h, m)}`), t('युक्ती: मोठ्या काट्याचा आकडा × 5 = मिनिटे', 'Trick: the number at the long hand × 5 = minutes')] }),
+      after: () => mk(R, { q: t(`${two ? 'पहिल्या घड्याळातल्या वेळेनंतर' : intro + ' या वेळेनंतर'} ${dur(after)}नी किती वाजतील?`, two ? `What will the time be ${dur(after)} after the time on the first clock?` : `${intro} What will the time be ${dur(after)} after this time?`), a: tm(ah, am), w: [tm(h12(ah + 1), am), tm(ah, (am + 10) % 60), tm(h12(ah - 1), am), tm(...addMin(h, m, -after))], steps: [`${tm(h, m)} + ${dur(after)} = ${tm(ah, am)}`, t('युक्ती: आधी तास मिळवा, मग मिनिटे; 60 मिनिटे झाली की 1 तास', 'Trick: add the hours first, then the minutes; 60 minutes make 1 hour')] }),
+      before: () => mk(R, { q: t(`${intro} ${dur(before)}पूर्वी किती वाजले होते?`, `${intro} What was the time ${dur(before)} before it?`), a: tm(bh, bm), w: [tm(...addMin(h, m, before)), tm(h12(bh - 1), bm), tm(bh, (bm + 10) % 60)], steps: [`${tm(h, m)} − ${dur(before)} = ${tm(bh, bm)}`, t('युक्ती: मिनिटे कमी पडली तर 1 तास = 60 मिनिटे उसने घ्या', 'Trick: if the minutes are not enough, borrow 1 hour = 60 minutes')] }),
+      h24: () => mk(R, { q: t(`${intro} ही वेळ 24 तासांच्या पद्धतीने कशी लिहाल?`, `${intro} How will you write this time in the 24-hour clock?`), a: tm(h + pm === 24 ? 12 : h + pm, m).padStart(5, '0'), w: [tm(h, m).padStart(5, '0'), tm((h + 12) % 24, m).padStart(5, '0'), tm(h + pm + 1 > 23 ? 1 : h + pm + 1, m).padStart(5, '0'), tm(h + pm === 24 ? 12 : h + pm, (m + 30) % 60).padStart(5, '0')],
+        steps: [part === 'सकाळी' || h === 12 ? t('म.पू. (सकाळ) आणि दुपारचे 12 तसेच लिहितात', 'a.m. times (morning) and 12 noon are written as they are') : t(`म.उ. वेळेत 12 मिळवा: ${h} + 12 = ${h + 12}`, `Add 12 to a p.m. time: ${h} + 12 = ${h + 12}`), t(`उत्तर: ${tm(h + pm === 24 ? 12 : h + pm, m).padStart(5, '0')}`, `Answer: ${tm(h + pm === 24 ? 12 : h + pm, m).padStart(5, '0')}`), t('युक्ती: दुपारी 1 नंतरच्या वेळेत 12 मिळवा', 'Trick: after 1 p.m., add 12')] }),
+      toHour: () => m && mk(R, { q: t(`${intro} पुढचा पूर्ण तास (${h12(h + 1)} वाजायला) किती मिनिटे बाकी आहेत?`, `${intro} How many minutes are left for the next full hour (${h12(h + 1)} o'clock)?`), a: 60 - m, fmt: v => t(v + ' मिनिटे', v + ' minutes'), w: [m, 60 - m + 5, Math.abs(60 - m - 5) || 55], steps: [t(`60 − ${m} = ${60 - m} मिनिटे`, `60 − ${m} = ${60 - m} minutes`), t('युक्ती: एका तासात 60 मिनिटे', 'Trick: an hour has 60 minutes')] }),
+      angle: () => angle && mk(R, { q: t(`${intro} दोन्ही काट्यांमध्ये कोणत्या प्रकारचा कोन झाला आहे?`, `${intro} What type of angle do the two hands make?`), a: angle, w: ['r', 'a', 'o', 's'].map(AN), steps: [t('3 किंवा 9 वाजता काटकोन, 6 वाजता सरळकोन', 'At 3 or 9 o\'clock a right angle, at 6 o\'clock a straight angle'), t(`${h} वाजता: ${angle}`, `At ${h} o'clock: ${angle}`), t('युक्ती: 3 अंकांचे अंतर = काटकोन', 'Trick: 3 numbers apart = right angle')] }),
+      dur: () => two && mk(R, { q: t(`${intro} यासाठी किती वेळ लागला?`, `${intro} How long did it take?`), a: dur(d), w: [dur(d + 60), dur(Math.abs(d - 5) || d + 10), dur(d + 5), dur(Math.max(5, 60 - d % 60) + Math.floor(d / 60) * 60)], steps: [t(`${tm(h, m)} ते ${tm(h2, m2)}`, `${tm(h, m)} to ${tm(h2, m2)}`), `= ${dur(d)}`, t('युक्ती: पुढच्या पूर्ण तासापर्यंत मोजा, मग उरलेले', 'Trick: count up to the next full hour, then the rest')] }),
+      end: () => two && mk(R, { q: t(`${intro} शेवटची वेळ 24 तासांच्या पद्धतीने कोणती?`, `${intro} What is the end time in the 24-hour clock?`), a: (() => { const t = (h + pm) * 60 + m + d; return tm(Math.floor(t / 60) % 24, t % 60).padStart(5, '0'); })(),
+        w: [tm(h2, m2).padStart(5, '0'), tm((h2 + 11) % 24 || 12, m2).padStart(5, '0'), tm(h2, (m2 + 5) % 60).padStart(5, '0')], steps: [t(`सुरुवात ${tm(h, m)} + ${dur(d)}`, `Start ${tm(h, m)} + ${dur(d)}`), t('युक्ती: दुपारी 12 नंतरच्या वेळेत 12 मिळवा', 'Trick: add 12 to a time after 12 noon')] }),
+      half: () => two && mk(R, { q: t(`${intro} ${who}ने अर्धा तास आधी सुरुवात केली असती तर किती वेळ लागला असता?`, `${intro} If ${who} had started half an hour earlier, how long would it have taken?`), a: dur(d + 30), w: [dur(d), dur(Math.max(5, d - 30)), dur(d + 60)], steps: [t(`आधीचा वेळ ${dur(d)}`, `Time before: ${dur(d)}`), t(`+ 30 मिनिटे = ${dur(d + 30)}`, `+ 30 minutes = ${dur(d + 30)}`), t('युक्ती: लवकर सुरुवात = जास्त वेळ', 'Trick: an earlier start = a longer time')] }),
     };
     const order = two ? (L === 2 ? [['read', 'dur'], ['dur', 'after'], ['read', 'end']] : [['dur', 'end'], ['dur', 'half'], ['end', 'half']])
       : L === 1 ? [['read', 'after'], ['read', 'toHour'], ['read', 'angle']] : [['read', 'h24'], ['after', 'before'], ['h24', 'toHour'], ['read', 'angle'], ['before', 'h24']];
@@ -352,7 +356,7 @@
   T.circlePair = { name: 'वर्तुळ — केंद्र, त्रिज्या, व्यास, जीवा, आयतातील वर्तुळे, एककेंद्री वर्तुळे (2 प्रश्न)', gen(R, L, g7) {
     L = L || 2;
     const kind = R.pick(L === 1 ? ['parts', 'parts', 'box'] : g7 ? ['parts', 'box', 'box', 'ring'] : ['parts', 'parts', 'box', 'ring']);
-    const cm = v => nf(v) + ' सेमी', cm2 = v => nf(v) + ' चौसेमी', rx = x => 'रेख ' + x;
+    const CM = t(' सेमी', ' cm'), cm = v => nf(v) + CM, cm2 = v => nf(v) + t(' चौसेमी', ' sq.cm'), rx = x => t('रेख ', 'seg ') + x;
     if (kind === 'parts') {
       const f = circleParts(R, L, g7); if (!f) return null;
       const rad = g7 ? R.ri(3, 21) : R.ri(L === 1 ? 2 : 3, L === 1 ? 9 : 15), c = R.ri(rad + 1, 2 * rad - 1);
@@ -362,25 +366,25 @@
       f.ang.forEach(a => { const p = f.P(a, 1), q = f.P(a, 1.16); b += dot(p[0], p[1]) + lbl(q[0], q[1] + 5, f.nameOf.get(a)); });
       [...f.inP, ...f.outP].forEach(([n, p]) => { b += dot(p[0], p[1]) + lbl(p[0] + 11, p[1] - 6, n); });
       b += dot(f.C[0], f.C[1]) + lbl(f.ol[0], f.ol[1], f.O);
-      b += sideLbl(ra, rb, rad + ' सेमी', null);
-      if (L === 3) b += sideLbl(f.segs[3][3], f.segs[3][4], c + ' सेमी', f.C);
+      b += sideLbl(ra, rb, rad + CM, null);
+      if (L === 3) b += sideLbl(f.segs[3][3], f.segs[3][4], c + CM, f.C);
       const fig = svg(300, 262, b);
       const diam = rx(f.segs[0][0] + f.segs[0][1]), radN = f.segs.filter(s => s[2] === 'rad').map(s => rx(s[0] + s[1])), chN = f.segs.filter(s => s[2] === 'chord').map(s => rx(s[0] + s[1]));
       const onN = f.ang.length, X = f.nameOf.get(f.r1), Y = f.nameOf.get(f.r2), D1 = f.segs[0][0], D2 = f.segs[0][1];
-      const intro = `आकृतीत ${f.O} हे वर्तुळाचे केंद्र आहे आणि ${f.O}${X} = ${rad} सेमी.`;
+      const intro = t(`आकृतीत ${f.O} हे वर्तुळाचे केंद्र आहे आणि ${f.O}${X} = ${rad} सेमी.`, `In the figure, ${f.O} is the centre of the circle and ${f.O}${X} = ${rad} cm.`);
       const Q = {
-        diam: () => mk(R, { q: `${intro} आकृतीतील वर्तुळाचा व्यास कोणता?`, a: diam, w: [...radN, ...chN], steps: ['व्यास = केंद्रातून जाणारी, वर्तुळावरील दोन बिंदूंना जोडणारी जीवा', `${diam} केंद्र ${f.O} मधून जातो`] }),
-        radius: () => mk(R, { q: `${intro} खालीलपैकी कोणता रेषाखंड वर्तुळाची त्रिज्या आहे?`, a: radN[1], w: [diam, ...chN], steps: ['त्रिज्या = केंद्र आणि वर्तुळावरील बिंदू जोडणारा रेषाखंड', `${radN[1]}: केंद्र ${f.O} ते वर्तुळावरील बिंदू`] }),
-        chord: () => mk(R, { q: `${intro} खालीलपैकी कोणता रेषाखंड जीवा आहे पण व्यास नाही?`, a: chN[R.ri(0, 1)], w: [diam, ...radN], steps: ['जीवा = वर्तुळावरील कोणतेही दोन बिंदू जोडणारा रेषाखंड', 'जी जीवा केंद्रातून जात नाही ती व्यास नाही', 'त्रिज्येचे एक टोक केंद्रात असते — ती जीवा नाही'] }),
-        countOn: () => mk(R, { q: `${intro} आकृतीत किती बिंदू वर्तुळावर आहेत?`, a: onN, w: [onN + f.inP.length + f.outP.length + 1, onN - 1, onN + f.outP.length, onN + 1], steps: [`वर्तुळावरचे बिंदू: ${f.ang.map(a => f.nameOf.get(a)).join(', ')}`, `एकूण ${onN} (केंद्र आणि आत-बाहेरचे बिंदू मोजायचे नाहीत)`] }),
-        outside: () => mk(R, { q: `${intro} खालीलपैकी कोणता बिंदू वर्तुळाच्या बाह्यभागात आहे?`, a: f.outP[0][0], w: [f.inP[0][0], f.O, D1, X], steps: ['केंद्रापासूनचे अंतर त्रिज्येपेक्षा जास्त → बाह्यभाग', `${f.outP[0][0]} वर्तुळाच्या बाहेर आहे`] }),
-        countIn: () => mk(R, { q: `${intro} केंद्र सोडून वर्तुळाच्या अंतर्भागात किती बिंदू आहेत?`, a: f.inP.length, w: [f.inP.length + 1, f.inP.length + f.outP.length + 1, onN, f.inP.length + 2], steps: [`अंतर्भागातील बिंदू: ${f.inP.map(x => x[0]).join(', ')}`, 'वर्तुळावरचे बिंदू अंतर्भागात मोजत नाहीत'] }),
-        diamLen: () => mk(R, { q: `${intro} तर ${diam} ची लांबी किती?`, a: 2 * rad, fmt: cm, w: [rad, 4 * rad, rad + 2, 3 * rad], steps: ['व्यास = 2 × त्रिज्या', `2 × ${rad} = ${2 * rad} सेमी`] }),
-        countRadii: () => mk(R, { q: `${intro} आकृतीत एकूण किती त्रिज्या दिसतात?`, a: 4, w: [2, 3, 5, 6], steps: [`${radN.join(', ')} — 2 त्रिज्या`, `व्यासाचे दोन भाग ${f.O}${D1} आणि ${f.O}${D2} याही त्रिज्या`, 'एकूण 4'] }),
-        sumRad: () => mk(R, { q: `${intro} तर ${f.O}${D1} + ${f.O}${X} + ${f.O}${Y} + ${D1}${D2} = किती?`, a: 5 * rad, fmt: cm, step: rad, w: [4 * rad, 3 * rad, 6 * rad], steps: [`त्रिज्या ${f.O}${D1}, ${f.O}${X}, ${f.O}${Y} = प्रत्येकी ${rad}`, `व्यास ${D1}${D2} = ${2 * rad}`, `${rad} × 3 + ${2 * rad} = ${5 * rad} सेमी`] }),
+        diam: () => mk(R, { q: t(`${intro} आकृतीतील वर्तुळाचा व्यास कोणता?`, `${intro} Which is a diameter of the circle in the figure?`), a: diam, w: [...radN, ...chN], steps: [t('युक्ती: व्यास = केंद्रातून जाणारी, वर्तुळावरील दोन बिंदूंना जोडणारी जीवा', 'Trick: a diameter = a chord through the centre, joining two points on the circle'), t(`${diam} केंद्र ${f.O} मधून जातो`, `${diam} passes through the centre ${f.O}`)] }),
+        radius: () => mk(R, { q: t(`${intro} खालीलपैकी कोणता रेषाखंड वर्तुळाची त्रिज्या आहे?`, `${intro} Which of the following segments is a radius of the circle?`), a: radN[1], w: [diam, ...chN], steps: [t('युक्ती: त्रिज्या = केंद्र आणि वर्तुळावरील बिंदू जोडणारा रेषाखंड', 'Trick: a radius = the segment joining the centre and a point on the circle'), t(`${radN[1]}: केंद्र ${f.O} ते वर्तुळावरील बिंदू`, `${radN[1]}: from the centre ${f.O} to a point on the circle`)] }),
+        chord: () => mk(R, { q: t(`${intro} खालीलपैकी कोणता रेषाखंड जीवा आहे पण व्यास नाही?`, `${intro} Which of the following segments is a chord but not a diameter?`), a: chN[R.ri(0, 1)], w: [diam, ...radN], steps: [t('युक्ती: जीवा = वर्तुळावरील कोणतेही दोन बिंदू जोडणारा रेषाखंड', 'Trick: a chord = a segment joining any two points on the circle'), t('जी जीवा केंद्रातून जात नाही ती व्यास नाही', 'A chord that does not pass through the centre is not a diameter'), t('त्रिज्येचे एक टोक केंद्रात असते — ती जीवा नाही', 'One end of a radius is at the centre — it is not a chord')] }),
+        countOn: () => mk(R, { q: t(`${intro} आकृतीत किती बिंदू वर्तुळावर आहेत?`, `${intro} How many points in the figure lie on the circle?`), a: onN, w: [onN + f.inP.length + f.outP.length + 1, onN - 1, onN + f.outP.length, onN + 1], steps: [t(`वर्तुळावरचे बिंदू: ${f.ang.map(a => f.nameOf.get(a)).join(', ')}`, `Points on the circle: ${f.ang.map(a => f.nameOf.get(a)).join(', ')}`), t(`एकूण ${onN} (केंद्र आणि आत-बाहेरचे बिंदू मोजायचे नाहीत)`, `In all ${onN} (do not count the centre and the points inside or outside)`), t('युक्ती: फक्त वर्तुळाच्या रेषेवर बसलेले बिंदू मोजा', 'Trick: count only the points sitting on the circle line')] }),
+        outside: () => mk(R, { q: t(`${intro} खालीलपैकी कोणता बिंदू वर्तुळाच्या बाह्यभागात आहे?`, `${intro} Which of the following points lies in the exterior of the circle?`), a: f.outP[0][0], w: [f.inP[0][0], f.O, D1, X], steps: [t('युक्ती: केंद्रापासूनचे अंतर त्रिज्येपेक्षा जास्त → बाह्यभाग', 'Trick: distance from the centre more than the radius → exterior'), t(`${f.outP[0][0]} वर्तुळाच्या बाहेर आहे`, `${f.outP[0][0]} is outside the circle`)] }),
+        countIn: () => mk(R, { q: t(`${intro} केंद्र सोडून वर्तुळाच्या अंतर्भागात किती बिंदू आहेत?`, `${intro} Leaving out the centre, how many points lie in the interior of the circle?`), a: f.inP.length, w: [f.inP.length + 1, f.inP.length + f.outP.length + 1, onN, f.inP.length + 2], steps: [t(`अंतर्भागातील बिंदू: ${f.inP.map(x => x[0]).join(', ')}`, `Points in the interior: ${f.inP.map(x => x[0]).join(', ')}`), t('युक्ती: वर्तुळावरचे बिंदू अंतर्भागात मोजत नाहीत', 'Trick: points on the circle are not in the interior')] }),
+        diamLen: () => mk(R, { q: t(`${intro} तर ${diam} ची लांबी किती?`, `${intro} What is the length of ${diam}?`), a: 2 * rad, fmt: cm, w: [rad, 4 * rad, rad + 2, 3 * rad], steps: [t('युक्ती: व्यास = 2 × त्रिज्या', 'Trick: diameter = 2 × radius'), `2 × ${rad} = ${2 * rad}${CM}`] }),
+        countRadii: () => mk(R, { q: t(`${intro} आकृतीत एकूण किती त्रिज्या दिसतात?`, `${intro} How many radii are there in the figure in all?`), a: 4, w: [2, 3, 5, 6], steps: [t(`${radN.join(', ')} — 2 त्रिज्या`, `${radN.join(', ')} — 2 radii`), t(`व्यासाचे दोन भाग ${f.O}${D1} आणि ${f.O}${D2} याही त्रिज्या`, `The two halves of the diameter, ${f.O}${D1} and ${f.O}${D2}, are radii too`), t('युक्ती: एकूण 4 — व्यासात 2 त्रिज्या लपलेल्या असतात', 'Trick: 4 in all — a diameter hides 2 radii')] }),
+        sumRad: () => mk(R, { q: t(`${intro} तर ${f.O}${D1} + ${f.O}${X} + ${f.O}${Y} + ${D1}${D2} = किती?`, `${intro} Then ${f.O}${D1} + ${f.O}${X} + ${f.O}${Y} + ${D1}${D2} = ?`), a: 5 * rad, fmt: cm, step: rad, w: [4 * rad, 3 * rad, 6 * rad], steps: [t(`त्रिज्या ${f.O}${D1}, ${f.O}${X}, ${f.O}${Y} = प्रत्येकी ${rad}`, `Radii ${f.O}${D1}, ${f.O}${X}, ${f.O}${Y} = ${rad} each`), t(`व्यास ${D1}${D2} = ${2 * rad}`, `Diameter ${D1}${D2} = ${2 * rad}`), `${rad} × 3 + ${2 * rad} = ${5 * rad}${CM}`, t('युक्ती: व्यास = 2 त्रिज्या → सगळे त्रिज्येत मोजा: 3 + 2 = 5 त्रिज्या', 'Trick: diameter = 2 radii → count everything in radii: 3 + 2 = 5 radii')] }),
         chordCan: () => { const ch = chN[L === 3 ? 1 : 0], A = R.ri(rad + 1, 2 * rad - 1);
-          return mk(R, { q: `${intro} तर जीवा ${ch.slice(4)} ची लांबी खालीलपैकी कोणती असू शकते?`, a: A, fmt: cm, w: [2 * rad + R.ri(1, 4), 3 * rad, 4 * rad, 2 * rad + 10], steps: ['सर्वांत मोठी जीवा = व्यास', `व्यास = ${2 * rad} सेमी → कोणतीही (व्यास नसलेली) जीवा ${2 * rad} पेक्षा लहान`, `म्हणून ${A} सेमी`] }); },
-        tri: () => mk(R, { q: `${intro} जीवा ${X}${Y} = ${c} सेमी असेल तर △${f.O}${X}${Y} ची परिमिती किती?`, a: 2 * rad + c, fmt: cm, w: [rad + c, 2 * c + rad, 4 * rad + c, 2 * rad], steps: [`${f.O}${X} = ${f.O}${Y} = ${rad} (दोन्ही त्रिज्या)`, `${rad} + ${rad} + ${c} = ${2 * rad + c} सेमी`] }),
+          return mk(R, { q: t(`${intro} तर जीवा ${ch.slice(4)} ची लांबी खालीलपैकी कोणती असू शकते?`, `${intro} Which of the following can be the length of chord ${ch.slice(4)}?`), a: A, fmt: cm, w: [2 * rad + R.ri(1, 4), 3 * rad, 4 * rad, 2 * rad + 10], steps: [t('युक्ती: सर्वांत मोठी जीवा = व्यास', 'Trick: the longest chord = the diameter'), t(`व्यास = ${2 * rad} सेमी → कोणतीही (व्यास नसलेली) जीवा ${2 * rad} पेक्षा लहान`, `Diameter = ${2 * rad} cm → any chord (not a diameter) is shorter than ${2 * rad}`), t(`म्हणून ${A} सेमी`, `So ${A} cm`)] }); },
+        tri: () => mk(R, { q: t(`${intro} जीवा ${X}${Y} = ${c} सेमी असेल तर △${f.O}${X}${Y} ची परिमिती किती?`, `${intro} If chord ${X}${Y} = ${c} cm, what is the perimeter of △${f.O}${X}${Y}?`), a: 2 * rad + c, fmt: cm, w: [rad + c, 2 * c + rad, 4 * rad + c, 2 * rad], steps: [t(`${f.O}${X} = ${f.O}${Y} = ${rad} (दोन्ही त्रिज्या)`, `${f.O}${X} = ${f.O}${Y} = ${rad} (both are radii)`), `${rad} + ${rad} + ${c} = ${2 * rad + c}${CM}`, t('युक्ती: केंद्रापासून वर्तुळापर्यंतची प्रत्येक रेषा = त्रिज्या', 'Trick: every line from the centre to the circle = the radius')] }),
       };
       const order = L === 1 ? [['diam', 'diamLen'], ['radius', 'outside'], ['chord', 'countOn'], ['diam', 'radius'], ['countIn', 'diamLen']]
         : L === 2 ? [['countRadii', 'diamLen'], ['chord', 'chordCan'], ['outside', 'countOn'], ['diam', 'sumRad'], ['countIn', 'chordCan'], ['radius', 'countRadii']]
@@ -398,21 +402,22 @@
       for (let i = 0; i < rows; i++) for (let j = 0; j < cols; j++) b += `<circle cx="${ox + pr + 2 * pr * j}" cy="${oy + pr + 2 * pr * i}" r="${pr}" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.8"/>`;
       const c1 = [ox + pr, oy + pr], c2 = [ox + pr + 2 * pr * (cols - 1), oy + pr];
       b += dot(c1[0], c1[1]) + dot(c2[0], c2[1]) + line(c1, c2, true) + lbl(c1[0] - 3, c1[1] + 16, 'E', { fs: 12 }) + lbl(c2[0] + 3, c2[1] + 16, 'F', { fs: 12 });
-      if (!rev) b += line(c1, [c1[0], oy]) + `<text x="${c1[0] + 4}" y="${oy + pr / 2 + 4}" font-size="11" ${FONT}>${nf(r)} सेमी</text>`;
-      else b += lbl(ox + W / 2, oy + H + 20, nf(L1) + ' सेमी', { fs: 12 });
+      if (!rev) b += line(c1, [c1[0], oy]) + `<text x="${c1[0] + 4}" y="${oy + pr / 2 + 4}" font-size="11" ${FONT}>${nf(r)}${CM}</text>`;
+      else b += lbl(ox + W / 2, oy + H + 20, nf(L1) + CM, { fs: 12 });
       b += lbl(ox - 10, oy - 6, A) + lbl(ox + W + 10, oy - 6, B) + lbl(ox + W + 10, oy + H + 16, C2) + lbl(ox - 10, oy + H + 16, D);
       const fig = svg(W + 2 * ox, H + oy + 34, b);
-      const intro = `आयत ${A}${B}${C2}${D} मध्ये ${n} समान वर्तुळे एकमेकांना व आयताच्या बाजूंना स्पर्श करतात${rev ? ` आणि ${A}${B} = ${nf(L1)} सेमी` : ` (प्रत्येक वर्तुळाची त्रिज्या ${nf(r)} सेमी)`}. E व F ही वर्तुळांची केंद्रे आहेत.`;
+      const intro = t(`आयत ${A}${B}${C2}${D} मध्ये ${n} समान वर्तुळे एकमेकांना व आयताच्या बाजूंना स्पर्श करतात${rev ? ` आणि ${A}${B} = ${nf(L1)} सेमी` : ` (प्रत्येक वर्तुळाची त्रिज्या ${nf(r)} सेमी)`}. E व F ही वर्तुळांची केंद्रे आहेत.`,
+        `In rectangle ${A}${B}${C2}${D}, ${n} equal circles touch one another and the sides of the rectangle${rev ? ` and ${A}${B} = ${nf(L1)} cm` : ` (the radius of each circle is ${nf(r)} cm)`}. E and F are centres of the circles.`);
       const pi = g7 && r % 7 === 0, circ = pi ? 44 * r / 7 : 0, cA = pi ? 22 * r * r / 7 : 0;
       const Q = {
-        len: () => !rev && mk(R, { q: `${intro} तर ${A}${B} ची लांबी किती?`, a: L1, fmt: cm, step: r, w: [r * cols, L1 + 2 * r, 2 * r, W1 === L1 ? L1 + r : W1], steps: [`एका वर्तुळाचा व्यास = ${2 * r}`, `${cols} वर्तुळे → ${cols} × ${2 * r} = ${L1} सेमी`] }),
-        wid: () => mk(R, { q: `${intro} तर ${B}${C2} ची लांबी किती?`, a: W1, fmt: cm, step: r, w: [r * rows, W1 + 2 * r, L1, W1 + r], steps: [`उंचीत ${rows} वर्तुळे`, `${rows} × ${2 * r} = ${W1} सेमी`] }),
-        per: () => mk(R, { q: `${intro} तर आयताची परिमिती किती?`, a: per, fmt: cm, step: 2 * r, w: [L1 + W1, per / 2 + L1, 2 * (r * cols + r * rows), area], steps: [`लांबी ${L1}, रुंदी ${W1}`, `2 × (${L1} + ${W1}) = ${per} सेमी`] }),
-        area: () => mk(R, { q: `${intro} तर आयताचे क्षेत्रफळ किती?`, a: area, fmt: cm2, step: 4 * r * r > 40 ? r * r : 4, w: [per, r * r * n, area / 2, cm(area)], steps: [`${L1} × ${W1} = ${area} चौसेमी`] }),
-        rev: () => rev && mk(R, { q: `${intro} तर प्रत्येक वर्तुळाची त्रिज्या किती?`, a: r, fmt: cm, w: [2 * r, L1 / cols * 2, r / 2 >= 1 ? r / 2 : r + 3, r + 1], steps: [`${cols} व्यास = ${L1} → व्यास = ${L1} ÷ ${cols} = ${2 * r}`, `त्रिज्या = ${2 * r} ÷ 2 = ${r} सेमी`] }),
-        centers: () => mk(R, { q: `${intro} तर रेख EF ची लांबी किती?`, a: 2 * r * (cols - 1), fmt: cm, step: r, w: [L1, 2 * r * cols - r, 2 * r * (cols - 1) + 2 * r === L1 ? L1 - r : L1], steps: ['शेजारच्या दोन केंद्रांतील अंतर = 2 त्रिज्या = व्यास', `${cols - 1} अंतरे × ${2 * r} = ${2 * r * (cols - 1)} सेमी`] }),
-        circ: () => pi && mk(R, { q: `${intro} तर एका वर्तुळाचा परीघ किती? (π = 22/7)`, a: circ, fmt: cm, w: [cA, 22 * r / 7, circ * 2], steps: [`परीघ = 2πr = 2 × 22/7 × ${r} = ${circ} सेमी`] }),
-        shade: () => pi && mk(R, { q: `${intro} तर आयतातील वर्तुळांबाहेरच्या भागाचे क्षेत्रफळ किती? (π = 22/7)`, a: area - n * cA, fmt: cm2, w: [area - cA, n * cA, area], steps: [`आयत = ${area}`, `${n} वर्तुळे = ${n} × 22/7 × ${r} × ${r} = ${n * cA}`, `${area} − ${n * cA} = ${area - n * cA} चौसेमी`] }),
+        len: () => !rev && mk(R, { q: t(`${intro} तर ${A}${B} ची लांबी किती?`, `${intro} What is the length of ${A}${B}?`), a: L1, fmt: cm, step: r, w: [r * cols, L1 + 2 * r, 2 * r, W1 === L1 ? L1 + r : W1], steps: [t(`एका वर्तुळाचा व्यास = ${2 * r}`, `Diameter of one circle = ${2 * r}`), t(`${cols} वर्तुळे → ${cols} × ${2 * r} = ${L1} सेमी`, `${cols} circles → ${cols} × ${2 * r} = ${L1} cm`), t('युक्ती: लांबी = एका ओळीतील वर्तुळे × व्यास', 'Trick: length = circles in a row × diameter')] }),
+        wid: () => mk(R, { q: t(`${intro} तर ${B}${C2} ची लांबी किती?`, `${intro} What is the length of ${B}${C2}?`), a: W1, fmt: cm, step: r, w: [r * rows, W1 + 2 * r, L1, W1 + r], steps: [t(`उंचीत ${rows} वर्तुळे`, `${rows} ${rows === 1 ? 'circle' : 'circles'} in the height`), `${rows} × ${2 * r} = ${W1}${CM}`, t('युक्ती: उभ्या ओळीतील वर्तुळे × व्यास', 'Trick: circles in a column × diameter')] }),
+        per: () => mk(R, { q: t(`${intro} तर आयताची परिमिती किती?`, `${intro} What is the perimeter of the rectangle?`), a: per, fmt: cm, step: 2 * r, w: [L1 + W1, per / 2 + L1, 2 * (r * cols + r * rows), area], steps: [t(`लांबी ${L1}, रुंदी ${W1}`, `Length ${L1}, breadth ${W1}`), `2 × (${L1} + ${W1}) = ${per}${CM}`, t('युक्ती: आधी लांबी-रुंदी वर्तुळांवरून काढा', 'Trick: first find the length and breadth from the circles')] }),
+        area: () => mk(R, { q: t(`${intro} तर आयताचे क्षेत्रफळ किती?`, `${intro} What is the area of the rectangle?`), a: area, fmt: cm2, step: 4 * r * r > 40 ? r * r : 4, w: [per, r * r * n, area / 2, cm(area)], steps: [`${L1} × ${W1} = ${cm2(area)}`, t('युक्ती: क्षेत्रफळाचे एकक चौसेमी', 'Trick: area is in sq.cm')] }),
+        rev: () => rev && mk(R, { q: t(`${intro} तर प्रत्येक वर्तुळाची त्रिज्या किती?`, `${intro} What is the radius of each circle?`), a: r, fmt: cm, w: [2 * r, L1 / cols * 2, r / 2 >= 1 ? r / 2 : r + 3, r + 1], steps: [t(`${cols} व्यास = ${L1} → व्यास = ${L1} ÷ ${cols} = ${2 * r}`, `${cols} diameters = ${L1} → diameter = ${L1} ÷ ${cols} = ${2 * r}`), t(`त्रिज्या = ${2 * r} ÷ 2 = ${r} सेमी`, `Radius = ${2 * r} ÷ 2 = ${r} cm`), t('युक्ती: आधी व्यास, मग त्याचा अर्धा', 'Trick: first the diameter, then half of it')] }),
+        centers: () => mk(R, { q: t(`${intro} तर रेख EF ची लांबी किती?`, `${intro} What is the length of seg EF?`), a: 2 * r * (cols - 1), fmt: cm, step: r, w: [L1, 2 * r * cols - r, 2 * r * (cols - 1) + 2 * r === L1 ? L1 - r : L1], steps: [t('युक्ती: शेजारच्या दोन केंद्रांतील अंतर = 2 त्रिज्या = व्यास', 'Trick: the distance between two neighbouring centres = 2 radii = a diameter'), t(`${cols - 1} अंतरे × ${2 * r} = ${2 * r * (cols - 1)} सेमी`, `${cols - 1} gaps × ${2 * r} = ${2 * r * (cols - 1)} cm`)] }),
+        circ: () => pi && mk(R, { q: t(`${intro} तर एका वर्तुळाचा परीघ किती? (π = 22/7)`, `${intro} What is the circumference of one circle? (π = 22/7)`), a: circ, fmt: cm, w: [cA, 22 * r / 7, circ * 2], steps: [t(`परीघ = 2πr = 2 × 22/7 × ${r} = ${circ} सेमी`, `Circumference = 2πr = 2 × 22/7 × ${r} = ${circ} cm`), t('युक्ती: त्रिज्या 7 ची पट असेल तर 7 आधी कापा', 'Trick: when the radius is a multiple of 7, cancel the 7 first')] }),
+        shade: () => pi && mk(R, { q: t(`${intro} तर आयतातील वर्तुळांबाहेरच्या भागाचे क्षेत्रफळ किती? (π = 22/7)`, `${intro} What is the area of the part of the rectangle outside the circles? (π = 22/7)`), a: area - n * cA, fmt: cm2, w: [area - cA, n * cA, area], steps: [t(`आयत = ${area}`, `Rectangle = ${area}`), t(`${n} वर्तुळे = ${n} × 22/7 × ${r} × ${r} = ${n * cA}`, `${n} circles = ${n} × 22/7 × ${r} × ${r} = ${n * cA}`), `${area} − ${n * cA} = ${cm2(area - n * cA)}`, t('युक्ती: मोठा भाग − लहान भाग', 'Trick: the big part − the small parts')] }),
       };
       const order = L === 1 ? [['len', 'wid'], ['len', 'per'], ['wid', 'centers']] : L === 2 ? [['len', 'per'], ['wid', 'centers'], ['rev', 'per'], ['area', 'len'], ['rev', 'wid']]
         : [['per', 'area'], ['rev', 'area'], ['centers', 'per'], ['rev', 'centers'], ...(pi ? [['shade', 'circ'], ['area', 'shade']] : [])];
@@ -428,15 +433,15 @@
     b += line([cx, cy], p1) + line([cx, cy], q2) + dot(cx, cy) + dot(p1[0], p1[1]) + dot(a1[0], a1[1]) + dot(q2[0], q2[1]);
     const L1 = pt(t1, ro + 14), L2 = pt(t1 + 14, ri - 12), L3 = pt(t2, ri + 14), Lo = pt(t1 + 180 + (t2 - t1) / 2 + 90, 16);
     b += lbl(L1[0], L1[1] + 5, Pn) + lbl(L2[0], L2[1] + 5, An) + lbl(L3[0], L3[1] + 5, Qn) + (() => { const ux = Math.cos(t1 * Math.PI / 180) + Math.cos(t2 * Math.PI / 180), uy = Math.sin(t1 * Math.PI / 180) + Math.sin(t2 * Math.PI / 180), l = Math.hypot(ux, uy); return lbl(cx - ux / l * 17, cy - uy / l * 17 + 5, O); })();
-    b += sideLbl(a1, p1, '?', [cx, cy]) + sideLbl([cx, cy], q2, a + ' सेमी', null);
+    b += sideLbl(a1, p1, '?', [cx, cy]) + sideLbl([cx, cy], q2, a + CM, null);
     const fig = svg(260, 240, b);
-    const intro = `आकृतीत ${O} केंद्र असलेली दोन वर्तुळे आहेत. ${O}${Qn} = ${a} सेमी (आतल्या वर्तुळाची त्रिज्या) आणि ${O}${Pn} = ${bR} सेमी (बाहेरच्या वर्तुळाची त्रिज्या).`;
+    const intro = t(`आकृतीत ${O} केंद्र असलेली दोन वर्तुळे आहेत. ${O}${Qn} = ${a} सेमी (आतल्या वर्तुळाची त्रिज्या) आणि ${O}${Pn} = ${bR} सेमी (बाहेरच्या वर्तुळाची त्रिज्या).`, `In the figure there are two circles with centre ${O}. ${O}${Qn} = ${a} cm (radius of the inner circle) and ${O}${Pn} = ${bR} cm (radius of the outer circle).`);
     const Q = {
-      width: () => mk(R, { q: `${intro} तर रेख ${An}${Pn} ('?') ची लांबी किती?`, a: bR - a, fmt: cm, w: [bR + a, 2 * (bR - a), bR, a], steps: [`${O}${An} = ${O}${Qn} = ${a} (आतल्या वर्तुळाची त्रिज्या)`, `${An}${Pn} = ${bR} − ${a} = ${bR - a} सेमी`] }),
-      outD: () => mk(R, { q: `${intro} तर बाहेरच्या वर्तुळाचा व्यास किती?`, a: 2 * bR, fmt: cm, w: [bR, 2 * a, 2 * (bR - a), bR + a], steps: [`2 × ${bR} = ${2 * bR} सेमी`] }),
-      inD: () => mk(R, { q: `${intro} तर आतल्या वर्तुळाचा व्यास किती?`, a: 2 * a, fmt: cm, w: [a, 2 * bR, bR - a, a + 2], steps: [`2 × ${a} = ${2 * a} सेमी`] }),
-      diffD: () => mk(R, { q: `${intro} तर दोन्ही वर्तुळांच्या व्यासांतील फरक किती?`, a: 2 * (bR - a), fmt: cm, w: [bR - a, 2 * (bR + a), bR + a], steps: [`${2 * bR} − ${2 * a} = ${2 * (bR - a)} सेमी`] }),
-      ringA: () => g7 && mk(R, { q: `${intro} तर दोन वर्तुळांमधल्या (रंगवलेल्या) भागाचे क्षेत्रफळ किती? (π = 22/7)`, a: 22 * (bR * bR - a * a) / 7, fmt: cm2, w: [22 * bR * bR / 7, 22 * (bR - a) * (bR - a) / 7, 22 * a * a / 7], steps: [`π(R² − r²) = 22/7 × (${bR * bR} − ${a * a}) = ${22 * (bR * bR - a * a) / 7} चौसेमी`] }),
+      width: () => mk(R, { q: t(`${intro} तर रेख ${An}${Pn} ('?') ची लांबी किती?`, `${intro} What is the length of seg ${An}${Pn} ('?')?`), a: bR - a, fmt: cm, w: [bR + a, 2 * (bR - a), bR, a], steps: [t(`${O}${An} = ${O}${Qn} = ${a} (आतल्या वर्तुळाची त्रिज्या)`, `${O}${An} = ${O}${Qn} = ${a} (radius of the inner circle)`), `${An}${Pn} = ${bR} − ${a} = ${bR - a}${CM}`, t('युक्ती: बाहेरची त्रिज्या − आतली त्रिज्या', 'Trick: outer radius − inner radius')] }),
+      outD: () => mk(R, { q: t(`${intro} तर बाहेरच्या वर्तुळाचा व्यास किती?`, `${intro} What is the diameter of the outer circle?`), a: 2 * bR, fmt: cm, w: [bR, 2 * a, 2 * (bR - a), bR + a], steps: [`2 × ${bR} = ${2 * bR}${CM}`, t('युक्ती: व्यास = 2 × त्रिज्या', 'Trick: diameter = 2 × radius')] }),
+      inD: () => mk(R, { q: t(`${intro} तर आतल्या वर्तुळाचा व्यास किती?`, `${intro} What is the diameter of the inner circle?`), a: 2 * a, fmt: cm, w: [a, 2 * bR, bR - a, a + 2], steps: [`2 × ${a} = ${2 * a}${CM}`, t('युक्ती: व्यास = 2 × त्रिज्या', 'Trick: diameter = 2 × radius')] }),
+      diffD: () => mk(R, { q: t(`${intro} तर दोन्ही वर्तुळांच्या व्यासांतील फरक किती?`, `${intro} What is the difference between the diameters of the two circles?`), a: 2 * (bR - a), fmt: cm, w: [bR - a, 2 * (bR + a), bR + a], steps: [`${2 * bR} − ${2 * a} = ${2 * (bR - a)}${CM}`, t('युक्ती: व्यासांतील फरक = 2 × त्रिज्यांतील फरक', 'Trick: difference of diameters = 2 × difference of radii')] }),
+      ringA: () => g7 && mk(R, { q: t(`${intro} तर दोन वर्तुळांमधल्या (रंगवलेल्या) भागाचे क्षेत्रफळ किती? (π = 22/7)`, `${intro} What is the area of the (coloured) part between the two circles? (π = 22/7)`), a: 22 * (bR * bR - a * a) / 7, fmt: cm2, w: [22 * bR * bR / 7, 22 * (bR - a) * (bR - a) / 7, 22 * a * a / 7], steps: [`π(R² − r²) = 22/7 × (${bR * bR} − ${a * a}) = ${cm2(22 * (bR * bR - a * a) / 7)}`, t('युक्ती: मोठे वर्तुळ − लहान वर्तुळ', 'Trick: the big circle − the small circle')] }),
     };
     const order = L === 1 ? [['width', 'outD'], ['inD', 'outD']] : L === 2 ? [['width', 'outD'], ['diffD', 'inD'], ['width', 'diffD']] : g7 ? [['ringA', 'width'], ['ringA', 'diffD']] : [['diffD', 'width'], ['width', 'outD']];
     return pairUp(R, fig, Q, order, '⭕');
@@ -470,7 +475,8 @@
     }
     return null;
   }
-  const COLORS = [['लाल', '#ef5350'], ['निळा', '#42a5f5'], ['हिरवा', '#66bb6a'], ['पिवळा', '#ffee58'], ['केशरी', '#ffa726'], ['जांभळा', '#ab47bc']];
+  const COLORS = [['लाल', '#ef5350', 'red'], ['निळा', '#42a5f5', 'blue'], ['हिरवा', '#66bb6a', 'green'], ['पिवळा', '#ffee58', 'yellow'], ['केशरी', '#ffa726', 'orange'], ['जांभळा', '#ab47bc', 'purple']];
+  const colN = c => t(c[0], c[2]), colOf = nm => COLORS.find(c => colN(c) === nm);
   // isometric unit cube at (x, y, z): x to the right-down, y to the left-down, z up
   const isoP = (ox, oy, s) => (x, y, z) => [ox + (x - y) * s * 0.866, oy + (x + y) * s * 0.5 - z * s];
   function isoCubeAt(P, x, y, z, fill) {
@@ -486,34 +492,34 @@
     if (kind === 'net') {
       const N = makeNet(R); if (!N) return null;
       const style = R.pick(L === 1 ? ['num', 'color', 'sym'] : ['num', 'num', 'let', 'sym', 'color']);
-      const pool = style === 'num' ? ['1', '2', '3', '4', '5', '6'] : style === 'let' ? R.shuffle('ABCDEFGHKMPRST'.split('')).slice(0, 6) : style === 'sym' ? ['★', '●', '▲', '■', '♥', '✚'] : COLORS.map(c => c[0]);
+      const pool = style === 'num' ? ['1', '2', '3', '4', '5', '6'] : style === 'let' ? R.shuffle('ABCDEFGHKMPRST'.split('')).slice(0, 6) : style === 'sym' ? ['★', '●', '▲', '■', '♥', '✚'] : COLORS.map(colN);
       const lab = R.shuffle(pool.slice()), s = 50, W = (Math.max(...N.cells.map(c => c[0])) + 1) * s + 8, H = (Math.max(...N.cells.map(c => c[1])) + 1) * s + 8;
       let b = '';
       N.cells.forEach(([x, y], i) => {
-        const col = style === 'color' ? COLORS.find(c => c[0] === lab[i])[1] : '#fff';
+        const col = style === 'color' ? colOf(lab[i])[1] : '#fff';
         b += `<rect x="${4 + s * x}" y="${4 + s * y}" width="${s}" height="${s}" fill="${col}" stroke="#222" stroke-width="2"/>`;
         b += style === 'color' ? `<text x="${4 + s * x + s / 2}" y="${4 + s * y + s / 2 + 4}" font-size="13" text-anchor="middle" ${FONT} font-weight="700">${lab[i]}</text>` : `<text x="${4 + s * x + s / 2}" y="${4 + s * y + s / 2 + 9}" font-size="${'●■'.includes(lab[i]) ? 36 : 26}" text-anchor="middle" font-family="Times New Roman, serif" font-weight="700">${lab[i]}</text>`;
       });
       const fig = svg(W, H, b);
-      const w = style === 'color' ? 'रंग' : style === 'num' ? 'संख्या' : style === 'let' ? 'अक्षर' : 'चिन्ह';
-      const qt = x => style === 'color' ? `${x} रंगाच्या` : `"${x}"`;
+      const w = style === 'color' ? t('रंग', 'colour') : style === 'num' ? t('संख्या', 'number') : style === 'let' ? t('अक्षर', 'letter') : t('चिन्ह', 'sign');
+      const qt = x => style === 'color' ? t(`${x} रंगाच्या`, `the ${x}`) : `"${x}"`;
       // three opposite pairs, in random order: X–X', Y–Y', Z–Z'
       const ax = []; N.opp.forEach((j, i) => { if (i < j) ax.push([i, j]); }); R.shuffle(ax).forEach(p => R.r() < 0.5 && p.reverse());
       const [[X, Xo], [Y, Yo], [Z, Zo]] = ax, nbs = i => lab.filter((_, k) => k !== i && k !== N.opp[i]);
-      const intro = `आकृतीतील घडी (net) दुमडून घन तयार केला.`;
+      const intro = t('आकृतीतील घडी (net) दुमडून घन तयार केला.', 'A cube is made by folding the net shown in the figure.');
       const pairT = (a, c) => `${lab[a]} – ${lab[c]}`;
       const Q = {
-        opp: () => mk(R, { q: `${intro} तर ${qt(lab[X])} बाजूच्या विरुद्ध बाजूला कोणते ${w} येईल?`, a: lab[Xo], w: nbs(X), steps: ['घडीत एका ओळीत एक आड एक असलेल्या बाजू विरुद्ध येतात', `${lab[X]} च्या विरुद्ध: ${lab[Xo]}`, `${nbs(X).join(', ')} हे ${lab[X]} च्या शेजारी येतात`] }),
-        top: () => mk(R, { q: `${intro} ${qt(lab[Y])} बाजू तळाशी (खाली) ठेवली तर वरच्या बाजूला कोणते ${w} दिसेल?`, a: lab[Yo], w: nbs(Y), steps: ['तळ आणि वरची बाजू एकमेकांच्या विरुद्ध', `${lab[Y]} च्या विरुद्ध: ${lab[Yo]}`] }),
-        notNb: () => mk(R, { q: `${intro} तर ${qt(lab[Y])} बाजूच्या शेजारी खालीलपैकी कोणते ${w} येणार नाही?`, a: lab[Yo], w: nbs(Y), steps: ['प्रत्येक बाजूला 4 शेजारी आणि 1 विरुद्ध बाजू', `${lab[Y]} च्या विरुद्ध ${lab[Yo]} — ती शेजारी येत नाही`] }),
-        pairQ: () => mk(R, { q: `${intro} खालीलपैकी कोणती जोडी घनाच्या विरुद्ध बाजूंची आहे?`, a: pairT(Z, Zo), w: [pairT(Z, X), pairT(Zo, Y), pairT(X, Yo), pairT(Y, Z)], steps: [`विरुद्ध जोड्या: ${pairT(X, Xo)}, ${pairT(Y, Yo)}, ${pairT(Z, Zo)}`] }),
-        adjSum: () => style === 'num' && mk(R, { q: `${intro} तर ${lab[Z]} च्या शेजारच्या चार बाजूंवरील संख्यांची बेरीज किती?`, a: 21 - +lab[Z] - +lab[Zo], w: [21 - +lab[Z], 21 - +lab[Zo], 21, 21 - +lab[Z] - +lab[Zo] + 1], steps: ['1 ते 6 ची बेरीज = 21', `${lab[Z]} आणि त्याची विरुद्ध बाजू ${lab[Zo]} वगळा`, `21 − ${lab[Z]} − ${lab[Zo]} = ${21 - +lab[Z] - +lab[Zo]}`] }),
-        oppSum: () => style === 'num' && mk(R, { q: `${intro} तर ${lab[X]} आणि ${lab[Y]} यांच्या विरुद्ध बाजूंवरील संख्यांची बेरीज किती?`, a: +lab[Xo] + +lab[Yo], w: [+lab[X] + +lab[Y], +lab[Xo] + +lab[Y], +lab[X] + +lab[Yo], +lab[Zo] + +lab[Z]], steps: [`${lab[X]} ↔ ${lab[Xo]}, ${lab[Y]} ↔ ${lab[Yo]}`, `${lab[Xo]} + ${lab[Yo]} = ${+lab[Xo] + +lab[Yo]}`] }),
+        opp: () => mk(R, { q: t(`${intro} तर ${qt(lab[X])} बाजूच्या विरुद्ध बाजूला कोणते ${w} येईल?`, `${intro} Which ${w} will be on the face opposite ${qt(lab[X])} face?`), a: lab[Xo], w: nbs(X), steps: [t('युक्ती: घडीत एका ओळीत एक आड एक असलेल्या बाजू विरुद्ध येतात', 'Trick: in a net, faces in one line with one face between them become opposite'), t(`${lab[X]} च्या विरुद्ध: ${lab[Xo]}`, `Opposite ${lab[X]}: ${lab[Xo]}`), t(`${nbs(X).join(', ')} हे ${lab[X]} च्या शेजारी येतात`, `${nbs(X).join(', ')} come next to ${lab[X]}`)] }),
+        top: () => mk(R, { q: t(`${intro} ${qt(lab[Y])} बाजू तळाशी (खाली) ठेवली तर वरच्या बाजूला कोणते ${w} दिसेल?`, `${intro} If ${qt(lab[Y])} face is kept at the bottom, which ${w} will be seen on the top?`), a: lab[Yo], w: nbs(Y), steps: [t('युक्ती: तळ आणि वरची बाजू एकमेकांच्या विरुद्ध', 'Trick: the bottom and the top are opposite faces'), t(`${lab[Y]} च्या विरुद्ध: ${lab[Yo]}`, `Opposite ${lab[Y]}: ${lab[Yo]}`)] }),
+        notNb: () => mk(R, { q: t(`${intro} तर ${qt(lab[Y])} बाजूच्या शेजारी खालीलपैकी कोणते ${w} येणार नाही?`, `${intro} Which ${w} will not be next to ${qt(lab[Y])} face?`), a: lab[Yo], w: nbs(Y), steps: [t('युक्ती: प्रत्येक बाजूला 4 शेजारी आणि 1 विरुद्ध बाजू', 'Trick: every face has 4 neighbours and 1 opposite face'), t(`${lab[Y]} च्या विरुद्ध ${lab[Yo]} — ती शेजारी येत नाही`, `${lab[Yo]} is opposite ${lab[Y]} — it is not a neighbour`)] }),
+        pairQ: () => mk(R, { q: t(`${intro} खालीलपैकी कोणती जोडी घनाच्या विरुद्ध बाजूंची आहे?`, `${intro} Which of the following pairs are opposite faces of the cube?`), a: pairT(Z, Zo), w: [pairT(Z, X), pairT(Zo, Y), pairT(X, Yo), pairT(Y, Z)], steps: [t(`विरुद्ध जोड्या: ${pairT(X, Xo)}, ${pairT(Y, Yo)}, ${pairT(Z, Zo)}`, `Opposite pairs: ${pairT(X, Xo)}, ${pairT(Y, Yo)}, ${pairT(Z, Zo)}`), t('युक्ती: एका ओळीत एक आड एक = विरुद्ध', 'Trick: one face apart in a line = opposite')] }),
+        adjSum: () => style === 'num' && mk(R, { q: t(`${intro} तर ${lab[Z]} च्या शेजारच्या चार बाजूंवरील संख्यांची बेरीज किती?`, `${intro} What is the sum of the numbers on the four faces next to ${lab[Z]}?`), a: 21 - +lab[Z] - +lab[Zo], w: [21 - +lab[Z], 21 - +lab[Zo], 21, 21 - +lab[Z] - +lab[Zo] + 1], steps: [t('युक्ती: 1 ते 6 ची बेरीज = 21', 'Trick: the sum of 1 to 6 = 21'), t(`${lab[Z]} आणि त्याची विरुद्ध बाजू ${lab[Zo]} वगळा`, `Leave out ${lab[Z]} and its opposite face ${lab[Zo]}`), `21 − ${lab[Z]} − ${lab[Zo]} = ${21 - +lab[Z] - +lab[Zo]}`] }),
+        oppSum: () => style === 'num' && mk(R, { q: t(`${intro} तर ${lab[X]} आणि ${lab[Y]} यांच्या विरुद्ध बाजूंवरील संख्यांची बेरीज किती?`, `${intro} What is the sum of the numbers on the faces opposite ${lab[X]} and ${lab[Y]}?`), a: +lab[Xo] + +lab[Yo], w: [+lab[X] + +lab[Y], +lab[Xo] + +lab[Y], +lab[X] + +lab[Yo], +lab[Zo] + +lab[Z]], steps: [`${lab[X]} ↔ ${lab[Xo]}, ${lab[Y]} ↔ ${lab[Yo]}`, `${lab[Xo]} + ${lab[Yo]} = ${+lab[Xo] + +lab[Yo]}`, t('युक्ती: आधी विरुद्ध जोड्या शोधा', 'Trick: first find the opposite pairs')] }),
       };
       // options drawn like the net's own squares (owner 2026-11-29: "fig madhe ahet tasech square madhe")
       const box = vals => { const S2 = 58, g = 10, W2 = vals.length * S2 + (vals.length - 1) * g + 4; let o = '';
-        vals.forEach((t, i) => { const x = 2 + i * (S2 + g), c = style === 'color' ? COLORS.find(k => k[0] === t)[1] : '#fff';
-          o += `<rect x="${x}" y="2" width="${S2}" height="${S2}" fill="${c}" stroke="#222" stroke-width="2.4"/>` + (style === 'color' ? `<text x="${x + S2 / 2}" y="${S2 / 2 + 7}" font-size="15" text-anchor="middle" ${FONT} font-weight="700">${t}</text>` : `<text x="${x + S2 / 2}" y="${S2 / 2 + 13}" font-size="${'●■'.includes(t) ? 46 : 32}" text-anchor="middle" font-family="Times New Roman, serif" font-weight="700">${t}</text>`); });
+        vals.forEach((vv, i) => { const x = 2 + i * (S2 + g), c = style === 'color' ? colOf(vv)[1] : '#fff';
+          o += `<rect x="${x}" y="2" width="${S2}" height="${S2}" fill="${c}" stroke="#222" stroke-width="2.4"/>` + (style === 'color' ? `<text x="${x + S2 / 2}" y="${S2 / 2 + 7}" font-size="15" text-anchor="middle" ${FONT} font-weight="700">${vv}</text>` : `<text x="${x + S2 / 2}" y="${S2 / 2 + 13}" font-size="${'●■'.includes(vv) ? 46 : 32}" text-anchor="middle" font-family="Times New Roman, serif" font-weight="700">${vv}</text>`); });
         return svg(W2, S2 + 4, o); };
       const withBox = f => () => { const q = f(); if (!q) return q; q.ofig = {}; for (const k of 'ABCD') q.ofig[k] = box(q.options[k].split(' – ')); return q; };
       ['opp', 'top', 'notNb', 'pairQ'].forEach(k => { Q[k] = withBox(Q[k]); });
@@ -533,13 +539,13 @@
       const Wd = 40 + (nx + ny) * s * 0.866, Hd = 32 + maxH * s + (nx + ny) * s * 0.5;
       const fig = svg(Math.ceil(Wd), Math.ceil(Hd), b);
       const box = nx * ny * maxH, big = Math.max(nx, ny, maxH), e = g7 ? R.pick([2, 3, 4, 5]) : R.pick([1, 2, 3]);
-      const intro = `आकृतीत समान आकाराचे लहान घन एकमेकांवर रचले आहेत (मागे लपलेला एकही घन नाही; प्रत्येक घन खालच्या घनावर किंवा जमिनीवर आहे).`;
+      const intro = t('आकृतीत समान आकाराचे लहान घन एकमेकांवर रचले आहेत (मागे लपलेला एकही घन नाही; प्रत्येक घन खालच्या घनावर किंवा जमिनीवर आहे).', 'In the figure, small cubes of the same size are arranged one on another (no cube is hidden behind; every cube stands on a cube below or on the ground).');
       const Q = {
-        total: () => mk(R, { q: `${intro} आकृतीत एकूण किती घन आहेत?`, a: total, w: [total - cols + 1, cols, total + R.ri(1, 3), total - 1], steps: [`प्रत्येक रांगेची उंची मोजा: ${h.flat().filter(v => v).join(' + ')}`, `= ${total} घन`] }),
-        topVis: () => mk(R, { q: `${intro} वरून पाहिल्यास किती घनांचे वरचे पृष्ठ दिसेल?`, a: cols, w: [total, nx * ny === cols ? cols + 1 : nx * ny, cols - 1 || cols + 2, maxH], steps: ['वरून प्रत्येक रांगेचा फक्त सर्वांत वरचा घन दिसतो', `घन असलेल्या रांगा = ${cols}`] }),
-        fill: () => mk(R, { q: `${intro} ही रास ${nx} × ${ny} × ${maxH} अशी पूर्ण इष्टिकाचिती (ठोकळा) बनवायला आणखी किमान किती घन लागतील?`, a: box - total, w: [box, total, box - total + 1, box - total - 1 || box - total + 2], steps: [`पूर्ण ठोकळा = ${nx} × ${ny} × ${maxH} = ${box}`, `आता ${total}`, `${box} − ${total} = ${box - total}`] }),
-        cube: () => mk(R, { q: `${intro} या घनांत आणखी घन मिळवून ${big} × ${big} × ${big} असा मोठा घन बनवायचा आहे. आणखी किती घन लागतील?`, a: big ** 3 - total, w: [big ** 3, box - total, 3 * big - total > 0 ? big * big - total + big : big ** 3 - total + big, big ** 3 - total - 1], steps: [`मोठा घन = ${big} × ${big} × ${big} = ${big ** 3}`, `${big ** 3} − ${total} = ${big ** 3 - total}`] }),
-        vol: () => mk(R, { q: `${intro} प्रत्येक लहान घनाची कडा ${e} सेमी असेल तर संपूर्ण रचनेचे घनफळ किती?`, a: total * e ** 3, fmt: v => nf(v) + ' घसेमी', w: [total * e, total * e * e, total * e ** 3 + e ** 3, box * e ** 3], steps: [`एका घनाचे घनफळ = ${e} × ${e} × ${e} = ${e ** 3} घसेमी`, `${total} घन × ${e ** 3} = ${total * e ** 3} घसेमी`] }),
+        total: () => mk(R, { q: t(`${intro} आकृतीत एकूण किती घन आहेत?`, `${intro} How many cubes are there in the figure in all?`), a: total, w: [total - cols + 1, cols, total + R.ri(1, 3), total - 1], steps: [t(`युक्ती: प्रत्येक रांगेची उंची मोजा: ${h.flat().filter(v => v).join(' + ')}`, `Trick: count the height of every stack: ${h.flat().filter(v => v).join(' + ')}`), t(`= ${total} घन`, `= ${total} cubes`)] }),
+        topVis: () => mk(R, { q: t(`${intro} वरून पाहिल्यास किती घनांचे वरचे पृष्ठ दिसेल?`, `${intro} Seen from above, the top faces of how many cubes will be seen?`), a: cols, w: [total, nx * ny === cols ? cols + 1 : nx * ny, cols - 1 || cols + 2, maxH], steps: [t('युक्ती: वरून प्रत्येक रांगेचा फक्त सर्वांत वरचा घन दिसतो', 'Trick: from above, only the top cube of every stack is seen'), t(`घन असलेल्या रांगा = ${cols}`, `Stacks with cubes = ${cols}`)] }),
+        fill: () => mk(R, { q: t(`${intro} ही रास ${nx} × ${ny} × ${maxH} अशी पूर्ण इष्टिकाचिती (ठोकळा) बनवायला आणखी किमान किती घन लागतील?`, `${intro} At least how many more cubes are needed to make it a full ${nx} × ${ny} × ${maxH} cuboid?`), a: box - total, w: [box, total, box - total + 1, box - total - 1 || box - total + 2], steps: [t(`पूर्ण ठोकळा = ${nx} × ${ny} × ${maxH} = ${box}`, `Full cuboid = ${nx} × ${ny} × ${maxH} = ${box}`), t(`आता ${total}`, `Now ${total}`), `${box} − ${total} = ${box - total}`, t('युक्ती: पूर्ण ठोकळा − आत्ताचे घन', 'Trick: full cuboid − cubes now')] }),
+        cube: () => mk(R, { q: t(`${intro} या घनांत आणखी घन मिळवून ${big} × ${big} × ${big} असा मोठा घन बनवायचा आहे. आणखी किती घन लागतील?`, `${intro} More cubes are to be added to make a big ${big} × ${big} × ${big} cube. How many more cubes are needed?`), a: big ** 3 - total, w: [big ** 3, box - total, 3 * big - total > 0 ? big * big - total + big : big ** 3 - total + big, big ** 3 - total - 1], steps: [t(`मोठा घन = ${big} × ${big} × ${big} = ${big ** 3}`, `Big cube = ${big} × ${big} × ${big} = ${big ** 3}`), `${big ** 3} − ${total} = ${big ** 3 - total}`, t('युक्ती: मोठ्या घनातले सगळे − आत्ताचे', 'Trick: all the cubes of the big cube − the ones now')] }),
+        vol: () => mk(R, { q: t(`${intro} प्रत्येक लहान घनाची कडा ${e} सेमी असेल तर संपूर्ण रचनेचे घनफळ किती?`, `${intro} If the edge of each small cube is ${e} cm, what is the volume of the whole arrangement?`), a: total * e ** 3, fmt: v => nf(v) + t(' घसेमी', ' cu.cm'), w: [total * e, total * e * e, total * e ** 3 + e ** 3, box * e ** 3], steps: [t(`एका घनाचे घनफळ = ${e} × ${e} × ${e} = ${e ** 3} घसेमी`, `Volume of one cube = ${e} × ${e} × ${e} = ${e ** 3} cu.cm`), t(`${total} घन × ${e ** 3} = ${total * e ** 3} घसेमी`, `${total} cubes × ${e ** 3} = ${total * e ** 3} cu.cm`), t('युक्ती: एका घनाचे घनफळ × घनांची संख्या', 'Trick: volume of one cube × number of cubes')] }),
       };
       const order = L === 1 ? [['total', 'topVis'], ['total', 'fill']] : L === 2 ? [['total', 'fill'], ['fill', 'topVis'], ['total', 'vol'], ['topVis', 'cube']] : [['fill', 'cube'], ['vol', 'fill'], ['cube', 'vol'], ['total', 'cube']];
       return pairUp(R, fig, Q, order, '🧊');
@@ -552,12 +558,12 @@
     const ln = (a, c) => `<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${c[0].toFixed(1)}" y2="${c[1].toFixed(1)}" stroke="#222" stroke-width="1"/>`;
     for (let k = 1; k < n; k++) b += ln(P(k, 0, n), P(k, n, n)) + ln(P(0, k, n), P(n, k, n)) + ln(P(n, k, n), P(n, k, 0)) + ln(P(n, 0, k), P(n, n, k)) + ln(P(k, n, n), P(k, n, 0)) + ln(P(0, n, k), P(n, n, k));
     const fig = svg(Math.ceil(40 + 2 * n * s * 0.866), Math.ceil(32 + 2 * n * s), b);
-    const v = { 3: 8, 2: 12 * (n - 2), 1: 6 * (n - 2) ** 2, 0: (n - 2) ** 3 }, nm = { 3: 'तीन बाजू', 2: 'फक्त दोन बाजू', 1: 'फक्त एक बाजू', 0: 'एकही बाजू' };
-    const intro = `एका मोठ्या घनाच्या सर्व बाजू ${col[0]} रंगाने रंगवल्या आणि आकृतीत दाखवल्याप्रमाणे त्याचे ${n ** 3} समान लहान घन केले.`;
-    const why = { 3: 'तीन बाजू रंगलेले = कोपरे = 8', 2: `दोन बाजू = कडांवरचे (कोपरे सोडून) = 12 × (${n} − 2) = ${v[2]}`, 1: `एक बाजू = प्रत्येक पृष्ठाच्या मधले = 6 × (${n} − 2)² = ${v[1]}`, 0: `एकही नाही = आतले = (${n} − 2)³ = ${v[0]}` };
-    const kq = k => () => mk(R, { q: `${intro} ${nm[k]} रंगलेले लहान घन किती?`, a: v[k], w: [...[3, 2, 1, 0].filter(j => j !== k).map(j => v[j]), n ** 3, v[k] + 4, 6 * n].filter(x => x !== v[k]), steps: [`प्रत्येक कडेवर ${n} लहान घन`, why[k]] });
+    const v = { 3: 8, 2: 12 * (n - 2), 1: 6 * (n - 2) ** 2, 0: (n - 2) ** 3 }, nm = { 3: 'तीन बाजू', 2: 'फक्त दोन बाजू', 1: 'फक्त एक बाजू', 0: 'एकही बाजू' }, nmE = { 3: 'three faces', 2: 'only two faces', 1: 'only one face', 0: 'no face' };
+    const intro = t(`एका मोठ्या घनाच्या सर्व बाजू ${col[0]} रंगाने रंगवल्या आणि आकृतीत दाखवल्याप्रमाणे त्याचे ${n ** 3} समान लहान घन केले.`, `All the faces of a big cube are painted ${col[2]} and it is cut into ${n ** 3} equal small cubes as shown in the figure.`);
+    const why = t({ 3: 'तीन बाजू रंगलेले = कोपरे = 8', 2: `दोन बाजू = कडांवरचे (कोपरे सोडून) = 12 × (${n} − 2) = ${v[2]}`, 1: `एक बाजू = प्रत्येक पृष्ठाच्या मधले = 6 × (${n} − 2)² = ${v[1]}`, 0: `एकही नाही = आतले = (${n} − 2)³ = ${v[0]}` }, { 3: 'three faces painted = the corners = 8', 2: `two faces = on the edges (not the corners) = 12 × (${n} − 2) = ${v[2]}`, 1: `one face = in the middle of each face = 6 × (${n} − 2)² = ${v[1]}`, 0: `no face = inside = (${n} − 2)³ = ${v[0]}` });
+    const kq = k => () => mk(R, { q: t(`${intro} ${nm[k]} रंगलेले लहान घन किती?`, `${intro} How many small cubes have ${nmE[k]} painted?`), a: v[k], w: [...[3, 2, 1, 0].filter(j => j !== k).map(j => v[j]), n ** 3, v[k] + 4, 6 * n].filter(x => x !== v[k]), steps: [t(`प्रत्येक कडेवर ${n} लहान घन`, `${n} small cubes on every edge`), t(`युक्ती: ${why[k]}`, `Trick: ${why[k]}`)] });
     const Q = { v3: kq(3), v2: kq(2), v1: kq(1), v0: kq(0),
-      some: () => mk(R, { q: `${intro} कमीत कमी एक बाजू रंगलेले लहान घन किती?`, a: n ** 3 - v[0], w: [v[1], n ** 3, v[1] + v[2], v[0]], steps: [`एकूण ${n ** 3} − एकही न रंगलेले ${v[0]}`, `= ${n ** 3 - v[0]}`] }) };
+      some: () => mk(R, { q: t(`${intro} कमीत कमी एक बाजू रंगलेले लहान घन किती?`, `${intro} How many small cubes have at least one face painted?`), a: n ** 3 - v[0], w: [v[1], n ** 3, v[1] + v[2], v[0]], steps: [t(`एकूण ${n ** 3} − एकही न रंगलेले ${v[0]}`, `All ${n ** 3} − not painted at all ${v[0]}`), `= ${n ** 3 - v[0]}`, t('युक्ती: सगळे − आतले न रंगलेले', 'Trick: all − the unpainted ones inside')] }) };
     const order = L === 1 ? [['v3', 'v2'], ['v2', 'v1'], ['v3', 'v1'], ['v1', 'v0']] : [['v2', 'v0'], ['v1', 'some'], ['v3', 'v1'], ['v0', 'some'], ['v2', 'v1']];
     return pairUp(R, fig, Q, order, '🧊');
   } };
@@ -633,7 +639,7 @@
   T.countPair = { name: 'आकृती मोजणी — किती त्रिकोण / आयत / चौरस (एका आकृतीवर 2 प्रश्न)', gen(R, L, g7) {
     L = L || 2;
     const lim = [0, 12, 24, 44][L];
-    for (let t = 0; t < 30; t++) {
+    for (let tr = 0; tr < 30; tr++) {
       const fam = R.pick(L === 1 ? ['grid', 'fan', 'rectX', 'triMid', 'house'] : ['grid', 'grid', 'fan', 'rectX', 'triMid', 'house']);
       let segs = COUNT_FAM[fam](R, L); const meta = { ...segs.meta };
       // turn / mirror (the count does not change, the picture does)
@@ -647,41 +653,43 @@
       const xs = segs.flatMap(s => [s[0], s[2]]), ys = segs.flatMap(s => [s[1], s[3]]), x0 = Math.min(...xs), y0 = Math.min(...ys), sc = Math.min(240 / ((Math.max(...xs) - x0) || 1), 170 / ((Math.max(...ys) - y0) || 1));
       const X = x => 14 + (x - x0) * sc, Y = y => 14 + (y - y0) * sc;
       const fig = svg(Math.ceil(28 + (Math.max(...xs) - x0) * sc), Math.ceil(28 + (Math.max(...ys) - y0) * sc), segs.map(([a, b, cc, d], i) => `<line x1="${X(a).toFixed(1)}" y1="${Y(b).toFixed(1)}" x2="${X(cc).toFixed(1)}" y2="${Y(d).toFixed(1)}" stroke="${redLine && i === segs.length - 1 ? '#d32f2f' : '#222'}" stroke-width="${redLine && i === segs.length - 1 ? 3.2 : 2.4}" stroke-linecap="round"/>`).join(''));
-      const hint = { tri: 'एकेक लहान त्रिकोण मोजा, मग दोन-दोन, तीन-तीन भाग मिळून होणारे मोठे त्रिकोण; प्रत्येक बाजू काढलेल्या रेषेवरच हवी', rect: 'आडव्या व उभ्या रेषांच्या जोड्या निवडा: प्रत्येक जोडी एक आयत देते (चौरसही आयतच)', sq: 'लहान चौरस, मग 2 × 2 चे, 3 × 3 चे … असे मोजा' };
+      const hint = { tri: t('युक्ती: एकेक लहान त्रिकोण मोजा, मग दोन-दोन, तीन-तीन भाग मिळून होणारे मोठे त्रिकोण; प्रत्येक बाजू काढलेल्या रेषेवरच हवी', 'Trick: count the small triangles one by one, then the bigger ones made of 2, 3 … parts; every side must lie on a drawn line'), rect: t('युक्ती: आडव्या व उभ्या रेषांच्या जोड्या निवडा: प्रत्येक जोडी एक आयत देते (चौरसही आयतच)', 'Trick: choose pairs of flat and upright lines: every pair gives a rectangle (a square is a rectangle too)') };
       const near = a => [a + 1, Math.max(1, a - 1), a + 2, a + 3, Math.max(1, a - 2)];
       // ── युक्ती (quick way) for this very figure: a formula only when it gives the counted answer, else "आकारानुसार" ──
       const C2 = k => k * (k - 1) / 2;
       // a triangle with lines only from the top and only across = the same पंखा rule
       const F = fam === 'fan' ? meta : fam === 'triMid' && !meta.o.includes('m2') && !meta.o.includes('m3') ? { n: 2 + (meta.o.includes('med') ? 1 : 0), layers: 1 + (meta.o.includes('m1') ? 1 : 0) + (meta.o.includes('h') ? 1 : 0) } : null;
       const bySize = list => { const m = new Map(); list.forEach(v => { const k = Math.round(v * 1e3); m.set(k, (m.get(k) || 0) + 1); }); return [...m.entries()].sort((a, b) => a[0] - b[0]).map(e => e[1]); };
-      const sizeLine = (list, what) => { const g = bySize(list); return g.length > 1 ? `आकारानुसार (लहान → मोठे) मोजा: ${g.join(' + ')} = ${list.length} ${what}` : `सगळे ${what} एकाच आकाराचे: ${list.length}`; };
+      const sizeLine = (list, what) => { const g = bySize(list); return g.length > 1 ? t(`आकारानुसार (लहान → मोठे) मोजा: ${g.join(' + ')} = ${list.length} ${what}`, `Count by size (small → big): ${g.join(' + ')} = ${list.length} ${what}`) : t(`सगळे ${what} एकाच आकाराचे: ${list.length}`, `All the ${what} are of one size: ${list.length}`); };
+      const TRI = t('त्रिकोण', 'triangles'), REC = t('आयत', 'rectangles');
       const triTrick = () => {
-        if (F && C2(F.n) * F.layers === c.tri) return [`युक्ती: शिरोबिंदूपासून तळाला जाणाऱ्या रेषा मोजा (दोन बाजू धरून) = ${F.n}`, `एका थरात त्रिकोण = ${F.n} × ${F.n - 1} ÷ 2 = ${C2(F.n)}`, F.layers > 1 ? `आडव्या रेषांमुळे ${F.layers} थर → ${C2(F.n)} × ${F.layers} = ${c.tri}` : `उत्तर ${c.tri}`];
-        if (fam === 'grid' && meta.one * 2 + meta.X * 8 === c.tri) return ['युक्ती: एक कर्ण असलेल्या खोलीत 2 त्रिकोण; दोन्ही कर्ण (×) असलेल्या खोलीत 8 (4 लहान + 4 अर्धे)', `${meta.one ? meta.one + ' × 2' : ''}${meta.one && meta.X ? ' + ' : ''}${meta.X ? meta.X + ' × 8' : ''} = ${c.tri}`];
-        if (fam === 'rectX' && c.tri === 8 && meta.o.includes('d1') && meta.o.includes('d2')) return ['युक्ती: दोन्ही कर्ण असलेल्या आयतात नेहमी 8 त्रिकोण (4 लहान + कर्णाने केलेले 4 अर्धे)', `उत्तर ${c.tri}`];
-        if (fam === 'rectX' && c.tri === 16 && meta.o.includes('d1') && meta.o.includes('d2') && meta.V === 3 && meta.H === 3 && !meta.o.includes('dia')) return ['युक्ती: कर्ण + दोन्ही मधल्या रेषा = नेहमी 16 त्रिकोण', sizeLine(c.triA, 'त्रिकोण')];
-        if (fam === 'triMid' && c.tri === 5) return ['युक्ती: बाजूंचे मध्यबिंदू जोडले की 4 लहान + 1 मोठा = 5 त्रिकोण', `उत्तर ${c.tri}`];
-        return [hint.tri, sizeLine(c.triA, 'त्रिकोण')];
+        const ANS = x => t(`उत्तर ${x}`, `Answer ${x}`);
+        if (F && C2(F.n) * F.layers === c.tri) return [t(`युक्ती: शिरोबिंदूपासून तळाला जाणाऱ्या रेषा मोजा (दोन बाजू धरून) = ${F.n}`, `Trick: count the lines from the top vertex to the base (with the two sides) = ${F.n}`), t(`एका थरात त्रिकोण = ${F.n} × ${F.n - 1} ÷ 2 = ${C2(F.n)}`, `Triangles in one layer = ${F.n} × ${F.n - 1} ÷ 2 = ${C2(F.n)}`), F.layers > 1 ? t(`आडव्या रेषांमुळे ${F.layers} थर → ${C2(F.n)} × ${F.layers} = ${c.tri}`, `The flat lines make ${F.layers} layers → ${C2(F.n)} × ${F.layers} = ${c.tri}`) : ANS(c.tri)];
+        if (fam === 'grid' && meta.one * 2 + meta.X * 8 === c.tri) return [t('युक्ती: एक कर्ण असलेल्या खोलीत 2 त्रिकोण; दोन्ही कर्ण (×) असलेल्या खोलीत 8 (4 लहान + 4 अर्धे)', 'Trick: a box with one diagonal has 2 triangles; a box with both diagonals (×) has 8 (4 small + 4 halves)'), `${meta.one ? meta.one + ' × 2' : ''}${meta.one && meta.X ? ' + ' : ''}${meta.X ? meta.X + ' × 8' : ''} = ${c.tri}`];
+        if (fam === 'rectX' && c.tri === 8 && meta.o.includes('d1') && meta.o.includes('d2')) return [t('युक्ती: दोन्ही कर्ण असलेल्या आयतात नेहमी 8 त्रिकोण (4 लहान + कर्णाने केलेले 4 अर्धे)', 'Trick: a rectangle with both diagonals always has 8 triangles (4 small + 4 halves made by the diagonals)'), ANS(c.tri)];
+        if (fam === 'rectX' && c.tri === 16 && meta.o.includes('d1') && meta.o.includes('d2') && meta.V === 3 && meta.H === 3 && !meta.o.includes('dia')) return [t('युक्ती: कर्ण + दोन्ही मधल्या रेषा = नेहमी 16 त्रिकोण', 'Trick: diagonals + both middle lines = always 16 triangles'), sizeLine(c.triA, TRI)];
+        if (fam === 'triMid' && c.tri === 5) return [t('युक्ती: बाजूंचे मध्यबिंदू जोडले की 4 लहान + 1 मोठा = 5 त्रिकोण', 'Trick: joining the midpoints of the sides gives 4 small + 1 big = 5 triangles'), ANS(c.tri)];
+        return [hint.tri, sizeLine(c.triA, TRI)];
       };
       const rectTrick = () => {
         const ax = c.recs.filter(r => !r.tilt).length, tl = c.rect - ax;
-        if (meta.V && C2(meta.V) * C2(meta.H) === ax && ax) return [`युक्ती: उभ्या रेषा ${meta.V} → जोड्या ${meta.V} × ${meta.V - 1} ÷ 2 = ${C2(meta.V)}`, `आडव्या रेषा ${meta.H} → जोड्या ${meta.H} × ${meta.H - 1} ÷ 2 = ${C2(meta.H)}`, `एक उभी जोडी + एक आडवी जोडी = एक आयत → ${C2(meta.V)} × ${C2(meta.H)} = ${ax}`, tl ? `+ तिरके चौरस ${tl} (समभुज चौकोनामुळे) = ${c.rect}` : `उत्तर ${c.rect}${c.sq ? ` (त्यांपैकी ${c.sq} चौरस)` : ''}`];
-        return [hint.rect, sizeLine(c.recs.map(r => r.area), 'आयत')];
+        if (meta.V && C2(meta.V) * C2(meta.H) === ax && ax) return [t(`युक्ती: उभ्या रेषा ${meta.V} → जोड्या ${meta.V} × ${meta.V - 1} ÷ 2 = ${C2(meta.V)}`, `Trick: ${meta.V} upright lines → pairs ${meta.V} × ${meta.V - 1} ÷ 2 = ${C2(meta.V)}`), t(`आडव्या रेषा ${meta.H} → जोड्या ${meta.H} × ${meta.H - 1} ÷ 2 = ${C2(meta.H)}`, `${meta.H} flat lines → pairs ${meta.H} × ${meta.H - 1} ÷ 2 = ${C2(meta.H)}`), t(`एक उभी जोडी + एक आडवी जोडी = एक आयत → ${C2(meta.V)} × ${C2(meta.H)} = ${ax}`, `one upright pair + one flat pair = one rectangle → ${C2(meta.V)} × ${C2(meta.H)} = ${ax}`), tl ? t(`+ तिरके चौरस ${tl} (समभुज चौकोनामुळे) = ${c.rect}`, `+ ${tl} tilted squares (from the rhombus) = ${c.rect}`) : t(`उत्तर ${c.rect}${c.sq ? ` (त्यांपैकी ${c.sq} चौरस)` : ''}`, `Answer ${c.rect}${c.sq ? ` (${c.sq} of them squares)` : ''}`)];
+        return [hint.rect, sizeLine(c.recs.map(r => r.area), REC)];
       };
       const sqTrick = () => { const s2 = c.recs.filter(r => r.sq), tl = s2.filter(r => r.tilt).length, st = s2.filter(r => !r.tilt);
-        const g = bySize(st.map(r => r.side)); return ['युक्ती: लहान चौरस, मग 2 × 2 चे, 3 × 3 चे … असे आकारानुसार मोजा', `सरळ चौरस: ${g.length > 1 ? g.join(' + ') + ' = ' : ''}${st.length}${tl ? `; तिरके चौरस ${tl} (विसरू नका!)` : ''}`, `एकूण ${c.sq}`]; };
+        const g = bySize(st.map(r => r.side)); return [t('युक्ती: लहान चौरस, मग 2 × 2 चे, 3 × 3 चे … असे आकारानुसार मोजा', 'Trick: count by size — small squares, then 2 × 2, 3 × 3 …'), t(`सरळ चौरस: ${g.length > 1 ? g.join(' + ') + ' = ' : ''}${st.length}${tl ? `; तिरके चौरस ${tl} (विसरू नका!)` : ''}`, `Straight squares: ${g.length > 1 ? g.join(' + ') + ' = ' : ''}${st.length}${tl ? `; tilted squares ${tl} (do not forget them!)` : ''}`), t(`एकूण ${c.sq}`, `In all ${c.sq}`)]; };
       const lessTrick = () => {
         const last = segs[segs.length - 1], hor = Math.abs(last[1] - last[3]) < 1e-6 && !sw;
-        if (F && hor && C2(F.n) * (F.layers - 1) === c2.tri) return [`आत्ता ${F.layers} थर × ${C2(F.n)} = ${c.tri} त्रिकोण`, `लाल आडवी रेषा काढली की ${F.layers - 1} थर उरतात`, `${C2(F.n)} × ${F.layers - 1} = ${c2.tri}`];
-        if (F && !hor && C2(F.n - 1) * F.layers === c2.tri) return [`शिरोबिंदूपासूनची एक रेषा कमी: ${F.n - 1} रेषा → ${F.n - 1} × ${F.n - 2} ÷ 2 = ${C2(F.n - 1)}`, F.layers > 1 ? `${F.layers} थर → ${C2(F.n - 1)} × ${F.layers} = ${c2.tri}` : `उत्तर ${c2.tri}`];
-        return ['लाल रेषा नसलेली आकृती डोळ्यासमोर आणा; त्या रेषेवर बाजू असलेले त्रिकोण आता मोडतात', sizeLine(c2.triA, 'त्रिकोण'), `${c.tri} पैकी ${c.tri - c2.tri} मोडले → उत्तर ${c2.tri}`];
+        if (F && hor && C2(F.n) * (F.layers - 1) === c2.tri) return [t(`युक्ती: आत्ता ${F.layers} थर × ${C2(F.n)} = ${c.tri} त्रिकोण`, `Trick: now ${F.layers} layers × ${C2(F.n)} = ${c.tri} triangles`), t(`लाल आडवी रेषा काढली की ${F.layers - 1} थर उरतात`, `Without the red flat line, ${F.layers - 1} layers are left`), `${C2(F.n)} × ${F.layers - 1} = ${c2.tri}`];
+        if (F && !hor && C2(F.n - 1) * F.layers === c2.tri) return [t(`युक्ती: शिरोबिंदूपासूनची एक रेषा कमी: ${F.n - 1} रेषा → ${F.n - 1} × ${F.n - 2} ÷ 2 = ${C2(F.n - 1)}`, `Trick: one line less from the top vertex: ${F.n - 1} lines → ${F.n - 1} × ${F.n - 2} ÷ 2 = ${C2(F.n - 1)}`), F.layers > 1 ? t(`${F.layers} थर → ${C2(F.n - 1)} × ${F.layers} = ${c2.tri}`, `${F.layers} layers → ${C2(F.n - 1)} × ${F.layers} = ${c2.tri}`) : t(`उत्तर ${c2.tri}`, `Answer ${c2.tri}`)];
+        return [t('युक्ती: लाल रेषा नसलेली आकृती डोळ्यासमोर आणा; त्या रेषेवर बाजू असलेले त्रिकोण आता मोडतात', 'Trick: picture the figure without the red line; the triangles with a side on that line are broken now'), sizeLine(c2.triA, TRI), t(`${c.tri} पैकी ${c.tri - c2.tri} मोडले → उत्तर ${c2.tri}`, `${c.tri - c2.tri} of ${c.tri} are broken → answer ${c2.tri}`)];
       };
       const Q = {
-        less: () => redLine && mk(R, { q: 'खालील आकृतीतील लाल रेषा काढून टाकली तर किती त्रिकोण उरतील?', a: c2.tri, w: [c.tri, ...near(c2.tri), c.tri - c2.tri].filter(v => v !== c2.tri), steps: lessTrick() }),
-        tri: () => c.tri >= 2 && mk(R, { q: `खालील आकृतीत एकूण किती त्रिकोण आहेत?${redLine ? ' (लाल रेषाही धरून)' : ''}`, a: c.tri, w: [...near(c.tri), c.rect].filter(v => v !== c.tri), steps: triTrick() }),
-        rect: () => c.rect >= 2 && mk(R, { q: 'खालील आकृतीत एकूण किती आयत आहेत? (चौरसही आयतच मोजा)', a: c.rect, w: [...near(c.rect), c.rect - c.sq || c.rect + 4].filter(v => v !== c.rect), steps: rectTrick() }),
-        sq: () => c.sq >= 2 && c.sq < c.rect && mk(R, { q: 'खालील आकृतीत एकूण किती चौरस आहेत?', a: c.sq, w: [c.rect, ...near(c.sq)].filter(v => v !== c.sq), steps: sqTrick() }),
-        more: () => c.tri && c.rect && c.tri !== c.rect && mk(R, { q: `खालील आकृतीत त्रिकोण आणि आयत (चौरसांसह) यांच्या संख्येत किती फरक आहे?`, a: Math.abs(c.tri - c.rect), w: [c.tri + c.rect, ...near(Math.abs(c.tri - c.rect))].filter(v => v !== Math.abs(c.tri - c.rect)), steps: [`त्रिकोण ${c.tri}, आयत ${c.rect}`, `फरक = ${Math.abs(c.tri - c.rect)}`] }),
+        less: () => redLine && mk(R, { q: t('खालील आकृतीतील लाल रेषा काढून टाकली तर किती त्रिकोण उरतील?', 'If the red line in the figure below is removed, how many triangles will be left?'), a: c2.tri, w: [c.tri, ...near(c2.tri), c.tri - c2.tri].filter(v => v !== c2.tri), steps: lessTrick() }),
+        tri: () => c.tri >= 2 && mk(R, { q: t(`खालील आकृतीत एकूण किती त्रिकोण आहेत?${redLine ? ' (लाल रेषाही धरून)' : ''}`, `How many triangles are there in the given figure?${redLine ? ' (with the red line too)' : ''}`), a: c.tri, w: [...near(c.tri), c.rect].filter(v => v !== c.tri), steps: triTrick() }),
+        rect: () => c.rect >= 2 && mk(R, { q: t('खालील आकृतीत एकूण किती आयत आहेत? (चौरसही आयतच मोजा)', 'How many rectangles are there in the given figure? (count squares as rectangles too)'), a: c.rect, w: [...near(c.rect), c.rect - c.sq || c.rect + 4].filter(v => v !== c.rect), steps: rectTrick() }),
+        sq: () => c.sq >= 2 && c.sq < c.rect && mk(R, { q: t('खालील आकृतीत एकूण किती चौरस आहेत?', 'How many squares are there in the given figure?'), a: c.sq, w: [c.rect, ...near(c.sq)].filter(v => v !== c.sq), steps: sqTrick() }),
+        more: () => c.tri && c.rect && c.tri !== c.rect && mk(R, { q: t('खालील आकृतीत त्रिकोण आणि आयत (चौरसांसह) यांच्या संख्येत किती फरक आहे?', 'In the given figure, what is the difference between the number of triangles and of rectangles (with squares)?'), a: Math.abs(c.tri - c.rect), w: [c.tri + c.rect, ...near(Math.abs(c.tri - c.rect))].filter(v => v !== Math.abs(c.tri - c.rect)), steps: [t(`त्रिकोण ${c.tri}, आयत ${c.rect}`, `Triangles ${c.tri}, rectangles ${c.rect}`), t(`फरक = ${Math.abs(c.tri - c.rect)}`, `Difference = ${Math.abs(c.tri - c.rect)}`), t('युक्ती: दोन्ही वेगळे मोजा, मग वजा करा', 'Trick: count both separately, then subtract')] }),
       };
       const q = pairUp(R, fig, Q, redLine ? [['tri', 'less']] : [['tri', 'rect'], ['rect', 'sq'], ['tri', 'sq'], ...(L === 3 ? [['tri', 'more'], ['sq', 'more']] : [])], '🔺');
       if (q) { q.cnt = c; return q; }
