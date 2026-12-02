@@ -86,7 +86,7 @@
   // draw: side lengths on every side except the hidden ones ("?" on the asked one).
   // Returns '' when two labels would overlap (the caller then takes another figure).
   function drawShape(sh, unit, scale, hide, ask) {
-    const s = 30, P = 44, Wp = sh.W * s + 2 * P, Hp = sh.H * s + 2 * P, E = edges(sh.poly);
+    const s = 30, P = 66, Wp = sh.W * s + 2 * P, Hp = sh.H * s + 2 * P, E = edges(sh.poly);   // P ≥ the widest side label ("120 सेमी"), else the left side never fits and the type made nothing
     const X = x => P + x * s, Y = y => P + y * s;
     let b = `<polygon points="${sh.poly.map(([x, y]) => X(x) + ',' + Y(y)).join(' ')}" fill="#eef4ff" stroke="#222" stroke-width="2.2"/>`;
     const boxes = [];

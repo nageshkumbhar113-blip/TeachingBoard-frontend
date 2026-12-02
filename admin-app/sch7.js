@@ -15,18 +15,18 @@
   // key: [[regex on the question (मराठी | English) or null = default, मराठी, English], …] — the first match wins
   const TRICK7 = {
     m7oddSum: [[/√|cube|घन/, 'युक्ती: 1³ + 2³ + … + n³ चे वर्गमूळ = 1 + 2 + … + n = n(n+1)/2', 'Trick: √(1³ + 2³ + … + n³) = 1 + 2 + … + n = n(n+1)/2'], [null, 'युक्ती: 1 पासून n विषम संख्यांची बेरीज = n². 1 ते 100 मध्ये 50 विषम → 2500', 'Trick: sum of the first n odd numbers = n². 1 to 100 has 50 odd numbers → 2500']],
-    m7recur: [[null, 'युक्ती: अंश/9 → एक अंक आवर्ती, अंश/99 → दोन अंक आवर्ती (73/99 = 0.7373…)', 'Trick: numerator/9 → one digit repeats, numerator/99 → two digits repeat (73/99 = 0.7373…)']],
-    m7between: [[null, 'युक्ती: अंशाला छेदाने भागा — भागाकार q असेल तर संख्या q व q+1 च्या मध्ये (ऋण असेल तर −q−1 व −q)', 'Trick: divide the numerator by the denominator — quotient q means it lies between q and q+1 (for a negative number, −q−1 and −q)']],
+    m7recur: [[/अपूर्णांक रूपात|as a fraction/, 'युक्ती: 0.ab ab … = ab/99, 0.a a … = a/9; मग संक्षिप्त रूप', 'Trick: 0.abab… = ab/99, 0.aaa… = a/9; then reduce'], [null, 'युक्ती: अंश/9 → एक अंक आवर्ती, अंश/99 → दोन अंक आवर्ती (73/99 = 0.7373…)', 'Trick: numerator/9 → one digit repeats, numerator/99 → two digits repeat (73/99 = 0.7373…)']],
+    m7between: [[/किती पूर्णांक|How many integers/, 'युक्ती: दोन्ही संख्यांचे पूर्णांक भाग काढा; मधले सर्व पूर्णांक (शून्यासह) मोजा = मोठा − लहान + 1', 'Trick: find the whole parts of both numbers; count every integer between them (with zero) = bigger − smaller + 1'], [null, 'युक्ती: अंशाला छेदाने भागा — भागाकार q असेल तर संख्या q व q+1 च्या मध्ये (ऋण असेल तर −q−1 व −q)', 'Trick: divide the numerator by the denominator — quotient q means it lies between q and q+1 (for a negative number, −q−1 and −q)']],
     m7numLine: [[null, 'युक्ती: एका एककात किती भाग ते मोजा; बिंदू = पूर्णांक + भाग/एकूण भाग', 'Trick: count the parts in one unit; point = whole number + parts/total parts']],
     m7lcmOdd: [[null, 'युक्ती: ल.सा.वि. = n(n+2) — √ल.सा.वि. च्या लगेच खालची विषम संख्या ही लहान संख्या (√2499 ≈ 50 → 49 व 51)', 'Trick: L.C.M. = n(n+2) — the odd number just below √L.C.M. is the smaller one (√2499 ≈ 50 → 49 and 51)']],
     m7greatest: [[null, 'युक्ती: सर्वांचा छेद सारखा करा (ल.सा.वि.) किंवा प्रत्येकाचे दशांश रूप 2 अंकांपर्यंत काढा', 'Trick: make all denominators equal (L.C.M.) or write each as a decimal to 2 places']],
     m7divisible: [[null, 'युक्ती: सर्वांत लहान संख्या घ्या आणि तिचे अवयव पाडा — तेच अवयव बाकीच्यांना लागू होतात का ते तपासा', 'Trick: take the smallest number and factorise it — check whether those factors divide the others']],
     m7cycStmt: [[null, 'युक्ती: a व b सहमूळ असतील तरच "a व b ने विभाज्य ⇒ a×b ने विभाज्य" (उदा. 3 व 4 → 12, पण 4 व 6 → 24 नाही)', 'Trick: only when a and b are co-prime does "divisible by a and b ⇒ divisible by a×b" hold (3 and 4 → 12, but 4 and 6 → not 24)']],
     m7stmt: [[null, 'युक्ती: प्रत्येक विधानाला एक लहान उदाहरण लावून पाहा — एका उदाहरणाने चूक दिसली तर ते विधान चुकीचे (1 मूळ नाही, 0 नैसर्गिक नाही)', 'Trick: test each statement with a small example — one counter-example makes it false (1 is not prime, 0 is not natural)']],
-    m7inverse: [[null, 'युक्ती: गुणाकार व्यस्त = उलटा अपूर्णांक, बेरीज व्यस्त = चिन्ह बदला', 'Trick: multiplicative inverse = turn the fraction upside down; additive inverse = change the sign']],
+    m7inverse: [[/या संख्येचा|inverse of −/, 'युक्ती: गुणाकार व्यस्त = उलटा अपूर्णांक, चिन्ह तेच; बेरीज व्यस्त = फक्त चिन्ह बदला', 'Trick: multiplicative inverse = turn the fraction upside down, same sign; additive inverse = change only the sign'], [null, 'युक्ती: गुणाकार व्यस्त = उलटा अपूर्णांक, बेरीज व्यस्त = चिन्ह बदला', 'Trick: multiplicative inverse = turn the fraction upside down; additive inverse = change the sign']],
     m7index: [[/x\b|=.*x/, 'युक्ती: aˣ + aˣ⁺¹ = aˣ(1 + a) — आधी (1 + a) ने भागा, मग a चा घात ओळखा', 'Trick: aˣ + aˣ⁺¹ = aˣ(1 + a) — divide by (1 + a) first, then spot the power of a'], [null, 'युक्ती: सगळे एकाच पायात (2, 3, 5) लिहा, मग घात मिळवा/वजा करा: (aᵐ)ⁿ = aᵐⁿ', 'Trick: write everything with the same base (2, 3, 5), then add/subtract the powers: (aᵐ)ⁿ = aᵐⁿ']],
     m7nested: [[null, 'युक्ती: √(n(n+1)(n+2)(n+3) + 1) = n² + 3n + 1 — थेट उत्तर', 'Trick: √(n(n+1)(n+2)(n+3) + 1) = n² + 3n + 1 — direct answer']],
-    m7sqFrac: [[null, 'युक्ती: a⁴ − 1 = (a² − 1)(a² + 1) — म्हणून भागाकार उरलेला कंसच', 'Trick: a⁴ − 1 = (a² − 1)(a² + 1) — so the quotient is just the other bracket']],
+    m7sqFrac: [[/^\d+ × \d+ = \?/, 'युक्ती: दोन्ही संख्यांच्या मधली गोल संख्या a घ्या: (a + b)(a − b) = a² − b²', 'Trick: take the round number a in the middle: (a + b)(a − b) = a² − b²'], [null, 'युक्ती: a⁴ − 1 = (a² − 1)(a² + 1) — म्हणून भागाकार उरलेला कंसच', 'Trick: a⁴ − 1 = (a² − 1)(a² + 1) — so the quotient is just the other bracket']],
     m7identity: [[/−.*\)².*−|\)² − \(/, 'युक्ती: (a + b)² − (a − b)² = 4ab — विस्तार करायची गरज नाही', 'Trick: (a + b)² − (a − b)² = 4ab — no need to expand'], [/\+.*\)².*\+|\)² \+ \(/, 'युक्ती: (a + b)² + (a − b)² = 2(a² + b²)', 'Trick: (a + b)² + (a − b)² = 2(a² + b²)'], [null, 'युक्ती: मधले पद = 2 × पहिले × दुसरे; चिन्ह कंसातील चिन्हासारखे. शेवटचे पद नेहमी +', 'Trick: middle term = 2 × first × second with the bracket\'s sign; the last term is always +']],
     m7factor: [[/³/, 'युक्ती: a³ − b³ = (a − b)(a² + ab + b²) — दुसऱ्या कंसात ab चे चिन्ह +', 'Trick: a³ − b³ = (a − b)(a² + ab + b²) — the ab in the second bracket is +'], [null, 'युक्ती: पर्यायातील कंस गुणून पाहण्याऐवजी शेवटचे पद (गुणाकार) व मधले पद (बेरीज) तपासा', 'Trick: instead of multiplying out, check the last term (product) and the middle term (sum) of each option']],
     m7perfect: [[null, 'युक्ती: a² + b² पूर्ण वर्ग होण्यासाठी मधले पद = 2ab (√पहिले × √दुसरे × 2)', 'Trick: to make a² + b² a perfect square, add 2ab (√first × √second × 2)']],
@@ -34,27 +34,27 @@
     m7polyAdd: [[null, 'युक्ती: हवी असलेली राशी = बेरीज − दिलेली राशी; प्रत्येक घात वेगळा वजा करा', 'Trick: required expression = sum − given expression; subtract power by power']],
     m7value: [[null, 'युक्ती: आधी प्रत्येक पदाची किंमत वेगळी काढा, मग चिन्हांसह बेरीज करा (ऋण × ऋण = धन)', 'Trick: find each term separately, then add with signs (negative × negative = positive)']],
     m7linear: [[/पट|times/, 'युक्ती: p पट + q पट = (p + q) पट — थेट N ÷ (p + q)', 'Trick: p times + q times = (p + q) times — directly N ÷ (p + q)'], [null, 'युक्ती: पर्यायातील किंमत समीकरणात ठेवून पाहा — बहुधा पहिल्या 10 सेकंदांत उत्तर मिळते', 'Trick: put the options into the equation — usually the answer comes in 10 seconds']],
-    m7ageRatio: [[null, 'युक्ती: वय = गुणोत्तराचा भाग × k; पर्यायातील वय घेऊन k काढा आणि t वर्षांनंतरचे गुणोत्तर जुळते का ते पाहा — 20 सेकंदांत उत्तर', 'Trick: age = ratio term × k; take the age in an option, find k and check that the ratio after t years matches — answer in 20 seconds']],
-    m7ratioPct: [[null, 'युक्ती: x चे p% = y चे q% ⇒ x : y = q : p (उलटे)', 'Trick: p% of x = q% of y ⇒ x : y = q : p (crossed)']],
-    m7share: [[null, 'युक्ती: गुंतवणूक सोप्या गुणोत्तरात आणा (91000 : 65000 = 7 : 5), मग नफा ÷ एकूण भाग × आपले भाग', 'Trick: reduce the investments to a simple ratio (91000 : 65000 = 7 : 5), then profit ÷ total parts × own parts']],
-    m7coins: [[null, 'युक्ती: प्रत्येकी एक नाणे घेऊन एक संच करा (5 + 10 + 20 = 35) — एकूण ÷ संच = प्रत्येक प्रकारची नाणी', 'Trick: one coin of each kind makes a set (5 + 10 + 20 = 35) — total ÷ set value = coins of each kind']],
-    m7birds: [[null, 'युक्ती: अपूर्णांकांची बेरीज करून 1 मधून वजा करा — उरलेला भाग = दिलेली संख्या', 'Trick: add the fractions and subtract from 1 — the remaining part equals the given number']],
-    m7pctEq: [[null, 'युक्ती: x चे a% = N चे b% ⇒ x = N × b ÷ a (20% x = 10% of 8000 → x = 4000)', 'Trick: a% of x = b% of N ⇒ x = N × b ÷ a (20% of x = 10% of 8000 → x = 4000)']],
+    m7ageRatio: [[/होईल\. तर ब चे आजचे|will be \d+ years old/, 'युक्ती: आधी भावी वयातून वर्षे वजा करा → आजचे वय → k; मग दुसऱ्याचे वय = भाग × k', 'Trick: first take the years away from the future age → present age → k; then the other age = parts × k'], [/बेरीज|sum of/, 'युक्ती: बेरीज ÷ गुणोत्तरांच्या भागांची बेरीज = k; मग वय = भाग × k, आणि पुढील वर्षे मिळवा', 'Trick: sum ÷ (sum of the ratio parts) = k; age = parts × k, then add the years'], [null, 'युक्ती: वय = गुणोत्तराचा भाग × k; पर्यायातील वय घेऊन k काढा आणि t वर्षांनंतरचे गुणोत्तर जुळते का ते पाहा — 20 सेकंदांत उत्तर', 'Trick: age = ratio term × k; take the age in an option, find k and check that the ratio after t years matches — answer in 20 seconds']],
+    m7ratioPct: [[/किती टक्के|what percent/, 'युक्ती: x : y = a : b ⇒ x हा y चे (a ÷ b × 100)%', 'Trick: x : y = a : b ⇒ x is (a ÷ b × 100)% of y'], [null, 'युक्ती: x चे p% = y चे q% ⇒ x : y = q : p (उलटे)', 'Trick: p% of x = q% of y ⇒ x : y = q : p (crossed)']],
+    m7share: [[/एकूण नफा किती|total profit/, 'युक्ती: एकाचा वाटा ÷ त्याचे भाग = 1 भाग; × एकूण भाग = एकूण नफा', 'Trick: one share ÷ its parts = 1 part; × total parts = total profit'], [/महिन्यांसाठी|months/, 'युक्ती: वाटा ∝ गुंतवणूक × महिने; दोन्ही गुणाकार सोप्या गुणोत्तरात आणा', 'Trick: share ∝ investment × months; reduce both products to a simple ratio'], [null, 'युक्ती: गुंतवणूक सोप्या गुणोत्तरात आणा (91000 : 65000 = 7 : 5), मग नफा ÷ एकूण भाग × आपले भाग', 'Trick: reduce the investments to a simple ratio (91000 : 65000 = 7 : 5), then profit ÷ total parts × own parts']],
+    m7coins: [[/प्रमाणात|ratio/, 'युक्ती: गुणोत्तराप्रमाणे एक संच करा (1×a + 2×b + 5×c रुपये); एकूण ÷ संचाची किंमत = संच', 'Trick: make one set by the ratio (1×a + 2×b + 5×c rupees); total ÷ value of a set = number of sets'], [null, 'युक्ती: प्रत्येकी एक नाणे घेऊन एक संच करा (5 + 10 + 20 = 35) — एकूण ÷ संच = प्रत्येक प्रकारची नाणी', 'Trick: one coin of each kind makes a set (5 + 10 + 20 = 35) — total ÷ set value = coins of each kind']],
+    m7birds: [[/मुली|girls/, 'युक्ती: उरलेला भाग (1 − दिलेला अपूर्णांक) = दिलेली संख्या → 1 भाग काढा', 'Trick: the other part (1 − the fraction) = the given number → find one part'], [null, 'युक्ती: अपूर्णांकांची बेरीज करून 1 मधून वजा करा — उरलेला भाग = दिलेली संख्या', 'Trick: add the fractions and subtract from 1 — the remaining part equals the given number']],
+    m7pctEq: [[/वाढ केल्यावर|घट केल्यावर|increased by|decreased by/, 'युक्ती: नवी किंमत = (100 ± p)%; मूळ = नवी × 100 ÷ (100 ± p) — नव्या किमतीचे p% वजा करू नका', 'Trick: the new value is (100 ± p)%; original = new × 100 ÷ (100 ± p) — do not just take p% off the new value'], [/किती टक्के|what percent/, 'युक्ती: टक्के = भाग ÷ पूर्ण × 100; 1/4 = 25%, 1/5 = 20%, 3/4 = 75% लक्षात ठेवा', 'Trick: percent = part ÷ whole × 100; remember 1/4 = 25%, 1/5 = 20%, 3/4 = 75%'], [null, 'युक्ती: x चे a% = N चे b% ⇒ x = N × b ÷ a (20% x = 10% of 8000 → x = 4000)', 'Trick: a% of x = b% of N ⇒ x = N × b ÷ a (20% of x = 10% of 8000 → x = 4000)']],
     m7priceSale: [[null, 'युक्ती: एकूण बदल = x + y + xy/100 % (वाढ +, घट −): 25 व −10 → 25 − 10 − 2.5 = 12.5% वाढ', 'Trick: net change = x + y + xy/100 % (increase +, decrease −): 25 and −10 → 25 − 10 − 2.5 = 12.5% increase']],
-    m7votes: [[null, 'युक्ती: तिसऱ्याचा % = 100 − बाकीचे; मग दिलेली मते ÷ तो % × 100', 'Trick: third candidate\'s % = 100 − the others; then given votes ÷ that % × 100']],
-    m7mix: [[null, 'युक्ती: एकूण मलई (लीटर) ÷ एकूण दूध × 100 — टक्केवारींची सरळ सरासरी घेऊ नका', 'Trick: total cream (litres) ÷ total milk × 100 — never just average the percentages']],
+    m7votes: [[/अवैध|invalid/, 'युक्ती: आधी वैध मते = एकूण × (100 − अवैध)%; मग त्याचे p%', 'Trick: first valid votes = total × (100 − invalid)%; then p% of that'], [/विजयी झाला|won by/, 'युक्ती: दोघांतील फरक = p − (100 − p) = (2p − 100)%; दिलेला फरक ÷ तो % × 100', 'Trick: difference = p − (100 − p) = (2p − 100)%; given margin ÷ that % × 100'], [null, 'युक्ती: तिसऱ्याचा % = 100 − बाकीचे; मग दिलेली मते ÷ तो % × 100', 'Trick: third candidate\'s % = 100 − the others; then given votes ÷ that % × 100']],
+    m7mix: [[/मिसळावे|must be added/, 'युक्ती: दूध बदलत नाही — दुधावरून नव्या प्रमाणातील पाणी काढा, जुने पाणी वजा करा', 'Trick: the milk does not change — find the new water from the milk, then take away the old water'], [null, 'युक्ती: एकूण मलई (लीटर) ÷ एकूण दूध × 100 — टक्केवारींची सरळ सरासरी घेऊ नका', 'Trick: total cream (litres) ÷ total milk × 100 — never just average the percentages']],
     m7profit: [[/पट|times/, 'युक्ती: खरेदी = (k × मोठी विक्री + लहान विक्री) ÷ (k + 1)', 'Trick: cost price = (k × bigger S.P. + smaller S.P.) ÷ (k + 1)'], [/प्रत्येकी|each/, 'युक्ती: दोन्ही विक्री सारखी व नफा% = तोटा% = r ⇒ नेहमी तोटा = r²/100 %', 'Trick: equal selling prices and profit% = loss% = r ⇒ always a loss of r²/100 %'], [/शेकडा|per hundred/, 'युक्ती: दोन्ही किमती एकाच मापात (1 वस्तू) आणा, मग (फरक ÷ खरेदी) × 100', 'Trick: bring both prices to one item, then (difference ÷ cost) × 100'], [null, 'युक्ती: नासलेला माल विकला जात नाही — विक्री = उरलेले × दर, खर्च = सर्व × दर', 'Trick: spoilt goods are not sold — sale = remaining × rate, cost = all × rate']],
     m7disc: [[/छापील किंमत किती|marked price\?/, 'युक्ती: छापील = विक्री × 100 ÷ (100 − सूट%)', 'Trick: marked price = selling price × 100 ÷ (100 − discount%)'], [null, 'युक्ती: सूट% = (छापील − विक्री) ÷ छापील × 100 — पर्यायाचा % छापील किमतीला लावून पाहा', 'Trick: discount% = (marked − selling) ÷ marked × 100 — or try each option\'s % on the marked price']],
-    m7comm: [[null, 'युक्ती: 1% = किमतीचे शंभरावे; 1½% = 1% + ½% (650000 → 6500 + 3250)', 'Trick: 1% = one hundredth of the price; 1½% = 1% + ½% (650000 → 6500 + 3250)']],
+    m7comm: [[/किती रुपये मिळाले|did Sanjay get/, 'युक्ती: विकणारा दलाली देतो → मिळालेली रक्कम = किंमत − दलाली', 'Trick: the seller pays the commission → money received = price − commission'], [/दलाली मिळाली|got a commission/, 'युक्ती: r% = दलाली → किंमत = दलाली × 100 ÷ r', 'Trick: r% = commission → price = commission × 100 ÷ r'], [null, 'युक्ती: 1% = किमतीचे शंभरावे; 1½% = 1% + ½% (650000 → 6500 + 3250)', 'Trick: 1% = one hundredth of the price; 1½% = 1% + ½% (650000 → 6500 + 3250)']],
     m7si: [[/रास|amount of a principal/, 'युक्ती: दोन राशींचा फरक = तेवढ्या वर्षांचे व्याज; त्यावरून 1 वर्षाचे व्याज, मग मुद्दल', 'Trick: difference of the two amounts = interest for those years; find 1 year\'s interest, then the principal'], [null, 'युक्ती: व्याज = P × R × T ÷ 100; दोन कर्जे असतील तर दोन्ही व्याज वेगळे काढून मुद्दलासह बेरीज', 'Trick: interest = P × R × T ÷ 100; for two loans find both interests separately and add with the principals']],
     m7ci: [[/फरक|difference/, 'युक्ती: 2 वर्षांचा चक्रवाढ − सरळव्याज फरक = P × (r/100)²; 3 वर्षांसाठी × (3 + r/100)', 'Trick: CI − SI for 2 years = P × (r/100)²; for 3 years × (3 + r/100)'], [/1½/, 'युक्ती: आधी 1 वर्षाची रास, मग उरलेल्या ½ वर्षासाठी r/2 % व्याज', 'Trick: first the amount after 1 year, then r/2 % interest for the remaining ½ year'], [null, 'युक्ती: 2 वर्षांचा एकूण दर = 2r + r²/100 % (10% → 21%, 5% → 10.25%); किंवा वर्षानुसार: 1000 → 1100 → 1210', 'Trick: total rate for 2 years = 2r + r²/100 % (10% → 21%, 5% → 10.25%); or year by year: 1000 → 1100 → 1210']],
     m7deprec: [[/मूळ|originally/, 'युक्ती: मूळ किंमत = आजची किंमत ÷ (1 − r/100)ⁿ; 10% → दर वर्षी × 10/9', 'Trick: original price = today\'s price ÷ (1 − r/100)ⁿ; 10% → × 10/9 each year'], [null, 'युक्ती: दर वर्षी (100 − r)/100 ने गुणा: 10% → × 9/10, 20% → × 4/5', 'Trick: multiply by (100 − r)/100 each year: 10% → × 9/10, 20% → × 4/5']],
     m7avg: [[null, 'युक्ती: प्रत्येक संख्या सरासरीपेक्षा किती जास्त/कमी (विचलन) ते लिहा; त्यांची बेरीज 0 हवी — उरलेले x ने भरून काढा', 'Trick: write how much each number is above/below the average; these must add up to 0 — x makes up the rest']],
-    m7avgTable: [[null, 'युक्ती: मध्यमान = Σ(किंमत × वारंवारता) ÷ Σ वारंवारता', 'Trick: mean = Σ(value × frequency) ÷ Σ frequency']],
+    m7avgTable: [[/f ची किंमत|value of f/, 'युक्ती: Σfx = मध्यमान × Σf असे समीकरण मांडा; f एकाच बाजूला आणा', 'Trick: write Σfx = mean × Σf; bring f to one side'], [null, 'युक्ती: मध्यमान = Σ(किंमत × वारंवारता) ÷ Σ वारंवारता', 'Trick: mean = Σ(value × frequency) ÷ Σ frequency']],
     m7workers: [[/दोघांनी|together/, 'युक्ती: दोघे मिळून = (a × b) ÷ (a + b) दिवस (10 व 15 → 150 ÷ 25 = 6)', 'Trick: together = (a × b) ÷ (a + b) days (10 and 15 → 150 ÷ 25 = 6)'], [null, 'युक्ती: मजूर × दिवस = काम कायम (56 × 60 = x × 42)', 'Trick: workers × days stays the same (56 × 60 = x × 42)']],
-    m7train: [[null, 'युक्ती: किमी/तास → मी/से: × 5/18; अंतर = गाडीची लांबी + बोगदा/पूल', 'Trick: km/h → m/s: × 5/18; distance = length of the train + tunnel/bridge']],
-    m7boat: [[null, 'युक्ती: विरुद्ध = नाव − प्रवाह, प्रवाहाबरोबर = नाव + प्रवाह; अंतर एकच म्हणून वेळ उलट्या प्रमाणात', 'Trick: upstream = boat − stream, downstream = boat + stream; the distance is the same, so time is in inverse proportion']],
-    m7timeAdd: [[null, 'युक्ती: तास व मिनिटे वेगळे मिळवा; 60 मिनिटे = 1 तास; ½ तास = 30 मि, ¼ तास = 15 मि', 'Trick: add hours and minutes separately; 60 minutes = 1 hour; ½ hour = 30 min, ¼ hour = 15 min']],
+    m7train: [[/विरुद्ध दिशेने|opposite directions/, 'युक्ती: विरुद्ध दिशा → वेग मिळवा, एकाच दिशा → वेग वजा करा; अंतर = दोन्ही लांबींची बेरीज', 'Trick: opposite directions → add the speeds, same direction → subtract; distance = sum of both lengths'], [/फलाट|platform/, 'युक्ती: वेग × वेळ = गाडी + फलाट; त्यातून फलाट वजा करा', 'Trick: speed × time = train + platform; take away the platform'], [/खांब|pole/, 'युक्ती: खांब ओलांडणे → अंतर = फक्त गाडीची लांबी = वेग (मी/से) × वेळ', 'Trick: crossing a pole → distance = only the length of the train = speed (m/s) × time'], [null, 'युक्ती: किमी/तास → मी/से: × 5/18; अंतर = गाडीची लांबी + बोगदा/पूल', 'Trick: km/h → m/s: × 5/18; distance = length of the train + tunnel/bridge']],
+    m7boat: [[/प्रवाहाच्या दिशेने ताशी|goes downstream at/, 'युक्ती: नाव = (खाली + वर) ÷ 2, प्रवाह = (खाली − वर) ÷ 2', 'Trick: boat = (down + up) ÷ 2, stream = (down − up) ÷ 2'], [null, 'युक्ती: विरुद्ध = नाव − प्रवाह, प्रवाहाबरोबर = नाव + प्रवाह; अंतर एकच म्हणून वेळ उलट्या प्रमाणात', 'Trick: upstream = boat − stream, downstream = boat + stream; the distance is the same, so time is in inverse proportion']],
+    m7timeAdd: [[/संपला|ended at/, 'युक्ती: p.m. ची वेळ 24 तासांत लिहा (3 p.m. = 15:00) आणि मग वजा करा', 'Trick: write the p.m. time on the 24-hour clock (3 p.m. = 15:00), then subtract'], [/सुटते|leaves at/, 'युक्ती: आधी तास मिळवा, मग मिनिटे; 12 ओलांडले की a.m. → p.m.', 'Trick: add the hours first, then the minutes; past 12, a.m. becomes p.m.'], [null, 'युक्ती: तास व मिनिटे वेगळे मिळवा; 60 मिनिटे = 1 तास; ½ तास = 30 मि, ¼ तास = 15 मि', 'Trick: add hours and minutes separately; 60 minutes = 1 hour; ½ hour = 30 min, ¼ hour = 15 min']],
     m7unit: [[/कापला|cut/, 'युक्ती: n ठिकाणी कापले → n + 1 तुकडे; 1 मीटर = 10 डेसिमीटर', 'Trick: cut at n places → n + 1 pieces; 1 metre = 10 decimetres'], [null, 'युक्ती: किलो (1000) → हेक्टो (100) → डेका (10) → मूळ → डेसि (1/10) → सेंटि (1/100) → मिलि (1/1000)', 'Trick: kilo (1000) → hecto (100) → deca (10) → base → deci (1/10) → centi (1/100) → milli (1/1000)']],
     m7polygon: [[/बाह्यकोन|exterior/, 'युक्ती: बाजू = 360 ÷ एक बाह्यकोन', 'Trick: sides = 360 ÷ one exterior angle'], [null, 'युक्ती: आंतरकोनांची बेरीज = (n − 2) × 180 (षटकोन 720°, अष्टकोन 1080°); प्रत्येक कोन = 180 − 360/n', 'Trick: sum of interior angles = (n − 2) × 180 (hexagon 720°, octagon 1080°); each angle = 180 − 360/n']],
     m7angles: [[null, 'युक्ती: कोटिकोनाचा पूरककोन = 90 + मूळ कोन (55° → 145°)', 'Trick: the supplement of the complement = 90 + the angle (55° → 145°)']],
@@ -71,14 +71,14 @@
     m7eqTri: [[/समभुज चौकोन|rhombus/, 'युक्ती: अर्धे कर्ण काटकोन त्रिकोण करतात — बाजू = √((d₁/2)² + (d₂/2)²)', 'Trick: the half-diagonals make a right triangle — side = √((d₁/2)² + (d₂/2)²)'], [null, 'युक्ती: समभुज त्रिकोणाचे क्षेत्रफळ = (√3/4) × a²', 'Trick: area of an equilateral triangle = (√3/4) × a²']],
     m7perimCut: [[null, 'युक्ती: कोपऱ्यातून कापले → परिमिती तेवढीच; बाजूच्या मधून कापले → 2 × खोली ने वाढते', 'Trick: cut from a corner → the perimeter stays the same; cut from the middle of a side → it increases by 2 × depth']],
     m7solid: [[/पृष्ठफळ|surface area/, 'युक्ती: घनाचे पृष्ठफळ = 6a² ⇒ a = √(पृष्ठफळ ÷ 6) (294 → 7), घनफळ = a³', 'Trick: surface area of a cube = 6a² ⇒ a = √(SA ÷ 6) (294 → 7), volume = a³'], [/lb|bh/, 'युक्ती: घनफळ = √(lb × bh × hl)', 'Trick: volume = √(lb × bh × hl)'], [/चकत्या|discs/, 'युक्ती: चकत्या = (R² × H) ÷ (r² × t) — π रद्द होतो', 'Trick: discs = (R² × H) ÷ (r² × t) — π cancels'], [null, 'युक्ती: गोल = 4/3 πr³, शंकू = 1/3 πr²h — r = 7 किंवा 21 असेल तर 22/7 पटकन रद्द होते', 'Trick: sphere = 4/3 πr³, cone = 1/3 πr²h — with r = 7 or 21, 22/7 cancels quickly']],
-    m7soil: [[null, 'युक्ती: खड्ड्याचे घनफळ = रस्त्याचे क्षेत्रफळ × जाडी ⇒ जाडी = घनफळ ÷ (लांबी × रुंदी); किमी चे मीटर करायला विसरू नका', 'Trick: volume of the pit = area of the road × thickness ⇒ thickness = volume ÷ (length × breadth); change km to metres first']],
+    m7soil: [[/किती मीटर लांबीचा|How many metres of road/, 'युक्ती: सेमी → मी (÷100); रस्त्याची लांबी = मातीचे घनफळ ÷ (रुंदी × जाडी)', 'Trick: cm → m (÷100); length of road = volume of soil ÷ (width × thickness)'], [null, 'युक्ती: खड्ड्याचे घनफळ = रस्त्याचे क्षेत्रफळ × जाडी ⇒ जाडी = घनफळ ÷ (लांबी × रुंदी); किमी चे मीटर करायला विसरू नका', 'Trick: volume of the pit = area of the road × thickness ⇒ thickness = volume ÷ (length × breadth); change km to metres first']],
     m7tank: [[null, 'युक्ती: 1 घनमीटर = 1000 लीटर; उरलेला भाग = (1 − भरलेला भाग) × एकूण', 'Trick: 1 cubic metre = 1000 litres; part to fill = (1 − filled part) × total']],
     m7euler: [[null, 'युक्ती: ऑयलर — पृष्ठे + शिरोबिंदू = कडा + 2 (इष्टिकाचिती: 6 + 8 = 12 + 2)', "Trick: Euler — faces + vertices = edges + 2 (cuboid: 6 + 8 = 12 + 2)"]],
     m7graph: [[null, 'युक्ती: स्तंभांचे आकडे आधी एका ओळीत लिहा, मग फक्त विचारलेले स्तंभ मिळवा; गुणोत्तर सोपे करायला म.सा.वि.', 'Trick: write the bar values in one line first, then add only the bars asked; simplify the ratio with the H.C.F.']],
     m7pie: [[null, 'युक्ती: उरलेला % = 100 − दिलेले; ज्याची संख्या दिली त्याच्या % वरून 1% = ?, मग एकूण', 'Trick: missing % = 100 − the given ones; from the item whose number is given find 1%, then the total']],
     r7clock: [[/ओलांडतो|cross/, 'युक्ती: काटे प्रत्येक तासात एकदा भेटतात (h वाजून सुमारे 5½ × h मिनिटांनी) — फक्त 11 ते 12 च्या तासात भेट नाही (ती 12:00 ला); म्हणून तास मोजा व 11–12 चा तास वगळा', 'Trick: the hands meet once in every hour (about 5½ × h minutes past h) — except in the hour 11 to 12 (that meeting is at 12:00); so count the hours and leave out 11–12'], [null, 'युक्ती: कोन = |30 × तास − 5.5 × मिनिटे|; 180 पेक्षा जास्त आला तर 360 मधून वजा करा', 'Trick: angle = |30 × hours − 5.5 × minutes|; if more than 180, subtract from 360']],
-    r7score: [[null, 'युक्ती: सर्व बरोबर मानून गुण काढा; प्रत्येक चूक (बरोबरचे + कापलेले) गुण कमी करते', 'Trick: assume all correct; each wrong shot reduces (marks for correct + marks cut)']],
-    r7legs: [[null, 'युक्ती: सर्व 2 पायांचे मानून पाय मोजा; जादा पाय ÷ 2 = 4 पायांचे प्राणी', 'Trick: assume all have 2 legs; extra legs ÷ 2 = four-legged animals']],
+    r7score: [[/चुकली|were wrong/, 'युक्ती: सगळी बरोबर मानून गुण काढा; कमी पडलेले गुण ÷ (बरोबरचे + कापलेले) = चुका', 'Trick: assume all right; marks short ÷ (marks for right + marks cut) = wrong answers'], [null, 'युक्ती: सर्व बरोबर मानून गुण काढा; प्रत्येक चूक (बरोबरचे + कापलेले) गुण कमी करते', 'Trick: assume all correct; each wrong shot reduces (marks for correct + marks cut)']],
+    r7legs: [[/दुपटीपेक्षा|twice the number/, 'युक्ती: जादा पाय ÷ 2 = चार पायांचे प्राणी', 'Trick: extra legs ÷ 2 = four-legged animals'], [null, 'युक्ती: सर्व 2 पायांचे मानून पाय मोजा; जादा पाय ÷ 2 = 4 पायांचे प्राणी', 'Trick: assume all have 2 legs; extra legs ÷ 2 = four-legged animals']],
     r7cubePaint: [[null, 'युक्ती: 3 बाजू = 8, 2 बाजू = 12(n−2), 1 बाजू = 6(n−2)², 0 बाजू = (n−2)³', 'Trick: 3 faces = 8, 2 faces = 12(n−2), 1 face = 6(n−2)², 0 faces = (n−2)³']],
     r7alphaPos: [[null, 'युक्ती: EJOTY (5, 10, 15, 20, 25) लक्षात ठेवा; उजवीकडून n वे = डावीकडून (27 − n) वे', 'Trick: remember EJOTY (5, 10, 15, 20, 25); n-th from the right = (27 − n)-th from the left']],
     r7triNum: [[null, 'युक्ती: n वी त्रिकोणी संख्या = n(n+1)/2 (A=1, B=3, C=6, D=10, E=15 …)', 'Trick: n-th triangular number = n(n+1)/2 (A=1, B=3, C=6, D=10, E=15 …)']],
@@ -1484,6 +1484,178 @@
     const [x, y] = C;
     return mk(R, { q: `${x[0]} : ${x[1]} :: ${y[0]} : ?`, a: y[1], w: C.slice(2, 5).map(c => c[1]).concat(NOTCAP().slice(0, 2)), steps: [LNG(`${x[1]} ही ${x[0]}ची राजधानी; ${y[0]}ची राजधानी ${y[1]}`, `${x[1]} is the capital of ${x[0]}; the capital of ${y[0]} is ${y[1]}`)] });
   });
+
+  /* ═════════════ धडा-निहाय फेरतपासणी (owner 2026-12-03): एकाच धड्यात एकसारखे प्रश्न नकोत — शिक्षक विचारतात ती इतर रूपे ═════════════ */
+  // extra forms of a type: the type's own form stays; these come in turn (same seed → same form in every language)
+  const FORMS7 = {};
+  const form = (key, fn) => { (FORMS7[key] = FORMS7[key] || []).push(fn); };
+  const HM = (h, m) => `${h % 12 || 12}:${String(m).padStart(2, '0')} ${h < 12 ? 'a.m.' : 'p.m.'}`;
+
+  // ── समीकरणे व गुणोत्तर ──
+  form('m7ageRatio', (R) => {   // बेरीज व गुणोत्तर → t वर्षांनी वय
+    const p = R.ri(2, 5), q = R.ri(p + 1, 8); if (gcd(p, q) > 1) return null;
+    const k = R.ri(3, 8), t = R.ri(2, 9), S_ = (p + q) * k;
+    return mk(R, { q: LNG(`अ आणि ब यांच्या आजच्या वयांची बेरीज ${S_} वर्षे असून गुणोत्तर ${p}:${q} आहे. तर ${t} वर्षांनंतर ब चे वय किती असेल?`, `The sum of the present ages of A and B is ${S_} years and their ratio is ${p}:${q}. What will be the age of B after ${t} years?`),
+      a: q * k + t, w: [q * k, p * k + t, q * k + 2 * t, q * k - t], steps: [LNG(`${p}k + ${q}k = ${S_} → k = ${k}`, `${p}k + ${q}k = ${S_} → k = ${k}`), LNG(`ब चे आजचे वय = ${q * k}; ${t} वर्षांनंतर ${q * k + t}`, `B is ${q * k} now; after ${t} years ${q * k + t}`)] });
+  });
+  form('m7ageRatio', (R) => {   // गुणोत्तर व एकाचे भावी वय → दुसऱ्याचे आजचे वय
+    const p = R.ri(2, 6), q = R.ri(p + 1, 9); if (gcd(p, q) > 1) return null;
+    const k = R.ri(2, 7), t = R.ri(3, 10), X = p * k + t;
+    return mk(R, { q: LNG(`अ आणि ब यांच्या आजच्या वयांचे गुणोत्तर ${p}:${q} आहे. ${t} वर्षांनंतर अ चे वय ${X} वर्षे होईल. तर ब चे आजचे वय किती?`, `The ratio of the present ages of A and B is ${p}:${q}. After ${t} years A will be ${X} years old. What is the present age of B?`),
+      a: q * k, w: [q * k + t, p * k, Math.round(X * q / p), q * k - 1], steps: [LNG(`अ चे आजचे वय = ${X} − ${t} = ${p * k} = ${p}k → k = ${k}`, `A now = ${X} − ${t} = ${p * k} = ${p}k → k = ${k}`), LNG(`ब = ${q} × ${k} = ${q * k}`, `B = ${q} × ${k} = ${q * k}`)] });
+  });
+  form('m7share', (R) => {   // वेगवेगळ्या महिन्यांसाठी गुंतवणूक
+    const a = R.pick([20000, 30000, 40000, 50000, 60000]), b = R.pick([25000, 30000, 45000, 60000]), m1 = 12, m2 = R.pick([4, 6, 8, 9]);
+    const x = a * m1, y = b * m2, g = gcd(x, y), pa = x / g, pb = y / g; if (pa + pb > 30) return null;
+    const k = R.ri(400, 2000), P = (pa + pb) * k;
+    return mk(R, { q: LNG(`सुनीलने ${nf(a)} रुपये 12 महिन्यांसाठी व अनिलने ${nf(b)} रुपये ${m2} महिन्यांसाठी व्यवसायात गुंतवले. वर्षाअखेर ${nf(P)} रुपये नफा झाला. तर अनिलचा वाटा किती?`, `Sunil invested Rs. ${nf(a)} for 12 months and Anil Rs. ${nf(b)} for ${m2} months in a business. The profit at the end of the year was Rs. ${nf(P)}. What is Anil's share?`),
+      a: pb * k, fmt: rs, w: [pa * k, Math.round(P * b / (a + b)), pb * k + k, P - pb * k + k], steps: [LNG(`गुंतवणूक × महिने: ${nf(x)} : ${nf(y)} = ${pa} : ${pb}`, `Investment × months: ${nf(x)} : ${nf(y)} = ${pa} : ${pb}`), LNG(`अनिल = ${nf(P)} × ${pb}/${pa + pb} = ${nf(pb * k)}`, `Anil = ${nf(P)} × ${pb}/${pa + pb} = ${nf(pb * k)}`)] });
+  });
+  form('m7share', (R) => {   // एकाच्या वाट्यावरून एकूण नफा
+    const pa = R.ri(2, 7), pb = R.ri(2, 7); if (pa === pb || gcd(pa, pb) > 1) return null;
+    const k = R.ri(500, 3000), u = R.pick([5000, 10000, 15000]);
+    return mk(R, { q: LNG(`सुनील व अनिल यांनी अनुक्रमे ${nf(pa * u)} रुपये व ${nf(pb * u)} रुपये गुंतवले. नफ्यात सुनीलचा वाटा ${nf(pa * k)} रुपये आला. तर एकूण नफा किती?`, `Sunil and Anil invested Rs. ${nf(pa * u)} and Rs. ${nf(pb * u)} respectively. Sunil's share of the profit was Rs. ${nf(pa * k)}. What was the total profit?`),
+      a: (pa + pb) * k, fmt: rs, w: [pb * k, 2 * pa * k, (pa + pb) * k + k, pa * k + pb * k * 2], steps: [LNG(`गुणोत्तर ${pa} : ${pb}; सुनीलचे ${pa} भाग = ${nf(pa * k)} → 1 भाग = ${nf(k)}`, `Ratio ${pa} : ${pb}; Sunil's ${pa} parts = ${nf(pa * k)} → 1 part = ${nf(k)}`), LNG(`एकूण ${pa + pb} भाग = ${nf((pa + pb) * k)}`, `Total ${pa + pb} parts = ${nf((pa + pb) * k)}`)] });
+  });
+  form('m7coins', (R) => {   // नाण्यांचे गुणोत्तर व एकूण रक्कम
+    const [a, b, c] = [R.ri(1, 5), R.ri(1, 5), R.ri(1, 4)], unit = a * 1 + b * 2 + c * 5, k = R.ri(4, 20), V = unit * k, ask = R.ri(0, 2);
+    const nm = [LNG('1 रुपयाची', '1-rupee'), LNG('2 रुपयांची', '2-rupee'), LNG('5 रुपयांची', '5-rupee')][ask], ans = [a, b, c][ask] * k;
+    return mk(R, { q: LNG(`एका पिशवीत 1 रु., 2 रु. व 5 रु. ची नाणी ${a}:${b}:${c} या प्रमाणात आहेत. त्यांची एकूण किंमत ${V} रुपये आहे. तर ${nm} नाणी किती?`, `A bag has 1-rupee, 2-rupee and 5-rupee coins in the ratio ${a}:${b}:${c}. Their total value is Rs. ${V}. How many ${nm} coins are there?`),
+      a: ans, w: [k, ans * 2, Math.round(V / (a + b + c)), ans + k], steps: [LNG(`एका गटाची किंमत = ${a}×1 + ${b}×2 + ${c}×5 = ${unit} रुपये`, `Value of one set = ${a}×1 + ${b}×2 + ${c}×5 = Rs. ${unit}`), LNG(`गट = ${V} ÷ ${unit} = ${k}`, `Sets = ${V} ÷ ${unit} = ${k}`), `${[a, b, c][ask]} × ${k} = ${ans}`] });
+  });
+
+  // ── शेकडेवारी ──
+  form('m7pctEq', (R) => {   // A चे किती टक्के B
+    const A = R.pick([40, 50, 60, 80, 120, 150, 200, 250, 400, 500]), p = R.pick([5, 10, 12, 15, 20, 25, 30, 40, 60, 75]), B = A * p / 100; if (!Number.isInteger(B)) return null;
+    return mk(R, { q: LNG(`${A} चे किती टक्के म्हणजे ${B}?`, `${B} is what percent of ${A}?`), a: p + '%', w: [r2(10000 / p) + '%', (100 - p) + '%', (p * 2) + '%', (p + 5) + '%'], steps: [`${B} ÷ ${A} × 100 = ${p}%`] });
+  });
+  form('m7pctEq', (R) => {   // p% ने वाढून N
+    const x = R.pick([200, 250, 400, 500, 600, 800, 1200, 1500]), p = R.pick([10, 20, 25, 30, 40, 50]), N = x * (100 + p) / 100; if (!Number.isInteger(N)) return null;
+    const up = R.r() < 0.6, M = up ? N : x * (100 - p) / 100; if (!Number.isInteger(M)) return null;
+    return mk(R, { q: LNG(`एका संख्येत ${p}% ${up ? 'वाढ' : 'घट'} केल्यावर ती ${M} होते. तर ती संख्या कोणती?`, `When a number is ${up ? 'increased' : 'decreased'} by ${p}%, it becomes ${M}. What is the number?`), a: x, w: [up ? M - M * p / 100 : M + M * p / 100, x + 10, x - 10, M].map(v => Math.round(v)),
+      steps: [LNG(`${up ? 100 + p : 100 - p}% = ${M}`, `${up ? 100 + p : 100 - p}% = ${M}`), `100% = ${M} × 100 ÷ ${up ? 100 + p : 100 - p} = ${x}`] });
+  });
+  form('m7votes', (R) => {   // दोन उमेदवार: विजयाचे अंतर
+    const p = R.pick([52, 55, 56, 58, 60, 62, 65]), N = R.pick([5000, 8000, 10000, 12000, 15000, 20000, 25000]), M = N * (2 * p - 100) / 100; if (!Number.isInteger(M)) return null;
+    return mk(R, { q: LNG(`दोन उमेदवारांच्या निवडणुकीत विजयी उमेदवाराला ${p}% मते मिळाली व तो ${nf(M)} मतांनी विजयी झाला. तर एकूण मते किती?`, `In an election between two candidates, the winner got ${p}% of the votes and won by ${nf(M)} votes. How many votes were cast in all?`),
+      a: N, fmt: nf, w: [M * 100 / p, N / 2, N + M, Math.round(M * 100 / (100 - p))].map(v => Math.round(v)), steps: [LNG(`हरलेल्याला ${100 - p}%; फरक = ${p} − ${100 - p} = ${2 * p - 100}%`, `The loser got ${100 - p}%; difference = ${p} − ${100 - p} = ${2 * p - 100}%`), `${2 * p - 100}% = ${nf(M)} → 100% = ${nf(N)}`] });
+  });
+  form('m7votes', (R) => {   // अवैध मते
+    const N = R.pick([10000, 20000, 25000, 40000, 50000]), i = R.pick([5, 10, 15, 20]), p = R.pick([55, 60, 65, 70]), V = N * (100 - i) / 100, W = V * p / 100; if (!Number.isInteger(W)) return null;
+    return mk(R, { q: LNG(`एका निवडणुकीत ${nf(N)} मतदारांनी मतदान केले. त्यापैकी ${i}% मते अवैध ठरली. विजयी उमेदवाराला वैध मतांपैकी ${p}% मते मिळाली. तर त्याला किती मते मिळाली?`, `In an election ${nf(N)} people voted. ${i}% of the votes were invalid. The winner got ${p}% of the valid votes. How many votes did he get?`),
+      a: W, fmt: nf, w: [N * p / 100, V, V - W, N * (p - i) / 100].map(v => Math.round(v)), steps: [LNG(`वैध मते = ${nf(N)} × ${100 - i}% = ${nf(V)}`, `Valid votes = ${nf(N)} × ${100 - i}% = ${nf(V)}`), `${nf(V)} × ${p}% = ${nf(W)}`] });
+  });
+  form('m7mix', (R) => {   // गुणोत्तर बदलण्यासाठी किती पाणी
+    const a = R.ri(2, 7), b = R.ri(1, 3), d = b + R.ri(1, 3), k = R.ri(4, 12), T_ = (a + b) * k, M = a * k, W = b * k; if (gcd(a, b) > 1 || (M * d) % a) return null;
+    const add = M * d / a - W;
+    return mk(R, { q: LNG(`${T_} लीटर मिश्रणात दूध व पाणी ${a}:${b} या प्रमाणात आहे. हे प्रमाण ${a}:${d} करण्यासाठी किती लीटर पाणी मिसळावे लागेल?`, `${T_} litres of a mixture has milk and water in the ratio ${a}:${b}. How many litres of water must be added to make the ratio ${a}:${d}?`),
+      a: add, w: [add + k, M * d / a, add - 1 || add + 2, (d - b) * a], steps: [LNG(`दूध = ${M}, पाणी = ${W} लीटर`, `Milk = ${M}, water = ${W} litres`), LNG(`${a}:${d} साठी पाणी = ${M} × ${d}/${a} = ${M * d / a}`, `For ${a}:${d}, water = ${M} × ${d}/${a} = ${M * d / a}`), `${M * d / a} − ${W} = ${add}`] });
+  });
+  form('m7comm', (R) => {   // दलालीवरून किंमत
+    const P = R.pick([120000, 240000, 360000, 450000, 600000, 800000]), r = R.pick([1, 1.5, 2, 2.5, 4]), c = P * r / 100; if (!Number.isInteger(c)) return null;
+    return mk(R, { q: LNG(`एका दलालाला एका घराच्या विक्रीत ${r}% दराने ${nf(c)} रुपये दलाली मिळाली. तर घराची किंमत किती?`, `An agent got a commission of Rs. ${nf(c)} at ${r}% on selling a house. What was the price of the house?`),
+      a: P, fmt: rs, w: [c * r * 100, P / 2, P + c, P * 10].map(v => Math.round(v)), steps: [`${r}% = ${nf(c)}`, `100% = ${nf(c)} × 100 ÷ ${r} = ${nf(P)}`] });
+  });
+  form('m7comm', (R) => {   // विकणाऱ्याला मिळालेली रक्कम
+    const P = R.pick([250000, 400000, 520000, 750000, 900000]), r = R.pick([1, 2, 2.5, 3]), c = P * r / 100; if (!Number.isInteger(c)) return null;
+    return mk(R, { q: LNG(`संजयने दलालामार्फत आपली जमीन ${nf(P)} रुपयांना विकली. दलालाला ${r}% दलाली दिली. तर संजयला किती रुपये मिळाले?`, `Sanjay sold his land through an agent for Rs. ${nf(P)}. He paid ${r}% commission to the agent. How much money did Sanjay get?`),
+      a: P - c, fmt: rs, w: [P + c, P, c, P - 2 * c], steps: [LNG(`दलाली = ${nf(c)}`, `Commission = ${nf(c)}`), `${nf(P)} − ${nf(c)} = ${nf(P - c)}`] });
+  });
+
+  // ── सरासरी, काम-वेळ, वेग ──
+  form('m7avgTable', (R) => {   // मध्यमानावरून गाळलेली वारंवारता
+    const xs = R.pick([[10, 20, 30, 40], [5, 10, 15, 20], [20, 30, 40, 50]]), fs = xs.map(() => R.ri(2, 9)), j = R.ri(0, 3), N = fs.reduce((a, b) => a + b, 0), S_ = xs.reduce((a, x, i) => a + x * fs[i], 0);
+    if ((S_ * 100) % N) return null; const m = S_ / N, f = fs[j]; if (xs[j] === m) return null;
+    return mk(R, { q: LNG(`खालील सारणीचे मध्यमान ${r2(m)} आहे. तर f ची किंमत किती?\n${xs.map((x, i) => `${x} → ${i === j ? 'f' : fs[i]}`).join('\n')}`, `The mean of the following data is ${r2(m)}. Find the value of f.\n${xs.map((x, i) => `${x} → ${i === j ? 'f' : fs[i]}`).join('\n')}`),
+      a: f, w: [f + 1, f - 1, f + 2, N - f], steps: [LNG(`Σfx = ${r2(m)} × Σf`, `Σfx = ${r2(m)} × Σf`), `${S_ - xs[j] * f} + ${xs[j]}f = ${r2(m)}(${N - f} + f) → f = ${f}`] });
+  });
+  form('m7train', (R) => {   // खांब ओलांडणे
+    const v = R.pick([36, 54, 72, 90, 108]), ms = v * 5 / 18, t = R.ri(6, 30), L = ms * t;
+    return mk(R, { q: LNG(`ताशी ${v} किमी वेगाने धावणारी आगगाडी एक खांब ${t} सेकंदांत ओलांडते. तर आगगाडीची लांबी किती?`, `A train running at ${v} km/hr crosses a pole in ${t} seconds. What is the length of the train?`), a: L + LNG(' मीटर', ' m'), w: [v * t, L * 2, L + 50, Math.round(v * t / 5)].map(x => x + LNG(' मीटर', ' m')),
+      steps: [`${v} × 5/18 = ${ms} ${LNG('मी/से', 'm/s')}`, LNG(`खांब ओलांडताना अंतर = गाडीची लांबी = ${ms} × ${t} = ${L} मी`, `To cross a pole the distance = length of the train = ${ms} × ${t} = ${L} m`)] });
+  });
+  form('m7train', (R) => {   // फलाट ओलांडणे → गाडीची लांबी
+    const v = R.pick([36, 54, 72, 90]), ms = v * 5 / 18, t = R.ri(20, 60), P = R.pick([150, 200, 250, 300, 400]), L = ms * t - P; if (L < 80 || L > 600) return null;
+    return mk(R, { q: LNG(`ताशी ${v} किमी वेगाने धावणारी आगगाडी ${P} मीटर लांबीचा फलाट ${t} सेकंदांत ओलांडते. तर आगगाडीची लांबी किती?`, `A train running at ${v} km/hr crosses a platform ${P} m long in ${t} seconds. What is the length of the train?`), a: L + LNG(' मीटर', ' m'), w: [ms * t, ms * t + P, L + 50, Math.abs(L - 50)].map(x => x + LNG(' मीटर', ' m')),
+      steps: [`${v} × 5/18 = ${ms} ${LNG('मी/से', 'm/s')}`, LNG(`एकूण अंतर = ${ms} × ${t} = ${ms * t} मी`, `Total distance = ${ms} × ${t} = ${ms * t} m`), LNG(`गाडी = ${ms * t} − ${P} = ${L} मी`, `Train = ${ms * t} − ${P} = ${L} m`)] });
+  });
+  form('m7train', (R, Lv) => {   // विरुद्ध दिशेने जाणाऱ्या दोन गाड्या
+    if (Lv < 2) return null;
+    const v1 = R.pick([36, 54, 72]), v2 = R.pick([18, 36, 54, 90]), ms = (v1 + v2) * 5 / 18, L1 = R.pick([100, 150, 200, 250]), L2 = R.pick([100, 150, 200, 300]), t = (L1 + L2) / ms; if (!Number.isInteger(t)) return null;
+    return mk(R, { q: LNG(`${L1} मीटर व ${L2} मीटर लांबीच्या दोन आगगाड्या ताशी ${v1} किमी व ${v2} किमी वेगाने एकमेकींच्या विरुद्ध दिशेने धावत आहेत. त्या एकमेकींना किती सेकंदांत ओलांडतील?`, `Two trains ${L1} m and ${L2} m long are running in opposite directions at ${v1} km/hr and ${v2} km/hr. In how many seconds will they cross each other?`),
+      a: t + LNG(' सेकंद', ' seconds'), w: [Math.round((L1 + L2) / (Math.abs(v1 - v2) * 5 / 18 || 1)), t * 2, Math.round(L1 / ms), t + 3].map(x => x + LNG(' सेकंद', ' seconds')),
+      steps: [LNG(`विरुद्ध दिशा → सापेक्ष वेग = ${v1} + ${v2} = ${v1 + v2} किमी/तास = ${r2(ms)} मी/से`, `Opposite directions → relative speed = ${v1} + ${v2} = ${v1 + v2} km/hr = ${r2(ms)} m/s`), `(${L1} + ${L2}) ÷ ${r2(ms)} = ${t}`] });
+  });
+  form('m7boat', (R) => {   // प्रवाहासह व विरुद्ध वेगांवरून
+    const b = R.ri(8, 20), s = R.ri(1, 6); if (s >= b) return null; const d = b + s, u = b - s, askS = R.r() < 0.5;
+    return mk(R, { q: LNG(`एक नाव प्रवाहाच्या दिशेने ताशी ${d} किमी व प्रवाहाच्या विरुद्ध दिशेने ताशी ${u} किमी वेगाने जाते. तर ${askS ? 'प्रवाहाचा' : 'स्थिर पाण्यातील नावेचा'} वेग किती?`, `A boat goes downstream at ${d} km/hr and upstream at ${u} km/hr. What is the speed of ${askS ? 'the stream' : 'the boat in still water'}?`),
+      a: (askS ? s : b) + LNG(' किमी/तास', ' km/hr'), w: [askS ? b : s, d - u, (d + u), askS ? s + 1 : b + 1].map(x => x + LNG(' किमी/तास', ' km/hr')),
+      steps: [askS ? LNG(`प्रवाह = (${d} − ${u}) ÷ 2 = ${s}`, `Stream = (${d} − ${u}) ÷ 2 = ${s}`) : LNG(`नाव = (${d} + ${u}) ÷ 2 = ${b}`, `Boat = (${d} + ${u}) ÷ 2 = ${b}`)] });
+  });
+  form('m7timeAdd', (R) => {   // सुरुवात + कालावधी → पोहोचण्याची वेळ
+    const h = R.ri(6, 14), m = R.pick([0, 15, 20, 30, 40, 45]), dh = R.ri(1, 6), dm = R.pick([10, 20, 25, 35, 40, 50]), e = h * 60 + m + dh * 60 + dm; if (e >= 24 * 60) return null;
+    const E = HM(Math.floor(e / 60), e % 60);
+    return mk(R, { q: LNG(`एक बस ${HM(h, m)} ला सुटते व ${dh} तास ${dm} मिनिटांनी पोहोचते. तर ती किती वाजता पोहोचेल?`, `A bus leaves at ${HM(h, m)} and takes ${dh} hr ${dm} min to reach. At what time will it reach?`), a: E,
+      w: [HM(Math.floor((e - 60) / 60), e % 60), HM(Math.floor((e + 60) / 60) % 24, e % 60), HM(Math.floor(e / 60), (e + 10) % 60), HM(Math.floor((e + 12 * 60) / 60) % 24, e % 60)],
+      steps: [`${HM(h, m)} + ${dh} ${LNG('तास', 'hr')} = ${HM(h + dh, m)}`, `+ ${dm} ${LNG('मि.', 'min')} = ${E}`] });
+  });
+  form('m7timeAdd', (R) => {   // दोन वेळांमधील कालावधी
+    const h1 = R.ri(6, 11), m1 = R.pick([10, 15, 30, 40, 45]), h2 = R.ri(13, 20), m2 = R.pick([0, 5, 20, 25, 35, 50]), d = (h2 * 60 + m2) - (h1 * 60 + m1), f = (H, M) => LNG(`${H} तास ${M} मिनिटे`, `${H} hr ${M} min`);
+    return mk(R, { q: LNG(`एक कार्यक्रम ${HM(h1, m1)} ला सुरू होऊन ${HM(h2, m2)} ला संपला. तर तो किती वेळ चालला?`, `A programme started at ${HM(h1, m1)} and ended at ${HM(h2, m2)}. How long did it last?`), a: f(Math.floor(d / 60), d % 60),
+      w: [f(Math.floor(d / 60) + 1, d % 60), f(Math.floor(d / 60) - 1, d % 60), f(h2 % 12 - h1 % 12 >= 0 ? h2 % 12 - h1 % 12 : 12 + h2 % 12 - h1 % 12, d % 60 ? 60 - d % 60 : 30), f(Math.floor(d / 60), (d + 20) % 60)],
+      steps: [LNG(`${HM(h2, m2)} = ${h2}:${String(m2).padStart(2, '0')} (24 तासांच्या घड्याळात)`, `${HM(h2, m2)} = ${h2}:${String(m2).padStart(2, '0')} (24-hour clock)`), `${h2}:${String(m2).padStart(2, '0')} − ${h1}:${String(m1).padStart(2, '0')} = ${f(Math.floor(d / 60), d % 60)}`] });
+  });
+  // ── संख्याज्ञान, घातांक ──
+  form('m7recur', (R) => {   // आवर्ती दशांश → अपूर्णांक
+    const two = R.r() < 0.6, n = two ? R.ri(10, 98) : R.ri(1, 8); if (two && n % 11 === 0) return null;
+    const d = two ? 99 : 9, g = gcd(n, d), s = two ? String(n).padStart(2, '0') : String(n);
+    return mk(R, { q: LNG(`0.${s}${s}${s}… (${s} आवर्ती) हा अपूर्णांक रूपात कसा लिहाल?`, `How is 0.${s}${s}${s}… (${s} recurring) written as a fraction?`), a: `${n / g}/${d / g}`, w: [`${n}/${two ? 100 : 10}`, `${n}/${two ? 9 : 99}`, `${n / g}/${d / g + 1}`, `${n}/${two ? 999 : 90}`],
+      steps: [LNG(`${two ? 'दोन' : 'एक'} अंक आवर्ती → छेद ${d}`, `${two ? 'Two digits' : 'One digit'} recurring → denominator ${d}`), `${n}/${d}${g > 1 ? ` = ${n / g}/${d / g}` : ''}`] });
+  });
+  form('m7sqFrac', (R) => {   // (a+b)(a−b) = a² − b²: 103 × 97
+    const a = R.pick([20, 30, 40, 50, 60, 100]), b = R.ri(1, 9), x = a + b, y = a - b;
+    return mk(R, { q: LNG(`${x} × ${y} = ?`, `${x} × ${y} = ?`), a: x * y, w: [x * y + b * b * 2, a * a + b * b, x * y - 10, x * y + 10], steps: [`(${a} + ${b})(${a} − ${b}) = ${a}² − ${b}²`, `${a * a} − ${b * b} = ${x * y}`] });
+  });
+  // ── फेरी 2: संख्याज्ञान, गुणोत्तर, अपूर्णांक, घनफळ, परिमिती, बुद्धिमत्ता ──
+  form('m7between', (R) => {   // दोन परिमेय संख्यांमधील पूर्णांक किती
+    const q1 = R.pick([3, 4, 5, 7]), q2 = R.pick([3, 4, 5, 7, 9]), a = -(R.ri(2, 9) * q1 + R.ri(1, q1 - 1)), b = R.ri(1, 9) * q2 + R.ri(1, q2 - 1);
+    const lo = Math.ceil(a / q1), hi = Math.floor(b / q2), n = hi - lo + 1;
+    return mk(R, { q: LNG(`${a}/${q1} व ${b}/${q2} या परिमेय संख्यांच्या दरम्यान किती पूर्णांक आहेत?`, `How many integers lie between the rational numbers ${a}/${q1} and ${b}/${q2}?`), a: n, w: [n + 1, n - 1, n + 2, hi - lo],
+      steps: [`${a}/${q1} = ${r2(a / q1)}, ${b}/${q2} = ${r2(b / q2)}`, LNG(`पूर्णांक ${lo} ते ${hi} (शून्यासह) → ${n}`, `Integers ${lo} to ${hi} (with zero) → ${n}`)] });
+  });
+  form('m7inverse', (R) => {   // ऋण अपूर्णांकाचा गुणाकार व्यस्त व बेरीज व्यस्त
+    const p = R.ri(2, 9), q = R.ri(2, 9); if (gcd(p, q) > 1 || p === q) return null;
+    const mul = R.r() < 0.6;
+    return mk(R, { q: LNG(`−${p}/${q} या संख्येचा ${mul ? 'गुणाकार' : 'बेरीज'} व्यस्त कोणता?`, `What is the ${mul ? 'multiplicative' : 'additive'} inverse of −${p}/${q}?`), a: mul ? `−${q}/${p}` : `${p}/${q}`, w: mul ? [`${q}/${p}`, `${p}/${q}`, `−${p}/${q}`, '1'] : [`−${q}/${p}`, `${q}/${p}`, `−${p}/${q}`, '0'],
+      steps: [mul ? LNG(`गुणाकार व्यस्त: अंश-छेद अदलाबदल, चिन्ह तेच → −${q}/${p} (गुणाकार = 1)`, `Multiplicative inverse: swap numerator and denominator, same sign → −${q}/${p} (product = 1)`) : LNG(`बेरीज व्यस्त: फक्त चिन्ह बदला → ${p}/${q} (बेरीज = 0)`, `Additive inverse: change only the sign → ${p}/${q} (sum = 0)`)] });
+  });
+  form('m7ratioPct', (R) => {   // x : y वरून x हा y चे किती टक्के
+    const b = R.pick([2, 4, 5, 8, 10, 20, 25]), a = R.ri(1, 3 * b); if (a === b || gcd(a, b) > 1) return null; const p = a * 100 / b; if (!Number.isInteger(p * 2)) return null;
+    return mk(R, { q: LNG(`x : y = ${a} : ${b} असेल तर x ही y च्या किती टक्के आहे?`, `If x : y = ${a} : ${b}, then x is what percent of y?`), a: p + '%', w: [r2(b * 100 / a) + '%', (a + b) + '%', r2(a * 100 / (a + b)) + '%', (p + 10) + '%'],
+      steps: [`x/y = ${a}/${b}`, `${a}/${b} × 100 = ${p}%`] });
+  });
+  form('m7birds', (R) => {   // वर्गात मुली p/q, मुले दिली → मुली
+    const q = R.pick([3, 4, 5, 7, 8, 9]), p = R.ri(1, q - 1); if (gcd(p, q) > 1) return null; const k = R.ri(3, 8), boys = (q - p) * k, girls = p * k;
+    return mk(R, { q: LNG(`एका वर्गातील विद्यार्थ्यांपैकी ${p}/${q} मुली आहेत. वर्गात ${boys} मुले आहेत. तर मुली किती?`, `${p}/${q} of the students in a class are girls. There are ${boys} boys in the class. How many girls are there?`), a: girls, w: [q * k, boys * p / q > 0 ? Math.round(boys * p / q) : girls + 2, girls + k, boys - girls || girls + 1],
+      steps: [LNG(`मुले = 1 − ${p}/${q} = ${q - p}/${q} भाग = ${boys} → 1/${q} भाग = ${k}`, `Boys = 1 − ${p}/${q} = ${q - p}/${q} = ${boys} → 1/${q} part = ${k}`), LNG(`मुली = ${p} × ${k} = ${girls}`, `Girls = ${p} × ${k} = ${girls}`)] });
+  });
+  form('m7soil', (R) => {   // उलट: थराची जाडी दिली → रस्त्याची लांबी
+    const l = R.pick([20, 25, 30, 40, 50]), b = R.pick([10, 15, 20, 25]), d = R.ri(2, 4), W_ = R.pick([5, 8, 10]), tc = R.pick([5, 10, 20, 25]), V = l * b * d, L = V / (W_ * tc / 100); if (!Number.isInteger(L)) return null;
+    return mk(R, { q: LNG(`${l} मी लांब, ${b} मी रुंद व ${d} मी खोल खड्ड्यातील माती ${W_} मी रुंद रस्त्यावर ${tc} सेमी जाडीचा थर होईल अशी पसरली. तर किती मीटर लांबीचा रस्ता तयार होईल?`, `The soil from a pit ${l} m long, ${b} m wide and ${d} m deep is spread on a road ${W_} m wide in a layer ${tc} cm thick. How many metres of road will be covered?`),
+      a: L, fmt: nf, w: [V / (W_ * tc), L / 10, L * 2, V / W_].map(x => Math.round(x)), steps: [LNG(`मातीचे घनफळ = ${l}×${b}×${d} = ${nf(V)} घमी`, `Volume of soil = ${l}×${b}×${d} = ${nf(V)} cu.m.`), LNG(`${tc} सेमी = ${tc / 100} मी`, `${tc} cm = ${tc / 100} m`), `${nf(V)} ÷ (${W_} × ${tc / 100}) = ${nf(L)}`] });
+  });
+  form('r7legs', (R) => {   // पाय डोक्यांच्या दुपटीपेक्षा k ने जास्त
+    const c = R.ri(3, 15), h = R.ri(3, 20), heads = c + h, legs = 4 * c + 2 * h, extra = legs - 2 * heads;
+    return mk(R, { q: LNG(`एका गोठ्यात गायी व कोंबड्या आहेत. त्यांच्या पायांची संख्या डोक्यांच्या संख्येच्या दुपटीपेक्षा ${extra} ने जास्त आहे. तर गायी किती?`, `In a farm there are cows and hens. The number of their legs is ${extra} more than twice the number of their heads. How many cows are there?`),
+      a: c, w: [extra, c + 2, Math.max(1, c - 2), extra / 4 | 0 || c + 1], steps: [LNG('प्रत्येक डोक्याचे 2 पाय मोजले की उरलेले पाय फक्त गायींचे (प्रत्येकी 2 जादा)', 'Count 2 legs for every head; the extra legs belong only to cows (2 extra each)'), `${extra} ÷ 2 = ${c}`] });
+  });
+  form('r7score', (R) => {   // चुकीची उत्तरे किती
+    const n = R.pick([20, 25, 30, 40]), p = R.pick([2, 3, 4]), m = 1, c = R.ri(Math.ceil(n / 2), n - 1), S_ = c * p - (n - c) * m;
+    return mk(R, { q: LNG(`एका परीक्षेत ${n} प्रश्न आहेत. बरोबर उत्तराला ${p} गुण मिळतात व चुकीच्या उत्तराला 1 गुण कापला जातो. नेहाने सर्व प्रश्न सोडवून ${S_} गुण मिळवले. तर तिची किती उत्तरे चुकली?`, `A test has ${n} questions. ${p} marks are given for a right answer and 1 mark is cut for a wrong answer. Neha answered all the questions and got ${S_} marks. How many of her answers were wrong?`),
+      a: n - c, w: [c, n - c + 1, n - c - 1 || n - c + 2, Math.round((p * n - S_) / p)], steps: [LNG(`सगळी बरोबर असती तर ${p * n} गुण`, `If all were right: ${p * n} marks`), LNG(`प्रत्येक चूक ${p} + 1 = ${p + 1} गुण कमी करते: (${p * n} − ${S_}) ÷ ${p + 1} = ${n - c}`, `Each wrong answer costs ${p} + 1 = ${p + 1}: (${p * n} − ${S_}) ÷ ${p + 1} = ${n - c}`)] });
+  });
+  // every type keeps its own form; the extra forms come in turn with it
+  Object.entries(FORMS7).forEach(([key, fns]) => { const base = T[key].gen; T[key].gen = (R, L) => { const k = R.ri(0, fns.length); if (k === fns.length) return base(R, L); const q = fns[k](R, L || 2); return q ? addTrick(key, q) : base(R, L); }; });
 
   /* ───────────── lessons and paper weights ───────────── */
   const B = S.GROUPS[4]['बुद्धिमत्ता'];
