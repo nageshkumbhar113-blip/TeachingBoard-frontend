@@ -68,6 +68,13 @@
     const [sj, st, ag] = R.pick(AS), v = R.pick(OV), k = R.ri(0, Lv === 1 ? 2 : 5), [ti, a1, a2] = VT[k], n = v[6] === 'p' ? 1 : 0, aux = n ? a2 : a1;
     const act = `${sj} ${vform(v, st, ti)} ${v[5]}.`, pas = (x, p) => `${cap(v[5])} ${x} ${p} by ${ag}.`, ans = pas(aux, v[3]);
     const w = [...VT.filter((_, j) => j !== k).map(t => pas(t[1 + n], v[3])), pas(aux, v[2] !== v[3] ? v[2] : v[4]), pas(n ? a1 : a2, v[3])];
+    if (Lv > 1 && R.r() < 0.4) {   // 2026 paper: passive voice of a question
+      const qk = R.ri(0, 4), lsj = /^(The|My|She|They|We|He)\b/.test(sj) ? sj[0].toLowerCase() + sj.slice(1) : sj, beQ = { s: 'Is', p: 'Are', i: 'Am' }[st];
+      const aq = [`${st === 's' ? 'Does' : 'Do'} ${lsj} ${v[0]} ${v[5]}?`, `Did ${lsj} ${v[0]} ${v[5]}?`, `Will ${lsj} ${v[0]} ${v[5]}?`, `${beQ} ${lsj} ${v[4]} ${v[5]}?`, `${st === 's' ? 'Has' : 'Have'} ${lsj} ${v[3]} ${v[5]}?`][qk];
+      const pq = k => [`${n ? 'Are' : 'Is'} ${v[5]} ${v[3]} by ${ag}?`, `${n ? 'Were' : 'Was'} ${v[5]} ${v[3]} by ${ag}?`, `Will ${v[5]} be ${v[3]} by ${ag}?`, `${n ? 'Are' : 'Is'} ${v[5]} being ${v[3]} by ${ag}?`, `${n ? 'Have' : 'Has'} ${v[5]} been ${v[3]} by ${ag}?`][k];
+      return mk(R, { q: `Choose the correct passive voice of the question.\n${aq}`, a: pq(qk), w: R.shuffle([0, 1, 2, 3, 4].filter(k => k !== qk).map(pq)).concat([`${n ? 'Is' : 'Are'} ${v[5]} ${v[3]} by ${ag}?`]),
+        steps: [`The question stays a question; the object “${v[5]}” comes first.`, ['Do / Does → is / are + past participle', 'Did → was / were + past participle', 'Will → will … be + past participle', 'Is / are + -ing → is / are being + past participle', 'Has / have → has / have been + past participle'][qk], pq(qk)] });
+    }
     return mk(R, { q: `Choose the correct passive voice of the sentence.\n${act}`, a: ans, w: R.shuffle(w), steps: [`${TN[ti]} tense → passive: ${aux} + past participle (${v[3]})`, `Object "${v[5]}" becomes the subject; "${sj}" → by ${ag}`, ans] });
   });
 
@@ -278,6 +285,16 @@
 
   /* ───────────── Passages, notices, conversations (our own) ───────────── */
   const EN7_PASS = [
+    [`Children’s Day Celebrated in K.V.M. High School\nNashik, 15 November: Our school celebrated Children’s Day with great enthusiasm on 14 November. The day began with a special assembly where teachers shared stories about Jawaharlal Nehru. Games and fun activities were arranged so that children could enjoy the day to the fullest. The celebration showed the importance of children’s rights and the need for a caring place for their growth. Overall, it was a joyful day.`, [
+      ['The day began with ________.', 'a special assembly', ['a mass drill', 'various games', 'a prize distribution'], '“The day began with a special assembly…”'],
+      ['What did the celebration show the importance of?', 'Children’s rights', ['Children’s behaviour', 'Children’s discipline', 'Children’s sports skills'], '“…showed the importance of children’s rights…”'],
+      ['Whose stories did the teachers share?', 'Jawaharlal Nehru’s', ['Mahatma Gandhi’s', 'Abdul Kalam’s', 'Shivaji Maharaj’s'], '“…teachers shared stories about Jawaharlal Nehru.”'],
+      ['This piece of writing is a ________.', 'report', ['letter', 'poem', 'notice'], 'It gives a heading, place and date and tells what happened — a report.']]],
+    [`TWELVE FISHERMEN MISSING\nSagarole, Monday (24th): Twelve fishermen are said to be missing off the coast of Pankot since Monday. Heavy rains and storms were predicted for the whole of last week. Repeated warnings were given on TV and radio, but some boats still went out to sea. The Coast Guard has started a search with two ships and a helicopter.`, [
+      ['What was predicted for the whole of last week?', 'Heavy rains and storms', ['Hot and dry weather', 'Chilling cold and biting winds', 'Snowstorms'], '“Heavy rains and storms were predicted…”'],
+      ['Through which media were the warnings given?', 'TV and radio', ['Internet', 'Facebook', 'Newspaper only'], '“Repeated warnings were given on TV and radio…”'],
+      ['How many fishermen are missing?', 'Twelve', ['Two', 'Twenty', 'Ten'], '“Twelve fishermen are said to be missing…”'],
+      ['Who has started the search?', 'The Coast Guard', ['The fishermen’s families', 'The police', 'The school'], '“The Coast Guard has started a search…”']]],
     [`A. P. J. Abdul Kalam was born in Rameswaram, a small town in Tamil Nadu. His family was not rich, so as a young boy he sold newspapers to help his father. He loved to watch birds flying over the sea and dreamt of flying one day. He studied hard and became a great scientist. He worked on India’s rockets and missiles, so people called him the ‘Missile Man of India’. Later, he became the eleventh President of India. Even as President, he loved to meet children. He always told them, “Dream big and work hard to make your dreams come true.”`, [
       ['Where was Abdul Kalam born?', 'In Rameswaram', ['In Chennai', 'In Delhi', 'In Mumbai'], '“…born in Rameswaram, a small town in Tamil Nadu.”'],
       ['Why did young Kalam sell newspapers?', 'To help his father', ['To buy toys', 'To become famous', 'To meet children'], '“…he sold newspapers to help his father.”'],
@@ -344,6 +361,197 @@ Rohan : Yes, sir. Thank you.`, [
   passType('e7Ad', 'Notice / advertisement', 'EN7_AD');
   passType('e7Conv', 'Conversation', 'EN7_DIALOG');
 
+  /* ═════════════ 7-5: English medium, first language (2026 paper 1 Q1–25): every kind of question, each with several forms ═════════════ */
+  const qt = s => `‘${s}’`;
+  const others = (R, arr, x, n = 3) => R.shuffle(arr.filter(y => y !== x)).slice(0, n);
+
+  // Q11: SMS language
+  const SMS = [['B4', 'before', 'Vaibhav reached home B4 the party.', ['Be four', 'Befor', 'Be 4']], ['GR8', 'great', 'We had a GR8 time at the picnic.', ['grate', 'grade', 'greet']], ['2DAY', 'today', 'Is the test 2DAY or on Monday?', ['two days', 'to day', 'Tuesday']],
+    ['2MORO', 'tomorrow', 'I will return your book 2MORO.', ['two more', 'tomorrows', 'to morning']], ['THX', 'thanks', 'THX for the lovely gift!', ['thinks', 'thanks you', 'then']], ['PLS', 'please', 'PLS call me after school.', ['plus', 'place', 'pulse']],
+    ['MSG', 'message', 'I got your MSG late at night.', ['massage', 'messy', 'mess']], ['BDAY', 'birthday', 'Happy BDAY, dear Riya!', ['bad day', 'body', 'birth date']], ['ASAP', 'as soon as possible', 'Send me the photos ASAP.', ['as small as possible', 'always say a please', 'after some appointment']],
+    ['BCOZ', 'because', 'I was absent BCOZ I had fever.', ['become', 'because of', 'by cause']], ['BTW', 'by the way', 'BTW, did you finish the project?', ['between', 'back to work', 'by twelve']], ['L8R', 'later', 'Talk to you L8R.', ['letter', 'lighter', 'litre']],
+    ['W8', 'wait', 'W8 for me at the bus stop.', ['weight', 'white', 'write']], ['4EVER', 'forever', 'Friends 4EVER!', ['for every', 'four ever', 'fever']], ['CU', 'see you', 'CU at the match.', ['cut', 'cute', 'come up']],
+    ['TC', 'take care', 'Have a safe journey. TC.', ['take cover', 'teacher', 'ticket']], ['FYI', 'for your information', 'FYI, the school will be closed on Friday.', ['for your interest', 'find your item', 'for young India']],
+    ['2NITE', 'tonight', 'The show starts at 8 2NITE.', ['two nights', 'to night', 'tonite']], ['GUD', 'good', 'You did a GUD job.', ['god', 'gold', 'guide']], ['HW', 'homework', 'Did you finish the maths HW?', ['housework', 'how', 'highway']],
+    ['TTYL', 'talk to you later', 'I am busy now. TTYL.', ['tell them yesterday', 'take the young lady', 'try to you later']], ['PPL', 'people', 'Many PPL came to the fair.', ['purple', 'pupil', 'pupils']]];
+  def('e7Sms', 'SMS language (short forms)', (R, Lv) => {
+    const f = Lv === 1 ? R.pick([1, 2]) : R.ri(1, 3), it = R.pick(SMS);
+    if (f === 1) return mk(R, { q: `Find out the correct full form of the SMS word in quotes.\n${it[2].replace(it[0], qt(it[0]))}`, a: it[1], w: it[3], steps: [`${it[0]} = ${it[1]}`, it[2].replace(it[0], it[1])] });
+    if (f === 2) return mk(R, { q: `Which is the SMS short form of the word ${qt(it[1])}?`, a: it[0], w: others(R, SMS, it).map(x => x[0]), steps: [`${it[1]} → ${it[0]}`] });
+    const two = R.shuffle(SMS).slice(0, 2), msg = `${two[0][2].replace(/[.!?]$/, '')}. ${two[1][2]}`, full = msg.replace(two[0][0], two[0][1]).replace(two[1][0], two[1][1]);
+    return mk(R, { q: `Read the SMS and choose its correct meaning in full words.\n“${msg}”`, a: full, w: [msg.replace(two[0][0], two[0][3][0]).replace(two[1][0], two[1][1]), msg.replace(two[0][0], two[0][1]).replace(two[1][0], two[1][3][0]), msg.replace(two[0][0], two[0][3][1]).replace(two[1][0], two[1][3][1])], steps: [`${two[0][0]} = ${two[0][1]}, ${two[1][0]} = ${two[1][1]}`] });
+  });
+
+  // Q14: figures of speech
+  const FIGDEF = { Simile: 'compares two things using “like” or “as”', Metaphor: 'says one thing IS another thing, without “like” or “as”', Personification: 'a non-living thing acts or feels like a person', Hyperbole: 'a very big exaggeration, not meant literally', Alliteration: 'the same first sound is repeated in nearby words', Onomatopoeia: 'a word that sounds like the noise it names' };
+  const FIGS = [['Her smile is as bright as the sun.', 'Simile'], ['He runs like the wind.', 'Simile'], ['The baby slept like a log.', 'Simile'], ['My brother is as busy as a bee.', 'Simile'], ['The snow was as white as milk.', 'Simile'],
+    ['The classroom was a zoo.', 'Metaphor'], ['Time is money.', 'Metaphor'], ['My mother is the sunshine of our home.', 'Metaphor'], ['The world is a stage.', 'Metaphor'], ['Books are our best friends.', 'Metaphor'],
+    ['The wind whispered through the trees.', 'Personification'], ['The flowers danced in the breeze.', 'Personification'], ['The old door groaned when I pushed it.', 'Personification'], ['The sun smiled at the children.', 'Personification'], ['The stars winked at us from the sky.', 'Personification'],
+    ['I have told you a million times to close the door.', 'Hyperbole'], ['My bag weighs a ton.', 'Hyperbole'], ['I am so hungry I could eat a horse.', 'Hyperbole'], ['We waited for ages at the bus stop.', 'Hyperbole'], ['His voice was louder than thunder.', 'Hyperbole'],
+    ['Peter Piper picked a peck of pickled peppers.', 'Alliteration'], ['Sunil sells seashells by the seashore.', 'Alliteration'], ['Big brown bears bounce balls.', 'Alliteration'], ['Five fat frogs fell flat.', 'Alliteration'],
+    ['The bees buzzed around the flowers.', 'Onomatopoeia'], ['The door closed with a bang.', 'Onomatopoeia'], ['The leaves rustled in the wind.', 'Onomatopoeia'], ['The clock went tick-tock all night.', 'Onomatopoeia'], ['Splash! The boy jumped into the pool.', 'Onomatopoeia']];
+  def('e7Figure', 'Figures of speech', (R, Lv) => {
+    const [s, k] = R.pick(FIGS), names = Object.keys(FIGDEF);
+    if (Lv === 1 || R.r() < 0.6) return mk(R, { q: `Identify the figure of speech in the sentence.\n${s}`, a: k, w: others(R, names, k), steps: [`${k}: ${FIGDEF[k]}.`] });
+    const ws = others(R, names, k).map(o => R.pick(FIGS.filter(x => x[1] === o))[0]);
+    return mk(R, { q: `Which sentence is an example of ${k.toLowerCase()}?`, a: s, w: ws, steps: [`${k}: ${FIGDEF[k]}.`, s] });
+  });
+
+  // Q3, Q9, Q20: meaning in context (also words from Indian languages) and words with many meanings
+  const CTXW = [['The King with the hermit’s help carried the wounded man into the hut.', 'wounded', 'severely injured', ['weak', 'strong', 'healthy']], ['The soldiers fought bravely to defend their country.', 'defend', 'protect', ['attack', 'leave', 'sell']],
+    ['The old man was too feeble to walk without a stick.', 'feeble', 'weak', ['angry', 'tall', 'rich']], ['The farmer was delighted to see the rain.', 'delighted', 'very happy', ['very sad', 'afraid', 'tired']], ['The thief vanished into the crowd.', 'vanished', 'disappeared', ['appeared', 'shouted', 'slept']],
+    ['The sudden noise startled the baby.', 'startled', 'frightened suddenly', ['fed', 'pleased', 'cleaned']], ['We reached the summit of the hill at noon.', 'summit', 'top', ['bottom', 'side', 'road']], ['The teacher praised Asha for her neat work.', 'praised', 'spoke well of', ['punished', 'scolded', 'ignored']],
+    ['The river was so wide that we could not see the other bank.', 'wide', 'broad', ['narrow', 'deep', 'dirty']], ['Ravi was anxious about his exam result.', 'anxious', 'worried', ['careless', 'proud', 'lazy']], ['The hungry fox devoured the grapes.', 'devoured', 'ate quickly and greedily', ['threw away', 'planted', 'counted']],
+    ['The guard was alert all night.', 'alert', 'watchful', ['asleep', 'ill', 'lost']], ['The hermit lived a simple life in the forest.', 'hermit', 'a person who lives alone, away from people', ['a king', 'a soldier', 'a trader']]];
+  const LOAN = [['Yesterday I went to the bazaar with my family.', 'bazaar', 'a market', ['a bus stand', 'a historical place', 'a metro station']], ['We enjoyed the rides at the village mela.', 'mela', 'a fair', ['a farm', 'a school', 'a river']],
+    ['My grandfather is my guru in music.', 'guru', 'a teacher', ['a cousin', 'a singer', 'a doctor']], ['The tiger lives deep in the jungle.', 'jungle', 'a forest', ['a desert', 'a city', 'a lake']], ['We stopped at a dhaba for lunch on the highway.', 'dhaba', 'a roadside eating place', ['a petrol pump', 'a hospital', 'a toll booth']],
+    ['Would you like a cup of chai?', 'chai', 'tea', ['milk', 'water', 'soup']], ['The policeman held a lathi in his hand.', 'lathi', 'a long stick', ['a whistle', 'a torch', 'a rope']], ['The pandit explained the old books to us.', 'pandit', 'a learned person', ['a farmer', 'a shopkeeper', 'a driver']]];
+  const POLY = [['bank', [['the side of a river', 'We sat on the bank of the river and fished.'], ['a place that keeps money', 'My father went to the bank to deposit money.'], ['to depend on', 'You can bank on Ravi; he never lets you down.']]],
+    ['light', [['not heavy', 'This bag is light; even a child can carry it.'], ['brightness that helps us see', 'Switch on the light; it is dark here.'], ['to start a fire', 'Please light the lamp before the prayer.']]],
+    ['match', [['a game between two teams', 'We watched the cricket match on TV.'], ['a small stick that makes fire', 'He struck a match to light the candle.'], ['to go well together', 'Her shoes match her dress.']]],
+    ['fair', [['a big outdoor event with rides and shops', 'We bought toys at the village fair.'], ['just and honest', 'The referee was fair to both teams.'], ['light in colour', 'The baby has fair skin.']]],
+    ['present', [['a gift', 'I got a watch as a birthday present.'], ['at this time / now', 'At present, my father works in Pune.'], ['in a place, not absent', 'All the students were present today.']]],
+    ['bat', [['a flying animal', 'A bat hangs upside down in the cave.'], ['a wooden stick used in cricket', 'Rohit hit the ball with his new bat.'], ['to hit the ball in cricket', 'Our team will bat first.']]],
+    ['right', [['correct', 'Your answer is right.'], ['the opposite of left', 'Turn right at the temple.'], ['what one is allowed by law', 'Education is the right of every child.']]],
+    ['park', [['a public garden', 'Children play in the park every evening.'], ['to leave a vehicle', 'You cannot park your car here.']]]];
+  def('e7Context', 'Meaning in context', (R, Lv) => {
+    const f = Lv === 1 ? R.pick([1, 2]) : R.ri(1, 3);
+    if (f === 1 || f === 2) { const [s, w, m, wr] = R.pick(f === 1 ? CTXW : LOAN);
+      return mk(R, { q: `Identify the contextual meaning of the word in quotes.\n${s.replace(w, qt(w))}`, a: m, w: wr, steps: [f === 2 ? `${qt(w)} is a word from an Indian language used in English: ${w} = ${m}.` : `Read the whole sentence: here ${qt(w)} means “${m}”.`] }); }
+    const [w, senses] = R.pick(POLY), i = R.ri(0, senses.length - 1), [mean, s] = senses[i];
+    const pool = senses.filter((_, j) => j !== i).map(x => x[1]).concat(R.shuffle(POLY.filter(x => x[0] !== w)).slice(0, 2).map(x => R.pick(x[1])[1]));
+    return mk(R, { q: `In which sentence is the word ${qt(w)} used to mean “${mean}”?`, a: s, w: pool, steps: [`${s} → ${w} = ${mean}`] });
+  });
+
+  // Q21: question tags — built by rules
+  const TSUB = [['Rohan', 'he', 's'], ['Sita', 'she', 's'], ['The boys', 'they', 'p'], ['My parents', 'they', 'p'], ['You', 'you', 'p'], ['We', 'we', 'p'], ['The dog', 'it', 's']];
+  const TPRED = [['be', 'going to buy an atlas'], ['be', 'reading a story book'], ['beP', 'at home yesterday'], ['do', 'play', 'plays', 'cricket every day'], ['do', 'like', 'likes', 'mangoes'], ['did', 'go', 'went', 'to Pune last week'], ['did', 'finish', 'finished', 'the work on time'],
+    ['can', 'swim very well'], ['will', 'come tomorrow'], ['has', 'finished the homework'], ['should', 'drink more water']];
+  const TSPEC = [['I am your best friend', 'aren’t I', ['am I not', 'isn’t I', 'don’t I'], '“I am …” takes “aren’t I”'], ['Let’s play football', 'shall we', ['will you', 'don’t we', 'can’t we'], '“Let’s …” takes “shall we”'],
+    ['Close the door', 'will you', ['shall we', 'don’t you', 'isn’t it'], 'An order / request takes “will you”'], ['Nobody came to the party', 'did they', ['didn’t they', 'did he', 'didn’t he'], '“Nobody” is negative → positive tag; it takes “they”'],
+    ['Everyone has arrived', 'haven’t they', ['hasn’t he', 'have they', 'hasn’t it'], '“Everyone” takes “they”'], ['There is a temple near the river', 'isn’t there', ['isn’t it', 'is there', 'aren’t they'], '“There is …” takes “isn’t there”'],
+    ['Nothing is impossible', 'is it', ['isn’t it', 'is there', 'isn’t that'], '“Nothing” is negative → positive tag with “it”'], ['I am not late', 'am I', ['aren’t I', 'am not I', 'do I'], 'Negative “I am not” → “am I”'], ['Somebody called me', 'didn’t they', ['did they', 'didn’t he', 'did somebody'], '“Somebody” takes “they”']];
+  def('e7Tag', 'Question tags', (R, Lv) => {
+    if (Lv === 3 && R.r() < 0.5) { const [s, a, w, why] = R.pick(TSPEC); return mk(R, { q: `Choose the correct question tag.\n${s}, ________?`, a, w, steps: [why, `${s}, ${a}?`] }); }
+    const [sj, pr, n] = R.pick(TSUB), p = R.pick(TPRED), neg = R.r() < (Lv === 1 ? 0.2 : 0.45), you = pr === 'you' || pr === 'we' || pr === 'they' ? 'p' : n;
+    const be = you === 'p' ? 'are' : 'is', was = you === 'p' ? 'were' : 'was', dd = you === 'p' ? 'do' : 'does', hs = you === 'p' ? 'have' : 'has';
+    const t = p[0], aux = { be, beP: was, do: dd, did: 'did', can: 'can', will: 'will', has: hs, should: 'should' }[t];
+    const nAux = { is: 'isn’t', are: 'aren’t', was: 'wasn’t', were: 'weren’t', does: 'doesn’t', do: 'don’t', did: 'didn’t', can: 'can’t', will: 'won’t', has: 'hasn’t', have: 'haven’t', should: 'shouldn’t' };
+    let pred;
+    if (t === 'do' || t === 'did') pred = neg ? `${nAux[aux]} ${p[1]} ${p[3]}` : `${t === 'do' ? (you === 'p' ? p[1] : p[2]) : p[2]} ${p[3]}`;
+    else pred = `${neg ? nAux[aux] : aux} ${p[1]}`;
+    const tag = `${neg ? aux : nAux[aux]} ${pr}`, wrongPr = { it: 'he', he: 'she', she: 'he', they: 'we', we: 'they', you: 'we' }[pr];
+    const otherAux = R.pick(['will', 'can', 'did', 'does', 'is'].filter(x => x !== aux));
+    return mk(R, { q: `Complete the sentence by choosing the correct question tag.\n${sj} ${pred}, ________?`, a: tag, w: [`${neg ? nAux[aux] : aux} ${pr}`, `${neg ? aux : nAux[aux]} ${wrongPr}`, `${neg ? otherAux : nAux[otherAux] || 'isn’t'} ${pr}`, `${neg ? nAux[aux] : aux} ${wrongPr}`],
+      steps: [`The sentence is ${neg ? 'negative → the tag is positive' : 'positive → the tag is negative'}.`, `Helping verb “${aux}”, subject → “${pr}”: ${sj} ${pred}, ${tag}?`] });
+  });
+
+  // Q23: Wh-question words
+  const WH = [['Mr. Kumar’s article appeared in ‘the newspaper’.', 'Where', 'did Mr. Kumar’s article appear?'], ['‘Mr. Kumar’s’ article appeared in the newspaper.', 'Whose', 'article appeared in the newspaper?'], ['The train will leave ‘at 6 p.m.’', 'When', 'will the train leave?'],
+    ['‘Neha’ won the first prize.', 'Who', 'won the first prize?'], ['I met ‘my uncle’ at the station.', 'Whom', 'did you meet at the station?'], ['She was absent ‘because she was ill’.', 'Why', 'was she absent?'], ['Ravi goes to school ‘by bus’.', 'How', 'does Ravi go to school?'],
+    ['There are ‘thirty’ students in our class.', 'How many', 'students are there in your class?'], ['This pen costs ‘twenty rupees’.', 'How much', 'does this pen cost?'], ['I like ‘the red’ shirt, not the blue one.', 'Which', 'shirt do you like?'], ['My father bought ‘a new bicycle’.', 'What', 'did your father buy?'],
+    ['We play football ‘in the evening’.', 'When', 'do you play football?'], ['The children are playing ‘in the garden’.', 'Where', 'are the children playing?'], ['This is ‘Asha’s’ bag.', 'Whose', 'bag is this?'], ['‘The postman’ delivered the letter.', 'Who', 'delivered the letter?'],
+    ['The teacher praised ‘Rahul’.', 'Whom', 'did the teacher praise?'], ['He reached late ‘because the bus broke down’.', 'Why', 'did he reach late?'], ['She sings ‘sweetly’.', 'How', 'does she sing?'], ['Grandmother is reading ‘the Ramayana’.', 'What', 'is Grandmother reading?']];
+  const WHS = ['Who', 'Whom', 'Whose', 'What', 'Where', 'When', 'Why', 'How', 'How many', 'How much', 'Which'];
+  def('e7Wh', 'Wh-questions', (R, Lv) => {
+    const [s, w, rest] = R.pick(WH), near = { Who: ['Whom', 'Whose', 'What'], Whom: ['Who', 'Whose', 'What'], Whose: ['Who', 'Whom', 'Which'], What: ['Which', 'Who', 'How'], Where: ['When', 'What', 'Which'], When: ['Where', 'What', 'How'], Why: ['How', 'What', 'When'], How: ['Why', 'What', 'How many'], 'How many': ['How much', 'What', 'Which'], 'How much': ['How many', 'What', 'How'], Which: ['What', 'Whose', 'Who'] }[w];
+    const part = (s.match(/‘(.+?)’/) || [])[1];
+    if (Lv === 1 || R.r() < 0.55) return mk(R, { q: `Choose the correct ‘Wh’ question word to get the part in quotes as the answer.\n${s}`, a: w, w: near, steps: [`‘${part}’ answers “${w}”.`, `${w} ${rest}`] });
+    return mk(R, { q: `Frame a ‘Wh’ question to get the part in quotes as the answer.\n${s}`, a: `${w} ${rest}`, w: near.map(x => `${x} ${rest}`), steps: [`‘${part}’ answers “${w}”.`] });
+  });
+
+  // Q24: kinds and types of sentences
+  const SENT7 = [['A spider looks like an insect but it is not an insect.', 'Compound', 'Assertive'], ['I was tired, so I went to bed early.', 'Compound', 'Assertive'], ['You can take the bus or you can walk.', 'Compound', 'Assertive'], ['Ravi ran fast and won the race.', 'Simple', 'Assertive'],
+    ['The little girl sang a sweet song.', 'Simple', 'Assertive'], ['We play cricket every Sunday.', 'Simple', 'Assertive'], ['When the bell rang, the children went home.', 'Complex', 'Assertive'], ['I know the boy who won the prize.', 'Complex', 'Assertive'],
+    ['If it rains, the match will be cancelled.', 'Complex', 'Assertive'], ['She could not come because she was ill.', 'Complex', 'Assertive'], ['Although he was poor, he was honest.', 'Complex', 'Assertive'], ['The sun rose and the birds began to sing.', 'Compound', 'Assertive'],
+    ['Where do you live?', 'Simple', 'Interrogative'], ['Did you finish your homework?', 'Simple', 'Interrogative'], ['Please close the window.', 'Simple', 'Imperative'], ['Do not waste water.', 'Simple', 'Imperative'], ['What a beautiful rainbow!', 'Simple', 'Exclamatory'], ['How fast the cheetah runs!', 'Simple', 'Exclamatory']];
+  def('e7SentType', 'Kinds and types of sentences', (R, Lv) => {
+    const f = Lv === 1 ? 2 : R.ri(1, 3);
+    if (f === 1) { const [s, ty] = R.pick(SENT7.filter(x => x[2] === 'Assertive')); return mk(R, { q: `Identify the type of the sentence and choose the correct option.\n${s}`, a: `${ty} sentence`, w: ['Simple', 'Compound', 'Complex', 'Exclamatory'].filter(x => x !== ty).map(x => `${x} sentence`),
+      steps: [{ Simple: 'Only one clause (one main verb group).', Compound: 'Two main clauses joined by and / but / or / so.', Complex: 'A main clause + a subordinate clause (when, if, because, who, although, that …).' }[ty]] }); }
+    if (f === 2) { const [s, , k] = R.pick(SENT7); return mk(R, { q: `What kind of sentence is this?\n${s}`, a: `${k} sentence`, w: ['Assertive', 'Interrogative', 'Imperative', 'Exclamatory'].filter(x => x !== k).map(x => `${x} sentence`),
+      steps: [{ Assertive: 'It states a fact and ends with a full stop.', Interrogative: 'It asks a question (?).', Imperative: 'It gives an order, request or advice.', Exclamatory: 'It shows a strong feeling (!).' }[k]] }); }
+    const ty = R.pick(['Simple', 'Compound', 'Complex']), a = R.pick(SENT7.filter(x => x[1] === ty && x[2] === 'Assertive'))[0];
+    return mk(R, { q: `Which of the following is a ${ty.toLowerCase()} sentence?`, a, w: R.shuffle(SENT7.filter(x => x[1] !== ty && x[2] === 'Assertive')).slice(0, 3).map(x => x[0]), steps: [`${a} → ${ty}`] });
+  });
+
+  // Q25: clauses
+  const CLAUSE = [['Shruti completed her project quickly so that she could see the match.', 'so that she could see the match', 'Shruti completed her project quickly', 'so that'], ['When the bell rang, the children ran out.', 'When the bell rang', 'the children ran out', 'When'],
+    ['I know the girl who sings well.', 'who sings well', 'I know the girl', 'who'], ['We stayed at home because it was raining.', 'because it was raining', 'We stayed at home', 'because'], ['If you work hard, you will pass.', 'If you work hard', 'you will pass', 'If'],
+    ['Although he was tired, he finished the work.', 'Although he was tired', 'he finished the work', 'Although'], ['This is the house where my grandfather lived.', 'where my grandfather lived', 'This is the house', 'where'], ['She said that she would come.', 'that she would come', 'She said', 'that'],
+    ['Wait here until I come back.', 'until I come back', 'Wait here', 'until'], ['The book which you gave me is very interesting.', 'which you gave me', 'The book is very interesting', 'which'], ['He was so tired that he fell asleep at once.', 'that he fell asleep at once', 'He was so tired', 'that'],
+    ['As soon as the sun set, the birds flew home.', 'As soon as the sun set', 'the birds flew home', 'As soon as']];
+  def('e7Clause', 'Main and subordinate clauses', (R, Lv) => {
+    const [s, sub, main, cj] = R.pick(CLAUSE), bare = sub.replace(new RegExp('^' + cj + ' ', 'i'), ''), f = Lv === 1 ? 1 : R.ri(1, 3);
+    const lc = x => x[0].toLowerCase() + x.slice(1), uc = x => x[0].toUpperCase() + x.slice(1);
+    if (f === 1) return mk(R, { q: `Identify the subordinate clause in the sentence.\n${s}`, a: uc(sub), w: [uc(main), uc(bare), uc(main.split(' ').slice(1).join(' ') || main + ' quickly')], steps: [`A subordinate clause begins with a joining word (“${cj}”) and cannot stand alone: “${sub}”.`] });
+    if (f === 2) return mk(R, { q: `Identify the main clause in the sentence.\n${s}`, a: uc(main), w: [uc(sub), uc(bare), uc(lc(main) + ' ' + cj)], steps: [`The main clause makes full sense alone: “${main}”.`] });
+    const cjs = ['when', 'because', 'who', 'if', 'although', 'where', 'that', 'until', 'which', 'so that', 'as soon as'];
+    return mk(R, { q: `Which word joins the subordinate clause to the main clause?\n${s}`, a: lc(cj), w: others(R, cjs, lc(cj)), steps: [`“${sub}” begins with “${lc(cj)}”.`] });
+  });
+
+  // Q19: proverbs
+  const PROV = [['Jack of all trades', 'master of none', 'a person who knows a little of many things but is expert in none', ['master of everyone', 'master of arts', 'master of education']], ['A friend in need', 'is a friend indeed', 'a true friend helps us in difficult times', ['is a friend in deed', 'is a need indeed', 'is never a friend']],
+    ['Slow and steady', 'wins the race', 'steady work brings success', ['loses the race', 'runs the race', 'stops the race']], ['Honesty is', 'the best policy', 'it is always best to be honest', ['the worst policy', 'a costly policy', 'an old policy']],
+    ['An apple a day', 'keeps the doctor away', 'healthy food keeps us fit', ['brings the doctor home', 'keeps the teacher away', 'makes the doctor happy']], ['Practice', 'makes a man perfect', 'doing something again and again makes us good at it', ['makes a man tired', 'makes a man lazy', 'makes a man old']],
+    ['Where there is a will,', 'there is a way', 'if we really want something, we find a way to do it', ['there is a wall', 'there is a war', 'there is no way']], ['All that glitters', 'is not gold', 'things that look good are not always valuable', ['is gold', 'is silver', 'is bright']],
+    ['Look before', 'you leap', 'think carefully before you act', ['you sleep', 'you eat', 'you read']], ['Time and tide', 'wait for none', 'time does not wait for anybody', ['wait for all', 'wait for kings', 'wait for us']],
+    ['Empty vessels', 'make the most noise', 'people who know little talk the most', ['make no noise', 'hold the most water', 'break easily']], ['Health is', 'wealth', 'good health is the real treasure', ['weakness', 'waste', 'worry']],
+    ['A stitch in time', 'saves nine', 'a small effort at the right time saves bigger trouble', ['saves time', 'wastes nine', 'saves money']], ['Where there is smoke,', 'there is fire', 'every rumour has some truth', ['there is rain', 'there is water', 'there is a cloud']],
+    ['United we stand,', 'divided we fall', 'unity gives strength', ['divided we stand', 'united we fall', 'alone we win']], ['Birds of a feather', 'flock together', 'people with similar habits stay together', ['fly alone', 'fight together', 'sing together']]];
+  def('e7Proverb', 'Proverbs', (R, Lv) => {
+    const [a1, a2, m, wr] = R.pick(PROV);
+    if (Lv === 1 || R.r() < 0.55) return mk(R, { q: `Complete the proverb.\n${a1} ________`, a: a2, w: wr, steps: [`${a1} ${a2} — ${m}.`] });
+    return mk(R, { q: `What does the proverb mean?\n“${a1} ${a2}.”`, a: m, w: others(R, PROV, PROV.find(x => x[0] === a1)).map(x => x[2]), steps: [`“${a1} ${a2}” — ${m}.`] });
+  });
+
+  // Q18: qualities of a person
+  const TRAIT = [['brave', 'ready to face any danger', ['scared of everything', 'always angry', 'weak minded']], ['honest', 'always tells the truth', ['tells lies to get things', 'takes others’ things', 'breaks promises']], ['kind', 'helps others and is gentle to everyone', ['hurts animals for fun', 'laughs at the poor', 'shouts at everyone']],
+    ['generous', 'happily shares what he or she has', ['never shares anything', 'wants everything for himself', 'counts every rupee given']], ['punctual', 'always comes on time', ['is always late', 'never comes at all', 'leaves early without reason']], ['hardworking', 'works with full effort every day', ['avoids all work', 'sleeps all day', 'copies others’ work']],
+    ['polite', 'speaks gently and respectfully', ['speaks rudely to elders', 'shouts at friends', 'never says thank you']], ['patient', 'can wait calmly without getting upset', ['gets angry quickly', 'cannot wait even a minute', 'gives up at once']], ['obedient', 'follows the advice of parents and teachers', ['never listens to anyone', 'breaks every rule', 'argues all the time']],
+    ['curious', 'always wants to know and learn new things', ['never asks any question', 'is not interested in anything', 'forgets everything']], ['humble', 'does not boast about himself or herself', ['always shows off', 'thinks he is the best', 'laughs at others']]];
+  def('e7Trait', 'Qualities of a person', (R, Lv) => {
+    const [t, d, wr] = R.pick(TRAIT);
+    if (Lv === 1 || R.r() < 0.55) return mk(R, { q: `Choose the correct option which shows the quality of a ${t} person.`, a: cap(d), w: wr.map(cap), steps: [`A ${t} person ${d}.`] });
+    return mk(R, { q: `A person who ${d} is ________.`, a: t, w: others(R, TRAIT.map(x => x[0]), t), steps: [`${cap(d)} → ${t}.`] });
+  });
+
+  // Q16: read a chart and choose the true sentence
+  def('e7Chart', 'Read a chart', (R, Lv) => {
+    const kind = R.pick([['Height', 'cm', 'taller', 'shorter', 'tallest', 'shortest', 130, 170], ['Weight', 'kg', 'heavier', 'lighter', 'heaviest', 'lightest', 28, 55], ['Age', 'years', 'older', 'younger', 'oldest', 'youngest', 9, 15], ['Marks', 'out of 100', 'scored more than', 'scored less than', 'scored the highest marks', 'scored the lowest marks', 40, 100]]);
+    const names = R.shuffle(['Om', 'Yash', 'Jay', 'Asha', 'Neha', 'Ravi', 'Sara', 'Kiran']).slice(0, Lv === 1 ? 3 : 4), vals = R.shuffle([...Array(kind[7] - kind[6] + 1).keys()].map(x => x + kind[6])).slice(0, names.length);
+    const ord = names.map((n, i) => [n, vals[i]]).sort((a, b) => b[1] - a[1]), hi = ord[0][0], lo = ord[ord.length - 1][0], mk2 = (a, b, c) => kind[0] === 'Marks' ? `${a} ${c} ${b}.` : `${a} is ${c} than ${b}.`;
+    const top = n => kind[0] === 'Marks' ? `${n} ${kind[4]}.` : `${n} is the ${kind[4]}.`, bot = n => kind[0] === 'Marks' ? `${n} ${kind[5]}.` : `${n} is the ${kind[5]}.`;
+    const truths = [top(hi), bot(lo), mk2(ord[0][0], ord[1][0], kind[2]), mk2(ord[ord.length - 1][0], ord[ord.length - 2][0], kind[3])];
+    const lies = [top(R.pick(names.filter(n => n !== hi))), bot(R.pick(names.filter(n => n !== lo))), mk2(ord[1][0], ord[0][0], kind[2]), mk2(ord[ord.length - 2][0], ord[ord.length - 1][0], kind[3])];
+    const a = R.pick(truths);
+    return mk(R, { q: `Read the chart and choose the correct sentence.\nName: ${names.join(' | ')}\n${kind[0]} (${kind[1]}): ${vals.join(' | ')}`, a, w: lies, steps: [`In order: ${ord.map(([n, v]) => `${n} ${v}`).join(' > ')}`, a] });
+  });
+
+  // Q10: complete the web
+  const WEB = [['Uses of websites', ['Entertainment', 'Social networking', 'Personal use', 'Information and education', 'Online shopping'], ['Disadvantages of websites', 'Losses of websites', 'Misuse of websites']],
+    ['Means of transport', ['Bus', 'Train', 'Aeroplane', 'Ship', 'Bicycle'], ['Means of communication', 'Places to visit', 'Kinds of fuel']], ['Sources of water', ['Rain', 'River', 'Well', 'Lake', 'Spring'], ['Uses of water', 'Kinds of pollution', 'Water animals']],
+    ['Domestic animals', ['Cow', 'Dog', 'Goat', 'Cat', 'Buffalo'], ['Wild animals', 'Water animals', 'Birds']], ['Festivals of India', ['Diwali', 'Eid', 'Christmas', 'Holi', 'Pongal'], ['Seasons of India', 'States of India', 'Dances of India']],
+    ['Parts of a plant', ['Root', 'Stem', 'Leaf', 'Flower', 'Fruit'], ['Kinds of plants', 'Uses of plants', 'Parts of the body']], ['Ways to save electricity', ['Switch off fans when not in use', 'Use LED bulbs', 'Use sunlight in the day', 'Unplug the charger'], ['Uses of electricity', 'Sources of electricity', 'Dangers of electricity']],
+    ['Qualities of a good student', ['Punctual', 'Obedient', 'Hardworking', 'Curious', 'Neat'], ['Duties of a teacher', 'Subjects in school', 'Rules of a game']], ['Means of communication', ['Letter', 'Telephone', 'E-mail', 'Mobile', 'Television'], ['Means of transport', 'Kinds of fuel', 'Sources of energy']],
+    ['Musical instruments', ['Tabla', 'Flute', 'Sitar', 'Guitar', 'Harmonium'], ['Kinds of songs', 'Famous singers', 'Sports equipment']]];
+  def('e7Web', 'Complete the web', (R, Lv) => {
+    const [h, items, wr] = R.pick(WEB), sh = R.shuffle(items).slice(0, 4);
+    if (Lv === 1 || R.r() < 0.6) return mk(R, { q: `Complete the web by choosing the correct heading for the centre.\n? → ${sh.join(' | ')}`, a: h, w: wr, steps: [`All four are ${h.toLowerCase()}.`] });
+    const odd = R.pick(R.pick(WEB.filter(x => x[0] !== h))[1].filter(x => !items.includes(x))), three = sh.slice(0, 3); if (!odd) return null;
+    return mk(R, { q: `Which word does NOT belong to the web “${h}”?`, a: odd, w: three, steps: [`${three.join(', ')} are ${h.toLowerCase()}; ${odd} is not.`] });
+  });
+
+  // Q22: odd man out — kinds of nouns
+  const NOUNK = { 'abstract nouns (ideas or feelings we cannot touch)': ['bravery', 'beauty', 'hunger', 'honesty', 'kindness', 'childhood', 'freedom', 'happiness', 'anger', 'wisdom'], 'common nouns (things we can see and touch)': ['table', 'chair', 'pencil', 'tree', 'house', 'river', 'book', 'shoe'],
+    'collective nouns (names of groups)': ['flock', 'herd', 'team', 'crowd', 'bunch', 'class', 'army', 'swarm'], 'material nouns (what things are made of)': ['gold', 'wood', 'iron', 'cotton', 'silver', 'glass', 'wool', 'plastic'] };
+  def('e7OddNoun', 'Odd man out (kinds of nouns)', (R, Lv) => {
+    const ks = Object.keys(NOUNK), k = R.pick(ks), ok = R.shuffle(NOUNK[k]).slice(0, 3), k2 = R.pick(ks.filter(x => x !== k)), odd = R.pick(NOUNK[k2]);
+    if (Lv === 1 || R.r() < 0.6) return mk(R, { q: `Odd man out.\n${R.shuffle([...ok, odd]).join(', ')}`, a: odd, w: ok, steps: [`${ok.join(', ')} are ${k}.`, `${odd}: ${k2.split(' (')[0]}.`] });
+    const name = k.split(' (')[0].replace(/s$/, '');
+    return mk(R, { q: `Which of these is ${/^a/.test(name) ? 'an' : 'a'} ${name}?`, a: ok[0], w: ks.filter(x => x !== k).map(x => R.pick(NOUNK[x])), steps: [`${ok[0]}: ${k}.`] });
+  });
+
   /* ───────────── lessons, weights, banks ───────────── */
   S.LANG7_B = Object.assign(S.LANG7_B || {}, { POS, PHRASE, SIMILE, HOMO, MODAL, DLG, SLOGAN, RIDDLE7, JUMBLE7, ADJ7, PUNCT7, OPP7, PREFIX, SPELL7_EN, EN7_PASS, EN7_AD, EN7_DIALOG });
   const G = S.GROUPS[7] || {};
@@ -353,9 +561,12 @@ Rohan : Yes, sir. Thank you.`, [
     ['Grammar: parts of speech, punctuation', ['e7POS', 'e7Adj', 'e7Punct', 'e7Jumble']],
     ['Words and phrases', ['e7Opp', 'e7Phrase', 'e7Simile', 'e7Homo', 'e7Spell']],
     ['Everyday English and puzzles', ['e7Clock', 'e7Dialog', 'e7Slogan', 'e7Riddle', 'e7Grid']],
+    ['English medium (first language): grammar', ['e7Tag', 'e7Wh', 'e7SentType', 'e7Clause', 'e7Figure', 'e7OddNoun']],
+    ['English medium (first language): words and reading', ['e7Sms', 'e7Context', 'e7Proverb', 'e7Trait', 'e7Chart', 'e7Web']],
   ];
   // subjects in paper order: पेपर 1 (मराठी, गणित), पेपर 2 (English, बुद्धिमत्ता)
   S.GROUPS[7] = Object.fromEntries(['मराठी', 'गणित', 'English', 'बुद्धिमत्ता'].filter(k => G[k]).map(k => [k, G[k]]).concat(Object.entries(G).filter(([k]) => !['मराठी', 'गणित', 'English', 'बुद्धिमत्ता'].includes(k))));
   Object.assign(S.WEIGHT, { e7Passage: 3, e7Ad: 2, e7Conv: 1, e7Tense: 2, e7Voice: 1, e7Speech: 1, e7Modal: 1, e7Degree: 1, e7POS: 1, e7Adj: 1, e7Punct: 1, e7Jumble: 1,
-    e7Opp: 1, e7Phrase: 1, e7Simile: 1, e7Homo: 1, e7Spell: 1, e7Clock: 1, e7Dialog: 1, e7Slogan: 1, e7Riddle: 1, e7Grid: 1 });
+    e7Opp: 1, e7Phrase: 1, e7Simile: 1, e7Homo: 1, e7Spell: 1, e7Clock: 1, e7Dialog: 1, e7Slogan: 1, e7Riddle: 1, e7Grid: 1,
+    e7Tag: 1, e7Wh: 1, e7SentType: 1, e7Clause: 1, e7Figure: 1, e7OddNoun: 1, e7Sms: 1, e7Context: 2, e7Proverb: 1, e7Trait: 1, e7Chart: 1, e7Web: 1 });
 })(this);
