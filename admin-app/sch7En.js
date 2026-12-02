@@ -518,6 +518,16 @@ Rohan : Yes, sir. Thank you.`, [
 
   // Q16: read a chart and choose the true sentence
   def('e7Chart', 'Read a chart', (R, Lv) => {
+    if (R.r() < 0.4) {   // picture: buildings / trees of different heights, no numbers
+      const kind = R.pick([['tree', 'trees', '#16a34a'], ['tower', 'towers', '#64748b'], ['pole', 'poles', '#b45309']]), names = R.shuffle(['A', 'B', 'C', 'D']).slice(0, Lv === 1 ? 3 : 4).sort();
+      const hs = R.shuffle([50, 70, 90, 110, 130]).slice(0, names.length), ord = names.map((n, i) => [n, hs[i]]).sort((x, y) => y[1] - x[1]);
+      let b = ''; names.forEach((n, i) => { const x = 20 + i * 60, h = hs[i]; b += `<rect x="${x}" y="${150 - h}" width="34" height="${h}" fill="${kind[2]}" opacity="0.8" stroke="#222"/><text x="${x + 17}" y="168" font-size="14" text-anchor="middle" font-weight="700">${n}</text>`; });
+      const fig = `<svg class="qfig" viewBox="0 0 ${names.length * 60 + 20} 175" width="${names.length * 60 + 20}" height="175" xmlns="http://www.w3.org/2000/svg"><line x1="5" y1="150" x2="${names.length * 60 + 15}" y2="150" stroke="#222" stroke-width="2"/>${b}</svg>`;
+      const hi = ord[0][0], lo = ord[ord.length - 1][0], tr = [`${kind[0][0].toUpperCase() + kind[0].slice(1)} ${hi} is the tallest.`, `${kind[0][0].toUpperCase() + kind[0].slice(1)} ${lo} is the shortest.`, `${cap(kind[0])} ${ord[0][0]} is taller than ${kind[0]} ${ord[1][0]}.`, `${cap(kind[0])} ${ord[ord.length - 1][0]} is shorter than ${kind[0]} ${ord[ord.length - 2][0]}.`];
+      const lies = [`${cap(kind[0])} ${R.pick(names.filter(n => n !== hi))} is the tallest.`, `${cap(kind[0])} ${R.pick(names.filter(n => n !== lo))} is the shortest.`, `${cap(kind[0])} ${ord[1][0]} is taller than ${kind[0]} ${ord[0][0]}.`, `${cap(kind[0])} ${ord[ord.length - 2][0]} is shorter than ${kind[0]} ${ord[ord.length - 1][0]}.`];
+      const ans = R.pick(tr);
+      return mk(R, { fig, q: `Look at the picture of the ${kind[1]} and choose the correct comparison.`, a: ans, w: lies, steps: [`From tallest to shortest: ${ord.map(x => x[0]).join(' > ')}`, ans] });
+    }
     const kind = R.pick([['Height', 'cm', 'taller', 'shorter', 'tallest', 'shortest', 130, 170], ['Weight', 'kg', 'heavier', 'lighter', 'heaviest', 'lightest', 28, 55], ['Age', 'years', 'older', 'younger', 'oldest', 'youngest', 9, 15], ['Marks', 'out of 100', 'scored more than', 'scored less than', 'scored the highest marks', 'scored the lowest marks', 40, 100]]);
     const names = R.shuffle(['Om', 'Yash', 'Jay', 'Asha', 'Neha', 'Ravi', 'Sara', 'Kiran']).slice(0, Lv === 1 ? 3 : 4), vals = R.shuffle([...Array(kind[7] - kind[6] + 1).keys()].map(x => x + kind[6])).slice(0, names.length);
     const ord = names.map((n, i) => [n, vals[i]]).sort((a, b) => b[1] - a[1]), hi = ord[0][0], lo = ord[ord.length - 1][0], mk2 = (a, b, c) => kind[0] === 'Marks' ? `${a} ${c} ${b}.` : `${a} is ${c} than ${b}.`;

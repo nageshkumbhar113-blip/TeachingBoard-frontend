@@ -58,7 +58,7 @@
     m7unit: [[/कापला|cut/, 'युक्ती: n ठिकाणी कापले → n + 1 तुकडे; 1 मीटर = 10 डेसिमीटर', 'Trick: cut at n places → n + 1 pieces; 1 metre = 10 decimetres'], [null, 'युक्ती: किलो (1000) → हेक्टो (100) → डेका (10) → मूळ → डेसि (1/10) → सेंटि (1/100) → मिलि (1/1000)', 'Trick: kilo (1000) → hecto (100) → deca (10) → base → deci (1/10) → centi (1/100) → milli (1/1000)']],
     m7polygon: [[/बाह्यकोन|exterior/, 'युक्ती: बाजू = 360 ÷ एक बाह्यकोन', 'Trick: sides = 360 ÷ one exterior angle'], [null, 'युक्ती: आंतरकोनांची बेरीज = (n − 2) × 180 (षटकोन 720°, अष्टकोन 1080°); प्रत्येक कोन = 180 − 360/n', 'Trick: sum of interior angles = (n − 2) × 180 (hexagon 720°, octagon 1080°); each angle = 180 − 360/n']],
     m7angles: [[null, 'युक्ती: कोटिकोनाचा पूरककोन = 90 + मूळ कोन (55° → 145°)', 'Trick: the supplement of the complement = 90 + the angle (55° → 145°)']],
-    m7parallel: [[null, 'युक्ती: संगत व व्युत्क्रम कोन समान, आंतरकोन मिळून 180° — आधी x काढा, मग एकच कोन', 'Trick: corresponding and alternate angles are equal, interior angles add to 180° — find x first, then the one angle']],
+    m7parallel: [[/आहेत\. तर x|are (alternate|corresponding|interior)/, 'युक्ती: व्युत्क्रम व संगत कोन समान — दोन्ही राशी बरोबर ठेवा; एकाच बाजूचे आंतरकोन मिळून 180°', 'Trick: alternate and corresponding angles are equal — put the two expressions equal; interior angles on the same side add up to 180°'], [null, 'युक्ती: संगत व व्युत्क्रम कोन समान, आंतरकोन मिळून 180° — आधी x काढा, मग एकच कोन', 'Trick: corresponding and alternate angles are equal, interior angles add to 180° — find x first, then the one angle']],
     m7triAngle: [[/दुभाजक|bisectors/, 'युक्ती: कोनदुभाजक O मध्ये मिळाले तर ∠QOR = 90 + ∠P/2 ⇒ ∠P = 2(∠QOR − 90)', 'Trick: if the bisectors meet at O, ∠QOR = 90 + ∠P/2 ⇒ ∠P = 2(∠QOR − 90)'], [null, 'युक्ती: बाह्यकोनांचे पूरक = आतले कोन; तिसरा कोन = 180 − दोन्ही', 'Trick: supplements of the exterior angles = the inner angles; third angle = 180 − both']],
     m7cyclic: [[/कंस|arc/, 'युक्ती: लघुकंस + विशाल कंस = 360°', 'Trick: minor arc + major arc = 360°'], [null, 'युक्ती: चक्रीय चौकोनाचे संमुख कोन मिळून 180°; बाह्यकोन = संमुख आंतरकोन', 'Trick: opposite angles of a cyclic quadrilateral add up to 180°; exterior angle = opposite interior angle']],
     m7pyth: [[/त्रिकूट|triplet/, 'युक्ती: पाठ असलेली त्रिकुटे: (3,4,5), (5,12,13), (8,15,17), (7,24,25) व त्यांच्या पटी', 'Trick: remember the triplets (3,4,5), (5,12,13), (8,15,17), (7,24,25) and their multiples'], [/QM|शिडी|ladder/, 'युक्ती: त्रिकूट ओळखा (6, 8 → 10); काटकोनातून लंब = (दोन बाजूंचा गुणाकार) ÷ कर्ण', 'Trick: spot the triplet (6, 8 → 10); the perpendicular from the right angle = (product of the two sides) ÷ hypotenuse'], [null, 'युक्ती: 20 व 21 सारख्या बाजू पाहताच त्रिकूट ओळखा (20, 21, 29); कर्ण काढून बेरीज करा', 'Trick: spot the triplet at once from sides like 20 and 21 (20, 21, 29); find the hypotenuse and add']],
@@ -83,6 +83,9 @@
     r7alphaPos: [[null, 'युक्ती: EJOTY (5, 10, 15, 20, 25) लक्षात ठेवा; उजवीकडून n वे = डावीकडून (27 − n) वे', 'Trick: remember EJOTY (5, 10, 15, 20, 25); n-th from the right = (27 − n)-th from the left']],
     r7triNum: [[null, 'युक्ती: n वी त्रिकोणी संख्या = n(n+1)/2 (A=1, B=3, C=6, D=10, E=15 …)', 'Trick: n-th triangular number = n(n+1)/2 (A=1, B=3, C=6, D=10, E=15 …)']],
     r7syllog: [[null, 'युक्ती: वेन आकृती काढा — "सर्व" म्हणजे वर्तुळ आत, "काही" म्हणजे छेद; जे प्रत्येक आकृतीत खरे तेच निश्चित', 'Trick: draw Venn circles — "all" means one inside the other, "some" means overlapping; only what is true in every drawing definitely follows']],
+    m7inscribed: [[null, 'युक्ती: प्रत्येक कोनाच्या दोन्ही भुजा वर्तुळावर कोणत्या दोन बिंदूंवर पडतात ते पाहा — एकाच जीवेवरचे (एकाच कंसातील) परिघी कोन समान', 'Trick: see on which two points of the circle the arms of each angle end — angles on the same chord (same arc) are equal']],
+    r7figGroup: [[null, 'युक्ती: प्रत्येक आकृतीच्या बाजू व आतील ठिपके मोजा; दोन्हींतील संबंध (फरक किंवा पट) सगळ्या आकृत्यांत सारखा असतो', 'Trick: count the sides and the dots inside each figure; the relation (difference or times) is the same in every figure']],
+    r7wordMake: [[null, 'युक्ती: आधी ओळखीचा शेवट शोधा (ER, LE, ET, OR); शब्द लिहून प्रत्येक अक्षराखाली क्रमांक लिहा', 'Trick: first find a known ending (ER, LE, ET, OR); write the word and number every letter']],
     r7unitAnalogy: [[null, 'युक्ती: SI एकके शास्त्रज्ञांच्या नावावरून — न्यूटन (बल), ज्यूल (कार्य), वॅट (शक्ती), पास्कल (दाब), अँपिअर, ओहम, व्होल्ट; जोडीतला संबंध तोच ठेवा', 'Trick: SI units named after scientists — Newton (force), Joule (work), Watt (power), Pascal (pressure), Ampere, Ohm, Volt; keep the same relation as in the first pair']],
     r7capital: [[null, 'युक्ती: प्रत्येक शहरापुढे मनात राज्य लिहा — जे शहर कुठल्याही राज्याची राजधानी नाही ते वेगळे (अमृतसर, नागपूर, पुणे)', 'Trick: say the state next to each city — the city that is no state’s capital is the odd one (Amritsar, Nagpur, Pune)']],
     r7headstand: [[/शीर्षासन|Shirshasana/, 'युक्ती: शीर्षासनात (पुढे वाकून डोके खाली) हात जागा बदलत नाहीत — उभा असताना जो हात जिकडे, तोच उत्तर; एकाच बाजूला दोनदा काटकोन = तोंड उलट दिशेला', 'Trick: in Shirshasana (bending forward, head down) the hands do not change sides — the direction of the hand while standing is the answer; two right angles to one side = facing the opposite way'], [null, 'युक्ती: उजवा हात = तोंडाच्या दिशेपासून घड्याळाच्या दिशेने 90°, डावा = उलट 90°; दोनदा एकाच बाजूला काटकोन = उलट दिशा', 'Trick: right hand = 90° clockwise from the facing direction, left = 90° anticlockwise; two right angles to one side = the opposite direction']],
@@ -1654,6 +1657,72 @@
     return mk(R, { q: LNG(`एका परीक्षेत ${n} प्रश्न आहेत. बरोबर उत्तराला ${p} गुण मिळतात व चुकीच्या उत्तराला 1 गुण कापला जातो. नेहाने सर्व प्रश्न सोडवून ${S_} गुण मिळवले. तर तिची किती उत्तरे चुकली?`, `A test has ${n} questions. ${p} marks are given for a right answer and 1 mark is cut for a wrong answer. Neha answered all the questions and got ${S_} marks. How many of her answers were wrong?`),
       a: n - c, w: [c, n - c + 1, n - c - 1 || n - c + 2, Math.round((p * n - S_) / p)], steps: [LNG(`सगळी बरोबर असती तर ${p * n} गुण`, `If all were right: ${p * n} marks`), LNG(`प्रत्येक चूक ${p} + 1 = ${p + 1} गुण कमी करते: (${p * n} − ${S_}) ÷ ${p + 1} = ${n - c}`, `Each wrong answer costs ${p} + 1 = ${p + 1}: (${p * n} − ${S_}) ÷ ${p + 1} = ${n - c}`)] });
   });
+  // ── फेरी 2 ──
+  // 2026 पेपर 1 प्र. 67: वर्तुळात ∠a, ∠b, ∠c, ∠d — तीन कोन एकाच कंसाने (जीवेने) केलेले परिघी कोन, एक वेगळ्या कंसाचा
+  def('m7inscribed', 'आकृती: एकाच कंसातील परिघी कोन — वेगळा कोन', (R, Lv) => {
+    const cx = 110, cy = 105, r = 80, P = d => [cx + r * Math.cos(d * Math.PI / 180), cy + r * Math.sin(d * Math.PI / 180)];
+    const aA = R.ri(150, 168), aB = R.ri(15, 35), aC = R.pick([95, 105, 115]);   // A डावीकडे, B उजवीकडे खाली, C खाली (वेगळी जीवा AC)
+    const tops = R.shuffle([222, 248, 274, 300, 326]).slice(0, 4).sort((x, y) => x - y), odd = R.ri(0, 3), L4 = ['a', 'b', 'c', 'd'];
+    const A = P(aA), B = P(aB), C = P(aC);
+    let b = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" ${INK}/>`;
+    tops.forEach((d, i) => { const V = P(d), E = i === odd ? C : B; b += ln(V[0], V[1], A[0], A[1], 'stroke="#334155" stroke-width="1.4"') + ln(V[0], V[1], E[0], E[1], 'stroke="#334155" stroke-width="1.4"') + dot(V[0], V[1]);
+      const mA = Math.atan2(A[1] - V[1], A[0] - V[0]), mE = Math.atan2(E[1] - V[1], E[0] - V[0]); let m = (mA + mE) / 2; if (Math.abs(mA - mE) > Math.PI) m += Math.PI;
+      b += tx(V[0] + 17 * Math.cos(m), V[1] + 17 * Math.sin(m) + 4, L4[i], 'font-size="12" font-weight="700" fill="#b45309"'); });
+    b += dot(A[0], A[1]) + dot(B[0], B[1]) + dot(C[0], C[1]) + tx(A[0] - 10, A[1] + 4, 'A', B7) + tx(B[0] + 10, B[1] + 4, 'B', B7) + tx(C[0], C[1] + 15, 'C', B7);
+    const same = L4.filter((_, i) => i !== odd).map(x => '∠' + x).join(', ');
+    return mk(R, { fig: svg(230, 215, b), q: LNG('आकृतीतील ∠a, ∠b, ∠c, ∠d यांपैकी कोणता कोन वेगळा आहे?', 'In the adjoining figure, out of ∠a, ∠b, ∠c, ∠d which angle is different?'), a: '∠' + L4[odd], w: L4.filter((_, i) => i !== odd).map(x => '∠' + x),
+      steps: [LNG(`${same} हे तिन्ही जीवा AB समोरचे (कंस AB मधील) परिघी कोन → तिन्ही समान`, `${same} all stand on chord AB (arc AB) → they are equal`), LNG(`∠${L4[odd]} जीवा AC समोरचा कोन → वेगळा`, `∠${L4[odd]} stands on chord AC → different`)] });
+  });
+  // समांतर रेषा व छेदिका: कोनांच्या जोड्यांची नावे व बीजगणित
+  form('m7parallel', (R) => {
+    const k = R.pick(['alt', 'corr', 'co']), nm = { alt: LNG('व्युत्क्रम कोन', 'alternate angles'), corr: LNG('संगत कोन', 'corresponding angles'), co: LNG('आंतरकोन (छेदिकेच्या एकाच बाजूचे)', 'interior angles on the same side') }[k];
+    const x = R.ri(8, 30), p = R.ri(2, 5), q = R.ri(p + 1, 7);
+    let c1, c2;
+    if (k === 'co') { const t = 180 - (p + q) * x; if (t < 10 || t > 120) return null; c1 = R.ri(0, t); c2 = t - c1; }
+    else { c2 = R.ri(5, 40); c1 = (q - p) * x + c2; if (p * x + c1 >= 180) return null; }
+    return mk(R, { q: LNG(`दोन समांतर रेषांना एका छेदिकेने छेदले आहे. (${p}x + ${c1})° व (${q}x + ${c2})° हे ${nm} आहेत. तर x = ?`, `Two parallel lines are cut by a transversal. (${p}x + ${c1})° and (${q}x + ${c2})° are ${nm}. Then x = ?`),
+      a: x, w: k === 'co' ? [r2((c1 - c2) / (q - p)), x + 2, x - 2, x + 5] : [r2((180 - c1 - c2) / (p + q)), x + 2, x - 2, x + 5],
+      steps: [k === 'co' ? LNG('आंतरकोनांची बेरीज 180°', 'Interior angles on the same side add up to 180°') : LNG(`${nm} समान असतात`, `${nm} are equal`), k === 'co' ? `${p}x + ${c1} + ${q}x + ${c2} = 180 → ${p + q}x = ${180 - c1 - c2} → x = ${x}` : `${p}x + ${c1} = ${q}x + ${c2} → ${q - p}x = ${c1 - c2} → x = ${x}`] });
+  });
+  // 2026 पेपर 2 प्र. 72: गटाशी जुळणारी आकृती — बाजू व आतील ठिपके यांचा नियम
+  const polyDots = (n, dots, R) => {
+    const cx = 45, cy = n === 3 ? 52 : 45, rr = n === 3 ? 44 : 38; let b = '';
+    const pts = Array.from({ length: n }, (_, i) => { const a = -Math.PI / 2 + 2 * Math.PI * i / n; return [cx + rr * Math.cos(a), cy + rr * Math.sin(a)]; });
+    b += pg(pts, 'fill="#fff" stroke="#222" stroke-width="1.8"');
+    const rad = rr * Math.cos(Math.PI / n) * 0.8 - 3.5, spots = [];   // inside the inner circle of the polygon → every dot is inside the figure
+    for (let t = 0; t < 600 && spots.length < dots; t++) { const a = R.r() * 2 * Math.PI, d = Math.sqrt(R.r()) * rad, s = [cx + d * Math.cos(a), cy + d * Math.sin(a)]; if (spots.every(o => Math.hypot(o[0] - s[0], o[1] - s[1]) > 8)) spots.push(s); }
+    if (spots.length < dots) return null;
+    spots.forEach(s => { b += `<circle cx="${r2(s[0])}" cy="${r2(s[1])}" r="3.2" fill="#fff" stroke="#222" stroke-width="1.2"/>`; });
+    return b;
+  };
+  def('r7figGroup', 'आकृत्यांचा गट: जुळणारी आकृती (बाजू व ठिपके)', (R, Lv) => {
+    const rule = Lv === 1 ? 'add' : R.pick(['add', 'add', 'dbl', 'sub']), k = rule === 'add' ? R.ri(1, 3) : 1;
+    const f = n => rule === 'add' ? n + k : rule === 'dbl' ? 2 * n : n - 1, ruleTxt = rule === 'add' ? LNG(`ठिपके = बाजू + ${k}`, `dots = sides + ${k}`) : rule === 'dbl' ? LNG('ठिपके = बाजूंच्या दुप्पट', 'dots = twice the sides') : LNG('ठिपके = बाजू − 1', 'dots = sides − 1');
+    const qs = R.shuffle([3, 4, 5, 6]).slice(0, 3), right = R.pick([5, 6, 7, 8].filter(n => !qs.includes(n)));
+    const wrong = R.shuffle([3, 4, 5, 6, 7, 8]).slice(0, 3).map((n, i) => [n, f(n) + (i % 2 ? 1 : -1) * R.ri(1, 2)]).filter(([, d]) => d > 0);
+    if (wrong.length < 3) return null;
+    const opts = [[right, f(right)], ...wrong], draw = ([n, d]) => polyDots(n, d, R), parts = qs.map(n => draw([n, f(n)])), od = opts.map(draw);
+    if (parts.some(x => !x) || od.some(x => !x) || f(right) > 14) return null;
+    const qfig = svg(330, 95, parts.map((p, i) => `<g transform="translate(${i * 110 + 10},2)">${p}</g>`).join(''));
+    const ofig = od.map(p => svg(92, 92, p));
+    const lab = ([n, d]) => LNG(`${n} बाजू, ${d} ठिपके`, `${n} sides, ${d} dots`), A = lab(opts[0]);
+    const order = [0, 1, 2, 3], o = mk(R, { fig: qfig, q: LNG('दिलेल्या आकृत्यांच्या गटाशी जुळणारी आकृती पर्यायांतून निवडा.', 'Find the figure that matches the given group.'), a: A, w: opts.slice(1).map(lab),
+      steps: [LNG(`प्रश्न आकृत्या: ${qs.map(n => `${n} बाजू → ${f(n)} ठिपके`).join('; ')}`, `Question figures: ${qs.map(n => `${n} sides → ${f(n)} dots`).join('; ')}`), LNG(`नियम: ${ruleTxt}`, `Rule: ${ruleTxt}`), LNG(`${right} बाजू → ${f(right)} ठिपके हवेत`, `${right} sides → ${f(right)} dots needed`)] });
+    if (!o) return null;
+    o.ofig = {}; for (const L of 'ABCD') { const i = opts.findIndex(x => lab(x) === o.options[L]); o.ofig[L] = ofig[i]; }
+    return o;
+  });
+  // 2026 पेपर 2 प्र. 56: अक्षरांपासून अर्थपूर्ण इंग्रजी शब्द → n वे अक्षर
+  const ANAG = ['PENCIL', 'SCHOOL', 'MARKET', 'BRIDGE', 'CAMERA', 'WINDOW', 'MONKEY', 'RABBIT', 'JACKET', 'BOTTLE', 'BUTTER', 'DOCTOR', 'FAMILY', 'PURPLE', 'YELLOW', 'VENDOR', 'KITCHEN', 'TEACHER', 'FARMER', 'GUITAR', 'PLANET', 'CIRCLE', 'BUCKET', 'TOMATO', 'POTATO'];
+  def('r7wordMake', 'अक्षरांपासून अर्थपूर्ण शब्द: n वे अक्षर', (R, Lv) => {
+    const w = R.pick(ANAG), letters = R.shuffle(w.split('')); if (letters.join('') === w) return null;
+    const right = R.r() < 0.4, k = R.ri(2, w.length - 1), i = right ? w.length - k : k - 1, a = w[i];
+    if (w.split('').filter(c => c === a).length > 1) return null;
+    return mk(R, { q: LNG(`${letters.join(', ')} या अक्षरांपासून एक अर्थपूर्ण इंग्रजी शब्द तयार करा. त्या शब्दात ${right ? 'उजवीकडून' : 'डावीकडून'} ${k} व्या स्थानी कोणते अक्षर येईल?`, `Make a meaningful word from the letters ${letters.join(', ')}. Which letter will be at the ${k}${k === 2 ? 'nd' : k === 3 ? 'rd' : 'th'} place from the ${right ? 'right' : 'left'}?`),
+      a, w: [w[right ? i - 1 : i + 1], w[w.length - 1 - i], letters[i], letters[(i + 1) % letters.length], w[0], w[w.length - 1]].filter(c => c && c !== a),
+      steps: [LNG(`शब्द: ${w}`, `Word: ${w}`), `${w.split('').map((c, j) => `${j + 1}-${c}`).join(' ')}`, LNG(`${right ? 'उजवीकडून' : 'डावीकडून'} ${k} वे → ${a}`, `${k} from the ${right ? 'right' : 'left'} → ${a}`)] });
+  });
+
   // every type keeps its own form; the extra forms come in turn with it
   Object.entries(FORMS7).forEach(([key, fns]) => { const base = T[key].gen; T[key].gen = (R, L) => { const k = R.ri(0, fns.length); if (k === fns.length) return base(R, L); const q = fns[k](R, L || 2); return q ? addTrick(key, q) : base(R, L); }; });
 
@@ -1668,7 +1737,7 @@
       ['शेकडेवारी, नफा-तोटा, सूट', ['m7pctEq', 'm7priceSale', 'm7votes', 'm7mix', 'm7profit', 'm7disc', 'm7comm']],
       ['सरळव्याज, चक्रवाढव्याज, घसारा', ['m7si', 'm7ci', 'm7deprec']],
       ['सरासरी, काम-वेळ, वेग', ['m7avg', 'm7avgTable', 'm7workers', 'm7train', 'm7boat', 'm7timeAdd', 'm7unit']],
-      ['भूमिती: कोन, त्रिकोण, चौकोन', ['m7polygon', 'm7angles', 'm7parallel', 'm7triAngle', 'm7cyclic', 'm7pyth', 'm7lineStmt', 'm7quad']],
+      ['भूमिती: कोन, त्रिकोण, चौकोन', ['m7inscribed', 'm7polygon', 'm7angles', 'm7parallel', 'm7triAngle', 'm7cyclic', 'm7pyth', 'm7lineStmt', 'm7quad']],
       ['क्षेत्रफळ, परिमिती, वर्तुळ', ['m7sqArea', 'm7road', 'm7circle', 'm7squareCircle', 'm7eqTri', 'm7perimCut']],
       ['घनफळ व पृष्ठफळ', ['m7solid', 'm7soil', 'm7tank', 'm7euler']],
       ['सांख्यिकी: स्तंभालेख, वृत्तालेख', ['m7graph', 'm7pie']],
@@ -1678,7 +1747,8 @@
       .concat([['घड्याळ, गुण, डोकी-पाय', ['r7clock', 'r7score', 'r7legs']], ['घन रंगवणे व अक्षरमाला', ['r7cubePaint', 'r7alphaPos', 'r7triNum']], ['विधाने व शब्द मोजणी', ['r7syllog', 'r7words']]]),
   };
   // ब्लॉक 7-4: नवे प्रकार त्या त्या धड्यात (एका धड्यात अनेक प्रकार)
-  [['सहसंबंध', ['r7unitAnalogy', 'r7capital']], ['दिनदर्शिका व वय', ['m7ageRatio']], ['घड्याळ, गुण, डोकी-पाय', ['m7boat']],
+  [['वर्गीकरण', ['r7figGroup']], ['अक्षर-अंक', ['r7wordMake']],
+   ['सहसंबंध', ['r7unitAnalogy', 'r7capital']], ['दिनदर्शिका व वय', ['m7ageRatio']], ['घड्याळ, गुण, डोकी-पाय', ['m7boat']],
    ['सांकेतिक भाषा', ['r7setCode', 'r7symCalc']], ['दिशा', ['r7headstand']], ['मालिका', ['r7rhythm']], ['अक्षर-अंक', ['r7groupLetters']], ['सहसंबंध', ['r7pyramid']], ['आकृती मोजणी', ['r7triQuad']]]
     .forEach(([l, ks]) => { const row = S.GROUPS[7]['बुद्धिमत्ता'].find(([n]) => n.startsWith(l)); if (row) ks.forEach(k => row[1].includes(k) || row[1].push(k)); });
   Object.assign(S.WEIGHT, {
@@ -1688,5 +1758,5 @@
     m7polygon: 1, m7angles: 2, m7parallel: 1, m7triAngle: 1, m7cyclic: 2, m7pyth: 2, m7lineStmt: 1, m7quad: 1, m7sqArea: 2, m7road: 1, m7circle: 2, m7squareCircle: 1, m7eqTri: 1, m7perimCut: 1,
     m7solid: 3, m7soil: 1, m7tank: 1, m7euler: 1, m7graph: 2, m7pie: 1,
     r7clock: 2, r7score: 1, r7legs: 1, r7cubePaint: 1, r7alphaPos: 2, r7triNum: 1, r7syllog: 2, r7words: 2,
-    r7setCode: 2, r7symCalc: 1, r7headstand: 1, r7rhythm: 1, r7groupLetters: 1, r7pyramid: 2, r7triQuad: 1, r7unitAnalogy: 1, r7capital: 1 });
+    r7setCode: 2, r7symCalc: 1, r7headstand: 1, r7rhythm: 1, r7groupLetters: 1, r7pyramid: 2, r7triQuad: 1, r7unitAnalogy: 1, r7capital: 1, m7inscribed: 1, r7figGroup: 1, r7wordMake: 1 });
 })(this);
