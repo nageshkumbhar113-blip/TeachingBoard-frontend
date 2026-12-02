@@ -36,6 +36,7 @@ const CORE_ASSETS = [
   './core/pdf.js',
   './core/sync.js',
   './core/qbank.js',
+  './core/engineStock.js',
   './core/paperPdf.js',
   './core/figPairs.js',
   './core/quizPdf.js',

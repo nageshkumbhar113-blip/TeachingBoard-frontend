@@ -2057,6 +2057,14 @@ const API = (() => {
     return _sharedGet('syncstate|' + token, 3000, () => request('/student/sync-state', { headers: { Authorization: `Bearer ${token}` } }));
   }
 
+  // the scholarship engine's साठा of one exam (Digital Teacher) — live batches only; null when switched off
+  async function fetchSchStock(exam) {
+    const token = await ensureStudentSession().catch(() => '');
+    if (!token) return null;
+    const r = await request('/sch-stock/public?exam=' + encodeURIComponent(exam), { headers: { Authorization: `Bearer ${token}` } });
+    return r?.data ?? null;
+  }
+
   async function syncServerLessons() {
     const lessons = await fetchLessons();
     return cacheLessons(lessons);
@@ -3511,7 +3519,7 @@ const API = (() => {
     safeFetch,
     toFrontendQuestion, toBackendQuestion,
     cacheQuizQuestions, cacheLessons,
-    syncServerQuestions, fetchAdminSyncState, syncStudentQuestions, fetchQBankIndex, fetchQBankChapter, fetchSyncState, syncServerLessons, syncServerBatches,
+    syncServerQuestions, fetchAdminSyncState, syncStudentQuestions, fetchQBankIndex, fetchQBankChapter, fetchSyncState, fetchSchStock, syncServerLessons, syncServerBatches,
     syncServerBatchesForStudent,
     fetchMyAttempts, syncMyAttempts, forgetAttempt,
     createBatchCatalog, deleteBatchCatalog, renameBatchCatalog, setBatchCoverImage,

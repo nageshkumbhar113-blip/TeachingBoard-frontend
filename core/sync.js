@@ -1293,6 +1293,9 @@ const SYNC = (() => {
       .then(async ok => { if (!ok) await API.syncStudentQuestions(); okQuestions = true; })   // not offered here → the old way
       .catch(err => console.warn('SYNC question index (student cycle):', err.message)));
     else if (qbankMode) { okQuestions = true; QBANK.kick(); }
+    // the engine's साठा (Digital Teacher): an exam's stock is downloaded only when its version changed
+    if (smart && state.sch_stock && typeof state.sch_stock === 'object' && typeof ENGINE_STOCK !== 'undefined')
+      tasks.push(ENGINE_STOCK.sync(state.sch_stock).catch(err => console.warn('SYNC sch-stock (student cycle):', err.message)));
     if (full) tasks.push(API.fetchStudentMe()
       .then(() => { okMe = true; })
       .catch(err => console.warn('SYNC profile (student cycle):', err.message)));
