@@ -164,11 +164,12 @@
 
   // two different question kinds on one figure → q1 with q1.pair = q2
   function pairUp(R, fig, Q, order, icon) {
+    // order: lists of 2 (or 3, A11) question kinds on one figure → q1.pair = q2, q2.pair = q3
     for (let t = 0; t < 12; t++) {
-      const [a, b] = R.pick(order), q1 = Q[a] && Q[a](), q2 = Q[b] && Q[b]();
-      if (!q1 || !q2) continue;
-      q1.fig = q2.fig = fig; q1.pair = q2;
-      return q1;
+      const qs = R.pick(order).map(k => Q[k] && Q[k]());
+      if (qs.some(q => !q)) continue;
+      qs.forEach((q, i) => { q.fig = fig; if (qs[i + 1]) q.pair = qs[i + 1]; });
+      return qs[0];
     }
     return null;
   }
@@ -208,7 +209,8 @@
     b += `<text x="4" y="${sy}" font-size="13" ${FONT}>${t('प्रमाण', 'Scale')}: 1</text>${ICON[icon](72, sy - 5)}<text x="86" y="${sy}" font-size="13" ${FONT}>= ${sc} ${what}</text>`;
     return svg(W, H, b);
   }
-  T.pictoPair = { name: 'चित्रालेख — एका चित्रालेखावर 2 प्रश्न', gen(R, L, g7) {
+  // A11 (2026 paper Q47–49): one pictograph, 3 questions; pictoPair = 2 questions
+  function pictoGen(R, L, g7, three) {
     L = L || 2;
     const PK = R.pick(PICT), [, cats0, icon, whatMr] = PK, ix = R.shuffle([...cats0.keys()]).slice(0, R.ri(Math.min(4, cats0.length), cats0.length));
     const title = t(PK[0], PK[5]), cats = ix.map(k => t(cats0[k], PK[6][k])), what = t(whatMr, PK[7]), intro = t(PK[4], PK[8]);
@@ -237,8 +239,11 @@
       draw: () => { const add = R.ri(2, 6) * sc; return mk(R, { q: t(`${intro} "${cats[i]}" मध्ये आणखी ${add} ${what} वाढले तर त्या ओळीत एकूण किती चित्रे काढावी लागतील?`, `${intro} If ${add} more ${what} are added to "${cats[i]}", how many pictures will that row have in all?`), a: n[i] + add / sc, fmt: x => t(x + ' चित्रे', x + ' pictures'), w: [add / sc, n[i] + add / sc + 1, (n[i] + add / sc) * sc], steps: [t(`आधी ${pic(n[i])}`, `Before: ${pic(n[i])}`), t(`${add} ÷ ${sc} = ${add / sc} चित्रे जास्त`, `${add} ÷ ${sc} = ${add / sc} more pictures`), t(`एकूण ${n[i] + add / sc} चित्रे`, `In all ${n[i] + add / sc} pictures`), t('युक्ती: वाढलेली संख्या ÷ प्रमाण = वाढलेली चित्रे', 'Trick: added number ÷ scale = added pictures')] }); },
     };
     const order = L === 1 ? [['row', 'total'], ['row', 'diff'], ['total', 'most']] : L === 2 ? [['row', 'diff'], ['total', 'times'], ['most', 'four'], ['row', 'times'], ['diff', 'total']] : [['four', 'times'], ['draw', 'four'], ['times', 'most'], ['draw', 'total']];
-    return pairUp(R, fig, Q, order, '📊');
-  } };
+    const order3 = L === 1 ? [['row', 'total', 'diff'], ['row', 'diff', 'most']] : L === 2 ? [['row', 'diff', 'times'], ['total', 'most', 'four'], ['row', 'times', 'total']] : [['four', 'times', 'draw'], ['draw', 'total', 'most'], ['times', 'four', 'diff']];
+    return pairUp(R, fig, Q, three ? order3 : order, '📊');
+  }
+  T.pictoPair = { name: 'चित्रालेख — एका चित्रालेखावर 2 प्रश्न', gen: (R, L, g7) => pictoGen(R, L, g7, false) };
+  T.pictoSet = { name: 'चित्रालेख — एका चित्रालेखावर 3 प्रश्न (प्रश्न 47–49 सारखे)', gen: (R, L, g7) => pictoGen(R, L, g7, true) };
 
   // ═════════════ 🕒 घड्याळ: घड्याळे वेगवेगळी (अंक / रोमन / फक्त खुणा / 12-3-6-9) + 2 प्रश्न ═════════════
   const ROM = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
@@ -1604,20 +1609,27 @@
   const SYMS = ['○', '●', '△', '▲', '□', '■', '◇', '◆', '☆', '★', '♡', '×', '+', '↓', '↑'];
   // [कोडे, शब्द] — मात्रा नसलेले शब्द
   const RIDDLE = [['पाण्यात उगवणारे सुंदर फूल', 'कमल'], ['पाण्यात राहणारा मोठ्या जबड्याचा प्राणी', 'मगर'], ['वाऱ्याचे दुसरे नाव', 'पवन'], ['डोळ्यांचे दुसरे नाव', 'नयन'], ['पाण्यात पोहणारा पक्षी', 'बदक'],
-    ['गाई-म्हशी खातात ते हिरवे', 'गवत'], ['देवाचे गाणे', 'भजन'], ['मोठे गाव', 'नगर'], ['आपण राहतो ते', 'घर'], ['पिण्याचे पाणी', 'जल'], ['झाडाला लागणारे', 'फळ'], ['जंगलाचे दुसरे नाव', 'वन'], ['घोडे जोडलेले जुन्या काळचे वाहन', 'रथ'], ['पैसा-संपत्ती', 'धन'], ['पाणी भरायचे तांब्याचे भांडे', 'कलश'], ['उन्हाळ्यातले थंड गोड पेय', 'सरबत']];
+    ['गाई-म्हशी खातात ते हिरवे', 'गवत'], ['देवाचे गाणे', 'भजन'], ['मोठे गाव', 'नगर'], ['आपण राहतो ते', 'घर'], ['पिण्याचे पाणी', 'जल'], ['झाडाला लागणारे', 'फळ'], ['जंगलाचे दुसरे नाव', 'वन'], ['घोडे जोडलेले जुन्या काळचे वाहन', 'रथ'], ['पैसा-संपत्ती', 'धन'], ['पाणी भरायचे तांब्याचे भांडे', 'कलश'], ['उन्हाळ्यातले थंड गोड पेय', 'सरबत'],
+    // मात्रा असलेले (2026 paper Q55–56: हरणाचे पिल्लू = पाडस — काना, वेलांटी, उकार, अनुस्वार यांनाही तक्त्यात स्वतःचे चिन्ह)
+    ['हरणाचे पिल्लू', 'पाडस'], ['गायीचे पिल्लू', 'वासरू'], ['शेळीचे पिल्लू', 'करडू'], ['घोड्याचे पिल्लू', 'शिंगरू'], ['गोड खाऊकडे रांगेने जाणारा लहान कीटक', 'मुंगी'], ['झाडावर उड्या मारणारा प्राणी', 'माकड'], ['शांततेचे प्रतीक असलेला पक्षी', 'कबूतर'], ['दोऱ्याने हवेत उडवायचा कागदी खेळ', 'पतंग']];
   // English medium: its own riddles and letters (a code table is about the letters of that language)
   const RIDDLE_EN = [['the young one of a sheep', 'LAMB'], ['the young one of a cow', 'CALF'], ['the young one of a horse', 'FOAL'], ['the young one of a lion', 'CUB'], ['the young one of a deer', 'FAWN'], ['the home of a bird', 'NEST'], ['the home of a lion', 'DEN'], ['the home of bees', 'HIVE'],
-    ['a black bird that says caw', 'CROW'], ['it lives in water and has fins', 'FISH'], ['it twinkles in the night sky', 'STAR'], ['a bird that swims and quacks', 'DUCK'], ['it jumps and croaks', 'FROG'], ['the white drink we get from a cow', 'MILK'], ['it carries people on water', 'BOAT'], ['we write with it', 'PEN']];
-  const splitAk = w => [...w];   // these words have no matras: one letter = one character
+    ['a black bird that says caw', 'CROW'], ['it lives in water and has fins', 'FISH'], ['it twinkles in the night sky', 'STAR'], ['a bird that swims and quacks', 'DUCK'], ['it jumps and croaks', 'FROG'], ['the white drink we get from a cow', 'MILK'], ['it carries people on water', 'BOAT'], ['we write with it', 'PEN'],
+    ['the young one of a dog', 'PUP'], ['the young one of a cat', 'KITTEN'], ['the young one of a goat', 'KID'], ['the home of a horse', 'STABLE'], ['it gives us light in the day', 'SUN'], ['we see with them', 'EYES'], ['the king of fruits', 'MANGO'], ['the animal with a trunk', 'ELEPHANT']];
+  // one unit = one character: a letter or a matra sign (ा ि ी ु ू ं) — the paper gives every matra its own sign
+  const splitAk = w => [...w];
+  const MATRA = ['ा', 'ि', 'ी', 'ु', 'ू', 'ं'], isM = c => MATRA.includes(c), showU = c => isM(c) ? '◌' + c : c;
   T.symTable = { name: 'चिन्ह-तक्ता सांकेतिक भाषा — अक्षर ↔ चिन्ह, कोडे-शब्द (2 प्रश्न)', gen(R, L) {
     L = L || 2;
     const EN = S.lang === 'en', RID = EN ? RIDDLE_EN : RIDDLE;
     const [rid, word] = R.pick(RID), letters = [...new Set(splitAk(word))];
     const extraPool = R.shuffle((EN ? [...'ABCDEFGHIKLMNOPRSTUW'] : ['क', 'म', 'ल', 'ग', 'र', 'प', 'व', 'न', 'य', 'ब', 'द', 'त', 'भ', 'ज', 'घ', 'फ', 'ळ', 'थ', 'ध', 'श', 'स']).filter(c => !letters.includes(c)));
-    const tab = [...letters, ...extraPool.slice(0, (L === 1 ? 7 : 9) - letters.length)];
+    // a word with matras: the table carries काना, वेलांटी, उकार, अनुस्वार as in the paper (and is a little wider)
+    const mt = letters.some(isM) ? ['ा', 'ि', 'ू', 'ं'].filter(c => !letters.includes(c)) : [], size = (L === 1 ? 7 : 9) + (mt.length ? 2 : 0);
+    const tab = [...letters, ...mt, ...extraPool.filter(c => !isM(c) && !mt.includes(c)).slice(0, Math.max(0, size - letters.length - mt.length))];
     const order = R.shuffle(tab), sym = R.shuffle(SYMS).slice(0, order.length), code = {}; order.forEach((c, i) => { code[c] = sym[i]; });
     const enc = w => splitAk(w).map(c => code[c]).join(' ');   
-    const fig = svg(order.length * 36 + 4, 74, order.map((c, i) => `<rect x="${2 + i * 36}" y="2" width="36" height="34" fill="#f5f5f5" stroke="#111"/><rect x="${2 + i * 36}" y="36" width="36" height="34" fill="#fff" stroke="#111"/><text x="${20 + i * 36}" y="26" font-size="18" text-anchor="middle" ${EN ? 'font-family="Arial"' : FONT}>${c}</text><text x="${20 + i * 36}" y="61" font-size="19" text-anchor="middle" font-family="Segoe UI Symbol, Noto Sans Symbols 2, DejaVu Sans, Arial">${sym[i]}</text>`).join(''));
+    const fig = svg(order.length * 36 + 4, 74, order.map((c, i) => `<rect x="${2 + i * 36}" y="2" width="36" height="34" fill="#f5f5f5" stroke="#111"/><rect x="${2 + i * 36}" y="36" width="36" height="34" fill="#fff" stroke="#111"/><text x="${20 + i * 36}" y="26" font-size="18" text-anchor="middle" ${EN ? 'font-family="Arial"' : FONT}>${showU(c)}</text><text x="${20 + i * 36}" y="61" font-size="19" text-anchor="middle" font-family="Segoe UI Symbol, Noto Sans Symbols 2, DejaVu Sans, Arial">${sym[i]}</text>`).join(''));
     const right = enc(word), w2 = right.split(' ');
     const sw = w2.length > 1 ? [w2[1], w2[0], ...w2.slice(2)].join(' ') : null, rev = w2.slice().reverse().join(' ');
     const oneOff = () => { const i = R.ri(0, w2.length - 1), o = w2.slice(); o[i] = R.pick(sym.filter(s => s !== w2[i])); return o.join(' '); };
@@ -1626,10 +1638,10 @@
     const other = R.pick(RID.filter(r => r[1] !== word && splitAk(r[1]).every(c => code[c]))) || null;
     const Q = {
       toCode: () => mk(R, { q: t(`"${rid}" — हा शब्द तक्त्यातील चिन्हांत कसा लिहाल?`, `How will you write "${rid}" in the signs of the table?`), a: right, w: [sw, rev, oneOff(), oneOff()].filter(Boolean),
-        steps: [t(`शब्द: ${word}`, `Word: ${word}`), ...splitAk(word).map(c => `${c} → ${code[c]}`), `= ${right}`, t('युक्ती: आधी कोड्याचा शब्द ओळखा, मग प्रत्येक अक्षराखालचे चिन्ह क्रमाने लिहा', 'Trick: first find the word of the riddle, then write the sign under each letter in order')] }),
+        steps: [t(`शब्द: ${word}`, `Word: ${word}`), ...splitAk(word).map(c => `${showU(c)} → ${code[c]}`), `= ${right}`, t('युक्ती: आधी कोड्याचा शब्द ओळखा, मग प्रत्येक अक्षराखालचे चिन्ह क्रमाने लिहा', 'Trick: first find the word of the riddle, then write the sign under each letter in order')] }),
       toWord: () => { const tw = other ? other[1] : word, tc = enc(tw), dec = s => s.split(' ').map(x => order[sym.indexOf(x)]).join('');
-        const ws = [...canW.filter(w => w !== tw), ...[1, 2, 3].map(() => { const o = splitAk(tw); const i = R.ri(0, o.length - 1); o[i] = R.pick(tab.filter(c => c !== o[i])); return o.join(''); })];
-        return mk(R, { q: t(`"${tc}" या चिन्हांनी कोणता शब्द दर्शवला आहे?`, `Which word do the signs "${tc}" stand for?`), a: tw, w: R.shuffle([...new Set(ws)]).filter(w => w !== tw), steps: [...tc.split(' ').map(x => `${x} → ${order[sym.indexOf(x)]}`), `= ${dec(tc)}`, t('युक्ती: प्रत्येक चिन्हाच्या वरचे अक्षर तक्त्यातून वाचा', 'Trick: read the letter above each sign in the table')] }); },
+        const ws = [...canW.filter(w => w !== tw), ...[1, 2, 3].map(() => { const o = splitAk(tw); const i = R.ri(0, o.length - 1); o[i] = R.pick(tab.filter(c => c !== o[i] && isM(c) === isM(o[i]))); return o.join(''); })];   // a letter for a letter, a matra for a matra
+        return mk(R, { q: t(`"${tc}" या चिन्हांनी कोणता शब्द दर्शवला आहे?`, `Which word do the signs "${tc}" stand for?`), a: tw, w: R.shuffle([...new Set(ws)]).filter(w => w !== tw), steps: [...tc.split(' ').map(x => `${x} → ${showU(order[sym.indexOf(x)])}`), `= ${dec(tc)}`, t('युक्ती: प्रत्येक चिन्हाच्या वरचे अक्षर तक्त्यातून वाचा', 'Trick: read the letter above each sign in the table')] }); },
     };
     return pairUp(R, fig, Q, [['toCode', 'toWord']], '🔣');
   } };
@@ -1742,6 +1754,7 @@
   add(4, 'गणित', 'भूमिती', 'figRect2');
   add(7, 'गणित', 'क्षेत्रफळ', 'figRect2');
   add(4, 'गणित', 'माहितीचे वाचन', 'pictoPair');
+  add(4, 'गणित', 'माहितीचे वाचन', 'pictoSet');
   add(7, 'गणित', 'सांख्यिकी', 'pictoPair');
   add(4, 'गणित', 'वेळ व दिनदर्शिका', 'clockPair');
   add(7, 'बुद्धिमत्ता', 'घड्याळ', 'clockPair');
@@ -1771,7 +1784,9 @@
   add(4, 'बुद्धिमत्ता', 'आकृती मोजणी', 'angleCount');
   // 🔷 आकृतिबंध: its own lesson in 4थी गणित (official syllabus part, 8%)
   S.EN_TYPES.add('patternPair');
+  // the English subject is English already (same questions for every medium) → offered when the Admin picks English
+  for (const ex of Object.keys(S.GROUPS)) for (const [, ks] of (S.GROUPS[ex]['English'] || [])) ks.forEach(k => S.EN_TYPES.add(k));
   { const g = S.GROUPS[4] && S.GROUPS[4]['गणित']; if (g && !g.some(([l]) => l === 'आकृतिबंध')) g.push(['आकृतिबंध', ['patternPair']]); }
   // ≈ 2 places in a 50-question paper = one figure with its 2 questions
-  Object.assign(S.WEIGHT, { sameFig: 2, symTable: 4, digitCode: 2, poemCount: 2, symSeries: 2, opErr: 2, oddEven2: 2, whoRight: 2, wheels: 2, dayTime: 2, timeUnits: 2, solidPair: 4, symPair: 4, anglePair: 4, angleCount: 4, fracPair: 4, figRect2: 4, pictoPair: 4, clockPair: 4, circlePair: 4, cubePair: 4, countPair: 4, patternPair: 4 });
+  Object.assign(S.WEIGHT, { pictoSet: 3, sameFig: 2, symTable: 4, digitCode: 2, poemCount: 2, symSeries: 2, opErr: 2, oddEven2: 2, whoRight: 2, wheels: 2, dayTime: 2, timeUnits: 2, solidPair: 4, symPair: 4, anglePair: 4, angleCount: 4, fracPair: 4, figRect2: 4, pictoPair: 4, clockPair: 4, circlePair: 4, cubePair: 4, countPair: 4, patternPair: 4 });
 })(this);

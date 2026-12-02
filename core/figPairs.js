@@ -21,8 +21,9 @@
   }
   function partOf(q) {
     const t = tagsOf(q);
-    if (t.includes('grp2') || q.part === 2) return 2;
-    if (t.includes('grp1') || q.part === 1) return 1;
+    if (q.part) return q.part;
+    const g = t.find(x => /^grp\d+$/.test(x));   // grp1, grp2, grp3 (A11: 3 questions on one figure)
+    if (g) return +g.slice(3);
     const m = OLD.exec(String(q.question || ''));
     return m ? +m[1] : 0;
   }

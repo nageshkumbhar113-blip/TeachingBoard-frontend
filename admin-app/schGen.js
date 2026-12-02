@@ -1457,7 +1457,7 @@ const SCHGEN = (() => {
   function makeOne(exam, sub, key, L, R) {
     if (!langOk(key)) return null;
     const it = makeOne0(exam, sub, key, L, R);
-    if (it && LANG === 'en') { it.q.lang = 'en'; if (it.next) it.next.q.lang = 'en'; }
+    if (it && LANG === 'en') for (let x = it; x; x = x.next) x.q.lang = 'en';
     return it && LANG === 'mrd' ? toDevItem(it) : it;
   }
   function makeOne0(exam, sub, key, L, R) {
@@ -1469,10 +1469,12 @@ const SCHGEN = (() => {
     }
     const q = S.withLang ? S.withLang(LANG === 'en' ? 'en' : 'mr', () => S.make(key, L, exam === '7', R)) : S.make(key, L, exam === '7', R);
     if (!q) return null;
-    if (q.pair) {   // 📐 one figure, two questions (schFig.js): both items carry the figure + one group id
-      const grp = 'g' + Math.floor(R.r() * 1e9).toString(36), q2 = { ...q.pair, key: q.key, L: q.L, topic: q.topic };
-      delete q.pair;
-      return { src: 'sch', key, L, lesson, q, grp, part: 1, next: { src: 'sch', key, L, lesson, q: q2, grp, part: 2 } };
+    if (q.pair) {   // 📐 one figure, 2 or 3 questions (schFig.js): every item carries the figure + one group id, linked by .next
+      const grp = 'g' + Math.floor(R.r() * 1e9).toString(36), parts = [];
+      for (let x = q; x; x = x.pair) parts.push(x);
+      const items = parts.map((x, i) => { const qq = i ? { ...x, key: q.key, L: q.L, topic: q.topic } : x; delete qq.pair; return { src: 'sch', key, L, lesson, q: qq, grp, part: i + 1 }; });
+      items.forEach((it, i) => { if (items[i + 1]) it.next = items[i + 1]; });
+      return items[0];
     }
     return { src: 'sch', key, L, lesson, q };
   }
@@ -1501,6 +1503,8 @@ const SCHGEN = (() => {
     raw.map((x, i) => [x - n[i] + Math.random() * 1e-6, i]).sort((a, b) => b[0] - a[0]).forEach(([, i]) => { if (left > 0) { n[i]++; left--; } });
     return keys.map((k, i) => [k, n[i]]).filter(([, c]) => c > 0);
   }
+  const chainLen = it => { let n = 0; for (let x = it; x; x = x.next) n++; return n; };
+  const pushChain = (out, it) => { for (let x = it; x;) { const nx = x.next; delete x.next; out.push(x); x = nx; } };
   function generate(exam, sub, keys, total, level, weighted, lang = 'mr') { return withL(lang, () => generate0(exam, sub, keys, total, level, weighted)); }
   function generate0(exam, sub, keys, total, level, weighted) {
     const R = S.tools(Math.floor(Math.random() * 1e9)), out = [], seen = new Set();
@@ -1509,21 +1513,20 @@ const SCHGEN = (() => {
       for (let i = 0, tries = 0; i < c && tries < c * 15; tries++) {
         const it = makeOne(exam, sub, k, lv(), R); if (!it) continue;
         const sig = it.src === 'sch' ? it.q.q + it.q.fig : it.q.q + it.q.opts.join('');
-        if (seen.has(sig) || (it.next && i + 2 > c)) continue;   // a figure's 2 questions need 2 places
-        seen.add(sig); out.push(it); i++;
-        if (it.next) { out.push(it.next); i++; delete it.next; }
+        const len = chainLen(it);
+        if (seen.has(sig) || (len > 1 && i + len > c)) continue;   // a figure's 2–3 questions need that many places
+        seen.add(sig); pushChain(out, it); i += len;
       }
     }
     // some types have few distinct questions (fact banks): fill the rest from the other chosen types
     for (let tries = 0; out.length < total && tries < total * 20; tries++) {
       const it = makeOne(exam, sub, keys[Math.floor(Math.random() * keys.length)], lv(), R); if (!it) continue;
       const sig = it.src === 'sch' ? it.q.q + it.q.fig : it.q.q + it.q.opts.join('');
-      if (seen.has(sig) || (it.next && out.length + 2 > total)) continue;
-      seen.add(sig); out.push(it);
-      if (it.next) { out.push(it.next); delete it.next; }
+      if (seen.has(sig) || out.length + chainLen(it) > total) continue;
+      seen.add(sig); pushChain(out, it);
     }
     // mix the questions, but the two questions of one figure stay side by side (1 then 2)
-    const units = []; for (const it of out) { if (it.part === 2 && units.length && units[units.length - 1][0].grp === it.grp) units[units.length - 1].push(it); else units.push([it]); }
+    const units = []; for (const it of out) { if (it.part > 1 && units.length && units[units.length - 1][0].grp === it.grp) units[units.length - 1].push(it); else units.push([it]); }
     const order = shuffle(units).flat();
     balanceAnswers(order);
     return order;
@@ -1713,11 +1716,11 @@ const SCHGEN = (() => {
         const i = +d.sgRe, old = st.items[i], to = ansIdx(old), R = S.tools(Math.floor(Math.random() * 1e9));
         for (let k = 0; k < 20; k++) {
           const nx = withL(st.lang, () => makeOne(st.exam, st.sub, old.key, old.L, R));
-          if (nx && old.grp && nx.next) {   // 📐 a new figure → both of its questions change
-            const j = st.items.findIndex((x, n) => n !== i && x.grp === old.grp), first = old.part === 1 ? i : j, second = old.part === 1 ? j : i;
-            const nx2 = nx.next; delete nx.next;
-            moveAnswer(nx, ansIdx(st.items[first])); st.items[first] = nx;
-            if (second >= 0) { moveAnswer(nx2, ansIdx(st.items[second])); st.items[second] = nx2; }
+          if (nx && old.grp && nx.next) {   // 📐 a new figure → all of its questions change (same places, same answer letters)
+            const pos = st.items.map((x, n) => [x, n]).filter(([x]) => x.grp === old.grp).sort((a, b) => a[0].part - b[0].part).map(([, n]) => n);
+            const fresh = []; pushChain(fresh, nx);
+            if (fresh.length !== pos.length) continue;
+            pos.forEach((n, k) => { moveAnswer(fresh[k], ansIdx(st.items[n])); st.items[n] = fresh[k]; });
             break;
           }
           if (nx && nx.next) continue;
