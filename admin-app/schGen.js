@@ -548,9 +548,9 @@
     if (l < 3) {
       const add = l === 1 || R.r() < 0.5, h1 = R.ri(2, 12), m1 = R.ri(5, 55), h2 = R.ri(1, h1 - 1 || 1), m2 = R.ri(5, 55);
       if (add) { const tm = (h1 + h2) * 60 + m1 + m2; if (m1 + m2 < 60) return null;
-        return mk(R, { q: ln(`${hm(h1, m1)} + ${hm(h2, m2)} = किती?`, `${hm(h1, m1)} + ${hm(h2, m2)} = ?`), a: hm(Math.floor(tm / 60), tm % 60), w: [hm(h1 + h2, m1 + m2), hm(Math.floor(tm / 60) + 1, tm % 60), hm(Math.floor(tm / 60), (tm % 60 + 10) % 60)], steps: [ln(`मिनिटे: ${m1} + ${m2} = ${m1 + m2} = 1 तास ${m1 + m2 - 60} मिनिटे`, `Minutes: ${m1} + ${m2} = ${m1 + m2} = 1 hr ${m1 + m2 - 60} min`), ln(`तास: ${h1} + ${h2} + 1 = ${Math.floor(tm / 60)}`, `Hours: ${h1} + ${h2} + 1 = ${Math.floor(tm / 60)}`)] }); }
+        return mk(R, { q: ln(`${hm(h1, m1)} + ${hm(h2, m2)} = किती?`, `${hm(h1, m1)} + ${hm(h2, m2)} = ?`), a: hm(Math.floor(tm / 60), tm % 60), w: [hm(h1 + h2, (m1 + m2) % 60), hm(Math.floor(tm / 60) + 1, tm % 60), hm(Math.floor(tm / 60), (tm % 60 + 10) % 60), hm(Math.floor(tm / 60) - 1, tm % 60)], steps: [ln(`मिनिटे: ${m1} + ${m2} = ${m1 + m2} = 1 तास ${m1 + m2 - 60} मिनिटे`, `Minutes: ${m1} + ${m2} = ${m1 + m2} = 1 hr ${m1 + m2 - 60} min`), ln(`तास: ${h1} + ${h2} + 1 = ${Math.floor(tm / 60)}`, `Hours: ${h1} + ${h2} + 1 = ${Math.floor(tm / 60)}`)] }); }
       const tm = h1 * 60 + m1 - h2 * 60 - m2; if (m1 >= m2 || tm <= 0) return null;
-      return mk(R, { q: ln(`${hm(h1, m1)} − ${hm(h2, m2)} = किती?`, `${hm(h1, m1)} − ${hm(h2, m2)} = ?`), a: hm(Math.floor(tm / 60), tm % 60), w: [hm(h1 - h2, m2 - m1), hm(Math.floor(tm / 60), m1 + 60 - m2 + 10), hm(Math.floor(tm / 60) + 1, tm % 60)], steps: [ln(`${m1} मधून ${m2} जात नाहीत → 1 तास (60 मि) उसना`, `${m2} cannot be taken from ${m1} → borrow 1 hour (60 min)`), ln(`${m1 + 60} − ${m2} = ${tm % 60} मि, ${h1 - 1} − ${h2} = ${Math.floor(tm / 60)} तास`, `${m1 + 60} − ${m2} = ${tm % 60} min, ${h1 - 1} − ${h2} = ${Math.floor(tm / 60)} hr`)] });
+      return mk(R, { q: ln(`${hm(h1, m1)} − ${hm(h2, m2)} = किती?`, `${hm(h1, m1)} − ${hm(h2, m2)} = ?`), a: hm(Math.floor(tm / 60), tm % 60), w: [hm(h1 - h2, m2 - m1), hm(Math.floor(tm / 60), (tm % 60 + 10) % 60), hm(Math.floor(tm / 60) + 1, tm % 60), hm(Math.floor(tm / 60) - 1 || Math.floor(tm / 60) + 2, tm % 60)], steps: [ln(`${m1} मधून ${m2} जात नाहीत → 1 तास (60 मि) उसना`, `${m2} cannot be taken from ${m1} → borrow 1 hour (60 min)`), ln(`${m1 + 60} − ${m2} = ${tm % 60} मि, ${h1 - 1} − ${h2} = ${Math.floor(tm / 60)} तास`, `${m1 + 60} − ${m2} = ${tm % 60} min, ${h1 - 1} − ${h2} = ${Math.floor(tm / 60)} hr`)] });
     }
     const s = R.ri(5, 11) * 60 + R.pick([0, 10, 15, 20, 30, 40, 45]), d = R.ri(2, 6) * 60 + R.pick([15, 20, 35, 40, 50]), e = s + d;
     const c = v => `${String(Math.floor(v / 60) % 24).padStart(2, '0')}:${String(v % 60).padStart(2, '0')}`;
@@ -796,7 +796,7 @@
     const n = R.pick([4, 6, 8, 10, 12]), k = R.ri(1, n - 1), m = R.ri(2, 4), on = new Set(R.shuffle([...Array(n).keys()]).slice(0, k));
     let b = ''; for (let i = 0; i < n; i++) b += sector(80, 80, 72, -Math.PI / 2 + i * 2 * Math.PI / n, -Math.PI / 2 + (i + 1) * 2 * Math.PI / n, on.has(i) ? '#9aa5b1' : '#fff');
     if (2 * k === n) return null;
-    return mk(R, { fig: svg(160, 160, b), q: ln('आकृतीतील रेखांकित भागाचा सममूल्य अपूर्णांक कोणता?', 'Which fraction is equivalent to the shaded part of the figure?'), a: `${k * m}/${n * m}`, w: [`${(n - k) * m}/${n * m}`, `${k * m}/${(n - k) * m}`, `${(k + 1) * m}/${n * m}`, `${k * m}/${(n + 1) * m}`],
+    return mk(R, { fig: svg(160, 160, b), q: ln('आकृतीतील रेखांकित भागाचा सममूल्य अपूर्णांक कोणता?', 'Which fraction is equivalent to the shaded part of the figure?'), a: `${k * m}/${n * m}`, w: (() => { const seen = new Set([Math.round(k / n * 1e9)]); return [`${(n - k) * m}/${n * m}`, `${k * m}/${(n - k) * m}`, `${(k + 1) * m}/${n * m}`, `${k * m}/${(n + 1) * m}`, `${k * m + 1}/${n * m}`, `${(k + 2) * m}/${n * m}`, `${k * m}/${(n + 2) * m}`].filter(f => { const [x, y] = f.split('/').map(Number), v = Math.round(x / y * 1e9); if (seen.has(v)) return false; seen.add(v); return true; }); })(),
       steps: [ln(`एकूण ${n} समान भाग, रेखांकित ${k} → ${k}/${n}`, `${n} equal parts in all, ${k} shaded → ${k}/${n}`), ln(`अंश व छेद दोन्हीला ${m} ने गुणले → ${k * m}/${n * m}`, `Numerator and denominator both multiplied by ${m} → ${k * m}/${n * m}`)] });
   } };
 
@@ -833,7 +833,7 @@
     const v = { a: R.ri(5, 30), b: R.ri(5, 30), c: R.ri(5, 30), ab: R.ri(2, 20), ac: R.ri(2, 20), bc: R.ri(2, 20), abc: R.ri(2, 30) };
     const C = [[95, 85], [165, 85], [130, 145]], at = [['a', 70, 70], ['b', 190, 70], ['c', 130, 185], ['ab', 130, 62], ['ac', 92, 135], ['bc', 168, 135], ['abc', 130, 108]];
     let b = C.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="62" fill="none" stroke="#222" stroke-width="2"/>`).join('');
-    b += `<text x="40" y="22" font-size="13" font-family="Arial">${lab[0]}</text><text x="200" y="22" font-size="13" font-family="Arial">${lab[1]}</text><text x="210" y="205" font-size="13" font-family="Arial">${lab[2]}</text>`;
+    b += `<text x="40" y="22" font-size="13" font-family="Arial">${lab[0]}</text><text x="255" y="22" font-size="13" text-anchor="end" font-family="Arial">${lab[1]}</text><text x="255" y="205" font-size="13" text-anchor="end" font-family="Arial">${lab[2]}</text>`;
     b += at.map(([k, x, y]) => `<text x="${x}" y="${y}" font-size="15" font-weight="700" text-anchor="middle" font-family="Arial">${v[k]}</text>`).join('');
     const kind = R.ri(0, 3);
     const Q = ln([[`किमान दोन प्रकारांत असणाऱ्यांची संख्या किती?`, v.ab + v.ac + v.bc + v.abc, 'दोन किंवा तीन वर्तुळांच्या सामाईक भागांची बेरीज'],
@@ -1267,8 +1267,11 @@
     let x = 0, y = 0; const pts = [[0, 0]];
     for (const [d, k] of legs) { x += VEC[d][0] * k; y += VEC[d][1] * k; pts.push([x, y]); }
     const xs = pts.map(q => q[0]), ys = pts.map(q => q[1]);
-    const W = 340, H = 260, pad = 62, sx = (W - 2 * pad) / Math.max(1, Math.max(...xs) - Math.min(...xs)), sy = (H - 2 * pad) / Math.max(1, Math.max(...ys) - Math.min(...ys)), k = Math.min(sx, sy);
-    const P = ([a, b]) => [pad + (a - Math.min(...xs)) * k, pad + (b - Math.min(...ys)) * k];
+    const W = 420, H = 330, pad = 66, sx = (W - 2 * pad) / Math.max(1, Math.max(...xs) - Math.min(...xs)), sy = (H - 2 * pad) / Math.max(1, Math.max(...ys) - Math.min(...ys)), k = Math.min(sx, sy);
+    // not to scale (as in the papers): the order of the points stays, but every gap is at least 40 px — a 30 km leg next to 4 km legs no longer squeezes them
+    const axis = (vals, avail) => { const u = [...new Set(vals)].sort((p, q) => p - q), gaps = u.slice(1).map((v, i) => Math.max(72, (v - u[i]) * k)), tot = gaps.reduce((p, q) => p + q, 0), f = tot > avail ? avail / tot : 1, pos = new Map([[u[0], 0]]); let c = 0; gaps.forEach((g, i) => { c += g * f; pos.set(u[i + 1], c); }); return v => pos.get(v); };
+    const AX = axis(xs, W - 2 * pad), AY = axis(ys, H - 2 * pad);
+    const P = ([a, b]) => [pad + AX(a), pad + AY(b)];
     const PP = pts.map(P), cx = PP.reduce((t, q) => t + q[0], 0) / PP.length, cy = PP.reduce((t, q) => t + q[1], 0) / PP.length;
     let o = ARROWDEF;
     for (let i = 0; i < legs.length; i++) {
@@ -1280,7 +1283,8 @@
       const [ex0, ey0] = PP[PP.length - 1];
       if (i === 0 && !horiz && Math.abs(ex0 - x1) < 1 && (ey0 - y1) * (ey0 - y2) < 0) my = (y1 + ey0) / 2;
       if (i === 0 && horiz && Math.abs(ey0 - y1) < 1 && (ex0 - x1) * (ex0 - x2) < 0) mx = (x1 + ex0) / 2;
-      if (horiz) o += T_(mx, my <= cy ? my - 9 : my + 20, `${legs[i][1]} ${ln('किमी', 'km')}`, 'font-weight="700"');
+      const endOnLeg = i === 0 && horiz && Math.abs(ey0 - y1) < 1 && (ex0 - x1) * (ex0 - x2) < 0;   // then the 'शेवट' label sits on the outer side → the length goes on the other side
+      if (horiz) o += T_(mx, endOnLeg ? (ey0 >= cy ? my - 9 : my + 20) : my <= cy ? my - 9 : my + 20, `${legs[i][1]} ${ln('किमी', 'km')}`, 'font-weight="700"');
       else o += `<text x="${mx <= cx ? mx - 8 : mx + 8}" y="${my + 4}" ${SF} font-size="13" font-weight="700" text-anchor="${mx <= cx ? 'end' : 'start'}">${legs[i][1]} ${ln('किमी', 'km')}</text>`;
     }
     const [sx0, sy0] = PP[0], [ex, ey] = PP[PP.length - 1];
@@ -1290,7 +1294,8 @@
     o += `<circle cx="${sx0}" cy="${sy0}" r="6" fill="#1e3a8a"/><text x="${st.x}" y="${sy0 + (sy0 >= cy ? 18 : -10)}" ${SF} font-size="13" fill="#1e3a8a" text-anchor="${st.a}">${ln('सुरुवात', 'start')}</text>`;
     o += `<circle cx="${ex}" cy="${ey}" r="6" fill="#15803d"/><text x="${en.x}" y="${ey + (ey >= cy ? 18 : -10)}" ${SF} font-size="13" fill="#15803d" font-weight="700" text-anchor="${en.a}">${ln('शेवट', 'end')}</text>`;
     o += `<rect x="6" y="${H - 30}" width="${W - 12}" height="24" rx="8" fill="#e4f4e9"/>` + T_(W / 2, H - 13, ln(`सुरुवात ते शेवट (हिरवी रेषा) = ${ans} किमी`, `start to end (green line) = ${ans} km`), 'font-weight="700" fill="#15803d"');
-    o += `<g transform="translate(${W - 20} 34)"><line x1="0" y1="14" x2="0" y2="-8" stroke="#111" stroke-width="2" marker-end="url(#sa)"/>${T_(0, 28, ln('उत्तर', 'N'), 'font-size="11"')}</g>`;
+    const NC = [[W - 20, 34], [24, 34], [W - 20, H - 78], [24, H - 78]].map(c => [c, Math.min(...PP.map(q => Math.hypot(q[0] - c[0], q[1] - c[1])))]).sort((p, q) => q[1] - p[1])[0][0];   // the north arrow in the corner farthest from the path
+    o += `<g transform="translate(${NC[0]} ${NC[1]})"><line x1="0" y1="14" x2="0" y2="-8" stroke="#111" stroke-width="2" marker-end="url(#sa)"/>${T_(0, 28, ln('उत्तर', 'N'), 'font-size="11"')}</g>`;
     return svg(W, H, o);
   }
   // compass: where the face was, where it is now (and the right hand when asked)
@@ -1410,6 +1415,7 @@
 
   // ═════════════ 30 सेकंदांच्या युक्त्या (owner 2026-12-02) — schGen / schLang types without one get it here (make()) ═════════════
   const TRICK4 = {
+    figRect2: [[/'\?'/, 'युक्ती: समोरासमोरच्या बाजू — एका बाजूचे सगळे तुकडे मिळून समोरच्या बाजूएवढे; मोठ्यातून लहान वजा करा', 'Trick: sides facing each other — the pieces on one side add up to the side opposite; take the small from the big'], [/परिमिती|perimeter|कुंपण|fence|wire/, 'युक्ती: सगळे कोन काटकोन असतील तर परिमिती = पूर्ण आयताची परिमिती + आत गेलेल्या खाचेच्या दोन्ही बाजू', 'Trick: when all the angles are right angles, perimeter = perimeter of the full rectangle + both sides of any cut going inside'], [null, 'युक्ती: पूर्ण आयताचे क्षेत्रफळ काढा आणि कापलेला भाग वजा करा', 'Trick: find the area of the full rectangle and take away the cut part']],
     words: [[null, 'युक्ती: लक्ष → 6 अंक, हजार → 4–5 अंक; जे स्थान दिले नाही तिथे 0 ठेवा', 'Trick: lakh → 6 digits, thousand → 4–5 digits; put 0 in every place not mentioned']],
     sawa: [[null, 'युक्ती: सव्वा = + पाव, साडे = + अर्धा, पावणे = − पाव (हजार: 250, 500, 250)', 'Trick: sawa = + a quarter, sade = + a half, paawne = − a quarter']],
     place: [[null, 'युक्ती: स्थानिक किंमत = अंक × त्याच्या स्थानाची किंमत; दर्शनी किंमत = अंक स्वतः', 'Trick: place value = digit × value of its place; face value = the digit itself']],
@@ -1504,7 +1510,9 @@
     const r = rules.find(([rx]) => !rx || rx.test(q.q)); if (!r) return q;
     return { ...q, steps: [...(q.steps || []), ln(r[1], r[2])] };
   };
-  function make(key, L, g7, R) { const t = T[key]; for (let i = 0; i < 40; i++) { const q = t.gen(R, L, g7); if (q) return { key, L, topic: t.name, ...addTrick4(key, q) }; } return null; }
+  // every part of a figure pair (q.pair chain) gets exactly one युक्ती (audit 2026-12-03: figRect2 had none, solidPair sometimes two)
+  const oneTrick = (key, x) => { if (!x) return x; let seen = false; const steps = (x.steps || []).filter(s => !/युक्ती|Trick/.test(String(s)) || (!seen && (seen = true))); const y = addTrick4(key, { ...x, steps }); if (x.pair) y.pair = oneTrick(key, x.pair); return y; };
+  function make(key, L, g7, R) { const t = T[key]; for (let i = 0; i < 40; i++) { const q = t.gen(R, L, g7); if (q) return { key, L, topic: t.name, ...oneTrick(key, q) }; } return null; }
   const api = { T, GROUPS, WEIGHT, make, tools: G.tools };
   // types that speak मराठी + English (owner 2026-12-02: 4थी first). सव्वा/साडे/पावणे stays मराठी only (no English idea).
   api.EN_TYPES = new Set(['place', 'extremes', 'digits', 'roman', 'count', 'measure', 'fracAdd', 'fracOf', 'fracOrder', 'profit2', 'pct', 'unitary', 'notes', 'time', 'cal5', 'divisors', 'divisible', 'fence', 'solids', 'circle', 'picto', 'si', 'lcm', 'rect', 'series', 'letters', 'code', 'calendar', 'age', 'wrongTerm', 'numCode', 'naming', 'direction', 'distance', 'rank', 'compare', 'ageSum', 'alpha', 'wordPos', 'digitCount', 'matrix', 'analogy', 'odd', 'shadePct', 'circleFrac', 'gridPerim', 'clock', 'venn', 'words', 'numErr', 'countDigit', 'multNth', 'orderDiff', 'bodmas', 'missing', 'divRem', 'crypt', 'stmt', 'fracMissing', 'mixed', 'fracTimes', 'decCompare', 'decOrder', 'decExpand', 'decAddSub', 'rupee', 'unitMul', 'prefix', 'thick', 'primePair', 'primeCount', 'squareCount', 'si2', 'trees', 'serial', 'cancel', 'expr', 'star', 'tiling', 'wordAnalogy', 'wordOdd', 'letterOdd', 'letterAnalogy', 'relation', 'seating', 'behaviour']);
