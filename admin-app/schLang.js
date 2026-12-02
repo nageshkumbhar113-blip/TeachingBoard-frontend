@@ -665,7 +665,7 @@
     ['व्याकरण', ['mrGender', 'mrNumber', 'mrTense', 'mrPron', 'mrAdj', 'mrPunct']],
     ['वाक्प्रचार, म्हणी, अलंकारिक शब्द', ['mrIdiom', 'mrProverb', 'mrAlank']],
     ['प्राणी, दिनविशेष', ['mrAnimal', 'mrDay']],
-    ['नामे, क्रियापद, साहित्य, परिच्छेद (2026 पेपर)', ['mrNounCount', 'mrVerb', 'mrSpellCount', 'mrLit', 'mrGroupWord', 'mrNotAnt', 'mrCloze']],
+    ['नामे, क्रियापद, साहित्य, परिच्छेद (2026 पेपर)', ['mrNounCount', 'mrVerb', 'mrVerbFind', 'mrSubject', 'mrSuffix', 'mrTitle', 'mrPunctCount', 'mrSpellCount', 'mrLit', 'mrGroupWord', 'mrNotAnt', 'mrCloze']],
   ];
   /* ───────────── English as first language (English-medium 4th, 2026 paper 0501 Q1–25) — owner 2026-12-02 ───────────── */
   const PRON_FILL = [['Rita and I went to the market. _____ bought vegetables.', 'We', ['They', 'She', 'He'], 'Rita and I = we'],
@@ -860,21 +860,114 @@
     return qs[0];
   });
 
+  /* ───────────── English (मराठी माध्यम, 2026 पेपर 2 प्र. 1–25) मधले नवे प्रकार — owner 2026-12-02 ───────────── */
+  const CAPS_5 = [['I am Raju.', ['I am raju.', 'i am Raju.', 'i am raju.']], ['We live in Pune.', ['We live in pune.', 'we live in Pune.', 'we live in pune.']], ['My name is Meena.', ['My name is meena.', 'my name is Meena.', 'my name is meena.']],
+    ['Sunday is a holiday.', ['sunday is a holiday.', 'Sunday Is a holiday.', 'sunday Is a Holiday.']], ['Ravi and I went to Mumbai.', ['Ravi and i went to Mumbai.', 'ravi and I went to mumbai.', 'Ravi and I went to mumbai.']], ['India is my country.', ['india is my country.', 'India is my Country.', 'india Is my country.']],
+    ['My birthday is in May.', ['My birthday is in may.', 'my birthday is in May.', 'My Birthday is in may.']], ['The Ganga is a river.', ['The ganga is a river.', 'the Ganga is a river.', 'the ganga is a River.']]];
+  def('enCapital', 'Capital letters (correct sentence)', (R) => {
+    const [a, w] = R.pick(CAPS_5);
+    return mk(R, { q: 'Choose the correct sentence.', a, w, steps: [`Correct: ${a}`, "Trick: a sentence starts with a capital letter; names of people, places, days and months and the word 'I' always take a capital letter"] });
+  });
+  const VFILL_5 = [['I will _____ big golden earrings.', 'buy', ['sold', 'gave', 'paid']], ['Please _____ the door.', 'close', ['closed', 'closing', 'closes']], ['We _____ to school every day.', 'go', ['goes', 'went', 'going']],
+    ['She _____ a song yesterday.', 'sang', ['sing', 'sings', 'singing']], ['They are _____ football now.', 'playing', ['play', 'played', 'plays']], ['He _____ milk every morning.', 'drinks', ['drink', 'drank', 'drinking']],
+    ['Can you _____ me a glass of water?', 'give', ['gave', 'giving', 'gives']], ['The baby is _____.', 'sleeping', ['sleep', 'slept', 'sleeps']]];
+  def('enVerbFill', 'Make a meaningful sentence (verb)', (R) => {
+    const [s, a, w] = R.pick(VFILL_5);
+    return mk(R, { q: `Choose the correct alternative to make a meaningful sentence.\n${s}`, a, w, steps: [s.replace('_____', a), "Trick: look for time words — 'will' → base word, 'yesterday' → past, 'now / is / are' → -ing, he / she every day → -s"] });
+  });
+  const FAMS_5 = [['all', ['w', 'b', 't', 'c', 'f', 'h'], ['k', 'n', 'v', 'j']], ['at', ['c', 'b', 'h', 'm', 'r', 's'], ['k', 'j', 'q', 'd']], ['an', ['c', 'f', 'm', 'p', 'r', 't'], ['k', 'h', 'j', 'l']], ['en', ['h', 'm', 'p', 't'], ['b', 'j', 'c', 'v']],
+    ['ug', ['b', 'h', 'j', 'm', 'r'], ['k', 'c', 'w', 'v']], ['op', ['h', 'm', 't', 'c'], ['k', 'v', 'j', 'n']], ['ell', ['b', 's', 't', 'w', 'f'], ['k', 'm', 'v', 'z']]];
+  def('enFamily', 'Letters + word ending (wall, ball, tall)', (R) => {
+    const [end, ok, no] = R.pick(FAMS_5), good = R.shuffle([...new Set(ok)]).slice(0, 4), badSets = [0, 1, 2].map(() => R.shuffle(good).slice(0, 3).concat(R.pick(no)));
+    const f = arr => arr.join(', ');
+    return mk(R, { q: `Which group of letters make meaningful words with '${end}'?`, a: f(good), w: badSets.map(b => f(R.shuffle(b))), steps: [good.map(c => c + end).join(', '), `'${R.pick(no)}${end}' is not a word.`, 'Trick: say each letter with the ending aloud — drop the group with one word that has no meaning'] });
+  });
+  const BIGW_5 = [['Vegetable', ['veg', 'get', 'table', 'tea', 'bag'], ['ege', 'elb', 'vab']], ['Butterfly', ['butter', 'fly', 'but', 'tub', 'flutter'], ['rett', 'bly', 'futt']], ['Classroom', ['class', 'room', 'cross', 'moss', 'loss'], ['sroc', 'sroo', 'macl']],
+    ['Elephant', ['ant', 'pant', 'plane', 'help', 'lap'], ['phel', 'tnap', 'elpa']], ['Grandfather', ['grand', 'father', 'rat', 'hand', 'far'], ['gref', 'hatr', 'dnar']], ['Playground', ['play', 'ground', 'round', 'clay', 'young'], ['plo', 'yarg', 'gyap']]];
+  def('enSmallWords', 'Small words from a big word', (R) => {
+    const [big, ok, no] = R.pick(BIGW_5), letters = big.toLowerCase(), can = w => { const pool = [...letters]; return [...w].every(c => { const i = pool.indexOf(c); if (i < 0) return false; pool.splice(i, 1); return true; }); };
+    const good = R.shuffle(ok.filter(can)).slice(0, 4); if (good.length < 4) return null;
+    const bad = [0, 1, 2].map(() => R.shuffle(good).slice(0, 3).concat(R.pick(no)));
+    return mk(R, { q: `Which group of meaningful words can be made from '${big}'?`, a: good.join(', '), w: bad.map(b => R.shuffle(b).join(', ')), steps: [`${good.join(', ')} — all are real words made from the letters of '${big}'.`, 'Trick: find the one word in each group that has no meaning or uses a letter that is not there'] });
+  });
+  const SOUNDS_5 = [['C', ['Cat', 'Cold', 'Cap', 'Cup', 'Cow', 'Cake'], ['Circle', 'City', 'Cycle', 'Cell'], "'c' before e, i, y sounds like s"], ['G', ['Goat', 'Game', 'Gold', 'Gum', 'Garden'], ['Giraffe', 'Gem', 'Giant', 'Ginger'], "'g' before e, i often sounds like j"]];
+  def('enSound', "Different sound of a letter (Cat / Circle)", (R) => {
+    const [L, hard, soft, why] = R.pick(SOUNDS_5), odd = R.pick(soft);
+    return mk(R, { q: `In which of the following words '${L}' has a different sound?`, a: odd, w: R.shuffle(hard), steps: [`${odd}: ${why}.`, 'Trick: read each word aloud and listen only to the first sound'] });
+  });
+  const MONTH31_5 = ['January', 'March', 'May', 'July', 'August', 'October', 'December'], MONTH30_5 = ['April', 'June', 'September', 'November'];
+  def('enMonths', 'Months of the year', (R) => {
+    const k = R.ri(0, 2);
+    if (k === 0) return mk(R, { q: 'How many months have 31 days in a year?', a: '7', w: ['4', '5', '6', '12'], steps: [`31 days: ${MONTH31_5.join(', ')}`, 'Trick: count on your knuckles — every knuckle month has 31 days'] });
+    if (k === 1) return mk(R, { q: 'How many months have 30 days in a year?', a: '4', w: ['5', '6', '7', '11'], steps: [`30 days: ${MONTH30_5.join(', ')}`, 'Trick: "Thirty days have September, April, June and November"'] });
+    const m = R.pick(MONTH30_5);
+    return mk(R, { q: 'Which month has 30 days?', a: m, w: R.shuffle(MONTH31_5.concat(['February'])), steps: [`30 days: ${MONTH30_5.join(', ')}`, 'Trick: "Thirty days have September, April, June and November"'] });
+  });
+  const OPP_AB_5 = [['Old × New', 'Old × Young', true, true], ['Hot × Cold', 'Hot × Warm', true, false], ['Big × Small', 'Big × Large', true, false], ['Light × Dark', 'Light × Heavy', true, true], ['Right × Wrong', 'Right × Left', true, true], ['Fast × Slow', 'Fast × Quick', true, false], ['Happy × Glad', 'Happy × Sad', false, true], ['Open × Close', 'Open × Shut', true, false]];
+  def('enOppPair', 'Opposite pairs: (A) and (B)', (R) => {
+    const [a, b, okA, okB] = R.pick(OPP_AB_5), ch = ["Only 'A' is correct.", "Only 'B' is correct.", "'A' and 'B' both are wrong.", "'A' and 'B' both are correct."];
+    const ans = okA && okB ? ch[3] : okA ? ch[0] : okB ? ch[1] : ch[2];
+    return mk(R, { q: `Choose the correct option.\n(A) ${a}   (B) ${b}`, a: ans, w: ch.filter(c => c !== ans), steps: [`(A) ${a}: ${okA ? 'opposite' : 'not opposite'}`, `(B) ${b}: ${okB ? 'opposite' : 'not opposite'}`, "Trick: a word can have two opposites — old × new (things) and old × young (people)"] });
+  });
+  const RHY_5 = [['town', 'down'], ['map', 'cap'], ['and', 'sand'], ['cat', 'hat'], ['cake', 'lake'], ['ring', 'king'], ['bee', 'tree'], ['fun', 'sun'], ['pen', 'hen'], ['boy', 'toy'], ['mice', 'rice'], ['star', 'car']];
+  const NOTR_5 = [['go', 'to'], ['cut', 'put'], ['have', 'cave'], ['home', 'come'], ['bear', 'hear'], ['good', 'food']];
+  def('enNotRhyme', 'Which is not a rhyming pair?', (R) => {
+    const nr = R.pick(NOTR_5), f = p => `${p[0]} - ${p[1]}`;
+    return mk(R, { q: 'Which is not a rhyming pair from the following?', a: f(nr), w: R.shuffle(RHY_5).slice(0, 4).map(f), steps: [`${f(nr)}: same spelling at the end, but a different sound.`, 'Trick: do not look at the spelling — say both words aloud'] });
+  });
+
+  /* ───────────── मराठी (मराठी माध्यम, 2026 पेपर 1 प्र. 1–25) मधले नवे प्रकार — owner 2026-12-02 ───────────── */
+  // [वाक्य, उद्देश्य, विधेय, इतर तुकडे]
+  const UDD = [['माझा लहान भाऊ रोज शाळेत जातो.', 'माझा लहान भाऊ', 'रोज शाळेत जातो', ['शाळेत', 'रोज']], ['हिरवीगार शेते वाऱ्यावर डोलत होती.', 'हिरवीगार शेते', 'वाऱ्यावर डोलत होती', ['डोलत होती', 'वाऱ्यावर']],
+    ['आमच्या शाळेचे मैदान खूप मोठे आहे.', 'आमच्या शाळेचे मैदान', 'खूप मोठे आहे', ['मोठे आहे', 'खूप']], ['आकाशातील पांढरे ढग वेगाने पळत होते.', 'आकाशातील पांढरे ढग', 'वेगाने पळत होते', ['पळत होते', 'वेगाने']],
+    ['बागेतील लाल गुलाब छान फुलला.', 'बागेतील लाल गुलाब', 'छान फुलला', ['फुलला', 'छान']], ['गावातील सर्व मुले नदीवर पोहायला गेली.', 'गावातील सर्व मुले', 'नदीवर पोहायला गेली', ['नदीवर', 'पोहायला गेली']],
+    ['स्वच्छ केलेल्या फरशीचे मोठे चौकोन चमकत होते.', 'स्वच्छ केलेल्या फरशीचे मोठे चौकोन', 'चमकत होते', ['चमकत', 'स्वच्छ केलेल्या']], ['आजीने केलेले लाडू सर्वांना आवडले.', 'आजीने केलेले लाडू', 'सर्वांना आवडले', ['आवडले', 'सर्वांना']]];
+  def('mrSubject', 'उद्देश्य व विधेय', (R) => {
+    const [s, u, v, other] = R.pick(UDD), askU = R.r() < 0.6;
+    return mk(R, { q: `खालील वाक्यातील ${askU ? 'उद्देश्य' : 'विधेय'} भाग ओळखा.\n'${s}'`, a: askU ? u : v, w: [askU ? v : u, ...other], steps: [`उद्देश्य (कोणाबद्दल सांगितले?): ${u}`, `विधेय (त्याच्याबद्दल काय सांगितले?): ${v}`, 'युक्ती: "कोण / काय?" या प्रश्नाचे पूर्ण उत्तर म्हणजे उद्देश्य — त्याच्या आधीची विशेषणेही धरा'] });
+  });
+  const PRATYAY = [['कार', ['चित्रकार', 'कलाकार', 'नकलाकार', 'शिल्पकार', 'गीतकार', 'संगीतकार'], ['परोपकार', 'आकार', 'प्रकार', 'चमत्कार'], 'कार = करणारा (चित्र + कार)'],
+    ['ता', ['सुंदरता', 'नम्रता', 'मानवता', 'सरलता', 'मधुरता'], ['कविता', 'माता', 'सरिता', 'लता'], 'ता = भाववाचक नाम करणारा प्रत्यय (सुंदर + ता)']];
+  def('mrSuffix', 'प्रत्ययघटित शब्द', (R) => {
+    const [p, yes, no, why] = R.pick(PRATYAY), odd = R.pick(no);
+    return mk(R, { q: 'पुढीलपैकी प्रत्ययघटित नसलेला शब्द कोणता?', a: odd, w: R.shuffle(yes), steps: [`${why}`, `"${odd}" हा मूळ शब्द आहे; त्यात "${p}" प्रत्यय नाही.`, 'युक्ती: शेवटचा भाग काढून पाहा — उरलेला शब्द अर्थपूर्ण असेल (चित्र, सुंदर) तरच तो प्रत्यय'] });
+  });
+  const KITAB = [['महात्मा', 'फुले'], ['लोकमान्य', 'टिळक'], ['स्वातंत्र्यवीर', 'सावरकर'], ['सेनापती', 'बापट'], ['आचार्य', 'अत्रे'], ['कर्मवीर', 'भाऊराव पाटील'], ['महर्षी', 'धोंडो केशव कर्वे'], ['लोकशाहीर', 'अण्णा भाऊ साठे'], ['राजर्षी', 'शाहू महाराज'], ['राष्ट्रसंत', 'तुकडोजी महाराज'], ['क्रांतिसिंह', 'नाना पाटील'], ['गानसम्राज्ञी', 'लता मंगेशकर']];
+  def('mrTitle', 'व्यक्ती आणि किताब', (R) => {
+    const ix = R.shuffle([...KITAB.keys()]).slice(0, 5), good = ix.slice(0, 3).map(i => `${KITAB[i][0]} ${KITAB[i][1]}`), bad = `${KITAB[ix[3]][0]} ${KITAB[ix[4]][1]}`;
+    return mk(R, { q: "पुढीलपैकी 'व्यक्ती आणि किताब' यांची चुकीची जोडी कोणती?", a: bad, w: good, steps: [`बरोबर: ${KITAB[ix[3]][0]} ${KITAB[ix[3]][1]}, ${KITAB[ix[4]][0]} ${KITAB[ix[4]][1]}`, 'युक्ती: किताब व्यक्तीच्या कामावरून मिळतो — कर्मवीर (शिक्षणकार्य), लोकशाहीर (लोककला), स्वातंत्र्यवीर (स्वातंत्र्यलढा)'] });
+  });
+  const VSENT = [['पकडापकडी खेळता-खेळता सगळ्या बिया जातील वाया.', 'जातील', ['पकडा', 'वाया', 'खेळता']], ['आई रोज सकाळी अंगणात रांगोळी काढते.', 'काढते', ['सकाळी', 'अंगणात', 'रांगोळी']], ['पावसाळ्यात नदीला मोठा पूर येतो.', 'येतो', ['पावसाळ्यात', 'मोठा', 'पूर']],
+    ['बाबांनी बाजारातून ताजी फळे आणली.', 'आणली', ['बाजारातून', 'ताजी', 'फळे']], ['मुले मैदानावर आनंदाने खेळत होती.', 'खेळत होती', ['मैदानावर', 'आनंदाने', 'मुले']], ['आजी मला रोज छान गोष्ट सांगते.', 'सांगते', ['रोज', 'छान', 'गोष्ट']]];
+  def('mrVerbFind', 'वाक्यातील क्रियापद ओळखा', (R) => {
+    const [s, a, w] = R.pick(VSENT);
+    return mk(R, { q: `खालील वाक्यातील क्रियापद ओळखा.\n'${s}'`, a, w, steps: [`क्रियापद: ${a}`, 'युक्ती: वाक्य पूर्ण करणारा, क्रिया सांगणारा शब्द — बहुधा वाक्याच्या शेवटी येतो ("खेळता" अर्धवट क्रिया आहे)'] });
+  });
+  const PSENT = ['काकू ओरडल्या, "ए, थांबा सगळे. पान, वाटी, तांब्या, भांडी हे सगळं कोण उचलणार?"', 'आई म्हणाली, "बाळा, लवकर ये. जेवण तयार आहे!"', 'अरेच्चा! आज तर शनिवार, रविवार, सोमवार असे तीन दिवस सुट्टी आहे.',
+    'गुरुजी म्हणाले, "उद्या सहल आहे; वही, पेन, पाणी आणा."', 'राजू, तू आज शाळेत का आला नाहीस?', 'वा! किती सुंदर फुले आहेत - लाल, पिवळी, पांढरी.', 'बाबा म्हणाले, "चला, निघूया. उशीर झाला!"'];
+  const countP = s => (s.match(/[,.?!;:\-]/g) || []).length + (s.includes('"') ? 1 : 0);   // "…" (अवतरणचिन्ह) ही एक जोडी = एक चिन्ह
+  const MRN = ['शून्य', 'एक', 'दोन', 'तीन', 'चार', 'पाच', 'सहा', 'सात', 'आठ', 'नऊ', 'दहा', 'अकरा'];
+  def('mrPunctCount', 'वाक्यातील विरामचिन्हे मोजा', (R) => {
+    const s = R.pick(PSENT), n = countP(s);
+    return mk(R, { q: `खालील वाक्यांत एकूण किती विरामचिन्हे आली आहेत?\n${s}`, a: MRN[n], w: [MRN[n - 1], MRN[n + 1], MRN[n - 2], MRN[n + 2]].filter(Boolean), steps: [`स्वल्पविराम, पूर्णविराम, प्रश्नचिन्ह, उद्गारचिन्ह, अर्धविराम, संयोगचिन्ह मोजा; दुहेरी अवतरणचिन्ह ("…") एक मोजा`, `एकूण ${n}`, 'युक्ती: वाक्यावरून डावीकडून उजवीकडे बोट फिरवत प्रत्येक चिन्हावर खूण करा'] });
+  });
+
   S.GROUPS[4]['English'] = [
     ['Passage, poem, conversation, notice', ['enPassage', 'enPoem', 'enDialog', 'enAd']],
     ['Words', ['enOpp', 'enRhyme', 'enHidden', 'enGroup', 'enAnalogy', 'enRiddle', 'enJumble']],
     ['Spelling and punctuation', ['enSpell', 'enPunct']],
     ['Grammar', ['enPrep', 'enArticle', 'enTense', 'enPlural', 'enGender']],
     ['Everyday English', ['enOrdinal', 'enClock', 'enExpr']],
+    ['More words and grammar (2026 paper)', ['enCapital', 'enVerbFill', 'enFamily', 'enSmallWords', 'enSound', 'enMonths', 'enOppPair', 'enNotRhyme']],
     ['English medium (first language)', ['enPronoun', 'enPos', 'enAdverb', 'enCollective', 'enAnagram', 'enAlpha', 'enStory', 'enContraction', 'enMissing', 'enAssoc', 'enHomophone', 'enSuffix', 'enOrdSpell', 'enPluralPair']],
   ];
   // 2021–2024 papers: about 12 of 25 questions are on a passage / poem / conversation / advertisement
   Object.assign(S.WEIGHT, {
     mrPassage: 6, mrPoem: 3, mrDialog: 3, mrAd: 3, mrSyn: 1, mrNotSyn: 1, mrAnt: 1, mrOneWord: 1, mrMulti: 1, mrLoan: 1, mrJod: 1, mrSpell: 2, mrOrder: 1, mrJumble: 1,
-    mrGender: 1, mrNumber: 1, mrTense: 1, mrPron: 1, mrAdj: 1, mrPunct: 1, mrIdiom: 2, mrProverb: 1, mrAlank: 1, mrAnimal: 1, mrDay: 1, mrNounCount: 1, mrVerb: 1, mrSpellCount: 1, mrLit: 1, mrGroupWord: 1, mrNotAnt: 1, mrCloze: 3,
+    mrGender: 1, mrNumber: 1, mrTense: 1, mrPron: 1, mrAdj: 1, mrPunct: 1, mrIdiom: 2, mrProverb: 1, mrAlank: 1, mrAnimal: 1, mrDay: 1, mrVerbFind: 1, mrSubject: 1, mrSuffix: 1, mrTitle: 1, mrPunctCount: 1, mrNounCount: 1, mrVerb: 1, mrSpellCount: 1, mrLit: 1, mrGroupWord: 1, mrNotAnt: 1, mrCloze: 3,
     enPassage: 4, enPoem: 1, enDialog: 2, enAd: 2, enOpp: 1, enRhyme: 1, enHidden: 1, enGroup: 1, enAnalogy: 1, enRiddle: 1, enJumble: 1, enSpell: 1, enPunct: 3,
     enPrep: 1, enArticle: 1, enTense: 1, enPlural: 1, enGender: 1, enOrdinal: 2, enClock: 1, enExpr: 2,
-    enPronoun: 1, enPos: 1, enAdverb: 1, enCollective: 1, enAnagram: 1, enAlpha: 1, enStory: 2, enContraction: 1, enMissing: 1, enAssoc: 1, enHomophone: 1, enSuffix: 1, enOrdSpell: 1, enPluralPair: 1 });
+    enCapital: 1, enVerbFill: 1, enFamily: 1, enSmallWords: 1, enSound: 1, enMonths: 1, enOppPair: 1, enNotRhyme: 1, enPronoun: 1, enPos: 1, enAdverb: 1, enCollective: 1, enAnagram: 1, enAlpha: 1, enStory: 2, enContraction: 1, enMissing: 1, enAssoc: 1, enHomophone: 1, enSuffix: 1, enOrdSpell: 1, enPluralPair: 1 });
   S.PAPER_N = { 'मराठी': 25, 'English': 25 };
   // every bank, so 📚 साठा (schStock.js) can add the admin's entries
   S.LANG_B = { SYN, ANT, ONEWORD, MULTI, LOAN, JOD, SPELL_MR, ORDER_MR, JUMBLE_MR, JUMBLE3, GEN, NEUT, NUM, TENSE, PRON_S, ADJ_S, PUNCT_S, IDIOM, IDIOM_FILL, PROV, PROV_MEAN, ALANK, PILU, VOICE, HOME, DINA,
