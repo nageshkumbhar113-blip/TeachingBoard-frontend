@@ -631,7 +631,7 @@
     return mk(R, { q: `पुढीलपैकी कोणत्या वाक्यात ${m} द्यावे लागेल?`, a: s, w: others, steps: [`योग्य वाक्य: ${ok}`] });
   });
 
-  S.LANG7_B = Object.assign(S.LANG7_B || {}, { SANDHI, JAT, LING, NUM7, VIBH, PRAYOG, VAKYA, SAMAS, ALANKAR, PEN, BOOKS, SYN7, ANT7, MEAN7, ALANK7, IDIOM7, PROV7, SPELL7, MR7_POEM, MR7_PASS, MR7_CLOZE });
+  S.LANG7_B = Object.assign(S.LANG7_B || {}, { ANEK7: ANEK, ONEW7: ONEW, NAAM7: NAAMV, NAAMW7: NAAMW, KEVAL7: KEVAL, SANTQ7: SANTQ, WRITER7: WR, JODS7: JODS, PROVM7: PROVM, VIRM7: VIRM, VARNW7: VW, JODW7: JW, SANDHI, JAT, LING, NUM7, VIBH, PRAYOG, VAKYA, SAMAS, ALANKAR, PEN, BOOKS, SYN7, ANT7, MEAN7, ALANK7, IDIOM7, PROV7, SPELL7, MR7_POEM, MR7_PASS, MR7_CLOZE });
   S.GROUPS[7] = S.GROUPS[7] || {};
   S.GROUPS[7]['मराठी'] = [
     ['कविता, उतारा, परिच्छेद', ['m7mrPoem', 'm7mrPassage', 'm7mrCloze']],

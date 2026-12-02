@@ -553,7 +553,7 @@ Rohan : Yes, sir. Thank you.`, [
   });
 
   /* ───────────── lessons, weights, banks ───────────── */
-  S.LANG7_B = Object.assign(S.LANG7_B || {}, { POS, PHRASE, SIMILE, HOMO, MODAL, DLG, SLOGAN, RIDDLE7, JUMBLE7, ADJ7, PUNCT7, OPP7, PREFIX, SPELL7_EN, EN7_PASS, EN7_AD, EN7_DIALOG });
+  S.LANG7_B = Object.assign(S.LANG7_B || {}, { SMS7: SMS, FIG7: FIGS, CTX7: CTXW, LOAN7: LOAN, POLY7: POLY, TAGSP7: TSPEC, WH7: WH, SENT7, CLAUSE7: CLAUSE, EPROV7: PROV, TRAIT7: TRAIT, WEB7: WEB, NOUNK7: NOUNK, POS, PHRASE, SIMILE, HOMO, MODAL, DLG, SLOGAN, RIDDLE7, JUMBLE7, ADJ7, PUNCT7, OPP7, PREFIX, SPELL7_EN, EN7_PASS, EN7_AD, EN7_DIALOG });
   const G = S.GROUPS[7] || {};
   G['English'] = [
     ['Passage, notice, conversation', ['e7Passage', 'e7Ad', 'e7Conv']],

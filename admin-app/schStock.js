@@ -295,6 +295,73 @@ const SCHSTOCK = (() => {
   block7({ id: 's7EAd', sub: EN, h: ['Notice', 'Advertisement'], bank: 'EN7_AD', fmt: 'notice or advertisement, then questions starting with "?"', ex: ['NOTICE', 'SUNRISE HIGH SCHOOL …', '? What should every student bring? | One sapling | A football | A notebook | An umbrella'], ask: 'made-up notices / advertisements; 5 questions; --- between them' });
   block7({ id: 's7EConv', sub: EN, h: ['Conversation', 'Dialogue'], bank: 'EN7_DIALOG', fmt: 'conversation, each line "Name : words", then questions starting with "?"', ex: ['Rohan : Good morning, sir. May I come in?', '……', '? Why was Rohan late? | His bicycle had a flat tyre | He woke up late | He missed the bus | He was ill'], ask: '6–8 lines; 4 questions; --- between conversations' });
 
+
+  // ── 7-5 (owner 2026-12-02): every bank-based type of the 2026 papers can be grown here ──
+  const wr3 = (x, a) => { const w = list(x); if (w.length < 3 || new Set([a, ...w.slice(0, 3)].map(nk)).size < 4) throw 'उत्तर व 3 वेगळे चुकीचे पर्याय हवेत'; return w.slice(0, 3); };
+  // English medium, English (paper 1)
+  tup({ id: 's7Sms', sub: EN, h: ['SMS language', 'SMS short forms'], bank: 'SMS7', n: 4, fmt: 'SHORT FORM | full form | a sentence using the short form | wrong1, wrong2, wrong3', ex: ['B4 | before | Vaibhav reached home B4 the party. | Be four, Befor, Be 4'], ask: 'common SMS / chat short forms in CAPITALS; the wrong options look or sound like the short form',
+    make: ([f, full, sen, w]) => { if (!sen.includes(f)) throw `"${f}" वाक्यात हवा`; return [f.toUpperCase(), full, sen, wr3(w, full)]; } });
+  const FGN = ['Simile', 'Metaphor', 'Personification', 'Hyperbole', 'Alliteration', 'Onomatopoeia'];
+  tup({ id: 's7Fig', sub: EN, h: ['Figures of speech', 'Figure of speech'], bank: 'FIG7', n: 2, fmt: `sentence | ${FGN.join(' / ')}`, ex: ['The wind whispered through the trees. | Personification', 'My bag weighs a ton. | Hyperbole'], ask: 'each sentence shows only ONE figure of speech clearly (a simile is never also a metaphor)',
+    make: ([x, f]) => [x, oneOf(f, FGN, 'figure')] });
+  const ctxT = (id, h, bank, ex, ask) => tup({ id, sub: EN, h, bank, n: 4, fmt: 'sentence | the word (as written in the sentence) | its meaning here | wrong1, wrong2, wrong3', ex, ask,
+    make: ([x, w, mn, wr]) => { inS(w, x); return [x, w, mn, wr3(wr, mn)]; } });
+  ctxT('s7Ctx', ['Contextual meaning', 'Meaning in context'], 'CTX7', ['The old man was too feeble to walk without a stick. | feeble | weak | angry, tall, rich'], 'Std 7 words; the sentence must make the meaning clear');
+  ctxT('s7Loan', ['Indian words in English'], 'LOAN7', ['We enjoyed the rides at the village mela. | mela | a fair | a farm, a school, a river'], 'words from Indian languages used in English (bazaar, guru, jungle …)');
+  K.push({ id: 's7Poly', exam: E7, sub: EN, type: 'line', h: ['Words with many meanings', 'Many meanings'], fmt: 'word | meaning 1 = sentence 1 | meaning 2 = sentence 2 | meaning 3 = sentence 3 (2 or 3 meanings)', ex: ['bank | the side of a river = We sat on the bank of the river. | a place that keeps money = My father went to the bank.'], ask: 'each sentence shows only its own meaning',
+    parse: line => { const p = line.split('|').map(x => x.trim()).filter(Boolean); if (p.length < 3) throw 'शब्द व किमान 2 अर्थ हवेत'; const w = p[0]; const ss = p.slice(1).map(x => { const [mn, sn] = eq(x); inS(w, sn); return [mn, sn]; }); return [w, ss]; },
+    keys: e => [nk(e[0])], have: () => new Set(B7().POLY7.map(x => nk(x[0]))), show: e => `${e[0]}: ${e[1].map(x => x[0]).join(' / ')}`, apply: e => B7().POLY7.push(e), count: () => B7().POLY7.length, list: () => B7().POLY7.map(x => x[0]) });
+  tup({ id: 's7Tag', sub: EN, h: ['Question tags (special)', 'Special question tags'], bank: 'TAGSP7', n: 4, fmt: 'sentence without the tag | correct tag | wrong1, wrong2, wrong3 | the rule', ex: ['Let’s play football | shall we | will you, don’t we, can’t we | “Let’s …” takes “shall we”'], ask: 'only the special cases (I am, Let’s, orders, nobody, everyone, there is, nothing, somebody …); the normal ones are made by the app',
+    make: ([x, a, w, why]) => [x.replace(/[,?.]\s*$/, ''), a, wr3(w, a), why] });
+  const WHN = ['Who', 'Whom', 'Whose', 'What', 'Where', 'When', 'Why', 'How', 'How many', 'How much', 'Which'];
+  tup({ id: 's7Wh', sub: EN, h: ['Wh-questions', 'Wh questions'], bank: 'WH7', n: 3, fmt: 'sentence with the answer part in ‘single quotes’ | Wh-word | rest of the question', ex: ['The train will leave ‘at 6 p.m.’ | When | will the train leave?'], ask: 'the part in quotes answers only that Wh-word',
+    make: ([x, w, r]) => { if (!/‘.+?’/.test(x)) throw 'उत्तराचा भाग ‘ ’ मध्ये हवा'; return [x, oneOf(w, WHN, 'Wh-word'), r.replace(/^\s*/, '')]; } });
+  tup({ id: 's7Sent', sub: EN, h: ['Kinds of sentences', 'Types of sentences'], bank: 'SENT7', n: 3, fmt: 'sentence | Simple / Compound / Complex | Assertive / Interrogative / Imperative / Exclamatory', ex: ['When the bell rang, the children went home. | Complex | Assertive'], ask: 'clear examples only',
+    make: ([x, t, k]) => [x, oneOf(t, ['Simple', 'Compound', 'Complex'], 'type'), oneOf(k, ['Assertive', 'Interrogative', 'Imperative', 'Exclamatory'], 'kind')] });
+  tup({ id: 's7Clause', sub: EN, h: ['Clauses', 'Subordinate clause'], bank: 'CLAUSE7', n: 4, fmt: 'sentence | subordinate clause | main clause | joining word', ex: ['We stayed at home because it was raining. | because it was raining | We stayed at home | because'], ask: 'complex sentences with one subordinate clause; copy both clauses exactly from the sentence',
+    make: ([x, sub, mn, cj]) => { inS(sub, x); inS(mn, x); if (!NORM(sub).startsWith(NORM(cj))) throw 'subordinate clause joining word ने सुरू व्हावा'; return [x, sub, mn, cj]; } });
+  tup({ id: 's7EProv', sub: EN, h: ['Proverbs (English)', 'English proverbs'], bank: 'EPROV7', n: 4, fmt: 'first part | second part | meaning | wrong ending1, wrong2, wrong3', ex: ['Honesty is | the best policy | it is always best to be honest | the worst policy, a costly policy, an old policy'], ask: 'well-known English proverbs',
+    make: ([a, b, mn, w]) => [a, b, mn, wr3(w, b)] });
+  tup({ id: 's7Trait', sub: EN, h: ['Qualities of a person', 'Qualities'], bank: 'TRAIT7', n: 3, fmt: 'quality (one adjective) | what such a person does | wrong1, wrong2, wrong3', ex: ['punctual | always comes on time | is always late, never comes at all, leaves early without reason'], ask: 'lowercase; the wrong options describe the opposite',
+    make: ([t, d, w]) => [t.toLowerCase(), d, wr3(w, d)] });
+  tup({ id: 's7Web', sub: EN, h: ['Complete the web', 'Web'], bank: 'WEB7', n: 3, fmt: 'heading | item1, item2, item3, item4, item5 | wrong heading1, wrong2, wrong3', ex: ['Sources of water | Rain, River, Well, Lake, Spring | Uses of water, Kinds of pollution, Water animals'], ask: 'at least 5 items, each clearly belongs to the heading',
+    make: ([h, it, w]) => { const items = list(it); if (items.length < 4) throw 'किमान 4 items हवेत'; return [h, items, wr3(w, h)]; } });
+  const NKN = { abstract: 'abstract', common: 'common', collective: 'collective', material: 'material' };
+  K.push({ id: 's7Noun', exam: E7, sub: EN, type: 'line', h: ['Kinds of nouns'], fmt: 'noun | abstract / common / collective / material', ex: ['kindness | abstract', 'herd | collective'], ask: 'only nouns that clearly belong to one kind',
+    parse: line => { const [w, k] = bar(line, 2); return [w.toLowerCase(), oneOf(k, Object.keys(NKN), 'kind')]; }, keys: e => [nk(e[0])], have: () => new Set(Object.values(B7().NOUNK7).flat().map(nk)),
+    show: e => `${e[0]} → ${e[1]}`, apply: e => { const key = Object.keys(B7().NOUNK7).find(x => x.startsWith(e[1])); B7().NOUNK7[key].push(e[0]); }, count: () => Object.values(B7().NOUNK7).flat().length, list: () => Object.values(B7().NOUNK7).flat() });
+
+  // मराठी (मराठी पेपर 1 + English माध्यम पेपर 2)
+  tup({ id: 's7Anek', sub: MR, h: ['अनेकार्थी', 'अनेकार्थी शब्द'], bank: 'ANEK7', n: 3, fmt: 'शब्द | अर्थ1 | अर्थ2', ex: ['तीर | बाण | नदीचा काठ', 'हार | फुलांची माळ | पराभव'], ask: 'दोन्ही अर्थ पाठ्यपुस्तकात वापरले जाणारे; शुद्धलेखन नीट (सूत / सुत वेगळे)' });
+  pair7({ id: 's7OneW', sub: MR, h: ['शब्दसमूहाबद्दल एक शब्द', 'शब्दसमूह'], bank: 'ONEW7', both: true, fmt: 'शब्दसमूह = एक शब्द', ex: ['जुन्या रूढींचे पालन करणारा = सनातनी'], ask: 'प्रत्येक शब्दसमूहाला एकच योग्य शब्द' });
+  const NMN = ['विशेषनाम', 'सामान्यनाम', 'भाववाचक नाम'];
+  tup({ id: 's7Naam', sub: MR, h: ['नामाचे प्रकार'], bank: 'NAAM7', n: 3, key: e => e[0] + e[1], fmt: `वाक्य | त्यातील नाम | ${NMN.join(' / ')}`, ex: ['त्याचे औदार्य पाहून मला आश्चर्य वाटले. | औदार्य | भाववाचक नाम'], ask: 'नाम जसे वाक्यात आहे तसेच लिहा',
+    make: ([x, w, k]) => { inS(w, x); return [x, w, oneOf(k, NMN, 'प्रकार')]; } });
+  K.push({ id: 's7NaamW', exam: E7, sub: MR, type: 'line', h: ['नामे (प्रकारानुसार)'], fmt: `नाम | ${NMN.join(' / ')}`, ex: ['शौर्य | भाववाचक नाम', 'सह्याद्री | विशेषनाम'], ask: 'एका शब्दाचा एकच प्रकार स्पष्ट असावा',
+    parse: line => { const [w, k] = bar(line, 2); return [w, oneOf(k, NMN, 'प्रकार')]; }, keys: e => [nk(e[0])], have: () => new Set(Object.values(B7().NAAMW7).flat().map(nk)),
+    show: e => `${e[0]} → ${e[1]}`, apply: e => B7().NAAMW7[e[1]].push(e[0]), count: () => Object.values(B7().NAAMW7).flat().length, list: () => Object.values(B7().NAAMW7).flat() });
+  const KVN = () => Object.keys(B7().KEVAL7);
+  K.push({ id: 's7Keval', exam: E7, sub: MR, type: 'line', h: ['केवलप्रयोगी अव्यये'], fmt: 'अव्यय! | हर्षदर्शक / शोकदर्शक / आश्चर्यदर्शक / प्रशंसादर्शक / संमतीदर्शक / विरोधदर्शक / तिरस्कारदर्शक / संबोधनदर्शक / मौनदर्शक', ex: ['शाब्बास! | प्रशंसादर्शक', 'अबब! | आश्चर्यदर्शक'], ask: 'जे अव्यय दोन प्रकारांत येऊ शकते (अहो, वा) ते देऊ नका',
+    parse: line => { const [w, k] = bar(line, 2); return [/!$/.test(w) ? w : w + '!', oneOf(k, KVN(), 'प्रकार')]; }, keys: e => [nk(e[0])], have: () => new Set(Object.values(B7().KEVAL7).flat().map(nk)),
+    show: e => `${e[0]} → ${e[1]}`, apply: e => B7().KEVAL7[e[1]].push(e[0]), count: () => Object.values(B7().KEVAL7).flat().length, list: () => Object.values(B7().KEVAL7).flat() });
+  tup({ id: 's7Sant', sub: MR, h: ['संतवचने'], bank: 'SANTQ7', n: 2, fmt: 'संतवचन (अभंग/ओवीची ओळ) | संतांचे नाव', ex: ['आनंदाचे डोही आनंद तरंग। | संत तुकाराम'], ask: 'प्रसिद्ध ओळी; संतांचे नाव "संत …" / "समर्थ रामदास" असे; खात्री असेल तेवढ्याच' });
+  const WRN = ['विनोदी लेखक', 'कवी', 'ग्रामीण कथाकार'];
+  K.push({ id: 's7Writer', exam: E7, sub: MR, type: 'line', h: ['साहित्यिक (प्रकारानुसार)'], fmt: `लेखकाचे नाव | ${WRN.join(' / ')}`, ex: ['पु. ल. देशपांडे | विनोदी लेखक', 'कुसुमाग्रज | कवी'], ask: 'ज्यांचा मुख्य साहित्यप्रकार स्पष्ट आहे तेच',
+    parse: line => { const [w, k] = bar(line, 2); return [w, oneOf(k, WRN, 'प्रकार')]; }, keys: e => [nk(e[0])], have: () => new Set(Object.values(B7().WRITER7).flat().map(nk)),
+    show: e => `${e[0]} → ${e[1]}`, apply: e => B7().WRITER7[e[1]].push(e[0]), count: () => Object.values(B7().WRITER7).flat().length, list: () => Object.values(B7().WRITER7).flat() });
+  tup({ id: 's7Jods', sub: MR, h: ['जोडशब्द'], bank: 'JODS7', n: 2, key: e => e[0] + e[1], fmt: 'पहिला शब्द | दुसरा शब्द', ex: ['कपडा | लत्ता', 'केर | कचरा'], ask: 'प्रचलित जोडशब्द (दोन्ही भाग मिळून एक अर्थ)' });
+  K.push({ id: 's7ProvM', exam: E7, sub: MR, type: 'line', h: ['म्हणींचा अर्थ'], fmt: 'म्हण | अर्थ   (समान अर्थाच्या दोन म्हणींना अगदी तोच अर्थ लिहा)', ex: ['खाण तशी माती | आई-वडिलांप्रमाणे मुले', 'बाप तसा बेटा | आई-वडिलांप्रमाणे मुले'], ask: 'प्रचलित म्हणी; समान अर्थाच्या म्हणींच्या जोड्या असल्यास उत्तम',
+    parse: line => bar(line, 2).slice(0, 2), keys: e => [nk(e[0])], have: () => new Set(B7().PROVM7.map(x => nk(x[0]))), show: e => `${e[0]} — ${e[1]}`,
+    apply: e => { const P = B7().PROVM7, same = P.find(x => nk(x[1]) === nk(e[1])); let g = 0; if (same) { if (!same[2]) { const ng = Math.max(0, ...P.map(x => x[2])) + 1; P.filter(x => nk(x[1]) === nk(e[1])).forEach(x => { x[2] = ng; }); } g = same[2]; } P.push([e[0], e[1], g]); },
+    count: () => B7().PROVM7.length, list: () => B7().PROVM7.map(x => x[0]) });
+  const VRN = ['स्वल्पविराम', 'अर्धविराम', 'पूर्णविराम', 'प्रश्नचिन्ह', 'उद्गारवाचक चिन्ह', 'संयोगचिन्ह', 'दुहेरी अवतरणचिन्ह', 'अपसारण चिन्ह'];
+  tup({ id: 's7Viram', sub: MR, h: ['राहिलेले विरामचिन्ह'], bank: 'VIRM7', n: 3, fmt: `एक चिन्ह नसलेले वाक्य | योग्य वाक्य | ${VRN.join(' / ')}`, ex: ['राजू इकडे ये. | राजू, इकडे ये. | स्वल्पविराम'], ask: 'वाक्यात फक्त एकच चिन्ह राहिलेले असावे',
+    make: ([x, ok, k]) => { if (nk(x) !== nk(ok)) throw 'दोन्ही वाक्यांतील शब्द सारखे हवेत'; return [x, ok, oneOf(k, VRN, 'चिन्ह')]; } });
+  word7({ id: 's7VarnW', sub: MR, h: ['वर्ण मोजणी शब्द'], bank: 'VARNW7', fmt: 'शब्द (एका ओळीत एक; अनुस्वार, विसर्ग, ज्ञ, ऱ्य नसलेला)', ex: ['परिश्रम', 'विद्यालय'], ask: 'जोडाक्षरे असलेले 3 ते 6 अक्षरी शब्द',
+    valid: w => { if (/[ंःँॅ]|ज्ञ|ऱ/.test(w)) throw 'अनुस्वार / विसर्ग / ज्ञ / ऱ नसलेला शब्द हवा'; } });
+  word7({ id: 's7JodW', sub: MR, h: ['जोडाक्षर मोजणी शब्द'], bank: 'JODW7', fmt: 'शब्द (एका ओळीत एक)', ex: ['राष्ट्रप्रेम', 'कमळ'], ask: 'काहींमध्ये 0, काहींमध्ये 1, काहींमध्ये 2 जोडाक्षरे; र्‍ऋ सारखी रूपे नको',
+    valid: w => { if (/र्ऋ/.test(w)) throw 'र्ऋ नको'; } });
+
   K.forEach(k => { k.exam = k.exam || '4'; });
   const byHead = { 4: new Map(), 7: new Map() }; K.forEach(k => [k.id, ...k.h].forEach(h => byHead[k.exam].set(nk(h), k)));
   const kindOf = id => K.find(k => k.id === id);
