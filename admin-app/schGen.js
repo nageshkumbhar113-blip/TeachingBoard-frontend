@@ -961,7 +961,7 @@
   } };
   const rp = v => `₹${(v / 100).toFixed(2)}`;
   T.rupee = { name: 'रुपये-पैसे', gen(R) {
-    if (R.r() < 0.4) { const r = R.ri(10, 99), p = R.ri(1, 9); return mk(R, { q: ln(`${W[Math.min(r, 30)] && r <= 30 ? W[r] : r} रुपये ${W[p]} पैसे ही रक्कम दशांशात कशी लिहाल?`, `How will you write ${r <= 30 ? WE[r] : r} rupees ${WE[p]} paise in decimal form?`), a: `₹${r}.0${p}`, w: [`₹${r}.${p}`, `₹${r}.${p}0`, `₹${r}.00${p}`], steps: [ln('100 पैसे = 1 रुपया', '100 paise = 1 rupee'), ln(`${p} पैसे = 0.0${p} रुपया → ₹${r}.0${p}`, `${p} paise = 0.0${p} rupee → ₹${r}.0${p}`)] }); }
+    if (R.r() < 0.4) { const r = R.ri(10, 99), p = R.ri(1, 9); return mk(R, { q: ln(`${W[Math.min(r, 30)] && r <= 30 ? W[r] : r} रुपये ${W[p]} पैसे ही रक्कम दशांशात कशी लिहाल?`, `How will you write ${r <= 30 ? WE[r] : r} rupees ${WE[p]} paise in decimal form?`), a: `₹${r}.0${p}`, w: [`₹${r}.${p}`, `₹${r}.${p}${p}`, `₹${r}.00${p}`, `₹${r + 1}.0${p}`], steps: [ln('100 पैसे = 1 रुपया', '100 paise = 1 rupee'), ln(`${p} पैसे = 0.0${p} रुपया → ₹${r}.0${p}`, `${p} paise = 0.0${p} rupee → ₹${r}.0${p}`)] }); }
     const p1 = R.ri(5, 25) * 100 + R.pick([25, 50, 75]), n1 = R.ri(2, 5), p2 = R.ri(2, 9) * 100 + R.pick([25, 50, 75]), n2 = R.ri(2, 6), tot = p1 * n1 + p2 * n2;
     return mk(R, { q: ln(`${rp(p1)} या दराने ${n1} पेन आणि ${rp(p2)} या दराने ${n2} पेन्सिली घेतल्या. एकूण किती रुपये खर्च झाले?`, `${n1} pens at ${rp(p1)} each and ${n2} pencils at ${rp(p2)} each were bought. How much money was spent in all?`), a: tot, fmt: rp, w: [p1 + p2, p1 * n2 + p2 * n1, tot + 100, tot - 25], steps: [`${n1} × ${rp(p1)} = ${rp(p1 * n1)}`, `${n2} × ${rp(p2)} = ${rp(p2 * n2)}`, ln(`एकूण = ${rp(tot)}`, `Total = ${rp(tot)}`)] });
   } };
@@ -1859,6 +1859,6 @@ ${b.q.q}`, options: o, fig: a.q.fig || b.q.fig, lang: 'semi' } });
     });
     render();
   }
-  return { EXAMS, GROUPS: S.GROUPS, generate, plan, balanceAnswers, explText, svgToPng, toBankQuestions, mountPanel };
+  return { EXAMS, GROUPS: S.GROUPS, generate, plan, balanceAnswers, explText, devAny, svgToPng, toBankQuestions, mountPanel };
 })();
 window.SCHGEN = SCHGEN;
