@@ -2166,6 +2166,8 @@
   add(4, 'बुद्धिमत्ता', 'आकृती मोजणी', 'angleCount');
   // 🔷 आकृतिबंध: its own lesson in 4थी गणित (official syllabus part, 8%)
   S.EN_TYPES.add('patternPair');
+  // 7वी गणित व बुद्धिमत्ता (sch7.js, LNG) — English since 2026-12-02; m7mr* = मराठी विषय
+  Object.keys(S.T).filter(k => /^(m7|r7)/.test(k) && !/^m7mr/.test(k)).forEach(k => S.EN_TYPES.add(k));
   // the English subject is English already (same questions for every medium) → offered when the Admin picks English
   for (const ex of Object.keys(S.GROUPS)) for (const [, ks] of (S.GROUPS[ex]['English'] || [])) ks.forEach(k => S.EN_TYPES.add(k));
   { const g = S.GROUPS[4] && S.GROUPS[4]['गणित']; if (g && !g.some(([l]) => l === 'आकृतिबंध')) g.push(['आकृतिबंध', ['patternPair']]); }
