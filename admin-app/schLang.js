@@ -666,19 +666,155 @@
     ['वाक्प्रचार, म्हणी, अलंकारिक शब्द', ['mrIdiom', 'mrProverb', 'mrAlank']],
     ['प्राणी, दिनविशेष', ['mrAnimal', 'mrDay']],
   ];
+  /* ───────────── English as first language (English-medium 4th, 2026 paper 0501 Q1–25) — owner 2026-12-02 ───────────── */
+  const PRON_FILL = [['Rita and I went to the market. _____ bought vegetables.', 'We', ['They', 'She', 'He'], 'Rita and I = we'],
+    ['Sohan and Meena are my friends. _____ live near my house.', 'They', ['We', 'He', 'She'], 'Sohan and Meena = they'],
+    ['My mother is a doctor. _____ works in a hospital.', 'She', ['He', 'It', 'They'], 'mother = she'],
+    ['Look at that dog! _____ is wagging its tail.', 'It', ['He', 'She', 'They'], 'an animal or a thing = it'],
+    ['Ravi is my brother. _____ is ten years old.', 'He', ['She', 'It', 'We'], 'Ravi = he'],
+    ['You and Asha are in the same class. _____ sit together.', 'You', ['We', 'They', 'She'], 'you and Asha = you'],
+    ['The teacher called Amit and me. She gave _____ a book each.', 'us', ['we', 'them', 'our'], 'Amit and me = us (after a verb)'],
+    ['This pen belongs to Neha. It is _____.', 'hers', ['her', 'she', 'his'], 'belongs to her = hers'],
+    ['These bags belong to my sister and me. They are _____.', 'ours', ['our', 'us', 'we'], 'belong to us = ours'],
+    ['The boys lost _____ ball in the garden.', 'their', ['them', 'they', 'there'], 'belonging to the boys = their'],
+    ['I hurt _____ while playing.', 'myself', ['me', 'mine', 'my'], 'the same person = myself'],
+    ['Seema made the cake _____.', 'herself', ['her', 'hers', 'she'], 'the same person = herself']];
+  def('enPronoun', 'Pronouns (fill in the blank)', (R) => {
+    const [s, a, w, why] = R.pick(PRON_FILL);
+    return mk(R, { q: `Fill in the blank with the correct option.\n${s}`, a, w, steps: [why, s.replace('_____', a), 'Trick: first find who or what the blank stands for — one or many, boy or girl, a thing'] });
+  });
+  const POS = { noun: ['table', 'river', 'teacher', 'garden', 'pencil', 'village', 'apple', 'doctor', 'window', 'mountain', 'school', 'bird'],
+    adjective: ['red', 'beautiful', 'angry', 'tall', 'happy', 'soft', 'brave', 'tiny', 'clever', 'sweet', 'cold', 'empty'],
+    verb: ['run', 'write', 'sing', 'jump', 'eat', 'climb', 'read', 'swim', 'speak', 'build', 'carry', 'draw'],
+    adverb: ['quickly', 'slowly', 'loudly', 'softly', 'happily', 'carefully', 'bravely', 'early', 'neatly', 'gently'] };
+  const POSN = Object.keys(POS), anA = w => (/^[aeiou]/.test(w) ? 'an ' : 'a ') + w;
+  def('enPos', 'Odd man out (naming / describing / doing words)', (R, L) => {
+    const [g, o] = R.shuffle(L === 1 ? ['noun', 'adjective', 'verb'] : POSN).slice(0, 2), three = R.shuffle(POS[g]).slice(0, 3), odd = R.pick(POS[o]);
+    return mk(R, { q: 'Pick out the odd man out from the given options.', a: odd, w: three, steps: [`${three.join(', ')} — each is ${anA(g)}.`, `'${odd}' is ${anA(o)}.`, 'Trick: ask of each word — is it a name (noun), does it describe (adjective), is it an action (verb) or does it tell how (adverb)?'] });
+  });
+  const ADV_FILL = [['The train arrived _____.', 'late', ['later', 'latest', 'lately'], 'came after the right time = late'],
+    ['Have you seen any good films _____?', 'lately', ['late', 'later', 'latest'], 'in the recent days = lately'],
+    ['Please speak _____; the baby is sleeping.', 'softly', ['soft', 'softer', 'softness'], 'how to speak → adverb: softly'],
+    ['The tortoise walked _____.', 'slowly', ['slow', 'slower', 'slowness'], 'how it walked → adverb: slowly'],
+    ['Riya writes very _____.', 'neatly', ['neat', 'neater', 'neatness'], 'how she writes → adverb: neatly'],
+    ['He ran _____ to catch the bus.', 'fast', ['fastly', 'faster', 'fasten'], "'fast' is both an adjective and an adverb — there is no 'fastly'"],
+    ['She works very _____.', 'hard', ['hardly', 'harder', 'hardness'], "works with effort = hard ('hardly' means almost not)"],
+    ['The sun rises _____ in summer.', 'early', ['earlier', 'earliest', 'earlily'], "'early' is already an adverb"],
+    ['Raj is the _____ boy in our class.', 'tallest', ['taller', 'tall', 'most tall'], "comparing with all → '-est'"],
+    ['An elephant is _____ than a horse.', 'bigger', ['big', 'biggest', 'more big'], "comparing two → '-er' + than"],
+    ['This is the _____ book I have ever read.', 'best', ['better', 'good', 'goodest'], 'good → better → best'],
+    ['My bag is _____ than yours.', 'heavier', ['heavy', 'heaviest', 'more heavy'], 'heavy → heavier (y → ier)']];
+  def('enAdverb', 'Adverbs and degrees of comparison', (R) => {
+    const [s, a, w, why] = R.pick(ADV_FILL);
+    return mk(R, { q: `Fill in the blank with the correct option.\n${s}`, a, w, steps: [why, s.replace('_____', a), "Trick: 'than' → -er; 'the … of all' → -est; how something is done → -ly (but fast, hard, early stay as they are)"] });
+  });
+  const COLL = [['lions', 'pride'], ['sheep', 'flock'], ['cows', 'herd'], ['monkeys', 'troop'], ['bees', 'swarm'], ['fish', 'shoal'], ['wolves', 'pack'], ['grapes', 'bunch'], ['flowers', 'bouquet'],
+    ['soldiers', 'army'], ['ships', 'fleet'], ['stars', 'galaxy'], ['books', 'library'], ['singers', 'choir'], ['players', 'team'], ['keys', 'bunch'], ['puppies', 'litter'], ['birds', 'flock'], ['elephants', 'herd'], ['students', 'class']];
+  def('enCollective', 'Collective nouns', (R) => {
+    const i = R.ri(0, COLL.length - 1), [p, c] = COLL[i], w = [...new Set(others(R, COLL, i, 12).map(x => x[1]))].filter(x => x !== c);
+    return mk(R, { q: `Fill in the blank with a suitable collective noun.\nWe saw a _____ of ${p}.`, a: c, w, steps: [`a ${c} of ${p}`, 'Trick: learn them in pairs — a pride of lions, a flock of sheep, a herd of cows, a troop of monkeys, a swarm of bees'] });
+  });
+  const ANAG = [['CHEAP', 'PEACH', 'fruit'], ['LEMON', 'MELON', 'fruit'], ['RAPES', 'PEARS', 'fruit'], ['MILE', 'LIME', 'fruit'], ['GRANE', 'RANGE', 'word for a line of mountains'], ['BREAD', 'BEARD', 'part of a face'],
+    ['TEA', 'EAT', 'action word'], ['STOP', 'POTS', 'kitchen thing'], ['LOOP', 'POOL', 'place to swim'], ['RATS', 'STAR', 'thing in the sky'], ['ACT', 'CAT', 'animal'],
+    ['SMILE', 'LIMES', 'fruit'], ['ARM', 'RAM', 'animal'], ['WOLF', 'FOWL', 'bird'], ['EARTH', 'HEART', 'part of the body'], ['LISTEN', 'SILENT', 'word meaning quiet']];
+  def('enAnagram', 'Rearrange letters to make a word', (R) => {
+    const [g, a, cat] = R.pick(ANAG), mix = () => R.shuffle([...a]).join(''), w = [];
+    for (let k = 0; w.length < 5 && k < 40; k++) { const x = mix(); if (x !== a && x !== g && !w.includes(x)) w.push(x); }
+    return mk(R, { q: `Rearrange the letters of the word '${g}' to make the name of a ${cat}.`, a, w, steps: [`${g} → ${a}`, 'Trick: every letter must be used once — check the options letter by letter and choose the one that is a real word'] });
+  });
+  const ALPHA_SETS = [['Penguin', 'Peacock', 'Pelican', 'Parrot'], ['Mango', 'Melon', 'Mulberry', 'Mint'], ['Table', 'Tiger', 'Tomato', 'Turtle'], ['Brush', 'Bread', 'Brick', 'Brown'], ['Candle', 'Camel', 'Carrot', 'Cactus'],
+    ['Sunday', 'Saturday', 'September', 'Summer'], ['Rabbit', 'Radish', 'Rainbow', 'Racket'], ['Glass', 'Globe', 'Glue', 'Glove'], ['Stone', 'Stamp', 'Story', 'Student'], ['Dance', 'Danger', 'Daisy', 'Dairy']];
+  const ORD4 = ['first', 'second', 'third', 'fourth'];
+  def('enAlpha', 'Alphabetical order', (R, L) => {
+    const set = R.pick(ALPHA_SETS), sorted = set.slice().sort(), k = L === 1 ? R.ri(0, 3) : R.ri(1, 2);
+    return mk(R, { q: `Choose the word that is alphabetically ${ORD4[k]} in the given words.`, a: sorted[k], w: set.filter(x => x !== sorted[k]), steps: [`In ABC order: ${sorted.join(', ')}`, `${ORD4[k]} → ${sorted[k]}`, 'Trick: when the first letters are the same, compare the second letters, then the third…'] });
+  });
+  const STORY = [
+    ['One morning, a puppy was stuck in a drain outside the school gate. Students gathered around but no one knew what to do. Rohan quickly brought a long stick and gently pulled the puppy out. Everyone cheered and thanked him for his quick thinking.',
+      'Rohan saves a puppy.', ['The lost bag.', 'A trip to the beach.', 'The angry Rohan.'], 'The puppy wagged its tail and followed Rohan.', ['The puppy attacked the students.', 'The puppy ran away angrily.', 'Rohan threw the puppy again.']],
+    ['Meera found a purse on the bench in the park. It had money and a card with a phone number. She called the number. An old man came running, took his purse and blessed her. Meera felt very happy.',
+      'The honest girl.', ['A day at the zoo.', 'The lost puppy.', 'Meera buys a toy.'], 'Meera told her mother the whole story that evening.', ['Meera kept the money for herself.', 'The old man scolded Meera.', 'Meera threw the purse away.']],
+    ['A thirsty crow looked for water everywhere. At last it found a pot with a little water at the bottom. It dropped small stones into the pot one by one. The water came up and the crow drank it happily.',
+      'The clever crow.', ['The lazy crow.', 'A pot of gold.', 'The rainy day.'], 'Then the crow flew away to its nest.', ['The crow broke the pot in anger.', 'The pot was full of milk.', 'The crow could never drink the water.']],
+    ['Arjun planted a small mango tree in his garden. He watered it every day and kept the goats away. Years later, the tree gave sweet mangoes. Arjun shared them with all his neighbours.',
+      "Arjun's mango tree.", ['The broken swing.', 'A trip to the market.', 'The angry goat.'], 'The neighbours thanked Arjun for the sweet fruit.', ['The tree fell down the next day.', 'Arjun cut the tree for wood.', 'The goats ate all the mangoes on the tree.']],
+    ['It was raining heavily. Little Tina had no umbrella. Her friend Sara shared her umbrella and walked her home. Tina\'s mother gave Sara hot tea and thanked her.',
+      'A friend in need.', ['The sunny picnic.', 'Tina loses her bag.', 'The big umbrella shop.'], 'From that day Tina and Sara became best friends.', ['Sara never spoke to Tina again.', 'Tina threw away the umbrella.', 'The rain made Sara angry with Tina.']]];
+  def('enStory', 'Story: title and what comes next', (R) => {
+    const [st, title, wt, next, wn] = R.pick(STORY), askNext = R.r() < 0.5;
+    if (askNext) return mk(R, { q: `Read the story and select the most appropriate option.\n${st}\nWhich sentence can follow the story?`, a: next, w: wn, steps: [`Answer: ${next}`, 'Trick: the next sentence must go with the mood and the people of the story — a happy ending stays happy'] });
+    return mk(R, { q: `Read the story and select the most appropriate option.\n${st}\nThe best title for the above story is`, a: title, w: wt, steps: [`Answer: ${title}`, 'Trick: a good title tells the main idea in a few words — who did what'] });
+  });
+  const CONTR = [['I am not', "I'm not", ["I amn't", 'I not', 'Im not']], ['do not', "don't", ["do'nt", 'dont', "don'ot"]], ['cannot', "can't", ["cann't", "ca'nt", 'cant']], ['it is', "it's", ["its'", 'its', "i'ts"]],
+    ['they are', "they're", ["their", "they'ar", "the're"]], ['we will', "we'll", ["we'ill", 'well', "w'ell"]], ['she has', "she's", ["shes'", "sh'es", 'shes']], ['does not', "doesn't", ["does'nt", 'doesnt', "dosen't"]],
+    ['I have', "I've", ["I'have", 'Ive', "I'hv"]], ['you are', "you're", ["your", "you'ar", "yo're"]], ['will not', "won't", ["willn't", "will'nt", 'wont']], ['let us', "let's", ["lets'", 'lets', "le'ts"]]];
+  def('enContraction', 'Short (contracted) forms', (R) => {
+    const [f, a, w] = R.pick(CONTR);
+    return mk(R, { q: `Choose the correct contracted (short) form of '${f}'.`, a, w, steps: [`${f} → ${a}`, "Trick: the apostrophe (') sits where the letters are left out — do not → don't (the o of not goes); will not → won't is special"] });
+  });
+  const PUZ = ['SUNSHINE', 'BUTTERFLY', 'ELEPHANT', 'TEACHER', 'RAINBOW', 'PENCIL', 'GARDEN', 'MONKEY', 'WINDOW', 'BASKET', 'FLOWER', 'KITCHEN', 'BICYCLE', 'PICTURE'];
+  def('enMissing', 'Missing letters in a word', (R) => {
+    const w = R.pick(PUZ), i = 0, j = R.ri(2, w.length - 2), a = `${w[i]}, ${w[j]}`, shown = [...w].map((c, k) => k === i || k === j ? '_' : c).join(' ');
+    const L2 = 'ABCDEFGHIKLMNOPRSTUW', ws = [];
+    for (let k = 0; ws.length < 5 && k < 50; k++) { const x = `${R.pick([w[i], ...L2])}, ${R.pick([w[j], ...L2])}`; if (x !== a && !ws.includes(x)) ws.push(x); }
+    return mk(R, { q: `Choose the option that correctly completes the word puzzle.\n${shown}`, a, w: ws, steps: [`The word is ${w}.`, `Missing letters: ${a}`, 'Trick: read the letters you can see aloud and guess the word first — then pick the letters'] });
+  });
+  const ASSOC = [['Hospital', ['nurse', 'injection'], ['hammer', 'oven']], ['School', ['teacher', 'blackboard'], ['tractor', 'scissors']], ['Farm', ['tractor', 'plough'], ['stethoscope', 'chalk']],
+    ['Kitchen', ['stove', 'spoon'], ['stethoscope', 'pillow']], ['Post office', ['stamp', 'letter'], ['needle', 'bat']], ['Garden', ['flowers', 'watering can'], ['oven', 'ticket']],
+    ['Railway station', ['ticket', 'platform'], ['blackboard', 'plough']], ['Library', ['books', 'silence'], ['spoon', 'injection']]];
+  def('enAssoc', 'Words that go with a place', (R) => {
+    const [pl, ok, bad] = R.pick(ASSOC), items = R.shuffle([...ok.map(x => [x, 1]), ...bad.map(x => [x, 0])]), lab = ['a', 'b', 'c', 'd'];
+    const good = items.map((x, k) => x[1] ? lab[k] : null).filter(Boolean).join(', '), all = [[0, 1], [0, 2], [0, 3], [1, 2], [1, 3], [2, 3], [0, 1, 2], [1, 2, 3]].map(c => c.map(k => lab[k]).join(', '));
+    return mk(R, { q: `Choose the correct option related to the word '${pl}'.\n${items.map((x, k) => `(${lab[k]}) ${x[0]}`).join('   ')}`, a: good, w: R.shuffle(all.filter(x => x !== good)), steps: [`${ok.join(' and ')} are found at a ${pl.toLowerCase()}.`, 'Trick: imagine the place and ask of each word — would I see it there?'] });
+  });
+  const HOMO = [['The boy hurt the _____ of his foot while playing.', 'sole', ['soul', 'sail', 'sale']], ['We will _____ the boat on the river.', 'sail', ['sale', 'sole', 'seal']], ['There is a big _____ in the shop today.', 'sale', ['sail', 'cell', 'sell']],
+    ['I can _____ the birds singing.', 'hear', ['here', 'hair', 'heir']], ['Please come _____ and sit down.', 'here', ['hear', 'hare', 'hair']], ['The _____ is shining brightly.', 'sun', ['son', 'soon', 'sin']],
+    ['Her _____ is a doctor.', 'son', ['sun', 'sone', 'sin']], ['I ate a _____ of cake.', 'piece', ['peace', 'peas', 'pies']], ['We want _____ in the world.', 'peace', ['piece', 'pace', 'peas']],
+    ['A _____ has seven days.', 'week', ['weak', 'wick', 'wake']], ['The old man is very _____.', 'weak', ['week', 'weke', 'wick']], ['The wind _____ the leaves away.', 'blew', ['blue', 'blow', 'blo']]];
+  def('enHomophone', 'Words that sound alike', (R) => {
+    const [s, a, w] = R.pick(HOMO);
+    return mk(R, { q: `Fill in the blank with the correct alternative.\n${s}`, a, w, steps: [s.replace('_____', a), 'Trick: these words sound the same but mean different things — read the whole sentence for the meaning'] });
+  });
+  const SUFF = [['The sky was without a cloud.', 'without a cloud', 'cloudless', ['cloudful', 'cloudly', 'uncloud']], ['He is full of care while crossing the road.', 'full of care', 'careful', ['careless', 'carely', 'uncare']],
+    ['The child was without fear.', 'without fear', 'fearless', ['fearful', 'unfear', 'fearly']], ['She was full of joy.', 'full of joy', 'joyful', ['joyless', 'enjoy', 'joyly']],
+    ['The man had no home.', 'had no home', 'homeless', ['homeful', 'unhome', 'homely']], ['The garden is full of colour.', 'full of colour', 'colourful', ['colourless', 'uncolour', 'colourly']],
+    ['This old pen is of no use.', 'of no use', 'useless', ['useful', 'unuse', 'usely']], ['The dog was full of help.', 'full of help', 'helpful', ['helpless', 'unhelp', 'helply']],
+    ['The water is not clean.', 'not clean', 'unclean', ['cleanless', 'cleanful', 'discleaned']], ['The baby is not happy.', 'not happy', 'unhappy', ['happyless', 'dishappy', 'happiful']]];
+  def('enSuffix', 'Word making (-less, -ful, un-)', (R) => {
+    const [s, part, a, w] = R.pick(SUFF);
+    return mk(R, { q: `Pick out the correct one word for the words in quotes.\n${s.replace(part, '"' + part + '"')}`, a, w, steps: [`${part} = ${a}`, "Trick: -less = without, -ful = full of, un- = not"] });
+  });
+  const ONES = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'], ORDS = ['', 'first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth'], TENS = { 2: 'twenty', 3: 'thirty', 4: 'forty', 5: 'fifty' };
+  def('enOrdSpell', 'Spelling of ordinal numbers', (R) => {
+    const n = R.ri(21, 59), t = Math.floor(n / 10), u = n % 10;
+    if (!u) return null;
+    const a = `${TENS[t][0].toUpperCase() + TENS[t].slice(1)} - ${ORDS[u]}`, T2 = TENS[t][0].toUpperCase() + TENS[t].slice(1);
+    const w = [`${T2} - ${ONES[u]}th`, `${T2.replace(/y$/, 'ie')} - ${ORDS[u]}`, `${T2.replace(/ty$/, 'thy')} - ${ORDS[u]}`, `${T2} - ${ORDS[u].replace(/th$/, 'eth')}`, `${T2} - ${ONES[u]}`];
+    return mk(R, { q: `Identify the correct ordinal number for ${n}.`, a, w, steps: [`${n} → ${a}`, 'Trick: only the last word changes — one → first, two → second, three → third, the rest add -th (five → fifth, nine → ninth)'] });
+  });
+  const PLUW = [['mango', 'mangoes'], ['potato', 'potatoes'], ['hero', 'heroes'], ['tomato', 'tomatoes'], ['photo', 'photos'], ['piano', 'pianos'], ['radio', 'radios'], ['zoo', 'zoos'], ['leaf', 'leaves'], ['knife', 'knives'], ['roof', 'roofs'], ['child', 'children'], ['mouse', 'mice'], ['tooth', 'teeth'], ['baby', 'babies'], ['day', 'days']];
+  const PLUBAD = { photo: 'photoes', piano: 'pianoes', radio: 'radioes', zoo: 'zooes', roof: 'rooves', day: 'daies', baby: 'babys', leaf: 'leafs', knife: 'knifes', child: 'childs', mouse: 'mouses', tooth: 'tooths', mango: 'mangos2', potato: 'potatos', hero: 'heros', tomato: 'tomatos' };
+  def('enPluralPair', 'Wrong plural pair', (R) => {
+    const pick = R.shuffle(PLUW).slice(0, 4), bad = pick[0], wrong = `${bad[0]} - ${PLUBAD[bad[0]]}`;
+    if (/2$/.test(PLUBAD[bad[0]])) return null;
+    return mk(R, { q: 'Choose the wrong pair from the following.', a: wrong, w: pick.slice(1).map(p => `${p[0]} - ${p[1]}`), steps: [`${bad[0]} → ${bad[1]} (not ${PLUBAD[bad[0]]})`, 'Trick: mango, potato, tomato, hero take -es; photo, piano, radio, zoo take only -s; f/fe → ves (but roof → roofs)'] });
+  });
+
   S.GROUPS[4]['English'] = [
     ['Passage, poem, conversation, notice', ['enPassage', 'enPoem', 'enDialog', 'enAd']],
     ['Words', ['enOpp', 'enRhyme', 'enHidden', 'enGroup', 'enAnalogy', 'enRiddle', 'enJumble']],
     ['Spelling and punctuation', ['enSpell', 'enPunct']],
     ['Grammar', ['enPrep', 'enArticle', 'enTense', 'enPlural', 'enGender']],
     ['Everyday English', ['enOrdinal', 'enClock', 'enExpr']],
+    ['English medium (first language)', ['enPronoun', 'enPos', 'enAdverb', 'enCollective', 'enAnagram', 'enAlpha', 'enStory', 'enContraction', 'enMissing', 'enAssoc', 'enHomophone', 'enSuffix', 'enOrdSpell', 'enPluralPair']],
   ];
   // 2021–2024 papers: about 12 of 25 questions are on a passage / poem / conversation / advertisement
   Object.assign(S.WEIGHT, {
     mrPassage: 6, mrPoem: 3, mrDialog: 3, mrAd: 3, mrSyn: 1, mrNotSyn: 1, mrAnt: 1, mrOneWord: 1, mrMulti: 1, mrLoan: 1, mrJod: 1, mrSpell: 2, mrOrder: 1, mrJumble: 1,
     mrGender: 1, mrNumber: 1, mrTense: 1, mrPron: 1, mrAdj: 1, mrPunct: 1, mrIdiom: 2, mrProverb: 1, mrAlank: 1, mrAnimal: 1, mrDay: 1,
     enPassage: 4, enPoem: 1, enDialog: 2, enAd: 2, enOpp: 1, enRhyme: 1, enHidden: 1, enGroup: 1, enAnalogy: 1, enRiddle: 1, enJumble: 1, enSpell: 1, enPunct: 3,
-    enPrep: 1, enArticle: 1, enTense: 1, enPlural: 1, enGender: 1, enOrdinal: 2, enClock: 1, enExpr: 2 });
+    enPrep: 1, enArticle: 1, enTense: 1, enPlural: 1, enGender: 1, enOrdinal: 2, enClock: 1, enExpr: 2,
+    enPronoun: 1, enPos: 1, enAdverb: 1, enCollective: 1, enAnagram: 1, enAlpha: 1, enStory: 2, enContraction: 1, enMissing: 1, enAssoc: 1, enHomophone: 1, enSuffix: 1, enOrdSpell: 1, enPluralPair: 1 });
   S.PAPER_N = { 'मराठी': 25, 'English': 25 };
   // every bank, so 📚 साठा (schStock.js) can add the admin's entries
   S.LANG_B = { SYN, ANT, ONEWORD, MULTI, LOAN, JOD, SPELL_MR, ORDER_MR, JUMBLE_MR, JUMBLE3, GEN, NEUT, NUM, TENSE, PRON_S, ADJ_S, PUNCT_S, IDIOM, IDIOM_FILL, PROV, PROV_MEAN, ALANK, PILU, VOICE, HOME, DINA,

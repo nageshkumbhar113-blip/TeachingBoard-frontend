@@ -1458,7 +1458,7 @@ const SCHGEN = (() => {
     if (!langOk(key)) return null;
     const it = makeOne0(exam, sub, key, L, R);
     if (it && LANG === 'en') for (let x = it; x; x = x.next) x.q.lang = 'en';
-    return it && LANG === 'mrd' ? toDevItem(it) : it;
+    return it && LANG === 'mrd' && sub !== 'English' ? toDevItem(it) : it;   // the English subject keeps 1 2 3 in every medium
   }
   function makeOne0(exam, sub, key, L, R) {
     const lesson = lessonOf(exam, sub, key);
