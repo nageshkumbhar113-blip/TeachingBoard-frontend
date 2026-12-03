@@ -5,7 +5,7 @@
 // 4) Test 1–4 fingerprints compared with the RELEASED pack: a changed Test stops the build (teachers' videos
 //    are made on them) unless the owner accepts it by name (--accept=<key> or --accept=all)
 // Nothing goes live here: release.cjs signs the manifest; the website push makes it public.
-const { fs, path, ROOT, PACKS, HISTORY, FILES, API_VERSION, sha256, readJson } = require('./common.cjs');
+const { fs, path, ROOT, PACKS, HISTORY, FILES, API_VERSION, sha256, readJson, lock, unlock } = require('./common.cjs');
 const { execFileSync } = require('child_process');
 const arg = n => (process.argv.find(a => a.startsWith(`--${n}=`)) || '').split('=').slice(1).join('=');
 const has = n => process.argv.includes(`--${n}`);
@@ -22,11 +22,13 @@ const FPDIR = path.join(__dirname, 'fp');
   // 2) bundle
   const d = new Date(), day = `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
   fs.mkdirSync(PACKS, { recursive: true }); fs.mkdirSync(FPDIR, { recursive: true });
-  let n = 1; while (fs.existsSync(path.join(PACKS, `engine-${day}-${n}.js`))) n++;
-  const version = `${day}-${n}`, file = `packs/engine-${version}.js`;
+  let n = 1; while (fs.existsSync(path.join(PACKS, `engine-${day}-${n}.js`)) || fs.existsSync(path.join(PACKS, `engine-${day}-${n}.enc`))) n++;
+  const version = `${day}-${n}`, file = `packs/engine-${version}.enc`;
   const parts = FILES.map(f => `\n/* ── ${path.basename(f)} ── */\n` + fs.readFileSync(f, 'utf8'));
-  const code = `/* NKs EduOrbit question engine pack ${version} (apiVersion ${API_VERSION}) — made by tools/engine-pack/build.cjs; do not edit */\n` +
-    `(function () {\nwindow.ENGINE_PACK_VERSION = ${JSON.stringify(version)};\n${parts.join('\n')}\n})();\n`;
+  const plain = `(function () {\nwindow.ENGINE_PACK_VERSION = ${JSON.stringify(version)};\n${parts.join('\n')}\n})();\n`;
+  // 🔒 minified (no comments, short local names) — what is tested below is exactly what ships
+  const { minify } = require(path.join(__dirname, 'node_modules/terser'));
+  const code = (await minify(plain, { compress: false, mangle: true, format: { comments: false } })).code;
   const tmp = path.join(PACKS, `.engine-${version}.tmp.js`); fs.writeFileSync(tmp, code);
 
   // 3) the built file alone, in a browser
@@ -68,15 +70,18 @@ const FPDIR = path.join(__dirname, 'fp');
     if (bad.length) { console.log('BUILD STOPPED — these Test 1–4 changed (videos may not match):\n' + bad.slice(0, 40).map(k => '  ' + k + (r.fp[k] ? '' : '  (gone: lesson renamed / removed?)')).join('\n') + (bad.length > 40 ? `\n  … ${bad.length - 40} more` : '') + '\nIf this is on purpose: --accept=<key>,<key> (or --accept=all)'); process.exit(1); }
   } else console.log('no released pack yet — fingerprints become the first baseline at release');
 
-  const buf = Buffer.from(code), meta = { version, apiVersion: API_VERSION, minApp, file, sha256: sha256(buf), size: buf.length, builtAt: new Date().toISOString(), fingerprints: r.fp };
-  fs.writeFileSync(path.join(PACKS, `engine-${version}.js`), buf);
+  // 🔒 locked: AES-256-GCM; the check that it opens back to the tested code
+  const locked = lock(code); if (unlock(locked) !== code) { console.log('BUILD FAIL: the lock does not open'); process.exit(1); }
+  const buf = Buffer.from(locked), meta = { version, apiVersion: API_VERSION, minApp, file, sha256: sha256(buf), size: buf.length, builtAt: new Date().toISOString(), fingerprints: r.fp };
+  fs.writeFileSync(path.join(PACKS, `engine-${version}.enc`), buf);
   fs.writeFileSync(path.join(FPDIR, `${version}.json`), JSON.stringify(meta, null, 1));
   // --bundle: this pack also becomes the app's own copy (student-app/engine/, goes into the next AAB)
   if (has('bundle')) {
     const BD = path.join(ROOT, 'student-app', 'engine'); fs.mkdirSync(BD, { recursive: true });
-    fs.writeFileSync(path.join(BD, 'engine-bundled.js'), buf);
+    fs.writeFileSync(path.join(BD, 'engine-bundled.enc'), buf);
+    try { fs.unlinkSync(path.join(BD, 'engine-bundled.js')); } catch { /* none */ }   // never an open copy in the app
     fs.writeFileSync(path.join(BD, 'bundled.json'), JSON.stringify({ version, sha256: meta.sha256, size: buf.length, builtAt: meta.builtAt }, null, 1) + '\n');
-    console.log('app copy → student-app/engine/engine-bundled.js');
+    console.log('app copy → student-app/engine/engine-bundled.enc (locked)');
   }
-  console.log(`BUILT ${file}  ${(buf.length / 1024).toFixed(0)} KB  sha256 ${meta.sha256.slice(0, 16)}…\nnext: node tools/engine-pack/release.cjs ${version}`);
+  console.log(`BUILT ${file}  ${(plain.length / 1024).toFixed(0)} KB → minified ${(code.length / 1024).toFixed(0)} KB → locked ${(buf.length / 1024).toFixed(0)} KB  sha256 ${meta.sha256.slice(0, 16)}…\nnext: node tools/engine-pack/release.cjs ${version}`);
 })().catch(e => { console.error(e); process.exit(1); });

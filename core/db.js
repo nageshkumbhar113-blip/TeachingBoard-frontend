@@ -674,7 +674,7 @@ const DB = (() => {
     const quizzesToUnlink   = quizzes.filter(q => _cleanText(q.batch || '').toLowerCase() === cleanName);
     await Promise.all([
       ...questionsToUnlink.map(q => _put('questions', { ...q, batch: '' })),
-      ...quizzesToUnlink.map(q => _put('quizzes', { ...q, batch: '' })),
+      ...quizzesToUnlink.map(async q => _put('quizzes', await _sealQuiz({ ...q, batch: '' }))),
     ]);
   }
 
@@ -1058,6 +1058,31 @@ const DB = (() => {
     return `quiz_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
   }
 
+  // 🔒 a Digital Teacher test's questions (with the right answers) are kept LOCKED on the phone (owner 2026-12-04):
+  // AES-256-GCM (core/crypto.js, a per-phone key). Opened only when read; kept open in memory for this session.
+  // Admin tests are as before. A test that cannot be opened (the phone's key was lost) counts as missing — the
+  // Digital Teacher makes it again (Test 1–4 and the papers come out the same).
+  const _qOpen = new Map();
+  async function _sealQuiz(q) {
+    if (!q || q.source !== 'engine' || !Array.isArray(q.questions) || !q.questions.length || typeof CRYPTO === 'undefined') return q;
+    try {
+      const qx = await CRYPTO.encrypt(q.questions);
+      _qOpen.set(q.quiz_id, { data: qx.data, questions: q.questions });
+      return { ...q, questions: [], qx, qn: q.questions.length };
+    } catch { return q; }
+  }
+  async function _openQuiz(q) {
+    if (!q || !q.qx) return q;
+    const { qx, ...rest } = q;
+    const c = _qOpen.get(q.quiz_id);
+    if (c && c.data === qx.data) return { ...rest, questions: structuredClone(c.questions) };
+    const questions = typeof CRYPTO === 'undefined' ? null : await CRYPTO.decrypt(qx).catch(() => null);
+    if (!Array.isArray(questions)) return null;
+    _qOpen.set(q.quiz_id, { data: qx.data, questions });
+    return { ...rest, questions: structuredClone(questions) };
+  }
+  const _openAll = async rows => (await Promise.all((rows || []).map(_openQuiz))).filter(Boolean);
+
   async function saveQuiz(quiz, { queueOnFailure = true } = {}) {
     const payload = {
       ...quiz,
@@ -1066,7 +1091,7 @@ const DB = (() => {
       updated_at : quiz.updated_at || new Date().toISOString(),
     };
     try {
-      await _put('quizzes', payload);
+      await _put('quizzes', await _sealQuiz(payload));
       await _ensureHierarchyEntry(payload.batch, payload.subject, payload.chapter);
       return payload;
     } catch (err) {
@@ -1076,15 +1101,15 @@ const DB = (() => {
   }
 
   async function getQuiz(quiz_id) {
-    return _get('quizzes', quiz_id);
+    return _openQuiz(await _get('quizzes', quiz_id));
   }
 
   async function getAllQuizzes() {
-    return _getAll('quizzes');
+    return _openAll(await _getAll('quizzes'));
   }
 
   async function getQuizzesByStatus(status) {
-    return _getAll('quizzes', 'status', status);
+    return _openAll(await _getAll('quizzes', 'status', status));
   }
 
   async function deleteQuiz(quiz_id) {

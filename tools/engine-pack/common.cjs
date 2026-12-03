@@ -7,6 +7,21 @@ const PRIV = path.join(os.homedir(), '.nks-engine', 'engine-signing-key.pem'), P
 // the files of the pack, in load order (same order as admin.html)
 const FILES = ['figureGen.js', 'schGen.js', 'schLang.js', 'sch7.js', 'sch7Mr.js', 'sch7En.js', 'schFig.js', 'schStock.js', 'engineApi.js'].map(f => path.join(ROOT, 'admin-app', f));
 const API_VERSION = 1;
+// 🔒 the pack's lock (owner 2026-12-04): the pack is minified and AES-256-GCM encrypted; the app opens it only in
+// memory. The same text is in student-app/engineLoader.js (LOCK). Keeps the engine from being copied out of the APK
+// or the website by anyone who opens the file (it cannot stop a determined reverse-engineer — nothing on a phone can).
+const LOCK = 'nks-engine-lock-v1|owaQWHlNdE2N6a/LnM3TMudMNORXMTI/';
+function lock(code) {
+  const key = crypto.createHash('sha256').update(LOCK).digest(), iv = crypto.randomBytes(12);
+  const c = crypto.createCipheriv('aes-256-gcm', key, iv), data = Buffer.concat([c.update(require('zlib').gzipSync(Buffer.from(code, 'utf8'), { level: 9 })), c.final(), c.getAuthTag()]);
+  return `NKSENC2:${iv.toString('base64')}:${data.toString('base64')}`;
+}
+function unlock(text) {
+  const [tag, ivb, db] = String(text).split(':'); if (tag !== 'NKSENC2') return text;
+  const key = crypto.createHash('sha256').update(LOCK).digest(), buf = Buffer.from(db, 'base64');
+  const d = crypto.createDecipheriv('aes-256-gcm', key, Buffer.from(ivb, 'base64')); d.setAuthTag(buf.subarray(buf.length - 16));
+  return require('zlib').gunzipSync(Buffer.concat([d.update(buf.subarray(0, buf.length - 16)), d.final()])).toString('utf8');
+}
 // the signed text: the app rebuilds exactly this string from the manifest and checks the signature on it
 const signedText = m => ['nks-engine', m.seq, m.version, m.apiVersion, m.minApp, m.file, m.sha256, m.size, m.killed ? 1 : 0].join('|');
 const sha256 = buf => crypto.createHash('sha256').update(buf).digest('hex');
@@ -20,4 +35,4 @@ function verify(m) {
   const pub = crypto.createPublicKey({ key: readJson(PUB).jwk, format: 'jwk' });
   return crypto.verify('sha256', Buffer.from(signedText(m)), { key: pub, dsaEncoding: 'ieee-p1363' }, Buffer.from(m.signature, 'base64'));
 }
-module.exports = { fs, path, ROOT, OUT, PACKS, MANIFEST, HISTORY, PRIV, PUB, FILES, API_VERSION, signedText, sha256, readJson, sign, verify };
+module.exports = { fs, path, ROOT, OUT, PACKS, MANIFEST, HISTORY, PRIV, PUB, FILES, API_VERSION, signedText, sha256, readJson, sign, verify, lock, unlock };

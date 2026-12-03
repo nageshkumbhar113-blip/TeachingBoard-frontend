@@ -9,6 +9,7 @@ import { mkdir, writeFile, readFile, rm } from 'node:fs/promises';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { examPage, hubPage, landingPage, sitemap, robots } from './render.mjs';
+import { lockAdminEngine } from './lockEngine.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = process.env.OUT_DIR ? join(ROOT, process.env.OUT_DIR) : (process.env.VERCEL ? ROOT : join(ROOT, 'site-out'));
@@ -47,10 +48,14 @@ async function main() {
   if (exams.length) await writeFile(join(OUT, 'index.html'), landingPage(exams));
   await writeFile(join(OUT, 'sitemap.xml'), sitemap(exams));
   await writeFile(join(OUT, 'robots.txt'), robots());
+  // 🔒 the website's copy of the engine source is locked (only on the real website build, never in the repo)
+  if (process.env.VERCEL && OUT === ROOT) console.log(`[site] engine files locked: ${await lockAdminEngine(ROOT)}`);
   console.log('[site] done');
 }
 
-main().catch(err => {
+main().catch(async err => {
+  // the engine files are locked even when the exam pages could not be made (SITE_SOFT deploys the app anyway)
+  if (process.env.VERCEL && OUT === ROOT) await lockAdminEngine(ROOT).catch(() => {});
   console.error('[site] build failed:', err.message);
   // SITE_SOFT=1 (Vercel env) deploys the app anyway, without fresh exam pages — only for an urgent app fix while the backend is down
   process.exit(process.env.SITE_SOFT === '1' ? 0 : 1);

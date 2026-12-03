@@ -28,7 +28,7 @@ try {
   if (!cmd || cmd === 'status') {
     console.log('current:', manifest ? `seq ${manifest.seq} ${manifest.version}${manifest.killed ? ' KILLED' : ''} signature ${verify(manifest) ? 'ok' : 'BAD'}` : 'none');
     console.log('released:', hist.releases.map(r => r.version).join(' → ') || '—');
-    console.log('built:', fs.existsSync(PACKS) ? fs.readdirSync(PACKS).filter(f => /^engine-.*\.js$/.test(f)).join(', ') : '—');
+    console.log('built:', fs.existsSync(PACKS) ? fs.readdirSync(PACKS).filter(f => /^engine-.*\.(js|enc)$/.test(f)).join(', ') : '—');
   } else if (cmd === 'rollback') {
     // a pack that was rolled back is never chosen again by a later rollback
     hist.bad = [...new Set([...(hist.bad || []), cur?.version].filter(Boolean))];

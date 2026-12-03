@@ -1,7 +1,9 @@
 /* ═══════════════════════════════════════════════════════════════
    student-app/engineLoader.js — opens the question engine on the phone (Digital Teacher, plan P3)
 
-   • The app carries its own copy (student-app/engine/engine-bundled.js) → works offline from day one.
+   • The app carries its own copy (student-app/engine/engine-bundled.enc) → works offline from day one.
+   • 🔒 Every pack is minified and locked (AES-256-GCM, owner 2026-12-04): the app, the phone's storage and the
+     website only ever hold the locked text; it is opened in memory just to start the engine.
    • Newer engines come as a signed pack from the website (nkseduorbit.in/engine/manifest.json):
      the manifest is signed (ECDSA P-256, the key is below; the private key never leaves the owner's
      computer), the pack must match the manifest's sha256 and size. Anything else is refused.
@@ -18,7 +20,8 @@ const ENGINE_LOADER = (() => {
   const API_VERSION = 1;
   const PUBLIC_KEY = { kty: 'EC', crv: 'P-256', x: 'UJH1WSr2nP_4gSHt2Uw0IJHtuwQhiBVuuxisKKrSze4', y: 'kjED8U8yqIg5C4wT8iaiL4UAz1qzuY2DmLYekFXD54k' };
   const SITE = (window.ENGINE_SITE || 'https://nkseduorbit.in').replace(/\/$/, '');
-  const BUNDLED = new URL('engine/engine-bundled.js', document.currentScript?.src || location.href).href;
+  const BUNDLED = new URL('engine/engine-bundled.enc', document.currentScript?.src || location.href).href;
+  const LOCK = 'nks-engine-lock-v1|owaQWHlNdE2N6a/LnM3TMudMNORXMTI/';   // = tools/engine-pack/common.cjs LOCK
   const K_PACK = 'engine_pack', K_MAN = 'engine_manifest', K_USED = 'engine_used', K_BAD = 'engine_bad', K_AT = 'engine_checked_at';
   const CHECK_MS = 6 * 3600_000;
   let _ready = null, _checking = null, _source = '';
@@ -41,6 +44,17 @@ const ENGINE_LOADER = (() => {
     } catch { return false; }
   }
   const sha = async text => hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)));
+  // 🔒 open a locked pack in memory ("NKSENC2:<iv>:<gzip, locked + tag>"); an old open pack is used as it is
+  async function unlock(text) {
+    const t = String(text || '');
+    if (!t.startsWith('NKSENC2:')) return t;
+    const [, ivb, db] = t.split(':');
+    const raw = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(LOCK));
+    const key = await crypto.subtle.importKey('raw', raw, { name: 'AES-GCM' }, false, ['decrypt']);
+    const b = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+    const gz = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b(ivb) }, key, b(db));
+    return new Response(new Blob([gz]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+  }
   const usable = m => m && !m.killed && m.apiVersion === API_VERSION && appAtLeast(m.minApp);
 
   function runScript(src, isText) {
@@ -63,7 +77,7 @@ const ENGINE_LOADER = (() => {
       // a downloaded pack: only if the manifest still says so, it is signed, whole, and not marked bad here
       if (usable(m) && pack && pack.version === m.version && !bad.includes(m.sha256) && await verifyManifest(m) && await sha(pack.code) === m.sha256) {
         try {
-          await runScript(pack.code, true);
+          await runScript(await unlock(pack.code), true);
           if (window.ENGINE?.apiVersion === API_VERSION && window.ENGINE.version === m.version) { _source = 'pack ' + m.version; return done(); }
           throw new Error('pack did not start');
         } catch (e) {
@@ -72,7 +86,8 @@ const ENGINE_LOADER = (() => {
           delete window.ENGINE;   // a half-started pack must not be used
         }
       }
-      await runScript(BUNDLED, false);
+      const own = await (await fetch(BUNDLED)).text();
+      await runScript(await unlock(own), true);
       if (!window.ENGINE) throw new Error('engine missing');
       _source = 'app ' + window.ENGINE.version;
       return done();
