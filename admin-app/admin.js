@@ -3404,6 +3404,67 @@ const ADMIN = (() => {
     setTimeout(() => overlay?.classList.add('hidden'), 260);
   }
 
+  // ── ↩️ Refund (owner 2026-12-04): the online payments of one student → full / part refund, the reason, the Admin
+  // PIN again. Server: /payment/admin/refund (Razorpay normal refund — no charge; its fee on the payment stays).
+  // Full refund → this payment's time comes off the account (free when nothing else is paid), its सूट entry cancelled.
+  async function _openRefund(student) {
+    document.getElementById('rf-sheet')?.remove();
+    const el = document.createElement('div');
+    el.id = 'rf-sheet'; el.className = 'modal-overlay'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true');
+    el.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:100000;padding:16px';
+    el.innerHTML = `<div style="background:var(--bg,#fff);color:var(--text,#111);border-radius:16px;max-width:520px;width:100%;max-height:90vh;overflow:auto;padding:18px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b style="font-size:1.1rem">↩️ Refund — ${_escHtml(student.name)} <small style="opacity:.7">${_escHtml(student.student_code || '')}</small></b><button type="button" class="admin-btn-secondary" data-x>✕</button></div>
+      <div data-body style="margin-top:12px">⏳ payments आणत आहे…</div></div>`;
+    document.body.appendChild(el);
+    const close = () => el.remove();
+    el.addEventListener('click', e => { if (e.target === el || e.target.closest('[data-x]')) close(); });
+    const body = el.querySelector('[data-body]');
+    let d;
+    try { d = await API.adminStudentPayments(student.student_code); } catch (err) { body.textContent = err.message || 'आणता आले नाही'; return; }
+    const pays = d.data || [];
+    if (!pays.length) { body.innerHTML = '<p>या student चे एकही online (Razorpay) payment नाही. हाताने घेतलेल्या पैशांचा refund इथून होत नाही.</p>'; return; }
+    const dmy = x => new Date(x).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+    const plan = p => (p.period === 'yearly' ? 'वर्ष' : 'महिना');
+    body.innerHTML = `<p style="margin:0 0 8px">कोणते payment?</p>
+      ${pays.map((p, i) => `<label style="display:flex;gap:8px;align-items:flex-start;border:1px solid var(--border,#ddd);border-radius:12px;padding:10px;margin:6px 0;${p.left <= 0 ? 'opacity:.55' : ''}">
+        <input type="radio" name="rf-p" value="${i}" ${p.left > 0 && !pays.slice(0, i).some(x => x.left > 0) ? 'checked' : ''} ${p.left <= 0 ? 'disabled' : ''}>
+        <span><b>₹${p.amount}</b> · ${plan(p)} · ${_escHtml(p.batch)}<br><small>${dmy(p.paid_at)} (${p.days} दिवसांपूर्वी) · ${_escHtml(p.payment_id)}</small>
+        ${(p.refunds || []).map(r => `<br><small>↩️ ₹${r.amount} · ${dmy(r.at)} · ${_escHtml(r.reason)} · ${r.status === 'processed' ? '✅ पूर्ण' : r.status === 'failed' ? '❌ झाला नाही' : '⏳ प्रक्रियेत'}</small>`).join('')}</span></label>`).join('')}
+      <div data-form></div>`;
+    const form = body.querySelector('[data-form]');
+    const draw = () => {
+      const i = +(body.querySelector('input[name=rf-p]:checked')?.value ?? -1), p = pays[i];
+      if (!p) { form.innerHTML = '<p>सगळ्या payments चा पूर्ण refund झाला आहे.</p>'; return; }
+      // our rule (refund-policy.html): within 7 days and no test given → a full refund is fine; otherwise ask
+      const fair = p.days <= 7 && !(d.tests_since > 0) && p.refunded === 0;
+      form.innerHTML = `<div style="margin-top:10px;padding:10px;border-radius:12px;background:${fair ? '#e8f7ee' : '#fff4e5'};color:#222">${fair ? '✅ 7 दिवसांच्या आत आणि एकही test दिली नाही — पूर्ण refund ठीक.' : `⚠️ आपल्या नियमाप्रमाणे refund नाही (${p.days} दिवस झाले${d.tests_since ? `, ${d.tests_since} tests दिल्या` : ''}). तरीही करायचा असेल तर पुढे जा.`}</div>
+        <p style="margin:10px 0 4px">किती परत? (जास्तीत जास्त ₹${p.left})</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><input id="rf-amt" type="number" min="1" max="${p.left}" value="${p.left}" style="width:120px;padding:8px;border-radius:10px;border:1px solid var(--border,#ccc)"><small style="align-self:center">पूर्ण = ₹${p.left} → खाते free होते · कमी → खाते चालू</small></div>
+        <p style="margin:10px 0 4px">कारण</p>
+        <select id="rf-why" style="padding:8px;border-radius:10px;border:1px solid var(--border,#ccc)">${Object.entries(d.reasons || {}).map(([k, v]) => `<option value="${k}">${_escHtml(v)}</option>`).join('')}</select>
+        <input id="rf-note" placeholder="नोंद (हवी तर)" maxlength="300" style="display:block;width:100%;margin-top:8px;padding:8px;border-radius:10px;border:1px solid var(--border,#ccc)">
+        <p style="margin:10px 0 4px">Admin PIN (परत)</p>
+        <input id="rf-pin" type="password" inputmode="numeric" autocomplete="off" style="width:140px;padding:8px;border-radius:10px;border:1px solid var(--border,#ccc)">
+        <p style="font-size:.85rem;opacity:.8;margin:10px 0">Razorpay refund ला चार्ज लावत नाही; payment वेळी कापलेली फी (सुमारे 2% + GST) परत मिळत नाही. पैसे पालकांना 5–7 कामाच्या दिवसांत. <b>Refund परत घेता येत नाही.</b></p>
+        <p data-msg role="alert" style="color:#c0392b;margin:6px 0"></p>
+        <button type="button" class="admin-btn-danger" data-go>↩️ Refund करा</button>`;
+      form.querySelector('[data-go]').onclick = async btn => {
+        const amount = Number(form.querySelector('#rf-amt').value), pin = form.querySelector('#rf-pin').value.trim(), msg = form.querySelector('[data-msg]');
+        if (!(amount >= 1 && amount <= p.left)) { msg.textContent = `रक्कम ₹1 ते ₹${p.left} मध्ये लिहा`; return; }
+        if (!pin) { msg.textContent = 'Admin PIN टाका'; return; }
+        if (!await APP.confirmAsync(`${student.name} (${student.student_code}) ला ₹${amount} refund करायचा?\n${amount >= p.left ? 'पूर्ण refund: या payment चा काळ खात्यातून कमी होईल.' : 'थोडा refund: खाते चालू राहील.'}\n\nहे परत घेता येत नाही.`)) return;
+        const b = btn.currentTarget || form.querySelector('[data-go]'); b.disabled = true; b.textContent = '⏳ …';
+        try {
+          const r = await API.adminRefund({ subscription_id: p.id, amount, reason: form.querySelector('#rf-why').value, note: form.querySelector('#rf-note').value, pin });
+          APP.toast(`↩️ ₹${r.amount} refund ${r.status === 'processed' ? 'झाला' : 'सुरू झाला'}${r.full ? (r.free ? ' · खाते free केले' : ' · काळ कमी केला') : ''}`, 'success');
+          close(); await _loadStudentsAdmin();
+        } catch (err) { msg.textContent = err.message || 'Refund झाला नाही'; b.disabled = false; b.textContent = '↩️ Refund करा'; }
+      };
+    };
+    body.addEventListener('change', e => { if (e.target.name === 'rf-p') draw(); });
+    draw();
+  }
+
   function _openStudentDrawer(student) {
     const overlay = $('student-action-overlay');
     const drawer  = $('student-action-drawer');
@@ -3431,6 +3492,11 @@ const ADMIN = (() => {
     const editBtn = _mkBtn('✏️', 'Edit');
     editBtn.addEventListener('click', () => { _closeStudentDrawer(); _fillStudentForm(student); });
     actions.appendChild(editBtn);
+
+    // ↩️ Refund — the student's online (Razorpay) payments (owner 2026-12-04)
+    const refundBtn = _mkBtn('↩️', 'Refund');
+    refundBtn.addEventListener('click', () => { _closeStudentDrawer(); _openRefund(student); });
+    actions.appendChild(refundBtn);
 
     // Block / Activate
     const isBlocked = student.status === 'blocked';

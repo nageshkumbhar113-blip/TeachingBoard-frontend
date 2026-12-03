@@ -3427,6 +3427,9 @@ const API = (() => {
   async function reportQuestion(r) { return request('/question-reports', { method: 'POST', headers: await _studentAuth(), body: JSON.stringify(r) }); }
   async function myFixedReports() { return (await request('/question-reports/mine', { headers: await _studentAuth() }))?.data || []; }
   async function toldFixedReports(keys) { return request('/question-reports/mine/told', { method: 'POST', headers: await _studentAuth(), body: JSON.stringify({ keys }) }); }
+  // ↩️ refunds (Admin › Students › ⋮ › ↩️ Refund) — 2026-12-04
+  async function adminStudentPayments(code) { return (await request(`/payment/admin/student/${encodeURIComponent(code)}`, { headers: await _adminAuth() })) || {}; }
+  async function adminRefund(body) { return (await request('/payment/admin/refund', { method: 'POST', headers: await _adminAuth(), body: JSON.stringify(body) }))?.data || {}; }
   async function adminQuestionReports(status = 'open') { const token = await ensureAdminSession(); return (await request(`/question-reports/admin?status=${encodeURIComponent(status)}`, { headers: { Authorization: `Bearer ${token}` } }))?.data || {}; }
   async function adminResolveReport(key, status) { const token = await ensureAdminSession(); return request('/question-reports/admin/resolve', { method: 'POST', headers: { Authorization: `Bearer ${token}` }, body: JSON.stringify({ key, status }) }); }
   // 🎁 after the free days (4थी / 7वी): the Digital Teacher's first-payment offer, prices and help numbers
@@ -3518,7 +3521,7 @@ const API = (() => {
     fetchStudents, createStudent, updateStudent, resetStudentDevice, deleteStudent, selfRegister,
     studentCleanupList, studentCleanupRun, fetchDeletedStudents, restoreDeletedStudent, fetchDuplicateStudents, resolveDuplicateStudents,
     previewStudentImport, runStudentImport, fetchTeacherRules,
-    getPaymentConfig, getBatchPlans, createPaymentOrder, freeEndOffer, reportQuestion, myFixedReports, toldFixedReports, adminQuestionReports, adminResolveReport, startTrial, getSubscriptionStatus, verifyPayment, previewPaymentPrice,
+    getPaymentConfig, getBatchPlans, createPaymentOrder, freeEndOffer, reportQuestion, myFixedReports, toldFixedReports, adminStudentPayments, adminRefund, adminQuestionReports, adminResolveReport, startTrial, getSubscriptionStatus, verifyPayment, previewPaymentPrice,
     fetchPendingPayments, fetchRevenueSummary,
     searchYoutubeSubscriberPartners, getMySubscriberClaimStatus, claimYoutubeSubscriber,
     fetchTeachers, createTeacher, updateTeacher, deleteTeacher, fetchUnassignedStudents, studentPlanPreview, studentPlanRenew,
