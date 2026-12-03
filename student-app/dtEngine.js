@@ -140,7 +140,7 @@ const DT_ENGINE = (() => {
   }
   async function pickKind(sub, les) {
     const ks = ENGINE.catalog(C.exam)[0].subjects.find(s => s.subject === sub)?.lessons.find(l => l.name === les)?.kinds || [], st = await kindStats();
-    UI.say(T(`🎯 <b>${esc(les)}</b> — कोणत्या प्रकाराचा सराव? (✓ = सरावलेला)`, `🎯 <b>${esc(subName(les))}</b> — practise which kind? (✓ = practised)`));
+    UI.say(T(`🎯 <b>${esc(les)}</b> — कोणत्या प्रकाराचा सराव? (✓ = सराव झाला)`, `🎯 <b>${esc(subName(les))}</b> — practise which kind? (✓ = practised)`));
     UI.buttons(ks.map(k => [`${st[k.key] ? (st[k.key].ok / st[k.key].n >= 0.6 ? '✓ ' : '⚠️ ') : ''}${kindLbl(sub, k.key)}`, () => pickKindLevel(sub, les, k.key)]));
   }
   function pickKindLevel(sub, les, key) {
@@ -415,7 +415,7 @@ const DT_ENGINE = (() => {
     void L;
     const ks = E.catalog(C.exam)[0].subjects.find(s => s.subject === sub)?.lessons.find(l => l.name === les)?.kinds || [];
     const kst = await kindStats(), done = ks.filter(k => kst[k.key]).length;
-    if (ks.length > 1) { UI.say(T(`प्रकार: <b>${done}/${ks.length}</b> सरावले`, `Kinds practised: <b>${done}/${ks.length}</b>`)); list.push([T(`🎯 प्रकारानुसार सराव (${ks.length})`, `🎯 Practise by kind (${ks.length})`), () => pickKind(sub, les)]); }
+    if (ks.length > 1) { UI.say(T(`प्रकार सराव: <b>${done}/${ks.length}</b>`, `Kinds practised: <b>${done}/${ks.length}</b>`)); list.push([T(`🎯 प्रकारानुसार सराव (${ks.length})`, `🎯 Practise by kind (${ks.length})`), () => pickKind(sub, les)]); }
     UI.buttons(list);
   }
 
