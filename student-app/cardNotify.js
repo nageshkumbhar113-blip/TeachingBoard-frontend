@@ -60,12 +60,12 @@ const CARD_NOTIFY = (() => {
     if (!window.DT_ENGINE?.examOf?.(batch)) return null;
     const md = await DB.getSetting('dt_medium', null).catch(() => null), en = window.DT_ENGINE.langOf?.(batch, md && md.batch === batch ? md.medium : '') === 'en';
     const T = (mr, e) => (en ? e : mr), name = String(p.name || '').trim().split(/\s+/)[0] || '';
-    // a free student after the free days → the Test Series card (today's price), once a day at 6 pm
+    // a free student after the free days → the Test Series card (today's price), once a day at 8:30 pm (parents are home — owner)
     const over = p.access_level === 'free' && await window.APP?.isQuizLocked?.({ source: 'engine', batch }).catch(() => false);
     if (over) {
       const fe = (await DB.getSetting('dt_fe_cache', null).catch(() => null))?.fe;
       const y = fe?.yearly || fe?.monthly, off = fe?.offer?.percent || 0, ends = Date.parse(fe?.offer?.ends || 0);
-      const when = Date.now() < at(18, 0) ? at(18, 0) : at(18, 0, 1);
+      const when = Date.now() < at(20, 30) ? at(20, 30) : at(20, 30, 1);
       const hrs = ends > when ? Math.max(1, Math.round((ends - when) / 3600e3)) : 0;
       return { at: when, title: T(`🎁 ${name}, Test Series घ्या`, `🎁 ${name}, take the Test Series`) + (hrs && off ? T(` — ${off}% सूट`, ` — ${off}% off`) : ''),
         body: hrs ? T(`सूट फक्त ${hrs} तास. आई-बाबांना दाखव.`, `Offer for ${hrs} hours only. Show your parents.`) : T('सगळ्या tests आणि पेपर उघडा. आई-बाबांना दाखव.', 'Open all tests and papers. Show your parents.'),
