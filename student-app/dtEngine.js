@@ -153,7 +153,12 @@ const DT_ENGINE = (() => {
       UI.buttons([[T('▶ पुढे सुरू करा', '▶ Continue'), () => UI.open(r.quiz_id)], [T('नंतर', 'Later'), () => {}]]);
     }
     // 2) the last result → the next step (no lock)
-    const at = await myAttempts(), last = at[0], qz = last ? await DB.getQuiz(last.quiz_id).catch(() => null) : null;
+    const at = await myAttempts(), qzOf = new Map((await myQuizzes()).map(q => [q.quiz_id, q]));
+    const top = at[0], topQ = top && qzOf.get(top.quiz_id);
+    if (topQ?.dt?.kind) {   // a practice paper / weekly test was the last thing done
+      UI.say(T(`📄 <b>${esc(topQ.title)}</b>: ${top.score}/${top.max_score} (${Math.round(top.percent || 0)}%). ${top.percent >= PASS ? 'छान! 👍' : 'चुकलेल्या प्रश्नांची उकल एकदा वाचा 💪'}`, `📄 <b>${esc(topQ.title)}</b>: ${top.score}/${top.max_score} (${Math.round(top.percent || 0)}%). ${top.percent >= PASS ? 'Good! 👍' : 'Read the solutions of the wrong ones 💪'}`));
+    }
+    const last = at.find(a => qzOf.get(a.quiz_id) && !qzOf.get(a.quiz_id).dt.kind), qz = last ? qzOf.get(last.quiz_id) : null;
     if (last && qz?.dt) {
       const d = qz.dt, pc = Math.round(last.percent || 0), sc = `${last.score}/${last.max_score}`, ln = esc(subName(d.lesson));
       const nextNo = d.no && d.no < 4 ? d.no + 1 : 0, nextName = nextNo ? E.testName(d.lesson, nextNo, nextNo - 1, C.en ? 'en' : 'mr') : E.testName(d.lesson, 0, d.level, C.en ? 'en' : 'mr');
@@ -172,6 +177,82 @@ const DT_ENGINE = (() => {
       UI.say(T('📚 चला, धड्यानुसार test देऊया. प्रत्येक धड्याच्या 4 tests: सोपी, मध्यम, कठीण, मिक्स — 20 प्रश्न, 20 गुण.', '📚 Let us take lesson tests. Every lesson has 4 tests: Easy, Medium, Hard, Mix — 20 questions, 20 marks.'));
       UI.buttons([[T('📚 धडा निवडा', '📚 Choose a lesson'), () => pickSubject()]]);
     }
+    // 3) a weekly test after every 5 lessons
+    await weeklyOffer(at, qzOf);
+    // 4) today's practice papers (Admin switches them on and says how many a day)
+    await practiceOffer(at);
+  }
+
+  // ── 🗓️ weekly test: every 5 lessons the student has tested → one test on those 5 (5 questions each) ──
+  async function weeklyOffer(at, qzOf) {
+    const seen = new Set(), lessons = [];
+    for (const a of [...at].reverse()) { const q = qzOf.get(a.quiz_id); if (!q || q.dt.kind) continue; const k = q.dt.subject + '|' + q.dt.lesson; if (!seen.has(k)) { seen.add(k); lessons.push([q.dt.subject, q.dt.lesson]); } }
+    const done = new Set(at.map(a => a.quiz_id));
+    for (let w = 1; w * 5 <= lessons.length; w++) {
+      const id = `dt-${C.exam}-${C.lang}-w-${w}`;
+      if (done.has(id)) continue;
+      const five = lessons.slice((w - 1) * 5, w * 5);
+      UI.say(T(`🗓️ 5 धडे पूर्ण! त्या 5 धड्यांवर <b>साप्ताहिक test ${w}</b> (25 प्रश्न): ${five.map(x => esc(x[1])).join(', ')}`, `🗓️ 5 lessons done! <b>Weekly test ${w}</b> on them (25 questions): ${five.map(x => esc(subName(x[1]))).join(', ')}`));
+      UI.buttons([[T(`🗓️ साप्ताहिक test ${w}`, `🗓️ Weekly test ${w}`), () => startPaper(() => makeWeekly(w, five))], [T('नंतर', 'Later'), () => {}]]);
+      return;   // one at a time
+    }
+  }
+  async function makeWeekly(w, five) {
+    const E = await ENGINE_LOADER.ready();
+    const qs = await E.paper({ exam: C.exam, lang: C.lang, level: 3, parts: five.map(([subject, les]) => ({ subject, lessons: [les], count: 5 })) });
+    return saveQuiz(`dt-${C.exam}-${C.lang}-w-${w}`, T(`साप्ताहिक test ${w}`, `Weekly test ${w}`), T('साप्ताहिक test', 'Weekly test'), qs, { kind: 'weekly', w, lessons: five });
+  }
+
+  // ── 📄 practice papers: the exam's pattern, the same paper for every student of the class / medium that day ──
+  const ymd = () => { const d = new Date(); return `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`; };
+  function paperParts(k) {   // paper 1: first language + गणित; paper 2: English + बुद्धिमत्ता (English medium: बुद्धिमत्ता)
+    if (k === 1) return [{ subject: C.lang === 'en' ? 'English' : 'मराठी', count: 25 }, { subject: 'गणित', count: 50 }];
+    return C.lang === 'en' ? [{ subject: 'बुद्धिमत्ता', count: 50 }] : [{ subject: 'English', count: 25 }, { subject: 'बुद्धिमत्ता', count: 50 }];
+  }
+  const paperLabel = k => (k === 1 ? T(`${C.lang === 'en' ? 'English' : 'मराठी'} + गणित`, 'English + Maths') : C.lang === 'en' ? 'Intelligence' : T('इंग्रजी + बुद्धिमत्ता', 'English + Intelligence'));
+  async function config() {
+    const c = await DB.getSetting('dt_engine_cfg', null).catch(() => null);
+    if (c && Date.now() - c.at < 3 * 3600_000) return c.data;
+    if (navigator.onLine === false) return c?.data || {};
+    try { const data = await API.getEngineConfig(); DB.setSetting('dt_engine_cfg', { at: Date.now(), data }).catch(() => {}); return data; } catch { return c?.data || {}; }
+  }
+  async function practiceOffer(at) {
+    const p = (await config()).practice?.[C.exam];
+    if (!p?.on) return;
+    const day = ymd(), done = new Set(at.map(a => a.quiz_id)), left = [];
+    for (let i = 1; i <= p.per_day; i++) if (!done.has(`dt-${C.exam}-${C.lang}-p-${day}-${i}`)) left.push(i);
+    if (!left.length) return UI.say(T('📄 आजचे सगळे सराव पेपर झाले ✓ उद्या नवे पेपर.', '📄 All of today\'s practice papers are done ✓ New ones tomorrow.'));
+    UI.say(T(`📄 आजचे सराव पेपर (परीक्षेसारखे): ${left.length}`, `📄 Today's practice papers (like the exam): ${left.length}`));
+    UI.buttons(left.map(i => { const k = i % 2 ? 1 : 2, n = paperParts(k).reduce((s, x) => s + x.count, 0); return [`📄 ${T('पेपर', 'Paper')} ${i} — ${paperLabel(k)} (${n})`, () => startPaper(() => makePaper(day, i))]; }));
+  }
+  async function makePaper(day, i) {
+    const E = await ENGINE_LOADER.ready(), k = i % 2 ? 1 : 2, id = `dt-${C.exam}-${C.lang}-p-${day}-${i}`;
+    const old = await DB.getQuiz(id).catch(() => null);
+    if (old) return old;
+    const qs = await E.paper({ exam: C.exam, lang: C.lang, level: 3, parts: paperParts(k), seed: `${day}|${C.exam}|${C.lang}|${i}` });
+    const d = `${+day.slice(6)}/${+day.slice(4, 6)}`;
+    return saveQuiz(id, T(`सराव पेपर ${i} (${d}) — ${paperLabel(k)}`, `Practice paper ${i} (${d}) — ${paperLabel(k)}`), T('सराव पेपर', 'Practice papers'), qs, { kind: 'paper', day, i, k });
+  }
+  async function startPaper(make) {
+    if (await window.APP?.isQuizLocked?.({ source: 'engine', batch: C.batch })) {
+      UI.say(T('🎁 मोफत दिवस संपले. Course घेतल्यावर सगळे पेपर उघडतील.', '🎁 Your free days are over. Take the course to open all papers.'));
+      return window.APP?.offerSubscribe?.();
+    }
+    try { UI.say(T('पेपर तयार करत आहे… ⏳', 'Making the paper… ⏳')); const q = await make(); UI.open(q.quiz_id); }
+    catch (e) { UI.say(T(`पेपर बनवता आला नाही (${esc(e.message || '')}).`, `Could not make the paper (${esc(e.message || '')}).`)); }
+  }
+  // a paper / weekly test on the phone: subject 'Mixed' → the app's "Mixed / Paper Pattern Tests" list
+  async function saveQuiz(id, title, chapter, qs, dt) {
+    const now = new Date().toISOString();
+    const quiz = {
+      quiz_id: id, title, batch: C.batch, subject: 'Mixed', chapter, status: 'published', source: 'engine',
+      timer_mode: 'none', timer_value: 0, shuffle: false, version: 1, synced: true, created_at: now, updated_at: now,
+      dt: { exam: C.exam, lang: C.lang, ...dt },
+      dt_intro: { title, start: T('▶ सुरू करा', '▶ Start'), text: T(`${qs.length} प्रश्न · ${qs.length} गुण\nपरीक्षेसारखे प्रश्न, सगळे धडे मिसळून.\nउत्तर दिले की लगेच उकल आणि युक्ती दिसेल.\nमध्येच थांबलात तरी चालेल — पुढच्या वेळी तिथून सुरू होईल.`, `${qs.length} questions · ${qs.length} marks\nExam-style questions from all lessons.\nAfter each answer you see the solution and a trick.\nYou can stop any time — next time it goes on from there.`) },
+      questions: qs.map((q, n) => ({ q_id: `${id}-${n + 1}`, type: 'mcq', question: q.question, image: q.image || '', options: q.options, option_images: q.option_images, answer: q.answer, explanation: q.explanation + (q.sol_image ? '\n🖼 ' + q.sol_image : ''), marks: 1, ...(q.grp ? { grp: q.grp, tags: ['grp:' + q.grp] } : {}) })),
+    };
+    await DB.saveQuiz(quiz, { queueOnFailure: false });
+    return quiz;
   }
   function pickSubject() {
     const cat = ENGINE.catalog(C.exam)[0]; if (!cat) return;
@@ -207,6 +288,6 @@ const DT_ENGINE = (() => {
     window.open(PLAY, '_blank');
   }
 
-  return { examOf, langOf, context, active, chat, rate, speak, initVoice, toggleVoice, isVoiceOn: () => voiceOn, makeTest, lessonState, _mrSpeak: mrSpeak };
+  return { examOf, langOf, context, active, chat, rate, speak, initVoice, toggleVoice, isVoiceOn: () => voiceOn, makeTest, makePaper, makeWeekly, lessonState, _mrSpeak: mrSpeak };
 })();
 window.DT_ENGINE = DT_ENGINE;

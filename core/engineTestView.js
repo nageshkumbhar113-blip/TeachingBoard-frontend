@@ -65,7 +65,7 @@ const ENGINE_TEST_VIEW = (() => {
     if (!sub?.lessons.some(l => l.name === st.les)) st.les = sub?.lessons[0]?.name || '';
     const opt = (v, t, cur) => `<option value="${esc(v)}"${v === cur ? ' selected' : ''}>${esc(t)}</option>`;
     body.innerHTML = `
-      ${st.admin ? `<div class="etv-sw"><span>शिक्षकांना Test 1–4 दाखवा:</span><button type="button" class="etv-b${st.cfg.teacher_tests ? ' on' : ''}" data-sw="1">चालू</button><button type="button" class="etv-b${st.cfg.teacher_tests ? '' : ' on'}" data-sw="0">बंद</button></div>` : '<p class="etv-note">तुमच्या विद्यार्थ्यांना Digital Teacher मध्ये हेच प्रश्न मिळतात — यावर तुमचा video बनवू शकता.</p>'}
+      ${st.admin ? `<div class="etv-sw"><span>शिक्षकांना Test 1–4 दाखवा:</span><button type="button" class="etv-b${st.cfg.teacher_tests ? ' on' : ''}" data-sw="1">चालू</button><button type="button" class="etv-b${st.cfg.teacher_tests ? '' : ' on'}" data-sw="0">बंद</button></div>` + ['4', '7'].map(ex => { const p = st.cfg.practice?.[ex] || { on: false, per_day: 1 }; return `<div class="etv-sw"><span>📄 ${ex === '4' ? '4थी' : '7वी'} रोजचा सराव पेपर (Digital Teacher):</span><button type="button" class="etv-b${p.on ? ' on' : ''}" data-pr="${ex}" data-on="1">चालू</button><button type="button" class="etv-b${p.on ? '' : ' on'}" data-pr="${ex}" data-on="0">बंद</button><label>दिवसाला <select data-prn="${ex}">${[1, 2, 3, 4, 5, 6, 8, 10].map(n => `<option${n === p.per_day ? ' selected' : ''}>${n}</option>`).join('')}</select> पेपर</label></div>`; }).join('') + `` : '<p class="etv-note">तुमच्या विद्यार्थ्यांना Digital Teacher मध्ये हेच प्रश्न मिळतात — यावर तुमचा video बनवू शकता.</p>'}
       <div class="etv-row">
         <select data-k="exam" aria-label="इयत्ता">${opt('4', '4थी शिष्यवृत्ती', st.exam)}${opt('7', '7वी शिष्यवृत्ती', st.exam)}</select>
         <select data-k="lang" aria-label="माध्यम">${MEDIA.map(([v, t]) => opt(v, t, st.lang)).join('')}</select>
@@ -76,10 +76,17 @@ const ENGINE_TEST_VIEW = (() => {
       </div>
       <div class="etv-row">${[1, 2, 3, 4].map(n => `<button type="button" class="etv-b${n === st.no ? ' on' : ''}" data-no="${n}">${esc(E.testName(st.les, n, n - 1, st.lang === 'en' ? 'en' : 'mr'))}</button>`).join('')}</div>
       <div id="etv-list"><p class="etv-note">प्रश्न बनत आहेत…</p></div>`;
-    body.onchange = e => { const k = e.target.dataset.k; if (!k) return; st[k] = e.target.value; if (k === 'exam' || k === 'lang') st.sub = ''; if (k !== 'les') st.les = ''; draw(); };
+    const savePractice = async (ex, patch) => {
+      const cur = st.cfg.practice?.[ex] || { on: false, per_day: 1 };
+      try { st.cfg = await API.setEngineConfig({ practice: { [ex]: { ...cur, ...patch } } }); (window.toast || window.APP?.toast || (() => {}))('सराव पेपर ✓', 'success'); }
+      catch (err) { (window.toast || window.APP?.toast || alert)(err.message || 'झाले नाही', 'error'); }
+      draw();
+    };
+    body.onchange = e => { if (e.target.dataset.prn) return savePractice(e.target.dataset.prn, { per_day: +e.target.value }); const k = e.target.dataset.k; if (!k) return; st[k] = e.target.value; if (k === 'exam' || k === 'lang') st.sub = ''; if (k !== 'les') st.les = ''; draw(); };
     body.onclick = async e => {
       const b = e.target.closest('button'); if (!b) return;
       if (b.dataset.no) { st.no = +b.dataset.no; draw(); return; }
+      if (b.dataset.pr) return savePractice(b.dataset.pr, { on: b.dataset.on === '1' });
       if (b.dataset.sw != null) {
         try { st.cfg = await API.setEngineConfig({ teacher_tests: b.dataset.sw === '1' }); (window.toast || window.APP?.toast || (() => {}))(st.cfg.teacher_tests ? 'शिक्षकांना दिसेल ✓' : 'शिक्षकांना बंद ✓', 'success'); }
         catch (err) { (window.toast || window.APP?.toast || alert)(err.message || 'झाले नाही', 'error'); }
