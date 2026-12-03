@@ -286,7 +286,7 @@ const DIGITAL_TEACHER = (() => {
   }
   function _sub() { const n = D.tasks.length, d = n - pending().length; $('dt-sub') && ($('dt-sub').textContent = n ? T().sub(d, n) : T().subEmpty); }
   // the engine's part of the chat (4थी / 7वी): tests by lesson, the next step from the saved results, voice
-  const _engUi = () => ({ say, buttons, card: h => _add(`<div class="dt-card">${h}</div>`), open: id => _openQuiz(id) });
+  const _engUi = () => ({ name: firstName(), say, note: h => _add(`<div class="dt-msg dt-t">${h}</div>`), buttons, card: h => _add(`<div class="dt-card">${h}</div>`), open: id => _openQuiz(id) });
   async function _engineChat() {
     if (!$('dt-voice')) {
       await DT_ENGINE.initVoice();
@@ -306,7 +306,8 @@ const DIGITAL_TEACHER = (() => {
     const n = pending().length;
     // 4थी / 7वी without a Study Plan yet: the tests first, the plan on a tap
     if (!D.plan && _eng()) {
-      say(S.opened ? T().again(esc(name)) : L === 'en' ? `${greetWord()}${name ? ', ' + esc(name) : ''}! 👋 Let's take a test today.` : `${greetWord()}${name ? ' ' + esc(name) : ''}! 👋 चला, आज test देऊया.`);
+      await DT_ENGINE.initVoice();   // the greeting is spoken too (the voice was set up only after it)
+      say(await DT_ENGINE.greetLine(name, greetWord(), !!S.opened));   // the name is escaped there
       if (!S.opened) { S.opened = true; _save(); }
       _tiles();
       S.log.forEach(h => say(h));

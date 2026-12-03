@@ -168,7 +168,6 @@ const DT_ENGINE = (() => {
     if (hu) parts.push(hu === 1 && !re && !th && !lk && !cr ? 'शंभर' : HUN[hu]); if (re) parts.push(MRN[re]);
     return parts.join(' ');
   }
-  const ORD = ['', '', 'द्वितीयांश', 'तृतीयांश', 'चतुर्थांश', 'पंचमांश', 'षष्ठांश', 'सप्तमांश', 'अष्टमांश', 'नवमांश', 'दशांश'];
   const MATH = /[÷×=+−]|\s-\s/;
   function mrSpeak(t) {
     t = String(t).replace(/[०-९]/g, d => '०१२३४५६७८९'.indexOf(d));
@@ -176,7 +175,7 @@ const DT_ENGINE = (() => {
       .replace(/₹\s*/g, '').replace(/(\d+)\.(\d+)/g, (m, a, b) => `${mrNum(+a)} पूर्णांक ${b.split('').map(d => MRN[+d]).join(' ')}`)
       // owner 2026-12-03: textbook words, never "बटे" — a fraction in a sum: "तीन चतुर्थांश" / "सात छेद बारा";
       // a score or a count (28/40, 3/7): "चाळीस पैकी अठ्ठावीस"; ÷ भागिले, × गुणिले, + अधिक, − वजा, = बरोबर
-      .replace(/(\d+)\s*\/\s*(\d+)/g, (m, a, b) => (MATH.test(t) ? (+b >= 2 && +b <= 10 ? `${mrNum(+a)} ${ORD[+b]}` : `${mrNum(+a)} छेद ${mrNum(+b)}`) : `${mrNum(+b)} पैकी ${mrNum(+a)}`))
+      .replace(/(\d+)\s*\/\s*(\d+)/g, (m, a, b) => (MATH.test(t) ? `${mrNum(+a)} छेद ${mrNum(+b)}` : `${mrNum(+b)} पैकी ${mrNum(+a)}`))
       .replace(/÷/g, ' भागिले ').replace(/×/g, ' गुणिले ').replace(/\s\+\s|\+/g, ' अधिक ').replace(/−|\s-\s/g, ' वजा ').replace(/=/g, ' बरोबर ')
       .replace(/(\d+)\s*%/g, (m, a) => `${mrNum(+a)} टक्के`)
       .replace(/\d+/g, m => (m.length > 12 ? m.split('').map(d => MRN[+d]).join(' ') : mrNum(+m)));
@@ -201,10 +200,12 @@ const DT_ENGINE = (() => {
   function hush(keepClock) { if (!keepClock) lastSay = 0; try { window.speechSynthesis?.cancel(); } catch {} try { NT()?.stop().catch(() => {}); } catch {} }
   function speak(html) {
     if (!voiceOn || !C) return;
-    const text = String(html).replace(/<[^>]+>/g, ' ').replace(/&[a-z]+;/g, ' ').replace(/[\u{1F300}-\u{1FAFF}⌀-⏿☀-➿✓✕]/gu, '').replace(/\s+/g, ' ').trim();
+    const text = String(html).replace(/<[^>]+>/g, ' ').replace(/&#39;/g, "'").replace(/&[a-z]+;|&#\d+;/g, ' ').replace(/[\u{1F300}-\u{1FAFF}⌀-⏿☀-➿✓✕]/gu, '').replace(/\s+/g, ' ').trim();
     if (!text) return;
     // owner 2026-12-03: short lines only — the first sentence, at most 12 words (the rest stays written in the chat)
-    let first = (text.split(/(?<=[.!?।])\s+|\s+—\s+/)[0] || text).trim();
+    const parts = text.split(/(?<=[.!?।])\s+|\s+—\s+/).map(x => x.trim()).filter(Boolean);
+    let first = parts[0] || text;
+    for (const x of parts.slice(1)) { if ((first + ' ' + x).split(' ').length > 12) break; first += ' ' + x; }
     const w = first.split(' '); if (w.length > 12) first = w.slice(0, 12).join(' ');
     const say = C.en ? first : mrSpeak(first);
     // lines said together (one reply) play one after another; a new reply stops what was still playing
@@ -229,7 +230,8 @@ const DT_ENGINE = (() => {
   async function start(sub, les, no, level = 0) {
     // the free days are over → the course page (the teacher says why)
     if (await window.APP?.isQuizLocked?.({ source: 'engine', batch: C.batch })) {
-      UI.say(T('🎁 मोफत दिवस संपले. असाच रोज test देऊन तयारी चालू ठेवायची तर Course घ्या — सगळ्या tests, उकली आणि महा-Test उघडतील.', '🎁 Your free days are over. To keep practising every day, take the course — all tests, solutions and the महा-Test open up.'));
+      UI.say(T(`${nmC()}तू छान अभ्यास करत आहेस. पुढेही चालू ठेवूया!`, `${NM ? NM + ', y' : 'Y'}ou are studying well. Let's keep going!`));
+      UI.say(T('आई-बाबांना सांगा: NKs Edu ची Test Series घेतली की सगळ्या tests उघडतील.', 'Ask your parents: take the NKs Edu Test Series to open all tests.'));
       return window.APP?.offerSubscribe?.();
     }
     try {
@@ -240,8 +242,32 @@ const DT_ENGINE = (() => {
       UI.say(T(`test बनवता आला नाही (${esc(e.message || '')}). पुन्हा प्रयत्न करा.`, `Could not make the test (${esc(e.message || '')}). Please try again.`));
     }
   }
+  // ── the student's name in the teacher's words (owner 2026-12-03) ──
+  let NM = '';
+  const nm1 = () => (NM ? ' ' + NM : '');              // "शाब्बास विक्रम!"
+  const nmC = () => (NM ? NM + ', ' : '');             // "विक्रम, …"
+  const dayOf = a => { const d = new Date(a.date || 0); return `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`; };
+  function streak(at) {   // days in a row up to today (or yesterday)
+    const days = new Set(at.map(dayOf)); let n = 0; const d = new Date();
+    if (!days.has(dayOf({ date: d }))) d.setDate(d.getDate() - 1);
+    while (days.has(dayOf({ date: d }))) { n++; d.setDate(d.getDate() - 1); }
+    return n;
+  }
+  // the first line when the chat opens
+  async function greetLine(name, hi, again) {
+    NM = esc(String(name || '').trim());
+    if (C.en) { const h = new Date().getHours(); hi = h < 12 ? '☀️ Good morning' : h < 17 ? '🙏 Hello' : h < 21 ? '🌇 Good evening' : '🌙 Good night'; }
+    const at = await myAttempts(), y = new Date(); y.setDate(y.getDate() - 1);
+    const st = streak(at), yesterday = at.some(a => dayOf(a) === dayOf({ date: y })), todayDone = at.some(a => dayOf(a) === dayOf({ date: new Date() }));
+    if (st >= 2) return T(`${nmC()}सलग ${st} दिवस अभ्यास! असाच चालू ठेव.`, `${nmC()}${st} days in a row! Keep it up.`);
+    if (at.length && !yesterday && !todayDone) return T(`${nmC()}काल अभ्यास राहिला. आज थोडा तरी करूया.`, `${nmC()}you missed yesterday. Let's do a little today.`);
+    if (again && at.length) return T(`${nmC()}तुझी वाट पाहत होते! आज पुढचा धडा.`, `${nmC()}I was waiting for you! Next lesson today.`);
+    return T(`${hi}${nm1()}! चला, आज test देऊया.`, `${hi}${NM ? ', ' + NM : ''}! Let's take a test today.`);
+  }
+  const once = async (key, days) => { const r = (await DB.getSetting(key, null).catch(() => null)) || {}; if (r.done || Date.now() - (r.at || 0) < days * 864e5) return false; await DB.setSetting(key, { ...r, at: Date.now() }).catch(() => {}); return true; };
   async function chat(ui) {
-    UI = ui;
+    UI = ui; if (ui.name != null) NM = esc(String(ui.name || '').trim());
+    const note = h => (UI.note ? UI.note(h) : UI.say(h));   // written only, not spoken
     const E = await ENGINE_LOADER.ready().catch(() => null);
     if (!E) return;
     // 1) a test left half-way
@@ -254,28 +280,39 @@ const DT_ENGINE = (() => {
     // 2) the last result → the next step (no lock)
     const at = await myAttempts(), qzOf = new Map((await myQuizzes()).map(q => [q.quiz_id, q]));
     const top = at[0], topQ = top && qzOf.get(top.quiz_id);
+    if (topQ?.dt?.kind === 'weekly' && top.percent >= 60) await shareCard();
     if (topQ?.dt?.kind) {   // a practice paper / weekly test was the last thing done
       UI.say(T(`📄 <b>${esc(topQ.title)}</b>: ${top.score}/${top.max_score} (${Math.round(top.percent || 0)}%). ${top.percent >= PASS ? 'छान! 👍' : 'चुकलेल्या प्रश्नांची उकल एकदा वाचा 💪'}`, `📄 <b>${esc(topQ.title)}</b>: ${top.score}/${top.max_score} (${Math.round(top.percent || 0)}%). ${top.percent >= PASS ? 'Good! 👍' : 'Read the solutions of the wrong ones 💪'}`));
     }
     const last = at.find(a => qzOf.get(a.quiz_id) && !qzOf.get(a.quiz_id).dt.kind), qz = last ? qzOf.get(last.quiz_id) : null;
     if (last && qz?.dt) {
       const d = qz.dt, pc = Math.round(last.percent || 0), sc = `${last.score}/${last.max_score}`, ln = esc(subName(d.lesson));
+      const scW = T(sc, `${last.score} out of ${last.max_score}`), nTest = at.length;
+      // the teacher's words for this result (short, by name); the details are written only
+      const prev = at.find(a => a !== last && a.quiz_id === last.quiz_id);
+      if (prev && last.score > prev.score) UI.say(T(`${nmC()}मागच्यापेक्षा ${last.score - prev.score} गुण जास्त! प्रगती होत आहे!`, `${nmC()}${last.score - prev.score} marks more than last time! You're improving!`));
+      if (pc >= 80) UI.say([T(`शाब्बास${nm1()}! ${sc}. खूप छान!`, `Well done${NM ? ', ' + NM : ''}! ${scW}. Excellent!`), T(`${nmC()}तू आता छान अभ्यास करत आहेस!`, `${nmC()}you are studying really well now!`), T(`वा${nm1()}! असाच सराव ठेव, शिष्यवृत्ती नक्की!`, `Wow${nm1()}! Keep practising, the scholarship is yours!`)][nTest % 3]);
+      else if (pc >= 50) UI.say([T(`छान प्रयत्न${nm1()}! थोडा अजून सराव करूया.`, `Good try${NM ? ', ' + NM : ''}! Let's practise a little more.`), T(`${nmC()}चुकलेल्या प्रश्नांची उकल एकदा वाच.`, `${nmC()}read the solutions of the wrong ones once.`)][nTest % 2]);
+      else UI.say([T(`काळजी नको${nm1()}, आपण पुन्हा प्रयत्न करू.`, `Don't worry${NM ? ', ' + NM : ''}, we'll try again.`), T(`${nmC()}चुकांमधूनच शिकतो. चल, पुन्हा करूया.`, `${nmC()}we learn from mistakes. Come, let's do it again.`)][nTest % 2]);
+      if (d.no === 4 && pc >= PASS) UI.say(T(`अभिनंदन${nm1()}! हा धडा पूर्ण झाला.`, `Congratulations${NM ? ', ' + NM : ''}! This lesson is complete.`));
+      const wkN = at.filter(a => Date.now() - Date.parse(a.date || 0) < 7 * 864e5).length;
+      if (wkN >= 10 && await once('dt_week_praise', 7)) UI.say(T(`${nmC()}या आठवड्यात ${wkN} tests! तू खरंच मेहनती आहेस.`, `${nmC()}${wkN} tests this week! You really work hard.`));
       const nextNo = d.no && d.no < 4 ? d.no + 1 : 0, nextName = nextNo ? E.testName(d.lesson, nextNo, nextNo - 1, C.en ? 'en' : 'mr') : E.testName(d.lesson, 0, d.level, C.en ? 'en' : 'mr');
       const goNext = () => (nextNo ? start(d.subject, d.lesson, nextNo) : start(d.subject, d.lesson, 0, d.level));
       const wk = qz.questions?.some(x => x.key) ? weakKinds(qz, last)[0] : null;
       if (wk && d.lesson) { UI.say(T(`🎯 <b>${esc(kindLbl(d.subject, wk.key))}</b> मध्ये ${wk.n} पैकी ${wk.wrong} चुकले. याचा वेगळा सराव करूया?`, `🎯 <b>${esc(kindLbl(d.subject, wk.key))}</b>: ${wk.wrong} of ${wk.n} wrong. Practise this kind?`)); UI.buttons([[T('🎯 हो, सराव (10 प्रश्न)', '🎯 Yes, practise (10)'), () => startPaper(() => makeKind(d.subject, d.lesson, wk.key, Math.min(2, d.level || 0)))], [T('नंतर', 'Later'), () => {}]]); }
       if (pc >= PASS) {
-        UI.say(T(`शाब्बास! 🎉 <b>${esc(qz.title)}</b> मध्ये ${sc} (${pc}%). पुढची test: <b>${esc(nextName)}</b>`, `Well done! 🎉 <b>${esc(qz.title)}</b>: ${sc} (${pc}%). Next: <b>${esc(nextName)}</b>`));
+        note(T(`🎉 <b>${esc(qz.title)}</b>: ${sc} (${pc}%). पुढची test: <b>${esc(nextName)}</b>`, `🎉 <b>${esc(qz.title)}</b>: ${sc} (${pc}%). Next: <b>${esc(nextName)}</b>`));
         UI.buttons([[T('⬆️ पुढची test', '⬆️ Next test'), goNext], [T('📚 दुसरा धडा', '📚 Another lesson'), () => pickSubject()]]);
-        await rateCard(at.length);
+        if (!(pc >= 70 && await rateCard(at.length)) && pc >= 80) await shareCard();
       } else {
-        UI.say(T(`<b>${esc(qz.title)}</b> मध्ये ${sc} (${pc}%). ${PASS}% आले की पुढे जाऊ — चुकलेल्या प्रश्नांची उकल एकदा वाचा आणि पुन्हा प्रयत्न करा 💪 तुम्हाला हवी तर पुढची test लगेच देते.`,
+        note(T(`<b>${esc(qz.title)}</b>: ${sc} (${pc}%). ${PASS}% आले की पुढे जाऊ — चुकलेल्या प्रश्नांची उकल वाचा आणि पुन्हा प्रयत्न करा 💪 हवी तर पुढची test लगेच देते.`,
           `<b>${esc(qz.title)}</b>: ${sc} (${pc}%). At ${PASS}% we move on — read the solutions of the wrong ones and try again 💪 Or take the next test now if you like.`));
         UI.buttons([[T('🔁 हीच test पुन्हा', '🔁 This test again'), () => UI.open(qz.quiz_id)], [T('⬆️ पुढची test दे', '⬆️ Next test'), goNext], [T('📚 दुसरा धडा', '📚 Another lesson'), () => pickSubject()]]);
       }
       void ln;
     } else {
-      UI.say(T('📚 चला, धड्यानुसार test देऊया. प्रत्येक धड्याच्या 4 tests: सोपी, मध्यम, कठीण, मिक्स — 20 प्रश्न, 40 गुण.', '📚 Let us take lesson tests. Every lesson has 4 tests: Easy, Medium, Hard, Mix — 20 questions, 40 marks.'));
+      note(T('📚 प्रत्येक धड्याच्या 4 tests: सोपी, मध्यम, कठीण, मिक्स — 20 प्रश्न, 40 गुण.', '📚 Every lesson has 4 tests: Easy, Medium, Hard, Mix — 20 questions, 40 marks.'));
       UI.buttons([[T('📚 धडा निवडा', '📚 Choose a lesson'), () => pickSubject()]]);
     }
     // 3) a weekly test after every 5 lessons
@@ -293,7 +330,8 @@ const DT_ENGINE = (() => {
       const id = `dt-${C.exam}-${C.lang}-w-${w}`;
       if (done.has(id)) continue;
       const five = lessons.slice((w - 1) * 5, w * 5);
-      UI.say(T(`🗓️ 5 धडे पूर्ण! त्या 5 धड्यांवर <b>साप्ताहिक test ${w}</b> (25 प्रश्न): ${five.map(x => esc(x[1])).join(', ')}`, `🗓️ 5 lessons done! <b>Weekly test ${w}</b> on them (25 questions): ${five.map(x => esc(subName(x[1]))).join(', ')}`));
+      UI.say(T(`${nmC()}पाच धडे पूर्ण! आता साप्ताहिक test देऊया.`, `${nmC()}five lessons done! Now the weekly test.`));
+      (UI.note || UI.say)(T(`🗓️ <b>साप्ताहिक test ${w}</b> (25 प्रश्न): ${five.map(x => esc(x[1])).join(', ')}`, `🗓️ <b>Weekly test ${w}</b> (25 questions): ${five.map(x => esc(subName(x[1]))).join(', ')}`));
       UI.buttons([[T(`🗓️ साप्ताहिक test ${w}`, `🗓️ Weekly test ${w}`), () => startPaper(() => makeWeekly(w, five))], [T('नंतर', 'Later'), () => {}]]);
       return;   // one at a time
     }
@@ -447,12 +485,21 @@ const DT_ENGINE = (() => {
   }
 
   // ── ⭐ rating card (Play Store): after good results, at most once a week, never again after a tap ──
+  // asked once (3 tests done, 70%+); not rated → once more after 30 days. Never "give 5 stars" (Play policy);
+  // children under 13 cannot write a review → the parents are asked
   async function rateCard(nTests) {
-    if (nTests < 3) return;
-    const r = (await DB.getSetting(RATE_KEY, null).catch(() => null)) || {};
-    if (r.done || Date.now() - (r.at || 0) < 7 * 864e5) return;
-    await DB.setSetting(RATE_KEY, { ...r, at: Date.now() }).catch(() => {});
-    UI.card(`<b>⭐ ${T('app कसे वाटले?', 'How do you like the app?')}</b><small>${T('Play Store वर तुमचे मत आणि स्टार द्या — इतर मुलांनाही app सापडेल.', 'Give your stars and a few words on the Play Store — it helps other children find the app.')}</small><div class="dt-row"><button type="button" class="dt-pill dt-go" data-act="rate">⭐ ${T('स्टार द्या', 'Rate us')}</button></div>`);
+    if (nTests < 3 || !(await once(RATE_KEY, 30))) return false;
+    UI.say(T(`${nmC()}आज खूप छान गुण! आई-बाबांना दाखव.`, `${nmC()}great marks today! Show your parents.`));
+    UI.say(T('आई-बाबांना सांगा: Play Store वर app ला rating द्या.', 'Ask your parents to rate the app on the Play Store.'));
+    UI.card(`<b>⭐ ${T('तुम्हाला app कसे वाटले?', 'How do you like the app?')}</b><small>${T('तुम्हाला app कसे वाटले ते Play Store वर लिहा.', 'Write on the Play Store how you like the app.')}</small><div class="dt-row"><button type="button" class="dt-pill dt-go" data-act="rate">⭐ ${T('Rating द्या', 'Rate the app')}</button></div>`);
+    return true;
+  }
+  // share with friends: at most once a week, after a weekly test or a very good result
+  async function shareCard() {
+    if (!(await once('dt_share', 7))) return false;
+    UI.say(T(`${nmC()}तुझ्या मित्रांनाही हे app पाठव!`, `${nmC()}send this app to your friends too!`));
+    UI.card(`<small>${T('मित्रांसोबत सराव केला तर अजून मजा येईल.', 'Practising with friends is more fun.')}</small><div class="dt-row"><button type="button" class="dt-pill dt-go" data-act="share">📤 Share</button></div>`);
+    return true;
   }
   async function rate() {
     await DB.setSetting(RATE_KEY, { done: true, at: Date.now() }).catch(() => {});
@@ -460,6 +507,6 @@ const DT_ENGINE = (() => {
     window.open(PLAY, '_blank');
   }
 
-  return { examOf, langOf, context, active, chat, rate, speak, hush, initVoice, toggleVoice, isVoiceOn: () => voiceOn, makeTest, makePaper, makeWeekly, makeKind, kindStats, weakKinds, lessonState, openPlace, keepMaha, courseCard, addLessonChapters, ensureLessonTests, _mrSpeak: mrSpeak };
+  return { examOf, langOf, context, active, chat, greetLine, rate, speak, hush, initVoice, toggleVoice, isVoiceOn: () => voiceOn, makeTest, makePaper, makeWeekly, makeKind, kindStats, weakKinds, lessonState, openPlace, keepMaha, courseCard, addLessonChapters, ensureLessonTests, _mrSpeak: mrSpeak };
 })();
 window.DT_ENGINE = DT_ENGINE;
