@@ -3415,6 +3415,10 @@ const API = (() => {
   }
   // 📚 scholarship generator stock (Admin › Create Quiz › 🎓 शिष्यवृत्ती › साठा वाढवा)
   async function schStockGet(exam = '4') { return (await request(`/sch-stock?exam=${encodeURIComponent(exam)}`, { headers: await _adminAuth() }))?.data || null; }
+  // 🤖 the engine's महा-Test questions (Admin): counts per subject, add a batch of questions, clear
+  async function enginePoolGet(batch) { const r = await request('/weekly/admin/engine-pool?batch=' + encodeURIComponent(batch), { headers: await _adminAuth() }); return r?.data || {}; }
+  async function enginePoolAdd(batch, subject, questions) { const r = await request('/weekly/admin/engine-pool', { method: 'POST', headers: await _adminAuth(), body: JSON.stringify({ batch, subject, questions }) }); return r?.data; }
+  async function enginePoolClear(batch, subject) { const r = await request('/weekly/admin/engine-pool?batch=' + encodeURIComponent(batch) + '&subject=' + encodeURIComponent(subject || ''), { method: 'DELETE', headers: await _adminAuth() }); return r?.data; }
   // the question engine's Admin switches (teachers see Test 1–4)
   async function getEngineConfig() { const r = await request('/engine-config'); return r?.data || { teacher_tests: true }; }
   async function setEngineConfig(patch) { const r = await request('/engine-config', { method: 'PUT', headers: await _adminAuth(), body: JSON.stringify(patch) }); return r?.data; }
@@ -3536,7 +3540,7 @@ const API = (() => {
     safeFetch,
     toFrontendQuestion, toBackendQuestion,
     cacheQuizQuestions, cacheLessons,
-    syncServerQuestions, fetchAdminSyncState, syncStudentQuestions, fetchQBankIndex, fetchQBankChapter, fetchSyncState, fetchSchStock, getEngineConfig, setEngineConfig, syncServerLessons, syncServerBatches,
+    syncServerQuestions, fetchAdminSyncState, syncStudentQuestions, fetchQBankIndex, fetchQBankChapter, fetchSyncState, fetchSchStock, getEngineConfig, setEngineConfig, enginePoolGet, enginePoolAdd, enginePoolClear, syncServerLessons, syncServerBatches,
     syncServerBatchesForStudent,
     fetchMyAttempts, syncMyAttempts, forgetAttempt,
     createBatchCatalog, deleteBatchCatalog, renameBatchCatalog, setBatchCoverImage,

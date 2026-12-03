@@ -66,6 +66,7 @@ const ENGINE_TEST_VIEW = (() => {
     const opt = (v, t, cur) => `<option value="${esc(v)}"${v === cur ? ' selected' : ''}>${esc(t)}</option>`;
     body.innerHTML = `
       ${st.admin ? `<div class="etv-sw"><span>शिक्षकांना Test 1–4 दाखवा:</span><button type="button" class="etv-b${st.cfg.teacher_tests ? ' on' : ''}" data-sw="1">चालू</button><button type="button" class="etv-b${st.cfg.teacher_tests ? '' : ' on'}" data-sw="0">बंद</button></div>` + ['4', '7'].map(ex => { const p = st.cfg.practice?.[ex] || { on: false, per_day: 1 }; return `<div class="etv-sw"><span>📄 ${ex === '4' ? '4थी' : '7वी'} रोजचा सराव पेपर (Digital Teacher):</span><button type="button" class="etv-b${p.on ? ' on' : ''}" data-pr="${ex}" data-on="1">चालू</button><button type="button" class="etv-b${p.on ? '' : ' on'}" data-pr="${ex}" data-on="0">बंद</button><label>दिवसाला <select data-prn="${ex}">${[1, 2, 3, 4, 5, 6, 8, 10].map(n => `<option${n === p.per_day ? ' selected' : ''}>${n}</option>`).join('')}</select> पेपर</label></div>`; }).join('') + `` : '<p class="etv-note">तुमच्या विद्यार्थ्यांना Digital Teacher मध्ये हेच प्रश्न मिळतात — यावर तुमचा video बनवू शकता.</p>'}
+      ${st.admin ? '<div class="etv-sw" id="etv-maha" style="display:block"></div>' : ''}
       <div class="etv-row">
         <select data-k="exam" aria-label="इयत्ता">${opt('4', '4थी शिष्यवृत्ती', st.exam)}${opt('7', '7वी शिष्यवृत्ती', st.exam)}</select>
         <select data-k="lang" aria-label="माध्यम">${MEDIA.map(([v, t]) => opt(v, t, st.lang)).join('')}</select>
@@ -93,7 +94,57 @@ const ENGINE_TEST_VIEW = (() => {
         draw();
       }
     };
+    if (st.admin) maha();
     list();
+  }
+
+  // ── Admin: 🏆 the महा-Test's questions from the engine (made here, pictures uploaded once, kept apart from the
+  //    class's bank; a महा-Test schedule with "प्रश्न कुठून: 🤖 इंजिन" draws its papers from them) ──
+  const M = { batch: '', open: false };
+  async function maha() {
+    const box = document.getElementById('etv-maha'); if (!box) return;
+    if (!M.open) { box.innerHTML = '<button type="button" class="etv-b" data-mact="open">🏆 महा-Test साठी इंजिन प्रश्न</button> <span class="etv-note">4थी / 7वी च्या महा-Test चे प्रश्न इंजिनमधून (विद्यार्थ्यांच्या बँकेत दिसत नाहीत)</span>'; box.onclick = e => { if (e.target.dataset.mact === 'open') { M.open = true; maha(); } }; return; }
+    const batches = ((await DB.getAllBatches().catch(() => [])) || []).map(b => b.name || b).filter(Boolean);
+    if (!batches.includes(M.batch)) M.batch = batches.find(b => /शिष्यवृत्ती|scholar/i.test(b)) || batches[0] || '';
+    const ex = /(^|[^0-9])7\s*(वी|th)|सातवी/i.test(M.batch) ? '7' : '4', lang = /semi|सेमी/i.test(M.batch) ? 'semi' : /english/i.test(M.batch) ? 'en' : 'mr';
+    // the class's subjects as the server has them (a महा-Test paper uses those names) + the engine questions kept for each
+    let bsubs = [], have = {};
+    try { const pool = (await API.adminWeekly('GET', '/pool?batch=' + encodeURIComponent(M.batch) + '&source=engine')).data || []; bsubs = pool.map(x => x.subject); have = Object.fromEntries(pool.map(x => [x.subject, x.questions])); }
+    catch { bsubs = ((await DB.getSubjectsByBatch(M.batch).catch(() => [])) || []).map(x => x.name || x); }
+    const subs = (st.E.catalog(ex)[0]?.subjects || []).filter(x => !(lang === 'en' && x.subject === 'मराठी'));
+    const o = (v, t, cur) => `<option value="${esc(v)}"${v === cur ? ' selected' : ''}>${esc(t)}</option>`;
+    box.innerHTML = `<b>🏆 महा-Test साठी इंजिन प्रश्न</b>
+      <div class="etv-row"><select data-m="batch" aria-label="Class">${batches.map(b => o(b, b, M.batch)).join('')}</select></div>
+      <p class="etv-note">${ex === '7' ? '7वी' : '4थी'} · ${lang === 'en' ? 'English' : lang === 'semi' ? 'सेमी' : 'मराठी'} माध्यम. प्रत्येक विषयाचे प्रश्न class च्या कोणत्या विषयात जातील ते निवडा. पुढे महा-Test च्या schedule मध्ये "प्रश्न कुठून: 🤖 इंजिन" निवडा.</p>
+      ${subs.map(x => { const def = bsubs.includes(x.subject) ? x.subject : ''; return `<div class="etv-row" data-sub="${esc(x.subject)}"><span style="flex:1 1 110px">${esc(x.subject)}</span>
+        <select data-m="to" aria-label="class चा विषय">${o('', '— नको —', def)}${bsubs.map(b => o(b, b, def)).join('')}</select>
+        <select data-m="n" aria-label="किती">${[50, 100, 150, 200, 300].map(n => o(String(n), n + ' प्रश्न', '150')).join('')}</select>
+        <span class="etv-note">आत्ता: ${have[def] || 0}</span></div>`; }).join('')}
+      <div class="etv-row"><button type="button" class="etv-b on" data-mact="fill">🤖 प्रश्न बनवा आणि जतन करा</button><button type="button" class="etv-b" data-mact="clear">🗑️ या class चे सगळे काढा</button></div>
+      <p class="etv-note" id="etv-mst"></p>`;
+    const stat = t => { const e = document.getElementById('etv-mst'); if (e) e.textContent = t; };
+    box.onchange = e => { e.stopPropagation(); if (e.target.dataset.m === 'batch') { M.batch = e.target.value; maha(); } };
+    box.onclick = async e => {
+      const a = e.target.dataset.mact; if (!a) return; e.stopPropagation();
+      if (a === 'clear') { if (!confirm(M.batch + ' चे सगळे इंजिन महा-Test प्रश्न काढायचे?')) return; const r = await API.enginePoolClear(M.batch, ''); stat(`🗑️ ${r?.removed || 0} काढले`); return maha(); }
+      if (a !== 'fill') return;
+      const G = window.SCHGEN; if (!G) return stat('इंजिन नाही');
+      e.target.disabled = true; let total = 0;
+      try {
+        for (const row of box.querySelectorAll('[data-sub]')) {
+          const sub = row.dataset.sub, to = row.querySelector('[data-m=to]').value, n = +row.querySelector('[data-m=n]').value;
+          if (!to) continue;
+          stat(`${sub}: ${n} प्रश्न बनत आहेत…`);
+          const keys = (G.GROUPS[ex][sub] || []).flatMap(x => x[1]);
+          const items = G.generate(ex, sub, keys, n, 3, true, lang);
+          const recs = await G.toBankQuestions(items, { exam: ex, batch: M.batch, subject: to }, (k, i, m) => stat(`${sub}: ${k === 'upload' ? 'चित्रे जतन' : 'चित्रे'} ${i}/${m}`));
+          for (let i = 0; i < recs.length; i += 100) { const r = await API.enginePoolAdd(M.batch, to, recs.slice(i, i + 100)); total += r?.added || 0; stat(`${sub}: ${Math.min(i + 100, recs.length)}/${recs.length} जतन`); }
+        }
+        stat(`✓ ${total} प्रश्न जतन झाले`);
+      } catch (err) { stat('झाले नाही: ' + (err.message || '')); }
+      e.target.disabled = false;
+      setTimeout(maha, 1500);
+    };
   }
 
   async function list() {
