@@ -168,10 +168,16 @@ const DT_ENGINE = (() => {
     if (hu) parts.push(hu === 1 && !re && !th && !lk && !cr ? 'शंभर' : HUN[hu]); if (re) parts.push(MRN[re]);
     return parts.join(' ');
   }
+  const ORD = ['', '', 'द्वितीयांश', 'तृतीयांश', 'चतुर्थांश', 'पंचमांश', 'षष्ठांश', 'सप्तमांश', 'अष्टमांश', 'नवमांश', 'दशांश'];
+  const MATH = /[÷×=+−]|\s-\s/;
   function mrSpeak(t) {
+    t = String(t).replace(/[०-९]/g, d => '०१२३४५६७८९'.indexOf(d));
     return String(t).replace(/[०-९]/g, d => '०१२३४५६७८९'.indexOf(d)).replace(/(\d),(?=\d)/g, '$1')
       .replace(/₹\s*/g, '').replace(/(\d+)\.(\d+)/g, (m, a, b) => `${mrNum(+a)} पूर्णांक ${b.split('').map(d => MRN[+d]).join(' ')}`)
-      .replace(/(\d+)\s*\/\s*(\d+)/g, (m, a, b) => `${mrNum(+a)} बटे ${mrNum(+b)}`)
+      // owner 2026-12-03: textbook words, never "बटे" — a fraction in a sum: "तीन चतुर्थांश" / "अंश ७, छेद १२";
+      // a score or a count (28/40, 3/7): "चाळीस पैकी अठ्ठावीस"; ÷ भागिले, × गुणिले, + अधिक, − वजा, = बरोबर
+      .replace(/(\d+)\s*\/\s*(\d+)/g, (m, a, b) => (MATH.test(t) ? (+b >= 2 && +b <= 10 ? `${mrNum(+a)} ${ORD[+b]}` : `अंश ${mrNum(+a)}, छेद ${mrNum(+b)}`) : `${mrNum(+b)} पैकी ${mrNum(+a)}`))
+      .replace(/÷/g, ' भागिले ').replace(/×/g, ' गुणिले ').replace(/\s\+\s|\+/g, ' अधिक ').replace(/−|\s-\s/g, ' वजा ').replace(/=/g, ' बरोबर ')
       .replace(/(\d+)\s*%/g, (m, a) => `${mrNum(+a)} टक्के`)
       .replace(/\d+/g, m => (m.length > 12 ? m.split('').map(d => MRN[+d]).join(' ') : mrNum(+m)));
   }
