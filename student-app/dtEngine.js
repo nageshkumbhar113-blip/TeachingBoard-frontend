@@ -141,14 +141,27 @@ const DT_ENGINE = (() => {
   let voiceOn = false, voices = [];
   const loadVoices = () => { try { voices = speechSynthesis.getVoices() || []; } catch { voices = []; } };
   if (window.speechSynthesis) { loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
-  async function initVoice() { voiceOn = !!(await DB.getSetting(VOICE_KEY, false).catch(() => false)); return voiceOn; }
-  function toggleVoice() { voiceOn = !voiceOn; DB.setSetting(VOICE_KEY, voiceOn).catch(() => {}); if (!voiceOn) try { speechSynthesis.cancel(); } catch {} return voiceOn; }
+  // the voice is ON from the start (owner: sound without any phone setting); 🔊 / 🔇 in the chat
+  async function initVoice() { voiceOn = !!(await DB.getSetting(VOICE_KEY, true).catch(() => true)); return voiceOn; }
+  function toggleVoice() { voiceOn = !voiceOn; DB.setSetting(VOICE_KEY, voiceOn).catch(() => {}); if (!voiceOn) { try { speechSynthesis.cancel(); } catch {} try { NT()?.stop(); } catch {} } return voiceOn; }
+  // In the app (Android) the WebView has no reliable speechSynthesis → the phone's own text-to-speech
+  // (Capacitor TextToSpeech): मराठी if the phone has it, else हिंदी (reads देवनागरी; on almost every Android), else English
+  const NT = () => (window.Capacitor?.isNativePlatform?.() ? window.Capacitor?.Plugins?.TextToSpeech : null);
+  let ntLang = null;
+  async function nativeLang() {
+    if (ntLang) return ntLang;
+    for (const l of C.en ? ['en-IN', 'en-US'] : ['mr-IN', 'hi-IN', 'en-IN']) { try { const r = await NT().isLanguageSupported({ lang: l }); if (r?.supported) return (ntLang = l); } catch { /* next */ } }
+    return (ntLang = C.en ? 'en-US' : 'hi-IN');
+  }
   function speak(html) {
-    if (!voiceOn || !window.speechSynthesis || !C) return;
+    if (!voiceOn || !C) return;
+    const text = String(html).replace(/<[^>]+>/g, ' ').replace(/&[a-z]+;/g, ' ').replace(/[\u{1F300}-\u{1FAFF}☀-➿✓✕]/gu, '').replace(/\s+/g, ' ').trim();
+    if (!text) return;
+    const say = C.en ? text : mrSpeak(text);
+    if (NT()) { nativeLang().then(lang => NT().speak({ text: say, lang, rate: 0.95, pitch: 1.05, volume: 1, queueStrategy: 1 })).catch(() => {}); return; }
+    if (!window.speechSynthesis) return;
     try {
-      const text = String(html).replace(/<[^>]+>/g, ' ').replace(/&[a-z]+;/g, ' ').replace(/[\u{1F300}-\u{1FAFF}☀-➿✓✕]/gu, '').replace(/\s+/g, ' ').trim();
-      if (!text) return;
-      const u = new SpeechSynthesisUtterance(C.en ? text : mrSpeak(text));
+      const u = new SpeechSynthesisUtterance(say);
       const want = C.en ? ['en-IN', 'en'] : ['mr-IN', 'mr', 'hi-IN', 'hi'];
       u.voice = want.map(l => voices.find(v => v.lang && v.lang.toLowerCase().startsWith(l.toLowerCase()))).find(Boolean) || null;
       u.lang = u.voice?.lang || (C.en ? 'en-IN' : 'mr-IN'); u.rate = 0.95; u.pitch = 1.08;
@@ -201,7 +214,7 @@ const DT_ENGINE = (() => {
       if (wk && d.lesson) { UI.say(T(`🎯 <b>${esc(kindLbl(d.subject, wk.key))}</b> मध्ये ${wk.n} पैकी ${wk.wrong} चुकले. याचा वेगळा सराव करूया?`, `🎯 <b>${esc(kindLbl(d.subject, wk.key))}</b>: ${wk.wrong} of ${wk.n} wrong. Practise this kind?`)); UI.buttons([[T('🎯 हो, सराव (10 प्रश्न)', '🎯 Yes, practise (10)'), () => startPaper(() => makeKind(d.subject, d.lesson, wk.key, Math.min(2, d.level || 0)))], [T('नंतर', 'Later'), () => {}]]); }
       if (pc >= PASS) {
         UI.say(T(`शाब्बास! 🎉 <b>${esc(qz.title)}</b> मध्ये ${sc} (${pc}%). पुढची test: <b>${esc(nextName)}</b>`, `Well done! 🎉 <b>${esc(qz.title)}</b>: ${sc} (${pc}%). Next: <b>${esc(nextName)}</b>`));
-        UI.buttons([[`⬆️ ${nextName}`, goNext], [T('📚 दुसरा धडा', '📚 Another lesson'), () => pickSubject()]]);
+        UI.buttons([[T('⬆️ पुढची test', '⬆️ Next test'), goNext], [T('📚 दुसरा धडा', '📚 Another lesson'), () => pickSubject()]]);
         await rateCard(at.length);
       } else {
         UI.say(T(`<b>${esc(qz.title)}</b> मध्ये ${sc} (${pc}%). ${PASS}% आले की पुढे जाऊ — चुकलेल्या प्रश्नांची उकल एकदा वाचा आणि पुन्हा प्रयत्न करा 💪 तुम्हाला हवी तर पुढची test लगेच देते.`,
@@ -305,8 +318,11 @@ const DT_ENGINE = (() => {
   async function pickTest(sub, les) {
     const st = await lessonState(sub, les), E = window.ENGINE, L = C.en ? 'en' : 'mr';
     UI.say(T(`<b>${esc(les)}</b>: पहिल्या 4 tests सगळ्यांसाठी सारख्या. कोणतीही test कधीही देता येते.`, `<b>${esc(subName(les))}</b>: the first 4 tests are the same for everyone. Any test, any time.`));
-    const list = [1, 2, 3, 4].map(n => [`${E.testName(les, n, n - 1, L)}${st[n] != null ? ` · ${Math.round(st[n])}%` : ''}`, () => start(sub, les, n)]);
-    if (st[1] != null) [0, 1, 2, 3].forEach(lv => list.push([`🎲 ${E.testName(les, 0, lv, L)}`, () => start(sub, les, 0, lv)]));
+    // short names on the buttons (the lesson's name is in the line above them)
+    const lvN = i => (C.en ? ['Easy', 'Medium', 'Hard', 'Mix'] : ['सोपी', 'मध्यम', 'कठीण', 'मिक्स'])[i];
+    const list = [1, 2, 3, 4].map(n => [`${T('टेस्ट', 'Test')} ${n} ${lvN(n - 1)}${st[n] != null ? ` · ${Math.round(st[n])}%` : ''}`, () => start(sub, les, n)]);
+    if (st[1] != null) [0, 1, 2, 3].forEach(lv => list.push([`🎲 ${T('नवी टेस्ट', 'New test')} ${lvN(lv)}`, () => start(sub, les, 0, lv)]));
+    void L;
     const ks = E.catalog(C.exam)[0].subjects.find(s => s.subject === sub)?.lessons.find(l => l.name === les)?.kinds || [];
     const kst = await kindStats(), done = ks.filter(k => kst[k.key]).length;
     if (ks.length > 1) { UI.say(T(`प्रकार: <b>${done}/${ks.length}</b> सरावले`, `Kinds practised: <b>${done}/${ks.length}</b>`)); list.push([T(`🎯 प्रकारानुसार सराव (${ks.length})`, `🎯 Practise by kind (${ks.length})`), () => pickKind(sub, les)]); }

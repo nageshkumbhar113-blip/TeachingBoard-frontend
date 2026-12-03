@@ -31,8 +31,19 @@ const TTS = (() => {
   // PUBLIC API
   // ════════════════════════
 
+  // the app (Android WebView): the phone's own text-to-speech — मराठी if the phone has it, else हिंदी, else English
+  const _native = () => (window.Capacitor?.isNativePlatform?.() ? window.Capacitor?.Plugins?.TextToSpeech : null);
+  let _nLang = null;
+  async function _nativeLang() {
+    if (_nLang) return _nLang;
+    const want = I18N.getLang() === 'en' ? ['en-IN', 'en-US'] : ['mr-IN', 'hi-IN', 'en-IN'];
+    for (const l of want) { try { if ((await _native().isLanguageSupported({ lang: l }))?.supported) return (_nLang = l); } catch { /* next */ } }
+    return (_nLang = want[1]);
+  }
   function read(text) {
-    if (!enabled || !synth) return;
+    if (!enabled) return;
+    if (_native()) { _native().stop().catch(() => {}); _nativeLang().then(lang => _native().speak({ text: String(text || ''), lang, rate: 0.95, pitch: 1, volume: 1 })).catch(() => {}); return; }
+    if (!synth) return;
     synth.cancel();
     const utt   = new SpeechSynthesisUtterance(text);
     const voice = _getBestVoice(I18N.getLang());
@@ -50,7 +61,7 @@ const TTS = (() => {
       btn.title      = enabled ? 'TTS: ON' : 'TTS: OFF';
       btn.style.color = enabled ? 'var(--accent)' : '';
     }
-    if (!enabled && synth) synth.cancel();
+    if (!enabled) { if (synth) synth.cancel(); _native()?.stop().catch(() => {}); }
     APP.toast(enabled ? '🔊 Text-to-Speech ON' : '🔇 Text-to-Speech OFF', 'info');
     return enabled;
   }

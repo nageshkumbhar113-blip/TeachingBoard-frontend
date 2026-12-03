@@ -5577,3 +5577,6 @@ body.mode-board .bottom-nav #bnav-mode { color: var(--accent, #f0883e); }
 
 /* the test page before a test (instructions / Digital Teacher "▶ सुरू करा") stays above the bottom bar and the floating teacher */
 #instructions-gate-modal { z-index: 1000; }
+
+/* Digital Teacher buttons: long names wrap instead of running off the screen */
+#dt-log .dt-pill { white-space: normal; max-width: 100%; text-align: left; line-height: 1.35; }

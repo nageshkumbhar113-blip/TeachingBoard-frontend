@@ -305,7 +305,7 @@ const DIGITAL_TEACHER = (() => {
     const n = pending().length;
     // 4थी / 7वी without a Study Plan yet: the tests first, the plan on a tap
     if (!D.plan && _eng()) {
-      say(S.opened ? T().again(esc(name)) : T().welcome(greetWord(), esc(name), 0, false));
+      say(S.opened ? T().again(esc(name)) : L === 'en' ? `${greetWord()}${name ? ', ' + esc(name) : ''}! 👋 Let's take a test today.` : `${greetWord()}${name ? ' ' + esc(name) : ''}! 👋 चला, आज test देऊया.`);
       if (!S.opened) { S.opened = true; _save(); }
       _tiles();
       S.log.forEach(h => say(h));
