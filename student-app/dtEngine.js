@@ -190,11 +190,20 @@ const DT_ENGINE = (() => {
     for (const l of C.en ? ['en-IN', 'en-US'] : ['mr-IN', 'hi-IN', 'en-IN']) { try { const r = await NT().isLanguageSupported({ lang: l }); if (r?.supported) return (ntLang = l); } catch { /* next */ } }
     return (ntLang = C.en ? 'en-US' : 'hi-IN');
   }
+  let lastSay = 0;
+  // stop the teacher at once (a button, Next / Prev, a test opening, the chat closing)
+  function hush(keepClock) { if (!keepClock) lastSay = 0; try { window.speechSynthesis?.cancel(); } catch {} try { NT()?.stop().catch(() => {}); } catch {} }
   function speak(html) {
     if (!voiceOn || !C) return;
-    const text = String(html).replace(/<[^>]+>/g, ' ').replace(/&[a-z]+;/g, ' ').replace(/[\u{1F300}-\u{1FAFF}☀-➿✓✕]/gu, '').replace(/\s+/g, ' ').trim();
+    const text = String(html).replace(/<[^>]+>/g, ' ').replace(/&[a-z]+;/g, ' ').replace(/[\u{1F300}-\u{1FAFF}⌀-⏿☀-➿✓✕]/gu, '').replace(/\s+/g, ' ').trim();
     if (!text) return;
-    const say = C.en ? text : mrSpeak(text);
+    // owner 2026-12-03: short lines only — the first sentence, at most 12 words (the rest stays written in the chat)
+    let first = (text.split(/(?<=[.!?।])\s+|\s+—\s+/)[0] || text).trim();
+    const w = first.split(' '); if (w.length > 12) first = w.slice(0, 12).join(' ');
+    const say = C.en ? first : mrSpeak(first);
+    // lines said together (one reply) play one after another; a new reply stops what was still playing
+    const now = Date.now(), burst = now - lastSay < 1500; lastSay = now;
+    if (!burst) hush(true);
     if (NT()) { nativeLang().then(lang => NT().speak({ text: say, lang, rate: 0.95, pitch: 1.05, volume: 1, queueStrategy: 1 })).catch(() => {}); return; }
     if (!window.speechSynthesis) return;
     try {
@@ -260,7 +269,7 @@ const DT_ENGINE = (() => {
       }
       void ln;
     } else {
-      UI.say(T('📚 चला, धड्यानुसार test देऊया. प्रत्येक धड्याच्या 4 tests: सोपी, मध्यम, कठीण, मिक्स — 20 प्रश्न, 20 गुण.', '📚 Let us take lesson tests. Every lesson has 4 tests: Easy, Medium, Hard, Mix — 20 questions, 20 marks.'));
+      UI.say(T('📚 चला, धड्यानुसार test देऊया. प्रत्येक धड्याच्या 4 tests: सोपी, मध्यम, कठीण, मिक्स — 20 प्रश्न, 40 गुण.', '📚 Let us take lesson tests. Every lesson has 4 tests: Easy, Medium, Hard, Mix — 20 questions, 40 marks.'));
       UI.buttons([[T('📚 धडा निवडा', '📚 Choose a lesson'), () => pickSubject()]]);
     }
     // 3) a weekly test after every 5 lessons
@@ -445,6 +454,6 @@ const DT_ENGINE = (() => {
     window.open(PLAY, '_blank');
   }
 
-  return { examOf, langOf, context, active, chat, rate, speak, initVoice, toggleVoice, isVoiceOn: () => voiceOn, makeTest, makePaper, makeWeekly, makeKind, kindStats, weakKinds, lessonState, openPlace, keepMaha, courseCard, addLessonChapters, ensureLessonTests, _mrSpeak: mrSpeak };
+  return { examOf, langOf, context, active, chat, rate, speak, hush, initVoice, toggleVoice, isVoiceOn: () => voiceOn, makeTest, makePaper, makeWeekly, makeKind, kindStats, weakKinds, lessonState, openPlace, keepMaha, courseCard, addLessonChapters, ensureLessonTests, _mrSpeak: mrSpeak };
 })();
 window.DT_ENGINE = DT_ENGINE;

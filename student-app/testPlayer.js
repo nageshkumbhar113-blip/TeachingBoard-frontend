@@ -437,6 +437,7 @@ const TEST_PLAYER = (() => {
   // ════════════════════════
 
   async function _renderQuestion() {
+    window.DT_ENGINE?.hush?.();   // owner 2026-12-03: the teacher stops at once when a test opens / Next / Prev
     _stopPerQTimer();
     state.answered   = false;
     state.qStartTime = Date.now();

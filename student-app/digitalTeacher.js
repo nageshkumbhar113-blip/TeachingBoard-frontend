@@ -238,7 +238,7 @@ const DIGITAL_TEACHER = (() => {
     $('dt-log').addEventListener('click', _onLogClick);
     return m;
   }
-  function close() { $('dt-sheet')?.remove(); _paintFab(); }
+  function close() { window.DT_ENGINE?.hush?.(); $('dt-sheet')?.remove(); _paintFab(); }
   const _scroll = () => requestAnimationFrame(() => { const l = $('dt-log'); if (l) l.scrollTop = l.scrollHeight; });
   const _add = h => { $('dt-log')?.insertAdjacentHTML('beforeend', h); _scroll(); };
   const _eng = () => !!window.DT_ENGINE?.active();
@@ -249,7 +249,7 @@ const DIGITAL_TEACHER = (() => {
   function buttons(list) {
     const id = 'dtb' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
     _add(`<div class="dt-row" id="${id}">${list.map((x, i) => `<button type="button" class="dt-pill${i ? ' alt' : ''}" data-i="${i}">${esc(x[0])}</button>`).join('')}</div>`);
-    $(id).onclick = e => { const b = e.target.closest('button'); if (!b) return; $(id).remove(); me(list[+b.dataset.i][0]); setTimeout(list[+b.dataset.i][1], 300); };
+    $(id).onclick = e => { const b = e.target.closest('button'); if (!b) return; window.DT_ENGINE?.hush?.(); $(id).remove(); me(list[+b.dataset.i][0]); setTimeout(list[+b.dataset.i][1], 300); };
   }
   function taskCard(t) {
     const ty = TYPE[t.itemType] || { ic: '📌', label: t.itemType, btn: 'open' };
@@ -262,6 +262,7 @@ const DIGITAL_TEACHER = (() => {
   function _onLogClick(e) {
     const b = e.target.closest('.dt-go');
     if (!b || b.disabled) return;
+    window.DT_ENGINE?.hush?.();
     if (b.dataset.task) { const t = D.tasks.find(x => x.id === b.dataset.task); if (t) _openTask(t); }
     if (b.dataset.quiz) _openQuiz(b.dataset.quiz);
     if (b.dataset.act === 'refer') { S.referAt = Date.now(); _save(); window.REFER_EARN?.openModal?.(); }
