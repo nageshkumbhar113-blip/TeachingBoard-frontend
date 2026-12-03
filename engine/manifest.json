@@ -1,0 +1,13 @@
+{
+ "seq": 1,
+ "version": "2026.12.03-1",
+ "apiVersion": 1,
+ "minApp": "9.2.0",
+ "file": "packs/engine-2026.12.03-1.js",
+ "sha256": "f1841c8285533554a4274e8b0321e9bfa3d7bdbc5669f08cd7468a32937b1d81",
+ "size": 1665520,
+ "builtAt": "2026-12-03T01:52:21.246Z",
+ "releasedAt": "2026-12-03T01:52:27.155Z",
+ "killed": false,
+ "signature": "DUiKCd1jFI1NOjmbuVJp/DYXAPAb9UpjvM4rTqyMgegf970Uy/I/a4uRpkFK4c3werB50Iwaq68i2HmL3teFhg=="
+}
