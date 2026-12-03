@@ -2305,6 +2305,7 @@ const ADMIN = (() => {
       $('of-team-on').checked = !!c.team_enabled;
       $('of-team-p').value = (c.team_percents || []).join(', ');
       $('of-team-h').value = c.team_hours;
+      if ($('of-fe-on')) { $('of-fe-on').checked = c.free_end_enabled !== false; $('of-fe-p').value = c.free_end_percent ?? 30; $('of-fe-h').value = c.free_end_hours ?? 24; }
       _offerPreview(c.stop_all_at);
     } catch (err) { $('of-preview').textContent = 'आणता आलं नाही: ' + (err?.message || ''); }
   }
@@ -2319,6 +2320,7 @@ const ADMIN = (() => {
       team_enabled: $('of-team-on').checked,
       team_percents: String($('of-team-p').value || '').split(/[\s,]+/).map(Number).filter(x => x > 0),
       team_hours: Number($('of-team-h').value) || 3,
+      ...($('of-fe-on') ? { free_end_enabled: $('of-fe-on').checked, free_end_percent: Number($('of-fe-p').value) || 30, free_end_hours: Number($('of-fe-h').value) || 24 } : {}),
     };
   }
   // what parents will see, in one line
@@ -2330,7 +2332,8 @@ const ADMIN = (() => {
     const test = b.test_enabled
       ? `📝 ${b.name ? '<b>' + _esc(b.name) + '</b>: ' : ''}free test नंतर <b>${b.step1_percent}%</b> (${hrs(b.step1_hours)})${b.step2_percent && b.step2_hours ? `, मग <b>${b.step2_percent}%</b> (${hrs(b.step2_hours)})` : ''}, नंतर पूर्ण किंमत · ${rep}${b.start_date ? ' · ' + _esc(b.start_date) + ' पासून' : ''}${b.until ? ' · ' + _esc(b.until) + ' पर्यंत' : ''}`
       : '📝 Free test नंतरची सूट <b>बंद</b> — नवीन कुटुंबांना सूट मिळणार नाही';
-    const team = b.team_enabled ? `🎁 Team: ${b.team_percents.map(x => x + '%').join(' / ')} · ${b.team_hours} तास` : '🎁 Team सूट <b>बंद</b>';
+    const team = (b.team_enabled ? `🎁 Team: ${b.team_percents.map(x => x + '%').join(' / ')} · ${b.team_hours} तास` : '🎁 Team सूट <b>बंद</b>')
+      + (b.free_end_enabled === undefined ? '' : b.free_end_enabled ? `<br>🎓 मोफत दिवसांनंतर (4थी / 7वी): <b>${b.free_end_percent}%</b> (${hrs(b.free_end_hours)}), पहिल्या payment वर` : '<br>🎓 मोफत दिवसांनंतरची सूट <b>बंद</b>');
     $('of-preview').innerHTML = `${test}<br>${team}${stopAllAt ? `<br><small>🛑 शेवटचं "सगळ्या थांबवा": ${_esc(new Date(stopAllAt).toLocaleString('en-IN'))}</small>` : ''}`;
   }
   async function _saveOfferSettings(extra = {}) {

@@ -257,6 +257,7 @@ const DT_ENGINE = (() => {
   async function greetLine(name, hi, again) {
     NM = esc(String(name || '').trim());
     if (C.en) { const h = new Date().getHours(); hi = h < 12 ? '☀️ Good morning' : h < 17 ? '🙏 Hello' : h < 21 ? '🌇 Good evening' : '🌙 Good night'; }
+    if (isFreeOver(await API.getStudentProfile().catch(() => null))) return T(`${hi}${nm1()}! 🙏`, `${hi}${NM ? ', ' + NM : ''}! 🙏`);   // the free days are over: no "let's take a test"
     const at = await myAttempts(), y = new Date(); y.setDate(y.getDate() - 1);
     const st = streak(at), yesterday = at.some(a => dayOf(a) === dayOf({ date: y })), todayDone = at.some(a => dayOf(a) === dayOf({ date: new Date() }));
     if (st >= 2) return T(`${nmC()}सलग ${st} दिवस अभ्यास! असाच चालू ठेव.`, `${nmC()}${st} days in a row! Keep it up.`);
@@ -268,6 +269,11 @@ const DT_ENGINE = (() => {
   async function chat(ui) {
     UI = ui; if (ui.name != null) NM = esc(String(ui.name || '').trim());
     const note = h => (UI.note ? UI.note(h) : UI.say(h));   // written only, not spoken
+    // the free days are over → the teacher helps the family take the Test Series; paid → study only
+    const prof = await API.getStudentProfile().catch(() => null);
+    if (prof?.access_level === 'free') DB.setSetting('dt_was_free', true).catch(() => {});   // → "अभिनंदन" once after paying
+    if (await freeEndFlow(prof)) return;
+    await paidFlow(prof);
     const E = await ENGINE_LOADER.ready().catch(() => null);
     if (!E) return;
     // 1) a test left half-way
@@ -491,6 +497,99 @@ const DT_ENGINE = (() => {
     } catch (e) { console.warn('keep महा-Test', e); return false; }
   }
 
+  // ── 🎁 the free days are over (owner 2026-12-03): the teacher shows the child's own progress, the 30 % offer for
+  // 24 h (first payment only), a pay link the parents can open on their phone, and the team's numbers for help ──
+  const HELP = ['8390484545', '9226719313'];
+  const isFreeOver = p => !!p && p.access_level === 'free' && !!p.free_until && Date.now() >= Date.parse(p.free_until);
+  const leftTxt = ms => { const h = Math.floor(ms / 3600e3), m = Math.floor((ms % 3600e3) / 60e3); return h ? T(`${h} तास ${m} मिनिटे`, `${h} h ${m} min`) : T(`${m} मिनिटे`, `${m} min`); };
+  function helpHtml() {
+    const wa = n => `https://wa.me/91${n}?text=${encodeURIComponent(T(`नमस्कार, मला NKs Edu Test Series घ्यायला मदत हवी आहे. (Student: ${NM || ''})`, `Hello, I need help to take the NKs Edu Test Series. (Student: ${NM || ''})`))}`;
+    return `<div class="dtf-help"><small>${T('📞 पैसे भरायला काही अडचण आली तर call किंवा WhatsApp करा — ते मदत करतील:', '📞 Any trouble paying? Call or WhatsApp — they will help:')}</small>${HELP.map(n => `<div class="dt-row"><a class="dt-pill" href="tel:+91${n}">📞 ${n}</a><a class="dt-pill alt" href="${wa(n)}" target="_blank" rel="noopener">💬 WhatsApp</a></div>`).join('')}</div>`;
+  }
+  async function payLink(fe, plan) {   // the pay page with an order made for this child (kept while the price is the same)
+    const key = `${C.batch}|${plan}|${fe[plan].offer_price}`;
+    const old = await DB.getSetting('dt_paylink', null).catch(() => null);
+    if (old && old.key === key && Date.now() - old.at < 20 * 3600e3) return old.url;
+    const code = String(await DB.getSetting('student_code', '').catch(() => '') || ''), pin = String(await DB.getSetting('student_pin', '').catch(() => '') || '');
+    const prof = await API.getStudentProfile().catch(() => null);
+    const order = await API.createPaymentOrder({ student_code: code, pin, batch: C.batch, period: plan });
+    const q = new URLSearchParams({ order_id: order.order_id, amount: String(order.amount), currency: order.currency || 'INR', key_id: order.key_id, batch: C.batch, period: plan, name: prof?.name || '', contact: prof?.mobile || '' });
+    const url = `https://nkseduorbit.in/pay.html?${q}`;
+    DB.setSetting('dt_paylink', { key, url, at: Date.now() }).catch(() => {});
+    return url;
+  }
+  async function freeEndFlow(prof) {
+    if (!isFreeOver(prof)) return false;
+    let fe = null;
+    try { fe = await API.freeEndOffer(); } catch { /* offline: the card without prices */ }
+    const at = await myAttempts(), lessons = new Set(at.map(a => a.quiz_id).filter(id => /-t\d-/.test(id)));
+    const best = at.length ? Math.max(...at.map(a => a.score || 0)) : 0, bestOf = at.find(a => a.score === best)?.max_score || 40;
+    const offer = fe?.offer, ms = offer ? Date.parse(offer.ends) - Date.now() : 0;
+    const seen = await DB.getSetting('dt_fe_intro', null).catch(() => null);
+    if (!seen || (offer && seen.ends !== offer.ends)) {
+      UI.say(T(`${nmC()}तुझे मोफत दिवस संपले.`, `${nmC()}your free days are over.`));
+      if (at.length) (UI.note || UI.say)(T(`📊 मोफत दिवसांत: <b>${at.length}</b> tests · सर्वात जास्त <b>${best}/${bestOf}</b> · <b>${lessons.size}</b> धड्यांच्या tests`, `📊 In your free days: <b>${at.length}</b> tests · best <b>${best}/${bestOf}</b> · <b>${lessons.size}</b> lesson tests`));
+      UI.say(T(`तू छान अभ्यास करत आहेस. पुढेही चालू ठेवूया!`, `You are studying well. Let's keep going!`));
+      if (offer) UI.say(T(`आई-बाबांना सांगा: ${offer.percent >= 1 ? 'आज' : ''} ${Math.round(ms / 3600e3) || 1} तासांत NKs Edu ची Test Series घेतली तर ${offer.percent}% सूट!`, `Tell your parents: take the NKs Edu Test Series within ${Math.round(ms / 3600e3) || 1} hours and get ${offer.percent}% off!`));
+      else UI.say(T('आई-बाबांना सांगा: NKs Edu ची Test Series घेतली की सगळ्या tests उघडतील.', 'Ask your parents: take the NKs Edu Test Series to open all tests.'));
+      DB.setSetting('dt_fe_intro', { at: Date.now(), ends: offer?.ends || '' }).catch(() => {});
+    } else if (offer) UI.say(T(`${nmC()}सूट संपायला अजून ${leftTxt(ms)}.`, `${nmC()}the offer ends in ${leftTxt(ms)}.`));
+    else UI.say(T(`${nmC()}Test Series घेतली की सगळ्या tests पुन्हा उघडतील.`, `${nmC()}take the Test Series to open all tests again.`));
+    // the card: prices, ⏳, pay here, the message + forward to the parents, help
+    const plans = ['monthly', 'yearly'].filter(k => fe?.[k]);
+    const main = plans[0];
+    const pr = k => fe[k].offer_price < fe[k].price ? `<s>₹${fe[k].price}</s> <b>₹${fe[k].offer_price}</b>` : `<b>₹${fe[k].price}</b>`;
+    const id = 'dtf' + Date.now().toString(36);
+    UI.card(`<div id="${id}" class="dtf"><b>🎯 NKs Edu Test Series${offer ? ` — 🎁 ${offer.percent}% ${T('सूट', 'off')}` : ''}</b>
+      ${offer ? `<div class="dtf-timer">⏳ ${T('सूट संपायला', 'Offer ends in')} <b data-left>${leftTxt(ms)}</b> <small>(${T('फक्त पहिल्या payment वर', 'first payment only')})</small></div>` : ''}
+      ${plans.map(k => `<div class="dtf-price">${k === 'monthly' ? T('📅 महिना', '📅 Monthly') : T('🗓️ वर्ष', '🗓️ Yearly')}: ${pr(k)}</div>`).join('')}
+      <div class="dt-row"><button type="button" class="dt-pill dt-go" data-act="buy">💳 ${T('आत्ता घ्या', 'Take it now')}</button></div>
+      <div class="dtf-msg" data-msg>${main ? T('pay link तयार करत आहे…', 'Making the pay link…') : ''}</div>
+      ${helpHtml()}</div>`);
+    const box = document.getElementById(id);
+    if (offer && box) { const tm = setInterval(() => { const el = box.querySelector('[data-left]'); if (!el || !el.isConnected) return clearInterval(tm); const l = Date.parse(offer.ends) - Date.now(); if (l <= 0) { clearInterval(tm); el.textContent = T('संपली', 'over'); return; } el.textContent = leftTxt(l); }, 30e3); }
+    if (main && box) {
+      const msgEl = box.querySelector('[data-msg]');
+      try {
+        const url = await payLink(fe, main);
+        const amt = fe[main].offer_price;
+        const text = T(`नमस्कार 🙏\n${NM || 'आमच्या मुलाच्या'} साठी NKs Edu ची ${C.exam === '4' ? '4थी' : '7वी'} शिष्यवृत्ती Test Series${offer ? ` — ${offer.percent}% सूट (${leftTxt(ms)} साठी)` : ''}: ₹${amt} (${main === 'monthly' ? 'महिना' : 'वर्ष'}).\nपैसे भरण्यासाठी link:\n${url}\nमदत: ${HELP.join(' / ')}`,
+          `Hello 🙏\nNKs Edu ${C.exam}th Scholarship Test Series for ${NM || 'our child'}${offer ? ` — ${offer.percent}% off (for ${leftTxt(ms)})` : ''}: ₹${amt} (${main}).\nPay here:\n${url}\nHelp: ${HELP.join(' / ')}`);
+        msgEl.innerHTML = `<small>${T('👇 हा message आई-बाबांना पाठवा, किंवा याच phone वर pay करा:', '👇 Send this message to your parents, or pay on this phone:')}</small><pre class="dtf-text">${esc(text.replace(url, T('🔗 (pay link — पाठवल्यावर पूर्ण दिसेल)', '🔗 (pay link — sent in full)')))}</pre>
+          <div class="dt-row"><a class="dt-pill" href="${esc(url)}" target="_blank" rel="noopener">💳 ${T('इथेच pay करा', 'Pay here')}</a><button type="button" class="dt-pill alt" data-fwd>📤 ${T('आई-बाबांना पाठवा', 'Send to parents')}</button></div>`;
+        msgEl.querySelector('[data-fwd]').onclick = async () => {
+          try { if (window.Capacitor?.Plugins?.Share) return await window.Capacitor.Plugins.Share.share({ text }); if (navigator.share) return await navigator.share({ text }); } catch { /* closed */ }
+          window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+        };
+      } catch (e) { msgEl.innerHTML = `<small>${T('pay link आत्ता बनली नाही (internet?). "आत्ता घ्या" दाबा किंवा खालील क्रमांकावर call करा.', 'Could not make the pay link now (internet?). Tap "Take it now" or call the numbers below.')}</small>`; }
+    }
+    if (!document.getElementById('dtf-css')) { const st = document.createElement('style'); st.id = 'dtf-css'; st.textContent = `
+      .dtf { display: flex; flex-direction: column; gap: 6px; }
+      .dtf-timer { font-size: .9rem; color: #b45309; } .dtf-price { font-size: .92rem; } .dtf-price s { opacity: .6; }
+      .dtf-text { white-space: pre-wrap; word-break: break-word; font: inherit; font-size: .8rem; background: var(--surface2, rgba(127,127,127,.1)); border-radius: 10px; padding: 8px 10px; margin: 4px 0; }
+      .dtf-help { border-top: 1px dashed var(--border, #ddd); padding-top: 6px; } .dtf a.dt-pill { text-decoration: none; }`; document.head.appendChild(st); }
+    // महा-Test stays open; the menu stays (the papers / tests then say "Test Series")
+    return true;
+  }
+  // ── 💳 paid: no offers any more — study only; once "अभिनंदन", and a reminder before the Test Series ends ──
+  async function paidFlow(prof) {
+    if (!prof || prof.access_level === 'free') return;
+    if (await DB.getSetting('dt_was_free', false).catch(() => false)) {
+      DB.setSetting('dt_was_free', false).catch(() => {});
+      UI.say(T(`अभिनंदन${nm1()}! आता सगळ्या tests, पेपर आणि उकली उघडल्या. 🎉`, `Congratulations${NM ? ', ' + NM : ''}! All tests, papers and solutions are open now. 🎉`));
+    }
+    const exp = Date.parse(prof.expiry_date || '');
+    if (!Number.isFinite(exp)) return;
+    const days = Math.ceil((exp - Date.now()) / 864e5);
+    const step = days <= 1 ? 1 : days <= 7 ? 7 : 0;
+    if (!step || days < 0) return;
+    const key = `${new Date(exp).toISOString().slice(0, 10)}|${step}`;
+    if ((await DB.getSetting('dt_renew_seen', '').catch(() => '')) === key) return;
+    DB.setSetting('dt_renew_seen', key).catch(() => {});
+    UI.say(T(`${nmC()}Test Series ${days <= 1 ? 'उद्या' : days + ' दिवसांत'} संपत आहे. पुढे चालू ठेवूया!`, `${nmC()}your Test Series ends ${days <= 1 ? 'tomorrow' : 'in ' + days + ' days'}. Let's keep going!`));
+    UI.card(`<div class="dt-row"><button type="button" class="dt-pill dt-go" data-act="buy">💳 ${T('पुढे चालू ठेवा', 'Renew')}</button></div>${helpHtml()}`);
+  }
+
   // ── the student asks (the menu under the chat, owner 2026-12-03) ──
   async function ask(what, ui) {
     if (ui) { UI = ui; if (ui.name != null) NM = esc(String(ui.name || '').trim()); }
@@ -532,7 +631,8 @@ const DT_ENGINE = (() => {
     if (!C) { const p = await DB.getSetting('student_profile', null).catch(() => null); if (!(await context(p))) { document.getElementById('dt-home-cards')?.remove(); return; } }
     const at = await myAttempts(), qzOf = new Map((await myQuizzes()).map(q => [q.quiz_id, q]));
     // 📄 papers
-    const p = (await config(false, 600_000)).practice?.[C.exam], day = ymd()   // Home: the Admin's switch within 10 min, done = new Set(at.map(a => a.quiz_id));
+    // Home: the Admin's switch shows within 10 min
+    const p = (await config(false, 600_000)).practice?.[C.exam], day = ymd(), done = new Set(at.map(a => a.quiz_id));
     let paperSub = T('अजून सुरू नाही', 'Not started yet'), paperOn = false;
     if (p?.on) { paperOn = true; const left = Array.from({ length: p.per_day }, (_, i) => i + 1).filter(i => !done.has(`dt-${C.exam}-${C.lang}-p-${day}-${i}`)).length; paperSub = left ? T(`आज ${left} पेपर`, `${left} today`) : T('आजचे झाले ✓', 'Done today ✓'); }
     // 🗓️ weekly

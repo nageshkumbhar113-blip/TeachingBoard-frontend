@@ -269,6 +269,7 @@ const DIGITAL_TEACHER = (() => {
     if (b.dataset.act === 'share') window.APP?.shareApp?.();
     if (b.dataset.act === 'rate') window.DT_ENGINE?.rate();
     if (b.dataset.act === 'places') window.DT_ENGINE?.openPlace();
+    if (b.dataset.act === 'buy') window.APP?.offerSubscribe?.();
   }
 
   const dmy = iso => { const d = new Date(iso); return `${d.getDate()} ${T().months[d.getMonth()]}`; };
