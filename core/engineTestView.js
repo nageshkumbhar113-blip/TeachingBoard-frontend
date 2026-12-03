@@ -115,11 +115,11 @@ const ENGINE_TEST_VIEW = (() => {
     const o = (v, t, cur) => `<option value="${esc(v)}"${v === cur ? ' selected' : ''}>${esc(t)}</option>`;
     box.innerHTML = `<b>🏆 महा-Test साठी इंजिन प्रश्न</b>
       <div class="etv-row"><select data-m="batch" aria-label="Class">${batches.map(b => o(b, b, M.batch)).join('')}</select></div>
-      <p class="etv-note">${ex === '7' ? '7वी' : '4थी'} · ${lang === 'en' ? 'English' : lang === 'semi' ? 'सेमी' : 'मराठी'} माध्यम. प्रत्येक विषयाचे प्रश्न class च्या कोणत्या विषयात जातील ते निवडा. पुढे महा-Test च्या schedule मध्ये "प्रश्न कुठून: 🤖 इंजिन" निवडा.</p>
+      <p class="etv-note">${ex === '7' ? '7वी' : '4थी'} · ${lang === 'en' ? 'English' : lang === 'semi' ? 'सेमी' : 'मराठी'} माध्यम. इंजिन स्वतः खऱ्या पेपरच्या पद्धतीने (2020–24 च्या पेपरमध्ये प्रत्येक प्रकार जितक्या वेळा आला तितकेच) पूर्ण पेपर बनवते — प्रत्येक आठवड्याचा एक. महा-Test दर आठवड्याला पुढचा न वापरलेला पेपर घेते. महा-Test च्या schedule मध्ये "प्रश्न कुठून: 🤖 इंजिन" आणि पेपरमध्ये विषयांचे प्रश्न खालीलप्रमाणे ठेवा.</p>
+      <div class="etv-row"><label>किती आठवड्यांचे पेपर <select data-m="weeks">${[1, 2, 4, 8, 12].map(n => o(String(n), String(n), '4')).join('')}</select></label></div>
       ${subs.map(x => { const def = bsubs.includes(x.subject) ? x.subject : ''; return `<div class="etv-row" data-sub="${esc(x.subject)}"><span style="flex:1 1 110px">${esc(x.subject)}</span>
         <select data-m="to" aria-label="class चा विषय">${o('', '— नको —', def)}${bsubs.map(b => o(b, b, def)).join('')}</select>
-        <select data-m="n" aria-label="किती">${[50, 100, 150, 200, 300].map(n => o(String(n), n + ' प्रश्न', '150')).join('')}</select>
-        <span class="etv-note">आत्ता: ${have[def] || 0}</span></div>`; }).join('')}
+        <span class="etv-note">पेपरमध्ये ${(window.SCH?.PAPER_N || {})[x.subject] || 50} प्रश्न · आत्ता: ${have[def] || 0}</span></div>`; }).join('')}
       <div class="etv-row"><button type="button" class="etv-b on" data-mact="fill">🤖 प्रश्न बनवा आणि जतन करा</button><button type="button" class="etv-b" data-mact="clear">🗑️ या class चे सगळे काढा</button></div>
       <p class="etv-note" id="etv-mst"></p>`;
     const stat = t => { const e = document.getElementById('etv-mst'); if (e) e.textContent = t; };
@@ -130,17 +130,19 @@ const ENGINE_TEST_VIEW = (() => {
       if (a !== 'fill') return;
       const G = window.SCHGEN; if (!G) return stat('इंजिन नाही');
       e.target.disabled = true; let total = 0;
+      const weeks = +box.querySelector('[data-m=weeks]').value, base = Math.floor(Date.now() / 1000);   // paper sets: older first
       try {
-        for (const row of box.querySelectorAll('[data-sub]')) {
-          const sub = row.dataset.sub, to = row.querySelector('[data-m=to]').value, n = +row.querySelector('[data-m=n]').value;
+        for (let w = 1; w <= weeks; w++) for (const row of box.querySelectorAll('[data-sub]')) {
+          const sub = row.dataset.sub, to = row.querySelector('[data-m=to]').value, n = (window.SCH?.PAPER_N || {})[sub] || 50;
           if (!to) continue;
-          stat(`${sub}: ${n} प्रश्न बनत आहेत…`);
+          stat(`पेपर ${w}/${weeks} · ${sub}: ${n} प्रश्न बनत आहेत…`);
           const keys = (G.GROUPS[ex][sub] || []).flatMap(x => x[1]);
-          const items = G.generate(ex, sub, keys, n, 3, true, lang);
-          const recs = await G.toBankQuestions(items, { exam: ex, batch: M.batch, subject: to }, (k, i, m) => stat(`${sub}: ${k === 'upload' ? 'चित्रे जतन' : 'चित्रे'} ${i}/${m}`));
-          for (let i = 0; i < recs.length; i += 100) { const r = await API.enginePoolAdd(M.batch, to, recs.slice(i, i + 100)); total += r?.added || 0; stat(`${sub}: ${Math.min(i + 100, recs.length)}/${recs.length} जतन`); }
+          const items = G.generate(ex, sub, keys, n, 3, true, lang);   // weighted = the real papers' pattern
+          const recs = (await G.toBankQuestions(items, { exam: ex, batch: M.batch, subject: to }, (k, i, m) => stat(`पेपर ${w} · ${sub}: ${k === 'upload' ? 'चित्रे जतन' : 'चित्रे'} ${i}/${m}`)))
+            .map((r, i) => ({ ...r, set: base + w, seq: i }));
+          for (let i = 0; i < recs.length; i += 100) { const r = await API.enginePoolAdd(M.batch, to, recs.slice(i, i + 100)); total += r?.added || 0; }
         }
-        stat(`✓ ${total} प्रश्न जतन झाले`);
+        stat(`✓ ${weeks} पेपर, ${total} प्रश्न जतन झाले`);
       } catch (err) { stat('झाले नाही: ' + (err.message || '')); }
       e.target.disabled = false;
       setTimeout(maha, 1500);
