@@ -70,14 +70,27 @@
   function build({ exam, subject, lessons, count = 20, level = 0, lang = 'mr', seed, base } = {}) {
     const keys = keysOf(exam, subject, lessons);
     const lv = Math.max(0, Math.min(3, level)), has = seed !== undefined && seed !== null;
-    const gen = (n, L) => G.generate(String(exam), subject, keys, n, L, true, lang);
-    // a small lesson may not have `count` different questions at one level → top up from the other levels (still no repeats)
+    const gen = (n, L, ks = keys) => G.generate(String(exam), subject, ks, n, L, true, lang);
+    // no lesson test asks one way only (owner: many forms in every lesson): at most CAP questions of one kind
+    // when the lesson has 3+ kinds (questions on one figure stay together); a small lesson may not have `count`
+    // different questions at one level → top up from the other kinds / levels (still no repeats)
+    const CAP = keys.length >= 3 ? Math.max(6, Math.ceil(count * 0.4)) : count;
     const run = () => {
-      const out = [], seen = new Set();
+      const out = [], seen = new Set(), per = {}, grps = new Set(); let relax = false;
       const take = list => { for (const it of list) { if (out.length >= count) break; const q = it.src === 'fig' ? figItem(it) : schItem(it); const k2 = q.id.startsWith('f') ? q.id : q.question;   // figure questions share one sentence → their picture decides
-          if (!seen.has(q.id) && !seen.has(k2)) { seen.add(q.id); seen.add(k2); out.push(q); } } };
+          if (seen.has(q.id) || seen.has(k2)) continue;
+          if (!relax && (per[q.key] || 0) >= CAP && !(q.grp && grps.has(q.grp))) continue;
+          seen.add(q.id); seen.add(k2); out.push(q); per[q.key] = (per[q.key] || 0) + 1; if (q.grp) grps.add(q.grp); } };
+      const open = () => keys.filter(k => (per[k] || 0) < CAP);
       take(has ? seeded(seed, () => gen(count, lv)) : gen(count, lv));
-      for (let k = 0; out.length < count && k < 6; k++) { const L = [3, 0, 1, 2, 3, 3][k]; take(has ? seeded(`${seed}|+${k}`, () => gen(count, L)) : gen(count, L)); }
+      for (let k = 0; out.length < count && k < 8; k++) {
+        const L = [lv, lv, 3, 0, 1, 2, 3, 3][k], ks = k < 6 ? open() : keys;
+        if (!ks.length) continue;
+        take(has ? seeded(`${seed}|+${k}`, () => gen(count, L, ks)) : gen(count, L, ks));
+      }
+      // the lesson really has too few kinds: fill up (20 questions = 20 marks wins over the kinds rule)
+      relax = true;
+      for (let k = 0; out.length < count && k < 4; k++) take(has ? seeded(`${seed}|r${k}`, () => gen(count, [lv, 3, 0, 2][k])) : gen(count, [lv, 3, 0, 2][k]));
       return out;
     };
     return base && ST() ? ST().withBase(run) : run();
