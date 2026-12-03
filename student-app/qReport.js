@@ -84,7 +84,7 @@ const Q_REPORT = (() => {
   const BLK = 'q_blocked';
   async function blocked() {
     let b = await DB.getSetting(BLK, null).catch(() => null);
-    if ((!b || Date.now() - b.at > 3600e3) && navigator.onLine !== false) {
+    if (!b && navigator.onLine !== false) {   // first time only — then it comes with the day packet (2026-12-04)
       try { const keys = await API.request('/question-reports/blocked').then(r => r?.data || []); b = { at: Date.now(), keys }; DB.setSetting(BLK, b).catch(() => {}); } catch { /* the old list */ }
     }
     return new Set(b?.keys || []);

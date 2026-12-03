@@ -1904,6 +1904,8 @@ const API = (() => {
     const cachedQuiz = attempt.quiz_id ? await DB.getQuiz(attempt.quiz_id).catch(() => null) : null;
     // a Digital Teacher test (made on the phone, no quiz on the server): its counts go to /attempts/engine
     if (cachedQuiz?.source === 'engine' || /^dt-/.test(String(attempt.quiz_id || ''))) {
+      // 2026-12-04: no call per test — the day's tests go in ONE day packet (student-app/dayPacket.js)
+      if (window.DAY_PACKET) return { success: true, data: { attempt_id: attempt.attempt_id || '', quiz_id: attempt.quiz_id, submitted_at: attempt.date || new Date().toISOString(), packet: true } };
       const ans = Array.isArray(attempt.answers) ? attempt.answers : [];
       const correct = ans.filter(a => a.correct).length, skipped = ans.filter(a => a.given == null || a.given === '').length;
       return request('/attempts/engine', {
@@ -3429,6 +3431,8 @@ const API = (() => {
   async function adminResolveReport(key, status) { const token = await ensureAdminSession(); return request('/question-reports/admin/resolve', { method: 'POST', headers: { Authorization: `Bearer ${token}` }, body: JSON.stringify({ key, status }) }); }
   // 🎁 after the free days (4थी / 7वी): the Digital Teacher's first-payment offer, prices and help numbers
   async function freeEndOffer() { const r = await request('/student/free-end-offer', { method: 'POST', headers: await _studentAuth(), body: '{}' }); return r?.data || null; }
+  // 📦 the Digital Teacher's one call a day (owner 2026-12-04)
+  async function sendDayPacket(body) { const r = await request('/student/day', { method: 'POST', headers: await _studentAuth(), body: JSON.stringify(body) }); return r?.data || {}; }
   async function getEngineConfig() { const r = await request('/engine-config'); return r?.data || { teacher_tests: true }; }
   async function setEngineConfig(patch) { const r = await request('/engine-config', { method: 'PUT', headers: await _adminAuth(), body: JSON.stringify(patch) }); return r?.data; }
   async function schStockSave(payload) { return request('/sch-stock/batch', { method: 'POST', headers: await _adminAuth(), body: JSON.stringify(payload) }); }
@@ -3549,7 +3553,7 @@ const API = (() => {
     safeFetch,
     toFrontendQuestion, toBackendQuestion,
     cacheQuizQuestions, cacheLessons,
-    syncServerQuestions, fetchAdminSyncState, syncStudentQuestions, fetchQBankIndex, fetchQBankChapter, fetchSyncState, fetchSchStock, getEngineConfig, setEngineConfig, enginePoolGet, enginePoolAdd, enginePoolClear, syncServerLessons, syncServerBatches,
+    syncServerQuestions, fetchAdminSyncState, syncStudentQuestions, fetchQBankIndex, fetchQBankChapter, fetchSyncState, fetchSchStock, sendDayPacket, getEngineConfig, setEngineConfig, enginePoolGet, enginePoolAdd, enginePoolClear, syncServerLessons, syncServerBatches,
     syncServerBatchesForStudent,
     fetchMyAttempts, syncMyAttempts, forgetAttempt,
     createBatchCatalog, deleteBatchCatalog, renameBatchCatalog, setBatchCoverImage,

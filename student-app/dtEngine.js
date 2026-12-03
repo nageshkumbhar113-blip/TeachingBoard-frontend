@@ -284,8 +284,9 @@ const DT_ENGINE = (() => {
     const prof = await API.getStudentProfile().catch(() => null);
     // ⚠️ a question this student reported has been fixed → thanks
     try {
-      const fixed = navigator.onLine === false ? [] : await API.myFixedReports();
-      if (fixed.length) { UI.say(T(`${nmC()}तू कळवलेला प्रश्न दुरुस्त झाला. धन्यवाद! 🙏`, `${nmC()}the question you reported is fixed. Thank you! 🙏`)); API.toldFixedReports(fixed.map(x => x.key)).catch(() => {}); }
+      // 2026-12-04: they come with the day packet (no call here)
+      const fixed = (await DB.getSetting('dt_fixed', []).catch(() => [])) || [];
+      if (fixed.length) { UI.say(T(`${nmC()}तू कळवलेला प्रश्न दुरुस्त झाला. धन्यवाद! 🙏`, `${nmC()}the question you reported is fixed. Thank you! 🙏`)); DB.setSetting('dt_fixed', []).catch(() => {}); }
     } catch { /* next time */ }
     await teacherNews();
     if (prof?.access_level === 'free') DB.setSetting('dt_was_free', true).catch(() => {});   // → "अभिनंदन" once after paying
@@ -407,7 +408,9 @@ const DT_ENGINE = (() => {
   const paperLabel = k => (k === 1 ? T(`${C.lang === 'en' ? 'English' : 'मराठी'} + गणित`, 'English + Maths') : C.lang === 'en' ? 'Intelligence' : T('इंग्रजी + बुद्धिमत्ता', 'English + Intelligence'));
   async function config(fresh = false, maxAge = 3 * 3600_000) {
     const c = await DB.getSetting('dt_engine_cfg', null).catch(() => null);
-    if (c && !fresh && Date.now() - c.at < maxAge) return c.data;
+    // 2026-12-04: the day packet's reply says when the settings change → no reading every few hours
+    if (c && (!fresh || Date.now() - c.at < 3600e3)) return c.data;
+    void maxAge;
     if (navigator.onLine === false) return c?.data || {};
     try { const data = await API.getEngineConfig(); DB.setSetting('dt_engine_cfg', { at: Date.now(), data }).catch(() => {}); return data; } catch { return c?.data || {}; }
   }
@@ -593,6 +596,7 @@ const DT_ENGINE = (() => {
     if (!isFreeOver(prof)) return false;
     let fe = null;
     try { fe = await API.freeEndOffer(); } catch { /* offline: the card without prices */ }
+    if (fe) DB.setSetting('dt_fe_cache', { at: Date.now(), fe }).catch(() => {});   // the phone's offer card notification (cardNotify.js)
     const at = await myAttempts(), lessons = new Set(at.map(a => a.quiz_id).filter(id => /-t\d-/.test(id)));
     const best = at.length ? Math.max(...at.map(a => a.score || 0)) : 0, bestOf = at.find(a => a.score === best)?.max_score || 40;
     const offer = fe?.offer, ms = offer ? Date.parse(offer.ends) - Date.now() : 0;
@@ -808,7 +812,8 @@ const DT_ENGINE = (() => {
     if (!mahaLive) later.push({ k: 'maha', cls: '', tag: '🏆 महा-Test', sub: mahaNext ? T(`पुढचा: ${new Date(mahaNext.starts_at).getDate()}/${new Date(mahaNext.starts_at).getMonth() + 1}`, `Next: ${new Date(mahaNext.starts_at).getDate()}/${new Date(mahaNext.starts_at).getMonth() + 1}`) : T('अजून सुरू नाही', 'Not started yet'), meta: T('सगळ्या class सोबत · Rank', 'With the whole class · Rank'), btn: T('📂 सोडवलेले महा-Test', '📂 महा-Tests done'), off: true });
     // 👩‍🏫 the teacher (until one is joined)
     let hasTeacher = true;
-    try { hasTeacher = ((await window.TEACHER_CONNECT?.mine?.()) || []).length > 0; } catch { /* offline: not asked */ }
+    // 2026-12-04: the list is on the phone (from the day packet / the code typed) — no call
+    hasTeacher = ((await DB.getSetting('dt_tlist', []).catch(() => [])) || []).length > 0;
     if (!hasTeacher) later.push({ k: 'teacher', cls: 'wk-prac', tag: T('👩‍🏫 तुझे शिक्षक जोड', '👩‍🏫 Add your teacher'), sub: T('तुझे गुण त्यांना दिसतील', 'They will see your marks'), meta: T('code असेल तर टाक, नसेल तर त्यांना पाठव', 'Type their code, or send them a message'), btn: T('👩‍🏫 जोडा', '👩‍🏫 Add') });
     // 🎯 the Test Series (a free student)
     if (prof?.access_level === 'free') later.push({ k: 'series', cls: '', tag: '🎯 NKs Edu Test Series', sub: T('सगळे उघडा', 'Open everything'), meta: T('सगळ्या tests, पेपर, उकली, महा-Test', 'All tests, papers, solutions, महा-Test'), btn: T('💳 घ्या', '💳 Take it') });
@@ -860,7 +865,7 @@ const DT_ENGINE = (() => {
         b.onclick = async () => {
           const c = inp.value.trim().toUpperCase(); if (!c) return;
           b.disabled = true;
-          try { const t = await window.TEACHER_CONNECT.join(c); UI.say(T(`✅ ${esc(t.name)} जोडले गेले! आता तुझे गुण त्यांना दिसतील.`, `✅ ${esc(t.name)} added! They will see your marks.`)); }
+          try { const t = await window.TEACHER_CONNECT.join(c); { const l = (await DB.getSetting('dt_tlist', []).catch(() => [])) || []; if (!l.some(x => x.code === t.code)) DB.setSetting('dt_tlist', [...l, { code: t.code || c, name: t.name || '' }]).catch(() => {}); } UI.say(T(`✅ ${esc(t.name)} जोडले गेले! आता तुझे गुण त्यांना दिसतील.`, `✅ ${esc(t.name)} added! They will see your marks.`)); }
           catch (e) { b.disabled = false; UI.say(T(`हा code सापडला नाही. पुन्हा पाहा.`, `This code was not found. Check it again.`)); }
         };
       }],
@@ -878,12 +883,9 @@ const DT_ENGINE = (() => {
   // a teacher joined since last time (e.g. from the bot) → 🎉 once
   async function teacherNews() {
     try {
-      const list = (await window.TEACHER_CONNECT?.mine?.()) || [];
-      const known = (await DB.getSetting('dt_teachers', null).catch(() => null));
-      DB.setSetting('dt_teachers', list.map(t => t.code)).catch(() => {});
-      if (!Array.isArray(known)) return;
-      const nw = list.filter(t => !known.includes(t.code));
-      if (nw.length) UI.say(T(`🎉 ${nmC()}तुझे शिक्षक ${esc(nw[0].name)} app वर आले आणि तुला जोडले!`, `🎉 ${nmC()}your teacher ${esc(nw[0].name)} joined the app and added you!`));
+      // 2026-12-04: a teacher joined by the WhatsApp bot comes with the day packet (dayPacket.js → dt_tnew)
+      const nw = await DB.getSetting('dt_tnew', '').catch(() => '');
+      if (nw) { DB.setSetting('dt_tnew', '').catch(() => {}); UI.say(T(`🎉 ${nmC()}तुझे शिक्षक ${esc(nw)} app वर आले आणि तुला जोडले!`, `🎉 ${nmC()}your teacher ${esc(nw)} joined the app and added you!`)); }
     } catch { /* offline */ }
   }
 
