@@ -22,7 +22,7 @@ const DIGITAL_TEACHER = (() => {
 
   // ── language by the class's medium (owner 2026-11-15): English medium → English, Hindi → Hindi, else Marathi ──
   let L = 'mr';
-  const langOf = medium => { const m = String(medium || ''); return /hindi/i.test(m) ? 'hi' : (/english/i.test(m) && !/semi/i.test(m)) ? 'en' : 'mr'; };
+  const langOf = medium => { const m = String(medium || ''); return /hindi/i.test(m) ? 'hi' : (/english/i.test(m) && !/semi|सेमी/i.test(m)) ? 'en' : 'mr'; };
   const X = {
     mr: {
       kam: n => n === 1 ? 'काम' : 'कामं', greet: ['☀️ सुप्रभात', '🙏 नमस्कार', '🌇 शुभ संध्या', '🌙 शुभरात्री'],
@@ -125,7 +125,7 @@ const DIGITAL_TEACHER = (() => {
         try { const b = (await API.getBatchPlans()).find(x => x.name === batch); medium = { batch, medium: b?.medium || '' }; DB.setSetting('dt_medium', medium).catch(() => {}); } catch { /* keep Marathi */ }
       }
     }
-    L = langOf(medium?.medium);
+    L = langOf(`${medium?.medium || ''} ${batch}`);   // the class name counts too ("… (English Medium)"); सेमी stays मराठी
   }
 
   let S = null;            // { date, log:[{k,h}], opened, shared, referAt, pending, planAsked }
