@@ -7,6 +7,23 @@
 ════════════════════════════════════════ */
 
 const TEST_PLAYER = (() => {
+  // ── a short sound when an option is tapped (owner 2026-12-04): practice → right / wrong, exam → a tap;
+  //    good marks → a little "ta-da" with the fireworks. Made on the phone (Web Audio), no files. ──
+  let _ac = null;
+  function _sfx(kind) {
+    try {
+      _ac = _ac || new (window.AudioContext || window.webkitAudioContext)();
+      if (_ac.state === 'suspended') _ac.resume();
+      const t = _ac.currentTime;
+      const notes = { right: [660, 880], wrong: [240, 180], tap: [520], win: [523, 659, 784, 1047] }[kind] || [520];
+      notes.forEach((f, i) => {
+        const o = _ac.createOscillator(), g = _ac.createGain(), at = t + i * (kind === 'win' ? 0.12 : 0.09);
+        o.type = kind === 'wrong' ? 'triangle' : 'sine'; o.frequency.value = f;
+        g.gain.setValueAtTime(0.0001, at); g.gain.exponentialRampToValueAtTime(kind === 'tap' ? 0.12 : 0.2, at + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, at + (kind === 'win' ? 0.3 : 0.15));
+        o.connect(g); g.connect(_ac.destination); o.start(at); o.stop(at + 0.32);
+      });
+    } catch { /* no sound on this phone */ }
+  }
   const $ = id => document.getElementById(id);
   const _setText = (id, text) => {
     const el = $(id);
@@ -623,6 +640,7 @@ const TEST_PLAYER = (() => {
     });
 
     _recordAnswer(q, selected, isCorrect);
+    _sfx(state.mode === 'practice' ? (isCorrect ? 'right' : 'wrong') : 'tap');
     if (state.mode === 'practice') _showFeedback(isCorrect, q.answer, _getAnswerFeedbackText(q, q.answer), q.explanation);
     if (state.mode === 'exam')     setTimeout(_nextQ, 700);
   }
@@ -664,6 +682,7 @@ const TEST_PLAYER = (() => {
     });
 
     _recordAnswer(q, selected, isCorrect);
+    _sfx(state.mode === 'practice' ? (isCorrect ? 'right' : 'wrong') : 'tap');
     if (state.mode === 'practice') _showFeedback(isCorrect, tfAnswerText, '', q.explanation);
     if (state.mode === 'exam')     setTimeout(_nextQ, 700);
   }
@@ -709,6 +728,7 @@ const TEST_PLAYER = (() => {
     inp.style.borderColor = isCorrect ? 'var(--correct)' : 'var(--wrong)';
 
     _recordAnswer(q, val, isCorrect);
+    _sfx(state.mode === 'practice' ? (isCorrect ? 'right' : 'wrong') : 'tap');
     if (state.mode === 'practice') _showFeedback(isCorrect, q.answer, '', q.explanation);
   }
 
@@ -1246,6 +1266,8 @@ const TEST_PLAYER = (() => {
     } else {
       // good marks -> Google Play review sheet (app only, at most once a month)
       window.APP_REVIEW?.afterResult(percent);
+      // 🎆 fireworks on the result (owner 2026-12-04) — bigger for better marks; under 40 % none
+      if (percent >= 40) { setTimeout(() => { window.GUEST?.fireworks?.(percent >= 90 ? 1.6 : percent >= 75 ? 1.2 : percent >= 60 ? .9 : .5); if (percent >= 60) _sfx('win'); }, 350); }
     }
 
     $('tp-btn-retry').onclick = () => startTest(state.quiz.quiz_id, state.mode);
