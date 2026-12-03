@@ -1213,6 +1213,7 @@ const APP = (() => {
     const profile = await API.getStudentProfile().catch(() => null);
     if (!_isFreePlan(profile)) return false;
     if (_freeOver(profile)) return true;
+    if (quiz.source === 'engine') return false;   // Digital Teacher tests: everything open in the free days
     if (quiz.paper_mode === 'mixed') return true;
     return isChapterLocked(quiz.batch, quiz.subject, quiz.chapter);
   }

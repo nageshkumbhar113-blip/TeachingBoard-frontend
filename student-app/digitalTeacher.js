@@ -153,6 +153,7 @@ const DIGITAL_TEACHER = (() => {
   async function _fetch(force = false) {
     D.profile = await API.getStudentProfile().catch(() => null);
     await _lang();
+    await window.DT_ENGINE?.context(D.profile);   // 4थी / 7वी शिष्यवृत्ती: the engine's test series (other classes: unchanged)
     const fresh = Date.now() - D.loadedAt < 10 * 60 * 1000;
     if (!force && fresh && D.tasks) return;
     let got = false;
@@ -240,7 +241,8 @@ const DIGITAL_TEACHER = (() => {
   function close() { $('dt-sheet')?.remove(); _paintFab(); }
   const _scroll = () => requestAnimationFrame(() => { const l = $('dt-log'); if (l) l.scrollTop = l.scrollHeight; });
   const _add = h => { $('dt-log')?.insertAdjacentHTML('beforeend', h); _scroll(); };
-  const say = h => _add(`<div class="dt-msg dt-t">${h}</div>`);
+  const _eng = () => !!window.DT_ENGINE?.active();
+  const say = h => { _add(`<div class="dt-msg dt-t">${h}</div>`); if (_eng()) DT_ENGINE.speak(h); };
   const me = s => _add(`<div class="dt-msg dt-me">${esc(s)}</div>`);
   // reactions are kept for the day so the window shows the day's conversation
   function remember(h) { S.log.push(h); if (S.log.length > 12) S.log.shift(); _save(); }
@@ -264,6 +266,7 @@ const DIGITAL_TEACHER = (() => {
     if (b.dataset.quiz) _openQuiz(b.dataset.quiz);
     if (b.dataset.act === 'refer') { S.referAt = Date.now(); _save(); window.REFER_EARN?.openModal?.(); }
     if (b.dataset.act === 'share') window.APP?.shareApp?.();
+    if (b.dataset.act === 'rate') window.DT_ENGINE?.rate();
   }
 
   const dmy = iso => { const d = new Date(iso); return `${d.getDate()} ${T().months[d.getMonth()]}`; };
@@ -276,20 +279,43 @@ const DIGITAL_TEACHER = (() => {
     $('dt-log').innerHTML = '';
     $('dt-fab')?.classList.add('hidden');
     await _fetch();
-    _render();
+    await _render();
     void m;
   }
   function _sub() { const n = D.tasks.length, d = n - pending().length; $('dt-sub') && ($('dt-sub').textContent = n ? T().sub(d, n) : T().subEmpty); }
-  function _render() {
+  // the engine's part of the chat (4थी / 7वी): tests by lesson, the next step from the saved results, voice
+  const _engUi = () => ({ say, buttons, card: h => _add(`<div class="dt-card">${h}</div>`), open: id => _openQuiz(id) });
+  async function _engineChat() {
+    if (!$('dt-voice')) {
+      await DT_ENGINE.initVoice();
+      const v = document.createElement('button');
+      v.type = 'button'; v.id = 'dt-voice'; v.className = 'dt-x'; v.setAttribute('aria-label', 'Voice');
+      const paint = () => { v.textContent = DT_ENGINE.isVoiceOn() ? '🔊' : '🔇'; v.setAttribute('aria-pressed', DT_ENGINE.isVoiceOn()); };
+      v.onclick = () => { DT_ENGINE.toggleVoice(); paint(); }; paint();
+      $('dt-x')?.before(v);
+    }
+    try { await DT_ENGINE.chat(_engUi()); } catch (e) { console.warn('dt engine', e); }
+  }
+  async function _render() {
     _sub();
     const name = firstName();
     const n = pending().length;
+    // 4थी / 7वी without a Study Plan yet: the tests first, the plan on a tap
+    if (!D.plan && _eng()) {
+      say(S.opened ? T().again(esc(name)) : T().welcome(greetWord(), esc(name), 0, false));
+      if (!S.opened) { S.opened = true; _save(); }
+      _tiles();
+      S.log.forEach(h => say(h));
+      await _engineChat();
+      return buttons([['🗓️ Study Plan', () => _askPlan(name)]]);
+    }
     // first time: the teacher makes the Study Plan
     if (!D.plan) return _askPlan(name);
     say(S.opened ? T().again(esc(name)) : T().welcome(greetWord(), esc(name), n, D.tasks.length > 0));
     if (!S.opened) { S.opened = true; _save(); }
     _tiles();
     S.log.forEach(h => say(h));
+    if (_eng()) await _engineChat();
     if (D.tasks.length) {
       say(n ? (D.tasks.length > n ? T().left : T().start) : T().doneList);
       D.tasks.forEach(taskCard);
@@ -405,6 +431,8 @@ const DIGITAL_TEACHER = (() => {
     await _lang();
     const secs = (Date.now() - p.at) / 1000;
     let line = '', done = false;
+    // a Digital Teacher (engine) test: the chat itself reads the saved result and says what next
+    if (/^dt-/.test(String(p.refId || ''))) { D.loadedAt = 0; return open(); }
     const isTest = p.type === 'mcq' && !String(p.refId).includes('::');
     if (isTest) {
       const a = (await DB.getAllAttempts().catch(() => [])).find(x => x.quiz_id === p.refId && Date.parse(x.date) >= p.at - 1000);

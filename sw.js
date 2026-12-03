@@ -38,6 +38,7 @@ const CORE_ASSETS = [
   './core/qbank.js',
   './core/engineStock.js',
   './student-app/engineLoader.js',
+  './student-app/dtEngine.js',
   './core/paperPdf.js',
   './core/figPairs.js',
   './core/quizPdf.js',

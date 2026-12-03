@@ -1902,6 +1902,20 @@ const API = (() => {
     const token = studentName ? await ensureStudentSession() : '';
 
     const cachedQuiz = attempt.quiz_id ? await DB.getQuiz(attempt.quiz_id).catch(() => null) : null;
+    // a Digital Teacher test (made on the phone, no quiz on the server): its counts go to /attempts/engine
+    if (cachedQuiz?.source === 'engine' || /^dt-/.test(String(attempt.quiz_id || ''))) {
+      const ans = Array.isArray(attempt.answers) ? attempt.answers : [];
+      const correct = ans.filter(a => a.correct).length, skipped = ans.filter(a => a.given == null || a.given === '').length;
+      return request('/attempts/engine', {
+        method : 'POST',
+        headers: token ? { Authorization: `Bearer ${token}` } : {},
+        body   : JSON.stringify({
+          attempt_id: attempt.attempt_id || '', quiz_id: attempt.quiz_id, quiz_title: attempt.quiz_title || cachedQuiz?.title || '',
+          batch: attempt.batch || cachedQuiz?.batch || '', subject: attempt.subject || '', chapter: attempt.chapter || '', student_name: studentName,
+          total_questions: ans.length, correct_answers: correct, wrong_answers: ans.length - correct - skipped, skipped_answers: skipped,
+        }),
+      });
+    }
     const quizQuestions = Array.isArray(cachedQuiz?.questions) ? cachedQuiz.questions : [];
     const questionMap = new Map(quizQuestions.map(question => [question.q_id, question]));
     const answers = Array.isArray(attempt.answers)

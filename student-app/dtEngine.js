@@ -1,0 +1,212 @@
+/* ═══════════════════════════════════════════════════════════════
+   student-app/dtEngine.js — the Digital Teacher's test series (plan P4, owner 2026-12-03)
+
+   ONLY for classes whose question engine is ready (4थी / 7वी शिष्यवृत्ती). Every other class
+   (8वी NMMS, 10वी …) keeps today's Digital Teacher exactly as it is — this file does nothing there.
+
+   • Every lesson: "‹धडा› टेस्ट 1 सोपी / 2 मध्यम / 3 कठीण / 4 मिक्स" — the same 20 questions for every
+     student (engine seed), then 🎲 new tests. 20 questions = 20 marks.
+   • A test is kept on the phone as a quiz (source 'engine') of the student's class with the lesson as its
+     chapter, so it opens in the app's own test player (page with "▶ सुरू करा") and stays in Tests,
+     lesson-wise. The result goes to the server as an attempt (/api/attempts/engine) → teacher / parent reports.
+   • No locks: 60% → the teacher suggests the next test, but "पुढची test दे" always gives it.
+   • A test left half-way → "पुढे सुरू करा" (the test player keeps the answers until Submit).
+   • No chat is saved: the next step is read from the saved tests.
+   • Voice: the teacher's lines, numbers read as Marathi words (🔊 in the chat).
+   Global: DT_ENGINE
+═══════════════════════════════════════════════════════════════ */
+const DT_ENGINE = (() => {
+  'use strict';
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const hash = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); };
+  const PASS = 60, RATE_KEY = 'dt_rate', VOICE_KEY = 'dt_voice', PLAY = 'https://play.google.com/store/apps/details?id=com.nkseduorbit.student';
+
+  // ── which classes: 4थी / 7वी शिष्यवृत्ती only ──
+  function examOf(batch) {
+    const b = String(batch || '');
+    if (!/शिष्यवृत्ती|scholarship/i.test(b)) return null;
+    if (/(^|[^0-9])4\s*(थी|th)|चौथी/i.test(b)) return '4';
+    if (/(^|[^0-9])7\s*(वी|th)|सातवी/i.test(b)) return '7';
+    return null;
+  }
+  function langOf(batch, medium) {
+    const t = `${batch || ''} ${medium || ''}`;
+    if (/semi|सेमी/i.test(t)) return 'semi';
+    if (/english/i.test(t)) return 'en';
+    return 'mr';
+  }
+  let C = null;   // { exam, lang, batch, en }
+  async function context(profile) {
+    const batch = (profile?.assigned_batches || [])[0] || '';
+    const exam = examOf(batch);
+    if (!exam) { C = null; return null; }
+    const md = await DB.getSetting('dt_medium', null).catch(() => null);
+    const lang = langOf(batch, md && md.batch === batch ? md.medium : '');
+    C = { exam, lang, batch, en: lang === 'en' };
+    return C;
+  }
+  const active = () => !!C;
+  const T = (mr, en) => (C?.en ? en : mr);
+
+  // ── tests on the phone ──
+  async function myQuizzes() { return (await DB.getAllQuizzes().catch(() => [])).filter(q => q.source === 'engine' && q.batch === C.batch && q.dt); }
+  async function myAttempts() { return (await DB.getAllAttempts().catch(() => [])).filter(a => /^dt-/.test(a.quiz_id || '')).sort((a, b) => Date.parse(b.date || 0) - Date.parse(a.date || 0)); }
+  const quizId = (sub, les, no) => no ? `dt-${C.exam}-${C.lang}-t${no}-${hash(sub + '|' + les)}` : `dt-${C.exam}-${C.lang}-r-${Date.now().toString(36)}`;
+
+  async function makeTest(sub, les, no, level) {
+    const E = await ENGINE_LOADER.ready();
+    const lang = C.lang;
+    const qs = no ? await E.fixedTest({ exam: C.exam, subject: sub, lesson: les, no, lang })
+      : await E.make({ exam: C.exam, subject: sub, lessons: [les], count: 20, level, lang });
+    const id = quizId(sub, les, no), name = E.testName(les, no, no ? no - 1 : level, C.en ? 'en' : 'mr'), now = new Date().toISOString();
+    const old = no ? await DB.getQuiz(id).catch(() => null) : null;
+    const quiz = {
+      quiz_id: id, title: name, batch: C.batch, subject: sub, chapter: les, status: 'published', source: 'engine',
+      timer_mode: 'none', timer_value: 0, shuffle: false, version: 1, synced: true,
+      created_at: old?.created_at || now, updated_at: now,
+      dt: { exam: C.exam, lang, subject: sub, lesson: les, no, level: no ? no - 1 : level },
+      dt_intro: { title: name, start: T('▶ सुरू करा', '▶ Start'), text: T(`${qs.length} प्रश्न · ${qs.length} गुण\nप्रत्येक प्रश्नाला 4 पर्याय, एक बरोबर.\nउत्तर दिले की लगेच उकल आणि युक्ती दिसेल.\nमध्येच थांबलात तरी चालेल — पुढच्या वेळी तिथून सुरू होईल.`, `${qs.length} questions · ${qs.length} marks\nEach question has 4 options, one is right.\nAfter each answer you see the solution and a trick.\nYou can stop any time — next time it goes on from there.`) },
+      questions: qs.map((q, i) => ({
+        q_id: `${id}-${i + 1}`, type: 'mcq', question: q.question, image: q.image || '', options: q.options, option_images: q.option_images,
+        answer: q.answer, explanation: q.explanation + (q.sol_image ? '\n🖼 ' + q.sol_image : ''), marks: 1,
+        ...(q.grp ? { grp: q.grp, tags: ['grp:' + q.grp] } : {}),
+      })),
+    };
+    await DB.saveQuiz(quiz, { queueOnFailure: false });
+    return quiz;
+  }
+
+  // best % per test number of a lesson, and the latest results
+  async function lessonState(sub, les) {
+    const qz = (await myQuizzes()).filter(q => q.dt.subject === sub && q.dt.lesson === les), at = await myAttempts(), by = {};
+    for (const q of qz) { const a = at.filter(x => x.quiz_id === q.quiz_id); if (a.length) { const k = q.dt.no || 'r'; by[k] = Math.max(by[k] ?? -1, ...a.map(x => x.percent || 0)); } }
+    return by;
+  }
+
+  // ── voice: numbers as Marathi words ──
+  const MRN = ('शून्य एक दोन तीन चार पाच सहा सात आठ नऊ दहा अकरा बारा तेरा चौदा पंधरा सोळा सतरा अठरा एकोणीस वीस एकवीस बावीस तेवीस चोवीस पंचवीस सव्वीस सत्तावीस अठ्ठावीस एकोणतीस तीस ' +
+    'एकतीस बत्तीस तेहेतीस चौतीस पस्तीस छत्तीस सदतीस अडतीस एकोणचाळीस चाळीस एकेचाळीस बेचाळीस त्रेचाळीस चव्वेचाळीस पंचेचाळीस सेहेचाळीस सत्तेचाळीस अठ्ठेचाळीस एकोणपन्नास पन्नास ' +
+    'एक्कावन्न बावन्न त्रेपन्न चोपन्न पंचावन्न छप्पन्न सत्तावन्न अठ्ठावन्न एकोणसाठ साठ एकसष्ट बासष्ट त्रेसष्ट चौसष्ट पासष्ट सहासष्ट सदुसष्ट अडुसष्ट एकोणसत्तर सत्तर ' +
+    'एकाहत्तर बाहत्तर त्र्याहत्तर चौऱ्याहत्तर पंचाहत्तर शहात्तर सत्याहत्तर अठ्ठ्याहत्तर एकोणऐंशी ऐंशी एक्याऐंशी ब्याऐंशी त्र्याऐंशी चौऱ्याऐंशी पंच्याऐंशी शहाऐंशी सत्त्याऐंशी अठ्ठ्याऐंशी एकोणनव्वद नव्वद ' +
+    'एक्याण्णव ब्याण्णव त्र्याण्णव चौऱ्याण्णव पंच्याण्णव शहाण्णव सत्त्याण्णव अठ्ठ्याण्णव नव्व्याण्णव').split(' ');
+  const HUN = ['', 'एकशे', 'दोनशे', 'तीनशे', 'चारशे', 'पाचशे', 'सहाशे', 'सातशे', 'आठशे', 'नऊशे'];
+  function mrNum(n) {
+    n = Math.floor(n); if (n < 100) return MRN[n];
+    const parts = [], cr = Math.floor(n / 1e7), lk = Math.floor(n / 1e5) % 100, th = Math.floor(n / 1000) % 100, hu = Math.floor(n / 100) % 10, re = n % 100;
+    if (cr) parts.push(mrNum(cr) + ' कोटी'); if (lk) parts.push(MRN[lk] + ' लाख'); if (th) parts.push(MRN[th] + ' हजार');
+    if (hu) parts.push(hu === 1 && !re && !th && !lk && !cr ? 'शंभर' : HUN[hu]); if (re) parts.push(MRN[re]);
+    return parts.join(' ');
+  }
+  function mrSpeak(t) {
+    return String(t).replace(/[०-९]/g, d => '०१२३४५६७८९'.indexOf(d)).replace(/(\d),(?=\d)/g, '$1')
+      .replace(/₹\s*/g, '').replace(/(\d+)\.(\d+)/g, (m, a, b) => `${mrNum(+a)} पूर्णांक ${b.split('').map(d => MRN[+d]).join(' ')}`)
+      .replace(/(\d+)\s*\/\s*(\d+)/g, (m, a, b) => `${mrNum(+a)} बटे ${mrNum(+b)}`)
+      .replace(/(\d+)\s*%/g, (m, a) => `${mrNum(+a)} टक्के`)
+      .replace(/\d+/g, m => (m.length > 12 ? m.split('').map(d => MRN[+d]).join(' ') : mrNum(+m)));
+  }
+  let voiceOn = false, voices = [];
+  const loadVoices = () => { try { voices = speechSynthesis.getVoices() || []; } catch { voices = []; } };
+  if (window.speechSynthesis) { loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
+  async function initVoice() { voiceOn = !!(await DB.getSetting(VOICE_KEY, false).catch(() => false)); return voiceOn; }
+  function toggleVoice() { voiceOn = !voiceOn; DB.setSetting(VOICE_KEY, voiceOn).catch(() => {}); if (!voiceOn) try { speechSynthesis.cancel(); } catch {} return voiceOn; }
+  function speak(html) {
+    if (!voiceOn || !window.speechSynthesis || !C) return;
+    try {
+      const text = String(html).replace(/<[^>]+>/g, ' ').replace(/&[a-z]+;/g, ' ').replace(/[\u{1F300}-\u{1FAFF}☀-➿✓✕]/gu, '').replace(/\s+/g, ' ').trim();
+      if (!text) return;
+      const u = new SpeechSynthesisUtterance(C.en ? text : mrSpeak(text));
+      const want = C.en ? ['en-IN', 'en'] : ['mr-IN', 'mr', 'hi-IN', 'hi'];
+      u.voice = want.map(l => voices.find(v => v.lang && v.lang.toLowerCase().startsWith(l.toLowerCase()))).find(Boolean) || null;
+      u.lang = u.voice?.lang || (C.en ? 'en-IN' : 'mr-IN'); u.rate = 0.95; u.pitch = 1.08;
+      speechSynthesis.speak(u);   // queued: the teacher's lines one after another
+    } catch { /* no voice on this phone */ }
+  }
+
+  // ── the chat part (called by DIGITAL_TEACHER while it draws the day) ──
+  // ui: { say(html), buttons([[label, fn]]), card(html), open(quizId) }
+  let UI = null;
+  const lvlName = i => (C.en ? ['Easy', 'Medium', 'Hard', 'Mix'] : ['सोपी', 'मध्यम', 'कठीण', 'मिक्स'])[i] || '';
+  const subName = s => (C.en && window.ENGINE?.nameEn ? ENGINE.nameEn(s) : s);
+  async function start(sub, les, no, level = 0) {
+    // the free days are over → the course page (the teacher says why)
+    if (await window.APP?.isQuizLocked?.({ source: 'engine', batch: C.batch })) {
+      UI.say(T('🎁 मोफत दिवस संपले. असाच रोज test देऊन तयारी चालू ठेवायची तर Course घ्या — सगळ्या tests, उकली आणि महा-Test उघडतील.', '🎁 Your free days are over. To keep practising every day, take the course — all tests, solutions and the महा-Test open up.'));
+      return window.APP?.offerSubscribe?.();
+    }
+    try {
+      UI.say(T('test तयार करत आहे… ⏳', 'Making your test… ⏳'));
+      const q = await makeTest(sub, les, no, level);
+      UI.open(q.quiz_id);
+    } catch (e) {
+      UI.say(T(`test बनवता आला नाही (${esc(e.message || '')}). पुन्हा प्रयत्न करा.`, `Could not make the test (${esc(e.message || '')}). Please try again.`));
+    }
+  }
+  async function chat(ui) {
+    UI = ui;
+    const E = await ENGINE_LOADER.ready().catch(() => null);
+    if (!E) return;
+    // 1) a test left half-way
+    const r = await DB.getSetting('dt_resume', null).catch(() => null);
+    if (r && r.quiz_id && await DB.getQuiz(r.quiz_id).catch(() => null)) {
+      const done = Object.keys(r.answers || {}).length;
+      UI.say(T(`📝 <b>${esc(r.title)}</b> अपूर्ण आहे — ${done}/${r.n} प्रश्न झाले.`, `📝 <b>${esc(r.title)}</b> is not finished — ${done}/${r.n} done.`));
+      UI.buttons([[T('▶ पुढे सुरू करा', '▶ Continue'), () => UI.open(r.quiz_id)], [T('नंतर', 'Later'), () => {}]]);
+    }
+    // 2) the last result → the next step (no lock)
+    const at = await myAttempts(), last = at[0], qz = last ? await DB.getQuiz(last.quiz_id).catch(() => null) : null;
+    if (last && qz?.dt) {
+      const d = qz.dt, pc = Math.round(last.percent || 0), sc = `${last.score}/${last.max_score}`, ln = esc(subName(d.lesson));
+      const nextNo = d.no && d.no < 4 ? d.no + 1 : 0, nextName = nextNo ? E.testName(d.lesson, nextNo, nextNo - 1, C.en ? 'en' : 'mr') : E.testName(d.lesson, 0, d.level, C.en ? 'en' : 'mr');
+      const goNext = () => (nextNo ? start(d.subject, d.lesson, nextNo) : start(d.subject, d.lesson, 0, d.level));
+      if (pc >= PASS) {
+        UI.say(T(`शाब्बास! 🎉 <b>${esc(qz.title)}</b> मध्ये ${sc} (${pc}%). पुढची test: <b>${esc(nextName)}</b>`, `Well done! 🎉 <b>${esc(qz.title)}</b>: ${sc} (${pc}%). Next: <b>${esc(nextName)}</b>`));
+        UI.buttons([[`⬆️ ${nextName}`, goNext], [T('📚 दुसरा धडा', '📚 Another lesson'), () => pickSubject()]]);
+        await rateCard(at.length);
+      } else {
+        UI.say(T(`<b>${esc(qz.title)}</b> मध्ये ${sc} (${pc}%). ${PASS}% आले की पुढे जाऊ — चुकलेल्या प्रश्नांची उकल एकदा वाचा आणि पुन्हा प्रयत्न करा 💪 तुम्हाला हवी तर पुढची test लगेच देते.`,
+          `<b>${esc(qz.title)}</b>: ${sc} (${pc}%). At ${PASS}% we move on — read the solutions of the wrong ones and try again 💪 Or take the next test now if you like.`));
+        UI.buttons([[T('🔁 हीच test पुन्हा', '🔁 This test again'), () => UI.open(qz.quiz_id)], [T('⬆️ पुढची test दे', '⬆️ Next test'), goNext], [T('📚 दुसरा धडा', '📚 Another lesson'), () => pickSubject()]]);
+      }
+      void ln;
+    } else {
+      UI.say(T('📚 चला, धड्यानुसार test देऊया. प्रत्येक धड्याच्या 4 tests: सोपी, मध्यम, कठीण, मिक्स — 20 प्रश्न, 20 गुण.', '📚 Let us take lesson tests. Every lesson has 4 tests: Easy, Medium, Hard, Mix — 20 questions, 20 marks.'));
+      UI.buttons([[T('📚 धडा निवडा', '📚 Choose a lesson'), () => pickSubject()]]);
+    }
+  }
+  function pickSubject() {
+    const cat = ENGINE.catalog(C.exam)[0]; if (!cat) return;
+    const subs = cat.subjects.filter(s => !(C.lang === 'en' && s.subject === 'मराठी'));
+    UI.say(T('कोणता विषय?', 'Which subject?'));
+    UI.buttons(subs.map(s => [C.en ? s.subject_en : s.subject, () => pickLesson(s)]));
+  }
+  async function pickLesson(s) {
+    const marks = {};
+    for (const l of s.lessons) { const st = await lessonState(s.subject, l.name); marks[l.name] = [1, 2, 3, 4].filter(n => (st[n] ?? -1) >= PASS).length; }
+    UI.say(T(`${esc(s.subject)} — कोणता धडा?`, `${esc(s.subject_en)} — which lesson?`));
+    UI.buttons(s.lessons.map(l => [`${marks[l.name] ? '✓'.repeat(Math.min(4, marks[l.name])) + ' ' : ''}${C.en ? l.name_en : l.name}`, () => pickTest(s.subject, l.name)]));
+  }
+  async function pickTest(sub, les) {
+    const st = await lessonState(sub, les), E = window.ENGINE, L = C.en ? 'en' : 'mr';
+    UI.say(T(`<b>${esc(les)}</b>: पहिल्या 4 tests सगळ्यांसाठी सारख्या. कोणतीही test कधीही देता येते.`, `<b>${esc(subName(les))}</b>: the first 4 tests are the same for everyone. Any test, any time.`));
+    const list = [1, 2, 3, 4].map(n => [`${E.testName(les, n, n - 1, L)}${st[n] != null ? ` · ${Math.round(st[n])}%` : ''}`, () => start(sub, les, n)]);
+    if (st[1] != null) [0, 1, 2, 3].forEach(lv => list.push([`🎲 ${E.testName(les, 0, lv, L)}`, () => start(sub, les, 0, lv)]));
+    UI.buttons(list);
+  }
+
+  // ── ⭐ rating card (Play Store): after good results, at most once a week, never again after a tap ──
+  async function rateCard(nTests) {
+    if (nTests < 3) return;
+    const r = (await DB.getSetting(RATE_KEY, null).catch(() => null)) || {};
+    if (r.done || Date.now() - (r.at || 0) < 7 * 864e5) return;
+    await DB.setSetting(RATE_KEY, { ...r, at: Date.now() }).catch(() => {});
+    UI.card(`<b>⭐ ${T('app कसे वाटले?', 'How do you like the app?')}</b><small>${T('Play Store वर तुमचे मत आणि स्टार द्या — इतर मुलांनाही app सापडेल.', 'Give your stars and a few words on the Play Store — it helps other children find the app.')}</small><div class="dt-row"><button type="button" class="dt-pill dt-go" data-act="rate">⭐ ${T('स्टार द्या', 'Rate us')}</button></div>`);
+  }
+  async function rate() {
+    await DB.setSetting(RATE_KEY, { done: true, at: Date.now() }).catch(() => {});
+    try { const p = window.Capacitor?.isNativePlatform?.() && window.Capacitor?.Plugins?.InAppReview; if (p) { const res = await p.request(); if (res?.shown) return; } } catch { /* fall back to the listing */ }
+    window.open(PLAY, '_blank');
+  }
+
+  return { examOf, langOf, context, active, chat, rate, speak, initVoice, toggleVoice, isVoiceOn: () => voiceOn, makeTest, lessonState, _mrSpeak: mrSpeak };
+})();
+window.DT_ENGINE = DT_ENGINE;

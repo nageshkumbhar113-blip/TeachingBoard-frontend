@@ -159,8 +159,8 @@ const TEST_PLAYER = (() => {
     const cachedQuiz = await DB.getQuiz(quiz_id).catch(() => null);
 
     if (cachedQuiz) {
-      // Background-refresh so next open gets latest — don't wait for it
-      if (window.SYNC?.refreshQuiz && navigator.onLine) {
+      // Background-refresh so next open gets latest — don't wait for it (a Digital Teacher test lives only on the phone)
+      if (cachedQuiz.source !== 'engine' && window.SYNC?.refreshQuiz && navigator.onLine) {
         SYNC.refreshQuiz(quiz_id).catch(() => {});
       }
       return cachedQuiz;
@@ -183,7 +183,8 @@ const TEST_PLAYER = (() => {
   // ticks "I have read the instructions" and presses Start; false if they
   // close/cancel. Uses the plain openModal/closeModal(id) pair from ui.js —
   // same generic .modal-overlay markup already styled app-wide.
-  function _showInstructionsGate(instructionsText) {
+  // intro: true → the Digital Teacher's test page (no tick box, "▶ सुरू करा" at once)
+  function _showInstructionsGate(instructionsText, intro = false) {
     return new Promise(resolve => {
       const textEl  = $('instr-gate-text');
       const ackBox  = $('instr-gate-ack');
@@ -191,8 +192,11 @@ const TEST_PLAYER = (() => {
       if (!textEl || !ackBox || !startBtn) { resolve(true); return; } // markup missing — never block the test
 
       textEl.textContent = instructionsText;
-      ackBox.checked = false;
-      startBtn.disabled = true;
+      ackBox.checked = intro;
+      startBtn.disabled = !intro;
+      const ackRow = ackBox.closest('label'), title = $('instr-gate-title'), oldTitle = title?.textContent, oldBtn = startBtn.textContent;
+      if (ackRow) ackRow.style.display = intro ? 'none' : '';
+      if (intro) { if (title) title.textContent = '📝 ' + (intro.title || 'Test'); startBtn.textContent = intro.start || '▶ सुरू करा'; }
 
       const modal = $('instructions-gate-modal');
       const onAckChange = () => { startBtn.disabled = !ackBox.checked; };
@@ -202,6 +206,7 @@ const TEST_PLAYER = (() => {
         if (modal.classList.contains('hidden')) { cleanup(); resolve(false); }
       });
       const cleanup = () => {
+        if (intro) { if (ackRow) ackRow.style.display = ''; if (title) title.textContent = oldTitle; startBtn.textContent = oldBtn; }
         closedWatch?.disconnect();
         ackBox.removeEventListener('change', onAckChange);
         startBtn.removeEventListener('click', onStart);
@@ -253,6 +258,10 @@ const TEST_PLAYER = (() => {
     if (quiz.instructions && quiz.instructions.trim()) {
       const proceed = await _showInstructionsGate(quiz.instructions);
       if (!proceed) return;
+    } else if (quiz.source === 'engine' && quiz.dt_intro) {
+      // Digital Teacher test: its page with the test's name, questions, marks and "▶ सुरू करा"
+      const proceed = await _showInstructionsGate(quiz.dt_intro.text, quiz.dt_intro);
+      if (!proceed) return;
     }
 
     const questions = await _loadQuizQuestions(quiz);
@@ -283,6 +292,16 @@ const TEST_PLAYER = (() => {
     state._lockContext    = null;
     state._tabSwitchCount = 0;
     state.actionLocked    = false;
+
+    // a Digital Teacher test left half-way: its answers come back, it goes on from the first one not answered
+    if (quiz.source === 'engine') {
+      const r = await DB.getSetting(RESUME_KEY, null).catch(() => null);
+      if (r && r.quiz_id === quiz.quiz_id && r.answers && typeof r.answers === 'object') {
+        state.answers = r.answers;
+        const i = questions.findIndex(q => !state.answers[q.q_id]);
+        state.current = i < 0 ? questions.length - 1 : i;
+      }
+    }
 
     // Header
     _setText('tp-quiz-title', quiz.title || 'Quiz');
@@ -699,6 +718,13 @@ const TEST_PLAYER = (() => {
     const time_ms = Date.now() - (state.qStartTime || Date.now());
     state.answers[q.q_id] = { given, correct: isCorrect, time_ms };
     _updateLiveScore();
+    _keepResume();
+  }
+  // Digital Teacher tests: the answers so far stay on the phone until Submit ("अपूर्ण test पुढे सुरू करा")
+  const RESUME_KEY = 'dt_resume';
+  function _keepResume() {
+    if (state.quiz?.source !== 'engine') return;
+    DB.setSetting(RESUME_KEY, { quiz_id: state.quiz.quiz_id, title: state.quiz.title || '', answers: state.answers, n: state.questions.length, at: Date.now() }).catch(() => {});
   }
 
   async function _persistQuizQuestionUpdate(q_id, updater) {
@@ -1157,6 +1183,7 @@ const TEST_PLAYER = (() => {
       sync_error  : '',
     };
 
+    if (quiz.source === 'engine') DB.setSetting(RESUME_KEY, null).catch(() => {});
     let storedAttempt = attempt;
     try {
       storedAttempt = await DB.saveTestAttempt(attempt);

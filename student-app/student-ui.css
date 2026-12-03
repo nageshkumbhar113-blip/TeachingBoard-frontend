@@ -5574,3 +5574,6 @@ body.mode-board .bottom-nav #bnav-mode { color: var(--accent, #f0883e); }
 .trp-print{font-size:13px}.trp-print .trp-card,.trp-print .trp-kpi{background:#fff;border-color:#ccc}
 @media (max-width:640px){.trp-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.trp-groups{grid-template-columns:1fr}.trp-mk,.trp-lesson{grid-template-columns:1fr 80px 44px}}
 @media (min-width:700px){.trp-modal{align-items:center}.trp-sheet{border-radius:18px}}
+
+/* the test page before a test (instructions / Digital Teacher "▶ सुरू करा") stays above the bottom bar and the floating teacher */
+#instructions-gate-modal { z-index: 1000; }
