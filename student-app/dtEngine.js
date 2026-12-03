@@ -278,7 +278,7 @@ const DT_ENGINE = (() => {
   }
   const once = async (key, days) => { const r = (await DB.getSetting(key, null).catch(() => null)) || {}; if (r.done || Date.now() - (r.at || 0) < days * 864e5) return false; await DB.setSetting(key, { ...r, at: Date.now() }).catch(() => {}); return true; };
   async function chat(ui) {
-    UI = ui; if (ui.name != null) NM = esc(String(ui.name || '').trim());
+    UI = ui; _post = null; if (ui.name != null) NM = esc(String(ui.name || '').trim());
     const note = h => (UI.note ? UI.note(h) : UI.say(h));   // written only, not spoken
     // the free days are over → the teacher helps the family take the Test Series; paid → study only
     const prof = await API.getStudentProfile().catch(() => null);
@@ -293,46 +293,72 @@ const DT_ENGINE = (() => {
     await paidFlow(prof);
     const E = await ENGINE_LOADER.ready().catch(() => null);
     if (!E) return;
+    // owner 2026-12-04: the chat is as before (study: the result, the next test, धडा निवडा, the weekly test, the
+    // papers) — the "आजचे काम" cards stay on Home only
+    // 1) a test left half-way
+    const r = await DB.getSetting('dt_resume', null).catch(() => null);
+    if (r && r.quiz_id && await DB.getQuiz(r.quiz_id).catch(() => null)) {
+      const done = Object.keys(r.answers || {}).length;
+      UI.say(T(`📝 <b>${esc(r.title)}</b> अपूर्ण आहे — ${done}/${r.n} प्रश्न झाले.`, `📝 <b>${esc(r.title)}</b> is not finished — ${done}/${r.n} done.`));
+      UI.buttons([[T('▶ पुढे सुरू करा', '▶ Continue'), () => UI.open(r.quiz_id)], [T('नंतर', 'Later'), () => {}]]);
+    }
+    // 2) the last result → the next step (spoken once, right after the test; written every time)
     const at = await myAttempts(), qzOf = new Map((await myQuizzes()).map(q => [q.quiz_id, q]));
     const top = at[0], topQ = top && qzOf.get(top.quiz_id);
-    // the result of a test just done is talked about once (not every time the chat opens)
     const seen = await DB.getSetting('dt_seen_attempt', '').catch(() => '');
-    const fresh = top && top.attempt_id !== seen;
+    const fresh = !!top && top.attempt_id !== seen;
     if (top) DB.setSetting('dt_seen_attempt', top.attempt_id).catch(() => {});
-    if (fresh && topQ?.dt?.kind) {   // a practice paper / weekly test / kind practice
-      // owner 2026-12-03: the marks said as "20 पैकी 8 गुण" (the paper's name and the date only written)
-      const pk = topQ.dt.kind === 'weekly' ? T('साप्ताहिक test मध्ये', 'In the weekly test') : topQ.dt.kind === 'paper' ? T('सराव पेपरमध्ये', 'In the practice paper') : T('सरावात', 'In the practice');
-      UI.say(T(`${nmC()}${pk} ${top.max_score} पैकी ${top.score} गुण. ${top.percent >= PASS ? 'छान! 👍' : 'चुकलेल्या प्रश्नांची उकल एकदा वाच 💪'}`, `${nmC()}${pk.toLowerCase()}: ${top.score} out of ${top.max_score} marks. ${top.percent >= PASS ? 'Good! 👍' : 'Read the solutions of the wrong ones 💪'}`));
-      (UI.note || UI.say)(`📄 <b>${esc(topQ.title)}</b>: ${top.score}/${top.max_score} (${Math.round(top.percent || 0)}%)`);
-      await afterTest(prof, at, top.percent, topQ.dt.kind === 'weekly' && top.percent >= PASS ? 'weekly' : '');
-    } else if (fresh && topQ?.dt) {   // a lesson test
-      const last = top, qz = topQ, d = qz.dt, pc = Math.round(last.percent || 0), nTest = at.length;
+    let post = null;   // after a test: the Test Series / rating / share — after the study part (owner 2026-12-04)
+    if (topQ?.dt?.kind) {   // a practice paper / weekly test / kind practice was the last thing done
+      if (fresh) {
+        const pk = topQ.dt.kind === 'weekly' ? T('साप्ताहिक test मध्ये', 'In the weekly test') : topQ.dt.kind === 'paper' ? T('सराव पेपरमध्ये', 'In the practice paper') : T('सरावात', 'In the practice');
+        UI.say(T(`${nmC()}${pk} ${top.max_score} पैकी ${top.score} गुण. ${top.percent >= PASS ? 'छान! 👍' : 'चुकलेल्या प्रश्नांची उकल एकदा वाच 💪'}`, `${nmC()}${pk.toLowerCase()}: ${top.score} out of ${top.max_score} marks. ${top.percent >= PASS ? 'Good! 👍' : 'Read the solutions of the wrong ones 💪'}`));
+      }
+      note(`📄 <b>${esc(topQ.title)}</b>: ${top.score}/${top.max_score} (${Math.round(top.percent || 0)}%)`);
+      if (fresh) post = [top.percent, topQ.dt.kind === 'weekly' && top.percent >= PASS ? 'weekly' : ''];
+    }
+    const last = at.find(a => qzOf.get(a.quiz_id) && !qzOf.get(a.quiz_id).dt.kind), qz = last ? qzOf.get(last.quiz_id) : null;
+    if (last && qz?.dt) {
+      const d = qz.dt, pc = Math.round(last.percent || 0), sc = `${last.score}/${last.max_score}`, nTest = at.length;
+      const now = fresh && last === top;   // just done → the teacher talks about it
       const scW = T(`${last.max_score} पैकी ${last.score} गुण`, `${last.score} out of ${last.max_score} marks`);   // "40 पैकी 36 गुण"
-      const prev = at.find(a => a !== last && a.quiz_id === last.quiz_id);
-      if (prev && last.score > prev.score) UI.say(T(`${nmC()}मागच्यापेक्षा ${last.score - prev.score} गुण जास्त! प्रगती होत आहे!`, `${nmC()}${last.score - prev.score} marks more than last time! You're improving!`));
-      if (pc >= 80) UI.say([T(`शाब्बास${nm1()}! ${scW}. खूप छान!`, `Well done${NM ? ', ' + NM : ''}! ${scW}. Excellent!`), T(`${nmC()}तू आता छान अभ्यास करत आहेस!`, `${nmC()}you are studying really well now!`), T(`वा${nm1()}! असाच सराव ठेव, शिष्यवृत्ती नक्की!`, `Wow${nm1()}! Keep practising, the scholarship is yours!`)][nTest % 3]);
-      else if (pc >= 50) UI.say([T(`छान प्रयत्न${nm1()}! थोडा अजून सराव करूया.`, `Good try${NM ? ', ' + NM : ''}! Let's practise a little more.`), T(`${nmC()}चुकलेल्या प्रश्नांची उकल एकदा वाच.`, `${nmC()}read the solutions of the wrong ones once.`)][nTest % 2]);
-      else UI.say([T(`काळजी नको${nm1()}, आपण पुन्हा प्रयत्न करू.`, `Don't worry${NM ? ', ' + NM : ''}, we'll try again.`), T(`${nmC()}चुकांमधूनच शिकतो. चल, पुन्हा करूया.`, `${nmC()}we learn from mistakes. Come, let's do it again.`)][nTest % 2]);
       const lessonDone = d.no === 4 && pc >= PASS;
-      if (lessonDone) UI.say(T(`अभिनंदन${nm1()}! हा धडा पूर्ण झाला.`, `Congratulations${NM ? ', ' + NM : ''}! This lesson is complete.`));
-      const wkN = at.filter(a => Date.now() - Date.parse(a.date || 0) < 7 * 864e5).length;
-      if (wkN >= 10 && await once('dt_week_praise', 7)) UI.say(T(`${nmC()}या आठवड्यात ${wkN} tests! तू खरंच मेहनती आहेस.`, `${nmC()}${wkN} tests this week! You really work hard.`));
-      note(T(`📝 <b>${esc(qz.title)}</b>: ${last.score}/${last.max_score} (${pc}%)${pc < PASS ? ` — ${PASS}% आले की पुढची test` : ''}`, `📝 <b>${esc(qz.title)}</b>: ${last.score}/${last.max_score} (${pc}%)${pc < PASS ? ` — ${PASS}% to move on` : ''}`));
-      await afterTest(prof, at, pc, lessonDone ? 'lesson:' + d.subject + '|' + d.lesson : '');
-    } else if (!at.length) {
+      if (now) {
+        const prev = at.find(a => a !== last && a.quiz_id === last.quiz_id);
+        if (prev && last.score > prev.score) UI.say(T(`${nmC()}मागच्यापेक्षा ${last.score - prev.score} गुण जास्त! प्रगती होत आहे!`, `${nmC()}${last.score - prev.score} marks more than last time! You're improving!`));
+        if (pc >= 80) UI.say([T(`शाब्बास${nm1()}! ${scW}. खूप छान!`, `Well done${NM ? ', ' + NM : ''}! ${scW}. Excellent!`), T(`${nmC()}तू आता छान अभ्यास करत आहेस!`, `${nmC()}you are studying really well now!`), T(`वा${nm1()}! असाच सराव ठेव, शिष्यवृत्ती नक्की!`, `Wow${nm1()}! Keep practising, the scholarship is yours!`)][nTest % 3]);
+        else if (pc >= 50) UI.say([T(`छान प्रयत्न${nm1()}! थोडा अजून सराव करूया.`, `Good try${NM ? ', ' + NM : ''}! Let's practise a little more.`), T(`${nmC()}चुकलेल्या प्रश्नांची उकल एकदा वाच.`, `${nmC()}read the solutions of the wrong ones once.`)][nTest % 2]);
+        else UI.say([T(`काळजी नको${nm1()}, आपण पुन्हा प्रयत्न करू.`, `Don't worry${NM ? ', ' + NM : ''}, we'll try again.`), T(`${nmC()}चुकांमधूनच शिकतो. चल, पुन्हा करूया.`, `${nmC()}we learn from mistakes. Come, let's do it again.`)][nTest % 2]);
+        if (lessonDone) UI.say(T(`अभिनंदन${nm1()}! हा धडा पूर्ण झाला.`, `Congratulations${NM ? ', ' + NM : ''}! This lesson is complete.`));
+        const wkN = at.filter(a => Date.now() - Date.parse(a.date || 0) < 7 * 864e5).length;
+        if (wkN >= 10 && await once('dt_week_praise', 7)) UI.say(T(`${nmC()}या आठवड्यात ${wkN} tests! तू खरंच मेहनती आहेस.`, `${nmC()}${wkN} tests this week! You really work hard.`));
+      }
+      const nextNo = d.no && d.no < 4 ? d.no + 1 : 0, nextName = nextNo ? E.testName(d.lesson, nextNo, nextNo - 1, C.en ? 'en' : 'mr') : E.testName(d.lesson, 0, d.level, C.en ? 'en' : 'mr');
+      const goNext = () => (nextNo ? start(d.subject, d.lesson, nextNo) : start(d.subject, d.lesson, 0, d.level));
+      const wk = qz.questions?.some(x => x.key) ? weakKinds(qz, last)[0] : null;
+      if (wk && d.lesson) { (now ? h => UI.say(h) : note)(T(`🎯 <b>${esc(kindLbl(d.subject, wk.key))}</b> मध्ये ${wk.n} पैकी ${wk.wrong} चुकले. याचा वेगळा सराव करूया?`, `🎯 <b>${esc(kindLbl(d.subject, wk.key))}</b>: ${wk.wrong} of ${wk.n} wrong. Practise this kind?`)); UI.buttons([[T('🎯 हो, सराव (10 प्रश्न)', '🎯 Yes, practise (10)'), () => startPaper(() => makeKind(d.subject, d.lesson, wk.key, Math.min(2, d.level || 0)))], [T('नंतर', 'Later'), () => {}]]); }
+      if (pc >= PASS) {
+        note(T(`🎉 <b>${esc(qz.title)}</b>: ${sc} (${pc}%). पुढची test: <b>${esc(nextName)}</b>`, `🎉 <b>${esc(qz.title)}</b>: ${sc} (${pc}%). Next: <b>${esc(nextName)}</b>`));
+        UI.buttons([[T('⬆️ पुढची test', '⬆️ Next test'), goNext], [T('📚 दुसरा धडा', '📚 Another lesson'), () => pickSubject()]]);
+      } else {
+        note(T(`<b>${esc(qz.title)}</b>: ${sc} (${pc}%). ${PASS}% आले की पुढे जाऊ — चुकलेल्या प्रश्नांची उकल वाचा आणि पुन्हा प्रयत्न करा 💪 हवी तर पुढची test लगेच देते.`,
+          `<b>${esc(qz.title)}</b>: ${sc} (${pc}%). At ${PASS}% we move on — read the solutions of the wrong ones and try again 💪 Or take the next test now if you like.`));
+        UI.buttons([[T('🔁 हीच test पुन्हा', '🔁 This test again'), () => UI.open(qz.quiz_id)], [T('⬆️ पुढची test दे', '⬆️ Next test'), goNext], [T('📚 दुसरा धडा', '📚 Another lesson'), () => pickSubject()]]);
+      }
+      if (now) post = [pc, lessonDone ? 'lesson:' + d.subject + '|' + d.lesson : ''];
+    } else {
       note(T('📚 प्रत्येक धड्याच्या 4 tests: सोपी, मध्यम, कठीण, मिक्स — 20 प्रश्न, 40 गुण.', '📚 Every lesson has 4 tests: Easy, Medium, Hard, Mix — 20 questions, 40 marks.'));
+      UI.buttons([[T('📚 धडा निवडा', '📚 Choose a lesson'), () => pickSubject()]]);
     }
-    // 🗂️ आजचे काम — what to do now, in order (the teacher decides; one tap)
-    const tasks = await todayTasks(prof, at, qzOf);
-    if (tasks.length) {
-      const first = tasks[0];
-      if (first.k === 'done') UI.say(T(`${nmC()}आजचे काम पूर्ण! उद्या भेटू 👋`, `${nmC()}today's work is done! See you tomorrow 👋`));
-      else if (first.say) UI.say(first.say);
-      UI.card(`<div class="dtt-wrap" data-today></div>`);
-      const host = [...document.querySelectorAll('#dt-log [data-today]')].pop();
-      if (host) renderTasks(host, tasks, (k, alt) => runTask(k, alt));
-    }
+    // 3) a weekly test after every 5 lessons
+    await weeklyOffer(at, qzOf);
+    // 4) today's practice papers (Admin switches them on and says how many a day)
+    await practiceOffer(at);
+    // 5) only after a test just done: Test Series (free), rating, share — said by afterChat(), after the Study Plan
+    _post = post ? [prof, at, ...post] : null;
   }
+  let _post = null;
+  async function afterChat() { const p = _post; _post = null; if (p && UI) await afterTest(...p); }
 
   // after a test: Test Series for a free student (every test), rating (once), share (once a day, or a special moment)
   async function afterTest(prof, at, pc, moment) {
@@ -888,6 +914,6 @@ const DT_ENGINE = (() => {
     window.open(PLAY, '_blank');
   }
 
-  return { examOf, langOf, context, active, chat, greetLine, ask, homeCards, stripCards, replaceQ, todayTasks, runTask, rate, speak, hush, initVoice, toggleVoice, isVoiceOn: () => voiceOn, makeTest, makePaper, makeWeekly, makeKind, kindStats, weakKinds, lessonState, openPlace, hasPapers, keepMaha, courseCard, addLessonChapters, ensureLessonTests, _mrSpeak: mrSpeak };
+  return { examOf, langOf, context, active, chat, afterChat, greetLine, ask, homeCards, stripCards, replaceQ, todayTasks, runTask, rate, speak, hush, initVoice, toggleVoice, isVoiceOn: () => voiceOn, makeTest, makePaper, makeWeekly, makeKind, kindStats, weakKinds, lessonState, openPlace, hasPapers, keepMaha, courseCard, addLessonChapters, ensureLessonTests, _mrSpeak: mrSpeak };
 })();
 window.DT_ENGINE = DT_ENGINE;

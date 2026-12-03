@@ -316,7 +316,8 @@ const DIGITAL_TEACHER = (() => {
       _tiles();
       S.log.forEach(h => say(h));
       await _engineChat();
-      return buttons([['🗓️ Study Plan', () => _askPlan(name)]]);
+      buttons([['🗓️ Study Plan', () => _askPlan(name)]]);
+      return DT_ENGINE.afterChat?.();   // after a test: Test Series / rating / share — last
     }
     // first time: the teacher makes the Study Plan
     if (!D.plan) return _askPlan(name);
@@ -330,6 +331,7 @@ const DIGITAL_TEACHER = (() => {
       D.tasks.forEach(taskCard);
     }
     D.newTests.forEach(testCard);
+    if (_eng()) await DT_ENGINE.afterChat?.();   // after a test: Test Series / rating / share — after the study part
     if (!S.referToday && Date.now() - (S.referAt || 0) > 2 * DAY) { S.referToday = true; S.referAt = Date.now(); _save(); }
     if (S.referToday) _refer();   // Refer & Earn: one day in two
     if (!n) _dayDone();
