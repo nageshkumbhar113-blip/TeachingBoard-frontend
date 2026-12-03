@@ -58,6 +58,7 @@ const CORE_ASSETS = [
   './student-app/quiz.js',
   './student-app/testPlayer.js',
   './student-app/qReport.js',
+  './student-app/phoneCheck.js',
   './student-app/ui.js',
   './student-app/analytics.js',
   './student-app/deepStudy.js',
