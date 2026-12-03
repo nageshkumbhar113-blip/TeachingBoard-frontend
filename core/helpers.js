@@ -1913,6 +1913,7 @@ const API = (() => {
           attempt_id: attempt.attempt_id || '', quiz_id: attempt.quiz_id, quiz_title: attempt.quiz_title || cachedQuiz?.title || '',
           batch: attempt.batch || cachedQuiz?.batch || '', subject: attempt.subject || '', chapter: attempt.chapter || '', student_name: studentName,
           total_questions: ans.length, correct_answers: correct, wrong_answers: ans.length - correct - skipped, skipped_answers: skipped,
+          marks_obtained: Number(attempt.score) || correct, max_marks: Number(attempt.max_score) || ans.length,
         }),
       });
     }

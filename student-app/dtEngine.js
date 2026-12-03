@@ -19,6 +19,7 @@ const DT_ENGINE = (() => {
   'use strict';
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const hash = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); };
+  const MARKS = 2, SEC = 60;   // शिष्यवृत्ती: 2 गुण, 60 सेकंद प्रत्येक प्रश्नाला
   const PASS = 60, RATE_KEY = 'dt_rate', VOICE_KEY = 'dt_voice', PLAY = 'https://play.google.com/store/apps/details?id=com.nkseduorbit.student';
 
   // ── which classes: 4थी / 7वी शिष्यवृत्ती only ──
@@ -48,6 +49,42 @@ const DT_ENGINE = (() => {
   const active = () => !!C;
   const T = (mr, en) => (C?.en ? en : mr);
 
+  // ── the engine's subject → the class's subject as the Admin named it (English → इंग्रजी …) ──
+  const ALIAS = { 'English': ['English', 'इंग्रजी', 'Eng'], 'गणित': ['गणित', 'Maths', 'Math', 'Mathematics'], 'बुद्धिमत्ता': ['बुद्धिमत्ता', 'Intelligence', 'MAT'], 'मराठी': ['मराठी', 'Marathi'] };
+  let _bsubs = null;
+  async function classSub(sub, batch = C?.batch) {
+    if (!_bsubs || _bsubs.batch !== batch) _bsubs = { batch, list: ((await DB.getSubjectsByBatch(batch).catch(() => [])) || []).map(x => x.name || x) };
+    const want = (ALIAS[sub] || [sub]).map(x => x.toLowerCase());
+    return _bsubs.list.find(n => want.includes(String(n).toLowerCase())) || sub;
+  }
+  // every engine lesson is a chapter of the class's subject (Course → subject → chapter → Test 1–4), like the Admin's tests
+  async function addLessonChapters(batch) {
+    if (!examOf(batch)) return false;
+    const p = await API.getStudentProfile?.().catch(() => null); if (!(await context(p)) || C.batch !== batch) return false;
+    const E = await ENGINE_LOADER.ready().catch(() => null); if (!E) return false;
+    _bsubs = null;
+    const have = new Set();
+    for (const s of E.catalog(C.exam)[0]?.subjects || []) {
+      if (C.lang === 'en' && s.subject === 'मराठी') continue;
+      const sub = await classSub(s.subject, batch);
+      if (!have.has(sub)) { have.add(sub); for (const ch of (await DB.getChaptersByBatchSubject(batch, sub).catch(() => [])) || []) have.add(sub + '' + (ch.name || ch)); }
+      for (const l of s.lessons) if (!have.has(sub + '' + l.name)) { await DB.saveSubjectChapter({ batch, subject: sub, name: l.name }, { queueOnFailure: false }).catch(() => {}); have.add(sub + '' + l.name); }
+    }
+    return true;
+  }
+  // a chapter of the class that is an engine lesson: its Test 1–4 are made (once) so they are listed like the Admin's tests
+  async function ensureLessonTests(batch, subject, chapter) {
+    if (!examOf(batch)) return false;
+    const p = await API.getStudentProfile?.().catch(() => null); if (!(await context(p)) || C.batch !== batch) return false;
+    const E = await ENGINE_LOADER.ready().catch(() => null); if (!E) return false;
+    for (const s of E.catalog(C.exam)[0]?.subjects || []) {
+      if (await classSub(s.subject, batch) !== subject || !s.lessons.some(l => l.name === chapter)) continue;
+      for (const no of [1, 2, 3, 4]) if (!(await DB.getQuiz(quizId(s.subject, chapter, no)).catch(() => null))) await makeTest(s.subject, chapter, no).catch(e => console.warn('engine test', e));
+      return true;
+    }
+    return false;
+  }
+
   // ── tests on the phone ──
   async function myQuizzes() { return (await DB.getAllQuizzes().catch(() => [])).filter(q => q.source === 'engine' && q.batch === C.batch && q.dt); }
   async function myAttempts() { return (await DB.getAllAttempts().catch(() => [])).filter(a => /^dt-/.test(a.quiz_id || '')).sort((a, b) => Date.parse(b.date || 0) - Date.parse(a.date || 0)); }
@@ -61,14 +98,14 @@ const DT_ENGINE = (() => {
     const id = quizId(sub, les, no), name = E.testName(les, no, no ? no - 1 : level, C.en ? 'en' : 'mr'), now = new Date().toISOString();
     const old = no ? await DB.getQuiz(id).catch(() => null) : null;
     const quiz = {
-      quiz_id: id, title: name, batch: C.batch, subject: sub, chapter: les, status: 'published', source: 'engine',
-      timer_mode: 'none', timer_value: 0, shuffle: false, version: 1, synced: true,
+      quiz_id: id, title: name, batch: C.batch, subject: await classSub(sub), chapter: les, status: 'published', source: 'engine',
+      timer_mode: 'per_question', timer_value: SEC, shuffle: false, version: 1, synced: true,
       created_at: old?.created_at || now, updated_at: now,
       dt: { exam: C.exam, lang, subject: sub, lesson: les, no, level: no ? no - 1 : level },
-      dt_intro: { title: name, start: T('▶ सुरू करा', '▶ Start'), text: T(`${qs.length} प्रश्न · ${qs.length} गुण\nप्रत्येक प्रश्नाला 4 पर्याय, एक बरोबर.\nउत्तर दिले की लगेच उकल आणि युक्ती दिसेल.\nमध्येच थांबलात तरी चालेल — पुढच्या वेळी तिथून सुरू होईल.`, `${qs.length} questions · ${qs.length} marks\nEach question has 4 options, one is right.\nAfter each answer you see the solution and a trick.\nYou can stop any time — next time it goes on from there.`) },
+      dt_intro: { title: name, start: T('▶ सुरू करा', '▶ Start'), text: T(`${qs.length} प्रश्न · ${qs.length * MARKS} गुण · प्रत्येक प्रश्नाला ${SEC} सेकंद\nप्रत्येक प्रश्नाला 4 पर्याय, एक बरोबर.\nउत्तर दिले की लगेच उकल आणि युक्ती दिसेल.\nमध्येच थांबलात तरी चालेल — पुढच्या वेळी तिथून सुरू होईल.`, `${qs.length} questions · ${qs.length * MARKS} marks · ${SEC} seconds a question\nEach question has 4 options, one is right.\nAfter each answer you see the solution and a trick.\nYou can stop any time — next time it goes on from there.`) },
       questions: qs.map((q, i) => ({
         q_id: `${id}-${i + 1}`, key: q.key || '', type: 'mcq', question: q.question, image: q.image || '', options: q.options, option_images: q.option_images,
-        answer: q.answer, explanation: q.explanation + (q.sol_image ? '\n🖼 ' + q.sol_image : ''), marks: 1,
+        answer: q.answer, explanation: q.explanation + (q.sol_image ? '\n🖼 ' + q.sol_image : ''), marks: MARKS,
         ...(q.grp ? { grp: q.grp, tags: ['grp:' + q.grp] } : {}),
       })),
     };
@@ -99,7 +136,7 @@ const DT_ENGINE = (() => {
     const E = await ENGINE_LOADER.ready();
     const qs = await E.kindPractice({ exam: C.exam, subject: sub, key, level, lang: C.lang, count: 10 });
     const id = `dt-${C.exam}-${C.lang}-k-${Date.now().toString(36)}`, lv = (C.en ? ['Easy', 'Medium', 'Hard', 'Mix'] : ['सोपी', 'मध्यम', 'कठीण', 'मिक्स'])[level];
-    return saveQuiz(id, `🎯 ${kindLbl(sub, key)} — ${T('सराव', 'practice')} (${lv})`, les, qs, { kind: 'type', subject: sub, lesson: les, key, level }, sub);
+    return saveQuiz(id, `🎯 ${kindLbl(sub, key)} — ${T('सराव', 'practice')} (${lv})`, les, qs, { kind: 'type', subject: sub, lesson: les, key, level }, await classSub(sub));
   }
   async function pickKind(sub, les) {
     const ks = ENGINE.catalog(C.exam)[0].subjects.find(s => s.subject === sub)?.lessons.find(l => l.name === les)?.kinds || [], st = await kindStats();
@@ -295,10 +332,10 @@ const DT_ENGINE = (() => {
     const now = new Date().toISOString();
     const quiz = {
       quiz_id: id, title, batch: C.batch, subject, chapter, status: 'published', source: 'engine',
-      timer_mode: 'none', timer_value: 0, shuffle: false, version: 1, synced: true, created_at: now, updated_at: now,
+      timer_mode: 'per_question', timer_value: SEC, shuffle: false, version: 1, synced: true, created_at: now, updated_at: now,
       dt: { exam: C.exam, lang: C.lang, ...dt },
-      dt_intro: { title, start: T('▶ सुरू करा', '▶ Start'), text: T(`${qs.length} प्रश्न · ${qs.length} गुण\nपरीक्षेसारखे प्रश्न, सगळे धडे मिसळून.\nउत्तर दिले की लगेच उकल आणि युक्ती दिसेल.\nमध्येच थांबलात तरी चालेल — पुढच्या वेळी तिथून सुरू होईल.`, `${qs.length} questions · ${qs.length} marks\nExam-style questions from all lessons.\nAfter each answer you see the solution and a trick.\nYou can stop any time — next time it goes on from there.`) },
-      questions: qs.map((q, n) => ({ q_id: `${id}-${n + 1}`, key: q.key || '', type: 'mcq', question: q.question, image: q.image || '', options: q.options, option_images: q.option_images, answer: q.answer, explanation: q.explanation + (q.sol_image ? '\n🖼 ' + q.sol_image : ''), marks: 1, ...(q.grp ? { grp: q.grp, tags: ['grp:' + q.grp] } : {}) })),
+      dt_intro: { title, start: T('▶ सुरू करा', '▶ Start'), text: T(`${qs.length} प्रश्न · ${qs.length * MARKS} गुण · प्रत्येक प्रश्नाला ${SEC} सेकंद\nपरीक्षेसारखे प्रश्न, सगळे धडे मिसळून.\nउत्तर दिले की लगेच उकल आणि युक्ती दिसेल.\nमध्येच थांबलात तरी चालेल — पुढच्या वेळी तिथून सुरू होईल.`, `${qs.length} questions · ${qs.length * MARKS} marks · ${SEC} seconds a question\nExam-style questions from all lessons.\nAfter each answer you see the solution and a trick.\nYou can stop any time — next time it goes on from there.`) },
+      questions: qs.map((q, n) => ({ q_id: `${id}-${n + 1}`, key: q.key || '', type: 'mcq', question: q.question, image: q.image || '', options: q.options, option_images: q.option_images, answer: q.answer, explanation: q.explanation + (q.sol_image ? '\n🖼 ' + q.sol_image : ''), marks: MARKS, ...(q.grp ? { grp: q.grp, tags: ['grp:' + q.grp] } : {}) })),
     };
     await DB.saveQuiz(quiz, { queueOnFailure: false });
     return quiz;
@@ -408,6 +445,6 @@ const DT_ENGINE = (() => {
     window.open(PLAY, '_blank');
   }
 
-  return { examOf, langOf, context, active, chat, rate, speak, initVoice, toggleVoice, isVoiceOn: () => voiceOn, makeTest, makePaper, makeWeekly, makeKind, kindStats, weakKinds, lessonState, openPlace, keepMaha, courseCard, _mrSpeak: mrSpeak };
+  return { examOf, langOf, context, active, chat, rate, speak, initVoice, toggleVoice, isVoiceOn: () => voiceOn, makeTest, makePaper, makeWeekly, makeKind, kindStats, weakKinds, lessonState, openPlace, keepMaha, courseCard, addLessonChapters, ensureLessonTests, _mrSpeak: mrSpeak };
 })();
 window.DT_ENGINE = DT_ENGINE;

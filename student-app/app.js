@@ -2818,6 +2818,7 @@ const APP = (() => {
       // instead of jumping straight into the tests list. The "Test" branch
       // below is the exact same renderAvailableQuizzes call this used to
       // fire immediately — only *when* it runs has changed.
+      await window.DT_ENGINE?.ensureLessonTests?.(batchName, subject, chapter).catch(() => {});   // its Test 1–4 listed like the Admin's tests
       UI.renderChapterHub({
         chapter,
         onTest: () => {
@@ -2938,6 +2939,7 @@ const APP = (() => {
     label?.classList.toggle('hidden', !many);
     if (title) { title.textContent = batchName; title.classList.toggle('hidden', many); }
 
+    await window.DT_ENGINE?.addLessonChapters?.(batchName).catch(() => {});   // 4थी / 7वी: every engine lesson is a chapter with its Test 1–4
     await UI.renderSubjectGrid(batchName, _bindSubjectFlow(batchName));
     if (stale()) return;
     await UI.renderMixedTestsSection(batchName, quiz => TEST_PLAYER.startTest(quiz.quiz_id, quiz.default_mode || 'practice'));
