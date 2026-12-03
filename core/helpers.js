@@ -3415,6 +3415,9 @@ const API = (() => {
   }
   // 📚 scholarship generator stock (Admin › Create Quiz › 🎓 शिष्यवृत्ती › साठा वाढवा)
   async function schStockGet(exam = '4') { return (await request(`/sch-stock?exam=${encodeURIComponent(exam)}`, { headers: await _adminAuth() }))?.data || null; }
+  // the question engine's Admin switches (teachers see Test 1–4)
+  async function getEngineConfig() { const r = await request('/engine-config'); return r?.data || { teacher_tests: true }; }
+  async function setEngineConfig(patch) { const r = await request('/engine-config', { method: 'PUT', headers: await _adminAuth(), body: JSON.stringify(patch) }); return r?.data; }
   async function schStockSave(payload) { return request('/sch-stock/batch', { method: 'POST', headers: await _adminAuth(), body: JSON.stringify(payload) }); }
   async function schStockBatch(id, status) { return request(`/sch-stock/batch/${encodeURIComponent(id)}`, { method: 'PATCH', headers: await _adminAuth(), body: JSON.stringify({ status }) }); }
   async function schStockDeleteBatch(id) { return request(`/sch-stock/batch/${encodeURIComponent(id)}`, { method: 'DELETE', headers: await _adminAuth() }); }
@@ -3533,7 +3536,7 @@ const API = (() => {
     safeFetch,
     toFrontendQuestion, toBackendQuestion,
     cacheQuizQuestions, cacheLessons,
-    syncServerQuestions, fetchAdminSyncState, syncStudentQuestions, fetchQBankIndex, fetchQBankChapter, fetchSyncState, fetchSchStock, syncServerLessons, syncServerBatches,
+    syncServerQuestions, fetchAdminSyncState, syncStudentQuestions, fetchQBankIndex, fetchQBankChapter, fetchSyncState, fetchSchStock, getEngineConfig, setEngineConfig, syncServerLessons, syncServerBatches,
     syncServerBatchesForStudent,
     fetchMyAttempts, syncMyAttempts, forgetAttempt,
     createBatchCatalog, deleteBatchCatalog, renameBatchCatalog, setBatchCoverImage,

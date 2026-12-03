@@ -1806,6 +1806,7 @@ ${b.q.q}`, options: o, fig: a.q.fig || b.q.fig, lang: 'semi' } });
           <label class="sg-lab">प्रश्न<br><select class="admin-select" id="sg-count">${[5, 10, 20, 25, 50].map(x => `<option${x === st.count ? ' selected' : ''}>${x}</option>`).join('')}</select></label>
           <button type="button" class="admin-btn-primary" id="sg-go">🎲 तयार करा</button>
           <button type="button" class="admin-btn-secondary" id="sg-paper" title="निवडलेल्या प्रकारांतून, 2020–2024 च्या papers मध्ये जितक्या वेळा आले त्या प्रमाणात">📄 Paper सारखे ${S.PAPER_N?.[st.sub] || 50}</button>
+          ${window.ENGINE_TEST_VIEW && window.ENGINE ? '<button type="button" class="admin-btn-secondary" id="sg-dtests" title="Digital Teacher: प्रत्येक धड्याच्या Test 1–4 (सगळ्यांसाठी सारख्या) — पाहणे + शिक्षकांना दाखवा चालू / बंद">📝 Test 1–4</button>' : ''}
           ${window.SCHSTOCK && /^(मराठी|English)$/.test(st.sub) ? '<button type="button" class="admin-btn-secondary" id="sg-stock" title="AI कडून किंवा स्वतः शब्द / उतारे आणून साठा वाढवा — आधीचे आपोआप वगळले जातात">📚 साठा वाढवा</button>' : ''}
           ${nQ() ? `<button type="button" class="admin-btn-secondary" id="sg-addall">+ सगळे जोडा (${nQ()})</button>` : ''}
         </div>
@@ -1847,6 +1848,7 @@ ${b.q.q}`, options: o, fig: a.q.fig || b.q.fig, lang: 'semi' } });
       if (d.sgType) { const k = d.sgType; if (st.types.has(k)) { if (selKeys().length > 1) st.types.delete(k); } else st.types.add(k); t.setAttribute('aria-pressed', st.types.has(k)); return; }
       if (t.id === 'sg-go') { readSel(); run(st.count, false); return; }
       if (t.id === 'sg-stock') { window.SCHSTOCK.open({ sub: st.sub, exam: st.exam }); return; }
+      if (t.id === 'sg-dtests') { window.ENGINE_TEST_VIEW.open({ engine: async () => window.ENGINE, admin: true }); return; }
       if (t.id === 'sg-paper') { readSel(); run(S.PAPER_N?.[st.sub] || 50, true); return; }
       if (t.id === 'sg-addall') { add(st.items.slice()); return; }
       if (d.sgAdd) { const it = st.items[+d.sgAdd]; add(it.grp ? st.items.filter(x => x.grp === it.grp) : [it]); return; }   // a figure's 2 questions go together

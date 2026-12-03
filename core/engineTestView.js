@@ -1,0 +1,108 @@
+/* ═══════════════════════════════════════════════════════════════
+   core/engineTestView.js — every lesson's Test 1–4 to look at (Digital Teacher plan P5, owner 2026-12-03)
+
+   Teachers (Teacher Dashboard › "🧑‍🏫 Test 1–4") see the same 20 questions their students get in
+   "‹धडा› टेस्ट 1 सोपी … 4 मिक्स" — with the answer and the उकल — so they can make their videos.
+   Admin sees the same and has the switch "शिक्षकांना दाखवा: चालू / बंद" (server /api/engine-config).
+   Read only: nothing is saved, no attempt is made.
+   Global: ENGINE_TEST_VIEW.open({ engine: () => Promise<ENGINE>, admin: bool, mount?: element })
+═══════════════════════════════════════════════════════════════ */
+const ENGINE_TEST_VIEW = (() => {
+  'use strict';
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const MEDIA = [['mr', 'मराठी'], ['mrd', 'मराठी (अंक १२३)'], ['en', 'English'], ['semi', 'सेमी इंग्रजी']];
+  const CSS = `
+  .etv{position:fixed;inset:0;z-index:1200;background:var(--bg,#f6f8fa);color:var(--text,#111);display:flex;flex-direction:column;font-family:inherit}
+  .etv-top{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--border,#d0d7de);background:var(--bg2,#fff)}
+  .etv-top b{flex:1;font-size:16px}
+  .etv-x{border:1px solid var(--border,#d0d7de);background:transparent;border-radius:10px;padding:6px 12px;font-size:16px;cursor:pointer;color:inherit}
+  .etv-body{flex:1;overflow:auto;padding:12px 14px 40px;max-width:860px;width:100%;margin:0 auto;box-sizing:border-box}
+  .etv-row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+  .etv-row select{flex:1 1 160px;min-width:0;padding:9px;border-radius:10px;border:1px solid var(--border,#d0d7de);background:var(--bg2,#fff);color:inherit;font-size:14px}
+  .etv-b{border:1px solid #e16b13;background:transparent;color:#e16b13;border-radius:20px;padding:8px 14px;font-weight:700;cursor:pointer;font-size:14px}
+  .etv-b.on{background:#e16b13;color:#fff}
+  .etv-sw{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--border,#d0d7de);border-radius:12px;background:var(--bg2,#fff);margin:6px 0 10px;font-size:14px;flex-wrap:wrap}
+  .etv-q{border:1px solid var(--border,#d0d7de);border-radius:12px;background:var(--bg2,#fff);padding:12px;margin:10px 0}
+  .etv-q h4{margin:0 0 6px;font-size:13px;color:#e16b13}
+  .etv-qt{white-space:pre-line;font-size:15px;line-height:1.6}
+  .etv-q img{max-width:100%;height:auto;display:block;margin:8px 0;border-radius:6px;background:#fff}
+  .etv-o{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+  .etv-o div{border:1px solid var(--border,#d0d7de);border-radius:8px;padding:6px 8px;font-size:14px}
+  .etv-o div.ok{border-color:#2da44e;background:rgba(45,164,78,.12);font-weight:700}
+  .etv-o img{margin:4px 0 0;max-height:120px}
+  .etv-q details{margin-top:8px;font-size:14px}
+  .etv-q details div{white-space:pre-line;line-height:1.6}
+  .etv-note{font-size:13px;opacity:.8}
+  @media (max-width:520px){.etv-o{grid-template-columns:1fr}}`;
+
+  let st = null;
+  function open({ engine, admin = false } = {}) {
+    if (!document.getElementById('etv-css')) { const s = document.createElement('style'); s.id = 'etv-css'; s.textContent = CSS; document.head.appendChild(s); }
+    document.getElementById('etv')?.remove();
+    const el = document.createElement('div');
+    el.id = 'etv'; el.className = 'etv'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Test 1–4');
+    el.innerHTML = `<div class="etv-top"><b>📝 प्रत्येक धड्याच्या Test 1–4</b><button type="button" class="etv-x" data-x aria-label="बंद">✕</button></div><div class="etv-body" id="etv-body"><p class="etv-note">इंजिन उघडत आहे…</p></div>`;
+    document.body.appendChild(el);
+    el.querySelector('[data-x]').onclick = () => el.remove();
+    st = { exam: '4', lang: 'mr', sub: '', les: '', no: 1, admin };
+    (async () => {
+      const body = el.querySelector('#etv-body');
+      let cfg = { teacher_tests: true };
+      try { cfg = await API.getEngineConfig(); } catch { /* offline: show */ }
+      if (!admin && !cfg.teacher_tests) { body.innerHTML = '<p>Admin ने ही सोय सध्या बंद ठेवली आहे.</p>'; return; }
+      let E; try { E = await engine(); } catch (e) { body.innerHTML = `<p>इंजिन उघडले नाही: ${esc(e.message || '')}</p>`; return; }
+      st.E = E; st.cfg = cfg;
+      draw();
+    })();
+  }
+
+  function draw() {
+    const body = document.getElementById('etv-body'); if (!body) return;
+    const E = st.E, cat = E.catalog(st.exam)[0];
+    const subs = cat ? cat.subjects.filter(s => !(st.lang === 'en' && s.subject === 'मराठी')) : [];
+    if (!subs.some(s => s.subject === st.sub)) st.sub = subs[0]?.subject || '';
+    const sub = subs.find(s => s.subject === st.sub);
+    if (!sub?.lessons.some(l => l.name === st.les)) st.les = sub?.lessons[0]?.name || '';
+    const opt = (v, t, cur) => `<option value="${esc(v)}"${v === cur ? ' selected' : ''}>${esc(t)}</option>`;
+    body.innerHTML = `
+      ${st.admin ? `<div class="etv-sw"><span>शिक्षकांना Test 1–4 दाखवा:</span><button type="button" class="etv-b${st.cfg.teacher_tests ? ' on' : ''}" data-sw="1">चालू</button><button type="button" class="etv-b${st.cfg.teacher_tests ? '' : ' on'}" data-sw="0">बंद</button></div>` : '<p class="etv-note">तुमच्या विद्यार्थ्यांना Digital Teacher मध्ये हेच प्रश्न मिळतात — यावर तुमचा video बनवू शकता.</p>'}
+      <div class="etv-row">
+        <select data-k="exam" aria-label="इयत्ता">${opt('4', '4थी शिष्यवृत्ती', st.exam)}${opt('7', '7वी शिष्यवृत्ती', st.exam)}</select>
+        <select data-k="lang" aria-label="माध्यम">${MEDIA.map(([v, t]) => opt(v, t, st.lang)).join('')}</select>
+      </div>
+      <div class="etv-row">
+        <select data-k="sub" aria-label="विषय">${subs.map(s => opt(s.subject, s.subject, st.sub)).join('')}</select>
+        <select data-k="les" aria-label="धडा">${(sub?.lessons || []).map(l => opt(l.name, l.name, st.les)).join('')}</select>
+      </div>
+      <div class="etv-row">${[1, 2, 3, 4].map(n => `<button type="button" class="etv-b${n === st.no ? ' on' : ''}" data-no="${n}">${esc(E.testName(st.les, n, n - 1, st.lang === 'en' ? 'en' : 'mr'))}</button>`).join('')}</div>
+      <div id="etv-list"><p class="etv-note">प्रश्न बनत आहेत…</p></div>`;
+    body.onchange = e => { const k = e.target.dataset.k; if (!k) return; st[k] = e.target.value; if (k === 'exam' || k === 'lang') st.sub = ''; if (k !== 'les') st.les = ''; draw(); };
+    body.onclick = async e => {
+      const b = e.target.closest('button'); if (!b) return;
+      if (b.dataset.no) { st.no = +b.dataset.no; draw(); return; }
+      if (b.dataset.sw != null) {
+        try { st.cfg = await API.setEngineConfig({ teacher_tests: b.dataset.sw === '1' }); (window.toast || window.APP?.toast || (() => {}))(st.cfg.teacher_tests ? 'शिक्षकांना दिसेल ✓' : 'शिक्षकांना बंद ✓', 'success'); }
+        catch (err) { (window.toast || window.APP?.toast || alert)(err.message || 'झाले नाही', 'error'); }
+        draw();
+      }
+    };
+    list();
+  }
+
+  async function list() {
+    const box = document.getElementById('etv-list'); if (!box || !st.les) return;
+    const key = [st.exam, st.lang, st.sub, st.les, st.no].join('|');
+    let qs; try { qs = await st.E.fixedTest({ exam: st.exam, subject: st.sub, lesson: st.les, no: st.no, lang: st.lang }); }
+    catch (e) { box.innerHTML = `<p>${esc(e.message || 'प्रश्न बनले नाहीत')}</p>`; return; }
+    if ([st.exam, st.lang, st.sub, st.les, st.no].join('|') !== key) return;   // changed meanwhile
+    const L = st.lang === 'en';
+    box.innerHTML = `<p class="etv-note">${qs.length} ${L ? 'questions' : 'प्रश्न'} · ${L ? 'the same for every student' : 'सगळ्या विद्यार्थ्यांसाठी सारखे'}</p>` + qs.map((q, i) => `
+      <div class="etv-q"><h4>${L ? 'Q' : 'प्र.'} ${i + 1}</h4>
+        <div class="etv-qt">${esc(q.question)}</div>${q.image ? `<img src="${q.image}" alt="">` : ''}
+        <div class="etv-o">${['A', 'B', 'C', 'D'].map(k => `<div class="${k === q.answer ? 'ok' : ''}">${k}) ${esc(q.options[k] || '')}${q.option_images?.[k] ? `<img src="${q.option_images[k]}" alt="">` : ''}${k === q.answer ? ' ✓' : ''}</div>`).join('')}</div>
+        <details><summary>${L ? 'Solution' : 'उकल'}</summary><div>${esc(q.explanation || '').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')}</div>${q.sol_image ? `<img src="${q.sol_image}" alt="">` : ''}</details>
+      </div>`).join('');
+  }
+  return { open };
+})();
+if (typeof window !== 'undefined') window.ENGINE_TEST_VIEW = ENGINE_TEST_VIEW;

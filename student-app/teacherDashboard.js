@@ -61,6 +61,8 @@ const TEACHER_DASHBOARD = (() => {
       btn.addEventListener('click', () => _switchTab(btn.dataset.tdtab));
     });
     $('td-tab-drawer-toggle')?.addEventListener('click', _toggleTabDrawer);
+    // 🧑‍🏫 Test 1–4: every lesson's Digital Teacher tests (the same for every student) — for the teacher's videos
+    $('td-dtests-btn')?.addEventListener('click', () => { _closeTabDrawer(); window.ENGINE_TEST_VIEW?.open({ engine: () => ENGINE_LOADER.ready() }); });
 
     // Batch notification button (Notifications tab)
     $('td-send-batch-btn')?.addEventListener('click', () => _openModal('batch'));

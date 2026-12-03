@@ -39,6 +39,7 @@ const CORE_ASSETS = [
   './core/engineStock.js',
   './student-app/engineLoader.js',
   './student-app/dtEngine.js',
+  './core/engineTestView.js',
   './core/paperPdf.js',
   './core/figPairs.js',
   './core/quizPdf.js',
