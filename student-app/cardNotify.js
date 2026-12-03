@@ -1,8 +1,8 @@
 /* ════════════════════════════════════════
    cardNotify.js — the phone's own notification with a picture card (owner 2026-12-04)
    No server: the app draws the card (canvas → PNG) and asks Android (native CardNotify plugin) to show it at the
-   time. At most ONE waiting notification (id 1) — so at most one a day:
-     • a free student whose free days are over → 🎯 Test Series card with today's price and the hours left
+   time. One waiting notification (id 1; the Test Series card has a 2nd, id 2):
+     • a free student whose free days are over → 🎯 Test Series card (today's price, hours left) at 7 pm and 8:30 pm
      • the महा-Test is tomorrow → 🏆 card at 7:30 pm
      • no test today → 5 pm "आजचा धडा बाकी" (🔥 streak card when 2+ days in a row)
    Paid students never get the Test Series card. 4थी / 7वी (Digital Teacher classes) only. Language by medium.
@@ -60,16 +60,20 @@ const CARD_NOTIFY = (() => {
     if (!window.DT_ENGINE?.examOf?.(batch)) return null;
     const md = await DB.getSetting('dt_medium', null).catch(() => null), en = window.DT_ENGINE.langOf?.(batch, md && md.batch === batch ? md.medium : '') === 'en';
     const T = (mr, e) => (en ? e : mr), name = String(p.name || '').trim().split(/\s+/)[0] || '';
-    // a free student after the free days → the Test Series card (today's price), once a day at 8:30 pm (parents are home — owner)
+    // a free student after the free days → the Test Series card (today's price), at 7 pm and 8:30 pm
     const over = p.access_level === 'free' && await window.APP?.isQuizLocked?.({ source: 'engine', batch }).catch(() => false);
     if (over) {
       const fe = (await DB.getSetting('dt_fe_cache', null).catch(() => null))?.fe;
       const y = fe?.yearly || fe?.monthly, off = fe?.offer?.percent || 0, ends = Date.parse(fe?.offer?.ends || 0);
-      const when = Date.now() < at(20, 30) ? at(20, 30) : at(20, 30, 1);
-      const hrs = ends > when ? Math.max(1, Math.round((ends - when) / 3600e3)) : 0;
-      return { at: when, title: T(`🎁 ${name}, Test Series घ्या`, `🎁 ${name}, take the Test Series`) + (hrs && off ? T(` — ${off}% सूट`, ` — ${off}% off`) : ''),
-        body: hrs ? T(`सूट फक्त ${hrs} तास. आई-बाबांना दाखव.`, `Offer for ${hrs} hours only. Show your parents.`) : T('सगळ्या tests आणि पेपर उघडा. आई-बाबांना दाखव.', 'Open all tests and papers. Show your parents.'),
-        image: offerCard(en, y?.price || 0, hrs ? y?.offer_price : y?.price, hrs ? off : 0, hrs), action: 'buy', actionLabel: T('💳 आत्ता घ्या', '💳 Take it now') };
+      // two a day: 7 pm and 8:30 pm (parents are home — owner 2026-12-04); the next two of these times
+      const slots = [at(19, 0), at(20, 30), at(19, 0, 1), at(20, 30, 1)].filter(t => t > Date.now()).slice(0, 2);
+      const one = when => {
+        const hrs = ends > when ? Math.max(1, Math.round((ends - when) / 3600e3)) : 0;
+        return { at: when, title: T(`🎁 ${name}, Test Series घ्या`, `🎁 ${name}, take the Test Series`) + (hrs && off ? T(` — ${off}% सूट`, ` — ${off}% off`) : ''),
+          body: hrs ? T(`सूट फक्त ${hrs} तास. आई-बाबांना दाखव.`, `Offer for ${hrs} hours only. Show your parents.`) : T('सगळ्या tests आणि पेपर उघडा. आई-बाबांना दाखव.', 'Open all tests and papers. Show your parents.'),
+          image: offerCard(en, y?.price || 0, hrs ? y?.offer_price : y?.price, hrs ? off : 0, hrs), action: 'buy', actionLabel: T('💳 आत्ता घ्या', '💳 Take it now') };
+      };
+      return { ...one(slots[0]), also: one(slots[1]) };
     }
     // the महा-Test tomorrow → 7:30 pm today
     try {
@@ -95,8 +99,10 @@ const CARD_NOTIFY = (() => {
     const P = plug(); if (!P) return null;
     try {
       const n = await next();
-      if (!n) { await P.cancel({ id: ID }); return null; }
-      await P.schedule({ id: ID, ...n });
+      if (!n) { await P.cancel({ id: ID }); await P.cancel({ id: ID + 1 }); return null; }
+      const { also, ...first } = n;
+      await P.schedule({ id: ID, ...first });
+      if (also) await P.schedule({ id: ID + 1, ...also }); else await P.cancel({ id: ID + 1 });   // the 2nd: Test Series card only
       return n;
     } catch (e) { console.warn('card notify', e?.message || e); return null; }
   }
