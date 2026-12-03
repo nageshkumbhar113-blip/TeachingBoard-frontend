@@ -121,7 +121,7 @@ const WEEKLY = (() => {
     _consent = _events.consent !== false;
     _owner().then(code => DB.setSetting?.(EVENTS_CACHE, { code, events: _events, consent: _events.consent, locked: _events.locked || [] })).catch(() => {});
     window.dispatchEvent(new Event('weekly-toppers'));
-    home.querySelector('.wk-strip-wrap')?.remove();
+    home.querySelector('.wk-strip-wrap:not(#dt-home-cards)')?.remove();
     home.querySelector('.wk-card')?.remove();
     home.querySelector('.wk-lock')?.remove();
     clearInterval(_tick);
@@ -153,6 +153,7 @@ const WEEKLY = (() => {
       return [card, ev];
     });
     _lockedCard(strip);
+    window.DT_ENGINE?.stripCards?.(strip);   // 4थी / 7वी: रोजचा सराव पेपर · साप्ताहिक test (· महा-Test) in the same row
     const n = strip.children.length;
     if (!n) return;
     wrap.classList.toggle('wk-one', n === 1);

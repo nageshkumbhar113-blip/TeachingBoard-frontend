@@ -628,7 +628,7 @@ const DT_ENGINE = (() => {
   async function homeCards() {
     const home = document.getElementById('screen-home');
     if (!home) return;
-    if (!C) { const p = await DB.getSetting('student_profile', null).catch(() => null); if (!(await context(p))) { document.getElementById('dt-home-cards')?.remove(); return; } }
+    if (!C) { const p = (await API.getStudentProfile?.().catch(() => null)) || (await DB.getSetting('student_profile', null).catch(() => null)); if (!(await context(p))) { document.getElementById('dt-home-cards')?.remove(); return; } }
     const at = await myAttempts(), qzOf = new Map((await myQuizzes()).map(q => [q.quiz_id, q]));
     // 📄 papers
     // Home: the Admin's switch shows within 10 min
@@ -639,30 +639,57 @@ const DT_ENGINE = (() => {
     const seen = new Set(); for (const a of at) { const q = qzOf.get(a.quiz_id); if (q && !q.dt.kind) seen.add(q.dt.subject + '|' + q.dt.lesson); }
     const wDone = at.filter(a => qzOf.get(a.quiz_id)?.dt?.kind === 'weekly').map(a => a.quiz_id), wReady = Math.floor(seen.size / 5) > new Set(wDone).size;
     const weekSub = wReady ? T('तयार आहे ▶', 'Ready ▶') : T(`अजून ${5 - (seen.size % 5)} धडे`, `${5 - (seen.size % 5)} lessons to go`);
-    // 🏆 महा-Test (the app's own list, cached by WEEKLY)
-    let mahaSub = T('अजून सुरू नाही', 'Not started yet'), mahaOn = false;
+    // 🏆 महा-Test: when the app's own महा-Test card is on Home (an event is there), no second one here
+    let mahaSub = T('अजून सुरू नाही', 'Not started yet'), mahaOn = false, hasMaha = false;
     try {
       const evs = ((await API.fetchWeeklyTests({})) || []).filter(e => e.kind !== 'daily');
+      hasMaha = evs.some(e => e.state === 'live' || e.state === 'upcoming');
       const live = evs.find(e => e.state === 'live' && !e.me?.submitted), next = evs.filter(e => e.state === 'upcoming').sort((x, y) => new Date(x.starts_at) - new Date(y.starts_at))[0];
-      if (live) { mahaOn = true; mahaSub = T('आत्ता चालू ▶', 'On now ▶'); }
+      if (live) { mahaOn = true; mahaSub = T('आत्ता चालू!', 'On now!'); }
       else if (next) { const d = new Date(next.starts_at); mahaSub = T(`पुढचा: ${d.getDate()}/${d.getMonth() + 1}`, `Next: ${d.getDate()}/${d.getMonth() + 1}`); }
     } catch { /* offline: stays "not started" */ }
-    const card = (k, ic, title, sub, on) => `<button type="button" class="dth-card${on ? ' on' : ''}" data-ask="${k}"><span class="dth-ic">${ic}</span><b>${title}</b><small>${esc(sub)}</small></button>`;
+    // the same bright swipe cards as the महा-Test / Paper Practice cards (8th NMMS)
+    const nP = paperParts(1).reduce((a, x) => a + x.count, 0);
+    const cards = [
+      { k: 'paper', cls: 'wk-prac', tag: T('📄 रोजचा सराव पेपर', '📄 Daily practice paper'), sub: paperSub, meta: T(`परीक्षेसारखा पेपर · ${nP} प्रश्न · ${nP * MARKS} गुण`, `Exam-style paper · ${nP} questions · ${nP * MARKS} marks`), on: paperOn, btn: paperOn ? T('▶ पेपर सोडवा', '▶ Solve the paper') : T('🔔 अजून सुरू नाही', '🔔 Not started yet') },
+      { k: 'weekly', cls: 'wk-prac', tag: T('🗓️ साप्ताहिक test', '🗓️ Weekly test'), sub: weekSub, meta: T('5 धड्यांवर 25 प्रश्न · 50 गुण', '25 questions on 5 lessons · 50 marks'), on: wReady, btn: wReady ? T('▶ test सुरू करा', '▶ Start the test') : T('📚 आधी धडे सोडवा', '📚 Lessons first') },
+      ...(hasMaha ? [] : [{ k: 'maha', cls: '', tag: '🏆 महा-Test', sub: mahaSub, meta: T('सगळ्या class सोबत एकाच वेळी · Rank', 'With the whole class at once · Rank'), on: mahaOn, btn: mahaOn ? T('▶ आत्ता सुरू करा', '▶ Start now') : T('🔔 अजून सुरू नाही', '🔔 Not started yet') }]),
+    ];
+    _hc = cards;
+    placeCards();
+  }
+  // the cards go into the महा-Test / Paper Practice swipe row when it is on Home (one horizontal row), else a row of their own
+  let _hc = null;
+  function cardEls() {
+    // the same card design as the महा-Test / Paper Practice cards (no new design — owner 2026-12-03)
+    return (_hc || []).map(c => {
+      const d = document.createElement('div');
+      d.className = `wk-card dth-c ${c.cls}`; d.dataset.ask = c.k; d.setAttribute('role', 'button'); d.tabIndex = 0;
+      d.innerHTML = `<div class="wk-tag">${c.tag}</div><div class="wk-sub">${esc(c.sub)}</div><div class="wk-meta">${esc(c.meta)}</div><button type="button" class="gx-btn gx-big gx-shine wk-btn">${c.btn}</button>`;
+      d.onclick = () => window.DIGITAL_TEACHER?.ask?.(c.k, c.tag.replace(/^\S+\s/, ''));
+      return d;
+    });
+  }
+  // called by WEEKLY while it builds its row (before it counts the cards for the dots)
+  function stripCards(strip) {
+    if (!strip || !_hc) return;
+    strip.querySelectorAll('.dth-c').forEach(x => x.remove());
+    cardEls().forEach(d => strip.appendChild(d));
+    document.getElementById('dt-home-cards')?.remove();
+  }
+  function placeCards() {
+    const home = document.getElementById('screen-home');
+    if (!home || !_hc) return;
+    const row = home.querySelector('.wk-strip-wrap:not(#dt-home-cards) .wk-strip');
+    if (row) return stripCards(row);
     let el = document.getElementById('dt-home-cards');
     if (!el) {
-      if (!document.getElementById('dth-css')) { const st = document.createElement('style'); st.id = 'dth-css'; st.textContent = `
-        #dt-home-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0; }
-        .dth-card { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 6px; border-radius: 14px; border: 1px solid var(--border, #e5e7eb); background: var(--surface, #fff); color: var(--text, #111); font: inherit; cursor: pointer; text-align: center; min-height: 86px; }
-        .dth-card .dth-ic { font-size: 1.5rem; line-height: 1.2; }
-        .dth-card b { font-size: .82rem; line-height: 1.2; }
-        .dth-card small { font-size: .72rem; opacity: .7; }
-        .dth-card.on { border-color: var(--accent, #e8730c); box-shadow: 0 0 0 1px var(--accent, #e8730c) inset; }
-        .dth-card.on small { color: var(--accent, #e8730c); opacity: 1; font-weight: 600; }`; document.head.appendChild(st); }
-      el = document.createElement('div'); el.id = 'dt-home-cards'; el.setAttribute('role', 'group'); el.setAttribute('aria-label', T('सराव', 'Practice'));
-      el.onclick = e => { const b = e.target.closest('[data-ask]'); if (b) window.DIGITAL_TEACHER?.ask?.(b.dataset.ask, b.querySelector('b').textContent); };
+      el = document.createElement('div'); el.id = 'dt-home-cards'; el.className = 'wk-strip-wrap'; el.setAttribute('role', 'region'); el.setAttribute('aria-label', T('सराव', 'Practice'));
       home.insertBefore(el, home.querySelector('.gx-guide')?.nextSibling || home.firstElementChild);
     }
-    el.innerHTML = card('paper', '📄', T('रोजचा सराव पेपर', 'Daily practice paper'), paperSub, paperOn) + card('weekly', '🗓️', T('साप्ताहिक test', 'Weekly test'), weekSub, wReady) + card('maha', '🏆', 'महा-Test', mahaSub, mahaOn);
+    el.innerHTML = '<div class="wk-strip"></div>';
+    el.classList.toggle('wk-one', _hc.length === 1);
+    cardEls().forEach(d => el.firstElementChild.appendChild(d));
   }
 
   // ── ⭐ rating card (Play Store): after good results, at most once a week, never again after a tap ──
@@ -688,6 +715,6 @@ const DT_ENGINE = (() => {
     window.open(PLAY, '_blank');
   }
 
-  return { examOf, langOf, context, active, chat, greetLine, ask, homeCards, rate, speak, hush, initVoice, toggleVoice, isVoiceOn: () => voiceOn, makeTest, makePaper, makeWeekly, makeKind, kindStats, weakKinds, lessonState, openPlace, keepMaha, courseCard, addLessonChapters, ensureLessonTests, _mrSpeak: mrSpeak };
+  return { examOf, langOf, context, active, chat, greetLine, ask, homeCards, stripCards, rate, speak, hush, initVoice, toggleVoice, isVoiceOn: () => voiceOn, makeTest, makePaper, makeWeekly, makeKind, kindStats, weakKinds, lessonState, openPlace, keepMaha, courseCard, addLessonChapters, ensureLessonTests, _mrSpeak: mrSpeak };
 })();
 window.DT_ENGINE = DT_ENGINE;
