@@ -274,6 +274,71 @@ const DT_ENGINE = (() => {
     UI.buttons(list);
   }
 
+  // ── 📂 "माझ्या Tests": one place for each kind — lesson tests, daily papers, weekly tests, महा-Test papers.
+  //    Everything solved stays here and can be solved again any time (owner 2026-12-03). ──
+  const PLACES = [['lesson', '📚', 'धड्यांच्या tests', 'Lesson tests'], ['paper', '📄', 'रोजचे पेपर', 'Daily papers'], ['weekly', '🗓️', 'साप्ताहिक test', 'Weekly tests'], ['maha', '🏆', 'महा-Test', 'महा-Test']];
+  async function placeList(kind) {
+    const qz = (await myQuizzes()).filter(q => (q.dt.kind || 'lesson') === kind), at = await myAttempts();
+    return qz.map(q => { const a = at.filter(x => x.quiz_id === q.quiz_id); return { q, n: a.length, best: a.length ? Math.max(...a.map(x => Math.round(x.percent || 0))) : null, last: a[0]?.date || q.updated_at }; })
+      .filter(x => x.n > 0 || kind === 'maha')
+      .sort((x, y) => Date.parse(y.last || 0) - Date.parse(x.last || 0));
+  }
+  async function openPlace(kind = 'lesson') {
+    if (!C) { const p = await API.getStudentProfile?.().catch(() => null); if (!(await context(p))) return; }
+    if (!document.getElementById('dtp-css')) { const st = document.createElement('style'); st.id = 'dtp-css'; st.textContent = `
+      .dtp{position:fixed;inset:0;z-index:1100;background:var(--bg,#f6f8fa);color:var(--text,#111);display:flex;flex-direction:column}
+      .dtp-top{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--border,#d0d7de)}.dtp-top b{flex:1}
+      .dtp-x{border:1px solid var(--border,#d0d7de);background:transparent;border-radius:10px;padding:6px 12px;font-size:16px;color:inherit}
+      .dtp-tabs{display:flex;flex-wrap:wrap;gap:6px;padding:10px 14px}.dtp-tab{flex:0 0 auto;border:1px solid #e16b13;border-radius:20px;padding:7px 12px;background:transparent;color:#e16b13;font-weight:700}
+      .dtp-tab.on{background:#e16b13;color:#fff}.dtp-list{flex:1;overflow:auto;padding:4px 14px 30px}
+      .dtp-g{font-size:13px;opacity:.75;margin:12px 0 4px}.dtp-row{display:flex;align-items:center;gap:10px;border:1px solid var(--border,#d0d7de);border-radius:12px;padding:10px;margin:6px 0;background:var(--bg2,#fff)}
+      .dtp-row div{flex:1;min-width:0}.dtp-row small{display:block;opacity:.75}.dtp-go{border:0;border-radius:18px;padding:8px 12px;background:#e16b13;color:#fff;font-weight:700}`; document.head.appendChild(st); }
+    document.getElementById('dtp')?.remove();
+    const el = document.createElement('div'); el.id = 'dtp'; el.className = 'dtp'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true');
+    el.innerHTML = `<div class="dtp-top"><b>📂 ${T('माझ्या Tests', 'My tests')}</b><button type="button" class="dtp-x" aria-label="${T('बंद', 'Close')}">✕</button></div><div class="dtp-tabs" role="tablist">${PLACES.map(([k, ic, mr, en]) => `<button type="button" role="tab" class="dtp-tab${k === kind ? ' on' : ''}" data-k="${k}">${ic} ${C.en ? en : mr}</button>`).join('')}</div><div class="dtp-list" id="dtp-list"></div>`;
+    document.body.appendChild(el);
+    el.querySelector('.dtp-x').onclick = () => el.remove();
+    el.querySelector('.dtp-tabs').onclick = e => { const b = e.target.closest('[data-k]'); if (b) openPlace(b.dataset.k); };
+    const list = await placeList(kind), box = el.querySelector('#dtp-list');
+    if (!list.length) { box.innerHTML = `<p>${T('अजून इथे काही नाही. सोडवलेल्या tests इथे जमा होतील आणि कधीही पुन्हा सोडवता येतील.', 'Nothing here yet. Tests you solve are kept here to solve again any time.')}</p>`; return; }
+    let html = '', grp = '';
+    for (const x of list) {
+      const g = kind === 'lesson' ? `${C.en ? subName(x.q.dt.subject) : x.q.dt.subject} › ${C.en ? subName(x.q.dt.lesson) : x.q.dt.lesson}` : '';
+      if (g && g !== grp) { grp = g; html += `<div class="dtp-g">${esc(g)}</div>`; }
+      html += `<div class="dtp-row"><div><b>${esc(x.q.title)}</b><small>${x.q.questions.length} ${T('प्रश्न', 'questions')}${x.best != null ? ` · ${T('सर्वोत्तम', 'best')} ${x.best}% · ${x.n} ${T('वेळा', 'times')}` : ''}</small></div><button type="button" class="dtp-go" data-q="${esc(x.q.quiz_id)}">${x.n ? T('🔁 पुन्हा सोडवा', '🔁 Solve again') : T('▶ सोडवा', '▶ Solve')}</button></div>`;
+    }
+    box.innerHTML = html;
+    box.onclick = e => { const b = e.target.closest('[data-q]'); if (!b) return; el.remove(); window.DIGITAL_TEACHER?.close?.(); window.TEST_PLAYER?.startTest(b.dataset.q, 'practice'); };
+  }
+  // Course screen: the way into "📂 माझ्या Tests" for a 4थी / 7वी class (nothing for other classes)
+  function courseCard(batch) {
+    let sec = document.getElementById('dt-places-section');
+    if (!examOf(batch)) { sec?.classList.add('hidden'); return; }
+    if (!sec) {
+      const mixed = document.getElementById('mixed-tests-section'); if (!mixed) return;
+      sec = document.createElement('section'); sec.id = 'dt-places-section'; sec.className = 'home-section'; sec.setAttribute('aria-label', 'Digital Teacher tests');
+      sec.innerHTML = '<button type="button" class="quiz-portal-card" id="dt-places-btn" style="width:100%;text-align:left;cursor:pointer"><div class="quiz-portal-info"><div class="quiz-portal-title">📂 माझ्या Tests (Digital Teacher)</div><div class="quiz-portal-meta">📚 धडे · 📄 रोजचे पेपर · 🗓️ साप्ताहिक test · 🏆 महा-Test — सोडवलेल्या tests पुन्हा सोडवा</div></div></button>';
+      mixed.before(sec);
+      sec.querySelector('#dt-places-btn').onclick = () => openPlace();
+    }
+    sec.classList.remove('hidden');
+  }
+  // the महा-Test paper after its result (paid students see the answers): kept on the phone to solve again
+  async function keepMaha(ev, d) {
+    try {
+      if (!d || d.review_locked || !Array.isArray(d.review) || !d.review.length) return false;
+      const p = await API.getStudentProfile?.().catch(() => null);
+      if (!(await context(p))) return false;   // 4थी / 7वी only
+      const id = `dt-${C.exam}-${C.lang}-m-${String(ev.event_id || d.event_id || '').replace(/[^a-z0-9]/gi, '').slice(-24)}`;
+      if (await DB.getQuiz(id).catch(() => null)) return true;
+      const day = new Date(d.starts_at || ev.starts_at || Date.now()), dd = `${day.getDate()}/${day.getMonth() + 1}`;
+      const title = `🏆 महा-Test ${dd} · ${d.subject || ''}`.trim();
+      const qs = d.review.map(q => ({ question: q.question, image: q.image || '', options: q.options || {}, option_images: q.option_images || {}, answer: q.answer, explanation: q.explanation || '', grp: q.grp || null }));
+      await saveQuiz(id, title, T('महा-Test', 'महा-Test'), qs, { kind: 'maha', event_id: ev.event_id || '' });
+      return true;
+    } catch (e) { console.warn('keep महा-Test', e); return false; }
+  }
+
   // ── ⭐ rating card (Play Store): after good results, at most once a week, never again after a tap ──
   async function rateCard(nTests) {
     if (nTests < 3) return;
@@ -288,6 +353,6 @@ const DT_ENGINE = (() => {
     window.open(PLAY, '_blank');
   }
 
-  return { examOf, langOf, context, active, chat, rate, speak, initVoice, toggleVoice, isVoiceOn: () => voiceOn, makeTest, makePaper, makeWeekly, lessonState, _mrSpeak: mrSpeak };
+  return { examOf, langOf, context, active, chat, rate, speak, initVoice, toggleVoice, isVoiceOn: () => voiceOn, makeTest, makePaper, makeWeekly, lessonState, openPlace, keepMaha, courseCard, _mrSpeak: mrSpeak };
 })();
 window.DT_ENGINE = DT_ENGINE;

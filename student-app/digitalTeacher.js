@@ -267,6 +267,7 @@ const DIGITAL_TEACHER = (() => {
     if (b.dataset.act === 'refer') { S.referAt = Date.now(); _save(); window.REFER_EARN?.openModal?.(); }
     if (b.dataset.act === 'share') window.APP?.shareApp?.();
     if (b.dataset.act === 'rate') window.DT_ENGINE?.rate();
+    if (b.dataset.act === 'places') window.DT_ENGINE?.openPlace();
   }
 
   const dmy = iso => { const d = new Date(iso); return `${d.getDate()} ${T().months[d.getMonth()]}`; };
@@ -295,6 +296,8 @@ const DIGITAL_TEACHER = (() => {
       $('dt-x')?.before(v);
     }
     try { await DT_ENGINE.chat(_engUi()); } catch (e) { console.warn('dt engine', e); }
+    // 📂 one place for every kind of test solved (lesson tests, daily papers, weekly tests, महा-Test)
+    _add(`<div class="dt-row"><button type="button" class="dt-pill alt dt-go" data-act="places">📂 ${L === 'en' ? 'My tests' : 'माझ्या Tests'}</button></div>`);
   }
   async function _render() {
     _sub();

@@ -2941,6 +2941,7 @@ const APP = (() => {
     await UI.renderSubjectGrid(batchName, _bindSubjectFlow(batchName));
     if (stale()) return;
     await UI.renderMixedTestsSection(batchName, quiz => TEST_PLAYER.startTest(quiz.quiz_id, quiz.default_mode || 'practice'));
+    window.DT_ENGINE?.courseCard?.(batchName);   // 4थी / 7वी: "📂 माझ्या Tests" (other classes: nothing)
     if (stale()) return;
 
     const names = [...document.querySelectorAll('#subject-grid .subject-card .subject-name')].map(el => el.textContent.trim());

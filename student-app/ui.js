@@ -734,7 +734,7 @@ const UI = (() => {
 
     const allowedBatches = await _getAllowedBatches();
     const published = _filterByAllowedBatches(await DB.getQuizzesByStatus('published'), allowedBatches).filter(quiz =>
-      quiz.batch === batchName && quiz.subject === 'Mixed'
+      quiz.batch === batchName && quiz.subject === 'Mixed' && quiz.source !== 'engine'   // Digital Teacher papers: "📂 माझ्या Tests"
     );
 
     if (!published.length) {

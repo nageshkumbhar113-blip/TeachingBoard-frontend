@@ -646,6 +646,7 @@ const WEEKLY = (() => {
     if (r?.pending) { _toast(`Result ${_when(r.reveal_at)} ला`, 'info'); return; }
     const d = r?.data;
     if (!d) return;
+    window.DT_ENGINE?.keepMaha?.(ev, d);   // 4थी / 7वी: the paper stays in "📂 माझ्या Tests › 🏆 महा-Test" to solve again
     const me = d.me;
     const medal = n => n === 1 ? '🥇' : n === 2 ? '🥈' : n === 3 ? '🥉' : `#${n}`;
     const el = document.createElement('div');
