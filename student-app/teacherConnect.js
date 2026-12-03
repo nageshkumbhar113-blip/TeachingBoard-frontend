@@ -212,6 +212,9 @@ const TEACHER_CONNECT = (() => {
     } catch { host.querySelector('#tc-qr').innerHTML = '<small>QR साठी internet लागेल.</small>'; }
   }
 
-  return { onLoginScreen, afterLogin, renderHomeCard, renderTeacherBox, joinLink };
+  // the Digital Teacher's "👩‍🏫 तुझे शिक्षक जोड" (owner 2026-12-03)
+  const mine = () => _api('GET', '/teacher-connect/mine').then(b => b.data.teachers || []);
+  const join = code => _api('POST', '/teacher-connect/join', { teacher_code: code, via: 'code' }).then(b => b.teacher);
+  return { onLoginScreen, afterLogin, renderHomeCard, renderTeacherBox, joinLink, mine, join };
 })();
 window.TEACHER_CONNECT = TEACHER_CONNECT;

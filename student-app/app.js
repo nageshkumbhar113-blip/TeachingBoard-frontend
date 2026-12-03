@@ -2821,6 +2821,7 @@ const APP = (() => {
       await window.DT_ENGINE?.ensureLessonTests?.(batchName, subject, chapter).catch(() => {});   // its Test 1–4 listed like the Admin's tests
       UI.renderChapterHub({
         chapter,
+        exam: window.COURSE_CARD?.kindOf?.({ name: batchName }) === 'exam',
         onTest: () => {
           showScreen('test-list');
           const titleEl = $('test-list-title');
@@ -2841,6 +2842,8 @@ const APP = (() => {
         },
         // the chapter's question-bank practice, one tap from the chapter (also in its Tests list)
         onPractice: () => QUIZ.startQuiz(batchName, subject, chapter, 'practice'),
+        // 4थी / 7वी: 📄 Practice paper — papers, weekly tests, महा-Test (solved ones kept, solve again)
+        onPaper: window.DT_ENGINE?.hasPapers?.(batchName) ? () => window.DT_ENGINE.openPlace('paper') : null,
       });
       UI.fillChapterHubFacts?.(batchName, subject, chapter).catch(err => console.warn('chapter facts failed', err));
       // opened by the free-part guide: straight into the Notes (the hub stays one Back away)

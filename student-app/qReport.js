@@ -78,12 +78,48 @@ const Q_REPORT = (() => {
     };
   }
 
+  // ── one student's report takes the question out of every test (owner 2026-12-03) ──
+  // the server's list of reported questions (kept on the phone, fresh every hour); an engine question is
+  // replaced by another of the same kind (the same one for everybody), an Admin question is left out
+  const BLK = 'q_blocked';
+  async function blocked() {
+    let b = await DB.getSetting(BLK, null).catch(() => null);
+    if ((!b || Date.now() - b.at > 3600e3) && navigator.onLine !== false) {
+      try { const keys = await API.request('/question-reports/blocked').then(r => r?.data || []); b = { at: Date.now(), keys }; DB.setSetting(BLK, b).catch(() => {}); } catch { /* the old list */ }
+    }
+    return new Set(b?.keys || []);
+  }
+  async function sha1(t) {
+    try { const d = await crypto.subtle.digest('SHA-1', new TextEncoder().encode(t)); return [...new Uint8Array(d)].map(x => x.toString(16).padStart(2, '0')).join(''); } catch { return ''; }
+  }
+  async function keyOf(quiz, q) {
+    if (quiz.source !== 'engine') return 'a:' + String(quiz.quiz_id || '').slice(0, 120) + ':' + String(q.q_id || '').slice(0, 120);
+    const o = {}; for (const k of ['A', 'B', 'C', 'D', 'E']) if (q.options?.[k] != null) o[k] = String(q.options[k]).slice(0, 500);
+    const h = await sha1(String(q.question || '').slice(0, 4000) + '|' + JSON.stringify(o) + '|' + String(q.answer || '').slice(0, 20));
+    return h ? 'e:' + h.slice(0, 20) : '';
+  }
+  async function clean(quiz, qs) {
+    try {
+      const bad = await blocked();
+      if (!bad.size || !Array.isArray(qs)) return qs;
+      const out = [];
+      for (const q of qs) {
+        if (!bad.has(await keyOf(quiz, q))) { out.push(q); continue; }
+        if (quiz.source === 'engine' && q.key && window.DT_ENGINE?.replaceQ) {
+          const r = await DT_ENGINE.replaceQ(quiz.dt || {}, q, async c => bad.has(await keyOf(quiz, c))).catch(() => null);
+          if (r) out.push(r);
+        }
+      }
+      return out.length ? out : qs;
+    } catch { return qs; }
+  }
+
   function init() {
     document.getElementById('tp-report')?.addEventListener('click', open);
     window.addEventListener('online', () => flush().catch(() => {}));
     setTimeout(() => flush().catch(() => {}), 8000);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
-  return { open, flush, _build: build };
+  return { open, flush, clean, keyOf, _build: build };
 })();
 window.Q_REPORT = Q_REPORT;

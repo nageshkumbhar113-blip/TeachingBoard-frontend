@@ -264,7 +264,8 @@ const TEST_PLAYER = (() => {
       if (!proceed) return;
     }
 
-    const questions = await _loadQuizQuestions(quiz);
+    let questions = await _loadQuizQuestions(quiz);
+    if (window.Q_REPORT?.clean) questions = await Q_REPORT.clean(quiz, questions);   // a reported question is out of the test (another in its place)
 
     if (!questions.length) { APP.toast('Could not load questions', 'error'); return; }
 

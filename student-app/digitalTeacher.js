@@ -299,15 +299,10 @@ const DIGITAL_TEACHER = (() => {
     }
     try { await DT_ENGINE.chat(_engUi()); } catch (e) { console.warn('dt engine', e); }
     // 📂 one place for every kind of test solved (lesson tests, daily papers, weekly tests, महा-Test)
-    // the student asks: lesson / today's paper / weekly test / महा-Test / my tests (owner 2026-12-03)
-    const M = L === 'en' ? [['lesson', '📚 Lesson'], ['paper', "📄 Today's paper"], ['weekly', '🗓️ Weekly test'], ['maha', '🏆 महा-Test'], ['places', '📂 My tests']]
-      : [['lesson', '📚 धडा निवडा'], ['paper', '📄 आजचा पेपर'], ['weekly', '🗓️ साप्ताहिक test'], ['maha', '🏆 महा-Test'], ['places', '📂 माझ्या Tests']];
-    // a bar at the bottom of the chat, always in sight (not scrolled away with the messages)
+    // owner 2026-12-03: no button bar — the "आजचे काम" slider (in the chat) holds the lesson / paper / weekly test /
+    // महा-Test; only "📂 माझ्या Tests" stays as a button
+    // (2026-12-04: "📂 माझ्या Tests" moved to the chapter's "📄 Practice paper" tile)
     $('dt-menu')?.remove();
-    const bar = document.createElement('div'); bar.id = 'dt-menu'; bar.className = 'dt-menu-bar'; bar.setAttribute('role', 'toolbar');
-    bar.innerHTML = M.map(([k, t]) => `<button type="button" class="dt-pill alt" data-ask="${k}">${t}</button>`).join('');
-    bar.onclick = e => { const b = e.target.closest('[data-ask]'); if (!b) return; window.DT_ENGINE?.hush?.(); me(b.textContent.trim()); window.DT_ENGINE?.ask?.(b.dataset.ask, _engUi()); };
-    $('dt-log')?.after(bar);
   }
   async function _render() {
     _sub();

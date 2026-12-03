@@ -1378,7 +1378,8 @@ const GUEST = (() => {
     if (!_active || !grid) return;
     const key = String(chapter || '');
     const seen = (_state.hub || {})[key] || {};
-    const order = ['Notes', 'Exercise', 'Test'];
+    const have = new Set([...grid.querySelectorAll('.chapter-hub-btn')].map(b => b.getAttribute('aria-label')));
+    const order = ['Notes', 'Exercise', 'Test'].filter(l => have.has(l));   // a competitive-exam class: Test only
     const next = order.find(l => !seen[l]) || 'Test';
     if (next === 'Test' && _kindFor === _state.batch && _kindP) _kindP.then(k => { if (k === 'regular') grid.querySelectorAll('.chapter-hub-btn.gx-glow').forEach(b => b.classList.remove('gx-glow')); });
     grid.querySelectorAll('.chapter-hub-btn').forEach(btn => {
