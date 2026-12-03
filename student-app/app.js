@@ -3065,6 +3065,8 @@ const APP = (() => {
     _renderContinueCard().catch(err => console.warn('continue card failed', err));
     _fillOfflineImagesSoon();
     window.WEEKLY?.renderHomeCard?.().catch?.(err => console.warn('weekly card failed', err));   // महा-Test, everyone
+    // 4थी / 7वी: 📄 रोजचा सराव पेपर · 🗓️ साप्ताहिक test · 🏆 महा-Test always on Home ("अजून सुरू नाही" when off)
+    if (!guest && !_isTeacherOrParentMode) window.DT_ENGINE?.homeCards?.().catch?.(err => console.warn('dt home cards failed', err));
     // 🎬 my own teachers' videos (a student only; another teacher's videos never come)
     if (!guest && !_isTeacherOrParentMode) window.TEACHER_VIDEOS?.renderHomeCard?.().catch?.(() => {});
     if (guest) {

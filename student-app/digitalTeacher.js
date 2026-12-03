@@ -298,7 +298,15 @@ const DIGITAL_TEACHER = (() => {
     }
     try { await DT_ENGINE.chat(_engUi()); } catch (e) { console.warn('dt engine', e); }
     // 📂 one place for every kind of test solved (lesson tests, daily papers, weekly tests, महा-Test)
-    _add(`<div class="dt-row"><button type="button" class="dt-pill alt dt-go" data-act="places">📂 ${L === 'en' ? 'My tests' : 'माझ्या Tests'}</button></div>`);
+    // the student asks: lesson / today's paper / weekly test / महा-Test / my tests (owner 2026-12-03)
+    const M = L === 'en' ? [['lesson', '📚 Lesson'], ['paper', "📄 Today's paper"], ['weekly', '🗓️ Weekly test'], ['maha', '🏆 महा-Test'], ['places', '📂 My tests']]
+      : [['lesson', '📚 धडा निवडा'], ['paper', '📄 आजचा पेपर'], ['weekly', '🗓️ साप्ताहिक test'], ['maha', '🏆 महा-Test'], ['places', '📂 माझ्या Tests']];
+    // a bar at the bottom of the chat, always in sight (not scrolled away with the messages)
+    $('dt-menu')?.remove();
+    const bar = document.createElement('div'); bar.id = 'dt-menu'; bar.className = 'dt-menu-bar'; bar.setAttribute('role', 'toolbar');
+    bar.innerHTML = M.map(([k, t]) => `<button type="button" class="dt-pill alt" data-ask="${k}">${t}</button>`).join('');
+    bar.onclick = e => { const b = e.target.closest('[data-ask]'); if (!b) return; window.DT_ENGINE?.hush?.(); me(b.textContent.trim()); window.DT_ENGINE?.ask?.(b.dataset.ask, _engUi()); };
+    $('dt-log')?.after(bar);
   }
   async function _render() {
     _sub();
@@ -481,7 +489,15 @@ const DIGITAL_TEACHER = (() => {
     _paintFab();
     return true;
   }
-  return { refresh, open, close, onScreen, isActive };
+  // a Home card was tapped: open the teacher and ask for it (📄 paper / 🗓️ weekly / 🏆 महा-Test)
+  async function ask(what, label) {
+    await open();
+    if (!$('dt-sheet')) return;
+    window.DT_ENGINE?.hush?.();
+    me(label || what);
+    await window.DT_ENGINE?.ask?.(what, _engUi());
+  }
+  return { refresh, open, close, onScreen, isActive, ask };
 })();
 
 window.DIGITAL_TEACHER = DIGITAL_TEACHER;

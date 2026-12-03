@@ -322,7 +322,7 @@ const DT_ENGINE = (() => {
   }
 
   // ── 🗓️ weekly test: every 5 lessons the student has tested → one test on those 5 (5 questions each) ──
-  async function weeklyOffer(at, qzOf) {
+  async function weeklyOffer(at, qzOf, ask = false) {
     const seen = new Set(), lessons = [];
     for (const a of [...at].reverse()) { const q = qzOf.get(a.quiz_id); if (!q || q.dt.kind) continue; const k = q.dt.subject + '|' + q.dt.lesson; if (!seen.has(k)) { seen.add(k); lessons.push([q.dt.subject, q.dt.lesson]); } }
     const done = new Set(at.map(a => a.quiz_id));
@@ -333,8 +333,14 @@ const DT_ENGINE = (() => {
       UI.say(T(`${nmC()}पाच धडे पूर्ण! आता साप्ताहिक test देऊया.`, `${nmC()}five lessons done! Now the weekly test.`));
       (UI.note || UI.say)(T(`🗓️ <b>साप्ताहिक test ${w}</b> (25 प्रश्न): ${five.map(x => esc(x[1])).join(', ')}`, `🗓️ <b>Weekly test ${w}</b> (25 questions): ${five.map(x => esc(subName(x[1]))).join(', ')}`));
       UI.buttons([[T(`🗓️ साप्ताहिक test ${w}`, `🗓️ Weekly test ${w}`), () => startPaper(() => makeWeekly(w, five))], [T('नंतर', 'Later'), () => {}]]);
-      return;   // one at a time
+      return true;   // one at a time
     }
+    if (ask) {   // the student asked: how far the next weekly test is
+      const need = 5 - (lessons.length % 5);
+      UI.say(T(`${nmC()}साप्ताहिक test साठी अजून ${need} धडे बाकी आहेत. आधी धड्यांच्या tests सोडवा.`, `${nmC()}${need} more lessons for the weekly test. Take the lesson tests first.`));
+      UI.buttons([[T('📚 धडा निवडा', '📚 Choose a lesson'), () => pickSubject()]]);
+    }
+    return false;
   }
   async function makeWeekly(w, five) {
     const E = await ENGINE_LOADER.ready();
@@ -349,20 +355,21 @@ const DT_ENGINE = (() => {
     return C.lang === 'en' ? [{ subject: 'बुद्धिमत्ता', count: 50 }] : [{ subject: 'English', count: 25 }, { subject: 'बुद्धिमत्ता', count: 50 }];
   }
   const paperLabel = k => (k === 1 ? T(`${C.lang === 'en' ? 'English' : 'मराठी'} + गणित`, 'English + Maths') : C.lang === 'en' ? 'Intelligence' : T('इंग्रजी + बुद्धिमत्ता', 'English + Intelligence'));
-  async function config() {
+  async function config(fresh = false, maxAge = 3 * 3600_000) {
     const c = await DB.getSetting('dt_engine_cfg', null).catch(() => null);
-    if (c && Date.now() - c.at < 3 * 3600_000) return c.data;
+    if (c && !fresh && Date.now() - c.at < maxAge) return c.data;
     if (navigator.onLine === false) return c?.data || {};
     try { const data = await API.getEngineConfig(); DB.setSetting('dt_engine_cfg', { at: Date.now(), data }).catch(() => {}); return data; } catch { return c?.data || {}; }
   }
-  async function practiceOffer(at) {
-    const p = (await config()).practice?.[C.exam];
-    if (!p?.on) return;
+  async function practiceOffer(at, fresh = false) {
+    const p = (await config(fresh)).practice?.[C.exam];
+    if (!p?.on) return false;
     const day = ymd(), done = new Set(at.map(a => a.quiz_id)), left = [];
     for (let i = 1; i <= p.per_day; i++) if (!done.has(`dt-${C.exam}-${C.lang}-p-${day}-${i}`)) left.push(i);
-    if (!left.length) return UI.say(T('📄 आजचे सगळे सराव पेपर झाले ✓ उद्या नवे पेपर.', '📄 All of today\'s practice papers are done ✓ New ones tomorrow.'));
+    if (!left.length) { UI.say(T('📄 आजचे सगळे सराव पेपर झाले ✓ उद्या नवे पेपर.', '📄 All of today\'s practice papers are done ✓ New ones tomorrow.')); return true; }
     UI.say(T(`📄 आजचे सराव पेपर (परीक्षेसारखे): ${left.length}`, `📄 Today's practice papers (like the exam): ${left.length}`));
     UI.buttons(left.map(i => { const k = i % 2 ? 1 : 2, n = paperParts(k).reduce((s, x) => s + x.count, 0); return [`📄 ${T('पेपर', 'Paper')} ${i} — ${paperLabel(k)} (${n})`, () => startPaper(() => makePaper(day, i))]; }));
+    return true;
   }
   async function makePaper(day, i) {
     const E = await ENGINE_LOADER.ready(), k = i % 2 ? 1 : 2, id = `dt-${C.exam}-${C.lang}-p-${day}-${i}`;
@@ -374,7 +381,7 @@ const DT_ENGINE = (() => {
   }
   async function startPaper(make) {
     if (await window.APP?.isQuizLocked?.({ source: 'engine', batch: C.batch })) {
-      UI.say(T('🎁 मोफत दिवस संपले. Course घेतल्यावर सगळे पेपर उघडतील.', '🎁 Your free days are over. Take the course to open all papers.'));
+      UI.say(T('🎁 मोफत दिवस संपले. NKs Edu ची Test Series घेतली की सगळे पेपर उघडतील.', '🎁 Your free days are over. Take the NKs Edu Test Series to open all papers.'));
       return window.APP?.offerSubscribe?.();
     }
     try { UI.say(T('पेपर तयार करत आहे… ⏳', 'Making the paper… ⏳')); const q = await make(); UI.open(q.quiz_id); }
@@ -484,6 +491,80 @@ const DT_ENGINE = (() => {
     } catch (e) { console.warn('keep महा-Test', e); return false; }
   }
 
+  // ── the student asks (the menu under the chat, owner 2026-12-03) ──
+  async function ask(what, ui) {
+    if (ui) { UI = ui; if (ui.name != null) NM = esc(String(ui.name || '').trim()); }
+    if (!C || !UI) return;
+    if (what === 'lesson') return pickSubject();
+    if (what === 'places') return openPlace();
+    const at = await myAttempts();
+    if (what === 'paper') {
+      if (await practiceOffer(at, true)) return;
+      UI.say(T(`${nmC()}सराव पेपर अजून सुरू नाहीत. आधी बाकीच्या tests सोडवा.`, `${nmC()}practice papers have not started yet. Finish your other tests first.`));
+      return UI.buttons([[T('📚 धडा निवडा', '📚 Choose a lesson'), () => pickSubject()]]);
+    }
+    if (what === 'weekly') {
+      const qzOf = new Map((await myQuizzes()).map(q => [q.quiz_id, q]));
+      const done = at.filter(a => qzOf.get(a.quiz_id)?.dt?.kind === 'weekly');
+      if (await weeklyOffer(at, qzOf, true)) return;
+      if (done.length) UI.buttons([[T('📂 सोडवलेल्या साप्ताहिक tests', '📂 Weekly tests done'), () => openPlace('weekly')]]);
+      return;
+    }
+    if (what === 'maha') {
+      let evs = [];
+      try { evs = (await API.fetchWeeklyTests({ fresh: true })) || []; } catch { /* offline */ }
+      const maha = evs.filter(e => !/practice|paper/i.test(e.kind || '') && e.kind !== 'daily');
+      const live = maha.find(e => e.state === 'live' && !e.me?.submitted);
+      if (live) { UI.say(T(`🏆 ${esc(live.title || 'महा-Test')} आत्ता चालू आहे!`, `🏆 ${esc(live.title || 'महा-Test')} is on now!`)); return UI.buttons([[T('🏆 महा-Test सुरू करा', '🏆 Start the महा-Test'), () => window.WEEKLY?.start?.(live)]]); }
+      const next = maha.filter(e => e.state === 'upcoming').sort((x, y) => new Date(x.starts_at) - new Date(y.starts_at))[0];
+      if (next) { const d = new Date(next.starts_at); return UI.say(T(`🏆 पुढचा महा-Test: ${d.getDate()}/${d.getMonth() + 1}, ${d.toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' })}. तयारी करूया!`, `🏆 Next महा-Test: ${d.getDate()}/${d.getMonth() + 1}, ${d.toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' })}. Let's get ready!`)); }
+      UI.say(T('🏆 महा-Test अजून सुरू नाही. तो आला की मी सांगेन.', '🏆 The महा-Test has not started yet. I will tell you when it comes.'));
+      if (navigator.onLine === false) UI.say(T('internet चालू करून पुन्हा पाहा.', 'Turn on the internet and check again.'));
+      return UI.buttons([[T('📂 सोडवलेले महा-Test', '📂 महा-Tests done'), () => openPlace('maha')]]);
+    }
+  }
+
+  // ── Home: the features always in sight (owner 2026-12-03) — 📄 आजचा सराव पेपर · 🗓️ साप्ताहिक test · 🏆 महा-Test.
+  // A tap opens the teacher with that request; switched off by the Admin → "अजून सुरू नाही".
+  async function homeCards() {
+    const home = document.getElementById('screen-home');
+    if (!home) return;
+    if (!C) { const p = await DB.getSetting('student_profile', null).catch(() => null); if (!(await context(p))) { document.getElementById('dt-home-cards')?.remove(); return; } }
+    const at = await myAttempts(), qzOf = new Map((await myQuizzes()).map(q => [q.quiz_id, q]));
+    // 📄 papers
+    const p = (await config(false, 600_000)).practice?.[C.exam], day = ymd()   // Home: the Admin's switch within 10 min, done = new Set(at.map(a => a.quiz_id));
+    let paperSub = T('अजून सुरू नाही', 'Not started yet'), paperOn = false;
+    if (p?.on) { paperOn = true; const left = Array.from({ length: p.per_day }, (_, i) => i + 1).filter(i => !done.has(`dt-${C.exam}-${C.lang}-p-${day}-${i}`)).length; paperSub = left ? T(`आज ${left} पेपर`, `${left} today`) : T('आजचे झाले ✓', 'Done today ✓'); }
+    // 🗓️ weekly
+    const seen = new Set(); for (const a of at) { const q = qzOf.get(a.quiz_id); if (q && !q.dt.kind) seen.add(q.dt.subject + '|' + q.dt.lesson); }
+    const wDone = at.filter(a => qzOf.get(a.quiz_id)?.dt?.kind === 'weekly').map(a => a.quiz_id), wReady = Math.floor(seen.size / 5) > new Set(wDone).size;
+    const weekSub = wReady ? T('तयार आहे ▶', 'Ready ▶') : T(`अजून ${5 - (seen.size % 5)} धडे`, `${5 - (seen.size % 5)} lessons to go`);
+    // 🏆 महा-Test (the app's own list, cached by WEEKLY)
+    let mahaSub = T('अजून सुरू नाही', 'Not started yet'), mahaOn = false;
+    try {
+      const evs = ((await API.fetchWeeklyTests({})) || []).filter(e => e.kind !== 'daily');
+      const live = evs.find(e => e.state === 'live' && !e.me?.submitted), next = evs.filter(e => e.state === 'upcoming').sort((x, y) => new Date(x.starts_at) - new Date(y.starts_at))[0];
+      if (live) { mahaOn = true; mahaSub = T('आत्ता चालू ▶', 'On now ▶'); }
+      else if (next) { const d = new Date(next.starts_at); mahaSub = T(`पुढचा: ${d.getDate()}/${d.getMonth() + 1}`, `Next: ${d.getDate()}/${d.getMonth() + 1}`); }
+    } catch { /* offline: stays "not started" */ }
+    const card = (k, ic, title, sub, on) => `<button type="button" class="dth-card${on ? ' on' : ''}" data-ask="${k}"><span class="dth-ic">${ic}</span><b>${title}</b><small>${esc(sub)}</small></button>`;
+    let el = document.getElementById('dt-home-cards');
+    if (!el) {
+      if (!document.getElementById('dth-css')) { const st = document.createElement('style'); st.id = 'dth-css'; st.textContent = `
+        #dt-home-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0; }
+        .dth-card { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 6px; border-radius: 14px; border: 1px solid var(--border, #e5e7eb); background: var(--surface, #fff); color: var(--text, #111); font: inherit; cursor: pointer; text-align: center; min-height: 86px; }
+        .dth-card .dth-ic { font-size: 1.5rem; line-height: 1.2; }
+        .dth-card b { font-size: .82rem; line-height: 1.2; }
+        .dth-card small { font-size: .72rem; opacity: .7; }
+        .dth-card.on { border-color: var(--accent, #e8730c); box-shadow: 0 0 0 1px var(--accent, #e8730c) inset; }
+        .dth-card.on small { color: var(--accent, #e8730c); opacity: 1; font-weight: 600; }`; document.head.appendChild(st); }
+      el = document.createElement('div'); el.id = 'dt-home-cards'; el.setAttribute('role', 'group'); el.setAttribute('aria-label', T('सराव', 'Practice'));
+      el.onclick = e => { const b = e.target.closest('[data-ask]'); if (b) window.DIGITAL_TEACHER?.ask?.(b.dataset.ask, b.querySelector('b').textContent); };
+      home.insertBefore(el, home.querySelector('.gx-guide')?.nextSibling || home.firstElementChild);
+    }
+    el.innerHTML = card('paper', '📄', T('रोजचा सराव पेपर', 'Daily practice paper'), paperSub, paperOn) + card('weekly', '🗓️', T('साप्ताहिक test', 'Weekly test'), weekSub, wReady) + card('maha', '🏆', 'महा-Test', mahaSub, mahaOn);
+  }
+
   // ── ⭐ rating card (Play Store): after good results, at most once a week, never again after a tap ──
   // asked once (3 tests done, 70%+); not rated → once more after 30 days. Never "give 5 stars" (Play policy);
   // children under 13 cannot write a review → the parents are asked
@@ -507,6 +588,6 @@ const DT_ENGINE = (() => {
     window.open(PLAY, '_blank');
   }
 
-  return { examOf, langOf, context, active, chat, greetLine, rate, speak, hush, initVoice, toggleVoice, isVoiceOn: () => voiceOn, makeTest, makePaper, makeWeekly, makeKind, kindStats, weakKinds, lessonState, openPlace, keepMaha, courseCard, addLessonChapters, ensureLessonTests, _mrSpeak: mrSpeak };
+  return { examOf, langOf, context, active, chat, greetLine, ask, homeCards, rate, speak, hush, initVoice, toggleVoice, isVoiceOn: () => voiceOn, makeTest, makePaper, makeWeekly, makeKind, kindStats, weakKinds, lessonState, openPlace, keepMaha, courseCard, addLessonChapters, ensureLessonTests, _mrSpeak: mrSpeak };
 })();
 window.DT_ENGINE = DT_ENGINE;

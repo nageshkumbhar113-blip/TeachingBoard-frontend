@@ -5580,3 +5580,8 @@ body.mode-board .bottom-nav #bnav-mode { color: var(--accent, #f0883e); }
 
 /* Digital Teacher buttons: long names wrap instead of running off the screen */
 #dt-log .dt-pill { white-space: normal; max-width: 100%; text-align: left; line-height: 1.35; }
+
+/* Digital Teacher: the student's menu (lesson / today's paper / weekly test / महा-Test / my tests), always at the bottom */
+.dt-menu-bar { display: flex; gap: 6px; overflow-x: auto; padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--border, #e5e7eb); background: var(--surface, #fff); max-width: 720px; width: 100%; margin: 0 auto; scrollbar-width: none; }
+.dt-menu-bar::-webkit-scrollbar { display: none; }
+.dt-menu-bar .dt-pill { flex: 0 0 auto; white-space: nowrap; }
