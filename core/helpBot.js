@@ -417,16 +417,30 @@ const HELP_BOT = (() => {
       try { r = await _get(`/help/wa-status/${s.nonce}?device_id=${encodeURIComponent(_deviceId())}`); } catch { /* try again */ }
       if (r?.status === 'ok' && r.accounts?.length) {
         f.querySelectorAll('button').forEach(b => { b.disabled = true; });
-        if (r.accounts.length === 1) return _newPin(r.accounts[0]);
+        // from the login page's / the free Home's "WhatsApp ने": after the new PIN the app logs in by itself
+        const pin = a => (_waAuto ? _newPin(a, p => _autoLogin(a.student_code, p)) : _newPin(a));
+        if (r.accounts.length === 1) return pin(r.accounts[0]);
         _say(t('waPick'));
-        return _options(r.accounts.map(a => [`${esc(a.name)} (${esc(a.student_code)})`, () => _newPin(a)]));
+        return _options(r.accounts.map(a => [`${esc(a.name)} (${esc(a.student_code)})`, () => pin(a)]));
       }
+      if (r?.status === 'limit') { _say(_lang === 'en' ? '📱 This account changed phones 2 times in 30 days. Send a request to the admin below.' : '📱 या account चा phone 30 दिवसांत 2 वेळा बदलला आहे. खाली Admin ला request पाठवा.'); return _options([[t('reqNewPin'), () => _requestForm('student', 'not_matched', {})], [t('menu'), _menu]]); }
       if (r?.status === 'other_device') { _say(t('otherDevice')); return _options([[t('reqNewPin'), () => _requestForm('student', 'not_matched', {})], [t('menu'), _menu]]); }
       if (r?.status === 'no_match') { _say(t('notMatched')); return _options([[t('doNow'), () => _forgot()], [t('menu'), _menu]]); }
       if (r?.status === 'expired' || Date.now() - t0 > 10 * 60 * 1000) { _say(t('waExpired')); return _options([[t('waLogin'), () => _waLogin()], [t('menu'), _menu]]); }
       setTimeout(poll, 2500);
     };
     setTimeout(poll, 3000);
+  }
+
+  // "WhatsApp ने" from the login page / the free Home (owner 2026-12-03): the new PIN → logged in, no typing
+  let _waAuto = false;
+  async function _autoLogin(code, pin) {
+    try {
+      await API.loginStudent({ student_code: code, pin, device_id: _deviceId() });
+      await API.setGuestState?.({}).catch?.(() => {});
+      try { sessionStorage.setItem('tb_pin_ok', code); } catch { /* the PIN is asked once more */ }
+      location.reload();
+    } catch (err) { _say(err?.message || 'Login झाले नाही'); }
   }
 
   // onSaved: the "new phone" steps continue after the PIN instead of going to the login form
@@ -445,7 +459,7 @@ const HELP_BOT = (() => {
       e.target.disabled = true; msg.textContent = '';
       try {
         await _post('/help/reset-pin', { student_code: r.student_code, ticket: r.ticket, pin: p1 });
-        if (onSaved) { _say(t('pinSaved'), 'hb-bot hb-ok'); return onSaved(); }
+        if (onSaved) { _say(t('pinSaved'), 'hb-bot hb-ok'); return onSaved(p1); }
         _say(t('pinDone'), 'hb-bot hb-ok');
         const code = document.getElementById('ob-student-code'), pin = document.getElementById('ob-pin');
         document.querySelector('.ob-role-tab[data-role="student"]')?.click();
@@ -628,7 +642,10 @@ const HELP_BOT = (() => {
     try { localStorage.removeItem(MOVED_KEY); } catch { /* ignore */ }
   }
 
-  return { mount, open, close, openForgot: () => open(_forgot), openMove: () => open(_move), showMovedNotice };
+  // the login page's own button (owner 2026-12-03): new phone / forgot PIN → WhatsApp, then in by itself
+  function _bindLoginButton() { document.getElementById('ob-wa-help')?.addEventListener('click', () => { _waAuto = true; open(_waLogin); }); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', _bindLoginButton); else _bindLoginButton();
+  return { mount, open, close, openForgot: () => open(_forgot), openMove: () => open(_move), openWa: () => { _waAuto = true; open(_waLogin); }, showMovedNotice };
 })();
 window.HELP_BOT = HELP_BOT;
 window.HELP_DEFAULTS = HELP_DEFAULTS;

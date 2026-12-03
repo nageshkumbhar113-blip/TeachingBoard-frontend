@@ -3478,6 +3478,8 @@ const APP = (() => {
     getFreeChapterIds,
     offerSubscribe: _offerSubscribe,
     deviceId: () => _getDeviceId(),
+    // the free Home's "🔑 माझे खाते आहे" → the login page (a fresh start, like Switch account)
+    toLogin: async () => { await _clearStudentForSwitch(); _restartForNextStudent(); },
     // Profile
     openProfileSettings: _openProfileSettings,
     // Test-only — not used by any production code path.

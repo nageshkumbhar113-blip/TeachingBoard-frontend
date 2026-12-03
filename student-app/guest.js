@@ -810,6 +810,32 @@ const GUEST = (() => {
     return true;
   }
 
+  // 🔑 paid already (on the pay page / another phone / by the team) or an account already → always a way in
+  function _keyBtn(strip) {
+    const key = document.createElement('button');
+    key.type = 'button'; key.className = 'gx-link gx-have'; key.style.color = '#fff';
+    key.textContent = '🔑 पैसे भरले? / माझे खाते आहे';
+    key.onclick = () => _haveAccount();
+    strip.appendChild(key);
+  }
+  // "🔑 पैसे भरले? / माझे खाते आहे" (owner 2026-12-03): WhatsApp (the parent's number finds the account, a new PIN,
+  // in by itself) or the login page
+  function _haveAccount() {
+    const el = _layer('gx-hero', `
+      <div class="gx-card">
+        <button type="button" class="gx-close" aria-label="बंद">✕</button>
+        <div class="gx-logo" aria-hidden="true">🔑</div>
+        <h2 class="gx-title">तुमचे खाते उघडूया</h2>
+        <p class="gx-sub">पालकांच्या (पैसे भरलेल्या / register केलेल्या) WhatsApp वरून — code किंवा PIN आठवायची गरज नाही.</p>
+        <button type="button" class="gx-btn gx-big gx-shine" id="gx-have-wa">💬 WhatsApp ने उघडा</button>
+        <button type="button" class="gx-btn gx-ghost" id="gx-have-login" style="margin-top:10px">🔑 Code आणि PIN ने login</button>
+        <p class="gx-sub" style="margin-top:10px;font-size:.85rem">मदत: WhatsApp 9226719313</p>
+      </div>`);
+    el.querySelector('.gx-close').onclick = () => _close(el);
+    el.querySelector('#gx-have-wa').onclick = () => { _close(el); window.HELP_BOT?.openWa?.(); };
+    el.querySelector('#gx-have-login').onclick = () => { _close(el); window.APP?.toLogin?.(); };
+  }
+
   function _loginAfterPay(code, name) {
     const el = _layer('gx-hero', `
       <div class="gx-card">
@@ -1255,6 +1281,7 @@ const GUEST = (() => {
       strip.innerHTML = `
         <div class="gx-guide-hi">${_state.name ? `👋 ${_esc(_state.name)}, तुमचा Free अभ्यास` : '👋 नमस्कार! तुमचा Free अभ्यास'}</div>
         <div class="gx-guide-next">⏳ Free tests येत आहेत…</div>`;
+      _keyBtn(strip);
       home.insertBefore(strip, home.firstElementChild);
       const tries = (renderHomeGuide._tries = (renderHomeGuide._tries || 0) + 1);
       if (tries <= 40) _guideWait = setTimeout(() => { if (strip.isConnected) renderHomeGuide().catch(() => {}); }, 3000);
@@ -1280,6 +1307,7 @@ const GUEST = (() => {
         <button type="button" class="gx-btn gx-unlock" id="gx-all">🔓 सगळे उघडा</button>
       </div>
       ${!used && !_isNative() && Object.keys(done).length >= 2 ? '<button type="button" class="gx-link" id="gx-app" style="color:#fff">📱 App मध्ये पुढे चला — tests offline पण चालतात</button>' : ''}`;
+    _keyBtn(strip);
     home.insertBefore(strip, home.firstElementChild);
     strip.querySelector('#gx-g-wa')?.addEventListener('click', () => _waBot('TEST'));
     // they just came in (welcome / parent page / the bot's link): the test starts by itself
