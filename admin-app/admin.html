@@ -237,6 +237,10 @@
               <span class="atab-icon" aria-hidden="true">📊</span>
               <span class="atab-label">Usage</span>
             </button>
+            <button class="atab" role="tab" data-tab="qreports" aria-controls="atab-qreports" aria-selected="false">
+              <span class="atab-icon" aria-hidden="true">⚠️</span>
+              <span class="atab-label">चुकीचे प्रश्न</span>
+            </button>
             <button class="atab" role="tab" data-tab="help" aria-controls="atab-help" aria-selected="false">
               <span class="atab-icon" aria-hidden="true">🤖</span>
               <span class="atab-label">Help</span>
@@ -2179,6 +2183,15 @@ Marks: 1"></textarea>
             <div class="pa-wrap" id="notify-admin"></div>
           </div>
 
+          <!-- ⚠️ questions the students reported while solving (qReportsAdmin.js) -->
+          <div class="atab-content hidden" id="atab-qreports" role="tabpanel" aria-labelledby="atab-btn-qreports">
+            <div class="pa-wrap">
+              <h2>⚠️ चुकीचे प्रश्न — विद्यार्थ्यांनी कळवलेले</h2>
+              <p class="import-hint">Test सोडवताना "⚠️ चूक कळवा" दाबून आलेले प्रश्न. एका प्रश्नाचे सगळे reports एकत्र. "🛠 दुरुस्त केले" दाबले की Digital Teacher त्या विद्यार्थ्यांना धन्यवाद म्हणतो.</p>
+              <div id="qr-admin"></div>
+            </div>
+          </div>
+
           <div class="atab-content hidden" id="atab-help" role="tabpanel" aria-labelledby="atab-btn-help">
             <div class="pa-wrap">
               <h2>🤖 Help — login मदत bot</h2>
@@ -2476,6 +2489,9 @@ Marks: 1"></textarea>
       </button>
       <button class="abn-drawer-item" data-tab="usage">
         <span>📊</span> Usage
+      </button>
+      <button class="abn-drawer-item" data-tab="qreports">
+        <span>⚠️</span> चुकीचे प्रश्न
       </button>
       <button class="abn-drawer-item" data-tab="help">
         <span>🤖</span> Help
@@ -2785,6 +2801,7 @@ Marks: 1"></textarea>
   <script src="usageAdmin.js" defer></script>
   <script src="../core/helpBot.js" defer></script>
   <script src="helpAdmin.js" defer></script>
+  <script src="qReportsAdmin.js" defer></script>
   <script src="batchPricingManager.js" defer></script>
   <script src="youtubeTeacherAdmin.js" defer></script>
   <script src="teacherVideosAdmin.js" defer></script>

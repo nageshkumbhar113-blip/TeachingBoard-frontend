@@ -9,7 +9,7 @@
 (function () {
   'use strict';
   const GROUPS = [
-    { id: 'content', label: '📚 Content (प्रश्न, धडे, पुस्तके)', tabs: ['questions', 'tests', 'lessons', 'import', 'words', 'word-tests', 'concepts', 'exercise', 'passages', 'papers', 'books', 'banners'] },
+    { id: 'content', label: '📚 Content (प्रश्न, धडे, पुस्तके)', tabs: ['questions', 'qreports', 'tests', 'lessons', 'import', 'words', 'word-tests', 'concepts', 'exercise', 'passages', 'papers', 'books', 'banners'] },
     { id: 'people', label: '👥 Classes आणि लोक', tabs: ['classes', 'students', 'teachers', 'partners', 'help', 'crm'] },
     { id: 'growth', label: '📈 Test, Funnel आणि जाहिरात', tabs: ['sync', 'ads', 'site', 'notify', 'youtube-teachers', 'pricing'] },
     { id: 'system', label: '⚙️ System आणि हिशोब', tabs: ['versions', 'usage', 'settlement', 'settings'] },

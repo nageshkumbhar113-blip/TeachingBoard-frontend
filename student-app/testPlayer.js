@@ -1455,7 +1455,7 @@ const TEST_PLAYER = (() => {
   }
 
   // read-only look at the open test, for the Board Mode pen (core/penOverlay.js)
-  function peek() { return { questions: state.questions || [], current: state.current, mode: state.mode, title: state.quiz?.title || '' }; }
+  function peek() { return { questions: state.questions || [], current: state.current, mode: state.mode, title: state.quiz?.title || '', quiz: state.quiz || null, answers: state.answers || {} }; }
 
   return { init, startTest, isExamRunning, isInProgress, abandon, peek };
 })();

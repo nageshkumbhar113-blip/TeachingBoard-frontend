@@ -271,6 +271,11 @@ const DT_ENGINE = (() => {
     const note = h => (UI.note ? UI.note(h) : UI.say(h));   // written only, not spoken
     // the free days are over → the teacher helps the family take the Test Series; paid → study only
     const prof = await API.getStudentProfile().catch(() => null);
+    // ⚠️ a question this student reported has been fixed → thanks
+    try {
+      const fixed = navigator.onLine === false ? [] : await API.myFixedReports();
+      if (fixed.length) { UI.say(T(`${nmC()}तू कळवलेला प्रश्न दुरुस्त झाला. धन्यवाद! 🙏`, `${nmC()}the question you reported is fixed. Thank you! 🙏`)); API.toldFixedReports(fixed.map(x => x.key)).catch(() => {}); }
+    } catch { /* next time */ }
     if (prof?.access_level === 'free') DB.setSetting('dt_was_free', true).catch(() => {});   // → "अभिनंदन" once after paying
     if (await freeEndFlow(prof)) return;
     await paidFlow(prof);
@@ -288,16 +293,19 @@ const DT_ENGINE = (() => {
     const top = at[0], topQ = top && qzOf.get(top.quiz_id);
     if (topQ?.dt?.kind === 'weekly' && top.percent >= 60) await shareCard();
     if (topQ?.dt?.kind) {   // a practice paper / weekly test was the last thing done
-      UI.say(T(`📄 <b>${esc(topQ.title)}</b>: ${top.score}/${top.max_score} (${Math.round(top.percent || 0)}%). ${top.percent >= PASS ? 'छान! 👍' : 'चुकलेल्या प्रश्नांची उकल एकदा वाचा 💪'}`, `📄 <b>${esc(topQ.title)}</b>: ${top.score}/${top.max_score} (${Math.round(top.percent || 0)}%). ${top.percent >= PASS ? 'Good! 👍' : 'Read the solutions of the wrong ones 💪'}`));
+      // owner 2026-12-03: the marks said as "20 पैकी 8 गुण" (the paper's name and the date only written)
+      const pk = topQ.dt.kind === 'weekly' ? T('साप्ताहिक test मध्ये', 'In the weekly test') : T('सराव पेपरमध्ये', 'In the practice paper');
+      UI.say(T(`${nmC()}${pk} ${top.max_score} पैकी ${top.score} गुण. ${top.percent >= PASS ? 'छान! 👍' : 'चुकलेल्या प्रश्नांची उकल एकदा वाच 💪'}`, `${nmC()}${pk.toLowerCase()}: ${top.score} out of ${top.max_score} marks. ${top.percent >= PASS ? 'Good! 👍' : 'Read the solutions of the wrong ones 💪'}`));
+      (UI.note || UI.say)(`📄 <b>${esc(topQ.title)}</b>: ${top.score}/${top.max_score} (${Math.round(top.percent || 0)}%)`);
     }
     const last = at.find(a => qzOf.get(a.quiz_id) && !qzOf.get(a.quiz_id).dt.kind), qz = last ? qzOf.get(last.quiz_id) : null;
     if (last && qz?.dt) {
       const d = qz.dt, pc = Math.round(last.percent || 0), sc = `${last.score}/${last.max_score}`, ln = esc(subName(d.lesson));
-      const scW = T(sc, `${last.score} out of ${last.max_score}`), nTest = at.length;
+      const scW = T(`${last.max_score} पैकी ${last.score} गुण`, `${last.score} out of ${last.max_score} marks`), nTest = at.length;   // "40 पैकी 36 गुण"
       // the teacher's words for this result (short, by name); the details are written only
       const prev = at.find(a => a !== last && a.quiz_id === last.quiz_id);
       if (prev && last.score > prev.score) UI.say(T(`${nmC()}मागच्यापेक्षा ${last.score - prev.score} गुण जास्त! प्रगती होत आहे!`, `${nmC()}${last.score - prev.score} marks more than last time! You're improving!`));
-      if (pc >= 80) UI.say([T(`शाब्बास${nm1()}! ${sc}. खूप छान!`, `Well done${NM ? ', ' + NM : ''}! ${scW}. Excellent!`), T(`${nmC()}तू आता छान अभ्यास करत आहेस!`, `${nmC()}you are studying really well now!`), T(`वा${nm1()}! असाच सराव ठेव, शिष्यवृत्ती नक्की!`, `Wow${nm1()}! Keep practising, the scholarship is yours!`)][nTest % 3]);
+      if (pc >= 80) UI.say([T(`शाब्बास${nm1()}! ${scW}. खूप छान!`, `Well done${NM ? ', ' + NM : ''}! ${scW}. Excellent!`), T(`${nmC()}तू आता छान अभ्यास करत आहेस!`, `${nmC()}you are studying really well now!`), T(`वा${nm1()}! असाच सराव ठेव, शिष्यवृत्ती नक्की!`, `Wow${nm1()}! Keep practising, the scholarship is yours!`)][nTest % 3]);
       else if (pc >= 50) UI.say([T(`छान प्रयत्न${nm1()}! थोडा अजून सराव करूया.`, `Good try${NM ? ', ' + NM : ''}! Let's practise a little more.`), T(`${nmC()}चुकलेल्या प्रश्नांची उकल एकदा वाच.`, `${nmC()}read the solutions of the wrong ones once.`)][nTest % 2]);
       else UI.say([T(`काळजी नको${nm1()}, आपण पुन्हा प्रयत्न करू.`, `Don't worry${NM ? ', ' + NM : ''}, we'll try again.`), T(`${nmC()}चुकांमधूनच शिकतो. चल, पुन्हा करूया.`, `${nmC()}we learn from mistakes. Come, let's do it again.`)][nTest % 2]);
       if (d.no === 4 && pc >= PASS) UI.say(T(`अभिनंदन${nm1()}! हा धडा पूर्ण झाला.`, `Congratulations${NM ? ', ' + NM : ''}! This lesson is complete.`));

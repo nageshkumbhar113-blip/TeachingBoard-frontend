@@ -3421,6 +3421,12 @@ const API = (() => {
   async function enginePoolAdd(batch, subject, questions) { const r = await request('/weekly/admin/engine-pool', { method: 'POST', headers: await _adminAuth(), body: JSON.stringify({ batch, subject, questions }) }); return r?.data; }
   async function enginePoolClear(batch, subject) { const r = await request('/weekly/admin/engine-pool?batch=' + encodeURIComponent(batch) + '&subject=' + encodeURIComponent(subject || ''), { method: 'DELETE', headers: await _adminAuth() }); return r?.data; }
   // the question engine's Admin switches (teachers see Test 1–4)
+  // ⚠️ "चूक कळवा" (student) and Admin › ⚠️ चुकीचे प्रश्न
+  async function reportQuestion(r) { return request('/question-reports', { method: 'POST', headers: await _studentAuth(), body: JSON.stringify(r) }); }
+  async function myFixedReports() { return (await request('/question-reports/mine', { headers: await _studentAuth() }))?.data || []; }
+  async function toldFixedReports(keys) { return request('/question-reports/mine/told', { method: 'POST', headers: await _studentAuth(), body: JSON.stringify({ keys }) }); }
+  async function adminQuestionReports(status = 'open') { const token = await ensureAdminSession(); return (await request(`/question-reports/admin?status=${encodeURIComponent(status)}`, { headers: { Authorization: `Bearer ${token}` } }))?.data || {}; }
+  async function adminResolveReport(key, status) { const token = await ensureAdminSession(); return request('/question-reports/admin/resolve', { method: 'POST', headers: { Authorization: `Bearer ${token}` }, body: JSON.stringify({ key, status }) }); }
   // 🎁 after the free days (4थी / 7वी): the Digital Teacher's first-payment offer, prices and help numbers
   async function freeEndOffer() { const r = await request('/student/free-end-offer', { method: 'POST', headers: await _studentAuth(), body: '{}' }); return r?.data || null; }
   async function getEngineConfig() { const r = await request('/engine-config'); return r?.data || { teacher_tests: true }; }
@@ -3508,7 +3514,7 @@ const API = (() => {
     fetchStudents, createStudent, updateStudent, resetStudentDevice, deleteStudent, selfRegister,
     studentCleanupList, studentCleanupRun, fetchDeletedStudents, restoreDeletedStudent, fetchDuplicateStudents, resolveDuplicateStudents,
     previewStudentImport, runStudentImport, fetchTeacherRules,
-    getPaymentConfig, getBatchPlans, createPaymentOrder, freeEndOffer, startTrial, getSubscriptionStatus, verifyPayment, previewPaymentPrice,
+    getPaymentConfig, getBatchPlans, createPaymentOrder, freeEndOffer, reportQuestion, myFixedReports, toldFixedReports, adminQuestionReports, adminResolveReport, startTrial, getSubscriptionStatus, verifyPayment, previewPaymentPrice,
     fetchPendingPayments, fetchRevenueSummary,
     searchYoutubeSubscriberPartners, getMySubscriberClaimStatus, claimYoutubeSubscriber,
     fetchTeachers, createTeacher, updateTeacher, deleteTeacher, fetchUnassignedStudents, studentPlanPreview, studentPlanRenew,
