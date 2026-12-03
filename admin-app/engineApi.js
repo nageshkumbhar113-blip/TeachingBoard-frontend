@@ -40,13 +40,45 @@
     'सांख्यिकी: स्तंभालेख, वृत्तालेख': 'Statistics: bar graphs and pie charts', 'घड्याळ, गुण, डोकी-पाय': 'Clocks, marks, heads and legs', 'घन रंगवणे व अक्षरमाला': 'Painted cubes and the alphabet',
     'विधाने व शब्द मोजणी': 'Statements and word counting',
   };
-  const nameEn = n => NAME_EN[n] || n;   // English lesson names are already English
+  Object.assign(NAME_EN, {
+    'संख्याज्ञान 1 — संख्यांचे वाचन, लेखन व स्थानिक किंमत': 'Numbers 1 — reading, writing and place value', 'संख्याज्ञान 2 — अंकांपासून संख्या, तुलना व क्रम': 'Numbers 2 — numbers from digits, comparing and order',
+    'अपूर्णांक 1 — ओळख, आकृती व तुलना': 'Fractions 1 — meaning, figures and comparing', 'अपूर्णांक 2 — क्रिया व शाब्दिक उदाहरणे': 'Fractions 2 — operations and word problems',
+    'भूमिती — आकार, कोन, सममिती व वर्तुळ': 'Geometry — shapes, angles, symmetry and circles', 'परिमिती व क्षेत्रफळ': 'Perimeter and area',
+    'व्याकरण (2026 पेपर)': 'Grammar (2026 paper)', 'शब्द, साहित्य व परिच्छेद (2026 पेपर)': 'Words, literature and paragraph (2026 paper)',
+    'English medium — grammar': 'English medium — grammar', 'English medium — words and spelling': 'English medium — words and spelling',
+    'संख्याज्ञान — संख्यांचे प्रकार व परिमेय संख्या': 'Numbers — kinds of numbers and rational numbers', 'विभाज्यता': 'Divisibility',
+    'भूमिती — कोन व रेषा': 'Geometry — angles and lines', 'भूमिती — त्रिकोण, चौकोन व वर्तुळ': 'Geometry — triangles, quadrilaterals and circles',
+    'क्षेत्रफळ व परिमिती — चौरस, आयत, त्रिकोण': 'Area and perimeter — squares, rectangles, triangles', 'वर्तुळ — परिघ, क्षेत्रफळ व भाग': 'Circles — circumference, area and parts',
+  });
+  const nameEn = n => NAME_EN[n] || n;
+
+  // ── big lessons (9+ kinds) in two parts (owner 2026-12-03): every kind stays in exactly one part ──
+  const SPLITS = [
+    ['4', 'गणित', 'संख्याज्ञान', [['संख्याज्ञान 1 — संख्यांचे वाचन, लेखन व स्थानिक किंमत', ['words', 'numWords', 'sawa', 'roman', 'place', 'expandMix', 'numErr']], ['संख्याज्ञान 2 — अंकांपासून संख्या, तुलना व क्रम', ['digits', 'extremes', 'countDigit', 'whoRight', 'orderDiff', 'orderPick', 'digitCmp', 'oddEven2']]]],
+    ['4', 'गणित', 'अपूर्णांक', [['अपूर्णांक 1 — ओळख, आकृती व तुलना', ['fracPair', 'circleFrac', 'shadePct', 'fracOrder', 'mixed']], ['अपूर्णांक 2 — क्रिया व शाब्दिक उदाहरणे', ['fracAdd', 'fracMissing', 'fracOf', 'fracTimes', 'fracStory']]]],
+    ['4', 'गणित', 'भूमिती, परिमिती, क्षेत्रफळ', [['भूमिती — आकार, कोन, सममिती व वर्तुळ', ['solidPair', 'solids', 'star', 'symPair', 'anglePair', 'countPair', 'circlePair', 'circle']], ['परिमिती व क्षेत्रफळ', ['figRect2', 'gridPerim', 'fence', 'tiling']]]],
+    ['4', 'मराठी', 'नामे, क्रियापद, साहित्य, परिच्छेद (2026 पेपर)', [['व्याकरण (2026 पेपर)', ['mrNounCount', 'mrVerb', 'mrVerbFind', 'mrSubject', 'mrSuffix', 'mrPunctCount']], ['शब्द, साहित्य व परिच्छेद (2026 पेपर)', ['mrSpellCount', 'mrTitle', 'mrLit', 'mrGroupWord', 'mrNotAnt', 'mrCloze']]]],
+    ['4', 'English', 'English medium (first language)', [['English medium — grammar', ['enPronoun', 'enPos', 'enAdverb', 'enCollective', 'enContraction', 'enPluralPair']], ['English medium — words and spelling', ['enAnagram', 'enAlpha', 'enMissing', 'enHomophone', 'enAssoc', 'enSuffix', 'enOrdSpell', 'enStory']]]],
+    ['7', 'गणित', 'संख्याज्ञान व विभाज्यता', [['संख्याज्ञान — संख्यांचे प्रकार व परिमेय संख्या', ['m7intDiff', 'm7oddSum', 'm7recur', 'm7between', 'm7numLine', 'm7greatest', 'm7inverse']], ['विभाज्यता', ['m7divisible', 'm7cycStmt', 'm7lcmOdd', 'm7stmt']]]],
+    ['7', 'गणित', 'भूमिती: कोन, त्रिकोण, चौकोन', [['भूमिती — कोन व रेषा', ['m7angles', 'm7parallel', 'm7triAngle', 'm7polygon', 'm7lineStmt']], ['भूमिती — त्रिकोण, चौकोन व वर्तुळ', ['m7pyth', 'm7quad', 'm7cyclic', 'm7inscribed']]]],
+    ['7', 'गणित', 'क्षेत्रफळ, परिमिती, वर्तुळ', [['क्षेत्रफळ व परिमिती — चौरस, आयत, त्रिकोण', ['m7sqArea', 'figRect2', 'm7road', 'm7perimCut', 'm7midSquare', 'm7eqTri']], ['वर्तुळ — परिघ, क्षेत्रफळ व भाग', ['circlePair', 'm7circle', 'm7squareCircle']]]],
+  ];
+  for (const [ex, sub, from, parts] of SPLITS) {
+    const ls = G.GROUPS[ex]?.[sub]; if (!ls) continue;
+    const i = ls.findIndex(x => x[0] === from); if (i < 0) continue;
+    const all = ls[i][1], named = new Set(parts.flatMap(x => x[1]));
+    const left = all.filter(k => !named.has(k));                 // a kind added later and not named here → first part (never lost)
+    const repl = parts.map(([n, ks], j) => [n, [...ks.filter(k => all.includes(k)), ...(j === 0 ? left : [])]]).filter(x => x[1].length);
+    ls.splice(i, 1, ...repl);
+  }   // English lesson names are already English
   // what the engine can make: exams → subjects → lessons (name = the key the app sends back; name_en for English medium)
+  // the name of a kind of question (Admin's type name, without "(प्र. 31 सारखे)")
+  const kindName = k => String(k.startsWith('f:') ? ((F?.TYPES || []).find(t => t.id === k.slice(2)) || {}).nm || k : (S.T[k] || {}).name || k).replace(/\s*\((?:प्र\.|Q\.)[^)]*\)/g, '').replace(/\s+/g, ' ').trim();
   function catalog(exam) {
     const ex = exam ? [String(exam)] : Object.keys(G.GROUPS);
     return ex.filter(e => G.GROUPS[e]).map(e => ({
       exam: e,
-      subjects: Object.entries(G.GROUPS[e]).map(([subject, ls]) => ({ subject, subject_en: nameEn(subject), lessons: ls.map(([name, keys]) => ({ name, name_en: nameEn(name), types: keys.length })) })),
+      subjects: Object.entries(G.GROUPS[e]).map(([subject, ls]) => ({ subject, subject_en: nameEn(subject), lessons: ls.map(([name, keys]) => ({ name, name_en: nameEn(name), types: keys.length, kinds: keys.map(k => ({ key: k, name: kindName(k) })) })) })),
     }));
   }
 
@@ -67,8 +99,8 @@
     return keys;
   };
   // base: true → only the banks the pack was built with (added साठा left out)
-  function build({ exam, subject, lessons, count = 20, level = 0, lang = 'mr', seed, base } = {}) {
-    const keys = keysOf(exam, subject, lessons);
+  function build({ exam, subject, lessons, count = 20, level = 0, lang = 'mr', seed, base, must = [], only } = {}) {
+    const keys = only && only.length ? only.slice() : keysOf(exam, subject, lessons);
     const lv = Math.max(0, Math.min(3, level)), has = seed !== undefined && seed !== null;
     const gen = (n, L, ks = keys) => G.generate(String(exam), subject, ks, n, L, true, lang);
     // no lesson test asks one way only (owner: many forms in every lesson): at most CAP questions of one kind
@@ -82,6 +114,17 @@
           if (!relax && (per[q.key] || 0) >= CAP && !(q.grp && grps.has(q.grp))) continue;
           seen.add(q.id); seen.add(k2); out.push(q); per[q.key] = (per[q.key] || 0) + 1; if (q.grp) grps.add(q.grp); } };
       const open = () => keys.filter(k => (per[k] || 0) < CAP);
+      // kinds this test must have (Test 1–4 together: every kind of the lesson at least twice) — one question / figure each
+      for (const k of must) {
+        if (out.length >= count) break;
+        for (const L of [lv, 3, 0, 1, 2]) {
+          const list = has ? seeded(`${seed}|m${k}|${L}`, () => gen(3, L, [k])) : gen(3, L, [k]);
+          const first = list[0]; if (!first) continue;
+          const n0 = per[k] || 0;
+          take(first.grp ? list.filter(x => x.grp === first.grp) : [first]);
+          if ((per[k] || 0) > n0) break;
+        }
+      }
       take(has ? seeded(seed, () => gen(count, lv)) : gen(count, lv));
       for (let k = 0; out.length < count && k < 8; k++) {
         const L = [lv, lv, 3, 0, 1, 2, 3, 3][k], ks = k < 6 ? open() : keys;
@@ -101,7 +144,19 @@
   const fixedSeed = (exam, subject, lesson, no) => `${exam}|${subject}|${lesson}|T${no}`;
   async function fixedTest({ exam, subject, lesson, no = 1, lang = 'mr' } = {}) {
     if (!(no >= 1 && no <= 4)) throw new Error('fixed tests are 1–4');
-    return build({ exam, subject, lessons: [lesson], count: 20, level: no - 1, lang, seed: fixedSeed(exam, subject, lesson, no), base: true });
+    const ks = keysOf(exam, subject, [lesson]);
+    const must = ks.filter((k, i) => i % 4 === no - 1 || (i + 1) % 4 === no - 1);   // each kind in two of the four tests
+    return build({ exam, subject, lessons: [lesson], count: 20, level: no - 1, lang, seed: fixedSeed(exam, subject, lesson, no), base: true, must });
+  }
+  // 🎯 practice of one kind of question (Digital Teacher "प्रकारानुसार सराव"): new questions every time, not frozen
+  async function kindPractice({ exam, subject, key, level = 0, lang = 'mr', count = 10 } = {}) {
+    return build({ exam, subject, only: [key], count, level, lang });
+  }
+  // a kind's name for English medium: the start of one of its own English questions (the type names are Marathi)
+  function kindLabel(exam, subject, key, lang) {
+    const n = kindName(key);
+    if (lang !== 'en' || !/[\u0900-\u097F]/.test(n)) return n;
+    try { const q = build({ exam, subject, only: [key], count: 1, level: 0, lang: 'en', seed: 'label|' + key })[0]; return q ? String(q.question).split(/[?.\n]/)[0].slice(0, 60) : n; } catch { return n; }
   }
   // fingerprint of a question list (pack build: Test 1–4 must not change from one pack to the next)
   const fingerprint = qs => hash(qs.map(q => [q.question, OPTL.map(k => q.options[k]).join('|'), q.answer].join('#')).join('~'));
@@ -171,5 +226,5 @@
     return en ? `${nameEn(lesson)} ${no ? `Test ${no}` : 'New test'} ${L}` : `${lesson} ${no ? `टेस्ट ${no}` : 'नवी टेस्ट'} ${L}`;
   }
 
-  root.ENGINE = { apiVersion: API_VERSION, version: root.ENGINE_PACK_VERSION || 'dev', levels: { mr: LEVELS, en: LEVELS_EN }, catalog, make, fixedTest, paper, similar, applyStock, fingerprint, nameEn, testName };
+  root.ENGINE = { apiVersion: API_VERSION, version: root.ENGINE_PACK_VERSION || 'dev', levels: { mr: LEVELS, en: LEVELS_EN }, catalog, make, fixedTest, kindPractice, kindLabel, paper, similar, applyStock, fingerprint, nameEn, testName };
 })(typeof window !== 'undefined' ? window : globalThis);

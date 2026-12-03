@@ -67,13 +67,47 @@ const DT_ENGINE = (() => {
       dt: { exam: C.exam, lang, subject: sub, lesson: les, no, level: no ? no - 1 : level },
       dt_intro: { title: name, start: T('▶ सुरू करा', '▶ Start'), text: T(`${qs.length} प्रश्न · ${qs.length} गुण\nप्रत्येक प्रश्नाला 4 पर्याय, एक बरोबर.\nउत्तर दिले की लगेच उकल आणि युक्ती दिसेल.\nमध्येच थांबलात तरी चालेल — पुढच्या वेळी तिथून सुरू होईल.`, `${qs.length} questions · ${qs.length} marks\nEach question has 4 options, one is right.\nAfter each answer you see the solution and a trick.\nYou can stop any time — next time it goes on from there.`) },
       questions: qs.map((q, i) => ({
-        q_id: `${id}-${i + 1}`, type: 'mcq', question: q.question, image: q.image || '', options: q.options, option_images: q.option_images,
+        q_id: `${id}-${i + 1}`, key: q.key || '', type: 'mcq', question: q.question, image: q.image || '', options: q.options, option_images: q.option_images,
         answer: q.answer, explanation: q.explanation + (q.sol_image ? '\n🖼 ' + q.sol_image : ''), marks: 1,
         ...(q.grp ? { grp: q.grp, tags: ['grp:' + q.grp] } : {}),
       })),
     };
     await DB.saveQuiz(quiz, { queueOnFailure: false });
     return quiz;
+  }
+
+  // which kinds of question this student has answered (any engine test), and how each went
+  async function kindStats() {
+    const qz = new Map((await myQuizzes()).map(q => [q.quiz_id, q])), st = {};
+    for (const a of await myAttempts()) {
+      const q = qz.get(a.quiz_id); if (!q) continue;
+      const keyOf = new Map(q.questions.map(x => [x.q_id, x.key]));
+      for (const x of a.answers || []) { const k = keyOf.get(x.q_id); if (!k || x.given == null) continue; const r = (st[k] = st[k] || { n: 0, ok: 0 }); r.n++; if (x.correct) r.ok++; }
+    }
+    return st;
+  }
+  // the kinds that went wrong in one attempt: [{ key, n, wrong }] worst first
+  function weakKinds(quiz, att) {
+    const keyOf = new Map(quiz.questions.map(x => [x.q_id, x.key])), by = {};
+    for (const x of att.answers || []) { const k = keyOf.get(x.q_id); if (!k) continue; const r = (by[k] = by[k] || { key: k, n: 0, wrong: 0 }); r.n++; if (!x.correct) r.wrong++; }
+    return Object.values(by).filter(r => r.wrong >= 2 || (r.wrong && r.wrong === r.n)).sort((a, b) => b.wrong - a.wrong || b.wrong / b.n - a.wrong / a.n);
+  }
+  const kindOf = (sub, les, key) => (ENGINE.catalog(C.exam)[0]?.subjects.find(s => s.subject === sub)?.lessons.find(l => l.name === les)?.kinds || []).find(k => k.key === key);
+  const kindLbl = (sub, key) => ENGINE.kindLabel(C.exam, sub, key, C.lang);
+  // 🎯 practice of one kind: 10 new questions, kept under its lesson in "📂 माझ्या Tests"
+  async function makeKind(sub, les, key, level) {
+    const E = await ENGINE_LOADER.ready();
+    const qs = await E.kindPractice({ exam: C.exam, subject: sub, key, level, lang: C.lang, count: 10 });
+    const id = `dt-${C.exam}-${C.lang}-k-${Date.now().toString(36)}`, lv = (C.en ? ['Easy', 'Medium', 'Hard', 'Mix'] : ['सोपी', 'मध्यम', 'कठीण', 'मिक्स'])[level];
+    return saveQuiz(id, `🎯 ${kindLbl(sub, key)} — ${T('सराव', 'practice')} (${lv})`, les, qs, { kind: 'type', subject: sub, lesson: les, key, level }, sub);
+  }
+  async function pickKind(sub, les) {
+    const ks = ENGINE.catalog(C.exam)[0].subjects.find(s => s.subject === sub)?.lessons.find(l => l.name === les)?.kinds || [], st = await kindStats();
+    UI.say(T(`🎯 <b>${esc(les)}</b> — कोणत्या प्रकाराचा सराव? (✓ = सरावलेला)`, `🎯 <b>${esc(subName(les))}</b> — practise which kind? (✓ = practised)`));
+    UI.buttons(ks.map(k => [`${st[k.key] ? (st[k.key].ok / st[k.key].n >= 0.6 ? '✓ ' : '⚠️ ') : ''}${kindLbl(sub, k.key)}`, () => pickKindLevel(sub, les, k.key)]));
+  }
+  function pickKindLevel(sub, les, key) {
+    UI.buttons([0, 1, 2].map(lv => [`🎯 ${(C.en ? ['Easy', 'Medium', 'Hard'] : ['सोपी', 'मध्यम', 'कठीण'])[lv]} (10)`, () => startPaper(() => makeKind(sub, les, key, lv))]));
   }
 
   // best % per test number of a lesson, and the latest results
@@ -163,6 +197,8 @@ const DT_ENGINE = (() => {
       const d = qz.dt, pc = Math.round(last.percent || 0), sc = `${last.score}/${last.max_score}`, ln = esc(subName(d.lesson));
       const nextNo = d.no && d.no < 4 ? d.no + 1 : 0, nextName = nextNo ? E.testName(d.lesson, nextNo, nextNo - 1, C.en ? 'en' : 'mr') : E.testName(d.lesson, 0, d.level, C.en ? 'en' : 'mr');
       const goNext = () => (nextNo ? start(d.subject, d.lesson, nextNo) : start(d.subject, d.lesson, 0, d.level));
+      const wk = qz.questions?.some(x => x.key) ? weakKinds(qz, last)[0] : null;
+      if (wk && d.lesson) { UI.say(T(`🎯 <b>${esc(kindLbl(d.subject, wk.key))}</b> मध्ये ${wk.n} पैकी ${wk.wrong} चुकले. याचा वेगळा सराव करूया?`, `🎯 <b>${esc(kindLbl(d.subject, wk.key))}</b>: ${wk.wrong} of ${wk.n} wrong. Practise this kind?`)); UI.buttons([[T('🎯 हो, सराव (10 प्रश्न)', '🎯 Yes, practise (10)'), () => startPaper(() => makeKind(d.subject, d.lesson, wk.key, Math.min(2, d.level || 0)))], [T('नंतर', 'Later'), () => {}]]); }
       if (pc >= PASS) {
         UI.say(T(`शाब्बास! 🎉 <b>${esc(qz.title)}</b> मध्ये ${sc} (${pc}%). पुढची test: <b>${esc(nextName)}</b>`, `Well done! 🎉 <b>${esc(qz.title)}</b>: ${sc} (${pc}%). Next: <b>${esc(nextName)}</b>`));
         UI.buttons([[`⬆️ ${nextName}`, goNext], [T('📚 दुसरा धडा', '📚 Another lesson'), () => pickSubject()]]);
@@ -242,14 +278,14 @@ const DT_ENGINE = (() => {
     catch (e) { UI.say(T(`पेपर बनवता आला नाही (${esc(e.message || '')}).`, `Could not make the paper (${esc(e.message || '')}).`)); }
   }
   // a paper / weekly test on the phone: subject 'Mixed' → the app's "Mixed / Paper Pattern Tests" list
-  async function saveQuiz(id, title, chapter, qs, dt) {
+  async function saveQuiz(id, title, chapter, qs, dt, subject = 'Mixed') {
     const now = new Date().toISOString();
     const quiz = {
-      quiz_id: id, title, batch: C.batch, subject: 'Mixed', chapter, status: 'published', source: 'engine',
+      quiz_id: id, title, batch: C.batch, subject, chapter, status: 'published', source: 'engine',
       timer_mode: 'none', timer_value: 0, shuffle: false, version: 1, synced: true, created_at: now, updated_at: now,
       dt: { exam: C.exam, lang: C.lang, ...dt },
       dt_intro: { title, start: T('▶ सुरू करा', '▶ Start'), text: T(`${qs.length} प्रश्न · ${qs.length} गुण\nपरीक्षेसारखे प्रश्न, सगळे धडे मिसळून.\nउत्तर दिले की लगेच उकल आणि युक्ती दिसेल.\nमध्येच थांबलात तरी चालेल — पुढच्या वेळी तिथून सुरू होईल.`, `${qs.length} questions · ${qs.length} marks\nExam-style questions from all lessons.\nAfter each answer you see the solution and a trick.\nYou can stop any time — next time it goes on from there.`) },
-      questions: qs.map((q, n) => ({ q_id: `${id}-${n + 1}`, type: 'mcq', question: q.question, image: q.image || '', options: q.options, option_images: q.option_images, answer: q.answer, explanation: q.explanation + (q.sol_image ? '\n🖼 ' + q.sol_image : ''), marks: 1, ...(q.grp ? { grp: q.grp, tags: ['grp:' + q.grp] } : {}) })),
+      questions: qs.map((q, n) => ({ q_id: `${id}-${n + 1}`, key: q.key || '', type: 'mcq', question: q.question, image: q.image || '', options: q.options, option_images: q.option_images, answer: q.answer, explanation: q.explanation + (q.sol_image ? '\n🖼 ' + q.sol_image : ''), marks: 1, ...(q.grp ? { grp: q.grp, tags: ['grp:' + q.grp] } : {}) })),
     };
     await DB.saveQuiz(quiz, { queueOnFailure: false });
     return quiz;
@@ -271,6 +307,9 @@ const DT_ENGINE = (() => {
     UI.say(T(`<b>${esc(les)}</b>: पहिल्या 4 tests सगळ्यांसाठी सारख्या. कोणतीही test कधीही देता येते.`, `<b>${esc(subName(les))}</b>: the first 4 tests are the same for everyone. Any test, any time.`));
     const list = [1, 2, 3, 4].map(n => [`${E.testName(les, n, n - 1, L)}${st[n] != null ? ` · ${Math.round(st[n])}%` : ''}`, () => start(sub, les, n)]);
     if (st[1] != null) [0, 1, 2, 3].forEach(lv => list.push([`🎲 ${E.testName(les, 0, lv, L)}`, () => start(sub, les, 0, lv)]));
+    const ks = E.catalog(C.exam)[0].subjects.find(s => s.subject === sub)?.lessons.find(l => l.name === les)?.kinds || [];
+    const kst = await kindStats(), done = ks.filter(k => kst[k.key]).length;
+    if (ks.length > 1) { UI.say(T(`प्रकार: <b>${done}/${ks.length}</b> सरावले`, `Kinds practised: <b>${done}/${ks.length}</b>`)); list.push([T(`🎯 प्रकारानुसार सराव (${ks.length})`, `🎯 Practise by kind (${ks.length})`), () => pickKind(sub, les)]); }
     UI.buttons(list);
   }
 
@@ -278,7 +317,7 @@ const DT_ENGINE = (() => {
   //    Everything solved stays here and can be solved again any time (owner 2026-12-03). ──
   const PLACES = [['lesson', '📚', 'धड्यांच्या tests', 'Lesson tests'], ['paper', '📄', 'रोजचे पेपर', 'Daily papers'], ['weekly', '🗓️', 'साप्ताहिक test', 'Weekly tests'], ['maha', '🏆', 'महा-Test', 'महा-Test']];
   async function placeList(kind) {
-    const qz = (await myQuizzes()).filter(q => (q.dt.kind || 'lesson') === kind), at = await myAttempts();
+    const qz = (await myQuizzes()).filter(q => (q.dt.kind === 'type' ? 'lesson' : (q.dt.kind || 'lesson')) === kind), at = await myAttempts();
     return qz.map(q => { const a = at.filter(x => x.quiz_id === q.quiz_id); return { q, n: a.length, best: a.length ? Math.max(...a.map(x => Math.round(x.percent || 0))) : null, last: a[0]?.date || q.updated_at }; })
       .filter(x => x.n > 0 || kind === 'maha')
       .sort((x, y) => Date.parse(y.last || 0) - Date.parse(x.last || 0));
@@ -353,6 +392,6 @@ const DT_ENGINE = (() => {
     window.open(PLAY, '_blank');
   }
 
-  return { examOf, langOf, context, active, chat, rate, speak, initVoice, toggleVoice, isVoiceOn: () => voiceOn, makeTest, makePaper, makeWeekly, lessonState, openPlace, keepMaha, courseCard, _mrSpeak: mrSpeak };
+  return { examOf, langOf, context, active, chat, rate, speak, initVoice, toggleVoice, isVoiceOn: () => voiceOn, makeTest, makePaper, makeWeekly, makeKind, kindStats, weakKinds, lessonState, openPlace, keepMaha, courseCard, _mrSpeak: mrSpeak };
 })();
 window.DT_ENGINE = DT_ENGINE;
