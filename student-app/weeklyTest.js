@@ -334,6 +334,20 @@ const WEEKLY = (() => {
     const profile = guest ? null : await API.getStudentProfile?.().catch(() => null);
     const needMobile = guest && !gs.has_parent_mobile;
     const name0 = guest ? (gs.name || '') : (profile?.name || '');
+    // owner 2026-12-04 (one rule everywhere): the name and the number already known → no sheet, registered at once
+    if (name0 && !needMobile) {
+      try {
+        await API.weeklyRegister(ev.event_id, { show_name: true });
+        _consent = true;
+        await window.GUEST?.refresh?.();
+        _toast('✅ नोंदणी पक्की! वेळेवर इथे "सुरू करा" येईल', 'success');
+        window.GUEST?.fireworks?.(.5);
+        return true;
+      } catch (err) {
+        if (err?.code === 'APP_ONLY') { _events.app_only = true; _appOnlySheet(err.message); renderHomeCard({ fresh: true }); return false; }
+        /* anything else: the sheet below shows the error on its button */
+      }
+    }
     return new Promise(resolve => {
       const el = document.createElement('div');
       el.className = 'gx-layer gx-dim';

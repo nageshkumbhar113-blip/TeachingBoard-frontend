@@ -414,37 +414,11 @@ const GUEST = (() => {
     });
   }
 
-  // ── Name before the first test ─────────────────────────────────────
+  // ── Before a test (owner 2026-12-04): the first test opens at once (no name, no number); the next test
+  // opens only after the parent's number — the one sheet, no "नंतर" here.
   function ensureName() {
-    // no number yet: the name comes with it on the sheet inside the test (midTestGate), so the test opens at once
-    if (!_active || _state.name || !_state.has_parent_mobile) return Promise.resolve(true);
-    return new Promise(resolve => {
-      const el = _layer('gx-dim', `
-        <div class="gx-card">
-          <button type="button" class="gx-close" aria-label="बंद करा">✕</button>
-          <div class="gx-logo" aria-hidden="true">✍️</div>
-          <h2 class="gx-title">विद्यार्थ्याचं <span class="gx-grad-text">नाव</span>?</h2>
-          <p class="gx-sub">Test देणाऱ्या मुलाचं / मुलीचं नाव — result वर आणि share card वर दिसेल. Test नंतर result पाहण्यासाठी पालकांचा WhatsApp नंबर लागेल.</p>
-          <label class="gx-field"><span>विद्यार्थ्याचं नाव</span>
-            <input class="gx-input" id="gx-name" maxlength="30" autocomplete="given-name" placeholder="उदा. राहुल" /></label>
-          <p class="gx-msg" id="gx-msg" role="alert"></p>
-          <button type="button" class="gx-btn gx-big" id="gx-ok">▶ Test सुरू करा</button>
-        </div>`);
-      const input = el.querySelector('#gx-name');
-      setTimeout(() => input.focus(), 250);
-      el.querySelector('.gx-close').onclick = () => { _close(el); resolve(false); };
-      const go = async () => {
-        const name = input.value.trim();
-        if (name.length < 2) { input.classList.remove('gx-bad'); void input.offsetWidth; input.classList.add('gx-bad'); return; }
-        el.querySelector('#gx-ok').disabled = true;
-        try { await API.startGuestSession({ name }); } catch { /* the name still lives on the phone */ }
-        await _saveState({ name });
-        _close(el);
-        resolve(true);
-      };
-      el.querySelector('#gx-ok').onclick = go;
-      input.addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
-    });
+    if (!_active || _state.has_parent_mobile || !(_state.tests_done || 0)) return Promise.resolve(true);
+    return contactGate({ why: 'next', canLater: false });
   }
 
   // the parent's number → the server also makes the free account (code + PIN, free tests only); kept on this
@@ -455,62 +429,9 @@ const GUEST = (() => {
     return r;
   }
 
-  // ── Inside the test (after the 3rd question): the child's name + the parent's number ──
-  // Owner's rule (2026-11-08): children who leave half-way must not be lost, so this is not skippable.
-  // The test's timers wait while it is open. No internet / server asleep: the test goes on, and the
-  // result asks again (the number typed here is filled in there).
-  const needsContact = () => _active && !_state.has_parent_mobile;
-  function midTestGate() {
-    if (!needsContact()) return Promise.resolve(true);
-    window.TOUR?.done?.('test-player');   // the test's tour must not sit over this sheet or come after it
-    return new Promise(resolve => {
-      const el = _layer('gx-hero', `
-        <div class="gx-card">
-          <div class="gx-logo" aria-hidden="true">📲</div>
-          <h2 class="gx-title">छान! <span class="gx-grad-text">3 प्रश्न</span> झाले 👍</h2>
-          <p class="gx-sub">Test संपली की <b>result आणि क्रमांक पालकांच्या WhatsApp वर</b> पाठवतो. Test मध्येच बंद झाली तरी पुढची test तिथे मिळेल.</p>
-          <label class="gx-field"><span>विद्यार्थ्याचं नाव</span>
-            <input class="gx-input" id="gx-mt-name" maxlength="30" autocomplete="given-name" placeholder="उदा. राहुल" /></label>
-          <label class="gx-field"><span>पालकांचा WhatsApp नंबर</span>
-            <input class="gx-input" id="gx-mt-mob" type="tel" inputmode="tel" autocomplete="tel" placeholder="98XXXXXXXX" maxlength="16" /></label>
-          <label class="gx-check"><input type="checkbox" id="gx-mt-ok" /> <span>NKs EduOrbit कडून result व अभ्यासाबद्दल संपर्कास पालकांची संमती आहे</span></label>
-          <p class="gx-msg" id="gx-msg" role="alert"></p>
-          <button type="button" class="gx-btn gx-big gx-shine" id="gx-mt-go">▶ Test पुढे सुरू करा</button>
-        </div>`);
-      const $e = s => el.querySelector(s), name = $e('#gx-mt-name'), mob = $e('#gx-mt-mob'), msg = $e('#gx-msg'), go = $e('#gx-mt-go');
-      name.value = _state.name || '';
-      _hintOnFocus(mob);
-      setTimeout(() => (name.value ? mob : name).focus(), 250);
-      const bad = inp => { inp.classList.remove('gx-bad'); void inp.offsetWidth; inp.classList.add('gx-bad'); };
-      const done = () => { _close(el); resolve(true); };
-      go.onclick = async () => {
-        const n = name.value.trim(), m = mob.value.replace(/\D/g, '').slice(-10);
-        if (n.length < 2) { msg.textContent = 'विद्यार्थ्याचं नाव लिहा'; bad(name); return; }
-        if (!/^[6-9]\d{9}$/.test(m)) { msg.textContent = 'पालकांचा 10 अंकी mobile नंबर लिहा'; bad(mob); return; }
-        if (!$e('#gx-mt-ok').checked) { msg.textContent = 'पालकांच्या संमतीवर ✓ करा'; return; }
-        go.disabled = true; msg.style.color = ''; msg.textContent = '⏳ …';
-        if (n !== _state.name) {
-          try { await API.startGuestSession({ name: n }); } catch { /* the name still lives on the phone */ }
-          await _saveState({ name: n }).catch(() => {});
-        }
-        try {
-          await _saveContact(m);
-          _state.has_parent_mobile = true;
-          done();
-        } catch (err) {
-          if (!navigator.onLine || /fetch|network|timeout|failed/i.test(String(err?.message || ''))) {
-            await _saveState({ mob_try: m }).catch(() => {});   // asked again with the result, already filled in
-            done();
-            return;
-          }
-          go.disabled = false;
-          msg.textContent = err?.message || 'योग्य 10 अंकी नंबर द्या';
-          bad(mob);
-        }
-      };
-      [name, mob].forEach(i => i.addEventListener('keydown', e => { if (e.key === 'Enter') go.click(); }));
-    });
-  }
+  // ── Inside the test: nothing is asked any more (owner 2026-12-04 — the first test is unbroken) ──
+  const needsContact = () => false;
+  function midTestGate() { return Promise.resolve(true); }
 
   // ── Result: "Result बघा" → marking → score, fireworks, rank, offer ──
   async function onResult({ attempt, questions = [], quiz = {}, submitted }) {
@@ -533,8 +454,7 @@ const GUEST = (() => {
     _vibrate([30, 40, 30]);
     await new Promise(r => { gate.querySelector('#gx-see').onclick = r; });
     _close(gate);
-    // The result opens after the parent's number (once; never asked again).
-    if (!_state.has_parent_mobile) await contactGate({ forResult: true });
+    // owner 2026-12-04: the result opens at once; the one sheet comes after it (below)
 
     // 2. Marking → ring → verdict
     const ans = Array.isArray(attempt.answers) ? attempt.answers : [];
@@ -639,9 +559,12 @@ const GUEST = (() => {
       window.open(`${_site()}/get-app.html?${q.toString()}`, '_blank', 'noopener');
     });
     el.querySelector('#gx-analysis').onclick = async () => {
-      if (!_state.has_parent_mobile && !(await contactGate())) return;
+      if (!_state.has_parent_mobile && !(await contactGate({ why: 'analysis' }))) return;
       close();   // the detailed review underneath (testPlayer results view)
     };
+
+    // the one sheet after the first result (name + the parent's number; "नंतर" allowed here)
+    if (!_state.has_parent_mobile) setTimeout(() => { if (el.isConnected && !_state.has_parent_mobile) contactGate({ why: 'result', score: `${attempt.score}/${attempt.max_score}` }).catch(() => {}); }, 1800);
 
     // rank (after the attempt reached the server) and the offer
     Promise.resolve(submitted).catch(() => {}).then(async () => {
@@ -719,7 +642,7 @@ const GUEST = (() => {
     // (asked at most once a day: "नंतर" is respected)
     if (reason === 'locked' && !_state.has_parent_mobile && Date.now() - (_state.mob_ask_at || 0) > 864e5) {
       await _saveState({ mob_ask_at: Date.now() });
-      await contactGate({ forLocked: true });
+      await contactGate({ why: 'locked' });
       await new Promise(r => setTimeout(r, 260));
     }
     await _saveState({ offer_popup_at: Date.now() });
@@ -1028,61 +951,78 @@ const GUEST = (() => {
   function _hintOnFocus(input) { input?.addEventListener('focus', () => _tryHint(input)); }
   document.addEventListener('focusin', e => { if (e.target?.id === 'reg-mobile') _tryHint(e.target); }, true);
 
-  // ── Parent mobile (unlocks the detailed analysis) ──────────────────
-  // forResult: asked right after "Result बघा" (owner's choice, 2026-11-01) —
-  // no close / later; the student was told before the test (ensureName).
-  async function contactGate({ forResult = false, forLocked = false } = {}) {
-    const bot = await _bot();
+  // ── The one sheet: the child's name + the parent's number (owner 2026-12-04, every class) ──
+  // The rule everywhere: the first task is free and unbroken → the result at once → this sheet once → the
+  // second task only after the number. What we already know is never asked again (the name field hides when the
+  // name is known). why: 'result' (after the first result — "नंतर" allowed), 'next' (before the next test — no
+  // "नंतर"), 'lesson' (the next lesson), 'analysis', 'locked'. 4थी / 7वी: the Digital Teacher asks.
+  const _engineClass = () => !!window.DT_ENGINE?.examOf?.(_state.batch || '');
+  async function contactGate({ why = 'analysis', canLater = true, score = '' } = {}) {
+    if (_state.has_parent_mobile) return true;
+    if (typeof why === 'object' || why === undefined) why = 'analysis';
+    const bot = await _bot(), dt = _engineClass(), nm = _state.name ? ', ' + _esc(_state.name) : '';
+    const TXT = {
+      result: [dt ? `शाब्बास${nm}! 🎉${score ? ' ' + _esc(score) : ''}` : `छान${nm}! 🎉 निकाल पालकांना पाठवू`, 'तुझा निकाल आणि उद्याचा test आई-बाबांना WhatsApp वर पाठवू. एकदाच विचारतो.'],
+      next: ['▶ पुढचा test उघडा', 'पालकांचा WhatsApp नंबर दे: निकाल त्यांना पाठवू, आणि पुढचे tests उघडतील.'],
+      lesson: ['📘 पुढचे धडे उघडा', 'पालकांचा WhatsApp नंबर दे: पुढचे धडे उघडतील.'],
+      locked: ['🔓 पुढचे धडे / tests', 'पालकांचा WhatsApp नंबर दे: सगळे पर्याय आणि किंमत दिसेल.'],
+      analysis: ['📊 प्रत्येक प्रश्नाची उकल', 'पालकांचा WhatsApp नंबर दे: उकल लगेच उघडेल.'],
+    }[why] || ['📱 पालकांचा नंबर', ''];
     return new Promise(resolve => {
       const canPick = 'contacts' in navigator && 'select' in (navigator.contacts || {});
-      const el = _layer(forResult ? 'gx-hero' : 'gx-dim', `
+      const el = _layer('gx-dim', `
         <div class="gx-card">
-          ${forResult ? '' : '<button type="button" class="gx-close" aria-label="बंद करा">✕</button>'}
-          <div class="gx-logo" aria-hidden="true">${forResult ? '🎯' : forLocked ? '🔓' : '📊'}</div>
-          ${forResult
-            ? '<h2 class="gx-title">तुमचा <span class="gx-grad-text">Result</span> तयार आहे!</h2><p class="gx-sub">पालकांचा WhatsApp नंबर द्या — result लगेच दिसेल आणि पालकांनाही तुमची प्रगती कळेल</p>'
-            : forLocked ? '<h2 class="gx-title">पुढचे <span class="gx-grad-text">धडे</span> उघडायचे?</h2><p class="gx-sub">पालकांचा WhatsApp नंबर द्या — मग सगळे धडे उघडण्याचे पर्याय आणि किंमत दिसेल</p>'
-            : '<h2 class="gx-title">पूर्ण <span class="gx-grad-text">analysis</span></h2><p class="gx-sub">पालकांचा WhatsApp नंबर द्या — प्रत्येक प्रश्नाचं analysis लगेच उघडेल</p>'}
-          ${bot ? `<button type="button" class="gx-btn gx-big gx-wa" id="gx-wa-bot">📩 ${forLocked ? 'सूट आणि पर्याय' : forResult ? 'पूर्ण result, युक्त्या आणि क्रमांक' : 'पूर्ण analysis'} WhatsApp वर</button>
-          <p class="gx-sub gx-or">WhatsApp नाही? पालकांचा नंबर टाइप करा:</p>` : ''}
-          <label class="gx-field"><span>पालकांचा mobile</span>
+          ${canLater ? '' : '<button type="button" class="gx-close" aria-label="बंद करा">✕</button>'}
+          <div class="gx-logo" aria-hidden="true">${dt ? '🤖' : why === 'result' ? '🎉' : '📲'}</div>
+          <h2 class="gx-title">${TXT[0]}</h2>
+          <p class="gx-sub">${TXT[1]}</p>
+          ${_state.name ? '' : `<label class="gx-field"><span>विद्यार्थ्याचं नाव</span>
+            <input class="gx-input" id="gx-name" maxlength="30" autocomplete="given-name" placeholder="उदा. राहुल" /></label>`}
+          <label class="gx-field"><span>पालकांचा WhatsApp नंबर</span>
             <input class="gx-input" id="gx-mob" type="tel" inputmode="tel" autocomplete="tel" placeholder="98XXXXXXXX" maxlength="16" /></label>
           ${canPick ? '<button type="button" class="gx-btn gx-ghost" id="gx-pick">📇 Contacts मधून निवडा</button>' : ''}
-          <label class="gx-check"><input type="checkbox" id="gx-ok" /> <span>NKs EduOrbit कडून result व अभ्यासाबद्दल संपर्कास पालकांची संमती आहे</span></label>
+          <label class="gx-check"><input type="checkbox" id="gx-ok" checked /> <span>NKs EduOrbit कडून result व अभ्यासाबद्दल संपर्कास पालकांची संमती आहे</span></label>
           <p class="gx-msg" id="gx-msg" role="alert"></p>
-          <button type="button" class="gx-btn gx-big gx-shine" id="gx-save">${forResult ? '🎯 Result बघा' : forLocked ? '▶ पुढे चला' : '📊 Analysis बघा'}</button>
-          ${bot && !_isNative() ? `<a class="gx-btn gx-ghost" id="gx-play" href="https://play.google.com/store/apps/details?id=com.nkseduorbit.student" target="_blank" rel="noopener">📲 App मध्ये उपलब्ध असलेले free tests सोडवा</a>` : ''}
-          ${forResult ? '' : '<button type="button" class="gx-link" id="gx-later">नंतर</button>'}
+          <button type="button" class="gx-btn gx-big gx-shine" id="gx-save">✅ पुढे</button>
+          ${bot ? '<button type="button" class="gx-btn gx-ghost" id="gx-wa-bot">📩 WhatsApp वरून नंबर द्या</button>' : ''}
+          ${canLater ? '<button type="button" class="gx-link" id="gx-later">नंतर</button>' : ''}
         </div>`);
-      const mob = el.querySelector('#gx-mob'), msg = el.querySelector('#gx-msg');
-      if (_state.mob_try) mob.value = _state.mob_try;   // typed inside the test but not saved then (no internet)
-      // WhatsApp: the parent's own message gives the number (and the consent); the result opens at once
-      el.querySelector('#gx-wa-bot')?.addEventListener('click', () => { _waBot(forLocked ? 'OFFER' : 'RESULT'); _close(el); resolve(true); });
+      const $e = s => el.querySelector(s), mob = $e('#gx-mob'), name = $e('#gx-name'), msg = $e('#gx-msg');
+      if (_state.mob_try) mob.value = _state.mob_try;
       _hintOnFocus(mob);
+      setTimeout(() => (name && !name.value ? name : mob).focus(), 250);
       const done = v => { _close(el); resolve(v); };
-      el.querySelector('.gx-close')?.addEventListener('click', () => done(false));
-      el.querySelector('#gx-later')?.addEventListener('click', () => done(false));
-      el.querySelector('#gx-pick')?.addEventListener('click', async () => {
-        try {
-          const [c] = await navigator.contacts.select(['tel'], { multiple: false });
-          const tel = c?.tel?.[0];
-          if (tel) mob.value = tel;
-        } catch { /* cancelled */ }
+      const bad = inp => { inp.classList.remove('gx-bad'); void inp.offsetWidth; inp.classList.add('gx-bad'); };
+      // WhatsApp: the parent's own message gives the number (and the consent)
+      $e('#gx-wa-bot')?.addEventListener('click', () => { _waBot(why === 'locked' ? 'OFFER' : 'RESULT'); done(true); });
+      $e('.gx-close')?.addEventListener('click', () => done(false));
+      $e('#gx-later')?.addEventListener('click', async () => { await _saveState({ mob_later_at: Date.now() }).catch(() => {}); done(false); });
+      $e('#gx-pick')?.addEventListener('click', async () => {
+        try { const [c] = await navigator.contacts.select(['tel'], { multiple: false }); const tel = c?.tel?.[0]; if (tel) mob.value = tel; } catch { /* cancelled */ }
       });
-      el.querySelector('#gx-save').onclick = async () => {
-        if (!el.querySelector('#gx-ok').checked) { msg.textContent = 'पालकांच्या संमतीवर ✓ करा'; return; }
-        msg.style.color = ''; msg.textContent = '⏳ …';
+      $e('#gx-save').onclick = async () => {
+        const n = name ? name.value.trim() : _state.name, m = mob.value.replace(/\D/g, '').slice(-10);
+        if (name && n.length < 2) { msg.textContent = 'विद्यार्थ्याचं नाव लिहा'; bad(name); return; }
+        if (!/^[6-9]\d{9}$/.test(m)) { msg.textContent = 'पालकांचा 10 अंकी mobile नंबर लिहा'; bad(mob); return; }
+        if (!$e('#gx-ok').checked) { msg.textContent = 'पालकांच्या संमतीवर ✓ करा'; return; }
+        $e('#gx-save').disabled = true; msg.style.color = ''; msg.textContent = '⏳ …';
+        if (name && n !== _state.name) {
+          try { await API.startGuestSession({ name: n }); } catch { /* the name still lives on the phone */ }
+          await _saveState({ name: n }).catch(() => {});
+        }
         try {
-          await _saveContact(mob.value);
+          await _saveContact(m);
           _state.has_parent_mobile = true;
           done(true);
         } catch (err) {
-          // No internet / server asleep: never trap the result behind it.
-          if (!navigator.onLine || /fetch|network|timeout|failed/i.test(String(err?.message || ''))) { done(true); return; }
+          // no internet / server asleep: never trap the child behind it — asked again later, already filled in
+          if (!navigator.onLine || /fetch|network|timeout|failed/i.test(String(err?.message || ''))) { await _saveState({ mob_try: m }).catch(() => {}); done(true); return; }
+          $e('#gx-save').disabled = false;
           msg.textContent = err?.message || 'योग्य 10 अंकी नंबर द्या';
-          mob.classList.remove('gx-bad'); void mob.offsetWidth; mob.classList.add('gx-bad');
+          bad(mob);
         }
       };
+      [name, mob].forEach(i => i?.addEventListener('keydown', e => { if (e.key === 'Enter') $e('#gx-save').click(); }));
     });
   }
 
@@ -1125,6 +1065,8 @@ const GUEST = (() => {
     if (!_active || _isNative() || (await _kind()) !== 'regular') return true;
     const k = 'L:' + _lessonKey(subject, chapter);
     if ((_state.lessons || {})[_lessonKey(subject, chapter)]) return true;
+    // owner 2026-12-04: the first lesson free; the next one after the parent's number (the one sheet)
+    if (Object.keys(_state.lessons || {}).length && !_state.has_parent_mobile && !(await contactGate({ why: 'lesson', canLater: false }))) return false;
     if (_todayUsed(k)) { nextTestSheet(); return false; }
     const lessons = { ...(_state.lessons || {}), [_lessonKey(subject, chapter)]: Date.now() };
     const first = !Object.keys(_state.lessons || {}).length;

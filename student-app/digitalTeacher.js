@@ -142,8 +142,12 @@ const DIGITAL_TEACHER = (() => {
   const _save = () => DB.setSetting(KEY, S).catch(() => {});
 
   // a logged-in student (not a free-part visitor, not teacher / parent)
+  // owner 2026-12-04: also a free-part visitor of 4थी / 7वी (the engine's classes) — the teacher gives the first test
   async function isActive() {
-    if (window.GUEST?.isActive?.()) return false;
+    if (window.GUEST?.isActive?.()) {
+      const g = await API.getStudentProfile?.().catch(() => null);
+      return !!window.DT_ENGINE?.examOf?.((g?.assigned_batches || [])[0] || '');
+    }
     if (document.body.classList.contains('teacher-mode') || document.body.classList.contains('parent-mode')) return false;
     const p = await API.getStudentProfile?.().catch(() => null);
     return !!(p && p.student_code && !p.guest);

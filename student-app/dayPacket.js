@@ -14,7 +14,7 @@ const DAY_PACKET = (() => {
 
   async function engineClass() {
     const p = await API.getStudentProfile?.().catch(() => null);
-    if (!p?.student_code) return null;
+    if (!p?.student_code || p.guest) return null;   // free-part visitors have no month record
     const batch = (p.assigned_batches || p.batches || [])[0] || p.batch || '';
     return window.DT_ENGINE?.examOf?.(batch) ? p : null;
   }

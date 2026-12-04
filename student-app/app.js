@@ -3046,6 +3046,8 @@ const APP = (() => {
     const homeEl = $('screen-home');
     const dtOn = !guest && !!window.DIGITAL_TEACHER && !_isTeacherOrParentMode;
     homeEl?.classList.toggle('dt-on', dtOn);
+    // owner 2026-12-04: the free part of 4थी / 7वी has the Digital Teacher too (its own isActive decides; other classes: no)
+    if (guest && window.DIGITAL_TEACHER && !_isTeacherOrParentMode) window.DIGITAL_TEACHER.refresh().catch(() => {});
     if (!guest) {
       window.REFER_EARN?.refresh();
       const oldHome = () => { homeEl?.classList.remove('dt-on'); window.STUDY_PLAN?.refresh(); window.TEACHER_CONNECT?.renderHomeCard(); };
