@@ -5618,3 +5618,5 @@ body.mode-board .bottom-nav #bnav-mode { color: var(--accent, #f0883e); }
 .admit-logo { position: relative; width: 50px; height: 50px; border-radius: 14px; flex-shrink: 0; box-shadow: 0 6px 16px -6px rgba(255, 140, 40, .7); }
 .ob-tag { margin: 4px 0 0; text-align: center; color: #7a8196; font-size: .8rem; font-weight: 600; letter-spacing: .02em; }
 .ob-tag b { color: #e8650f; }
+/* login tabs never cut off (owner's phone, big system font: "Registe…") — a long word goes to a second line */
+.onboarding-screen .ob-role-tab { min-width: 0; padding: 9px 3px; font-size: .76rem; line-height: 1.2; white-space: normal; overflow-wrap: anywhere; }
