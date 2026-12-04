@@ -884,6 +884,10 @@ const APP = (() => {
       const switchBtn = $('pin-lock-switch');
 
       if (!screen) { resolve(true); return; }
+      // Android app (owner 2026-12-04): no PIN on every open — the account is already tied to this phone; the PIN is
+      // asked at the first login, on a new phone and after "Switch account" (Profile). Student, teacher and parent alike.
+      // The website keeps the PIN (a browser can be a shared computer).
+      if (window.Capacitor?.isNativePlatform?.()) { resolve(true); return; }
 
       const displayName = profile.name || profile.teacher_code || profile.parent_code || profile.student_code || 'User';
       if (nameEl)   nameEl.textContent   = displayName;

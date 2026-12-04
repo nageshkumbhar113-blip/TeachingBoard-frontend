@@ -62,6 +62,7 @@ const CORE_ASSETS = [
   './student-app/cardNotify.js',
   './student-app/reportEngine.js',
   './student-app/phoneCheck.js',
+  './student-app/opening.js',
   './student-app/ui.js',
   './student-app/analytics.js',
   './student-app/deepStudy.js',

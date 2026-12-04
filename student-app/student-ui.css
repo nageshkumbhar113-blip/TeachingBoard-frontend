@@ -5599,3 +5599,22 @@ body.mode-board .bottom-nav #bnav-mode { color: var(--accent, #f0883e); }
 .qr-row { display: flex; gap: 10px; justify-content: flex-end; }
 .qr-row button { padding: 10px 18px; border-radius: 12px; border: 1px solid var(--border, #e5e7eb); background: transparent; font: inherit; color: inherit; cursor: pointer; }
 .qr-row .qr-send { background: #ea580c; border-color: #ea580c; color: #fff; font-weight: 700; }
+
+/* ── Login: white page (owner 2026-12-04) — the same options, the dark page made white; the logo in the head ── */
+.onboarding-screen.admit-theme {
+  --bg: #ffffff; --bg1: #ffffff; --card: #ffffff; --surface: #ffffff; --border: #e4e8f0; --bg2: #f6f7fb; --text: #1d2233; --text2: #5d6478;
+  --input-bg: #f8f9fc; --input-border: #dfe4ee;
+  background: radial-gradient(120% 50% at 50% 0%, #fff4ea 0%, #ffffff 55%) !important;
+  color: #1d2233; color-scheme: light;
+}
+.onboarding-screen.admit-theme .onboarding-card { box-shadow: 0 18px 40px -22px rgba(15, 35, 71, .35); }
+.onboarding-screen.admit-theme .onboarding-input { background: #f8f9fc !important; color: #1d2233 !important; }
+.onboarding-screen.admit-theme .onboarding-input:focus { background: #fff !important; }
+.onboarding-screen.admit-theme .onboarding-input::placeholder { color: #9aa1b3; }
+.onboarding-screen.admit-theme .onboarding-skip { color: #5d6478; }
+.onboarding-screen.admit-theme #ob-wa-help { color: #1f9d55; font-weight: 700; text-decoration: none; }
+.onboarding-screen.admit-theme .ob-role-tabs { background: #f1f3f8; }
+.onboarding-screen.admit-theme .hb-link { color: #f6e3a6; }
+.admit-logo { position: relative; width: 50px; height: 50px; border-radius: 14px; flex-shrink: 0; box-shadow: 0 6px 16px -6px rgba(255, 140, 40, .7); }
+.ob-tag { margin: 4px 0 0; text-align: center; color: #7a8196; font-size: .8rem; font-weight: 600; letter-spacing: .02em; }
+.ob-tag b { color: #e8650f; }

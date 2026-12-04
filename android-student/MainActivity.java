@@ -68,6 +68,8 @@ public class MainActivity extends BridgeActivity {
     // only onShowCustomView/onHideCustomView are overridden below.
     WebView webView = getBridge().getWebView();
     if (webView != null) {
+      // ✨ the app's opening plays its sound on its own, without a tap (student-app/opening.js)
+      webView.getSettings().setMediaPlaybackRequiresUserGesture(false);
       webView.setWebChromeClient(new FullscreenWebChromeClient(getBridge()));
     }
   }
