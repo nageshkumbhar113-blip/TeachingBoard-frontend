@@ -6,6 +6,11 @@
 <title>शिक्षकांसाठी NKs EduOrbit</title>
 <meta name="description" content="शिक्षकांचं काम कमी, मुलांचे मार्क जास्त — NKs EduOrbit Teacher आणि Student app ची ओळख." />
 <meta name="robots" content="noindex" />
+<meta property="og:title" content="शिक्षकांसाठी NKs EduOrbit" />
+<meta property="og:description" content="Digital Teacher, 4थी · 7वी शिष्यवृत्ती, प्रगती पत्रक, Rank Board — 3 मिनिटांत पूर्ण माहिती." />
+<meta property="og:image" content="https://nkseduorbit.in/icons/icon-512.png" />
+<meta property="og:url" content="https://nkseduorbit.in/teacher-tour" />
+<meta property="og:type" content="website" />
 <link rel="icon" href="icons/icon-72.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -303,6 +308,51 @@
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
   }
+
+  /* 🆕 new points (owner 2026-12-04): each phone plays its own short story in steps (s1 → s5), 10 s, again and again */
+  .on .s1 { animation: k1 10s infinite both; } .on .s2 { animation: k2 10s infinite both; } .on .s3 { animation: k3 10s infinite both; }
+  .on .s4 { animation: k4 10s infinite both; } .on .s5 { animation: k5 10s infinite both; }
+  .s1, .s2, .s3, .s4, .s5 { opacity: 0; }
+  @keyframes k1 { 0%, 3% { opacity: 0; transform: translateY(8px); } 7%, 94% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+  @keyframes k2 { 0%, 18% { opacity: 0; transform: translateY(8px); } 23%, 94% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+  @keyframes k3 { 0%, 36% { opacity: 0; transform: translateY(8px); } 41%, 94% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+  @keyframes k4 { 0%, 55% { opacity: 0; transform: translateY(8px) scale(.96); } 61%, 94% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+  @keyframes k5 { 0%, 72% { opacity: 0; transform: translateY(8px) scale(.96); } 78%, 94% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+  .on .tap3 { animation: tap3 10s infinite; }
+  @keyframes tap3 { 0%, 30% { transform: none; filter: none; } 33% { transform: scale(.93); filter: brightness(1.12); } 37%, 100% { transform: none; } }
+  .on .tap5 { animation: tap5 10s infinite; }
+  @keyframes tap5 { 0%, 66% { transform: none; filter: none; } 69% { transform: scale(.93); filter: brightness(1.12); } 73%, 100% { transform: none; } }
+  .on .ans { animation: ans 10s infinite; }
+  @keyframes ans { 0%, 47% { border-color: #ece4da; background: #fff; } 51%, 94% { border-color: #138a4b; background: #e4f5ea; } }
+  .new-badge { display: inline-block; font: 800 10.5px var(--display); letter-spacing: .04em; color: #fff; background: linear-gradient(135deg, #ff9a1f, #e8650f); border-radius: 6px; padding: 1px 6px; vertical-align: 2px; margin-left: 6px; }
+  .bub { background: #fff; border-radius: 12px 12px 12px 4px; padding: 7px 10px; max-width: 88%; box-shadow: 0 1px 0 rgba(0,0,0,.05); }
+  .bub.me { justify-self: end; background: #fff0e2; border-radius: 12px 12px 4px 12px; font-weight: 700; color: #b4500c; }
+  .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .tiles div { background: #fff; border-radius: 10px; padding: 8px; text-align: center; font-weight: 700; font-size: 11.5px; box-shadow: 0 1px 0 rgba(0,0,0,.05); }
+  .tiles .hot { background: linear-gradient(135deg, #ff9a1f, #e8650f); color: #fff; grid-column: span 2; }
+  .burst { position: relative; text-align: center; font-family: var(--display); font-weight: 800; font-size: 26px; color: #138a4b; padding: 6px 0 2px; }
+  .burst i { position: absolute; width: 6px; height: 6px; border-radius: 2px; top: 50%; left: 50%; opacity: 0; }
+  .on .burst i { animation: conf 10s infinite; }
+  @keyframes conf { 0%, 74% { opacity: 0; transform: translate(0, 0) rotate(0); } 78% { opacity: 1; } 90% { opacity: 1; transform: translate(var(--x), var(--y)) rotate(200deg); } 96%, 100% { opacity: 0; transform: translate(var(--x), calc(var(--y) + 20px)) rotate(260deg); } }
+  .timer { font-family: var(--display); font-weight: 800; color: #c2341d; }
+  /* progress card (navy, as the real card) */
+  .rc { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 0 rgba(0,0,0,.06); border: 1px solid #cdd7e6; }
+  .rc .hd { background: #0f2347; color: #fff; padding: 8px 10px; display: flex; gap: 8px; align-items: center; }
+  .rc .hd img { width: 22px; height: 22px; border-radius: 6px; }
+  .rc .hd b { font-family: var(--display); font-size: 12.5px; display: block; line-height: 1.1; }
+  .rc .hd small { font-size: 9.5px; color: #b9c6e4; }
+  .rc .sch { background: #e9eef7; color: #0f2347; font-size: 10px; font-weight: 700; padding: 4px 10px; display: flex; justify-content: space-between; }
+  .rc .bd { padding: 8px 10px; display: grid; gap: 6px; }
+  .rc .bars .track i { background: #0f2347; }
+  .rc .bars .bl { grid-template-columns: 52px 1fr 28px; font-size: 10.5px; }
+  .badges { display: flex; gap: 5px; flex-wrap: wrap; }
+  .badges span { background: #e9eef7; color: #0f2347; border-radius: 999px; padding: 1px 8px; font-size: 10px; font-weight: 700; }
+  .toast { background: #17213a; color: #fff; border-radius: 10px; padding: 7px 10px; font-size: 11.5px; text-align: center; font-weight: 600; }
+  .stat3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .stat3 div { background: #fff; border-radius: 10px; padding: 6px 4px; text-align: center; box-shadow: 0 1px 0 rgba(0,0,0,.05); }
+  .stat3 b { display: block; font-family: var(--display); font-size: 16px; line-height: 1.1; }
+  .stat3 small { font-size: 9.5px; color: #6b7286; }
+
 </style>
 </head>
 <body>
@@ -342,7 +392,7 @@
             </div>
             <h1 id="wtitle" aria-label="NKs EduOrbit">NKs EduOrbit</h1>
             <p class="tag a" style="--d:8">शिक्षकांचं काम <em>कमी</em>, मुलांचे मार्क <em>जास्त</em></p>
-            <p class="lead a" style="--d:9">पेपर, तपासणी, मुलांचा सराव, Rank, Videos, निरोप आणि फी — सगळं एका app मध्ये, तुमच्या मोबाईलवर.</p>
+            <p class="lead a" style="--d:9">पेपर, तपासणी, Digital Teacher, प्रगती पत्रक, Rank, Videos, निरोप आणि फी — सगळं एका app मध्ये, तुमच्या मोबाईलवर.</p>
             <div class="a" style="--d:10"><button type="button" class="btn pri" data-go="next" style="font-size:19px;padding:14px 28px">सुरू करा ▶</button></div>
             <p class="hint-keys a" style="--d:11">पुढे जाण्यासाठी <kbd>→</kbd> किंवा <kbd>Space</kbd> · मागे <kbd>←</kbd></p>
           </div>
@@ -450,6 +500,67 @@
         </div>
       </section>
 
+      <!-- 🆕 Digital Teacher (engine) -->
+      <section class="slide" data-id="dteacher" data-icon="🤖" data-title="Digital Teacher" data-sub="🆕 प्रत्येक धड्याचे Test 1–4">
+        <div class="inner grid2">
+          <div class="flow">
+            <div><span class="kicker a">🎓 Student app · Digital Teacher <span class="new-badge">नवीन</span></span>
+            <h2 class="a" style="--d:1">प्रत्येक धड्याचे <em>Test 1–4 आपोआप</em></h2></div>
+            <div class="box prob a" style="--d:2"><div class="bi">😟</div><div><h3>अडचण</h3><p>प्रत्येक धड्यासाठी पुरेसे आणि वेगवेगळे प्रश्न बनवायला वेळ नसतो. तेच प्रश्न परत परत आले की मुलं उत्तरं पाठ करतात.</p></div></div>
+            <div class="box sol a" style="--d:3"><div class="bi">💡</div><div><h3>उपाय</h3>
+              <ul><li>App मधलं <span class="feat">प्रश्न engine</span>: 4थी आणि 7वी च्या प्रत्येक धड्याचे <b>हजारो प्रश्न</b>, परीक्षेतल्या प्रत्येक प्रकाराचे</li>
+              <li>धडा निवडा आणि <span class="feat">Test 1 ते 4</span>: सोपं ते कठीण, वर्गातल्या सगळ्यांना सारखे</li>
+              <li>प्रत्येक प्रश्नाची <b>उकल</b> आणि 30 सेकंदांची <b>युक्ती</b></li>
+              <li>उत्तरावर आवाज, निकालावर 🎆 फटाके. मूल स्वतःहून पुढचा test मागतं</li>
+              <li>मराठी · English · सेमी: मुलाच्या माध्यमात. Internet शिवायही चालतं</li></ul></div></div>
+            <div class="box demo a" style="--d:4"><div class="bi">▶️</div><div><h3>आता पाहू</h3><p>मूल धडा निवडतं → Test 1 → उत्तर → निकाल.</p><div class="acts" data-live="s:course" data-demo="1"></div></div></div>
+          </div>
+          <div class="phone-wrap a" style="--d:3"><div class="phone"><div class="scr">
+            <div class="bar">🤖 Digital Teacher <small>4थी · गणित</small></div>
+            <div class="body">
+              <div class="bub s1">नमस्कार आर्यन! 👋 आज कोणता धडा करूया?</div>
+              <div class="bub me s2">📚 अपूर्णांक · Test 1</div>
+              <div class="row s3" style="display:block"><div class="lbl">प्रश्न 6 / 10</div><b>3/4 + 1/8 = ?</b></div>
+              <div class="opt s3">A · 4/12</div>
+              <div class="s3"><div class="opt ans">B · 7/8 <span class="ok" style="opacity:1">✓</span></div></div>
+              <div class="opt s3">C · 1</div>
+              <div class="row s4" style="display:block;border:1.5px solid #138a4b;background:#e4f5ea">💡 <b>युक्ती:</b> 3/4 = 6/8 → 6/8 + 1/8 = 7/8</div>
+              <div class="row s5" style="display:block;text-align:center">
+                <div class="burst">9 / 10 🎉<i style="--x:-60px;--y:-40px;background:#e53935"></i><i style="--x:55px;--y:-48px;background:#2e9e3e"></i><i style="--x:-30px;--y:-62px;background:#1e6fe0"></i><i style="--x:70px;--y:-10px;background:#f2b01e"></i><i style="--x:-75px;--y:-6px;background:#7b3fe4"></i><i style="--x:20px;--y:-70px;background:#ff7a1a"></i></div>
+                <span class="chip g">Test 2 उघडला ›</span></div>
+            </div>
+          </div></div></div>
+        </div>
+      </section>
+
+      <!-- 🆕 4th / 7th scholarship -->
+      <section class="slide" data-id="exam47" data-icon="🎓" data-title="4थी · 7वी शिष्यवृत्ती" data-sub="🆕 Practice paper · महा-Test">
+        <div class="inner grid2">
+          <div class="flow">
+            <div><span class="kicker a">🎓 शिष्यवृत्ती तयारी <span class="new-badge">नवीन</span></span>
+            <h2 class="a" style="--d:1">परीक्षेसारखा <em>पूर्ण पेपर, रोज</em></h2></div>
+            <div class="box prob a" style="--d:2"><div class="bi">😟</div><div><h3>अडचण</h3><p>परीक्षेच्या pattern चा पूर्ण पेपर रोज देणं, गुण मोजणं आणि rank काढणं हाताने शक्य नसतं.</p></div></div>
+            <div class="box sol a" style="--d:3"><div class="bi">💡</div><div><h3>उपाय</h3>
+              <ul><li>📄 <span class="feat">Practice paper</span>: रोजचा सराव पेपर आणि साप्ताहिक test. Engine परीक्षेच्या pattern चा नवा पेपर बनवतं</li>
+              <li>🏆 <span class="feat">महा-Test</span>: ठरलेल्या वेळी सगळ्यांचा एकच पेपर, लगेच Rank Board</li>
+              <li>📂 सोडवलेले पेपर पुन्हा सोडवता येतात</li>
+              <li>👩‍🏫 Teacher app मध्ये प्रत्येक धड्याचे Test 1–4 तुम्हीही पाहू शकता</li>
+              <li>⚠️ <span class="feat">चूक कळवा</span>: प्रश्न चुकीचा वाटला तर मूल एका टॅपमध्ये कळवतं</li></ul></div></div>
+            <div class="box demo a" style="--d:4"><div class="bi">▶️</div><div><h3>आता पाहू</h3><p>धडा → Practice paper → वेळ सुरू → Rank.</p><div class="acts" data-live="s:course,s:maha" data-demo="1"></div></div></div>
+          </div>
+          <div class="phone-wrap a" style="--d:3"><div class="phone"><div class="scr">
+            <div class="bar">📚 अपूर्णांक <small>4थी शिष्यवृत्ती</small></div>
+            <div class="body">
+              <div class="tiles s1"><div>📝 Test 1</div><div>📝 Test 2</div><div>📝 Test 3</div><div>📝 Test 4</div><div class="hot tap3">📄 Practice paper</div></div>
+              <div class="row s3" style="display:block"><b>गणित · पेपर 1</b><div class="lbl">75 प्रश्न · 150 गुण · ⏱ <span class="timer">89:12</span></div></div>
+              <div class="fillbar s3 loop" style="--x:0"><i></i></div>
+              <div class="row s4" style="display:block"><div class="lbl">प्रश्न 31 / 75</div><b>एका वर्गात 36 मुले आहेत. त्यांपैकी 2/3 मुले सहलीला गेली…</b></div>
+              <div class="row s5" style="display:block;text-align:center;border:1.5px solid #f2b01e;background:#fff8e1">🏆 <b>तुमचा क्रमांक #2</b> <span class="lbl">/ 38 मुलं</span><br><span class="chip g">132 / 150</span></div>
+            </div>
+          </div></div></div>
+        </div>
+      </section>
+
       <!-- 6 · rank board -->
       <section class="slide" data-id="rank" data-icon="🏆" data-title="Rank Board" data-sub="मुलांना प्रेरणा">
         <div class="inner grid2">
@@ -471,6 +582,77 @@
               <div class="row">🎖️ #4 · प्रिया <span class="gr">36/40</span></div>
               <div class="row">🎖️ #5 · वेदांत <span class="gr">35/40</span></div>
               <div class="row pop" style="border:1.5px solid #f2b01e;background:#fff7dc">🏅 <b>Topper Certificate</b><span class="gr chip">📸 Share</span></div>
+            </div>
+          </div></div></div>
+        </div>
+      </section>
+
+      <!-- 🆕 progress card -->
+      <section class="slide" data-id="report" data-icon="📊" data-title="प्रगती पत्रक" data-sub="🆕 आठवड्याचं · महिन्याचं">
+        <div class="inner grid2">
+          <div class="flow">
+            <div><span class="kicker a">📊 पालकांसाठी <span class="new-badge">नवीन</span></span>
+            <h2 class="a" style="--d:1">दर आठवड्याला <em>प्रगती पत्रक</em></h2></div>
+            <div class="box prob a" style="--d:2"><div class="bi">😟</div><div><h3>अडचण</h3><p>पालक विचारतात “आमचं मूल कसं चाललंय?”. उत्तर द्यायला वह्या पाहाव्या लागतात आणि आठवणीवर अवलंबून राहावं लागतं.</p></div></div>
+            <div class="box sol a" style="--d:3"><div class="bi">💡</div><div><h3>उपाय</h3>
+              <ul><li><span class="feat">आठवड्याचं</span> आणि <span class="feat">महिन्याचं</span> पत्रक: tests, अभ्यासाचे दिवस, सरासरी, विषयवार गुण</li>
+              <li>आवडता विषय आणि ताकद, 🏅 badges, कुठे सुधारणा हवी, <b>घरी काय करावं</b>, पुढचं ध्येय</li>
+              <li><b>तुमचं नाव</b>, <b>शाळेचं नाव</b> आणि NKs EduOrbit logo. मुलाच्या माध्यमात (मराठी / English)</li>
+              <li>📤 WhatsApp Status चं चित्र आणि 📄 A4 PDF, एका टॅपमध्ये</li></ul></div></div>
+            <div class="box demo a" style="--d:4"><div class="bi">▶️</div><div><h3>आता पाहू</h3><p>Home › 📊 प्रगती पत्रक → चित्र किंवा PDF.</p></div></div>
+          </div>
+          <div class="phone-wrap a" style="--d:3"><div class="phone"><div class="scr">
+            <div class="bar">📊 प्रगती पत्रक <small>हा आठवडा</small></div>
+            <div class="body">
+              <div class="rc s1">
+                <div class="hd"><img src="icons/icon-72.png" alt="" /><div><b>आर्यन पाटील</b><small>4थी शिष्यवृत्ती · 25 नोव्हें – 1 डिसें</small></div></div>
+                <div class="sch"><span>🏫 जि.प. शाळा, कुडाळ</span><span>👩‍🏫 सौ. देशमुख</span></div>
+                <div class="bd">
+                  <div class="stat3"><div><b>14</b><small>tests</small></div><div><b>6/7</b><small>दिवस</small></div><div><b>78%</b><small>सरासरी</small></div></div>
+                  <div class="bars">
+                    <div class="bl"><span>गणित</span><div class="track"><i style="--w:86%;--d:1"></i></div><b>86%</b></div>
+                    <div class="bl"><span>बुद्धिमत्ता</span><div class="track"><i style="--w:74%;--d:2"></i></div><b>74%</b></div>
+                    <div class="bl"><span>मराठी</span><div class="track"><i style="--w:68%;--d:3"></i></div><b>68%</b></div>
+                  </div>
+                </div>
+              </div>
+              <div class="badges s3"><span>🔥 6 दिवस सलग</span><span>⚡ वेगवान</span><span>🎯 गणितात ताकद</span></div>
+              <div class="row s4" style="display:block;font-size:11px">🏠 <b>घरी:</b> रोज 10 मिनिटं मराठी उतारा वाचन</div>
+              <div class="pbtn tap5">📤 WhatsApp Status चित्र</div>
+              <div class="toast s5">✔ चित्र तयार: 1080 × 1920</div>
+            </div>
+          </div></div></div>
+        </div>
+      </section>
+
+      <!-- 🆕 teacher's weekly class report -->
+      <section class="slide" data-id="classreport" data-icon="📈" data-title="वर्गाचा अहवाल" data-sub="🆕 Teacher app · दर रविवारी">
+        <div class="inner grid2">
+          <div class="flow">
+            <div><span class="kicker a">👩‍🏫 Teacher app <span class="new-badge">नवीन</span></span>
+            <h2 class="a" style="--d:1">रविवारी <em>पूर्ण वर्गाचा अहवाल</em> तयार</h2></div>
+            <div class="box prob a" style="--d:2"><div class="bi">😟</div><div><h3>अडचण</h3><p>कोणी किती सराव केला आणि वर्गात कोणता धडा कच्चा आहे, हे काढायला वेळ नसतो.</p></div></div>
+            <div class="box sol a" style="--d:3"><div class="bi">💡</div><div><h3>उपाय</h3>
+              <ul><li>दर रविवारी वर्गाचा अहवाल: किती मुलांनी tests दिले, सरासरी गुण, प्रत्येक मुलाची ओळ</li>
+              <li><b>वर्गाचे कच्चे धडे</b>: पुढच्या आठवड्यात काय पुन्हा घ्यायचं ते लगेच कळतं</li>
+              <li><span class="feat">📊 सगळ्यांची पत्रकं</span>: पूर्ण वर्गाची प्रगती पत्रकं एका PDF मध्ये, पालक सभेसाठी तयार</li>
+              <li>एका मुलाचं पत्रक हवं असेल तर त्याच्या नावापुढचं बटण</li></ul></div></div>
+            <div class="box demo a" style="--d:4"><div class="bi">▶️</div><div><h3>आता पाहू</h3><p>Weekly report → कच्चे धडे → सगळ्यांची पत्रकं (PDF).</p><div class="acts" data-live="t:students" data-demo="0"></div></div></div>
+          </div>
+          <div class="phone-wrap a" style="--d:3"><div class="phone"><div class="scr">
+            <div class="bar">📈 वर्ग अहवाल <small>4थी · हा आठवडा</small></div>
+            <div class="body">
+              <div class="stat3 s1"><div><b>32</b><small>मुलं</small></div><div><b>27</b><small>tests दिले</small></div><div><b>71%</b><small>सरासरी</small></div></div>
+              <div class="row s2" style="display:block"><div class="lbl">⚠️ वर्गाचे कच्चे धडे</div>
+                <div class="bars" style="margin-top:6px">
+                  <div class="bl"><span>काळ-काम</span><div class="track"><i style="--w:42%;--c:#c2341d;--d:1"></i></div><b>42%</b></div>
+                  <div class="bl"><span>घड्याळ</span><div class="track"><i style="--w:55%;--c:#e8650f;--d:2"></i></div><b>55%</b></div>
+                  <div class="bl"><span>अपूर्णांक</span><div class="track"><i style="--w:81%;--d:3"></i></div><b>81%</b></div>
+                </div></div>
+              <div class="row s3"><span>👦 आर्यन</span><span class="gr chip g">86%</span></div>
+              <div class="row s3"><span>👧 सई</span><span class="gr chip">64%</span></div>
+              <div class="pbtn tap5">📊 सगळ्यांची पत्रकं (PDF)</div>
+              <div class="toast s5">✔ PDF तयार: 32 मुलांची पत्रकं</div>
             </div>
           </div></div></div>
         </div>
@@ -596,7 +778,9 @@
                 <tr style="--d:5"><td>फी</td><td class="old">वही, रोख</td><td class="old">नाही</td><td class="us">✅ Fee, तुमचा UPI, बाकीची यादी</td></tr>
                 <tr style="--d:6"><td>अभ्यासक्रम</td><td class="old">—</td><td class="old">बहुतेक English / CBSE</td><td class="us">✅ महाराष्ट्र बोर्ड · मराठी, Semi, English · शिष्यवृत्ती, NMMS</td></tr>
                 <tr style="--d:7"><td>वर्गात</td><td class="old">फळा</td><td class="old">क्वचित</td><td class="us">✅ Board Mode आणि Pen</td></tr>
-                <tr style="--d:8"><td>मदत</td><td class="old">—</td><td class="old">ईमेल / ticket</td><td class="us">✅ थेट call · 8390484545</td></tr>
+                <tr style="--d:8"><td>प्रश्न आणि पेपर</td><td class="old">हाताने बनवा</td><td class="old">ठरलेले थोडे प्रश्न</td><td class="us">✅ प्रश्न engine: प्रत्येक धड्याचे हजारो, परीक्षेच्या pattern चा पूर्ण पेपर</td></tr>
+                <tr style="--d:9"><td>पालकांना अहवाल</td><td class="old">तोंडी</td><td class="old">बहुतेकदा नाही</td><td class="us">✅ आठवड्याचं / महिन्याचं प्रगती पत्रक, PDF आणि Status चित्र</td></tr>
+                <tr style="--d:10"><td>मदत</td><td class="old">—</td><td class="old">ईमेल / ticket</td><td class="us">✅ थेट call · 8390484545</td></tr>
               </tbody>
             </table>
           </div>
@@ -616,7 +800,8 @@
             <div class="bc a" style="--d:5"><div class="em">🎬</div><div><h3>तुमचे Videos</h3><p>तुमच्या मुलांपर्यंत, योग्य धड्याजवळ</p></div></div>
             <div class="bc a" style="--d:6"><div class="em">🔔</div><div><h3>एका क्लिकवर निरोप</h3><p>मुलांना आणि पालकांना</p></div></div>
             <div class="bc a" style="--d:7"><div class="em">💰</div><div><h3>फी वसुली सोपी</h3><p>तुमच्या UPI वर, बाकीची यादी समोर</p></div></div>
-            <div class="bc a" style="--d:8"><div class="em">🤝</div><div><h3>पालकांचा विश्वास</h3><p>प्रगती आकड्यांमध्ये दाखवा</p></div></div>
+            <div class="bc a" style="--d:8"><div class="em">🤝</div><div><h3>पालकांचा विश्वास</h3><p>दर आठवड्याला प्रगती पत्रक, तुमच्या नावाने</p></div></div>
+            <div class="bc a" style="--d:9"><div class="em">🤖</div><div><h3>Digital Teacher</h3><p>4थी आणि 7वी: प्रत्येक धड्याचे Test 1–4 आपोआप</p></div></div>
           </div>
         </div>
       </section>
