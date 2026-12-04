@@ -4,8 +4,8 @@ echo  Nks EduOrbit â€” STUDENT APK Build
 echo ========================================
 
 :: â”€â”€ Version â€” update BOTH values for every release â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-set VERSION=9.1.2
-set VERSION_CODE=194
+set VERSION=10.0.0
+set VERSION_CODE=200
 :: â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 :: [PRE] Stale .bak cleanup
@@ -48,6 +48,8 @@ copy /Y android-student\MainActivity.java android\app\src\main\java\com\nkseduor
 copy /Y android-student\InstallReferrerPlugin.java android\app\src\main\java\com\nkseduorbit\student\InstallReferrerPlugin.java >nul 2>&1
 copy /Y android-student\PhoneHintPlugin.java android\app\src\main\java\com\nkseduorbit\student\PhoneHintPlugin.java >nul 2>&1
 copy /Y android-student\InAppReviewPlugin.java android\app\src\main\java\com\nkseduorbit\student\InAppReviewPlugin.java >nul 2>&1
+copy /Y android-student\CardNotifyPlugin.java android\app\src\main\java\com\nkseduorbit\student\CardNotifyPlugin.java >nul 2>&1
+copy /Y android-student\CardNotifyReceiver.java android\app\src\main\java\com\nkseduorbit\student\CardNotifyReceiver.java >nul 2>&1
 :: Play Install Referrer dependency (build.gradle is gitignored, so it is ensured here)
 node tools/ensure-install-referrer.mjs
 if errorlevel 1 ( echo ERROR: install referrer dependency patch failed & pause & exit /b 1 )

@@ -39,6 +39,8 @@ public class MainActivity extends BridgeActivity {
     registerPlugin(PhoneHintPlugin.class);
     // Google Play In-App Review (stars + comment straight to the Play listing) after a good result
     registerPlugin(InAppReviewPlugin.class);
+    // 🔔 local notifications with a picture card (the phone rings itself — no server)
+    registerPlugin(CardNotifyPlugin.class);
 
     super.onCreate(savedInstanceState);
     // chrome://inspect remote debugging only in debug builds. On a release
