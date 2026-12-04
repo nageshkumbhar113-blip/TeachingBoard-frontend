@@ -21,7 +21,7 @@ a { color: inherit; }
 main { padding: 12px var(--pad) calc(96px + env(safe-area-inset-bottom, 0px)); max-width: 760px; margin: 0 auto; }
 
 /* bottom nav */
-.nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; background: #fff; border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(4, 1fr); padding-bottom: env(safe-area-inset-bottom, 0px); }
+.nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; background: #fff; border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(5, 1fr); padding-bottom: env(safe-area-inset-bottom, 0px); }
 .nav button { background: none; border: 0; padding: 8px 4px 10px; display: grid; justify-items: center; gap: 2px; font-size: .78rem; color: var(--muted); font-weight: 600; position: relative; }
 .nav button b { font-size: 1.35rem; line-height: 1.1; }
 .nav button.on { color: var(--brand); }

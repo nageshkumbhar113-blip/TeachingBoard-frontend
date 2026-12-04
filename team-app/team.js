@@ -121,7 +121,7 @@ const _ORD = { 1: '1ली', 2: '2री', 3: '3री', 4: '4थी' };
       <main id="main">${inner}</main>
       <button type="button" class="fab" id="fab" aria-label="नवीन पालक / विद्यार्थी">＋</button>
       <nav class="nav" aria-label="मेनू">
-        ${[['home', '🏠', 'आज'], ['search', '🔍', 'शोध'], ['q', '❓', 'प्रश्न'], ['my', '📊', 'माझं']].map(([k, i, t]) => `<button type="button" data-tab="${k}" class="${tab === k ? 'on' : ''}"><b>${i}</b>${t}${k === 'q' && qCount ? `<span class="dot">${qCount}</span>` : ''}</button>`).join('')}
+        ${[['home', '🏠', 'आज'], ['all', '👥', 'सगळे'], ['search', '🔍', 'शोध'], ['q', '❓', 'प्रश्न'], ['my', '📊', 'माझं']].map(([k, i, t]) => `<button type="button" data-tab="${k}" class="${tab === k ? 'on' : ''}"><b>${i}</b>${t}${k === 'q' && qCount ? `<span class="dot">${qCount}</span>` : ''}</button>`).join('')}
       </nav>`;
     app.querySelectorAll('.nav [data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; queue = null; route(); });
     $('fab').onclick = addSheet;
@@ -132,6 +132,7 @@ const _ORD = { 1: '1ली', 2: '2री', 3: '3री', 4: '4थी' };
     if (!tok) return showLogin();
     try {
       if (tab === 'home') return await home();
+      if (tab === 'all') return await allList();
       if (tab === 'search') return search();
       if (tab === 'q') return await questions();
       if (tab === 'my') return await mine();
@@ -155,8 +156,7 @@ const _ORD = { 1: '1ली', 2: '2री', 3: '3री', 4: '4थी' };
     desk = d; ls.set('nks_team_desk', JSON.stringify(d));
     if (tab === 'home' && !queue) drawHome(d, false);
     setTimeout(setupPush, 2000);   // after the screen settles (asking at once crashes some Android phones)
-    // fresh numbers every minute while the home screen is open (a new family, a callback coming due)
-    deskTimer = setInterval(() => { if (tab === 'home' && !queue && !document.querySelector('.sheet-bg') && document.querySelector('.dk-home')) home().catch(() => {}); }, 60e3);
+    // owner 2026-12-04: no refresh every minute — the day's list is made at night (🔄 on top reads it again)
   }
   function drawHome(d, stale) {
     qCount = d.q || 0;
@@ -184,12 +184,14 @@ const _ORD = { 1: '1ली', 2: '2री', 3: '3री', 4: '4थी' };
       </div>
       <div class="h2">माझं आज</div>
       <div class="dk-kpi"><span><b>${t.calls || 0}</b>📞 call</span><span><b>${t.talk || 0}</b>✅ बोलणं</span><span><b>${t.paying || 0}</b>💳 करणार</span><span><b>${t.paid || 0}</b>✅ pay</span></div>
-      <p class="mt" style="margin:8px 2px">एकूण कुटुंबं <b>${tot.all || 0}</b> · संपर्क झाले <b>${tot.touched || 0}</b> · बाकी <b>${tot.left || 0}</b> · paid <b>${tot.paid || 0}</b></p>
+      ${tot.packetAt ? `<button type="button" class="dk-today" data-go="all"><span class="dk-top"><span>📋 एकूण बाकी काम</span><b>${tot.left || 0}</b></span><span class="dk-next">${tot.prev != null ? `काल ${tot.prev} · ` : ''}रात्री ${hm(tot.packetAt)} ची यादी · 👥 सगळे पाहा</span></button>`
+        : `<p class="mt" style="margin:8px 2px">एकूण कुटुंबं <b>${tot.all || 0}</b> · संपर्क झाले <b>${tot.touched || 0}</b> · बाकी <b>${tot.left || 0}</b> · paid <b>${tot.paid || 0}</b></p>`}
     </div>`, 'आजचं काम', stale ? '⏳ ताजे आकडे येत आहेत…' : (me ? '👤 ' + me.name : ''));
     app.querySelectorAll('.dk-home [data-gid]').forEach(b => b.onclick = () => { queue = null; openCard(b.dataset.gid); });
     app.querySelectorAll('.dk-home [data-go]').forEach(b => b.onclick = async () => {
       const g = b.dataset.go;
       if (g === 'list') return dayList();
+      if (g === 'all') { tab = 'all'; return route(); }
       if (g === 'q') { tab = 'q'; return route(); }
       if (g === 'mt') return mtQueue();
       if (g === 'teacher') return teacherList();
@@ -619,14 +621,74 @@ const _ORD = { 1: '1ली', 2: '2री', 3: '3री', 4: '4थी' };
     };
   }
 
+  // ═══════════ 👥 सगळे (owner 2026-12-04): the team's whole work, from the night's packet, kept on the phone ═══════════
+  // One call a day (GET /crm/desk/packet); ✅ संपर्क झाला removes a family here at once. Paid / नको never come.
+  const istDay = () => new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 10);
+  async function packet(force) {
+    let k = null; try { k = JSON.parse(ls.get('nks_team_packet') || 'null'); } catch { /* none */ }
+    if (!force && k && k.day === istDay()) return k;
+    const p = await crm('/crm/desk/packet');
+    try { ls.set('nks_team_packet', JSON.stringify(p)); } catch { /* full: kept for this session only */ }
+    return p;
+  }
+  const savePacket = p => { try { ls.set('nks_team_packet', JSON.stringify(p)); } catch {} };
+  const dt = ms => ms ? new Date(ms).toLocaleString('mr-IN-u-nu-latn', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }) : '—';
+  const RES = { talk: '✅ बोललो', paying: '💳 करणार', noanswer: '📵 उचलला नाही', later: '⏰ नंतर', no: '❌ नको' };
+  const poolFind = (pool, q) => { const d = q.replace(/\D/g, ''), t = q.toLowerCase(); return pool.filter(x => (d.length >= 3 && x.m.includes(d)) || (t && String(x.n).toLowerCase().includes(t))); };
+  function poolCard(x) {
+    return `<div class="box pc" data-g="${esc(x.g)}" style="margin-bottom:8px">
+      <div style="display:flex;gap:6px;align-items:center"><b>${esc(x.n || 'नाव नाही')}</b><small class="mt">${esc(x.c || '')}</small>${x.k ? `<span class="pill offer" style="margin-left:auto">${esc(x.k)}</span>` : ''}</div>
+      <p class="mt" style="margin:2px 0">📱 ${esc(x.m)} · आलं: ${dt(x.a)}${x.s ? ' · ' + esc(x.s) : ''} · 📝 ${x.t || 0} tests</p>
+      <p class="mt" style="margin:2px 0">${x.l ? `शेवटचा संपर्क: ${esc(x.l[0])} · ${esc(RES[x.l[1]] || x.l[1])} · ${ago(x.l[2])}` : 'अजून संपर्क नाही'}${x.w ? ' · ' + esc(x.w) : ''}</p>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">
+        <a class="btn" href="tel:+91${esc(x.m)}">📞 Call</a><a class="btn" href="https://wa.me/91${esc(x.m)}" target="_blank" rel="noopener">💬 WhatsApp</a>
+        <button type="button" class="btn" data-card="${esc(x.g)}">📋 माहिती</button><button type="button" class="btn pri" data-done="${esc(x.g)}">✅ संपर्क झाला</button></div></div>`;
+  }
+  function wirePool(box) {
+    box.querySelectorAll('[data-card]').forEach(b => b.onclick = () => { queue = null; openCard(b.dataset.card); });
+    box.querySelectorAll('[data-done]').forEach(b => b.onclick = async () => {
+      b.disabled = true;
+      try {
+        await crm('/crm/desk/outcome/' + b.dataset.done, { result: 'talk', reason: 'संपर्क झाला' });
+        const p = await packet(); p.pool = p.pool.filter(x => x.g !== b.dataset.done); p.n = p.pool.length; savePacket(p);
+        b.closest('.pc')?.remove(); toast('✅ संपर्क झाला — यादीतून कमी झालं');
+      } catch (e) { b.disabled = false; toast(e.message, true); }
+    });
+  }
+  let allF = 'all', allN = 60;
+  async function allList(force) {
+    shell('<p class="empty">⏳</p>', '👥 सगळे');
+    let p; try { p = await packet(force); } catch (e) { return shell(`<p class="empty">⚠️ ${esc(e.message)}</p>`, '👥 सगळे'); }
+    const t0 = new Date(istDay() + 'T00:00:00+05:30').getTime() - 864e5;
+    const F = { all: ['सगळे', () => true], new: ['कालपासून आलेले', x => x.a >= t0], none: ['संपर्क नाही', x => !x.l], due: ['आज काम', x => !!x.k] };
+    const draw = () => {
+      const q = ($('a-q')?.value || '').trim();
+      let rows = (q.length >= 2 ? poolFind(p.pool, q) : p.pool).filter(F[allF][1]);
+      $('a-rows').innerHTML = rows.slice(0, allN).map(poolCard).join('') + (rows.length > allN ? `<button type="button" class="btn" id="a-more" style="width:100%">आणखी ${Math.min(60, rows.length - allN)} दाखवा (एकूण ${rows.length})</button>` : rows.length ? '' : '<p class="empty">कोणी नाही</p>');
+      wirePool($('a-rows'));
+      $('a-more')?.addEventListener('click', () => { allN += 60; draw(); });
+    };
+    shell(`<input class="in" id="a-q" type="search" placeholder="🔍 नाव किंवा नंबर">
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin:8px 0">${Object.entries(F).map(([k, v]) => `<button type="button" class="btn${allF === k ? ' pri' : ''}" data-f="${k}">${v[0]}</button>`).join('')}</div>
+      <div id="a-rows"></div>`, '👥 सगळे', `एकूण बाकी ${p.pool.length}${p.prev != null ? ' · काल ' + p.prev : ''} · रात्री ${hm(p.at)}`);
+    app.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { allF = b.dataset.f; allN = 60; allList(); });
+    let tm; $('a-q').oninput = () => { clearTimeout(tm); tm = setTimeout(() => { allN = 60; draw(); }, 250); };
+    draw();
+  }
+
   // 🔍 search
   function search() {
     shell(`<input class="in" id="s-q" type="search" placeholder="🔍 नाव किंवा नंबर" autofocus><div id="s-rows" style="margin-top:10px"></div>`, 'शोध');
     let t; $('s-q').oninput = e => { clearTimeout(t); t = setTimeout(async () => {
       const q = e.target.value.trim(); if (q.length < 2) { $('s-rows').innerHTML = ''; return; }
-      const rows = await crm(`/crm/list?list=all&q=${encodeURIComponent(q)}`).catch(() => []);
-      $('s-rows').innerHTML = rows.length ? rowsHtml(rows) : '<p class="empty">कोणी सापडलं नाही</p>';
-      wireRows($('s-rows'));
+      // owner 2026-12-04: the phone's list first (no server), then the server for anyone not on it (paid, new…)
+      const local = poolFind((await packet().catch(() => null))?.pool || [], q).slice(0, 20);
+      $('s-rows').innerHTML = (local.length ? `<div class="h2">📱 माझ्या यादीत</div>${local.map(poolCard).join('')}` : '') + '<p class="empty" id="s-more">⏳ server वर शोधत आहे…</p>';
+      wirePool($('s-rows'));
+      const rows = (await crm(`/crm/list?list=all&q=${encodeURIComponent(q)}`).catch(() => [])).filter(r => !local.some(l => l.g === r.gid));
+      if (!$('s-more')) return;
+      $('s-more').outerHTML = rows.length ? `<div class="h2">🌐 server वर</div><div id="s-srv">${rowsHtml(rows)}</div>` : (local.length ? '' : '<p class="empty">कोणी सापडलं नाही</p>');
+      if ($('s-srv')) wireRows($('s-srv'));
     }, 350); };
   }
   function rowsHtml(rows) {
