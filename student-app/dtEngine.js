@@ -706,6 +706,7 @@ const DT_ENGINE = (() => {
     const home = document.getElementById('screen-home');
     if (!home) return;
     if (!C) { const p = (await API.getStudentProfile?.().catch(() => null)) || (await DB.getSetting('student_profile', null).catch(() => null)); if (!(await context(p))) { document.getElementById('dt-home-cards')?.remove(); return; } }
+    { const rb = document.getElementById('btn-report'); if (rb) { rb.classList.remove('hidden'); rb.textContent = T('📊 प्रगती पत्रक', '📊 Progress card'); } }   // 📊 the progress card (reportEngine.js)
     // 🗂️ the same "आजचे काम" as in the Digital Teacher, in the महा-Test row's card design; the first one "▶ आत्ता हे करा"
     const prof = await API.getStudentProfile().catch(() => null);
     let tasks = await todayTasks(prof);

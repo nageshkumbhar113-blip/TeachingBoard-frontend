@@ -81,6 +81,8 @@ const TEACHER_REPORT = (() => {
           ${classes.length > 1 ? `<select id="trp-cls" class="td-modal-select"><option value="">सगळे वर्ग</option>${classes.map(c => `<option ${c === cls ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select>` : ''}
           <span class="trp-week"><button type="button" id="trp-prev" ${idx ? '' : 'disabled'} aria-label="मागचा आठवडा">‹</button><b>${wLabel(w)}</b><button type="button" id="trp-next" ${idx < R.length - 1 ? '' : 'disabled'} aria-label="पुढचा आठवडा">›</button></span>
           <button type="button" class="td-send-notif-btn" id="trp-pdf">📄 PDF</button>
+          <button type="button" class="td-send-notif-btn" id="trp-cards">📊 सगळ्यांची पत्रके</button>
+          <button type="button" class="td-send-notif-btn" id="trp-mcards">🗓️ महिन्याची पत्रके</button>
         </div></div>
       <div class="trp-kpis">
         <div class="trp-kpi"><b>${took.length}/${S.length}</b><small>मुलांनी test दिली</small></div>
@@ -214,10 +216,10 @@ const TEACHER_REPORT = (() => {
       <h3>🔴 कमकुवत</h3>${weak.map(([k, p]) => `<div class="trp-lesson"><span>${esc(k.split('|')[1])} <small class="trp-dim">${esc(k.split('|')[0])}</small></span><div class="trp-bar"><i style="width:${p}%;background:${colH(p)}"></i></div><span class="trp-pct" style="color:${colH(p)}">${p}%</span></div>`).join('') || '<p class="trp-dim">70% खाली कोणताही धडा नाही 👍</p>'}
       ${types.length ? `<p class="trp-dim">सर्वात जास्त चुकणारे प्रकार: ${types.map(t => `"${esc(t[0])}" (${t[1]}%)`).join(', ')}</p>` : ''}
       <h3>🟢 पक्के (70%+)</h3>${strong.map(([k, p]) => `<div class="trp-lesson"><span>${esc(k.split('|')[1])}</span><div class="trp-bar"><i style="width:${p}%;background:${colH(p)}"></i></div><span class="trp-pct" style="color:${colH(p)}">${p}%</span></div>`).join('') || '<p class="trp-dim">अजून कोणताही धडा 70% वर नाही.</p>'}
-      <div class="trp-row" style="margin-top:12px"><button type="button" class="td-send-notif-btn" data-remind="${esc(code)}">🔔 पालकांना आठवण</button></div></div>`;
+      <div class="trp-row" style="margin-top:12px"><button type="button" class="td-send-notif-btn" data-remind="${esc(code)}">🔔 पालकांना आठवण</button><button type="button" class="td-send-notif-btn" data-card="week">📊 आठवड्याचे पत्रक</button><button type="button" class="td-send-notif-btn" data-card="month">🗓️ महिन्याचे पत्रक</button></div></div>`;
     document.body.appendChild(ov);
     const close = () => ov.remove();
-    ov.addEventListener('click', e => { if (e.target === ov || e.target.closest('[data-close]')) close(); const r = e.target.closest('[data-remind]'); if (r) remind([r.dataset.remind], r); });
+    ov.addEventListener('click', e => { if (e.target === ov || e.target.closest('[data-close]')) close(); const r = e.target.closest('[data-remind]'); if (r) remind([r.dataset.remind], r); const c = e.target.closest('[data-card]'); if (c) cardsPdf(c.dataset.card, [code], c); });
   }
 
   async function remind(codes, btn) {
@@ -239,11 +241,37 @@ const TEACHER_REPORT = (() => {
     pane.querySelector('#trp-sort')?.addEventListener('change', e => { sort = e.target.value; render(); });
     pane.querySelector('#trp-weak')?.addEventListener('change', e => { onlyWeak = e.target.checked; render(); });
     pane.querySelector('#trp-pdf')?.addEventListener('click', e => pdf(e.currentTarget));
+    pane.querySelector('#trp-cards')?.addEventListener('click', e => cardsPdf('week', people().map(s => s.code), e.currentTarget));
+    pane.querySelector('#trp-mcards')?.addEventListener('click', e => cardsPdf('month', people().map(s => s.code), e.currentTarget));
     pane.querySelector('#trp-remind')?.addEventListener('click', e => remind(people().filter(s => !s.tests).map(s => s.code), e.currentTarget));
     pane.querySelectorAll('[data-sub]').forEach(b => b.addEventListener('click', () => { sub = b.dataset.sub; openK = ''; render(); }));
     pane.querySelectorAll('.trp-lesson[data-k]').forEach(b => b.addEventListener('click', () => { openK = openK === b.dataset.k ? '' : b.dataset.k; render(); }));
     pane.querySelectorAll('[data-mk]').forEach(b => b.addEventListener('click', () => { const x = pane.querySelector('#trp-mk' + b.dataset.mk); if (x) x.hidden = !x.hidden; }));
     pane.querySelectorAll('[data-st]').forEach(b => b.addEventListener('click', () => openStudent(b.dataset.st)));
+  }
+
+  // 📊 progress cards (reportEngine.js) — one A4 page a student, made on the teacher's phone (owner 2026-12-04).
+  // week = the week shown; month = the weeks of that week's month. Each card in the child's medium.
+  async function cardsPdf(kind, codes, btn) {
+    if (!codes.length || !window.REPORT_ENGINE) return;
+    const old = btn?.textContent; if (btn) { btn.disabled = true; btn.textContent = '⏳ …'; }
+    try {
+      const w = R[idx], mon = String(w.week || '').slice(0, 7);
+      const weeks = kind === 'month' ? R.filter(x => String(x.week || '').slice(0, 7) === mon) : [w];
+      const tp = await API.getTeacherProfile?.().catch(() => null);
+      const M = ['जानेवारी', 'फेब्रुवारी', 'मार्च', 'एप्रिल', 'मे', 'जून', 'जुलै', 'ऑगस्ट', 'सप्टेंबर', 'ऑक्टोबर', 'नोव्हेंबर', 'डिसेंबर'], ME = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+      const cards = [];
+      for (const code of codes) {
+        const s = find(w, code) || weeks.map(x => find(x, code)).find(Boolean);
+        const L = /english/i.test((s?.batches || []).join(' ')) && !/semi|सेमी/i.test((s?.batches || []).join(' ')) ? 'en' : 'mr';
+        const lbl = kind === 'month' ? `${(L === 'en' ? ME : M)[+mon.slice(5, 7) - 1]} ${mon.slice(0, 4)}` : wLabel(w);
+        const r = REPORT_ENGINE.fromSummary(weeks, code, { kind, label: lbl, L, teacher: tp?.name || '', school: tp?.institute_name || tp?.school_name || '' });
+        if (r) cards.push(REPORT_ENGINE.html(r.d, r.who));
+      }
+      if (!cards.length) return APP.toast('या कालावधीत पत्रक नाही', 'info');
+      await REPORT_ENGINE.pdf(cards, `progress-cards_${kind}_${kind === 'month' ? mon : w.week}.pdf`);
+    } catch (err) { APP.toast(err?.message || 'PDF झाली नाही', 'error'); }
+    finally { if (btn) { btn.disabled = false; btn.textContent = old; } }
   }
 
   // 📄 small PDF: the same report, plain (no buttons), pictured page by page, JPEG — a few hundred KB

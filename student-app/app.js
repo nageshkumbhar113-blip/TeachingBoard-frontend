@@ -2485,6 +2485,7 @@ const APP = (() => {
       openAdminApp();
     });
 
+    $('btn-report')?.addEventListener('click', () => window.REPORT_ENGINE?.open?.('week'));   // 📊 प्रगती पत्रक (4थी / 7वी)
     $('btn-analytics')?.addEventListener('click', () => {
       window.ANALYTICS?.open();
     });

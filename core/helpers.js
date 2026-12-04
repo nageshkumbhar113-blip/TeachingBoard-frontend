@@ -171,6 +171,7 @@ const API = (() => {
       // locks on time even offline; server_seen = latest server clock seen (a phone clock turned back
       // does not reopen it).
       free_until: String(user.free_until || '').trim(),
+      school_name: String(user.school_name || '').trim(),   // 📊 the progress card (2026-12-04)
       server_seen: (() => { const a = Date.parse(user.server_time || '') || 0; return new Date(Math.max(a, Date.now())).toISOString(); })(),
       // Free-part visitor (no login): see startGuestSession / student-app/guest.js.
       guest: user.guest === true,
