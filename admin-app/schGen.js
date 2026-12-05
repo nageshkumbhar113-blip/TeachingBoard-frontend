@@ -598,7 +598,7 @@
     const sh = R.pick(Object.keys(SOL)), [p1, p2] = R.shuffle(['कडा', 'पृष्ठे', 'शिरोबिंदू']).slice(0, 2), a = SOL[sh][p1], b = SOL[sh][p2], sum = R.r() < 0.5;
     const ans = sum ? a + b : Math.abs(a - b);
     return mk(R, { q: ln(`${sh === 'घन' ? 'घनाच्या' : 'इष्टिकाचितीच्या'} ${p1} आणि ${p2} यांची ${sum ? 'बेरीज' : 'वजाबाकी (फरक)'} किती?`, `What is the ${sum ? 'sum' : 'difference'} of the number of ${SOL_W[p1]} and ${SOL_W[p2]} of a ${SOL_W[sh]}?`), a: ans, w: [20, 18, 14, 6, 4, 2, 26].filter(x => x !== ans),
-      steps: [ln('घन व इष्टिकाचिती: पृष्ठे 6, कडा 12, शिरोबिंदू 8', 'Cube and cuboid: 6 faces, 12 edges, 8 vertices'), `${a} ${sum ? '+' : '−'} ${b} = ${ans}`] });
+      steps: [ln('घन व इष्टिकाचिती: पृष्ठे 6, कडा 12, शिरोबिंदू 8', 'Cube and cuboid: 6 faces, 12 edges, 8 vertices'), `${sum ? a : Math.max(a, b)} ${sum ? '+' : '−'} ${sum ? b : Math.min(a, b)} = ${ans}`] });
   } };
 
   T.circle = { name: 'वर्तुळ: त्रिज्या, व्यास, जीवा', gen(R) {
@@ -693,7 +693,7 @@
     const how = same ? ln(`${tt(turns[0])} ${turns.length === 1 ? 'एकदा' : W[turns.length] + ' वेळा'} वळला`, `turns ${tt(turns[0])} ${turns.length === 1 ? 'once' : ['', '', 'twice', 'three times'][turns.length]}`) : ln(turns.map((tn, i) => (i ? 'नंतर ' : 'आधी ') + tt(tn)).join(', ') + ' वळला', 'turns ' + turns.map((tn, i) => (i ? 'then ' : 'first ') + tt(tn)).join(', '));
     const hand = l >= 2 && R.r() < 0.5, ans = hand ? (f + 2) % 8 : f;
     return mk(R, { q: ln(`${who} ${DIR[s]} दिशेकडे तोंड करून उभा आहे. तो ${how}. तर आता ${hand ? 'त्याच्या उजव्या हाताकडे कोणती दिशा असेल?' : 'त्याचे तोंड कोणत्या दिशेला असेल?'}`, `${who} is standing facing ${DIR_EN[s]}. He ${how}. ${hand ? 'Which direction is now on his right hand?' : 'Which direction is he facing now?'}`), a: DR[ans], w: [DR[(ans + 4) % 8], DR[(ans + 2) % 8], DR[(ans + 6) % 8], DR[(ans + 1) % 8]],
-      steps: [ln('उजवीकडे = घड्याळाच्या दिशेने, काटकोन = 90°', 'Right = clockwise, right angle = 90°'), ln(`शेवटी तोंड ${DIR[f]} कडे`, `In the end he faces ${DIR_EN[f]}`), hand ? ln(`उजवा हात = तोंडापासून 90° उजवीकडे → ${DIR[ans]}`, `Right hand = 90° to the right of the face → ${DIR_EN[ans]}`) : ln(`उत्तर: ${DIR[ans]}`, `Answer: ${DIR_EN[ans]}`)], sfig: sfCompass(DR, s, f, hand ? ans : null) });
+      steps: [ln('उजवीकडे वळणे = घड्याळाच्या दिशेने, डावीकडे वळणे = घड्याळाच्या उलट दिशेने; काटकोन = 90°', 'Turning right = clockwise, turning left = anticlockwise; a right angle = 90°'), ln(`शेवटी तोंड ${DIR[f]} कडे`, `In the end he faces ${DIR_EN[f]}`), hand ? ln(`उजवा हात = तोंडापासून 90° उजवीकडे → ${DIR[ans]}`, `Right hand = 90° to the right of the face → ${DIR_EN[ans]}`) : ln(`उत्तर: ${DIR[ans]}`, `Answer: ${DIR_EN[ans]}`)], sfig: sfCompass(DR, s, f, hand ? ans : null) });
   } };
 
   T.distance = { name: 'दिशा: अंतर', gen(R) {
@@ -1459,7 +1459,7 @@
     unitMul: [[null, 'युक्ती: लीटरचे मिली (× 1000) किंवा कि.ग्रॅ.चे ग्रॅ. करा, मग गुणाकार/भागाकार', 'Trick: change litres to ml (× 1000) or kg to g, then multiply/divide']],
     prefix: [[null, 'युक्ती: किलो-हेक्टो-डेका-मूळ-डेसि-सेंटि-मिलि: प्रत्येक पायरीला 10 पट', 'Trick: kilo-hecto-deca-base-deci-centi-milli: 10 times at each step']],
     thick: [[null, 'युक्ती: वस्तूंची संख्या × एकाची जाडी; 10 मिमी = 1 सेमी', 'Trick: number of items × thickness of one; 10 mm = 1 cm']],
-    divisors: [[null, 'युक्ती: विभाजक जोडीने येतात (1 × 36, 2 × 18, …) — √ पर्यंतच तपासा', 'Trick: divisors come in pairs (1 × 36, 2 × 18, …) — check only up to the square root']],
+    divisors: [[null, 'युक्ती: विभाजक जोडीने येतात (उदा. 36: 1 × 36, 2 × 18, 3 × 12, 4 × 9, 6 × 6) — √ पर्यंतच तपासा', 'Trick: divisors come in pairs (e.g. 36: 1 × 36, 2 × 18, 3 × 12, 4 × 9, 6 × 6) — check only up to the square root']],
     divisible: [[null, 'युक्ती: 3 व 9 → अंकांची बेरीज; 4 → शेवटचे दोन अंक; 6 → 2 व 3 दोन्ही', 'Trick: 3 and 9 → digit sum; 4 → last two digits; 6 → both 2 and 3']],
     multNth: [[null, 'युक्ती: k च्या पटीत n वी संख्या = k × n; सम पटीत = 2k × n', 'Trick: n-th multiple of k = k × n; n-th even multiple = 2k × n']],
     primePair: [[null, 'युक्ती: जोडमूळ = फरक 2 असलेल्या मूळ संख्या; सहमूळ = म.सा.वि. 1 (दोन्ही सम कधीच नाहीत)', 'Trick: twin primes = primes 2 apart; co-primes = H.C.F. 1 (never both even)']],

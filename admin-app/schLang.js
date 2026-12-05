@@ -566,7 +566,7 @@
   def('enGroup', 'Complete the group / odd one out', (R, L) => {
     const i = R.ri(0, CAT_EN.length - 1), [nm, items] = CAT_EN[i], g = R.shuffle(items), o = others(R, CAT_EN, i, 3);
     const clash = x => items.includes(x); // 'Orange' is a fruit and a colour
-    if (L >= 2) { const a = o.map(([, it]) => R.pick(it.filter(x => !clash(x))))[0]; return a ? mk(R, { q: 'Find the odd man out.', a, w: g.slice(0, 3).concat(g.slice(3, 5)), steps: [`${g.slice(0, 3).join(', ')} are ${nm.toLowerCase()}; '${a}' is not.`] }) : null; }
+    if (L >= 2) { const a = o.map(([, it]) => R.pick(it.filter(x => !clash(x))))[0]; return a ? mk(R, { q: 'Find the odd man out.', a, w: g.slice(0, 3), steps: [`${g.slice(0, 3).join(', ')} are ${nm.toLowerCase()}; '${a}' is not.`] }) : null; }
     const pair = it => { const s = R.shuffle(it.filter(x => !clash(x))); return s.length >= 2 ? `${s[0]}, ${s[1]}` : null; };
     return mk(R, { q: `Complete the group.\n${g[0]}, ${g[1]}, _________ , _________.`, a: `${g[2]}, ${g[3]}`, w: o.map(([, it]) => pair(it)), steps: [`All are ${nm.toLowerCase()}: ${g.slice(0, 4).join(', ')}`] });
   });
@@ -693,14 +693,14 @@
     const [g, o] = R.shuffle(L === 1 ? ['noun', 'adjective', 'verb'] : POSN).slice(0, 2), three = R.shuffle(POS[g]).slice(0, 3), odd = R.pick(POS[o]);
     return mk(R, { q: 'Pick out the odd man out from the given options.', a: odd, w: three, steps: [`${three.join(', ')} — each is ${anA(g)}.`, `'${odd}' is ${anA(o)}.`, 'Trick: ask of each word — is it a name (noun), does it describe (adjective), is it an action (verb) or does it tell how (adverb)?'] });
   });
-  const ADV_FILL = [['The train arrived _____.', 'late', ['later', 'latest', 'lately'], 'came after the right time = late'],
+  const ADV_FILL = [['The train arrived _____.', 'late', ['lately', 'latest', 'lateness'], 'came after the right time = late'],
     ['Have you seen any good films _____?', 'lately', ['late', 'later', 'latest'], 'in the recent days = lately'],
-    ['Please speak _____; the baby is sleeping.', 'softly', ['soft', 'softer', 'softness'], 'how to speak → adverb: softly'],
-    ['The tortoise walked _____.', 'slowly', ['slow', 'slower', 'slowness'], 'how it walked → adverb: slowly'],
+    ['Please speak _____; the baby is sleeping.', 'softly', ['soft', 'softed', 'softness'], 'how to speak → adverb: softly'],
+    ['The tortoise walked _____.', 'slowly', ['slow', 'slowful', 'slowness'], 'how it walked → adverb: slowly'],
     ['Riya writes very _____.', 'neatly', ['neat', 'neater', 'neatness'], 'how she writes → adverb: neatly'],
-    ['He ran _____ to catch the bus.', 'fast', ['fastly', 'faster', 'fasten'], "'fast' is both an adjective and an adverb — there is no 'fastly'"],
+    ['He ran _____ to catch the bus.', 'fast', ['fastly', 'fastness', 'fasten'], "'fast' is both an adjective and an adverb — there is no 'fastly'"],
     ['She works very _____.', 'hard', ['hardly', 'harder', 'hardness'], "works with effort = hard ('hardly' means almost not)"],
-    ['The sun rises _____ in summer.', 'early', ['earlier', 'earliest', 'earlily'], "'early' is already an adverb"],
+    ['The sun rises _____ in summer.', 'early', ['earlyly', 'earliness', 'earlily'], "'early' is already an adverb"],
     ['Raj is the _____ boy in our class.', 'tallest', ['taller', 'tall', 'most tall'], "comparing with all → '-est'"],
     ['An elephant is _____ than a horse.', 'bigger', ['big', 'biggest', 'more big'], "comparing two → '-er' + than"],
     ['This is the _____ book I have ever read.', 'best', ['better', 'good', 'goodest'], 'good → better → best'],
@@ -715,7 +715,7 @@
     const i = R.ri(0, COLL.length - 1), [p, c] = COLL[i], w = [...new Set(others(R, COLL, i, 12).map(x => x[1]))].filter(x => x !== c);
     return mk(R, { q: `Fill in the blank with a suitable collective noun.\nWe saw a _____ of ${p}.`, a: c, w, steps: [`a ${c} of ${p}`, 'Trick: learn them in pairs — a pride of lions, a flock of sheep, a herd of cows, a troop of monkeys, a swarm of bees'] });
   });
-  const ANAG = [['CHEAP', 'PEACH', 'fruit'], ['LEMON', 'MELON', 'fruit'], ['RAPES', 'PEARS', 'fruit'], ['MILE', 'LIME', 'fruit'], ['GRANE', 'RANGE', 'word for a line of mountains'], ['BREAD', 'BEARD', 'part of a face'],
+  const ANAG = [['CHEAP', 'PEACH', 'fruit'], ['LEMON', 'MELON', 'fruit'], ['REAPS', 'PEARS', 'fruit'], ['MILE', 'LIME', 'fruit'], ['GRANE', 'RANGE', 'word for a line of mountains'], ['BREAD', 'BEARD', 'part of a face'],
     ['TEA', 'EAT', 'action word'], ['STOP', 'POTS', 'kitchen thing'], ['LOOP', 'POOL', 'place to swim'], ['RATS', 'STAR', 'thing in the sky'], ['ACT', 'CAT', 'animal'],
     ['SMILE', 'LIMES', 'fruit'], ['ARM', 'RAM', 'animal'], ['WOLF', 'FOWL', 'bird'], ['EARTH', 'HEART', 'part of the body'], ['LISTEN', 'SILENT', 'word meaning quiet']];
   def('enAnagram', 'Rearrange letters to make a word', (R) => {
@@ -766,7 +766,7 @@
   def('enAssoc', 'Words that go with a place', (R) => {
     const [pl, ok, bad] = R.pick(ASSOC), items = R.shuffle([...ok.map(x => [x, 1]), ...bad.map(x => [x, 0])]), lab = ['a', 'b', 'c', 'd'];
     const good = items.map((x, k) => x[1] ? lab[k] : null).filter(Boolean).join(', '), all = [[0, 1], [0, 2], [0, 3], [1, 2], [1, 3], [2, 3], [0, 1, 2], [1, 2, 3]].map(c => c.map(k => lab[k]).join(', '));
-    return mk(R, { q: `Choose the correct option related to the word '${pl}'.\n${items.map((x, k) => `(${lab[k]}) ${x[0]}`).join('   ')}`, a: good, w: R.shuffle(all.filter(x => x !== good)), steps: [`${ok.join(' and ')} are found at a ${pl.toLowerCase()}.`, 'Trick: imagine the place and ask of each word — would I see it there?'] });
+    return mk(R, { q: `Choose the correct option related to the word '${pl}'.\n${items.map((x, k) => `(${lab[k]}) ${x[0]}`).join('   ')}`, a: good, w: R.shuffle(all.filter(x => x !== good)), steps: [`${ok.join(' and ')} are found in a ${pl.toLowerCase()}.`, 'Trick: imagine the place and ask of each word — would I see it there?'] });
   });
   const HOMO = [['The boy hurt the _____ of his foot while playing.', 'sole', ['soul', 'sail', 'sale']], ['We will _____ the boat on the river.', 'sail', ['sale', 'sole', 'seal']], ['There is a big _____ in the shop today.', 'sale', ['sail', 'cell', 'sell']],
     ['I can _____ the birds singing.', 'hear', ['here', 'hair', 'heir']], ['Please come _____ and sit down.', 'here', ['hear', 'hare', 'hair']], ['The _____ is shining brightly.', 'sun', ['son', 'soon', 'sin']],
@@ -878,9 +878,9 @@
   const FAMS_5 = [['all', ['w', 'b', 't', 'c', 'f', 'h'], ['k', 'n', 'v', 'j']], ['at', ['c', 'b', 'h', 'm', 'r', 's'], ['k', 'j', 'q', 'd']], ['an', ['c', 'f', 'm', 'p', 'r', 't'], ['k', 'h', 'j', 'l']], ['en', ['h', 'm', 'p', 't'], ['b', 'j', 'c', 'v']],
     ['ug', ['b', 'h', 'j', 'm', 'r'], ['k', 'c', 'w', 'v']], ['op', ['h', 'm', 't', 'c'], ['k', 'v', 'j', 'n']], ['ell', ['b', 's', 't', 'w', 'f'], ['k', 'm', 'v', 'z']]];
   def('enFamily', 'Letters + word ending (wall, ball, tall)', (R) => {
-    const [end, ok, no] = R.pick(FAMS_5), good = R.shuffle([...new Set(ok)]).slice(0, 4), badSets = [0, 1, 2].map(() => R.shuffle(good).slice(0, 3).concat(R.pick(no)));
+    const [end, ok, no] = R.pick(FAMS_5), good = R.shuffle([...new Set(ok)]).slice(0, 4), nos = R.shuffle(no.slice()), badSets = [0, 1, 2].map(i => R.shuffle(good).slice(0, 3).concat(nos[i % nos.length]));
     const f = arr => arr.join(', ');
-    return mk(R, { q: `Which group of letters make meaningful words with '${end}'?`, a: f(good), w: badSets.map(b => f(R.shuffle(b))), steps: [good.map(c => c + end).join(', '), `'${R.pick(no)}${end}' is not a word.`, 'Trick: say each letter with the ending aloud — drop the group with one word that has no meaning'] });
+    return mk(R, { q: `Which group of letters makes meaningful words with '${end}'?`, a: f(good), w: badSets.map(b => f(R.shuffle(b))), steps: [good.map(c => c + end).join(', '), `${[...new Set(badSets.map(b => `'${b[3]}${end}'`))].join(', ')} — not a word, so those groups are wrong.`, 'Trick: say each letter with the ending aloud — drop the group with one word that has no meaning'] });
   });
   const BIGW_5 = [['Vegetable', ['veg', 'get', 'table', 'tea', 'bag'], ['ege', 'elb', 'vab']], ['Butterfly', ['butter', 'fly', 'but', 'tub', 'flutter'], ['rett', 'bly', 'futt']], ['Classroom', ['class', 'room', 'cross', 'moss', 'loss'], ['sroc', 'sroo', 'macl']],
     ['Elephant', ['ant', 'pant', 'plane', 'help', 'lap'], ['phel', 'tnap', 'elpa']], ['Grandfather', ['grand', 'father', 'rat', 'hand', 'far'], ['gref', 'hatr', 'dnar']], ['Playground', ['play', 'ground', 'round', 'clay', 'young'], ['plo', 'yarg', 'gyap']]];

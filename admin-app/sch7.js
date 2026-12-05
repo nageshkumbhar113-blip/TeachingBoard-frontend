@@ -819,7 +819,7 @@
 
   def('r7score', 'गुण: अचूक व चुकीचे प्रयत्न', (R, Lv) => {
     const n = R.pick([20, 25, 30]), p = R.pick([4, 5]), m = R.pick([1, 2]), c = R.ri(Math.ceil(n / 2), n - 1), S_ = c * p - (n - c) * m;
-    return mk(R, { q: LNG(`नेमबाजीत प्रत्येकाला ${n} संधी मिळतात. अचूक नेमासाठी ${p} गुण मिळतात व चुकल्यास ${m} गुण कमी होतात. विहानने सर्व संधी घेऊन ${S_} गुण मिळवले. तर त्याचे किती नेम अचूक होते?`, `In shooting, each person gets ${n} chances. ${p} marks are given for a correct shot and ${m} marks are cut for a miss. Vihan took all the chances and got ${S_} marks. How many of his shots were correct?`), a: c, w: [n - c, c + 1, c - 1, Math.round(S_ / p)], steps: [LNG(`अचूक x: ${p}x − ${m}(${n} − x) = ${S_}`, `Correct x: ${p}x − ${m}(${n} − x) = ${S_}`), `${p + m}x = ${S_ + m * n} → x = ${c}`] });
+    return mk(R, { q: LNG(`नेमबाजीत प्रत्येकाला ${n} संधी मिळतात. अचूक नेमासाठी ${p} गुण मिळतात व चुकल्यास ${m} गुण कमी होतात. विहानने सर्व संधी घेऊन ${S_} गुण मिळवले. तर त्याचे किती नेम अचूक होते?`, `In shooting, each person gets ${n} chances. ${p} marks are given for a correct shot and ${m} ${m === 1 ? 'mark is' : 'marks are'} cut for a miss. Vihan took all the chances and got ${S_} marks. How many of his shots were correct?`), a: c, w: [n - c, c + 1, c - 1, Math.round(S_ / p)], steps: [LNG(`अचूक x: ${p}x − ${m}(${n} − x) = ${S_}`, `Correct x: ${p}x − ${m}(${n} − x) = ${S_}`), `${p + m}x = ${S_ + m * n} → x = ${c}`] });
   });
 
   def('r7cubePaint', 'रंगवलेला घन कापणे', (R, Lv) => {
@@ -1289,11 +1289,16 @@
       return mk(R, { q: intro + LNG(` तर ${qw(val(X[i]))} हा संकेत कोणत्या अक्षरासाठी आहे?`, ` Then which letter is coded as ${qw(val(X[i]))}?`), a: X[i], w: uniq([X[[1, 0, 2, 4, 3][i]], X[2], ...X]).filter(c => c !== X[i]), steps });
     }
     if (back) {
-      const code = enc(ask), wr = uniq([[...ask].reverse().join(''), [...ask].map(c => X[X.indexOf(conf(c) === val(c) ? c : X[V.indexOf(conf(c))])]).join(''), ask[1] + ask[0] + ask[2], ask[0] + ask[2] + ask[1]]).filter(w => w !== ask);
+      // the codes are shown in shuffled order → a word with the same letters in another order would also fit: never offer one
+      const code = enc(ask), srt = w => [...w].sort().join(''), free = X.filter(c => !ask.includes(c));
+      const wr = uniq([[...ask].map(c => X[X.indexOf(conf(c) === val(c) ? c : X[V.indexOf(conf(c))])]).join(''), free[0] + ask.slice(1), ask[0] + free[1 % free.length] + ask[2], ask.slice(0, 2) + free[0], free[1 % free.length] + ask[1] + ask[2]]).filter(w => w !== ask && srt(w) !== srt(ask));
       return mk(R, { q: intro + LNG(` तर ${qw(code)} हा संकेत कोणत्या शब्दाचा आहे?`, ` Then which word is written as ${qw(code)}?`), a: ask, w: wr, steps: steps.concat([`${qw(code)} → ${ask}`]) });
     }
     const a = enc(ask), arr = [...ask].map(val);
-    const wr = uniq([arr.slice().reverse().join(J), [...ask].map(conf).join(J), [arr[1], arr[0], ...arr.slice(2)].join(J), [arr[0], ...arr.slice(2), arr[1]].join(J), [...arr.slice(0, -1), V.find(v => !arr.includes(v))].join(J)]).filter(w => w !== a);
+    // ordered codes (सोपी, चिन्हे): a changed order is a fair wrong option; shuffled codes: only other signs / digits (a reordering would also be right)
+    const ordered = Lv === 1 && sym, srtC = w => w.split(J).filter(Boolean).sort().join('|'), unused = V.filter(v => !arr.includes(v));
+    const wr = uniq([...(ordered ? [arr.slice().reverse().join(J), [arr[1], arr[0], ...arr.slice(2)].join(J)] : []), [...ask].map(conf).join(J), [...arr.slice(0, -1), unused[0]].join(J), [unused[1] || unused[0], ...arr.slice(1)].join(J), [arr[0], unused[0], ...arr.slice(2)].join(J)])
+      .filter(w => w !== a && (ordered || srtC(w) !== srtC(a)));
     return mk(R, { q: intro + LNG(` तर त्याच भाषेत ${ask} कसे लिहाल?`, ` In the same code how will ${ask} be written?`), a, w: wr, steps: steps.concat([`${ask} → ${a}`]) });
   });
 
