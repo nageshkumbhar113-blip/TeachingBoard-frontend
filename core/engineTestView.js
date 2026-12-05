@@ -131,6 +131,8 @@ const ENGINE_TEST_VIEW = (() => {
     }
     return out;
   }
+  // how many kinds of question the course has (the course card's "N प्रकार")
+  const courseKinds = c => subsFor(st.E.catalog(c.exam)[0], c.lang).reduce((n, s) => n + s.lessons.reduce((m, l) => m + (l.kinds?.length || l.types || 0), 0), 0);
   const CS = { open: false, msg: '' };
   async function courses() {
     const box = document.getElementById('etv-courses'); if (!box) return;
@@ -159,11 +161,11 @@ const ENGINE_TEST_VIEW = (() => {
             if (!c.linked) {
               // a class with exactly this name and no key (made by hand earlier) is linked, else a new one is made
               const same = d.batches.includes(c.name) ? { link: c.name } : { name: c.name };
-              await API.engineCourseSave({ key: c.key, subjects: courseSubjects(c), samples, ...same });
+              await API.engineCourseSave({ key: c.key, subjects: courseSubjects(c), samples, kinds: courseKinds(c), ...same });
             }
             // owner 2026-12-06: no separate "clean" button — making the course leaves it engine-only at once
             {
-              const r = await API.engineCourseClean({ key: c.key, subjects: courseSubjects(c), samples });
+              const r = await API.engineCourseClean({ key: c.key, subjects: courseSubjects(c), samples, kinds: courseKinds(c) });
               const n = Object.values(r.deleted || {}).reduce((x, y) => x + y, 0);
               out.push(`✓ ${r.name}: ${n} जुने काढले${r.old_removed.length ? ' · जुना course गेला: ' + r.old_removed.join(', ') : ''}${r.old_kept.length ? ' · ⚠️ ठेवला (विद्यार्थी आहेत): ' + r.old_kept.join(', ') : ''}`);
             }
@@ -172,14 +174,14 @@ const ENGINE_TEST_VIEW = (() => {
         CS.msg = out.join(' | ') || 'काही बाकी नाही'; API.syncServerBatches?.().catch(() => {}); return courses();
       }
       const row = e.target.closest('[data-ckey]'), c = d.list.find(x => x.key === row?.dataset.ckey); if (!c) return;
-      const body = { key: c.key, subjects: courseSubjects(c), samples: await courseSamples(c) };
+      const body = { key: c.key, subjects: courseSubjects(c), samples: await courseSamples(c), kinds: courseKinds(c) };
       if (a === 'link') { body.link = row.querySelector('[data-c=link]').value; if (!body.link) { CS.msg = 'आधी class निवडा'; return courses(); } }
       if (a === 'new') body.name = row.querySelector('[data-c=name]').value.trim();
       e.target.disabled = true;
       try {
         const r = await API.engineCourseSave(body);
         // engine-only at once: the old server data of this course (and its old same-key course) goes (साठा stays)
-        const cl = await API.engineCourseClean({ key: body.key, subjects: body.subjects, samples: body.samples }).catch(() => null);
+        const cl = await API.engineCourseClean({ key: body.key, subjects: body.subjects, samples: body.samples, kinds: body.kinds }).catch(() => null);
         const n = cl ? Object.values(cl.deleted || {}).reduce((x, y) => x + y, 0) : 0;
         CS.msg = `✓ ${r.name} = ${r.key} · ${r.added} विषय/धडे जोडले${n ? ` · ${n} जुने काढले` : ''}${cl?.old_removed?.length ? ' · जुना course गेला: ' + cl.old_removed.join(', ') : ''}`; API.syncServerBatches?.().catch(() => {});
       }

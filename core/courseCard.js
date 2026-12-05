@@ -55,8 +55,8 @@
     // an engine course (4थी / 7वी …, owner 2026-12-06): the engine makes new tests every time — no count, "Unlimited"
     if (c?.engine_key || window.API?.engineKeyOf?.(c?.name)) {
       L.push('♾️ Unlimited tests');
-      if (nSub) L.push(`📚 ${nSub} विषय${f.chapters ? ` · ${f.chapters} धडे` : ''}`);
-      L.push('📄 रोज 2 सराव पेपर (परीक्षेसारखे)', '🏆 दर रविवारी महा-Test', '✈️ Internet शिवाय पण चालतं');
+      if (nSub) L.push(`📚 ${nSub} विषय${f.chapters ? ` · ${f.chapters} धडे` : ''}${f.kinds ? ` · ${f.kinds} प्रकार` : ''}`);
+      L.push('📄 Unlimited सराव पेपर — रोज नवे, परीक्षेसारखे', '🏆 दर रविवारी महा-Test', '✈️ Internet शिवाय पण चालतं');
       return L;
     }
     if (kind === 'exam' && f.free_tests) L.push(`📝 ${f.free_tests} free tests`);
