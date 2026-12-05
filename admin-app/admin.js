@@ -2458,6 +2458,23 @@ const ADMIN = (() => {
       ],
       slots: { 'पेपर 1': { 1: '18:00', 3: '18:00', 5: '18:00' }, 'पेपर 2': { 2: '18:00', 4: '18:00', 6: '18:00' } },
     },
+    // English medium (owner 2026-12-05, the 2026 papers 0501/0502 and 0511/0522): पेपर 1 = English (first language) 1–25 +
+    // गणित 26–75, पेपर 2 = मराठी (third language) 1–25 + बुद्धिमत्ता 26–75; 2 marks each, 90 minutes.
+    ...['4', '7'].map(ex => ({
+      id: `sch${ex}en`, exam: ex, name: `${ex === '4' ? '4थी' : '7वी'} शिष्यवृत्ती English माध्यम — पेपर 1 (English 25 + गणित 50) · पेपर 2 (मराठी 25 + बुद्धिमत्ता 50)`,
+      title: 'शिष्यवृत्ती Paper Practice', duration: 90, join: 15, top: 3, open_to: 'paid',
+      papers: [
+        { name: 'पेपर 1', parts: [
+          { label: 'English', match: ['english', 'इंग्रजी', 'इंग्लिश'], count: 25, marks: 2, gen: 'English' },
+          { label: 'गणित', match: ['गणित', 'math'], count: 50, marks: 2, gen: 'गणित' },
+        ] },
+        { name: 'पेपर 2', parts: [
+          { label: 'मराठी', match: ['मराठी', 'marathi'], count: 25, marks: 2, gen: 'मराठी' },
+          { label: 'बुद्धिमत्ता', match: ['बुद्धिमत्ता', 'intelligence', 'reasoning', 'बौद्धिक'], count: 50, marks: 2, gen: 'बुद्धिमत्ता' },
+        ] },
+      ],
+      slots: { 'पेपर 1': { 1: '18:00', 3: '18:00', 5: '18:00' }, 'पेपर 2': { 2: '18:00', 4: '18:00', 6: '18:00' } },
+    })),
   ];
   function _wkFillPatternList() {
     const sel = $('wk-pattern');
@@ -2506,7 +2523,7 @@ const ADMIN = (() => {
     // a saved 4थी / 7वी schedule opened again: find the bank subjects without pressing the pattern button
     const bn = $('wk-batch')?.value || '', ex = !/(शिष्यवृत्ती|scholar|UPS)/i.test(bn) ? '' : /(4\s*थी|चौथी|4th)/i.test(bn) ? '4' : /(7\s*वी|सातवी|7th|8\s*वी|आठवी|8th|UPS)/i.test(bn) ? '7' : '';
     if (!_wkGenParts.length && ex) {
-      const pt = _WK_PATTERNS.find(x => x.exam === ex), subs = _wkPool.map(x => x.subject);
+      const pt = _WK_PATTERNS.find(x => x.exam === ex && /en$/.test(x.id) === (_wkLang(bn) === 'en')), subs = _wkPool.map(x => x.subject);
       _wkGenParts = pt.papers.flatMap(p => p.parts).filter(part => window.SCHGEN?.GROUPS[ex]?.[part.gen]).map(part => ({ label: part.label, gen: part.gen, subject: subs.find(n => part.match.some(m => n.toLowerCase().includes(m))) })).filter(g => g.subject);
       _wkGenExam = _wkGenParts.length ? ex : '';
     }
@@ -2518,6 +2535,9 @@ const ADMIN = (() => {
         <td><select class="admin-input wk-gen-n" data-i="${i}" aria-label="किती प्रश्न">${[100, 200, 300, 500].map(n => `<option${n === (_wkGenN[i] || 200) ? ' selected' : ''}>${n}</option>`).join('')}</select></td>
         <td><button type="button" class="admin-btn-secondary" data-a="genfill" data-i="${i}"${_wkGenBusy ? ' disabled' : ''}>➕ प्रश्न बनवा</button></td><td class="import-hint" id="wk-gen-st-${i}">${_esc(_wkGenMsg[i] || '')}</td></tr>`).join('')}</tbody></table>`;
   }
+  // the class's medium (owner 2026-12-05): English medium → English questions, its मराठी (third language) in मराठी;
+  // सेमी → गणित English + मराठी; the English-medium (first language) English lessons only for English medium
+  const _wkLang = bn => (/semi|सेमी/i.test(bn || '') ? 'semi' : /english/i.test(bn || '') ? 'en' : 'mr');
   async function _wkGenFill(i) {
     const g = _wkGenParts[i], batch = $('wk-batch')?.value, n = Number($('wk-bank').querySelector(`.wk-gen-n[data-i="${i}"]`)?.value || 200);
     if (!g || !batch || _wkGenBusy) return;
@@ -2525,13 +2545,14 @@ const ADMIN = (() => {
     _wkGenBusy = true; _wkPaintBank();
     try {
       if (/^(मराठी|English)$/.test(g.gen)) await window.SCHSTOCK?.load();
-      const keys = (SCHGEN.GROUPS[_wkGenExam]?.[g.gen] || []).flatMap(([, ks]) => ks).filter(k => !k.startsWith('f:') || window.FIGGEN?.TYPES.find(t => t.id === k.slice(2))?.fn);
+      const lang = _wkLang(batch), glang = lang === 'en' && g.gen === 'मराठी' ? 'mr' : lang;
+      const keys = (SCHGEN.GROUPS[_wkGenExam]?.[g.gen] || []).filter(([name]) => !(g.gen === 'English' && lang !== 'en' && /^English medium/i.test(name))).flatMap(([, ks]) => ks).filter(k => !k.startsWith('f:') || window.FIGGEN?.TYPES.find(t => t.id === k.slice(2))?.fn);
       if (!keys.length) throw new Error('या विषयाचे प्रकार सापडले नाहीत');
       let saved = 0;
       for (let done = 0; done < n; done += 50) {
         const want = Math.min(50, n - done);
         st(`⏳ ${done + 1}–${done + want} / ${n}: प्रश्न बनत आहेत…`);
-        const items = SCHGEN.generate(_wkGenExam, g.gen, keys, want, 3, true);
+        const items = SCHGEN.generate(_wkGenExam, g.gen, keys, want, 3, true, glang);
         const recs = await SCHGEN.toBankQuestions(items, { exam: _wkGenExam, batch, subject: g.subject }, (stage, a, b) => st(`⏳ ${done + 1}–${done + want} / ${n}: ${stage === 'draw' ? 'आकृत्या' : stage === 'upload' ? 'चित्रं upload' : 'save'} ${a || ''}${b ? '/' + b : ''}`));
         const out = recs.map(r => ({ ...r, batch, subject: g.subject, q_id: 'sch' + _wkGenExam + '_' + _wkHash([batch, g.subject, r.question, JSON.stringify(r.options), /* a figure-reasoning picture is the question itself; a scholarship picture (clock, chart) is redrawn each time */ (r.tags || []).includes('reasoning') || Object.values(r.option_images || {}).some(Boolean) ? JSON.stringify(r.option_images || {}) + (r.image || '') : ''].join('|')) }));
         await API.bulkSaveQuestions(out);

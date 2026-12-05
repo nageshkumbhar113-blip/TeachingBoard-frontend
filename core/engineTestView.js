@@ -56,10 +56,16 @@ const ENGINE_TEST_VIEW = (() => {
     })();
   }
 
+  // each medium's own subjects (owner 2026-12-05, same rule as student-app/dtEngine.js): English medium also has मराठी
+  // (third language, made in मराठी); the English-medium (first language) English lessons only for English medium
+  const firstLangEn = name => /^English medium/i.test(String(name || ''));
+  const subsFor = (cat, lang) => (cat?.subjects || []).map(s => (s.subject === 'English' && lang !== 'en' ? { ...s, lessons: s.lessons.filter(l => !firstLangEn(l.name)) } : s)).filter(s => s.lessons.length);
+  const langOf = (sub, lang) => (lang === 'en' && sub === 'मराठी' ? 'mr' : lang);
+
   function draw() {
     const body = document.getElementById('etv-body'); if (!body) return;
     const E = st.E, cat = E.catalog(st.exam)[0];
-    const subs = cat ? cat.subjects.filter(s => !(st.lang === 'en' && s.subject === 'मराठी')) : [];
+    const subs = subsFor(cat, st.lang);
     if (!subs.some(s => s.subject === st.sub)) st.sub = subs[0]?.subject || '';
     const sub = subs.find(s => s.subject === st.sub);
     if (!sub?.lessons.some(l => l.name === st.les)) st.les = sub?.lessons[0]?.name || '';
@@ -111,7 +117,7 @@ const ENGINE_TEST_VIEW = (() => {
     let bsubs = [], have = {};
     try { const pool = (await API.adminWeekly('GET', '/pool?batch=' + encodeURIComponent(M.batch) + '&source=engine')).data || []; bsubs = pool.map(x => x.subject); have = Object.fromEntries(pool.map(x => [x.subject, x.questions])); }
     catch { bsubs = ((await DB.getSubjectsByBatch(M.batch).catch(() => [])) || []).map(x => x.name || x); }
-    const subs = (st.E.catalog(ex)[0]?.subjects || []).filter(x => !(lang === 'en' && x.subject === 'मराठी'));
+    const subs = subsFor(st.E.catalog(ex)[0], lang);
     const o = (v, t, cur) => `<option value="${esc(v)}"${v === cur ? ' selected' : ''}>${esc(t)}</option>`;
     box.innerHTML = `<b>🏆 महा-Test साठी इंजिन प्रश्न</b>
       <div class="etv-row"><select data-m="batch" aria-label="Class">${batches.map(b => o(b, b, M.batch)).join('')}</select></div>
@@ -136,8 +142,9 @@ const ENGINE_TEST_VIEW = (() => {
           const sub = row.dataset.sub, to = row.querySelector('[data-m=to]').value, n = (window.SCH?.PAPER_N || {})[sub] || 50;
           if (!to) continue;
           stat(`पेपर ${w}/${weeks} · ${sub}: ${n} प्रश्न बनत आहेत…`);
-          const keys = (G.GROUPS[ex][sub] || []).flatMap(x => x[1]);
-          const items = G.generate(ex, sub, keys, n, 3, true, lang);   // weighted = the real papers' pattern
+          const lsn = new Set((subs.find(x => x.subject === sub)?.lessons || []).map(l => l.name));
+          const keys = (G.GROUPS[ex][sub] || []).filter(x => lsn.has(x[0])).flatMap(x => x[1]);
+          const items = G.generate(ex, sub, keys, n, 3, true, langOf(sub, lang));   // weighted = the real papers' pattern
           const recs = (await G.toBankQuestions(items, { exam: ex, batch: M.batch, subject: to }, (k, i, m) => stat(`पेपर ${w} · ${sub}: ${k === 'upload' ? 'चित्रे जतन' : 'चित्रे'} ${i}/${m}`)))
             .map((r, i) => ({ ...r, set: base + w, seq: i }));
           for (let i = 0; i < recs.length; i += 100) { const r = await API.enginePoolAdd(M.batch, to, recs.slice(i, i + 100)); total += r?.added || 0; }
@@ -152,7 +159,7 @@ const ENGINE_TEST_VIEW = (() => {
   async function list() {
     const box = document.getElementById('etv-list'); if (!box || !st.les) return;
     const key = [st.exam, st.lang, st.sub, st.les, st.no].join('|');
-    let qs; try { qs = await st.E.fixedTest({ exam: st.exam, subject: st.sub, lesson: st.les, no: st.no, lang: st.lang }); }
+    let qs; try { qs = await st.E.fixedTest({ exam: st.exam, subject: st.sub, lesson: st.les, no: st.no, lang: langOf(st.sub, st.lang) }); }
     catch (e) { box.innerHTML = `<p>${esc(e.message || 'प्रश्न बनले नाहीत')}</p>`; return; }
     if ([st.exam, st.lang, st.sub, st.les, st.no].join('|') !== key) return;   // changed meanwhile
     const L = st.lang === 'en';

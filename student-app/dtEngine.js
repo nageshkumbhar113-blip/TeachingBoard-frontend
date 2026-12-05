@@ -47,6 +47,23 @@ const DT_ENGINE = (() => {
     return C;
   }
   const active = () => !!C;
+  // ── each medium studies its own paper (owner 2026-12-05) ──
+  // English medium: Paper 1 = English (first language) 25 + गणित 50, Paper 2 = मराठी (third language) 25 + बुद्धिमत्ता 50 —
+  // its मराठी questions are made in मराठी. Marathi / सेमी medium: Paper 1 = मराठी 25 + गणित 50, Paper 2 = English 25 +
+  // बुद्धिमत्ता 50, without the English-medium (first language) lessons.
+  const firstLangEn = name => /^English medium/i.test(String(name || ''));
+  const langFor = sub => (C?.en && sub === 'मराठी' ? 'mr' : C?.lang || 'mr');
+  function subjectsOf(cat) {
+    return (cat?.subjects || []).map(s => (s.subject === 'English' && !C?.en ? { ...s, lessons: s.lessons.filter(l => !firstLangEn(l.name)) } : s)).filter(s => s.lessons.length);
+  }
+  // a paper whose parts may be in two languages (English medium: मराठी + बुद्धिमत्ता) — one language: as before
+  async function paperOf(E, { parts, level = 3, seed }) {
+    const langs = [...new Set(parts.map(p => langFor(p.subject)))];
+    if (langs.length === 1) return E.paper({ exam: C.exam, lang: langs[0], level, parts, seed });
+    const out = [];
+    for (let i = 0; i < parts.length; i++) out.push(...await E.paper({ exam: C.exam, lang: langFor(parts[i].subject), level, parts: [parts[i]], seed: seed === undefined ? undefined : `${seed}|${i}` }));
+    return out;
+  }
   const T = (mr, en) => (C?.en ? en : mr);
 
   // ── the engine's subject → the class's subject as the Admin named it (English → इंग्रजी …) ──
@@ -64,9 +81,14 @@ const DT_ENGINE = (() => {
     const E = await ENGINE_LOADER.ready().catch(() => null); if (!E) return false;
     _bsubs = null;
     const have = new Set();
-    for (const s of E.catalog(C.exam)[0]?.subjects || []) {
-      if (C.lang === 'en' && s.subject === 'मराठी') continue;
-      const sub = await classSub(s.subject, batch);
+    for (const s of subjectsOf(E.catalog(C.exam)[0])) {
+      let sub = await classSub(s.subject, batch);
+      // the class has no such subject yet (an English-medium class has no मराठी): add it on this phone, named for the medium
+      if (!_bsubs.list.some(n => String(n).toLowerCase() === String(sub).toLowerCase())) {
+        sub = C.en ? s.subject_en || s.subject : s.subject;
+        await DB.saveBatchSubject({ batch, name: sub }, { queueOnFailure: false }).catch(() => {});
+        _bsubs = null; await classSub(s.subject, batch);
+      }
       if (!have.has(sub)) { have.add(sub); for (const ch of (await DB.getChaptersByBatchSubject(batch, sub).catch(() => [])) || []) have.add(sub + '' + (ch.name || ch)); }
       for (const l of s.lessons) if (!have.has(sub + '' + l.name)) { await DB.saveSubjectChapter({ batch, subject: sub, name: l.name }, { queueOnFailure: false }).catch(() => {}); have.add(sub + '' + l.name); }
     }
@@ -77,7 +99,7 @@ const DT_ENGINE = (() => {
     if (!examOf(batch)) return false;
     const p = await API.getStudentProfile?.().catch(() => null); if (!(await context(p)) || C.batch !== batch) return false;
     const E = await ENGINE_LOADER.ready().catch(() => null); if (!E) return false;
-    for (const s of E.catalog(C.exam)[0]?.subjects || []) {
+    for (const s of subjectsOf(E.catalog(C.exam)[0])) {
       if (await classSub(s.subject, batch) !== subject || !s.lessons.some(l => l.name === chapter)) continue;
       for (const no of [1, 2, 3, 4]) if (!(await DB.getQuiz(quizId(s.subject, chapter, no)).catch(() => null))) await makeTest(s.subject, chapter, no).catch(e => console.warn('engine test', e));
       return true;
@@ -103,7 +125,7 @@ const DT_ENGINE = (() => {
   }
   async function makeTest(sub, les, no, level) {
     const E = await ENGINE_LOADER.ready();
-    const lang = C.lang;
+    const lang = langFor(sub);
     const qs = no ? await E.fixedTest({ exam: C.exam, subject: sub, lesson: les, no, lang })
       : await E.make({ exam: C.exam, subject: sub, lessons: [les], count: 20, level, lang });
     const id = quizId(sub, les, no), name = E.testName(les, no, no ? no - 1 : level, C.en ? 'en' : 'mr'), now = new Date().toISOString();
@@ -141,11 +163,11 @@ const DT_ENGINE = (() => {
     return Object.values(by).filter(r => r.wrong >= 2 || (r.wrong && r.wrong === r.n)).sort((a, b) => b.wrong - a.wrong || b.wrong / b.n - a.wrong / a.n);
   }
   const kindOf = (sub, les, key) => (ENGINE.catalog(C.exam)[0]?.subjects.find(s => s.subject === sub)?.lessons.find(l => l.name === les)?.kinds || []).find(k => k.key === key);
-  const kindLbl = (sub, key) => ENGINE.kindLabel(C.exam, sub, key, C.lang);
+  const kindLbl = (sub, key) => ENGINE.kindLabel(C.exam, sub, key, langFor(sub));
   // 🎯 practice of one kind: 10 new questions, kept under its lesson in "📂 माझ्या Tests"
   async function makeKind(sub, les, key, level) {
     const E = await ENGINE_LOADER.ready();
-    const qs = await E.kindPractice({ exam: C.exam, subject: sub, key, level, lang: C.lang, count: 10 });
+    const qs = await E.kindPractice({ exam: C.exam, subject: sub, key, level, lang: langFor(sub), count: 10 });
     const id = `dt-${C.exam}-${C.lang}-k-${Date.now().toString(36)}`, lv = (C.en ? ['Easy', 'Medium', 'Hard', 'Mix'] : ['सोपी', 'मध्यम', 'कठीण', 'मिक्स'])[level];
     return saveQuiz(id, `🎯 ${kindLbl(sub, key)} — ${T('सराव', 'practice')} (${lv})`, les, qs, { kind: 'type', subject: sub, lesson: les, key, level }, await classSub(sub));
   }
@@ -395,17 +417,18 @@ const DT_ENGINE = (() => {
   }
   async function makeWeekly(w, five) {
     const E = await ENGINE_LOADER.ready();
-    const qs = await E.paper({ exam: C.exam, lang: C.lang, level: 3, parts: five.map(([subject, les]) => ({ subject, lessons: [les], count: 5 })) });
+    const qs = await paperOf(E, { level: 3, parts: five.map(([subject, les]) => ({ subject, lessons: [les], count: 5 })) });
     return saveQuiz(`dt-${C.exam}-${C.lang}-w-${w}`, T(`साप्ताहिक test ${w}`, `Weekly test ${w}`), T('साप्ताहिक test', 'Weekly test'), qs, { kind: 'weekly', w, lessons: five });
   }
 
   // ── 📄 practice papers: the exam's pattern, the same paper for every student of the class / medium that day ──
   const ymd = () => { const d = new Date(); return `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`; };
-  function paperParts(k) {   // paper 1: first language + गणित; paper 2: English + बुद्धिमत्ता (English medium: बुद्धिमत्ता)
-    if (k === 1) return [{ subject: C.lang === 'en' ? 'English' : 'मराठी', count: 25 }, { subject: 'गणित', count: 50 }];
-    return C.lang === 'en' ? [{ subject: 'बुद्धिमत्ता', count: 50 }] : [{ subject: 'English', count: 25 }, { subject: 'बुद्धिमत्ता', count: 50 }];
+  function paperParts(k) {   // paper 1: first language + गणित; paper 2: the other language + बुद्धिमत्ता (the real 2026 papers)
+    const eng = () => ({ subject: 'English', count: 25, lessons: subjectsOf(ENGINE.catalog(C.exam)[0]).find(s => s.subject === 'English')?.lessons.map(l => l.name) });
+    if (k === 1) return [C.en ? eng() : { subject: 'मराठी', count: 25 }, { subject: 'गणित', count: 50 }];
+    return [C.en ? { subject: 'मराठी', count: 25 } : eng(), { subject: 'बुद्धिमत्ता', count: 50 }];
   }
-  const paperLabel = k => (k === 1 ? T(`${C.lang === 'en' ? 'English' : 'मराठी'} + गणित`, 'English + Maths') : C.lang === 'en' ? 'Intelligence' : T('इंग्रजी + बुद्धिमत्ता', 'English + Intelligence'));
+  const paperLabel = k => (k === 1 ? T('मराठी + गणित', 'English + Maths') : T('इंग्रजी + बुद्धिमत्ता', 'Marathi + Intelligence'));
   async function config(fresh = false, maxAge = 3 * 3600_000) {
     const c = await DB.getSetting('dt_engine_cfg', null).catch(() => null);
     // 2026-12-04: the day packet's reply says when the settings change → no reading every few hours
@@ -428,7 +451,7 @@ const DT_ENGINE = (() => {
     const E = await ENGINE_LOADER.ready(), k = i % 2 ? 1 : 2, id = `dt-${C.exam}-${C.lang}-p-${day}-${i}`;
     const old = await DB.getQuiz(id).catch(() => null);
     if (old) return old;
-    const qs = await E.paper({ exam: C.exam, lang: C.lang, level: 3, parts: paperParts(k), seed: `${day}|${C.exam}|${C.lang}|${i}` });
+    const qs = await paperOf(E, { level: 3, parts: paperParts(k), seed: `${day}|${C.exam}|${C.lang}|${i}` });
     const d = `${+day.slice(6)}/${+day.slice(4, 6)}`;
     return saveQuiz(id, T(`सराव पेपर ${i} (${d}) — ${paperLabel(k)}`, `Practice paper ${i} (${d}) — ${paperLabel(k)}`), T('सराव पेपर', 'Practice papers'), qs, { kind: 'paper', day, i, k });
   }
@@ -455,7 +478,7 @@ const DT_ENGINE = (() => {
   }
   function pickSubject() {
     const cat = ENGINE.catalog(C.exam)[0]; if (!cat) return;
-    const subs = cat.subjects.filter(s => !(C.lang === 'en' && s.subject === 'मराठी'));
+    const subs = subjectsOf(cat);
     UI.say(T('कोणता विषय?', 'Which subject?'));
     UI.buttons(subs.map(s => [C.en ? s.subject_en : s.subject, () => pickLesson(s)]));
   }
@@ -757,7 +780,7 @@ const DT_ENGINE = (() => {
   // test; then what is not yet open (papers / weekly / महा-Test), the teacher to join, the Test Series (free students)
   async function nextLesson(at, qzOf) {
     const cat = ENGINE.catalog(C.exam)[0]; if (!cat) return null;
-    const subs = cat.subjects.filter(x => !(C.lang === 'en' && x.subject === 'मराठी'));
+    const subs = subjectsOf(cat);
     const lastLes = at.map(a => qzOf.get(a.quiz_id)).find(q => q?.dt && !q.dt.kind && q.dt.lesson);
     let si = 0, li = 0;
     if (lastLes) { si = Math.max(0, subs.findIndex(x => x.subject === lastLes.dt.subject)); li = Math.max(0, subs[si].lessons.findIndex(l => l.name === lastLes.dt.lesson)); }
