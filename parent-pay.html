@@ -133,6 +133,14 @@
           <span>Monthly<small id="m-note">दर महिना</small></span>
           <span class="price" id="m-price">—</span>
         </button>
+        <button type="button" class="plan hidden" data-period="quarterly" id="p-quarterly">
+          <span>3 महिने<small id="q-note">3 महिने</small></span>
+          <span class="price" id="q-price">—</span>
+        </button>
+        <button type="button" class="plan hidden" data-period="halfyearly" id="p-halfyearly">
+          <span>6 महिने<small id="h-note">6 महिने</small></span>
+          <span class="price" id="h-price">—</span>
+        </button>
         <button type="button" class="plan" data-period="yearly" id="p-yearly">
           <span class="badge hidden" id="y-badge"></span>
           <span>Yearly<small id="y-note">पूर्ण वर्ष</small></span>
@@ -228,15 +236,21 @@
     var save = mp && yp ? mp * 12 - yNow : 0;
     $('y-note').textContent = yp ? (off ? 'पहिलं वर्ष ' + off + '% सवलत · दिवसाला ' : 'दिवसाला फक्त ') + rupee(Math.max(1, Math.round(yNow / 365))) : 'पूर्ण वर्ष';
     if (save > 0) { $('y-badge').textContent = rupee(save) + ' वाचवा'; $('y-badge').classList.remove('hidden'); }
+    // 3 and 6 months (owner 2026-12-05)
+    [['quarterly', 'q', 3], ['halfyearly', 'h', 6]].forEach(function (x) {
+      var p = info.prices[x[0]] || 0, now = off && p ? Math.round(p * (1 - off / 100)) : p;
+      $(x[1] + '-price').innerHTML = off && p ? '<s>' + rupee(p) + '</s>' + rupee(now) : (p ? rupee(p) : '—');
+      $(x[1] + '-note').textContent = p ? x[2] + ' महिने · महिन्याला ' + rupee(Math.round(now / x[2])) : x[2] + ' महिने';
+      $('p-' + x[0]).classList.toggle('hidden', !p);
+    });
     $('p-monthly').classList.toggle('hidden', !mp);
     $('p-yearly').classList.toggle('hidden', !yp);
-    if (!mp && yp) pick('yearly');
+    if (!mp) pick(yp ? 'yearly' : info.prices.halfyearly ? 'halfyearly' : 'quarterly');
   }
 
   function pick(p) {
     period = p;
-    $('p-monthly').classList.toggle('on', p === 'monthly');
-    $('p-yearly').classList.toggle('on', p === 'yearly');
+    ['monthly', 'quarterly', 'halfyearly', 'yearly'].forEach(function (k) { $('p-' + k).classList.toggle('on', p === k); });
   }
 
   function load() {
@@ -326,7 +340,7 @@
       if (!window.Razorpay) throw new Error('Payment उघडता आलं नाही — थोड्या वेळाने पुन्हा प्रयत्न करा');
       var rz = new Razorpay({
         key: o.key_id, amount: o.amount, currency: o.currency || 'INR', order_id: o.order_id,
-        name: 'NKs EduOrbit', description: o.batch + ' — ' + (o.period === 'yearly' ? 'Yearly' : 'Monthly'),
+        name: 'NKs EduOrbit', description: o.batch + ' — ' + ({ monthly: 'Monthly', quarterly: '3 Months', halfyearly: '6 Months', yearly: 'Yearly' }[o.period] || o.period),
         prefill: { name: name || o.name, contact: mobile.replace(/\D/g, '').slice(-10) }, theme: { color: '#7b2ff7' },
         handler: function (r) {
           btn.textContent = '⏳ Payment तपासत आहे…';
@@ -346,6 +360,8 @@
 
   $('p-monthly').onclick = function () { pick('monthly'); };
   $('p-yearly').onclick = function () { pick('yearly'); };
+  $('p-quarterly').onclick = function () { pick('quarterly'); };
+  $('p-halfyearly').onclick = function () { pick('halfyearly'); };
   $('pay').onclick = pay;
   $('err-retry').onclick = load;
   load();

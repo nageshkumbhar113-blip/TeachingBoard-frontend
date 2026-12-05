@@ -2521,7 +2521,7 @@ const ADMIN = (() => {
     if (!box) return;
     if (_wkGenBatch !== ($('wk-batch')?.value || '')) { _wkGenParts = []; _wkGenExam = ''; _wkGenMsg = {}; _wkGenBatch = $('wk-batch')?.value || ''; }
     // a saved 4थी / 7वी schedule opened again: find the bank subjects without pressing the pattern button
-    const bn = $('wk-batch')?.value || '', ex = !/(शिष्यवृत्ती|scholar|UPS)/i.test(bn) ? '' : /(4\s*थी|चौथी|4th)/i.test(bn) ? '4' : /(7\s*वी|सातवी|7th|8\s*वी|आठवी|8th|UPS)/i.test(bn) ? '7' : '';
+    const bn = $('wk-batch')?.value || '', ek = (API.engineKeyOf && API.engineKeyOf(bn)) || '', ex = ek ? ek.slice(3, 4) : !/(शिष्यवृत्ती|scholar|UPS)/i.test(bn) ? '' : /(4\s*थी|चौथी|4th)/i.test(bn) ? '4' : /(7\s*वी|सातवी|7th|8\s*वी|आठवी|8th|UPS)/i.test(bn) ? '7' : '';
     if (!_wkGenParts.length && ex) {
       const pt = _WK_PATTERNS.find(x => x.exam === ex && /en$/.test(x.id) === (_wkLang(bn) === 'en')), subs = _wkPool.map(x => x.subject);
       _wkGenParts = pt.papers.flatMap(p => p.parts).filter(part => window.SCHGEN?.GROUPS[ex]?.[part.gen]).map(part => ({ label: part.label, gen: part.gen, subject: subs.find(n => part.match.some(m => n.toLowerCase().includes(m))) })).filter(g => g.subject);
@@ -2537,7 +2537,7 @@ const ADMIN = (() => {
   }
   // the class's medium (owner 2026-12-05): English medium → English questions, its मराठी (third language) in मराठी;
   // सेमी → गणित English + मराठी; the English-medium (first language) English lessons only for English medium
-  const _wkLang = bn => (/semi|सेमी/i.test(bn || '') ? 'semi' : /english/i.test(bn || '') ? 'en' : 'mr');
+  const _wkLang = bn => { const k = (API.engineKeyOf && API.engineKeyOf(bn)) || ''; return k ? k.split('-')[1] : /semi|सेमी/i.test(bn || '') ? 'semi' : /english/i.test(bn || '') ? 'en' : 'mr'; };
   async function _wkGenFill(i) {
     const g = _wkGenParts[i], batch = $('wk-batch')?.value, n = Number($('wk-bank').querySelector(`.wk-gen-n[data-i="${i}"]`)?.value || 200);
     if (!g || !batch || _wkGenBusy) return;

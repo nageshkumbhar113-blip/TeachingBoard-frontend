@@ -178,6 +178,9 @@ const TEACHER_PAPER_BUILDER = (() => {
     _subjects = [];
     _chapters = [];
     _resetPaperState();
+    // 🤖 an engine course: the full-paper buttons show at once (no lesson needs to be picked for them)
+    if ($('tpb-comp-section')) $('tpb-comp-section').style.display = _engKey() && _isExam ? '' : 'none';
+    _engineControls();
 
     const subjectList = $('tpb-subject-list');
     const chapterList = $('tpb-chapter-list');
@@ -263,7 +266,8 @@ const TEACHER_PAPER_BUILDER = (() => {
     const hasChapter = _chapters.length > 0;
     // competitive: no 1/2/3-mark pickers or board sections — only "how many questions" + one click
     $('tpb-marks-section').style.display = hasChapter && !_isExam ? '' : 'none';
-    $('tpb-comp-section').style.display = hasChapter && _isExam ? '' : 'none';
+    $('tpb-comp-section').style.display = (hasChapter || _engKey()) && _isExam ? '' : 'none';
+    _engineControls();
     const bp = $('tpb-board-panel'); if (bp && _isExam) bp.style.display = 'none';
     // competitive: one click saves the paper; its Preview / PDFs are in the panel below
     $('tpb-selected-section').style.display = hasChapter && !_isExam ? '' : 'none';
@@ -454,8 +458,78 @@ const TEACHER_PAPER_BUILDER = (() => {
     _compQuizzes(_batch).catch(() => {});
   }
 
+  // ── 🤖 4थी / 7वी engine course (owner 2026-12-05): the paper is made on this phone from the engine; the server keeps
+  // only the recipe (key, lessons, seed) — the same questions come back for the preview / PDF on any phone ──
+  const _engKey = () => (_batch && window.API?.engineKeyOf ? API.engineKeyOf(_batch) : '');
+  const _ESUB = { 'English': ['english', 'इंग्रजी', 'eng'], 'गणित': ['गणित', 'maths', 'math', 'mathematics'], 'बुद्धिमत्ता': ['बुद्धिमत्ता', 'intelligence', 'mat'], 'मराठी': ['मराठी', 'marathi'] };
+  const _engSub = classSub => Object.keys(_ESUB).find(k => _ESUB[k].includes(String(classSub || '').trim().toLowerCase())) || '';
+  function _engineControls() {
+    const sec = $('tpb-comp-section'); if (!sec) return;
+    let box = $('tpb-eng-box'); const key = _engKey();
+    if (!key) { box?.remove(); return; }
+    if (!box) { box = document.createElement('div'); box.id = 'tpb-eng-box'; box.className = 'tpb-autofill-row'; box.style.flexWrap = 'wrap'; sec.querySelector('h4')?.after(box); }
+    box.innerHTML = `<span class="td-hint td-hint-sm" style="flex:1 1 100%">🤖 हे पेपर engine मधून तुमच्या phone वरच बनतात (परीक्षेसारखे प्रश्न, उत्तर व उकलसह).</span>
+      <select id="tpb-eng-level" class="td-modal-select" aria-label="पातळी"><option value="3">Mix</option><option value="0">सोपी</option><option value="1">मध्यम</option><option value="2">कठीण</option></select>
+      <button type="button" class="td-send-notif-btn" data-engp="1">📄 पूर्ण पेपर 1 (75)</button><button type="button" class="td-send-notif-btn" data-engp="2">📄 पूर्ण पेपर 2 (75)</button>`;
+    box.querySelectorAll('[data-engp]').forEach(b => { b.onclick = () => _createEngine(null, +b.dataset.engp); });
+  }
+  // the exam's papers (dtEngine paperParts): English medium P1 = English 25 + गणित 50, P2 = मराठी 25 + बुद्धिमत्ता 50
+  function _engPaperParts(k, lang) {
+    if (k === 1) return [{ subject: lang === 'en' ? 'English' : 'मराठी', count: 25 }, { subject: 'गणित', count: 50 }];
+    return [{ subject: lang === 'en' ? 'मराठी' : 'English', count: 25 }, { subject: 'बुद्धिमत्ता', count: 50 }];
+  }
+  async function _engineQuiz(full) {
+    const E = await ENGINE_LOADER.ready(), e = full.engine, ex = e.key.slice(3, 4), lang = e.key.split('-')[1], out = [];
+    for (const [i, p] of e.parts.entries()) {
+      const L = lang === 'en' && p.subject === 'मराठी' ? 'mr' : lang;
+      out.push(...await E.paper({ exam: ex, lang: L, level: e.level, parts: [{ subject: p.subject, lessons: p.lessons?.length ? p.lessons : undefined, count: p.count }], seed: `${e.seed}|${i}` }));
+    }
+    return { title: full.paperTitle || 'Test', batch: full.batchId || _batch, subject: e.parts.map(p => p.subject).join(', '), positive_marks: 1,
+      questions: out.map((q, k) => ({ q_id: `e${k + 1}`, question: q.question, options: q.options || {}, option_images: q.option_images || {}, image: q.image || '', answer: q.answer, explanation: (q.explanation || '') + (q.sol_image ? '\n🖼 ' + q.sol_image : '') })) };
+  }
+  async function _createEngine(n, paperNo) {
+    const key = _engKey(), status = $('tpb-comp-status'), lang = key.split('-')[1];
+    if (_quota && !_quota.allowed) { APP?.toast?.(`You have used the ${_quota.limit} free papers for this batch.`, 'error'); return; }
+    let E; try { E = await ENGINE_LOADER.ready(); } catch { APP?.toast?.('Engine उघडले नाही', 'error'); return; }
+    const level = +($('tpb-eng-level')?.value ?? 3);
+    let parts;
+    if (paperNo) parts = _engPaperParts(paperNo, lang).map(p => ({ ...p, lessons: [] }));
+    else {
+      // the chosen lessons → the engine's subjects and lessons (English medium shows the English lesson names)
+      const cat = E.catalog(key.slice(3, 4))[0], by = new Map();
+      for (const c of _chapters) {
+        const es = _engSub(c.subject), s = cat?.subjects.find(x => x.subject === es), l = s?.lessons.find(x => x.name === c.chapter || x.name_en === c.chapter);
+        if (!l) continue;
+        if (!by.has(es)) by.set(es, []); by.get(es).push(l.name);
+      }
+      if (!by.size) { if (status) status.textContent = '❌ निवडलेले धडे engine मध्ये सापडले नाहीत. दुसरे धडे निवडा.'; return; }
+      const subs = [...by.keys()], per = Math.floor(n / subs.length);
+      parts = subs.map((sub, i) => ({ subject: sub, lessons: by.get(sub), count: per + (i < n - per * subs.length ? 1 : 0) }));
+    }
+    const engine = { key, parts, seed: Math.random().toString(36).slice(2, 12), level, v: E.version || '' };
+    if (status) status.textContent = '⏳ प्रश्न तयार होत आहेत…';
+    try {
+      const quiz = await _engineQuiz({ engine, paperTitle: '', batchId: _batch });
+      if (!quiz.questions.length) { if (status) status.textContent = '❌ प्रश्न बनले नाहीत.'; return; }
+      const subIds = _subjects.length ? _subjects : [...new Set(parts.map(p => p.subject))];
+      const chIds = _chapters.length ? _chapters.map(c => c.chapterId) : parts.map(p => _makeChapterId(_batch, p.subject, `पेपर ${paperNo}`));
+      const title = $('tpb-title')?.value?.trim() || (paperNo ? `सराव पेपर ${paperNo}` : `Test (${quiz.questions.length} प्रश्न)`);
+      const paper = await API.createTeacherSlsPaperManual({ batchId: _batch, chapterId: chIds[0], subjectId: subIds[0], chapterIds: chIds, subjectIds: subIds, paperTitle: title, questions: [], engine });
+      paper._mcqPaper = true; paper.engine = paper.engine || engine;
+      APP?.toast?.(`✅ "${paper.paperTitle}" तयार (${quiz.questions.length} प्रश्न)`, 'success');
+      if (status) status.textContent = `✅ ${quiz.questions.length} प्रश्नांचा पेपर तयार — खाली Preview / PDF.`;
+      window.USAGE?.bump('papers');
+      _showPdfExportPanel(paper);
+      _refreshQuota();
+    } catch (err) {
+      console.error('engine paper failed', err);
+      if (status) status.textContent = err?.code === 'PAPER_LIMIT' ? '❌ ' + err.message : '❌ पेपर save झाला नाही. Internet तपासा.';
+    }
+  }
+
   async function _createCompetitive() {
     const n = Math.max(1, Math.min(200, parseInt($('tpb-comp-count')?.value, 10) || 0));
+    if (_engKey()) { if (!_chapters.length) { APP?.toast?.('आधी विषय आणि धडे निवडा', 'error'); return; } return _createEngine(n, 0); }
     const status = $('tpb-comp-status'), btn = $('tpb-comp-btn');
     if (!_batch || !_chapters.length) { APP?.toast?.('आधी विषय आणि धडे निवडा', 'error'); return; }
     if (_quota && !_quota.allowed) { APP?.toast?.(`You have used the ${_quota.limit} free papers for this batch. Unlimited unlocks when ${_quota.need} students of this batch have paid (${_quota.paid} / ${_quota.need}).`, 'error'); return; }
@@ -765,7 +839,7 @@ const TEACHER_PAPER_BUILDER = (() => {
     if (!full) { APP?.toast?.('Paper उघडता आला नाही', 'error'); return; }
     const show = async withAns => {
       document.querySelectorAll('.tpb-preview-mode-btn').forEach(b => b.classList.toggle('active', (b.dataset.mode === 'answer') === withAns));
-      if (body) body.innerHTML = `<div class="tpb-prev-page">${await QUIZ_PDF.previewHtml(await _localPics(_quizFromPaper(full)), withAns, { institutionName, language })}</div>`;
+      if (body) body.innerHTML = `<div class="tpb-prev-page">${await QUIZ_PDF.previewHtml(full.engine ? await _engineQuiz(full) : await _localPics(_quizFromPaper(full)), withAns, { institutionName, language })}</div>`;
       // the maths ($\dfrac{1}{3}$ …) was shown as raw text in this preview (owner 2026-11-28) — draw it like the PDF does
       if (body && QUIZ_PDF.ensureKatex) {
         try { await QUIZ_PDF.ensureKatex(); QUIZ_PDF.renderMath(body); } catch (e) { console.warn('KaTeX unavailable in preview:', e.message); }
@@ -790,7 +864,8 @@ const TEACHER_PAPER_BUILDER = (() => {
       await DB.setSetting?.(INSTITUTION_NAME_KEY, institutionName).catch(() => {});
       await DB.setSetting?.(PDF_LANGUAGE_KEY, language).catch(() => {});
       const full = await API.fetchTeacherSlsPaper(paper._id);
-      if (_isMcqPaper(full) && window.QUIZ_PDF) await QUIZ_PDF.exportQuizPaper(await _localPics(_quizFromPaper(full)), { withAnswers, institutionName, language });
+      if (full.engine && window.QUIZ_PDF) await QUIZ_PDF.exportQuizPaper(await _engineQuiz(full), { withAnswers, institutionName, language });
+      else if (_isMcqPaper(full) && window.QUIZ_PDF) await QUIZ_PDF.exportQuizPaper(await _localPics(_quizFromPaper(full)), { withAnswers, institutionName, language });
       else if (withAnswers) await PAPER_PDF.exportAnswerSheet(full, { institutionName, language });
       else await PAPER_PDF.exportQuestionPaper(full, { institutionName, language });
       if (status) status.textContent = '✅ PDF तयार झाला — share sheet उघडलं आहे.';

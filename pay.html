@@ -141,7 +141,7 @@
         amount,
         currency,
         name: 'Nks EduOrbit',
-        description: `${batch} — ${period === 'yearly' ? 'Yearly' : 'Monthly'}`,
+        description: `${batch} — ${({ monthly: 'Monthly', quarterly: '3 Months', halfyearly: '6 Months', yearly: 'Yearly' })[period] || period}`,
         order_id: orderId,
         prefill: { name, contact },
         theme: { color: '#0b1a35' },
@@ -175,7 +175,7 @@
       showError('Payment link अपूर्ण आहे', 'कृपया app मध्ये परत जाऊन पुन्हा Plan निवडा.');
     } else {
       document.getElementById('d-batch').textContent = batch || '—';
-      document.getElementById('d-period').textContent = period === 'yearly' ? 'Yearly' : 'Monthly';
+      document.getElementById('d-period').textContent = ({ monthly: 'Monthly', quarterly: '3 Months', halfyearly: '6 Months', yearly: 'Yearly' })[period] || period;
       document.getElementById('d-amount').textContent = `₹${(amount / 100).toLocaleString('en-IN')}`;
       show('view-details');
     }

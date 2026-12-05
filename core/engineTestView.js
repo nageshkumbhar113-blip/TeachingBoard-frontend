@@ -72,7 +72,7 @@ const ENGINE_TEST_VIEW = (() => {
     const opt = (v, t, cur) => `<option value="${esc(v)}"${v === cur ? ' selected' : ''}>${esc(t)}</option>`;
     body.innerHTML = `
       ${st.admin ? `<div class="etv-sw"><span>शिक्षकांना Test 1–4 दाखवा:</span><button type="button" class="etv-b${st.cfg.teacher_tests ? ' on' : ''}" data-sw="1">चालू</button><button type="button" class="etv-b${st.cfg.teacher_tests ? '' : ' on'}" data-sw="0">बंद</button></div>` + ['4', '7'].map(ex => { const p = st.cfg.practice?.[ex] || { on: false, per_day: 1 }; return `<div class="etv-sw"><span>📄 ${ex === '4' ? '4थी' : '7वी'} रोजचा सराव पेपर (Digital Teacher):</span><button type="button" class="etv-b${p.on ? ' on' : ''}" data-pr="${ex}" data-on="1">चालू</button><button type="button" class="etv-b${p.on ? '' : ' on'}" data-pr="${ex}" data-on="0">बंद</button><label>दिवसाला <select data-prn="${ex}">${[1, 2, 3, 4, 5, 6, 8, 10].map(n => `<option${n === p.per_day ? ' selected' : ''}>${n}</option>`).join('')}</select> पेपर</label></div>`; }).join('') + `` : '<p class="etv-note">तुमच्या विद्यार्थ्यांना Digital Teacher मध्ये हेच प्रश्न मिळतात — यावर तुमचा video बनवू शकता.</p>'}
-      ${st.admin ? '<div class="etv-sw" id="etv-maha" style="display:block"></div>' : ''}
+      ${st.admin ? '<div class="etv-sw" id="etv-courses" style="display:block"></div><div class="etv-sw" id="etv-maha" style="display:block"></div>' : ''}
       <div class="etv-row">
         <select data-k="exam" aria-label="इयत्ता">${opt('4', '4थी शिष्यवृत्ती', st.exam)}${opt('7', '7वी शिष्यवृत्ती', st.exam)}</select>
         <select data-k="lang" aria-label="माध्यम">${MEDIA.map(([v, t]) => opt(v, t, st.lang)).join('')}</select>
@@ -100,19 +100,55 @@ const ENGINE_TEST_VIEW = (() => {
         draw();
       }
     };
-    if (st.admin) maha();
+    if (st.admin) { courses(); maha(); }
     list();
   }
 
   // ── Admin: 🏆 the महा-Test's questions from the engine (made here, pictures uploaded once, kept apart from the
   //    class's bank; a महा-Test schedule with "प्रश्न कुठून: 🤖 इंजिन" draws its papers from them) ──
+  // ── 🎓 Engine courses (owner 2026-12-05): the 6 fixed courses made from the engine; the Admin only sets price,
+  // offers, cover, on/off (Pricing / Classes tabs). Subjects and lessons come from here; "धडे अपडेट करा" adds new ones.
+  const SUBN = { mr: { 'मराठी': 'मराठी', 'गणित': 'गणित', 'बुद्धिमत्ता': 'बुद्धिमत्ता', 'English': 'इंग्रजी' }, en: { 'English': 'English', 'गणित': 'Maths', 'बुद्धिमत्ता': 'Intelligence', 'मराठी': 'Marathi' } };
+  const ALIAS = { 'English': ['english', 'इंग्रजी', 'eng'], 'गणित': ['गणित', 'maths', 'math', 'mathematics'], 'बुद्धिमत्ता': ['बुद्धिमत्ता', 'intelligence', 'mat'], 'मराठी': ['मराठी', 'marathi'] };
+  function courseSubjects(c) {
+    const en = c.lang === 'en', names = SUBN[en ? 'en' : 'mr'];
+    return subsFor(st.E.catalog(c.exam)[0], c.lang).map(s => ({ name: names[s.subject] || s.subject, aliases: ALIAS[s.subject] || [], chapters: s.lessons.map(l => (en ? l.name_en || l.name : l.name)) }));
+  }
+  const CS = { open: false, msg: '' };
+  async function courses() {
+    const box = document.getElementById('etv-courses'); if (!box) return;
+    if (!CS.open) { box.innerHTML = '<button type="button" class="etv-b" data-cact="open">🎓 Engine courses (4थी / 7वी, 3 माध्यमे)</button> <span class="etv-note">course एकदा engine मधून तयार — विषय, धडे engine कडून; किंमत / offer Admin कडून</span>'; box.onclick = e => { if (e.target.dataset.cact === 'open') { CS.open = true; courses(); } }; return; }
+    box.innerHTML = '<p class="etv-note">लोड होत आहे…</p>';
+    let d; try { d = await API.engineCoursesGet(); } catch (e) { box.innerHTML = `<p class="etv-note">झाले नाही: ${esc(e.message || '')}</p>`; return; }
+    const o = (v, t, cur) => `<option value="${esc(v)}"${v === cur ? ' selected' : ''}>${esc(t)}</option>`;
+    const free = d.batches.filter(n => !d.list.some(c => c.linked?.name === n));
+    const price = p => [['monthly', '1 म'], ['quarterly', '3 म'], ['halfyearly', '6 म'], ['yearly', 'वर्ष']].filter(([k]) => p[k] > 0).map(([k, n]) => `${n} ₹${p[k]}`).join(' · ') || '⚠️ किंमत ठरवा (Pricing tab)';
+    box.innerHTML = `<b>🎓 Engine courses</b> <span class="etv-note">विषय व धडे engine मधून येतात — Admin ने बदलू नयेत. किंमत, सूट, cover, चालू/बंद Admin च्या Pricing / Classes tab मधून.</span>` + d.list.map(c => `
+      <div class="etv-row" data-ckey="${esc(c.key)}" style="border-top:1px solid #8883;padding-top:6px">
+        <span style="flex:1 1 220px"><b>${esc(c.key)}</b> · ${c.exam === '4' ? '4थी' : '7वी'} · ${c.lang === 'en' ? 'English' : c.lang === 'semi' ? 'सेमी' : 'मराठी'} माध्यम<br>
+        ${c.linked ? `✅ <b>${esc(c.linked.name)}</b>${c.linked.active ? '' : ' (बंद)'} · ${esc(price(c.linked.prices))} · ${c.linked.subjects.map(s => `${esc(s.name)} ${s.chapters}`).join(', ')}` : '<span class="etv-note">अजून जोडलेला नाही</span>'}</span>
+        ${c.linked ? '<button type="button" class="etv-b" data-cact="sync">🔄 धडे अपडेट करा</button>' : `<select data-c="link" aria-label="आधीचा class"><option value="">— आधीचा class जोडा —</option>${free.map(n => o(n, n, c.guess)).join('')}</select><button type="button" class="etv-b" data-cact="link">🔗 जोडा</button><input data-c="name" value="${esc(c.name)}" aria-label="नव्या class चे नाव" style="min-width:220px"><button type="button" class="etv-b" data-cact="new">➕ नवा तयार करा</button>`}
+      </div>`).join('') + `<p class="etv-note" id="etv-cmsg">${esc(CS.msg)}</p>`;
+    box.onclick = async e => {
+      const a = e.target.dataset.cact; if (!a) return; e.stopPropagation();
+      const row = e.target.closest('[data-ckey]'), c = d.list.find(x => x.key === row?.dataset.ckey); if (!c) return;
+      const body = { key: c.key, subjects: courseSubjects(c) };
+      if (a === 'link') { body.link = row.querySelector('[data-c=link]').value; if (!body.link) { CS.msg = 'आधी class निवडा'; return courses(); } }
+      if (a === 'new') body.name = row.querySelector('[data-c=name]').value.trim();
+      e.target.disabled = true;
+      try { const r = await API.engineCourseSave(body); CS.msg = `✓ ${r.name} = ${r.key} · ${r.added} विषय/धडे जोडले`; API.syncServerBatches?.().catch(() => {}); }
+      catch (err) { CS.msg = 'झाले नाही: ' + (err.message || ''); }
+      courses();
+    };
+  }
+
   const M = { batch: '', open: false };
   async function maha() {
     const box = document.getElementById('etv-maha'); if (!box) return;
     if (!M.open) { box.innerHTML = '<button type="button" class="etv-b" data-mact="open">🏆 महा-Test साठी इंजिन प्रश्न</button> <span class="etv-note">4थी / 7वी च्या महा-Test चे प्रश्न इंजिनमधून (विद्यार्थ्यांच्या बँकेत दिसत नाहीत)</span>'; box.onclick = e => { if (e.target.dataset.mact === 'open') { M.open = true; maha(); } }; return; }
     const batches = ((await DB.getAllBatches().catch(() => [])) || []).map(b => b.name || b).filter(Boolean);
     if (!batches.includes(M.batch)) M.batch = batches.find(b => /शिष्यवृत्ती|scholar/i.test(b)) || batches[0] || '';
-    const ex = /(^|[^0-9])7\s*(वी|th)|सातवी/i.test(M.batch) ? '7' : '4', lang = /semi|सेमी/i.test(M.batch) ? 'semi' : /english/i.test(M.batch) ? 'en' : 'mr';
+    const ek = (window.API?.engineKeyOf && API.engineKeyOf(M.batch)) || '', ex = ek ? ek.slice(3, 4) : /(^|[^0-9])7\s*(वी|th)|सातवी/i.test(M.batch) ? '7' : '4', lang = ek ? ek.split('-')[1] : /semi|सेमी/i.test(M.batch) ? 'semi' : /english/i.test(M.batch) ? 'en' : 'mr';
     // the class's subjects as the server has them (a महा-Test paper uses those names) + the engine questions kept for each
     let bsubs = [], have = {};
     try { const pool = (await API.adminWeekly('GET', '/pool?batch=' + encodeURIComponent(M.batch) + '&source=engine')).data || []; bsubs = pool.map(x => x.subject); have = Object.fromEntries(pool.map(x => [x.subject, x.questions])); }

@@ -23,18 +23,17 @@ const DT_ENGINE = (() => {
   const PASS = 60, RATE_KEY = 'dt_rate', VOICE_KEY = 'dt_voice', PLAY = 'https://play.google.com/store/apps/details?id=com.nkseduorbit.student';
 
   // ── which classes: 4थी / 7वी शिष्यवृत्ती only ──
-  function examOf(batch) {
-    const b = String(batch || '');
-    if (!/शिष्यवृत्ती|scholarship/i.test(b)) return null;
-    if (/(^|[^0-9])4\s*(थी|th)|चौथी/i.test(b)) return '4';
-    if (/(^|[^0-9])7\s*(वी|th)|सातवी/i.test(b)) return '7';
-    return null;
-  }
+  // 🎓 the course's fixed engine key from the server (sch4-mr, sch7-en …; owner 2026-12-05) — never its name;
+  // an older course without a key: guessed from the name as before (API.engineKeyOf does both)
+  const keyOf = batch => (window.API?.engineKeyOf ? API.engineKeyOf(batch) : '');
+  function examOf(batch) { const k = keyOf(batch); return k ? k.slice(3, 4) : null; }
   function langOf(batch, medium) {
+    const k = keyOf(batch);
+    if (k && !medium) return k.split('-')[1];
     const t = `${batch || ''} ${medium || ''}`;
     if (/semi|सेमी/i.test(t)) return 'semi';
     if (/english/i.test(t)) return 'en';
-    return 'mr';
+    return k ? k.split('-')[1] : 'mr';
   }
   let C = null;   // { exam, lang, batch, en }
   async function context(profile) {
@@ -47,6 +46,8 @@ const DT_ENGINE = (() => {
     return C;
   }
   const active = () => !!C;
+  // the lesson's name in the course: English medium sees it in English (the key inside stays the मराठी name)
+  const chName = les => (C?.en && window.ENGINE?.nameEn ? ENGINE.nameEn(les) || les : les);
   // ── each medium studies its own paper (owner 2026-12-05) ──
   // English medium: Paper 1 = English (first language) 25 + गणित 50, Paper 2 = मराठी (third language) 25 + बुद्धिमत्ता 50 —
   // its मराठी questions are made in मराठी. Marathi / सेमी medium: Paper 1 = मराठी 25 + गणित 50, Paper 2 = English 25 +
@@ -90,7 +91,7 @@ const DT_ENGINE = (() => {
         _bsubs = null; await classSub(s.subject, batch);
       }
       if (!have.has(sub)) { have.add(sub); for (const ch of (await DB.getChaptersByBatchSubject(batch, sub).catch(() => [])) || []) have.add(sub + '' + (ch.name || ch)); }
-      for (const l of s.lessons) if (!have.has(sub + '' + l.name)) { await DB.saveSubjectChapter({ batch, subject: sub, name: l.name }, { queueOnFailure: false }).catch(() => {}); have.add(sub + '' + l.name); }
+      for (const l of s.lessons) { const cn = chName(l.name); if (!have.has(sub + '' + cn)) { await DB.saveSubjectChapter({ batch, subject: sub, name: cn }, { queueOnFailure: false }).catch(() => {}); have.add(sub + '' + cn); } }
     }
     return true;
   }
@@ -100,8 +101,9 @@ const DT_ENGINE = (() => {
     const p = await API.getStudentProfile?.().catch(() => null); if (!(await context(p)) || C.batch !== batch) return false;
     const E = await ENGINE_LOADER.ready().catch(() => null); if (!E) return false;
     for (const s of subjectsOf(E.catalog(C.exam)[0])) {
-      if (await classSub(s.subject, batch) !== subject || !s.lessons.some(l => l.name === chapter)) continue;
-      for (const no of [1, 2, 3, 4]) if (!(await DB.getQuiz(quizId(s.subject, chapter, no)).catch(() => null))) await makeTest(s.subject, chapter, no).catch(e => console.warn('engine test', e));
+      const les = s.lessons.find(l => l.name === chapter || chName(l.name) === chapter)?.name;
+      if (await classSub(s.subject, batch) !== subject || !les) continue;
+      for (const no of [1, 2, 3, 4]) if (!(await DB.getQuiz(quizId(s.subject, les, no)).catch(() => null))) await makeTest(s.subject, les, no).catch(e => console.warn('engine test', e));
       return true;
     }
     return false;
@@ -131,7 +133,7 @@ const DT_ENGINE = (() => {
     const id = quizId(sub, les, no), name = E.testName(les, no, no ? no - 1 : level, C.en ? 'en' : 'mr'), now = new Date().toISOString();
     const old = no ? await DB.getQuiz(id).catch(() => null) : null;
     const quiz = {
-      quiz_id: id, title: name, batch: C.batch, subject: await classSub(sub), chapter: les, status: 'published', source: 'engine',
+      quiz_id: id, title: name, batch: C.batch, subject: await classSub(sub), chapter: chName(les), status: 'published', source: 'engine',
       timer_mode: 'per_question', timer_value: SEC, shuffle: false, version: 1, synced: true,
       created_at: old?.created_at || now, updated_at: now,
       dt: { exam: C.exam, lang, subject: sub, lesson: les, no, level: no ? no - 1 : level },
@@ -634,13 +636,13 @@ const DT_ENGINE = (() => {
     } else if (offer) UI.say(T(`${nmC()}सूट संपायला अजून ${leftTxt(ms)}.`, `${nmC()}the offer ends in ${leftTxt(ms)}.`));
     else UI.say(T(`${nmC()}Test Series घेतली की सगळ्या tests पुन्हा उघडतील.`, `${nmC()}take the Test Series to open all tests again.`));
     // the card: prices, ⏳, pay here, the message + forward to the parents, help
-    const plans = ['monthly', 'yearly'].filter(k => fe?.[k]);
+    const plans = ['monthly', 'quarterly', 'halfyearly', 'yearly'].filter(k => fe?.[k]);
     const main = plans[0];
     const pr = k => fe[k].offer_price < fe[k].price ? `<s>₹${fe[k].price}</s> <b>₹${fe[k].offer_price}</b>` : `<b>₹${fe[k].price}</b>`;
     const id = 'dtf' + Date.now().toString(36);
     UI.card(`<div id="${id}" class="dtf"><b>🎯 NKs Edu Test Series${offer ? ` — 🎁 ${offer.percent}% ${T('सूट', 'off')}` : ''}</b>
       ${offer ? `<div class="dtf-timer">⏳ ${T('सूट संपायला', 'Offer ends in')} <b data-left>${leftTxt(ms)}</b> <small>(${T('फक्त पहिल्या payment वर', 'first payment only')})</small></div>` : ''}
-      ${plans.map(k => `<div class="dtf-price">${k === 'monthly' ? T('📅 महिना', '📅 Monthly') : T('🗓️ वर्ष', '🗓️ Yearly')}: ${pr(k)}</div>`).join('')}
+      ${plans.map(k => `<div class="dtf-price">${({ monthly: T('📅 1 महिना', '📅 1 month'), quarterly: T('🗓️ 3 महिने', '🗓️ 3 months'), halfyearly: T('🗓️ 6 महिने', '🗓️ 6 months'), yearly: T('🏆 वर्ष', '🏆 1 year') })[k]}: ${pr(k)}</div>`).join('')}
       <div class="dt-row"><button type="button" class="dt-pill dt-go" data-act="buy">💳 ${T('आत्ता घ्या', 'Take it now')}</button></div>
       <div class="dtf-msg" data-msg>${main ? T('pay link तयार करत आहे…', 'Making the pay link…') : ''}</div>
       ${helpHtml()}</div>`);

@@ -28,7 +28,7 @@ const PAYMENT = (() => {
 
     let batches = [];
     try { batches = await API.getBatchPlans(); } catch (e) { console.warn('plans load failed', e); }
-    const paid = (batches || []).filter(b => (b.monthly_price > 0 || b.yearly_price > 0));
+    const paid = (batches || []).filter(b => _PLANS.some(([k]) => b[k + '_price'] > 0));
 
     // Board/Medium search filter — only shown when there's actually more
     // than one distinct value to filter by (batches missing this metadata,
@@ -245,23 +245,20 @@ const PAYMENT = (() => {
     host.querySelector('#pay-yt-cancel')?.addEventListener('click', () => _renderYtDiscountBlock(student));
   }
 
+  const _PLANS = [['monthly', '📅', '1 महिना', 'Popular'], ['quarterly', '🗓️', '3 महिने', ''], ['halfyearly', '🗓️', '6 महिने', ''], ['yearly', '🏆', 'वर्षभर (30 एप्रिलपर्यंत)', '']];
   function _renderPlans(batch, student, onActivated) {
     const host = _overlay?.querySelector('#pay-plans');
     if (!host || !batch) return;
 
     const btns = [];
-    if (batch.monthly_price > 0) {
-      btns.push(`<button class="admit-plan-btn featured" data-plan="monthly" data-price="${batch.monthly_price}">
-        <span class="admit-plan-name">📅 Monthly <span class="admit-plan-badge">Popular</span></span>
-        <span class="admit-plan-price" data-price-el>₹${_esc(batch.monthly_price)}</span>
+    // 1, 3, 6 months and a year (owner 2026-12-05) — a plan shows only when the class has its price
+    _PLANS.forEach(([k, icon, name, badge], i) => {
+      const pr = Number(batch[k + '_price'] || 0); if (!(pr > 0)) return;
+      btns.push(`<button class="admit-plan-btn${i === 0 ? ' featured' : ''}" data-plan="${k}" data-price="${pr}">
+        <span class="admit-plan-name">${icon} ${name}${badge ? ` <span class="admit-plan-badge">${badge}</span>` : ''}</span>
+        <span class="admit-plan-price" data-price-el>₹${_esc(pr)}</span>
       </button>`);
-    }
-    if (batch.yearly_price > 0) {
-      btns.push(`<button class="admit-plan-btn" data-plan="yearly" data-price="${batch.yearly_price}">
-        <span class="admit-plan-name">🗓️ Yearly</span>
-        <span class="admit-plan-price" data-price-el>₹${_esc(batch.yearly_price)}</span>
-      </button>`);
-    }
+    });
     // 🎯 what the Test Series holds — the same lines as the WhatsApp bot and the pay page (server: utils/seriesInfo.js)
     const lines = Array.isArray(batch.series_lines) ? batch.series_lines.filter(l => !/^💳/.test(l)) : [];
     const about = lines.length ? `<div class="admit-series" style="text-align:left;margin:4px 0 10px;padding:10px 12px;border-radius:12px;background:var(--surface2,rgba(127,127,127,.1));font-size:.82rem;line-height:1.55">

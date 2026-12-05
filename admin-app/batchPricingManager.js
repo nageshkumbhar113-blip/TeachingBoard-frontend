@@ -81,6 +81,8 @@ const BATCH_PRICING = (() => {
         icon: batch.icon || '📚',
         monthly_price: batch.monthly_price || 0,
         yearly_price: batch.yearly_price || 0,
+        quarterly_price: batch.quarterly_price || 0,
+        halfyearly_price: batch.halfyearly_price || 0,
         trial_days: batch.trial_days != null ? batch.trial_days : 1,
         description: batch.description || '',
         is_active: batch.is_active !== false,
@@ -110,7 +112,7 @@ const BATCH_PRICING = (() => {
     }
 
     container.innerHTML = _batches.map(batch => {
-      const hasPricing = batch.monthly_price > 0 || batch.yearly_price > 0;
+      const hasPricing = batch.monthly_price > 0 || batch.yearly_price > 0 || batch.quarterly_price > 0 || batch.halfyearly_price > 0;
 
       let statusBadge, statusClass, priceDisplay, editButtonText;
       if (!hasPricing) {
@@ -120,6 +122,8 @@ const BATCH_PRICING = (() => {
         statusBadge = '💳 Subscription'; statusClass = 'bp-paid';
         const parts = [];
         if (batch.monthly_price > 0) parts.push(`₹${batch.monthly_price}/mo`);
+        if (batch.quarterly_price > 0) parts.push(`₹${batch.quarterly_price}/3 mo`);
+        if (batch.halfyearly_price > 0) parts.push(`₹${batch.halfyearly_price}/6 mo`);
         if (batch.yearly_price > 0)  parts.push(`₹${batch.yearly_price}/yr`);
         if (batch.trial_days > 0)    parts.push(`${batch.trial_days}-day trial`);
         priceDisplay = parts.join('  •  ');
@@ -185,6 +189,8 @@ const BATCH_PRICING = (() => {
     if (nameInput) { nameInput.value = ''; nameInput.disabled = false; }
     if ($('bp-monthly-price')) $('bp-monthly-price').value = '';
     if ($('bp-yearly-price'))  $('bp-yearly-price').value = '';
+    if ($('bp-quarterly-price')) $('bp-quarterly-price').value = '';
+    if ($('bp-halfyearly-price')) $('bp-halfyearly-price').value = '';
     if ($('bp-trial-days'))    $('bp-trial-days').value = '1';
     if ($('bp-description'))    $('bp-description').value = '';
     const errEl = $('bp-error-msg');
@@ -212,6 +218,8 @@ const BATCH_PRICING = (() => {
       nameInput.disabled = true;
       if ($('bp-monthly-price')) $('bp-monthly-price').value = batch.monthly_price || '';
       if ($('bp-yearly-price'))  $('bp-yearly-price').value = batch.yearly_price || '';
+      if ($('bp-quarterly-price')) $('bp-quarterly-price').value = batch.quarterly_price || '';
+      if ($('bp-halfyearly-price')) $('bp-halfyearly-price').value = batch.halfyearly_price || '';
       if ($('bp-trial-days'))    $('bp-trial-days').value = batch.trial_days != null ? batch.trial_days : 1;
       if ($('bp-description'))    $('bp-description').value = batch.description || '';
     }
@@ -239,15 +247,18 @@ const BATCH_PRICING = (() => {
 
     const monthly = parseFloat($('bp-monthly-price')?.value) || 0;
     const yearly  = parseFloat($('bp-yearly-price')?.value) || 0;
+    const quarterly = parseFloat($('bp-quarterly-price')?.value) || 0, halfyearly = parseFloat($('bp-halfyearly-price')?.value) || 0;
     const trial   = parseInt($('bp-trial-days')?.value, 10);
 
-    if (monthly < 0 || yearly < 0) return _showError('Prices cannot be negative');
-    if (monthly <= 0 && yearly <= 0) return _showError('Set at least one of monthly or yearly price');
+    if (monthly < 0 || yearly < 0 || quarterly < 0 || halfyearly < 0) return _showError('Prices cannot be negative');
+    if (monthly <= 0 && yearly <= 0 && quarterly <= 0 && halfyearly <= 0) return _showError('Set at least one price');
     if (isNaN(trial) || trial < 0) return _showError('Trial days must be 0 or greater');
 
     const payload = {
       monthly_price: monthly,
       yearly_price: yearly,
+      quarterly_price: quarterly,
+      halfyearly_price: halfyearly,
       trial_days: trial,
       description: ($('bp-description')?.value || '').trim(),
     };

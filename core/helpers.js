@@ -172,6 +172,7 @@ const API = (() => {
       // does not reopen it).
       free_until: String(user.free_until || '').trim(),
       school_name: String(user.school_name || '').trim(),   // 📊 the progress card (2026-12-04)
+      engine_courses: (rememberEngineCourses(user.engine_courses, true), undefined),
       server_seen: (() => { const a = Date.parse(user.server_time || '') || 0; if (a) _setClockMax(a); return new Date(Math.max(a, Date.now())).toISOString(); })(),
       // Free-part visitor (no login): see startGuestSession / student-app/guest.js.
       guest: user.guest === true,
@@ -187,6 +188,22 @@ const API = (() => {
 
   async function getStudentProfile() {
     return await DB.getSetting('student_profile', null).catch(() => null);
+  }
+
+  // ── 🎓 engine courses (owner 2026-12-05): course name → fixed engine key (sch4-mr, sch7-en …) from the server ──
+  // The app reads the key, never guesses from the name — except for an older course the server has no key for.
+  const ENG_KEY = 'nks_engine_courses';
+  function engineCourseMap() { try { return JSON.parse(localStorage.getItem(ENG_KEY) || '{}') || {}; } catch { return {}; } }
+  function rememberEngineCourses(map, replace = false) {
+    if (!map || typeof map !== 'object') return;
+    try { localStorage.setItem(ENG_KEY, JSON.stringify(replace ? map : { ...engineCourseMap(), ...map })); } catch { /* private mode */ }
+  }
+  function engineKeyOf(name) {
+    const n = String(name || ''), m = engineCourseMap();
+    if (m[n]) return m[n];
+    if (!/शिष्यवृत्ती|scholarship/i.test(n)) return '';
+    const ex = /(^|[^0-9])4\s*(थी|th)|चौथी/i.test(n) ? '4' : /(^|[^0-9])7\s*(वी|th)|सातवी/i.test(n) ? '7' : '';
+    return ex ? `sch${ex}-${/semi|सेमी/i.test(n) ? 'semi' : /english/i.test(n) ? 'en' : 'mr'}` : '';
   }
 
   // ── a clock that never goes back (owner 2026-12-05) ──
@@ -1843,7 +1860,9 @@ const API = (() => {
 
   async function getBatchPlans() {
     const payload = await _sharedGet('plans', 30000, () => request('/batches/pricing/all'));
-    return payload?.data || [];
+    const list = payload?.data || [];
+    rememberEngineCourses(Object.fromEntries(list.filter(b => b?.engine_key).map(b => [b.name, b.engine_key])));
+    return list;
   }
 
   async function createPaymentOrder({ student_code, pin, batch, period }) {
@@ -3433,6 +3452,9 @@ const API = (() => {
   // 📚 scholarship generator stock (Admin › Create Quiz › 🎓 शिष्यवृत्ती › साठा वाढवा)
   async function schStockGet(exam = '4') { return (await request(`/sch-stock?exam=${encodeURIComponent(exam)}`, { headers: await _adminAuth() }))?.data || null; }
   // 🤖 the engine's महा-Test questions (Admin): counts per subject, add a batch of questions, clear
+  // 🎓 engine courses (Admin): the 6 fixed courses and the class each is linked to; make / link / update lessons
+  async function engineCoursesGet() { const r = await request('/batches/engine-courses', { headers: await _adminAuth() }); const d = r?.data || []; rememberEngineCourses(Object.fromEntries(d.filter(c => c.linked).map(c => [c.linked.name, c.key]))); return { list: d, batches: r?.batches || [] }; }
+  async function engineCourseSave(body) { const r = await request('/batches/engine-courses', { method: 'POST', headers: await _adminAuth(), body: JSON.stringify(body) }); return r?.data; }
   async function enginePoolGet(batch) { const r = await request('/weekly/admin/engine-pool?batch=' + encodeURIComponent(batch), { headers: await _adminAuth() }); return r?.data || {}; }
   async function enginePoolAdd(batch, subject, questions) { const r = await request('/weekly/admin/engine-pool', { method: 'POST', headers: await _adminAuth(), body: JSON.stringify({ batch, subject, questions }) }); return r?.data; }
   async function enginePoolClear(batch, subject) { const r = await request('/weekly/admin/engine-pool?batch=' + encodeURIComponent(batch) + '&subject=' + encodeURIComponent(subject || ''), { method: 'DELETE', headers: await _adminAuth() }); return r?.data; }
@@ -3525,7 +3547,7 @@ const API = (() => {
     guestEvent, saveGuestContact, claimGuestOffer, fetchGuestRank, saveGuestDeviceToken,
     fetchGuestLeads, fetchGuestFunnel, fetchAdContent, fetchMetaAds, fetchMetaStatus, botToken, crmLeadPin, crmBackfill, crmLeadsAdd, crmAppStudents, crmMtList, crmMtReminded, crmLeadPaid, teamMembers, fetchBotConfig, metaUpload, metaVideos, metaAdsets, metaCreateAd, metaAction, fetchGoogleAds, googleAction, googleTopup, googleTopupDelete, adScripts, adScriptSave, adVoice, adScriptDelete, siteExams, siteSeed, siteSave, sitePublish,
     adminOfferConfig, adminStopOffer, adminNotifySchedule, adminTeacherDemo, fetchOfferConfig, fetchWeeklyTests, weeklyHistory, weeklyPracticeMe, fetchTeacherPractice, fetchParentPractice, weeklyRegister, weeklyPaper, weeklyKey, weeklySubmit, weeklyResult, adminWeekly, fetchNextExam, fetchExamDates, addExamDate, deleteExamDate,
-    getStudentProfile, clearStudentProfile, safeNow,
+    getStudentProfile, clearStudentProfile, safeNow, engineKeyOf, rememberEngineCourses,
     getTeacherProfile, clearTeacherProfile,
     getParentProfile, clearParentProfile,
     fetchQuiz, fetchPublishedQuizzes, fetchQuizVersions, fetchQuizzesByIds, fetchQuizById, generateQuizQuestions,
@@ -3570,7 +3592,7 @@ const API = (() => {
     safeFetch,
     toFrontendQuestion, toBackendQuestion,
     cacheQuizQuestions, cacheLessons,
-    syncServerQuestions, fetchAdminSyncState, syncStudentQuestions, fetchQBankIndex, fetchQBankChapter, fetchSyncState, fetchSchStock, sendDayPacket, getEngineConfig, setEngineConfig, enginePoolGet, enginePoolAdd, enginePoolClear, syncServerLessons, syncServerBatches,
+    syncServerQuestions, fetchAdminSyncState, syncStudentQuestions, fetchQBankIndex, fetchQBankChapter, fetchSyncState, fetchSchStock, sendDayPacket, getEngineConfig, setEngineConfig, enginePoolGet, enginePoolAdd, engineCoursesGet, engineCourseSave, enginePoolClear, syncServerLessons, syncServerBatches,
     syncServerBatchesForStudent,
     fetchMyAttempts, syncMyAttempts, forgetAttempt,
     createBatchCatalog, deleteBatchCatalog, renameBatchCatalog, setBatchCoverImage,
