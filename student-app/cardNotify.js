@@ -75,6 +75,13 @@ const CARD_NOTIFY = (() => {
       };
       return { ...one(slots[0]), also: one(slots[1]) };
     }
+    // a paid plan ends in 3 days or less → 7 pm "renew" (owner 2026-12-06: the server no longer sends these to engine courses)
+    const exp = Date.parse(p.expiry_date || 0), left = exp ? Math.ceil((exp - (window.API?.safeNow?.(p) || Date.now())) / 864e5) : 99;
+    if (p.access_level !== 'free' && exp && left >= 0 && left <= 3) {
+      const when = Date.now() < at(19, 0) ? at(19, 0) : at(19, 0, 1);
+      return { at: when, title: T(`⏳ ${name}, plan ${left ? left + ' दिवसांत' : 'आज'} संपतो`, `⏳ ${name}, your plan ends ${left ? 'in ' + left + ' days' : 'today'}`),
+        body: T('अभ्यास थांबू नये — पुढचा plan घ्या. आई-बाबांना दाखव.', "Don't stop now — take the next plan. Show your parents."), image: streakCard(en, name, 0), action: 'buy', actionLabel: T('💳 पुढे चालू ठेवा', '💳 Renew') };
+    }
     // the महा-Test tomorrow → 7:30 pm today
     try {
       const evs = (await API.fetchWeeklyTests({})) || [];
@@ -91,8 +98,11 @@ const CARD_NOTIFY = (() => {
     let n = 0; for (let d = Date.now() - (doneToday ? 0 : 864e5); days.has(ymd(d)); d -= 864e5) n++;
     const when = !doneToday && Date.now() < at(17, 0) ? at(17, 0) : at(17, 0, 1);
     const streak = doneToday ? n : n;   // the days in a row it would keep
+    // 🗓️ the phone's Study Plan: today's target in the 5 pm card
+    const pr = await window.DT_ENGINE?.planProgress?.().catch(() => null);
+    const goal = pr ? T(`आजचं लक्ष्य ${pr.perDay} tests · परीक्षेला ${pr.examDays} दिवस.`, `Today's target ${pr.perDay} tests · ${pr.examDays} days to the exam.`) : '';
     return { at: when, title: streak >= 2 ? T(`🔥 ${name}, सलग ${streak} दिवस!`, `🔥 ${name}, ${streak} days in a row!`) : T(`📚 ${name}, आजचा धडा बाकी`, `📚 ${name}, today's lesson is waiting`),
-      body: T('आजचा धडा बाकी आहे. 10 मिनिटे दे!', "Today's lesson is waiting. Give it 10 minutes!"), image: streakCard(en, name, streak), action: 'test', actionLabel: T('▶ आत्ता test', '▶ Test now') };
+      body: goal || T('आजचा धडा बाकी आहे. 10 मिनिटे दे!', "Today's lesson is waiting. Give it 10 minutes!"), image: streakCard(en, name, streak), action: 'test', actionLabel: T('▶ आत्ता test', '▶ Test now') };
   }
 
   async function plan() {

@@ -1214,6 +1214,10 @@ const TEST_PLAYER = (() => {
       APP.toast('Offline save failed', 'error');
     }
 
+    // a visitor's engine test: the first 3 are told to the server (the family's bot / offer) — owner 2026-12-06
+    if (quiz.source === 'engine' && window.GUEST?.isActive?.()) {
+      DB.getSetting('guest_engine_told', 0).then(n => { if ((n || 0) < 3) { DB.setSetting('guest_engine_told', (n || 0) + 1).catch(() => {}); API.guestEngineTest?.({ title: quiz.title || '', score: storedAttempt.score, total: storedAttempt.max_score }).catch(() => {}); } }).catch(() => {});
+    }
     // Push to server (non-blocking — queued if offline)
     const submitted = SYNC.submitAttempt(storedAttempt).catch(err => {
       console.warn('Submit attempt sync failed:', err?.message);

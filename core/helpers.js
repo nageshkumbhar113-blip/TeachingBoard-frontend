@@ -567,7 +567,9 @@ const API = (() => {
 
   async function fetchGuestBatches() {
     const payload = await request('/guest/batches');
-    return Array.isArray(payload?.data) ? payload.data : [];
+    const list = Array.isArray(payload?.data) ? payload.data : [];
+    rememberEngineCourses(Object.fromEntries(list.filter(b => b.engine_key).map(b => [b.name, b.engine_key])));   // engine courses by key (guests too)
+    return list;
   }
 
   // New guest, or the same guest picking another class / giving a name.
@@ -615,6 +617,8 @@ const API = (() => {
 
   // Funnel step (browsed, engaged, shared_friend, shared_parent, offer_seen,
   // checkout) — fire and forget, counted once per guest by the server.
+  // a visitor's engine test (the first few only — the bot and the offer need to know the family started)
+  function guestEngineTest(body) { return _guestPost('/guest/engine-test', body); }
   function guestEvent(step) {
     if (!navigator.onLine) return;
     _guestPost('/guest/event', { step }).catch(() => {});
@@ -3454,6 +3458,7 @@ const API = (() => {
   // 🤖 the engine's महा-Test questions (Admin): counts per subject, add a batch of questions, clear
   // 🎓 engine courses (Admin): the 6 fixed courses and the class each is linked to; make / link / update lessons
   async function engineCoursesGet() { const r = await request('/batches/engine-courses', { headers: await _adminAuth() }); const d = r?.data || []; rememberEngineCourses(Object.fromEntries(d.filter(c => c.linked).map(c => [c.linked.name, c.key]))); return { list: d, batches: r?.batches || [] }; }
+  async function engineCourseClean(body) { const r = await request('/batches/engine-courses/clean', { method: 'POST', headers: await _adminAuth(), body: JSON.stringify(body) }); return r?.data; }
   async function engineCourseSave(body) { const r = await request('/batches/engine-courses', { method: 'POST', headers: await _adminAuth(), body: JSON.stringify(body) }); return r?.data; }
   async function enginePoolGet(batch) { const r = await request('/weekly/admin/engine-pool?batch=' + encodeURIComponent(batch), { headers: await _adminAuth() }); return r?.data || {}; }
   async function enginePoolAdd(batch, subject, questions) { const r = await request('/weekly/admin/engine-pool', { method: 'POST', headers: await _adminAuth(), body: JSON.stringify({ batch, subject, questions }) }); return r?.data; }
@@ -3471,6 +3476,7 @@ const API = (() => {
   // 🎁 after the free days (4थी / 7वी): the Digital Teacher's first-payment offer, prices and help numbers
   async function freeEndOffer() { const r = await request('/student/free-end-offer', { method: 'POST', headers: await _studentAuth(), body: '{}' }); return r?.data || null; }
   // 📦 the Digital Teacher's one call a day (owner 2026-12-04)
+  async function fetchDayHistory() { const r = await request('/student/day/history', { headers: await _studentAuth() }); return r?.data || []; }
   async function sendDayPacket(body) { const r = await request('/student/day', { method: 'POST', headers: await _studentAuth(), body: JSON.stringify(body) }); return r?.data || {}; }
   async function getEngineConfig() { const r = await request('/engine-config'); return r?.data || { teacher_tests: true }; }
   async function setEngineConfig(patch) { const r = await request('/engine-config', { method: 'PUT', headers: await _adminAuth(), body: JSON.stringify(patch) }); return r?.data; }
@@ -3544,7 +3550,7 @@ const API = (() => {
     ensureAdminSession, ensureStudentSession, ensureTeacherSession, ensureParentSession,
     fetchStudentMe,
     getGuestState, setGuestState, isGuest, fetchGuestBatches, startGuestSession,
-    guestEvent, saveGuestContact, claimGuestOffer, fetchGuestRank, saveGuestDeviceToken,
+    guestEvent, guestEngineTest, saveGuestContact, claimGuestOffer, fetchGuestRank, saveGuestDeviceToken,
     fetchGuestLeads, fetchGuestFunnel, fetchAdContent, fetchMetaAds, fetchMetaStatus, botToken, crmLeadPin, crmBackfill, crmLeadsAdd, crmAppStudents, crmMtList, crmMtReminded, crmLeadPaid, teamMembers, fetchBotConfig, metaUpload, metaVideos, metaAdsets, metaCreateAd, metaAction, fetchGoogleAds, googleAction, googleTopup, googleTopupDelete, adScripts, adScriptSave, adVoice, adScriptDelete, siteExams, siteSeed, siteSave, sitePublish,
     adminOfferConfig, adminStopOffer, adminNotifySchedule, adminTeacherDemo, fetchOfferConfig, fetchWeeklyTests, weeklyHistory, weeklyPracticeMe, fetchTeacherPractice, fetchParentPractice, weeklyRegister, weeklyPaper, weeklyKey, weeklySubmit, weeklyResult, adminWeekly, fetchNextExam, fetchExamDates, addExamDate, deleteExamDate,
     getStudentProfile, clearStudentProfile, safeNow, engineKeyOf, rememberEngineCourses,
@@ -3592,7 +3598,7 @@ const API = (() => {
     safeFetch,
     toFrontendQuestion, toBackendQuestion,
     cacheQuizQuestions, cacheLessons,
-    syncServerQuestions, fetchAdminSyncState, syncStudentQuestions, fetchQBankIndex, fetchQBankChapter, fetchSyncState, fetchSchStock, sendDayPacket, getEngineConfig, setEngineConfig, enginePoolGet, enginePoolAdd, engineCoursesGet, engineCourseSave, enginePoolClear, syncServerLessons, syncServerBatches,
+    syncServerQuestions, fetchAdminSyncState, syncStudentQuestions, fetchQBankIndex, fetchQBankChapter, fetchSyncState, fetchSchStock, sendDayPacket, fetchDayHistory, getEngineConfig, setEngineConfig, enginePoolGet, enginePoolAdd, engineCoursesGet, engineCourseSave, engineCourseClean, enginePoolClear, syncServerLessons, syncServerBatches,
     syncServerBatchesForStudent,
     fetchMyAttempts, syncMyAttempts, forgetAttempt,
     createBatchCatalog, deleteBatchCatalog, renameBatchCatalog, setBatchCoverImage,

@@ -182,7 +182,7 @@ const PARENT_DASHBOARD = (() => {
         <h4 style="margin:12px 0 4px">विषयानुसार</h4>
         ${pr.bySubject.map(s => `<div class="pd-sug-row"><span class="pd-sug-subject">${_esc(s.subjectId)}</span><span class="pd-sug-pct">${s.percent}%</span><span class="pd-sug-tag">${s.completed}/${s.totalItems}</span></div>`).join('')}
         <h4 style="margin:12px 0 4px">आजचे tasks</h4>
-        ${(d.today || []).length ? d.today.map(t => `<div class="pd-sug-row"><span class="pd-sug-subject">${icon[t.itemType] || '📌'} ${_esc(t.label || t.chapterName)}</span><span class="pd-sug-tag">${t.status === 'completed' ? '✔ पूर्ण' : t.status === 'skipped' ? 'वगळले' : 'बाकी'}</span></div>`).join('') : '<p class="td-hint">आज काही task नाही.</p>'}`;
+        ${d.engine ? `<p class="td-hint">🧑‍🏫 Digital Teacher रोज धडा निवडतो — आज ${pr.today.completed}/${pr.today.total} tests झाल्या.</p>` : (d.today || []).length ? d.today.map(t => `<div class="pd-sug-row"><span class="pd-sug-subject">${icon[t.itemType] || '📌'} ${_esc(t.label || t.chapterName)}</span><span class="pd-sug-tag">${t.status === 'completed' ? '✔ पूर्ण' : t.status === 'skipped' ? 'वगळले' : 'बाकी'}</span></div>`).join('') : '<p class="td-hint">आज काही task नाही.</p>'}`;
     } catch (err) {
       body.innerHTML = `<p class="td-hint" style="color:var(--error)">${_esc(err.message || 'Failed to load')}</p>`;
     }

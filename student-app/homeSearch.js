@@ -37,6 +37,18 @@ const HOME_SEARCH = (() => {
     const results = $('home-search-results');
     if (!results) return;
     if (query.length < 2) { _seq++; _renderResults(null, null); return; }
+    // an engine course: its lessons, on the phone (no internet, no server)
+    if (window.ENGINE_APP?.isEngineStudent?.()) {
+      const mySeq = ++_seq, found = await ENGINE_APP.searchLessons(query).catch(() => []);
+      if (mySeq !== _seq) return;
+      results.classList.remove('hidden');
+      results.innerHTML = found.length ? '<div class="home-search-group-label">📚 धडे</div>' + found.map(x => `
+        <button type="button" class="home-search-result" data-type="lesson" data-batch="${_esc(x.batch)}" data-subject="${_esc(x.subject)}" data-chapter="${_esc(x.chapter)}">
+          <div class="home-search-result-title">${_esc(x.chapter)}</div><div class="home-search-result-meta">${_esc(x.subject)} · 4 tests · 🎯 सराव</div>
+        </button>`).join('') : '<div class="home-search-empty">काहीही सापडलं नाही.</div>';
+      results.querySelectorAll('.home-search-result').forEach(btn => btn.addEventListener('click', () => _openResult(btn.dataset)));
+      return;
+    }
     if (!navigator.onLine) {
       results.classList.remove('hidden');
       results.innerHTML = '<div class="home-search-empty">Internet नाही — search साठी online असणं आवश्यक आहे.</div>';
@@ -100,6 +112,7 @@ const HOME_SEARCH = (() => {
   }
 
   async function _openResult(data) {
+    if (data.type === 'lesson') return APP?.openChapter?.(data.batch, data.subject, data.chapter);
     if (data.type === 'concept') {
       await window.NOTES_VIEWER?.init();
       // NOTE: APP is a top-level `const` in app.js, not `window.APP` —

@@ -1029,6 +1029,8 @@ const GUEST = (() => {
 
   // ── Guide: next free step ──────────────────────────────────────────
   async function _freeTests() {
+    // an engine course: lessons' Test 1, made on the phone (no server tests)
+    if (_engineClass()) return (await window.DT_ENGINE?.guestTests?.(_state.batch, _state.scores || {}, _state.name || '').catch(() => [])) || [];
     const quizzes = await DB.getQuizzesByStatus('published').catch(() => []);
     const batch = _state.batch;
     const list = [];

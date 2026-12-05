@@ -26,7 +26,8 @@ const DT_ENGINE = (() => {
   // 🎓 the course's fixed engine key from the server (sch4-mr, sch7-en …; owner 2026-12-05) — never its name;
   // an older course without a key: guessed from the name as before (API.engineKeyOf does both)
   const keyOf = batch => (window.API?.engineKeyOf ? API.engineKeyOf(batch) : '');
-  function examOf(batch) { const k = keyOf(batch); return k ? k.slice(3, 4) : null; }
+  // the exam of a course key (sch4-mr → '4', a later engine nmms8-mr → '8'): the number in the key's first part
+  function examOf(batch) { const k = keyOf(batch); return k ? (k.split('-')[0].match(/\d+/) || [null])[0] : null; }
   function langOf(batch, medium) {
     const k = keyOf(batch);
     if (k && !medium) return k.split('-')[1];
@@ -186,6 +187,8 @@ const DT_ENGINE = (() => {
   async function lessonState(sub, les) {
     const qz = (await myQuizzes()).filter(q => q.dt.subject === sub && q.dt.lesson === les), at = await myAttempts(), by = {};
     for (const q of qz) { const a = at.filter(x => x.quiz_id === q.quiz_id); if (a.length) { const k = q.dt.no || 'r'; by[k] = Math.max(by[k] ?? -1, ...a.map(x => x.percent || 0)); } }
+    // Test 1–4 by their fixed ids too (a new phone has the results back, not the tests)
+    for (const no of [1, 2, 3, 4]) { const a = at.filter(x => x.quiz_id === quizId(sub, les, no)); if (a.length) by[no] = Math.max(by[no] ?? -1, ...a.map(x => x.percent || 0)); }
     return by;
   }
 
@@ -690,10 +693,148 @@ const DT_ENGINE = (() => {
     UI.card(`<div class="dt-row"><button type="button" class="dt-pill dt-go" data-act="buy">💳 ${T('पुढे चालू ठेवा', 'Renew')}</button></div>${helpHtml()}`);
   }
 
+  // ── the course page of an engine course (owner 2026-12-06, ENGINE_APP): a class chapter ↔ its engine lesson ──
+  async function lessonOf(batch, subject, chapter) {
+    if (!examOf(batch)) return null;
+    const p = await API.getStudentProfile?.().catch(() => null); if (!(await context(p)) || C.batch !== batch) return null;
+    const E = await ENGINE_LOADER.ready().catch(() => null); if (!E) return null;
+    for (const s of subjectsOf(E.catalog(C.exam)[0])) {
+      if (await classSub(s.subject, batch) !== subject) continue;
+      const l = s.lessons.find(x => x.name === chapter || chName(x.name) === chapter);
+      if (l) return { sub: s.subject, les: l.name };
+    }
+    return null;
+  }
+  // { chapter: { tests: 4, given: n (of Test 1–4), best: % } } for one subject's chapters — one pass over the phone's tests
+  async function chapterFacts(batch, subject, chapters) {
+    const out = {}; if (!examOf(batch)) return out;
+    const p = await API.getStudentProfile?.().catch(() => null); if (!(await context(p)) || C.batch !== batch) return out;
+    const E = await ENGINE_LOADER.ready().catch(() => null); if (!E) return out;
+    const s = (await Promise.all(subjectsOf(E.catalog(C.exam)[0]).map(async x => [x, await classSub(x.subject, batch)]))).find(([, n]) => n === subject)?.[0];
+    if (!s) return out;
+    const qz = (await myQuizzes()).filter(q => q.dt.subject === s.subject), at = await myAttempts();
+    for (const ch of chapters) {
+      const l = s.lessons.find(x => x.name === ch || chName(x.name) === ch); if (!l) continue;
+      const done = new Set(); let best = null;
+      // Test 1–4 by their fixed ids (a new phone's results come back without the tests themselves)
+      for (const no of [1, 2, 3, 4]) { const a = at.filter(x => x.quiz_id === quizId(s.subject, l.name, no)); if (a.length) { done.add(no); best = Math.max(best ?? 0, ...a.map(x => x.percent || 0)); } }
+      for (const q of qz.filter(x => x.dt.lesson === l.name && !x.dt.no)) { const a = at.filter(x => x.quiz_id === q.quiz_id); if (a.length) best = Math.max(best ?? 0, ...a.map(x => x.percent || 0)); }
+      out[ch] = { tests: 4, given: done.size, best };
+    }
+    return out;
+  }
+
+  // 🗓️ Study Plan of an engine course (owner 2026-12-06): made and kept on the phone — the exam date, every lesson's
+  // Test 1–4 spread over the days left (the last week for papers), today's target; the Digital Teacher's "आजचा धडा"
+  // keeps choosing the next test. The day packet carries a short copy (sp) so the parents see it.
+  const PLAN_KEY = () => 'dt_plan_' + (C?.batch || '');
+  async function planGet() { return C ? await DB.getSetting(PLAN_KEY(), null).catch(() => null) : null; }
+  async function planMake(exam, date) {
+    const t = new Date(), made = `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`;
+    const p = { exam: String(exam || '').slice(0, 60), date: String(date).slice(0, 10), made };
+    await DB.setSetting(PLAN_KEY(), p).catch(() => {}); return p;
+  }
+  async function planProgress(plan) {
+    plan = plan || await planGet(); if (!plan || !C) return null;
+    const E = await ENGINE_LOADER.ready().catch(() => null); if (!E) return null;
+    const subs = subjectsOf(E.catalog(C.exam)[0]), at = await myAttempts();
+    const given = new Set(at.map(a => a.quiz_id)), todayK = dayOf({ date: new Date() });
+    const bySub = await Promise.all(subs.map(async s => { const ids = s.lessons.flatMap(l => [1, 2, 3, 4].map(no => quizId(s.subject, l.name, no))); return [await classSub(s.subject), ids.filter(id => given.has(id)).length, ids.length]; }));
+    const total = bySub.reduce((x, s) => x + s[2], 0), done = bySub.reduce((x, s) => x + s[1], 0);
+    const DAYMS = 864e5, start = Date.parse(plan.made + 'T00:00:00'), end = Date.parse(plan.date + 'T00:00:00');
+    const studyEnd = Math.max(start + DAYMS, end - 7 * DAYMS);   // the last week: papers
+    const daysLeft = Math.max(1, Math.ceil((studyEnd - Date.now()) / DAYMS));
+    const todayDone = at.filter(a => dayOf(a) === todayK && /-t[1-4]-/.test(a.quiz_id)).length;
+    const perDay = Math.max(1, Math.ceil((total - done + todayDone) / daysLeft));
+    const expected = Math.min(100, Math.max(0, Math.round(100 * (Date.now() - start) / Math.max(DAYMS, studyEnd - start))));
+    const actual = total ? Math.round(100 * done / total) : 0;
+    return { exam: plan.exam, date: plan.date, made: plan.made, total, done, perDay, todayDone, expected, actual, bySub,
+      examDays: Math.max(0, Math.ceil((end - Date.now()) / DAYMS)), streak: streak(at), status: actual >= expected + 5 ? 'ahead' : actual >= expected - 5 ? 'on_track' : 'behind' };
+  }
+  // the chat: show the plan, or ask the exam date and make it
+  async function planFlow() {
+    if (!C || !UI) return;
+    const pr = await planProgress();
+    if (pr) {
+      const st = { ahead: T('🚀 पुढे आहेस', '🚀 Ahead'), on_track: T('✅ वेळेवर', '✅ On track'), behind: T('⚠️ थोडा मागे', '⚠️ A little behind') }[pr.status];
+      const B = t => `<span style="font-weight:700">${t}</span>`;
+      UI.card(`<div style="font-weight:700;margin-bottom:6px">🗓️ ${esc(pr.exam || T('परीक्षा', 'Exam'))} — ${T(`${pr.examDays} दिवस बाकी`, `${pr.examDays} days left`)}</div>
+        <div>${T('धड्यांच्या tests', 'Lesson tests')}: ${B(`${pr.done}/${pr.total}`)} (${pr.actual}%) · ${st}</div>
+        <div>${T('आजचं लक्ष्य', "Today's target")}: ${B(`${pr.todayDone}/${pr.perDay}`)} tests · 🔥 ${pr.streak}</div>
+        <div style="height:6px;border-radius:4px;background:#0001;margin:6px 0"><div style="height:6px;border-radius:4px;background:#e16b13;width:${Math.max(2, pr.actual)}%"></div></div>
+        <div style="font-size:12px;opacity:.75">${pr.bySub.map(s => `${esc(s[0])} ${s[1]}/${s[2]}`).join(' · ')}</div>`);
+      return UI.buttons([[T('▶ आजची test', "▶ Today's test"), () => runTask('lesson')], [T('📅 तारीख बदला', '📅 Change the date'), () => planAsk(true)]]);
+    }
+    return planAsk(false);
+  }
+  async function planAsk(change) {
+    const ex = navigator.onLine ? await API.fetchNextExam?.(C.batch).catch(() => null) : null;
+    const d = ex?.date ? String(ex.date).slice(0, 10) : '';
+    const make = async (name, date) => { await planMake(name, date); UI.say(T('✅ Study Plan तयार! रोज मी सांगेन किती tests करायच्या.', '✅ Study Plan ready! I will tell you every day how many tests to do.')); return planFlow(); };
+    if (d && Date.parse(d) > Date.now() && !change) {
+      UI.say(T(`📅 ${esc(ex.title || 'परीक्षा')}: ${d.split('-').reverse().join('-')}. याच तारखेसाठी plan करू?`, `📅 ${esc(ex.title || 'Exam')}: ${d.split('-').reverse().join('-')}. Plan for this date?`));
+      return UI.buttons([[T('हो', 'Yes'), () => make(ex.title || '', d)], [T('दुसरी तारीख', 'Another date'), () => planAsk(true)]]);
+    }
+    const id = 'dtp' + Date.now().toString(36), min = new Date(Date.now() + 864e5).toISOString().slice(0, 10);
+    UI.card(`<label>${T('परीक्षेची तारीख', 'Exam date')} <input type="date" min="${min}" id="${id}-d"></label> <button type="button" class="dt-pill" id="${id}-go">${T('Plan बनवा', 'Make the plan')}</button>`);
+    setTimeout(() => { const b = document.getElementById(id + '-go'); if (b) b.onclick = () => { const v = document.getElementById(id + '-d')?.value; if (!v) return window.APP?.toast?.(T('तारीख निवडा', 'Pick a date'), 'error'); make(ex?.title || '', v); }; }, 0);
+  }
+  // the short copy for the day packet: [exam, date, made, done, total, perDay, todayDone, expected, actual, streak, bySub]
+  async function planShort() {
+    const pr = await planProgress().catch(() => null); if (!pr) return null;
+    return [pr.exam, pr.date, pr.made, pr.done, pr.total, pr.perDay, pr.todayDone, pr.expected, pr.actual, pr.streak, pr.bySub];
+  }
+
+  // 🎁 a visitor (free link, no login) of an engine course: the free tests are lessons' Test 1, made on the phone —
+  // every subject in turn (गणित first); the next 3 not yet solved (owner 2026-12-06)
+  async function guestTests(batch, done = {}, name = '') {
+    if (!examOf(batch)) return [];
+    await context({ assigned_batches: [batch], name });
+    const E = await ENGINE_LOADER.ready().catch(() => null); if (!E || !C) return [];
+    const subs = subjectsOf(E.catalog(C.exam)[0]);
+    const order = [...subs.filter(s => s.subject === 'गणित'), ...subs.filter(s => s.subject !== 'गणित')];
+    const out = [];
+    for (let i = 0; out.length < 3 && i < 60; i++) {
+      for (const s of order) {
+        const l = s.lessons[i]; if (!l) continue;
+        const id = quizId(s.subject, l.name, 1); if (done[id]) continue;
+        out.push((await DB.getQuiz(id).catch(() => null)) || await makeTest(s.subject, l.name, 1));
+        if (out.length >= 3) break;
+      }
+    }
+    return out;
+  }
+
+  // 📱 a new phone (owner 2026-12-06): the child's engine tests come back from the month records once — as short
+  // results (no answers), so Me, the course page (✅ Test 1–4) and the teacher know what was done. Never sent again.
+  async function restoreHistory() {
+    const p = await API.getStudentProfile?.().catch(() => null); if (!p?.student_code || p.guest || window.GUEST?.isActive?.() || !(await context(p))) return 0;   // a visitor has no history
+    const KEY = 'dt_restored_' + p.student_code;
+    if (await DB.getSetting(KEY, null).catch(() => null)) return 0;
+    if (!navigator.onLine) return 0;
+    if ((await myAttempts()).length) { await DB.setSetting(KEY, Date.now()).catch(() => {}); return 0; }   // this phone has them
+    const rows = await API.fetchDayHistory?.().catch(() => null); if (!Array.isArray(rows)) return 0;
+    let n = 0;
+    for (const [day, sub, les, kind, right, total, marks, max, sec] of rows) {
+      const no = /^t[1-4]$/.test(kind) ? +kind.slice(1) : 0;
+      const id = no && sub && les ? quizId(sub, les, no) : `dt-${C.exam}-${C.lang}-old-${day}-${n}`;
+      const cs = sub && sub !== 'Mixed' ? await classSub(sub) : 'Mixed';
+      await DB.saveTestAttempt({ quiz_id: id, quiz_title: les ? `${chName(les)}${no ? ` · ${T('टेस्ट', 'Test')} ${no}` : ''}` : T('सराव पेपर', 'Practice paper'), batch: C.batch, subject: cs, chapter: les ? chName(les) : '',
+        student_name: p.name || '', student_code: String(p.student_code).toUpperCase(), mode: 'practice', answers: [], score: +marks || 0, max_score: +max || 0,
+        percent: max ? Math.round(100 * marks / max) : 0, correct: +right || 0, wrong: Math.max(0, (+total || 0) - (+right || 0)), skipped: 0, time_taken: +sec || 0,
+        date: new Date(`${day}T12:00:00+05:30`).toISOString(), synced: true, pending_sync: false, sync_error: '', restored: true }).catch(() => {});
+      n++;
+    }
+    await DB.setSetting(KEY, Date.now()).catch(() => {});
+    return n;
+  }
+
   // ── the student asks (the menu under the chat, owner 2026-12-03) ──
   async function ask(what, ui) {
     if (ui) { UI = ui; if (ui.name != null) NM = esc(String(ui.name || '').trim()); }
     if (!C || !UI) return;
+    if (what && what.practice) return pickKind(what.practice.sub, what.practice.les);   // 🎯 सराव from the course page
+    if (what === 'plan') return planFlow();   // 🗓️ Study Plan (on the phone)
     if (['resume', 'kind', 'teacher', 'series', 'done'].includes(what) || (what === 'lesson' && _hasLessonTask)) return runTask(what);
     if (['paper', 'weekly', 'maha'].includes(what) && (await todayTasks(await API.getStudentProfile().catch(() => null))).some(x => x.k === what && !x.off)) return runTask(what);
     if (what === 'lesson') return pickSubject();
@@ -942,6 +1083,6 @@ const DT_ENGINE = (() => {
     window.open(PLAY, '_blank');
   }
 
-  return { examOf, langOf, context, active, chat, afterChat, greetLine, ask, homeCards, stripCards, replaceQ, todayTasks, runTask, rate, speak, hush, initVoice, toggleVoice, isVoiceOn: () => voiceOn, makeTest, makePaper, makeWeekly, makeKind, kindStats, weakKinds, lessonState, openPlace, hasPapers, keepMaha, courseCard, addLessonChapters, ensureLessonTests, _mrSpeak: mrSpeak };
+  return { examOf, langOf, context, active, chat, afterChat, greetLine, ask, homeCards, stripCards, replaceQ, todayTasks, runTask, rate, speak, hush, initVoice, toggleVoice, isVoiceOn: () => voiceOn, makeTest, makePaper, makeWeekly, makeKind, kindStats, weakKinds, lessonState, lessonOf, chapterFacts, restoreHistory, guestTests, planGet, planProgress, planShort, openPlace, hasPapers, keepMaha, courseCard, addLessonChapters, ensureLessonTests, _mrSpeak: mrSpeak };
 })();
 window.DT_ENGINE = DT_ENGINE;

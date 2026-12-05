@@ -89,6 +89,8 @@ const ANALYTICS = (() => {
     const allQs = DB.getQuestionsByIds
       ? await DB.getQuestionsByIds([...weakQs.map(q => q.q_id), ...visibleAttempts.flatMap(a => (a.answers || []).map(x => x.q_id))])
       : await DB.getAllQuestions();
+    // engine tests keep their questions inside the test (not in the bank): add the ones met (ENGINE_APP)
+    if (window.ENGINE_APP) allQs.push(...await ENGINE_APP.questionsOf(visibleAttempts).catch(() => []));
     _data = { attempts: visibleAttempts, stats: _buildAttemptStats(visibleAttempts), weakQs, allQs, me: await _meInfo() };
   }
 
@@ -111,7 +113,7 @@ const ANALYTICS = (() => {
         <h2 class="an-title">📊 माझे Analytics</h2>
       </div>
       <nav class="an-tabs" id="an-tab-bar" role="tablist">
-        ${TABS.map(t => `
+        ${TABS.filter(t => !(t.id === 'wordtests' && window.ENGINE_APP?.isEngineStudent?.())).map(t => `
           <button class="an-tab${_activeTab === t.id ? ' active' : ''}"
                   data-tab="${t.id}" role="tab"
                   aria-selected="${_activeTab === t.id}">${t.label}</button>

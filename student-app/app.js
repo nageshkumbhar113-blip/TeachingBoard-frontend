@@ -2520,6 +2520,7 @@ const APP = (() => {
 
   function showScreen(name, { addToHistory = true } = {}) {
     if (!name) return;
+    if (name === 'home' || name === 'analytics') window.ENGINE_APP?.refreshProfile?.();   // engine course: Words tab hidden
 
     // Stop quiz timer when navigating away from quiz screen
     if (_currentScreen === 'quiz' && name !== 'quiz' && window.QUIZ?.stopTimer) {
@@ -2808,11 +2809,14 @@ const APP = (() => {
       _homeChapter = chapter;
       _rememberChapter(batchName, subject, chapter).catch(() => {});
       // chapter-wise bank: its questions start coming now, so practice is ready by the time it is tapped
-      window.QBANK?.ensureChapter?.(batchName, subject, chapter);
+      // (an engine course has no question bank: its questions are made on the phone — ENGINE_APP)
+      const engineCourse = !!window.ENGINE_APP?.owns?.(batchName);
+      if (!engineCourse) window.QBANK?.ensureChapter?.(batchName, subject, chapter);
 
-      // Show Deep Study launch button for this chapter
+      // Show Deep Study launch button for this chapter (the question bank's flashcards — not for an engine course)
       const dsBtn = $('btn-deep-study');
-      if (dsBtn) {
+      if (dsBtn && engineCourse) dsBtn.classList.add('hidden');
+      else if (dsBtn) {
         dsBtn.classList.remove('hidden');
         // One handler, replaced per chapter (addEventListener here added one
         // more per chapter opened, so a single tap opened Deep Study again
@@ -2847,7 +2851,8 @@ const APP = (() => {
           window.EXERCISE_VIEWER?.openChapter?.(batchName, subject, chapter);
         },
         // the chapter's question-bank practice, one tap from the chapter (also in its Tests list)
-        onPractice: () => QUIZ.startQuiz(batchName, subject, chapter, 'practice'),
+        // an engine course: 🎯 the lesson's kinds, new questions made on the phone (ENGINE_APP)
+        onPractice: window.ENGINE_APP?.owns?.(batchName) ? () => ENGINE_APP.practice(batchName, subject, chapter) : () => QUIZ.startQuiz(batchName, subject, chapter, 'practice'),
         // 4थी / 7वी: 📄 Practice paper — papers, weekly tests, महा-Test (solved ones kept, solve again)
         onPaper: window.DT_ENGINE?.hasPapers?.(batchName) ? () => window.DT_ENGINE.openPlace('paper') : null,
       });

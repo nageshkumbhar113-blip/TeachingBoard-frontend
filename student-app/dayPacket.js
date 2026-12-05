@@ -42,7 +42,8 @@ const DAY_PACKET = (() => {
     return r;
   }
   // the phone's engine tests (the महा-Test is on the server already)
-  const engineAttempts = async (since = 0) => (await DB.getAllAttempts().catch(() => [])).filter(a => /^dt-/.test(a.quiz_id || '') && !/-m-/.test(a.quiz_id) && Date.parse(a.date || 0) >= since);
+  // (a new phone's results brought back from the server — restored — are never sent again)
+  const engineAttempts = async (since = 0) => (await DB.getAllAttempts().catch(() => [])).filter(a => /^dt-/.test(a.quiz_id || '') && !/-m-/.test(a.quiz_id) && !a.restored && Date.parse(a.date || 0) >= since);
   // a free child: only these numbers go to the server
   async function summary() {
     const days = new Set(), lessons = new Set();
@@ -127,17 +128,18 @@ const DAY_PACKET = (() => {
         return { sent: n, reply: last };
       }
       const cap = st.backfill ? 15 : 7, days = await byDay(st.backfill ? 60 : BACK);
+      const sp = await window.DT_ENGINE?.planShort?.().catch(() => null);   // 🗓️ the phone's Study Plan, for the parents
       let left = 0;
       for (const day of Object.keys(days).sort()) {
         if (day > today || (day === today && !late)) continue;
         if (n >= cap) { left++; continue; }
         const s = sig(days[day]);
         if (st.sent[day] === s) continue;
-        last = await API.sendDayPacket({ day, st: streak(days, day), t: days[day], since: st.since, cv: st.cv });
+        last = await API.sendDayPacket({ day, st: streak(days, day), t: days[day], since: st.since, cv: st.cv, ...(sp ? { sp } : {}) });
         st.sent[day] = s; n++; await apply(last, st);
       }
       // once a day at least (the teacher joined by the bot, a question taken out, new settings) — a packet with no tests
-      if (!n && st.ping !== today) { last = await API.sendDayPacket({ day: today, t: [], since: st.since, cv: st.cv }); n++; await apply(last, st); }
+      if (!n && st.ping !== today) { last = await API.sendDayPacket({ day: today, t: [], since: st.since, cv: st.cv, ...(sp ? { sp } : {}) }); n++; await apply(last, st); }
       if (n) st.ping = today;
       if (st.backfill && !left) st.backfill = false;
       // forget days older than the window

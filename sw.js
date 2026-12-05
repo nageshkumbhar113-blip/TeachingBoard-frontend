@@ -1,4 +1,4 @@
-const SW_VERSION = 'v348';
+const SW_VERSION = 'v349';
 const CACHE_PREFIX = 'nkseduorbit';
 const LEGACY_CACHE_PREFIX = 'teachingboard';
 const STATIC_CACHE = `${CACHE_PREFIX}-static-${SW_VERSION}`;
@@ -39,6 +39,7 @@ const CORE_ASSETS = [
   './core/engineStock.js',
   './student-app/engineLoader.js',
   './student-app/dtEngine.js',
+  './student-app/engineApp.js',
   './core/engineTestView.js',
   './core/paperPdf.js',
   './core/figPairs.js',

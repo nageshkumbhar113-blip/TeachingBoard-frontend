@@ -811,14 +811,17 @@ const UI = (() => {
     ]);
     const label = $('chapter-section-label');
     if (label) label.textContent = `धडे · ${subjectName} (${chapters.length})`;
+    // an engine course (4थी / 7वी …): every lesson has Test 1–4 made on the phone, works offline (ENGINE_APP)
+    const eng = window.ENGINE_APP?.owns?.(batchName) ? await ENGINE_APP.chapterFacts(batchName, subjectName, chapters).catch(() => null) : null;
 
     const fragment = document.createDocumentFragment();
     chapters.forEach((ch, chIdx) => {
       const isLocked = !!lockedFlags[chIdx];
-      const totalQuestions = idxCounts ? (idxCounts.get(ch) || 0) : questions.filter(q => q.chapter === ch).length;
+      const ef = eng?.[ch];
+      const totalQuestions = ef ? 0 : idxCounts ? (idxCounts.get(ch) || 0) : questions.filter(q => q.chapter === ch).length;
       const weak = weakQs.filter(q => q.chapter === ch && ((q.weak_count || 0) >= 2 || q.flagged)).length;
       // 📥 this chapter's questions are on the phone (work without internet) / ☁️ not yet
-      const offline = idxCounts && totalQuestions && !isLocked
+      const offline = ef ? (isLocked ? '' : '<span class="ch-pill">📥 offline</span>') : idxCounts && totalQuestions && !isLocked
         ? (QBANK.isReady(batchName, subjectName, ch) ? '<span class="ch-pill">📥 offline तयार</span>' : '<span class="ch-pill">☁️ internet वर उघडा</span>')
         : '';
       const tests = published.filter(quiz =>
@@ -826,8 +829,8 @@ const UI = (() => {
         quiz.subject === subjectName &&
         quiz.chapter === ch
       );
-      const testCount = tests.length;
-      const given = tests.filter(q => best.has(q.quiz_id)).length;
+      const testCount = ef ? ef.tests : tests.length;
+      const given = ef ? ef.given : tests.filter(q => best.has(q.quiz_id)).length;
       const pct = testCount ? Math.round(given * 100 / testCount) : 0;
       const pills = isLocked ? '' : [
         freePlan ? '<span class="ch-pill ch-pill-free">🔓 Free</span>' : '',
@@ -939,6 +942,14 @@ const UI = (() => {
     ]);
     if ($('chapter-hub-title')?.textContent !== chapter) return;   // student moved on
     const practice = document.querySelector('#chapter-hub-grid .chapter-hub-btn[aria-label="सराव करा"]');
+    // an engine course: Test 1–4 and the kinds' practice are made on the phone (no question bank, no internet)
+    if (window.ENGINE_APP?.owns?.(batch)) {
+      const f = (await ENGINE_APP.chapterFacts(batch, subject, [chapter]).catch(() => ({})))[chapter];
+      if (!f || $('chapter-hub-title')?.textContent !== chapter) return;
+      setMeta('Test', `${f.tests} tests${f.given ? ` · ${f.given} दिली` : ''}`);
+      if (practice) { practice.querySelector('small').textContent = 'प्रकारानुसार नवे प्रश्न · 📥 offline'; practice.classList.remove('hidden'); }
+      return;
+    }
     // the count from the bank's index (all of the chapter, on the phone or not), else the phone's
     const idxN = window.QBANK?.ready?.() ? QBANK.count(batch, subject, chapter) : null;
     const n = idxN ?? bank.length;

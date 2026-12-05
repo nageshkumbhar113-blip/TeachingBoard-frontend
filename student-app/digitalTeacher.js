@@ -161,6 +161,7 @@ const DIGITAL_TEACHER = (() => {
     const fresh = Date.now() - D.loadedAt < 10 * 60 * 1000;
     if (!force && fresh && D.tasks) return;
     let got = false;
+    if (_eng()) { D.plan = null; D.tasks = []; D.loadedAt = Date.now(); return; }   // engine course: no server Study Plan
     if (navigator.onLine) {
       try {
         const [plan, td] = await Promise.all([API.fetchMyStudyPlan(), API.fetchMyStudyToday()]);
@@ -320,7 +321,8 @@ const DIGITAL_TEACHER = (() => {
       _tiles();
       S.log.forEach(h => say(h));
       await _engineChat();
-      buttons([['🗓️ Study Plan', () => _askPlan(name)]]);
+      // an engine course: the Study Plan is made and kept on the phone (DT_ENGINE.planFlow), not on the server
+      buttons([['🗓️ Study Plan', () => { me('🗓️ Study Plan'); DT_ENGINE.ask('plan', _engUi()); }]]);
       return DT_ENGINE.afterChat?.();   // after a test: Test Series / rating / share — last
     }
     // first time: the teacher makes the Study Plan
