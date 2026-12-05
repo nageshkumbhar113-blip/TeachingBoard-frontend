@@ -65,6 +65,9 @@ const ENGINE_APP = (() => {
     const on = isEngineStudent();
     const b = document.getElementById('bnav-vocab');
     if (b) b.classList.toggle('hidden', on);
+    // Home search finds the lessons here (not notes / exercise questions)
+    const si = document.getElementById('home-search-input');
+    if (si) { if (!si.dataset.ph0) si.dataset.ph0 = si.placeholder; si.placeholder = on ? 'धडा शोधा…' : si.dataset.ph0; }
   }
 
   document.addEventListener('DOMContentLoaded', () => { setTimeout(refreshProfile, 1500); });

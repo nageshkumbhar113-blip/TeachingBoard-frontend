@@ -1173,7 +1173,7 @@ const APP = (() => {
       el.classList.remove('over');
       const days = Math.max(1, Math.ceil(left / _DAY));
       const d = new Date(until);
-      el.innerHTML = `<div class="fw-text"><b>🎁 मोफत वापर: अजून ${days} दिवस</b><span>${d.getDate()}/${d.getMonth() + 1} नंतर Notes आणि Tests साठी Course घ्यावा लागेल.</span></div><button type="button" class="fw-btn" data-fw="buy">Course पाहा</button>`;
+      el.innerHTML = `<div class="fw-text"><b>🎁 मोफत वापर: अजून ${days} दिवस</b><span>${d.getDate()}/${d.getMonth() + 1} नंतर ${window.ENGINE_APP?.isEngineStudent?.() ? 'Tests आणि पेपरसाठी' : 'Notes आणि Tests साठी'} Course घ्यावा लागेल.</span></div><button type="button" class="fw-btn" data-fw="buy">Course पाहा</button>`;
       // the free part closes while the app is open: lock on time
       clearTimeout(_fwTimer);
       if (left < _DAY) _fwTimer = setTimeout(() => { _renderFreeWindowBanner().then(() => refreshHome()).catch(() => {}); }, left + 1000);
@@ -1195,6 +1195,7 @@ const APP = (() => {
     const profile = await API.getStudentProfile().catch(() => null);
     if (!_isFreePlan(profile)) return false;
     if (_freeOver(profile)) return true;
+    if (window.ENGINE_APP?.owns?.(batch)) return false;   // an engine course: every lesson open in the free days
     const keys = await _loadFreeChapterKeys();
     return !keys.has(_lockKey(batch, subject, chapter));
   }

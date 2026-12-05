@@ -998,9 +998,9 @@ const UI = (() => {
       (!batch || quiz.batch === batch) &&
       (!subject || quiz.subject === subject) &&
       (!chapter || quiz.chapter === chapter)
-    );
-    // chapter-wise bank: this chapter's questions come now if they are not on the phone yet
-    if (batch && subject && chapter) await window.QBANK?.ensureChapter?.(batch, subject, chapter, { timeoutMs: 10000 });
+    ).sort((a, b) => (a.dt?.no || 99) - (b.dt?.no || 99));   // engine lesson tests: Test 1 → 4
+    // chapter-wise bank: this chapter's questions come now if they are not on the phone yet (not for an engine course)
+    if (batch && subject && chapter && !window.ENGINE_APP?.owns?.(batch)) await window.QBANK?.ensureChapter?.(batch, subject, chapter, { timeoutMs: 10000 });
     const chapterQuestions = (batch && subject && chapter)
       ? await DB.getQuestionsByChapter(batch, subject, chapter)
       : [];
@@ -1039,12 +1039,16 @@ const UI = (() => {
       // Inside one chapter its name is already the heading; a wider list
       // still says where each test belongs.
       const where = chapter ? [] : [quiz.subject, quiz.chapter].filter(Boolean);
+      // an engine lesson test: "टेस्ट 2 · मध्यम" (the lesson is the heading) and no Teacher Video button
+      const eng = quiz.source === 'engine' && quiz.dt?.no;
+      const en = quiz.dt?.lang === 'en';
+      const title = eng && chapter ? `${en ? 'Test' : 'टेस्ट'} ${quiz.dt.no} · ${(en ? ['Easy', 'Medium', 'Hard', 'Mix'] : ['सोपी', 'मध्यम', 'कठीण', 'मिक्स'])[quiz.dt.no - 1] || ''}` : (quiz.title || 'Untitled Quiz');
       card.innerHTML = `
         <div class="quiz-portal-info">
-          <div class="quiz-portal-title">${_escHtml(quiz.title || 'Untitled Quiz')}</div>
+          <div class="quiz-portal-title">${_escHtml(title)}</div>
           <div class="quiz-portal-meta">${_quizFacts(quiz, totalQ, best.get(quiz.quiz_id), where)}</div>
         </div>
-        <button class="quiz-portal-video-btn" aria-label="${_escHtml(quiz.title)} साठी Teacher Video" title="Teacher's Video">▶ Video</button>
+        ${eng ? '' : `<button class="quiz-portal-video-btn" aria-label="${_escHtml(quiz.title)} साठी Teacher Video" title="Teacher's Video">▶ Video</button>`}
         <button class="quiz-portal-btn" aria-label="${_escHtml(_startLabel(quiz))}: ${_escHtml(quiz.title)}">${_startLabel(quiz)}</button>
       `;
       card.querySelector('.quiz-portal-btn').addEventListener('click', e => {
@@ -1053,7 +1057,7 @@ const UI = (() => {
       // No pre-check network call per card (would mean N calls for N tests on
       // screen) — always show the button, Step 1's own empty-state handles
       // the no-video case gracefully.
-      card.querySelector('.quiz-portal-video-btn').addEventListener('click', () => {
+      card.querySelector('.quiz-portal-video-btn')?.addEventListener('click', () => {
         window.VIDEO_TEACHER_SELECT?.open({ type: 'quiz_test', quizId: quiz.quiz_id, quizTitle: quiz.title });
       });
       fragment.appendChild(card);
