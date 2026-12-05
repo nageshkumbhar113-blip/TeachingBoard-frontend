@@ -2173,4 +2173,197 @@
   { const g = S.GROUPS[4] && S.GROUPS[4]['गणित']; if (g && !g.some(([l]) => l === 'आकृतिबंध')) g.push(['आकृतिबंध', ['patternPair']]); }
   // ≈ 2 places in a 50-question paper = one figure with its 2 questions
   Object.assign(S.WEIGHT, { m7lossTimes: 1, m7intDiff: 1, m7midSquare: 1, pairCond: 1, letterFreq: 1, alphaWord: 1, poles: 1, compare2: 1, seriesDown: 1, wrongAlt: 1, numWords: 1, expandMix: 1, orderPick: 2, digitCmp: 2, sqStory: 1, next3: 1, notesQuire: 2, festDay: 3, groupMatch: 3, wordStory: 5, fracStory: 3, pictoSet: 3, sameFig: 2, symTable: 4, digitCode: 2, poemCount: 2, symSeries: 2, opErr: 2, oddEven2: 2, whoRight: 2, wheels: 2, dayTime: 2, timeUnits: 2, solidPair: 4, symPair: 4, anglePair: 4, angleCount: 4, fracPair: 4, figRect2: 4, pictoPair: 4, clockPair: 4, circlePair: 4, cubePair: 4, countPair: 4, patternPair: 4 });
+  // ═════════════ C टप्पा (owner 2026-12-05): 2026 पेपरमधले उरलेले प्रकार — "engine मध्ये काहीही बाकी नको" ═════════════
+  const OPN = ['पहिले', 'दुसरे', 'तिसरे', 'चौथे', 'पाचवे', 'सहावे', 'सातवे'];
+  const tx = (x, y, s, size = 20, extra = '') => `<text x="${x}" y="${y}" font-size="${size}" text-anchor="middle" ${FONT}${extra}>${s}</text>`;
+
+  // 4थी गणित प्र. 32: बेरीज / वजाबाकीच्या मांडणीत □ व △ च्या जागी अंक (दोन वेगवेगळ्या चौकटी)
+  T.colPuzzle = { name: 'अंक-कोडे: मांडणीत □ व △ च्या जागी अंक', gen(R, L) {
+    L = L || 2;
+    for (let z = 0; z < 80; z++) {
+      const add = R.r() < 0.6, n = L === 1 ? 3 : 4, lo = 10 ** (n - 1), hi = 10 ** n - 1;
+      const a = R.ri(lo + 1, hi), b = add ? R.ri(lo, hi) : R.ri(lo, a - 1), c = add ? a + b : a - b;
+      if (!add && c < 10) continue;
+      const rows = [String(a), String(b), String(c)], width = Math.max(...rows.map(s => s.length));
+      const cells = []; rows.forEach((s, ri) => [...s].forEach((d, ci) => cells.push([ri, width - s.length + ci])));
+      const [p1, p2] = R.shuffle(cells).slice(0, 2);
+      if (p1[1] === p2[1] || (L === 1 && p1[0] === p2[0])) continue;
+      const at = (ri, col) => +rows[ri][col - (width - rows[ri].length)], v1 = at(...p1), v2 = at(...p2);
+      let sols = 0;
+      for (let x = 0; x < 10; x++) for (let y = 0; y < 10; y++) {
+        const N = rows.map((s, ri) => [...s].map((d, ci) => { const col = width - s.length + ci; return ri === p1[0] && col === p1[1] ? x : ri === p2[0] && col === p2[1] ? y : +d; }));
+        if (N.some(dg => dg.length > 1 && dg[0] === 0)) continue;
+        const [A1, B1, C1] = N.map(dg => +dg.join(''));
+        if (add ? A1 + B1 === C1 : A1 - B1 === C1) sols++;
+      }
+      if (sols !== 1) continue;
+      const cw = 24, W = (width + 1) * cw + 24, top = 32, H = 112;
+      let body = `<rect x="1" y="1" width="${W - 2}" height="${H - 2}" fill="#fff" stroke="#bbb" stroke-width="1"/>`;
+      rows.forEach((s, ri) => { const y = ri === 0 ? top : ri === 1 ? top + 30 : top + 70; [...s].forEach((d, ci) => { const col = width - s.length + ci, x = 12 + (col + 1) * cw + cw / 2;
+        body += tx(x, y, ri === p1[0] && col === p1[1] ? '□' : ri === p2[0] && col === p2[1] ? '△' : d, 21); }); });
+      body += tx(12 + cw / 2, top + 30, add ? '+' : '−', 22) + `<line x1="10" y1="${top + 42}" x2="${W - 10}" y2="${top + 42}" stroke="#111" stroke-width="1.8"/>`;
+      const A = `${v1}, ${v2}`;
+      return mk(R, { q: t('दिलेल्या उदाहरणात □ व △ यांच्या जागी अनुक्रमे कोणते अंक येतील?', 'Which digits will replace □ and △ respectively in the given example?'), fig: svg(W, H, body), a: A,
+        w: [`${v2}, ${v1}`, `${(v1 + 1) % 10}, ${v2}`, `${v1}, ${(v2 + 9) % 10}`, `${(v1 + 9) % 10}, ${(v2 + 1) % 10}`],
+        steps: [`${a} ${add ? '+' : '−'} ${b} = ${c}`, t(`□ = ${v1}, △ = ${v2}`, `□ = ${v1}, △ = ${v2}`), t('युक्ती: एकक स्थानापासून सुरुवात करा — प्रत्येक स्तंभात एकच अनोळखी अंक, हातचा लक्षात ठेवा', 'Trick: start from the units column — one unknown digit in a column; remember the carry')] });
+    }
+    return null;
+  } };
+
+  // 4थी गणित प्र. 44: भागाकाराच्या मांडणीत रिकाम्या जागी अंक
+  T.divLayout = { name: 'भागाकाराची मांडणी: □ च्या जागी अंक', gen(R, L) {
+    L = L || 2;
+    for (let z = 0; z < 80; z++) {
+      const d = R.ri(L === 1 ? 3 : 4, 9), N = R.ri(100, 999), ds = String(N);
+      if (+ds[0] >= d) continue;
+      const P1 = +ds.slice(0, 2), q1 = Math.floor(P1 / d), m1 = q1 * d, r1 = P1 - m1, P2 = r1 * 10 + +ds[2], q2 = Math.floor(P2 / d), m2 = q2 * d, r = P2 - m2;
+      if (!q1 || !q2 || m1 < 10 || m2 < 10 || q1 === q2) continue;
+      // [text, last column (0..2), row]  rows: 0 quotient, 1 dividend, 2 −m1, 3 P2, 4 −m2, 5 remainder
+      const lines = [[`${q1}${q2}`, 2, 0], [ds, 2, 1], [String(m1), 1, 2], [String(P2).padStart(2, '0'), 2, 3], [String(m2), 2, 4], [String(r).padStart(2, '0'), 2, 5]];
+      const hidable = [[0, 0], [0, 1], [2, 0], [2, 1], [4, 0], [4, 1]];
+      const [li, ci] = R.pick(hidable), hid = +lines[li][0][ci];
+      if (!hid) continue;
+      const cw = 22, x0 = 66, W = x0 + 3 * cw + 24, rowY = i => 30 + i * 26, H = rowY(5) + 16;
+      let body = `<rect x="1" y="1" width="${W - 2}" height="${H - 2}" fill="#fff" stroke="#bbb" stroke-width="1"/>`;
+      lines.forEach(([s, last, row], i) => [...s].forEach((ch, k) => { const col = last - (s.length - 1 - k); body += tx(x0 + col * cw + cw / 2, rowY(row), i === li && k === ci ? '□' : ch, 20); }));
+      body += tx(x0 - 26, rowY(1), String(d), 20) + `<path d="M${x0 - 10},${rowY(1) - 22} Q${x0 - 2},${rowY(1) - 8} ${x0 - 10},${rowY(1) + 6}" fill="none" stroke="#111" stroke-width="1.8"/>`
+        + `<line x1="${x0 - 8}" y1="${rowY(1) - 22}" x2="${x0 + 3 * cw + 6}" y2="${rowY(1) - 22}" stroke="#111" stroke-width="1.8"/>`
+        + tx(x0 - 8, rowY(2), '−', 20) + `<line x1="${x0 - 4}" y1="${rowY(2) + 7}" x2="${x0 + 2 * cw + 4}" y2="${rowY(2) + 7}" stroke="#111" stroke-width="1.4"/>`
+        + tx(x0 + cw - 8, rowY(4), '−', 20) + `<line x1="${x0 + cw - 4}" y1="${rowY(4) + 7}" x2="${x0 + 3 * cw + 4}" y2="${rowY(4) + 7}" stroke="#111" stroke-width="1.4"/>`;
+      return mk(R, { q: t('भागाकाराच्या दिलेल्या मांडणीत □ च्या जागी कोणता अंक येईल?', 'Which digit will replace □ in the given division?'), fig: svg(W, H, body), a: hid, w: [hid + 1, hid - 1, hid + 2, hid - 2, (hid + 5) % 10].filter(v => v >= 1 && v <= 9),
+        steps: [`${N} ÷ ${d}: ${P1} ÷ ${d} = ${q1} (${q1} × ${d} = ${m1}), ${P1} − ${m1} = ${r1}`, t(`खाली ${ds[2]} घेऊन ${P2} ÷ ${d} = ${q2} (${q2} × ${d} = ${m2}), बाकी ${r}`, `bring down ${ds[2]}: ${P2} ÷ ${d} = ${q2} (${q2} × ${d} = ${m2}), remainder ${r}`), t(`भागाकार ${q1}${q2}, □ = ${hid}`, `Quotient ${q1}${q2}, □ = ${hid}`), t('युक्ती: भाजक × भागाकाराचा अंक = खाली लिहिलेली संख्या', 'Trick: divisor × digit of the quotient = the number written below')] });
+    }
+    return null;
+  } };
+
+  // 4थी बुद्धिमत्ता प्र. 29: एकात एक आकार — सर्वात बाहेरचा व सर्वात आतला आकार सारखा (पर्याय चित्रांत)
+  const NEST = { ci: [1, 'वर्तुळ', 'circle'], sq: [0.707, 'चौरस', 'square'], tri: [0.5, 'त्रिकोण', 'triangle'], hex: [0.866, 'षटकोन', 'hexagon'], pent: [0.809, 'पंचकोन', 'pentagon'], dia: [0.707, 'समभुज चौकोन', 'rhombus'], oct: [0.924, 'अष्टकोन', 'octagon'] };
+  const polyPts = (n, r, rot, cx = 50, cy = 50) => Array.from({ length: n }, (_, i) => { const a = rot + i * 2 * Math.PI / n; return `${(cx + r * Math.cos(a)).toFixed(1)},${(cy + r * Math.sin(a)).toFixed(1)}`; }).join(' ');
+  const nestShape = (k, r) => k === 'ci' ? `<circle cx="50" cy="50" r="${r.toFixed(1)}" fill="none" stroke="#111" stroke-width="1.6"/>`
+    : `<polygon points="${polyPts({ sq: 4, tri: 3, hex: 6, pent: 5, dia: 4, oct: 8 }[k], r, { sq: Math.PI / 4, tri: -Math.PI / 2, hex: 0, pent: -Math.PI / 2, dia: 0, oct: Math.PI / 8 }[k])}" fill="none" stroke="#111" stroke-width="1.6"/>`;
+  function nestFig(ks) { let r = 40, b = `<rect x="3" y="3" width="94" height="94" fill="#fff" stroke="#111" stroke-width="1.6"/>`; for (const k of ks) { b += nestShape(k, r); r = r * NEST[k][0] * 0.86; } return b; }
+  const nestOk = ks => { let r = 40; for (const k of ks) r = r * NEST[k][0] * 0.86; return r > 3; };
+  T.nestMatch = { name: 'एकात एक आकार: गटाशी जुळणारी आकृती (पर्याय चित्रांत)', gen(R, L) {
+    const K = Object.keys(NEST);
+    for (let z = 0; z < 60; z++) {
+      const qs = [0, 1, 2].map(() => { const [x, y] = R.shuffle(K); return [x, y, x]; });
+      const [p, q, r2] = R.shuffle(K);
+      const ok = [p, q, p], wr = [[p, q, r2], [p, q, q], [q, p, r2]];
+      if (![...qs, ok, ...wr].every(nestOk)) continue;
+      const nm = k => t(NEST[k][1], NEST[k][2]);
+      const map = {}, A = putPic(map, `${nm(p)} → ${nm(q)} → ${nm(p)}`, svg(100, 100, nestFig(ok)));
+      const W = wr.map(ks => putPic(map, ks.map(nm).join(' → '), svg(100, 100, nestFig(ks))));
+      let body = ''; qs.forEach((ks, i) => { body += `<g transform="translate(${i * 108},0)">${nestFig(ks)}</g>`; }); body += `<g transform="translate(324,0)"><rect x="3" y="3" width="94" height="94" fill="#fff" stroke="#111" stroke-width="1.6"/>${tx(50, 62, '?', 34)}</g>`;
+      return figOpts(mk(R, { q: t('प्रश्नआकृत्यांच्या गटाशी जुळणारी आकृती उत्तरआकृत्यांतून निवडा.', 'Find the answer figure that matches the group of question figures.'), fig: svg(424, 100, body), a: A, w: W,
+        steps: [t('प्रत्येक प्रश्नआकृतीत सर्वात बाहेरचा आकार आणि सर्वात आतला आकार सारखाच आहे', 'In every question figure the outermost and the innermost shapes are the same'), t(`म्हणून उत्तर: ${nm(p)} → ${nm(q)} → ${nm(p)}`, `So the answer: ${nm(p)} → ${nm(q)} → ${nm(p)}`), t('युक्ती: आकृत्यांत काय सारखे आहे ते आधी शोधा — बाहेरचा, मधला, आतला आकार', 'Trick: first find what is common — the outer, middle and inner shapes')] }), map);
+    }
+    return null;
+  } };
+
+  // 4थी बुद्धिमत्ता प्र. 53: शब्दांच्या भागांची सांकेतिक भाषा (Rajpur = 32, Maharaj = 27, Rajputra = 28 → Mahapur = 73)
+  const PARTS = [['राज', 'Raj'], ['पूर', 'pur'], ['महा', 'Maha'], ['पुत्र', 'putra'], ['नाग', 'Nag'], ['गाव', 'gaon'], ['राम', 'Ram'], ['नगर', 'nagar'], ['शिव', 'Shiv'], ['देव', 'dev'], ['चंद्र', 'Chandra'], ['गिरी', 'giri'], ['सुंदर', 'Sundar'], ['वन', 'van']];
+  T.partCode = { name: 'शब्दांच्या भागांची सांकेतिक भाषा', gen(R, L) {
+    const [C, P1, P2, P3] = R.shuffle(PARTS.map((_, i) => i)).slice(0, 4), dg = R.shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9]).slice(0, 4);
+    const w = i => t(PARTS[i][0], PARTS[i][1]), word = (x, y) => { const s = w(x) + w(y); return S.lang === 'en' ? s[0].toUpperCase() + s.slice(1).toLowerCase() : s; };
+    const code = (x, y) => R.r() < 0.5 ? `${x}${y}` : `${y}${x}`;
+    const g = [[word(C, P1), code(dg[0], dg[1])], [word(P2, C), code(dg[2], dg[0])], [word(C, P3), code(dg[0], dg[3])]];
+    const ask = word(P2, P1), A = `${dg[2]}${dg[1]}`, rev = `${dg[1]}${dg[2]}`;
+    const W = [`${dg[3]}${dg[1]}`, `${dg[2]}${dg[3]}`, `${dg[2]}${dg[0]}`, `${dg[0]}${dg[1]}`].filter(x => x !== rev);
+    return mk(R, { q: t(`एका सांकेतिक भाषेत ${g.map(([a, b]) => `'${a}' = ${b}`).join(', ')} असे लिहितात, तर त्याच भाषेत '${ask}' कसे लिहाल?`, `In a certain code language ${g.map(([a, b]) => `${a} = ${b}`).join(', ')}. How will you write '${ask}' in the same code language?`), a: A, w: W,
+      steps: [t(`'${w(C)}' तिन्ही शब्दांत आहे आणि ${dg[0]} तिन्ही संकेतांत → ${w(C)} = ${dg[0]}`, `'${w(C)}' is in all three words and ${dg[0]} is in all three codes → ${w(C)} = ${dg[0]}`), `${w(P1)} = ${dg[1]}, ${w(P2)} = ${dg[2]}, ${w(P3)} = ${dg[3]}`,
+        t(`'${ask}' = ${w(P2)} + ${w(P1)} → ${dg[2]} व ${dg[1]} (पर्यायांत ${A})`, `'${ask}' = ${w(P2)} + ${w(P1)} → ${dg[2]} and ${dg[1]} (in the options: ${A})`), t('युक्ती: सगळ्या शब्दांत येणारा भाग आणि सगळ्या संकेतांत येणारा अंक आधी जुळवा', 'Trick: first match the part common to all words with the digit common to all codes')] });
+  } };
+
+  // 4थी मराठी (English माध्यम पेपर 2 प्र. 5): अक्षरांपासून शब्द, त्यातील कोणती अक्षरे घेतल्यास समानार्थी शब्द मिळेल
+  const AKW = [[['ज', 'ल', 'च', 'र'], 'पाणी', 'जल'], [['न', 'य', 'न', 'र', 'म्य'], 'डोळे', 'नयन'], [['व', 'न', 'रा', 'ई'], 'जंगल', 'वन'], [['दि', 'न', 'क', 'र'], 'हात', 'कर'], [['दि', 'न', 'क', 'र'], 'दिवस', 'दिन'],
+    [['प', 'व', 'न', 'पु', 'त्र'], 'वारा', 'पवन'], [['प', 'व', 'न', 'पु', 'त्र'], 'मुलगा', 'पुत्र'], [['र', 'वि', 'वा', 'र'], 'सूर्य', 'रवि'], [['ध', 'न', 'वा', 'न'], 'संपत्ती', 'धन'], [['न', 'ग', 'र', 'पा', 'लि', 'का'], 'शहर', 'नगर'],
+    [['त', 'रु', 'व', 'र'], 'झाड', 'तरु'], [['म', 'धु', 'क', 'र'], 'मध', 'मधु'], [['सु', 'म', 'न', 'हा', 'र'], 'फूल', 'सुमन'], [['ग', 'ज', 'रा', 'ज'], 'हत्ती', 'गज'], [['क', 'म', 'ल', 'न', 'य', 'न'], 'कमळ', 'कमल'],
+    [['नी', 'र', 'ज'], 'पाणी', 'नीर'], [['अ', 'ग्नि', 'शा', 'म', 'क'], 'आग', 'अग्नि'], [['हि', 'म', 'न', 'ग'], 'बर्फ', 'हिम'], [['सू', 'र्य', 'फू', 'ल'], 'रवी', 'सूर्य']];
+  const combos = (n, k) => { const out = []; const go = (s, a) => { if (a.length === k) { out.push(a); return; } for (let i = 0; i < n; i++) if (!a.includes(i)) go(s, [...a, i]); }; go(0, []); return out; };
+  T.mrAkWord = { name: 'अक्षरांपासून शब्द → समानार्थी शब्दाची अक्षरे', gen(R) {
+    const [ak, tg, syn] = R.pick(AKW);
+    const parts = []; { let s = syn; for (const a of ak) { if (s.startsWith(a)) { parts.push(a); s = s.slice(a.length); } if (!s) break; } if (s) return null; }
+    const all = combos(ak.length, parts.length), good = all.filter(c => c.map(i => ak[i]).join('') === syn), right = good.find(c => c.every((v, i) => !i || v > c[i - 1]));
+    if (!right) return null;
+    const lab = c => c.map(i => OPN[i]).join(', '), bad = R.shuffle(all.filter(c => c.map(i => ak[i]).join('') !== syn));
+    let mix = R.shuffle(ak.slice()); for (let z = 0; z < 10 && mix.join('') === ak.join(''); z++) mix = R.shuffle(ak.slice());
+    return mk(R, { q: `‘${mix.join(', ')}’ या अक्षरांपासून तयार होणाऱ्या अर्थपूर्ण शब्दातील अनुक्रमे कोणती अक्षरे घेतल्यास ‘${tg}’ या शब्दाचा समानार्थी शब्द मिळेल?`, a: lab(right), w: bad.slice(0, 6).map(lab),
+      steps: [`अर्थपूर्ण शब्द: ${ak.join('')}`, `${tg} = ${syn} → ${lab(right)} अक्षरे (${right.map(i => ak[i]).join(' + ')})`, 'युक्ती: आधी पूर्ण शब्द बनवा, मग त्यात समानार्थी शब्द शोधा आणि अक्षरांचे क्रमांक मोजा'] });
+  } };
+
+  // 4थी मराठी: उभे शब्द-जाळे — अक्षरजाळ्यात वरून खाली वाचल्यास मिळणारा शब्द
+  const GRIDW = [['क', 'म', 'ळ'], ['मो', 'ग', 'रा'], ['प', 'तं', 'ग'], ['गु', 'ला', 'ब'], ['ब', 'द', 'क'], ['ह', 'रि', 'ण'], ['चि', 'म', 'णी'], ['पो', 'प', 'ट'], ['का', 'व', 'ळा'], ['मां', 'ज', 'र'], ['वा', 'स', 'रू'], ['को', 'कि', 'ळा'],
+    ['स', 'र', 'डा'], ['उं', 'दी', 'र'], ['ना', 'र', 'ळ'], ['डा', 'ळिं', 'ब'], ['फ', 'ण', 'स'], ['भो', 'प', 'ळा'], ['त', 'ब', 'ला'], ['बा', 'स', 'री'], ['स', 'ता', 'र'], ['ढो', 'ल', 'की'], ['मो', 'त', 'की'], ['आ', 'का', 'श']];
+  const GFILL = ['अ', 'के', 'झा', 'धू', 'शे', 'खि', 'घा', 'जो', 'टे', 'थे', 'दू', 'नि', 'फे', 'भी', 'य', 'लु', 'वै', 'सो', 'हे', 'ठा'];
+  T.mrGrid = { name: 'अक्षरजाळे: उभ्या ओळीत (वरून खाली) शब्द', gen(R, L) {
+    for (let z = 0; z < 60; z++) {
+      const [vw, h1, h2, other] = R.shuffle(GRIDW.slice()).slice(0, 4), g = Array.from({ length: 4 }, () => Array(4).fill(null));
+      const vc = R.ri(0, 3), vr = R.ri(0, 1); vw.forEach((a, i) => { g[vr + i][vc] = a; });
+      const placeH = w => { for (let k = 0; k < 20; k++) { const r = R.ri(0, 3), c = R.ri(0, 1); if (w.every((a, i) => g[r][c + i] === null || g[r][c + i] === a)) { w.forEach((a, i) => { g[r][c + i] = a; }); return true; } } return false; };
+      if (!placeH(h1) || !placeH(h2)) continue;
+      for (const row of g) for (let c = 0; c < 4; c++) if (row[c] === null) row[c] = R.pick(GFILL);
+      const cols = [0, 1, 2, 3].map(c => g.map(r => r[c]).join('')), rows = g.map(r => r.join(''));
+      const inCol = w => cols.some(s => s.includes(w.join(''))), inRow = w => rows.some(s => s.includes(w.join('')));
+      if (!inCol(vw) || inCol(h1) || inCol(h2) || inCol(other) || inRow(other) || inRow(vw)) continue;
+      if (GRIDW.filter(w => inCol(w)).length !== 1) continue;
+      let body = ''; g.forEach((row, r) => row.forEach((a, c) => { body += `<rect x="${4 + c * 46}" y="${4 + r * 46}" width="46" height="46" fill="#fff" stroke="#111" stroke-width="1.4"/>` + tx(27 + c * 46, 35 + r * 46, a, 20); }));
+      return mk(R, { q: 'खालील अक्षरजाळ्यात उभ्या ओळीत (वरून खाली) वाचल्यास कोणता अर्थपूर्ण शब्द मिळतो?', fig: svg(192, 192, body), a: vw.join(''), w: [h1.join(''), h2.join(''), other.join('')],
+        steps: [`${OPN[vc]} उभी ओळ, वरून खाली: ${vw.join(' + ')} = ${vw.join('')}`, `${h1.join('')} व ${h2.join('')} आडव्या ओळीत आहेत, उभ्या नाहीत`, 'युक्ती: प्रत्येक उभी ओळ वरून खाली वाचा — आडव्या ओळीतले शब्द चालणार नाहीत'] });
+    }
+    return null;
+  } };
+
+  // 4थी English (मराठी माध्यम पेपर 2): चित्रांवरचे प्रश्न — चेहरा, आकार, सूचना फलक, नकाशातील दिशा
+  const FACES = { happy: 'M35,64 Q50,78 65,64', sad: 'M35,72 Q50,60 65,72', angry: 'M36,70 L64,70', surprised: '' };
+  function faceSvg(k) {
+    let b = `<circle cx="50" cy="50" r="42" fill="#ffe0a8" stroke="#111" stroke-width="2"/><circle cx="36" cy="42" r="4" fill="#111"/><circle cx="64" cy="42" r="4" fill="#111"/>`;
+    if (k === 'angry') b += `<path d="M28,30 L42,36 M72,30 L58,36" stroke="#111" stroke-width="3"/>`;
+    if (k === 'surprised') b += `<path d="M28,30 Q36,24 44,30 M56,30 Q64,24 72,30" fill="none" stroke="#111" stroke-width="2.4"/><ellipse cx="50" cy="68" rx="7" ry="9" fill="#111"/>`;
+    else b += `<path d="${FACES[k]}" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round"/>`;
+    if (k === 'sad') b += `<path d="M64,48 Q61,55 64,58 Q67,55 64,48 Z" fill="#4aa3df"/>`;
+    return b;
+  }
+  const SHN = { circle: ['ci'], triangle: ['tri'], square: ['sq'], hexagon: ['hex'], pentagon: ['pent'], octagon: ['oct'] };
+  const SIGNS = {
+    'No parking': `<circle cx="50" cy="50" r="42" fill="#fff" stroke="#d22" stroke-width="7"/>${tx(50, 66, 'P', 46, ' font-weight="bold" fill="#1a5ad7"')}<line x1="22" y1="22" x2="78" y2="78" stroke="#d22" stroke-width="7"/>`,
+    'Hospital': `<rect x="8" y="8" width="84" height="84" rx="6" fill="#1a5ad7"/><rect x="22" y="22" width="56" height="56" fill="#fff"/>${tx(50, 66, 'H', 44, ' font-weight="bold" fill="#1a5ad7"')}`,
+    'Stop': `<polygon points="${polyPts(8, 44, Math.PI / 8)}" fill="#d22"/>${tx(50, 58, 'STOP', 22, ' font-weight="bold" fill="#fff"')}`,
+    'Turn left': `<circle cx="50" cy="50" r="42" fill="#1a5ad7"/><path d="M74,64 L74,44 L40,44 M50,30 L34,44 L50,58" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round"/>`,
+    'Turn right': `<circle cx="50" cy="50" r="42" fill="#1a5ad7"/><path d="M26,64 L26,44 L60,44 M50,30 L66,44 L50,58" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round"/>`,
+    'No entry': `<circle cx="50" cy="50" r="42" fill="#d22"/><rect x="20" y="43" width="60" height="14" fill="#fff"/>`,
+  };
+  const DIRS = [[0, -1, 'North'], [0, 1, 'South'], [1, 0, 'East'], [-1, 0, 'West'], [1, -1, 'North-east'], [-1, -1, 'North-west'], [1, 1, 'South-east'], [-1, 1, 'South-west']];
+  const PLACES = ['Park', 'Temple', 'Bank', 'Post office', 'Hospital', 'Library', 'Market', 'Bus stand'];
+  T.enPic = { name: 'Picture questions (face, shape, sign, map)', gen(R, L) {
+    L = L || 2;
+    const f = R.pick(L === 1 ? ['face', 'shape', 'sign'] : ['face', 'shape', 'sign', 'map', 'map']);
+    if (f === 'face') { const k = R.pick(Object.keys(FACES)), nm = { happy: 'Happy', sad: 'Sad', angry: 'Angry', surprised: 'Surprised' };
+      return mk(R, { q: 'Look at the picture. How is the child feeling?', fig: svg(100, 100, faceSvg(k)), a: nm[k], w: Object.keys(nm).filter(x => x !== k).map(x => nm[x]), steps: [{ happy: 'A smiling mouth means happy.', sad: 'A down-turned mouth and a tear mean sad.', angry: 'Eyebrows pulled down and a tight mouth mean angry.', surprised: 'Raised eyebrows and an open mouth mean surprised.' }[k], `Answer: ${nm[k]}`] }); }
+    if (f === 'shape') { const k = R.pick(Object.keys(SHN));
+      return mk(R, { q: 'What is the name of this shape?', fig: svg(100, 100, nestShape(SHN[k][0], 40)), a: cap(k), w: R.shuffle(Object.keys(SHN).filter(x => x !== k)).concat(['rectangle']).map(cap), steps: [`${cap(k)}: ${{ circle: 'round, no corners', triangle: '3 sides', square: '4 equal sides', hexagon: '6 sides', pentagon: '5 sides', octagon: '8 sides' }[k]}.`] }); }
+    if (f === 'sign') { const k = R.pick(Object.keys(SIGNS));
+      return mk(R, { q: 'What does this sign tell us?', fig: svg(100, 100, SIGNS[k]), a: k, w: R.shuffle(Object.keys(SIGNS).filter(x => x !== k)), steps: [`This sign means “${k}”.`] }); }
+    const [from, ...rest] = R.shuffle(['School', 'Home']), cells = R.shuffle(DIRS.slice(0, L === 2 ? 4 : 8)).slice(0, 4), pl = R.shuffle(PLACES).slice(0, 4), qi = R.ri(0, 3), [dx, dy, dir] = cells[qi];
+    void rest;
+    let body = `<rect x="2" y="2" width="276" height="196" fill="#f4f8ec" stroke="#111" stroke-width="1.4"/>` + tx(264, 24, 'N', 15, ' font-weight="bold"') + `<path d="M264,58 L264,32 M258,40 L264,30 L270,40" fill="none" stroke="#111" stroke-width="2"/>`;
+    const box = (cx, cy, s) => `<rect x="${cx - 38}" y="${cy - 14}" width="76" height="28" rx="5" fill="#fff" stroke="#111" stroke-width="1.3"/>` + tx(cx, cy + 5, s, 12);
+    body += box(128, 104, from); cells.forEach(([x, y], i) => { body += box(128 + x * 82, 104 + y * 62, pl[i]); });
+    return mk(R, { q: `Look at the map. In which direction is the ${pl[qi]} from the ${from}?`, fig: svg(280, 200, body), a: dir, w: R.shuffle(DIRS.map(x => x[2]).filter(x => x !== dir && (L === 3 || !x.includes('-')))),
+      steps: [`N (North) is at the top, so South is down, East is to the right and West is to the left.`, `The ${pl[qi]} is ${dir.toLowerCase()} of the ${from}.`] });
+  } };
+  function cap(s) { return s[0].toUpperCase() + s.slice(1); }
+
+  add(4, 'गणित', 'मूलभूत क्रिया', 'colPuzzle');
+  add(4, 'गणित', 'मूलभूत क्रिया', 'divLayout');
+  add(4, 'बुद्धिमत्ता', 'वर्गीकरण', 'nestMatch');
+  add(7, 'बुद्धिमत्ता', 'वर्गीकरण', 'nestMatch');
+  add(4, 'बुद्धिमत्ता', 'सांकेतिक भाषा', 'partCode');
+  add(7, 'बुद्धिमत्ता', 'सांकेतिक भाषा', 'partCode');
+  add(7, 'बुद्धिमत्ता', 'अपूर्ण व लपलेली', 'sameFig');
+  add(4, 'मराठी', 'शुद्धलेखन व वर्णमाला', 'mrAkWord');
+  add(4, 'मराठी', 'शब्दसंपत्ती', 'mrGrid');
+  add(4, 'English', 'Everyday English', 'enPic');
+  S.EN_TYPES.delete('mrAkWord'); S.EN_TYPES.delete('mrGrid');   // मराठी विषय: always made in मराठी
+  Object.assign(S.WEIGHT, { colPuzzle: 1, divLayout: 1, nestMatch: 1, partCode: 1, mrAkWord: 1, mrGrid: 1, enPic: 3 });
+
 })(this);
