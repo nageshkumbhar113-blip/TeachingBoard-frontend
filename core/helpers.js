@@ -172,7 +172,7 @@ const API = (() => {
       // does not reopen it).
       free_until: String(user.free_until || '').trim(),
       school_name: String(user.school_name || '').trim(),   // 📊 the progress card (2026-12-04)
-      server_seen: (() => { const a = Date.parse(user.server_time || '') || 0; return new Date(Math.max(a, Date.now())).toISOString(); })(),
+      server_seen: (() => { const a = Date.parse(user.server_time || '') || 0; if (a) _setClockMax(a); return new Date(Math.max(a, Date.now())).toISOString(); })(),
       // Free-part visitor (no login): see startGuestSession / student-app/guest.js.
       guest: user.guest === true,
     };
@@ -187,6 +187,19 @@ const API = (() => {
 
   async function getStudentProfile() {
     return await DB.getSetting('student_profile', null).catch(() => null);
+  }
+
+  // ── a clock that never goes back (owner 2026-12-05) ──
+  // The free days and a paid plan end on time offline too: every check remembers the latest phone time seen,
+  // so turning the phone's date back does not reopen anything. The server's time (login / me) resets it, so a
+  // phone clock that was wrongly ahead heals at the next online open.
+  const CLOCK_KEY = 'nks_clock_max';
+  function _clockMax() { try { return Number(localStorage.getItem(CLOCK_KEY)) || 0; } catch { return 0; } }
+  function _setClockMax(ms) { try { localStorage.setItem(CLOCK_KEY, String(Math.round(ms))); } catch { /* private mode */ } }
+  function safeNow(profile) {
+    const now = Date.now(), max = _clockMax();
+    if (now > max) _setClockMax(now);
+    return Math.max(now, max, Date.parse(profile?.server_seen || '') || 0);
   }
 
   async function clearStudentProfile() {
@@ -3512,7 +3525,7 @@ const API = (() => {
     guestEvent, saveGuestContact, claimGuestOffer, fetchGuestRank, saveGuestDeviceToken,
     fetchGuestLeads, fetchGuestFunnel, fetchAdContent, fetchMetaAds, fetchMetaStatus, botToken, crmLeadPin, crmBackfill, crmLeadsAdd, crmAppStudents, crmMtList, crmMtReminded, crmLeadPaid, teamMembers, fetchBotConfig, metaUpload, metaVideos, metaAdsets, metaCreateAd, metaAction, fetchGoogleAds, googleAction, googleTopup, googleTopupDelete, adScripts, adScriptSave, adVoice, adScriptDelete, siteExams, siteSeed, siteSave, sitePublish,
     adminOfferConfig, adminStopOffer, adminNotifySchedule, adminTeacherDemo, fetchOfferConfig, fetchWeeklyTests, weeklyHistory, weeklyPracticeMe, fetchTeacherPractice, fetchParentPractice, weeklyRegister, weeklyPaper, weeklyKey, weeklySubmit, weeklyResult, adminWeekly, fetchNextExam, fetchExamDates, addExamDate, deleteExamDate,
-    getStudentProfile, clearStudentProfile,
+    getStudentProfile, clearStudentProfile, safeNow,
     getTeacherProfile, clearTeacherProfile,
     getParentProfile, clearParentProfile,
     fetchQuiz, fetchPublishedQuizzes, fetchQuizVersions, fetchQuizzesByIds, fetchQuizById, generateQuizQuestions,

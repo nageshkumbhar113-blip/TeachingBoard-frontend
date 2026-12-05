@@ -574,7 +574,7 @@ const DT_ENGINE = (() => {
   // ── 🎁 the free days are over (owner 2026-12-03): the teacher shows the child's own progress, the 30 % offer for
   // 24 h (first payment only), a pay link the parents can open on their phone, and the team's numbers for help ──
   const HELP = ['8390484545', '9226719313'];
-  const isFreeOver = p => !!p && p.access_level === 'free' && !!p.free_until && Date.now() >= Date.parse(p.free_until);
+  const isFreeOver = p => !!p && p.access_level === 'free' && !!p.free_until && (window.API?.safeNow ? API.safeNow(p) : Date.now()) >= Date.parse(p.free_until);
   const leftTxt = ms => { const h = Math.floor(ms / 3600e3), m = Math.floor((ms % 3600e3) / 60e3); return h ? T(`${h} तास ${m} मिनिटे`, `${h} h ${m} min`) : T(`${m} मिनिटे`, `${m} min`); };
   function helpHtml() {
     const wa = n => `https://wa.me/91${n}?text=${encodeURIComponent(T(`नमस्कार, मला NKs Edu Test Series घ्यायला मदत हवी आहे. (Student: ${NM || ''})`, `Hello, I need help to take the NKs Edu Test Series. (Student: ${NM || ''})`))}`;
@@ -655,7 +655,7 @@ const DT_ENGINE = (() => {
     }
     const exp = Date.parse(prof.expiry_date || '');
     if (!Number.isFinite(exp)) return;
-    const days = Math.ceil((exp - Date.now()) / 864e5);
+    const days = Math.ceil((exp - (window.API?.safeNow ? API.safeNow(prof) : Date.now())) / 864e5);
     const step = days <= 1 ? 1 : days <= 7 ? 7 : 0;
     if (!step || days < 0) return;
     const key = `${new Date(exp).toISOString().slice(0, 10)}|${step}`;

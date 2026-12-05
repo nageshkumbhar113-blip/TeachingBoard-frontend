@@ -669,7 +669,7 @@ const APP = (() => {
     const raw = profile?.expiry_date;
     if (!raw) return false;
     const normalized = String(raw).slice(0, 10);
-    const todayIso = new Date().toISOString().slice(0, 10);
+    const todayIso = new Date(window.API?.safeNow ? API.safeNow(profile) : Date.now()).toISOString().slice(0, 10);   // a phone date turned back does not reopen it
     return normalized < todayIso;
   }
 
@@ -1145,7 +1145,7 @@ const APP = (() => {
   const _DAY = 864e5;
   let _freeOverNow = false;
   let _fwTimer = null;
-  const _safeNow = profile => Math.max(Date.now(), Date.parse(profile?.server_seen || '') || 0);
+  const _safeNow = profile => (API.safeNow ? API.safeNow(profile) : Math.max(Date.now(), Date.parse(profile?.server_seen || '') || 0));
   function _freeOver(profile) {
     if (!profile || profile.access_level !== 'free' || !profile.free_until) return false;
     if (window.GUEST?.isActive?.()) return false;

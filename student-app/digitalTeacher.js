@@ -204,7 +204,7 @@ const DIGITAL_TEACHER = (() => {
   function freeDaysLeft() {
     const p = D.profile;
     if (!p || p.access_level !== 'free' || !p.free_until) return null;
-    return Math.max(0, Math.ceil((Date.parse(p.free_until) - Date.now()) / DAY));
+    return Math.max(0, Math.ceil((Date.parse(p.free_until) - (window.API?.safeNow ? API.safeNow(p) : Date.now())) / DAY));
   }
 
   // ── floating teacher on Home ──
