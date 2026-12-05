@@ -6,6 +6,9 @@
    Sent after 8 pm when the app is closed, else at the next app start (no internet → the next time).
    The reply brings what the phone used to keep asking for: the teachers joined (also by the WhatsApp bot),
    reported questions fixed, questions taken out of the tests, the engine settings when they change.
+   Free child (owner 2026-12-05): the tests stay on the phone; the server gets only a few numbers once a day (tests,
+   best marks, last day, lessons, days). The day the family pays (the reply says mode 'full'), the phone sends its
+   whole history once (up to 60 days back) and then the full packet every day.
 ════════════════════════════════════════ */
 const DAY_PACKET = (() => {
   const K = 'dp_state', LATE = 20, BACK = 30;
@@ -38,10 +41,27 @@ const DAY_PACKET = (() => {
     }
     return r;
   }
-  // the phone's tests, by day (the महा-Test is on the server already)
-  async function byDay() {
-    const since = Date.now() - BACK * 864e5, out = {};
-    const at = (await DB.getAllAttempts().catch(() => [])).filter(a => /^dt-/.test(a.quiz_id || '') && !/-m-/.test(a.quiz_id) && Date.parse(a.date || 0) >= since);
+  // the phone's engine tests (the महा-Test is on the server already)
+  const engineAttempts = async (since = 0) => (await DB.getAllAttempts().catch(() => [])).filter(a => /^dt-/.test(a.quiz_id || '') && !/-m-/.test(a.quiz_id) && Date.parse(a.date || 0) >= since);
+  // a free child: only these numbers go to the server
+  async function summary() {
+    const days = new Set(), lessons = new Set();
+    let n = 0, best = 0, of = 0, last = 0, pc = 0;
+    for (const a of await engineAttempts()) {
+      const q = await DB.getQuiz(a.quiz_id).catch(() => null);
+      if (!q?.dt) continue;
+      const t = Date.parse(a.date), sc = Number(a.score) || 0, mx = Number(a.max_score) || (q.questions || []).length || 0;
+      n++; days.add(ymd(t)); if (t > last) last = t;
+      if (q.dt.lesson) lessons.add(`${q.dt.subject || ''}|${q.dt.lesson}`);
+      if (mx && (!of || sc / mx > best / of)) { best = sc; of = mx; }
+      if (mx) pc += sc / mx;
+    }
+    return { n, best, of, last, ls: lessons.size, d: days.size, avg: n ? Math.round(pc / n * 100) : 0 };
+  }
+  // the phone's tests, by day
+  async function byDay(back = BACK) {
+    const out = {};
+    const at = await engineAttempts(Date.now() - back * 864e5);
     for (const a of at) {
       const q = await DB.getQuiz(a.quiz_id).catch(() => null);
       if (!q?.dt) continue;
@@ -58,6 +78,10 @@ const DAY_PACKET = (() => {
   async function apply(r, st) {
     if (!r) return;
     if (r.now) st.since = r.now;
+    if (r.mode === 'free' || r.mode === 'full') {
+      if (st.mode === 'free' && r.mode === 'full') { st.sent = {}; st.backfill = true; st.again = true; }   // just paid: the whole history once
+      st.mode = r.mode;
+    }
     if (Array.isArray(r.teachers)) {
       const old = (await DB.getSetting('dt_tlist', null).catch(() => null));
       const nw = Array.isArray(old) ? r.teachers.filter(t => !old.some(o => o.code === t.code)) : [];
@@ -85,10 +109,28 @@ const DAY_PACKET = (() => {
     try {
       const p = await engineClass(); if (!p) return null;
       const st = (await DB.getSetting(K, null).catch(() => null)) || { sent: {}, since: 0, cv: '', ping: '' };
-      const today = ymd(Date.now()), days = await byDay();
+      if (!st.mode) st.mode = p.access_level === 'free' && p.free_until ? 'free' : 'full';   // the server's reply corrects it
+      const today = ymd(Date.now());
       let n = 0, last = null;
+      if (st.mode === 'free') {
+        // once a day; after 8 pm once more when there are new tests
+        const fs = await summary(), fsig = `${fs.n}:${fs.last}`;
+        if (st.ping !== today || p.access_level === 'full' || (late && st.flate !== today && st.fsig !== fsig)) {   // 'full' = paid just now
+          last = await API.sendDayPacket({ day: today, t: [], fs, since: st.since, cv: st.cv });
+          n++; st.fsig = fsig; if (late) st.flate = today;
+          await apply(last, st);
+        }
+        if (n) st.ping = today;
+        const again = st.again; st.again = false;
+        await DB.setSetting(K, st).catch(() => {});
+        if (again) setTimeout(() => run(true).catch(() => {}), 3000);   // just paid → send the history now
+        return { sent: n, reply: last };
+      }
+      const cap = st.backfill ? 15 : 7, days = await byDay(st.backfill ? 60 : BACK);
+      let left = 0;
       for (const day of Object.keys(days).sort()) {
-        if (day > today || (day === today && !late) || n >= 7) continue;
+        if (day > today || (day === today && !late)) continue;
+        if (n >= cap) { left++; continue; }
         const s = sig(days[day]);
         if (st.sent[day] === s) continue;
         last = await API.sendDayPacket({ day, st: streak(days, day), t: days[day], since: st.since, cv: st.cv });
@@ -97,6 +139,7 @@ const DAY_PACKET = (() => {
       // once a day at least (the teacher joined by the bot, a question taken out, new settings) — a packet with no tests
       if (!n && st.ping !== today) { last = await API.sendDayPacket({ day: today, t: [], since: st.since, cv: st.cv }); n++; await apply(last, st); }
       if (n) st.ping = today;
+      if (st.backfill && !left) st.backfill = false;
       // forget days older than the window
       for (const d of Object.keys(st.sent)) if (d < ymd(Date.now() - BACK * 864e5)) delete st.sent[d];
       await DB.setSetting(K, st).catch(() => {});

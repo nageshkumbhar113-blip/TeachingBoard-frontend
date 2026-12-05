@@ -1249,6 +1249,7 @@ const APP = (() => {
         _freeChapterIds = null;
         await _refreshProfileAfterLogin();
         _freeOverNow = false;
+        setTimeout(() => window.DAY_PACKET?.run?.(true).catch(() => {}), 2000);   // paid: the phone's test history goes to the server now
         _renderFreeWindowBanner().catch(() => {});
         window.NOTES_VIEWER?.refreshLocks?.();
         showScreen('home');
