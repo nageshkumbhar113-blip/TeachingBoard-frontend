@@ -22,7 +22,7 @@ const ENGINE_APP = (() => {
     const b = (_profile?.assigned_batches || [])[0] || '';
     return !!b && owns(b) && (window.DT_ENGINE?.langOf?.(b) === 'en');
   }
-  const t = (mr, en) => (isEnglish() ? en : mr);
+  const t = (mr, en) => (isEnglish() ? String(en).replace(/महा-Test/g, 'Maha-Test') : mr);
   async function refreshProfile() {
     _profile = await window.API?.getStudentProfile?.().catch(() => null) || _profile; applyTabs();
     // a new phone: the engine tests come back once (DT_ENGINE.restoreHistory)

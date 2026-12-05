@@ -14,6 +14,10 @@
 
 const WEEKLY = (() => {
   const DAY = ['रविवार', 'सोमवार', 'मंगळवार', 'बुधवार', 'गुरुवार', 'शुक्रवार', 'शनिवार'];
+  const DAY_EN = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  // English medium (owner 2026-12-06: English medium never gets Marathi): the महा-Test's own words in English
+  const _W = (mr, en) => (window.ENGINE_APP?.isEnglish?.() ? en : mr);
+  const _MT = t => _W(t, String(t || '').replace(/महा-Test/g, 'Maha-Test'));
   const _esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const _toast = (m, t = 'info') => window.APP?.toast ? APP.toast(m, t) : console.log(m);
   const _paperKey = id => `weekly_paper_${id}`;
@@ -53,14 +57,14 @@ const WEEKLY = (() => {
     const today = new Date(); today.setHours(0, 0, 0, 0);
     const day = new Date(x); day.setHours(0, 0, 0, 0);
     const diff = Math.round((day - today) / 864e5);
-    const label = diff === 0 ? 'आज' : diff === 1 ? 'उद्या' : DAY[x.getDay()];
+    const label = diff === 0 ? _W('आज', 'Today') : diff === 1 ? _W('उद्या', 'Tomorrow') : _W(DAY[x.getDay()], DAY_EN[x.getDay()]);
     return `${label} ${t}`;
   }
   function _left(ms) {
     if (ms <= 0) return '0:00';
     const d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60, s = Math.floor(ms / 1e3) % 60;
-    if (d) return `${d} दिवस ${h} तास`;
-    if (h) return `${h} तास ${m} मि`;
+    if (d) return _W(`${d} दिवस ${h} तास`, `${d} d ${h} h`);
+    if (h) return _W(`${h} तास ${m} मि`, `${h} h ${m} min`);
     return `${m}:${String(s).padStart(2, '0')}`;
   }
 
@@ -163,7 +167,7 @@ const WEEKLY = (() => {
       dots.removeAttribute('aria-hidden');
       dots.innerHTML = '<button type="button" class="wk-arw" data-go="-1" aria-label="मागे">‹</button>'
         + Array.from({ length: n }, (_, i) => `<i data-to="${i}"${i ? '' : ' class="on"'}></i>`).join('')
-        + '<button type="button" class="wk-arw" data-go="1" aria-label="पुढे">›</button><span data-go="1">⇠ बाजूला सरकवा ⇢</span>';
+        + `<button type="button" class="wk-arw" data-go="1" aria-label="पुढे">›</button><span data-go="1">⇠ ${window.ENGINE_APP?.isEnglish?.() ? 'swipe' : 'बाजूला सरकवा'} ⇢</span>`;
       const curIdx = () => Math.abs(Math.round(strip.scrollLeft / Math.max(1, strip.firstElementChild.offsetWidth + 10)));
       const goTo = i => {
         const kids = strip.children;
@@ -291,8 +295,8 @@ const WEEKLY = (() => {
     if (_isPractice(ev)) { _paintPractice(card, ev); return; }
     const parts = (ev.sections || []).length
       ? `<div class="wk-meta">${ev.sections.map(s => `${_esc(s.subject)} ${s.count}`).join(' · ')}${ev.negative ? ` · चुकीला −${ev.negative}` : ''}</div>` : '';
-    const head = `<div class="wk-tag">🏆 ${_esc(ev.title || 'महा-Test')}</div>
-      <div class="wk-sub">${_esc(ev.subject)} · ${ev.question_count} प्रश्न · ${ev.duration_minutes} मिनिटं</div>${parts}`;
+    const head = `<div class="wk-tag">🏆 ${_esc(_MT(ev.title || 'महा-Test'))}</div>
+      <div class="wk-sub">${_esc(ev.subject)} · ${ev.question_count} ${_W('प्रश्न', 'questions')} · ${ev.duration_minutes} ${_W('मिनिटं', 'minutes')}</div>${parts}`;
     if (_events.app_only && !_native() && ev.state !== 'closed' && !ev.me.submitted) {
       card.innerHTML = `${head}
         <div class="wk-when">📅 ${_esc(_when(ev.starts_at))}</div>
@@ -303,19 +307,19 @@ const WEEKLY = (() => {
     }
     if (ev.state === 'upcoming') {
       card.innerHTML = `${head}
-        <div class="wk-when">📅 ${_esc(_when(ev.starts_at))} · सुरू व्हायला <b class="wk-count">${_left(new Date(ev.starts_at) - Date.now())}</b></div>
-        ${ev.registered_count > 4 ? `<div class="wk-meta">👥 ${ev.registered_count} जण तयार</div>` : ''}
-        ${ev.me.registered ? '<div class="wk-ok">✅ तुम्ही registered आहात — वेळ झाली की इथे "सुरू करा" येईल</div>' : '<button type="button" class="gx-btn gx-shine wk-btn" data-act="reg">✍️ Register करा (Free)</button>'}`;
+        <div class="wk-when">📅 ${_esc(_when(ev.starts_at))} · ${_W('सुरू व्हायला', 'starts in')} <b class="wk-count">${_left(new Date(ev.starts_at) - Date.now())}</b></div>
+        ${ev.registered_count > 4 ? `<div class="wk-meta">👥 ${ev.registered_count} ${_W('जण तयार', 'ready')}</div>` : ''}
+        ${ev.me.registered ? `<div class="wk-ok">${_W('✅ तुम्ही registered आहात — वेळ झाली की इथे "सुरू करा" येईल', '✅ You are registered — "Start" comes here on time')}</div>` : `<button type="button" class="gx-btn gx-shine wk-btn" data-act="reg">${_W('✍️ Register करा (Free)', '✍️ Register (Free)')}</button>`}`;
     } else if (ev.state === 'live') {
-      card.innerHTML = ev.me.not_given ? `${head}<div class="wk-ok">⏰ हा महा-Test उघडला होता, वेळ संपली — "दिला नाही".</div>` : ev.me.submitted
-        ? `${head}<div class="wk-ok">✅ जमा झालं! तुमचे गुण ${ev.me.score}/${ev.me.total}. 🏆 Rank list ${_esc(_when(ev.reveal_at))} ला</div>`
-        : `${head}<div class="wk-live">🔴 LIVE · संपायला <b class="wk-count">${_left(new Date(ev.ends_at) - Date.now())}</b></div>
-           <button type="button" class="gx-btn gx-big gx-shine wk-btn" data-act="start">▶ आत्ता सुरू करा</button>`;
+      card.innerHTML = ev.me.not_given ? `${head}<div class="wk-ok">${_W('⏰ हा महा-Test उघडला होता, वेळ संपली — "दिला नाही".', '⏰ This Maha-Test was opened and the time ran out — "not given".')}</div>` : ev.me.submitted
+        ? `${head}<div class="wk-ok">${_W(`✅ जमा झालं! तुमचे गुण ${ev.me.score}/${ev.me.total}. 🏆 Rank list ${_esc(_when(ev.reveal_at))} ला`, `✅ Submitted! Your marks ${ev.me.score}/${ev.me.total}. 🏆 Rank list ${_esc(_when(ev.reveal_at))}`)}</div>`
+        : `${head}<div class="wk-live">🔴 LIVE · ${_W('संपायला', 'ends in')} <b class="wk-count">${_left(new Date(ev.ends_at) - Date.now())}</b></div>
+           <button type="button" class="gx-btn gx-big gx-shine wk-btn" data-act="start">${_W('▶ आत्ता सुरू करा', '▶ Start now')}</button>`;
     } else if (!ev.results) {
-      card.innerHTML = `${head}<div class="wk-ok">${ev.me.submitted ? `✅ तुमचे गुण ${ev.me.score}/${ev.me.total}. ` : ''}🏆 Rank list ${_esc(_when(ev.reveal_at))} ला · <b class="wk-count">${_left(new Date(ev.reveal_at) - Date.now())}</b></div>`;
+      card.innerHTML = `${head}<div class="wk-ok">${ev.me.submitted ? _W(`✅ तुमचे गुण ${ev.me.score}/${ev.me.total}. `, `✅ Your marks ${ev.me.score}/${ev.me.total}. `) : ''}🏆 Rank list ${_esc(_when(ev.reveal_at))}${_W(' ला', '')} · <b class="wk-count">${_left(new Date(ev.reveal_at) - Date.now())}</b></div>`;
     } else {
-      card.innerHTML = `${head}<div class="wk-ok">🎉 Result आला आहे!</div>
-        <button type="button" class="gx-btn gx-shine wk-btn" data-act="result">🏆 Result आणि क्रमांक बघा</button>`;
+      card.innerHTML = `${head}<div class="wk-ok">${_W('🎉 Result आला आहे!', '🎉 The result is out!')}</div>
+        <button type="button" class="gx-btn gx-shine wk-btn" data-act="result">${_W('🏆 Result आणि क्रमांक बघा', '🏆 See the result and rank')}</button>`;
     }
     card.querySelector('[data-act="reg"]')?.addEventListener('click', async () => {
       if (!(await _registerSheet(ev))) return;
@@ -340,7 +344,7 @@ const WEEKLY = (() => {
         await API.weeklyRegister(ev.event_id, { show_name: true });
         _consent = true;
         await window.GUEST?.refresh?.();
-        _toast('✅ नोंदणी पक्की! वेळेवर इथे "सुरू करा" येईल', 'success');
+        _toast(_W('✅ नोंदणी पक्की! वेळेवर इथे "सुरू करा" येईल', '✅ Registered! "Start" comes here on time'), 'success');
         window.GUEST?.fireworks?.(.5);
         return true;
       } catch (err) {
@@ -401,7 +405,7 @@ const WEEKLY = (() => {
           await API.weeklyRegister(ev.event_id, { show_name: true });
           _consent = true;
           await window.GUEST?.refresh?.();
-          _toast('✅ Registered! वेळेवर इथे "सुरू करा" येईल', 'success');
+          _toast(_W('✅ Registered! वेळेवर इथे "सुरू करा" येईल', '✅ Registered! "Start" comes here on time'), 'success');
           window.GUEST?.fireworks?.(.5);
           done(true);
         } catch (err) {
@@ -423,12 +427,14 @@ const WEEKLY = (() => {
       el.innerHTML = `
         <div class="gx-card wk-warn">
           <div class="gx-logo" aria-hidden="true">⚠️</div>
-          <h2 class="gx-title">लक्षात ठेवा</h2>
-          <p class="gx-sub">हा पेपर <b>एकदाच उघडता येतो.</b> एकदा उघडला की बंद केला तरी परत उघडणार नाही — वेळ संपल्यावर तो आपोआप जमा होतो.</p>
+          <h2 class="gx-title">${_W('लक्षात ठेवा', 'Remember')}</h2>
+          ${_W(`<p class="gx-sub">हा पेपर <b>एकदाच उघडता येतो.</b> एकदा उघडला की बंद केला तरी परत उघडणार नाही — वेळ संपल्यावर तो आपोआप जमा होतो.</p>
           <p class="gx-sub">म्हणून <b>पेपर सोडवायला वेळ असेल तेव्हाच</b> उघडा. (वेळ: <b>${ev.duration_minutes} मिनिटं</b> · ${ev.question_count} प्रश्न)</p>
-          <p class="gx-sub">✍️ सगळे प्रश्न सोडवल्यावरच "Test जमा करा" बटण दिसतं.</p>
-          <button type="button" class="gx-btn gx-big gx-shine" data-a="go">▶ आता सोडवा</button>
-          <button type="button" class="gx-btn gx-ghost" data-a="no">नंतर सोडवतो</button>
+          <p class="gx-sub">✍️ सगळे प्रश्न सोडवल्यावरच "Test जमा करा" बटण दिसतं.</p>`, `<p class="gx-sub">This paper <b>opens only once.</b> Once opened it will not open again even if you close it — it is submitted by itself when the time is over.</p>
+          <p class="gx-sub">So open it <b>only when you have time to solve it</b>. (Time: <b>${ev.duration_minutes} minutes</b> · ${ev.question_count} questions)</p>
+          <p class="gx-sub">✍️ The "Submit test" button shows only after all questions are answered.</p>`)}
+          <button type="button" class="gx-btn gx-big gx-shine" data-a="go">${_W('▶ आता सोडवा', '▶ Solve now')}</button>
+          <button type="button" class="gx-btn gx-ghost" data-a="no">${_W('नंतर सोडवतो', 'Later')}</button>
         </div>`;
       document.body.appendChild(el);
       const done = v => { el.remove(); resolve(v); };
@@ -440,7 +446,7 @@ const WEEKLY = (() => {
   async function start(ev) {
     if (!ev.me?.started && !(await _startedHere(ev)) && !(await _confirmStart(ev))) return;
     const btn = document.querySelector('.wk-card [data-act="start"]');
-    if (btn) { btn.disabled = true; btn.textContent = '⏳ उघडत आहे…'; }
+    if (btn) { btn.disabled = true; btn.textContent = _W('⏳ उघडत आहे…', '⏳ Opening…'); }
     try {
       const paper = await _ensurePaper(ev);
       const key = await API.weeklyKey(ev.event_id);
@@ -448,10 +454,10 @@ const WEEKLY = (() => {
       _play(ev, questions);
     } catch (err) {
       if (err?.code === 'APP_ONLY') { _appOnlySheet(err.message); return; }
-      _toast(err?.code === 'NOT_YET' ? 'Test अजून सुरू झाला नाही' : (err?.message || 'Test उघडता आला नाही'), 'error');
+      _toast(err?.code === 'NOT_YET' ? _W('Test अजून सुरू झाला नाही', 'The test has not started yet') : (err?.message || _W('Test उघडता आला नाही', 'Could not open the test')), 'error');
       if (err?.code === 'JOIN_CLOSED') renderHomeCard({ fresh: true });
     } finally {
-      if (btn) { btn.disabled = false; btn.textContent = '▶ आत्ता सुरू करा'; }
+      if (btn) { btn.disabled = false; btn.textContent = _W('▶ आत्ता सुरू करा', '▶ Start now'); }
     }
   }
 
@@ -489,11 +495,11 @@ const WEEKLY = (() => {
       <div class="wk-pal" id="wk-pal"></div>
       <div class="gx-card wk-q" id="wk-q"></div>
       <div class="gx-row wk-nav">
-        <button type="button" class="gx-btn gx-ghost" id="wk-prev">← मागे</button>
-        <button type="button" class="gx-btn" id="wk-next">पुढे →</button>
+        <button type="button" class="gx-btn gx-ghost" id="wk-prev">${_W('← मागे', '← Back')}</button>
+        <button type="button" class="gx-btn" id="wk-next">${_W('पुढे →', 'Next →')}</button>
       </div>
       <div class="wk-left" id="wk-left" hidden></div>
-      <button type="button" class="gx-btn gx-cool" id="wk-submit">✅ Test जमा करा</button>`;
+      <button type="button" class="gx-btn gx-cool" id="wk-submit">${_W('✅ Test जमा करा', '✅ Submit test')}</button>`;
     document.body.appendChild(el);
     const onHide = () => { if (document.hidden) { st.leave++; save(); } };
     document.addEventListener('visibilitychange', onHide);
@@ -505,17 +511,17 @@ const WEEKLY = (() => {
       const oi = q.option_images || {}, opts = [...new Set([...Object.keys(q.options || {}), ...Object.keys(oi)])].sort()
         .map(k => [k, String((q.options || {})[k] ?? '').trim(), String(oi[k] || '').trim()]).filter(([, v, im]) => v || im);
       el.querySelector('#wk-q').innerHTML = `
-        <div class="wk-qn">प्रश्न ${st.i + 1} / ${qs.length}${paperMode && q.subject ? ` · <span class="wk-subj">${_esc(q.subject)}</span>` : ''}${paperMode && q.marks && q.marks !== 1 ? ` · ${q.marks} गुण` : ''}</div>
+        <div class="wk-qn">${_W('प्रश्न', 'Question')} ${st.i + 1} / ${qs.length}${paperMode && q.subject ? ` · <span class="wk-subj">${_esc(q.subject)}</span>` : ''}${paperMode && q.marks && q.marks !== 1 ? ` · ${q.marks} ${_W('गुण', 'marks')}` : ''}</div>
         ${figRuns[st.i] ? `<div class="wk-figins">📐 ${_esc(FIG_PAIRS.label(figRuns[st.i], figLang))}</div>` : ''}
         <div class="wk-qt">${_esc(qText(q.question))}</div>
         ${q.image ? `<img class="wk-img" src="${_esc(q.image)}" alt="">` : ''}
         ${q.type === 'fib'
-          ? `<input class="gx-input" id="wk-fib" value="${_esc(given)}" placeholder="उत्तर लिहा" />`
+          ? `<input class="gx-input" id="wk-fib" value="${_esc(given)}" placeholder="${_W('उत्तर लिहा', 'Write the answer')}" />`
           : opts.map(([k, v, im]) => `<button type="button" class="wk-opt${given === k ? ' on' : ''}${im ? ' has-img' : ''}" data-k="${_esc(k)}"><b>${_esc(k)}</b> ${_esc(v)}${im ? `<img class="wk-oimg" src="${_esc(im)}" alt="पर्याय ${_esc(k)}">` : ''}</button>`).join('')}`;
       el.querySelectorAll('.wk-opt').forEach(b => b.onclick = () => { st.answers[q.q_id] = b.dataset.k; save(); paint(); });
       el.querySelector('#wk-fib')?.addEventListener('input', e => { st.answers[q.q_id] = e.target.value; save(); palette(); });
       el.querySelector('#wk-prev').disabled = st.i === 0;
-      el.querySelector('#wk-next').textContent = st.i === qs.length - 1 ? 'शेवटचा ✓' : 'पुढे →';
+      el.querySelector('#wk-next').textContent = st.i === qs.length - 1 ? _W('शेवटचा ✓', 'Last ✓') : _W('पुढे →', 'Next →');
       palette();
       window.MATH?.renderElement?.(el.querySelector('#wk-q'));
     };
@@ -527,7 +533,7 @@ const WEEKLY = (() => {
       if (!mustAll) return;
       const n = leftN(), b = el.querySelector('#wk-submit'), info = el.querySelector('#wk-left');
       if (b) b.style.display = n > 0 ? 'none' : '';   // .gx-btn sets display, so not the hidden attribute
-      if (info) { info.hidden = n === 0; info.textContent = `✍️ अजून ${n} प्रश्न सोडवायचे — सगळे सोडवल्यावर "Test जमा करा" दिसेल`; }
+      if (info) { info.hidden = n === 0; info.textContent = _W(`✍️ अजून ${n} प्रश्न सोडवायचे — सगळे सोडवल्यावर "Test जमा करा" दिसेल`, `✍️ ${n} questions left — "Submit test" shows when all are answered`); }
     };
     const palette = () => {
       gate();
@@ -541,9 +547,9 @@ const WEEKLY = (() => {
     const finish = async (auto) => {
       if (finished) return;
       const unanswered = qs.filter(q => !String(st.answers[q.q_id] || '').trim()).length;
-      if (!auto && mustAll && unanswered) { gate(); _toast(`अजून ${unanswered} प्रश्न सोडवायचे आहेत`, 'info'); return; }
-      if (!auto && mustAll && window.UI?.confirmAsync && !(await UI.confirmAsync('सगळे प्रश्न सोडवले ✅ Test जमा करायचा?'))) return;
-      if (!auto && unanswered && window.UI?.confirmAsync && !(await UI.confirmAsync(`${unanswered} प्रश्न सोडले आहेत. Test जमा करायचा?`))) return;
+      if (!auto && mustAll && unanswered) { gate(); _toast(_W(`अजून ${unanswered} प्रश्न सोडवायचे आहेत`, `${unanswered} questions are still left`), 'info'); return; }
+      if (!auto && mustAll && window.UI?.confirmAsync && !(await UI.confirmAsync(_W('सगळे प्रश्न सोडवले ✅ Test जमा करायचा?', 'All questions answered ✅ Submit the test?')))) return;
+      if (!auto && unanswered && window.UI?.confirmAsync && !(await UI.confirmAsync(_W(`${unanswered} प्रश्न सोडले आहेत. Test जमा करायचा?`, `${unanswered} questions are left. Submit the test?`)))) return;
       finished = true;
       clearInterval(timer);
       document.removeEventListener('visibilitychange', onHide);
@@ -553,7 +559,7 @@ const WEEKLY = (() => {
         leave_count: st.leave,
       };
       await _savePending(ev, body);
-      el.innerHTML = '<div class="gx-card" style="text-align:center"><div class="gx-logo">⏳</div><h2 class="gx-title">जमा होत आहे…</h2></div>';
+      el.innerHTML = `<div class="gx-card" style="text-align:center"><div class="gx-logo">⏳</div><h2 class="gx-title">${_W('जमा होत आहे…', 'Submitting…')}</h2></div>`;
       let res = null;
       try { res = (await API.weeklySubmit(ev.event_id, body))?.data; await _clearPending(ev.event_id); }
       catch (err) {
@@ -567,7 +573,7 @@ const WEEKLY = (() => {
       const ms = deadline - Date.now();
       const t = el.querySelector('#wk-timer');
       if (t) { t.textContent = _left(ms); t.classList.toggle('low', ms < 60000); }
-      if (ms <= 0) { _toast('⏰ वेळ संपली — test आपोआप जमा होत आहे', 'info'); finish(true); }
+      if (ms <= 0) { _toast(_W('⏰ वेळ संपली — test आपोआप जमा होत आहे', '⏰ Time is over — the test is being submitted'), 'info'); finish(true); }
     }, 500);
     paint();
   }
@@ -577,9 +583,9 @@ const WEEKLY = (() => {
   function _submitted(el, ev, res) {
     if (res && res.not_given) {   // opened, the time ran out with no answer: not counted (owner 2026-11-27)
       el.className = 'gx-layer gx-hero';
-      el.innerHTML = `<div class="gx-card"><div class="gx-logo">⏰</div><h2 class="gx-title">वेळ संपली</h2>
-        <p class="gx-sub">एकही उत्तर दिलं नव्हतं — म्हणून हा पेपर <b>"दिला नाही"</b> असं धरलं (0 गुण नाहीत, rank मध्ये नाही).</p>
-        <p class="gx-sub">पुढचा पेपर वेळ असेल तेव्हाच उघडा 🙂</p>
+      el.innerHTML = `<div class="gx-card"><div class="gx-logo">⏰</div><h2 class="gx-title">${_W('वेळ संपली', 'Time is over')}</h2>
+        <p class="gx-sub">${_W('एकही उत्तर दिलं नव्हतं — म्हणून हा पेपर <b>"दिला नाही"</b> असं धरलं (0 गुण नाहीत, rank मध्ये नाही).', 'No answer was given — so this paper counts as <b>"not given"</b> (not 0 marks, not in the rank).')}</p>
+        <p class="gx-sub">${_W('पुढचा पेपर वेळ असेल तेव्हाच उघडा 🙂', 'Open the next paper only when you have time 🙂')}</p>
         <button type="button" class="gx-btn gx-big" id="wk-done">🏠 Home</button></div>`;
       el.querySelector('#wk-done').onclick = () => { el.remove(); window.APP?.loadHome?.(); };
       return;
@@ -589,9 +595,9 @@ const WEEKLY = (() => {
     el.innerHTML = `
       <div class="gx-card">
         <div class="gx-logo">✅</div>
-        <h2 class="gx-title">Test जमा झालं!</h2>
-        ${res ? `<p class="gx-sub">${_isPractice(ev) ? _esc(ev.subject) + ' चे ' : 'तुमचे '}गुण: <b class="gx-grad-text" style="font-size:1.6rem">${res.score} / ${res.total}</b></p>${_bySubject(res.by_subject)}${res.day?.papers?.length > 1 ? `<p class="gx-sub">📅 आजचे: ${res.day.papers.map(x => `${_esc(x.subject)} ${x.score ?? '—'}/${x.total}`).join(' + ')} = <b>${res.day.score}/${res.day.total}</b></p>` : ''}` : '<p class="gx-sub">Internet आल्यावर आपोआप जमा होईल.</p>'}
-        <p class="gx-sub">🏆 Rank list आणि बरोबर उत्तरं <b>${_esc(_when(ev.reveal_at || ev.ends_at))}</b> ला</p>
+        <h2 class="gx-title">${_W('Test जमा झालं!', 'Test submitted!')}</h2>
+        ${res ? `<p class="gx-sub">${_isPractice(ev) ? _esc(ev.subject) + ' चे ' : _W('तुमचे ', 'Your ')}${_W('गुण', 'marks')}: <b class="gx-grad-text" style="font-size:1.6rem">${res.score} / ${res.total}</b></p>${_bySubject(res.by_subject)}${res.day?.papers?.length > 1 ? `<p class="gx-sub">📅 आजचे: ${res.day.papers.map(x => `${_esc(x.subject)} ${x.score ?? '—'}/${x.total}`).join(' + ')} = <b>${res.day.score}/${res.day.total}</b></p>` : ''}` : `<p class="gx-sub">${_W('Internet आल्यावर आपोआप जमा होईल.', 'It will be submitted when the Internet is back.')}</p>`}
+        <p class="gx-sub">${_W('🏆 Rank list आणि बरोबर उत्तरं', '🏆 Rank list and correct answers')} <b>${_esc(_when(ev.reveal_at || ev.ends_at))}</b>${_W(' ला', '')}</p>
         <button type="button" class="gx-btn gx-big gx-wa" id="wk-wa" style="display:none">📩 क्रमांक आणि पूर्ण result WhatsApp वर</button>
         <button type="button" class="gx-btn gx-big" id="wk-done">🏠 Home</button>
       </div>`;
@@ -657,8 +663,8 @@ const WEEKLY = (() => {
   // ── Result reveal ───────────────────────────────────────────────
   async function showResult(ev) {
     let r;
-    try { r = await API.weeklyResult(ev.event_id); } catch (err) { _toast(err?.message || 'Result आणता आला नाही', 'error'); return; }
-    if (r?.pending) { _toast(`Result ${_when(r.reveal_at)} ला`, 'info'); return; }
+    try { r = await API.weeklyResult(ev.event_id); } catch (err) { _toast(err?.message || _W('Result आणता आला नाही', 'Could not get the result'), 'error'); return; }
+    if (r?.pending) { _toast(_W(`Result ${_when(r.reveal_at)} ला`, `Result: ${_when(r.reveal_at)}`), 'info'); return; }
     const d = r?.data;
     if (!d) return;
     window.DT_ENGINE?.keepMaha?.(ev, d);   // 4थी / 7वी: the paper stays in "📂 माझ्या Tests › 🏆 महा-Test" to solve again
@@ -669,29 +675,29 @@ const WEEKLY = (() => {
     el.innerHTML = `
       <div class="gx-card wk-res">
         <button type="button" class="gx-close" aria-label="बंद करा">✕</button>
-        <div class="wk-tag" style="margin:0 auto 6px">${d.kind === 'daily' ? '📝 ' + _esc(d.title || 'Paper Practice') : '🏆 महा-Test'} · ${_esc(d.subject)}</div>
+        <div class="wk-tag" style="margin:0 auto 6px">${d.kind === 'daily' ? '📝 ' + _esc(d.title || 'Paper Practice') : _W('🏆 महा-Test', '🏆 Maha-Test')} · ${_esc(d.subject)}</div>
         ${d.day ? `<div class="wk-first">📅 दिवसाचे एकूण: ${d.day.papers.map(x => `${_esc(x.subject)} ${x.score}/${x.total}`).join(' + ')} = <b>${d.day.score}/${d.day.total}</b>${d.day.rank ? ` · एकूण rank <b>#${d.day.rank}</b> / ${d.day.participants}` : (d.day_final ? '' : ' · एकूण rank दिवसाच्या शेवटच्या पेपरनंतर')}</div>` : ''}
         ${(d.day_top || []).length ? `<h3 class="wk-h">🏆 दिवसाचा Rank Board (एकूण)</h3><ol class="wk-top10 wk-board">${d.day_top.map(t => `<li class="${t.me ? 'me' : ''}${t.rank <= 3 ? ' podium' : ''}"><span>${medal(t.rank)}</span><span>${_esc(t.name)}${t.me ? ' (तुम्ही)' : ''}<br><small>${t.papers.map(x => `${_esc(x.subject)} ${x.score}`).join(' · ')}</small></span><b>${t.score}/${t.total}</b></li>`).join('')}</ol>` : ''}
         ${me ? `
           <div class="wk-rank-big">${me.rank ? medal(me.rank) : '—'}</div>
-          <div class="gx-sub">${d.participants} students पैकी तुमचा क्रमांक</div>
-          <div class="gx-stats"><div class="gx-stat">🎯 ${me.score}/${me.total}<small>गुण</small></div><div class="gx-stat">✅ ${me.correct}<small>बरोबर</small></div><div class="gx-stat">⏱ ${me.time_taken < 60 ? me.time_taken + ' से' : Math.round(me.time_taken / 60) + ' मि'}<small>वेळ</small></div></div>
+          <div class="gx-sub">${_W(`${d.participants} students पैकी तुमचा क्रमांक`, `Your rank among ${d.participants} students`)}</div>
+          <div class="gx-stats"><div class="gx-stat">🎯 ${me.score}/${me.total}<small>${_W('गुण', 'marks')}</small></div><div class="gx-stat">✅ ${me.correct}<small>${_W('बरोबर', 'correct')}</small></div><div class="gx-stat">⏱ ${me.time_taken < 60 ? me.time_taken + _W(' से', ' s') : Math.round(me.time_taken / 60) + _W(' मि', ' min')}<small>${_W('वेळ', 'time')}</small></div></div>
           ${_bySubject(me.by_subject)}`
-          : `<p class="gx-sub">तुम्ही हा ${d.kind === 'daily' ? 'पेपर दिला नाही. पुढचा पेपर' : 'test दिला नाही. पुढच्या आठवड्यात'} नक्की द्या!</p>`}
-        ${d.first_free ? '<div class="wk-first">🎁 पहिला महा-Test — सगळी बरोबर उत्तरं आणि उकल मोफत!</div>' : ''}
+          : `<p class="gx-sub">${_W(`तुम्ही हा ${d.kind === 'daily' ? 'पेपर दिला नाही. पुढचा पेपर' : 'test दिला नाही. पुढच्या आठवड्यात'} नक्की द्या!`, 'You did not give this test. Do give it next week!')}</p>`}
+        ${d.first_free ? `<div class="wk-first">${_W('🎁 पहिला महा-Test — सगळी बरोबर उत्तरं आणि उकल मोफत!', '🎁 First Maha-Test — all correct answers and solutions free!')}</div>` : ''}
         <h3 class="wk-h">🏆 ${(d.day_top || []).length ? _esc(d.subject) + ' चा ' : ''}Rank Board · ${d.participants} students</h3>
-        <ol class="wk-top10 wk-board">${d.top.map(t => `<li class="${t.me ? 'me' : ''}${t.rank <= 3 ? ' podium' : ''}"><span>${medal(t.rank)}</span><span>${_esc(t.name)}${t.me ? ' (तुम्ही)' : ''}</span><b>${t.score}/${t.total}</b></li>`).join('')}
-          ${me?.rank && !d.top.some(t => t.me) ? `<li class="wk-gap">⋯</li><li class="me"><span>#${me.rank}</span><span>तुम्ही</span><b>${me.score}/${me.total}</b></li>` : ''}</ol>
+        <ol class="wk-top10 wk-board">${d.top.map(t => `<li class="${t.me ? 'me' : ''}${t.rank <= 3 ? ' podium' : ''}"><span>${medal(t.rank)}</span><span>${_esc(t.name)}${t.me ? _W(' (तुम्ही)', ' (you)') : ''}</span><b>${t.score}/${t.total}</b></li>`).join('')}
+          ${me?.rank && !d.top.some(t => t.me) ? `<li class="wk-gap">⋯</li><li class="me"><span>#${me.rank}</span><span>${_W('तुम्ही', 'You')}</span><b>${me.score}/${me.total}</b></li>` : ''}</ol>
         <div class="gx-row">
-          <button type="button" class="gx-btn gx-wa" id="wk-share">📤 Share करा</button>
+          <button type="button" class="gx-btn gx-wa" id="wk-share">${_W('📤 Share करा', '📤 Share')}</button>
           ${me ? `<button type="button" class="gx-btn gx-cool" id="wk-photo">${me.rank && me.rank <= 10 ? '🏅 Topper certificate' : '📸 Status photo'}</button>` : ''}
         </div>
-        ${d.review_locked ? `<button type="button" class="gx-btn gx-cool wk-review-lock" id="wk-unlock" style="width:100%;margin-top:10px">🔒 बरोबर उत्तरं आणि उकल पाहण्यासाठी Course घ्या</button>` : `<details class="wk-review"><summary>📖 बरोबर उत्तरं बघा</summary>
+        ${d.review_locked ? `<button type="button" class="gx-btn gx-cool wk-review-lock" id="wk-unlock" style="width:100%;margin-top:10px">${_W('🔒 बरोबर उत्तरं आणि उकल पाहण्यासाठी Course घ्या', '🔒 Take the course to see the correct answers and solutions')}</button>` : `<details class="wk-review"><summary>${_W('📖 बरोबर उत्तरं बघा', '📖 See the correct answers')}</summary>
           ${d.review.map((q, i, all) => { const rvRuns = window.FIG_PAIRS ? FIG_PAIRS.runs(all) : [];
             const tx = k => String((q.options || {})[k] ?? k).trim().toLowerCase(), ok = q.given && (q.given === q.answer || (tx(q.given) !== '' && tx(q.given) === tx(q.answer)));
             const show = k => { const t = (q.options || {})[k] ?? k, im = (q.option_images || {})[k]; return `${String(t).trim() ? _esc(t) : _esc(k)}${im ? ` <img class="wk-oimg sm" src="${_esc(im)}" alt="">` : ''}`; };
             return `<div class="wk-rv ${q.given ? (ok ? 'ok' : 'bad') : 'skip'}">${q.subject && (i === 0 || d.review[i - 1].subject !== q.subject) && d.paper_order === 'sections' ? `<div class="wk-sec">${_esc(q.subject)}</div>` : ''}${rvRuns[i] && rvRuns[i].first ? `<div class="wk-figins">📐 ${_esc(FIG_PAIRS.label(rvRuns[i], /english/i.test(d.batch || '') ? 'en' : 'mr'))}</div>` : ''}<b>${i + 1}. ${_esc(window.FIG_PAIRS ? FIG_PAIRS.strip(q.question) : q.question)}</b>
-              <div>✅ ${show(q.answer)}${q.given && !ok ? ` · ❌ तुमचं: ${show(q.given)}` : ''}${!q.given ? ' · ⏭ सोडला' : ''}</div>
+              <div>✅ ${show(q.answer)}${q.given && !ok ? ` · ❌ ${_W('तुमचं', 'Yours')}: ${show(q.given)}` : ''}${!q.given ? _W(' · ⏭ सोडला', ' · ⏭ skipped') : ''}</div>
               ${q.explanation ? `<small>${_esc(q.explanation).replace(/(^|\n)\s*🖼\s+(https:\/\/[^\s"'<>]+\.(?:png|jpe?g|webp|gif))[ \t]*(?=\n|$)/gi, '$1<img class="sol-fig" src="$2" alt="उकलीतील आकृती" loading="lazy">')}</small>` : ''}</div>`;
           }).join('')}
         </details>`}
@@ -703,11 +709,11 @@ const WEEKLY = (() => {
     el.querySelector('.gx-close').onclick = () => el.remove();
     // answers + उकल are for paid students: open the subscribe sheet (guests get the free-part offer)
     el.querySelector('#wk-unlock')?.addEventListener('click', () => { el.remove(); window.dispatchEvent(new CustomEvent('teachingboard:locked', { detail: { code: 'CHAPTER_LOCKED', from: 'weekly' } })); });
-    el.querySelector('#wk-photo')?.addEventListener('click', () => _sharePhoto(d).catch(() => _toast('Photo तयार करता आला नाही', 'error')));
+    el.querySelector('#wk-photo')?.addEventListener('click', () => _sharePhoto(d).catch(() => _toast(_W('Photo तयार करता आला नाही', 'Could not make the photo'), 'error')));
     el.querySelector('#wk-share').onclick = () => {
       const text = me
-        ? `🏆 NKs EduOrbit महा-Test (${d.subject}) मध्ये ${d.participants} students पैकी माझा क्रमांक *${me.rank ? '#' + me.rank : '-'}* — गुण ${me.score}/${me.total}!\nपुढच्या आठवड्यात तू पण ये 👉 https://nkseduorbit.in/student-app/?free=1`
-        : `🏆 NKs EduOrbit चा दर आठवड्याचा महा-Test! 👉 https://nkseduorbit.in/student-app/?free=1`;
+        ? _W(`🏆 NKs EduOrbit महा-Test (${d.subject}) मध्ये ${d.participants} students पैकी माझा क्रमांक *${me.rank ? '#' + me.rank : '-'}* — गुण ${me.score}/${me.total}!\nपुढच्या आठवड्यात तू पण ये 👉 https://nkseduorbit.in/student-app/?free=1`, `🏆 My rank in the NKs EduOrbit Maha-Test (${d.subject}): *${me.rank ? '#' + me.rank : '-'}* of ${d.participants} students — marks ${me.score}/${me.total}!\nCome next week 👉 https://nkseduorbit.in/student-app/?free=1`)
+        : _W(`🏆 NKs EduOrbit चा दर आठवड्याचा महा-Test! 👉 https://nkseduorbit.in/student-app/?free=1`, `🏆 The NKs EduOrbit weekly Maha-Test! 👉 https://nkseduorbit.in/student-app/?free=1`);
       const url = `https://wa.me/?text=${encodeURIComponent(text)}`;
       if (window.Capacitor?.isNativePlatform?.()) window.open(url, '_system'); else window.open(url, '_blank', 'noopener');
     };
@@ -730,7 +736,7 @@ const WEEKLY = (() => {
     // gold ribbon title
     g.fillStyle = '#ffc83d'; g.beginPath(); if (g.roundRect) g.roundRect(240, 70, 600, 96, 48); else g.rect(240, 70, 600, 96); g.fill();
     const top10 = me.rank && me.rank <= 10;
-    g.fillStyle = '#3b1d00'; g.font = font(800, 58); g.fillText(top10 ? '🏅 Top 10 Topper' : '🏆 महा-Test', W / 2, 138);
+    g.fillStyle = '#3b1d00'; g.font = font(800, 58); g.fillText(top10 ? '🏅 Top 10 Topper' : _W('🏆 महा-Test', '🏆 Maha-Test'), W / 2, 138);
     g.fillStyle = '#fff'; g.font = font(700, 46); g.fillText(`${name ? name + ' · ' : ''}${d.subject}`.slice(0, 40), W / 2, 240);
     // medal / rank
     const rank = me.rank || 0;
@@ -740,13 +746,13 @@ const WEEKLY = (() => {
     if (medal) { g.fillStyle = '#ffffff'; g.font = font(800, 230); g.fillText(medal, W / 2, 600); }
     else { g.fillStyle = '#ffc83d'; g.font = font(800, 190); g.fillText(`#${rank || '—'}`, W / 2, 585); }
     g.fillStyle = '#fff'; g.font = font(800, 60);
-    g.fillText(`${d.participants} students मध्ये #${rank || '—'}`, W / 2, 830);
+    g.fillText(_W(`${d.participants} students मध्ये #${rank || '—'}`, `#${rank || '—'} of ${d.participants} students`), W / 2, 830);
     g.font = font(700, 50); g.fillStyle = '#ffd27a';
-    g.fillText(`गुण ${me.score}/${me.total}`, W / 2, 905);
+    g.fillText(_W(`गुण ${me.score}/${me.total}`, `Marks ${me.score}/${me.total}`), W / 2, 905);
     g.fillStyle = '#ff9ec0'; g.font = font(800, 56);
-    g.fillText(top10 ? `🎉 महा-Test (${String(d.subject).slice(0, 18)}) Topper!` : 'पुढच्या आठवड्यात मला हरवून दाखव! 😎', W / 2, 1030);
+    g.fillText(top10 ? _W(`🎉 महा-Test (${String(d.subject).slice(0, 18)}) Topper!`, `🎉 Maha-Test (${String(d.subject).slice(0, 18)}) Topper!`) : _W('पुढच्या आठवड्यात मला हरवून दाखव! 😎', 'Beat me next week! 😎'), W / 2, 1030);
     g.fillStyle = '#fff'; g.font = font(800, 50);
-    g.fillText('दर आठवड्याला Free महा-Test', W / 2, 1180);
+    g.fillText(_W('दर आठवड्याला Free महा-Test', 'Free Maha-Test every week'), W / 2, 1180);
     g.font = font(700, 40); g.fillText('nkseduorbit.in', W / 2, 1255);
     return cv;
   }
@@ -756,7 +762,7 @@ const WEEKLY = (() => {
     const cv = await _photoCanvas(d);
     const blob = await new Promise(r => cv.toBlob(r, 'image/png'));
     if (!blob) throw new Error('no image');
-    const text = `🏆 महा-Test (${d.subject}) मध्ये ${d.participants} students पैकी माझा क्रमांक #${d.me?.rank || '-'}! 👉 https://nkseduorbit.in/student-app/?free=1`;
+    const text = _W(`🏆 महा-Test (${d.subject}) मध्ये ${d.participants} students पैकी माझा क्रमांक #${d.me?.rank || '-'}! 👉 https://nkseduorbit.in/student-app/?free=1`, `🏆 My rank in the Maha-Test (${d.subject}): #${d.me?.rank || '-'} of ${d.participants} students! 👉 https://nkseduorbit.in/student-app/?free=1`);
     if (!window.Capacitor?.isNativePlatform?.()) {
       const file = new File([blob], 'maha-test.png', { type: 'image/png' });
       if (navigator.canShare?.({ files: [file] })) {
@@ -794,18 +800,18 @@ const WEEKLY = (() => {
     const daily = _isPractice(ev), dayTotal = ev.day?.total || ev.toppers?.[0]?.total;
     const head = daily
       ? `<div class="wkb-head">🏆 ${_esc(ev.title || 'Paper Practice')} Toppers · ${_esc(ev.batch)} · एकूण /${dayTotal}</div>`
-      : `<div class="wkb-head">🏆 महा-Test Toppers · ${_esc(ev.batch)} · ${_esc(ev.subject)}</div>`;
+      : `<div class="wkb-head">🏆 ${_W('महा-Test', 'Maha-Test')} Toppers · ${_esc(ev.batch)} · ${_esc(ev.subject)}</div>`;
     const mine = ev.me?.rank
-      ? (ev.me.rank <= 10 ? `🎉 तुम्ही #${ev.me.rank}!` : `तुमचा क्रमांक #${ev.me.rank} · पुढच्या वेळी top 10 💪`)
-      : '👆 Rank board बघा';
+      ? (ev.me.rank <= 10 ? _W(`🎉 तुम्ही #${ev.me.rank}!`, `🎉 You are #${ev.me.rank}!`) : _W(`तुमचा क्रमांक #${ev.me.rank} · पुढच्या वेळी top 10 💪`, `Your rank #${ev.me.rank} · top 10 next time 💪`))
+      : _W('👆 Rank board बघा', '👆 See the rank board');
     if (b.part === 'mine') {
       const m = ev.me || {}, pct = m.total ? Math.round((m.score / m.total) * 100) : 0;
       const medal = m.rank === 1 ? '🥇' : m.rank === 2 ? '🥈' : m.rank === 3 ? '🥉' : m.rank && m.rank <= 10 ? '🏅' : '🎯';
-      return `<div class="wkb-head">🏆 ${daily ? 'माझा आजचा निकाल · ' + _esc(ev.title || 'Paper Practice') : 'माझा महा-Test Result · ' + _esc(ev.subject)}</div>
+      return `<div class="wkb-head">🏆 ${daily ? 'माझा आजचा निकाल · ' + _esc(ev.title || 'Paper Practice') : _W('माझा महा-Test Result · ', 'My Maha-Test result · ') + _esc(ev.subject)}</div>
         <div class="wkb-mine"><span class="wkb-mine-rank">${medal} ${m.rank ? '#' + m.rank : '—'}</span>
-          <span class="wkb-mine-of">${ev.participants ? `${ev.participants} पैकी` : ''}</span>
+          <span class="wkb-mine-of">${ev.participants ? _W(`${ev.participants} पैकी`, `of ${ev.participants}`) : ''}</span>
           <span class="wkb-mine-score"><b>${m.score ?? '—'}/${m.total ?? '—'}</b><small>${pct}%</small></span></div>
-        <div class="wkb-me">👆 पूर्ण result, उत्तरं आणि 📸 photo</div>`;
+        <div class="wkb-me">${_W('👆 पूर्ण result, उत्तरं आणि 📸 photo', '👆 Full result, answers and 📸 photo')}</div>`;
     }
     if (b.part === 'podium') {
       const cell = (x, cls, medal) => x ? `<div class="wkb-pod ${cls}"><span class="wkb-medal">${medal}</span><b>${_esc(x.name)}</b><small>${x.score}/${x.total}</small></div>` : '<div class="wkb-pod"></div>';

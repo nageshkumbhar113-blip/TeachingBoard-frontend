@@ -514,8 +514,9 @@ const APP = (() => {
     const banner = $('update-banner');
     if (!banner) return;
     const textEl = $('update-banner-text');
-    if (textEl) textEl.textContent = `🚀 Update v${remote.version} आले आहे!`;
+    if (textEl) textEl.textContent = window.ENGINE_APP?.isEnglish?.() ? `🚀 Update v${remote.version} is here!` : `🚀 Update v${remote.version} आले आहे!`;
     banner.classList.remove('hidden');
+    if (window.ENGINE_APP?.isEnglish?.() && $('update-banner-btn')) $('update-banner-btn').textContent = 'See →';
 
     $('update-banner-btn')?.addEventListener('click', () => {
       _openUpdateSheet(currentVersion, remote);
@@ -2016,12 +2017,13 @@ const APP = (() => {
     b.setAttribute('role', 'status');
     b.style.cssText = 'margin:8px 12px;padding:12px 14px;border-radius:14px;background:#fff7ed;border:1px solid #fed7aa;color:#7c2d12;font-size:.92rem;line-height:1.45';
     // a free visitor misses the daily free test; a student with an account misses the day's study and tests
+    const en = !!window.ENGINE_APP?.isEnglish?.();
     const misses = window.GUEST?.isActive?.() ? 'रोजची free test, result आणि महा-Test ची वेळ' : 'रोजचा अभ्यास, आजची test आणि महा-Test ची वेळ';
-    b.innerHTML = `<b>🔔 Notifications बंद आहेत</b><br>${misses} कळणार नाही.
-      <div id="notif-steps" hidden style="margin-top:6px">Phone च्या <b>Settings → Apps → NKs EduOrbit → Notifications</b> → चालू करा.</div>
+    b.innerHTML = `<b>🔔 ${en ? 'Notifications are off' : 'Notifications बंद आहेत'}</b><br>${en ? 'You will not hear about the day’s study, today’s test and the Maha-Test time.' : misses + ' कळणार नाही.'}
+      <div id="notif-steps" hidden style="margin-top:6px">${en ? 'On the phone: <b>Settings → Apps → NKs EduOrbit → Notifications</b> → turn on.' : 'Phone च्या <b>Settings → Apps → NKs EduOrbit → Notifications</b> → चालू करा.'}</div>
       <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
-        <button type="button" id="notif-on" style="border:0;border-radius:10px;padding:8px 14px;font-weight:800;background:#ea580c;color:#fff">🔔 चालू करा</button>
-        <button type="button" id="notif-later" style="border:0;border-radius:10px;padding:8px 10px;font-weight:700;background:transparent;color:#9a3412">नंतर</button>
+        <button type="button" id="notif-on" style="border:0;border-radius:10px;padding:8px 14px;font-weight:800;background:#ea580c;color:#fff">🔔 ${en ? 'Turn on' : 'चालू करा'}</button>
+        <button type="button" id="notif-later" style="border:0;border-radius:10px;padding:8px 10px;font-weight:700;background:transparent;color:#9a3412">${en ? 'Later' : 'नंतर'}</button>
       </div>`;
     home.insertBefore(b, home.firstElementChild);
     b.querySelector('#notif-on').onclick = async () => {
@@ -2203,8 +2205,24 @@ const APP = (() => {
   // same first line) while keeping the curated relative order — a light
   // shuffle, not a full randomize. `quotes` defaults to the hardcoded list
   // when omitted/empty (e.g. admin hasn't configured any yet).
+  // English medium (owner 2026-12-06: English medium never gets Marathi): English quotes, and only the
+  // Admin's banners / quotes written in English (a Marathi one is for the Marathi / Semi classes)
+  const _FALLBACK_BANNER_QUOTES_EN = [
+    '📚 A little study every day brings big success!',
+    '🎯 Practise more, grow your confidence — practice makes progress!',
+    '💡 Asking questions is the first step of being smart.',
+    "🌟 Today's study builds tomorrow's success.",
+    '🚀 Every lesson is a new chance — keep learning!',
+    '🔥 What feels hard is what is worth learning.',
+    '🏆 Doing it every day is the real formula of success.',
+    '🌱 Small steps, a long journey — learn one idea every day.',
+  ];
+  const _bannerEN = () => !!window.ENGINE_APP?.isEnglish?.();
+  const _hasMarathi = t => /[ऀ-ॿ]/.test(String(t || ''));
+  const _forMedium = list => (Array.isArray(list) && _bannerEN() ? list.filter(b => !_hasMarathi(typeof b === 'string' ? b : `${b?.title || ''} ${b?.subtitle || ''}`)) : list);
   function _buildDefaultBanners(quotes) {
-    const source = Array.isArray(quotes) && quotes.length > 0 ? quotes : _FALLBACK_BANNER_QUOTES;
+    quotes = _forMedium(quotes);
+    const source = Array.isArray(quotes) && quotes.length > 0 ? quotes : (_bannerEN() ? _FALLBACK_BANNER_QUOTES_EN : _FALLBACK_BANNER_QUOTES);
     const n = source.length;
     const start = Math.floor(Math.random() * n);
     return Array.from({ length: n }, (_, i) => {
@@ -2373,6 +2391,7 @@ const APP = (() => {
   // Real admin banners always win; built-in quotes only fill the gap when
   // this student genuinely has none (yet) — never mixed together.
   function _withDefaultBannerFallback(list, quotes) {
+    list = _forMedium(list);
     return Array.isArray(list) && list.length > 0 ? list : _buildDefaultBanners(quotes);
   }
 

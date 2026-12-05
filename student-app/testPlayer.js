@@ -25,6 +25,8 @@ const TEST_PLAYER = (() => {
     } catch { /* no sound on this phone */ }
   }
   const $ = id => document.getElementById(id);
+  // English medium: the player's own words in English (owner 2026-12-06)
+  const _EN = () => !!window.ENGINE_APP?.isEnglish?.();
   const _setText = (id, text) => {
     const el = $(id);
     if (el) el.textContent = text ?? '';
@@ -213,7 +215,7 @@ const TEST_PLAYER = (() => {
       startBtn.disabled = !intro;
       const ackRow = ackBox.closest('label'), title = $('instr-gate-title'), oldTitle = title?.textContent, oldBtn = startBtn.textContent;
       if (ackRow) ackRow.style.display = intro ? 'none' : '';
-      if (intro) { if (title) title.textContent = '📝 ' + (intro.title || 'Test'); startBtn.textContent = intro.start || '▶ सुरू करा'; }
+      if (intro) { if (title) title.textContent = '📝 ' + (intro.title || 'Test'); startBtn.textContent = intro.start || (_EN() ? '▶ Start' : '▶ सुरू करा'); }
 
       const modal = $('instructions-gate-modal');
       const onAckChange = () => { startBtn.disabled = !ackBox.checked; };
@@ -500,8 +502,8 @@ const TEST_PLAYER = (() => {
     _setText('tp-section-label', q._secLabel || '');
     // Plain words instead of "+1 / −0".
     $('tp-q-marks').textContent = q._negMarks > 0
-      ? `बरोबर +${q._posMarks} · चूक −${q._negMarks}`
-      : `बरोबर +${q._posMarks}`;
+      ? (_EN() ? `Correct +${q._posMarks} · Wrong −${q._negMarks}` : `बरोबर +${q._posMarks} · चूक −${q._negMarks}`)
+      : (_EN() ? `Correct +${q._posMarks}` : `बरोबर +${q._posMarks}`);
 
     // Difficulty badge
     const diff = $('tp-diff-badge');
@@ -897,9 +899,9 @@ const TEST_PLAYER = (() => {
     }).length;
     const left = total - answered;
     const msg = left > 0
-      ? `Test submit करायचा?\nउत्तर दिलेले: ${answered} / ${total}\nसोडलेले: ${left}`
-      : `Test submit करायचा?\nसगळ्या ${total} प्रश्नांची उत्तरं दिली आहेत.`;
-    const ok = await UI.confirmAsync(msg, { yes: 'Submit करा', no: 'परत जा' });
+      ? (_EN() ? `Submit the test?\nAnswered: ${answered} / ${total}\nLeft: ${left}` : `Test submit करायचा?\nउत्तर दिलेले: ${answered} / ${total}\nसोडलेले: ${left}`)
+      : (_EN() ? `Submit the test?\nAll ${total} questions are answered.` : `Test submit करायचा?\nसगळ्या ${total} प्रश्नांची उत्तरं दिली आहेत.`);
+    const ok = await UI.confirmAsync(msg, _EN() ? { yes: 'Submit', no: 'Go back' } : { yes: 'Submit करा', no: 'परत जा' });
     if (!state.quiz || $('tp-quiz-view')?.classList.contains('hidden')) return;   // already submitted (timer)
     if (ok) { _submitTest(); return; }
     // Stay on the last question. A skip recorded just now must not lock it.
@@ -1221,7 +1223,7 @@ const TEST_PLAYER = (() => {
     // Push to server (non-blocking — queued if offline)
     const submitted = SYNC.submitAttempt(storedAttempt).catch(err => {
       console.warn('Submit attempt sync failed:', err?.message);
-      APP.toast('Result save pending — Internet आल्यावर sync होईल', 'info');
+      APP.toast((_EN() ? 'Result save pending — it will sync when the Internet is back' : 'Result save pending — Internet आल्यावर sync होईल'), 'info');
     });
 
     _showResults(storedAttempt, qs, submitted);

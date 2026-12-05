@@ -40,6 +40,8 @@ const ANALYTICS = (() => {
   let _data       = { attempts: [], stats: {}, weakQs: [], allQs: [] };
   let _wtAnalytics = null;   // cached word-test analytics response
 
+  // English medium: the app's own words in English (owner 2026-12-06)
+  const _E = (mr, en) => (window.ENGINE_APP?.isEnglish?.() ? en : mr);
   const TABS = [
     { id: 'overview',    label: '📈 Overview'    },
     { id: 'maha',        label: '🏆 महा-Test'    },
@@ -110,13 +112,13 @@ const ANALYTICS = (() => {
         <button type="button" class="me-settings" id="me-settings">⚙️ Account</button>
       </div>
       <div class="an-header">
-        <h2 class="an-title">📊 माझे Analytics</h2>
+        <h2 class="an-title">📊 ${window.ENGINE_APP?.isEnglish?.() ? 'My Analytics' : 'माझे Analytics'}</h2>
       </div>
       <nav class="an-tabs" id="an-tab-bar" role="tablist">
         ${TABS.filter(t => !(t.id === 'wordtests' && window.ENGINE_APP?.isEngineStudent?.())).map(t => `
           <button class="an-tab${_activeTab === t.id ? ' active' : ''}"
                   data-tab="${t.id}" role="tab"
-                  aria-selected="${_activeTab === t.id}">${t.label}</button>
+                  aria-selected="${_activeTab === t.id}">${window.ENGINE_APP?.isEnglish?.() ? t.label.replace("महा-Test", "Maha-Test") : t.label}</button>
         `).join('')}
       </nav>
       <div class="an-body" id="an-tab-body"></div>
@@ -257,7 +259,7 @@ const ANALYTICS = (() => {
     if (!body) return;
     const KEY = 'weekly_history_cache';
     let rows = await DB.getSetting(KEY, null).catch(() => null);
-    if (!Array.isArray(rows)) { rows = null; body.innerHTML = '<p class="an-empty-sub" style="text-align:center;padding:24px">⏳ महा-Test results आणत आहे…</p>'; }
+    if (!Array.isArray(rows)) { rows = null; body.innerHTML = `<p class="an-empty-sub" style="text-align:center;padding:24px">⏳ ${_E('महा-Test results आणत आहे…', 'Loading Maha-Test results…')}</p>`; }
     else _paintMaha(body, rows);
     if (navigator.onLine && API.weeklyHistory) {
       try { rows = await API.weeklyHistory(); DB.setSetting(KEY, rows).catch(() => {}); }
@@ -268,7 +270,7 @@ const ANALYTICS = (() => {
 
   function _paintMaha(body, rows) {
     if (!rows.length) {
-      body.innerHTML = _emptyState('🏆', 'अजून महा-Test दिला नाही.', 'दर रविवारी महा-Test — Home वर वरती 🏆 card मधून Register करा.');
+      body.innerHTML = _emptyState('🏆', _E('अजून महा-Test दिला नाही.', 'No Maha-Test given yet.'), _E('दर रविवारी महा-Test — Home वर वरती 🏆 card मधून Register करा.', 'Maha-Test every Sunday — register from the 🏆 card on Home.'));
       return;
     }
     const done = rows.filter(r => r.total);
@@ -278,25 +280,25 @@ const ANALYTICS = (() => {
     const medal = n => n === 1 ? '🥇' : n === 2 ? '🥈' : n === 3 ? '🥉' : n <= 10 ? '🏅' : '🎯';
     body.innerHTML = `
       <div class="an-kpi-grid">
-        <div class="an-kpi-card"><div class="an-kpi-icon">🏆</div><div class="an-kpi-value">${rows.length}</div><div class="an-kpi-label">महा-Test दिले</div></div>
-        <div class="an-kpi-card"><div class="an-kpi-icon">📊</div><div class="an-kpi-value">${avg}%</div><div class="an-kpi-label">सरासरी</div></div>
-        <div class="an-kpi-card"><div class="an-kpi-icon">${best ? medal(best) : '🎯'}</div><div class="an-kpi-value">${best ? '#' + best : '—'}</div><div class="an-kpi-label">सर्वोत्तम क्रमांक</div></div>
+        <div class="an-kpi-card"><div class="an-kpi-icon">🏆</div><div class="an-kpi-value">${rows.length}</div><div class="an-kpi-label">${_E('महा-Test दिले', 'Maha-Tests given')}</div></div>
+        <div class="an-kpi-card"><div class="an-kpi-icon">📊</div><div class="an-kpi-value">${avg}%</div><div class="an-kpi-label">${_E('सरासरी', 'Average')}</div></div>
+        <div class="an-kpi-card"><div class="an-kpi-icon">${best ? medal(best) : '🎯'}</div><div class="an-kpi-value">${best ? '#' + best : '—'}</div><div class="an-kpi-label">${_E('सर्वोत्तम क्रमांक', 'Best rank')}</div></div>
       </div>
       <div class="mt-hist">${rows.map(r => {
         const pct = r.total ? Math.round((r.score / r.total) * 100) : 0;
         return `<button type="button" class="mt-row" data-ev="${_esc(r.event_id)}" ${r.results && r.can_open ? '' : 'data-wait="1"'}>
-          <span class="mt-row-top"><b>${_esc(r.title || 'महा-Test')} · ${_esc(r.subject || '')}</b><small>${_fmtDate(r.starts_at)}</small></span>
+          <span class="mt-row-top"><b>${_esc(_E(r.title || 'महा-Test', String(r.title || 'Maha-Test').replace(/महा-Test/g, 'Maha-Test')))} · ${_esc(r.subject || '')}</b><small>${_fmtDate(r.starts_at)}</small></span>
           <span class="mt-row-mid">
-            <span class="mt-rank">${r.rank ? `${medal(r.rank)} #${r.rank}<small>${r.participants ? ` / ${r.participants}` : ''}</small>` : (r.results ? '—' : '⏳ Rank लवकरच')}</span>
+            <span class="mt-rank">${r.rank ? `${medal(r.rank)} #${r.rank}<small>${r.participants ? ` / ${r.participants}` : ''}</small>` : (r.results ? '—' : _E('⏳ Rank लवकरच', '⏳ Rank soon'))}</span>
             <span class="mt-score"><b>${r.score}/${r.total}</b><small>${pct}% · ✅ ${r.correct ?? 0} · ❌ ${r.wrong ?? 0}</small></span>
           </span>
           ${(r.by_subject || []).length > 1 ? `<span class="mt-subs">${r.by_subject.map(x => `<span class="an-stat-chip">${_esc(x.subject)} ${x.score}/${x.total}</span>`).join('')}</span>` : ''}
-          <span class="mt-open">${r.results && r.can_open ? '👆 पूर्ण result, उत्तरं आणि 📸 photo' : r.results ? '' : '🏆 Rank list ' + _fmtDate(r.reveal_at) + ' ला'}</span>
+          <span class="mt-open">${r.results && r.can_open ? _E('👆 पूर्ण result, उत्तरं आणि 📸 photo', '👆 Full result, answers and 📸 photo') : r.results ? '' : _E('🏆 Rank list ' + _fmtDate(r.reveal_at) + ' ला', '🏆 Rank list on ' + _fmtDate(r.reveal_at))}</span>
         </button>`;
       }).join('')}</div>`;
     body.querySelectorAll('.mt-row').forEach(b => b.addEventListener('click', () => {
       if (b.dataset.wait) return;
-      if (!navigator.onLine) { APP.toast?.('Result बघण्यासाठी Internet सुरू करा', 'info'); return; }
+      if (!navigator.onLine) { APP.toast?.(_E('Result बघण्यासाठी Internet सुरू करा', 'Turn on the Internet to see the result'), 'info'); return; }
       window.WEEKLY?.showResult({ event_id: b.dataset.ev });
     }));
   }
@@ -502,7 +504,7 @@ const ANALYTICS = (() => {
       const attempt = _data.attempts[idx];
       if (!attempt) return;
 
-      const confirmed = await UI.confirmAsync(`"${attempt.quiz_title || 'Quiz'}" attempt delete करायचे?`);
+      const confirmed = await UI.confirmAsync(_E(`"${attempt.quiz_title || 'Quiz'}" attempt delete करायचे?`, `Delete the "${attempt.quiz_title || 'Quiz'}" attempt?`));
       if (!confirmed) return;
 
       try {

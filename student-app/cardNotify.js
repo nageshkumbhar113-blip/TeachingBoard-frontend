@@ -59,7 +59,7 @@ const CARD_NOTIFY = (() => {
     const batch = (p.assigned_batches || p.batches || [])[0] || p.batch || '';
     if (!window.DT_ENGINE?.examOf?.(batch)) return null;
     const md = await DB.getSetting('dt_medium', null).catch(() => null), en = window.DT_ENGINE.langOf?.(batch, md && md.batch === batch ? md.medium : '') === 'en';
-    const T = (mr, e) => (en ? e : mr), name = String(p.name || '').trim().split(/\s+/)[0] || '';
+    const T = (mr, e) => (en ? String(e).replace(/महा-Test/g, 'Maha-Test') : mr), name = String(p.name || '').trim().split(/\s+/)[0] || '';
     // a free student after the free days → the Test Series card (today's price), at 7 pm and 8:30 pm
     const over = p.access_level === 'free' && await window.APP?.isQuizLocked?.({ source: 'engine', batch }).catch(() => false);
     if (over) {

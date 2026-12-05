@@ -53,8 +53,15 @@
     const f = c?.facts || {}, kind = kindOf(c), L = [];
     const nSub = f.subjects || subjects.length;
     // an engine course (4थी / 7वी …, owner 2026-12-06): the engine makes new tests every time — no count, "Unlimited"
-    if (c?.engine_key || window.API?.engineKeyOf?.(c?.name)) {
+    const ekey = c?.engine_key || window.API?.engineKeyOf?.(c?.name);
+    if (ekey) {
       L.push('♾️ Unlimited tests');
+      // an English-medium course: its card in English (owner 2026-12-06: English medium never gets Marathi)
+      if (/-en$/.test(ekey)) {
+        if (nSub) L.push(`📚 ${nSub} subjects${f.chapters ? ` · ${f.chapters} lessons` : ''}${f.kinds ? ` · ${f.kinds} kinds` : ''}`);
+        L.push('📄 Unlimited practice papers — new every day, like the exam', '🏆 Maha-Test every Sunday', '✈️ Works without Internet');
+        return L;
+      }
       if (nSub) L.push(`📚 ${nSub} विषय${f.chapters ? ` · ${f.chapters} धडे` : ''}${f.kinds ? ` · ${f.kinds} प्रकार` : ''}`);
       L.push('📄 Unlimited सराव पेपर — रोज नवे, परीक्षेसारखे', '🏆 दर रविवारी महा-Test', '✈️ Internet शिवाय पण चालतं');
       return L;

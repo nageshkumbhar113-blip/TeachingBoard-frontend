@@ -66,7 +66,7 @@ const DT_ENGINE = (() => {
     for (let i = 0; i < parts.length; i++) out.push(...await E.paper({ exam: C.exam, lang: langFor(parts[i].subject), level, parts: [parts[i]], seed: seed === undefined ? undefined : `${seed}|${i}` }));
     return out;
   }
-  const T = (mr, en) => (C?.en ? en : mr);
+  const T = (mr, en) => (C?.en ? String(en).replace(/महा-Test/g, 'Maha-Test') : mr);
 
   // ── the engine's subject → the class's subject as the Admin named it (English → इंग्रजी …) ──
   const ALIAS = { 'English': ['English', 'इंग्रजी', 'Eng'], 'गणित': ['गणित', 'Maths', 'Math', 'Mathematics'], 'बुद्धिमत्ता': ['बुद्धिमत्ता', 'Intelligence', 'MAT'], 'मराठी': ['मराठी', 'Marathi'] };
@@ -962,7 +962,7 @@ const DT_ENGINE = (() => {
       mahaLive = evs.find(e => e.state === 'live' && !e.me?.submitted) || null;
       mahaNext = evs.filter(e => e.state === 'upcoming').sort((x, y) => new Date(x.starts_at) - new Date(y.starts_at))[0] || null;
     } catch { /* offline */ }
-    if (mahaLive) L.push({ k: 'maha', cls: '', tag: '🏆 महा-Test', sub: T('आत्ता चालू!', 'On now!'), meta: T('सगळ्या class सोबत एकाच वेळी · Rank', 'With the whole class · Rank'), btn: T('▶ आत्ता सुरू करा', '▶ Start now'), say: T(`${nmC()}महा-Test चालू आहे! आधी तो देऊया.`, `${nmC()}the महा-Test is on! Let's take it first.`), ev: mahaLive });
+    if (mahaLive) L.push({ k: 'maha', cls: '', tag: T('🏆 महा-Test', '🏆 Maha-Test'), sub: T('आत्ता चालू!', 'On now!'), meta: T('सगळ्या class सोबत एकाच वेळी · Rank', 'With the whole class · Rank'), btn: T('▶ आत्ता सुरू करा', '▶ Start now'), say: T(`${nmC()}महा-Test चालू आहे! आधी तो देऊया.`, `${nmC()}the महा-Test is on! Let's take it first.`), ev: mahaLive });
     // 📝 left half-way
     const r = await DB.getSetting('dt_resume', null).catch(() => null);
     if (r && r.quiz_id && await DB.getQuiz(r.quiz_id).catch(() => null)) L.push({ k: 'resume', cls: 'wk-prac', tag: T('📝 अर्धी test', '📝 Unfinished test'), sub: r.title, meta: T(`${Object.keys(r.answers || {}).length}/${r.n} प्रश्न झाले`, `${Object.keys(r.answers || {}).length}/${r.n} done`), btn: T('▶ पुढे सुरू करा', '▶ Continue'), say: T(`${nmC()}अर्धी test राहिली आहे. ती पूर्ण करूया.`, `${nmC()}a test is half done. Let's finish it.`), quiz: r.quiz_id });
@@ -988,7 +988,7 @@ const DT_ENGINE = (() => {
     let wDue = 0; for (let w = 1; w * 5 <= lessons.length; w++) if (!done.has(`dt-${C.exam}-${C.lang}-w-${w}`)) { wDue = w; break; }
     if (wDue) L.push({ k: 'weekly', cls: '', tag: T('🗓️ साप्ताहिक test', '🗓️ Weekly test'), sub: T(`साप्ताहिक test ${wDue} तयार`, `Weekly test ${wDue} is ready`), meta: T('5 धड्यांवर 25 प्रश्न · 50 गुण', '25 questions on 5 lessons · 50 marks'), btn: T('▶ test सुरू करा', '▶ Start the test'), w: wDue, five: lessons.slice((wDue - 1) * 5, wDue * 5) });
     else later.push({ k: 'weekly', cls: '', tag: T('🗓️ साप्ताहिक test', '🗓️ Weekly test'), sub: T(`अजून ${5 - (lessons.length % 5)} धडे`, `${5 - (lessons.length % 5)} lessons to go`), meta: T('5 धडे झाले की आपोआप', 'Comes after 5 lessons'), btn: T('📚 आधी धडे', '📚 Lessons first'), off: true });
-    if (!mahaLive) later.push({ k: 'maha', cls: '', tag: '🏆 महा-Test', sub: mahaNext ? T(`पुढचा: ${new Date(mahaNext.starts_at).getDate()}/${new Date(mahaNext.starts_at).getMonth() + 1}`, `Next: ${new Date(mahaNext.starts_at).getDate()}/${new Date(mahaNext.starts_at).getMonth() + 1}`) : T('अजून सुरू नाही', 'Not started yet'), meta: T('सगळ्या class सोबत · Rank', 'With the whole class · Rank'), btn: T('📂 सोडवलेले महा-Test', '📂 महा-Tests done'), off: true });
+    if (!mahaLive) later.push({ k: 'maha', cls: '', tag: T('🏆 महा-Test', '🏆 Maha-Test'), sub: mahaNext ? T(`पुढचा: ${new Date(mahaNext.starts_at).getDate()}/${new Date(mahaNext.starts_at).getMonth() + 1}`, `Next: ${new Date(mahaNext.starts_at).getDate()}/${new Date(mahaNext.starts_at).getMonth() + 1}`) : T('अजून सुरू नाही', 'Not started yet'), meta: T('सगळ्या class सोबत · Rank', 'With the whole class · Rank'), btn: T('📂 सोडवलेले महा-Test', '📂 महा-Tests done'), off: true });
     // 👩‍🏫 the teacher (until one is joined)
     let hasTeacher = true;
     // 2026-12-04: the list is on the phone (from the day packet / the code typed) — no call
