@@ -3458,6 +3458,7 @@ const API = (() => {
   // 🤖 the engine's महा-Test questions (Admin): counts per subject, add a batch of questions, clear
   // 🎓 engine courses (Admin): the 6 fixed courses and the class each is linked to; make / link / update lessons
   async function engineCoursesGet() { const r = await request('/batches/engine-courses', { headers: await _adminAuth() }); const d = r?.data || []; rememberEngineCourses(Object.fromEntries(d.filter(c => c.linked).map(c => [c.linked.name, c.key]))); return { list: d, batches: r?.batches || [] }; }
+  async function engineCoursesEnsure() { const r = await request('/batches/engine-courses/ensure', { method: 'POST', headers: await _adminAuth(), body: '{}' }); return r?.data; }
   async function engineCourseClean(body) { const r = await request('/batches/engine-courses/clean', { method: 'POST', headers: await _adminAuth(), body: JSON.stringify(body) }); return r?.data; }
   async function engineCourseSave(body) { const r = await request('/batches/engine-courses', { method: 'POST', headers: await _adminAuth(), body: JSON.stringify(body) }); return r?.data; }
   async function enginePoolGet(batch) { const r = await request('/weekly/admin/engine-pool?batch=' + encodeURIComponent(batch), { headers: await _adminAuth() }); return r?.data || {}; }
@@ -3598,7 +3599,7 @@ const API = (() => {
     safeFetch,
     toFrontendQuestion, toBackendQuestion,
     cacheQuizQuestions, cacheLessons,
-    syncServerQuestions, fetchAdminSyncState, syncStudentQuestions, fetchQBankIndex, fetchQBankChapter, fetchSyncState, fetchSchStock, sendDayPacket, fetchDayHistory, getEngineConfig, setEngineConfig, enginePoolGet, enginePoolAdd, engineCoursesGet, engineCourseSave, engineCourseClean, enginePoolClear, syncServerLessons, syncServerBatches,
+    syncServerQuestions, fetchAdminSyncState, syncStudentQuestions, fetchQBankIndex, fetchQBankChapter, fetchSyncState, fetchSchStock, sendDayPacket, fetchDayHistory, getEngineConfig, setEngineConfig, enginePoolGet, enginePoolAdd, engineCoursesGet, engineCourseSave, engineCourseClean, engineCoursesEnsure, enginePoolClear, syncServerLessons, syncServerBatches,
     syncServerBatchesForStudent,
     fetchMyAttempts, syncMyAttempts, forgetAttempt,
     createBatchCatalog, deleteBatchCatalog, renameBatchCatalog, setBatchCoverImage,

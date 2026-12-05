@@ -785,6 +785,18 @@ const DT_ENGINE = (() => {
     return [pr.exam, pr.date, pr.made, pr.done, pr.total, pr.perDay, pr.todayDone, pr.expected, pr.actual, pr.streak, pr.bySub];
   }
 
+  // ➕ unlimited tests of a lesson (owner 2026-12-06): "Test 5, 6 …" — 20 new questions (mixed levels), made on the phone
+  async function newLessonTest(batch, subject, chapter) {
+    const x = await lessonOf(batch, subject, chapter); if (!x) return null;
+    if (await window.APP?.isQuizLocked?.({ source: 'engine', batch })) { window.APP?.offerSubscribe?.(); return null; }
+    const seq = 5 + (await myQuizzes()).filter(q => q.dt.lesson === x.les && q.dt.seq).length;
+    const q = await makeTest(x.sub, x.les, 0, 3);
+    q.dt = { ...q.dt, seq }; q.title = `${chName(x.les)} · ${T('टेस्ट', 'Test')} ${seq}`;
+    if (q.dt_intro) q.dt_intro.title = q.title;
+    await DB.saveQuiz(q, { queueOnFailure: false });
+    return q;
+  }
+
   // 🎁 a visitor (free link, no login) of an engine course: the free tests are lessons' Test 1, made on the phone —
   // every subject in turn (गणित first); the next 3 not yet solved (owner 2026-12-06)
   async function guestTests(batch, done = {}, name = '') {
@@ -1083,6 +1095,6 @@ const DT_ENGINE = (() => {
     window.open(PLAY, '_blank');
   }
 
-  return { examOf, langOf, context, active, chat, afterChat, greetLine, ask, homeCards, stripCards, replaceQ, todayTasks, runTask, rate, speak, hush, initVoice, toggleVoice, isVoiceOn: () => voiceOn, makeTest, makePaper, makeWeekly, makeKind, kindStats, weakKinds, lessonState, lessonOf, chapterFacts, restoreHistory, guestTests, planGet, planProgress, planShort, openPlace, hasPapers, keepMaha, courseCard, addLessonChapters, ensureLessonTests, _mrSpeak: mrSpeak };
+  return { examOf, langOf, context, active, chat, afterChat, greetLine, ask, homeCards, stripCards, replaceQ, todayTasks, runTask, rate, speak, hush, initVoice, toggleVoice, isVoiceOn: () => voiceOn, makeTest, makePaper, makeWeekly, makeKind, kindStats, weakKinds, lessonState, lessonOf, chapterFacts, restoreHistory, guestTests, newLessonTest, planGet, planProgress, planShort, openPlace, hasPapers, keepMaha, courseCard, addLessonChapters, ensureLessonTests, _mrSpeak: mrSpeak };
 })();
 window.DT_ENGINE = DT_ENGINE;

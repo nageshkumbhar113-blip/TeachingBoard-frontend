@@ -17,11 +17,11 @@
   // the tours (selectors of the student app)
   const TOURS = {
     home: [
-      { sel: '#batch-grid .batch-card', text: '👋 हा तुमचा course. त्यावर tap करा.', wait: 'tap' },
-      { sel: '#subject-grid .subject-card', text: 'हे तुमचे विषय. एका विषयावर tap करा.', wait: 'tap' },
-      { sel: '#chapter-list .chapter-item', text: 'आता धडा निवडा.', wait: 'tap', scroll: true },
-      { sel: '#chapter-hub-grid', text: 'इथून सुरू करा: 📒 Notes, ✍️ स्वाध्याय उत्तरं किंवा 📝 Test.', wait: 'next' },
-      { sel: null, text: '🎉 झालं! कधीही अडलं तर ❓ मदत बटण दाबा.', wait: 'next' },
+      { sel: '#batch-grid .batch-card', text: '👋 हा तुमचा course. त्यावर tap करा.', en: '👋 This is your course. Tap it.', wait: 'tap' },
+      { sel: '#subject-grid .subject-card', text: 'हे तुमचे विषय. एका विषयावर tap करा.', en: 'These are your subjects. Tap one.', wait: 'tap' },
+      { sel: '#chapter-list .chapter-item', text: 'आता धडा निवडा.', en: 'Now choose a lesson.', wait: 'tap', scroll: true },
+      { sel: '#chapter-hub-grid', text: 'इथून सुरू करा: 📒 Notes, ✍️ स्वाध्याय उत्तरं किंवा 📝 Test.', en: 'Start here: 📒 Notes, ✍️ answers or 📝 Test.', eng: ['इथून सुरू करा: 📝 Test, 📄 सराव पेपर किंवा 🎯 प्रकारानुसार सराव.', 'Start here: 📝 Test, 📄 practice paper or 🎯 practice by kind.'], wait: 'next' },
+      { sel: null, text: '🎉 झालं! कधीही अडलं तर ❓ मदत बटण दाबा.', en: '🎉 Done! Stuck any time? Tap ❓ Help.', wait: 'next' },
     ],
     notes: [
       { sel: '#nv-container', text: '📒 धड्याच्या Notes. वर-खाली scroll करून वाचा.', wait: 'next' },
@@ -31,8 +31,8 @@
       { sel: '.ev-reveal-btn', text: 'आधी स्वतः उत्तर लिहा, मग "उत्तर दाखवा" दाबून तपासा. ✍️', wait: 'next', scroll: true },
     ],
     'test-player': [
-      { sel: '#tp-options-grid', text: 'योग्य पर्याय निवडा. लगेच कळेल बरोबर की चूक.', wait: 'next' },
-      { sel: '#tp-next', text: 'पुढचा प्रश्न ▶ शेवटी result आणि क्रमांक.', wait: 'next' },
+      { sel: '#tp-options-grid', text: 'योग्य पर्याय निवडा. लगेच कळेल बरोबर की चूक.', en: 'Choose the right option. You will see at once if it is right.', wait: 'next' },
+      { sel: '#tp-next', text: 'पुढचा प्रश्न ▶ शेवटी result आणि क्रमांक.', en: 'Next question ▶ At the end: result and rank.', wait: 'next' },
     ],
   };
 
@@ -106,8 +106,11 @@ body:has(.gx-layer:not(.gx-leaving)) .tour-spot, body:has(.gx-layer:not(.gx-leav
     const add = (cls, html = '') => { const d = document.createElement('div'); d.className = cls; d.innerHTML = html; document.body.appendChild(d); nodes.push(d); return d; };
     const spot = add('tour-spot' + (el ? '' : ' tour-none'));
     const hand = el ? add('tour-hand' + (step.scroll && i > 0 ? ' tour-swipe' : ''), '👆') : null;
-    const bubble = add('tour-bubble', `<p>${step.text}</p><div class="tour-row"><button type="button" class="tour-btn tour-skip">Skip</button>
-      <span class="tour-dots">${i + 1} / ${steps.length}</span>${step.wait === 'next' ? `<button type="button" class="tour-btn tour-next">${i === steps.length - 1 ? 'झालं ✓' : 'पुढे →'}</button>` : '<span></span>'}</div>`);
+    // English medium (engine course) gets English; an engine course's lesson screen has its own line (owner 2026-12-06)
+    const EA = window.ENGINE_APP, en = !!EA?.isEnglish?.(), eng = !!EA?.isEngineStudent?.();
+    const text = eng && step.eng ? step.eng[en ? 1 : 0] : en && step.en ? step.en : step.text;
+    const bubble = add('tour-bubble', `<p>${text}</p><div class="tour-row"><button type="button" class="tour-btn tour-skip">Skip</button>
+      <span class="tour-dots">${i + 1} / ${steps.length}</span>${step.wait === 'next' ? `<button type="button" class="tour-btn tour-next">${i === steps.length - 1 ? (en ? 'Done ✓' : 'झालं ✓') : (en ? 'Next →' : 'पुढे →')}</button>` : '<span></span>'}</div>`);
     bubble.setAttribute('role', 'dialog'); bubble.setAttribute('aria-live', 'polite');
     const place = () => {
       // the screen was drawn again: follow the new button

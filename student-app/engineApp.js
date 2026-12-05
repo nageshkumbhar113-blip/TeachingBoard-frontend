@@ -17,6 +17,12 @@ const ENGINE_APP = (() => {
     return !!b && owns(b);
   }
   let _restoring = false;
+  // English medium (owner 2026-12-06: English medium never gets Marathi): the app's own words in English too
+  function isEnglish() {
+    const b = (_profile?.assigned_batches || [])[0] || '';
+    return !!b && owns(b) && (window.DT_ENGINE?.langOf?.(b) === 'en');
+  }
+  const t = (mr, en) => (isEnglish() ? en : mr);
   async function refreshProfile() {
     _profile = await window.API?.getStudentProfile?.().catch(() => null) || _profile; applyTabs();
     // a new phone: the engine tests come back once (DT_ENGINE.restoreHistory)
@@ -67,10 +73,13 @@ const ENGINE_APP = (() => {
     if (b) b.classList.toggle('hidden', on);
     // Home search finds the lessons here (not notes / exercise questions)
     const si = document.getElementById('home-search-input');
-    if (si) { if (!si.dataset.ph0) si.dataset.ph0 = si.placeholder; si.placeholder = on ? 'धडा शोधा…' : si.dataset.ph0; }
+    if (si) { if (!si.dataset.ph0) si.dataset.ph0 = si.placeholder; si.placeholder = on ? t('धडा शोधा…', 'Search a lesson…') : si.dataset.ph0; }
+    // the course page's "विषय" heading
+    const h = [...document.querySelectorAll('#screen-course .section-label')].find(x => /^(विषय|Subjects)$/.test(x.textContent.trim()));
+    if (h) h.textContent = t('विषय', 'Subjects');
   }
 
   document.addEventListener('DOMContentLoaded', () => { setTimeout(refreshProfile, 1500); });
-  return { owns, keyOf, isEngineStudent, refreshProfile, chapterFacts, practice, searchLessons, questionsOf, applyTabs };
+  return { owns, keyOf, isEngineStudent, isEnglish, t, refreshProfile, chapterFacts, practice, searchLessons, questionsOf, applyTabs };
 })();
 window.ENGINE_APP = ENGINE_APP;

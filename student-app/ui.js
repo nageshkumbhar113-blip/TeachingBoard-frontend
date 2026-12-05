@@ -702,16 +702,18 @@ const UI = (() => {
   // "Start" never said whether it opens an exam or practice; the line under
   // the title now does (and time limit / best earlier score when known).
   const _isExamQuiz = quiz => (quiz.default_mode || 'practice') === 'exam';
-  const _startLabel = quiz => (_isExamQuiz(quiz) ? 'Exam द्या' : 'सुरू करा');
+  // English medium of an engine course: the app's words in English (ENGINE_APP.t)
+  const T = (mr, en) => (window.ENGINE_APP?.t ? ENGINE_APP.t(mr, en) : mr);
+  const _startLabel = quiz => (_isExamQuiz(quiz) ? T('Exam द्या', 'Take exam') : T('सुरू करा', 'Start'));
 
   function _quizFacts(quiz, totalQ, bestPct, extra = []) {
     const mins = quiz.timer_mode === 'full_test' && quiz.timer_value > 0 ? Math.max(1, Math.round(quiz.timer_value / 60)) : 0;
     return [
       ...extra,
-      `${totalQ} प्रश्न`,
+      `${totalQ} ${T('प्रश्न', 'questions')}`,
       _isExamQuiz(quiz) ? '🔒 Exam' : '📖 Practice',
-      mins ? `⏱ ${mins} मि.` : (quiz.timer_mode === 'per_question' ? '⏱ प्रत्येक प्रश्नाला वेळ' : ''),
-      bestPct != null ? `✔ आधी: ${bestPct}%` : '',
+      mins ? `⏱ ${mins} ${T('मि.', 'min')}` : (quiz.timer_mode === 'per_question' ? T('⏱ प्रत्येक प्रश्नाला वेळ', '⏱ time per question') : ''),
+      bestPct != null ? `✔ ${T('आधी', 'before')}: ${bestPct}%` : '',
     ].filter(Boolean).map(_escHtml).join(' · ');
   }
 
@@ -810,7 +812,9 @@ const UI = (() => {
       Promise.resolve(APP?.isOnFreePlan?.()).catch(() => false),
     ]);
     const label = $('chapter-section-label');
-    if (label) label.textContent = `धडे · ${subjectName} (${chapters.length})`;
+    const TT = (mr, en) => (window.ENGINE_APP?.t ? ENGINE_APP.t(mr, en) : mr);   // English medium: English (ENGINE_APP)
+    if (label) label.textContent = `${TT('धडे', 'Lessons')} · ${subjectName} (${chapters.length})`;
+    window.ENGINE_APP?.applyTabs?.();
     // an engine course (4थी / 7वी …): every lesson has Test 1–4 made on the phone, works offline (ENGINE_APP)
     const eng = window.ENGINE_APP?.owns?.(batchName) ? await ENGINE_APP.chapterFacts(batchName, subjectName, chapters).catch(() => null) : null;
 
@@ -846,7 +850,7 @@ const UI = (() => {
         <span class="chapter-no" aria-hidden="true">${chIdx + 1}</span>
         <div class="chapter-info">
           <div class="chapter-name">${isLocked ? '🔒 ' : ''}${_escHtml(ch)}</div>
-          <div class="chapter-meta">${isLocked ? 'Course घेतल्यावर उघडेल' : `${testCount} test${testCount === 1 ? '' : 's'}${totalQuestions ? ` · ${totalQuestions} प्रश्न` : ''}`}</div>
+          <div class="chapter-meta">${isLocked ? TT('Course घेतल्यावर उघडेल', 'Opens with the course') : ef ? TT('Test 1–4 + ♾️ नव्या tests', 'Test 1–4 + ♾️ new tests') : `${testCount} test${testCount === 1 ? '' : 's'}${totalQuestions ? ` · ${totalQuestions} प्रश्न` : ''}`}</div>
           ${pills ? `<div class="ch-pills">${pills}</div>` : ''}
           ${given ? `<div class="ch-bar" aria-hidden="true"><i style="width:${pct}%"></i></div>` : ''}
         </div>
@@ -946,8 +950,10 @@ const UI = (() => {
     if (window.ENGINE_APP?.owns?.(batch)) {
       const f = (await ENGINE_APP.chapterFacts(batch, subject, [chapter]).catch(() => ({})))[chapter];
       if (!f || $('chapter-hub-title')?.textContent !== chapter) return;
-      setMeta('Test', `${f.tests} tests${f.given ? ` · ${f.given} दिली` : ''}`);
-      if (practice) { practice.querySelector('small').textContent = 'प्रकारानुसार नवे प्रश्न · 📥 offline'; practice.classList.remove('hidden'); }
+      const TT = (mr, en) => ENGINE_APP.t(mr, en);
+      setMeta('Test', `${f.tests}+ tests${f.given ? ` · ${f.given} ${TT('दिली', 'done')}` : ''}`);
+      setMeta('Practice paper', TT('सराव पेपर · साप्ताहिक · महा-Test', 'Practice papers · weekly · महा-Test'));
+      if (practice) { practice.querySelector('small').textContent = TT('प्रकारानुसार नवे प्रश्न · 📥 offline', 'New questions by kind · 📥 offline'); practice.querySelector('strong').textContent = TT('सराव करा', 'Practice'); practice.classList.remove('hidden'); }
       return;
     }
     // the count from the bank's index (all of the chapter, on the phone or not), else the phone's
@@ -998,7 +1004,7 @@ const UI = (() => {
       (!batch || quiz.batch === batch) &&
       (!subject || quiz.subject === subject) &&
       (!chapter || quiz.chapter === chapter)
-    ).sort((a, b) => (a.dt?.no || 99) - (b.dt?.no || 99));   // engine lesson tests: Test 1 → 4
+    ).sort((a, b) => (a.dt?.no || a.dt?.seq || 999) - (b.dt?.no || b.dt?.seq || 999));   // engine lesson tests: Test 1 → 4 → 5 …
     // chapter-wise bank: this chapter's questions come now if they are not on the phone yet (not for an engine course)
     if (batch && subject && chapter && !window.ENGINE_APP?.owns?.(batch)) await window.QBANK?.ensureChapter?.(batch, subject, chapter, { timeoutMs: 10000 });
     const chapterQuestions = (batch && subject && chapter)
@@ -1040,9 +1046,9 @@ const UI = (() => {
       // still says where each test belongs.
       const where = chapter ? [] : [quiz.subject, quiz.chapter].filter(Boolean);
       // an engine lesson test: "टेस्ट 2 · मध्यम" (the lesson is the heading) and no Teacher Video button
-      const eng = quiz.source === 'engine' && quiz.dt?.no;
+      const eng = quiz.source === 'engine' && (quiz.dt?.no || quiz.dt?.seq);
       const en = quiz.dt?.lang === 'en';
-      const title = eng && chapter ? `${en ? 'Test' : 'टेस्ट'} ${quiz.dt.no} · ${(en ? ['Easy', 'Medium', 'Hard', 'Mix'] : ['सोपी', 'मध्यम', 'कठीण', 'मिक्स'])[quiz.dt.no - 1] || ''}` : (quiz.title || 'Untitled Quiz');
+      const title = eng && chapter ? (quiz.dt.no ? `${en ? 'Test' : 'टेस्ट'} ${quiz.dt.no} · ${(en ? ['Easy', 'Medium', 'Hard', 'Mix'] : ['सोपी', 'मध्यम', 'कठीण', 'मिक्स'])[quiz.dt.no - 1] || ''}` : `${en ? 'Test' : 'टेस्ट'} ${quiz.dt.seq} · ${en ? 'new questions' : 'नवे प्रश्न'}`) : (quiz.title || 'Untitled Quiz');
       card.innerHTML = `
         <div class="quiz-portal-info">
           <div class="quiz-portal-title">${_escHtml(title)}</div>
@@ -1062,6 +1068,22 @@ const UI = (() => {
       });
       fragment.appendChild(card);
     });
+    // ➕ an engine lesson: one more test with new questions, as many as the student wants (owner 2026-12-06)
+    if (batch && subject && chapter && window.ENGINE_APP?.owns?.(batch)) {
+      const more = document.createElement('div');
+      more.className = 'quiz-portal-card';
+      more.innerHTML = `<div class="quiz-portal-info"><div class="quiz-portal-title">➕ ${T('नवी test बनवा', 'Make a new test')}</div>
+        <div class="quiz-portal-meta">${T('20 नवे प्रश्न · दरवेळी वेगळे · internet शिवाय', '20 new questions · different every time · no internet needed')}</div></div>
+        <button class="quiz-portal-btn" aria-label="${T('नवी test बनवा', 'Make a new test')}">${T('बनवा', 'Make')}</button>`;
+      more.querySelector('.quiz-portal-btn').addEventListener('click', e => withBusy(e.currentTarget, async () => {
+        const q = await window.DT_ENGINE?.newLessonTest?.(batch, subject, chapter).catch(() => null);
+        if (!q) return;
+        await renderAvailableQuizzes({ batch, subject, chapter, onStart, onPractice, showAll });
+        list.querySelector('.quiz-portal-card:nth-last-child(2)')?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        APP?.toast?.(`✅ ${q.title}`, 'success');
+      }));
+      fragment.appendChild(more);
+    }
     list.appendChild(fragment);
   }
 

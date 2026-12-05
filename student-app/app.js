@@ -628,17 +628,20 @@ const APP = (() => {
       // never blocks the popup if it fails) and show the real price.
       const code = String(await DB.getSetting('student_code', '').catch(() => '') || '').trim();
       const pin  = String(await DB.getSetting('student_pin', '').catch(() => '') || '').trim();
-      let btnLabel = `💳 आत्ता Subscribe करा — ₹${price}`;
+      const EN = !!window.ENGINE_APP?.isEnglish?.();   // English medium: English (owner 2026-12-06)
+      let btnLabel = EN ? `💳 Subscribe now — ₹${price}` : `💳 आत्ता Subscribe करा — ₹${price}`;
       if (code && pin) {
         try {
           const preview = await API.previewPaymentPrice({ student_code: code, pin, batch: batchName, period });
           if (preview?.discount_percent) {
-            btnLabel = `💳 आत्ता Subscribe करा — ₹${preview.discounted_price} 🎓 ${preview.discount_percent}% OFF`;
+            btnLabel = `💳 ${EN ? 'Subscribe now' : 'आत्ता Subscribe करा'} — ₹${preview.discounted_price} 🎓 ${preview.discount_percent}% OFF`;
           }
         } catch { /* keep the plain price */ }
       }
 
       $('buynow-sheet-batch').textContent = batchName;
+      if ($('buynow-sheet-title')) $('buynow-sheet-title').textContent = EN ? '🔓 Get full access' : '🔓 पूर्ण Access घ्या';
+      if ($('buynow-sheet-close')) $('buynow-sheet-close').textContent = EN ? 'Later' : 'नंतर करेन';
       $('btn-buynow').textContent = btnLabel;
       $('buynow-sheet-backdrop')?.classList.remove('hidden');
       $('buynow-sheet')?.classList.remove('hidden');
@@ -1173,7 +1176,9 @@ const APP = (() => {
       el.classList.remove('over');
       const days = Math.max(1, Math.ceil(left / _DAY));
       const d = new Date(until);
-      el.innerHTML = `<div class="fw-text"><b>🎁 मोफत वापर: अजून ${days} दिवस</b><span>${d.getDate()}/${d.getMonth() + 1} नंतर ${window.ENGINE_APP?.isEngineStudent?.() ? 'Tests आणि पेपरसाठी' : 'Notes आणि Tests साठी'} Course घ्यावा लागेल.</span></div><button type="button" class="fw-btn" data-fw="buy">Course पाहा</button>`;
+      el.innerHTML = window.ENGINE_APP?.isEnglish?.()
+        ? `<div class="fw-text"><b>🎁 Free: ${days} more day${days === 1 ? '' : 's'}</b><span>After ${d.getDate()}/${d.getMonth() + 1} the tests and papers need the course.</span></div><button type="button" class="fw-btn" data-fw="buy">See the course</button>`
+        : `<div class="fw-text"><b>🎁 मोफत वापर: अजून ${days} दिवस</b><span>${d.getDate()}/${d.getMonth() + 1} नंतर ${window.ENGINE_APP?.isEngineStudent?.() ? 'Tests आणि पेपरसाठी' : 'Notes आणि Tests साठी'} Course घ्यावा लागेल.</span></div><button type="button" class="fw-btn" data-fw="buy">Course पाहा</button>`;
       // the free part closes while the app is open: lock on time
       clearTimeout(_fwTimer);
       if (left < _DAY) _fwTimer = setTimeout(() => { _renderFreeWindowBanner().then(() => refreshHome()).catch(() => {}); }, left + 1000);

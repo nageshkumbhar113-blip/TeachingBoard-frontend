@@ -83,5 +83,7 @@ const FPDIR = path.join(__dirname, 'fp');
     fs.writeFileSync(path.join(BD, 'bundled.json'), JSON.stringify({ version, sha256: meta.sha256, size: buf.length, builtAt: meta.builtAt }, null, 1) + '\n');
     console.log('app copy → student-app/engine/engine-bundled.enc (locked)');
   }
+  // the server's engine-course list (subjects, lessons, kinds, samples) from this engine — the server makes the courses
+  try { console.log(execFileSync(process.execPath, [path.join(__dirname, 'courses.cjs')], { encoding: 'utf8' }).trim()); } catch (e) { console.log('courses list FAIL', String(e.stdout || e.message).slice(0, 300)); process.exit(1); }
   console.log(`BUILT ${file}  ${(plain.length / 1024).toFixed(0)} KB → minified ${(code.length / 1024).toFixed(0)} KB → locked ${(buf.length / 1024).toFixed(0)} KB  sha256 ${meta.sha256.slice(0, 16)}…\nnext: node tools/engine-pack/release.cjs ${version}`);
 })().catch(e => { console.error(e); process.exit(1); });

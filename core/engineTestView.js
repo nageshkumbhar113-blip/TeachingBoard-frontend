@@ -106,89 +106,34 @@ const ENGINE_TEST_VIEW = (() => {
 
   // ── Admin: 🏆 the महा-Test's questions from the engine (made here, pictures uploaded once, kept apart from the
   //    class's bank; a महा-Test schedule with "प्रश्न कुठून: 🤖 इंजिन" draws its papers from them) ──
-  // ── 🎓 Engine courses (owner 2026-12-05): the 6 fixed courses made from the engine; the Admin only sets price,
-  // offers, cover, on/off (Pricing / Classes tabs). Subjects and lessons come from here; "धडे अपडेट करा" adds new ones.
-  const SUBN = { mr: { 'मराठी': 'मराठी', 'गणित': 'गणित', 'बुद्धिमत्ता': 'बुद्धिमत्ता', 'English': 'इंग्रजी' }, en: { 'English': 'English', 'गणित': 'Maths', 'बुद्धिमत्ता': 'Intelligence', 'मराठी': 'Marathi' } };
-  const ALIAS = { 'English': ['english', 'इंग्रजी', 'eng'], 'गणित': ['गणित', 'maths', 'math', 'mathematics'], 'बुद्धिमत्ता': ['बुद्धिमत्ता', 'intelligence', 'mat'], 'मराठी': ['मराठी', 'marathi'] };
-  function courseSubjects(c) {
-    const en = c.lang === 'en', names = SUBN[en ? 'en' : 'mr'];
-    return subsFor(st.E.catalog(c.exam)[0], c.lang).map(s => ({ name: names[s.subject] || s.subject, aliases: ALIAS[s.subject] || [], chapters: s.lessons.map(l => (en ? l.name_en || l.name : l.name)) }));
-  }
-  // 🌐 a few text-only questions of the course for the website / ads (kept on the course; the server has no engine)
-  async function courseSamples(c) {
-    const plain = s => String(s || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(), out = [];
-    for (const s of subsFor(st.E.catalog(c.exam)[0], c.lang)) {
-      const lang = c.lang === 'en' || s.subject === 'English' ? 'en' : 'mr';
-      let qs = []; try { qs = await st.E.make({ exam: c.exam, subject: s.subject, lessons: s.lessons.slice(0, 6).map(l => l.name), count: 30, level: 0, lang }); } catch { /* next subject */ }
-      let n = 0;
-      for (const q of qs) {
-        if (n >= 4 || q.image || Object.values(q.option_images || {}).some(Boolean)) continue;
-        const o = q.options || {}, keys = ['A', 'B', 'C', 'D'];
-        const text = plain(q.question), opts = keys.map(k => plain(o[k]));
-        if (!text || text.length > 120 || opts.some(t => !t || t.length > 26) || /svg|\$/.test(text + opts.join(''))) continue;
-        out.push({ q: text, options: opts, answer: Math.max(0, keys.indexOf(q.answer)), why: plain(q.explanation).replace(/\*\*/g, '').replace(/^Answer:\s*[A-D]\)\s*[^\s]+\s*/i, '').slice(0, 140), subject: (SUBN[c.lang === 'en' ? 'en' : 'mr'][s.subject] || s.subject) }); n++;
-      }
-    }
-    return out;
-  }
-  // how many kinds of question the course has (the course card's "N प्रकार")
-  const courseKinds = c => subsFor(st.E.catalog(c.exam)[0], c.lang).reduce((n, s) => n + s.lessons.reduce((m, l) => m + (l.kinds?.length || l.types || 0), 0), 0);
+  // ── 🎓 Engine courses: the server makes them from the engine's course list (core/engineCourseData.js →
+  //    tools/engine-pack/courses.cjs → server utils/engineCourses.ensureCourses); this panel only shows them ──
   const CS = { open: false, msg: '' };
   async function courses() {
     const box = document.getElementById('etv-courses'); if (!box) return;
-    if (!CS.open) { box.innerHTML = '<button type="button" class="etv-b" data-cact="open">🎓 Engine courses (4थी / 7वी, 3 माध्यमे)</button> <span class="etv-note">course एकदा engine मधून तयार — विषय, धडे engine कडून; किंमत / offer Admin कडून</span>'; box.onclick = e => { if (e.target.dataset.cact === 'open') { CS.open = true; courses(); } }; return; }
+    if (!CS.open) { box.innerHTML = '<button type="button" class="etv-b" data-cact="open">🎓 Engine courses (4थी / 7वी, 3 माध्यमे)</button> <span class="etv-note">engine स्वतः courses बनवतो — Admin फक्त नाव, किंमत, cover, चालू/बंद बदलतो</span>'; box.onclick = e => { if (e.target.dataset.cact === 'open') { CS.open = true; courses(); } }; return; }
     box.innerHTML = '<p class="etv-note">लोड होत आहे…</p>';
     let d; try { d = await API.engineCoursesGet(); } catch (e) { box.innerHTML = `<p class="etv-note">झाले नाही: ${esc(e.message || '')}</p>`; return; }
-    const o = (v, t, cur) => `<option value="${esc(v)}"${v === cur ? ' selected' : ''}>${esc(t)}</option>`;
-    const free = d.batches.filter(n => !d.list.some(c => c.linked?.name === n));
     const price = p => [['monthly', '1 म'], ['quarterly', '3 म'], ['halfyearly', '6 म'], ['yearly', 'वर्ष']].filter(([k]) => p[k] > 0).map(([k, n]) => `${n} ₹${p[k]}`).join(' · ') || '⚠️ किंमत ठरवा (Pricing tab)';
-    const missing = d.list.filter(c => !c.linked).length;
-    box.innerHTML = `<b>🎓 Engine courses</b> <span class="etv-note">विषय व धडे engine मधून येतात — Admin ने बदलू नयेत. किंमत, सूट, cover, चालू/बंद Admin च्या Pricing / Classes tab मधून.</span>
-      <div class="etv-row">${missing ? `<button type="button" class="etv-b" data-cact="all">🎓 सगळे ${missing} engine courses तयार करा</button>` : ''}
-      <span class="etv-note">नव्या course ला सुरुवातीची किंमत ₹199 / 399 / 699 / 499 — खरी किंमत Pricing मध्ये ठेवा. तयार करताना आपोआप: जुने server प्रश्न, tests, notes जातात (साठा व महा-Test चे engine प्रश्न राहतात); course मध्ये फक्त engine चे धडे; विद्यार्थी नसलेला जुना course जातो, त्याच्या links नव्या course वर येतात.</span></div>` + d.list.map(c => `
+    // owner 2026-12-06: the server makes the engine courses by itself (from the engine's course list); nothing to press here
+    box.innerHTML = `<b>🎓 Engine courses</b> <span class="etv-note">engine चे courses server आपोआप बनवतो (नवा engine आला की नवा course पण). विषय व धडे engine मधून; नाव, किंमत, सूट, cover, चालू/बंद Admin च्या Classes / Pricing tab मधून.</span>
+      <div class="etv-row"><button type="button" class="etv-b" data-cact="ensure">🔄 Engine मधून आत्ता तपासा</button></div>` + d.list.map(c => `
       <div class="etv-row" data-ckey="${esc(c.key)}" style="border-top:1px solid #8883;padding-top:6px">
         <span style="flex:1 1 220px"><b>${esc(c.key)}</b> · ${c.exam === '4' ? '4थी' : '7वी'} · ${c.lang === 'en' ? 'English' : c.lang === 'semi' ? 'सेमी' : 'मराठी'} माध्यम<br>
-        ${c.linked ? `✅ <b>${esc(c.linked.name)}</b>${c.linked.active ? '' : ' (बंद)'} · ${esc(price(c.linked.prices))} · ${c.linked.subjects.map(s => `${esc(s.name)} ${s.chapters}`).join(', ')}` : '<span class="etv-note">अजून जोडलेला नाही</span>'}</span>
-        ${c.linked ? '<button type="button" class="etv-b" data-cact="sync">🔄 धडे अपडेट करा</button>' : `<select data-c="link" aria-label="आधीचा class"><option value="">— आधीचा class जोडा —</option>${free.map(n => o(n, n, c.guess)).join('')}</select><button type="button" class="etv-b" data-cact="link">🔗 जोडा</button><input data-c="name" value="${esc(c.name)}" aria-label="नव्या class चे नाव" style="min-width:220px"><button type="button" class="etv-b" data-cact="new">➕ नवा तयार करा</button>`}
+        ${c.linked ? `✅ <b>${esc(c.linked.name)}</b>${c.linked.active ? '' : ' (बंद)'} · ${esc(price(c.linked.prices))} · ${c.linked.subjects.map(s => `${esc(s.name)} ${s.chapters}`).join(', ')}` : '<span class="etv-note">⏳ server पुढच्या start ला बनवेल (किंवा "आत्ता तपासा")</span>'}</span>
       </div>`).join('') + `<p class="etv-note" id="etv-cmsg">${esc(CS.msg)}</p>`;
     box.onclick = async e => {
-      const a = e.target.dataset.cact; if (!a) return; e.stopPropagation();
-      if (a === 'all') {
-        e.target.disabled = true; const out = [];
-        for (const c of d.list) {
-          try {
-            const samples = await courseSamples(c);
-            if (!c.linked) {
-              // a class with exactly this name and no key (made by hand earlier) is linked, else a new one is made
-              const same = d.batches.includes(c.name) ? { link: c.name } : { name: c.name };
-              await API.engineCourseSave({ key: c.key, subjects: courseSubjects(c), samples, kinds: courseKinds(c), ...same });
-            }
-            // owner 2026-12-06: no separate "clean" button — making the course leaves it engine-only at once
-            {
-              const r = await API.engineCourseClean({ key: c.key, subjects: courseSubjects(c), samples, kinds: courseKinds(c) });
-              const n = Object.values(r.deleted || {}).reduce((x, y) => x + y, 0);
-              out.push(`✓ ${r.name}: ${n} जुने काढले${r.old_removed.length ? ' · जुना course गेला: ' + r.old_removed.join(', ') : ''}${r.old_kept.length ? ' · ⚠️ ठेवला (विद्यार्थी आहेत): ' + r.old_kept.join(', ') : ''}`);
-            }
-          } catch (err) { out.push(`✗ ${c.key}: ${err.message || ''}`); }
-        }
-        CS.msg = out.join(' | ') || 'काही बाकी नाही'; API.syncServerBatches?.().catch(() => {}); return courses();
-      }
-      const row = e.target.closest('[data-ckey]'), c = d.list.find(x => x.key === row?.dataset.ckey); if (!c) return;
-      const body = { key: c.key, subjects: courseSubjects(c), samples: await courseSamples(c), kinds: courseKinds(c) };
-      if (a === 'link') { body.link = row.querySelector('[data-c=link]').value; if (!body.link) { CS.msg = 'आधी class निवडा'; return courses(); } }
-      if (a === 'new') body.name = row.querySelector('[data-c=name]').value.trim();
+      const a = e.target.dataset.cact; if (a !== 'ensure') return; e.stopPropagation();
       e.target.disabled = true;
       try {
-        const r = await API.engineCourseSave(body);
-        // engine-only at once: the old server data of this course (and its old same-key course) goes (साठा stays)
-        const cl = await API.engineCourseClean({ key: body.key, subjects: body.subjects, samples: body.samples, kinds: body.kinds }).catch(() => null);
-        const n = cl ? Object.values(cl.deleted || {}).reduce((x, y) => x + y, 0) : 0;
-        CS.msg = `✓ ${r.name} = ${r.key} · ${r.added} विषय/धडे जोडले${n ? ` · ${n} जुने काढले` : ''}${cl?.old_removed?.length ? ' · जुना course गेला: ' + cl.old_removed.join(', ') : ''}`; API.syncServerBatches?.().catch(() => {});
-      }
-      catch (err) { CS.msg = 'झाले नाही: ' + (err.message || ''); }
+        const r = await API.engineCoursesEnsure();
+        CS.msg = (r?.courses || []).map(x => x.error ? `✗ ${x.key}: ${x.error}` : `✓ ${x.name}${x.made ? ' (नवा बनला)' : ''}${x.added ? ` · ${x.added} नवे विषय/धडे` : ''}${x.cleaned ? ` · ${x.cleaned} जुने काढले` : ''}`).join(' | ') || (r?.skipped || 'काही बदल नाही');
+        API.syncServerBatches?.().catch(() => {});
+      } catch (err) { CS.msg = 'झाले नाही: ' + (err.message || ''); }
       courses();
     };
   }
+
 
   const M = { batch: '', open: false };
   async function maha() {
