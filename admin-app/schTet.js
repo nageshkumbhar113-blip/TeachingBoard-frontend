@@ -2521,6 +2521,89 @@
     const P = [2, 3, 5, 7, 11, 13, 17], arr = P.slice(0, 6).map(p => p * (p - 1)), k = R.ri(2, 4), a = arr[k];
     return G(R, `खालील श्रेणीत ? च्या जागी असणारे पद कोणते? ${arr.map((x, i) => i === k ? '?' : x).join(', ')}`, `Find ? : ${arr.map((x, i) => i === k ? '?' : x).join(', ')}`, a, [a + 6, a - 6, a + 14, arr[k - 1] * 2].filter(x => x !== a), ['1 × 2, 2 × 3, 4 × 5, 6 × 7, 10 × 11, 12 × 13: मोठे अवयव मूळ संख्या|bigger factors are primes']); }];
 
+  // ── आकृतीचे प्रश्न — पेपरसारखे प्रकार, पण आकृत्या आपल्या स्वतःच्या (owner 2026-12-07: "same fig nako").
+  //    TET 2024 प्र. 103, 2013 प्र. 115 (त्रिकोण मोजा) · 2021 प्र. 112, 2017 प्र. 103, 2016 प्र. 114 (चौकोन मोजा) ·
+  //    2013 प्र. 112 (समांतर रेषा-कोन) · 2014 प्र. 95, 107 (आयत-कर्ण, वर्तुळातील समभुज त्रिकोण). उत्तर code मोजतो (सूत्राने). ──
+  const FK = (() => {
+    const r2 = v => Math.round(v * 10) / 10, SF = 'font-family="Nirmala UI, Noto Sans Devanagari, Mangal, Arial, sans-serif"';
+    const svg = (w, h, b) => `<svg class="qfig" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" xmlns="http://www.w3.org/2000/svg"><rect width="100%" height="100%" fill="#fff"/>${b}</svg>`;
+    const tx = (x, y, t, o = '') => `<text x="${r2(x)}" y="${r2(y)}" ${SF} text-anchor="middle" font-size="13" ${o}>${t}</text>`;
+    const ln = (x1, y1, x2, y2, o = 'stroke="#222" stroke-width="2"') => `<line x1="${r2(x1)}" y1="${r2(y1)}" x2="${r2(x2)}" y2="${r2(y2)}" ${o}/>`;
+    const note = (x, y, t, c = '#1f9d55') => tx(x, y, t, `fill="${c}" font-weight="700" paint-order="stroke" stroke="#fff" stroke-width="3"`);
+    // त्रिकोण: शिरोबिंदूतून n रेषा पायाला, m आडव्या रेषा
+    function fan(n, m, sol, hl) {
+      const A = [150, 15], B = [25, 175], C = [275, 175], P = t => [B[0] + (C[0] - B[0]) * t, B[1]];
+      let g = `<polygon points="${A.join(',')} ${B.join(',')} ${C.join(',')}" fill="none" stroke="#222" stroke-width="2"/>`;
+      for (let i = 1; i <= n; i++) g += ln(...A, ...P(i / (n + 1)));
+      for (let j = 1; j <= m; j++) { const t = j / (m + 1), y = A[1] + (B[1] - A[1]) * t, xl = A[0] + (B[0] - A[0]) * t, xr = A[0] + (C[0] - A[0]) * t; g += ln(xl, y, xr, y); }
+      if (sol) g += hl ? `<polygon points="${A.join(',')} ${B.join(',')} ${P(1 / (n + 1)).join(',')}" fill="#fde68a" opacity="0.7" stroke="#b45309" stroke-width="2"/>` : '';
+      return svg(300, sol ? 215 : 190, g + (sol ? note(150, 205, sol) : ''));
+    }
+    // चौकोन: a × b जाळी (आयत) किंवा समलंबाची पट्टी
+    function grid(a, b, sol) {
+      const x0 = 20, y0 = 15, W = 260, H = b > 1 ? 150 : 90; let g = `<rect x="${x0}" y="${y0}" width="${W}" height="${H}" fill="none" stroke="#222" stroke-width="2"/>`;
+      for (let i = 1; i < a; i++) g += ln(x0 + W * i / a, y0, x0 + W * i / a, y0 + H);
+      for (let j = 1; j < b; j++) g += ln(x0, y0 + H * j / b, x0 + W, y0 + H * j / b);
+      return svg(300, y0 + H + (sol ? 40 : 15), g + (sol ? note(150, y0 + H + 28, sol) : ''));
+    }
+    function strip(k, sol) {
+      const T0 = [70, 20], T1 = [230, 20], B0 = [20, 120], B1 = [280, 120];
+      let g = `<polygon points="${T0.join(',')} ${T1.join(',')} ${B1.join(',')} ${B0.join(',')}" fill="none" stroke="#222" stroke-width="2"/>`;
+      for (let i = 1; i <= k; i++) { const t = i / (k + 1); g += ln(T0[0] + (T1[0] - T0[0]) * t, 20, B0[0] + (B1[0] - B0[0]) * t, 120); }
+      return svg(300, sol ? 160 : 135, g + (sol ? note(150, 150, sol) : ''));
+    }
+    // समांतर रेषा व छेदिका: 8 कोन; given कोनावर मूल्य, ask कोनावर a
+    function parallel(x, gi, ai, sol) {
+      const y1 = 55, y2 = 135, X1 = 175, X2 = 125, val = i => ([1, 2, 5, 6].includes(i) ? ([2, 6].includes(i) ? x : 180 - x) : ([3, 7].includes(i) ? x : 180 - x));
+      const pos = { 1: [-20, -8], 2: [18, -8], 3: [-20, 18], 4: [18, 18] };
+      let g = ln(20, y1, 290, y1) + ln(20, y2, 290, y2) + ln(205, 15, 95, 175) + tx(282, y1 - 6, 'm', 'font-size="12"') + tx(282, y2 - 6, 'n', 'font-size="12"') + tx(212, 22, 'l', 'font-size="12"');
+      for (let i = 1; i <= 8; i++) { const [X, Y] = i <= 4 ? [X1, y1] : [X2, y2], [dx, dy] = pos[((i - 1) % 4) + 1];
+        const t = sol ? `${val(i)}°` : i === gi ? `${x}°` : i === ai ? 'a' : '';
+        if (t) g += tx(X + dx, Y + dy, t, `font-size="12" font-weight="700" fill="${sol ? (val(i) === x ? '#b45309' : '#2563eb') : '#222'}"`); }
+      return svg(300, sol ? 205 : 185, g + (sol ? note(150, 198, `रेषा m ∥ n · पिवळे ${x}°, निळे ${180 - x}°`) : ''));
+    }
+    // आयत ABCD, कर्ण O मध्ये; ∠OAB = x
+    function rectDiag(x, sol) {
+      const t = Math.tan(x * Math.PI / 180), W = Math.min(240, 130 / t), H = W * t, A = [150 - W / 2, 160], B = [150 + W / 2, 160], C = [150 + W / 2, 160 - H], D = [150 - W / 2, 160 - H], O = [150, 160 - H / 2];
+      let g = `<polygon points="${A.join(',')} ${B.join(',')} ${C.join(',')} ${D.join(',')}" fill="none" stroke="#222" stroke-width="2"/>` + ln(...A, ...C, 'stroke="#222" stroke-width="1.4"') + ln(...B, ...D, 'stroke="#222" stroke-width="1.4"')
+        + tx(A[0] - 10, A[1] + 14, 'A') + tx(B[0] + 10, B[1] + 14, 'B') + tx(C[0] + 10, C[1] - 4, 'C') + tx(D[0] - 10, D[1] - 4, 'D') + tx(O[0], O[1] + 22, 'O') + tx(A[0] + W * 0.24, A[1] - 6, `${x}°`, 'font-size="12"');
+      if (sol) g += note(B[0] - W * 0.24, B[1] - 6, `${x}°`, '#b45309') + note(O[0], O[1] + H * 0.32, `${180 - 2 * x}°`) + note(O[0] + W * 0.3, O[1] + 4, `${2 * x}°`, '#2563eb') + note(150, 190, `OA = OB → ∠OBA = ${x}°`) + note(150, 207, `∠AOB = 180° − 2 × ${x}° = ${180 - 2 * x}°`);
+      return svg(300, sol ? 215 : 180, g);
+    }
+    // वर्तुळातील समभुज त्रिकोण ABC; E लघुकंस BC वर, D विशालकंसावर
+    function eqTri(sol) {
+      const O = [150, 105], r = 80, P = a => [O[0] + r * Math.cos(a * Math.PI / 180), O[1] + r * Math.sin(a * Math.PI / 180)], A = P(-90), B = P(150), C = P(30), E = P(90);
+      let g = `<circle cx="${O[0]}" cy="${O[1]}" r="${r}" fill="none" stroke="#222" stroke-width="2"/><polygon points="${A.join(',')} ${B.join(',')} ${C.join(',')}" fill="none" stroke="#222" stroke-width="2"/>` + ln(...B, ...E, 'stroke="#222" stroke-width="1.4"') + ln(...C, ...E, 'stroke="#222" stroke-width="1.4"')
+        + tx(A[0], A[1] - 6, 'A') + tx(B[0] - 10, B[1] + 4, 'B') + tx(C[0] + 10, C[1] + 4, 'C') + tx(E[0], E[1] + 15, 'E');
+      if (sol) g += note(A[0], A[1] + 26, '60°', '#b45309') + note(E[0], E[1] - 12, '120°') + note(150, 222, '∠BAC + ∠BEC = 180° (चक्रीय चौकोन ABEC)');
+      return svg(300, sol ? 232 : 210, g);
+    }
+    return { fan, grid, strip, parallel, rectDiag, eqTri };
+  })();
+  GA.ga_countTri = ['आकृतीतील त्रिकोण मोजा|Count the triangles', R => {
+    const n = R.ri(1, 4), m = R.ri(0, 2), one = (n + 1) * (n + 2) / 2, a = (m + 1) * one;
+    return GF(G(R, 'खालील आकृतीत एकूण किती त्रिकोण आहेत?', 'How many triangles are there in the figure?', a, [a - 1, a + 2, one, a + n + 1, 2 * a - 1].filter(v => v > 0 && v !== a),
+      [`⚡ शिरोबिंदूतून पायाचे ${n + 1} भाग → ${n + 1} + ${n} + … + 1 = ${one} त्रिकोण|⚡ ${n + 1} parts of the base → 1 + 2 + … + ${n + 1} = ${one}`, m ? `${m} आडव्या रेषांमुळे ${m + 1} वेळा: ${one} × ${m + 1} = ${a}|${m} cross lines → ${m + 1} times: ${a}` : `उत्तर ${a}|answer ${a}`]), FK.fan(n, m, false), FK.fan(n, m, `${m + 1} × (1 + 2 + … + ${n + 1}) = ${a}`, true)); }];
+  GA.ga_countQuad = ['आकृतीतील चौकोन मोजा|Count the quadrilaterals', R => {
+    if (R.r() < 0.5) { const k = R.ri(2, 5), a = (k + 1) * (k + 2) / 2;
+      return GF(G(R, 'खालील आकृतीत एकूण किती चौकोन आहेत?', 'How many quadrilaterals are there in the figure?', a, [a - 1, a + 1, k + 1, a + k].filter(v => v !== a),
+        [`⚡ ओळीत ${k + 1} तुकडे → सलग तुकड्यांचे गट: ${k + 1} + ${k} + … + 1 = ${a}|⚡ ${k + 1} pieces in a row → 1 + 2 + … + ${k + 1} = ${a}`]), FK.strip(k, false), FK.strip(k, `1 + 2 + … + ${k + 1} = ${a}`)); }
+    const c = R.ri(2, 4), rr = R.ri(1, 3), A = c * (c + 1) / 2, B = rr * (rr + 1) / 2, a = A * B;
+    return GF(G(R, 'खालील आकृतीत एकूण किती चौकोन आहेत?', 'How many quadrilaterals are there in the figure?', a, [a - 2, a + 3, c * rr, A + B].filter(v => v > 0 && v !== a),
+      [`⚡ आडवे गट ${A} (1 + … + ${c}) × उभे गट ${B} (1 + … + ${rr}) = ${a}|⚡ across ${A} × down ${B} = ${a}`]), FK.grid(c, rr, false), FK.grid(c, rr, `${A} × ${B} = ${a}`)); }];
+  GA.ga_parAngle = ['समांतर रेषा व छेदिका: कोन|Parallel lines and a transversal: angles', R => {
+    const x = 5 * R.ri(8, 16), gi = R.ri(1, 8); let ai; do { ai = R.ri(1, 8); } while (ai === gi);
+    const val = i => ([2, 3, 6, 7].includes(i) ? x : 180 - x), a = val(ai), same = val(gi) === val(ai);
+    return GF(G(R, 'आकृतीत रेषा m ∥ रेषा n आणि रेषा l ही छेदिका आहे. दिलेल्या माहितीवरून a = किती?', 'In the figure, line m ∥ line n and l is a transversal. Find a.', `${a}°`, [`${180 - a}°`, `${90 - x / 2}°`, `${a + 10}°`, `${x / 2}°`].filter(v => v !== `${a}°`),
+      [same ? `दिलेला कोन व a हे संगत / व्युत्क्रम / विरुद्ध कोन → समान: a = ${a}°|equal angles: a = ${a}°` : `a हा दिलेल्या कोनाचा पूरक → a = 180° − ${val(gi)}° = ${a}°|supplementary: a = ${a}°`, '⚡ छेदिकेवरचे कोन फक्त दोनच प्रकारचे: लघु व विशाल (बेरीज 180°)|⚡ only two sizes of angle on a transversal: acute and obtuse (sum 180°)']), FK.parallel(val(gi), gi, ai, false), FK.parallel(x, gi, ai, true)); }];
+  GA.ga_rectDiag = ['आयताचे कर्ण: कोन|Diagonals of a rectangle: angles', R => {
+    const x = 5 * R.ri(5, 12), askB = R.r() < 0.5, a = askB ? 2 * x : 180 - 2 * x;
+    return GF(G(R, `आयत ABCD चे कर्ण O मध्ये छेदतात. ∠OAB = ${x}° असेल, तर ∠${askB ? 'BOC' : 'AOB'} = किती?`, `The diagonals of rectangle ABCD meet at O. If ∠OAB = ${x}°, find ∠${askB ? 'BOC' : 'AOB'}.`, `${a}°`, [`${180 - a}°`, `${x}°`, `${90 - x}°`, `${2 * x + 10}°`].filter(v => v !== `${a}°`),
+      ['आयताचे कर्ण समान व परस्परांना दुभागतात → OA = OB|diagonals are equal and bisect each other → OA = OB', `∠AOB = 180° − 2 × ${x}° = ${180 - 2 * x}°${askB ? ` → ∠BOC = 180° − ${180 - 2 * x}° = ${a}°` : ''}|∠AOB = ${180 - 2 * x}°${askB ? ` → ∠BOC = ${a}°` : ''}`]), FK.rectDiag(x, false), FK.rectDiag(x, true)); }];
+  GA.ga_eqCircle = ['वर्तुळातील समभुज त्रिकोण: कोन|Equilateral triangle in a circle', R => {
+    const askE = R.r() < 0.6, a = askE ? 120 : 60;
+    return GF(G(R, `समभुज △ABC चे शिरोबिंदू वर्तुळावर आहेत. E हा कंस BC वरील (A नसलेल्या बाजूचा) बिंदू आहे. तर ${askE ? '∠BEC' : '∠BAC'} = किती?`, `The vertices of equilateral △ABC lie on a circle. E is a point on arc BC (away from A). Find ${askE ? '∠BEC' : '∠BAC'}.`, `${a}°`, [`${180 - a}°`, '90°', '30°', '150°'].filter(v => v !== `${a}°`),
+      ['समभुज त्रिकोणाचा प्रत्येक कोन 60°|each angle of an equilateral triangle is 60°', askE ? 'ABEC चक्रीय चौकोन → ∠BEC = 180° − 60° = 120°|cyclic ABEC → ∠BEC = 120°' : '∠BAC = 60°']), FK.eqTri(false), FK.eqTri(true)); }];
   const GA_LESSONS = [
     ['ga_num', 'संख्याज्ञान', 'Numbers', ['ga_tri', 'ga_sum', 'ga_digits', 'ga_place', 'ga_roman', 'ga_unit', 'ga_contrib'], ['place', 'extremes', 'digits', 'roman', 'words', 'numErr', 'countDigit', 'orderDiff', 'm7oddSum', 'squareCount', 'expandMix', 'numWords', 'orderPick', 'digitCmp', 'oddEven2', 'whoRight', 'm7intDiff']],
     ['ga_div', 'विभाज्यता व मूळ संख्या', 'Divisibility and primes', ['ga_cfac', 'ga_coprime', 'ga_blank', 'ga_prime'], ['divisors', 'divisible', 'multNth', 'primePair', 'primeCount', 'm7divisible', 'm7cycStmt', 'm7stmt']],
@@ -2534,10 +2617,10 @@
     ['ga_avg', 'सरासरी, वय, समीकरणे व शाब्दिक', 'Average, age, equations and word problems', ['ga_eq2', 'ga_numEq', 'ga_short', 'ga_sumDif', 'ga_consec'], ['avg', 'age', 'ageSum', 'm7avg', 'm7avgTable', 'm7linear', 'm7ageRatio', 'wordStory', 'expr', 'r7legs', 'r7score']],
     ['ga_work', 'काम-वेळ, मजुरी व वेग', 'Work, wages and speed', ['ga_wage', 'ga_round', 'ga_days', 'ga_train'], ['work', 'speed', 'm7workers', 'm7train', 'm7boat']],
     ['ga_meas', 'मापन, पैसे व वेळ', 'Measures, money and time', ['ga_kmhm', 'ga_duration', 'ga_day', 'ga_rope', 'ga_unitMax', 'ga_decHr'], ['measure', 'unitMul', 'prefix', 'thick', 'count', 'time', 'cal5', 'calendar', 'm7unit', 'm7timeAdd', 'dayTime', 'timeUnits', 'festDay', 'sawa']],
-    ['ga_geo', 'घड्याळ व भूमिती', 'Clock and geometry', ['ga_circ', 'ga_comp', 'ga_points', 'ga_clockW', 'ga_rightCnt', 'ga_mirror', 'ga_tri3', 'ga_sqCircle'], ['m7angles', 'm7parallel', 'm7pyth', 'm7triAngle', 'm7cyclic', 'm7quad', 'm7lineStmt', 'm7polygon', 'm7inscribed', 'circle', 'clock', 'r7clock', 'anglePair', 'symPair', 'circlePair', 'clockPair']],
+    ['ga_geo', 'घड्याळ व भूमिती', 'Clock and geometry', ['ga_circ', 'ga_comp', 'ga_points', 'ga_clockW', 'ga_rightCnt', 'ga_mirror', 'ga_tri3', 'ga_sqCircle', 'ga_parAngle', 'ga_rectDiag', 'ga_eqCircle'], ['m7angles', 'm7parallel', 'm7pyth', 'm7triAngle', 'm7cyclic', 'm7quad', 'm7lineStmt', 'm7polygon', 'm7inscribed', 'circle', 'clock', 'r7clock', 'anglePair', 'symPair', 'circlePair', 'clockPair']],
     ['ga_area', 'परिमिती व क्षेत्रफळ', 'Perimeter and area', ['ga_pits', 'ga_trees', 'ga_scale', 'ga_flags', 'ga_rectCirc'], ['rect', 'fence', 'gridPerim', 'tiling', 'trees', 'm7sqArea', 'm7road', 'm7circle', 'm7squareCircle', 'm7eqTri', 'm7perimCut', 'm7midSquare', 'figRect2']],
     ['ga_vol', 'घनफळ, पृष्ठफळ व घन', 'Volume, surface and cubes', ['ga_prism', 'ga_paint', 'ga_net', 'ga_tank'], ['solids', 'm7solid', 'm7soil', 'm7tank', 'm7euler', 'r7cubePaint', 'cubePair', 'solidPair']],
-    ['ga_stat', 'सांख्यिकी, आलेख व आकृती मोजणी', 'Statistics, graphs and counting figures', ['ga_table'], ['picto', 'm7graph', 'm7pie', 'pictoPair', 'pictoSet', 'countPair', 'r7triQuad', 'star']],
+    ['ga_stat', 'सांख्यिकी, आलेख व आकृती मोजणी', 'Statistics, graphs and counting figures', ['ga_table', 'ga_countTri', 'ga_countQuad'], ['picto', 'm7graph', 'm7pie', 'pictoPair', 'pictoSet', 'countPair', 'r7triQuad', 'star']],
     ['ga_ped', 'गणिताचे अध्यापनशास्त्र', 'Teaching mathematics', [], []],
     ['ga_logic', 'आकृतिबंध, मालिका व तार्किक गणित', 'Patterns, series and reasoning', ['ga_seriesSq'], ['series', 'wrongTerm', 'next3', 'patternPair', 'seriesDown', 'wrongAlt', 'symSeries', 'analogy', 'odd', 'matrix', 'numCode', 'r7symCalc', 'symTable', 'digitCode', 'r7triNum']],
   ];
