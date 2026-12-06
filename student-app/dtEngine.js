@@ -19,7 +19,9 @@ const DT_ENGINE = (() => {
   'use strict';
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const hash = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); };
-  const MARKS = 2, SEC = 60;   // शिष्यवृत्ती: 2 गुण, 60 सेकंद प्रत्येक प्रश्नाला
+  const SEC = 60;   // 60 सेकंद प्रत्येक प्रश्नाला (शिष्यवृत्ती व TET दोन्ही)
+  const isTet = () => /^tet/.test(String(C?.exam || ''));
+  const MARKS_OF = () => (isTet() ? 1 : 2);   // शिष्यवृत्ती 2 गुण, TET 1 गुण
   const PASS = 60, RATE_KEY = 'dt_rate', VOICE_KEY = 'dt_voice', PLAY = 'https://play.google.com/store/apps/details?id=com.nkseduorbit.student';
 
   // ── which classes: 4थी / 7वी शिष्यवृत्ती only ──
@@ -138,10 +140,10 @@ const DT_ENGINE = (() => {
       timer_mode: 'per_question', timer_value: SEC, shuffle: false, version: 1, synced: true,
       created_at: old?.created_at || now, updated_at: now,
       dt: { exam: C.exam, lang, subject: sub, lesson: les, no, level: no ? no - 1 : level },
-      dt_intro: { title: name, start: T('▶ सुरू करा', '▶ Start'), text: T(`${qs.length} प्रश्न · ${qs.length * MARKS} गुण · प्रत्येक प्रश्नाला ${SEC} सेकंद\nप्रत्येक प्रश्नाला 4 पर्याय, एक बरोबर.\nउत्तर दिले की लगेच उकल आणि युक्ती दिसेल.\nमध्येच थांबलात तरी चालेल — पुढच्या वेळी तिथून सुरू होईल.`, `${qs.length} questions · ${qs.length * MARKS} marks · ${SEC} seconds a question\nEach question has 4 options, one is right.\nAfter each answer you see the solution and a trick.\nYou can stop any time — next time it goes on from there.`) },
+      dt_intro: { title: name, start: T('▶ सुरू करा', '▶ Start'), text: T(`${qs.length} प्रश्न · ${qs.length * MARKS_OF()} गुण · प्रत्येक प्रश्नाला ${SEC} सेकंद\nप्रत्येक प्रश्नाला 4 पर्याय, एक बरोबर.\nउत्तर दिले की लगेच उकल आणि युक्ती दिसेल.\nमध्येच थांबलात तरी चालेल — पुढच्या वेळी तिथून सुरू होईल.`, `${qs.length} questions · ${qs.length * MARKS_OF()} marks · ${SEC} seconds a question\nEach question has 4 options, one is right.\nAfter each answer you see the solution and a trick.\nYou can stop any time — next time it goes on from there.`) },
       questions: qs.map((q, i) => ({
         q_id: `${id}-${i + 1}`, key: q.key || '', type: 'mcq', question: q.question, image: q.image || '', options: q.options, option_images: q.option_images,
-        answer: q.answer, explanation: q.explanation + (q.sol_image ? '\n🖼 ' + q.sol_image : ''), marks: MARKS,
+        answer: q.answer, explanation: q.explanation + (q.sol_image ? '\n🖼 ' + q.sol_image : ''), marks: MARKS_OF(),
         ...(q.grp ? { grp: q.grp, tags: ['grp:' + q.grp] } : {}),
       })),
     };
@@ -265,6 +267,80 @@ const DT_ENGINE = (() => {
   let UI = null;
   const lvlName = i => (C.en ? ['Easy', 'Medium', 'Hard', 'Mix'] : ['सोपी', 'मध्यम', 'कठीण', 'मिक्स'])[i] || '';
   const subName = s => (C.en && window.ENGINE?.nameEn ? ENGINE.nameEn(s) : s);
+  /* ── 📘 नोट → समजले का → सराव → चाचणी → उजळणी (owner 2026-12-06) ──
+     Only for a course whose engine has notes (ENGINE.notes — TET today; any later engine that ships notes gets it).
+     • Test 1 of a lesson opens after its practice reaches 80% (10 questions over the lesson's paper kinds), or after
+       3 practice tries (nobody stays stuck); a lesson already tested is never locked; the full papers are always open.
+     • Review: a kind answered wrong comes back after 1, 3, 7, 14, 30 days — worked out from the phone's own attempts. */
+  const GATE = 80, GATE_TRIES = 3, REVIEW_DAYS = [1, 3, 7, 14, 30];
+  const noteOf = les => { try { return (C && window.ENGINE?.notes?.get?.(C.exam, les, { lang: C.en ? 'en' : 'mr' })) || null; } catch { return null; } };
+  async function notesRead(les) {
+    const n = noteOf(les); if (!n) return null;
+    const m = (await DB.getSetting('dt_notes_read', {}).catch(() => ({}))) || {}, steps = n.blocks.filter(b => b.t === 'step').length, r = (m[n.id] || []).length;
+    return { id: n.id, steps, read: r, done: r >= steps };
+  }
+  async function lessonPractice(sub, les) {
+    const ids = new Set((await myQuizzes()).filter(q => q.dt.kind === 'lp' && q.dt.subject === sub && q.dt.lesson === les).map(q => q.quiz_id));
+    const at = (await myAttempts()).filter(a => ids.has(a.quiz_id));
+    return { tries: at.length, best: at.length ? Math.max(...at.map(a => a.percent || 0)) : -1 };
+  }
+  // 🎯 the lesson's practice: 10 questions over the kinds the note marks for the paper (⭐⭐⭐ first), with solutions
+  async function makeLessonPractice(sub, les) {
+    const E = await ENGINE_LOADER.ready(), n = noteOf(les);
+    const f = (n?.blocks || []).find(b => b.t === 'focus'), items = (f?.items || []).slice().sort((a, b) => (b.stars || 0) - (a.stars || 0));
+    const all = (E.catalog(C.exam)[0].subjects.find(s => s.subject === sub)?.lessons.find(l => l.name === les)?.kinds || []).map(k => k.key || k);
+    let keys = [...new Set(items.flatMap(it => it.keys || []))].filter(k => all.includes(k)); if (!keys.length) keys = all;
+    const qs = [];
+    for (let i = 0; qs.length < 10 && i < keys.length * 3 + 10; i++) {
+      const got = await E.kindPractice({ exam: C.exam, subject: sub, key: keys[i % keys.length], level: i < keys.length ? 0 : 1, lang: langFor(sub), count: 1 }).catch(() => []);
+      qs.push(...got.filter(q => !qs.some(x => x.question === q.question)).slice(0, 10 - qs.length));
+    }
+    if (!qs.length) throw new Error(T('या धड्याचे प्रश्न सापडले नाहीत', 'no questions for this lesson'));
+    const id = `dt-${C.exam}-${C.lang}-lp-${Date.now().toString(36)}`;
+    return saveQuiz(id, `🎯 ${chName(les)} — ${T('धड्याचा सराव', 'lesson practice')}`, chName(les), qs, { kind: 'lp', subject: sub, lesson: les }, await classSub(sub));
+  }
+  // 🔁 kinds due for review today: the last day with a mistake, then each later day with all right pushes it on
+  async function reviewDue() {
+    const qz = new Map((await myQuizzes()).map(q => [q.quiz_id, q])), by = {};
+    for (const a of [...await myAttempts()].reverse()) {
+      const q = qz.get(a.quiz_id); if (!q) continue;
+      const keyOf = new Map(q.questions.map(x => [x.q_id, x.key])), day = Math.floor(Date.parse(a.date || 0) / 864e5), seen = {};
+      const subOf = k => q.dt.subject || q.dt.by?.[k]?.sub, lesOf = k => q.dt.lesson || q.dt.by?.[k]?.les;
+      for (const x of a.answers || []) { const k = keyOf.get(x.q_id); if (!k || x.given == null) continue; (seen[k] ||= { ok: true }); if (!x.correct) seen[k].ok = false; }
+      for (const [k, r] of Object.entries(seen)) {
+        const st = (by[k] ||= { sub: subOf(k), les: lesOf(k), wrongDay: null, okDays: new Set() });
+        if (!st.sub) st.sub = subOf(k);
+        if (!r.ok) { st.wrongDay = day; st.okDays = new Set(); } else if (st.wrongDay != null && day > st.wrongDay) st.okDays.add(day);
+      }
+    }
+    const today = Math.floor(Date.now() / 864e5);
+    return Object.entries(by).filter(([, s]) => s.sub && s.wrongDay != null && s.okDays.size < REVIEW_DAYS.length && today >= s.wrongDay + REVIEW_DAYS[s.okDays.size]).map(([key, s]) => ({ key, ...s }));
+  }
+  async function makeReview(due) {
+    const E = await ENGINE_LOADER.ready(), qs = [], by = {};
+    for (const d of due.slice(0, 5)) { const got = await E.kindPractice({ exam: C.exam, subject: d.sub, key: d.key, level: 1, lang: langFor(d.sub), count: 2 }).catch(() => []); qs.push(...got); by[d.key] = { sub: d.sub, les: d.les }; }
+    if (!qs.length) throw new Error(T('उजळणीचे प्रश्न सापडले नाहीत', 'no review questions'));
+    const id = `dt-${C.exam}-${C.lang}-rv-${Date.now().toString(36)}`;
+    return saveQuiz(id, T(`🔁 उजळणी — ${qs.length} प्रश्न`, `🔁 Review — ${qs.length} questions`), T('उजळणी', 'Review'), qs, { kind: 'rv', by });
+  }
+  function openNotes(sub, les) {
+    if (!window.DT_NOTES) return;
+    DT_NOTES.open({ exam: C.exam, lang: C.en ? 'en' : 'mr', subject: sub, lesson: les, title: chName(les),
+      onPractice: key => (key ? startPaper(() => makeKind(sub, les, key, 0)) : startPaper(() => makeLessonPractice(sub, les))),
+      onTest: () => start(sub, les, 1) });
+  }
+  // the gate before a lesson's first test (only where the lesson has notes)
+  async function gateOk(sub, les, no) {
+    if (!no || !noteOf(les)) return true;
+    const st = await lessonState(sub, les); if ([1, 2, 3, 4].some(n => st[n] != null)) return true;   // this lesson already has a test given
+    const nr = await notesRead(les), pr = await lessonPractice(sub, les);
+    if (pr.best >= GATE || pr.tries >= GATE_TRIES) return true;
+    if (nr && !nr.done) UI.say(T(`📘 <b>${esc(chName(les))}</b> — आधी नोट्स पायरी-पायरीने वाचूया (${nr.read}/${nr.steps} झाल्या). प्रत्येक पायरीनंतर 3 छोटे प्रश्न.`, `📘 <b>${esc(chName(les))}</b> — first read the notes step by step (${nr.read}/${nr.steps} done). 3 short questions after each step.`));
+    UI.say(pr.tries <= 0 ? T(`मग 🎯 धड्याचा सराव (10 प्रश्न, उकलीसह). ${GATE}% आले की टेस्ट उघडेल.`, `Then 🎯 lesson practice (10 questions, with solutions). At ${GATE}% the test opens.`)
+      : T(`सरावात आतापर्यंत सर्वोत्तम ${Math.round(pr.best)}%. ${GATE}% आले की (किंवा ${GATE_TRIES} सरावांनंतर) टेस्ट उघडेल.`, `Best practice so far ${Math.round(pr.best)}%. The test opens at ${GATE}% (or after ${GATE_TRIES} practices).`));
+    UI.buttons([[T('📘 नोट्स उघडा', '📘 Open notes'), () => openNotes(sub, les)], [T('🎯 धड्याचा सराव (10)', '🎯 Lesson practice (10)'), () => startPaper(() => makeLessonPractice(sub, les))]]);
+    return false;
+  }
   async function start(sub, les, no, level = 0) {
     // the free days are over → the course page (the teacher says why)
     if (await window.APP?.isQuizLocked?.({ source: 'engine', batch: C.batch })) {
@@ -272,6 +348,7 @@ const DT_ENGINE = (() => {
       UI.say(T('आई-बाबांना सांगा: NKs Edu ची Test Series घेतली की सगळ्या tests उघडतील.', 'Ask your parents: take the NKs Edu Test Series to open all tests.'));
       return window.APP?.offerSubscribe?.();
     }
+    if (!(await gateOk(sub, les, no))) return;
     try {
       UI.say(T('test तयार करत आहे… ⏳', 'Making your test… ⏳'));
       const q = await makeTest(sub, les, no, level);
@@ -429,11 +506,13 @@ const DT_ENGINE = (() => {
   // ── 📄 practice papers: the exam's pattern, the same paper for every student of the class / medium that day ──
   const ymd = () => { const d = new Date(); return `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`; };
   function paperParts(k) {   // paper 1: first language + गणित; paper 2: the other language + बुद्धिमत्ता (the real 2026 papers)
+    // TET (owner 2026-12-06): the real paper is 150 (30 per subject) — the two practice papers together make one full paper
+    if (isTet()) return k === 1 ? [{ subject: 'बालमानसशास्त्र', count: 30 }, { subject: 'मराठी', count: 30 }, { subject: 'English', count: 15 }] : [{ subject: 'English', count: 15 }, { subject: 'गणित', count: 30 }, { subject: 'परिसर अभ्यास', count: 30 }];
     const eng = () => ({ subject: 'English', count: 25, lessons: subjectsOf(ENGINE.catalog(C.exam)[0]).find(s => s.subject === 'English')?.lessons.map(l => l.name) });
     if (k === 1) return [C.en ? eng() : { subject: 'मराठी', count: 25 }, { subject: 'गणित', count: 50 }];
     return [C.en ? { subject: 'मराठी', count: 25 } : eng(), { subject: 'बुद्धिमत्ता', count: 50 }];
   }
-  const paperLabel = k => (k === 1 ? T('मराठी + गणित', 'English + Maths') : T('इंग्रजी + बुद्धिमत्ता', 'Marathi + Intelligence'));
+  const paperLabel = k => (isTet() ? (k === 1 ? T('बालमानसशास्त्र + मराठी + English', 'CDP + Marathi + English') : T('English + गणित + परिसर अभ्यास', 'English + Maths + EVS')) : k === 1 ? T('मराठी + गणित', 'English + Maths') : T('इंग्रजी + बुद्धिमत्ता', 'Marathi + Intelligence'));
   async function config(fresh = false, maxAge = 3 * 3600_000) {
     const c = await DB.getSetting('dt_engine_cfg', null).catch(() => null);
     // 2026-12-04: the day packet's reply says when the settings change → no reading every few hours
@@ -475,8 +554,8 @@ const DT_ENGINE = (() => {
       quiz_id: id, title, batch: C.batch, subject, chapter, status: 'published', source: 'engine',
       timer_mode: 'per_question', timer_value: SEC, shuffle: false, version: 1, synced: true, created_at: now, updated_at: now,
       dt: { exam: C.exam, lang: C.lang, ...dt },
-      dt_intro: { title, start: T('▶ सुरू करा', '▶ Start'), text: T(`${qs.length} प्रश्न · ${qs.length * MARKS} गुण · प्रत्येक प्रश्नाला ${SEC} सेकंद\nपरीक्षेसारखे प्रश्न, सगळे धडे मिसळून.\nउत्तर दिले की लगेच उकल आणि युक्ती दिसेल.\nमध्येच थांबलात तरी चालेल — पुढच्या वेळी तिथून सुरू होईल.`, `${qs.length} questions · ${qs.length * MARKS} marks · ${SEC} seconds a question\nExam-style questions from all lessons.\nAfter each answer you see the solution and a trick.\nYou can stop any time — next time it goes on from there.`) },
-      questions: qs.map((q, n) => ({ q_id: `${id}-${n + 1}`, key: q.key || '', type: 'mcq', question: q.question, image: q.image || '', options: q.options, option_images: q.option_images, answer: q.answer, explanation: q.explanation + (q.sol_image ? '\n🖼 ' + q.sol_image : ''), marks: MARKS, ...(q.grp ? { grp: q.grp, tags: ['grp:' + q.grp] } : {}) })),
+      dt_intro: { title, start: T('▶ सुरू करा', '▶ Start'), text: T(`${qs.length} प्रश्न · ${qs.length * MARKS_OF()} गुण · प्रत्येक प्रश्नाला ${SEC} सेकंद\nपरीक्षेसारखे प्रश्न, सगळे धडे मिसळून.\nउत्तर दिले की लगेच उकल आणि युक्ती दिसेल.\nमध्येच थांबलात तरी चालेल — पुढच्या वेळी तिथून सुरू होईल.`, `${qs.length} questions · ${qs.length * MARKS_OF()} marks · ${SEC} seconds a question\nExam-style questions from all lessons.\nAfter each answer you see the solution and a trick.\nYou can stop any time — next time it goes on from there.`) },
+      questions: qs.map((q, n) => ({ q_id: `${id}-${n + 1}`, key: q.key || '', type: 'mcq', question: q.question, image: q.image || '', options: q.options, option_images: q.option_images, answer: q.answer, explanation: q.explanation + (q.sol_image ? '\n🖼 ' + q.sol_image : ''), marks: MARKS_OF(), ...(q.grp ? { grp: q.grp, tags: ['grp:' + q.grp] } : {}) })),
     };
     await DB.saveQuiz(quiz, { queueOnFailure: false });
     return quiz;
@@ -845,7 +924,9 @@ const DT_ENGINE = (() => {
   async function ask(what, ui) {
     if (ui) { UI = ui; if (ui.name != null) NM = esc(String(ui.name || '').trim()); }
     if (!C || !UI) return;
-    if (what && what.practice) return pickKind(what.practice.sub, what.practice.les);   // 🎯 सराव from the course page
+    if (what && what.practice) return noteOf(what.practice.les) ? startPaper(() => makeLessonPractice(what.practice.sub, what.practice.les)) : pickKind(what.practice.sub, what.practice.les);   // 🎯 सराव from the course page (a lesson with notes: the lesson practice)
+    if (what && what.notes) return openNotes(what.notes.sub, what.notes.les);   // 📘 नोट्स from the course page
+    if (what === 'review') return runTask('review');
     if (what === 'plan') return planFlow();   // 🗓️ Study Plan (on the phone)
     if (['resume', 'kind', 'teacher', 'series', 'done'].includes(what) || (what === 'lesson' && _hasLessonTask)) return runTask(what);
     if (['paper', 'weekly', 'maha'].includes(what) && (await todayTasks(await API.getStudentProfile().catch(() => null))).some(x => x.k === what && !x.off)) return runTask(what);
@@ -969,6 +1050,9 @@ const DT_ENGINE = (() => {
     // 📚 today's lesson
     const nl = await nextLesson(at, qzOf);
     const lessonToday = todayAt.some(a => { const q = qzOf.get(a.quiz_id); return q?.dt && !q.dt.kind; });
+    if (nl && noteOf(nl.lesson)) { const nr = await notesRead(nl.lesson); if (nr && !nr.done) nl.notes = nr; }
+    const due = isTet() ? await reviewDue().catch(() => []) : [];
+    if (due.length) L.push({ k: 'review', cls: 'wk-prac', tag: T('🔁 आजची उजळणी', "🔁 Today's review"), sub: T(`${due.length} चुकलेले प्रकार`, `${due.length} kinds you got wrong`), meta: T('1, 3, 7, 14, 30 दिवसांनी परत', 'Back after 1, 3, 7, 14, 30 days'), btn: T('🔁 उजळणी करा', '🔁 Review'), due });
     if (nl) L.push({ k: 'lesson', cls: 'wk-prac', tag: T('📚 आजचा धडा', "📚 Today's lesson"), sub: E.testName(nl.lesson, nl.no, nl.no - 1, C.en ? 'en' : 'mr'), meta: `${esc(subName(nl.subject))} · ${esc(subName(nl.lesson))}`, btn: T('▶ सुरू करा', '▶ Start'), say: T(`${nmC()}चला, ${nl.no === 1 ? 'नवा धडा' : 'पुढची test'} देऊया.`, `${nmC()}let's take the ${nl.no === 1 ? 'new lesson' : 'next test'}.`), alt: true, nl, done: lessonToday });
     // 🎯 the weak kind of the last lesson test (not practised today)
     const lastA = at.find(a => { const q = qzOf.get(a.quiz_id); return q?.dt && !q.dt.kind; });
@@ -980,7 +1064,7 @@ const DT_ENGINE = (() => {
     const p = (await config(false, 600_000)).practice?.[C.exam], day = ymd(), done = new Set(at.map(a => a.quiz_id));
     const pLeft = p?.on ? Array.from({ length: p.per_day }, (_, i) => i + 1).filter(i => !done.has(`dt-${C.exam}-${C.lang}-p-${day}-${i}`)) : [];
     const nP = paperParts(1).reduce((a, x) => a + x.count, 0);
-    if (pLeft.length) L.push({ k: 'paper', cls: 'wk-prac', tag: T('📄 आजचा सराव पेपर', "📄 Today's practice paper"), sub: T(`पेपर ${pLeft[0]} — आज ${pLeft.length} बाकी`, `Paper ${pLeft[0]} — ${pLeft.length} left today`), meta: T(`परीक्षेसारखा · ${nP} प्रश्न · ${nP * MARKS} गुण`, `Exam-style · ${nP} questions · ${nP * MARKS} marks`), btn: T('▶ पेपर सोडवा', '▶ Solve the paper'), i: pLeft[0], day });
+    if (pLeft.length) L.push({ k: 'paper', cls: 'wk-prac', tag: T('📄 आजचा सराव पेपर', "📄 Today's practice paper"), sub: T(`पेपर ${pLeft[0]} — आज ${pLeft.length} बाकी`, `Paper ${pLeft[0]} — ${pLeft.length} left today`), meta: T(`परीक्षेसारखा · ${nP} प्रश्न · ${nP * MARKS_OF()} गुण`, `Exam-style · ${nP} questions · ${nP * MARKS_OF()} marks`), btn: T('▶ पेपर सोडवा', '▶ Solve the paper'), i: pLeft[0], day });
     else later.push({ k: 'paper', cls: 'wk-prac', tag: T('📄 रोजचा सराव पेपर', '📄 Daily practice paper'), sub: p?.on ? T('आजचे झाले ✓', 'Done today ✓') : T('अजून सुरू नाही', 'Not started yet'), meta: p?.on ? T('उद्या नवे पेपर', 'New papers tomorrow') : T('सुरू झाले की इथे येतील', 'They will come here'), btn: T('📂 सोडवलेले पेपर', '📂 Papers done'), off: true });
     // 🗓️ the weekly test
     const seenL = new Set(), lessons = [];
@@ -1025,7 +1109,8 @@ const DT_ENGINE = (() => {
     if (!t) return;
     if (k === 'maha') return t.ev ? window.WEEKLY?.start?.(t.ev) : openPlace('maha');
     if (k === 'resume') return UI.open(t.quiz);
-    if (k === 'lesson') return start(t.nl.subject, t.nl.lesson, t.nl.no);
+    if (k === 'lesson') return t.nl.notes ? openNotes(t.nl.subject, t.nl.lesson) : start(t.nl.subject, t.nl.lesson, t.nl.no);
+    if (k === 'review') return startPaper(() => makeReview(t.due));
     if (k === 'kind') return startPaper(() => makeKind(t.d.subject, t.d.lesson, t.wk.key, Math.min(2, t.d.level || 0)));
     if (k === 'paper') return t.off ? (/✓/.test(t.sub) ? openPlace('paper') : ask('paper')) : startPaper(() => makePaper(t.day, t.i));
     if (k === 'weekly') return t.off ? ask('weekly') : startPaper(() => makeWeekly(t.w, t.five));
@@ -1095,6 +1180,6 @@ const DT_ENGINE = (() => {
     window.open(PLAY, '_blank');
   }
 
-  return { examOf, langOf, context, active, chat, afterChat, greetLine, ask, homeCards, stripCards, replaceQ, todayTasks, runTask, rate, speak, hush, initVoice, toggleVoice, isVoiceOn: () => voiceOn, makeTest, makePaper, makeWeekly, makeKind, kindStats, weakKinds, lessonState, lessonOf, chapterFacts, restoreHistory, guestTests, newLessonTest, planGet, planProgress, planShort, openPlace, hasPapers, keepMaha, courseCard, addLessonChapters, ensureLessonTests, _mrSpeak: mrSpeak };
+  return { examOf, langOf, context, active, chat, afterChat, greetLine, ask, openNotes, notesRead, reviewDue, homeCards, stripCards, replaceQ, todayTasks, runTask, rate, speak, hush, initVoice, toggleVoice, isVoiceOn: () => voiceOn, makeTest, makePaper, makeWeekly, makeKind, kindStats, weakKinds, lessonState, lessonOf, chapterFacts, restoreHistory, guestTests, newLessonTest, planGet, planProgress, planShort, openPlace, hasPapers, keepMaha, courseCard, addLessonChapters, ensureLessonTests, _mrSpeak: mrSpeak };
 })();
 window.DT_ENGINE = DT_ENGINE;

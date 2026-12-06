@@ -2876,6 +2876,7 @@ const APP = (() => {
       UI.renderChapterHub({
         chapter,
         exam: window.COURSE_CARD?.kindOf?.({ name: batchName }) === 'exam',
+        engineNotes: (() => { const k = window.ENGINE_APP?.keyOf?.(batchName) || ''; return !!k && (/^tet/.test(k) || !!window.ENGINE?.notes?.list?.(API.engineExamOf?.(k))?.some(s => s.lessons.some(l => l.has))); })(),
         onTest: () => {
           showScreen('test-list');
           const titleEl = $('test-list-title');
@@ -2887,7 +2888,9 @@ const APP = (() => {
             ..._homeQuizHandlers(batchName, subject, chapter),
           });
         },
-        onNotes: () => {
+        onNotes: async () => {
+          // an engine course with notes (TET): the engine's notes with the Digital Teacher's steps
+          if (window.ENGINE_APP?.owns?.(batchName) && await ENGINE_APP.notes(batchName, subject, chapter).catch(() => false)) return;
           showScreen('notes');
           window.NOTES_VIEWER?.openChapter?.(batchName, subject, chapter);
         },

@@ -11,7 +11,7 @@
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
   // the course type: set in Admin, or guessed from the name (exam-prep names), else a regular class
-  const EXAM_RX = /nmms|scholar|शिष्यवृत्ती|navodaya|नवोदय|olymp|ntse|\bmts\b|exam|परीक्षा|police|पोलीस|भरती|\btet\b|competitive|स्पर्धा/i;
+  const EXAM_RX = /nmms|scholar|शिष्यवृत्ती|navodaya|नवोदय|olymp|ntse|\bmts\b|exam|परीक्षा|police|पोलीस|भरती|\b(maha)?tet\b|टीईटी|competitive|स्पर्धा/i;
   function kindOf(c) {
     if (c && (c.kind === 'exam' || c.kind === 'regular')) return c.kind;
     return EXAM_RX.test(`${c?.name || ''} ${c?.standard || ''}`) ? 'exam' : 'regular';

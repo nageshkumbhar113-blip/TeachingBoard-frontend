@@ -879,7 +879,7 @@ const UI = (() => {
   // <button> elements, so keyboard/TV D-pad support (Tab + Enter) works
   // automatically, no extra remote-nav wiring needed here.
 
-  function renderChapterHub({ chapter = '', onTest = null, onNotes = null, onExercise = null, onPractice = null, onPaper = null, exam = false } = {}) {
+  function renderChapterHub({ chapter = '', onTest = null, onNotes = null, onExercise = null, onPractice = null, onPaper = null, exam = false, engineNotes = false } = {}) {
     const grid  = $('chapter-hub-grid');
     const title = $('chapter-hub-title');
     if (!grid) return;
@@ -890,6 +890,8 @@ const UI = (() => {
     const options = [
       { icon: '📝', label: 'Test',     meta: 'चाचणी द्या',        handler: onTest },
       // a competitive-exam class (शिष्यवृत्ती, NMMS …): no Notes / Exercise — they are for the regular classes (owner 2026-12-04)
+      // an engine course with notes (TET, owner 2026-12-06): 📘 the lesson's notes with the teacher's steps
+      ...(exam && engineNotes ? [{ icon: '📘', label: 'Notes', meta: T('पायरी-पायरीने · समजले का? · सराव', 'Step by step · quick check · practice'), handler: onNotes }] : []),
       ...(exam ? [] : [{ icon: '📓', label: 'Notes',    meta: 'वाचन साहित्य',       handler: onNotes },
                        { icon: '📄', label: 'Exercise', meta: 'सराव प्रश्न',        handler: onExercise }]),
       // 4थी / 7वी: सराव पेपर · साप्ताहिक test · महा-Test (owner 2026-12-04)

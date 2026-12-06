@@ -40,6 +40,7 @@ const CORE_ASSETS = [
   './core/quoteBank.js',
   './student-app/engineLoader.js',
   './student-app/dtEngine.js',
+  './student-app/dtNotes.js',
   './student-app/engineApp.js',
   './core/engineTestView.js',
   './core/paperPdf.js',

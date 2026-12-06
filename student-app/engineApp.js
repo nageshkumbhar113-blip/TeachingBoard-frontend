@@ -40,6 +40,14 @@ const ENGINE_APP = (() => {
     return window.DIGITAL_TEACHER?.ask?.({ practice: x }, `🎯 ${chapter} — सराव`);
   }
 
+  // 📘 नोट्स: a lesson with engine notes opens them with the Digital Teacher (note → समजले का → सराव → टेस्ट); else false
+  async function notes(batch, subject, chapter) {
+    const x = await window.DT_ENGINE?.lessonOf?.(batch, subject, chapter).catch(() => null);
+    if (!x || !window.ENGINE?.notes?.get?.(API.engineExamOf?.(keyOf(batch)) || '', x.les)) return false;
+    window.DIGITAL_TEACHER?.ask?.({ notes: x }, `📘 ${chapter} — नोट्स`);
+    return true;
+  }
+
   // 🔍 Home search: the course's lessons (names on the phone), every word of the query must match
   async function searchLessons(q) {
     const batch = (_profile?.assigned_batches || [])[0] || ''; if (!owns(batch)) return [];
@@ -80,6 +88,6 @@ const ENGINE_APP = (() => {
   }
 
   document.addEventListener('DOMContentLoaded', () => { setTimeout(refreshProfile, 1500); });
-  return { owns, keyOf, isEngineStudent, isEnglish, t, refreshProfile, chapterFacts, practice, searchLessons, questionsOf, applyTabs };
+  return { owns, keyOf, isEngineStudent, isEnglish, t, refreshProfile, chapterFacts, practice, notes, searchLessons, questionsOf, applyTabs };
 })();
 window.ENGINE_APP = ENGINE_APP;
