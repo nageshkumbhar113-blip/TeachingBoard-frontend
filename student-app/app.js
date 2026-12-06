@@ -2408,7 +2408,7 @@ const APP = (() => {
     await QUOTE_BANK.loadStock();
     const en = window.DT_ENGINE?.langOf?.(b) === 'en';
     return QUOTE_BANK.today({ en, n: 3, seed: p.student_code }).map((q, i) => ({
-      banner_id: `quote-${i}`, title: (q.kind === 's' || q.kind === 'f' ? q.icon + ' ' : '') + q.text, subtitle: q.by ? (q.kind === 's' ? '— ' : '') + q.by : '',
+      banner_id: `quote-${i}`, title: (q.kind === 's' || q.kind === 'f' ? q.icon + ' ' : '') + q.text, subtitle: q.by && q.kind === 's' ? '— ' + q.by : '',   // a fact already names its person
       linkType: 'none', linkValue: '', isDefault: true, quote: true }));
   }
   const _withQuotes = (list, quotes, qs) => (qs ? [...(_forMedium(list) || []), ...qs] : _withDefaultBannerFallback(list, quotes));

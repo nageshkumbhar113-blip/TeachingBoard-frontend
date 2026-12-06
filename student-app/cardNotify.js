@@ -113,7 +113,7 @@ const CARD_NOTIFY = (() => {
     const pr = await window.DT_ENGINE?.planProgress?.().catch(() => null);
     // 💬 the day's thought (core/quoteBank.js) under it, when short
     const q1 = (() => { try { return window.QUOTE_BANK?.today({ en, n: 1, seed: p.student_code + '|card', at: when })[0]; } catch { return null; } })();
-    const thought = q1 && q1.text.length <= 110 ? `\n💬 ${q1.text}` : '';
+    const thought = q1 && q1.text.length <= 110 ? `\n${/^\p{Extended_Pictographic}/u.test(q1.text) ? '' : '💬 '}${q1.text}` : '';
     const goal = pr ? T(`आजचं लक्ष्य ${pr.perDay} tests · परीक्षेला ${pr.examDays} दिवस.`, `Today's target ${pr.perDay} tests · ${pr.examDays} days to the exam.`) : '';
     return { at: when, title: streak >= 2 ? T(`🔥 ${name}, सलग ${streak} दिवस!`, `🔥 ${name}, ${streak} days in a row!`) : T(`📚 ${name}, आजचा धडा बाकी`, `📚 ${name}, today's lesson is waiting`),
       body: (goal || T('आजचा धडा बाकी आहे. 10 मिनिटे दे!', "Today's lesson is waiting. Give it 10 minutes!")) + thought, image: streakCard(en, name, streak), action: 'test', actionLabel: T('▶ आत्ता test', '▶ Test now') };
