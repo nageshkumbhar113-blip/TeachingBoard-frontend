@@ -5652,4 +5652,6 @@ body.mode-board .bottom-nav #bnav-mode { color: var(--accent, #f0883e); }
   #batch-grid .cc-rail span { -webkit-line-clamp: 3; }
   #batch-grid .cc-meta { font-size: clamp(11px, 4.2cqi, 15px); }
   #batch-grid .cc-type { font-size: clamp(10px, 3.8cqi, 14px); }
+  /* the course's name under the wide card: big and bold like the card (owner 2026-12-06) */
+  #batch-grid .batch-name { font-family: var(--font-display, inherit); font-size: 1.18rem !important; font-weight: 800; line-height: 1.3; padding: 4px 6px 2px; }
 }
