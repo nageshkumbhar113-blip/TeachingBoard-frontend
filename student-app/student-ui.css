@@ -5640,3 +5640,16 @@ body.mode-board .bottom-nav #bnav-mode { color: var(--accent, #f0883e); }
 .onboarding-screen.admit-theme #ob-wa-help { margin-top: 0 !important; padding: 2px; font-size: .78rem; }
 .onboarding-screen.admit-theme .ob-tag { margin: 0; }
 .onboarding-screen.admit-theme .ob-free-btn { background: linear-gradient(90deg, #ff3d77, #ff8a1f, #ff3d77) !important; background-size: 200% 100% !important; }
+
+/* 💬 engine courses: the day's thoughts on Home (core/quoteBank.js) — longer lines, a smaller letter (owner 2026-12-06) */
+.home-banner.hb-quote .home-banner-title { font-size: 1.02rem; line-height: 1.38; display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
+.home-banner.hb-quote .home-banner-subtitle { font-style: italic; font-weight: 700; }
+/* the course cards on Home: one wide card per row on a phone, a little taller, so its moving lines can be read (owner 2026-12-06) */
+@media (max-width: 640px) {
+  #batch-grid { grid-template-columns: 1fr !important; }
+  #batch-grid .cc { aspect-ratio: 16 / 8.6; }
+  #batch-grid .cc-rail { font-size: clamp(15px, 7.2cqi, 28px); }
+  #batch-grid .cc-rail span { -webkit-line-clamp: 3; }
+  #batch-grid .cc-meta { font-size: clamp(11px, 4.2cqi, 15px); }
+  #batch-grid .cc-type { font-size: clamp(10px, 3.8cqi, 14px); }
+}

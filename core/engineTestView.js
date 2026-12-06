@@ -117,13 +117,13 @@ const ENGINE_TEST_VIEW = (() => {
     const price = p => [['monthly', '1 म'], ['quarterly', '3 म'], ['halfyearly', '6 म'], ['yearly', 'वर्ष']].filter(([k]) => p[k] > 0).map(([k, n]) => `${n} ₹${p[k]}`).join(' · ') || '⚠️ किंमत ठरवा (Pricing tab)';
     // owner 2026-12-06: the server makes the engine courses by itself (from the engine's course list); nothing to press here
     box.innerHTML = `<b>🎓 Engine courses</b> <span class="etv-note">engine चे courses server आपोआप बनवतो (नवा engine आला की नवा course पण). विषय व धडे engine मधून; नाव, किंमत, सूट, cover, चालू/बंद Admin च्या Classes / Pricing tab मधून.</span>
-      <div class="etv-row"><button type="button" class="etv-b" data-cact="ensure">🔄 Engine मधून आत्ता तपासा</button></div>` + d.list.map(c => `
+      <div class="etv-row"><button type="button" class="etv-b" data-cact="ensure">🔄 Engine मधून आत्ता तपासा</button>${window.QUOTE_STOCK ? ' <button type="button" class="etv-b" data-cact="quotes">💬 सुविचार (Home banner)</button>' : ''}</div>` + d.list.map(c => `
       <div class="etv-row" data-ckey="${esc(c.key)}" style="border-top:1px solid #8883;padding-top:6px">
         <span style="flex:1 1 220px"><b>${esc(c.key)}</b> · ${c.exam === '4' ? '4थी' : '7वी'} · ${c.lang === 'en' ? 'English' : c.lang === 'semi' ? 'सेमी' : 'मराठी'} माध्यम<br>
         ${c.linked ? `✅ <b>${esc(c.linked.name)}</b>${c.linked.active ? '' : ' (बंद)'} · ${esc(price(c.linked.prices))} · ${c.linked.subjects.map(s => `${esc(s.name)} ${s.chapters}`).join(', ')}` : '<span class="etv-note">⏳ server पुढच्या start ला बनवेल (किंवा "आत्ता तपासा")</span>'}</span>
       </div>`).join('') + `<p class="etv-note" id="etv-cmsg">${esc(CS.msg)}</p>`;
     box.onclick = async e => {
-      const a = e.target.dataset.cact; if (a !== 'ensure') return; e.stopPropagation();
+      const a = e.target.dataset.cact; if (a === 'quotes') { window.QUOTE_STOCK?.open(); return; } if (a !== 'ensure') return; e.stopPropagation();
       e.target.disabled = true;
       try {
         const r = await API.engineCoursesEnsure();

@@ -24,7 +24,7 @@ const CARD_NOTIFY = (() => {
       c.fillStyle = 'rgba(255,255,255,.12)'; c.beginPath(); c.arc(W - 70, 60, 130, 0, 7); c.fill();
       if (hrs) { c.fillStyle = '#ffd34d'; round(c, 32, 30, 250, 48, 24); c.fill(); c.fillStyle = '#3b1d00'; c.font = "800 26px 'Mukta', sans-serif"; c.fillText(en ? `⏳ ${hrs} hours left` : `⏳ ${hrs} तास बाकी`, 52, 63); }
       c.fillStyle = '#fff'; c.font = DF; c.fillText('🎯 NKs Edu Test Series', 32, 140);
-      c.font = BF; c.fillStyle = 'rgba(255,255,255,.9)'; c.fillText(en ? 'All tests · papers · solutions · महा-Test' : 'सगळ्या tests · सराव पेपर · उकली · महा-Test', 32, 182);
+      c.font = BF; c.fillStyle = 'rgba(255,255,255,.9)'; c.fillText(en ? 'All tests · papers · solutions · Maha-Test' : 'सगळ्या tests · सराव पेपर · उकली · महा-Test', 32, 182);
       if (price) {
         let x = 32;
         if (now && now < price) { c.font = "700 34px 'Mukta', sans-serif"; c.fillStyle = 'rgba(255,255,255,.7)'; const old = `₹${price}`; c.fillText(old, x, 262); const w = c.measureText(old).width; c.fillRect(x, 250, w, 4); x += w + 16; }
@@ -43,11 +43,22 @@ const CARD_NOTIFY = (() => {
       const k = Math.min(7, Math.max(n, 1)); for (let i = 0; i < 7; i++) { c.fillStyle = i < k ? '#ffd34d' : 'rgba(255,255,255,.25)'; c.beginPath(); c.arc(220 + i * 70, 262, 26, 0, 7); c.fill(); }
     });
   }
+  // ⏳ the plan ends soon (owner 2026-12-06: its own picture, not the lesson card)
+  function planCard(en, name, left) {
+    return draw((c, W, H) => {
+      const g = c.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#9a3412'); g.addColorStop(1, '#f59e0b'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+      c.fillStyle = 'rgba(255,255,255,.12)'; c.beginPath(); c.arc(W - 80, 70, 140, 0, 7); c.fill();
+      c.font = '120px sans-serif'; c.fillText('⏳', 40, 200);
+      c.fillStyle = '#fff'; c.font = DF; c.fillText(left ? (en ? `Plan ends in ${left} day${left > 1 ? 's' : ''}` : `plan ${left} दिवसांत संपतो`) : (en ? 'Plan ends today' : 'plan आज संपतो'), 200, 120);
+      c.font = BF; c.fillStyle = 'rgba(255,255,255,.92)'; c.fillText(en ? `${name}, keep your study going` : `${name}, अभ्यास थांबू देऊ नकोस`, 200, 168);
+      c.fillStyle = '#fff'; round(c, 200, 214, 300, 60, 30); c.fill(); c.fillStyle = '#9a3412'; c.font = "800 30px 'Baloo 2', sans-serif"; c.fillText(en ? '💳 Renew' : '💳 पुढे चालू ठेवा', 226, 254);
+    });
+  }
   function mahaCard(en, when) {
     return draw((c, W, H) => {
       const g = c.createLinearGradient(0, H, W, 0); g.addColorStop(0, '#1e1b4b'); g.addColorStop(1, '#7c3aed'); c.fillStyle = g; c.fillRect(0, 0, W, H);
       c.font = '120px sans-serif'; c.fillText('🏆', 40, 200);
-      c.fillStyle = '#fff'; c.font = DF; c.fillText(en ? 'महा-Test tomorrow' : 'उद्या महा-Test', 200, 120);
+      c.fillStyle = '#fff'; c.font = DF; c.fillText(en ? 'Maha-Test tomorrow' : 'उद्या महा-Test', 200, 120);
       c.font = BF; c.fillStyle = 'rgba(255,255,255,.9)'; c.fillText(when, 200, 168); c.fillText(en ? 'With the whole class · Rank' : 'सगळ्या class सोबत · Rank', 200, 208);
     });
   }
@@ -80,7 +91,7 @@ const CARD_NOTIFY = (() => {
     if (p.access_level !== 'free' && exp && left >= 0 && left <= 3) {
       const when = Date.now() < at(19, 0) ? at(19, 0) : at(19, 0, 1);
       return { at: when, title: T(`⏳ ${name}, plan ${left ? left + ' दिवसांत' : 'आज'} संपतो`, `⏳ ${name}, your plan ends ${left ? 'in ' + left + ' days' : 'today'}`),
-        body: T('अभ्यास थांबू नये — पुढचा plan घ्या. आई-बाबांना दाखव.', "Don't stop now — take the next plan. Show your parents."), image: streakCard(en, name, 0), action: 'buy', actionLabel: T('💳 पुढे चालू ठेवा', '💳 Renew') };
+        body: T('अभ्यास थांबू नये — पुढचा plan घ्या. आई-बाबांना दाखव.', "Don't stop now — take the next plan. Show your parents."), image: planCard(en, name, left), action: 'buy', actionLabel: T('💳 पुढे चालू ठेवा', '💳 Renew') };
     }
     // the महा-Test tomorrow → 7:30 pm today
     try {
@@ -100,9 +111,12 @@ const CARD_NOTIFY = (() => {
     const streak = doneToday ? n : n;   // the days in a row it would keep
     // 🗓️ the phone's Study Plan: today's target in the 5 pm card
     const pr = await window.DT_ENGINE?.planProgress?.().catch(() => null);
+    // 💬 the day's thought (core/quoteBank.js) under it, when short
+    const q1 = (() => { try { return window.QUOTE_BANK?.today({ en, n: 1, seed: p.student_code + '|card', at: when })[0]; } catch { return null; } })();
+    const thought = q1 && q1.text.length <= 110 ? `\n💬 ${q1.text}` : '';
     const goal = pr ? T(`आजचं लक्ष्य ${pr.perDay} tests · परीक्षेला ${pr.examDays} दिवस.`, `Today's target ${pr.perDay} tests · ${pr.examDays} days to the exam.`) : '';
     return { at: when, title: streak >= 2 ? T(`🔥 ${name}, सलग ${streak} दिवस!`, `🔥 ${name}, ${streak} days in a row!`) : T(`📚 ${name}, आजचा धडा बाकी`, `📚 ${name}, today's lesson is waiting`),
-      body: goal || T('आजचा धडा बाकी आहे. 10 मिनिटे दे!', "Today's lesson is waiting. Give it 10 minutes!"), image: streakCard(en, name, streak), action: 'test', actionLabel: T('▶ आत्ता test', '▶ Test now') };
+      body: (goal || T('आजचा धडा बाकी आहे. 10 मिनिटे दे!', "Today's lesson is waiting. Give it 10 minutes!")) + thought, image: streakCard(en, name, streak), action: 'test', actionLabel: T('▶ आत्ता test', '▶ Test now') };
   }
 
   async function plan() {
@@ -131,6 +145,6 @@ const CARD_NOTIFY = (() => {
     document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') plan(); });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
-  return { plan, next, _cards: { offerCard, streakCard, mahaCard } };
+  return { plan, next, _cards: { offerCard, streakCard, mahaCard, planCard } };
 })();
 window.CARD_NOTIFY = CARD_NOTIFY;

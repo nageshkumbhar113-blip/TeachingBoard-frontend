@@ -1,4 +1,4 @@
-const SW_VERSION = 'v352';
+const SW_VERSION = 'v353';
 const CACHE_PREFIX = 'nkseduorbit';
 const LEGACY_CACHE_PREFIX = 'teachingboard';
 const STATIC_CACHE = `${CACHE_PREFIX}-static-${SW_VERSION}`;
@@ -37,6 +37,7 @@ const CORE_ASSETS = [
   './core/sync.js',
   './core/qbank.js',
   './core/engineStock.js',
+  './core/quoteBank.js',
   './student-app/engineLoader.js',
   './student-app/dtEngine.js',
   './student-app/engineApp.js',
@@ -111,6 +112,7 @@ const CORE_ASSETS = [
   './admin-app/sch7En.js',
   './admin-app/schFig.js',
   './admin-app/schStock.js',
+  './admin-app/quoteStock.js',
   './admin-app/qReportsAdmin.js',
   './admin-app/figureImport.js',
   './admin-app/testBuilder.js',

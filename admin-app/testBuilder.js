@@ -114,7 +114,7 @@ const TEST_BUILDER = (() => {
     $('tb-body').innerHTML = `
       <div class="tb-form">
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="tb-step-label" style="flex:1;margin:0">📋 Quiz Details</p>
-          ${window.SCHSTOCK ? '<button type="button" class="admin-btn-secondary" id="tb-open-stock" title="शिष्यवृत्ती मराठी / English चा साठा (4थी / 7वी) — थेट उघडा">📚 शिष्यवृत्ती साठा</button>' : ''}</div>
+          ${window.SCHSTOCK ? '<button type="button" class="admin-btn-secondary" id="tb-open-stock" title="शिष्यवृत्ती मराठी / English चा साठा (4थी / 7वी) — थेट उघडा">📚 शिष्यवृत्ती साठा</button>' : ''}${window.QUOTE_STOCK ? ' <button type="button" class="admin-btn-secondary" id="tb-open-quotes" title="विद्यार्थ्यांच्या Home वरचे रोजचे सुविचार">💬 सुविचार</button>' : ''}</div>
         <div class="tb-form-grid">
           <div class="tb-field">
             <label>Quiz Title *</label>
@@ -242,6 +242,7 @@ const TEST_BUILDER = (() => {
     $('tb-add-section').addEventListener('click', _addSection);
     $('tb-save-draft').addEventListener('click', () => _saveQuiz('draft'));
     $('tb-open-stock')?.addEventListener('click', () => window.SCHSTOCK.open({}));
+    $('tb-open-quotes')?.addEventListener('click', () => window.QUOTE_STOCK.open());
     $('tb-batch')?.addEventListener('change', () => _refreshQuizTopicSelectors());
     $('tb-subject')?.addEventListener('change', () => _refreshQuizTopicSelectors({
       subjectValue: $('tb-subject')?.value || '',

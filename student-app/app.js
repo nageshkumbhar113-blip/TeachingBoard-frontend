@@ -2359,7 +2359,7 @@ const APP = (() => {
       }
       const gradClass = _BANNER_GRADIENT_CLASSES[i % _BANNER_GRADIENT_CLASSES.length];
       const bgAttr = b.imageUrl ? ` style="background-image:url('${_escBanner((window.IMAGE_CACHE ? IMAGE_CACHE.lightUrl(b.imageUrl) : b.imageUrl))}')"` : '';
-      return `<div class="home-banner ${gradClass}" data-idx="${i}"${bgAttr} role="button" tabindex="0">
+      return `<div class="home-banner ${gradClass}${b.quote ? ' hb-quote' : ''}" data-idx="${i}"${bgAttr} role="button" tabindex="0">
         <div class="home-banner-title">${_escBanner(b.title)}</div>
         ${b.subtitle ? `<div class="home-banner-subtitle">${_escBanner(b.subtitle)}</div>` : ''}
       </div>`;
@@ -2398,12 +2398,28 @@ const APP = (() => {
   // the महा-Test card fetched new results -> refresh the toppers slides
   window.addEventListener('weekly-toppers', () => { if ($('home-banners-track')) _renderHomeBanners(_baseBanners); });
 
+  // 💬 engine courses (4थी / 7वी …, owner 2026-12-06): today's 3 thoughts from the phone's own bank
+  // (core/quoteBank.js: 600 lines + the Admin's 💬 सुविचार साठा) after the Admin's banners — new every day, no server
+  async function _quoteSlides() {
+    if (!window.QUOTE_BANK) return null;
+    const p = await API.getStudentProfile?.().catch(() => null);
+    const b = (p?.assigned_batches || [])[0] || '';
+    if (!p?.student_code || !window.ENGINE_APP?.owns?.(b)) return null;   // 8वी NMMS etc.: as before
+    await QUOTE_BANK.loadStock();
+    const en = window.DT_ENGINE?.langOf?.(b) === 'en';
+    return QUOTE_BANK.today({ en, n: 3, seed: p.student_code }).map((q, i) => ({
+      banner_id: `quote-${i}`, title: (q.kind === 's' || q.kind === 'f' ? q.icon + ' ' : '') + q.text, subtitle: q.by ? (q.kind === 's' ? '— ' : '') + q.by : '',
+      linkType: 'none', linkValue: '', isDefault: true, quote: true }));
+  }
+  const _withQuotes = (list, quotes, qs) => (qs ? [...(_forMedium(list) || []), ...qs] : _withDefaultBannerFallback(list, quotes));
+
   async function _loadHomeBanners() {
-    const [cachedBanners, cachedQuotes] = await Promise.all([
+    const [cachedBanners, cachedQuotes, qs] = await Promise.all([
       DB.getSetting?.('home_banners_cache', []).catch(() => []),
       DB.getSetting?.('default_quotes_cache', []).catch(() => []),
+      _quoteSlides().catch(() => null),
     ]);
-    _renderHomeBanners(_withDefaultBannerFallback(cachedBanners, cachedQuotes));
+    _renderHomeBanners(_withQuotes(cachedBanners, cachedQuotes, qs));
     if (!navigator.onLine) return;
     try {
       const [freshBanners, freshQuotes] = await Promise.all([
@@ -2414,7 +2430,7 @@ const APP = (() => {
         DB.setSetting?.('home_banners_cache', freshBanners).catch(() => {}),
         DB.setSetting?.('default_quotes_cache', freshQuotes).catch(() => {}),
       ]);
-      _renderHomeBanners(_withDefaultBannerFallback(freshBanners, freshQuotes));
+      _renderHomeBanners(_withQuotes(freshBanners, freshQuotes, qs));
     } catch (_) {
       // Offline/expired/etc. — cached render above already stands.
     }

@@ -56,6 +56,7 @@
     const ekey = c?.engine_key || window.API?.engineKeyOf?.(c?.name);
     if (ekey) {
       L.push('♾️ Unlimited tests');
+      L.push(/-en$/.test(ekey) ? '♾️ Unlimited questions — new every time' : '♾️ Unlimited प्रश्न — दरवेळी नवे');
       // an English-medium course: its card in English (owner 2026-12-06: English medium never gets Marathi)
       if (/-en$/.test(ekey)) {
         if (nSub) L.push(`📚 ${nSub} subjects${f.chapters ? ` · ${f.chapters} lessons` : ''}${f.kinds ? ` · ${f.kinds} kinds` : ''}`);
