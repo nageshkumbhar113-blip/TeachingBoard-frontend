@@ -2439,7 +2439,7 @@
       [`⚡ n(n − 1) ÷ 2 = ${n} × ${n - 1} ÷ 2 = ${all}`, k ? `${all} − ${k} = ${a}` : `= ${a}`]); }];
   GA.ga_clockW = ['घड्याळ: शब्दांतील वेळ → कोन|Clock angle from time in words', R => {
     const q = R.ri(4, 47); if (q % 4 === 0) return null; const H = Math.floor(q / 4) % 12, M = q % 4 * 15, raw = Math.abs(30 * H - 5.5 * M), a = Math.min(raw, 360 - raw), [w, we] = hWord(q + 4 * 12);
-    return G(R, `${w} वाजता घड्याळातील तासकाटा व मिनिटकाटा यांमध्ये किती अंशाचा कोन होईल?`, `What is the angle between the hands at ${we}?`, `${a}°`, [`${360 - a}°`, `${a + 7.5}°`, `${Math.abs(30 * H - 6 * M)}°`, `${a - 15}°`].filter(x => x !== `${a}°`),
+    return G(R, `${w.replace(/ वाजता$/, "")} वाजता घड्याळातील तासकाटा व मिनिटकाटा यांमध्ये किती अंशाचा कोन होईल?`, `What is the angle between the hands at ${we}?`, `${a}°`, [`${360 - a}°`, `${a + 7.5}°`, `${Math.abs(30 * H - 6 * M)}°`, `${a - 15}°`].filter(x => x !== `${a}°`),
       [`${w} = ${H || 12}:${String(M).padStart(2, '0')}|${we} = ${H || 12}:${String(M).padStart(2, '0')}`, `⚡ 30 × ${H} − 5.5 × ${M} → ${raw}° → लहान कोन ${a}°|⚡ 30H − 5.5M → ${raw}° → ${a}°`]); }];
   GA.ga_rightCnt = ['काटकोन किती वेळा होतो|How many right angles in a time span', R => {
     const cnt = (h1, h2) => { let c = 0; for (let h = h1; h < h2; h++) for (const t of [90, -90, 270, -270]) { const M = (30 * (h % 12) - t) / 5.5; if (M >= 0 && M < 60) c++; } return c; };

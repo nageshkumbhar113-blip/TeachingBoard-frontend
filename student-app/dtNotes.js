@@ -23,7 +23,7 @@ const DT_NOTES = (() => {
 #dtn .nv-step.dtn-read>summary .nv-sn{background:#1f9d55}#dtn .nv-step.dtn-read>summary .nv-sn::after{content:'✓';position:absolute}
 #dtn .dtn-chk{margin:10px 0;padding:10px;border-radius:10px;background:#eef3ff}#dtn .dtn-q{margin:8px 0}#dtn .dtn-q p{margin:0 0 6px;white-space:pre-line}
 #dtn .dtn-o{display:block;width:100%;text-align:left;margin:4px 0;padding:8px 10px;border-radius:8px;border:1px solid rgba(0,0,0,.12);background:#fff;font:inherit}
-#dtn .dtn-o.ok{background:#dff5e7;border-color:#1f9d55}#dtn .dtn-o.no{background:#fde3e3;border-color:#d64545}#dtn .dtn-why{font-size:13px;color:#2b4a2f;margin-top:4px;white-space:pre-line}
+#dtn .dtn-o.ok{background:#dff5e7;border-color:#1f9d55}#dtn .dtn-o.no{background:#fde3e3;border-color:#d64545}#dtn .dtn-why{font-size:13px;color:#2b4a2f;margin-top:4px}
 @media (prefers-color-scheme:dark){#dtn{--nv-bg:#11151c;color:#e8ebf1}#dtn .dtn-chk{background:#1c2540}#dtn .dtn-o{background:#1f2530;color:inherit}#dtn .dtn-o.ok{background:#173226}#dtn .dtn-o.no{background:#3a1d1d}#dtn .dtn-why{color:#bfe3c9}}`;
 
   function close() { if (!O) return; O.el.remove(); O = null; try { window.DT_ENGINE?.hush?.(); } catch { /* no voice */ } }
@@ -51,7 +51,9 @@ const DT_NOTES = (() => {
       const qd = b.closest('.dtn-q'); if (qd.dataset.done) return; qd.dataset.done = 1;
       const q = qs[+qd.dataset.i], ok = b.dataset.k === q.answer; if (ok) right++; done++;
       b.classList.add(ok ? 'ok' : 'no'); qd.querySelector(`.dtn-o[data-k="${q.answer}"]`).classList.add('ok');
-      const why = qd.querySelector('.dtn-why'); why.hidden = false; why.textContent = (ok ? '✓ ' : '✗ ') + String(q.explanation || '').split('\n').slice(0, 4).join('\n');
+      const why = qd.querySelector('.dtn-why'); why.hidden = false;
+      const lines = String(q.explanation || '').split('\n').map(x => x.trim()).filter(x => x && !/^(उत्तर|Answer)\s*:/.test(x)).slice(0, 10);
+      why.innerHTML = `<b>${ok ? O.T('✓ बरोबर!', '✓ Right!') : O.T('✗ बरोबर उत्तर: ', '✗ Right answer: ') + esc(q.answer + ') ' + q.options[q.answer])}</b><br>` + lines.map(x => esc(x).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')).join('<br>');
       if (done === qs.length) {
         const good = right >= Math.ceil(qs.length * 2 / 3), next = O.el.querySelector(`.nv-step[data-step="${n + 1}"]`);
         host.querySelector('.dtn-res').innerHTML = `<p><b>${O.T(`${qs.length} पैकी ${right} बरोबर`, `${right} of ${qs.length} right`)}</b> — ${good ? O.T('छान! पुढची पायरी.', 'Well done! Next step.') : O.T('ही पायरी पुन्हा एकदा वाचूया, मग पुढे.', 'Read this step once more, then move on.')}</p>${next ? `<button type="button" class="nv-done dtn-next" data-next="${n + 1}">${O.T('पुढची पायरी ▶', 'Next step ▶')}</button>` : ''}`;
