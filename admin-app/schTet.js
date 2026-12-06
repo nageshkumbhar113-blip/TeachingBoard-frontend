@@ -421,7 +421,8 @@
   ];
 
   // ── the forms ──
-  const pool = (lesson, cat) => REL.filter(r => r[0] === lesson && r[1] === cat);
+  const enOk = x => String(x).includes('|') || !/[ऀ-ॿ]/.test(x);   // a Marathi-only row (e.g. fresh साठा) never shows in English
+  const pool = (lesson, cat) => REL.filter(r => r[0] === lesson && r[1] === cat && (S.lang !== 'en' || (enOk(r[2]) && enOk(r[3]))));
   const lefts = rows => [...new Set(rows.map(r => r[2]))];
   const rightsOf = (rows, l) => rows.filter(r => r[2] === l).map(r => r[3]);
   const catsOf = lesson => [...new Set(REL.filter(r => r[0] === lesson).map(r => r[1]))];
@@ -431,7 +432,7 @@
   function fWho(R, lesson) {
     const cat = pickCat(R, lesson, c => lefts(pool(lesson, c)).length >= 4); if (!cat) return null;
     const rows = pool(lesson, cat), row = R.pick(rows), ls = lefts(rows);
-    const a = L2(row[2]), w = ls.filter(l => l !== row[2]).map(L2);
+    const a = L2(row[2]), w = ls.filter(l => l !== row[2] && !rows.some(r => r[2] === l && r[3] === row[3])).map(L2);   // a left that also has this right is not a wrong option
     return q4(R, CAT[cat].who(L2(row[3])), a, w, [LNG(`${L2(row[3])} — ${a}`, `${L2(row[3])} — ${a}`)]);
   }
   // left → right
@@ -445,7 +446,7 @@
   function fNot(R, lesson) {
     const cat = pickCat(R, lesson, c => CAT[c].not && lefts(pool(lesson, c)).some(l => rightsOf(pool(lesson, c), l).length >= 3)); if (!cat) return null;
     const rows = pool(lesson, cat), l = R.pick(lefts(rows).filter(x => rightsOf(rows, x).length >= 3));
-    const own = R.shuffle(rightsOf(rows, l)).slice(0, 3).map(L2), other = R.pick(rows.filter(r => r[2] !== l));
+    const mine = new Set(rightsOf(rows, l)), own = R.shuffle([...mine]).slice(0, 3).map(L2), others = rows.filter(r => r[2] !== l && !mine.has(r[3])); if (!others.length) return null; const other = R.pick(others);
     const a = L2(other[3]), opts = R.shuffle([a, ...own]);
     return { q: CAT[cat].not(L2(l)), fig: '', sfig: '', options: { A: opts[0], B: opts[1], C: opts[2], D: opts[3] }, answer: OPT[opts.indexOf(a)],
       steps: [LNG(`"${a}" — हे ${L2(other[2])} यांच्याशी संबंधित आहे, ${L2(l)} यांच्याशी नाही.`, `"${a}" belongs to ${L2(other[2])}, not to ${L2(l)}.`)] };
@@ -455,6 +456,7 @@
     const cat = pickCat(R, lesson, c => lefts(pool(lesson, c)).length >= 4); if (!cat) return null;
     const rows = pool(lesson, cat), ls = R.shuffle(lefts(rows)).slice(0, 4);
     const rs = ls.map(l => R.pick(rightsOf(rows, l)));
+    if (rs.some((r, i) => ls.some((l, j) => j !== i && rightsOf(rows, l).includes(r)))) return null;   // a right that fits two lefts makes two matchings correct
     const ro = R.shuffle([0, 1, 2, 3]);                      // the order the rights are printed in
     const NUM = ['i', 'ii', 'iii', 'iv'], AB = LNG(['अ', 'ब', 'क', 'ड'], ['A', 'B', 'C', 'D']);
     const key = ls.map((_, i) => NUM[ro.indexOf(i)]);          // left i → the printed number of its right
@@ -2970,6 +2972,17 @@
   PG('ga_simp', 2013, 118, '(2 * * 4) × (1 * 8) या क्रियेचे उत्तर खालील पर्यायांपैकी काय असू शकेल ?', ['346536', '216432', '589436', '24942'], 1,
     ['एकक अंक: 4 × 8 = 32 → उत्तर 2 ने संपते|units: 4 × 8 → ends in 2', 'किमान 2004 × 108 = 2,16,432 व कमाल 2994 × 198 ≈ 5.9 लाख → 216432|range check → 216432'], null);
 
+  /* ═════════════ 7. बाहेरची माहिती: tetData.js (साठा, चालू घडामोडी, नोट्स) — owner 2026-12-06 ═════════════
+     हा code बदलत नाही; बदलते ती फक्त tetData.js (tools/engine-pack/tet-compile.cjs ने E:\TET PAPERS मधून बनते, pack मधून येते).
+     cats: नवे प्रश्न-साचे · rel/tf/pyq: नव्या ओळी · ca: चालू घडामोडी (फक्त मागील 18 महिने) · notes: नोट्सच्या recipe. */
+  const TD = root.SCH_TET_DATA || {};
+  const fill = (t, k, v) => String(t).split(`{${k}}`).join(v);
+  Object.entries(TD.cats || {}).forEach(([key, c]) => { if (CAT[key]) return; cat(key, r => c.who.map(t => fill(t, 'r', r)), l => c.what.map(t => fill(t, 'l', l)), c.not ? l => c.not.map(t => fill(t, 'l', l)) : null, c.head); });
+  (TD.rel || []).forEach(([les, c, l, r]) => { if (CAT[c] && !REL.some(x => x[0] === les && x[1] === c && x[2] === l && x[3] === r)) REL.push([les, c, l, r]); });
+  (TD.tf || []).forEach(t => TF.push(t));
+  (TD.pyq || []).forEach(p => { if (!PYQ.some(x => x[1] === p[1] && x[2] === p[2])) PYQ.push(p); });
+  cat('vca', r => [`"${r}" — याच्याशी संबंधित घटना कोणती?`, `"${r}" — which event is linked to this?`], l => [`"${l}" — ही घटना कोणाशी / कोणत्या संस्थेशी संबंधित आहे?`, `"${l}" — this event is linked to whom?`], null, ['घटना|Event', 'व्यक्ती / संस्था|Person / body']);
+  { const cut = new Date(Date.now() - 548 * 864e5).toISOString().slice(0, 10); (TD.ca || []).filter(([d]) => d >= cut).forEach(([, ev, who]) => REL.push(['ev_gk', 'vca', ev, who])); }
   let MRONLY = false;   // Marathi-subject kinds never speak English
   const def = (key, name, gen) => { T[key] = { name, gen: (R, L) => gen(R, L || 2) }; if (!MRONLY) S.EN_TYPES?.add(key); };
   S.EN_TYPES = S.EN_TYPES || new Set();
@@ -3011,5 +3024,5 @@
   S.GROUPS.tet1['बालमानसशास्त्र'] = cdp.map(([mr, keys]) => [mr, keys]);
   { const g = S.GROUPS.tet1; S.GROUPS.tet1 = Object.fromEntries(['मराठी', 'English', 'बालमानसशास्त्र', 'गणित', 'परिसर अभ्यास'].filter(k => g[k]).map(k => [k, g[k]]).concat(Object.entries(g).filter(([k]) => !['मराठी', 'English', 'बालमानसशास्त्र', 'गणित', 'परिसर अभ्यास'].includes(k)))); }   // paper order
   S.TET_NAME_EN = Object.assign(S.TET_NAME_EN || {}, { 'बालमानसशास्त्र': 'Child Development and Pedagogy', 'मराठी': 'Marathi', 'English': 'English', 'परिसर अभ्यास': 'Environmental Studies', 'गणित': 'Mathematics' }, Object.fromEntries([...cdp, ...mrl, ...enl, ...evl, ...gal].map(([mr, , en]) => [mr, en])));
-  S.TET = { REL, SEQ, CAT, TF, SPLIT, PYQ, LESSONS };   // for checks, the notes and the Admin's साठा later
+  S.TET = { REL, SEQ, CAT, TF, SPLIT, PYQ, LESSONS, NOTES: TD.notes || {}, DATA_V: TD.v || '' };   // for checks, the notes and the Admin's साठा later
 })(this);

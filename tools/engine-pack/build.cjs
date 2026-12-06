@@ -14,10 +14,12 @@ const FPDIR = path.join(__dirname, 'fp');
 
 (async () => {
   // 1) gates
-  if (!has('no-audit')) for (const [f, a] of [['audit.cjs', ['30']], ['sameval.cjs', []]]) {
+  // 0) TET data (notes, साठा, चालू घडामोडी) from E:\TET PAPERS → admin-app/tetData.js
+  console.log(execFileSync(process.execPath, [path.join(__dirname, 'tet-compile.cjs')], { encoding: 'utf8' }).trim());
+  if (!has('no-audit')) for (const [f, a] of [['audit.cjs', ['30']], ['sameval.cjs', []], ['tet-gate.cjs', ['--quick']]]) {
     process.stdout.write(`gate ${f} … `);
     try { const out = execFileSync(process.execPath, [path.join(__dirname, f), ...a], { encoding: 'utf8', maxBuffer: 64e6 }); console.log((out.match(/GATE: \w+/) || ['?'])[0]); }
-    catch (e) { console.log('FAIL'); console.log(String(e.stdout || '').split('\n').filter(l => /CRASH|SAME AS|GATE|not defined|empty|missing|undefined/.test(l)).slice(0, 20).join('\n')); process.exit(1); }
+    catch (e) { console.log('FAIL'); console.log(String(e.stdout || '').split('\n').filter(l => /CRASH|SAME AS|GATE|FAIL|not defined|empty|missing|undefined/.test(l)).slice(0, 20).join('\n')); process.exit(1); }
   }
   // 2) bundle
   const d = new Date(), day = `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
