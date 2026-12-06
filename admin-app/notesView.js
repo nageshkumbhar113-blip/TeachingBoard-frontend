@@ -1,0 +1,78 @@
+/* ════════════════════════════════════════
+   notesView.js — नोट्स ENGINE (owner 2026-12-06). Ships inside the engine pack, so the renderer itself can be
+   improved later without a new AAB. Same code in the student app, Admin, the website demo and the review page.
+   A note is a small "recipe" (SCH.TET.NOTES, from tetData.js). Three parts are filled LIVE on the phone:
+     • "संपूर्ण तक्ते" step  → rebuilt from the engine's fact tables (so साठा additions show at once)
+     • "⭐ जुने प्रश्न व उकल" → every PYQ of the lesson with its solving steps
+     • सराव buttons         → each focus row carries its kinds; the app opens ENGINE.kindPractice for them
+   API: ENGINE.notes.list(exam) · .get(exam, lessonName) · .html(note, {lang}) · .css · .stepKeys(note)
+   No storage here: the app keeps only "read step n of lesson x" in its own day packet.
+════════════════════════════════════════ */
+(function (root) {
+  'use strict';
+  const E = root.ENGINE, S = root.SCH; if (!E || !S || !S.TET) return;
+  const T = S.TET, mrOf = s => String(s).split('|')[0], enOf = s => { const p = String(s).split('|'); return p[1] === undefined ? p[0] : p[1]; };
+  const pick = (s, lang) => (s && typeof s === 'object' && !Array.isArray(s) ? (lang === 'en' ? s.en || s.mr : s.mr) : lang === 'en' ? enOf(s) : mrOf(s));
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/⭐\s?(\d{4}(?:,\s?\d{4})*)/g, '<span class="nv-yr">⭐ $1</span>');
+
+  function list(exam = 'tet1') {
+    const cat = E.catalog(exam)[0]; if (!cat) return [];
+    const RULES = { 'बालमानसशास्त्र': 'cdp_niyam', 'मराठी': 'mr_niyam', 'English': 'en_niyam', 'परिसर अभ्यास': 'ev_niyam', 'गणित': 'ga_niyam' };   // "प्रश्न कसे सोडवायचे" note of each subject
+    return cat.subjects.map(s => ({ subject: s.subject, rules: T.NOTES[RULES[s.subject]] ? RULES[s.subject] : null, lessons: s.lessons.map(l => ({ name: l.name, name_en: l.name_en, id: T.IDS[l.name], has: !!T.NOTES[T.IDS[l.name]] })) }));
+  }
+  function liveTables(id, lang) {
+    const by = {}; T.REL.filter(r => r[0] === id).forEach(r => { ((by[r[1]] ||= {})[pick(r[2], lang)] ||= []).push(pick(r[3], lang)); });
+    return Object.entries(by).map(([c, rows]) => { const h = ((T.CAT[c] || {}).head || ['', '']).map(x => pick(x, lang));
+      return { t: 'table', title: h.join(' → '), head: h, rows: Object.entries(rows).map(([a, b]) => [a, [...new Set(b)].join(' · ')]) }; });
+  }
+  function get(exam, lessonName, { lang = 'mr' } = {}) {
+    const id = T.IDS[lessonName] || lessonName, base = T.NOTES[id]; if (!base) return null;
+    const n = JSON.parse(JSON.stringify(base));
+    n.blocks = n.blocks.map(b => (b.more ? { ...b, blocks: liveTables(id, lang) } : b)).filter(b => !(b.more && !b.blocks.length));
+    const pyq = T.PYQ.filter(p => p[0] === id);
+    if (pyq.length) n.blocks.push({ t: 'step', auto: 'pyq', title: lang === 'en' ? '⭐ Past TET questions with solutions' : '⭐ जुने प्रश्न व उकल (मूळ TET)', goal: lang === 'en' ? `${pyq.length} questions` : `${pyq.length} प्रश्न`, min: Math.min(15, Math.ceil(pyq.length / 2)),
+      blocks: [{ t: 'pyqlist', items: pyq.map(p => ({ src: p[1], q: lang === 'en' && p[5] ? p[5].q : p[2], o: lang === 'en' && p[5] ? p[5].o : p[3], k: p[4], steps: (p[6] || []).map(x => pick(x, lang)) })) }] });
+    let k = 0; n.blocks.forEach(b => { if (b.t === 'step') b.n = ++k; });
+    n.id = id; return n;
+  }
+  // kinds behind each step (Digital Teacher: "समजले का?" questions come from the focus rows that point at this lesson)
+  function stepKeys(note) { const f = (note.blocks || []).find(b => b.t === 'focus'); return f ? f.items.flatMap(it => it.keys || []) : []; }
+
+  const OPT = ['A', 'B', 'C', 'D'];
+  function block(b, lang) {
+    const L = (mr, en) => (lang === 'en' ? en : mr);
+    switch (b.t) {
+      case 'pattern': case 'pyq': return '';
+      case 'focus': return `<section class="nv-blk nv-focus"><h3>${esc(b.title)}</h3>${b.items.map(it => `<div class="nv-frow"><span class="nv-star">${'⭐'.repeat(it.stars || 1)}</span><div class="nv-ftxt"><b>${md(it.topic)}</b><small>${esc(it.pyq || '')}${it.form ? ' · ' + esc(it.form) : ''}</small></div>${(it.keys || []).length ? `<button type="button" class="nv-practice" data-keys="${esc((it.keys || []).join(','))}">${L('सराव', 'Practice')}</button>` : ''}</div>`).join('')}</section>`;
+      case 'step': return `<details class="nv-step${b.quick ? ' nv-quick' : ''}"${b.n === 1 ? ' open' : ''} data-step="${b.n}"><summary><span class="nv-sn">${b.n}</span><span class="nv-st"><b>${esc(b.title)}</b><small>${esc(b.goal || '')}${b.min ? ` · ${b.min} ${L('मि', 'min')}` : ''}</small></span></summary><div class="nv-sb">${(b.blocks || []).map(x => block(x, lang)).join('')}<button type="button" class="nv-done" data-step="${b.n}">${L('✓ ही पायरी झाली', '✓ Step done')}</button></div></details>`;
+      case 'table': return `<section class="nv-blk"><h4>${esc(b.title)}</h4><div class="nv-tw"><table><thead><tr>${(b.head || []).map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${(b.rows || []).map((r, i) => `<tr${(b.hl || []).includes(i) ? ' class="nv-hl"' : ''}>${r.map(c => `<td>${md(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></section>`;
+      case 'tree': { const node = n => `<li><span>${md(n.h)}</span>${n.kids ? '<ul>' + n.kids.map(node).join('') + '</ul>' : ''}</li>`; return `<section class="nv-blk"><h4>${esc(b.title || '')}</h4><ul class="nv-tree"><li><b>${esc(b.root || '')}</b><ul>${(b.kids || []).map(node).join('')}</ul></li></ul></section>`; }
+      case 'points': case 'imp': return `<section class="nv-blk${b.t === 'imp' ? ' nv-imp' : ''}"><h4>${esc(b.title || '')}</h4><ul>${(b.items || []).map(x => `<li>${md(x)}</li>`).join('')}</ul></section>`;
+      case 'trick': return `<section class="nv-blk nv-tip"><h4>${L('⚡ युक्ती — लक्षात ठेवा', '⚡ Trick — remember')}</h4>${(b.items || []).map(x => Array.isArray(x) ? `<p><b class="nv-big">${esc(x[0])}</b> ${md(x[1])}</p>` : `<p>${md(x)}</p>`).join('')}</section>`;
+      case 'trap': return `<section class="nv-blk nv-trap"><h4>${esc(b.title || L('सापळे', 'Traps'))}</h4><ul>${(b.items || []).map(x => `<li>${md(x)}</li>`).join('')}</ul></section>`;
+      case 'pyqlist': return b.items.map((p, i) => `<details class="nv-pyq"><summary><small>${esc(p.src)}</small><span>${esc(p.q).replace(/\n/g, '<br>')}</span></summary><ol type="A">${p.o.map((o, j) => `<li${j === p.k ? ' class="nv-ok"' : ''}>${esc(o)}</li>`).join('')}</ol>${p.steps.length ? `<div class="nv-sol"><b>${L('कसे सोडवायचे', 'How to solve')}</b><ul>${p.steps.map(s => `<li>${md(s)}</li>`).join('')}</ul></div>` : ''}</details>`).join('');
+      default: return b.items ? `<section class="nv-blk"><ul>${b.items.map(x => `<li>${md(typeof x === 'string' ? x : x.h || '')}</li>`).join('')}</ul></section>` : '';
+    }
+  }
+  function html(note, { lang = 'mr' } = {}) {
+    if (!note) return '';
+    return `<article class="nv" lang="${lang === 'en' ? 'en' : 'mr'}"><header class="nv-head"><h2>${esc(note.title)}</h2><p>${esc(note.sub || '')}</p><p class="nv-meta">${note.paper_q ? `${lang === 'en' ? 'In the paper' : 'पेपरमध्ये'}: ${esc(note.paper_q)} · ` : ''}${note.read_min ? `${note.read_min} ${lang === 'en' ? 'min read' : 'मिनिटे वाचन'}` : ''}</p></header>${note.blocks.map(b => block(b, lang)).join('')}</article>`;
+  }
+  const css = `.nv{font:15px/1.55 system-ui,'Noto Sans Devanagari',sans-serif;color:var(--nv-fg,#1d2430);max-width:760px;margin:0 auto;padding:0 12px 40px}
+.nv h2{font-size:20px;margin:14px 0 4px}.nv-head p{margin:2px 0;color:var(--nv-mute,#5b6472)}.nv-meta{font-size:13px}
+.nv-blk{margin:12px 0;padding:10px 12px;border-radius:10px;background:var(--nv-card,#f6f7fb)}.nv-blk h3,.nv-blk h4{margin:0 0 6px;font-size:15px}
+.nv-focus{background:var(--nv-focus,#fff6e0)}.nv-frow{display:flex;gap:8px;align-items:center;padding:6px 0;border-top:1px solid rgba(0,0,0,.06)}.nv-frow:first-of-type{border-top:0}
+.nv-star{flex:0 0 auto;font-size:12px}.nv-ftxt{flex:1;min-width:0}.nv-ftxt small{display:block;color:var(--nv-mute,#5b6472)}
+.nv-practice,.nv-done{flex:0 0 auto;border:0;border-radius:8px;padding:6px 10px;font:inherit;font-size:13px;background:var(--nv-accent,#2f6fe4);color:#fff}
+.nv-done{display:block;margin:10px 0 0 auto;background:var(--nv-ok,#1f9d55)}
+.nv-step{margin:10px 0;border:1px solid rgba(0,0,0,.08);border-radius:12px;background:var(--nv-bg,#fff)}.nv-step>summary{display:flex;gap:10px;align-items:center;padding:10px 12px;cursor:pointer;list-style:none}
+.nv-sn{flex:0 0 26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--nv-accent,#2f6fe4);color:#fff;font-size:13px}.nv-st small{display:block;color:var(--nv-mute,#5b6472);font-size:12px}
+.nv-quick{border-color:#f0b400}.nv-sb{padding:0 12px 12px}.nv-tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.nv table{border-collapse:collapse;width:100%;font-size:14px}.nv th,.nv td{border:1px solid rgba(0,0,0,.1);padding:6px 8px;text-align:left;vertical-align:top}.nv th{background:rgba(0,0,0,.04)}.nv-hl td{background:rgba(255,200,0,.12)}
+.nv-tip{background:#eaf7ee}.nv-trap{background:#fdecec}.nv-imp{background:#eef3ff}.nv-yr{font-size:12px;color:#a36b00;white-space:nowrap}
+.nv-tree,.nv-tree ul{padding-left:18px}.nv-big{display:inline-block;padding:0 6px;border-radius:6px;background:#fff;color:#1f6b3a}.nv-pyq{margin:8px 0;padding:8px 10px;border-radius:10px;background:var(--nv-card,#f6f7fb)}.nv-pyq summary{cursor:pointer}.nv-pyq summary small{display:block;color:#a36b00}
+.nv-ok{font-weight:700;color:var(--nv-ok,#1f9d55)}.nv-sol{margin-top:6px;padding:8px;border-radius:8px;background:#eaf7ee}
+@media (prefers-color-scheme:dark){.nv{--nv-fg:#e8ebf1;--nv-mute:#a3abb8;--nv-card:#1f2530;--nv-bg:#161b23;--nv-focus:#3a3220}.nv-tip,.nv-sol{background:#173226}.nv-trap{background:#3a1d1d}.nv-imp{background:#1c2540}}`;
+  E.notes = { list, get, html, css, stepKeys };
+})(typeof window !== 'undefined' ? window : globalThis);
