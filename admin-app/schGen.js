@@ -1620,6 +1620,7 @@ ${b.q.q}`, options: o, fig: a.q.fig || b.q.fig, lang: 'semi' } });
   function moveAnswer(it, to) {
     const from = ansIdx(it); if (from === to) return;
     const q = it.q;
+    if (q.keepOrder) return;   // a real past-paper question keeps the paper's own option order ("वरील सर्व", "(अ) आणि (ड)")
     if (it.src === 'sch') { const o = { ...q.options }; [o[OPTL[from]], o[OPTL[to]]] = [o[OPTL[to]], o[OPTL[from]]]; q.options = o; q.answer = OPTL[to];
       if (q.ofig) { const f = { ...q.ofig }; [f[OPTL[from]], f[OPTL[to]]] = [f[OPTL[to]], f[OPTL[from]]]; q.ofig = f; }   // option pictures move with their text
       return; }

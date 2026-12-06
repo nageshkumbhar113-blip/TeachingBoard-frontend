@@ -53,7 +53,7 @@
 
   // ── विकासाचे सिद्धांत ──
   rel('devth', 'th', 'पियाजे|Piaget', ['बोधात्मक (संज्ञानात्मक) विकास सिद्धांत|Theory of cognitive development', 'आत्मसातीकरण व समायोजन|Assimilation and accommodation', 'स्कीमा (बोधरचना)|Schema', 'बोधात्मक विकासाच्या चार अवस्था|Four stages of cognitive development']);
-  rel('devth', 'th', 'व्हायगोत्स्की|Vygotsky', ['सामाजिक-सांस्कृतिक विकास सिद्धांत|Socio-cultural theory', 'निकटतम विकास क्षेत्र (ZPD)|Zone of Proximal Development (ZPD)', 'आधार देणे (Scaffolding)|Scaffolding']);
+  rel('devth', 'th', 'वायगॉट्स्की|Vygotsky', ['सामाजिक-सांस्कृतिक विकास सिद्धांत|Socio-cultural theory', 'निकटतम विकास क्षेत्र (ZPD)|Zone of Proximal Development (ZPD)', 'आधार देणे (Scaffolding)|Scaffolding']);
   rel('devth', 'th', 'कोहलबर्ग|Kohlberg', ['नैतिक विकास सिद्धांत|Theory of moral development', 'पूर्व-परंपरागत, परंपरागत व उत्तर-परंपरागत स्तर|Pre-conventional, conventional and post-conventional levels', 'हाईन्झची दुविधा|Heinz dilemma']);
   rel('devth', 'th', 'एरिक्सन|Erikson', ['मनो-सामाजिक विकासाच्या आठ अवस्था|Eight stages of psychosocial development', 'ओळख विरुद्ध भूमिका-गोंधळ (कौमार्य)|Identity vs role confusion (adolescence)']);
   rel('devth', 'th', 'फ्रॉईड|Freud', ['मनोविश्लेषण|Psychoanalysis', 'इदम्, अहम् व पराहम्|Id, ego and superego', 'मनो-लैंगिक विकास अवस्था|Psychosexual stages of development']);
@@ -75,17 +75,45 @@
   rel('devth', 'def', 'समायोजन|Accommodation', ['नव्या माहितीनुसार बोधरचनेत बदल करणे|changing the schema to fit new information']);
   rel('devth', 'def', 'निकटतम विकास क्षेत्र (ZPD)|Zone of Proximal Development', ['मूल एकट्याने करू शकते आणि मदतीने करू शकते यांतील अंतर|the gap between what a child can do alone and with help']);
 
-  // ── बाल विकास: वाढ, विकास व आनुवंशिकता ──
-  rel('dev', 'def', 'वाढ|Growth', ['संख्यात्मक बदल, जो ठरावीक वयानंतर थांबतो|a quantitative change that stops at a certain age']);
-  rel('dev', 'def', 'विकास|Development', ['गुणात्मक बदल, जो आयुष्यभर चालतो|a qualitative change that goes on all through life']);
-  rel('dev', 'def', 'परिपक्वता|Maturation', ['प्रशिक्षणाशिवाय वयानुसार आपोआप होणारा आंतरिक विकास|inner development that comes with age, without training']);
+  // ── बाल विकास (धडा 1) — data: E:\TET PAPERS\Data\P1\1_CDP\01_dev.md (बालभारती 11वी बालविकास प्र.2, मानसशास्त्र प्र.4, PYQ 2013–2024) ──
+  rel('dev', 'def', 'वाढ|Growth', ['संख्यात्मक बदल (उंची, वजन), जो ठरावीक वयानंतर थांबतो|a quantitative change (height, weight) that stops at a certain age']);
+  rel('dev', 'def', 'विकास|Development', ['सर्व अंगांचा गुणात्मक बदल, जो गर्भधारणेपासून मृत्यूपर्यंत चालतो|a qualitative change in every area, from conception till death']);
+  rel('dev', 'def', 'परिपक्वता|Maturation', ['जन्मतः असलेल्या क्षमतांचे प्रशिक्षणाशिवाय वयानुसार आपोआप उलगडणे|inborn abilities unfolding with age by themselves, without training']);
+  rel('dev', 'def', 'अध्ययन|Learning', ['अनुभव व सरावामुळे वर्तनात होणारा बदल|a change in behaviour that comes from experience and practice']);
   rel('dev', 'def', 'मस्तकाधोमुखी विकास|Cephalocaudal development', ['डोक्याकडून पायाकडे होणारा विकास|development from the head down to the feet']);
-  rel('dev', 'def', 'केंद्राकडून बाह्याकडे विकास|Proximodistal development', ['शरीराच्या मध्यापासून बाहेरच्या अवयवांकडे होणारा विकास|development from the centre of the body outwards']);
-  rel('dev', 'def', 'साधर्म्याचा नियम|Law of similarity', ['मुले आई-वडिलांसारखी असतात|children resemble their parents']);
-  rel('dev', 'def', 'विविधतेचा नियम|Law of variation', ['एकाच आई-वडिलांची मुलेही एकमेकांहून वेगळी असतात|even children of the same parents differ from each other']);
-  rel('dev', 'def', 'परागमनाचा नियम|Law of regression', ['अतिबुद्धिमान आई-वडिलांची मुले सरासरीकडे झुकतात|children of very gifted parents tend towards the average']);
+  rel('dev', 'def', 'केंद्राकडून बाह्याकडे विकास|Proximodistal development', ['शरीराच्या मध्यापासून (पाठीचा कणा) हात व बोटांकडे होणारा विकास|development from the centre of the body (spine) out to the arms and fingers']);
   rel('dev', 'def', 'सामान्याकडून विशिष्टाकडे विकास|General to specific development', ['आधी संपूर्ण शरीराची हालचाल, मग विशिष्ट अवयवांची|whole-body movement first, then movement of particular parts']);
-  rel('dev', 'def', 'वैयक्तिक भिन्नता|Individual differences', ['प्रत्येक मुलाचा विकासाचा वेग वेगळा असतो|every child develops at his or her own pace']);
+  rel('dev', 'def', 'साधर्म्याचा नियम|Law of similarity', ['मुले आई-वडिलांसारखी असतात|children resemble their parents']);
+  rel('dev', 'def', 'विविधतेचा नियम|Law of variation', ['एकाच आई-वडिलांची भावंडेही एकमेकांहून वेगळी असतात|even children of the same parents differ from each other']);
+  rel('dev', 'def', 'परागमनाचा नियम|Law of regression', ['अतिबुद्धिमान किंवा अतिमंद आई-वडिलांची मुले सरासरीकडे झुकतात|children of very gifted or very dull parents tend towards the average']);
+  rel('dev', 'def', 'जातिविकासात्मक क्रिया|Phylogenetic functions', ['प्रशिक्षणाशिवाय वयानुसार येणाऱ्या क्रिया (रांगणे, बसणे, चालणे)|skills that come with age without training (crawling, sitting, walking)']);
+  rel('dev', 'def', 'व्यक्तिविकासात्मक क्रिया|Ontogenetic functions', ['प्रशिक्षण व सरावाने येणाऱ्या क्रिया (पोहणे, सायकल चालवणे, नृत्य)|skills that need training and practice (swimming, cycling, dancing)']);
+  // अवस्था → ओळख (मराठी TET: किशोरावस्था = 6–12, कुमारावस्था = 12–18 — PYQ 2013-73)
+  rel('dev', 'kstage', 'प्रसवपूर्व अवस्था|Prenatal stage', ['आयुष्यातील सर्वात वेगवान विकास|the fastest development in the whole of life', 'गर्भधारणेपासून जन्मापर्यंतचा काळ|the time from conception to birth', 'आईचा आहार, आरोग्य व औषधे यांचा परिणाम|affected by the mother\'s diet, health and medicines']);
+  rel('dev', 'kstage', 'नवजात अवस्था|Neonatal stage', ['सर्वात लहान अवस्था|the shortest stage', 'बाहेरच्या वातावरणाशी मोठे समायोजन|a big adjustment to the world outside', 'दिवसातून 18–20 तास झोप|sleeping 18–20 hours a day']);
+  rel('dev', 'kstage', 'अर्भकावस्था|Infancy', ['पायाभूत वय — सवयी व भावनांचा पाया|the foundation age — habits and emotions take root', 'साधारण 12व्या महिन्यात चालायला लागणे|starting to walk at about 12 months', 'झपाट्याने शारीरिक व कारक विकास|fast physical and motor development']);
+  rel('dev', 'kstage', 'पूर्व बाल्यावस्था|Early childhood', ['प्रश्न विचारण्याचे (जिज्ञासेचे) वय|the questioning age (age of curiosity)', 'खेळण्यांचे वय|the toy age', 'पूर्वशालेय वय|the pre-school age']);
+  rel('dev', 'kstage', 'किशोरावस्था (उत्तर बाल्यावस्था)|Late childhood', ['टोळी (गट) करून खेळण्याचे वय|the gang age', 'वाचन, लेखन व गणन कौशल्यांचा विकास|reading, writing and number skills develop', 'शारीरिक विकासाचा वेग तुलनेने मंद|physical growth is fairly slow']);
+  rel('dev', 'kstage', 'कुमारावस्था|Adolescence', ['अंतःस्रावांमुळे झपाट्याने शारीरिक बदल|fast body changes because of hormones', 'स्वतःच्या ओळखीचा शोध|the search for one\'s own identity', 'अमूर्त व आदर्शवादी विचार|abstract and idealistic thinking', 'भावनिक अस्थिरता|emotional ups and downs']);
+  rel('dev', 'kage', 'प्रसवपूर्व अवस्था|Prenatal stage', ['गर्भधारणा ते जन्म|conception to birth']);
+  rel('dev', 'kage', 'नवजात अवस्था|Neonatal stage', ['जन्म ते 2 आठवडे|birth to 2 weeks']);
+  rel('dev', 'kage', 'अर्भकावस्था|Infancy', ['2 आठवडे ते 2 वर्षे|2 weeks to 2 years']);
+  rel('dev', 'kage', 'पूर्व बाल्यावस्था|Early childhood', ['2 ते 6 वर्षे|2 to 6 years']);
+  rel('dev', 'kage', 'किशोरावस्था (उत्तर बाल्यावस्था)|Late childhood', ['6 ते 12 वर्षे|6 to 12 years']);
+  rel('dev', 'kage', 'कुमारावस्था|Adolescence', ['12 ते 18 वर्षे|12 to 18 years']);
+  // तत्त्व ← उदाहरण
+  rel('dev', 'pex', 'मस्तकाधोमुखी दिशा|Cephalocaudal direction', ['बाळ आधी मान सावरते, मग बसते आणि शेवटी चालते|a baby first holds up its head, then sits, and walks last']);
+  rel('dev', 'pex', 'केंद्राकडून बाह्याकडे दिशा|Proximodistal direction', ['बाळ आधी खांद्यापासून हात हलवते, मग बोटांनी लहान वस्तू उचलते|a baby first moves the whole arm from the shoulder, later picks up small things with the fingers']);
+  rel('dev', 'pex', 'सामान्याकडून विशिष्टाकडे|General to specific', ['आधी सगळे शरीर हलवून प्रतिसाद, मग फक्त हात पुढे करून खेळणे पकडणे|first whole-body wriggling, later reaching out just a hand for the toy']);
+  rel('dev', 'pex', 'विकासात व्यक्तिभेद असतात|There are individual differences', ['एकाच वयाची दोन मुले वेगवेगळ्या महिन्यांत चालायला लागतात|two children of the same age start walking in different months']);
+  rel('dev', 'pex', 'विकास सातत्यपूर्ण असतो|Development is continuous', ['दात अचानक दिसतो, पण त्याची तयारी गर्भावस्थेपासूनच सुरू असते|a tooth appears suddenly, but it has been forming since before birth']);
+  rel('dev', 'pex', 'विकासाची क्षेत्रे परस्परसंबंधित असतात|The areas of development are interrelated', ['निरोगी मूल सामाजिक व बौद्धिकदृष्ट्याही अधिक सक्रिय असते|a healthy child is also more active socially and mentally']);
+  rel('dev', 'pex', 'विकास = परिपक्वता + अध्ययन|Development = maturation + learning', ['हात तयार झाल्याशिवाय कितीही शिकवले तरी मूल लिहू शकत नाही|however much you teach, a child cannot write until the hand is ready']);
+  // विचारवंत
+  rel('dev', 'th', 'गाल्टन|Galton', ['अनुवंशवाद — बुद्धिमत्ता प्रामुख्याने अनुवंशाने ठरते (Hereditary Genius)|hereditarianism — intelligence comes mainly from heredity (Hereditary Genius)', 'जुळ्यांचा अभ्यास|the study of twins']);
+  rel('dev', 'th', 'वॅटसन|Watson', ['परिसरवाद — "मला डझनभर निरोगी मुले द्या…"|environmentalism — "give me a dozen healthy infants…"']);
+  rel('dev', 'th', 'मेंडेल|Mendel', ['आनुवंशिकतेचे नियम (वाटाण्याच्या रोपांवर प्रयोग)|the laws of inheritance (experiments on pea plants)']);
+  rel('dev', 'th', 'स्टॅन्ले हॉल|Stanley Hall', ['कुमारावस्था म्हणजे वादळ व तणावाचा काळ|adolescence as a time of storm and stress']);
 
   // ── बुद्धिमत्ता व व्यक्तिमत्त्व ──
   rel('intel', 'th', 'स्पिअरमन|Spearman', ['द्विघटक उपपत्ती (g व s घटक)|Two-factor theory (g and s)']);
@@ -110,40 +138,40 @@
   rel('intel', 'mi', 'निसर्गवादी बुद्धिमत्ता|Naturalist intelligence', ['वनस्पती व प्राणी ओळखणारा निसर्गअभ्यासक|a nature-lover who recognises plants and animals']);
 
   // ── मानसिक प्रक्रिया, प्रेरणा, संरक्षण यंत्रणा ──
-  rel('mind', 'def', 'अवधान|Attention', ['मनाचे एखाद्या गोष्टीवर केंद्रीकरण|focusing the mind on one thing']);
-  rel('mind', 'def', 'संवेदना|Sensation', ['ज्ञानेंद्रियांनी उद्दीपक जाणणे (प्राथमिक मानसिक प्रक्रिया)|receiving a stimulus through a sense organ']);
-  rel('mind', 'def', 'अवबोध|Perception', ['संवेदनाला अर्थ लावणे|giving meaning to a sensation']);
-  rel('mind', 'def', 'प्रतिमा|Image', ['उद्दीपक नसताना पूर्वानुभव मनात पुन्हा उभा राहणे|a past experience coming back to mind without the stimulus']);
-  rel('mind', 'def', 'कल्पना|Imagination', ['पूर्वानुभवांतून नवी मानसिक रचना करणे|making something new in the mind from past experiences']);
-  rel('mind', 'def', 'विचार|Thinking', ['समस्येचे विश्लेषण करून उकल शोधण्याची मानसिक प्रक्रिया|the mental process of analysing a problem and finding a solution']);
-  rel('mind', 'def', 'इंद्रियभ्रम|Illusion', ['उद्दीपक असताना चुकीचा अवबोध (पाण्यातील काठी वाकडी दिसणे)|a wrong perception of a real stimulus (a stick looks bent in water)']);
-  rel('mind', 'def', 'चित्तभ्रम|Hallucination', ['उद्दीपक नसतानाही अवबोध होणे|a perception without any stimulus']);
-  rel('mind', 'mech', 'विस्थापन|Displacement', ['बॉसचा राग घरी मुलांवर काढणे|taking the anger at the boss out on the children at home']);
-  rel('mind', 'mech', 'युक्तिकरण|Rationalisation', ['न मिळालेल्या गोष्टीला "कोल्ह्याला द्राक्षे आंबट" म्हणणे|calling what one could not get "sour grapes"']);
-  rel('mind', 'mech', 'प्रक्षेपण|Projection', ['स्वतःचे दोष दुसऱ्यावर ढकलणे|putting one\'s own faults on others']);
-  rel('mind', 'mech', 'प्रतिगमन|Regression', ['लहान भावंड आल्यावर मोठे मूल पुन्हा अंगठा चोखू लागते|an older child starts thumb-sucking again when a baby is born']);
-  rel('mind', 'mech', 'उदात्तीकरण|Sublimation', ['आक्रमकता खेळाच्या मैदानात व्यक्त करणे|letting out aggression on the sports field']);
-  rel('mind', 'mech', 'प्रतिपूरण|Compensation', ['अभ्यासातील उणीव खेळात प्रावीण्य मिळवून भरून काढणे|making up for weak studies by excelling in sport']);
-  rel('mind', 'mech', 'तादात्म्य|Identification', ['मोठ्या व्यक्तींसोबतचे फोटो दाखवून स्वतःला मोठे भासवणे|showing photos with famous people to feel important']);
-  rel('mind', 'mech', 'दमन|Repression', ['दुःखद आठवणी नेणिवेत दडपणे|pushing painful memories into the unconscious']);
-  rel('mind', 'inst', 'पलायन|Escape', ['भीती|Fear']);
-  rel('mind', 'inst', 'युयुत्सा (लढणे)|Combat', ['क्रोध|Anger']);
-  rel('mind', 'inst', 'जिज्ञासा|Curiosity', ['आश्चर्य|Wonder']);
-  rel('mind', 'inst', 'पालकत्व|Parental instinct', ['वात्सल्य|Tender emotion']);
-  rel('mind', 'inst', 'तिरस्कार|Repulsion', ['घृणा|Disgust']);
-  rel('mind', 'inst', 'संचय|Acquisition', ['स्वामित्वभाव|Feeling of ownership']);
-  rel('mind', 'inst', 'निर्मिती|Construction', ['सृजनाचा आनंद|Feeling of creativeness']);
-  rel('mind', 'inst', 'हास्य|Laughter', ['मनोरंजन|Amusement']);
-  rel('mind', 'brain', 'ललाटीय खंड|Frontal lobe', ['विचार, नियोजन व निर्णय|thinking, planning and decisions']);
-  rel('mind', 'brain', 'पार्श्वललाटीय खंड|Parietal lobe', ['स्पर्श, वेदना व तापमानाची संवेदना|touch, pain and temperature']);
-  rel('mind', 'brain', 'शंखाकृती खंड|Temporal lobe', ['ऐकणे (श्रवण)|hearing']);
-  rel('mind', 'brain', 'पश्चकपाल खंड|Occipital lobe', ['पाहणे (दृष्टी)|seeing (vision)']);
-  rel('mind', 'brain', 'डावा मेंदू|Left brain', ['तर्क, भाषा व गणित|logic, language and mathematics']);
-  rel('mind', 'brain', 'उजवा मेंदू|Right brain', ['भावना, सर्जनशीलता व कला|emotions, creativity and art']);
-  rel('mind', 'th', 'मॅकडूगल|McDougall', ['सहजप्रवृत्तींची उपपत्ती (14 सहजप्रवृत्ती)|Theory of instincts (14 instincts)']);
-  rel('mind', 'th', 'मॅस्लो|Maslow', ['गरजांचा श्रेणीक्रम|Hierarchy of needs']);
-  rel('mind', 'th', 'वुंट|Wundt', ['मानसशास्त्राची पहिली प्रयोगशाळा (1879, लाइपझिग)|The first psychology laboratory (1879, Leipzig)']);
-  rel('mind', 'th', 'फ्रॉईड|Freud', ['संरक्षण यंत्रणा (मनोविश्लेषण)|Defence mechanisms (psychoanalysis)']);
+  rel('cog', 'def', 'अवधान|Attention', ['मनाचे एखाद्या गोष्टीवर केंद्रीकरण|focusing the mind on one thing']);
+  rel('cog', 'def', 'संवेदना|Sensation', ['ज्ञानेंद्रियांनी उद्दीपक जाणणे (प्राथमिक मानसिक प्रक्रिया)|receiving a stimulus through a sense organ']);
+  rel('cog', 'def', 'अवबोध|Perception', ['संवेदनाला अर्थ लावणे|giving meaning to a sensation']);
+  rel('cog', 'def', 'प्रतिमा|Image', ['उद्दीपक नसताना पूर्वानुभव मनात पुन्हा उभा राहणे|a past experience coming back to mind without the stimulus']);
+  rel('cog', 'def', 'कल्पना|Imagination', ['पूर्वानुभवांतून नवी मानसिक रचना करणे|making something new in the mind from past experiences']);
+  rel('cog', 'def', 'विचार|Thinking', ['समस्येचे विश्लेषण करून उकल शोधण्याची मानसिक प्रक्रिया|the mental process of analysing a problem and finding a solution']);
+  rel('cog', 'def', 'इंद्रियभ्रम|Illusion', ['उद्दीपक असताना चुकीचा अवबोध (पाण्यातील काठी वाकडी दिसणे)|a wrong perception of a real stimulus (a stick looks bent in water)']);
+  rel('cog', 'def', 'चित्तभ्रम|Hallucination', ['उद्दीपक नसतानाही अवबोध होणे|a perception without any stimulus']);
+  rel('motiv', 'mech', 'विस्थापन|Displacement', ['बॉसचा राग घरी मुलांवर काढणे|taking the anger at the boss out on the children at home']);
+  rel('motiv', 'mech', 'कृतकसमर्थन (युक्तिकरण)|Rationalisation', ['न मिळालेल्या गोष्टीला "कोल्ह्याला द्राक्षे आंबट" म्हणणे|calling what one could not get "sour grapes"']);
+  rel('motiv', 'mech', 'प्रक्षेपण|Projection', ['स्वतःचे दोष दुसऱ्यावर ढकलणे|putting one\'s own faults on others']);
+  rel('motiv', 'mech', 'प्रतिगमन|Regression', ['लहान भावंड आल्यावर मोठे मूल पुन्हा अंगठा चोखू लागते|an older child starts thumb-sucking again when a baby is born']);
+  rel('motiv', 'mech', 'उदात्तीकरण|Sublimation', ['आक्रमकता खेळाच्या मैदानात व्यक्त करणे|letting out aggression on the sports field']);
+  rel('motiv', 'mech', 'प्रतिपूरण|Compensation', ['अभ्यासातील उणीव खेळात प्रावीण्य मिळवून भरून काढणे|making up for weak studies by excelling in sport']);
+  rel('motiv', 'mech', 'तादात्म्य|Identification', ['मोठ्या व्यक्तींसोबतचे फोटो दाखवून स्वतःला मोठे भासवणे|showing photos with famous people to feel important']);
+  rel('motiv', 'mech', 'दमन|Repression', ['दुःखद आठवणी नेणिवेत दडपणे|pushing painful memories into the unconscious']);
+  rel('motiv', 'inst', 'पलायन|Escape', ['भीती|Fear']);
+  rel('motiv', 'inst', 'युयुत्सा (लढणे)|Combat', ['क्रोध|Anger']);
+  rel('motiv', 'inst', 'जिज्ञासा|Curiosity', ['आश्चर्य|Wonder']);
+  rel('motiv', 'inst', 'पालकत्व|Parental instinct', ['वात्सल्य|Tender emotion']);
+  rel('motiv', 'inst', 'तिरस्कार|Repulsion', ['घृणा|Disgust']);
+  rel('motiv', 'inst', 'संचय|Acquisition', ['स्वामित्वभाव|Feeling of ownership']);
+  rel('motiv', 'inst', 'निर्मिती|Construction', ['सृजनाचा आनंद|Feeling of creativeness']);
+  rel('motiv', 'inst', 'हास्य|Laughter', ['मनोरंजन|Amusement']);
+  rel('cog', 'brain', 'ललाटीय खंड|Frontal lobe', ['विचार, नियोजन व निर्णय|thinking, planning and decisions']);
+  rel('cog', 'brain', 'पार्श्वललाटीय खंड|Parietal lobe', ['स्पर्श, वेदना व तापमानाची संवेदना|touch, pain and temperature']);
+  rel('cog', 'brain', 'शंखाकृती खंड|Temporal lobe', ['ऐकणे (श्रवण)|hearing']);
+  rel('cog', 'brain', 'पश्चकपाल (पार्श्वमस्तिष्क) खंड|Occipital lobe', ['पाहणे (दृष्टी)|seeing (vision)']);
+  rel('cog', 'brain', 'डावा मेंदू|Left brain', ['तर्क, भाषा व गणित|logic, language and mathematics']);
+  rel('cog', 'brain', 'उजवा मेंदू|Right brain', ['भावना, सर्जनशीलता व कला|emotions, creativity and art']);
+  rel('motiv', 'th', 'मॅकडूगल|McDougall', ['सहजप्रवृत्तींची उपपत्ती (14 सहजप्रवृत्ती)|Theory of instincts (14 instincts)']);
+  rel('motiv', 'th', 'मॅस्लो|Maslow', ['गरजांचा श्रेणीक्रम|Hierarchy of needs']);
+  rel('cog', 'th', 'वुंट|Wundt', ['मानसशास्त्राची पहिली प्रयोगशाळा (1879, लाइपझिग)|The first psychology laboratory (1879, Leipzig)']);
+  rel('motiv', 'th', 'फ्रॉईड|Freud', ['संरक्षण यंत्रणा (मनोविश्लेषण)|Defence mechanisms (psychoanalysis)']);
 
   // ── अध्यापनशास्त्र ──
   rel('ped', 'maxim', 'ज्ञाताकडून अज्ञाताकडे|Known to unknown', ['घरातील वस्तूंपासून सुरुवात करून नवी संकल्पना शिकवणे|starting from things at home to teach a new idea']);
@@ -179,25 +207,27 @@
   rel('eval', 'def', 'संकलित मूल्यमापन|Summative evaluation', ['सत्राच्या शेवटी निकालासाठी केलेले मूल्यमापन|evaluation at the end, for the result']);
   rel('eval', 'def', 'निदानात्मक कसोटी|Diagnostic test', ['अध्ययनातील नेमक्या अडचणी शोधणारी कसोटी|a test that finds the exact learning difficulties']);
   rel('eval', 'def', 'उपचारात्मक अध्यापन|Remedial teaching', ['अडचणी दूर करण्यासाठी पुन्हा शिकवणे|teaching again to remove the difficulties']);
-  rel('eval', 'ld', 'डिस्लेक्सिया|Dyslexia', ['वाचनातील अक्षमता|difficulty in reading']);
-  rel('eval', 'ld', 'डिसग्राफिया|Dysgraphia', ['लेखनातील अक्षमता|difficulty in writing']);
-  rel('eval', 'ld', 'डिस्कॅल्क्युलिया|Dyscalculia', ['गणितातील अक्षमता|difficulty with numbers and mathematics']);
-  rel('eval', 'ld', 'डिसप्रॅक्सिया|Dyspraxia', ['हालचालींच्या समन्वयातील अक्षमता|difficulty in coordinating movements']);
-  rel('eval', 'ld', 'अफेसिया|Aphasia', ['भाषा समजणे व बोलणे यांतील अक्षमता|difficulty in understanding and speaking language']);
-  rel('eval', 'policy', 'शिक्षण हक्क कायदा (RTE) 2009|Right to Education Act (RTE) 2009', ['6 ते 14 वयोगटासाठी मोफत व सक्तीचे शिक्षण|free and compulsory education for children aged 6 to 14', 'खाजगी शाळांत दुर्बल घटकांसाठी 25% जागा|25% seats in private schools for weaker sections', '1 एप्रिल 2010 पासून लागू|in force from 1 April 2010']);
-  rel('eval', 'policy', 'राष्ट्रीय अभ्यासक्रम आराखडा (NCF) 2005|National Curriculum Framework (NCF) 2005', ['ज्ञान शाळेबाहेरील जीवनाशी जोडणे|connecting knowledge to life outside school', 'घोकंपट्टीऐवजी समजून शिकणे|learning with understanding instead of rote learning', 'पाठ्यपुस्तकापलीकडे अभ्यासक्रम समृद्ध करणे|enriching the curriculum beyond the textbook']);
-  rel('eval', 'policy', 'राष्ट्रीय शैक्षणिक धोरण (NEP) 2020|National Education Policy (NEP) 2020', ['5+3+3+4 शालेय रचना|the 5+3+3+4 school structure', 'मातृभाषेतून (किमान 5वीपर्यंत) शिक्षणावर भर|teaching in the mother tongue (at least up to class 5)']);
+  rel('incl', 'ld', 'डिस्लेक्सिया|Dyslexia', ['वाचनातील अक्षमता|difficulty in reading']);
+  rel('incl', 'ld', 'डिसग्राफिया|Dysgraphia', ['लेखनातील अक्षमता|difficulty in writing']);
+  rel('incl', 'ld', 'डिस्कॅल्क्युलिया|Dyscalculia', ['गणितातील अक्षमता|difficulty with numbers and mathematics']);
+  rel('incl', 'ld', 'डिसप्रॅक्सिया|Dyspraxia', ['हालचालींच्या समन्वयातील अक्षमता|difficulty in coordinating movements']);
+  rel('incl', 'ld', 'अफेसिया|Aphasia', ['भाषा समजणे व बोलणे यांतील अक्षमता|difficulty in understanding and speaking language']);
+  rel('incl', 'policy', 'शिक्षण हक्क कायदा (RTE) 2009|Right to Education Act (RTE) 2009', ['6 ते 14 वयोगटासाठी मोफत व सक्तीचे शिक्षण|free and compulsory education for children aged 6 to 14', 'खाजगी शाळांत दुर्बल घटकांसाठी 25% जागा|25% seats in private schools for weaker sections', '1 एप्रिल 2010 पासून लागू|in force from 1 April 2010']);
+  rel('incl', 'policy', 'राष्ट्रीय अभ्यासक्रम आराखडा (NCF) 2005|National Curriculum Framework (NCF) 2005', ['ज्ञान शाळेबाहेरील जीवनाशी जोडणे|connecting knowledge to life outside school', 'घोकंपट्टीऐवजी समजून शिकणे|learning with understanding instead of rote learning', 'पाठ्यपुस्तकापलीकडे अभ्यासक्रम समृद्ध करणे|enriching the curriculum beyond the textbook']);
+  rel('incl', 'policy', 'राष्ट्रीय शैक्षणिक धोरण (NEP) 2020|National Education Policy (NEP) 2020', ['5+3+3+4 शालेय रचना|the 5+3+3+4 school structure', 'मातृभाषेतून (किमान 5वीपर्यंत) शिक्षणावर भर|teaching in the mother tongue (at least up to class 5)']);
 
   // ── योग्य क्रम (SEQ) ──
   const SEQ = {
     ped: [
       ['ब्लूमच्या बोधात्मक उद्दिष्टांचा|Bloom\'s cognitive objectives', ['ज्ञान|Knowledge', 'आकलन|Comprehension', 'उपयोजन|Application', 'विश्लेषण|Analysis', 'संश्लेषण|Synthesis', 'मूल्यमापन|Evaluation']],
       ['5E प्रतिमानाच्या टप्प्यांचा|The 5E model\'s phases', ['Engage|Engage', 'Explore|Explore', 'Explain|Explain', 'Elaborate|Elaborate', 'Evaluate|Evaluate']],
-      ['डेव्ह यांच्या क्रियात्मक क्षेत्राचा|Dave\'s psychomotor domain', ['अनुकरण|Imitation', 'हाताळणी|Manipulation', 'अचूकता|Precision', 'सुसूत्रता|Articulation', 'नैसर्गिकता|Naturalisation']],
+      ['डेव्ह यांच्या क्रियात्मक क्षेत्राचा|Dave\'s psychomotor domain', ['अनुकरण|Imitation', 'हाताळणी (क्रियाकौशल्य)|Manipulation', 'अचूकता|Precision', 'सुसूत्रता (संधीकरण)|Articulation', 'नैसर्गिकता (स्वाभाविकीकरण)|Naturalisation']],
       ['क्रॅथवोल यांच्या भावात्मक क्षेत्राचा|Krathwohl\'s affective domain', ['ग्रहण|Receiving', 'प्रतिसाद|Responding', 'मूल्य देणे|Valuing', 'संघटन|Organisation', 'स्वभाववैशिष्ट्यीकरण|Characterisation']],
     ],
-    mind: [
+    motiv: [
       ['मॅस्लोच्या गरजांच्या श्रेणीक्रमाचा (खालून वर)|Maslow\'s hierarchy of needs (bottom to top)', ['शारीरिक गरजा|Physiological needs', 'सुरक्षितता|Safety', 'प्रेम व आपलेपणा|Love and belonging', 'आत्मसन्मान|Esteem', 'आत्मसाक्षात्कार|Self-actualisation']],
+    ],
+    cog: [
       ['स्मरणाच्या टप्प्यांचा|The stages of memory', ['अध्ययन (ग्रहण)|Learning', 'धारणा|Retention', 'प्रत्यावहन|Recall', 'प्रत्यभिज्ञान|Recognition']],
     ],
     devth: [
@@ -221,8 +251,8 @@
     },
     stage: {
       who: r => LNG(`पियाजे यांच्या मते "${r}" हे वैशिष्ट्य कोणत्या अवस्थेत दिसते?`, `According to Piaget, "${r}" is seen in which stage?`),
-      what: l => LNG(`पियाजे यांच्या ${l} चे वैशिष्ट्य कोणते?`, `Which is a feature of Piaget's ${l}?`),
-      not: l => LNG(`पियाजे यांच्या ${l} चे वैशिष्ट्य नसलेले विधान कोणते?`, `Which is NOT a feature of Piaget's ${l}?`),
+      what: l => LNG(`पियाजे यांच्या "${l}" या अवस्थेचे वैशिष्ट्य कोणते?`, `Which is a feature of Piaget's ${l}?`),
+      not: l => LNG(`पियाजे यांच्या "${l}" या अवस्थेचे वैशिष्ट्य नसलेले विधान कोणते?`, `Which is NOT a feature of Piaget's ${l}?`),
       head: ['अवस्था|Stage', 'वैशिष्ट्य|Feature'],
     },
     age: {
@@ -271,7 +301,124 @@
       not: l => LNG(`${l} संदर्भात खालीलपैकी कोणती बाब लागू नाही?`, `Which of the following does NOT belong to the ${l}?`),
       head: ['कायदा / धोरण|Act / policy', 'तरतूद|Provision'],
     },
+    kstage: {
+      who: r => LNG(`"${r}" — हे विकासाच्या कोणत्या अवस्थेचे वैशिष्ट्य आहे?`, `"${r}" — this is a feature of which stage of development?`),
+      what: l => LNG(`"${l}" या अवस्थेचे वैशिष्ट्य कोणते?`, `Which is a feature of ${l}?`),
+      not: l => LNG(`खालीलपैकी कोणते "${l}" या अवस्थेचे वैशिष्ट्य नाही?`, `Which of the following is NOT a feature of ${l}?`),
+      head: ['अवस्था|Stage', 'वैशिष्ट्य|Feature'],
+    },
+    kage: {
+      who: r => LNG(`विकासाच्या अवस्थांमध्ये ${r} या वयोगटाला काय म्हणतात?`, `Among the stages of development, what is the age group ${r} called?`),
+      what: l => LNG(`"${l}" ही अवस्था कोणत्या वयोगटात असते?`, `What age group is ${l}?`),
+      head: ['अवस्था|Stage', 'वयोगट|Age group'],
+    },
+    pex: {
+      who: r => LNG(`"${r}" — यातून विकासाचे कोणते तत्त्व दिसते?`, `"${r}" — which principle of development does this show?`),
+      what: l => LNG(`"${l}" या तत्त्वाचे उदाहरण कोणते?`, `Which is an example of the principle "${l}"?`),
+      head: ['तत्त्व|Principle', 'उदाहरण|Example'],
+    },
   };
+
+  /* ── TF: योग्य व अयोग्य विधाने (PYQ: "योग्य विधान कोणते / अयोग्य विधान कोणते / अ-ब-क-ड पैकी योग्य") ──
+     [lesson, topic 'मराठी|English', ok[], bad[]] — every bad one is a real trap from the papers or the books. */
+  const TF = [
+    ['dev', 'विकासाबाबत|about development',
+      ['विकास गर्भधारणेपासून मृत्यूपर्यंत सातत्याने चालतो|development goes on all the time from conception till death',
+       'विकास निश्चित क्रमाने होतो, म्हणून त्याचे भाकीत करता येते|development follows a set order, so it can be predicted',
+       'विकासाचा वेग वेगवेगळ्या अवस्थांमध्ये वेगळा असतो|the speed of development is different at different stages',
+       'विकासाची सर्व क्षेत्रे एकमेकांशी संबंधित असतात|all areas of development are linked with each other',
+       'व्यक्ती आणि वातावरण यांच्या आंतरक्रियेतून विकास घडतो|development comes from the interaction of the person and the environment',
+       'विकासावर अनुवंश आणि परिसर यांचा पूरक प्रभाव असतो|heredity and environment together shape development',
+       'अनुवंशाने आलेल्या गुणदोषांचा परिणाम बालकाच्या विकासावर होतो|traits passed down by heredity affect the child\'s development',
+       'विकास सामान्याकडून विशिष्टाकडे होतो|development goes from general to specific',
+       'अनुवंश क्षमता ठरवतो, तर परिसर ती क्षमता किती गाठली जाईल ते ठरवतो|heredity sets the potential; environment decides how much of it is reached'],
+      ['विकासाचा वेग सर्व व्यक्तींच्या बाबतीत सारखा असतो|the speed of development is the same for everyone',
+       'विकास भौतिक परिमाणात मोजता येतो|development can be measured in physical units',
+       'जसजसे वय वाढते तसतशी विकासाची गती वाढते|the older the child, the faster the development',
+       'विकासाची विविध अंगे एकमेकांवर अवलंबून नसतात|the areas of development do not depend on each other',
+       'विकासावर अनुवंशाने आलेल्या गुणदोषांचा परिणाम होत नाही|traits passed down by heredity do not affect development',
+       'विकास विशिष्टाकडून सामान्याकडे होतो|development goes from specific to general',
+       'विकास ठरावीक वयात पूर्णपणे थांबतो|development stops completely at a fixed age']],
+    ['dev', 'वाढीबाबत|about growth',
+      ['वाढ हा संख्यात्मक बदल आहे|growth is a quantitative change',
+       'वाढ मोजता येते (उंची, वजन)|growth can be measured (height, weight)',
+       'वाढ ठरावीक वयानंतर थांबते|growth stops after a certain age',
+       'वाढ हा विकासाचा एक भाग आहे|growth is one part of development'],
+      ['वाढ हा गुणात्मक बदल आहे|growth is a qualitative change',
+       'वाढ आयुष्यभर चालू राहते|growth goes on all through life',
+       'वाढ फक्त वर्तनातूनच जाणवते|growth can be seen only in behaviour',
+       'वाढ व्यक्तीच्या सर्व अंगांचा बदल आहे|growth is a change in every area of a person']],
+    ['dev', 'कुमारावस्थेबाबत (12–18 वर्षे)|about adolescence (12–18 years)',
+      ['अंतःस्रावांमुळे शारीरिक बदल झपाट्याने होतात|hormones bring fast physical changes',
+       'स्वतःची ओळख शोधण्याचा प्रयत्न सुरू होतो|the search for one\'s own identity begins',
+       'विचार अमूर्त, तार्किक व आदर्शवादी होतो|thinking becomes abstract, logical and idealistic',
+       'मनःस्वास्थ्य बिघडण्याची व अस्थिरतेची शक्यता असते|there is a risk of mental upset and instability',
+       'मित्रांसोबत अधिक वेळ घालवावासा वाटतो|they want to spend more time with friends'],
+      ['शारीरिक विकासाचा वेग मंद असतो|physical growth is slow',
+       'विचार फक्त समोरच्या मूर्त वस्तूंपुरता मर्यादित असतो|thinking stays limited to concrete things in front of them',
+       'हे खेळण्यांचे व प्रश्न विचारण्याचे वय असते|this is the toy age and the questioning age',
+       'भावनिक स्थिरता सर्वाधिक असते|emotions are at their steadiest']],
+    ['dev', 'किशोरावस्थेबाबत (6–12 वर्षे)|about late childhood (6–12 years)',
+      ['हे टोळी (गट) करून खेळण्याचे वय आहे|this is the gang age',
+       'वाचन, लेखन व गणन ही मूलभूत कौशल्ये विकसित होतात|the basic skills of reading, writing and numbers develop',
+       'शारीरिक विकासाचा वेग तुलनेने मंद असतो|physical growth is fairly slow',
+       'नवीन मित्र मिळवण्याकडे विशेष लक्ष असते|they are keen to make new friends',
+       'पाठ केलेले सहसा विसरत नाहीत|what they learn by heart they seldom forget'],
+      ['तारुण्यारंभ होऊन झपाट्याने शारीरिक बदल होतात|puberty brings fast physical changes',
+       'स्वतःच्या ओळखीचा पेचप्रसंग निर्माण होतो|an identity crisis begins',
+       'हे आयुष्यातील सर्वात वेगवान विकासाचे वय आहे|this is the fastest-growing time of life',
+       'ही सर्वात लहान विकासावस्था आहे|this is the shortest stage of development']],
+  ];
+
+  /* ── SPLIT: two sides — "कोणता घटक अनुवंशाचा / परिसराचा?" (PYQ 2021-71) ── */
+  const SPLIT = [
+    ['dev', ['अनुवंश|heredity', 'परिसर|environment'],
+      ['डोळ्यांचा रंग|eye colour', 'त्वचेचा रंग|skin colour', 'केसांचा प्रकार|type of hair', 'रक्तगट|blood group', 'उंचीची कमाल मर्यादा|the upper limit of height', 'पक्वतेचे वय|age of maturing', 'चेहऱ्याची ठेवण|shape of the face'],
+      ['स्वभाव व वृत्ती|temperament and attitudes', 'बोलण्याची भाषा व बोली|the language and dialect spoken', 'सवयी|habits', 'मूल्ये|values', 'आवडीनिवडी|likes and dislikes', 'खाण्याच्या पद्धती|eating habits', 'पोशाखाची पद्धत|style of dress']],
+    ['dev', ['जातिविकासात्मक (प्रशिक्षण नको)|phylogenetic (no training needed)', 'व्यक्तिविकासात्मक (प्रशिक्षण लागते)|ontogenetic (training needed)'],
+      ['रांगणे|crawling', 'बसणे|sitting', 'चालणे|walking', 'सरपटणे|creeping', 'मान सावरणे|holding up the head'],
+      ['पोहणे|swimming', 'सायकल चालवणे|cycling', 'नृत्य करणे|dancing', 'वाद्य वाजवणे|playing an instrument', 'चित्र रंगवणे|painting a picture']],
+  ];
+
+  /* ── EX: उदाहरणावरून ओळखा — a story with a child's name and age → the answer (PYQ: "उदाहरणावरून अवस्था / नियम") ── */
+  const KIDS = [['सई', 'Sai', 'f'], ['राहुल', 'Rahul', 'm'], ['ओम', 'Om', 'm'], ['प्रिया', 'Priya', 'f'], ['आदित्य', 'Aditya', 'm'], ['मीरा', 'Meera', 'f'], ['साहिल', 'Sahil', 'm'], ['अनुष्का', 'Anushka', 'f']];
+  const EX = [
+    // [lesson, (R) => {q, a, w[]}] — strings 'मराठी|English'
+    ['dev', R => {   // the stage from a child's age + what the child does
+      const [mk, ek, g] = R.pick(KIDS), f = g === 'f';
+      const v = (m, fm) => (f ? fm : m);   // Marathi verb ending by gender
+      const st = R.pick([['पूर्व बाल्यावस्था|Early childhood', 3, 5, [`सतत "हे काय? ते का?" असे प्रश्न विचारत${v('ो', 'े')}|keeps asking "what is this? why?"`, `खेळण्यांमध्ये रम${v('तो', 'ते')}|loves playing with toys`]],
+        ['किशोरावस्था (उत्तर बाल्यावस्था)|Late childhood', 7, 11, [`मित्रांचा गट करून खेळ${v('तो', 'ते')}|plays in a gang of friends`, `वाचन, लेखन व गणित नीट शिकू लाग${v('ला', 'ली')} आहे|is getting good at reading, writing and sums`]],
+        ['कुमारावस्था|Adolescence', 13, 17, [`स्वतःच्या दिसण्याबद्दल फार जागरूक झा${v('ला', 'ली')} आहे|has become very conscious of looks`, `"मी कोण? मला पुढे काय व्हायचे?" असा विचार कर${v('तो', 'ते')}|wonders "who am I, what should I become?"`]],
+        ['अर्भकावस्था|Infancy', 1, 1, [`नुकत${v('ाच', 'ीच')} आधाराशिवाय चालायला लाग${v('ला', 'ली')} आहे|has just started walking without help`, `पहिले शब्द बोलू लाग${v('ला', 'ली')} आहे|is saying the first words`]]]);
+      const age = R.ri(st[1], st[2]);
+      const [f1, f2] = st[3].map(x => x.split('|'));
+      return { q: `${mk} ${age} वर्षांच${v('ा', 'ी')} आहे. ${v('तो', 'ती')} ${f1[0]} आणि ${f2[0]}. ${mk} विकासाच्या कोणत्या अवस्थेत आहे?|${ek} is ${age} year${age > 1 ? 's' : ''} old, ${f1[1]} and ${f2[1]}. Which stage of development is ${ek} in?`,
+        a: st[0], w: ['प्रसवपूर्व अवस्था|Prenatal stage', 'नवजात अवस्था|Neonatal stage', 'अर्भकावस्था|Infancy', 'पूर्व बाल्यावस्था|Early childhood', 'किशोरावस्था (उत्तर बाल्यावस्था)|Late childhood', 'कुमारावस्था|Adolescence'] };
+    }],
+    ['dev', R => {   // the law of heredity from a family story (trap option: पुनरावृत्तीचा नियम — PYQ 2014-80)
+      const lw = R.pick([['विविधतेचा नियम|Law of variation', 'एकाच आई-वडिलांची दोन मुले आहेत; एक शांत व गोरी, तर दुसरी चंचल व सावळी|the same parents have two children; one is calm and fair, the other restless and dark'],
+        ['साधर्म्याचा नियम|Law of similarity', 'मुलाचे डोळे, नाक व आवाज अगदी वडिलांसारखे आहेत|the boy\'s eyes, nose and voice are just like his father\'s'],
+        ['परागमनाचा नियम|Law of regression', 'अतिशय बुद्धिमान आई-वडिलांचे मूल हुशार आहे, पण त्यांच्याइतके नाही — सरासरीच्या जवळ आहे|the child of very bright parents is clever, but not as much as them — closer to average']]);
+      const [m, e] = lw[1].split('|');
+      return { q: `"${m}" — अनुवंशाचा कोणता नियम यातून दिसतो?|"${e}" — which law of heredity does this show?`,
+        a: lw[0], w: ['साधर्म्याचा नियम|Law of similarity', 'विविधतेचा नियम|Law of variation', 'परागमनाचा नियम|Law of regression', 'पुनरावृत्तीचा नियम|Law of repetition'] };
+    }],
+  ];
+
+  /* ── PYQ: TET चे खरे प्रश्न, मूळ शब्दांत (MSCE — mahatet.in), अधिकृत / पक्क्या उत्तरासह. फक्त मराठी. ⚠ उत्तरे इथे नाहीत. ── */
+  const PYQ = [
+    ['dev', 'TET 2021 · प्र. 70', 'प्रत्येक बालक हे वेगळे असून, ते निसर्गाचे एकमेव व अद्वितीय निर्मिती असते. त्यानुसार भावंडामध्ये सामाजिक, मानसिक, भावनिक व शारीरिक भेद खालीलपैकी अनुवंशाच्या कोणत्या नियमानुसार दिसून येतात?', ['साधर्म्याचा नियम', 'विविधतेचा नियम', 'परागमनाचा नियम', 'पुनरावृत्तीचा नियम'], 1],
+    ['dev', 'TET 2021 · प्र. 71', 'मानवी प्राण्याची घडण अनुवंश व परिस्थिती यांच्या संयुक्त कार्यामुळेच होत असते. खाली दिलेल्या घटकांमध्ये कोणत्या घटकावर फक्त परिस्थितीचा प्रभाव दिसून येतो?', ['स्वभाव व वृत्ती', 'पक्वतेचे वय', 'बुद्धिमत्ता', 'डोळ्यांचा व शरीराचा रंग'], 0],
+    ['dev', 'TET 2021 · प्र. 87', 'किशोरावस्थेतील बालकांच्या भावनिक विकासाबाबत खालीलपैकी कोणती बाब योग्य आहे?', ['अर्थ समजूनच पाठांतर करतात.', 'या वयातील मुलांची अवधानकक्षा अमर्यादित असते.', 'नीती-अनीतीची जाणीव असते.', 'पाठ केलेले सहसा विसरत नाहीत.'], 3],
+    ['dev', 'TET 2017 · प्र. 67', '"अनुवंशापेक्षा परिसर म्हणजेच शिक्षण व सुसंस्कारमय वातावरण व्यक्तिमत्त्वाच्या जडणघडणीत महत्त्वाची भूमिका बजावते" असे मत कोणी व्यक्त करून प्रयोगाने सिध्द करून दाखवले?', ['टी.पी. नन', 'हेवर्ड व वॅटसन', 'टॉलमन', 'स्किनर'], 1],
+    ['dev', 'TET 2017 · प्र. 87', 'खाली दिलेल्या बालकाच्या विकासाबाबत कोणते विधान समर्थन करते?', ['बालकाच्या विकासाची विविध अंगे एकमेकांवर अवलंबून नसतात', 'अनुवंशाने संक्रमित झालेल्या गुणदोषाचा परिणाम बालकावर होतो', 'जसजसे बालकाचे वय वाढते तसतशी विकासाची गती वाढते', 'भिन्न परिस्थिती व वातावरण यात वाढलेल्या बालकांच्या विविध कौशल्यात सारखेपणा आढळतो'], 1],
+    ['dev', 'TET 2016 · प्र. 83', 'खाली दिलेल्या विकासाबद्दलच्या विधानांमध्ये कोणते विधान योग्य आहे?', ['विकास भौतिक परिमाणात मोजला जातो.', 'विकासाचा वेग सर्व व्यक्तिंच्या बाबतीत सारखा असतो.', 'विकास सुसंगत असलेच असे नाही.', 'व्यक्ती आणि वातावरण यात आंतरक्रिया होऊन विकास घडून येतो.'], 3],
+    ['dev', 'TET 2014 · प्र. 80', 'खालीलपैकी कोणते अनुवंशासंबंधीचे नियम आहेत?\n(अ) साधर्म्याचा नियम  (ब) वैविध्याचा नियम\n(क) पुनरावृत्तीचा नियम  (ड) परागतीचा नियम', ['(ब), (क) आणि (ड)', '(अ), (क) आणि (ड)', '(अ), (ब) आणि (क)', '(अ), (ब) आणि (ड)'], 3],
+    ['dev', 'TET 2014 · प्र. 81', 'व्यक्तिविकासासंदर्भात खालीलपैकी कोणते विधान योग्य आहे?', ['विकासावर वातावरणापेक्षा अनुवंशाचा अधिक प्रभाव असतो.', 'विकासावर अनुवंशापेक्षा वातावरणाचा अधिक प्रभाव असतो.', 'विकासावर अनुवंश आणि परिसर यांचा पूरक प्रभाव असतो.', 'विकासावर अनुवंशाने संक्रमित झालेल्या गुणदोषांचा परिणाम होत नाही.'], 2],
+    ['dev', 'TET 2013 · प्र. 73', 'विकास अवस्थेतील वयोगट 6-12 वर्षे या कालावधीला ________ असे म्हणतात.', ['शैशवावस्था', 'किशोरावस्था', 'कुमारावस्था', 'पौगंडावस्था'], 1],
+    ['dev', 'TET 2016 · प्र. 62', 'व्यक्तिगत भेदांच्या विविध क्षेत्रांचा योग्य गट कोणता आहे?', ['प्राविण्य, बुद्धिमत्ता, सर्जनशीलता', 'प्राविण्य, बुद्धिमत्ता, भावात्मक क्षेत्र', 'सर्जनशीलता, भावात्मक क्षेत्र, भावनिक बुद्धिमत्ता', 'वरील सर्व'], 3],
+  ];
 
   // ── the forms ──
   const pool = (lesson, cat) => REL.filter(r => r[0] === lesson && r[1] === cat);
@@ -322,10 +469,11 @@
   function fStmt(R, lesson) {
     const cat = pickCat(R, lesson, c => lefts(pool(lesson, c)).length >= 4); if (!cat) return null;
     const rows = pool(lesson, cat), ls = R.shuffle(lefts(rows)).slice(0, 3);
-    const AB = LNG(['अ', 'ब', 'क'], ['A', 'B', 'C']), truth = [], lines = [], steps = [];
+    const AB = LNG(['अ', 'ब', 'क'], ['A', 'B', 'C']), truth = [], lines = [], steps = [], used = new Set();
     ls.forEach((l, i) => {
-      const right = R.pick(rightsOf(rows, l)), ok = R.r() < 0.55;
-      const shown = ok ? right : R.pick(rows.filter(r => r[2] !== l && !rightsOf(rows, l).includes(r[3])))[3];
+      const right = R.pick(rightsOf(rows, l)), wrongs = rows.filter(r => r[2] !== l && !rightsOf(rows, l).includes(r[3]) && !used.has(r[3]) && !ls.slice(0, i).includes(r[2]));
+      const ok = R.r() < 0.55 || !wrongs.length;
+      const shown = ok ? right : R.pick(wrongs)[3]; used.add(shown);
       truth.push(ok); lines.push(`(${AB[i]}) ${L2(l)} — ${L2(shown)}`);
       steps.push(ok ? `(${AB[i]}) ${LNG('योग्य', 'correct')}` : `(${AB[i]}) ${LNG('अयोग्य', 'wrong')}: ${L2(l)} — ${L2(right)}`);
     });
@@ -356,15 +504,509 @@
       [LNG('शारीरिक वय ÷ मानसिक वय × 100', 'Chronological age ÷ mental age × 100'), LNG('मानसिक वय × शारीरिक वय ÷ 100', 'Mental age × chronological age ÷ 100'), LNG('(मानसिक वय − शारीरिक वय) × 100', '(Mental age − chronological age) × 100')], []);
   }
 
+  // ── योग्य / अयोग्य विधान (TF) ──
+  const tfOf = lesson => TF.filter(t => t[0] === lesson);
+  function fOk(R, lesson) {      // 1 right + 3 wrong → "योग्य विधान कोणते?"
+    const [, topic, ok, bad] = R.pick(tfOf(lesson)); if (bad.length < 3) return null;
+    const a = L2(R.pick(ok));
+    return q4(R, LNG(`${L2(topic)} खालीलपैकी कोणते विधान योग्य आहे?`, `Which of the following statements ${L2(topic)} is correct?`), a, bad.map(L2), [a]);
+  }
+  function fBad(R, lesson) {     // ⟲ 1 wrong + 3 right → "अयोग्य विधान कोणते?"
+    const [, topic, ok, bad] = R.pick(tfOf(lesson)); if (ok.length < 3) return null;
+    const b = R.pick(bad), a = L2(b);
+    return q4(R, LNG(`${L2(topic)} खालीलपैकी कोणते विधान अयोग्य आहे?`, `Which of the following statements ${L2(topic)} is NOT correct?`), a, ok.map(L2),
+      [LNG(`"${a}" — हे चुकीचे आहे.`, `"${a}" — this is wrong.`)]);
+  }
+  function fTF(R, lesson) {      // ∑ (अ)–(ड): four statements, choose the set of the right ones (the paper's favourite, ~25%)
+    const [, topic, ok, bad] = R.pick(tfOf(lesson));
+    const nOk = R.pick([2, 3, 3, 4]), nBad = 4 - nOk; if (ok.length < nOk || bad.length < nBad) return null;
+    const items = R.shuffle([...R.shuffle(ok).slice(0, nOk).map(s => [s, true]), ...R.shuffle(bad).slice(0, nBad).map(s => [s, false])]);
+    const AB = LNG(['अ', 'ब', 'क', 'ड'], ['A', 'B', 'C', 'D']);
+    const set = items.map((x, i) => x[1] ? i : -1).filter(i => i >= 0);
+    const say = s => s.length === 4 ? LNG('(अ), (ब), (क), (ड) सर्व', '(A), (B), (C), (D) all') : s.map(i => `(${AB[i]})`).join(LNG(', ', ', ')).replace(/, ([^,]*)$/, LNG(' आणि $1', ' and $1'));
+    const cand = [[0, 1, 2, 3], [0, 1, 2], [0, 1, 3], [0, 2, 3], [1, 2, 3], [0, 1], [0, 2], [0, 3], [1, 2], [1, 3], [2, 3]];
+    const a = say(set), w = R.shuffle(cand.filter(c => say(c) !== a)).slice(0, 3).map(say);
+    return q4(R, LNG(`${L2(topic)} खालीलपैकी कोणती विधाने योग्य आहेत?\n${items.map((x, i) => `(${AB[i]}) ${L2(x[0])}`).join('\n')}`,
+      `Which of the following statements ${L2(topic)} are correct?\n${items.map((x, i) => `(${AB[i]}) ${L2(x[0])}`).join('\n')}`), a, w,
+      items.map((x, i) => `(${AB[i]}) ${x[1] ? LNG('योग्य', 'correct') : LNG('अयोग्य', 'wrong')}`));
+  }
+  // ── दोन विधाने: फक्त (अ) / फक्त (ब) / दोन्ही / दोन्हीही नाही (PYQ 2016-136 चा साचा) — options in the paper's fixed order ──
+  function fTwo(R, lesson) {
+    const [, topic, ok, bad] = R.pick(tfOf(lesson));
+    const t = [R.r() < 0.5, R.r() < 0.5], used = new Set();
+    const st = t.map(x => { const p = (x ? ok : bad).filter(s => !used.has(s)); const s = R.pick(p); used.add(s); return s; });
+    const AB = LNG(['अ', 'ब'], ['A', 'B']);
+    const opts = LNG([`फक्त (अ)`, `फक्त (ब)`, `(अ) आणि (ब) दोन्ही`, `(अ) आणि (ब) दोन्हीही नाही`], ['Only (A)', 'Only (B)', 'Both (A) and (B)', 'Neither (A) nor (B)']);
+    const k = t[0] && t[1] ? 2 : t[0] ? 0 : t[1] ? 1 : 3;
+    return { q: LNG(`${L2(topic)} खालील विधाने वाचा:\n(अ) ${L2(st[0])}\n(ब) ${L2(st[1])}\nयोग्य पर्याय कोणता?`, `Read these statements ${L2(topic)}:\n(A) ${L2(st[0])}\n(B) ${L2(st[1])}\nWhich option is right?`),
+      fig: '', sfig: '', keepOrder: true, options: { A: opts[0], B: opts[1], C: opts[2], D: opts[3] }, answer: OPT[k],
+      steps: t.map((x, i) => `(${AB[i]}) ${x ? LNG('योग्य', 'correct') : LNG('अयोग्य', 'wrong')}`) };
+  }
+  // ── "वरील सर्व" — three features + "वरील सर्व" (often the answer, sometimes the trap) ──
+  function fAll(R, lesson) {
+    const cs = catsOf(lesson).filter(c => CAT[c].what && lefts(pool(lesson, c)).some(l => rightsOf(pool(lesson, c), l).length >= 3)); if (!cs.length) return null;
+    const cat = R.pick(cs), rows = pool(lesson, cat), l = R.pick(lefts(rows).filter(x => rightsOf(rows, x).length >= 3));
+    const own = R.shuffle(rightsOf(rows, l)), all = R.r() < 0.6;
+    const three = all ? own.slice(0, 3) : R.shuffle([own[0], ...R.shuffle(rows.filter(r => r[2] !== l).map(r => r[3])).slice(0, 2)]);
+    if (new Set(three).size < 3) return null;
+    const opts = [...three.map(L2), LNG('वरील सर्व', 'All of the above')], k = all ? 3 : three.indexOf(own[0]);
+    return { q: CAT[cat].what(L2(l)), fig: '', sfig: '', keepOrder: true, options: { A: opts[0], B: opts[1], C: opts[2], D: opts[3] }, answer: OPT[k],
+      steps: [all ? LNG('तिन्ही पर्याय योग्य — म्हणून "वरील सर्व".', 'All three are right — so "All of the above".') : LNG(`फक्त "${L2(own[0])}" योग्य; बाकीचे दुसऱ्या गटाचे.`, `Only "${L2(own[0])}" is right; the others belong elsewhere.`)] };
+  }
+  // ── SPLIT: "कोणता घटक अनुवंशाचा / परिसराचा?" — 1 from one side + 3 from the other ──
+  function fSplit(R, lesson) {
+    const [, sides, A, B] = R.pick(SPLIT.filter(s => s[0] === lesson));
+    const one = R.r() < 0.5, [mine, others] = one ? [A, B] : [B, A], side = sides[one ? 0 : 1];
+    const a = L2(R.pick(mine));
+    return q4(R, LNG(`खालीलपैकी कोणता घटक / कोणती क्रिया प्रामुख्याने "${L2(side)}" या गटात मोडते?`, `Which of the following mainly belongs to "${L2(side)}"?`), a, others.map(L2),
+      [LNG(`${a} — ${L2(side)}`, `${a} — ${L2(side)}`)]);
+  }
+  // ── EX: उदाहरणावरून ओळखा ──
+  function fEx(R, lesson) {
+    const [, make] = R.pick(EX.filter(e => e[0] === lesson)), x = make(R);
+    return q4(R, L2(x.q), L2(x.a), x.w.map(L2), [L2(x.a)]);
+  }
+  // ── PYQ: TET चा मूळ प्रश्न (मराठी) ──
+  function fPyq(R, lesson) {
+    const en = S.lang === 'en', list = PYQ.filter(p => p[0] === lesson && (!en || p[5])); if (!list.length) return null;
+    const [, src0, q0, o0, k, E] = R.pick(list), q = en ? E.q : q0, o = en ? E.o : o0, src = en ? src0.replace('प्र.', 'Q.') : src0;
+    const ord = [0, 1, 2, 3];   // the paper's own order ("वरील सर्व", "(अ), (ब) आणि (ड)" need it)
+    return { q: `⭐ ${src}\n${q}`, fig: '', sfig: '', keepOrder: true, options: { A: o[ord[0]], B: o[ord[1]], C: o[ord[2]], D: o[ord[3]] }, answer: OPT[ord.indexOf(k)],
+      steps: [en ? `${src} — official answer: ${o[k]}` : `${src} — अधिकृत उत्तर: ${o[k]}`] };
+  }
+
+  /* ═════════════ 1b. बालमानसशास्त्र धडे 2–9 (नवी पद्धत, owner 2026-12-06) — data: E:\TET PAPERS\Data\P1\1_CDP\PYQ.md + बालभारती 11वी-12वी ═════════════ */
+  const cat = (key, who, what, not, head) => { CAT[key] = { who: r => LNG(...who(r)), what: l => LNG(...what(l)), head }; if (not) CAT[key].not = l => LNG(...not(l)); };
+
+  // ── धडा 2: विकासाचे सिद्धांत ──
+  cat('erik', r => [`एरिक्सन यांच्या मते "${r}" हा कोणत्या अवस्थेचा मनो-सामाजिक संघर्ष आहे?`, `According to Erikson, "${r}" is the crisis of which stage?`], l => [`एरिक्सन यांच्या मते ${l} या वयातील मनो-सामाजिक संघर्ष कोणता?`, `According to Erikson, what is the crisis at ${l}?`], null, ['वय / अवस्था|Age / stage', 'संघर्ष|Crisis']);
+  [['जन्म ते 1½ वर्षे (शैशव)|Birth to 1½ years (infancy)', 'विश्वास विरुद्ध अविश्वास|Trust vs mistrust'], ['1½ ते 3 वर्षे|1½ to 3 years', 'स्वायत्तता विरुद्ध लाज व शंका|Autonomy vs shame and doubt'], ['3 ते 6 वर्षे (खेळाचे वय)|3 to 6 years (play age)', 'पुढाकार विरुद्ध अपराधभाव|Initiative vs guilt'], ['6 ते 12 वर्षे (शालेय वय)|6 to 12 years (school age)', 'उद्यमशीलता विरुद्ध न्यूनगंड|Industry vs inferiority'], ['12 ते 18 वर्षे (कुमारावस्था)|12 to 18 years (adolescence)', 'ओळख विरुद्ध भूमिका-गोंधळ|Identity vs role confusion'], ['तरुण प्रौढावस्था|Young adulthood', 'जवळीक विरुद्ध एकाकीपणा|Intimacy vs isolation'], ['मध्य प्रौढावस्था|Middle adulthood', 'उत्पादकता विरुद्ध साचलेपणा|Generativity vs stagnation'], ['वृद्धावस्था|Old age', 'एकात्मता विरुद्ध नैराश्य|Integrity vs despair']].forEach(([a, c]) => rel('devth', 'erik', a, [c]));
+  cat('kohl', r => [`"${r}" — हे कोहलबर्ग यांच्या कोणत्या नैतिक स्तराचे उदाहरण आहे?`, `"${r}" — this shows which of Kohlberg's moral levels?`], l => [`कोहलबर्ग यांच्या "${l}" या स्तराचे उदाहरण कोणते?`, `Which is an example of Kohlberg's ${l}?`], l => [`खालीलपैकी कोणते कोहलबर्ग यांच्या "${l}" या स्तराचे उदाहरण नाही?`, `Which is NOT an example of Kohlberg's ${l}?`], ['स्तर|Level', 'उदाहरण|Example']);
+  rel('devth', 'kohl', 'पूर्व-परंपरागत स्तर|Pre-conventional level', ['शिक्षा होईल म्हणून चोरी करत नाही|does not steal for fear of punishment', 'बक्षीस मिळेल म्हणून काम करतो|works because there will be a reward', '"तू मला मदत केलीस तर मी तुला" असा विचार|thinks "you help me and I will help you"']);
+  rel('devth', 'kohl', 'परंपरागत स्तर|Conventional level', ['लोक "चांगला मुलगा" म्हणतील म्हणून नियम पाळतो|obeys so that people call him a good boy', 'कायदा मोडणे चुकीचे म्हणून सिग्नल पाळतो|stops at the signal because breaking the law is wrong', 'समाज व कुटुंबाच्या अपेक्षांप्रमाणे वागतो|lives up to what family and society expect']);
+  rel('devth', 'kohl', 'उत्तर-परंपरागत स्तर|Post-conventional level', ['माणसाचा जीव कायद्यापेक्षा मोठा मानतो|holds that a human life is above the law', 'सार्वत्रिक न्याय व समानतेच्या तत्त्वांवर निर्णय घेतो|decides by universal principles of justice and equality', 'अन्यायकारक नियम बदलले पाहिजेत असे मानतो|believes unfair rules should be changed']);
+  rel('devth', 'def', 'संतुलन (Equilibration)|Equilibration', ['आत्मसातीकरण व समायोजन यांच्यात समतोल साधण्याची प्रक्रिया|balancing assimilation and accommodation']);
+  rel('devth', 'def', 'परावलंबी नैतिकता (पियाजे)|Heteronomous morality (Piaget)', ['मोठ्यांनी केलेले नियम न बदलणारे मानणे (साधारण 5–9 वर्षे)|seeing rules made by elders as fixed (about 5–9 years)']);
+  rel('devth', 'def', 'स्वायत्त नैतिकता (पियाजे)|Autonomous morality (Piaget)', ['नियम परस्पर संमतीने बदलता येतात हे समजणे (साधारण 10 वर्षांनंतर)|understanding that rules can be changed by agreement (after about 10)']);
+  rel('devth', 'def', 'आधार देणे (Scaffolding)|Scaffolding', ['मूल शिकत असताना गरजेपुरती मदत देऊन ती हळूहळू कमी करणे|giving just enough help while the child learns, then slowly removing it']);
+  rel('devth', 'th', 'ब्रूनर|Bruner', ['कृतीरूप, प्रतिमारूप व प्रतीकात्मक अवस्था|Enactive, iconic and symbolic modes']);
+  SEQ.devth.push(['एरिक्सन यांच्या पहिल्या पाच अवस्थांचा|Erikson\'s first five stages', ['विश्वास विरुद्ध अविश्वास|Trust vs mistrust', 'स्वायत्तता विरुद्ध लाज|Autonomy vs shame', 'पुढाकार विरुद्ध अपराधभाव|Initiative vs guilt', 'उद्यमशीलता विरुद्ध न्यूनगंड|Industry vs inferiority', 'ओळख विरुद्ध भूमिका-गोंधळ|Identity vs role confusion']],
+    ['कोहलबर्ग यांच्या सहा अवस्थांचा|Kohlberg\'s six stages', ['शिक्षा व आज्ञापालन|Punishment and obedience', 'स्वहित व देवाणघेवाण|Self-interest and exchange', 'चांगला मुलगा / मुलगी|Good boy / good girl', 'कायदा व सुव्यवस्था|Law and order', 'सामाजिक करार|Social contract', 'सार्वत्रिक नैतिक तत्त्वे|Universal ethical principles']],
+    ['ब्रूनर यांच्या अध्ययन रूपांचा|Bruner\'s modes of learning', ['कृतीरूप|Enactive', 'प्रतिमारूप|Iconic', 'प्रतीकात्मक|Symbolic']]);
+  TF.push(['devth', 'पियाजे यांच्या सिद्धांताबाबत|about Piaget\'s theory',
+    ['बालक ज्ञानाची रचना स्वतः सक्रियपणे करते|the child actively builds its own knowledge', 'अवस्थांचा क्रम सर्व मुलांमध्ये सारखाच असतो|the order of the stages is the same for every child', 'संधारणाची संकल्पना मूर्त क्रियात्मक अवस्थेत येते|conservation comes in the concrete operational stage', 'नवा अनुभव जुन्या रचनेत सामावणे म्हणजे आत्मसातीकरण|fitting a new experience into an old schema is assimilation', 'स्वकेंद्रितता हे पूर्व-क्रियात्मक अवस्थेचे वैशिष्ट्य आहे|egocentrism is a feature of the preoperational stage'],
+    ['अमूर्त विचार संवेदन-कारक अवस्थेत सुरू होतो|abstract thinking begins in the sensorimotor stage', 'अवस्थांचा क्रम मुलानुसार बदलतो|the order of the stages changes from child to child', 'वस्तुस्थायित्व औपचारिक क्रियात्मक अवस्थेत येते|object permanence comes in the formal operational stage', 'स्वायत्त नैतिकता 5 वर्षांच्या आधीच येते|autonomous morality comes before age 5', 'पियाजे यांनी निकटतम विकास क्षेत्राची संकल्पना मांडली|Piaget gave the idea of the zone of proximal development']]);
+  TF.push(['devth', 'वायगॉट्स्की यांच्या सिद्धांताबाबत|about Vygotsky\'s theory',
+    ['सामाजिक आंतरक्रियेतून बोधात्मक विकास होतो|cognitive development comes from social interaction', 'भाषा हे विचाराचे महत्त्वाचे साधन आहे|language is a key tool of thought', 'अधिक जाणकार व्यक्तीच्या मदतीने मूल पुढे शिकते|a more knowing person helps the child learn further', 'शिक्षकाने निकटतम विकास क्षेत्रात अध्यापन करावे|the teacher should teach within the zone of proximal development'],
+    ['विकासात समाजाची काहीच भूमिका नसते|society plays no part in development', 'मुलाला मदत केल्याने त्याचे अध्ययन थांबते|helping a child stops its learning', 'विकासाच्या चार निश्चित अवस्था वायगॉट्स्की यांनी मांडल्या|Vygotsky gave four fixed stages of development']]);
+  EX.push(['devth', R => {
+    const [mk, ek, g] = R.pick(KIDS), f = g === 'f', v = (m, fm) => (f ? fm : m);
+    const st = R.pick([['संवेदन-कारक अवस्था|Sensorimotor stage', 1, 1, `कापडाखाली लपवलेले खेळणे शोधून काढ${v('तो', 'ते')}|finds a toy hidden under a cloth`],
+      ['पूर्व-क्रियात्मक अवस्था|Preoperational stage', 4, 5, `"चंद्र माझ्याबरोबर चालतो" असे म्हण${v('तो', 'ते')}|says "the moon walks with me"`],
+      ['पूर्व-क्रियात्मक अवस्था|Preoperational stage', 3, 5, `बाहुलीला दुखेल म्हणून तिला हळू ठेव${v('तो', 'ते')}|puts the doll down gently so that it will not be hurt`],
+      ['मूर्त क्रियात्मक अवस्था|Concrete operational stage', 8, 10, `उंच बारीक ग्लासात ओतले तरी पाणी तेवढेच आहे हे ओळख${v('तो', 'ते')}|knows the water is the same when poured into a tall thin glass`],
+      ['औपचारिक क्रियात्मक अवस्था|Formal operational stage', 13, 15, `"जर…तर…" अशी गृहितके मांडून प्रश्न सोडव${v('तो', 'ते')}|solves problems by making "if…then…" hypotheses`]]);
+    const age = R.ri(st[1], st[2]), [q1, q2] = st[3].split('|');
+    return { q: `${age} वर्षांच${v('ा', 'ी')} ${mk} ${q1}. पियाजे यांच्या मते ${v('तो', 'ती')} कोणत्या अवस्थेत आहे?|${age}-year-old ${ek} ${q2}. According to Piaget, which stage is this?`, a: st[0], w: ['संवेदन-कारक अवस्था|Sensorimotor stage', 'पूर्व-क्रियात्मक अवस्था|Preoperational stage', 'मूर्त क्रियात्मक अवस्था|Concrete operational stage', 'औपचारिक क्रियात्मक अवस्था|Formal operational stage'] };
+  }]);
+  EX.push(['devth', R => {
+    const x = R.pick([['उद्यमशीलता विरुद्ध न्यूनगंड|Industry vs inferiority', 'वर्गात सतत अपयश आल्याने 9 वर्षांच्या मुलाला "मला काहीच जमत नाही" असे वाटू लागले|after failing again and again, a 9-year-old feels "I can\'t do anything"'],
+      ['ओळख विरुद्ध भूमिका-गोंधळ|Identity vs role confusion', '15 वर्षांचा मुलगा "मी कोण? मला काय व्हायचे?" या विचाराने गोंधळलेला आहे|a 15-year-old is confused about "who am I, what should I become?"'],
+      ['विश्वास विरुद्ध अविश्वास|Trust vs mistrust', 'आईने वेळेवर काळजी घेतल्याने बाळाला जगाबद्दल सुरक्षित वाटते|a baby feels the world is safe because the mother cares for it on time'],
+      ['पुढाकार विरुद्ध अपराधभाव|Initiative vs guilt', '5 वर्षांचे मूल स्वतःहून खेळ ठरवते; सतत रागावल्यास त्याला अपराधी वाटते|a 5-year-old plans games on its own; scolded all the time, it feels guilty']]);
+    return { q: `"${x[1].split('|')[0]}" — एरिक्सन यांच्या कोणत्या अवस्थेचा हा संघर्ष आहे?|"${x[1].split('|')[1]}" — which of Erikson's stages is this?`, a: x[0], w: ['विश्वास विरुद्ध अविश्वास|Trust vs mistrust', 'स्वायत्तता विरुद्ध लाज व शंका|Autonomy vs shame and doubt', 'पुढाकार विरुद्ध अपराधभाव|Initiative vs guilt', 'उद्यमशीलता विरुद्ध न्यूनगंड|Industry vs inferiority', 'ओळख विरुद्ध भूमिका-गोंधळ|Identity vs role confusion'] };
+  }]);
+  PYQ.push(['devth', 'TET 2021 · प्र. 86', 'शैशवावस्थेमध्ये ज्यायोगे बालक विचाराच्या व आकलनाच्या वर्तमान रचनेमध्ये नवीन घटक किंवा अनुभव समाविष्ट करुन घेते व ज्यावेळी वर्तमान विचारपद्धतीनुसार एखाद्या उद्दिपकाचे किंवा घटनेचे संवेदन आकलन केले जाते किंवा त्याला प्रतिक्रिया केली जाते तेव्हा ........ क्रिया घडते.', ['अभिमुखीकरण', 'आत्मसातीकरण', 'संधारण', 'समावेशन'], 1]);
+
+  // ── धडा 3: अध्ययन उपपत्ती ──
+  cat('ldef', r => [`"${r}" — अध्ययनाची ही व्याख्या कोणी केली?`, `"${r}" — whose definition of learning is this?`], l => [`${l} यांनी अध्ययनाची कोणती व्याख्या केली?`, `How did ${l} define learning?`], null, ['मानसशास्त्रज्ञ|Psychologist', 'अध्ययनाची व्याख्या|Definition of learning']);
+  [['गेटस|Gates', 'अनुभवाद्वारे वर्तनात होणारी सुधारणा म्हणजे अध्ययन|learning is the change in behaviour through experience'], ['वुडवर्थ|Woodworth', 'अध्ययन ही बदल घडवून आणणारी क्रिया आहे|learning is an activity that brings about change'], ['मन (Munn)|Munn', 'अनुभव आणि वर्तन यांच्यामधील सुधारणा म्हणजे अध्ययन|learning is the improvement between experience and behaviour'], ['सिगोल|Sigel', 'अनुभवाश्रित वर्तनबदल म्हणजे अध्ययन|learning is a change in behaviour that rests on experience'], ['गिलफर्ड|Guilford', 'अनुभवांच्या सहाय्याने वर्तनात हळूहळू घडून येणारे बदल म्हणजे अध्ययन|learning is the gradual change in behaviour with the help of experience']].forEach(([a, b]) => rel('learn', 'ldef', a, [b]));
+  cat('lclass', r => [`"${r}" — ही उपपत्ती कोणत्या वर्गात मोडते?`, `"${r}" — which group of theories does this belong to?`], l => [`खालीलपैकी कोणती उपपत्ती "${l}" या वर्गात मोडते?`, `Which theory belongs to the group "${l}"?`], l => [`खालीलपैकी कोणती उपपत्ती "${l}" या वर्गात मोडत नाही?`, `Which theory does NOT belong to the group "${l}"?`], ['वर्ग|Group', 'उपपत्ती|Theory']);
+  rel('learn', 'lclass', 'साहचर्यवादी (वर्तनवादी) उपपत्ती|Associationist (behaviourist) theories', ['थॉर्नडाईकची सहसंबंध (प्रयत्न-प्रमाद) उपपत्ती|Thorndike\'s connectionism (trial and error)', 'पॅव्हलॉवची अभिजात अभिसंधान उपपत्ती|Pavlov\'s classical conditioning', 'स्किनरची साधक अभिसंधान उपपत्ती|Skinner\'s operant conditioning']);
+  rel('learn', 'lclass', 'ज्ञानात्मक (क्षेत्रीय) उपपत्ती|Cognitive (field) theories', ['कोहलरची अंतर्दृष्टी उपपत्ती|Köhler\'s insight theory', 'लेविनची क्षेत्रीय उपपत्ती|Lewin\'s field theory', 'टॉलमनची चिन्ह अध्ययन उपपत्ती|Tolman\'s sign learning']);
+  rel('learn', 'lclass', 'आधुनिक उपपत्ती|Modern theories', ['ब्लूम यांची प्रभुत्व अध्ययन उपपत्ती|Bloom\'s mastery learning', 'बांडुरा यांची सामाजिक अध्ययन उपपत्ती|Bandura\'s social learning theory', 'माहिती प्रक्रियाकरण प्रतिमान|Information processing model']);
+  cat('lex', r => [`"${r}" — यात अध्ययनाची कोणती उपपत्ती / नियम दिसतो?`, `"${r}" — which theory or law of learning is seen here?`], l => [`"${l}" चे उदाहरण कोणते?`, `Which is an example of "${l}"?`], null, ['उपपत्ती / नियम|Theory / law', 'वर्गातील उदाहरण|Classroom example']);
+  [['साधक अभिसंधान (प्रबलन)|Operant conditioning (reinforcement)', 'चांगल्या उत्तराला शिक्षक लगेच "शाब्बास" म्हणतात, म्हणून मुले पुन्हा उत्तर देतात|the teacher says "well done" for a good answer, so children answer again'], ['अभिजात अभिसंधान|Classical conditioning', 'मधल्या सुट्टीची घंटा वाजताच मुलांना भूक लागते|children feel hungry as soon as the lunch bell rings'], ['सामाजिक (निरीक्षणात्मक) अध्ययन|Social (observational) learning', 'मोठ्या भावाला पाहून लहान भाऊ पाहुण्यांना नमस्कार करतो|the little brother greets guests after watching his elder brother'], ['अंतर्दृष्टी (सूझ) अध्ययन|Insight learning', 'खूप विचार केल्यावर कोड्याचे उत्तर अचानक "अहा!" असे सुचते|after long thought the answer to a puzzle suddenly clicks — "aha!"'], ['प्रयत्न-प्रमाद अध्ययन|Trial and error learning', 'अनेक चुका करत करत मूल सायकलचा तोल सांभाळायला शिकते|after many mistakes a child learns to balance a bicycle'], ['सज्जतेचा (तत्परतेचा) नियम|Law of readiness', 'पूर्वज्ञान जागृत करून नवीन पाठाबद्दल जिज्ञासा निर्माण करणे|waking up old knowledge to make children curious about the new lesson'], ['सरावाचा नियम|Law of exercise', 'पाढे रोज म्हटल्याने पक्के होतात|tables said every day become firm'], ['परिणामाचा नियम|Law of effect', 'ज्या कृतीने आनंद मिळतो ती कृती मूल पुन्हा करते|a child repeats what gives it pleasure']].forEach(([a, b]) => rel('learn', 'lex', a, [b]));
+  cat('trans', r => [`"${r}" — हे कोणत्या प्रकारचे अध्ययन संक्रमण आहे?`, `"${r}" — what kind of transfer of learning is this?`], l => [`"${l}" चे उदाहरण कोणते?`, `Which is an example of "${l}"?`], null, ['संक्रमण|Transfer', 'उदाहरण|Example']);
+  [['धन संक्रमण|Positive transfer', 'सायकल चालवता आल्याने स्कूटर शिकणे सोपे जाते|knowing how to cycle makes learning a scooter easy'], ['ऋण संक्रमण|Negative transfer', 'मराठी उच्चारांच्या सवयीमुळे इंग्रजी उच्चारात अडथळा येतो|Marathi sound habits get in the way of English pronunciation'], ['शून्य संक्रमण|Zero transfer', 'पोहणे शिकल्याचा गणित शिकण्यावर काहीच परिणाम होत नाही|learning to swim has no effect on learning maths'], ['द्विपार्श्व संक्रमण|Bilateral transfer', 'उजव्या हाताने केलेल्या सरावाचा फायदा डाव्या हातालाही होतो|practice with the right hand also helps the left hand']].forEach(([a, b]) => rel('learn', 'trans', a, [b]));
+  rel('learn', 'th', 'बॅग्ले|Bagley', ['आदर्शांची (ध्येयनिष्ठ) संक्रमण उपपत्ती|Theory of ideals in transfer']);
+  SEQ.learn = [['थॉर्नडाईकच्या मांजराच्या प्रयोगातील अध्ययन प्रक्रियेचा|the learning steps in Thorndike\'s cat experiment', ['प्रेरणा (भूक)|Drive (hunger)', 'शोधनात्मक हालचाली|Random movements', 'योगायोगाने यश|Chance success', 'यशामुळे दृढीकरण|Fixing by success']],
+    ['संकल्पना तयार होण्याच्या टप्प्यांचा|the steps of concept formation', ['प्रत्यक्ष ज्ञान होणे|Direct experience', 'गुणवैशिष्ट्ये ध्यानात येणे|Noticing features', 'सामान्यीकरण करणे|Generalising', 'अमूर्त रूप देणे|Abstracting', 'संकल्पना तयार होणे|Forming the concept']],
+    ['गॅग्ने यांच्या अध्ययन प्रकारांचा (सोप्याकडून अवघडाकडे)|Gagné\'s types of learning (simple to hard)', ['संकेत अध्ययन|Signal learning', 'उद्दीपक-प्रतिसाद अध्ययन|Stimulus–response learning', 'साखळी अध्ययन|Chaining', 'शाब्दिक साहचर्य|Verbal association', 'भेदन अध्ययन|Discrimination', 'संकल्पना अध्ययन|Concept learning', 'नियम अध्ययन|Rule learning', 'समस्या निराकरण|Problem solving']]];
+  TF.push(['learn', 'अध्ययन प्रक्रियेबाबत|about the learning process',
+    ['अध्ययन सहेतुक असते|learning has a purpose', 'अध्ययन आयुष्यभर चालणारी प्रक्रिया आहे|learning goes on all through life', 'अध्ययन अनुभवावर आधारित असते|learning rests on experience', 'अध्ययनात शारीरिक व मानसिक क्रियाशीलता असते|learning needs both physical and mental activity', 'अध्ययन हळूहळू घडणारी प्रक्रिया आहे|learning happens step by step'],
+    ['सर्व प्राण्यांचे अध्ययन सारखे असते|all living beings learn in the same way', 'अध्ययन फक्त शाळेतच होते|learning happens only at school', 'अध्ययनात फक्त शारीरिक क्रियाशीलता असते|learning needs only physical activity', 'अध्ययनामुळे वर्तनात बदल होत नाही|learning does not change behaviour']]);
+  TF.push(['learn', 'पठारावस्था टाळण्यासाठी|to avoid a learning plateau',
+    ['विद्यार्थ्यांमध्ये अभिरुची निर्माण करावी|create interest in the learners', 'कौशल्य शिकताना चुकीच्या सवयी लागू देऊ नयेत|do not let wrong habits set in while learning a skill', 'सरावात विविधता व मधे विश्रांती द्यावी|vary the practice and give short breaks', 'प्रेरणा टिकवून ठेवावी|keep the motivation going'],
+    ['प्रेरकाची तीव्रता कमी करावी|reduce the motivation', 'वेग व अचूकता यापैकी एकाच गोष्टीवर लक्ष केंद्रित करावे|focus only on speed or only on accuracy', 'कठीण भाग सतत एकसारखा घोटून घ्यावा|drill the hard part the same way again and again']]);
+  TF.push(['learn', 'अध्ययन संक्रमणाबाबत|about transfer of learning',
+    ['दोन परिस्थितींमध्ये साम्य जेवढे अधिक तेवढे संक्रमण अधिक होते|the more alike two situations are, the more transfer there is', 'तत्त्वे समजून सामान्यीकरण केल्यास संक्रमण अधिक होते|understanding principles and generalising increases transfer', 'जड्ड यांनी सामान्यीकरणाची उपपत्ती मांडली|Judd gave the generalisation theory', 'थॉर्नडाईक यांनी समान घटकांची उपपत्ती मांडली|Thorndike gave the identical elements theory'],
+    ['एका क्रियेचा सराव दुसऱ्या क्रियेला कधीच उपयोगी पडत नाही|practice of one task never helps another', 'संक्रमण नेहमी धनच असते|transfer is always positive', 'बॅग्ले यांनी समान घटकांची उपपत्ती मांडली|Bagley gave the identical elements theory']]);
+  PYQ.push(['learn', 'TET 2021 · प्र. 61', 'अध्ययन उपपत्तींच्या वर्गीकरणातील आधुनिक उपपत्तीमध्ये खालीलपैकी कोणत्या उपपत्तीचा समावेश होत नाही?', ['प्रभुत्त्व अध्ययन उपपत्ती', 'क्षेत्रीय उपपत्ती', 'सामाजिक अध्ययन उपपत्ती', 'माहिती प्रक्रियाकरण प्रतिमान'], 1],
+    ['learn', 'TET 2021 · प्र. 62', 'अध्ययनार्थी आदर्श शोधतो, त्याचे निरीक्षण करतो, आदर्श वर्तनाचे अनुकरण करतो आणि आपल्या वर्तन प्रबलनाची आशा करतो व अध्ययन करतो, ही वैशिष्ट्ये असणारी सामाजिक निरीक्षणात्मक उपपत्ती खालीलपैकी कोणत्या मानसशास्त्रज्ञाने मांडली?', ['बांदूरा', 'ब्लूम', 'ब्रुनर', 'आसूबेल'], 0],
+    ['learn', 'TET 2021 · प्र. 65', 'खाली दिलेल्या अध्ययन प्रक्रियेच्या वैशिष्ट्यांमध्ये कोणते वैशिष्ट्य योग्य नाही?', ['अध्ययन हे नेमके कृतीद्वारा घडत असते.', 'प्रत्येक प्राणी जगण्यासाठी अध्ययन करीत असतो.', 'सर्व प्राण्यांचे अध्ययन सारखे असते.', 'अध्ययन ही हळूहळू घडणारी प्रक्रिया आहे.'], 2],
+    ['learn', 'TET 2021 · प्र. 66', '"अनुभवांच्या सहाय्याने व्यक्तीच्या वर्तनात हळूहळू घडून येणारे बदल म्हणजे अध्ययन होय." अशी व्याख्या खालीलपैकी कोणत्या मानसशास्त्रज्ञाने केली?', ['फ्रँडसेन', 'मर्फी', 'वुडवर्थ', 'गिलफर्ड'], 3],
+    ['learn', 'TET 2021 · प्र. 67', 'अध्ययन करतांना पठारावस्था निर्माण होऊ नये म्हणून खालीलपैकी कोणत्या गोष्टी कराव्यात?\nअ) विद्यार्थ्यांमध्ये अभिरूची निर्माण करावी.\nब) प्रेरकाची तीव्रता कमी करावी.\nक) कौशल्य संपादन करतांना चुकीच्या सवयी आत्मसात करु देऊ नये.\nड) वेग आणि अचूकता यापैकी एकाच गोष्टीवर लक्ष केंद्रित करावे.', ['अ आणि ब', 'अ आणि क', 'अ आणि ड', 'ब आणि क'], 1],
+    ['learn', 'TET 2021 · प्र. 69', 'अभिसंधान म्हणजे एखाद्या प्रक्रियेत नैसर्गिक चेतकाबरोबर कृत्रिम चेतक वापरून कृत्रिम चेतकाद्वारे तीच नैसर्गिक प्रतिक्रिया घडवून आणणे होय. त्यामुळे विद्यार्थ्यांना वळण लावणे शक्य होते. खालीलपैकी कोणती बाब अभिसंधानाचे उदाहरण नाही?', ['अध्ययनार्थ्यांची वृत्ती बदलता येते.', 'अध्ययनार्थ्यांना वाटणारी अकारण भीती अभिसंधानाने नष्ट करता येते.', 'अध्ययनार्थ्यांच्या चमत्कारिक वर्तनात बदल करणे अभिसंधानाने अशक्य असते.', 'अध्ययनार्थ्यांना योग्य सवयी लावता येतात.'], 2],
+    ['learn', 'TET 2021 · प्र. 85', 'दोन अध्ययन पद्धतींमध्ये नुसते समान घटक संक्रमण करतात पण त्याहीपेक्षा अधिक स्पष्ट निश्चित स्वरुपाचे अध्ययन संक्रमण त्या दोन घटकांचे सामान्यीकरण केले तर घडते. ही सामान्यीकरण अध्ययन संक्रमण उपपत्ती खालीलपैकी कोणत्या मानसशास्त्रज्ञाने मांडली?', ['पॅव्हलॉव्ह', 'बॅग्ले', 'जडड्', 'थॉर्नडाईक'], 2],
+    ['learn', 'TET 2017 · प्र. 62', 'थॉर्नडाईकच्या संयोजनवादी उपपत्तीमध्ये भुकेल्या मांजरावर प्रयोग केल्यावर अध्ययन प्रक्रियेची पुढीलपैकी कोणती वैशिष्ट्ये दिसून येतात?', ['सज्जता, प्रेरणा, तयारी, दृढीकरण', 'तयारी, सज्जता, प्रेरणा, पुनरावृत्ती', 'प्रेरणा, शोधनात्मक हालचाली, योगायोगाने यश, यशामुळे दृढीकरण', 'सज्जता, पुनरावृत्ती, योगायोगाने यश, यशामुळे दृढीकरण'], 2],
+    ['learn', 'TET 2017 · प्र. 65', 'अध्ययन उपपत्तींच्या \'आधुनिक उपपत्ती\' या वर्गात खालीलपैकी कोणत्या उपपत्तींचा समावेश होतो?\n(अ) स्किनरची साधक अभिसंधान उपपत्ती\n(ब) ब्लूम यांची प्रभुत्व अध्ययन उपपत्ती\n(क) थॉर्नडाईकची सहसंबंध उपपत्ती\n(ड) बांदूरा यांची सामाजिक अध्ययन उपपत्ती', ['अ आणि ब फक्त', 'ब आणि ड फक्त', 'ब आणि क फक्त', 'क आणि ड फक्त'], 1],
+    ['learn', 'TET 2017 · प्र. 78', '"दोन्ही परिस्थितीमध्ये कौशल्य, माहिती, तंत्रे, मनोवृत्ती, इत्यादी घटक जर समान असतील तर एका परिस्थितीतील अध्ययन हे दुसऱ्या परिस्थितीतील अध्ययनास मदत करते" ही समान घटक उपपत्ती कोणी मांडली?', ['जड्ड', 'बॅग्ले', 'थॉर्नडाईक', 'स्किनर'], 2],
+    ['learn', 'TET 2013 · प्र. 64', 'सामाजिक निरीक्षणात्मक अध्ययन उपपत्ती _______ यांनी मांडली.', ['जेरोम ब्रूनर', 'डेव्हीड असुबेल', 'डॉ. ब्लूम', 'अल्बर्ट बांदुरा'], 3],
+    ['learn', 'TET 2013 · प्र. 67', 'अध्ययनविषयक क्षेत्रीय उपपत्ती _______ या मानसशास्त्रज्ञाने मांडली.', ['कुर्ट लेवीन', 'स्किनर', 'अल्बर्ट बांदुरा', 'कोहलर'], 0],
+    ['learn', 'TET 2013 · प्र. 72', 'सायकलवर तोल सांभाळता आला की, स्कूटर किंवा मोटारसायकल शिकण्यास त्याचा उपयोग होतो हे _______ या संक्रमणाचे उदाहरण आहे.', ['धन', 'ऋण', 'शून्य', 'यापैकी नाही'], 0]);
+
+
+  // ── धडा 4: बुद्धिमत्ता व व्यक्तिमत्त्व ──
+  cat('gole', r => [`"${r}" — हा गोलमन यांच्या भावनिक बुद्धिमत्तेचा कोणता घटक आहे?`, `"${r}" — which part of Goleman's emotional intelligence is this?`], l => [`गोलमन यांच्या "${l}" या घटकाचा अर्थ कोणता?`, `What does Goleman's "${l}" mean?`], null, ['घटक|Component', 'अर्थ|Meaning']);
+  [['आत्मभान (आत्मपरिचय)|Self-awareness', 'स्वतःच्या भावना, बलस्थाने व कमतरता ओळखणे|knowing one\'s own feelings, strengths and weak points'], ['आत्मनियंत्रण|Self-regulation', 'स्वतःच्या भावनांवर ताबा ठेवणे|keeping one\'s feelings under control'], ['अभिप्रेरणा|Motivation', 'ध्येयासाठी स्वतःला कार्यप्रवृत्त ठेवणे|keeping oneself driven towards a goal'], ['तद्नुभूती (सहसंवेदना)|Empathy', 'इतरांच्या भावना त्यांच्या दृष्टिकोनातून समजून घेणे|understanding others\' feelings from their point of view'], ['सामाजिक कौशल्ये|Social skills', 'इतरांशी समन्वय व चांगले संबंध राखणे|keeping good relations and teamwork with others']].forEach(([a, b]) => rel('intel', 'gole', a, [b]));
+  cat('idef', r => [`"${r}" — बुद्धिमत्तेची ही व्याख्या / मत कोणाचे?`, `"${r}" — whose definition or view of intelligence is this?`], l => [`${l} यांच्या मते बुद्धिमत्ता म्हणजे काय?`, `According to ${l}, what is intelligence?`], null, ['मानसशास्त्रज्ञ|Psychologist', 'मत|View']);
+  [['स्टर्न|Stern', 'बदलत्या परिस्थितीत नव्या गरजा भागवण्यासाठी वेगळ्या प्रकारे विचार करण्याची शक्ती|the power to think in new ways to meet new needs in changing situations'], ['बिने|Binet', 'आकलन, शोध, दिशा व टीका हे बुद्धीचे चार पैलू|comprehension, invention, direction and criticism — the four sides of intelligence'], ['वेश्लर|Wechsler', 'उद्देशपूर्ण कृती, तर्कशुद्ध विचार व परिसराशी परिणामकारक व्यवहार करण्याची समग्र क्षमता|the overall ability to act with purpose, think rationally and deal well with the environment'], ['पीटर सॅलोव्ही|Peter Salovey', 'भावनांवर नियंत्रण व त्यांचा विचार-कृतीसाठी उपयोग करण्याची क्षमता (भावनिक बुद्धिमत्ता)|the ability to manage feelings and use them to guide thought and action (emotional intelligence)'], ['डॅनियल गोलमन|Daniel Goleman', 'शैक्षणिक बुद्धिमत्तेला भावनिक बुद्धिमत्तेचे सहाय्य हवे|academic intelligence needs the support of emotional intelligence']].forEach(([a, b]) => rel('intel', 'idef', a, [b]));
+  cat('temper', r => [`गॅलन यांच्या मते "${r}" असलेली व्यक्ती कोणत्या स्वभावप्रकारात मोडते?`, `According to Galen, a person who is "${r}" has which temperament?`], l => [`गॅलन यांच्या "${l}" स्वभावप्रकाराचे वर्णन कोणते?`, `How does Galen describe the "${l}" type?`], null, ['स्वभावप्रकार|Temperament', 'वर्णन|Description']);
+  [['आशावादी (रक्तप्रधान)|Sanguine', 'उत्साही, आनंदी, आशावादी|lively, cheerful, hopeful'], ['क्रोधी (पित्तप्रधान)|Choleric', 'चिडखोर, लवकर रागावणारा|irritable, quick to anger'], ['शांत (कफप्रधान)|Phlegmatic', 'शांत, सुस्त, संथ|calm, slow, unhurried'], ['विषण्ण (कृष्णपित्तप्रधान)|Melancholic', 'उदास, निराशावादी, चिंतातुर|sad, gloomy, anxious']].forEach(([a, b]) => rel('intel', 'temper', a, [b]));
+  cat('iqb', r => [`बुद्धिगुणांक ${r} असलेल्या व्यक्तीला कोणत्या गटात ठेवतात?`, `A person with an IQ of ${r} is put in which group?`], l => [`"${l}" या गटाचा बुद्धिगुणांक किती असतो?`, `What is the IQ range of the group "${l}"?`], null, ['गट|Group', 'बुद्धिगुणांक|IQ']);
+  [['प्रतिभावान|Genius', '140 पेक्षा जास्त|above 140'], ['अतिश्रेष्ठ|Very superior', '120 ते 139|120 to 139'], ['श्रेष्ठ|Superior', '110 ते 119|110 to 119'], ['सामान्य (सरासरी)|Average', '90 ते 109|90 to 109'], ['मंद|Dull', '80 ते 89|80 to 89'], ['सीमारेषीय|Borderline', '70 ते 79|70 to 79'], ['मतिमंद|Intellectually disabled', '70 पेक्षा कमी|below 70']].forEach(([a, b]) => rel('intel', 'iqb', a, [b]));
+  rel('intel', 'th', 'थर्स्टन|Thurstone', ['सात प्राथमिक मानसिक क्षमता|Seven primary mental abilities']);
+  rel('intel', 'th', 'गिलफर्ड|Guilford', ['आशय, क्रिया व निर्मिती या तीन मिती|the three dimensions: content, operation and product']);
+  rel('intel', 'th', 'गॅलन|Galen', ['चार स्वभावप्रकार (आशावादी, क्रोधी, शांत, विषण्ण)|four temperaments (sanguine, choleric, phlegmatic, melancholic)']);
+  rel('intel', 'th', 'ऑलपोर्ट|Allport', ['व्यक्तिमत्त्व म्हणजे शारीरिक व मानसिक यंत्रणांची गतिशील संघटना|personality is the dynamic organisation of body–mind systems']);
+  TF.push(['intel', 'स्पिअरमन यांच्या द्विघटक उपपत्तीबाबत|about Spearman\'s two-factor theory',
+    ['प्रत्येक व्यक्तीमध्ये सामान्य (g) घटक असतो|every person has the general (g) factor', 'प्रत्येक व्यक्तीमध्ये सामान्य घटक मोठा असतो|the general factor is large in every person', 'विशिष्ट (s) घटक विशिष्ट कार्यापुरता उपयोगी असतो|the special (s) factor helps only in a particular task'],
+    ['प्रत्येक व्यक्तीमध्ये विशेष घटक मोठा असतो|the special factor is large in every person', 'विशेष घटक सर्व कार्यात व्यक्तीला उपयुक्त असतो|the special factor helps in every task', 'बुद्धिमत्तेत फक्त एकच घटक असतो|intelligence has only one factor']]);
+  TF.push(['intel', 'गार्डनर यांच्या बहुविध बुद्धिमत्तेबाबत|about Gardner\'s multiple intelligences',
+    ['प्रत्येक व्यक्तीत अनेक प्रकारच्या बुद्धिमत्ता कमी-अधिक प्रमाणात असतात|everyone has many intelligences in different amounts', 'चित्रमय कोडी सोडवणे हे अवकाशीय बुद्धिमत्तेचे लक्षण आहे|solving picture puzzles shows spatial intelligence', 'स्वतःच्या भावना ओळखणे ही व्यक्ती अंतर्गत बुद्धिमत्ता आहे|knowing one\'s own feelings is intrapersonal intelligence', 'गार्डनर यांनी 1983 मध्ये ही उपपत्ती मांडली|Gardner gave this theory in 1983'],
+    ['बुद्धिमत्ता फक्त भाषा व गणितापुरती असते|intelligence is only language and maths', 'प्रत्येक व्यक्तीत फक्त एकच प्रकारची बुद्धिमत्ता असते|each person has only one kind of intelligence', 'नर्तकामध्ये प्रामुख्याने तार्किक-गणितीय बुद्धिमत्ता असते|a dancer mainly has logical-mathematical intelligence']]);
+  EX.push(['intel', R => {
+    const x = R.pick([['तद्नुभूती (सहसंवेदना)|Empathy', 'मित्र नापास झाल्यावर त्याच्या जागी स्वतःला ठेवून त्याचे दुःख समजून घेणे|putting oneself in a failed friend\'s place to feel the hurt'], ['आत्मनियंत्रण|Self-regulation', 'राग आला तरी शांत राहून नंतर बोलणे|staying calm when angry and speaking later'], ['आत्मभान (आत्मपरिचय)|Self-awareness', 'स्वतःच्या चुका व बलस्थाने मनात डोकावून शोधणे|looking inward to find one\'s mistakes and strengths'], ['अभिप्रेरणा|Motivation', 'अपयश आले तरी ध्येयासाठी पुन्हा जोमाने प्रयत्न करणे|trying hard again for the goal after a failure'], ['सामाजिक कौशल्ये|Social skills', 'गटातील भांडण मिटवून सगळ्यांना एकत्र काम करायला लावणे|settling a quarrel and getting the group to work together']]);
+    const [m, e] = x[1].split('|');
+    return { q: `"${m}" — भावनिक बुद्धिमत्तेचा कोणता घटक यात दिसतो?|"${e}" — which part of emotional intelligence is seen here?`, a: x[0], w: ['आत्मभान (आत्मपरिचय)|Self-awareness', 'आत्मनियंत्रण|Self-regulation', 'अभिप्रेरणा|Motivation', 'तद्नुभूती (सहसंवेदना)|Empathy', 'सामाजिक कौशल्ये|Social skills'] };
+  }]);
+  PYQ.push(['intel', 'TET 2021 · प्र. 81', 'स्पिअरमन यांच्या बुद्धिमत्तेच्या द्विघटक उपपत्तीमध्ये जे सामान्य व विशिष्ट घटक आहेत त्यासंबंधी खाली दिलेल्या विधानापैकी कोणते विधान योग्य आहे?', ['प्रत्येक व्यक्तीमध्ये सामान्य घटक मोठा असतो.', 'प्रत्येक व्यक्तीमध्ये विशेष घटक मोठा असतो.', 'क्षमतांना विकासपूरक असा सामान्य घटक असतो.', 'विशेष घटक सर्व कार्यात व्यक्तीला उपयुक्त असतो.'], 0],
+    ['intel', 'TET 2021 · प्र. 82', '"स्वतःच्या व इतरांच्या भावभावनांवर नियंत्रण ठेवणे व नियमन करण्याची क्षमता, विचार व कृती यांच्या मार्गदर्शनासाठी भावनांचा उपयोग करण्याची क्षमता म्हणजे भावनिक बुद्धिमत्ता होय." ही व्याख्या खालीलपैकी कोणत्या मानसशास्त्रज्ञाने दिली?', ['आल्फ्रेड बीने', 'डेव्हिड वेश्लर', 'पीटर सॅलोव्ही', 'हॉवर्ड गार्डनर'], 2],
+    ['intel', 'TET 2021 · प्र. 89', '"व्यक्तिमत्त्व म्हणजे स्वतःच्या परिसराशी व्यक्तीचे जे वैशिष्ट्यपूर्ण समायोजन होत असते त्याला कारणीभूत असणारी व वर्तनाला चालना देणारी शारीरिक आणि मानसिक यंत्रणांची गतिशील संघटना होय." अशी व्यक्तिमत्त्वाची व्याख्या खालीलपैकी कोणत्या मानसशास्त्रज्ञाने दिली?', ['नॉर्मन एल मन', 'जी डब्ल्यू ऑलपोर्ट', 'जी ए किंबल', 'जे. बी. वॅटसन'], 1],
+    ['intel', 'TET 2017 · प्र. 69', 'गिलफोर्ड यांनी बुद्धिचे स्वरूप ज्या संरचनेच्या आकारात मांडले आहेत त्याच्या खालीलपैकी तीन मिती कोणत्या?', ['आशय, संबंध, निर्मिती', 'क्रिया, संबंध, निर्मिती', 'संबंध, संकेत, निर्मिती', 'आशय, क्रिया, निर्मिती'], 3],
+    ['intel', 'TET 2017 · प्र. 88', 'इतरांच्या क्षमता, कमतरता समजून घेणे, त्यांना योग्य प्रकारे समजावून देता येणे, इतरांच्या दृष्टिकोनातून विचार करणे, दुसऱ्यांच्या भावनांचा सन्मान करणे, ही सर्व लक्षणे खालीलपैकी कोणत्या भावनिक क्षमतेची आहेत?', ['तद्नुभूती', 'अभिप्रेरणा', 'आत्मनियंत्रण', 'आत्मपरिचय'], 0],
+    ['intel', 'TET 2013 · प्र. 77', '\'बुद्धिमत्ता म्हणजे बदलत्या परिस्थितीत नव्या गरजा भागविण्यासाठी वेगवेगळ्या प्रकारे विचार करण्याची शक्ती\' असे _______ यांनी म्हटले आहे.', ['स्टर्न', 'मॅकड्यूगल', 'गेटस्', 'विल्यम जेम्स'], 0],
+    ['intel', 'TET 2013 · प्र. 78', 'आकलन, शोध, दिशा व टिका हे बुद्धिचे चार पैलू आहेत असे _______ यांनी मांडले.', ['विल्यम स्टर्न', 'टर्मन', 'थॉर्नडाईक', 'अल्फ्रेड बिने'], 3],
+    ['intel', 'TET 2013 · प्र. 79', 'शैक्षणिक बुद्धिमत्तेला भावनिक बुद्धिमत्तेचे सहाय्य असले पाहिजे असा विचार _______ यांनी मांडला.', ['स्पिअरमन', 'थर्स्टन', 'गिलफोर्ड', 'डॅनियल गोलमन'], 3]);
+
+  // ── धडा 5: संवेदना, अवबोध, कल्पना, विचार व स्मरण (cog) ──
+  cat('att', r => [`"${r}" — हे कोणत्या प्रकारच्या अवधानाचे उदाहरण आहे?`, `"${r}" — which kind of attention is this?`], l => [`"${l}" चे उदाहरण कोणते?`, `Which is an example of "${l}"?`], null, ['अवधानाचा प्रकार|Kind of attention', 'उदाहरण|Example']);
+  [['ऐच्छिक अवधान|Voluntary attention', 'परीक्षेसाठी मुद्दाम मन लावून अभ्यास करणे|studying hard on purpose for the exam'], ['अनैच्छिक (उत्स्फूर्त) अवधान|Involuntary attention', 'अचानक मोठा आवाज झाल्यावर लक्ष तिकडे जाणे|turning towards a sudden loud bang'], ['अभ्यस्त (सवयीचे) अवधान|Habitual attention', 'चित्र रेखाटण्यात चित्रकार इतका रंगतो की स्थळकाळाचे भान राहत नाही|a painter so lost in drawing that time and place are forgotten']].forEach(([a, b]) => rel('cog', 'att', a, [b]));
+  cat('gest', r => [`"${r}" — अवबोधाचे कोणते (गेस्टाल्ट) तत्त्व यात दिसते?`, `"${r}" — which (Gestalt) law of perception is this?`], l => [`"${l}" या तत्त्वाचे उदाहरण कोणते?`, `Which is an example of the law of "${l}"?`], null, ['तत्त्व|Law', 'उदाहरण|Example']);
+  [['सादृश्य|Similarity', 'लहान वस्तूंचा एक गट व मोठ्या वस्तूंचा दुसरा गट दिसतो|small things are seen as one group, big things as another'], ['सान्निध्य|Proximity', 'जवळजवळ असलेले ठिपके एका गटासारखे दिसतात|dots close together are seen as one group'], ['पूर्णत्व (समापन)|Closure', 'अर्धवट काढलेले वर्तुळही पूर्ण वर्तुळ म्हणून दिसते|a broken circle is still seen as a whole circle'], ['अखंडत्व|Continuity', 'वळणदार रेषा तुटली तरी एकच रेषा म्हणून दिसते|a curving line seen as one line even where it breaks'], ['आकृती-पार्श्वभूमी|Figure and ground', 'काळ्या फळ्यावरील पांढरी अक्षरे उठून दिसतात|white letters stand out on a blackboard']].forEach(([a, b]) => rel('cog', 'gest', a, [b]));
+  cat('imag', r => [`"${r}" — हे कोणत्या प्रकारच्या कल्पनेचे उदाहरण आहे?`, `"${r}" — which kind of imagination is this?`], l => [`"${l}" चे उदाहरण कोणते?`, `Which is an example of "${l}"?`], null, ['कल्पनेचा प्रकार|Kind of imagination', 'उदाहरण|Example']);
+  [['पुनरुत्पादित कल्पना|Reproductive imagination', 'पाहिलेला क्रिकेटचा सामना मनःपटलावर जसाच्या तसा दिसणे|seeing a cricket match one watched exactly as it was'], ['सृजनात्मक कल्पना|Creative imagination', 'कवी, लेखक, चित्रकार यांची नवनिर्मिती|the new creations of poets, writers and painters'], ['व्यावहारिक कल्पना|Practical imagination', 'घरातील जागेत कपाट कसे बसवायचे याचा आराखडा मनात तयार करणे|planning in the mind how a cupboard will fit in a room'], ['स्वैर कल्पना (दिवास्वप्न)|Fantasy (day-dreaming)', 'वर्गात बसून "मी राजा झालो तर…" असे स्वप्न रंगवणे|day-dreaming in class "if I became a king…"']].forEach(([a, b]) => rel('cog', 'imag', a, [b]));
+  cat('memdef', r => [`"${r}" — स्मरणाची ही व्याख्या कोणी केली?`, `"${r}" — whose definition of memory is this?`], l => [`${l} यांच्या मते स्मरण म्हणजे काय?`, `According to ${l}, what is memory?`], null, ['मानसशास्त्रज्ञ|Psychologist', 'व्याख्या|Definition']);
+  [['वुडवर्थ व मार्क्विस|Woodworth and Marquis', 'पूर्वी केलेले अध्ययन आठवणे म्हणजे स्मरण|memory is recalling what was learnt before'], ['मॅकडूगल|McDougall', 'पूर्वानुभव बोधावस्थेच्या पातळीवर आणणे म्हणजे स्मरण|memory is bringing past experience back to awareness'], ['स्टाऊट|Stout', 'गतानुभवाचे पुनरुज्जीवन म्हणजे स्मरण|memory is the revival of past experience'], ['रॉस|Ross', 'स्मृती म्हणजे नवा अनुभव|memory is a new experience']].forEach(([a, b]) => rel('cog', 'memdef', a, [b]));
+  rel('cog', 'def', 'विस्मरण|Forgetting', ['शिकलेले आठवण्यात अपयश येणे|failing to recall what was learnt']);
+  rel('cog', 'def', 'धारणा|Retention', ['ज्ञानेंद्रियांमार्फत घेतलेला अनुभव जपून ठेवणे|keeping safe an experience taken in through the senses']);
+  rel('cog', 'def', 'काकतालीय न्याय|Chance coincidence (false cause)', ['योगायोगाने एकामागोमाग घडलेल्या घटनांमध्ये कार्यकारण संबंध जोडणे|seeing cause and effect in two events that only happened together by chance']);
+  TF.push(['cog', 'संवेदना व अवबोधाबाबत|about sensation and perception',
+    ['संवेदना ही प्राथमिक स्वरूपाची मानसिक प्रक्रिया आहे|sensation is a primary mental process', 'संवेदनेला अर्थ लावणे म्हणजे अवबोध|giving meaning to a sensation is perception', 'अवबोध वस्तुनिष्ठ तर प्रतिमा व्यक्तिनिष्ठ असते|perception is objective, an image is subjective', 'प्रतिमा अवबोधापेक्षा अधिक अस्थिर असते|an image is less steady than a perception', 'पूर्वानुभवाशिवाय प्रतिमा तयार होत नाही|an image cannot form without past experience'],
+    ['संवेदना ही फक्त आंतरिक प्रक्रिया आहे|sensation is only an inner process', 'आपली इच्छा असेल तरच संवेदना होते|sensation happens only when we want it', 'अवबोध व्यक्तिनिष्ठ तर प्रतिमा वस्तुनिष्ठ असते|perception is subjective, an image is objective', 'प्रतिमांची तीव्रता सर्वांमध्ये सारखीच असते|images are equally strong in everyone']]);
+  TF.push(['cog', 'स्मरण व विस्मरणाबाबत|about memory and forgetting',
+    ['धारणा बोधावस्थेत असेल तर चटकन आठवते|what is held in awareness is recalled quickly', 'अभ्यासानंतर लगेच दुसरे काम केल्यास विस्मरण वाढते|doing other work right after study increases forgetting', 'जाणीवपूर्वक दमन केल्यास विस्मरण होते|pushing things away on purpose causes forgetting', 'विस्मरण ही उपयुक्त प्रक्रियाही आहे|forgetting is also a useful process', 'धारणा व्यक्तिपरत्वे भिन्न असते|retention differs from person to person'],
+    ['धारणा जितकी कमी तितके विस्मरण कमी|the less the retention, the less the forgetting', 'एका व्यक्तीची धारणाशक्ती सर्व गोष्टींच्या बाबतीत सारखी असते|a person remembers everything equally well', 'अभ्यासानंतर झोप घेतल्यास विस्मरण वाढते|sleeping after study increases forgetting', 'पाठोपाठ कविता पाठ केल्याने धारणेवर परिणाम होत नाही|learning poems one after another does not affect retention']]);
+  SPLIT.push(['cog', ['अवधानाचे बाह्य घटक|outer factors of attention', 'अवधानाचे आंतरिक घटक|inner factors of attention'], ['तीव्रता|intensity', 'आकार|size', 'पुनरावृत्ती|repetition', 'वैचित्र्य (नावीन्य)|novelty', 'गती|movement', 'विरोध (भिन्नता)|contrast'], ['अभिरुची|interest', 'तात्कालिक गरज|immediate need', 'मनोवृत्ती|attitude', 'ध्येय|goal', 'सवय|habit']]);
+  PYQ.push(['cog', 'TET 2021 · प्र. 72', 'केवळ ज्ञानेंद्रिय उद्दीपीत होऊन जी प्राथमिक स्वरूपाची मानसिक प्रक्रिया होते ती संवेदना होय. खाली दिलेल्या विधानांमध्ये संवेदनेविषयी कोणते विधान योग्य आहे?', ['संवेदना ही फक्त आंतरिक प्रक्रिया आहे.', 'आपली इच्छा असेल तरच संवेदना होते.', 'संवेदनेच्या बाबतीत व्यक्ती ही सक्रिय असते.', 'संवेदन प्रक्रिया मनाचा एक अकरणरूप व्यापार आहे.'], 3],
+    ['cog', 'TET 2021 · प्र. 73', 'हरवलेले नाणे शोधतांना कागदाचा पांढरा वर्तुळाकार तुकडा ते नाणे असल्याचा भास होतो, चांदण्या रात्री दूर एखादे झुडप पाहून मनुष्य वा एखादा प्राणी असल्याचा भास होतो. हे खालीलपैकी अवबोधाच्या कोणत्या इंद्रियभ्रम दोषामुळे होते?', ['परिचितता', 'भौमितिक इंद्रियभ्रम', 'विशिष्ट मन:स्थिति', 'विशिष्ट भौतिक परिस्थिती'], 2],
+    ['cog', 'TET 2021 · प्र. 74', 'ज्ञानेंद्रिय उद्दीपित न होता एखाद्या पुर्वानुभवाचे पुनरुज्जीवन होणे म्हणजे प्रतिमा होय. खाली दिलेल्या विधानांमध्ये कोणते विधान प्रतिमेचे वैशिष्ट्य आहे?', ['प्रतिमा स्थिर असतात.', 'प्रतिमांची तीव्रता सर्वांमध्ये सारखीच असते.', 'पूर्वानुभवाशिवाय प्रतिमा तयार होत नाही.', 'सर्व प्रतिमा सारख्याच तीव्रतेने निर्माण होतात.'], 2],
+    ['cog', 'TET 2021 · प्र. 76', 'मन यांच्या मते पुर्वानुभवाच्या विविध अंगांची मनातल्या मनात जुळवाजुळव करणे म्हणजे ........ होय.', ['स्मरण', 'बुद्धी', 'विचार', 'प्रेरणा'], 2],
+    ['cog', 'TET 2021 · प्र. 77', 'दोन घटना एकामागोमाग घडल्या तर त्यामध्ये कार्यकारण संबंध जोडण्याचा प्रयत्न केला जातो. उदा. परीक्षेला जातांना मांजर आडवे जाणे हे परीक्षेत नापास होण्याचे कारण ठरवले जाते. हे खालीलपैकी विचार प्रक्रियेतील कोणत्या अडथळ्यामुळे होते.', ['प्रतिकूल ग्रह', 'काकतालीय न्याय', 'इच्छानुगामी विचार', 'निरीक्षणातील दोष'], 1],
+    ['cog', 'TET 2021 · प्र. 78', 'धारणेबाबत खालीलपैकी कोणते वैशिष्ट्य योग्य आहे?', ['पाठोपाठ कविता पाठ केल्यास धारणेवर परिणाम होत नाही.', 'धारणा बोधावस्थेत असेल तर आपल्याला चटकन आठवते.', 'धारणा उपबोधावस्थेत असेल तर आपल्याला चटकन आठवते.', 'अबोधावस्थेतील बाबी प्रयत्न केल्यावर आठवतात.'], 1],
+    ['cog', 'TET 2021 · प्र. 79', 'विस्मरणाबद्दलचे खालीलपैकी कोणते वैशिष्ट्य अयोग्य आहे?', ['विस्मरण ही महत्वाची प्रक्रिया आहे.', 'स्मरण चांगले राहण्यासाठी बऱ्याच गोष्टी विसरल्या पाहिजेत.', 'धारणा जितकी कमी तितके विस्मरण कमी.', 'धारणा जितकी जास्त तितके विस्मरण कमी.'], 2],
+    ['cog', 'TET 2017 · प्र. 72', 'लहान वस्तू व मोठया वस्तू एकत्र ठेवल्या तर लहान वस्तुंचा एक व मोठया वस्तुंचा एक असे दोन गट दिसतात, हे बाह्य उद्दिपकांच्या वर्गीकरणाच्या कोणत्या तत्त्वानुसार जाणवते?', ['सान्निध्य', 'सादृश्य', 'अखंडत्त्व', 'समावेश'], 1],
+    ['cog', 'TET 2017 · प्र. 76', 'अवधान केंद्रिकरण करण्यास अभिरूची महत्त्वाची भूमिका वजावते, यासाठी खालीलपैकी कोणते विधान समर्थन करत नाही?', ['अभिरूचि ही नैसर्गिक व संपादित नसते', 'अध्ययनार्थ्याला यश मिळत गेले की अभिरूची निर्माण होते', 'शिक्षकाच्या व्यक्तिमत्त्वाचा परिणाम अवधान व अभिरूची निर्माण करण्यास होतो', 'विविध उपक्रमांचा वापर केल्यास मुलांमध्ये अभिरूची निर्माण होऊन त्यांचे अवधान शिक्षकाकडे खेचले जाते'], 0],
+    ['cog', 'TET 2013 · प्र. 63', 'कातडयाच्या निर्जीव पट्टयाला अंधारात साप समजून आपण घाबरतो हे _______ चे उदाहरण आहे.', ['समावेश', 'मनाचा कल', 'इंद्रियभ्रम', 'चित्तभ्रम'], 2],
+    ['cog', 'TET 2013 · प्र. 66', 'कवि, लेखक, कलाकार, चित्रपट यांतील कल्पना _______ प्रकारच्या असतात.', ['अनुकरणात्मक', 'सृजनात्मक', 'व्यावहारिक', 'पुनरुत्पादित'], 1],
+    ['cog', 'TET 2013 · प्र. 70', 'कोणतीही गोष्ट जाणून घेण्यासाठी मनाने केलेली धडपड म्हणजे _______ होय.', ['विस्मरण', 'स्मरण', 'अवधान', 'कल्पना'], 2],
+    ['cog', 'TET 2013 · प्र. 74', 'स्मृती म्हणजे नवा अनुभव असे _______ यांनी म्हटले आहे.', ['स्टाऊट', 'रॉस', 'एबिंगहॉस', 'मन'], 1],
+    ['cog', 'TET 2013 · प्र. 75', 'चित्रकार चित्र रेखाटण्यात इतका रंगून जातो की त्याला स्थळकाळाचे भान राहत नाही हे _______ अवधानाचे उदाहरण होय.', ['अभ्यस्त', 'ऐच्छिक', 'अनैच्छिक', 'वरीलपैकी कोणतेही नाही'], 0],
+    ['cog', 'TET 2013 · प्र. 76', 'बाह्य उद्दिपकासंबंधी मज्जातंतूमार्फत मेंदूकडे पोहचविल्या जाणाऱ्या प्राथमिक स्वरूपाच्या मानसिक क्रियेला _______ म्हणतात.', ['अवबोध', 'प्रतिमा', 'संवेदना', 'कल्पना'], 2]);
+
+
+  // ── धडा 6: प्रेरणा, भावना व समायोजन (motiv) ──
+  cat('confl', r => [`"${r}" — लेविन यांच्या मते हा कोणता मानसिक संघर्ष आहे?`, `"${r}" — according to Lewin, which conflict is this?`], l => [`"${l}" चे उदाहरण कोणते?`, `Which is an example of an "${l}" conflict?`], null, ['संघर्षाचा प्रकार|Kind of conflict', 'उदाहरण|Example']);
+  [['हवे-हवे संघर्ष|Approach–approach', 'खिशात पैसे थोडे; मित्रांना पार्टी द्यायची आहे आणि सिनेमाही पाहायचा आहे|little money: wants to give friends a party and also see a film'], ['नको-नको संघर्ष|Avoidance–avoidance', 'अभ्यासाचे कष्ट नकोत आणि नापास होणेही नको|does not want to study hard and does not want to fail either'], ['हवे-नको संघर्ष|Approach–avoidance', 'आवडता पदार्थ खावासा वाटतो पण पोटात जागा नाही|wants the favourite dish but the stomach is full']].forEach(([a, b]) => rel('motiv', 'confl', a, [b]));
+  cat('stress', r => [`"${r}" — हा कोणत्या प्रकारचा ताण आहे?`, `"${r}" — what kind of stress is this?`], l => [`"${l}" चे उदाहरण कोणते?`, `Which is an example of "${l}"?`], null, ['ताणाचा प्रकार|Kind of stress', 'उदाहरण|Example']);
+  [['शारीरिक ताण|Physical stress', 'पुरेशी झोप न मिळणे|not getting enough sleep'], ['परिवेशीय ताण|Environmental stress', 'वायुप्रदूषण, गोंगाट|air pollution, noise'], ['मानसिक ताण|Mental stress', 'वैफल्य (अपयशाची भावना)|frustration'], ['सामाजिक ताण|Social stress', 'शेजाऱ्यांशी सलोख्याचे संबंध नसणे|bad relations with the neighbours']].forEach(([a, b]) => rel('motiv', 'stress', a, [b]));
+  cat('gland', r => [`"${r}" — हा स्राव कोणत्या ग्रंथीतून स्रवतो?`, `"${r}" — which gland gives out this hormone?`], l => [`${l} मधून कोणता स्राव स्रवतो?`, `Which hormone does the ${l} give out?`], null, ['ग्रंथी|Gland', 'स्राव|Hormone']);
+  [['कंठ ग्रंथी (थायरॉईड)|Thyroid gland', 'थायरॉक्सिन (महत्त्वाकांक्षा, चयापचय)|thyroxine (drive, metabolism)'], ['वृक्कस्थ (अधिवृक्क) ग्रंथी|Adrenal gland', 'अ‍ॅड्रेनलिन (आणीबाणीचा स्राव; कमी झाल्यास व्यक्ती अशक्त)|adrenaline (the emergency hormone; too little makes one weak)'], ['मस्तक (पीयूष) ग्रंथी|Pituitary gland', 'वृद्धी संप्रेरक (प्रमुख ग्रंथी)|growth hormone (the master gland)'], ['स्वादुपिंड|Pancreas', 'इन्सुलिन (रक्तातील साखर)|insulin (blood sugar)']].forEach(([a, b]) => rel('motiv', 'gland', a, [b]));
+  rel('motiv', 'mech', 'नकारात्मकता|Negativism', ['सांगितलेल्या गोष्टीच्या उलट वागणे|doing the opposite of what one is told']);
+  rel('motiv', 'mech', 'प्रतिक्रिया-निर्मिती|Reaction formation', ['मनात द्वेष असताना वरवर अति प्रेम दाखवणे|showing too much love while hating inside']);
+  SEQ.motiv.push(['प्रेरणाचक्राचा|the motivation cycle', ['गरज|Need', 'चालना (प्रेरणा)|Drive', 'उद्दिष्टाभिमुख वर्तन|Goal-directed behaviour', 'उद्दिष्टप्राप्ती|Reaching the goal', 'तणावमुक्ती|Relief of tension']],
+    ['मानसिक समायोजन प्रक्रियेच्या घटकांचा|the parts of mental adjustment', ['प्रेरणा|Motive', 'विफलता|Frustration', 'विविध प्रतिक्रिया|Varied responses', 'समस्यापूर्ती|Solution']]);
+  SPLIT.push(['motiv', ['आंतरिक प्रेरणा|intrinsic motivation', 'बाह्य प्रेरणा|extrinsic motivation'], ['विषयाची आवड (अभिरुची)|liking for the subject', 'जिज्ञासा|curiosity', 'आत्मसमाधान|self-satisfaction', 'काहीतरी नवे शिकण्याचा आनंद|the joy of learning something new'], ['बक्षीस|a prize', 'जास्त गुण|high marks', 'शिक्षकांची स्तुती|the teacher\'s praise', 'शिक्षेची भीती|fear of punishment', 'स्पर्धेत पहिला क्रमांक|first place in a contest']]);
+  TF.push(['motiv', 'आंतरिक प्रेरणेबाबत|about intrinsic motivation',
+    ['विषयाची आवड ही आंतरिक प्रेरणा आहे|liking a subject is intrinsic motivation', 'आंतरिक प्रेरणा व अभिरुची यांचा निकटचा संबंध आहे|intrinsic motivation and interest are closely linked', 'अभिरुची हा आंतरिक प्रेरणेचा पाया आहे|interest is the base of intrinsic motivation', 'आंतरिक प्रेरणेने झालेले अध्ययन अधिक टिकते|learning from intrinsic motivation lasts longer'],
+    ['प्रोत्साहके (बक्षीस, गुण) आंतरिक प्रेरणा आहेत|incentives (prizes, marks) are intrinsic motivation', 'आंतरिक प्रेरणा नेहमी बाहेरून दिली जाते|intrinsic motivation is always given from outside', 'शिक्षेची भीती ही आंतरिक प्रेरणा आहे|fear of punishment is intrinsic motivation']]);
+  TF.push(['motiv', 'कुसमायोजनाबाबत|about maladjustment',
+    ['परिस्थितीला शरण जाणे हे कुसमायोजनाचे लक्षण आहे|giving in to the situation is a sign of maladjustment', 'खोटे समाधान मानणे हे कुसमायोजनाचे लक्षण आहे|false satisfaction is a sign of maladjustment', 'सतत दिवास्वप्न पाहणे हे कुसमायोजनाचे लक्षण आहे|constant day-dreaming is a sign of maladjustment'],
+    ['मानसिक ताण कमी होणे हे कुसमायोजनाचे लक्षण आहे|less mental stress is a sign of maladjustment', 'समस्येला धैर्याने सामोरे जाणे हे कुसमायोजनाचे लक्षण आहे|facing a problem bravely is a sign of maladjustment', 'मित्रांशी चांगले संबंध हे कुसमायोजनाचे लक्षण आहे|good relations with friends are a sign of maladjustment']]);
+  PYQ.push(['motiv', 'TET 2021 · प्र. 80', 'आंतरिक प्रेरणेबाबत खालीलपैकी कोणते विधान अयोग्य आहे?', ['विषयाची आवड ही आंतरिक प्रेरणा आहे.', 'आंतरिक प्रेरणा व अभिरूची यांचा निकटचा संबंध आहे.', 'प्रोत्साहके ही आंतरिक प्रेरणा आहेत.', 'अभिरूची हा आंतरिक प्रेरणेचा पाया आहे.'], 2],
+    ['motiv', 'TET 2021 · प्र. 84', 'परीक्षेत साधे यश मिळाल्यास "मी मुळीच अभ्यास केला नव्हता, तरी मला इतके गुण मिळाले" असे सांगत सुटणे म्हणजे ................ संरक्षण यंत्रणेचा वापर करणे.', ['तादात्म्य', 'नकारात्मकता', 'प्रतिपूरण', 'कृतकसमर्थन'], 3],
+    ['motiv', 'TET 2021 · प्र. 90', 'वृकस्थ ग्रंथीतून पाझरणाऱ्या अँड्रेनलिन या स्त्रावाचे प्रमाण कमी झाल्यास खालीलपैकी कोणता परिणाम दिसून येतो?', ['पौरूषत्व दिसून येते.', 'स्वास्थ्य जाणवते.', 'व्यक्ती अशक्त दिसते.', 'व्यक्ती स्थिर वृत्तीची दिसते.'], 2],
+    ['motiv', 'TET 2017 · प्र. 90', 'मानसिक पातळीवर समायोजन प्रक्रियेच्या घटकांचा खालीलपैकी कोणता गट योग्य आहे?', ['प्रेरणा, विफलता, आत्मभान, अभिप्रेरणा', 'प्रेरणा, विफलता, विविध प्रतिक्रिया, समस्यापूर्ती', 'प्रेरणा, विविध प्रतिक्रिया, आत्मभान, समस्यापूर्ती', 'प्रेरणा, समस्यापूर्ती, विविध प्रतिक्रिया, अभिप्रेरण'], 1],
+    ['motiv', 'TET 2013 · प्र. 80', 'साध्य गाठण्यास प्रवृत्त करणाऱ्या, विशिष्ट दिशेने वाटचाल करावयास लावणाऱ्या आणि वर्तनासाठी उत्साह टिकवून धरणाऱ्या शक्तींचे मिश्रण म्हणजे _______ होय.', ['भावना', 'धारणा', 'प्रेरणा', 'बुद्धिमत्ता'], 2]);
+
+  // ── धडा 7: अध्यापनशास्त्र (ped) ──
+  cat('fam', r => [`"${r}" — हे प्रतिमान जॉईस व वील यांच्या कोणत्या कुलात मोडते?`, `"${r}" — which of Joyce and Weil's families does this model belong to?`], l => [`खालीलपैकी कोणते प्रतिमान "${l}" या कुलात मोडते?`, `Which model belongs to the family "${l}"?`], l => [`खालीलपैकी कोणते प्रतिमान "${l}" या कुलात मोडत नाही?`, `Which model does NOT belong to the family "${l}"?`], ['प्रतिमानांचे कुल|Family of models', 'प्रतिमान|Model']);
+  rel('ped', 'fam', 'ज्ञानप्रक्रियाकरण प्रतिमाने|Information-processing models', ['उद्गमन विचार प्रतिमान (हिल्डा टाबा)|Inductive thinking (Hilda Taba)', 'पृच्छा प्रशिक्षण प्रतिमान (रिचर्ड सचमन)|Inquiry training (Richard Suchman)', 'जीवशास्त्रीय पृच्छा प्रतिमान (जोसेफ श्वाब)|Biological inquiry (Joseph Schwab)', 'संबोध साध्यता प्रतिमान (जेरोम ब्रूनर)|Concept attainment (Jerome Bruner)', 'अग्रत संघटक प्रतिमान (ऑसुबेल)|Advance organizer (Ausubel)']);
+  rel('ped', 'fam', 'सामाजिक आंतरक्रिया प्रतिमाने|Social-interaction models', ['समूह अन्वेषण प्रतिमान|Group investigation', 'न्यायतत्त्व शास्त्रीय शोध प्रतिमान|Jurisprudential inquiry', 'भूमिका पालन प्रतिमान|Role playing']);
+  rel('ped', 'fam', 'व्यक्तिगत विकास प्रतिमाने|Personal models', ['अनिर्देशित अध्यापन प्रतिमान (कार्ल रॉजर्स)|Non-directive teaching (Carl Rogers)', 'सर्जनात्मक (सिनेक्टिक्स) प्रतिमान|Synectics', 'जाणीव प्रशिक्षण प्रतिमान|Awareness training']);
+  rel('ped', 'fam', 'वर्तन-परिवर्तन प्रतिमाने|Behaviour-modification models', ['आत्मविश्वास प्रशिक्षण|Assertive training', 'मानसिक तणाव कपातीकरण|Stress reduction', 'निःसंवेदनीकरण|Desensitisation', 'प्रभुत्व अध्ययन|Mastery learning']);
+  cat('meth', r => [`"${r}" — शिक्षक कोणती अध्यापन पद्धती वापरत आहेत?`, `"${r}" — which teaching method is the teacher using?`], l => [`"${l}" चे वर्णन कोणते?`, `Which describes the "${l}"?`], null, ['पद्धती|Method', 'वर्णन|Description']);
+  [['प्रयोग-दिग्दर्शन पद्धती|Demonstration method', 'पूर्वतयारी करून सर्वांना दिसेल असा प्रयोग करून दाखवतात व निरीक्षणाच्या सूचना देतात|prepare, show an experiment all can see and tell them what to watch'], ['प्रकल्प पद्धती|Project method', 'मुले गटाने एखादे खरेखुरे काम योजून पूर्ण करतात|children plan and finish a real piece of work in groups'], ['चर्चा पद्धती|Discussion method', 'एखाद्या प्रश्नावर मुले आपापली मते मांडून निष्कर्ष काढतात|children give their views on a question and reach a conclusion'], ['व्याख्यान (कथन) पद्धती|Lecture method', 'शिक्षक बोलतात व मुले ऐकतात; कमी वेळात जास्त आशय|the teacher talks and children listen; much content in little time'], ['स्वयंशोध (ह्युरिस्टिक) पद्धती|Heuristic method', 'मुले स्वतः प्रयोग करून नियम शोधतात|children find the rule themselves by doing experiments'], ['भूमिका पालन (नाट्यीकरण)|Role play', 'मुले पाठातील पात्रांची भूमिका करून प्रसंग सादर करतात|children act out the characters of the lesson']].forEach(([a, b]) => rel('ped', 'meth', a, [b]));
+  cat('psyd', r => [`"${r}" — मानसशास्त्राची ही व्याख्या कोणी केली?`, `"${r}" — who defined psychology like this?`], l => [`${l} यांनी मानसशास्त्राची कोणती व्याख्या केली?`, `How did ${l} define psychology?`], null, ['मानसशास्त्रज्ञ|Psychologist', 'व्याख्या|Definition']);
+  [['ॲरिस्टॉटल|Aristotle', 'आत्म्याचे शास्त्र|the science of the soul'], ['वुंट|Wundt', 'बोधावस्थेचे (जाणिवेचे) शास्त्र|the science of consciousness'], ['वॉटसन|Watson', 'मानवी वर्तनाचे शास्त्र|the science of human behaviour'], ['विल्यम जेम्स|William James', 'मानसिक जीवनाचे शास्त्र|the science of mental life']].forEach(([a, b]) => rel('ped', 'psyd', a, [b]));
+  cat('edu', r => [`"${r}" — हे कार्य कोणाचे?`, `"${r}" — whose work is this?`], l => [`${l} यांचे शिक्षणातील कार्य कोणते?`, `What is ${l}'s work in education?`], null, ['शिक्षणतज्ज्ञ|Educationist', 'कार्य|Work']);
+  [['गिजुभाई बधेका|Gijubhai Badheka', '1921 मध्ये दक्षिणामूर्ती (भावनगर) येथे "बालमंदिर"|"Balmandir" at Dakshinamurti (Bhavnagar), 1921'], ['ताराबाई मोडक|Tarabai Modak', 'कोसबाड येथे अंगणवाडी व आदिवासी बालशिक्षण|anganwadi and tribal pre-school at Kosbad'], ['महात्मा फुले|Mahatma Phule', '1848 मध्ये पुण्यात मुलींची पहिली शाळा|the first girls\' school in Pune, 1848'], ['महात्मा गांधी|Mahatma Gandhi', 'नई तालीम (मूलोद्योगी शिक्षण, वर्धा 1937)|Nai Talim (basic education, Wardha 1937)'], ['रवींद्रनाथ टागोर|Rabindranath Tagore', 'शांतिनिकेतन (निसर्गाच्या सान्निध्यात शिक्षण)|Shantiniketan (learning close to nature)'], ['फ्रोबेल|Froebel', 'बालोद्यान (किंडरगार्टन) — खेळातून शिक्षण|kindergarten — learning through play'], ['मारिया मॉन्टेसरी|Maria Montessori', 'इंद्रियशिक्षण साहित्य व मॉन्टेसरी पद्धत|sense-training material and the Montessori method']].forEach(([a, b]) => rel('ped', 'edu', a, [b]));
+  rel('ped', 'th', 'ब्रूस जॉईस व मार्शा वील|Bruce Joyce and Marsha Weil', ['अध्यापन प्रतिमानांचे जनक (चार कुले)|fathers of models of teaching (four families)']);
+  TF.push(['ped', 'अध्यापन प्रक्रियेबाबत|about the teaching process',
+    ['अध्यापन ही शिक्षक, अध्ययनार्थी व विषय यांच्यातील आंतरक्रिया आहे|teaching is an interaction of teacher, learner and subject', 'अध्यापन हेतुपूर्वक आयोजित केलेले असते|teaching is planned with a purpose', 'अध्ययन गतिमान करण्याचे सामर्थ्य अध्यापनात असते|teaching has the power to speed up learning', 'यशस्वी अध्यापन म्हणजे परिणामकारक अध्ययन|successful teaching means effective learning', 'वर्ग अध्यापनात वातावरण निर्मिती महत्त्वाची असते|creating the right classroom climate matters'],
+    ['अध्ययनार्थ्याचा परिणाम शिक्षकावर होत नाही|the learner has no effect on the teacher', 'अध्ययनार्थ्याच्या उपजत क्षमता विकसित करणे अनावश्यक असते|developing the learner\'s inborn abilities is not needed', 'यशस्वी अध्यापन म्हणजे फक्त 100% निकाल|successful teaching means only a 100% result', 'अध्यापनात विद्यार्थ्यांचा दैनंदिन अनुभव महत्त्वाचा नसतो|children\'s daily experience does not matter in teaching']]);
+  TF.push(['ped', 'व्याख्यान पद्धतीबाबत|about the lecture method',
+    ['कमी वेळात जास्त आशय शिकवता येतो|much content can be taught in little time', 'कल्पनाविलासाचे नवे दालन उघडते|it opens new doors to imagination', 'मोठ्या वर्गासाठी सोयीची असते|it suits a large class'],
+    ['मुलांचा सक्रिय सहभाग सर्वाधिक असतो|children take the most active part', 'कौशल्ये शिकवण्यासाठी सर्वोत्तम पद्धत आहे|it is the best method for teaching skills', 'प्रत्येक मुलाच्या गतीनुसार शिकवता येते|it goes at each child\'s own pace']]);
+  EX.push(['ped', R => {
+    const x = R.pick([['ज्ञान|Knowledge', '"दासबोध हा ग्रंथ कोणी लिहिला?"|"Who wrote Dasbodh?"'], ['आकलन|Comprehension', '"प्रकाशसंश्लेषण तुमच्या शब्दांत स्पष्ट करा."|"Explain photosynthesis in your own words."'], ['उपयोजन|Application', '"सूत्र वापरून तुमच्या वर्गाचे क्षेत्रफळ काढा."|"Use the formula to find the area of your classroom."'], ['विश्लेषण|Analysis', '"पाऊस कमी पडण्याची कारणे शोधा."|"Find the reasons for poor rainfall."'], ['मूल्यमापन|Evaluation', '"प्लास्टिक बंदी योग्य की अयोग्य? मत द्या."|"Is the plastic ban right or wrong? Give your view."']]);
+    const [m, e] = x[1].split('|');
+    return { q: `शिक्षकांनी विचारले: ${m} — ब्लूम यांच्या वर्गीकरणानुसार हा प्रश्न कोणत्या उद्दिष्टाचा आहे?|The teacher asks: ${e} — in Bloom's taxonomy, which objective does this test?`, a: x[0], w: ['ज्ञान|Knowledge', 'आकलन|Comprehension', 'उपयोजन|Application', 'विश्लेषण|Analysis', 'मूल्यमापन|Evaluation'] };
+  }]);
+  PYQ.push(['ped', 'TET 2021 · प्र. 63', 'प्रभावी अध्यापनातून विद्यार्थ्यांमध्ये अध्ययनशील वृत्तीची निर्मिती व्हावी म्हणून खालीलपैकी कोणत्या क्षमता महत्त्वाच्या आहेत?\nअ) चिकित्सक वृत्ती निर्माण व्हावी.\nब) स्वतंत्र विचार करण्याची क्षमता निर्माण व्हावी.\nक) नीर विवेक बुद्धि निर्माण व्हावी.\nड) समस्येची उकल करण्याची कुवत निर्माण व्हावी.', ['अ, ब आणि क', 'अ, ब आणि ड', 'ब, क आणि ड', 'अ, ब, क, ड सर्व'], 3],
+    ['ped', 'TET 2021 · प्र. 64', 'खालीलपैकी कोणत्या प्रतिमानाचे उद्दिष्ट हे ज्ञानात्मक, वैचारिक, बौद्धिक अंगांचा विकास घडवून आणणे आणि उद्गामी व अवगामी विचार प्रक्रियेची क्षमता विकसित करणे हे आहे?', ['ज्ञान प्रक्रियाकरण प्रतिमाने', 'व्यक्तिगत विकास प्रतिमाने', 'सामाजिक आंतरक्रिया प्रतिमाने', 'वर्तन परिवर्तन प्रतिमाने'], 0],
+    ['ped', 'TET 2017 · प्र. 80', 'खालीलपैकी कोणती प्रतिमाने वर्तन-परिवर्तन प्रतिमाने या कुलात समाविष्ट होतील?\n(अ) आत्मविश्वास प्रशिक्षण\n(ब) मानसिक तणाव कपातीकरण\n(क) नि:संवेदनीकरण\n(ड) समूह अन्वेषण', ['अ, ब आणि क फक्त', 'ब, क आणि ड फक्त', 'अ, ब आणि ड फक्त', 'अ, ब, क, ड सर्व'], 0],
+    ['ped', 'TET 2017 · प्र. 81', 'खाली दिलेल्या विधानांमध्ये व्याख्यान पध्दती बाबत योग्य विधान कोणते?', ['तर्कशक्तिचा वापर महत्त्वाचा असतो', 'चिकित्सक विचार प्रवृत्ती हवी', 'कार्यकारण भाव शोधण्यास उपयुक्त', 'कल्पनाविलासाचे नवे दालन उघडते'], 3],
+    ['ped', 'TET 2013 · प्र. 61', '\'मानवी वर्तनाचे शास्त्र ते मानसशास्त्र\' अशी व्याख्या _______ यांनी केली.', ['वॉटसन', 'थॉर्नडाईक', 'विल्हेम वुंट', 'मॅकड्यूगल'], 0],
+    ['ped', 'TET 2013 · प्र. 62', 'एखाद्या मोठ्या समूहाचे वर्तन काही प्रसंगात कसे घडेल, याच्या अंदाजासाठी _______ पद्धती अत्यंत उपयुक्त असते.', ['आत्मनिरीक्षण', 'सर्वेक्षण', 'प्रायोगिक', 'जीवनवृत्तांत'], 1],
+    ['ped', 'TET 2013 · प्र. 82', 'इसवीसन 1921 साली दक्षिणामूर्ती येथे \'बालमंदिर\' नावाची शिशुशाळा _______ यांनी सुरु केली.', ['अनुताई वाघ', 'सावित्रीबाई फूले', 'रमाबाई रानडे', 'गिजूभाई बधेका'], 3],
+    ['ped', 'TET 2013 · प्र. 83', 'अध्यापनाच्या प्रतिमानाचे जनक _______ हे आहेत.', ['हर्बर्ट थेलन व जॉन ड्युई', 'फॅनी शॅफेल व जार्ज शॅफेल', 'मार्शा वील व ब्रूस जॉईस', 'जार्ज ब्राऊन व विल्यम शू'], 2],
+    ['ped', 'TET 2013 · प्र. 84', 'सजीवांची लक्षणे हा पाठ शिकविताना शिक्षकांनी सुरुवातीला विद्यार्थ्यांकडून सभोवताली असणाऱ्या सजीवांची माहिती काढून घेतली. येथे शिक्षकांनी अध्यापनाचे कोणते सूत्र वापरले?', ['मूर्ताकडून अमूर्ताकडे', 'ज्ञाताकडून अज्ञाताकडे', 'सुगमाकडून संकीर्णाकडे', 'विशिष्टाकडून सामान्याकडे'], 1],
+    ['ped', 'TET 2013 · प्र. 85', 'यशस्वी अध्यापन म्हणजे काय?', ['100% निकाल', 'सर्व विद्यार्थ्यांनी प्राविण्यासह उत्तीर्ण होणे', 'परिणामकारक अध्ययन', 'विद्यार्थांचे यश'], 2]);
+
+  // ── धडा 8: मूल्यमापन (eval) ──
+  cat('tool', r => [`"${r}" — हे मूल्यमापनाच्या कोणत्या तंत्राचे साधन आहे?`, `"${r}" — this is a tool of which evaluation technique?`], l => [`"${l}" चे साधन कोणते?`, `Which is a tool of the "${l}"?`], l => [`खालीलपैकी कोणते "${l}" चे साधन नाही?`, `Which is NOT a tool of the "${l}"?`], ['तंत्र|Technique', 'साधन|Tool']);
+  rel('eval', 'tool', 'निरीक्षण तंत्र|Observation technique', ['पडताळा सूची|checklist', 'पदनिश्चयन श्रेणी|rating scale', 'प्रासंगिक नोंदी|anecdotal records']);
+  rel('eval', 'tool', 'स्वनोंद (आत्मनिवेदन) तंत्र|Self-report technique', ['प्रश्नावली|questionnaire', 'व्यक्तिमत्त्व प्रश्नावली|personality inventory', 'मुलाखत|interview']);
+  rel('eval', 'tool', 'प्रक्षेपण तंत्र|Projective technique', ['बाहुलीनाट्य|puppet play', 'रॉरशाक शाईचे डाग|Rorschach ink blots', 'चित्रकथा कसोटी (TAT)|picture-story test (TAT)']);
+  rel('eval', 'tool', 'लेखी परीक्षा तंत्र|Written test technique', ['बहुपर्यायी प्रश्न|multiple-choice questions', 'लघुत्तरी प्रश्न|short-answer questions', 'दीर्घोत्तरी प्रश्न|long-answer questions']);
+  cat('dom', r => [`"${r}" — हा कोणत्या क्षेत्रातील वर्तनबदल आहे?`, `"${r}" — this is a change in which domain?`], l => [`"${l}" मधील वर्तनबदलाचे उदाहरण कोणते?`, `Which is an example of the "${l}"?`], null, ['क्षेत्र|Domain', 'उदाहरण|Example']);
+  rel('eval', 'dom', 'बोधात्मक क्षेत्र|Cognitive domain', ['परिच्छेद वाचून त्यावरील प्रश्नांची उत्तरे सोडवणे|reading a passage and answering questions on it', 'गणिताचे सूत्र आठवून उदाहरण सोडवणे|recalling a formula and solving a sum']);
+  rel('eval', 'dom', 'भावात्मक क्षेत्र|Affective domain', ['आपल्या कुत्र्यावर प्रेम असणे|loving one\'s dog', 'शंख-शिंपले जमवण्याचा छंद असणे|having a hobby of collecting shells']);
+  rel('eval', 'dom', 'क्रियात्मक क्षेत्र|Psychomotor domain', ['सुंदर भरतकाम करणे|doing fine embroidery', 'सायकल दुरुस्त करणे|repairing a bicycle']);
+  rel('eval', 'def', 'सातत्यपूर्ण सर्वंकष मूल्यमापन (CCE)|Continuous and comprehensive evaluation', ['वर्षभर सतत व सर्व अंगांचे (शैक्षणिक व सहशैक्षणिक) मूल्यमापन|evaluation all year round of every side, scholastic and co-scholastic']);
+  rel('eval', 'def', 'संविधान तक्ता (नील पत्र)|Blueprint', ['उद्दिष्टे, आशय व प्रश्नप्रकार यांनुसार गुणांचे वाटप दाखवणारा तक्ता|a table that shares out marks by objectives, content and question types']);
+  rel('eval', 'def', 'निश्चित प्रतिक्रियात्मक प्रश्न|Fixed-response question', ['ज्याचे एकच ठरलेले उत्तर असते असा प्रश्न ("महाराष्ट्राची राजधानी कोणती?")|a question with one set answer ("What is the capital of Maharashtra?")']);
+  rel('eval', 'def', 'मुक्तोत्तरी प्रश्न|Open-ended question', ['विद्यार्थी स्वतःच्या शब्दांत, वेगवेगळी उत्तरे देऊ शकतो असा प्रश्न|a question the learner can answer in own words, in many ways']);
+  TF.push(['eval', 'चांगल्या कसोटीबाबत|about a good test',
+    ['जे मोजायचे तेच मोजणारी कसोटी सप्रमाण असते|a test that measures what it should is valid', 'पुन्हा घेतल्यावर सारखे गुण देणारी कसोटी विश्वसनीय असते|a test that gives the same marks again is reliable', 'तपासणारा बदलला तरी गुण न बदलणारी कसोटी वस्तुनिष्ठ असते|a test whose marks do not change with the examiner is objective', 'वेळ व खर्चाच्या दृष्टीने सोयीची कसोटी व्यवहार्य असते|a test convenient in time and cost is usable'],
+    ['वार्षिक परीक्षेला जास्त महत्त्व दिल्याने लेखी परीक्षा सुधारते|giving more weight to the annual exam improves written exams', 'दीर्घोत्तरी प्रश्न सर्वाधिक वस्तुनिष्ठ असतात|long-answer questions are the most objective', 'विश्वसनीय कसोटी नेहमीच सप्रमाण असते|a reliable test is always valid']]);
+  T.tc_mode = { name: 'मध्यमान, मध्यांक, बहुलक', gen: R => {
+    const mean = R.ri(400, 700) / 10, med = Math.round((mean + R.pick([-1, 1]) * R.ri(5, 20) / 10) * 10) / 10, mode = Math.round((3 * med - 2 * mean) * 10) / 10;
+    return q4(R, LNG(`एका वर्गातील गुणांचे मध्यमान ${mean} आणि मध्यांक ${med} आहे, तर बहुलक किती?`, `The mean of a class's marks is ${mean} and the median is ${med}. What is the mode?`), String(mode),
+      [String(Math.round((3 * mean - 2 * med) * 10) / 10), String(Math.round((2 * med - mean) * 10) / 10), String(Math.round((med + mean) / 2 * 10) / 10), String(Math.round((3 * med + 2 * mean) / 5 * 10) / 10)],
+      [LNG('बहुलक = 3 × मध्यांक − 2 × मध्यमान', 'Mode = 3 × median − 2 × mean'), `3 × ${med} − 2 × ${mean} = ${mode}`]);
+  } };
+  PYQ.push(['eval', 'TET 2017 · प्र. 84', 'खालीलपैकी कोणते प्रश्न निश्चित प्रतिक्रियात्मक प्रश्न आहेत?\n(अ) दासबोध हा ग्रंथ कोणी लिहिला?\n(ब) सूर्यास्ताचे वर्णन करा\n(क) काकाची गरज काय आहे ते स्पष्ट करा\n(ड) महाराष्ट्राची राजधानी कोणती?', ['अ आणि ब फक्त', 'अ आणि ड फक्त', 'अ आणि क फक्त', 'अ, ब आणि ड फक्त'], 1],
+    ['eval', 'TET 2013 · प्र. 86', 'क्रियात्मक क्षेत्रातील विकासाच्या टप्प्यांचा योग्य क्रम कोणता ?', ['स्वाभाविकीकरण - अचूकता - संधीकरण - अनुकरण - क्रियाकौशल्य', 'अनुकरण - स्वाभाविकीकरण - क्रियाकौशल्य - अचूकता - संधीकरण', 'अनुकरण - क्रियाकौशल्य - संधीकरण - अचूकता - स्वाभाविकीकरण', 'अनुकरण - क्रियाकौशल्य - अचूकता - संधीकरण - स्वाभाविकीकरण'], 3],
+    ['eval', 'TET 2013 · प्र. 87', 'खाली काही वर्तनबदल दिले आहेत. त्यापैकी बोधात्मक वर्तनबदल कोणता आहे तो ओळखा :', ['शारदा सुंदर भरतकाम करते.', 'राजूचे त्याच्या कुत्र्यावर प्रेम आहे.', 'विनित परिच्छेद वाचून त्यावरील प्रश्नांची उत्तरे सोडवितो.', 'सुनिताला शंख शिंपले जमविण्याचा छंद आहे.'], 2]);
+
+  // ── धडा 9: समावेशक शिक्षण व धोरणे (incl) ──
+  cat('need', r => [`"${r}" — हे साधन / उपाय कोणत्या विशेष गरजेच्या मुलांसाठी आहे?`, `"${r}" — this aid is for children with which special need?`], l => [`${l} असलेल्या मुलांसाठी उपयुक्त साधन / उपाय कोणता?`, `Which aid helps children with ${l}?`], l => [`खालीलपैकी कोणते साधन ${l} असलेल्या मुलांसाठी नाही?`, `Which aid is NOT for children with ${l}?`], ['विशेष गरज|Special need', 'साधन / उपाय|Aid']);
+  rel('incl', 'need', 'दृष्टिदोष|visual impairment', ['ब्रेल पुस्तके|Braille books', 'पांढरी काठी|white cane', 'अबॅकस|abacus', 'हस्ताक्षर मार्गदर्शिका|writing guide']);
+  rel('incl', 'need', 'श्रवणदोष|hearing impairment', ['श्रवणयंत्र|hearing aid', 'सांकेतिक (खुणांची) भाषा|sign language', 'ओठांच्या हालचाली वाचणे|lip reading']);
+  rel('incl', 'need', 'अस्थिव्यंग (शारीरिक अपंगत्व)|physical disability', ['व्हीलचेअर|wheelchair', 'रॅम्प (उताराचा मार्ग)|ramp', 'कुबड्या|crutches']);
+  rel('incl', 'need', 'प्रतिभावान (कुशाग्र) बुद्धी|giftedness', ['समृद्धी कार्यक्रम (अधिक आव्हानात्मक काम)|enrichment (more challenging work)', 'इयत्ता गाळून पुढे जाणे (त्वरण)|skipping a grade (acceleration)', 'स्वतंत्र प्रकल्प|independent projects']);
+  rel('incl', 'def', 'मंदगती अध्ययनार्थी|Slow learner', ['बुद्धिमत्ता सामान्यच्या जवळ (साधारण 80–90) पण शिकण्याचा वेग कमी; हे मतिमंद नसतात|intelligence near average (about 80–90) but slow to learn; not intellectually disabled']);
+  rel('incl', 'def', 'वैयक्तिक शिक्षण कार्यक्रम (IEP)|Individualised education programme', ['विशेष गरजेच्या मुलासाठी स्वतंत्रपणे आखलेली शिक्षण योजना|a learning plan made for one child with special needs']);
+  rel('incl', 'def', 'समावेशक शिक्षण|Inclusive education', ['विशेष गरजेची मुले सामान्य मुलांसोबत एकाच वर्गात शिकणे|children with special needs learning in the same class as others']);
+  rel('incl', 'policy', 'दिव्यांग व्यक्ती हक्क कायदा (RPWD) 2016|Rights of Persons with Disabilities Act 2016', ['21 प्रकारच्या अपंगत्वांचा समावेश|covers 21 kinds of disability', 'सरकारी नोकऱ्यांत 4% आरक्षण|4% reservation in government jobs', '6 ते 18 वयोगटातील दिव्यांग मुलांना मोफत शिक्षण|free education for disabled children aged 6 to 18']);
+  SPLIT.push(['incl', ['मतिमंदत्वाची कारणे|causes of intellectual disability', 'अध्ययन अक्षमता (LD)|learning disability'], ['गुणसूत्रातील दोष (डाऊन सिंड्रोम)|chromosome defect (Down syndrome)', 'कंठग्रंथीच्या स्रावाची (हार्मोन्स) कमतरता|lack of thyroid hormone', 'जन्मावेळी मेंदूला ऑक्सिजन कमी पडणे|too little oxygen to the brain at birth', 'गर्भावस्थेत आईला संसर्ग|infection in the mother during pregnancy'], ['डिस्लेक्सिया (वाचन)|dyslexia (reading)', 'डिसग्राफिया (लेखन)|dysgraphia (writing)', 'डिस्कॅल्क्युलिया (गणित)|dyscalculia (maths)']]);
+  TF.push(['incl', 'समावेशक शिक्षणाबाबत|about inclusive education',
+    ['विद्यार्थी वैयक्तिकरित्या अध्ययन करतात|learners learn at their own level', 'विशेष उपकरणे व साधने उपलब्ध असतात|special aids and tools are available', 'गरजेनुसार अभ्यासक्रमात बदल होतो|the curriculum is adapted to needs', 'प्रशिक्षित शिक्षक उपलब्ध असतात|trained teachers are available'],
+    ['यामध्ये प्रशिक्षित शिक्षक उपलब्ध नसतात|there are no trained teachers', 'विशेष गरजेच्या मुलांना वेगळ्या शाळेतच शिकवले जाते|children with special needs are taught only in separate schools', 'मंदगती अध्ययनार्थी हे मंदबुद्धी विद्यार्थी असतात|slow learners are intellectually disabled']]);
+  TF.push(['incl', 'अध्ययन अक्षमतेबाबत|about learning disability',
+    ['अध्ययन अक्षम मुलांची बुद्धिमत्ता सामान्य असू शकते|children with learning disability can have normal intelligence', 'अशी मुले नेमून दिलेले काम पूर्ण करण्याकडे लक्ष देत नाहीत|such children often leave the given work unfinished', 'वाचन, लेखन किंवा गणित यांपैकी विशिष्ट क्षेत्रात अडचण असते|the difficulty is in a particular area: reading, writing or maths'],
+    ['अध्ययन अक्षमता म्हणजेच मतिमंदत्व|learning disability is the same as intellectual disability', 'दृष्टिदोषामुळे येणारी अडचण अध्ययन अक्षमता मानली जाते|a difficulty caused by poor eyesight counts as learning disability', 'अध्ययन अक्षम मुलांची अवधानकक्षा नेहमी सामान्य असते|children with learning disability always have a normal attention span']]);
+  EX.push(['incl', R => {
+    const x = R.pick([['दृष्टिदोष|Visual impairment', 'फळ्यावरचे दिसत नाही म्हणून डोळे बारीक करून पाहतो, पुस्तक अगदी डोळ्याजवळ धरतो|squints at the board and holds the book very close'], ['श्रवणदोष|Hearing impairment', 'मागून हाक मारली तर प्रतिसाद देत नाही, बोलताना ओठांकडे पाहतो|does not answer when called from behind, watches lips while others talk'], ['डिस्लेक्सिया|Dyslexia', 'बुद्धिमान आहे पण वाचताना अक्षरे उलटी-सुलटी करतो (ब/ड)|is bright but mixes up letters when reading (b/d)'], ['डिस्कॅल्क्युलिया|Dyscalculia', 'इतर विषयांत चांगला पण अंक व गणितात सतत गोंधळतो|good at other subjects but always confused by numbers']]);
+    const [m, e] = x[1].split('|');
+    return { q: `एक विद्यार्थी ${m}. शिक्षकांनी कोणत्या विशेष गरजेचा विचार करावा?|A pupil ${e}. Which special need should the teacher think of?`, a: x[0], w: ['दृष्टिदोष|Visual impairment', 'श्रवणदोष|Hearing impairment', 'डिस्लेक्सिया|Dyslexia', 'डिस्कॅल्क्युलिया|Dyscalculia', 'डिसग्राफिया|Dysgraphia'] };
+  }]);
+  PYQ.push(['incl', 'TET 2021 · प्र. 88', 'मंदगतीने अध्ययन करणाऱ्या विद्यार्थ्यांबाबत खालीलपैकी कोणती बाब अयोग्य आहे?', ['या विद्यार्थ्यांची बुद्धिमत्ता सामान्य असते.', 'हे मंदबुद्धी विद्यार्थी असतात.', 'सर्वसामान्यांच्या तुलनेने अभ्यासात मागे पडतात.', 'या विद्यार्थ्यांसाठी नैदानिक चाचणी आवश्यक असते.'], 1],
+    ['incl', 'TET 2017 · प्र. 63', 'खाली दिलेल्या साधन व उपकरणांपैकी कोणती उपकरणे अंधांसाठी उपयुक्त आहेत?\n(अ) पांढरी काठी\n(ब) ब्रेल पुस्तके\n(क) हस्ताक्षर मार्गदर्शिका\n(ड) अबॅकस', ['अ, ब आणि क फक्त', 'अ, क आणि ड फक्त', 'ब, क आणि ड फक्त', 'अ, ब, क, ड सर्व'], 3],
+    ['incl', 'TET 2017 · प्र. 64', 'सर्व समावेशक शिक्षणात पुढीलपैकी कोणती बाब लागू पडत नाही?', ['विद्यार्थी वैयक्तिकरित्या अध्ययन करतात', 'यात विशेष उपकरणे, साधने उपलब्ध असतात', 'यामध्ये प्रशिक्षित शिक्षक उपलब्ध नसतात', 'यामध्ये अभ्यासक्रमात बदल होतो'], 2],
+    ['incl', 'TET 2013 · प्र. 88', 'खालीलपैकी कोणती मुले विशेष शिक्षणाची गरज असणारी नाहीत ते सांगा :', ['बौद्धिकदृष्ट्या मागासलेली', 'उच्च दर्जाची बुद्धिमत्ता असलेली', 'अध्ययन अक्षमता असलेली', 'अध्ययन क्षमता असलेली'], 3]);
+
+
+
+  /* ── PYQ 2025 (23 नोव्हें 2025, संच A, अंतिम उत्तरसूची) — मराठी + English (पेपरमध्येच दोन्ही भाषा) ── */
+  const PQ = (les, n, mr, mo, k, en, eo) => PYQ.push([les, `TET 2025 · प्र. ${n}`, mr, mo, k, en ? { q: en, o: eo } : null]);
+  PQ('school', 61, 'खालीलपैकी कोणत्या आंतरक्रियांचा समावेश सांस्कृतिक आंतरक्रियांमध्ये होत नाही ?', ['भारताचे नागरिक म्हणून राष्ट्रीय सण साजरे करतो.', 'नाताळ, ईद अशा विविध धर्माच्या सणांमध्ये उत्साहाने भाग घेतो.', 'समाजात घडणाऱ्या घटनांचे विश्लेषण वैज्ञानिक दृष्टिकोनातून करतो.', 'आषाढी एकादशीला पंढरपूरला पायी चालत जातो.'], 2, 'Which of the following interactions are not included in cultural interaction ?', ['Celebrates national festivals being Indian citizen', 'Participate enthusiastically in festivals of different religions like X-mas, Id', 'Analyses social phenomenon with scientific attitude', 'Goes walking to Pandharpur on Ashadi Ekadashi']);
+  PQ('motiv', 62, 'ताणतणावाच्या व्यवस्थापनासाठी आवश्यक वर्तनबदलामध्ये खालीलपैकी कोणते विधान अनुकूल नाही ?', ['समतोल आहार घेणे', 'कामाचा प्राधान्यक्रम ठरविणे', 'नकारात्मक दृष्टिकोन ठेवणे', 'कामाचे व वेळेचे नियोजन करणे'], 2, 'Which of the following statements is not suitable about necessary behavioural change for stress management ?', ['To take balance diet', 'To decide priorities of work', 'To keep negative attitude', 'To do planning of work and time']);
+  PQ('cog', 63, 'समस्येचे विश्लेषण करून ती सोडविण्याची योजना तयार करणे म्हणजे ............ होय.', ['अवबोध', 'विचारप्रक्रिया', 'कल्पना', 'प्रतिमा'], 1, 'Analysis of problem and preparing plan to solve it means ................ .', ['Perception', 'Thinking', 'Imagination', 'Imagery']);
+  PQ('motiv', 64, 'स्वत:मधील उणीवा झाकण्यासाठी अमित सिनेमातील हिरो हिरोईनचे स्वत:बरोबर काढलेले फोटो सर्वांना दाखवतो व ते मला नेहमी फोन करून त्यांच्या घरी बोलवितात असे सांगतो. हे कोणत्या संरक्षण यंत्रणेचे उदाहरण आहे ?', ['समर्थन', 'तादात्म्य', 'परागमन', 'प्रतिपूरण'], 1, 'To hide self limitations, Amit shows his photos with Hero heroins to everyone and tells everyone that they invite him to their house. This is an example of ................ .', ['Rationalization', 'Identification', 'Regression', 'Compensation']);
+  PQ('ped', 65, 'आसुबेल यांनी आशय, अध्यापक, विद्यार्थी, अभ्यासक्रम यासंबंधी विचार करून मांडलेल्या सिद्धांतांमध्ये खालीलपैकी कोणत्या पायरीचा समावेश होत नाही ?', ['विद्यार्थ्यांची मानसिक पूर्वतयारी', 'अध्ययन उद्दिष्टे', 'माहितीचे सादरीकरण', 'नवीन संकल्पनांचे अध्ययन'], 0, 'Which of the following step is not included in Asubel theory which is developed after thinking content, student, teacher and curriculum ?', ['Mental readiness of student', 'Learning objectives', 'Information presentation', 'Learning new concepts']);
+  PQ('devth', 66, 'लहान-मोठा, आखूड-लांब, जवळ-दूर, काल-आज इ. संबोध स्पष्ट होऊन वस्तु प्रत्यक्ष पाहून वर्गीकरण करणे, क्रम लावणे, मांडणी करणे, चित्र काढणे, रचना करणे इ. बाबी जीन पियाजे यांनी मांडलेल्या खालीलपैकी कोणत्या विकासामध्ये घडून येते ?', ['औपचारिक क्रियात्मक अवस्था', 'क्रियापूर्व अवस्था', 'मूर्त क्रियाकाल अवस्था', 'संवेदीकरण अवस्था'], 2, 'According to Jean Piaget, in which of the following development, things like small, big, short, long, near, far, time, today etc. become clear and categorising things sequencing by seeing concrete objects ?', ['Formal operational stage', 'Preoperational stage', 'Concrete operational stage', 'Sensorimotor stage']);
+  PQ('ped', 67, 'एका वर्तुळाची त्रिज्या 7 सेंमी आहे. तर त्या वर्तुळाचे क्षेत्रफळ किती ? हा प्रश्न कोणत्या उद्दिष्टांशी निगडित आहे ?', ['आकलन', 'उपयोजन', 'ज्ञान', 'कौशल्य'], 1, 'If the radius of a circle is 7 cm, what is the area of that circle ? Which objective is related to question ?', ['Understanding', 'Application', 'Knowledge', 'Skill']);
+  PQ('cog', 68, 'डोळ्यांनी ग्रहण केलेल्या दृक संवेदनाचे ग्रहण करून त्यावर प्रक्रिया करणे, प्रतिमांचा अर्थ लावण्याचे काम मेंदूतील कोणत्या भागातील केंद्रामार्फत केले जाते ?', ['पार्श्वमस्तिष्क भाग', 'शंखाकृती भाग', 'ललाटीय भाग', 'पार्श्वललाटीय भाग'], 0, 'Which part of the brain is responsible for receiving and processing the visual sensations received by the eyes and interpretation of images ?', ['Occipital lobes', 'Temporal lobes', 'Frontal lobes', 'Parietal lobes']);
+  PQ('learn', 69, 'शिक्षकाने विद्यार्थ्यांना नवीन ज्ञान देण्यापूर्वी त्यांचे पूर्वज्ञान पक्के केलेले असले पाहिजे असे मत ................ यांनी मांडले.', ['वॅटसन', 'जीन पियाजे', 'ब्रुनर', 'कोहलर'], 2, 'Before imparting new knowledge to the students, the teacher should have established their prior knowledge. This is opinion of ................ .', ['Watson', 'Jean Piaget', 'Bruner', 'Kohler']);
+  PQ('learn', 70, 'क्रमन्वित अध्ययन पद्धतीमध्ये एकेक विधान किंवा प्रश्न व त्याचे उत्तर याला तांत्रिक परिभाषेत चौकट म्हणतात. नवा भाग शिकवण्यासाठी विषय प्रतिपादनाची तयारी म्हणजे ................ चौकटी होय.', ['पूर्वज्ञान', 'ज्ञान संपादन', 'उजळणी', 'चाचणी'], 1, 'In programme learning method each statement or question and its answer is called a frame in technical terms. Preparation of topic statement for teaching a new unit is ................ frame.', ['Previous knowledge', 'Knowledge acquisition', 'Revision', 'Test']);
+  PQ('cog', 71, 'संवेदनाला अर्थ लावला की त्याचे रूपांतर खालीलपैकी कोणत्या घटकात होते ?', ['अवबोध', 'संबोध', 'प्रतिमा', 'कल्पना'], 0, 'After interpreted sensation it is converted into which element ?', ['Perception', 'Concept', 'Imagery', 'Imagination']);
+  PQ('intel', 72, 'डॅनिअल गोलमन यांनी भावनिक बुद्धिमत्तेचे प्रमुख दोन घटक मांडले आहेत. त्यातील व्यक्तिगत क्षमता या घटकामध्ये खालीलपैकी कोणत्या घटकाचा समावेश नाही ?', ['अभिप्रेरणा', 'तदनुभूती', 'आत्मपरिचय', 'आत्मनियंत्रण'], 1, 'Daniel Goleman proposed two main components of emotional intelligence. Which of the following components does not include in personal competence ?', ['Motivation', 'Empathy', 'Self-awareness', 'Self-regulation']);
+  PQ('ped', 73, 'परिकल्पना निर्मिती, समस्येची उकल होण्यासाठी ................ या प्रतिमानांचा वापर केला जातो.', ['पृच्छा प्रशिक्षण प्रतिमान', 'बोधात्मक विकास प्रतिमान', 'स्मरणशक्ती प्रतिमान', 'संकल्पनात्मक प्रणाली प्रतिमान'], 0, '................ is used for hypothesis generation, problem solving.', ['Inquiry training model', 'Cognitive development model', 'Memory training model', 'Concept attainment model']);
+  PQ('motiv', 74, '\'मानवी भावना ह्या सहजप्रवृत्तीमधून निर्माण होतात\' असे मत कोणत्या मानसशास्त्रज्ञाने व्यक्त केले आहे ?', ['मॅकडुगल', 'जेम्स व लँग', 'ड्रिव्हर व ब्राऊन', 'ब्रुनर'], 0, 'Which psychologist has expressed the view that human emotions arise from instincts ?', ['McDougall', 'James and Lange', 'Driver and Brown', 'Bruner']);
+  PQ('eval', 75, 'एकच कसोटी एकाच परीक्षकाने वेगवेगळ्या वेळी तपासली तरी गुणांमध्ये फरक पडत नाही. किंवा एकच कसोटी अनेक परीक्षकाने तपासूनही गुणांत फरक पडत नाही. या विधानातून कसोटीचा कोणता निकष साध्य होतो ?', ['विश्वसनीयता', 'वस्तुनिष्ठता', 'उपयुक्तता', 'सप्रमाणता'], 1, 'The same test if tested by the same examiner at different times does not make a difference in the score or the same test if tested by several examiners does not make difference in the score. Which criterion of the test is met through this statement ?', ['Reliability', 'Objectivity', 'Usability', 'Validity']);
+  PQ('learn', 76, 'सायकल चालविण्याचे कौशल्य हे मोटारसायकल चालविण्यासाठी उपयोगी पडत असेल तर त्यास अध्ययनाचे ................ म्हणता येईल ?', ['धन संक्रमण', 'ऋण संक्रमण', 'तटस्थ संक्रमण', 'शून्य संक्रमण'], 0, 'If the skill of riding a bicycle is useful for riding motorcycle, it can be called ................ of learning.', ['Positive transfer', 'Negative transfer', 'Neutral transfer', 'Zero transfer']);
+  PQ('motiv', 77, 'शारीरिक प्रतिक्रियांचे व्यवस्थापन करण्यासाठी खालीलपैकी कोणत्या तंत्राचा वापर केला जात नाही ?', ['जैव प्रतिभरण', 'शिथिलीकरण प्रशिक्षण', 'व्यसनांच्या आहारी जाणे', 'व्यायाम'], 2, 'Which of the following techniques is not used to manage physiological reactions ?', ['Bio-replacement', 'Relaxation - training', 'Addictions', 'Exercises']);
+  PQ('cog', 78, 'प्रत्येक व्यक्ती मेंदूच्या दोन अर्धगोलांपैकी कोणत्या तरी एका अर्धगोलाचा जास्त वेळा वापर करतो. ज्या व्यक्तींमध्ये मेंदूचा उजवा भाग अधिक कार्यप्रवण असतो. ती व्यक्ती खालीलपैकी कोणती गोष्ट अधिक सुलभपणे करते ?', ['तार्किक पद्धतीने विचार करणे', 'अनुमान काढणे', 'भावनात्मक कार्य करणे', 'घटनेची कारणमीमांसा शोधणे'], 2, 'Each person uses one of the two hemispheres of brain more often, individuals with a more active right hemisphere of the brain do which of the following activities more easily ?', ['Thinking logically', 'Drawing inference', 'Doing emotional work', 'Finding the cause of the incident']);
+  PQ('learn', 79, 'कार्ल रॉजर्स या मानसशास्त्रज्ञाने विद्यार्थ्यांचे अध्ययन चांगले होण्यासाठी खालीलपैकी कोणत्या गोष्टींकडे लक्ष देणे आवश्यक आहे असे अनुभवजन्य अध्ययनविषयक उपपत्तीमध्ये मांडले आहे ?', ['अध्ययनार्थीच्या मनात अध्ययनसंबंधीची भीती वाटली पाहिजे.', 'अध्ययन स्रोत विद्यार्थ्यांच्या दृष्टीने प्रतिकूल असावे.', 'स्व-मूल्यमापन हीच मूल्यमापनाची प्रमुख पद्धत असली पाहिजे.', 'अध्ययनार्थीने विषयाचे महत्त्व लक्षात घेण्याची गरज नाही.'], 2, 'Carl Rogers, a psychologist, proposed in his experiential learning theory that effective student learning requires attention to which of the following ?', ['Students should feel fear related to learning', 'The learning source should be unfavourable to the student', 'Self-evaluation should be the main method of evaluation', 'The student need not consider the importance of the content']);
+  PQ('intel', 80, 'गिलफोर्ड यांनी बहुआयामी बुद्धिमत्ता ही उपपत्ती मांडताना त्याची तीन घटकांत मांडणी केली. त्यापैकी \'क्रिया\' या घटकांत खालीलपैकी कोणत्या गोष्टीचा समावेश होत नाही ?', ['बोध – एखाद्या गोष्टीची जाणीव होणे', 'स्मरण – बोध झालेल्यांची धारणा होणे', 'सांकेतिक – संकेतचिन्हांचा बोध होतो', 'मूल्यमापन – निवडलेल्या पर्यायांची परिणामकारकता तपासणे'], 2, 'Guilford, while presenting multiple intelligences theory, divide it into three components, which of the following is not included in the \'process\' component ?', ['Cognition – To become aware of something', 'Memory – Retention of perceived', 'Symbolic – Understanding symbols', 'Evaluation – To check the effectiveness of the selected options']);
+  PQ('ped', 81, 'प्राथमिक इयत्तेमध्ये कोणत्या अध्यापनसूत्रात \'आधी वस्तू व नंतर वर्णन\' हा क्रम योग्य ठरतो ?', ['ज्ञाताकडून अज्ञाताकडे', 'सोप्याकडून अवघडाकडे', 'मूर्ताकडून अमूर्ताकडे', 'विशेषाकडून सामान्याकडे'], 2, 'In which maxim of teaching \'objects first then description\' is appropriate at primary stage ?', ['From known to unknown', 'From simple to complex', 'From concrete to abstract', 'From specific to general']);
+  PQ('ped', 82, 'अब्राहम कप्लान यांच्या मते व्यवहार आणि तथ्ये यांच्या तुलनेत सांकेतिक रचना म्हणजे ................ होय.', ['उपपत्ती', 'नियम', 'अंदाज', 'तत्त्व'], 0, 'According to Abraham Kaplan, symbolic structure compaired to practical knowledge and facts is ................ .', ['Theory', 'Law', 'Guess', 'Principle']);
+  PQ('incl', 83, 'खालीलपैकी कोणते मतिमंदत्व शरीरातील हार्मोन्सच्या अनियमित स्रावामुळे येते ?', ['गॅलॅक्टोसिमिया', 'मंगोलिझम', 'मायक्रोसिफॅली', 'हैड्रोसिफलस'], 0, 'Which of the following mental retardation is caused by irregular secretion of hormones in the body ?', ['Galactosemia', 'Mongolism', 'Microcephaly', 'Hydrocephalus']);
+  PQ('learn', 84, 'दोन परिस्थितीमध्ये जर समान घटक असतील तर अध्ययन संक्रमण होते असे मत ................ या मानसशास्त्रज्ञाने मांडले.', ['बॅग्ले', 'थॉर्नडाईक', 'स्किनर', 'जड्ड'], 1, '................ psychologist believed that transfer of learning occurs if there are common elements in two situations.', ['Bagley', 'Thorndike', 'Skinner', 'Judd']);
+  PQ('cog', 85, 'कोणतीही गोष्ट जाणून घेण्यासाठी मनाने केलेली धडपड म्हणजे ................ होय.', ['अवधान', 'स्मरण', 'धारणा', 'संवेदना'], 0, 'The struggle of the mind to know anything is ................ .', ['Attention', 'Memory', 'Retention', 'Sensation']);
+  PQ('eval', 86, 'ब्लूमच्या वर्गीकरण (टॅक्सोनॉमी) शास्त्राच्या मते, मूल्यमापनाच्या त्रिकोणाच्या शिरोबिंदूला ................ हा घटक आहे.', ['अध्ययन अनुभव', 'प्रत्याभरण', 'उद्दिष्टे', 'मूल्यमापन'], 2, 'According to Bloom\'s Taxonomy, the element at apex of the triangle of evaluation is ................ .', ['Learning experience', 'Feedback', 'Objectives', 'Evaluation']);
+  PQ('cog', 87, 'स्मरणशक्तीच्या घटकांचा योग्य क्रम कोणता ?', ['ग्रहण – वहन – धारणा – प्रत्यावहन', 'ग्रहण – धारणा – प्रत्यावहन – प्रत्यभिज्ञान', 'वहन – धारणा – प्रत्यावहन – प्रत्यभिज्ञान', 'ग्रहण – स्मरण – प्रत्यावहन – प्रत्यभिज्ञान'], 1, 'What is the correct order of components of memory ?', ['Acquisition – Conduction – Retention – Recall', 'Acquisition – Retention – Recall – Recognition', 'Conduction – Retention – Recall – Recognition', 'Acquisition – Memory – Recall – Recognition']);
+  PQ('motiv', 88, 'खालीलपैकी कोणते उदाहरण हे \'पलायन\' या सहजप्रवृत्तीच्या उदात्तीकरणाचे उदाहरण आहे ?', ['विद्यार्थ्यांना कराटे खेळण्याचे शिक्षण देणे', 'खेळांमधील संघ तयार करणे', 'वाघ दिसताच पळून जाणे', 'आपल्यापेक्षा श्रेष्ठ व्यक्तीच्या बरोबर राहणे'], 0, 'Which of the following is an example of sublimation of the \'escape\' instinct ?', ['To teach students how to play karate', 'Forming teams in sports', 'Running away at the sight of a tiger', 'Living with superiors']);
+  PQ('constr', 89, 'मेरिल यांनी मांडलेल्या ज्ञानरचनावादाचे खालीलपैकी कोणते गृहीतक अयोग्य आहे ?', ['अनुभवातून ज्ञानरचना होते', 'अध्ययनातून लावलेल्या अर्थाबाबत चर्चाघडून दृष्टिकोनाची देवाणघेवाण होते. मात्र स्वत:ची आंतरिक भूमिका स्थिर राहते', 'अनुभवांना अर्थ देण्याच्या सक्रिय प्रक्रियेतून संकल्पना/संबोध यांची निर्मिती होते', 'अध्ययनात बाह्यजगताचे वैयक्तिक पातळीवर अर्थनिर्वचन केले जाते'], 1, 'Which of the following assumptions is incorrect for constructivism proposed by Merrill ?', ['Knowledge is created through experience', 'A discussion about the meaning of the learning leads to an exchange of perspectives, but one\'s own internal stance remains constant', 'Concepts are formed through the active processes of giving meaning to experiences', 'In learning, the external world is interpreted at the individual level']);
+  PQ('ped', 90, 'खालीलपैकी कोणत्या विधानामध्ये अध्यापन पद्धती व अध्यापन कार्यनीती यांतील फरक दिसून येत नाही.', ['कार्यनीती ही संकल्पना मिलिटरीमधून आलेली आहे तर पद्धती ही संकल्पना अध्यापनशास्त्रातून आलेली आहे.', 'कार्यनीती अध्यापनाला शास्त्र मानते तर पद्धती अध्यापनाला कला मानते.', 'अपेक्षित वर्तनबदल व अध्ययन परिस्थिती यांचा संबंध कार्यनीतीशी येतो तर आशय व सादरीकरण यांचा संबंध अध्यापन पद्धतीशी येतो.', 'कार्यनीती ही स्थूल उपायांचा अंगीकार करते तर पद्धती ही सूक्ष्म उपागमांचा स्वीकार करते.'], 3, 'Which of the following statements does not show the difference between teaching methods and teaching strategies ?', ['The concept of strategies comes from military while the concept of methods comes from pedagogy', 'Strategy considers teaching as a science while methodology considers teaching as an art', 'Expected behavior and learning conditions relate to strategy while content and presentation relate to teaching method', 'Strategy adopts macro measures while methodology adopts micro-approaches']);
+
+  /* ── PYQ 2024 (10 नोव्हें 2024, संच D, अंतिम उत्तरसूची; रद्द प्र. 69 व दोन उत्तरे असलेले 78 वगळले) ── */
+  const P4 = (les, n, mr, mo, k) => PYQ.push([les, `TET 2024 · प्र. ${n}`, mr, mo, k]);
+  P4('eval', 61, 'उद्दिष्टांच्या श्रेणीबद्ध वर्गीकरणामध्ये क्रियात्मक क्षेत्रातील स्तर निश्चित करण्याचा प्रयत्न ................ यांनी केला.', ['डॉ. ब्लुम', 'वा. ना. दांडेकर', 'डॉ. दवे', 'स्किनर'], 2);
+  P4('ped', 62, 'अध्यापनासंबंधी असलेल्या विविध तत्वांमधील क्रियाशिलता या तत्वावर आधारित खालीलपैकी कोणती अध्यापन पद्धती नाही ?', ['प्रोजेक्ट पद्धती', 'डाल्टन पद्धती', 'बालोद्यान पद्धती', 'बुद्धिमंथन पद्धती'], 3);
+  P4('learn', 63, 'श्रेणीबद्ध अध्ययन उपपत्तीचा जनक ................ यांना मानले जाते.', ['वॅटसन', 'लेवीन', 'टॉलमन', 'गॅग्ने'], 3);
+  P4('intel', 64, 'व्यक्तिमत्त्व या संज्ञेचा अर्थ वेगवेगळ्या मानसशास्त्रज्ञांनी आपआपल्या दृष्टिकोनातून मांडला आहे, "व्यक्तिमत्त्व म्हणजे सामाजिक प्रसंगात घडणाऱ्या व्यक्तीच्या वर्तनाची गोळाबेरीज." ही व्याख्या खालीलपैकी कोणत्या मानसशास्त्रज्ञाने केली आहे ?', ['नॉर्मन एल. मन', 'ए. ई. टॅक्सलर', 'ऑलपोर्ट जी. डब्ल्यू.', 'जी. ए. किंबल'], 1);
+  P4('incl', 65, '1969 मध्ये अमेरिकेतील अपंग शिक्षण विभागाच्या राष्ट्रीय सल्लागार समितीने अध्ययन अकार्यक्षमता संदर्भात व्याख्या तयार केली. त्यानुसार पुढीलपैकी कोणती त्रुटी अध्ययन अकार्यक्षम मुलांमध्ये आढळत नाही ?', ['या मुलांमध्ये मूलभूत मानसिक प्रक्रियेमध्ये काही त्रुटी असतात', 'या त्रुटी शारीरिक विकाराने निर्माण झालेल्या असतात', 'या त्रुटी गणित कौशल्यामध्ये दिसून येतात', 'दृष्टिदोष, कर्णदोष, मानसिक असंतुलन असणाऱ्या मुलांचा यात समावेश होत नाही'], 1);
+  P4('learn', 66, 'अभिजात अभिसंधान उपपत्तीचा पुरस्कर्ता ................ हा आहे.', ['स्पिअरमन', 'थॉर्नडाईक', 'पाव्हलॉव', 'स्किनर'], 2);
+  P4('ped', 67, 'अध्ययन या मूलभूत क्रियेला शिक्षणप्रक्रियेत महत्त्वाचे स्थान आहे. याला अनुसरून खालीलपैकी कोणते विधान अयोग्य आहे ?', ['अध्यापन हे खरे शिक्षण', 'अध्ययन हे खरे शिक्षण', 'अध्यापन ही सापेक्ष प्रक्रिया', 'अध्ययन क्रिया काही अंशी स्वयंप्रवृत्त'], 0);
+  P4('learn', 68, 'अध्ययन हे सक्तीने कधीच होत नसते, अध्ययनासाठी सज्जते-बरोबर अभिरुची, गरज आणि अभिवृत्ती या शक्तींचीही मदत असणे जरूरीचे असते असे मत ................ या मानसशास्त्रज्ञाने मांडले.', ['स्पिअरमन', 'थॉर्नडाईक', 'जेम्स रॉस', 'जीन पियाजे'], 1);
+  P4('ped', 70, '5वी च्या विद्यार्थ्यांना त्रिकोणाच्या तीन कोनांची बेरीज 180° असते हे शिकविण्यासाठी फळ्यावर विविध त्रिकोण काढून प्रत्येक त्रिकोणाचा कोन मोजून कोनांची बेरीज करणे व निष्कर्षाप्रत पोहचणे यासाठी खालीलपैकी कोणते अध्यापनसूत्र उपयोगी ठरते ?', ['मूर्ताकडून अमूर्ताकडे', 'अवघडाकडून सोप्याकडे', 'सामान्याकडून विशेषाकडे', 'विशेषाकडून सामान्याकडे'], 3);
+  P4('motiv', 71, '\'ऑफिसमध्ये अमोलवर बॉस खूप रागावला, त्याचा अपमान केला, अमोलला बॉसचा खूप राग आला. त्याने घरी आल्यावर बायको व मुलांवर राग काढला\' हे उदाहरण ................ या संरक्षण यंत्रणेचे आहे.', ['विस्थापन', 'तादात्म्य', 'प्रतिपूरण', 'परागमन'], 0);
+  P4('dev', 72, 'बालकाच्या वाढी संदर्भात पुढीलपैकी कोणते विधान अयोग्य आहे ?', ['वाढ ही शारीरिक बाबींशी संबंधित आहे', 'वाढ ही गुणात्मक बाब आहे', 'वाढ ही विशिष्ट वयानंतर थांबते', 'वाढीमध्ये समतोलपणाची अपेक्षा गृहीत धरली जात नाही'], 1);
+  P4('intel', 73, 'हावर्ड गार्डनर यांच्या मते प्रत्येक व्यक्तीमध्ये आठ प्रकारच्या बौद्धिक क्षमतांचा संच कार्यरत असतो. प्रत्येकामध्ये या क्षमतांचे प्रमाण सारखेच नसते. खालीलपैकी कोणत्या बौद्धिक क्षमता संचाच्या साहाय्याने व्यक्ती दैनंदिन जीवनात अत्यंत आत्मविश्वासाने कोणत्याही परिस्थितीला तोंड देऊन आनंदाने, समाधानाने व यशस्वीपणे जीवन व्यतीत करतात.', ['व्यक्ती अंतर्गत बुद्धिमत्ता', 'शाब्दिक बुद्धिमत्ता', 'तार्किक-गणितीय बुद्धिमत्ता', 'आंतरव्यक्ती बुद्धिमत्ता'], 0);
+  P4('eval', 74, 'हृदयाची आंतररचना व कार्य दाखवणारी आकृती पाहून विविध भागांची योग्य नावे देणे, विविध भागांची कार्ये सांगणे, प्रसंगी आकृतीतील चूक शोधणे, विद्यार्थ्यांना निरीक्षण करून काही अनुमान काढता येणे हे खालीलपैकी कोणत्या प्रश्नप्रकाराचे उद्दिष्ट आहे ?', ['पूर्तीप्रश्न', 'अर्थाविष्कार करणारे प्रश्न', 'निबंधवजा प्रश्न', 'वस्तुनिष्ठ प्रश्न'], 1);
+  P4('devth', 75, 'पियाजेच्या मते कौमार्यावस्था म्हणजे बालकाचा प्रौढ समाजामध्ये समावेश होणे होय. खाली दिलेल्या विधानांमध्ये कोणते विधान कौमार्यावस्थेचे वैशिष्ट्य नाही ?', ['कौमार्यावस्था हा संक्रमणाचा कालखंड आहे', 'कौमार्यावस्था हा बदलाचा कालखंड आहे', 'कौमार्यावस्था हा वास्तवतेचा कालखंड आहे', 'कौमार्यावस्था हे समस्या वय आहे'], 2);
+  P4('motiv', 76, 'मानवी वर्तनाची कारणमीमांसा सहजप्रवृत्तीद्वारे देण्याचा प्रयत्न मॅक्डुगल या मानसशास्त्रज्ञाने केला त्या अनुषंगाने प्रत्येक वेळी संघर्ष करून परिस्थितीवर मात करता येईलच असे नाही अशावेळी ................ ही प्रवृत्ती उपयोगी पडते.', ['हास्य', 'प्रार्थना', 'परगौरव', 'निर्मिती'], 1);
+  P4('learn', 77, 'कोणतीही कृती सफाईदार व कमी वेळात करता येणे म्हणजे कौशल्य, खाली दिलेल्या घटकांमध्ये कोणता घटक कौशल्याचा मूलभूत घटक नाही ?', ['वेग', 'ऊर्जा', 'प्रेरणा', 'गुणवत्ता'], 2);
+  P4('intel', 79, 'व्यक्तिमत्त्वाचे उपागम मांडताना गॅलनने मांडलेल्या कोणत्या प्रकारामधील व्यक्ती उत्साही व समतोल वृत्तीच्या असतात ?', ['कॉलेरिक', 'मॅलॅंकोलिक', 'फ्लेग्मॅटिक', 'सॅंग्विन'], 3);
+  P4('cog', 80, 'पाणी असलेल्या काचेच्या भांड्यात ठेवलेली लाकडी काठी वाकडी आहे असे वाटते हे ................ चे उदाहरण आहे.', ['इंद्रियभ्रम', 'चित्तभ्रम', 'मनाचा कल', 'दृष्टिदोष'], 0);
+  P4('ped', 81, 'अध्यापन म्हणजे काय ?', ['ज्ञान देणे', 'व्याख्यान देणे', 'अध्ययनाला प्रवृत्त करणे', 'शिक्षणाला उपकारक वातावरण तयार करणे'], 2);
+  P4('learn', 82, 'विद्यार्थ्यांना मुळाक्षरे शिकवताना त्या मुळाक्षराने सुरुवात होणारे चित्र दाखवावे, काही कालानंतर ही मुले चित्र न दाखवता ही केवळ मुळाक्षरांच्या उच्चाराने भावार्थ समजू शकतात. शिकण्याच्या या पद्धतीस ................ म्हणतात.', ['अभिसंधान पद्धती', 'क्षेत्रीय अध्ययन पद्धती', 'मर्मदृष्टीमूलक अध्ययन पद्धती', 'ज्ञानात्मक अध्ययन पद्धती'], 0);
+  P4('devth', 83, 'स्वायत्त नैतिकता अवस्थेमध्ये पियाजे या संशोधकाच्या मते कुमारावस्थेतील व्यक्तीमध्ये खालीलपैकी कोणते वर्तनबदल दिसत नाही ?', ['अमूर्त विचार करण्यास सुरुवात करतो', 'व्यक्तिनिष्ठपणे विचार करतो', 'स्वतःची भूमिका तयार करतो', 'भूतकाळाचा वर्तमानकाळाशी संबंध जोडतो'], 1);
+  P4('intel', 84, 'खाली दिलेल्या मानसशास्त्रज्ञ व बुद्धिमत्तेचे घटक यांच्या जोड्यांचा योग्य क्रम ओळखा.\n\'अ\' गट: (A) स्पिअरमन (B) थॉर्नडाईक (C) थर्स्टन (D) गिलफर्ड\n\'ब\' गट: (i) 120 घटक (ii) द्विघटक (iii) बुद्धीचे तीन प्रकार (iv) अनेक घटक', ['(ii) (iii) (iv) (i)', '(i) (ii) (iii) (iv)', '(iii) (iv) (i) (ii)', '(iv) (i) (ii) (iii)'], 0);
+  P4('motiv', 85, '\'सिल्व्हर मॅन\' या मानसशास्त्रज्ञाने भावनेची वैशिष्ट्ये सांगताना भावना या पसरविणाऱ्या असतात असे मत मांडले. या वैशिष्ट्यानुसार खालीलपैकी कोणते विधान अयोग्य आहे ?', ['भावनिक उद्दिपन पूर्ण शारीरिक क्रियेत जाते', 'भावनेमुळे संपूर्ण शरीरात ताण निर्माण होतो', 'प्रत्येक भावनेत उद्दिपनाचा प्रभाव आंतरिक अंगाच्या प्रक्रियेत व बाह्यांगाच्या प्रक्रियेत कमी-अधिक प्रमाणात दिसून येतो', 'वेगवेगळ्या भावनांची विकीर्णता सर्व व्यक्तींमध्ये सारखीच असते'], 3);
+  P4('intel', 86, 'वैयक्तिक बुद्धिमत्ता या संकल्पनेचा विकास करून स्वत:शी व इतरांशी जुळवून घेण्याची क्षमता म्हणजे भावनिक बुद्धिमत्ता ही संकल्पना ................ यांनी मांडली.', ['वुंट', 'डॅनिअल गोलमन', 'अल्फ्रेड बीने', 'टर्मन'], 1);
+  P4('constr', 87, 'ज्ञानरचनावादी प्रक्रिया ही \'पंच ई (E)\' द्वारे स्पष्ट केली जाते. त्याचा खालीलपैकी योग्य क्रम कोणता ?', ['Explore – Engage – Explain – Elaborate – Evaluate', 'Engage – Explore – Explain – Elaborate – Evaluate', 'Elaborate – Explore – Evaluate – Engage – Explain', 'Explore – Explain – Engage – Elaborate – Evaluate'], 1);
+  P4('learn', 88, 'नवीन मानसशास्त्रीय सिद्धांतानुसार क्रमन्वित अध्यापन पद्धती तयार झाली. यासंबंधी खालीलपैकी कोणते विधान अयोग्य आहे ?', ['सुयोग्य चेतकांच्या द्वारे निश्चित दिशेने, विशिष्ट प्रकारचे प्रतिचार क्रमाक्रमाने घडवून आणणे', 'समाधानामुळे प्रतिचारांची पुनरावृत्ती थांबते', 'स्किनर या मानसशास्त्रज्ञाने शिकण्यासंबंधी प्रबलीकरण उपपत्ती मांडली', 'शिकणे म्हणजे वर्तनात अपेक्षित बदल'], 1);
+  P4('constr', 89, 'खालीलपैकी कोणते विधान राष्ट्रीय अभ्यासक्रम आराखडा 2005 मध्ये नमूद केलेल्या मार्गदर्शक तत्त्वांपैकी एक आहे ?', ['शिक्षण पाठ्यपुस्तक केंद्रित असावे', 'परीक्षा या तटस्थ पद्धतीने घ्याव्यात', 'ज्ञान शाळेबाहेरील जगाशी जोडावे', 'शिक्षणात घोकमपट्टीवर भर द्यावा'], 2);
+  P4('ped', 90, 'उद्गामी विचार प्रतिमान हे ................ यांच्या संशोधनावर आधारलेले आहे.', ['रिचर्ड सचमन', 'हिल्डा टाबा', 'कार्ल रॉजर्स', 'डेव्हिड हंट'], 1);
+
+
+  /* ═════════════ 1c. धडे 10–13: अभ्यासक्रमातील उरलेले भाग (owner 2026-12-06) ═════════════ */
+  // ── धडा 10: ज्ञानरचनावाद व NCF (constr) ──
+  cat('cth', r => [`"${r}" — ही संकल्पना / मत कोणाचे?`, `"${r}" — whose idea is this?`], l => [`${l} यांचे ज्ञानरचनावादातील योगदान कोणते?`, `What did ${l} give to constructivism?`], null, ['विचारवंत|Thinker', 'संकल्पना|Idea']);
+  [['जीन पियाजे|Jean Piaget', 'वैयक्तिक (बोधात्मक) ज्ञानरचनावाद — मूल स्वतः ज्ञानरचना करते|individual (cognitive) constructivism — the child builds knowledge itself'], ['वायगॉट्स्की|Vygotsky', 'सामाजिक ज्ञानरचनावाद — इतरांसोबतच्या आंतरक्रियेतून ज्ञान|social constructivism — knowledge through interaction with others'], ['मेरिल|Merrill', 'ज्ञानरचनावादाची गृहीतके (अनुभवातून ज्ञानरचना, वैयक्तिक अर्थनिर्वचन)|the assumptions of constructivism (knowledge from experience, personal meaning)'], ['जॉन ड्यूई|John Dewey', 'कृतीतून शिक्षण|learning by doing'], ['प्रा. यशपाल|Prof. Yash Pal', 'NCF 2005 समितीचे अध्यक्ष; "ओझ्याविना शिक्षण" अहवाल (1993)|chaired the NCF 2005 committee; "Learning without Burden" report (1993)']].forEach(([a, b]) => rel('constr', 'cth', a, [b]));
+  rel('constr', 'def', 'ज्ञानरचनावाद|Constructivism', ['विद्यार्थी स्वतःच्या अनुभवातून व कृतीतून ज्ञानाची रचना करतो|the learner builds knowledge from own experience and activity']);
+  rel('constr', 'def', 'शिक्षकाची सुलभक भूमिका|The teacher as facilitator', ['शिक्षक ज्ञान ओतत नाही; शिकण्यासाठी संधी, साहित्य व मार्गदर्शन देतो|the teacher does not pour in knowledge; gives chances, material and guidance']);
+  rel('constr', 'def', 'Engage (5E)|Engage (5E)', ['पूर्वज्ञान जागे करून विषयात रस निर्माण करणे|waking up old knowledge and creating interest']);
+  rel('constr', 'def', 'Explore (5E)|Explore (5E)', ['मुले स्वतः कृती, प्रयोग, निरीक्षण करतात|children do, try and observe for themselves']);
+  rel('constr', 'def', 'Explain (5E)|Explain (5E)', ['मुले अनुभव मांडतात, शिक्षक संकल्पना स्पष्ट करतात|children tell what they found; the teacher makes the idea clear']);
+  rel('constr', 'def', 'Elaborate (5E)|Elaborate (5E)', ['शिकलेले नव्या परिस्थितीत वापरून विस्तार करणे|using what was learnt in a new situation']);
+  rel('constr', 'def', 'Evaluate (5E)|Evaluate (5E)', ['आपण काय व किती शिकलो ते तपासणे|checking what and how much was learnt']);
+  SEQ.constr = [['ज्ञानरचनावादी 5E प्रक्रियेचा|the constructivist 5E process', ['Engage|Engage', 'Explore|Explore', 'Explain|Explain', 'Elaborate|Elaborate', 'Evaluate|Evaluate']]];
+  SPLIT.push(['constr', ['ज्ञानरचनावादी वर्ग|a constructivist class', 'पारंपरिक वर्ग|a traditional class'], ['मुले गटात प्रयोग करून निष्कर्ष काढतात|children experiment in groups and draw conclusions', 'एका प्रश्नाची अनेक उत्तरे स्वीकारली जातात|many answers to one question are accepted', 'शिक्षक प्रश्न विचारून विचाराला चालना देतात|the teacher asks questions that make children think', 'अनेक स्रोतांतून शिकणे (परिसर, लोक, पुस्तके)|learning from many sources (surroundings, people, books)', 'विद्यार्थी स्वतःच्या शब्दांत अर्थ लावतात|learners make meaning in their own words'], ['शिक्षक व्याख्या सांगतात व मुले पाठ करतात|the teacher gives definitions and children learn them by heart', 'पाठ्यपुस्तक हाच एकमेव स्रोत|the textbook is the only source', 'एकच "बरोबर" उत्तर अपेक्षित|only one "right" answer is expected', 'मुले शांत बसून फक्त ऐकतात|children sit quietly and only listen', 'परीक्षेत पाठांतर तपासले जाते|the exam checks memorising']]);
+  TF.push(['constr', 'ज्ञानरचनावादाबाबत|about constructivism',
+    ['अनुभवातून ज्ञानरचना होते|knowledge is built from experience', 'अनुभवांना अर्थ देण्याच्या सक्रिय प्रक्रियेतून संकल्पना तयार होतात|concepts form through the active process of giving meaning to experience', 'अध्ययनात बाह्यजगाचे वैयक्तिक पातळीवर अर्थनिर्वचन होते|in learning, the outside world is interpreted personally', 'चर्चेतून दृष्टिकोनांची देवाणघेवाण होऊन समज बदलते|discussion exchanges views and changes understanding', 'शिक्षक सुलभकाची भूमिका बजावतो|the teacher acts as a facilitator'],
+    ['चर्चेनंतरही स्वतःची आंतरिक भूमिका कधीच बदलत नाही|one\'s inner view never changes even after discussion', 'शिक्षक ज्ञान ओततो व विद्यार्थी ते निष्क्रियपणे स्वीकारतो|the teacher pours in knowledge and the learner just receives it', 'पाठांतर हेच अध्ययनाचे मुख्य साधन आहे|learning by heart is the main way of learning', 'सर्व मुले एकाच प्रकारे ज्ञानरचना करतात|all children build knowledge in the same way']]);
+  TF.push(['constr', 'NCF 2005 च्या मार्गदर्शक तत्त्वांबाबत|about the guiding principles of NCF 2005',
+    ['ज्ञान शाळेबाहेरील जगाशी जोडावे|connect knowledge to life outside school', 'शिक्षण घोकंपट्टीतून मुक्त करावे|free learning from rote methods', 'अभ्यासक्रम पाठ्यपुस्तकापलीकडे समृद्ध करावा|enrich the curriculum beyond textbooks', 'परीक्षा लवचिक व वर्गजीवनाशी जोडलेली असावी|exams should be flexible and part of classroom life'],
+    ['शिक्षण पाठ्यपुस्तक केंद्रित असावे|education should be textbook-centred', 'शिक्षणात घोकंपट्टीवर भर द्यावा|education should stress rote learning', 'परीक्षा फक्त वर्षाच्या शेवटी घ्याव्यात|exams should be held only at the year end']]);
+
+  // ── धडा 11: विषयानुसार अध्यापन (subped) ──
+  cat('readm', r => [`"${r}" — ही वाचन शिकवण्याची कोणती पद्धत आहे?`, `"${r}" — which method of teaching reading is this?`], l => [`"${l}" चे वर्णन कोणते?`, `Which describes the "${l}"?`], null, ['वाचन पद्धत|Reading method', 'वर्णन|Description']);
+  [['अक्षर पद्धत|Alphabet method', 'आधी मुळाक्षरे, मग शब्द व वाक्ये (संश्लेषणात्मक)|letters first, then words and sentences (synthetic)'], ['ध्वनी (उच्चार) पद्धत|Phonic method', 'अक्षरांच्या उच्चारांवरून शब्द जुळवणे|building words from the sounds of letters'], ['शब्द पद्धत|Word method', 'चित्रासह संपूर्ण शब्द ओळखायला शिकवणे|teaching whole words with pictures'], ['वाक्य पद्धत|Sentence method', 'आधी पूर्ण वाक्य, मग शब्द व अक्षरे (पृथक्करणात्मक)|whole sentence first, then words and letters (analytic)'], ['कथा पद्धत|Story method', 'गोष्ट सांगून त्यातील वाक्ये-शब्द वाचायला शिकवणे|telling a story and reading its sentences and words']].forEach(([a, b]) => rel('subped', 'readm', a, [b]));
+  cat('mathm', r => [`"${r}" — गणित अध्यापनाची कोणती पद्धत?`, `"${r}" — which method of teaching maths?`], l => [`"${l}" चे वर्णन कोणते?`, `Which describes the "${l}"?`], null, ['पद्धत|Method', 'वर्णन|Description']);
+  [['उद्गामी पद्धत|Inductive method', 'अनेक उदाहरणे सोडवून त्यावरून नियम/सूत्र शोधणे|solving many examples and finding the rule from them'], ['अवगामी पद्धत|Deductive method', 'आधी नियम/सूत्र देऊन मग उदाहरणांत वापरणे|giving the rule first and then using it in examples'], ['विश्लेषण पद्धत|Analytic method', 'अज्ञाताकडून ज्ञाताकडे — उत्तरापासून मागे जाणे|from the unknown to the known — working back from the answer'], ['संश्लेषण पद्धत|Synthetic method', 'ज्ञाताकडून अज्ञाताकडे — माहितीवरून पुढे जाणे|from the known to the unknown — working forward from the data'], ['प्रयोगशाळा पद्धत|Laboratory method', 'साहित्य हाताळून मोजमाप करून स्वतः निष्कर्ष काढणे|handling material, measuring and drawing conclusions']].forEach(([a, b]) => rel('subped', 'mathm', a, [b]));
+  cat('evsm', r => [`"${r}" — परिसर अभ्यास शिकवण्याची कोणती पद्धत?`, `"${r}" — which method of teaching EVS?`], l => [`"${l}" चे उदाहरण कोणते?`, `Which is an example of the "${l}"?`], null, ['पद्धत|Method', 'उदाहरण|Example']);
+  [['क्षेत्रभेट|Field visit', 'मुलांना बाजार, शेत किंवा टपाल कार्यालय दाखवायला नेणे|taking children to a market, farm or post office'], ['निरीक्षण पद्धत|Observation method', 'आठवडाभर रोज आकाशातील चंद्राचा आकार पाहून नोंदवणे|noting the shape of the moon every night for a week'], ['प्रकल्प पद्धत|Project method', 'शाळेत गटाने परसबाग तयार करणे|making a school garden in groups'], ['कथाकथन|Storytelling', 'शिवरायांच्या गोष्टीतून इतिहास शिकवणे|teaching history through stories of Shivaji'], ['नाट्यीकरण|Dramatisation', 'मुलांनी ग्रामसभेचे नाट्य करून दाखवणे|children act out a gram sabha meeting']].forEach(([a, b]) => rel('subped', 'evsm', a, [b]));
+  SEQ.subped = [['भाषिक कौशल्यांचा|the language skills', ['श्रवण|Listening', 'भाषण|Speaking', 'वाचन|Reading', 'लेखन|Writing']]];
+  SPLIT.push(['subped', ['प्रकट (मोठ्याने) वाचन|reading aloud', 'मूक वाचन|silent reading'], ['उच्चार, आरोह-अवरोह सुधारतो|improves pronunciation and tone', 'शिक्षकांना चुका लगेच कळतात|the teacher hears mistakes at once', 'कविता सादरीकरणासाठी उपयुक्त|good for reciting poems'], ['वेगाने वाचता येते|allows fast reading', 'आकलनावर भर असतो|stresses understanding', 'इतरांना त्रास होत नाही|does not disturb others', 'संदर्भ ग्रंथ वाचण्यासाठी उपयुक्त|useful for reference reading']]);
+  TF.push(['subped', 'प्राथमिक स्तरावरील भाषा अध्यापनाबाबत|about language teaching at the primary level',
+    ['भाषिक कौशल्यांचा क्रम श्रवण, भाषण, वाचन, लेखन असा आहे|the order of language skills is listening, speaking, reading, writing', 'मुलांच्या घरच्या भाषेचा आदर करून शिकवावे|respect the child\'s home language while teaching', 'गोष्टी, गाणी, खेळ यांतून भाषा शिकवावी|teach language through stories, songs and games', 'वाक्य पद्धत ही पृथक्करणात्मक पद्धत आहे|the sentence method is an analytic method'],
+    ['लेखन कौशल्य श्रवणाआधी शिकवावे|writing should be taught before listening', 'चुकीच्या उच्चारासाठी मुलाला सर्वांसमोर हसावे|laugh at the child in front of all for a wrong sound', 'अक्षर पद्धत ही पृथक्करणात्मक पद्धत आहे|the alphabet method is an analytic method']]);
+  TF.push(['subped', 'प्राथमिक स्तरावरील गणित अध्यापनाबाबत|about maths teaching at the primary level',
+    ['मणी, काड्या, अबॅकस अशा मूर्त साहित्याने सुरुवात करावी|start with concrete material like beads, sticks and the abacus', 'उद्गामी पद्धतीत उदाहरणांवरून नियम शोधला जातो|in the inductive method the rule is found from examples', 'गणित दैनंदिन व्यवहाराशी जोडावे|connect maths to daily life', 'चुकांवरून मुलांची विचारपद्धत समजते|mistakes show how children think'],
+    ['आधी सूत्रे पाठ करून घ्यावीत, मग समजावावे|make children memorise formulas first and explain later', 'उद्गामी पद्धतीत आधी नियम दिला जातो|in the inductive method the rule is given first', 'प्राथमिक स्तरावर मूर्त साहित्याची गरज नसते|concrete material is not needed at the primary level']]);
+
+  // ── धडा 12: शिक्षक, वर्ग व शाळा (school) ──
+  cat('inter', r => [`"${r}" — ही कोणत्या प्रकारची आंतरक्रिया आहे?`, `"${r}" — what kind of interaction is this?`], l => [`"${l}" चे उदाहरण कोणते?`, `Which is an example of "${l}"?`], l => [`खालीलपैकी कोणती बाब "${l}" मध्ये मोडत नाही?`, `Which of these is NOT "${l}"?`], ['आंतरक्रिया|Interaction', 'उदाहरण|Example']);
+  rel('school', 'inter', 'सांस्कृतिक आंतरक्रिया|Cultural interaction', ['राष्ट्रीय सण साजरे करणे|celebrating national festivals', 'विविध धर्मांच्या सणांत उत्साहाने भाग घेणे|joining festivals of different religions', 'आषाढी एकादशीला पंढरपूरला पायी वारी|walking to Pandharpur on Ashadhi Ekadashi']);
+  rel('school', 'inter', 'बौद्धिक (शैक्षणिक) आंतरक्रिया|Intellectual interaction', ['समाजातील घटनांचे वैज्ञानिक दृष्टिकोनातून विश्लेषण करणे|analysing events in society scientifically', 'वर्गात एखाद्या प्रश्नावर वादविवाद करणे|debating a question in class', 'प्रयोगाच्या निष्कर्षांवर चर्चा करणे|discussing the results of an experiment']);
+  rel('school', 'inter', 'सामाजिक आंतरक्रिया|Social interaction', ['गटात मिळून प्रकल्प पूर्ण करणे|finishing a project together in a group', 'वर्गाच्या स्वच्छतेची जबाबदारी वाटून घेणे|sharing the duty of keeping the class clean', 'नवीन मुलाला मित्रगटात सामावून घेणे|bringing a new child into the friends\' group']);
+  cat('agency', r => [`"${r}" — हे शिक्षणाचे कोणते माध्यम आहे?`, `"${r}" — which kind of education agency is this?`], l => [`"${l}" चे उदाहरण कोणते?`, `Which is an example of "${l}"?`], l => [`खालीलपैकी कोणते "${l}" चे उदाहरण नाही?`, `Which is NOT an example of "${l}"?`], ['शिक्षणाचा प्रकार|Kind of education', 'उदाहरण|Example']);
+  rel('school', 'agency', 'औपचारिक शिक्षण|Formal education', ['शाळा|school', 'महाविद्यालय|college', 'विद्यापीठ|university']);
+  rel('school', 'agency', 'अनौपचारिक शिक्षण|Informal education', ['कुटुंब (पहिली शाळा)|family (the first school)', 'मित्र (समवयस्क गट)|friends (peer group)', 'प्रसारमाध्यमे|mass media']);
+  rel('school', 'agency', 'निरौपचारिक शिक्षण|Non-formal education', ['मुक्त विद्यापीठ|open university', 'प्रौढ शिक्षण वर्ग|adult education classes', 'पत्रद्वारा (दूरस्थ) शिक्षण|distance education']);
+  cat('play', r => [`"${r}" — खेळाचा हा सिद्धांत कोणता?`, `"${r}" — which theory of play is this?`], l => [`"${l}" चा अर्थ कोणता?`, `What does the "${l}" say?`], null, ['सिद्धांत|Theory', 'अर्थ|Meaning']);
+  [['अतिरिक्त ऊर्जेचा सिद्धांत (शिलर-स्पेन्सर)|Surplus energy theory (Schiller–Spencer)', 'शरीरातील जादा शक्ती बाहेर काढण्यासाठी मूल खेळते|children play to use up extra energy'], ['पूर्वतयारीचा सिद्धांत (ग्रूस)|Preparation theory (Groos)', 'खेळ म्हणजे प्रौढ जीवनाची पूर्वतयारी|play prepares for adult life'], ['पुनरावृत्तीचा सिद्धांत (स्टॅन्ले हॉल)|Recapitulation theory (Stanley Hall)', 'खेळातून मानवजातीचा जुना इतिहास पुन्हा जगला जातो|play re-lives the old history of mankind'], ['मनोरंजन (विश्रांती) सिद्धांत (लाझारस)|Relaxation theory (Lazarus)', 'थकवा घालवण्यासाठी व विश्रांतीसाठी खेळ|play to remove tiredness and relax']].forEach(([a, b]) => rel('school', 'play', a, [b]));
+  rel('school', 'def', 'समाजमिती (मोरेनो)|Sociometry (Moreno)', ['वर्गातील मुलांचे परस्पर मैत्रीसंबंध (लोकप्रिय, एकाकी मुले) शोधण्याचे तंत्र|a way to find friendships in a class (popular and isolated children)']);
+  rel('school', 'def', 'सामाजिकीकरण|Socialisation', ['समाजाचे नियम, मूल्ये व वर्तन शिकून समाजाचा सदस्य होणे|learning society\'s rules, values and ways and becoming its member']);
+  rel('school', 'def', 'प्रभावात्मक शिस्त|Impressionistic discipline', ['शिक्षकाच्या आदर्श वर्तनाचा प्रभाव पडून मुले शिस्त पाळतात|children follow discipline because of the teacher\'s example']);
+  rel('school', 'def', 'दमनात्मक शिस्त|Repressive discipline', ['शिक्षा व भीती यांच्या आधारे लादलेली शिस्त|discipline forced through punishment and fear']);
+  TF.push(['school', 'उत्तम शिक्षकाबाबत|about a good teacher',
+    ['विद्यार्थ्यांचे म्हणणे शांतपणे ऐकून घेतो|listens calmly to what children say', 'केलेल्या अध्यापनाचे त्रयस्थपणे मूल्यमापन करतो|judges own teaching without bias', 'विद्यार्थी व पालकांशी जिव्हाळ्याचे संबंध ठेवतो|keeps warm ties with children and parents', 'विषय कृतीद्वारे हाताळतो|teaches through activities', 'स्वतः सतत शिकत राहतो|keeps learning all the time'],
+    ['शिक्षा हाच शिस्तीचा एकमेव मार्ग मानतो|thinks punishment is the only way to discipline', 'फक्त हुशार मुलांकडे लक्ष देतो|attends only to bright children', 'मुलांच्या प्रश्नांना अडथळा मानतो|sees children\'s questions as a nuisance', 'शारीरिक शिक्षा करतो (RTE नुसार बंदी)|gives physical punishment (banned under RTE)']]);
+  TF.push(['school', 'मुलांच्या वर्तन समस्या हाताळताना|when handling children\'s behaviour problems',
+    ['समस्येचे मूळ कारण शोधावे|find the root cause of the problem', 'पालकांशी संवाद साधावा|talk with the parents', 'मुलाशी व्यक्तिगत, प्रेमाने बोलावे|talk to the child privately and kindly', 'गरज असल्यास समुपदेशकाची मदत घ्यावी|take a counsellor\'s help if needed'],
+    ['सर्व वर्गासमोर अपमान करावा|shame the child before the whole class', 'मुलाला कायमचे "वाईट मूल" म्हणून ओळखावे|label the child "bad" for good', 'समस्येकडे दुर्लक्ष केल्यास ती आपोआप सुटते|ignoring the problem will solve it by itself']]);
+  TF.push(['school', 'नेतृत्व प्रशिक्षणासाठी शाळेने|for leadership training the school should',
+    ['विद्यार्थ्यांना कार्यक्रमांचे संचालन करण्याची संधी द्यावी|let pupils run programmes', 'NCC, NSS, स्काउट-गाईड यांचा समावेश करावा|include NCC, NSS and Scouts and Guides', 'विद्यार्थी मंत्रिमंडळ स्थापन करावे|set up a pupils\' council', 'शिबिरे घेऊन चर्चा ठेवाव्यात|hold camps with discussions'],
+    ['फक्त शिक्षकांनीच सर्व निर्णय घ्यावेत|only teachers should take all decisions', 'नेतृत्वाची संधी फक्त पहिल्या क्रमांकाच्या मुलाला द्यावी|give leadership only to the topper']]);
+
+  // ── धडा 13: शैक्षणिक तंत्रज्ञान, संप्रेषण व कृती संशोधन (tech) ──
+  cat('aid', r => [`"${r}" — हे कोणत्या प्रकारचे शैक्षणिक साधन आहे?`, `"${r}" — what kind of teaching aid is this?`], l => [`खालीलपैकी "${l}" कोणते?`, `Which of these is a "${l}"?`], l => [`खालीलपैकी कोणते "${l}" नाही?`, `Which of these is NOT a "${l}"?`], ['साधनाचा प्रकार|Kind of aid', 'साधन|Aid']);
+  rel('tech', 'aid', 'दृक् साधन|Visual aid', ['तक्ता|chart', 'नकाशा|map', 'प्रतिकृती|model', 'फ्लॅशकार्ड|flash card']);
+  rel('tech', 'aid', 'श्राव्य साधन|Audio aid', ['रेडिओ|radio', 'ध्वनिमुद्रण|sound recording', 'पॉडकास्ट|podcast']);
+  rel('tech', 'aid', 'दृक्-श्राव्य साधन|Audio-visual aid', ['दूरदर्शन|television', 'शैक्षणिक चित्रपट|educational film', 'व्हिडिओ|video']);
+  cat('portal', r => [`"${r}" — हे कोणते डिजिटल व्यासपीठ?`, `"${r}" — which digital platform is this?`], l => [`"${l}" कशासाठी आहे?`, `What is "${l}" for?`], null, ['व्यासपीठ|Platform', 'उपयोग|Use']);
+  [['DIKSHA (दीक्षा)|DIKSHA', 'शिक्षक व विद्यार्थ्यांसाठी राष्ट्रीय डिजिटल व्यासपीठ (QR कोडची पाठ्यपुस्तके)|national digital platform for teachers and pupils (QR-coded textbooks)'], ['SWAYAM (स्वयम्)|SWAYAM', 'ऑनलाइन अभ्यासक्रम (MOOCs)|online courses (MOOCs)'], ['ई-पाठशाला|ePathshala', 'NCERT ची ई-पुस्तके व दृक्-श्राव्य साहित्य|NCERT e-books and audio-visual material'], ['NISHTHA (निष्ठा)|NISHTHA', 'शिक्षकांचे राष्ट्रीय एकात्मिक प्रशिक्षण|national integrated training of teachers']].forEach(([a, b]) => rel('tech', 'portal', a, [b]));
+  rel('tech', 'th', 'एडगर डेल|Edgar Dale', ['अनुभव शंकू (Cone of Experience)|the Cone of Experience']);
+  rel('tech', 'th', 'स्टीफन कोरे|Stephen Corey', ['शिक्षणात कृती संशोधन रुजवले|brought action research into education']);
+  rel('tech', 'th', 'कुर्ट लेविन|Kurt Lewin', ['"कृती संशोधन" ही संज्ञा प्रथम वापरली|first used the term "action research"']);
+  rel('tech', 'th', 'ड्वाईट ॲलन|Dwight Allen', ['सूक्ष्म अध्यापन (स्टॅनफर्ड, 1963)|micro-teaching (Stanford, 1963)']);
+  rel('tech', 'def', 'सूक्ष्म अध्यापन|Micro-teaching', ['5–10 विद्यार्थ्यांसमोर 5–10 मिनिटांत एकाच कौशल्याचा सराव|practising one skill for 5–10 minutes with 5–10 pupils']);
+  rel('tech', 'def', 'कृती संशोधन|Action research', ['शिक्षकाने स्वतःच्या वर्गातील समस्येवर उपाय शोधण्यासाठी केलेले संशोधन|research a teacher does to solve a problem in own class']);
+  rel('tech', 'def', 'प्रत्याभरण|Feedback', ['संप्रेषणात ग्राहकाकडून प्रेषकाकडे परत येणारा प्रतिसाद|the response that comes back from receiver to sender']);
+  SEQ.tech = [['एडगर डेलच्या अनुभव शंकूचा (मूर्ताकडून अमूर्ताकडे)|Dale\'s cone of experience (concrete to abstract)', ['प्रत्यक्ष अनुभव|Direct experience', 'कृत्रिम अनुभव (प्रतिकृती)|Contrived experience (models)', 'नाट्यीकरण|Dramatisation', 'प्रात्यक्षिक|Demonstration', 'क्षेत्रभेट|Field trip', 'चित्रपट / दूरदर्शन|Film / TV', 'दृश्य प्रतीके|Visual symbols', 'शाब्दिक प्रतीके|Verbal symbols']],
+    ['संप्रेषण प्रक्रियेचा|the communication process', ['प्रेषक|Sender', 'संदेश|Message', 'माध्यम|Channel', 'ग्राहक|Receiver', 'प्रत्याभरण|Feedback']],
+    ['कृती संशोधनाच्या पायऱ्यांचा|the steps of action research', ['समस्या निश्चिती|Fixing the problem', 'कारणांचा शोध|Finding causes', 'परिकल्पना|Hypothesis', 'उपाययोजना (कृती)|Action', 'मूल्यमापन व निष्कर्ष|Evaluation and conclusion']],
+    ['सूक्ष्म अध्यापन चक्राचा|the micro-teaching cycle', ['नियोजन|Plan', 'अध्यापन|Teach', 'प्रत्याभरण|Feedback', 'पुनर्नियोजन|Re-plan', 'पुनर्अध्यापन|Re-teach', 'पुनःप्रत्याभरण|Re-feedback']]];
+  TF.push(['tech', 'एडगर डेलच्या अनुभव शंकूबाबत|about Dale\'s cone of experience',
+    ['शंकूच्या पायथ्याशी प्रत्यक्ष उद्देशपूर्ण अनुभव असतात|direct purposeful experience is at the base', 'शंकूच्या टोकाला शाब्दिक प्रतीके असतात|verbal symbols are at the top', 'खालून वर जाताना अनुभव अधिकाधिक अमूर्त होतात|experience becomes more abstract going up'],
+    ['शंकूच्या टोकाला प्रत्यक्ष अनुभव असतात|direct experience is at the top', 'शाब्दिक प्रतीके सर्वात मूर्त असतात|verbal symbols are the most concrete', 'लहान मुलांसाठी फक्त शाब्दिक प्रतीके पुरेशी असतात|verbal symbols alone are enough for young children']]);
+  TF.push(['tech', 'कृती संशोधनाबाबत|about action research',
+    ['शिक्षक स्वतःच्या वर्गातील समस्येवर करतो|a teacher does it on a problem in own class', 'त्वरित उपाय शोधणे हा हेतू असतो|its aim is a quick solution', 'निष्कर्ष त्याच वर्गापुरते उपयोगी असतात|its findings suit that class'],
+    ['निष्कर्ष सर्व शाळांना सार्वत्रिकपणे लागू होतात|its findings apply to all schools everywhere', 'फक्त विद्यापीठातील तज्ज्ञच करू शकतात|only university experts can do it', 'यासाठी अनेक वर्षे लागतात|it takes many years']]);
+
   /* ═════════════ 2. register: types, lessons, English ═════════════ */
   const LESSONS = [
-    ['dev', 'बाल विकास: वाढ, विकास व आनुवंशिकता', 'Child development: growth, development and heredity'],
-    ['devth', 'विकासाचे सिद्धांत: पियाजे, व्हायगोत्स्की, कोहलबर्ग, एरिक्सन, फ्रॉईड', 'Theories of development: Piaget, Vygotsky, Kohlberg, Erikson, Freud'],
-    ['learn', 'अध्ययन उपपत्ती व अध्ययन संक्रमण', 'Theories of learning and transfer of learning'],
-    ['intel', 'बुद्धिमत्ता व व्यक्तिमत्त्व', 'Intelligence and personality'],
-    ['mind', 'मानसिक प्रक्रिया, प्रेरणा व संरक्षण यंत्रणा', 'Mental processes, motivation and defence mechanisms'],
-    ['ped', 'अध्यापनशास्त्र: सूत्रे, पद्धती, प्रतिमाने व उद्दिष्टे', 'Pedagogy: maxims, methods, models and objectives'],
-    ['eval', 'मूल्यमापन, समावेशक शिक्षण व शैक्षणिक धोरणे', 'Evaluation, inclusive education and education policies'],
+    ['dev', 'बाल विकास: वाढ, विकास, अनुवंश व विकासाच्या अवस्था', 'Child development: growth, heredity and the stages of development'],
+    ['devth', 'विकासाचे सिद्धांत: पियाजे, एरिक्सन, कोहलबर्ग, वायगॉट्स्की, फ्रॉईड', 'Theories of development: Piaget, Erikson, Kohlberg, Vygotsky, Freud'],
+    ['learn', 'अध्ययन उपपत्ती, अध्ययन संक्रमण व पठारावस्था', 'Theories of learning, transfer of learning and plateaus'],
+    ['intel', 'बुद्धिमत्ता, भावनिक बुद्धिमत्ता व व्यक्तिमत्त्व', 'Intelligence, emotional intelligence and personality'],
+    ['cog', 'संवेदना, अवबोध, अवधान, कल्पना, विचार व स्मरण', 'Sensation, perception, attention, imagination, thinking and memory'],
+    ['motiv', 'प्रेरणा, संघर्ष, संरक्षण यंत्रणा, ताण व समायोजन', 'Motivation, conflict, defence mechanisms, stress and adjustment'],
+    ['ped', 'अध्यापनशास्त्र: सूत्रे, पद्धती, प्रतिमाने व शिक्षणतज्ज्ञ', 'Pedagogy: maxims, methods, models and educationists'],
+    ['eval', 'मूल्यमापन: कसोटी, उद्दिष्टे, साधने व सांख्यिकी', 'Evaluation: tests, objectives, tools and statistics'],
+    ['incl', 'समावेशक शिक्षण, विशेष गरजा व शैक्षणिक धोरणे', 'Inclusive education, special needs and education policies'],
+    ['constr', 'ज्ञानरचनावाद, 5E व NCF 2005', 'Constructivism, 5E and NCF 2005'],
+    ['subped', 'विषयानुसार अध्यापन: भाषा, गणित, परिसर अभ्यास', 'Teaching each subject: language, maths, EVS'],
+    ['school', 'शिक्षक, वर्ग व शाळा: आंतरक्रिया, शिस्त, खेळ, नेतृत्व', 'Teacher, class and school: interaction, discipline, play, leadership'],
+    ['tech', 'शैक्षणिक तंत्रज्ञान, संप्रेषण व कृती संशोधन', 'Educational technology, communication and action research'],
   ];
   const FORMS = { who: ['कोणी मांडले / कोणती संज्ञा', fWho], what: ['संकल्पना व अर्थ', fWhat], not: ['संबंधित नसलेले ओळखा (⟲)', fNot], match: ['जोड्या लावा', fMatch], stmt: ['योग्य विधाने (∑)', fStmt], order: ['योग्य क्रम', fOrder] };
   const def = (key, name, gen) => { T[key] = { name, gen: (R, L) => gen(R, L || 2) }; S.EN_TYPES?.add(key); };
@@ -377,11 +1019,22 @@
       if (f === 'not' && !catsOf(id).some(c => CAT[c].not && lefts(pool(id, c)).some(l => rightsOf(pool(id, c), l).length >= 3))) continue;
       const key = `tc_${id}_${f}`; def(key, nm, R => fn(R, id)); keys.push(key);
     }
+    if (id === 'eval') { def('tc_mode', 'मध्यमान, मध्यांक, बहुलक', T.tc_mode.gen); keys.push('tc_mode'); }
     if (id === 'intel') { def('tc_iq', 'बुद्धिगुणांक (IQ) काढणे', R => fIQ(R)); keys.push('tc_iq'); }
+    // the new forms, wherever the lesson has their data
+    if (tfOf(id).length) { def(`tc_${id}_ok`, 'योग्य विधान ओळखा', R => fOk(R, id)); def(`tc_${id}_bad`, 'अयोग्य विधान ओळखा (⟲)', R => fBad(R, id)); def(`tc_${id}_tf`, 'अ-ब-क-ड पैकी योग्य विधाने (∑)', R => fTF(R, id)); keys.push(`tc_${id}_ok`, `tc_${id}_bad`, `tc_${id}_tf`);
+      def(`tc_${id}_two`, 'दोन विधाने: फक्त अ / फक्त ब / दोन्ही / दोन्हीही नाही', R => fTwo(R, id)); keys.push(`tc_${id}_two`); }
+    if (catsOf(id).some(c => CAT[c].what && lefts(pool(id, c)).some(l => rightsOf(pool(id, c), l).length >= 3))) { def(`tc_${id}_all`, '"वरील सर्व" पर्याय', R => fAll(R, id)); keys.push(`tc_${id}_all`); }
+    if (SPLIT.some(s => s[0] === id)) { def(`tc_${id}_split`, 'अनुवंश की परिसर / गट ओळखा', R => fSplit(R, id)); keys.push(`tc_${id}_split`); }
+    if (EX.some(e => e[0] === id)) { def(`tc_${id}_ex`, 'उदाहरणावरून ओळखा', R => fEx(R, id)); keys.push(`tc_${id}_ex`); }
+    if (PYQ.some(p => p[0] === id)) { T[`tc_${id}_pyq`] = { name: '⭐ TET चा मूळ प्रश्न (PYQ)', gen: R => fPyq(R, id) }; keys.push(`tc_${id}_pyq`); if (PYQ.some(p => p[0] === id && p[5])) S.EN_TYPES.add(`tc_${id}_pyq`); }   // English only where the paper had English (2025)
+    // weights = how often the paper uses each form (150 PYQ: ∑ 25%, कोणी 17%, अर्थ 16%, ⟲ 15%, उदाहरण 10%, योग्य 7%, जोड्या 6%)
+    const W = { who: 3, what: 3, not: 2, match: 1, stmt: 1, order: 1, ok: 2, bad: 3, tf: 4, two: 2, all: 1, split: 2, ex: 3, pyq: 2 };
+    for (const k of keys) { const f = k.split('_').pop(); if (W[f]) S.WEIGHT[k] = W[f]; }
     cdp.push([mr, keys, en]);
   }
   S.GROUPS.tet1 = S.GROUPS.tet1 || {};
   S.GROUPS.tet1['बालमानसशास्त्र'] = cdp.map(([mr, keys]) => [mr, keys]);
   S.TET_NAME_EN = Object.assign(S.TET_NAME_EN || {}, { 'बालमानसशास्त्र': 'Child Development and Pedagogy' }, Object.fromEntries(cdp.map(([mr, , en]) => [mr, en])));
-  S.TET = { REL, SEQ, CAT };   // for checks and the Admin's साठा later
+  S.TET = { REL, SEQ, CAT, TF, SPLIT, PYQ, LESSONS };   // for checks, the notes and the Admin's साठा later
 })(this);
