@@ -573,7 +573,9 @@
     const en = S.lang === 'en', list = PYQ.filter(p => p[0] === lesson && (!en || p[5])); if (!list.length) return null;
     const [, src0, q0, o0, k, E, p6] = R.pick(list), q = en ? E.q : q0, o = en ? E.o : o0, src = en ? src0.replace('प्र.', 'Q.') : src0;
     const ord = [0, 1, 2, 3];   // the paper's own order ("वरील सर्व", "(अ), (ब) आणि (ड)" need it)
-    return { q: `⭐ ${src}\n${q}`, fig: '', sfig: '', keepOrder: true, options: { A: o[ord[0]], B: o[ord[1]], C: o[ord[2]], D: o[ord[3]] }, answer: OPT[ord.indexOf(k)],
+    const fk = typeof PYQFIG === 'undefined' ? null : PYQFIG[src0] || PYQFIG[src0.replace(/ \([^)]*\)$/, '')], FX = fk ? fk() : {};   // गणित: प्रश्नाची आकृती व उत्तर समजावणारी आकृती
+    let qq = (en ? FX.qen : FX.q) || q; if (FX.fig) qq = qq.replace(/\s*\((?:आलेख|Graph|स्तंभालेख|विभाजित स्तंभालेख)[^)]*\)/, '');
+    return { q: `⭐ ${src}\n${qq}`, fig: FX.fig || '', sfig: FX.sfig || '', keepOrder: true, options: { A: o[ord[0]], B: o[ord[1]], C: o[ord[2]], D: o[ord[3]] }, answer: OPT[ord.indexOf(k)],
       steps: [en ? `${src} — official answer: ${o[k]}` : `${src} — ${src.includes("(उत्तर") ? "उत्तर" : "अधिकृत उत्तर"}: ${o[k]}`].concat((p6 || []).map(L2)) };
   }
 
@@ -2425,22 +2427,22 @@
       [`${na} × ${a} + ${nb} × ${b} = ${+h.toFixed(2)} तास|= ${+h.toFixed(2)} hours`, `× 60 = ${m} मिनिटे|× 60 = ${m} min`, `⚠ ${a} तास = ${Math.round(a * 60)} मिनिटे, "${Math.floor(a)} तास ${Math.round((a % 1) * 100)} मि" नव्हे|⚠ decimal, not h:min`]); }];
   GA.ga_circ = ['वर्तुळ: स्पर्शिका-कोन, विशालकंस, जीवा-त्रिज्या|Circle: tangents, arcs, chords', R => {
     const v = R.ri(0, 2);
-    if (v === 0) { const x = R.ri(30, 110), a = 180 - x; return G(R, `O केंद्र असलेले वर्तुळ ∠ADB च्या बाजूंना A व B मध्ये स्पर्श करते. m∠ADB = ${x}° असेल, तर m∠AOB = किती?`, `A circle with centre O touches the arms of ∠ADB at A and B. If m∠ADB = ${x}°, find m∠AOB.`, `${a}°`, [`${x}°`, `${360 - a}°`, `${a + 10}°`, `${90 - x / 2}°`],
-      ['स्पर्शिका ⟂ त्रिज्या → दोन कोन 90°|tangent ⟂ radius', `⚡ ∠AOB = 180° − ${x}° = ${a}°`]); }
-    if (v === 1) { const x = R.ri(40, 170), a = 360 - x; return G(R, `एका वर्तुळाच्या केंद्रीय कोनाचे माप ${x}° आहे, तर त्या कोनाच्या संगत विशालकंसाचे माप किती?`, `A central angle is ${x}°. What is its major arc?`, `${a}°`, [`${180 - x > 0 ? 180 - x : x / 2}°`, `${x}°`, `${a - 10}°`, `${2 * x}°`], [`लघुकंस = ${x}°|minor arc ${x}°`, `विशालकंस = 360° − ${x}° = ${a}°`]); }
+    if (v === 0) { const x = R.ri(30, 110), a = 180 - x; return GF(G(R, `O केंद्र असलेले वर्तुळ ∠ADB च्या बाजूंना A व B मध्ये स्पर्श करते. m∠ADB = ${x}° असेल, तर m∠AOB = किती?`, `A circle with centre O touches the arms of ∠ADB at A and B. If m∠ADB = ${x}°, find m∠AOB.`, `${a}°`, [`${x}°`, `${360 - a}°`, `${a + 10}°`, `${90 - x / 2}°`],
+      ['स्पर्शिका ⟂ त्रिज्या → दोन कोन 90°|tangent ⟂ radius', `⚡ ∠AOB = 180° − ${x}° = ${a}°`]), FG.tangents(x, false), FG.tangents(x, true)); }
+    if (v === 1) { const x = R.ri(40, 170), a = 360 - x; return GF(G(R, `एका वर्तुळाच्या केंद्रीय कोनाचे माप ${x}° आहे, तर त्या कोनाच्या संगत विशालकंसाचे माप किती?`, `A central angle is ${x}°. What is its major arc?`, `${a}°`, [`${180 - x > 0 ? 180 - x : x / 2}°`, `${x}°`, `${a - 10}°`, `${2 * x}°`], [`लघुकंस = ${x}°|minor arc ${x}°`, `विशालकंस = 360° − ${x}° = ${a}°`]), '', FG.majorArc(x)); }
     const [h, d, r] = R.pick([[8, 6, 10], [12, 5, 13], [15, 8, 17], [12, 9, 15], [16, 12, 20], [24, 7, 25]]);
-    return G(R, `O केंद्र असलेल्या वर्तुळातील ${2 * h} सेमी लांबीची जीवा केंद्रापासून ${d} सेमी अंतरावर आहे, तर त्रिज्या किती?`, `A chord of ${2 * h} cm is ${d} cm from the centre. Find the radius.`, LNG(`${r} सेमी`, `${r} cm`), [h, 2 * h, d + h, r + 2].map(x => LNG(`${x} सेमी`, `${x} cm`)), [`लंब जीवेला दुभागतो → अर्धी जीवा ${h}|half-chord ${h}`, `r² = ${h}² + ${d}² → r = ${r}`]); }];
+    return GF(G(R, `O केंद्र असलेल्या वर्तुळातील ${2 * h} सेमी लांबीची जीवा केंद्रापासून ${d} सेमी अंतरावर आहे, तर त्रिज्या किती?`, `A chord of ${2 * h} cm is ${d} cm from the centre. Find the radius.`, LNG(`${r} सेमी`, `${r} cm`), [h, 2 * h, d + h, r + 2].map(x => LNG(`${x} सेमी`, `${x} cm`)), [`लंब जीवेला दुभागतो → अर्धी जीवा ${h}|half-chord ${h}`, `r² = ${h}² + ${d}² → r = ${r}`]), '', FG.chord(h, d, r)); }];
   GA.ga_comp = ['कोटिकोन-पूरककोन|Complementary and supplementary', R => {
     if (R.r() < 0.5) { const x = R.ri(15, 80), s = 270 - 2 * x; return G(R, `एका कोनाचा पूरककोन आणि कोटिकोन यांच्या मापांची बेरीज ${s}° आहे, तर त्या कोनाचे माप किती?`, `The supplement and the complement of an angle add to ${s}°. Find the angle.`, `${x}°`, [`${x + 5}°`, `${x - 5}°`, `${90 - x}°`, `${180 - x}°`], [`(180 − x) + (90 − x) = ${s} → 270 − 2x = ${s} → x = ${x}`]); }
     const c = R.ri(10, 80); return G(R, `एका कोनाचा कोटिकोन ${c}° मापाचा आहे, तर त्याच्या पूरककोनाचे माप किती?`, `The complement of an angle is ${c}°. What is its supplement?`, `${90 + c}°`, [`${90 - c}°`, `${180 - c}°`, `${c + 45}°`], [`कोन = ${90 - c}° → पूरककोन ${90 + c}°|angle ${90 - c}° → supplement ${90 + c}°`, '⚡ पूरककोन = कोटिकोन + 90°|⚡ supplement = complement + 90°']); }];
   GA.ga_points = ['वर्तुळावरील बिंदू जोडणे|Joining points on a circle', R => {
-    const n = R.ri(5, 10), k = R.ri(0, 5), all = n * (n - 1) / 2, a = all - k;
-    return G(R, `एका वर्तुळावरील ${n} बिंदू परस्परांशी एकेकदा जोडायचे आहेत. ${k ? `${k} रेषाखंड आधीच काढलेले आहेत, तर आणखी जास्तीत जास्त किती` : 'तर एकूण किती'} रेषाखंड काढावे लागतील?`, `${n} points on a circle are to be joined in pairs. ${k ? `${k} segments are already drawn. How many more` : 'How many segments'} are needed?`, a, [all + (k ? 0 : n), n * (n - 1) - k, a + n, a - 1].filter(x => x !== a && x > 0),
-      [`⚡ n(n − 1) ÷ 2 = ${n} × ${n - 1} ÷ 2 = ${all}`, k ? `${all} − ${k} = ${a}` : `= ${a}`]); }];
+    const n = R.ri(5, 10), k = R.ri(0, 3), all = n * (n - 1) / 2, a = all - k, labs = 'ABCDEFGHIJ'.slice(0, n).split(''), pairs = []; while (pairs.length < k) { const i = R.ri(0, n - 1), j = R.ri(0, n - 1); if (i !== j && !pairs.some(([p, q]) => (p === i && q === j) || (p === j && q === i))) pairs.push([i, j]); }
+    return GF(G(R, `आकृतीतील वर्तुळावरील ${n} बिंदू परस्परांशी एकेकदा जोडायचे आहेत. ${k ? `${k} रेषाखंड आधीच काढलेले आहेत, तर आणखी जास्तीत जास्त किती` : 'तर एकूण किती'} रेषाखंड काढावे लागतील?`, `The ${n} points on the circle in the figure are to be joined in pairs. ${k ? `${k} segments are already drawn. How many more` : 'How many segments'} are needed?`, a, [all + (k ? 0 : n), n * (n - 1) - k, a + n, a - 1].filter(x => x !== a && x > 0),
+      [`⚡ n(n − 1) ÷ 2 = ${n} × ${n - 1} ÷ 2 = ${all}`, k ? `${all} − ${k} = ${a}` : `= ${a}`]), FG.pointsOnCircle(labs, pairs, false), FG.pointsOnCircle(labs, pairs, true)); }];
   GA.ga_clockW = ['घड्याळ: शब्दांतील वेळ → कोन|Clock angle from time in words', R => {
     const q = R.ri(4, 47); if (q % 4 === 0) return null; const H = Math.floor(q / 4) % 12, M = q % 4 * 15, raw = Math.abs(30 * H - 5.5 * M), a = Math.min(raw, 360 - raw), [w, we] = hWord(q + 4 * 12);
-    return G(R, `${w.replace(/ वाजता$/, "")} वाजता घड्याळातील तासकाटा व मिनिटकाटा यांमध्ये किती अंशाचा कोन होईल?`, `What is the angle between the hands at ${we}?`, `${a}°`, [`${360 - a}°`, `${a + 7.5}°`, `${Math.abs(30 * H - 6 * M)}°`, `${a - 15}°`].filter(x => x !== `${a}°`),
-      [`${w} = ${H || 12}:${String(M).padStart(2, '0')}|${we} = ${H || 12}:${String(M).padStart(2, '0')}`, `⚡ 30 × ${H} − 5.5 × ${M} → ${raw}° → लहान कोन ${a}°|⚡ 30H − 5.5M → ${raw}° → ${a}°`]); }];
+    return GF(G(R, `${w.replace(/ वाजता$/, "")} वाजता घड्याळातील तासकाटा व मिनिटकाटा यांमध्ये किती अंशाचा कोन होईल?`, `What is the angle between the hands at ${we}?`, `${a}°`, [`${360 - a}°`, `${a + 7.5}°`, `${Math.abs(30 * H - 6 * M)}°`, `${a - 15}°`].filter(x => x !== `${a}°`),
+      [`${w} = ${H || 12}:${String(M).padStart(2, '0')}|${we} = ${H || 12}:${String(M).padStart(2, '0')}`, `⚡ 30 × ${H} − 5.5 × ${M} → ${raw}° → लहान कोन ${a}°|⚡ 30H − 5.5M → ${raw}° → ${a}°`]), '', FG.clock(H || 12, M, true)); }];
   GA.ga_rightCnt = ['काटकोन किती वेळा होतो|How many right angles in a time span', R => {
     const cnt = (h1, h2) => { let c = 0; for (let h = h1; h < h2; h++) for (const t of [90, -90, 270, -270]) { const M = (30 * (h % 12) - t) / 5.5; if (M >= 0 && M < 60) c++; } return c; };
     const a1 = R.ri(1, 7), a2 = a1 + R.ri(2, 4), b1 = R.ri(1, 9), b2 = b1 + R.ri(1, 3); if (a2 > 12 || b2 > 12) return null; const x = cnt(a1, a2), y = cnt(b1, b2), d = x - y; if (d <= 0) return null;
@@ -2457,9 +2459,9 @@
     return G(R, 'खालीलपैकी कोणत्या बाजूंच्या संचाने त्रिकोण रचना करता येणार नाही?', 'Which set of sides can NOT form a triangle?', f(R.shuffle(bad)), [ok(), ok(), ok()].map(f), ['⚡ दोन लहान बाजूंची बेरीज > सर्वांत मोठी बाजू|⚡ two smaller sides must add to more than the largest', `${+(a * s).toFixed(1)} + ${+(b * s).toFixed(1)} = ${+((a + b) * s).toFixed(1)} < ${+(bad[2] * s).toFixed(1)}`]); }];
   GA.ga_sqCircle = ['वर्तुळातील चौरस (परिघावरून बाजू)|Square in a circle (side from circumference)', R => {
     const r = 7 * R.ri(1, 6), C = 44 * r / 7, rounds = R.pick([1, 4]), wire = C * rounds;
-    return G(R, rounds === 1 ? `${C} सेमी परिघ असणाऱ्या वर्तुळावरील चार बिंदू जोडून तयार झालेल्या चौरसाची बाजू किती सेमी?` : `एका वर्तुळाकृती बागेला चारपदरी कुंपणासाठी ${wire} मी तार लागली. बागेच्या कडेने समान अंतरावर चार खांब आहेत, तर लगतच्या दोन खांबांतील अंतर किती?`,
+    return GF(G(R, rounds === 1 ? `${C} सेमी परिघ असणाऱ्या वर्तुळावरील चार बिंदू जोडून तयार झालेल्या चौरसाची बाजू किती सेमी?` : `एका वर्तुळाकृती बागेला चारपदरी कुंपणासाठी ${wire} मी तार लागली. बागेच्या कडेने समान अंतरावर चार खांब आहेत, तर लगतच्या दोन खांबांतील अंतर किती?`,
       rounds === 1 ? `Four points on a circle of circumference ${C} cm form a square. Find its side.` : `${wire} m of wire makes 4 rounds of a circular garden. Four poles stand at equal gaps on the edge. How far apart are neighbouring poles?`, `${r}√2`, [`${r}`, `${2 * r}√2`, `${r / 7 * 11}√2`, `${2 * r}`],
-      [`${rounds > 1 ? `परीघ = ${wire} ÷ 4 = ${C} → ` : ''}2πr = ${C} → r = ${r}|r = ${r}`, `चौरसाचा कर्ण = व्यास ${2 * r} → बाजू = ${2 * r} ÷ √2 = ${r}√2|side = ${r}√2`]); }];
+      [`${rounds > 1 ? `परीघ = ${wire} ÷ 4 = ${C} → ` : ''}2πr = ${C} → r = ${r}|r = ${r}`, `चौरसाचा कर्ण = व्यास ${2 * r} → बाजू = ${2 * r} ÷ √2 = ${r}√2|side = ${r}√2`]), '', FG.rectInCircle(1, 1, true, { d: `कर्ण = व्यास = ${2 * r}`, solTxt: `बाजू = ${2 * r} ÷ √2 = ${r}√2` })); }];
   GA.ga_pits = ['जागेतून खड्डे वजा|Field area less pits', R => {
     const l = R.ri(8, 30), b = R.ri(5, l - 1), s = R.pick([1, 1.5, 2, 0.5]), k = R.ri(2, 6), a = +(l * b - k * s * s).toFixed(2);
     return G(R, `${l} मी लांब व ${b} मी रुंद आयताकृती जागेत ${s} मी बाजूचे ${k} घनाकृती खड्डे खणले, तर उरलेल्या जागेचे क्षेत्रफळ किती?`, `${k} cube-shaped pits of side ${s} m are dug in a ${l} m × ${b} m field. What is the area of the remaining field?`, LNG(`${a} चौ.मी.`, `${a} sq.m`), [l * b - k * s, l * b - k * s ** 3, k * s * s, l * b].map(x => +x.toFixed(2)).filter(x => x !== a).map(x => LNG(`${x} चौ.मी.`, `${x} sq.m`)),
@@ -2476,14 +2478,15 @@
       [`⚡ नवे क्षेत्रफळ = जुने × ${fs} × ${fsb} = ${a}|⚡ new = old × both factors`, '(लांबी-रुंदी काढायची गरज नाही)|(no need to find the sides)']); }];
   GA.ga_flags = ['आयत कर्णांवर कापून पताका|Rectangle cut on its diagonals', R => {
     const [w, l, d] = R.pick([[9, 40, 41], [10, 24, 26], [16, 30, 34], [12, 16, 20], [6, 8, 10], [18, 24, 30]]), big = R.r() < 0.5, p = (big ? l : w) + d;
-    return G(R, `${w} सेमी × ${l} सेमी आयताकृती कागद दोन्ही कर्णांवर कापून चार पताका केल्या, तर दोन ${big ? 'मोठ्या' : 'लहान'} पताकांची एकूण परिमिती किती सेमी?`, `A ${w} cm × ${l} cm paper is cut along both diagonals into four flags. What is the total perimeter of the two ${big ? 'big' : 'small'} flags?`, 2 * p, [p, 2 * ((big ? w : l) + d), 2 * (w + l + d), 2 * p + d].filter(x => x !== 2 * p),
-      [`कर्ण = √(${w}² + ${l}²) = ${d} → अर्धा ${d / 2}|diagonal ${d} → half ${d / 2}`, `${big ? 'मोठी' : 'लहान'} पताका = ${big ? l : w} + ${d / 2} + ${d / 2} = ${p} → दोन ${2 * p}|one flag ${p} → two ${2 * p}`]); }];
+    return GF(G(R, `${w} सेमी × ${l} सेमी आयताकृती कागद दोन्ही कर्णांवर कापून चार पताका केल्या, तर दोन ${big ? 'मोठ्या' : 'लहान'} पताकांची एकूण परिमिती किती सेमी?`, `A ${w} cm × ${l} cm paper is cut along both diagonals into four flags. What is the total perimeter of the two ${big ? 'big' : 'small'} flags?`, 2 * p, [p, 2 * ((big ? w : l) + d), 2 * (w + l + d), 2 * p + d].filter(x => x !== 2 * p),
+      [`कर्ण = √(${w}² + ${l}²) = ${d} → अर्धा ${d / 2}|diagonal ${d} → half ${d / 2}`, `${big ? 'मोठी' : 'लहान'} पताका = ${big ? l : w} + ${d / 2} + ${d / 2} = ${p} → दोन ${2 * p}|one flag ${p} → two ${2 * p}`]), '', FG.flags(w, l, big)); }];
   GA.ga_rectCirc = ['वर्तुळातील आयत|Rectangle inside a circle', R => {
     const k = R.pick([7, 14]), [p, q, h] = R.pick([[3, 4, 5], [6, 8, 10]]), l = q * k, b = p * k, D = h * k, r = D / 2; if ((r * 2) % 7) return null; const C = 22 / 7 * r * r, a = +(C - l * b).toFixed(2);
-    if (R.r() < 0.5) return G(R, `एका वर्तुळाकृती बागेत ${l} मी लांब व ${b} मी रुंद आयताकृती मैदान असून त्याचे चारही शिरोबिंदू परिघावर आहेत. मैदान वगळता उरलेल्या बागेचे क्षेत्रफळ किती चौ.मी.?`, `A ${l} m × ${b} m field lies in a circular garden with all four corners on the circle. What is the area of the garden outside the field?`, a, [+C.toFixed(2), l * b, +(C - l * b / 2).toFixed(2), +(a + 100).toFixed(2)],
-      [`आयताचा कर्ण = व्यास = ${D} → r = ${r}|diagonal = diameter ${D}`, `वर्तुळ ${+C.toFixed(2)} − मैदान ${l * b} = ${a}`]);
-    return G(R, `एका वर्तुळाकृती बागेचे क्षेत्रफळ ${+C.toFixed(2)} चौ.मी. असून तिच्यात ${l} मी लांबीचे आयताकृती मैदान आहे; मैदानाचे चारही शिरोबिंदू परिघावर आहेत. मैदानाची रुंदी किती?`, `A circular garden of area ${+C.toFixed(2)} sq.m has a field of length ${l} m with all corners on the circle. Find the breadth.`, LNG(`${b} मी.`, `${b} m`), [b + 6, b - 4, D - l, r].filter(x => x !== b).map(x => LNG(`${x} मी.`, `${x} m`)),
-      [`πr² = ${+C.toFixed(2)} → r = ${r}, व्यास ${D}|r = ${r}`, `रुंदी = √(${D}² − ${l}²) = ${b}|breadth = ${b}`]); }];
+    const SF2 = FG.rectInCircle(l, b, true, { top: `${l} मी.`, d: `कर्ण = व्यास = ${D}` });
+    if (R.r() < 0.5) return GF(G(R, `एका वर्तुळाकृती बागेत ${l} मी लांब व ${b} मी रुंद आयताकृती मैदान असून त्याचे चारही शिरोबिंदू परिघावर आहेत. मैदान वगळता उरलेल्या बागेचे क्षेत्रफळ किती चौ.मी.?`, `A ${l} m × ${b} m field lies in a circular garden with all four corners on the circle. What is the area of the garden outside the field?`, a, [+C.toFixed(2), l * b, +(C - l * b / 2).toFixed(2), +(a + 100).toFixed(2)],
+      [`आयताचा कर्ण = व्यास = ${D} → r = ${r}|diagonal = diameter ${D}`, `वर्तुळ ${+C.toFixed(2)} − मैदान ${l * b} = ${a}`]), FG.rectInCircle(l, b, false, { top: `${l} मी.` }), SF2);
+    return GF(G(R, `एका वर्तुळाकृती बागेचे क्षेत्रफळ ${+C.toFixed(2)} चौ.मी. असून तिच्यात ${l} मी लांबीचे आयताकृती मैदान आहे; मैदानाचे चारही शिरोबिंदू परिघावर आहेत. मैदानाची रुंदी किती?`, `A circular garden of area ${+C.toFixed(2)} sq.m has a field of length ${l} m with all corners on the circle. Find the breadth.`, LNG(`${b} मी.`, `${b} m`), [b + 6, b - 4, D - l, r].filter(x => x !== b).map(x => LNG(`${x} मी.`, `${x} m`)),
+      [`πr² = ${+C.toFixed(2)} → r = ${r}, व्यास ${D}|r = ${r}`, `रुंदी = √(${D}² − ${l}²) = ${b}|breadth = ${b}`]), '', SF2); }];
   GA.ga_prism = ['चिती/सूची: पृष्ठे, कडा, शिरोबिंदू|Prisms and pyramids: faces, edges, vertices', R => {
     const n = R.ri(3, 8), pyr = R.r() < 0.35, NM = ['', '', '', 'त्रिकोणी', 'चौकोनी', 'पंचकोनी', 'षट्कोनी', 'सप्तकोनी', 'अष्टकोनी'], NE = ['', '', '', 'triangular', 'square', 'pentagonal', 'hexagonal', 'heptagonal', 'octagonal'];
     const F = pyr ? n + 1 : n + 2, E = pyr ? 2 * n : 3 * n, V = pyr ? n + 1 : 2 * n, ask = R.pick([['कडा − शिरोबिंदू', 'edges − vertices', E - V], ['शिरोबिंदू − पृष्ठे', 'vertices − faces', V - F], ['कडा', 'edges', E], ['पृष्ठे + शिरोबिंदू', 'faces + vertices', F + V]]);
@@ -2496,20 +2499,21 @@
       [`आधी मीटरमध्ये: ${l / 100}, ${b / 100}, ${h / 100}|to metres first`, `पृष्ठफळ = ${noBot ? '2(lb + bh + lh) − lb' : '2(lb + bh + lh)'} = ${+A.toFixed(4)} चौ.मी.|surface ${+A.toFixed(4)} sq.m`, `× ${rate} = ₹ ${c}`]); }];
   GA.ga_net = ['घडण: समोरासमोरची पृष्ठे|Net: opposite faces', R => {
     const L = R.shuffle(['A', 'B', 'C', 'D', 'E', 'F']), row = L.slice(0, 4), up = R.ri(0, 3), dn = R.ri(0, 3), top = L[4], bot = L[5], opp = { [row[0]]: row[2], [row[2]]: row[0], [row[1]]: row[3], [row[3]]: row[1], [top]: bot, [bot]: top }, x = R.pick(L);
-    return G(R, `एका घडणीत ${row.join(', ')} ही चार पृष्ठे एका ओळीत असून ${top} हे ${row[up]} च्या वर व ${bot} हे ${row[dn]} च्या खाली आहे. पेटी तयार केल्यास '${x}' च्या विरुद्ध पृष्ठावर कोणते अक्षर?`, `In a net, ${row.join(', ')} are in a row, ${top} is above ${row[up]} and ${bot} is below ${row[dn]}. Which letter is opposite '${x}'?`, opp[x], L.filter(y => y !== x && y !== opp[x]),
-      ['⚡ ओळीत एक सोडून पुढचे समोरासमोर (1–3, 2–4); ओळीबाहेरचे दोन (वर-खाली) समोरासमोर|⚡ in a row, faces one apart are opposite; the two off the row face each other', `${x} ↔ ${opp[x]}`]); }];
+    const NF = sol => FG.net({ row, up: top, upAt: up, down: bot, downAt: dn, sol, pairs: [[row[0], row[2]], [row[1], row[3]], [top, bot]] });
+    return GF(G(R, `आकृतीतील घडणीत ${row.join(', ')} ही चार पृष्ठे एका ओळीत असून ${top} हे ${row[up]} च्या वर व ${bot} हे ${row[dn]} च्या खाली आहे. पेटी तयार केल्यास '${x}' च्या विरुद्ध पृष्ठावर कोणते अक्षर?`, `In a net, ${row.join(', ')} are in a row, ${top} is above ${row[up]} and ${bot} is below ${row[dn]}. Which letter is opposite '${x}'?`, opp[x], L.filter(y => y !== x && y !== opp[x]),
+      ['⚡ ओळीत एक सोडून पुढचे समोरासमोर (1–3, 2–4); ओळीबाहेरचे दोन (वर-खाली) समोरासमोर|⚡ in a row, faces one apart are opposite; the two off the row face each other', `${x} ↔ ${opp[x]}`]), NF(false), NF(true)); }];
   GA.ga_tank = ['वृत्तचिती टाकी भरणे|Filling a cylindrical tank', R => {
     const r = R.pick([0.7, 1.4, 0.35]), h = R.pick([1, 2, 3]), V = Math.round(22 / 7 * r * r * h * 1000), b = R.pick([4, 5, 8, 10]), k = R.ri(1, b - 2), left = V * (b - k) / b; if (left !== Math.round(left)) return null;
     return G(R, `${h} मी उंच व ${r * 100} सेमी त्रिज्येची वृत्तचिती टाकी एका नळाने ठरावीक वेळात 1/${b} भाग भरते. असे ${k} वेळा भरल्यानंतर उरलेल्या भागात किती लिटर पाणी मावेल?`, `A cylindrical tank (height ${h} m, radius ${r * 100} cm) fills 1/${b} in each turn. After ${k} turns, how many litres more will it hold?`, left, [V * k / b, V, left + V / b, left - V / b].filter(x => x !== left && x > 0),
       [`घनफळ = πr²h = ${V / 1000} मी³ = ${V} लिटर|${V} L`, `भरले ${k}/${b} → उरले ${b - k}/${b} × ${V} = ${left}|left ${left} L`]); }];
   GA.ga_table = ['तक्त्यावरील प्रश्नसंच (IBPS शैली)|Data table set (IBPS style)', R => {
-    const n = 4, D = R.shuffle([['सोमवार', 'Monday'], ['मंगळवार', 'Tuesday'], ['बुधवार', 'Wednesday'], ['गुरुवार', 'Thursday'], ['शुक्रवार', 'Friday']]).slice(0, n), mx = D.map(() => 5 * R.ri(5, 9)), mn = mx.map(x => x - 5 * R.ri(1, 4));
-    const tab = D.map((d, i) => `${LNG(...d)} ${mx[i]}°/${mn[i]}°`).join(' · '), v = R.ri(0, 2), dif = mx.map((x, i) => x - mn[i]);
+    const n = 4, st0 = R.ri(0, 1), D = [['सोमवार', 'Monday'], ['मंगळवार', 'Tuesday'], ['बुधवार', 'Wednesday'], ['गुरुवार', 'Thursday'], ['शुक्रवार', 'Friday']].slice(st0, st0 + n), mx = D.map(() => 5 * R.ri(5, 9)), mn = mx.map(x => x - 5 * R.ri(1, 4));
+    const v = R.ri(0, 2), dif = mx.map((x, i) => x - mn[i]), tab = LNG('खालील स्तंभालेखात', 'The bar graph shows'); const BF = (sol, hl = []) => FG.bars({ cats: D.map(d => LNG(...d)), series: [{ name: LNG('कमाल', 'Max'), vals: mx, fill: '#d1d5db' }, { name: LNG('किमान', 'Min'), vals: mn, fill: 'url(#hh)' }], scale: LNG('प्रमाण: 1 सेमी = 5° से.', 'Scale: 1 cm = 5°C'), ylab: LNG('तापमान (° से.)', 'Temperature (°C)'), sol, hl });
     if (v === 0) { const best = dif.indexOf(Math.max(...dif)); if (dif.filter(x => x === dif[best]).length > 1) return null;
-      return G(R, `तक्ता (कमाल/किमान तापमान): ${tab}. कमाल व किमान तापमानातील फरक कोणत्या दिवशी सर्वात जास्त?`, `Table (max/min temperature): ${tab}. On which day is the difference greatest?`, LNG(...D[best]), D.filter((_, i) => i !== best).map(d => LNG(...d)), [`फरक: ${dif.join(', ')}|differences ${dif.join(', ')}`]); }
-    if (v === 1) { const a = dif.reduce((x, y) => x + y); return G(R, `तक्ता (कमाल/किमान तापमान): ${tab}. सर्व दिवसांच्या कमाल तापमानांची बेरीज व किमान तापमानांची बेरीज यांतील फरक किती?`, `Table (max/min temperature): ${tab}. What is the difference between the sum of maximums and the sum of minimums?`, `${a}°`, [`${mn.reduce((x, y) => x + y)}°`, `${mx.reduce((x, y) => x + y)}°`, `${a + 10}°`], ['⚡ बेरजांचा फरक = फरकांची बेरीज|⚡ difference of sums = sum of differences', `${dif.join(' + ')} = ${a}`]); }
+      return GF(G(R, `${tab} चार दिवसांचे कमाल व किमान तापमान दिले आहे. कमाल व किमान तापमानातील फरक कोणत्या दिवशी सर्वात जास्त?`, `${tab} the maximum and minimum temperatures of four days. On which day is the difference greatest?`, LNG(...D[best]), D.filter((_, i) => i !== best).map(d => LNG(...d)), [`फरक: ${dif.join(', ')}|differences ${dif.join(', ')}`]), BF(false), BF(true, [best])); }
+    if (v === 1) { const a = dif.reduce((x, y) => x + y); return GF(G(R, `${tab} चार दिवसांचे कमाल व किमान तापमान दिले आहे. सर्व दिवसांच्या कमाल तापमानांची बेरीज व किमान तापमानांची बेरीज यांतील फरक किती?`, `${tab} the maximum and minimum temperatures of four days. What is the difference between the sum of maximums and the sum of minimums?`, `${a}°`, [`${mn.reduce((x, y) => x + y)}°`, `${mx.reduce((x, y) => x + y)}°`, `${a + 10}°`], ['⚡ बेरजांचा फरक = फरकांची बेरीज|⚡ difference of sums = sum of differences', `${dif.join(' + ')} = ${a}`]), BF(false), BF(true)); }
     const avg = mx.reduce((x, y) => x + y) / n, c = mx.filter(x => x > avg).length; if (mx.some(x => x === avg)) return null; const W = ['शून्य', 'एक', 'दोन', 'तीन', 'चार'], WE = ['none', 'one', 'two', 'three', 'four'];
-    return G(R, `तक्ता (कमाल/किमान तापमान): ${tab}. किती दिवशी कमाल तापमान सरासरी कमाल तापमानापेक्षा जास्त आहे?`, `Table (max/min temperature): ${tab}. On how many days is the maximum above the average maximum?`, LNG(W[c], WE[c]), [0, 1, 2, 3, 4].filter(k => k !== c).map(k => LNG(W[k], WE[k])), [`सरासरी = ${avg}|average ${avg}`, `जास्त: ${mx.filter(x => x > avg).join(', ')}`]); }];
+    return GF(G(R, `${tab} चार दिवसांचे कमाल व किमान तापमान दिले आहे. किती दिवशी कमाल तापमान सरासरी कमाल तापमानापेक्षा जास्त आहे?`, `${tab} the maximum and minimum temperatures of four days. On how many days is the maximum above the average maximum?`, LNG(W[c], WE[c]), [0, 1, 2, 3, 4].filter(k => k !== c).map(k => LNG(W[k], WE[k])), [`सरासरी = ${avg}|average ${avg}`, `जास्त: ${mx.filter(x => x > avg).join(', ')}`]), BF(false), BF(true, mx.map((x, i) => (x > avg ? i : -1)).filter(i => i >= 0))); }];
   GA.ga_seriesSq = ['आकृतिबंध: वर्ग ± 1, क्रमवार गुणाकार|Patterns: squares ± 1, consecutive products', R => {
     if (R.r() < 0.5) { const s = R.ri(3, 5), arr = [...Array(7)].map((_, i) => (s + i) ** 2 + (i % 2 ? 1 : -1) * (s % 2 ? 1 : -1)), k = R.ri(2, 5), a = arr[k];
       return G(R, `आकृतिबंधात ? च्या जागी असणारी संख्या कोणती? ${arr.map((x, i) => i === k ? '?' : x).join(', ')}`, `Which number replaces ? : ${arr.map((x, i) => i === k ? '?' : x).join(', ')}`, a, [a + 1, a - 1, a + 2, (s + k) ** 2 === a ? a + 3 : (s + k) ** 2].filter(x => x !== a),
@@ -2971,6 +2975,246 @@
     ['⚡ मोठी = (बेरीज + फरक) ÷ 2 = (1525 + 425) ÷ 2 = 975|⚡ bigger = (sum + difference) ÷ 2', 'दोन बाक = 1950 (⚠ 975 सापळा)|two benches = 1950'], null);
   PG('ga_simp', 2013, 118, '(2 * * 4) × (1 * 8) या क्रियेचे उत्तर खालील पर्यायांपैकी काय असू शकेल ?', ['346536', '216432', '589436', '24942'], 1,
     ['एकक अंक: 4 × 8 = 32 → उत्तर 2 ने संपते|units: 4 × 8 → ends in 2', 'किमान 2004 × 108 = 2,16,432 व कमाल 2994 × 198 ≈ 5.9 लाख → 216432|range check → 216432'], null);
+
+  /* ═════════════ 6b. गणिताच्या आकृत्या (owner 2026-12-07) — 4थी/7वी सारख्या: प्रश्नाची आकृती (fig) व उत्तर समजावणारी आकृती (sfig)
+     सर्व आकृत्या स्वतः काढलेल्या (SVG), पेपरमधील चित्रे कापलेली नाहीत. ═════════════ */
+  const FG = (() => {
+    const r2 = v => Math.round(v * 10) / 10, SF = 'font-family="Nirmala UI, Noto Sans Devanagari, Mangal, Arial, sans-serif"';
+    const svg = (w, h, body) => `<svg class="qfig" viewBox="0 0 ${r2(w)} ${r2(h)}" width="${r2(w)}" height="${r2(h)}" xmlns="http://www.w3.org/2000/svg"><rect width="100%" height="100%" fill="#fff"/>${body}</svg>`;
+    const tx = (x, y, t, o = '') => `<text x="${r2(x)}" y="${r2(y)}" ${SF}${/font-size=/.test(o) ? '' : ' font-size="13"'}${/text-anchor=/.test(o) ? '' : ' text-anchor="middle"'} ${o}>${t}</text>`;
+    const INK = 'stroke="#222" stroke-width="2"', THIN = 'stroke="#222" stroke-width="1"', AMB = '#b45309', GRN = '#1f9d55';
+    const ln = (x1, y1, x2, y2, o = INK) => `<line x1="${r2(x1)}" y1="${r2(y1)}" x2="${r2(x2)}" y2="${r2(y2)}" ${o}/>`;
+    const pg = (ps, o) => `<polygon points="${ps.map(p => p.map(r2).join(',')).join(' ')}" ${o}/>`;
+    const dot = (x, y, c = '#222') => `<circle cx="${r2(x)}" cy="${r2(y)}" r="3.2" fill="${c}"/>`;
+    const circ = (x, y, r, o = 'fill="none" ' + INK) => `<circle cx="${r2(x)}" cy="${r2(y)}" r="${r2(r)}" ${o}/>`;
+    const HATCH = '<defs><pattern id="hh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#444" stroke-width="1.4"/></pattern></defs>';
+    const notes = (x, y, ls, c = GRN) => ls.map((t, i) => note(x, y + i * 16, t, c)).join('');
+    const note = (x, y, t, c = AMB) => tx(x, y, t, `fill="${c}" font-weight="700" font-size="13" paint-order="stroke" stroke="#fff" stroke-width="3"`);
+    const rightMark = (P, u, v, s = 9) => { const a = [P[0] + u[0] * s, P[1] + u[1] * s], b = [a[0] + v[0] * s, a[1] + v[1] * s], c = [P[0] + v[0] * s, P[1] + v[1] * s]; return `<polyline points="${[a, b, c].map(p => p.map(r2).join(',')).join(' ')}" fill="none" stroke="${AMB}" stroke-width="1.6"/>`; };
+    const unit = (A, B) => { const d = Math.hypot(B[0] - A[0], B[1] - A[1]); return [(B[0] - A[0]) / d, (B[1] - A[1]) / d]; };
+    const arcPath = (cx, cy, r, a0, a1, o) => { const large = ((a1 - a0) % 360 + 360) % 360 > 180 ? 1 : 0, p = a => [cx + r * Math.cos(a * Math.PI / 180), cy + r * Math.sin(a * Math.PI / 180)], [x0, y0] = p(a0), [x1, y1] = p(a1); return `<path d="M${r2(x0)} ${r2(y0)} A${r2(r)} ${r2(r)} 0 ${large} 1 ${r2(x1)} ${r2(y1)}" fill="none" ${o}/>`; };
+
+    // स्तंभालेख: cats, series [{name, vals, fill}], stacked (विभाजित), scale text; sol = values on bars + highlighted columns
+    function bars({ cats, series, stacked = false, scale = '', ylab = '', sol = false, hl = [], extra = '' }) {
+      const X0 = 60, Y0 = 230, W = 330, top = stacked ? Math.max(...cats.map((_, i) => series.reduce((s, x) => s + x.vals[i], 0))) : Math.max(...series.flatMap(s => s.vals));
+      const step = top > 60 ? 10 : 5, max = Math.ceil((top + 1) / step) * step, k = 180 / max, gw = (W - X0 - 10) / cats.length, bw = stacked || series.length === 1 ? 30 : 24;
+      let g = ln(X0, Y0, W, Y0) + ln(X0, Y0, X0, 35);
+      for (let v = 0; v <= max; v += step) g += `<line x1="${X0}" y1="${r2(Y0 - v * k)}" x2="${W}" y2="${r2(Y0 - v * k)}" stroke="#ddd" stroke-width="1"/>` + tx(X0 - 6, Y0 - v * k + 4, v, 'text-anchor="end" font-size="11"');
+      cats.forEach((c, i) => {
+        const cx = X0 + gw * i + gw / 2, n = stacked ? 1 : series.length; let base = 0;
+        series.forEach((s, j) => {
+          const v = s.vals[i], x = stacked ? cx - bw / 2 : cx - (n * bw) / 2 + j * bw, y0 = stacked ? base : 0, h = v * k, yTop = Y0 - (y0 + v) * k;
+          g += `<rect x="${r2(x)}" y="${r2(yTop)}" width="${bw}" height="${r2(h)}" fill="${s.fill || (j ? '#fff' : '#b8c0c8')}" stroke="${sol && hl.includes(i) ? AMB : '#222'}" stroke-width="${sol && hl.includes(i) ? 2.6 : 1.4}"/>`;
+          if (sol) g += tx(x + bw / 2, stacked ? yTop + h / 2 + 4 : yTop - 4, v, `font-size="11" font-weight="700" fill="${AMB}"`);
+          base += stacked ? v : 0;
+        });
+        if (sol && stacked) g += tx(cx, Y0 - base * k - 5, `= ${base}`, `font-size="11" font-weight="700" fill="${GRN}"`);
+        g += tx(cx, Y0 + 16, c, 'font-size="12"');
+      });
+      const lx = W - 120; series.forEach((s, j) => { g += `<rect x="${lx}" y="${8 + j * 17}" width="12" height="12" fill="${s.fill || (j ? '#fff' : '#b8c0c8')}" stroke="#222"/>` + tx(lx + 17, 18 + j * 17, s.name, 'text-anchor="start" font-size="12"'); });
+      if (scale) g += tx(X0 + 4, 22, scale, 'text-anchor="start" font-size="11"');
+      if (ylab) g += tx(16, 130, ylab, 'font-size="11" transform="rotate(-90 16 130)"');
+      return svg(W + 10, 255, (stacked || series.some(s => s.fill === 'url(#hh)') ? HATCH : '') + g + extra);
+    }
+    // बाहेरच्या बिंदू D मधून दोन स्पर्शिका (∠ADB = x); sol: त्रिज्या, काटकोन, केंद्रीय कोन
+    function tangents(x, sol, lab = {}) {
+      const r = 55, O = [85, 95], OD = r / Math.sin(x * Math.PI / 360), D = [O[0] + Math.min(OD, 230), O[1]], th = Math.acos(r / (D[0] - O[0]));
+      const A = [O[0] + r * Math.cos(th), O[1] - r * Math.sin(th)], B = [O[0] + r * Math.cos(th), O[1] + r * Math.sin(th)], ext = P => [P[0] + (P[0] - D[0]) * 0.35, P[1] + (P[1] - D[1]) * 0.35];
+      let g = circ(O[0], O[1], r) + ln(D[0], D[1], ...ext(A)) + ln(D[0], D[1], ...ext(B)) + dot(...O) + tx(O[0] - 10, O[1] + 4, 'O') + tx(A[0], A[1] - 8, 'A') + tx(B[0], B[1] + 18, 'B') + tx(D[0] + 12, D[1] + 4, 'D');
+      if (sol) g += ln(...O, ...A, `stroke="${AMB}" stroke-width="2"`) + ln(...O, ...B, `stroke="${AMB}" stroke-width="2"`) + rightMark(A, unit(A, O), unit(A, D)) + rightMark(B, unit(B, O), unit(B, D)) + note(D[0] - 34, D[1] + 4, `${x}°`) + note(O[0] + 24, O[1] + 4, `${180 - x}°`, GRN) + tx(165, 190, lab.sum || `90° + 90° + ${x}° + ∠AOB = 360°`, `font-size="12" fill="${GRN}" font-weight="700"`);
+      return svg(Math.max(330, D[0] + 30), sol ? 200 : 180, g);
+    }
+    // जीवा व केंद्रापासूनचे अंतर (sol only)
+    function chord(h, d, r) {
+      const s = 70 / r, O = [110, 90], P = [O[0] - h * s, O[1] + d * s], Q = [O[0] + h * s, O[1] + d * s], M = [O[0], O[1] + d * s];
+      const g = circ(O[0], O[1], 70) + ln(...P, ...Q) + ln(...O, ...M, `stroke="${AMB}" stroke-width="2"`) + ln(...O, ...Q, `stroke="${GRN}" stroke-width="2"`) + rightMark(M, [0, -1], [1, 0]) + dot(...O) + tx(O[0] - 10, O[1] - 4, 'O') + tx(P[0] - 8, P[1] + 14, 'P') + tx(Q[0] + 8, Q[1] + 14, 'Q') + tx(M[0], M[1] + 15, 'M')
+        + note(O[0] - 10, (O[1] + M[1]) / 2 + 4, d) + note((M[0] + Q[0]) / 2, M[1] + 15, h) + note((O[0] + Q[0]) / 2 + 12, (O[1] + Q[1]) / 2 - 4, `r = ${r}`, GRN);
+      return svg(240, 180, g);
+    }
+    // केंद्रीय कोन व विशालकंस
+    function majorArc(x) {
+      const O = [110, 95], r = 70, a0 = -90, a1 = a0 + x, P = a => [O[0] + r * Math.cos(a * Math.PI / 180), O[1] + r * Math.sin(a * Math.PI / 180)];
+      const g = arcPath(O[0], O[1], r, a0, a1, 'stroke="#222" stroke-width="2"') + arcPath(O[0], O[1], r, a1, a0 + 360, `stroke="${AMB}" stroke-width="4"`) + ln(...O, ...P(a0)) + ln(...O, ...P(a1)) + dot(...O) + tx(O[0] - 12, O[1] + 14, 'O')
+        + arcPath(O[0], O[1], 18, a0, a1, `stroke="${GRN}" stroke-width="2"`) + note(...P((a0 + a1) / 2).map((v, i) => i ? v + 18 : v), `${x}°`, GRN) + note(O[0], O[1] + r + 18, `${360 - x}° = 360° − ${x}°`);
+      return svg(240, 195, g);
+    }
+    // वर्तुळावरील बिंदू (लेबलसह) व काढलेले रेषाखंड; sol: सर्व रेषाखंड
+    function pointsOnCircle(labels, drawn, sol, txt) {
+      const O = [120, 110], r = 75, n = labels.length, P = i => [O[0] + r * Math.cos((-90 + 360 * i / n) * Math.PI / 180), O[1] + r * Math.sin((-90 + 360 * i / n) * Math.PI / 180)];
+      let g = circ(O[0], O[1], r);
+      if (sol) for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) g += ln(...P(i), ...P(j), `stroke="${AMB}" stroke-width="0.9" opacity="0.7"`);
+      drawn.forEach(([i, j]) => { g += ln(...P(i), ...P(j), INK); });
+      labels.forEach((l, i) => { const [x, y] = P(i), u = unit(O, [x, y]); g += dot(x, y) + tx(x + u[0] * 14, y + u[1] * 14 + 4, l); });
+      if (sol) g += note(O[0], 218, txt || `${n} × ${n - 1} ÷ 2 = ${n * (n - 1) / 2}${drawn.length ? ` − ${drawn.length} = ${n * (n - 1) / 2 - drawn.length}` : ''}`, GRN);
+      return svg(240, sol ? 228 : 205, g);
+    }
+    // समभुज चौकोन (कर्णांसह): 20° दिलेला; mark 'n' (त्रिकोणातील कोन) किंवा 'b' (बाह्यकोन)
+    function rhombus(mark, sol) {
+      const X = [160, 105], L = [40, 105], T = [160, 61], Rr = [280, 105], B = [160, 149];
+      let g = pg([L, T, Rr, B], 'fill="none" ' + INK) + ln(...L, ...Rr, THIN) + ln(...T, ...B, THIN) + tx(Rr[0] - 32, Rr[1] - 5, '20°', 'font-size="12"');
+      if (mark === 'n') g += tx(T[0] + 12, T[1] + 24, sol ? '' : 'n°', 'font-size="12"');
+      else { const E = [T[0] + (T[0] - L[0]) * 0.45, T[1] + (T[1] - L[1]) * 0.45]; g += ln(...T, ...E, THIN) + tx(T[0] + 30, T[1] - 4, 'b', 'font-size="13"'); }
+      if (sol) g += rightMark(X, [0, -1], [1, 0]) + note(X[0] + 24, X[1] + 16, '90°') + (mark === 'n' ? note(T[0] + 22, T[1] + 24, 'n = 70°', GRN) + note(160, 180, '20° + 90° + n = 180° → n = 70°', GRN) : note(Rr[0] - 10, Rr[1] + 22, '40°') + note(160, 180, '∠R = 2 × 20° = 40° · ∠T = 140° → b = 180° − 140° = 40°', GRN));
+      return svg(320, sol ? 190 : 165, g);
+    }
+    // वर्तुळातील आयत (कर्ण = व्यास)
+    function rectInCircle(l, b, sol, labels = {}) {
+      const D = Math.hypot(l, b), s = 140 / D, O = [130, 105], w = l * s, h = b * s, A = [O[0] - w / 2, O[1] - h / 2], Bp = [O[0] + w / 2, O[1] - h / 2], C = [O[0] + w / 2, O[1] + h / 2], Dp = [O[0] - w / 2, O[1] + h / 2];
+      let g = circ(O[0], O[1], 70) + pg([A, Bp, C, Dp], `fill="#eef3ff" ${INK}`) + (labels.top ? tx(O[0], A[1] + 16, labels.top, 'font-size="12"') : '') + (labels.pts ? tx(A[0] - 8, A[1] - 4, 'A') + tx(Bp[0] + 8, Bp[1] - 4, 'B') + tx(C[0] + 8, C[1] + 14, 'C') + tx(Dp[0] - 8, Dp[1] + 14, 'D') : '') + (labels.arc ? tx(O[0], O[1] + 70 + 14, 'X', 'font-size="12"') + dot(O[0], O[1] + 70) : '');
+      if (sol) g += ln(...A, ...C, `stroke="${AMB}" stroke-width="2.4" stroke-dasharray="6 4"`) + note(O[0] + 14, O[1] - 6, labels.d || `व्यास = ${r2(D)}`) + (labels.solTxt ? note(O[0], 200, labels.solTxt, GRN) : '');
+      return svg(260, sol ? 210 : 190, g);
+    }
+    // 60° कंस असलेला वर्तुळातील आयत (2014): DC = त्रिज्या
+    function rect60(sol) {
+      const O = [130, 105], r = 70, P = a => [O[0] + r * Math.cos(a * Math.PI / 180), O[1] + r * Math.sin(a * Math.PI / 180)], C = P(60), D = P(120), Bp = P(-60), A = P(-120);
+      let g = circ(O[0], O[1], r) + pg([A, Bp, C, D], `fill="#eef3ff" ${INK}`) + tx(A[0] - 8, A[1] - 4, 'A') + tx(Bp[0] + 8, Bp[1] - 4, 'B') + tx(C[0] + 8, C[1] + 12, 'C') + tx(D[0] - 8, D[1] + 12, 'D') + tx(O[0], A[1] + 16, '10.5 मी.', 'font-size="12"') + dot(O[0], O[1] + r) + tx(O[0], O[1] + r + 15, 'X', 'font-size="12"');
+      if (sol) g += dot(...O, AMB) + ln(...O, ...C, `stroke="${AMB}" stroke-width="2"`) + ln(...O, ...D, `stroke="${AMB}" stroke-width="2"`) + note(O[0], O[1] + 38, '60°') + note(O[0], 205, 'OD = OC = DC → त्रिज्या = 10.5 मी', GRN);
+      return svg(260, sol ? 215 : 195, g);
+    }
+    // समलंब चौकोन PQRS (PQ ∥ SR), Q मधून लंब QM
+    function trapPQRS(sol) {
+      const s = 5.2, S = [20, 150], P = [S[0] + 6 * s, 150 - 8 * s * 1.6], Q = [P[0] + 29 * s, P[1]], M = [Q[0], 150], Rr = [M[0] + 15 * s, 150];
+      let g = pg([P, Q, Rr, S], 'fill="none" ' + INK) + ln(...Q, ...M, 'stroke="#222" stroke-width="1.2" stroke-dasharray="4 3"') + rightMark(M, [0, -1], [-1, 0], 7) + tx(P[0] - 6, P[1] - 6, 'P') + tx(Q[0] + 6, Q[1] - 6, 'Q') + tx(S[0] - 8, S[1] + 14, 'S') + tx(Rr[0] + 8, Rr[1] + 14, 'R') + tx(M[0], M[1] + 15, 'M')
+        + tx((P[0] + Q[0]) / 2, P[1] - 6, '29 मी.', 'font-size="12"') + tx((P[0] + S[0]) / 2 - 18, (P[1] + S[1]) / 2, '10 मी.', 'font-size="12"') + tx((Q[0] + Rr[0]) / 2 + 22, (Q[1] + Rr[1]) / 2, '17 मी.', 'font-size="12"') + tx((M[0] + Rr[0]) / 2, M[1] + 15, '15 मी.', 'font-size="12"');
+      if (sol) { const N = [P[0], 150]; g += ln(...P, ...N, `stroke="${AMB}" stroke-width="1.6" stroke-dasharray="4 3"`) + note(Q[0] - 12, (Q[1] + 150) / 2, '8') + note((S[0] + N[0]) / 2, 166, '6') + note((N[0] + M[0]) / 2, 166, '29') + notes(130, 186, ['SR = 6 + 29 + 15 = 50', 'क्षेत्रफळ = (29 + 50) ÷ 2 × 8 = 316']); }
+      return svg(260, sol ? 212 : 175, g);
+    }
+    // समद्विभुज समलंब PQTU, टोकांचे त्रिकोण रेखांकित
+    function trapPQTU(sol) {
+      const s = 5.5, Q = [15, 160], T = [Q[0] + 38 * s, 160], P = [Q[0] + 9 * s, 160 - 12 * s], U = [T[0] - 9 * s, 160 - 12 * s], Rr = [P[0], 160], Sx = [U[0], 160];
+      let g = HATCH + pg([P, Q, Rr], 'fill="url(#hh)" stroke="#222" stroke-width="1.5"') + pg([U, Sx, T], 'fill="url(#hh)" stroke="#222" stroke-width="1.5"') + pg([P, U, T, Q], 'fill="none" ' + INK) + ln(...P, ...Rr, THIN) + ln(...U, ...Sx, THIN)
+        + tx(P[0], P[1] - 6, 'P') + tx(U[0], U[1] - 6, 'U') + tx(Q[0] - 8, Q[1] + 14, 'Q') + tx(T[0] + 8, T[1] + 14, 'T') + tx(Rr[0], Rr[1] + 15, 'R') + tx(Sx[0], Sx[1] + 15, 'S');
+      if (sol) g += note((Q[0] + Rr[0]) / 2, 176, '9') + note((Rr[0] + Sx[0]) / 2, 176, '20') + note(T[0] - 22, (U[1] + T[1]) / 2, '15') + note(P[0] + 12, (P[1] + 160) / 2, '12') + notes(120, 196, ['त्रिकोण 2 × 36 = 72', 'आयत 2(20 + 12) = 64 → फरक 8']);
+      return svg(240, sol ? 222 : 185, g);
+    }
+    // मनोऱ्यासारखे चौरस (ओळी 1, 2, 3, 4)
+    function tower(sol) {
+      const a = 34, rows = [1, 2, 3, 4], X0 = 150; let g = '';
+      rows.forEach((n, ri) => { const y = 20 + ri * a, x0 = X0 - n * a / 2; for (let i = 0; i < n; i++) g += `<rect x="${x0 + i * a}" y="${y}" width="${a}" height="${a}" fill="#fff" stroke="#222" stroke-width="1.6"/>`; });
+      if (sol) { const pts = []; rows.forEach((n, ri) => { pts.push([X0 + n * a / 2, 20 + ri * a], [X0 + n * a / 2, 20 + (ri + 1) * a]); }); const left = pts.map(([x, y]) => [2 * X0 - x, y]).reverse(); const out = [[X0 - a / 2, 20], ...pts, ...left]; g += `<polygon points="${out.map(p => p.join(',')).join(' ')}" fill="none" stroke="${AMB}" stroke-width="3.5"/>` + note(X0, 175, 'आडव्या 8 + उभ्या 8 = 16 बाजू × 2.4 = 38.4 सेमी', GRN); }
+      return svg(300, sol ? 185 : 160, g);
+    }
+    // आयत व त्रिकोण (A: पाया खाली, B: उलटा)
+    function rectTri(sol) {
+      let g = HATCH;
+      g += `<rect x="10" y="30" width="100" height="50" fill="none" ${INK}/>` + pg([[10, 80], [110, 80], [75, 30]], 'fill="url(#hh)" stroke="#222" stroke-width="1.5"') + tx(60, 98, '[A]') + `<rect x="140" y="10" width="200" height="75" fill="none" ${INK}/>` + pg([[140, 10], [340, 10], [255, 85]], 'fill="url(#hh)" stroke="#222" stroke-width="1.5"') + tx(240, 103, '[B]');
+      if (sol) g += note(60, 122, '20 × 10 ÷ 2 = 100') + note(240, 122, '40 × 15 ÷ 2 = 300') + note(175, 142, 'त्रिकोण = आयताचे निम्मे · फरक 200', GRN);
+      return svg(350, sol ? 150 : 110, g);
+    }
+    // घडण: एका ओळीतील पृष्ठे + वर / खाली एक पृष्ठ; hex = षट्कोनी चितीची (वर-खाली षट्कोन)
+    function net({ row, up, upAt, down, downAt, hex = false, sol = false, pairs = [] }) {
+      const a = 38, X0 = 15, Y0 = hex ? 75 : 50, cols = ['#fde68a', '#bfdbfe', '#bbf7d0', '#fecaca'], colOf = {}; pairs.forEach((p, i) => p.forEach(l => { colOf[l] = cols[i % cols.length]; }));
+      let g = '';
+      row.forEach((l, i) => { g += `<rect x="${X0 + i * a}" y="${Y0}" width="${a}" height="${a}" fill="${sol && colOf[l] ? colOf[l] : '#fff'}" stroke="#222" stroke-width="1.6"/>` + tx(X0 + i * a + a / 2, Y0 + a / 2 + 5, l, 'font-size="14" font-weight="700"'); });
+      const face = (l, i, dir) => {
+        const cx = X0 + i * a + a / 2, y = dir < 0 ? Y0 : Y0 + a;
+        if (!hex) { const yy = dir < 0 ? Y0 - a : Y0 + a; return `<rect x="${cx - a / 2}" y="${yy}" width="${a}" height="${a}" fill="${sol && colOf[l] ? colOf[l] : '#fff'}" stroke="#222" stroke-width="1.6"/>` + tx(cx, yy + a / 2 + 5, l, 'font-size="14" font-weight="700"'); }
+        const R = a * 0.95, c = [cx, y + dir * R * 0.87], pts = [0, 60, 120, 180, 240, 300].map(t => [c[0] + R * Math.cos(t * Math.PI / 180), c[1] + R * Math.sin(t * Math.PI / 180)]);
+        return pg(pts, `fill="${sol && colOf[l] ? colOf[l] : '#fff'}" stroke="#222" stroke-width="1.6"`) + tx(c[0], c[1] + 5, l, 'font-size="14" font-weight="700"');
+      };
+      g += face(up, upAt, -1) + face(down, downAt, 1);
+      const W = X0 * 2 + row.length * a, H = Y0 + a + (hex ? 75 : 50);
+      if (sol) g += note(W / 2, H + 6, pairs.map(p => p.join('–')).join(' · '), GRN);
+      return svg(Math.max(W, 230), H + (sol ? 18 : 4), g);
+    }
+    // घनाच्या तीन मांडण्या (वर, समोर, उजवीकडे)
+    function cubeViews(views) {
+      let g = ''; const a = 42, d = 18;
+      views.forEach(([top, front, right], i) => {
+        const x = 20 + i * 100, y = 40;
+        g += pg([[x, y], [x + a, y], [x + a, y + a], [x, y + a]], 'fill="#fff" stroke="#222" stroke-width="1.6"') + pg([[x, y], [x + d, y - d], [x + a + d, y - d], [x + a, y]], 'fill="#f3f4f6" stroke="#222" stroke-width="1.6"') + pg([[x + a, y], [x + a + d, y - d], [x + a + d, y + a - d], [x + a, y + a]], 'fill="#e5e7eb" stroke="#222" stroke-width="1.6"')
+          + tx(x + a / 2, y + a / 2 + 5, front, 'font-size="14" font-weight="700"') + tx(x + a / 2 + d / 2, y - d / 2 + 4, top, 'font-size="12" font-weight="700"') + tx(x + a + d / 2, y + a / 2 - d / 2 + 4, right, 'font-size="12" font-weight="700"');
+      });
+      return svg(310, 100, g);
+    }
+    // वर्तुळाचे n समान भाग, k रेखांकित
+    function sectors(n, k, sol) {
+      const O = [100, 95], r = 75; let g = HATCH;
+      for (let i = 0; i < n; i++) { const a0 = -90 + 360 * i / n, a1 = a0 + 360 / n, p = a => [O[0] + r * Math.cos(a * Math.PI / 180), O[1] + r * Math.sin(a * Math.PI / 180)], [x0, y0] = p(a0), [x1, y1] = p(a1); g += `<path d="M${O[0]} ${O[1]} L${r2(x0)} ${r2(y0)} A${r} ${r} 0 0 1 ${r2(x1)} ${r2(y1)} Z" fill="${i < k ? 'url(#hh)' : sol ? '#fde68a' : '#fff'}" stroke="#222" stroke-width="1.4"/>`; }
+      if (sol) g += note(O[0], 190, `न रंगवलेले ${n - k} / एकूण ${n} = ${n - k}/${n}`, GRN);
+      return svg(200, sol ? 200 : 180, g);
+    }
+    // घड्याळ (काटे) — sol: दोन काट्यांतील कोन
+    function clock(H, M, sol, dx = 0) {
+      const O = [90 + dx, 90], r = 72; let g = circ(O[0], O[1], r);
+      for (let i = 1; i <= 12; i++) { const a = (i * 30 - 90) * Math.PI / 180; g += tx(O[0] + (r - 14) * Math.cos(a), O[1] + (r - 14) * Math.sin(a) + 4, i, 'font-size="11"'); }
+      const ha = ((H % 12) * 30 + M * 0.5 - 90), ma = (M * 6 - 90), P = (a, L) => [O[0] + L * Math.cos(a * Math.PI / 180), O[1] + L * Math.sin(a * Math.PI / 180)];
+      g += ln(...O, ...P(ha, 38), 'stroke="#222" stroke-width="4" stroke-linecap="round"') + ln(...O, ...P(ma, 58), 'stroke="#222" stroke-width="2.5" stroke-linecap="round"') + dot(...O);
+      if (sol) { let a0 = ha, a1 = ma; let d = ((a1 - a0) % 360 + 360) % 360; if (d > 180) { [a0, a1] = [a1, a0]; d = 360 - d; } g += arcPath(O[0], O[1], 26, a0, a1, `stroke="${AMB}" stroke-width="3"`) + note(O[0], 182, `${r2(d)}°`, GRN); }
+      return dx ? g : svg(180, sol ? 192 : 180, g);
+    }
+    const clocks = (list, txt) => svg(180 * list.length, 215, list.map(([h, m], i) => clock(h, m, true, i * 180) + tx(90 + i * 180, 205, `${h}:${String(m).padStart(2, '0')}`, 'font-size="12"')).join('') + (txt ? note(90 * list.length, 212, '') : ''));
+    // समांतर रेषा व छेदिका: 8 कोन, संगत जोड्या रंगात
+    function transversal() {
+      const y1 = 50, y2 = 120, f = x => 40 + (x - 40), p1 = [150, y1], p2 = [110, y2];
+      let g = ln(20, y1, 280, y1) + ln(20, y2, 280, y2) + ln(175, 15, 85, 155);
+      const cols = ['#ef4444', '#2563eb', '#16a34a', '#d97706'], pos = [[-18, -8], [16, -8], [-18, 18], [16, 18]];
+      [p1, p2].forEach((p, k) => pos.forEach(([dx, dy], i) => { g += tx(p[0] + dx, p[1] + dy, k * 4 + i + 1, `font-size="12" font-weight="700" fill="${cols[i]}"`); }));
+      g += note(150, 170, '1–5 · 2–6 · 3–7 · 4–8 = संगतकोनांच्या 4 जोड्या', GRN); void f;
+      return svg(300, 180, g);
+    }
+    // आयत कर्णांवर कापलेल्या पताका
+    function flags(w, l, big) {
+      const s = 260 / l, W = l * s, Hh = Math.min(190, Math.max(70, w * s)), A = [20, 20], B = [20 + W, 20], C = [20 + W, 20 + Hh], D = [20, 20 + Hh], X = [20 + W / 2, 20 + Hh / 2];
+      let g = pg([A, B, C, D], 'fill="none" ' + INK) + ln(...A, ...C, THIN) + ln(...B, ...D, THIN);
+      g += pg(big ? [A, B, X] : [A, D, X], `fill="#fde68a" stroke="${AMB}" stroke-width="2"`) + pg(big ? [D, C, X] : [B, C, X], `fill="#fde68a" stroke="${AMB}" stroke-width="2"`);
+      const d = Math.hypot(w, l);
+      g += tx(20 + W / 2, 14, `${l} सेमी`, 'font-size="11"') + tx(10, 20 + Hh / 2 + 4, `${w}`, 'font-size="11"') + notes(20 + W / 2, Hh + 40, [`कर्ण = √(${w}² + ${l}²) = ${r2(d)} → अर्धा ${r2(d / 2)}`, `${big ? 'मोठी' : 'लहान'} पताका = ${big ? l : w} + ${r2(d / 2)} + ${r2(d / 2)} = ${r2((big ? l : w) + d)}`]);
+      return svg(W + 40, Hh + 76, g);
+    }
+    // वर्तुळ: EG व्यास, F व H परिघावर (EF = 42, FG = 56)
+    function efgh(sol) {
+      const O = [110, 100], k = 2, E = [O[0], O[1] - 35 * k], G = [O[0], O[1] + 35 * k], F = [O[0] + 33.6 * k, O[1] - 9.8 * k], H = [O[0] - 33.6 * k, O[1] - 9.8 * k];
+      let g = circ(O[0], O[1], 70) + pg([E, F, G, H], 'fill="none" ' + INK) + ln(...E, ...G, THIN) + tx(E[0], E[1] - 6, 'E') + tx(F[0] + 9, F[1], 'F') + tx(G[0], G[1] + 15, 'G') + tx(H[0] - 9, H[1], 'H') + tx((F[0] + G[0]) / 2 + 6, (F[1] + G[1]) / 2, '⟋', 'font-size="11"') + tx((H[0] + G[0]) / 2 - 6, (H[1] + G[1]) / 2, '⟍', 'font-size="11"');
+      if (sol) g += rightMark(F, unit(F, E), unit(F, G)) + note((E[0] + F[0]) / 2 + 12, (E[1] + F[1]) / 2 - 4, '42') + note((F[0] + G[0]) / 2 + 16, (F[1] + G[1]) / 2 + 6, '56') + note(O[0] - 18, O[1] + 4, '70', GRN) + notes(O[0], 196, ['∠EFG = 90° (अर्धवर्तुळातील कोन)', 'EG = √(42² + 56²) = 70 → परीघ 220']);
+      return svg(220, sol ? 222 : 185, g);
+    }
+    return { clocks, efgh, bars, tangents, chord, majorArc, pointsOnCircle, rhombus, rectInCircle, rect60, trapPQRS, trapPQTU, tower, rectTri, net, cubeViews, sectors, clock, transversal, flags };
+  })();
+  const GF = (q, fig, sfig) => (q ? Object.assign(q, { fig: fig || q.fig || '', sfig: sfig || q.sfig || '' }) : q);
+
+  // ── जुन्या प्रश्नांच्या आकृत्या (src → () => {fig, sfig}); प्रश्नातील "(आलेख: …)" ही आकडेवारी आकृती असताना लपते ──
+  const PYQFIG = {};
+  { const days = () => [LNG('सोमवार', 'Monday'), LNG('मंगळवार', 'Tuesday'), LNG('बुधवार', 'Wednesday'), LNG('गुरुवार', 'Thursday')];
+    const t25 = sol => FG.bars({ cats: days(), series: [{ name: LNG('कमाल', 'Max'), vals: [30, 25, 35, 40], fill: '#d1d5db' }, { name: LNG('किमान', 'Min'), vals: [20, 20, 25, 25], fill: 'url(#hh)' }], scale: LNG('प्रमाण: 1 सेमी = 5° से.', 'Scale: 1 cm = 5°C'), ylab: LNG('तापमान (° से.)', 'Temperature (°C)'), sol, hl: [3] });
+    PYQFIG['TET 2025 · प्र. 118'] = () => ({ fig: t25(false), sfig: t25(true) }); PYQFIG['TET 2025 · प्र. 119'] = PYQFIG['TET 2025 · प्र. 118'];
+    const c24 = (sol, hl = [2]) => FG.bars({ cats: ['A', 'B', 'C', 'D'], series: [{ name: 'मुलगे', vals: [20, 15, 30, 10], fill: 'url(#hh)' }, { name: 'मुली', vals: [20, 10, 15, 25], fill: '#fff' }], stacked: true, scale: 'प्रमाण: 1 सेमी = 5 विद्यार्थी', ylab: 'विद्यार्थी संख्या', sol, hl });
+    PYQFIG['TET 2024 · प्र. 119'] = () => ({ fig: c24(false), sfig: c24(true) }); PYQFIG['TET 2024 · प्र. 120'] = () => ({ fig: c24(false), sfig: c24(true, [1, 3]) });
+    const at = (sol, hl = [], avg = false) => FG.bars({ cats: ['जून', 'जुलै', 'ऑगस्ट', 'सप्टें.', 'ऑक्टो.'], series: [{ name: 'शे. उपस्थिती', vals: [60, 75, 80, 65, 90], fill: '#9ca3af' }], scale: 'प्रमाण: 1 सेमी = शे. 5', ylab: 'शे. उपस्थिती', sol, hl, extra: sol && avg ? `<line x1="60" y1="${230 - 74 * 180 / 100}" x2="330" y2="${230 - 74 * 180 / 100}" stroke="#1f9d55" stroke-width="2" stroke-dasharray="6 4"/><text x="64" y="${226 - 74 * 180 / 100}" font-size="11" text-anchor="start" fill="#1f9d55" font-weight="700">सरासरी 74</text>` : '' });
+    [['TET 2021 · प्र. 98', [2, 4], false], ['TET 2021 · प्र. 99', [0, 3], true], ['TET 2017 · प्र. 119', [0, 2], false], ['TET 2017 · प्र. 120', [1, 2, 4], true]].forEach(([k, hl, avg]) => { PYQFIG[k] = () => ({ fig: at(false), sfig: at(true, hl, avg) }); });
+    const v16 = sol => FG.bars({ cats: ['अ', 'ब', 'क', 'ड'], series: [{ name: 'शे. साक्षर', vals: [85, 60, 80, 75], fill: '#374151' }], scale: 'प्रमाण: 1 सेमी = 5% साक्षर', ylab: 'शेकडा साक्षर लोकसंख्या', sol, hl: [3] });
+    ['TET 2016 · प्र. 118', 'TET 2016 · प्र. 119'].forEach(k => { PYQFIG[k] = () => ({ fig: v16(false), sfig: v16(true) }); });
+    PYQFIG['TET 2025 · प्र. 96'] = () => ({ sfig: FG.transversal() });
+    PYQFIG['TET 2025 · प्र. 97'] = () => ({ sfig: FG.chord(8, 6, 10) });
+    PYQFIG['TET 2025 · प्र. 108'] = () => ({ fig: FG.tangents(68, false), sfig: FG.tangents(68, true) });
+    PYQFIG['TET 2025 · प्र. 111'] = () => ({ sfig: FG.majorArc(125) });
+    PYQFIG['TET 2025 · प्र. 113'] = () => ({ fig: FG.tower(false), sfig: FG.tower(true) , q: 'खालील आकृतीत प्रत्येक लहान चौरसाची परिमिती 9.6 सेमी आहे, तर संपूर्ण आकृतीची परिमिती किती ?', qen: 'In the given figure, the perimeter of each small square is 9.6 cm. What is the perimeter of the whole figure ?' });
+    PYQFIG['TET 2025 · प्र. 120'] = () => ({ sfig: FG.clock(11, 15, true) });
+    PYQFIG['TET 2024 · प्र. 92'] = () => ({ fig: FG.sectors(9, 7, false), sfig: FG.sectors(9, 7, true) , q: 'खालील आकृतीत दाखविल्याप्रमाणे न रंगविलेला भाग दर्शवणारा अपूर्णांक पर्यायातून निवडा :' });
+    PYQFIG['TET 2024 · प्र. 95'] = () => ({ fig: FG.net({ row: ['B', 'F', 'C', 'G', 'E', 'D'], up: 'A', upAt: 2, down: 'H', downAt: 2, hex: true }), sfig: FG.net({ row: ['B', 'F', 'C', 'G', 'E', 'D'], up: 'A', upAt: 2, down: 'H', downAt: 2, hex: true, sol: true, pairs: [['B', 'G'], ['F', 'E'], ['C', 'D'], ['A', 'H']] }) , q: 'खालील आकृतीतील घडणीपासून षटकोनी चिती तयार केल्यास त्यातील समोरासमोरील पृष्ठांवरील अक्षरांची चुकीची जोडी कोणती ?' });
+    PYQFIG['TET 2024 · प्र. 116'] = () => ({ fig: FG.pointsOnCircle(['H', 'A', 'B', 'C', 'D', 'E', 'F', 'G'], [[1, 6], [4, 2]], false), sfig: FG.pointsOnCircle(['H', 'A', 'B', 'C', 'D', 'E', 'F', 'G'], [[1, 6], [4, 2]], true) , q: 'खालील वर्तुळावरील दिलेले सर्व बिंदू परस्परांना जोडण्यासाठी आणखी जास्तीत जास्त किती रेषाखंड काढावे लागतील ?' });
+    PYQFIG['TET 2021 · प्र. 93'] = () => ({ fig: FG.rhombus('n', false), sfig: FG.rhombus('n', true) , q: 'शेजारील समभुज चौकोनातील n° = किती?' });
+    PYQFIG['TET 2017 · प्र. 114'] = () => ({ fig: FG.rhombus('b', false), sfig: FG.rhombus('b', true) , q: 'शेजारील समभुज चौकोनातील बाह्यकोन b = किती?' });
+    PYQFIG['TET 2021 · प्र. 103'] = () => ({ sfig: FG.clock(4, 30, true) });
+    PYQFIG['TET 2017 · प्र. 94'] = () => ({ sfig: FG.clock(10, 30, true) });
+    PYQFIG['TET 2013 · प्र. 95'] = () => ({ sfig: FG.clocks([[8, 20], [9, 8]]) });
+    PYQFIG['TET 2021 · प्र. 105'] = () => ({ sfig: FG.rectInCircle(1, 1, true, { d: 'कर्ण = व्यास = 28', solTxt: 'बाजू = 28 ÷ √2 = 14√2' }) });
+    PYQFIG['TET 2017 · प्र. 96'] = () => ({ sfig: FG.rectInCircle(1, 1, true, { d: 'कर्ण = व्यास = 42', solTxt: 'बाजू = 42 ÷ √2 = 21√2' }) });
+    PYQFIG['TET 2016 · प्र. 96'] = () => ({ sfig: FG.rectInCircle(1, 1, true, { d: 'कर्ण = व्यास = 140', solTxt: 'बाजू = r√2 = 70√2' }) });
+    PYQFIG['TET 2021 · प्र. 109'] = () => ({ sfig: FG.rectInCircle(56, 42, true, { top: '56 मी.', d: 'कर्ण = व्यास = 70', solTxt: 'वर्तुळ 3850 − मैदान 2352 = 1498' }) });
+    PYQFIG['TET 2017 · प्र. 100'] = () => ({ sfig: FG.rectInCircle(56, 42, true, { top: '56 मी.', d: 'व्यास = 70', solTxt: 'रुंदी = √(70² − 56²) = 42' }) });
+    PYQFIG['TET 2014 · प्र. 101 (उत्तर गणिताने)'] = () => ({ fig: FG.rect60(false), sfig: FG.rect60(true) , q: 'खालील आकृतीत दाखविल्या प्रमाणे वर्तुळाकृती हिरवळीच्या जागेवर □ABCD असे आयताकृती मैदान तयार केले. त्यावेळी मैदानाची रुंदी जास्तीत जास्त 10.5 मी. झाली. m(कंस DXC) = 60° असेल, तर वर्तुळाकृती जागेला चार पदरी कुंपण घालण्यासाठी एकूण किती मीटर काटेरी तार लागेल ?' });
+    PYQFIG['TET 2014 · प्र. 106 (उत्तर गणिताने)'] = () => ({ fig: FG.trapPQRS(false), sfig: FG.trapPQRS(true) , q: 'खालील भूखंडाच्या आकृतीचे निरीक्षण करून क्षेत्रफळ काढा : (PQ ∥ SR)' });
+    PYQFIG['TET 2014 · प्र. 105 (उत्तर गणिताने)'] = () => ({ sfig: FG.pointsOnCircle(['A', 'B', 'C', 'D', 'E', 'F', 'G'], [], true, '7 × 6 ÷ 2 = 21 → 21 − 4 = 17') });
+    PYQFIG['TET 2016 · प्र. 103 (उत्तर गणिताने)'] = () => ({ fig: FG.trapPQTU(false), sfig: FG.trapPQTU(true) , q: 'शेजारील समद्विभुज चौकोन PQTU मध्ये रेख PU ∥ रेख QT, l(UT) = 15 सेमी. l(QR) = 9 सेमी. आणि l(QT) = 38 सेमी. असेल, तर रेखांकित केलेल्या आणि रेखांकित न केलेल्या भागांच्या आकृत्यांच्या परिमितीतील फरक किती सेमी. ?' });
+    PYQFIG['TET 2016 · प्र. 93 (उत्तर गणिताने)'] = () => ({ fig: FG.cubeViews([['E', 'A', 'F'], ['F', 'C', 'E'], ['D', 'F', 'A']]) , q: 'प्रत्येक पृष्ठावर एक याप्रमाणे \'A\' ते \'F\' अशी सहा अक्षरे असलेल्या घनाकृतीची मांडणी खाली दर्शविलेली आहे. यावरून \'C\'च्या विरुद्ध पृष्ठावर कोणते अक्षर असेल ?' });
+    PYQFIG['TET 2013 · प्र. 96'] = () => ({ fig: FG.rectTri(false), sfig: FG.rectTri(true) , q: 'वरील आकृती [B] मधील आयताची \'लांबी-रुंदी\' अनुक्रमे आकृती [A] मधील आयताच्या \'लांबी-रुंदी\'च्या दुप्पट आणि दीडपट आहे. जर [A] मधील आयताची लांबी 20 सेमी. आणि रुंदी 10 सेमी. असेल, तर दोन्ही आयतांमधील रेखांकित भागांच्या क्षेत्रफळातील फरक किती ?' });
+    PYQFIG['TET 2013 · प्र. 102'] = () => ({ fig: FG.efgh(false), sfig: FG.efgh(true), q: 'शेजारील आकृतीतील रेख EG ही वर्तुळाची सर्वात मोठी जीवा असून □ EFGH ची परिमिती 196 सेमी. आहे. तसेच रेख (FG) ≅ रेख (GH), l(FG) = 56 सेमी. यावरून वर्तुळाचा परीघ किती ?' });
+    PYQFIG['TET 2021 · प्र. 120'] = () => ({ fig: FG.net({ row: ['A', 'B', 'C', 'D'], up: 'E', upAt: 2, down: 'F', downAt: 1 }), sfig: FG.net({ row: ['A', 'B', 'C', 'D'], up: 'E', upAt: 2, down: 'F', downAt: 1, sol: true, pairs: [['A', 'C'], ['B', 'D'], ['E', 'F']] }), q: 'शेजारील घडणीवरून तयार होणाऱ्या इष्टिकाचिती आकाराच्या पेटीच्या \'A\' च्या विरुद्ध पृष्ठावर कोणते अक्षर असेल?' });
+    PYQFIG['TET 2017 · प्र. 111'] = () => ({ ...PYQFIG['TET 2021 · प्र. 120'](), q: 'शेजारील घडणीवरून तयार होणाऱ्या इष्टिकाचिती आकाराच्या पेटीच्या \'F\' च्या विरुद्ध पृष्ठावर कोणते अक्षर असेल?' });
+    PYQFIG['TET 2021 · प्र. 94'] = () => ({ sfig: FG.flags(9, 40, true) });
+    PYQFIG['TET 2017 · प्र. 115'] = () => ({ sfig: FG.flags(9, 40, false) });
+  }
 
   /* ═════════════ 7. बाहेरची माहिती: tetData.js (साठा, चालू घडामोडी, नोट्स) — owner 2026-12-06 ═════════════
      हा code बदलत नाही; बदलते ती फक्त tetData.js (tools/engine-pack/tet-compile.cjs ने E:\TET PAPERS मधून बनते, pack मधून येते).
