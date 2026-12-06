@@ -993,6 +993,42 @@
     ['निष्कर्ष सर्व शाळांना सार्वत्रिकपणे लागू होतात|its findings apply to all schools everywhere', 'फक्त विद्यापीठातील तज्ज्ञच करू शकतात|only university experts can do it', 'यासाठी अनेक वर्षे लागतात|it takes many years']]);
 
 
+  // ── बालमानसशास्त्र: वाढवलेले तक्ते (owner 2026-12-06 "काहीही अर्धवट नको"; D.El.Ed पुस्तके आल्यावर पुन्हा तपासणी) ──
+  rel('cog', 'th', 'वर्दायमर|Wertheimer', ['गेस्टाल्ट मानसशास्त्राचे जनक|founder of Gestalt psychology', 'फाय घटना (स्थिर दिवे हलताना दिसणे)|phi phenomenon']);
+  rel('cog', 'th', 'एबिंगहॉस|Ebbinghaus', ['विस्मरण वक्र|forgetting curve', 'निरर्थक अक्षरांवरील स्मृतीचे प्रयोग|memory experiments with nonsense syllables']);
+  rel('cog', 'th', 'विल्यम जेम्स|William James', ['कार्यवाद|functionalism', 'चेतनेचा प्रवाह|stream of consciousness']);
+  rel('cog', 'def', 'स्मृती|Memory', ['अध्ययन, धारण, आठवण व ओळख या चार पायऱ्यांची प्रक्रिया|a process of learning, retention, recall and recognition']);
+  rel('cog', 'def', 'संकल्पना|Concept', ['अनेक वस्तूंमधील समान गुणांवरून तयार झालेली सामान्य कल्पना|a general idea formed from common features of many things']);
+  rel('cog', 'def', 'अपसारी विचार|Divergent thinking', ['एका प्रश्नाची अनेक नवी उत्तरे शोधणे — सर्जनशीलता|finding many new answers to one problem — creativity']);
+  rel('cog', 'def', 'अभिसारी विचार|Convergent thinking', ['एकाच योग्य उत्तराकडे जाणारा विचार|thinking that moves to one correct answer']);
+  rel('motiv', 'th', 'हल|Hull', ['प्रेरणा-न्यूनता सिद्धांत|drive-reduction theory']);
+  rel('motiv', 'th', 'मॅक्लेलँड|McClelland', ['संपादन प्रेरणा|achievement motivation']);
+  rel('motiv', 'th', 'हर्झबर्ग|Herzberg', ['द्वि-घटक (प्रेरक-स्वास्थ्य) सिद्धांत|two-factor (motivation–hygiene) theory']);
+  rel('motiv', 'def', 'आंतरिक प्रेरणा|Intrinsic motivation', ['काम स्वतःच आनंददायी वाटल्याने ते करणे|doing a task because it is enjoyable in itself']);
+  rel('motiv', 'def', 'बाह्य प्रेरणा|Extrinsic motivation', ['बक्षीस, गुण, शिक्षा यांमुळे काम करणे|working for rewards, marks or fear of punishment']);
+  rel('motiv', 'def', 'वैफल्य|Frustration', ['ध्येयप्राप्तीत अडथळा आल्याने येणारी भावना|the feeling when a goal is blocked']);
+  rel('motiv', 'def', 'ताण|Stress', ['मागणी व क्षमता यांतील तफावतीमुळे येणारा दबाव|pressure when demands exceed one\'s ability']);
+  rel('eval', 'def', 'प्रमाणित कसोटी|Standardised test', ['तज्ज्ञांनी तयार केलेली, मानके (नॉर्म्स) असलेली कसोटी|an expert-made test with norms']);
+  rel('eval', 'def', 'शिक्षकनिर्मित कसोटी|Teacher-made test', ['वर्गातील अध्यापनानुसार शिक्षकाने तयार केलेली कसोटी|a test the teacher makes for the class']);
+  rel('eval', 'def', 'नैदानिक कसोटी|Diagnostic test', ['विद्यार्थ्याची अडचण नेमकी कोठे ते शोधणारी कसोटी|finds exactly where a pupil has difficulty']);
+  rel('eval', 'tool', 'मुलाखत तंत्र|Interview technique', ['संरचित मुलाखत|structured interview', 'मुक्त मुलाखत|open interview']);
+  rel('eval', 'tool', 'चाचणी तंत्र|Testing technique', ['तोंडी परीक्षा|oral test', 'प्रात्यक्षिक परीक्षा|practical test']);
+  rel('school', 'def', 'नेतृत्व|Leadership', ['गटाला ध्येयाकडे नेण्याची क्षमता|the ability to lead a group to a goal']);
+  rel('school', 'def', 'मुक्त शिस्त|Free discipline', ['स्वातंत्र्यातून येणारी स्वयंशिस्त|self-discipline that comes from freedom']);
+  rel('school', 'def', 'गटकार्य|Group work', ['सहकार्याने ठरवलेले काम पूर्ण करणे|completing a task together']);
+  rel('tech', 'def', 'स्मार्ट वर्ग|Smart classroom', ['डिजिटल फलक, प्रक्षेपक, इंटरनेट वापरून शिकवणे|teaching with digital boards, projectors and internet']);
+  rel('tech', 'def', 'ई-अध्ययन|E-learning', ['संगणक / मोबाईलच्या साहाय्याने शिकणे|learning with computers or mobiles']);
+  rel('tech', 'def', 'मिश्र अध्ययन|Blended learning', ['वर्गातील अध्यापन व ऑनलाइन अध्ययन यांची सांगड|mixing classroom and online learning']);
+  rel('constr', 'def', 'सहकार्यात्मक अध्ययन|Cooperative learning', ['लहान गटात एकमेकांच्या मदतीने शिकणे|learning together in small groups']);
+  rel('constr', 'def', 'कृतियुक्त अध्ययन|Activity-based learning', ['स्वतः कृती करून ज्ञान मिळवणे|learning by doing']);
+  rel('constr', 'def', 'प्रकल्प पद्धती|Project method', ['खऱ्या जीवनातील प्रश्नावर मुले नियोजन करून काम करतात (किलपॅट्रिक)|children plan and work on a real-life problem (Kilpatrick)']);
+  rel('incl', 'def', 'एकात्म शिक्षण|Integrated education', ['विशेष गरजांची मुले सामान्य शाळेत, स्वतंत्र मदतीसह|special-needs children in an ordinary school with separate help']);
+  rel('incl', 'def', 'विशेष शिक्षण|Special education', ['विशेष गरजांच्या मुलांसाठी स्वतंत्र शाळा|separate schools for special-needs children']);
+  rel('incl', 'def', 'वैयक्तिक शिक्षण कार्यक्रम (IEP)|Individualised Education Programme', ['प्रत्येक मुलाच्या गरजेनुसार आखलेला शिक्षण आराखडा|a learning plan made for one child\'s needs']);
+  rel('incl', 'need', 'बौद्धिक अक्षमता|Intellectual disability', ['सोप्या, लहान पायऱ्यांचे अध्यापन व वारंवार सराव|simple small steps and frequent practice']);
+  rel('dev', 'def', 'वैयक्तिक भिन्नता|Individual differences', ['प्रत्येक मूल शारीरिक, बौद्धिक, भावनिक बाबतीत वेगळे असते|every child differs in body, mind and emotions']);
+  rel('dev', 'def', 'सामाजिक विकास|Social development', ['इतरांशी जुळवून घेण्याची, सहकार्याची क्षमता वाढणे|growing ability to get along and cooperate']);
+  rel('dev', 'def', 'भावनिक विकास|Emotional development', ['भावना ओळखणे व त्यांचे नियंत्रण करणे शिकणे|learning to know and control emotions']);
   /* ═════════════ 3. मराठी (प्र. 1–30) — 10 धडे. 7वीच्या 36 मराठी जनरेटरचा पुनर्वापर + TET चे नवे प्रकार + मूळ PYQ (owner 2026-12-06) ═════════════ */
   // ── वर्णांचे उच्चारस्थान ──
   cat('sthan', r => [`"${r}" हा वर्ण कोणत्या उच्चारस्थानाचा आहे?`], l => [`खालीलपैकी ${l} वर्ण कोणता?`], l => [`खालीलपैकी कोणता वर्ण ${l} नाही?`], ['उच्चारस्थान', 'वर्ण']);
@@ -1057,6 +1093,10 @@
     ['"ज्ञ" मध्ये द्, न् आणि य् असे वर्ण मानले जातात', '"क्ष" मध्ये क् आणि ष् हे वर्ण असतात', 'प्रत्येक व्यंजनात स्वर मिसळल्यावर अक्षर तयार होते', 'स्वरांचा उच्चार इतर वर्णांच्या मदतीशिवाय होतो'],
     ['"ज्ञ" हा एकच वर्ण आहे', '"क्ष" मध्ये क् आणि श् हे वर्ण असतात', 'व्यंजनांचा उच्चार स्वरांच्या मदतीशिवाय होतो']]);
 
+  // ── मराठी: साहित्य तक्ते वाढवले (owner 2026-12-06) ──
+  [['संत जनाबाई', ['जनाबाईंचे अभंग (दळण-कांडणाच्या ओव्या)']], ['संत सावता माळी', ['"कांदा मुळा भाजी, अवघी विठाई माझी"']], ['संत चोखामेळा', ['चोखामेळ्याचे अभंग']], ['संत गोरा कुंभार', ['गोरोबांचे अभंग']]].forEach(([a, b]) => rel('mr_sahitya', 'sant', a, b));
+  [['ग. दि. माडगूळकर', ['गीतरामायण']], ['वि. वा. शिरवाडकर (कुसुमाग्रज)', ['नटसम्राट', 'विशाखा']], ['विंदा करंदीकर', ['अष्टदर्शने']], ['बहिणाबाई चौधरी', ['बहिणाबाईंची गाणी']], ['ना. धों. महानोर', ['रानातल्या कविता']], ['बाबा आमटे', ['ज्वाला आणि फुले']], ['राम गणेश गडकरी', ['एकच प्याला']], ['जयवंत दळवी', ['सारे प्रवासी घडीचे']]].forEach(([a, b]) => rel('mr_sahitya', 'kruti', a, b));
+  [['प्र. के. अत्रे', 'कऱ्हेचे पाणी'], ['बाबुराव बागूल', 'जेव्हा मी जात चोरली होती (कथासंग्रह — आत्मचरित्र नाही)']].slice(0, 1).forEach(([a, b]) => rel('mr_sahitya', 'atma', a, [b]));
   // ── मूळ PYQ: 2025 (संच A) व 2024 (संच D), अंतिम उत्तरसूची ──
   const PM = (les, y, n, q, o, k) => PYQ.push([les, `TET ${y} · प्र. ${n}`, q, o, k]);
   const P25poem = 'कविता:\nसोनपिवळे झाड उभे गर्द मळ्यात / आकाशाचे स्वर फुलले पाखरांच्या गळ्यात / गर्द हिरव्या पालवीत रंग भरून आले / आकाशच उतरून सोने पेरून गेले / एका सोनसकाळी उन्ह कोवळे न्हाले / मातीच्या गर्भातले स्वप्न आभाळ कवळून गेले / पिकांच्या तालेवार आरशात रूप गात आभाळाचे / निळ्या गळ्यांनी पक्षी गातो संगीत माळ्याचे / निसर्गाचा बहर पेलेना पिकांना भार / सूरभरत्या गट्यांनी फुटे शेतांना स्वर\n\n';
@@ -1390,6 +1430,19 @@
     const n = order.length, wr = [sw(order, 0, 1), sw(order, n - 2, n - 1), sw(order, 1, n - 1), [...order].reverse().join(' '), sw(order, 0, n - 1)];
     return q4(R, `The letters below are numbered. Which number order makes a meaningful word?\n${shown}`, a, wr, [`${a} → ${w}`]);
   }
+  // ── English: wider tables (owner 2026-12-06) ──
+  cat('eprep', r => [`Which preposition follows "${r}"?`], l => [`Which word is usually followed by "${l}"?`], l => [`Which word is NOT followed by "${l}"?`], ['Preposition', 'Words']);
+  ER('en_pos', 'eprep', [['of', ['afraid', 'fond', 'proud', 'capable', 'innocent']], ['to', ['married', 'senior', 'similar', 'contrary', 'superior']], ['with', ['angry (a person)', 'side', 'agree (a person)']], ['on', ['depend', 'congratulate', 'insist']],
+    ['from', ['differ', 'suffer', 'refrain']], ['in', ['interested', 'believe', 'succeed']], ['at', ['good', 'surprised', 'aim']], ['for', ['look (search)', 'wait', 'apologise']]]);
+  cat('eart', r => [`Which article is used before "${r}"?`], l => [`"${l}" is correctly used before:`], l => [`"${l}" is NOT used before:`], ['Article', 'Used before']);
+  ER('en_pos', 'eart', [['an', ['hour', 'honest man', 'MLA', 'S.P.', 'umbrella']], ['a', ['university', 'European', 'one-rupee coin', 'useful metal', 'horse']], ['the', ['Ganga (names of rivers)', 'Himalayas (mountain ranges)', 'sun (unique things)', 'first person (ordinals)', 'best (superlatives)']]]);
+  cat('edeg', r => [`"${r}" are the comparative and superlative of:`], l => [`The comparative and superlative of "${l}" are:`], null, ['Positive', 'Comparative – Superlative']);
+  ER('en_pos', 'edeg', [['good', 'better – best'], ['bad', 'worse – worst'], ['little', 'less – least'], ['much / many', 'more – most'], ['far (distance)', 'farther – farthest'], ['old (family)', 'elder – eldest'], ['pretty', 'prettier – prettiest'], ['large', 'larger – largest']]);
+  cat('everb', r => [`"${r}" — the past and past participle of:`], l => [`The past and past participle of "${l}" are:`], null, ['Verb', 'Past – Past participle']);
+  ER('en_tense', 'everb', [['go', 'went – gone'], ['write', 'wrote – written'], ['break', 'broke – broken'], ['drive', 'drove – driven'], ['eat', 'ate – eaten'], ['sing', 'sang – sung'], ['begin', 'began – begun'], ['swim', 'swam – swum'], ['bring', 'brought – brought'], ['teach', 'taught – taught'], ['lie (rest)', 'lay – lain'], ['lay (put)', 'laid – laid']]);
+  cat('eplur', r => [`"${r}" is the plural of:`], l => [`The plural of "${l}" is:`], null, ['Singular', 'Plural']);
+  ER('en_pairs', 'eplur', [['child', 'children'], ['ox', 'oxen'], ['foot', 'feet'], ['mouse', 'mice'], ['tooth', 'teeth'], ['criterion', 'criteria'], ['phenomenon', 'phenomena'], ['cactus', 'cacti'], ['wife', 'wives'], ['potato', 'potatoes'], ['radio', 'radios'], ['sheep', 'sheep (no change)']]);
+  ER('en_read', 'efig', [['Antithesis', ['Man proposes, God disposes.', 'Speech is silver, silence is golden.']], ['Pun', ['I used to be a banker, but I lost interest.', 'A bicycle can\'t stand on its own because it is two-tired.']]]);
   // ── English PYQ (verbatim, official keys). 2025: 23 Nov 2025, set A, final key ──
   const PE = (les, y, n, q, o, k) => PYQ.push([les, `TET ${y} · Q. ${n}`, q, o, k, { q, o }]);
   const E25pass = 'Passage:\nA pioneering scheme has been started recently in Southampton on England\'s South coast to educate motorist who have been convicted of drunken driving.\nThe penalty for drunken driving might be the loss of a driving license and a heavy fine. But under the new scheme, convicted drivers do not pay the fine. Instead they have to attend eight training sessions–once a week, organised by the local authority probation service.\nDesigned to demonstrate the damage alcohol can do, the scheme was devised by senior probation officer John Cook. He said about a quarter of the people who came to him had a drink problem, but had not realised how much they were drinking.\nOne way of getting the message across was to make the drivers pour out their usual ration of alcohol and then measure it. Almost everyone pours out not a single measure but a double at least, an example of how easy it is to have more than just one drink and to encourage other people to do the same.\nThe instructors on the course are giving clinical evidence of the effects of alcohol on the body and brain. The sober truth is that drinking badly affects driving skills, although the drinker might like to believe otherwise.\n\n';
