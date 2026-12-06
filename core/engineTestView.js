@@ -141,7 +141,7 @@ const ENGINE_TEST_VIEW = (() => {
     if (!M.open) { box.innerHTML = '<button type="button" class="etv-b" data-mact="open">🏆 महा-Test साठी इंजिन प्रश्न</button> <span class="etv-note">4थी / 7वी च्या महा-Test चे प्रश्न इंजिनमधून (विद्यार्थ्यांच्या बँकेत दिसत नाहीत)</span>'; box.onclick = e => { if (e.target.dataset.mact === 'open') { M.open = true; maha(); } }; return; }
     const batches = ((await DB.getAllBatches().catch(() => [])) || []).map(b => b.name || b).filter(Boolean);
     if (!batches.includes(M.batch)) M.batch = batches.find(b => /शिष्यवृत्ती|scholar/i.test(b)) || batches[0] || '';
-    const ek = (window.API?.engineKeyOf && API.engineKeyOf(M.batch)) || '', ex = ek ? ek.slice(3, 4) : /(^|[^0-9])7\s*(वी|th)|सातवी/i.test(M.batch) ? '7' : '4', lang = ek ? ek.split('-')[1] : /semi|सेमी/i.test(M.batch) ? 'semi' : /english/i.test(M.batch) ? 'en' : 'mr';
+    const ek = (window.API?.engineKeyOf && API.engineKeyOf(M.batch)) || '', ex = ek ? (API.engineExamOf ? API.engineExamOf(ek) : ek.slice(3, 4)) : /(^|[^0-9])7\s*(वी|th)|सातवी/i.test(M.batch) ? '7' : '4', lang = ek ? ek.split('-')[1] : /semi|सेमी/i.test(M.batch) ? 'semi' : /english/i.test(M.batch) ? 'en' : 'mr';
     // the class's subjects as the server has them (a महा-Test paper uses those names) + the engine questions kept for each
     let bsubs = [], have = {};
     try { const pool = (await API.adminWeekly('GET', '/pool?batch=' + encodeURIComponent(M.batch) + '&source=engine')).data || []; bsubs = pool.map(x => x.subject); have = Object.fromEntries(pool.map(x => [x.subject, x.questions])); }

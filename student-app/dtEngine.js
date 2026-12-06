@@ -27,7 +27,7 @@ const DT_ENGINE = (() => {
   // an older course without a key: guessed from the name as before (API.engineKeyOf does both)
   const keyOf = batch => (window.API?.engineKeyOf ? API.engineKeyOf(batch) : '');
   // the exam of a course key (sch4-mr → '4', a later engine nmms8-mr → '8'): the number in the key's first part
-  function examOf(batch) { const k = keyOf(batch); return k ? (k.split('-')[0].match(/\d+/) || [null])[0] : null; }
+  function examOf(batch) { const k = keyOf(batch); return k ? (window.API?.engineExamOf ? API.engineExamOf(k) : (k.split('-')[0].match(/\d+/) || [null])[0]) || null : null; }
   function langOf(batch, medium) {
     const k = keyOf(batch);
     if (k && !medium) return k.split('-')[1];

@@ -198,6 +198,8 @@ const API = (() => {
     if (!map || typeof map !== 'object') return;
     try { localStorage.setItem(ENG_KEY, JSON.stringify(replace ? map : { ...engineCourseMap(), ...map })); } catch { /* private mode */ }
   }
+  // the engine exam of a key: sch4-mr → '4', sch7-en → '7', tet1-mr → 'tet1' (TET keeps its letters)
+  function engineExamOf(key) { const p = String(key || '').split('-')[0]; return /^tet/.test(p) ? p : (p.match(/\d+/) || [''])[0]; }
   function engineKeyOf(name) {
     const n = String(name || ''), m = engineCourseMap();
     if (m[n]) return m[n];
@@ -3555,7 +3557,7 @@ const API = (() => {
     guestEvent, guestEngineTest, saveGuestContact, claimGuestOffer, fetchGuestRank, saveGuestDeviceToken,
     fetchGuestLeads, fetchGuestFunnel, fetchAdContent, fetchMetaAds, fetchMetaStatus, botToken, crmLeadPin, crmBackfill, crmLeadsAdd, crmAppStudents, crmMtList, crmMtReminded, crmLeadPaid, teamMembers, fetchBotConfig, metaUpload, metaVideos, metaAdsets, metaCreateAd, metaAction, fetchGoogleAds, googleAction, googleTopup, googleTopupDelete, adScripts, adScriptSave, adVoice, adScriptDelete, siteExams, siteSeed, siteSave, sitePublish,
     adminOfferConfig, adminStopOffer, adminNotifySchedule, adminTeacherDemo, fetchOfferConfig, fetchWeeklyTests, weeklyHistory, weeklyPracticeMe, fetchTeacherPractice, fetchParentPractice, weeklyRegister, weeklyPaper, weeklyKey, weeklySubmit, weeklyResult, adminWeekly, fetchNextExam, fetchExamDates, addExamDate, deleteExamDate,
-    getStudentProfile, clearStudentProfile, safeNow, engineKeyOf, rememberEngineCourses,
+    getStudentProfile, clearStudentProfile, safeNow, engineKeyOf, engineExamOf, rememberEngineCourses,
     getTeacherProfile, clearTeacherProfile,
     getParentProfile, clearParentProfile,
     fetchQuiz, fetchPublishedQuizzes, fetchQuizVersions, fetchQuizzesByIds, fetchQuizById, generateQuizQuestions,
