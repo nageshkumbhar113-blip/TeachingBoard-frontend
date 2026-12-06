@@ -611,6 +611,9 @@ const APP = (() => {
       const profile = await API.getStudentProfile().catch(() => null);
       if (!profile || profile.access_level !== 'free') return;
       if ($('expiry-sheet')?.classList.contains('hidden') === false) return; // don't stack sheets
+      // the first login (owner 2026-12-06): the Home tour first, not this sheet over it — it comes from the next app open
+      const tourNotDone = (() => { try { return localStorage.getItem('tour_done_home') !== '1'; } catch { return false; } })();
+      if (tourNotDone || document.querySelector('.tour-bubble, .tour-spot')) return;
 
       const batchName = (profile.assigned_batches || [])[0];
       if (!batchName) return;

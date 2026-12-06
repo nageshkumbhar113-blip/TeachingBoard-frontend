@@ -893,7 +893,7 @@ const UI = (() => {
       ...(exam ? [] : [{ icon: '📓', label: 'Notes',    meta: 'वाचन साहित्य',       handler: onNotes },
                        { icon: '📄', label: 'Exercise', meta: 'सराव प्रश्न',        handler: onExercise }]),
       // 4थी / 7वी: सराव पेपर · साप्ताहिक test · महा-Test (owner 2026-12-04)
-      ...(onPaper ? [{ icon: '📄', label: 'Practice paper', meta: 'सराव पेपर · साप्ताहिक · महा-Test', handler: onPaper }] : []),
+      ...(onPaper ? [{ icon: '📄', label: 'Practice paper', meta: 'पूर्ण परीक्षेसारखा · सगळ्या धड्यांवर', handler: onPaper }] : []),
       // shown by fillChapterHubFacts once it knows the chapter has bank questions
       ...(onPractice ? [{ icon: '🎯', label: 'सराव करा', meta: 'धड्याचे प्रश्न सोडवा', handler: onPractice, hidden: true }] : []),
     ];
@@ -952,7 +952,7 @@ const UI = (() => {
       if (!f || $('chapter-hub-title')?.textContent !== chapter) return;
       const TT = (mr, en) => ENGINE_APP.t(mr, en);
       setMeta('Test', `${f.tests}+ tests${f.given ? ` · ${f.given} ${TT('दिली', 'done')}` : ''}`);
-      setMeta('Practice paper', TT('सराव पेपर · साप्ताहिक · महा-Test', 'Practice papers · weekly · महा-Test'));
+      setMeta('Practice paper', TT('पूर्ण परीक्षेसारखा · सगळ्या धड्यांवर', 'Like the full exam · all lessons'));   // not this lesson only (owner 2026-12-06)
       if (practice) { practice.querySelector('small').textContent = TT('प्रकारानुसार नवे प्रश्न · 📥 offline', 'New questions by kind · 📥 offline'); practice.querySelector('strong').textContent = TT('सराव करा', 'Practice'); practice.classList.remove('hidden'); }
       return;
     }

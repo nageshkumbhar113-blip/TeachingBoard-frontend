@@ -510,7 +510,7 @@ const DT_ENGINE = (() => {
   // ── 📄 Practice paper (owner 2026-12-04): a tile in every chapter of a 4थी / 7वी class (under Exercise) →
   //    📄 सराव पेपर (date-wise) · 🗓️ साप्ताहिक test (numbered, with dates) · 🏆 महा-Test (date-wise, rank); today's
   //    work on top; everything solved can be solved again. The lesson tests stay in Test (not here). ──
-  const PLACES = [['paper', '📄', 'सराव पेपर', 'Practice papers'], ['weekly', '🗓️', 'साप्ताहिक', 'Weekly'], ['maha', '🏆', 'महा-Test', 'महा-Test']];
+  const PLACES = [['paper', '📄', 'सराव पेपर', 'Practice papers'], ['weekly', '🗓️', 'साप्ताहिक', 'Weekly'], ['maha', '🏆', 'महा-Test', 'Maha-Test']];
   const MON = { mr: ['जानेवारी', 'फेब्रुवारी', 'मार्च', 'एप्रिल', 'मे', 'जून', 'जुलै', 'ऑगस्ट', 'सप्टेंबर', 'ऑक्टोबर', 'नोव्हेंबर', 'डिसेंबर'], en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'] };
   const dLbl = d => { d = new Date(d); if (isNaN(d)) return ''; const t = `${d.getDate()} ${MON[C.en ? 'en' : 'mr'][d.getMonth()]}`; return d.toDateString() === new Date().toDateString() ? T(`आज · ${t}`, `Today · ${t}`) : t; };
   const ymdDate = y => (y && /^\d{8}$/.test(y) ? new Date(+y.slice(0, 4), +y.slice(4, 6) - 1, +y.slice(6)) : null);
