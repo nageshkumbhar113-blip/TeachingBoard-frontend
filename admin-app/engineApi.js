@@ -101,6 +101,7 @@
   // base: true → only the banks the pack was built with (added साठा left out)
   function build({ exam, subject, lessons, count = 20, level = 0, lang = 'mr', seed, base, must = [], only } = {}) {
     const keys = only && only.length ? only.slice() : keysOf(exam, subject, lessons);
+    if (subject === 'मराठी' && String(exam).startsWith('tet')) lang = 'mr';   // TET: the Marathi paper is in Marathi for every medium
     const lv = Math.max(0, Math.min(3, level)), has = seed !== undefined && seed !== null;
     const gen = (n, L, ks = keys) => G.generate(String(exam), subject, ks, n, L, true, lang);
     // no lesson test asks one way only (owner: many forms in every lesson): at most CAP questions of one kind
