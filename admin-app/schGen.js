@@ -1605,7 +1605,7 @@ ${b.q.q}`, options: o, fig: a.q.fig || b.q.fig, lang: 'semi' } });
       const mkF = () => window.FIGGEN.make(t, (FIG_LEVEL[exam] || FIG_LEVEL[4])[L - 1]), q = S.withLang ? S.withLang(LANG === 'en' ? 'en' : 'mr', mkF) : mkF();
       return q ? { src: 'fig', key, L, lesson, q } : null;
     }
-    const q = S.withLang ? S.withLang(LANG === 'en' ? 'en' : 'mr', () => S.make(key, L, exam === '7', R)) : S.make(key, L, exam === '7', R);
+    const q = S.withLang ? S.withLang(LANG === 'en' ? 'en' : 'mr', () => S.make(key, L, exam === '7' || String(exam).startsWith('tet'), R)) : S.make(key, L, exam === '7' || String(exam).startsWith('tet'), R);   // TET: 4थी चे प्रकार 7वी पातळीवर
     if (!q) return null;
     if (q.pair) {   // 📐 one figure, 2 or 3 questions (schFig.js): every item carries the figure + one group id, linked by .next
       const grp = 'g' + Math.floor(R.r() * 1e9).toString(36), parts = [];

@@ -2171,6 +2171,7 @@
   // the English subject is English already (same questions for every medium) → offered when the Admin picks English
   for (const ex of Object.keys(S.GROUPS)) for (const [, ks] of (S.GROUPS[ex]['English'] || [])) ks.forEach(k => S.EN_TYPES.add(k));
   { const g = S.GROUPS[4] && S.GROUPS[4]['गणित']; if (g && !g.some(([l]) => l === 'आकृतिबंध')) g.push(['आकृतिबंध', ['patternPair']]); }
+  (S.GROUPS.tet1 && S.GROUPS.tet1['गणित'] || []).forEach(row => { row[1] = row[1].filter(k => S.T[k]); });   // TET गणित: अस्तित्वात असलेलेच जुने प्रकार
   // ≈ 2 places in a 50-question paper = one figure with its 2 questions
   Object.assign(S.WEIGHT, { m7lossTimes: 1, m7intDiff: 1, m7midSquare: 1, pairCond: 1, letterFreq: 1, alphaWord: 1, poles: 1, compare2: 1, seriesDown: 1, wrongAlt: 1, numWords: 1, expandMix: 1, orderPick: 2, digitCmp: 2, sqStory: 1, next3: 1, notesQuire: 2, festDay: 3, groupMatch: 3, wordStory: 5, fracStory: 3, pictoSet: 3, sameFig: 2, symTable: 4, digitCode: 2, poemCount: 2, symSeries: 2, opErr: 2, oddEven2: 2, whoRight: 2, wheels: 2, dayTime: 2, timeUnits: 2, solidPair: 4, symPair: 4, anglePair: 4, angleCount: 4, fracPair: 4, figRect2: 4, pictoPair: 4, clockPair: 4, circlePair: 4, cubePair: 4, countPair: 4, patternPair: 4 });
   // ═════════════ C टप्पा (owner 2026-12-05): 2026 पेपरमधले उरलेले प्रकार — "engine मध्ये काहीही बाकी नको" ═════════════

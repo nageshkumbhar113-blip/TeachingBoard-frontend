@@ -569,10 +569,10 @@
   // ── PYQ: TET चा मूळ प्रश्न (मराठी) ──
   function fPyq(R, lesson) {
     const en = S.lang === 'en', list = PYQ.filter(p => p[0] === lesson && (!en || p[5])); if (!list.length) return null;
-    const [, src0, q0, o0, k, E] = R.pick(list), q = en ? E.q : q0, o = en ? E.o : o0, src = en ? src0.replace('प्र.', 'Q.') : src0;
+    const [, src0, q0, o0, k, E, p6] = R.pick(list), q = en ? E.q : q0, o = en ? E.o : o0, src = en ? src0.replace('प्र.', 'Q.') : src0;
     const ord = [0, 1, 2, 3];   // the paper's own order ("वरील सर्व", "(अ), (ब) आणि (ड)" need it)
     return { q: `⭐ ${src}\n${q}`, fig: '', sfig: '', keepOrder: true, options: { A: o[ord[0]], B: o[ord[1]], C: o[ord[2]], D: o[ord[3]] }, answer: OPT[ord.indexOf(k)],
-      steps: [en ? `${src} — official answer: ${o[k]}` : `${src} — अधिकृत उत्तर: ${o[k]}`] };
+      steps: [en ? `${src} — official answer: ${o[k]}` : `${src} — ${src.includes("(उत्तर") ? "उत्तर" : "अधिकृत उत्तर"}: ${o[k]}`].concat((p6 || []).map(L2)) };
   }
 
   /* ═════════════ 1b. बालमानसशास्त्र धडे 2–9 (नवी पद्धत, owner 2026-12-06) — data: E:\TET PAPERS\Data\P1\1_CDP\PYQ.md + बालभारती 11वी-12वी ═════════════ */
@@ -2083,6 +2083,893 @@
     ['en_trans', 'Transformation and clauses', ['e7Degree', 'e7SentType', 'e7Clause', 'e7Wh', 'e7Tag']],
     ['en_read', 'Sentence order, errors and reading', ['e7Jumble', 'e7Passage', 'e7Figure', 'e7Punct', 'enAnagram', 'e7Simile']],
   ];
+  /* ═════════════ 6. गणित (प्र. 91–120) — owner 2026-12-06 ═════════════
+     अभ्यासक्रम: 1ली–5वी घटक, मूलभूत संबोध, तार्किकता, समस्या निराकरण, गणित अध्यापनशास्त्र; पातळी माध्यमिक.
+     18 धडे (lessons_P1.md). तीन भाग: (1) नियम-सूत्रांचे तक्ते (REL/TF/SEQ) → build() चे प्रकार,
+     (2) TET-विशिष्ट संगणकी प्रकार (ga_*) — प्रत्येक PYQ-साचा, आकडे दर वेळी नवे, उकल व ⚡ युक्ती सोबत,
+     (3) 2013–2025 चे मूळ प्रश्न (PG = अधिकृत उत्तरसूची, PGN = सूची नाही, उत्तर गणिताने) सोडवण्याच्या पायऱ्यांसह.
+     4थी/7वी चे जुने प्रकारही धड्यांत (schGen/sch7/schFig) — TET मध्ये ते 7वी पातळीवर (g7). */
+  const PG = (les, y, n, q, o, k, steps, en) => PYQ.push([les, `TET ${y} · प्र. ${n}`, q, o, k, en || null, steps || []]);
+  const PGN = (les, y, n, q, o, k, steps, en) => PYQ.push([les, `TET ${y} · प्र. ${n} (उत्तर गणिताने)`, q, o, k, en || null, steps || []]);
+  const GR = (les, c, rows) => rows.forEach(([a, b]) => rel(les, c, a, Array.isArray(b) ? b : [b]));
+
+  // ── नियम व सूत्रांचे तक्ते ──
+  cat('gdef', r => [`"${r}" — अशा संख्येला काय म्हणतात?`, `"${r}" — what is such a number called?`], l => [`"${l}" म्हणजे काय?`, `What is a "${l}"?`], null, ['संख्या|Number', 'अर्थ|Meaning']);
+  GR('ga_num', 'gdef', [['त्रिकोणी संख्या|Triangular number', 'n(n + 1) ÷ 2: 1, 3, 6, 10, 15, 21, 28 …|n(n + 1) ÷ 2: 1, 3, 6, 10, 15, 21, 28 …'], ['पूर्ण वर्ग संख्या|Perfect square', 'एखाद्या संख्येचा वर्ग: 1, 4, 9, 16, 25 …|the square of a number: 1, 4, 9, 16, 25 …'],
+    ['सम संख्या|Even number', '2 ने निःशेष भाग जाणारी, एकक स्थानी 0, 2, 4, 6, 8|divisible by 2, ends in 0, 2, 4, 6, 8'], ['विषम संख्या|Odd number', '2 ने भागल्यास बाकी 1, एकक स्थानी 1, 3, 5, 7, 9|leaves 1 on division by 2, ends in 1, 3, 5, 7, 9'],
+    ['पूर्ण संख्या|Whole number', '0, 1, 2, 3 … (शून्यासह)|0, 1, 2, 3 … (with zero)'], ['नैसर्गिक संख्या|Natural number', '1, 2, 3 … (मोजसंख्या)|1, 2, 3 … (counting numbers)'], ['पूर्णांक संख्या|Integer', '… −2, −1, 0, 1, 2 …|… −2, −1, 0, 1, 2 …']]);
+  GR('ga_div', 'gdef', [['मूळ संख्या|Prime number', 'फक्त 1 व ती संख्या असे दोनच विभाजक (2, 3, 5, 7, 11 …)|exactly two factors, 1 and itself (2, 3, 5, 7, 11 …)'], ['संयुक्त संख्या|Composite number', 'दोनपेक्षा जास्त विभाजक (4, 6, 8, 9 …)|more than two factors (4, 6, 8, 9 …)'],
+    ['सहमूळ संख्या|Co-prime numbers', '1 शिवाय सामाईक विभाजक नसलेली जोडी (8 व 15)|a pair with no common factor but 1 (8 and 15)'], ['जोडमूळ संख्या|Twin primes', '2 च्या फरकाच्या मूळ संख्यांची जोडी (11, 13 · 17, 19)|primes that differ by 2 (11, 13 · 17, 19)'],
+    ['सम मूळ संख्या|Even prime', 'फक्त 2|only 2'], ['सर्वांत लहान विषम संयुक्त संख्या|Smallest odd composite', '9|9']]);
+  cat('grule', r => [`"${r}" — ही कोणत्या संख्येने विभाज्यतेची कसोटी आहे?`, `"${r}" — this is the divisibility test for:`], l => [`"${l}" याची कसोटी कोणती?`, `What is the test for "${l}"?`], null, ['भाजक|Divisor', 'कसोटी|Test']);
+  GR('ga_div', 'grule', [['2 ने विभाज्यता|Divisible by 2', 'एकक स्थानी 0, 2, 4, 6, 8|units digit 0, 2, 4, 6, 8'], ['3 ने विभाज्यता|Divisible by 3', 'अंकांच्या बेरजेला 3 ने भाग जातो|digit sum divisible by 3'], ['4 ने विभाज्यता|Divisible by 4', 'शेवटच्या दोन अंकांच्या संख्येला 4 ने भाग जातो|last two digits divisible by 4'],
+    ['5 ने विभाज्यता|Divisible by 5', 'एकक स्थानी 0 किंवा 5|units digit 0 or 5'], ['6 ने विभाज्यता|Divisible by 6', '2 व 3 दोन्हींनी भाग जातो|divisible by both 2 and 3'], ['8 ने विभाज्यता|Divisible by 8', 'शेवटच्या तीन अंकांच्या संख्येला 8 ने भाग जातो|last three digits divisible by 8'],
+    ['9 ने विभाज्यता|Divisible by 9', 'अंकांच्या बेरजेला 9 ने भाग जातो|digit sum divisible by 9'], ['10 ने विभाज्यता|Divisible by 10', 'एकक स्थानी 0|units digit 0'], ['11 ने विभाज्यता|Divisible by 11', 'एकाआड अंकांच्या बेरजांचा फरक 0 किंवा 11 ची पट|difference of alternate-digit sums is 0 or a multiple of 11'],
+    ['12 ने विभाज्यता|Divisible by 12', '3 व 4 दोन्हींनी भाग जातो|divisible by both 3 and 4'], ['36 ने विभाज्यता|Divisible by 36', '4 व 9 दोन्हींनी भाग जातो|divisible by both 4 and 9']]);
+  cat('groman', r => [`${r} साठी रोमन अंक कोणता?`, `Which Roman numeral stands for ${r}?`], l => [`रोमन अंक "${l}" = ?`, `Roman numeral "${l}" = ?`], null, ['रोमन|Roman', 'किंमत|Value']);
+  GR('ga_num', 'groman', [['I', '1'], ['V', '5'], ['X', '10'], ['L', '50'], ['C', '100'], ['D', '500'], ['M', '1000'], ['IV', '4'], ['IX', '9'], ['XL', '40'], ['XC', '90'], ['CD', '400'], ['CM', '900'], ['XXV', '25'], ['LXX', '70']]);
+  cat('gunit', r => [`"${r}" = ?`, `"${r}" = ?`], l => [`${l} = किती?`, `${l} = ?`], null, ['एकक|Unit', 'किंमत|Equal to']);
+  GR('ga_meas', 'gunit', [['1 किलोमीटर|1 kilometre', '1000 मीटर = 10 हेक्टोमीटर|1000 metres = 10 hectometres'], ['1 हेक्टोमीटर|1 hectometre', '100 मीटर|100 metres'], ['1 डेकामीटर|1 decametre', '10 मीटर|10 metres'], ['1 डेसिमीटर|1 decimetre', '0.1 मीटर = 10 सेंटिमीटर|0.1 metre = 10 cm'],
+    ['1 किलोग्रॅम|1 kilogram', '1000 ग्रॅम = 10 हेक्टोग्रॅम|1000 grams = 10 hectograms'], ['1 क्विंटल|1 quintal', '100 किलोग्रॅम|100 kilograms'], ['1 टन|1 tonne', '1000 किलोग्रॅम|1000 kilograms'], ['1 लीटर|1 litre', '1000 मिलिलीटर|1000 millilitres'],
+    ['1 घनमीटर|1 cubic metre', '1000 लीटर|1000 litres'], ['1 हेक्टर|1 hectare', '10,000 चौ.मी.|10,000 sq.m'], ['1 डझन|1 dozen', '12 नग|12 items'], ['1 ग्रोस|1 gross', '12 डझन = 144 नग|12 dozen = 144 items'], ['1 रीम|1 ream', '500 कागद (20 दस्ते)|500 sheets (20 quires)'],
+    ['सव्वा|sawa (and a quarter)', 'पूर्ण संख्या + 1/4 (सव्वा पाच = 5.25)|whole + 1/4 (5¼)'], ['साडे|sade (and a half)', 'पूर्ण संख्या + 1/2 (साडे नऊ = 9.5)|whole + 1/2'], ['पावणे|paawne (less a quarter)', 'पूर्ण संख्या − 1/4 (पावणे आठ = 7.75)|whole − 1/4 (7.75)'], ['दीड|deed', '1.5|1.5'], ['अडीच|adeech', '2.5|2.5']]);
+  SEQ.ga_meas = [['लांबीच्या एककांचा (लहान → मोठे)|length units (small → big)', ['मिलिमीटर|millimetre', 'सेंटिमीटर|centimetre', 'डेसिमीटर|decimetre', 'मीटर|metre', 'डेकामीटर|decametre', 'हेक्टोमीटर|hectometre', 'किलोमीटर|kilometre']]];
+  cat('gfor', r => [`"${r}" — हे सूत्र कशाचे?`, `"${r}" — this is the formula for:`], l => [`${l} = ?`, `${l} = ?`], null, ['राशी|Quantity', 'सूत्र|Formula']);
+  GR('ga_area', 'gfor', [['आयताचे क्षेत्रफळ|Area of a rectangle', 'लांबी × रुंदी|length × breadth'], ['आयताची परिमिती|Perimeter of a rectangle', '2 × (लांबी + रुंदी)|2 × (length + breadth)'], ['चौरसाचे क्षेत्रफळ|Area of a square', 'बाजू × बाजू|side × side'], ['चौरसाची परिमिती|Perimeter of a square', '4 × बाजू|4 × side'],
+    ['त्रिकोणाचे क्षेत्रफळ|Area of a triangle', '½ × पाया × उंची|½ × base × height'], ['समलंब चौकोनाचे क्षेत्रफळ|Area of a trapezium', '½ × (समांतर बाजूंची बेरीज) × उंची|½ × (sum of parallel sides) × height'], ['वर्तुळाचा परीघ|Circumference of a circle', '2πr = πd|2πr = πd'], ['वर्तुळाचे क्षेत्रफळ|Area of a circle', 'πr²|πr²'],
+    ['चौरसाचा कर्ण|Diagonal of a square', 'बाजू × √2|side × √2'], ['आयताभोवतीचा (बाहेरचा) रस्ता|Path outside a rectangle', '2w(l + b + 2w)|2w(l + b + 2w)'], ['आयतातील (आतला) रस्ता|Path inside a rectangle', '2w(l + b − 2w)|2w(l + b − 2w)']]);
+  GR('ga_vol', 'gfor', [['घनाचे घनफळ|Volume of a cube', 'बाजू³|side³'], ['घनाचे एकूण पृष्ठफळ|Total surface of a cube', '6 × बाजू²|6 × side²'], ['इष्टिकाचितीचे घनफळ|Volume of a cuboid', 'l × b × h|l × b × h'], ['इष्टिकाचितीचे एकूण पृष्ठफळ|Total surface of a cuboid', '2(lb + bh + lh)|2(lb + bh + lh)'],
+    ['वृत्तचितीचे घनफळ|Volume of a cylinder', 'πr²h|πr²h'], ['ऑयलरचे सूत्र (बहुपृष्ठक)|Euler\'s formula', 'पृष्ठे + शिरोबिंदू − कडा = 2|faces + vertices − edges = 2'], ['n-कोनी चितीचे शिरोबिंदू|Vertices of an n-gonal prism', '2n|2n'], ['n-कोनी चितीची पृष्ठे|Faces of an n-gonal prism', 'n + 2|n + 2']]);
+  GR('ga_si', 'gfor', [['सरळव्याज|Simple interest', 'P × R × N ÷ 100|P × R × N ÷ 100'], ['रास (एकूण रक्कम)|Amount', 'मुद्दल + व्याज|principal + interest'], ['मुदत (वर्षे)|Time (years)', 'व्याज × 100 ÷ (P × R)|interest × 100 ÷ (P × R)'], ['व्याजाचा दर|Rate', 'व्याज × 100 ÷ (P × N)|interest × 100 ÷ (P × N)']]);
+  GR('ga_profit', 'gfor', [['नफा|Profit', 'विक्री − खरेदी|selling − cost'], ['तोटा|Loss', 'खरेदी − विक्री|cost − selling'], ['शेकडा नफा|Profit per cent', 'नफा × 100 ÷ खरेदी किंमत|profit × 100 ÷ cost'], ['सूट|Discount', 'छापील किंमत − विक्री किंमत|marked price − selling price'], ['समान विक्री किंमतीला x% नफा व x% तोटा|x% gain and x% loss at the same price', 'नेहमी तोटा = x² ÷ 100 %|always a loss of x² ÷ 100 %']]);
+  GR('ga_work', 'gfor', [['वेग|Speed', 'अंतर ÷ वेळ|distance ÷ time'], ['किमी/तास → मी/सेकंद|km/h → m/s', '× 5/18|× 5/18'], ['आगगाडी पूल ओलांडते|A train crosses a bridge', 'अंतर = गाडीची लांबी + पुलाची लांबी|distance = train + bridge'], ['काम-वेळ|Work and time', 'मजूर × दिवस = स्थिर (व्यस्त प्रमाण)|workers × days = constant (inverse)']]);
+  GR('ga_avg', 'gfor', [['सरासरी|Average', 'बेरीज ÷ संख्या|sum ÷ count'], ['बेरीज व फरक दिला: मोठी संख्या|Sum and difference: the bigger', '(बेरीज + फरक) ÷ 2|(sum + difference) ÷ 2'], ['बेरीज व फरक दिला: लहान संख्या|Sum and difference: the smaller', '(बेरीज − फरक) ÷ 2|(sum − difference) ÷ 2']]);
+  GR('ga_num', 'gfor', [['1 ते n ची बेरीज|Sum of 1 to n', 'n(n + 1) ÷ 2|n(n + 1) ÷ 2'], ['पहिल्या n विषम संख्यांची बेरीज|Sum of the first n odd numbers', 'n²|n²'], ['पहिल्या n सम संख्यांची बेरीज|Sum of the first n even numbers', 'n(n + 1)|n(n + 1)'], ['समान फरकाच्या संख्यांची बेरीज|Sum of numbers with a common difference', 'संख्या × (पहिली + शेवटची) ÷ 2|count × (first + last) ÷ 2']]);
+  GR('ga_geo', 'gfor', [['n बिंदूंना जोडणारे रेषाखंड|Segments joining n points', 'n(n − 1) ÷ 2|n(n − 1) ÷ 2'], ['घड्याळातील काट्यांचा कोन|Angle between clock hands', '30 × तास − 5.5 × मिनिटे (वजा चिन्ह सोडा)|30 × H − 5.5 × M (ignore the minus sign)'], ['n बाजूंच्या बहुभुजाकृतीच्या कोनांची बेरीज|Sum of angles of an n-sided polygon', '(n − 2) × 180°|(n − 2) × 180°'], ['पायथागोरसचे प्रमेय|Pythagoras theorem', 'कर्ण² = पाया² + उंची²|hypotenuse² = base² + height²']]);
+  cat('gshape', r => [`"${r}" — हे कोणत्या चौकोनाचे ओळखचिन्ह आहे?`, `"${r}" — this identifies which quadrilateral?`], l => [`${l} ओळखण्याची खूण कोणती?`, `What identifies a ${l}?`], null, ['चौकोन|Quadrilateral', 'ओळख|How to tell']);
+  GR('ga_geo', 'gshape', [['चौरस|square', 'सर्व बाजू समान व सर्व कोन काटकोन|all sides equal and all angles right'], ['आयत|rectangle', 'सर्व कोन काटकोन, पण लगतच्या बाजू असमान|all angles right, but adjacent sides unequal'], ['समभुज चौकोन|rhombus', 'सर्व बाजू समान, पण कोन काटकोन नाहीत|all sides equal, but angles not right'],
+    ['समांतरभुज चौकोन|parallelogram', 'संमुख बाजू समांतर; कोन काटकोन नाहीत व लगतच्या बाजू असमान|opposite sides parallel; angles not right and adjacent sides unequal'], ['समलंब चौकोन|trapezium', 'फक्त एकच संमुख बाजूंची जोडी समांतर|only one pair of opposite sides parallel'], ['पतंगाकृती|kite', 'लगतच्या बाजूंच्या दोन जोड्या समान|two pairs of equal adjacent sides']]);
+  cat('gangle', r => [`"${r}" — हा कोणता कोन/संबंध?`, `"${r}" — which angle or relation is this?`], l => [`"${l}" म्हणजे?`, `What is "${l}"?`], null, ['कोन|Angle', 'अर्थ|Meaning']);
+  GR('ga_geo', 'gangle', [['लघुकोन|Acute angle', '0° पेक्षा मोठा व 90° पेक्षा लहान|between 0° and 90°'], ['काटकोन|Right angle', 'बरोबर 90°|exactly 90°'], ['विशालकोन|Obtuse angle', '90° पेक्षा मोठा व 180° पेक्षा लहान|between 90° and 180°'], ['सरळकोन|Straight angle', 'बरोबर 180°|exactly 180°'], ['प्रविशालकोन|Reflex angle', '180° पेक्षा मोठा व 360° पेक्षा लहान|between 180° and 360°'],
+    ['कोटिकोन|Complementary angles', 'बेरीज 90°|sum 90°'], ['पूरककोन|Supplementary angles', 'बेरीज 180°|sum 180°'], ['संगतकोन (समांतर रेषा)|Corresponding angles', 'छेदिकेच्या एकाच बाजूस, समान; 4 जोड्या|same side of the transversal, equal; 4 pairs'], ['व्युत्क्रमकोन|Alternate angles', 'छेदिकेच्या विरुद्ध बाजूस, समान; 2 जोड्या|opposite sides of the transversal, equal; 2 pairs'],
+    ['केंद्रीय कोन व लघुकंस|Central angle and minor arc', 'लघुकंसाचे माप = केंद्रीय कोन; विशालकंस = 360° − तो|minor arc = central angle; major arc = 360° − it'], ['अर्धवर्तुळातील कोन|Angle in a semicircle', '90°|90°'], ['स्पर्शिका व त्रिज्या|Tangent and radius', 'स्पर्शबिंदूशी परस्परांना लंब|perpendicular at the point of contact']]);
+  cat('gsolid', r => [`"${r}" — कोणत्या आकृतीचे?`, `"${r}" — which solid?`], l => [`${l}: पृष्ठे, कडा, शिरोबिंदू किती?`, `${l}: how many faces, edges, vertices?`], null, ['आकृती|Solid', 'पृष्ठे-कडा-शिरोबिंदू|Faces-edges-vertices']);
+  GR('ga_vol', 'gsolid', [['घन|Cube', '6 – 12 – 8'], ['त्रिकोणी चिती|Triangular prism', '5 – 9 – 6'], ['पंचकोनी चिती|Pentagonal prism', '7 – 15 – 10'], ['षट्कोनी चिती|Hexagonal prism', '8 – 18 – 12'], ['चौरसाधारित सूची (पिरॅमिड)|Square pyramid', '5 – 8 – 5'], ['त्रिकोणाधारित सूची|Triangular pyramid', '4 – 6 – 4'], ['पंचकोनी सूची|Pentagonal pyramid', '6 – 10 – 6']]);
+  // गणित अध्यापनशास्त्र (धडा 17)
+  GR('ga_ped', 'mathm', [['उद्गामी पद्धत|Inductive method', 'उदाहरणे → नियम (मूर्ताकडून अमूर्ताकडे, ज्ञाताकडून अज्ञाताकडे)|examples → rule (concrete to abstract, known to unknown)'], ['अवगामी पद्धत|Deductive method', 'नियम/सूत्र आधी → उदाहरणे (जलद, पण घोकंपट्टीचा धोका)|rule first → examples (quick, risk of rote)'],
+    ['विश्लेषण पद्धत|Analytic method', 'अज्ञाताकडून ज्ञाताकडे: "काय काढायचे?" पासून मागे जाणे (शोधाची पद्धत)|unknown to known: work back from what is asked (method of discovery)'], ['संश्लेषण पद्धत|Synthetic method', 'ज्ञाताकडून अज्ञाताकडे: दिलेल्या माहितीपासून पुढे (मांडणीची पद्धत)|known to unknown: build forward from the data (method of presentation)'],
+    ['प्रकल्प पद्धत|Project method', 'प्रत्यक्ष जीवनातील कार्य (उदा. शाळेची बाग मोजणे) — किलपॅट्रिक|a real-life task (e.g. measuring the school garden) — Kilpatrick'], ['प्रयोग (प्रयोगशाळा) पद्धत|Laboratory method', 'साहित्य हाताळून नियम पडताळणे (कागद कापून त्रिकोणाचे कोन 180°)|verify a rule with material (cut paper to show angles = 180°)'],
+    ['खेळ पद्धत|Play-way method', 'खेळ, कोडी, गाणी यांतून संख्याज्ञान (फ्रोबेल)|number sense through games, puzzles, songs (Froebel)'], ['समस्या निराकरण पद्धत|Problem-solving method', 'समस्या ओळखणे → माहिती → मार्ग → उत्तर पडताळणे|identify → data → plan → check'], ['कृती पद्धत|Activity method', '"करून शिकणे" — मणी, काड्या, नाणी हाताळून|learning by doing with beads, sticks, coins']]);
+  cat('gaid', r => [`"${r}" — हे शिकवण्यासाठी कोणते साधन योग्य?`, `"${r}" — which aid suits this?`], l => [`${l} चा उपयोग कशासाठी?`, `What is the ${l} used for?`], null, ['साधन|Aid', 'उपयोग|Use']);
+  GR('ga_ped', 'gaid', [['अबॅकस (मणीचौकट)|Abacus', 'स्थानिक किंमत, बेरीज-वजाबाकी (हातचा)|place value, carrying and borrowing'], ['जिओबोर्ड (खिळेफळी)|Geoboard', 'आकार, परिमिती व क्षेत्रफळ|shapes, perimeter and area'], ['टॅनग्रॅम|Tangram', 'सात तुकड्यांतून आकार व क्षेत्रफळाचे संवर्धन|shapes from seven pieces, conservation of area'],
+    ['अपूर्णांक पट्ट्या/चकत्या|Fraction strips/discs', 'अपूर्णांकांची तुलना व सममूल्य अपूर्णांक|comparing and equivalent fractions'], ['काड्यांचे गठ्ठे (10 चा गठ्ठा)|Bundles of sticks', 'दशक-एकक, स्थानिक किंमत|tens and ones, place value'], ['संख्यारेषा|Number line', 'बेरीज-वजाबाकी, ऋण संख्या, क्रम|addition, subtraction, negative numbers, order'],
+    ['डीन्स ठोकळे|Dienes blocks', 'एकक-दशक-शतक-हजार ठोकळ्यांनी स्थानिक किंमत|place value with unit, ten, hundred, thousand blocks'], ['घड्याळाची प्रतिकृती|Model clock', 'वेळ वाचणे|reading time'], ['आलेख कागद|Graph paper', 'स्तंभालेख, क्षेत्रफळ मोजणे|bar graphs, counting area']]);
+  cat('gobj', r => [`"${r}" — हे कोणते उद्दिष्ट/क्षमता दर्शवते?`, `"${r}" — which objective does this show?`], l => [`"${l}" चे उदाहरण कोणते?`, `Which is an example of "${l}"?`], null, ['उद्दिष्ट|Objective', 'वर्तनबदल|Behaviour']);
+  GR('ga_ped', 'gobj', [['ज्ञान|Knowledge', ['सूत्र आठवून सांगतो|recalls a formula', 'त्रिकोणाची व्याख्या सांगतो|states the definition of a triangle']], ['आकलन|Understanding', ['दोन आकृत्यांमधील फरक स्पष्ट करतो|explains the difference between two figures', 'उदाहरणाचे स्वतःच्या शब्दांत स्पष्टीकरण देतो|explains a sum in own words']],
+    ['उपयोजन|Application', ['दुकानातील बिलाचा हिशेब करतो|works out a shop bill', 'आलेखातील माहितीचा अर्थ लावतो|interprets data in a graph']], ['कौशल्य|Skill', ['दिलेल्या मापानुसार आकृती काढतो|draws a figure to given measures', 'कंपासने अचूक वर्तुळ काढतो|draws an accurate circle with compasses']]]);
+  SEQ.ga_ped = [['गणित अध्ययनाच्या पायऱ्यांचा (ब्रूनर)|stages of learning maths (Bruner)', ['मूर्त — वस्तू हाताळणे|concrete — handling objects', 'अर्धमूर्त — चित्रे, आकृत्या|semi-concrete — pictures', 'अमूर्त — अंक, चिन्हे|abstract — numbers, symbols']],
+    ['समस्या सोडवण्याच्या पायऱ्यांचा (पोल्या)|steps of problem solving (Polya)', ['समस्या समजून घेणे|understand the problem', 'योजना ठरवणे|make a plan', 'योजना अमलात आणणे|carry out the plan', 'उत्तर पडताळणे|look back and check']]];
+  TF.push(['ga_ped', 'प्राथमिक गणित अध्यापनाबाबत|about teaching maths at the primary level',
+    ['मूर्त वस्तूंपासून सुरुवात करून अमूर्त चिन्हांकडे जावे|go from concrete objects to abstract symbols', 'मुलांच्या चुका त्यांच्या विचारपद्धतीची माहिती देतात|children\'s mistakes show how they think', 'गणित दैनंदिन व्यवहाराशी जोडावे|link maths with daily life', 'आकृतिबंध (pattern) ओळखणे हा गणिताचा स्वतंत्र घटक आहे|recognising patterns is a separate strand of maths', 'एका उदाहरणाचे अनेक मार्ग स्वीकारावेत|accept many ways of solving one sum'],
+    ['सूत्रे आधी पाठ करून घ्यावीत, समज नंतर|make children memorise formulas first, understanding later', 'चुकलेल्या मुलाला वर्गासमोर रागवावे|scold a child in front of the class for a mistake', 'गणितात एकच योग्य मार्ग असतो|maths has only one correct method', 'अबॅकसचा उपयोग फक्त भूमितीसाठी होतो|the abacus is used only for geometry', 'उद्गामी पद्धतीत आधी नियम दिला जातो|the inductive method gives the rule first']]);
+  SPLIT.push(['ga_ped', ['उद्गामी पद्धत|Inductive method', 'अवगामी पद्धत|Deductive method'], ['उदाहरणांवरून नियम शोधतात|find the rule from examples', 'ज्ञाताकडून अज्ञाताकडे|from known to unknown', 'वेळ जास्त लागतो पण समज पक्की|slower but understanding is firm', 'प्राथमिक स्तराला योग्य|suits the primary level'], ['नियम आधी, उदाहरणे नंतर|rule first, examples later', 'सूत्राचा उपयोग शिकवतात|teach the use of a formula', 'जलद, सरावासाठी योग्य|quick, suits practice', 'घोकंपट्टीचा धोका|risk of rote learning']]);
+  // गणितातील खरे-खोटे (धड्यानुसार)
+  TF.push(['ga_div', 'संख्यांबाबत|about numbers', ['2 ही एकमेव सम मूळ संख्या आहे|2 is the only even prime', 'दोन क्रमवार संख्या नेहमी सहमूळ असतात|two consecutive numbers are always co-prime', 'सहमूळ संख्या स्वतः मूळ असाव्याच असे नाही (8, 15)|co-prime numbers need not be prime (8, 15)', 'सामाईक विभाजकांची संख्या = मसाविच्या विभाजकांची संख्या|the number of common factors = the number of factors of the HCF'],
+    ['1 ही मूळ संख्या आहे|1 is a prime number', 'सर्व विषम संख्या मूळ असतात|all odd numbers are prime', 'दोन मूळ संख्यांची बेरीज नेहमी मूळ असते|the sum of two primes is always prime', '9 ही मूळ संख्या आहे|9 is a prime number']]);
+  TF.push(['ga_geo', 'चौकोन व कोनांबाबत|about quadrilaterals and angles', ['प्रत्येक चौरस हा आयत आहे|every square is a rectangle', 'आयताचे कर्ण समान असतात|the diagonals of a rectangle are equal', 'समभुज चौकोनाचे कर्ण परस्परांना काटकोनात दुभागतात|the diagonals of a rhombus bisect at right angles', 'त्रिकोणाच्या दोन बाजूंची बेरीज तिसऱ्या बाजूपेक्षा मोठी असते|any two sides of a triangle add up to more than the third'],
+    ['प्रत्येक आयत हा चौरस आहे|every rectangle is a square', 'समांतरभुज चौकोनाचे कर्ण समान असतात|the diagonals of a parallelogram are equal', 'दोन लघुकोनांची बेरीज नेहमी लघुकोन असते|two acute angles always add to an acute angle', 'समांतर रेषांना छेदिका छेदल्यास संगतकोनांच्या 2 जोड्या होतात|a transversal on parallel lines makes 2 pairs of corresponding angles']]);
+  TF.push(['ga_frac', 'अपूर्णांक व दशांशांबाबत|about fractions and decimals', ['अंश सारखा असल्यास लहान छेदाचा अपूर्णांक मोठा|with the same numerator, the smaller denominator is bigger', '0.5 = 1/2 = 50%|0.5 = 1/2 = 50%', 'दोन अपूर्णांकांच्या दरम्यान अनंत अपूर्णांक असतात|there are endless fractions between any two'],
+    ['छेद मोठा तितका अपूर्णांक मोठा|the bigger the denominator, the bigger the fraction', '0.25 > 0.3 कारण 25 > 3|0.25 > 0.3 because 25 > 3', 'अपूर्णांकांची बेरीज करताना छेदांचीही बेरीज करतात|add the denominators too when adding fractions']]);
+  TF.push(['ga_meas', 'मापन व वेळेबाबत|about measures and time', ['2.15 तास = 2 तास 9 मिनिटे|2.15 hours = 2 h 9 min', 'लीप वर्षात फेब्रुवारीत 29 दिवस|February has 29 days in a leap year', 'सव्वा पाच किमी = 5250 मी|5¼ km = 5250 m', '1 हेक्टोमीटर = 100 मीटर|1 hectometre = 100 metres'],
+    ['2.15 तास = 2 तास 15 मिनिटे|2.15 hours = 2 h 15 min', 'पावणे आठ = 8 वाजून 15 मिनिटे|paawne aath = 8:15', '1 डेकामीटर = 100 मीटर|1 decametre = 100 metres', 'साधारण वर्षात 53 आठवडे असतात|an ordinary year has 53 weeks']]);
+
+  // ── TET चे संगणकी प्रकार ──
+  const nf = n => Number(n).toLocaleString('en-IN');
+  const G = (R, mr, en, a, wrong, steps) => q4(R, LNG(mr, en), String(a), wrong.map(String), steps.map(L2));
+  const gcd2 = (a, b) => b ? gcd2(b, a % b) : a, lcm2 = (a, b) => a / gcd2(a, b) * b;
+  const ndiv = n => { let c = 0; for (let i = 1; i <= n; i++) if (n % i === 0) c++; return c; };
+  const isP = n => { if (n < 2) return false; for (let i = 2; i * i <= n; i++) if (n % i === 0) return false; return true; };
+  const Tn = k => k * (k + 1) / 2;
+  const MRN = ['', 'एक', 'दोन', 'तीन', 'चार', 'पाच', 'सहा', 'सात', 'आठ', 'नऊ', 'दहा', 'अकरा', 'बारा'];
+  const ENN = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
+  const hWord = (q, dur) => {   // q = quarter-hours; dur: "पावणेसात तास" style, else clock time
+    const h = Math.floor(q / 4), r = q % 4, H = dur ? h : ((h + 11) % 12) + 1, H1 = dur ? h + 1 : (h % 12) + 1;
+    if (r === 0) return [dur ? `${MRN[H]} तास` : `${MRN[H]} वाजता`, dur ? `${ENN[H]} hrs.` : `${ENN[H]} o'clock`];
+    if (r === 2 && H === 1) return [dur ? 'दीड तास' : 'दीड वाजता', dur ? 'one and a half hrs.' : 'half past one'];
+    if (r === 2 && H === 2) return [dur ? 'अडीच तास' : 'अडीच वाजता', dur ? 'two and a half hrs.' : 'half past two'];
+    if (r === 1) return [`सव्वा${MRN[H]}${dur ? ' तास' : ''}`, dur ? `quarter past ${ENN[H]} hrs.` : `quarter past ${ENN[H]}`];
+    if (r === 2) return [`साडे${MRN[H]}${dur ? ' तास' : ''}`, dur ? `${ENN[H]} and a half hrs.` : `half past ${ENN[H]}`];
+    return [`पावणे${MRN[H1]}${dur ? ' तास' : ''}`, dur ? `quarter to ${ENN[H1]} hrs.` : `quarter to ${ENN[H1]}`];
+  };
+  const DAYS = [['रविवार', 'Sunday'], ['सोमवार', 'Monday'], ['मंगळवार', 'Tuesday'], ['बुधवार', 'Wednesday'], ['गुरुवार', 'Thursday'], ['शुक्रवार', 'Friday'], ['शनिवार', 'Saturday']];
+  const dW = i => LNG(...DAYS[((i % 7) + 7) % 7]);
+  const GA = {};
+  GA.ga_tri = ['त्रिकोणी संख्या|Triangular numbers', R => {
+    const k0 = R.ri(1, 6), s = Tn(k0);
+    if (R.r() < 0.5) { const n = R.ri(4, 7), t = Tn(k0 + n - 1);
+      return G(R, `${s} ही पहिली त्रिकोणी संख्या मानली तर क्रमागत ${n} व्या क्रमांकावर येणाऱ्या त्रिकोणी संख्येचा वर्ग किती?`, `If ${s} is taken as the first triangular number, what is the square of the ${n}th consecutive triangular number?`, t * t, [Tn(k0 + n) ** 2, Tn(k0 + n - 2) ** 2, t * 2, (t + 1) ** 2],
+        [`त्रिकोणी संख्या: 1, 3, 6, 10, 15, 21, 28, 36 … (फरक 2, 3, 4, …)|triangular numbers: 1, 3, 6, 10, 15, 21, 28, 36 … (gaps 2, 3, 4 …)`, `${s} पासून ${n} वी = ${t}|${n}th from ${s} = ${t}`, `${t}² = ${t * t}`]); }
+    const n = R.ri(5, 9), b = k0 + n;
+    return G(R, `${s} या त्रिकोणी संख्येनंतर क्रमाने येणाऱ्या ${n} व्या त्रिकोणी संख्येचा पाया किती?`, `What is the base of the ${n}th triangular number after ${s}?`, b, [b - 1, b + 1, n, Tn(b) % 100 || b + 2],
+      [`${s} = ${k0} × ${k0 + 1} ÷ 2 → ${k0} वी त्रिकोणी (पाया ${k0})|${s} is the ${k0}th (base ${k0})`, `⚡ पाया = क्रमांक → ${k0} + ${n} = ${b}|⚡ base = position → ${b}`]); }];
+  GA.ga_sum = ['बेरीज: 1 ते n, सम-विषम|Sums: 1 to n, even and odd', R => {
+    const v = R.ri(0, 2);
+    if (v === 0) { const n = R.pick([20, 25, 30, 40, 50, 60, 75, 80, 100]), a = Tn(n);
+      return G(R, `1 ते ${n} पर्यंतच्या संख्यांची बेरीज किती?`, `What is the sum of the numbers from 1 to ${n}?`, a, [a - 10, a + n, n * n, a - n], [`⚡ n(n + 1) ÷ 2 = ${n} × ${n + 1} ÷ 2 = ${a}`]); }
+    if (v === 1) { const ev = R.r() < 0.5, a = ev ? 2430 : 2475;
+      return G(R, `दोन अंकी ${ev ? 'सम' : 'विषम'} संख्यांची बेरीज किती?`, `What is the sum of all two-digit ${ev ? 'even' : 'odd'} numbers?`, a, [ev ? 2475 : 2430, 2500, 4905, a + 45], [`${ev ? '10, 12 … 98' : '11, 13 … 99'} → 45 संख्या|45 numbers`, `⚡ संख्या × (पहिली + शेवटची) ÷ 2 = 45 × ${ev ? 108 : 110} ÷ 2 = ${a}|⚡ count × (first + last) ÷ 2`]); }
+    const a = 2 * R.ri(5, 20) + 1, b = a + 2 * R.ri(15, 40) + 1, c = (b - a + 1) / 2;
+    return G(R, `${a} ते ${b} या संख्यांमधील सम संख्या आणि विषम संख्या यांच्या बेरजेतील फरक किती?`, `What is the difference between the sum of even and the sum of odd numbers from ${a} to ${b}?`, c, [c + 1, c - 1, 2 * c, c + 2],
+      [`विषम ${a} पासून, सम ${b} पर्यंत → दोन्ही ${c} संख्या|${c} of each`, `⚡ जोड्या (${a + 1} − ${a}), (${a + 3} − ${a + 2}) … प्रत्येकी 1 → ${c}|⚡ each pair differs by 1 → ${c}`]); }];
+  GA.ga_digits = ['दिलेल्या अंकांपासून संख्या (पुनरावृत्ती, मोजणी)|Numbers from given digits', R => {
+    const ds = R.shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9]).slice(0, 3).concat([0]);
+    if (R.r() < 0.5) { const s = [...ds].sort((x, y) => y - x), big = +[s[0], ...s].join(''), nz = s.filter(d => d).sort((x, y) => x - y), small = +[nz[0], 0, 0, ...nz.slice(1)].join(''), a = big - small;
+      const noRep = +s.join('') - +[nz[0], 0, ...nz.slice(1)].join('');
+      return G(R, `${ds.join(', ')} हे सर्व अंक वापरून तयार होणाऱ्या मोठ्यात मोठ्या पाच अंकी व लहानात लहान पाच अंकी संख्येतील फरक किती?`, `What is the difference between the greatest and the smallest five-digit numbers formed by using all the digits ${ds.join(', ')}?`, a, [a - 300, a + 1000, noRep, a - 2000],
+        [`चार अंकांतून पाच अंकी → एक अंक दोनदा|one digit repeats`, `मोठी: मोठा अंक दोनदा → ${big} · लहान: 0 दोनदा → ${small}|greatest ${big} · smallest ${small}`, `${big} − ${small} = ${a}`]); }
+    let ev = 0; const perm = (arr, cur) => { if (!arr.length) { if (cur[0] !== 0 && cur[3] % 2 === 0) ev++; return; } arr.forEach((d, i) => perm(arr.filter((_, j) => j !== i), [...cur, d])); }; perm(ds, []);
+    return G(R, `${ds.join(', ')} यातील प्रत्येक अंक एकेकदाच वापरून चार अंकी जास्तीत जास्त किती सम संख्या तयार होतील?`, `Using each of ${ds.join(', ')} once, how many four-digit even numbers can be made?`, ev, [24, 18, ev + 2, 12, ev - 2].filter(x => x > 0),
+      [`शेवटी 0: 3 × 2 × 1 = 6|ending in 0: 6`, `शेवटी दुसरा सम अंक: पहिली जागा 0 नाही → 2 × 2 × 1 = 4 प्रत्येकी|ending in another even digit: 4 each`, `एकूण ${ev}|total ${ev}`]); }];
+  GA.ga_place = ['दशांशात एकाच अंकाच्या स्थानिक किंमतींचे गुणोत्तर|Ratio of place values in a decimal', R => {
+    const d = R.ri(2, 9), sup = ['⁰', '¹', '²', '³', '⁴', '⁵'], oth = () => { let x; do { x = R.ri(0, 9); } while (x === d); return x; };
+    const lp = R.ri(0, 1), rp = R.ri(1, 3), gap = lp + rp; if (gap < 2) return null;
+    const ip = lp ? `${d}${oth()}` : `${R.ri(1, 9) === d ? oth() || 1 : oth() || 1}${d}`, fp = [1, 2, 3].map(i => i === rp ? d : oth()).join(''), s2 = `${ip}.${fp}`;
+    if (ip.split('').filter(c => c === String(d)).length !== 1) return null;
+    const a = `10⁻${sup[gap]}`;
+    return G(R, `${s2} या संख्येतील उजवीकडील '${d}' ची स्थानिक किंमत डावीकडील '${d}' च्या स्थानिक किंमतीच्या किती पट आहे?`, `In ${s2}, the place value of the right '${d}' is how many times that of the left '${d}'?`, a, [`10${sup[gap]}`, `10⁻${sup[gap - 1]}`, `10${sup[gap - 1]}`, `10⁻${sup[gap + 1]}`],
+      [`डावा ${d} = ${d} × ${10 ** lp} · उजवा ${d} = ${d} × ${(10 ** -rp).toFixed(rp)}|left ${d} × ${10 ** lp} · right ${d} × ${(10 ** -rp).toFixed(rp)}`, `⚡ घात = −(${lp} + ${rp}) = −${gap} (उजवा लहान → ऋण घात)|⚡ power = −${gap} (right one is smaller)`]); }];
+  GA.ga_roman = ['रोमन अंकांची क्रिया|Operations on Roman numerals', R => {
+    const V = [['I', 1], ['V', 5], ['X', 10], ['XX', 20], ['XXV', 25], ['XL', 40], ['L', 50], ['LXX', 70], ['XC', 90], ['C', 100], ['CD', 400], ['D', 500], ['M', 1000]], T = { 5: 'V', 10: 'X', 50: 'L', 100: 'C', 500: 'D', 1000: 'M' };
+    const ops = [['+', 'अधिक', 'plus', (a, b) => a + b], ['−', 'वजा', 'minus', (a, b) => a - b], ['×', 'गुणिले', 'times', (a, b) => a * b], ['÷', 'भागिले', 'divided by', (a, b) => a / b]];
+    for (let t = 0; t < 60; t++) { const [x, xv] = R.pick(V), [y, yv] = R.pick(V), [z, zv] = R.pick(V), o1 = R.pick(ops), o2 = R.pick(ops), v1 = o1[3](xv, yv); if (v1 <= 0 || v1 !== Math.round(v1)) continue; const v = o2[3](v1, zv); if (!T[v]) continue;
+      const a = T[v]; return G(R, `(${x} ${o1[1]} ${y}) ${o2[1]} ${z} = ? (रोमन अंक)`, `(${x} ${o1[2]} ${y}) ${o2[2]} ${z} = ? (Roman numerals)`, a, Object.values(T).filter(w => w !== a),
+        [`${x} = ${xv}, ${y} = ${yv}, ${z} = ${zv}`, `(${xv} ${o1[0]} ${yv}) ${o2[0]} ${zv} = ${v} = ${a}`, '⚡ I 1 · V 5 · X 10 · L 50 · C 100 · D 500 · M 1000; लहान आधी आला तर वजा (IX = 9, CD = 400)|⚡ a smaller one before means subtract']); }
+    return null; }];
+  GA.ga_unit = ['घाताचा एकक अंक|Units digit of a power', R => {
+    const b = R.pick([2, 3, 7, 8, 12, 13, 17, 92, 23, 37, 48]), n = R.ri(21, 99), u = b % 10, cyc = []; let x = u; do { cyc.push(x); x = x * u % 10; } while (x !== u && cyc.length < 5);
+    const a = cyc[(n - 1) % cyc.length];
+    return G(R, `${b} ही संख्या ${n} वेळा घेऊन गुणाकार केल्यास गुणाकाराच्या एकक स्थानी कोणता अंक असेल?`, `If ${b} is multiplied by itself ${n} times, what is the units digit of the product?`, a, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].filter(d => d !== a && cyc.includes(d)).concat([5, 0, 1].filter(d => d !== a)),
+      [`एकक अंकाचे चक्र: ${cyc.join(', ')} (दर ${cyc.length})|units cycle ${cyc.join(', ')}`, `${n} ÷ ${cyc.length} = बाकी ${n % cyc.length || cyc.length} → ${a}|remainder → ${a}`]); }];
+  GA.ga_contrib = ['वर्गणी: जितकी मुले तितके रुपये|Each gives as many rupees as members', R => {
+    const n = R.ri(21, 45), t = R.ri(100, 400), tot = n * n + t;
+    return G(R, `वर्गातील मुलांच्या संख्येइतकी रक्कम प्रत्येकाने गोळा केली. त्यात वर्गशिक्षकांनी ₹ ${t} भर घालून ${tot} रुपयांची रक्कम मदतनिधीला दिली, तर वर्गातील एकूण मुले किती?`, `Each pupil gave as many rupees as there are pupils. The teacher added ₹ ${t} and ₹ ${tot} was given. How many pupils are there?`, n, [n + 2, n - 2, n + 4, n - 4],
+      [`मुलांचे पैसे = ${tot} − ${t} = ${n * n}|pupils gave ${n * n}`, `n × n = ${n * n} → n = ${n}`, '⚡ एकक अंकावरून वर्गमूळ ओळखा|⚡ guess the root from the units digit']); }];
+  GA.ga_cfac = ['सामाईक विभाजक / समान वाटपाचे प्रकार|Common factors, ways to share', R => {
+    if (R.r() < 0.5) { const g = R.pick([12, 18, 24, 30, 36, 48, 60]), m = R.shuffle([2, 3, 4, 5, 7]).filter(k => true), p = m[0], q = m.find(k => gcd2(k, p) === 1 && k !== p), a = g * p, b = g * q, c = ndiv(g);
+      return G(R, `${a} आणि ${b} यांचे सामाईक विभाजक किती आहेत?`, `How many common factors do ${a} and ${b} have?`, c, [g, c + 2, c - 2, ndiv(a)], [`⚡ सामाईक विभाजक = मसाविचे विभाजक|⚡ common factors = factors of the HCF`, `मसावि = ${g} → विभाजक ${c}|HCF ${g} → ${c} factors`]); }
+    const N = R.pick([24, 36, 48, 56, 60, 72, 84, 90, 96, 100]), c = ndiv(N);
+    return G(R, `${N} वस्तू समान वाटायच्या असतील, तर किती प्रकारे वाटता येतील?`, `In how many ways can ${N} objects be shared equally?`, c, [c - 2, c + 2, c - 1, c + 1], [`प्रकार = ${N} चे विभाजक|ways = factors of ${N}`, `⚡ अवयव पाडा: घातांना 1 मिळवून गुणाकार → ${c}|⚡ prime powers + 1, multiplied → ${c}`]); }];
+  GA.ga_coprime = ['सहमूळ जोडी ओळखा|Co-prime pairs', R => {
+    const mk = co => { for (let t = 0; t < 50; t++) { const a = R.ri(90, 400), b = R.ri(90, 400); if (a === b) continue; const g = gcd2(a, b); if (co ? g === 1 : (g > 2 && g < 20 && a % 2 && b % 2)) return `${a} व ${b}`; } return null; };
+    if (R.r() < 0.6) { const bad = mk(false), good = [mk(true), mk(true), mk(true)]; if (!bad || good.some(x => !x)) return null;
+      return G(R, 'खालीलपैकी सहमूळ संख्या नसलेली जोडी कोणती?', 'Which pair of numbers is NOT co-prime?', S.lang === 'en' ? bad.replace(' व ', ' and ') : bad, good.map(g => S.lang === 'en' ? g.replace(' व ', ' and ') : g),
+        ['सहमूळ = 1 शिवाय सामाईक विभाजक नाही|co-prime = no common factor but 1', '⚡ विषम जोड्यांत 3 (अंकबेरीज), 5, 7, 11 तपासा|⚡ test 3, 5, 7, 11 on odd pairs']); }
+    const n = R.ri(2, 4), pairs = R.shuffle([...Array(n)].map(() => mk(true)).concat([...Array(5 - n)].map(() => mk(false)))); if (pairs.some(x => !x)) return null;
+    const W = ['', 'एक', 'दोन', 'तीन', 'चार', 'पाच'], WE = ['', 'one', 'two', 'three', 'four', 'five'];
+    return G(R, `(${pairs.join('), (')}) यांपैकी सहमूळ संख्यांच्या जोड्या किती?`, `Of (${pairs.join('), (').replace(/ व /g, ' and ')}), how many pairs are co-prime?`, LNG(W[n], WE[n]), [1, 2, 3, 4, 5].filter(k => k !== n).map(k => LNG(W[k], WE[k])), ['प्रत्येक जोडीचा मसावि तपासा: 1 असेल तर सहमूळ|check each HCF: 1 means co-prime']); }];
+  GA.ga_blank = ['रिकाम्या जागी समान अंक (विभाज्यता)|Missing equal digit (divisibility)', R => {
+    const k = R.pick([3, 9, 12]);
+    for (let t = 0; t < 40; t++) { const p = [R.ri(1, 9), R.ri(0, 9), R.ri(0, 9), R.ri(0, 9)], mkN = d => +`${p[0]}${p[1]}${d}${p[2]}${d}${p[3]}`, ok = [...Array(10).keys()].filter(d => mkN(d) % k === 0); if (!ok.length) continue;
+      const a = R.pick(ok), wrong = [...Array(10).keys()].filter(d => !ok.includes(d)); if (wrong.length < 3) continue;
+      return G(R, `${p[0]}${p[1]} □ ${p[2]} □ ${p[3]} या सहा अंकी संख्येला ${k} ने पूर्ण भाग जाण्यासाठी □ च्या जागी असलेला समान अंक कोणता?`, `For the six-digit number ${p[0]}${p[1]} □ ${p[2]} □ ${p[3]} to be divisible by ${k}, which equal digit goes in □?`, a, wrong,
+        [k === 12 ? '12 = 3 × 4: शेवटचे दोन अंक 4 ने व अंकबेरीज 3 ने|12 = 3 × 4: last two digits by 4, digit sum by 3' : `अंकबेरीज ${k} ने भाज्य हवी|digit sum divisible by ${k}`, `□ = ${a} → ${mkN(a)} ✓`]); }
+    return null; }];
+  GA.ga_prime = ['समान वाटप न होणारी संख्या (मूळ संख्या)|The number that cannot be shared (prime)', R => {
+    const ps = []; for (let n = 1001; n < 4000; n += 2) if (isP(n)) ps.push(n); const p = R.pick(ps); const cs = []; for (let t = 0; t < 80 && cs.length < 3; t++) { const c = p + 2 * R.ri(-60, 60); if (c > 1000 && !isP(c) && c % 5 && c % 3 && !cs.includes(c)) cs.push(c); }
+    if (cs.length < 3) return null;
+    return G(R, 'खालील पर्यायात दर्शविलेल्या संख्येइतक्या वस्तू काही मुलांना समान वाटायच्या असतील, तर कोणत्या वस्तूंचे समान वाटप होणार नाही?', 'Which number of objects can NOT be shared equally among some children?', p, cs,
+      ['समान वाटप होत नाही = मूळ संख्या|cannot be shared = prime', `इतर: ${cs.map(c => { for (let i = 7; i * i <= c; i++) if (c % i === 0) return `${c} = ${i} × ${c / i}`; return c; }).join(' · ')}|the others factorise`, '⚡ 3, 7, 11, 13 ने तपासा|⚡ test 3, 7, 11, 13']); }];
+  GA.ga_idSimp = ['सरलीकरण: (a + b)(a − b) व सामाईक अवयव|Simplify with a² − b² and common factors', R => {
+    const a = R.ri(25, 90) / 10, b = R.ri(10, Math.floor(a * 10) - 3) / 10, f = x => +x.toFixed(2);
+    if (R.r() < 0.5) return G(R, `[(${a} × ${a}) − (${b} × ${b})] ÷ [(${a} + ${b}) × (${a} − ${b})] = किती?`, `[(${a} × ${a}) − (${b} × ${b})] ÷ [(${a} + ${b}) × (${a} − ${b})] = ?`, 1, [0, f(a - b), f(a + b), 2], ['⚡ a² − b² = (a + b)(a − b) → अंश = छेद|⚡ top = bottom', 'उत्तर 1']);
+    const s = R.ri(40, 99), d = R.ri(3, 15) * 2 - (s % 2 ? 1 : 0), x = (s + d) / 2, y = (s - d) / 2; if (x !== Math.round(x) || y <= 0) return null;
+    return G(R, `दोन संख्यांच्या बेरजेचा वर्ग ${s * s} असून त्याच दोन संख्यांचा गुणाकार ${x * y} आहे, तर त्या संख्यांतील फरक किती?`, `The square of the sum of two numbers is ${s * s} and their product is ${x * y}. What is their difference?`, d, [d + 2, d * 2, s - d, d + 9],
+      ['⚡ (a − b)² = (a + b)² − 4ab|⚡ (a − b)² = (a + b)² − 4ab', `${s * s} − ${4 * x * y} = ${d * d} → ${d}`]); }];
+  GA.ga_sqrt = ['वर्गमूळ-दशांश सरलीकरण|Square roots with decimals', R => {
+    const p = R.pick([[25, 625], [15, 225], [35, 1225], [45, 2025]]), q = R.pick([[0.8, 0.64], [0.9, 0.81], [0.7, 0.49], [1.2, 1.44]]), r = R.pick([[32, 1024], [24, 576], [36, 1296]]), s = R.pick([[10, 100], [20, 400]]), t = R.pick([[16, 256], [8, 64], [12, 144]]);
+    const a1 = R.ri(p[1] + 50, p[1] + 400), q1 = +(q[1] - R.ri(1, Math.round(q[1] * 50)) / 100).toFixed(2), v = p[0] * q[0] * r[0] / (s[0] * t[0]); if (q1 <= 0 || Math.abs(v * 100 - Math.round(v * 100)) > 1e-9) return null;
+    const val = +v.toFixed(2);
+    return G(R, `[√(${a1} − ${a1 - p[1]}) × √(${q1} + ${+(q[1] - q1).toFixed(2)}) × √${r[1]}] ÷ [√${s[1]} × √${t[1]}] = किती?`, `[√(${a1} − ${a1 - p[1]}) × √(${q1} + ${+(q[1] - q1).toFixed(2)}) × √${r[1]}] ÷ [√${s[1]} × √${t[1]}] = ?`, val, [+(val * 10).toFixed(2), +(val / 10).toFixed(3), +(val * 100).toFixed(1), +(val + 1).toFixed(2)],
+      [`आधी कंस: √${p[1]} = ${p[0]}, √${q[1]} = ${q[0]}, √${r[1]} = ${r[0]}|brackets first`, `अंश ${+(p[0] * q[0] * r[0]).toFixed(2)} ÷ छेद ${s[0] * t[0]} = ${val}|top ÷ bottom`, '⚡ दशांशाचे वर्गमूळ: दशांशानंतरचे अंक निम्मे (√0.64 = 0.8)|⚡ √0.64 = 0.8']); }];
+  GA.ga_fracLeft = ['अपूर्णांक: वाचलेली/उरलेली पाने|Fraction read, pages left', R => {
+    const b = R.pick([5, 7, 8, 9, 11, 12]), a = R.ri(1, b - 1), t = R.ri(6, 30); if (gcd2(a, b) !== 1) return null; const left = (b - a) * t, tot = b * t;
+    return G(R, `एका पुस्तकाची ${a}/${b} पाने वाचली तेव्हा ${left} पाने वाचायची शिल्लक राहिली, तर त्या पुस्तकात एकूण किती पाने असतील?`, `${left} pages remain to read when ${a}/${b} of a book is read. How many pages are there?`, tot, [a * t, left + a * t + t, tot - t, left * 2],
+      [`उरलेला भाग = 1 − ${a}/${b} = ${b - a}/${b}|part left = ${b - a}/${b}`, `${b - a}/${b} = ${left} → 1/${b} = ${t} → एकूण ${tot}|1/${b} = ${t} → ${tot}`]); }];
+  GA.ga_fracShare = ['अपूर्णांक व दशांश: दोघांतील फरकावरून रक्कम|Shares as fraction/decimal, from the difference', R => {
+    const [x, y, xs, ys] = R.pick([[0.6, 0.4, '0.6', '2/5'], [0.7, 0.3, '0.7', '3/10'], [0.75, 0.25, '3/4', '0.25'], [0.65, 0.35, '0.65', '7/20']]), T = 100 * R.ri(10, 60), dif = Math.round((x - y) * T), A = Math.round(x * T);
+    return G(R, `एकूण रकमेपैकी 'A' कडे ${xs} पट आणि 'B' कडे ${ys} पट रक्कम आहे. 'B' पेक्षा 'A' कडे ${dif} रुपये जास्त आहेत, तर 'A' कडील रक्कम किती रुपये?`, `Of a total, A has ${xs} and B has ${ys}. A has ₹ ${dif} more than B. How much does A have?`, A, [T, Math.round(y * T), A + dif, dif * 2],
+      [`फरक = ${+(x - y).toFixed(2)} भाग = ${dif} → एकूण ${T}|difference ${+(x - y).toFixed(2)} = ${dif} → total ${T}`, `A = ${x} × ${T} = ${A} (⚠ एकूण ${T} हा सापळा)|A = ${A}`]); }];
+  GA.ga_fracBetween = ['दोन अपूर्णांकांदरम्यानची संख्या|Fraction lying between two fractions', R => {
+    const lo = R.pick([[2, 7], [1, 4], [1, 3], [2, 9]]), hi = R.pick([[3, 5], [2, 3], [5, 8], [4, 7]]), L = lo[0] / lo[1], H = hi[0] / hi[1]; if (L >= H - 0.15) return null;
+    const pool = [[5, 9], [4, 11], [3, 4], [2, 3], [5, 6], [1, 2], [3, 7], [4, 9], [1, 5], [7, 8], [3, 10], [6, 11]].filter(([a, b]) => a / b !== L && a / b !== H), inn = pool.filter(([a, b]) => a / b > L && a / b < H), out = pool.filter(([a, b]) => a / b < L || a / b > H);
+    if (inn.length < 2 || out.length < 2) return null; const two = R.shuffle(inn).slice(0, 2), best = two[0][0] / two[0][1] > two[1][0] / two[1][1] ? two[0] : two[1], oth = R.shuffle(out).slice(0, 2), f = ([a, b]) => `${a}/${b}`;
+    return G(R, `${f(lo)} व ${f(hi)} या दोन संख्यांच्या दरम्यानची सर्वात मोठी संख्या खालील पर्यायांपैकी कोणती?`, `Which is the greatest number between ${f(lo)} and ${f(hi)}?`, f(best), [f(two[0] === best ? two[1] : two[0]), ...oth.map(f)],
+      [`दशांशात: ${L.toFixed(2)} ते ${H.toFixed(2)}|in decimals ${L.toFixed(2)} to ${H.toFixed(2)}`, '⚡ आधी बाहेरचे पर्याय काढून टाका, मग आतले तुलना करा|⚡ strike out those outside, then compare']); }];
+  GA.ga_hcf = ['समान गठ्ठे: मसावि|Equal bundles: HCF', R => {
+    const g = R.pick([12, 14, 15, 18, 21, 24, 27]), m = R.shuffle([5, 6, 7, 8, 9, 11, 12, 13]).slice(0, 3); let h = 0; m.forEach(x => h = gcd2(h, x)); if (h !== 1) return null; const n = m.map(x => x * g);
+    return G(R, `तीन पेट्यांमध्ये अनुक्रमे ${n.join(', ')} वह्या आहेत. त्या वह्यांचे समान वह्या असलेले गठ्ठे करायचे असल्यास प्रत्येक गठ्ठ्यात जास्तीत जास्त किती वह्या घ्याव्यात?`, `Three boxes have ${n.join(', ')} notebooks. What is the largest equal bundle that can be made?`, g, [g / 3 === Math.round(g / 3) ? g / 3 : g + 3, g * 2, g - 1, 3, 6].filter(x => x !== g),
+      ['"जास्तीत जास्त समान" → मसावि; "कमीत कमी, सर्वांना पुरेल" → लसावि|"largest equal" → HCF; "smallest common" → LCM', `मसावि = ${g}`]); }];
+  GA.ga_lcmRem = ['लसावि: प्रत्येक वेळी तीच बाकी / तितकेच कमी|LCM with the same remainder or shortfall', R => {
+    const set = R.pick([[15, 11, 12], [28, 12, 16], [6, 8, 10], [9, 12, 15], [10, 12, 18]]), L = set.reduce(lcm2), short = R.r() < 0.4, r = R.ri(2, Math.min(...set) - 1), k = R.ri(2, 5), a = short ? L * k - r : L * k + r;
+    const w = [L * k, short ? L * k + r : L * k - r, L * (k + 1) + r + 1, a + 2 * r + 1].filter(x => x !== a && x > 0);
+    return G(R, short ? `काही पेट्यांत समान संख्येत पुस्तके ठेवायची आहेत. प्रत्येक पेटीत ${set.join(' किंवा ')} पुस्तके ठेवली. प्रत्येक वेळी शेवटच्या पेटीत ${r} पुस्तके कमी पडतात, तर पुस्तकांची एकूण संख्या खालीलपैकी कोणती असू शकेल?` : `एका संख्येला ${set.join(', ')} यांनी भागले असता प्रत्येक वेळी बाकी ${r} उरते. तर ती संख्या खालीलपैकी कोणती असू शकेल?`,
+      short ? `Books are put in boxes of ${set.join(' or ')}. Each time the last box is ${r} short. Which can be the number of books?` : `A number leaves remainder ${r} when divided by ${set.join(', ')}. Which can it be?`, a, w,
+      [`लसावि = ${L}|LCM = ${L}`, short ? `"कमी पडतात" → लसावि × k − ${r}: ${a}|"short" → LCM × k − ${r}` : `संख्या = लसावि × k + ${r}: ${a}|number = LCM × k + ${r}`]); }];
+  GA.ga_notes = ['समान संख्येतील नोटा / नोटांचे गुणोत्तर|Equal numbers of notes, notes in a ratio', R => {
+    if (R.r() < 0.5) { const [x, y] = R.pick([[200, 500], [100, 500], [50, 200], [20, 100], [10, 50]]), n = R.ri(6, 30), T = (x + y) * n;
+      return G(R, `₹ ${nf(T)} रकमेत ₹ ${x} व ₹ ${y} किंमतीच्या समान नोटा आहेत, तर त्या रकमेत एकूण किती नोटा आहेत?`, `An amount of ₹ ${nf(T)} has equal numbers of ₹ ${x} and ₹ ${y} notes. How many notes are there in all?`, 2 * n, [n, 2 * n + 2, 3 * n, 2 * n - 4],
+        [`एक जोडी = ${x + y}|one pair = ${x + y}`, `${T} ÷ ${x + y} = ${n} जोड्या → नोटा ${2 * n} (⚠ ${n} सापळा)|${n} pairs → ${2 * n} notes`]); }
+    const [p, q] = R.pick([[4, 3], [5, 2], [3, 2], [5, 4]]), [x, y] = R.pick([[50, 20], [100, 50], [500, 100]]), k = R.ri(3, 9), T = (p * x + q * y) * k;
+    return G(R, `₹ ${nf(T)} रकमेत ₹ ${x} च्या नोटांच्या ${q}/${p} पट नोटा ₹ ${y} च्या आहेत, तर कोणत्या नोटा कितीने अधिक आहेत?`, `In ₹ ${nf(T)}, the ₹ ${y} notes are ${q}/${p} of the ₹ ${x} notes. Which notes are more, and by how many?`,
+      LNG(`₹ ${x} च्या ${(p - q) * k} ने अधिक`, `₹ ${x} notes, by ${(p - q) * k}`), [LNG(`₹ ${y} च्या ${(p - q) * k} ने अधिक`, `₹ ${y} notes, by ${(p - q) * k}`), LNG(`₹ ${x} च्या ${(p - q) * k + 1} ने अधिक`, `₹ ${x} notes, by ${(p - q) * k + 1}`), LNG(`₹ ${y} च्या ${q * k} ने अधिक`, `₹ ${y} notes, by ${q * k}`)],
+      [`एक गट: ${p} × ${x} + ${q} × ${y} = ${p * x + q * y}|a set = ${p * x + q * y}`, `${T} ÷ ${p * x + q * y} = ${k} गट → ${p * k} व ${q * k} नोटा|${k} sets → ${p * k} and ${q * k}`]); }];
+  GA.ga_chain = ['पगार/रकमांची साखळी (सव्वापट, दुप्पट)|Chain of amounts (1¼ times, double)', R => {
+    const v = R.pick([[1.25, 'सव्वापट', '1¼ times'], [1.5, 'दीडपट', '1½ times'], [0.75, 'पाऊणपट', '¾ of']]), m = R.ri(2, 4), MP = ['', '', 'दुप्पट', 'तिप्पट', 'चौपट'], C = R.ri(4, 12) * 1000, B = C / v[0], A = B / m; if (A !== Math.round(A) || B !== Math.round(B)) return null;
+    const tot = R.r() < 0.5;
+    return G(R, `सविताचे मासिक वेतन ₹ ${nf(C)} असून ते वेदिकाच्या वेतनाच्या ${v[1]} आहे. वेदिकाचे वेतन आसियाच्या वेतनाच्या ${MP[m]} आहे, तर ${tot ? 'तिघींचे एकूण वेतन' : 'सविता व आसिया यांच्या वेतनातील फरक'} किती?`, `Savita earns ₹ ${nf(C)}, which is ${v[2]} Vedika's pay. Vedika earns ${m} times Asiya's pay. What is ${tot ? 'the total pay of the three' : 'the difference between Savita and Asiya'}?`,
+      nf(tot ? C + B + A : C - A), [tot ? C + C * v[0] + C * v[0] / m : Math.abs(C - C * v[0] / m), tot ? C + B : Math.abs(C - B) || C / 2, tot ? C + B + A + 1000 : C - A + 1000].map(nf),
+      [`वेदिका = ${nf(C)} ÷ ${v[0]} = ${nf(B)} (⚠ गुणू नका, भागा)|Vedika = ${nf(B)} (divide, don't multiply)`, `आसिया = ${nf(B)} ÷ ${m} = ${nf(A)}|Asiya = ${nf(A)}`]); }];
+  GA.ga_pctMax = ['कोणत्या विषयात शेकडा जास्त/कमी|Highest or lowest percentage', R => {
+    const subs = [['मराठी', 'Marathi'], ['गणित', 'Maths'], ['विज्ञान', 'Science'], ['हिंदी', 'Hindi'], ['इंग्रजी', 'English']], outs = R.shuffle([25, 50, 75, 100, 150, 200]).slice(0, 4);
+    const ps = R.shuffle([60, 64, 68, 72, 76, 80, 84, 88, 92]).slice(0, 4), rows = outs.map((o, i) => [o * ps[i] / 100, o]); if (rows.some(([m]) => m !== Math.round(m))) return null;
+    const max = R.r() < 0.6, best = ps.indexOf(max ? Math.max(...ps) : Math.min(...ps)), S4 = R.shuffle(subs).slice(0, 4);
+    return G(R, `एका परीक्षेत ${S4.map(([m], i) => `${m}${m.endsWith('ी') ? 'त' : 'ात'} ${rows[i][1]} पैकी ${rows[i][0]}`).join(', ')} गुण मिळाले, तर कोणत्या विषयात शेकडा ${max ? 'अधिक' : 'कमी'} गुण मिळाले?`, `Marks: ${S4.map(([, e], i) => `${e} ${rows[i][0]}/${rows[i][1]}`).join(', ')}. In which subject is the percentage ${max ? 'highest' : 'lowest'}?`,
+      LNG(...S4[best]), S4.filter((_, i) => i !== best).map(s => LNG(...s)), [S4.map(([m, e], i) => `${LNG(m, e)} ${ps[i]}%`).join(' · '), '⚡ सर्वांना 100 पैकी करा; अंश सारखा असेल तर लहान छेद मोठा|⚡ turn all to out of 100']); }];
+  GA.ga_pctBase = ['"…च्या शेकडा कितीने जास्त/कमी" (पायाचा सापळा)|Per cent more/less than (the base trap)', R => {
+    const a = R.pick([60, 64, 72, 75, 80, 90]), b = R.pick([60, 64, 72, 75, 80, 90].filter(x => x !== a)), more = a > b, dif = Math.abs(a - b), p = dif / b * 100; if (Math.abs(p * 3 - Math.round(p * 3)) > 1e-9 && Math.abs(p * 2 - Math.round(p * 2)) > 1e-9) return null;
+    const fmt = x => +x.toFixed(2);
+    return G(R, `ऑक्टोबरची शेकडा उपस्थिती ${a} व ऑगस्टची ${b} आहे. ऑक्टोबरची उपस्थिती ऑगस्टच्या उपस्थितीच्या शेकडा कितीने ${more ? 'जास्त' : 'कमी'} आहे?`, `Attendance is ${a}% in October and ${b}% in August. By what per cent is October ${more ? 'more' : 'less'} than August?`, fmt(p), [dif, fmt(dif / a * 100), fmt(p + 5), fmt(100 - p)],
+      [`फरक ${dif}; "ऑगस्टच्या" → ऑगस्ट हा पाया: ${dif} ÷ ${b} × 100 = ${fmt(p)}|base = August: ${fmt(p)}`, `⚠ ${dif} (नुसता फरक) व ${fmt(dif / a * 100)} (दुसरा पाया) हे सापळे|⚠ ${dif} and ${fmt(dif / a * 100)} are traps`]); }];
+  GA.ga_dozen = ['डझनाने खरेदी, शेकड्याने विक्री|Buy by the dozen, sell by the hundred', R => {
+    const D = R.pick([25, 50, 75, 100]), p = R.ri(40, 80), s = R.ri(300, 700), C = D * p, n = D * 12, S2 = n / 100 * s, d = S2 - C; if (!d) return null;
+    const lab = x => LNG(`₹ ${Math.abs(x)} ${x > 0 ? 'नफा' : 'तोटा'}`, `₹ ${Math.abs(x)} ${x > 0 ? 'profit' : 'loss'}`);
+    return G(R, `सोनालीने ${D} डझन केळी ₹ ${p} डझन दराने खरेदी केली व ₹ ${s} शेकडा दराने विकली, तर किती रुपये नफा किंवा तोटा झाला?`, `Sonali bought ${D} dozen bananas at ₹ ${p} a dozen and sold them at ₹ ${s} a hundred. What is her profit or loss?`, lab(d), [lab(-d), lab(d + 100), lab(-(d + 100))],
+      [`खरेदी = ${D} × ${p} = ₹ ${C}; केळी ${n}|cost ₹ ${C}; ${n} bananas`, `विक्री = ${n} ÷ 100 × ${s} = ₹ ${S2}|selling ₹ ${S2}`, `⚡ आधी नग समान करा (डझन → नग)|⚡ bring both to single items first`]); }];
+  GA.ga_kTimes = ['तोट्याच्या k पट नफा → खरेदी किंमत|Profit is k times the loss → cost', R => {
+    const C = 10 * R.ri(30, 150), l = R.ri(2, 10) * 5, k = R.pick([2, 3, 1.5]), s1 = C - l, s2 = C + k * l; if (s2 !== Math.round(s2)) return null;
+    const kw = LNG({ 2: 'दुप्पट', 3: 'तिप्पट', 1.5: 'दीडपट' }[k], { 2: 'twice', 3: 'three times', 1.5: '1½ times' }[k]);
+    return G(R, `एक वस्तू ₹ ${s1} ला विकल्याने जितका तोटा होतो त्याच्या ${kw} नफा ती वस्तू ₹ ${s2} ला विकल्याने होतो, तर वस्तूची खरेदी किंमत किती?`, `Selling at ₹ ${s1} gives a loss; selling at ₹ ${s2} gives a profit ${kw} that loss. Find the cost price.`, C, [C + 10, C - 10, (s1 + s2) / 2 === C ? C + 20 : (s1 + s2) / 2, C + l],
+      [`${s2} − C = ${k}(C − ${s1}) → C = (${s2} + ${k} × ${s1}) ÷ ${k + 1} = ${C}|C = ${C}`, `⚡ पर्याय तपासा: तोटा ${l}, नफा ${k * l}|⚡ check: loss ${l}, profit ${k * l}`]); }];
+  GA.ga_nItems = ['m वस्तूंची विक्री = n वस्तूंची खरेदी|SP of m items = CP of n items', R => {
+    const [m, n] = R.pick([[12, 15], [10, 12], [20, 25], [15, 12], [12, 10], [25, 20], [8, 10], [16, 20]]), g = (n - m) / m * 100, lab = x => LNG(`शे. ${+Math.abs(x).toFixed(2)} ${x > 0 ? 'नफा' : 'तोटा'}`, `${+Math.abs(x).toFixed(2)}% ${x > 0 ? 'profit' : 'loss'}`);
+    return G(R, `${m} वस्तूंची विक्री किंमत ${n} वस्तूंच्या खरेदी किंमतीएवढी आहे, तर नफा किंवा तोटा किती?`, `The selling price of ${m} items equals the cost of ${n} items. Find the profit or loss per cent.`, lab(g), [lab(-g), lab((n - m) / n * 100 * Math.sign(g)), lab(-(n - m) / n * 100 * Math.sign(g))],
+      [`⚡ (${n} − ${m}) ÷ ${m} × 100 — छेदात विकलेल्या वस्तू (${m})|⚡ (n − m) ÷ m × 100, the sold number below`, `${n > m ? 'कमी विकल्या, जास्तीचे पैसे → नफा|fewer sold for more → profit' : 'जास्त विकल्या, कमी पैसे → तोटा|more sold for less → loss'}`]); }];
+  GA.ga_swing = ['x% तोटा → y% नफा: फरक रुपयांत|x% loss to y% gain: the rupee gap', R => {
+    const x = R.ri(2, 8), y = R.ri(2, 10), C = 100 * R.ri(10, 80), d = C * (x + y) / 100;
+    return G(R, `एक वस्तू विकल्याने ${x}% तोटा होतो. विक्री किंमत ₹ ${d} ने वाढविली असती तर ${y}% नफा झाला असता. तर वस्तूची मूळ किंमत किती?`, `A sale gives a ${x}% loss. Selling for ₹ ${d} more would give a ${y}% gain. Find the cost price.`, nf(C), [nf(C / 2), nf(C + d), nf(Math.round(d * 100 / y))],
+      [`⚡ −${x}% ते +${y}% = एकूण ${x + y}% = ₹ ${d}|⚡ the swing ${x + y}% = ₹ ${d}`, `1% = ${d / (x + y)} → 100% = ${nf(C)}`]); }];
+  GA.ga_siTot = ['सरळव्याज: एकूण रक्कम / मुदत|Simple interest: amount or years', R => {
+    const P = 10000 * R.ri(2, 20), r = R.pick([5, 6, 7, 7.5, 8, 9, 10, 12]), n = R.ri(2, 8), I = P * r * n / 100; if (I !== Math.round(I)) return null; const A = P + I, rs = r === 7.5 ? '7½' : r;
+    if (R.r() < 0.5) return G(R, `द.सा.द.शे. ${rs} दराने ₹ ${nf(P)} चे कर्ज ${n} वर्षांसाठी घेतले, तर मुदतीनंतर बँकेला एकूण किती रक्कम परत करावी?`, `A loan of ₹ ${nf(P)} is taken at ${rs}% p.a. for ${n} years. What total amount is repaid?`, `₹ ${nf(A)}`, [`₹ ${nf(I)}`, `₹ ${nf(A + P * r / 100)}`, `₹ ${nf(P + I / 10)}`],
+      [`व्याज = ${nf(P)} × ${r} × ${n} ÷ 100 = ${nf(I)}|interest ${nf(I)}`, `"एकूण रक्कम" = मुद्दल + व्याज = ${nf(A)} (⚠ ${nf(I)} सापळा)|amount = ${nf(A)}`]);
+    return G(R, `द.सा.द.शे. ${rs} दराने ₹ ${nf(P)} कर्जाऊ घेतले. मुदतीअखेर ₹ ${nf(A)} व्याजासह परत केले, तर ती रक्कम किती वर्षांत परत केली?`, `₹ ${nf(P)} was borrowed at ${rs}% p.a. and ₹ ${nf(A)} was repaid with interest. For how many years?`, n, [n + 1, n - 1 || n + 3, n + 2],
+      [`व्याज = ${nf(A)} − ${nf(P)} = ${nf(I)}|interest ${nf(I)}`, `एका वर्षाचे = ${nf(P * r / 100)} → ${nf(I)} ÷ ${nf(P * r / 100)} = ${n}|one year ${nf(P * r / 100)} → ${n}`]); }];
+  GA.ga_eq2 = ['दोन वस्तू, दोन किंमती (ताटे-वाट्या)|Two items, two bills', R => {
+    const y = 10 * R.ri(2, 8), k = R.ri(2, 5), x = k * y, a1 = R.ri(2, 6), b1 = R.ri(2, 10), a2 = R.ri(1, 5), b2 = R.ri(2, 10); if (a1 * b2 === a2 * b1) return null;
+    return G(R, `${a1} ताटे व ${b1} वाट्यांची किंमत ₹ ${a1 * x + b1 * y} आहे. ${a2} ताटे व ${b2} वाट्यांची किंमत ₹ ${a2 * x + b2 * y} आहे, तर एका ताटाच्या किंमतीत किती वाट्या मिळतील?`, `${a1} dishes and ${b1} bowls cost ₹ ${a1 * x + b1 * y}; ${a2} dishes and ${b2} bowls cost ₹ ${a2 * x + b2 * y}. How many bowls cost the same as one dish?`, k, [k + 1, k - 1 || k + 2, k + 2, 2 * k].filter(v => v !== k),
+      [`⚡ एक वस्तू सारखी करून वजा करा (eliminate)|⚡ make one item equal and subtract`, `वाटी = ₹ ${y}, ताट = ₹ ${x} → ${x} ÷ ${y} = ${k}|bowl ₹ ${y}, dish ₹ ${x}`]); }];
+  GA.ga_numEq = ['संख्येवरील शाब्दिक (पट, बेरीज, निमपट)|Number word problems', R => {
+    const x = 2 * R.ri(4, 20), m = R.ri(2, 5), c = R.ri(2, 12), rhs = m * x + c, ps = []; for (let p = 2; p <= 9; p++) if (rhs % p === 0 && rhs / p > 5) ps.push(p); if (!ps.length) return null; const p = R.pick(ps), half = R.r() < 0.5;
+    const MW = ['', '', 'दुप्पट', 'तिप्पट', 'चौपट', 'पाचपट'], EW = ['', '', 'twice', 'three times', 'four times', 'five times'];
+    return G(R, `एका संख्येची ${MW[m]} आणि ${c} यांची बेरीज ${rhs / p} च्या ${p} पटीइतकी आहे, तर त्या संख्येची ${half ? 'निमपट' : 'दुप्पट'} किती?`, `${EW[m]} a number plus ${c} equals ${p} times ${rhs / p}. What is ${half ? 'half' : 'double'} the number?`, half ? x / 2 : 2 * x, [x, half ? 2 * x : x / 2, x + c, rhs],
+      [`${m}x + ${c} = ${rhs} → x = ${x}`, `${half ? 'निमपट' : 'दुप्पट'} = ${half ? x / 2 : 2 * x} (⚠ ${x} हा सापळा)|${half ? 'half' : 'double'} (⚠ ${x} is the trap)`]); }];
+  GA.ga_short = ['ठरलेल्यापेक्षा जास्त वाटले → कमी पडले|Gave more than planned → short', R => {
+    const n = R.ri(15, 40), p = R.ri(10, 25), q = p + R.ri(3, 9), s = n * (q - p);
+    return G(R, `काही मुलांना प्रत्येकी ${p} वह्या वाटायचे ठरले. परंतु प्रत्यक्षात प्रत्येकी ${q} वह्या वाटल्या, तेव्हा ${s} वह्या कमी पडल्या; तर मुलांची संख्या किती?`, `Each child was to get ${p} notebooks, but each got ${q}, and ${s} notebooks fell short. How many children?`, n, [n + 3, n - 3, s / p === Math.round(s / p) ? s / p : n + 6, q],
+      [`प्रत्येकाला ${q - p} जास्त → एकूण ${s} जास्त|${q - p} more each → ${s} more`, `${s} ÷ ${q - p} = ${n}`]); }];
+  GA.ga_sumDif = ['बेरीज व फरक: बाक-स्टूल, वयांची बेरीज|Sum and difference', R => {
+    if (R.r() < 0.5) { const s = R.ri(200, 900), d = R.ri(20, s / 2 - 10) * 1; if ((s + d) % 2) return null; const big = (s + d) / 2;
+      return G(R, `एक बाक आणि एक स्टूल यांची एकूण किंमत ₹ ${nf(s * 5)} आहे. बाकापेक्षा स्टूल ₹ ${d * 5} ने स्वस्त आहे, तर दोन बाकांची किंमत किती?`, `A bench and a stool cost ₹ ${nf(s * 5)}. The stool is ₹ ${d * 5} cheaper. What do two benches cost?`, `₹ ${nf(big * 10)}`, [`₹ ${nf(big * 5)}`, `₹ ${nf((s - d) * 5)}`, `₹ ${nf(d * 10)}`],
+        [`⚡ मोठी = (बेरीज + फरक) ÷ 2 = ${nf(big * 5)}|⚡ bigger = (sum + difference) ÷ 2`, `दोन बाक = ${nf(big * 10)} (⚠ एकाची किंमत सापळा)|two benches = ${nf(big * 10)}`]); }
+    const d = R.ri(2, 6), younger = R.ri(6, 15), older = younger + d, later = R.ri(3, 6), sum = older + younger + 2 * later;
+    return G(R, `राजचे आजचे वय बहिणीपेक्षा ${d} वर्षांनी जास्त आहे. ${later} वर्षांनंतर दोघांचे एकूण वय ${sum} वर्षे होईल, तर 2 वर्षांपूर्वी राजचे वय किती होते?`, `Raj is ${d} years older than his sister. In ${later} years their ages will add to ${sum}. How old was Raj 2 years ago?`, older - 2, [older, older + 2, younger, older - 4],
+      [`आजची बेरीज = ${sum} − 2 × ${later} = ${older + younger}|sum today ${older + younger}`, `राज = (${older + younger} + ${d}) ÷ 2 = ${older} → 2 वर्षांपूर्वी ${older - 2}|Raj ${older} → ${older - 2}`]); }];
+  GA.ga_consec = ['क्रमवार सम/विषम संख्या|Consecutive even or odd numbers', R => {
+    const n = R.pick([5, 6, 8, 10]), f = 2 * R.ri(10, 60), arr = [...Array(n)].map((_, i) => f + 2 * i), S2 = arr.reduce((a, b) => a + b), i = R.ri(n - 3, n - 1), a = arr[i - 1] + arr[i];
+    return G(R, `क्रमवार ${n} सम संख्यांची बेरीज ${S2} आहे; तर त्यातील ${i} व्या व ${i + 1} व्या संख्येची बेरीज किती?`, `The sum of ${n} consecutive even numbers is ${S2}. What is the sum of the ${i}th and ${i + 1}th?`, a, [a - 4, a + 4, a - 2, S2 / n * 2],
+      [`सरासरी = ${S2 / n} = मधली|average = middle`, `संख्या ${arr.join(', ')} → ${arr[i - 1]} + ${arr[i]} = ${a}`]); }];
+  GA.ga_wage = ['मजुरी: मजूर कमी केले / स्त्रिया-पुरुष|Wages: fewer workers, women and men', R => {
+    if (R.r() < 0.5) { const n = R.ri(6, 15), w = 10 * R.ri(15, 40), d1 = R.ri(5, 12), r = R.ri(2, 4), d2 = R.ri(3, 8);
+      return G(R, `काही मजुरांची ${d1} दिवसांची मजुरी ₹ ${nf(n * w * d1)} मिळते. मजुरांची संख्या ${r} ने कमी केली तर ${d2} दिवसांची मजुरी ₹ ${nf((n - r) * w * d2)} होते, तर प्रत्येक मजुराची एका दिवसाची मजुरी किती?`, `Some workers earn ₹ ${nf(n * w * d1)} in ${d1} days. With ${r} fewer workers they earn ₹ ${nf((n - r) * w * d2)} in ${d2} days. What is one worker's daily wage?`, `₹ ${w}`, [`₹ ${w + 80}`, `₹ ${w - 60}`, `₹ ${w * 2}`, `₹ ${n * w}`],
+        [`सर्वांची एका दिवसाची = ${nf(n * w)}; ${r} कमी असताना = ${nf((n - r) * w)}|daily: ${nf(n * w)} and ${nf((n - r) * w)}`, `${r} मजुरांची एका दिवसाची = ${nf(r * w)} → एकाची ₹ ${w}|${r} workers = ${nf(r * w)} → ₹ ${w}`]); }
+    const wm = 100 * R.ri(2, 4), mm = wm + 100 * R.ri(1, 3), a = R.ri(3, 6), d1 = R.ri(3, 6), b = R.ri(4, 8), c = R.ri(2, 5), d2 = R.ri(2, 4), p = R.ri(1, 2), q = R.ri(1, 3);
+    return G(R, `${a} स्त्रिया व ${a} पुरुष ${d1} दिवसांत ₹ ${nf(a * (wm + mm) * d1)} मजुरी मिळवतात. ${b} स्त्रिया व ${c} पुरुष यांची ${d2} दिवसांची मजुरी ₹ ${nf((b * wm + c * mm) * d2)} होते, तर ${p} पुरुष व ${q} स्त्रियांची एका दिवसाची मजुरी किती?`, `${a} women and ${a} men earn ₹ ${nf(a * (wm + mm) * d1)} in ${d1} days. ${b} women and ${c} men earn ₹ ${nf((b * wm + c * mm) * d2)} in ${d2} days. What do ${p} men and ${q} women earn in a day?`,
+      `₹ ${p * mm + q * wm}`, [`₹ ${p * wm + q * mm}`, `₹ ${p * mm + q * wm + 200}`, `₹ ${(p + q) * (wm + mm) / 2}`], [`एका दिवसाची: स्त्री + पुरुष = ${wm + mm}|daily: woman + man = ${wm + mm}`, `दुसऱ्या माहितीतून पुरुष ₹ ${mm}, स्त्री ₹ ${wm}|from the second bill: man ₹ ${mm}, woman ₹ ${wm}`]); }];
+  GA.ga_round = ['मैदानाच्या फेऱ्या → रुंदी|Rounds of a field → breadth', R => {
+    const l = 10 * R.ri(6, 20), b = 10 * R.ri(3, l / 10 - 1), k = R.ri(4, 20), D = 2 * (l + b) * k;
+    return G(R, `विहानने एका आयताकृती मैदानाच्या कडेने ${k} फेऱ्या मारल्या, तेव्हा एकूण ${D / 1000} किमी अंतर चालून झाले. मैदानाची लांबी ${l} मी असल्यास रुंदी किती?`, `Vihaan walked ${k} rounds of a rectangular field, ${D / 1000} km in all. If the length is ${l} m, what is the breadth?`, LNG(`${b} मी`, `${b} m`), [l + b, 2 * b, b + 10, (l + b) * 2].map(v => LNG(`${v} मी`, `${v} m`)),
+      [`एक फेरी = ${D} ÷ ${k} = ${2 * (l + b)} = परिमिती|one round = perimeter ${2 * (l + b)}`, `l + b = ${l + b} → b = ${b}`]); }];
+  GA.ga_days = ['मजूर k पट → दिवस 1/k पट|Workers × k → days ÷ k', R => {
+    const [p, q] = R.pick([[5, 4], [4, 3], [3, 2], [2, 3], [3, 4], [5, 3]]), w = 4 * R.ri(2, 6), d = R.ri(3, 12); if ((w * p) % q || (w * d * q) % (w * p)) return null; const nw = w * p / q, nd = w * d / nw;
+    if (R.r() < 0.5) { const MW = { '5/4': 'सव्वा', '4/3': '1⅓', '3/2': 'दीड', '2/3': '2/3', '3/4': 'पाऊण', '5/3': '1⅔' };
+      return G(R, `एक काम काही मजूर काही दिवसांत पूर्ण करतात. मजुरांची संख्या ${p}/${q} पट केली, तर तेच काम पूर्ण करण्यास दिवसांची संख्या पूर्वीच्या किती पट होईल?`, `If the number of workers is made ${p}/${q} times, how many times the days are needed for the same work?`, `${q}/${p}`, [`${p}/${q}`, `${q + 1}/${p}`, `${p}/${q + 1}`, `${q}/${p + 1}`],
+        ['⚡ मजूर × दिवस = स्थिर → व्यस्त प्रमाण: गुणोत्तर उलटे|⚡ inverse proportion: flip the ratio', `${p}/${q} → ${q}/${p}`]); }
+    return G(R, `एक भिंत बांधण्यासाठी दररोज ${w} मजूर लावल्यास ${d} दिवस लागतात. मजुरांची संख्या ${p}/${q} पट केल्यास पूर्वीपेक्षा किती दिवस ${nd < d ? 'कमी' : 'जास्त'} लागतील?`, `${w} workers build a wall in ${d} days. If the workers are made ${p}/${q} times, how many days ${nd < d ? 'fewer' : 'more'} are needed?`, Math.abs(d - nd), [nd, Math.abs(d - nd) + 1, Math.abs(d - nd) + 2, d].filter(v => v !== Math.abs(d - nd)),
+      [`काम = ${w} × ${d} = ${w * d} मजूर-दिवस|work = ${w * d} man-days`, `नवे मजूर ${nw} → ${nd} दिवस → फरक ${Math.abs(d - nd)}|${nw} workers → ${nd} days`]); }];
+  GA.ga_train = ['आगगाडी पूल/बोगदा ओलांडते|A train crosses a bridge', R => {
+    const v = R.pick([36, 54, 60, 72, 90]), ms = v * 5 / 18, t = R.ri(20, 80), tot = ms * t, tl = 50 * R.ri(2, Math.floor(tot / 100)), br = tot - tl; if (br <= 0 || tot !== Math.round(tot)) return null;
+    return G(R, `${tl} मी लांबीची आगगाडी ताशी ${v} किमी वेगाने धावते, तर तिला ${br} मी लांबीचा पूल ओलांडण्यास किती वेळ लागेल?`, `A ${tl} m long train runs at ${v} km/h. How long does it take to cross a ${br} m bridge?`, LNG(`${t} सेकंद`, `${t} seconds`), [br / ms, tl / ms, t + 12, t * 2].map(x => +x.toFixed(1)).filter(x => x !== t).map(x => LNG(`${x} सेकंद`, `${x} seconds`)),
+      [`अंतर = ${tl} + ${br} = ${tot} मी (⚠ गाडीची लांबीही)|distance = train + bridge = ${tot} m`, `${v} किमी/तास × 5/18 = ${ms} मी/से → ${tot} ÷ ${ms} = ${t}|${ms} m/s → ${t} s`]); }];
+  GA.ga_kmhm = ['सव्वा/साडे/पावणे: किमी, हेक्टोमीटर, मीटर|Quarter words with km and hm', R => {
+    const fr = [[0.25, 'सव्वा', 'and a quarter'], [0.5, 'साडे', 'and a half'], [-0.25, 'पावणे', 'less a quarter']], a = R.ri(3, 9), b = R.ri(2, 9), [fa, wa, ea] = R.pick(fr), [fb, wb, eb] = R.pick(fr), km = (a + fa) * 1000, hm = (b + fb) * 100, rest = km - hm; if (rest <= 0) return null;
+    const nm = (n, f, w) => (f < 0 ? `${w}${MRN[n]}` : `${w}${MRN[n]}`);
+    return G(R, `${nm(a, fa, wa)} किमी लांबीच्या रस्त्याचे काम करायचे आहे. त्यापैकी ${nm(b, fb, wb)} हेक्टोमीटर रस्त्याचे काम पूर्ण झाले, तर अजून किती मीटर काम बाकी आहे?`, `A road of ${a} km ${ea} is to be built; ${b} hm ${eb} is done. How many metres are left?`, LNG(`${rest} मी`, `${rest} m`), [rest + 50, rest - 50, km - hm * 10 > 0 ? km - hm * 10 : rest + 200, rest + 100].map(v => LNG(`${v} मी`, `${v} m`)),
+      [`${nm(a, fa, wa)} किमी = ${km} मी · ${nm(b, fb, wb)} हेक्टोमीटर = ${hm} मी|${km} m and ${hm} m`, `${km} − ${hm} = ${rest}`, '⚡ सव्वा +¼, साडे +½, पावणे −¼; हेक्टो = 100|⚡ quarter words; hecto = 100']); }];
+  GA.ga_duration = ['पावणे/सव्वा/साडे: कालावधी|Duration with quarter words', R => {
+    const s = R.ri(26, 46), e = R.ri(48, 70), d = e - s; if (d < 8 || d > 52) return null; const [sm, se] = hWord(s), [em, ee] = hWord(e), dw = hWord(d, true);
+    const W = [d - 1, d + 1, d + 2, d - 2].filter(x => x > 3).map(x => hWord(x, true));
+    return G(R, `सकाळी ${sm} वाजता सुरू झालेला सामना त्याच दिवशी दुपारी ${em} वाजता संपला, तर सामना किती वेळ चालू होता?`.replace('वाजता वाजता', 'वाजता'), `A match started at ${se} in the morning and ended at ${ee} in the afternoon. How long did it last?`, LNG(dw[0], dw[1]), W.map(w => LNG(w[0], w[1])),
+      [`${Math.floor(s / 4)}:${String(s % 4 * 15).padStart(2, '0')} ते ${Math.floor(e / 4)}:${String(e % 4 * 15).padStart(2, '0')}|${Math.floor(s / 4)}:${String(s % 4 * 15).padStart(2, '0')} to ${Math.floor(e / 4)}:${String(e % 4 * 15).padStart(2, '0')}`, `फरक = ${Math.floor(d / 4)} तास ${d % 4 * 15} मिनिटे = ${dw[0]}|${Math.floor(d / 4)} h ${d % 4 * 15} min`]); }];
+  const MD = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31], doy = (m, d, leap) => MD.slice(0, m - 1).reduce((a, b) => a + b, 0) + d + (leap && m > 2 ? 1 : 0);
+  const FEST = [['प्रजासत्ताक दिन', 'Republic Day', 1, 26], ['महाराष्ट्र दिन', 'Maharashtra Day', 5, 1], ['लोकमान्य टिळक पुण्यतिथी', 'Tilak\'s death anniversary', 8, 1], ['स्वातंत्र्यदिन', 'Independence Day', 8, 15], ['शिक्षक दिन', 'Teachers\' Day', 9, 5], ['गांधी जयंती', 'Gandhi Jayanti', 10, 2], ['बालदिन', 'Children\'s Day', 11, 14]];
+  GA.ga_day = ['एका दिनाच्या वारावरून दुसऱ्या दिनाचा वार|Weekday of one day from another', R => {
+    const y = R.pick([2011, 2012, 2014, 2016, 2017, 2019, 2020, 2021, 2024, 2025]), leap = y % 4 === 0, [A, B] = R.shuffle(FEST).slice(0, 2), w = R.ri(0, 6), dd = doy(B[2], B[3], leap) - doy(A[2], A[3], leap), a = w + dd;
+    return G(R, `${y} साली ${A[0]} ${dW(w)}${S.lang === 'en' ? '' : 'ी'} होता, तर त्याच वर्षातील ${B[0]} कोणत्या वारी?`, `In ${y}, ${A[1]} fell on a ${dW(w)}. On which day did ${B[1]} fall that year?`, dW(a), [dW(a + 1), dW(a - 1), dW(a + 2), dW(w)],
+      [`${A[0]} (${A[3]}/${A[2]}) → ${B[0]} (${B[3]}/${B[2]}) = ${Math.abs(dd)} दिवस ${dd >= 0 ? 'पुढे' : 'मागे'}${leap ? ' (लीप वर्ष!)' : ''}|${Math.abs(dd)} days ${dd >= 0 ? 'ahead' : 'back'}${leap ? ' (leap year!)' : ''}`, `${Math.abs(dd)} ÷ 7 = बाकी ${Math.abs(dd) % 7} → ${dW(w)} ${dd >= 0 ? '+' : '−'} ${Math.abs(dd) % 7} = ${dW(a)}|remainder ${Math.abs(dd) % 7}`]); }];
+  GA.ga_rope = ['दुपदरी (टोके जुळवलेली) दोरी कापणे|Cutting a doubled, joined rope', R => {
+    const p = R.pick([1.5, 1.75, 2, 2.5, 3, 3.5]), n = 2 * R.ri(2, 6) + 1, L = p * n, c = (n - 1) / 2;
+    if (R.r() < 0.5) return G(R, `प्रत्येकी ${p} मी समान मापाचे तुकडे करण्यासाठी ${L} मी लांबीच्या दोरीची दोन्ही टोके जुळविली; तर त्या दुपदरी दोरीला किती ठिकाणी कापावे लागेल?`, `To cut pieces of ${p} m, the ends of a ${L} m rope are joined. At how many places must the doubled rope be cut?`, c, [n, n - 1, c + 1, c - 1 || n + 1],
+      [`तुकडे = ${L} ÷ ${p} = ${n}|pieces = ${n}`, `⚡ काप = (तुकडे − 1) ÷ 2 = ${c}|⚡ cuts = (pieces − 1) ÷ 2`]);
+    return G(R, `समान तुकडे करण्यासाठी ${L} मी दोरीची दोन्ही टोके जुळविली व त्या दुपदरी दोरीला ${c} ठिकाणी कापले, तर प्रत्येक तुकड्याची लांबी किती?`, `The ends of a ${L} m rope are joined and the doubled rope is cut at ${c} places. How long is each piece?`, LNG(`${p} मी`, `${p} m`), [L / (2 * c), L / c, L / (c + 1), p * 2].map(x => +x.toFixed(2)).filter(x => x !== p).map(x => LNG(`${x} मी`, `${x} m`)),
+      [`⚡ तुकडे = 2 × काप + 1 = ${n}|⚡ pieces = 2 × cuts + 1`, `${L} ÷ ${n} = ${p}`]); }];
+  GA.ga_unitMax = ['वेगवेगळ्या एककांतील अंतरांची तुलना|Comparing lengths in mixed units', R => {
+    const U = [['किमी', 'km', 1000], ['हेक्टो मी.', 'hm', 100], ['डेका मी.', 'dam', 10], ['मी.', 'm', 1], ['डेसि. मी.', 'dm', 0.1]], vals = R.shuffle([...Array(4)].map(() => R.ri(700, 12000))), us = R.shuffle(U).slice(0, 4), big = R.r() < 0.6;
+    const opts = vals.map((v, i) => [`${+(v / us[i][2]).toFixed(2)} ${LNG(us[i][0], us[i][1])}`, v]), best = opts.reduce((a, b) => (big ? b[1] > a[1] : b[1] < a[1]) ? b : a);
+    return G(R, `एका धावण्याच्या शर्यतीत चार स्पर्धकांनी पूर्ण केलेले अंतर पर्यायांत दिले आहे. त्यातील सर्वात ${big ? 'जास्त' : 'कमी'} अंतर कोणते?`, `Four runners covered the distances below. Which is the ${big ? 'longest' : 'shortest'}?`, best[0], opts.filter(o => o !== best).map(o => o[0]),
+      [`सगळे मीटरमध्ये: ${opts.map(o => o[1]).join(' · ')}|all in metres`, '⚡ किलो 1000 · हेक्टो 100 · डेका 10 · डेसि 1/10|⚡ kilo 1000 · hecto 100 · deca 10 · deci 1/10']); }];
+  GA.ga_decHr = ['दशांश तास → मिनिटे (2.15 तास ≠ 2 तास 15 मि)|Decimal hours to minutes', R => {
+    const a = R.pick([1.15, 2.15, 1.45, 2.25, 1.35, 3.15, 2.45, 1.75]), b = R.pick([1.5, 1.2, 2.5, 0.75, 1.25]), n = R.pick([5, 7]), na = Math.ceil(n / 2), nb = Math.floor(n / 2), h = na * a + nb * b, m = Math.round(h * 60);
+    return G(R, `सविताने सोमवारी ${a} तास व मंगळवारी ${b} तास असा एकाआड एक एकूण ${n} दिवस अभ्यास केला, तर एकूण किती मिनिटे अभ्यास झाला?`, `Savita studied ${a} hours on Monday and ${b} hours on Tuesday, alternately, for ${n} days. How many minutes in all?`, m, [Math.floor(h) * 60 + Math.round((h % 1) * 100), m + 18, m - 12, Math.round(h * 100)].filter(x => x !== m),
+      [`${na} × ${a} + ${nb} × ${b} = ${+h.toFixed(2)} तास|= ${+h.toFixed(2)} hours`, `× 60 = ${m} मिनिटे|× 60 = ${m} min`, `⚠ ${a} तास = ${Math.round(a * 60)} मिनिटे, "${Math.floor(a)} तास ${Math.round((a % 1) * 100)} मि" नव्हे|⚠ decimal, not h:min`]); }];
+  GA.ga_circ = ['वर्तुळ: स्पर्शिका-कोन, विशालकंस, जीवा-त्रिज्या|Circle: tangents, arcs, chords', R => {
+    const v = R.ri(0, 2);
+    if (v === 0) { const x = R.ri(30, 110), a = 180 - x; return G(R, `O केंद्र असलेले वर्तुळ ∠ADB च्या बाजूंना A व B मध्ये स्पर्श करते. m∠ADB = ${x}° असेल, तर m∠AOB = किती?`, `A circle with centre O touches the arms of ∠ADB at A and B. If m∠ADB = ${x}°, find m∠AOB.`, `${a}°`, [`${x}°`, `${360 - a}°`, `${a + 10}°`, `${90 - x / 2}°`],
+      ['स्पर्शिका ⟂ त्रिज्या → दोन कोन 90°|tangent ⟂ radius', `⚡ ∠AOB = 180° − ${x}° = ${a}°`]); }
+    if (v === 1) { const x = R.ri(40, 170), a = 360 - x; return G(R, `एका वर्तुळाच्या केंद्रीय कोनाचे माप ${x}° आहे, तर त्या कोनाच्या संगत विशालकंसाचे माप किती?`, `A central angle is ${x}°. What is its major arc?`, `${a}°`, [`${180 - x > 0 ? 180 - x : x / 2}°`, `${x}°`, `${a - 10}°`, `${2 * x}°`], [`लघुकंस = ${x}°|minor arc ${x}°`, `विशालकंस = 360° − ${x}° = ${a}°`]); }
+    const [h, d, r] = R.pick([[8, 6, 10], [12, 5, 13], [15, 8, 17], [12, 9, 15], [16, 12, 20], [24, 7, 25]]);
+    return G(R, `O केंद्र असलेल्या वर्तुळातील ${2 * h} सेमी लांबीची जीवा केंद्रापासून ${d} सेमी अंतरावर आहे, तर त्रिज्या किती?`, `A chord of ${2 * h} cm is ${d} cm from the centre. Find the radius.`, LNG(`${r} सेमी`, `${r} cm`), [h, 2 * h, d + h, r + 2].map(x => LNG(`${x} सेमी`, `${x} cm`)), [`लंब जीवेला दुभागतो → अर्धी जीवा ${h}|half-chord ${h}`, `r² = ${h}² + ${d}² → r = ${r}`]); }];
+  GA.ga_comp = ['कोटिकोन-पूरककोन|Complementary and supplementary', R => {
+    if (R.r() < 0.5) { const x = R.ri(15, 80), s = 270 - 2 * x; return G(R, `एका कोनाचा पूरककोन आणि कोटिकोन यांच्या मापांची बेरीज ${s}° आहे, तर त्या कोनाचे माप किती?`, `The supplement and the complement of an angle add to ${s}°. Find the angle.`, `${x}°`, [`${x + 5}°`, `${x - 5}°`, `${90 - x}°`, `${180 - x}°`], [`(180 − x) + (90 − x) = ${s} → 270 − 2x = ${s} → x = ${x}`]); }
+    const c = R.ri(10, 80); return G(R, `एका कोनाचा कोटिकोन ${c}° मापाचा आहे, तर त्याच्या पूरककोनाचे माप किती?`, `The complement of an angle is ${c}°. What is its supplement?`, `${90 + c}°`, [`${90 - c}°`, `${180 - c}°`, `${c + 45}°`], [`कोन = ${90 - c}° → पूरककोन ${90 + c}°|angle ${90 - c}° → supplement ${90 + c}°`, '⚡ पूरककोन = कोटिकोन + 90°|⚡ supplement = complement + 90°']); }];
+  GA.ga_points = ['वर्तुळावरील बिंदू जोडणे|Joining points on a circle', R => {
+    const n = R.ri(5, 10), k = R.ri(0, 5), all = n * (n - 1) / 2, a = all - k;
+    return G(R, `एका वर्तुळावरील ${n} बिंदू परस्परांशी एकेकदा जोडायचे आहेत. ${k ? `${k} रेषाखंड आधीच काढलेले आहेत, तर आणखी जास्तीत जास्त किती` : 'तर एकूण किती'} रेषाखंड काढावे लागतील?`, `${n} points on a circle are to be joined in pairs. ${k ? `${k} segments are already drawn. How many more` : 'How many segments'} are needed?`, a, [all + (k ? 0 : n), n * (n - 1) - k, a + n, a - 1].filter(x => x !== a && x > 0),
+      [`⚡ n(n − 1) ÷ 2 = ${n} × ${n - 1} ÷ 2 = ${all}`, k ? `${all} − ${k} = ${a}` : `= ${a}`]); }];
+  GA.ga_clockW = ['घड्याळ: शब्दांतील वेळ → कोन|Clock angle from time in words', R => {
+    const q = R.ri(4, 47); if (q % 4 === 0) return null; const H = Math.floor(q / 4) % 12, M = q % 4 * 15, raw = Math.abs(30 * H - 5.5 * M), a = Math.min(raw, 360 - raw), [w, we] = hWord(q + 4 * 12);
+    return G(R, `${w} वाजता घड्याळातील तासकाटा व मिनिटकाटा यांमध्ये किती अंशाचा कोन होईल?`, `What is the angle between the hands at ${we}?`, `${a}°`, [`${360 - a}°`, `${a + 7.5}°`, `${Math.abs(30 * H - 6 * M)}°`, `${a - 15}°`].filter(x => x !== `${a}°`),
+      [`${w} = ${H || 12}:${String(M).padStart(2, '0')}|${we} = ${H || 12}:${String(M).padStart(2, '0')}`, `⚡ 30 × ${H} − 5.5 × ${M} → ${raw}° → लहान कोन ${a}°|⚡ 30H − 5.5M → ${raw}° → ${a}°`]); }];
+  GA.ga_rightCnt = ['काटकोन किती वेळा होतो|How many right angles in a time span', R => {
+    const cnt = (h1, h2) => { let c = 0; for (let h = h1; h < h2; h++) for (const t of [90, -90, 270, -270]) { const M = (30 * (h % 12) - t) / 5.5; if (M >= 0 && M < 60) c++; } return c; };
+    const a1 = R.ri(1, 7), a2 = a1 + R.ri(2, 4), b1 = R.ri(1, 9), b2 = b1 + R.ri(1, 3); if (a2 > 12 || b2 > 12) return null; const x = cnt(a1, a2), y = cnt(b1, b2), d = x - y; if (d <= 0) return null;
+    return G(R, `घड्याळात ${a1} ते ${a2} वाजेपर्यंत होणाऱ्या काटकोनांची संख्या ${b1} ते ${b2} वाजेपर्यंतच्या काटकोनांच्या संख्येपेक्षा कितीने जास्त?`, `How many more right angles form between ${a1} and ${a2} o'clock than between ${b1} and ${b2} o'clock?`, d, [d + 1, d - 1 || d + 2, 2 * (a2 - a1) - 2 * (b2 - b1) === d ? d + 3 : 2 * (a2 - a1) - 2 * (b2 - b1), d + 2].filter(v => v !== d && v > 0),
+      ['⚡ दर तासाला 2 काटकोन; पण 3 व 9 वाजता दोघांची एकच वेळ → 2–4 व 8–10 या तासांत 3, बाकी 2 मध्ये एक कमी|⚡ 2 per hour, but around 3 and 9 two of them meet at the hour', `${a1}–${a2}: ${x} · ${b1}–${b2}: ${y} → ${d}`]); }];
+  GA.ga_mirror = ['समान कोन असलेल्या वेळा (विसंगत जोडी)|Times with equal angles (odd pair)', R => {
+    const pair = () => { const h = R.ri(1, 10), m = 5 * R.ri(1, 11); return [h, m, 11 - h, 60 - m]; }, t = x => `${x[0]}:${String(x[1]).padStart(2, '0')} ${LNG('आणि', 'and')} ${x[2]}:${String(x[3]).padStart(2, '0')}`;
+    const good = [pair(), pair(), pair()], b = pair(), bad = [b[0], b[1], b[2] === 11 ? 10 : b[2] + 1, b[3]];
+    return G(R, 'खालील पर्यायांतील दोन्ही वेळांत घड्याळाच्या काट्यांमधील कोन एकरूप आहेत. त्यातील विसंगत पर्याय कोणता?', 'In each option the two times show equal angles between the hands. Which option does not fit?', t(bad), good.map(t),
+      ['⚡ आरशातील जोडी: तास + तास = 11 आणि मिनिटे + मिनिटे = 60|⚡ hours add to 11, minutes add to 60', `${bad[0]}:${String(bad[1]).padStart(2, '0')} ची जोडी ${11 - bad[0]}:${String(60 - bad[1]).padStart(2, '0')}|its true pair is ${11 - bad[0]}:${String(60 - bad[1]).padStart(2, '0')}`]); }];
+  GA.ga_tri3 = ['त्रिकोण होऊ शकतो का?|Can the sides form a triangle?', R => {
+    const ok = () => { const a = R.ri(3, 30), b = R.ri(3, 30), c = R.ri(Math.abs(a - b) + 1, a + b - 1); return [a, b, c]; }, s = R.pick([1, 10, 0.1]), f = x => `(${x.map(v => +(v * s).toFixed(1)).join(', ')})`;
+    const a = R.ri(3, 20), b = R.ri(3, 20), bad = [a, b, a + b + R.ri(1, 15)];
+    return G(R, 'खालीलपैकी कोणत्या बाजूंच्या संचाने त्रिकोण रचना करता येणार नाही?', 'Which set of sides can NOT form a triangle?', f(R.shuffle(bad)), [ok(), ok(), ok()].map(f), ['⚡ दोन लहान बाजूंची बेरीज > सर्वांत मोठी बाजू|⚡ two smaller sides must add to more than the largest', `${+(a * s).toFixed(1)} + ${+(b * s).toFixed(1)} = ${+((a + b) * s).toFixed(1)} < ${+(bad[2] * s).toFixed(1)}`]); }];
+  GA.ga_sqCircle = ['वर्तुळातील चौरस (परिघावरून बाजू)|Square in a circle (side from circumference)', R => {
+    const r = 7 * R.ri(1, 6), C = 44 * r / 7, rounds = R.pick([1, 4]), wire = C * rounds;
+    return G(R, rounds === 1 ? `${C} सेमी परिघ असणाऱ्या वर्तुळावरील चार बिंदू जोडून तयार झालेल्या चौरसाची बाजू किती सेमी?` : `एका वर्तुळाकृती बागेला चारपदरी कुंपणासाठी ${wire} मी तार लागली. बागेच्या कडेने समान अंतरावर चार खांब आहेत, तर लगतच्या दोन खांबांतील अंतर किती?`,
+      rounds === 1 ? `Four points on a circle of circumference ${C} cm form a square. Find its side.` : `${wire} m of wire makes 4 rounds of a circular garden. Four poles stand at equal gaps on the edge. How far apart are neighbouring poles?`, `${r}√2`, [`${r}`, `${2 * r}√2`, `${r / 7 * 11}√2`, `${2 * r}`],
+      [`${rounds > 1 ? `परीघ = ${wire} ÷ 4 = ${C} → ` : ''}2πr = ${C} → r = ${r}|r = ${r}`, `चौरसाचा कर्ण = व्यास ${2 * r} → बाजू = ${2 * r} ÷ √2 = ${r}√2|side = ${r}√2`]); }];
+  GA.ga_pits = ['जागेतून खड्डे वजा|Field area less pits', R => {
+    const l = R.ri(8, 30), b = R.ri(5, l - 1), s = R.pick([1, 1.5, 2, 0.5]), k = R.ri(2, 6), a = +(l * b - k * s * s).toFixed(2);
+    return G(R, `${l} मी लांब व ${b} मी रुंद आयताकृती जागेत ${s} मी बाजूचे ${k} घनाकृती खड्डे खणले, तर उरलेल्या जागेचे क्षेत्रफळ किती?`, `${k} cube-shaped pits of side ${s} m are dug in a ${l} m × ${b} m field. What is the area of the remaining field?`, LNG(`${a} चौ.मी.`, `${a} sq.m`), [l * b - k * s, l * b - k * s ** 3, k * s * s, l * b].map(x => +x.toFixed(2)).filter(x => x !== a).map(x => LNG(`${x} चौ.मी.`, `${x} sq.m`)),
+      [`जागा ${l * b}; एका खड्ड्याचा वरचा चौरस ${s * s}|field ${l * b}; one pit top ${s * s}`, `${l * b} − ${k} × ${s * s} = ${a} (⚠ घनफळ नव्हे, फक्त वरचे क्षेत्रफळ)|area, not volume`]); }];
+  GA.ga_trees = ['दुतर्फा झाडे/फलक|Trees or boards on both sides', R => {
+    const g = R.pick([5, 6.4, 8, 10, 12.5, 20, 25, 50]), gaps = R.ri(40, 400), L = g * gaps; if (L !== Math.round(L)) return null; const per = gaps + 1;
+    if (R.r() < 0.5) return G(R, `एका रस्त्याची लांबी ${Math.floor(L / 1000) ? `${Math.floor(L / 1000)} किमी ` : ''}${L % 1000} मी आहे. कडेने प्रत्येकी ${g} मी अंतरावर झाडे लावायची आहेत, तर दुतर्फा लावण्यासाठी जास्तीत जास्त किती झाडे?`, `A road is ${L} m long. Trees are planted every ${g} m. How many trees are needed on both sides?`, 2 * per, [2 * gaps, per, 2 * gaps - 2, 2 * per + 2],
+      [`अंतरे = ${L} ÷ ${g} = ${gaps}|gaps ${gaps}`, `एका बाजूला ${per} (अंतरे + 1) → दुतर्फा ${2 * per}|one side ${per} → both ${2 * per}`]);
+    return G(R, `${L / 1000} किमी लांबीच्या रस्त्यावर समान अंतरावर दुतर्फा फलक लावले. फलकांची एकूण संख्या ${2 * per} असेल, तर एकाच बाजूच्या दोन लगतच्या फलकांतील अंतर किती?`, `Boards stand at equal gaps on both sides of a ${L / 1000} km road, ${2 * per} in all. What is the gap between neighbouring boards on one side?`, LNG(`${g} मी.`, `${g} m`), [L / per, L / (2 * per), g / 2, g * 2].map(x => +x.toFixed(2)).filter(x => x !== g).map(x => LNG(`${x} मी.`, `${x} m`)),
+      [`एका बाजूला ${per} फलक → ${gaps} अंतरे|${per} boards → ${gaps} gaps`, `${L} ÷ ${gaps} = ${g}`]); }];
+  GA.ga_scale = ['आयताची बाजू बदलल्यास क्षेत्रफळ|Area when sides change', R => {
+    const [fa, fs0, fb, fsb0] = R.pick([[3 / 4, '3/4', 3 / 2, '3/2'], [2, 'दुप्पट|double', 1.5, 'दीडपट|1½ times'], [1.5, 'दीडपट|1½ times', 0.5, 'निम्मी|half'], [5 / 4, 'सव्वापट|1¼ times', 4 / 5, '4/5']]), fs = L2(fs0), fsb = L2(fsb0), A = 8 * R.ri(10, 60), a = A * fa * fb; if (a !== Math.round(a)) return null;
+    return G(R, `एका आयताचे क्षेत्रफळ ${A} चौसेमी आहे. त्याची रुंदी ${fs} व लांबी ${fsb} केली, तर नवे क्षेत्रफळ किती?`, `A rectangle has area ${A} sq.cm. Its breadth is made ${fs} and its length ${fsb}. What is the new area?`, a, [A, A * fa, A * fb, a + A / 8].filter(x => x !== a),
+      [`⚡ नवे क्षेत्रफळ = जुने × ${fs} × ${fsb} = ${a}|⚡ new = old × both factors`, '(लांबी-रुंदी काढायची गरज नाही)|(no need to find the sides)']); }];
+  GA.ga_flags = ['आयत कर्णांवर कापून पताका|Rectangle cut on its diagonals', R => {
+    const [w, l, d] = R.pick([[9, 40, 41], [10, 24, 26], [16, 30, 34], [12, 16, 20], [6, 8, 10], [18, 24, 30]]), big = R.r() < 0.5, p = (big ? l : w) + d;
+    return G(R, `${w} सेमी × ${l} सेमी आयताकृती कागद दोन्ही कर्णांवर कापून चार पताका केल्या, तर दोन ${big ? 'मोठ्या' : 'लहान'} पताकांची एकूण परिमिती किती सेमी?`, `A ${w} cm × ${l} cm paper is cut along both diagonals into four flags. What is the total perimeter of the two ${big ? 'big' : 'small'} flags?`, 2 * p, [p, 2 * ((big ? w : l) + d), 2 * (w + l + d), 2 * p + d].filter(x => x !== 2 * p),
+      [`कर्ण = √(${w}² + ${l}²) = ${d} → अर्धा ${d / 2}|diagonal ${d} → half ${d / 2}`, `${big ? 'मोठी' : 'लहान'} पताका = ${big ? l : w} + ${d / 2} + ${d / 2} = ${p} → दोन ${2 * p}|one flag ${p} → two ${2 * p}`]); }];
+  GA.ga_rectCirc = ['वर्तुळातील आयत|Rectangle inside a circle', R => {
+    const k = R.pick([7, 14]), [p, q, h] = R.pick([[3, 4, 5], [6, 8, 10]]), l = q * k, b = p * k, D = h * k, r = D / 2; if ((r * 2) % 7) return null; const C = 22 / 7 * r * r, a = +(C - l * b).toFixed(2);
+    if (R.r() < 0.5) return G(R, `एका वर्तुळाकृती बागेत ${l} मी लांब व ${b} मी रुंद आयताकृती मैदान असून त्याचे चारही शिरोबिंदू परिघावर आहेत. मैदान वगळता उरलेल्या बागेचे क्षेत्रफळ किती चौ.मी.?`, `A ${l} m × ${b} m field lies in a circular garden with all four corners on the circle. What is the area of the garden outside the field?`, a, [+C.toFixed(2), l * b, +(C - l * b / 2).toFixed(2), +(a + 100).toFixed(2)],
+      [`आयताचा कर्ण = व्यास = ${D} → r = ${r}|diagonal = diameter ${D}`, `वर्तुळ ${+C.toFixed(2)} − मैदान ${l * b} = ${a}`]);
+    return G(R, `एका वर्तुळाकृती बागेचे क्षेत्रफळ ${+C.toFixed(2)} चौ.मी. असून तिच्यात ${l} मी लांबीचे आयताकृती मैदान आहे; मैदानाचे चारही शिरोबिंदू परिघावर आहेत. मैदानाची रुंदी किती?`, `A circular garden of area ${+C.toFixed(2)} sq.m has a field of length ${l} m with all corners on the circle. Find the breadth.`, LNG(`${b} मी.`, `${b} m`), [b + 6, b - 4, D - l, r].filter(x => x !== b).map(x => LNG(`${x} मी.`, `${x} m`)),
+      [`πr² = ${+C.toFixed(2)} → r = ${r}, व्यास ${D}|r = ${r}`, `रुंदी = √(${D}² − ${l}²) = ${b}|breadth = ${b}`]); }];
+  GA.ga_prism = ['चिती/सूची: पृष्ठे, कडा, शिरोबिंदू|Prisms and pyramids: faces, edges, vertices', R => {
+    const n = R.ri(3, 8), pyr = R.r() < 0.35, NM = ['', '', '', 'त्रिकोणी', 'चौकोनी', 'पंचकोनी', 'षट्कोनी', 'सप्तकोनी', 'अष्टकोनी'], NE = ['', '', '', 'triangular', 'square', 'pentagonal', 'hexagonal', 'heptagonal', 'octagonal'];
+    const F = pyr ? n + 1 : n + 2, E = pyr ? 2 * n : 3 * n, V = pyr ? n + 1 : 2 * n, ask = R.pick([['कडा − शिरोबिंदू', 'edges − vertices', E - V], ['शिरोबिंदू − पृष्ठे', 'vertices − faces', V - F], ['कडा', 'edges', E], ['पृष्ठे + शिरोबिंदू', 'faces + vertices', F + V]]);
+    if (ask[2] <= 0) return null;
+    return G(R, `${NM[n]} ${pyr ? 'सूचीच्या (पिरॅमिड)' : 'चितीच्या (प्रिझम)'} ${ask[0]} = किती?`, `For a ${NE[n]} ${pyr ? 'pyramid' : 'prism'}, ${ask[1]} = ?`, ask[2], [ask[2] + 1, ask[2] + 2, ask[2] - 1 || ask[2] + 3, n].filter(x => x !== ask[2]),
+      [pyr ? `n-कोनी सूची: पृष्ठे n + 1, कडा 2n, शिरोबिंदू n + 1|n-gonal pyramid: n + 1, 2n, n + 1` : `n-कोनी चिती: पृष्ठे n + 2, कडा 3n, शिरोबिंदू 2n|n-gonal prism: n + 2, 3n, 2n`, `n = ${n}: पृष्ठे ${F}, कडा ${E}, शिरोबिंदू ${V}|faces ${F}, edges ${E}, vertices ${V}`, '⚡ तपासा: F + V − E = 2|⚡ check F + V − E = 2']); }];
+  GA.ga_paint = ['पेटी रंगवण्याचा खर्च (सेमी → मी)|Painting a box (cm to m)', R => {
+    const l = 30 * R.ri(2, 6), b = 30 * R.ri(2, 5), h = 30 * R.ri(1, 4), rate = R.pick([20, 25, 30, 40, 50]), noBot = R.r() < 0.4, A = (2 * (l * b + b * h + l * h) - (noBot ? l * b : 0)) / 10000, c = +(A * rate).toFixed(2);
+    return G(R, `${l} सेमी × ${b} सेमी × ${h} सेमी मापाच्या इष्टिकाचिती पेटीला ${noBot ? 'खालचा पृष्ठभाग वगळून ' : ''}बाहेरून रंग देण्यासाठी ₹ ${rate} प्रति चौ.मी. दराने किती खर्च येईल?`, `A ${l} cm × ${b} cm × ${h} cm box is painted outside${noBot ? ' except the bottom' : ''} at ₹ ${rate} per sq.m. What is the cost?`, `₹ ${c}`, [+(c * 1.1).toFixed(2), +((2 * (l * b + b * h + l * h) / 10000) * rate).toFixed(2), +(l * b * h / 1e6 * rate).toFixed(2), +(c + rate).toFixed(2)].filter(x => x !== c).map(x => `₹ ${x}`),
+      [`आधी मीटरमध्ये: ${l / 100}, ${b / 100}, ${h / 100}|to metres first`, `पृष्ठफळ = ${noBot ? '2(lb + bh + lh) − lb' : '2(lb + bh + lh)'} = ${+A.toFixed(4)} चौ.मी.|surface ${+A.toFixed(4)} sq.m`, `× ${rate} = ₹ ${c}`]); }];
+  GA.ga_net = ['घडण: समोरासमोरची पृष्ठे|Net: opposite faces', R => {
+    const L = R.shuffle(['A', 'B', 'C', 'D', 'E', 'F']), row = L.slice(0, 4), up = R.ri(0, 3), dn = R.ri(0, 3), top = L[4], bot = L[5], opp = { [row[0]]: row[2], [row[2]]: row[0], [row[1]]: row[3], [row[3]]: row[1], [top]: bot, [bot]: top }, x = R.pick(L);
+    return G(R, `एका घडणीत ${row.join(', ')} ही चार पृष्ठे एका ओळीत असून ${top} हे ${row[up]} च्या वर व ${bot} हे ${row[dn]} च्या खाली आहे. पेटी तयार केल्यास '${x}' च्या विरुद्ध पृष्ठावर कोणते अक्षर?`, `In a net, ${row.join(', ')} are in a row, ${top} is above ${row[up]} and ${bot} is below ${row[dn]}. Which letter is opposite '${x}'?`, opp[x], L.filter(y => y !== x && y !== opp[x]),
+      ['⚡ ओळीत एक सोडून पुढचे समोरासमोर (1–3, 2–4); ओळीबाहेरचे दोन (वर-खाली) समोरासमोर|⚡ in a row, faces one apart are opposite; the two off the row face each other', `${x} ↔ ${opp[x]}`]); }];
+  GA.ga_tank = ['वृत्तचिती टाकी भरणे|Filling a cylindrical tank', R => {
+    const r = R.pick([0.7, 1.4, 0.35]), h = R.pick([1, 2, 3]), V = Math.round(22 / 7 * r * r * h * 1000), b = R.pick([4, 5, 8, 10]), k = R.ri(1, b - 2), left = V * (b - k) / b; if (left !== Math.round(left)) return null;
+    return G(R, `${h} मी उंच व ${r * 100} सेमी त्रिज्येची वृत्तचिती टाकी एका नळाने ठरावीक वेळात 1/${b} भाग भरते. असे ${k} वेळा भरल्यानंतर उरलेल्या भागात किती लिटर पाणी मावेल?`, `A cylindrical tank (height ${h} m, radius ${r * 100} cm) fills 1/${b} in each turn. After ${k} turns, how many litres more will it hold?`, left, [V * k / b, V, left + V / b, left - V / b].filter(x => x !== left && x > 0),
+      [`घनफळ = πr²h = ${V / 1000} मी³ = ${V} लिटर|${V} L`, `भरले ${k}/${b} → उरले ${b - k}/${b} × ${V} = ${left}|left ${left} L`]); }];
+  GA.ga_table = ['तक्त्यावरील प्रश्नसंच (IBPS शैली)|Data table set (IBPS style)', R => {
+    const n = 4, D = R.shuffle([['सोमवार', 'Monday'], ['मंगळवार', 'Tuesday'], ['बुधवार', 'Wednesday'], ['गुरुवार', 'Thursday'], ['शुक्रवार', 'Friday']]).slice(0, n), mx = D.map(() => 5 * R.ri(5, 9)), mn = mx.map(x => x - 5 * R.ri(1, 4));
+    const tab = D.map((d, i) => `${LNG(...d)} ${mx[i]}°/${mn[i]}°`).join(' · '), v = R.ri(0, 2), dif = mx.map((x, i) => x - mn[i]);
+    if (v === 0) { const best = dif.indexOf(Math.max(...dif)); if (dif.filter(x => x === dif[best]).length > 1) return null;
+      return G(R, `तक्ता (कमाल/किमान तापमान): ${tab}. कमाल व किमान तापमानातील फरक कोणत्या दिवशी सर्वात जास्त?`, `Table (max/min temperature): ${tab}. On which day is the difference greatest?`, LNG(...D[best]), D.filter((_, i) => i !== best).map(d => LNG(...d)), [`फरक: ${dif.join(', ')}|differences ${dif.join(', ')}`]); }
+    if (v === 1) { const a = dif.reduce((x, y) => x + y); return G(R, `तक्ता (कमाल/किमान तापमान): ${tab}. सर्व दिवसांच्या कमाल तापमानांची बेरीज व किमान तापमानांची बेरीज यांतील फरक किती?`, `Table (max/min temperature): ${tab}. What is the difference between the sum of maximums and the sum of minimums?`, `${a}°`, [`${mn.reduce((x, y) => x + y)}°`, `${mx.reduce((x, y) => x + y)}°`, `${a + 10}°`], ['⚡ बेरजांचा फरक = फरकांची बेरीज|⚡ difference of sums = sum of differences', `${dif.join(' + ')} = ${a}`]); }
+    const avg = mx.reduce((x, y) => x + y) / n, c = mx.filter(x => x > avg).length; if (mx.some(x => x === avg)) return null; const W = ['शून्य', 'एक', 'दोन', 'तीन', 'चार'], WE = ['none', 'one', 'two', 'three', 'four'];
+    return G(R, `तक्ता (कमाल/किमान तापमान): ${tab}. किती दिवशी कमाल तापमान सरासरी कमाल तापमानापेक्षा जास्त आहे?`, `Table (max/min temperature): ${tab}. On how many days is the maximum above the average maximum?`, LNG(W[c], WE[c]), [0, 1, 2, 3, 4].filter(k => k !== c).map(k => LNG(W[k], WE[k])), [`सरासरी = ${avg}|average ${avg}`, `जास्त: ${mx.filter(x => x > avg).join(', ')}`]); }];
+  GA.ga_seriesSq = ['आकृतिबंध: वर्ग ± 1, क्रमवार गुणाकार|Patterns: squares ± 1, consecutive products', R => {
+    if (R.r() < 0.5) { const s = R.ri(3, 5), arr = [...Array(7)].map((_, i) => (s + i) ** 2 + (i % 2 ? 1 : -1) * (s % 2 ? 1 : -1)), k = R.ri(2, 5), a = arr[k];
+      return G(R, `आकृतिबंधात ? च्या जागी असणारी संख्या कोणती? ${arr.map((x, i) => i === k ? '?' : x).join(', ')}`, `Which number replaces ? : ${arr.map((x, i) => i === k ? '?' : x).join(', ')}`, a, [a + 1, a - 1, a + 2, (s + k) ** 2 === a ? a + 3 : (s + k) ** 2].filter(x => x !== a),
+        [`वर्गसंख्यांच्या जवळ: ${arr.map((x, i) => `${(s + i) ** 2}${x > (s + i) ** 2 ? '+1' : '−1'}`).join(', ')}|near squares, ±1 in turn`]); }
+    const P = [2, 3, 5, 7, 11, 13, 17], arr = P.slice(0, 6).map(p => p * (p - 1)), k = R.ri(2, 4), a = arr[k];
+    return G(R, `खालील श्रेणीत ? च्या जागी असणारे पद कोणते? ${arr.map((x, i) => i === k ? '?' : x).join(', ')}`, `Find ? : ${arr.map((x, i) => i === k ? '?' : x).join(', ')}`, a, [a + 6, a - 6, a + 14, arr[k - 1] * 2].filter(x => x !== a), ['1 × 2, 2 × 3, 4 × 5, 6 × 7, 10 × 11, 12 × 13: मोठे अवयव मूळ संख्या|bigger factors are primes']); }];
+
+  const GA_LESSONS = [
+    ['ga_num', 'संख्याज्ञान', 'Numbers', ['ga_tri', 'ga_sum', 'ga_digits', 'ga_place', 'ga_roman', 'ga_unit', 'ga_contrib'], ['place', 'extremes', 'digits', 'roman', 'words', 'numErr', 'countDigit', 'orderDiff', 'm7oddSum', 'squareCount', 'expandMix', 'numWords', 'orderPick', 'digitCmp', 'oddEven2', 'whoRight', 'm7intDiff']],
+    ['ga_div', 'विभाज्यता व मूळ संख्या', 'Divisibility and primes', ['ga_cfac', 'ga_coprime', 'ga_blank', 'ga_prime'], ['divisors', 'divisible', 'multNth', 'primePair', 'primeCount', 'm7divisible', 'm7cycStmt', 'm7stmt']],
+    ['ga_simp', 'सरलीकरण', 'Simplification', ['ga_sqrt', 'ga_idSimp'], ['bodmas', 'missing', 'divRem', 'crypt', 'opErr', 'sqStory', 'm7index', 'm7nested', 'm7sqFrac', 'm7identity', 'm7factor', 'm7value', 'm7inverse']],
+    ['ga_frac', 'अपूर्णांक व दशांश', 'Fractions and decimals', ['ga_fracLeft', 'ga_fracShare', 'ga_fracBetween'], ['fracAdd', 'fracOf', 'fracOrder', 'mixed', 'fracTimes', 'fracMissing', 'circleFrac', 'shadePct', 'decCompare', 'decOrder', 'decExpand', 'decAddSub', 'm7birds', 'm7recur', 'm7between', 'm7greatest', 'fracPair', 'fracStory']],
+    ['ga_lcm', 'लसावि व मसावि', 'LCM and HCF', ['ga_hcf', 'ga_lcmRem'], ['lcm', 'm7lcmOdd']],
+    ['ga_ratio', 'गुणोत्तर, प्रमाण व एकमान', 'Ratio, proportion and unitary method', ['ga_notes', 'ga_chain'], ['unitary', 'notes', 'rupee', 'serial', 'm7share', 'm7coins', 'notesQuire', 'wheels']],
+    ['ga_pct', 'शेकडेवारी', 'Percentage', ['ga_pctMax', 'ga_pctBase'], ['percent', 'pct', 'cancel', 'm7pctEq', 'm7ratioPct', 'm7votes', 'm7mix', 'm7priceSale']],
+    ['ga_profit', 'नफा-तोटा व सूट', 'Profit, loss and discount', ['ga_dozen', 'ga_kTimes', 'ga_nItems', 'ga_swing'], ['profit', 'profit2', 'm7profit', 'm7disc', 'm7comm', 'm7lossTimes']],
+    ['ga_si', 'सरळव्याज', 'Simple interest', ['ga_siTot'], ['si', 'si2', 'm7si', 'm7ci', 'm7deprec']],
+    ['ga_avg', 'सरासरी, वय, समीकरणे व शाब्दिक', 'Average, age, equations and word problems', ['ga_eq2', 'ga_numEq', 'ga_short', 'ga_sumDif', 'ga_consec'], ['avg', 'age', 'ageSum', 'm7avg', 'm7avgTable', 'm7linear', 'm7ageRatio', 'wordStory', 'expr', 'r7legs', 'r7score']],
+    ['ga_work', 'काम-वेळ, मजुरी व वेग', 'Work, wages and speed', ['ga_wage', 'ga_round', 'ga_days', 'ga_train'], ['work', 'speed', 'm7workers', 'm7train', 'm7boat']],
+    ['ga_meas', 'मापन, पैसे व वेळ', 'Measures, money and time', ['ga_kmhm', 'ga_duration', 'ga_day', 'ga_rope', 'ga_unitMax', 'ga_decHr'], ['measure', 'unitMul', 'prefix', 'thick', 'count', 'time', 'cal5', 'calendar', 'm7unit', 'm7timeAdd', 'dayTime', 'timeUnits', 'festDay', 'sawa']],
+    ['ga_geo', 'घड्याळ व भूमिती', 'Clock and geometry', ['ga_circ', 'ga_comp', 'ga_points', 'ga_clockW', 'ga_rightCnt', 'ga_mirror', 'ga_tri3', 'ga_sqCircle'], ['m7angles', 'm7parallel', 'm7pyth', 'm7triAngle', 'm7cyclic', 'm7quad', 'm7lineStmt', 'm7polygon', 'm7inscribed', 'circle', 'clock', 'r7clock', 'anglePair', 'symPair', 'circlePair', 'clockPair']],
+    ['ga_area', 'परिमिती व क्षेत्रफळ', 'Perimeter and area', ['ga_pits', 'ga_trees', 'ga_scale', 'ga_flags', 'ga_rectCirc'], ['rect', 'fence', 'gridPerim', 'tiling', 'trees', 'm7sqArea', 'm7road', 'm7circle', 'm7squareCircle', 'm7eqTri', 'm7perimCut', 'm7midSquare', 'figRect2']],
+    ['ga_vol', 'घनफळ, पृष्ठफळ व घन', 'Volume, surface and cubes', ['ga_prism', 'ga_paint', 'ga_net', 'ga_tank'], ['solids', 'm7solid', 'm7soil', 'm7tank', 'm7euler', 'r7cubePaint', 'cubePair', 'solidPair']],
+    ['ga_stat', 'सांख्यिकी, आलेख व आकृती मोजणी', 'Statistics, graphs and counting figures', ['ga_table'], ['picto', 'm7graph', 'm7pie', 'pictoPair', 'pictoSet', 'countPair', 'r7triQuad', 'star']],
+    ['ga_ped', 'गणिताचे अध्यापनशास्त्र', 'Teaching mathematics', [], []],
+    ['ga_logic', 'आकृतिबंध, मालिका व तार्किक गणित', 'Patterns, series and reasoning', ['ga_seriesSq'], ['series', 'wrongTerm', 'next3', 'patternPair', 'seriesDown', 'wrongAlt', 'symSeries', 'analogy', 'odd', 'matrix', 'numCode', 'r7symCalc', 'symTable', 'digitCode', 'r7triNum']],
+  ];
+
+  // ── गणित PYQ 2025 (संच A, अधिकृत अंतिम उत्तरसूची जाने. 2026) — मराठी + English (पेपर द्विभाषिक) ──
+  const G25 = '(आलेख: सोमवार कमाल 30°, किमान 20° · मंगळवार 25°, 20° · बुधवार 35°, 25° · गुरुवार 40°, 25°)';
+  const G25e = '(Graph: Monday max 30°, min 20° · Tuesday 25°, 20° · Wednesday 35°, 25° · Thursday 40°, 25°)';
+  PG('ga_num', 2025, 91, '3 ही पहिली त्रिकोणी असेल तर क्रमागत पाचव्या क्रमांकावर येणाऱ्या त्रिकोणी संख्येचा वर्ग किती ?', ['225', '784', '441', '900'], 2,
+    ['त्रिकोणी संख्या: 1, 3, 6, 10, 15, 21 … (प्रत्येक वेळी 2, 3, 4, 5, 6 मिळवा)|Triangular numbers: 1, 3, 6, 10, 15, 21 … (add 2, 3, 4, 5, 6)', '3 पहिली → 3, 6, 10, 15, 21 → पाचवी = 21|3 is first → 3, 6, 10, 15, 21 → fifth = 21', '21² = 441'],
+    { q: 'If 3 is a first triangular number, then what is the square of fifth consecutive triangular number ?', o: ['225', '784', '441', '900'] });
+  PG('ga_num', 2025, 92, '8, 2, 0, 7 हे सर्व अंक वापरून तयार होणाऱ्या मोठ्यात मोठ्या पाच अंकी व लहानात लहान पाच अंकी संख्येतील फरक किती ?', ['66412', '68642', '66642', '68742'], 1,
+    ['चार अंकांनी पाच अंकी संख्या → एक अंक दोनदा वापरावा लागतो|four digits for a five-digit number → one digit is used twice', 'मोठ्यात मोठी: सर्वांत मोठा अंक दोनदा → 88720|greatest: the biggest digit twice → 88720', 'लहानात लहान: 0 दोनदा, पण सुरुवातीला 2 → 20078|smallest: 0 twice, but begin with 2 → 20078', '88720 − 20078 = 68642'],
+    { q: 'What is the difference between the greatest and the smallest five digit numbers which is formed by using all the digits 8, 2, 0, 7 ?', o: ['66412', '68642', '66642', '68742'] });
+  PG('ga_si', 2025, 93, 'नमिताने गृहउद्योगासाठी दसादशे 7½ दराने बँकेकडून 1,50,000 रुपयांचे कर्ज 8 वर्षांसाठी घेतले, तर त्या मुदतीनंतर कर्जफेडीसाठी एकूण किती रक्कम तिने बँकेला परत करावी ?', ['₹ 2,40,000', '₹ 24,000', '₹ 90,000', '₹ 9,00,000'], 0,
+    ['व्याज = P × R × N ÷ 100 = 150000 × 7.5 × 8 ÷ 100 = 90,000|Interest = P × R × N ÷ 100 = 150000 × 7.5 × 8 ÷ 100 = 90,000', '"एकूण रक्कम" = मुद्दल + व्याज = 2,40,000|"total amount" = principal + interest = 2,40,000', '⚠ सापळा: 90,000 (फक्त व्याज) हाही पर्याय दिला आहे|⚠ trap: 90,000 (interest only) is also an option'],
+    { q: 'To start a cottage industry Namita took a loan of 1,50,000 rupees at 7½ p.c.p.a. for 8 years, from the bank. What is the total amount she returned to the bank at the end of that period ?', o: ['₹ 2,40,000', '₹ 24,000', '₹ 90,000', '₹ 9,00,000'] });
+  PG('ga_pct', 2025, 94, 'एका परीक्षेत आराध्याला मराठीत 30 पैकी 24 गुण, गणितात 50 पैकी 38 गुण, विज्ञानात 75 पैकी 63 गुण व हिंदीत 90 पैकी 63 गुण मिळाले, तर तिला कोणत्या विषयात शेकडा अधिक गुण मिळाले ?', ['गणित', 'मराठी', 'हिंदी', 'विज्ञान'], 3,
+    ['मराठी 24/30 = 80% · गणित 38/50 = 76% · विज्ञान 63/75 = 84% · हिंदी 63/90 = 70%|Marathi 80% · Maths 76% · Science 84% · Hindi 70%', '⚡ 63/75 > 63/90 (अंश सारखा → लहान छेद मोठा)|⚡ 63/75 > 63/90 (same top → smaller bottom is bigger)'],
+    { q: 'Aaradhya got 24 marks out of 30 in Marathi, 38 marks out of 50 in Mathematics, 63 marks out of 75 in Science, 63 marks out of 90 in Hindi. In which subject did she get maximum percentage of marks ?', o: ['Mathematics', 'Marathi', 'Hindi', 'Science'] });
+  PG('ga_profit', 2025, 95, 'सोनालीने 50 डझन केळी ₹ 60 डझन दराने खरेदी केली व ₹ 550 शेकडा या दराने विकल्यास किती रुपये नफा किंवा तोटा होईल ?', ['₹ 400 नफा', '₹ 300 नफा', '₹ 400 तोटा', '₹ 300 तोटा'], 1,
+    ['खरेदी = 50 × 60 = ₹ 3000; केळी = 50 × 12 = 600|cost = 50 × 60 = ₹ 3000; bananas = 50 × 12 = 600', 'विक्री = 600 ÷ 100 × 550 = ₹ 3300|selling = 600 ÷ 100 × 550 = ₹ 3300', 'नफा = 3300 − 3000 = ₹ 300|profit = ₹ 300'],
+    { q: 'Sonali bought 50 dozen bananas at the rate of ₹ 60 per dozen and sold them at the rate of ₹ 550 per hundred. What will be the percentage of her profit or loss ?', o: ['₹ 400 profit', '₹ 300 profit', '₹ 400 loss', '₹ 300 loss'] });
+  PG('ga_geo', 2025, 96, 'दोन समांतर रेषांना एका छेदिकेने छेदल्यास संगतकोनांच्या किती जोड्या मिळतील ?', ['पाच', 'दोन', 'चार', 'सहा'], 2,
+    ['छेदिकेमुळे 8 कोन तयार होतात|a transversal makes 8 angles', 'संगतकोन 4 जोड्या · व्युत्क्रम 2 · आंतरकोन 2|corresponding 4 pairs · alternate 2 · interior 2'],
+    { q: 'When two parallel lines are intersected by a transversal, how many pairs of corresponding angles will form ?', o: ['five', 'two', 'four', 'six'] });
+  PG('ga_geo', 2025, 97, 'O केंद्र असलेल्या वर्तुळातील 16 सेमी लांबीची जीवा PQ ही वर्तुळकेंद्रापासून 6 सेमी अंतरावर असल्यास त्या वर्तुळाची त्रिज्या किती ?', ['8 सेमी', '14 सेमी', '10 सेमी', '16 सेमी'], 2,
+    ['केंद्रातून जीवेवर लंब जीवेला दुभागतो → अर्धी जीवा 8|the perpendicular from the centre halves the chord → half-chord 8', 'r² = 8² + 6² = 100 → r = 10 (6-8-10 त्रिकूट)|r² = 8² + 6² = 100 → r = 10 (6-8-10 triple)'],
+    { q: 'O is the centre of a circle. Find the radius of that circle if the chord PQ of length 16 cm is at a distance of 6 cm from the centre of the circle.', o: ['8 cm', '14 cm', '10 cm', '16 cm'] });
+  PG('ga_simp', 2025, 98, '[√(800 − 175) × √(0.58 + 0.06) × √1024] ÷ [√100 × √256] = किती ?', ['4', '0.4', '40', '0.04'], 0,
+    ['√625 = 25 · √0.64 = 0.8 · √1024 = 32|√625 = 25 · √0.64 = 0.8 · √1024 = 32', 'अंश = 25 × 0.8 × 32 = 640; छेद = 10 × 16 = 160|top = 640; bottom = 160', '640 ÷ 160 = 4'],
+    { q: '[√(800 − 175) × √(0.58 + 0.06) × √1024] ÷ [√100 × √256] = ?', o: ['4', '0.4', '40', '0.04'] });
+  PG('ga_avg', 2025, 99, '5 ताटे व 10 वाट्यांची किंमत 1,000 रुपये आहे. 2 ताटे व 8 वाट्यांची किंमत ₹ 560 आहे, तर एका ताटाच्या किंमतीत किती वाट्या मिळतील ?', ['4', '5', '2', '3'], 3,
+    ['5 ने भागा: ताट + 2 वाट्या = 200 · 2 ने भागा: ताट + 4 वाट्या = 280|÷5: dish + 2 bowls = 200 · ÷2: dish + 4 bowls = 280', 'वजा करा: 2 वाट्या = 80 → वाटी = 40, ताट = 120|subtract: 2 bowls = 80 → bowl = 40, dish = 120', '120 ÷ 40 = 3'],
+    { q: '5 dishes and 10 bowls cost ₹ 1,000 and 2 dishes and 8 bowls cost ₹ 560. How many bowls will get in the cost of one dish ?', o: ['4', '5', '2', '3'] });
+  PG('ga_div', 2025, 100, '72 आणि 96 यांचे सामाईक विभाजक किती आहेत ?', ['24', '8', '12', '6'], 1,
+    ['⚡ सामाईक विभाजक = मसाविचे विभाजक|⚡ common factors = factors of the HCF', 'मसावि(72, 96) = 24 = 2³ × 3 → विभाजक (3+1)(1+1) = 8|HCF = 24 = 2³ × 3 → (3+1)(1+1) = 8 factors'],
+    { q: 'How many common factors of 72 and 96 are there ?', o: ['24', '8', '12', '6'] });
+  PG('ga_work', 2025, 101, 'एक भिंत बांधण्यासाठी दररोज 8 मजूर लावल्यास 5 दिवस लागतात. मजुरांची संख्या 5/4 पट केल्यास तीच भिंत बांधण्यासाठी पूर्वीपेक्षा किती कमी दिवस लागतील ?', ['1', '3', '4', '2'], 0,
+    ['एकूण काम = 8 × 5 = 40 मजूर-दिवस|total work = 8 × 5 = 40 man-days', 'नवे मजूर = 8 × 5/4 = 10 → 40 ÷ 10 = 4 दिवस|new workers = 10 → 4 days', '5 − 4 = 1 दिवस कमी|1 day less'],
+    { q: '8 workers take 5 days to build a wall, if they work everyday. If 5/4 times of number of workers work then how many less days will be required than previous days to build the same wall ?', o: ['1', '3', '4', '2'] });
+  PG('ga_avg', 2025, 102, 'एका संख्येची तीनपट आणि 6 यांची बेरीज पंधराच्या चौपटीइतकी आहे, तर त्या संख्येची निमपट किती ?', ['30', '18', '9', '15'], 2,
+    ['3x + 6 = 4 × 15 = 60 → 3x = 54 → x = 18|3x + 6 = 60 → x = 18', 'निमपट = 18 ÷ 2 = 9 (⚠ 18 हा सापळा)|half = 9 (⚠ 18 is the trap)'],
+    { q: 'The sum of three times a number and 6 is equal to four times of fifteen. What is the half of that number ?', o: ['30', '18', '9', '15'] });
+  PG('ga_meas', 2025, 103, 'सव्वापाच किमी लांबीच्या रस्त्याला डांबरीकरण करायचे आहे. त्यापैकी साडेनऊ हेक्टोमीटर लांबीच्या रस्त्याचे डांबरीकरण पूर्ण झाले, तर अजून किती मीटर लांबीच्या रस्त्याचे डांबरीकरण बाकी आहे ?', ['4250 मी.', '4200 मी.', '4300 मी.', '5155 मी.'], 2,
+    ['सव्वापाच किमी = 5.25 किमी = 5250 मी|5¼ km = 5250 m', 'साडेनऊ हेक्टोमीटर = 9.5 × 100 = 950 मी|9½ hm = 950 m', '5250 − 950 = 4300 मी'],
+    { q: 'Five and a quarter km road is to be tarred. Out of which nine and half hectometre long road is completed. How much metre long road will remain to be completed ?', o: ['4250 m', '4200 m', '4300 m', '5155 m'] });
+  PG('ga_meas', 2025, 104, 'सकाळी पावणेआठ वाजता सुरू झालेला क्रिकेटचा सामना त्याच दिवशी दुपारी अडीच वाजता संपला, तर सामना किती वेळ चालू होता ?', ['पावणेसात तास', 'पावणेपाच तास', 'सव्वासहा तास', 'सव्वासात तास'], 0,
+    ['पावणेआठ = 7:45 · अडीच (दुपारी) = 14:30|7:45 to 14:30', '7:45 → 14:45 = 7 तास, त्यातून 15 मिनिटे कमी → 6 तास 45 मि = पावणेसात तास|7:45 → 14:45 is 7 h, less 15 min → 6 h 45 min'],
+    { q: 'A cricket match started at quarter to eight in the morning and was over on same day at half past two in the afternoon. How long was the match was on ?', o: ['quarter to seven hrs.', 'quarter to five hrs.', 'quarter past six hrs.', 'quarter past seven hrs.'] });
+  PG('ga_simp', 2025, 105, '36060 मण्यांपासून प्रत्येकी 12 मण्यांची एक माळ याप्रमाणे माळा तयार केल्यास जास्तीत जास्त किती माळा तयार होतील ?', ['305', '350', '30005', '3005'], 3,
+    ['36060 ÷ 12: 36 ÷ 12 = 3, 0 ÷ 12 = 0 (शून्य लिहा!), 60 ÷ 12 = 5 → 3005|36 ÷ 12 = 3, 0 → 0 (write the zero!), 60 ÷ 12 = 5 → 3005', '⚡ भागाकारात मधला 0 विसरू नका (305 हा सापळा)|⚡ do not drop the middle 0 (305 is the trap)'],
+    { q: 'If each necklace have 12 beeds in it, then how many necklaces will be formed using 36060 beeds ?', o: ['305', '350', '30005', '3005'] });
+  PG('ga_frac', 2025, 106, 'एका पुस्तकाची 5/7 पाने वाचली तेव्हा 56 पाने वाचायची शिल्लक राहिली, तर त्या पुस्तकात एकूण किती पाने असतील ?', ['196', '302', '130', '140'], 0,
+    ['उरलेला भाग = 1 − 5/7 = 2/7|part left = 2/7', '2/7 = 56 → 1/7 = 28 → एकूण = 28 × 7 = 196|1/7 = 28 → total = 196'],
+    { q: '56 pages remain to read if 5/7th of pages of a book are read. What is the total number of pages of a book ?', o: ['196', '302', '130', '140'] });
+  PG('ga_ratio', 2025, 107, '4.5 मी कापडापासून दोन शर्ट शिवले जातात, तर 15 शर्ट शिवण्यासाठी किती कापड लागेल ?', ['67.5 मी', '30 मी', '33.75 मी', '60 मी'], 2,
+    ['एका शर्टला 4.5 ÷ 2 = 2.25 मी|one shirt = 2.25 m', '15 × 2.25 = 33.75 मी'],
+    { q: 'For stitching two shirts 4.5 m cloth is required. How much cloth in metre is required to stitch 15 such shirts ?', o: ['67.5 m', '30 m', '33.75 m', '60 m'] });
+  PG('ga_geo', 2025, 108, '\'O\' केंद्र असलेले वर्तुळ ∠ADB च्या बाजूंना बिंदू A व बिंदू B मध्ये स्पर्श करते. जर m∠ADB = 68° असेल, तर m∠AOB = किती ?', ['180°', '112°', '248°', '122°'], 1,
+    ['स्पर्शिका ⟂ त्रिज्या → ∠OAD = ∠OBD = 90°|tangent ⟂ radius → two angles of 90°', 'चौकोन OADB: 360 − 90 − 90 − 68 = 112°|quadrilateral: 360 − 180 − 68 = 112°', '⚡ केंद्रातील कोन = 180° − बाहेरचा कोन|⚡ angle at centre = 180° − outside angle'],
+    { q: 'A circle having centre \'O\' touches the sides of ∠ADB at point A and point B. If m∠ADB = 68°, then m∠AOB = ?', o: ['180°', '112°', '248°', '122°'] });
+  PG('ga_work', 2025, 109, 'काही मजुरांची 10 दिवसांची मजुरी ₹ 19,200 मिळते. मजुरांची संख्या 3 ने कमी केली तर 5 दिवसांची मजुरी ₹ 6,000 होत असल्यास, प्रत्येक मजुराची एका दिवसाची मजुरी किती असेल ?', ['₹ 320', '₹ 180', '₹ 160', '₹ 240'], 3,
+    ['सर्व मजुरांची एका दिवसाची मजुरी = 19200 ÷ 10 = 1920|all workers, one day = 1920', '3 कमी मजुरांची एका दिवसाची = 6000 ÷ 5 = 1200|3 fewer workers, one day = 1200', '3 मजुरांची एका दिवसाची = 720 → एकाची = 240|3 workers = 720 → one = 240'],
+    { q: 'Some workers get wages of ₹ 19,200 for 10 days. If number of workers is decreased by 3, then they get wages of ₹ 6,000 for 5 days. Find the wages of each worker for a day.', o: ['₹ 320', '₹ 180', '₹ 160', '₹ 240'] });
+  PG('ga_avg', 2025, 110, 'पाच कुटुंबांनी अनुक्रमे 45 किग्रॅ, 60 किग्रॅ, 50 किग्रॅ, 24 किग्रॅ आणि 31 किग्रॅ याप्रमाणे तांदूळ जमवले. ते सर्व तांदूळ पाच समान पिशव्यात भरायचे असल्यास प्रत्येक पिशवीत किती तांदूळ भरावे ?', ['44 किग्रॅ', '42 किग्रॅ', '40 किग्रॅ', '39 किग्रॅ'], 1,
+    ['समान वाटणी = सरासरी|equal share = average', '45 + 60 + 50 + 24 + 31 = 210 → 210 ÷ 5 = 42|total 210 → 42'],
+    { q: 'Five families collected 45 kg, 60 kg, 50 kg, 24 kg and 31 kg rice respectively. If whole quantity of rice is to filled in 5 equal sized bags, then how much rice should be filled in each bag ?', o: ['44 kg', '42 kg', '40 kg', '39 kg'] });
+  PG('ga_geo', 2025, 111, 'एका वर्तुळाच्या केंद्रीय कोनाचे माप 125° आहे, तर त्या कोनाच्या संगत विशालकंसाचे माप किती असेल ?', ['45°', '235°', '135°', '225°'], 1,
+    ['लघुकंस = केंद्रीय कोन = 125°|minor arc = central angle = 125°', 'विशालकंस = 360° − 125° = 235°|major arc = 235°'],
+    { q: 'The measure of a central angle is 125°. What is the measure of its corresponding major arc ?', o: ['45°', '235°', '135°', '225°'] });
+  PG('ga_vol', 2025, 112, 'पंचकोनी चितीच्या (पंचकोनी प्रिझम) शिरोबिंदूंची संख्या ही पृष्ठांच्या संख्येपेक्षा कितीने जास्त आहे ?', ['3 ने', '5 ने', '7 ने', '4 ने'], 0,
+    ['n-कोनी चिती: शिरोबिंदू 2n, पृष्ठे n + 2, कडा 3n|n-gonal prism: vertices 2n, faces n + 2, edges 3n', 'n = 5: शिरोबिंदू 10, पृष्ठे 7 → 10 − 7 = 3|vertices 10, faces 7 → 3'],
+    { q: 'By how much number of vertices of the pentagonal prism exceeds the number of sides (faces) of the same ?', o: ['by 3', 'by 5', 'by 7', 'by 4'] });
+  PG('ga_area', 2025, 113, 'एका आकृतीत लहान चौरस 1, 2, 3, 4 अशा ओळींत (मनोऱ्यासारखे) मांडले आहेत. प्रत्येक लहान चौरसाची परिमिती 9.6 सेमी आहे, तर संपूर्ण आकृतीची परिमिती किती ?', ['31.2 सेमी', '45.6 सेमी', '96 सेमी', '38.4 सेमी'], 3,
+    ['बाजू = 9.6 ÷ 4 = 2.4 सेमी|side = 2.4 cm', '⚡ पायऱ्यांची आकृती: आडव्या बाजू = 2 × तळाची रुंदी (4) = 8, उभ्या = 2 × उंची (4) = 8 → 16 बाजू|⚡ staircase: horizontal = 2 × base (4) = 8, vertical = 2 × height (4) = 8 → 16 sides', '16 × 2.4 = 38.4 सेमी'],
+    { q: 'Small squares are arranged in rows of 1, 2, 3 and 4 (like a tower). The perimeter of each small square is 9.6 cm. What is the perimeter of the whole figure ?', o: ['31.2 cm', '45.6 cm', '96 cm', '38.4 cm'] });
+  PG('ga_ratio', 2025, 114, '₹ 8,400 रकमेत ₹ 200 व ₹ 500 किंमतीच्या समान नोटा आहेत, तर त्या रकमेत एकूण किती नोटा आहेत ?', ['24', '12', '16', '20'], 0,
+    ['एक जोडी (200 + 500) = 700|one pair = 700', '8400 ÷ 700 = 12 जोड्या → नोटा = 12 × 2 = 24|12 pairs → 24 notes', '⚠ 12 (फक्त एका प्रकारच्या नोटा) हा सापळा|⚠ 12 is the trap'],
+    { q: 'In an amount there are equal number of notes of ₹ 200 and ₹ 500. Total amount is ₹ 8,400. What is the total number of notes in the given amount ?', o: ['24', '12', '16', '20'] });
+  PG('ga_area', 2025, 115, '12 मी लांब व 9 मी रुंद आयताकृती जागेत दीड मीटर बाजूचे घनाकृती चार खड्डे खणल्यास, उरलेल्या जागेचे क्षेत्रफळ किती ?', ['96 चौ.मी.', '99 चौ.मी.', '18 चौ.मी.', '105.75 चौ.मी.'], 1,
+    ['जागा = 12 × 9 = 108 चौ.मी.|field = 108 sq.m', 'एक खड्डा (वरचा चौरस) = 1.5 × 1.5 = 2.25; चार = 9|one pit top = 2.25; four = 9', '108 − 9 = 99 चौ.मी.'],
+    { q: 'In a rectangular field of length 12 m and breadth 9 m, 4 cube shaped pits each having side of one and half metre are dug. What is the area of the remaining field ?', o: ['96 sq.m', '99 sq.m', '18 sq.m', '105.75 sq.m'] });
+  PG('ga_vol', 2025, 116, '150 सेमी लांब, 120 सेमी रुंद व 90 सेमी उंची असणाऱ्या इष्टिकाचिती आकाराच्या पेटीला बाहेरून रंग देण्यासाठी ₹ 50 चौ.मी. दराने किती रुपये खर्च येईल ?', ['₹ 446', '₹ 432', '₹ 423', '₹ 342'], 2,
+    ['आधी मीटरमध्ये: 1.5, 1.2, 0.9|first to metres: 1.5, 1.2, 0.9', 'पृष्ठफळ = 2(lb + bh + lh) = 2(1.8 + 1.08 + 1.35) = 8.46 चौ.मी.|surface = 2(1.8 + 1.08 + 1.35) = 8.46 sq.m', '8.46 × 50 = ₹ 423'],
+    { q: 'The cuboidal box having dimensions 150 cm × 120 cm × 90 cm is to be painted from outer side. If the painter charges ₹ 50 per sq.m, then how much will the painting cost ?', o: ['₹ 446', '₹ 432', '₹ 423', '₹ 342'] });
+  PG('ga_div', 2025, 117, 'खालीलपैकी सहमूळ संख्या नसलेली जोडी कोणती ?', ['165 व 92', '140 व 177', '308 व 295', '207 व 195'], 3,
+    ['सहमूळ = 1 शिवाय सामाईक विभाजक नाही|co-prime = no common factor but 1', '⚡ आधी 2, 3, 5 तपासा: 207 (2+0+7 = 9) व 195 (1+9+5 = 15) दोन्ही 3 ने भाज्य|⚡ test 2, 3, 5 first: 207 and 195 both divisible by 3'],
+    { q: 'Find the pair of numbers which are not co-prime ?', o: ['165 and 92', '140 and 177', '308 and 295', '207 and 195'] });
+  PG('ga_stat', 2025, 118, `एका गावाचे चार दिवसांचे कमाल व किमान तापमान स्तंभालेखात दिले आहे ${G25}. कमाल व किमान तापमानातील फरक कोणत्या दिवशी सर्वात जास्त आहे ?`, ['मंगळवार', 'गुरुवार', 'बुधवार', 'सोमवार'], 1,
+    ['फरक: सोम 10, मंगळ 5, बुध 10, गुरु 15|differences: 10, 5, 10, 15', 'सर्वात जास्त → गुरुवार|largest → Thursday'],
+    { q: `The bar graph shows the maximum and minimum temperatures of 4 days in a village ${G25e}. On which day, the difference between the lowest and the highest temperature is maximum ?`, o: ['Tuesday', 'Thursday', 'Wednesday', 'Monday'] });
+  PG('ga_stat', 2025, 119, `एका गावाचे चार दिवसांचे कमाल व किमान तापमान स्तंभालेखात दिले आहे ${G25}. चार दिवसाच्या किमान तापमानाची बेरीज व कमाल तापमानांची बेरीज यांतील फरक किती ?`, ['40°', '90°', '130°', '50°'], 0,
+    ['कमाल बेरीज = 30 + 25 + 35 + 40 = 130 · किमान = 20 + 20 + 25 + 25 = 90|max sum 130 · min sum 90', '⚡ बेरजांचा फरक = फरकांची बेरीज = 10 + 5 + 10 + 15 = 40|⚡ difference of sums = sum of differences = 40'],
+    { q: `The bar graph shows the maximum and minimum temperatures of 4 days in a village ${G25e}. What is the difference between the sum of the lowest temperatures and sum of the highest temperatures of four days ?`, o: ['40°', '90°', '130°', '50°'] });
+  PG('ga_geo', 2025, 120, 'सव्वाअकरा वाजता घड्याळातील तासकाटा व मिनिटकाटा यांमध्ये किती अंशाचा कोन होईल ?', ['120°', '127.5°', '112.5°', '130°'], 2,
+    ['⚡ कोन = 30 × तास − 5.5 × मिनिटे (वजा चिन्ह सोडा)|⚡ angle = 30H − 5.5M (ignore the sign)', '30 × 11 − 5.5 × 15 = 330 − 82.5 = 247.5 → 360 − 247.5 = 112.5°|247.5 → 360 − 247.5 = 112.5°'],
+    { q: 'What is the angle between the hour hand and minute hand at quarter past eleven ?', o: ['120°', '127.5°', '112.5°', '130°'] });
+
+  // ── गणित PYQ 2024 (संच D, अधिकृत अंतिम उत्तरसूची 01-01-2025). प्र. 103 (आकृतीतील त्रिकोण मोजा) आकृतीशिवाय शक्य नाही → engine चा आकृती-मोजणी प्रकार ──
+  const G24 = '(विभाजित स्तंभालेख, 1 सेमी = 5 विद्यार्थी: वर्ग A — मुलगे 20, मुली 20 · B — मुलगे 15, मुली 10 · C — मुलगे 30, मुली 15 · D — मुलगे 10, मुली 25)';
+  PG('ga_num', 2024, 91, '(M वजा D) गुणिले X भागिले L = ? (रोमन अंक)', ['C', 'D', 'L', 'M'], 0,
+    ['M = 1000, D = 500, X = 10, L = 50, C = 100', '(1000 − 500) × 10 ÷ 50 = 100 = C'], null);
+  PG('ga_frac', 2024, 92, 'एका वर्तुळाचे 9 समान भाग केले असून त्यांपैकी 7 भाग रंगवलेले आहेत. न रंगवलेला भाग दर्शवणारा अपूर्णांक पर्यायातून निवडा :', ['3/7', '1/4', '3/4', '2/9'], 3,
+    ['एकूण समान भाग = छेद (9)|total equal parts = denominator (9)', 'न रंगवलेले भाग = अंश (9 − 7 = 2) → 2/9|unshaded = numerator → 2/9'], null);
+  PG('ga_area', 2024, 93, 'एका रस्त्याची लांबी 2 किमी 560 मी आहे. त्या रस्त्याच्या कडेने प्रत्येकी 6.4 मी अंतरावर झाडे लावायची आहेत, तर रस्त्याच्या दुतर्फा लावण्यासाठी जास्तीत जास्त किती झाडे लागतील ?', ['400', '802', '401', '800'], 1,
+    ['2560 ÷ 6.4 = 400 अंतरे|400 gaps', 'एका बाजूला झाडे = अंतरे + 1 = 401|one side = gaps + 1 = 401', 'दुतर्फा = 2 × 401 = 802 (⚠ 800 सापळा)|both sides = 802 (⚠ 800 is the trap)'], null);
+  PG('ga_geo', 2024, 94, 'खालीलपैकी सत्य विधानांसाठी योग्य पर्याय कोणता ? (A) समांतरभुज चौकोनाच्या संमुख भुजा एकरूप असतात (B) समांतरभुज चौकोनाचे संमुख कोन एकरूप असतात (C) समांतरभुज चौकोनाचे कर्ण परस्परांना दुभागतात', ['(A), (B), (C) सर्व', 'फक्त (B) आणि (C)', 'फक्त (A) आणि (C)', 'फक्त (C)'], 0,
+    ['समांतरभुज चौकोनाचे तीनही गुणधर्म खरे: संमुख भुजा समान, संमुख कोन समान, कर्ण परस्परांना दुभागतात|all three are properties of a parallelogram', '⚠ कर्ण समान नसतात (ते आयत/चौरसात)|⚠ diagonals are not equal (that is rectangle/square)'], null);
+  PG('ga_vol', 2024, 95, 'एका घडणीत A व H हे षटकोन असून B, F, C, G, E, D हे सहा आयत एका ओळीत क्रमाने आहेत. या घडणीपासून षटकोनी चिती तयार केल्यास त्यातील समोरासमोरील पृष्ठांवरील अक्षरांची चुकीची जोडी कोणती ?', ['A – H', 'B – G', 'C – E', 'C – D'], 2,
+    ['दोन षटकोन (A, H) समोरासमोर|the two hexagons face each other', 'ओळीतील 6 आयतांत पहिला–चौथा, दुसरा–पाचवा, तिसरा–सहावा समोरासमोर: B–G, F–E, C–D|in the row of 6: 1st–4th, 2nd–5th, 3rd–6th face each other', 'C–E ही जोडी शेजारची → चुकीची|C–E are neighbours → wrong pair'], null);
+  PG('ga_vol', 2024, 96, '60 सेमी बाजू असणाऱ्या घनाकृती लाकडी पेटीस बाहेरून खालचा पृष्ठभाग वगळून रंग देण्यासाठी ₹ 30 प्रति चौमी दराने किती रुपये खर्च होईल ?', ['₹ 54', '₹ 60', '₹ 90', '₹ 45'], 0,
+    ['बाजू 0.6 मी → एक पृष्ठ 0.36 चौमी|side 0.6 m → one face 0.36 sq.m', 'खालचा वगळून 5 पृष्ठे = 1.8 चौमी|5 faces = 1.8 sq.m', '1.8 × 30 = ₹ 54'], null);
+  PG('ga_area', 2024, 97, '50 मी लांबी व 30 मी रुंदी असणाऱ्या आयताकृती बागेच्या बाहेरील सर्व बाजूने 5 मी रुंदीचा रस्ता तयार केल्यास रस्त्याच्या जागेचे क्षेत्रफळ किती होईल ?', ['800 चौमी', '475 चौमी', '950 चौमी', '900 चौमी'], 3,
+    ['बाहेरचा आयत: (50 + 10) × (30 + 10) = 2400|outer: 60 × 40 = 2400', 'रस्ता = 2400 − 50 × 30 = 900 चौमी|road = 2400 − 1500 = 900', '⚡ बाहेरील रस्ता = 2w(l + b + 2w) = 10 × 90 = 900|⚡ outside road = 2w(l + b + 2w)'], null);
+  PG('ga_geo', 2024, 98, 'एका कोनाचा कोटिकोन 35° मापाचा आहे, तर त्याच्या पूरककोनाचे माप किती ?', ['55°', '135°', '120°', '125°'], 3,
+    ['कोन = 90 − 35 = 55°|angle = 55°', 'पूरककोन = 180 − 55 = 125°|supplement = 125°', '⚡ पूरककोन = कोटिकोन + 90|⚡ supplement = complement + 90'], null);
+  PG('ga_num', 2024, 99, '1 ते 50 पर्यंतच्या संख्यांची बेरीज किती येते ?', ['1275', '1265', '1175', '1375'], 0,
+    ['⚡ 1 ते n बेरीज = n(n + 1) ÷ 2|⚡ sum 1 to n = n(n + 1) ÷ 2', '50 × 51 ÷ 2 = 1275'], null);
+  PG('ga_si', 2024, 100, 'स्वराने शिक्षणासाठी द.सा.द.शे. 7 दराने बँकेकडून ₹ 80,000 काही वर्षांसाठी कर्जाऊ घेतले. मुदतीअखेर तिने बँकेला ₹ 96,800 व्याजासह परत केले, तर स्वराने ती रक्कम किती वर्षांमध्ये परत केली ?', ['5', '3', '4', '7'], 1,
+    ['व्याज = 96800 − 80000 = 16800|interest = 16800', 'एका वर्षाचे व्याज = 80000 × 7 ÷ 100 = 5600|one year = 5600', '16800 ÷ 5600 = 3 वर्षे'], null);
+  PG('ga_work', 2024, 101, 'विहानने एका आयताकृती मैदानाच्या कडेने 15 फेऱ्या मारल्या, तेव्हा एकूण 5.1 किमी अंतर चालून पूर्ण झाले. त्या मैदानाची लांबी 100 मी असल्यास रुंदी किती असेल ?', ['140 मी', '70 मी', '35 मी', '50 मी'], 1,
+    ['एक फेरी = परिमिती = 5100 ÷ 15 = 340 मी|one round = 340 m', 'l + b = 170 → b = 170 − 100 = 70 मी'], null);
+  PG('ga_ratio', 2024, 102, '₹ 1,300 रकमेत ₹ 50 च्या नोटांच्या 3/4 पट नोटा ₹ 20 च्या आहेत, तर कोणत्या नोटा कितीने अधिक आहेत ?', ['₹ 50 च्या 5 ने अधिक आहेत', '₹ 20 च्या 5 ने अधिक आहेत', '₹ 20 च्या 3 ने अधिक आहेत', '₹ 50 च्या 4 ने अधिक आहेत'], 0,
+    ['₹ 50 च्या 4 नोटा व ₹ 20 च्या 3 नोटा = एक गट = 260|a set: 4 × 50 + 3 × 20 = 260', '1300 ÷ 260 = 5 गट → 20 व 15 नोटा|5 sets → 20 and 15 notes', '₹ 50 च्या 5 ने अधिक'], null);
+  PG('ga_profit', 2024, 104, 'विकासने प्रत्येकी ₹ 120 किंमतीच्या 25 वह्या, प्रत्येकी ₹ 32 किंमतीचे 5 पेन व ₹ 140 किंमतीची कंपासपेटी खरेदी केली, तर त्याने एकूण किती किंमतीच्या वस्तू खरेदी केल्या ?', ['₹ 3,000', '₹ 3,600', '₹ 3,160', '₹ 3,300'], 3,
+    ['3000 + 160 + 140 = ₹ 3300'], null);
+  PG('ga_div', 2024, 105, '35 □ 2 □ 6 या सहा अंकी संख्येला 3 ने पूर्ण भाग जाण्यासाठी □ च्या जागी असलेल्या समान अंक कोणता ?', ['4', '5', '2', '9'], 0,
+    ['अंकांची बेरीज = 3 + 5 + 2 + 6 + 2□ = 16 + 2□|digit sum = 16 + 2□', '□ = 4 → 24 (3 ने भाज्य) ✓; 5 → 26, 2 → 20, 9 → 34 ✗|□ = 4 → 24 ✓'], null);
+  PG('ga_ratio', 2024, 106, 'अडीच लीटर पेट्रोलमध्ये एक मोटारसायकल 162.5 किमी अंतर जाते, तर 455 किमी अंतर जाण्यासाठी किती लीटर पेट्रोल लागेल ?', ['8 ली', '7.5 ली', '7 ली', '6.5 ली'], 2,
+    ['1 ली → 162.5 ÷ 2.5 = 65 किमी|1 L → 65 km', '455 ÷ 65 = 7 ली'], null);
+  PG('ga_meas', 2024, 107, '2020 सालातील प्रजासत्ताक दिन गुरुवारी असल्यास त्याच वर्षातील महाराष्ट्र दिनाचा वार कोणता ?', ['सोमवार', 'मंगळवार', 'बुधवार', 'शुक्रवार'], 1,
+    ['26 जाने → 1 मे: 5 + 29 (लीप) + 31 + 30 + 1 = 96 दिवस|26 Jan → 1 May = 96 days', '96 ÷ 7 = बाकी 5 → गुरुवार + 5 = मंगळवार|remainder 5 → Thursday + 5 = Tuesday'], null);
+  PG('ga_meas', 2024, 108, 'एका खोक्यात प्रत्येकी 150 ग्रॅम वजनाचे 15 बिस्किट पुडे, प्रत्येकी 100 ग्रॅम वजनाचे 28 बिस्किट पुडे व प्रत्येकी 50 ग्रॅम वजनाचे 8 बिस्किट पुडे ठेवले. खोक्यासह बिस्किट पुड्यांचे एकूण वजन सव्वासहा किग्रॅ भरले, तर फक्त खोक्याचे वजन किती ?', ['800 ग्रॅम', '1050 ग्रॅम', '80 ग्रॅम', '0.8 ग्रॅम'], 0,
+    ['पुडे = 2250 + 2800 + 400 = 5450 ग्रॅम|packets = 5450 g', 'सव्वासहा किग्रॅ = 6250 ग्रॅम → खोके = 800 ग्रॅम|6¼ kg = 6250 g → box = 800 g'], null);
+  PG('ga_avg', 2024, 109, 'राजचे आजचे वय त्याच्या लहान बहिणीपेक्षा चार वर्षांनी अधिक आहे. पाच वर्षांनंतर त्या दोघांचे एकूण वय 30 वर्षे होईल, तर दोन वर्षांपूर्वी राजचे वय किती होते ?', ['12 वर्षे', '13 वर्षे', '8 वर्षे', '10 वर्षे'], 3,
+    ['आजची बेरीज = 30 − 5 − 5 = 20|sum today = 20', 'राज = (20 + 4) ÷ 2 = 12|Raj = 12', '2 वर्षांपूर्वी = 10 (⚠ 12 सापळा)|2 years ago = 10'], null);
+  PG('ga_pct', 2024, 110, 'आज शाळेच्या पटावरील 400 विद्यार्थ्यांपैकी 340 विद्यार्थी हजर आहेत, तर शेकडा किती विद्यार्थी गैरहजर आहेत ?', ['85', '20', '15', '25'], 2,
+    ['गैरहजर = 60 → 60 ÷ 400 × 100 = 15|absent 60 → 15%', '⚠ 85 = हजर टक्के (सापळा)|⚠ 85 is present % (trap)'], null);
+  PG('ga_profit', 2024, 111, 'एक वस्तू ₹ 560 ला विकल्याने जितका तोटा होतो त्याच्या तिप्पट नफा ती वस्तू 640 रुपयांस विकल्याने होतो, तर वस्तूची मूळची खरेदी किंमत किती ?', ['₹ 590', '₹ 580', '₹ 600', '₹ 620'], 1,
+    ['640 − x = 3(x − 560) → 4x = 2320 → x = 580|4x = 2320 → 580', '⚡ पर्याय तपासा: 580 → तोटा 20, नफा 60 = 3 × 20 ✓|⚡ check options: loss 20, profit 60 ✓'], null);
+  PG('ga_num', 2024, 112, '5,67,438 या संख्येतील 6 ची स्थानिक किंमत 4 च्या स्थानिक किंमतीच्या किती पट आहे ?', ['59,600', '1,500', '150', '5,960'], 2,
+    ['6 → 60,000 · 4 → 400|6 → 60,000 · 4 → 400', '60000 ÷ 400 = 150', '⚡ अंकांचे गुणोत्तर (6/4) × स्थानांतील शून्ये (10²) = 1.5 × 100|⚡ (6/4) × 10^(gap of places)'], null);
+  PG('ga_area', 2024, 113, 'लांबीच्या निमपट रुंदी असणाऱ्या आयताचे क्षेत्रफळ 288 चौसेमी आहे. जर त्या आयताची रुंदी 3/4 व लांबी 3/2 केली, तर आयताचे क्षेत्रफळ किती होईल ?', ['196 चौसेमी', '441 चौसेमी', '324 चौसेमी', '162 चौसेमी'], 2,
+    ['⚡ नवे क्षेत्रफळ = जुने × 3/4 × 3/2 = 288 × 9/8 = 324|⚡ new area = old × 3/4 × 3/2 = 324', '(लांबी-रुंदी काढायची गरजच नाही)|(no need to find the sides)'], null);
+  PG('ga_avg', 2024, 114, 'आठ पोत्यात अनुक्रमे 40 किग्रॅ, 25 किग्रॅ, 72 किग्रॅ, 69 किग्रॅ, 63 किग्रॅ, 58 किग्रॅ, 45 किग्रॅ, 38 किग्रॅ याप्रमाणे गहू आहे. तो समान 10 पोत्यांत भरला, तर प्रत्येक पोत्यात किती गहू भरला जाईल ?', ['41 किग्रॅ', '38 किग्रॅ', '39 किग्रॅ', '40.5 किग्रॅ'], 0,
+    ['एकूण = 410 किग्रॅ|total 410', '⚠ 10 पोत्यांत (8 नव्हे) → 410 ÷ 10 = 41|⚠ into 10 bags (not 8) → 41'], null);
+  PG('ga_num', 2024, 115, 'वर्गातील मुलांच्या संख्येइतकी रक्कम प्रत्येकाने गोळा केली. त्यात वर्गशिक्षकांनी ₹ 272 भर घालून 1001 रुपयांची रक्कम पूरग्रस्तांना दिली, तर वर्गातील एकूण मुले किती ?', ['31', '27', '23', '29'], 1,
+    ['मुलांचे पैसे = 1001 − 272 = 729|children gave 729', 'n × n = 729 → n = 27 (वर्गसंख्या)|n² = 729 → 27'], null);
+  PG('ga_geo', 2024, 116, 'एका वर्तुळावर 8 बिंदू आहेत (A ते H) व त्यांपैकी 2 रेषाखंड आधीच काढलेले आहेत. सर्व बिंदू परस्परांना जोडण्यासाठी आणखी जास्तीत जास्त किती रेषाखंड काढावे लागतील ?', ['36', '34', '28', '26'], 3,
+    ['⚡ n बिंदू → n(n − 1) ÷ 2 रेषाखंड|⚡ n points → n(n − 1) ÷ 2 segments', '8 × 7 ÷ 2 = 28; आधीचे 2 वजा → 26|28 − 2 = 26'], null);
+  PG('ga_geo', 2024, 117, 'एका विद्युत खांबाची जमिनीपासूनची उंची 9 मी आहे. त्या खांबाच्या टोकापर्यंत 15 मी लांबीची शिडी उभी केली असता जमिनीवर खांब व शिडी यांमधील अंतर किती आहे ?', ['6 मी', '24 मी', '12 मी', '10 मी'], 2,
+    ['√(15² − 9²) = √144 = 12 मी', '⚡ 9-12-15 = 3-4-5 × 3'], null);
+  PG('ga_work', 2024, 118, '5 स्त्रिया व 5 पुरुष 5 दिवसांत ₹ 20,000 मजुरी मिळवतात. 7 स्त्रिया व 3 पुरुष यांची 2 दिवसांची मजुरी ₹ 7,200 होते, तर 1 पुरुष व 2 स्त्रियांसाठी एका दिवसाची मजुरी किती होईल ?', ['₹ 1100', '₹ 1300', '₹ 1500', '₹ 1000'], 0,
+    ['एका दिवसाची: 5स्त्री + 5पुरुष = 4000 → स्त्री + पुरुष = 800|one day: w + m = 800', '7स्त्री + 3पुरुष = 3600 → 7(800 − पु) + 3पु = 3600 → पुरुष = 500, स्त्री = 300|man 500, woman 300', '500 + 2 × 300 = ₹ 1100'], null);
+  PG('ga_stat', 2024, 119, `दिलेल्या विभाजित स्तंभालेखाचे निरीक्षण करा ${G24}. कोणत्या वर्गातील मुलींची संख्या मुलग्यांच्या संख्येच्या निमपट आहे ?`, ['D', 'C', 'A', 'B'], 1,
+    ['विभाजित स्तंभ: वरचा भाग = एकूण − खालचा|divided bar: top part = total − bottom', 'C: मुलगे 30, मुली 15 → निमपट|C: boys 30, girls 15'], null);
+  PG('ga_stat', 2024, 120, `दिलेल्या विभाजित स्तंभालेखाचे निरीक्षण करा ${G24}. B वर्गातील मुलींपेक्षा D वर्गातील मुली कितीने कमी अथवा अधिक आहेत ?`, ['5 ने कमी', '10 ने अधिक', '15 ने अधिक', '10 ने कमी'], 2,
+    ['D मुली 25 − B मुली 10 = 15 ने अधिक|25 − 10 = 15 more'], null);
+
+  // ── गणित PYQ 2021 (संच D, अंतरिम उत्तरसूची 02-12-2021). सोडले: 112 (आकृतीतील चौकोन मोजा — आकृतीशिवाय नाही) ──
+  const G21 = '(स्तंभालेख, शे. उपस्थिती: जून 60, जुलै 75, ऑगस्ट 80, सप्टेंबर 65, ऑक्टोबर 90)';
+  PG('ga_lcm', 2021, 91, 'तीन पेट्यांमध्ये अनुक्रमे 216, 126 व 162 वह्या आहेत. त्या पेट्यांतील वह्यांचे समान वह्या असलेले गठ्ठे करायचे असल्यास प्रत्येक गठ्ठ्यात जास्तीत जास्त किती वह्या घ्याव्यात ?', ['6', '9', '36', '18'], 3,
+    ['"जास्तीत जास्त समान गठ्ठे" → मसावि|"greatest equal bundle" → HCF', 'मसावि(216, 126, 162) = 18'], null);
+  PG('ga_num', 2021, 92, '49.247 या संख्येतील उजवीकडील चारची स्थानिक किंमत डावीकडील चारच्या स्थानिक किंमतीच्या किती पट आहे ?', ['10²', '10⁻²', '10³', '10⁻³'], 3,
+    ['डावा 4 = 40 · उजवा 4 (शतांश) = 0.04|left 4 = 40 · right 4 = 0.04', '0.04 ÷ 40 = 0.001 = 10⁻³'], null);
+  PG('ga_geo', 2021, 93, 'एका समभुज चौकोनात एका शिरोबिंदूशी बाजू व कर्ण यांच्यातील कोन 20° आहे. कर्णांच्या छेदनबिंदूशी तयार झालेल्या त्याच त्रिकोणातील तिसरा कोन n° असेल, तर n° = किती ?', ['70°', '80°', '60°', '90°'], 0,
+    ['समभुज चौकोनाचे कर्ण परस्परांना काटकोनात दुभागतात → 90°|rhombus diagonals cut at 90°', 'त्रिकोण: 20 + 90 + n = 180 → n = 70°'], null);
+  PG('ga_area', 2021, 94, '9 सेमी × 40 सेमी आयताकृती रंगीत कागदाच्या दोन्ही कर्णांवर कापून चार पताका तयार केल्यात; तर दोन मोठ्या पताकांची एकूण परिमिती किती सेमी असेल ?', ['262 सेमी', '180 सेमी', '162 सेमी', '81 सेमी'], 2,
+    ['कर्ण = √(9² + 40²) = 41 (9-40-41 त्रिकूट) → अर्धा 20.5|diagonal 41 → half 20.5', 'मोठी पताका: 40 + 20.5 + 20.5 = 81 → दोन = 162|big flag 81 → two = 162'], null);
+  PG('ga_simp', 2021, 95, '(x² − 9x + 20) ÷ (x − 5) = 0 असेल ; तर x = किती ?', ['4', '−4', '5', '−5'], 0,
+    ['x² − 9x + 20 = (x − 4)(x − 5) → भागाकार = x − 4|= (x − 4)(x − 5) → quotient x − 4', 'x − 4 = 0 → x = 4 (x = 5 चालत नाही, छेद 0 होतो)|x = 4 (5 makes the bottom 0)'], null);
+  PG('ga_ratio', 2021, 96, 'फक्त काही 500 रुपये किंमतीच्या व काही 2000 रुपये किंमतीच्या नोटा असलेल्या पिशवीत 30500 रुपये आहेत; तर त्या पिशवीत खालील पर्यायांपैकी 500 रुपये किंमतीच्या किती नोटा असू शकतील ?', ['23', '39', '43', '49'], 3,
+    ['500a + 2000b = 30500 → a + 4b = 61|a + 4b = 61', 'a = 61 − 4b → a ला 4 ने भागल्यास बाकी 1: 49 ✓ (b = 3)|a leaves remainder 1 on ÷4: 49 ✓'], null);
+  PG('ga_geo', 2021, 97, 'एका कोनाचा पूरककोन आणि कोटिकोन यांच्या मापांची बेरीज 200° आहे. तर त्या कोनाचे माप किती ?', ['35°', '45°', '55°', '65°'], 0,
+    ['(180 − x) + (90 − x) = 200 → 270 − 2x = 200 → x = 35°'], null);
+  PG('ga_stat', 2021, 98, `आलेखाचे निरीक्षण करा ${G21}. ऑक्टोबर महिन्याची विद्यार्थी उपस्थिती ऑगस्ट महिन्याच्या उपस्थितीच्या शे. कितीने जास्त आहे ?`, ['11 1/9', '10', '12 1/2', '88 8/9'], 2,
+    ['वाढ = 90 − 80 = 10|increase 10', '"ऑगस्टच्या" → ऑगस्टवर टक्के: 10 ÷ 80 × 100 = 12.5|on August: 12.5%', '⚠ 10 (फरक) व 11 1/9 (ऑक्टोबरवर) हे सापळे|⚠ traps: 10 and 11 1/9'], null);
+  PG('ga_stat', 2021, 99, `आलेखाचे निरीक्षण करा ${G21}. किती महिन्यात विद्यार्थ्यांची शे. उपस्थिती पाच महिन्यांतील शे. सरासरी उपस्थितीपेक्षा कमी आहे ?`, ['एक', 'दोन', 'तीन', 'चार'], 1,
+    ['सरासरी = (60 + 75 + 80 + 65 + 90) ÷ 5 = 74|average 74', '74 पेक्षा कमी: जून, सप्टेंबर → दोन|below: June, September → two'], null);
+  PG('ga_num', 2021, 100, '10 या त्रिकोणी संख्येनंतर क्रमाने येणाऱ्या आठव्या त्रिकोणी संख्येचा पाया किती ?', ['14', '13', '12', '11'], 2,
+    ['त्रिकोणी संख्या n(n + 1) ÷ 2; "पाया" = n (तळाच्या ओळीतील ठिपके)|"base" = n (dots in the bottom row)', '10 = चौथी (पाया 4) → पुढची आठवी → पाया 4 + 8 = 12|10 is the 4th → 8 more → base 12'], null);
+  PG('ga_work', 2021, 101, 'एक काम काही मजूर काही दिवसात पूर्ण करतात. जर मजुरांची संख्या 2/3 पट केली; तर तेच काम पूर्ण करण्यास दिवसांची संख्या पूर्वीच्या संख्येच्या किती पट होईल ?', ['सव्वा पट', '3/4 पट', 'दीडपट', '2/3 पट'], 2,
+    ['⚡ मजूर × दिवस = स्थिर → व्यस्त प्रमाण|⚡ workers × days = constant → inverse', 'मजूर 2/3 पट → दिवस 3/2 = दीडपट|workers × 2/3 → days × 3/2'], null);
+  PG('ga_num', 2021, 102, 'रोमन संख्यांच्या संदर्भाने विसंगत पर्याय कोणता ?', ['M भागिले C', 'XXV गुणिले IV', 'XC अधिक X', 'D वजा CD'], 0,
+    ['M ÷ C = 1000 ÷ 100 = 10|= 10', 'XXV × IV = 100 · XC + X = 100 · D − CD = 500 − 400 = 100|the other three = 100 = C', 'विसंगत = M ÷ C'], null);
+  PG('ga_geo', 2021, 103, 'मिनिट काटा बारावर असतांना वेळ पाहिली, तेव्हा तासकाटा व मिनिटकाटा यांच्यात काटकोन तयार झालेला दिसला. तर आणखी दीड तासांनी त्या दोन्ही काट्यात किती अंशाचा कोन होईल ?', ['40°', '45°', '150°', '165°'], 1,
+    ['काटकोन व मिनिटकाटा 12 वर → 3 वाजले (किंवा 9)|right angle with minute hand at 12 → 3 o\'clock (or 9)', 'दीड तासांनी 4:30 → 30 × 4 − 5.5 × 30 = 120 − 165 → 45°|at 4:30 → 45°'], null);
+  PG('ga_logic', 2021, 104, 'खालील आकृतिबंधात रिकाम्या जागी असणारी संख्या कोणती ? 15, 26, 35, 50, 63, ?, 99', ['80', '81', '82', '83'], 2,
+    ['वर्गसंख्यांच्या जवळ: 16 − 1, 25 + 1, 36 − 1, 49 + 1, 64 − 1, 81 + 1, 100 − 1|near squares: −1, +1 in turn', '→ 82'], null);
+  PG('ga_geo', 2021, 105, '88 सेमी परिघ असणाऱ्या वर्तुळावरील कोणतेही चार बिंदू परस्परांशी जोडून तयार झालेल्या चौरसाकृतीची बाजू किती सेमी असेल ?', ['14√2', '14', '7√2', '7'], 0,
+    ['2πr = 88 → r = 14, व्यास 28|r = 14, diameter 28', 'वर्तुळातील चौरसाचा कर्ण = व्यास = 28 → बाजू = 28 ÷ √2 = 14√2|square\'s diagonal = diameter → side 14√2'], null);
+  PG('ga_lcm', 2021, 107, 'एका संख्येस 15, 11 आणि 12 यांनी भागले असता, प्रत्येक वेळी बाकी 4 उरते. तर ती संख्या खालील पर्यायांपैकी कोणती असू शकेल ?', ['660', '1984', '1316', '2636'], 1,
+    ['लसावि(15, 11, 12) = 660|LCM = 660', 'संख्या = 660k + 4: 1984 = 660 × 3 + 4 ✓|1984 = 660 × 3 + 4'], null);
+  PG('ga_simp', 2021, 108, '[(6.5 − 3.3 − 2.5)(2.25 + 0.25 + 3.2)] ÷ [(1.8 + 1.4)(6.5 − 3.3) − (2.25 + 0.25)(4.25 − 1.75)] = किती ?', ['1', '0', '2.5', '3.2'], 0,
+    ['अंश = 0.7 × 5.7 = 3.99|top = 3.99', 'छेद = 3.2 × 3.2 − 2.5 × 2.5 = 10.24 − 6.25 = 3.99|bottom = 3.99', '⚡ a² − b² = (a − b)(a + b): (3.2 − 2.5)(3.2 + 2.5) = 0.7 × 5.7 → उत्तर 1'], null);
+  PG('ga_area', 2021, 109, 'एका वर्तुळाकृती बागेमध्ये असणाऱ्या आयताकृती मैदानाची लांबी 56 मी. व रुंदी 42 मी. आहे. जर मैदानाचे चारही शिरोबिंदू वर्तुळाकृती जागेच्या परिघावर असतील; तर मैदान वगळता उर्वरित बागेचे क्षेत्रफळ किती चौ. मी. असेल ?', ['2135', '3850', '2352', '1498'], 3,
+    ['आयताचा कर्ण = व्यास = √(56² + 42²) = 70 (3-4-5 × 14) → r = 35|diagonal = diameter = 70 → r = 35', 'वर्तुळ = 22/7 × 35 × 35 = 3850; मैदान = 2352|circle 3850; field 2352', '3850 − 2352 = 1498'], null);
+  PG('ga_ratio', 2021, 110, 'सविताचे मासिक वेतन रु. 10000 असून ते वेदिकाच्या मासिक वेतनाच्या सव्वापट आहे. वेदिकाच्या मासिक वेतनाची रक्कम आसियाच्या मासिक वेतनाच्या दुप्पट असेल; तर सविता व आसिया यांच्या मासिक वेतनातील फरक किती रुपये आहे ?', ['रु. 6000', 'रु. 4000', 'रु. 3750', 'रु. 2000'], 0,
+    ['वेदिका = 10000 ÷ 1.25 = 8000|Vedika = 8000', 'आसिया = 8000 ÷ 2 = 4000|Asiya = 4000', 'फरक = 6000 (⚠ 3750 हा उलटा गुणाकार केल्याचा सापळा)|difference 6000'], null);
+  PG('ga_avg', 2021, 111, 'काही मुलांना प्रत्येकी 18 वह्या वाटायचे ठरले. परंतु प्रत्यक्षात प्रत्येकी 24 वह्या वाटल्या; तेव्हा 150 वह्या कमी पडल्या; तर त्या मुलांची संख्या किती असेल ?', ['18', '28', '22', '25'], 3,
+    ['प्रत्येकाला 6 जास्त → एकूण 150 जास्त|6 more each → 150 more', 'मुले = 150 ÷ 6 = 25'], null);
+  PG('ga_div', 2021, 113, '56 वस्तू समान वाटायच्या असतील; तर किती प्रकारे वाटता येतील ?', ['10', '8', '6', '4'], 1,
+    ['प्रकार = 56 चे विभाजक|ways = factors of 56', '56 = 2³ × 7 → (3 + 1)(1 + 1) = 8|8 factors'], null);
+  PG('ga_num', 2021, 114, 'दोन अंकी सम संख्यांची बेरीज किती ?', ['2500', '2475', '2530', '2430'], 3,
+    ['10, 12, …, 98 → संख्या = (98 − 10) ÷ 2 + 1 = 45|45 numbers', 'बेरीज = संख्या × (पहिली + शेवटची) ÷ 2 = 45 × 108 ÷ 2 = 2430|sum = 45 × 108 ÷ 2'], null);
+  PG('ga_div', 2021, 115, '(9 व 49), (11 व 111), (19 व 247), (21 व 85) आणि (12 व 33) यांपैकी सहमूळ संख्यांच्या जोड्या किती ?', ['पाच', 'दोन', 'तीन', 'चार'], 2,
+    ['(9, 49) ✓ · (11, 111 = 3 × 37) ✓ · (21, 85) ✓|three co-prime pairs', '(19, 247 = 13 × 19) ✗ · (12, 33 — दोन्हींना 3) ✗', 'उत्तर: तीन (अंतरिम उत्तरसूचीत "चार" छापले आहे; गणिताने तीनच येते)|answer three (the interim key printed four)'], null);
+  PG('ga_meas', 2021, 116, 'एके वर्षी महाराष्ट्र दिन शुक्रवारी आहे. तर त्याच वर्षी शिक्षक दिन कोणत्या वारी असेल ?', ['बुधवार', 'शुक्रवार', 'गुरुवार', 'शनिवार'], 3,
+    ['1 मे → 5 सप्टेंबर: 30 + 30 + 31 + 31 + 5 = 127 दिवस|127 days', '127 ÷ 7 = बाकी 1 → शुक्रवार + 1 = शनिवार|remainder 1 → Saturday'], null);
+  PG('ga_frac', 2021, 117, 'विशिष्ट रकमेच्या 7/18 पट रक्कम वेदला किंवा 2/5 पट रक्कम आलोकला किंवा 3/8 पट रक्कम सानियाला किंवा 6/11 पट रक्कम वीणाला दिली असेल; तर सर्वात कमी रक्कम कोणाला मिळेल ?', ['वेद', 'आलोक', 'सानिया', 'वीणा'], 2,
+    ['दशांश: 7/18 ≈ 0.389, 2/5 = 0.4, 3/8 = 0.375, 6/11 ≈ 0.545', 'सर्वांत लहान 3/8 → सानिया'], null);
+  PG('ga_geo', 2021, 118, '\'आयत हा …… असतो.\' हे विधान पूर्ण करण्यासाठी योग्य असणाऱ्या बाबी खालीलपैकी कोणत्या ? (अ) समांतरभुज चौकोन (ब) काटकोन चौकोन (क) समभुज चौकोन', ['फक्त \'अ\' आणि \'ब\'', 'फक्त \'ब\' आणि \'क\'', 'फक्त \'अ\' आणि \'क\'', 'तिन्ही \'अ\', \'ब\' आणि \'क\''], 0,
+    ['आयत = समांतरभुज ✓, सर्व कोन काटकोन ✓|rectangle is a parallelogram ✓ with right angles ✓', 'सर्व बाजू समान नसतात → समभुज ✗ (तो चौरस)|sides not all equal → not a rhombus'], null);
+  PG('ga_simp', 2021, 119, '[1½ + (5/8 − 1/4) × 0.24] = किती ?', ['5 2/5', '1.59', '15 9/10', '0.54'], 1,
+    ['आधी कंस: 5/8 − 1/4 = 3/8 = 0.375|bracket = 0.375', 'BODMAS: 0.375 × 0.24 = 0.09 → 1.5 + 0.09 = 1.59'], null);
+  PG('ga_vol', 2021, 120, 'एका घडणीत A, B, C, D हे चार आयत एका ओळीत असून E हा C च्या वर व F हा B च्या खाली आहे. या घडणीवरून तयार होणाऱ्या इष्टिकाचिती आकाराच्या पेटीच्या \'A\' च्या विरुद्ध पृष्ठावर कोणते अक्षर असेल ?', ['E', 'F', 'C', 'D'], 2,
+    ['⚡ ओळीतील पृष्ठे: एक सोडून पुढचे समोरासमोर (1–3, 2–4)|⚡ in a row, faces one apart are opposite (1–3, 2–4)', 'A–C, B–D, E–F → A च्या विरुद्ध C'], null);
+  PG('ga_meas', 2021, 106, 'प्रत्येकी 1.75 मी. समान मापाचे तुकडे करण्यासाठी सव्वा एकोणवीस मी. लांबीच्या दोरीची दोन्ही टोके जुळविली; तर त्या दुपदरी दोरीला किती ठिकाणी कापावे लागेल ?', ['6', '5', '10', '11'], 1,
+    ['तुकडे = 19.25 ÷ 1.75 = 11|pieces = 11', 'टोकांचा जोड हा एक तुकडा-सीमा आधीच आहे → आणखी 10 सीमा हव्यात|the joint is already one boundary → 10 more needed', 'दुपदरी दोरीत एक काप = 2 सीमा → 10 ÷ 2 = 5|one cut on the doubled rope makes 2 → 5 cuts', '⚡ दुपदरी (टोके जुळवलेली) दोरी: काप = (तुकडे − 1) ÷ 2|⚡ doubled joined rope: cuts = (pieces − 1) ÷ 2'], null);
+
+  // ── गणित PYQ 2017 (संच A, अधिकृत अंतिम उत्तरसूची 22-08-2017). सोडले: 103 (आकृतीतील चौकोन मोजा) ──
+  const G17 = '(स्तंभालेख, शे. उपस्थिती: जून 60, जुलै 75, ऑगस्ट 80, सप्टेंबर 65, ऑक्टोबर 90)';
+  PG('ga_num', 2017, 91, '21 या त्रिकोणी संख्येनंतर क्रमाने येणाऱ्या सातव्या त्रिकोणी संख्येचा पाया किती ?', ['15', '14', '13', '12'], 2,
+    ['21 = 6 × 7 ÷ 2 → सहावी त्रिकोणी (पाया 6)|21 is the 6th (base 6)', 'पुढची सातवी → पाया 6 + 7 = 13|7 more → base 13'], null);
+  PG('ga_work', 2017, 92, 'एक काम काही मजूर काही दिवसात पूर्ण करतात. जर मजुरांची संख्या 1⅓ पट केली, तर तेच काम पूर्ण करण्यास दिवसांची संख्या पूर्वीच्या संख्येच्या किती पट होईल ?', ['1⅓ पट', 'सव्वा पट', '4/5 पट', 'पाऊण पट'], 3,
+    ['मजूर 4/3 पट → दिवस 3/4 पट = पाऊण पट (व्यस्त प्रमाण)|workers × 4/3 → days × 3/4'], null);
+  PG('ga_num', 2017, 93, 'रोमन संख्यांच्या संदर्भाने विसंगत पर्याय कोणता ?', ['M भागिले XX', 'XL अधिक X', 'LXX वजा XX', 'L गुणिले C'], 3,
+    ['1000 ÷ 20 = 50 · 40 + 10 = 50 · 70 − 20 = 50 → तिन्ही L|three give 50 = L', 'L × C = 5000 → विसंगत|5000 → odd one'], null);
+  PG('ga_geo', 2017, 94, 'मिनिटकाटा 12 वर असतांना वेळ पाहिली, तेव्हा तासकाटा व मिनिटकाटा यांच्यात काटकोन तयार झालेला दिसला. तर आणखी दीड तासांनी त्या दोन काट्यात खालील पर्यायांपैकी किती मापाचा कोन होईल ?', ['15°', '165°', '130°', '135°'], 3,
+    ['काटकोन → 3 किंवा 9 वाजले|3 or 9 o\'clock', '4:30 → 45° (पर्यायात नाही) · 10:30 → 300 − 165 = 135° ✓|4:30 gives 45° (not given) · 10:30 gives 135°', '⚡ दोन्ही शक्यता तपासा|⚡ test both cases'], null);
+  PG('ga_logic', 2017, 95, 'खालील आकृतिबंधात रिकाम्या जागी असणारी संख्या कोणती ? 10, 15, 26, 35, 50, ?, 82, 99', ['62', '63', '64', '65'], 1,
+    ['9 + 1, 16 − 1, 25 + 1, 36 − 1, 49 + 1, 64 − 1, 81 + 1, 100 − 1', '→ 63'], null);
+  PG('ga_geo', 2017, 96, '132 सेमी परिघ असणाऱ्या वर्तुळावरील कोणतेही चार बिंदू परस्परांशी जोडून तयार झालेल्या चौरसाकृतीची बाजू किती सेमी असेल ?', ['21√2', '21', '14√2', '14'], 0,
+    ['2πr = 132 → r = 21, व्यास 42|r = 21, d = 42', 'चौरसाचा कर्ण = व्यास → बाजू = 42 ÷ √2 = 21√2|side = 21√2'], null);
+  PG('ga_meas', 2017, 97, 'प्रत्येकी 2.5 मीटर समान मापाचे तुकडे करण्यासाठी साडेसतरा मीटर लांबीच्या दोरीची दोन्ही टोके जुळविली; तर त्या दुपदरी दोरीला किती ठिकाणी कापावे लागेल ?', ['तीन', 'चार', 'सहा', 'सात'], 0,
+    ['तुकडे = 17.5 ÷ 2.5 = 7|7 pieces', '⚡ काप = (तुकडे − 1) ÷ 2 = 3 (जोड ही एक सीमा, दुपदरीत एक काप = 2 सीमा)|⚡ cuts = (pieces − 1) ÷ 2 = 3'], null);
+  PG('ga_lcm', 2017, 98, 'एका संख्येला 15, 11 आणि 12 ने भागले असता, प्रत्येक वेळी बाकी 4 उरते. तर ती संख्या खालील पर्यायांपैकी कोणती ?', ['2636', '1324', '1976', '660'], 1,
+    ['लसावि = 660 → संख्या = 660k + 4|number = 660k + 4', '1324 = 660 × 2 + 4 ✓'], null);
+  PG('ga_simp', 2017, 99, '[(1.8 + 1.4)(6.5 − 3.3) − (2.25 + 0.25)(4.25 − 1.75)] ÷ [(6.5 − 3.3 − 2.5)(2.25 + 0.25 + 3.2)] = किती ?', ['1', '0', '2.5', '3.2'], 0,
+    ['अंश = 3.2² − 2.5² = (3.2 − 2.5)(3.2 + 2.5) = 0.7 × 5.7|top = 0.7 × 5.7', 'छेद = 0.7 × 5.7 → उत्तर 1|bottom = 0.7 × 5.7 → 1'], null);
+  PG('ga_area', 2017, 100, 'एका वर्तुळाकृती बागेच्या मध्ये असणाऱ्या आयताकृती मैदानाची लांबी 56 मीटर असून संपूर्ण बागेचे क्षेत्रफळ 3850 चौ.मी. आहे. जर मैदानाचे चारही शिरोबिंदू वर्तुळाकृती बागेच्या परिघावर असतील; तर मैदानाची रुंदी किती ?', ['42 मी.', '48 मी.', '50 मी.', '54 मी.'], 0,
+    ['πr² = 3850 → r² = 1225 → r = 35, व्यास 70|r = 35, d = 70', 'कर्ण = व्यास: √(70² − 56²) = 42 (3-4-5 × 14)|width = 42'], null);
+  PG('ga_ratio', 2017, 101, 'सविताचे मासिक वेतन 10,000 रू असून ते वेदिकाच्या मासिक वेतनाच्या सव्वापट आहे. वेदिकाच्या मासिक वेतनाची रक्कम असियाच्या मासिक वेतनाच्या दुप्पट असेल; तर तिघींचे एकूण मासिक वेतन किती रूपये ?', ['28750', '22000', '24750', '34000'], 1,
+    ['वेदिका = 10000 ÷ 1.25 = 8000; असिया = 4000|Vedika 8000; Asiya 4000', '10000 + 8000 + 4000 = 22000'], null);
+  PG('ga_avg', 2017, 102, 'काही मुलांना प्रत्येकी 25 वह्या वाटायचे ठरले. परंतु प्रत्यक्षात प्रत्येकी 32 वह्या वाटल्या. तेव्हा 196 वह्या कमी पडल्या; तर त्या मुलांची संख्या किती असेल ?', ['25', '28', '35', '32'], 1,
+    ['प्रत्येकी 7 जास्त → 196 ÷ 7 = 28|7 more each → 28'], null);
+  PG('ga_div', 2017, 104, '36 वस्तू समान वाटायच्या असतील तर किती प्रकारे वाटता येतील ?', ['10', '9', '8', '7'], 1,
+    ['36 = 2² × 3² → विभाजक (2 + 1)(2 + 1) = 9|9 factors'], null);
+  PG('ga_num', 2017, 105, 'दोन अंकी विषम संख्यांची बेरीज किती ?', ['2500', '2430', '2825', '2475'], 3,
+    ['11 ते 99: 45 संख्या|45 numbers', '45 × (11 + 99) ÷ 2 = 2475'], null);
+  PG('ga_div', 2017, 106, '(8 व 25), (25 व 26), (12 व 101), (9 व 39) आणि (17 व 187) यापैकी सहमूळ संख्यांच्या जोड्या किती ?', ['दोन', 'तीन', 'चार', 'पाच'], 1,
+    ['(8, 25) ✓ (25, 26) ✓ (12, 101) ✓|three ✓', '(9, 39) — 3 सामाईक ✗ · (17, 187 = 11 × 17) ✗'], null);
+  PG('ga_meas', 2017, 107, 'एके वर्षी महाराष्ट्र दिन बुधवारी आहे; तर त्याच वर्षी स्वातंत्र्यदिन कोणत्या वारी असेल ?', ['गुरुवार', 'बुधवार', 'शुक्रवार', 'शनिवार'], 0,
+    ['1 मे → 15 ऑगस्ट: 30 + 30 + 31 + 15 = 106|106 days', '106 ÷ 7 = बाकी 1 → गुरुवार|remainder 1 → Thursday'], null);
+  PG('ga_frac', 2017, 108, 'विशिष्ट रकमेच्या 7/18 पट रक्कम वेदला किंवा 2/5 पट रक्कम आलोकला किंवा 3/8 पट रक्कम सानियाला किंवा 6/11 पट रक्कम वीणाला दिली असेल; तर अनुक्रमे सर्वात कमी आणि सर्वात जास्त रक्कम कोणाला मिळेल ?', ['आलोक-वेद', 'वेद-आलोक', 'सानिया-वीणा', 'वीणा-सानिया'], 2,
+    ['0.389, 0.4, 0.375, 0.545', 'कमी 3/8 (सानिया), जास्त 6/11 (वीणा)|least Saniya, most Veena'], null);
+  PG('ga_geo', 2017, 109, '\'चौरस हा …… असतो\' हे विधान पूर्ण करण्यासाठी योग्य ठरणाऱ्या बाबी खालील पर्यायांपैकी कोणत्या ? (अ) समांतरभुज चौकोन (ब) समभुज चौकोन (क) काटकोन चौकोन', ['फक्त \'अ\' आणि \'ब\'', 'फक्त \'ब\' आणि \'क\'', 'फक्त \'क\' आणि \'अ\'', 'तिन्ही \'अ\', \'ब\' आणि \'क\''], 3,
+    ['चौरस: संमुख बाजू समांतर ✓, सर्व बाजू समान ✓, सर्व कोन काटकोन ✓|square has all three'], null);
+  PG('ga_simp', 2017, 110, '[1½ − (5/8 ÷ 1/4) × 0.24] = किती ?', ['(−0.24)', '(0.9)', '(−0.9)', '(0.24)'], 1,
+    ['5/8 ÷ 1/4 = 5/8 × 4 = 2.5|= 2.5', '2.5 × 0.24 = 0.6 → 1.5 − 0.6 = 0.9'], null);
+  PG('ga_vol', 2017, 111, 'एका घडणीत A, B, C, D हे चार आयत एका ओळीत असून E हा C च्या वर व F हा B च्या खाली आहे. या घडणीवरून तयार होणाऱ्या इष्टिकाचिती आकाराच्या पेटीच्या \'F\' च्या विरुद्ध पृष्ठावर कोणते अक्षर असेल ?', ['A', 'D', 'B', 'E'], 3,
+    ['ओळीबाहेरील दोन पृष्ठे (E, F) नेहमी समोरासमोर|the two faces off the row face each other', 'F च्या विरुद्ध E'], null);
+  PG('ga_lcm', 2017, 112, 'तीन पेट्यांमध्ये अनुक्रमे 231, 252 व 126 वह्या आहेत. त्या पेट्यांतील वह्यांचे समान वह्या असलेले गठ्ठे करायचे असल्यास; प्रत्येक गठ्ठ्यात जास्तीत जास्त किती वह्या घ्याव्यात ?', ['42', '21', '6', '7'], 1,
+    ['मसावि(231, 252, 126) = 21|HCF = 21'], null);
+  PG('ga_num', 2017, 113, '86.285 या संख्येतील उजवीकडील \'8\' ची स्थानिक किंमत डावीकडील \'8\' च्या स्थानिक किंमतीच्या किती पट आहे ?', ['10⁻³', '10²', '10³', '10⁻²'], 0,
+    ['डावा 8 = 80 · उजवा 8 = 0.08|80 and 0.08', '0.08 ÷ 80 = 0.001 = 10⁻³', '⚡ एकाच अंकासाठी: 10^(स्थानांतील अंतर), उजवा लहान → ऋण घात|⚡ same digit: 10^(gap), right one smaller → negative power'], null);
+  PG('ga_geo', 2017, 114, 'एका समभुज चौकोनात एका शिरोबिंदूशी बाजू व कर्ण यांच्यातील कोन 20° आहे. त्या शिरोबिंदूच्या शेजारच्या शिरोबिंदूवरील, बाजू पुढे वाढवून तयार झालेला बाह्यकोन b = किती ?', ['20°', '30°', '40°', '50°'], 2,
+    ['कर्ण कोन दुभागतो → त्या शिरोबिंदूचा कोन 40°|diagonal halves the angle → 40°', 'शेजारचा कोन 140° → बाह्यकोन 180 − 140 = 40°|neighbour 140° → exterior 40°'], null);
+  PG('ga_area', 2017, 115, '9 सेमी × 40 सेमी आयताकृती रंगीत कागदाच्या दोन्ही कर्णांवर कापून चार पताका तयार केल्या; तर त्यातील दोन लहान पताकांची एकूण परिमिती किती सेमी असेल ?', ['262', '180', '100', '50'], 2,
+    ['कर्ण 41 → अर्धा 20.5|half diagonal 20.5', 'लहान पताका: 9 + 20.5 + 20.5 = 50 → दोन = 100|small flag 50 → two = 100'], null);
+  PG('ga_simp', 2017, 116, '(x² + x − 20) ÷ (x + 5) = 0 असेल; तर \'x\' = किती ?', ['4', '−4', '5', '−5'], 0,
+    ['x² + x − 20 = (x + 5)(x − 4) → x − 4 = 0 → x = 4'], null);
+  PG('ga_ratio', 2017, 117, 'फक्त काही 500 रूपये किंमतीच्या व काही 2000 रूपये किंमतीच्या नोटा असलेल्या पिशवीत 30500 रूपये आहेत; तर त्या पिशवीत खालील पर्यायांपैकी 500 रूपये किंमतीच्या किती नोटा असू शकतील ?', ['31', '27', '51', '37'], 3,
+    ['a + 4b = 61 → a ला 4 ने भागल्यास बाकी 1|a leaves remainder 1 on ÷4', '37 = 4 × 9 + 1 ✓ (b = 6)'], null);
+  PG('ga_geo', 2017, 118, 'एका कोनाचा पूरककोन आणि कोटिकोन यांच्या मापांची बेरीज 150° आहे; तर त्या कोनाचे माप किती ?', ['40°', '50°', '60°', '70°'], 2,
+    ['270 − 2x = 150 → x = 60°'], null);
+  PG('ga_stat', 2017, 119, `आलेखाचे निरीक्षण करा ${G17}. जून महिन्याची विद्यार्थी उपस्थिती ऑगस्ट महिन्याच्या विद्यार्थी उपस्थितीच्या शे. कितीने कमी आहे ?`, ['25', '20', '33⅓', '75'], 0,
+    ['फरक 20; "ऑगस्टच्या" → 20 ÷ 80 × 100 = 25|20 on 80 → 25%'], null);
+  PG('ga_stat', 2017, 120, `आलेखाचे निरीक्षण करा ${G17}. किती महिन्यात विद्यार्थ्यांची शे. उपस्थिती पाच महिन्यांतील शे. सरासरी उपस्थितीपेक्षा जास्त आहे ?`, ['एक', 'दोन', 'तीन', 'चार'], 2,
+    ['सरासरी 74 → जुलै, ऑगस्ट, ऑक्टोबर जास्त → तीन|average 74 → three months above'], null);
+
+  // ── गणित PYQ 2016 (अधिकृत उत्तरसूची उपलब्ध नाही → उत्तर गणिताने, PGN). सोडले: 99 (छपाई अस्पष्ट, दोन पर्याय वेगळे येतात), 114 (आकृतीतील चौकोन मोजा) ──
+  const G16 = '(स्तंभालेख, शेकडा साक्षर लोकसंख्या: गाव अ 85, ब 60, क 80, ड 75)';
+  PGN('ga_num', 2016, 91, '6, 36, 66 आणि 136 या कोणत्या प्रकारच्या संख्या आहेत ?', ['चौरस संख्या', 'आयत संख्या', 'पंचकोनी संख्या', 'त्रिकोणी संख्या'], 3,
+    ['⚡ त्रिकोणी संख्या: 8 × T + 1 हा पूर्ण वर्ग|⚡ triangular: 8T + 1 is a perfect square', '6 = 3 × 4 ÷ 2, 36 = 8 × 9 ÷ 2, 66 = 11 × 12 ÷ 2, 136 = 16 × 17 ÷ 2', '36 चौरसही आहे, पण 6, 66, 136 नाहीत → त्रिकोणी|36 is square too, but not the others'], null);
+  PGN('ga_frac', 2016, 92, 'एकूण रक्कमेपैकी \'A\' कडे 0.6 पट आणि \'B\' कडे 2/5 पट रक्कम आहे. जर \'B\' पेक्षा \'A\' कडे 560 रुपये जास्त आहेत, तर \'A\' कडील रक्कम किती रुपये असेल ?', ['2800', '1680', '1120', '2250'], 1,
+    ['फरक = 0.6 − 0.4 = 0.2 पट = 560 → एकूण 2800|0.2 = 560 → total 2800', 'A = 0.6 × 2800 = 1680 (⚠ 2800 = एकूण, सापळा)|A = 1680'], null);
+  PGN('ga_vol', 2016, 93, 'प्रत्येक पृष्ठावर एक याप्रमाणे \'A\' ते \'F\' अशी सहा अक्षरे असलेल्या घनाकृतीच्या तीन मांडण्या दिल्या आहेत: (1) वर E, समोर A, उजवीकडे F · (2) वर F, समोर C, उजवीकडे E · (3) वर D, समोर F, उजवीकडे A. यावरून \'C\'च्या विरुद्ध पृष्ठावर कोणते अक्षर असेल ?', ['B', 'D', 'A', 'E'], 2,
+    ['एका चित्रात एकत्र दिसणारी पृष्ठे शेजारची, समोरासमोरची कधीच नाहीत|faces seen together are neighbours', 'F च्या शेजारी E, A, C, D → F च्या विरुद्ध B|F touches E, A, C, D → opposite B', 'A च्या शेजारी E, F, D → A च्या विरुद्ध C|A touches E, F, D → opposite C'], null);
+  PGN('ga_div', 2016, 94, 'खालील पर्यायात दर्शविलेल्या संख्येइतक्या वस्तू काही मुलांना समान वाटायच्या असतील, तर कोणत्या वस्तूंचे समान वाटप होणार नाही ?', ['3179', '3469', '3509', '3729'], 1,
+    ['समान वाटप होत नाही = 1 व स्वतःशिवाय विभाजक नाही = मूळ संख्या|cannot be shared = prime', '3179 = 11 × 17 × 17 · 3509 = 11 × 11 × 29 · 3729 = 3 × 1243|others factorise', '⚡ 11 ची कसोटी: एकाआड अंकांच्या बेरजांचा फरक 0 / 11|⚡ test 11: alternate-digit sums differ by 0 or 11'], null);
+  PGN('ga_simp', 2016, 95, 'योग्य नित्य समानता दर्शविणारा पर्याय कोणता ?', ['1/x² + 2x + x² = (x + 1/x)²', '1/x² − x² = (x − 1/x)(x + 1/x)', '(1/x + x)² = (1/x − x)² − 4', '1/(9x²) − 2 + (3x)² = (1/(3x) − 3x)²'], 3,
+    ['(a − b)² = a² − 2ab + b²: a = 1/(3x), b = 3x → 2ab = 2|2ab = 2 ✓', '(1) मध्ये 2x नव्हे 2 हवे · (2) चिन्ह उलटे · (3) + 4 हवे|the others have a slip'], null);
+  PGN('ga_geo', 2016, 96, 'एका वर्तुळाकृती बागेला चारपदरी कुंपण घालण्यासाठी 1760 मी. काटेरी तार लागली. त्या बागेच्या कडेने समान अंतरावर चार विजेचे खांब असतील, तर प्रत्येक दोन लगतच्या खांबातील अंतर किती मीटर असेल ?', ['70', '110√2', '70√2', '110'], 2,
+    ['परीघ = 1760 ÷ 4 = 440 → r = 70|circumference 440 → r = 70', 'वर्तुळावर समान अंतरावरील 4 बिंदू = चौरस → बाजू = r√2 = 70√2|4 equal points form a square → side = r√2'], null);
+  PGN('ga_simp', 2016, 97, 'खालील पर्यायातील पूर्ण वर्ग असणाऱ्या संख्यांची जोडी कोणती ?', ['52.90 आणि 0.625', '3.240 आणि 5.29', '6.25 आणि 84.10', '32.40 आणि 0.841'], 1,
+    ['⚡ दशांशानंतरचे अंक सम संख्येत हवेत (शेवटचे 0 काढून)|⚡ even count of decimal digits (drop trailing 0s)', '3.24 = 1.8², 5.29 = 2.3²'], null);
+  PGN('ga_ratio', 2016, 98, 'काही 100 रुपये आणि काही 50 रुपये किंमतीच्या नोटा असलेल्या पाकिटात पावणे सहासष्ट हजार रुपये आहेत. यावरून त्या पाकिटात फक्त 50 रुपये किमतीच्या नोटांची संख्या किती असू शकेल ?', ['1012', '1315', '658', '723'], 3,
+    ['पावणे सहासष्ट हजार = 65,750 → 2a + b = 1315|65,750 → 2a + b = 1315', 'b विषम हवी (1315 विषम) व 1315 पेक्षा कमी (100 च्याही नोटा आहेत) → 723|b odd and below 1315 → 723'], null);
+  PGN('ga_ratio', 2016, 100, '9 आंब्यांची किंमत 396 रुपये आहे; तर 4¾ डझन आंब्यांची किंमत किती रुपये ?', ['1870', '2090', '2508', '3036'], 2,
+    ['एक आंबा = 44|one mango = 44', '4¾ डझन = 57 आंबे → 57 × 44 = 2508|57 mangoes → 2508'], null);
+  PGN('ga_frac', 2016, 101, 'खालीलपैकी योग्य रूपांतर असणाऱ्या जोड्या कोणत्या ? (अ) पावणे आठ = 31/4 (ब) साडेबारा = 1250/100 (क) सव्वा अठ्ठावीस = 28.025 (ड) 10 3/5 = 103/5', ['फक्त \'अ\' आणि \'ब\'', 'फक्त \'क\' आणि \'ड\'', 'फक्त \'अ\' \'ब\' आणि \'क\'', 'फक्त \'ब\', \'क\' आणि \'ड\''], 0,
+    ['पावणे आठ = 7.75 = 31/4 ✓ · साडेबारा = 12.5 ✓|✓ ✓', 'सव्वा अठ्ठावीस = 28.25 ✗ · 10 3/5 = 53/5 ✗'], null);
+  PGN('ga_simp', 2016, 102, '[(3.6 × 3.6) + (1.8 × 1.8) + (3.6 × 3.6)] ÷ [(2 × 1.8) + (3.6 − 1.8)] = किती ?', ['1.8', '3.6', '5.4', '1'], 2,
+    ['अंश = 12.96 + 3.24 + 12.96 = 29.16 · छेद = 3.6 + 1.8 = 5.4|29.16 ÷ 5.4', '= 5.4'], null);
+  PGN('ga_area', 2016, 103, 'समद्विभुज समलंब चौकोन PQTU मध्ये रेख PU ∥ रेख QT, l(UT) = 15 सेमी, l(QR) = 9 सेमी आणि l(QT) = 38 सेमी. P व U मधून QT वर PR व US हे लंब आहेत. दोन टोकांचे त्रिकोण रेखांकित व मधला आयत PRSU रेखांकित न केलेला आहे, तर दोन्ही प्रकारच्या भागांच्या परिमितीतील फरक किती सेमी ?', ['8', '16', '24', '32'], 0,
+    ['उंची = √(15² − 9²) = 12 (9-12-15)|height 12', 'त्रिकोण 9 + 12 + 15 = 36, दोन = 72 · आयत: RS = 38 − 18 = 20 → 2(20 + 12) = 64|72 and 64', 'फरक 8'], null);
+  PGN('ga_frac', 2016, 104, '2/7 व 3/5 या दोन संख्यांच्या दरम्यानची सर्वात मोठी संख्या खालील पर्यायांपैकी कोणती ?', ['3/4', '5/9', '4/11', '2/3'], 1,
+    ['मर्यादा 0.29 ते 0.6 → 3/4 (0.75) व 2/3 (0.67) बाहेर|0.75 and 0.67 are outside', 'आत 5/9 (0.56) व 4/11 (0.36) → मोठी 5/9'], null);
+  PGN('ga_meas', 2016, 105, 'समान तुकडे करण्यासाठी 105मी. मापाच्या दोरीचे दोन्ही टोके जुळविली. त्यानंतर त्या दुपदरी दोरीला तीन ठिकाणी कापले, तर प्रत्येक तुकड्याची लांबी किती असेल ?', ['17.5 मी.', '1312 सेमी.', '21 मी.', '1500 सेमी.'], 3,
+    ['⚡ दुपदरी जोडलेली दोरी: तुकडे = 2 × काप + 1 = 7|⚡ pieces = 2 × cuts + 1 = 7', '105 ÷ 7 = 15 मी = 1500 सेमी (उत्तर सेमीमध्ये!)|15 m = 1500 cm'], null);
+  PGN('ga_avg', 2016, 106, 'चार वर्षांपूर्वी हमीदा व अक्षदा यांचे एकूण वय 41 वर्षे होते. जर हमीदा अक्षदापेक्षा 3 वर्षांनी लहान आहे; तर अक्षदाचे पाच वर्षानंतरचे वय किती वर्षे असेल ?', ['23', '26', '28', '31'], 3,
+    ['आजची बेरीज = 41 + 8 = 49|sum today 49', 'अक्षदा = (49 + 3) ÷ 2 = 26 → 5 वर्षांनी 31|26 → 31'], null);
+  PGN('ga_area', 2016, 107, '2.2 मी. × 1.5 मी. मापाच्या पॉलिथिनच्या कागदापासून 15 सेमी. × 10 सेमी. मापाच्या दुधाच्या किती पिशव्या तयार करता येतील ?', ['110', '220', '1100', '2200'], 1,
+    ['220 ÷ 10 = 22 व 150 ÷ 15 = 10 → 22 × 10 = 220|22 × 10 = 220', '⚡ क्षेत्रफळांचा भागाकार: 33000 ÷ 150 = 220|⚡ area ÷ area'], null);
+  PGN('ga_logic', 2016, 108, 'खालील पदांच्या श्रेणीत प्रश्नचिन्हाच्या जागी असणारे पद कोणते ? 2, 6, 20, ?, 110, 156', ['72', '90', '42', '56'], 2,
+    ['1 × 2, 2 × 3, 4 × 5, ?, 10 × 11, 12 × 13|consecutive products', 'मोठे अवयव 2, 3, 5, ?, 11, 13 = मूळ संख्या → 7 → 6 × 7 = 42|bigger factors are primes → 7 → 42'], null);
+  PGN('ga_div', 2016, 109, 'मूळ संख्यांचा गट दर्शविणारा पर्याय कोणता ?', ['[139, 179, 149, 199]', '[179, 119, 199, 149]', '[139, 119, 199, 179]', '[119, 139, 149, 199]'], 0,
+    ['119 = 7 × 17 → ज्या गटात 119 तो बाद|119 = 7 × 17', 'उरलेला गट (1)'], null);
+  PGN('ga_meas', 2016, 110, '2012 साली प्रजासत्ताक दिन गुरुवारी साजरा झाला; तर त्याच वर्षातील लोकमान्य टिळक पुण्यतिथीचा वार कोणता ?', ['मंगळवार', 'बुधवार', 'गुरुवार', 'शुक्रवार'], 1,
+    ['टिळक पुण्यतिथी 1 ऑगस्ट|1 August', '26 जाने → 1 ऑग: 5 + 29 + 31 + 30 + 31 + 30 + 31 + 1 = 188 → बाकी 6|188 → remainder 6', 'गुरुवार + 6 = बुधवार|Thursday + 6 = Wednesday'], null);
+  PGN('ga_simp', 2016, 111, 'जर (x² − 2x − 24) ÷ (x + 4) = 0 असेल; तर x = किती ?', ['6', '8', '12', '3'], 0,
+    ['x² − 2x − 24 = (x − 6)(x + 4) → x − 6 = 0 → x = 6'], null);
+  PGN('ga_avg', 2016, 112, 'क्रमवार दहा सम संख्यांची बेरीज 870 आहे; तर त्यातील फक्त सातव्या व आठव्या संख्येची बेरीज किती ?', ['482', '386', '282', '182'], 3,
+    ['सरासरी 87 → पाचवी 86, सहावी 88|average 87 → 5th 86, 6th 88', 'सातवी 90, आठवी 92 → 182'], null);
+  PGN('ga_geo', 2016, 113, 'खालील पर्यायांतील दोन्ही वेळांत घड्याळातील तासकाटा व मिनिटकाटा यांच्यात होणारे कोन एकरूप आहेत. त्यातील विसंगत पर्याय कोणता ?', ['2:20 आणि 10:40', '3:25 आणि 8:35', '6:10 आणि 5:50', '7:05 आणि 4:55'], 0,
+    ['⚡ आरशातील जोडी: तास + तास = 11 व मिनिटे + मिनिटे = 60 (किंवा 12 व 0)|⚡ mirror pair: hours add to 11 and minutes to 60', '2:20 ची जोडी 9:40 हवी, 10:40 नव्हे → 50° ≠ 80°|2:20 pairs with 9:40, not 10:40'], null);
+  PGN('ga_num', 2016, 115, '7 * 87 * 4 संख्येत \'*\'च्या जागी समान अंक असून त्याच्या स्थानिक किमतीतील फरक 59940 आहे, तर तो अंक कोणता ?', ['5', '6', '7', '8'], 1,
+    ['स्थाने: दहा हजार व दहं → a × 10000 − a × 10 = 9990a|9990a', '59940 ÷ 9990 = 6'], null);
+  PGN('ga_num', 2016, 116, '[I/C भागिले V गुणिले (L गुणिले M)] = किती ?', ['L', 'V', 'C', 'D'], 2,
+    ['I/C = 1/100 → ÷ 5 = 1/500|1/500', '× (50 × 1000) = 50000 ÷ 500 = 100 = C'], null);
+  PGN('ga_geo', 2016, 117, 'खालीलपैकी योग्य विधाने कोणती ? (अ) एकरूप बाजू असणाऱ्या समांतरभुज चौकोनाला \'समभुज चौकोन\' म्हणतात. (ब) एकरूप कोन असणाऱ्या समांतरभुज चौकोनाला \'आयत\' म्हणतात. (क) एकरूप बाजू असणाऱ्या आयताला \'चौरस\' म्हणतात.', ['फक्त \'अ\' आणि \'ब\'', 'फक्त \'ब\' आणि \'क\'', 'फक्त \'अ\' आणि \'क\'', 'तिन्ही \'अ\', \'ब\' आणि \'क\''], 3,
+    ['समांतरभुज + सर्व बाजू समान = समभुज ✓ · + सर्व कोन समान = आयत ✓ · आयत + बाजू समान = चौरस ✓|all three ✓'], null);
+  PGN('ga_stat', 2016, 118, `स्तंभालेखाचे निरीक्षण करा ${G16} (चारही गावांची लोकसंख्या समान मानून). जर चारही गावांतील एकूण निरक्षर लोकसंख्या 6325 असेल; तर त्या गावांतील एकूण लोकसंख्या किती ?`, ['25700', '25100', '25900', '25300'], 3,
+    ['निरक्षर %: 15 + 40 + 20 + 25 = 100% = एका गावाची लोकसंख्या|illiterate % add to 100% = one village', 'एका गावात 6325 → चार गावे 25300|one village 6325 → four 25300'], null);
+  PGN('ga_stat', 2016, 119, `स्तंभालेखाचे निरीक्षण करा ${G16}. 'ड' गावातील निरक्षर लोकसंख्या ही साक्षर लोकसंख्येच्या किती पट आहे ?`, ['3', '1/3', '2/3', '3/2'], 1,
+    ['ड: साक्षर 75%, निरक्षर 25% → 25/75 = 1/3'], null);
+  PGN('ga_ped', 2016, 120, '\'पुनर्रचित अभ्यासक्रम 2012\' नुसार इयत्ता चौथीच्या गणित विषयाच्या पाठ्यक्रम रचनेतील सात क्षेत्रात खालीलपैकी कोणत्या नव्या क्षेत्राचा/क्षेत्रांचा स्वतंत्रपणे समावेश केलेला आहे ? (अ) अपूर्णांक (ब) आकृतिबंध (क) मापन', ['फक्त \'अ\'', 'फक्त \'ब\'', 'फक्त \'अ\' आणि \'ब\'', 'फक्त \'ब\' आणि \'क\''], 1,
+    ['अपूर्णांक व मापन ही जुनी क्षेत्रे; "आकृतिबंध" (pattern) हे 2012 चे नवे स्वतंत्र क्षेत्र|patterns was the new separate area in 2012'], null);
+
+  // ── गणित PYQ 2014 (अधिकृत उत्तरसूची उपलब्ध नाही → उत्तर गणिताने काढलेले, PGN). सोडले: 93 (5⁻² अस्पष्ट), 95 व 107 (आकृती), 112 व 115 (दोन अर्थ), 118–119 (वृत्तालेखाचे कोन 360° होत नाहीत), 120 (उत्तर संदिग्ध) ──
+  PGN('ga_div', 2014, 91, 'खालीलपैकी जोडमूळ संख्यांचा पर्याय कोणता ?', ['129, 131', '139, 141', '179, 181', '159, 161'], 2,
+    ['जोडमूळ = 2 च्या फरकाच्या दोन्ही मूळ संख्या|twin primes = two primes differing by 2', '129 = 3 × 43, 141 = 3 × 47, 159 = 3 × 53, 161 = 7 × 23 → फक्त 179, 181|only 179, 181', '⚡ आधी अंकबेरीज 3 ने तपासा|⚡ test digit sum for 3 first'], null);
+  PGN('ga_num', 2014, 92, '13 ते 88 या संख्यांमधील सम संख्या आणि विषम संख्या यांच्या बेरजेतील फरक किती ?', ['38', '39', '37', '40'], 0,
+    ['सम 14…88 = 38, विषम 13…87 = 38|38 evens, 38 odds', '⚡ जोड्या (14 − 13), (16 − 15)… प्रत्येकी 1 → 38 × 1 = 38|⚡ pairs differ by 1 → 38'], null);
+  PGN('ga_meas', 2014, 94, 'स्वराजचा सातवा वाढदिवस 13 डिसेंबर, 2014 ला शनिवारी आहे; तर त्याच्या जन्मदिवसाचा वार कोणता ?', ['गुरुवार', 'शुक्रवार', 'शनिवार', 'रविवार'], 0,
+    ['जन्म 13 डिसेंबर 2007 → 7 वर्षे, त्यात लीप दिवस 2 (2008, 2012)|born 13 Dec 2007 → 7 years with 2 leap days', 'विषम दिवस = 7 + 2 = 9 → बाकी 2|odd days = 9 → 2', 'शनिवार − 2 = गुरुवार|Saturday − 2 = Thursday'], null);
+  PGN('ga_vol', 2014, 96, 'दोन मीटर उंची व 70 सेमी. त्रिज्या असलेली वृत्तचिती आकाराची पाण्याची टाकी एका नळाने अर्ध्या तासात 1/8 भाग भरते. याप्रमाणे आणखी दोन तास टाकी भरल्यानंतर उर्वरित भागात किती लिटर पाणी मावेल ?', ['1925', '1155', '1540', '770'], 1,
+    ['घनफळ = πr²h = 22/7 × 0.7 × 0.7 × 2 = 3.08 मी³ = 3080 लिटर|3.08 m³ = 3080 L', 'अर्धा तास + आणखी 2 तास = 5 अर्धे तास → 5/8 भरली|5 half-hours → 5/8 full', 'उरलेले 3/8 × 3080 = 1155 लिटर'], null);
+  PGN('ga_lcm', 2014, 97, 'काही पेट्यांत समान संख्येत पुस्तके ठेवायची आहेत. प्रत्येक पेटीत 28 किंवा 12 किंवा 16 पुस्तके ठेवली. प्रत्येक वेळी शेवटच्या पेटीत 3 पुस्तके कमी पडतात, तर पुस्तकांची एकूण संख्या खालील पर्यायांपैकी किती असू शकेल ?', ['1011', '672', '1341', '361'], 2,
+    ['लसावि(28, 12, 16) = 336|LCM = 336', '"3 कमी पडतात" → संख्या = 336k − 3: 1344 − 3 = 1341|3 short → 336k − 3 = 1341'], null);
+  PGN('ga_profit', 2014, 98, '12 वस्तूंची विक्री किंमत 15 वस्तूंच्या खरेदी किंमतीएवढी आहे, तर या व्यवहारातील नफा किंवा तोटा किती ?', ['शे. 25 नफा', 'शे. 20 नफा', 'शे. 25 तोटा', 'शे. 20 तोटा'], 0,
+    ['⚡ विक्री कमी वस्तूंची = खरेदी जास्त वस्तूंची → नफा|⚡ fewer sold = more bought → profit', 'नफा = (15 − 12) ÷ 12 × 100 = 25%|(15 − 12) ÷ 12 = 25%'], null);
+  PGN('ga_meas', 2014, 99, 'एका धावण्याच्या शर्यतीत चार स्पर्धकांनी पूर्ण केलेले अंतर खालील पर्यायांत दर्शविलेले आहे. त्यातील सर्वाधिक अंतर कोणते ?', ['115.28 हेक्टो मी.', '90270 डेसि. मी.', '1272.1 मी.', '727.63 डेका मी.'], 0,
+    ['सगळे मीटरमध्ये: 11528 · 9027 · 1272.1 · 7276.3|all in metres', 'सर्वाधिक 11528 मी = 115.28 हेक्टो मी'], null);
+  PGN('ga_geo', 2014, 100, 'एका घड्याळातील मिनिटकाटा व तासकाटा यांच्यात सकाळी 8 ते दुपारी 12 वाजेपर्यंत होणाऱ्या काटकोनांची संख्या संध्याकाळी 4 ते 6 वाजेपर्यंत होणाऱ्या काटकोनांच्या संख्येपेक्षा कितीने जास्त असेल ?', ['तीन', 'एक', 'चार', 'दोन'], 0,
+    ['⚡ साधारण दर तासाला 2 काटकोन, पण 3 व 9 वाजता एकच मोजला जातो|⚡ about 2 per hour, but at 3 and 9 o\'clock the two meet in one', '8 ते 12: 8:27, 9:00, 9:33, 10:05, 10:38, 11:11, 11:44 = 7|8 to 12 = 7', '4 ते 6: 4:05, 4:38, 5:11, 5:44 = 4 → फरक 3|4 to 6 = 4 → 3 more'], null);
+  PGN('ga_geo', 2014, 101, 'वर्तुळाकृती हिरवळीच्या जागेवर □ABCD असे आयताकृती मैदान तयार केले (चारही शिरोबिंदू वर्तुळावर). त्यावेळी मैदानाची रुंदी जास्तीत जास्त 10.5 मी. झाली. m(कंस DXC) = 60° असेल, तर वर्तुळाकृती जागेला चार पदरी कुंपण घालण्यासाठी एकूण किती मीटर काटेरी तार लागेल ?', ['99', '264', '132', '63'], 1,
+    ['60° च्या कंसाची जीवा = त्रिज्या (समभुज त्रिकोण) → r = 10.5|chord of a 60° arc = radius → r = 10.5', 'परीघ = 2 × 22/7 × 10.5 = 66 मी → चार पदरी = 264 मी|circumference 66 → 4 rounds = 264'], null);
+  PGN('ga_num', 2014, 102, '6, 0, 7 आणि 3 यातील प्रत्येक अंक एकेकदाच वापरून चार अंकी जास्तीत जास्त किती सम संख्या तयार होतील ?', ['24', '10', '18', '12'], 1,
+    ['शेवटी 0: बाकी 3 अंक → 3 × 2 × 1 = 6|ending 0: 6', 'शेवटी 6: पहिल्या जागी 0 नाही → 2 × 2 × 1 = 4|ending 6: 4', '6 + 4 = 10'], null);
+  PGN('ga_simp', 2014, 103, 'दोन संख्यांच्या बेरजेचा वर्ग 3969 असून त्याच दोन संख्यांचा गुणाकार 972 आहे, तर त्या संख्यांतील फरक किती ?', ['9', '36', '69', '99'], 0,
+    ['⚡ (a − b)² = (a + b)² − 4ab = 3969 − 3888 = 81|⚡ (a − b)² = (a + b)² − 4ab', 'a − b = 9'], null);
+  PGN('ga_num', 2014, 104, '92 ही संख्या 83 वेळा घेऊन गुणाकार केल्यास गुणाकार संख्येच्या एकक स्थानी कोणता अंक असेल ?', ['2', '4', '8', '6'], 2,
+    ['एकक अंक 2 चे चक्र: 2, 4, 8, 6 (दर 4)|units of 2ⁿ cycle 2, 4, 8, 6', '83 ÷ 4 = बाकी 3 → तिसरा = 8|remainder 3 → 8'], null);
+  PGN('ga_geo', 2014, 105, 'एका वर्तुळावरील सात बिंदू परस्परांशी एकेकदा जोडण्यासाठी चार रेषाखंड काढलेले आहेत, तर जास्तीत जास्त आणखी किती रेषाखंड काढता येतील ?', ['7', '42', '21', '17'], 3,
+    ['7 × 6 ÷ 2 = 21 रेषाखंड|21 segments', '21 − 4 = 17'], null);
+  PGN('ga_area', 2014, 106, 'समलंब चौकोन PQRS मध्ये PQ ∥ SR, PQ = 29 मी, PS = 10 मी, QR = 17 मी. Q मधून SR वर लंब QM असून MR = 15 मी. तर भूखंडाचे क्षेत्रफळ काढा.', ['632 मी²', '316 मी²', '158 मी²', '79 मी²'], 1,
+    ['उंची QM = √(17² − 15²) = 8 (8-15-17)|height = 8', 'P कडील उरलेला भाग = √(10² − 8²) = 6 → SR = 6 + 29 + 15 = 50|SR = 50', 'क्षेत्रफळ = (29 + 50) ÷ 2 × 8 = 316|area = 316'], null);
+  PGN('ga_simp', 2014, 108, '(−0.25) + (−0.5) × 2⅖ ÷ 4/5 = किती ?', ['(−1.25)', '(−1.75)', '1¼', '1¾'], 1,
+    ['BODMAS: आधी × ÷ डावीकडून: −0.5 × 12/5 = −1.2; −1.2 ÷ 4/5 = −1.5|× ÷ first: −1.5', '−0.25 − 1.5 = −1.75'], null);
+  PGN('ga_work', 2014, 109, 'योगेश मोटार सायकलने ताशी 45 कि.मी. वेगाने काही वेळात 270 कि.मी. अंतर प्रवास करतो. मोटार सायकलचा ताशी वेग पूर्वीच्या 2/9 पटीने वाढविला, तर तो तेवढ्याच वेळात किती प्रवास करेल ?', ['60 कि.मी.', '330 कि.मी.', '180 कि.मी.', '390 कि.मी.'], 1,
+    ['वेळ = 270 ÷ 45 = 6 तास|time 6 h', 'नवा वेग = 45 + 45 × 2/9 = 55 → 55 × 6 = 330|new speed 55 → 330', '⚡ वेळ तेवढाच → अंतरही 11/9 पट: 270 × 11/9 = 330|⚡ same time → distance × 11/9'], null);
+  PGN('ga_div', 2014, 110, 'खालील पर्यायांपैकी कोणती संख्या 36 ने विभाज्य नाही ?', ['7704', '1116', '9756', '9944'], 3,
+    ['36 = 4 × 9 → शेवटचे दोन अंक 4 ने व अंकबेरीज 9 ने|last two digits ÷ 4 and digit sum ÷ 9', '9944: अंकबेरीज 26 → 9 ने नाही|digit sum 26 → no'], null);
+  PGN('ga_meas', 2014, 111, 'एका शेतातील विहिरीवरील पाण्याचा पंप पहिल्या दिवशी 3 तास 48 मिनिटे आणि दुसऱ्या दिवशी 6.2 तास सुरु होता; तर दोन्ही दिवसांतील पंप सुरु असण्याच्या कालावधीतील फरक खालीलपैकी किती ? (अ) 2.4 तास (ब) 2 तास 22 मिनिटे (क) 144 मिनिटे (ड) 142 मिनिटे', ['फक्त (अ)', 'फक्त (ब)', 'फक्त (अ) किंवा (क)', 'फक्त (ब) किंवा (ड)'], 2,
+    ['6.2 तास = 6 तास 12 मिनिटे (0.2 × 60)|6.2 h = 6 h 12 min', 'फरक = 2 तास 24 मिनिटे = 144 मिनिटे = 2.4 तास|= 144 min = 2.4 h'], null);
+  PGN('ga_avg', 2014, 113, 'पाच वर्षांपूर्वी सियाचे वय हिमांशूच्या वयाच्या सव्वापट होते. आणखी पाच वर्षांनंतर हिमांशूचे वय सियाच्या वयाच्या 6/7 पट असेल; तर दोघांच्या आजच्या वयांची बेरीज किती वर्षे असेल ?', ['45', '65', '55', '75'], 2,
+    ['5 वर्षांपूर्वी: हिमांशू 4k, सिया 5k|5 years ago 4k and 5k', '5 वर्षांनी: (4k + 10) ÷ (5k + 10) = 6/7 → k = 5|k = 5', 'आज: 25 + 30 = 55|today 25 + 30'], null);
+  PGN('ga_simp', 2014, 114, '[(8.3 × 1.5) − (2.7 × 1.5) − (8.3 × 2.7) + (8.3 × 8.3)] ÷ [(8.3 + 1.5)(8.3 − 2.7)] = किती ?', ['0', '9.8', '5.6', '1'], 3,
+    ['अंश = 1.5(8.3 − 2.7) + 8.3(8.3 − 2.7) = (1.5 + 8.3)(8.3 − 2.7)|top factorises', 'अंश = छेद → 1'], null);
+  PGN('ga_frac', 2014, 116, 'माधवरावांकडे असलेल्या रकमेतील काही रक्कम बचत खात्यात ठेवली. त्यांनी उर्वरित 3/4 रकमेपैकी 3/5 रक्कम घरखर्चासाठी आणि 1/3 रक्कम मुलांच्या शैक्षणिक फीसाठी दिली. तेव्हा त्यांच्याजवळ रु. 1,200 शिल्लक राहिले; तर त्यांनी बचत खात्यात किती रक्कम ठेवली ?', ['रु. 10,800', 'रु. 6,000', 'रु. 18,000', 'रु. 12,000'], 1,
+    ['उर्वरित 3/4 मधून खर्च 3/5 + 1/3 = 14/15 → उरले 1/15 = 1200|left 1/15 = 1200', 'उर्वरित = 18000 = एकूणाच्या 3/4 → एकूण 24000|rest 18000 = 3/4 → total 24000', 'बचत = 1/4 = 6000'], null);
+  PGN('ga_profit', 2014, 117, 'एक वस्तू 1,320 रुपयास विकून जितका नफा होतो, त्याच्या दीडपट तोटा 1,145 रुपयास विकल्याने होतो. यावरून त्या वस्तूची मूळ किंमत किती ?', ['रु. 1,250', 'रु. 1,285', 'रु. 1,215', 'रु. 1,180'], 0,
+    ['C − 1145 = 1.5(1320 − C) → 2.5C = 3125 → C = 1250', '⚡ पर्याय तपासा: 1250 → नफा 70, तोटा 105 = 1.5 × 70 ✓|⚡ check: profit 70, loss 105 ✓'], null);
+
+  // ── गणित PYQ 2013 (संभाव्य उत्तरसूची, परीक्षा 15-12-2013). सोडले: 97 (छपाई अस्पष्ट), 112 व 115 (आकृती), 119–120 (आलेखाचे आकडे वाचता येत नाहीत) ──
+  PG('ga_frac', 2013, 91, '11/14, 13/18, 27/31, 19/24, 17/19 या संख्या चढत्या क्रमाने लावल्यास पहिली संख्या कोणती ?', ['11/14', '19/24', '13/18', '27/31'], 2,
+    ['⚡ प्रत्येक अपूर्णांक 1 पेक्षा किती कमी: 3/14, 5/18, 4/31, 5/24, 2/19|⚡ how far below 1: 3/14, 5/18, 4/31, 5/24, 2/19', 'सर्वांत जास्त कमी = 5/18 (0.28) → सर्वांत लहान 13/18|largest gap 5/18 → smallest is 13/18'], null);
+  PG('ga_num', 2013, 92, '4, 8, 9, 2 यातील प्रत्येक अंक एकेकदाच वापरून तयार होणाऱ्या चार अंकी जास्तीत जास्त संख्या किती ?', ['6', '12', '18', '24'], 3,
+    ['"किती संख्या" → मांडण्यांची संख्या|"how many numbers" → arrangements', '0 नाही → 4 × 3 × 2 × 1 = 24|no 0 → 4! = 24'], null);
+  PG('ga_div', 2013, 93, 'सर्वात लहान विषम संयुक्त संख्या आणि दोन अंकी सर्वात मोठी मूळ संख्या यांची बेरीज किती ?', ['100', '106', '99', '104'], 1,
+    ['सर्वांत लहान विषम संयुक्त = 9 · दोन अंकी मोठी मूळ = 97|9 and 97', '9 + 97 = 106'], null);
+  PG('ga_meas', 2013, 94, '(0.9 कि.ग्रॅम) − [(3.5 हेक्टोग्रॅम) + (22.5 डेकाग्रॅम)] + (9.25 हेक्टोग्रॅम) = किती ?', ['2.5 कि.ग्रॅम', '1250 ग्रॅम', '2500 ग्रॅम', '12.5 ग्रॅम'], 1,
+    ['सगळे ग्रॅममध्ये: 900 − [350 + 225] + 925|all in grams', '= 900 − 575 + 925 = 1250 ग्रॅम', '⚡ किलो 1000 · हेक्टो 100 · डेका 10|⚡ kilo 1000 · hecto 100 · deca 10'], null);
+  PG('ga_geo', 2013, 95, 'एका घड्याळात 8:20 आणि 9:08 या दोन्ही वेळी मिनिटकाटा आणि तासकाटा यात होणाऱ्या कोनांच्या मापांतील फरक किती ?', ['4°', '8°', '12°', '16°'], 0,
+    ['8:20 → 240 − 110 = 130°|8:20 → 130°', '9:08 → 270 − 44 = 226° → लहान कोन 134°|9:08 → 134°', '134 − 130 = 4°'], null);
+  PG('ga_area', 2013, 96, 'आकृती [A] व [B] मध्ये प्रत्येकी एक आयत असून, आयताची खालची बाजू व वरच्या बाजूवरील एक बिंदू जोडून तयार झालेला त्रिकोण रेखांकित आहे. [B] मधील आयताची \'लांबी-रुंदी\' अनुक्रमे [A] मधील आयताच्या \'लांबी-रुंदी\'च्या दुप्पट आणि दीडपट आहे. जर [A] मधील आयताची लांबी 20 सेमी. आणि रुंदी 10 सेमी. असेल, तर दोन्ही आयतांमधील रेखांकित भागांच्या क्षेत्रफळातील फरक किती ?', ['200 सेमी²', '400 सेमी²', '100 सेमी²', '300 सेमी²'], 0,
+    ['⚡ असा त्रिकोण = आयताचे निम्मे|⚡ such a triangle = half the rectangle', 'A: 20 × 10 ÷ 2 = 100 · B: 40 × 15 ÷ 2 = 300', '300 − 100 = 200'], null);
+  PG('ga_work', 2013, 98, '500 मी. लांबीची आगगाडी ताशी 60 किलोमीटर वेगाने धावते, तर तिला 700 मीटर लांबीचा पूल ओलांडण्यास किती वेळ लागेल ?', ['60 सेकंद', '36 सेकंद', '72 सेकंद', '30 सेकंद'], 2,
+    ['अंतर = गाडी + पूल = 1200 मी|distance = train + bridge = 1200 m', '60 किमी/तास = 1000 मी/मिनिट → 1.2 मिनिट = 72 सेकंद|60 km/h = 1000 m/min → 72 s'], null);
+  PG('ga_div', 2013, 99, '43 * * 6 या संख्येस 12 ने निःशेष भाग जातो. जर \'*\' च्या जागी समान अंक असेल, तर \'*\' = किती ?', ['5', '4', '7', '3'], 2,
+    ['12 = 3 × 4 → दोन्ही कसोट्या|test 3 and 4', '4: शेवटचे दोन अंक *6 → * विषम|4: last two digits *6 → * odd', '3: 13 + 2* → * = 1, 4, 7; विषम व पर्यायात → 7'], null);
+  PG('ga_meas', 2013, 100, '2011 साली गांधी जयंती रविवारी होती, तर त्याच वर्षातील प्रजासत्ताक दिनाचा वार कोणता ?', ['रविवार', 'गुरुवार', 'बुधवार', 'मंगळवार'], 2,
+    ['26 जाने → 2 ऑक्टो: 5 + 28 + 31 + 30 + 31 + 30 + 31 + 31 + 30 + 2 = 249|249 days', '249 ÷ 7 = बाकी 4 → रविवारपासून 4 मागे = बुधवार|remainder 4 → 4 days back = Wednesday'], null);
+  PG('ga_area', 2013, 101, 'एका आयताकृती बागेला 5 वेढे असलेले तारेचे कुंपण करण्यासाठी प्रति मी. 10 रु. याप्रमाणे 17,000 रुपये खर्च आला. जर बागेची रुंदी 50 मी. असेल, तर बागेच्या समोरासमोरील दोन टोकातील अंतर किती ?', ['100 मी.', '120 मी.', '130 मी.', '140 मी.'], 2,
+    ['तार = 17000 ÷ 10 = 1700 मी → एक वेढा = 340 = परिमिती|one round = 340', 'l + b = 170 → l = 120|length 120', 'समोरासमोरील टोके = कर्ण = √(120² + 50²) = 130 (5-12-13)|opposite corners = diagonal = 130'], null);
+  PG('ga_geo', 2013, 102, 'वर्तुळातील रेख EG ही वर्तुळाची सर्वात मोठी जीवा असून □ EFGH ची परिमिती 196 सेमी. आहे. तसेच रेख FG ≅ रेख GH, l(FG) = 56 सेमी. यावरून वर्तुळाचा परीघ किती ?', ['110 सेमी.', '220 सेमी.', '168 सेमी.', '235 सेमी.'], 1,
+    ['सर्वांत मोठी जीवा = व्यास → ∠EFG = 90° (अर्धवर्तुळातील कोन)|longest chord = diameter → angle in a semicircle = 90°', 'EF + EH = 196 − 112 = 84 → EF = 42|EF = 42', 'व्यास = √(56² + 42²) = 70 → परीघ = 22/7 × 70 = 220|d = 70 → circumference 220'], null);
+  PG('ga_num', 2013, 103, '[(L) × (M) ÷ C] ÷ V = किती ? (रोमन अंक; छापील चिन्ह अस्पष्ट — अधिकृत उत्तरावरून भागाकार)', ['M', 'L', 'C', 'D'], 2,
+    ['L = 50, M = 1000, C = 100, V = 5', '50 × 1000 ÷ 100 = 500 → 500 ÷ 5 = 100 = C'], null);
+  PG('ga_num', 2013, 104, 'x/15 ही एक विषम संख्या आहे. या संख्येनंतर क्रमाने येणारी तेरावी सम संख्या कोणती ?', ['(x + 375)/15', '(x + 400)/15', '(x + 390)/15', '(x + 360)/15'], 0,
+    ['विषम n नंतर पहिली सम = n + 1, तेरावी = n + 1 + 24 = n + 25|13th even after odd n = n + 25', 'x/15 + 25 = (x + 375)/15'], null);
+  PG('ga_num', 2013, 105, '27.487 या संख्येतील उजवीकडील \'7\'ची स्थानिक किंमत डावीकडील \'7\'च्या स्थानिक किमतीच्या किती पट नसेल ?', ['10⁻³', '0.001', '1/1000', '1/10⁻³'], 3,
+    ['7 आणि 0.007 → 0.007 ÷ 7 = 0.001 = 10⁻³ = 1/1000|= 0.001', '1/10⁻³ = 1000 → "नसेल"|1/10⁻³ = 1000 → the odd one'], null);
+  PG('ga_lcm', 2013, 106, '\'A\' किंवा \'B\' तुकडीतील विद्यार्थ्यांना स्वतंत्रपणे पुस्तके वाटली, तेव्हा 10 पुस्तके उरतात. जर पुस्तकांची एकूण संख्या 850 असेल आणि दोन्ही तुकड्यातील विद्यार्थ्यांची संख्या दोन क्रमवार समसंख्या असतील, तर विद्यार्थ्यांची एकूण संख्या किती ?', ['90', '82', '78', '86'], 1,
+    ['850 − 10 = 840 ला दोन्ही संख्या भाग देतात|both counts divide 840', 'क्रमवार सम: 40 व 42 (840 ÷ 40 = 21, 840 ÷ 42 = 20)|consecutive evens 40 and 42', '40 + 42 = 82 (⚡ पर्याय ÷ 2 करून तपासा: 41 ± 1)|⚡ halve the option: 41 ± 1'], null);
+  PG('ga_avg', 2013, 107, 'मुलाचे वय वडिलांच्या वयाच्या 3/7 पट आहे. जर दोघांच्या वयातील फरक 40 वर्षे असेल, तर आणखी दहा वर्षांनी मुलाचे वय वडिलांच्या वयाच्या किती पट असेल ?', ['3/7', '1/3', '1/2', '2/3'], 2,
+    ['गुणोत्तर 3 : 7, फरक 4 भाग = 40 → भाग 10|4 parts = 40 → part 10', 'मुलगा 30, वडील 70 → 10 वर्षांनी 40 : 80 = 1/2|30, 70 → 40 : 80'], null);
+  PG('ga_profit', 2013, 108, 'एक वस्तू विकल्याने विक्रेत्याला 4% तोटा होतो. जर त्या वस्तूची विक्री किंमत 550 रुपयांनी वाढविली असती, तर 6% नफा झाला असता, यावरून त्या वस्तूची मूळ किंमत किती ?', ['रु. 2,750', 'रु. 5,500', 'रु. 7,750', 'रु. 6,000'], 1,
+    ['⚡ तोटा 4% → नफा 6%: एकूण बदल 10% = 550|⚡ −4% to +6% = 10% = 550', 'खरेदी किंमत = 5500|cost = 5500'], null);
+  PG('ga_ratio', 2013, 109, 'शामजवळ रु. 500, रु. 20, रु. 50, रु. 1000 आणि रु. 100 किंमतीच्या समान संख्येत नोटा असून एकूण रक्कम 78,490 रुपये आहे. जर त्याने रु. 50 आणि रु. 500 किमतीच्या नोटा बँकेत भरल्या, तर त्याच्याजवळ किती रक्कम शिल्लक राहील ?', ['रु. 53,000', 'रु. 52,640', 'रु. 29,140', 'रु. 25,850'], 1,
+    ['एक संच = 500 + 20 + 50 + 1000 + 100 = 1670|one set = 1670', '78490 ÷ 1670 = 47 संच|47 of each', 'उरलेले = 47 × (20 + 1000 + 100) = 47 × 1120 = 52,640|left = 52,640'], null);
+  PG('ga_geo', 2013, 110, 'खाली त्रिकोणाच्या बाजूंच्या मापांचे संच दिले आहेत. त्यापैकी कोणत्या संचाने त्रिकोणरचना करता येणार नाही ?', ['(60, 80, 100)', '(0.7, 2.5, 2.4)', '(50, 90, 30)', '(1.7, 1.5, 0.8)'], 2,
+    ['⚡ दोन लहान बाजूंची बेरीज > मोठी बाजू|⚡ sum of the two smaller sides > the largest', '50 + 30 = 80 < 90 → त्रिकोण नाही|80 < 90 → no triangle'], null);
+  PG('ga_vol', 2013, 111, '27 मी³ घनफळ असणाऱ्या भरीव लाकडी घनापासून 1 मी. बाजू असलेले घन कापून वेगवेगळ्या जोडणीने नवीन तयार केलेल्या भरीव इष्टिकाचितींचे पृष्ठफळ खालीलपैकी किती असू शकेल ? (अ) 78 मी² (ब) 110 मी² (क) 54 मी²', ['फक्त \'अ\'', 'फक्त \'ब\'', 'फक्त \'अ\' आणि \'ब\'', 'तिन्ही \'अ\', \'ब\' आणि \'क\''], 3,
+    ['27 लहान घनांच्या मांडण्या: 1 × 1 × 27, 1 × 3 × 9, 3 × 3 × 3|arrangements of 27 unit cubes', 'पृष्ठफळ 2(lb + bh + lh): 110, 78, 54 → तिन्ही|surfaces 110, 78, 54 → all three'], null);
+  PG('ga_area', 2013, 113, '12.5 किमी लांबीच्या रस्त्यावर समान अंतरावर दुतर्फा फलक लावलेत. जर फलकांची एकूण संख्या 502 असेल, तर एकाच बाजूच्या दोन लगतच्या फलकातील अंतर किती ?', ['50 मी.', '25 मी.', '50.5 मी.', '25.25 मी.'], 0,
+    ['एका बाजूला 251 फलक → 250 अंतरे|251 boards → 250 gaps', '12500 ÷ 250 = 50 मी'], null);
+  PG('ga_meas', 2013, 114, 'सविताने सोमवारी 2.15 तास आणि मंगळवारी 1.50 तास असा एकाआड एक एकूण पाच दिवस अभ्यास केला, तर तिचा अभ्यासाचा एकूण कालावधी किती ?', ['9 तास 45 मिनिटे', '585 मिनिटे', '9 तास 20 मिनिटे', '567 मिनिटे'], 3,
+    ['सोम, बुध, शुक्र = 3 × 2.15 = 6.45 · मंगळ, गुरु = 2 × 1.50 = 3|3 days × 2.15 + 2 days × 1.50', 'एकूण 9.45 तास (दशांश!) = 9 तास 27 मिनिटे = 567 मिनिटे|9.45 h (decimal) = 567 min', '⚠ 2.15 तास म्हणजे 2 तास 15 मिनिटे नव्हे (सापळा: 9 तास 45 मि)|⚠ 2.15 h is not 2 h 15 min'], null);
+  PG('ga_simp', 2013, 116, '[1.6 × 1.6 − 0.8(1.6 − 0.8)] ÷ ([(0.8 − 1.6) + (2 − 0.4)] × [(1.6 − 0.8) + (2 − 0.4)]) = किती ?', ['0', '0.8', '1', '1.6'], 2,
+    ['अंश = 2.56 − 0.64 = 1.92|top = 1.92', 'छेद = 0.8 × 2.4 = 1.92|bottom = 1.92', 'उत्तर 1'], null);
+  PG('ga_profit', 2013, 117, 'एक बाक आणि एक स्टूल यांची एकूण किंमत रु. 1,525 आहे. बाकापेक्षा स्टूल 425 रुपयाने स्वस्त आहे, तर दोन बाकांची किंमत किती ?', ['रु. 975', 'रु. 850', 'रु. 425', 'रु. 1,950'], 3,
+    ['⚡ मोठी = (बेरीज + फरक) ÷ 2 = (1525 + 425) ÷ 2 = 975|⚡ bigger = (sum + difference) ÷ 2', 'दोन बाक = 1950 (⚠ 975 सापळा)|two benches = 1950'], null);
+  PG('ga_simp', 2013, 118, '(2 * * 4) × (1 * 8) या क्रियेचे उत्तर खालील पर्यायांपैकी काय असू शकेल ?', ['346536', '216432', '589436', '24942'], 1,
+    ['एकक अंक: 4 × 8 = 32 → उत्तर 2 ने संपते|units: 4 × 8 → ends in 2', 'किमान 2004 × 108 = 2,16,432 व कमाल 2994 × 198 ≈ 5.9 लाख → 216432|range check → 216432'], null);
+
   let MRONLY = false;   // Marathi-subject kinds never speak English
   const def = (key, name, gen) => { T[key] = { name, gen: (R, L) => gen(R, L || 2) }; if (!MRONLY) S.EN_TYPES?.add(key); };
   S.EN_TYPES = S.EN_TYPES || new Set();
@@ -2117,10 +3004,12 @@
   S.GROUPS.tet1['English'] = enl.map(([nm, keys]) => [nm, keys]);
   const evl = EV_LESSONS.map(([id, mr, en]) => [mr, build(id), en]);
   S.GROUPS.tet1['परिसर अभ्यास'] = evl.map(([mr, keys]) => [mr, keys]);
+  const gal = GA_LESSONS.map(([id, mr, en, gens, reuse]) => { const ks = build(id); gens.forEach(g => { def(g, GA[g][0].split('|')[0], R => GA[g][1](R)); S.WEIGHT[g] = 2; ks.push(g); }); return [mr, [...ks, ...reuse], en]; });
+  S.GROUPS.tet1['गणित'] = gal.map(([mr, keys]) => [mr, keys]);   // 4थी/7वी चे प्रकार जे schFig.js नंतर येतात ते तिथेच गाळले जातात
   S.GROUPS.tet1 = S.GROUPS.tet1 || {};
   S.GROUPS.tet1['मराठी'] = mrl.map(([mr, keys]) => [mr, keys]);
   S.GROUPS.tet1['बालमानसशास्त्र'] = cdp.map(([mr, keys]) => [mr, keys]);
   { const g = S.GROUPS.tet1; S.GROUPS.tet1 = Object.fromEntries(['मराठी', 'English', 'बालमानसशास्त्र', 'गणित', 'परिसर अभ्यास'].filter(k => g[k]).map(k => [k, g[k]]).concat(Object.entries(g).filter(([k]) => !['मराठी', 'English', 'बालमानसशास्त्र', 'गणित', 'परिसर अभ्यास'].includes(k)))); }   // paper order
-  S.TET_NAME_EN = Object.assign(S.TET_NAME_EN || {}, { 'बालमानसशास्त्र': 'Child Development and Pedagogy', 'मराठी': 'Marathi', 'English': 'English', 'परिसर अभ्यास': 'Environmental Studies' }, Object.fromEntries([...cdp, ...mrl, ...enl, ...evl].map(([mr, , en]) => [mr, en])));
+  S.TET_NAME_EN = Object.assign(S.TET_NAME_EN || {}, { 'बालमानसशास्त्र': 'Child Development and Pedagogy', 'मराठी': 'Marathi', 'English': 'English', 'परिसर अभ्यास': 'Environmental Studies', 'गणित': 'Mathematics' }, Object.fromEntries([...cdp, ...mrl, ...enl, ...evl, ...gal].map(([mr, , en]) => [mr, en])));
   S.TET = { REL, SEQ, CAT, TF, SPLIT, PYQ, LESSONS };   // for checks, the notes and the Admin's साठा later
 })(this);
