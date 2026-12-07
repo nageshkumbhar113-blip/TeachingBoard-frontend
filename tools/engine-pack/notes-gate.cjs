@@ -24,7 +24,7 @@ const { fs, path, ROOT, FILES } = require('./common.cjs');
         const f = (note.blocks || []).find(b => b.t === 'focus');
         if (!/_niyam$/.test(id) && !f) warn.push(`NO-FOCUS ${ex}/${lang}/${id}`);
         (f ? f.items : []).flatMap(it => it.keys || []).forEach(k => { if (!S.T[k]) fail.push(`KEY ${ex}/${lang}/${id}: ${k}`); });
-        if (lang === 'en' && !/^mr_/.test(id) && DEV.test(JSON.stringify(note))) fail.push(`MARATHI-IN-EN ${ex}/${id}`);
+        if (lang === 'en' && !/^mr_/.test(id) && DEV.test(JSON.stringify({ ...note, lesson: '' }))) fail.push(`MARATHI-IN-EN ${ex}/${id}`);
         const full = E.notes.get(ex, /^tet/.test(ex) ? id : note.lesson, { lang }); if (!full) { fail.push(`NOT-FOUND ${ex}/${lang}/${id}`); continue; }
         box.innerHTML = E.notes.html(full, { lang: full.lang || lang });
         for (const t of E.teach.lines(box, full.lang || lang)) {

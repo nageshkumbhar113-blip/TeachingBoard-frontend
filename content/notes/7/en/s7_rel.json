@@ -1,0 +1,90 @@
+{
+ "id": "s7_rel",
+ "lesson": "नातेसंबंध",
+ "title": "Relations",
+ "sub": "",
+ "read_min": 8,
+ "paper_q": "1–3 questions every year",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Find the relation",
+     "form": "",
+     "keys": [
+      "relation"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Relations",
+   "goal": "Find the rule",
+   "min": 3,
+   "say": [
+    "In relation questions draw a family tree. Mark males and females differently.",
+    "Example: my father's son, but not me, is my brother."
+   ],
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Relations",
+     "head": [
+      "Relation",
+      "Meaning"
+     ],
+     "rows": [
+      [
+       "Paternal aunt",
+       "father's sister"
+      ],
+      [
+       "Maternal uncle",
+       "mother's brother"
+      ],
+      [
+       "Paternal uncle",
+       "father's brother"
+      ],
+      [
+       "Maternal aunt",
+       "mother's sister"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time",
+   "min": 3,
+   "say": [
+    "Start from the last person named and go back."
+   ],
+   "quick": 1,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Start",
+       "Start from the last person named and go back."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "trap",
+   "title": "Traps",
+   "items": [
+    "Read carefully whose relation to whom is asked."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,110 @@
+{
+ "id": "s4_num2",
+ "lesson": "संख्याज्ञान 2 — अंकांपासून संख्या, तुलना व क्रम",
+ "title": "Numbers from digits, comparing and order",
+ "sub": "",
+ "read_min": 8,
+ "paper_q": "2 questions every year",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Smallest and greatest number from digits",
+     "form": "",
+     "keys": [
+      "digits",
+      "extremes"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Ascending and descending order",
+     "form": "",
+     "keys": [
+      "orderDiff",
+      "orderPick",
+      "digitCmp"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "How many times a digit comes",
+     "form": "",
+     "keys": [
+      "countDigit"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Numbers from digits",
+   "goal": "Arrange in order",
+   "min": 3,
+   "say": [
+    "Greatest number: arrange digits from big to small. Smallest: from small to big.",
+    "If there is a 0, it cannot be the first digit of the smallest number."
+   ],
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Example: digits 4, 0, 7, 2",
+     "head": [
+      "What",
+      "Number"
+     ],
+     "rows": [
+      [
+       "Greatest",
+       "7,420"
+      ],
+      [
+       "Smallest",
+       "2,047"
+      ],
+      [
+       "Difference",
+       "7,420 − 2,047 = 5,373"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time",
+   "min": 3,
+   "say": [
+    "To compare two numbers, first count their digits, then compare digit by digit from the left."
+   ],
+   "quick": 1,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "More digits",
+       "The number with more digits is bigger."
+      ],
+      [
+       "Ascending",
+       "small to big."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "trap",
+   "title": "Traps",
+   "items": [
+    "Do not put 0 first in the smallest number.",
+    "Check whether a digit may be used again."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,112 @@
+{
+ "id": "s4_pct",
+ "lesson": "नफा-तोटा, शेकडेवारी, व्याज",
+ "title": "Profit-loss, percentage and interest",
+ "sub": "",
+ "read_min": 8,
+ "paper_q": "1–2 questions every year",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Profit and loss",
+     "form": "",
+     "keys": [
+      "profit2",
+      "cancel"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Percentage",
+     "form": "",
+     "keys": [
+      "pct"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Simple interest",
+     "form": "",
+     "keys": [
+      "si",
+      "si2"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Profit and loss",
+   "goal": "Selling − cost",
+   "min": 3,
+   "say": [
+    "If the selling price is more, it is profit; if less, it is loss.",
+    "Example: bought for 80, sold for 95. Profit is 15 rupees."
+   ],
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulas",
+     "head": [
+      "What",
+      "How"
+     ],
+     "rows": [
+      [
+       "Profit",
+       "selling − cost"
+      ],
+      [
+       "Loss",
+       "cost − selling"
+      ],
+      [
+       "Percent",
+       "out of 100"
+      ],
+      [
+       "Simple interest",
+       "principal × rate × years ÷ 100"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time",
+   "min": 3,
+   "say": [
+    "10 percent is one tenth, 50 percent is half."
+   ],
+   "quick": 1,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Method 1",
+       "20% of 500 = 500 × 20 ÷ 100 = 100."
+      ],
+      [
+       "Method 2",
+       "20% is one fifth: 500 ÷ 5 = 100."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "trap",
+   "title": "Traps",
+   "items": [
+    "Amount is principal plus interest. Check if only interest is asked."
+   ]
+  }
+ ]
+}

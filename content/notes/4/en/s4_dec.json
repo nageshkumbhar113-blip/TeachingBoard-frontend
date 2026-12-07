@@ -1,0 +1,104 @@
+{
+ "id": "s4_dec",
+ "lesson": "दशांश अपूर्णांक",
+ "title": "Decimal fractions",
+ "sub": "",
+ "read_min": 8,
+ "paper_q": "1–2 questions every year",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Comparing and ordering decimals",
+     "form": "",
+     "keys": [
+      "decCompare",
+      "decOrder"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Expanded form",
+     "form": "",
+     "keys": [
+      "decExpand"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Rupees and adding decimals",
+     "form": "",
+     "keys": [
+      "decAddSub",
+      "rupee"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Decimals",
+   "goal": "Places after the point",
+   "min": 3,
+   "say": [
+    "The first place after the point is tenths, the second is hundredths.",
+    "When comparing, add zeros to give both numbers the same number of places."
+   ],
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Example",
+     "head": [
+      "Number",
+      "Meaning"
+     ],
+     "rows": [
+      [
+       "0.5",
+       "5/10 = one half"
+      ],
+      [
+       "0.25",
+       "25/100 = one quarter"
+      ],
+      [
+       "0.3 and 0.25",
+       "0.30 > 0.25"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time",
+   "min": 3,
+   "say": [
+    "When adding or subtracting, keep the points one below the other."
+   ],
+   "quick": 1,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Money",
+       "1 rupee = 100 paise, so ₹2.50 = 2 rupees 50 paise."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "trap",
+   "title": "Traps",
+   "items": [
+    "0.25 is less than 0.3. Do not be fooled because 25 looks bigger."
+   ]
+  }
+ ]
+}

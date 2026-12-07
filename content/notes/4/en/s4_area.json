@@ -1,0 +1,92 @@
+{
+ "id": "s4_area",
+ "lesson": "परिमिती व क्षेत्रफळ",
+ "title": "Perimeter and area",
+ "sub": "",
+ "read_min": 8,
+ "paper_q": "1–2 questions every year",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Perimeter of rectangle and square",
+     "form": "",
+     "keys": [
+      "figRect2",
+      "fence"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Area by counting squares",
+     "form": "",
+     "keys": [
+      "gridPerim",
+      "tiling"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Perimeter and area",
+   "goal": "Edge and inside",
+   "min": 3,
+   "say": [
+    "Perimeter is the sum of all sides. Area is the space inside.",
+    "Example: a rectangle 6 cm long and 4 cm wide: perimeter 20, area 24 square cm."
+   ],
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulas",
+     "head": [
+      "Shape",
+      "Perimeter · Area"
+     ],
+     "rows": [
+      [
+       "Rectangle",
+       "2 × (length + width) · length × width"
+      ],
+      [
+       "Square",
+       "4 × side · side × side"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time",
+   "min": 3,
+   "say": [
+    "For tiles: area of the floor divided by the area of one tile."
+   ],
+   "quick": 1,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Fence",
+       "A fence needs the perimeter, not the area."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "trap",
+   "title": "Traps",
+   "items": [
+    "Perimeter is in cm, area in square cm."
+   ]
+  }
+ ]
+}

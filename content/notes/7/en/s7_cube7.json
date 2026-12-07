@@ -1,0 +1,97 @@
+{
+ "id": "s7_cube7",
+ "lesson": "घन रंगवणे व अक्षरमाला",
+ "title": "Painted cubes and the alphabet",
+ "sub": "",
+ "read_min": 8,
+ "paper_q": "1–3 questions every year",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Painted cube",
+     "form": "",
+     "keys": [
+      "r7cubePaint"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Letter positions",
+     "form": "",
+     "keys": [
+      "r7alphaPos"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Painted cubes and the alphabet",
+   "goal": "Find the rule",
+   "min": 3,
+   "say": [
+    "If a painted cube is cut n each way: 8 cubes have 3 painted faces, 12 times n minus 2 have 2."
+   ],
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Cube cut n each way",
+     "head": [
+      "Painted faces",
+      "Cubes"
+     ],
+     "rows": [
+      [
+       "3",
+       "8"
+      ],
+      [
+       "2",
+       "12 × (n − 2)"
+      ],
+      [
+       "1",
+       "6 × (n − 2)²"
+      ],
+      [
+       "0",
+       "(n − 2)³"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time",
+   "min": 3,
+   "say": [
+    "8, 12, 6 and 1 make 27 cubes."
+   ],
+   "quick": 1,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "n = 3",
+       "8, 12, 6 and 1 make 27 cubes."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "trap",
+   "title": "Traps",
+   "items": [
+    "The corner cubes are always 8, whatever n is."
+   ]
+  }
+ ]
+}

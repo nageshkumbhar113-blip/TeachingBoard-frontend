@@ -1,0 +1,96 @@
+{
+ "id": "s7_odd",
+ "lesson": "वर्गीकरण (गटात न बसणारे)",
+ "title": "Odd one out",
+ "sub": "",
+ "read_min": 8,
+ "paper_q": "1–3 questions every year",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Words and numbers",
+     "form": "",
+     "keys": [
+      "odd",
+      "wordOdd",
+      "groupMatch"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Letters and figures",
+     "form": "",
+     "keys": [
+      "letterOdd"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Odd one out",
+   "goal": "Find the rule",
+   "min": 3,
+   "say": [
+    "Three of the four share one feature. Find it; the one left is the answer.",
+    "Example: 2, 3, 5, 9. Three are prime, 9 is not. So 9."
+   ],
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Ways to find the feature",
+     "head": [
+      "Look at",
+      "Example"
+     ],
+     "rows": [
+      [
+       "Kind",
+       "fruits, vegetables"
+      ],
+      [
+       "Number property",
+       "even, odd, prime, square"
+      ],
+      [
+       "Letters",
+       "vowels, gaps"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time",
+   "min": 3,
+   "say": [
+    "try a simple feature first (kind), then a harder one (maths)."
+   ],
+   "quick": 1,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Simple first",
+       "try a simple feature first (kind), then a harder one (maths)."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "trap",
+   "title": "Traps",
+   "items": [
+    "If two features appear, choose the clearest one."
+   ]
+  }
+ ]
+}

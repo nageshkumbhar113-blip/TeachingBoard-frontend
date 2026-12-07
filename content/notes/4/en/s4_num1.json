@@ -1,0 +1,122 @@
+{
+ "id": "s4_num1",
+ "lesson": "संख्याज्ञान 1 — संख्यांचे वाचन, लेखन व स्थानिक किंमत",
+ "title": "Reading, writing numbers and place value",
+ "sub": "",
+ "read_min": 8,
+ "paper_q": "2–3 questions every year",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Place value and face value",
+     "form": "",
+     "keys": [
+      "place",
+      "expandMix"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Numbers in words and figures",
+     "form": "",
+     "keys": [
+      "words",
+      "numWords",
+      "numErr"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Roman numerals",
+     "form": "",
+     "keys": [
+      "roman"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Place value",
+   "goal": "See where the digit sits",
+   "min": 3,
+   "say": [
+    "The value of a digit depends on its place.",
+    "For example, in 45,678 the 6 is in the hundreds place, so its place value is 600."
+   ],
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Places",
+     "head": [
+      "Place",
+      "Value"
+     ],
+     "rows": [
+      [
+       "Ones",
+       "1"
+      ],
+      [
+       "Tens",
+       "10"
+      ],
+      [
+       "Hundreds",
+       "100"
+      ],
+      [
+       "Thousands",
+       "1,000"
+      ],
+      [
+       "Ten thousands",
+       "10,000"
+      ],
+      [
+       "Lakh",
+       "1,00,000"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time",
+   "min": 3,
+   "say": [
+    "Face value is the digit itself. Place value is the digit times the value of its place."
+   ],
+   "quick": 1,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "0",
+       "The place value of 0 is always 0."
+      ],
+      [
+       "Roman",
+       "I 1, V 5, X 10, L 50, C 100. IV is 4, IX is 9."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "trap",
+   "title": "Traps",
+   "items": [
+    "Do not mix up face value and place value.",
+    "When writing in figures keep the zeros: five thousand seven is 5,007."
+   ]
+  }
+ ]
+}

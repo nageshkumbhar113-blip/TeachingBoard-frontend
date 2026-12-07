@@ -1,0 +1,90 @@
+{
+ "id": "s7_figcount",
+ "lesson": "आकृती मोजणी व अंकांचे कोडे",
+ "title": "Counting figures and number puzzles",
+ "sub": "",
+ "read_min": 8,
+ "paper_q": "1–3 questions every year",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Count triangles and squares",
+     "form": "",
+     "keys": [
+      "countPair"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Number puzzles",
+     "form": "",
+     "keys": [
+      "matrix"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Counting figures and number puzzles",
+   "goal": "Find the rule",
+   "min": 3,
+   "say": [
+    "When counting figures, count the small ones first, then two together, then three, in order.",
+    "In a number puzzle, each row or column follows one rule."
+   ],
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Example",
+     "head": [
+      "Figure",
+      "Triangles"
+     ],
+     "rows": [
+      [
+       "Square with one diagonal",
+       "2"
+      ],
+      [
+       "Square with both diagonals",
+       "8"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time",
+   "min": 3,
+   "say": [
+    "check the sum, product or difference of each row."
+   ],
+   "quick": 1,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Puzzle",
+       "check the sum, product or difference of each row."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "trap",
+   "title": "Traps",
+   "items": [
+    "Do not forget the big outer figure."
+   ]
+  }
+ ]
+}

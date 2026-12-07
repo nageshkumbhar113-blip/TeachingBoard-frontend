@@ -1,0 +1,97 @@
+{
+ "id": "s7_code",
+ "lesson": "सांकेतिक भाषा",
+ "title": "Coding-decoding",
+ "sub": "",
+ "read_min": 8,
+ "paper_q": "1–3 questions every year",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Letter codes",
+     "form": "",
+     "keys": [
+      "code",
+      "partCode"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Number and symbol codes",
+     "form": "",
+     "keys": [
+      "digitCode",
+      "numCode",
+      "symTable"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Coding-decoding",
+   "goal": "Find the rule",
+   "min": 3,
+   "say": [
+    "In a code each letter changes in a fixed way. Find that change.",
+    "Example: CAT is coded DBU. Each letter moved one step forward."
+   ],
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Kinds of codes",
+     "head": [
+      "Kind",
+      "Example"
+     ],
+     "rows": [
+      [
+       "Shift forward",
+       "CAT → DBU (+1)"
+      ],
+      [
+       "Reverse order",
+       "CAT → TAC"
+      ],
+      [
+       "Letter numbers",
+       "CAT → 3 1 20"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time",
+   "min": 3,
+   "say": [
+    "See the change in the first letter, then apply the same rule to the rest."
+   ],
+   "quick": 1,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "First letter",
+       "See the change in the first letter, then apply the same rule to the rest."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "trap",
+   "title": "Traps",
+   "items": [
+    "For decoding, apply the rule backwards."
+   ]
+  }
+ ]
+}

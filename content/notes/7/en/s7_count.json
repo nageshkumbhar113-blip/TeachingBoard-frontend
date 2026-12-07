@@ -1,0 +1,97 @@
+{
+ "id": "s7_count",
+ "lesson": "अक्षर-अंक मोजणी",
+ "title": "Letter and number counting",
+ "sub": "",
+ "read_min": 8,
+ "paper_q": "1–3 questions every year",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "How many times a letter comes",
+     "form": "",
+     "keys": [
+      "letterFreq",
+      "alpha",
+      "wordPos"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Counting digits",
+     "form": "",
+     "keys": [
+      "digitCount",
+      "pairCond"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Letter and number counting",
+   "goal": "Find the rule",
+   "min": 3,
+   "say": [
+    "In counting questions mark as you count so nothing is missed.",
+    "How many times does 5 appear from 1 to 50? 5 times in the ones place and once in 50, so 6."
+   ],
+   "blocks": [
+    {
+     "t": "table",
+     "title": "English alphabet",
+     "head": [
+      "What",
+      "How many"
+     ],
+     "rows": [
+      [
+       "All letters",
+       "26"
+      ],
+      [
+       "Vowels",
+       "5 (A, E, I, O, U)"
+      ],
+      [
+       "Middle letters",
+       "M and N"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time",
+   "min": 3,
+   "say": [
+    "the nth letter from the left is the (27 − n)th from the right."
+   ],
+   "quick": 1,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "From the end",
+       "the nth letter from the left is the (27 − n)th from the right."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "trap",
+   "title": "Traps",
+   "items": [
+    "When counting 1 to 100, include the digits of 100."
+   ]
+  }
+ ]
+}

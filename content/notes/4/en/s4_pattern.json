@@ -1,0 +1,86 @@
+{
+ "id": "s4_pattern",
+ "lesson": "आकृतिबंध",
+ "title": "Patterns",
+ "sub": "",
+ "read_min": 8,
+ "paper_q": "1 question every year",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Complete the pattern",
+     "form": "",
+     "keys": [
+      "patternPair"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Patterns",
+   "goal": "Find what repeats",
+   "min": 3,
+   "say": [
+    "In a pattern one part repeats again and again. Find that part.",
+    "In a number pattern, look at the difference between neighbours."
+   ],
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Examples",
+     "head": [
+      "Pattern",
+      "Rule"
+     ],
+     "rows": [
+      [
+       "2, 4, 6, 8",
+       "+2"
+      ],
+      [
+       "1, 4, 9, 16",
+       "square numbers"
+      ],
+      [
+       "triangle, circle, triangle, circle",
+       "two shapes take turns"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time",
+   "min": 3,
+   "say": [
+    "Check the rule on the first three terms, then find the next term."
+   ],
+   "quick": 1,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Turning",
+       "see how much the figure turns each time."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "trap",
+   "title": "Traps",
+   "items": [
+    "Do not decide the rule from only the first two terms."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,88 @@
+{
+ "id": "s4_data",
+ "lesson": "माहितीचे वाचन",
+ "title": "Reading data",
+ "sub": "",
+ "read_min": 8,
+ "paper_q": "1–2 questions every year",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Pictographs",
+     "form": "",
+     "keys": [
+      "picto",
+      "pictoSet",
+      "pictoPair"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Pictograph",
+   "goal": "Read the key first",
+   "min": 3,
+   "say": [
+    "In a pictograph first read the key: how much one picture stands for.",
+    "Example: one picture means 5 children. 4 pictures mean 20 children."
+   ],
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Steps",
+     "head": [
+      "Step",
+      "Work"
+     ],
+     "rows": [
+      [
+       "1",
+       "read the key"
+      ],
+      [
+       "2",
+       "count pictures; half a picture is half the value"
+      ],
+      [
+       "3",
+       "pictures × key"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time",
+   "min": 3,
+   "say": [
+    "For most or least, compare the number of pictures without multiplying."
+   ],
+   "quick": 1,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Difference",
+       "first the difference in pictures, then multiply by the key."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "trap",
+   "title": "Traps",
+   "items": [
+    "Do not give the number of pictures without using the key."
+   ]
+  }
+ ]
+}

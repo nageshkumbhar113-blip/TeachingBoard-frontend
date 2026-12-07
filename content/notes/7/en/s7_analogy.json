@@ -1,0 +1,99 @@
+{
+ "id": "s7_analogy",
+ "lesson": "सहसंबंध",
+ "title": "Analogy",
+ "sub": "",
+ "read_min": 8,
+ "paper_q": "1–3 questions every year",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Word analogy",
+     "form": "",
+     "keys": [
+      "wordAnalogy",
+      "analogy"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Letter and figure analogy",
+     "form": "",
+     "keys": [
+      "letterAnalogy"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Analogy",
+   "goal": "Find the rule",
+   "min": 3,
+   "say": [
+    "Say the relation of the first pair in a short sentence. Apply the same to the second pair.",
+    "Example: bird is to nest as man is to house. Both are places to live."
+   ],
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Kinds of relation",
+     "head": [
+      "Kind",
+      "Example"
+     ],
+     "rows": [
+      [
+       "Work",
+       "doctor : hospital"
+      ],
+      [
+       "Part",
+       "petal : flower"
+      ],
+      [
+       "Young one",
+       "cow : calf"
+      ],
+      [
+       "Opposite",
+       "tall : short"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time",
+   "min": 3,
+   "say": [
+    "Saying the relation as a sentence removes wrong options quickly."
+   ],
+   "quick": 1,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Sentence",
+       "Saying the relation as a sentence removes wrong options quickly."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "trap",
+   "title": "Traps",
+   "items": [
+    "Do not reverse the order of the pair."
+   ]
+  }
+ ]
+}

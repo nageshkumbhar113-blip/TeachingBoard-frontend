@@ -1,0 +1,118 @@
+{
+ "id": "s4_div",
+ "lesson": "विभाज्यता, मूळ संख्या",
+ "title": "Divisibility and prime numbers",
+ "sub": "",
+ "read_min": 8,
+ "paper_q": "1–2 questions every year",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Tests of divisibility",
+     "form": "",
+     "keys": [
+      "divisible",
+      "divisors"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Prime numbers",
+     "form": "",
+     "keys": [
+      "primePair",
+      "primeCount"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Multiples and square numbers",
+     "form": "",
+     "keys": [
+      "multNth",
+      "squareCount"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Divisibility",
+   "goal": "Decide without dividing",
+   "min": 3,
+   "say": [
+    "To test 3, add the digits.",
+    "Example: in 216, 2 plus 1 plus 6 is 9. 9 is divisible by 3, so 216 is too."
+   ],
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Tests",
+     "head": [
+      "Number",
+      "Rule"
+     ],
+     "rows": [
+      [
+       "2",
+       "last digit even"
+      ],
+      [
+       "3",
+       "digit sum divisible by 3"
+      ],
+      [
+       "5",
+       "last digit 0 or 5"
+      ],
+      [
+       "9",
+       "digit sum divisible by 9"
+      ],
+      [
+       "10",
+       "last digit 0"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time",
+   "min": 3,
+   "say": [
+    "A prime number has only two divisors: 1 and itself."
+   ],
+   "quick": 1,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "1 to 50",
+       "15 primes: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47."
+      ],
+      [
+       "2",
+       "the only even prime."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "trap",
+   "title": "Traps",
+   "items": [
+    "1 is not a prime number.",
+    "9, 15, 21 are odd but not prime."
+   ]
+  }
+ ]
+}

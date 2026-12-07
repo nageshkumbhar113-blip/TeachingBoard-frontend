@@ -1,0 +1,92 @@
+{
+ "id": "s4_fold",
+ "lesson": "कागदाची घडी, कापणी व घन",
+ "title": "Folding, cutting and cubes",
+ "sub": "",
+ "read_min": 8,
+ "paper_q": "1–3 questions every year",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Opposite faces of a cube",
+     "form": "",
+     "keys": [
+      "cubePair"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Folding and cutting",
+     "form": "",
+     "keys": []
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Folding, cutting and cubes",
+   "goal": "Find the rule",
+   "min": 3,
+   "say": [
+    "In the net of a cube, faces that do not touch come opposite each other.",
+    "When the paper is opened, a cut shows on both sides of the fold line."
+   ],
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Cube",
+     "head": [
+      "What",
+      "How many"
+     ],
+     "rows": [
+      [
+       "Faces",
+       "6"
+      ],
+      [
+       "Edges",
+       "12"
+      ],
+      [
+       "Corners",
+       "8"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time",
+   "min": 3,
+   "say": [
+    "in a straight row, faces one apart are opposite."
+   ],
+   "quick": 1,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "One apart",
+       "in a straight row, faces one apart are opposite."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "trap",
+   "title": "Traps",
+   "items": [
+    "Faces that touch are never opposite."
+   ]
+  }
+ ]
+}

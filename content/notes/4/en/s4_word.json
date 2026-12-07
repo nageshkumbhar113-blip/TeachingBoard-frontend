@@ -1,0 +1,118 @@
+{
+ "id": "s4_word",
+ "lesson": "व्यवहारी उदाहरणे",
+ "title": "Word problems",
+ "sub": "",
+ "read_min": 8,
+ "paper_q": "2–3 questions every year",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Notes and the unitary method",
+     "form": "",
+     "keys": [
+      "notes",
+      "unitary",
+      "notesQuire"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Trees, wheels, serial numbers",
+     "form": "",
+     "keys": [
+      "trees",
+      "wheels",
+      "serial"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Story sums",
+     "form": "",
+     "keys": [
+      "wordStory"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "How to solve",
+   "goal": "What is given, what is asked",
+   "min": 3,
+   "say": [
+    "First write what is given and what is asked. Then choose the operation.",
+    "Unitary method: first find the cost of one, then of as many as needed."
+   ],
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Words and operations",
+     "head": [
+      "Words",
+      "Operation"
+     ],
+     "rows": [
+      [
+       "in all, together",
+       "addition"
+      ],
+      [
+       "left, less",
+       "subtraction"
+      ],
+      [
+       "each, times",
+       "multiplication"
+      ],
+      [
+       "share equally",
+       "division"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time",
+   "min": 3,
+   "say": [
+    "On a straight line you need one more tree than gaps."
+   ],
+   "quick": 1,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Method 1",
+       "5 books cost 60: one is 12, so 8 cost 96."
+      ],
+      [
+       "Method 2",
+       "8 books are 8/5 of 5 books: 60 × 8 ÷ 5 = 96."
+      ],
+      [
+       "Trees",
+       "Straight line: length ÷ gap + 1. Round path: length ÷ gap."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "trap",
+   "title": "Traps",
+   "items": [
+    "On a closed round path, do not add 1."
+   ]
+  }
+ ]
+}

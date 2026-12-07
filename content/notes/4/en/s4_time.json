@@ -1,0 +1,110 @@
+{
+ "id": "s4_time",
+ "lesson": "वेळ व दिनदर्शिका",
+ "title": "Time and calendar",
+ "sub": "",
+ "read_min": 8,
+ "paper_q": "2 questions every year",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Day from a date",
+     "form": "",
+     "keys": [
+      "festDay",
+      "cal5"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Time and clock",
+     "form": "",
+     "keys": [
+      "clock",
+      "clockPair",
+      "time"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Units of time",
+     "form": "",
+     "keys": [
+      "timeUnits",
+      "dayTime"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Calendar",
+   "goal": "Same day after 7 days",
+   "min": 3,
+   "say": [
+    "The same day comes back after 7 days. So divide the days by 7 and look at the remainder.",
+    "Example: today is Monday. After 10 days? 10 divided by 7 leaves 3. Three days after Monday is Thursday."
+   ],
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Months",
+     "head": [
+      "Days",
+      "Months"
+     ],
+     "rows": [
+      [
+       "31",
+       "Jan, Mar, May, Jul, Aug, Oct, Dec"
+      ],
+      [
+       "30",
+       "Apr, Jun, Sep, Nov"
+      ],
+      [
+       "28 or 29",
+       "February"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time",
+   "min": 3,
+   "say": [
+    "1 hour is 60 minutes and 1 day is 24 hours."
+   ],
+   "quick": 1,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Leap year",
+       "a year divisible by 4; February has 29 days."
+      ],
+      [
+       "24-hour clock",
+       "3 in the afternoon is 15:00."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "trap",
+   "title": "Traps",
+   "items": [
+    "Half an hour is 30 minutes; 1.5 hours is 1 hour 30 minutes."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,101 @@
+{
+ "id": "s7_dir",
+ "lesson": "दिशा, क्रम व बैठक व्यवस्था",
+ "title": "Directions, ranking and seating",
+ "sub": "",
+ "read_min": 8,
+ "paper_q": "1–3 questions every year",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Directions and distance",
+     "form": "",
+     "keys": [
+      "direction",
+      "distance"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Ranks and seating",
+     "form": "",
+     "keys": [
+      "rank",
+      "seating",
+      "compare"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Directions, ranking and seating",
+   "goal": "Find the rule",
+   "min": 3,
+   "say": [
+    "In direction questions always draw a small figure. North is up, east is to the right.",
+    "For ranks: total = rank from left + rank from right − 1."
+   ],
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Directions",
+     "head": [
+      "Facing",
+      "Right · Left"
+     ],
+     "rows": [
+      [
+       "North",
+       "East · West"
+      ],
+      [
+       "East",
+       "South · North"
+      ],
+      [
+       "South",
+       "West · East"
+      ],
+      [
+       "West",
+       "North · South"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time",
+   "min": 3,
+   "say": [
+    "8th from left, 5th from right: total 8 + 5 − 1 = 12."
+   ],
+   "quick": 1,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Rank",
+       "8th from left, 5th from right: total 8 + 5 − 1 = 12."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "trap",
+   "title": "Traps",
+   "items": [
+    "For right and left, see which way the person is facing."
+   ]
+  }
+ ]
+}

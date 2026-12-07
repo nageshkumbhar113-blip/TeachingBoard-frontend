@@ -1,0 +1,92 @@
+{
+ "id": "s7_cal",
+ "lesson": "दिनदर्शिका व वय",
+ "title": "Calendar and age",
+ "sub": "",
+ "read_min": 8,
+ "paper_q": "1–3 questions every year",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Day from a date",
+     "form": "",
+     "keys": [
+      "calendar",
+      "festDay"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Age problems",
+     "form": "",
+     "keys": [
+      "age",
+      "ageSum"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Calendar and age",
+   "goal": "Find the rule",
+   "min": 3,
+   "say": [
+    "The same day returns after 7 days. Divide the days by 7 and look at the remainder.",
+    "In age problems the difference between two ages never changes."
+   ],
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Remember",
+     "head": [
+      "What",
+      "How much"
+     ],
+     "rows": [
+      [
+       "Ordinary year",
+       "365 days = 52 weeks + 1 day"
+      ],
+      [
+       "Leap year",
+       "366 days = 52 weeks + 2 days"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time",
+   "min": 3,
+   "say": [
+    "each age grows by n, the sum of two ages by 2n."
+   ],
+   "quick": 1,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "After n years",
+       "each age grows by n, the sum of two ages by 2n."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "trap",
+   "title": "Traps",
+   "items": [
+    "Remember both ages grow when the sum is asked."
+   ]
+  }
+ ]
+}

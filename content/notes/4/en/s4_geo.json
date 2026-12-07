@@ -1,0 +1,117 @@
+{
+ "id": "s4_geo",
+ "lesson": "भूमिती — आकार, कोन, सममिती व वर्तुळ",
+ "title": "Geometry — shapes, angles, symmetry and circles",
+ "sub": "",
+ "read_min": 8,
+ "paper_q": "2–3 questions every year",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Solids: edges, corners, faces",
+     "form": "",
+     "keys": [
+      "solids",
+      "solidPair"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Symmetry and angles",
+     "form": "",
+     "keys": [
+      "symPair",
+      "anglePair",
+      "star"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Circle",
+     "form": "",
+     "keys": [
+      "circlePair"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Shapes and angles",
+   "goal": "Names and properties",
+   "min": 3,
+   "say": [
+    "A right angle is 90 degrees. Smaller is acute, bigger is obtuse.",
+    "In a circle the diameter is twice the radius."
+   ],
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solids",
+     "head": [
+      "Solid",
+      "Faces · edges · corners"
+     ],
+     "rows": [
+      [
+       "Cube",
+       "6 · 12 · 8"
+      ],
+      [
+       "Cuboid",
+       "6 · 12 · 8"
+      ],
+      [
+       "Triangular prism",
+       "5 · 9 · 6"
+      ],
+      [
+       "Square pyramid",
+       "5 · 8 · 5"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time",
+   "min": 3,
+   "say": [
+    "A line of symmetry cuts a figure into two matching halves."
+   ],
+   "quick": 1,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Square",
+       "4 lines of symmetry."
+      ],
+      [
+       "Rectangle",
+       "2 lines of symmetry."
+      ],
+      [
+       "Circle",
+       "countless lines of symmetry."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "trap",
+   "title": "Traps",
+   "items": [
+    "The diagonals of a rectangle are not lines of symmetry."
+   ]
+  }
+ ]
+}

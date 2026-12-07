@@ -1,0 +1,106 @@
+{
+ "id": "s7_series",
+ "lesson": "मालिका (संख्या, अक्षर, आकृती)",
+ "title": "Series",
+ "sub": "",
+ "read_min": 8,
+ "paper_q": "1–3 questions every year",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Number series",
+     "form": "",
+     "keys": [
+      "series",
+      "seriesDown",
+      "wrongTerm"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Letter and symbol series",
+     "form": "",
+     "keys": [
+      "letters",
+      "symSeries",
+      "wrongAlt"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Series",
+   "goal": "Find the rule",
+   "min": 3,
+   "say": [
+    "In a series first look at the difference between neighbours. If that does not fit, look at multiplication.",
+    "Example: 3, 6, 12, 24. Each term doubles, so next is 48."
+   ],
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Kinds of rules",
+     "head": [
+      "Series",
+      "Rule"
+     ],
+     "rows": [
+      [
+       "5, 9, 13, 17",
+       "+4"
+      ],
+      [
+       "2, 6, 12, 20",
+       "+4, +6, +8"
+      ],
+      [
+       "1, 4, 9, 16",
+       "squares"
+      ],
+      [
+       "A, C, E, G",
+       "skip one letter"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time",
+   "min": 3,
+   "say": [
+    "Write A = 1 to Z = 26."
+   ],
+   "quick": 1,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Letter numbers",
+       "Write A = 1 to Z = 26."
+      ],
+      [
+       "Wrong term",
+       "Find the rule from three terms, then check each term."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "trap",
+   "title": "Traps",
+   "items": [
+    "Check the rule on every term."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,100 @@
+{
+ "id": "s4_meas",
+ "lesson": "मापन",
+ "title": "Measurement",
+ "sub": "",
+ "read_min": 8,
+ "paper_q": "1–2 questions every year",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Changing units",
+     "form": "",
+     "keys": [
+      "unitMul",
+      "prefix",
+      "measure"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Thickness and counting",
+     "form": "",
+     "keys": [
+      "thick",
+      "count"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Units",
+   "goal": "Big to small: multiply",
+   "min": 3,
+   "say": [
+    "From a big unit to a small one, multiply. From small to big, divide."
+   ],
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Units",
+     "head": [
+      "Unit",
+      "Value"
+     ],
+     "rows": [
+      [
+       "1 kilometre",
+       "1,000 metres"
+      ],
+      [
+       "1 metre",
+       "100 centimetres"
+      ],
+      [
+       "1 kilogram",
+       "1,000 grams"
+      ],
+      [
+       "1 litre",
+       "1,000 millilitres"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time",
+   "min": 3,
+   "say": [
+    "Kilo means thousand, centi means hundredth, milli means thousandth."
+   ],
+   "quick": 1,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Thickness",
+       "thickness of one page × pages = thickness of the book."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "trap",
+   "title": "Traps",
+   "items": [
+    "Check the unit asked for in the answer."
+   ]
+  }
+ ]
+}

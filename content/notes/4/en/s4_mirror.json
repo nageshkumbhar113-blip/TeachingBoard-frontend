@@ -1,0 +1,85 @@
+{
+ "id": "s4_mirror",
+ "lesson": "आरशातील व पाण्यातील प्रतिमा",
+ "title": "Mirror and water images",
+ "sub": "",
+ "read_min": 8,
+ "paper_q": "1–3 questions every year",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Mirror image",
+     "form": "",
+     "keys": []
+    },
+    {
+     "stars": 2,
+     "topic": "Water image",
+     "form": "",
+     "keys": []
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Mirror and water images",
+   "goal": "Find the rule",
+   "min": 3,
+   "say": [
+    "In a mirror left and right swap, not top and bottom. In water, top and bottom swap."
+   ],
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Remember",
+     "head": [
+      "Image",
+      "What changes"
+     ],
+     "rows": [
+      [
+       "Mirror",
+       "left and right"
+      ],
+      [
+       "Water",
+       "top and bottom"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time",
+   "min": 3,
+   "say": [
+    "A, H, I, M, O, T, U, V, W, X, Y look the same in a mirror."
+   ],
+   "quick": 1,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Unchanged letters",
+       "A, H, I, M, O, T, U, V, W, X, Y look the same in a mirror."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "trap",
+   "title": "Traps",
+   "items": [
+    "Do not turn the figure upside down for a mirror image."
+   ]
+  }
+ ]
+}

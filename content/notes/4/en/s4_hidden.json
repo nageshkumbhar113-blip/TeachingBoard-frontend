@@ -1,0 +1,91 @@
+{
+ "id": "s4_hidden",
+ "lesson": "अपूर्ण व लपलेली आकृती",
+ "title": "Incomplete and hidden figures",
+ "sub": "",
+ "read_min": 8,
+ "paper_q": "1–3 questions every year",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Complete the figure",
+     "form": "",
+     "keys": [
+      "sameFig"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Hidden figure",
+     "form": "",
+     "keys": []
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Incomplete and hidden figures",
+   "goal": "Find the rule",
+   "min": 3,
+   "say": [
+    "In an incomplete figure look for symmetry. One side is copied on the other."
+   ],
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Method",
+     "head": [
+      "Step",
+      "Work"
+     ],
+     "rows": [
+      [
+       "1",
+       "find the centre of the figure"
+      ],
+      [
+       "2",
+       "look at the opposite part"
+      ],
+      [
+       "3",
+       "choose the matching piece"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time",
+   "min": 3,
+   "say": [
+    "look for the given figure in the same size, without turning it."
+   ],
+   "quick": 1,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Hidden",
+       "look for the given figure in the same size, without turning it."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "trap",
+   "title": "Traps",
+   "items": [
+    "A turned figure is not the answer unless the question allows it."
+   ]
+  }
+ ]
+}

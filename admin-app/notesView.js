@@ -17,8 +17,11 @@
   function SRC(exam, lang) {
     exam = String(exam || '');
     if (/^tet/.test(exam)) { const T = S.TET; if (!T) return null; const notes = lang === 'en' ? { ...Object.fromEntries(Object.entries(T.NOTES || {}).filter(([k]) => /^mr_/.test(k)).map(([k, v]) => [k, { ...v, lang: 'mr' }])), ...(T.NOTES_EN || {}) } : T.NOTES; return { NOTES: notes, IDS: T.IDS || {}, REL: T.REL || [], PYQ: T.PYQ || [], CAT: T.CAT || {}, past: lang === 'en' ? 'Past TET questions' : 'जुने प्रश्न (मूळ TET)' }; }
-    const d = (root.NOTES_DATA || {})[exam], l = d && d[lang === 'en' ? 'en' : 'mr']; if (!l) return null;
-    return { NOTES: l.notes || {}, IDS: d.ids || {}, REL: [], PYQ: d.pyq || [], CAT: {}, past: lang === 'en' ? 'Past exam questions' : 'जुने प्रश्न (मूळ परीक्षा)' };
+    const d = (root.NOTES_DATA || {})[exam]; if (!d) return null;
+    // English medium: the Marathi-language lessons (keepMr) stay Marathi, read by the Marathi voice
+    const keep = lang === 'en' ? Object.fromEntries(Object.entries((d.mr || {}).notes || {}).filter(([, v]) => v.keepMr).map(([k, v]) => [k, { ...v, lang: 'mr' }])) : {};
+    const l = d[lang === 'en' ? 'en' : 'mr']; if (!l && !Object.keys(keep).length) return null;
+    return { NOTES: { ...keep, ...((l || {}).notes || {}) }, IDS: d.ids || {}, REL: [], PYQ: d.pyq || [], CAT: {}, past: lang === 'en' ? 'Past exam questions' : 'जुने प्रश्न (मूळ परीक्षा)' };
   }
   const mrOf = s => String(s).split('|')[0], enOf = s => { const p = String(s).split('|'); return p[1] === undefined ? p[0] : p[1]; };
   const pick = (s, lang) => (s && typeof s === 'object' && !Array.isArray(s) ? (lang === 'en' ? s.en || s.mr : s.mr) : lang === 'en' ? enOf(s) : mrOf(s));

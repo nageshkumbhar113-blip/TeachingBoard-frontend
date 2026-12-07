@@ -1,0 +1,109 @@
+{
+ "id": "s4_frac1",
+ "lesson": "अपूर्णांक 1 — ओळख, आकृती व तुलना",
+ "title": "Fractions — meaning, figures and comparing",
+ "sub": "",
+ "read_min": 8,
+ "paper_q": "2–3 questions every year",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Shaded part of a figure",
+     "form": "",
+     "keys": [
+      "circleFrac",
+      "shadePct"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Ascending and descending order",
+     "form": "",
+     "keys": [
+      "fracOrder",
+      "fracPair"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Mixed fractions",
+     "form": "",
+     "keys": [
+      "mixed"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "What a fraction is",
+   "goal": "Numerator and denominator",
+   "min": 3,
+   "say": [
+    "We cut a whole into equal parts and take some of them. That is a fraction.",
+    "The bottom number, the denominator, is the total equal parts. The top number, the numerator, is the parts taken."
+   ],
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Fraction from a figure",
+     "head": [
+      "Step",
+      "Work"
+     ],
+     "rows": [
+      [
+       "1",
+       "count all equal parts: denominator"
+      ],
+      [
+       "2",
+       "count shaded parts: numerator"
+      ],
+      [
+       "3",
+       "unshaded part = denominator − numerator"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time",
+   "min": 3,
+   "say": [
+    "Same denominators: the bigger numerator is bigger. Same numerators: the smaller denominator is bigger."
+   ],
+   "quick": 1,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Method 1",
+       "Make denominators equal: 2/3 = 10/15, 3/5 = 9/15, so 2/3 is bigger."
+      ],
+      [
+       "Method 2",
+       "Cross multiply: 2 × 5 = 10, 3 × 3 = 9. So 2/3 is bigger."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "trap",
+   "title": "Traps",
+   "items": [
+    "If the parts are not equal, it is not a fraction.",
+    "2/9 is smaller than 2/5."
+   ]
+  }
+ ]
+}

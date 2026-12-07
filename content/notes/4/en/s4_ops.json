@@ -1,0 +1,106 @@
+{
+ "id": "s4_ops",
+ "lesson": "मूलभूत क्रिया",
+ "title": "Basic operations",
+ "sub": "",
+ "read_min": 8,
+ "paper_q": "2–3 questions every year",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Find the missing digit",
+     "form": "",
+     "keys": [
+      "missing",
+      "colPuzzle"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Division and remainder",
+     "form": "",
+     "keys": [
+      "divRem",
+      "divLayout"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Order of operations",
+     "form": "",
+     "keys": [
+      "bodmas",
+      "opErr"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Four operations",
+   "goal": "Order matters",
+   "min": 3,
+   "say": [
+    "First brackets, then division and multiplication, last addition and subtraction.",
+    "Example: 18 minus 6 divided by 2. First 6 divided by 2 is 3. Then 18 minus 3 is 15."
+   ],
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Checking division",
+     "head": [
+      "What",
+      "How"
+     ],
+     "rows": [
+      [
+       "Dividend",
+       "divisor × quotient + remainder"
+      ],
+      [
+       "Remainder",
+       "always less than the divisor"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time",
+   "min": 3,
+   "say": [
+    "To find a missing digit, do the opposite operation: for addition, subtract."
+   ],
+   "quick": 1,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Method 1",
+       "Opposite operation: ? + 37 = 92, so ? = 92 − 37 = 55."
+      ],
+      [
+       "Method 2",
+       "Put the option in: 55 + 37 = 92. Correct."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "trap",
+   "title": "Traps",
+   "items": [
+    "If the remainder is bigger than the divisor, the division is wrong.",
+    "Do not just work left to right; division and multiplication come first."
+   ]
+  }
+ ]
+}

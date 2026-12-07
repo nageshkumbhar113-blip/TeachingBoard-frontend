@@ -1,0 +1,92 @@
+{
+ "id": "s7_clock7",
+ "lesson": "घड्याळ, गुण, डोकी-पाय",
+ "title": "Clocks, marks, heads and legs",
+ "sub": "",
+ "read_min": 8,
+ "paper_q": "1–3 questions every year",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Heads and legs",
+     "form": "",
+     "keys": [
+      "r7legs"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Clocks and marks",
+     "form": "",
+     "keys": [
+      "r7clock",
+      "r7score",
+      "clockPair"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Clocks, marks, heads and legs",
+   "goal": "Find the rule",
+   "min": 3,
+   "say": [
+    "In heads-and-legs questions, start by imagining all have two legs.",
+    "Example: 10 heads, 32 legs: 10 × 2 = 20, 12 extra legs. A cow has 2 extra, so 6 cows."
+   ],
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulas",
+     "head": [
+      "Question",
+      "How"
+     ],
+     "rows": [
+      [
+       "Four-legged animals",
+       "(legs − 2 × heads) ÷ 2"
+      ],
+      [
+       "Right answers",
+       "use marks and minus marks in one equation"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time",
+   "min": 3,
+   "say": [
+    "put the answer back and check both heads and legs."
+   ],
+   "quick": 1,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Check",
+       "put the answer back and check both heads and legs."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "trap",
+   "title": "Traps",
+   "items": [
+    "Do not mix up heads and legs."
+   ]
+  }
+ ]
+}

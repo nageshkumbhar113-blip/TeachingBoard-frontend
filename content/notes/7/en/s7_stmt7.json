@@ -1,0 +1,85 @@
+{
+ "id": "s7_stmt7",
+ "lesson": "विधाने व शब्द मोजणी",
+ "title": "Statements and conclusions",
+ "sub": "",
+ "read_min": 8,
+ "paper_q": "1–3 questions every year",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Statements and conclusions",
+     "form": "",
+     "keys": [
+      "r7syllog"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Counting words",
+     "form": "",
+     "keys": [
+      "r7words"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Statements and conclusions",
+   "goal": "Find the rule",
+   "min": 3,
+   "say": [
+    "Take the statements as true, do not use your own knowledge. Draw a Venn diagram."
+   ],
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Example",
+     "head": [
+      "Statement",
+      "Conclusion"
+     ],
+     "rows": [
+      [
+       "All cats are animals. All animals move.",
+       "All cats move: true."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time",
+   "min": 3,
+   "say": [
+    "\"some\" never leads to \"all\"."
+   ],
+   "quick": 1,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Some",
+       "\"some\" never leads to \"all\"."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "trap",
+   "title": "Traps",
+   "items": [
+    "Even if a statement sounds odd, take it as true."
+   ]
+  }
+ ]
+}

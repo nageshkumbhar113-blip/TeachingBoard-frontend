@@ -1,0 +1,86 @@
+{
+ "id": "s4_venn",
+ "lesson": "वेन आकृती",
+ "title": "Venn diagrams",
+ "sub": "",
+ "read_min": 8,
+ "paper_q": "1–3 questions every year",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Choose the Venn diagram",
+     "form": "",
+     "keys": [
+      "venn"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Venn diagrams",
+   "goal": "Find the rule",
+   "min": 3,
+   "say": [
+    "First see: is one group inside another, do two groups overlap, or are they separate?",
+    "Example: mango, fruit, vegetable. Mango is inside fruit; vegetable is separate."
+   ],
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Relations",
+     "head": [
+      "Relation",
+      "Figure"
+     ],
+     "rows": [
+      [
+       "Inside",
+       "one circle inside another"
+      ],
+      [
+       "Some common",
+       "two circles overlap"
+      ],
+      [
+       "Nothing common",
+       "separate circles"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time",
+   "min": 3,
+   "say": [
+    "check each pair of groups separately."
+   ],
+   "quick": 1,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Pairs",
+       "check each pair of groups separately."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "trap",
+   "title": "Traps",
+   "items": [
+    "Doctors and women: some doctors are women, so the circles overlap."
+   ]
+  }
+ ]
+}
