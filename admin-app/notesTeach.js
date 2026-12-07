@@ -28,8 +28,8 @@
   const mrNum = s => { s = String(s).replace(/,/g, ''); const [a, b] = s.split('.'); return mrInt(+a) + (b ? ' पूर्णांक ' + b.split('').map(d => MR[+d]).join(' ') : ''); };
   const FRAC = { mr: { '½': 'अर्धा', '¼': 'एक चतुर्थांश', '¾': 'तीन चतुर्थांश', '⅓': 'एक तृतीयांश', '⅔': 'दोन तृतीयांश', '⅕': 'एक पंचमांश', '⅛': 'एक अष्टमांश' },
     en: { '½': 'one half', '¼': 'one quarter', '¾': 'three quarters', '⅓': 'one third', '⅔': 'two thirds', '⅕': 'one fifth', '⅛': 'one eighth' } };
-  const SYM = { mr: { '%': ' टक्के', '÷': ' भागिले ', '×': ' गुणिले ', '−': ' वजा ', '+': ' अधिक ', '=': ' म्हणजे ', '₹': ' रुपये ', '°': ' अंश', '√': ' वर्गमूळ ' },
-    en: { '%': ' percent', '÷': ' divided by ', '×': ' times ', '−': ' minus ', '+': ' plus ', '=': ' is ', '₹': ' rupees ', '°': ' degrees', '√': ' root ' } };
+  const SYM = { mr: { '%': ' टक्के', '÷': ' भागिले ', '×': ' गुणिले ', '−': ' वजा ', '+': ' अधिक ', '=': ' म्हणजे ', '₹': ' रुपये ', '°': ' अंश', '√': ' वर्गमूळ ', 'π': ' पाय ' },
+    en: { '%': ' percent', '÷': ' divided by ', '×': ' times ', '−': ' minus ', '+': ' plus ', '=': ' is ', '₹': ' rupees ', '°': ' degrees', '√': ' root ', 'π': ' pi ' } };
   function sayWord(w, lang) {
     let t = String(w).replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}⭐✅✓✗⚡⚠]/gu, '').replace(/[()"“”‘’…\[\]{}|*]/g, ' ').replace(/(^|\s)'|'(\s|$)/g, '$1 $2');
     if (!t.trim()) return '';
@@ -44,7 +44,7 @@
     t = t.replace(/²/g, M ? ' चा वर्ग' : ' squared').replace(/³/g, M ? ' चा घन' : ' cubed').replace(/≠/g, M ? ' बरोबर नाही ' : ' is not ').replace(/±/g, M ? ' अधिक वजा ' : ' plus minus ')
       .replace(/</g, M ? ' पेक्षा लहान ' : ' less than ').replace(/>/g, M ? ' पेक्षा मोठा ' : ' greater than ').replace(/□|_{2,}/g, M ? ' रिकामी जागा ' : ' blank ').replace(/∑/g, M ? ' बेरीज ' : ' sum ')
       .replace(/\s\/\s|(?<=[^\d\s])\/(?=[^\d\s])/g, M ? ' किंवा ' : ' or ').replace(/[–—⇄⟂^]/g, ', ');
-    t = t.replace(/[%÷×−+=₹°√]/g, c => SYM[lang][c]).replace(/[·;]/g, '. ').replace(/[→←↔:]/g, ', ').replace(/(\d)-(?=\d)/g, M ? '$1 ते ' : '$1 to ').replace(/-(?=\d)/g, lang === 'mr' ? ' वजा ' : ' minus ');
+    t = t.replace(/[%÷×−+=₹°√π]/g, c => SYM[lang][c]).replace(/[·;]/g, '. ').replace(/[→←↔:]/g, ', ').replace(/(\d)-(?=\d)/g, M ? '$1 ते ' : '$1 to ').replace(/-(?=\d)/g, lang === 'mr' ? ' वजा ' : ' minus ');
     if (lang === 'mr') t = t.replace(/\d[\d,]*(\.\d+)?/g, mrNum);
     return t.replace(/\s+/g, ' ').trim();
   }
@@ -75,7 +75,7 @@
     words.forEach(w => {
       const td = w.closest('td,th');
       if (el.tagName === 'TR' && td !== cell) {   // a new cell: close the last one, say the column's name before it
-        if (cell) { stop(); const h = String(heads[[...el.children].indexOf(td)] || '').split('/')[0].trim(); if (h) text += (text ? ' ' : '') + sayWord(h, lang) + ':'; }
+        if (cell) { stop(); const h = String(heads[[...el.children].indexOf(td)] || '').split('/')[0].replace(/\s*·\s*/g, lang === 'mr' ? ' व ' : ' and ').trim(); if (h) text += (text ? ' ' : '') + sayWord(h, lang) + ':'; }
         cell = td;
       }
       const s = w.closest('.nv-yr') ? '' : sayWord(w.textContent, lang), glue = /^[,.]/.test(s) || !text || (w.dataset.g && !/[.,:]$/.test(text)) ? '' : ' '; starts.push(s ? text.length + glue.length : -1); if (s) text += glue + s;

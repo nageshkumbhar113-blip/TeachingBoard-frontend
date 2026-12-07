@@ -70,7 +70,7 @@ const DT_NOTES = (() => {
     if (!note) return window.APP?.toast?.(T('या धड्याच्या नोट्स अजून तयार नाहीत', 'Notes for this lesson are not ready yet'), 'info');
     const el = document.createElement('div'); el.id = 'dtn'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true');
     el.innerHTML = `<style>${E.notes.css}${CSS}</style><div class="dtn-top"><button type="button" class="dtn-x" id="dtn-close" aria-label="Close">←</button><b>📘 ${esc(opts.title || note.title)}</b><span class="dtn-prog"></span>${E.teach ? `<button type="button" class="dtn-teach">${T('▶ शिकवा', '▶ Teach')}</button>` : ''}</div>
-      <div class="dtn-body">${E.notes.html(note, { lang: opts.lang })}</div>
+      <div class="dtn-body">${E.notes.html(note, { lang: note.lang || opts.lang })}</div>
       <div class="dtn-tbar" hidden></div><div class="dtn-foot"><button type="button" class="dtn-prac">${T('🎯 धड्याचा सराव (10)', '🎯 Lesson practice (10)')}</button><button type="button" class="dtn-test">${T('📝 टेस्ट 1', '📝 Test 1')}</button></div>`;
     document.body.appendChild(el);
     O = { el, opts, note, E, T, read: new Set((await readMap())[note.id] || []) };
@@ -78,7 +78,7 @@ const DT_NOTES = (() => {
     const teach = () => {
       if (O.teach || !E.teach) return;
       const tb = el.querySelector('.dtn-tbar'); tb.hidden = false; el.querySelector('.dtn-foot').hidden = true; el.querySelector('.dtn-teach').hidden = true;
-      O.teach = E.teach.start(el.querySelector('.dtn-body'), { lang: opts.lang, exam: opts.exam, subject: opts.subject, lesson: note.id, keys: E.notes.stepKeys(note), bar: tb, T,
+      O.teach = E.teach.start(el.querySelector('.dtn-body'), { lang: note.lang || opts.lang, exam: opts.exam, subject: opts.subject, lesson: note.id, keys: E.notes.stepKeys(note), bar: tb, T,
         onStep: async d => { if (!O || !d) return; O.read = await mark(note.id, +d.dataset.step); paintRead(); },
         onEnd: () => { if (!O) return; el.querySelector('.dtn-foot').hidden = false; } });
     };

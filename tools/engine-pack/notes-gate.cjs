@@ -24,10 +24,10 @@ const { fs, path, ROOT, FILES } = require('./common.cjs');
         const f = (note.blocks || []).find(b => b.t === 'focus');
         if (!/_niyam$/.test(id) && !f) warn.push(`NO-FOCUS ${ex}/${lang}/${id}`);
         (f ? f.items : []).flatMap(it => it.keys || []).forEach(k => { if (!S.T[k]) fail.push(`KEY ${ex}/${lang}/${id}: ${k}`); });
-        if (lang === 'en' && DEV.test(JSON.stringify(note))) fail.push(`MARATHI-IN-EN ${ex}/${id}`);
+        if (lang === 'en' && !/^mr_/.test(id) && DEV.test(JSON.stringify(note))) fail.push(`MARATHI-IN-EN ${ex}/${id}`);
         const full = E.notes.get(ex, /^tet/.test(ex) ? id : note.lesson, { lang }); if (!full) { fail.push(`NOT-FOUND ${ex}/${lang}/${id}`); continue; }
-        box.innerHTML = E.notes.html(full, { lang });
-        for (const t of E.teach.lines(box, lang)) {
+        box.innerHTML = E.notes.html(full, { lang: full.lang || lang });
+        for (const t of E.teach.lines(box, full.lang || lang)) {
           const w = Math.max(...t.split(/[.?!।]\s/).map(x => x.split(' ').length));   // the longest sentence
           if (w > 40) fail.push(`LONG ${ex}/${lang}/${id} (${w} words): ${t.slice(0, 60)}`); else if (w > 28) warn.push(`LONG ${ex}/${lang}/${id} (${w})`);
           const odd = t.match(/[^ऀ-ॿ‌‍A-Za-z0-9\s.,?!:;'"()\-–—/×÷=%+−²³]/g); if (odd) fail.push(`SIGN ${ex}/${lang}/${id}: ${[...new Set(odd)].join(' ')} in "${t.slice(0, 50)}"`);

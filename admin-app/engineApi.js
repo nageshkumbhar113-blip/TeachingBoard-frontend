@@ -19,7 +19,7 @@
 
   // English names of the subjects and lessons (the Marathi name stays the key the app sends back)
   const NAME_EN = {
-    'गणित': 'Mathematics', 'बुद्धिमत्ता': 'Intelligence', 'मराठी': 'Marathi', 'English': 'English',
+    'गणित': 'Mathematics', 'बुद्धिमत्ता': 'Intelligence', 'मराठी': 'Marathi', 'English': 'English', 'बालमानसशास्त्र': 'Child Development and Pedagogy', 'परिसर अभ्यास': 'Environmental Studies',
     'संख्याज्ञान': 'Numbers', 'मूलभूत क्रिया': 'Basic operations', 'अपूर्णांक': 'Fractions', 'दशांश अपूर्णांक': 'Decimal fractions', 'मापन': 'Measurement',
     'विभाज्यता, मूळ संख्या': 'Divisibility and prime numbers', 'नफा-तोटा, शेकडेवारी, व्याज': 'Profit-loss, percentage and interest', 'व्यवहारी उदाहरणे': 'Word problems',
     'वेळ व दिनदर्शिका': 'Time and calendar', 'भूमिती, परिमिती, क्षेत्रफळ': 'Geometry, perimeter and area', 'माहितीचे वाचन': 'Reading data', 'आकृतिबंध': 'Patterns',

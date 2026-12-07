@@ -3352,5 +3352,5 @@
   { const g = S.GROUPS.tet1; S.GROUPS.tet1 = Object.fromEntries(['मराठी', 'English', 'बालमानसशास्त्र', 'गणित', 'परिसर अभ्यास'].filter(k => g[k]).map(k => [k, g[k]]).concat(Object.entries(g).filter(([k]) => !['मराठी', 'English', 'बालमानसशास्त्र', 'गणित', 'परिसर अभ्यास'].includes(k)))); }   // paper order
   S.TET_NAME_EN = Object.assign(S.TET_NAME_EN || {}, { 'बालमानसशास्त्र': 'Child Development and Pedagogy', 'मराठी': 'Marathi', 'English': 'English', 'परिसर अभ्यास': 'Environmental Studies', 'गणित': 'Mathematics' }, Object.fromEntries([...cdp, ...mrl, ...enl, ...evl, ...gal].map(([mr, , en]) => [mr, en])));
   const IDS = Object.fromEntries([...LESSONS.map(l => [l[1], l[0]]), ...MR_LESSONS.map(l => [l[1], l[0]]), ...EN_LESSONS.map(l => [l[1], l[0]]), ...EV_LESSONS.map(l => [l[1], l[0]]), ...GA_LESSONS.map(l => [l[1], l[0]])]);   // lesson name → note id
-  S.TET = { REL, SEQ, CAT, TF, SPLIT, PYQ, LESSONS, NOTES: TD.notes || {}, DATA_V: TD.v || '', IDS };   // for checks, the notes and the Admin's साठा later
+  S.TET = { REL, SEQ, CAT, TF, SPLIT, PYQ, LESSONS, NOTES: TD.notes || {}, NOTES_EN: TD.notes_en || {}, DATA_V: TD.v || '', IDS };   // for checks, the notes and the Admin's साठा later
 })(this);
