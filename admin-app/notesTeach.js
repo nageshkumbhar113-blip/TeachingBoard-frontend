@@ -94,6 +94,27 @@
   }
   let rangeCb = null, rangeHooked = false;
   function hookRange() { if (rangeHooked || !NT()?.addListener) return; rangeHooked = true; try { NT().addListener('onRangeStart', i => rangeCb && rangeCb(i.start)); } catch { /* old plugin */ } }
+  // the phone has no Marathi (English) voice downloaded → a small card with one button to the phone's "Install voice data"
+  // (shown when teaching starts; "नंतर" hides it for 3 days; after the download the teacher uses the new voice at once)
+  async function voiceCard(box, lang, T) {
+    const tts = NT(); if (!tts) return;
+    const want = lang === 'en' ? ['en-IN', 'en-US'] : ['mr-IN'];
+    let has = false; for (const l of want) { try { if ((await tts.isLanguageSupported({ lang: l }))?.supported) { has = true; break; } } catch { /* ask again later */ } }
+    if (has) return;
+    let later = 0; try { later = +localStorage.getItem('nt_voice_later') || 0; } catch { /* none */ }
+    if (Date.now() - later < 3 * 864e5) return;
+    const c = document.createElement('div'); c.className = 'nt-vcard';
+    c.innerHTML = `<b>${T('🔊 फोनमध्ये मराठी आवाज नाही', '🔊 No English voice on this phone')}</b><p>${T('आत्ता हिंदी आवाजात ऐकू येईल. मराठी आवाज एकदाच download करा (सुमारे 21 MB) — मग internet शिवायही मराठीत शिकवेन.', 'Download the English (India) voice once — then I can teach in English, even without internet.')}</p><div><button type="button" class="nt-vget">${T('⬇️ मराठी आवाज download करा', '⬇️ Download the voice')}</button><button type="button" class="nt-vlater">${T('नंतर', 'Later')}</button></div><small>${T('उघडलेल्या पानावर "मराठी (भारत)" समोरचे ⬇️ दाबा, मग इथे परत या.', 'On the page that opens, tap ⬇️ next to "English (India)", then come back.')}</small>`;
+    c.onclick = async e => {
+      if (e.target.closest('.nt-vlater')) { try { localStorage.setItem('nt_voice_later', String(Date.now())); } catch { /* none */ } return c.remove(); }
+      if (e.target.closest('.nt-vget')) {
+        try { await tts.openInstall(); } catch { /* old phone */ }
+        const back = async () => { if (document.visibilityState !== 'visible') return; document.removeEventListener('visibilitychange', back); delete langPick[lang]; for (const l of want) { try { if ((await tts.isLanguageSupported({ lang: l }))?.supported) { c.remove(); return; } } catch { /* keep */ } } };
+        document.addEventListener('visibilitychange', back);
+      }
+    };
+    box.insertBefore(c, box.firstChild);
+  }
   const webVoice = lang => { try { const v = speechSynthesis.getVoices() || []; for (const rx of lang === 'en' ? [/^en-IN/i, /^en/i] : [/^mr/i, /^hi/i]) { const x = v.find(y => rx.test(y.lang)); if (x) return x; } } catch { /* none */ } return null; };
 
   // ---------- the teacher ----------
@@ -229,7 +250,7 @@
     box.addEventListener('click', onTap);
     // the lesson's sounds come down in the background and stay on the phone
     if (SD() && o.lesson) { const files = []; units().forEach(el => { const s = soundOf(lang, plan(el, lang).text); if (s) files.push(s.file); }); remember(o.lesson, files).then(async () => { for (const f of files) { if (!playing) await fileUrl(f).then(u => u && u.startsWith('blob:') && URL.revokeObjectURL(u)); } }); }
-    ui(); play(units()[0]);
+    ui(); voiceCard(box, lang, T); play(units()[0]);
     return { stop, destroy() { stop(); box.removeEventListener('click', onTap); bar.remove(); box.querySelectorAll('.nt-hl').forEach(x => x.classList.remove('nt-hl')); }, playing: () => playing };
   }
 
