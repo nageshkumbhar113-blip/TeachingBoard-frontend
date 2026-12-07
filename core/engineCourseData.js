@@ -7,8 +7,8 @@
    English lessons only for English medium; English medium sees lesson / subject names in English.
 ════════════════════════════════════════ */
 (function () {
-  const SUBN = { mr: { 'मराठी': 'मराठी', 'गणित': 'गणित', 'बुद्धिमत्ता': 'बुद्धिमत्ता', 'English': 'इंग्रजी' }, en: { 'English': 'English', 'गणित': 'Maths', 'बुद्धिमत्ता': 'Intelligence', 'मराठी': 'Marathi', 'बालमानसशास्त्र': 'Child Development and Pedagogy', 'परिसर अभ्यास': 'Environmental Studies' } };
-  const ALIAS = { 'English': ['english', 'इंग्रजी', 'eng'], 'गणित': ['गणित', 'maths', 'math', 'mathematics'], 'बुद्धिमत्ता': ['बुद्धिमत्ता', 'intelligence', 'mat'], 'मराठी': ['मराठी', 'marathi'], 'बालमानसशास्त्र': ['बालमानसशास्त्र', 'child development', 'cdp', 'pedagogy'], 'परिसर अभ्यास': ['परिसर अभ्यास', 'environmental studies', 'evs'] };
+  const SUBN = { mr: { 'मराठी': 'मराठी', 'गणित': 'गणित', 'बुद्धिमत्ता': 'बुद्धिमत्ता', 'English': 'इंग्रजी' }, en: { 'English': 'English', 'गणित': 'Maths', 'बुद्धिमत्ता': 'Intelligence', 'मराठी': 'Marathi', 'बालमानसशास्त्र': 'Child Development and Pedagogy', 'परिसर अभ्यास': 'Environmental Studies', 'विज्ञान': 'Science', 'इतिहास': 'History', 'भूगोल': 'Geography', 'नागरिकशास्त्र व अर्थशास्त्र': 'Civics and Economics' } };
+  const ALIAS = { 'English': ['english', 'इंग्रजी', 'eng'], 'गणित': ['गणित', 'maths', 'math', 'mathematics'], 'बुद्धिमत्ता': ['बुद्धिमत्ता', 'intelligence', 'mat'], 'मराठी': ['मराठी', 'marathi'], 'बालमानसशास्त्र': ['बालमानसशास्त्र', 'child development', 'cdp', 'pedagogy'], 'परिसर अभ्यास': ['परिसर अभ्यास', 'environmental studies', 'evs'], 'विज्ञान': ['विज्ञान', 'science'], 'इतिहास': ['इतिहास', 'history'], 'भूगोल': ['भूगोल', 'geography'], 'नागरिकशास्त्र व अर्थशास्त्र': ['नागरिकशास्त्र व अर्थशास्त्र', 'नागरिकशास्त्र', 'civics', 'economics'] };
   const firstLangEn = name => /^English medium/i.test(String(name || ''));
   const subsFor = (cat, lang) => (cat?.subjects || []).map(s => (s.subject === 'English' && lang !== 'en' ? { ...s, lessons: s.lessons.filter(l => !firstLangEn(l.name)) } : s)).filter(s => s.lessons.length);
   const plain = s => String(s || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();

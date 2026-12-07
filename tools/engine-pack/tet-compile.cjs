@@ -11,11 +11,11 @@ const map = fs.existsSync(MAP) ? JSON.parse(fs.readFileSync(MAP, 'utf8')) : { id
 const D = { v: '', cats: {}, rel: [], tf: [], pyq: [], ca: [], notes: {}, notes_en: {} };
 const NOTES_EN = `${BASE}/Notes/P1_en`;   // English medium (same ids, English only)
 for (const [id, m] of Object.entries(map.ids || {})) if (m.catDef) D.cats[m.cat] = m.catDef;
-for (const f of fs.existsSync(NOTES) ? fs.readdirSync(NOTES).filter(f => f.endsWith('.json')).sort() : []) {
-  const j = JSON.parse(fs.readFileSync(`${NOTES}/${f}`, 'utf8')); D.notes[j.lesson || f.replace('.json', '')] = j;
+for (const dir of [NOTES, `${BASE}/Notes/P2`]) for (const f of fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => f.endsWith('.json')).sort() : []) {   // P2 = MAHATET पेपर 2 (owner 2026-12-07)
+  const j = JSON.parse(fs.readFileSync(`${dir}/${f}`, 'utf8')); D.notes[j.lesson || f.replace('.json', '')] = j;
 }
-for (const f of fs.existsSync(NOTES_EN) ? fs.readdirSync(NOTES_EN).filter(f => f.endsWith('.json')).sort() : []) {
-  const j = JSON.parse(fs.readFileSync(`${NOTES_EN}/${f}`, 'utf8')); D.notes_en[j.lesson || f.replace('.json', '')] = j;
+for (const dir of [NOTES_EN, `${BASE}/Notes/P2_en`]) for (const f of fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => f.endsWith('.json')).sort() : []) {
+  const j = JSON.parse(fs.readFileSync(`${dir}/${f}`, 'utf8')); D.notes_en[j.lesson || f.replace('.json', '')] = j;
 }
 let nRel = 0, nCa = 0;
 for (const f of fs.existsSync(APP) ? fs.readdirSync(APP).filter(f => f.endsWith('.tsv')).sort() : []) {

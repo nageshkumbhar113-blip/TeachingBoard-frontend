@@ -506,14 +506,17 @@ const DT_ENGINE = (() => {
 
   // ── 📄 practice papers: the exam's pattern, the same paper for every student of the class / medium that day ──
   const ymd = () => { const d = new Date(); return `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`; };
+  // TET: the paper's own part after the three common subjects (पेपर 1: गणित + परिसर अभ्यास; पेपर 2: गणित + विज्ञान, or इतिहास + भूगोल + नागरिकशास्त्र as in the 2025 paper)
+  const TET_SPLIT = { 'इतिहास': 21, 'भूगोल': 28, 'नागरिकशास्त्र व अर्थशास्त्र': 11 };
+  const tetRest = () => { const r = (ENGINE.catalog(C.exam)[0]?.subjects || []).map(s => s.subject).filter(s => !['मराठी', 'English', 'बालमानसशास्त्र'].includes(s)); return r.map(subject => ({ subject, count: TET_SPLIT[subject] || Math.round(60 / r.length) })); };
   function paperParts(k) {   // paper 1: first language + गणित; paper 2: the other language + बुद्धिमत्ता (the real 2026 papers)
     // TET (owner 2026-12-06): the real paper is 150 (30 per subject) — the two practice papers together make one full paper
-    if (isTet()) return k === 1 ? [{ subject: 'बालमानसशास्त्र', count: 30 }, { subject: 'मराठी', count: 30 }, { subject: 'English', count: 15 }] : [{ subject: 'English', count: 15 }, { subject: 'गणित', count: 30 }, { subject: 'परिसर अभ्यास', count: 30 }];
+    if (isTet()) return k === 1 ? [{ subject: 'बालमानसशास्त्र', count: 30 }, { subject: 'मराठी', count: 30 }, { subject: 'English', count: 15 }] : [{ subject: 'English', count: 15 }, ...tetRest()];
     const eng = () => ({ subject: 'English', count: 25, lessons: subjectsOf(ENGINE.catalog(C.exam)[0]).find(s => s.subject === 'English')?.lessons.map(l => l.name) });
     if (k === 1) return [C.en ? eng() : { subject: 'मराठी', count: 25 }, { subject: 'गणित', count: 50 }];
     return [C.en ? { subject: 'मराठी', count: 25 } : eng(), { subject: 'बुद्धिमत्ता', count: 50 }];
   }
-  const paperLabel = k => (isTet() ? (k === 1 ? T('बालमानसशास्त्र + मराठी + English', 'CDP + Marathi + English') : T('English + गणित + परिसर अभ्यास', 'English + Maths + EVS')) : k === 1 ? T('मराठी + गणित', 'English + Maths') : T('इंग्रजी + बुद्धिमत्ता', 'Marathi + Intelligence'));
+  const paperLabel = k => (isTet() ? (k === 1 ? T('बालमानसशास्त्र + मराठी + English', 'CDP + Marathi + English') : ['English', ...tetRest().map(p => p.subject)].map(x => T(x, ENGINE.nameEn ? ENGINE.nameEn(x) : x)).join(' + ')) : k === 1 ? T('मराठी + गणित', 'English + Maths') : T('इंग्रजी + बुद्धिमत्ता', 'Marathi + Intelligence'));
   async function config(fresh = false, maxAge = 3 * 3600_000) {
     const c = await DB.getSetting('dt_engine_cfg', null).catch(() => null);
     // 2026-12-04: the day packet's reply says when the settings change → no reading every few hours

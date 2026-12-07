@@ -15,10 +15,10 @@ const quick = process.argv.includes('--quick');
   for (const f of FILES) await pg.addScriptTag({ content: fs.readFileSync(f, 'utf8') });
   const r = await pg.evaluate(async quick => {
     const E = window.ENGINE, S = window.SCH, T = S.TET, fail = [], warn = [], DEV = /[ऀ-ॿ]/;
-    const cat = E.catalog('tet1')[0];
+    const cat = E.catalog('tet1')[0], CATS = ['tet1', 'tet2ms', 'tet2ss'].map(e => E.catalog(e)[0]).filter(Boolean);   // पेपर 2: मराठी, English, बालमानसशास्त्र = पेपर 1 चेच
     // 1
-    for (const s of cat.subjects) for (const les of s.lessons) for (const lang of ['mr', 'en']) for (const level of quick ? [3] : [0, 3]) {
-      let qs = []; try { qs = await E.make({ exam: 'tet1', subject: s.subject, lessons: [les.name], count: quick ? 15 : 30, level, lang }); } catch (e) { fail.push(`MAKE ${s.subject}/${les.name}/${lang}: ${e.message}`); continue; }
+    for (const C of CATS) for (const s of C.subjects.filter(s => C.exam === 'tet1' || !['मराठी', 'English', 'बालमानसशास्त्र'].includes(s.subject))) for (const les of s.lessons) for (const lang of ['mr', 'en']) for (const level of quick ? [3] : [0, 3]) {
+      let qs = []; try { qs = await E.make({ exam: C.exam, subject: s.subject, lessons: [les.name], count: quick ? 15 : 30, level, lang }); } catch (e) { fail.push(`MAKE ${C.exam} ${s.subject}/${les.name}/${lang}: ${e.message}`); continue; }
       if (!qs.length) fail.push(`EMPTY ${s.subject}/${les.name}/${lang}`);
       for (const q of qs) { const o = Object.values(q.options || {}); if (q.image || o.every(x => x === '')) continue;   // picture options (schFig) are checked by their own audit
         if (o.length !== 4 || new Set(o).size !== 4 || !q.options[q.answer]) fail.push(`OPTIONS ${q.key}: ${q.question.slice(0, 70)}`);
@@ -33,13 +33,13 @@ const quick = process.argv.includes('--quick');
     // 4
     T.PYQ.forEach(p => { if (new Set(p[3]).size !== 4 || !(p[4] >= 0 && p[4] <= 3)) fail.push(`PYQ ${p[1]}`); (p[6] || []).forEach(x => chk(x, p[1])); });
     // 5
-    const allKeys = new Set(cat.subjects.flatMap(s => s.lessons.flatMap(l => l.kinds.map(k => k.key || k))));
+    const allKeys = new Set(CATS.flatMap(c => c.subjects).flatMap(s => s.lessons.flatMap(l => l.kinds.map(k => k.key || k))));
     Object.values(S.TET.NOTES).forEach(n => { const bl = n.blocks || [];
       const fo = bl.find(b => b.t === 'focus'); if (!fo && !/niyam/.test(n.lesson)) fail.push(`NOTES no focus: ${n.lesson}`);
       (fo?.items || []).forEach(it => (it.keys || []).forEach(k => { if (!allKeys.has(k) && !S.T[k]) fail.push(`NOTES key ${n.lesson}: ${k}`); }));
       if (!bl.some(b => b.quick) && !/niyam/.test(n.lesson)) warn.push(`NOTES no ⚡ step: ${n.lesson}`); if (!bl.some(b => b.t === 'trap') && !/niyam/.test(n.lesson)) warn.push(`NOTES no trap: ${n.lesson}`); });
     // 6
-    for (const k of Object.keys(S.T).filter(k => /^ga_/.test(k))) { let ok = 0; for (let i = 0; i < (quick ? 60 : 300); i++) { let q; try { q = S.T[k].gen(S.tools(7 + i * 104729), 2); } catch (e) { fail.push(`CRASH ${k}: ${e.message}`); break; } if (q) { ok++; if (!q.options[q.answer]) fail.push(`NOANS ${k}`); } } if (!ok) fail.push(`NEVER ${k}`); }
+    for (const k of Object.keys(S.T).filter(k => /^(ga|g2)_/.test(k))) { let ok = 0; for (let i = 0; i < (quick ? 60 : 300); i++) { let q; try { q = S.T[k].gen(S.tools(7 + i * 104729), 2); } catch (e) { fail.push(`CRASH ${k}: ${e.message}`); break; } if (q) { ok++; if (!q.options[q.answer]) fail.push(`NOANS ${k}`); } } if (!ok) fail.push(`NEVER ${k}`); }
     return { fail: [...new Set(fail)], warn, notes: Object.keys(S.TET.NOTES).length, data: S.TET.DATA_V };
   }, quick);
   await br.close();
