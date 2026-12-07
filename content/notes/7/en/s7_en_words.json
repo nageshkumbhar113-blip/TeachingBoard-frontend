@@ -1,0 +1,96 @@
+{
+ "id": "s7_en_words",
+ "lesson": "Words and phrases",
+ "title": "Words and phrases",
+ "sub": "",
+ "read_min": 8,
+ "paper_q": "1–3 questions every year",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Opposites and spelling",
+     "form": "",
+     "keys": [
+      "e7Opp",
+      "e7Spell"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Phrases, similes, homophones",
+     "form": "",
+     "keys": [
+      "e7Phrase",
+      "e7Simile",
+      "e7Homo"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Words and phrases",
+   "goal": "Rule",
+   "min": 3,
+   "say": [
+    "A simile uses as or like: as brave as a lion."
+   ],
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Phrases",
+     "head": [
+      "Phrase",
+      "Meaning"
+     ],
+     "rows": [
+      [
+       "give up",
+       "stop trying"
+      ],
+      [
+       "look after",
+       "take care of"
+      ],
+      [
+       "put off",
+       "postpone"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time",
+   "min": 3,
+   "say": [
+    "receive, believe: ei after c, ie elsewhere."
+   ],
+   "quick": 1,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Spelling",
+       "receive, believe: ei after c, ie elsewhere."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "trap",
+   "title": "Traps",
+   "items": [
+    "Do not take a phrase word for word."
+   ]
+  }
+ ]
+}

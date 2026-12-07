@@ -1,0 +1,111 @@
+{
+ "id": "s7_pct",
+ "lesson": "शेकडेवारी, नफा-तोटा, सूट",
+ "title": "Percentage, profit-loss and discount",
+ "sub": "",
+ "read_min": 8,
+ "paper_q": "1–3 questions every year",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Profit and loss percent",
+     "form": "",
+     "keys": [
+      "m7profit",
+      "m7lossTimes"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Discount and selling price",
+     "form": "",
+     "keys": [
+      "m7disc",
+      "m7priceSale"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Votes, commission, mixtures",
+     "form": "",
+     "keys": [
+      "m7votes",
+      "m7comm",
+      "m7pctEq",
+      "m7mix"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Percentage, profit-loss and discount",
+   "goal": "Rule and method",
+   "min": 3,
+   "say": [
+    "Profit and loss percent are on the cost price. Discount is on the marked price.",
+    "Example: bought for 400, sold for 500. Profit 100, so 100 divided by 400 times 100, 25 percent."
+   ],
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulas",
+     "head": [
+      "What",
+      "How"
+     ],
+     "rows": [
+      [
+       "Profit %",
+       "profit ÷ cost × 100"
+      ],
+      [
+       "Discount %",
+       "discount ÷ marked × 100"
+      ],
+      [
+       "Selling price",
+       "marked − discount"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time",
+   "min": 3,
+   "say": [
+    "mentally: profit 100 is a quarter of 400, so 25%."
+   ],
+   "quick": 1,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Method 2",
+       "mentally: profit 100 is a quarter of 400, so 25%."
+      ],
+      [
+       "x% up, x% down",
+       "a net fall of x²/100 %."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "trap",
+   "title": "Traps",
+   "items": [
+    "Do not take profit percent on the selling price."
+   ]
+  }
+ ]
+}

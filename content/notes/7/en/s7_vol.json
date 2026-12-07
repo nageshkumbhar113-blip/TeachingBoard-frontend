@@ -1,0 +1,97 @@
+{
+ "id": "s7_vol",
+ "lesson": "घनफळ व पृष्ठफळ",
+ "title": "Volume and surface area",
+ "sub": "",
+ "read_min": 8,
+ "paper_q": "1–3 questions every year",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Cubes and cuboids",
+     "form": "",
+     "keys": [
+      "m7solid",
+      "cubePair"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Tanks, soil, Euler's formula",
+     "form": "",
+     "keys": [
+      "m7tank",
+      "m7soil",
+      "m7euler"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Volume and surface area",
+   "goal": "Rule and method",
+   "min": 3,
+   "say": [
+    "Volume is the space inside: length times width times height.",
+    "1 cubic metre is 1,000 litres."
+   ],
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulas",
+     "head": [
+      "Solid",
+      "Volume · Surface area"
+     ],
+     "rows": [
+      [
+       "Cube",
+       "a³ · 6a²"
+      ],
+      [
+       "Cuboid",
+       "l × b × h · 2(lb + bh + hl)"
+      ],
+      [
+       "Euler's formula",
+       "faces + vertices − edges = 2"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time",
+   "min": 3,
+   "say": [
+    "volume becomes eight times."
+   ],
+   "quick": 1,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Side doubled",
+       "volume becomes eight times."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "trap",
+   "title": "Traps",
+   "items": [
+    "Cubic cm and square cm are different."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,97 @@
+{
+ "id": "s4_en_spell",
+ "lesson": "Spelling and punctuation",
+ "title": "Spelling and punctuation",
+ "sub": "",
+ "read_min": 8,
+ "paper_q": "1–3 questions every year",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Correct spelling",
+     "form": "",
+     "keys": [
+      "enSpell"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Punctuation",
+     "form": "",
+     "keys": [
+      "enPunct"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Spelling and punctuation",
+   "goal": "Rule",
+   "min": 3,
+   "say": [
+    "A sentence starts with a capital letter and ends with a full stop."
+   ],
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Marks",
+     "head": [
+      "Mark",
+      "When"
+     ],
+     "rows": [
+      [
+       ".",
+       "end of a sentence"
+      ],
+      [
+       "?",
+       "a question"
+      ],
+      [
+       "!",
+       "a strong feeling"
+      ],
+      [
+       ",",
+       "in a list"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time",
+   "min": 3,
+   "say": [
+    "names of people, places and days start with a capital."
+   ],
+   "quick": 1,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Names",
+       "names of people, places and days start with a capital."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "trap",
+   "title": "Traps",
+   "items": [
+    "The word I is always a capital."
+   ]
+  }
+ ]
+}

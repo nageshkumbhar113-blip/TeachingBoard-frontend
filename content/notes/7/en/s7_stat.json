@@ -1,0 +1,91 @@
+{
+ "id": "s7_stat",
+ "lesson": "सांख्यिकी: स्तंभालेख, वृत्तालेख",
+ "title": "Bar graphs and pie charts",
+ "sub": "",
+ "read_min": 8,
+ "paper_q": "1–3 questions every year",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Bar graphs",
+     "form": "",
+     "keys": [
+      "m7graph",
+      "pictoPair"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Pie charts",
+     "form": "",
+     "keys": [
+      "m7pie"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Bar graphs and pie charts",
+   "goal": "Rule and method",
+   "min": 3,
+   "say": [
+    "In a bar graph first read the scale: what one line is worth.",
+    "In a pie chart the full circle of 360 degrees is the whole total."
+   ],
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Pie chart",
+     "head": [
+      "What",
+      "How"
+     ],
+     "rows": [
+      [
+       "Angle of a part",
+       "part ÷ total × 360°"
+      ],
+      [
+       "Value of a part",
+       "angle ÷ 360 × total"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time",
+   "min": 3,
+   "say": [
+    "a quarter of the total."
+   ],
+   "quick": 1,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "90° means",
+       "a quarter of the total."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "trap",
+   "title": "Traps",
+   "items": [
+    "The scale need not be 1; it may be 5 or 10."
+   ]
+  }
+ ]
+}

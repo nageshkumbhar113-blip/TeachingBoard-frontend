@@ -1,0 +1,101 @@
+{
+ "id": "s4_en_emgram",
+ "lesson": "English medium — grammar",
+ "title": "English medium — grammar",
+ "sub": "",
+ "read_min": 8,
+ "paper_q": "1–3 questions every year",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Pronouns and parts of speech",
+     "form": "",
+     "keys": [
+      "enPronoun",
+      "enPos",
+      "enAdverb"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Collective nouns and contractions",
+     "form": "",
+     "keys": [
+      "enCollective",
+      "enContraction",
+      "enPluralPair"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "English medium — grammar",
+   "goal": "Rule",
+   "min": 3,
+   "say": [
+    "A pronoun takes the place of a noun: he, she, it, they."
+   ],
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Contractions",
+     "head": [
+      "Full",
+      "Short"
+     ],
+     "rows": [
+      [
+       "do not",
+       "don't"
+      ],
+      [
+       "I am",
+       "I'm"
+      ],
+      [
+       "it is",
+       "it's"
+      ],
+      [
+       "cannot",
+       "can't"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time",
+   "min": 3,
+   "say": [
+    "a herd of cows, a flock of sheep, a swarm of bees."
+   ],
+   "quick": 1,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Collective",
+       "a herd of cows, a flock of sheep, a swarm of bees."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "trap",
+   "title": "Traps",
+   "items": [
+    "it's means it is; its means belonging to it."
+   ]
+  }
+ ]
+}

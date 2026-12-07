@@ -1,0 +1,101 @@
+{
+ "id": "s7_angle",
+ "lesson": "भूमिती — कोन व रेषा",
+ "title": "Angles and lines",
+ "sub": "",
+ "read_min": 8,
+ "paper_q": "1–3 questions every year",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Parallel lines and angles",
+     "form": "",
+     "keys": [
+      "m7parallel",
+      "m7angles"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Triangles and polygons",
+     "form": "",
+     "keys": [
+      "m7triAngle",
+      "m7polygon",
+      "m7lineStmt"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Angles and lines",
+   "goal": "Rule and method",
+   "min": 3,
+   "say": [
+    "The three angles of a triangle add up to 180 degrees.",
+    "With parallel lines, alternate angles are equal."
+   ],
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Angles",
+     "head": [
+      "Pair",
+      "Relation"
+     ],
+     "rows": [
+      [
+       "Complementary",
+       "sum 90°"
+      ],
+      [
+       "Supplementary",
+       "sum 180°"
+      ],
+      [
+       "Vertically opposite",
+       "equal"
+      ],
+      [
+       "Polygon with n sides",
+       "angle sum (n − 2) × 180°"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time",
+   "min": 3,
+   "say": [
+    "exterior angle of a triangle = sum of the two far interior angles."
+   ],
+   "quick": 1,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Exterior angle",
+       "exterior angle of a triangle = sum of the two far interior angles."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "trap",
+   "title": "Traps",
+   "items": [
+    "Do not mix up the 90 and 180 pairs."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,102 @@
+{
+ "id": "s4_en_more26",
+ "lesson": "More words and grammar (2026 paper)",
+ "title": "आणखी शब्द व व्याकरण",
+ "sub": "",
+ "read_min": 8,
+ "paper_q": "दरवर्षी 1–3 प्रश्न",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "परीक्षेत जास्त येणारे",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "कॅपिटल, क्रियापद",
+     "form": "",
+     "keys": [
+      "enCapital",
+      "enVerbFill"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "महिने, आवाज, कुटुंब",
+     "form": "",
+     "keys": [
+      "enMonths",
+      "enSound",
+      "enFamily",
+      "enSmallWords",
+      "enOppPair"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "आणखी शब्द व व्याकरण",
+   "goal": "नियम",
+   "min": 3,
+   "say": [
+    "महिन्यांचा क्रम लक्षात ठेवा: January ते December."
+   ],
+   "blocks": [
+    {
+     "t": "table",
+     "title": "महिने",
+     "head": [
+      "क्रमांक",
+      "महिना"
+     ],
+     "rows": [
+      [
+       "1",
+       "January"
+      ],
+      [
+       "4",
+       "April"
+      ],
+      [
+       "8",
+       "August"
+      ],
+      [
+       "12",
+       "December"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "युक्त्या",
+   "goal": "वेळ वाचवा",
+   "min": 3,
+   "say": [
+    "मोठ्या शब्दातली अक्षरे वापरून छोटे शब्द बनवा."
+   ],
+   "quick": 1,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "लहान शब्द",
+       "मोठ्या शब्दातली अक्षरे वापरून छोटे शब्द बनवा."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "trap",
+   "title": "इथे चूक होते",
+   "items": [
+    "महिन्यांची नावे कॅपिटलने सुरू होतात."
+   ]
+  }
+ ]
+}

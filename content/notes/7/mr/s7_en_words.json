@@ -1,0 +1,96 @@
+{
+ "id": "s7_en_words",
+ "lesson": "Words and phrases",
+ "title": "शब्द व वाक्प्रचार",
+ "sub": "",
+ "read_min": 8,
+ "paper_q": "दरवर्षी 1–3 प्रश्न",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "परीक्षेत जास्त येणारे",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "विरुद्धार्थी व स्पेलिंग",
+     "form": "",
+     "keys": [
+      "e7Opp",
+      "e7Spell"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "वाक्प्रचार, उपमा, सारखे आवाज",
+     "form": "",
+     "keys": [
+      "e7Phrase",
+      "e7Simile",
+      "e7Homo"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "शब्द व वाक्प्रचार",
+   "goal": "नियम",
+   "min": 3,
+   "say": [
+    "उपमेत as किंवा like येतो: as brave as a lion."
+   ],
+   "blocks": [
+    {
+     "t": "table",
+     "title": "वाक्प्रचार",
+     "head": [
+      "वाक्प्रचार",
+      "अर्थ"
+     ],
+     "rows": [
+      [
+       "give up",
+       "सोडून देणे"
+      ],
+      [
+       "look after",
+       "काळजी घेणे"
+      ],
+      [
+       "put off",
+       "पुढे ढकलणे"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "युक्त्या",
+   "goal": "वेळ वाचवा",
+   "min": 3,
+   "say": [
+    "receive, believe: c नंतर ei, इतर ठिकाणी ie."
+   ],
+   "quick": 1,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "स्पेलिंग",
+       "receive, believe: c नंतर ei, इतर ठिकाणी ie."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "trap",
+   "title": "इथे चूक होते",
+   "items": [
+    "phrase चा अर्थ शब्दशः घेऊ नका."
+   ]
+  }
+ ]
+}

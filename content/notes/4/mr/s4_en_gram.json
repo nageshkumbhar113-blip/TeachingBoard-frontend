@@ -1,0 +1,101 @@
+{
+ "id": "s4_en_gram",
+ "lesson": "Grammar",
+ "title": "व्याकरण",
+ "sub": "",
+ "read_min": 8,
+ "paper_q": "दरवर्षी 1–3 प्रश्न",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "परीक्षेत जास्त येणारे",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "a, an, the व preposition",
+     "form": "",
+     "keys": [
+      "enArticle",
+      "enPrep"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "काळ, अनेकवचन, लिंग",
+     "form": "",
+     "keys": [
+      "enTense",
+      "enPlural",
+      "enGender"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "व्याकरण",
+   "goal": "नियम",
+   "min": 3,
+   "say": [
+    "a आणि an आवाजावर ठरतात: स्वराचा आवाज असेल तर an.",
+    "उदा. an apple, an hour, पण a university."
+   ],
+   "blocks": [
+    {
+     "t": "table",
+     "title": "अनेकवचन",
+     "head": [
+      "एक",
+      "अनेक"
+     ],
+     "rows": [
+      [
+       "box",
+       "boxes"
+      ],
+      [
+       "baby",
+       "babies"
+      ],
+      [
+       "child",
+       "children"
+      ],
+      [
+       "mouse",
+       "mice"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "युक्त्या",
+   "goal": "वेळ वाचवा",
+   "min": 3,
+   "say": [
+    "in आत, on वर, under खाली."
+   ],
+   "quick": 1,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "प्रिपोझिशन",
+       "in आत, on वर, under खाली."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "trap",
+   "title": "इथे चूक होते",
+   "items": [
+    "an hour: h बोलला जात नाही, म्हणून an."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,104 @@
+{
+ "id": "s7_en_tense",
+ "lesson": "Grammar: tenses, voice, speech",
+ "title": "काळ, प्रयोग व कथन",
+ "sub": "",
+ "read_min": 8,
+ "paper_q": "दरवर्षी 1–3 प्रश्न",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "परीक्षेत जास्त येणारे",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "काळ",
+     "form": "",
+     "keys": [
+      "e7Tense",
+      "e7Modal"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "कर्मणी व अप्रत्यक्ष कथन",
+     "form": "",
+     "keys": [
+      "e7Voice",
+      "e7Speech"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "तुलना",
+     "form": "",
+     "keys": [
+      "e7Degree"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "काळ, प्रयोग व कथन",
+   "goal": "नियम",
+   "min": 3,
+   "say": [
+    "वेळ दाखवणारे शब्द काळ ठरवतात: yesterday म्हणजे भूतकाळ, since किंवा for म्हणजे perfect.",
+    "कर्मणीत कर्म पुढे येते आणि be अधिक तिसरे रूप वापरतो."
+   ],
+   "blocks": [
+    {
+     "t": "table",
+     "title": "कर्मणी",
+     "head": [
+      "Active",
+      "Passive"
+     ],
+     "rows": [
+      [
+       "He writes a letter.",
+       "A letter is written by him."
+      ],
+      [
+       "He wrote a letter.",
+       "A letter was written by him."
+      ],
+      [
+       "He will write a letter.",
+       "A letter will be written by him."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "युक्त्या",
+   "goal": "वेळ वाचवा",
+   "min": 3,
+   "say": [
+    "अप्रत्यक्ष कथनात काळ एक पायरी मागे जातो: is चे was."
+   ],
+   "quick": 1,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "कथन",
+       "अप्रत्यक्ष कथनात काळ एक पायरी मागे जातो: is चे was."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "trap",
+   "title": "इथे चूक होते",
+   "items": [
+    "did नंतर क्रियापदाचे पहिले रूप: did go, did went नाही."
+   ]
+  }
+ ]
+}

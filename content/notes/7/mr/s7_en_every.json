@@ -1,0 +1,96 @@
+{
+ "id": "s7_en_every",
+ "lesson": "Everyday English and puzzles",
+ "title": "रोजचे इंग्रजी व कोडी",
+ "sub": "",
+ "read_min": 8,
+ "paper_q": "दरवर्षी 1–3 प्रश्न",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "परीक्षेत जास्त येणारे",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "संवाद व घोषवाक्ये",
+     "form": "",
+     "keys": [
+      "e7Dialog",
+      "e7Slogan"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "घड्याळ, कोडी",
+     "form": "",
+     "keys": [
+      "e7Clock",
+      "e7Riddle",
+      "e7Grid"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "रोजचे इंग्रजी व कोडी",
+   "goal": "नियम",
+   "min": 3,
+   "say": [
+    "संवादात प्रसंगाला योग्य आणि नम्र वाक्य निवडा."
+   ],
+   "blocks": [
+    {
+     "t": "table",
+     "title": "प्रसंग",
+     "head": [
+      "प्रसंग",
+      "वाक्य"
+     ],
+     "rows": [
+      [
+       "मदत हवी",
+       "Could you please help me?"
+      ],
+      [
+       "माफी",
+       "I am sorry for being late."
+      ],
+      [
+       "आभार",
+       "Thank you very much."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "युक्त्या",
+   "goal": "वेळ वाचवा",
+   "min": 3,
+   "say": [
+    "प्रत्येक संकेताने पर्याय कमी करा."
+   ],
+   "quick": 1,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "कोडे",
+       "प्रत्येक संकेताने पर्याय कमी करा."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "trap",
+   "title": "इथे चूक होते",
+   "items": [
+    "उद्धट पर्याय कधीच बरोबर नसतो."
+   ]
+  }
+ ]
+}

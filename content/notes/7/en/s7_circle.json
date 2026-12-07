@@ -1,0 +1,99 @@
+{
+ "id": "s7_circle",
+ "lesson": "वर्तुळ — परिघ, क्षेत्रफळ व भाग",
+ "title": "Circles",
+ "sub": "",
+ "read_min": 8,
+ "paper_q": "1–3 questions every year",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Circumference and area",
+     "form": "",
+     "keys": [
+      "m7circle",
+      "circlePair"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Square and circle",
+     "form": "",
+     "keys": [
+      "m7squareCircle"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Circles",
+   "goal": "Rule and method",
+   "min": 3,
+   "say": [
+    "Circumference is 2 times pi times radius. Area is pi times radius squared.",
+    "Example: radius 7. Circumference 2 times 22/7 times 7, that is 44."
+   ],
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulas",
+     "head": [
+      "What",
+      "Formula"
+     ],
+     "rows": [
+      [
+       "Diameter",
+       "2 × radius"
+      ],
+      [
+       "Circumference",
+       "2πr"
+      ],
+      [
+       "Area",
+       "πr²"
+      ],
+      [
+       "Perimeter of a semicircle",
+       "πr + 2r"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time",
+   "min": 3,
+   "say": [
+    "circumference doubles, area becomes four times."
+   ],
+   "quick": 1,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Radius doubled",
+       "circumference doubles, area becomes four times."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "trap",
+   "title": "Traps",
+   "items": [
+    "If the diameter is given, find the radius first."
+   ]
+  }
+ ]
+}

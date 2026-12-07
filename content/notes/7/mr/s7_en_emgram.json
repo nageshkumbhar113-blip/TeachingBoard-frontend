@@ -1,0 +1,101 @@
+{
+ "id": "s7_en_emgram",
+ "lesson": "English medium (first language): grammar",
+ "title": "इंग्रजी माध्यम — व्याकरण",
+ "sub": "",
+ "read_min": 8,
+ "paper_q": "दरवर्षी 1–3 प्रश्न",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "परीक्षेत जास्त येणारे",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "प्रश्न व उपवाक्ये",
+     "form": "",
+     "keys": [
+      "e7Wh",
+      "e7Clause",
+      "e7Tag"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "वाक्यप्रकार व अलंकार",
+     "form": "",
+     "keys": [
+      "e7SentType",
+      "e7Figure",
+      "e7OddNoun"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "इंग्रजी माध्यम — व्याकरण",
+   "goal": "नियम",
+   "min": 3,
+   "say": [
+    "होकारार्थी वाक्याला नकारार्थी question tag: He is late, isn't he?"
+   ],
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Wh प्रश्न",
+     "head": [
+      "विचारायचे",
+      "शब्द"
+     ],
+     "rows": [
+      [
+       "ठिकाण",
+       "Where"
+      ],
+      [
+       "वेळ",
+       "When"
+      ],
+      [
+       "कारण",
+       "Why"
+      ],
+      [
+       "पद्धत",
+       "How"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "युक्त्या",
+   "goal": "वेळ वाचवा",
+   "min": 3,
+   "say": [
+    "ज्यात क्रियापद असते तो वाक्याचा भाग."
+   ],
+   "quick": 1,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "उपवाक्य",
+       "ज्यात क्रियापद असते तो वाक्याचा भाग."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "trap",
+   "title": "इथे चूक होते",
+   "items": [
+    "I am ला tag aren't I."
+   ]
+  }
+ ]
+}

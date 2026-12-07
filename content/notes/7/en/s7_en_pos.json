@@ -1,0 +1,99 @@
+{
+ "id": "s7_en_pos",
+ "lesson": "Grammar: parts of speech, punctuation",
+ "title": "Parts of speech and punctuation",
+ "sub": "",
+ "read_min": 8,
+ "paper_q": "1–3 questions every year",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Parts of speech",
+     "form": "",
+     "keys": [
+      "e7POS",
+      "e7Adj"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Punctuation and word order",
+     "form": "",
+     "keys": [
+      "e7Punct",
+      "e7Jumble"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Parts of speech and punctuation",
+   "goal": "Rule",
+   "min": 3,
+   "say": [
+    "A word's part of speech depends on its job in the sentence."
+   ],
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Parts of speech",
+     "head": [
+      "Part",
+      "Example"
+     ],
+     "rows": [
+      [
+       "Noun",
+       "Pune, book"
+      ],
+      [
+       "Adjective",
+       "tall, red"
+      ],
+      [
+       "Adverb",
+       "slowly, very"
+      ],
+      [
+       "Conjunction",
+       "and, but, because"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time",
+   "min": 3,
+   "say": [
+    "Subject + verb + object: Ravi reads a book."
+   ],
+   "quick": 1,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Word order",
+       "Subject + verb + object: Ravi reads a book."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "trap",
+   "title": "Traps",
+   "items": [
+    "fast can be an adjective or an adverb; see the sentence."
+   ]
+  }
+ ]
+}

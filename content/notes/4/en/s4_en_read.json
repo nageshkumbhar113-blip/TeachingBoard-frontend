@@ -1,0 +1,99 @@
+{
+ "id": "s4_en_read",
+ "lesson": "Passage, poem, conversation, notice",
+ "title": "Passage, poem, conversation, notice",
+ "sub": "",
+ "read_min": 8,
+ "paper_q": "1–3 questions every year",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Questions on a passage",
+     "form": "",
+     "keys": [
+      "enPassage"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Poem, conversation, notice",
+     "form": "",
+     "keys": [
+      "enPoem",
+      "enDialog",
+      "enAd"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Passage, poem, conversation, notice",
+   "goal": "Rule",
+   "min": 3,
+   "say": [
+    "Read the questions first, then the passage. The answer is in the passage."
+   ],
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Words to look for",
+     "head": [
+      "Question",
+      "Look for"
+     ],
+     "rows": [
+      [
+       "Who",
+       "a person"
+      ],
+      [
+       "Where",
+       "a place"
+      ],
+      [
+       "When",
+       "a time or day"
+      ],
+      [
+       "Why",
+       "because"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time",
+   "min": 3,
+   "say": [
+    "in a notice find who, what, when, where."
+   ],
+   "quick": 1,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Notice",
+       "in a notice find who, what, when, where."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "trap",
+   "title": "Traps",
+   "items": [
+    "Do not choose an answer from outside the passage."
+   ]
+  }
+ ]
+}

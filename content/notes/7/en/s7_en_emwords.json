@@ -1,0 +1,93 @@
+{
+ "id": "s7_en_emwords",
+ "lesson": "English medium (first language): words and reading",
+ "title": "English medium — words and reading",
+ "sub": "",
+ "read_min": 8,
+ "paper_q": "1–3 questions every year",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Meaning from context",
+     "form": "",
+     "keys": [
+      "e7Context",
+      "e7Proverb"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Charts, messages, traits",
+     "form": "",
+     "keys": [
+      "e7Chart",
+      "e7Sms",
+      "e7Trait",
+      "e7Web"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "English medium — words and reading",
+   "goal": "Rule",
+   "min": 3,
+   "say": [
+    "Find the meaning of a new word from the sentence around it."
+   ],
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Proverbs",
+     "head": [
+      "Proverb",
+      "Meaning"
+     ],
+     "rows": [
+      [
+       "Slow and steady wins the race.",
+       "steady effort wins"
+      ],
+      [
+       "Look before you leap.",
+       "think before acting"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time",
+   "min": 3,
+   "say": [
+    "read the headings of a chart first."
+   ],
+   "quick": 1,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Chart",
+       "read the headings of a chart first."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "trap",
+   "title": "Traps",
+   "items": [
+    "Do not take a proverb word for word."
+   ]
+  }
+ ]
+}

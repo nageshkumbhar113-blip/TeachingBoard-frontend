@@ -1,0 +1,111 @@
+{
+ "id": "s7_num",
+ "lesson": "संख्याज्ञान — संख्यांचे प्रकार व परिमेय संख्या",
+ "title": "Kinds of numbers and rational numbers",
+ "sub": "",
+ "read_min": 8,
+ "paper_q": "1–3 questions every year",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Rational numbers and the number line",
+     "form": "",
+     "keys": [
+      "m7between",
+      "m7numLine",
+      "m7recur"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Integers and odd numbers",
+     "form": "",
+     "keys": [
+      "m7intDiff",
+      "m7oddSum",
+      "m7inverse",
+      "m7greatest"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Kinds of numbers and rational numbers",
+   "goal": "Rule and method",
+   "min": 3,
+   "say": [
+    "A number that can be written as p over q, with q not zero, is rational.",
+    "The sum of the first n odd numbers is n squared. For example 1 plus 3 plus 5 is 9."
+   ],
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Kinds of numbers",
+     "head": [
+      "Kind",
+      "Example"
+     ],
+     "rows": [
+      [
+       "Natural",
+       "1, 2, 3 …"
+      ],
+      [
+       "Whole",
+       "0, 1, 2 …"
+      ],
+      [
+       "Integers",
+       "… −2, −1, 0, 1, 2 …"
+      ],
+      [
+       "Rational",
+       "3/4, −2/5, 0.6"
+      ],
+      [
+       "Irrational",
+       "√2, π"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time",
+   "min": 3,
+   "say": [
+    "the average of two numbers always lies between them."
+   ],
+   "quick": 1,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Between two numbers",
+       "the average of two numbers always lies between them."
+      ],
+      [
+       "Multiplicative inverse",
+       "the inverse of 3/4 is 4/3."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "trap",
+   "title": "Traps",
+   "items": [
+    "0 is not a natural number, but it is a whole number."
+   ]
+  }
+ ]
+}

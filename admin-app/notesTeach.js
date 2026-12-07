@@ -40,6 +40,9 @@
     // comparison signs, blanks, subscripts, a digit glued to a letter ("5E")
     const M = lang === 'mr', SUP = '⁰¹²³⁴⁵⁶⁷⁸⁹';
     t = t.replace(/⁻([⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g, (m, d) => (M ? ' घात वजा ' : ' to the power minus ') + [...d].map(c => SUP.indexOf(c)).join('') + ' ').replace(/⟲/g, ' ');
+    // powers in algebra: aᵐ⁺ⁿ, 5⁴, (1 + R/100)ᵀ → "घात …" / "to the power …" (² and ³ alone stay "वर्ग" / "घन" below)
+    const SUPL = { 'ᵐ': 'm', 'ⁿ': 'n', 'ᵀ': 'T', 'ˣ': 'x', '⁺': M ? ' अधिक ' : ' plus ', '⁻': M ? ' वजा ' : ' minus ' };
+    t = t.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹ᵐⁿᵀˣ⁺⁻]+/g, s => (s === '²' || s === '³' ? s : (M ? ' घात ' : ' to the power ') + [...s].map(c => (SUP.includes(c) ? SUP.indexOf(c) : SUPL[c])).join('') + ' '));
     t = t.replace(/(\d)\s*–\s*(\d)/g, M ? '$1 ते $2' : '$1 to $2').replace(/[₀-₉]/g, d => ' ' + '₀₁₂₃₄₅₆₇₈₉'.indexOf(d) + ' ').replace(/(\d)([A-Za-z])/g, '$1 $2');
     t = t.replace(/²/g, M ? ' चा वर्ग' : ' squared').replace(/³/g, M ? ' चा घन' : ' cubed').replace(/≠/g, M ? ' बरोबर नाही ' : ' is not ').replace(/±/g, M ? ' अधिक वजा ' : ' plus minus ')
       .replace(/</g, M ? ' पेक्षा लहान ' : ' less than ').replace(/>/g, M ? ' पेक्षा मोठा ' : ' greater than ').replace(/□|_{2,}/g, M ? ' रिकामी जागा ' : ' blank ').replace(/∑/g, M ? ' बेरीज ' : ' sum ')

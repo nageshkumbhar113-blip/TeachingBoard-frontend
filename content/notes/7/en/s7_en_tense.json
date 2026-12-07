@@ -1,0 +1,104 @@
+{
+ "id": "s7_en_tense",
+ "lesson": "Grammar: tenses, voice, speech",
+ "title": "Tenses, voice and speech",
+ "sub": "",
+ "read_min": 8,
+ "paper_q": "1–3 questions every year",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Tenses",
+     "form": "",
+     "keys": [
+      "e7Tense",
+      "e7Modal"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Passive and reported speech",
+     "form": "",
+     "keys": [
+      "e7Voice",
+      "e7Speech"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Degrees",
+     "form": "",
+     "keys": [
+      "e7Degree"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Tenses, voice and speech",
+   "goal": "Rule",
+   "min": 3,
+   "say": [
+    "Time words decide the tense: yesterday means past, since or for means perfect.",
+    "In the passive the object comes first and we use be plus the past participle."
+   ],
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Passive",
+     "head": [
+      "Active",
+      "Passive"
+     ],
+     "rows": [
+      [
+       "He writes a letter.",
+       "A letter is written by him."
+      ],
+      [
+       "He wrote a letter.",
+       "A letter was written by him."
+      ],
+      [
+       "He will write a letter.",
+       "A letter will be written by him."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time",
+   "min": 3,
+   "say": [
+    "in reported speech the tense goes one step back: is becomes was."
+   ],
+   "quick": 1,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Speech",
+       "in reported speech the tense goes one step back: is becomes was."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "trap",
+   "title": "Traps",
+   "items": [
+    "After did use the base form: did go, not did went."
+   ]
+  }
+ ]
+}

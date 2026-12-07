@@ -1,0 +1,99 @@
+{
+ "id": "s7_en_pos",
+ "lesson": "Grammar: parts of speech, punctuation",
+ "title": "शब्दजाती व विरामचिन्हे",
+ "sub": "",
+ "read_min": 8,
+ "paper_q": "दरवर्षी 1–3 प्रश्न",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "परीक्षेत जास्त येणारे",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "शब्दजाती",
+     "form": "",
+     "keys": [
+      "e7POS",
+      "e7Adj"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "विरामचिन्हे व वाक्यक्रम",
+     "form": "",
+     "keys": [
+      "e7Punct",
+      "e7Jumble"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "शब्दजाती व विरामचिन्हे",
+   "goal": "नियम",
+   "min": 3,
+   "say": [
+    "शब्दाची जात तो वाक्यात काय काम करतो त्यावर ठरते."
+   ],
+   "blocks": [
+    {
+     "t": "table",
+     "title": "शब्दजाती",
+     "head": [
+      "जात",
+      "उदाहरण"
+     ],
+     "rows": [
+      [
+       "Noun",
+       "Pune, book"
+      ],
+      [
+       "Adjective",
+       "tall, red"
+      ],
+      [
+       "Adverb",
+       "slowly, very"
+      ],
+      [
+       "Conjunction",
+       "and, but, because"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "युक्त्या",
+   "goal": "वेळ वाचवा",
+   "min": 3,
+   "say": [
+    "Subject + verb + object: Ravi reads a book."
+   ],
+   "quick": 1,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "वाक्यक्रम",
+       "Subject + verb + object: Ravi reads a book."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "trap",
+   "title": "इथे चूक होते",
+   "items": [
+    "fast हा adjective पण असतो आणि adverb पण; वाक्यात पाहा."
+   ]
+  }
+ ]
+}

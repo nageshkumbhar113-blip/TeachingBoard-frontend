@@ -1,0 +1,101 @@
+{
+ "id": "s4_en_gram",
+ "lesson": "Grammar",
+ "title": "Grammar",
+ "sub": "",
+ "read_min": 8,
+ "paper_q": "1–3 questions every year",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Articles and prepositions",
+     "form": "",
+     "keys": [
+      "enArticle",
+      "enPrep"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Tense, plurals, gender",
+     "form": "",
+     "keys": [
+      "enTense",
+      "enPlural",
+      "enGender"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Grammar",
+   "goal": "Rule",
+   "min": 3,
+   "say": [
+    "a and an depend on sound: use an before a vowel sound.",
+    "Example: an apple, an hour, but a university."
+   ],
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Plurals",
+     "head": [
+      "One",
+      "Many"
+     ],
+     "rows": [
+      [
+       "box",
+       "boxes"
+      ],
+      [
+       "baby",
+       "babies"
+      ],
+      [
+       "child",
+       "children"
+      ],
+      [
+       "mouse",
+       "mice"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time",
+   "min": 3,
+   "say": [
+    "in inside, on on top, under below."
+   ],
+   "quick": 1,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Prepositions",
+       "in inside, on on top, under below."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "trap",
+   "title": "Traps",
+   "items": [
+    "an hour: the h is silent, so an."
+   ]
+  }
+ ]
+}

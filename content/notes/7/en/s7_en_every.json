@@ -1,0 +1,96 @@
+{
+ "id": "s7_en_every",
+ "lesson": "Everyday English and puzzles",
+ "title": "Everyday English and puzzles",
+ "sub": "",
+ "read_min": 8,
+ "paper_q": "1–3 questions every year",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Dialogues and slogans",
+     "form": "",
+     "keys": [
+      "e7Dialog",
+      "e7Slogan"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Clock and puzzles",
+     "form": "",
+     "keys": [
+      "e7Clock",
+      "e7Riddle",
+      "e7Grid"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Everyday English and puzzles",
+   "goal": "Rule",
+   "min": 3,
+   "say": [
+    "In a dialogue choose the polite sentence that fits the situation."
+   ],
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Situations",
+     "head": [
+      "Situation",
+      "Sentence"
+     ],
+     "rows": [
+      [
+       "Asking for help",
+       "Could you please help me?"
+      ],
+      [
+       "Saying sorry",
+       "I am sorry for being late."
+      ],
+      [
+       "Thanks",
+       "Thank you very much."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time",
+   "min": 3,
+   "say": [
+    "use each clue to remove options."
+   ],
+   "quick": 1,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Riddle",
+       "use each clue to remove options."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "trap",
+   "title": "Traps",
+   "items": [
+    "A rude option is never right."
+   ]
+  }
+ ]
+}

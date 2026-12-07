@@ -1,0 +1,101 @@
+{
+ "id": "s4_en_words",
+ "lesson": "Words",
+ "title": "Words",
+ "sub": "",
+ "read_min": 8,
+ "paper_q": "1–3 questions every year",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Opposites and rhyming words",
+     "form": "",
+     "keys": [
+      "enOpp",
+      "enRhyme"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Groups, riddles, hidden words",
+     "form": "",
+     "keys": [
+      "enGroup",
+      "enRiddle",
+      "enHidden",
+      "enJumble"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Words",
+   "goal": "Rule",
+   "min": 3,
+   "say": [
+    "Rhyming words end with the same sound, like cat and hat."
+   ],
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Opposites",
+     "head": [
+      "Word",
+      "Opposite"
+     ],
+     "rows": [
+      [
+       "big",
+       "small"
+      ],
+      [
+       "happy",
+       "sad"
+      ],
+      [
+       "early",
+       "late"
+      ],
+      [
+       "open",
+       "close"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time",
+   "min": 3,
+   "say": [
+    "three of four belong to one group: fruits, colours, animals."
+   ],
+   "quick": 1,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Groups",
+       "three of four belong to one group: fruits, colours, animals."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "trap",
+   "title": "Traps",
+   "items": [
+    "Rhyme depends on sound, not spelling."
+   ]
+  }
+ ]
+}

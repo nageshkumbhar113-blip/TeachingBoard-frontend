@@ -1,0 +1,98 @@
+{
+ "id": "s4_en_emwords",
+ "lesson": "English medium — words and spelling",
+ "title": "इंग्रजी माध्यम — शब्द व स्पेलिंग",
+ "sub": "",
+ "read_min": 8,
+ "paper_q": "दरवर्षी 1–3 प्रश्न",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "परीक्षेत जास्त येणारे",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "अक्षरांचा क्रम व गाळलेले अक्षर",
+     "form": "",
+     "keys": [
+      "enAnagram",
+      "enMissing",
+      "enAlpha"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "सारखे आवाज व प्रत्यय",
+     "form": "",
+     "keys": [
+      "enHomophone",
+      "enSuffix",
+      "enAssoc",
+      "enOrdSpell"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "इंग्रजी माध्यम — शब्द व स्पेलिंग",
+   "goal": "नियम",
+   "min": 3,
+   "say": [
+    "सारखा आवाज पण वेगळा अर्थ: sea आणि see."
+   ],
+   "blocks": [
+    {
+     "t": "table",
+     "title": "उदाहरणे",
+     "head": [
+      "जोडी",
+      "अर्थ"
+     ],
+     "rows": [
+      [
+       "sea / see",
+       "समुद्र / पाहणे"
+      ],
+      [
+       "son / sun",
+       "मुलगा / सूर्य"
+      ],
+      [
+       "write / right",
+       "लिहिणे / बरोबर"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "युक्त्या",
+   "goal": "वेळ वाचवा",
+   "min": 3,
+   "say": [
+    "-ful भरलेला, -less नसलेला: careful, careless."
+   ],
+   "quick": 1,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "प्रत्यय",
+       "-ful भरलेला, -less नसलेला: careful, careless."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "trap",
+   "title": "इथे चूक होते",
+   "items": [
+    "homophone मध्ये स्पेलिंग वेगळे असते."
+   ]
+  }
+ ]
+}

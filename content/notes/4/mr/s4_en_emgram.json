@@ -1,0 +1,101 @@
+{
+ "id": "s4_en_emgram",
+ "lesson": "English medium — grammar",
+ "title": "इंग्रजी माध्यम — व्याकरण",
+ "sub": "",
+ "read_min": 8,
+ "paper_q": "दरवर्षी 1–3 प्रश्न",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "परीक्षेत जास्त येणारे",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "सर्वनाम व शब्दजाती",
+     "form": "",
+     "keys": [
+      "enPronoun",
+      "enPos",
+      "enAdverb"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "समूहवाचक व संक्षिप्त रूपे",
+     "form": "",
+     "keys": [
+      "enCollective",
+      "enContraction",
+      "enPluralPair"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "इंग्रजी माध्यम — व्याकरण",
+   "goal": "नियम",
+   "min": 3,
+   "say": [
+    "सर्वनाम नामाऐवजी येते: he, she, it, they."
+   ],
+   "blocks": [
+    {
+     "t": "table",
+     "title": "संक्षिप्त रूपे",
+     "head": [
+      "पूर्ण",
+      "लहान"
+     ],
+     "rows": [
+      [
+       "do not",
+       "don't"
+      ],
+      [
+       "I am",
+       "I'm"
+      ],
+      [
+       "it is",
+       "it's"
+      ],
+      [
+       "cannot",
+       "can't"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "युक्त्या",
+   "goal": "वेळ वाचवा",
+   "min": 3,
+   "say": [
+    "a herd of cows, a flock of sheep, a swarm of bees."
+   ],
+   "quick": 1,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "समूहवाचक",
+       "a herd of cows, a flock of sheep, a swarm of bees."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "trap",
+   "title": "इथे चूक होते",
+   "items": [
+    "it's म्हणजे it is; its म्हणजे त्याचे."
+   ]
+  }
+ ]
+}

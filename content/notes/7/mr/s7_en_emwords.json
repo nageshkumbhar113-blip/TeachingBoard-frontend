@@ -1,0 +1,93 @@
+{
+ "id": "s7_en_emwords",
+ "lesson": "English medium (first language): words and reading",
+ "title": "इंग्रजी माध्यम — शब्द व वाचन",
+ "sub": "",
+ "read_min": 8,
+ "paper_q": "दरवर्षी 1–3 प्रश्न",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "परीक्षेत जास्त येणारे",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "संदर्भातून अर्थ",
+     "form": "",
+     "keys": [
+      "e7Context",
+      "e7Proverb"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "तक्ते, संदेश, गुण",
+     "form": "",
+     "keys": [
+      "e7Chart",
+      "e7Sms",
+      "e7Trait",
+      "e7Web"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "इंग्रजी माध्यम — शब्द व वाचन",
+   "goal": "नियम",
+   "min": 3,
+   "say": [
+    "न आलेल्या शब्दाचा अर्थ आसपासच्या वाक्यावरून शोधा."
+   ],
+   "blocks": [
+    {
+     "t": "table",
+     "title": "म्हणी",
+     "head": [
+      "म्हण",
+      "अर्थ"
+     ],
+     "rows": [
+      [
+       "Slow and steady wins the race.",
+       "सतत प्रयत्न जिंकतो"
+      ],
+      [
+       "Look before you leap.",
+       "आधी विचार करा"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "युक्त्या",
+   "goal": "वेळ वाचवा",
+   "min": 3,
+   "say": [
+    "तक्त्यात आधी शीर्षके वाचा."
+   ],
+   "quick": 1,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "तक्ता",
+       "तक्त्यात आधी शीर्षके वाचा."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "trap",
+   "title": "इथे चूक होते",
+   "items": [
+    "म्हणीचा शब्दशः अर्थ घेऊ नका."
+   ]
+  }
+ ]
+}

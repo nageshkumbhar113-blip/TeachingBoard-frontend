@@ -1,0 +1,99 @@
+{
+ "id": "s4_en_every",
+ "lesson": "Everyday English",
+ "title": "रोजचे इंग्रजी",
+ "sub": "",
+ "read_min": 8,
+ "paper_q": "दरवर्षी 1–3 प्रश्न",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "परीक्षेत जास्त येणारे",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "चित्र, वेळ, क्रमवाचक",
+     "form": "",
+     "keys": [
+      "enPic",
+      "enClock",
+      "enOrdinal"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "वाक्ये",
+     "form": "",
+     "keys": [
+      "enExpr"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "रोजचे इंग्रजी",
+   "goal": "नियम",
+   "min": 3,
+   "say": [
+    "क्रमवाचक संख्या: first, second, third, fourth."
+   ],
+   "blocks": [
+    {
+     "t": "table",
+     "title": "वेळ",
+     "head": [
+      "घड्याळ",
+      "इंग्रजीत"
+     ],
+     "rows": [
+      [
+       "3:00",
+       "three o'clock"
+      ],
+      [
+       "3:30",
+       "half past three"
+      ],
+      [
+       "3:15",
+       "quarter past three"
+      ],
+      [
+       "3:45",
+       "quarter to four"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "युक्त्या",
+   "goal": "वेळ वाचवा",
+   "min": 3,
+   "say": [
+    "please, thank you, sorry योग्य प्रसंगी."
+   ],
+   "quick": 1,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "नम्र शब्द",
+       "please, thank you, sorry योग्य प्रसंगी."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "trap",
+   "title": "इथे चूक होते",
+   "items": [
+    "quarter to four म्हणजे 3:45, 4:15 नाही."
+   ]
+  }
+ ]
+}

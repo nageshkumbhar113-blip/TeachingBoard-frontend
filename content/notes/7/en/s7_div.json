@@ -1,0 +1,104 @@
+{
+ "id": "s7_div",
+ "lesson": "विभाज्यता",
+ "title": "Divisibility",
+ "sub": "",
+ "read_min": 8,
+ "paper_q": "1–3 questions every year",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Tests of divisibility",
+     "form": "",
+     "keys": [
+      "m7divisible",
+      "m7stmt"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "LCM and odd numbers",
+     "form": "",
+     "keys": [
+      "m7lcmOdd",
+      "m7cycStmt"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Divisibility",
+   "goal": "Rule and method",
+   "min": 3,
+   "say": [
+    "For 11: the difference between the sums of alternate digits must be 0 or a multiple of 11.",
+    "Example: 2,728: 2 plus 2 is 4, 7 plus 8 is 15. The difference is 11, so it is divisible by 11."
+   ],
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Tests",
+     "head": [
+      "Number",
+      "Rule"
+     ],
+     "rows": [
+      [
+       "4",
+       "last two digits by 4"
+      ],
+      [
+       "6",
+       "by both 2 and 3"
+      ],
+      [
+       "8",
+       "last three digits by 8"
+      ],
+      [
+       "9",
+       "digit sum by 9"
+      ],
+      [
+       "11",
+       "difference of alternate sums"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time",
+   "min": 3,
+   "say": [
+    "must pass both 3 and 4."
+   ],
+   "quick": 1,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Test for 12",
+       "must pass both 3 and 4."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "trap",
+   "title": "Traps",
+   "items": [
+    "For 6, the test of 3 alone is not enough; check 2 too."
+   ]
+  }
+ ]
+}

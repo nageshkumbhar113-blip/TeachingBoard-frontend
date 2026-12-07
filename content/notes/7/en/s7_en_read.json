@@ -1,0 +1,94 @@
+{
+ "id": "s7_en_read",
+ "lesson": "Passage, notice, conversation",
+ "title": "Passage, notice, conversation",
+ "sub": "",
+ "read_min": 8,
+ "paper_q": "1–3 questions every year",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Passage",
+     "form": "",
+     "keys": [
+      "e7Passage"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Notice and conversation",
+     "form": "",
+     "keys": [
+      "e7Ad",
+      "e7Conv"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Passage, notice, conversation",
+   "goal": "Rule",
+   "min": 3,
+   "say": [
+    "While reading, find the question's words in the passage. The title is the main idea of the whole passage."
+   ],
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Questions",
+     "head": [
+      "Type",
+      "How"
+     ],
+     "rows": [
+      [
+       "Fact",
+       "found in one sentence"
+      ],
+      [
+       "Word meaning",
+       "read the sentence around it"
+      ],
+      [
+       "Title",
+       "main idea"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time",
+   "min": 3,
+   "say": [
+    "first decide who is speaking and why."
+   ],
+   "quick": 1,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Conversation",
+       "first decide who is speaking and why."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "trap",
+   "title": "Traps",
+   "items": [
+    "Do not choose a title from one line."
+   ]
+  }
+ ]
+}

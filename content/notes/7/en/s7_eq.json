@@ -1,0 +1,97 @@
+{
+ "id": "s7_eq",
+ "lesson": "समीकरणे व गुणोत्तर",
+ "title": "Equations and ratio",
+ "sub": "",
+ "read_min": 8,
+ "paper_q": "1–3 questions every year",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Linear equations",
+     "form": "",
+     "keys": [
+      "m7linear"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Ratio, ages and coins",
+     "form": "",
+     "keys": [
+      "m7ageRatio",
+      "m7share",
+      "m7coins",
+      "m7ratioPct"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Equations and ratio",
+   "goal": "Rule and method",
+   "min": 3,
+   "say": [
+    "Doing the same thing to both sides keeps an equation true.",
+    "Example: 3x plus 5 equals 20. So 3x is 15 and x is 5."
+   ],
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Ratio",
+     "head": [
+      "Question",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Share in a : b",
+       "total ÷ (a + b) × a"
+      ],
+      [
+       "Ratio of ages",
+       "the age difference never changes"
+      ],
+      [
+       "Coins",
+       "find the value of one set"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time",
+   "min": 3,
+   "say": [
+    "put the answer into the equation."
+   ],
+   "quick": 1,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Check options",
+       "put the answer into the equation."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "trap",
+   "title": "Traps",
+   "items": [
+    "When a term changes side, change its sign."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,102 @@
+{
+ "id": "s7_area",
+ "lesson": "क्षेत्रफळ व परिमिती — चौरस, आयत, त्रिकोण",
+ "title": "Area and perimeter",
+ "sub": "",
+ "read_min": 8,
+ "paper_q": "1–3 questions every year",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Rectangles, squares, roads",
+     "form": "",
+     "keys": [
+      "m7sqArea",
+      "figRect2",
+      "m7road"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Triangles and cut pieces",
+     "form": "",
+     "keys": [
+      "m7eqTri",
+      "m7perimCut",
+      "m7midSquare"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Area and perimeter",
+   "goal": "Rule and method",
+   "min": 3,
+   "say": [
+    "The area of a triangle is half times base times height.",
+    "Example: base 10, height 6. Area 30 square units."
+   ],
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulas",
+     "head": [
+      "Shape",
+      "Area"
+     ],
+     "rows": [
+      [
+       "Rectangle",
+       "length × width"
+      ],
+      [
+       "Square",
+       "side² or diagonal² ÷ 2"
+      ],
+      [
+       "Triangle",
+       "½ × base × height"
+      ],
+      [
+       "Equilateral triangle",
+       "(√3/4) × side²"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time",
+   "min": 3,
+   "say": [
+    "road inside a field: big rectangle − inner rectangle."
+   ],
+   "quick": 1,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Road",
+       "road inside a field: big rectangle − inner rectangle."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "trap",
+   "title": "Traps",
+   "items": [
+    "Doubling the side makes the area four times, not two."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,102 @@
+{
+ "id": "s4_en_more26",
+ "lesson": "More words and grammar (2026 paper)",
+ "title": "More words and grammar",
+ "sub": "",
+ "read_min": 8,
+ "paper_q": "1–3 questions every year",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Capitals and verbs",
+     "form": "",
+     "keys": [
+      "enCapital",
+      "enVerbFill"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Months, sounds, family",
+     "form": "",
+     "keys": [
+      "enMonths",
+      "enSound",
+      "enFamily",
+      "enSmallWords",
+      "enOppPair"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "More words and grammar",
+   "goal": "Rule",
+   "min": 3,
+   "say": [
+    "Remember the order of months: January to December."
+   ],
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Months",
+     "head": [
+      "Number",
+      "Month"
+     ],
+     "rows": [
+      [
+       "1",
+       "January"
+      ],
+      [
+       "4",
+       "April"
+      ],
+      [
+       "8",
+       "August"
+      ],
+      [
+       "12",
+       "December"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time",
+   "min": 3,
+   "say": [
+    "make small words from the letters of a big word."
+   ],
+   "quick": 1,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Small words",
+       "make small words from the letters of a big word."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "trap",
+   "title": "Traps",
+   "items": [
+    "Month names start with a capital."
+   ]
+  }
+ ]
+}

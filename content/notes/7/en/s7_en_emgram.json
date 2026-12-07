@@ -1,0 +1,101 @@
+{
+ "id": "s7_en_emgram",
+ "lesson": "English medium (first language): grammar",
+ "title": "English medium — grammar",
+ "sub": "",
+ "read_min": 8,
+ "paper_q": "1–3 questions every year",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Questions and clauses",
+     "form": "",
+     "keys": [
+      "e7Wh",
+      "e7Clause",
+      "e7Tag"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Sentence types and figures",
+     "form": "",
+     "keys": [
+      "e7SentType",
+      "e7Figure",
+      "e7OddNoun"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "English medium — grammar",
+   "goal": "Rule",
+   "min": 3,
+   "say": [
+    "A positive sentence takes a negative tag: He is late, isn't he?"
+   ],
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Wh-questions",
+     "head": [
+      "To ask about",
+      "Word"
+     ],
+     "rows": [
+      [
+       "Place",
+       "Where"
+      ],
+      [
+       "Time",
+       "When"
+      ],
+      [
+       "Reason",
+       "Why"
+      ],
+      [
+       "Manner",
+       "How"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time",
+   "min": 3,
+   "say": [
+    "a part of a sentence with its own verb."
+   ],
+   "quick": 1,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Clause",
+       "a part of a sentence with its own verb."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "trap",
+   "title": "Traps",
+   "items": [
+    "I am takes the tag aren't I."
+   ]
+  }
+ ]
+}
