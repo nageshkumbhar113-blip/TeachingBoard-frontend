@@ -28,15 +28,23 @@
   const mrNum = s => { s = String(s).replace(/,/g, ''); const [a, b] = s.split('.'); return mrInt(+a) + (b ? ' पूर्णांक ' + b.split('').map(d => MR[+d]).join(' ') : ''); };
   const FRAC = { mr: { '½': 'अर्धा', '¼': 'एक चतुर्थांश', '¾': 'तीन चतुर्थांश', '⅓': 'एक तृतीयांश', '⅔': 'दोन तृतीयांश', '⅕': 'एक पंचमांश', '⅛': 'एक अष्टमांश' },
     en: { '½': 'one half', '¼': 'one quarter', '¾': 'three quarters', '⅓': 'one third', '⅔': 'two thirds', '⅕': 'one fifth', '⅛': 'one eighth' } };
-  const SYM = { mr: { '%': ' टक्के', '÷': ' भागिले ', '×': ' गुणिले ', '−': ' वजा ', '+': ' अधिक ', '=': ' बरोबर ', '₹': ' रुपये ', '°': ' अंश', '√': ' वर्गमूळ ' },
-    en: { '%': ' percent', '÷': ' divided by ', '×': ' times ', '−': ' minus ', '+': ' plus ', '=': ' equals ', '₹': ' rupees ', '°': ' degrees', '√': ' root ' } };
+  const SYM = { mr: { '%': ' टक्के', '÷': ' भागिले ', '×': ' गुणिले ', '−': ' वजा ', '+': ' अधिक ', '=': ' म्हणजे ', '₹': ' रुपये ', '°': ' अंश', '√': ' वर्गमूळ ' },
+    en: { '%': ' percent', '÷': ' divided by ', '×': ' times ', '−': ' minus ', '+': ' plus ', '=': ' is ', '₹': ' rupees ', '°': ' degrees', '√': ' root ' } };
   function sayWord(w, lang) {
-    let t = String(w).replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}⭐✅✓✗⚡⚠]/gu, '').replace(/[()"“”'‘’…\[\]{}|*]/g, ' ');
+    let t = String(w).replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}⭐✅✓✗⚡⚠]/gu, '').replace(/[()"“”‘’…\[\]{}|*]/g, ' ').replace(/(^|\s)'|'(\s|$)/g, '$1 $2');
     if (!t.trim()) return '';
+    if (t.trim() === '/') return lang === 'mr' ? 'किंवा' : 'or';
     t = t.replace(/(\d+)\s*\/\s*(\d+)/g, (m, a, b) => (lang === 'mr' ? ` ${mrNum(a)} छेद ${mrNum(b)} ` : ` ${a} over ${b} `));
     t = t.replace(/(\d)([½¼¾⅓⅔⅕⅛])/g, (m, d, f) => d + (lang === 'mr' ? ' पूर्णांक ' : ' and ') + f).replace(/[½¼¾⅓⅔⅕⅛]/g, f => ' ' + FRAC[lang][f] + ' ');
-    t = t.replace(/[%÷×−+=₹°√]/g, c => SYM[lang][c]).replace(/[→←↔·:;]/g, ', ').replace(/-(?=\d)/g, lang === 'mr' ? ' वजा ' : ' minus ');
-    if (lang === 'mr') t = t.replace(/^of$/i, 'चे').replace(/\d[\d,]*(\.\d+)?/g, mrNum);
+    // what Google's Marathi voice stumbles on (study of all 2,264 note lines, 2026-12-07): ranges, "/", powers,
+    // comparison signs, blanks, subscripts, a digit glued to a letter ("5E")
+    const M = lang === 'mr';
+    t = t.replace(/(\d)\s*–\s*(\d)/g, M ? '$1 ते $2' : '$1 to $2').replace(/[₀-₉]/g, d => ' ' + '₀₁₂₃₄₅₆₇₈₉'.indexOf(d) + ' ').replace(/(\d)([A-Za-z])/g, '$1 $2');
+    t = t.replace(/²/g, M ? ' चा वर्ग' : ' squared').replace(/³/g, M ? ' चा घन' : ' cubed').replace(/≠/g, M ? ' बरोबर नाही ' : ' is not ').replace(/±/g, M ? ' अधिक वजा ' : ' plus minus ')
+      .replace(/</g, M ? ' पेक्षा लहान ' : ' less than ').replace(/>/g, M ? ' पेक्षा मोठा ' : ' greater than ').replace(/□|_{2,}/g, M ? ' रिकामी जागा ' : ' blank ').replace(/∑/g, M ? ' बेरीज ' : ' sum ')
+      .replace(/\s\/\s|(?<=[^\d\s])\/(?=[^\d\s])/g, M ? ' किंवा ' : ' or ').replace(/[–—⇄⟂^]/g, ', ');
+    t = t.replace(/[%÷×−+=₹°√]/g, c => SYM[lang][c]).replace(/[→←↔·:;]/g, ', ').replace(/(\d)-(?=\d)/g, M ? '$1 ते ' : '$1 to ').replace(/-(?=\d)/g, lang === 'mr' ? ' वजा ' : ' minus ');
+    if (lang === 'mr') t = t.replace(/\d[\d,]*(\.\d+)?/g, mrNum);
     return t.replace(/\s+/g, ' ').trim();
   }
   // a line → its words (spans .w on the page) and the text said, with where each word starts in that text
@@ -45,10 +53,12 @@
     el.dataset.ntw = '1';
     const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = [];
     while (tw.nextNode()) nodes.push(tw.currentNode);
-    nodes.forEach(t => {
+    nodes.forEach((t, ni) => {
       if (!t.textContent.trim() || t.parentElement.closest('button,.nt-opts')) return;
-      const f = document.createDocumentFragment();
-      t.textContent.split(/(\s+)/).forEach(s => { if (!s) return; if (/^\s+$/.test(s)) f.appendChild(document.createTextNode(s)); else { const sp = document.createElement('span'); sp.className = 'w'; sp.textContent = s; f.appendChild(sp); } });
+      // "**सं**वेदन": a word split by bold is one word — its second piece is glued (data-g), not said apart
+      const glue = ni > 0 && /\S$/.test(nodes[ni - 1].textContent) && /^\S/.test(t.textContent);
+      const f = document.createDocumentFragment(); let firstPiece = true;
+      t.textContent.split(/(\s+)/).forEach(s => { if (!s) return; if (/^\s+$/.test(s)) { f.appendChild(document.createTextNode(s)); firstPiece = false; } else { const sp = document.createElement('span'); sp.className = 'w'; sp.textContent = s; if (firstPiece && glue) sp.dataset.g = '1'; firstPiece = false; f.appendChild(sp); } });
       t.replaceWith(f);
     });
   }
@@ -65,10 +75,22 @@
         if (cell) { stop(); const h = String(heads[[...el.children].indexOf(td)] || '').split('/')[0].trim(); if (h) text += (text ? ' ' : '') + sayWord(h, lang) + ':'; }
         cell = td;
       }
-      const s = w.closest('.nv-yr') ? '' : sayWord(w.textContent, lang), glue = /^[,.]/.test(s) || !text ? '' : ' '; starts.push(s ? text.length + glue.length : -1); if (s) text += glue + s;
+      const s = w.closest('.nv-yr') ? '' : sayWord(w.textContent, lang), glue = /^[,.]/.test(s) || !text || (w.dataset.g && !/[.,:]$/.test(text)) ? '' : ' '; starts.push(s ? text.length + glue.length : -1); if (s) text += glue + s;
     });
     stop();
     return { words, text, starts };
+  }
+  // a Marathi line with English in it ("Passive voice म्हणजे …") → pieces; English pieces (3+ letters) go to the English voice
+  function parts(text, lang) {
+    if (lang !== 'mr' || !/[A-Za-z]{3}/.test(text)) return [{ t: text, en: false, off: 0 }];
+    const out = [], rx = /[A-Za-z][A-Za-z0-9'’]*(?:[ ,?!-]+[A-Za-z0-9][A-Za-z0-9'’]*)*\.?/g; let last = 0, m;
+    while ((m = rx.exec(text))) {
+      if (m[0].replace(/[^A-Za-z]/g, '').length < 3) continue;
+      if (m.index > last && text.slice(last, m.index).trim()) out.push({ t: text.slice(last, m.index), en: false, off: last });
+      out.push({ t: m[0], en: true, off: m.index }); last = m.index + m[0].length;
+    }
+    if (text.slice(last).trim()) out.push({ t: text.slice(last), en: false, off: last });
+    return out.length ? out : [{ t: text, en: false, off: 0 }];
   }
   const key = (lang, text) => { let h = 0x811c9dc5; const s = lang + '|' + text; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(16).padStart(8, '0') + s.length.toString(36); };
 
@@ -192,10 +214,14 @@
               try { await aud.play(); follow(); guard = setTimeout(finish, dur * 3 + 5000); return; } catch { aud = null; }
             }
           }
-          if (voice && NT()) {   // 2. the phone's voice
-            hookRange(); rangeCb = c => { ranged = true; byChar(c); };
+          if (voice && NT()) {   // 2. the phone's voice — English words inside Marathi notes are said by the English (India) voice
+            hookRange(); let off = 0; rangeCb = c => { ranged = true; byChar(off + c); };
             tick(false); guard = setTimeout(finish, dur * 3 + 5000);
-            try { await NT().speak({ text, lang: await nativeLang(lang), rate: 1.08 * rate, pitch: 1.0, volume: 1, queueStrategy: 0 }); } catch { /* stopped */ }
+            const main = await nativeLang(lang);
+            for (const sg of parts(text, lang)) {
+              if (done) break; off = sg.off;
+              try { await NT().speak({ text: sg.t, lang: sg.en ? await nativeLang('en') : main, rate: 1.08 * rate, pitch: 1.0, volume: 1, queueStrategy: 0 }); } catch { break; }
+            }
             return finish();
           }
           const wv = voice && root.speechSynthesis && webVoice(lang);
