@@ -124,6 +124,23 @@
     for (const l of lang === 'en' ? ['en-IN', 'en-US'] : ['mr-IN', 'hi-IN']) { try { if ((await NT().isLanguageSupported({ lang: l }))?.supported) return (langPick[lang] = l); } catch { /* next */ } }
     return (langPick[lang] = lang === 'en' ? 'en-US' : 'hi-IN');
   }
+  // Marathi not downloaded but the phone is online → Google's internet Marathi voice (no download needed).
+  // Returns { lang, voice } for TextToSpeech.speak; voice = index in getSupportedVoices() (that list's own order).
+  let netPick = null;
+  async function voiceFor(lang) {
+    const base = await nativeLang(lang);
+    if (lang === 'en' || /^mr/.test(base)) return { lang: base };
+    if (navigator.onLine === false) return { lang: base };
+    if (netPick === null) {
+      netPick = -1;
+      try {
+        const vs = (await NT().getSupportedVoices())?.voices || [];
+        const i = vs.findIndex(v => /^mr/i.test(v.lang || '') && v.localService === false);
+        if (i >= 0) netPick = i;
+      } catch { /* old phone */ }
+    }
+    return netPick >= 0 ? { lang: 'mr-IN', voice: netPick } : { lang: base };
+  }
   let rangeCb = null, rangeHooked = false;
   function hookRange() { if (rangeHooked || !NT()?.addListener) return; rangeHooked = true; try { NT().addListener('onRangeStart', i => rangeCb && rangeCb(i.start)); } catch { /* old plugin */ } }
   // the phone has no Marathi (English) voice downloaded → a small card with one button to the phone's "Install voice data"
@@ -135,7 +152,9 @@
   const VC = () => root.Capacitor?.Plugins?.VoiceCheck || null;
   async function voiceState(lang) {
     const tag = lang === 'en' ? 'en-IN' : 'mr-IN';
-    if (VC()) { try { const st = await VC().status({ lang: tag }); return { store: !st.google, engine: !!st.google && !!st.engine && st.engine !== G, data: !st.installed }; } catch { /* below */ } }
+    // online with Google's internet Marathi voice → no card now (it asks for the download only when that is not there)
+    const net = async () => lang !== 'en' && navigator.onLine !== false && (await voiceFor(lang)).voice >= 0;
+    if (VC()) { try { const st = await VC().status({ lang: tag }); const eng = !!st.google && !!st.engine && st.engine !== G; return { store: !st.google, engine: eng, data: !st.installed && (eng || !(await net())) }; } catch { /* below */ } }
     const tts = NT(); if (!tts) return { store: false, engine: false, data: false };
     for (const l of lang === 'en' ? ['en-IN'] : ['mr-IN']) { try { if ((await tts.isLanguageSupported({ lang: l }))?.supported) return { store: false, engine: false, data: false }; } catch { /* next */ } }
     return { store: false, engine: false, data: true };
@@ -158,7 +177,7 @@
         '<div class="nt-vrow"><button type="button" class="nt-vtry">' + T('🔊 ऐकून पाहा', '🔊 Try the voice') + '</button><button type="button" class="nt-vlater">' + T('नंतर', 'Later') + '</button></div>';
     };
     paint();
-    const recheck = async () => { delete langPick[lang]; st = await voiceState(lang); vReady = !(st.store || st.engine || st.data); paint(); if (vReady) { document.removeEventListener('visibilitychange', back); c.innerHTML = '<b>' + T('✅ तयार! आता मराठी आवाजात पहिल्यापासून शिकवतो.', '✅ Ready! Now I teach in English from the start.') + '</b>'; setTimeout(() => { c.remove(); onDone && onDone('ready'); }, 1800); } };
+    const recheck = async () => { delete langPick[lang]; netPick = null; st = await voiceState(lang); vReady = !(st.store || st.engine || st.data); paint(); if (vReady) { document.removeEventListener('visibilitychange', back); c.innerHTML = '<b>' + T('✅ तयार! आता मराठी आवाजात पहिल्यापासून शिकवतो.', '✅ Ready! Now I teach in English from the start.') + '</b>'; setTimeout(() => { c.remove(); onDone && onDone('ready'); }, 1800); } };
     const back = () => { if (document.visibilityState === 'visible') setTimeout(recheck, 600); };
     document.addEventListener('visibilitychange', back);
     c.onclick = async e => {
@@ -215,12 +234,15 @@
             }
           }
           if (voice && NT()) {   // 2. the phone's voice — English words inside Marathi notes are said by the English (India) voice
+            // the underline moves only with the voice (onRangeStart): Google may take a moment to start (internet voice),
+            // and a timer racing ahead in silence looked like "reads once quietly, then again aloud" (owner 2026-12-07)
             hookRange(); let off = 0; rangeCb = c => { ranged = true; byChar(off + c); };
-            tick(false); guard = setTimeout(finish, dur * 3 + 5000);
-            const main = await nativeLang(lang);
+            mark(0); guard = setTimeout(finish, dur * 3 + 8000);
+            const main = await voiceFor(lang);
             for (const sg of parts(text, lang)) {
               if (done) break; off = sg.off;
-              try { await NT().speak({ text: sg.t, lang: sg.en ? await nativeLang('en') : main, rate: 1.08 * rate, pitch: 1.0, volume: 1, queueStrategy: 0 }); } catch { break; }
+              const v = sg.en ? { lang: await nativeLang('en') } : main;
+              try { await NT().speak({ text: sg.t, ...v, rate: 1.08 * rate, pitch: 1.0, volume: 1, queueStrategy: 0 }); } catch { break; }
             }
             return finish();
           }
