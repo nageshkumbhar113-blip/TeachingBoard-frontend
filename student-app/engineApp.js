@@ -43,7 +43,7 @@ const ENGINE_APP = (() => {
   // 📘 नोट्स: a lesson with engine notes opens them with the Digital Teacher (note → समजले का → सराव → टेस्ट); else false
   async function notes(batch, subject, chapter) {
     const x = await window.DT_ENGINE?.lessonOf?.(batch, subject, chapter).catch(() => null);
-    if (!x || !window.ENGINE?.notes?.get?.(API.engineExamOf?.(keyOf(batch)) || '', x.les)) return false;
+    if (!x || !window.ENGINE?.notes?.get?.(API.engineExamOf?.(keyOf(batch)) || '', x.les, { lang: isEnglish() ? 'en' : 'mr' })) return false;
     window.DIGITAL_TEACHER?.ask?.({ notes: x }, `📘 ${chapter} — नोट्स`);
     return true;
   }

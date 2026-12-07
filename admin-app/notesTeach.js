@@ -34,16 +34,17 @@
     let t = String(w).replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}⭐✅✓✗⚡⚠]/gu, '').replace(/[()"“”‘’…\[\]{}|*]/g, ' ').replace(/(^|\s)'|'(\s|$)/g, '$1 $2');
     if (!t.trim()) return '';
     if (t.trim() === '/') return lang === 'mr' ? 'किंवा' : 'or';
-    t = t.replace(/(\d+)\s*\/\s*(\d+)/g, (m, a, b) => (lang === 'mr' ? ` ${mrNum(a)} छेद ${mrNum(b)} ` : ` ${a} over ${b} `));
+    t = t.replace(/(\d+)\s*\/\s*(\d+)/g, (m, a, b) => (SCORE ? (lang === 'mr' ? ` ${mrNum(b)} पैकी ${mrNum(a)} ` : ` ${a} out of ${b} `) : lang === 'mr' ? ` ${mrNum(a)} छेद ${mrNum(b)} ` : ` ${a} over ${b} `));
     t = t.replace(/(\d)([½¼¾⅓⅔⅕⅛])/g, (m, d, f) => d + (lang === 'mr' ? ' पूर्णांक ' : ' and ') + f).replace(/[½¼¾⅓⅔⅕⅛]/g, f => ' ' + FRAC[lang][f] + ' ');
     // what Google's Marathi voice stumbles on (study of all 2,264 note lines, 2026-12-07): ranges, "/", powers,
     // comparison signs, blanks, subscripts, a digit glued to a letter ("5E")
-    const M = lang === 'mr';
+    const M = lang === 'mr', SUP = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+    t = t.replace(/⁻([⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g, (m, d) => (M ? ' घात वजा ' : ' to the power minus ') + [...d].map(c => SUP.indexOf(c)).join('') + ' ').replace(/⟲/g, ' ');
     t = t.replace(/(\d)\s*–\s*(\d)/g, M ? '$1 ते $2' : '$1 to $2').replace(/[₀-₉]/g, d => ' ' + '₀₁₂₃₄₅₆₇₈₉'.indexOf(d) + ' ').replace(/(\d)([A-Za-z])/g, '$1 $2');
     t = t.replace(/²/g, M ? ' चा वर्ग' : ' squared').replace(/³/g, M ? ' चा घन' : ' cubed').replace(/≠/g, M ? ' बरोबर नाही ' : ' is not ').replace(/±/g, M ? ' अधिक वजा ' : ' plus minus ')
       .replace(/</g, M ? ' पेक्षा लहान ' : ' less than ').replace(/>/g, M ? ' पेक्षा मोठा ' : ' greater than ').replace(/□|_{2,}/g, M ? ' रिकामी जागा ' : ' blank ').replace(/∑/g, M ? ' बेरीज ' : ' sum ')
       .replace(/\s\/\s|(?<=[^\d\s])\/(?=[^\d\s])/g, M ? ' किंवा ' : ' or ').replace(/[–—⇄⟂^]/g, ', ');
-    t = t.replace(/[%÷×−+=₹°√]/g, c => SYM[lang][c]).replace(/[→←↔·:;]/g, ', ').replace(/(\d)-(?=\d)/g, M ? '$1 ते ' : '$1 to ').replace(/-(?=\d)/g, lang === 'mr' ? ' वजा ' : ' minus ');
+    t = t.replace(/[%÷×−+=₹°√]/g, c => SYM[lang][c]).replace(/[·;]/g, '. ').replace(/[→←↔:]/g, ', ').replace(/(\d)-(?=\d)/g, M ? '$1 ते ' : '$1 to ').replace(/-(?=\d)/g, lang === 'mr' ? ' वजा ' : ' minus ');
     if (lang === 'mr') t = t.replace(/\d[\d,]*(\.\d+)?/g, mrNum);
     return t.replace(/\s+/g, ' ').trim();
   }
@@ -62,8 +63,10 @@
       t.replaceWith(f);
     });
   }
+  let SCORE = false;   // the line is about marks → "24/30" is "तीस पैकी चोवीस", not a fraction
   function plan(el, lang) {
     wrap(el);
+    SCORE = /गुण|पैकी|\bmarks?\b|\bscore/i.test(el.textContent);
     const words = [...el.querySelectorAll('.w')];
     if (el.dataset.say) return { words, text: sayWord(el.dataset.say, lang).replace(/\s+/g, ' ').replace(/\s+([.,?!])/g, '$1'), starts: null };
     let text = '', starts = [], cell = null;

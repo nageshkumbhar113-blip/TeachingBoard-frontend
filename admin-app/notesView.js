@@ -10,28 +10,38 @@
 ════════════════════════════════════════ */
 (function (root) {
   'use strict';
-  const E = root.ENGINE, S = root.SCH; if (!E || !S || !S.TET) return;
-  const T = S.TET, mrOf = s => String(s).split('|')[0], enOf = s => { const p = String(s).split('|'); return p[1] === undefined ? p[0] : p[1]; };
+  const E = root.ENGINE, S = root.SCH; if (!E || !S) return;
+  // owner 2026-12-07: one notes engine for every course. Where a course's notes come from:
+  //   TET → SCH.TET (tetData.js; English medium = NOTES_EN) · 4th / 7th / later → NOTES_DATA (notesData.js, by language)
+  // English medium never gets a Marathi note: no English note = no notes for that lesson.
+  function SRC(exam, lang) {
+    exam = String(exam || '');
+    if (/^tet/.test(exam)) { const T = S.TET; if (!T) return null; const notes = lang === 'en' ? T.NOTES_EN || {} : T.NOTES; return { NOTES: notes, IDS: T.IDS || {}, REL: T.REL || [], PYQ: T.PYQ || [], CAT: T.CAT || {}, past: lang === 'en' ? 'Past TET questions' : 'जुने प्रश्न (मूळ TET)' }; }
+    const d = (root.NOTES_DATA || {})[exam], l = d && d[lang === 'en' ? 'en' : 'mr']; if (!l) return null;
+    return { NOTES: l.notes || {}, IDS: d.ids || {}, REL: [], PYQ: d.pyq || [], CAT: {}, past: lang === 'en' ? 'Past exam questions' : 'जुने प्रश्न (मूळ परीक्षा)' };
+  }
+  const mrOf = s => String(s).split('|')[0], enOf = s => { const p = String(s).split('|'); return p[1] === undefined ? p[0] : p[1]; };
   const pick = (s, lang) => (s && typeof s === 'object' && !Array.isArray(s) ? (lang === 'en' ? s.en || s.mr : s.mr) : lang === 'en' ? enOf(s) : mrOf(s));
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/⭐\s?(\d{4}(?:,\s?\d{4})*)/g, '<span class="nv-yr">⭐ $1</span>');
 
-  function list(exam = 'tet1') {
-    const cat = E.catalog(exam)[0]; if (!cat) return [];
+  function list(exam = 'tet1', lang = 'mr') {
+    const cat = E.catalog(exam)[0], T = SRC(exam, lang); if (!cat || !T) return [];
     const RULES = { 'बालमानसशास्त्र': 'cdp_niyam', 'मराठी': 'mr_niyam', 'English': 'en_niyam', 'परिसर अभ्यास': 'ev_niyam', 'गणित': 'ga_niyam' };   // "प्रश्न कसे सोडवायचे" note of each subject
     return cat.subjects.map(s => ({ subject: s.subject, rules: T.NOTES[RULES[s.subject]] ? RULES[s.subject] : null, lessons: s.lessons.map(l => ({ name: l.name, name_en: l.name_en, id: T.IDS[l.name], has: !!T.NOTES[T.IDS[l.name]] })) }));
   }
-  function liveTables(id, lang) {
+  function liveTables(T, id, lang) {
     const by = {}; T.REL.filter(r => r[0] === id).forEach(r => { ((by[r[1]] ||= {})[pick(r[2], lang)] ||= []).push(pick(r[3], lang)); });
     return Object.entries(by).map(([c, rows]) => { const h = ((T.CAT[c] || {}).head || ['', '']).map(x => pick(x, lang));
       return { t: 'table', title: h.join(' → '), head: h, rows: Object.entries(rows).map(([a, b]) => [a, [...new Set(b)].join(' · ')]) }; });
   }
   function get(exam, lessonName, { lang = 'mr' } = {}) {
+    const T = SRC(exam, lang); if (!T) return null;
     const id = T.IDS[lessonName] || lessonName, base = T.NOTES[id]; if (!base) return null;
     const n = JSON.parse(JSON.stringify(base));
-    n.blocks = n.blocks.map(b => (b.more ? { ...b, blocks: liveTables(id, lang) } : b)).filter(b => !(b.more && !b.blocks.length));
+    n.blocks = n.blocks.map(b => (b.more ? { ...b, blocks: liveTables(T, id, lang) } : b)).filter(b => !(b.more && !b.blocks.length));
     const pyq = T.PYQ.filter(p => p[0] === id);
-    if (pyq.length) n.blocks.push({ t: 'step', auto: 'pyq', title: lang === 'en' ? '⭐ Past TET questions with solutions' : '⭐ जुने प्रश्न व उकल (मूळ TET)', goal: lang === 'en' ? `${pyq.length} questions` : `${pyq.length} प्रश्न`, min: Math.min(15, Math.ceil(pyq.length / 2)),
+    if (pyq.length) n.blocks.push({ t: 'step', auto: 'pyq', title: '⭐ ' + T.past + (lang === 'en' ? ' with solutions' : ' व उकल'), goal: lang === 'en' ? `${pyq.length} questions` : `${pyq.length} प्रश्न`, min: Math.min(15, Math.ceil(pyq.length / 2)),
       blocks: [{ t: 'pyqlist', items: pyq.map(p => ({ src: p[1], q: lang === 'en' && p[5] ? p[5].q : p[2], o: lang === 'en' && p[5] ? p[5].o : p[3], k: p[4], steps: (p[6] || []).map(x => pick(x, lang)) })) }] });
     let k = 0; n.blocks.forEach(b => { if (b.t === 'step') b.n = ++k; });
     n.id = id; return n;
