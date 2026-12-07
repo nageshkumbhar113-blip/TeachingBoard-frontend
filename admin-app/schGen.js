@@ -1555,7 +1555,7 @@ const SCHGEN = (() => {
   // माध्यम (owner 2026-11-30/12-02): 'mr' मराठी (अंक 1 2 3), 'mrd' मराठी (अंक १ २ ३ — as the Marathi-medium paper prints them), 'en' English
   // (only the types in S.EN_TYPES speak English). The same random draws in every language → same question, same answer letter.
   let LANG = 'mr';
-  const setLang = l => { LANG = l === 'en' || l === 'mrd' || l === 'semi' ? l : 'mr'; };   // 'semi' (owner 2026-12-03): गणित English + मराठी, बाकी मराठी — the 2026 सेमी paper = मराठी paper
+  const setLang = l => { LANG = l === 'en' || l === 'mrd' || l === 'semi' || l === 'semix' ? l : 'mr'; };   // 'semix' (owner 2026-12-07): this subject in English + मराठी, picked by the सेमी child   // 'semi' (owner 2026-12-03): गणित English + मराठी, बाकी मराठी — the 2026 सेमी paper = मराठी paper
   // LANG is set only for the length of one generate / 🔄 call (other callers, e.g. सराव बँक, always get मराठी)
   const withL = (l, fn) => { const o = LANG; setLang(l); try { return fn(); } finally { LANG = o; } };
   const langOk = (k, l = LANG) => l !== 'en' || (isFig(k) ? !!window.FIGGEN : !!S.EN_TYPES?.has(k));   // figure types (figureGen.js) all speak English
@@ -1588,8 +1588,8 @@ ${b.q.q}`, options: o, fig: a.q.fig || b.q.fig, lang: 'semi' } });
     return out[0];
   }
   function makeOne(exam, sub, key, L, R) {
-    if (LANG === 'semi') {
-      if (sub !== 'गणित' || isFig(key) || !S.EN_TYPES?.has(key)) return withL('mr', () => makeOne(exam, sub, key, L, R));
+    if (LANG === 'semi' || LANG === 'semix') {
+      if ((LANG === 'semi' && sub !== 'गणित') || sub === 'मराठी' || sub === 'English' || isFig(key) || !S.EN_TYPES?.has(key)) return withL('mr', () => makeOne(exam, sub, key, L, R));
       const seed = Math.floor(R.r() * 1e9), en = withL('en', () => makeOne(exam, sub, key, L, S.tools(seed))), mr = withL('mr', () => makeOne(exam, sub, key, L, S.tools(seed)));
       return en && mr ? semiMerge(en, mr) || mr : mr;
     }

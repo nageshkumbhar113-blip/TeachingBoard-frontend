@@ -76,7 +76,7 @@ const DT_NOTES = (() => {
     O = { el, opts, note, E, T, read: new Set((await readMap())[note.id] || []) };
     paintRead();
     const teach = () => {
-      if (O.teach || !E.teach) return;
+      if (!O || O.teach || !E.teach) return;   // the sheet may be closed before the teacher starts
       const tb = el.querySelector('.dtn-tbar'); tb.hidden = false; el.querySelector('.dtn-foot').hidden = true; el.querySelector('.dtn-teach').hidden = true;
       O.teach = E.teach.start(el.querySelector('.dtn-body'), { lang: note.lang || opts.lang, exam: opts.exam, subject: opts.subject, lesson: note.id, keys: E.notes.stepKeys(note), bar: tb, T,
         onStep: async d => { if (!O || !d) return; O.read = await mark(note.id, +d.dataset.step); paintRead(); },

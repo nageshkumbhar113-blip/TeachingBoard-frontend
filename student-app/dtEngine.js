@@ -46,6 +46,7 @@ const DT_ENGINE = (() => {
     const md = await DB.getSetting('dt_medium', null).catch(() => null);
     const lang = langOf(batch, md && md.batch === batch ? md.medium : '');
     C = { exam, lang, batch, en: lang === 'en' };
+    if (lang === 'semi') setSemi(await DB.getSetting('dt_semi_en', null).catch(() => null));
     return C;
   }
   const active = () => !!C;
@@ -56,7 +57,27 @@ const DT_ENGINE = (() => {
   // its मराठी questions are made in मराठी. Marathi / सेमी medium: Paper 1 = मराठी 25 + गणित 50, Paper 2 = English 25 +
   // बुद्धिमत्ता 50, without the English-medium (first language) lessons.
   const firstLangEn = name => /^English medium/i.test(String(name || ''));
-  const langFor = sub => (C?.en && sub === 'मराठी' ? 'mr' : C?.lang || 'mr');
+  // सेमी इंग्रजी (owner 2026-12-07): the child picks which subjects come in English (गणित, बुद्धिमत्ता) — those questions come in English with
+  // मराठी under them ('semix'), their notes and the teacher in English; the rest मराठी. Nothing picked yet = as before (गणित in both).
+  const SEMI_SUBS = ['गणित', 'बुद्धिमत्ता'];
+  function setSemi(v) {
+    if (!C) return; C.semiEn = Array.isArray(v) ? v : null;
+    const cat = C.semiEn && window.ENGINE?.catalog?.(C.exam)?.[0];
+    C.semiLes = new Set(cat ? cat.subjects.filter(x => C.semiEn.includes(x.subject)).flatMap(x => x.lessons.map(l => l.name)) : []);
+  }
+  const semiOn = sub => C?.lang === 'semi' && Array.isArray(C.semiEn) && C.semiEn.includes(sub);
+  const langFor = sub => (C?.lang === 'semi' && Array.isArray(C.semiEn) ? (C.semiEn.includes(sub) ? 'semix' : 'mr') : C?.en && sub === 'मराठी' ? 'mr' : C?.lang || 'mr');
+  const noteLang = les => (C?.en || (C?.semiLes && C.semiLes.has(les)) ? 'en' : 'mr');
+  function chooseSemi(then) {
+    const pick = new Set(C.semiEn || []);
+    const draw = () => {
+      UI.say('🌐 कोणते विषय English मध्ये शिकायचे? निवडलेल्या विषयाचे प्रश्न English मध्ये (खाली मराठी), नोट्स व शिक्षक English मध्ये. निवडा आणि ✓ झाले दाबा.');
+      UI.buttons([...SEMI_SUBS.map(x => [`${pick.has(x) ? '☑' : '☐'} ${x}`, () => { pick.has(x) ? pick.delete(x) : pick.add(x); draw(); }]),
+        ['✓ झाले', async () => { const v = [...pick]; await DB.setSetting('dt_semi_en', v).catch(() => {}); setSemi(v);
+          UI.say(v.length ? `ठीक आहे: ${v.join(', ')} English मध्ये, बाकी मराठीत. हे कधीही बदलता येईल.` : 'ठीक आहे: सगळे विषय मराठीत. हे कधीही बदलता येईल.'); if (then) then(); }]]);
+    };
+    draw();
+  }
   function subjectsOf(cat) {
     return (cat?.subjects || []).map(s => (s.subject === 'English' && !C?.en ? { ...s, lessons: s.lessons.filter(l => !firstLangEn(l.name)) } : s)).filter(s => s.lessons.length);
   }
@@ -273,7 +294,7 @@ const DT_ENGINE = (() => {
        3 practice tries (nobody stays stuck); a lesson already tested is never locked; the full papers are always open.
      • Review: a kind answered wrong comes back after 1, 3, 7, 14, 30 days — worked out from the phone's own attempts. */
   const GATE = 80, GATE_TRIES = 3, REVIEW_DAYS = [1, 3, 7, 14, 30];
-  const noteOf = les => { try { return (C && window.ENGINE?.notes?.get?.(C.exam, les, { lang: C.en ? 'en' : 'mr' })) || null; } catch { return null; } };
+  const noteOf = les => { try { return (C && window.ENGINE?.notes?.get?.(C.exam, les, { lang: noteLang(les) })) || null; } catch { return null; } };
   async function notesRead(les) {
     const n = noteOf(les); if (!n) return null;
     const m = (await DB.getSetting('dt_notes_read', {}).catch(() => ({}))) || {}, steps = n.blocks.filter(b => b.t === 'step').length, r = (m[n.id] || []).length;
@@ -326,7 +347,7 @@ const DT_ENGINE = (() => {
   function openNotes(sub, les, teach) {
     if (!window.DT_NOTES) return;
     hush();
-    DT_NOTES.open({ exam: C.exam, lang: C.en ? 'en' : 'mr', subject: sub, lesson: les, title: chName(les), teach: !!teach,
+    DT_NOTES.open({ exam: C.exam, lang: noteLang(les), subject: sub, lesson: les, title: chName(les), teach: !!teach,
       onPractice: key => (key ? startPaper(() => makeKind(sub, les, key, 0)) : startPaper(() => makeLessonPractice(sub, les))),
       onTest: () => start(sub, les, 1) });
   }
@@ -567,8 +588,10 @@ const DT_ENGINE = (() => {
   function pickSubject() {
     const cat = ENGINE.catalog(C.exam)[0]; if (!cat) return;
     const subs = subjectsOf(cat);
+    if (C.lang === 'semi' && !Array.isArray(C.semiEn)) return chooseSemi(pickSubject);   // सेमी: ask once which subjects in English
     UI.say(T('कोणता विषय?', 'Which subject?'));
-    UI.buttons(subs.map(s => [C.en ? s.subject_en : s.subject, () => pickLesson(s)]));
+    UI.buttons([...subs.map(s => [C.en ? s.subject_en : semiOn(s.subject) ? `${s.subject} (English)` : s.subject, () => pickLesson(s)]),
+      ...(C.lang === 'semi' ? [['🌐 English मध्ये कोणते विषय? (बदला)', () => chooseSemi(pickSubject)]] : [])]);
   }
   async function pickLesson(s) {
     const marks = {};
