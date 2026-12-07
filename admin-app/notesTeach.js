@@ -56,8 +56,18 @@
     wrap(el);
     const words = [...el.querySelectorAll('.w')];
     if (el.dataset.say) return { words, text: sayWord(el.dataset.say, lang).replace(/\s+/g, ' '), starts: null };
-    let text = '', starts = [];
-    words.forEach(w => { const s = w.closest('.nv-yr') ? '' : sayWord(w.textContent, lang); starts.push(s ? text.length + (text ? 1 : 0) : -1); if (s) text += (text ? ' ' : '') + s; });
+    let text = '', starts = [], cell = null;
+    const heads = el.tagName === 'TR' ? [...(el.closest('table')?.querySelectorAll('thead th') || [])].map(th => th.textContent.trim()) : [];
+    const stop = () => { text = text.replace(/[s,]+$/, ''); if (text && !/[.?!।:]$/.test(text)) text += '.'; };
+    words.forEach(w => {
+      const td = w.closest('td,th');
+      if (el.tagName === 'TR' && td !== cell) {   // a new cell: close the last one, say the column's name before it
+        if (cell) { stop(); const h = heads[[...el.children].indexOf(td)]; if (h) text += (text ? ' ' : '') + sayWord(h, lang) + ':'; }
+        cell = td;
+      }
+      const s = w.closest('.nv-yr') ? '' : sayWord(w.textContent, lang), glue = /^[,.]/.test(s) || !text ? '' : ' '; starts.push(s ? text.length + glue.length : -1); if (s) text += glue + s;
+    });
+    stop();
     return { words, text, starts };
   }
   const key = (lang, text) => { let h = 0x811c9dc5; const s = lang + '|' + text; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(16).padStart(8, '0') + s.length.toString(36); };
@@ -215,6 +225,8 @@
       while (el && my === run) {
         cur = el; focus(el);
         await say(el);
+        if (my !== run) return;
+        await new Promise(r => setTimeout(r, (/^H[1-4]$/.test(el.tagName) || el.closest('summary') ? 700 : 380) / rate));
         if (my !== run) return;
         if (el.dataset.wait && !el.dataset.done) { await new Promise(r => (waiting = r)); waiting = null; if (my !== run) return; }
         let n = nextOf(el);
