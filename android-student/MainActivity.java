@@ -41,6 +41,8 @@ public class MainActivity extends BridgeActivity {
     registerPlugin(InAppReviewPlugin.class);
     // 🔔 local notifications with a picture card (the phone rings itself — no server)
     registerPlugin(CardNotifyPlugin.class);
+    // 🔊 the teacher's voice check: Google voice app / chosen engine / Marathi voice downloaded + one button each
+    registerPlugin(VoiceCheckPlugin.class);
 
     super.onCreate(savedInstanceState);
     // chrome://inspect remote debugging only in debug builds. On a release

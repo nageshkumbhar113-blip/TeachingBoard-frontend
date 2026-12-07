@@ -106,24 +106,50 @@
   function hookRange() { if (rangeHooked || !NT()?.addListener) return; rangeHooked = true; try { NT().addListener('onRangeStart', i => rangeCb && rangeCb(i.start)); } catch { /* old plugin */ } }
   // the phone has no Marathi (English) voice downloaded → a small card with one button to the phone's "Install voice data"
   // (shown when teaching starts; "नंतर" hides it for 3 days; after the download the teacher uses the new voice at once)
-  async function voiceCard(box, lang, T) {
-    const tts = NT(); if (!tts) return;
-    const want = lang === 'en' ? ['en-IN', 'en-US'] : ['mr-IN'];
-    let has = false; for (const l of want) { try { if ((await tts.isLanguageSupported({ lang: l }))?.supported) { has = true; break; } } catch { /* ask again later */ } }
-    if (has) return;
-    let later = 0; try { later = +localStorage.getItem('nt_voice_later') || 0; } catch { /* none */ }
-    if (Date.now() - later < 3 * 864e5) return;
+  // 🔊 the voice set-up, done by the family from the app (owner 2026-12-07: no phone calls for this).
+  // With the app's VoiceCheck (11.0.0+): three checks, one button each — Google voice app · chosen engine · voice
+  // downloaded; each turns ✅ when the family comes back. Older apps: only "is the language there?".
+  const G = 'com.google.android.tts';
+  const VC = () => root.Capacitor?.Plugins?.VoiceCheck || null;
+  async function voiceState(lang) {
+    const tag = lang === 'en' ? 'en-IN' : 'mr-IN';
+    if (VC()) { try { const st = await VC().status({ lang: tag }); return { store: !st.google, engine: !!st.google && !!st.engine && st.engine !== G, data: !st.installed }; } catch { /* below */ } }
+    const tts = NT(); if (!tts) return { store: false, engine: false, data: false };
+    for (const l of lang === 'en' ? ['en-IN', 'en-US'] : ['mr-IN']) { try { if ((await tts.isLanguageSupported({ lang: l }))?.supported) return { store: false, engine: false, data: false }; } catch { /* next */ } }
+    return { store: false, engine: false, data: true };
+  }
+  let vReady = true;
+  async function voiceCard(box, lang, T, force) {
+    if (!NT()) return;
+    let st = await voiceState(lang); vReady = !(st.store || st.engine || st.data);
+    if (vReady) return;
+    if (!force) { let later = 0; try { later = +localStorage.getItem('nt_voice_later') || 0; } catch { /* none */ } if (Date.now() - later < 3 * 864e5) return; }
+    box.querySelector('.nt-vcard')?.remove();
     const c = document.createElement('div'); c.className = 'nt-vcard';
-    c.innerHTML = `<b>${T('🔊 फोनमध्ये मराठी आवाज नाही', '🔊 No English voice on this phone')}</b><p>${T('आत्ता हिंदी आवाजात ऐकू येईल. मराठी आवाज एकदाच download करा (सुमारे 21 MB) — मग internet शिवायही मराठीत शिकवेन.', 'Download the English (India) voice once — then I can teach in English, even without internet.')}</p><div><button type="button" class="nt-vget">${T('⬇️ मराठी आवाज download करा', '⬇️ Download the voice')}</button><button type="button" class="nt-vlater">${T('नंतर', 'Later')}</button></div><small>${T('उघडलेल्या पानावर "मराठी (भारत)" समोरचे ⬇️ दाबा, मग इथे परत या.', 'On the page that opens, tap ⬇️ next to "English (India)", then come back.')}</small>`;
+    const step = (n, ok, title, how, btn, cls) => '<div class="nt-vs' + (ok ? ' ok' : '') + '"><b>' + (ok ? '✅' : n) + ' ' + title + '</b>' + (ok ? '' : '<p>' + how + '</p><button type="button" class="' + cls + '">' + btn + '</button>') + '</div>';
+    const paint = () => {
+      c.innerHTML = '<b>' + T('🔊 शिक्षकाचा मराठी आवाज सुरू करूया (एकदाच, 2 मिनिटे)', '🔊 Set up the teacher\'s English voice (once, 2 minutes)') + '</b>' +
+        step('①', !st.store, T('Google चा आवाज app', 'Google voice app'), T('Play Store उघडेल — "Install" किंवा "Update" दाबा, मग इथे परत या.', 'Play Store opens — tap "Install" or "Update", then come back.'), T('📲 Play Store उघडा', '📲 Open Play Store'), 'nt-vstore') +
+        step('②', !st.engine, T('फोनचा आवाज: Google निवडा', 'Choose Google as the phone\'s voice'), T('उघडलेल्या पानावर "Preferred engine" दाबा → "Speech Recognition and Synthesis from Google" निवडा, मग परत या.', 'On the page that opens tap "Preferred engine" → choose "Speech Recognition and Synthesis from Google", then come back.'), T('⚙️ आवाजाची settings उघडा', '⚙️ Open voice settings'), 'nt-veng') +
+        step('③', !st.data, T('मराठी आवाज download करा (सुमारे 21 MB)', 'Download the English (India) voice'), T('उघडलेल्या यादीत "Marathi (India)" समोरचे ⬇️ दाबा. download झाल्यावर परत या — मग internet शिवायही मराठीत शिकवेन.', 'In the list tap ⬇️ next to "English (India)". Come back when it is done.'), T('⬇️ मराठी आवाज download करा', '⬇️ Download the voice'), 'nt-vget') +
+        '<div class="nt-vrow"><button type="button" class="nt-vtry">' + T('🔊 ऐकून पाहा', '🔊 Try the voice') + '</button><button type="button" class="nt-vlater">' + T('नंतर', 'Later') + '</button></div>';
+    };
+    paint();
+    const recheck = async () => { delete langPick[lang]; st = await voiceState(lang); vReady = !(st.store || st.engine || st.data); paint(); if (vReady) { c.innerHTML = '<b>' + T('✅ तयार! आता मराठी आवाजात शिकवेन.', '✅ Ready! I will teach in English now.') + '</b>'; setTimeout(() => c.remove(), 2500); } };
+    const back = () => { if (document.visibilityState === 'visible') setTimeout(recheck, 600); };
+    document.addEventListener('visibilitychange', back);
     c.onclick = async e => {
-      if (e.target.closest('.nt-vlater')) { try { localStorage.setItem('nt_voice_later', String(Date.now())); } catch { /* none */ } return c.remove(); }
-      if (e.target.closest('.nt-vget')) {
-        try { await tts.openInstall(); } catch { /* old phone */ }
-        const back = async () => { if (document.visibilityState !== 'visible') return; document.removeEventListener('visibilitychange', back); delete langPick[lang]; for (const l of want) { try { if ((await tts.isLanguageSupported({ lang: l }))?.supported) { c.remove(); return; } } catch { /* keep */ } } };
-        document.addEventListener('visibilitychange', back);
-      }
+      const b = e.target.closest('button'); if (!b) return;
+      if (b.classList.contains('nt-vlater')) { try { localStorage.setItem('nt_voice_later', String(Date.now())); } catch { /* none */ } document.removeEventListener('visibilitychange', back); return c.remove(); }
+      if (b.classList.contains('nt-vtry')) { try { NT().speak({ text: T('नमस्कार! मी तुमचा शिक्षक. चला, शेकडेवारी शिकूया.', 'Hello! I am your teacher. Let us learn.'), lang: await nativeLang(lang), rate: 0.95 }); } catch { /* no voice */ } return; }
+      try {
+        if (b.classList.contains('nt-vstore')) return VC() ? VC().openStore() : null;
+        if (b.classList.contains('nt-veng')) return VC() ? VC().openSettings() : null;
+        if (b.classList.contains('nt-vget')) return VC() ? VC().openInstall() : NT().openInstall();
+      } catch { /* the phone could not open it */ }
     };
     box.insertBefore(c, box.firstChild);
+    try { c.scrollIntoView({ block: 'start' }); } catch { /* old */ }
   }
   const webVoice = lang => { try { const v = speechSynthesis.getVoices() || []; for (const rx of lang === 'en' ? [/^en-IN/i, /^en/i] : [/^mr/i, /^hi/i]) { const x = v.find(y => rx.test(y.lang)); if (x) return x; } } catch { /* none */ } return null; };
 
@@ -254,6 +280,7 @@
       if (b.classList.contains('nt-prev')) { const p = prevOf(cur || units()[0]); stop(); return play(p); }
       if (b.classList.contains('nt-slow')) { rate = Math.max(0.6, Math.round((rate - 0.2) * 10) / 10); return ui(); }
       if (b.classList.contains('nt-fast')) { rate = Math.min(1.6, Math.round((rate + 0.2) * 10) / 10); return ui(); }
+      if (b.classList.contains('nt-voice') && !vReady) { voiceCard(box, lang, T, true); return; }
       if (b.classList.contains('nt-voice')) { voice = !voice; if (!voice && stopNow) { stop(); play(cur); } return ui(); }
     };
     if (o.bar) o.bar.appendChild(bar);

@@ -49,6 +49,7 @@ copy /Y android-student\InstallReferrerPlugin.java android\app\src\main\java\com
 copy /Y android-student\PhoneHintPlugin.java android\app\src\main\java\com\nkseduorbit\student\PhoneHintPlugin.java >nul 2>&1
 copy /Y android-student\InAppReviewPlugin.java android\app\src\main\java\com\nkseduorbit\student\InAppReviewPlugin.java >nul 2>&1
 copy /Y android-student\CardNotifyPlugin.java android\app\src\main\java\com\nkseduorbit\student\CardNotifyPlugin.java >nul 2>&1
+copy /Y android-student\VoiceCheckPlugin.java android\app\src\main\java\com\nkseduorbit\student\VoiceCheckPlugin.java >nul 2>&1
 copy /Y android-student\CardNotifyReceiver.java android\app\src\main\java\com\nkseduorbit\student\CardNotifyReceiver.java >nul 2>&1
 :: Play Install Referrer dependency (build.gradle is gitignored, so it is ensured here)
 node tools/ensure-install-referrer.mjs
