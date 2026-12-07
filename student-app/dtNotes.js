@@ -17,6 +17,7 @@ const DT_NOTES = (() => {
   const CSS = `#dtn{position:fixed;inset:0;z-index:9000;background:var(--nv-bg,#fff);display:flex;flex-direction:column}
 #dtn .dtn-top{display:flex;align-items:center;gap:8px;padding:10px 12px;padding-top:max(10px,env(safe-area-inset-top));border-bottom:1px solid rgba(0,0,0,.08);background:inherit}
 #dtn .dtn-top b{flex:1;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#dtn .dtn-x{border:0;background:rgba(0,0,0,.06);border-radius:10px;padding:8px 12px;font:inherit}
+#dtn .dtn-teach{border:0;border-radius:10px;padding:8px 12px;font:inherit;font-weight:700;background:#0f5e7c;color:#fff;white-space:nowrap}#dtn [hidden]{display:none!important}#dtn .dtn-tbar{padding:8px 10px;padding-bottom:max(8px,env(safe-area-inset-bottom));border-top:1px solid rgba(0,0,0,.08)}
 #dtn .dtn-prog{font-size:12px;color:#5b6472;white-space:nowrap}#dtn .dtn-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
 #dtn .dtn-foot{display:flex;gap:8px;padding:10px 12px;padding-bottom:max(10px,env(safe-area-inset-bottom));border-top:1px solid rgba(0,0,0,.08)}
 #dtn .dtn-foot button{flex:1;border:0;border-radius:12px;padding:12px;font:inherit;font-weight:700;color:#fff;background:#2f6fe4}#dtn .dtn-foot .dtn-test{background:#7a4dd8}
@@ -26,7 +27,7 @@ const DT_NOTES = (() => {
 #dtn .dtn-o.ok{background:#dff5e7;border-color:#1f9d55}#dtn .dtn-o.no{background:#fde3e3;border-color:#d64545}#dtn .dtn-why{font-size:13px;color:#2b4a2f;margin-top:4px}
 @media (prefers-color-scheme:dark){#dtn{--nv-bg:#11151c;color:#e8ebf1}#dtn .dtn-chk{background:#1c2540}#dtn .dtn-o{background:#1f2530;color:inherit}#dtn .dtn-o.ok{background:#173226}#dtn .dtn-o.no{background:#3a1d1d}#dtn .dtn-why{color:#bfe3c9}}`;
 
-  function close() { if (!O) return; O.el.remove(); O = null; try { window.DT_ENGINE?.hush?.(); } catch { /* no voice */ } }
+  function close() { if (!O) return; try { O.teach?.destroy(); } catch { /* old pack */ } O.el.remove(); O = null; try { window.DT_ENGINE?.hush?.(); } catch { /* no voice */ } }
   function progress() { const n = O.note.blocks.filter(b => b.t === 'step').length; O.el.querySelector('.dtn-prog').textContent = O.T(`${Math.min(O.read.size, n)}/${n} पायऱ्या`, `${Math.min(O.read.size, n)}/${n} steps`); }
   function paintRead() { O.el.querySelectorAll('.nv-step').forEach(d => d.classList.toggle('dtn-read', O.read.has(+d.dataset.step))); progress(); }
 
@@ -68,14 +69,23 @@ const DT_NOTES = (() => {
     const note = E?.notes?.get?.(opts.exam, opts.lesson, { lang: opts.lang });
     if (!note) return window.APP?.toast?.(T('या धड्याच्या नोट्स अजून तयार नाहीत', 'Notes for this lesson are not ready yet'), 'info');
     const el = document.createElement('div'); el.id = 'dtn'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true');
-    el.innerHTML = `<style>${E.notes.css}${CSS}</style><div class="dtn-top"><button type="button" class="dtn-x" id="dtn-close" aria-label="Close">←</button><b>📘 ${esc(opts.title || note.title)}</b><span class="dtn-prog"></span></div>
+    el.innerHTML = `<style>${E.notes.css}${CSS}</style><div class="dtn-top"><button type="button" class="dtn-x" id="dtn-close" aria-label="Close">←</button><b>📘 ${esc(opts.title || note.title)}</b><span class="dtn-prog"></span>${E.teach ? `<button type="button" class="dtn-teach">${T('▶ शिकवा', '▶ Teach')}</button>` : ''}</div>
       <div class="dtn-body">${E.notes.html(note, { lang: opts.lang })}</div>
-      <div class="dtn-foot"><button type="button" class="dtn-prac">${T('🎯 धड्याचा सराव (10)', '🎯 Lesson practice (10)')}</button><button type="button" class="dtn-test">${T('📝 टेस्ट 1', '📝 Test 1')}</button></div>`;
+      <div class="dtn-tbar" hidden></div><div class="dtn-foot"><button type="button" class="dtn-prac">${T('🎯 धड्याचा सराव (10)', '🎯 Lesson practice (10)')}</button><button type="button" class="dtn-test">${T('📝 टेस्ट 1', '📝 Test 1')}</button></div>`;
     document.body.appendChild(el);
     O = { el, opts, note, E, T, read: new Set((await readMap())[note.id] || []) };
     paintRead();
+    const teach = () => {
+      if (O.teach || !E.teach) return;
+      const tb = el.querySelector('.dtn-tbar'); tb.hidden = false; el.querySelector('.dtn-foot').hidden = true; el.querySelector('.dtn-teach').hidden = true;
+      O.teach = E.teach.start(el.querySelector('.dtn-body'), { lang: opts.lang, exam: opts.exam, subject: opts.subject, lesson: note.id, keys: E.notes.stepKeys(note), bar: tb, T,
+        onStep: async d => { if (!O || !d) return; O.read = await mark(note.id, +d.dataset.step); paintRead(); },
+        onEnd: () => { if (!O) return; el.querySelector('.dtn-foot').hidden = false; } });
+    };
+    if (opts.teach) setTimeout(teach, 300);
     el.addEventListener('click', async e => {
       if (e.target.closest('.dtn-x')) return close();
+      if (e.target.closest('.dtn-teach')) return teach();
       if (e.target.closest('.dtn-prac')) { close(); return opts.onPractice?.(null); }
       if (e.target.closest('.dtn-test')) { close(); return opts.onTest?.(); }
       const pr = e.target.closest('.nv-practice'); if (pr) { const k = (pr.dataset.keys || '').split(',').filter(Boolean); close(); return opts.onPractice?.(k[Math.floor(Math.random() * k.length)] || null); }

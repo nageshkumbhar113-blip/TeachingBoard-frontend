@@ -323,9 +323,10 @@ const DT_ENGINE = (() => {
     const id = `dt-${C.exam}-${C.lang}-rv-${Date.now().toString(36)}`;
     return saveQuiz(id, T(`🔁 उजळणी — ${qs.length} प्रश्न`, `🔁 Review — ${qs.length} questions`), T('उजळणी', 'Review'), qs, { kind: 'rv', by });
   }
-  function openNotes(sub, les) {
+  function openNotes(sub, les, teach) {
     if (!window.DT_NOTES) return;
-    DT_NOTES.open({ exam: C.exam, lang: C.en ? 'en' : 'mr', subject: sub, lesson: les, title: chName(les),
+    hush();
+    DT_NOTES.open({ exam: C.exam, lang: C.en ? 'en' : 'mr', subject: sub, lesson: les, title: chName(les), teach: !!teach,
       onPractice: key => (key ? startPaper(() => makeKind(sub, les, key, 0)) : startPaper(() => makeLessonPractice(sub, les))),
       onTest: () => start(sub, les, 1) });
   }
@@ -338,7 +339,7 @@ const DT_ENGINE = (() => {
     if (nr && !nr.done) UI.say(T(`📘 <b>${esc(chName(les))}</b> — आधी नोट्स पायरी-पायरीने वाचूया (${nr.read}/${nr.steps} झाल्या). प्रत्येक पायरीनंतर 3 छोटे प्रश्न.`, `📘 <b>${esc(chName(les))}</b> — first read the notes step by step (${nr.read}/${nr.steps} done). 3 short questions after each step.`));
     UI.say(pr.tries <= 0 ? T(`मग 🎯 धड्याचा सराव (10 प्रश्न, उकलीसह). ${GATE}% आले की टेस्ट उघडेल.`, `Then 🎯 lesson practice (10 questions, with solutions). At ${GATE}% the test opens.`)
       : T(`सरावात आतापर्यंत सर्वोत्तम ${Math.round(pr.best)}%. ${GATE}% आले की (किंवा ${GATE_TRIES} सरावांनंतर) टेस्ट उघडेल.`, `Best practice so far ${Math.round(pr.best)}%. The test opens at ${GATE}% (or after ${GATE_TRIES} practices).`));
-    UI.buttons([[T('📘 नोट्स उघडा', '📘 Open notes'), () => openNotes(sub, les)], [T('🎯 धड्याचा सराव (10)', '🎯 Lesson practice (10)'), () => startPaper(() => makeLessonPractice(sub, les))]]);
+    UI.buttons([[T('📘 नोट्स शिकवा', '📘 Teach me the notes'), () => openNotes(sub, les, true)], [T('🎯 धड्याचा सराव (10)', '🎯 Lesson practice (10)'), () => startPaper(() => makeLessonPractice(sub, les))]]);
     return false;
   }
   async function start(sub, les, no, level = 0) {
@@ -1109,7 +1110,7 @@ const DT_ENGINE = (() => {
     if (!t) return;
     if (k === 'maha') return t.ev ? window.WEEKLY?.start?.(t.ev) : openPlace('maha');
     if (k === 'resume') return UI.open(t.quiz);
-    if (k === 'lesson') return t.nl.notes ? openNotes(t.nl.subject, t.nl.lesson) : start(t.nl.subject, t.nl.lesson, t.nl.no);
+    if (k === 'lesson') return t.nl.notes ? openNotes(t.nl.subject, t.nl.lesson, true) : start(t.nl.subject, t.nl.lesson, t.nl.no);
     if (k === 'review') return startPaper(() => makeReview(t.due));
     if (k === 'kind') return startPaper(() => makeKind(t.d.subject, t.d.lesson, t.wk.key, Math.min(2, t.d.level || 0)));
     if (k === 'paper') return t.off ? (/✓/.test(t.sub) ? openPlace('paper') : ask('paper')) : startPaper(() => makePaper(t.day, t.i));

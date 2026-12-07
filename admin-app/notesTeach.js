@@ -1,0 +1,244 @@
+/* ════════════════════════════════════════
+   notesTeach.js — शिकवणारा teacher (owner 2026-12-07). Ships in the engine pack (fixes without a new AAB).
+   The teacher reads the notes page itself: the line being read turns yellow, the word being said is underlined,
+   the page scrolls along. At the end of each step: "आता तुम्ही करा" (one engine question) → right: शाब्बास →
+   wrong: the reason (the question's own solution) + one easier question of the same kind.
+   The voice, best first:
+     1. the sound pack (SOUND_DATA: one file per sentence, made once on the PC, word times inside) — kept on the phone
+     2. the phone's own voice (Capacitor TextToSpeech; Marathi, else Hindi) — numbers and signs said in Marathi words
+     3. the browser's voice (Admin / website) · 4. no voice: the yellow line moves at reading speed
+   API: ENGINE.teach.start(container, {lang, exam, subject, keys, bar, onStep, T}) → {stop, destroy}
+        ENGINE.teach.lines(container, lang) → every sentence the teacher says on this page (the PC sound tool uses it)
+        ENGINE.teach.key(lang, text) → the sentence's id in the sound pack
+════════════════════════════════════════ */
+(function (root) {
+  'use strict';
+  const E = root.ENGINE; if (!E || typeof document === 'undefined') return;
+
+  // ---------- what the teacher says for a written word ----------
+  const MR = 'शून्य एक दोन तीन चार पाच सहा सात आठ नऊ दहा अकरा बारा तेरा चौदा पंधरा सोळा सतरा अठरा एकोणीस वीस एकवीस बावीस तेवीस चोवीस पंचवीस सव्वीस सत्तावीस अठ्ठावीस एकोणतीस तीस एकतीस बत्तीस तेहेतीस चौतीस पस्तीस छत्तीस सदतीस अडतीस एकोणचाळीस चाळीस एक्केचाळीस बेचाळीस त्रेचाळीस चव्वेचाळीस पंचेचाळीस सेहेचाळीस सत्तेचाळीस अठ्ठेचाळीस एकोणपन्नास पन्नास एक्कावन्न बावन्न त्रेपन्न चोपन्न पंचावन्न छप्पन्न सत्तावन्न अठ्ठावन्न एकोणसाठ साठ एकसष्ट बासष्ट त्रेसष्ट चौसष्ट पासष्ट सहासष्ट सदुसष्ट अडुसष्ट एकोणसत्तर सत्तर एकाहत्तर बाहत्तर त्र्याहत्तर चौऱ्याहत्तर पंचाहत्तर शहात्तर सत्याहत्तर अठ्ठ्याहत्तर एकोणऐंशी ऐंशी एक्याऐंशी ब्याऐंशी त्र्याऐंशी चौऱ्याऐंशी पंच्याऐंशी शहाऐंशी सत्त्याऐंशी अठ्ठ्याऐंशी एकोणनव्वद नव्वद एक्याण्णव ब्याण्णव त्र्याण्णव चौऱ्याण्णव पंचाण्णव शहाण्णव सत्त्याण्णव अठ्ठ्याण्णव नव्व्याण्णव'.split(' ');
+  function mrInt(n) {
+    if (n < 100) return MR[n];
+    if (n === 100) return 'शंभर';
+    if (n < 1000) { const h = Math.floor(n / 100), r = n % 100; return (h === 1 ? 'एकशे' : MR[h] + 'शे') + (r ? ' ' + MR[r] : ''); }
+    if (n < 100000) { const t = Math.floor(n / 1000), r = n % 1000; return mrInt(t) + ' हजार' + (r ? ' ' + mrInt(r) : ''); }
+    if (n < 10000000) { const l = Math.floor(n / 100000), r = n % 100000; return mrInt(l) + ' लाख' + (r ? ' ' + mrInt(r) : ''); }
+    return String(n);
+  }
+  const mrNum = s => { s = String(s).replace(/,/g, ''); const [a, b] = s.split('.'); return mrInt(+a) + (b ? ' पूर्णांक ' + b.split('').map(d => MR[+d]).join(' ') : ''); };
+  const FRAC = { mr: { '½': 'अर्धा', '¼': 'एक चतुर्थांश', '¾': 'तीन चतुर्थांश', '⅓': 'एक तृतीयांश', '⅔': 'दोन तृतीयांश', '⅕': 'एक पंचमांश', '⅛': 'एक अष्टमांश' },
+    en: { '½': 'one half', '¼': 'one quarter', '¾': 'three quarters', '⅓': 'one third', '⅔': 'two thirds', '⅕': 'one fifth', '⅛': 'one eighth' } };
+  const SYM = { mr: { '%': ' टक्के', '÷': ' भागिले ', '×': ' गुणिले ', '−': ' वजा ', '+': ' अधिक ', '=': ' बरोबर ', '₹': ' रुपये ', '°': ' अंश', '√': ' वर्गमूळ ' },
+    en: { '%': ' percent', '÷': ' divided by ', '×': ' times ', '−': ' minus ', '+': ' plus ', '=': ' equals ', '₹': ' rupees ', '°': ' degrees', '√': ' root ' } };
+  function sayWord(w, lang) {
+    let t = String(w).replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}⭐✅✓✗⚡⚠]/gu, '').replace(/[()"“”'‘’…\[\]{}|*]/g, ' ');
+    if (!t.trim()) return '';
+    t = t.replace(/(\d+)\s*\/\s*(\d+)/g, (m, a, b) => (lang === 'mr' ? ` ${mrNum(a)} छेद ${mrNum(b)} ` : ` ${a} over ${b} `));
+    t = t.replace(/(\d)([½¼¾⅓⅔⅕⅛])/g, (m, d, f) => d + (lang === 'mr' ? ' पूर्णांक ' : ' and ') + f).replace(/[½¼¾⅓⅔⅕⅛]/g, f => ' ' + FRAC[lang][f] + ' ');
+    t = t.replace(/[%÷×−+=₹°√]/g, c => SYM[lang][c]).replace(/[→←↔·:;]/g, ', ').replace(/-(?=\d)/g, lang === 'mr' ? ' वजा ' : ' minus ');
+    if (lang === 'mr') t = t.replace(/\d[\d,]*(\.\d+)?/g, mrNum);
+    return t.replace(/\s+/g, ' ').trim();
+  }
+  // a line → its words (spans .w on the page) and the text said, with where each word starts in that text
+  function wrap(el) {
+    if (el.dataset.ntw) return;
+    el.dataset.ntw = '1';
+    const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = [];
+    while (tw.nextNode()) nodes.push(tw.currentNode);
+    nodes.forEach(t => {
+      if (!t.textContent.trim() || t.parentElement.closest('button,.nt-opts')) return;
+      const f = document.createDocumentFragment();
+      t.textContent.split(/(\s+)/).forEach(s => { if (!s) return; if (/^\s+$/.test(s)) f.appendChild(document.createTextNode(s)); else { const sp = document.createElement('span'); sp.className = 'w'; sp.textContent = s; f.appendChild(sp); } });
+      t.replaceWith(f);
+    });
+  }
+  function plan(el, lang) {
+    wrap(el);
+    const words = [...el.querySelectorAll('.w')];
+    if (el.dataset.say) return { words, text: sayWord(el.dataset.say, lang).replace(/\s+/g, ' '), starts: null };
+    let text = '', starts = [];
+    words.forEach(w => { const s = w.closest('.nv-yr') ? '' : sayWord(w.textContent, lang); starts.push(s ? text.length + (text ? 1 : 0) : -1); if (s) text += (text ? ' ' : '') + s; });
+    return { words, text, starts };
+  }
+  const key = (lang, text) => { let h = 0x811c9dc5; const s = lang + '|' + text; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(16).padStart(8, '0') + s.length.toString(36); };
+
+  // ---------- the sound pack (files made once on the PC; the phone keeps what it has used) ----------
+  const SITE = (root.ENGINE_SITE || 'https://nkseduorbit.in').replace(/\/$/, '');
+  const SD = () => root.SOUND_DATA || null;
+  const CACHE = 'nks-sound-v1';
+  function soundOf(lang, text) { const d = SD(); const r = d && d.lines && d.lines[key(lang, text)]; return r ? { file: r[0], times: r[1] || [] } : null; }
+  async function fileUrl(file) {
+    const url = `${SITE}/engine/sound/${file}`;
+    try { const c = await caches.open(CACHE); let res = await c.match(url); if (!res) { res = await fetch(url); if (!res.ok) return null; await c.put(url, res.clone()); } return URL.createObjectURL(await res.blob()); }
+    catch { return navigator.onLine === false ? null : url; }
+  }
+  // keep the last 12 lessons' sounds on the phone ("recipe"); older ones are removed
+  async function remember(lessonId, files) {
+    try {
+      const c = await caches.open(CACHE), idxUrl = `${SITE}/engine/sound/_index`;
+      const idx = (await (await c.match(idxUrl))?.json().catch(() => null)) || {};
+      idx[lessonId] = { at: Date.now(), files }; const keep = Object.entries(idx).sort((a, b) => b[1].at - a[1].at).slice(0, 12);
+      const kept = new Set(keep.flatMap(([, v]) => v.files)), now = Object.fromEntries(keep);
+      for (const [id, v] of Object.entries(idx)) if (!now[id]) for (const f of v.files) if (!kept.has(f)) await c.delete(`${SITE}/engine/sound/${f}`);
+      await c.put(idxUrl, new Response(JSON.stringify(now)));
+    } catch { /* no storage: files just stream */ }
+  }
+
+  // ---------- the phone's voice ----------
+  const NT = () => (root.Capacitor?.isNativePlatform?.() ? root.Capacitor?.Plugins?.TextToSpeech : null);
+  const langPick = {};
+  async function nativeLang(lang) {
+    if (langPick[lang]) return langPick[lang];
+    for (const l of lang === 'en' ? ['en-IN', 'en-US'] : ['mr-IN', 'hi-IN']) { try { if ((await NT().isLanguageSupported({ lang: l }))?.supported) return (langPick[lang] = l); } catch { /* next */ } }
+    return (langPick[lang] = lang === 'en' ? 'en-US' : 'hi-IN');
+  }
+  let rangeCb = null, rangeHooked = false;
+  function hookRange() { if (rangeHooked || !NT()?.addListener) return; rangeHooked = true; try { NT().addListener('onRangeStart', i => rangeCb && rangeCb(i.start)); } catch { /* old plugin */ } }
+  const webVoice = lang => { try { const v = speechSynthesis.getVoices() || []; for (const rx of lang === 'en' ? [/^en-IN/i, /^en/i] : [/^mr/i, /^hi/i]) { const x = v.find(y => rx.test(y.lang)); if (x) return x; } } catch { /* none */ } return null; };
+
+  // ---------- the teacher ----------
+  function start(box, o) {
+    const lang = o.lang === 'en' ? 'en' : 'mr', T = o.T || ((mr, en) => (lang === 'en' ? en : mr));
+    let cur = null, run = 0, playing = false, waiting = null, stopNow = null, rate = 1, voice = true;
+    const units = () => [...box.querySelectorAll('[data-l]')].filter(el => { const d = el.closest('details.nv-step'); return !(d && d.hasAttribute('data-nt') && !el.closest('summary')) && !el.closest('details.nv-pyq') && el.textContent.trim(); });
+    const nextOf = el => { const l = units(); return l[l.indexOf(el) + 1] || null; };
+    const prevOf = el => { const l = units(); return l[Math.max(0, l.indexOf(el) - 1)] || null; };
+    // "आता तुम्ही करा" places: the end of every step the teacher reads
+    box.querySelectorAll('details.nv-step:not([data-nt]) .nv-sb').forEach(sb => { if (sb.querySelector(':scope > .nt-ask')) return; const a = document.createElement('div'); a.className = 'nt-ask'; a.hidden = true; const done = sb.querySelector(':scope > .nv-done'); sb.insertBefore(a, done); });
+
+    function focus(el) {
+      box.querySelectorAll('.nt-hl').forEach(x => x.classList.remove('nt-hl'));
+      if (!el) return; const d = el.closest('details'); if (d && !d.open) d.open = true;
+      el.hidden = false; const ak = el.closest('.nt-ask'); if (ak) ak.hidden = false; el.classList.add('nt-hl');
+      try { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch { el.scrollIntoView(); }
+    }
+    function say(el) {
+      return new Promise(res => {
+        const p = plan(el, lang), words = p.words, text = p.text;
+        let done = false, raf = 0, guard = 0, ranged = false; const t0 = performance.now(), dur = Math.max(800, text.length * (lang === 'mr' ? 75 : 60) / rate);
+        const mark = i => words.forEach((w, j) => w.classList.toggle('on', j === i));
+        const byChar = c => { if (!p.starts) return mark(Math.min(words.length - 1, Math.floor(c / Math.max(1, text.length) * words.length))); let i = 0; p.starts.forEach((s, j) => { if (s >= 0 && s <= c) i = j; }); mark(i); };
+        const finish = () => { if (done) return; done = true; cancelAnimationFrame(raf); clearTimeout(guard); rangeCb = null; mark(-1); stopNow = null; res(); };
+        const tick = timed => { const f = (performance.now() - t0) / dur; if (!ranged) byChar(f * text.length); if (timed && f >= 1) return finish(); raf = requestAnimationFrame(() => tick(timed)); };
+        stopNow = () => { try { NT()?.stop(); } catch {} try { root.speechSynthesis?.cancel(); } catch {} if (aud) { aud.pause(); } finish(); };
+        let aud = null;
+        if (!text) return finish();
+        const snd = voice && soundOf(lang, text);
+        (async () => {
+          if (snd) {   // 1. the sound pack
+            const url = await fileUrl(snd.file);
+            if (url && !done) {
+              aud = new Audio(url); aud.playbackRate = rate; aud.onended = aud.onerror = finish;
+              const follow = () => { if (done) return; const ms = aud.currentTime * 1000; let i = -1; snd.times.forEach((t, j) => { if (t <= ms) i = j; }); if (snd.times.length) { const ws = p.starts ? p.starts.map((s, j) => [s, j]).filter(x => x[0] >= 0).map(x => x[1]) : null; mark(ws ? ws[Math.min(ws.length - 1, Math.max(0, i))] : Math.min(words.length - 1, Math.max(0, i))); } else byChar(aud.duration ? ms / (aud.duration * 1000) * text.length : 0); raf = requestAnimationFrame(follow); };
+              try { await aud.play(); follow(); guard = setTimeout(finish, dur * 3 + 5000); return; } catch { aud = null; }
+            }
+          }
+          if (voice && NT()) {   // 2. the phone's voice
+            hookRange(); rangeCb = c => { ranged = true; byChar(c); };
+            tick(false); guard = setTimeout(finish, dur * 3 + 5000);
+            try { await NT().speak({ text, lang: await nativeLang(lang), rate: 0.95 * rate, pitch: 1.05, volume: 1, queueStrategy: 0 }); } catch { /* stopped */ }
+            return finish();
+          }
+          const wv = voice && root.speechSynthesis && webVoice(lang);
+          if (wv) {   // 3. the browser's voice
+            try {
+              speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.voice = wv; u.lang = wv.lang; u.rate = rate;
+              u.onboundary = e => { if (e.name && e.name !== 'word') return; ranged = true; byChar(e.charIndex); }; u.onend = u.onerror = finish;
+              speechSynthesis.speak(u); tick(false); guard = setTimeout(finish, dur * 3 + 5000); return;
+            } catch { /* fall through */ }
+          }
+          tick(true);   // 4. no voice: reading speed
+        })();
+      });
+    }
+
+    // ---------- "आता तुम्ही करा" ----------
+    const line = (cls, html) => { const p = document.createElement('p'); p.className = cls; p.dataset.l = ''; p.innerHTML = html; return p; };
+    const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    async function oneQ(keyList, avoid, first) {
+      for (let i = 0; i < 8; i++) {
+        const k = first && i < 3 ? first : keyList[Math.floor(Math.random() * keyList.length)];
+        const got = await E.kindPractice({ exam: o.exam, subject: o.subject, key: k, level: 0, lang, count: 1 }).catch(() => []);
+        const q = got && got[0]; if (q && q.question !== avoid && Object.values(q.options || {}).every(Boolean)) return { q, k };
+      }
+      return null;
+    }
+    async function ask(slot, easy, keyList, avoid, first) {
+      const got = await oneQ(keyList, avoid, first); if (!got) return null;
+      const { q } = got, wrapEl = document.createElement('div');
+      if (!easy) wrapEl.appendChild(line('nv-say', T('आता तुम्ही करा.', 'Now you try.')));
+      wrapEl.appendChild(line('nt-q', (easy ? T('सोप्या प्रश्नाने पुन्हा करू: ', 'An easier one first: ') : '') + esc(q.question)));
+      const opts = document.createElement('div'); opts.className = 'nt-opts';
+      opts.innerHTML = ['A', 'B', 'C', 'D'].map(k => `<button type="button" data-k="${k}">${k}) ${esc(q.options[k])}</button>`).join('');
+      const fb = document.createElement('div');
+      wrapEl.appendChild(opts); wrapEl.appendChild(fb); slot.appendChild(wrapEl);
+      const qEl = wrapEl.querySelector('.nt-q'); qEl.dataset.wait = '1'; if (/^⭐/.test(q.question)) qEl.dataset.say = (easy ? T('सोप्या प्रश्नाने पुन्हा करू: ', 'An easier one first: ') : '') + q.question.split(String.fromCharCode(10)).slice(1).join(' ');
+      opts.onclick = async e => {
+        const b = e.target.closest('button'); if (!b || qEl.dataset.done) return; qEl.dataset.done = '1';
+        const ok = b.dataset.k === q.answer; opts.querySelectorAll('button').forEach(x => { x.disabled = true; if (x.dataset.k === q.answer) x.classList.add('ok'); }); if (!ok) b.classList.add('no');
+        if (ok) fb.appendChild(line('nv-say', T('शाब्बास! बरोबर उत्तर.', 'Well done! That is right.')));
+        else {
+          fb.appendChild(line('nv-say', T(`चुकले, काही हरकत नाही. बरोबर उत्तर ${q.answer}: `, `Wrong, no problem. The right answer is ${q.answer}: `) + esc(q.options[q.answer])));
+          String(q.explanation || '').split('\n').map(x => x.trim()).filter(x => x && !/^(उत्तर|Answer)\s*:/.test(x)).slice(0, 8)
+            .forEach(x => fb.appendChild(line('', esc(x).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>'))));
+          if (!easy) { const s2 = document.createElement('div'); fb.appendChild(s2); await ask(s2, true, keyList, q.question, got.k); }
+        }
+        answered(qEl);
+      };
+      return wrapEl.firstChild;
+    }
+
+    async function play(from) {
+      const my = ++run; playing = true; ui();
+      let el = from || cur || units()[0];
+      while (el && my === run) {
+        cur = el; focus(el);
+        await say(el);
+        if (my !== run) return;
+        if (el.dataset.wait && !el.dataset.done) { await new Promise(r => (waiting = r)); waiting = null; if (my !== run) return; }
+        let n = nextOf(el);
+        const step = el.closest('details.nv-step');
+        if (step && (!n || n.closest('details.nv-step') !== step)) {   // leaving a step: "आता तुम्ही करा", then the step counts as read
+          const slot = step.querySelector('.nt-ask');
+          if (slot && !slot.dataset.asked && (o.keys || []).length) { slot.dataset.asked = '1'; const first = await ask(slot, false, o.keys); if (my !== run) return; if (first) { el = first; continue; } }
+          o.onStep && o.onStep(step);
+        }
+        el = n;
+      }
+      if (my === run) { playing = false; focus(null); ui(); o.onEnd && o.onEnd(); }
+    }
+    function stop() { run++; playing = false; if (stopNow) stopNow(); if (waiting) { const w = waiting; waiting = null; w(); } ui(); }
+    function answered(qEl) { if (waiting && cur === qEl) waiting(); else { stop(); play(nextOf(qEl)); } }
+
+    // ---------- the bar ----------
+    const bar = document.createElement('div'); bar.className = 'nt-bar'; bar.setAttribute('role', 'toolbar');
+    bar.innerHTML = `<button type="button" class="nt-prev" aria-label="${T('मागचे वाक्य', 'Previous line')}">⏮</button><button type="button" class="nt-pp" aria-label="${T('चालू / थांबवा', 'Play / pause')}">▶</button><button type="button" class="nt-next" aria-label="${T('पुढचे वाक्य', 'Next line')}">⏭</button><button type="button" class="nt-slow" aria-label="${T('हळू', 'Slower')}">🐢</button><span class="nt-rate">1×</span><button type="button" class="nt-fast" aria-label="${T('जलद', 'Faster')}">🐇</button><button type="button" class="nt-voice" aria-label="${T('आवाज', 'Voice')}">🔊</button>`;
+    function ui() { bar.querySelector('.nt-pp').textContent = playing ? '⏸' : '▶'; bar.querySelector('.nt-rate').textContent = rate + '×'; bar.querySelector('.nt-voice').textContent = voice ? '🔊' : '🔇'; }
+    bar.onclick = e => {
+      const b = e.target.closest('button'); if (!b) return;
+      if (b.classList.contains('nt-pp')) return playing ? stop() : play(cur);
+      if (b.classList.contains('nt-next')) { const n = nextOf(cur || units()[0]); stop(); return n && play(n); }
+      if (b.classList.contains('nt-prev')) { const p = prevOf(cur || units()[0]); stop(); return play(p); }
+      if (b.classList.contains('nt-slow')) { rate = Math.max(0.6, Math.round((rate - 0.2) * 10) / 10); return ui(); }
+      if (b.classList.contains('nt-fast')) { rate = Math.min(1.6, Math.round((rate + 0.2) * 10) / 10); return ui(); }
+      if (b.classList.contains('nt-voice')) { voice = !voice; if (!voice && stopNow) { stop(); play(cur); } return ui(); }
+    };
+    if (o.bar) o.bar.appendChild(bar);
+    // tap a line → read from there
+    const onTap = e => { if (e.target.closest('button,summary .nv-sn,.nt-opts')) return; const el = e.target.closest('[data-l]'); if (!el || !box.contains(el) || !units().includes(el)) return; stop(); play(el); };
+    box.addEventListener('click', onTap);
+    // the lesson's sounds come down in the background and stay on the phone
+    if (SD() && o.lesson) { const files = []; units().forEach(el => { const s = soundOf(lang, plan(el, lang).text); if (s) files.push(s.file); }); remember(o.lesson, files).then(async () => { for (const f of files) { if (!playing) await fileUrl(f).then(u => u && u.startsWith('blob:') && URL.revokeObjectURL(u)); } }); }
+    ui(); play(units()[0]);
+    return { stop, destroy() { stop(); box.removeEventListener('click', onTap); bar.remove(); box.querySelectorAll('.nt-hl').forEach(x => x.classList.remove('nt-hl')); }, playing: () => playing };
+  }
+
+  // every sentence the teacher says on a page (for the PC sound tool; the "तुम्ही करा" questions change, so not these)
+  function lines(box, lang) { lang = lang === 'en' ? 'en' : 'mr'; return [...box.querySelectorAll('[data-l]')].filter(el => { const d = el.closest('details.nv-step'); return !(d && d.hasAttribute('data-nt') && !el.closest('summary')) && !el.closest('details.nv-pyq'); }).map(el => plan(el, lang).text).filter(Boolean); }
+
+  // the same, with where each said word starts (the sound tool turns the voice's word times into these)
+  function lineInfo(box, lang) { lang = lang === 'en' ? 'en' : 'mr'; return [...box.querySelectorAll('[data-l]')].filter(el => { const d = el.closest('details.nv-step'); return !(d && d.hasAttribute('data-nt') && !el.closest('summary')) && !el.closest('details.nv-pyq'); }).map(el => { const p = plan(el, lang); const offs = p.starts ? p.starts.filter(x => x >= 0) : p.text.split(' ').reduce((a, w, i, arr) => (a.push(i ? a[i - 1] + arr[i - 1].length + 1 : 0), a), []); return { text: p.text, offs }; }).filter(x => x.text); }
+  // sentences the teacher says on every page (said once, kept for all lessons)
+  const COMMON = { mr: ['आता तुम्ही करा.', 'शाब्बास! बरोबर उत्तर.'], en: ['Now you try.', 'Well done! That is right.'] };
+  E.teach = { start, lines, lineInfo, key, sayWord, COMMON };
+})(typeof window !== 'undefined' ? window : globalThis);

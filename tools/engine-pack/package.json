@@ -1,1 +1,1 @@
-{"name":"engine-pack-tools","private":true,"dependencies":{"terser":"^5.31.6"}}
+{"name":"engine-pack-tools","private":true,"dependencies":{"microsoft-cognitiveservices-speech-sdk":"^1.41.0","terser":"^5.31.6"}}
