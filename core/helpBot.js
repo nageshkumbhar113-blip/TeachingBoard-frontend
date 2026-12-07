@@ -93,6 +93,24 @@ const HELP_DEFAULTS = [
       q: 'Notification येत नाहीत', a: 'Phone च्या Settings → Apps → Nks EduOrbit → Notifications चालू करा.',
       q_en: 'I do not get notifications', a_en: 'Turn them on in the phone\'s Settings → Apps → Nks EduOrbit → Notifications.' },
   ] },
+  // 🎓 the courses, the notes teacher, voice and सेमी (owner 2026-12-07) — 'always': shown even when the Admin saved an older copy without it
+  { id: 'courses', icon: '🎓', title: 'Courses व Digital Teacher', title_en: 'Courses and the Digital Teacher', always: true, items: [
+    { id: 'list',
+      q: 'कोणते courses आहेत?', a: '4थी व 7वी शिष्यवृत्ती (मराठी, सेमी इंग्रजी, English माध्यम) आणि MAHATET: पेपर 1 (1ली–5वी), पेपर 2 गणित-विज्ञान व पेपर 2 सामाजिक शास्त्रे (6वी–8वी) — मराठी व English माध्यम. Register करताना आपला course निवडा.',
+      q_en: 'Which courses are there?', a_en: '4th and 7th Scholarship (Marathi, Semi-English, English medium) and MAHATET: Paper 1 (Classes 1–5), Paper 2 Maths-Science and Paper 2 Social Science (Classes 6–8) — Marathi and English medium. Choose your course while registering.' },
+    { id: 'tet',
+      q: 'MAHATET course मध्ये काय मिळते?', a: 'प्रत्येक धड्याच्या नोट्स (Digital Teacher वाचून दाखवतो), धड्याच्या Test 1–4, हवे तितके नवे प्रश्न, मागील वर्षांचे खरे प्रश्न उत्तरांसह आणि रोज 150 प्रश्नांचा पेपरसारखा सराव (75 + 75).',
+      q_en: 'What does the MAHATET course give?', a_en: 'Notes for every lesson (the Digital Teacher reads them out), Test 1–4 of each lesson, as many new questions as you like, real past questions with answers and a daily 150-question practice like the paper (75 + 75).' },
+    { id: 'teach',
+      q: 'नोट्स वाचून कोण शिकवतो?', a: 'धड्याच्या नोट्समध्ये "▶ शिकवा" दाबा. Digital Teacher नोट्स वाचतो, वाचलेली ओळ पिवळी होते, शेवटी "आता तुम्ही करा" प्रश्न विचारतो. ⟲ दाबल्यास पुन्हा सुरुवातीपासून.',
+      q_en: 'Who teaches from the notes?', a_en: 'In a lesson\'s notes tap "▶ Teach". The Digital Teacher reads the notes, the line being read turns yellow, and at the end it asks a "Now you try" question. ⟲ starts again from the top.' },
+    { id: 'voice',
+      q: 'शिक्षकाचा आवाज येत नाही', a: 'Internet चालू असल्यास Google चा मराठी आवाज आपोआप येतो. नाही आला तर app जे बटण दाखवते ते दाबा: Google आवाज app install / मराठी आवाज download / निवडा. English माध्यमासाठी English (India) निवडा. Phone चा आवाज (volume) वाढवा.',
+      q_en: 'The teacher\'s voice does not come', a_en: 'With the internet on, Google\'s voice comes by itself. If not, tap the button the app shows: install Google voice / download the voice / choose it. For English medium choose English (India). Turn the phone\'s volume up.' },
+    { id: 'semi',
+      q: 'सेमी इंग्रजी: गणित English मध्ये हवे', a: 'Digital Teacher मध्ये "धडा निवडा" दाबल्यावर विचारले जाते — गणित / बुद्धिमत्ता निवडा. निवडलेल्या विषयाचे प्रश्न English मध्ये (खाली मराठी), नोट्स व शिक्षक English मध्ये. "🌐 … (बदला)" ने कधीही बदलता येते.',
+      q_en: 'Semi-English: I want maths in English', a_en: 'In the Digital Teacher, "Choose a lesson" asks which subjects in English — pick Maths / Intelligence. Their questions come in English (Marathi below), notes and the teacher in English. Change it any time with "🌐 … (change)".' },
+  ] },
   { id: 'weekly', icon: '🏆', title: 'महा-Test / Free test', title_en: 'Maha-Test / Free test', items: [
     { id: 'what',
       q: 'महा-Test म्हणजे काय?', a: 'दर आठवड्याला ठराविक वेळी सगळ्या class चा free test. Result वेळी rank list आणि Top 10 Home वर दिसतात.',
@@ -265,7 +283,7 @@ const HELP_BOT = (() => {
   // the admin's own FAQ copy may be older than the "new phone" item — it is always offered
   const MOVE_ITEM = HELP_DEFAULTS[0].items.find(i => i.action === 'move');
   const sections = () => {
-    const all = (_faq || HELP_DEFAULTS).map(s => s.id !== 'login' || s.items.some(i => i.action === 'move') ? s
+    const all = [...(_faq || HELP_DEFAULTS), ...(_faq ? HELP_DEFAULTS.filter(d => d.always && !_faq.some(x => x.id === d.id)) : [])].map(s => s.id !== 'login' || s.items.some(i => i.action === 'move') ? s
       : { ...s, items: [s.items[0], MOVE_ITEM, ...s.items.slice(1)].filter(Boolean) });
     // the shop panel only needs the login part
     return _opts.role === 'shop' ? all.filter(s => s.id === 'login').map(s => ({ ...s, items: s.items.filter(i => i.action === 'request_teacher') })) : all;
