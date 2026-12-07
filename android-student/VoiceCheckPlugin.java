@@ -48,7 +48,9 @@ public class VoiceCheckPlugin extends Plugin {
                 boolean inst = false;
                 Set<Voice> vs = g[0].getVoices();
                 if (vs != null) for (Voice v : vs) {
+                  // English medium: English (India) itself, not any English voice; Marathi: any Marathi voice
                   if (v.getLocale() == null || !v.getLocale().getLanguage().equals(loc.getLanguage())) continue;
+                  if (!loc.getCountry().isEmpty() && !"mr".equals(loc.getLanguage()) && !loc.getCountry().equals(v.getLocale().getCountry())) continue;
                   Set<String> f = v.getFeatures();
                   if (!v.isNetworkConnectionRequired() && (f == null || !f.contains(TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED))) inst = true;
                 }

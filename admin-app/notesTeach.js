@@ -115,7 +115,7 @@
     const tag = lang === 'en' ? 'en-IN' : 'mr-IN';
     if (VC()) { try { const st = await VC().status({ lang: tag }); return { store: !st.google, engine: !!st.google && !!st.engine && st.engine !== G, data: !st.installed }; } catch { /* below */ } }
     const tts = NT(); if (!tts) return { store: false, engine: false, data: false };
-    for (const l of lang === 'en' ? ['en-IN', 'en-US'] : ['mr-IN']) { try { if ((await tts.isLanguageSupported({ lang: l }))?.supported) return { store: false, engine: false, data: false }; } catch { /* next */ } }
+    for (const l of lang === 'en' ? ['en-IN'] : ['mr-IN']) { try { if ((await tts.isLanguageSupported({ lang: l }))?.supported) return { store: false, engine: false, data: false }; } catch { /* next */ } }
     return { store: false, engine: false, data: true };
   }
   let vReady = true;
@@ -128,7 +128,7 @@
     const c = document.createElement('div'); c.className = 'nt-vcard';
     const step = (n, ok, title, how, btn, cls) => '<div class="nt-vs' + (ok ? ' ok' : '') + '"><b>' + (ok ? '✅' : n) + ' ' + title + '</b>' + (ok ? '' : '<p>' + how + '</p><button type="button" class="' + cls + '">' + btn + '</button>') + '</div>';
     const paint = () => {
-      c.innerHTML = '<b>' + T('🔊 शिक्षकाचा मराठी आवाज सुरू करूया (एकदाच, 2 मिनिटे)', '🔊 Set up the teacher\'s English voice (once, 2 minutes)') + '</b>' +
+      c.innerHTML = '<b>' + T('🔊 शिक्षकाचा मराठी आवाज सुरू करूया (एकदाच, 2 मिनिटे)', '🔊 Set up the teacher\'s English (India) voice (once, 2 minutes)') + '</b>' +
         step('①', !st.store, T('Google चा आवाज app', 'Google voice app'), T('Play Store उघडेल — "Install" किंवा "Update" दाबा, मग इथे परत या.', 'Play Store opens — tap "Install" or "Update", then come back.'), T('📲 Play Store उघडा', '📲 Open Play Store'), 'nt-vstore') +
         step('②', !st.engine, T('फोनचा आवाज: Google निवडा', 'Choose Google as the phone\'s voice'), T('उघडलेल्या पानावर "Preferred engine" दाबा → "Speech Recognition and Synthesis from Google" निवडा, मग परत या.', 'On the page that opens tap "Preferred engine" → choose "Speech Recognition and Synthesis from Google", then come back.'), T('⚙️ आवाजाची settings उघडा', '⚙️ Open voice settings'), 'nt-veng') +
         step('③', !st.data, T('मराठी आवाज download करा (सुमारे 21 MB)', 'Download the English (India) voice'), T('उघडलेल्या यादीत "Marathi (India)" समोरचे ⬇️ दाबा. download झाल्यावर परत या — मग internet शिवायही मराठीत शिकवेन.', 'In the list tap ⬇️ next to "English (India)". Come back when it is done.'), T('⬇️ मराठी आवाज download करा', '⬇️ Download the voice'), 'nt-vget') +
