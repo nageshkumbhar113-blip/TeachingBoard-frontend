@@ -36,7 +36,7 @@
     t = t.replace(/(\d+)\s*\/\s*(\d+)/g, (m, a, b) => (lang === 'mr' ? ` ${mrNum(a)} छेद ${mrNum(b)} ` : ` ${a} over ${b} `));
     t = t.replace(/(\d)([½¼¾⅓⅔⅕⅛])/g, (m, d, f) => d + (lang === 'mr' ? ' पूर्णांक ' : ' and ') + f).replace(/[½¼¾⅓⅔⅕⅛]/g, f => ' ' + FRAC[lang][f] + ' ');
     t = t.replace(/[%÷×−+=₹°√]/g, c => SYM[lang][c]).replace(/[→←↔·:;]/g, ', ').replace(/-(?=\d)/g, lang === 'mr' ? ' वजा ' : ' minus ');
-    if (lang === 'mr') t = t.replace(/\d[\d,]*(\.\d+)?/g, mrNum);
+    if (lang === 'mr') t = t.replace(/^of$/i, 'चे').replace(/\d[\d,]*(\.\d+)?/g, mrNum);
     return t.replace(/\s+/g, ' ').trim();
   }
   // a line → its words (spans .w on the page) and the text said, with where each word starts in that text
@@ -55,14 +55,14 @@
   function plan(el, lang) {
     wrap(el);
     const words = [...el.querySelectorAll('.w')];
-    if (el.dataset.say) return { words, text: sayWord(el.dataset.say, lang).replace(/\s+/g, ' '), starts: null };
+    if (el.dataset.say) return { words, text: sayWord(el.dataset.say, lang).replace(/\s+/g, ' ').replace(/\s+([.,?!])/g, '$1'), starts: null };
     let text = '', starts = [], cell = null;
     const heads = el.tagName === 'TR' ? [...(el.closest('table')?.querySelectorAll('thead th') || [])].map(th => th.textContent.trim()) : [];
-    const stop = () => { text = text.replace(/[s,]+$/, ''); if (text && !/[.?!।:]$/.test(text)) text += '.'; };
+    const stop = () => { text = text.replace(/[\s,]+$/, ''); if (text && !/[.?!।:]$/.test(text)) text += '.'; };
     words.forEach(w => {
       const td = w.closest('td,th');
       if (el.tagName === 'TR' && td !== cell) {   // a new cell: close the last one, say the column's name before it
-        if (cell) { stop(); const h = heads[[...el.children].indexOf(td)]; if (h) text += (text ? ' ' : '') + sayWord(h, lang) + ':'; }
+        if (cell) { stop(); const h = String(heads[[...el.children].indexOf(td)] || '').split('/')[0].trim(); if (h) text += (text ? ' ' : '') + sayWord(h, lang) + ':'; }
         cell = td;
       }
       const s = w.closest('.nv-yr') ? '' : sayWord(w.textContent, lang), glue = /^[,.]/.test(s) || !text ? '' : ' '; starts.push(s ? text.length + glue.length : -1); if (s) text += glue + s;
@@ -119,11 +119,12 @@
     return { store: false, engine: false, data: true };
   }
   let vReady = true;
-  async function voiceCard(box, lang, T, force) {
-    if (!NT()) return;
+  // returns 'ready' (voice is fine) · 'skip' (not fine, but the family said "नंतर" lately) · 'card' (card shown; onDone('ready'|'later') follows)
+  async function voiceCard(box, lang, T, force, onDone) {
+    if (!NT()) return 'ready';
     let st = await voiceState(lang); vReady = !(st.store || st.engine || st.data);
-    if (vReady) return;
-    if (!force) { let later = 0; try { later = +localStorage.getItem('nt_voice_later') || 0; } catch { /* none */ } if (Date.now() - later < 3 * 864e5) return; }
+    if (vReady) return 'ready';
+    if (!force) { let later = 0; try { later = +localStorage.getItem('nt_voice_later') || 0; } catch { /* none */ } if (Date.now() - later < 3 * 864e5) return 'skip'; }
     box.querySelector('.nt-vcard')?.remove();
     const c = document.createElement('div'); c.className = 'nt-vcard';
     const step = (n, ok, title, how, btn, cls) => '<div class="nt-vs' + (ok ? ' ok' : '') + '"><b>' + (ok ? '✅' : n) + ' ' + title + '</b>' + (ok ? '' : '<p>' + how + '</p><button type="button" class="' + cls + '">' + btn + '</button>') + '</div>';
@@ -135,12 +136,12 @@
         '<div class="nt-vrow"><button type="button" class="nt-vtry">' + T('🔊 ऐकून पाहा', '🔊 Try the voice') + '</button><button type="button" class="nt-vlater">' + T('नंतर', 'Later') + '</button></div>';
     };
     paint();
-    const recheck = async () => { delete langPick[lang]; st = await voiceState(lang); vReady = !(st.store || st.engine || st.data); paint(); if (vReady) { c.innerHTML = '<b>' + T('✅ तयार! आता मराठी आवाजात शिकवेन.', '✅ Ready! I will teach in English now.') + '</b>'; setTimeout(() => c.remove(), 2500); } };
+    const recheck = async () => { delete langPick[lang]; st = await voiceState(lang); vReady = !(st.store || st.engine || st.data); paint(); if (vReady) { document.removeEventListener('visibilitychange', back); c.innerHTML = '<b>' + T('✅ तयार! आता मराठी आवाजात पहिल्यापासून शिकवतो.', '✅ Ready! Now I teach in English from the start.') + '</b>'; setTimeout(() => { c.remove(); onDone && onDone('ready'); }, 1800); } };
     const back = () => { if (document.visibilityState === 'visible') setTimeout(recheck, 600); };
     document.addEventListener('visibilitychange', back);
     c.onclick = async e => {
       const b = e.target.closest('button'); if (!b) return;
-      if (b.classList.contains('nt-vlater')) { try { localStorage.setItem('nt_voice_later', String(Date.now())); } catch { /* none */ } document.removeEventListener('visibilitychange', back); return c.remove(); }
+      if (b.classList.contains('nt-vlater')) { try { localStorage.setItem('nt_voice_later', String(Date.now())); } catch { /* none */ } document.removeEventListener('visibilitychange', back); c.remove(); onDone && onDone('later'); return; }
       if (b.classList.contains('nt-vtry')) { try { NT().speak({ text: T('नमस्कार! मी तुमचा शिक्षक. चला, शेकडेवारी शिकूया.', 'Hello! I am your teacher. Let us learn.'), lang: await nativeLang(lang), rate: 0.95 }); } catch { /* no voice */ } return; }
       try {
         if (b.classList.contains('nt-vstore')) return VC() ? VC().openStore() : null;
@@ -150,13 +151,14 @@
     };
     box.insertBefore(c, box.firstChild);
     try { c.scrollIntoView({ block: 'start' }); } catch { /* old */ }
+    return 'card';
   }
   const webVoice = lang => { try { const v = speechSynthesis.getVoices() || []; for (const rx of lang === 'en' ? [/^en-IN/i, /^en/i] : [/^mr/i, /^hi/i]) { const x = v.find(y => rx.test(y.lang)); if (x) return x; } } catch { /* none */ } return null; };
 
   // ---------- the teacher ----------
   function start(box, o) {
     const lang = o.lang === 'en' ? 'en' : 'mr', T = o.T || ((mr, en) => (lang === 'en' ? en : mr));
-    let cur = null, run = 0, playing = false, waiting = null, stopNow = null, rate = 1, voice = true;
+    let lastSaid = '', cur = null, run = 0, playing = false, waiting = null, stopNow = null, rate = 1, voice = true;
     const units = () => [...box.querySelectorAll('[data-l]')].filter(el => { const d = el.closest('details.nv-step'); return !(d && d.hasAttribute('data-nt') && !el.closest('summary')) && !el.closest('details.nv-pyq') && el.textContent.trim(); });
     const nextOf = el => { const l = units(); return l[l.indexOf(el) + 1] || null; };
     const prevOf = el => { const l = units(); return l[Math.max(0, l.indexOf(el) - 1)] || null; };
@@ -193,7 +195,7 @@
           if (voice && NT()) {   // 2. the phone's voice
             hookRange(); rangeCb = c => { ranged = true; byChar(c); };
             tick(false); guard = setTimeout(finish, dur * 3 + 5000);
-            try { await NT().speak({ text, lang: await nativeLang(lang), rate: 0.95 * rate, pitch: 1.05, volume: 1, queueStrategy: 0 }); } catch { /* stopped */ }
+            try { await NT().speak({ text, lang: await nativeLang(lang), rate: 1.08 * rate, pitch: 1.0, volume: 1, queueStrategy: 0 }); } catch { /* stopped */ }
             return finish();
           }
           const wv = voice && root.speechSynthesis && webVoice(lang);
@@ -250,9 +252,12 @@
       let el = from || cur || units()[0];
       while (el && my === run) {
         cur = el; focus(el);
+        const said = plan(el, lang).text;
+        if (said && said === lastSaid && !el.dataset.wait) { el = nextOf(el); continue; }
+        lastSaid = said;
         await say(el);
         if (my !== run) return;
-        await new Promise(r => setTimeout(r, (/^H[1-4]$/.test(el.tagName) || el.closest('summary') ? 700 : 380) / rate));
+        await new Promise(r => setTimeout(r, (/^H[1-4]$/.test(el.tagName) || el.closest('summary') ? 320 : 150) / rate));
         if (my !== run) return;
         if (el.dataset.wait && !el.dataset.done) { await new Promise(r => (waiting = r)); waiting = null; if (my !== run) return; }
         let n = nextOf(el);
@@ -264,23 +269,31 @@
         }
         el = n;
       }
-      if (my === run) { playing = false; focus(null); ui(); o.onEnd && o.onEnd(); }
+      if (my === run) { playing = false; cur = null; lastSaid = ''; focus(null); ui(); o.onEnd && o.onEnd(); }   // ▶ again = from the start
+    }
+    // ⟲ from the start: the page is read again, with new "आता तुम्ही करा" questions
+    function restart() {
+      stop(); cur = null; lastSaid = '';
+      box.querySelectorAll('.nt-ask').forEach(a => { a.innerHTML = ''; a.hidden = true; delete a.dataset.asked; });
+      try { box.scrollTo ? box.scrollTo({ top: 0 }) : (box.scrollTop = 0); } catch { box.scrollTop = 0; }
+      play(units()[0]);
     }
     function stop() { run++; playing = false; if (stopNow) stopNow(); if (waiting) { const w = waiting; waiting = null; w(); } ui(); }
     function answered(qEl) { if (waiting && cur === qEl) waiting(); else { stop(); play(nextOf(qEl)); } }
 
     // ---------- the bar ----------
     const bar = document.createElement('div'); bar.className = 'nt-bar'; bar.setAttribute('role', 'toolbar');
-    bar.innerHTML = `<button type="button" class="nt-prev" aria-label="${T('मागचे वाक्य', 'Previous line')}">⏮</button><button type="button" class="nt-pp" aria-label="${T('चालू / थांबवा', 'Play / pause')}">▶</button><button type="button" class="nt-next" aria-label="${T('पुढचे वाक्य', 'Next line')}">⏭</button><button type="button" class="nt-slow" aria-label="${T('हळू', 'Slower')}">🐢</button><span class="nt-rate">1×</span><button type="button" class="nt-fast" aria-label="${T('जलद', 'Faster')}">🐇</button><button type="button" class="nt-voice" aria-label="${T('आवाज', 'Voice')}">🔊</button>`;
+    bar.innerHTML = `<button type="button" class="nt-again" aria-label="${T('पहिल्यापासून पुन्हा', 'Again from the start')}">⟲</button><button type="button" class="nt-prev" aria-label="${T('मागचे वाक्य', 'Previous line')}">⏮</button><button type="button" class="nt-pp" aria-label="${T('चालू / थांबवा', 'Play / pause')}">▶</button><button type="button" class="nt-next" aria-label="${T('पुढचे वाक्य', 'Next line')}">⏭</button><button type="button" class="nt-slow" aria-label="${T('हळू', 'Slower')}">🐢</button><span class="nt-rate">1×</span><button type="button" class="nt-fast" aria-label="${T('जलद', 'Faster')}">🐇</button><button type="button" class="nt-voice" aria-label="${T('आवाज', 'Voice')}">🔊</button>`;
     function ui() { bar.querySelector('.nt-pp').textContent = playing ? '⏸' : '▶'; bar.querySelector('.nt-rate').textContent = rate + '×'; bar.querySelector('.nt-voice').textContent = voice ? '🔊' : '🔇'; }
     bar.onclick = e => {
       const b = e.target.closest('button'); if (!b) return;
+      if (b.classList.contains('nt-again')) return restart();
       if (b.classList.contains('nt-pp')) return playing ? stop() : play(cur);
       if (b.classList.contains('nt-next')) { const n = nextOf(cur || units()[0]); stop(); return n && play(n); }
       if (b.classList.contains('nt-prev')) { const p = prevOf(cur || units()[0]); stop(); return play(p); }
       if (b.classList.contains('nt-slow')) { rate = Math.max(0.6, Math.round((rate - 0.2) * 10) / 10); return ui(); }
       if (b.classList.contains('nt-fast')) { rate = Math.min(1.6, Math.round((rate + 0.2) * 10) / 10); return ui(); }
-      if (b.classList.contains('nt-voice') && !vReady) { voiceCard(box, lang, T, true); return; }
+      if (b.classList.contains('nt-voice') && !vReady) { stop(); voiceCard(box, lang, T, true, r => (r === 'ready' ? restart() : play(cur))); return; }
       if (b.classList.contains('nt-voice')) { voice = !voice; if (!voice && stopNow) { stop(); play(cur); } return ui(); }
     };
     if (o.bar) o.bar.appendChild(bar);
@@ -289,8 +302,13 @@
     box.addEventListener('click', onTap);
     // the lesson's sounds come down in the background and stay on the phone
     if (SD() && o.lesson) { const files = []; units().forEach(el => { const s = soundOf(lang, plan(el, lang).text); if (s) files.push(s.file); }); remember(o.lesson, files).then(async () => { for (const f of files) { if (!playing) await fileUrl(f).then(u => u && u.startsWith('blob:') && URL.revokeObjectURL(u)); } }); }
-    ui(); voiceCard(box, lang, T); play(units()[0]);
-    return { stop, destroy() { stop(); box.removeEventListener('click', onTap); bar.remove(); box.querySelectorAll('.nt-hl').forEach(x => x.classList.remove('nt-hl')); }, playing: () => playing };
+    // the family leaves the app (voice settings, a call…) → the teacher stops where it was, never reads on alone
+    const onHide = () => { if (document.visibilityState === 'hidden' && playing) stop(); };
+    document.addEventListener('visibilitychange', onHide);
+    // voice first: while the set-up card is open the teacher waits; ready → from the start; "नंतर" → the phone's other voice
+    ui();
+    voiceCard(box, lang, T, false, r => (r === 'ready' ? restart() : play(units()[0]))).then(r => { if (r !== 'card') play(units()[0]); });
+    return { stop, restart, destroy() { stop(); document.removeEventListener('visibilitychange', onHide); box.removeEventListener('click', onTap); bar.remove(); box.querySelectorAll('.nt-hl').forEach(x => x.classList.remove('nt-hl')); }, playing: () => playing };
   }
 
   // every sentence the teacher says on a page (for the PC sound tool; the "तुम्ही करा" questions change, so not these)
