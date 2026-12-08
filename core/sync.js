@@ -933,15 +933,17 @@ const SYNC = (() => {
     }
 
     const cachedQuizzes = await DB.getAllQuizzes().catch(() => []);
+    // Tests already on the phone stay on the phone (owner 2026-12-08): an empty list, or one that would wipe most of
+    // the saved tests at once, is taken as a server hiccup, not as "the Admin removed them" — nothing is deleted.
+    const gone = cachedQuizzes.filter(q => q?.source === 'api' && !seenIds.has(String(q.quiz_id || '')) && !(q.backend_id && seenIds.has(String(q.backend_id))));
+    const apiCount = cachedQuizzes.filter(q => q?.source === 'api').length;
+    if (gone.length && (!remoteList.length || (gone.length > 5 && gone.length * 2 > apiCount))) {
+      console.warn(`fetchQuizzes: server list would remove ${gone.length} of ${apiCount} saved tests — kept them`);
+      return { fetched, removed: 0, kept: gone.length };
+    }
     let removed = 0;
-    for (const cachedQuiz of cachedQuizzes) {
-      if (cachedQuiz?.source !== 'api') continue;
-
-      const localId = String(cachedQuiz.quiz_id || '');
-      const backendId = String(cachedQuiz.backend_id || '');
-      if (seenIds.has(localId) || (backendId && seenIds.has(backendId))) continue;
-
-      await DB.deleteQuiz(localId);
+    for (const cachedQuiz of gone) {
+      await DB.deleteQuiz(String(cachedQuiz.quiz_id || ''));
       removed++;
     }
 
@@ -992,10 +994,12 @@ const SYNC = (() => {
     // tests no longer offered to this student leave the phone (same rule as the whole list)
     let removed = 0;
     const keep = new Set(ids);
-    for (const [id, q] of local) {
-      if (keep.has(id) || (q.backend_id && keep.has(String(q.backend_id)))) continue;
-      await DB.deleteQuiz(id); removed++;
-    }
+    const gone = [...local].filter(([id, q]) => !(keep.has(id) || (q.backend_id && keep.has(String(q.backend_id)))));
+    // saved tests stay when the server's list looks wrong (empty, or most tests gone at once) — owner 2026-12-08
+    const wipe = gone.length && (!ids.length || (gone.length > 5 && gone.length * 2 > local.size));
+    if (wipe) console.warn(`quiz delta: server list would remove ${gone.length} of ${local.size} saved tests — kept them`);
+    else for (const [id] of gone) { await DB.deleteQuiz(id); removed++; }
+    if (wipe) return { fetched, removed: 0, kept: gone.length, mode: 'delta' };
     await DB.setSetting(QUIZ_VER_KEY, { student_code: code, v: next }).catch(() => {});
     return { fetched, removed, mode: 'delta', asked: need.length };
   }
