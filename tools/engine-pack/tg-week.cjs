@@ -101,30 +101,47 @@ async function paperFor(E, c, subjects, day, used) {
   return out;
 }
 
-// ── the cards (HTML → PNG with Playwright; system fonts that carry Devanagari) ──
+// ── the cards (HTML → JPEG with Playwright; system fonts that carry Devanagari) ──
+// Owner 2026-12-10: big text that fills the card, centred; NOTHING cut — an 8 % safe margin on every side, lines wrapped by
+// the browser's measured width, and render() checks every text box against the safe area (the build fails if one spills).
 const FONT = `"Noto Sans Devanagari","Nirmala UI","Mangal","Mukta",system-ui,sans-serif`;
 const esc = s => String(s ?? '').replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
-const shell = (w, h, body, bg = 'linear-gradient(160deg,#0b1e3f,#173a6b 60%,#1f7a8c)') => `<!doctype html><meta charset="utf-8"><style>
-*{box-sizing:border-box}body{margin:0;width:${w}px;height:${h}px;font-family:${FONT};color:#fff;background:${bg};display:flex;flex-direction:column;padding:64px 72px}
-.brand{font-size:30px;opacity:.85;display:flex;justify-content:space-between}.h{font-size:58px;font-weight:800;line-height:1.2;margin:28px 0 18px}
-.q{background:#ffffff14;border-radius:22px;padding:22px 26px;margin:12px 0;font-size:30px;line-height:1.35}.q b{color:#ffd166}.o{font-size:26px;opacity:.92;margin-top:6px}
-.foot{margin-top:auto;font-size:32px;display:flex;justify-content:space-between;align-items:center}.pill{background:#ffd166;color:#1b2430;border-radius:999px;padding:12px 26px;font-weight:800}
-.big{font-size:150px;line-height:1}.p{font-size:40px;line-height:1.4;opacity:.95}.tr{font-size:30px;margin:6px 0}</style><body>${body}</body>`;
-const FEAT = {
-  mr: [['📖', 'Notes जे शिकवतात', 'प्रत्येक धडा शिक्षकासारखा: नियम, उदाहरण, ट्रिक आणि सापळे.'], ['🧾', 'खरा पेपर पॅटर्न', 'जुन्या TET पेपरसारखे प्रश्न, त्याच विभागांत आणि त्याच गुणांत.'], ['♾', 'Unlimited सराव', 'प्रत्येक धड्यावर हवे तितके नवे प्रश्न, सोपी ते कठीण पातळी.'], ['🎯', 'अचूकता', 'प्रत्येक उत्तराचे कारण. चूक झाली तर का, ते लगेच.'], ['📉', 'कमकुवत धडा', 'app तुमचा कमकुवत धडा स्वतः शोधते आणि तोच सराव देते.'], ['🏆', 'रविवारचा महा-Test', '150 प्रश्न, 150 मिनिटे, सकाळी 11 वाजता. पहिला मोफत.'], ['🥇', 'नावासह Rank', 'महाराष्ट्रातील उमेदवारांमध्ये तुमचा क्रमांक, टॉप 10 यादी.']],
-  en: [['📖', 'Notes that teach', 'Every lesson like a teacher: the rule, an example, a trick and the traps.'], ['🧾', 'The real paper pattern', 'Questions like the past TET papers, in the same parts and marks.'], ['♾', 'Unlimited practice', 'As many new questions as you want on every lesson, easy to hard.'], ['🎯', 'Accuracy', 'A reason for every answer. When you are wrong, you see why at once.'], ['📉', 'Your weak lesson', 'The app finds your weak lesson and gives you practice on it.'], ['🏆', 'The Sunday Maha-Test', '150 questions, 150 minutes, at 11 am. The first one is free.'], ['🥇', 'Rank with names', 'Your place among the candidates, and the top 10 list.']],
-};
-const W = { mr: { app: 'फक्त app मध्ये', test: 'आजची 20 गुणांची मोफत चाचणी', testP: '20 प्रश्न · 20 मिनिटे · प्रत्येक उत्तराचे कारण · नावासह rank', inTg: 'Telegram मध्येच 👉 @', share: '20 गुणांची मोफत चाचणी', shareP: 'खऱ्या पेपरसारखी चाचणी रोज, गुण, कारणे आणि rank सह. मित्रांसोबत द्या!', start: '📝 चाचणी द्या', sat: 'उद्या सकाळी 11 वाजता', satP: '150 प्रश्न · नावासह rank · पहिला मोफत', top: 'महा-Test टॉप 10' }, en: { app: 'Only in the app', test: "Today's free 20-mark test", testP: '20 questions · 20 minutes · a reason for every answer · ranks with names', inTg: 'Right in Telegram 👉 @', share: 'Free 20-mark test', shareP: 'A test like the real paper every day, with your score, reasons and rank. Take it with friends!', start: '📝 Take the test', sat: 'Tomorrow at 11 am', satP: '150 questions · ranks with names · the first one free', top: 'Maha-Test top 10' } };
 const BOT = 'NKsEduOrbitBot';
+const BG = { blue: 'linear-gradient(160deg,#0b1e3f,#173a6b 60%,#1f7a8c)', fire: 'linear-gradient(160deg,#0b1e3f,#173a6b 55%,#e16b13)', brand: 'linear-gradient(160deg,#2a0f5c,#7b2ff7 45%,#ff3d77 80%,#ff7a18)' };
+// one layout for every card: top row (brand + tag) · the content centred in the middle · the footer row; --s scales all text
+function card({ key, w = 1080, h = 1080, bg = BG.blue, tag = '', icon = '', kicker = '', title = '', sub = '', big = '', grade = '', rows = null, pill = '' }) {
+  const m = Math.round(Math.min(w, h) * 0.085);
+  const html = `<!doctype html><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0}html{--s:1}body{width:${w}px;height:${h}px;overflow:hidden;font-family:${FONT};color:#fff;background:${bg};padding:${m}px;display:flex;flex-direction:column}
+.t{display:block;overflow-wrap:anywhere;word-break:normal;line-height:1.22;min-width:0}
+.top{display:flex;justify-content:space-between;gap:20px;font-size:calc(34px*var(--s));opacity:.9;font-weight:700}
+.mid{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:calc(22px*var(--s));min-height:0}
+.ic{font-size:calc(170px*var(--s));line-height:1}.k{font-size:calc(44px*var(--s));font-weight:700;opacity:.92}
+.h{font-size:calc(${rows ? 78 : 92}px*var(--s));font-weight:800;line-height:1.15}.sub{font-size:calc(50px*var(--s));font-weight:600;opacity:.96}
+.big{font-size:calc(300px*var(--s));font-weight:800;line-height:1}.big small{font-size:.42em;opacity:.85}.gr{font-size:calc(76px*var(--s));font-weight:800;color:#ffd166}
+.rows{width:100%;text-align:left;font-size:calc(42px*var(--s));display:flex;flex-direction:column;gap:calc(8px*var(--s))}.rows .t{display:flex;gap:16px}.rows span{flex:1;min-width:0;overflow-wrap:anywhere}.rows b{margin-left:auto;color:#ffd166;white-space:nowrap}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;font-size:calc(38px*var(--s));font-weight:700}
+.pill{background:#ffd166;color:#1b2430;border-radius:999px;padding:calc(12px*var(--s)) calc(30px*var(--s));font-weight:800}</style><body>
+<div class="top"><span class="t">NKs EduOrbit</span><span class="t">${esc(tag)}</span></div>
+<div class="mid">${icon ? `<div class="ic t">${icon}</div>` : ''}${kicker ? `<div class="k t">${esc(kicker)}</div>` : ''}${title ? `<div class="h t">${esc(title)}</div>` : ''}${big ? `<div class="big t">${big}</div>` : ''}${grade ? `<div class="gr t">${esc(grade)}</div>` : ''}${sub ? `<div class="sub t">${esc(sub)}</div>` : ''}${rows ? `<div class="rows">${rows.map(r => `<div class="t"><span>${esc(r[0])}</span><b>${esc(r[1])}</b></div>`).join('')}</div>` : ''}</div>
+<div class="foot"><span class="t">@${BOT}</span>${pill ? `<span class="pill t">${esc(pill)}</span>` : ''}</div></body>`;
+  return { key, w, h, m, html };
+}
+const FEAT = {   // the 7-card series: what the app (its Digital Teacher) does for you
+  mr: [['🎓', 'Digital Teacher शिक्षकासारखा शिकवतो', 'नियम, उदाहरण, ट्रिक आणि सापळे — धडा धडा शिकवतो, मग चाचणी घेतो.'], ['🧾', 'खरा पेपर पॅटर्न', 'जुन्या TET पेपरसारखे प्रश्न, त्याच विभागांत आणि त्याच गुणांत.'], ['♾', 'Unlimited सराव', 'Digital Teacher प्रत्येक धड्यावर नवे प्रश्न देतो, सोपी ते कठीण पातळी.'], ['🎯', 'प्रत्येक उत्तराचे कारण', 'चूक झाली की Digital Teacher लगेच समजावतो: का चुकले आणि बरोबर कसे.'], ['📉', 'कमकुवत धडा', 'Digital Teacher तुमचा कमकुवत धडा स्वतः शोधतो आणि तोच पुन्हा शिकवतो.'], ['🏆', 'रविवारचा महा-Test', '150 प्रश्न, 150 मिनिटे, सकाळी 11 वाजता. पहिला मोफत.'], ['🥇', 'नावासह Rank', 'उमेदवारांमध्ये तुमचा क्रमांक आणि टॉप 10 यादी.']],
+  en: [['🎓', 'The Digital Teacher teaches like a teacher', 'The rule, an example, a trick and the traps: lesson by lesson, then a test.'], ['🧾', 'The real paper pattern', 'Questions like the past TET papers, in the same parts and marks.'], ['♾', 'Unlimited practice', 'The Digital Teacher gives new questions on every lesson, easy to hard.'], ['🎯', 'A reason for every answer', 'When you are wrong, the Digital Teacher explains why at once, and the right way.'], ['📉', 'Your weak lesson', 'The Digital Teacher finds your weak lesson and teaches it again.'], ['🏆', 'The Sunday Maha-Test', '150 questions, 150 minutes, at 11 am. The first one is free.'], ['🥇', 'Rank with names', 'Your place among the candidates, and the top 10 list.']],
+};
+const W = { mr: { app: 'फक्त app मध्ये', test: 'आजची 20 गुणांची मोफत चाचणी', testP: '20 प्रश्न · 20 मिनिटे · प्रत्येक उत्तराचे कारण · नावासह rank', inTg: 'Telegram मध्येच', share: '20 गुणांची मोफत चाचणी', shareP: 'खऱ्या पेपरसारखी चाचणी रोज — गुण, कारणे आणि rank सह. मित्रांसोबत द्या!', start: '📝 चाचणी द्या', sat: 'उद्या सकाळी 11 वाजता महा-Test', satP: '150 प्रश्न · नावासह rank · पहिला मोफत', top: 'महा-Test टॉप 10', free: '20 गुणांची मोफत चाचणी', below: 'तुमचा rank खाली 👇', maha: 'महा-Test' },
+  en: { app: 'Only in the app', test: "Today's free 20-mark test", testP: '20 questions · 20 minutes · a reason for every answer · ranks with names', inTg: 'Right in Telegram', share: 'Free 20-mark test', shareP: 'A test like the real paper every day, with your score, reasons and rank. Take it with friends!', start: '📝 Take the test', sat: 'Maha-Test tomorrow at 11 am', satP: '150 questions · ranks with names · the first one free', top: 'Maha-Test top 10', free: 'Free 20-mark test', below: 'Your rank below 👇', maha: 'Maha-Test' } };
 function cardsFor(courses) {
   const list = [];
   // 📝 the daily test card per paper (groups, channels): no questions on it — the test is in the Mini App
-  for (const c of courses) { const w = W[c.lang]; list.push({ key: `test:${c.key}`, w: 1080, h: 1080, html: shell(1080, 1080, `<div class="brand"><span>NKs EduOrbit</span><span>📝</span></div><div class="big" style="margin-top:50px">📝</div><div class="h">${w.test}<div style="font-size:36px;font-weight:600;opacity:.9">${esc(c.label)}</div></div><div class="p">${w.testP}</div><div class="foot"><span>${w.inTg}${BOT}</span><span class="pill">${w.start}</span></div>`, 'linear-gradient(160deg,#2a0f5c,#7b2ff7 45%,#ff3d77 80%,#ff7a18)') }); }
+  for (const c of courses) { const w = W[c.lang]; list.push(card({ key: `test:${c.key}`, bg: BG.brand, tag: '📝', icon: '📝', title: w.test, kicker: c.label, sub: w.testP, pill: w.inTg })); }
   for (const lang of ['mr', 'en']) {
     const w = W[lang];
-    FEAT[lang].forEach(([ic, h, p], i) => list.push({ key: `feat:${lang}:${i + 1}`, w: 1080, h: 1080, html: shell(1080, 1080, `<div class="brand"><span>NKs EduOrbit</span><span>${i + 1}/7</span></div><div class="big" style="margin-top:60px">${ic}</div><div class="h">${esc(h)}</div><div class="p">${esc(p)}</div><div class="foot"><span>@${BOT}</span><span class="pill">${w.app}</span></div>`) }));
-    list.push({ key: `share:${lang}`, w: 1080, h: 1080, html: shell(1080, 1080, `<div class="brand"><span>NKs EduOrbit</span><span>TET</span></div><div class="big" style="margin-top:60px">📝</div><div class="h">${w.share}</div><div class="p">${w.shareP}</div><div class="foot"><span>@${BOT}</span><span class="pill">${w.start}</span></div>`, 'linear-gradient(160deg,#0b1e3f,#173a6b 55%,#e16b13)') });
-    list.push({ key: `sat:${lang}`, w: 1080, h: 1350, html: shell(1080, 1350, `<div class="brand"><span>NKs EduOrbit</span><span>🏆</span></div><div class="big" style="margin-top:90px">🏆</div><div class="h">${lang === 'en' ? 'Maha-Test' : 'महा-Test'}<br>${w.sat}</div><div class="p">${w.satP}</div><div class="foot"><span>@${BOT}</span><span class="pill">${w.app}</span></div>`, 'linear-gradient(160deg,#0b1e3f,#173a6b 60%,#e16b13)') });
+    FEAT[lang].forEach(([ic, h, p], i) => list.push(card({ key: `feat:${lang}:${i + 1}`, tag: `${i + 1}/7`, icon: ic, title: h, sub: p, pill: w.app })));
+    list.push(card({ key: `share:${lang}`, bg: BG.fire, tag: 'TET', icon: '📝', title: w.share, sub: w.shareP, pill: w.start }));
+    list.push(card({ key: `sat:${lang}`, h: 1350, bg: BG.fire, tag: '🏆', icon: '🏆', title: w.sat, sub: w.satP, pill: w.app }));
   }
   return list;
 }
@@ -132,37 +149,50 @@ const GRADE = { mr: s => (s >= 18 ? 'उत्कृष्ट! 🌟' : s >= 15 ?
 function rankCards(courses) {
   const list = [];
   for (const c of courses) for (let s = 0; s <= 20; s++) {
-    const en = c.lang === 'en';
-    list.push({ key: `rank:${c.key}:${s}`, w: 1080, h: 1080, html: shell(1080, 1080, `<div class="brand"><span>NKs EduOrbit</span><span>🏆</span></div>
-      <div class="h" style="font-size:46px">${en ? 'Free 20-mark test' : '20 गुणांची मोफत चाचणी'}<div style="font-size:34px;font-weight:600;opacity:.85">${esc(c.label)}</div></div>
-      <div style="font-size:230px;font-weight:800;line-height:1;margin-top:20px">${s}<span style="font-size:110px;opacity:.8">/20</span></div>
-      <div class="p" style="font-size:56px;margin-top:18px;color:#ffd166">${GRADE[c.lang](s)}</div>
-      <div class="foot"><span>@${BOT}</span><span class="pill">${en ? 'Your rank below 👇' : 'तुमचा rank खाली 👇'}</span></div>`, 'linear-gradient(160deg,#2a0f5c,#7b2ff7 45%,#ff3d77 80%,#ff7a18)') });
+    const w = W[c.lang];
+    list.push(card({ key: `rank:${c.key}:${s}`, bg: BG.brand, tag: '🏆', kicker: `${w.free} · ${c.label}`, big: `${s}<small>/20</small>`, grade: GRADE[c.lang](s), pill: w.below }));
   }
   return list;
 }
 function topCards(courses, tops, week) {
   return courses.filter(c => (tops[c.key] || []).length).map(c => {
     const w = W[c.lang];
-    return { key: `top:${c.key}:${week}`, w: 1080, h: 1350, html: shell(1080, 1350, `<div class="brand"><span>NKs EduOrbit</span><span>${+week.slice(6)}/${+week.slice(4, 6)}/${week.slice(0, 4)}</span></div><div class="h">🏆 ${w.top}<div style="font-size:34px;font-weight:600;opacity:.85">${esc(c.label)}</div></div>
-      ${tops[c.key].slice(0, 10).map((p, i) => `<div class="tr">${i + 1}. ${esc(String(p.name || '').slice(0, 24))}${p.district ? ', ' + esc(String(p.district).slice(0, 20)) : ''} — <b style="color:#ffd166">${p.score}/${p.total}</b></div>`).join('')}
-      <div class="foot"><span>@${BOT}</span><span class="pill">${w.app}</span></div>`, 'linear-gradient(160deg,#0b1e3f,#173a6b 60%,#e16b13)') };
+    return card({ key: `top:${c.key}:${week}`, h: 1350, bg: BG.fire, tag: `${+week.slice(6)}/${+week.slice(4, 6)}/${week.slice(0, 4)}`, title: `🏆 ${w.top}`, kicker: c.label,
+      rows: tops[c.key].slice(0, 10).map((p, i) => [`${i + 1}. ${String(p.name || '')}${p.district ? ', ' + String(p.district) : ''}`, `${p.score}/${p.total}`]), pill: w.app });
   });
 }
+// the safe-area check (in the page): every text box inside the 8 % margin, no line wider than its box, the content clear of
+// the footer. Text is made smaller step by step (--s) only if needed; under 0.6 the card fails.
+const FITS = () => {
+  const W0 = document.body.clientWidth, H0 = document.body.clientHeight, m = Math.min(document.body.clientWidth, document.body.clientHeight) * 0.08;   // the 8 % safe line (the padding is 8.5 %)
+  const bad = [];
+  for (const e of document.querySelectorAll('.t')) {
+    const r = e.getBoundingClientRect(), rg = document.createRange(); rg.selectNodeContents(e); const tr = rg.getBoundingClientRect();
+    if (Math.min(r.left, tr.left) < m || Math.min(r.top, tr.top) < m || Math.max(r.right, tr.right) > W0 - m || Math.max(r.bottom, tr.bottom) > H0 - m || e.scrollWidth > e.clientWidth + 1) bad.push(e.textContent.slice(0, 40) + ` [${[r.left, r.top, r.right, r.bottom, tr.left, tr.top, tr.right, tr.bottom, e.scrollWidth, e.clientWidth].map(Math.round).join(",")} m${Math.round(m)} ${W0}x${H0}]`);
+  }
+  const mid = document.querySelector('.mid'), foot = document.querySelector('.foot');
+  if (mid.scrollHeight > mid.clientHeight + 1 || mid.getBoundingClientRect().bottom > foot.getBoundingClientRect().top + 1) bad.push('content runs into the footer');
+  return bad;
+};
 async function render(cards, dir) {
   let pw; try { pw = require(path.join(ROOT, 'node_modules/playwright')); } catch { console.log('⚠ Playwright not found: cards skipped (the bot then sends text)'); return 0; }
   fs.mkdirSync(dir, { recursive: true });
-  const b = await pw.chromium.launch();
+  const b = await pw.chromium.launch(), fails = [];
   try {
     const p = await b.newPage();
     for (const c of cards) {
       await p.setViewportSize({ width: c.w, height: c.h });
       await p.setContent(c.html, { waitUntil: 'load' });
-      // a long question (match the pairs …): smaller letters until the card fits
-      await p.evaluate(h => { let f = 30; while (document.documentElement.scrollHeight > h && f > 16) { f -= 2; document.querySelectorAll('.q').forEach(e => { e.style.fontSize = f + 'px'; }); document.querySelectorAll('.o').forEach(e => { e.style.fontSize = (f - 4) + 'px'; }); } }, c.h);
+      // a tall (4:5) card gets larger text to fill it; then smaller step by step only if something does not fit
+      let s = c.h > c.w && !c.key.startsWith('top:') ? 1.25 : 1;
+      await p.evaluate(v => document.documentElement.style.setProperty('--s', v), s);
+      let bad = await p.evaluate(FITS);
+      while (bad.length && s > 0.6) { s = Math.round((s - 0.05) * 100) / 100; await p.evaluate(v => document.documentElement.style.setProperty('--s', v), s); bad = await p.evaluate(FITS); }
+      if (bad.length) { fails.push(`${c.key}: ${bad.join(' | ')}`); continue; }
       await p.screenshot({ path: path.join(dir, c.key.replace(/:/g, '__') + '.jpg'), type: 'jpeg', quality: 86 });
     }
   } finally { await b.close(); }
+  if (fails.length) throw new Error(`cards that do not fit the safe area:\n${fails.join('\n')}`);
   return cards.length;
 }
 const sq = s => `'${String(s).replace(/'/g, "''")}'`;
