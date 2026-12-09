@@ -612,9 +612,9 @@
       return mk(R, { q: LNG(`△PQR मध्ये ∠Q व ∠R चे दुभाजक O बिंदूत छेदतात व m∠QOR = ${O}° आहे. तर m∠P = किती?`, `In △PQR the bisectors of ∠Q and ∠R meet at point O and m∠QOR = ${O}°. Then m∠P = ?`), a: deg(A), w: [deg(180 - O), deg(2 * (180 - O)), deg(O - 90), deg(A + 10)],
         steps: ['∠QOR = 90° + ∠P/2', `${O} = 90 + ∠P/2 → ∠P = ${A}°`] });
     }
-    const q = R.ri(100, 140), r = R.ri(100, 150), P = (180 - q) + (180 - r); if (P >= 180 || P < 20) return null;
+    const q = R.ri(100, 140), r = R.ri(100, 150), P = q + r - 180; if (P >= 180 || P < 20) return null;
     const isEq = 180 - q === P || 180 - r === P;
-    return mk(R, { q: LNG(`△PQR मध्ये बाजू QR दोन्ही दिशांना वाढवली आहे. Q जवळील बाह्यकोन ${q}° व R जवळील बाह्यकोन ${r}° आहे. तर m∠P किती?`, `In △PQR, side QR is extended both ways. The exterior angle at Q is ${q}° and the exterior angle at R is ${r}°. What is m∠P?`), a: deg(P), w: [deg(360 - q - r + 10), deg(q + r - 180), deg(180 - P), deg(P + 20)],
+    return mk(R, { q: LNG(`△PQR मध्ये बाजू QR दोन्ही दिशांना वाढवली आहे. Q जवळील बाह्यकोन ${q}° व R जवळील बाह्यकोन ${r}° आहे. तर m∠P किती?`, `In △PQR, side QR is extended both ways. The exterior angle at Q is ${q}° and the exterior angle at R is ${r}°. What is m∠P?`), a: deg(P), w: [deg(360 - q - r), deg(P + 10), deg(180 - P), deg(P + 20)],
       steps: [`∠Q = 180 − ${q} = ${180 - q}°, ∠R = 180 − ${r} = ${180 - r}°`, `∠P = 180 − ${180 - q} − ${180 - r} = ${P}°`].concat(isEq ? [] : []) });
   });
 
@@ -935,9 +935,9 @@
       return mk(R, { fig, q: LNG(`आकृतीत △PQR मध्ये ∠Q व ∠R चे दुभाजक O बिंदूत छेदतात व m∠QOR = ${O}° आहे. तर m∠P = किती?`, `In the figure, the bisectors of ∠Q and ∠R of △PQR meet at point O and m∠QOR = ${O}°. Then m∠P = ?`), a: deg(A), w: [deg(180 - O), deg(2 * (180 - O)), deg(O - 90), deg(A + 10)],
         steps: [LNG('△QOR मध्ये x + y + ∠O = 180°, आणि 2x + 2y + ∠P = 180°', "In △QOR, x + y + ∠O = 180°, and 2x + 2y + ∠P = 180°"), LNG('म्हणून ∠QOR = 90° + ∠P/2', "So ∠QOR = 90° + ∠P/2"), `${O} = 90 + ∠P/2 → ∠P = ${A}°`] });
     }
-    const q = R.ri(100, 140), r = R.ri(105, 150), P = 360 - q - r; if (P >= 120 || P < 25) return null;
+    const q = R.ri(100, 140), r = R.ri(105, 150), P = q + r - 180; if (P >= 120 || P < 25) return null;
     const fig = svg(300, 195, ln(10, 170, 290, 170) + pg([[150, 30], [80, 170], [225, 170]], 'fill="#fff7ef" ' + INK) + tx(150, 22, 'P', 'font-weight="700"') + tx(80, 188, 'Q', 'font-weight="700"') + tx(225, 188, 'R', 'font-weight="700"') + tx(14, 188, 'A', 'font-weight="700"') + tx(286, 188, 'B', 'font-weight="700"') + tx(58, 158, `${q}°`, HL) + tx(250, 158, `${r}°`, HL));
-    return mk(R, { fig, q: LNG(`आकृतीत △PQR ची बाजू QR दोन्ही बाजूंनी वाढवली आहे. m∠AQP = ${q}° व m∠BRP = ${r}° आहे. तर m∠QPR = किती?`, `In the figure, side QR of △PQR is extended both ways. m∠AQP = ${q}° and m∠BRP = ${r}°. Then m∠QPR = ?`), a: deg(P), w: [deg(q + r - 180), deg(180 - P), deg(P + 20), deg(Math.abs(q - r) || 40)],
+    return mk(R, { fig, q: LNG(`आकृतीत △PQR ची बाजू QR दोन्ही बाजूंनी वाढवली आहे. m∠AQP = ${q}° व m∠BRP = ${r}° आहे. तर m∠QPR = किती?`, `In the figure, side QR of △PQR is extended both ways. m∠AQP = ${q}° and m∠BRP = ${r}°. Then m∠QPR = ?`), a: deg(P), w: [deg(360 - q - r), deg(180 - P), deg(P + 20), deg(Math.abs(q - r) || 40)],
       steps: [`∠PQR = 180 − ${q} = ${180 - q}°, ∠PRQ = 180 − ${r} = ${180 - r}°`, `∠P = 180 − ${180 - q} − ${180 - r} = ${P}°`] });
   });
 

@@ -2476,7 +2476,7 @@
   GA.ga_unit = ['घाताचा एकक अंक|Units digit of a power', R => {
     const b = R.pick([2, 3, 7, 8, 12, 13, 17, 92, 23, 37, 48]), n = R.ri(21, 99), u = b % 10, cyc = []; let x = u; do { cyc.push(x); x = x * u % 10; } while (x !== u && cyc.length < 5);
     const a = cyc[(n - 1) % cyc.length];
-    return G(R, `${b} ही संख्या ${n} वेळा घेऊन गुणाकार केल्यास गुणाकाराच्या एकक स्थानी कोणता अंक असेल?`, `If ${b} is multiplied by itself ${n} times, what is the units digit of the product?`, a, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].filter(d => d !== a && cyc.includes(d)).concat([5, 0, 1].filter(d => d !== a)),
+    return G(R, `${b} ही संख्या ${n} वेळा घेऊन गुणाकार केल्यास गुणाकाराच्या एकक स्थानी कोणता अंक असेल?`, `If ${n} factors, each equal to ${b}, are multiplied together, what is the units digit of the product?`, a, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].filter(d => d !== a && cyc.includes(d)).concat([5, 0, 1].filter(d => d !== a)),
       [`एकक अंकाचे चक्र: ${cyc.join(', ')} (दर ${cyc.length})|units cycle ${cyc.join(', ')}`, `${n} ÷ ${cyc.length} = बाकी ${n % cyc.length || cyc.length} → ${a}|remainder → ${a}`]); }];
   GA.ga_contrib = ['वर्गणी: जितकी मुले तितके रुपये|Each gives as many rupees as members', R => {
     const n = R.ri(21, 45), t = R.ri(100, 400), tot = n * n + t;
@@ -2509,7 +2509,7 @@
       ['समान वाटप होत नाही = मूळ संख्या|cannot be shared = prime', `इतर: ${cs.map(c => { for (let i = 7; i * i <= c; i++) if (c % i === 0) return `${c} = ${i} × ${c / i}`; return c; }).join(' · ')}|the others factorise`, '⚡ 3, 7, 11, 13 ने तपासा|⚡ test 3, 7, 11, 13']); }];
   GA.ga_idSimp = ['सरलीकरण: (a + b)(a − b) व सामाईक अवयव|Simplify with a² − b² and common factors', R => {
     const a = R.ri(25, 90) / 10, b = R.ri(10, Math.floor(a * 10) - 3) / 10, f = x => +x.toFixed(2);
-    if (R.r() < 0.5) return G(R, `[(${a} × ${a}) − (${b} × ${b})] ÷ [(${a} + ${b}) × (${a} − ${b})] = किती?`, `[(${a} × ${a}) − (${b} × ${b})] ÷ [(${a} + ${b}) × (${a} − ${b})] = ?`, 1, [0, f(a - b), f(a + b), 2], ['⚡ a² − b² = (a + b)(a − b) → अंश = छेद|⚡ top = bottom', 'उत्तर 1']);
+    if (R.r() < 0.5) return G(R, `[(${a} × ${a}) − (${b} × ${b})] ÷ [(${a} + ${b}) × (${a} − ${b})] = किती?`, `[(${a} × ${a}) − (${b} × ${b})] ÷ [(${a} + ${b}) × (${a} − ${b})] = ?`, 1, [0, f(a - b), f(a + b), 2], ['⚡ a² − b² = (a + b)(a − b) → अंश = छेद|⚡ a² − b² = (a + b)(a − b) → top = bottom', 'उत्तर 1|answer 1']);
     const s = R.ri(40, 99), d = R.ri(3, 15) * 2 - (s % 2 ? 1 : 0), x = (s + d) / 2, y = (s - d) / 2; if (x !== Math.round(x) || y <= 0) return null;
     return G(R, `दोन संख्यांच्या बेरजेचा वर्ग ${s * s} असून त्याच दोन संख्यांचा गुणाकार ${x * y} आहे, तर त्या संख्यांतील फरक किती?`, `The square of the sum of two numbers is ${s * s} and their product is ${x * y}. What is their difference?`, d, [d + 2, d * 2, s - d, d + 9],
       ['⚡ (a − b)² = (a + b)² − 4ab|⚡ (a − b)² = (a + b)² − 4ab', `${s * s} − ${4 * x * y} = ${d * d} → ${d}`]); }];
@@ -2536,7 +2536,7 @@
   GA.ga_hcf = ['समान गठ्ठे: मसावि|Equal bundles: HCF', R => {
     const g = R.pick([12, 14, 15, 18, 21, 24, 27]), m = R.shuffle([5, 6, 7, 8, 9, 11, 12, 13]).slice(0, 3); let h = 0; m.forEach(x => h = gcd2(h, x)); if (h !== 1) return null; const n = m.map(x => x * g);
     return G(R, `तीन पेट्यांमध्ये अनुक्रमे ${n.join(', ')} वह्या आहेत. त्या वह्यांचे समान वह्या असलेले गठ्ठे करायचे असल्यास प्रत्येक गठ्ठ्यात जास्तीत जास्त किती वह्या घ्याव्यात?`, `Three boxes have ${n.join(', ')} notebooks. What is the largest equal bundle that can be made?`, g, [g / 3 === Math.round(g / 3) ? g / 3 : g + 3, g * 2, g - 1, 3, 6].filter(x => x !== g),
-      ['"जास्तीत जास्त समान" → मसावि; "कमीत कमी, सर्वांना पुरेल" → लसावि|"largest equal" → HCF; "smallest common" → LCM', `मसावि = ${g}`]); }];
+      ['"जास्तीत जास्त समान" → मसावि; "कमीत कमी, सर्वांना पुरेल" → लसावि|"largest equal" → HCF; "smallest common" → LCM', `मसावि = ${g}|HCF = ${g}`]); }];
   GA.ga_lcmRem = ['लसावि: प्रत्येक वेळी तीच बाकी / तितकेच कमी|LCM with the same remainder or shortfall', R => {
     const set = R.pick([[15, 11, 12], [28, 12, 16], [6, 8, 10], [9, 12, 15], [10, 12, 18]]), L = set.reduce(lcm2), short = R.r() < 0.4, r = R.ri(2, Math.min(...set) - 1), k = R.ri(2, 5), a = short ? L * k - r : L * k + r;
     const w = [L * k, short ? L * k + r : L * k - r, L * (k + 1) + r + 1, a + 2 * r + 1].filter(x => x !== a && x > 0);
@@ -2614,8 +2614,8 @@
       [`आजची बेरीज = ${sum} − 2 × ${later} = ${older + younger}|sum today ${older + younger}`, `राज = (${older + younger} + ${d}) ÷ 2 = ${older} → 2 वर्षांपूर्वी ${older - 2}|Raj ${older} → ${older - 2}`]); }];
   GA.ga_consec = ['क्रमवार सम/विषम संख्या|Consecutive even or odd numbers', R => {
     const n = R.pick([5, 6, 8, 10]), f = 2 * R.ri(10, 60), arr = [...Array(n)].map((_, i) => f + 2 * i), S2 = arr.reduce((a, b) => a + b), i = R.ri(n - 3, n - 1), a = arr[i - 1] + arr[i];
-    return G(R, `क्रमवार ${n} सम संख्यांची बेरीज ${S2} आहे; तर त्यातील ${i} व्या व ${i + 1} व्या संख्येची बेरीज किती?`, `The sum of ${n} consecutive even numbers is ${S2}. What is the sum of the ${i}th and ${i + 1}th?`, a, [a - 4, a + 4, a - 2, S2 / n * 2],
-      [`सरासरी = ${S2 / n} = मधली|average = middle`, `संख्या ${arr.join(', ')} → ${arr[i - 1]} + ${arr[i]} = ${a}`]); }];
+    return G(R, `क्रमवार ${n} सम संख्यांची बेरीज ${S2} आहे; तर त्यातील ${i} व्या व ${i + 1} व्या संख्येची बेरीज किती?`, `The sum of ${n} consecutive even numbers is ${S2}. What is the sum of the ${i}${i === 2 ? 'nd' : i === 3 ? 'rd' : 'th'} and ${i + 1}${i + 1 === 3 ? 'rd' : 'th'} numbers?`, a, [a - 4, a + 4, a - 2, S2 / n * 2],
+      [`सरासरी = ${S2 / n} = मधली|average = middle`, `संख्या ${arr.join(', ')} → ${arr[i - 1]} + ${arr[i]} = ${a}|numbers ${arr.join(', ')} → ${arr[i - 1]} + ${arr[i]} = ${a}`]); }];
   GA.ga_wage = ['मजुरी: मजूर कमी केले / स्त्रिया-पुरुष|Wages: fewer workers, women and men', R => {
     if (R.r() < 0.5) { const n = R.ri(6, 15), w = 10 * R.ri(15, 40), d1 = R.ri(5, 12), r = R.ri(2, 4), d2 = R.ri(3, 8);
       return G(R, `काही मजुरांची ${d1} दिवसांची मजुरी ₹ ${nf(n * w * d1)} मिळते. मजुरांची संख्या ${r} ने कमी केली तर ${d2} दिवसांची मजुरी ₹ ${nf((n - r) * w * d2)} होते, तर प्रत्येक मजुराची एका दिवसाची मजुरी किती?`, `Some workers earn ₹ ${nf(n * w * d1)} in ${d1} days. With ${r} fewer workers they earn ₹ ${nf((n - r) * w * d2)} in ${d2} days. What is one worker's daily wage?`, `₹ ${w}`, [`₹ ${w + 80}`, `₹ ${w - 60}`, `₹ ${w * 2}`, `₹ ${n * w}`],
@@ -2673,7 +2673,7 @@
     const v = R.ri(0, 2);
     if (v === 0) { const x = R.ri(30, 110), a = 180 - x; return GF(G(R, `O केंद्र असलेले वर्तुळ ∠ADB च्या बाजूंना A व B मध्ये स्पर्श करते. m∠ADB = ${x}° असेल, तर m∠AOB = किती?`, `A circle with centre O touches the arms of ∠ADB at A and B. If m∠ADB = ${x}°, find m∠AOB.`, `${a}°`, [`${x}°`, `${360 - a}°`, `${a + 10}°`, `${90 - x / 2}°`],
       ['स्पर्शिका ⟂ त्रिज्या → दोन कोन 90°|tangent ⟂ radius', `⚡ ∠AOB = 180° − ${x}° = ${a}°`]), FG.tangents(x, false), FG.tangents(x, true)); }
-    if (v === 1) { const x = R.ri(40, 170), a = 360 - x; return GF(G(R, `एका वर्तुळाच्या केंद्रीय कोनाचे माप ${x}° आहे, तर त्या कोनाच्या संगत विशालकंसाचे माप किती?`, `A central angle is ${x}°. What is its major arc?`, `${a}°`, [`${180 - x > 0 ? 180 - x : x / 2}°`, `${x}°`, `${a - 10}°`, `${2 * x}°`], [`लघुकंस = ${x}°|minor arc ${x}°`, `विशालकंस = 360° − ${x}° = ${a}°`]), '', FG.majorArc(x)); }
+    if (v === 1) { const x = R.ri(40, 170), a = 360 - x; return GF(G(R, `एका वर्तुळाच्या केंद्रीय कोनाचे माप ${x}° आहे, तर त्या कोनाच्या संगत विशालकंसाचे माप किती?`, `A central angle is ${x}°. What is its major arc?`, `${a}°`, [`${180 - x > 0 ? 180 - x : x / 2}°`, `${x}°`, `${a - 10}°`, `${2 * x}°`], [`लघुकंस = ${x}°|minor arc ${x}°`, `विशालकंस = 360° − ${x}° = ${a}°|major arc = 360° − ${x}° = ${a}°`]), '', FG.majorArc(x)); }
     const [h, d, r] = R.pick([[8, 6, 10], [12, 5, 13], [15, 8, 17], [12, 9, 15], [16, 12, 20], [24, 7, 25]]);
     return GF(G(R, `O केंद्र असलेल्या वर्तुळातील ${2 * h} सेमी लांबीची जीवा केंद्रापासून ${d} सेमी अंतरावर आहे, तर त्रिज्या किती?`, `A chord of ${2 * h} cm is ${d} cm from the centre. Find the radius.`, LNG(`${r} सेमी`, `${r} cm`), [h, 2 * h, d + h, r + 2].map(x => LNG(`${x} सेमी`, `${x} cm`)), [`लंब जीवेला दुभागतो → अर्धी जीवा ${h}|half-chord ${h}`, `r² = ${h}² + ${d}² → r = ${r}`]), '', FG.chord(h, d, r)); }];
   GA.ga_comp = ['कोटिकोन-पूरककोन|Complementary and supplementary', R => {
@@ -2757,7 +2757,7 @@
       return GF(G(R, `${tab} चार दिवसांचे कमाल व किमान तापमान दिले आहे. कमाल व किमान तापमानातील फरक कोणत्या दिवशी सर्वात जास्त?`, `${tab} the maximum and minimum temperatures of four days. On which day is the difference greatest?`, LNG(...D[best]), D.filter((_, i) => i !== best).map(d => LNG(...d)), [`फरक: ${dif.join(', ')}|differences ${dif.join(', ')}`]), BF(false), BF(true, [best])); }
     if (v === 1) { const a = dif.reduce((x, y) => x + y); return GF(G(R, `${tab} चार दिवसांचे कमाल व किमान तापमान दिले आहे. सर्व दिवसांच्या कमाल तापमानांची बेरीज व किमान तापमानांची बेरीज यांतील फरक किती?`, `${tab} the maximum and minimum temperatures of four days. What is the difference between the sum of maximums and the sum of minimums?`, `${a}°`, [`${mn.reduce((x, y) => x + y)}°`, `${mx.reduce((x, y) => x + y)}°`, `${a + 10}°`], ['⚡ बेरजांचा फरक = फरकांची बेरीज|⚡ difference of sums = sum of differences', `${dif.join(' + ')} = ${a}`]), BF(false), BF(true)); }
     const avg = mx.reduce((x, y) => x + y) / n, c = mx.filter(x => x > avg).length; if (mx.some(x => x === avg)) return null; const W = ['शून्य', 'एक', 'दोन', 'तीन', 'चार'], WE = ['none', 'one', 'two', 'three', 'four'];
-    return GF(G(R, `${tab} चार दिवसांचे कमाल व किमान तापमान दिले आहे. किती दिवशी कमाल तापमान सरासरी कमाल तापमानापेक्षा जास्त आहे?`, `${tab} the maximum and minimum temperatures of four days. On how many days is the maximum above the average maximum?`, LNG(W[c], WE[c]), [0, 1, 2, 3, 4].filter(k => k !== c).map(k => LNG(W[k], WE[k])), [`सरासरी = ${avg}|average ${avg}`, `जास्त: ${mx.filter(x => x > avg).join(', ')}`]), BF(false), BF(true, mx.map((x, i) => (x > avg ? i : -1)).filter(i => i >= 0))); }];
+    return GF(G(R, `${tab} चार दिवसांचे कमाल व किमान तापमान दिले आहे. किती दिवशी कमाल तापमान सरासरी कमाल तापमानापेक्षा जास्त आहे?`, `${tab} the maximum and minimum temperatures of four days. On how many days is the maximum above the average maximum?`, LNG(W[c], WE[c]), [0, 1, 2, 3, 4].filter(k => k !== c).map(k => LNG(W[k], WE[k])), [`सरासरी = ${avg}|average ${avg}`, `जास्त: ${mx.filter(x => x > avg).join(', ')}|above it: ${mx.filter(x => x > avg).join(', ')}`]), BF(false), BF(true, mx.map((x, i) => (x > avg ? i : -1)).filter(i => i >= 0))); }];
   GA.ga_seriesSq = ['आकृतिबंध: वर्ग ± 1, क्रमवार गुणाकार|Patterns: squares ± 1, consecutive products', R => {
     if (R.r() < 0.5) { const s = R.ri(3, 5), arr = [...Array(7)].map((_, i) => (s + i) ** 2 + (i % 2 ? 1 : -1) * (s % 2 ? 1 : -1)), k = R.ri(2, 5), a = arr[k];
       return G(R, `आकृतिबंधात ? च्या जागी असणारी संख्या कोणती? ${arr.map((x, i) => i === k ? '?' : x).join(', ')}`, `Which number replaces ? : ${arr.map((x, i) => i === k ? '?' : x).join(', ')}`, a, [a + 1, a - 1, a + 2, (s + k) ** 2 === a ? a + 3 : (s + k) ** 2].filter(x => x !== a),
@@ -3549,15 +3549,15 @@
      PYQ: 2025 (संच B), 2024, 2013, 2014 — अधिकृत उत्तरसूचीवरून; विज्ञानाची माहिती शालेय पुस्तके + संदर्भ पुस्तकांवरून तपासली (मजकूर आपल्या शब्दांत). */
   const P2Q = (les, y, n, q, o, k, steps, en) => PYQ.push([les, `TET ${y} P2 · प्र. ${n}`, q, o, k, en || null, steps || []]);
   const M2_LESSONS = [
-    ['m2_num', 'संख्या, करणी व घातांक', 'Numbers, surds and indices', ['g2_powRem', 'g2_mixed', 'g2_cubeFrac', 'g2_surd', 'g2_fracMid', 'g2_expo'], ['ga_unit', 'ga_sqrt', 'ga_idSimp', 'ga_fracBetween', 'm7index', 'm7nested', 'm7sqFrac', 'm7recur', 'm7greatest', 'decOrder']],
-    ['m2_alg', 'बहुपदी व बैजिक राशी', 'Polynomials and algebraic expressions', ['g2_xinv', 'g2_remThm', 'g2_factorK', 'g2_sqCut'], ['m7identity', 'm7factor', 'm7value', 'expr']],
-    ['m2_eq', 'समीकरणे व शाब्दिक उदाहरणे', 'Equations and word problems', ['g2_consec3', 'g2_ageRatio', 'g2_chain'], ['ga_eq2', 'ga_numEq', 'ga_sumDif', 'ga_consec', 'm7linear', 'm7ageRatio', 'age']],
-    ['m2_ratio', 'गुणोत्तर, प्रमाण व चलन', 'Ratio, proportion and variation', ['g2_inv'], ['ga_chain', 'ga_days', 'ga_wage', 'm7share', 'm7workers', 'unitary', 'work']],
-    ['m2_pct', 'शेकडेवारी, नफा-तोटा व व्याज', 'Percentage, profit-loss and interest', ['g2_ci', 'g2_disc', 'g2_spFrac', 'g2_succ'], ['ga_pctMax', 'ga_kTimes', 'ga_siTot', 'm7profit', 'm7disc', 'm7ci', 'm7si', 'm7pctEq', 'm7deprec']],
-    ['m2_stat', 'सरासरी व सांख्यिकी', 'Average and statistics', ['g2_avgRep', 'g2_median'], ['m7avg', 'm7avgTable', 'm7graph', 'm7pie', 'ga_table']],
-    ['m2_tri', 'त्रिकोण, एकरूपता व समरूपता', 'Triangles, congruence and similarity', ['g2_triSides', 'g2_midTri', 'g2_heronMed'], ['m7triAngle', 'm7pyth', 'm7eqTri', 'ga_tri3']],
+    ['m2_num', 'संख्या, करणी व घातांक', 'Numbers, surds and indices', ['g2_powRem', 'g2_mixed', 'g2_cubeFrac', 'g2_surd', 'g2_fracMid', 'g2_expo'], ['ga_unit', 'ga_sqrt', 'ga_idSimp', 'ga_fracBetween', 'm7index', 'm7nested', 'm7sqFrac', 'm7recur', 'm7greatest', 'decOrder', 'ga_lcmRem', 'ga_hcf', 'lcm', 'divisible', 'ga_prime']],
+    ['m2_alg', 'बहुपदी व बैजिक राशी', 'Polynomials and algebraic expressions', ['g2_xinv', 'g2_remThm', 'g2_factorK', 'g2_sqCut'], ['m7identity', 'm7factor', 'm7value', 'expr', 'm7sqFrac', 'ga_idSimp']],
+    ['m2_eq', 'समीकरणे व शाब्दिक उदाहरणे', 'Equations and word problems', ['g2_consec3', 'g2_ageRatio', 'g2_chain', 'g2_save'], ['ga_eq2', 'ga_numEq', 'ga_sumDif', 'ga_consec', 'm7linear', 'm7ageRatio', 'age', 'ga_chain']],
+    ['m2_ratio', 'गुणोत्तर, प्रमाण व चलन', 'Ratio, proportion and variation', ['g2_inv'], ['ga_chain', 'ga_days', 'ga_wage', 'm7share', 'm7workers', 'unitary', 'work', 'ga_unitMax', 'm7mix']],
+    ['m2_pct', 'शेकडेवारी, नफा-तोटा व व्याज', 'Percentage, profit-loss and interest', ['g2_ci', 'g2_disc', 'g2_spFrac', 'g2_succ', 'g2_chainSale'], ['ga_pctMax', 'ga_kTimes', 'ga_siTot', 'm7profit', 'm7disc', 'm7ci', 'm7si', 'm7pctEq', 'm7deprec', 'm7comm']],
+    ['m2_stat', 'सरासरी व सांख्यिकी', 'Average and statistics', ['g2_avgRep', 'g2_median', 'g2_avgMix'], ['m7avg', 'm7avgTable', 'm7graph', 'm7pie', 'ga_table']],
+    ['m2_tri', 'त्रिकोण, एकरूपता व समरूपता', 'Triangles, congruence and similarity', ['g2_triSides', 'g2_midTri', 'g2_heronMed'], ['m7triAngle', 'm7pyth', 'm7eqTri', 'ga_tri3', 'm7angles', 'ga_comp']],
     ['m2_quad', 'चौकोन व रचना', 'Quadrilaterals and constructions', ['g2_quadRatio', 'g2_polyAng'], ['m7quad', 'm7polygon', 'ga_parAngle', 'ga_rectDiag']],
-    ['m2_circ', 'वर्तुळ', 'Circle', ['g2_tanLen', 'g2_cycAng'], ['m7cyclic', 'm7inscribed', 'ga_circ', 'ga_sqCircle', 'ga_eqCircle']],
+    ['m2_circ', 'वर्तुळ', 'Circle', ['g2_tanLen', 'g2_cycAng'], ['m7cyclic', 'm7inscribed', 'ga_circ', 'ga_sqCircle', 'ga_eqCircle', 'm7circle']],
     ['m2_mens', 'क्षेत्रफळ, पृष्ठफळ व घनफळ', 'Area, surface area and volume', ['g2_cyl', 'g2_trap', 'g2_scale3'], ['ga_tank', 'ga_paint', 'ga_prism', 'm7circle', 'm7road', 'm7solid', 'm7tank', 'm7sqArea']],
     ['m2_coord', 'निर्देशक भूमिती व आलेख', 'Coordinate geometry and graphs', ['g2_quadrant', 'g2_dist'], []],
     ['m2_ped', 'गणिताचे अध्यापनशास्त्र (6वी–8वी)', 'Teaching mathematics (Classes 6–8)', [], []],
@@ -3589,7 +3589,7 @@
       [`${a} = ${d} × ${k} ${plus ? '+' : '−'} 1 → ${d} ने भागल्यास बाकी ${plus ? '1' : '−1'}|${a} = ${d} × ${k} ${plus ? '+' : '−'} 1 → remainder ${plus ? '1' : '−1'}`,
         plus ? `⚡ 1 चा कितीही घात = 1 → बाकी 1|⚡ any power of 1 is 1 → remainder 1` : `⚡ (−1) चा घात ${n} ${n % 2 ? 'विषम → −1, म्हणजे बाकी ' + (d - 1) : 'सम → 1'}|⚡ (−1) to an ${n % 2 ? 'odd power is −1, i.e. remainder ' + (d - 1) : 'even power is 1'}`]); }];
   GB.g2_mixed = ['मिश्र अपूर्णांकांची बेरीज-वजाबाकी|Adding and subtracting mixed numbers', R => {
-    const ds = R.shuffle([3, 4, 5, 6, 8, 9, 10, 12, 15]).slice(0, 3), w = [R.ri(2, 9), R.ri(8, 15), R.ri(2, 7)], nu = ds.map(d => R.ri(1, d - 1));
+    const ds = R.shuffle([3, 4, 5, 6, 8, 9, 10, 12, 15]).slice(0, 3), w = [R.ri(2, 9), R.ri(8, 15), R.ri(2, 7)], nu = ds.map(d => { let u; do { u = R.ri(1, d - 1); } while (gcd2(u, d) !== 1); return u; });
     const L = ds.reduce((x, y) => lcm2(x, y)), val = (w[0] * ds[0] + nu[0]) * L / ds[0] + (w[1] * ds[1] + nu[1]) * L / ds[1] - (w[2] * ds[2] + nu[2]) * L / ds[2];
     const a = mixS(val, L), m = (i) => `${w[i]} ${nu[i]}/${ds[i]}`;
     return G(R, `${m(0)} + ${m(1)} − ${m(2)} = ?`, `${m(0)} + ${m(1)} − ${m(2)} = ?`, a, [mixS(val + L, L), mixS(val - L, L), mixS(val + 1, L), mixS(val - 2, L), mixS(val + 2 * L, L)],
@@ -3634,7 +3634,7 @@
     return G(R, `(x${sup(n)} + ${c}) ला (${div}) ने भागल्यास बाकी किती?`, `If (x${sup(n)} + ${c}) is divided by (${div}), what is the remainder?`, ans, [c, plus ? (n % 2 ? c + 1 : c - 1) : c - 1, 0, c + 2, `x${sup(n - 1)} + ${c}`],
       [`${div} = 0 → x = ${plus ? '−1' : '1'}`, `${plus ? '(−1)' : '1'}${sup(n)} + ${c} = ${plus ? (n % 2 ? '−1' : '1') : '1'} + ${c} = ${ans}`, `⚡ बाकी = p(${plus ? '−1' : '1'}) — भागाकार करायची गरज नाही|⚡ remainder = p(${plus ? '−1' : '1'}) — no long division needed`]); }];
   GB.g2_factorK = ['सामाईक अवयवावरून k|Find k from a common factor', R => {
-    const a = R.ri(2, 6), s = R.ri(1, 5), t = R.ri(1, 6), k = a - t; if (k === 0) return null;
+    const a = R.ri(2, 6), s = R.ri(1, 5), t = R.ri(1, 6), k = a - t; if (k === 0 || s === t) return null;
     const p1 = `x² ${s - a >= 0 ? '+ ' + (s - a) : '− ' + (a - s)}x − ${a * s}`.replace('+ 0x ', '').replace('+ 1x', '+ x').replace('− 1x', '− x');
     const kx = k > 0 ? `${k}` : `(${k})`;
     return G(R, `(x − ${a}) हा (${p1}) व (x² − kx − ${a * t}) यांचा म.सा.वि. आहे, तर k = ?`, `(x − ${a}) is the H.C.F. of (${p1}) and (x² − kx − ${a * t}). Find k.`, k, [k + 1, k - 1, -k, a, t].filter(x => x !== k),
@@ -3693,6 +3693,39 @@
     const v = R.ri(0, 1), ans = v ? med : +modes[0], wr = [s[0], s[n - 1], Math.round(xs.reduce((a, b) => a + b) / n), v ? +modes[0] : med, s[(n - 1) / 2 + 1]].filter(x => x !== ans);
     return G(R, `${xs.join(', ')} या प्राप्तांकांचा ${v ? 'मध्यक' : 'बहुलक'} किती?`, `What is the ${v ? 'median' : 'mode'} of ${xs.join(', ')}?`, ans, wr,
       [v ? `चढता क्रम: ${s.join(', ')} → मधला = ${med}|ascending: ${s.join(', ')} → middle = ${med}` : `सर्वाधिक वेळा येणारी संख्या = ${modes[0]}|the number that comes most often = ${modes[0]}`, '⚡ मध्यकासाठी आधी क्रम लावा; बहुलक = सर्वांत जास्त वेळा|⚡ order first for the median; mode = most frequent']); }];
+  GB.g2_save = ['पगार, खर्च व बचतीचे गुणोत्तर|Salaries, spending and the ratio of savings', R => {
+    const sp = [60, 70, 75, 80, 85, 90], a = R.pick(sp), b = R.pick(sp.filter(x => x !== a)), sa = 100 - a, sb = 100 - b, p = R.ri(8, 40), q = R.ri(8, 40); if (p === q) return null;
+    const P = 1000 * p, Q = 1000 * q, [m, n] = fr(P * sa, Q * sb); if (m > 20 || n > 20) return null;
+    const T = P + Q, [pp, qq] = fr(P, Q), v = R.ri(0, 1), big = P > Q, d = Math.abs(P - Q), ans = v ? P : d, rs = x => `₹ ${nf(Math.round(x))}`;
+    const ask = v ? ['P चा पगार किती', "what is P's salary"] : [`${big ? 'P' : 'Q'} चा पगार ${big ? 'Q' : 'P'} पेक्षा कितीने जास्त`, `by how much does ${big ? 'P' : 'Q'}'s salary exceed ${big ? 'Q' : 'P'}'s`];
+    const wrong = v ? [Q, T * m / (m + n), P + 1000, P - 1000, T / 2] : [T * Math.abs(m - n) / (m + n), d + 1000, d - 1000, d / 2, Math.min(P, Q)];
+    return G(R, `दोन व्यक्ती P व Q यांचा एकूण मासिक पगार ${nf(T)} रुपये आहे. ते अनुक्रमे ${a}% व ${b}% पगार खर्च करतात. त्यांच्या बचतीचे गुणोत्तर ${m} : ${n} असेल, तर ${ask[0]}?`, `The total monthly salary of P and Q is Rs. ${nf(T)}. They spend ${a}% and ${b}% of their salaries respectively. If their savings are in the ratio ${m} : ${n}, ${ask[1]}?`, rs(ans), wrong.filter(x => x > 0).map(rs),
+      [`बचत: P चे ${sa}%, Q चे ${sb}% → ${sa}P : ${sb}Q = ${m} : ${n}|savings: ${sa}% of P and ${sb}% of Q → ${sa}P : ${sb}Q = ${m} : ${n}`, `${n} × ${sa}P = ${m} × ${sb}Q → P : Q = ${pp} : ${qq}`,
+        `एकूण ${nf(T)} चे ${pp + qq} समान भाग: P = ${pp} भाग = ${nf(P)}, Q = ${qq} भाग = ${nf(Q)}|${nf(T)} in ${pp + qq} equal parts: P = ${pp} parts = ${nf(P)}, Q = ${qq} parts = ${nf(Q)}`,
+        v ? `P चा पगार ₹ ${nf(P)}|P's salary is Rs. ${nf(P)}` : `फरक = ${nf(d)} रुपये|difference = Rs. ${nf(d)}`, '⚡ एकूण पगार बचतीच्या गुणोत्तरात वाटू नका; आधी बचतीचे टक्के लावा|⚡ do not split the total in the savings ratio; apply the saving percents first']); }];
+  GB.g2_chainSale = ['साखळी विक्री व भागांत विक्री|Chain sale and sale in parts', R => {
+    const pc = x => `${+Math.abs(x).toFixed(2)}%`, rs = x => `₹ ${nf(Math.round(x * 100) / 100)}`;
+    if (R.r() < 0.5) {
+      const p = R.pick([10, 20, 25, 30, 40, 50]), q = R.pick([10, 20, 25]), lossB = R.r() < 0.7, g2 = lossB ? 100 - q : 100 + q, x = 100 * R.ri(4, 30), X = x * (100 + p) * g2 / 10000; if (!Number.isInteger(X) || X === x) return null;
+      return G(R, `A ने B ला एक वस्तू ${p}% नफ्याने विकली. B ने तीच वस्तू C ला ${q}% ${lossB ? 'तोट्याने' : 'नफ्याने'} विकली. C ने ती ${nf(X)} रुपयांना घेतली, तर A ची खरेदी किंमत किती?`, `A sold an article to B at a profit of ${p}%. B sold it to C at a ${lossB ? 'loss' : 'profit'} of ${q}%. C paid Rs. ${nf(X)}. What was A's cost price?`, rs(x), [rs(X), rs(X * 100 / (100 + p + g2 - 100)), rs(X * 100 / (100 + p)), rs(x + 100), rs(x - 100)],
+        [`A ची खरेदी x → B ने दिले x × ${(100 + p) / 100} → C ने दिले x × ${(100 + p) / 100} × ${g2 / 100}|A's cost x → B paid x × ${(100 + p) / 100} → C paid x × ${(100 + p) / 100} × ${g2 / 100}`, `x × ${+((100 + p) * g2 / 10000).toFixed(4)} = ${nf(X)} → x = ${nf(x)}`, '⚡ टक्के एकमेकांत मिळवू-वजा करू नका; गुणक एकमेकांनी गुणा|⚡ do not add or subtract the percents; multiply the factors']);
+    }
+    const [u, w, fm, fe] = R.pick([[1, 2, 'अर्धा', 'half'], [1, 3, 'एक-तृतीयांश', 'one-third'], [2, 3, 'दोन-तृतीयांश', 'two-thirds'], [1, 4, 'एक-चतुर्थांश', 'one-quarter'], [3, 4, 'तीन-चतुर्थांश', 'three-quarters']]);
+    const l = R.pick([5, 10, 15, 20, 25]), g = R.pick([5, 10, 15, 20, 25, 30]), C = R.pick([600, 1200, 1800, 2400, 3600, 4800]), net = ((w - u) * g - u * l) / w; if (!Number.isInteger(net * 100)) return null;
+    const res = v => (v === 0 ? LNG('ना नफा ना तोटा', 'no profit, no loss') : `${pc(v)} ${v > 0 ? LNG('नफा', 'profit') : LNG('तोटा', 'loss')}`);
+    const A = C * u / w, B = C - A, sA = A * (100 - l) / 100, sB = B * (100 + g) / 100, got = sA + sB;
+    return G(R, `एका व्यापाऱ्याने ${nf(C)} रुपयांचा माल खरेदी केला. त्याने ${fm} माल ${l}% तोट्याने व उरलेला माल ${g}% नफ्याने विकला, तर संपूर्ण व्यवहारात त्याला शेकडा किती नफा किंवा तोटा झाला?`, `A trader bought goods for Rs. ${nf(C)}. He sold ${fe} of the goods at a loss of ${l}% and the rest at a profit of ${g}%. What is his overall percent profit or loss?`, res(net), [res(-net), res((g - l) / 2), res(g - l), res(net + (net >= 0 ? 1 : -1)), res(-(g - l) / 2)],
+      [`${fm} माल = ${nf(A)} → ${l}% तोटा → ${nf(sA)}|${fe} of the goods = ${nf(A)} → ${l}% loss → ${nf(sA)}`, `उरलेला माल = ${nf(B)} → ${g}% नफा → ${nf(sB)}|the rest = ${nf(B)} → ${g}% profit → ${nf(sB)}`,
+        `एकूण विक्री ${nf(got)}; ${got === C ? 'नफा-तोटा नाही' : (got > C ? 'नफा ' : 'तोटा ') + nf(Math.abs(got - C)) + ' → ' + nf(Math.abs(got - C)) + ' ÷ ' + nf(C) + ' × 100 = ' + pc(net)}|total sale ${nf(got)}; ${got === C ? 'no profit or loss' : (got > C ? 'profit ' : 'loss ') + nf(Math.abs(got - C)) + ' → ' + nf(Math.abs(got - C)) + ' ÷ ' + nf(C) + ' × 100 = ' + pc(net)}`,
+        '⚡ दोन टक्क्यांची साधी सरासरी घेऊ नका; मालाच्या भागानुसार भार द्या|⚡ do not take the plain average of the two percents; weight each by its part of the goods']); }];
+  GB.g2_avgMix = ['सरासरी: क्रमागत संख्या व पास-नापास गट|Average: consecutive numbers and pass-fail groups', R => {
+    if (R.r() < 0.4) { const a = R.r() < 0.5 ? 1 : R.ri(2, 40), b = a + R.ri(20, 150), avg = (a + b) / 2, s = (b - a + 1) * (a + b) / 2;
+      return G(R, `${a} ते ${b} या सर्व नैसर्गिक संख्यांची सरासरी किती?`, `What is the average of all the natural numbers from ${a} to ${b}?`, dec(avg), [dec(avg - 1), dec(avg + 1), dec((b - a) / 2), dec(b / 2), String(s)],
+        ['⚡ क्रमागत संख्यांची सरासरी = (पहिली + शेवटची) ÷ 2|⚡ average of consecutive numbers = (first + last) ÷ 2', `(${a} + ${b}) ÷ 2 = ${dec(avg)}`]); }
+    const N = R.pick([40, 50, 60, 80, 100, 120]), f = R.ri(4, N / 2), Pa = R.ri(45, 70), Fa = R.ri(12, 30), tot = Pa * (N - f) + Fa * f; if (tot % N) return null;
+    const M = tot / N, failAsk = R.r() < 0.6, ans = failAsk ? f : N - f;
+    return G(R, `एका परीक्षेत ${N} विद्यार्थ्यांच्या गुणांची सरासरी ${M} आहे. पास विद्यार्थ्यांची सरासरी ${Pa} व नापास विद्यार्थ्यांची सरासरी ${Fa} आहे, तर ${failAsk ? 'नापास' : 'पास'} विद्यार्थी किती?`, `In an exam the average mark of ${N} students is ${M}. The average of those who passed is ${Pa} and of those who failed is ${Fa}. How many students ${failAsk ? 'failed' : 'passed'}?`, ans, [N - ans, ans + 4, ans - 4, Pa - M, M - Fa].filter(x => x > 0),
+      [`नापास f: ${Pa}(${N} − f) + ${Fa}f = ${N} × ${M} = ${tot}|failed f: ${Pa}(${N} − f) + ${Fa}f = ${N} × ${M} = ${tot}`, `${Pa - Fa}f = ${Pa * N - tot} → f = ${f} नापास, ${N - f} पास|${Pa - Fa}f = ${Pa * N - tot} → f = ${f} failed, ${N - f} passed`, `⚡ पास : नापास = (${M} − ${Fa}) : (${Pa} − ${M})|⚡ passed : failed = (${M} − ${Fa}) : (${Pa} − ${M})`]); }];
   const LET = [['(अ)', '(a)'], ['(ब)', '(b)'], ['(क)', '(c)'], ['(ड)', '(d)']];
   const setTxt = ix => (ix.length === 4 ? LNG('सर्व (अ), (ब), (क), (ड)', 'All (a), (b), (c), (d)') : ix.length === 1 ? LNG(`फक्त ${LET[ix[0]][0]}`, `Only ${LET[ix[0]][1]}`) : LNG(ix.map(i => LET[i][0]).join(', ').replace(/, ([^,]*)$/, ' व $1'), ix.map(i => LET[i][1]).join(', ').replace(/, ([^,]*)$/, ' and $1')));
   GB.g2_triSides = ['त्रिकोण होऊ शकेल अशा बाजू|Sides that can form a triangle', R => {
@@ -3813,9 +3846,9 @@
   TF.push(['m2_quad', 'आयत, समभुज चौकोन व चौरस यांबाबत|about rectangles, rhombuses and squares', ['आयताचे सर्व कोन काटकोन व कर्ण समान|all angles of a rectangle are right angles and its diagonals are equal', 'समभुज चौकोनाचे कर्ण परस्परांचे लंबदुभाजक|the diagonals of a rhombus are perpendicular bisectors of each other', 'समभुज चौकोनाचे क्षेत्रफळ = ½ × कर्णांचा गुणाकार|area of a rhombus = ½ × product of the diagonals', 'चौरसाचे कर्ण समान व परस्परांचे लंबदुभाजक|the diagonals of a square are equal and perpendicular bisectors of each other', 'प्रत्येक आयत हा समांतरभुज चौकोन आहे|every rectangle is a parallelogram'],
     ['आयताचे कर्ण नेहमी परस्परांना लंब|the diagonals of a rectangle are always perpendicular', 'समभुज चौकोनाचे कर्ण नेहमी समान|the diagonals of a rhombus are always equal', 'प्रत्येक आयत चौरस असतो|every rectangle is a square', 'समांतरभुज चौकोनाचे सर्व कोन काटकोन असतात|all angles of a parallelogram are right angles']]);
   GR('m2_circ', 'g2fact', [['स्पर्शिका|Tangent', ['स्पर्शबिंदूतून काढलेल्या त्रिज्येला लंब|perpendicular to the radius at the point of contact', 'बाह्यबिंदूतून काढलेले दोन स्पर्शिकाखंड समान|the two tangent segments from an exterior point are equal']],
-    ['व्यास|Diameter', ['सर्वांत मोठी जीवा|the longest chord', 'अर्धवर्तुळात अंतर्लिखित कोन काटकोन|the angle in a semicircle is a right angle']],
+    ['व्यास|Diameter', ['सर्वांत मोठी जीवा|the longest chord']],
     ['जीवा|Chord', ['केंद्रातून जीवेवर टाकलेला लंब जीवेला दुभागतो|the perpendicular from the centre bisects the chord', 'समान जीवा केंद्रापासून समान अंतरावर|equal chords are equidistant from the centre']],
-    ['अंतर्लिखित कोन|Inscribed angle', ['केंद्रीय कोनाच्या निम्मा|half of the central angle', 'एकाच कंसातील अंतर्लिखित कोन समान|angles in the same arc are equal']],
+    ['अंतर्लिखित कोन|Inscribed angle', ['केंद्रीय कोनाच्या निम्मा|half of the central angle', 'एकाच कंसातील अंतर्लिखित कोन समान|angles in the same arc are equal', 'अर्धवर्तुळात अंतर्लिखित कोन काटकोन|the angle in a semicircle is a right angle']],
     ['वर्तुळाचे क्षेत्रफळ व परीघ|Area and circumference', ['क्षेत्रफळ = πr², परीघ = 2πr|area = πr², circumference = 2πr']]]);
   GR('m2_mens', 'g2fact', [['वृत्तचिती|Cylinder', ['घनफळ = πr²h|volume = πr²h', 'वक्रपृष्ठफळ = 2πrh|curved surface = 2πrh']], ['शंकू|Cone', ['घनफळ = ⅓πr²h|volume = ⅓πr²h', 'वक्रपृष्ठफळ = πrl|curved surface = πrl']], ['गोल|Sphere', ['घनफळ = 4/3 πr³|volume = 4/3 πr³', 'पृष्ठफळ = 4πr²|surface = 4πr²']],
     ['घन|Cube', ['घनफळ = a³|volume = a³', 'एकूण पृष्ठफळ = 6a²|total surface = 6a²']], ['इष्टिकाचिती|Cuboid', ['घनफळ = l × b × h|volume = l × b × h', 'एकूण पृष्ठफळ = 2(lb + bh + lh)|total surface = 2(lb + bh + lh)']], ['त्रिकोण (हेरॉन)|Triangle (Heron)', ['√[s(s − a)(s − b)(s − c)], s = अर्धपरिमिती|√[s(s − a)(s − b)(s − c)], s = semi-perimeter']]]);
@@ -3827,7 +3860,7 @@
     ['प्रत्येक समभुज चौकोन चौरस असतो|every rhombus is a square', 'समलंब चौकोनाचे कर्ण नेहमी समान|the diagonals of a trapezium are always equal', 'पतंगाच्या सर्व बाजू समान|all sides of a kite are equal', 'विशालकोन त्रिकोणाचा लंबसंपात त्रिकोणाच्या आत असतो|the orthocentre of an obtuse triangle is inside it']]);
   TF.push(['m2_circ', 'वर्तुळाबाबत|about circles', ['स्पर्शिका स्पर्शबिंदूतून जाणाऱ्या त्रिज्येला लंब असते|a tangent is perpendicular to the radius at the point of contact', 'व्यास ही सर्वांत मोठी जीवा|the diameter is the longest chord', 'चक्रीय चौकोनाचे संमुख कोन पूरक|opposite angles of a cyclic quadrilateral are supplementary', 'अर्धवर्तुळातील अंतर्लिखित कोन काटकोन|the angle in a semicircle is a right angle'],
     ['एका बिंदूतून वर्तुळाला तीन स्पर्शिका काढता येतात|three tangents can be drawn from a point to a circle', 'अंतर्लिखित कोन केंद्रीय कोनाच्या दुप्पट|an inscribed angle is double the central angle', 'स्पर्शिका वर्तुळाला दोन बिंदूंत छेदते|a tangent cuts the circle at two points', 'प्रत्येक समांतरभुज चौकोन चक्रीय असतो|every parallelogram is cyclic']]);
-  cat('g2meth', r => [`"${r}" — ही कोणती अध्यापन पद्धत?`, `"${r}" — which teaching method is this?`], l => [`${l} पद्धतीचे वैशिष्ट्य कोणते?`, `What is a feature of the ${l} method?`], null, ['पद्धत|Method', 'वैशिष्ट्य|Feature']);
+  cat('g2meth', r => [`"${r}" — ही कोणती अध्यापन पद्धत?`, `"${r}" — which teaching method is this?`], l => [`${l} — या पद्धतीचे वैशिष्ट्य कोणते?`, `What is a feature of the ${l}?`], null, ['पद्धत|Method', 'वैशिष्ट्य|Feature']);
   GR('m2_ped', 'g2meth', [['पृथक्करण पद्धत|Analytic method', ['अज्ञाताकडून ज्ञाताकडे; सिद्धतेचा मार्ग शोधायला शिकवते|from unknown to known; teaches how to find a proof']], ['संश्लेषण पद्धत|Synthetic method', ['ज्ञाताकडून अज्ञाताकडे; तयार सिद्धता नीटपणे मांडते|from known to unknown; sets out a finished proof neatly']],
     ['उद्गामी पद्धत|Inductive method', ['उदाहरणांवरून सामान्य नियम|a general rule from examples']], ['अवगामी पद्धत|Deductive method', ['नियम आधी, मग उदाहरणांना लावणे|rule first, then applied to examples']],
     ['शोधक (ह्युरिस्टिक) पद्धत|Heuristic method', ['विद्यार्थी स्वतः शोध घेतो — आर्मस्ट्राँग|the learner discovers — Armstrong']], ['प्रकल्प पद्धत|Project method', ['वास्तव जीवनातील काम गटाने पूर्ण करणे — किलपॅट्रिक|a real-life task done by a group — Kilpatrick']],
