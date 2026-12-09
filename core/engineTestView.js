@@ -119,9 +119,10 @@ const ENGINE_TEST_VIEW = (() => {
     box.innerHTML = `<b>🎓 Engine courses</b> <span class="etv-note">engine चे courses server आपोआप बनवतो (नवा engine आला की नवा course पण). विषय व धडे engine मधून; नाव, किंमत, सूट, cover, चालू/बंद Admin च्या Classes / Pricing tab मधून.</span>
       <div class="etv-row"><button type="button" class="etv-b" data-cact="ensure">🔄 Engine मधून आत्ता तपासा</button>${window.QUOTE_STOCK ? ' <button type="button" class="etv-b" data-cact="quotes">💬 सुविचार (Home banner)</button>' : ''}</div>` + d.list.map(c => `
       <div class="etv-row" data-ckey="${esc(c.key)}" style="border-top:1px solid #8883;padding-top:6px">
-        <span style="flex:1 1 220px"><b>${esc(c.key)}</b> · ${c.exam === '4' ? '4थी' : '7वी'} · ${c.lang === 'en' ? 'English' : c.lang === 'semi' ? 'सेमी' : 'मराठी'} माध्यम<br>
+        <span style="flex:1 1 220px"><b>${esc(c.key)}</b> · ${c.group === 'exam' ? '🎯 स्पर्धा परीक्षा' : '🎒 शालेय'} · ${c.exam === '4' ? '4थी' : c.exam === '7' ? '7वी' : esc(c.exam)} · ${c.lang === 'en' ? 'English' : c.lang === 'semi' ? 'सेमी' : 'मराठी'} माध्यम<br>
         ${c.linked ? `✅ <b>${esc(c.linked.name)}</b>${c.linked.active ? '' : ' (बंद)'} · ${esc(price(c.linked.prices))} · ${c.linked.subjects.map(s => `${esc(s.name)} ${s.chapters}`).join(', ')}` : '<span class="etv-note">⏳ server पुढच्या start ला बनवेल (किंवा "आत्ता तपासा")</span>'}</span>
-      </div>`).join('') + `<p class="etv-note" id="etv-cmsg">${esc(CS.msg)}</p>`;
+      </div>`).join('') + `<p class="etv-note" id="etv-cmsg">${esc(CS.msg)}</p><div id="etv-interest"></div>`;
+    interest();
     box.onclick = async e => {
       const a = e.target.dataset.cact; if (a === 'quotes') { window.QUOTE_STOCK?.open(); return; } if (a !== 'ensure') return; e.stopPropagation();
       e.target.disabled = true;
@@ -134,6 +135,19 @@ const ENGINE_TEST_VIEW = (() => {
     };
   }
 
+
+  // 📊 "लवकरच" courses: मागणी (owner 2026-12-09) — the app's "🙋 मला हा course हवा" taps, counted by the rank worker
+  // (TeachingBoard-backend/rank-worker). Shown only when its URL is set (core/examConfig.js RANK_URL); never Render.
+  async function interest() {
+    const box = document.getElementById('etv-interest'), url = window.NKS_EXAM_CFG?.RANK_URL; if (!box || !url) return;
+    box.innerHTML = '<p class="etv-note">📊 लवकरच courses: मागणी — लोड होत आहे…</p>';
+    try {
+      const r = await fetch(url + '/interest/summary').then(x => x.json());
+      const rows = r?.rows || [];
+      box.innerHTML = `<div style="border-top:1px solid #8883;padding-top:6px;margin-top:6px"><b>📊 लवकरच courses: मागणी</b> <span class="etv-note">app मधील "🙋 मला हा course हवा" (एक phone = एक मत)</span>${rows.length ? rows.map(x => `<div class="etv-row"><span style="flex:1">${x.group === 'exam' ? '🎯' : '🎒'} ${esc(x.course)}</span><b>${x.n}</b></div>`).join('') : '<p class="etv-note">अजून कोणी निवडले नाही.</p>'}
+        <div style="margin-top:8px"><b>✍ लिहून मागितलेले courses</b> <span class="etv-note">एकसारखे शब्द एकत्र (lower case), नवी मागणी आधी</span></div>${(r?.custom || []).length ? r.custom.map(x => `<div class="etv-row"><span style="flex:1">${x.group === 'exam' ? '🎯' : '🎒'} ${esc(x.text)} <span class="etv-note">${esc(new Date(x.last).toLocaleDateString('en-IN'))}</span></span><b>${x.n}</b></div>`).join('') : '<p class="etv-note">अजून कोणी लिहिले नाही.</p>'}</div>`;
+    } catch (e) { box.innerHTML = `<p class="etv-note">📊 मागणी: worker ला जोडता आले नाही (${esc(e.message || '')})</p>`; }
+  }
 
   const M = { batch: '', open: false };
   async function maha() {
@@ -199,6 +213,6 @@ const ENGINE_TEST_VIEW = (() => {
         <details><summary>${L ? 'Solution' : 'उकल'}</summary><div>${esc(q.explanation || '').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')}</div>${q.sol_image ? `<img src="${q.sol_image}" alt="">` : ''}</details>
       </div>`).join('');
   }
-  return { open };
+  return { open, interest };
 })();
 if (typeof window !== 'undefined') window.ENGINE_TEST_VIEW = ENGINE_TEST_VIEW;
