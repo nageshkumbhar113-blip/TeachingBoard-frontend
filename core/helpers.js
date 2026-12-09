@@ -173,6 +173,7 @@ const API = (() => {
       free_until: String(user.free_until || '').trim(),
       school_name: String(user.school_name || '').trim(),   // 📊 the progress card (2026-12-04)
       engine_courses: (rememberEngineCourses(user.engine_courses, true), undefined),
+      engine_groups: (rememberEngineGroups({ groups: user.engine_groups }), undefined),
       server_seen: (() => { const a = Date.parse(user.server_time || '') || 0; if (a) _setClockMax(a); return new Date(Math.max(a, Date.now())).toISOString(); })(),
       // Free-part visitor (no login): see startGuestSession / student-app/guest.js.
       guest: user.guest === true,
@@ -197,6 +198,26 @@ const API = (() => {
   function rememberEngineCourses(map, replace = false) {
     if (!map || typeof map !== 'object') return;
     try { localStorage.setItem(ENG_KEY, JSON.stringify(replace ? map : { ...engineCourseMap(), ...map })); } catch { /* private mode */ }
+  }
+  // ── 🎒 / 🎯 the course group (owner 2026-12-09): key → 'school' | 'exam' from the server's course registry
+  // (utils/engineCourses.js COURSES), kept on the phone with the "लवकरच" lists. Every feature asks engineGroupOf —
+  // never a course's name. A class with no engine key (8th NMMS …) or nothing known yet = 'school'.
+  const ENG_GROUP_KEY = 'nks_engine_groups';
+  function engineGroups() { try { return JSON.parse(localStorage.getItem(ENG_GROUP_KEY) || '{}') || {}; } catch { return {}; } }
+  function rememberEngineGroups(p) {
+    if (!p || typeof p !== 'object') return;
+    const cur = engineGroups(), next = { ...cur };
+    if (p.groups && typeof p.groups === 'object') next.groups = { ...(cur.groups || {}), ...p.groups };
+    if (p.names && typeof p.names === 'object') next.names = { ...(cur.names || {}), ...p.names };
+    if (p.coming_soon && typeof p.coming_soon === 'object') next.coming_soon = p.coming_soon;
+    try { localStorage.setItem(ENG_GROUP_KEY, JSON.stringify(next)); } catch { /* private mode */ }
+  }
+  function engineGroupOf(nameOrKey) {
+    const n = String(nameOrKey || '').trim(), g = engineGroups();
+    if (g.groups?.[n]) return g.groups[n];                // a key
+    const k = engineKeyOf(n);
+    if (k && g.groups?.[k]) return g.groups[k];
+    return g.names?.[n] || 'school';
   }
   // the engine exam of a key: sch4-mr → '4', sch7-en → '7', tet1-mr → 'tet1' (TET keeps its letters)
   function engineExamOf(key) { const p = String(key || '').split('-')[0]; return /^tet/.test(p) ? p : (p.match(/\d+/) || [''])[0]; }
@@ -571,6 +592,7 @@ const API = (() => {
     const payload = await request('/guest/batches');
     const list = Array.isArray(payload?.data) ? payload.data : [];
     rememberEngineCourses(Object.fromEntries(list.filter(b => b.engine_key).map(b => [b.name, b.engine_key])));   // engine courses by key (guests too)
+    rememberEngineGroups({ names: Object.fromEntries(list.filter(b => b.engine_group).map(b => [b.name, b.engine_group])) });
     return list;
   }
 
@@ -1868,6 +1890,7 @@ const API = (() => {
     const payload = await _sharedGet('plans', 30000, () => request('/batches/pricing/all'));
     const list = payload?.data || [];
     rememberEngineCourses(Object.fromEntries(list.filter(b => b?.engine_key).map(b => [b.name, b.engine_key])));
+    rememberEngineGroups({ ...(payload?.engine || {}), names: Object.fromEntries(list.filter(b => b?.engine_group).map(b => [b.name, b.engine_group])) });
     return list;
   }
 
@@ -3557,7 +3580,7 @@ const API = (() => {
     guestEvent, guestEngineTest, saveGuestContact, claimGuestOffer, fetchGuestRank, saveGuestDeviceToken,
     fetchGuestLeads, fetchGuestFunnel, fetchAdContent, fetchMetaAds, fetchMetaStatus, botToken, crmLeadPin, crmBackfill, crmLeadsAdd, crmAppStudents, crmMtList, crmMtReminded, crmLeadPaid, teamMembers, fetchBotConfig, metaUpload, metaVideos, metaAdsets, metaCreateAd, metaAction, fetchGoogleAds, googleAction, googleTopup, googleTopupDelete, adScripts, adScriptSave, adVoice, adScriptDelete, siteExams, siteSeed, siteSave, sitePublish,
     adminOfferConfig, adminStopOffer, adminNotifySchedule, adminTeacherDemo, fetchOfferConfig, fetchWeeklyTests, weeklyHistory, weeklyPracticeMe, fetchTeacherPractice, fetchParentPractice, weeklyRegister, weeklyPaper, weeklyKey, weeklySubmit, weeklyResult, adminWeekly, fetchNextExam, fetchExamDates, addExamDate, deleteExamDate,
-    getStudentProfile, clearStudentProfile, safeNow, engineKeyOf, engineExamOf, rememberEngineCourses,
+    getStudentProfile, clearStudentProfile, safeNow, engineKeyOf, engineExamOf, rememberEngineCourses, engineGroups, engineGroupOf, rememberEngineGroups,
     getTeacherProfile, clearTeacherProfile,
     getParentProfile, clearParentProfile,
     fetchQuiz, fetchPublishedQuizzes, fetchQuizVersions, fetchQuizzesByIds, fetchQuizById, generateQuizQuestions,
