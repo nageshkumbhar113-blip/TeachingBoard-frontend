@@ -1,11 +1,11 @@
-// 📨 Telegram content builder (owner 2026-12-09): a week of daily questions per exam course, made from the ENGINE PACK
+// 📨 Telegram content builder (owner 2026-12-09): a week of daily 20-mark papers per exam course, made from the ENGINE PACK
 // only (the same accurate data as the app; nothing is invented here), plus the PNG cards the bot and the channels post.
 //   node tools/engine-pack/tg-week.cjs [--from 2026-12-14] [--days 7] [--out DIR] [--no-cards]
 //   node tools/engine-pack/tg-week.cjs --monday --rank https://<rank worker> [--week 20261213]   (the महा-Test top-10 cards)
 //   node tools/engine-pack/tg-week.cjs --upload [--out DIR] [--persist-to DIR] [--match REGEX]   → LOCAL wrangler D1 + KV
 //   node tools/engine-pack/tg-week.cjs --upload --remote                          → the real Cloudflare account (owner only)
-// The questions: seeded by course + day (every run the same), 3 different subjects a day, lessons varied over the week,
-// only short text-only MCQs (a Telegram poll: question ≤ 250, options ≤ 100 characters; no pictures) that carry a reason.
+// The questions: a 20-mark paper per course per day (the Mini App test), seeded by course + day, the real paper's weights,
+// lessons and kinds varied, text-only MCQs with 4 options, a key and a real reason (goodReason).
 // English-medium courses: no मराठी subject and no Devanagari at all. The courses come from the server's registry
 // (TeachingBoard-backend/src/utils/engineCourses.js, group 'exam'), so a new exam (TAIT …) appears once it is there.
 const { fs, path, FILES, ROOT } = require('./common.cjs');
@@ -55,7 +55,6 @@ function goodReason(why, o, qtext = '') {
   const rest = tok(why).filter(w => !seen.has(w) && !STOP.has(w) && !/^[\d.½¼¾°%]+$/.test(w) && !/^[अबकडabcdpqrs]$/.test(w) && !/^(i|ii|iii|iv)$/.test(w));
   return rest.length >= 2 && rest.join('').length >= 12;
 }
-const pollFit = q => q.q.length <= 250 && q.o.every(x => x.length <= 100);
 // the day's check: 4 options, a key, a real reason (fails the build if not)
 function checkQ(q, lang) {
   return Array.isArray(q.o) && q.o.length === 4 && q.o.every(x => String(x).trim()) && q.a >= 0 && q.a <= 3 && goodReason(q.why, q.o, q.q) && !(lang === 'en' && DEV.test(JSON.stringify(q)));
@@ -69,24 +68,6 @@ function usable(q, lang) {
   if (/<img|\$\$|\\\(|\[img/i.test(text + o.join(''))) return null;
   if (lang === 'en' && DEV.test(text + o.join('') + why)) return null;   // English medium: no Marathi at all
   return { q: text.replace(/^⭐\s*/, '⭐ '), o, a, why, k: String(q.key || '') };
-}
-async function pickQs(E, c, subjects, day, n, used, level = 3) {
-  const out = [], r = rng(`tg|${c.key}|${day}`);
-  const subs = subjects.slice(), start = Math.floor(r() * subs.length);
-  for (let k = 0; out.length < n && k < subs.length * 3; k++) {
-    const s = subs[(start + k) % subs.length];
-    if (out.some(x => x.s === s.subject) && k < subs.length) continue;   // 3 different subjects first
-    const lessons = s.lessons.filter(l => !used.lessons.has(c.key + '|' + l.name));
-    const pool = lessons.length ? lessons : s.lessons;
-    const les = pool[Math.floor(r() * pool.length)];
-    let qs = [];
-    try { qs = await E.make({ exam: c.exam, subject: s.subject, lessons: [les.name], count: 12, level, lang: c.lang, seed: `tg|${c.key}|${day}|${les.name}` }); } catch { qs = []; }
-    const q = qs.map(x => usable(x, c.lang)).find(x => x && !used.q.has(x.q));
-    if (!q) continue;
-    used.q.add(q.q); used.lessons.add(c.key + '|' + les.name);
-    out.push({ ...q, s: c.lang === 'en' ? (s.subject_en || s.subject) : s.subject, l: c.lang === 'en' ? (les.name_en || les.name) : les.name });
-  }
-  return out;
 }
 
 // 📝 the 20-mark paper (owner 2026-12-09): the real MAHATET weights — बालमानसशास्त्र, मराठी, English 30 marks each, the
@@ -133,21 +114,16 @@ const FEAT = {
   mr: [['📖', 'Notes जे शिकवतात', 'प्रत्येक धडा शिक्षकासारखा: नियम, उदाहरण, ट्रिक आणि सापळे.'], ['🧾', 'खरा पेपर पॅटर्न', 'जुन्या TET पेपरसारखे प्रश्न, त्याच विभागांत आणि त्याच गुणांत.'], ['♾', 'Unlimited सराव', 'प्रत्येक धड्यावर हवे तितके नवे प्रश्न, सोपी ते कठीण पातळी.'], ['🎯', 'अचूकता', 'प्रत्येक उत्तराचे कारण. चूक झाली तर का, ते लगेच.'], ['📉', 'कमकुवत धडा', 'app तुमचा कमकुवत धडा स्वतः शोधते आणि तोच सराव देते.'], ['🏆', 'रविवारचा महा-Test', '150 प्रश्न, 150 मिनिटे, सकाळी 11 वाजता. पहिला मोफत.'], ['🥇', 'नावासह Rank', 'महाराष्ट्रातील उमेदवारांमध्ये तुमचा क्रमांक, टॉप 10 यादी.']],
   en: [['📖', 'Notes that teach', 'Every lesson like a teacher: the rule, an example, a trick and the traps.'], ['🧾', 'The real paper pattern', 'Questions like the past TET papers, in the same parts and marks.'], ['♾', 'Unlimited practice', 'As many new questions as you want on every lesson, easy to hard.'], ['🎯', 'Accuracy', 'A reason for every answer. When you are wrong, you see why at once.'], ['📉', 'Your weak lesson', 'The app finds your weak lesson and gives you practice on it.'], ['🏆', 'The Sunday Maha-Test', '150 questions, 150 minutes, at 11 am. The first one is free.'], ['🥇', 'Rank with names', 'Your place among the candidates, and the top 10 list.']],
 };
-const W = { mr: { app: 'फक्त app मध्ये', day: 'आजचे 3 प्रश्न', ans: 'उत्तरे आणि कारण 👉 @', share: 'रोजचा मोफत सराव', shareP: '3 प्रश्न रोज, उत्तर आणि कारणासह. मित्रांसोबत सराव करा!', start: '▶ सुरू करा', sat: 'उद्या सकाळी 11 वाजता', satP: '150 प्रश्न · नावासह rank · पहिला मोफत', top: 'महा-Test टॉप 10', d: 'दिवस' }, en: { app: 'Only in the app', day: "Today's 3 questions", ans: 'Answers and reasons 👉 @', share: 'Free daily practice', shareP: '3 questions a day, with answers and reasons. Practise with friends!', start: '▶ Start', sat: 'Tomorrow at 11 am', satP: '150 questions · ranks with names · the first one free', top: 'Maha-Test top 10', d: 'Day' } };
+const W = { mr: { app: 'फक्त app मध्ये', test: 'आजची 20 गुणांची मोफत चाचणी', testP: '20 प्रश्न · 20 मिनिटे · प्रत्येक उत्तराचे कारण · नावासह rank', inTg: 'Telegram मध्येच 👉 @', share: '20 गुणांची मोफत चाचणी', shareP: 'खऱ्या पेपरसारखी चाचणी रोज, गुण, कारणे आणि rank सह. मित्रांसोबत द्या!', start: '📝 चाचणी द्या', sat: 'उद्या सकाळी 11 वाजता', satP: '150 प्रश्न · नावासह rank · पहिला मोफत', top: 'महा-Test टॉप 10' }, en: { app: 'Only in the app', test: "Today's free 20-mark test", testP: '20 questions · 20 minutes · a reason for every answer · ranks with names', inTg: 'Right in Telegram 👉 @', share: 'Free 20-mark test', shareP: 'A test like the real paper every day, with your score, reasons and rank. Take it with friends!', start: '📝 Take the test', sat: 'Tomorrow at 11 am', satP: '150 questions · ranks with names · the first one free', top: 'Maha-Test top 10' } };
 const BOT = 'NKsEduOrbitBot';
-function cardsFor(courses, daily) {
+function cardsFor(courses) {
   const list = [];
-  for (const c of courses) for (const [day, qs] of Object.entries(daily[c.key] || {})) {
-    const w = W[c.lang];
-    list.push({ key: `grp:${c.key}:${day}`, w: 1080, h: 1350, html: shell(1080, 1350, `<div class="brand"><span>NKs EduOrbit</span><span>${esc(day.split('-').reverse().join('/'))}</span></div>
-      <div class="h">🗓 ${w.day}<div style="font-size:34px;font-weight:600;opacity:.85">${esc(c.label)}</div></div>
-      ${qs.map((q, i) => `<div class="q"><b>${i + 1}.</b> <span style="white-space:pre-line">${esc(q.q)}</span>${q.o.map((o, j) => `<div class="o">${'ABCD'[j]}) ${esc(o)}</div>`).join('')}</div>`).join('')}
-      <div class="foot"><span>${w.ans}${BOT}</span></div>`) });
-  }
+  // 📝 the daily test card per paper (groups, channels): no questions on it — the test is in the Mini App
+  for (const c of courses) { const w = W[c.lang]; list.push({ key: `test:${c.key}`, w: 1080, h: 1080, html: shell(1080, 1080, `<div class="brand"><span>NKs EduOrbit</span><span>📝</span></div><div class="big" style="margin-top:50px">📝</div><div class="h">${w.test}<div style="font-size:36px;font-weight:600;opacity:.9">${esc(c.label)}</div></div><div class="p">${w.testP}</div><div class="foot"><span>${w.inTg}${BOT}</span><span class="pill">${w.start}</span></div>`, 'linear-gradient(160deg,#2a0f5c,#7b2ff7 45%,#ff3d77 80%,#ff7a18)') }); }
   for (const lang of ['mr', 'en']) {
     const w = W[lang];
     FEAT[lang].forEach(([ic, h, p], i) => list.push({ key: `feat:${lang}:${i + 1}`, w: 1080, h: 1080, html: shell(1080, 1080, `<div class="brand"><span>NKs EduOrbit</span><span>${i + 1}/7</span></div><div class="big" style="margin-top:60px">${ic}</div><div class="h">${esc(h)}</div><div class="p">${esc(p)}</div><div class="foot"><span>@${BOT}</span><span class="pill">${w.app}</span></div>`) }));
-    list.push({ key: `share:${lang}`, w: 1080, h: 1080, html: shell(1080, 1080, `<div class="brand"><span>NKs EduOrbit</span><span>TET</span></div><div class="big" style="margin-top:60px">📚</div><div class="h">${w.share}</div><div class="p">${w.shareP}</div><div class="foot"><span>@${BOT}</span><span class="pill">${w.start}</span></div>`, 'linear-gradient(160deg,#0b1e3f,#173a6b 55%,#e16b13)') });
+    list.push({ key: `share:${lang}`, w: 1080, h: 1080, html: shell(1080, 1080, `<div class="brand"><span>NKs EduOrbit</span><span>TET</span></div><div class="big" style="margin-top:60px">📝</div><div class="h">${w.share}</div><div class="p">${w.shareP}</div><div class="foot"><span>@${BOT}</span><span class="pill">${w.start}</span></div>`, 'linear-gradient(160deg,#0b1e3f,#173a6b 55%,#e16b13)') });
     list.push({ key: `sat:${lang}`, w: 1080, h: 1350, html: shell(1080, 1350, `<div class="brand"><span>NKs EduOrbit</span><span>🏆</span></div><div class="big" style="margin-top:90px">🏆</div><div class="h">${lang === 'en' ? 'Maha-Test' : 'महा-Test'}<br>${w.sat}</div><div class="p">${w.satP}</div><div class="foot"><span>@${BOT}</span><span class="pill">${w.app}</span></div>`, 'linear-gradient(160deg,#0b1e3f,#173a6b 60%,#e16b13)') });
   }
   return list;
@@ -192,7 +168,7 @@ async function render(cards, dir) {
 const sq = s => `'${String(s).replace(/'/g, "''")}'`;
 
 async function build() {
-  const E = loadEngine(), courses = examCourses(E), daily = {}, intro = {}, papers = {};
+  const E = loadEngine(), courses = examCourses(E), papers = {};
   const days = [...Array(DAYS)].map((_, i) => new Date(Date.parse(FROM + 'T00:00:00Z') + i * DAY).toISOString().slice(0, 10));
   for (const c of courses) {
     // the real paper's order: बालमानसशास्त्र, भाषा I, भाषा II, then the content subjects
@@ -200,27 +176,23 @@ async function build() {
     const subjects = E.catalog(c.exam)[0].subjects.filter(s => !(c.lang === 'en' && s.subject === 'मराठी')).filter(s => s.lessons.length)
       .map((s, i) => [ORD.includes(s.subject) ? ORD.indexOf(s.subject) : 10 + i, s]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
     const used = { q: new Set(), lessons: new Set() };
-    daily[c.key] = {}; papers[c.key] = {};
+    papers[c.key] = {};
     for (const d of days) {
       const p = await paperFor(E, c, subjects, d, used);
       const bad = p.filter(q => !checkQ(q, c.lang));
       if (p.length !== 20 || bad.length) { console.log(`⚠ ${c.key} ${d}: ${p.length} questions, ${bad.length} failed the check — day left out`); continue; }
       papers[c.key][d] = p;
-      // the channel polls / group card: 3 poll-sized questions of the paper, 3 different subjects
-      const three = []; for (const q of p) if (pollFit(q) && !three.some(x => x.s === q.s) && three.length < 3) three.push(q);
-      if (three.length === 3) daily[c.key][d] = three;
     }
-    console.log(`${c.key}: ${Object.keys(papers[c.key]).length} papers of 20, ${Object.keys(daily[c.key]).length} days of 3 · ${allocate(subjects).map((n, i) => subjects[i].subject + ' ' + n).join(', ')}`);
+    console.log(`${c.key}: ${Object.keys(papers[c.key]).length} papers of 20 · ${allocate(subjects).map((n, i) => subjects[i].subject + ' ' + n).join(', ')}`);
   }
   fs.mkdirSync(OUT, { recursive: true });
-  const cards = A.includes('--no-cards') ? [] : [...cardsFor(courses, daily), ...(A.includes('--no-rank') ? [] : rankCards(courses))];
+  const cards = A.includes('--no-cards') ? [] : [...cardsFor(courses), ...(A.includes('--no-rank') ? [] : rankCards(courses))];
   const sql = ['-- tg-week.cjs ' + FROM + ' (' + DAYS + ' days) — engine pack questions only'];
   for (const c of courses) sql.push(`INSERT OR REPLACE INTO courses (key, label, lang, ord, active) VALUES (${sq(c.key)}, ${sq(c.label)}, ${sq(c.lang)}, ${c.ord}, 1);`);
-  for (const [k, ds] of Object.entries(daily)) for (const [d, qs] of Object.entries(ds)) sql.push(`INSERT OR REPLACE INTO daily (course, day, qs) VALUES (${sq(k)}, ${sq(d)}, ${sq(JSON.stringify(qs))});`);
   for (const [k, ds] of Object.entries(papers)) for (const [d, qs] of Object.entries(ds)) sql.push(`INSERT OR REPLACE INTO papers (course, day, qs) VALUES (${sq(k)}, ${sq(d)}, ${sq(JSON.stringify(qs))});`);
   for (const c of cards) sql.push(`DELETE FROM card_ids WHERE key = ${sq(c.key)};`);   // a new picture → upload it again
   fs.writeFileSync(path.join(OUT, 'content.sql'), sql.join('\n') + '\n');
-  fs.writeFileSync(path.join(OUT, 'week.json'), JSON.stringify({ from: FROM, days, courses, daily, papers }, null, 1));
+  fs.writeFileSync(path.join(OUT, 'week.json'), JSON.stringify({ from: FROM, days, courses, papers }, null, 1));
   const n = await render(cards, path.join(OUT, 'cards'));
   console.log(`→ ${OUT}: content.sql (${sql.length - 1} rows), ${n} cards`);
 }
