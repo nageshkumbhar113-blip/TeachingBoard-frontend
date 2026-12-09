@@ -93,7 +93,10 @@ const DT_ENGINE = (() => {
   const T = (mr, en) => { const s = C?.en ? String(en).replace(/महा-Test/g, 'Maha-Test') : mr; return window.EXAM_SECTION?.tone ? EXAM_SECTION.tone(s) : s; };
 
   // ── the engine's subject → the class's subject as the Admin named it (English → इंग्रजी …) ──
-  const ALIAS = { 'English': ['English', 'इंग्रजी', 'Eng'], 'गणित': ['गणित', 'Maths', 'Math', 'Mathematics'], 'बुद्धिमत्ता': ['बुद्धिमत्ता', 'Intelligence', 'MAT'], 'मराठी': ['मराठी', 'Marathi'] };
+  // the class's subject for an engine subject — an English-medium class carries the English names (core/engineCourseData.js SUBN.en)
+  const ALIAS = { 'English': ['English', 'इंग्रजी', 'Eng'], 'गणित': ['गणित', 'Maths', 'Math', 'Mathematics'], 'बुद्धिमत्ता': ['बुद्धिमत्ता', 'Intelligence', 'MAT'], 'मराठी': ['मराठी', 'Marathi'],
+    'बालमानसशास्त्र': ['बालमानसशास्त्र', 'Child Development and Pedagogy'], 'परिसर अभ्यास': ['परिसर अभ्यास', 'Environmental Studies', 'EVS'], 'विज्ञान': ['विज्ञान', 'Science'],
+    'इतिहास': ['इतिहास', 'History'], 'भूगोल': ['भूगोल', 'Geography'], 'नागरिकशास्त्र व अर्थशास्त्र': ['नागरिकशास्त्र व अर्थशास्त्र', 'Civics and Economics'] };
   let _bsubs = null;
   async function classSub(sub, batch = C?.batch) {
     if (!_bsubs || _bsubs.batch !== batch) _bsubs = { batch, list: ((await DB.getSubjectsByBatch(batch).catch(() => [])) || []).map(x => x.name || x) };
