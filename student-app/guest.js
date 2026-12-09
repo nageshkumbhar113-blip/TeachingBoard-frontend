@@ -391,7 +391,8 @@ const GUEST = (() => {
       const list = el.querySelector('#gx-list');
       const load = async () => {
         try {
-          const batches = await API.fetchGuestBatches();
+          // the free part is the 🎒 school way in (a child + parents); 🎯 exam courses sign up in the app (EXAM_SECTION)
+          const all = await API.fetchGuestBatches(), batches = window.EXAM_SECTION ? all.filter(b => (b.engine_group || 'school') === 'school') : all;
           if (!batches.length) { list.innerHTML = '<p class="gx-sub">अजून कोणताही class उपलब्ध नाही.</p>'; return; }
           list.innerHTML = batches.map((b, i) => `
             <button type="button" class="gx-pick" data-batch="${_esc(b.name)}" style="animation-delay:${i * 60}ms">

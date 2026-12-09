@@ -1,0 +1,520 @@
+/* ════════════════════════════════════════
+   examSection.js — 🎒 शालेय / 🎯 स्पर्धा परीक्षा (owner 2026-12-09, demo artifact FZi7zMaR5imS7MxfE75sX2)   Global: EXAM_SECTION
+   Two sections of one app. A course's section is its group in the server's course registry (API.engineGroupOf —
+   utils/engineCourses.js COURSES line `group`), never its name, so a new exam (TAIT, police …) = one registry line.
+     • first run (no account on the phone): "तुम्ही कशासाठी आलात?" → the login / registration lists only that section's
+       courses; ⇄ विभाग बदला on that screen and in Profile. Someone already logged in never sees the choice.
+     • the exam section: an adult signs up alone (no school, no teacher code, no parents), no teacher / parent parts,
+       the Digital Teacher speaks to an adult (tone words only), 2 free days (server: FREE_DAYS_EXAM).
+     • the exam महा-Test: Sunday 11:00 on the phone only — the full paper made by the engine with the seed of the week +
+       the course (everyone the same paper), marked on the phone; the first one free, later ones with the plan; the score
+       goes once to the rank worker (core/examConfig.js RANK_URL; off = "rank लवकरच"); a rank card drawn on the phone.
+     • Telegram: a Play install referrer utm_source=telegram&course=<key> (or the same in a web link) skips the choice,
+       opens the registration with that exam course chosen, and the course after login.
+     • "लवकरच" courses: one tap per wished course (several allowed) → the worker once (kept on the phone while it is off);
+       when a wished course comes in the registry, a card says so (a phone flag).
+   No new Render / Atlas call: the course groups and the "लवकरच" lists ride on the pricing list and login / me.
+════════════════════════════════════════ */
+const EXAM_SECTION = (() => {
+  const CFG = () => window.NKS_EXAM_CFG || { RANK_URL: '', MAHA: {} };
+  const SKEY = 'nks_section', LKEY = 'nks_ui_lang', VKEY = 'xs_votes', DKEY = 'xs_device', REFKEY = 'xs_ref_course';
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const ls = {
+    get(k) { try { return localStorage.getItem(k) || ''; } catch { return ''; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch { /* private mode */ } },
+    json(k, d) { try { return JSON.parse(localStorage.getItem(k) || '') ?? d; } catch { return d; } },
+    put(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private mode */ } },
+  };
+  const toast = (m, t = 'info') => (window.APP?.toast ? APP.toast(m, t) : console.log(m));
+  // a clock the tests can set ("simulate a Sunday"); the app uses the phone's never-going-back clock
+  let _clock = null;
+  const now = () => (_clock != null ? _clock : (window.API?.safeNow ? API.safeNow(_prof) : Date.now()));
+  function setClock(ms) { _clock = ms == null ? null : +ms; }
+
+  // ── the section ──
+  const groupOf = b => (window.API?.engineGroupOf ? API.engineGroupOf(b) : 'school');
+  const isExamBatch = b => !!b && groupOf(b) === 'exam';
+  let _prof = null;
+  const profBatch = () => (_prof?.assigned_batches || [])[0] || '';
+  async function refresh() { _prof = (await window.API?.getStudentProfile?.().catch(() => null)) || null; return _prof; }
+  // logged in: the course's group; a new phone: the choice made on the first screen ('' = not chosen yet)
+  function current() { const b = profBatch(); return b ? groupOf(b) : (ls.get(SKEY) === 'exam' ? 'exam' : ls.get(SKEY) === 'school' ? 'school' : ''); }
+  const isExam = () => current() === 'exam';
+  const isExamStudent = () => !!profBatch() && isExamBatch(profBatch());
+  // language: logged in → the course's medium (English medium never sees Marathi); a new phone → the first screen's choice
+  function lang() {
+    const b = profBatch();
+    if (b) { const k = window.API?.engineKeyOf?.(b) || ''; if (k) return k.split('-')[1] === 'en' ? 'en' : 'mr'; return /english/i.test(b) && !/semi|सेमी/i.test(b) ? 'en' : 'mr'; }
+    return ls.get(LKEY) === 'en' ? 'en' : 'mr';
+  }
+  const t = (mr, en) => (lang() === 'en' ? String(en).replace(/महा-Test/g, 'Maha-Test') : mr);
+  function setSection(s, l) { ls.set(SKEY, s === 'exam' ? 'exam' : 'school'); if (l) ls.set(LKEY, l === 'en' ? 'en' : 'mr'); }
+  // a course list (pricing / guest classes) → only this section's courses ('' = not chosen: all)
+  function filter(list, sec = current()) {
+    if (!sec || !Array.isArray(list)) return list;
+    return list.filter(b => ((b && b.engine_group) || groupOf(b?.name || b)) === sec);
+  }
+
+  // ── 🧑‍🏫 the Digital Teacher speaks to an adult (exam group, Marathi): the same lines, "तुम्ही" words ──
+  const TONE = [
+    [/तुझ्या/g, 'तुमच्या'], [/तुझा/g, 'तुमचा'], [/तुझी/g, 'तुमची'], [/तुझे/g, 'तुमचे'], [/तुझं/g, 'तुमचं'], [/तुझ्याकडे/g, 'तुमच्याकडे'],
+    [/तुला/g, 'तुम्हाला'], [/तुलाही/g, 'तुम्हालाही'], [/शाब्बास/g, 'छान'], [/बाळा/g, ''], [/मित्रा/g, ''],
+  ];
+  const WORD = '(^|[\\s>(,"“])', END = '(?=[\\s<.,!?:;)"”]|$)';
+  const VERB = [['तू', 'तुम्ही'], ['कर', 'करा'], ['दे', 'द्या'], ['बघ', 'बघा'], ['पाहा', 'पाहा'], ['सांग', 'सांगा'], ['जोड', 'जोडा'], ['सोडव', 'सोडवा'], ['निवड', 'निवडा'], ['शिक', 'शिका'], ['वाच', 'वाचा'], ['लिही', 'लिहा'], ['ठेव', 'ठेवा'], ['चल', 'चला'], ['आहेस', 'आहात'], ['केलंस', 'केलंत'], ['केलेस', 'केलेत'], ['दिलेस', 'दिलेत'], ['मिळवलेस', 'मिळवलेत']]
+    .map(([a, b]) => [new RegExp(WORD + a + END, 'g'), `$1${b}`]);
+  // the lines that send a child to the parents: an adult does it himself
+  const ADULT = [
+    [/आई-बाबांना सांगा:\s*/g, ''], [/आई-बाबांना दाखव\.?\s*/g, ''], [/हा message आई-बाबांना पाठवा/g, 'हा message पाठवा'], [/आई-बाबांना पाठवा/g, 'पाठवा'],
+    [/(Ask|Tell) your parents:\s*/g, ''], [/Show your parents\.?\s*/g, ''], [/Ask your parents to rate/g, 'Please rate'], [/Send this message to your parents/g, 'Send this message'], [/Send to parents/g, 'Share'],
+  ];
+  function tone(html) {
+    if (typeof html !== 'string' || !isExamStudent()) return html;
+    let s = html;
+    for (const [rx, to] of ADULT) s = s.replace(rx, to);
+    if (lang() === 'en') return s;
+    for (const [rx, to] of TONE) s = s.replace(rx, to);
+    for (const [rx, to] of VERB) s = s.replace(rx, to);
+    return s.replace(/,\s*,/g, ',').replace(/\s{2,}/g, ' ');
+  }
+
+  // ── CSS (one sheet for every screen of this module) ──
+  function css() {
+    if (document.getElementById('xs-css')) return;
+    const st = document.createElement('style'); st.id = 'xs-css';
+    st.textContent = `
+      .xs-layer{position:fixed;inset:0;z-index:10050;background:linear-gradient(160deg,#0b1e3f,#173a6b 55%,#e16b13 160%);color:#fff;display:flex;align-items:center;justify-content:center;padding:18px;overflow:auto}
+      .xs-dim{position:fixed;inset:0;z-index:10040;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center}
+      .xs-card{width:100%;max-width:420px}.xs-h{font-size:1.35rem;font-weight:800;text-align:center;margin:6px 0 14px}
+      .xs-lang{display:flex;justify-content:center;gap:6px;margin-bottom:10px}.xs-lang button{border:1px solid #fff8;background:transparent;color:#fff;border-radius:16px;padding:5px 14px;font-weight:700}
+      .xs-lang button[aria-pressed="true"]{background:#fff;color:#0b1e3f}
+      .xs-pick{display:block;width:100%;text-align:left;border:0;border-radius:18px;padding:16px 18px;margin:10px 0;background:#fff;color:#0b1e3f;font-size:1.15rem;font-weight:800;box-shadow:0 6px 20px #0004}
+      .xs-pick small{display:block;font-weight:500;font-size:.85rem;opacity:.75;margin-top:3px}.xs-pick.exam{background:#ffe9d6}
+      .xs-note{font-size:.8rem;opacity:.8;text-align:center;margin-top:10px}
+      .xs-sheet{background:var(--surface,#fff);color:var(--text1,#111);width:100%;max-width:480px;border-radius:20px 20px 0 0;padding:18px 16px 22px;max-height:88vh;overflow:auto}
+      .xs-sheet h3{margin:0 0 8px;font-size:1.1rem}.xs-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+      .xs-btn{border:0;border-radius:14px;padding:11px 14px;font-weight:700;background:#e16b13;color:#fff;flex:1 1 auto}.xs-btn.ghost{background:transparent;color:inherit;border:1px solid var(--border,#ccc)}
+      .xs-top{width:100%;border-collapse:collapse;margin-top:8px;font-size:.9rem}.xs-top td{padding:5px 4px;border-bottom:1px solid #8883}.xs-top td:last-child{text-align:right;font-weight:700}
+      .xs-sec{display:flex;align-items:center;justify-content:center;gap:8px;font-size:.82rem;margin:0 0 8px}.xs-sec button{border:0;background:transparent;color:inherit;text-decoration:underline;font-size:.82rem;padding:2px}
+      .xs-cd{border-radius:16px;padding:14px;margin:10px 12px;background:linear-gradient(135deg,#0b1e3f,#24508f);color:#fff}
+      .xs-cd-h{display:flex;justify-content:space-between;font-size:.8rem;opacity:.85}.xs-cd-t{font-size:1.1rem;font-weight:800;margin-top:4px}
+      .xs-cd-n{font-size:1.6rem;font-weight:800;margin:4px 0}.xs-cd p{margin:4px 0 8px;font-size:.85rem;opacity:.9}
+      .xs-soon{border:1px dashed var(--border,#bbb);border-radius:16px;padding:12px;margin:12px}.xs-soon h4{margin:0 0 4px;font-size:1rem}
+      .xs-soon-g{font-size:.78rem;font-weight:800;letter-spacing:.03em;opacity:.7;margin:10px 0 2px;text-transform:uppercase}
+      .xs-soon-i{display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1px solid #8882}.xs-soon-i span{flex:1}
+      .xs-soon-i button{border:1px solid #e16b13;color:#e16b13;background:transparent;border-radius:14px;padding:6px 10px;font-weight:700;font-size:.8rem;white-space:nowrap}
+      .xs-soon-i button[aria-pressed="true"]{background:#e16b13;color:#fff}.xs-thanks{font-size:.85rem;color:#15803d;margin-top:6px}
+      .xs-other{margin-top:10px;padding-top:8px;border-top:1px solid #8883}.xs-other label{display:block;font-size:.88rem;font-weight:700;margin-bottom:6px}
+      .xs-other-row{display:flex;gap:6px}.xs-other-row input{flex:1;min-width:0;border:1px solid var(--border,#bbb);border-radius:12px;padding:8px 10px;font-size:.95rem;background:var(--surface,#fff);color:inherit}
+      .xs-other-row button{border:0;border-radius:12px;padding:8px 14px;font-weight:700;background:#e16b13;color:#fff}
+      .xs-new{border-radius:16px;padding:12px;margin:10px 12px;background:#e7f6ec;color:#14532d}`;
+    document.head.appendChild(st);
+  }
+
+  // ── 1. the first screen: "तुम्ही कशासाठी आलात?" (a new phone only) ──
+  function examSub(l) {
+    const soon = (window.API?.engineGroups?.().coming_soon?.exam || []).slice(0, 2).map(x => (l === 'en' ? x.en : x.mr));
+    return (l === 'en' ? 'MAHATET' : 'MAHATET') + (soon.length ? (l === 'en' ? ' · soon ' : ' · लवकरच ') + soon.join(', ') : '');
+  }
+  function choose({ again = false } = {}) {
+    css();
+    return new Promise(resolve => {
+      document.getElementById('xs-choose')?.remove();
+      const el = document.createElement('div'); el.id = 'xs-choose'; el.className = 'xs-layer'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true');
+      let l = ls.get(LKEY) === 'en' ? 'en' : 'mr';
+      const draw = () => {
+        const T = (mr, en) => (l === 'en' ? en : mr);
+        el.innerHTML = `<div class="xs-card">
+          <div class="xs-lang" role="group" aria-label="Language"><button type="button" data-l="mr" aria-pressed="${l === 'mr'}">मराठी</button><button type="button" data-l="en" aria-pressed="${l === 'en'}">English</button></div>
+          <div class="xs-h">${T('तुम्ही कशासाठी आलात?', 'What are you here for?')}</div>
+          <button type="button" class="xs-pick" data-s="school">🎒 ${T('शालेय', 'School')}<small>${T('4थी, 7वी शिष्यवृत्ती · 8वी NMMS · मूल वापरते, पालक पाहतात', '4th, 7th Scholarship · 8th NMMS · the child studies, parents see it')}</small></button>
+          <button type="button" class="xs-pick exam" data-s="exam">🎯 ${T('स्पर्धा परीक्षा', 'Competitive exams')}<small>${esc(examSub(l))}${T(' · तुम्ही स्वतः वापरता', ' · for you yourself')}</small></button>
+          <p class="xs-note">${again ? T('विभाग नंतरही बदलता येतो.', 'You can change it later too.') : T('हे नंतर Profile मधून "⇄ विभाग बदला" ने बदलता येते.', 'You can change it later in Profile → "⇄ Change section".')}</p></div>`;
+      };
+      draw();
+      // the "लवकरच" names come with the course list (the same call the registration makes next; shared for 30 s)
+      if (!window.API?.engineGroups?.().coming_soon && navigator.onLine) window.API?.getBatchPlans?.().then(() => { if (el.isConnected) draw(); }).catch(() => {});
+      el.onclick = e => {
+        const lb = e.target.closest('[data-l]'); if (lb) { l = lb.dataset.l; ls.set(LKEY, l); draw(); return; }
+        const b = e.target.closest('[data-s]'); if (!b) return;
+        setSection(b.dataset.s, l); el.remove(); resolve(b.dataset.s);
+      };
+      document.body.appendChild(el);
+      if (typeof UI !== 'undefined') UI.hideSplash?.();
+    });
+  }
+  // the app's start for a phone with no account: the choice once (skipped by a Telegram referrer)
+  async function beforeOnboarding() {
+    const ref = await referrerCourse();
+    if (ref) { setSection('exam', ref.split('-')[1] === 'en' ? 'en' : 'mr'); return 'exam'; }
+    if (ls.get(SKEY)) return ls.get(SKEY);
+    return choose();
+  }
+
+  // ── 2. the login / registration screen follows the section ──
+  const _orig = {};
+  function keep(el, k, v) { if (!el) return; const id = el.id + '|' + k; if (!(id in _orig)) _orig[id] = v; }
+  function setText(el, mr, en, exam) { if (!el) return; keep(el, 'text', el.innerHTML); el.innerHTML = exam ? t(mr, en) : _orig[el.id + '|text']; }
+  function applyOnboarding() {
+    const exam = isExam(), $ = id => document.getElementById(id);
+    css();
+    // the free part (guest.js) is the child + parent way in: not for the exam section
+    $('ob-free-btn')?.classList.toggle('hidden', exam);
+    document.querySelectorAll('.ob-role-tab[data-role="teacher"], .ob-role-tab[data-role="parent"]').forEach(b => b.classList.toggle('hidden', exam));
+    // registration: an adult signs up alone — no school (the district instead, optional), no teacher code, no board
+    const field = id => $(id)?.closest('.onboarding-field');
+    field('reg-teacher')?.classList.toggle('hidden', exam);
+    field('reg-board')?.classList.toggle('hidden', exam);
+    const schoolLbl = document.querySelector('label[for="reg-school"]'), school = $('reg-school');
+    if (schoolLbl) { keep(schoolLbl, 'html', schoolLbl.innerHTML); if (!schoolLbl.id) schoolLbl.id = 'reg-school-label'; schoolLbl.innerHTML = exam ? t('जिल्हा <small style="opacity:.7">(rank list साठी, ऐच्छिक)</small>', 'District <small style="opacity:.7">(for the rank list, optional)</small>') : _orig[schoolLbl.id + '|html'] || schoolLbl.innerHTML; }
+    if (school) { keep(school, 'ph', school.placeholder); school.placeholder = exam ? t('उदा. सातारा', 'e.g. Satara') : _orig['reg-school|ph']; }
+    const consent = $('reg-consent')?.nextElementSibling;
+    if (consent) { if (!consent.id) consent.id = 'reg-consent-text'; setText(consent, 'मी 18 वर्षांचा / वर्षांची किंवा त्याहून मोठा / मोठी आहे आणि app वापराच्या अटी मान्य करतो / करते.', 'I am 18 or older and I accept the terms of using this app.', exam); }
+    const sub = document.querySelector('#reg-card .onboarding-sub');
+    if (sub) { if (!sub.id) sub.id = 'reg-card-sub'; setText(sub, 'तुमची माहिती भरा. लगेच login होईल आणि 2 दिवस सगळे मोफत.', 'Fill in your details. You can log in at once — everything is free for 2 days.', exam); }
+    // the register chooser (student / teacher): an adult registers as a student straight away
+    const ch = $('reg-choose-teacher'); if (ch) ch.classList.toggle('hidden', exam);
+    // ⇄ विभाग बदला on the first card
+    let bar = $('xs-sec-bar');
+    const card = document.querySelector('#onboarding-screen .admit-body');
+    if (!bar && card) { bar = document.createElement('div'); bar.id = 'xs-sec-bar'; bar.className = 'xs-sec'; card.prepend(bar); }
+    if (bar) {
+      const sec = current();
+      bar.innerHTML = sec ? `<span>${sec === 'exam' ? '🎯 ' + t('स्पर्धा परीक्षा', 'Competitive exams') : '🎒 ' + t('शालेय', 'School')}</span><button type="button" id="xs-sec-change">⇄ ${t('विभाग बदला', 'Change section')}</button>` : '';
+      $('xs-sec-change')?.addEventListener('click', async () => {
+        document.getElementById('onboarding-screen')?.classList.add('hidden');
+        await choose({ again: true });
+        document.getElementById('onboarding-screen')?.classList.remove('hidden');
+        applyOnboarding(); window.APP?.refreshRegBatches?.();
+      });
+    }
+  }
+  // the registration needs a school name — not for an exam course
+  const needsSchool = batch => !isExamBatch(batch) && !(isExam() && !batch);
+
+  // ── 3. Telegram (or any link) → this exam course ──
+  const KEY_RX = /^[a-z0-9]{2,12}-[a-z]{2,5}$/;
+  // Play referrer (InstallReferrer plugin, read by app.js) or the web link: utm_source=telegram&course=<key>
+  function parseReferrer(str) {
+    const p = new URLSearchParams(String(str || '').replace(/^\?/, ''));
+    const course = String(p.get('course') || '').toLowerCase();
+    return /^telegram$/i.test(p.get('utm_source') || '') && KEY_RX.test(course) ? course : '';
+  }
+  async function rememberReferrer(str) {
+    const k = parseReferrer(str);
+    if (k) await DB.setSetting(REFKEY, k).catch(() => {});
+    return k;
+  }
+  async function referrerCourse() {
+    let k = String(await DB.getSetting(REFKEY, '').catch(() => '') || '');
+    if (k === 'done') return '';   // used once (the course opened after the first login)
+    if (!k && !window.Capacitor?.isNativePlatform?.()) k = await rememberReferrer(location.search);
+    return KEY_RX.test(k) ? k : '';
+  }
+  // the registration form opens with that course chosen (the course list carries the keys)
+  async function applyReferrerToRegistration(regBatches) {
+    const k = await referrerCourse(); if (!k) return '';
+    const b = (regBatches || []).find(x => x.engine_key === k); if (!b) return '';
+    const sel = document.getElementById('reg-batch');
+    if (sel) { if (![...sel.options].some(o => o.value === b.name)) sel.insertAdjacentHTML('beforeend', `<option value="${esc(b.name)}">${esc(b.name)}</option>`); sel.value = b.name; }
+    const sub = document.querySelector('#reg-card .onboarding-sub');
+    if (sub) sub.innerHTML = t(`🎯 <b>${esc(b.name)}</b> · नाव, नंबर आणि PIN द्या — लगेच सुरू, 2 दिवस सगळे मोफत, रविवारचा पहिला महा-Test मोफत.`, `🎯 <b>${esc(b.name)}</b> · your name, number and a PIN — start at once, 2 days free, the first Sunday Maha-Test free.`);
+    return b.name;
+  }
+  // after the first login: the course opens once, then the referrer is done
+  async function afterLogin() {
+    await refresh();
+    const k = await referrerCourse(); if (!k) return;
+    await DB.setSetting(REFKEY, 'done').catch(() => {});
+    const b = profBatch();
+    if (b && window.API?.engineKeyOf?.(b) === k) setTimeout(() => window.APP?.openCourse?.(b), 1200);
+  }
+
+  // ── 4. the exam महा-Test: Sunday 11:00, on the phone ──
+  const ymd = d => `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
+  function schedule(ms = now()) {
+    const S = CFG().MAHA?.exam || { day: 0, hour: 11, minute: 0, joinMinutes: 30 };
+    const d = new Date(ms), start = new Date(d); start.setHours(S.hour, S.minute, 0, 0);
+    start.setDate(start.getDate() + ((S.day - d.getDay() + 7) % 7));   // this week's महा-Test day (today if it is that day)
+    const join = (S.joinMinutes || 30) * 60e3;
+    let st = 'upcoming';
+    if (ms >= start.getTime() && ms < start.getTime() + join) st = 'live';
+    const next = new Date(start); if (ms >= start.getTime() + (st === 'live' ? join : 0)) next.setDate(next.getDate() + 7);
+    return { state: st, week: ymd(start), start: start.toISOString(), joinUntil: new Date(start.getTime() + join).toISOString(), next: (st === 'live' ? start : next).toISOString(), nextWeek: ymd(st === 'live' ? start : next) };
+  }
+  async function results() { return (await DB.getSetting('xs_maha', {}).catch(() => ({}))) || {}; }
+  async function mahaState(ms = now()) {
+    const s = schedule(ms), r = await results();
+    return { ...s, done: !!r[s.week], given: Object.keys(r).length };
+  }
+  // the first महा-Test is free; later ones need the plan (the 8th rule) — paid students never locked
+  async function mahaLocked(quiz) {
+    const p = await refresh();
+    if (!p || p.access_level !== 'free') return false;
+    const r = await results(), week = quiz?.dt?.week || '';
+    return Object.keys(r).some(w => w !== week);
+  }
+  async function openMaha() {
+    await refresh();
+    const b = profBatch(); if (!isExamBatch(b)) return false;
+    const s = await mahaState();
+    if (s.done) return showResult(s.week);
+    if (s.state !== 'live') {
+      const d = new Date(s.next);
+      return toast(t(`🏆 पुढचा महा-Test: ${d.getDate()}/${d.getMonth() + 1}, सकाळी ${d.getHours()}:${String(d.getMinutes()).padStart(2, '0')}. तयारी करूया!`, `🏆 Next Maha-Test: ${d.getDate()}/${d.getMonth() + 1}, ${d.getHours()}:${String(d.getMinutes()).padStart(2, '0')} am. Let's get ready!`), 'info');
+    }
+    if (await mahaLocked({ dt: { week: s.week } })) {
+      toast(t('🏆 पहिला महा-Test मोफत होता. पुढचे महा-Test Test Series मध्ये.', '🏆 The first Maha-Test was free. The next ones come with the Test Series.'), 'info');
+      return window.APP?.offerSubscribe?.();
+    }
+    const ok = await window.DT_ENGINE?.context?.(_prof);
+    if (!ok) return toast(t('हा course अजून तयार होत आहे', 'This course is still being made'), 'info');
+    toast(t('पेपर तयार करत आहे… ⏳', 'Making the paper… ⏳'), 'info');
+    try {
+      const q = await DT_ENGINE.makeMahaPaper(s.week, { startsAt: s.start, secPer: CFG().MAHA?.exam?.secPerQuestion || 60 });
+      window.DIGITAL_TEACHER?.close?.();
+      return window.TEST_PLAYER?.startTest(q.quiz_id, 'exam');
+    } catch (e) { toast(t('पेपर बनवता आला नाही', 'Could not make the paper') + ` (${e.message || ''})`, 'error'); return false; }
+  }
+  // the test player's result → the score on the phone, once to the rank worker, the result sheet
+  async function onResult({ attempt, quiz } = {}) {
+    if (!(quiz?.dt?.kind === 'maha' && quiz.dt.phone)) return false;
+    await refresh();
+    const r = await results(), week = quiz.dt.week;
+    if (r[week]) return showResult(week);   // solved again later: the first result stays
+    r[week] = { score: attempt.score, total: attempt.max_score, sec: attempt.time_taken || 0, at: new Date(now()).toISOString(), key: quiz.dt.key || window.API?.engineKeyOf?.(quiz.batch) || '', sent: false, rank: 0, of: 0, top: [] };
+    await DB.setSetting('xs_maha', r).catch(() => {});
+    await sendRank(week).catch(() => {});
+    return showResult(week);
+  }
+  const district = () => String(_prof?.school_name || '').trim().slice(0, 30);
+  async function sendRank(week) {
+    const url = CFG().RANK_URL; if (!url || !navigator.onLine) return false;
+    const r = await results(), x = r[week]; if (!x || x.sent) return false;
+    const code = String(_prof?.student_code || '').toUpperCase(); if (!code) return false;
+    const res = await fetch(url + '/rank', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ week, course: x.key, code, name: _prof?.name || code, district: district(), score: x.score, total: x.total, sec: x.sec }) });
+    if (!res.ok) return false;
+    const j = await res.json();
+    Object.assign(x, { sent: true, rank: j.rank || 0, of: j.of || 0, top: Array.isArray(j.top) ? j.top : [] });
+    await DB.setSetting('xs_maha', r).catch(() => {});
+    return true;
+  }
+  // a score not sent (offline) goes at the next Home; the rank list is asked again only while that महा-Test day lasts
+  async function retryPending() {
+    if (!CFG().RANK_URL || !navigator.onLine) return;
+    const r = await results();
+    for (const w of Object.keys(r)) if (!r[w].sent) await sendRank(w).catch(() => {});
+  }
+  async function showResult(week) {
+    css();
+    const r = await results(), x = r[week]; if (!x) return false;
+    document.getElementById('xs-result')?.remove();
+    const el = document.createElement('div'); el.id = 'xs-result'; el.className = 'xs-dim'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true');
+    const d = `${+week.slice(6)}/${+week.slice(4, 6)}`, free = _prof?.access_level === 'free';
+    const rankLine = x.rank ? t(`🏆 तुमचा क्रमांक <b>#${x.rank}</b> · ${x.of} उमेदवार`, `🏆 Your rank <b>#${x.rank}</b> of ${x.of} candidates`) : t('🏆 rank लवकरच — तुमचे गुण phone वर जपले आहेत', '🏆 Rank coming soon — your marks are kept on the phone');
+    const top = (x.top || []).length ? `<table class="xs-top">${x.top.map((p, i) => `<tr><td>${i + 1}</td><td>${esc(p.name)}${p.district ? ', ' + esc(p.district) : ''}</td><td>${p.score}/${p.total || x.total}</td></tr>`).join('')}</table>` : '';
+    el.innerHTML = `<div class="xs-sheet"><h3>🏆 ${t('महा-Test', 'Maha-Test')} ${d}</h3>
+      <div style="font-size:2rem;font-weight:800">${x.score}/${x.total}</div><div>${rankLine}</div>${top}
+      <div class="xs-row"><button type="button" class="xs-btn" data-a="card">📸 ${t('Rank card share करा', 'Share the rank card')}</button>
+      ${free ? `<button type="button" class="xs-btn" data-a="series">🎯 ${t('Test Series घ्या', 'Take the Test Series')}</button>` : ''}
+      <button type="button" class="xs-btn ghost" data-a="close">${t('बंद', 'Close')}</button></div>
+      ${free ? `<p style="font-size:.8rem;opacity:.75;margin:8px 0 0">${t('पहिला महा-Test मोफत होता. दर रविवारचा महा-Test, unlimited सराव आणि पूर्ण notes Test Series मध्ये.', 'The first Maha-Test was free. Every Sunday Maha-Test, unlimited practice and full notes come with the Test Series.')}</p>` : ''}</div>`;
+    el.onclick = e => {
+      const a = e.target.closest('[data-a]')?.dataset.a;
+      if (e.target === el || a === 'close') el.remove();
+      if (a === 'series') { el.remove(); window.APP?.offerSubscribe?.(); }
+      if (a === 'card') shareCard(week).catch(err => toast(err.message || 'share', 'error'));
+    };
+    document.body.appendChild(el);
+    return true;
+  }
+  // 📸 the rank card, drawn on the phone (1080 × 1350)
+  async function rankCanvas(week) {
+    const x = (await results())[week] || {}, cv = document.createElement('canvas'); cv.width = 1080; cv.height = 1350;
+    const g = cv.getContext('2d'), F = s => `${s}px "Noto Sans Devanagari", "Mukta", system-ui, sans-serif`;
+    const bg = g.createLinearGradient(0, 0, 1080, 1350); bg.addColorStop(0, '#0b1e3f'); bg.addColorStop(.6, '#173a6b'); bg.addColorStop(1, '#e16b13');
+    g.fillStyle = bg; g.fillRect(0, 0, 1080, 1350); g.fillStyle = '#fff'; g.textAlign = 'center';
+    const course = profBatch().replace(/\s*\(.*$/, '');
+    g.font = F(54); g.fillText('🏆 ' + t('महा-Test', 'Maha-Test'), 540, 170);
+    g.font = F(40); g.fillText(course, 540, 240); g.fillText(`${+week.slice(6)}/${+week.slice(4, 6)}/${week.slice(0, 4)}`, 540, 300);
+    g.font = F(64); g.fillText(String(_prof?.name || '').slice(0, 24), 540, 470);
+    if (district()) { g.font = F(40); g.fillText(district(), 540, 530); }
+    g.font = 'bold ' + F(200); g.fillText(`${x.score ?? '-'}/${x.total ?? '-'}`, 540, 800);
+    g.font = F(60); g.fillText(x.rank ? t(`क्रमांक #${x.rank} · ${x.of} उमेदवार`, `Rank #${x.rank} of ${x.of}`) : t('rank लवकरच', 'Rank coming soon'), 540, 940);
+    g.font = F(40); g.fillText('NKs EduOrbit', 540, 1180); g.font = F(32); g.fillText(t('रविवारचा महा-Test · फक्त app मध्ये', 'The Sunday Maha-Test · only in the app'), 540, 1240);
+    return cv;
+  }
+  async function shareCard(week) {
+    await document.fonts?.ready;
+    const cv = await rankCanvas(week), blob = await new Promise(r => cv.toBlob(r, 'image/png'));
+    if (!blob) throw new Error('no image');
+    const x = (await results())[week] || {};
+    const text = x.rank ? t(`🏆 महा-Test मध्ये माझा क्रमांक #${x.rank} (${x.of} पैकी)! 👉 https://nkseduorbit.in`, `🏆 My Maha-Test rank #${x.rank} of ${x.of}! 👉 https://nkseduorbit.in`) : t(`🏆 महा-Test: ${x.score}/${x.total}! 👉 https://nkseduorbit.in`, `🏆 Maha-Test: ${x.score}/${x.total}! 👉 https://nkseduorbit.in`);
+    if (!window.Capacitor?.isNativePlatform?.()) {
+      const file = new File([blob], 'maha-test-rank.png', { type: 'image/png' });
+      if (navigator.canShare?.({ files: [file] })) { try { await navigator.share({ files: [file], text }); return true; } catch (e) { if (e?.name === 'AbortError') return false; } }
+    }
+    await window.FILE_EXPORT?.saveAndShare?.(blob, 'maha-test-rank.png');
+    return true;
+  }
+
+  // ── 5. Home ──
+  let _tick = null;
+  async function countdownCard(home) {
+    const s = await mahaState();
+    let el = document.getElementById('xs-maha');
+    if (!el) { el = document.createElement('div'); el.id = 'xs-maha'; el.className = 'xs-cd'; el.setAttribute('role', 'button'); el.tabIndex = 0; home.insertBefore(el, home.querySelector('.gx-guide')?.nextSibling || home.firstElementChild); }
+    const left = ms => { ms = Math.max(0, ms); const h = Math.floor(ms / 3600e3), m = Math.floor((ms % 3600e3) / 60e3); return h >= 24 ? t(`${Math.floor(h / 24)} दिवस ${h % 24} तास`, `${Math.floor(h / 24)} d ${h % 24} h`) : t(`${h} तास ${m} मि.`, `${h} h ${m} min`); };
+    const draw = st => {
+      const nx = new Date(st.next), live = st.state === 'live' && !st.done;
+      const head = `<div class="xs-cd-h"><span>${esc(profBatch().replace(/\s*\(.*$/, ''))} ${t('महा-Test', 'Maha-Test')}</span><span>${t('रविवार 11 am', 'Sunday 11 am')}</span></div>`;
+      el.innerHTML = live
+        ? `${head}<div class="xs-cd-t">🔴 ${t('महा-Test आत्ता चालू!', 'The Maha-Test is on now!')}</div><div class="xs-cd-n">⏳ ${left(Date.parse(st.joinUntil) - now())}</div><p>${t('सुरू करायला इतका वेळ', 'Time left to start')}</p><button type="button" class="gx-btn gx-big gx-shine" data-x="go">▶ ${t('आत्ता सुरू करा', 'Start now')}</button>`
+        : `${head}<div class="xs-cd-t">${st.done ? '✅ ' + t('या रविवारचा दिला — पुढचा', 'This Sunday done — next') : t('पुढचा महा-Test', 'Next Maha-Test')} ${nx.getDate()}/${nx.getMonth() + 1}</div><div class="xs-cd-n">⏳ ${left(nx - now())}</div><p>${t('150 प्रश्न · पेपरसारखा · नावासह rank.', '150 questions · like the paper · rank with names.')}${st.given ? '' : ' ' + t('पहिला मोफत.', 'The first one is free.')}</p>${st.done ? `<button type="button" class="gx-btn gx-ghost" data-x="res">🏆 ${t('माझा result', 'My result')}</button>` : ''}`;
+    };
+    draw(s);
+    el.onclick = e => { const x = e.target.closest('[data-x]')?.dataset.x; if (x === 'res') showResult(s.week); else openMaha(); };
+    clearInterval(_tick);
+    _tick = setInterval(async () => { if (!el.isConnected) return clearInterval(_tick); draw(await mahaState()); }, 30000);
+  }
+  // the parts that are for a child's school (teacher, parents, the school report) are not for the exam section
+  function hideSchoolParts() {
+    document.getElementById('btn-report')?.classList.add('hidden');   // 📊 the parents' progress card
+    document.querySelectorAll('#screen-home .tc-card, #screen-home .tv-home, [data-task="teacher"], .dth-c[data-ask="teacher"]').forEach(x => x.remove());
+  }
+  async function onHome() {
+    await refresh();
+    const home = document.getElementById('screen-home'); if (!home || window.GUEST?.isActive?.() || !_prof?.student_code) return;
+    css();
+    afterLogin().catch(() => {});   // 🎯 Telegram: the course opens once after the first login
+    if (isExamStudent()) {
+      hideSchoolParts();
+      await countdownCard(home).catch(e => console.warn('maha card', e));
+      retryPending().catch(() => {});
+      setTimeout(hideSchoolParts, 2500);   // cards that come in later (teacher videos …)
+    } else document.getElementById('xs-maha')?.remove();
+    soonCard(home);
+    newCourseCard(home);
+    sendVotes().catch(() => {});
+  }
+
+  // ── 6. "लवकरच" courses: 🙋 मला हा course हवा ──
+  const device = () => { let d = ls.get(DKEY); if (!/^[a-z0-9]{8,40}$/.test(d)) { d = (Date.now().toString(36) + Math.random().toString(36).slice(2, 12)).toLowerCase(); ls.set(DKEY, d); } return d; };
+  const votes = () => ls.json(VKEY, {}) || {};
+  const CKEY = 'xs_custom', customs = () => ls.json(CKEY, []) || [];
+  // the existing course keys (a "लवकरच" item whose key is here is a course now — never voted for)
+  const existing = () => new Set(Object.keys(window.API?.engineGroups?.().groups || {}).map(k => k.split('-')[0]));
+  function soonList(sec = current()) {
+    const all = window.API?.engineGroups?.().coming_soon?.[sec] || [], ex = existing();
+    return all.filter(x => x && x.id && !ex.has(x.key));
+  }
+  // the competitive list in its groups (भरती / MPSC / UPSC / शिक्षक — the registry's order); a list without groups: one block
+  function soonGroups(list) {
+    const subs = window.API?.engineGroups?.().coming_soon?.subs || [];
+    if (!list.some(x => x.sub)) return [['', list]];
+    const order = [...subs.map(s => s.id), ...new Set(list.map(x => x.sub || ''))].filter((s, i, a) => a.indexOf(s) === i);
+    return order.map(id => { const s = subs.find(x => x.id === id); return [lang() === 'en' ? (s?.en || id) : id, list.filter(x => (x.sub || '') === id)]; }).filter(([, items]) => items.length);
+  }
+  // ✍ "इतर कोणता course हवा? लिहा": one line (60), not empty / only digits, 3 a day on this phone → { ok } | { why }
+  const today = () => { const d = new Date(now()); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
+  function addCustom(raw, sec = current()) {
+    const text = String(raw || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (!text || /^\d+$/.test(text.replace(/\s/g, ''))) return { why: 'empty' };
+    const all = customs(), day = today();
+    if (all.filter(x => x.day === day).length >= 3) return { why: 'limit' };
+    all.push({ group: sec || 'school', text, day, at: Date.now(), sent: false });
+    ls.put(CKEY, all.slice(-50));
+    sendVotes().catch(() => {});
+    return { ok: true };
+  }
+  function soonCard(home) {
+    const sec = current(), list = soonList(sec);
+    let el = document.getElementById('xs-soon');
+    if (!el) { el = document.createElement('div'); el.id = 'xs-soon'; el.className = 'xs-soon'; home.appendChild(el); }
+    const v = votes();
+    el.innerHTML = (list.length ? `<h4>🔜 ${t('लवकरच येणारे courses', 'Courses coming soon')}</h4><small style="opacity:.75">${t('तुम्हाला हवा तो course निवडा (एकापेक्षा जास्त चालतील) — जास्त मागणीचा course आधी येईल.', 'Tap the courses you want (more than one is fine) — the most wanted comes first.')}</small>
+      ${soonGroups(list).map(([g, items]) => `${g ? `<div class="xs-soon-g">${esc(g)}</div>` : ''}${items.map(x => `<div class="xs-soon-i"><span>${x.top ? '⭐ ' : ''}${esc(lang() === 'en' ? x.en : x.mr)}</span><button type="button" data-v="${esc(x.id)}" aria-pressed="${!!v[x.id]}">${v[x.id] ? '✅ ' + t('नोंदवले', 'Noted') : '🙋 ' + t('मला हा course हवा', 'I want this course')}</button></div>`).join('')}`).join('')}
+      <div class="xs-thanks" id="xs-thanks" ${Object.keys(v).some(id => list.some(x => x.id === id)) ? '' : 'hidden'}>${t('धन्यवाद! हा course सुरू झाला की सूचना मिळेल.', 'Thank you! You will be told when this course starts.')}</div>` : '')
+      + `<div class="xs-other"><label for="xs-other">✍ ${t('इतर कोणता course हवा? लिहा', 'Which other course do you want? Type it')}</label>
+        <div class="xs-other-row"><input id="xs-other" type="text" maxlength="60" autocomplete="off" placeholder="${t('उदा. बँक PO', 'e.g. Bank PO')}" /><button type="button" id="xs-other-go">${t('पाठवा', 'Send')}</button></div>
+        <div class="xs-thanks" id="xs-other-msg" role="status"></div></div>`;
+    const inp = el.querySelector('#xs-other'), msg = el.querySelector('#xs-other-msg');
+    const send = () => {
+      const r = addCustom(inp.value, sec);
+      msg.style.color = r.ok ? '' : '#b45309';
+      msg.textContent = r.ok ? t('धन्यवाद! तुमची मागणी नोंदवली', 'Thank you! Your request is noted')
+        : r.why === 'limit' ? t('आज 3 मागण्या झाल्या — उद्या पुन्हा लिहा', '3 requests today — write again tomorrow') : '';
+      if (r.ok) inp.value = '';
+    };
+    inp.addEventListener('keydown', e => { if (e.key === 'Enter') send(); });
+    el.onclick = e => {
+      if (e.target.closest('#xs-other-go')) return send();
+      const b = e.target.closest('[data-v]'); if (!b) return;
+      const x = list.find(i => i.id === b.dataset.v); if (!x) return;
+      const all = votes(); if (all[x.id]) return;   // one vote per course per phone
+      all[x.id] = { group: sec, key: x.key, mr: x.mr, en: x.en, at: Date.now(), sent: false };
+      ls.put(VKEY, all);
+      soonCard(home);
+      sendVotes().catch(() => {});
+    };
+  }
+  // the votes go once each (the worker on); while it is off they wait on the phone
+  async function sendVotes() {
+    const url = CFG().RANK_URL; if (!url || !navigator.onLine) return 0;
+    const all = votes(); let n = 0;
+    for (const [id, x] of Object.entries(all)) {
+      if (x.sent) continue;
+      try {
+        const r = await fetch(url + '/interest', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ group: x.group, course: id, device: device(), code: String(_prof?.student_code || '').toUpperCase() || undefined }) });
+        if (r.ok) { x.sent = true; n++; }
+      } catch { break; }
+    }
+    ls.put(VKEY, all);
+    return n + await sendCustoms();
+  }
+  // ✍ the typed courses go the same way (once each; while the worker is off they wait on the phone)
+  async function sendCustoms() {
+    const url = CFG().RANK_URL; if (!url || !navigator.onLine) return 0;
+    const all = customs(); let n = 0;
+    for (const x of all) {
+      if (x.sent) continue;
+      try {
+        const r = await fetch(url + '/interest', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ group: x.group, custom: x.text, device: device(), code: String(_prof?.student_code || '').toUpperCase() || undefined }) });
+        if (r.ok || r.status === 400 || r.status === 429) { x.sent = true; n++; }   // refused = never again
+      } catch { break; }
+    }
+    ls.put(CKEY, all);
+    return n;
+  }
+  // a wished course is in the registry now: a card once (the phone's flag)
+  function newCourseCard(home) {
+    const ex = existing(), all = votes();
+    const fresh = Object.entries(all).filter(([, x]) => x.key && ex.has(x.key) && !x.told);
+    let el = document.getElementById('xs-new');
+    if (!fresh.length) { el?.remove(); return; }
+    if (!el) { el = document.createElement('div'); el.id = 'xs-new'; el.className = 'xs-new'; home.insertBefore(el, home.firstElementChild); }
+    el.innerHTML = `🎉 ${t('तुम्ही मागितलेला course आला', 'The course you asked for is here')}: <b>${fresh.map(([, x]) => esc(lang() === 'en' ? x.en : x.mr)).join(', ')}</b> <button type="button" class="xs-btn ghost" style="flex:none;padding:4px 10px;margin-left:6px" data-x="ok">✓</button>`;
+    el.onclick = e => { if (!e.target.closest('[data-x]')) return; for (const [id] of fresh) all[id].told = true; ls.put(VKEY, all); el.remove(); };
+  }
+
+  // ── Profile: ⇄ विभाग बदला (a logged-in student: the other section needs its own account) ──
+  async function changeFromProfile({ confirm, switchAccount } = {}) {
+    await refresh();
+    const before = current(), sec = await choose({ again: true });
+    if (!profBatch() || sec === before) { setSection(before || sec); return false; }
+    const ok = confirm ? await confirm(t(`${sec === 'exam' ? '🎯 स्पर्धा परीक्षा' : '🎒 शालेय'} विभागासाठी वेगळे खाते लागते (तुमचे हे खाते जसे आहे तसे राहील). आत्ता बाहेर पडून नवीन नोंदणी करायची?`, `The ${sec === 'exam' ? '🎯 competitive exams' : '🎒 school'} section needs its own account (this account stays as it is). Log out now and register?`)) : false;
+    if (!ok) { setSection(before); return false; }
+    setSection(sec);
+    await switchAccount?.();
+    return true;
+  }
+
+  return {
+    current, isExam, isExamBatch, isExamStudent, lang, t, filter, setSection, choose, beforeOnboarding, applyOnboarding, needsSchool,
+    tone, parseReferrer, rememberReferrer, referrerCourse, applyReferrerToRegistration, afterLogin,
+    schedule, mahaState, mahaLocked, openMaha, onResult, showResult, rankCanvas, shareCard, sendRank, retryPending, results,
+    onHome, soonList, sendVotes, votes, customs, addCustom, changeFromProfile, refresh, setClock,
+  };
+})();
+window.EXAM_SECTION = EXAM_SECTION;
+document.addEventListener('DOMContentLoaded', () => { setTimeout(() => EXAM_SECTION.refresh().catch(() => {}), 600); });

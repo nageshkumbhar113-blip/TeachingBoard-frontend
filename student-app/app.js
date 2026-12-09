@@ -867,6 +867,8 @@ const APP = (() => {
       await _syncOfflineContentWithOverlay();
       return;
     }
+    // 🎒 / 🎯 a new phone (owner 2026-12-09): "तुम्ही कशासाठी आलात?" once — a Telegram referrer skips it (exam course)
+    if (window.EXAM_SECTION) { await _readInstallReferrer(); await EXAM_SECTION.beforeOnboarding().catch(() => ''); }
     // A teacher/parent login shows its own dashboard, but app start-up
     // (nav buttons, Back, module set-up) must still go on: it used to wait
     // here for the whole session, so e.g. the parent's "‹ Back" did nothing
@@ -1224,6 +1226,8 @@ const APP = (() => {
   async function isQuizLocked(quiz) {
     if (!quiz) return false;
     if (quiz.locked === true) return true;
+    // 🎯 the exam-group महा-Test (phone): the first one free, later ones with the plan — not the free-days lock
+    if (quiz.dt?.kind === 'maha' && quiz.dt.phone && window.EXAM_SECTION) return EXAM_SECTION.mahaLocked(quiz);
     const profile = await API.getStudentProfile().catch(() => null);
     if (!_isFreePlan(profile)) return false;
     if (_freeOver(profile)) return true;
@@ -1286,6 +1290,7 @@ const APP = (() => {
     };
     // "Register" is the 4th tab next to Student / Teacher / Parent: first ask who is registering.
     const _openRegisterChooser = () => {
+      if (window.EXAM_SECTION?.isExam?.()) return _openStudentRegistration();   // 🎯 an adult registers as a student
       if (loginCard) loginCard.classList.add('hidden');
       chooseCard?.classList.remove('hidden');
     };
@@ -1405,6 +1410,15 @@ const APP = (() => {
     }
     _applyRegistrationLinkParams(loginCard, regCard);
     window.TEACHER_CONNECT?.onLoginScreen();   // teacher's join link: code ready in Register
+    // 🎯 Telegram (Play referrer / link utm_source=telegram&course=KEY): the registration with that exam course chosen
+    window.EXAM_SECTION?.referrerCourse?.().then(k => {
+      if (!k || _linkParamsApplied) return;
+      _linkParamsApplied = true;
+      loginCard?.classList.add('hidden');
+      chooseCard?.classList.add('hidden');
+      regCard?.classList.remove('hidden');
+      _populateRegBatches();
+    }).catch(() => {});
     // Fresh install from a Play Store share link: open Register with the code already filled in
     _readInstallReferrer().then(code => {
       if (!code || _linkParamsApplied) return;
@@ -1445,7 +1459,7 @@ const APP = (() => {
       if (errEl) errEl.classList.add('hidden');
 
       if (!name)        return _showErr('Enter your full name');
-      if (!school_name) return _showErr('Enter your school name');
+      if (!school_name && (window.EXAM_SECTION?.needsSchool?.(batch) ?? true)) return _showErr('Enter your school name');
       if (!mobile)       return _showErr('Enter your mobile number');
       if (!_isValidMobile(mobile)) return _showErr('Enter a valid 10-digit mobile number (starting with 6-9)');
       if (!batch)       return _showErr('Select your batch / class');
@@ -1521,7 +1535,7 @@ const APP = (() => {
     const board  = document.getElementById('reg-board')?.value  || '';
     const medium = document.getElementById('reg-medium')?.value || '';
     const previous = sel.value;
-    const list = _regBatches.filter(b =>
+    const list = (window.EXAM_SECTION?.filter?.(_regBatches) || _regBatches).filter(b =>
       (!board  || b.board  === board) &&
       (!medium || b.medium === medium)
     );
@@ -1553,6 +1567,7 @@ const APP = (() => {
       if (!plugin?.getReferrer) return '';
       const res = await plugin.getReferrer();
       const params = new URLSearchParams(String(res?.referrer || ''));
+      await window.EXAM_SECTION?.rememberReferrer?.(res?.referrer)?.catch?.(() => {});   // 🎯 utm_source=telegram&course=KEY
       const code = (params.get('teacher') || params.get('ref') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 20);
       await DB.setSetting('install_referrer_code', code);
       const guest = (params.get('guest') || '').toUpperCase();
@@ -1581,6 +1596,20 @@ const APP = (() => {
     _populateRegBatches();
   }
 
+  // the board / medium lists from this section's courses (🎒 / 🎯, EXAM_SECTION); no section chosen = all, as before
+  function _fillRegFilters() {
+    const list = window.EXAM_SECTION?.filter?.(_regBatches) || _regBatches;
+    const fill = (id, allLabel, values) => {
+      const el = document.getElementById(id);
+      if (el) el.innerHTML = `<option value="">${allLabel}</option>` +
+        values.map(v => `<option value="${_escAttr(v)}">${_escAttr(v)}</option>`).join('');
+    };
+    fill('reg-board',  'All boards',  [...new Set(list.map(b => b.board).filter(Boolean))].sort());
+    fill('reg-medium', 'All mediums', [...new Set(list.map(b => b.medium).filter(Boolean))].sort());
+  }
+  // ⇄ विभाग बदला on the login screen: the lists again for the other section
+  function _refreshRegBatches() { if (!_regBatches.length) return; _fillRegFilters(); _renderRegBatchOptions(); }
+
   async function _populateRegBatches() {
     const sel = document.getElementById('reg-batch');
     if (!sel || sel.dataset.loaded === '1') return;
@@ -1591,13 +1620,14 @@ const APP = (() => {
         if (el) el.innerHTML = `<option value="">${allLabel}</option>` +
           values.map(v => `<option value="${_escAttr(v)}">${_escAttr(v)}</option>`).join('');
       };
-      fill('reg-board',  'All boards',  [...new Set(_regBatches.map(b => b.board).filter(Boolean))].sort());
-      fill('reg-medium', 'All mediums', [...new Set(_regBatches.map(b => b.medium).filter(Boolean))].sort());
+      void fill;
+      _fillRegFilters();
       document.getElementById('reg-board')?.addEventListener('change', _renderRegBatchOptions);
       document.getElementById('reg-medium')?.addEventListener('change', _renderRegBatchOptions);
       _renderRegBatchOptions();
       const wanted = _linkParam('batch');
       if (wanted && _regBatches.some(b => b.name === wanted)) sel.value = wanted;
+      await window.EXAM_SECTION?.applyReferrerToRegistration?.(_regBatches)?.catch?.(() => {});   // 🎯 Telegram: its course
       sel.dataset.loaded = '1';
     } catch {
       sel.innerHTML = '<option value="">Could not load batches. Check your internet</option>';
@@ -1641,6 +1671,7 @@ const APP = (() => {
 
     screen.classList.remove('hidden');
     _initRegistration();
+    window.EXAM_SECTION?.applyOnboarding?.();   // 🎒 / 🎯: the section's login + registration
 
     const codeInput      = document.getElementById('ob-student-code');
     const pinInput       = document.getElementById('ob-pin');
@@ -2093,7 +2124,8 @@ const APP = (() => {
         <h2 style="margin:0 0 4px;font-size:1.1rem;color:var(--text1);text-align:center">${_escHtml(name)}</h2>
         ${infoHtml}
         ${window.GUEST?.isActive?.() ? `<button id="ps-unlock-btn" style="width:100%;padding:12px;border:none;border-radius:10px;background:linear-gradient(135deg,#ff7a18,#ff3d77,#7b2ff7);color:#fff;font-weight:700;cursor:pointer;margin-bottom:8px">🔓 सगळे tests उघडा</button>` : ''}
-        ${role || window.GUEST?.isActive?.() ? '' : `<button id="ps-teachers-btn" style="width:100%;padding:12px;border:2px solid var(--border,#ddd);border-radius:10px;background:transparent;color:var(--text1,#333);font-weight:600;cursor:pointer;margin-bottom:8px">👩‍🏫 माझे Teachers</button>`}
+        ${role || window.GUEST?.isActive?.() || !window.EXAM_SECTION ? '' : `<button id="ps-section-btn" style="width:100%;padding:12px;border:2px solid var(--border,#ddd);border-radius:10px;background:transparent;color:var(--text1,#333);font-weight:600;cursor:pointer;margin-bottom:8px">⇄ ${EXAM_SECTION.t('विभाग बदला', 'Change section')} (${EXAM_SECTION.current() === 'exam' ? '🎯' : '🎒'})</button>`}
+        ${role || window.GUEST?.isActive?.() || window.EXAM_SECTION?.isExamStudent?.() ? '' : `<button id="ps-teachers-btn" style="width:100%;padding:12px;border:2px solid var(--border,#ddd);border-radius:10px;background:transparent;color:var(--text1,#333);font-weight:600;cursor:pointer;margin-bottom:8px">👩‍🏫 माझे Teachers</button>`}
         <button id="ps-board-btn" style="width:100%;padding:12px;border:2px solid var(--border,#ddd);border-radius:10px;background:transparent;color:var(--text1,#333);font-weight:600;cursor:pointer;margin-bottom:8px">🖥️ Board Mode ${_activeUiMode() === 'board' ? 'बंद करा' : 'चालू करा'}</button>
         ${role || window.GUEST?.isActive?.() || !window.HELP_BOT?.openMove ? '' : `<button id="ps-move-btn" style="width:100%;padding:12px;border:2px solid var(--border,#ddd);border-radius:10px;background:transparent;color:var(--text1,#333);font-weight:600;cursor:pointer;margin-bottom:8px">📱 नवीन phone वर shift करा</button>`}
         ${role || !window.TOUR ? '' : `<button id="ps-tour-btn" style="width:100%;padding:12px;border:2px solid var(--border,#ddd);border-radius:10px;background:transparent;color:var(--text1,#333);font-weight:600;cursor:pointer;margin-bottom:8px">🎓 Tour पुन्हा पाहा</button>`}
@@ -2143,6 +2175,13 @@ const APP = (() => {
       await _toggleBoardMode();
     });
 
+    overlay.querySelector('#ps-section-btn')?.addEventListener('click', async () => {
+      _close();
+      await window.EXAM_SECTION?.changeFromProfile?.({
+        confirm: msg => UI.confirmAsync(msg),
+        switchAccount: async () => { if (!(await _confirmSwitchWithPendingResults())) return; await _clearAllSessionsForSwitch(); _restartForNextStudent(); },
+      });
+    });
     overlay.querySelector('#ps-switch-btn')?.addEventListener('click', async () => {
       _close();
       if (!(await _confirmSwitchWithPendingResults())) return;
@@ -3136,6 +3175,8 @@ const APP = (() => {
       window.GUEST.renderHomeGuide().catch(err => console.warn('guest guide failed', err));
       return;
     }
+    // 🎒 / 🎯: the exam section's महा-Test countdown + no teacher / parent parts; "लवकरच" courses in both sections
+    if (!_isTeacherOrParentMode) window.EXAM_SECTION?.onHome?.().catch?.(err => console.warn('section home failed', err));
     await _maybeShowExpirySheet();
     _maybeShowBuyNowSheet();
   }
@@ -3545,6 +3586,9 @@ const APP = (() => {
     toLogin: async () => { await _clearStudentForSwitch(); _restartForNextStudent(); },
     // Profile
     openProfileSettings: _openProfileSettings,
+    // 🎒 / 🎯 sections (examSection.js)
+    openCourse: name => _openCourse({ name }),
+    refreshRegBatches: _refreshRegBatches,
     // Test-only — not used by any production code path.
     __test: {
       runFullOfflineSyncIfNeeded: _runFullOfflineSyncIfNeeded,

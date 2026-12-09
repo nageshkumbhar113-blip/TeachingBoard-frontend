@@ -247,7 +247,8 @@ const DIGITAL_TEACHER = (() => {
   const _scroll = () => requestAnimationFrame(() => { const l = $('dt-log'); if (l) l.scrollTop = l.scrollHeight; });
   const _add = h => { $('dt-log')?.insertAdjacentHTML('beforeend', h); _scroll(); };
   const _eng = () => !!window.DT_ENGINE?.active();
-  const say = h => { _add(`<div class="dt-msg dt-t">${h}</div>`); if (_eng()) DT_ENGINE.speak(h); };
+  // 🎯 an exam-group student is an adult (owner 2026-12-09): the same lines in "तुम्ही" words (EXAM_SECTION.tone)
+  const say = h => { if (window.EXAM_SECTION?.tone) h = EXAM_SECTION.tone(h); _add(`<div class="dt-msg dt-t">${h}</div>`); if (_eng()) DT_ENGINE.speak(h); };
   const me = s => _add(`<div class="dt-msg dt-me">${esc(s)}</div>`);
   // reactions are kept for the day so the window shows the day's conversation
   function remember(h) { S.log.push(h); if (S.log.length > 12) S.log.shift(); _save(); }

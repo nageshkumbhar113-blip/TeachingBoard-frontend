@@ -28,7 +28,8 @@ const PAYMENT = (() => {
 
     let batches = [];
     try { batches = await API.getBatchPlans(); } catch (e) { console.warn('plans load failed', e); }
-    const paid = (batches || []).filter(b => _PLANS.some(([k]) => b[k + '_price'] > 0));
+    // 🎒 / 🎯 only the student's own section (the course group; a new phone: the section chosen first)
+    const paid = (window.EXAM_SECTION?.filter?.(batches || []) || batches || []).filter(b => _PLANS.some(([k]) => b[k + '_price'] > 0));
     // the student's own course first (it is the one chosen when the sheet opens)
     const mine = ((await API.getStudentProfile?.().catch(() => null))?.assigned_batches) || [];
     paid.sort((a, b) => (mine.includes(b.name) ? 1 : 0) - (mine.includes(a.name) ? 1 : 0));
