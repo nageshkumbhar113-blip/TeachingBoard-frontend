@@ -56,6 +56,13 @@ const ENGINE_LOADER = (() => {
     return new Response(new Blob([gz]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
   }
   const usable = m => m && !m.killed && m.apiVersion === API_VERSION && appAtLeast(m.minApp);
+  // a downloaded pack never replaces a NEWER copy inside the app ("2026.12.10-2" > "2026.12.05-2"): a new app version
+  // carries a newer engine than the website's manifest until that pack is released, and must not step back to it.
+  const BUNDLED_INFO = new URL('bundled.json', BUNDLED).href;
+  const verKey = v => { const [d, n] = String(v || '').split('-'); return [...String(d || '').split('.').map(x => parseInt(x, 10) || 0), parseInt(n, 10) || 0]; };
+  const older = (a, b) => { const x = verKey(a), y = verKey(b); for (let i = 0; i < 4; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) < (y[i] || 0); return false; };
+  let _own = null;
+  const ownVersion = () => _own || (_own = fetch(BUNDLED_INFO).then(r => r.json()).then(j => j.version || '').catch(() => ''));
 
   function runScript(src, isText) {
     return new Promise((ok, no) => {
@@ -75,7 +82,7 @@ const ENGINE_LOADER = (() => {
       set(K_USED, true);
       const m = await get(K_MAN, null), pack = await get(K_PACK, null), bad = await get(K_BAD, []);
       // a downloaded pack: only if the manifest still says so, it is signed, whole, and not marked bad here
-      if (usable(m) && pack && pack.version === m.version && !bad.includes(m.sha256) && await verifyManifest(m) && await sha(pack.code) === m.sha256) {
+      if (usable(m) && pack && pack.version === m.version && !older(m.version, await ownVersion()) && !bad.includes(m.sha256) && await verifyManifest(m) && await sha(pack.code) === m.sha256) {
         try {
           await runScript(await unlock(pack.code), true);
           if (window.ENGINE?.apiVersion === API_VERSION && window.ENGINE.version === m.version) { _source = 'pack ' + m.version; return done(); }
@@ -114,6 +121,7 @@ const ENGINE_LOADER = (() => {
       const have = await get(K_MAN, null);
       if (have && have.seq >= m.seq) return 'same';
       if (!usable(m)) { await set(K_MAN, m); return m.killed ? 'killed' : 'not for this app'; }   // kill / too old app → app copy next start
+      if (older(m.version, await ownVersion())) { await set(K_MAN, m); return 'older than the app copy'; }   // nothing to fetch
       const cur = await get(K_PACK, null);
       if (!(cur && cur.version === m.version && await sha(cur.code) === m.sha256)) {
         const code = await (await fetch(SITE + '/engine/' + m.file)).text();
