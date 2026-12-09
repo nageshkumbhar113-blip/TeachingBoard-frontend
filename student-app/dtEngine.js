@@ -89,7 +89,8 @@ const DT_ENGINE = (() => {
     for (let i = 0; i < parts.length; i++) out.push(...await E.paper({ exam: C.exam, lang: langFor(parts[i].subject), level, parts: [parts[i]], seed: seed === undefined ? undefined : `${seed}|${i}` }));
     return out;
   }
-  const T = (mr, en) => (C?.en ? String(en).replace(/महा-Test/g, 'Maha-Test') : mr);
+  // 🎯 an exam-group student is an adult (owner 2026-12-09): the same words, no parents, "तुम्ही" (EXAM_SECTION.tone)
+  const T = (mr, en) => { const s = C?.en ? String(en).replace(/महा-Test/g, 'Maha-Test') : mr; return window.EXAM_SECTION?.tone ? EXAM_SECTION.tone(s) : s; };
 
   // ── the engine's subject → the class's subject as the Admin named it (English → इंग्रजी …) ──
   const ALIAS = { 'English': ['English', 'इंग्रजी', 'Eng'], 'गणित': ['गणित', 'Maths', 'Math', 'Mathematics'], 'बुद्धिमत्ता': ['बुद्धिमत्ता', 'Intelligence', 'MAT'], 'मराठी': ['मराठी', 'Marathi'] };
@@ -572,6 +573,27 @@ const DT_ENGINE = (() => {
     try { UI.say(T('पेपर तयार करत आहे… ⏳', 'Making the paper… ⏳')); const q = await make(); UI.open(q.quiz_id); }
     catch (e) { UI.say(T(`पेपर बनवता आला नाही (${esc(e.message || '')}).`, `Could not make the paper (${esc(e.message || '')}).`)); }
   }
+  // 🏆 the exam-group महा-Test (owner 2026-12-09): the whole exam paper (both practice papers' parts, one subject once),
+  // made on the phone with the seed of the week + the course key → every phone of the course gets the same paper
+  function mahaParts() {
+    const m = new Map();
+    for (const p of [...paperParts(1), ...paperParts(2)]) m.set(p.subject, (m.get(p.subject) || 0) + p.count);
+    return [...m].map(([subject, count]) => ({ subject, count }));
+  }
+  async function makeMahaPaper(week, { startsAt = '', secPer = SEC } = {}) {
+    if (!C) return null;
+    const id = `dt-${C.exam}-${C.lang}-m-${week}`;
+    const old = await DB.getQuiz(id).catch(() => null);
+    if (old) return old;
+    const E = await ENGINE_LOADER.ready(), key = keyOf(C.batch);
+    const qs = await paperOf(E, { level: 3, parts: mahaParts(), seed: `maha|${week}|${key}` });
+    const d = `${+week.slice(6)}/${+week.slice(4, 6)}`, title = T(`🏆 महा-Test ${d}`, `🏆 Maha-Test ${d}`);
+    const quiz = await saveQuiz(id, title, T('महा-Test', 'Maha-Test'), qs, { kind: 'maha', phone: true, week, key, at: startsAt || new Date().toISOString() });
+    quiz.timer_mode = 'full_test'; quiz.timer_value = qs.length * secPer;
+    quiz.dt_intro = { title, start: T('▶ सुरू करा', '▶ Start'), text: T(`${qs.length} प्रश्न · ${qs.length * MARKS_OF()} गुण · ${Math.round(qs.length * secPer / 60)} मिनिटे\nपरीक्षेसारखा पूर्ण पेपर. सगळ्यांना हाच पेपर.\nउत्तरे शेवटी, गुण आणि rank लगेच.`, `${qs.length} questions · ${qs.length * MARKS_OF()} marks · ${Math.round(qs.length * secPer / 60)} minutes\nThe full exam paper. Everyone gets the same paper.\nAnswers at the end, marks and rank at once.`) };
+    await DB.saveQuiz(quiz, { queueOnFailure: false });
+    return quiz;
+  }
   // a paper / weekly test on the phone: subject 'Mixed' → the app's "Mixed / Paper Pattern Tests" list
   async function saveQuiz(id, title, chapter, qs, dt, subject = 'Mixed') {
     const now = new Date().toISOString();
@@ -972,6 +994,7 @@ const DT_ENGINE = (() => {
       if (done.length) UI.buttons([[T('📂 सोडवलेल्या साप्ताहिक tests', '📂 Weekly tests done'), () => openPlace('weekly')]]);
       return;
     }
+    if (what === 'maha' && window.EXAM_SECTION?.isExamBatch?.(C.batch)) return EXAM_SECTION.openMaha();   // 🎯 the phone's महा-Test
     if (what === 'maha') {
       let evs = [];
       try { evs = (await API.fetchWeeklyTests({ fresh: true })) || []; } catch { /* offline */ }
@@ -998,7 +1021,8 @@ const DT_ENGINE = (() => {
     let tasks = await todayTasks(prof);
     // the app's own महा-Test card is on Home when there is an event → no second महा-Test card here
     let hasMaha = false;
-    try { hasMaha = ((await API.fetchWeeklyTests({})) || []).some(e => e.kind !== 'daily' && (e.state === 'live' || e.state === 'upcoming')); } catch { /* offline */ }
+    if (window.EXAM_SECTION?.isExamBatch?.(C.batch)) hasMaha = !!document.getElementById('xs-maha');   // 🎯 its own countdown card
+    else try { hasMaha = ((await API.fetchWeeklyTests({})) || []).some(e => e.kind !== 'daily' && (e.state === 'live' || e.state === 'upcoming')); } catch { /* offline */ }
     if (hasMaha) tasks = tasks.filter(x => x.k !== 'maha');
     const cards = tasks.map((c, i) => ({ ...c, on: !c.off, btn: i === 0 && !c.off && c.k !== 'done' ? T('▶ आत्ता हे करा', '▶ Do this now') : c.btn }));
     _hc = cards;
@@ -1065,7 +1089,13 @@ const DT_ENGINE = (() => {
     const L = [], later = [];
     // 🏆 महा-Test
     let mahaLive = null, mahaNext = null;
-    try {
+    // 🎯 an exam-group course (owner 2026-12-09): its महा-Test is made on the phone (EXAM_SECTION) — no server call
+    const xg = !!window.EXAM_SECTION?.isExamBatch?.(C.batch);
+    if (xg) {
+      const ms = await EXAM_SECTION.mahaState().catch(() => null);
+      if (ms?.state === 'live' && !ms.done) mahaLive = { phone: true, starts_at: ms.start };
+      else if (ms) mahaNext = { phone: true, starts_at: ms.next };
+    } else try {
       const evs = ((await API.fetchWeeklyTests({})) || []).filter(e => e.kind !== 'daily');
       mahaLive = evs.find(e => e.state === 'live' && !e.me?.submitted) || null;
       mahaNext = evs.filter(e => e.state === 'upcoming').sort((x, y) => new Date(x.starts_at) - new Date(y.starts_at))[0] || null;
@@ -1104,7 +1134,7 @@ const DT_ENGINE = (() => {
     let hasTeacher = true;
     // 2026-12-04: the list is on the phone (from the day packet / the code typed) — no call
     hasTeacher = ((await DB.getSetting('dt_tlist', []).catch(() => [])) || []).length > 0;
-    if (!hasTeacher) later.push({ k: 'teacher', cls: 'wk-prac', tag: T('👩‍🏫 तुझे शिक्षक जोड', '👩‍🏫 Add your teacher'), sub: T('तुझे गुण त्यांना दिसतील', 'They will see your marks'), meta: T('code असेल तर टाक, नसेल तर त्यांना पाठव', 'Type their code, or send them a message'), btn: T('👩‍🏫 जोडा', '👩‍🏫 Add') });
+    if (!hasTeacher && !xg) later.push({ k: 'teacher', cls: 'wk-prac', tag: T('👩‍🏫 तुझे शिक्षक जोड', '👩‍🏫 Add your teacher'), sub: T('तुझे गुण त्यांना दिसतील', 'They will see your marks'), meta: T('code असेल तर टाक, नसेल तर त्यांना पाठव', 'Type their code, or send them a message'), btn: T('👩‍🏫 जोडा', '👩‍🏫 Add') });
     // 🎯 the Test Series (a free student)
     if (prof?.access_level === 'free') later.push({ k: 'series', cls: '', tag: '🎯 NKs Edu Test Series', sub: T('सगळे उघडा', 'Open everything'), meta: T('सगळ्या tests, पेपर, उकली, महा-Test', 'All tests, papers, solutions, महा-Test'), btn: T('💳 घ्या', '💳 Take it') });
     // today's work done: a lesson test today, no paper left, no weekly test due, nothing half-way
@@ -1134,7 +1164,7 @@ const DT_ENGINE = (() => {
     const t = tasks.find(x => x.k === k);
     if (alt || k === 'done') return pickSubject();
     if (!t) return;
-    if (k === 'maha') return t.ev ? window.WEEKLY?.start?.(t.ev) : openPlace('maha');
+    if (k === 'maha') return t.ev?.phone ? window.EXAM_SECTION?.openMaha?.() : t.ev ? window.WEEKLY?.start?.(t.ev) : openPlace('maha');
     if (k === 'resume') return UI.open(t.quiz);
     if (k === 'lesson') return t.nl.notes ? openNotes(t.nl.subject, t.nl.lesson, true) : start(t.nl.subject, t.nl.lesson, t.nl.no);
     if (k === 'review') return startPaper(() => makeReview(t.due));
@@ -1207,6 +1237,6 @@ const DT_ENGINE = (() => {
     window.open(PLAY, '_blank');
   }
 
-  return { examOf, langOf, context, active, chat, afterChat, greetLine, ask, openNotes, notesRead, reviewDue, homeCards, stripCards, replaceQ, todayTasks, runTask, rate, speak, hush, initVoice, toggleVoice, isVoiceOn: () => voiceOn, makeTest, makePaper, makeWeekly, makeKind, kindStats, weakKinds, lessonState, lessonOf, chapterFacts, restoreHistory, guestTests, newLessonTest, planGet, planProgress, planShort, openPlace, hasPapers, keepMaha, courseCard, addLessonChapters, ensureLessonTests, _mrSpeak: mrSpeak };
+  return { examOf, langOf, context, active, chat, afterChat, greetLine, ask, openNotes, notesRead, reviewDue, homeCards, stripCards, replaceQ, todayTasks, runTask, rate, speak, hush, initVoice, toggleVoice, isVoiceOn: () => voiceOn, makeTest, makePaper, makeMahaPaper, mahaParts, makeWeekly, makeKind, kindStats, weakKinds, lessonState, lessonOf, chapterFacts, restoreHistory, guestTests, newLessonTest, planGet, planProgress, planShort, openPlace, hasPapers, keepMaha, courseCard, addLessonChapters, ensureLessonTests, _mrSpeak: mrSpeak };
 })();
 window.DT_ENGINE = DT_ENGINE;

@@ -1272,6 +1272,8 @@ const TEST_PLAYER = (() => {
     } else {
       // good marks -> Google Play review sheet (app only, at most once a month)
       window.APP_REVIEW?.afterResult(percent);
+      // 🎯 the exam-group महा-Test (made on the phone): its score, rank and rank card (examSection.js)
+      if (state.quiz?.dt?.kind === 'maha' && state.quiz.dt.phone) window.EXAM_SECTION?.onResult?.({ attempt, quiz: state.quiz })?.catch?.(err => console.warn('maha result failed', err));
       // 🎆 fireworks on the result (owner 2026-12-04) — bigger for better marks; under 40 % none
       if (percent >= 40) { setTimeout(() => { window.GUEST?.fireworks?.(percent >= 90 ? 1.6 : percent >= 75 ? 1.2 : percent >= 60 ? .9 : .5); if (percent >= 60) _sfx('win'); }, 350); }
     }
