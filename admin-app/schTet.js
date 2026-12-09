@@ -34,7 +34,7 @@
   rel('learn', 'th', 'थॉर्नडाईक|Thorndike', ['प्रयत्न-प्रमाद उपपत्ती|Trial and error theory', 'संबंधवाद (उद्दीपक-प्रतिसाद बंध)|Connectionism (S–R bond)', 'तत्परता, सराव व परिणामाचे नियम|Laws of readiness, exercise and effect', 'समान घटकांची अध्ययन संक्रमण उपपत्ती|Identical elements theory of transfer', 'मांजर व कोडे-पेटीचा प्रयोग|Cat and puzzle-box experiment']);
   rel('learn', 'th', 'पावलॉव|Pavlov', ['अभिजात अभिसंधान|Classical conditioning', 'कुत्रा, घंटा व लाळेचा प्रयोग|Dog, bell and saliva experiment', 'विलोपन व उत्स्फूर्त पुनरागमन|Extinction and spontaneous recovery']);
   rel('learn', 'th', 'स्किनर|Skinner', ['साधक (क्रियाप्रसूत) अभिसंधान|Operant conditioning', 'प्रबलन (Reinforcement)|Reinforcement', 'क्रमन्वित अध्ययन|Programmed learning', 'स्किनर पेटी (उंदीर, कबुतर)|Skinner box (rats, pigeons)']);
-  rel('learn', 'th', 'कोहलर|Köhler', ['अंतर्दृष्टी (सूझ) उपपत्ती|Insight theory', 'चिंपांझी सुलतानचा प्रयोग|Experiment with the chimpanzee Sultan', 'गेस्टाल्ट मानसशास्त्र|Gestalt psychology']);
+  rel('learn', 'th', 'कोहलर|Köhler', ['अंतर्दृष्टी (सूझ) उपपत्ती|Insight theory', 'चिंपांझी सुलतानचा प्रयोग|Experiment with the chimpanzee Sultan', 'गेस्टाल्ट मानसशास्त्राचे एक संस्थापक (वर्दायमर, कोफ्का यांच्यासह)|one of the founders of Gestalt psychology (with Wertheimer and Koffka)']);
   rel('learn', 'th', 'बांडुरा|Bandura', ['सामाजिक (निरीक्षणात्मक) अध्ययन उपपत्ती|Social (observational) learning theory', 'बोबो बाहुलीचा प्रयोग|Bobo doll experiment', 'आदर्शाचे अनुकरण (Modelling)|Modelling']);
   rel('learn', 'th', 'टॉलमन|Tolman', ['चिन्ह (संकेत) अध्ययन उपपत्ती|Sign learning theory', 'सुप्त अध्ययन|Latent learning', 'उंदीर व चक्रव्यूहाचे प्रयोग|Rats in a maze']);
   rel('learn', 'th', 'हल|Hull', ['प्रेरणा-न्यूनता उपपत्ती|Drive-reduction theory']);
@@ -43,7 +43,7 @@
   rel('learn', 'th', 'ब्रूनर|Bruner', ['शोधाधारित अध्ययन|Discovery learning', 'कृतीरूप, प्रतिमारूप व प्रतीकात्मक अवस्था|Enactive, iconic and symbolic modes', 'सर्पिल (चक्राकार) अभ्यासक्रम|Spiral curriculum']);
   rel('learn', 'th', 'लेविन|Lewin', ['क्षेत्रीय उपपत्ती (जीवन-अवकाश)|Field theory (life space)']);
   rel('learn', 'th', 'जड|Judd', ['सामान्यीकरणाची अध्ययन संक्रमण उपपत्ती|Generalisation theory of transfer']);
-  rel('learn', 'th', 'वॅटसन|Watson', ['वर्तनवाद|Behaviourism']);
+  rel('learn', 'th', 'वॅटसन|Watson', ['वर्तनवादाचे संस्थापक|founder of the school of behaviourism']);
   rel('learn', 'th', 'एबिंगहॉस|Ebbinghaus', ['विस्मरणाचा वक्र|Forgetting curve']);
   rel('learn', 'def', 'धन अध्ययन संक्रमण|Positive transfer of learning', ['आधीचे अध्ययन नव्या अध्ययनाला मदत करते (सायकल → मोटारसायकल)|earlier learning helps new learning (bicycle → motorcycle)']);
   rel('learn', 'def', 'ऋण अध्ययन संक्रमण|Negative transfer of learning', ['आधीचे अध्ययन नव्या अध्ययनात अडथळा आणते|earlier learning gets in the way of new learning']);
@@ -935,7 +935,7 @@
   rel('constr', 'def', 'ज्ञानरचनावाद|Constructivism', ['विद्यार्थी स्वतःच्या अनुभवातून व कृतीतून ज्ञानाची रचना करतो|the learner builds knowledge from own experience and activity']);
   rel('constr', 'def', 'शिक्षकाची सुलभक भूमिका|The teacher as facilitator', ['शिक्षक ज्ञान ओतत नाही; शिकण्यासाठी संधी, साहित्य व मार्गदर्शन देतो|the teacher does not pour in knowledge; gives chances, material and guidance']);
   rel('constr', 'def', 'Engage (5E)|Engage (5E)', ['पूर्वज्ञान जागे करून विषयात रस निर्माण करणे|waking up old knowledge and creating interest']);
-  rel('constr', 'def', 'Explore (5E)|Explore (5E)', ['मुले स्वतः कृती, प्रयोग, निरीक्षण करतात|children do, try and observe for themselves']);
+  rel('constr', 'def', 'Explore (5E)|Explore (5E)', ['5E चा दुसरा टप्पा: मुले स्वतः कृती, प्रयोग, निरीक्षण करतात|the second step of 5E: children do, try and observe for themselves']);
   rel('constr', 'def', 'Explain (5E)|Explain (5E)', ['मुले अनुभव मांडतात, शिक्षक संकल्पना स्पष्ट करतात|children tell what they found; the teacher makes the idea clear']);
   rel('constr', 'def', 'Elaborate (5E)|Elaborate (5E)', ['शिकलेले नव्या परिस्थितीत वापरून विस्तार करणे|using what was learnt in a new situation']);
   rel('constr', 'def', 'Evaluate (5E)|Evaluate (5E)', ['आपण काय व किती शिकलो ते तपासणे|checking what and how much was learnt']);
