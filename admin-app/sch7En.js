@@ -461,7 +461,7 @@ Rohan : Yes, sir. Thank you.`, [
   });
 
   // Q24: kinds and types of sentences
-  const SENT7 = [['A spider looks like an insect but it is not an insect.', 'Compound', 'Assertive'], ['I was tired, so I went to bed early.', 'Compound', 'Assertive'], ['You can take the bus or you can walk.', 'Compound', 'Assertive'], ['Ravi ran fast and won the race.', 'Simple', 'Assertive'],
+  const SENT7 = [['A spider looks like an insect but it is not an insect.', 'Compound', 'Assertive'], ['I was tired, so I went to bed early.', 'Compound', 'Assertive'], ['You can take the bus or you can walk.', 'Compound', 'Assertive'], ['Ravi won the race easily.', 'Simple', 'Assertive'],
     ['The little girl sang a sweet song.', 'Simple', 'Assertive'], ['We play cricket every Sunday.', 'Simple', 'Assertive'], ['When the bell rang, the children went home.', 'Complex', 'Assertive'], ['I know the boy who won the prize.', 'Complex', 'Assertive'],
     ['If it rains, the match will be cancelled.', 'Complex', 'Assertive'], ['She could not come because she was ill.', 'Complex', 'Assertive'], ['Although he was poor, he was honest.', 'Complex', 'Assertive'], ['The sun rose and the birds began to sing.', 'Compound', 'Assertive'],
     ['Where do you live?', 'Simple', 'Interrogative'], ['Did you finish your homework?', 'Simple', 'Interrogative'], ['Please close the window.', 'Simple', 'Imperative'], ['Do not waste water.', 'Simple', 'Imperative'], ['What a beautiful rainbow!', 'Simple', 'Exclamatory'], ['How fast the cheetah runs!', 'Simple', 'Exclamatory']];
