@@ -49,3 +49,4 @@ site-out/
 /robots.txt
 .vercel/output/
 dist-team/
+tools/engine-pack/tg-out/
