@@ -121,8 +121,9 @@ const ENGINE_TEST_VIEW = (() => {
       <div class="etv-row" data-ckey="${esc(c.key)}" style="border-top:1px solid #8883;padding-top:6px">
         <span style="flex:1 1 220px"><b>${esc(c.key)}</b> · ${c.group === 'exam' ? '🎯 स्पर्धा परीक्षा' : '🎒 शालेय'} · ${c.exam === '4' ? '4थी' : c.exam === '7' ? '7वी' : esc(c.exam)} · ${c.lang === 'en' ? 'English' : c.lang === 'semi' ? 'सेमी' : 'मराठी'} माध्यम<br>
         ${c.linked ? `✅ <b>${esc(c.linked.name)}</b>${c.linked.active ? '' : ' (बंद)'} · ${esc(price(c.linked.prices))} · ${c.linked.subjects.map(s => `${esc(s.name)} ${s.chapters}`).join(', ')}` : '<span class="etv-note">⏳ server पुढच्या start ला बनवेल (किंवा "आत्ता तपासा")</span>'}</span>
-      </div>`).join('') + `<p class="etv-note" id="etv-cmsg">${esc(CS.msg)}</p><div id="etv-interest"></div>`;
+      </div>`).join('') + `<p class="etv-note" id="etv-cmsg">${esc(CS.msg)}</p><div id="etv-interest"></div><div id="etv-tg"></div>`;
     interest();
+    tgFunnel();
     box.onclick = async e => {
       const a = e.target.dataset.cact; if (a === 'quotes') { window.QUOTE_STOCK?.open(); return; } if (a !== 'ensure') return; e.stopPropagation();
       e.target.disabled = true;
@@ -147,6 +148,35 @@ const ENGINE_TEST_VIEW = (() => {
       box.innerHTML = `<div style="border-top:1px solid #8883;padding-top:6px;margin-top:6px"><b>📊 लवकरच courses: मागणी</b> <span class="etv-note">app मधील "🙋 मला हा course हवा" (एक phone = एक मत)</span>${rows.length ? rows.map(x => `<div class="etv-row"><span style="flex:1">${x.group === 'exam' ? '🎯' : '🎒'} ${esc(x.course)}</span><b>${x.n}</b></div>`).join('') : '<p class="etv-note">अजून कोणी निवडले नाही.</p>'}
         <div style="margin-top:8px"><b>✍ लिहून मागितलेले courses</b> <span class="etv-note">एकसारखे शब्द एकत्र (lower case), नवी मागणी आधी</span></div>${(r?.custom || []).length ? r.custom.map(x => `<div class="etv-row"><span style="flex:1">${x.group === 'exam' ? '🎯' : '🎒'} ${esc(x.text)} <span class="etv-note">${esc(new Date(x.last).toLocaleDateString('en-IN'))}</span></span><b>${x.n}</b></div>`).join('') : '<p class="etv-note">अजून कोणी लिहिले नाही.</p>'}</div>`;
     } catch (e) { box.innerHTML = `<p class="etv-note">📊 मागणी: worker ला जोडता आले नाही (${esc(e.message || '')})</p>`; }
+  }
+
+  // 📊 Telegram funnel (owner 2026-12-09): group card → bot start → test → app install → महा-Test → paid, by group and
+  // referrer, from the Telegram worker's D1 (TeachingBoard-backend/tg-worker). Shown only when core/examConfig.js TG_URL is
+  // set; never Render. The worker's ADMIN_KEY is typed once here and kept in this browser only.
+  async function tgFunnel() {
+    const box = document.getElementById('etv-tg'), url = window.NKS_EXAM_CFG?.TG_URL; if (!box || !url) return;
+    let key = ''; try { key = localStorage.getItem('nks_tg_key') || ''; } catch { /* private mode */ }
+    box.innerHTML = '<p class="etv-note">📊 Telegram funnel — लोड होत आहे…</p>';
+    try {
+      const res = await fetch(url + '/funnel', { headers: key ? { 'x-admin-key': key } : {} });
+      if (res.status === 403) {
+        box.innerHTML = `<div style="border-top:1px solid #8883;padding-top:6px;margin-top:6px"><b>📊 Telegram funnel</b> <span class="etv-note">worker ची ADMIN_KEY द्या (फक्त या browser मध्ये राहते)</span><div class="etv-row"><input id="etv-tg-key" type="password" autocomplete="off" style="flex:1"><button type="button" class="etv-b" id="etv-tg-save">✔</button></div></div>`;
+        box.querySelector('#etv-tg-save').onclick = () => { try { localStorage.setItem('nks_tg_key', box.querySelector('#etv-tg-key').value.trim()); } catch { /* private mode */ } tgFunnel(); };
+        return;
+      }
+      const f = await res.json(), T = f.totals || {}, n = v => Number(v) || 0;
+      const steps = [['🖼 group cards', T.cards], ['📢 channel joins', T.ch_joins], ['🤖 bot start', T.starts], ['📝 bot test', T.intro], ['📱 app install', T.installs], ['✏️ app test', T.tests], ['🏆 महा-Test', T.maha], ['💳 paid', T.paid]];
+      const head = '<tr><th></th><th>📢</th><th>🤖</th><th>📝</th><th>📱</th><th>✏️</th><th>🏆</th><th>💳</th></tr>';
+      const row = (name, x, cards = '') => `<tr><td>${name}${cards}</td><td>${x.ch_joins == null ? '' : n(x.ch_joins)}</td><td>${n(x.starts)}</td><td>${n(x.intro)}</td><td>${n(x.installs)}</td><td>${n(x.tests)}</td><td>${n(x.maha)}</td><td>${n(x.paid)}</td></tr>`;
+      const SRC = { r: '🤝 मित्राची लिंक', g: '👥 group', ch: '📢 channel', '': '🔗 थेट' };
+      box.innerHTML = `<div style="border-top:1px solid #8883;padding-top:6px;margin-top:6px"><b>📊 Telegram funnel</b> <span class="etv-note">bot + channels (Cloudflare), Render नाही</span>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin:6px 0">${steps.map(([k, v]) => `<span class="etv-note" style="border:1px solid #8884;border-radius:8px;padding:3px 8px">${k} <b>${n(v)}</b></span>`).join(' → ')}</div>
+        <div style="overflow-x:auto"><table class="etv-note" style="border-collapse:collapse;width:100%">
+        <tr><td colspan="8"><b>कुठून आले</b></td></tr>${head}${(f.by_src || []).map(x => row(SRC[x.src] || esc(x.src), { ...x, ch_joins: null })).join('')}
+        <tr><td colspan="8"><b>Group नुसार</b> (🖼 = cards)</td></tr>${head}${(f.by_group || []).map(x => row(`${x.active ? '' : '⏸ '}${esc(x.title || x.chat)}`, x, ` <span title="cards">🖼${n(x.cards)}</span>`)).join('') || '<tr><td colspan="8">अजून group नाही</td></tr>'}
+        <tr><td colspan="8"><b>टॉप referrers</b> (🎁 = मिळालेली बक्षिसे)</td></tr>${head}${(f.by_ref || []).map(x => row(`${esc(x.name || '-')} ${x.code ? '· ' + esc(x.code) : ''}`, { ...x, ch_joins: null }, ` 🎁${n(x.rewards)}`)).join('') || '<tr><td colspan="8">अजून कोणी नाही</td></tr>'}
+        </table></div></div>`;
+    } catch (e) { box.innerHTML = `<p class="etv-note">📊 Telegram funnel: worker ला जोडता आले नाही (${esc(e.message || '')})</p>`; }
   }
 
   const M = { batch: '', open: false };

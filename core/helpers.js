@@ -171,6 +171,7 @@ const API = (() => {
       // locks on time even offline; server_seen = latest server clock seen (a phone clock turned back
       // does not reopen it).
       free_until: String(user.free_until || '').trim(),
+      maha_free_n: Math.max(0, Number(user.maha_free_n) || 0),   // 📨 extra free महा-Tests earned on Telegram
       school_name: String(user.school_name || '').trim(),   // 📊 the progress card (2026-12-04)
       engine_courses: (rememberEngineCourses(user.engine_courses, true), undefined),
       engine_groups: (rememberEngineGroups({ groups: user.engine_groups }), undefined),

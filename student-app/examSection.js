@@ -203,7 +203,50 @@ const EXAM_SECTION = (() => {
   async function rememberReferrer(str) {
     const k = parseReferrer(str);
     if (k) await DB.setSetting(REFKEY, k).catch(() => {});
+    // 📨 the bot's signed link also carries tg (the Telegram id), r (who brought them) and k (the bot's signature)
+    const p = new URLSearchParams(String(str || '').replace(/^\?/, ''));
+    const tg = String(p.get('tg') || ''), r = String(p.get('r') || '').toLowerCase(), sig = String(p.get('k') || '').toLowerCase();
+    if (k && /^\d{3,15}$/.test(tg) && /^[a-z0-9]{0,12}$/.test(r) && /^[0-9a-f]{16}$/.test(sig) && !(await tgInfo()).tg) await DB.setSetting(TGKEY, { tg, r, k: sig, course: k, sent: {} }).catch(() => {});
     return k;
+  }
+  // ── 📨 Telegram funnel (tg-worker): the phone reports install / first test / paid / महा-Test once each — never Render ──
+  const TGKEY = 'xs_tg';
+  async function tgInfo() { const x = await DB.getSetting(TGKEY, null).catch(() => null); return x && typeof x === 'object' ? x : {}; }
+  // the registration sends the signed Telegram id (the server keeps it and gives a referred friend 3 free days)
+  async function tgRegFields() { const x = await tgInfo(); return x.tg ? { tg_id: x.tg, tg_r: x.r || '', tg_k: x.k } : {}; }
+  async function tgReport(event, extra = {}) {
+    const url = CFG().TG_URL, x = await tgInfo(), code = String(_prof?.student_code || '').toUpperCase();
+    if (!url || !x.tg || !code || !navigator.onLine) return false;
+    if (event !== 'maha' && x.sent?.[event]) return true;
+    if (event !== 'install' && !x.sent?.install && !(await tgReport('install'))) return false;
+    try {
+      const res = await fetch(url + '/app', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ event, tg: x.tg, r: x.r || '', k: x.k, code, course: window.API?.engineKeyOf?.(profBatch()) || x.course || '', free_until: _prof?.free_until || '', ...extra }) });
+      const j = await res.json().catch(() => ({}));
+      const y = await tgInfo(); y.sent = y.sent || {};
+      if (res.ok) { if (event !== 'maha') y.sent[event] = Date.now(); if (j.link) y.link = j.link; }
+      else if (res.status === 409 || res.status === 403) y.sent[event] = -1;   // another account / a bad link: never again
+      await DB.setSetting(TGKEY, y).catch(() => {});
+      return res.ok;
+    } catch { return false; }
+  }
+  // after any test of an exam student (testPlayer): the first one is reported once
+  function onAnyResult() { if (isExamStudent()) tgReport('test').catch(() => {}); }
+  async function tgCatchUp() {   // at Home: install (after the first login), paid (once the plan is on)
+    if (!CFG().TG_URL || !(await tgInfo()).tg) return;
+    await tgReport('install');
+    if (_prof?.access_level === 'full') await tgReport('paid');
+  }
+  // 📤 the person's own link: the bot's r_<code> (from the install reply, or asked once for someone not from Telegram)
+  async function myLink() {
+    const x = await tgInfo(); if (x.link) return x.link;
+    const url = CFG().TG_URL, code = String(_prof?.student_code || '').toUpperCase(), bot = CFG().TG_BOT || 'NKsEduOrbitBot';
+    if (url && code && navigator.onLine) {
+      try {
+        const j = await fetch(url + '/app', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ event: 'ref', code, name: _prof?.name || '', course: window.API?.engineKeyOf?.(profBatch()) || '' }) }).then(r => r.json());
+        if (j.link) { await DB.setSetting(TGKEY, { ...x, link: j.link }).catch(() => {}); return j.link; }
+      } catch { /* offline */ }
+    }
+    return `https://t.me/${bot}`;
   }
   async function referrerCourse() {
     let k = String(await DB.getSetting(REFKEY, '').catch(() => '') || '');
@@ -218,7 +261,8 @@ const EXAM_SECTION = (() => {
     const sel = document.getElementById('reg-batch');
     if (sel) { if (![...sel.options].some(o => o.value === b.name)) sel.insertAdjacentHTML('beforeend', `<option value="${esc(b.name)}">${esc(b.name)}</option>`); sel.value = b.name; }
     const sub = document.querySelector('#reg-card .onboarding-sub');
-    if (sub) sub.innerHTML = t(`🎯 <b>${esc(b.name)}</b> · नाव, नंबर आणि PIN द्या — लगेच सुरू, 2 दिवस सगळे मोफत, रविवारचा पहिला महा-Test मोफत.`, `🎯 <b>${esc(b.name)}</b> · your name, number and a PIN — start at once, 2 days free, the first Sunday Maha-Test free.`);
+    const d = (await tgInfo()).r ? 3 : 2;   // 📨 a friend brought on Telegram: 3 free days (the server checks the signed link)
+    if (sub) sub.innerHTML = t(`🎯 <b>${esc(b.name)}</b> · नाव, नंबर आणि PIN द्या — लगेच सुरू, ${d} दिवस सगळे मोफत, रविवारचा पहिला महा-Test मोफत.`, `🎯 <b>${esc(b.name)}</b> · your name, number and a PIN — start at once, ${d} days free, the first Sunday Maha-Test free.`);
     return b.name;
   }
   // after the first login: the course opens once, then the referrer is done
@@ -252,7 +296,8 @@ const EXAM_SECTION = (() => {
     const p = await refresh();
     if (!p || p.access_level !== 'free') return false;
     const r = await results(), week = quiz?.dt?.week || '';
-    return Object.keys(r).some(w => w !== week);
+    // the first one free + one more for every 5 friends brought on Telegram (maha_free_n from the server)
+    return Object.keys(r).filter(w => w !== week).length >= 1 + (Number(p.maha_free_n) || 0);
   }
   async function openMaha() {
     await refresh();
@@ -285,6 +330,8 @@ const EXAM_SECTION = (() => {
     r[week] = { score: attempt.score, total: attempt.max_score, sec: attempt.time_taken || 0, at: new Date(now()).toISOString(), key: quiz.dt.key || window.API?.engineKeyOf?.(quiz.batch) || '', sent: false, rank: 0, of: 0, top: [] };
     await DB.setSetting('xs_maha', r).catch(() => {});
     await sendRank(week).catch(() => {});
+    const x = (await results())[week] || {};
+    tgReport('maha', { week, score: x.score, total: x.total, rank: x.rank || 0, of: x.of || 0 }).catch(() => {});
     return showResult(week);
   }
   const district = () => String(_prof?.school_name || '').trim().slice(0, 30);
@@ -348,14 +395,50 @@ const EXAM_SECTION = (() => {
     await document.fonts?.ready;
     const cv = await rankCanvas(week), blob = await new Promise(r => cv.toBlob(r, 'image/png'));
     if (!blob) throw new Error('no image');
-    const x = (await results())[week] || {};
-    const text = x.rank ? t(`🏆 महा-Test मध्ये माझा क्रमांक #${x.rank} (${x.of} पैकी)! 👉 https://nkseduorbit.in`, `🏆 My Maha-Test rank #${x.rank} of ${x.of}! 👉 https://nkseduorbit.in`) : t(`🏆 महा-Test: ${x.score}/${x.total}! 👉 https://nkseduorbit.in`, `🏆 Maha-Test: ${x.score}/${x.total}! 👉 https://nkseduorbit.in`);
-    if (!window.Capacitor?.isNativePlatform?.()) {
-      const file = new File([blob], 'maha-test-rank.png', { type: 'image/png' });
-      if (navigator.canShare?.({ files: [file] })) { try { await navigator.share({ files: [file], text }); return true; } catch (e) { if (e?.name === 'AbortError') return false; } }
-    }
-    await window.FILE_EXPORT?.saveAndShare?.(blob, 'maha-test-rank.png');
-    return true;
+    const x = (await results())[week] || {}, link = await myLink();
+    const text = x.rank ? t(`🏆 महा-Test मध्ये माझा क्रमांक #${x.rank} (${x.of} पैकी)! तुम्हीही सराव करा 👉 ${link}`, `🏆 My Maha-Test rank #${x.rank} of ${x.of}! Practise with me 👉 ${link}`) : t(`🏆 महा-Test: ${x.score}/${x.total}! तुम्हीही सराव करा 👉 ${link}`, `🏆 Maha-Test: ${x.score}/${x.total}! Practise with me 👉 ${link}`);
+    return shareImage(blob, 'maha-test-rank.png', text, link);
+  }
+  // 📤 a picture + text through the Android share sheet (@capacitor/share with files, @capacitor/filesystem — both in the
+  // app); the website: the Web Share API; neither: the link is copied and the picture saved
+  async function shareImage(blob, name, text, link) {
+    const native = !!window.Capacitor?.isNativePlatform?.(), P = window.Capacitor?.Plugins || {};
+    try {
+      if (native && P.Filesystem && P.Share) {
+        const b64 = await new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(String(fr.result).split(',')[1] || ''); fr.onerror = rej; fr.readAsDataURL(blob); });
+        const w = await P.Filesystem.writeFile({ path: name, data: b64, directory: 'CACHE' });
+        await P.Share.share({ title: name, text, files: [w.uri], dialogTitle: t('मित्रांना पाठवा', 'Send to friends') });
+        return true;
+      }
+      if (!native) {
+        const file = new File([blob], name, { type: 'image/png' });
+        if (navigator.canShare?.({ files: [file] })) { await navigator.share({ files: [file], text }); return true; }
+      }
+    } catch (e) { if (e?.name === 'AbortError' || /cancel/i.test(e?.message || '')) return false; }
+    let copied = false;
+    try { await navigator.clipboard.writeText(text); copied = true; } catch { /* no clipboard */ }
+    toast(copied ? t('🔗 लिंक copy झाली — WhatsApp / Telegram मध्ये paste करा', '🔗 Link copied — paste it in WhatsApp / Telegram') : link, 'info');
+    return copied ? 'copied' : false;
+  }
+  // 📤 Profile › मित्रांना पाठवा: a card drawn on the phone + the personal link
+  function friendCanvas() {
+    const cv = document.createElement('canvas'); cv.width = 1080; cv.height = 1080;
+    const g = cv.getContext('2d'), F = s => `${s}px "Noto Sans Devanagari", "Mukta", system-ui, sans-serif`;
+    const bg = g.createLinearGradient(0, 0, 1080, 1080); bg.addColorStop(0, '#0b1e3f'); bg.addColorStop(.55, '#173a6b'); bg.addColorStop(1, '#e16b13');
+    g.fillStyle = bg; g.fillRect(0, 0, 1080, 1080); g.fillStyle = '#fff'; g.textAlign = 'center';
+    g.font = F(150); g.fillText('📚', 540, 300);
+    g.font = 'bold ' + F(64); g.fillText(t('रोजचा मोफत सराव', 'Free daily practice'), 540, 470);
+    g.font = F(42); g.fillText(profBatch().replace(/\s*\(.*$/, ''), 540, 550);
+    g.font = F(38); g.fillText(t('3 प्रश्न रोज · उत्तर आणि कारण', '3 questions a day · answers and reasons'), 540, 650);
+    g.fillText(t('रविवारचा महा-Test · नावासह rank', 'The Sunday Maha-Test · ranks with names'), 540, 710);
+    g.font = F(40); g.fillText('NKs EduOrbit', 540, 960);
+    return cv;
+  }
+  async function shareFriends() {
+    await refresh(); await document.fonts?.ready;
+    const link = await myLink(), cv = friendCanvas(), blob = await new Promise(r => cv.toBlob(r, 'image/png'));
+    const text = t(`📚 ${profBatch().replace(/\s*\(.*$/, '')}: रोज 3 प्रश्न, उत्तर आणि कारणासह, मोफत. माझ्या लिंकने सुरू करा 👉 ${link}`, `📚 ${profBatch().replace(/\s*\(.*$/, '')}: 3 free questions a day with answers and reasons. Start with my link 👉 ${link}`);
+    return blob ? shareImage(blob, 'nks-share.png', text, link) : shareImage(new Blob([]), 'nks-share.png', text, link);
   }
 
   // ── 5. Home ──
@@ -387,6 +470,7 @@ const EXAM_SECTION = (() => {
     const home = document.getElementById('screen-home'); if (!home || window.GUEST?.isActive?.() || !_prof?.student_code) return;
     css();
     afterLogin().catch(() => {});   // 🎯 Telegram: the course opens once after the first login
+    tgCatchUp().catch(() => {});    // 📨 install / paid reported once to the Telegram worker
     if (isExamStudent()) {
       hideSchoolParts();
       await countdownCard(home).catch(e => console.warn('maha card', e));
@@ -514,6 +598,7 @@ const EXAM_SECTION = (() => {
     tone, parseReferrer, rememberReferrer, referrerCourse, applyReferrerToRegistration, afterLogin,
     schedule, mahaState, mahaLocked, openMaha, onResult, showResult, rankCanvas, shareCard, sendRank, retryPending, results,
     onHome, soonList, sendVotes, votes, customs, addCustom, changeFromProfile, refresh, setClock,
+    tgInfo, tgRegFields, tgReport, onAnyResult, myLink, shareImage, shareFriends,
   };
 })();
 window.EXAM_SECTION = EXAM_SECTION;

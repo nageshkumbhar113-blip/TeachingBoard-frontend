@@ -1472,7 +1472,8 @@ const APP = (() => {
         const server = (document.getElementById('ob-server')?.value || '').trim() || API.DEFAULT_API_URL;
         if (server && window.API?.setApiUrl) API.setApiUrl(server);
 
-        const res = await API.selfRegister({ name, mobile, school_name, pin, batch, ...(teacher_code ? { teacher_code } : {}), ...(_friendRefCode ? { ref_code: _friendRefCode } : {}) });
+        const tgReg = (await window.EXAM_SECTION?.tgRegFields?.().catch(() => ({}))) || {};   // 📨 the signed Telegram link
+        const res = await API.selfRegister({ name, mobile, school_name, pin, batch, ...(teacher_code ? { teacher_code } : {}), ...(_friendRefCode ? { ref_code: _friendRefCode } : {}), ...tgReg });
         const code = res?.student_code || '';
 
         const codeEl = document.getElementById('reg-success-code');
@@ -2125,6 +2126,7 @@ const APP = (() => {
         ${infoHtml}
         ${window.GUEST?.isActive?.() ? `<button id="ps-unlock-btn" style="width:100%;padding:12px;border:none;border-radius:10px;background:linear-gradient(135deg,#ff7a18,#ff3d77,#7b2ff7);color:#fff;font-weight:700;cursor:pointer;margin-bottom:8px">🔓 सगळे tests उघडा</button>` : ''}
         ${role || window.GUEST?.isActive?.() || !window.EXAM_SECTION ? '' : `<button id="ps-section-btn" style="width:100%;padding:12px;border:2px solid var(--border,#ddd);border-radius:10px;background:transparent;color:var(--text1,#333);font-weight:600;cursor:pointer;margin-bottom:8px">⇄ ${EXAM_SECTION.t('विभाग बदला', 'Change section')} (${EXAM_SECTION.current() === 'exam' ? '🎯' : '🎒'})</button>`}
+        ${!role && !window.GUEST?.isActive?.() && window.EXAM_SECTION?.isExamStudent?.() ? `<button id="ps-friends-btn" style="width:100%;padding:12px;border:2px solid var(--border,#ddd);border-radius:10px;background:transparent;color:var(--text1,#333);font-weight:600;cursor:pointer;margin-bottom:8px">📤 ${EXAM_SECTION.t('मित्रांना पाठवा', 'Send to friends')}</button>` : ''}
         ${role || window.GUEST?.isActive?.() || window.EXAM_SECTION?.isExamStudent?.() ? '' : `<button id="ps-teachers-btn" style="width:100%;padding:12px;border:2px solid var(--border,#ddd);border-radius:10px;background:transparent;color:var(--text1,#333);font-weight:600;cursor:pointer;margin-bottom:8px">👩‍🏫 माझे Teachers</button>`}
         <button id="ps-board-btn" style="width:100%;padding:12px;border:2px solid var(--border,#ddd);border-radius:10px;background:transparent;color:var(--text1,#333);font-weight:600;cursor:pointer;margin-bottom:8px">🖥️ Board Mode ${_activeUiMode() === 'board' ? 'बंद करा' : 'चालू करा'}</button>
         ${role || window.GUEST?.isActive?.() || !window.HELP_BOT?.openMove ? '' : `<button id="ps-move-btn" style="width:100%;padding:12px;border:2px solid var(--border,#ddd);border-radius:10px;background:transparent;color:var(--text1,#333);font-weight:600;cursor:pointer;margin-bottom:8px">📱 नवीन phone वर shift करा</button>`}
@@ -2175,6 +2177,10 @@ const APP = (() => {
       await _toggleBoardMode();
     });
 
+    overlay.querySelector('#ps-friends-btn')?.addEventListener('click', async () => {
+      _close();
+      await window.EXAM_SECTION?.shareFriends?.().catch(err => console.warn('share', err));
+    });
     overlay.querySelector('#ps-section-btn')?.addEventListener('click', async () => {
       _close();
       await window.EXAM_SECTION?.changeFromProfile?.({
