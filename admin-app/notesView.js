@@ -17,6 +17,9 @@
   function SRC(exam, lang) {
     exam = String(exam || '');
     if (/^tet/.test(exam)) { const T = S.TET; if (!T) return null; const notes = lang === 'en' ? { ...Object.fromEntries(Object.entries(T.NOTES || {}).filter(([k]) => /^mr_/.test(k)).map(([k, v]) => [k, { ...v, lang: 'mr' }])), ...(T.NOTES_EN || {}) } : T.NOTES; return { NOTES: notes, IDS: T.IDS || {}, REL: T.REL || [], PYQ: T.PYQ || [], CAT: T.CAT || {}, past: lang === 'en' ? 'Past TET questions' : 'जुने प्रश्न (मूळ TET)' }; }
+    // AISSEE (schAissee.js, aisseeData.js): the Marathi-medium notes, or the English-medium ones — never a Marathi note
+    // in English medium (the a6l_* language notes are only in the Marathi course, the a6e_* only in the English one)
+    if (/^aissee/.test(exam)) { const A = S.AIS; if (!A) return null; return { NOTES: (lang === 'en' ? A.NOTES_EN : A.NOTES) || {}, IDS: A.IDS || {}, REL: A.REL || [], PYQ: A.PYQ || [], CAT: A.CAT || {}, past: lang === 'en' ? 'Past AISSEE questions' : 'जुने प्रश्न (मूळ AISSEE)' }; }
     const d = (root.NOTES_DATA || {})[exam]; if (!d) return null;
     // English medium: the Marathi-language lessons (keepMr) stay Marathi, read by the Marathi voice
     const keep = lang === 'en' ? Object.fromEntries(Object.entries((d.mr || {}).notes || {}).filter(([, v]) => v.keepMr).map(([k, v]) => [k, { ...v, lang: 'mr' }])) : {};
@@ -30,7 +33,8 @@
 
   function list(exam = 'tet1', lang = 'mr') {
     const cat = E.catalog(exam)[0], T = SRC(exam, lang); if (!cat || !T) return [];
-    const RULES = { 'बालमानसशास्त्र': 'cdp_niyam', 'मराठी': 'mr_niyam', 'English': 'en_niyam', 'परिसर अभ्यास': 'ev_niyam', 'गणित': 'ga_niyam' };   // "प्रश्न कसे सोडवायचे" note of each subject
+    const RULES = /^aissee/.test(String(exam)) ? { 'सामान्य ज्ञान': 'a6g_niyam', 'गणित': 'a6m_niyam', 'बुद्धिमत्ता': 'a6i_niyam', 'English': 'a6e_niyam', 'मराठी': 'a6l_niyam' }
+      : { 'बालमानसशास्त्र': 'cdp_niyam', 'मराठी': 'mr_niyam', 'English': 'en_niyam', 'परिसर अभ्यास': 'ev_niyam', 'गणित': 'ga_niyam' };   // "प्रश्न कसे सोडवायचे" note of each subject
     return cat.subjects.map(s => ({ subject: s.subject, rules: T.NOTES[RULES[s.subject]] ? RULES[s.subject] : null, lessons: s.lessons.map(l => ({ name: l.name, name_en: l.name_en, id: T.IDS[l.name], has: !!T.NOTES[T.IDS[l.name]] })) }));
   }
   function liveTables(T, id, lang) {

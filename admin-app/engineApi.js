@@ -50,7 +50,7 @@
     'भूमिती — कोन व रेषा': 'Geometry — angles and lines', 'भूमिती — त्रिकोण, चौकोन व वर्तुळ': 'Geometry — triangles, quadrilaterals and circles',
     'क्षेत्रफळ व परिमिती — चौरस, आयत, त्रिकोण': 'Area and perimeter — squares, rectangles, triangles', 'वर्तुळ — परिघ, क्षेत्रफळ व भाग': 'Circles — circumference, area and parts',
   });
-  const nameEn = n => NAME_EN[n] || S.TET_NAME_EN?.[n] || n;
+  const nameEn = n => NAME_EN[n] || S.TET_NAME_EN?.[n] || S.AIS_NAME_EN?.[n] || n;
 
   // ── big lessons (9+ kinds) in two parts (owner 2026-12-03): every kind stays in exactly one part ──
   const SPLITS = [
@@ -101,8 +101,8 @@
   // base: true → only the banks the pack was built with (added साठा left out)
   function build({ exam, subject, lessons, count = 20, level = 0, lang = 'mr', seed, base, must = [], only } = {}) {
     const keys = only && only.length ? only.slice() : keysOf(exam, subject, lessons);
-    if (subject === 'मराठी' && String(exam).startsWith('tet')) lang = 'mr';   // TET: the Marathi paper is in Marathi for every medium
-    if (subject === 'English' && String(exam).startsWith('tet')) lang = 'en';   // TET: the English paper is in English for every medium
+    if (subject === 'मराठी' && /^(tet|aissee)/.test(String(exam))) lang = 'mr';   // TET / AISSEE: the Marathi paper is in Marathi for every medium
+    if (subject === 'English' && /^(tet|aissee)/.test(String(exam))) lang = 'en';   // TET / AISSEE: the English paper is in English for every medium
     const lv = Math.max(0, Math.min(3, level)), has = seed !== undefined && seed !== null;
     const gen = (n, L, ks = keys) => G.generate(String(exam), subject, ks, n, L, true, lang);
     // no lesson test asks one way only (owner: many forms in every lesson): at most CAP questions of one kind
@@ -228,5 +228,40 @@
     return en ? `${nameEn(lesson)} ${no ? `Test ${no}` : 'New test'} ${L}` : `${lesson} ${no ? `टेस्ट ${no}` : 'नवी टेस्ट'} ${L}`;
   }
 
-  root.ENGINE = { apiVersion: API_VERSION, version: root.ENGINE_PACK_VERSION || 'dev', levels: { mr: LEVELS, en: LEVELS_EN }, catalog, make, fixedTest, kindPractice, kindLabel, paper, similar, applyStock, fingerprint, nameEn, testName };
+  // ── 📋 an exam's own pattern (SCH.PROFILE, e.g. aissee6): subjects per medium, marks per subject, the full paper and
+  // the two daily practice papers. The app reads it when present and keeps today's behaviour (4th / 7th / TET) when not,
+  // so a next exam (JNV, RMS, AISSEE Class 9) needs no app change. A copy: the app can never change the engine's own.
+  function profile(exam) { const p = S.PROFILE?.[String(exam)]; return p ? JSON.parse(JSON.stringify(p)) : null; }
+  function marksOf(exam, subject) { const p = S.PROFILE?.[String(exam)]; if (!p) return null; return p.marks?.[subject] ?? p.marks?.['*'] ?? 1; }
+  // the lessons of the exam that have no kind yet (a later job fills them): shown as "लवकरच", never as an empty test
+  function soon(exam, lang = 'mr') {
+    const p = S.PROFILE?.[String(exam)], ls = String(exam) === 'aissee6' ? S.AIS?.LESSONS || [] : [];
+    const subs = p?.subjects?.[lang === 'en' ? 'en' : 'mr'];
+    return ls.filter(l => !l.ready && (!subs || subs.includes(l.subject))).map(l => ({ subject: l.subject, subject_en: nameEn(l.subject), name: l.name, name_en: l.name_en, id: l.id }));
+  }
+  // a paper of the profile, part by part: which = 'full' or 1 / 2 (the daily halves). Each section's questions are shared
+  // by its ready lessons in proportion to their PYQ share (largest remainder). A section with no ready lesson yet is left
+  // out and reported in `missing` (ready = false then: the full mock is offered only when every section is there).
+  function paperPlan(exam, lang = 'mr', which = 'full') {
+    const p = S.PROFILE?.[String(exam)]; if (!p) return null;
+    const L = lang === 'en' ? 'en' : 'mr', langSub = p.lang?.[L] || 'मराठी';
+    const counts = which === 'full' ? p.full.map(x => x.count) : (p.halves[(+which || 1) - 1] || p.halves[0]);
+    const cat = (catalog(exam)[0]?.subjects || []), info = String(exam) === 'aissee6' ? S.AIS?.LESSONS || [] : [];
+    const parts = [], missing = [], sections = [];
+    p.full.forEach((x, i) => {
+      const subject = x.subject === '$lang' ? langSub : x.subject, count = counts[i] || 0;
+      const ls = (cat.find(s => s.subject === subject)?.lessons || []).map(l => ({ name: l.name, w: info.find(z => z.name === l.name && z.subject === subject)?.share || 1 }));
+      if (!count) return;
+      if (!ls.length) { missing.push({ subject, count }); return; }
+      const sum = ls.reduce((a, l) => a + l.w, 0), raw = ls.map(l => (l.w * count) / sum), n = raw.map(Math.floor);
+      let left = count - n.reduce((a, b) => a + b, 0);
+      raw.map((r, j) => [r - n[j], j]).sort((a, b) => b[0] - a[0] || a[1] - b[1]).forEach(([, j]) => { if (left > 0) { n[j]++; left--; } });
+      sections.push({ subject, count, marks: marksOf(exam, subject) });
+      ls.forEach((l, j) => { if (n[j]) parts.push({ subject, lessons: [l.name], count: n[j] }); });
+    });
+    const total = sections.reduce((a, s) => a + s.count, 0), marks = sections.reduce((a, s) => a + s.count * s.marks, 0);
+    return { exam: String(exam), which, parts, sections, missing, ready: !missing.length, total, marks, time: p.time, qualify: p.qualify };
+  }
+
+  root.ENGINE = { apiVersion: API_VERSION, profile, marksOf, soon, paperPlan, version: root.ENGINE_PACK_VERSION || 'dev', levels: { mr: LEVELS, en: LEVELS_EN }, catalog, make, fixedTest, kindPractice, kindLabel, paper, similar, applyStock, fingerprint, nameEn, testName };
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -1602,10 +1602,11 @@ ${b.q.q}`, options: o, fig: a.q.fig || b.q.fig, lang: 'semi' } });
     const lesson = lessonOf(exam, sub, key);
     if (isFig(key)) {
       const t = figType(key); if (!t || !t.fn) return null;
-      const mkF = () => window.FIGGEN.make(t, (FIG_LEVEL[exam] || FIG_LEVEL[4])[L - 1]), q = S.withLang ? S.withLang(LANG === 'en' ? 'en' : 'mr', mkF) : mkF();
+      const mkF = () => window.FIGGEN.make(t, (FIG_LEVEL[exam] || FIG_LEVEL[S.PROFILE?.[exam]?.figLevel] || FIG_LEVEL[4])[L - 1]), q = S.withLang ? S.withLang(LANG === 'en' ? 'en' : 'mr', mkF) : mkF();
       return q ? { src: 'fig', key, L, lesson, q } : null;
     }
-    const q = S.withLang ? S.withLang(LANG === 'en' ? 'en' : 'mr', () => S.make(key, L, exam === '7' || String(exam).startsWith('tet'), R)) : S.make(key, L, exam === '7' || String(exam).startsWith('tet'), R);   // TET: 4थी चे प्रकार 7वी पातळीवर
+    const g7 = exam === '7' || String(exam).startsWith('tet') || !!S.PROFILE?.[exam]?.g7;   // TET / AISSEE (profile g7): 4थी चे प्रकार 7वी पातळीवर
+    const q = S.withLang ? S.withLang(LANG === 'en' ? 'en' : 'mr', () => S.make(key, L, g7, R)) : S.make(key, L, g7, R);
     if (!q) return null;
     if (q.pair) {   // 📐 one figure, 2 or 3 questions (schFig.js): every item carries the figure + one group id, linked by .next
       const grp = 'g' + Math.floor(R.r() * 1e9).toString(36), parts = [];

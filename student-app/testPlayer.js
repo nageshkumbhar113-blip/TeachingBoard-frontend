@@ -1253,6 +1253,7 @@ const TEST_PLAYER = (() => {
     });
 
     _renderSectionChart(attempt, questions);
+    _renderQualify(attempt, questions);
 
     const reviewWrap = $('tp-wrong-review-wrap');
     if (reviewWrap) {
@@ -1339,6 +1340,24 @@ const TEST_PLAYER = (() => {
         });
       });
     });
+  }
+
+  // 📋 an engine paper that carries the exam's qualifying rule (AISSEE: ≥ 25 % in each section and ≥ 40 % in all):
+  // one line under the section chart — "पात्र" or which section is short. Other tests have no rule → nothing shown.
+  function _renderQualify(attempt, questions) {
+    const rule = state.quiz?.dt?.qualify, box = $('tp-section-chart');
+    if (!rule || !box) return;
+    const ans = new Map(attempt.answers.map(a => [a.q_id, a])), sec = {};
+    let got = 0, max = 0;
+    questions.forEach(q => { const m = Number(q._posMarks) || 1, r = (sec[q._secLabel || 'Section'] ||= { got: 0, max: 0 }); r.max += m; max += m; if (ans.get(q.q_id)?.correct) { r.got += m; got += m; } });
+    const low = Object.entries(sec).filter(([, r]) => r.got < r.max * rule.each).map(([l]) => l), ok = !low.length && got >= max * rule.total;
+    const en = _EN(), row = document.createElement('div');
+    row.className = 'tp-qualify'; row.style.cssText = `margin:10px 0 2px;padding:10px 12px;border-radius:12px;font-weight:700;background:${ok ? '#dcfce7' : '#fef3c7'};color:${ok ? '#14532d' : '#78350f'}`;
+    row.textContent = ok
+      ? (en ? `✅ Qualifying marks reached (each section ≥ ${rule.each * 100}% and total ≥ ${rule.total * 100}%)` : `✅ पात्रता गुण मिळाले (प्रत्येक विभागात ≥ ${rule.each * 100}% व एकूण ≥ ${rule.total * 100}%)`)
+      : (en ? `⚠️ Not qualifying yet: each section needs ≥ ${rule.each * 100}% and the total ≥ ${rule.total * 100}%${low.length ? ` — short in ${low.join(', ')}` : ''}`
+        : `⚠️ अजून पात्र नाही: प्रत्येक विभागात ≥ ${rule.each * 100}% व एकूण ≥ ${rule.total * 100}% हवेत${low.length ? ` — कमी: ${low.join(', ')}` : ''}`);
+    box.appendChild(row);
   }
 
   function _renderWrongReview(attempt, questions) {

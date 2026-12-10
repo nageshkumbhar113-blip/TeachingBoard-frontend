@@ -461,7 +461,9 @@ const TEACHER_PAPER_BUILDER = (() => {
   // ── 🤖 4थी / 7वी engine course (owner 2026-12-05): the paper is made on this phone from the engine; the server keeps
   // only the recipe (key, lessons, seed) — the same questions come back for the preview / PDF on any phone ──
   const _engKey = () => (_batch && window.API?.engineKeyOf ? API.engineKeyOf(_batch) : '');
-  const _ESUB = { 'English': ['english', 'इंग्रजी', 'eng'], 'गणित': ['गणित', 'maths', 'math', 'mathematics'], 'बुद्धिमत्ता': ['बुद्धिमत्ता', 'intelligence', 'mat'], 'मराठी': ['मराठी', 'marathi'] };
+  // the engine exam of a course key (sch4-mr → '4', aissee6-en → 'aissee6'): core/helpers.js engineExamOf
+  const _engExam = key => (window.API?.engineExamOf ? API.engineExamOf(key) : String(key).slice(3, 4));
+  const _ESUB = { 'English': ['english', 'इंग्रजी', 'eng'], 'गणित': ['गणित', 'maths', 'math', 'mathematics'], 'बुद्धिमत्ता': ['बुद्धिमत्ता', 'intelligence', 'mat'], 'मराठी': ['मराठी', 'marathi'], 'सामान्य ज्ञान': ['सामान्य ज्ञान', 'general knowledge', 'gk'] };
   const _engSub = classSub => Object.keys(_ESUB).find(k => _ESUB[k].includes(String(classSub || '').trim().toLowerCase())) || '';
   function _engineControls() {
     const sec = $('tpb-comp-section'); if (!sec) return;
@@ -470,16 +472,19 @@ const TEACHER_PAPER_BUILDER = (() => {
     if (!box) { box = document.createElement('div'); box.id = 'tpb-eng-box'; box.className = 'tpb-autofill-row'; box.style.flexWrap = 'wrap'; sec.querySelector('h4')?.after(box); }
     box.innerHTML = `<span class="td-hint td-hint-sm" style="flex:1 1 100%">🤖 हे पेपर engine मधून तुमच्या phone वरच बनतात (परीक्षेसारखे प्रश्न, उत्तर व उकलसह).</span>
       <select id="tpb-eng-level" class="td-modal-select" aria-label="पातळी"><option value="3">Mix</option><option value="0">सोपी</option><option value="1">मध्यम</option><option value="2">कठीण</option></select>
-      <button type="button" class="td-send-notif-btn" data-engp="1">📄 पूर्ण पेपर 1 (75)</button><button type="button" class="td-send-notif-btn" data-engp="2">📄 पूर्ण पेपर 2 (75)</button>`;
+      <button type="button" class="td-send-notif-btn" data-engp="1">📄 पूर्ण पेपर 1 (${_engPaperParts(1, key.split('-')[1], key).reduce((a, p) => a + p.count, 0)})</button><button type="button" class="td-send-notif-btn" data-engp="2">📄 पूर्ण पेपर 2 (${_engPaperParts(2, key.split('-')[1], key).reduce((a, p) => a + p.count, 0)})</button>`;
     box.querySelectorAll('[data-engp]').forEach(b => { b.onclick = () => _createEngine(null, +b.dataset.engp); });
   }
   // the exam's papers (dtEngine paperParts): English medium P1 = English 25 + गणित 50, P2 = मराठी 25 + बुद्धिमत्ता 50
-  function _engPaperParts(k, lang) {
+  function _engPaperParts(k, lang, key = _engKey()) {
+    // an exam with its own pattern (ENGINE.profile, e.g. AISSEE): its two practice papers, lesson by lesson
+    const plan = window.ENGINE?.paperPlan?.(_engExam(key), lang === 'en' ? 'en' : 'mr', k);
+    if (plan) return plan.parts;
     if (k === 1) return [{ subject: lang === 'en' ? 'English' : 'मराठी', count: 25 }, { subject: 'गणित', count: 50 }];
     return [{ subject: lang === 'en' ? 'मराठी' : 'English', count: 25 }, { subject: 'बुद्धिमत्ता', count: 50 }];
   }
   async function _engineQuiz(full) {
-    const E = await ENGINE_LOADER.ready(), e = full.engine, ex = e.key.slice(3, 4), lang = e.key.split('-')[1], out = [];
+    const E = await ENGINE_LOADER.ready(), e = full.engine, ex = _engExam(e.key), lang = e.key.split('-')[1], out = [];
     for (const [i, p] of e.parts.entries()) {
       const L = lang === 'en' && p.subject === 'मराठी' ? 'mr' : lang;
       out.push(...await E.paper({ exam: ex, lang: L, level: e.level, parts: [{ subject: p.subject, lessons: p.lessons?.length ? p.lessons : undefined, count: p.count }], seed: `${e.seed}|${i}` }));
@@ -493,10 +498,10 @@ const TEACHER_PAPER_BUILDER = (() => {
     let E; try { E = await ENGINE_LOADER.ready(); } catch { APP?.toast?.('Engine उघडले नाही', 'error'); return; }
     const level = +($('tpb-eng-level')?.value ?? 3);
     let parts;
-    if (paperNo) parts = _engPaperParts(paperNo, lang).map(p => ({ ...p, lessons: [] }));
+    if (paperNo) parts = _engPaperParts(paperNo, lang, key).map(p => ({ ...p, lessons: p.lessons || [] }));
     else {
       // the chosen lessons → the engine's subjects and lessons (English medium shows the English lesson names)
-      const cat = E.catalog(key.slice(3, 4))[0], by = new Map();
+      const cat = E.catalog(_engExam(key))[0], by = new Map();
       for (const c of _chapters) {
         const es = _engSub(c.subject), s = cat?.subjects.find(x => x.subject === es), l = s?.lessons.find(x => x.name === c.chapter || x.name_en === c.chapter);
         if (!l) continue;

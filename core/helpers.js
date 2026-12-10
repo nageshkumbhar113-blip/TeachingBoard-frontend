@@ -220,8 +220,9 @@ const API = (() => {
     if (k && g.groups?.[k]) return g.groups[k];
     return g.names?.[n] || 'school';
   }
-  // the engine exam of a key: sch4-mr → '4', sch7-en → '7', tet1-mr → 'tet1' (TET keeps its letters)
-  function engineExamOf(key) { const p = String(key || '').split('-')[0]; return /^tet/.test(p) ? p : (p.match(/\d+/) || [''])[0]; }
+  // the engine exam of a key: sch4-mr → '4', sch7-en → '7'; every other prefix is the exam itself: tet1-mr → 'tet1',
+  // aissee6-en → 'aissee6' (2026-12-10: the digits alone would make AISSEE Class 6 look like exam '6')
+  function engineExamOf(key) { const p = String(key || '').split('-')[0]; return /^sch\d+$/.test(p) ? p.slice(3) : p; }
   function engineKeyOf(name) {
     const n = String(name || ''), m = engineCourseMap();
     if (m[n]) return m[n];

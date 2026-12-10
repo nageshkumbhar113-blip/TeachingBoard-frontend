@@ -2926,7 +2926,7 @@ const APP = (() => {
       UI.renderChapterHub({
         chapter,
         exam: window.COURSE_CARD?.kindOf?.({ name: batchName }) === 'exam',
-        engineNotes: (() => { const k = window.ENGINE_APP?.keyOf?.(batchName) || ''; return !!k && (/^tet/.test(k) || !!window.ENGINE?.notes?.list?.(API.engineExamOf?.(k))?.some(s => s.lessons.some(l => l.has))); })(),
+        engineNotes: (() => { const k = window.ENGINE_APP?.keyOf?.(batchName) || ''; return !!k && (/^tet/.test(k) || !!window.ENGINE?.notes?.list?.(API.engineExamOf?.(k), /^aissee/.test(k) && /-en$/.test(k) ? 'en' : 'mr')?.some(s => s.lessons.some(l => l.has))); })(),
         onTest: () => {
           showScreen('test-list');
           const titleEl = $('test-list-title');

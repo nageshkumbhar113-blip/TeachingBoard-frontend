@@ -169,7 +169,7 @@ const EXAM_SECTION = (() => {
         el.innerHTML = `<div class="xs-card">
           <div class="xs-lang" role="group" aria-label="Language"><button type="button" data-l="mr" aria-pressed="${l === 'mr'}">मराठी</button><button type="button" data-l="en" aria-pressed="${l === 'en'}">English</button></div>
           <div class="xs-h">${T('खाली एक निवडा', 'Choose one below')}</div>
-          <button type="button" class="xs-pick" data-s="school" aria-expanded="${open === 'school'}">🎒 ${T('शालेय', 'School')}<small>${T('4थी, 7वी शिष्यवृत्ती · 8वी NMMS · मूल वापरते, पालक पाहतात', '4th, 7th Scholarship · 8th NMMS · the child studies, parents see it')}</small></button>
+          <button type="button" class="xs-pick" data-s="school" aria-expanded="${open === 'school'}">🎒 ${T('शालेय', 'School')}<small>${T('4थी, 7वी शिष्यवृत्ती · 8वी NMMS · सैनिक स्कूल · मूल वापरते, पालक पाहतात', '4th, 7th Scholarship · 8th NMMS · Sainik School · the child studies, parents see it')}</small></button>
           ${open === 'school' ? (panel || '<div class="xs-hint">…</div>') : ''}
           <button type="button" class="xs-pick exam" data-s="exam" aria-expanded="${open === 'exam'}">🎯 ${T('स्पर्धा परीक्षा', 'Competitive exams')}<small>${esc(examSub(l))}${T(' · तुम्ही स्वतः वापरता', ' · for you yourself')}</small></button>
           ${open === 'exam' ? (panel || '<div class="xs-hint">…</div>') : ''}
@@ -635,9 +635,11 @@ const EXAM_SECTION = (() => {
     return n;
   }
   // a wished course is in the registry now: a card once (the phone's flag)
+  // a vote kept under an older "लवकरच" key → the course it became (2026-12-10: 'aissee' 6वी / 9वी → the aissee6 course)
+  const KEY_NOW = { aissee: 'aissee6' };
   function newCourseCard(home) {
     const ex = existing(), all = votes();
-    const fresh = Object.entries(all).filter(([, x]) => x.key && ex.has(x.key) && !x.told);
+    const fresh = Object.entries(all).filter(([, x]) => x.key && ex.has(KEY_NOW[x.key] || x.key) && !x.told);
     let el = document.getElementById('xs-new');
     if (!fresh.length) { el?.remove(); return; }
     if (!el) { el = document.createElement('div'); el.id = 'xs-new'; el.className = 'xs-new'; home.insertBefore(el, home.firstElementChild); }

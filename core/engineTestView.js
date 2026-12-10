@@ -59,7 +59,9 @@ const ENGINE_TEST_VIEW = (() => {
   // each medium's own subjects (owner 2026-12-05, same rule as student-app/dtEngine.js): English medium also has मराठी
   // (third language, made in मराठी); the English-medium (first language) English lessons only for English medium
   const firstLangEn = name => /^English medium/i.test(String(name || ''));
-  const subsFor = (cat, lang) => (cat?.subjects || []).map(s => (s.subject === 'English' && lang !== 'en' ? { ...s, lessons: s.lessons.filter(l => !firstLangEn(l.name)) } : s)).filter(s => s.lessons.length);
+  // an exam with its own pattern (ENGINE.profile, e.g. AISSEE): only its subjects for the medium (no English in the mr course, no मराठी in en)
+  const subsFor = (cat, lang) => { const only = window.ENGINE?.profile?.(cat?.exam)?.subjects?.[lang === 'en' ? 'en' : 'mr']; return only ? only.map(n => (cat?.subjects || []).find(s => s.subject === n)).filter(s => s && s.lessons.length) : subsFor0(cat, lang); };
+  const subsFor0 = (cat, lang) => (cat?.subjects || []).map(s => (s.subject === 'English' && lang !== 'en' ? { ...s, lessons: s.lessons.filter(l => !firstLangEn(l.name)) } : s)).filter(s => s.lessons.length);
   const langOf = (sub, lang) => (lang === 'en' && sub === 'मराठी' ? 'mr' : lang);
 
   function draw() {
@@ -74,7 +76,7 @@ const ENGINE_TEST_VIEW = (() => {
       ${st.admin ? `<div class="etv-sw"><span>शिक्षकांना Test 1–4 दाखवा:</span><button type="button" class="etv-b${st.cfg.teacher_tests ? ' on' : ''}" data-sw="1">चालू</button><button type="button" class="etv-b${st.cfg.teacher_tests ? '' : ' on'}" data-sw="0">बंद</button></div>` + ['4', '7'].map(ex => { const p = st.cfg.practice?.[ex] || { on: false, per_day: 1 }; return `<div class="etv-sw"><span>📄 ${ex === '4' ? '4थी' : '7वी'} रोजचा सराव पेपर (Digital Teacher):</span><button type="button" class="etv-b${p.on ? ' on' : ''}" data-pr="${ex}" data-on="1">चालू</button><button type="button" class="etv-b${p.on ? '' : ' on'}" data-pr="${ex}" data-on="0">बंद</button><label>दिवसाला <select data-prn="${ex}">${[1, 2, 3, 4, 5, 6, 8, 10].map(n => `<option${n === p.per_day ? ' selected' : ''}>${n}</option>`).join('')}</select> पेपर</label></div>`; }).join('') + `` : '<p class="etv-note">तुमच्या विद्यार्थ्यांना Digital Teacher मध्ये हेच प्रश्न मिळतात — यावर तुमचा video बनवू शकता.</p>'}
       ${st.admin ? '<div class="etv-sw" id="etv-courses" style="display:block"></div><div class="etv-sw" id="etv-maha" style="display:block"></div>' : ''}
       <div class="etv-row">
-        <select data-k="exam" aria-label="इयत्ता">${opt('4', '4थी शिष्यवृत्ती', st.exam)}${opt('7', '7वी शिष्यवृत्ती', st.exam)}</select>
+        <select data-k="exam" aria-label="इयत्ता">${opt('4', '4थी शिष्यवृत्ती', st.exam)}${opt('7', '7वी शिष्यवृत्ती', st.exam)}${E.profile?.('aissee6') ? opt('aissee6', 'सैनिक स्कूल AISSEE 6वी', st.exam) : ''}</select>
         <select data-k="lang" aria-label="माध्यम">${MEDIA.map(([v, t]) => opt(v, t, st.lang)).join('')}</select>
       </div>
       <div class="etv-row">

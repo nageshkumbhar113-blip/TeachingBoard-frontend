@@ -7,10 +7,14 @@
    English lessons only for English medium; English medium sees lesson / subject names in English.
 ════════════════════════════════════════ */
 (function () {
-  const SUBN = { mr: { 'मराठी': 'मराठी', 'गणित': 'गणित', 'बुद्धिमत्ता': 'बुद्धिमत्ता', 'English': 'इंग्रजी' }, en: { 'English': 'English', 'गणित': 'Maths', 'बुद्धिमत्ता': 'Intelligence', 'मराठी': 'Marathi', 'बालमानसशास्त्र': 'Child Development and Pedagogy', 'परिसर अभ्यास': 'Environmental Studies', 'विज्ञान': 'Science', 'इतिहास': 'History', 'भूगोल': 'Geography', 'नागरिकशास्त्र व अर्थशास्त्र': 'Civics and Economics' } };
-  const ALIAS = { 'English': ['english', 'इंग्रजी', 'eng'], 'गणित': ['गणित', 'maths', 'math', 'mathematics'], 'बुद्धिमत्ता': ['बुद्धिमत्ता', 'intelligence', 'mat'], 'मराठी': ['मराठी', 'marathi'], 'बालमानसशास्त्र': ['बालमानसशास्त्र', 'child development', 'cdp', 'pedagogy'], 'परिसर अभ्यास': ['परिसर अभ्यास', 'environmental studies', 'evs'], 'विज्ञान': ['विज्ञान', 'science'], 'इतिहास': ['इतिहास', 'history'], 'भूगोल': ['भूगोल', 'geography'], 'नागरिकशास्त्र व अर्थशास्त्र': ['नागरिकशास्त्र व अर्थशास्त्र', 'नागरिकशास्त्र', 'civics', 'economics'] };
+  const SUBN = { mr: { 'मराठी': 'मराठी', 'गणित': 'गणित', 'बुद्धिमत्ता': 'बुद्धिमत्ता', 'English': 'इंग्रजी', 'सामान्य ज्ञान': 'सामान्य ज्ञान' }, en: { 'English': 'English', 'गणित': 'Maths', 'बुद्धिमत्ता': 'Intelligence', 'मराठी': 'Marathi', 'सामान्य ज्ञान': 'General Knowledge', 'बालमानसशास्त्र': 'Child Development and Pedagogy', 'परिसर अभ्यास': 'Environmental Studies', 'विज्ञान': 'Science', 'इतिहास': 'History', 'भूगोल': 'Geography', 'नागरिकशास्त्र व अर्थशास्त्र': 'Civics and Economics' } };
+  const ALIAS = { 'English': ['english', 'इंग्रजी', 'eng'], 'गणित': ['गणित', 'maths', 'math', 'mathematics'], 'बुद्धिमत्ता': ['बुद्धिमत्ता', 'intelligence', 'mat'], 'मराठी': ['मराठी', 'marathi'], 'बालमानसशास्त्र': ['बालमानसशास्त्र', 'child development', 'cdp', 'pedagogy'], 'परिसर अभ्यास': ['परिसर अभ्यास', 'environmental studies', 'evs'], 'विज्ञान': ['विज्ञान', 'science'], 'इतिहास': ['इतिहास', 'history'], 'भूगोल': ['भूगोल', 'geography'], 'नागरिकशास्त्र व अर्थशास्त्र': ['नागरिकशास्त्र व अर्थशास्त्र', 'नागरिकशास्त्र', 'civics', 'economics'], 'सामान्य ज्ञान': ['सामान्य ज्ञान', 'general knowledge', 'gk', 'सा. ज्ञान'] };
   const firstLangEn = name => /^English medium/i.test(String(name || ''));
-  const subsFor = (cat, lang) => (cat?.subjects || []).map(s => (s.subject === 'English' && lang !== 'en' ? { ...s, lessons: s.lessons.filter(l => !firstLangEn(l.name)) } : s)).filter(s => s.lessons.length);
+  // an exam with its own pattern (ENGINE.profile, e.g. AISSEE): only its subjects for the medium, in the paper's order
+  // (the Marathi-medium course has मराठी and no English, the English-medium course English and no मराठी)
+  const profSubs = (cat, lang) => window.ENGINE?.profile?.(cat?.exam)?.subjects?.[lang === 'en' ? 'en' : 'mr'] || null;
+  const subsFor = (cat, lang) => { const only = profSubs(cat, lang); return only ? only.map(n => (cat?.subjects || []).find(s => s.subject === n)).filter(s => s && s.lessons.length) : subsFor0(cat, lang); };
+  const subsFor0 = (cat, lang) => (cat?.subjects || []).map(s => (s.subject === 'English' && lang !== 'en' ? { ...s, lessons: s.lessons.filter(l => !firstLangEn(l.name)) } : s)).filter(s => s.lessons.length);
   const plain = s => String(s || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 
   function subjects(E, c) {
