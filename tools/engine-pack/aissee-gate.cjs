@@ -62,6 +62,27 @@ const quick = process.argv.includes('--quick');
       dist.push(`${lang} ${l.name}: ${qs.length}/${N}, ${d} distinct, ${l.kinds.length} kinds`);
       if (qs.length < Math.min(N, 40)) warn.push(`FEW ${lang} ${s.subject}/${l.name}: ${qs.length} of ${N}`);
     }
+    // 9. own figures (J2+): the SVG is phone width (≤ 340) and parses, and the answer is recomputed from the drawing itself
+    const val = s => { const m = String(s).trim().match(/^(\d+)(?: (\d+)\/(\d+)|\/(\d+))?$/); if (!m) return NaN; return m[3] ? +m[1] + m[2] / m[3] : m[4] ? m[1] / m[4] : +m[1]; };
+    let figN = 0;
+    for (const k of A.FIG || []) for (const lang of ['mr', 'en']) {
+      const l = A.LESSONS.find(x => x.keys.includes(k)); if (!l) { fail.push(`FIG ${k}: in no lesson`); continue; }
+      const qs = await E.make({ exam: EX, subject: l.subject, only: [k], count: quick ? 20 : 120, level: 3, lang });
+      for (const q of qs) {
+        if (!q.image) { fail.push(`FIG ${k} ${lang}: no picture`); continue; }
+        const svg = decodeURIComponent(escape(atob(q.image.split(',')[1]))), doc = new DOMParser().parseFromString(svg, 'image/svg+xml'), root = doc.documentElement;
+        if (root.nodeName !== 'svg' || doc.querySelector('parsererror')) { fail.push(`FIG ${k} ${lang}: SVG does not parse`); continue; }
+        if (+root.getAttribute('width') > 340) fail.push(`FIG ${k} ${lang}: wider than 340`);
+        figN++; const ans = val(q.options[q.answer]);
+        if (/P show|P हा बिंदू/.test(q.question)) { const x0 = +root.getAttribute('data-x0'), x1 = +root.getAttribute('data-x1'), p = +doc.querySelector('circle.pt').getAttribute('cx');
+          if (Math.abs((p - x0) / (x1 - x0) - ans) > 0.02) fail.push(`FIG ${k} ${lang}: drawing says ${((p - x0) / (x1 - x0)).toFixed(3)}, answer ${q.options[q.answer]}`); }
+        if (/whole figure|पूर्ण आकृतीचा/.test(q.question)) { const all = doc.querySelectorAll('rect.c').length, sh = doc.querySelectorAll('rect.sh').length, f = /NOT|न रंगवलेला/.test(q.question) ? (all - sh) / all : sh / all;
+          if (Math.abs(f - ans) > 1e-9) fail.push(`FIG ${k} ${lang}: drawing ${sh}/${all}, answer ${q.options[q.answer]}`); }
+      }
+    }
+    info.push(`own figures: ${figN} pictures checked (${(A.FIG || []).join(', ')})`);
+    // variety rule: every ready lesson ≥ 6 kinds
+    for (const s of cat?.subjects || []) for (const l of s.lessons) if (l.kinds.length < 6) warn.push(`VARIETY ${s.subject}/${l.name}: ${l.kinds.length} kinds (< 6)`);
     // 6
     const fullQ = P.full.reduce((a, x) => a + x.count, 0), fullM = P.full.reduce((a, x) => a + x.count * E.marksOf(EX, x.subject === '$lang' ? 'मराठी' : x.subject), 0);
     if (fullQ !== 125 || fullM !== 300 || P.time !== 150) fail.push(`PROFILE full mock ${fullQ} Q / ${fullM} marks / ${P.time} min ≠ 125 / 300 / 150`);

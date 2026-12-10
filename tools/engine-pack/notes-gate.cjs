@@ -12,7 +12,7 @@ const { fs, path, ROOT, FILES } = require('./common.cjs');
   for (const f of FILES) await pg.addScriptTag({ content: fs.readFileSync(f, 'utf8') });
   const r = await pg.evaluate(() => {
     const E = window.ENGINE, S = window.SCH, fail = [], warn = [], DEV = /[ऀ-ॿ]/, box = document.createElement('div'); document.body.appendChild(box);
-    const courses = [['tet1', 'mr', S.TET && S.TET.NOTES], ['tet1', 'en', S.TET && S.TET.NOTES_EN]];
+    const courses = [['tet1', 'mr', S.TET && S.TET.NOTES], ['tet1', 'en', S.TET && S.TET.NOTES_EN], ['aissee6', 'mr', S.AIS && S.AIS.NOTES], ['aissee6', 'en', S.AIS && S.AIS.NOTES_EN]];   // AISSEE notes are keyed by lesson id, like TET
     for (const [ex, d] of Object.entries(window.NOTES_DATA || {})) for (const lang of ['mr', 'en']) courses.push([ex, lang, d[lang] && d[lang].notes]);
     let n = 0;
     for (const [ex, lang, notes] of courses) {
@@ -20,12 +20,14 @@ const { fs, path, ROOT, FILES } = require('./common.cjs');
       const cat = E.catalog(ex)[0], names = new Set((cat ? cat.subjects : []).flatMap(s => s.lessons.map(l => l.name)));
       for (const [id, note] of Object.entries(notes)) {
         n++;
-        if (!/^tet/.test(ex) && !names.has(note.lesson)) fail.push(`LESSON ${ex}/${lang}/${id}: "${note.lesson}" not in the engine`);
+        const ais = /^aissee/.test(ex), aisName = ais ? ((S.AIS.LESSONS.find(l => l.id === id) || {}).name) : null;
+        if (ais && !/_niyam$/.test(id) && !names.has(aisName)) fail.push(`LESSON ${ex}/${lang}/${id}: not a live lesson of the engine`);
+        if (!/^(tet|aissee)/.test(ex) && !names.has(note.lesson)) fail.push(`LESSON ${ex}/${lang}/${id}: "${note.lesson}" not in the engine`);
         const f = (note.blocks || []).find(b => b.t === 'focus');
         if (!/_niyam$/.test(id) && !f) warn.push(`NO-FOCUS ${ex}/${lang}/${id}`);
         (f ? f.items : []).flatMap(it => it.keys || []).forEach(k => { if (!S.T[k]) fail.push(`KEY ${ex}/${lang}/${id}: ${k}`); });
         if (lang === 'en' && !/^mr_/.test(id) && DEV.test(JSON.stringify({ ...note, lesson: '' }))) fail.push(`MARATHI-IN-EN ${ex}/${id}`);
-        const full = E.notes.get(ex, /^tet/.test(ex) ? id : note.lesson, { lang }); if (!full) { fail.push(`NOT-FOUND ${ex}/${lang}/${id}`); continue; }
+        const full = E.notes.get(ex, /^(tet|aissee)/.test(ex) ? id : note.lesson, { lang }); if (!full) { fail.push(`NOT-FOUND ${ex}/${lang}/${id}`); continue; }
         box.innerHTML = E.notes.html(full, { lang: full.lang || lang });
         for (const t of E.teach.lines(box, full.lang || lang)) {
           const w = Math.max(...t.split(/[.?!।]\s/).map(x => x.split(' ').length));   // the longest sentence
