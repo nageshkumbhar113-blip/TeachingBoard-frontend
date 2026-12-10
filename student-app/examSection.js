@@ -2,7 +2,7 @@
    examSection.js — 🎒 शालेय / 🎯 स्पर्धा परीक्षा (owner 2026-12-09, demo artifact FZi7zMaR5imS7MxfE75sX2)   Global: EXAM_SECTION
    Two sections of one app. A course's section is its group in the server's course registry (API.engineGroupOf —
    utils/engineCourses.js COURSES line `group`), never its name, so a new exam (TAIT, police …) = one registry line.
-     • first run (no account on the phone): "तुम्ही कशासाठी आलात?" → the login / registration lists only that section's
+     • first run (no account on the phone): "खाली एक निवडा" (medium, then a class / an exam course) → the login / registration lists only that section's
        courses; ⇄ विभाग बदला on that screen and in Profile. Someone already logged in never sees the choice.
      • the exam section: an adult signs up alone (no school, no teacher code, no parents), no teacher / parent parts,
        the Digital Teacher speaks to an adult (tone words only), 2 free days (server: FREE_DAYS_EXAM).
@@ -107,37 +107,92 @@ const EXAM_SECTION = (() => {
       .xs-other{margin-top:10px;padding-top:8px;border-top:1px solid #8883}.xs-other label{display:block;font-size:.88rem;font-weight:700;margin-bottom:6px}
       .xs-other-row{display:flex;gap:6px}.xs-other-row input{flex:1;min-width:0;border:1px solid var(--border,#bbb);border-radius:12px;padding:8px 10px;font-size:.95rem;background:var(--surface,#fff);color:inherit}
       .xs-other-row button{border:0;border-radius:12px;padding:8px 14px;font-weight:700;background:#e16b13;color:#fff}
-      .xs-new{border-radius:16px;padding:12px;margin:10px 12px;background:#e7f6ec;color:#14532d}`;
+      .xs-new{border-radius:16px;padding:12px;margin:10px 12px;background:#e7f6ec;color:#14532d}
+      .xs-panel{background:#ffffff14;border-radius:16px;padding:10px;margin:-4px 0 10px}.xs-panel .xs-soon-g{color:#fff;opacity:.8}
+      .xs-panel .xs-soon-i{border-top-color:#fff3}.xs-panel .xs-soon-i button{border-color:#fdba74;color:#fdba74}.xs-panel .xs-soon-i button[aria-pressed="true"]{background:#16a34a;border-color:#16a34a;color:#fff}
+      .xs-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.xs-cls{border:0;border-radius:12px;padding:10px 4px;font-weight:800;font-size:1rem;background:#fff;color:#0b1e3f}
+      .xs-cls small{display:block;font-size:.68rem;font-weight:600;opacity:.7}.xs-cls.off{background:#ffffff33;color:#fff}.xs-cls[aria-pressed="true"]{outline:3px solid #fdba74}
+      .xs-courses{display:flex;flex-direction:column;gap:8px;margin:10px 0 4px}.xs-course{border:0;border-radius:14px;padding:12px;text-align:left;font-weight:700;background:#e16b13;color:#fff;font-size:.95rem}
+      .xs-hint{font-size:.85rem;opacity:.85;margin:8px 2px}.xs-login{display:block;margin:6px auto 0;border:0;background:transparent;color:#fff;text-decoration:underline;font-size:.9rem;padding:6px}`;
     document.head.appendChild(st);
   }
 
-  // ── 1. the first screen: "तुम्ही कशासाठी आलात?" (a new phone only) ──
   function examSub(l) {
     const soon = (window.API?.engineGroups?.().coming_soon?.exam || []).slice(0, 2).map(x => (l === 'en' ? x.en : x.mr));
     return (l === 'en' ? 'MAHATET' : 'MAHATET') + (soon.length ? (l === 'en' ? ' · soon ' : ' · लवकरच ') + soon.join(', ') : '');
   }
+  // ── 1. the first screen: "खाली एक निवडा" (a new phone only; owner 2026-12-10) ──
+  //    मराठी / English at the top = the medium: मराठी shows the Marathi + सेमी courses, English only the English-medium ones.
+  //    🎒 शालेय opens a class grid (4थी … 12वी): a class with a course for the medium shows its course(s), a class without one
+  //    says "लवकरच"; the school "लवकरच" items below take a vote. 🎯 स्पर्धा परीक्षा lists the ready courses, then every
+  //    "लवकरच" exam in its groups (a tap = a vote). A chosen course is kept (CKEY) → the registration opens with it chosen.
+  //    "खाते आधीच आहे? Login करा" never asks for a course. Offline / no course list: a tap on a section chooses the section.
+  const CHKEY = 'xs_course';
+  const isEnCourse = b => /^english$/i.test(String(b?.medium || '')) || /-en$/.test(String(b?.engine_key || ''));
+  const forMedium = (b, l) => (l === 'en' ? isEnCourse(b) : !isEnCourse(b));
+  const stdOf = b => { const m = /(\d{1,2})/.exec(String(b?.standard || '')) || /^(\d{1,2})/.exec(String(b?.name || '')); return m ? +m[1] : 0; };
+  const CLASS_MR = { 4: '4थी', 5: '5वी', 6: '6वी', 7: '7वी', 8: '8वी', 9: '9वी', 10: '10वी', 11: '11वी', 12: '12वी' };
+  const classLbl = (n, l) => (l === 'en' ? `${n}th` : CLASS_MR[n]);
+  // the course chosen on the first screen (only while it belongs to the open section)
+  function chosenCourse() { const c = ls.json(CHKEY, null); return c && c.name && (!current() || c.group === current()) ? c.name : ''; }
   function choose({ again = false } = {}) {
     css();
     return new Promise(resolve => {
       document.getElementById('xs-choose')?.remove();
       const el = document.createElement('div'); el.id = 'xs-choose'; el.className = 'xs-layer'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true');
-      let l = ls.get(LKEY) === 'en' ? 'en' : 'mr';
+      let l = ls.get(LKEY) === 'en' ? 'en' : 'mr', open = '', cls = 0, list = null;   // list: null = loading, false = could not load
+      const done = sec => { setSection(sec, l); el.remove(); resolve(sec); };
+      const vote = (x, group) => {
+        const all = votes(); if (all[x.id]) return;
+        all[x.id] = { group, key: x.key, mr: x.mr, en: x.en, at: Date.now(), sent: false };
+        ls.put(VKEY, all); sendVotes().catch(() => {});
+      };
+      const soonOf = sec => { const all = window.API?.engineGroups?.().coming_soon?.[sec] || [], ex = existing(); return all.filter(x => x && x.id && !ex.has(x.key)); };
       const draw = () => {
-        const T = (mr, en) => (l === 'en' ? en : mr);
+        const T = (mr, en) => (l === 'en' ? en : mr), v = votes();
+        const ready = Array.isArray(list) ? list.filter(b => forMedium(b, l)) : [];
+        const soonRow = (x, group) => `<div class="xs-soon-i"><span>${x.top ? '⭐ ' : ''}${esc(l === 'en' ? x.en : x.mr)}</span><button type="button" data-sv="${esc(x.id)}" data-g="${group}" aria-pressed="${!!v[x.id]}">${v[x.id] ? '✅ ' + T('नोंदवले', 'Noted') : T('लवकरच', 'Coming soon')}</button></div>`;
+        let panel = '';
+        if (open === 'school' && Array.isArray(list)) {
+          const school = ready.filter(b => (b.engine_group || groupOf(b.name)) === 'school');
+          const grid = [4, 5, 6, 7, 8, 9, 10, 11, 12].map(n => { const has = school.some(b => stdOf(b) === n); return `<button type="button" class="xs-cls${has ? '' : ' off'}" data-c="${n}" aria-pressed="${cls === n}" ${has ? '' : 'aria-disabled="true"'}>${classLbl(n, l)}${has ? '' : `<small>${T('लवकरच', 'Coming soon')}</small>`}</button>`; }).join('');
+          const courses = cls ? school.filter(b => stdOf(b) === cls) : [];
+          panel = `<div class="xs-panel" id="xs-panel-school"><div class="xs-grid">${grid}</div>
+            ${cls ? (courses.length ? `<div class="xs-courses">${courses.map(b => `<button type="button" class="xs-course" data-b="${esc(b.name)}" data-g="school">${esc(b.name)}</button>`).join('')}</div>` : `<div class="xs-thanks" style="color:#fde68a">${classLbl(cls, l)} — ${T('लवकरच', 'Coming soon')}</div>`) : `<div class="xs-hint">${T('तुमचा वर्ग निवडा', 'Choose your class')}</div>`}
+            ${soonOf('school').length ? `<div class="xs-soon-g">${T('लवकरच', 'Coming soon')}</div>${soonOf('school').map(x => soonRow(x, 'school')).join('')}` : ''}</div>`;
+        }
+        if (open === 'exam' && Array.isArray(list)) {
+          const exam = ready.filter(b => (b.engine_group || groupOf(b.name)) === 'exam');
+          panel = `<div class="xs-panel" id="xs-panel-exam">${exam.length ? `<div class="xs-courses">${exam.map(b => `<button type="button" class="xs-course" data-b="${esc(b.name)}" data-g="exam">${esc(b.name)}</button>`).join('')}</div>` : ''}
+            ${soonGroups(soonOf('exam')).map(([g, items]) => `<div class="xs-soon-g">${esc(g)}</div>${items.map(x => soonRow(x, 'exam')).join('')}`).join('')}</div>`;
+        }
         el.innerHTML = `<div class="xs-card">
           <div class="xs-lang" role="group" aria-label="Language"><button type="button" data-l="mr" aria-pressed="${l === 'mr'}">मराठी</button><button type="button" data-l="en" aria-pressed="${l === 'en'}">English</button></div>
-          <div class="xs-h">${T('तुम्ही कशासाठी आलात?', 'What are you here for?')}</div>
-          <button type="button" class="xs-pick" data-s="school">🎒 ${T('शालेय', 'School')}<small>${T('4थी, 7वी शिष्यवृत्ती · 8वी NMMS · मूल वापरते, पालक पाहतात', '4th, 7th Scholarship · 8th NMMS · the child studies, parents see it')}</small></button>
-          <button type="button" class="xs-pick exam" data-s="exam">🎯 ${T('स्पर्धा परीक्षा', 'Competitive exams')}<small>${esc(examSub(l))}${T(' · तुम्ही स्वतः वापरता', ' · for you yourself')}</small></button>
+          <div class="xs-h">${T('खाली एक निवडा', 'Choose one below')}</div>
+          <button type="button" class="xs-pick" data-s="school" aria-expanded="${open === 'school'}">🎒 ${T('शालेय', 'School')}<small>${T('4थी, 7वी शिष्यवृत्ती · 8वी NMMS · मूल वापरते, पालक पाहतात', '4th, 7th Scholarship · 8th NMMS · the child studies, parents see it')}</small></button>
+          ${open === 'school' ? (panel || '<div class="xs-hint">…</div>') : ''}
+          <button type="button" class="xs-pick exam" data-s="exam" aria-expanded="${open === 'exam'}">🎯 ${T('स्पर्धा परीक्षा', 'Competitive exams')}<small>${esc(examSub(l))}${T(' · तुम्ही स्वतः वापरता', ' · for you yourself')}</small></button>
+          ${open === 'exam' ? (panel || '<div class="xs-hint">…</div>') : ''}
+          <button type="button" class="xs-login" data-login="1">${T('खाते आधीच आहे? Login करा', 'Already have an account? Log in')}</button>
           <p class="xs-note">${again ? T('विभाग नंतरही बदलता येतो.', 'You can change it later too.') : T('हे नंतर Profile मधून "⇄ विभाग बदला" ने बदलता येते.', 'You can change it later in Profile → "⇄ Change section".')}</p></div>`;
       };
       draw();
-      // the "लवकरच" names come with the course list (the same call the registration makes next; shared for 30 s)
-      if (!window.API?.engineGroups?.().coming_soon && navigator.onLine) window.API?.getBatchPlans?.().then(() => { if (el.isConnected) draw(); }).catch(() => {});
+      // the course list + the "लवकरच" names: the same call the registration makes next (shared for 30 s)
+      if (navigator.onLine === false || !window.API?.getBatchPlans) list = false;
+      else window.API.getBatchPlans().then(x => { list = Array.isArray(x) && x.length ? x : false; if (el.isConnected) draw(); }).catch(() => { list = false; if (el.isConnected) draw(); });
       el.onclick = e => {
-        const lb = e.target.closest('[data-l]'); if (lb) { l = lb.dataset.l; ls.set(LKEY, l); draw(); return; }
+        const lb = e.target.closest('[data-l]'); if (lb) { l = lb.dataset.l; ls.set(LKEY, l); cls = 0; draw(); return; }
+        if (e.target.closest('[data-login]')) return done(open || 'school');
+        const cb = e.target.closest('[data-b]');
+        if (cb) { ls.put(CHKEY, { name: cb.dataset.b, group: cb.dataset.g, lang: l }); return done(cb.dataset.g); }
+        const sv = e.target.closest('[data-sv]');
+        if (sv) { const x = soonOf(sv.dataset.g).find(i => i.id === sv.dataset.sv); if (x) { vote(x, sv.dataset.g); draw(); } return; }
+        const c = e.target.closest('[data-c]');
+        if (c) { cls = +c.dataset.c; draw(); return; }
         const b = e.target.closest('[data-s]'); if (!b) return;
-        setSection(b.dataset.s, l); el.remove(); resolve(b.dataset.s);
+        // offline / no course list: the section itself is the choice (as before)
+        if (list === false) return done(b.dataset.s);
+        open = open === b.dataset.s ? '' : b.dataset.s; cls = 0; draw();
       };
       document.body.appendChild(el);
       if (typeof UI !== 'undefined') UI.hideSplash?.();
@@ -180,7 +235,8 @@ const EXAM_SECTION = (() => {
     if (!bar && card) { bar = document.createElement('div'); bar.id = 'xs-sec-bar'; bar.className = 'xs-sec'; card.prepend(bar); }
     if (bar) {
       const sec = current();
-      bar.innerHTML = sec ? `<span>${sec === 'exam' ? '🎯 ' + t('स्पर्धा परीक्षा', 'Competitive exams') : '🎒 ' + t('शालेय', 'School')}</span><button type="button" id="xs-sec-change">⇄ ${t('विभाग बदला', 'Change section')}</button>` : '';
+      const cn = chosenCourse();
+      bar.innerHTML = sec ? `<span>${sec === 'exam' ? '🎯 ' + t('स्पर्धा परीक्षा', 'Competitive exams') : '🎒 ' + t('शालेय', 'School')}${cn ? ' · ' + esc(cn) : ''}</span><button type="button" id="xs-sec-change">⇄ ${t('विभाग बदला', 'Change section')}</button>` : '';
       $('xs-sec-change')?.addEventListener('click', async () => {
         document.getElementById('onboarding-screen')?.classList.add('hidden');
         await choose({ again: true });
@@ -264,6 +320,14 @@ const EXAM_SECTION = (() => {
     const d = (await tgInfo()).r ? 3 : 2;   // 📨 a friend brought on Telegram: 3 free days (the server checks the signed link)
     if (sub) sub.innerHTML = t(`🎯 <b>${esc(b.name)}</b> · नाव, नंबर आणि PIN द्या — लगेच सुरू, ${d} दिवस सगळे मोफत, रविवारचा पहिला महा-Test मोफत.`, `🎯 <b>${esc(b.name)}</b> · your name, number and a PIN — start at once, ${d} days free, the first Sunday Maha-Test free.`);
     return b.name;
+  }
+  // the course chosen on the first screen → the registration opens with it chosen (not over a Telegram referrer or a ?batch link)
+  async function applyChosenToRegistration(regBatches, linkBatch = '') {
+    if (linkBatch || await referrerCourse()) return '';
+    const name = chosenCourse(), sel = document.getElementById('reg-batch');
+    if (!name || !sel || !(regBatches || []).some(b => b.name === name) || ![...sel.options].some(o => o.value === name)) return '';
+    sel.value = name; sel.dispatchEvent(new Event('change', { bubbles: true }));
+    return name;
   }
   // after the first login: the course opens once, then the referrer is done
   async function afterLogin() {
@@ -429,7 +493,7 @@ const EXAM_SECTION = (() => {
     g.font = F(150); g.fillText('📚', 540, 300);
     g.font = 'bold ' + F(64); g.fillText(t('रोजचा मोफत सराव', 'Free daily practice'), 540, 470);
     g.font = F(42); g.fillText(profBatch().replace(/\s*\(.*$/, ''), 540, 550);
-    g.font = F(38); g.fillText(t('3 प्रश्न रोज · उत्तर आणि कारण', '3 questions a day · answers and reasons'), 540, 650);
+    g.font = F(38); g.fillText(t('मोफत सराव · उत्तर आणि कारणासह', 'Free practice · answers with reasons'), 540, 650);
     g.fillText(t('रविवारचा महा-Test · नावासह rank', 'The Sunday Maha-Test · ranks with names'), 540, 710);
     g.font = F(40); g.fillText('NKs EduOrbit', 540, 960);
     return cv;
@@ -437,7 +501,7 @@ const EXAM_SECTION = (() => {
   async function shareFriends() {
     await refresh(); await document.fonts?.ready;
     const link = await myLink(), cv = friendCanvas(), blob = await new Promise(r => cv.toBlob(r, 'image/png'));
-    const text = t(`📚 ${profBatch().replace(/\s*\(.*$/, '')}: रोज 3 प्रश्न, उत्तर आणि कारणासह, मोफत. माझ्या लिंकने सुरू करा 👉 ${link}`, `📚 ${profBatch().replace(/\s*\(.*$/, '')}: 3 free questions a day with answers and reasons. Start with my link 👉 ${link}`);
+    const text = t(`📚 ${profBatch().replace(/\s*\(.*$/, '')}: मोफत सराव, उत्तर आणि कारणासह. माझ्या लिंकने सुरू करा 👉 ${link}`, `📚 ${profBatch().replace(/\s*\(.*$/, '')}: free practice with answers and reasons. Start with my link 👉 ${link}`);
     return blob ? shareImage(blob, 'nks-share.png', text, link) : shareImage(new Blob([]), 'nks-share.png', text, link);
   }
 
@@ -595,7 +659,7 @@ const EXAM_SECTION = (() => {
 
   return {
     current, isExam, isExamBatch, isExamStudent, lang, t, filter, setSection, choose, beforeOnboarding, applyOnboarding, needsSchool,
-    tone, parseReferrer, rememberReferrer, referrerCourse, applyReferrerToRegistration, afterLogin,
+    tone, parseReferrer, rememberReferrer, referrerCourse, applyReferrerToRegistration, applyChosenToRegistration, chosenCourse, afterLogin,
     schedule, mahaState, mahaLocked, openMaha, onResult, showResult, rankCanvas, shareCard, sendRank, retryPending, results,
     onHome, soonList, sendVotes, votes, customs, addCustom, changeFromProfile, refresh, setClock,
     tgInfo, tgRegFields, tgReport, onAnyResult, myLink, shareImage, shareFriends,

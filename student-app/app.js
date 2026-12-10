@@ -867,7 +867,7 @@ const APP = (() => {
       await _syncOfflineContentWithOverlay();
       return;
     }
-    // 🎒 / 🎯 a new phone (owner 2026-12-09): "तुम्ही कशासाठी आलात?" once — a Telegram referrer skips it (exam course)
+    // 🎒 / 🎯 a new phone (owner 2026-12-09/10): "खाली एक निवडा" once — a Telegram referrer skips it (exam course)
     if (window.EXAM_SECTION) { await _readInstallReferrer(); await EXAM_SECTION.beforeOnboarding().catch(() => ''); }
     // A teacher/parent login shows its own dashboard, but app start-up
     // (nav buttons, Back, module set-up) must still go on: it used to wait
@@ -1609,7 +1609,11 @@ const APP = (() => {
     fill('reg-medium', 'All mediums', [...new Set(list.map(b => b.medium).filter(Boolean))].sort());
   }
   // ⇄ विभाग बदला on the login screen: the lists again for the other section
-  function _refreshRegBatches() { if (!_regBatches.length) return; _fillRegFilters(); _renderRegBatchOptions(); }
+  function _refreshRegBatches() {
+    if (!_regBatches.length) return; _fillRegFilters(); _renderRegBatchOptions();
+    const wanted = _linkParam('batch');
+    window.EXAM_SECTION?.applyChosenToRegistration?.(_regBatches, wanted && _regBatches.some(b => b.name === wanted) ? wanted : '')?.catch?.(() => {});
+  }
 
   async function _populateRegBatches() {
     const sel = document.getElementById('reg-batch');
@@ -1629,6 +1633,7 @@ const APP = (() => {
       const wanted = _linkParam('batch');
       if (wanted && _regBatches.some(b => b.name === wanted)) sel.value = wanted;
       await window.EXAM_SECTION?.applyReferrerToRegistration?.(_regBatches)?.catch?.(() => {});   // 🎯 Telegram: its course
+      await window.EXAM_SECTION?.applyChosenToRegistration?.(_regBatches, wanted && _regBatches.some(b => b.name === wanted) ? wanted : '')?.catch?.(() => {});   // the first screen's course
       sel.dataset.loaded = '1';
     } catch {
       sel.innerHTML = '<option value="">Could not load batches. Check your internet</option>';
