@@ -108,7 +108,8 @@
 
   // o: { a, w:[...], fmt?, q, steps } — numbers or strings; integer answers get near misses if short
   function mk(R, o) {
-    const fmt = o.fmt || (v => String(v));
+    // J4 (2026-12-10): no option shows a long decimal or float noise (666.6666…, 199.99999999999997) — rounded to 2 places
+    const fmt0 = o.fmt || (v => String(v)), fmt = v => String(fmt0(v)).replace(/\d+\.\d{4,}/g, m => String(+(+m).toFixed(2)));
     const A = fmt(o.a), ws = [];
     const add = v => { if (v === undefined || v === null || (typeof v === 'number' && !isFinite(v))) return; const s = fmt(v); if (s && s !== A && !ws.includes(s) && !/NaN|undefined|Infinity/.test(s)) ws.push(s); };
     o.w.forEach(add);
@@ -369,7 +370,7 @@
   def('m7pctEq', 'शेकडेवारी: x चे a% = N चे b%', (R, Lv) => {
     const a = R.pick([10, 20, 25, 40, 50]), b = R.pick([5, 10, 15, 20, 30]), N = R.pick([1000, 2000, 4000, 8000, 6000, 12000]);
     const x = (b * N) / a; if (!Number.isInteger(x)) return null;
-    return mk(R, { q: LNG(`x चे ${a}% = ${nf(N)} चे ${b}% असेल तर x = किती?`, `If ${a}% of x = ${b}% of ${nf(N)}, then x = ?`), a: x, fmt: nf, w: [(a * N) / b, x * 2, x / 2, N * b / 100],
+    return mk(R, { q: LNG(`x चे ${a}% = ${nf(N)} चे ${b}% असेल तर x = किती?`, `If ${a}% of x = ${b}% of ${nf(N)}, then x = ?`), a: x, fmt: nf, w: [Math.round((a * N) / b), x * 2, x / 2, N * b / 100],   // rounded: never a long decimal as an option (J4)
       steps: [LNG(`${nf(N)} चे ${b}% = ${nf(N * b / 100)}`, `${b}% of ${nf(N)} = ${nf(N * b / 100)}`), `x × ${a}/100 = ${nf(N * b / 100)}`, `x = ${nf(x)}`] });
   });
 

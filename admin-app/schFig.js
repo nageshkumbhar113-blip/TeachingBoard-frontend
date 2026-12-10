@@ -19,9 +19,10 @@
   S.withLang = (lang, fn) => { const old = S.lang; S.lang = lang; try { return fn(); } finally { S.lang = old; } };
 
   function mk(R, o) {
-    const fmt = o.fmt || (v => String(v));
+    // J4 (2026-12-10): no option shows a long decimal (66.66666666666667) — rounded to 2 places
+    const cut = s => String(s).replace(/\d+\.\d{4,}/g, m => String(+(+m).toFixed(2))), fmt0 = o.fmt || (v => String(v)), fmt = v => cut(fmt0(v));
     const A = fmt(o.a), ws = [];
-    const add = v => { if (v === undefined || v === null || (typeof v === 'number' && (!isFinite(v) || v <= 0))) return; const s = typeof v === 'string' ? v : fmt(v); if (s && s !== A && !ws.includes(s)) ws.push(s); };
+    const add = v => { if (v === undefined || v === null || (typeof v === 'number' && (!isFinite(v) || v <= 0))) return; const s = typeof v === 'string' ? cut(v) : fmt(v); if (s && s !== A && !ws.includes(s)) ws.push(s); };
     o.w.forEach(add);
     if (typeof o.a === 'number') for (let k = 1; ws.length < 3 && k < 40; k++) [o.a + k * (o.step || 1), o.a - k * (o.step || 1)].forEach(v => ws.length < 3 && add(v));
     if (ws.length < 3) return null;
