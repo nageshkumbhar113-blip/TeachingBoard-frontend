@@ -3767,17 +3767,18 @@ ${R.shuffle([S2(x.a, wb), ...three.map(w => S2(w.a, w.b))]).join('; ')}`, S2(x.a
     ['a6e_spell', 'Spelling, confusing words and rhyming words', 'Spelling, confusing words and rhyming words', 11, 'enSpell e7Spell enHomophone e7Homo enRhyme enNotRhyme', 'a6e_spell a6e_confuse a6e_silent a6e_rhyme'],
     ['a6e_idiom', 'Idioms, phrases and figures of speech', 'Idioms, phrases and figures of speech', 4, 'e7Phrase e7Simile e7Proverb', 'a6e_idiom a6e_proverb a6e_simile a6e_figure'],
   ];
-  // Marathi medium only (Section A in मराठी; both paper styles come with the a6l_* kinds of job J7)
+  // Marathi medium only (Section A in मराठी). J7 (2026-12-11): own a6l_* kinds from schAisseeMr.js (69 own उतारे, word and grammar
+  // banks, both paper styles: 2023 real grammar and 2024 translated English forms) next to the reused 4th / 7th मराठी kinds
   const MARATHI = [
-    ['a6l_utara', 'उतारा आकलन', 'Passage comprehension', 18, 'mrPassage mrPoem mrDialog mrAd m7mrPassage m7mrCloze'],
-    ['a6l_jati', 'शब्दांच्या जाती (नाम, सर्वनाम, विशेषण, क्रियापद, अव्यये)', 'Parts of speech', 20, 'mrPron mrAdj mrVerb mrVerbFind mrNounCount m7mrJat m7mrNaam m7mrKeval m7mrKriya'],
-    ['a6l_ling', 'लिंग व वचन', 'Gender and number', 12, 'mrGender mrNumber m7mrLing m7mrVachan'],
-    ['a6l_kal', 'काळ', 'Tenses', 12, 'mrTense m7mrKal'],
-    ['a6l_shabd', 'समानार्थी, विरुद्धार्थी व एक शब्द', 'Synonyms, antonyms and one word', 20, 'mrSyn mrNotSyn mrAnt mrNotAnt mrOneWord m7mrSyn m7mrAnt m7mrOneWord'],
-    ['a6l_shuddha', 'शुद्धलेखन, वर्णमाला व शब्दक्रम', 'Spelling, alphabet and word order', 4, 'mrSpell mrOrder mrJumble mrAkWord m7mrSpell'],
-    ['a6l_vakprachar', 'वाक्प्रचार व म्हणी', 'Idioms and proverbs', 2, 'mrIdiom mrProverb mrAlank m7mrIdiom m7mrProverb'],
-    ['a6l_vakya', 'वाक्यप्रकार, विरामचिन्हे व वाक्य सुधारणा', 'Kinds of sentences, punctuation and correction', 8, 'mrPunct m7mrVakya m7mrViram'],
-    ['a6l_dnyan', 'शब्दज्ञान: महिने, समूहदर्शक शब्द, पिल्ले व आवाज', 'Word knowledge: months, group words, young ones and sounds', 4, 'mrAnimal mrDay mrGroupWord mrGrid'],
+    ['a6l_utara', 'उतारा आकलन', 'Passage comprehension', 18, 'mrPassage mrPoem mrDialog mrAd m7mrPassage m7mrCloze', 'a6l_pass a6l_note a6l_poem a6l_passStmt a6l_passNot'],
+    ['a6l_jati', 'शब्दांच्या जाती (नाम, सर्वनाम, विशेषण, क्रियापद, अव्यये)', 'Parts of speech', 20, 'mrPron mrAdj mrVerb mrVerbFind mrNounCount m7mrJat m7mrNaam m7mrKeval m7mrKriya', 'a6l_jatFind a6l_jatName a6l_wordJat a6l_namPrakar a6l_sarvFill a6l_vishFill a6l_akarmak a6l_avyayFill a6l_keval'],
+    ['a6l_ling', 'लिंग व वचन', 'Gender and number', 12, 'mrGender mrNumber m7mrLing m7mrVachan', 'a6l_lingOlakh a6l_lingBadal a6l_vachan a6l_vachanSame a6l_vachanJod a6l_lingVakya'],
+    ['a6l_kal', 'काळ', 'Tenses', 12, 'mrTense m7mrKal', 'a6l_kalOlakh a6l_kalPrakar a6l_kalRoop a6l_kalBadal a6l_kalFix a6l_kalNot'],
+    ['a6l_shabd', 'समानार्थी, विरुद्धार्थी व एक शब्द', 'Synonyms, antonyms and one word', 20, 'mrSyn mrNotSyn mrAnt mrNotAnt mrOneWord m7mrSyn m7mrAnt m7mrOneWord', 'a6l_syn a6l_synNot a6l_ant a6l_antPrefix a6l_synPair a6l_oneWord a6l_jod a6l_samas'],
+    ['a6l_shuddha', 'शुद्धलेखन, वर्णमाला व शब्दक्रम', 'Spelling, alphabet and word order', 4, 'mrSpell mrOrder mrJumble mrAkWord m7mrSpell', 'a6l_spell a6l_spellWrong a6l_varna a6l_joda a6l_sandhi'],
+    ['a6l_vakprachar', 'वाक्प्रचार व म्हणी', 'Idioms and proverbs', 2, 'mrIdiom mrProverb mrAlank m7mrIdiom m7mrProverb', 'a6l_vakArth a6l_vakSent a6l_vakRev a6l_mhanArth a6l_mhanPurna a6l_mhanRev a6l_alank'],
+    ['a6l_vakya', 'वाक्यप्रकार, विरामचिन्हे व वाक्य सुधारणा', 'Kinds of sentences, punctuation and correction', 8, 'mrPunct m7mrVakya m7mrViram', 'a6l_vakyaPrakar a6l_viram a6l_tag a6l_upapad a6l_sudhar a6l_tulana'],
+    ['a6l_dnyan', 'शब्दज्ञान: महिने, समूहदर्शक शब्द, पिल्ले व आवाज', 'Word knowledge: months, group words, young ones and sounds', 4, 'mrAnimal mrDay mrGroupWord mrGrid', 'a6l_mahine a6l_samuh a6l_pille a6l_awaj a6l_yamak a6l_sankhya a6l_dnyanVakya'],
   ];
   // सामान्य ज्ञान: own fact tables (jobs J8–J9: ~2,100 rows, schTet's table forms) — no reuse fits a class-5 child, so
   // these lessons are "लवकरच" until their rows come

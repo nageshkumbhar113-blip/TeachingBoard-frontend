@@ -9,6 +9,8 @@
 //  6. papers: the full mock = 125 Q / 300 marks / 150 min on the profile; the ready sections build with their marks;
 //     the two halves add up to the full paper
 //  7. notes (when they come, J2+): every note of a ready lesson has focus keys that exist, ⚡ and trap; en notes no Marathi
+//  9. J7 मराठी: synonym / antonym / prefix / pair / one-word / group-word / young-one / sound / spelling / plural / gender /
+//     rhyme / idiom / proverb / word-kind questions read back against their banks; every उतारा 5+ questions and 5 statements (3 true)
 //  8. J6 English: word / collective / simile / spelling / prefix / one-word questions read back against their banks (exactly one right option),
 //     one meaning per word, one meaning per idiom, every passage with 5+ questions and 4 true / false statements
 const { fs, path, ROOT, FILES } = require('./common.cjs');
@@ -264,6 +266,51 @@ const quick = process.argv.includes('--quick');
         if (!p.tf.some(x => x[1]) || !p.tf.some(x => !x[1]) || p.tf.length !== 4) fail.push(`EN PASSAGE statements need 4 (true and false): ${p.text.slice(0, 40)}`);
         for (const [qq, a, w] of p.qs) if (w.includes(a) || new Set(w).size !== 3) fail.push(`EN PASSAGE options: ${qq}`); }
       info.push(`English J6: ${EN6.PASS.length} own passages (${Object.entries(PT).map(([k, n]) => `${k} ${n}`).join(', ')}), ${EN6.PASS.reduce((s, p) => s + p.qs.length + p.tf.length, 0)} questions + statements; ${Object.values(EN6.SENSE).reduce((s, w) => s + w.length, 0)} words in ${Object.keys(EN6.SENSE).length} meanings, ${EN6.ANT.length} opposite pairs, ${EN6.ONE.length} one-word, ${EN6.SPELL.length} spellings, ${EN6.CONF.length} confusing-word sentences, ${EN6.PREP.length} preposition + ${EN6.CONJ.length} conjunction sentences, ${EN6.COLL.length} collectives, ${EN6.IDIOM.length} idioms, ${EN6.PROV.length} proverbs, ${EN6.SIM.length} similes; ${en6} questions read back, each with exactly one right option`);
+    }
+    // J7 मराठी (schAisseeMr.js): the banks' rules, then every bank question is read back — exactly one option right, and it is the key
+    const MR7 = S.AIS_MR; let mr7 = 0;
+    if (!MR7) fail.push('MR schAisseeMr.js missing (S.AIS_MR)');
+    else {
+      const seen = {}; for (const [id, ws] of Object.entries(MR7.SENSE)) for (const w of ws) { if (seen[w]) fail.push(`MR SENSE "${w}" in two meanings: ${seen[w]}, ${id}`); seen[w] = id; }
+      const SPW = new Set(MR7.SPELL.map(x => x[0])); for (const [w, ms] of MR7.SPELL) for (const m of ms) if (SPW.has(m) || m === w) fail.push(`MR SPELL misspelling is a listed word: ${m}`);
+      for (const p of MR7.PASS) { if (p.qs.length < 5) fail.push(`MR PASSAGE < 5 questions: ${p.text.slice(0, 30)}`);
+        if (p.tf.length !== 5 || p.tf.filter(x => x[1]).length !== 3) fail.push(`MR PASSAGE statements need 5 (3 true): ${p.text.slice(0, 30)}`);
+        for (const [qq, a, w] of p.qs) if (w.includes(a) || new Set(w).size !== 3) fail.push(`MR PASSAGE options: ${qq}`);
+        if (/[A-Za-z]/.test(p.text.replace(/AISSEE/g, ''))) warn.push(`MR PASSAGE Latin letters: ${p.text.slice(0, 30)}`); }
+      const gen7 = (k, n) => E.make({ exam: EX, subject: 'मराठी', only: [k], count: n, level: 3, lang: 'mr' }), opts = q => ['A', 'B', 'C', 'D'].map(x => q.options[x]), M = quick ? 30 : 300;
+      const one = (q, ok, k) => { const o = opts(q), hit = o.map(ok), n = hit.filter(Boolean).length, ai = 'ABCD'.indexOf(q.answer); mr7++;
+        if (n !== 1 || !hit[ai]) fail.push(`MR ONE ${k}: ${n} right${hit[ai] ? '' : ', key wrong'} · ${q.question.replace(/\n/g, ' ').slice(-80)} | ${o.join(' / ')}`); };
+      const tg = q => (q.question.match(/‘(.+?)’/) || [])[1] || q.question.split('\n').pop().split(': ').pop().trim();
+      const gid = MR7.gid, antG = w => new Set(MR7.antIds(w));
+      for (const q of await gen7('a6l_syn', M)) { const t = tg(q); one(q, w => w !== t && gid(w) === gid(t), 'syn'); }
+      for (const q of await gen7('a6l_synNot', M)) { const t = tg(q); one(q, w => gid(w) !== gid(t), 'synNot'); }
+      for (const q of await gen7('a6l_ant', M)) { const t = tg(q), A = antG(t); one(q, w => A.has(gid(w)), 'ant'); }
+      for (const q of await gen7('a6l_antPrefix', M)) { const t = tg(q); one(q, w => MR7.PREF.some(([x, y]) => x === t && y === w), 'antPrefix'); }
+      for (const q of await gen7('a6l_synPair', M)) { const ant = /विरुद्धार्थी/.test(q.question); one(q, x => { const [a, b] = x.split(' – '); return ant ? antG(a).has(gid(b)) : gid(a) === gid(b) && a !== b; }, 'synPair'); }
+      for (const q of await gen7('a6l_oneWord', M)) { const m = q.question.match(/‘(.+?)’/)[1], rev = /अर्थ कोणता/.test(q.question);
+        one(q, x => MR7.ONE.some(([g, w]) => (rev ? w === m && g === x : g === m && w === x)), 'oneWord'); }
+      for (const q of await gen7('a6l_samuh', M)) { const m = q.question.match(/‘(.+?)’/)[1], rev = /कशाच्या/.test(q.question); one(q, x => (rev ? MR7.samHas(m, x) : MR7.samHas(x, m)), 'samuh'); }
+      for (const q of await gen7('a6l_pille', M)) { const rev = /कोणत्या प्राण्याचे/.test(q.question), m = rev ? q.question.match(/‘(.+?)’/)[1] : q.question.split(' ')[0];
+        one(q, x => MR7.PILL.some(([a, ys]) => (rev ? a === x && ys.includes(m) : a === m && ys.includes(x))), 'pille'); }
+      for (const q of await gen7('a6l_awaj', M)) { const rev = /कोणाचा असतो/.test(q.question), m = rev ? q.question.match(/‘(.+?)’/)[1] : q.question.split(' — ')[0];
+        one(q, x => MR7.AWAJ.some(([a, ys]) => (rev ? a === x && ys.includes(m) : a === m && ys.includes(x))), 'awaj'); }
+      for (const q of await gen7('a6l_spell', M)) one(q, w => SPW.has(w), 'spell');
+      for (const q of await gen7('a6l_spellWrong', M)) one(q, w => !SPW.has(w), 'spellWrong');
+      const vOf = s => MR7.VACH.find(x => x[0] === s), sOf = p => MR7.VACH.filter(x => x[1] === p).map(x => x[0]);
+      for (const q of await gen7('a6l_vachan', M)) { const rev = /एकवचन कोणते/.test(q.question), t = tg(q); one(q, x => (rev ? sOf(t).includes(x) : (vOf(t) || [])[1] === x), 'vachan'); }
+      for (const q of await gen7('a6l_lingBadal', M)) { const t = tg(q); one(q, x => MR7.LPAIR.some(([m, f]) => (m === t && f === x) || (f === t && m === x)), 'lingBadal'); }
+      for (const q of await gen7('a6l_lingOlakh', M)) { const t = tg(q); one(q, x => x === MR7.LG[t], 'lingOlakh'); }
+      for (const q of await gen7('a6l_yamak', M)) { if (/न जुळणारा/.test(q.question)) continue; const t = tg(q), gi = MR7.YAMAK.findIndex(y => y.w.includes(t)); one(q, x => MR7.YAMAK[gi].w.includes(x) && x !== t, 'yamak'); }
+      for (const q of await gen7('a6l_dnyanVakya', M)) { const sen = q.question.split('\n').pop(), d = MR7.DV.find(x => x[0] === sen); if (!d) { fail.push(`MR dnyanVakya parse: ${sen}`); continue; }
+        one(q, x => (d[1] === 's' ? MR7.samHas(x, d[2]) : MR7.AWAJ.some(([w, ys]) => w === d[2] && ys.includes(x))), 'dnyanVakya'); }
+      const vnear = (a, b) => a === b || MR7.VNEAR.some(([x, y]) => (x === a && y === b) || (x === b && y === a));
+      for (const q of await gen7('a6l_vakArth', M)) { const t = tg(q), e = MR7.VAK.find(x => x[0] === t); one(q, x => MR7.VAK.some(v => v[1] === x && vnear(v[2], e[2])), 'vakArth'); }
+      for (const q of await gen7('a6l_vakRev', M)) { const m = tg(q), e = MR7.VAK.find(x => x[1] === m); one(q, x => MR7.VAK.some(v => v[0] === x && vnear(v[2], e[2])), 'vakRev'); }
+      for (const q of await gen7('a6l_mhanPurna', M)) { const f = q.question.match(/‘(.+?) ____’/)[1]; one(q, x => MR7.MHAN.some(m => m[0] === f && m[1] === x), 'mhanPurna'); }
+      for (const q of await gen7('a6l_jatFind', M)) { const sen = q.question.includes('\n') ? q.question.split('\n').pop() : q.question.match(/‘(.+?)’/)[1], i = MR7.JS.findIndex(x => x.replace(/([^\s]+)\/([A-Z-])/g, '$1') === sen);
+        const JN = { 'नाम': 'N', 'सर्वनाम': 'S', 'विशेषण': 'V', 'क्रियापद': 'K', 'क्रियाविशेषण अव्यय': 'A', 'शब्दयोगी अव्यय': 'Y', 'उभयान्वयी अव्यय': 'U', 'केवलप्रयोगी अव्यय': 'E' }, t = JN[Object.keys(JN).sort((a, b) => b.length - a.length).find(k => q.question.includes(k + ' ओळखा') || q.question.includes(k + ' कोणते'))];
+        if (i < 0 || !t) { fail.push(`MR jatFind parse: ${sen}`); continue; } one(q, x => MR7.JT[i].some(([w, tt]) => w === x && tt === t), 'jatFind'); }
+      info.push(`मराठी J7: ${MR7.PASS.length} own उतारे (${Object.entries(MR7.PASS.reduce((a, p) => ((a[p.type] = (a[p.type] || 0) + 1), a), {})).map(([k, n]) => `${k} ${n}`).join(', ')}), ${MR7.PASS.reduce((s, p) => s + p.qs.length + p.tf.length, 0)} questions + statements; ${Object.values(MR7.SENSE).reduce((s, w) => s + w.length, 0)} words in ${Object.keys(MR7.SENSE).length} meanings, ${MR7.ANTP.length} opposite pairs, ${MR7.ONE.length} one-word, ${MR7.SPELL.length} spellings, ${MR7.VAK.length} वाक्प्रचार, ${MR7.MHAN.length} म्हणी, ${MR7.SAMUH.length} समूहदर्शक, ${MR7.JS.length} tagged sentences, ${MR7.KINDS.length} kinds; ${mr7} questions read back, each with exactly one right option`);
     }
     for (const s of cat?.subjects || []) for (const l of s.lessons) if (l.kinds.length < 6) warn.push(`VARIETY ${s.subject}/${l.name}: ${l.kinds.length} kinds (< 6)`);
     // 6

@@ -5,7 +5,7 @@ const OUT = path.join(ROOT, 'engine'), PACKS = path.join(OUT, 'packs');
 const MANIFEST = path.join(OUT, 'manifest.json'), HISTORY = path.join(__dirname, 'history.json');
 const PRIV = path.join(os.homedir(), '.nks-engine', 'engine-signing-key.pem'), PUB = path.join(__dirname, 'public-key.json');
 // the files of the pack, in load order (same order as admin.html)
-const FILES = ['figureGen.js', 'schGen.js', 'schLang.js', 'sch7.js', 'sch7Mr.js', 'sch7En.js', 'tetData.js', 'schTet.js', 'schFig.js', 'aisseeData.js', 'schAisseeEn.js', 'schAissee.js', 'schStock.js', 'engineApi.js', 'notesData.js', 'notesView.js', 'soundData.js', 'notesTeach.js'].map(f => path.join(ROOT, 'admin-app', f));
+const FILES = ['figureGen.js', 'schGen.js', 'schLang.js', 'sch7.js', 'sch7Mr.js', 'sch7En.js', 'tetData.js', 'schTet.js', 'schFig.js', 'aisseeData.js', 'schAisseeEn.js', 'schAisseeMr.js', 'schAissee.js', 'schStock.js', 'engineApi.js', 'notesData.js', 'notesView.js', 'soundData.js', 'notesTeach.js'].map(f => path.join(ROOT, 'admin-app', f));
 const API_VERSION = 1;
 // 🔒 the pack's lock (owner 2026-12-04): the pack is minified and AES-256-GCM encrypted; the app opens it only in
 // memory. The same text is in student-app/engineLoader.js (LOCK). Keeps the engine from being copied out of the APK
