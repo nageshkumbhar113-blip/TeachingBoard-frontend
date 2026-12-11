@@ -2037,8 +2037,1675 @@
     return null; }, 1];
 
   // register: speaks English, weight = the paper's share of that form
+
+  /* ═════════════ बुद्धिमत्ता (job J5, 2026-12-10): 12 lessons — own a6_* kinds, own word bank, own figures ═════════════
+     Word bank (owner 2026-12-10: a bigger stock): relations of word pairs in मराठी + English, written in our own words
+     for a class-5 child. One line = one pair: "मराठी a=b/also | English a=b/also" ("/also" = other right answers, never
+     used as a wrong option). A pair that works in one language only has the other side empty. "#dom" = a small group
+     inside the relation: a wrong option of the same relation always comes from another group, so it can never also be
+     right (carpenter → chisel is right too, so a chisel never stands as a wrong option for a carpenter).
+     loose = the relation is not one-to-one (cause–effect): its wrong options come from other relations only. */
+  const AN_SRC = [
+    ['tool', 'work', 'कामगार — त्याचे साधन|worker — the tool he or she uses', 0, `
+#wood
+सुतार=करवत/रंधा/हातोडी/छिन्नी/पटाशी | carpenter=saw/plane/hammer/chisel
+लाकूडतोड्या=कुऱ्हाड/करवत | woodcutter=axe/saw
+शिल्पकार=छिन्नी/हातोडी | sculptor=chisel/hammer
+#metal
+लोहार=ऐरण/हातोडा/भाता | blacksmith=anvil/hammer/bellows
+#cloth
+शिंपी=सुई/कात्री/शिलाई यंत्र/मेजपट्टी | tailor=needle/scissors/sewing machine/measuring tape
+विणकर=माग | weaver=loom
+धोबी=इस्त्री | washerman=iron
+#field
+शेतकरी=नांगर/विळा/कुदळ/खुरपे | farmer=plough/sickle/spade/hoe
+माळी=झारी/खुरपे/कात्री | gardener=watering can/hoe/shears
+#health
+डॉक्टर=स्टेथोस्कोप/थर्मामीटर | doctor=stethoscope/thermometer
+न्हावी=वस्तरा/कात्री/कंगवा | barber=razor/scissors/comb
+#art
+चित्रकार=कुंचला/रंग | painter=brush/paint
+कुंभार=चाक/माती | potter=wheel/clay
+लेखक=लेखणी/पेन | writer=pen
+छायाचित्रकार=कॅमेरा | photographer=camera
+तबलजी=तबला | tabla player=tabla
+बासरीवादक=बासरी | flautist=flute
+जादूगार=जादूची कांडी | magician=magic wand
+#build
+गवंडी=थापी/ओळंबा | mason=trowel/plumb line
+#water
+मच्छीमार=जाळे/गळ | fisherman=net/fishing rod
+#sky
+खगोलशास्त्रज्ञ=दुर्बीण | astronomer=telescope
+#lab
+जीवशास्त्रज्ञ=सूक्ष्मदर्शक | biologist=microscope
+#guard
+सैनिक=बंदूक | soldier=gun
+वाहतूक पोलीस=शिट्टी | traffic policeman=whistle
+#school
+शिक्षक=खडू/फळा | teacher=chalk/blackboard
+#leather
+चर्मकार=आरी | cobbler=awl
+`],
+    ['place', 'place', 'व्यक्ती — तिची कामाची जागा|person — the place of work', 0, `
+डॉक्टर=रुग्णालय/दवाखाना | doctor=hospital/clinic
+परिचारिका=रुग्णालय/दवाखाना | nurse=hospital/clinic
+शिक्षक=शाळा/वर्ग | teacher=school/classroom
+शेतकरी=शेत | farmer=field/farm
+न्यायाधीश=न्यायालय | judge=court
+वकील=न्यायालय | lawyer=court
+आचारी=स्वयंपाकघर | cook=kitchen
+खाणकामगार=खाण | miner=mine
+शास्त्रज्ञ=प्रयोगशाळा | scientist=laboratory
+अभिनेता=रंगमंच | actor=stage
+ग्रंथपाल=ग्रंथालय | librarian=library
+खलाशी=जहाज | sailor=ship
+पुजारी=मंदिर | priest=temple
+दुकानदार=दुकान | shopkeeper=shop
+कारकून=कार्यालय | clerk=office
+मेकॅनिक=गॅरेज | mechanic=garage
+खेळाडू=मैदान | player=ground/field
+सैनिक=छावणी/सीमा | soldier=camp/border
+वैमानिक=विमानतळ | pilot=airport
+`],
+    ['make', 'make', 'बनवणारा — त्याने बनवलेली वस्तू|maker — what he or she makes', 0, `
+#clay
+कुंभार=मडके/माठ/पणती | potter=pot/pitcher/lamp
+#cloth
+विणकर=कापड | weaver=cloth
+चर्मकार=चपला/बूट | cobbler=shoes/sandals
+#word
+लेखक=पुस्तक/कथा | author=book/story
+कवी=कविता | poet=poem
+#art
+शिल्पकार=मूर्ती/पुतळा | sculptor=statue/idol
+चित्रकार=चित्र | painter=painting/picture
+संगीतकार=संगीत/गाणे | composer=music/song
+#food
+हलवाई=मिठाई | confectioner=sweets
+बेकरीवाला=पाव/केक | baker=bread/cake
+आचारी=जेवण/अन्न | cook=food/meal
+शेतकरी=धान्य/पीक | farmer=crops/grain
+#metal
+सोनार=दागिने | goldsmith=jewellery/ornaments
+#build
+गवंडी=भिंत/घर | mason=wall/house
+सुतार=टेबल/खुर्ची/दार | carpenter=table/chair/door
+`],
+    ['young', 'young', 'प्राणी — त्याचे पिल्लू|animal — its young one', 0, `
+गाय=वासरू | cow=calf
+म्हैस=रेडकू | buffalo=calf
+शेळी=करडू | goat=kid
+मेंढी=कोकरू | sheep=lamb
+घोडी=शिंगरू | horse=foal
+कुत्रा=पिल्लू | dog=puppy
+मांजर=पिल्लू | cat=kitten
+सिंह=छावा | lion=cub
+वाघ=बछडा | tiger=cub
+अस्वल=पिल्लू | bear=cub
+कोंबडी=पिल्लू | hen=chick
+बेडूक=बेडूकमासा | frog=tadpole
+फुलपाखरू=अळी | butterfly=caterpillar
+बदक=पिल्लू | duck=duckling
+हरीण=पाडस | deer=fawn
+गाढव=शिंगरू | donkey=foal
+माणूस=बाळ/मूल | human=baby/child
+ | elephant=calf
+ | kangaroo=joey
+ | pig=piglet
+`],
+    ['home', 'home', 'प्राणी — तो राहतो ते घर|animal — the home it lives in', 0, `
+सिंह=गुहा | lion=den
+वाघ=गुहा | tiger=den
+पक्षी=घरटे | bird=nest
+घोडा=तबेला/पागा | horse=stable
+गाय=गोठा | cow=cowshed/shed
+कोळी=जाळे | spider=web
+मधमाशी=पोळे | bee=hive
+उंदीर=बीळ | rat=hole
+ससा=बीळ | rabbit=burrow
+मुंगी=वारूळ | ant=anthill
+माकड=झाड | monkey=tree
+अस्वल=गुहा | bear=den/cave
+कोंबडी=खुराडे | hen=coop
+माणूस=घर | man=house
+राजा=राजवाडा | king=palace
+कैदी=तुरुंग | prisoner=prison
+भिक्षू=मठ | monk=monastery
+ | dog=kennel
+ | pig=sty
+`],
+    ['sound', 'sound', 'प्राणी — त्याचा आवाज|animal — the sound it makes', 0, `
+कुत्रा=भुंकणे | dog=bark
+गाय=हंबरणे | cow=moo
+सिंह=गर्जना | lion=roar
+घोडा=खिंकाळणे | horse=neigh
+हत्ती=चीत्कार | elephant=trumpet
+कोंबडा=आरवणे | cock=crow
+साप=फुसफुसणे | snake=hiss
+मधमाशी=गुंजारव | bee=buzz
+बेडूक=डरांव डरांव | frog=croak
+कावळा=कावकाव | crow=caw
+चिमणी=चिवचिव | sparrow=chirp
+घुबड=घूत्कार | owl=hoot
+कबूतर=घुमणे | pigeon=coo
+मोर=केकारव |
+ | donkey=bray
+ | sheep=bleat
+ | mouse=squeak
+ | pig=grunt
+`],
+    ['opp', 'opp', 'विरुद्धार्थी शब्द|words of opposite meaning', 0, `
+गरम=थंड | hot=cold
+दिवस=रात्र | day=night
+उंच=ठेंगणा/बुटका | tall=short
+जड=हलका | heavy=light
+आत=बाहेर | inside=outside
+वर=खाली | up=down
+सुरुवात=शेवट | beginning=end
+प्रकाश=अंधार | light=darkness/dark
+नवा=जुना | new=old
+तरुण=म्हातारा | young=old
+श्रीमंत=गरीब | rich=poor
+सुख=दुःख | joy=sorrow
+खरे=खोटे | true=false
+जिंकणे=हरणे | win=lose
+देणे=घेणे | give=take
+हसणे=रडणे | laugh=cry
+जवळ=दूर | near=far
+लवकर=उशिरा | early=late
+स्वच्छ=घाण/अस्वच्छ | clean=dirty
+ओला=कोरडा | wet=dry
+मऊ=कडक/टणक | soft=hard
+सोपे=अवघड/कठीण | easy=difficult/hard
+मित्र=शत्रू | friend=enemy
+प्रश्न=उत्तर | question=answer
+आनंदी=दुःखी | happy=sad
+रुंद=अरुंद | wide=narrow
+भरलेला=रिकामा | full=empty
+जास्त=कमी | more=less
+पहिला=शेवटचा | first=last
+उजवा=डावा | right=left
+धीट=भित्रा | brave=cowardly
+स्वस्त=महाग | cheap=costly/expensive
+आठवणे=विसरणे | remember=forget
+उगवणे=मावळणे | rise=set
+उघडे=बंद | open=closed
+लहान=मोठा | small=big/large
+गोड=कडू | sweet=bitter
+जिवंत=मृत | alive=dead
+आयात=निर्यात | import=export
+हुशार=मंद | clever=dull
+स्तुती=निंदा | praise=blame
+वाढ=घट | increase=decrease
+जय=पराजय | victory=defeat
+जन्म=मृत्यू | birth=death
+हजर=गैरहजर | present=absent
+खरबरीत=गुळगुळीत | rough=smooth
+धारदार=बोथट | sharp=blunt
+मजबूत=कमकुवत | strong=weak
+उपयोगी=निरुपयोगी | useful=useless
+सजीव=निर्जीव | living=non-living
+नैसर्गिक=कृत्रिम | natural=artificial
+प्राचीन=आधुनिक | ancient=modern
+ग्रामीण=शहरी | rural=urban
+उत्तर दिशा=दक्षिण दिशा | north=south
+पूर्व दिशा=पश्चिम दिशा | east=west
+ओळखीचा=अनोळखी | known=unknown
+शक्य=अशक्य | possible=impossible
+ज्ञान=अज्ञान | knowledge=ignorance
+आशा=निराशा | hope=despair
+न्याय=अन्याय | justice=injustice
+प्रामाणिक=अप्रामाणिक | honest=dishonest
+उभी रेषा=आडवी रेषा | vertical=horizontal
+स्वार्थी=निःस्वार्थी | selfish=selfless
+सुंदर=कुरूप | beautiful=ugly
+चपळ=आळशी | active=lazy
+शहाणा=मूर्ख | wise=foolish
+खोल=उथळ | deep=shallow
+ताजे=शिळे | fresh=stale
+आवश्यक=अनावश्यक | necessary=unnecessary
+सकाळ=संध्याकाळ | morning=evening
+उन्हाळा=हिवाळा | summer=winter
+मालक=नोकर | master=servant
+`],
+    ['part', 'part', 'भाग — ज्याचा तो भाग आहे ती पूर्ण वस्तू|part — the whole it belongs to', 0, `
+#plant
+पाकळी=फूल | petal=flower
+पान=झाड/रोप | leaf=tree/plant
+फांदी=झाड | branch=tree
+बी=फळ | seed=fruit
+#book
+पान=पुस्तक/वही | page=book/notebook
+मुखपृष्ठ=पुस्तक | cover=book
+धडा=पुस्तक | chapter=book
+#lang
+अक्षर=शब्द | letter=word
+शब्द=वाक्य | word=sentence
+वाक्य=परिच्छेद | sentence=paragraph
+#body
+बोट=हात | finger=hand
+ | toe=foot
+पापणी=डोळा | eyelid=eye
+नख=बोट | nail=finger
+#house
+खोली=घर | room=house
+वीट=भिंत | brick=wall
+छत=घर | roof=house
+दार=खोली | door=room
+#vehicle
+इंजिन=रेल्वे/आगगाडी | engine=train
+पेडल=सायकल | pedal=bicycle
+चाक=गाडी/बस/सायकल | wheel=car/bus/bicycle
+#time
+मिनिट=तास | minute=hour
+दिवस=आठवडा | day=week
+महिना=वर्ष | month=year
+सेकंद=मिनिट | second=minute
+आठवडा=महिना | week=month
+वर्ष=शतक | year=century
+#group
+खेळाडू=संघ | player=team
+सैनिक=सैन्य | soldier=army
+विद्यार्थी=वर्ग | student=class
+झाड=जंगल/वन | tree=forest
+राज्य=देश | state=country
+गाव=जिल्हा/तालुका | village=district
+तारा=आकाशगंगा | star=galaxy
+#animal
+पंख=पक्षी | wing=bird
+खूर=घोडा/गाय | hoof=horse/cow
+`],
+    ['capital', 'capital', 'देश — त्याची राजधानी|country — its capital', 0, `
+भारत=नवी दिल्ली | India=New Delhi
+जपान=टोकियो | Japan=Tokyo
+चीन=बीजिंग | China=Beijing
+नेपाळ=काठमांडू | Nepal=Kathmandu
+बांगलादेश=ढाका | Bangladesh=Dhaka
+पाकिस्तान=इस्लामाबाद | Pakistan=Islamabad
+भूतान=थिंफू | Bhutan=Thimphu
+अफगाणिस्तान=काबूल | Afghanistan=Kabul
+फ्रान्स=पॅरिस | France=Paris
+युनायटेड किंगडम=लंडन | United Kingdom=London
+रशिया=मॉस्को | Russia=Moscow
+अमेरिका=वॉशिंग्टन डी.सी. | USA=Washington, D.C.
+जर्मनी=बर्लिन | Germany=Berlin
+इटली=रोम | Italy=Rome
+इजिप्त=कैरो | Egypt=Cairo
+ऑस्ट्रेलिया=कॅनबेरा | Australia=Canberra
+कॅनडा=ओटावा | Canada=Ottawa
+संयुक्त अरब अमिराती=अबू धाबी | UAE=Abu Dhabi
+सौदी अरेबिया=रियाध | Saudi Arabia=Riyadh
+स्पेन=माद्रिद | Spain=Madrid
+थायलंड=बँकॉक | Thailand=Bangkok
+दक्षिण कोरिया=सोल | South Korea=Seoul
+ब्राझील=ब्राझिलिया | Brazil=Brasilia
+केनिया=नैरोबी | Kenya=Nairobi
+इराण=तेहरान | Iran=Tehran
+मालदीव=माले | Maldives=Male
+मलेशिया=क्वालालंपूर | Malaysia=Kuala Lumpur
+अर्जेंटिना=ब्युनोस आयर्स | Argentina=Buenos Aires
+न्यूझीलंड=वेलिंग्टन | New Zealand=Wellington
+नॉर्वे=ओस्लो | Norway=Oslo
+इराक=बगदाद | Iraq=Baghdad
+`],
+    ['scap', 'capital', 'राज्य — त्याची राजधानी|state — its capital', 0, `
+महाराष्ट्र=मुंबई | Maharashtra=Mumbai
+गुजरात=गांधीनगर | Gujarat=Gandhinagar
+कर्नाटक=बंगळुरू | Karnataka=Bengaluru
+तमिळनाडू=चेन्नई | Tamil Nadu=Chennai
+केरळ=तिरुवनंतपुरम | Kerala=Thiruvananthapuram
+पश्चिम बंगाल=कोलकाता | West Bengal=Kolkata
+बिहार=पाटणा | Bihar=Patna
+उत्तर प्रदेश=लखनौ | Uttar Pradesh=Lucknow
+राजस्थान=जयपूर | Rajasthan=Jaipur
+मध्य प्रदेश=भोपाळ | Madhya Pradesh=Bhopal
+ओडिशा=भुवनेश्वर | Odisha=Bhubaneswar
+पंजाब=चंदीगड | Punjab=Chandigarh
+हरियाणा=चंदीगड | Haryana=Chandigarh
+तेलंगणा=हैदराबाद | Telangana=Hyderabad
+आसाम=दिसपूर | Assam=Dispur
+गोवा=पणजी | Goa=Panaji
+हिमाचल प्रदेश=शिमला | Himachal Pradesh=Shimla
+झारखंड=रांची | Jharkhand=Ranchi
+छत्तीसगड=रायपूर | Chhattisgarh=Raipur
+उत्तराखंड=डेहराडून | Uttarakhand=Dehradun
+त्रिपुरा=आगरतळा | Tripura=Agartala
+मेघालय=शिलाँग | Meghalaya=Shillong
+मणिपूर=इंफाळ | Manipur=Imphal
+सिक्कीम=गंगटोक | Sikkim=Gangtok
+नागालँड=कोहिमा | Nagaland=Kohima
+मिझोराम=ऐझॉल | Mizoram=Aizawl
+अरुणाचल प्रदेश=इटानगर | Arunachal Pradesh=Itanagar
+`],
+    ['currency', 'currency', 'देश — त्याचे चलन|country — its currency', 0, `
+भारत=रुपया | India=Rupee
+नेपाळ=रुपया | Nepal=Rupee
+पाकिस्तान=रुपया | Pakistan=Rupee
+जपान=येन | Japan=Yen
+चीन=युआन | China=Yuan
+अमेरिका=डॉलर | USA=Dollar
+कॅनडा=डॉलर | Canada=Dollar
+ऑस्ट्रेलिया=डॉलर | Australia=Dollar
+युनायटेड किंगडम=पाउंड | United Kingdom=Pound
+रशिया=रुबल | Russia=Rouble
+बांगलादेश=टका | Bangladesh=Taka
+फ्रान्स=युरो | France=Euro
+जर्मनी=युरो | Germany=Euro
+इटली=युरो | Italy=Euro
+सौदी अरेबिया=रियाल | Saudi Arabia=Riyal
+संयुक्त अरब अमिराती=दिरहम | UAE=Dirham
+भूतान=न्गुलट्रम | Bhutan=Ngultrum
+दक्षिण कोरिया=वॉन | South Korea=Won
+थायलंड=बाट | Thailand=Baht
+ब्राझील=रिअल | Brazil=Real
+मलेशिया=रिंगिट | Malaysia=Ringgit
+दक्षिण आफ्रिका=रँड | South Africa=Rand
+इंडोनेशिया=रुपिया | Indonesia=Rupiah
+मेक्सिको=पेसो | Mexico=Peso
+स्वित्झर्लंड=फ्रँक | Switzerland=Franc
+`],
+    ['measure', 'measure', 'उपकरण — ते काय मोजते|instrument — what it measures', 0, `
+थर्मामीटर=तापमान | thermometer=temperature
+बॅरोमीटर=हवेचा दाब | barometer=air pressure
+स्पीडोमीटर=वेग | speedometer=speed
+पर्जन्यमापक=पाऊस | rain gauge=rainfall
+तराजू=वजन | weighing balance=weight
+घड्याळ=वेळ | clock=time
+मीटरपट्टी=लांबी | metre scale=length
+ओडोमीटर=अंतर | odometer=distance
+होकायंत्र=दिशा | compass=direction
+अ‍ॅमीटर=विद्युतधारा | ammeter=electric current
+भूकंपमापक=भूकंप | seismograph=earthquake
+आर्द्रतामापक=आर्द्रता | hygrometer=humidity
+वातवेगमापक=वाऱ्याचा वेग | anemometer=wind speed
+कोनमापक=कोन | protractor=angle
+दुग्धमापक=दुधाची शुद्धता | lactometer=purity of milk
+`],
+    ['organ', 'organ', 'अवयव — त्याचे काम|organ — its work', 0, `
+#sense
+डोळा=पाहणे | eye=seeing
+कान=ऐकणे | ear=hearing
+नाक=वास घेणे | nose=smelling
+जीभ=चव घेणे | tongue=tasting
+त्वचा=स्पर्श | skin=touch
+#inside
+हृदय=रक्त पंप करणे | heart=pumping blood
+फुफ्फुसे=श्वसन | lungs=breathing
+जठर=पचन | stomach=digestion
+मूत्रपिंड=रक्त गाळणे | kidneys=cleaning blood
+मेंदू=विचार करणे | brain=thinking
+#move
+पाय=चालणे | legs=walking
+दात=चावणे | teeth=chewing
+हात=पकडणे | hands=holding
+`],
+    ['game', 'game', 'खेळ — त्याचे साहित्य|game — what it is played with', 0, `
+क्रिकेट=बॅट/चेंडू/यष्टी | cricket=bat/ball/stumps
+टेनिस=रॅकेट/चेंडू | tennis=racket/ball
+बॅडमिंटन=फूल/रॅकेट | badminton=shuttlecock/racket
+हॉकी=हॉकी स्टिक/चेंडू | hockey=hockey stick/ball
+गोल्फ=गोल्फ स्टिक/चेंडू | golf=golf club/ball
+बुद्धिबळ=पट/मोहरे | chess=chessboard/chessmen
+कॅरम=स्ट्रायकर/सोंगट्या | carrom=striker/coins
+फुटबॉल=चेंडू | football=ball
+बॉक्सिंग=हातमोजे | boxing=gloves
+तिरंदाजी=धनुष्यबाण | archery=bow and arrow
+नेमबाजी=बंदूक | shooting=rifle/gun
+`],
+    ['cause', 'cause', 'कारण — त्याचा परिणाम|cause — its effect', 1, `
+आग=धूर | fire=smoke
+विनोद=हसू | joke=laughter
+थंडी=कुडकुडणे | cold=shivering
+पेरणी=पीक | sowing=harvest
+अभ्यास=ज्ञान | study=knowledge
+पाऊस=चिखल | rain=mud
+व्यायाम=तंदुरुस्ती | exercise=fitness
+धावणे=दम लागणे | running=breathlessness
+`],
+    ['drive', 'drive', 'चालवणारा — तो चालवतो ते वाहन|operator — what he or she runs', 0, `
+वैमानिक=विमान | pilot=aeroplane
+कप्तान=जहाज | captain=ship
+बसचालक=बस | bus driver=bus
+सायकलस्वार=सायकल | cyclist=bicycle
+घोडेस्वार=घोडा | rider=horse
+अंतराळवीर=अंतराळयान | astronaut=spacecraft
+नावाडी=होडी | boatman=boat
+रिक्षाचालक=रिक्षा | rickshaw driver=rickshaw
+ट्रकचालक=ट्रक | truck driver=truck
+मोटरमन=लोकल रेल्वे | motorman=local train
+`],
+    ['store', 'home', 'वस्तू — ती ठेवण्याची जागा|thing — where it is kept', 0, `
+पैसे=बँक/तिजोरी | money=bank/safe
+धान्य=कोठार | grain=granary
+पुस्तके=ग्रंथालय/कपाट | books=library/bookshelf
+कपडे=कपाट | clothes=wardrobe/cupboard
+पत्र=लिफाफा | letter=envelope
+तलवार=म्यान | sword=sheath
+शाई=दौत | ink=inkpot
+पाणी=धरण/टाकी | water=dam/tank
+प्राणी=प्राणिसंग्रहालय | animals=zoo
+ | arrows=quiver
+`],
+    ['gender', 'gender', 'नर — मादी (पुल्लिंगी — स्त्रीलिंगी)|male — female', 0, `
+राजा=राणी | king=queen
+सिंह=सिंहीण | lion=lioness
+वाघ=वाघीण | tiger=tigress
+घोडा=घोडी | horse=mare
+बैल=गाय | ox=cow
+कोंबडा=कोंबडी | cock=hen
+मोर=लांडोर | peacock=peahen
+मुलगा=मुलगी | boy=girl
+वडील=आई | father=mother
+भाऊ=बहीण | brother=sister
+काका=काकू | uncle=aunt
+आजोबा=आजी | grandfather=grandmother
+नवरा=बायको | husband=wife
+नायक=नायिका | hero=heroine
+शिक्षक=शिक्षिका |
+लेखक=लेखिका |
+मामा=मामी |
+रेडा=म्हैस |
+ | actor=actress
+ | waiter=waitress
+`],
+    ['class', 'class', 'वस्तू — ती कोणत्या गटात येते|item — the group it belongs to', 0, `
+गुलाब=फूल | rose=flower
+आंबा=फळ | mango=fruit
+गाजर=भाजी | carrot=vegetable
+चिमणी=पक्षी | sparrow=bird
+चंद्र=उपग्रह | Moon=satellite
+पृथ्वी=ग्रह | Earth=planet
+सूर्य=तारा | Sun=star
+गंगा=नदी | Ganga=river
+लोखंड=धातू | iron=metal
+गहू=धान्य/तृणधान्य | wheat=cereal/grain
+तूर=डाळ/कडधान्य | pigeon pea=pulse
+तबला=वाद्य | tabla=musical instrument
+बुद्धिबळ=खेळ | chess=game
+सोमवार=वार | Monday=day
+जानेवारी=महिना | January=month
+त्रिकोण=आकृती/आकार | triangle=shape
+मराठी=भाषा | Marathi=language
+हिरवा=रंग | green=colour
+मधमाशी=कीटक | bee=insect
+व्हेल=सस्तन प्राणी | whale=mammal
+बेडूक=उभयचर | frog=amphibian
+साप=सरपटणारा प्राणी | snake=reptile
+उन्हाळा=ऋतू | summer=season
+कावळा=पक्षी | crow=bird
+तांबे=धातू | copper=metal
+कोबी=भाजी | cabbage=vegetable
+सफरचंद=फळ | apple=fruit
+मोगरा=फूल | jasmine=flower
+हिंदी=भाषा | Hindi=language
+बासरी=वाद्य | flute=musical instrument
+कबड्डी=खेळ | kabaddi=game
+मंगळ=ग्रह | Mars=planet
+मार्च=महिना | March=month
+हत्ती=सस्तन प्राणी | elephant=mammal
+सरडा=सरपटणारा प्राणी | lizard=reptile
+लाल=रंग | red=colour
+गुरुवार=वार | Thursday=day
+वर्तुळ=आकृती/आकार | circle=shape
+मैना=पक्षी | myna=bird
+पेरू=फळ | guava=fruit
+`],
+    ['give', 'give', 'स्रोत — त्यापासून मिळणारी वस्तू|source — what we get from it', 0, `
+#animal
+गाय=दूध/शेण | cow=milk
+मधमाशी=मध/मेण | bee=honey/wax
+रेशीम किडा=रेशीम | silkworm=silk
+मेंढी=लोकर | sheep=wool
+कोंबडी=अंडे | hen=egg
+शेळी=दूध | goat=milk
+शिंपला=मोती | oyster=pearl
+#plant
+ऊस=साखर/गूळ | sugarcane=sugar/jaggery
+गहू=पीठ | wheat=flour
+लाकूड=कागद | wood=paper
+रबराचे झाड=रबर | rubber tree=rubber
+कापूस=धागा/कापड | cotton=thread/cloth
+नारळ=खोबरे/नारळाचे तेल | coconut=copra/coconut oil
+शेंगदाणा=तेल | groundnut=oil
+#milk
+दूध=दही/लोणी/तूप/पनीर | milk=curd/butter/cheese/ghee
+लोणी=तूप | butter=ghee
+#earth
+समुद्राचे पाणी=मीठ | sea water=salt
+वाळू=काच | sand=glass
+`],
+    ['use', 'use', 'वस्तू — तिचा उपयोग|object — what it is used for', 0, `
+पेन=लिहिणे | pen=writing
+चाकू=कापणे | knife=cutting
+झाडू=झाडणे | broom=sweeping
+कंगवा=केस विंचरणे | comb=combing hair
+सुई=शिवणे | needle=sewing
+खोडरबर=खोडणे | eraser=rubbing out
+फावडे=खणणे | spade=digging
+पट्टी=रेषा काढणे | ruler=drawing lines
+साबण=धुणे | soap=washing
+चावी=कुलूप उघडणे | key=opening a lock
+छत्री=पावसापासून बचाव | umbrella=keeping off rain
+पंप=हवा भरणे | pump=filling air
+चष्मा=नीट दिसणे | spectacles=seeing clearly
+शिडी=चढणे | ladder=climbing
+कुलूप=बंद करणे | lock=locking
+पलंग=झोपणे | bed=sleeping
+खुर्ची=बसणे | chair=sitting
+कढई=तळणे | wok=frying
+इस्त्री=कपड्यांच्या घड्या बसवणे | iron=pressing clothes
+चाळणी=चाळणे | sieve=sifting
+`],
+    ['unit', 'unit', 'एकक — ते काय मोजते|unit — what it measures', 0, `
+किलोग्रॅम=वस्तुमान/वजन | kilogram=mass/weight
+ग्रॅम=वस्तुमान/वजन | gram=mass/weight
+मीटर=लांबी/अंतर | metre=length/distance
+किलोमीटर=अंतर/लांबी | kilometre=distance/length
+लीटर=धारकता/घनफळ | litre=capacity/volume
+सेकंद=वेळ | second=time
+तास=वेळ | hour=time
+अंश सेल्सिअस=तापमान | degree Celsius=temperature
+चौरस मीटर=क्षेत्रफळ | square metre=area
+`],
+    ['veg', 'veg', 'वनस्पती — आपण खातो तो भाग|plant — the part we eat', 0, `
+गाजर=मूळ | carrot=root
+मुळा=मूळ | radish=root
+रताळे=मूळ | sweet potato=root
+बटाटा=खोड | potato=stem
+ऊस=खोड | sugarcane=stem
+आले=खोड | ginger=stem
+पालक=पान | spinach=leaf
+कोबी=पान | cabbage=leaf
+मेथी=पान | fenugreek=leaf
+फुलकोबी=फूल | cauliflower=flower
+वाटाणा=बी | pea=seed
+हरभरा=बी | chickpea=seed
+`],
+    ['client', 'client', 'व्यक्ती — ज्याच्यासाठी ती काम करते|worker — the person he or she serves', 0, `
+डॉक्टर=रुग्ण | doctor=patient
+शिक्षक=विद्यार्थी | teacher=student
+वकील=अशील | lawyer=client
+दुकानदार=ग्राहक | shopkeeper=customer
+चालक=प्रवासी | driver=passenger
+लेखक=वाचक | author=reader
+प्रशिक्षक=खेळाडू | coach=player
+पुजारी=भक्त | priest=devotee
+`],
+    ['group', 'group', 'वस्तू — त्यांच्या समूहाचे नाव|thing — the word for a group of them', 0, `
+गुरे=कळप | cattle=herd
+हत्ती=कळप | elephants=herd
+मेंढ्या=कळप | sheep=flock/herd
+पक्षी=थवा | birds=flock
+फुले=गुच्छ | flowers=bunch/bouquet
+द्राक्षे=घड | grapes=bunch
+केळी=घड | bananas=bunch
+किल्ल्या=जुडगा | keys=bunch
+लाकडे=मोळी | sticks=bundle
+सैनिक=तुकडी/पलटण | soldiers=army/troop
+जहाजे=ताफा | ships=fleet
+माणसे=गर्दी | people=crowd
+उंट=तांडा | camels=caravan
+मुंग्या=रांग | ants=colony
+ | bees=swarm
+ | wolves=pack
+ | fish=shoal/school
+`],
+    ['invent', 'invent', 'संशोधक — त्याचा शोध|inventor — the invention', 0, `
+ग्रॅहम बेल=टेलिफोन | Graham Bell=telephone
+एडिसन=विजेचा दिवा | Edison=electric bulb
+राईट बंधू=विमान | Wright brothers=aeroplane
+मार्कोनी=रेडिओ | Marconi=radio
+जेम्स वॅट=वाफेचे इंजिन | James Watt=steam engine
+लुई ब्रेल=ब्रेल लिपी | Louis Braille=Braille script
+जॉन लोगी बेअर्ड=दूरदर्शन | John Logie Baird=television
+जॉर्ज स्टीफन्सन=रेल्वे इंजिन | George Stephenson=railway engine
+गुटेनबर्ग=छापखाना | Gutenberg=printing press
+चार्ल्स बॅबेज=संगणक | Charles Babbage=computer
+`],
+    ['fest', 'state', 'सण — तो मोठ्या प्रमाणात साजरा होतो ते राज्य|festival — the state it is best known in', 0, `
+पोंगल=तमिळनाडू | Pongal=Tamil Nadu
+ओणम=केरळ | Onam=Kerala
+बिहू=आसाम | Bihu=Assam
+गुढीपाडवा=महाराष्ट्र | Gudi Padwa=Maharashtra
+लोहडी=पंजाब | Lohri=Punjab
+छठ पूजा=बिहार | Chhath Puja=Bihar
+दुर्गापूजा=पश्चिम बंगाल | Durga Puja=West Bengal
+गणेशोत्सव=महाराष्ट्र | Ganeshotsav=Maharashtra
+हॉर्नबिल महोत्सव=नागालँड | Hornbill Festival=Nagaland
+`],
+    ['dance', 'state', 'नृत्य — ते ज्या राज्याचे आहे|dance — the state it comes from', 0, `
+कथकली=केरळ | Kathakali=Kerala
+भरतनाट्यम=तमिळनाडू | Bharatanatyam=Tamil Nadu
+ओडिसी=ओडिशा | Odissi=Odisha
+मणिपुरी=मणिपूर | Manipuri=Manipur
+लावणी=महाराष्ट्र | Lavani=Maharashtra
+गरबा=गुजरात | Garba=Gujarat
+भांगडा=पंजाब | Bhangra=Punjab
+घूमर=राजस्थान | Ghoomar=Rajasthan
+कुचिपुडी=आंध्र प्रदेश | Kuchipudi=Andhra Pradesh
+सत्रिया=आसाम | Sattriya=Assam
+`],
+    ['monu', 'city', 'स्मारक — ते ज्या शहरात आहे|monument — the city it is in', 0, `
+ताजमहाल=आग्रा | Taj Mahal=Agra
+गेटवे ऑफ इंडिया=मुंबई | Gateway of India=Mumbai
+चारमिनार=हैदराबाद | Charminar=Hyderabad
+कुतुबमिनार=दिल्ली | Qutub Minar=Delhi
+इंडिया गेट=दिल्ली | India Gate=Delhi
+हवा महल=जयपूर | Hawa Mahal=Jaipur
+गोलघुमट=विजापूर | Gol Gumbaz=Vijayapura
+व्हिक्टोरिया मेमोरियल=कोलकाता | Victoria Memorial=Kolkata
+लाल किल्ला=दिल्ली | Red Fort=Delhi
+मीनाक्षी मंदिर=मदुराई | Meenakshi Temple=Madurai
+सुवर्ण मंदिर=अमृतसर | Golden Temple=Amritsar
+`],
+    ['syn', 'syn', 'समानार्थी शब्द|words of the same meaning', 0, `
+सूर्य=रवी/भास्कर/दिनकर |
+चंद्र=शशी/सोम |
+पाणी=जल/नीर |
+घर=सदन/गृह |
+आकाश=गगन/आभाळ |
+डोंगर=पर्वत/गिरी |
+नदी=सरिता |
+कमळ=पंकज |
+डोळा=नयन/नेत्र |
+वारा=पवन/वायू |
+आई=माता/जननी |
+जंगल=वन/रान |
+मित्र=सखा/दोस्त |
+हात=कर/हस्त | 
+पृथ्वी=धरा/वसुंधरा | 
+आग=अग्नी/अनल | 
+फूल=पुष्प/सुमन | 
+राजा=नृप/भूपती | 
+पक्षी=खग/विहग | 
+झाड=वृक्ष/तरू | 
+रात्र=निशा/रजनी | 
+घोडा=अश्व/वारू |
+ | big=large/huge
+ | begin=start
+ | quick=fast
+ | glad=happy
+ | shut=close
+ | gift=present
+ | buy=purchase
+ | end=finish
+ | rich=wealthy
+ | little=small/tiny
+ | look=see/watch
+ | silent=quiet
+| answer=reply
+ | smart=clever
+ | enemy=foe
+ | speak=talk
+ | brave=bold
+ | tired=weary
+`],
+  ];
+  const AN = [], ANBY = {};
+  for (const [rel, fam, name, loose, txt] of AN_SRC) {
+    let dom = ''; ANBY[rel] = { rel, fam, name, loose: !!loose, pairs: [] };
+    for (const line of txt.split('\n').map(s => s.trim()).filter(Boolean)) {
+      if (line[0] === '#') { dom = line.slice(1); continue; }
+      const side = s => { s = (s || '').trim(); if (!s) return null; const [a, b] = s.split('='); const bs = b.split('/').map(x => x.trim()); return { a: a.trim(), b: bs[0], all: bs }; };
+      const [m, e] = line.split('|'); const p = { rel, fam, dom, w: [side(m), side(e)] }; AN.push(p); ANBY[rel].pairs.push(p);
+    }
+  }
+  const LI = () => (S.lang === 'en' ? 1 : 0);
+  const anPairs = rel => ANBY[rel].pairs.filter(p => p.w[LI()]);
+  const anRels = () => Object.values(ANBY).filter(r => anPairs(r.rel).length >= 6);
+  const validB = (rel, a) => new Set(anPairs(rel).filter(p => p.w[LI()].a === a).flatMap(p => p.w[LI()].all));
+  const validA = (rel, b) => new Set(anPairs(rel).filter(p => p.w[LI()].all.includes(b)).map(p => p.w[LI()].a));
+  const otherB = a => AN.filter(p => p.w[LI()] && p.w[LI()].a === a).map(p => p.w[LI()].b);   // a's partners in every relation
+  const relName = r => L2(ANBY[r].name);
+
+  /* CAT: groups of words for "odd one out" and "which belongs to the group". super = a family of groups: an odd word is
+     taken from another family, or from a partner group of the same family (sp: string vs wind instruments, fruits vs
+     vegetables) where the line between the groups is sharp. A word that is in two groups is never used as the odd one
+     against either. cls = the group's own name (for "the class name among its members"). */
+  const CAT_SRC = [
+    ['fruit', 'food', 'फळ|fruit', 'आंबा, केळे, पेरू, सफरचंद, संत्रे, द्राक्षे, चिकू, पपई, डाळिंब, अननस|mango, banana, guava, apple, orange, grapes, chikoo, papaya, pomegranate, pineapple', 'veg'],
+    ['veg', 'food', 'भाजी|vegetable', 'वांगे, भेंडी, कोबी, बटाटा, कांदा, गाजर, मुळा, पालक, दोडका, कारले|brinjal, ladyfinger, cabbage, potato, onion, carrot, radish, spinach, ridge gourd, bitter gourd', 'fruit'],
+    ['grain', 'food', 'तृणधान्य|cereal', 'गहू, तांदूळ, ज्वारी, बाजरी, नाचणी, मका|wheat, rice, jowar, bajra, ragi, maize', 'pulse'],
+    ['pulse', 'food', 'कडधान्य|pulse', 'तूर, मूग, उडीद, हरभरा, मसूर, मटकी|pigeon pea, green gram, black gram, chickpea, lentil, moth bean', 'grain'],
+    ['flower', 'plant', 'फूल|flower', 'गुलाब, मोगरा, कमळ, झेंडू, जास्वंद, सूर्यफूल, शेवंती, चमेली|rose, jasmine, lotus, marigold, hibiscus, sunflower, chrysanthemum, lily', ''],
+    ['tree', 'plant', 'झाड|tree', 'वड, पिंपळ, कडुनिंब, चिंच, साग, बाभूळ|banyan, peepal, neem, tamarind, teak, babool', ''],
+    ['bird', 'animal', 'पक्षी|bird', 'चिमणी, कावळा, पोपट, मोर, कबूतर, घुबड, गरुड, बगळा, कोकिळा, मैना|sparrow, crow, parrot, peacock, pigeon, owl, eagle, heron, cuckoo, myna', 'insect'],
+    ['insect', 'animal', 'कीटक|insect', 'मुंगी, माशी, डास, फुलपाखरू, मधमाशी, झुरळ, नाकतोडा|ant, housefly, mosquito, butterfly, honeybee, cockroach, grasshopper', 'bird'],
+    ['wild', 'animal', 'वन्य प्राणी|wild animal', 'सिंह, वाघ, अस्वल, लांडगा, कोल्हा, जिराफ, गेंडा, झेब्रा|lion, tiger, bear, wolf, fox, giraffe, rhinoceros, zebra', 'pet'],
+    ['pet', 'animal', 'पाळीव प्राणी|domestic animal', 'गाय, म्हैस, शेळी, मेंढी, घोडा, गाढव, कुत्रा, मांजर|cow, buffalo, goat, sheep, horse, donkey, dog, cat', 'wild'],
+    ['reptile', 'animal', 'सरपटणारा प्राणी|reptile', 'साप, सरडा, मगर, पाल, घोरपड|snake, lizard, crocodile, gecko, monitor lizard', ''],
+    ['string', 'music', 'तंतुवाद्य|string instrument', 'सतार, वीणा, व्हायोलिन, गिटार, सारंगी, संतूर|sitar, veena, violin, guitar, sarangi, santoor', 'wind'],
+    ['wind', 'music', 'सुषिरवाद्य (फुंकून वाजवायचे)|wind instrument', 'बासरी, सनई, शंख, तुतारी, पावा|flute, shehnai, conch, trumpet, bugle', 'string'],
+    ['drum', 'music', 'तालवाद्य|percussion instrument', 'तबला, ढोल, मृदंग, डमरू, नगारा|tabla, dhol, mridangam, damru, nagara', ''],
+    ['city', 'place', 'शहर|city', 'मुंबई, पुणे, नागपूर, चेन्नई, कोलकाता, जयपूर, लखनौ, भोपाळ|Mumbai, Pune, Nagpur, Chennai, Kolkata, Jaipur, Lucknow, Bhopal', 'river'],
+    ['river', 'place', 'नदी|river', 'गंगा, गोदावरी, कृष्णा, नर्मदा, यमुना, कावेरी, तापी, ब्रह्मपुत्रा|Ganga, Godavari, Krishna, Narmada, Yamuna, Kaveri, Tapi, Brahmaputra', 'city'],
+    ['mount', 'place', 'पर्वतरांग|mountain range', 'हिमालय, सह्याद्री, सातपुडा, अरवली, विंध्य|Himalaya, Sahyadri, Satpura, Aravalli, Vindhya', ''],
+    ['country', 'place', 'देश|country', 'भारत, नेपाळ, जपान, चीन, फ्रान्स, इजिप्त, कॅनडा, ब्राझील|India, Nepal, Japan, China, France, Egypt, Canada, Brazil', ''],
+    ['planet', 'sky', 'ग्रह|planet', 'बुध, शुक्र, पृथ्वी, मंगळ, गुरू, शनी, युरेनस, नेपच्यून|Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune', ''],
+    ['colour', 'colour', 'रंग|colour', 'लाल, पिवळा, निळा, हिरवा, काळा, पांढरा, जांभळा, नारिंगी|red, yellow, blue, green, black, white, purple, orange', ''],
+    ['sense', 'body', 'ज्ञानेंद्रिय|sense organ', 'डोळा, कान, नाक, जीभ, त्वचा|eye, ear, nose, tongue, skin', 'inner'],
+    ['inner', 'body', 'शरीरातील अवयव|inner organ', 'हृदय, फुफ्फुसे, मूत्रपिंड, यकृत, मेंदू, जठर|heart, lungs, kidneys, liver, brain, stomach', 'sense'],
+    ['study', 'thing', 'शालेय साहित्य|school item', 'पेन, पेन्सिल, खोडरबर, पट्टी, वही, कंपासपेटी|pen, pencil, eraser, ruler, notebook, geometry box', 'kitchen'],
+    ['kitchen', 'thing', 'स्वयंपाकघरातील भांडे|kitchen utensil', 'तवा, कढई, लाटणे, चमचा, ताट, पातेले, कुकर|griddle, wok, rolling pin, spoon, plate, saucepan, pressure cooker', 'study'],
+    ['land', 'vehicle', 'जमिनीवरचे वाहन|land vehicle', 'बस, ट्रक, सायकल, मोटार, रिक्षा, स्कूटर|bus, truck, bicycle, car, rickshaw, scooter', 'water,air'],
+    ['water', 'vehicle', 'पाण्यातील वाहन|water vehicle', 'जहाज, होडी, पाणबुडी, नाव, तराफा|ship, boat, submarine, canoe, raft', 'land,air'],
+    ['air', 'vehicle', 'हवेतील वाहन|air vehicle', 'विमान, हेलिकॉप्टर, रॉकेट, गरम हवेचा फुगा|aeroplane, helicopter, rocket, hot-air balloon', 'land,water'],
+    ['indoor', 'game', 'बैठा खेळ|indoor game', 'बुद्धिबळ, कॅरम, सापशिडी, लुडो|chess, carrom, snakes and ladders, ludo', 'outdoor'],
+    ['outdoor', 'game', 'मैदानी खेळ|outdoor game', 'क्रिकेट, फुटबॉल, हॉकी, कबड्डी, खो-खो, धावणे|cricket, football, hockey, kabaddi, kho-kho, running', 'indoor'],
+    ['shape2', 'shape', 'सपाट आकृती|flat shape', 'त्रिकोण, चौरस, आयत, वर्तुळ, पंचकोन|triangle, square, rectangle, circle, pentagon', 'solid'],
+    ['solid', 'shape', 'घनाकृती|solid shape', 'घन, गोल, शंकू, वृत्तचिती, इष्टिकाचिती|cube, sphere, cone, cylinder, cuboid', 'shape2'],
+    ['metal', 'matter', 'धातू|metal', 'लोखंड, तांबे, सोने, चांदी, ॲल्युमिनियम, जस्त|iron, copper, gold, silver, aluminium, zinc', 'nonmetal'],
+    ['nonmetal', 'matter', 'धातू नसलेले पदार्थ|material that is not a metal', 'लाकूड, प्लास्टिक, काच, कागद, रबर|wood, plastic, glass, paper, rubber', 'metal'],
+    ['day', 'time', 'वार|day of the week', 'सोमवार, मंगळवार, बुधवार, गुरुवार, शुक्रवार, शनिवार, रविवार|Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday', 'month'],
+    ['month', 'time', 'महिना|month', 'जानेवारी, फेब्रुवारी, मार्च, एप्रिल, जून, जुलै, ऑगस्ट, ऑक्टोबर, डिसेंबर|January, February, March, April, June, July, August, October, December', 'day'],
+    ['season', 'time', 'ऋतू|season', 'उन्हाळा, पावसाळा, हिवाळा|summer, monsoon, winter', ''],
+    ['job', 'person', 'व्यवसाय करणारी व्यक्ती|person at work', 'डॉक्टर, शिक्षक, शेतकरी, सुतार, शिंपी, वकील, कुंभार|doctor, teacher, farmer, carpenter, tailor, lawyer, potter', ''],
+    ['relative', 'person', 'नातेवाईक|relative', 'काका, मावशी, आजोबा, आत्या, मामा|uncle, aunt, grandfather, cousin, nephew', ''],
+    ['currency', 'money', 'चलन|currency', 'रुपया, डॉलर, येन, युरो, रुबल, टका|rupee, dollar, yen, euro, rouble, taka', ''],
+    ['unitL', 'unit', 'लांबीचे एकक|unit of length', 'मीटर, सेंटिमीटर, किलोमीटर, मिलिमीटर|metre, centimetre, kilometre, millimetre', 'unitM'],
+    ['unitM', 'unit', 'वस्तुमानाचे एकक|unit of mass', 'ग्रॅम, किलोग्रॅम, क्विंटल, टन, मिलिग्रॅम|gram, kilogram, quintal, tonne, milligram', 'unitL'],
+  ].map(([id, sup, cls, words, sp]) => { const [m, e] = words.split('|'); return { id, sup, cls, sp: sp ? sp.split(',') : [], w: [m.split(',').map(s => s.trim()), e.split(',').map(s => s.trim())] }; });
+  const catOf = w => CAT_SRC.filter(c => c.w[LI()].includes(w)).map(c => c.id);
+
+  // essential part ("which one must X always have?") — [X, the essential part, three things often with X but not needed]
+  const ESS = [
+    ['गिटार|guitar', 'तारा|strings', 'गायक, पेटी, गाणे|singer, case, song'],
+    ['पुस्तक|book', 'पाने|pages', 'चित्रे, खूणपट्टी, रंग|pictures, bookmark, colours'],
+    ['सायकल|bicycle', 'चाके|wheels', 'घंटी, टोपली, दिवा|bell, basket, lamp'],
+    ['झाड|tree', 'मुळे|roots', 'फळे, फुले, घरटे|fruits, flowers, nest'],
+    ['नदी|river', 'पाणी|water', 'होडी, पूल, मंदिर|boat, bridge, temple'],
+    ['खेळ|game', 'नियम|rules', 'पंच, चेंडू, प्रेक्षक|umpire, ball, audience'],
+    ['भाषा|language', 'शब्द|words', 'पुस्तक, पेन, शिक्षक|book, pen, teacher'],
+    ['शर्यत|race', 'स्पर्धक|competitors', 'पदक, प्रेक्षक, शिट्टी|medal, spectators, whistle'],
+    ['बाग|garden', 'झाडे-रोपे|plants', 'कुंपण, बाक, कारंजे|fence, bench, fountain'],
+    ['पत्र|letter', 'मजकूर|message', 'टपाल तिकीट, पाकीट, पोस्टमन|stamp, envelope, postman'],
+    ['वर्तमानपत्र|newspaper', 'बातम्या|news', 'जाहिराती, शब्दकोडे, चित्रे|advertisements, crossword, pictures'],
+    ['संगीत|music', 'स्वर|sound', 'मंच, प्रेक्षक, ध्वनिक्षेपक|stage, audience, loudspeaker'],
+    ['बँक|bank', 'पैसे|money', 'तिजोरी, रखवालदार, एटीएम|locker, guard, ATM'],
+    ['ग्रंथालय|library', 'पुस्तके|books', 'संगणक, खुर्च्या, पंखा|computer, chairs, fan'],
+    ['घर|house', 'भिंती|walls', 'बाग, गॅरेज, गालिचा|garden, garage, carpet'],
+    ['शाळा|school', 'विद्यार्थी|students', 'बस, बाग, उपाहारगृह|bus, garden, canteen'],
+    ['चित्रपट|film', 'कथा|story', 'गाणी, जाहिरात, तिकीटघर|songs, advertisement, ticket window'],
+    ['दवाखाना|clinic', 'डॉक्टर|doctor', 'बाग, लिफ्ट, उपाहारगृह|garden, lift, canteen'],
+  ];
+
+  /* SEQ: things that come in a fixed order (logical order) — [what the order is 'mr|en', the items first → last 'mr, …|en, …'] */
+  const SEQ = [
+    ['बी पेरल्यापासून क्रम|from sowing a seed', 'बी, अंकुर, रोप, झाड, फूल, फळ|seed, sprout, sapling, tree, flower, fruit'],
+    ['फुलपाखराचे जीवनचक्र|life cycle of a butterfly', 'अंडे, अळी, कोष, फुलपाखरू|egg, caterpillar, pupa, butterfly'],
+    ['बेडकाचे जीवनचक्र|life cycle of a frog', 'अंडी, बेडूकमासा, लहान बेडूक, बेडूक|eggs, tadpole, froglet, frog'],
+    ['माणसाच्या आयुष्याचे टप्पे|stages of human life', 'बाळ, मूल, किशोर, तरुण, म्हातारा|baby, child, teenager, adult, old person'],
+    ['वेळेची एकके, लहानापासून मोठ्याकडे|units of time, smallest to biggest', 'सेकंद, मिनिट, तास, दिवस, आठवडा, महिना, वर्ष|second, minute, hour, day, week, month, year'],
+    ['शरीराचे भाग, वरून खाली|parts of the body, top to bottom', 'केस, कपाळ, डोळे, नाक, ओठ, हनुवटी, मान|hair, forehead, eyes, nose, lips, chin, neck'],
+    ['पायाचे भाग, वरून खाली|parts of the leg, top to bottom', 'मांडी, गुडघा, पोटरी, घोटा, टाच|thigh, knee, calf, ankle, heel'],
+    ['जलचक्र|the water cycle', 'समुद्रातील पाणी, बाष्पीभवन, ढग, पाऊस, नदी|sea water, evaporation, clouds, rain, river'],
+    ['प्राणी, लहानापासून मोठ्याकडे|animals, smallest to biggest', 'मुंगी, उंदीर, मांजर, कुत्रा, घोडा, हत्ती|ant, rat, cat, dog, horse, elephant'],
+    ['पक्षी, लहानापासून मोठ्याकडे|birds, smallest to biggest', 'चिमणी, कबूतर, कोंबडी, मोर, शहामृग|sparrow, pigeon, hen, peacock, ostrich'],
+    ['भाषेचे घटक, लहानापासून मोठ्याकडे|parts of language, smallest to biggest', 'अक्षर, शब्द, वाक्य, परिच्छेद, धडा, पुस्तक|letter, word, sentence, paragraph, chapter, book'],
+    ['ठिकाणे, लहानापासून मोठ्याकडे|places, smallest to biggest', 'घर, गाव, तालुका, जिल्हा, राज्य, देश|house, village, taluka, district, state, country'],
+    ['दिवसाचे भाग|parts of the day', 'पहाट, सकाळ, दुपार, संध्याकाळ, रात्र|dawn, morning, afternoon, evening, night'],
+    ['कपडा तयार होण्याचा क्रम|how a shirt is made', 'कापूस, धागा, कापड, शर्ट|cotton, thread, cloth, shirt'],
+    ['पोळी तयार होण्याचा क्रम|how a chapati is made', 'गहू, पीठ, कणीक, पोळी|wheat, flour, dough, chapati'],
+    ['दुधापासून पदार्थ|what we get from milk, in order', 'दूध, दही, लोणी, तूप|milk, curd, butter, ghee'],
+    ['मीठ तयार होण्याचा क्रम|how salt is made', 'समुद्राचे पाणी, आगरात साठवणे, पाण्याची वाफ होणे, मीठ|sea water, storing in salt pans, water evaporates, salt'],
+    ['पत्र पाठवण्याचा क्रम|sending a letter', 'पत्र लिहिणे, पाकिटात घालणे, टपाल पेटीत टाकणे, पोस्टमन पोहोचवतो|write the letter, put it in an envelope, drop it in the post box, the postman delivers it'],
+    ['परीक्षेचा क्रम|an exam, in order', 'अभ्यास, परीक्षा, निकाल, पुढचा वर्ग|study, exam, result, next class'],
+    ['रोगावर उपचार|getting well', 'आजार, डॉक्टरकडे जाणे, तपासणी, औषध, बरे होणे|illness, going to the doctor, check-up, medicine, getting well'],
+    ['घर बांधण्याचा क्रम|building a house', 'नकाशा, पाया, भिंती, छत, रंगकाम|plan, foundation, walls, roof, painting'],
+    ['सकाळची कामे|a morning, in order', 'उठणे, दात घासणे, आंघोळ, न्याहारी, शाळेत जाणे|wake up, brush teeth, bath, breakfast, go to school'],
+    ['चंद्राच्या कला (वाढणाऱ्या)|the growing Moon', 'अमावस्या, चंद्रकोर, अर्धचंद्र, पौर्णिमा|new moon, crescent, half moon, full moon'],
+    ['सूर्यापासून ग्रह|planets from the Sun', 'बुध, शुक्र, पृथ्वी, मंगळ, गुरू, शनी|Mercury, Venus, Earth, Mars, Jupiter, Saturn'],
+    ['संख्या, लहानापासून मोठ्याकडे|numbers in words, smallest to biggest', 'एकक, दशक, शतक, हजार, लाख, कोटी|one, ten, hundred, thousand, lakh, crore'],
+    ['लांबीची एकके, लहानापासून मोठ्याकडे|units of length, smallest to biggest', 'मिलिमीटर, सेंटिमीटर, मीटर, किलोमीटर|millimetre, centimetre, metre, kilometre'],
+    ['शिक्षणाचे टप्पे|stages of education', 'बालवाडी, प्राथमिक शाळा, माध्यमिक शाळा, महाविद्यालय|kindergarten, primary school, secondary school, college'],
+    ['झाडापासून कागद|from tree to paper', 'झाड, लाकूड, लगदा, कागद, वही|tree, wood, pulp, paper, notebook'],
+    ['भाजी शिजवण्याचा क्रम|cooking a vegetable', 'बाजारातून आणणे, धुणे, चिरणे, शिजवणे, वाढणे|buy, wash, cut, cook, serve'],
+    ['पाऊस येण्यापूर्वी|before the rain', 'ऊन, बाष्प, ढग, विजा, पाऊस|sunshine, vapour, clouds, lightning, rain'],
+    ['ऋतूंचा क्रम (महाराष्ट्र, एप्रिलपासून)|seasons in Maharashtra, from April', 'उन्हाळा, पावसाळा, हिवाळा|summer, monsoon, winter'],
+    ['अन्नाचा प्रवास|the path of food', 'तोंड, अन्ननलिका, जठर, लहान आतडे, मोठे आतडे|mouth, food pipe, stomach, small intestine, large intestine'],
+    ['खेळाचा क्रम|a match, in order', 'नाणेफेक, खेळ, निकाल, बक्षीस|toss, play, result, prize'],
+    ['वस्तू बनण्याचा क्रम (लोखंड)|from ore to a tool', 'खनिज, खाण, कारखाना, लोखंड, अवजार|ore, mine, factory, iron, tool'],
+    ['वृक्षाचे भाग, खालून वर|parts of a tree, bottom to top', 'मूळ, खोड, फांदी, पान|root, trunk, branch, leaf'],
+    ['पत्ता, लहानापासून मोठ्याकडे|an address, smallest to biggest', 'घर क्रमांक, गल्ली, शहर, जिल्हा, राज्य|house number, lane, city, district, state'],
+  ].map(([how, items]) => { const [hm, he] = how.split('|'), [m, e] = items.split('|'); return { how: [hm, he], w: [m.split(',').map(s => s.trim()), e.split(',').map(s => s.trim())] }; });
+
+  /* dictionary words. English: plain lower-case words. मराठी: words whose first two letters have no joint letter
+     (जोडाक्षर) and no अनुस्वार, so the वर्णमाला order (अ … ह, then क का कि की कु कू के कै को कौ) is beyond doubt. */
+  const DICT_EN = ('apple ant arrow basket bread bridge butter camel candle carrot chair cloud cotton dance desk diamond eagle earth engine '
+    + 'fable farmer feather garden giant glass honey horse house island ink jelly jungle kettle kite ladder lemon letter mango market '
+    + 'mirror needle nest night ocean orange paper parrot pencil queen quiet rabbit river rocket saddle school silver table tiger tomato '
+    + 'umbrella uncle valley violin water window winter yellow zebra zero banana bottle cabbage dinner doctor eleven pillow pocket teacher '
+    + 'temple ticket picture planet plant cart cash cat card care cap cape carpet bat bag ball band bank bench bell belt').split(/\s+/);
+  const DICT_MR = ('अननस आई इमारत उंदीर एकता ओढा कमळ कागद किल्ला कुंडी केळे कोकिळा खडू खारीक गवत गाजर गुलाब घडा घोडा चमचा चाक चिमणी '
+    + 'चेंडू छत्री जमीन जादू जिराफ झाड झेंडा टपाल टोपी डबा डोळा तबला ताट तीर तुळस दगड दार दिवा दूध धनुष्य नदी नाक निसर्ग नूतन पतंग '
+    + 'पाणी पिसे पुस्तक पेरू पोपट फणस फूल बदक बाग बिया बुरूज बेडूक भाकरी भिंत मका माती मिरची मुलगा मेथी मोर रवा राजा रिमझिम रुमाल '
+    + 'लाकूड लिंबू लोणी वडा वाघ विमान वेल शहर शाळा शिडी सरडा साखर सिंह सुई सूर्य सोने हरीण हात हिरवा होडी').split(/\s+/);
+  // मराठी वर्णमाला order key: vowels, consonants (ळ after ह as in Marathi books), then the vowel sign of each letter
+  const MR_V = 'अआइईउऊऋएऐओऔ', MR_C = 'कखगघङचछजझञटठडढणतथदधनपफबभमयरलवशषसहळ', MR_M = 'ािीुूृेैोौ';
+  const mrKey = w => { const k = []; for (let i = 0; i < w.length; i++) { const ch = w[i], v = MR_V.indexOf(ch), c = MR_C.indexOf(ch);
+      if (v >= 0) { k.push(1 + v, 0); continue; } if (c >= 0) { const m = MR_M.indexOf(w[i + 1]); k.push(20 + c, m >= 0 ? 2 + m : 1); if (m >= 0) i++; continue; }
+      if (ch === 'ं') { k.push(0.5); continue; } k.push(99); }
+    return k; };
+  const cmpKey = (a, b) => { for (let i = 0; i < Math.max(a.length, b.length); i++) { const x = a[i] ?? -1, y = b[i] ?? -1; if (x !== y) return x - y; } return 0; };
+  const dictSort = ws => ws.slice().sort((a, b) => (LI() ? (a < b ? -1 : a > b ? 1 : 0) : cmpKey(mrKey(a), mrKey(b))));
+
+
+  // ── small tools of the Intelligence block ──
+  const AZ = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', pos = c => AZ.indexOf(c) + 1, chr = n => AZ[n - 1];
+  const okL = n => n >= 1 && n <= 26;
+  const ORD = n => (LI() ? `${n}${n % 100 >= 11 && n % 100 <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th'}` : `${n} वे`);
+  const QQ = (mr, en) => LNG(mr, en);
+  const MALE = NAMES.filter((_, i) => i % 2 === 0), FEM = NAMES.filter((_, i) => i % 2 === 1);
+  const take3 = (a, list) => [...new Set(list.filter(x => x != null && x !== '' && String(x) !== String(a)).map(String))];
+  const WORDS_EN = DICT_EN.concat(('arm art bat bee bed big box boy bus cab cap car cat cow cup cut day den dog dot ear egg end eye fan fig fin fox gap gas '
+    + 'gum hat hen hit hot ice jam jar jet key kid lab leg lid lip map mat men mud net nut oak oil owl pan pen pet pig pin pot rat red rod rug '
+    + 'sea sit sky sun tan tea ten tin toe top toy van wax web wet yak zoo acre aunt bake band bird boat bone cake card care cart chin coat '
+    + 'code coin cold corn dark date deer dish door duck dust east face farm fire fish flag four game gate gift goat gold hair hand hero hide '
+    + 'hill home horn idea iron joke kind king lake lamp land lane leaf lion lips list moon name nose note page pain park pear pond race rain '
+    + 'rice ring road rose sail salt sand seat seed ship shoe song star tail tank team tent tide time town tree vase wind wing wolf year '
+    + 'heart earth tiger grape plate trade crane train price print stone heat neat tear tire hire rich chair china crate react cater').split(/\s+/));
+
+  /* ── 1. a6i_anV शाब्दिक सहसंबंध ── */
+  const anStem = (R, rels) => {
+    for (let t = 0; t < 40; t++) {
+      const r = R.pick(rels), P = anPairs(r.rel); if (P.length < 4) continue;
+      const s = R.pick(P), c = R.pick(P), sw = s.w[LI()], cw = c.w[LI()];
+      if (sw.a === cw.a || sw.b === cw.b || validB(r.rel, cw.a).has(sw.b) || validB(r.rel, sw.a).has(cw.b)) continue;
+      return { r, s: sw, c: cw, cp: c };
+    }
+    return null;
+  };
+  // wrong options for c in relation r: c's partners in other relations, then same-relation answers from another group
+  const anWrong = (R, r, cp, also = []) => {
+    const cw = cp.w[LI()], V = validB(r.rel, cw.a), out = [];
+    for (const b of R.shuffle(otherB(cw.a))) if (!V.has(b)) out.push(b);
+    if (!r.loose) for (const p of R.shuffle(anPairs(r.rel))) { const w = p.w[LI()]; if (w.a === cw.a || (cp.dom && p.dom === cp.dom)) continue; if (!w.all.some(x => V.has(x))) out.push(w.b); }
+    for (const b of also) if (!V.has(b)) out.push(b);
+    for (const p of R.shuffle(AN)) { const w = p.w[LI()]; if (w && p.fam !== r.fam && !V.has(w.b)) out.push(w.b); if (out.length > 30) break; }
+    return out.filter(b => b !== cw.a && !V.has(b));
+  };
+  const anSteps = (r, s, c, ans) => [`${LNG('संबंध', 'Relation')}: ${relName(r.rel)}`, `${s.a} → ${s.b}`, `${c.a} → ${ans}`,
+    '⚡ पहिल्या जोडीचे एक छोटे वाक्य करा आणि तेच वाक्य दुसऱ्या जोडीला लावा|⚡ make a short sentence for the first pair and use the same sentence for the second pair'];
+  const GK_REL = ['capital', 'scap', 'currency', 'measure', 'invent', 'dance', 'monu', 'fest', 'organ', 'unit', 'veg', 'give'];
+  K.a6_anWord = ['शाब्दिक सहसंबंध: a : b :: c : ?|Word analogy: a : b :: c : ?', (R) => {
+    const st = anStem(R, anRels().filter(r => !GK_REL.includes(r.rel))); if (!st) return null; const { r, s, c, cp } = st;
+    const W3 = anWrong(R, r, cp, [s.b]);
+    return q4(R, QQ(`खालील सहसंबंध पूर्ण करा:\n${s.a} : ${s.b} :: ${c.a} : ?`, `Complete the analogy:\n${s.a} : ${s.b} :: ${c.a} : ?`), c.b, take3(c.b, W3).slice(0, 6), anSteps(r, s, c, c.b).map(L2)); }, 5];
+  K.a6_anGK = ['सामान्य ज्ञानावरील सहसंबंध (राजधानी, चलन, उपकरण, शोध …)|Analogy on GK pairs (capital, currency, instrument, invention …)', (R) => {
+    const st = anStem(R, anRels().filter(r => GK_REL.includes(r.rel))); if (!st) return null; const { r, s, c, cp } = st;
+    return q4(R, QQ(`जसे ${s.a} : ${s.b}, तसे ${c.a} : ?`, `${s.a} is related to ${s.b} in the same way as ${c.a} is related to ?`), c.b, take3(c.b, anWrong(R, r, cp, [s.b])).slice(0, 6), anSteps(r, s, c, c.b).map(L2)); }, 3];
+  K.a6_anFirst = ['सहसंबंधातील पहिले पद शोधा: ? : b :: c : d|Find the first term: ? : b :: c : d', (R) => {
+    const st = anStem(R, anRels()); if (!st) return null; const { r, s, c } = st; const VA = validA(r.rel, s.b);
+    const W3 = [c.a, ...R.shuffle(anPairs(r.rel)).map(p => p.w[LI()].a), ...R.shuffle(AN).filter(p => p.w[LI()] && p.fam !== r.fam).map(p => p.w[LI()].a)].filter(x => !VA.has(x));
+    return q4(R, QQ(`प्रश्नचिन्हाच्या जागी योग्य शब्द कोणता?\n? : ${s.b} :: ${c.a} : ${c.b}`, `Which word comes in place of the question mark?\n? : ${s.b} :: ${c.a} : ${c.b}`), s.a, take3(s.a, W3).slice(0, 6),
+      [`${LNG('संबंध', 'Relation')}: ${relName(r.rel)}`, `${c.a} → ${c.b}`, `? → ${s.b} ⇒ ${s.a}`, L2('⚡ उजवीकडील जोडी आधी वाचा, तिचा संबंध डावीकडे उलटा लावा|⚡ read the complete pair first, then use its relation backwards on the other pair')]); }, 2];
+  K.a6_anPair = ['समान संबंध असलेली जोडी निवडा|Choose the pair with the same relation', (R) => {
+    const rs = anRels(), r = R.pick(rs), P = R.shuffle(anPairs(r.rel)); if (P.length < 4) return null;
+    const s = P[0].w[LI()], g = P.find(p => p.w[LI()].a !== s.a && p.w[LI()].b !== s.b); if (!g) return null; const gw = g.w[LI()];
+    const rev = P.find(p => p !== P[0] && p !== g && p.w[LI()].a !== s.a)?.w[LI()]; if (!rev) return null;
+    const others = R.shuffle(rs.filter(x => x.fam !== r.fam)).slice(0, 4).map(x => R.pick(anPairs(x.rel)).w[LI()]);
+    const inR = (a, b) => anPairs(r.rel).some(p => p.w[LI()].a === a && p.w[LI()].all.includes(b));
+    const wr = [`${rev.b} : ${rev.a}`, ...others.filter(o => !inR(o.a, o.b)).map(o => `${o.a} : ${o.b}`)].filter(x => !inR(...x.split(' : ')));
+    return q4(R, QQ(`"${s.a} : ${s.b}" या जोडीसारखा संबंध खालीलपैकी कोणत्या जोडीत आहे?`, `Which pair has the same relation as "${s.a} : ${s.b}"?`), `${gw.a} : ${gw.b}`, wr.slice(0, 4),
+      [`${LNG('संबंध', 'Relation')}: ${relName(r.rel)}`, `${gw.a} → ${gw.b} ✓`, `${rev.b} : ${rev.a} — ${LNG('क्रम उलटा', 'the order is reversed')}`, L2('⚡ जोडीचा क्रमही पाहा: "गाय : वासरू" बरोबर, "वासरू : गाय" उलटे|⚡ the order matters too: "cow : calf" fits, "calf : cow" is reversed')]); }, 3];
+  K.a6_anTwo = ['दोन रिकाम्या जागा: a : ? :: ? : d|Two blanks: a : ? :: ? : d', (R) => {
+    const st = anStem(R, anRels()); if (!st) return null; const { r, s, c, cp } = st, VB = validB(r.rel, s.a), sp = anPairs(r.rel).find(p => p.w[LI()].a === s.a);
+    const wb = R.shuffle(anPairs(r.rel)).filter(p => p.w[LI()].a !== s.a && !(sp && sp.dom && p.dom === sp.dom) && !p.w[LI()].all.some(x => VB.has(x))).map(p => p.w[LI()].b).filter(b => b !== s.b).slice(0, 2);
+    const wa = R.shuffle(anPairs(r.rel)).map(p => p.w[LI()].a).filter(a => a !== c.a && !validB(r.rel, a).has(c.b)).slice(0, 2);
+    if (wb.length < 2 || wa.length < 2) return null; void cp;
+    const a = `${s.b}; ${c.a}`, wrong = [`${wb[0]}; ${c.a}`, `${s.b}; ${wa[0]}`, `${wb[1]}; ${wa[1]}`, `${c.a}; ${s.b}`];
+    return q4(R, QQ(`दोन्ही प्रश्नचिन्हांच्या जागी क्रमाने येणारे शब्द निवडा:\n${s.a} : ? :: ? : ${c.b}`, `Choose the words for the two question marks, in order:\n${s.a} : ? :: ? : ${c.b}`), a, wrong,
+      [`${LNG('संबंध', 'Relation')}: ${relName(r.rel)}`, `${s.a} → ${s.b}`, `${c.a} → ${c.b}`, L2('⚡ एक-एक पर्याय भरून दोन्ही जोड्या एकाच वाक्याने वाचून पाहा|⚡ put each option in and read both pairs with one sentence')]); }, 1];
+  K.a6_anRel = ['जोडीतील संबंध ओळखा|Name the relation in a pair', (R) => {
+    const rs = anRels().filter(r => r.rel !== 'syn' || true), r = R.pick(rs), p = R.pick(anPairs(r.rel)).w[LI()];
+    const fits = x => anPairs(x.rel).some(q => q.w[LI()].a === p.a && q.w[LI()].all.includes(p.b));
+    const wr = R.shuffle(Object.values(ANBY).filter(x => x.fam !== r.fam && !fits(x))).map(x => relName(x.rel));
+    return q4(R, QQ(`"${p.a} : ${p.b}" या जोडीतील संबंध कोणता?`, `What is the relation in the pair "${p.a} : ${p.b}"?`), relName(r.rel), wr.slice(0, 5),
+      [`${p.a} → ${p.b}: ${relName(r.rel)}`, L2('⚡ "पहिला शब्द दुसऱ्याचा कोण?" असा प्रश्न स्वतःला विचारा|⚡ ask yourself: what is the first word to the second?')]); }, 2];
+  K.a6_anPart = ['आवश्यक भाग ओळखा (… शिवाय ते असूच शकत नाही)|Find the essential part (it cannot be without it)', (R) => {
+    const [w, e, n] = R.pick(ESS).map(L2), non = n.split(',').map(x => x.trim());
+    const fill = R.shuffle(ESS.filter(x => L2(x[0]) !== w)).flatMap(x => L2(x[2]).split(',').map(y => y.trim())).filter(x => x !== e && !non.includes(x));   // other things' extras: never needed by this one
+    return q4(R, QQ(`"${w}" यात खालीलपैकी कोणती गोष्ट नेहमी असलीच पाहिजे?`, `Which one of these must a ${w} always have?`), e, [...non, ...fill].slice(0, 5),
+      [LNG(`${e} नसेल तर ${w} होऊच शकत नाही`, `without ${e} there is no ${w}`), `${non.join(', ')}: ${LNG('असू शकतात, पण नसले तरी चालते', 'may be there, but are not needed')}`, L2('⚡ प्रत्येक पर्याय काढून पाहा: तो काढला तरी वस्तू उरते का?|⚡ take each option away: is the thing still there?')]); }, 1];
+
+  /* ── 2. a6i_anNL संख्या व अक्षर सहसंबंध ── */
+  const LNR = [['pos', n => n, 'क्रमांक|position'], ['sq', n => n * n, 'क्रमांकाचा वर्ग|square of the position'], ['rev', n => 27 - n, 'उलट क्रमांक (Z = 1)|reverse position (Z = 1)'], ['dbl', n => 2 * n, 'क्रमांकाची दुप्पट|double the position'], ['p1', n => n + 1, 'क्रमांक + 1|position + 1']];
+  K.a6_letNum = ['अक्षर ↔ संख्या सहसंबंध (क्रमांक, वर्ग, उलट क्रमांक, बेरीज)|Letter ↔ number analogy (position, square, reverse, sum)', (R) => {
+    const v = R.ri(0, 2);
+    if (v < 2) { for (let t = 0; t < 30; t++) { const x = R.ri(2, 13), y = R.ri(2, 13); if (x === y) continue; const ru = R.pick(v ? LNR : LNR.slice(0, 3)), b = ru[1](x);
+        if (LNR.filter(z => z[1](x) === b).length !== 1) continue; const a = ru[1](y);
+        return q4(R, QQ(`${chr(x)} : ${b} :: ${chr(y)} : ?`, `${chr(x)} : ${b} :: ${chr(y)} : ?`), String(a), take3(a, [...LNR.map(z => z[1](y)), a + 1, a - 1, y]).slice(0, 5),
+          [`${chr(x)} = ${x} → ${b}: ${L2(ru[2])}`, `${chr(y)} = ${y} → ${a}`, L2('⚡ EJOTY: E 5, J 10, O 15, T 20, Y 25 — क्रमांक पटकन मिळतो|⚡ EJOTY: E 5, J 10, O 15, T 20, Y 25 — positions in a flash')]); } return null; }
+    for (let t = 0; t < 30; t++) { const W1 = R.pick(WORDS_EN.filter(w => w.length === 3)).toUpperCase(), W2 = R.pick(WORDS_EN.filter(w => w.length >= 3 && w.length <= 4)).toUpperCase(); if (W1 === W2) continue;
+      const rev = R.r() < 0.3, f = s => [...s].reduce((a, ch) => a + (rev ? 27 - pos(ch) : pos(ch)), 0), g = s => [...s].reduce((a, ch) => a + (rev ? pos(ch) : 27 - pos(ch)), 0), b = f(W1), a = f(W2);
+      if (g(W1) === b) continue;
+      return q4(R, QQ(`एका नियमाने ${W1} = ${b} असे लिहितात. त्याच नियमाने ${W2} = ?`, `By a rule, ${W1} = ${b}. By the same rule, ${W2} = ?`), String(a), take3(a, [g(W2), a + 1, a - 2, a + W2.length, a + 10]).slice(0, 5),
+        [`${[...W1].map(ch => `${ch} ${rev ? 27 - pos(ch) : pos(ch)}`).join(' + ')} = ${b}`, `${[...W2].map(ch => `${ch} ${rev ? 27 - pos(ch) : pos(ch)}`).join(' + ')} = ${a}`, L2(rev ? '⚡ उलट क्रमांक = 27 − क्रमांक|⚡ reverse position = 27 − position' : '⚡ अक्षरांच्या क्रमांकांची बेरीज|⚡ add the letter positions')]); }
+    return null; }, 3];
+  K.a6_letGroup = ['अक्षरगट सहसंबंध (प्रत्येक अक्षर पुढे / मागे)|Letter-group analogy (each letter moved on / back)', (R) => {
+    for (let t = 0; t < 40; t++) { const n = R.ri(2, 4), sh = R.r() < 0.5 ? Array(n).fill(R.pick([1, 2, 3, 4, -1, -2, 3])) : Array.from({ length: n }, () => R.pick([-2, -1, 1, 2, 3]));
+      const A = Array.from({ length: n }, () => R.ri(1, 26)), C = Array.from({ length: n }, () => R.ri(1, 26));
+      const B = A.map((x, i) => x + sh[i]), D = C.map((x, i) => x + sh[i]); if (![...B, ...D].every(okL) || A.join() === C.join()) continue;
+      const s = a => (a.every(okL) ? a.map(chr).join('') : ''), ans = s(D), wrong = [s(C.map((x, i) => x - sh[i])), s(D.slice().reverse()), s(D.map((x, i) => x + (i === n - 1 ? 1 : 0))), s(D.map((x, i) => x + (i === 0 ? -1 : 0))), s(C)].filter(w => w.length === n && !/undefined/.test(w));
+      return q4(R, QQ(`${s(A)} : ${s(B)} :: ${s(C)} : ?`, `${s(A)} : ${s(B)} :: ${s(C)} : ?`), ans, take3(ans, wrong).slice(0, 5),
+        [`${s(A)} → ${s(B)}: ${sh.map(x => (x > 0 ? '+' : '') + x).join(', ')}`, `${s(C)} → ${ans}`, L2('⚡ प्रत्येक अक्षर किती पुढे गेले ते त्याच्या खाली लिहा|⚡ write under each letter how far it moved')]); }
+    return null; }, 3];
+  const PERM = [['rev', w => [...w].reverse().join(''), 'अक्षरे उलट्या क्रमाने|letters written backwards'], ['fl', w => w.slice(-1) + w.slice(1, -1) + w[0], 'पहिले व शेवटचे अक्षर अदलाबदल|first and last letters swapped'],
+    ['rot', w => w.slice(1) + w[0], 'पहिले अक्षर शेवटी|first letter moved to the end'], ['pair', w => w.replace(/(.)(.)/g, '$2$1'), 'शेजारची अक्षरे जोडीने अदलाबदल|neighbouring letters swapped in pairs'], ['half', w => w.slice(Math.ceil(w.length / 2)) + w.slice(0, Math.ceil(w.length / 2)), 'दोन भागांची अदलाबदल|the two halves swapped']];
+  const distinct = w => new Set(w).size === w.length;
+  K.a6_letRearr = ['अक्षरांची जागा बदलणारा सहसंबंध (STAR : RATS)|Analogy by rearranging letters (STAR : RATS)', (R) => {
+    for (let t = 0; t < 40; t++) { const n = R.pick([4, 4, 5, 6]), ws = WORDS_EN.filter(w => w.length === n && distinct(w)); const W1 = R.pick(ws).toUpperCase(), W2 = R.pick(ws).toUpperCase(); if (W1 === W2) continue;
+      const p = R.pick(PERM), b = p[1](W1); if (PERM.filter(z => z[1](W1) === b).length !== 1 || b === W1) continue;
+      const a = p[1](W2), wrong = PERM.filter(z => z !== p).map(z => z[1](W2)).concat([W2]);
+      return q4(R, QQ(`${W1} : ${b} :: ${W2} : ?`, `${W1} : ${b} :: ${W2} : ?`), a, take3(a, wrong).slice(0, 5), [`${W1} → ${b}: ${L2(p[2])}`, `${W2} → ${a}`, L2('⚡ अक्षरांना 1 2 3 4 … क्रमांक द्या आणि नवा क्रम लिहा|⚡ number the letters 1 2 3 4 … and write the new order')]); }
+    return null; }, 2];
+  K.a6_alnum = ['अक्षर-अंक गट सहसंबंध (C6X : E8V)|Letter-number group analogy (C6X : E8V)', (R) => {
+    for (let t = 0; t < 40; t++) { const k1 = R.pick([1, 2, 3, -1, -2]), k3 = R.pick([1, 2, -1, -2, -3]), op = R.pick(['+', '+', '×']), k2 = op === '×' ? 2 : R.ri(1, 6);
+      const x1 = R.ri(1, 26), n1 = R.ri(2, 9), z1 = R.ri(1, 26), x2 = R.ri(1, 26), n2 = R.ri(2, 9), z2 = R.ri(1, 26), f = n => (op === '×' ? n * 2 : n + k2);
+      if (![x1 + k1, z1 + k3, x2 + k1, z2 + k3].every(okL) || x1 === x2) continue;
+      const s = (x, n, z) => `${chr(x)}${n}${chr(z)}`, ans = s(x2 + k1, f(n2), z2 + k3);
+      return q4(R, QQ(`${s(x1, n1, z1)} : ${s(x1 + k1, f(n1), z1 + k3)} :: ${s(x2, n2, z2)} : ?`, `${s(x1, n1, z1)} : ${s(x1 + k1, f(n1), z1 + k3)} :: ${s(x2, n2, z2)} : ?`), ans,
+        take3(ans, [s(x2 + k1, f(n2) + 1, z2 + k3), s(x2 - k1, f(n2), z2 + k3), s(x2 + k1, f(n2), z2 - k3), s(x2 + k1, n2 + 1, z2 + k3), s(x2, f(n2), z2)].filter(w => !/undefined/.test(w))).slice(0, 5),
+        [`${LNG('पहिले अक्षर', 'first letter')} ${k1 > 0 ? '+' : ''}${k1}, ${LNG('अंक', 'number')} ${op === '×' ? '× 2' : '+ ' + k2}, ${LNG('शेवटचे अक्षर', 'last letter')} ${k3 > 0 ? '+' : ''}${k3}`, ans, L2('⚡ अक्षरे व अंक वेगवेगळे तपासा|⚡ check the letters and the number separately')]); }
+    return null; }, 2];
+  const NR = [['n²', n => n * n], ['n² + 1', n => n * n + 1], ['n² − 1', n => n * n - 1], ['n³', n => n ** 3], ['2n + 1', n => 2 * n + 1], ['3n', n => 3 * n], ['n × (n + 1)', n => n * (n + 1)], ['n³ + 1', n => n ** 3 + 1], ['n² + n + 1', n => n * n + n + 1], ['4n − 1', n => 4 * n - 1], ['n² − n', n => n * n - n], ['n² + 2', n => n * n + 2]];
+  K.a6_numPair = ['संख्यांचा सहसंबंध (5 : 26 :: 8 : ?)|Number analogy (5 : 26 :: 8 : ?)', (R) => {
+    for (let t = 0; t < 40; t++) { const r = R.pick(NR), x = R.ri(3, 11), y = R.ri(2, 12); if (x === y || (r[0].includes('³') && (x > 7 || y > 7))) continue;
+      const b = r[1](x); if (NR.filter(z => z[1](x) === b).length !== 1) continue; const a = r[1](y);
+      return q4(R, QQ(`${x} : ${b} :: ${y} : ?`, `${x} : ${b} :: ${y} : ?`), String(a), take3(a, [...NR.filter(z => z !== r).map(z => z[1](y)), a + 1, a - 1]).slice(0, 6),
+        [`${x} → ${b}: ${r[0].replace(/n/g, x)}`, `${y} → ${r[0].replace(/n/g, y)} = ${a}`, L2('⚡ आधी वर्ग / घन जवळ आहे का ते पाहा (25 → 26, 64 → 63)|⚡ first look for a square or cube nearby (25 → 26, 64 → 63)')]); }
+    return null; }, 3];
+
+  /* ── 3. a6i_odd वर्गीकरण ── */
+  const pickCatOdd = (R) => {
+    for (let t = 0; t < 60; t++) { const X = R.pick(CAT_SRC), xw = X.w[LI()]; if (xw.length < 4) continue;
+      const Ys = CAT_SRC.filter(Y => Y !== X && (Y.sup !== X.sup || X.sp.includes(Y.id))), Y = R.pick(Ys); if (!Y) continue;
+      const three = R.shuffle(xw).slice(0, 3), odd = R.pick(Y.w[LI()]);
+      if (catOf(odd).includes(X.id) || three.some(w => catOf(w).includes(Y.id) || catOf(w).length > 1) || catOf(odd).length > 1) continue;
+      return { X, Y, three, odd };
+    } return null; };
+  const clsOf = C => L2(C.cls);
+  K.a6_oddWord = ['गटात न बसणारा शब्द (फळे, पक्षी, वाद्ये, नद्या …)|Odd word out (fruits, birds, instruments, rivers …)', (R) => {
+    const g = pickCatOdd(R); if (!g) return null; const { X, Y, three, odd } = g;
+    return q4(R, QQ('खालीलपैकी गटात न बसणारा शब्द कोणता?', 'Which word does not belong to the group?') + ` (${R.shuffle([...three, odd]).join(', ')})`, odd, three,
+      [`${three.join(', ')}: ${clsOf(X)}`, `${odd}: ${clsOf(Y)}`, L2('⚡ तीन शब्दांना एकच नाव देता येते का ते पाहा; उरलेला शब्द विजोड|⚡ find one name for three of the words; the one left out is odd')]); }, 4];
+  K.a6_oddClass = ['गटाचे नाव व त्याचे सदस्य (ऋतू: उन्हाळा, हिवाळा …)|The class name among its members (season: summer, winter …)', (R) => {
+    const C = R.pick(CAT_SRC.filter(c => !/[(]/.test(L2(c.cls)) && L2(c.cls).split(' ').length <= 2 && c.w[LI()].length >= 3)), three = R.shuffle(C.w[LI()]).slice(0, 3), cls = clsOf(C);
+    if (three.includes(cls)) return null;
+    return q4(R, QQ('खालील शब्दांपैकी वेगळा शब्द कोणता?', 'Which word is different from the others?') + ` (${R.shuffle([...three, cls]).join(', ')})`, cls, three,
+      [`${three.join(', ')} ${LNG('हे सर्व', 'are all kinds of')} ${cls}${LNG(' आहेत', '')}`, `${cls}: ${LNG('गटाचे नाव, सदस्य नाही', 'the name of the group, not a member')}`, L2('⚡ एक शब्द बाकीच्यांचा "गट" असेल तर तोच वेगळा|⚡ if one word is the group name of the others, it is the odd one')]); }, 2];
+  K.a6_classify = ['दिलेल्या गटात बसणारा शब्द निवडा|Choose the word that belongs to the given group', (R) => {
+    for (let t = 0; t < 30; t++) { const X = R.pick(CAT_SRC.filter(c => c.w[LI()].length >= 4)), xs = R.shuffle(X.w[LI()]), three = xs.slice(0, 3), a = xs[3];
+      if (catOf(a).length > 1) continue;
+      const wr = R.shuffle(CAT_SRC.filter(Y => Y.sup !== X.sup)).map(Y => R.pick(Y.w[LI()])).filter(w => !catOf(w).includes(X.id));
+      return q4(R, QQ(`${three.join(', ')} — हे एका गटात आहेत. याच गटात बसणारा शब्द कोणता?`, `${three.join(', ')} — these are in one group. Which word fits in the same group?`), a, wr.slice(0, 5),
+        [`${three.join(', ')}: ${clsOf(X)}`, `${a}: ${clsOf(X)} ✓`, L2('⚡ आधी गटाला नाव द्या, मग पर्याय तपासा|⚡ name the group first, then test the options')]); }
+    return null; }, 2];
+  K.a6_oddPair = ['विजोड जोडी ओळखा|Find the odd pair', (R) => {
+    const rs = anRels(), r = R.pick(rs), P = R.shuffle(anPairs(r.rel)).filter((p, i, a) => a.findIndex(q => q.w[LI()].a === p.w[LI()].a) === i); if (P.length < 4) return null;
+    const three = P.slice(0, 3).map(p => p.w[LI()]), inR = (rel, a, b) => anPairs(rel).some(p => p.w[LI()].a === a && p.w[LI()].all.includes(b));
+    let odd, why;
+    if (R.r() < 0.35) { const w = P[3].w[LI()]; odd = [w.b, w.a]; why = LNG('क्रम उलटा', 'the order is reversed'); }
+    else { const Y = R.pick(rs.filter(x => x.fam !== r.fam)), w = R.pick(anPairs(Y.rel)).w[LI()]; odd = [w.a, w.b]; why = relName(Y.rel); }
+    if (inR(r.rel, odd[0], odd[1]) || three.some(w => rs.some(x => x.fam !== r.fam && inR(x.rel, w.a, w.b)))) return null;
+    const S2 = x => `${x[0]} : ${x[1]}`;
+    return q4(R, QQ('खालीलपैकी विजोड जोडी कोणती?', 'Which pair is the odd one out?') + ` (${R.shuffle([S2(odd), ...three.map(w => S2([w.a, w.b]))]).join('; ')})`, S2(odd), three.map(w => S2([w.a, w.b])),
+      [`${three.map(w => S2([w.a, w.b])).join(', ')}: ${relName(r.rel)}`, `${S2(odd)}: ${why}`, L2('⚡ प्रत्येक जोडीचे एकच वाक्य करा; जिला ते वाक्य लागत नाही ती विजोड|⚡ say one sentence for every pair; the pair it does not fit is odd')]); }, 3];
+  K.a6_oddMatch = ['चुकीची जुळलेली जोडी ओळखा (देश–राजधानी, उपकरण–मापन …)|Find the wrongly matched pair (country–capital, instrument–measure …)', (R) => {
+    const r = ANBY[R.pick(GK_REL)], P = R.shuffle(anPairs(r.rel)).filter((p, i, a) => a.findIndex(q => q.w[LI()].a === p.w[LI()].a) === i); if (P.length < 5) return null;
+    const three = P.slice(0, 3).map(p => p.w[LI()]), x = P[3].w[LI()], wb = P.slice(4).map(p => p.w[LI()].b).find(b => !validB(r.rel, x.a).has(b)); if (!wb) return null;
+    const S2 = (a, b) => `${a} — ${b}`;
+    return q4(R, QQ(`खालीलपैकी कोणती जोडी चुकीची जुळली आहे? (${relName(r.rel)})`, `Which pair is NOT correctly matched? (${relName(r.rel)})`) + `
+${R.shuffle([S2(x.a, wb), ...three.map(w => S2(w.a, w.b))]).join('; ')}`, S2(x.a, wb), three.map(w => S2(w.a, w.b)),
+      [...three.map(w => `${S2(w.a, w.b)} ✓`), `${x.a} — ${x.b} ${LNG('हवे', 'is right')}; ${wb} ✗`, L2('⚡ खात्रीच्या जोड्या आधी खोडा|⚡ strike out the pairs you are sure of first')]); }, 2];
+  const NPROP = [['prime', isP, 'मूळ संख्या|prime'], ['sq', n => Number.isInteger(Math.sqrt(n)), 'पूर्ण वर्ग|perfect square'], ['cube', n => Number.isInteger(Math.round(Math.cbrt(n))) && Math.round(Math.cbrt(n)) ** 3 === n, 'पूर्ण घन|perfect cube'],
+    ['even', n => n % 2 === 0, 'सम संख्या|even'], ['m3', n => n % 3 === 0, '3 ची पट|multiple of 3'], ['m4', n => n % 4 === 0, '4 ची पट|multiple of 4'], ['m5', n => n % 5 === 0, '5 ची पट|multiple of 5'], ['m7', n => n % 7 === 0, '7 ची पट|multiple of 7'],
+    ['m11', n => n % 11 === 0, '11 ची पट|multiple of 11'], ['m9', n => n % 9 === 0, '9 ची पट|multiple of 9'], ['d3', n => n >= 100, 'तीन अंकी|three-digit']];
+  K.a6_oddNum = ['विजोड संख्या (मूळ, वर्ग, घन, पट)|Odd number out (prime, square, cube, multiple)', (R) => {
+    for (let t = 0; t < 80; t++) { const p = R.pick(NPROP.filter(z => z[0] !== 'd3' && z[0] !== 'even')), pool = []; for (let n = 10; n < 200; n++) pool.push(n);
+      const yes = R.shuffle(pool.filter(p[1])).slice(0, 3), no = R.pick(pool.filter(n => !p[1](n))); if (yes.length < 3) continue; const all = [...yes, no];
+      const singles = NPROP.map(q => { const h = all.filter(q[1]); return h.length === 1 ? h[0] : h.length === 3 ? all.find(n => !q[1](n)) : null; }).filter(x => x != null);
+      if (singles.some(x => x !== no)) continue;
+      return q4(R, QQ('खालीलपैकी विजोड संख्या कोणती?', 'Which number is the odd one out?') + ` ${R.shuffle(all).join(', ')}`, String(no), yes.map(String),
+        [`${yes.join(', ')}: ${L2(p[2])}`, `${no}: ${LNG('हा गुणधर्म नाही', 'does not have it')}`, L2('⚡ वर्ग (11² = 121 …), मूळ संख्या व 11 च्या पटी (121, 132, 143 …) पाठ ठेवा|⚡ keep squares (11² = 121 …), primes and multiples of 11 (121, 132, 143 …) by heart')]); }
+    return null; }, 3];
+  const LPAT = [[1, 1], [2, 2], [1, 2], [2, 1], [3, 3], [2, 3], [1, 3], [3, 1]];
+  K.a6_oddLetter = ['विजोड अक्षरगट|Odd letter group out', (R) => {
+    for (let t = 0; t < 40; t++) { const [p, q] = R.shuffle(LPAT).slice(0, 2), mk = d => { const s = R.ri(1, 26 - d[0] - d[1]); return chr(s) + chr(s + d[0]) + chr(s + d[0] + d[1]); };
+      const three = [mk(p), mk(p), mk(p)], odd = mk(q); if (new Set([...three, odd]).size !== 4) continue;
+      return q4(R, QQ('खालीलपैकी विजोड अक्षरगट कोणता?', 'Which letter group is the odd one out?') + ` ${R.shuffle([...three, odd]).join(', ')}`, odd, three,
+        [`${three.join(', ')}: +${p[0]}, +${p[1]}`, `${odd}: +${q[0]}, +${q[1]}`, L2('⚡ प्रत्येक गटात अक्षरांमधील अंतर मोजा (किती अक्षरे सोडली)|⚡ count the gaps between the letters in each group')]); }
+    return null; }, 2];
+
+  /* ── 4. a6i_ser मालिका ── */
+  const NSER = [
+    ['+d', R => { const a = R.ri(2, 30), d = R.ri(3, 15); return { t: k => a + k * d, how: `+${d}` }; }],
+    ['−d', R => { const a = R.ri(80, 150), d = R.ri(4, 13); return { t: k => a - k * d, how: `−${d}` }; }],
+    ['×2', R => { const a = R.ri(2, 7); return { t: k => a * 2 ** k, how: '× 2' }; }],
+    ['×3', R => { const a = R.ri(1, 4); return { t: k => a * 3 ** k, how: '× 3' }; }],
+    ['÷2', R => { const a = R.ri(3, 9) * 64; return { t: k => a / 2 ** k, how: '÷ 2' }; }],
+    ['×2+c', R => { const a = R.ri(1, 6), c = R.pick([1, 2, -1, 3]); const f = k => (k ? 2 * f(k - 1) + c : a); return { t: f, how: `× 2 ${c > 0 ? '+' : '−'} ${Math.abs(c)}` }; }],
+    ['×3+1', R => { const a = R.ri(1, 3); const f = k => (k ? 3 * f(k - 1) + 1 : a); return { t: f, how: '× 3 + 1' }; }],
+    ['+1,+2,+3', R => { const a = R.ri(1, 20), s = R.ri(1, 3), st = R.pick([1, 2]); const f = k => (k ? f(k - 1) + s + (k - 1) * st : a); return { t: f, how: `+${s}, +${s + st}, +${s + 2 * st} …` }; }],
+    ['n²', R => { const s = R.ri(1, 6), c = R.pick([0, 1, -1, 2]); return { t: k => (s + k) ** 2 + c, how: c ? `n² ${c > 0 ? '+' : '−'} ${Math.abs(c)}` : 'n²' }; }],
+    ['n³', R => { const s = R.ri(1, 3); return { t: k => (s + k) ** 3, how: 'n³' }; }],
+    ['alt', R => { const a = R.ri(5, 30), d1 = R.ri(3, 9), d2 = R.ri(1, 5); return { t: k => a + Math.ceil(k / 2) * d1 - Math.floor(k / 2) * d2, how: `+${d1}, −${d2}` }; }],
+    ['×+', R => { const a = R.ri(1, 5), m = 2, d = R.ri(1, 4); const f = k => (k ? (k % 2 ? f(k - 1) * m : f(k - 1) + d) : a); return { t: f, how: `× ${m}, + ${d}` }; }],
+    ['prime', R => { const s = R.ri(0, 6); return { t: k => PR[s + k], how: LNG('क्रमाने मूळ संख्या', 'prime numbers in order') }; }],
+  ];
+  const serQ = (R, miss) => {
+    for (let t = 0; t < 40; t++) { const [id, mk] = R.pick(NSER), s = mk(R), n = 6, T = Array.from({ length: n }, (_, k) => s.t(k)); if (T.some(x => !Number.isInteger(x) || x < 0 || x > 999)) continue;
+      const at = miss ? R.ri(1, n - 2) : n - 1, a = T[at], show = T.map((x, i) => (i === at ? '?' : x)).slice(0, miss ? n : n - 1).concat(miss ? [] : ['?']);
+      const d = T[n - 2] - T[n - 3], wrong = [a + 1, a - 1, a + 2, T[at - 1] + d, a + (T[1] - T[0]), a * 2 - T[at - 1]].filter(x => x > 0);
+      return q4(R, miss ? QQ(`मालिकेतील प्रश्नचिन्हाच्या जागी येणारी संख्या कोणती? ${show.join(', ')}`, `Which number comes in place of the question mark? ${show.join(', ')}`) : QQ(`मालिकेतील पुढील संख्या कोणती? ${show.join(', ')}`, `Which number comes next in the series? ${show.join(', ')}`),
+        String(a), take3(a, wrong).slice(0, 5), [`${LNG('नियम', 'Rule')}: ${s.how}`, T.join(', '), L2('⚡ आधी फरक काढा; फरक वाढत असेल तर फरकांचा फरक, नाही तर गुणाकार (× 2, × 3) तपासा|⚡ first find the gaps; if the gaps grow, look at the gaps of the gaps, else try × 2, × 3')]); }
+    return null; };
+  K.a6_numSer = ['संख्यामालिका: पुढील पद (+, ×, × 2 + 1, वर्ग, आलटून-पालटून)|Number series: next term (+, ×, × 2 + 1, squares, alternate)', R => serQ(R, false), 5];
+  K.a6_numMiss = ['संख्यामालिका: मधले गाळलेले पद|Number series: the missing middle term', R => serQ(R, true), 2];
+  K.a6_letSer = ['अक्षरमालिका: पुढील अक्षर|Letter series: the next letter', (R) => {
+    for (let t = 0; t < 40; t++) { const v = R.ri(0, 3), a = R.ri(1, 26); let P;
+      if (v === 0) { const d = R.pick([2, 3, 4, 5, -2, -3]); P = Array.from({ length: 6 }, (_, k) => a + k * d); }
+      else if (v === 1) { const s = R.ri(1, 2); P = [a]; for (let k = 1; k < 6; k++) P.push(P[k - 1] + s + k - 1); }
+      else if (v === 2) { const d1 = R.ri(2, 4), d2 = R.ri(1, d1 - 1); P = [a]; for (let k = 1; k < 7; k++) P.push(P[k - 1] + (k % 2 ? d1 : -d2)); }
+      else { const d = R.pick([-1, -2]), s = R.ri(1, 2); P = [a]; for (let k = 1; k < 6; k++) P.push(P[k - 1] + d * (s + k - 1)); }
+      if (!P.every(okL)) continue; const T = P.map(chr), ans = T[T.length - 1], last = P[P.length - 1];
+      return q4(R, QQ(`अक्षरमालिकेतील पुढील अक्षर कोणते? ${T.slice(0, -1).join(', ')}, ?`, `Which letter comes next in the series? ${T.slice(0, -1).join(', ')}, ?`), ans, take3(ans, [last + 1, last - 1, last + 2, last - 2].filter(okL).map(chr)).slice(0, 5),
+        [P.slice(0, -1).map((x, i) => `${T[i]} ${x}`).join(', '), `${LNG('फरक', 'gaps')}: ${P.slice(1).map((x, i) => (x - P[i] > 0 ? '+' : '') + (x - P[i])).join(', ')}`, `→ ${ans} (${last})`, L2('⚡ अक्षरांना क्रमांक द्या, मग ती संख्यामालिकाच होते|⚡ turn the letters into numbers; then it is a number series')]); }
+    return null; }, 3];
+  K.a6_grpSer = ['अक्षरगट मालिका (ADG, BEH, CFI …)|Letter-group series (ADG, BEH, CFI …)', (R) => {
+    for (let t = 0; t < 40; t++) { const n = R.ri(2, 4), inner = Array.from({ length: n - 1 }, () => R.pick([0, 1, 2, 3])), step = R.pick([1, 2, 3, 4, -1]), a = R.ri(1, 20);
+      const grp = s => { const g = [s]; inner.forEach(d => g.push(g[g.length - 1] + d)); return g; }, G5 = Array.from({ length: 5 }, (_, k) => grp(a + k * step));
+      if (!G5.flat().every(okL)) continue; const s = g => g.map(chr).join(''), ans = s(G5[4]), x = G5[4];
+      const wrong = [s(x.map((v, i) => v + (i === n - 1 ? 1 : 0))), s(x.map((v, i) => v + (i === 0 ? 1 : 0))), s(x.slice().reverse()), s(grp(a + 5 * step)), s(x.map(v => v + 1))].filter(w => w.length === n);
+      return q4(R, QQ(`मालिकेतील पुढील अक्षरगट कोणता? ${G5.slice(0, 4).map(s).join(', ')}, ?`, `Which letter group comes next? ${G5.slice(0, 4).map(s).join(', ')}, ?`), ans, take3(ans, wrong).slice(0, 5),
+        [`${LNG('प्रत्येक गटाचे पहिले अक्षर', 'first letter of each group')}: ${step > 0 ? '+' : ''}${step}`, `${LNG('गटातील अंतर', 'gaps inside a group')}: ${inner.join(', ')}`, `→ ${ans}`, L2('⚡ सर्व गटांची पहिली अक्षरे एका ओळीत, दुसरी दुसऱ्या ओळीत लिहा|⚡ write all first letters in one line and all second letters in another')]); }
+    return null; }, 3];
+  // gap series: the completion must be the only one for every repeating length 2–6
+  const gapFills = (s) => { const out = new Set();
+    for (let l = 2; l <= 6; l++) { const u = Array(l).fill(null); let ok = true;
+      for (let i = 0; i < s.length && ok; i++) if (s[i] !== '_') { const r = i % l; if (u[r] && u[r] !== s[i]) ok = false; else u[r] = s[i]; }
+      if (!ok) continue; if (u.some(x => !x)) { out.add('*'); continue; } out.add([...s].map((c, i) => (c === '_' ? u[i % l] : '')).join('')); }
+    return out; };
+  K.a6_gapSer = ['रिकाम्या जागांची अक्षरमालिका (a_bb_ab_ …)|Letter series with gaps (a_bb_ab_ …)', (R) => {
+    for (let t = 0; t < 60; t++) { const l = R.ri(3, 5), al = R.pick(['abc', 'abc', 'mnp', 'xyz', 'pqr']), u = Array.from({ length: l }, () => al[R.ri(0, 2)]).join(''); if (new Set(u).size < 2) continue;
+      const full = u.repeat(Math.ceil(14 / l)).slice(0, l * Math.ceil(13 / l)), k = R.ri(4, 5), holes = R.shuffle([...Array(full.length).keys()]).slice(0, k).sort((x, y) => x - y), s = [...full].map((c, i) => (holes.includes(i) ? '_' : c)).join('');
+      const f = gapFills(s); if (f.size !== 1 || f.has('*')) continue; const ans = holes.map(i => full[i]).join(''), sh = x => x.split('').join(' ');
+      const wrong = [...new Set(Array.from({ length: 12 }, () => R.shuffle([...ans]).join('')).concat([[...ans].reverse().join(''), ans.replace(/./, c => (c === al[0] ? al[1] : al[0]))]))].map(sh);
+      return q4(R, QQ(`मालिकेतील रिकाम्या जागी क्रमाने येणारी अक्षरे कोणती?\n${s.replace(/_/g, ' _ ')}`, `Which letters fill the blanks in order?\n${s.replace(/_/g, ' _ ')}`), sh(ans), take3(sh(ans), wrong).slice(0, 5),
+        [`${LNG('पुन्हा पुन्हा येणारा भाग', 'the repeating part')}: ${u}`, `${full.match(new RegExp(`.{1,${l}}`, 'g')).join(' / ')}`, `→ ${sh(ans)}`, L2('⚡ मालिकेला समान लांबीच्या तुकड्यांत तोडा (3, 4, 5 अक्षरे)|⚡ cut the series into pieces of equal length (3, 4 or 5 letters)')]); }
+    return null; }, 3];
+  K.a6_repSer = ['पुन्हा येणारा आकृतिबंध: n वे पद (A B C A B C …, 1 2 2 3 3 3 …)|Repeating pattern: the nth term (A B C A B C …, 1 2 2 3 3 3 …)', (R) => {
+    if (R.r() < 0.5) { const u = R.pick(['ABC', 'ABCD', 'PQRS', 'XYZ', 'ABCDE', 'MNO']), n = R.ri(20, 99), a = u[(n - 1) % u.length];
+      return q4(R, QQ(`${u.split('').join(' ')} ${u.split('').join(' ')} … अशी मालिका पुढे चालू आहे. तिचे ${n} वे अक्षर कोणते?`, `The series ${u.split('').join(' ')} ${u.split('').join(' ')} … goes on. Which is its ${ORD(n)} letter?`), a, u.split('').concat(['Z', 'A']).filter(x => x !== a).slice(0, 5),
+        [`${LNG('एका फेरीत', 'one round has')} ${u.length} ${LNG('अक्षरे', 'letters')}`, `${n} ÷ ${u.length} → ${LNG('बाकी', 'remainder')} ${n % u.length || u.length}`, `→ ${a}`, L2('⚡ n ला फेरीच्या लांबीने भागा; बाकी = फेरीतील जागा (बाकी 0 = शेवटचे)|⚡ divide n by the length of a round; the remainder is the place in the round (0 = the last)')]); }
+    const n = R.ri(15, 60); let s = 0, k = 0; while (s < n) { k++; s += k; }
+    return q4(R, QQ(`1, 2, 2, 3, 3, 3, 4, 4, 4, 4, … या मालिकेत ${n} वे पद कोणते?`, `In the series 1, 2, 2, 3, 3, 3, 4, 4, 4, 4, …, which is the ${ORD(n)} term?`), String(k), [k - 1, k + 1, k + 2, k - 2].filter(x => x > 0).map(String),
+      [`1 ${LNG('ते', 'to')} k ${LNG('पर्यंत पदे', 'take')} = 1 + 2 + … + k`, `1 + … + ${k - 1} = ${s - k} < ${n} ≤ ${s} = 1 + … + ${k}`, `→ ${k}`, L2('⚡ 1+2+…+k = k(k+1)/2|⚡ 1+2+…+k = k(k+1)/2')]); }, 2];
+  K.a6_alnumSer = ['अक्षर-अंक मालिका (A1, C3, E5 …)|Letter-number series (A1, C3, E5 …)', (R) => {
+    for (let t = 0; t < 40; t++) { const a = R.ri(1, 10), d = R.pick([1, 2, 3]), n0 = R.ri(1, 9), m = R.pick(['+', '+', '×']), dn = m === '×' ? 2 : R.ri(1, 5), first = R.r() < 0.5;
+      const N = k => (m === '×' ? n0 * 2 ** k : n0 + k * dn), L = k => a + k * d, s = k => (first ? `${chr(L(k))}${N(k)}` : `${N(k)}${chr(L(k))}`); if (!okL(L(4)) || N(4) > 200) continue;
+      const ans = s(4), wr = [first ? `${chr(L(4) + 1)}${N(4)}` : `${N(4)}${chr(L(4) + 1)}`, first ? `${chr(L(4))}${N(4) + 1}` : `${N(4) + 1}${chr(L(4))}`, first ? `${chr(L(3))}${N(4)}` : `${N(4)}${chr(L(3))}`, first ? `${chr(L(4))}${N(3)}` : `${N(3)}${chr(L(4))}`];
+      return q4(R, QQ(`मालिकेतील पुढील पद कोणते? ${[0, 1, 2, 3].map(s).join(', ')}, ?`, `Which term comes next? ${[0, 1, 2, 3].map(s).join(', ')}, ?`), ans, take3(ans, wr),
+        [`${LNG('अक्षरे', 'letters')}: +${d}`, `${LNG('अंक', 'numbers')}: ${m === '×' ? '× 2' : '+' + dn}`, `→ ${ans}`, L2('⚡ अक्षरांची एक व अंकांची एक, अशा दोन मालिका वेगळ्या सोडवा|⚡ solve the letters and the numbers as two separate series')]); }
+    return null; }, 2];
+
+  /* ── 5. a6i_code सांकेतिक भाषा ── */
+  const sh = (w, f) => { if (!w) return null; const o = [...w].map((c, i) => chr(pos(c) + f(i))); return o.includes(undefined) ? null : o.join(''); };
+  const codeWords = (R, n) => R.shuffle(WORDS_EN.filter(w => (!n || w.length === n) && w.length >= 3 && w.length <= 6)).map(w => w.toUpperCase());
+  K.a6_shiftCode = ['अक्षरे पुढे-मागे सरकवून सांकेतिक लिपी|Coding by moving letters on or back', (R) => {
+    for (let t = 0; t < 40; t++) { const v = R.ri(0, 2), k = R.pick([1, 2, 3, -1, -2]), f = v === 0 ? () => k : v === 1 ? i => (i % 2 ? -1 : 1) : i => i + 1;
+      const n = R.ri(4, 5), [W1, W2] = codeWords(R, v ? n : 0); if (!W1 || !W2 || W1 === W2) continue; const C1 = sh(W1, f), C2 = sh(W2, f); if (!C1 || !C2) continue;
+      const dec = R.r() < 0.3, how = v === 0 ? `${k > 0 ? '+' : ''}${k}` : v === 1 ? '+1, −1, +1, −1 …' : '+1, +2, +3 …';
+      const wr = dec ? [sh(W2, () => 1), sh(W2, () => -1), [...W2].reverse().join(''), C2] : [sh(W2, i => -f(i)), sh(W2, i => f(i) + 1), [...C2].reverse().join(''), sh(W2, () => (v === 0 ? k + 1 : 1))];
+      return q4(R, dec ? QQ(`एका सांकेतिक भाषेत ${W1} हा शब्द ${C1} असा लिहितात. तर ${C2} हा कोणत्या शब्दाचा सांकेतिक शब्द आहे?`, `In a code language ${W1} is written as ${C1}. Which word is written as ${C2}?`) : QQ(`एका सांकेतिक भाषेत ${W1} हा शब्द ${C1} असा लिहितात. तर ${W2} कसा लिहाल?`, `In a code language ${W1} is written as ${C1}. How will ${W2} be written?`),
+        dec ? W2 : C2, take3(dec ? W2 : C2, wr.filter(Boolean)).slice(0, 5), [`${W1} → ${C1}: ${how}`, dec ? `${C2} → ${LNG('उलटे', 'backwards')} → ${W2}` : `${W2} → ${C2}`, L2('⚡ अक्षरे एकाखाली एक लिहा आणि प्रत्येक अक्षराचा बदल वर लिहा|⚡ write the letters one under another and mark each change above')]); }
+    return null; }, 3];
+  K.a6_revCode = ['उलट्या क्रमाची सांकेतिक लिपी (उलटे + पुढे)|Coding by reversing (backwards, and moved on)', (R) => {
+    for (let t = 0; t < 40; t++) { const k = R.pick([0, 1, 1, 2, -1]), [W1, W2] = codeWords(R); if (!W1 || W1 === W2) continue; const f = w => sh([...w].reverse().join(''), () => k), C1 = f(W1), C2 = f(W2); if (!C1 || !C2) continue;
+      const d = [...W1].map((c, i) => pos(C1[i]) - pos(c)); if (new Set(d).size < 3) continue;
+      const wr = [[...W2].reverse().join(''), sh(W2, () => k || 1), sh([...W2].reverse().join(''), () => k + 1), sh(W2, () => k + 1)];
+      return q4(R, QQ(`एका सांकेतिक भाषेत ${W1} = ${C1}. तर त्याच भाषेत ${W2} = ?`, `In a code language ${W1} = ${C1}. In the same code, ${W2} = ?`), C2, take3(C2, wr.filter(Boolean)).slice(0, 5),
+        [`${W1} → ${LNG('उलटा', 'backwards')} ${[...W1].reverse().join('')}${k ? ` → ${k > 0 ? '+' : ''}${k} → ${C1}` : ''}`, `${W2} → ${[...W2].reverse().join('')}${k ? ` → ${C2}` : ''}`, L2('⚡ सांकेतिक शब्द उलटा वाचून पाहा — मूळ शब्दाची अक्षरे दिसतात का?|⚡ read the code backwards — can you see the word in it?')]); }
+    return null; }, 2];
+  const PERMC = [['swapEnds', w => w.slice(-1) + w.slice(1, -1) + w[0]], ['pairs', w => w.replace(/(.)(.)/g, '$2$1')], ['rotL', w => w.slice(1) + w[0]], ['rotR', w => w.slice(-1) + w.slice(0, -1)], ['halves', w => w.slice(Math.floor(w.length / 2)) + w.slice(0, Math.floor(w.length / 2))]];
+  K.a6_swapCode = ['अक्षरांची जागा बदलणारी सांकेतिक लिपी|Coding by changing the places of letters', (R) => {
+    for (let t = 0; t < 40; t++) { const n = R.pick([4, 5, 6]), ws = codeWords(R, n).filter(w => distinct(w)), [W1, W2] = ws; if (!W2) continue; const p = R.pick(PERMC), C1 = p[1](W1);
+      if (PERMC.filter(z => z[1](W1) === C1).length !== 1 || C1 === W1) continue; const C2 = p[1](W2);
+      return q4(R, QQ(`एका सांकेतिक भाषेत ${W1} हा शब्द ${C1} असा लिहितात. त्याच नियमाने ${W2} कसा लिहाल?`, `In a code ${W1} is written as ${C1}. By the same rule, how is ${W2} written?`), C2, take3(C2, PERMC.filter(z => z !== p).map(z => z[1](W2)).concat([[...W2].reverse().join('')])).slice(0, 5),
+        [`${W1}: ${[...W1].map((c, i) => `${i + 1}${c}`).join(' ')}`, `${C1}: ${[...C1].map(c => W1.indexOf(c) + 1).join(' ')}`, `${W2} → ${C2}`, L2('⚡ अक्षरे तीच, जागा बदलल्या — जागांचा क्रम (1 2 3 4 → 4 2 3 1) नव्या शब्दाला लावा|⚡ same letters, new places — use the order of places (1 2 3 4 → 4 2 3 1) on the new word')]); }
+    return null; }, 2];
+  K.a6_numLetCode = ['अक्षरांना अंक देणारी सांकेतिक लिपी (CAT = 3-1-20)|Letter-to-number code (CAT = 3-1-20)', (R) => {
+    const rev = R.r() < 0.35, f = c => (rev ? 27 - pos(c) : pos(c)), cd = w => [...w].map(f).join('-'), [W1, W2] = codeWords(R); if (!W2 || W1 === W2) return null;
+    const dec = R.r() < 0.4, C2 = cd(W2), alt = w => [...w].map(c => (rev ? pos(c) : 27 - pos(c))).join('-');
+    const wr = dec ? codeWords(R, W2.length).filter(w => w !== W2).slice(0, 4) : [alt(W2), [...W2].map(c => f(c) + 1).join('-'), cd([...W2].reverse().join('')), [...W2].map((c, i) => f(c) + (i === 0 ? 1 : 0)).join('-')];
+    return q4(R, dec ? QQ(`एका सांकेतिक भाषेत ${W1} = ${cd(W1)}. तर ${C2} हा कोणता शब्द?`, `In a code ${W1} = ${cd(W1)}. Which word is ${C2}?`) : QQ(`एका सांकेतिक भाषेत ${W1} = ${cd(W1)}. तर ${W2} = ?`, `In a code ${W1} = ${cd(W1)}. Then ${W2} = ?`), dec ? W2 : C2, take3(dec ? W2 : C2, wr).slice(0, 5),
+      [`${[...W1].map(c => `${c} = ${f(c)}`).join(', ')}: ${rev ? LNG('उलट क्रमांक (Z = 1)', 'reverse positions (Z = 1)') : LNG('वर्णमालेतील क्रमांक', 'positions in the alphabet')}`, `${W2} = ${C2}`, L2('⚡ EJOTY (5, 10, 15, 20, 25) वापरून क्रमांक पटकन मिळवा|⚡ use EJOTY (5, 10, 15, 20, 25) to get positions fast')]); }, 3];
+  K.a6_wordNum = ['अक्षरांना ठरावीक अंक (WAY = 679 → YAW = ?)|Fixed digit for each letter (WAY = 679 → YAW = ?)', (R) => {
+    for (let t = 0; t < 40; t++) { const W1 = codeWords(R).find(w => distinct(w) && w.length >= 3 && w.length <= 5); if (!W1) continue; const dg = R.shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9]).slice(0, W1.length), mp = Object.fromEntries([...W1].map((c, i) => [c, dg[i]]));
+      const W2 = R.shuffle(WORDS_EN.map(w => w.toUpperCase()).filter(w => w !== W1 && w.length >= 3 && [...w].every(c => mp[c]))).find(Boolean) || R.shuffle([...W1]).join(''); if (W2 === W1) continue;
+      const cd = w => [...w].map(c => mp[c]).join(''), a = cd(W2), wr = [[...a].reverse().join(''), cd(W1), a.replace(/^(.)(.)/, '$2$1'), a.replace(/(.)(.)$/, '$2$1')];
+      return q4(R, QQ(`एका सांकेतिक भाषेत ${W1} = ${cd(W1)} असे लिहितात. तर ${W2} = ?`, `In a code ${W1} = ${cd(W1)}. Then ${W2} = ?`), a, take3(a, wr).slice(0, 5),
+        [[...W1].map(c => `${c} = ${mp[c]}`).join(', '), `${W2} = ${a}`, L2('⚡ प्रत्येक अक्षराचा अंक खाली लिहा; नव्या शब्दाची अक्षरे त्याच अंकांनी बदला|⚡ write each letter\'s digit under it; replace the letters of the new word')]); }
+    return null; }, 2];
+  const SC_EN = 'sun moon star rain tree bird fish book milk ship road wind'.split(' '), SC_MR = 'सूर्य चंद्र तारा पाऊस झाड पक्षी मासा पुस्तक दूध जहाज रस्ता वारा'.split(' ');
+  const SY_EN = 'ka lo mi pu re ta zo ne', SY_MR = 'का लो मी पु रे ता झो ने';
+  K.a6_sentCode = ['वाक्यातील शब्दांचे सांकेतिक शब्द ओळखा|Find the code of a word from coded sentences', (R) => {
+    const W = R.shuffle(LNG(SC_MR, SC_EN)).slice(0, 6), Y = R.shuffle(LNG(SY_MR, SY_EN).split(' ')).slice(0, 6), [tw, x, y, u, v, w] = W, cd = Object.fromEntries(W.map((z, i) => [z, Y[i]]));
+    const S1 = [tw, x, y], S2 = [tw, u, v], S3 = [x, u, w], line = s => `"${s.join(' ')}" = "${R.shuffle(s.map(z => cd[z])).join(' ')}"`;
+    return q4(R, QQ(`एका सांकेतिक भाषेत:\n${line(S1)}\n${line(S2)}\n${line(S3)}\nतर "${tw}" या शब्दाचा सांकेतिक शब्द कोणता?`, `In a code language:\n${line(S1)}\n${line(S2)}\n${line(S3)}\nWhat is the code for "${tw}"?`), cd[tw], [cd[x], cd[u], cd[y], cd[v]],
+      [`"${tw}" ${LNG('पहिल्या व दुसऱ्या वाक्यात आहे', 'is in the first and the second sentences')}`, `${LNG('त्या दोन्हींत सामाईक सांकेतिक शब्द', 'the code common to both')}: ${cd[tw]}`, L2('⚡ शब्द ज्या दोन वाक्यांत आहे, त्या दोन्हींत सामाईक असलेला सांकेतिक शब्दच त्याचा|⚡ the code that is common to the two sentences with the word is its code')]); }, 2];
+
+  /* ── 6. a6i_math चिन्हे व अंक-कोडी (text forms; the figures are below) ── */
+  const OPS = { '+': (a, b) => a + b, '−': (a, b) => a - b, '×': (a, b) => a * b, '÷': (a, b) => a / b };
+  const evalE = (ns, os) => { const n = ns.slice(), o = os.slice(); for (let i = 0; i < o.length;) if (o[i] === '×' || o[i] === '÷') { n.splice(i, 2, OPS[o[i]](n[i], n[i + 1])); o.splice(i, 1); } else i++; let v = n[0]; o.forEach((p, i) => { v = OPS[p](v, n[i + 1]); }); return v; };
+  const exprS = (ns, os) => ns.map((n, i) => (i ? ` ${os[i - 1]} ${n}` : `${n}`)).join('');
+  K.a6_symSub = ['चिन्हांची अदलाबदल करून उत्तर (+ म्हणजे × …)|Value after changing the signs (+ means × …)', (R) => {
+    for (let t = 0; t < 60; t++) { const ks = ['+', '−', '×', '÷'], perm = R.shuffle(ks); if (perm.some((p, i) => p === ks[i])) continue; const mp = Object.fromEntries(ks.map((k, i) => [k, perm[i]]));
+      const os = R.shuffle(ks), real = os.map(o => mp[o]), ns = Array.from({ length: 5 }, () => R.ri(2, 12));
+      const di = real.indexOf('÷'); ns[di] = ns[di + 1] * R.ri(1, 6);
+      const v = evalE(ns, real); if (!Number.isInteger(v) || v < 0 || v > 400) continue;
+      const lr = (() => { let x = ns[0]; real.forEach((p, i) => { x = OPS[p](x, ns[i + 1]); }); return x; })(), raw = evalE(ns, os);
+      return q4(R, QQ(`जर ${ks.map(k => `'${k}' म्हणजे '${mp[k]}'`).join(', ')} असेल, तर ${exprS(ns, os)} = ?`, `If ${ks.map(k => `'${k}' means '${mp[k]}'`).join(', ')}, then ${exprS(ns, os)} = ?`), String(v), take3(v, [lr, raw, v + 2, v - 3, v + 10].filter(x => Number.isInteger(x) && x >= 0)).slice(0, 5),
+        [`${LNG('चिन्हे बदलून', 'with the signs changed')}: ${exprS(ns, real)}`, `${LNG('आधी ÷ व ×, मग + व −', 'first ÷ and ×, then + and −')} = ${v}`, L2('⚡ आधी नवे वाक्य लिहा, मग कंस-भागाकार-गुणाकार-बेरीज-वजाबाकी (BODMAS)|⚡ rewrite the sum first, then BODMAS')]); }
+    return null; }, 3];
+  K.a6_symBal = ['कोणती दोन चिन्हे बदलली की समीकरण बरोबर होते?|Which two signs must be interchanged to make it right?', (R) => {
+    for (let t = 0; t < 80; t++) { const os = R.shuffle(['+', '−', '×', '÷']), ns = Array.from({ length: 5 }, () => R.ri(2, 12)), sw = R.shuffle([0, 1, 2, 3]).slice(0, 2);
+      const tr = os.slice(); [tr[sw[0]], tr[sw[1]]] = [tr[sw[1]], tr[sw[0]]]; const di = tr.indexOf('÷'); ns[di] = ns[di + 1] * R.ri(1, 5);
+      const rhs = evalE(ns, tr); if (!Number.isInteger(rhs) || rhs < 0 || Math.abs(evalE(ns, os) - rhs) < 1e-9) continue;
+      const pairs = [[0, 1], [0, 2], [0, 3], [1, 2], [1, 3], [2, 3]], good = pairs.filter(([i, j]) => { const x = os.slice(); [x[i], x[j]] = [x[j], x[i]]; return Math.abs(evalE(ns, x) - rhs) < 1e-9; });
+      if (good.length !== 1) continue; const nm = ([i, j]) => `${os[i]} ${LNG('व', 'and')} ${os[j]}`, a = nm(good[0]);
+      return q4(R, QQ(`खालील समीकरण बरोबर होण्यासाठी कोणत्या दोन चिन्हांची अदलाबदल करावी?\n${exprS(ns, os)} = ${rhs}`, `Which two signs must be interchanged to make the equation right?\n${exprS(ns, os)} = ${rhs}`), a, pairs.filter(p => nm(p) !== a).map(nm),
+        [`${a}: ${exprS(ns, tr)} = ${rhs} ✓`, L2('⚡ प्रत्येक पर्याय लावून फक्त डावी बाजू सोडवा (BODMAS)|⚡ try each option and work out the left side only (BODMAS)')]); }
+    return null; }, 2];
+  const SYM = ['●', '▲', '■', '★', '◆'];
+  K.a6_emoji = ['चिन्हांच्या किमती शोधा (● + ● = 10 …)|Find the values of the symbols (● + ● = 10 …)', (R) => {
+    const [x, y, z] = R.shuffle(SYM).slice(0, 3), a = R.ri(2, 9), b = R.ri(2, 9), c = R.ri(1, 9); if (new Set([a, b, c]).size < 3) return null;
+    const ask = R.pick([[`${z} × ${x}`, c * a], [`${x} + ${y} + ${z}`, a + b + c], [`${y} × ${y} − ${z}`, b * b - c], [`${x} × ${y} + ${z}`, a * b + c]]); if (ask[1] < 0) return null;
+    return q4(R, QQ(`${x} + ${x} = ${2 * a},  ${x} + ${y} = ${a + b},  ${y} + ${z} = ${b + c}. तर ${ask[0]} = ?`, `${x} + ${x} = ${2 * a},  ${x} + ${y} = ${a + b},  ${y} + ${z} = ${b + c}. Then ${ask[0]} = ?`), String(ask[1]), take3(ask[1], [ask[1] + 1, ask[1] - 2, ask[1] + a, a + b + c + 1, c * b]).slice(0, 5),
+      [`${x} = ${2 * a} ÷ 2 = ${a}`, `${y} = ${a + b} − ${a} = ${b}`, `${z} = ${b + c} − ${b} = ${c}`, `${ask[0]} = ${ask[1]}`, L2('⚡ ज्या ओळीत एकच नवे चिन्ह आहे तिथून सुरू करा|⚡ start with the line that has only one new symbol')]); }, 2];
+  K.a6_opFind = ['प्रश्नचिन्हांच्या जागी योग्य चिन्हे (8 ? 4 ? 2 = 30)|The right signs for the question marks (8 ? 4 ? 2 = 30)', (R) => {
+    for (let t = 0; t < 60; t++) { const ns = [R.ri(2, 15), R.ri(2, 9), R.ri(2, 9)], all = []; for (const p of ['+', '−', '×', '÷']) for (const q of ['+', '−', '×', '÷']) all.push([p, q]);
+      const tr = R.pick(all), v = evalE(ns, tr); if (!Number.isInteger(v) || v < 0) continue; const fit = all.filter(o => Math.abs(evalE(ns, o) - v) < 1e-9); if (fit.length !== 1) continue;
+      const nm = o => o.join(', '), a = nm(tr);
+      return q4(R, QQ(`समीकरण बरोबर होण्यासाठी प्रश्नचिन्हांच्या जागी क्रमाने कोणती चिन्हे येतील?\n${ns[0]} ? ${ns[1]} ? ${ns[2]} = ${v}`, `Which signs, in order, make the equation right?\n${ns[0]} ? ${ns[1]} ? ${ns[2]} = ${v}`), a, R.shuffle(all.filter(o => nm(o) !== a)).map(nm).slice(0, 5),
+        [`${exprS(ns, tr)} = ${v} ✓`, L2('⚡ उत्तर मोठे असेल तर × तपासा; लहान असेल तर ÷ किंवा −|⚡ a big answer hints at ×; a small one at ÷ or −')]); }
+    return null; }, 2];
+
+  /* ── 7. a6i_order तार्किक व शब्दकोश क्रम ── */
+  const NUMS = ['1', '2', '3', '4', '5', '6'];
+  const ordQ = (R, items, head, steps) => {
+    const n = items.length, lab = R.shuffle([...Array(n).keys()]);   // lab[i] = which item is shown as number i+1
+    const shown = lab.map(j => items[j]), ans = items.map(it => shown.indexOf(it) + 1).join(', '), rev = ans.split(', ').reverse().join(', ');
+    const wr = new Set([rev]); for (let t = 0; wr.size < 6 && t < 40; t++) { const p = ans.split(', '), i = R.ri(0, n - 2); [p[i], p[i + 1]] = [p[i + 1], p[i]]; wr.add(p.join(', ')); }
+    return q4(R, `${head}\n${shown.map((w, i) => `${NUMS[i]}. ${w}`).join('\n')}`, ans, [...wr].filter(x => x !== ans).slice(0, 5), steps(ans));
+  };
+  K.a6_seqOrder = ['अर्थपूर्ण क्रम लावा (जीवनचक्र, वेळ, आकार, प्रक्रिया)|Arrange in a meaningful order (life cycles, time, size, processes)', (R) => {
+    const s = R.pick(SEQ.filter(x => x.w[LI()].length >= 4)), it = s.w[LI()], n = Math.min(it.length, R.pick([4, 5, 5])), st = R.ri(0, it.length - n), items = it.slice(st, st + n);
+    return ordQ(R, items, QQ(`खालील शब्दांचा अर्थपूर्ण क्रम लावा (${s.how[0]}):`, `Arrange the words in a meaningful order (${s.how[1]}):`),
+      ans => [`${items.join(' → ')}`, `${LNG('क्रमांक', 'numbers')}: ${ans}`, L2('⚡ आधी पहिला व शेवटचा शब्द ठरवा; मग फक्त ते जुळणारे पर्याय तपासा|⚡ fix the first and the last word first; then check only the options that fit')]); }, 4];
+  K.a6_seqPos = ['योग्य क्रमात कितवे पद? (मधले, तिसरे, शेवटचे)|Which comes where in the right order? (middle, third, last)', (R) => {
+    const s = R.pick(SEQ.filter(x => x.w[LI()].length >= 5)), it = s.w[LI()].slice(0, 5), k = R.pick([0, 2, 4, 1, 3]), nm = [LNG('पहिले', 'first'), LNG('दुसरे', 'second'), LNG('मधले (तिसरे)', 'in the middle (third)'), LNG('चौथे', 'fourth'), LNG('शेवटचे', 'last')][k];
+    return q4(R, QQ(`${R.shuffle(it).join(', ')} — हे योग्य क्रमाने (${s.how[0]}) लावले तर ${nm} पद कोणते?`, `${R.shuffle(it).join(', ')} — in the right order (${s.how[1]}), which one comes ${nm}?`), it[k], it.filter((_, i) => i !== k),
+      [it.join(' → '), `${nm}: ${it[k]}`, L2('⚡ पूर्ण क्रम एकदा मनात लावा, मग मोजा|⚡ arrange the whole order once in your head, then count')]); }, 2];
+  const dictSet = (R, n) => { const base = LI() ? DICT_EN : DICT_MR.filter(w => !/[ं्ँ]/.test(w.slice(0, 3)));
+    for (let t = 0; t < 50; t++) { let ws;
+      if (LI() && R.r() < 0.4) { const f = R.pick(['ca', 'ba', 'be', 'pl', 'p', 't', 's', 'c']); ws = R.shuffle(base.filter(w => w.startsWith(f))).slice(0, n); }
+      else if (!LI() && R.r() < 0.4) { const f = R.pick([...'कपमसतबचदघशवहनरगल']); ws = R.shuffle(base.filter(w => w[0] === f)).slice(0, n); }
+      else ws = R.shuffle(base).slice(0, n);
+      if (ws.length < n || new Set(ws).size < n) continue;
+      if (!LI()) { const ks = ws.map(mrKey), srt = ks.slice().sort(cmpKey); let ok = true;
+        for (let i = 1; i < srt.length && ok; i++) { const a = srt[i - 1], b = srt[i]; let j = 0; while (j < 4 && a[j] === b[j]) j++; if (j >= 4 || a.slice(0, j + 1).some(x => x === 0.5 || x === 99) || b.slice(0, j + 1).some(x => x === 0.5 || x === 99)) ok = false; }
+        if (!ok) continue; }
+      return ws; } return null; };
+  K.a6_dict = ['शब्दकोशातील क्रम लावा|Arrange in dictionary order', (R) => {
+    const ws = dictSet(R, R.pick([4, 5])); if (!ws) return null; const items = dictSort(ws);
+    return ordQ(R, items, QQ('खालील शब्द शब्दकोशातील क्रमाने (वर्णमालेनुसार) लावा:', 'Arrange the words in the order of the dictionary:'),
+      ans => [items.join(' → '), `${LNG('क्रमांक', 'numbers')}: ${ans}`, L2(LI() ? '⚡ पहिले अक्षर सारखे असेल तर दुसरे अक्षर पाहा, तेही सारखे असेल तर तिसरे|⚡ if the first letters are the same, look at the second, then the third' : '⚡ आधी पहिले अक्षर (अ … ह); ते सारखे असेल तर बाराखडी: क का कि की कु कू के कै को कौ|⚡ first letter, then the vowel sign')]); }, 3];
+  K.a6_dictPos = ['शब्दकोशात कितवा शब्द? (पहिला, तिसरा, शेवटचा)|Which word comes where in the dictionary?', (R) => {
+    const ws = dictSet(R, 5); if (!ws) return null; const items = dictSort(ws), k = R.pick([0, 2, 4, 1, 3]), nm = [LNG('पहिला', 'first'), LNG('दुसरा', 'second'), LNG('तिसरा', 'third'), LNG('चौथा', 'fourth'), LNG('शेवटचा', 'last')][k];
+    return q4(R, QQ(`${ws.join(', ')} — हे शब्द शब्दकोशातील क्रमाने लावले तर ${nm} शब्द कोणता?`, `${ws.join(', ')} — in dictionary order, which word comes ${nm}?`), items[k], items.filter((_, i) => i !== k),
+      [items.join(' → '), `${nm}: ${items[k]}`, L2('⚡ फक्त पहिली दोन-तीन अक्षरे पाहा|⚡ look only at the first two or three letters')]); }, 2];
+  K.a6_alphaPos = ['वर्णमाला: मधले अक्षर, मधील अक्षरे, उलटी वर्णमाला|Alphabet: the letter midway, letters between, the alphabet backwards', (R) => {
+    const v = R.ri(0, 2);
+    if (v === 0) { const a = R.ri(1, 14), b = Math.min(26 - ((26 - a) % 2), a + 2 * R.ri(2, 6)); const m = (a + b) / 2; if (b - a < 4) return null;
+      return q4(R, QQ(`इंग्रजी वर्णमालेत ${chr(a)} व ${chr(b)} यांच्या बरोबर मध्ये कोणते अक्षर आहे?`, `In the English alphabet, which letter is exactly midway between ${chr(a)} and ${chr(b)}?`), chr(m), [m - 1, m + 1, m + 2, m - 2].filter(okL).map(chr), [`${chr(a)} = ${a}, ${chr(b)} = ${b}`, `(${a} + ${b}) ÷ 2 = ${m} → ${chr(m)}`, L2('⚡ मधले अक्षर = दोन क्रमांकांची सरासरी|⚡ the middle letter = the average of the two positions')]); }
+    if (v === 1) { const a = R.ri(1, 15), b = a + R.ri(4, 11), n = b - a - 1;
+      return q4(R, QQ(`इंग्रजी वर्णमालेत ${chr(a)} व ${chr(b)} यांच्या मध्ये किती अक्षरे आहेत?`, `How many letters are there between ${chr(a)} and ${chr(b)} in the English alphabet?`), String(n), [n + 1, n + 2, n - 1].map(String), [`${b} − ${a} − 1 = ${n}`, L2('⚡ मधील अक्षरे = फरक − 1|⚡ letters between = difference − 1')]); }
+    const k = R.ri(3, 12), a = 27 - k;
+    return q4(R, QQ(`इंग्रजी वर्णमाला उलट्या क्रमाने (Z पासून A पर्यंत) लिहिली, तर ${k} वे अक्षर कोणते?`, `If the English alphabet is written backwards (Z to A), which is the ${ORD(k)} letter?`), chr(a), [a + 1, a - 1, k].filter(okL).map(chr),
+      [`${LNG('उलट', 'backwards')} ${k} = ${LNG('सरळ', 'forward')} 27 − ${k} = ${a}`, `→ ${chr(a)}`, L2('⚡ उलट क्रमांक + सरळ क्रमांक = 27|⚡ backward place + forward place = 27')]); }, 2];
+
+  /* ── 8. a6i_rel नातेसंबंध, दिशा व क्रमांक ── */
+  const KIN = [['वडिलांचे वडील', "father's father", 'आजोबा', 'grandfather'], ['आईची आई', "mother's mother", 'आजी', 'grandmother'], ['वडिलांचा भाऊ', "father's brother", 'काका', 'uncle'],
+    ['वडिलांची बहीण', "father's sister", 'आत्या', 'aunt'], ['आईचा भाऊ', "mother's brother", 'मामा', 'uncle'], ['आईची बहीण', "mother's sister", 'मावशी', 'aunt'], ['भावाचा मुलगा', "brother's son", 'पुतण्या', 'nephew'],
+    ['बहिणीचा मुलगा', "sister's son", 'भाचा', 'nephew'], ['भावाची मुलगी', "brother's daughter", 'पुतणी', 'niece'], ['बहिणीची मुलगी', "sister's daughter", 'भाची', 'niece'], ['मुलाचा मुलगा', "son's son", 'नातू', 'grandson'],
+    ['मुलीची मुलगी', "daughter's daughter", 'नात', 'granddaughter'], ['आईचा नवरा', "mother's husband", 'वडील', 'father'], ['वडिलांची पत्नी', "father's wife", 'आई', 'mother'], ['वडिलांच्या वडिलांचा मुलगा (वडील सोडून)', "father's father's other son", 'काका', 'uncle'],
+    ['आईच्या भावाची पत्नी', "mother's brother's wife", 'मामी', 'aunt'], ['वडिलांच्या भावाची पत्नी', "father's brother's wife", 'काकू', 'aunt'], ['भावाची पत्नी', "brother's wife", 'वहिनी', 'sister-in-law'], ['आईच्या आईचा नवरा', "mother's mother's husband", 'आजोबा', 'grandfather']];
+  const KIN_W = [['आजोबा', 'grandfather'], ['आजी', 'grandmother'], ['काका', 'uncle'], ['आत्या', 'aunt'], ['मामा', 'brother'], ['मावशी', 'sister'], ['पुतण्या', 'nephew'], ['भाचा', 'cousin'], ['पुतणी', 'niece'], ['भाची', 'son'], ['नातू', 'grandson'], ['नात', 'granddaughter'], ['वडील', 'father'], ['आई', 'mother'], ['मामी', 'daughter'], ['काकू', 'great-grandfather'], ['वहिनी', 'sister-in-law']];
+  K.a6_relChain = ['नात्यांची साखळी (आईचा भाऊ = मामा …)|A chain of relations (mother\'s brother = uncle …)', (R) => {
+    const k = R.pick(KIN), [p, en] = R.pick(NAMES), a = LNG(k[2], k[3]);
+    return q4(R, QQ(`"${k[0]}" ही व्यक्ती ${p}ची कोण?`, `How is ${en}'s ${k[1]} related to ${en}?`), a, R.shuffle(KIN_W.map(w => LNG(w[0], w[1]))).filter(w => w !== a),
+      [`${LNG(k[0], k[1])} = ${a}`, L2('⚡ साखळी उजवीकडून डावीकडे नाही, डावीकडून एक-एक पायरी उलगडा|⚡ open the chain one step at a time, from the left')]); }, 3];
+  const POINT = [
+    ["तो माझ्या वडिलांच्या एकुलत्या एक मुलाचा मुलगा आहे", "He is the son of my father's only son", 'm', 'मुलगा', 'son', 'वडिलांचा एकुलता एक मुलगा = बोलणारा स्वतः|my father\'s only son = the speaker himself'],
+    ["ती माझ्या आईच्या एकुलत्या एक मुलीची मुलगी आहे", "She is the daughter of my mother's only daughter", 'f', 'मुलगी', 'daughter', 'आईची एकुलती एक मुलगी = बोलणारी स्वतः|my mother\'s only daughter = the speaker herself'],
+    ["तो माझ्या आत्याचा मुलगा आहे", "He is the son of my father's sister", 'x', 'आतेभाऊ', 'cousin', 'वडिलांची बहीण = आत्या; तिचा मुलगा = आतेभाऊ|father\'s sister = aunt; her son = cousin'],
+    ["ती माझ्या वडिलांच्या एकुलत्या एक मुलाची पत्नी आहे", "She is the wife of my father's only son", 'm', 'पत्नी', 'wife', 'वडिलांचा एकुलता एक मुलगा = बोलणारा स्वतः|my father\'s only son = the speaker himself'],
+    ["ती माझ्या भावाच्या मुलाची आई आहे", "She is the mother of my brother's son", 'x', 'वहिनी', 'sister-in-law', 'भावाच्या मुलाची आई = भावाची पत्नी|my brother\'s son\'s mother = my brother\'s wife'],
+    ["तो माझ्या मामाचा मुलगा आहे", "He is the son of my mother's brother", 'x', 'मामेभाऊ', 'cousin', 'आईचा भाऊ = मामा; त्याचा मुलगा = मामेभाऊ|mother\'s brother = uncle; his son = cousin'],
+    ["ती माझ्या वडिलांच्या वडिलांची मुलगी आहे", "She is the daughter of my father's father", 'x', 'आत्या', 'aunt', 'वडिलांच्या वडिलांची मुलगी = वडिलांची बहीण|father\'s father\'s daughter = father\'s sister'],
+    ["तो माझ्या आईच्या आईच्या एकुलत्या एक मुलाचा मुलगा आहे", "He is the son of my mother's mother's only son", 'x', 'मामेभाऊ', 'cousin', 'आईच्या आईचा एकुलता एक मुलगा = मामा|my mother\'s mother\'s only son = my mother\'s brother'],
+  ];
+  K.a6_pointRel = ['फोटो दाखवून सांगितलेले नाते|Relation told while pointing to a photo', (R) => {
+    const p = R.pick(POINT), sp = p[2] === 'f' ? R.pick(FEM) : p[2] === 'm' ? R.pick(MALE) : R.pick(NAMES), a = LNG(p[3], p[4]), said = FEM.includes(sp) ? 'म्हणाली' : 'म्हणाला';
+    const pool = LNG(['मुलगा', 'मुलगी', 'आतेभाऊ', 'पत्नी', 'वहिनी', 'मामेभाऊ', 'आत्या', 'भाऊ', 'बहीण', 'वडील', 'आई', 'काका'], ['son', 'daughter', 'cousin', 'wife', 'sister-in-law', 'aunt', 'brother', 'sister', 'father', 'mother', 'nephew', 'uncle']);
+    return q4(R, QQ(`एका फोटोकडे बोट दाखवून ${nm(sp)} ${said}, "${p[0]}." तर फोटोतील व्यक्ती ${nm(sp)}ची कोण?`, `Pointing to a photo, ${nm(sp)} said, "${p[1]}." How is the person in the photo related to ${nm(sp)}?`), a, R.shuffle(pool).filter(w => w !== a),
+      [L2(p[5]), `→ ${a}`, L2('⚡ "माझ्या …" पासून सुरू करून एक-एक नाते बदलत जा|⚡ start from "my …" and replace one relation at a time')]); }, 2];
+  K.a6_sons = ['कुटुंबात किती मुले? (प्रत्येक मुलीला एक भाऊ …)|How many children? (each daughter has one brother …)', (R) => {
+    const v = R.ri(0, 2), d = R.ri(2, 6), s = R.ri(2, 5), k = R.ri(1, 4);
+    if (v === 0) return q4(R, QQ(`एका जोडप्याला ${d} मुली आहेत. प्रत्येक मुलीला एकच भाऊ आहे. तर त्या जोडप्याला एकूण किती मुले (मुले + मुली) आहेत?`, `A couple has ${d} daughters. Each daughter has only one brother. How many children does the couple have in all?`), String(d + 1), [2 * d, d, d + 2, 2 * d + 1].map(String),
+      [LNG('सर्व मुलींचा भाऊ एकच आहे', 'all the daughters share the same one brother'), `${d} + 1 = ${d + 1}`, L2('⚡ "प्रत्येकाला एक भाऊ" = सर्वांचा मिळून एकच भाऊ|⚡ "each has one brother" = one brother for all')]);
+    if (v === 1) return q4(R, QQ(`एका जोडप्याला ${s} मुलगे आहेत. प्रत्येक मुलाला ${k} बहिणी आहेत. तर एकूण मुले किती?`, `A couple has ${s} sons. Each son has ${k} sisters. How many children are there in all?`), String(s + k), [s * k, s * k + s, s + k + 1, s + 2 * k].filter((x, i, a) => x !== s + k && a.indexOf(x) === i).map(String),
+      [LNG(`सर्व मुलग्यांच्या बहिणी त्याच ${k}`, `all the sons have the same ${k} sisters`), `${s} + ${k} = ${s + k}`, L2('⚡ बहिणी सर्व भावांसाठी सामाईक असतात|⚡ the sisters are common to all the brothers')]);
+    const c = R.ri(2, 4);
+    return q4(R, QQ(`आजोबांना ${s} मुलगे आहेत. प्रत्येक मुलाला ${c} मुले आहेत. तर आजोबांना एकूण किती नातवंडे आहेत?`, `A grandfather has ${s} sons. Each son has ${c} children. How many grandchildren does the grandfather have?`), String(s * c), [s + c, s * c + s, s * c - 1, s * c + 1].map(String),
+      [`${s} × ${c} = ${s * c}`, L2('⚡ इथे मुले वेगवेगळी आहेत, म्हणून गुणाकार|⚡ here the children are different for each son, so multiply')]); }, 2];
+  const DIR8 = [['उत्तर', 'North'], ['ईशान्य', 'North-East'], ['पूर्व', 'East'], ['आग्नेय', 'South-East'], ['दक्षिण', 'South'], ['नैर्ऋत्य', 'South-West'], ['पश्चिम', 'West'], ['वायव्य', 'North-West']];
+  const dN = i => LNG(DIR8[((i % 8) + 8) % 8][0], DIR8[((i % 8) + 8) % 8][1]);
+  const DAT = ['उत्तरेला', 'ईशान्येला', 'पूर्वेला', 'आग्नेयेला', 'दक्षिणेला', 'नैर्ऋत्येला', 'पश्चिमेला', 'वायव्येला'], dD = i => DAT[((i % 8) + 8) % 8];
+  K.a6_dirTurn = ['वळणांनंतरची दिशा (उजवीकडे 90°, डावीकडे 45° …)|Direction after turns (right 90°, left 45° …)', (R) => {
+    const st = R.ri(0, 7), n = R.ri(2, 3), turns = Array.from({ length: n }, () => [R.pick([1, -1]), R.pick([2, 2, 4, 1, 3])]); let d = st; turns.forEach(([s, k]) => { d += s * k; });
+    const say = ([s, k]) => k === 4 ? LNG('मागे (180°)', 'back (180°)') : `${s > 0 ? LNG('उजवीकडे', 'right') : LNG('डावीकडे', 'left')} ${k * 45}°`;
+    const [p, e] = R.pick(MALE);
+    return q4(R, QQ(`${p} ${dN(st)} दिशेकडे तोंड करून उभा आहे. तो क्रमाने ${turns.map(say).join(', ')} वळला. आता त्याचे तोंड कोणत्या दिशेला आहे?`, `${e} is facing ${dN(st)}. He turns ${turns.map(say).join(', then ')}. Which direction is he facing now?`), dN(d), [d + 2, d - 2, d + 4, d + 1, d - 1].map(dN),
+      [`${LNG('उजवीकडे = घड्याळाच्या दिशेने (+), डावीकडे (−)', 'right = clockwise (+), left = anticlockwise (−)')}`, `${LNG('एकूण', 'in all')} ${turns.reduce((a, [s, k]) => a + s * k * 45, 0)}° → ${dN(d)}`, L2('⚡ सर्व वळणे बेरीज करा: उजवे +, डावे −; 360° = पूर्ण फेरी|⚡ add all the turns: right +, left −; 360° is a full turn')]); }, 3];
+  K.a6_dirFrom = ['चालल्यानंतर सुरुवातीपासून दिशा व अंतर|Direction and distance from the start after a walk', (R) => {
+    for (let t = 0; t < 40; t++) { const n = R.ri(2, 4), legs = []; let x = 0, y = 0, h = R.pick([0, 2, 4, 6]); const nmz = R.pick(MALE);
+      for (let i = 0; i < n; i++) { if (i) h += R.pick([2, -2]); const L = R.ri(2, 9); legs.push([h, L]); const a = (h % 8 + 8) % 8; x += a === 2 ? L : a === 6 ? -L : 0; y += a === 0 ? L : a === 4 ? -L : 0; }
+      if (x === 0 && y === 0) continue; const ask = (x === 0 || y === 0) && R.r() < 0.5 ? 'dist' : 'dir';
+      const dirOf = (x, y) => (x === 0 ? (y > 0 ? 0 : 4) : y === 0 ? (x > 0 ? 2 : 6) : x > 0 ? (y > 0 ? 1 : 3) : (y > 0 ? 7 : 5));
+      const walk = legs.map(([h, L], i) => (i ? `${LNG('मग', 'then')} ` : '') + LNG(`${dN(h)} दिशेला ${L} किमी`, `${L} km towards the ${dN(h)}`)).join(', ');
+      const a = ask === 'dist' ? LNG(`${Math.abs(x + y)} किमी`, `${Math.abs(x + y)} km`) : dN(dirOf(x, y));
+      const wr = ask === 'dist' ? [legs.reduce((s, l) => s + l[1], 0), Math.abs(x + y) + 2, Math.abs(Math.abs(x + y) - 2) || 1, legs[0][1]].map(v => LNG(`${v} किमी`, `${v} km`)) : [dirOf(-x, -y), dirOf(x, y) + 2, dirOf(x, y) - 2, dirOf(y, x)].map(dN);
+      return q4(R, QQ(`${nmz[0]} ${walk} चालला. तर तो सुरुवातीच्या जागेपासून ${ask === 'dist' ? 'किती अंतरावर आहे' : 'कोणत्या दिशेला आहे'}?`, `${nmz[1]} walks ${walk}. ${ask === 'dist' ? 'How far is he from the starting point' : 'In which direction is he from the starting point'}?`), a, take3(a, wr),
+        [`${LNG('पूर्व-पश्चिम', 'east–west')}: ${x}, ${LNG('उत्तर-दक्षिण', 'north–south')}: ${y}`, `→ ${a}`, L2('⚡ कागदावर रेषा काढा: वर उत्तर, उजवीकडे पूर्व|⚡ draw it on paper: north up, east to the right')]); }
+    return null; }, 2];
+  K.a6_dirRename = ['दिशांची नावे बदलली तर (उत्तरला आग्नेय म्हटले …)|Renamed directions (north is called south-east …)', (R) => {
+    const k = R.pick([1, 2, 3, 4, 5, 6, 7]), a0 = R.ri(0, 7), x = R.pick([...Array(8).keys()].filter(i => i !== a0 && (i - a0 + 8) % 8 !== 4));
+    return q4(R, QQ(`जर ${dD(a0)} ${dN(a0 + k)}, ${dD(a0 + 4)} ${dN(a0 + 4 + k)} असे म्हटले आणि बाकी दिशांची नावेही त्याच प्रकारे बदलली, तर ${dD(x)} काय म्हणतील?`, `If ${dN(a0)} is called ${dN(a0 + k)}, ${dN(a0 + 4)} is called ${dN(a0 + 4 + k)}, and all other directions are renamed in the same way, what will ${dN(x)} be called?`), dN(x + k), [x - k, x + k + 4, x + k + 2, x].map(dN),
+      [`${dN(a0)} → ${dN(a0 + k)}: ${LNG('घड्याळाच्या दिशेने', 'clockwise')} ${k * 45}°`, `${dN(x)} + ${k * 45}° = ${dN(x + k)}`, L2('⚡ कंपासचे चित्र काढा आणि सर्व दिशा तितक्याच फिरवा|⚡ draw a compass and turn every direction by the same amount')]); }, 2];
+  K.a6_rankRow = ['रांगेतील क्रमांक (डावीकडून-उजवीकडून, जागा बदलली …)|Rank in a row (from the left and the right, after moving …)', (R) => {
+    const v = R.ri(0, 3), [p, e] = R.pick(MALE), k = R.ri(5, 20), m = R.ri(5, 20);
+    if (v === 0) return q4(R, QQ(`एका रांगेत ${p} डावीकडून ${k} वा आणि उजवीकडून ${m} वा आहे. रांगेत एकूण किती मुले आहेत?`, `In a row ${e} is ${ORD(k)} from the left and ${ORD(m)} from the right. How many children are there in the row?`), String(k + m - 1), [k + m, k + m + 1, k + m - 2].map(String), [`${k} + ${m} − 1 = ${k + m - 1}`, L2('⚡ दोन्ही टोकांकडून मोजताना तो स्वतः दोनदा मोजला जातो, म्हणून − 1|⚡ counted from both ends he is counted twice, so − 1')]);
+    if (v === 1) { const n = k + m + R.ri(0, 8); return q4(R, QQ(`${n} मुलांच्या वर्गात गुणांनुसार ${p}चा क्रमांक वरून ${k} वा आहे. तर खालून त्याचा क्रमांक कितवा?`, `In a class of ${n}, ${e} is ${ORD(k)} from the top. What is the rank from the bottom?`), String(n - k + 1), [n - k, n - k + 2, n - k - 1].map(String), [`${n} − ${k} + 1 = ${n - k + 1}`, L2('⚡ दुसऱ्या टोकाकडून = एकूण − क्रमांक + 1|⚡ from the other end = total − rank + 1')]); }
+    if (v === 2) { const dd = R.ri(2, 6); return q4(R, QQ(`एका रांगेत ${p} डावीकडून ${k} वा आहे. तो ${dd} जागा उजवीकडे सरकला, आणि आता उजवीकडून ${m} वा आहे. रांगेत एकूण किती मुले?`, `${e} is ${ORD(k)} from the left in a row. He moves ${dd} places to the right and is now ${ORD(m)} from the right. How many children are in the row?`), String(k + dd + m - 1), [k + m - 1, k + dd + m, k - dd + m - 1].map(String), [`${LNG('नवीन जागा डावीकडून', 'new place from the left')}: ${k} + ${dd} = ${k + dd}`, `${k + dd} + ${m} − 1 = ${k + dd + m - 1}`, L2('⚡ आधी नवीन जागा, मग दोन टोकांचा नियम|⚡ first the new place, then the two-ends rule')]); }
+    const [q, f] = R.pick(FEM), nk = k + R.ri(3, 9);
+    return q4(R, QQ(`एका रांगेत ${p} डावीकडून ${k} वा व ${q} उजवीकडून ${m} वी आहे. त्यांनी आपल्या जागांची अदलाबदल केली, आता ${p} डावीकडून ${nk} वा आहे. रांगेत किती मुले?`, `In a row ${e} is ${ORD(k)} from the left and ${f} is ${ORD(m)} from the right. They swap places and now ${e} is ${ORD(nk)} from the left. How many are in the row?`), String(nk + m - 1), [k + m - 1, nk + m, nk + k - 1].map(String),
+      [`${LNG(`${p} ला ${q} ची जागा मिळाली: डावीकडून ${nk}, उजवीकडून ${m}`, `${e} now stands at ${f}'s place: ${nk} from the left, ${m} from the right`)}`, `${nk} + ${m} − 1 = ${nk + m - 1}`, L2('⚡ अदलाबदल झाल्यावर एकाच जागेचे दोन्ही टोकांचे क्रमांक मिळतात|⚡ after the swap one place has both its numbers')]); }, 3];
+  K.a6_order5 = ['तुलना करून क्रम (उंच, मोठा, जास्त गुण)|Order from comparisons (taller, older, more marks)', (R) => {
+    const P5 = R.shuffle(MALE).slice(0, R.pick([4, 5])), n = P5.length, adj = R.pick([['उंच', 'ठेंगणा', 'taller', 'shorter', 'सर्वांत उंच', 'the tallest', 'सर्वांत ठेंगणा', 'the shortest'], ['मोठा', 'लहान', 'older', 'younger', 'सर्वांत मोठा', 'the oldest', 'सर्वांत लहान', 'the youngest']]);
+    const st = R.shuffle(P5.slice(1).map((z, i) => (R.r() < 0.5 ? LNG(`${P5[i][0]} ${z[0]}पेक्षा ${adj[0]} आहे`, `${P5[i][1]} is ${adj[2]} than ${z[1]}`) : LNG(`${z[0]} ${P5[i][0]}पेक्षा ${adj[1]} आहे`, `${z[1]} is ${adj[3]} than ${P5[i][1]}`))));
+    const k = R.pick([0, n - 1, 1, Math.floor(n / 2)]), what = k === 0 ? LNG(adj[4], adj[5]) : k === n - 1 ? LNG(adj[6], adj[7]) : k === 1 ? LNG(`${adj[4]} नंतरचा (दुसरा)`, `second ${adj[2].replace('er', 'est')}`) : LNG('मधला', 'in the middle'); if (k === Math.floor(n / 2) && n % 2 === 0 && k !== 1) return null;
+    return q4(R, QQ(`${st.join('. ')}. तर ${what} कोण?`, `${st.join('. ')}. Who is ${what}?`), nm(P5[k]), P5.filter((_, i) => i !== k).map(nm),
+      [P5.map(nm).join(' > '), `→ ${nm(P5[k])}`, L2('⚡ प्रत्येक वाक्य "मोठा > लहान" अशा खुणेने लिहा आणि साखळी जोडा|⚡ write each sentence as "bigger > smaller" and join the chain')]); }, 2];
+
+  /* ── 9. a6i_logic तर्क व समस्या निराकरण ── */
+  const hm = m => { const h = Math.floor(m / 60), mm = m % 60, h12 = ((h + 11) % 12) + 1; return `${h12}:${String(mm).padStart(2, '0')}`; };
+  const ampm = m => LNG(m < 12 * 60 ? 'सकाळी' : m < 17 * 60 ? 'दुपारी' : 'संध्याकाळी', '') ;
+  const tm = m => (LI() ? `${hm(m)} ${m < 12 * 60 ? 'a.m.' : 'p.m.'}` : `${ampm(m)} ${hm(m)}`);
+  K.a6_interval = ['ठरावीक वेळाने बस / घंटा (आता किती वाजले?)|A bus or bell every few minutes (what time is it now?)', (R) => { const q = interval0(R); if (q) q.q = q.q.replace(/([ap]).m../g, '$1.m.'); return q; }, 2];
+  const interval0 = (R) => {
+    const v = R.ri(0, 2), g = R.pick([15, 20, 25, 30, 40, 45]);
+    if (v === 0) { const ago = R.ri(1, g / 5 - 1) * 5, next = R.ri(8 * 12, 11 * 12) * 5, now = next - g + ago;
+      return q4(R, QQ(`एका थांब्यावरून दर ${g} मिनिटांनी एक बस सुटते. एक बस ${ago} मिनिटांपूर्वी सुटली आणि पुढची बस ${tm(next)} वाजता सुटेल. आता किती वाजले आहेत?`, `A bus leaves a stop every ${g} minutes. One bus left ${ago} minutes ago and the next one leaves at ${tm(next)}. What is the time now?`), tm(now), [now - ago, now + ago, next - ago, now + 5].filter(x => x !== now).map(tm),
+        [`${LNG('मागची बस', 'last bus')} = ${tm(next)} − ${g} ${LNG('मि.', 'min')} = ${tm(next - g)}`, `${LNG('आता', 'now')} = ${tm(next - g)} + ${ago} = ${tm(now)}`, L2('⚡ आधी मागची बस कधी सुटली ते काढा|⚡ first find when the last bus left')]); }
+    if (v === 1) { const first = R.ri(7 * 12, 9 * 12) * 5, k = R.ri(3, 7), a = first + (k - 1) * g;
+      return q4(R, QQ(`शाळेची घंटा दर ${g} मिनिटांनी वाजते. पहिली घंटा ${tm(first)} वाजता वाजली. ${k} वी घंटा किती वाजता वाजेल?`, `A school bell rings every ${g} minutes. The first bell rang at ${tm(first)}; at what time will the ${ORD(k)} bell ring?`), tm(a), [first + k * g, a - g, a + 5, first + (k - 2) * g].filter(x => x !== a).map(tm),
+        [`${k} ${LNG('व्या घंटेपर्यंत', 'bells mean')} ${k - 1} ${LNG('अंतरे', 'gaps')}`, `${tm(first)} + ${k - 1} × ${g} = ${tm(a)}`, L2('⚡ n घंटा = (n − 1) अंतरे|⚡ n bells = (n − 1) gaps')]); }
+    const a = R.pick([12, 15, 18, 20]), b = R.pick([8, 10, 24, 30].filter(x => x !== a)), l = lcm(a, b), st = R.ri(7 * 12, 9 * 12) * 5;
+    return q4(R, QQ(`दोन घंटा अनुक्रमे दर ${a} व ${b} मिनिटांनी वाजतात. त्या ${tm(st)} वाजता एकदम वाजल्या. पुन्हा एकदम किती वाजता वाजतील?`, `Two bells ring every ${a} and ${b} minutes. At ${tm(st)} they rang together. When will they ring together again?`), tm(st + l), [st + a * b, st + a + b, st + Math.max(a, b), st + l + 10].filter(x => x !== st + l).map(tm),
+      [`${LNG('लसावि', 'LCM')} (${a}, ${b}) = ${l} ${LNG('मिनिटे', 'minutes')}`, `${tm(st)} + ${l} = ${tm(st + l)}`, L2('⚡ "पुन्हा एकदम" = लसावि|⚡ "together again" = LCM')]); };
+  const ARS = [
+    ['आपल्याला वीज आधी दिसते आणि गडगडाट नंतर ऐकू येतो.|We see lightning before we hear thunder.', 'प्रकाशाचा वेग ध्वनीच्या वेगापेक्षा खूप जास्त आहे.|Light travels much faster than sound.', 0],
+    ['वनस्पतींना सूर्यप्रकाश लागतो.|Plants need sunlight.', 'वनस्पती सूर्यप्रकाशाच्या मदतीने आपले अन्न तयार करतात.|Plants make their food with the help of sunlight.', 0],
+    ['हिवाळ्यात आपण लोकरीचे कपडे घालतो.|We wear woollen clothes in winter.', 'लोकर शरीराची उष्णता बाहेर जाऊ देत नाही.|Wool does not let the body heat escape.', 0],
+    ['सूर्य पूर्वेला उगवतो.|The Sun rises in the east.', 'पृथ्वी सूर्याभोवती फिरते.|The Earth goes round the Sun.', 1],
+    ['चंद्र रात्री चमकतो.|The Moon shines at night.', 'चंद्राला स्वतःचा प्रकाश असतो.|The Moon has its own light.', 2],
+    ['निवडुंग वाळवंटात वाढतो.|Cactus grows in deserts.', 'निवडुंगाला खूप पाणी लागते.|Cactus needs a lot of water.', 2],
+    ['दूध हा द्रव पदार्थ आहे.|Milk is a liquid.', 'दुधापासून दही बनते.|Curd is made from milk.', 1],
+    ['आपण उकळलेले पाणी प्यावे.|We should drink boiled water.', 'उकळल्याने पाण्यातील जंतू मरतात.|Boiling kills the germs in water.', 0],
+    ['सूर्य उत्तरेला मावळतो.|The Sun sets in the north.', 'पृथ्वी स्वतःभोवती फिरते.|The Earth spins on its axis.', 3],
+    ['वटवाघूळ हा पक्षी आहे.|A bat is a bird.', 'वटवाघूळ उडू शकते.|A bat can fly.', 3],
+    ['मुंबई ही भारताची राजधानी आहे.|Mumbai is the capital of India.', 'मुंबई हे मोठे शहर आहे.|Mumbai is a big city.', 3],
+    ['आंबा हे फळ आहे.|Mango is a fruit.', 'भारतात आंब्याची झाडे वाढतात.|Mango trees grow in India.', 1],
+    ['ऊन असलेल्या दिवशी ओले कपडे लवकर वाळतात.|Wet clothes dry faster on a sunny day.', 'उष्णतेमुळे पाण्याचे बाष्पीभवन लवकर होते.|Heat makes water evaporate faster.', 0],
+    ['गांडुळाला शेतकऱ्याचा मित्र म्हणतात.|The earthworm is called the farmer\'s friend.', 'गांडूळ माती भुसभुशीत करते.|The earthworm makes the soil soft and loose.', 0],
+    ['पेंग्विन उडू शकतात.|Penguins can fly.', 'पेंग्विन खूप थंड प्रदेशात राहतात.|Penguins live in very cold places.', 3],
+    ['मध मधमाश्या तयार करतात.|Honey is made by bees.', 'मधमाश्या पोळ्यात राहतात.|Bees live in hives.', 1],
+    ['वर फेकलेला चेंडू खाली येतो.|A ball thrown up comes down.', 'पृथ्वी प्रत्येक वस्तूला आपल्याकडे खेचते.|The Earth pulls everything towards itself.', 0],
+    ['बर्फ पाण्यावर तरंगतो.|Ice floats on water.', 'बर्फ हा पाण्याचाच घन प्रकार आहे.|Ice is water in solid form.', 1],
+    ['मासे पाण्यात राहतात.|Fish live in water.', 'मासे फुफ्फुसांनी श्वास घेतात.|Fish breathe with lungs.', 2],
+    ['उन्हाळ्यात दिवस मोठा असतो.|Days are long in summer.', 'हिवाळ्यात रात्री लहान असतात.|Nights are short in winter.', 2],
+  ];
+  const AR_WHY = ['R मुळेच A घडते|A happens because of R', 'दोन्ही खरे, पण A चे कारण R नाही|both are true, but R is not why A happens', 'A खरे, R चूक|A is true, R is false', 'A चूक, R खरे|A is false, R is true'];
+  K.a6_logicAR = ['रोजच्या जीवनातील विधान व कारण (A–R)|Everyday assertion and reason (A–R)', (R) => { const [a, r, k] = R.pick(ARS); return arQ(R, a, r, k, AR_WHY[k]); }, 2];
+  K.a6_wordFrom = ['दिलेल्या शब्दातील अक्षरांपासून बनणारा / न बनणारा शब्द|Word that can / cannot be made from the letters of a word', (R) => {
+    const BASES = 'EDUCATION TRIANGLE PAINTER CHAMPION STRANGER DAUGHTER BIRTHDAY HOSPITAL MOUNTAIN CARPENTER ELEPHANT BREAKFAST CHILDREN PLAYGROUND SANDWICH FRIENDSHIP TEACHER PRINCIPAL CREATURE GRANDSON'.split(' ');
+    const cnt = w => { const m = {}; for (const c of w) m[c] = (m[c] || 0) + 1; return m; }, can = (b, w) => { const B = cnt(b), W = cnt(w); return Object.keys(W).every(c => (B[c] || 0) >= W[c]); };
+    for (let t = 0; t < 30; t++) { const b = R.pick(BASES), all = [...new Set(WORDS_EN.map(w => w.toUpperCase()))].filter(w => w.length >= 3 && w !== b), yes = R.shuffle(all.filter(w => can(b, w))), no = R.shuffle(all.filter(w => !can(b, w) && [...w].filter(c => !b.includes(c)).length <= 1 && w.length >= 4));
+      if (yes.length < 3 || no.length < 3) continue; const notQ = R.r() < 0.6, a = notQ ? no[0] : yes[0], wr = notQ ? yes.slice(0, 3) : no.slice(0, 3), miss = [...(notQ ? a : wr[0])].find(c => (cnt(notQ ? a : wr[0])[c] || 0) > (cnt(b)[c] || 0));
+      return q4(R, notQ ? QQ(`${b} या शब्दातील अक्षरे वापरून (प्रत्येक अक्षर जितक्या वेळा आहे तितकेच) खालीलपैकी कोणता शब्द बनत नाही?`, `Which word can NOT be made from the letters of ${b} (each letter used only as many times as it is there)?`) : QQ(`${b} या शब्दातील अक्षरे वापरून खालीलपैकी कोणता शब्द बनतो?`, `Which word can be made from the letters of ${b}?`), a, wr,
+        [notQ ? `${a}: ${LNG('यात', 'needs')} ${miss} ${LNG(`हवे, ते ${b} मध्ये पुरेसे नाही`, `which ${b} does not have enough of`)}` : `${a} ✓`, L2('⚡ पर्यायातील प्रत्येक अक्षर मूळ शब्दात खोडत जा|⚡ strike each letter of the option off the given word')]); }
+    return null; }, 2];
+  K.a6_threeStmt = ['पहिली दोन विधाने खरी असतील तर तिसरे: खरे / खोटे / सांगता येत नाही|If the first two statements are true, the third is: true / false / uncertain', (R) => {
+    const [A, B, C] = R.shuffle(MALE).slice(0, 3), adj = R.pick([['मोठा', 'older'], ['उंच', 'taller'], ['वेगवान', 'faster']]), v = R.ri(0, 2), S = (x, y) => LNG(`${x[0]} ${y[0]}पेक्षा ${adj[0]} आहे`, `${x[1]} is ${adj[1]} than ${y[1]}`);
+    const opts = LNG(['खरे', 'खोटे', 'सांगता येत नाही', 'अर्धवट खरे'], ['True', 'False', 'Uncertain', 'Partly true']);
+    let s1, s2, s3, k;
+    if (v === 0) { s1 = S(A, B); s2 = S(B, C); s3 = R.r() < 0.5 ? S(A, C) : S(C, A); k = s3 === S(A, C) ? 0 : 1; }
+    else { s1 = S(B, A); s2 = S(B, C); s3 = R.r() < 0.5 ? S(A, C) : S(C, A); k = 2; }
+    return q4(R, QQ(`विधान 1: ${s1}.\nविधान 2: ${s2}.\nपहिली दोन विधाने खरी असतील तर विधान 3: "${s3}" हे —`, `Statement 1: ${s1}.\nStatement 2: ${s2}.\nIf the first two are true, statement 3: "${s3}" is —`), opts[k], [], [k === 2 ? LNG(`${B[0]} दोघांपेक्षा ${adj[0]}; पण ${A[0]} व ${C[0]} यांची तुलना दिलेली नाही`, `${B[1]} is ${adj[1]} than both, but ${A[1]} and ${C[1]} are not compared`) : `${nm(A)} > ${nm(B)} > ${nm(C)}`, L2('⚡ विधाने "> " खुणेने साखळीत लिहा; साखळी तुटली तर "सांगता येत नाही"|⚡ write the statements as a chain with ">"; a broken chain means "uncertain"')], { keep: opts }); }, 2];
+  const WD = [['रविवार', 'Sunday'], ['सोमवार', 'Monday'], ['मंगळवार', 'Tuesday'], ['बुधवार', 'Wednesday'], ['गुरुवार', 'Thursday'], ['शुक्रवार', 'Friday'], ['शनिवार', 'Saturday']], wd = i => LNG(WD[((i % 7) + 7) % 7][0], WD[((i % 7) + 7) % 7][1]);
+  K.a6_calDay = ['आठवड्याचे वार (आजपासून 45 दिवसांनी …)|Days of the week (45 days from today …)', (R) => {
+    const v = R.ri(0, 2), d = R.ri(0, 6);
+    if (v === 0) { const n = R.ri(10, 100), a = d + n;
+      return q4(R, QQ(`आज ${wd(d)} आहे. आजपासून ${n} दिवसांनी कोणता वार असेल?`, `Today is ${wd(d)}. What day will it be ${n} days from today?`), wd(a), [a + 1, a - 1, a + 2, d + n % 7 + 3].map(wd),
+        [`${n} ÷ 7 → ${LNG('बाकी', 'remainder')} ${n % 7}`, `${wd(d)} + ${n % 7} = ${wd(a)}`, L2('⚡ 7 दिवसांनी तोच वार येतो — फक्त 7 ने भागून उरलेली बाकी मोजा|⚡ every 7 days the same day comes back — count only the remainder after dividing by 7')]); }
+    if (v === 1) { const n = R.ri(8, 60), a = d - n;
+      return q4(R, QQ(`आज ${wd(d)} आहे. ${n} दिवसांपूर्वी कोणता वार होता?`, `Today is ${wd(d)}. What day was it ${n} days ago?`), wd(a), [a + 1, a - 1, d + n, a + 2].map(wd), [`${n} ÷ 7 → ${LNG('बाकी', 'remainder')} ${n % 7}`, `${wd(d)} − ${n % 7} = ${wd(a)}`, L2('⚡ मागे जाताना बाकी वजा करा|⚡ going back, subtract the remainder')]); }
+    const DW = [[2, 'उद्यानंतरचा दिवस', 'the day after tomorrow'], [1, 'उद्या', 'tomorrow'], [-1, 'काल', 'yesterday'], [-2, 'कालच्या आधीचा दिवस', 'the day before yesterday']];
+    const T = R.pick(DW.slice(0, 3)), U = R.pick(DW.filter(u => u[0] !== T[0])), a = d - T[0] + U[0], be = (x, past) => LNG(past ? 'होता' : 'असेल', past ? 'was' : 'is');
+    return q4(R, QQ(`${T[1]} ${wd(d)} ${be(0, T[0] < 0)}, तर ${U[1]} कोणता वार ${U[0] < 0 ? 'होता' : 'असेल'}?`, `If ${T[2]} ${be(0, T[0] < 0)} ${wd(d)}, what day ${U[0] < 0 ? 'was' : 'will'} ${U[2]}${U[0] < 0 ? '' : ' be'}?`), wd(a), [a + 1, a - 1, d, a + 2].map(wd),
+      [`${LNG('आज', 'today')} = ${wd(d - T[0])}`, `${LNG(U[1], U[2])} = ${wd(a)}`, L2('⚡ आधी "आज" कोणता वार ते काढा|⚡ first find what day today is')]); }, 2];
+  K.a6_alphaCount = ['शब्दातील अक्षरे वर्णमालेनुसार लावा (कितवे अक्षर / किती आधी)|Letters of a word in alphabetical order (which place / how many before)', (R) => {
+    const w = R.pick(WORDS_EN.filter(x => x.length >= 5 && distinct(x))).toUpperCase(), s = [...w].sort(), k = R.ri(1, s.length - 2);
+    if (R.r() < 0.5) return q4(R, QQ(`${w} या शब्दातील अक्षरे वर्णमालेच्या क्रमाने लावली तर ${k + 1} वे अक्षर कोणते?`, `If the letters of ${w} are arranged in alphabetical order, which letter comes ${ORD(k + 1)}?`), s[k], s.filter((_, i) => i !== k),
+      [s.join(' '), `${k + 1} → ${s[k]}`, L2('⚡ A पासून पुढे शब्दात असलेली अक्षरे क्रमाने खोडा|⚡ go from A onwards and tick the letters that are in the word')]);
+    return q4(R, QQ(`${w} या शब्दातील अक्षरे वर्णमालेच्या क्रमाने लावली तर ${s[k]} च्या आधी किती अक्षरे येतील?`, `If the letters of ${w} are arranged in alphabetical order, how many letters come before ${s[k]}?`), String(k), [k + 1, k - 1, k + 2, s.length - k - 1].filter(x => x >= 0 && x !== k).map(String),
+      [s.join(' '), `${s[k]} ${LNG('च्या आधी', 'has before it')} ${k}`, L2('⚡ क्रमाने लिहून मोजा|⚡ write them in order and count')]); }, 1];
+
+
+  /* ── own figures of the Intelligence lessons (J5). Every picture carries its drawing data, and aissee-gate measures the
+     answer back from it: angles of the turning arrow / sector, counts of sides, dots and sticks, the 3 × 3 grid's shapes,
+     the numbers in the number figures (rule found from the full figures, then the "?"), cells of the mirrored figure, the
+     hidden figure's segments, all the triangles / squares of a line figure, the faces of the dice, the Venn circles, the
+     shaded parts, the holes of the folded paper. No figure is copied from a paper. ── */
+  const FLAB = 'ABCDEFGHJKLMNPQRSTUVWXYZ'.split('');
+  const labs = (R, n) => R.shuffle(FLAB).slice(0, n);
+  const ofq = (q, map) => { if (!q) return q; q.ofig = {}; for (const k of OPT) { const s = map[q.options[k]]; if (!s) return null; q.ofig[k] = s; } return q; };
+  const OSVG = (body, data = '') => SVG(84, 84, `<rect x="2" y="2" width="80" height="80" fill="none" stroke="#999" stroke-width="1"/>${body}`, data);
+  const P2 = n => +(+n).toFixed(2);
+  const rad = d => d * Math.PI / 180;
+  const at = (cx, cy, r, deg) => [P2(cx + r * Math.cos(rad(deg))), P2(cy - r * Math.sin(rad(deg)))];
+  // a motif turned by `deg` (0 = pointing right, counter-clockwise): arrow | sector | flag (all carry .arw or .sec)
+  const motif = (kind, cx, cy, deg, r = 28) => {
+    if (kind === 'arrow') { const [x, y] = at(cx, cy, r, deg), [a1, b1] = at(x, y, 9, deg + 150), [a2, b2] = at(x, y, 9, deg - 150);
+      return `<circle cx="${cx}" cy="${cy}" r="${r + 4}" fill="none" stroke="#bbb"/><line class="arw" x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#111" stroke-width="3"/><polygon points="${x},${y} ${a1},${b1} ${a2},${b2}" fill="#111"/>`; }
+    if (kind === 'sector') { const [x1, y1] = at(cx, cy, r, deg - 22.5), [x2, y2] = at(cx, cy, r, deg + 22.5);
+      return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#fff" stroke="#111" stroke-width="2"/><path class="sec" d="M${cx},${cy} L${x1},${y1} A${r},${r} 0 0 0 ${x2},${y2} Z" fill="#f59e0b" stroke="#111"/>`; }
+    const [x, y] = at(cx, cy, r, deg), [fx, fy] = at(cx + (x - cx) * 0.55, cy + (y - cy) * 0.55, 13, deg + 90), [gx, gy] = at(x, y, 0.1, deg);
+    return `<rect x="${cx - r - 2}" y="${cy - r - 2}" width="${2 * r + 4}" height="${2 * r + 4}" fill="none" stroke="#bbb"/><line class="arw" x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#111" stroke-width="3"/><polygon points="${P2(cx + (x - cx) * 0.55)},${P2(cy + (y - cy) * 0.55)} ${fx},${fy} ${gx},${gy}" fill="#2563eb" stroke="#111"/><circle cx="${cx}" cy="${cy}" r="3" fill="#111"/>`;
+  };
+  const MOT_N = { arrow: ['बाण', 'arrow'], sector: ['रंगवलेला भाग', 'shaded part'], flag: ['झेंडा', 'flag'] };
+  const norm = d => ((d % 360) + 360) % 360;
+  const pan = (i, x, body, lab) => `<g class="pan" data-i="${i}" data-cx="${x}" data-cy="48">${body}</g>` + (lab ? TXF(x, 104, lab, 'font-size="13" font-weight="700"') : '');
+  const angWord = d => { d = norm(d); return d === 0 ? LNG('न फिरता', 'not turned') : d === 180 ? LNG('180° फिरले', 'turned 180°') : d <= 180 ? LNG(`घड्याळाच्या उलट दिशेने ${d}°`, `${d}° anticlockwise`) : LNG(`घड्याळाच्या दिशेने ${360 - d}°`, `${360 - d}° clockwise`); };
+
+  /* ── 10. a6i_figAn आकृती सहसंबंध, मालिका व जाळी ── */
+  K.a6_rotAn = ['आकृती सहसंबंध: फिरणारा बाण / झेंडा / भाग (आकृती)|Figure analogy: a turning arrow, flag or shaded part (figure)', (R) => {
+    const kind = R.pick(['arrow', 'sector', 'flag']), dl = R.pick([45, 90, 135, 180, -45, -90, -135]), t1 = R.ri(0, 7) * 45, t3 = R.pick([...Array(8).keys()].map(i => i * 45).filter(t => t !== t1 && norm(t - t1) !== 180)), ans = norm(t3 + dl);
+    const cand = [...new Set([ans, norm(t3 - dl), norm(ans + 90), norm(ans + 180), norm(t3), norm(ans - 45)])].filter((x, i) => i === 0 || x !== ans).slice(0, 4); if (cand.length < 4) return null;
+    const [l1, l2, l3] = labs(R, 3), fig = SVG(340, 112, pan(0, 46, motif(kind, 46, 48, t1), l1) + pan(1, 126, motif(kind, 126, 48, t1 + dl), l2) + TXF(170, 54, '::', 'font-size="22" font-weight="700"') + pan(2, 214, motif(kind, 214, 48, t3), l3) + TXF(294, 58, '?', 'font-size="34" font-weight="700"') + TXF(86, 54, ':', 'font-size="22" font-weight="700"') + TXF(254, 54, ':', 'font-size="22" font-weight="700"'), ' data-ask="rotAn"');
+    const map = {}, txt = cand.map(d => { const t = `${L2(MOT_N[kind].join('|'))} ${norm(d)}°`; map[t] = OSVG(`<g class="pan" data-cx="42" data-cy="42">${motif(kind, 42, 42, d, 26)}</g>`, ' data-ask="rotAn"'); return t; });
+    return ofq(q4(R, QQ(`आकृती ${l1} : आकृती ${l2} :: आकृती ${l3} : ? — ${l1} पासून ${l2} जसा ${MOT_N[kind][0]} फिरला, तसाच ${l3} फिरवा. उत्तर-आकृती निवडा.`, `Figure ${l1} : figure ${l2} :: figure ${l3} : ? — turn ${l3} the way the ${MOT_N[kind][1]} turned from ${l1} to ${l2}. Choose the answer figure.`), txt[0], txt.slice(1),
+      [`${l1} → ${l2}: ${angWord(dl)}`, `${l3} ${LNG('ला तितकेच फिरवा', 'turned the same way')} → ${norm(ans)}°`, L2('⚡ एका टोकावर लक्ष ठेवा: ते घड्याळाच्या दिशेने की उलट, किती पायऱ्या (45° = एक पायरी) फिरले?|⚡ watch one tip: clockwise or anticlockwise, and how many 45° steps?')], { fig }), map); }, 3];
+  const POLY = (n, cx, cy, r) => (n === 1 ? `<circle class="sd" data-n="0" cx="${cx}" cy="${cy}" r="${r * 0.8}" fill="#fff" stroke="#111" stroke-width="2"/>` : `<polygon class="sd" points="${Array.from({ length: n }, (_, i) => at(cx, cy, r, 90 + i * 360 / n).join(',')).join(' ')}" fill="#fff" stroke="#111" stroke-width="2"/>`);
+  const DOTS = (k, cx, cy) => Array.from({ length: k }, (_, i) => { const c = Math.min(k, 3), x = cx - (c - 1) * 6 + (i % 3) * 12, y = cy - (Math.ceil(k / 3) - 1) * 6 + Math.floor(i / 3) * 12; return `<circle class="dt" cx="${x}" cy="${y}" r="3.5" fill="#111"/>`; }).join('');
+  K.a6_sideAn = ['आकृती सहसंबंध: बाजू / ठिपके वाढतात (आकृती)|Figure analogy: sides or dots go up (figure)', (R) => {
+    const by = R.pick(['sides', 'dots']), k = R.pick([1, 2, -1, 1]), n1 = R.ri(3, 6), n3 = R.pick([3, 4, 5, 6].filter(x => x !== n1)), a = n3 + k; if (a < 3 || a > 8 || n1 + k < 3 || n1 + k > 8) return null;
+    const shp = R.ri(3, 6), draw = (n, cx, cy) => (by === 'sides' ? POLY(n, cx, cy, 30) : POLY(shp, cx, cy, 33) + DOTS(n, cx, cy + 2));
+    const cand = [...new Set([a, a + 1, a - 1, n3, a + 2])].filter(x => x >= 3 && x <= 8).slice(0, 4); if (cand.length < 4) return null;
+    const [l1, l2, l3] = labs(R, 3), fig = SVG(340, 112, pan(0, 46, draw(n1, 46, 48), l1) + TXF(86, 54, ':', 'font-size="22" font-weight="700"') + pan(1, 126, draw(n1 + k, 126, 48), l2) + TXF(170, 54, '::', 'font-size="22" font-weight="700"') + pan(2, 214, draw(n3, 214, 48), l3) + TXF(254, 54, ':', 'font-size="22" font-weight="700"') + TXF(294, 58, '?', 'font-size="34" font-weight="700"'), ` data-ask="cntAn" data-by="${by}"`);
+    const map = {}, txt = cand.map(n => { const t = by === 'sides' ? LNG(`${n} बाजूंची आकृती`, `a shape with ${n} sides`) : LNG(`${n} ठिपके`, `${n} dots`); map[t] = OSVG(`<g class="pan">${by === 'sides' ? POLY(n, 42, 42, 30) : POLY(shp, 42, 42, 33) + DOTS(n, 42, 44)}</g>`, ` data-ask="cntAn" data-by="${by}"`); return t; });
+    return ofq(q4(R, QQ(`आकृती ${l1} : आकृती ${l2} :: आकृती ${l3} : ? — योग्य उत्तर-आकृती निवडा.`, `Figure ${l1} : figure ${l2} :: figure ${l3} : ? — choose the right answer figure.`), txt[0], txt.slice(1),
+      [`${l1} → ${l2}: ${by === 'sides' ? LNG('बाजू', 'sides') : LNG('ठिपके', 'dots')} ${k > 0 ? '+' : ''}${k}`, `${l3}: ${n3} → ${a}`, L2('⚡ आकृतीतील एकच गोष्ट बदलते: बाजू, ठिपके, रंग की दिशा — ती आधी शोधा|⚡ only one thing changes: sides, dots, shading or direction — find it first')], { fig }), map); }, 2];
+  K.a6_figSer = ['आकृती मालिका: पुढची आकृती (फिरणारा बाण, सरकणारा ठिपका, वाढणाऱ्या रेषा)|Figure series: the next figure (turning arrow, moving dot, growing lines)', (R) => {
+    const v = R.pick(['rot', 'rot', 'dot', 'cnt']), L4 = labs(R, 4), map = {}; let fig, txt, steps;
+    if (v === 'cnt') { const s0 = R.ri(1, 3), d = R.pick([1, 1, 2]), a = s0 + 4 * d, shp = R.ri(3, 6);
+      const lines = n => Array.from({ length: n }, (_, i) => { const y1 = -20 + Math.floor(i / 5) * 22; return `<line class="ln" x1="${-22 + (i % 5) * 11}" y1="${y1}" x2="${-22 + (i % 5) * 11}" y2="${y1 + 18}" stroke="#111" stroke-width="2.4"/>`; }).join('');
+      const one = (n, cx) => `<g transform="translate(${cx},40)">${lines(n)}</g>`;
+      fig = SVG(340, 112, [0, 1, 2, 3].map(i => pan(i, 38 + i * 76, one(s0 + i * d, 38 + i * 76), L4[i])).join('') + TXF(322, 58, '?', 'font-size="30" font-weight="700"'), ' data-ask="serCnt"');
+      if (a > 10) return null; const cand = [...new Set([a, a + 1, a - 1, a + d + 1, a - d])].filter(x => x > 0 && x <= 12).slice(0, 4); if (cand.length < 4) return null;
+      txt = cand.map(n => { const t = LNG(`${n} रेषा`, `${n} lines`); map[t] = OSVG(`<g class="pan"><g transform="translate(42,30)">${lines(n)}</g></g>`, ' data-ask="serCnt"'); return t; });
+      steps = [`${LNG('रेषा', 'lines')}: ${[0, 1, 2, 3].map(i => s0 + i * d).join(', ')} → ${a}`, L2('⚡ प्रत्येक आकृतीत काय वाढते ते मोजा|⚡ count what grows in each figure')]; void shp;
+    } else { const kind = v === 'dot' ? 'dot' : R.pick(['arrow', 'flag']), dl = R.pick([45, 90, -45, -90, 135]), t0 = R.ri(0, 7) * 45, a = norm(t0 + 4 * dl);
+      const draw = (deg, cx, cy, r) => (kind === 'dot' ? `<rect x="${cx - r}" y="${cy - r}" width="${2 * r}" height="${2 * r}" fill="#fff" stroke="#111" stroke-width="2"/>` + (() => { const p = Math.round(norm(deg) / 45), sq = [[1, 0], [1, -1], [0, -1], [-1, -1], [-1, 0], [-1, 1], [0, 1], [1, 1]][p]; return `<circle class="mk" cx="${P2(cx + sq[0] * (r - 6))}" cy="${P2(cy + sq[1] * (r - 6))}" r="6" fill="#dc2626"/>`; })() : motif(kind, cx, cy, deg, r));
+      fig = SVG(340, 112, [0, 1, 2, 3].map(i => pan(i, 38 + i * 76, draw(t0 + i * dl, 38 + i * 76, 48, 26), L4[i])).join('') + TXF(322, 58, '?', 'font-size="30" font-weight="700"'), ' data-ask="serRot"');
+      const cand = [...new Set([a, norm(a + dl), norm(a - dl), norm(a + 180), norm(t0 + 3 * dl)])].filter((x, i) => i === 0 || x !== a).slice(0, 4); if (cand.length < 4) return null;
+      txt = cand.map(d => { const t = `${kind === 'dot' ? LNG('ठिपका', 'dot') : L2(MOT_N[kind].join('|'))} ${d}°`; map[t] = OSVG(`<g class="pan" data-cx="42" data-cy="42">${draw(d, 42, 42, 26)}</g>`, ' data-ask="serRot"'); return t; });
+      steps = [`${LNG('प्रत्येक पायरी', 'each step')}: ${angWord(dl)}`, `${L4[3]} → ? : ${angWord(dl)}`, L2('⚡ पहिल्या दोन आकृत्यांतील बदल शोधा आणि तो पुढच्या आकृत्यांत तपासा|⚡ find the change from the first figure to the second and test it on the rest')]; }
+    return ofq(q4(R, QQ(`आकृत्या ${L4.join(', ')} एका क्रमाने बदलतात. त्याच क्रमाने पुढची (?) आकृती कोणती?`, `Figures ${L4.join(', ')} change in an order. Which figure comes next (?) in the same order?`), txt[0], txt.slice(1), steps, { fig }), map); }, 3];
+  const G3 = { ci: (x, y) => `<circle class="f" cx="${x}" cy="${y}" r="6" fill="#111"/>`, sq: (x, y) => `<rect class="f" x="${x - 6}" y="${y - 6}" width="12" height="12" fill="#111"/>`, tr: (x, y) => `<polygon class="f" points="${x},${y - 7} ${x + 7},${y + 6} ${x - 7},${y + 6}" fill="#111"/>` };
+  const G3N = { ci: ['वर्तुळ', 'circle'], sq: ['चौरस', 'square'], tr: ['त्रिकोण', 'triangle'] };
+  const g3cell = (s, n, cx, cy) => Array.from({ length: n }, (_, i) => G3[s](cx - (n - 1) * 9 + i * 18, cy)).join('');
+  K.a6_grid3 = ['3 × 3 आकृती जाळी: रिकामी जागा भरा (आकृती)|3 × 3 figure grid: fill the empty box (figure)', (R) => {
+    const SH = R.shuffle(['ci', 'sq', 'tr']), CN = R.shuffle([1, 2, 3]), mr = R.ri(0, 2), mc = R.ri(0, 2), cell = (r, c) => [SH[(r + c) % 3], CN[(r + 2 * c) % 3]];
+    let b = ''; for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) { const x = 95 + c * 60, y = 8 + r * 50; b += `<rect x="${x}" y="${y}" width="60" height="50" fill="#fff" stroke="#111" stroke-width="1.5"/>`;
+      b += r === mr && c === mc ? `<g class="cell" data-r="${r}" data-c="${c}" data-miss="1">${TXF(x + 30, y + 34, '?', 'font-size="26" font-weight="700"')}</g>` : `<g class="cell" data-r="${r}" data-c="${c}">${g3cell(...cell(r, c), x + 30, y + 25)}</g>`; }
+    const [s, n] = cell(mr, mc), so = SH.find(z => z !== s), no = CN.find(z => z !== n), cand = [[s, n], [s, no], [so, n], [so, no]];
+    const tag = R.pick(FLAB), fig = SVG(340, 160, b + TXF(50, 86, `${LNG('जाळी', 'grid')} ${tag}`, 'font-size="13" font-weight="700"'), ' data-ask="grid3"');
+    const map = {}, txt = cand.map(([z, k]) => { const t = LNG(`${k} ${G3N[z][0]}`, `${k} ${G3N[z][1]}${k > 1 ? 's' : ''}`); map[t] = OSVG(`<g class="cell" data-ans="1">${g3cell(z, k, 42, 42)}</g>`, ' data-ask="grid3"'); return t; });
+    return ofq(q4(R, QQ(`(ओळ ${mr + 1}, स्तंभ ${mc + 1} रिकामा) जाळी ${tag} मधील प्रत्येक ओळीत व स्तंभात प्रत्येक आकार एकदाच आणि प्रत्येक संख्या (1, 2, 3) एकदाच आहे. "?" च्या जागी कोणती आकृती येईल?`, `(row ${mr + 1}, column ${mc + 1} is empty) In grid ${tag}, every row and every column has each shape once and each number (1, 2, 3) once. Which figure goes in place of "?"?`), txt[0], txt.slice(1),
+      [`${LNG('ओळ', 'row')} ${mr + 1}: ${LNG('उरलेला आकार', 'missing shape')} = ${LNG(G3N[s][0], G3N[s][1])}`, `${LNG('उरलेली संख्या', 'missing number')} = ${n}`, L2('⚡ ओळीत कोणता आकार व कोणती संख्या नाही ते पाहा; स्तंभाने खात्री करा|⚡ see which shape and which number the row lacks; check with the column')], { fig }), map); }, 2];
+  // growing patterns: stage n has f(n) dots (drawn), the answer for stage k is measured by fitting the drawn stages
+  const GROW = [['line', n => 2 * n + 1, (n, ox, oy) => { const p = []; for (let i = 0; i < 2 * n + 1; i++) p.push([ox + (i % 7) * 9, oy + Math.floor(i / 7) * 9]); return p; }, 'रांग|row'],
+    ['tri', n => n * (n + 1) / 2, (n, ox, oy) => { const p = []; for (let r = 0; r < n; r++) for (let c = 0; c <= r; c++) p.push([ox + (n - r) * 4.5 + c * 9, oy + r * 9]); return p; }, 'त्रिकोण|triangle'],
+    ['sq', n => n * n, (n, ox, oy) => { const p = []; for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) p.push([ox + c * 9, oy + r * 9]); return p; }, 'चौरस|square'],
+    ['L', n => 2 * n - 1, (n, ox, oy) => { const p = []; for (let i = 0; i < n; i++) p.push([ox, oy + i * 8]); for (let i = 1; i < n; i++) p.push([ox + i * 8, oy + (n - 1) * 8]); return p; }, 'L आकार|L shape'],
+    ['rect', n => n * (n + 1), (n, ox, oy) => { const p = []; for (let r = 0; r < n; r++) for (let c = 0; c <= n; c++) p.push([ox + c * 8, oy + r * 8]); return p; }, 'आयत|rectangle'],
+    ['plus', n => 4 * n + 1, (n, ox, oy) => { const p = [[ox, oy]]; for (let i = 1; i <= n; i++) p.push([ox + i * 7, oy], [ox - i * 7, oy], [ox, oy + i * 7], [ox, oy - i * 7]); return p; }, 'अधिक चिन्ह|plus']];
+  K.a6_starCount = ['वाढणारा आकृतिबंध: n व्या आकृतीत किती ठिपके? (आकृती)|Growing pattern: how many dots in figure n? (figure)', (R) => {
+    const g = R.pick(GROW), k = R.ri(5, g[0] === 'sq' || g[0] === 'rect' ? 9 : 12), a = g[1](k), cen = { line: [10, 30], tri: [12, 14], sq: [14, 14], L: [16, 12], rect: [12, 16], plus: [44, 52] }[g[0]];
+    const stages = [1, 2, 3].map(n => `<g class="stage" data-n="${n}">${g[2](n, 20 + (n - 1) * 110 + cen[0], cen[1]).map(([x, y]) => `<circle class="dt" cx="${P2(x)}" cy="${P2(y)}" r="3" fill="#111"/>`).join('')}</g>` + TXF(55 + (n - 1) * 110, 112, LNG(`आकृती ${n}`, `figure ${n}`), 'font-size="12" font-weight="700"')).join('');
+    const fig = SVG(340, 120, stages, ` data-ask="grow" data-k="${k}"`), d = g[1](3) - g[1](2);
+    return q4(R, QQ(`आकृती 1, 2, 3 मध्ये ठिपक्यांचा ${g[3].split('|')[0]} वाढत जातो. याच नियमाने आकृती ${k} मध्ये किती ठिपके असतील?`, `In figures 1, 2, 3 a ${g[3].split('|')[1]} of dots grows. By the same rule, how many dots will figure ${k} have?`), String(a), take3(a, [g[1](3) + (k - 3) * d, a + 1, a - k, g[1](k - 1), g[1](k + 1), 3 * k]).slice(0, 5),
+      [`${LNG('ठिपके', 'dots')}: ${[1, 2, 3].map(g[1]).join(', ')}`, `${LNG('आकृती', 'figure')} ${k} → ${a}`, L2('⚡ फरक मोजा: फरक सारखा तर बेरीज-मालिका; फरक वाढत असेल तर वर्ग / त्रिकोणी संख्या|⚡ count the gaps: the same gap means add each time; growing gaps mean squares or triangle numbers')], { fig }); }, 2];
+
+  /* ── 6. a6i_math: number figures (triangles, quarters, trees, wheel, 3 × 3 table) ── */
+  // rules of three inputs (a top, b left, c right) and of two (l, r); aissee-gate holds its own copy and checks that only one rule fits
+  const NR3 = [['a+b+c', (a, b, c) => a + b + c], ['a*b+c', (a, b, c) => a * b + c], ['a*b-c', (a, b, c) => a * b - c], ['(a+b)*c', (a, b, c) => (a + b) * c], ['a*b*c', (a, b, c) => a * b * c], ['(b+c)*a', (a, b, c) => (b + c) * a], ['b*c-a', (a, b, c) => b * c - a], ['a+b*c', (a, b, c) => a + b * c]];
+  const NR2 = [['l+r', (l, r) => l + r], ['l*r', (l, r) => l * r], ['l*r+1', (l, r) => l * r + 1], ['(l+r)*2', (l, r) => (l + r) * 2], ['l*l+r', (l, r) => l * l + r], ['l*r-l', (l, r) => l * r - l], ['l*l+r*r', (l, r) => l * l + r * r]];
+  const NRS = { a: ['वरची संख्या', 'the top number'], b: ['डावी संख्या', 'the left number'], c: ['उजवी संख्या', 'the right number'], l: ['डावी', 'left'], r: ['उजवी', 'right'] };
+  const NT = (x, y, v, p) => `<text class="n" data-p="${p}" x="${x}" y="${y}" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle">${v}</text>`;
+  K.a6_numTree = ['आकृतीतील अंक-कोडे: त्रिकोण, वर्तुळाचे भाग, झाड, चाक (आकृती)|Number puzzle in a figure: triangles, circle quarters, trees, a wheel (figure)', (R) => {
+    const type = R.pick(['tri', 'quad', 'tree', 'wheel', 'tri']);
+    if (type === 'wheel') { const op = R.pick(['sum', 'prod']), C = op === 'sum' ? R.ri(15, 40) : R.pick([24, 36, 48, 60, 72]), ps = [];
+      const divs = []; for (let i = 2; i < C; i++) if (C % i === 0 && i * i <= C) divs.push(i); if (op === 'prod' && divs.length < 4) return null;
+      const used = new Set(); for (let t = 0; ps.length < 4 && t < 50; t++) { const x = op === 'sum' ? R.ri(1, C - 1) : R.pick(divs), y = op === 'sum' ? C - x : C / x; if (used.has(x) || used.has(y)) continue; used.add(x); used.add(y); ps.push([x, y]); }
+      if (ps.length < 4) return null; const miss = R.ri(0, 7), vals = Array(8); ps.forEach(([x, y], i) => { vals[i] = x; vals[i + 4] = y; });
+      let b = `<circle cx="170" cy="100" r="88" fill="#fff" stroke="#111" stroke-width="2"/><circle cx="170" cy="100" r="26" fill="#fef3c7" stroke="#111" stroke-width="2"/>`;
+      for (let i = 0; i < 8; i++) { const [x1, y1] = at(170, 100, 26, 22.5 + i * 45), [x2, y2] = at(170, 100, 88, 22.5 + i * 45); b += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#111" stroke-width="1.5"/>`; const [tx, ty] = at(170, 100, 58, 90 - i * 45); b += NT(tx, ty + 5, i === miss ? '?' : vals[i], `s${i}`); }
+      b += NT(170, 106, C, 'x'); const a = vals[miss], fig = SVG(340, 200, `<g class="fg">${b}</g>`, ` data-ask="numfig" data-type="wheel"`);
+      return q4(R, QQ(`चाकातील संख्या एका नियमाने लावल्या आहेत (मधली संख्या ${C}; ? च्या समोर ${vals[(miss + 4) % 8]}). प्रश्नचिन्हाच्या जागी कोणती संख्या येईल?`, `The numbers in the wheel follow one rule (centre ${C}; opposite ? is ${vals[(miss + 4) % 8]}). Which number comes in place of the question mark?`), String(a), take3(a, [op === 'sum' ? Math.floor(C / 2) : C - vals[(miss + 4) % 8], a + 1, a - 2, a * 2, vals[(miss + 4) % 8] + 1]).slice(0, 5),
+        [`${LNG('समोरासमोरच्या दोन संख्यांचा', 'two opposite numbers')} ${op === 'sum' ? LNG('बेरीज', 'add up to') : LNG('गुणाकार', 'multiply to')} = ${C}`, `${op === 'sum' ? `${C} − ${vals[(miss + 4) % 8]}` : `${C} ÷ ${vals[(miss + 4) % 8]}`} = ${a}`, L2('⚡ चाकात आधी समोरासमोरच्या जोड्या तपासा|⚡ in a wheel, test the opposite pairs first')], { fig }); }
+    const two = type === 'tree', rules = two ? NR2 : NR3;
+    for (let t = 0; t < 60; t++) { const [rn, f] = R.pick(rules), F = Array.from({ length: 3 }, () => (two ? [R.ri(2, 9), R.ri(2, 9)] : [R.ri(1, 9), R.ri(1, 9), R.ri(1, 9)]));
+      const out = F.map(x => f(...x)); if (out.some(v => v < 0 || v > 400)) continue;
+      const fits = rules.filter(([, g]) => F.slice(0, 2).every((x, i) => g(...x) === out[i])); if (new Set(fits.map(([, g]) => g(...F[2]))).size !== 1) continue;
+      const a = out[2]; let b = '';
+      F.forEach((x, i) => { const cx = type === 'tri' ? 58 + i * 112 : 60 + i * 110, last = i === 2, o = last ? '?' : out[i];
+        if (type === 'tri') b += `<g class="fg"><polygon points="${cx},20 ${cx + 42},104 ${cx - 42},104" fill="#fff" stroke="#111" stroke-width="2"/>${NT(cx, 15, x[0], 'a')}${NT(cx - 36, 122, x[1], 'b')}${NT(cx + 36, 122, x[2], 'c')}${NT(cx, 86, o, 'x')}</g>`;
+        else if (type === 'quad') b += `<g class="fg"><circle cx="${cx}" cy="64" r="46" fill="#fff" stroke="#111" stroke-width="2"/><line x1="${cx - 46}" y1="64" x2="${cx + 46}" y2="64" stroke="#111"/><line x1="${cx}" y1="18" x2="${cx}" y2="110" stroke="#111"/>${NT(cx - 21, 50, x[0], 'a')}${NT(cx + 21, 50, x[1], 'b')}${NT(cx - 21, 90, x[2], 'c')}${NT(cx + 21, 90, o, 'x')}</g>`;
+        else b += `<g class="fg"><line x1="${cx}" y1="30" x2="${cx - 30}" y2="92" stroke="#111" stroke-width="2"/><line x1="${cx}" y1="30" x2="${cx + 30}" y2="92" stroke="#111" stroke-width="2"/><circle cx="${cx}" cy="30" r="17" fill="#fef3c7" stroke="#111" stroke-width="2"/><circle cx="${cx - 30}" cy="96" r="17" fill="#fff" stroke="#111" stroke-width="2"/><circle cx="${cx + 30}" cy="96" r="17" fill="#fff" stroke="#111" stroke-width="2"/>${NT(cx, 35, o, 'x')}${NT(cx - 30, 101, x[0], 'l')}${NT(cx + 30, 101, x[1], 'r')}</g>`; });
+      const fig = SVG(340, 130, b, ` data-ask="numfig" data-type="${type}"`), say = rn.replace(/\*/g, ' × ').replace(/\+/g, ' + ').replace(/-/g, ' − ');
+      const how = type === 'quad' ? LNG('वरच्या डाव्या (a), वरच्या उजव्या (b), खालच्या डाव्या (c) संख्यांवरून खालची उजवी', 'top-left (a), top-right (b), bottom-left (c) give bottom-right') : type === 'tri' ? LNG('कोपऱ्यांतील संख्यांवरून (a वर, b डावीकडे, c उजवीकडे) आतली संख्या', 'the corner numbers (a top, b left, c right) give the number inside') : LNG('खालच्या दोन संख्यांवरून (l, r) वरची संख्या', 'the two lower numbers (l, r) give the top number');
+      const nearby = rules.map(([, g]) => g(...F[2])).filter(v => v >= 0);
+      return q4(R, QQ(`तिन्ही आकृत्यांत संख्या एकाच नियमाने आहेत (${how}; पहिली आकृती: ${F[0].join(', ')} → ${out[0]}). प्रश्नचिन्हाच्या जागी कोणती संख्या?`, `All three figures follow one rule (${how}; first figure: ${F[0].join(', ')} → ${out[0]}). Which number comes in place of the question mark?`), String(a), take3(a, [...nearby, a + 1, a - 1, a + 10]).slice(0, 6),
+        [`${LNG('नियम', 'Rule')}: ${say}`, ...F.slice(0, 2).map((x, i) => `${x.join(', ')} → ${out[i]}`), `${F[2].join(', ')} → ${a}`, L2('⚡ पहिल्या आकृतीत बेरीज, गुणाकार, गुणाकार ± एक संख्या असे क्रमाने तपासा, आणि नियम दुसऱ्या आकृतीत पडताळा|⚡ in the first figure try sum, product, product ± a number in turn, then check the rule on the second figure')], { fig }); }
+    return null; }, 3];
+  K.a6_numGrid = ['संख्यांची 3 × 3 जाळी: गाळलेली संख्या (आकृती)|3 × 3 number grid: the missing number (figure)', (R) => {
+    for (let t = 0; t < 60; t++) { const [rn, f] = R.pick(NR2.slice(0, 6)), M = Array.from({ length: 3 }, () => { const l = R.ri(2, 9), r = R.ri(2, 9); return [l, r, f(l, r)]; });
+      if (M.some(r => r[2] > 200) || new Set(M.map(r => r.join())).size < 3) continue; const fitR = NR2.filter(([, g]) => M.slice(0, 2).every(r => g(r[0], r[1]) === r[2])), predR = new Set(fitR.map(([, g]) => g(M[2][0], M[2][1])));
+      const C = [0, 1, 2].map(j => M.map(r => r[j])), fitC = NR2.filter(([, g]) => [0, 1].every(j => g(C[j][0], C[j][1]) === C[j][2])), predC = new Set(fitC.map(([, g]) => g(C[2][0], C[2][1])));
+      if (predR.size !== 1 || (predC.size && [...predC][0] !== M[2][2]) || predC.size > 1) continue;
+      const a = M[2][2]; let b = ''; for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) { const x = 95 + j * 50, y = 10 + i * 40; b += `<rect x="${x}" y="${y}" width="50" height="40" fill="#fff" stroke="#111" stroke-width="1.5"/>` + NT(x + 25, y + 26, i === 2 && j === 2 ? '?' : M[i][j], `r${i}c${j}`); }
+      const fig = SVG(340, 132, `<g class="fg">${b}</g>`, ' data-ask="numfig" data-type="grid"'), say = rn.replace(/\*/g, ' × ').replace(/\+/g, ' + ').replace(/-/g, ' − ').replace(/l/g, LNG('पहिली', 'first')).replace(/r/g, LNG('दुसरी', 'second'));
+      return q4(R, QQ(`जाळीतील प्रत्येक ओळीत संख्या एकाच नियमाने आहेत (${M[0].join(', ')} …). प्रश्नचिन्हाच्या जागी कोणती संख्या?`, `Each row of the grid follows one rule (${M[0].join(', ')} …). Which number comes in place of the question mark?`), String(a), take3(a, [...NR2.map(([, g]) => g(M[2][0], M[2][1])), a + 1, a - 1]).slice(0, 6),
+        [`${LNG('नियम', 'Rule')}: ${LNG('तिसरी', 'third')} = ${say}`, ...M.slice(0, 2).map(r => `${r[0]}, ${r[1]} → ${r[2]}`), `${M[2][0]}, ${M[2][1]} → ${a}`, L2('⚡ आधी पहिली ओळ सोडवा, दुसरीने खात्री करा|⚡ crack the first row, confirm with the second')], { fig }); }
+    return null; }, 2];
+
+  /* ── 11. a6i_figVis आरसा, लपलेली व विजोड आकृती ── */
+  // a polyomino of 5–6 cells with one marked cell; all 8 turns / flips are different (so every image is told apart)
+  const T8 = [([x, y]) => [x, y], ([x, y]) => [-y, x], ([x, y]) => [-x, -y], ([x, y]) => [y, -x], ([x, y]) => [-x, y], ([x, y]) => [x, -y], ([x, y]) => [y, x], ([x, y]) => [-y, -x]];
+  const normC = cs => { const mx = Math.min(...cs.map(c => c[0])), my = Math.min(...cs.map(c => c[1])); return cs.map(([x, y]) => [x - mx, y - my]); };
+  const keyC = (cs, d) => { const all = normC([...cs, d]), dd = all.pop(); return all.map(c => c.join(',')).sort().join(' ') + '|' + dd.join(','); };
+  const tf = (cs, d, f) => [cs.map(f), f(d)];
+  const polyo = R => { for (let t = 0; t < 80; t++) { const n = R.ri(5, 6), s = new Set(['0,0']); while (s.size < n) { const [x, y] = R.pick([...s]).split(',').map(Number), [dx, dy] = R.pick([[1, 0], [-1, 0], [0, 1], [0, -1]]); if (Math.abs(x + dx) <= 2 && Math.abs(y + dy) <= 2) s.add(`${x + dx},${y + dy}`); }
+      const cs = [...s].map(z => z.split(',').map(Number)), d = R.pick(cs), ks = T8.map(f => keyC(...tf(cs, d, f))); if (new Set(ks).size === 8) return [cs, d]; } return null; };
+  const drawC = (cs, d, x0, y0, s, cls = 'cell') => { const n = normC([...cs, d]), nc = n.slice(0, -1), nd = n[n.length - 1];
+    return nc.map(([x, y]) => `<rect class="${cls}" x="${x0 + x * s}" y="${y0 + y * s}" width="${s}" height="${s}" fill="#93c5fd" stroke="#111" stroke-width="1.5"/>`).join('') + `<circle class="dot" cx="${x0 + nd[0] * s + s / 2}" cy="${y0 + nd[1] * s + s / 2}" r="${s / 4}" fill="#b91c1c"/>`; };
+  K.a6_mirrorFig = ['आरशातील व पाण्यातील प्रतिमा (आकृती)|Mirror image and water image (figure)', (R) => {
+    const p = polyo(R); if (!p) return null; const [cs, d] = p, water = R.r() < 0.4, L1 = R.pick(FLAB);
+    const im = water ? T8[5] : T8[4], other = water ? T8[4] : T8[5], cand = [im, other, T8[2], T8[R.pick([1, 3])]];
+    const fig = SVG(340, 150, `<g class="prob" data-s="22">${drawC(cs, d, 110, 14, 22)}</g>` + (water ? `<line x1="80" y1="138" x2="260" y2="138" stroke="#0369a1" stroke-width="3" stroke-dasharray="8 5"/>` : `<line x1="250" y1="6" x2="250" y2="146" stroke="#0369a1" stroke-width="3" stroke-dasharray="8 5"/>`) + TXF(60, 80, `${LNG('आकृती', 'figure')} ${L1}`, 'font-size="13" font-weight="700"'), ` data-ask="${water ? 'water' : 'mirror'}"`);
+    const NMS = [water ? LNG('पाण्यातील प्रतिमा', 'water image') : LNG('आरशातील प्रतिमा', 'mirror image'), water ? LNG('आरशातील प्रतिमा', 'mirror image') : LNG('पाण्यातील प्रतिमा', 'water image'), LNG('अर्धी फेरी फिरवलेली', 'turned half way round'), LNG('पाव फेरी फिरवलेली', 'turned a quarter turn')];
+    const map = {}; NMS.forEach((t, i) => { const [c2, d2] = tf(cs, d, cand[i]); map[t] = OSVG(`<g class="prob" data-s="12">${drawC(c2, d2, 12, 12, 12)}</g>`); });
+    return ofq(q4(R, water ? QQ(`${cs.length} चौरसांच्या आकृती ${L1} च्या खाली (निळ्या रेषेवर) पाणी आहे. तिची पाण्यातील प्रतिमा कोणती?`, `There is water below figure ${L1} of ${cs.length} squares (on the blue line). Which is its water image?`) : QQ(`${cs.length} चौरसांच्या आकृती ${L1} च्या उजवीकडे (निळ्या रेषेवर) आरसा उभा धरला आहे. तिची आरशातील प्रतिमा कोणती?`, `A mirror is held upright on the right of figure ${L1} of ${cs.length} squares (on the blue line). Which is its mirror image?`), NMS[0], NMS.slice(1),
+      [water ? LNG('पाण्यात वरचे खाली व खालचे वर जाते; डावे-उजवे तसेच राहते', 'in water, top and bottom change places; left and right stay') : LNG('आरशात डावे-उजवे अदलाबदल होते; वर-खाली तसेच राहते', 'in a mirror, left and right change places; top and bottom stay'), L2('⚡ लाल ठिपका व सर्वांत लांब ओळ — या दोन खुणा कुठे जातात ते पाहा|⚡ follow two marks: the red dot and the longest row')], { fig }), map); }, 3];
+  const MT = '0123456789ABCDEFGHJKLMNPRSTUVWYZ';
+  K.a6_mirrorText = ['अंक / अक्षरांची आरशातील व पाण्यातील प्रतिमा (आकृती)|Mirror and water image of numbers and letters (figure)', (R) => {
+    for (let t = 0; t < 20; t++) { const n = R.ri(4, 5), s = Array.from({ length: n }, () => R.pick(R.r() < 0.5 ? [...'23456789'] : [...'BCDEFGJKLNPRSZ'])).join(''); if ([...s].reverse().join('') === s) continue; void MT;
+      const water = R.r() < 0.35, TT = (tr, txt) => `<text class="mt" data-t="${txt}" x="0" y="0" transform="translate(42,${tr === 'v' || tr === 'r' ? 34 : 50}) ${{ m: 'scale(-1,1)', v: 'scale(1,-1)', n: '', r: 'scale(-1,-1)' }[tr]}" font-family="Arial, sans-serif" font-size="${n > 4 ? 19 : 22}" font-weight="700" text-anchor="middle">${txt}</text>`;
+      const want = water ? 'v' : 'm', rv = [...s].reverse().join(''), cand = [[want, s], [water ? 'm' : 'v', s], ['n', rv], ['r', s]];
+      const fig = SVG(340, 90, `<text class="mt" data-t="${s}" x="150" y="56" font-family="Arial, sans-serif" font-size="30" font-weight="700" text-anchor="middle">${s}</text>` + (water ? `<line x1="60" y1="70" x2="240" y2="70" stroke="#0369a1" stroke-width="3" stroke-dasharray="8 5"/>` : `<line x1="262" y1="10" x2="262" y2="80" stroke="#0369a1" stroke-width="3" stroke-dasharray="8 5"/>`), ` data-ask="${water ? 'tWater' : 'tMirror'}"`);
+      const NMS = [water ? LNG('पाण्यातील प्रतिमा', 'water image') : LNG('आरशातील प्रतिमा', 'mirror image'), water ? LNG('आरशातील प्रतिमा', 'mirror image') : LNG('पाण्यातील प्रतिमा', 'water image'), LNG('फक्त उलट्या क्रमाने लिहिलेले', 'only written backwards'), LNG('अर्धी फेरी फिरवलेले', 'turned half way round')];
+      const map = {}; NMS.forEach((x, i) => { map[x] = OSVG(TT(...cand[i])); });
+      return ofq(q4(R, water ? QQ(`"${s}" याच्या खाली पाणी आहे. त्याची पाण्यातील प्रतिमा कोणती?`, `There is water below "${s}". Which is its water image?`) : QQ(`"${s}" याच्या उजवीकडे आरसा उभा धरला आहे. त्याची आरशातील प्रतिमा कोणती?`, `A mirror is held upright on the right of "${s}". Which is its mirror image?`), NMS[0], NMS.slice(1),
+        [water ? LNG('पाण्यात अक्षरांचा क्रम तोच, पण प्रत्येक अक्षर उलटे (वरचे खाली)', 'in water the order stays, each letter turns upside down') : LNG('आरशात क्रम उलटा होतो आणि प्रत्येक अक्षराचे डावे-उजवे बदलते', 'in a mirror the order is reversed and each letter is flipped left to right'), L2('⚡ पहिले अक्षर आरशात शेवटी जाते; पाण्यात ते पहिलेच राहते|⚡ the first letter goes last in a mirror; in water it stays first')], { fig }), map); }
+    return null; }, 2];
+  // hidden figure: unit segments on a lattice; the problem motif (3–4 joined segments) is inside exactly one answer figure
+  const segK = (a, b) => { const p = [a, b].map(z => z.join(',')).sort(); return p.join('|'); };
+  const motifW = R => { for (let t = 0; t < 60; t++) { const pts = [[0, 0]], seg = new Set(); const n = R.ri(3, 4); for (let i = 0; i < n; i++) { const [x, y] = pts[pts.length - 1], [dx, dy] = R.pick([[1, 0], [0, 1], [1, 1], [-1, 1], [-1, 0], [0, -1], [1, -1]]); const q = [x + dx, y + dy]; if (pts.some(p => p[0] === q[0] && p[1] === q[1])) continue; seg.add(segK([x, y], q)); pts.push(q); }
+      if (seg.size < 3) continue; const S = [...seg].map(k => k.split('|').map(z => z.split(',').map(Number)));
+      const keys = T8.map(f => normS(S.map(([a, b]) => [f(a), f(b)]))); if (new Set(keys).size === 8) return S; } return null; };
+  const normS = S => { const xs = S.flat().map(p => p[0]), ys = S.flat().map(p => p[1]), mx = Math.min(...xs), my = Math.min(...ys); return S.map(([a, b]) => segK([a[0] - mx, a[1] - my], [b[0] - mx, b[1] - my])).sort().join(' '); };
+  const hasMotif = (all, S, W) => { const N = normS(S).split(' ').map(k => k.split('|').map(z => z.split(',').map(Number))); for (let ox = 0; ox <= W; ox++) for (let oy = 0; oy <= W; oy++) if (N.every(([a, b]) => all.has(segK([a[0] + ox, a[1] + oy], [b[0] + ox, b[1] + oy])))) return true; return false; };
+  K.a6_embed = ['लपलेली आकृती शोधा (आकृती)|Find the hidden figure (figure)', (R) => {
+    const S = motifW(R); if (!S) return null; const W = 3, L1 = R.pick(FLAB);
+    const frame = () => { const s = new Set(); for (let i = 0; i < W; i++) { s.add(segK([i, 0], [i + 1, 0])); s.add(segK([i, W], [i + 1, W])); s.add(segK([0, i], [0, i + 1])); s.add(segK([W, i], [W, i + 1])); } return s; };
+    const place = (set, T) => { const N = normS(T).split(' ').map(k => k.split('|').map(z => z.split(',').map(Number))), mx = Math.max(...N.flat().map(p => p[0])), my = Math.max(...N.flat().map(p => p[1])); if (mx > W || my > W) return false; const ox = R.ri(0, W - mx), oy = R.ri(0, W - my); N.forEach(([a, b]) => set.add(segK([a[0] + ox, a[1] + oy], [b[0] + ox, b[1] + oy]))); return true; };
+    const extra = set => { for (let i = 0; i < R.ri(2, 4); i++) { const x = R.ri(0, W - 1), y = R.ri(0, W - 1), d = R.pick([[[x, y], [x + 1, y + 1]], [[x + 1, y], [x, y + 1]], [[x, y], [x + 1, y]], [[x, y], [x, y + 1]]]); set.add(segK(...d)); } };
+    const opts = []; for (let t = 0; opts.length < 4 && t < 80; t++) { const want = opts.length === 0, set = frame(), f = T8[opts.length === 1 ? R.ri(1, 3) : opts.length === 2 ? R.ri(4, 7) : R.ri(1, 7)], T = want ? S : S.map(([a, b]) => [f(a), f(b)]);
+      if (!want && normS(T) === normS(S)) continue; if (!place(set, T)) continue; extra(set); if (hasMotif(set, S, W) !== want) continue; opts.push(set); }
+    if (opts.length < 4) return null;
+    const dr = (set, x0, y0, s) => [...set].map(k => { const [a, b] = k.split('|').map(z => z.split(',').map(Number)); return `<line class="sg" x1="${x0 + a[0] * s}" y1="${y0 + a[1] * s}" x2="${x0 + b[0] * s}" y2="${y0 + b[1] * s}" stroke="#111" stroke-width="2.4" stroke-linecap="round"/>`; }).join('');
+    const fig = SVG(340, 110, `<g class="prob" data-s="26" data-ox="140" data-oy="14">${dr(new Set(normS(S).split(' ')), 140, 14, 26)}</g>` + TXF(70, 64, `${LNG('आकृती', 'figure')} ${L1}`, 'font-size="13" font-weight="700"'), ' data-ask="embed"');
+    const NMS = [LNG('ही आकृती तशीच आत आहे', 'the figure is inside, as it is'), LNG('आत फिरवलेली आकृती', 'a turned figure inside'), LNG('आत उलटलेली आकृती', 'a flipped figure inside'), LNG('आत वेगळ्या दिशेची आकृती', 'a figure in another direction inside')], map = {};
+    opts.forEach((set, i) => { map[NMS[i]] = OSVG(`<g class="prob" data-s="20" data-ox="12" data-oy="12">${dr(set, 12, 12, 20)}</g>`, ' data-ask="embed"'); });
+    return ofq(q4(R, QQ(`${S.length} रेषांची आकृती ${L1} (तेवढ्याच आकाराची व त्याच दिशेची) कोणत्या उत्तर-आकृतीत लपलेली आहे?`, `In which answer figure is figure ${L1} of ${S.length} lines hidden (same size, same direction)?`), NMS[0], NMS.slice(1),
+      [LNG('आकृतीची एक खास रेषा (तिरकी किंवा सर्वांत लांब) निवडा आणि ती प्रत्येक उत्तर-आकृतीत शोधा', 'pick one special line of the figure (a slanting or the longest one) and look for it in each answer figure'), L2('⚡ दिशा तीच हवी: फिरवलेली किंवा उलटलेली आकृती चालत नाही|⚡ the direction must be the same: a turned or flipped copy does not count')], { fig }), map); }, 2];
+  K.a6_oddFig = ['विजोड आकृती: तीन फिरवलेल्या, एक उलटलेली (आकृती)|Odd figure: three are turned, one is flipped (figure)', (R) => {
+    const p = polyo(R); if (!p) return null; const [cs, d] = p, Ls = labs(R, 4), odd = R.ri(0, 3), rots = R.shuffle([0, 1, 2, 3]).slice(0, 3); let b = '', ri = 0;
+    for (let i = 0; i < 4; i++) { const ro = T8[R.ri(0, 3)], f = i === odd ? (z => ro(T8[4](z))) : T8[rots[ri++]], [c2, d2] = tf(cs, d, f); b += `<g class="sub" data-name="${Ls[i]}" data-s="14">${drawC(c2, d2, 8 + i * 84, 10, 14)}</g>` + TXF(42 + i * 84, 104, Ls[i], 'font-size="14" font-weight="700"'); }
+    const fig = SVG(340, 112, b, ' data-ask="oddFig"');
+    return q4(R, QQ(`${Ls.join(', ')} पैकी तीन आकृत्या एकच आकृती फिरवून काढल्या आहेत. वेगळी (उलटलेली) आकृती कोणती?`, `Three of the figures ${Ls.join(', ')} are one shape turned round. Which figure is different (flipped)?`), Ls[odd], Ls.filter((_, i) => i !== odd),
+      [`${Ls[odd]}: ${LNG('आरशात पाहिल्यासारखी उलटलेली; फिरवून ती बाकीच्यांसारखी होत नाही', 'flipped as in a mirror; turning it never makes it like the others')}`, L2('⚡ लाल ठिपका व लांब ओळ यांची जागा पाहा: फिरवल्याने ती बाजू बदलत नाही, उलटल्याने बदलते|⚡ see where the red dot sits next to the long row: turning keeps that side, flipping changes it')], { fig }); }, 2];
+
+  /* ── 12. a6i_figCount आकृती मोजणी, फासा, घडी व वेन ── */
+  // count every triangle / square of a line figure (nodes = ends and crossings; a side must lie on a drawn line)
+  function lineFig(segs) {
+    const nodes = [], add = p => { const k = nodes.findIndex(q => Math.abs(q[0] - p[0]) < 1e-6 && Math.abs(q[1] - p[1]) < 1e-6); if (k >= 0) return k; nodes.push(p); return nodes.length - 1; };
+    segs.forEach(([a, b]) => { add(a); add(b); });
+    for (let i = 0; i < segs.length; i++) for (let j = i + 1; j < segs.length; j++) { const [[x1, y1], [x2, y2]] = segs[i], [[x3, y3], [x4, y4]] = segs[j], dd = (x2 - x1) * (y4 - y3) - (y2 - y1) * (x4 - x3); if (Math.abs(dd) < 1e-9) continue;
+      const t = ((x3 - x1) * (y4 - y3) - (y3 - y1) * (x4 - x3)) / dd, u = ((x3 - x1) * (y2 - y1) - (y3 - y1) * (x2 - x1)) / dd; if (t > -1e-9 && t < 1 + 1e-9 && u > -1e-9 && u < 1 + 1e-9) add([x1 + t * (x2 - x1), y1 + t * (y2 - y1)]); }
+    const on = (p, [a, b]) => Math.abs((b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0])) < 1e-6 && p[0] >= Math.min(a[0], b[0]) - 1e-6 && p[0] <= Math.max(a[0], b[0]) + 1e-6 && p[1] >= Math.min(a[1], b[1]) - 1e-6 && p[1] <= Math.max(a[1], b[1]) + 1e-6;
+    const n = nodes.length, C = Array.from({ length: n }, () => Array(n).fill(false)); for (const s of segs) { const ids = nodes.map((p, i) => (on(p, s) ? i : -1)).filter(i => i >= 0); for (const i of ids) for (const j of ids) if (i !== j) C[i][j] = true; }
+    const col = (a, b, c) => Math.abs((nodes[b][0] - nodes[a][0]) * (nodes[c][1] - nodes[a][1]) - (nodes[b][1] - nodes[a][1]) * (nodes[c][0] - nodes[a][0])) < 1e-6;
+    let tri = 0; for (let a = 0; a < n; a++) for (let b = a + 1; b < n; b++) if (C[a][b]) for (let c = b + 1; c < n; c++) if (C[a][c] && C[b][c] && !col(a, b, c)) tri++;
+    let sq = 0; const id = p => nodes.findIndex(q => Math.abs(q[0] - p[0]) < 1e-6 && Math.abs(q[1] - p[1]) < 1e-6);
+    for (let a = 0; a < n; a++) for (let b = 0; b < n; b++) { if (a === b) continue; const dx = nodes[b][0] - nodes[a][0], dy = nodes[b][1] - nodes[a][1]; if (dx <= 0 || dy !== 0) continue;
+      const c = id([nodes[b][0], nodes[b][1] + dx]), d = id([nodes[a][0], nodes[a][1] + dx]); if (c >= 0 && d >= 0 && C[a][b] && C[b][c] && C[c][d] && C[d][a]) sq++; }
+    return { tri, sq };
+  }
+  const drawSegs = (segs, x0, y0, s) => segs.map(([a, b]) => `<line class="sg" x1="${P2(x0 + a[0] * s)}" y1="${P2(y0 + a[1] * s)}" x2="${P2(x0 + b[0] * s)}" y2="${P2(y0 + b[1] * s)}" stroke="#111" stroke-width="2"/>`).join('');
+  K.a6_triCount = ['आकृतीतील त्रिकोण मोजा (आकृती)|Count the triangles in a figure (figure)', (R) => {
+    const v = R.pick(['fan', 'fan', 'sqx', 'house', 'fanh']); let segs;
+    if (v === 'fan' || v === 'fanh') { const m = R.ri(1, 4), A = [3, 0], segs0 = [[A, [0, 4]], [A, [6, 4]], [[0, 4], [6, 4]]]; for (let i = 1; i <= m; i++) segs0.push([A, [6 * i / (m + 1), 4]]);
+      if (v === 'fanh') { const h = R.ri(1, 2); for (let j = 1; j <= h; j++) { const y = 4 * j / (h + 1); segs0.push([[3 - 3 * y / 4, y], [3 + 3 * y / 4, y]]); } } segs = segs0; }
+    else if (v === 'sqx') { segs = [[[0, 0], [4, 0]], [[4, 0], [4, 4]], [[4, 4], [0, 4]], [[0, 4], [0, 0]], [[0, 0], [4, 4]], [[4, 0], [0, 4]]]; if (R.r() < 0.5) segs.push([[2, 0], [2, 4]]); if (R.r() < 0.5) segs.push([[0, 2], [4, 2]]); }
+    else { segs = [[[0, 2], [4, 2]], [[4, 2], [4, 5]], [[4, 5], [0, 5]], [[0, 5], [0, 2]], [[0, 2], [2, 0]], [[2, 0], [4, 2]]]; if (R.r() < 0.6) segs.push([[0, 2], [4, 5]]); if (R.r() < 0.5) segs.push([[2, 0], [2, 2]]); }
+    const a = lineFig(segs).tri, L1 = R.pick(FLAB), sc = v === 'house' ? 22 : 30, w = Math.max(...segs.flat().map(p => p[0])) * sc, x0 = (340 - w) / 2;
+    const fig = SVG(340, 150, `<g class="lf" data-s="${sc}" data-ox="${x0}" data-oy="10">${drawSegs(segs, x0, 10, sc)}</g>` + TXF(30, 80, L1, 'font-size="14" font-weight="700"'), ' data-ask="tri"');
+    return q4(R, QQ(`आकृती ${L1} मध्ये एकूण किती त्रिकोण आहेत? (रेषांच्या ${segs.length} तुकड्यांची आकृती)`, `How many triangles are there in figure ${L1}? (a figure of ${segs.length} lines)`), String(a), take3(a, [a - 1, a + 1, a + 2, a - 2, a + 4]).filter(x => +x > 0).slice(0, 5),
+      [v.startsWith('fan') ? LNG('शिरोबिंदूतून n रेषा पायावर गेल्या तर एका पट्टीत n(n+1)/2 त्रिकोण; प्रत्येक आडव्या पट्टीसाठी तेवढेच पुन्हा', 'n lines from the top to the base give n(n+1)/2 triangles in one band; each band across adds as many again') : LNG('आधी सर्वांत लहान त्रिकोण, मग दोन-दोन जोडून, मग मोठे', 'first the smallest triangles, then two joined, then the big ones'), `${LNG('एकूण', 'in all')} = ${a}`, L2('⚡ गटाने मोजा: 1 भागाचे, 2 भागांचे, 3 भागांचे … त्रिकोण|⚡ count in groups: triangles of 1 part, of 2 parts, of 3 parts …')], { fig }); }, 3];
+  K.a6_sqCount = ['जाळीतील चौरस मोजा (आकृती)|Count the squares in a grid (figure)', (R) => {
+    const n = R.ri(2, 4), m = R.ri(n, 4), segs = []; for (let i = 0; i <= n; i++) segs.push([[0, i], [m, i]]); for (let j = 0; j <= m; j++) segs.push([[j, 0], [j, n]]);
+    const a = lineFig(segs).sq, sc = Math.min(50, Math.floor(260 / m)), x0 = (340 - m * sc) / 2, L1 = R.pick(FLAB);
+    const fig = SVG(340, n * sc + 20, `<g class="lf" data-s="${sc}" data-ox="${x0}" data-oy="10">${drawSegs(segs, x0, 10, sc)}</g>` + TXF(24, (n * sc) / 2 + 14, L1, 'font-size="14" font-weight="700"'), ' data-ask="sq"');
+    return q4(R, QQ(`आकृती ${L1} (${n} × ${m} जाळी) मध्ये एकूण किती चौरस आहेत?`, `How many squares are there in figure ${L1} (a ${n} × ${m} grid)?`), String(a), take3(a, [n * m, a + 1, a - 1, a + 2, (n + 1) * (m + 1)]).slice(0, 5),
+      [Array.from({ length: n }, (_, k) => `${k + 1} × ${k + 1}: ${(n - k) * (m - k)}`).join(', '), `${LNG('एकूण', 'in all')} = ${a}`, L2('⚡ 1 × 1, 2 × 2, 3 × 3 असे आकाराने मोजून बेरीज करा|⚡ count by size, 1 × 1, 2 × 2, 3 × 3, and add')], { fig }); }, 2];
+  // a die (numbers 1–6, opposite pairs at random) seen twice; the asked face's opposite is the one never seen with it
+  const cubeV = (ox, oy, s, [t, f, r]) => { const h = s * 0.5, P = (pts, cls, v, tx, ty) => `<polygon points="${pts.map(p => p.join(',')).join(' ')}" fill="#fff" stroke="#111" stroke-width="2"/><text class="fc" data-f="${cls}" x="${P2(tx)}" y="${P2(ty)}" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle">${v}</text>`;
+    return P([[ox, oy + h], [ox + s, oy + h], [ox + s + h, oy], [ox + h, oy]], 'top', t, ox + (s + h) / 2, oy + h / 2 + 6) + P([[ox, oy + h], [ox + s, oy + h], [ox + s, oy + h + s], [ox, oy + h + s]], 'front', f, ox + s / 2, oy + h + s / 2 + 6) + P([[ox + s, oy + h], [ox + s + h, oy], [ox + s + h, oy + s], [ox + s, oy + h + s]], 'right', r, ox + s + h / 2, oy + h / 2 + s / 2 + 6); };
+  K.a6_dice2 = ['फाशाच्या दोन स्थितींवरून समोरची बाजू (आकृती)|Opposite face from two positions of a die (figure)', (R) => {
+    for (let t = 0; t < 60; t++) { const nums = R.shuffle([1, 2, 3, 4, 5, 6]), opp = {}; for (let i = 0; i < 6; i += 2) { opp[nums[i]] = nums[i + 1]; opp[nums[i + 1]] = nums[i]; }
+      const view = () => { const a = R.pick(nums), b = R.pick(nums.filter(x => x !== a && x !== opp[a])), c = R.pick(nums.filter(x => ![a, opp[a], b, opp[b]].includes(x))); return [a, b, c]; };
+      const v1 = view(), v2 = view(); if (v1.filter(x => v2.includes(x)).length !== 1) continue;
+      const X = R.pick([...v1, ...v2]), adj = new Set([...[v1, v2].filter(v => v.includes(X)).flat()]), cand = nums.filter(x => !adj.has(x)); if (cand.length !== 1) continue;
+      const a = cand[0]; if (a !== opp[X]) continue; const L = labs(R, 2);
+      const fig = SVG(340, 120, `<g class="view">${cubeV(40, 8, 64, v1)}</g><g class="view">${cubeV(200, 8, 64, v2)}</g>` + TXF(80, 116, `(${L[0]})`, 'font-size="13" font-weight="700"') + TXF(240, 116, `(${L[1]})`, 'font-size="13" font-weight="700"'), ` data-ask="dice" data-x="${X}"`);
+      return q4(R, QQ(`एकाच फाशाच्या दोन स्थिती (${L[0]}) व (${L[1]}) दाखवल्या आहेत. ${X} च्या समोरच्या बाजूवर कोणती संख्या आहे?`, `Two positions (${L[0]}) and (${L[1]}) of the same die are shown. Which number is on the face opposite ${X}?`), String(a), [...adj].filter(x => x !== X).map(String),
+        [`${X} ${LNG('सोबत दिसणाऱ्या (शेजारच्या) बाजू', 'is seen next to')}: ${[...adj].filter(x => x !== X).join(', ')}`, `${LNG('कधीच सोबत न दिसणारी', 'never seen with it')}: ${a}`, L2('⚡ शेजारी दिसणाऱ्या बाजू कधीच समोरासमोर नसतात|⚡ faces seen side by side are never opposite')], { fig }); }
+    return null; }, 2];
+  // Venn: the words' true relation (pattern) and four diagrams; the circles' geometry shows each pattern
+  const VENN = [
+    ['two', 'फर्निचर, टेबल, खुर्ची|furniture, tables, chairs'], ['two', 'वाहने, बस, सायकली|vehicles, buses, bicycles'], ['two', 'फळे, आंबे, केळी|fruits, mangoes, bananas'], ['two', 'पक्षी, पोपट, कावळे|birds, parrots, crows'], ['two', 'धातू, लोखंड, सोने|metals, iron, gold'], ['two', 'वाद्ये, तबला, बासरी|musical instruments, tablas, flutes'],
+    ['chain', 'भारत, महाराष्ट्र, पुणे|India, Maharashtra, Pune'], ['chain', 'प्राणी, सस्तन प्राणी, गायी|animals, mammals, cows'], ['chain', 'वनस्पती, झाडे, आंब्याची झाडे|plants, trees, mango trees'], ['chain', 'आशिया, भारत, दिल्ली|Asia, India, Delhi'], ['chain', 'अन्न, भाज्या, बटाटे|food, vegetables, potatoes'],
+    ['sep', 'पेन, कप, बूट|pens, cups, shoes'], ['sep', 'कुत्रे, खुर्च्या, नद्या|dogs, chairs, rivers'], ['sep', 'आंबे, बस, डोंगर|mangoes, buses, mountains'], ['sep', 'मासे, पुस्तके, ढग|fish, books, clouds'],
+    ['inSep', 'फुले, गुलाब, गाड्या|flowers, roses, cars'], ['inSep', 'प्राणी, कुत्रे, टेबल|animals, dogs, tables'], ['inSep', 'पक्षी, मोर, दगड|birds, peacocks, stones'], ['inSep', 'खेळ, क्रिकेट, चमचे|games, cricket, spoons'],
+    ['mother', 'स्त्रिया, माता, शिक्षक|women, mothers, teachers'], ['mother', 'पुरुष, वडील, शेतकरी|men, fathers, farmers'], ['mother', 'स्त्रिया, माता, डॉक्टर|women, mothers, doctors'], ['mother', 'मुले, मुलगे, खेळाडू|children, boys, players'], ['mother', 'पक्षी, पोपट, पाळीव प्राणी|birds, parrots, pets'],
+    ['two', 'ग्रह, पृथ्वी, मंगळ|planets, Earth, Mars'], ['two', 'प्राणी, गायी, कुत्रे|animals, cows, dogs'], ['two', 'भाज्या, बटाटे, कांदे|vegetables, potatoes, onions'], ['chain', 'पृथ्वी, आशिया, भारत|Earth, Asia, India'], ['chain', 'महाराष्ट्र, पुणे जिल्हा, पुणे शहर|Maharashtra, Pune district, Pune city'],
+    ['sep', 'सूर्य, पेन्सिल, मांजर|the Sun, pencils, cats'], ['inSep', 'फळे, आंबे, बूट|fruits, mangoes, shoes'], ['inSep', 'वाहने, बस, फुले|vehicles, buses, flowers'],
+  ];
+  const VPAT = { two: ['मोठ्या वर्तुळात दोन वेगळी वर्तुळे', 'two separate circles inside a big one'], chain: ['एकात एक तीन वर्तुळे', 'three circles one inside another'], sep: ['तीन वेगळी वर्तुळे', 'three separate circles'], inSep: ['एकात एक दोन, तिसरे वेगळे', 'two one inside the other, the third apart'], mother: ['एकात एक दोन, तिसरे दोघांना छेदणारे', 'two one inside the other, the third cutting both'] };
+  const VDRAW = { two: [[42, 42, 34], [30, 42, 10], [55, 42, 10]], chain: [[42, 42, 34], [42, 46, 22], [42, 50, 10]], sep: [[18, 22, 12], [64, 24, 12], [42, 64, 12]], inSep: [[28, 42, 24], [28, 46, 10], [68, 42, 11]], mother: [[34, 42, 28], [30, 46, 12], [56, 42, 18]] };
+  K.a6_vennPick = ['तीन शब्दांचा संबंध दाखवणारी वेन आकृती (आकृती)|The Venn diagram for three words (figure)', (R) => {
+    const [pt, w] = R.pick(VENN), words = L2(w), others = R.shuffle(Object.keys(VPAT).filter(p => p !== pt)).slice(0, 3), map = {};
+    const txt = [pt, ...others].map(p => { const t = LNG(VPAT[p][0], VPAT[p][1]); map[t] = OSVG(VDRAW[p].map(([x, y, r]) => `<circle class="vc" cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#111" stroke-width="2"/>`).join(''), ` data-ask="venn" data-rel="${pt}"`); return t; });
+    return ofq(q4(R, QQ(`"${words}" या तीन गटांचा संबंध कोणती वेन आकृती योग्य दाखवते?`, `Which Venn diagram best shows the relation among "${words}"?`), txt[0], txt.slice(1),
+      [`${words}: ${LNG(VPAT[pt][0], VPAT[pt][1])}`, L2('⚡ आधी विचारा: एक गट दुसऱ्यात पूर्ण येतो का? दोन गटांत काही सामाईक आहे का?|⚡ ask first: is one group fully inside another? do two groups share some members?')]), map); }, 2];
+  K.a6_halfPie = ['दिलेला भाग रंगवलेली आकृती ओळखा (35 पैकी 70 …)|Pick the figure with the given part shaded (35 out of 70 …)', (R) => {
+    const fr0 = R.pick([[1, 2], [1, 4], [3, 4], [1, 3], [2, 3], [3, 8], [5, 8], [1, 6], [5, 6]]), k = R.ri(3, 12), say = R.r() < 0.5 ? `${fr0[0] * k * 5} / ${fr0[1] * k * 5}` : `${fr0[0]}/${fr0[1]}`;
+    const shapes = [], seen = new Set([fr0[0] / fr0[1]]); shapes.push(fr0);
+    for (const c of R.shuffle([[1, 2], [1, 4], [3, 4], [1, 3], [2, 3], [3, 8], [5, 8], [1, 6], [5, 6], [2, 5], [3, 5]])) { if (shapes.length >= 4) break; if (!seen.has(c[0] / c[1])) { seen.add(c[0] / c[1]); shapes.push(c); } }
+    const pie = ([a, b], cx, cy, r) => Array.from({ length: b }, (_, i) => { const [x1, y1] = at(cx, cy, r, 90 - i * 360 / b), [x2, y2] = at(cx, cy, r, 90 - (i + 1) * 360 / b); return `<path class="sec${i < a ? ' sh' : ''}" d="M${cx},${cy} L${x1},${y1} A${r},${r} 0 0 1 ${x2},${y2} Z" fill="${i < a ? '#f59e0b' : '#fff'}" stroke="#111" stroke-width="1.5"/>`; }).join('');
+    const map = {}, txt = shapes.map(f => { const t = `${f[0]}/${f[1]} ${LNG('रंगवलेले', 'shaded')}`; map[t] = OSVG(pie(f, 42, 42, 34), ` data-ask="frac" data-want="${fr0[0]}/${fr0[1]}"`); return t; });
+    return ofq(q4(R, QQ(`कोणत्या आकृतीत ${say} एवढा भाग रंगवलेला आहे?`, `In which figure is ${say} of the whole shaded?`), txt[0], txt.slice(1),
+      [`${say} = ${fr0[0]}/${fr0[1]}`, L2('⚡ मोठा अपूर्णांक आधी संक्षिप्त करा (35/70 = 1/2), मग भाग मोजा|⚡ reduce the big fraction first (35/70 = 1/2), then count the parts')]), map); }, 1];
+  // paper folding: the sheet is folded, holes are punched; the unfolded sheet has every hole reflected in each fold
+  K.a6_fold = ['कागदाची घडी व छिद्रे: उघडल्यावर कसा दिसेल? (आकृती)|Paper folding and punching: how does it look when opened? (figure)', (R) => {
+    const fd = R.pick(['v', 'h', 'vh', 'd']), n = R.ri(1, 2), H = []; const region = fd === 'v' ? [[2, 4], [0, 4]] : fd === 'h' ? [[0, 4], [2, 4]] : fd === 'vh' ? [[2, 4], [2, 4]] : null;
+    for (let t = 0; H.length < n && t < 30; t++) { const x = R.ri(0, 3) + 0.5, y = R.ri(0, 3) + 0.5; if (region ? !(x > region[0][0] && x < region[0][1] && y > region[1][0] && y < region[1][1]) : !(y > x + 0.6)) continue; if (H.some(h => h[0] === x && h[1] === y)) continue; H.push([x, y]); }
+    if (H.length < n) return null; const refl = (h, f) => (f === 'v' ? [4 - h[0], h[1]] : f === 'h' ? [h[0], 4 - h[1]] : [h[1], h[0]]);
+    const open = f => { let s = H.slice(); for (const c of (f === 'vh' ? ['h', 'v'] : [f])) s = s.concat(s.map(h => refl(h, c))); return s; }, K2 = s => [...new Set(s.map(h => h.join(',')))].sort().join(' ');
+    const right = open(fd), cand = [right, H, open(fd === 'v' ? 'h' : fd === 'h' ? 'v' : fd === 'd' ? 'v' : 'v'), open(fd === 'vh' ? 'd' : fd === 'd' ? 'h' : 'vh')];
+    const seen = new Set(), C = cand.filter(s => { const k = K2(s); if (seen.has(k)) return false; seen.add(k); return true; }); if (C.length < 4) return null;
+    const sq = (s, x0, y0, u) => `<rect x="${x0}" y="${y0}" width="${4 * u}" height="${4 * u}" fill="#fff" stroke="#111" stroke-width="2"/>` + [...new Set(s.map(h => h.join(',')))].map(k => { const [x, y] = k.split(',').map(Number); return `<circle class="hole" cx="${x0 + x * u}" cy="${y0 + y * u}" r="${u * 0.28}" fill="#111"/>`; }).join('');
+    const u = 22, L4 = labs(R, 4), corner = (x0, y0) => TXF(x0 - 7, y0 - 2, L4[0], 'font-size="11"') + TXF(x0 + 4 * u + 7, y0 - 2, L4[1], 'font-size="11"') + TXF(x0 + 4 * u + 7, y0 + 4 * u + 10, L4[2], 'font-size="11"') + TXF(x0 - 7, y0 + 4 * u + 10, L4[3], 'font-size="11"');
+    const fl = { v: `<line x1="${20 + 2 * u}" y1="14" x2="${20 + 2 * u}" y2="${14 + 4 * u}" stroke="#2563eb" stroke-width="2" stroke-dasharray="5 4"/>`, h: `<line x1="20" y1="${14 + 2 * u}" x2="${20 + 4 * u}" y2="${14 + 2 * u}" stroke="#2563eb" stroke-width="2" stroke-dasharray="5 4"/>`, d: `<line x1="20" y1="14" x2="${20 + 4 * u}" y2="${14 + 4 * u}" stroke="#2563eb" stroke-width="2" stroke-dasharray="5 4"/>` };
+    const step1 = `<rect x="20" y="14" width="${4 * u}" height="${4 * u}" fill="#fff" stroke="#111" stroke-width="2"/>` + (fd === 'vh' ? fl.v + fl.h : fl[fd]) + corner(20, 14);
+    const last = fd === 'v' ? `<rect x="${200 + 2 * u}" y="14" width="${2 * u}" height="${4 * u}" fill="#fde68a" stroke="#111" stroke-width="2"/>` : fd === 'h' ? `<rect x="200" y="${14 + 2 * u}" width="${4 * u}" height="${2 * u}" fill="#fde68a" stroke="#111" stroke-width="2"/>` : fd === 'vh' ? `<rect x="${200 + 2 * u}" y="${14 + 2 * u}" width="${2 * u}" height="${2 * u}" fill="#fde68a" stroke="#111" stroke-width="2"/>` : `<polygon points="200,14 200,${14 + 4 * u} ${200 + 4 * u},${14 + 4 * u}" fill="#fde68a" stroke="#111" stroke-width="2"/>`;
+    const fig = SVG(340, 120, step1 + TXF(150, 62, '→', 'font-size="26"') + `<g class="last" data-u="${u}" data-x0="200" data-y0="14">${last}${H.map(([x, y]) => `<circle class="hole" cx="${200 + x * u}" cy="${14 + y * u}" r="${u * 0.28}" fill="#111"/>`).join('')}</g>`, ` data-ask="fold" data-fold="${fd}"`);
+    const FN = { v: ['डावा अर्धा भाग उजव्यावर दुमडला', 'the left half is folded over the right half'], h: ['वरचा अर्धा भाग खालच्यावर दुमडला', 'the top half is folded over the bottom half'], vh: ['आधी डावा भाग उजव्यावर, मग वरचा भाग खालच्यावर दुमडला', 'folded left over right, then top over bottom'], d: ['कोपरा ते कोपरा तिरकी घडी (वरचा त्रिकोण खालच्यावर)', 'folded corner to corner (the upper triangle over the lower one)'] };
+    const NMS = [LNG('प्रत्येक घडीत छिद्रांची प्रतिमा', 'holes reflected in every fold'), LNG('फक्त पंच केलेली छिद्रे', 'only the punched holes'), LNG('चुकीच्या घडीतील प्रतिमा', 'reflected in the wrong fold'), LNG('दुसऱ्या घडीतील प्रतिमा', 'reflected in another fold')], map = {};
+    C.forEach((s, i) => { map[NMS[i]] = OSVG(sq(s, 20, 20, 11), ` data-ask="fold" data-u="11" data-x0="20" data-y0="20"`); });
+    return ofq(q4(R, QQ(`${L4.join('')} हा चौरस कागद: ${FN[fd][0]} आणि ${H.length} ${H.length > 1 ? 'छिद्रे' : 'छिद्र'} पाडले. कागद पूर्ण उघडल्यावर कसा दिसेल?`, `The square sheet ${L4.join('')}: ${FN[fd][1]}, and ${H.length} hole${H.length > 1 ? 's are' : ' is'} punched. How does it look when opened fully?`), NMS[0], NMS.slice(1),
+      [LNG('प्रत्येक घडी उघडताना छिद्राची घडीच्या रेषेपलीकडे आरशासारखी प्रतिमा येते', 'each fold, when opened, makes a mirror copy of every hole across the fold line'), `${LNG('एकूण छिद्रे', 'holes in all')} = ${K2(right).split(' ').length}`, L2('⚡ घडी जितक्या थरांची तितकी छिद्रे: एक घडी × 2, दोन घड्या × 4|⚡ as many holes as layers: one fold × 2, two folds × 4')], { fig }), map); }, 2];
+
   for (const [k, [name, gen, w]] of Object.entries(K)) { S.T[k] = { name: String(name).split('|')[0], gen: (R, L) => gen(R, L || 2) }; S.EN_TYPES && S.EN_TYPES.add(k); S.WEIGHT[k] = w; }
-  const A6_FIG = ['a6_fracLine', 'a6_fracShade', 'a6_angleFig', 'a6_reflexFig', 'a6_angleCount', 'a6_triType', 'a6_circleFig', 'a6_sym', 'a6_crossFig', 'a6_cutCorner', 'a6_shaded', 'a6_triArea', 'a6_barSet'];
+  const A6_FIG = ['a6_fracLine', 'a6_fracShade', 'a6_angleFig', 'a6_reflexFig', 'a6_angleCount', 'a6_triType', 'a6_circleFig', 'a6_sym', 'a6_crossFig', 'a6_cutCorner', 'a6_shaded', 'a6_triArea', 'a6_barSet',
+    // J5 Intelligence
+    'a6_rotAn', 'a6_sideAn', 'a6_figSer', 'a6_grid3', 'a6_starCount', 'a6_numTree', 'a6_numGrid', 'a6_mirrorFig', 'a6_mirrorText', 'a6_embed', 'a6_oddFig', 'a6_triCount', 'a6_sqCount', 'a6_dice2', 'a6_vennPick', 'a6_halfPie', 'a6_fold'];
 
 
   // [id, मराठी name (the key the app sends back), English name, PYQ share % (paper weight), reuse kinds, new kinds (later jobs)]
@@ -2070,20 +3737,23 @@
     ['a6m_vol', 'घन व इष्टिकाचितीचे घनफळ', 'Volume of cube and cuboid', 4.0, 'solids cubePair ga_prism r7cubePaint', 'a6_cubesJoin a6_melt a6_smallCubes a6_volLitre a6_cubeSide a6_faces a6_cuboidFace'],
     ['a6m_data', 'माहितीचे वाचन व आकृतिबंध', 'Data reading and patterns', 3.2, 'picto pictoPair pictoSet patternPair next3 ga_table m7graph', 'a6_barSet a6_tableSet'],
   ];
+  // J5: own a6_* kinds in every lesson. Reuse dropped (not class 5 / off topic): r7unitAnalogy (hertz, watt), r7pyramid (symbol
+  // pyramid), r7triNum (triangular-number letters); r7capital (an odd-one-out kind) moved from analogy to classification.
   const INTEL = [
-    ['a6i_anV', 'शाब्दिक सहसंबंध', 'Verbal analogy', 11.2, 'wordAnalogy r7unitAnalogy r7capital'],
-    ['a6i_anNL', 'संख्या व अक्षर सहसंबंध', 'Number and letter analogy', 8.8, 'analogy letterAnalogy r7pyramid'],
-    ['a6i_odd', 'वर्गीकरण (गटात न बसणारे)', 'Classification (odd one out)', 12.0, 'wordOdd odd letterOdd groupMatch nestMatch r7figGroup'],
-    ['a6i_ser', 'मालिका (संख्या व अक्षरे)', 'Series (numbers and letters)', 15.2, 'series wrongTerm letters seriesDown symSeries wrongAlt r7rhythm ga_seriesSq'],
-    ['a6i_code', 'सांकेतिक भाषा', 'Coding-decoding', 4.8, 'code numCode naming partCode digitCode symTable r7setCode'],
-    ['a6i_math', 'गणितीय तर्क: चिन्हे व अंक-कोडी', 'Mathematical reasoning: symbols and number puzzles', 9.6, 'r7symCalc matrix f:numfig r7triNum'],
-    ['a6i_order', 'तार्किक व शब्दकोश क्रम', 'Logical and dictionary order', 6.4, 'wordPos alpha'],
-    ['a6i_rel', 'नातेसंबंध, दिशा व क्रमांक', 'Relations, directions and rank', 6.4, 'relation direction distance rank compare poles compare2 seating r7headstand'],
-    ['a6i_logic', 'तर्क व समस्या निराकरण', 'Critical thinking and problem solving', 6.4, 'r7syllog r7words calendar festDay r7clock alphaWord r7wordMake letterFreq'],
-    ['a6i_figAn', 'आकृती सहसंबंध, मालिका व पूर्ण आकृती', 'Figure analogy, series and completion', 8.8, 'f:analogy f:series f:complete patternPair'],
-    ['a6i_figVis', 'आरसा, लपलेली व विजोड आकृती', 'Mirror, embedded and odd figure', 7.2, 'f:mirror f:water f:textmirror f:embed f:odd sameFig'],
-    ['a6i_figCount', 'आकृती मोजणी, फासा, घडी व वेन', 'Counting figures, dice, folding and Venn', 3.2, 'f:count countPair r7triQuad ga_countTri ga_countQuad f:cube cubePair f:fold f:cut venn f:vennrel'],
+    ['a6i_anV', 'शाब्दिक सहसंबंध', 'Verbal analogy', 11.2, 'wordAnalogy', 'a6_anWord a6_anGK a6_anFirst a6_anPair a6_anTwo a6_anRel a6_anPart'],
+    ['a6i_anNL', 'संख्या व अक्षर सहसंबंध', 'Number and letter analogy', 8.8, 'analogy letterAnalogy', 'a6_letNum a6_letGroup a6_letRearr a6_alnum a6_numPair'],
+    ['a6i_odd', 'वर्गीकरण (गटात न बसणारे)', 'Classification (odd one out)', 12.0, 'wordOdd odd letterOdd groupMatch nestMatch r7figGroup r7capital', 'a6_oddWord a6_oddClass a6_classify a6_oddPair a6_oddMatch a6_oddNum a6_oddLetter'],
+    ['a6i_ser', 'मालिका (संख्या व अक्षरे)', 'Series (numbers and letters)', 15.2, 'series wrongTerm letters seriesDown symSeries wrongAlt r7rhythm ga_seriesSq', 'a6_numSer a6_numMiss a6_letSer a6_grpSer a6_gapSer a6_repSer a6_alnumSer'],
+    ['a6i_code', 'सांकेतिक भाषा', 'Coding-decoding', 4.8, 'code numCode naming partCode digitCode symTable r7setCode', 'a6_shiftCode a6_revCode a6_swapCode a6_numLetCode a6_wordNum a6_sentCode'],
+    ['a6i_math', 'गणितीय तर्क: चिन्हे व अंक-कोडी', 'Mathematical reasoning: symbols and number puzzles', 9.6, 'r7symCalc matrix f:numfig', 'a6_symSub a6_symBal a6_emoji a6_opFind a6_numTree a6_numGrid'],
+    ['a6i_order', 'तार्किक व शब्दकोश क्रम', 'Logical and dictionary order', 6.4, 'wordPos alpha', 'a6_seqOrder a6_seqPos a6_dict a6_dictPos a6_alphaPos'],
+    ['a6i_rel', 'नातेसंबंध, दिशा व क्रमांक', 'Relations, directions and rank', 6.4, 'relation direction distance rank compare poles compare2 seating r7headstand', 'a6_relChain a6_pointRel a6_sons a6_dirTurn a6_dirFrom a6_dirRename a6_rankRow a6_order5'],
+    ['a6i_logic', 'तर्क व समस्या निराकरण', 'Critical thinking and problem solving', 6.4, 'r7syllog r7words calendar festDay r7clock alphaWord r7wordMake letterFreq', 'a6_interval a6_logicAR a6_wordFrom a6_threeStmt a6_calDay a6_alphaCount'],
+    ['a6i_figAn', 'आकृती सहसंबंध, मालिका व पूर्ण आकृती', 'Figure analogy, series and completion', 8.8, 'f:analogy f:series f:complete patternPair', 'a6_rotAn a6_sideAn a6_figSer a6_grid3 a6_starCount'],
+    ['a6i_figVis', 'आरसा, लपलेली व विजोड आकृती', 'Mirror, embedded and odd figure', 7.2, 'f:mirror f:water f:textmirror f:embed f:odd sameFig', 'a6_mirrorFig a6_mirrorText a6_embed a6_oddFig'],
+    ['a6i_figCount', 'आकृती मोजणी, फासा, घडी व वेन', 'Counting figures, dice, folding and Venn', 3.2, 'f:count countPair r7triQuad ga_countTri ga_countQuad f:cube cubePair f:fold f:cut venn f:vennrel', 'a6_triCount a6_sqCount a6_dice2 a6_vennPick a6_halfPie a6_fold'],
   ];
+
   // English medium only (the paper's Section A in English); names are English
   const ENGL = [
     ['a6e_comp', 'Reading comprehension', 'Reading comprehension', 15, 'e7Passage enPassage enDialog enAd'],
@@ -2157,5 +3827,5 @@
     secPer: { 'गणित': 90, '*': 48 },   // the paper's 150 min: Maths ≈ 1.5 min, the rest ≈ 0.8 min a question
   };
   const IDS = Object.fromEntries(LESSONS.map(l => [l.name, l.id]));
-  S.AIS = { FIG: A6_FIG, LESSONS, IDS, NOTES: AD.notes || {}, NOTES_EN: AD.notes_en || {}, REL: (AD.rel || []).map(r => r.slice(0, 4)), PYQ: AD.pyq || [], CAT: {}, DATA_V: AD.v || '' };
+  S.AIS = { AN: ANBY, WCAT: CAT_SRC, SEQ, ESS, DICT: { en: DICT_EN, mr: DICT_MR }, mrKey, FIG: A6_FIG, LESSONS, IDS, NOTES: AD.notes || {}, NOTES_EN: AD.notes_en || {}, REL: (AD.rel || []).map(r => r.slice(0, 4)), PYQ: AD.pyq || [], CAT: {}, DATA_V: AD.v || '' };
 })(this);

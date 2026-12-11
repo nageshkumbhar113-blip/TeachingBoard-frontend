@@ -107,8 +107,9 @@ const quick = process.argv.includes('--quick');
         if (ask.startsWith('val:')) return close(v[+ask.slice(4)], 0.01); }
       return `unknown data-ask ${ask}`;
     }
+    const J5K = ['a6_rotAn', 'a6_sideAn', 'a6_figSer', 'a6_grid3', 'a6_starCount', 'a6_numTree', 'a6_numGrid', 'a6_mirrorFig', 'a6_mirrorText', 'a6_embed', 'a6_oddFig', 'a6_triCount', 'a6_sqCount', 'a6_dice2', 'a6_vennPick', 'a6_halfPie', 'a6_fold'];
     let figN = 0, figAskN = 0; const noPic = {}, withPic = {};
-    for (const k of A.FIG || []) for (const lang of ['mr', 'en']) {
+    for (const k of (A.FIG || []).filter(x => !J5K.includes(x))) for (const lang of ['mr', 'en']) {
       const l = A.LESSONS.find(x => x.keys.includes(k)); if (!l) { fail.push(`FIG ${k}: in no lesson`); continue; }
       const qs = await E.make({ exam: EX, subject: l.subject, only: [k], count: quick ? 20 : 120, level: 3, lang });
       for (const q of qs) {
@@ -124,8 +125,108 @@ const quick = process.argv.includes('--quick');
           if (Math.abs(f - ans) > 1e-9) fail.push(`FIG ${k} ${lang}: drawing ${sh}/${all}, answer ${q.options[q.answer]}`); }
       }
     }
-    for (const k of A.FIG || []) if (!withPic[k]) fail.push(`FIG ${k}: never draws a picture`);
+    for (const k of (A.FIG || []).filter(x => !J5K.includes(x))) if (!withPic[k]) fail.push(`FIG ${k}: never draws a picture`);
     info.push(`own figures: ${figN} pictures checked, ${figAskN} answers measured back from the drawing (${(A.FIG || []).join(', ')})`);
+    // ═════ J5: Intelligence figures — the answer is measured back from the question picture AND the option pictures ═════
+    const pSvg = u => { const t = decodeURIComponent(escape(atob(u.split(',')[1]))), d = new DOMParser().parseFromString(t, 'image/svg+xml'); return d.querySelector('parsererror') ? null : d.documentElement; };
+    const nrm = d => ((Math.round(d) % 360) + 360) % 360, ang = (cx, cy, x, y) => nrm(Math.atan2(cy - y, x - cx) * 180 / Math.PI);
+    const angG = g => { const cx = +g.getAttribute('data-cx'), cy = +g.getAttribute('data-cy'), l = g.querySelector('line.arw'); if (l) return ang(cx, cy, +l.getAttribute('x2'), +l.getAttribute('y2'));
+      const m = g.querySelector('circle.mk'); if (m) return ang(cx, cy, +m.getAttribute('cx'), +m.getAttribute('cy'));
+      const p = g.querySelector('path.sec'); if (p) { const n = p.getAttribute('d').match(/-?[\d.]+/g).map(Number), a1 = ang(cx, cy, n[2], n[3]), a2 = ang(cx, cy, n[9], n[10]); return nrm(a1 + (((a2 - a1) % 360) + 360) % 360 / 2); } return NaN; };
+    const one = (vals, ok, ansI) => { const hit = vals.map((v, i) => (ok(v) ? i : -1)).filter(i => i >= 0); return hit.length !== 1 ? `${hit.length} options fit the drawing` : hit[0] !== ansI ? `drawing says option ${'ABCD'[hit[0]]}, key ${'ABCD'[ansI]}` : ''; };
+    const NR3g = [(a, b, c) => a + b + c, (a, b, c) => a * b + c, (a, b, c) => a * b - c, (a, b, c) => (a + b) * c, (a, b, c) => a * b * c, (a, b, c) => (b + c) * a, (a, b, c) => b * c - a, (a, b, c) => a + b * c];
+    const NR2g = [(l, r) => l + r, (l, r) => l * r, (l, r) => l * r + 1, (l, r) => (l + r) * 2, (l, r) => l * l + r, (l, r) => l * r - l, (l, r) => l * l + r * r];
+    const cellsOf = (g, s) => { const cs = [...g.querySelectorAll('rect.cell')].map(c => [Math.round(+c.getAttribute('x') / s), Math.round(+c.getAttribute('y') / s)]), d = g.querySelector('circle.dot'); return [cs, [Math.floor(+d.getAttribute('cx') / s), Math.floor(+d.getAttribute('cy') / s)]]; };
+    const ckey = (cs, d) => { const all = [...cs, d], mx = Math.min(...all.map(c => c[0])), my = Math.min(...all.map(c => c[1])); return cs.map(([x, y]) => `${x - mx},${y - my}`).sort().join(' ') + '|' + (d[0] - mx) + ',' + (d[1] - my); };
+    const ROT = [p => p, ([x, y]) => [-y, x], ([x, y]) => [-x, -y], ([x, y]) => [y, -x]];
+    const sgOf = g => { const s = +g.getAttribute('data-s'), ox = +g.getAttribute('data-ox'), oy = +g.getAttribute('data-oy'); return [...g.querySelectorAll('line.sg')].map(l => [[(+l.getAttribute('x1') - ox) / s, (+l.getAttribute('y1') - oy) / s], [(+l.getAttribute('x2') - ox) / s, (+l.getAttribute('y2') - oy) / s]].map(p => p.map(v => Math.round(v * 1000) / 1000))); };
+    const sk = (a, b) => [a, b].map(z => z.join(',')).sort().join('|');
+    function countLines(segs) {   // own count: every triangle and square whose sides lie on drawn lines
+      const E2 = 2e-3, E3 = 1e-2, N = [], add = p => { let k = N.findIndex(q => Math.abs(q[0] - p[0]) < E2 && Math.abs(q[1] - p[1]) < E2); if (k < 0) { N.push(p); k = N.length - 1; } return k; };
+      segs.forEach(([a, b]) => { add(a); add(b); });
+      segs.forEach((s1, i) => segs.slice(i + 1).forEach(s2 => { const [[x1, y1], [x2, y2]] = s1, [[x3, y3], [x4, y4]] = s2, d = (x2 - x1) * (y4 - y3) - (y2 - y1) * (x4 - x3); if (Math.abs(d) < 1e-9) return;
+        const t = ((x3 - x1) * (y4 - y3) - (y3 - y1) * (x4 - x3)) / d, u = ((x3 - x1) * (y2 - y1) - (y3 - y1) * (x2 - x1)) / d; if (t >= -1e-9 && t <= 1 + 1e-9 && u >= -1e-9 && u <= 1 + 1e-9) add([x1 + t * (x2 - x1), y1 + t * (y2 - y1)]); }));
+      const on = (p, [a, b]) => Math.abs((b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0])) < E3 && p[0] >= Math.min(a[0], b[0]) - E2 && p[0] <= Math.max(a[0], b[0]) + E2 && p[1] >= Math.min(a[1], b[1]) - E2 && p[1] <= Math.max(a[1], b[1]) + E2;
+      const con = (i, j) => segs.some(s => on(N[i], s) && on(N[j], s)), n = N.length; let tri = 0, sq = 0;
+      for (let a = 0; a < n; a++) for (let b = a + 1; b < n; b++) for (let c = b + 1; c < n; c++) { const cr = (N[b][0] - N[a][0]) * (N[c][1] - N[a][1]) - (N[b][1] - N[a][1]) * (N[c][0] - N[a][0]); if (Math.abs(cr) > E3 && con(a, b) && con(a, c) && con(b, c)) tri++; }
+      const at = p => N.findIndex(q => Math.abs(q[0] - p[0]) < E2 && Math.abs(q[1] - p[1]) < E2);
+      for (let a = 0; a < n; a++) for (let b = 0; b < n; b++) { const L = N[b][0] - N[a][0]; if (L <= E2 || Math.abs(N[b][1] - N[a][1]) > E2) continue; const c = at([N[b][0], N[b][1] + L]), d = at([N[a][0], N[a][1] + L]); if (c >= 0 && d >= 0 && con(a, b) && con(b, c) && con(c, d) && con(d, a)) sq++; }
+      return { tri, sq }; }
+    const VSIG = { two: 'in,in,sep', chain: 'in,in,in', sep: 'sep,sep,sep', inSep: 'in,sep,sep', mother: 'in,ov,ov' };
+    function figAsk5(q, root, ops) {
+      const ask = (root || ops[0]).getAttribute('data-ask'), ai = 'ABCD'.indexOf(q.answer), A = q.options[q.answer], numA = +String(A).replace(/[^\d-]/g, '');
+      const pans = root ? [...root.querySelectorAll('g.pan')] : [];
+      if (ask === 'rotAn') { const [a0, a1, a2] = pans.map(angG), w = nrm(a2 + a1 - a0); return one(ops.map(o => angG(o.querySelector('g.pan'))), v => Math.abs(nrm(v - w + 180) - 180) < 1.5, ai); }
+      if (ask === 'serRot') { const a = pans.map(angG), d = nrm(a[1] - a[0]); if (nrm(a[2] - a[1]) !== d || nrm(a[3] - a[2]) !== d) return 'series steps differ'; const w = nrm(a[3] + d); return one(ops.map(o => angG(o.querySelector('g.pan'))), v => Math.abs(nrm(v - w + 180) - 180) < 1.5, ai); }
+      if (ask === 'serCnt') { const c = pans.map(g => g.querySelectorAll('.ln').length), d = c[1] - c[0]; if (c[2] - c[1] !== d || c[3] - c[2] !== d) return 'counts do not grow evenly'; return one(ops.map(o => o.querySelectorAll('.ln').length), v => v === c[3] + d, ai); }
+      if (ask === 'cntAn') { const by = root.getAttribute('data-by'), cnt = g => (by === 'sides' ? (g.querySelector('polygon.sd')?.getAttribute('points').trim().split(/\s+/).length || 0) : g.querySelectorAll('circle.dt').length), c = pans.map(cnt); return one(ops.map(o => cnt(o)), v => v === c[2] + c[1] - c[0], ai); }
+      if (ask === 'grid3') { const cells = [...root.querySelectorAll('g.cell')], of = g => { const f = [...g.querySelectorAll('.f')]; return f.length ? `${f[0].tagName}${f.length}` : null; }, miss = cells.find(g => g.getAttribute('data-miss')), r = miss.getAttribute('data-r'), c = miss.getAttribute('data-c');
+        const row = cells.filter(g => g.getAttribute('data-r') === r && g !== miss).map(of), col = cells.filter(g => g.getAttribute('data-c') === c && g !== miss).map(of);
+        const SH = ['circle', 'rect', 'polygon'], need = l => [SH.find(s => !l.some(x => x.startsWith(s))), [1, 2, 3].find(n => !l.some(x => x.endsWith(n)))].join(''); if (need(row) !== need(col)) return 'row and column disagree';
+        return one(ops.map(o => of(o.querySelector('g.cell'))), v => v === need(row), ai); }
+      if (ask === 'grow') { const c = [...root.querySelectorAll('g.stage')].map(g => g.querySelectorAll('.dt').length), k = +root.getAttribute('data-k'), f = c[0] + (k - 1) * (c[1] - c[0]) + (k - 1) * (k - 2) / 2 * (c[2] - 2 * c[1] + c[0]); return f === numA ? '' : `drawing gives ${f}, key ${A}`; }
+      if (ask === 'numfig') { const type = root.getAttribute('data-type'), figs = [...root.querySelectorAll('g.fg')], val = (g, p) => { const t = g.querySelector(`text.n[data-p="${p}"]`); return t ? t.textContent : null; };
+        if (type === 'wheel') { const g = figs[0], C = +val(g, 'x'), v = [...Array(8).keys()].map(i => val(g, 's' + i)), m = v.indexOf('?'), full = [0, 1, 2, 3].filter(i => i !== m % 4);
+          const preds = [[(x, y) => x + y === C, y => C - y], [(x, y) => x * y === C, y => C / y]].filter(([ok]) => full.every(i => ok(+v[i], +v[i + 4]))).map(([, p]) => p(+v[(m + 4) % 8]));
+          return new Set(preds).size !== 1 ? `${preds.length} rules fit the wheel` : preds[0] === numA ? '' : `wheel gives ${preds[0]}, key ${A}`; }
+        if (type === 'grid') { const M = [0, 1, 2].map(i => [0, 1, 2].map(j => val(figs[0], `r${i}c${j}`))), fr = NR2g.filter(f => [0, 1].every(i => f(+M[i][0], +M[i][1]) === +M[i][2])), fc = NR2g.filter(f => [0, 1].every(j => f(+M[0][j], +M[1][j]) === +M[2][j]));
+          const preds = new Set([...fr.map(f => f(+M[2][0], +M[2][1])), ...fc.map(f => f(+M[0][2], +M[1][2]))]); return preds.size !== 1 ? `${preds.size} answers fit the grid` : [...preds][0] === numA ? '' : `grid gives ${[...preds][0]}, key ${A}`; }
+        const ps = type === 'tree' ? ['l', 'r'] : ['a', 'b', 'c'], RS = type === 'tree' ? NR2g : NR3g, ins = figs.map(g => ps.map(p => +val(g, p))), outs = figs.map(g => val(g, 'x')), qi = outs.indexOf('?');
+        const fit = RS.filter(f => ins.every((x, i) => i === qi || f(...x) === +outs[i])), preds = new Set(fit.map(f => f(...ins[qi]))); return preds.size !== 1 ? `${preds.size} answers fit the figures` : [...preds][0] === numA ? '' : `figures give ${[...preds][0]}, key ${A}`; }
+      if (ask === 'mirror' || ask === 'water') { const g = root.querySelector('g.prob'), [cs, d] = cellsOf(g, +g.getAttribute('data-s')), f = ask === 'mirror' ? ([x, y]) => [-x, y] : ([x, y]) => [x, -y], want = ckey(cs.map(f), f(d));
+        return one(ops.map(o => { const h = o.querySelector('g.prob'), [c2, d2] = cellsOf(h, +h.getAttribute('data-s')); return ckey(c2, d2); }), v => v === want, ai); }
+      if (ask === 'tMirror' || ask === 'tWater') { const s = root.querySelector('text.mt').getAttribute('data-t'), want = ask === 'tMirror' ? 'scale(-1,1)' : 'scale(1,-1)';
+        return one(ops.map(o => { const t = o.querySelector('text.mt'); return t.textContent === s && (t.getAttribute('transform') || '').includes(want); }), v => v, ai); }
+      if (ask === 'embed') { const S = sgOf(root.querySelector('g.prob')), N = S.map(([a, b]) => sk(a, b));
+        const has = o => { const set = new Set(sgOf(o.querySelector('g.prob')).map(([a, b]) => sk(a, b))), P = S.map(([a, b]) => [a, b]); for (let ox = -1; ox <= 4; ox++) for (let oy = -1; oy <= 4; oy++) if (P.every(([a, b]) => set.has(sk([a[0] + ox, a[1] + oy], [b[0] + ox, b[1] + oy])))) return true; return false; };
+        void N; return one(ops.map(has), v => v, ai); }
+      if (ask === 'oddFig') { const subs = [...root.querySelectorAll('g.sub')], can = g => { const [cs, d] = cellsOf(g, +g.getAttribute('data-s')); return ROT.map(f => ckey(cs.map(f), f(d))).sort()[0]; }, ks = subs.map(can);
+        const odd = ks.findIndex(k => ks.filter(z => z === k).length === 1); if (odd < 0 || ks.filter(z => z !== ks[odd]).length !== 3 || new Set(ks).size !== 2) return 'no single odd figure in the drawing'; return subs[odd].getAttribute('data-name') === A ? '' : `drawing says ${subs[odd].getAttribute('data-name')}, key ${A}`; }
+      if (ask === 'tri' || ask === 'sq') { const c = countLines(sgOf(root.querySelector('g.lf')))[ask]; return c === numA ? '' : `drawing has ${c}, key ${A}`; }
+      if (ask === 'dice') { const X = +root.getAttribute('data-x'), views = [...root.querySelectorAll('g.view')].map(v => [...v.querySelectorAll('text.fc')].map(t => +t.textContent)), adj = new Set(views.filter(v => v.includes(X)).flat()), cand = [1, 2, 3, 4, 5, 6].filter(n => !adj.has(n));
+        return cand.length !== 1 ? `${cand.length} faces could be opposite` : cand[0] === numA ? '' : `dice say ${cand[0]}, key ${A}`; }
+      if (ask === 'venn') { const want = VSIG[ops[0].getAttribute('data-rel')], sig = o => { const c = [...o.querySelectorAll('circle.vc')].map(e => ['cx', 'cy', 'r'].map(k => +e.getAttribute(k))), rel = [];
+          for (let i = 0; i < 3; i++) for (let j = i + 1; j < 3; j++) { const d = Math.hypot(c[i][0] - c[j][0], c[i][1] - c[j][1]), [r1, r2] = [c[i][2], c[j][2]]; rel.push(d + Math.min(r1, r2) <= Math.max(r1, r2) ? 'in' : d >= r1 + r2 ? 'sep' : 'ov'); } return rel.sort().join(','); };
+        return one(ops.map(sig), v => v === want, ai); }
+      if (ask === 'frac') { const [n, d] = ops[0].getAttribute('data-want').split('/').map(Number); return one(ops.map(o => o.querySelectorAll('path.sh').length / o.querySelectorAll('path.sec').length), v => Math.abs(v - n / d) < 1e-9, ai); }
+      if (ask === 'fold') { const g = root.querySelector('g.last'), u = +g.getAttribute('data-u'), x0 = +g.getAttribute('data-x0'), y0 = +g.getAttribute('data-y0'), fd = root.getAttribute('data-fold');
+        let H = [...g.querySelectorAll('circle.hole')].map(c => [(+c.getAttribute('cx') - x0) / u, (+c.getAttribute('cy') - y0) / u]); const rf = (h, f) => (f === 'v' ? [4 - h[0], h[1]] : f === 'h' ? [h[0], 4 - h[1]] : [h[1], h[0]]);
+        for (const f of fd === 'vh' ? ['h', 'v'] : [fd]) H = H.concat(H.map(h => rf(h, f))); const K = s => [...new Set(s.map(h => h.map(v => Math.round(v * 100) / 100).join(',')))].sort().join(' '), want = K(H);
+        return one(ops.map(o => { const u2 = +o.getAttribute('data-u'), a = +o.getAttribute('data-x0'), b = +o.getAttribute('data-y0'); return K([...o.querySelectorAll('circle.hole')].map(c => [(+c.getAttribute('cx') - a) / u2, (+c.getAttribute('cy') - b) / u2])); }), v => v === want, ai); }
+      return null;
+    }
+    let f5 = 0, f5ok = 0; const J5 = ['a6_rotAn', 'a6_sideAn', 'a6_figSer', 'a6_grid3', 'a6_starCount', 'a6_numTree', 'a6_numGrid', 'a6_mirrorFig', 'a6_mirrorText', 'a6_embed', 'a6_oddFig', 'a6_triCount', 'a6_sqCount', 'a6_dice2', 'a6_vennPick', 'a6_halfPie', 'a6_fold'];
+    for (const k of J5.filter(x => (A.FIG || []).includes(x))) for (const lang of ['mr', 'en']) {
+      const l = A.LESSONS.find(x => x.keys.includes(k)), qs = await E.make({ exam: EX, subject: l.subject, only: [k], count: quick ? 20 : 120, level: 3, lang });
+      for (const q of qs) { const root = q.image ? pSvg(q.image) : null, ops = Object.values(q.option_images || {}).filter(Boolean).map(pSvg);
+        if ((q.image && !root) || ops.some(o => !o)) { fail.push(`FIG ${k} ${lang}: SVG does not parse`); continue; }
+        if (root && +root.getAttribute('width') > 340) fail.push(`FIG ${k} ${lang}: wider than 340`);
+        if (!root && ops.length !== 4) { fail.push(`FIG ${k} ${lang}: no picture`); continue; }
+        f5++; let bad; try { bad = figAsk5(q, root, ops); } catch (e) { bad = 'check crashed: ' + e.message; }
+        if (bad === null) fail.push(`FIG ${k} ${lang}: no J5 data-ask`); else if (bad) fail.push(`FIG ${k} ${lang}: ${bad} · ${String(q.question).slice(0, 70)}`); else f5ok++; }
+    }
+    info.push(`J5 figures: ${f5} pictures (with their option pictures) checked, ${f5ok} answers measured back from the drawing`);
+    // ═════ J5: word bank and the "exactly one right answer" check of word analogies and odd-pair questions ═════
+    const ANR = Object.values(A.AN || {}); let nPairs = 0, nMr = 0, nEn = 0; const seenPair = {};
+    for (const r of ANR) for (const p of r.pairs) { nPairs++; if (p.w[0]) nMr++; if (p.w[1]) nEn++; if (p.w[1] && DEV.test(p.w[1].a + p.w[1].all.join(''))) fail.push(`WORDS en has Marathi: ${p.w[1].a}`);
+      if (p.w[0] && /[A-Za-z]/.test(p.w[0].a + p.w[0].all.join('')) && !/^(UAE|USA)$/.test(p.w[0].a)) warn.push(`WORDS mr has Latin letters: ${p.w[0].a}`);
+      for (const li of [0, 1]) if (p.w[li]) for (const b of p.w[li].all) { const key = li + '|' + p.w[li].a + '|' + b; if (seenPair[key] && seenPair[key] !== r.fam) fail.push(`WORDS pair in two families: ${p.w[li].a} : ${b} (${seenPair[key]}, ${r.fam})`); seenPair[key] = r.fam; } }
+    const catW = A.WCAT || []; info.push(`word bank: ${nPairs} pairs in ${ANR.length} relations (मराठी ${nMr}, English ${nEn}) + ${catW.reduce((s, c) => s + c.w[0].length + c.w[1].length, 0)} group words in ${catW.length} groups (mr + en), ${(A.SEQ || []).length} order tables, ${(A.DICT?.en || []).length} + ${(A.DICT?.mr || []).length} dictionary words`);
+    const inRel = (li, a, b) => ANR.filter(r => r.pairs.some(p => p.w[li] && p.w[li].a === a && p.w[li].all.includes(b))).map(r => r.rel);
+    let anN = 0;
+    for (const lang of ['mr', 'en']) { const li = lang === 'en' ? 1 : 0;
+      for (const k of ['a6_anWord', 'a6_anGK', 'a6_anFirst', 'a6_anTwo', 'a6_oddPair', 'a6_oddMatch']) { const qs = await E.make({ exam: EX, subject: 'बुद्धिमत्ता', only: [k], count: quick ? 30 : 300, level: 3, lang });
+        for (const q of qs) { anN++; const o = ['A', 'B', 'C', 'D'].map(x => q.options[x]), ai = 'ABCD'.indexOf(q.answer), txt = q.question.replace(/\n/g, ' ');
+          let m, ok;
+          if (k === 'a6_anWord' || k === 'a6_anGK') { const last = q.question.split('\n').pop(); m = last.match(/^(?:जसे )?(.+?) : (.+?)(?: :: |, तसे )(.+?) : \?$/) || last.match(/^(.+?) is related to (.+?) in the same way as (.+?) is related to \?$/); if (!m) { fail.push(`ANALOGY ${lang} cannot read: ${txt.slice(0, 60)}`); continue; }
+            const rs = inRel(li, m[1], m[2]); ok = o.map(x => rs.some(r => inRel(li, m[3], x).includes(r))); }
+          else if (k === 'a6_anFirst') { m = q.question.split('\n').pop().match(/^\? : (.+?) :: (.+?) : (.+)$/); const rs = inRel(li, m[2], m[3]); ok = o.map(x => rs.some(r => inRel(li, x, m[1]).includes(r))); }
+          else if (k === 'a6_anTwo') { m = q.question.split('\n').pop().match(/^(.+?) : \? :: \? : (.+)$/); ok = o.map(x => { const [b, c] = x.split('; '); return inRel(li, m[1], b).some(r => inRel(li, c, m[2]).includes(r)); }); }
+          else if (k === 'a6_oddPair') { const pr = o.map(x => x.split(' : ')), rels = pr.map(([a, b]) => inRel(li, a, b)), maj = [...new Set(rels.flat())].filter(r => rels.filter(x => x.includes(r)).length === 3);
+            if (maj.length < 1 || [...new Set(rels.flat())].some(r => rels.every(x => x.includes(r)))) { fail.push(`ODD PAIR ${lang}: no clear group · ${txt.slice(0, 80)}`); continue; } ok = rels.map(x => !x.includes(maj[0])); }
+          else { const pr = o.map(x => x.split(' — ')); ok = pr.map(([a, b]) => inRel(li, a, b).length === 0); }
+          const n = ok.filter(Boolean).length; if (n !== 1 || !ok[ai]) fail.push(`ANSWER CHECK ${k} ${lang}: ${n} options right${!ok[ai] ? ', key wrong' : ''} · ${txt.slice(0, 70)} | ${o.join(' / ')}`); } } }
+    info.push(`word analogies / odd pairs checked against the word bank: ${anN} questions, each with exactly one right option`);
     // variety rule: every ready lesson ≥ 6 kinds
     for (const s of cat?.subjects || []) for (const l of s.lessons) if (l.kinds.length < 6) warn.push(`VARIETY ${s.subject}/${l.name}: ${l.kinds.length} kinds (< 6)`);
     // 6
