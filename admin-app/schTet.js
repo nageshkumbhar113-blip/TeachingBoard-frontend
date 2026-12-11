@@ -574,7 +574,9 @@
     const cs = catsOf(lesson).filter(c => CAT[c].what && lefts(pool(lesson, c)).some(l => rightsOf(pool(lesson, c), l).length >= 3)); if (!cs.length) return null;
     const cat = R.pick(cs), rows = pool(lesson, cat), l = R.pick(lefts(rows).filter(x => rightsOf(rows, x).length >= 3));
     const own = R.shuffle(rightsOf(rows, l)), all = R.r() < 0.6;
-    const three = all ? own.slice(0, 3) : R.shuffle([own[0], ...R.shuffle(rows.filter(r => r[2] !== l).map(r => r[3])).slice(0, 2)]);
+    const mine = /^a6g_/.test(lesson) ? new Set(own) : null;   // AISSEE GK: a right this left also has is never shown as "another group's" item
+    const othersR = rows.filter(r => r[2] !== l && !(mine && mine.has(r[3]))).map(r => r[3]);
+    const three = all ? own.slice(0, 3) : R.shuffle([own[0], ...R.shuffle(mine ? [...new Set(othersR)] : othersR).slice(0, 2)]);
     if (new Set(three).size < 3) return null;
     const opts = [...three.map(L2), LNG('वरील सर्व', 'All of the above')], k = all ? 3 : three.indexOf(own[0]);
     return { q: CAT[cat].what(L2(l)), fig: '', sfig: '', keepOrder: true, options: { A: opts[0], B: opts[1], C: opts[2], D: opts[3] }, answer: OPT[k],
@@ -5860,5 +5862,7 @@ SR('sc_eco', 'sspace', [['स्पुटनिक|Sputnik', 'पहिला �
     S.GROUPS.tet2ss = { ...base, ...Object.fromEntries(['इतिहास', 'भूगोल', 'नागरिकशास्त्र व अर्थशास्त्र'].map(s => [s, ssl.filter(l => l[3] === s).map(([mr, ks]) => [mr, ks])])) }; }
   S.TET_NAME_EN = Object.assign(S.TET_NAME_EN || {}, { 'बालमानसशास्त्र': 'Child Development and Pedagogy', 'मराठी': 'Marathi', 'English': 'English', 'परिसर अभ्यास': 'Environmental Studies', 'गणित': 'Mathematics', 'विज्ञान': 'Science', 'इतिहास': 'History', 'भूगोल': 'Geography', 'नागरिकशास्त्र व अर्थशास्त्र': 'Civics and Economics' }, Object.fromEntries([...cdp, ...mrl, ...enl, ...evl, ...gal, ...m2l, ...scl, ...ssl].map(([mr, , en]) => [mr, en])));
   const IDS = Object.fromEntries([...LESSONS.map(l => [l[1], l[0]]), ...MR_LESSONS.map(l => [l[1], l[0]]), ...EN_LESSONS.map(l => [l[1], l[0]]), ...EV_LESSONS.map(l => [l[1], l[0]]), ...GA_LESSONS.map(l => [l[1], l[0]]), ...M2_LESSONS.map(l => [l[1], l[0]]), ...SC_LESSONS.map(l => [l[1], l[0]]), ...SS_LESSONS.map(l => [l[1], l[0]])]);   // lesson name → note id
-  S.TET = { REL, SEQ, CAT, TF, SPLIT, PYQ, LESSONS, NOTES: TD.notes || {}, NOTES_EN: TD.notes_en || {}, DATA_V: TD.v || '', IDS };   // for checks, the notes and the Admin's साठा later
+  S.TET = { REL, SEQ, CAT, TF, SPLIT, PYQ, LESSONS, NOTES: TD.notes || {}, NOTES_EN: TD.notes_en || {}, DATA_V: TD.v || '', IDS,
+    // the fact-table kit (AISSEE GK, ENGINE_PLAN_C6 §2): another exam adds its own lessons (id prefix keeps rows apart) and gets all table forms
+    kit: { build, cat, def, CAT, REL, TF, SPLIT, SEQ, EX, AR, AR_LES, FORMS } };   // for checks, the notes and the Admin's साठा later
 })(this);

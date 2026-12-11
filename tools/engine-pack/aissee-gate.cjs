@@ -11,6 +11,9 @@
 //  7. notes (when they come, J2+): every note of a ready lesson has focus keys that exist, ⚡ and trap; en notes no Marathi
 //  9. J7 मराठी: synonym / antonym / prefix / pair / one-word / group-word / young-one / sound / spelling / plural / gender /
 //     rhyme / idiom / proverb / word-kind questions read back against their banks; every उतारा 5+ questions and 5 statements (3 true)
+// 10. J8 GK (a6g_*): every row has a source and both languages, no Devanagari in English; inside one table no two strings
+//     show the same text; every who / what / not / "all" question read back against its table has exactly one right option,
+//     and it is the key; the J9 lessons stay "लवकरच" and the full mock waits for them (paperPlan pending)
 //  8. J6 English: word / collective / simile / spelling / prefix / one-word questions read back against their banks (exactly one right option),
 //     one meaning per word, one meaning per idiom, every passage with 5+ questions and 4 true / false statements
 const { fs, path, ROOT, FILES } = require('./common.cjs');
@@ -328,6 +331,38 @@ const quick = process.argv.includes('--quick');
       info.push(`full mock ${lang}: profile 125 Q / 300 marks / 150 min · now ${qs.length} Q / ${marks} marks (${order})${plan.missing.length ? ` · waiting: ${plan.missing.map(m => `${m.subject} ${m.count}`).join(', ')}` : ''}`);
       for (const w of [1, 2]) { const h = E.paperPlan(EX, lang, w); info.push(`half ${w} ${lang}: ${h.total} Q / ${h.marks} marks`); }
     }
+    // 10. J8 GK read-back
+    { const K = S.TET && S.TET.kit, half = (x, l) => { const p = String(x).split('|'); return l === 'en' ? (p[1] === undefined ? p[0] : p[1]) : p[0]; };
+      const SRCROWS = A.SRC || [], GKN = SRCROWS.length;
+      if (!K) fail.push('GK: schTet kit (S.TET.kit) missing');
+      else if (GKN) {
+        for (const r of SRCROWS) { if (!r[4]) fail.push(`GK SRC ${r[0]} ${r[1]}: ${r[2]} — ${r[3]} has no source`);
+          if (String(r[2]).split('|').length !== 2 || String(r[3]).split('|').length !== 2) fail.push(`GK LANG ${r[0]} ${r[1]}: ${r[2]} — ${r[3]}`);
+          if (DEV.test(half(r[2], 'en') + half(r[3], 'en'))) fail.push(`GK EN ${r[0]} ${r[1]}: ${r[2]} — ${r[3]}`); }
+        for (const c of Object.keys(A.CAT || {})) for (const side of [2, 3]) for (const l of ['mr', 'en']) {
+          const by = {}; K.REL.filter(r => r[1] === c).forEach(r => { const d = half(r[side], l); (by[d] ||= new Set()).add(r[side]); });
+          for (const [d, set] of Object.entries(by)) if (set.size > 1) fail.push(`GK ${c} ${l}: "${d}" stands for ${[...set].join(' / ')}`); }
+        let n = 0; const NQ = quick ? 30 : 150;
+        for (const [les, ks] of Object.entries(A.GK_KEYS || {})) for (const l of ['mr', 'en']) {
+          S.lang = l; const R = S.tools('gk-readback|' + les + '|' + l), rows = K.REL.filter(r => r[0] === les), cats = [...new Set(rows.map(r => r[1]))];
+          const pairs = c => rows.filter(r => r[1] === c).map(r => [half(r[2], l), half(r[3], l)]);
+          for (const k of ks) { const f = k.split('_').pop(); if (!['who', 'what', 'not', 'all'].includes(f)) continue;
+            for (let i = 0; i < NQ; i++) { const q = S.T[k].gen(R, 2); if (!q) continue; n++;
+              const o = ['A', 'B', 'C', 'D'].map(x => q.options[x]), key = 'ABCD'.indexOf(q.answer); let hit = null;
+              for (const c of cats) { const P = pairs(c), C = K.CAT[c];
+                if (f === 'who') { for (const [, r] of P) if (C.who(r) === q.q) { hit = o.map(x => P.some(([a, b]) => a === x && b === r)); break; } }
+                else { for (const [a] of P) if ((f === 'not' ? C.not && C.not(a) : C.what(a)) === q.q) { const ok = o.map(x => P.some(([a2, b]) => a2 === a && b === x)); hit = f === 'not' ? ok.map(v => !v) : ok; break; } }
+                if (hit) break; }
+              if (!hit) { fail.push(`GK ${k} ${l}: question not found in its table: ${q.q.slice(0, 70)}`); continue; }
+              if (f === 'all') { const t3 = hit.slice(0, 3), want = t3.every(Boolean) ? 3 : t3.filter(Boolean).length === 1 ? t3.indexOf(true) : -1;
+                if (want !== key) fail.push(`GK ${k} ${l}: "all" key ${q.answer} but the table says ${want < 0 ? 'none or two' : 'ABCD'[want]}: ${q.q.slice(0, 60)}`); continue; }
+              const right = hit.map((v, j) => (v ? j : -1)).filter(j => j >= 0);
+              if (right.length !== 1 || right[0] !== key) fail.push(`GK ${k} ${l}: ${right.length} right options (key ${q.answer}): ${q.q.slice(0, 60)} | ${o.join(' | ')}`); } } }
+        const per = {}; SRCROWS.forEach(r => { per[r[0]] = (per[r[0]] || 0) + 1; });
+        info.push(`GK: ${GKN} rows with a source (${Object.entries(per).map(([a, b]) => `${a.slice(4)} ${b}`).join(', ')}); read-back ${n} who / what / not / "all" questions, one right option each`);
+        const plan = E.paperPlan(EX, 'mr', 'full'); if (plan.ready && E.soon(EX, 'mr').length) fail.push('PAPER full mock offered while GK lessons are still "लवकरच"');
+        info.push(`full mock: ${plan.ready ? 'offered' : `waits (${plan.pending} लवकरच lessons)`}`);
+      } }
     // 7
     for (const [lang, notes] of [['mr', A.NOTES], ['en', A.NOTES_EN]]) for (const [id, n] of Object.entries(notes || {})) {
       const bl = n.blocks || [], niyam = /niyam/.test(id), fo = bl.find(b => b.t === 'focus');

@@ -3797,8 +3797,35 @@ ${R.shuffle([S2(x.a, wb), ...three.map(w => S2(w.a, w.b))]).join('; ')}`, S2(x.a
     ['a6g_energy', 'ऊर्जा, उपकरणे, आदिवासी व वन', 'Energy, devices, tribes and forest', 7.2, ''],
     ['a6g_ca', 'चालू घडामोडी', 'Current affairs', 2.0, ''],
   ];
+  // J8 (2026-12-11): the GK fact tables come from aisseeData.js (rows: Data\approved\a6g_*.tsv with a source column;
+  // question sentences, TF, SPLIT, SEQ, A–R: Data\gk\*.json, both made by E:\AISSEE PAPERS\Data\gk\src\gk_a.cjs). schTet's
+  // kit (S.TET.kit) makes every table form (who / what / not / match / stmt / order / ok / bad / tf / two / all / split / ar)
+  // for an a6g_* lesson; the a6g_ prefix keeps these rows apart from MAHATET's. A GK lesson with no rows stays "लवकरच".
+  const GK_CAT = {}, GK_KEYS = {};
+  {
+    const KIT = S.TET && S.TET.kit, GKD = AD.gk || {}, fill = (t, k, v) => String(t).split(`{${k}}`).join(v);
+    if (KIT) {
+      for (const [key, c] of Object.entries(GKD.cats || {})) {
+        if (!KIT.CAT[key]) KIT.cat(key, r => c.who.map(t => fill(t, 'r', r)), l => c.what.map(t => fill(t, 'l', l)), c.not ? l => c.not.map(t => fill(t, 'l', l)) : null, c.head);
+        GK_CAT[key] = KIT.CAT[key];
+      }
+      (AD.rel || []).forEach(r => { if (/^a6g_/.test(r[0]) && GK_CAT[r[1]]) KIT.REL.push(r.slice(0, 4)); });
+      (GKD.tf || []).forEach(t => KIT.TF.push(t)); (GKD.split || []).forEach(t => KIT.SPLIT.push(t)); (GKD.ar || []).forEach(t => KIT.AR.push(t));
+      for (const [k, v] of Object.entries(GKD.seq || {})) KIT.SEQ[k] = v;
+      // how often each form comes (GK PYQ 2021–2026: identify ≈ 85 %, match List-I/II and Statement I/II ≈ 10 % and rising in 2026, NOT / order ≈ 5 %)
+      const W = { who: 4, what: 4, not: 2, match: 2, stmt: 1, order: 1, ok: 2, bad: 2, tf: 1, two: 2, all: 1, split: 2, ar: 1, ex: 2 };
+      const NM = { who: 'ओळखा (उलट प्रश्न)', what: 'ओळखा (थेट प्रश्न)', not: 'संबंधित नसलेले ओळखा', match: 'जोड्या लावा (यादी I / II)', stmt: 'योग्य विधाने (अ, ब, क)', order: 'योग्य क्रम', ok: 'योग्य विधान ओळखा', bad: 'चुकीचे विधान ओळखा', tf: '(अ)–(ड) पैकी योग्य विधाने', two: 'विधान I / विधान II', all: '"वरील सर्व" पर्याय', split: 'गटात न बसणारे / गट ओळखा', ar: 'विधान–कारण (A–R)', ex: 'उदाहरणावरून ओळखा' };
+      for (const g of GK) {
+        if (!(AD.rel || []).some(r => r[0] === g[0])) continue;
+        KIT.AR_LES.add(g[0]);
+        const ks = KIT.build(g[0]);
+        for (const k of ks) { const f = k.split('_').pop(); if (W[f]) S.WEIGHT[k] = W[f]; if (NM[f] && S.T[k]) S.T[k].name = NM[f]; }
+        GK_KEYS[g[0]] = ks; g[4] = ks.join(' ');
+      }
+    }
+  }
   // the paper's order: Section A language, then Maths, Intelligence, GK. Shared subjects need English kinds.
-  const SUBJECTS = [['मराठी', MARATHI, 'mr'], ['English', ENGL, 'en'], ['गणित', MATHS, ''], ['बुद्धिमत्ता', INTEL, ''], ['सामान्य ज्ञान', GK, '']];
+  const SUBJECTS =[['मराठी', MARATHI, 'mr'], ['English', ENGL, 'en'], ['गणित', MATHS, ''], ['बुद्धिमत्ता', INTEL, ''], ['सामान्य ज्ञान', GK, '']];
   const LESSONS = [], GROUP = {}, NAME_EN = { 'सामान्य ज्ञान': 'General Knowledge', 'मराठी': 'Marathi', 'English': 'English', 'गणित': 'Mathematics', 'बुद्धिमत्ता': 'Intelligence' };
   for (const [sub, rows, only] of SUBJECTS) {
     GROUP[sub] = [];
@@ -3829,5 +3856,5 @@ ${R.shuffle([S2(x.a, wb), ...three.map(w => S2(w.a, w.b))]).join('; ')}`, S2(x.a
     secPer: { 'गणित': 90, '*': 48 },   // the paper's 150 min: Maths ≈ 1.5 min, the rest ≈ 0.8 min a question
   };
   const IDS = Object.fromEntries(LESSONS.map(l => [l.name, l.id]));
-  S.AIS = { AN: ANBY, WCAT: CAT_SRC, SEQ, ESS, DICT: { en: DICT_EN, mr: DICT_MR }, mrKey, FIG: A6_FIG, LESSONS, IDS, NOTES: AD.notes || {}, NOTES_EN: AD.notes_en || {}, REL: (AD.rel || []).map(r => r.slice(0, 4)), PYQ: AD.pyq || [], CAT: {}, DATA_V: AD.v || '' };
+  S.AIS = { AN: ANBY, WCAT: CAT_SRC, SEQ, ESS, DICT: { en: DICT_EN, mr: DICT_MR }, mrKey, FIG: A6_FIG, LESSONS, IDS, NOTES: AD.notes || {}, NOTES_EN: AD.notes_en || {}, REL: (AD.rel || []).map(r => r.slice(0, 4)), PYQ: AD.pyq || [], CAT: GK_CAT, GK_KEYS, GK: AD.gk || {}, SRC: (AD.rel || []).filter(r => /^a6g_/.test(r[0])), DATA_V: AD.v || '' };
 })(this);

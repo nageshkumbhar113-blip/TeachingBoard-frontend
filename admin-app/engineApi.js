@@ -260,7 +260,9 @@
       ls.forEach((l, j) => { if (n[j]) parts.push({ subject, lessons: [l.name], count: n[j] }); });
     });
     const total = sections.reduce((a, s) => a + s.count, 0), marks = sections.reduce((a, s) => a + s.count * s.marks, 0);
-    return { exam: String(exam), which, parts, sections, missing, ready: !missing.length, total, marks, time: p.time, qualify: p.qualify };
+    // the full mock waits until no lesson of the exam is "लवकरच" (owner 2026-12-11: AISSEE's 125-Q mock only when GK is complete, J9)
+    const pending = soon(exam, L).length;
+    return { exam: String(exam), which, parts, sections, missing, pending, ready: !missing.length && !pending, total, marks, time: p.time, qualify: p.qualify };
   }
 
   root.ENGINE = { apiVersion: API_VERSION, profile, marksOf, soon, paperPlan, version: root.ENGINE_PACK_VERSION || 'dev', levels: { mr: LEVELS, en: LEVELS_EN }, catalog, make, fixedTest, kindPractice, kindLabel, paper, similar, applyStock, fingerprint, nameEn, testName };
