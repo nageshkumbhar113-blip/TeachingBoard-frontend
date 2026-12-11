@@ -3754,17 +3754,18 @@ ${R.shuffle([S2(x.a, wb), ...three.map(w => S2(w.a, w.b))]).join('; ')}`, S2(x.a
     ['a6i_figCount', 'आकृती मोजणी, फासा, घडी व वेन', 'Counting figures, dice, folding and Venn', 3.2, 'f:count countPair r7triQuad ga_countTri ga_countQuad f:cube cubePair f:fold f:cut venn f:vennrel', 'a6_triCount a6_sqCount a6_dice2 a6_vennPick a6_halfPie a6_fold'],
   ];
 
-  // English medium only (the paper's Section A in English); names are English
+  // English medium only (the paper's Section A in English); names are English. J6 (2026-12-11): own a6e_* kinds from schAisseeEn.js
+  // (66 own passages, word bank, grammar banks) next to the reused 4th / 7th English kinds
   const ENGL = [
-    ['a6e_comp', 'Reading comprehension', 'Reading comprehension', 15, 'e7Passage enPassage enDialog enAd'],
-    ['a6e_words', 'Synonyms, antonyms and vocabulary', 'Synonyms, antonyms and vocabulary', 15, 'enOpp e7Opp e7Context enSuffix enOppPair'],
-    ['a6e_verb', 'Verbs, tenses and agreement', 'Verbs, tenses and agreement', 13, 'e7Tense enTense enVerbFill'],
-    ['a6e_noun', 'Nouns, pronouns, number and gender', 'Nouns, pronouns, number and gender', 12, 'enPronoun enCollective enPlural enPluralPair enGender e7OddNoun'],
-    ['a6e_adj', 'Adjectives, adverbs and interjections', 'Adjectives, adverbs and interjections', 9, 'e7Adj e7Degree enAdverb e7POS enPos'],
-    ['a6e_art', 'Articles, prepositions and conjunctions', 'Articles, prepositions and conjunctions', 10, 'enArticle enPrep'],
-    ['a6e_sent', 'Sentence types, question tags and word order', 'Sentence types, question tags and word order', 11, 'e7Tag e7SentType e7Jumble enJumble'],
-    ['a6e_spell', 'Spelling, confusing words and rhyming words', 'Spelling, confusing words and rhyming words', 11, 'enSpell e7Spell enHomophone e7Homo enRhyme enNotRhyme'],
-    ['a6e_idiom', 'Idioms, phrases and figures of speech', 'Idioms, phrases and figures of speech', 4, 'e7Phrase e7Simile e7Proverb'],
+    ['a6e_comp', 'Reading comprehension', 'Reading comprehension', 15, 'e7Passage enPassage enDialog enAd', 'a6e_pass a6e_note a6e_poem a6e_passStmt'],
+    ['a6e_words', 'Synonyms, antonyms and vocabulary', 'Synonyms, antonyms and vocabulary', 15, 'enOpp e7Opp e7Context enSuffix enOppPair', 'a6e_syn a6e_ant a6e_synPair a6e_prefixAnt a6e_oneWord'],
+    ['a6e_verb', 'Verbs, tenses and agreement', 'Verbs, tenses and agreement', 13, 'e7Tense enTense enVerbFill', 'a6e_tenseName a6e_vform a6e_tenseFix a6e_v23 a6e_trans a6e_sva a6e_were'],
+    ['a6e_noun', 'Nouns, pronouns, number and gender', 'Nouns, pronouns, number and gender', 12, 'enPronoun enCollective enPlural enPluralPair enGender e7OddNoun', 'a6e_nounKind a6e_relPron a6e_pron a6e_collect a6e_plural a6e_gender'],
+    ['a6e_adj', 'Adjectives, adverbs and interjections', 'Adjectives, adverbs and interjections', 9, 'e7Adj e7Degree enAdverb e7POS enPos', 'a6e_degree a6e_posFind a6e_advKind a6e_quant a6e_interj'],
+    ['a6e_art', 'Articles, prepositions and conjunctions', 'Articles, prepositions and conjunctions', 10, 'enArticle enPrep', 'a6e_anA a6e_art a6e_prep a6e_conj a6e_conjPair'],
+    ['a6e_sent', 'Sentence types, question tags and word order', 'Sentence types, question tags and word order', 11, 'e7Tag e7SentType e7Jumble enJumble', 'a6e_tag a6e_stype a6e_jumble a6e_punct'],
+    ['a6e_spell', 'Spelling, confusing words and rhyming words', 'Spelling, confusing words and rhyming words', 11, 'enSpell e7Spell enHomophone e7Homo enRhyme enNotRhyme', 'a6e_spell a6e_confuse a6e_silent a6e_rhyme'],
+    ['a6e_idiom', 'Idioms, phrases and figures of speech', 'Idioms, phrases and figures of speech', 4, 'e7Phrase e7Simile e7Proverb', 'a6e_idiom a6e_proverb a6e_simile a6e_figure'],
   ];
   // Marathi medium only (Section A in मराठी; both paper styles come with the a6l_* kinds of job J7)
   const MARATHI = [

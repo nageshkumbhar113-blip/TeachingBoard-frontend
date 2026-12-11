@@ -9,6 +9,8 @@
 //  6. papers: the full mock = 125 Q / 300 marks / 150 min on the profile; the ready sections build with their marks;
 //     the two halves add up to the full paper
 //  7. notes (when they come, J2+): every note of a ready lesson has focus keys that exist, ⚡ and trap; en notes no Marathi
+//  8. J6 English: word / collective / simile / spelling / prefix / one-word questions read back against their banks (exactly one right option),
+//     one meaning per word, one meaning per idiom, every passage with 5+ questions and 4 true / false statements
 const { fs, path, ROOT, FILES } = require('./common.cjs');
 const quick = process.argv.includes('--quick');
 (async () => {
@@ -228,6 +230,41 @@ const quick = process.argv.includes('--quick');
           const n = ok.filter(Boolean).length; if (n !== 1 || !ok[ai]) fail.push(`ANSWER CHECK ${k} ${lang}: ${n} options right${!ok[ai] ? ', key wrong' : ''} · ${txt.slice(0, 70)} | ${o.join(' / ')}`); } } }
     info.push(`word analogies / odd pairs checked against the word bank: ${anN} questions, each with exactly one right option`);
     // variety rule: every ready lesson ≥ 6 kinds
+    // J6 English (schAisseeEn.js): the banks' rules, then every word / collective / simile / spelling question is read back
+    // against its bank — exactly one option may be right, and it must be the key
+    const EN6 = S.AIS_EN; let en6 = 0;
+    if (!EN6) fail.push('EN schAisseeEn.js missing (S.AIS_EN)');
+    else {
+      const seenW = {}; for (const [id, ws] of Object.entries(EN6.SENSE)) for (const w of ws) { if (seenW[w]) fail.push(`EN SENSE "${w}" in two meanings: ${seenW[w]}, ${id}`); seenW[w] = id; }
+      for (const p of [...EN6.NEAR, ...EN6.ANT]) for (const id of p) if (!EN6.SENSE[id]) fail.push(`EN NEAR/ANT unknown meaning ${id}`);
+      const near = id => new Set([id, ...EN6.NEAR.filter(p => p.includes(id)).flat()]), antIds = id => EN6.ANT.filter(p => p.includes(id)).map(p => (p[0] === id ? p[1] : p[0]));
+      const gen6 = (k, n) => E.make({ exam: EX, subject: 'English', only: [k], count: n, level: 3, lang: 'en' }), opts = q => ['A', 'B', 'C', 'D'].map(x => q.options[x]), M = quick ? 30 : 300;
+      const one = (q, ok, k) => { const o = opts(q), hit = o.map(ok), n = hit.filter(Boolean).length, ai = 'ABCD'.indexOf(q.answer); en6++;
+        if (n !== 1 || !hit[ai]) fail.push(`EN ONE ${k}: ${n} right${hit[ai] ? '' : ', key wrong'} · ${q.question.replace(/\n/g, ' ').slice(-90)} | ${o.join(' / ')}`); };
+      const tgt = q => (q.question.match(/‘(.+?)’/) || [])[1];
+      for (const q of await gen6('a6e_syn', M)) { const id = EN6.SID[tgt(q)]; if (!id) { fail.push(`EN syn: no target · ${q.question}`); continue; }
+        if (/NOT/.test(q.question)) one(q, w => EN6.SID[w] !== id, 'syn-NOT'); else { one(q, w => EN6.SID[w] === id, 'syn'); opts(q).forEach(w => { if (EN6.SID[w] !== id && near(id).has(EN6.SID[w])) fail.push(`EN syn: near-meaning option ${w} · ${q.question}`); }); } }
+      for (const q of await gen6('a6e_ant', M)) { const id = EN6.SID[tgt(q)], A = antIds(id); if (!id) { fail.push(`EN ant: no target · ${q.question}`); continue; }
+        if (/NOT/.test(q.question)) one(q, w => !A.includes(EN6.SID[w]), 'ant-NOT');
+        else { one(q, w => A.includes(EN6.SID[w]), 'ant'); const nA = new Set(A.flatMap(a => [...near(a)])); opts(q).forEach(w => { if (!A.includes(EN6.SID[w]) && nA.has(EN6.SID[w])) fail.push(`EN ant: near-opposite option ${w} · ${q.question}`); }); } }
+      for (const q of await gen6('a6e_synPair', M)) { const ant = /antonyms/.test(q.question); one(q, x => { const [a, b] = x.split(' – ').map(w => EN6.SID[w]); return ant ? antIds(a).includes(b) : a === b; }, 'synPair'); }
+      const COLL = EN6.COLL, collHas = (c, n) => COLL.some(r => r.c === c && r.n.includes(n));
+      for (const q of await gen6('a6e_collect', M)) { const rev = q.question.match(/collective noun ‘(.+?)’/);
+        if (rev) one(q, n => collHas(rev[1], n), 'collect-rev'); else { const n = q.question.split('\n').pop().match(/____ of (\w+)/)[1]; one(q, o => collHas(o.replace(/^an? /, ''), n), 'collect'); } }
+      const simObj = s => s.replace(/^(an?|the) /, '');
+      for (const q of await gen6('a6e_simile', M)) { const m = q.question.match(/as (\S+) as ________|as ________ as (.+)$/);
+        if (m[1]) one(q, o => EN6.SIM.some(e => e.a === m[1] && e.o.includes(simObj(o))), 'simile'); else one(q, a => EN6.SIM.some(e => e.a === a && e.o.includes(simObj(m[2]))), 'simile-rev'); }
+      const SPW = new Set(EN6.SPELL.map(e => e.w)); for (const e of EN6.SPELL) for (const m of e.ms) if (SPW.has(m)) fail.push(`EN SPELL misspelling is a listed word: ${m}`);
+      for (const q of await gen6('a6e_spell', M)) one(q, w => (/wrongly/.test(q.question) ? !SPW.has(w) : SPW.has(w)), 'spell');
+      for (const q of await gen6('a6e_prefixAnt', M)) one(q, w => EN6.PREF.some(([b, a]) => a === w && q.question.includes(`‘${b}’`)), 'prefix');
+      for (const q of await gen6('a6e_oneWord', M)) { const rev = q.question.match(/meaning of the word ‘(.+?)’/);
+        one(q, x => (rev ? EN6.ONE.some(([w, m]) => w === rev[1] && m.toLowerCase() === x.toLowerCase()) : EN6.ONE.some(([w, m]) => w === x && q.question.toLowerCase().includes(m.toLowerCase()))), 'oneWord'); }
+      const mset = new Set(); for (const e of EN6.IDIOM) { if (mset.has(e.m)) fail.push(`EN IDIOM two idioms with one meaning: ${e.m}`); mset.add(e.m); if (!/\{.+\}/.test(e.s)) fail.push(`EN IDIOM no example sentence: ${e.i}`); }
+      const PT = {}; for (const p of EN6.PASS) { PT[p.type] = (PT[p.type] || 0) + 1; if (p.qs.length < 5) fail.push(`EN PASSAGE < 5 questions: ${p.text.slice(0, 40)}`);
+        if (!p.tf.some(x => x[1]) || !p.tf.some(x => !x[1]) || p.tf.length !== 4) fail.push(`EN PASSAGE statements need 4 (true and false): ${p.text.slice(0, 40)}`);
+        for (const [qq, a, w] of p.qs) if (w.includes(a) || new Set(w).size !== 3) fail.push(`EN PASSAGE options: ${qq}`); }
+      info.push(`English J6: ${EN6.PASS.length} own passages (${Object.entries(PT).map(([k, n]) => `${k} ${n}`).join(', ')}), ${EN6.PASS.reduce((s, p) => s + p.qs.length + p.tf.length, 0)} questions + statements; ${Object.values(EN6.SENSE).reduce((s, w) => s + w.length, 0)} words in ${Object.keys(EN6.SENSE).length} meanings, ${EN6.ANT.length} opposite pairs, ${EN6.ONE.length} one-word, ${EN6.SPELL.length} spellings, ${EN6.CONF.length} confusing-word sentences, ${EN6.PREP.length} preposition + ${EN6.CONJ.length} conjunction sentences, ${EN6.COLL.length} collectives, ${EN6.IDIOM.length} idioms, ${EN6.PROV.length} proverbs, ${EN6.SIM.length} similes; ${en6} questions read back, each with exactly one right option`);
+    }
     for (const s of cat?.subjects || []) for (const l of s.lessons) if (l.kinds.length < 6) warn.push(`VARIETY ${s.subject}/${l.name}: ${l.kinds.length} kinds (< 6)`);
     // 6
     const fullQ = P.full.reduce((a, x) => a + x.count, 0), fullM = P.full.reduce((a, x) => a + x.count * E.marksOf(EX, x.subject === '$lang' ? 'मराठी' : x.subject), 0);
