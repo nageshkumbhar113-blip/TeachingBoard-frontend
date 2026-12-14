@@ -78,11 +78,11 @@ const AD_STUDIO = (() => {
     const top = ev?.toppers?.find(t => !t.hidden) || null;
     const short = n => { const p = String(n || '').trim().split(/\s+/); return p.length > 1 ? `${p[0]} ${p[p.length - 1][0]}.` : p[0] || ''; };
     return {
-      nmms, label: st.label || st.batch, freeTests: Number(b.free_tests) || 0,
+      nmms, label: st.label || (isAll() ? _defaultLabel() : st.batch), freeTests: Number(b.free_tests) || 0,
       mcqs, mcq: mcqs.length ? mcqs[(st.qi || 0) % mcqs.length] : null, site: sx, loaded: !!_content[st.batch],
       trio: _trio(mcqs),
       // the figure question (बाण फिरतो) fits only school-level ability tests
-      matType: /nmms|navodaya|नवोदय|scholar|शिष्यवृत्ती|aissee|sainik|सैनिक|\brms\b|rimc|mts|olymp|ntse/i.test(st.batch || ''),
+      matType: isAll() || /nmms|navodaya|नवोदय|scholar|शिष्यवृत्ती|aissee|sainik|सैनिक|\brms\b|rimc|mts|olymp|ntse/i.test(st.batch || ''),
       loss: sx?.ad_loss_mr ? [sx.ad_loss_mr, sx.ad_loss_en || sx.ad_loss_mr] : nmms ? ['…आणि ₹48,000 ची NMMS शिष्यवृत्ती गेली', '…and lost the ₹48,000 NMMS scholarship'] : null,
       days: exam ? Math.max(0, Math.ceil((new Date(exam.date).setHours(0, 0, 0, 0) - new Date().setHours(0, 0, 0, 0)) / 864e5)) : null,
       examTitle: exam?.title || '',
@@ -1110,17 +1110,22 @@ const AD_STUDIO = (() => {
   }
 
   // ── ad id + link + text ──
+  // 🎒 one ad for every school course (owner 2026-12-15): the link carries no class, the parent picks it (the
+  // funnel then counts the ad per chosen course — /guest/admin/funnel by_ad_course)
+  const SCHOOL_ALL = '__school__', isAll = () => st.batch === SCHOOL_ALL;
+  const _bslug = () => (isAll() ? 'school' : _slug(st.batch));
   const _slug = s => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 24) || 'class';
   const _audOf = v => _variants(_facts())[v]?.aud || 'parent';
   // teacher ads are not tied to a class: t-<variant>
   // YouTube ads: the same id with yt- in front (its own row on the leaderboard)
   const _vkey = v => (String(v).startsWith('s:') ? `v${AUD_LETTER[_audOf(v)] || 'p'}-${String(v).slice(2)}` : v);
-  const adId = (v = st.v) => (st.plat === 'yt' ? 'yt-' : '') + (isTeacher(_audOf(v)) ? `t-${_vkey(v)}` : `${_slug(st.batch)}-${_vkey(v)}`);
+  const adId = (v = st.v) => (st.plat === 'yt' ? 'yt-' : '') + (isTeacher(_audOf(v)) ? `t-${_vkey(v)}` : `${_bslug()}-${_vkey(v)}`);
   const _src = () => (st.plat === 'yt' ? 'yt' : 'meta');
   // 🎯 every teacher ad → the demo booking page (owner 2026-11-20): a teacher account + a school demo student at once,
   //    for the class chosen here (the ad's course)
   const adLink = (v = st.v) => isTeacher(_audOf(v))
-    ? `${SITE}/book-demo?src=${_src()}&ad=${encodeURIComponent(adId(v))}${st.batch ? '&course=' + encodeURIComponent(st.batch) : ''}`
+    ? `${SITE}/book-demo?src=${_src()}&ad=${encodeURIComponent(adId(v))}${st.batch && !isAll() ? '&course=' + encodeURIComponent(st.batch) : ''}`
+    : isAll() ? `${SITE}/student-app/?free=1&sec=school&src=${_src()}&ad=${encodeURIComponent(adId(v))}`
     : `${SITE}/student-app/?free=1&batch=${encodeURIComponent(st.batch)}${_variants(_facts())[v]?.kind === 'reg' ? '&k=r' : ''}&src=${_src()}&ad=${encodeURIComponent(adId(v))}`;
   // the ad's parts (also what goes to Meta)
   function adParts(v = st.v) {
@@ -1172,7 +1177,7 @@ const AD_STUDIO = (() => {
   // 💬 WhatsApp ads: parents, and (owner 2026-11-26) school teachers — the bot then runs the Teacher Guide
   const _waOk = (v = st.v) => _audOf(v) === 'parent' || _audOf(v) === 'school';
   const _dest = (v = st.v) => (_waOk(v) && $('ads-meta-dest')?.value === 'wa' ? 'wa' : 'web');
-  const adsetName = (v = st.v) => { const a = _audOf(v); return isTeacher(a) ? `t-${a}` : `${_slug(st.batch)}-${st.kind === 'reg' ? 'r' : 'c'}-${a}${_geo() !== 'all' ? '-' + _geo() : ''}`; };
+  const adsetName = (v = st.v) => { const a = _audOf(v); return isTeacher(a) ? `t-${a}` : `${_bslug()}-${st.kind === 'reg' ? 'r' : 'c'}-${a}${_geo() !== 'all' ? '-' + _geo() : ''}`; };
 
   // ── "📤 Meta वर पाठवा": record the 9:16 video here, send it + a thumbnail through our server to
   // Meta, which makes the ad PAUSED (the admin checks it in Ads Manager and turns it on) ──
@@ -1257,7 +1262,7 @@ const AD_STUDIO = (() => {
   //    the text, button, link, ad set, budget and ages of the ad chosen above; its own ad name <ad>-f-<video title> ──
   const _fileId = name => {
     const base = String(name || '').replace(/\.[a-z0-9]{2,4}$/i, '').toLowerCase().replace(/^nks[-_ ]*(teacher[-_ ]*ad[-_ ]*)?/, '');
-    const pre = isTeacher(_audOf(st.v)) ? 't-' : `${_slug(st.batch)}-`;
+    const pre = isTeacher(_audOf(st.v)) ? 't-' : `${_bslug()}-`;
     return (pre + 'f-' + (base.replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'video')).slice(0, 50).replace(/-$/, '');
   };
   let _lib = [];
@@ -1773,10 +1778,17 @@ const AD_STUDIO = (() => {
               <td>${spendCell(r)}</td>
               <td>${rs(r.cpt)}</td><td>${rs(r.cpp)}</td><td><b>${r.verdict}</b>${actCell(r)}</td></tr>`).join('')}</tbody></table>`;
         }
+        // one ad, several courses (owner 2026-12-15: the school video): the course each parent picked under the ad
+        const courseSplit = id => {
+          const c = f.by_ad_course?.[id] || {}, ks = Object.keys(c);
+          if (ks.length < 2 && !(ks.length === 1 && ks[0] === '—') && !id.startsWith('school-')) return '';
+          return '<small class="ads-meta" style="display:block">' + ks.sort((p, q) => (c[q].tested || 0) - (c[p].tested || 0))
+            .map(k => `📚 ${_esc(k === '—' ? 'course निवडला नाही' : k)}: उघडली ${c[k].opened || 0} · test ${c[k].tested || 0} · नंबर ${c[k].lead || 0} · pay ${c[k].paid || 0}`).join('<br>') + '</small>';
+        };
         const rows = verdictsBy(mine.map(id => ({ id, opened: f.by_ad?.[id]?.opened || 0, tested: f.by_ad?.[id]?.tested || 0, paid: f.by_ad?.[id]?.paid || 0, spend: sp(id), meta: !!(S[id] || M[id] || GS[id]) })), keyOf)
           .sort((a, b) => (a.by === 'paid' ? a.cpp - b.cpp : a.cpt - b.cpt) || b.opened - a.opened);
         return `<h5 class="ads-aud-h">${AUD[aud].name}</h5><table class="ads-table"><thead><tr><th>Ad</th><th>Meta: पाहिली · click</th><th>Link उघडली</th><th>Test दिली</th><th>Pay केलं</th><th>खर्च ₹</th><th>₹ / test</th><th>₹ / paid</th><th>काय करायचं</th></tr></thead><tbody>
-          ${rows.map(r => `<tr class="${r.tone}"><td>${_esc(r.id)}${/-wa$/.test(r.id) ? ' <small class="ads-meta">💬 WhatsApp: "Link उघडली" = WhatsApp वर message केलेले पालक</small>' : ''}${setName(r.id)}</td><td>${metaCell(r.id)}</td><td>${r.opened}</td><td>${r.tested}</td><td>${r.paid}</td>
+          ${rows.map(r => `<tr class="${r.tone}"><td>${_esc(r.id)}${/-wa$/.test(r.id) ? ' <small class="ads-meta">💬 WhatsApp: "Link उघडली" = WhatsApp वर message केलेले पालक</small>' : ''}${setName(r.id)}${courseSplit(r.id)}</td><td>${metaCell(r.id)}</td><td>${r.opened}</td><td>${r.tested}</td><td>${r.paid}</td>
             <td>${spendCell(r)}</td>
             <td>${rs(r.cpt)}</td><td>${rs(r.cpp)}</td><td><b>${r.verdict}</b>${actCell(r)}</td></tr>`).join('')}</tbody></table>`;
       }).join('');
@@ -2608,8 +2620,8 @@ const AD_STUDIO = (() => {
     ]);
     _batches = b; _exams = ex; _events = ev; _cfg = cfgRes || {};
     const sel = $('ads-batch');
-    sel.innerHTML = _batches.map(x0 => `<option value="${_esc(x0.name)}">${_esc(x0.name)} (${Number(x0.free_tests) || 0} free tests)</option>`).join('');
-    if (!st.batch || !_batches.some(x0 => x0.name === st.batch)) st.batch = (_batches.find(x0 => /nmms/i.test(x0.name)) || _batches[0] || {}).name || '';
+    sel.innerHTML = `<option value="${SCHOOL_ALL}">🎒 सगळे शालेय courses (एकच video) — पालक course निवडतात</option>` + _batches.map(x0 => `<option value="${_esc(x0.name)}">${_esc(x0.name)} (${Number(x0.free_tests) || 0} free tests)</option>`).join('');
+    if (!isAll() && (!st.batch || !_batches.some(x0 => x0.name === st.batch))) st.batch = (_batches.find(x0 => /nmms/i.test(x0.name)) || _batches[0] || {}).name || '';
     sel.value = st.batch;
     if (!st.label) $('ads-label').value = _defaultLabel();
     st.label = $('ads-label').value.trim();
@@ -2622,7 +2634,8 @@ const AD_STUDIO = (() => {
   }
   // the class's kind (guessed / chosen) and, for a regular class, its real content
   function _setBatchKind() {
-    st.kind = _kindOf(st.batch);
+    st.kind = isAll() ? 'comp' : _kindOf(st.batch);
+    if (isAll()) _content[SCHOOL_ALL] = _content[SCHOOL_ALL] || { subjects: [] };
     st.t0 = performance.now();
     _paintSide();
     if (st.batch && !_content[st.batch]) {
@@ -2632,7 +2645,7 @@ const AD_STUDIO = (() => {
     }
   }
   // "8th NMMS EXAM 26-27 BATCH" → "8th NMMS"
-  function _defaultLabel() { return String(st.batch || '').replace(/\b(batch|exam|class)\b/gi, '').replace(/\d{2}\s*-\s*\d{2}/g, '').replace(/\s+/g, ' ').trim().slice(0, 30); }
+  function _defaultLabel() { if (isAll()) return 'शालेय परीक्षा (4थी · 7वी · AISSEE)'; return String(st.batch || '').replace(/\b(batch|exam|class)\b/gi, '').replace(/\d{2}\s*-\s*\d{2}/g, '').replace(/\s+/g, ' ').trim().slice(0, 30); }
 
   return { init, verdicts, adLink, adText, adParts, record, drawAt, sendToMeta, sendAllToMeta, sendLibToMeta, __fileId: f => _fileId(f), audioPlan, playWithSound, __mix: _mix, __score: (...a) => _score(...a), __scripts: _scripts, __shots: _shots, __phValues: () => _phValues(_facts()), __st: st, __content: _content, __voice: _voice, __adId: adId, __vidCheck: (...a) => _vidCheck(...a) };
 })();

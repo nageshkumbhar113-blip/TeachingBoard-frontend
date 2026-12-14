@@ -438,6 +438,21 @@ const GUEST = (() => {
         }
       };
       const load = async () => {
+        // 🎒 the same picker as Register (owner 2026-12-15: one ad for every school course → the parent picks
+        // medium → class → course here; "लवकरच" classes take a vote). The old plain list stays as the fallback.
+        if (window.EXAM_SECTION?.mountPicker && API.getBatchPlans) {
+          try {
+            const plans = (await API.getBatchPlans()).filter(b => (b.engine_group || 'school') === 'school');
+            if (plans.length) {
+              list.className = ''; list.innerHTML = '';
+              EXAM_SECTION.mountPicker(list, { list: plans, only: 'school', onPick: async c => {
+                const ok = await _openSession(el, { batch: c.name, src, ref });
+                if (ok) { _close(el); resolve(true); }
+              } });
+              return;
+            }
+          } catch { /* the plain list below */ }
+        }
         try {
           // the free part is the 🎒 school way in (a child + parents); 🎯 exam courses sign up in the app (EXAM_SECTION)
           const all = await API.fetchGuestBatches(), batches = window.EXAM_SECTION ? all.filter(b => (b.engine_group || 'school') === 'school') : all;
