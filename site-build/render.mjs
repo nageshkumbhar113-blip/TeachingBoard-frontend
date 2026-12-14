@@ -25,6 +25,16 @@ const nextDate = e => {
 export const freeLink = e => e.batch
   ? `${SITE}/student-app/?free=1&batch=${encodeURIComponent(e.batch)}&src=web&ad=web-${encodeURIComponent(e.slug)}`
   : '';
+// one button per medium when the exam has several (server: e.media from the engine course registry)
+const MEDIUM = { mr: 'मराठी माध्यम', semi: 'सेमी इंग्रजी', en: 'English Medium' };
+const mediaLinks = e => (e.media || []).length > 1
+  ? e.media.map(m => ({ lang: m.lang, label: MEDIUM[m.lang] || m.lang, href: freeLink({ ...e, batch: m.batch }) }))
+  : [];
+const freeButtons = (e, fl, text) => {
+  const ms = mediaLinks(e);
+  return ms.length ? `<div class="media">${ms.map(m => `<a class="btn" href="${esc(m.href)}"${m.lang === 'en' ? ' lang="en"' : ''}>${m.lang === 'en' ? '▶ Free Test' : text} · ${esc(m.label)}</a>`).join('')}</div>`
+    : `<a class="btn" href="${esc(fl)}">${text}</a>`;
+};
 const notifyLink = e => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`नमस्कार, ${e.name} चा course सुरू झाला की मला कळवा.`)}`;
 
 const CSS = `
@@ -52,6 +62,7 @@ h1{font-size:1.7rem;line-height:1.3;margin:6px 0 10px}h2{font-size:1.25rem;margi
 @media (min-width:760px){.hero{grid-template-columns:1.2fr .8fr;align-items:start}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
 .cta{display:flex;flex-direction:column;gap:10px}
+.media{display:flex;flex-wrap:wrap;gap:8px}
 .btn{display:inline-block;text-align:center;font-weight:800;text-decoration:none;border-radius:14px;padding:12px 18px;background:linear-gradient(90deg,#6d3cf0,#ff4d8d);color:#fff}
 .btn.alt{background:var(--card);color:var(--v);border:2px solid var(--v)}
 .days{font-size:1.05rem;font-weight:800;color:var(--p)}
@@ -162,7 +173,7 @@ export function examPage(e, { preview = false } = {}) {
     ${e.purpose ? `<p>${esc(e.purpose)}</p>` : ''}
     <div class="card cta">
       ${nd ? `<div><b>${esc(nd.label)}:</b> ${esc(fmtDate(nd.date))} <span class="days" data-days-to="${isoDay(nd.date)}"></span></div>` : ''}
-      ${fl ? `<a class="btn" href="${esc(fl)}">▶ आधी Free Test द्या</a><span class="note">Login नाही · लगेच Result आणि क्रमांक · प्रत्येक उत्तराची युक्ती</span>`
+      ${fl ? `${freeButtons(e, fl, "▶ आधी Free Test द्या")}<span class="note">Login नाही · लगेच Result आणि क्रमांक · प्रत्येक उत्तराची युक्ती</span>`
            : `<b>हा course लवकरच येत आहे.</b><a class="btn alt" href="${esc(notifyLink(e))}" rel="noopener">🔔 सुरू झाला की WhatsApp वर कळवा</a>`}
     </div>
   </div>
@@ -184,7 +195,7 @@ ${fl ? `<h2>📱 ${BRAND} App कशी मदत करते</h2>
   <div class="card">🏆 <b>दर रविवारी महा-Test</b><br>पूर्ण पेपरसारखा test आणि तुमचा क्रमांक.</div>
   <div class="card">✈️ <b>Internet शिवाय पण</b><br>एकदा उघडलेलं offline पण चालतं.</div>
 </div>
-<p><a class="btn" href="${esc(fl)}">▶ ${esc(e.name)} चा Free Test द्या</a></p>` : ''}
+<p>${freeButtons(e, fl, `▶ ${esc(e.name)} चा Free Test द्या`)}</p>` : ''}
 
 ${faq.length ? `<h2>❓ नेहमीचे प्रश्न</h2>${faq.map(f => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('')}` : ''}
 
