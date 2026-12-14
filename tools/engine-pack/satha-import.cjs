@@ -1,12 +1,16 @@
 // साठा IMPORT: E:\TET PAPERS\Satha\<विषय>\<ID>_*.txt (and चालू घडामोडी\CA-YYYY-MM.txt) → E:\TET PAPERS\Data\review\<ID>.tsv
-//   every row gets a status: नवे · आधीच (already in the engine) · विसंगत (same left, different answer) · स्वरूप-चूक (wrong columns/date)
+//   every row gets a status: नवे · आधीच (already in the engine) · विसंगत (same left, different answer) · स्वरूप-चूक (wrong columns/date) · दुबार (twice in one file)
+//   CA (J9): the 7-column file of CA_PROMPT.md (with level AISSEE / TET / दोन्ही) and the old 4-column file, see ca-rows.cjs;
+//   date must be real, in the file's month and not in the future; the approved row is date, event, person, class, level (tab-separated)
 //   node tools/engine-pack/satha-import.cjs                → review files for everything in Satha
 //   node tools/engine-pack/satha-import.cjs --approve <ID>  → rows marked नवे / ok in the review file go to Data\approved\<ID>.tsv
 //   then: node tools/engine-pack/tet-compile.cjs  (→ admin-app/tetData.js) and the usual pack build/release.
 // Nothing here is used by students until Claude has checked the review file against a textbook / official source.
 const fs = require('fs'), path = require('path');
 const { ROOT, FILES } = require('./common.cjs');
-const BASE = 'E:/TET PAPERS', SATHA = `${BASE}/Satha`, REV = `${BASE}/Data/review`, APP = `${BASE}/Data/approved`;
+const BASE = process.env.SATHA_TEST_BASE || 'E:/TET PAPERS',   // SATHA_TEST_BASE: a throw-away copy for tests (never the real Dataapproved)
+  SATHA = `${BASE}/Satha`, REV = `${BASE}/Data/review`, APP = `${BASE}/Data/approved`;
+const CA = require('./ca-rows.cjs');
 const MAP = JSON.parse(fs.readFileSync(`${SATHA}/satha-map.json`, 'utf8')).ids;
 const arg = process.argv.indexOf('--approve') > 0 ? process.argv[process.argv.indexOf('--approve') + 1] : null;
 fs.mkdirSync(REV, { recursive: true }); fs.mkdirSync(APP, { recursive: true });
@@ -28,19 +32,26 @@ if (arg) {   // ── approve ──
   await pg.setContent('<!doctype html><meta charset="utf-8"><body></body>');
   for (const f of FILES) await pg.addScriptTag({ content: fs.readFileSync(f, 'utf8') });
   const REL = await pg.evaluate(() => window.SCH.TET.REL); await br.close();
+  // CA rows already approved (any month): a repeat is "आधीच", never a second row
+  const CA_HAVE = new Set(CA.readApproved(APP).map(x => `${x.row[0]}¦${String(x.row[1]).split('|')[0]}`));
   const files = []; const walk = d => fs.readdirSync(d, { withFileTypes: true }).forEach(e => { const p = `${d}/${e.name}`; if (e.isDirectory()) walk(p); else if (/\.(txt|tsv|csv)$/i.test(e.name)) files.push(p); }); walk(SATHA);
   for (const f of files) {
     const name = path.basename(f), ca = /^CA-\d{4}-\d{2}/.test(name), id = ca ? name.match(/^(CA-\d{4}-\d{2})/)[1] : (name.match(/^([A-Z]{2}-\d{2}[a-z]?)_/) || [])[1];
     if (!id) { console.log('skip (no ID in name):', name); continue; }
     const m = ca ? MAP['EV-06'] : MAP[id]; if (!m) { console.log('unknown ID', id); continue; }
     const lines = fs.readFileSync(f, 'utf8').split(/\r?\n/).map(clean).filter(Boolean); let src = '';
-    const out = [`# ${id} · ${m.subject} · ${name} · ${new Date().toISOString().slice(0, 10)}`, '# स्थिती (नवे / आधीच / विसंगत / स्वरूप-चूक) — तपासून "ok" करा किंवा ओळ काढा; मग --approve ' + id];
+    const out = [`# ${id} · ${m.subject} · ${name} · ${new Date().toISOString().slice(0, 10)}`, '# स्थिती (नवे / आधीच / विसंगत / स्वरूप-चूक / दुबार) — तपासून "ok" करा किंवा ओळ काढा; मग --approve ' + id];
     const cnt = {}; const seen = new Set();
     for (const ln of lines) {
       const c = ln.split(/\s*\|\s*/).map(clean); if (/^स्रोत|^source/i.test(c[0])) { src = c.slice(1).join(' '); continue; }
       let row, st;
       if (m.manual) { row = c; st = 'हाताने'; }
-      else if (ca || m.ca) { st = c.length >= 3 && /^\d{4}-\d{2}-\d{2}$/.test(c[1] || '') ? 'नवे' : 'स्वरूप-चूक'; row = [c[1] || '', c[0], c[2] || '', c[3] || '']; }   // घटना | तारीख | व्यक्ती | वर्ग → date first
+      else if (ca || m.ca) {   // J9: 7 columns (मराठी | English | date | व्यक्ती | Person | वर्ग | पातळी) or the old 4 (घटना | तारीख | व्यक्ती | वर्ग) → date first
+        const p = CA.parseLine(ln, ca ? id.slice(3) : null); row = p.row;
+        const key = `${row[0]}¦${String(row[1]).split('|')[0]}`;
+        if (p.problems.length) st = 'स्वरूप-चूक'; else if (CA_HAVE.has(key)) st = 'आधीच'; else if (seen.has(key)) st = 'दुबार'; else st = 'नवे';
+        seen.add(key); if (p.problems.length) row = [...row, '⚠ ' + p.problems.join('; ')];
+      }
       else {
         if (c.length < m.cols) { st = 'स्वरूप-चूक'; row = [m.lesson, m.cat, ...c]; }
         else {

@@ -1,12 +1,12 @@
 // TET data COMPILE: E:\TET PAPERS → admin-app/tetData.js (the only file that changes when notes or साठा change)
 //   notes:  E:\TET PAPERS\Notes\P1\*.json            (the note recipes, as written)
 //   साठा:   E:\TET PAPERS\Data\approved\<ID>.tsv      (rows checked and approved — satha-import.cjs makes them)
-//   CA:     E:\TET PAPERS\Data\approved\CA-YYYY-MM.tsv (चालू घडामोडी: date \t event \t person/body \t class)
+//   CA:     E:\TET PAPERS\Data\approved\CA-YYYY-MM.tsv (चालू घडामोडी: date \t event \t person/body \t class [\t level]; J9: only level TET / दोन्ही, old rows = TET; see ca-rows.cjs)
 //   cats:   E:\TET PAPERS\Satha\satha-map.json       (new question templates for साठा IDs)
 // node tools/engine-pack/tet-compile.cjs
 const fs = require('fs'), path = require('path');
 const BASE = 'E:/TET PAPERS', OUT = path.join(__dirname, '../../admin-app/tetData.js');
-const NOTES = `${BASE}/Notes/P1`, APP = `${BASE}/Data/approved`, MAP = `${BASE}/Satha/satha-map.json`;
+const NOTES = `${BASE}/Notes/P1`, APP = process.env.CA_APPROVED_DIR || `${BASE}/Data/approved`, MAP = `${BASE}/Satha/satha-map.json`;
 const map = fs.existsSync(MAP) ? JSON.parse(fs.readFileSync(MAP, 'utf8')) : { ids: {} };
 const D = { v: '', cats: {}, rel: [], tf: [], pyq: [], ca: [], notes: {}, notes_en: {} };
 const NOTES_EN = `${BASE}/Notes/P1_en`;   // English medium (same ids, English only)
@@ -20,7 +20,7 @@ for (const dir of [NOTES_EN, `${BASE}/Notes/P2_en`]) for (const f of fs.existsSy
 let nRel = 0, nCa = 0;
 for (const f of fs.existsSync(APP) ? fs.readdirSync(APP).filter(f => f.endsWith('.tsv')).sort() : []) {
   const rows = fs.readFileSync(`${APP}/${f}`, 'utf8').split(/\r?\n/).filter(l => l.trim() && !l.startsWith('#')).map(l => l.split('\t'));
-  if (f.startsWith('CA-')) rows.forEach(([d, ev, who, cls]) => { if (/^\d{4}-\d{2}-\d{2}$/.test(d) && ev && who) { D.ca.push([d, ev, who, cls || '']); nCa++; } });
+  if (f.startsWith('CA-')) rows.forEach(([d, ev, who, cls, lvl]) => { if (/^\d{4}-\d{2}-\d{2}$/.test(d) && ev && who && require('./ca-rows.cjs').forTet([d, ev, who, cls, (lvl || 'TET').trim()])) { D.ca.push([d, ev, who, cls || '']); nCa++; } });
   else rows.forEach(([les, cat, l, r]) => { if (les && cat && l && r) { D.rel.push([les, cat, l, r]); nRel++; } });
 }
 const d = new Date(); D.v = `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}-${String(d.getHours()).padStart(2, '0')}${String(d.getMinutes()).padStart(2, '0')}`;

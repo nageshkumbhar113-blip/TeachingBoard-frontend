@@ -3801,7 +3801,7 @@ ${R.shuffle([S2(x.a, wb), ...three.map(w => S2(w.a, w.b))]).join('; ')}`, S2(x.a
   // question sentences, TF, SPLIT, SEQ, A–R: Data\gk\*.json, both made by E:\AISSEE PAPERS\Data\gk\src\gk_a.cjs). schTet's
   // kit (S.TET.kit) makes every table form (who / what / not / match / stmt / order / ok / bad / tf / two / all / split / ar)
   // for an a6g_* lesson; the a6g_ prefix keeps these rows apart from MAHATET's. A GK lesson with no rows stays "लवकरच".
-  const GK_CAT = {}, GK_KEYS = {};
+  const GK_CAT = {}, GK_KEYS = {}, CA_SRC = [];
   {
     const KIT = S.TET && S.TET.kit, GKD = AD.gk || {}, fill = (t, k, v) => String(t).split(`{${k}}`).join(v);
     if (KIT) {
@@ -3810,6 +3810,9 @@ ${R.shuffle([S2(x.a, wb), ...three.map(w => S2(w.a, w.b))]).join('; ')}`, S2(x.a
         GK_CAT[key] = KIT.CAT[key];
       }
       (AD.rel || []).forEach(r => { if (/^a6g_/.test(r[0]) && GK_CAT[r[1]]) KIT.REL.push(r.slice(0, 4)); });
+      // J9: approved current-affairs rows (E:TET PAPERSDataapprovedCA-*.tsv, level AISSEE / दोन्ही, both languages) → a6g_ca,
+      // only the last 18 months (548 days) of the phone's date, as MAHATET's vca
+      if (GK_CAT.g6ca) { const cut = new Date(Date.now() - 548 * 864e5).toISOString().slice(0, 10); (AD.ca || []).filter(c => c[0] >= cut).forEach(([d, ev, who, src]) => { KIT.REL.push(['a6g_ca', 'g6ca', ev, who]); CA_SRC.push(['a6g_ca', 'g6ca', ev, who, src + ' · ' + d]); }); }
       (GKD.tf || []).forEach(t => KIT.TF.push(t)); (GKD.split || []).forEach(t => KIT.SPLIT.push(t)); (GKD.ar || []).forEach(t => KIT.AR.push(t));
       for (const [k, v] of Object.entries(GKD.seq || {})) KIT.SEQ[k] = v;
       // how often each form comes (GK PYQ 2021–2026: identify ≈ 85 %, match List-I/II and Statement I/II ≈ 10 % and rising in 2026, NOT / order ≈ 5 %)
@@ -3856,5 +3859,5 @@ ${R.shuffle([S2(x.a, wb), ...three.map(w => S2(w.a, w.b))]).join('; ')}`, S2(x.a
     secPer: { 'गणित': 90, '*': 48 },   // the paper's 150 min: Maths ≈ 1.5 min, the rest ≈ 0.8 min a question
   };
   const IDS = Object.fromEntries(LESSONS.map(l => [l.name, l.id]));
-  S.AIS = { AN: ANBY, WCAT: CAT_SRC, SEQ, ESS, DICT: { en: DICT_EN, mr: DICT_MR }, mrKey, FIG: A6_FIG, LESSONS, IDS, NOTES: AD.notes || {}, NOTES_EN: AD.notes_en || {}, REL: (AD.rel || []).map(r => r.slice(0, 4)), PYQ: AD.pyq || [], CAT: GK_CAT, GK_KEYS, GK: AD.gk || {}, SRC: (AD.rel || []).filter(r => /^a6g_/.test(r[0])), DATA_V: AD.v || '' };
+  S.AIS = { AN: ANBY, WCAT: CAT_SRC, SEQ, ESS, DICT: { en: DICT_EN, mr: DICT_MR }, mrKey, FIG: A6_FIG, LESSONS, IDS, NOTES: AD.notes || {}, NOTES_EN: AD.notes_en || {}, REL: (AD.rel || []).map(r => r.slice(0, 4)), PYQ: AD.pyq || [], CAT: GK_CAT, GK_KEYS, GK: AD.gk || {}, SRC: (AD.rel || []).filter(r => /^a6g_/.test(r[0])).concat(CA_SRC), DATA_V: AD.v || '' };
 })(this);
