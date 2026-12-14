@@ -26,6 +26,23 @@ const GUEST = (() => {
   const _reduced = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
   const _toast = (m, t = 'info') => window.APP?.toast ? APP.toast(m, t) : console.log(m);
 
+  // ── language (owner 2026-12-14): an English-medium course's family never sees Marathi; Marathi / सेमी keep
+  // Marathi. The course decides: the session's class, else the class being opened, else the link's ?batch=.
+  // Before any class is known (the plain picker) the screens stay as they are.
+  let _langBatch = '';
+  function _langOf(b) {
+    b = String(b || '');
+    if (!b) return '';
+    const k = window.API?.engineKeyOf?.(b) || '';
+    if (k) return k.split('-')[1] === 'en' ? 'en' : 'mr';
+    return /english/i.test(b) && !/semi|सेमी/i.test(b) ? 'en' : 'mr';
+  }
+  const _en = () => _langOf(_state.batch || _langBatch || entryParams().batch) === 'en';
+  const T = (mr, en) => (_en() ? en : mr);
+  const _loc = () => (_en() ? 'en-IN' : 'mr-IN-u-nu-latn');
+  // a server message in Marathi is not shown to an English-medium family: the English line instead
+  const _errMsg = (err, dflt) => { const m = String(err?.message || ''); return !m || (_en() && /[ऀ-ॿ]/.test(m)) ? dflt : m; };
+
   async function refresh() {
     const profile = await API.getStudentProfile?.().catch(() => null);
     _active = !!profile?.guest;
@@ -164,7 +181,7 @@ const GUEST = (() => {
     if (p.g && await resume(p.g)) {
       const prof = await API.getStudentProfile?.().catch(() => null);
       if (prof?.name) await _saveState({ name: prof.name });
-      _toast(`👋 ${prof?.name || 'नमस्कार'}, तुझी Free test उघडत आहे…`, 'success');
+      _toast(T(`👋 ${prof?.name || 'नमस्कार'}, तुझी Free test उघडत आहे…`, `👋 ${prof?.name || 'Hello'}, your free test is opening…`), 'success');
       _auto = true;
       return true;
     }
@@ -187,26 +204,26 @@ const GUEST = (() => {
         <div class="gx-floaters" aria-hidden="true">${floaters}</div>
         <div class="gx-card gx-glass">
           <div class="gx-logo" aria-hidden="true">🚀</div>
-          <h1 class="gx-title gx-welcome-title">NKs EduOrbit<b>Free अभ्यास!</b></h1>
-          ${challenge && challenge.from ? `<div class="gx-challenge">🏁 ${_esc(challenge.from)} चे ${challenge.fp}% — त्याला मागे टाका!</div>` : ''}
-          ${!challenge && p.teacher ? '<div class="gx-challenge">👩‍🏫 तुमच्या सरांनी सुचवलेले Free tests</div>' : ''}
-          ${!challenge && p.shop ? '<div class="gx-challenge">🏪 तुमच्या पुस्तक दुकानाकडून Free tests</div>' : ''}
-          ${!challenge && p.batch ? `<div class="gx-challenge">🎯 ${_esc(p.batch)} साठी Free tests</div>` : ''}
-          <p class="gx-sub">4थी पासून पुढे आणि स्पर्धा परीक्षा: सगळ्या विषयांचे Free Tests, Notes आणि सराव</p>
+          <h1 class="gx-title gx-welcome-title">NKs EduOrbit<b>${T('Free अभ्यास!', 'Free study!')}</b></h1>
+          ${challenge && challenge.from ? `<div class="gx-challenge">🏁 ${T(`${_esc(challenge.from)} चे ${challenge.fp}% — त्याला मागे टाका!`, `${_esc(challenge.from)} scored ${challenge.fp}% — beat that!`)}</div>` : ''}
+          ${!challenge && p.teacher ? `<div class="gx-challenge">${T('👩‍🏫 तुमच्या सरांनी सुचवलेले Free tests', '👩‍🏫 Free tests suggested by your teacher')}</div>` : ''}
+          ${!challenge && p.shop ? `<div class="gx-challenge">${T('🏪 तुमच्या पुस्तक दुकानाकडून Free tests', '🏪 Free tests from your book shop')}</div>` : ''}
+          ${!challenge && p.batch ? `<div class="gx-challenge">${T(`🎯 ${_esc(p.batch)} साठी Free tests`, `🎯 Free tests for ${_esc(p.batch)}`)}</div>` : ''}
+          <p class="gx-sub">${T('4थी पासून पुढे आणि स्पर्धा परीक्षा: सगळ्या विषयांचे Free Tests, Notes आणि सराव', 'Class 4 onwards and competitive exams: free tests, notes and practice for every subject')}</p>
           <div class="gx-chips">${!challenge && p.regular ? `
-            <span class="gx-chip" style="animation-delay:.1s">📒 धड्यानुसार Notes</span>
-            <span class="gx-chip" style="animation-delay:.2s">✍️ स्वाध्याय उत्तरं</span>
-            <span class="gx-chip" style="animation-delay:.3s">✈️ Internet शिवाय पण</span>
-            <span class="gx-chip" style="animation-delay:.4s">✅ Login नाही</span>
+            <span class="gx-chip" style="animation-delay:.1s">${T('📒 धड्यानुसार Notes', '📒 Notes for every lesson')}</span>
+            <span class="gx-chip" style="animation-delay:.2s">${T('✍️ स्वाध्याय उत्तरं', '✍️ Exercise answers')}</span>
+            <span class="gx-chip" style="animation-delay:.3s">${T('✈️ Internet शिवाय पण', '✈️ Works offline too')}</span>
+            <span class="gx-chip" style="animation-delay:.4s">${T('✅ Login नाही', '✅ No login')}</span>
           </div><div hidden>` : ''}
-            <span class="gx-chip" style="animation-delay:.1s">✅ Login नाही</span>
-            <span class="gx-chip" style="animation-delay:.2s">🎁 पूर्ण Free</span>
-            <span class="gx-chip" style="animation-delay:.3s">⚡ लगेच Result</span>
-            <span class="gx-chip" style="animation-delay:.4s">🏆 तुमचा क्रमांक</span>
+            <span class="gx-chip" style="animation-delay:.1s">${T('✅ Login नाही', '✅ No login')}</span>
+            <span class="gx-chip" style="animation-delay:.2s">${T('🎁 पूर्ण Free', '🎁 Fully free')}</span>
+            <span class="gx-chip" style="animation-delay:.3s">${T('⚡ लगेच Result', '⚡ Instant result')}</span>
+            <span class="gx-chip" style="animation-delay:.4s">${T('🏆 तुमचा क्रमांक', '🏆 Your rank')}</span>
           </div>
-          <button type="button" class="gx-btn gx-big gx-shine" id="gx-go">${!challenge && p.batch ? (p.regular ? `▶ ${_esc(p.batch)} चा Free धडा पाहा` : `▶ ${_esc(p.batch)} चे Free tests सुरू करा`) : '▶ सुरू करा'}</button>
-          ${!challenge && p.batch ? '<button type="button" class="gx-link" id="gx-other">🔄 दुसरा class निवडा</button>' : ''}
-          <button type="button" class="gx-link" id="gx-login">माझं account आहे — Login करा</button>
+          <button type="button" class="gx-btn gx-big gx-shine" id="gx-go">${!challenge && p.batch ? (p.regular ? T(`▶ ${_esc(p.batch)} चा Free धडा पाहा`, `▶ See a free lesson of ${_esc(p.batch)}`) : T(`▶ ${_esc(p.batch)} चे Free tests सुरू करा`, `▶ Start the free tests of ${_esc(p.batch)}`)) : T('▶ सुरू करा', '▶ Start')}</button>
+          ${!challenge && p.batch ? `<button type="button" class="gx-link" id="gx-other">${T('🔄 दुसरा class निवडा', '🔄 Choose another class')}</button>` : ''}
+          <button type="button" class="gx-link" id="gx-login">${T('माझं account आहे — Login करा', 'I have an account — Log in')}</button>
           <p class="gx-msg" id="gx-msg" role="alert"></p>
         </div>`);
       el.querySelector('#gx-login').onclick = () => { _close(el); resolve(false); };
@@ -240,20 +257,20 @@ const GUEST = (() => {
       const el = _layer('gx-hero', `
         <div class="gx-card gx-glass">
           <div class="gx-logo" aria-hidden="true">👨‍👩‍👧</div>
-          <h1 class="gx-title gx-welcome-title">पालकांनो,<b>पाल्याची तयारी तपासा</b></h1>
-          <div class="gx-challenge">🎯 ${_esc(p.batch)} — Free test, 10 मिनिटं</div>
+          <h1 class="gx-title gx-welcome-title">${T('पालकांनो,<b>पाल्याची तयारी तपासा</b>', 'Parents,<b>check your child\'s preparation</b>')}</h1>
+          <div class="gx-challenge">🎯 ${_esc(p.batch)} — ${T('Free test, 10 मिनिटं', 'Free test, 10 minutes')}</div>
           <div id="gx-pe-form">
-            <p class="gx-sub">Test <b>तुमच्या पाल्याने</b> सोडवायची. <b>Result, क्रमांक आणि कुठे सराव हवा</b> ते तुमच्या WhatsApp वर पाठवतो.</p>
-            <label class="gx-field"><span>मुलाचं / मुलीचं नाव</span><input class="gx-input" id="gx-pe-name" maxlength="30" autocomplete="given-name" placeholder="उदा. राहुल" /></label>
-            <label class="gx-field"><span>तुमचा WhatsApp नंबर</span><input class="gx-input" id="gx-pe-mob" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="98XXXXXXXX" /></label>
-            <label class="gx-check"><input type="checkbox" id="gx-pe-mt" checked /> <span>🏆 रविवारच्या <b>महा-Test</b> साठी पण नोंदणी करा — सगळ्या विद्यार्थ्यांमध्ये क्रमांक</span></label>
-            <label class="gx-check"><input type="checkbox" id="gx-pe-ok" /> <span>Result, महा-Test ची आठवण आणि अभ्यासाबद्दल NKs EduOrbit ने WhatsApp / call करायला माझी संमती आहे</span></label>
-            <button type="button" class="gx-btn gx-big gx-shine" id="gx-go">👦 पाल्य जवळ आहे — test सुरू करा</button>
-            <button type="button" class="gx-btn gx-wa" id="gx-send">📲 पाल्य जवळ नाही — link WhatsApp वर</button>
-            <button type="button" class="gx-link" id="gx-pe-later">नंबर नंतर देतो — आधी test पाहू</button>
+            <p class="gx-sub">${T('Test <b>तुमच्या पाल्याने</b> सोडवायची. <b>Result, क्रमांक आणि कुठे सराव हवा</b> ते तुमच्या WhatsApp वर पाठवतो.', 'The test is for <b>your child</b> to solve. We send <b>the result, the rank and where more practice is needed</b> to your WhatsApp.')}</p>
+            <label class="gx-field"><span>${T('मुलाचं / मुलीचं नाव', 'Child\'s name')}</span><input class="gx-input" id="gx-pe-name" maxlength="30" autocomplete="given-name" placeholder="${T('उदा. राहुल', 'e.g. Rahul')}" /></label>
+            <label class="gx-field"><span>${T('तुमचा WhatsApp नंबर', 'Your WhatsApp number')}</span><input class="gx-input" id="gx-pe-mob" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="98XXXXXXXX" /></label>
+            <label class="gx-check"><input type="checkbox" id="gx-pe-mt" checked /> <span>${T('🏆 रविवारच्या <b>महा-Test</b> साठी पण नोंदणी करा — सगळ्या विद्यार्थ्यांमध्ये क्रमांक', '🏆 Also register for Sunday\'s <b>Maha-Test</b> — a rank among all students')}</span></label>
+            <label class="gx-check"><input type="checkbox" id="gx-pe-ok" /> <span>${T('Result, महा-Test ची आठवण आणि अभ्यासाबद्दल NKs EduOrbit ने WhatsApp / call करायला माझी संमती आहे', 'I agree that NKs EduOrbit may WhatsApp / call me about the result, Maha-Test reminders and studies')}</span></label>
+            <button type="button" class="gx-btn gx-big gx-shine" id="gx-go">${T('👦 पाल्य जवळ आहे — test सुरू करा', '👦 My child is here — start the test')}</button>
+            <button type="button" class="gx-btn gx-wa" id="gx-send">${T('📲 पाल्य जवळ नाही — link WhatsApp वर', '📲 Child not here — send the link on WhatsApp')}</button>
+            <button type="button" class="gx-link" id="gx-pe-later">${T('नंबर नंतर देतो — आधी test पाहू', 'Number later — let me see the test first')}</button>
           </div>
           <div id="gx-pe-done" hidden></div>
-          <button type="button" class="gx-link" id="gx-login">माझं account आहे — Login करा</button>
+          <button type="button" class="gx-link" id="gx-login">${T('माझं account आहे — Login करा', 'I have an account — Log in')}</button>
           <p class="gx-msg" id="gx-msg" role="alert"></p>
         </div>`);
       const $e = s => el.querySelector(s), msg = $e('#gx-msg'), nameIn = $e('#gx-pe-name'), mobIn = $e('#gx-pe-mob');
@@ -264,15 +281,20 @@ const GUEST = (() => {
       _bot();   // the bot's number, ready for the WhatsApp button
       const body = extra => ({ batch: p.batch, src, ref, link_batch: p.batch, ...extra });
       // the महा-Test line on the next view
-      const mtLine = (name, mt) => mt ? `<div class="gx-pe-mt">🏆 ${_esc(name)} ची <b>${_esc(new Date(mt.starts_at).toLocaleString('mr-IN-u-nu-latn', { weekday: 'long', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }))}</b> च्या महा-Test साठी नोंदणी झाली${mt.registered_count ? ` (${mt.registered_count + 1} विद्यार्थी)` : ''}. आठवण WhatsApp वर येईल.</div>` : '';
+      const mtLine = (name, mt) => {
+        if (!mt) return '';
+        const when = _esc(new Date(mt.starts_at).toLocaleString(_loc(), { weekday: 'long', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }));
+        return `<div class="gx-pe-mt">${T(`🏆 ${_esc(name)} ची <b>${when}</b> च्या महा-Test साठी नोंदणी झाली${mt.registered_count ? ` (${mt.registered_count + 1} विद्यार्थी)` : ''}. आठवण WhatsApp वर येईल.`,
+          `🏆 ${_esc(name)} is registered for the Maha-Test on <b>${when}</b>${mt.registered_count ? ` (${mt.registered_count + 1} students)` : ''}. A reminder will come on WhatsApp.`)}</div>`;
+      };
 
       // name + number + consent → the session, the number (the server also makes the free account), the महा-Test
       async function register() {
         const name = nameIn.value.trim(), mob = mobIn.value.replace(/\D/g, '').slice(-10);
         msg.style.color = '';
-        if (name.length < 2) { msg.textContent = 'पाल्याचं नाव लिहा'; bad(nameIn); return null; }
-        if (!/^[6-9]\d{9}$/.test(mob)) { msg.textContent = 'तुमचा 10 अंकी WhatsApp नंबर लिहा'; bad(mobIn); return null; }
-        if (!$e('#gx-pe-ok').checked) { msg.textContent = 'संमतीवर ✓ करा'; return null; }
+        if (name.length < 2) { msg.textContent = T('पाल्याचं नाव लिहा', 'Write your child\'s name'); bad(nameIn); return null; }
+        if (!/^[6-9]\d{9}$/.test(mob)) { msg.textContent = T('तुमचा 10 अंकी WhatsApp नंबर लिहा', 'Write your 10-digit WhatsApp number'); bad(mobIn); return null; }
+        if (!$e('#gx-pe-ok').checked) { msg.textContent = T('संमतीवर ✓ करा', 'Tick ✓ the consent box'); return null; }
         if (!(await _openSession(el, body({ name })))) return null;
         try {
           await _saveState({ name });
@@ -281,7 +303,7 @@ const GUEST = (() => {
           if (saved?.account?.paid) { enable(); return null; }   // paid family: the login card is open, no free test
         } catch (err) {
           enable();
-          msg.textContent = !navigator.onLine ? 'Internet चालू करून पुन्हा प्रयत्न करा' : (err?.message || 'नंबर तपासा');
+          msg.textContent = !navigator.onLine ? T('Internet चालू करून पुन्हा प्रयत्न करा', 'Turn on the internet and try again') : _errMsg(err, T('नंबर तपासा', 'Check the number'));
           bad(mobIn);
           return null;
         }
@@ -300,10 +322,10 @@ const GUEST = (() => {
         $e('#gx-pe-form').hidden = true;
         const box = $e('#gx-pe-done'); box.hidden = false;
         box.innerHTML = `
-          ${name ? '<p class="gx-sub">✅ नोंद झाली! Result <b>तुमच्या WhatsApp</b> वर येईल.</p>' : ''}
+          ${name ? `<p class="gx-sub">${T('✅ नोंद झाली! Result <b>तुमच्या WhatsApp</b> वर येईल.', '✅ Saved! The result will come on <b>your WhatsApp</b>.')}</p>` : ''}
           ${mtLine(name, mt)}
-          <div class="gx-pe-hand">📱 आता phone <b>${name ? _esc(name) + ' च्या' : 'पाल्याच्या'} हातात</b> द्या</div>
-          <button type="button" class="gx-btn gx-big gx-shine" id="gx-pe-start">▶ ${name ? _esc(name) + ', ' : ''}test सुरू कर</button>`;
+          <div class="gx-pe-hand">${T(`📱 आता phone <b>${name ? _esc(name) + ' च्या' : 'पाल्याच्या'} हातात</b> द्या`, `📱 Now give the phone <b>to ${name ? _esc(name) : 'your child'}</b>`)}</div>
+          <button type="button" class="gx-btn gx-big gx-shine" id="gx-pe-start">▶ ${name ? _esc(name) + ', ' : ''}${T('test सुरू कर', 'start the test')}</button>`;
         $e('#gx-pe-start').onclick = () => { _close(el); resolve(true); };
       }
 
@@ -320,17 +342,18 @@ const GUEST = (() => {
         API.guestEvent('link_sent');
         const bot = await _bot();
         const link = _childLink(_state.gid);
-        const childText = `${r.name}, ${p.batch} ची ही Free test दे — फक्त 10 मिनिटं 📝\nलगेच result आणि क्रमांक मिळेल 🏆\n👇\n${link}`;
+        const childText = T(`${r.name}, ${p.batch} ची ही Free test दे — फक्त 10 मिनिटं 📝\nलगेच result आणि क्रमांक मिळेल 🏆\n👇\n${link}`,
+          `${r.name}, take this free ${p.batch} test — only 10 minutes 📝\nYou get the result and your rank at once 🏆\n👇\n${link}`);
         $e('#gx-pe-form').hidden = true;
         const box = $e('#gx-pe-done'); box.hidden = false;
         box.innerHTML = `
-          <p class="gx-sub">✅ नोंद झाली! आता ${_esc(r.name)} ला test ची link पाठवा:</p>
+          <p class="gx-sub">${T(`✅ नोंद झाली! आता ${_esc(r.name)} ला test ची link पाठवा:`, `✅ Saved! Now send the test link to ${_esc(r.name)}:`)}</p>
           ${mtLine(r.name, r.mt)}
-          <button type="button" class="gx-btn gx-wa gx-big" id="gx-pe-wa">📲 WhatsApp उघडा</button>
-          <p class="gx-sub">${bot ? 'WhatsApp उघडल्यावर <b>Send</b> दाबा — आमचा bot लगेच link देईल, ती पाल्याला <b>forward</b> करा. Result पण तिथेच येईल.' : 'WhatsApp मध्ये पाल्याला किंवा घरच्या नंबरवर पाठवा.'}</p>
-          <button type="button" class="gx-btn gx-ghost" id="gx-pe-result">📊 Result पाहा (ही link जपून ठेवा)</button>
-          <button type="button" class="gx-btn gx-ghost" id="gx-pe-mtinfo">🏆 महा-Test ची माहिती</button>
-          <button type="button" class="gx-link" id="gx-pe-here">👦 पाल्य आला / आली — याच phone वर test सुरू करा</button>`;
+          <button type="button" class="gx-btn gx-wa gx-big" id="gx-pe-wa">${T('📲 WhatsApp उघडा', '📲 Open WhatsApp')}</button>
+          <p class="gx-sub">${bot ? T('WhatsApp उघडल्यावर <b>Send</b> दाबा — आमचा bot लगेच link देईल, ती पाल्याला <b>forward</b> करा. Result पण तिथेच येईल.', 'When WhatsApp opens, tap <b>Send</b> — our bot sends the link at once; <b>forward</b> it to your child. The result comes there too.') : T('WhatsApp मध्ये पाल्याला किंवा घरच्या नंबरवर पाठवा.', 'Send it on WhatsApp to your child or to a family number.')}</p>
+          <button type="button" class="gx-btn gx-ghost" id="gx-pe-result">${T('📊 Result पाहा (ही link जपून ठेवा)', '📊 See the result (keep this link)')}</button>
+          <button type="button" class="gx-btn gx-ghost" id="gx-pe-mtinfo">${T('🏆 महा-Test ची माहिती', '🏆 About the Maha-Test')}</button>
+          <button type="button" class="gx-link" id="gx-pe-here">${T('👦 पाल्य आला / आली — याच phone वर test सुरू करा', '👦 My child is here now — start the test on this phone')}</button>`;
         // a real tap opens WhatsApp (an automatic open after the wait is blocked by browsers)
         $e('#gx-pe-wa').onclick = () => (bot ? _waBot('LINK', r.name) : _wa(childText));
         $e('#gx-pe-result').onclick = () => window.open(_payUrl(), '_blank', 'noopener');
@@ -346,7 +369,7 @@ const GUEST = (() => {
       await API.startGuestSession({ resume_gid: gid, app: _isNative() });
       await _saveState({ started_at: Date.now() });
       await refresh();
-      _toast('👋 परत स्वागत! तुमचे free tests इथे आहेत', 'success');
+      _toast(T('👋 परत स्वागत! तुमचे free tests इथे आहेत', '👋 Welcome back! Your free tests are here'), 'success');
       return true;
     } catch { return false; }
   }
@@ -364,7 +387,8 @@ const GUEST = (() => {
     const msg = el.querySelector('#gx-msg');
     const btns = el.querySelectorAll('button');
     btns.forEach(b => { b.disabled = true; });
-    if (msg) { msg.style.color = ''; msg.textContent = '⏳ उघडत आहे…'; }
+    if (body?.batch) _langBatch = body.batch;
+    if (msg) { msg.style.color = ''; msg.textContent = T('⏳ उघडत आहे…', '⏳ Opening…'); }
     try {
       if (_pre) await _pre;
       await API.startGuestSession(body);
@@ -372,7 +396,7 @@ const GUEST = (() => {
       await refresh();
       return true;
     } catch (err) {
-      if (msg) msg.textContent = navigator.onLine ? (err?.message || 'काहीतरी चूक झाली, पुन्हा प्रयत्न करा') : 'Internet चालू करून पुन्हा प्रयत्न करा';
+      if (msg) msg.textContent = navigator.onLine ? _errMsg(err, T('काहीतरी चूक झाली, पुन्हा प्रयत्न करा', 'Something went wrong, please try again')) : T('Internet चालू करून पुन्हा प्रयत्न करा', 'Turn on the internet and try again');
       btns.forEach(b => { b.disabled = false; });
       return false;
     }
@@ -383,15 +407,15 @@ const GUEST = (() => {
     return new Promise(resolve => {
       const el = _layer('gx-hero', `
         <div class="gx-card">
-          <h2 class="gx-title">तुमचा <span class="gx-grad-text">Class</span> निवडा 🎯</h2>
-          ${window.EXAM_SECTION ? `<div class="xs-tabs" role="group" aria-label="विभाग" id="gx-sec">
-            <button type="button" class="xs-tab" data-sec="school" aria-pressed="true">🎒 शालेय</button>
-            <button type="button" class="xs-tab" data-sec="exam" aria-pressed="false">🎯 स्पर्धा परीक्षा</button></div>` : ''}
-          <p class="gx-sub" id="gx-sub">त्या class चे सगळे free tests, notes आणि सराव उघडतील</p>
-          <div class="gx-pick-list" id="gx-list"><p class="gx-sub">⏳ उघडत आहे…</p></div>
+          <h2 class="gx-title">${T('तुमचा <span class="gx-grad-text">Class</span> निवडा 🎯', 'Choose your <span class="gx-grad-text">class</span> 🎯')}</h2>
+          ${window.EXAM_SECTION ? `<div class="xs-tabs" role="group" aria-label="${T('विभाग', 'Section')}" id="gx-sec">
+            <button type="button" class="xs-tab" data-sec="school" aria-pressed="true">${T('🎒 शालेय', '🎒 School')}</button>
+            <button type="button" class="xs-tab" data-sec="exam" aria-pressed="false">${T('🎯 स्पर्धा परीक्षा', '🎯 Competitive exams')}</button></div>` : ''}
+          <p class="gx-sub" id="gx-sub">${T('त्या class चे सगळे free tests, notes आणि सराव उघडतील', 'All the free tests, notes and practice of that class will open')}</p>
+          <div class="gx-pick-list" id="gx-list"><p class="gx-sub">${T('⏳ उघडत आहे…', '⏳ Opening…')}</p></div>
           <div id="gx-exam" hidden></div>
           <p class="gx-msg" id="gx-msg" role="alert"></p>
-          <button type="button" class="gx-link" id="gx-login">माझं account आहे — Login करा</button>
+          <button type="button" class="gx-link" id="gx-login">${T('माझं account आहे — Login करा', 'I have an account — Log in')}</button>
         </div>`);
       el.querySelector('#gx-login').onclick = () => { _close(el); resolve(false); };
       const list = el.querySelector('#gx-list');
@@ -403,25 +427,25 @@ const GUEST = (() => {
         const exam = b.dataset.sec === 'exam';
         secBar.querySelectorAll('[data-sec]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
         list.style.display = exam ? 'none' : ''; examBox.hidden = !exam;   // .gx-pick-list sets its own display
-        sub.textContent = exam ? 'परीक्षा निवडा — नोंदणी करून 2 दिवस सगळं मोफत' : 'त्या class चे सगळे free tests, notes आणि सराव उघडतील';
+        sub.textContent = exam ? T('परीक्षा निवडा — नोंदणी करून 2 दिवस सगळं मोफत', 'Choose an exam — register and everything is free for 2 days') : T('त्या class चे सगळे free tests, notes आणि सराव उघडतील', 'All the free tests, notes and practice of that class will open');
         if (exam && !examBox.dataset.ok) {
-          examBox.innerHTML = '<p class="gx-sub">⏳ उघडत आहे…</p>';
+          examBox.innerHTML = `<p class="gx-sub">${T('⏳ उघडत आहे…', '⏳ Opening…')}</p>`;
           try {
             const plans = await API.getBatchPlans();
             examBox.dataset.ok = '1';
             EXAM_SECTION.mountPicker(examBox, { list: plans, only: 'exam', onPick: (c, l) => { EXAM_SECTION.startExamRegistration(c, l); _close(el); resolve(false); } });
-          } catch { examBox.innerHTML = `<p class="gx-sub">${navigator.onLine ? 'Server ला जोडता आलं नाही.' : 'Internet नाही.'}</p>`; }
+          } catch { examBox.innerHTML = `<p class="gx-sub">${navigator.onLine ? T('Server ला जोडता आलं नाही.', 'Could not reach the server.') : T('Internet नाही.', 'No internet.')}</p>`; }
         }
       };
       const load = async () => {
         try {
           // the free part is the 🎒 school way in (a child + parents); 🎯 exam courses sign up in the app (EXAM_SECTION)
           const all = await API.fetchGuestBatches(), batches = window.EXAM_SECTION ? all.filter(b => (b.engine_group || 'school') === 'school') : all;
-          if (!batches.length) { list.innerHTML = '<p class="gx-sub">अजून कोणताही class उपलब्ध नाही.</p>'; return; }
+          if (!batches.length) { list.innerHTML = `<p class="gx-sub">${T('अजून कोणताही class उपलब्ध नाही.', 'No class is available yet.')}</p>`; return; }
           list.innerHTML = batches.map((b, i) => `
             <button type="button" class="gx-pick" data-batch="${_esc(b.name)}" style="animation-delay:${i * 60}ms">
               <span class="gx-pick-icon">${_esc(b.icon || '📚')}</span>
-              <span>${_esc(b.name)}<span class="gx-pick-meta">${_esc([b.board, b.medium].filter(Boolean).join(' · ') || `${b.subjects.length} विषय`)}</span></span>
+              <span>${_esc(b.name)}<span class="gx-pick-meta">${_esc([b.board, b.medium].filter(Boolean).join(' · ') || T(`${b.subjects.length} विषय`, `${b.subjects.length} subjects`))}</span></span>
               <span class="gx-pick-go" aria-hidden="true">➜</span>
             </button>`).join('');
           list.querySelectorAll('.gx-pick').forEach(btn => {
@@ -431,8 +455,8 @@ const GUEST = (() => {
             };
           });
         } catch {
-          list.innerHTML = `<p class="gx-sub">${navigator.onLine ? 'Server ला जोडता आलं नाही.' : 'Internet नाही.'}</p><button type="button" class="gx-btn gx-ghost" id="gx-retry">🔄 पुन्हा प्रयत्न करा</button>`;
-          list.querySelector('#gx-retry').onclick = () => { list.innerHTML = '<p class="gx-sub">⏳ उघडत आहे…</p>'; load(); };
+          list.innerHTML = `<p class="gx-sub">${navigator.onLine ? T('Server ला जोडता आलं नाही.', 'Could not reach the server.') : T('Internet नाही.', 'No internet.')}</p><button type="button" class="gx-btn gx-ghost" id="gx-retry">${T('🔄 पुन्हा प्रयत्न करा', '🔄 Try again')}</button>`;
+          list.querySelector('#gx-retry').onclick = () => { list.innerHTML = `<p class="gx-sub">${T('⏳ उघडत आहे…', '⏳ Opening…')}</p>`; load(); };
         }
       };
       load();
@@ -476,9 +500,9 @@ const GUEST = (() => {
     // 1. The button with the pointing hand
     const gate = _layer('gx-dim', `
       <div class="gx-reveal">
-        <h2 class="gx-title">Test पूर्ण! 🎉</h2>
+        <h2 class="gx-title">${T('Test पूर्ण! 🎉', 'Test complete! 🎉')}</h2>
         <p class="gx-sub" style="color:#fff">${_esc(quiz.title || '')}</p>
-        <button type="button" class="gx-btn gx-big gx-shine" id="gx-see" style="max-width:320px;margin:18px auto 0">🎯 तुमचा Result बघा</button>
+        <button type="button" class="gx-btn gx-big gx-shine" id="gx-see" style="max-width:320px;margin:18px auto 0">${T('🎯 तुमचा Result बघा', '🎯 See your result')}</button>
         <div class="gx-hand" aria-hidden="true">👆</div>
       </div>`);
     _vibrate([30, 40, 30]);
@@ -496,11 +520,11 @@ const GUEST = (() => {
     // the bot can only write after the parent writes first (free messages): one tap opens WhatsApp with
     // "RESULT <code>" already typed, they press Send, and the result, the offer and the next tests come there
     const bot = await _bot();
-    const verdict = pct >= 90 ? '🏆 जबरदस्त!' : pct >= 75 ? '🔥 खूप छान!' : pct >= 50 ? '⭐ छान प्रयत्न!' : '💪 पुन्हा प्रयत्न करा!';
+    const verdict = pct >= 90 ? T('🏆 जबरदस्त!', '🏆 Superb!') : pct >= 75 ? T('🔥 खूप छान!', '🔥 Very good!') : pct >= 50 ? T('⭐ छान प्रयत्न!', '⭐ Good try!') : T('💪 पुन्हा प्रयत्न करा!', '💪 Try again!');
 
     const el = _layer('gx-dim', `
       <div class="gx-card" id="gx-res">
-        <button type="button" class="gx-close" aria-label="बंद करा">✕</button>
+        <button type="button" class="gx-close" aria-label="${T('बंद करा', 'Close')}">✕</button>
         <p class="gx-sub" style="margin:0 0 4px">${_esc(quiz.subject || '')}${quiz.chapter ? ' — ' + _esc(quiz.chapter) : ''}</p>
         <div class="gx-marking" id="gx-mark">${dots}</div>
         <div class="gx-score-ring">
@@ -509,39 +533,39 @@ const GUEST = (() => {
             <circle class="gx-ring-bg" cx="84" cy="84" r="${R}"/>
             <circle class="gx-ring-fg" id="gx-ring" cx="84" cy="84" r="${R}" stroke-dasharray="${C}" stroke-dashoffset="${C}"/>
           </svg>
-          <div class="gx-score-num"><b id="gx-pct">0%</b><small>${_esc(attempt.score)} / ${_esc(attempt.max_score)} गुण</small></div>
+          <div class="gx-score-num"><b id="gx-pct">0%</b><small>${_esc(attempt.score)} / ${_esc(attempt.max_score)} ${T('गुण', 'marks')}</small></div>
         </div>
         <div id="gx-after" hidden>
           <div class="gx-verdict">${verdict}</div>
           ${improved ? `<div class="gx-compare">🚀 ${improved.from}% → ${improved.to}% (+${improved.to - improved.from}%)</div>` : ''}
-          ${ch && ch.from ? `<div class="gx-compare">${pct >= ch.fp ? '🏆' : '⚔️'} तुम्ही ${pct}% vs ${_esc(ch.from)} ${ch.fp}%</div>` : ''}
+          ${ch && ch.from ? `<div class="gx-compare">${pct >= ch.fp ? '🏆' : '⚔️'} ${T('तुम्ही', 'You')} ${pct}% vs ${_esc(ch.from)} ${ch.fp}%</div>` : ''}
           <div class="gx-stats">
-            <div class="gx-stat">✅ ${_esc(attempt.correct)}<small>बरोबर</small></div>
-            <div class="gx-stat">❌ ${_esc(attempt.wrong)}<small>चूक</small></div>
-            <div class="gx-stat">⏭ ${_esc(attempt.skipped)}<small>सोडले</small></div>
+            <div class="gx-stat">✅ ${_esc(attempt.correct)}<small>${T('बरोबर', 'Correct')}</small></div>
+            <div class="gx-stat">❌ ${_esc(attempt.wrong)}<small>${T('चूक', 'Wrong')}</small></div>
+            <div class="gx-stat">⏭ ${_esc(attempt.skipped)}<small>${T('सोडले', 'Skipped')}</small></div>
           </div>
           <div class="gx-rank" id="gx-rank" hidden></div>
-          ${weak.length ? `<p class="gx-weak">📌 अजून सराव हवा: प्रश्न ${weak.join(', ')}</p>` : ''}
+          ${weak.length ? `<p class="gx-weak">${T('📌 अजून सराव हवा: प्रश्न', '📌 Practise more: questions')} ${weak.join(', ')}</p>` : ''}
           ${_state.acct?.code ? `<div class="gx-acct">
-            <b>📲 ${_esc(_state.name || 'तुमचं')} चं app account तयार!</b>
-            <div class="gx-acct-code">Code: <b>${_esc(_state.acct.code)}</b> · PIN: <b>${_esc(_state.acct.pin || 'तुमचाच')}</b>
-              <button type="button" class="gx-acct-copy" id="gx-acct-copy" aria-label="Code आणि PIN copy करा">📋 Copy</button></div>
-            <p>${_isNative() ? 'Profile › Logout → Login मध्ये हा Code आणि PIN टाका' : 'App उघडा → Login → Code आणि PIN टाका'} → बाकीच्या free tests सोडवा</p>
-            ${_isNative() ? '' : `<a class="gx-btn gx-big gx-shine" id="gx-acct-app" href="${PLAY}" target="_blank" rel="noopener">📲 App उघडा</a>`}
-            <small>✍️ Code आणि PIN लिहून ठेवा किंवा screenshot घ्या</small>
+            <b>${T(`📲 ${_esc(_state.name || 'तुमचं')} चं app account तयार!`, `📲 ${_state.name ? _esc(_state.name) + "'s" : 'Your'} app account is ready!`)}</b>
+            <div class="gx-acct-code">Code: <b>${_esc(_state.acct.code)}</b> · PIN: <b>${_esc(_state.acct.pin || T('तुमचाच', 'your own'))}</b>
+              <button type="button" class="gx-acct-copy" id="gx-acct-copy" aria-label="${T('Code आणि PIN copy करा', 'Copy the Code and PIN')}">📋 Copy</button></div>
+            <p>${_isNative() ? T('Profile › Logout → Login मध्ये हा Code आणि PIN टाका', 'Profile › Logout → enter this Code and PIN in Login') : T('App उघडा → Login → Code आणि PIN टाका', 'Open the app → Login → enter the Code and PIN')} → ${T('बाकीच्या free tests सोडवा', 'solve the other free tests')}</p>
+            ${_isNative() ? '' : `<a class="gx-btn gx-big gx-shine" id="gx-acct-app" href="${PLAY}" target="_blank" rel="noopener">${T('📲 App उघडा', '📲 Open the app')}</a>`}
+            <small>${T('✍️ Code आणि PIN लिहून ठेवा किंवा screenshot घ्या', '✍️ Write down the Code and PIN or take a screenshot')}</small>
           </div>` : ''}
-          ${bot ? '<button type="button" class="gx-btn gx-big gx-wa gx-shine" id="gx-res-wa">📩 Result आणि सवलत WhatsApp वर मिळवा</button><p class="gx-sub" style="margin-top:4px">WhatsApp उघडेल, फक्त <b>Send</b> दाबा. पुढच्या tests पण तिथेच मिळतील.</p>' : ''}
+          ${bot ? `<button type="button" class="gx-btn gx-big gx-wa gx-shine" id="gx-res-wa">${T('📩 Result आणि सवलत WhatsApp वर मिळवा', '📩 Get the result and the discount on WhatsApp')}</button><p class="gx-sub" style="margin-top:4px">${T('WhatsApp उघडेल, फक्त <b>Send</b> दाबा. पुढच्या tests पण तिथेच मिळतील.', 'WhatsApp opens — just tap <b>Send</b>. The next tests come there too.')}</p>` : ''}
           <div id="gx-offer-box"></div>
           <button type="button" class="gx-btn gx-big" id="gx-primary"></button>
           <div class="gx-row">
-            <button type="button" class="gx-btn gx-wa" id="gx-share-f">👫 मित्रांना</button>
-            <button type="button" class="gx-btn gx-wa" id="gx-share-p">👨‍👩‍👧 पालकांना</button>
+            <button type="button" class="gx-btn gx-wa" id="gx-share-f">${T('👫 मित्रांना', '👫 To friends')}</button>
+            <button type="button" class="gx-btn gx-wa" id="gx-share-p">${T('👨‍👩‍👧 पालकांना', '👨‍👩‍👧 To parents')}</button>
           </div>
-          <button type="button" class="gx-btn gx-cool" id="gx-photo">📸 Status साठी Result photo</button>
-          <p class="gx-sub gx-refer-note">🎁 Account असलेल्या students ना मित्र जोडल्यावर बक्षिसं मिळतात (Refer &amp; Earn). Account बनवा आणि तिथून मित्रांना share करा!</p>
-          ${_isNative() ? '' : '<button type="button" class="gx-btn gx-ghost" id="gx-getapp">📲 App मध्ये पुढचे tests (offline पण चालतात)</button>'}
+          <button type="button" class="gx-btn gx-cool" id="gx-photo">${T('📸 Status साठी Result photo', '📸 Result photo for your Status')}</button>
+          <p class="gx-sub gx-refer-note">${T('🎁 Account असलेल्या students ना मित्र जोडल्यावर बक्षिसं मिळतात (Refer &amp; Earn). Account बनवा आणि तिथून मित्रांना share करा!', '🎁 Students with an account win prizes for bringing friends (Refer &amp; Earn). Make an account and share with friends from there!')}</p>
+          ${_isNative() ? '' : `<button type="button" class="gx-btn gx-ghost" id="gx-getapp">${T('📲 App मध्ये पुढचे tests (offline पण चालतात)', '📲 Next tests in the app (they work offline too)')}</button>`}
           <button type="button" class="gx-btn gx-ghost" id="gx-secondary"></button>
-          <button type="button" class="gx-btn gx-ghost" id="gx-analysis">📊 पूर्ण analysis बघा</button>
+          <button type="button" class="gx-btn gx-ghost" id="gx-analysis">${T('📊 पूर्ण analysis बघा', '📊 See the full analysis')}</button>
         </div>
       </div>`);
 
@@ -571,18 +595,19 @@ const GUEST = (() => {
     const primary = el.querySelector('#gx-primary'), secondary = el.querySelector('#gx-secondary');
     const retry = () => { close(); window.TEST_PLAYER?.startTest(quiz.quiz_id, attempt.mode || 'practice'); };
     const next = () => { close(); goNext(); };
-    const nextLabel = !_isNative() && _state.web_day === _istDay() ? '📩 पुढची free test' : '➡ पुढचा Free भाग';
+    const nextLabel = !_isNative() && _state.web_day === _istDay() ? T('📩 पुढची free test', '📩 Next free test') : T('➡ पुढचा Free भाग', '➡ Next free part');
+    const retryLabel = T('🔁 पुन्हा प्रयत्न करा', '🔁 Try again');
     if (pct < 50) {
-      primary.textContent = '🔁 पुन्हा प्रयत्न करा'; primary.onclick = retry;
+      primary.textContent = retryLabel; primary.onclick = retry;
       secondary.textContent = nextLabel; secondary.onclick = next;
     } else {
       primary.textContent = nextLabel; primary.onclick = next;
-      secondary.textContent = '🔁 पुन्हा प्रयत्न करा'; secondary.onclick = retry;
+      secondary.textContent = retryLabel; secondary.onclick = retry;
     }
     const ctx = { quiz, pct, score: attempt.score, max: attempt.max_score, improved, weak };
     el.querySelector('#gx-share-f').onclick = () => shareFriend(ctx);
     el.querySelector('#gx-share-p').onclick = () => shareParent(ctx);
-    el.querySelector('#gx-photo').onclick = () => shareResultImage(ctx).catch(() => _toast('Photo तयार करता आला नाही', 'error'));
+    el.querySelector('#gx-photo').onclick = () => shareResultImage(ctx).catch(() => _toast(T('Photo तयार करता आला नाही', 'Could not make the photo'), 'error'));
     el.querySelector('#gx-getapp')?.addEventListener('click', () => {
       const q = new URLSearchParams({ guest: _state.gid || '' });
       if ((_state.src === 'teacher' || _state.src === 'shop') && _state.ref) q.set('teacher', _state.ref);
@@ -604,9 +629,9 @@ const GUEST = (() => {
           const box = el.querySelector('#gx-rank');
           box.hidden = false;
           if (rank.total <= 1) {
-            box.innerHTML = '🥇 हा test देणारे <b>पहिले</b> तुम्ही! मित्रांना challenge द्या';
+            box.innerHTML = T('🥇 हा test देणारे <b>पहिले</b> तुम्ही! मित्रांना challenge द्या', '🥇 You are the <b>first</b> to take this test! Challenge your friends');
           } else {
-            box.innerHTML = `🏆 ${rank.total} students पैकी तुमचा क्रमांक <b id="gx-rank-n">#${rank.total}</b>`;
+            box.innerHTML = T(`🏆 ${rank.total} students पैकी तुमचा क्रमांक <b id="gx-rank-n">#${rank.total}</b>`, `🏆 Your rank among ${rank.total} students: <b id="gx-rank-n">#${rank.total}</b>`);
             const n = box.querySelector('#gx-rank-n');
             let k = rank.total;
             const t = setInterval(() => { k = Math.max(rank.rank, k - Math.max(1, Math.ceil((k - rank.rank) / 4))); n.textContent = '#' + k; if (k <= rank.rank) clearInterval(t); }, 70);
@@ -649,15 +674,18 @@ const GUEST = (() => {
     const cut = v => Math.round(v * (1 - (offer.percent || 50) / 100));
     host.innerHTML = `
       <div class="gx-offer">
-        <span class="gx-offer-tag">🎁 Test पूर्ण केल्याबद्दल</span>
-        <div class="gx-offer-head">पहिल्या payment वर ${offer.percent}% सवलत!</div>
-        ${(offer.steps || []).length === 2 ? `<div class="gx-sub" style="font-size:.8rem">${offer.steps[0].percent}% → ${new Date(offer.steps[0].ends).toLocaleString('mr-IN-u-nu-latn', { weekday: 'short', hour: 'numeric', minute: '2-digit' })} पर्यंत · नंतर ${offer.steps[1].percent}% → ${new Date(offer.steps[1].ends).toLocaleString('mr-IN-u-nu-latn', { weekday: 'long', hour: 'numeric', minute: '2-digit' })} पर्यंत</div>` : ''}
+        <span class="gx-offer-tag">${T('🎁 Test पूर्ण केल्याबद्दल', '🎁 For completing the test')}</span>
+        <div class="gx-offer-head">${T(`पहिल्या payment वर ${offer.percent}% सवलत!`, `${offer.percent}% off your first payment!`)}</div>
+        ${(offer.steps || []).length === 2 ? (() => {
+          const d0 = new Date(offer.steps[0].ends).toLocaleString(_loc(), { weekday: 'short', hour: 'numeric', minute: '2-digit' }), d1 = new Date(offer.steps[1].ends).toLocaleString(_loc(), { weekday: 'long', hour: 'numeric', minute: '2-digit' });
+          return `<div class="gx-sub" style="font-size:.8rem">${T(`${offer.steps[0].percent}% → ${d0} पर्यंत · नंतर ${offer.steps[1].percent}% → ${d1} पर्यंत`, `${offer.steps[0].percent}% → till ${d0} · then ${offer.steps[1].percent}% → till ${d1}`)}</div>`;
+        })() : ''}
         ${monthly ? `<div class="gx-offer-price">Monthly: <s>₹${monthly}</s><b>₹${cut(monthly)}</b></div>` : ''}
-        ${[['quarterly', '3 महिने'], ['halfyearly', '6 महिने']].map(([k, n]) => info?.prices?.[k] ? `<div class="gx-offer-price">${n}: <s>₹${info.prices[k]}</s><b>₹${cut(info.prices[k])}</b></div>` : '').join('')}
+        ${[['quarterly', T('3 महिने', '3 months')], ['halfyearly', T('6 महिने', '6 months')]].map(([k, n]) => info?.prices?.[k] ? `<div class="gx-offer-price">${n}: <s>₹${info.prices[k]}</s><b>₹${cut(info.prices[k])}</b></div>` : '').join('')}
         ${yearly ? `<div class="gx-offer-price">Yearly: <s>₹${yearly}</s><b>₹${cut(yearly)}</b></div>` : ''}
-        <div>⏳ फक्त <span class="gx-timer" id="gx-timer"></span> बाकी</div>
-        <div class="gx-offer-fine">फक्त पहिल्या payment वर. नंतरचे payments पूर्ण किमतीत${monthly ? ` (Monthly ₹${monthly}` : ''}${monthly && yearly ? ',' : ''}${yearly ? `${monthly ? '' : ' ('} Yearly ₹${yearly}` : ''}${monthly || yearly ? ')' : ''}.</div>
-        ${button ? '<button type="button" class="gx-btn gx-shine" id="gx-unlock">🔓 सगळे tests उघडा</button>' : ''}
+        <div>${T('⏳ फक्त <span class="gx-timer" id="gx-timer"></span> बाकी', '⏳ Only <span class="gx-timer" id="gx-timer"></span> left')}</div>
+        <div class="gx-offer-fine">${T('फक्त पहिल्या payment वर. नंतरचे payments पूर्ण किमतीत', 'Only on the first payment. Later payments at the full price')}${monthly ? ` (Monthly ₹${monthly}` : ''}${monthly && yearly ? ',' : ''}${yearly ? `${monthly ? '' : ' ('} Yearly ₹${yearly}` : ''}${monthly || yearly ? ')' : ''}.</div>
+        ${button ? `<button type="button" class="gx-btn gx-shine" id="gx-unlock">${T('🔓 सगळे tests उघडा', '🔓 Open all tests')}</button>` : ''}
       </div>`;
     _timer(host.querySelector('#gx-timer'), offer.expires_at, () => { host.innerHTML = ''; });
     host.querySelector('#gx-unlock')?.addEventListener('click', () => openPay());
@@ -683,21 +711,21 @@ const GUEST = (() => {
     const perDay = yearly ? Math.max(1, Math.round(yearly / 365)) : monthly ? Math.max(1, Math.round(monthly / 30)) : 0;
     const el = _layer('gx-dim', `
       <div class="gx-card">
-        <button type="button" class="gx-close" aria-label="बंद करा">✕</button>
+        <button type="button" class="gx-close" aria-label="${T('बंद करा', 'Close')}">✕</button>
         <div class="gx-logo" aria-hidden="true">${reason === 'locked' ? '🔒' : '🎯'}</div>
-        <h2 class="gx-title">सगळे tests <span class="gx-grad-text">सोडवायचे</span> आहेत का?</h2>
+        <h2 class="gx-title">${T('सगळे tests <span class="gx-grad-text">सोडवायचे</span> आहेत का?', 'Want to <span class="gx-grad-text">solve</span> all the tests?')}</h2>
         <ul class="gx-feats">
-          <li style="animation-delay:.05s">📝 सगळ्या chapters चे सगळे tests</li>
-          <li style="animation-delay:.1s">💡 प्रत्येक प्रश्नाचं स्पष्टीकरण</li>
-          <li style="animation-delay:.15s">📖 Notes, Exercise आणि सराव</li>
-          <li style="animation-delay:.2s">👨‍👩‍👧 पालकांना weekly progress report</li>
+          <li style="animation-delay:.05s">${T('📝 सगळ्या chapters चे सगळे tests', '📝 Every test of every chapter')}</li>
+          <li style="animation-delay:.1s">${T('💡 प्रत्येक प्रश्नाचं स्पष्टीकरण', '💡 An explanation for every question')}</li>
+          <li style="animation-delay:.15s">${T('📖 Notes, Exercise आणि सराव', '📖 Notes, exercises and practice')}</li>
+          <li style="animation-delay:.2s">${T('👨‍👩‍👧 पालकांना weekly progress report', '👨‍👩‍👧 Weekly progress report for parents')}</li>
         </ul>
-        ${perDay ? `<p class="gx-sub" style="margin:6px 0 0">दिवसाला फक्त <b class="gx-grad-text" style="font-size:1.4rem">₹${perDay}</b>${yearly ? ' (Yearly)' : ''}</p>` : ''}
+        ${perDay ? `<p class="gx-sub" style="margin:6px 0 0">${T('दिवसाला फक्त', 'Only')} <b class="gx-grad-text" style="font-size:1.4rem">₹${perDay}</b>${T('', ' a day')}${yearly ? ' (Yearly)' : ''}</p>` : ''}
         <p class="gx-sub" id="gx-exam" style="margin:6px 0 0"></p>
         <div id="gx-offer-box"></div>
-        <button type="button" class="gx-btn gx-big" id="gx-yes">हो, सगळे हवेत 🚀</button>
-        <button type="button" class="gx-btn gx-wa" id="gx-ask">👨‍👩‍👧 पालकांना विचारा</button>
-        <button type="button" class="gx-link" id="gx-later">आत्ता नको</button>
+        <button type="button" class="gx-btn gx-big" id="gx-yes">${T('हो, सगळे हवेत 🚀', 'Yes, I want them all 🚀')}</button>
+        <button type="button" class="gx-btn gx-wa" id="gx-ask">${T('👨‍👩‍👧 पालकांना विचारा', '👨‍👩‍👧 Ask my parents')}</button>
+        <button type="button" class="gx-link" id="gx-later">${T('आत्ता नको', 'Not now')}</button>
       </div>`);
     const close = () => _close(el);
     el.querySelector('.gx-close').onclick = close;
@@ -725,22 +753,22 @@ const GUEST = (() => {
     if (document.querySelector('#gx-wait')) return;
     const el = _layer('gx-dim', `
       <div class="gx-card" id="gx-wait">
-        <button type="button" class="gx-close" aria-label="बंद करा">✕</button>
+        <button type="button" class="gx-close" aria-label="${T('बंद करा', 'Close')}">✕</button>
         <div class="gx-logo" aria-hidden="true">💳</div>
-        <h2 class="gx-title">Payment पूर्ण झालं?</h2>
-        <p class="gx-sub">Payment page वर account तयार होईल. पूर्ण झाल्यावर इथे परत येऊन हे बटण दाबा.</p>
-        <button type="button" class="gx-btn gx-big" id="gx-done">✅ Payment झालं — पुढे चला</button>
-        <button type="button" class="gx-link" id="gx-again">Payment page पुन्हा उघडा</button>
+        <h2 class="gx-title">${T('Payment पूर्ण झालं?', 'Payment done?')}</h2>
+        <p class="gx-sub">${T('Payment page वर account तयार होईल. पूर्ण झाल्यावर इथे परत येऊन हे बटण दाबा.', 'The account is made on the payment page. When it is done, come back here and tap this button.')}</p>
+        <button type="button" class="gx-btn gx-big" id="gx-done">${T('✅ Payment झालं — पुढे चला', '✅ Payment done — continue')}</button>
+        <button type="button" class="gx-link" id="gx-again">${T('Payment page पुन्हा उघडा', 'Open the payment page again')}</button>
         <p class="gx-msg" id="gx-msg" role="alert"></p>
       </div>`);
     el.querySelector('.gx-close').onclick = () => _close(el);
     el.querySelector('#gx-again').onclick = () => { _close(el); openPay(); };
     el.querySelector('#gx-done').onclick = async () => {
       const msg = el.querySelector('#gx-msg');
-      msg.style.color = ''; msg.textContent = '⏳ तपासत आहे…';
+      msg.style.color = ''; msg.textContent = T('⏳ तपासत आहे…', '⏳ Checking…');
       const info = await _prices();
       if (!info?.paid || !info.student_code) {
-        msg.textContent = 'अजून payment दिसत नाही. पूर्ण केलं असेल तर 1 मिनिटाने पुन्हा दाबा.';
+        msg.textContent = T('अजून payment दिसत नाही. पूर्ण केलं असेल तर 1 मिनिटाने पुन्हा दाबा.', 'No payment yet. If you have paid, tap again in 1 minute.');
         return;
       }
       _close(el);
@@ -768,7 +796,7 @@ const GUEST = (() => {
   function _keyBtn(strip) {
     const key = document.createElement('button');
     key.type = 'button'; key.className = 'gx-link gx-have'; key.style.color = '#fff';
-    key.textContent = '🔑 पैसे भरले? / माझे खाते आहे';
+    key.textContent = T('🔑 पैसे भरले? / माझे खाते आहे', '🔑 Paid already? / I have an account');
     key.onclick = () => _haveAccount();
     strip.appendChild(key);
   }
@@ -777,13 +805,13 @@ const GUEST = (() => {
   function _haveAccount() {
     const el = _layer('gx-hero', `
       <div class="gx-card">
-        <button type="button" class="gx-close" aria-label="बंद">✕</button>
+        <button type="button" class="gx-close" aria-label="${T('बंद', 'Close')}">✕</button>
         <div class="gx-logo" aria-hidden="true">🔑</div>
-        <h2 class="gx-title">तुमचे खाते उघडूया</h2>
-        <p class="gx-sub">पालकांच्या (पैसे भरलेल्या / register केलेल्या) WhatsApp वरून — code किंवा PIN आठवायची गरज नाही.</p>
-        <button type="button" class="gx-btn gx-big gx-shine" id="gx-have-wa">💬 WhatsApp ने उघडा</button>
-        <button type="button" class="gx-btn gx-ghost" id="gx-have-login" style="margin-top:10px">🔑 Code आणि PIN ने login</button>
-        <p class="gx-sub" style="margin-top:10px;font-size:.85rem">मदत: WhatsApp 9226719313</p>
+        <h2 class="gx-title">${T('तुमचे खाते उघडूया', 'Let us open your account')}</h2>
+        <p class="gx-sub">${T('पालकांच्या (पैसे भरलेल्या / register केलेल्या) WhatsApp वरून — code किंवा PIN आठवायची गरज नाही.', 'From the parent\'s WhatsApp (the number that paid / registered) — no need to remember the code or PIN.')}</p>
+        <button type="button" class="gx-btn gx-big gx-shine" id="gx-have-wa">${T('💬 WhatsApp ने उघडा', '💬 Open with WhatsApp')}</button>
+        <button type="button" class="gx-btn gx-ghost" id="gx-have-login" style="margin-top:10px">${T('🔑 Code आणि PIN ने login', '🔑 Log in with Code and PIN')}</button>
+        <p class="gx-sub" style="margin-top:10px;font-size:.85rem">${T('मदत', 'Help')}: WhatsApp 9226719313</p>
       </div>`);
     el.querySelector('.gx-close').onclick = () => _close(el);
     el.querySelector('#gx-have-wa').onclick = () => { _close(el); window.HELP_BOT?.openWa?.(); };
@@ -794,13 +822,13 @@ const GUEST = (() => {
     const el = _layer('gx-hero', `
       <div class="gx-card">
         <div class="gx-logo" aria-hidden="true">🎉</div>
-        <h2 class="gx-title">अभिनंदन${name ? ', ' + _esc(name) : ''}!</h2>
-        <p class="gx-sub">तुमचं account तयार आहे. PIN टाका (WhatsApp वर आलेला, किंवा payment page वर ठेवलेला).</p>
+        <h2 class="gx-title">${T('अभिनंदन', 'Congratulations')}${name ? ', ' + _esc(name) : ''}!</h2>
+        <p class="gx-sub">${T('तुमचं account तयार आहे. PIN टाका (WhatsApp वर आलेला, किंवा payment page वर ठेवलेला).', 'Your account is ready. Enter the PIN (the one sent on WhatsApp, or set on the payment page).')}</p>
         <label class="gx-field"><span>Student Code</span><input class="gx-input" id="gx-code" value="${_esc(code)}" readonly /></label>
         <label class="gx-field"><span>PIN</span><input class="gx-input" id="gx-pin" type="password" inputmode="numeric" maxlength="4" autocomplete="current-password" /></label>
         <p class="gx-msg" id="gx-msg" role="alert"></p>
-        <button type="button" class="gx-btn gx-big gx-shine" id="gx-in">🚀 सुरू करा</button>
-        <button type="button" class="gx-link" id="gx-pin-wa" style="color:#fff">PIN आठवत नाही? 💬 WhatsApp ने उघडा</button>
+        <button type="button" class="gx-btn gx-big gx-shine" id="gx-in">${T('🚀 सुरू करा', '🚀 Start')}</button>
+        <button type="button" class="gx-link" id="gx-pin-wa">${T('PIN आठवत नाही? 💬 WhatsApp ने उघडा', 'Forgot the PIN? 💬 Open with WhatsApp')}</button>
       </div>`);
     fireworks(1.4);
     el.querySelector('#gx-pin-wa').onclick = () => { _close(el); window.HELP_BOT?.openWa?.(); };
@@ -809,8 +837,8 @@ const GUEST = (() => {
     el.querySelector('#gx-in').onclick = async () => {
       const pin = el.querySelector('#gx-pin').value.trim();
       const msg = el.querySelector('#gx-msg');
-      if (!/^\d{4}$/.test(pin)) { msg.textContent = '4 अंकी PIN टाका'; return; }
-      msg.style.color = ''; msg.textContent = '⏳ उघडत आहे…';
+      if (!/^\d{4}$/.test(pin)) { msg.textContent = T('4 अंकी PIN टाका', 'Enter the 4-digit PIN'); return; }
+      msg.style.color = ''; msg.textContent = T('⏳ उघडत आहे…', '⏳ Opening…');
       try {
         // in a browser no device id: the account is tied to a phone only when the app logs in (else the app says
         // "registered on another device" to a family that just paid)
@@ -820,7 +848,7 @@ const GUEST = (() => {
         try { sessionStorage.setItem('tb_pin_ok', code); } catch { /* then the PIN is asked once more */ }
         location.reload();
       } catch (err) {
-        msg.textContent = err?.message || 'PIN चुकीचा आहे';
+        msg.textContent = _errMsg(err, T('PIN चुकीचा आहे', 'Wrong PIN'));
       }
     };
   }
@@ -857,7 +885,13 @@ const GUEST = (() => {
   function shareFriend(ctx) {
     const { quiz, pct, score, max, improved, rank } = ctx;
     const link = _friendLink(quiz, pct);
-    const text = improved
+    const text = _en()
+      ? (improved
+        ? `🚀 I tried again: *${_lesson(quiz)}* ${improved.from}% → *${improved.to}%*!\nHow much can you get? 👉 ${link}`
+        : `🎉 I scored *${score}/${max} (${pct}%)* in the *${_lesson(quiz)}* test!\n` +
+          (rank?.rank ? `🏆 My rank among ${rank.total} students: *#${rank.rank}*\n` : '') +
+          `Can you beat me? 😎\n👉 Take the same test (free, no login): ${link}`)
+      : improved
       ? `🚀 मी पुन्हा प्रयत्न केला: *${_lesson(quiz)}* मध्ये ${improved.from}% → *${improved.to}%*!\nतू किती मिळवतोस? 👉 ${link}`
       : `🎉 मी *${_lesson(quiz)}* च्या test मध्ये *${score}/${max} (${pct}%)* मिळवले!\n` +
         (rank?.rank ? `🏆 ${rank.total} students मध्ये माझा क्रमांक *#${rank.rank}*\n` : '') +
@@ -873,19 +907,29 @@ const GUEST = (() => {
     if (!o?.active || !o.expires_at || new Date(o.expires_at) <= new Date()) return '';
     const t = new Date(o.expires_at), today = t.toDateString() === new Date().toDateString();
     const hm = t.toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit', hour12: true });
-    return `
+    return _en() ? `
+🎁 ${o.percent || 50}% off the first payment — only till ${hm} ${today ? 'today' : 'tomorrow'}!
+` : `
 🎁 पहिल्या payment वर ${o.percent || 50}% सूट — ${today ? 'आज ' : 'उद्या '}${hm} पर्यंतच!
 `;
   }
   // the app line in the WhatsApp messages to parents (the same line as Admin's messages)
-  const _APP_LINE = '📲 App मध्ये उपलब्ध असलेले free tests सोडवा (login नाही): https://play.google.com/store/apps/details?id=com.nkseduorbit.student';
+  const _APP_LINE_MR = '📲 App मध्ये उपलब्ध असलेले free tests सोडवा (login नाही): https://play.google.com/store/apps/details?id=com.nkseduorbit.student';
+  const _APP_LINE_EN = '📲 Solve the free tests in the app (no login): https://play.google.com/store/apps/details?id=com.nkseduorbit.student';
+  const _appLine = () => T(_APP_LINE_MR, _APP_LINE_EN);
   function shareParent(ctx) {
     const { quiz, pct, score, max, rank, weak } = ctx;
-    const text = `नमस्कार आई/बाबा 🙏\nमी NKs EduOrbit वर *${_lesson(quiz)}* चा test दिला.\n` +
+    const text = _en()
+      ? `Hello Mom/Dad 🙏\nI took the *${_lesson(quiz)}* test on NKs EduOrbit.\n` +
+        `📊 Marks: *${score}/${max} (${pct}%)*\n` +
+        (rank?.rank ? `🏆 Rank among ${rank.total} students: *#${rank.rank}*\n` : '') +
+        (weak?.length ? `📌 Need more practice: questions ${weak.join(', ')}\n` : '') +
+        _offerLine(_lastInfo) + `All my chapters' tests, notes and the weekly report are here 👇\n${_payUrl()}\n${_appLine()}`
+      : `नमस्कार आई/बाबा 🙏\nमी NKs EduOrbit वर *${_lesson(quiz)}* चा test दिला.\n` +
       `📊 गुण: *${score}/${max} (${pct}%)*\n` +
       (rank?.rank ? `🏆 ${rank.total} students मध्ये क्रमांक: *#${rank.rank}*\n` : '') +
       (weak?.length ? `📌 अजून सराव हवा: प्रश्न ${weak.join(', ')}\n` : '') +
-      _offerLine(_lastInfo) + `माझे सगळे chapters चे tests, notes आणि weekly report इथे 👇\n${_payUrl()}\n${_APP_LINE}`;
+      _offerLine(_lastInfo) + `माझे सगळे chapters चे tests, notes आणि weekly report इथे 👇\n${_payUrl()}\n${_appLine()}`;
     _wa(text);
     API.guestEvent('shared_parent');
   }
@@ -895,9 +939,13 @@ const GUEST = (() => {
     const avg = scores.length ? Math.round(scores.reduce((s, x) => s + (x.best || 0), 0) / scores.length) : 0;
     const yearly = info?.prices?.yearly || 0, monthly = info?.prices?.monthly || 0;
     const perDay = yearly ? Math.max(1, Math.round(yearly / 365)) : monthly ? Math.max(1, Math.round(monthly / 30)) : 0;
-    const text = `आई/बाबा, मला NKs EduOrbit वर *${_state.batch || ''}* चे सगळे tests सोडवायचे आहेत 📚\n` +
+    const text = _en()
+      ? `Mom/Dad, I want to solve all the *${_state.batch || ''}* tests on NKs EduOrbit 📚\n` +
+        (scores.length ? `So far I took ${scores.length} tests, average ${avg}%.\n` : '') +
+        (perDay ? `Only ₹${perDay} a day. ` : '') + _offerLine(info) + `See here 👇\n${_payUrl()}\n${_appLine()}`
+      : `आई/बाबा, मला NKs EduOrbit वर *${_state.batch || ''}* चे सगळे tests सोडवायचे आहेत 📚\n` +
       (scores.length ? `आत्तापर्यंत मी ${scores.length} tests दिले, सरासरी ${avg}%.\n` : '') +
-      (perDay ? `दिवसाला फक्त ₹${perDay}. ` : '') + _offerLine(info) + `इथे बघा 👇\n${_payUrl()}\n${_APP_LINE}`;
+      (perDay ? `दिवसाला फक्त ₹${perDay}. ` : '') + _offerLine(info) + `इथे बघा 👇\n${_payUrl()}\n${_appLine()}`;
     _wa(text);
     API.guestEvent('shared_parent');
   }
@@ -926,7 +974,7 @@ const GUEST = (() => {
     const x = 90, y = 200, w = W - 180, h = 900, r = 60;
     g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.fill();
     g.fillStyle = '#6b6690'; g.font = font(700, 46);
-    g.fillText((_state.name || 'मी') + ' चा Result', W / 2, 300);
+    g.fillText(_en() ? (_state.name ? _state.name + "'s result" : 'My result') : (_state.name || 'मी') + ' चा Result', W / 2, 300);
     g.fillStyle = '#1b1340'; g.font = font(700, 44);
     g.fillText(_lesson(ctx.quiz).slice(0, 34), W / 2, 370);
     // ring
@@ -936,13 +984,13 @@ const GUEST = (() => {
     rg.addColorStop(0, '#ff7a18'); rg.addColorStop(.5, '#ff3d77'); rg.addColorStop(1, '#7b2ff7');
     g.strokeStyle = rg; g.lineCap = 'round'; g.beginPath(); g.arc(cx, cy, R, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.max(.01, ctx.pct / 100)); g.stroke();
     g.fillStyle = '#1b1340'; g.font = font(800, 150); g.fillText(`${ctx.pct}%`, cx, cy + 50);
-    g.fillStyle = '#6b6690'; g.font = font(700, 48); g.fillText(`${ctx.score} / ${ctx.max} गुण`, cx, cy + 120);
+    g.fillStyle = '#6b6690'; g.font = font(700, 48); g.fillText(`${ctx.score} / ${ctx.max} ${T('गुण', 'marks')}`, cx, cy + 120);
     g.fillStyle = '#7a4b00'; g.font = font(800, 50);
-    g.fillText(ctx.rank?.rank && ctx.rank.total > 1 ? `🏆 ${ctx.rank.total} students मध्ये #${ctx.rank.rank}` : ctx.pct >= 75 ? '🔥 खूप छान!' : '💪 सराव चालू!', W / 2, 960);
+    g.fillText(ctx.rank?.rank && ctx.rank.total > 1 ? T(`🏆 ${ctx.rank.total} students मध्ये #${ctx.rank.rank}`, `🏆 #${ctx.rank.rank} of ${ctx.rank.total} students`) : ctx.pct >= 75 ? T('🔥 खूप छान!', '🔥 Very good!') : T('💪 सराव चालू!', '💪 Practice on!'), W / 2, 960);
     g.fillStyle = '#ff3d77'; g.font = font(800, 54);
-    g.fillText('तू मला मागे टाकू शकतोस? 😎', W / 2, 1050);
+    g.fillText(T('तू मला मागे टाकू शकतोस? 😎', 'Can you beat me? 😎'), W / 2, 1050);
     g.fillStyle = '#fff'; g.font = font(800, 52);
-    g.fillText('Free test द्या — login नाही', W / 2, 1200);
+    g.fillText(T('Free test द्या — login नाही', 'Take the free test — no login'), W / 2, 1200);
     g.font = font(700, 40); g.fillText('nkseduorbit.in', W / 2, 1270);
     return cv;
   }
@@ -952,7 +1000,7 @@ const GUEST = (() => {
     const cv = _resultCanvas(ctx);
     const blob = await new Promise(r => cv.toBlob(r, 'image/png'));
     if (!blob) throw new Error('no image');
-    const text = `🎉 ${_lesson(ctx.quiz)} मध्ये ${ctx.pct}%! तू पण करून बघ 👉 ${_friendLink(ctx.quiz, ctx.pct)}`;
+    const text = T(`🎉 ${_lesson(ctx.quiz)} मध्ये ${ctx.pct}%! तू पण करून बघ 👉 ${_friendLink(ctx.quiz, ctx.pct)}`, `🎉 ${ctx.pct}% in ${_lesson(ctx.quiz)}! You try it too 👉 ${_friendLink(ctx.quiz, ctx.pct)}`);
     API.guestEvent('shared_friend');
     if (!_isNative()) {
       const file = new File([blob], 'nks-result.png', { type: 'image/png' });
@@ -961,7 +1009,7 @@ const GUEST = (() => {
       }
     }
     await window.FILE_EXPORT?.saveAndShare(blob, 'nks-result.png');
-    if (!_isNative()) _toast('📸 Photo save झाला — WhatsApp Status ला टाका', 'success');
+    if (!_isNative()) _toast(T('📸 Photo save झाला — WhatsApp Status ला टाका', '📸 Photo saved — put it on your WhatsApp Status'), 'success');
   }
 
   // ── Phone Number Hint (app only): the SIM's number in one tap ───────
@@ -994,31 +1042,37 @@ const GUEST = (() => {
     if (_state.has_parent_mobile) return true;
     if (typeof why === 'object' || why === undefined) why = 'analysis';
     const bot = await _bot(), dt = _engineClass(), nm = _state.name ? ', ' + _esc(_state.name) : '';
-    const TXT = {
+    const TXT = (_en() ? {
+      result: [dt ? `Well done${nm}! 🎉${score ? ' ' + _esc(score) : ''}` : `Good${nm}! 🎉 Let us send the result to your parents`, 'We send your result and tomorrow\'s test to Mom/Dad on WhatsApp. Asked only once.'],
+      next: ['▶ Open the next test', 'Give a parent\'s WhatsApp number: we send them the result, and the next tests open.'],
+      lesson: ['📘 Open the next lessons', 'Give a parent\'s WhatsApp number: the next lessons open.'],
+      locked: ['🔓 Next lessons / tests', 'Give a parent\'s WhatsApp number: all the options and prices are shown.'],
+      analysis: ['📊 The solution of every question', 'Give a parent\'s WhatsApp number: the solutions open at once.'],
+    } : {
       result: [dt ? `शाब्बास${nm}! 🎉${score ? ' ' + _esc(score) : ''}` : `छान${nm}! 🎉 निकाल पालकांना पाठवू`, 'तुझा निकाल आणि उद्याचा test आई-बाबांना WhatsApp वर पाठवू. एकदाच विचारतो.'],
       next: ['▶ पुढचा test उघडा', 'पालकांचा WhatsApp नंबर दे: निकाल त्यांना पाठवू, आणि पुढचे tests उघडतील.'],
       lesson: ['📘 पुढचे धडे उघडा', 'पालकांचा WhatsApp नंबर दे: पुढचे धडे उघडतील.'],
       locked: ['🔓 पुढचे धडे / tests', 'पालकांचा WhatsApp नंबर दे: सगळे पर्याय आणि किंमत दिसेल.'],
       analysis: ['📊 प्रत्येक प्रश्नाची उकल', 'पालकांचा WhatsApp नंबर दे: उकल लगेच उघडेल.'],
-    }[why] || ['📱 पालकांचा नंबर', ''];
+    })[why] || [T('📱 पालकांचा नंबर', '📱 Parent\'s number'), ''];
     return new Promise(resolve => {
       const canPick = 'contacts' in navigator && 'select' in (navigator.contacts || {});
       const el = _layer('gx-dim', `
         <div class="gx-card">
-          ${canLater ? '' : '<button type="button" class="gx-close" aria-label="बंद करा">✕</button>'}
+          ${canLater ? '' : `<button type="button" class="gx-close" aria-label="${T('बंद करा', 'Close')}">✕</button>`}
           <div class="gx-logo" aria-hidden="true">${dt ? '🤖' : why === 'result' ? '🎉' : '📲'}</div>
           <h2 class="gx-title">${TXT[0]}</h2>
           <p class="gx-sub">${TXT[1]}</p>
-          ${_state.name ? '' : `<label class="gx-field"><span>विद्यार्थ्याचं नाव</span>
-            <input class="gx-input" id="gx-name" maxlength="30" autocomplete="given-name" placeholder="उदा. राहुल" /></label>`}
-          <label class="gx-field"><span>पालकांचा WhatsApp नंबर</span>
+          ${_state.name ? '' : `<label class="gx-field"><span>${T('विद्यार्थ्याचं नाव', 'Student\'s name')}</span>
+            <input class="gx-input" id="gx-name" maxlength="30" autocomplete="given-name" placeholder="${T('उदा. राहुल', 'e.g. Rahul')}" /></label>`}
+          <label class="gx-field"><span>${T('पालकांचा WhatsApp नंबर', 'Parent\'s WhatsApp number')}</span>
             <input class="gx-input" id="gx-mob" type="tel" inputmode="tel" autocomplete="tel" placeholder="98XXXXXXXX" maxlength="16" /></label>
-          ${canPick ? '<button type="button" class="gx-btn gx-ghost" id="gx-pick">📇 Contacts मधून निवडा</button>' : ''}
-          <label class="gx-check"><input type="checkbox" id="gx-ok" checked /> <span>NKs EduOrbit कडून result व अभ्यासाबद्दल संपर्कास पालकांची संमती आहे</span></label>
+          ${canPick ? `<button type="button" class="gx-btn gx-ghost" id="gx-pick">${T('📇 Contacts मधून निवडा', '📇 Pick from contacts')}</button>` : ''}
+          <label class="gx-check"><input type="checkbox" id="gx-ok" checked /> <span>${T('NKs EduOrbit कडून result व अभ्यासाबद्दल संपर्कास पालकांची संमती आहे', 'The parent agrees that NKs EduOrbit may contact them about the result and studies')}</span></label>
           <p class="gx-msg" id="gx-msg" role="alert"></p>
-          <button type="button" class="gx-btn gx-big gx-shine" id="gx-save">✅ पुढे</button>
-          ${bot ? '<button type="button" class="gx-btn gx-ghost" id="gx-wa-bot">📩 WhatsApp वरून नंबर द्या</button>' : ''}
-          ${canLater ? '<button type="button" class="gx-link" id="gx-later">नंतर</button>' : ''}
+          <button type="button" class="gx-btn gx-big gx-shine" id="gx-save">${T('✅ पुढे', '✅ Next')}</button>
+          ${bot ? `<button type="button" class="gx-btn gx-ghost" id="gx-wa-bot">${T('📩 WhatsApp वरून नंबर द्या', '📩 Give the number via WhatsApp')}</button>` : ''}
+          ${canLater ? `<button type="button" class="gx-link" id="gx-later">${T('नंतर', 'Later')}</button>` : ''}
         </div>`);
       const $e = s => el.querySelector(s), mob = $e('#gx-mob'), name = $e('#gx-name'), msg = $e('#gx-msg');
       if (_state.mob_try) mob.value = _state.mob_try;
@@ -1035,9 +1089,9 @@ const GUEST = (() => {
       });
       $e('#gx-save').onclick = async () => {
         const n = name ? name.value.trim() : _state.name, m = mob.value.replace(/\D/g, '').slice(-10);
-        if (name && n.length < 2) { msg.textContent = 'विद्यार्थ्याचं नाव लिहा'; bad(name); return; }
-        if (!/^[6-9]\d{9}$/.test(m)) { msg.textContent = 'पालकांचा 10 अंकी mobile नंबर लिहा'; bad(mob); return; }
-        if (!$e('#gx-ok').checked) { msg.textContent = 'पालकांच्या संमतीवर ✓ करा'; return; }
+        if (name && n.length < 2) { msg.textContent = T('विद्यार्थ्याचं नाव लिहा', 'Write the student\'s name'); bad(name); return; }
+        if (!/^[6-9]\d{9}$/.test(m)) { msg.textContent = T('पालकांचा 10 अंकी mobile नंबर लिहा', 'Write a parent\'s 10-digit mobile number'); bad(mob); return; }
+        if (!$e('#gx-ok').checked) { msg.textContent = T('पालकांच्या संमतीवर ✓ करा', 'Tick ✓ the parent\'s consent'); return; }
         $e('#gx-save').disabled = true; msg.style.color = ''; msg.textContent = '⏳ …';
         if (name && n !== _state.name) {
           try { await API.startGuestSession({ name: n }); } catch { /* the name still lives on the phone */ }
@@ -1051,7 +1105,7 @@ const GUEST = (() => {
           // no internet / server asleep: never trap the child behind it — asked again later, already filled in
           if (!navigator.onLine || /fetch|network|timeout|failed/i.test(String(err?.message || ''))) { await _saveState({ mob_try: m }).catch(() => {}); done(true); return; }
           $e('#gx-save').disabled = false;
-          msg.textContent = err?.message || 'योग्य 10 अंकी नंबर द्या';
+          msg.textContent = _errMsg(err, T('योग्य 10 अंकी नंबर द्या', 'Give a correct 10-digit number'));
           bad(mob);
         }
       };
@@ -1117,7 +1171,7 @@ const GUEST = (() => {
       const prep = _prepScreen('धडा');
       for (let i = 0; i < 15 && !lessons.length; i++) { await new Promise(r => setTimeout(r, 2000)); lessons = await _freeLessons(); }
       prep.done();
-      if (!lessons.length) { _toast('या class चे free धडे अजून ठेवलेले नाहीत', 'info'); return; }
+      if (!lessons.length) { _toast(T('या class चे free धडे अजून ठेवलेले नाहीत', 'This class has no free lessons yet'), 'info'); return; }
     }
     const seen = _state.lessons || {};
     const next = lessons.find(l => !seen[_lessonKey(l.subject, l.chapter)]) || lessons[0];
@@ -1139,7 +1193,7 @@ const GUEST = (() => {
     if (!bot) return;
     const el = _layer('gx-dim gx-botpush', `
       <div class="gx-card">
-        <button type="button" class="gx-close" aria-label="बंद करा">✕</button>
+        <button type="button" class="gx-close" aria-label="${T('बंद करा', 'Close')}">✕</button>
         <div class="gx-logo" aria-hidden="true">🔔</div>
         <p class="gx-sub" style="font-weight:700">${_esc(data.body || data.text || '')}</p>
         ${wa.map((b, i) => `<button type="button" class="gx-btn ${i ? 'gx-ghost' : 'gx-big gx-wa'}" data-k="${_esc(b.id.slice(5))}">${_esc(b.label || '💬 WhatsApp')}</button>`).join('')}
@@ -1174,14 +1228,15 @@ const GUEST = (() => {
     if (document.querySelector('.gx-layer.gx-nextday')) return;
     const bot = await _bot();
     const L = (await _kind()) === 'regular';
+    const E = _en(), w1 = L ? (E ? 'lesson' : 'धडा') : 'test';
     const el = _layer('gx-dim gx-nextday', `
       <div class="gx-card">
-        <button type="button" class="gx-close" id="gx-x" aria-label="बंद करा">✕</button>
-        <h2 class="gx-title">✅ आजचा free ${L ? 'धडा' : 'test'} <span class="gx-grad-text">झाला!</span></h2>
-        <p class="gx-sub">पुढचा ${L ? 'धडा' : 'test'} उद्या.${bot ? ` WhatsApp वर <b>TEST</b> पाठवा — रोज 1 ${L ? 'धडा' : 'test'} तिथे येईल.` : ''}</p>
-        ${bot ? `<button type="button" class="gx-btn gx-big gx-wa" id="gx-n-wa">📩 WhatsApp वर रोज 1 free ${L ? 'धडा' : 'test'} — TEST पाठवा</button>` : ''}
-        ${_isNative() ? '' : `<a class="gx-btn gx-ghost" id="gx-n-app" href="${PLAY}" target="_blank" rel="noopener">📲 App मध्ये उपलब्ध असलेले सगळे free ${L ? 'धडे' : 'tests'}</a>`}
-        <button type="button" class="gx-link" id="gx-n-all">🔓 सगळे tests आत्ताच उघडा</button>
+        <button type="button" class="gx-close" id="gx-x" aria-label="${T('बंद करा', 'Close')}">✕</button>
+        <h2 class="gx-title">${E ? `✅ Today's free ${w1} <span class="gx-grad-text">is done!</span>` : `✅ आजचा free ${w1} <span class="gx-grad-text">झाला!</span>`}</h2>
+        <p class="gx-sub">${E ? `The next ${w1} tomorrow.${bot ? ` Send <b>TEST</b> on WhatsApp — 1 ${w1} a day comes there.` : ''}` : `पुढचा ${w1} उद्या.${bot ? ` WhatsApp वर <b>TEST</b> पाठवा — रोज 1 ${w1} तिथे येईल.` : ''}`}</p>
+        ${bot ? `<button type="button" class="gx-btn gx-big gx-wa" id="gx-n-wa">${E ? `📩 1 free ${w1} a day on WhatsApp — send TEST` : `📩 WhatsApp वर रोज 1 free ${w1} — TEST पाठवा`}</button>` : ''}
+        ${_isNative() ? '' : `<a class="gx-btn gx-ghost" id="gx-n-app" href="${PLAY}" target="_blank" rel="noopener">${E ? `📲 All the free ${L ? 'lessons' : 'tests'} in the app` : `📲 App मध्ये उपलब्ध असलेले सगळे free ${L ? 'धडे' : 'tests'}`}</a>`}
+        <button type="button" class="gx-link" id="gx-n-all">${T('🔓 सगळे tests आत्ताच उघडा', '🔓 Open all tests now')}</button>
       </div>`);
     API.guestEvent('offer_seen');
     el.querySelector('#gx-x').onclick = () => _close(el);
@@ -1191,12 +1246,14 @@ const GUEST = (() => {
 
   // ⏳ "your test is getting ready" while the class's tests come down (a waking server can take half a minute)
   function _prepScreen(what = 'test') {
-    const lines = what === 'धडा' ? ['Notes उघडत आहे…', 'स्वाध्याय उत्तरं तयार…', 'जवळजवळ झालं…'] : ['प्रश्न निवडत आहे…', 'उत्तरं तपासायची तयारी…', 'जवळजवळ झालं…'];
+    const lines = _en()
+      ? (what === 'धडा' ? ['Opening the notes…', 'Exercise answers ready…', 'Almost done…'] : ['Choosing the questions…', 'Getting the answer check ready…', 'Almost done…'])
+      : what === 'धडा' ? ['Notes उघडत आहे…', 'स्वाध्याय उत्तरं तयार…', 'जवळजवळ झालं…'] : ['प्रश्न निवडत आहे…', 'उत्तरं तपासायची तयारी…', 'जवळजवळ झालं…'];
     const el = _layer('gx-hero gx-prep', `
       <div class="gx-card gx-glass">
         <div class="gx-prep-icon" aria-hidden="true">📝</div>
-        <h2 class="gx-title">तुमचा ${what === 'धडा' ? 'free धडा' : 'test'} <span class="gx-grad-text">तयार होत आहे</span></h2>
-        <p class="gx-sub">लगेच मिळेल 🙂</p>
+        <h2 class="gx-title">${_en() ? `Your ${what === 'धडा' ? 'free lesson' : 'test'} <span class="gx-grad-text">is getting ready</span>` : `तुमचा ${what === 'धडा' ? 'free धडा' : 'test'} <span class="gx-grad-text">तयार होत आहे</span>`}</h2>
+        <p class="gx-sub">${T('लगेच मिळेल 🙂', 'Just a moment 🙂')}</p>
         <div class="gx-prep-bar" aria-hidden="true"><i></i></div>
         <p class="gx-sub gx-prep-line" id="gx-prep-line">${lines[0]}</p>
         <p class="gx-msg" id="gx-msg" role="alert"></p>
@@ -1212,7 +1269,7 @@ const GUEST = (() => {
       const prep = _prepScreen();
       for (let i = 0; !tests.length && i < 20; i++) { await new Promise(r => setTimeout(r, 2000)); tests = await _freeTests(); }
       prep.done();
-      if (!tests.length) { _toast('Internet हळू आहे — थोड्या वेळाने "▶ सुरू करा" दाबा', 'error'); window.APP?.showScreen?.('home'); window.APP?.loadHome?.(); return; }
+      if (!tests.length) { _toast(T('Internet हळू आहे — थोड्या वेळाने "▶ सुरू करा" दाबा', 'The internet is slow — tap "▶ Start" in a little while'), 'error'); window.APP?.showScreen?.('home'); window.APP?.loadHome?.(); return; }
     }
     const done = _state.scores || {};
     const next = tests.find(q => !done[q.quiz_id]);
@@ -1229,13 +1286,14 @@ const GUEST = (() => {
       const e = await API.fetchNextExam(_state.batch || '');
       if (!e) return '';
       const days = Math.max(0, Math.ceil((new Date(e.date).setHours(0, 0, 0, 0) - new Date().setHours(0, 0, 0, 0)) / 864e5));
-      return `📅 ${_esc(e.title)}: ${days ? `<b>${days} दिवस</b> बाकी` : '<b>आज!</b>'}`;
+      return `📅 ${_esc(e.title)}: ${days ? T(`<b>${days} दिवस</b> बाकी`, `<b>${days} days</b> left`) : T('<b>आज!</b>', '<b>Today!</b>')}`;
     } catch { return ''; }
   }
 
   // the class's tests come down in the background after the start: until they are on the phone the
   // guide says "loading" (not "all done") and looks again every few seconds
   let _guideWait = null;
+  const _guideHi = () => (_state.name ? T(`👋 ${_esc(_state.name)}, तुमचा Free अभ्यास`, `👋 ${_esc(_state.name)}, your free study`) : T('👋 नमस्कार! तुमचा Free अभ्यास', '👋 Hello! Your free study'));
   async function renderHomeGuide() {
     const home = $('screen-home');
     if (!home) return;
@@ -1256,8 +1314,8 @@ const GUEST = (() => {
       const strip = document.createElement('div');
       strip.className = 'gx-guide';
       strip.innerHTML = `
-        <div class="gx-guide-hi">${_state.name ? `👋 ${_esc(_state.name)}, तुमचा Free अभ्यास` : '👋 नमस्कार! तुमचा Free अभ्यास'}</div>
-        <div class="gx-guide-next">⏳ Free tests येत आहेत…</div>`;
+        <div class="gx-guide-hi">${_guideHi()}</div>
+        <div class="gx-guide-next">${T('⏳ Free tests येत आहेत…', '⏳ Free tests are coming…')}</div>`;
       _keyBtn(strip);
       home.insertBefore(strip, home.firstElementChild);
       const tries = (renderHomeGuide._tries = (renderHomeGuide._tries || 0) + 1);
@@ -1274,16 +1332,16 @@ const GUEST = (() => {
     const strip = document.createElement('div');
     strip.className = 'gx-guide';
     strip.innerHTML = `
-      <div class="gx-guide-hi">${_state.name ? `👋 ${_esc(_state.name)}, तुमचा Free अभ्यास` : '👋 नमस्कार! तुमचा Free अभ्यास'}</div>
-      <div class="gx-guide-next">${used ? '✅ आजची free test झाली! पुढची उद्या — WhatsApp वर रोज 1, किंवा App मध्ये सगळ्या.' : next ? `पुढचा test: <b>${_esc(_lesson(next))}</b>` : '🎉 सगळे free tests पूर्ण! आता पुढचे chapters उघडा.'}</div>
+      <div class="gx-guide-hi">${_guideHi()}</div>
+      <div class="gx-guide-next">${used ? T('✅ आजची free test झाली! पुढची उद्या — WhatsApp वर रोज 1, किंवा App मध्ये सगळ्या.', '✅ Today\'s free test is done! The next one tomorrow — 1 a day on WhatsApp, or all of them in the app.') : next ? `${T('पुढचा test', 'Next test')}: <b>${_esc(_lesson(next))}</b>` : T('🎉 सगळे free tests पूर्ण! आता पुढचे chapters उघडा.', '🎉 All free tests done! Now open the next chapters.')}</div>
       ${tests.length ? `<div class="gx-guide-progress" aria-label="${doneN}/${tests.length}"><i style="width:${Math.round((doneN / tests.length) * 100)}%"></i></div>` : ''}
       <div class="gx-row">
-        ${used && bot ? '<button type="button" class="gx-btn gx-wa" id="gx-g-wa">📩 WhatsApp वर रोज 1 test</button>' : ''}
-        ${used ? `<a class="gx-btn gx-go" id="gx-g-app" href="${PLAY}" target="_blank" rel="noopener">📲 App मध्ये सगळ्या</a>` : ''}
-        ${next && !used ? '<button type="button" class="gx-btn gx-go" id="gx-next">▶ सुरू करा</button>' : ''}
-        <button type="button" class="gx-btn gx-unlock" id="gx-all">🔓 सगळे उघडा</button>
+        ${used && bot ? `<button type="button" class="gx-btn gx-wa" id="gx-g-wa">${T('📩 WhatsApp वर रोज 1 test', '📩 1 test a day on WhatsApp')}</button>` : ''}
+        ${used ? `<a class="gx-btn gx-go" id="gx-g-app" href="${PLAY}" target="_blank" rel="noopener">${T('📲 App मध्ये सगळ्या', '📲 All in the app')}</a>` : ''}
+        ${next && !used ? `<button type="button" class="gx-btn gx-go" id="gx-next">${T('▶ सुरू करा', '▶ Start')}</button>` : ''}
+        <button type="button" class="gx-btn gx-unlock" id="gx-all">${T('🔓 सगळे उघडा', '🔓 Open all')}</button>
       </div>
-      ${!used && !_isNative() && Object.keys(done).length >= 2 ? '<button type="button" class="gx-link" id="gx-app" style="color:#fff">📱 App मध्ये पुढे चला — tests offline पण चालतात</button>' : ''}`;
+      ${!used && !_isNative() && Object.keys(done).length >= 2 ? `<button type="button" class="gx-link" id="gx-app" style="color:#fff">${T('📱 App मध्ये पुढे चला — tests offline पण चालतात', '📱 Continue in the app — tests work offline too')}</button>` : ''}`;
     _keyBtn(strip);
     home.insertBefore(strip, home.firstElementChild);
     strip.querySelector('#gx-g-wa')?.addEventListener('click', () => _waBot('TEST'));
@@ -1323,15 +1381,15 @@ const GUEST = (() => {
     const strip = document.createElement('div');
     strip.className = 'gx-guide';
     strip.innerHTML = `
-      <div class="gx-guide-hi">${_state.name ? `👋 ${_esc(_state.name)}, तुमचा Free अभ्यास` : '👋 नमस्कार! तुमचा Free अभ्यास'}</div>
-      <div class="gx-guide-next">${!lessons.length ? '⏳ Free धडे येत आहेत…' : used ? '✅ आजचा free धडा झाला! पुढचा उद्या — WhatsApp वर रोज 1, किंवा App मध्ये सगळे.'
-        : next ? `पुढचा धडा: <b>${_esc(next.subject)} — ${_esc(next.chapter)}</b><br><small>📒 Notes · ✍️ स्वाध्याय उत्तरं · 📝 सराव</small>` : '🎉 सगळे free धडे पाहिले! आता पुढचे धडे उघडा.'}</div>
+      <div class="gx-guide-hi">${_guideHi()}</div>
+      <div class="gx-guide-next">${!lessons.length ? T('⏳ Free धडे येत आहेत…', '⏳ Free lessons are coming…') : used ? T('✅ आजचा free धडा झाला! पुढचा उद्या — WhatsApp वर रोज 1, किंवा App मध्ये सगळे.', '✅ Today\'s free lesson is done! The next one tomorrow — 1 a day on WhatsApp, or all of them in the app.')
+        : next ? `${T('पुढचा धडा', 'Next lesson')}: <b>${_esc(next.subject)} — ${_esc(next.chapter)}</b><br><small>${T('📒 Notes · ✍️ स्वाध्याय उत्तरं · 📝 सराव', '📒 Notes · ✍️ Exercise answers · 📝 Practice')}</small>` : T('🎉 सगळे free धडे पाहिले! आता पुढचे धडे उघडा.', '🎉 All free lessons seen! Now open the next lessons.')}</div>
       ${lessons.length ? `<div class="gx-guide-progress" aria-label="${doneN}/${lessons.length}"><i style="width:${Math.round((doneN / lessons.length) * 100)}%"></i></div>` : ''}
       <div class="gx-row">
-        ${used && bot ? '<button type="button" class="gx-btn gx-wa" id="gx-g-wa">📩 WhatsApp वर रोज 1 धडा</button>' : ''}
-        ${used ? `<a class="gx-btn gx-go" id="gx-g-app" href="${PLAY}" target="_blank" rel="noopener">📲 App मध्ये सगळे</a>` : ''}
-        ${next && !used ? '<button type="button" class="gx-btn gx-go" id="gx-next">▶ धडा उघडा</button>' : ''}
-        <button type="button" class="gx-btn gx-unlock" id="gx-all">🔓 सगळे उघडा</button>
+        ${used && bot ? `<button type="button" class="gx-btn gx-wa" id="gx-g-wa">${T('📩 WhatsApp वर रोज 1 धडा', '📩 1 lesson a day on WhatsApp')}</button>` : ''}
+        ${used ? `<a class="gx-btn gx-go" id="gx-g-app" href="${PLAY}" target="_blank" rel="noopener">${T('📲 App मध्ये सगळे', '📲 All in the app')}</a>` : ''}
+        ${next && !used ? `<button type="button" class="gx-btn gx-go" id="gx-next">${T('▶ धडा उघडा', '▶ Open the lesson')}</button>` : ''}
+        <button type="button" class="gx-btn gx-unlock" id="gx-all">${T('🔓 सगळे उघडा', '🔓 Open all')}</button>
       </div>`;
     home.insertBefore(strip, home.firstElementChild);
     strip.querySelector('#gx-g-wa')?.addEventListener('click', () => _waBot('TEST'));
@@ -1377,7 +1435,7 @@ const GUEST = (() => {
   function onSignupRequired() {
     if (!_active || Date.now() - _signupAt < 60_000) return;
     _signupAt = Date.now();
-    _toast('🔒 हे वापरण्यासाठी account लागेल', 'info');
+    _toast(T('🔒 हे वापरण्यासाठी account लागेल', '🔒 You need an account to use this'), 'info');
     showOffer('locked');
   }
 

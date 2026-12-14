@@ -85,6 +85,9 @@ const ENGINE_APP = (() => {
     // the course page's "विषय" heading
     const h = [...document.querySelectorAll('#screen-course .section-label')].find(x => /^(विषय|Subjects)$/.test(x.textContent.trim()));
     if (h) h.textContent = t('विषय', 'Subjects');
+    // Home's share button (English medium: English, owner 2026-12-14)
+    const sh = document.getElementById('home-share-app-btn');
+    if (sh) sh.textContent = t('📤 मित्रांना App Share करा', '📤 Share the app with friends');
   }
 
   document.addEventListener('DOMContentLoaded', () => { setTimeout(refreshProfile, 1500); });

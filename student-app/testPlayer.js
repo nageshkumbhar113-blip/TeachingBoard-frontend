@@ -459,6 +459,9 @@ const TEST_PLAYER = (() => {
   async function _renderQuestion() {
     window.DT_ENGINE?.hush?.();   // owner 2026-12-03: the teacher stops at once when a test opens / Next / Prev
     _stopPerQTimer();
+    // ⚠️ report button: English medium in English (owner 2026-12-14)
+    const rb = $('tp-report');
+    if (rb) { const e = _EN(); rb.textContent = e ? '⚠️ Report a mistake' : '⚠️ चूक कळवा'; rb.setAttribute('aria-label', e ? 'Report a mistake in this question' : 'या प्रश्नात चूक कळवा'); }
     state.answered   = false;
     state.qStartTime = Date.now();
 

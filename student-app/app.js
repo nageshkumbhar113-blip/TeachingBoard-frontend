@@ -1466,15 +1466,17 @@ const APP = (() => {
         if (errEl) { errEl.textContent = msg; errEl.classList.remove('hidden'); }
       };
       if (errEl) errEl.classList.add('hidden');
+      // the form's language: the medium chosen in the picker (मराठी / सेमी → Marathi, English → English)
+      const R = (mr, en) => (window.EXAM_SECTION?.regT ? EXAM_SECTION.regT(mr, en) : en);
 
-      if (!name)        return _showErr('Enter your full name');
-      if (!school_name && (window.EXAM_SECTION?.needsSchool?.(batch) ?? true)) return _showErr('Enter your school name');
-      if (!mobile)       return _showErr('Enter your mobile number');
-      if (!_isValidMobile(mobile)) return _showErr('Enter a valid 10-digit mobile number (starting with 6-9)');
-      if (!batch) { document.getElementById('xs-reg-pick')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); return _showErr(document.getElementById('xs-reg-pick') && window.EXAM_SECTION ? EXAM_SECTION.t('वर 🎒 शालेय / 🎯 स्पर्धा परीक्षा मधून तुमचा course निवडा', 'Choose your course above: 🎒 School / 🎯 Competitive exams') : 'Select your batch / class'); }
-      if (!/^\d{4}$/.test(pin)) return _showErr('PIN must be 4 digits');
-      if (_isWeakPin(pin)) return _showErr('That PIN is too easy to guess (e.g. 0000, 1234). Choose a different PIN');
-      if (!consent) return _showErr('Please tick the consent box to continue');
+      if (!name)        return _showErr(R('तुमचं पूर्ण नाव लिहा', 'Enter your full name'));
+      if (!school_name && (window.EXAM_SECTION?.needsSchool?.(batch) ?? true)) return _showErr(R('तुमच्या शाळेचं नाव लिहा', 'Enter your school name'));
+      if (!mobile)       return _showErr(R('तुमचा mobile नंबर लिहा', 'Enter your mobile number'));
+      if (!_isValidMobile(mobile)) return _showErr(R('योग्य 10 अंकी mobile नंबर लिहा (6-9 ने सुरू होणारा)', 'Enter a valid 10-digit mobile number (starting with 6-9)'));
+      if (!batch) { document.getElementById('xs-reg-pick')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); return _showErr(document.getElementById('xs-reg-pick') && window.EXAM_SECTION ? R('वर 🎒 शालेय / 🎯 स्पर्धा परीक्षा मधून तुमचा course निवडा', 'Choose your course above: 🎒 School / 🎯 Competitive exams') : 'Select your batch / class'); }
+      if (!/^\d{4}$/.test(pin)) return _showErr(R('PIN 4 अंकी हवा', 'PIN must be 4 digits'));
+      if (_isWeakPin(pin)) return _showErr(R('हा PIN खूप सोपा आहे (उदा. 0000, 1234) — दुसरा PIN ठेवा', 'That PIN is too easy to guess (e.g. 0000, 1234). Choose a different PIN'));
+      if (!consent) return _showErr(R('पुढे जाण्यासाठी संमतीवर ✓ करा', 'Please tick the consent box to continue'));
 
       submitBtn.disabled = true;
       try {
@@ -1490,8 +1492,11 @@ const APP = (() => {
         const pinEl = document.getElementById('reg-success-pin');
         if (pinEl) pinEl.textContent = pin;
         const detailEl = document.getElementById('reg-success-detail');
-        if (detailEl) {
-          detailEl.textContent = 'Keep both safe. You need them to log in. Your first chapter is free right now!' +
+        if (window.EXAM_SECTION?.applyRegDone) {
+          // the course's language and its free days (exam courses 2, school courses 5 — server contentAccess.freeUntil)
+          EXAM_SECTION.applyRegDone(batch, res?.teacher_linked ? (res.teacher_name || '') : undefined);
+        } else if (detailEl) {
+          detailEl.textContent = 'Keep both safe. You need them to log in. Everything is free for 5 days from now!' +
             (res?.teacher_linked ? ` You are linked to ${res.teacher_name || 'your teacher'}.` : '');
         }
 
@@ -1507,15 +1512,15 @@ const APP = (() => {
             return;
           }
           pinIn?.focus();
-          toast('Now enter your PIN to log in', 'info');
+          toast(R('आता login साठी PIN टाका', 'Now enter your PIN to log in'), 'info');
         };
 
         document.getElementById('reg-start-free')?.addEventListener('click', () => _goLogin(true), { once: true });
 
         document.getElementById('reg-copy-code')?.addEventListener('click', () => {
           navigator.clipboard?.writeText(`Code: ${code}\nPIN: ${pin}`)
-            .then(() => toast('Copied', 'success'))
-            .catch(() => toast('Could not copy', 'error'));
+            .then(() => toast(R('Copy झालं', 'Copied'), 'success'))
+            .catch(() => toast(R('Copy करता आलं नाही', 'Could not copy'), 'error'));
         }, { once: true });
 
         document.getElementById('reg-choose-plan')?.addEventListener('click', () => {
@@ -1529,7 +1534,8 @@ const APP = (() => {
         regCard?.classList.add('hidden');
         codeCard?.classList.remove('hidden');
       } catch (err) {
-        _showErr(err?.message || 'Registration failed. Please try again');
+        const m = String(err?.message || '');
+        _showErr(m && !(window.EXAM_SECTION?.regLang?.() === 'en' && /[\u0900-\u097F]/.test(m)) ? m : R('नोंदणी झाली नाही. पुन्हा प्रयत्न करा', 'Registration failed. Please try again'));
       } finally {
         submitBtn.disabled = false;
       }
@@ -2519,11 +2525,12 @@ const APP = (() => {
     // Real correction: the app itself is paid (subscription after a free
     // trial, see get-app.html's own accurate "Free Trial" framing) — the
     // share text must never claim the study content is free.
-    const text = '📚 Nks EduOrbit — अभ्यासाचं Smart App! Notes, Exercises, Tests सगळं एका ठिकाणी.';
+    const en = !!window.ENGINE_APP?.isEnglish?.();   // English medium: English (owner 2026-12-14)
+    const text = en ? '📚 Nks EduOrbit — the smart study app! Notes, exercises and tests, all in one place.' : '📚 Nks EduOrbit — अभ्यासाचं Smart App! Notes, Exercises, Tests सगळं एका ठिकाणी.';
     try {
       const Share = window.Capacitor?.Plugins?.Share;
       if (Share) {
-        await Share.share({ title: 'Nks EduOrbit', text, url: APP_SHARE_URL, dialogTitle: 'Share करा' });
+        await Share.share({ title: 'Nks EduOrbit', text, url: APP_SHARE_URL, dialogTitle: en ? 'Share' : 'Share करा' });
         return;
       }
       if (navigator.share) {
@@ -2533,7 +2540,7 @@ const APP = (() => {
       // No native share available (e.g. testing in a desktop browser) —
       // fall back to copying the message + link.
       await navigator.clipboard?.writeText(`${text}\n${APP_SHARE_URL}`);
-      toast('Link copy झाली — कुठेही paste करा', 'success');
+      toast(en ? 'Link copied — paste it anywhere' : 'Link copy झाली — कुठेही paste करा', 'success');
     } catch (err) {
       // Student just closed the share sheet without picking anything —
       // not a real failure, no error toast for it.
@@ -2938,7 +2945,7 @@ const APP = (() => {
       UI.renderChapterHub({
         chapter,
         exam: window.COURSE_CARD?.kindOf?.({ name: batchName }) === 'exam',
-        engineNotes: (() => { const k = window.ENGINE_APP?.keyOf?.(batchName) || ''; return !!k && (/^tet/.test(k) || !!window.ENGINE?.notes?.list?.(API.engineExamOf?.(k), /^aissee/.test(k) && /-en$/.test(k) ? 'en' : 'mr')?.some(s => s.lessons.some(l => l.has))); })(),
+        engineNotes: (() => { const k = window.ENGINE_APP?.keyOf?.(batchName) || ''; const has = lang => !!window.ENGINE?.notes?.list?.(API.engineExamOf?.(k), lang)?.some(s => s.lessons.some(l => l.has)); return !!k && (/^tet/.test(k) || (/-en$/.test(k) && has('en')) || has('mr')); })(),   // any course whose exam has notes in the pack (a new course needs no app update)
         onTest: () => {
           showScreen('test-list');
           const titleEl = $('test-list-title');

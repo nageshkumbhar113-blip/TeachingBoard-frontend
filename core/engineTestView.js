@@ -11,6 +11,15 @@ const ENGINE_TEST_VIEW = (() => {
   'use strict';
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const MEDIA = [['mr', 'मराठी'], ['mrd', 'मराठी (अंक १२३)'], ['en', 'English'], ['semi', 'सेमी इंग्रजी']];
+  // the school exams the engine pack carries (a new course's exam shows up with a new pack, no app update);
+  // TET papers are for adults and stay out of this school view
+  const EXAM_NAME = { 4: '4थी शिष्यवृत्ती', 7: '7वी शिष्यवृत्ती', aissee6: 'सैनिक स्कूल AISSEE 6वी' };
+  const examOpts = E => {
+    const all = (E.catalog?.() || []).map(c => String(c.exam)).filter(x => !/^tet/.test(x));
+    const list = all.length ? all : ['4', '7'];
+    const nm = x => { const n = E.profile?.(x)?.name; return typeof n === 'string' ? n : n?.mr || n?.en || ''; };
+    return list.map(x => [x, EXAM_NAME[x] || nm(x) || x]);
+  };
   const CSS = `
   .etv{position:fixed;inset:0;z-index:1200;background:var(--bg,#f6f8fa);color:var(--text,#111);display:flex;flex-direction:column;font-family:inherit}
   .etv-top{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--border,#d0d7de);background:var(--bg2,#fff)}
@@ -76,7 +85,7 @@ const ENGINE_TEST_VIEW = (() => {
       ${st.admin ? `<div class="etv-sw"><span>शिक्षकांना Test 1–4 दाखवा:</span><button type="button" class="etv-b${st.cfg.teacher_tests ? ' on' : ''}" data-sw="1">चालू</button><button type="button" class="etv-b${st.cfg.teacher_tests ? '' : ' on'}" data-sw="0">बंद</button></div>` + ['4', '7'].map(ex => { const p = st.cfg.practice?.[ex] || { on: false, per_day: 1 }; return `<div class="etv-sw"><span>📄 ${ex === '4' ? '4थी' : '7वी'} रोजचा सराव पेपर (Digital Teacher):</span><button type="button" class="etv-b${p.on ? ' on' : ''}" data-pr="${ex}" data-on="1">चालू</button><button type="button" class="etv-b${p.on ? '' : ' on'}" data-pr="${ex}" data-on="0">बंद</button><label>दिवसाला <select data-prn="${ex}">${[1, 2, 3, 4, 5, 6, 8, 10].map(n => `<option${n === p.per_day ? ' selected' : ''}>${n}</option>`).join('')}</select> पेपर</label></div>`; }).join('') + `` : '<p class="etv-note">तुमच्या विद्यार्थ्यांना Digital Teacher मध्ये हेच प्रश्न मिळतात — यावर तुमचा video बनवू शकता.</p>'}
       ${st.admin ? '<div class="etv-sw" id="etv-courses" style="display:block"></div><div class="etv-sw" id="etv-maha" style="display:block"></div>' : ''}
       <div class="etv-row">
-        <select data-k="exam" aria-label="इयत्ता">${opt('4', '4थी शिष्यवृत्ती', st.exam)}${opt('7', '7वी शिष्यवृत्ती', st.exam)}${E.profile?.('aissee6') ? opt('aissee6', 'सैनिक स्कूल AISSEE 6वी', st.exam) : ''}</select>
+        <select data-k="exam" aria-label="इयत्ता">${examOpts(E).map(([v, t]) => opt(v, t, st.exam)).join('')}</select>
         <select data-k="lang" aria-label="माध्यम">${MEDIA.map(([v, t]) => opt(v, t, st.lang)).join('')}</select>
       </div>
       <div class="etv-row">

@@ -289,8 +289,10 @@ const EXAM_SECTION = (() => {
         if (![...sel.options].some(x => x.value === b.name)) sel.insertAdjacentHTML('beforeend', `<option value="${esc(b.name)}">${esc(b.name)}</option>`);
         sel.value = b.name; sel.dispatchEvent(new Event('change', { bubbles: true }));
         document.getElementById('reg-error-msg')?.classList.add('hidden');
+        applyRegLang();
       },
     });
+    applyRegLang();
     return true;
   }
   // 🎁 Free tests → 🎯 an exam course: the registration opens next with it chosen (the free part is for school children)
@@ -301,9 +303,6 @@ const EXAM_SECTION = (() => {
   function takeOpenReg() { const x = ls.get(OPENREG) === '1'; if (x) ls.set(OPENREG, ''); return x; }
 
   // ── 2. the login / registration screen follows the section ──
-  const _orig = {};
-  function keep(el, k, v) { if (!el) return; const id = el.id + '|' + k; if (!(id in _orig)) _orig[id] = v; }
-  function setText(el, mr, en, exam) { if (!el) return; keep(el, 'text', el.innerHTML); el.innerHTML = exam ? t(mr, en) : _orig[el.id + '|text']; }
   function applyOnboarding() {
     const exam = isExam(), $ = id => document.getElementById(id);
     css();
@@ -314,17 +313,70 @@ const EXAM_SECTION = (() => {
     const field = id => $(id)?.closest('.onboarding-field');
     field('reg-teacher')?.classList.toggle('hidden', exam);
     field('reg-board')?.classList.toggle('hidden', exam || _regPick);
-    const schoolLbl = document.querySelector('label[for="reg-school"]'), school = $('reg-school');
-    if (schoolLbl) { keep(schoolLbl, 'html', schoolLbl.innerHTML); if (!schoolLbl.id) schoolLbl.id = 'reg-school-label'; schoolLbl.innerHTML = exam ? t('जिल्हा <small style="opacity:.7">(rank list साठी, ऐच्छिक)</small>', 'District <small style="opacity:.7">(for the rank list, optional)</small>') : _orig[schoolLbl.id + '|html'] || schoolLbl.innerHTML; }
-    if (school) { keep(school, 'ph', school.placeholder); school.placeholder = exam ? t('उदा. सातारा', 'e.g. Satara') : _orig['reg-school|ph']; }
-    const consent = $('reg-consent')?.nextElementSibling;
-    if (consent) { if (!consent.id) consent.id = 'reg-consent-text'; setText(consent, 'मी 18 वर्षांचा / वर्षांची किंवा त्याहून मोठा / मोठी आहे आणि app वापराच्या अटी मान्य करतो / करते.', 'I am 18 or older and I accept the terms of using this app.', exam); }
-    const sub = document.querySelector('#reg-card .onboarding-sub');
-    if (sub) { if (!sub.id) sub.id = 'reg-card-sub'; setText(sub, 'तुमची माहिती भरा. लगेच login होईल आणि 2 दिवस सगळे मोफत.', 'Fill in your details. You can log in at once — everything is free for 2 days.', exam); }
+    applyRegLang();
     // the register chooser (student / teacher): an adult registers as a student straight away
     const ch = $('reg-choose-teacher'); if (ch) ch.classList.toggle('hidden', exam);
     // (owner 2026-12-14) the login card has no section bar any more: the section is chosen with the course (Register)
     $('xs-sec-bar')?.remove();
+  }
+  // ── the registration form's own words follow the medium chosen in the picker (owner 2026-12-14): मराठी / सेमी →
+  // Marathi, English → English, never mixed. The chosen course decides; before one is chosen, the picker's medium.
+  // Without the picker (the list could not load) the form stays as it was (English).
+  function regLang() {
+    if (!_regPick) return 'en';
+    const b = document.getElementById('reg-batch')?.value || '';
+    if (b) { const k = window.API?.engineKeyOf?.(b) || ''; if (k) return k.split('-')[1] === 'en' ? 'en' : 'mr'; return /english/i.test(b) && !/semi|सेमी/i.test(b) ? 'en' : 'mr'; }
+    return ls.get(LKEY) === 'en' ? 'en' : 'mr';
+  }
+  const regT = (mr, en) => (regLang() === 'en' ? String(en).replace(/महा-Test/g, 'Maha-Test') : mr);
+  // the free days of a course on registering (server: contentAccess.freeUntil): exam courses 2, every school course 5
+  const freeDaysOf = batch => (isExamBatch(batch) ? 2 : 5);
+  function applyRegLang() {
+    const $ = id => document.getElementById(id), exam = isExam();
+    const R = (mr, en) => regT(mr, en), star = ' <span class="ob-required">*</span>';
+    const lbl = (id, html) => { const l = document.querySelector(`label[for="${id}"]`); if (l) l.innerHTML = html; };
+    const ph = (id, v) => { const x = $(id); if (x) x.placeholder = v; };
+    const tx = (el, v) => { if (el) el.textContent = v; };
+    const bsel = $('reg-batch')?.value || '', days = bsel ? freeDaysOf(bsel) : exam ? 2 : 5;
+    tx(document.querySelector('#reg-card .admit-eyebrow'), R('नवीन नोंदणी', 'NEW ENROLLMENT'));
+    tx(document.querySelector('#reg-card .onboarding-title'), R('विद्यार्थी नोंदणी', 'Student Registration'));
+    const sub = document.querySelector('#reg-card .onboarding-sub');
+    if (sub) { if (!sub.id) sub.id = 'reg-card-sub'; sub.textContent = R(`तुमची माहिती भरा. लगेच login होईल — पहिले ${days} दिवस सगळं मोफत.`, `Fill in your details. You can log in at once — everything is free for the first ${days} days.`); }
+    lbl('reg-name', R('पूर्ण नाव', 'Full name') + star); ph('reg-name', R('उदा. राहुल पाटील', 'e.g. Rahul Patil'));
+    lbl('reg-mobile', R('मोबाईल नंबर', 'Mobile Number') + star); ph('reg-mobile', R('उदा. 9876543210', 'e.g. 9876543210'));
+    const schoolLbl = document.querySelector('label[for="reg-school"]');
+    if (schoolLbl && !schoolLbl.id) schoolLbl.id = 'reg-school-label';
+    if (exam) { lbl('reg-school', R('जिल्हा <small style="opacity:.7">(rank list साठी, ऐच्छिक)</small>', 'District <small style="opacity:.7">(for the rank list, optional)</small>')); ph('reg-school', R('उदा. सातारा', 'e.g. Satara')); }
+    else { lbl('reg-school', R('शाळेचं नाव', 'School name') + star); ph('reg-school', R('उदा. जि.प. शाळा, पुणे', 'e.g. Z.P. School, Pune')); }
+    lbl('reg-board', R('बोर्ड', 'Board')); lbl('reg-medium', R('माध्यम', 'Medium')); lbl('reg-batch', R('तुमचा class', 'Your batch / class') + star);
+    lbl('reg-teacher', R('शिक्षक किंवा मित्राचा code <small style="opacity:.7">(असल्यास)</small>', 'Teacher or friend code <small style="opacity:.7">(if you have one)</small>'));
+    ph('reg-teacher', R('शिक्षकांनी दिलेला code, उदा. ABC123', 'Code given by your teacher, e.g. ABC123'));
+    lbl('reg-pin', R('4 अंकी PIN ठेवा', 'Set a 4-digit PIN') + star); ph('reg-pin', R('4 अंकी PIN', '4-digit PIN'));
+    document.querySelector('#reg-card .pin-toggle-btn')?.setAttribute('aria-label', R('PIN दाखवा', 'Show PIN'));
+    const consent = $('reg-consent')?.nextElementSibling;
+    if (consent) {
+      if (!consent.id) consent.id = 'reg-consent-text';
+      consent.textContent = exam ? R('मी 18 वर्षांचा / वर्षांची किंवा त्याहून मोठा / मोठी आहे आणि app वापराच्या अटी मान्य करतो / करते.', 'I am 18 or older and I accept the terms of using this app.')
+        : R('मी 18 वर्षांवरील आहे किंवा मला पालकांची संमती आहे, आणि app वापराच्या अटी मला मान्य आहेत.', 'I am 18+ or have my parent/guardian\'s consent, and I accept the terms of using this app.');
+    }
+    tx($('reg-submit'), R('नोंदणी करा →', 'Register →'));
+    tx($('reg-back'), R('← Login कडे परत', '← Back to login'));
+  }
+  // the screen after registering (Code + PIN): the course's language, its free days
+  function applyRegDone(batch, teacherName) {
+    const $ = id => document.getElementById(id), R = (mr, en) => regT(mr, en), n = freeDaysOf(batch);
+    const card = $('reg-code-card'); if (!card) return;
+    const tx = (el, v) => { if (el) el.textContent = v; };
+    tx(card.querySelector('.admit-eyebrow'), R('नोंदणी पूर्ण', 'REGISTRATION COMPLETE'));
+    tx(card.querySelector('.onboarding-title'), R('तुमचे login तपशील', 'Your login details'));
+    tx(card.querySelector('.onboarding-sub'), R('हे जपून ठेवा. Login साठी दोन्ही लागतात.', 'Keep these safe. You need both to log in.'));
+    const labels = card.querySelectorAll('.admit-success-label');
+    tx(labels[0], R('विद्यार्थी Code', 'Student Code'));
+    tx($('reg-success-detail'), R(`दोन्ही जपून ठेवा — login साठी लागतात. आत्तापासून ${n} दिवस सगळं मोफत!`, `Keep both safe — you need them to log in. Everything is free for ${n} days from now!`)
+      + (teacherName !== undefined ? R(` तुम्ही ${teacherName || 'तुमच्या शिक्षकां'}शी जोडले गेला आहात.`, ` You are linked to ${teacherName || 'your teacher'}.`) : ''));
+    tx($('reg-copy-code'), R('📋 दोन्ही Copy करा', '📋 Copy both'));
+    tx($('reg-start-free'), R(`🚀 आत्ता सुरू करा (${n} दिवस मोफत)`, `🚀 Start now (${n} days free)`));
+    tx($('reg-choose-plan'), R('💳 पूर्ण plan घ्या', '💳 Get the full plan'));
   }
   // the registration needs a school name — not for an exam course
   const needsSchool = batch => !isExamBatch(batch) && !(isExam() && !batch);
@@ -741,7 +793,7 @@ const EXAM_SECTION = (() => {
   }
 
   return {
-    current, isExam, isExamBatch, isExamStudent, lang, t, filter, setSection, choose, beforeOnboarding, applyOnboarding, needsSchool,
+    current, isExam, isExamBatch, isExamStudent, lang, t, regLang, regT, applyRegLang, applyRegDone, freeDaysOf, filter, setSection, choose, beforeOnboarding, applyOnboarding, needsSchool,
     mountPicker, mountRegPicker, startExamRegistration, takeOpenReg, ensureCss: css,
     tone, parseReferrer, rememberReferrer, referrerCourse, applyReferrerToRegistration, applyChosenToRegistration, chosenCourse, afterLogin,
     schedule, mahaState, mahaLocked, openMaha, onResult, showResult, rankCanvas, shareCard, sendRank, retryPending, results,
