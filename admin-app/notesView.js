@@ -47,9 +47,9 @@
     const id = T.IDS[lessonName] || lessonName, base = T.NOTES[id]; if (!base) return null;
     const n = JSON.parse(JSON.stringify(base));
     n.blocks = n.blocks.map(b => (b.more ? { ...b, blocks: liveTables(T, id, lang) } : b)).filter(b => !(b.more && !b.blocks.length));
-    const pyq = T.PYQ.filter(p => p[0] === id);
+    const ais = /^aissee/.test(String(exam)), pyq = T.PYQ.filter(p => p[0] === id && (!ais || (lang === 'en' ? p[5] : p[2] != null)));   // AISSEE: each medium only its own text
     if (pyq.length) n.blocks.push({ t: 'step', auto: 'pyq', title: '⭐ ' + T.past + (lang === 'en' ? ' with solutions' : ' व उकल'), goal: lang === 'en' ? `${pyq.length} questions` : `${pyq.length} प्रश्न`, min: Math.min(15, Math.ceil(pyq.length / 2)),
-      blocks: [{ t: 'pyqlist', items: pyq.map(p => ({ src: p[1], q: lang === 'en' && p[5] ? p[5].q : p[2], o: lang === 'en' && p[5] ? p[5].o : p[3], k: p[4], steps: (p[6] || []).map(x => pick(x, lang)) })) }] });
+      blocks: [{ t: 'pyqlist', items: pyq.map(p => ({ src: lang === 'en' && p[5] && p[5].src ? p[5].src : p[1], q: lang === 'en' && p[5] ? p[5].q : p[2], o: lang === 'en' && p[5] ? p[5].o : p[3], k: p[4], steps: (p[6] || []).map(x => pick(x, lang)) })) }] });
     let k = 0; n.blocks.forEach(b => { if (b.t === 'step') b.n = ++k; });
     n.id = id; n.lang = base.lang || lang; return n;
   }

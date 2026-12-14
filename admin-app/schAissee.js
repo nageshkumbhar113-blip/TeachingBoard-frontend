@@ -3827,6 +3827,26 @@ ${R.shuffle([S2(x.a, wb), ...three.map(w => S2(w.a, w.b))]).join('; ')}`, S2(x.a
       }
     }
   }
+  // ── J10 (2026-12-14): the paper's own questions (PYQ), verbatim, with the NTA FINAL key — one kind per lesson, `<lesson>_pyq`.
+  // Rows (aisseeData pyq, made by E:\AISSEE PAPERS\Data\pyq\src\pyq-build.cjs): [lesson, src (मराठी), question mr | null,
+  // options mr | null, key 0–3, { q, o, src } English | null, steps ('मराठी|English', own words), meta { y, set, n, sec, med, tr }].
+  // Marathi medium: rows with Marathi text (the paper's, or our translation marked "भाषांतर" with the English under it);
+  // English medium: rows with English text. The paper's options stay in the paper's order (keepOrder). No figure of a paper.
+  const PYQ_ROWS = AD.pyq || [];
+  const pyqOf = (id, en) => PYQ_ROWS.filter(p => p[0] === id && (en ? p[5] : p[2]));
+  function fPyqA(R, id) {
+    const en = S.lang === 'en', list = pyqOf(id, en); if (!list.length) return null;
+    const p = R.pick(list), E = p[5] || {}, q = en ? E.q : p[2], o = en ? E.o : p[3], src = en ? E.src : p[1], k = p[4];
+    const head = en ? `${src} — official answer (NTA final key): (${k + 1}) ${o[k]}` : `${src} — अधिकृत उत्तर (NTA अंतिम उत्तरसूची): (${k + 1}) ${o[k]}`;
+    return { q: `⭐ ${src}
+${q}`, fig: '', sfig: '', keepOrder: true, options: { A: o[0], B: o[1], C: o[2], D: o[3] }, answer: OPT[k], steps: [head, ...(p[6] || []).map(L2)] };
+  }
+  for (const rows of [MARATHI, ENGL, MATHS, INTEL, GK]) for (const row of rows) {
+    const id = row[0]; if (!PYQ_ROWS.some(p => p[0] === id)) continue;
+    const key = `${id}_pyq`; S.T[key] = { name: '⭐ AISSEE चा मूळ प्रश्न (PYQ)', gen: R => fPyqA(R, id) }; S.WEIGHT[key] = 2;
+    if (PYQ_ROWS.some(p => p[0] === id && p[5])) S.EN_TYPES && S.EN_TYPES.add(key);
+    row[5] = `${row[5] || ''} ${key}`;
+  }
   // the paper's order: Section A language, then Maths, Intelligence, GK. Shared subjects need English kinds.
   const SUBJECTS =[['मराठी', MARATHI, 'mr'], ['English', ENGL, 'en'], ['गणित', MATHS, ''], ['बुद्धिमत्ता', INTEL, ''], ['सामान्य ज्ञान', GK, '']];
   const LESSONS = [], GROUP = {}, NAME_EN = { 'सामान्य ज्ञान': 'General Knowledge', 'मराठी': 'Marathi', 'English': 'English', 'गणित': 'Mathematics', 'बुद्धिमत्ता': 'Intelligence' };

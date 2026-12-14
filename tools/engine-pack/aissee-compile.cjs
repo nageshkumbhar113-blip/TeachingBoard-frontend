@@ -15,6 +15,17 @@ jsonDir(`${BASE}/Notes/C6`, D.notes); jsonDir(`${BASE}/Notes/C6_en`, D.notes_en)
 const tsv = dir => (fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => f.endsWith('.tsv')).sort() : []).flatMap(f => fs.readFileSync(`${dir}/${f}`, 'utf8').split(/\r?\n/).filter(l => l.trim() && !l.startsWith('#')).map(l => l.split('\t')));
 for (const [les, cat, l, r, src] of tsv(`${BASE}/Data/approved`)) if (les && cat && l && r) D.rel.push([les, cat, l, r, src || '']);
 for (const [les, src, j] of tsv(`${BASE}/Data/pyq`)) { try { if (les && src && j) D.pyq.push([les, src, ...JSON.parse(j)]); } catch { console.log('bad PYQ row', les, src); } }
+// J10: the Digital Teacher's focus list of every lesson gets the paper's own questions: one "⭐ AISSEE चे मूळ प्रश्न" row
+// with the lesson's PYQ kind (`<lesson>_pyq`), in each medium that has PYQ text. Stars from the PYQ share: 6+ rows ⭐⭐⭐,
+// 3–5 ⭐⭐, 1–2 ⭐; the row goes first when it has ⭐⭐⭐ (DT practises ⭐⭐⭐ first, then the next stars).
+for (const [notes, en] of [[D.notes, false], [D.notes_en, true]]) for (const [id, n] of Object.entries(notes)) {
+  const rows = D.pyq.filter(p => p[0] === id && (en ? p[5] : p[2] != null)); if (!rows.length) continue;
+  const f = (n.blocks || []).find(b => b.t === 'focus'); if (!f) continue;
+  f.items = f.items.filter(it => !it.pyqRow);
+  const yrs = [...new Set(rows.map(p => p[7].y))].sort().join(', '), stars = rows.length >= 6 ? 3 : rows.length >= 3 ? 2 : 1;
+  const it = { stars, topic: en ? `Real AISSEE questions (${rows.length})` : `AISSEE चे मूळ प्रश्न (${rows.length})`, pyq: yrs, form: en ? 'past paper, official key' : 'मूळ प्रश्न, अधिकृत उत्तर', keys: [`${id}_pyq`], pyqRow: 1 };
+  if (stars === 3) f.items.unshift(it); else f.items.push(it);
+}
 for (const f of fs.existsSync(`${BASE}/Data/gk`) ? fs.readdirSync(`${BASE}/Data/gk`).filter(f => f.endsWith('.json')).sort() : []) {
   const j = JSON.parse(fs.readFileSync(`${BASE}/Data/gk/${f}`, 'utf8'));
   Object.assign(D.gk.cats, j.cats || {}); D.gk.tf.push(...(j.tf || [])); D.gk.split.push(...(j.split || [])); D.gk.ar.push(...(j.ar || []));

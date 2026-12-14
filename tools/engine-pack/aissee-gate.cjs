@@ -363,6 +363,28 @@ const quick = process.argv.includes('--quick');
         const plan = E.paperPlan(EX, 'mr', 'full'); if (plan.ready && E.soon(EX, 'mr').length) fail.push('PAPER full mock offered while GK lessons are still "लवकरच"');
         info.push(`full mock: ${plan.ready ? 'offered' : `waits (${plan.pending} लवकरच lessons)`}`);
       } }
+    // ═════ J10 PYQ: the paper's own questions — every row has year / set / Q no and a key, both texts sound, English with no
+    // Devanagari, no picture; every lesson's PYQ kind runs in its media. The key itself is checked against the NTA final keys below.
+    const PQ = A.PYQ || [], seenPQ = new Set(), pyq = []; let pqM = 0, pqE = 0, pqT = 0;
+    for (const p of PQ) { const [les, src, qM, oM, k, en, st, meta] = p, w = `PYQ ${meta?.y} ${meta?.set} Q${meta?.n} (${les})`;
+      if (!A.LESSONS.some(l => l.id === les)) fail.push(`${w}: unknown lesson`);
+      if (!(Number.isInteger(k) && k >= 0 && k <= 3)) fail.push(`${w}: no key`);
+      if (!meta || !meta.y || !meta.set || !meta.n || !meta.kn) fail.push(`${w}: year / set / Q no / key name missing`);
+      const id = `${meta?.y}|${meta?.set}|${meta?.n}|${meta?.med}`; if (seenPQ.has(id)) fail.push(`${w}: twice`); seenPQ.add(id);
+      for (const [o, q, l] of [[oM, qM, 'mr'], [en?.o, en?.q, 'en']]) if (q != null && (!Array.isArray(o) || o.length !== 4 || new Set(o).size !== 4 || o.some(x => !String(x).trim()))) fail.push(`${w} ${l}: 4 different options needed`);
+      if (qM != null) { pqM++; if (meta?.tr) { pqT++; if (!/भाषांतर/.test(src) || !/\n\(English\) /.test(qM)) fail.push(`${w}: a translation must say भाषांतर and carry the English under it`); } }
+      if (en) { pqE++; if (DEV.test(en.q + en.o.join('') + en.src + (st || []).map(s => String(s).split('|').pop()).join(''))) fail.push(`${w}: Marathi in the English row`); }
+      if (/<svg|<img|data:image|\.png|\.jpe?g/i.test(JSON.stringify(p))) fail.push(`${w}: a picture in the row (no figure of a paper)`);
+      if (qM == null && !en) fail.push(`${w}: no text`);
+      if (/^a6e_/.test(les) && qM != null) fail.push(`${w}: English lesson with Marathi text`); if (/^a6l_/.test(les) && en) fail.push(`${w}: मराठी lesson with English text`);
+      pyq.push([meta?.y, meta?.set, meta?.n, meta?.med, k, les, meta?.kn]); }
+    let pqRun = 0;
+    for (const s of cat?.subjects || []) for (const l of s.lessons) { const kk = l.kinds.map(x => x.key || x).find(x => /_pyq$/.test(x)); if (!kk) continue;
+      for (const lang of mediaOf(s.subject)) { const want = PQ.filter(p => p[0] === kk.replace(/_pyq$/, '') && (lang === 'en' ? p[5] : p[2] != null)).length; if (!want) continue;
+        const qs = await E.make({ exam: EX, subject: s.subject, only: [kk], count: Math.min(want, 20), level: 3, lang });
+        if (!qs.length) fail.push(`PYQ ${kk} ${lang}: makes no question`); qs.forEach(q => { pqRun++; checkQ(q, `PYQ ${lang}`, lang); }); } }
+    const pqLes = [...new Set(PQ.map(p => p[0]))];
+    info.push(`PYQ: ${PQ.length} rows (Marathi text ${pqM}, of them our translation ${pqT}; English ${pqE}) in ${pqLes.length} lessons; ${pqRun} questions made by the PYQ kinds`);
     // 7
     for (const [lang, notes] of [['mr', A.NOTES], ['en', A.NOTES_EN]]) for (const [id, n] of Object.entries(notes || {})) {
       const bl = n.blocks || [], niyam = /niyam/.test(id), fo = bl.find(b => b.t === 'focus');
@@ -371,11 +393,31 @@ const quick = process.argv.includes('--quick');
       if (!niyam && !bl.some(b => b.quick)) warn.push(`NOTES ${lang} no ⚡ step: ${id}`);
       if (!niyam && !bl.some(b => b.t === 'trap')) warn.push(`NOTES ${lang} no trap: ${id}`);
       if (lang === 'en' && DEV.test(JSON.stringify(n))) fail.push(`NOTES en has Marathi: ${id}`);
+      // J10: the Digital Teacher practises the focus keys of the lesson (⭐⭐⭐ first) — each key must be a kind of that lesson
+      const LL = A.LESSONS.find(l => l.id === id), kinds = LL ? (cat?.subjects.find(s => s.subject === LL.subject)?.lessons.find(l => l.name === LL.name)?.kinds || []).map(k => k.key || k) : [];
+      if (LL && fo) { (fo.items || []).forEach(it => (it.keys || []).forEach(k => { if (!kinds.includes(k)) fail.push(`FOCUS ${lang} ${id}: ${k} is not a kind of the lesson`); }));
+        if (!(fo.items || []).some(it => (it.keys || []).some(k => kinds.includes(k)))) fail.push(`FOCUS ${lang} ${id}: no practisable key`);
+        if (A.PYQ.some(p => p[0] === id && (lang === 'en' ? p[5] : p[2] != null)) && !(fo.items || []).some(it => (it.keys || []).includes(id + '_pyq'))) fail.push(`FOCUS ${lang} ${id}: the PYQ kind is not in the focus list`); }
     }
     info.push(`notes mr ${Object.keys(A.NOTES || {}).length}, en ${Object.keys(A.NOTES_EN || {}).length}`);
-    return { fail: [...new Set(fail)], warn, info, dist };
+    return { fail: [...new Set(fail)], warn, info, dist, pyq };
   }, quick);
   await br.close();
+  // J10: every PYQ row's key = the NTA final key (E:\AISSEE PAPERS\Data\keys_final.json), and no figure question of the paper
+  // (Data\pyq_map: the figure flag of the booklet read) is in the engine
+  const KF = 'E:/AISSEE PAPERS/Data/keys_final.json', MAPD = 'E:/AISSEE PAPERS/Data/pyq_map';
+  if (fs.existsSync(KF) && fs.existsSync(MAPD)) {
+    const KEYS = JSON.parse(fs.readFileSync(KF, 'utf8')), FIGQ = {};
+    for (const f of fs.readdirSync(MAPD)) { const m = f.match(/^map_(\d{4})([A-Z])\.tsv$/); if (!m) continue;
+      for (const l of fs.readFileSync(path.join(MAPD, f), 'utf8').split(/\r?\n/)) { const c = l.split('\t'); if (c[5] === '1') FIGQ[`${m[1]}|${m[2]}|${+c[0]}`] = 1; } }
+    let ok = 0;
+    for (const [y, set, n, med, k, les, kn] of r.pyq || []) {
+      const key = (KEYS[`${kn}|${med === 'M' ? 'MARATHI' : 'ENGLISH'}`] || [])[n - 1];
+      if (!String(kn).startsWith(`${y}|`) || !String(kn).endsWith(`|${set}`)) r.fail.push(`PYQ KEY ${y} ${set} Q${n}: key name ${kn} is another paper`);
+      if (key !== String(k + 1)) r.fail.push(`PYQ KEY ${y} ${set} Q${n} (${les}): row ${k + 1}, NTA final ${key}`); else ok++;
+      if (FIGQ[`${y}|${set}|${n}`]) r.fail.push(`PYQ FIGURE ${y} ${set} Q${n} (${les}): a figure question of the paper`); }
+    r.info.push(`PYQ keys: ${ok} of ${(r.pyq || []).length} rows = the NTA final key; figure questions of the booklets read: none in the engine`);
+  } else r.warn.push('PYQ keys not checked: keys_final.json not found');
   if (errs.length) r.fail.push(...errs.map(e => 'PAGE ' + e));
   r.info.forEach(x => console.log(x));
   if (process.argv.includes('--dist')) (r.dist || []).forEach(x => console.log('  ' + x));
