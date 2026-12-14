@@ -276,8 +276,9 @@ const GUEST = (() => {
         if (!(await _openSession(el, body({ name })))) return null;
         try {
           await _saveState({ name });
-          await _saveContact(mob);
+          const saved = await _saveContact(mob);
           _state.has_parent_mobile = true;
+          if (saved?.account?.paid) { enable(); return null; }   // paid family: the login card is open, no free test
         } catch (err) {
           enable();
           msg.textContent = !navigator.onLine ? 'Internet चालू करून पुन्हा प्रयत्न करा' : (err?.message || 'नंबर तपासा');
@@ -449,7 +450,12 @@ const GUEST = (() => {
   // phone so the result can show it
   async function _saveContact(mobile) {
     const r = await API.saveGuestContact(mobile);
-    if (r?.account?.code) await _saveState({ acct: { code: r.account.code, pin: r.account.pin || '' } }).catch(() => {});
+    const a = r?.account;
+    // keep a PIN this phone already knew for the same code (a paid account's PIN never comes back from the server)
+    if (a?.code) await _saveState({ acct: { code: a.code, pin: a.pin || (_state.acct?.code === a.code ? _state.acct.pin || '' : '') } }).catch(() => {});
+    // owner 2026-12-14: the family already paid for this child (new phone / came back as a guest) → that same
+    // account's login, never the free tests again
+    if (a?.paid && !_paidShown) { _paidShown = true; _loginAfterPay(a.code, _state.name || ''); }
     return r;
   }
 
@@ -794,8 +800,10 @@ const GUEST = (() => {
         <label class="gx-field"><span>PIN</span><input class="gx-input" id="gx-pin" type="password" inputmode="numeric" maxlength="4" autocomplete="current-password" /></label>
         <p class="gx-msg" id="gx-msg" role="alert"></p>
         <button type="button" class="gx-btn gx-big gx-shine" id="gx-in">🚀 सुरू करा</button>
+        <button type="button" class="gx-link" id="gx-pin-wa" style="color:#fff">PIN आठवत नाही? 💬 WhatsApp ने उघडा</button>
       </div>`);
     fireworks(1.4);
+    el.querySelector('#gx-pin-wa').onclick = () => { _close(el); window.HELP_BOT?.openWa?.(); };
     // the free account's PIN kept on this phone (from the number sheet) — filled in
     if (_state.acct?.code === code && /^\d{4}$/.test(_state.acct?.pin || '')) el.querySelector('#gx-pin').value = _state.acct.pin;
     el.querySelector('#gx-in').onclick = async () => {
