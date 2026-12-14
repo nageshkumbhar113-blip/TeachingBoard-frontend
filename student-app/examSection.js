@@ -2,8 +2,9 @@
    examSection.js — 🎒 शालेय / 🎯 स्पर्धा परीक्षा (owner 2026-12-09, demo artifact FZi7zMaR5imS7MxfE75sX2)   Global: EXAM_SECTION
    Two sections of one app. A course's section is its group in the server's course registry (API.engineGroupOf —
    utils/engineCourses.js COURSES line `group`), never its name, so a new exam (TAIT, police …) = one registry line.
-     • first run (no account on the phone): "खाली एक निवडा" (medium, then a class / an exam course) → the login / registration lists only that section's
-       courses; ⇄ विभाग बदला on that screen and in Profile. Someone already logged in never sees the choice.
+     • no screen before the login (owner 2026-12-14: the splash + name show first). The 🎒 शालेय / 🎯 स्पर्धा परीक्षा
+       choice sits where a course is chosen: Register (mountRegPicker: section → medium → class / exam → course) and
+       🎁 Free tests (its 🎯 tab opens Register with the exam course). ⇄ विभाग बदला in Profile (choose()).
      • the exam section: an adult signs up alone (no school, no teacher code, no parents), no teacher / parent parts,
        the Digital Teacher speaks to an adult (tone words only), 2 free days (server: FREE_DAYS_EXAM).
      • the exam महा-Test: Sunday 11:00 on the phone only — the full paper made by the engine with the seed of the week +
@@ -113,7 +114,15 @@ const EXAM_SECTION = (() => {
       .xs-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.xs-cls{border:0;border-radius:12px;padding:10px 4px;font-weight:800;font-size:1rem;background:#fff;color:#0b1e3f}
       .xs-cls small{display:block;font-size:.68rem;font-weight:600;opacity:.7}.xs-cls.off{background:#ffffff33;color:#fff}.xs-cls[aria-pressed="true"]{outline:3px solid #fdba74}
       .xs-courses{display:flex;flex-direction:column;gap:8px;margin:10px 0 4px}.xs-course{border:0;border-radius:14px;padding:12px;text-align:left;font-weight:700;background:#e16b13;color:#fff;font-size:.95rem}
-      .xs-hint{font-size:.85rem;opacity:.85;margin:8px 2px}.xs-login{display:block;margin:6px auto 0;border:0;background:transparent;color:#fff;text-decoration:underline;font-size:.9rem;padding:6px}`;
+      .xs-hint{font-size:.85rem;opacity:.85;margin:8px 2px}.xs-login{display:block;margin:6px auto 0;border:0;background:transparent;color:#fff;text-decoration:underline;font-size:.9rem;padding:6px}
+      .xs-inline{margin:0 0 6px;color:inherit}.xs-tabs{display:flex;gap:8px;margin:0 0 10px}
+      .xs-tab{flex:1 1 0;min-width:0;border:2px solid #e16b13;border-radius:14px;padding:11px 6px;font-weight:800;font-size:.98rem;background:transparent;color:inherit}.xs-tab[aria-pressed="true"]{background:#e16b13;color:#fff}
+      .xs-inline .xs-lang{justify-content:flex-start;align-items:center;flex-wrap:wrap;font-size:.85rem;font-weight:700}.xs-inline .xs-lang button{border-color:var(--border,#bbb);color:inherit}
+      .xs-inline .xs-lang button[aria-pressed="true"]{background:#0b1e3f;border-color:#0b1e3f;color:#fff}
+      .xs-inline .xs-panel{background:rgba(127,127,127,.09);margin:0}.xs-inline .xs-panel .xs-soon-g{color:inherit;opacity:.7}.xs-inline .xs-panel .xs-soon-i{border-top-color:rgba(127,127,127,.25)}
+      .xs-inline .xs-panel .xs-soon-i button{border-color:#c2410c;color:#c2410c}.xs-inline .xs-panel .xs-soon-i button[aria-pressed="true"]{background:#16a34a;border-color:#16a34a;color:#fff}
+      .xs-inline .xs-cls{background:var(--surface,#fff);color:inherit;border:1px solid var(--border,#ccc)}.xs-inline .xs-cls.off{background:transparent;opacity:.6;border-style:dashed}
+      .xs-inline .xs-cls[aria-pressed="true"]{outline:3px solid #e16b13}.xs-inline .xs-course[aria-pressed="true"]{background:#15803d}`;
     document.head.appendChild(st);
   }
 
@@ -198,13 +207,98 @@ const EXAM_SECTION = (() => {
       if (typeof UI !== 'undefined') UI.hideSplash?.();
     });
   }
-  // the app's start for a phone with no account: the choice once (skipped by a Telegram referrer)
+  // the app's start for a phone with no account (owner 2026-12-14): NO screen before the login any more — the splash and
+  // the app's name show first; the 🎒 / 🎯 choice sits where a course is chosen (Register, 🎁 Free tests: mountPicker).
+  // A Telegram referrer still sets the exam section.
   async function beforeOnboarding() {
     const ref = await referrerCourse();
     if (ref) { setSection('exam', ref.split('-')[1] === 'en' ? 'en' : 'mr'); return 'exam'; }
-    if (ls.get(SKEY)) return ls.get(SKEY);
-    return choose();
+    return ls.get(SKEY) || '';
   }
+
+  // ── the 🎒 / 🎯 course picker inside the screens that choose a course (owner 2026-12-14) ──
+  //    two tabs (🎒 शालेय | 🎯 स्पर्धा परीक्षा), the medium (मराठी/सेमी | English: English medium never sees Marathi), then
+  //    🎒 a class grid 4थी … 12वी → that class's course(s) ("लवकरच" where none), 🎯 the ready exam courses; the "लवकरच"
+  //    items of the open section take a vote. o: { list, sec, chosen, only:'exam'|'school', onPick(b, l), onSection(s, l) }
+  function mountPicker(host, o = {}) {
+    css();
+    const list = Array.isArray(o.list) ? o.list : [];
+    const grp = b => b.engine_group || groupOf(b.name);
+    const st = { sec: o.only || o.sec || '', l: ls.get(LKEY) === 'en' ? 'en' : 'mr', cls: 0, chosen: '' };
+    const b0 = o.chosen && list.find(b => b.name === o.chosen);
+    if (b0 && (!o.only || grp(b0) === o.only)) { st.chosen = b0.name; st.sec = o.only || grp(b0); st.l = isEnCourse(b0) ? 'en' : 'mr'; st.cls = stdOf(b0); }
+    const soonOf = sec => { const all = window.API?.engineGroups?.().coming_soon?.[sec] || [], ex = existing(); return all.filter(x => x && x.id && !ex.has(x.key)); };
+    const draw = () => {
+      const T = (mr, en) => (st.l === 'en' ? en : mr), v = votes();
+      const ready = list.filter(b => forMedium(b, st.l));
+      const cBtn = b => `<button type="button" class="xs-course" data-b="${esc(b.name)}" aria-pressed="${st.chosen === b.name}">${st.chosen === b.name ? '✅ ' : ''}${esc(b.name)}</button>`;
+      const soonRow = (x, g) => `<div class="xs-soon-i"><span>${x.top ? '⭐ ' : ''}${esc(st.l === 'en' ? x.en : x.mr)}</span><button type="button" data-sv="${esc(x.id)}" data-g="${g}" aria-pressed="${!!v[x.id]}">${v[x.id] ? '✅ ' + T('नोंदवले', 'Noted') : '🙋 ' + T('लवकरच', 'Coming soon')}</button></div>`;
+      let panel = '';
+      if (st.sec === 'school') {
+        const school = ready.filter(b => grp(b) === 'school');
+        const grid = [4, 5, 6, 7, 8, 9, 10, 11, 12].map(n => { const has = school.some(b => stdOf(b) === n); return `<button type="button" class="xs-cls${has ? '' : ' off'}" data-c="${n}" aria-pressed="${st.cls === n}" ${has ? '' : 'aria-disabled="true"'}>${classLbl(n, st.l)}${has ? '' : `<small>${T('लवकरच', 'Coming soon')}</small>`}</button>`; }).join('');
+        const courses = st.cls ? school.filter(b => stdOf(b) === st.cls) : [];
+        panel = `<div class="xs-panel" id="xs-panel-school"><div class="xs-hint">${T('तुमची इयत्ता निवडा', 'Choose your class')}</div><div class="xs-grid">${grid}</div>
+          ${st.cls ? (courses.length ? `<div class="xs-courses">${courses.map(cBtn).join('')}</div>` : `<div class="xs-hint">${classLbl(st.cls, st.l)} — ${T('लवकरच', 'Coming soon')}</div>`) : ''}
+          ${soonOf('school').length ? `<div class="xs-soon-g">${T('लवकरच', 'Coming soon')}</div>${soonOf('school').map(x => soonRow(x, 'school')).join('')}` : ''}</div>`;
+      }
+      if (st.sec === 'exam') {
+        const exam = ready.filter(b => grp(b) === 'exam');
+        panel = `<div class="xs-panel" id="xs-panel-exam">${exam.length ? `<div class="xs-hint">${T('तुमची परीक्षा निवडा', 'Choose your exam')}</div><div class="xs-courses">${exam.map(cBtn).join('')}</div>` : ''}
+          ${soonGroups(soonOf('exam')).map(([g, items]) => `<div class="xs-soon-g">${esc(g)}</div>${items.map(x => soonRow(x, 'exam')).join('')}`).join('')}</div>`;
+      }
+      host.innerHTML = `<div class="xs-inline">
+        ${o.only ? '' : `<div class="xs-tabs" role="group" aria-label="${T('विभाग', 'Section')}"><button type="button" class="xs-tab" data-s="school" aria-pressed="${st.sec === 'school'}">🎒 ${T('शालेय', 'School')}</button><button type="button" class="xs-tab" data-s="exam" aria-pressed="${st.sec === 'exam'}">🎯 ${T('स्पर्धा परीक्षा', 'Competitive exams')}</button></div>`}
+        ${st.sec ? `<div class="xs-lang" role="group" aria-label="${T('माध्यम', 'Medium')}"><span>${T('माध्यम', 'Medium')}:</span><button type="button" data-l="mr" aria-pressed="${st.l === 'mr'}">मराठी / सेमी</button><button type="button" data-l="en" aria-pressed="${st.l === 'en'}">English</button></div>${panel}` : ''}</div>`;
+    };
+    host.onclick = e => {
+      const s = e.target.closest('[data-s]');
+      if (s) { if (st.sec !== s.dataset.s) { st.sec = s.dataset.s; st.cls = 0; st.chosen = ''; o.onSection?.(st.sec, st.l); } draw(); return; }
+      const lb = e.target.closest('[data-l]');
+      if (lb) { if (st.l !== lb.dataset.l) { st.l = lb.dataset.l; ls.set(LKEY, st.l); st.cls = 0; st.chosen = ''; o.onSection?.(st.sec, st.l); } draw(); return; }
+      const c = e.target.closest('[data-c]'); if (c) { st.cls = +c.dataset.c; draw(); return; }
+      const sv = e.target.closest('[data-sv]');
+      if (sv) {
+        const x = soonOf(sv.dataset.g).find(i => i.id === sv.dataset.sv), all = votes();
+        if (x && !all[x.id]) { all[x.id] = { group: sv.dataset.g, key: x.key, mr: x.mr, en: x.en, at: Date.now(), sent: false }; ls.put(VKEY, all); sendVotes().catch(() => {}); }
+        draw(); return;
+      }
+      const cb = e.target.closest('[data-b]'); if (!cb) return;
+      const b = list.find(x => x.name === cb.dataset.b); if (!b) return;
+      st.chosen = b.name; draw(); o.onPick?.(b, st.l);
+    };
+    draw();
+    return { redraw: draw };
+  }
+  // the registration form: the picker replaces the Board / Medium / Batch lists (the batch select stays, hidden, as the value)
+  let _regPick = false;
+  function mountRegPicker(batches) {
+    const sel = document.getElementById('reg-batch'), body = document.querySelector('#reg-card .admit-body');
+    if (!sel || !body || !Array.isArray(batches) || !batches.length) return false;
+    let host = document.getElementById('xs-reg-pick');
+    if (!host) { host = document.createElement('div'); host.id = 'xs-reg-pick'; host.className = 'onboarding-field'; body.prepend(host); }
+    _regPick = true;
+    ['reg-board', 'reg-medium', 'reg-batch'].forEach(id => document.getElementById(id)?.closest('.onboarding-field')?.classList.add('hidden'));
+    mountPicker(host, {
+      list: batches, sec: current(), chosen: sel.value || chosenCourse(),
+      onSection: (s, l) => { setSection(s, l); sel.value = ''; applyOnboarding(); },
+      onPick: (b, l) => {
+        const g = b.engine_group || groupOf(b.name);
+        setSection(g, l); ls.put(CHKEY, { name: b.name, group: g, lang: l });
+        applyOnboarding(); window.APP?.refreshRegBatches?.();
+        if (![...sel.options].some(x => x.value === b.name)) sel.insertAdjacentHTML('beforeend', `<option value="${esc(b.name)}">${esc(b.name)}</option>`);
+        sel.value = b.name; sel.dispatchEvent(new Event('change', { bubbles: true }));
+        document.getElementById('reg-error-msg')?.classList.add('hidden');
+      },
+    });
+    return true;
+  }
+  // 🎁 Free tests → 🎯 an exam course: the registration opens next with it chosen (the free part is for school children)
+  const OPENREG = 'xs_open_reg';
+  function startExamRegistration(b, l) {
+    setSection('exam', l); ls.put(CHKEY, { name: b.name, group: 'exam', lang: l }); ls.set(OPENREG, '1');
+  }
+  function takeOpenReg() { const x = ls.get(OPENREG) === '1'; if (x) ls.set(OPENREG, ''); return x; }
 
   // ── 2. the login / registration screen follows the section ──
   const _orig = {};
@@ -219,7 +313,7 @@ const EXAM_SECTION = (() => {
     // registration: an adult signs up alone — no school (the district instead, optional), no teacher code, no board
     const field = id => $(id)?.closest('.onboarding-field');
     field('reg-teacher')?.classList.toggle('hidden', exam);
-    field('reg-board')?.classList.toggle('hidden', exam);
+    field('reg-board')?.classList.toggle('hidden', exam || _regPick);
     const schoolLbl = document.querySelector('label[for="reg-school"]'), school = $('reg-school');
     if (schoolLbl) { keep(schoolLbl, 'html', schoolLbl.innerHTML); if (!schoolLbl.id) schoolLbl.id = 'reg-school-label'; schoolLbl.innerHTML = exam ? t('जिल्हा <small style="opacity:.7">(rank list साठी, ऐच्छिक)</small>', 'District <small style="opacity:.7">(for the rank list, optional)</small>') : _orig[schoolLbl.id + '|html'] || schoolLbl.innerHTML; }
     if (school) { keep(school, 'ph', school.placeholder); school.placeholder = exam ? t('उदा. सातारा', 'e.g. Satara') : _orig['reg-school|ph']; }
@@ -229,21 +323,8 @@ const EXAM_SECTION = (() => {
     if (sub) { if (!sub.id) sub.id = 'reg-card-sub'; setText(sub, 'तुमची माहिती भरा. लगेच login होईल आणि 2 दिवस सगळे मोफत.', 'Fill in your details. You can log in at once — everything is free for 2 days.', exam); }
     // the register chooser (student / teacher): an adult registers as a student straight away
     const ch = $('reg-choose-teacher'); if (ch) ch.classList.toggle('hidden', exam);
-    // ⇄ विभाग बदला on the first card
-    let bar = $('xs-sec-bar');
-    const card = document.querySelector('#onboarding-screen .admit-body');
-    if (!bar && card) { bar = document.createElement('div'); bar.id = 'xs-sec-bar'; bar.className = 'xs-sec'; card.prepend(bar); }
-    if (bar) {
-      const sec = current();
-      const cn = chosenCourse();
-      bar.innerHTML = sec ? `<span>${sec === 'exam' ? '🎯 ' + t('स्पर्धा परीक्षा', 'Competitive exams') : '🎒 ' + t('शालेय', 'School')}${cn ? ' · ' + esc(cn) : ''}</span><button type="button" id="xs-sec-change">⇄ ${t('विभाग बदला', 'Change section')}</button>` : '';
-      $('xs-sec-change')?.addEventListener('click', async () => {
-        document.getElementById('onboarding-screen')?.classList.add('hidden');
-        await choose({ again: true });
-        document.getElementById('onboarding-screen')?.classList.remove('hidden');
-        applyOnboarding(); window.APP?.refreshRegBatches?.();
-      });
-    }
+    // (owner 2026-12-14) the login card has no section bar any more: the section is chosen with the course (Register)
+    $('xs-sec-bar')?.remove();
   }
   // the registration needs a school name — not for an exam course
   const needsSchool = batch => !isExamBatch(batch) && !(isExam() && !batch);
@@ -661,6 +742,7 @@ const EXAM_SECTION = (() => {
 
   return {
     current, isExam, isExamBatch, isExamStudent, lang, t, filter, setSection, choose, beforeOnboarding, applyOnboarding, needsSchool,
+    mountPicker, mountRegPicker, startExamRegistration, takeOpenReg, ensureCss: css,
     tone, parseReferrer, rememberReferrer, referrerCourse, applyReferrerToRegistration, applyChosenToRegistration, chosenCourse, afterLogin,
     schedule, mahaState, mahaLocked, openMaha, onResult, showResult, rankCanvas, shareCard, sendRank, retryPending, results,
     onHome, soonList, sendVotes, votes, customs, addCustom, changeFromProfile, refresh, setClock,

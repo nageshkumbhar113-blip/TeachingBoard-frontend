@@ -378,17 +378,40 @@ const GUEST = (() => {
   }
 
   function _pickClass({ src, ref }) {
+    window.EXAM_SECTION?.ensureCss?.();
     return new Promise(resolve => {
       const el = _layer('gx-hero', `
         <div class="gx-card">
           <h2 class="gx-title">तुमचा <span class="gx-grad-text">Class</span> निवडा 🎯</h2>
-          <p class="gx-sub">त्या class चे सगळे free tests, notes आणि सराव उघडतील</p>
+          ${window.EXAM_SECTION ? `<div class="xs-tabs" role="group" aria-label="विभाग" id="gx-sec">
+            <button type="button" class="xs-tab" data-sec="school" aria-pressed="true">🎒 शालेय</button>
+            <button type="button" class="xs-tab" data-sec="exam" aria-pressed="false">🎯 स्पर्धा परीक्षा</button></div>` : ''}
+          <p class="gx-sub" id="gx-sub">त्या class चे सगळे free tests, notes आणि सराव उघडतील</p>
           <div class="gx-pick-list" id="gx-list"><p class="gx-sub">⏳ उघडत आहे…</p></div>
+          <div id="gx-exam" hidden></div>
           <p class="gx-msg" id="gx-msg" role="alert"></p>
           <button type="button" class="gx-link" id="gx-login">माझं account आहे — Login करा</button>
         </div>`);
       el.querySelector('#gx-login').onclick = () => { _close(el); resolve(false); };
       const list = el.querySelector('#gx-list');
+      // 🎒 / 🎯 (owner 2026-12-14): the free part is the school way in; the 🎯 tab lists the exam courses and a tap
+      // opens Register with that course chosen (an adult signs up — EXAM_SECTION.startExamRegistration)
+      const secBar = el.querySelector('#gx-sec'), examBox = el.querySelector('#gx-exam'), sub = el.querySelector('#gx-sub');
+      if (secBar) secBar.onclick = async e => {
+        const b = e.target.closest('[data-sec]'); if (!b) return;
+        const exam = b.dataset.sec === 'exam';
+        secBar.querySelectorAll('[data-sec]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+        list.style.display = exam ? 'none' : ''; examBox.hidden = !exam;   // .gx-pick-list sets its own display
+        sub.textContent = exam ? 'परीक्षा निवडा — नोंदणी करून 2 दिवस सगळं मोफत' : 'त्या class चे सगळे free tests, notes आणि सराव उघडतील';
+        if (exam && !examBox.dataset.ok) {
+          examBox.innerHTML = '<p class="gx-sub">⏳ उघडत आहे…</p>';
+          try {
+            const plans = await API.getBatchPlans();
+            examBox.dataset.ok = '1';
+            EXAM_SECTION.mountPicker(examBox, { list: plans, only: 'exam', onPick: (c, l) => { EXAM_SECTION.startExamRegistration(c, l); _close(el); resolve(false); } });
+          } catch { examBox.innerHTML = `<p class="gx-sub">${navigator.onLine ? 'Server ला जोडता आलं नाही.' : 'Internet नाही.'}</p>`; }
+        }
+      };
       const load = async () => {
         try {
           // the free part is the 🎒 school way in (a child + parents); 🎯 exam courses sign up in the app (EXAM_SECTION)

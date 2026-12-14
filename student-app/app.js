@@ -867,7 +867,8 @@ const APP = (() => {
       await _syncOfflineContentWithOverlay();
       return;
     }
-    // 🎒 / 🎯 a new phone (owner 2026-12-09/10): "खाली एक निवडा" once — a Telegram referrer skips it (exam course)
+    // 🎒 / 🎯 (owner 2026-12-14): no screen here any more — the splash + name, then the login card; the section is
+    // chosen with the course in Register. A Telegram referrer still sets the exam section.
     if (window.EXAM_SECTION) { await _readInstallReferrer(); await EXAM_SECTION.beforeOnboarding().catch(() => ''); }
     // A teacher/parent login shows its own dashboard, but app start-up
     // (nav buttons, Back, module set-up) must still go on: it used to wait
@@ -1419,6 +1420,14 @@ const APP = (() => {
       regCard?.classList.remove('hidden');
       _populateRegBatches();
     }).catch(() => {});
+    // 🎯 an exam course chosen in 🎁 Free tests' स्पर्धा परीक्षा tab: straight to Register with it chosen
+    if (!_linkParamsApplied && window.EXAM_SECTION?.takeOpenReg?.()) {
+      _linkParamsApplied = true;
+      loginCard?.classList.add('hidden');
+      chooseCard?.classList.add('hidden');
+      regCard?.classList.remove('hidden');
+      _populateRegBatches();
+    }
     // Fresh install from a Play Store share link: open Register with the code already filled in
     _readInstallReferrer().then(code => {
       if (!code || _linkParamsApplied) return;
@@ -1462,7 +1471,7 @@ const APP = (() => {
       if (!school_name && (window.EXAM_SECTION?.needsSchool?.(batch) ?? true)) return _showErr('Enter your school name');
       if (!mobile)       return _showErr('Enter your mobile number');
       if (!_isValidMobile(mobile)) return _showErr('Enter a valid 10-digit mobile number (starting with 6-9)');
-      if (!batch)       return _showErr('Select your batch / class');
+      if (!batch) { document.getElementById('xs-reg-pick')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); return _showErr(document.getElementById('xs-reg-pick') && window.EXAM_SECTION ? EXAM_SECTION.t('वर 🎒 शालेय / 🎯 स्पर्धा परीक्षा मधून तुमचा course निवडा', 'Choose your course above: 🎒 School / 🎯 Competitive exams') : 'Select your batch / class'); }
       if (!/^\d{4}$/.test(pin)) return _showErr('PIN must be 4 digits');
       if (_isWeakPin(pin)) return _showErr('That PIN is too easy to guess (e.g. 0000, 1234). Choose a different PIN');
       if (!consent) return _showErr('Please tick the consent box to continue');
@@ -1633,7 +1642,8 @@ const APP = (() => {
       const wanted = _linkParam('batch');
       if (wanted && _regBatches.some(b => b.name === wanted)) sel.value = wanted;
       await window.EXAM_SECTION?.applyReferrerToRegistration?.(_regBatches)?.catch?.(() => {});   // 🎯 Telegram: its course
-      await window.EXAM_SECTION?.applyChosenToRegistration?.(_regBatches, wanted && _regBatches.some(b => b.name === wanted) ? wanted : '')?.catch?.(() => {});   // the first screen's course
+      await window.EXAM_SECTION?.applyChosenToRegistration?.(_regBatches, wanted && _regBatches.some(b => b.name === wanted) ? wanted : '')?.catch?.(() => {});   // a course chosen before (🎁 Free tests' 🎯 tab)
+      window.EXAM_SECTION?.mountRegPicker?.(_regBatches);   // 🎒 शालेय / 🎯 स्पर्धा परीक्षा → medium → class / exam → course (owner 2026-12-14)
       sel.dataset.loaded = '1';
     } catch {
       sel.innerHTML = '<option value="">Could not load batches. Check your internet</option>';
@@ -1725,6 +1735,8 @@ const APP = (() => {
           onDone?.();
         } else {
           screen.classList.remove('hidden');
+          // 🎯 an exam course chosen in Free tests' स्पर्धा परीक्षा tab: Register opens with it chosen
+          if (window.EXAM_SECTION?.takeOpenReg?.()) { EXAM_SECTION.applyOnboarding(); document.getElementById('ob-tab-register')?.click(); }
         }
       };
     }
