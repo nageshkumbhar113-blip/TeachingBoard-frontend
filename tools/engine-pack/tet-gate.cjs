@@ -30,6 +30,12 @@ const quick = process.argv.includes('--quick');
     // 3
     const chk = (s, where) => { if (typeof s === 'string' && (s.match(/\|/g) || []).length > 1) fail.push(`PIPES ${where}: ${s.slice(0, 80)}`); };
     T.REL.forEach(r => { chk(r[2], r[0]); chk(r[3], r[0]); }); T.TF.forEach(t => [t[1], ...t[2], ...t[3]].forEach(x => chk(x, t[0])));
+    // 3b. every TET wrong statement (TF bad) has its correction in TF_FIX ('मराठी|English' like the statement; English half without Marathi) — the teacher says WHY
+    const FX = T.TF_FIX || {};
+    T.TF.filter(t => !/^a6/.test(t[0])).forEach(t => t[3].forEach(b => { const v = FX[String(b).split('|')[0]];
+      if (!v) { fail.push(`TF_FIX missing ${t[0]}: ${String(b).slice(0, 70)}`); return; } chk(v, t[0]);
+      if (String(b).includes('|') !== v.includes('|')) fail.push(`TF_FIX languages ${t[0]}: ${v.slice(0, 70)}`);
+      if (v.includes('|') && DEV.test(v.split('|')[1])) fail.push(`TF_FIX MARATHI-IN-EN ${t[0]}: ${v.slice(0, 70)}`); }));
     // 4
     T.PYQ.forEach(p => { if (new Set(p[3]).size !== 4 || !(p[4] >= 0 && p[4] <= 3)) fail.push(`PYQ ${p[1]}`); (p[6] || []).forEach(x => chk(x, p[1])); });
     // 5
