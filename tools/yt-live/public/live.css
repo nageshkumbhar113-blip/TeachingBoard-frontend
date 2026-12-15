@@ -92,3 +92,6 @@ body { font-family: 'Noto Sans Devanagari', 'Baloo 2', system-ui, sans-serif; co
 #card.qcard > * { flex: none; }
 #card.qcard > .qtext { flex: 0 1 auto; }
 #card.qcard .opts { margin-top: 8px; }
+.steps li.trick.idea { border-color: #8fd3ff; background: rgba(143,211,255,.12); color: #e3f4ff; }
+.steps li.trick.trap { border-color: #ff8f8f; background: rgba(255,143,143,.12); color: #ffe3e3; }
+.steps { font-size: 34px; }

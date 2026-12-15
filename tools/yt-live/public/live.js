@@ -61,6 +61,8 @@
     // units after a number are read in full (owner 2026-12-15: "मी" was read as "I", "सेमी" as "से मी")
     const U = en ? [['sq\\.?\\s*cm', 'square centimetres'], ['sq\\.?\\s*m', 'square metres'], ['cm', 'centimetres'], ['mm', 'millimetres'], ['km', 'kilometres'], ['kg', 'kilograms'], ['ml', 'millilitres'], ['m', 'metres'], ['g', 'grams'], ['l', 'litres'], ['hrs?', 'hours'], ['mins?', 'minutes'], ['secs?', 'seconds']]
       : [['चौ\\.?\\s*से\\.?\\s*मी\\.?', 'चौरस सेंटीमीटर'], ['चौ\\.?\\s*मी\\.?', 'चौरस मीटर'], ['घ\\.?\\s*से\\.?\\s*मी\\.?', 'घन सेंटीमीटर'], ['घ\\.?\\s*मी\\.?', 'घन मीटर'], ['से\\.?\\s*मी\\.?', 'सेंटीमीटर'], ['मि\\.?\\s*मी\\.?', 'मिलिमीटर'], ['कि\\.?\\s*मी\\.?', 'किलोमीटर'], ['कि\\.?\\s*ग्रॅ\\.?(?:म)?', 'किलोग्रॅम'], ['मि\\.?\\s*ली\\.?', 'मिलिलीटर'], ['ग्रॅ\\.?', 'ग्रॅम'], ['ली\\.?', 'लीटर'], ['लि\\.?', 'लीटर'], ['मी\\.?', 'मीटर'], ['मि\\.?', 'मिनिटे'], ['से\\.?', 'सेकंद']];
+    // the Marathi voice drops a lone English letter ("पर्याय B" was read without B / D): say the letters in Devanagari
+    if (!en) t = t.replace(/(^|[^A-Za-z])([A-D])(?![A-Za-z])/g, (m, p, k) => p + { A: 'ए', B: 'बी', C: 'सी', D: 'डी' }[k]);
     for (const [a, b] of U) t = t.replace(new RegExp(`(\\d)\\s*${a}(?![\\u0900-\\u097FA-Za-z])`, en ? 'gi' : 'g'), `$1 ${b}`);
     for (const [k, v] of Object.entries(W)) t = t.split(k).join(v);
     return t.replace(/_{2,}/g, en ? ' blank ' : ' रिकामी जागा ').replace(/\s+/g, ' ').trim();
@@ -165,11 +167,15 @@
     for (const l of lines) {
       if (/^(उत्तर|Answer)\s*:/i.test(l) || /^\*\*.*\*\*$/.test(l)) continue;
       const t = l.replace(/^\d+[.)]\s*/, '').replace(/\*\*/g, '');
-      const trick = /^(युक्ती|Trick|Tip|लक्षात ठेवा|Remember)\s*[:：]/i.test(t);
-      out.push({ t, trick });
+      // the experienced teacher's lines (the engine's "शिक्षक सांगतात" block): why / easy way / the usual mistake
+      const kind = /^(युक्ती|सोपी पद्धत|तोंडी पद्धत|Trick|Tip|Easy way|Quick way)\s*[:：]/i.test(t) ? 'trick'
+        : /^(समजून घ्या|Why|Understand)\s*[:：]/i.test(t) ? 'idea'
+        : /^(नेहमीची चूक|लक्ष ठेवा|लक्षात ठेवा|Common mistake|Careful|Remember)\s*[:：]/i.test(t) ? 'trap' : 'step';
+      out.push({ t, kind, trick: kind !== 'step' });
     }
-    if (q.trick && !out.some(s => s.trick)) out.push({ t: `${T('युक्ती', 'Trick')}: ${q.trick}`, trick: true });
-    return out.slice(0, 7);
+    if (q.trick && !out.some(s => s.kind === 'trick')) out.push({ t: `${T('युक्ती', 'Trick')}: ${q.trick}`, kind: 'trick', trick: true });
+    const steps = out.filter(x => x.kind === 'step').slice(0, 6), extra = ['idea', 'trick', 'trap'].map(k => out.find(x => x.kind === k)).filter(Boolean);
+    return [...steps, ...extra];
   }
   async function explain(q, token) {
     const c = $('card'), st = stepsOf(q), ans = `${q.answer}) ${q.options[q.answer] ?? ''}`;
@@ -177,24 +183,26 @@
     c.innerHTML = `<h2>✍️ ${T('उत्तर कसं आलं? चला समजून घेऊ', "How do we get it? Let's understand")}</h2>
       <div class="q-mini">${esc(String(q.question).replace(/\s+/g, ' ').slice(0, 200))}</div>
       <div class="ans">${T('बरोबर उत्तर', 'Right answer')}: <b>${esc(ans)}</b></div>
-      <ul class="steps">${st.map((s, i) => `<li class="${s.trick ? 'trick' : ''}"><span class="n">${s.trick ? '💡' : i + 1}</span>${esc(s.t)}</li>`).join('')}</ul>`;
+      <ul class="steps">${st.map((s, i) => `<li class="${s.trick ? 'trick ' + s.kind : ''}"><span class="n">${{ trick: '💡', idea: '🧠', trap: '⚠️' }[s.kind] || i + 1}</span>${esc(s.t)}</li>`).join('')}</ul>`;
     render(c);
     const lis = [...c.querySelectorAll('.steps li')];
     const qe = langOf(q.question + ' ' + (q.explanation || '')) === 'en', TT = (mr, en) => (qe ? en : mr);
-    st.forEach((s, i) => pre(lead(i, st.length, s.trick, TT) + s.t));
+    st.forEach((s, i) => pre(lead(i, st.length, s.kind, TT) + s.t));
     await say(TT(`बरोबर उत्तर आहे ${q.answer}. ${q.options[q.answer] ?? ''}`, `The right answer is ${q.answer}. ${q.options[q.answer] ?? ''}`));
     for (let i = 0; i < st.length; i++) {
       if (run !== token) return;
       lis.forEach(l => l.classList.remove('now')); lis[i].classList.add('on', 'now');
-      await say(lead(i, st.length, st[i].trick, TT) + st[i].t);
+      await say(lead(i, st.length, st[i].kind, TT) + st[i].t);
       await sleep(350);
     }
     if (!st.length) await sleep(4000);
     lis.forEach(l => l.classList.remove('now'));
     await sleep(1200);
   }
-  function lead(i, n, trick, T) {
-    if (trick) return T('आता एक सोपी युक्ती. ', 'Now an easy trick. ');
+  function lead(i, n, kind, T) {
+    if (kind === 'trick') return T('आता एक सोपी युक्ती. ', 'Now an easy trick. ');
+    if (kind === 'idea') return T('हे असं का होतं, ते समजून घ्या. ', 'Now understand why it works. ');
+    if (kind === 'trap') return T('आणि लक्ष ठेवा, इथे बरेच जण चुकतात. ', 'And be careful, many students go wrong here. ');
     if (i === 0) return T('आधी पाहा. ', 'First, ');
     return i === n - 1 ? T('आणि शेवटी, ', 'And finally, ') : T('मग, ', 'Then, ');
   }
