@@ -779,6 +779,18 @@ const TEST_PLAYER = (() => {
     return updatedQuestion;
   }
 
+  // 📘 a wrong answer in a Digital Teacher test → that point in the lesson's notes (owner 2026-12-15); the notes open
+  // over the test, ← brings the student back to the same question
+  function _notesBtn(q) {
+    const dt = state.quiz?.dt, key = q?.key || '';
+    if (!dt || !window.DT_ENGINE?.notesPlace?.(dt, key)) return '';
+    const en = !!window.ENGINE_APP?.isEnglish?.();
+    return `<button type="button" class="tp-notes-btn" data-nkey="${String(key).replace(/"/g, '&quot;')}" style="margin-top:10px;border:0;border-radius:10px;padding:9px 12px;font:inherit;font-weight:700;background:#0f5e7c;color:#fff">${en ? '📘 See this point in the notes' : '📘 हा मुद्दा Notes मध्ये पाहा'}</button>`;
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest?.('.tp-notes-btn'); if (!b) return;
+    e.preventDefault(); window.DT_ENGINE?.openNotesAt?.(state.quiz?.dt, b.dataset.nkey || '');
+  });
   function _showFeedback(isCorrect, correctAns, correctText, explanation) {
     const bar = $('tp-feedback-bar');
     const icon = $('tp-feedback-icon');
@@ -794,6 +806,7 @@ const TEST_PLAYER = (() => {
     // solution box below it.
     if (window.MATH) MATH.renderElement(bar);
     _renderSolutionBox($('tp-feedback-solution'), explanation);
+    if (!isCorrect) { const nb = _notesBtn(state.questions[state.current]); const sol = $('tp-feedback-solution'); if (nb && sol) { sol.insertAdjacentHTML('beforeend', nb); sol.classList.remove('hidden'); } }
     bar.classList.remove('hidden');
   }
 
@@ -1394,6 +1407,7 @@ const TEST_PLAYER = (() => {
           </span>
         </div>
         ${q.explanation ? `<div class="feedback-solution">💡 ${_richSolution(q.explanation)}</div>` : ''}
+        ${_notesBtn(q)}
       `;
       // "Correct: ..." line can itself contain $..$ math (a fraction option
       // etc.), not just the solution box - render the whole card.

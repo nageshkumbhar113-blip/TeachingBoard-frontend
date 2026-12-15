@@ -358,6 +358,70 @@ const DT_ENGINE = (() => {
     const id = `dt-${C.exam}-${C.lang}-rv-${Date.now().toString(36)}`;
     return saveQuiz(id, T(`🔁 उजळणी — ${qs.length} प्रश्न`, `🔁 Review — ${qs.length} questions`), T('उजळणी', 'Review'), qs, { kind: 'rv', by });
   }
+  // 🛠 the week's fix (owner 2026-12-15): the kinds got wrong in the last 7 days — the progress card's rule (under 75 %
+  // with 2+ wrong, or most of them wrong) — become one test of new questions, from Saturday, once a week
+  const weekNo = () => { const d = new Date(), m = new Date(d.getFullYear(), d.getMonth(), d.getDate() - (d.getDay() + 6) % 7); return `${m.getFullYear()}${String(m.getMonth() + 1).padStart(2, '0')}${String(m.getDate()).padStart(2, '0')}`; };
+  const fixId = () => `dt-${C.exam}-${C.lang}-wf-${weekNo()}`;
+  async function weekWeak() {
+    const qz = new Map((await myQuizzes()).map(q => [q.quiz_id, q])), by = {}, from = Date.now() - 7 * 864e5;
+    for (const a of await myAttempts()) {
+      if (Date.parse(a.date || 0) < from) continue;
+      const q = qz.get(a.quiz_id); if (!q || ['maha', 'wf', 'mb'].includes(q.dt.kind)) continue;
+      const keyOf = new Map(q.questions.map(x => [x.q_id, x.key]));
+      for (const x of a.answers || []) {
+        const k = keyOf.get(x.q_id); if (!k || x.given == null) continue;
+        const sub = q.dt.subject || q.dt.by?.[k]?.sub, les = q.dt.lesson || q.dt.by?.[k]?.les; if (!sub) continue;
+        const r = (by[k] ||= { key: k, sub, les, ok: 0, of: 0 }); r.of++; if (x.correct) r.ok++;
+      }
+    }
+    return Object.values(by).map(r => ({ ...r, wrong: r.of - r.ok, acc: Math.round(r.ok * 100 / r.of) }))
+      .filter(r => (r.wrong >= 2 && r.acc < 75) || (r.wrong >= 1 && r.acc < 50)).sort((a, b) => a.acc - b.acc);
+  }
+  async function makeWeekFix(weak) {
+    const E = await ENGINE_LOADER.ready(), qs = [], by = {}, list = weak.slice(0, 6), per = list.length <= 3 ? 4 : list.length <= 5 ? 3 : 2;
+    for (const d of list) {
+      const got = await E.kindPractice({ exam: C.exam, subject: d.sub, key: d.key, level: 1, lang: langFor(d.sub), count: per }).catch(() => []);
+      qs.push(...got.filter(q => !qs.some(x => x.question === q.question))); by[d.key] = { sub: d.sub, les: d.les };
+    }
+    if (!qs.length) throw new Error(T('दुरुस्तीचे प्रश्न सापडले नाहीत', 'no questions for the fix'));
+    return saveQuiz(fixId(), T(`🛠 आठवड्याची दुरुस्ती — ${qs.length} प्रश्न`, `🛠 The week's fix — ${qs.length} questions`), T('आठवड्याची दुरुस्ती', "Week's fix"), qs, { kind: 'wf', by });
+  }
+  // 📕 the mistake book (owner 2026-12-15): every question got wrong (lesson tests, papers, practice, review); it leaves
+  // the book after it is right twice in a row in the book's own tests. Nothing goes to the server.
+  async function mistakes() {
+    const qz = new Map((await myQuizzes()).map(q => [q.quiz_id, q])), wrong = new Map(), okN = {};
+    const sig = x => String(x.question || '') + '|' + String(x.answer || '');
+    for (const a of [...await myAttempts()].reverse()) {   // the oldest first
+      const q = qz.get(a.quiz_id); if (!q || q.dt.kind === 'maha') continue;
+      const byId = new Map(q.questions.map(x => [x.q_id, x]));
+      for (const x of a.answers || []) {
+        const qq = byId.get(x.q_id); if (!qq || x.given == null) continue;
+        const sg = sig(qq);
+        if (q.dt.kind === 'mb') { if (wrong.has(sg)) okN[sg] = x.correct ? (okN[sg] || 0) + 1 : 0; continue; }
+        if (!x.correct) { wrong.set(sg, { q: qq, sub: q.dt.subject || q.dt.by?.[qq.key]?.sub || '', les: q.dt.lesson || q.dt.by?.[qq.key]?.les || '', at: Date.parse(a.date || 0) }); okN[sg] = 0; }
+      }
+    }
+    return [...wrong.entries()].filter(([sg]) => (okN[sg] || 0) < 2).map(([, v]) => v).sort((a, b) => b.at - a.at);
+  }
+  async function makeMistakeTest(list) {
+    const pick = list.slice(0, 20), by = {};
+    const qs = pick.map((v, i) => { if (v.q.key) by[v.q.key] = { sub: v.sub, les: v.les }; return { ...v.q, q_id: `mb${i}-${v.q.q_id}` }; });
+    if (!qs.length) throw new Error(T('वहीत प्रश्न नाहीत', 'the book is empty'));
+    const id = `dt-${C.exam}-${C.lang}-mb-${Date.now().toString(36)}`;
+    return saveQuiz(id, T(`📕 चुकांची वही — ${qs.length} प्रश्न`, `📕 Mistake book — ${qs.length} questions`), T('चुकांची वही', 'Mistake book'), qs, { kind: 'mb', by });
+  }
+  // 📘 a wrong answer → the lesson's notes, at the point that question tests (owner 2026-12-15)
+  function notesPlace(dt, key) {
+    const les = dt?.lesson || dt?.by?.[key]?.les, sub = dt?.subject || dt?.by?.[key]?.sub;
+    return C && les && sub && noteOf(les) ? { sub, les } : null;
+  }
+  function openNotesAt(dt, key) {
+    const p = notesPlace(dt, key); if (!p || !window.DT_NOTES) return false;
+    hush();
+    DT_NOTES.open({ exam: C.exam, lang: noteLang(p.les), subject: p.sub, lesson: p.les, title: chName(p.les), focusKey: key, focusName: key ? kindLbl(p.sub, key) : '', keep: true,
+      onPractice: k => startPaper(() => makeKind(p.sub, p.les, k || key, 0)), onTest: () => start(p.sub, p.les, 1) });
+    return true;
+  }
   function openNotes(sub, les, teach) {
     if (!window.DT_NOTES) return;
     hush();
@@ -1025,7 +1089,7 @@ Answers at the end.`) };
     if (what && what.notes) return openNotes(what.notes.sub, what.notes.les);   // 📘 नोट्स from the course page
     if (what === 'review') return runTask('review');
     if (what === 'plan') return planFlow();   // 🗓️ Study Plan (on the phone)
-    if (['resume', 'kind', 'teacher', 'series', 'done'].includes(what) || (what === 'lesson' && _hasLessonTask)) return runTask(what);
+    if (['resume', 'kind', 'teacher', 'series', 'done', 'fix', 'mb'].includes(what) || (what === 'lesson' && _hasLessonTask)) return runTask(what);
     if (['paper', 'weekly', 'maha'].includes(what) && (await todayTasks(await API.getStudentProfile().catch(() => null))).some(x => x.k === what && !x.off)) return runTask(what);
     if (what === 'lesson') return pickSubject();
     if (what === 'places') return openPlace();   // 📄 Practice paper
@@ -1156,8 +1220,17 @@ Answers at the end.`) };
     const nl = await nextLesson(at, qzOf);
     const lessonToday = todayAt.some(a => { const q = qzOf.get(a.quiz_id); return q?.dt && !q.dt.kind; });
     if (nl && noteOf(nl.lesson)) { const nr = await notesRead(nl.lesson); if (nr && !nr.done) nl.notes = nr; }
-    const due = isTet() || examProf() ? await reviewDue().catch(() => []) : [];
+    const due = await reviewDue().catch(() => []);   // every engine course (owner 2026-12-15: 4थी / 7वी / AISSEE too)
     if (due.length) L.push({ k: 'review', cls: 'wk-prac', tag: T('🔁 आजची उजळणी', "🔁 Today's review"), sub: T(`${due.length} चुकलेले प्रकार`, `${due.length} kinds you got wrong`), meta: T('1, 3, 7, 14, 30 दिवसांनी परत', 'Back after 1, 3, 7, 14, 30 days'), btn: T('🔁 उजळणी करा', '🔁 Review'), due });
+    // 🛠 Saturday / Sunday: the week's fix, once a week
+    const dow = new Date().getDay();
+    if ((dow === 6 || dow === 0) && !at.some(a => a.quiz_id === fixId())) {
+      const weak = await weekWeak().catch(() => []);
+      if (weak.length >= 2) L.push({ k: 'fix', cls: 'wk-prac', tag: T('🛠 आठवड्याची दुरुस्ती', "🛠 The week's fix"), sub: T(`या आठवड्यात चुकलेले ${weak.length} प्रकार`, `${weak.length} kinds you got wrong this week`), meta: T('नवे प्रश्न · महा-Test आधी', 'New questions · before the Maha-Test'), btn: T('🛠 सुरू करा', '🛠 Start'), weak });
+    }
+    // 📕 the mistake book (3+ questions waiting)
+    const mb = await mistakes().catch(() => []);
+    if (mb.length >= 3) L.push({ k: 'mb', cls: 'wk-prac', tag: T('📕 चुकांची वही', '📕 Mistake book'), sub: T(`${mb.length} प्रश्न पुन्हा सोडवायचे`, `${mb.length} questions to solve again`), meta: T('सलग 2 वेळा बरोबर आला की वहीतून जातो', 'Right twice in a row and it leaves the book'), btn: T('📕 पुन्हा सोडवा', '📕 Solve again'), mb });
     if (nl) L.push({ k: 'lesson', cls: 'wk-prac', tag: T('📚 आजचा धडा', "📚 Today's lesson"), sub: E.testName(nl.lesson, nl.no, nl.no - 1, C.en ? 'en' : 'mr'), meta: `${esc(subName(nl.subject))} · ${esc(subName(nl.lesson))}`, btn: T('▶ सुरू करा', '▶ Start'), say: T(`${nmC()}चला, ${nl.no === 1 ? 'नवा धडा' : 'पुढची test'} देऊया.`, `${nmC()}let's take the ${nl.no === 1 ? 'new lesson' : 'next test'}.`), alt: true, nl, done: lessonToday });
     // 🎯 the weak kind of the last lesson test (not practised today)
     const lastA = at.find(a => { const q = qzOf.get(a.quiz_id); return q?.dt && !q.dt.kind; });
@@ -1216,6 +1289,8 @@ Answers at the end.`) };
     if (k === 'resume') return UI.open(t.quiz);
     if (k === 'lesson') return t.nl.notes ? openNotes(t.nl.subject, t.nl.lesson, true) : start(t.nl.subject, t.nl.lesson, t.nl.no);
     if (k === 'review') return startPaper(() => makeReview(t.due));
+    if (k === 'fix') return startPaper(() => makeWeekFix(t.weak));
+    if (k === 'mb') return startPaper(() => makeMistakeTest(t.mb));
     if (k === 'kind') return startPaper(() => makeKind(t.d.subject, t.d.lesson, t.wk.key, Math.min(2, t.d.level || 0)));
     if (k === 'paper') return t.off ? (/✓/.test(t.sub) ? openPlace('paper') : ask('paper')) : startPaper(() => makePaper(t.day, t.i));
     if (k === 'weekly') return t.off ? ask('weekly') : startPaper(() => makeWeekly(t.w, t.five));
@@ -1285,6 +1360,6 @@ Answers at the end.`) };
     window.open(PLAY, '_blank');
   }
 
-  return { examOf, langOf, context, active, chat, afterChat, greetLine, ask, openNotes, notesRead, reviewDue, homeCards, stripCards, replaceQ, todayTasks, runTask, rate, speak, hush, initVoice, toggleVoice, isVoiceOn: () => voiceOn, makeTest, makePaper, makeMahaPaper, mahaParts, makeWeekly, makeKind, kindStats, weakKinds, lessonState, lessonOf, chapterFacts, restoreHistory, guestTests, newLessonTest, planGet, planProgress, planShort, openPlace, hasPapers, keepMaha, courseCard, addLessonChapters, ensureLessonTests, _mrSpeak: mrSpeak };
+  return { examOf, langOf, context, active, chat, afterChat, greetLine, ask, openNotes, openNotesAt, notesPlace, mistakes, weekWeak, makeWeekFix, notesRead, reviewDue, homeCards, stripCards, replaceQ, todayTasks, runTask, rate, speak, hush, initVoice, toggleVoice, isVoiceOn: () => voiceOn, makeTest, makePaper, makeMahaPaper, mahaParts, makeWeekly, makeKind, kindStats, weakKinds, lessonState, lessonOf, chapterFacts, restoreHistory, guestTests, newLessonTest, planGet, planProgress, planShort, openPlace, hasPapers, keepMaha, courseCard, addLessonChapters, ensureLessonTests, _mrSpeak: mrSpeak };
 })();
 window.DT_ENGINE = DT_ENGINE;

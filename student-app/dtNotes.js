@@ -62,6 +62,24 @@ const DT_NOTES = (() => {
     };
   }
 
+  // 📘 opened from a wrong answer (owner 2026-12-15): the point that question tests — its "परीक्षेत जास्त येणारे" row and
+  // the step that explains it (the step whose words match that row best) — open and marked, the sheet scrolled to it
+  function focusOn(key, name) {
+    if (!O) return;
+    const body = O.el.querySelector('.dtn-body');
+    const row = [...body.querySelectorAll('.nv-practice')].find(b => (b.dataset.keys || '').split(',').includes(key))?.closest('.nv-frow') || null;
+    const words = t => String(t || '').toLowerCase().split(/[^\p{L}\p{M}\p{N}]+/u).filter(w => w.length >= 3 && !/^(सराव|practice|\d+)$/.test(w));
+    const want = new Set([...words(name), ...words(row?.textContent)]);
+    let best = null, bs = 0;
+    for (const st of body.querySelectorAll('.nv-step')) { const sc = words((st.querySelector('summary')?.textContent || '') + ' ' + st.textContent.slice(0, 800)).filter(w => want.has(w)).length; if (sc > bs) { bs = sc; best = st; } }
+    if (bs < 2) best = null;
+    const bn = document.createElement('div'); bn.className = 'dtn-chk dtn-focus';
+    bn.innerHTML = `📘 ${O.T('चुकलेला मुद्दा', 'The point you missed')}: <b>${esc(name || '')}</b><br><small>${best ? O.T('खालची पायरी वाचा, मग ← मागे जाऊन test पुढे सुरू ठेवा.', 'Read the step below, then go back ← and carry on with the test.') : O.T('खालचा भाग वाचा, मग ← मागे जाऊन test पुढे सुरू ठेवा.', 'Read the part below, then go back ← and carry on with the test.')}</small>`;
+    body.prepend(bn);
+    for (const x of [row, best].filter(Boolean)) { x.style.outline = '3px solid #e8730c'; x.style.outlineOffset = '2px'; x.style.borderRadius = '10px'; }
+    if (best) best.open = true;
+    (best || row || bn).scrollIntoView({ block: 'start' });
+  }
   async function open(opts) {
     close();
     const E = await (window.ENGINE_LOADER?.ready?.() || Promise.resolve(window.ENGINE)).catch(() => null);
@@ -75,6 +93,7 @@ const DT_NOTES = (() => {
     document.body.appendChild(el);
     O = { el, opts, note, E, T, read: new Set((await readMap())[note.id] || []) };
     paintRead();
+    if (opts.focusKey) setTimeout(() => focusOn(opts.focusKey, opts.focusName), 150);
     const teach = () => {
       if (!O || O.teach || !E.teach) return;   // the sheet may be closed before the teacher starts
       const tb = el.querySelector('.dtn-tbar'); tb.hidden = false; el.querySelector('.dtn-foot').hidden = true; el.querySelector('.dtn-teach').hidden = true;

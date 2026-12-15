@@ -54,6 +54,16 @@ const CARD_NOTIFY = (() => {
       c.fillStyle = '#fff'; round(c, 200, 214, 300, 60, 30); c.fill(); c.fillStyle = '#9a3412'; c.font = "800 30px 'Baloo 2', sans-serif"; c.fillText(en ? '💳 Renew' : '💳 पुढे चालू ठेवा', 226, 254);
     });
   }
+  function reportCard(en, name) {
+    return draw((c, W, H) => {
+      const g = c.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#0f2347'); g.addColorStop(1, '#2563eb'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+      c.fillStyle = 'rgba(255,255,255,.1)'; c.beginPath(); c.arc(W - 70, 60, 130, 0, 7); c.fill();
+      c.font = '120px sans-serif'; c.fillText('📊', 40, 200);
+      c.fillStyle = '#fff'; c.font = DF; c.fillText(en ? 'Progress card ready' : 'प्रगती पत्रक तयार', 200, 120);
+      c.font = BF; c.fillStyle = 'rgba(255,255,255,.92)'; c.fillText(en ? `${name}'s week: marks, weak points` : `${name} चा आठवडा: गुण, कमकुवत मुद्दे`, 200, 168);
+      c.fillText(en ? 'Show it to your parents' : 'आई-बाबांना दाखव', 200, 208);
+    });
+  }
   function mahaCard(en, when) {
     return draw((c, W, H) => {
       const g = c.createLinearGradient(0, H, W, 0); g.addColorStop(0, '#1e1b4b'); g.addColorStop(1, '#7c3aed'); c.fillStyle = g; c.fillRect(0, 0, W, H);
@@ -115,6 +125,11 @@ const CARD_NOTIFY = (() => {
         return { at: at(19, 30), title: T('🏆 उद्या महा-Test', '🏆 महा-Test tomorrow'), body: T(`उद्या ${w} वाजता. सगळ्या class सोबत Rank!`, `Tomorrow at ${w}. Rank with the whole class!`), image: mahaCard(en, T(`उद्या · ${w}`, `Tomorrow · ${w}`)), action: 'test', actionLabel: '' };
       }
     } catch { /* offline */ }
+    // 📊 Sunday 6 pm: this week's progress card is ready (owner 2026-12-15 — the family sees it without asking)
+    if (new Date().getDay() === 0 && Date.now() < at(18, 0) && (await DB.getAllAttempts().catch(() => [])).some(a => /^dt-/.test(a.quiz_id || '') && Date.now() - Date.parse(a.date || 0) < 7 * 864e5)) {
+      return { at: at(18, 0), title: T(`📊 ${name}, या आठवड्याचं प्रगती पत्रक तयार`, `📊 ${name}, this week's progress card is ready`),
+        body: T('गुण, कमकुवत मुद्दे आणि पुढचं ध्येय. आई-बाबांना दाखव.', 'Marks, weak points and the next goal. Show your parents.'), image: reportCard(en, name), action: 'report', actionLabel: T('📊 पत्रक पाहा', '📊 See the card') };
+    }
     // no test today → 5 pm (a test done today → tomorrow 5 pm)
     const att = (await DB.getAllAttempts().catch(() => [])).filter(a => /^dt-/.test(a.quiz_id || ''));
     const days = new Set(att.map(a => ymd(a.date)));
@@ -149,6 +164,7 @@ const CARD_NOTIFY = (() => {
       const { action } = await P.takeAction();
       if (action === 'buy') window.APP?.offerSubscribe?.();
       else if (action === 'test') window.DIGITAL_TEACHER?.open?.();
+      else if (action === 'report') window.REPORT_ENGINE?.open?.('week');
     } catch { /* nothing */ }
   }
   function init() {
@@ -158,6 +174,6 @@ const CARD_NOTIFY = (() => {
     document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') plan(); });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
-  return { plan, next, _cards: { offerCard, streakCard, mahaCard, planCard } };
+  return { plan, next, _cards: { offerCard, streakCard, mahaCard, planCard, reportCard } };
 })();
 window.CARD_NOTIFY = CARD_NOTIFY;

@@ -158,6 +158,7 @@
   function kindLabel(exam, subject, key, lang) {
     const n = kindName(key);
     if (lang !== 'en' || !/[\u0900-\u097F]/.test(n)) return n;
+    const en = root.KIND_NAMES_EN?.[n]; if (en) return en;   // the English name table (kindNamesEn.js)
     try { const q = build({ exam, subject, only: [key], count: 1, level: 0, lang: 'en', seed: 'label|' + key })[0]; return q ? String(q.question).split(/[?.\n]/)[0].slice(0, 60) : n; } catch { return n; }
   }
   // fingerprint of a question list (pack build: Test 1–4 must not change from one pack to the next)
