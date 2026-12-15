@@ -466,4 +466,187 @@
       tip: tx(en, 'वेगवेगळी अक्षरं एकत्र होत नाहीत: 3क्ष + 6म असंच राहतं.', 'Different letters do not combine: 3x + 6m stays as it is.'),
     }),
   });
+
+  // ───────── वेळ व दिनदर्शिका ─────────
+  const weekDays = en => tx(en, '7 दिवसांनी तोच वार परत येतो. म्हणून दिवस 7 ने भागा — बाकी जेवढी, तेवढे वार पुढे (किंवा मागे).', 'The same weekday comes back every 7 days. So divide the days by 7 — the remainder is how many weekdays forward (or back).');
+  E.teachAdd({
+    festDay: (q, en) => ({
+      idea: weekDays(en),
+      easy: tx(en, 'आधी महिन्याची 1 तारीख कोणत्या वाराची ते काढा. 31 दिवसांच्या महिन्यात पहिले 3 वार 5 वेळा येतात, 30 दिवसांत पहिले 2.', 'First find the weekday of the 1st. In a 31-day month the first 3 weekdays come 5 times; in 30 days the first 2.'),
+      trap: tx(en, 'मागे जाताना वार उलट मोजायचे — पुढे मोजले तर उत्तर चुकतं.', 'Going back, count the weekdays backwards — counting forward gives the wrong answer.'),
+      tip: tx(en, '7 च्या पटीत दिवस सोडून द्या; फक्त बाकी मोजा.', 'Drop the multiples of 7; count only the remainder.'),
+    }),
+    timeUnits: (q, en) => ({
+      idea: tx(en, '1 तास = 60 मिनिटे, 1 मिनिट = 60 सेकंद. पाव तास = 15 मिनिटे, अर्धा = 30, पाऊण = 45.', '1 hour = 60 minutes, 1 minute = 60 seconds. A quarter hour = 15 minutes, half = 30, three quarters = 45.'),
+      easy: tx(en, 'सेकंदांचे मिनिटे: शेवटचा 0 काढा आणि 6 ने भागा (780 → 78 ÷ 6 = 13).', 'Seconds to minutes: drop the last 0 and divide by 6 (780 → 78 ÷ 6 = 13).'),
+      trap: tx(en, 'वेळेत 100 नाही, 60 चा हातचा — 1 तास 70 मिनिटे असं लिहीत नाहीत.', 'Time carries at 60, not 100 — you never write 1 hour 70 minutes.'),
+      tip: tx(en, '15, 30, 45 हे तीन आकडे लक्षात ठेवा.', 'Remember 15, 30, 45.'),
+    }),
+    dayTime: (q, en) => ({
+      idea: tx(en, 'रात्रीतून सकाळपर्यंतचा वेळ एकदम काढू नका: रात्री 12 पर्यंत आणि 12 पासून सकाळपर्यंत असे दोन तुकडे करा.', 'Do not jump from night to morning at once: split into two parts — up to midnight, and from midnight to the morning.'),
+      easy: tx(en, '24 तासांच्या घड्याळात दुपारनंतरच्या वेळेत 12 मिळवा (3 PM = 15:00) — मग सरळ वजाबाकी.', 'On the 24-hour clock add 12 to afternoon times (3 PM = 15:00) — then just subtract.'),
+      trap: tx(en, 'रात्री 9 ते सकाळी 5 = 5 − 9 असं करणे — उलटी वजाबाकी.', 'Doing 5 − 9 for 9 PM to 5 AM — a backwards subtraction.'),
+      tip: tx(en, 'वेळ रेषा काढा: सुरुवात → 12 → शेवट.', 'Draw a time line: start → 12 → end.'),
+    }),
+    clockPair: (q, en) => ({
+      idea: tx(en, 'घड्याळात मोठा काटा मिनिटे दाखवतो (अंक × 5), लहान काटा तास. लहान काटा दोन अंकांच्या मध्ये असेल तर आधीचा अंक हा तास.', 'On a clock the long hand shows minutes (number × 5), the short hand the hour. If the short hand is between two numbers, the earlier number is the hour.'),
+      easy: tx(en, 'मोठ्या काट्याचा अंक × 5 = मिनिटे; मग पुढे/मागे गेलेली मिनिटे मिळवा.', 'Long-hand number × 5 = minutes; then add the minutes moved.'),
+      trap: tx(en, 'दोन काटे उलट वाचणे — 4:50 ऐवजी 10:20.', 'Reading the two hands the wrong way round — 10:20 instead of 4:50.'),
+      tip: tx(en, 'आधी लहान काटा (तास), मग मोठा (मिनिटे).', 'Short hand first (hour), then long (minutes).'),
+    }),
+    time: (q, en) => ({
+      idea: tx(en, 'वेळ मिळवताना तास तासांत, मिनिटे मिनिटांत. मिनिटे 60 झाली की 1 तास पुढे.', 'Adding time: hours with hours, minutes with minutes. When minutes reach 60, one hour moves up.'),
+      easy: tx(en, 'आधी पूर्ण तास मिळवा, मग मिनिटे — 05:15 + 5 तास = 10:15, + 50 मिनिटे = 11:05.', 'Add whole hours first, then minutes — 05:15 + 5 h = 10:15, + 50 min = 11:05.'),
+      trap: tx(en, '10:65 असं उत्तर लिहिणे — 65 मिनिटे = 1 तास 5 मिनिटे.', 'Writing 10:65 — 65 minutes = 1 hour 5 minutes.'),
+      tip: tx(en, 'दोन टप्प्यांत: तास, मग मिनिटे.', 'Two steps: hours, then minutes.'),
+    }),
+    clock: (q, en) => ({
+      idea: tx(en, 'मोठा काटा एका अंकावरून पुढच्यावर गेला की 5 मिनिटे. 12 वर असेल तर बरोबर तास.', 'The long hand moving one number is 5 minutes. On 12 it is exactly the hour.'),
+      easy: tx(en, 'घड्याळातील वेळ आधी लिहा, मग दिलेली मिनिटे मिळवा/वजा करा.', 'Write the clock\'s time first, then add or subtract the given minutes.'),
+      trap: tx(en, 'लहान काटा दोन अंकांच्या मध्ये असताना पुढचा अंक तास म्हणून घेणे.', 'Taking the next number as the hour when the short hand is between two numbers.'),
+      tip: tx(en, '60 ओलांडलं की तास 1 ने वाढवा.', 'Crossing 60? Raise the hour by 1.'),
+    }),
+    cal5: (q, en) => ({
+      idea: tx(en, '28 दिवसांत प्रत्येक वार बरोबर 4 वेळा येतो. उरलेले 2 किंवा 3 दिवस ज्या वारांचे, तेच वार 5 वेळा येतात — आणि ते महिन्याच्या पहिल्या तारखेपासून सुरू होतात.', 'In 28 days every weekday comes exactly 4 times. The 2 or 3 extra days\' weekdays come 5 times — starting from the 1st of the month.'),
+      easy: tx(en, '1 तारखेचा वार शोधा; 30 दिवस → तो व पुढचा; 31 दिवस → तो व पुढचे दोन.', 'Find the 1st\'s weekday; 30 days → it and the next; 31 days → it and the next two.'),
+      trap: tx(en, 'दिलेल्या तारखेचाच वार 5 वेळा येतो असं समजणे.', 'Assuming the given date\'s weekday is the one that comes 5 times.'),
+      tip: tx(en, 'महिन्यात किती दिवस ते आधी पाहा (28/29/30/31).', 'Check the month length first (28/29/30/31).'),
+    }),
+    calendar: (q, en) => ({
+      idea: weekDays(en),
+      easy: tx(en, 'महिन्यांचे दिवस 7 ने भागून फक्त बाकी मिळवा: 31 → 3, 30 → 2, 28 → 0, 29 → 1. मग बाक्यांची बेरीज.', 'Divide each month\'s days by 7 and keep only the remainder: 31 → 3, 30 → 2, 28 → 0, 29 → 1. Then add the remainders.'),
+      trap: tx(en, 'लीप वर्षात फेब्रुवारी 29 दिवसांचा — तो 28 धरला तर वार एकाने चुकतो.', 'In a leap year February has 29 days — taking 28 makes the weekday one off.'),
+      tip: tx(en, 'पहिल्या दिवसाचे उरलेले दिवस + मधले महिने + शेवटची तारीख — एवढेच मोजा.', 'Count: the rest of the first month + the months between + the last date.'),
+    }),
+    dateValid: (q, en) => ({
+      idea: tx(en, 'प्रत्येक महिन्यात दिवस ठरलेले: एप्रिल, जून, सप्टेंबर, नोव्हेंबर — 30; फेब्रुवारी 28 (लीप वर्षी 29); बाकी 31. म्हणून 31 सप्टेंबर ही तारीख नसते.', 'Every month has fixed days: April, June, September, November — 30; February 28 (29 in a leap year); the rest 31. So 31 September does not exist.'),
+      easy: tx(en, 'लीप वर्ष: 4 ने भाग जातो; पण 100 ने भाग जात असेल तर 400 ने सुद्धा जायला हवा (2000 लीप, 1900 नाही).', 'Leap year: divisible by 4; but if divisible by 100 it must also divide by 400 (2000 is leap, 1900 is not).'),
+      trap: tx(en, '29 फेब्रुवारीचा वाढदिवस दर 4 वर्षांनी येतो — जन्माचं वर्ष मोजू नका.', 'A 29 February birthday comes every 4 years — do not count the birth year.'),
+      tip: tx(en, 'मुठीवरच्या उंचवट्यांनी 31 दिवसांचे महिने मोजा.', 'Count the 31-day months on your knuckles.'),
+    }),
+  });
+
+  // ───────── भूमिती, परिमिती व क्षेत्रफळ, माहितीचे वाचन, आकृतिबंध ─────────
+  E.teachAdd({
+    solidPair: (q, en) => ({
+      idea: tx(en, 'घनाकृतीचे तीन भाग: पृष्ठ (सपाट बाजू), कडा (दोन पृष्ठे जिथे मिळतात ती रेषा), शिरोबिंदू (कोपरा). डबा हातात घेऊन मोजा: 6 पृष्ठे, 12 कडा, 8 कोपरे.', 'A solid has faces (flat sides), edges (where two faces meet) and vertices (corners). Hold a box and count: 6 faces, 12 edges, 8 corners.'),
+      easy: tx(en, 'वस्तू आठवा: पेटी = इष्टिकाचिती, फासा = घन, पाईप = दंडगोल, आईसक्रीम कोन = शंकू, चेंडू = गोल.', 'Think of objects: a box = cuboid, a dice = cube, a pipe = cylinder, an ice-cream cone = cone, a ball = sphere.'),
+      trap: tx(en, 'गोलाला कडा आणि शिरोबिंदू नसतात; शंकूला 1 शिरोबिंदू.', 'A sphere has no edges or vertices; a cone has 1 vertex.'),
+      tip: tx(en, 'घन व इष्टिकाचिती: 6, 12, 8 — हे तीन आकडे पाठ.', 'Cube and cuboid: 6, 12, 8 — learn these three.'),
+    }),
+    solids: (q, en) => ({
+      idea: tx(en, 'घन आणि इष्टिकाचिती दोघांनाही 6 पृष्ठे, 12 कडा, 8 शिरोबिंदू — फरक फक्त एवढा की घनाच्या सगळ्या कडा सारख्या.', 'A cube and a cuboid both have 6 faces, 12 edges, 8 vertices — the cube\'s edges are just all equal.'),
+      easy: tx(en, 'पृष्ठे + शिरोबिंदू − कडा = 2 (6 + 8 − 12 = 2) — याने उत्तर तपासा.', 'Faces + vertices − edges = 2 (6 + 8 − 12 = 2) — use it to check.'),
+      trap: tx(en, 'कडा आणि शिरोबिंदू यांची अदलाबदल.', 'Swapping edges and vertices.'),
+      tip: tx(en, '6–12–8 वापरून लगेच बेरीज/फरक.', 'Use 6–12–8 for any sum or difference.'),
+    }),
+    star: (q, en) => ({
+      idea: tx(en, 'शिरोबिंदू म्हणजे जिथे दोन रेषा मिळून कोपरा होतो. ताऱ्यात बाहेरचे टोक आणि आतले कोपरे दोन्ही शिरोबिंदू.', 'A vertex is where two lines meet to make a corner. In a star, both the outer tips and the inner corners are vertices.'),
+      easy: tx(en, 'n टोकांच्या ताऱ्याला 2n शिरोबिंदू.', 'An n-pointed star has 2n vertices.'),
+      trap: tx(en, 'फक्त बाहेरची टोकं मोजणे — उत्तर अर्धं येतं.', 'Counting only the outer tips — you get half.'),
+      tip: tx(en, 'एका टोकापासून फिरत मोजा आणि सुरुवात खूण करा.', 'Count going round from one tip and mark where you began.'),
+    }),
+    symPair: (q, en) => ({
+      idea: tx(en, 'सममिती रेषेवर कागद दुमडला तर दोन्ही अर्धे हुबेहूब एकमेकांवर बसतात. चौरसाला 4, आयताला 2, वर्तुळाला अगणित सममिती रेषा.', 'Fold along a line of symmetry and the two halves fit exactly. A square has 4, a rectangle 2, a circle countless lines of symmetry.'),
+      easy: tx(en, 'मनात आकृती दुमडून पाहा: दोन्ही बाजू सारख्या दिसल्या तर ती सममिती रेषा.', 'Fold the figure in your mind: if both sides match, it is a line of symmetry.'),
+      trap: tx(en, 'आयताचे कर्ण सममिती रेषा नाहीत — दुमडल्यावर कोपरे जुळत नाहीत.', 'A rectangle\'s diagonals are not lines of symmetry — the corners do not match when folded.'),
+      tip: tx(en, 'अक्षरांत A, M, T, U, V, W, Y — उभी सममिती.', 'Letters A, M, T, U, V, W, Y have a vertical line of symmetry.'),
+    }),
+    anglePair: (q, en) => ({
+      idea: tx(en, 'कोन म्हणजे दोन रेषांमधलं उघडलेपण. काटकोन = 90° (वहीचा कोपरा); त्यापेक्षा लहान लघुकोन, मोठा विशालकोन; सरळ रेषा = 180°.', 'An angle is the opening between two lines. A right angle = 90° (a notebook corner); smaller is acute, bigger is obtuse; a straight line = 180°.'),
+      easy: tx(en, 'घड्याळात दोन शेजारच्या अंकांमध्ये 30°. 3 वाजता काटे 3 × 30 = 90°.', 'On a clock two neighbouring numbers are 30° apart. At 3 o\'clock the hands make 3 × 30 = 90°.'),
+      trap: tx(en, 'आकृतीत कोन मोजताना मोठे (दोन छोटे मिळून बनलेले) कोन विसरणे.', 'Forgetting the bigger angles made of two small ones when counting.'),
+      tip: tx(en, 'वहीचा कोपरा मनात ठेवा — काटकोनाशी तुलना करा.', 'Keep a notebook corner in mind — compare with the right angle.'),
+    }),
+    countPair: (q, en) => ({
+      idea: tx(en, 'आकृतीतील त्रिकोण/आयत मोजताना एकटे लहान, मग दोन मिळून, मग तीन मिळून… असे गट करत मोजा.', 'To count triangles/rectangles, count the single small ones, then those made of two, then of three… in groups.'),
+      easy: tx(en, 'एका रेषेवर n बिंदू आणि वर एक शिरोबिंदू असतील तर त्रिकोण = n(n−1)/2.', 'With n points on a base line and one top vertex, triangles = n(n−1)/2.'),
+      trap: tx(en, 'मोठी, संपूर्ण आकृती स्वतः एक त्रिकोण/आयत आहे — ती मोजायला विसरणे.', 'Forgetting that the whole big figure is itself one triangle/rectangle.'),
+      tip: tx(en, 'प्रत्येक आकाराला क्रमांक देऊन मोजा.', 'Number each shape as you count.'),
+    }),
+    circlePair: (q, en) => ({
+      idea: tx(en, 'केंद्रापासून वर्तुळापर्यंतचं अंतर म्हणजे त्रिज्या; केंद्रातून जाणारी जीवा म्हणजे व्यास = 2 × त्रिज्या. व्यास ही सर्वांत मोठी जीवा.', 'The distance from the centre to the circle is the radius; a chord through the centre is the diameter = 2 × radius. The diameter is the longest chord.'),
+      easy: tx(en, 'आयतात सारखी वर्तुळं ओळीत असतील तर आयताची लांबी = वर्तुळांची संख्या × व्यास.', 'Equal circles in a row inside a rectangle: its length = number of circles × diameter.'),
+      trap: tx(en, 'त्रिज्या आणि व्यास अदलाबदल — उत्तर दुप्पट किंवा अर्धं.', 'Swapping radius and diameter — the answer doubles or halves.'),
+      tip: tx(en, 'प्रश्नात "त्रिज्या" की "व्यास" — आधी गोल करा.', 'Circle the word "radius" or "diameter" first.'),
+    }),
+    circle: (q, en) => ({
+      idea: tx(en, 'वर्तुळात सर्वांत मोठी जीवा व्यास, कारण ती केंद्रातून जाते. व्यास = 2 × त्रिज्या.', 'The longest chord of a circle is the diameter, because it passes through the centre. Diameter = 2 × radius.'),
+      easy: tx(en, 'त्रिज्या दिली → दुप्पट करा. कोणतीही दुसरी जीवा व्यासापेक्षा लहान.', 'Radius given → double it. Any other chord is shorter than the diameter.'),
+      trap: tx(en, 'दिलेली जीवा (उदा. 14 सेमी) हीच सर्वांत मोठी समजणे.', 'Taking the given chord (e.g. 14 cm) as the longest.'),
+      tip: tx(en, '"सर्वांत मोठी जीवा" = व्यास, लगेच.', '"Longest chord" = diameter, at once.'),
+    }),
+    polyLabel: (q, en) => ({
+      idea: tx(en, 'कोनाचं नाव तीन अक्षरांचं: मधलं अक्षर नेहमी शिरोबिंदू. म्हणून कोन डअब = कोन बअड — टोकं उलट करता येतात, मधलं नाही.', 'An angle\'s name has three letters: the middle one is always the vertex. So ∠DAB = ∠BAD — the ends can swap, the middle cannot.'),
+      easy: tx(en, 'चौकोनात समोरासमोरचे शिरोबिंदू शेजारी नसतात; शेजारच्या बाजू एक शिरोबिंदू सामाईक ठेवतात.', 'In a quadrilateral opposite vertices are not next to each other; adjacent sides share one vertex.'),
+      trap: tx(en, 'शिरोबिंदूचं अक्षर टोकाला ठेवणे (कोन अडब) — तो वेगळा कोन होतो.', 'Putting the vertex letter at an end (∠ADB) — that is a different angle.'),
+      tip: tx(en, 'मधलं अक्षर तेच आहे का — एवढं तपासा.', 'Just check the middle letter is the same.'),
+    }),
+    circlePos: (q, en) => ({
+      idea: tx(en, 'केंद्रापासूनचं अंतर त्रिज्येशी तुलना करा: कमी → आत, बरोबर → वर्तुळावर, जास्त → बाहेर.', 'Compare the distance from the centre with the radius: less → inside, equal → on the circle, more → outside.'),
+      easy: tx(en, 'व्यास दिला असेल तर आधी 2 ने भागून त्रिज्या काढा.', 'If the diameter is given, halve it first to get the radius.'),
+      trap: tx(en, 'व्यासाशी तुलना करणे — त्रिज्येशी करायची असते.', 'Comparing with the diameter — compare with the radius.'),
+      tip: tx(en, 'एक तुलना: अंतर ? त्रिज्या.', 'One comparison: distance ? radius.'),
+    }),
+    figRect2: (q, en) => ({
+      idea: tx(en, 'जोड-आकृतीचं क्षेत्रफळ: तिचे आयतांत तुकडे करा आणि प्रत्येकाचं क्षेत्रफळ मिळवा. परिमिती: फक्त बाहेरच्या कडा फिरून मोजा.', 'Area of a combined figure: cut it into rectangles and add their areas. Perimeter: walk round the outside edges only.'),
+      easy: tx(en, 'L आकाराची परिमिती = त्याच्याभोवतीच्या मोठ्या आयताची परिमिती.', 'The perimeter of an L shape = the perimeter of the big rectangle around it.'),
+      trap: tx(en, 'आतल्या रेषा परिमितीत मोजणे.', 'Counting the inside lines in the perimeter.'),
+      tip: tx(en, '"?" बाजू = समोरच्या बाजूंमधील फरक.', 'The "?" side = the difference of the opposite sides.'),
+    }),
+    gridPerim: (q, en) => ({
+      idea: tx(en, 'परिमिती म्हणजे आकृतीभोवती चालत गेलं तर चाललेलं अंतर — फक्त बाहेरच्या कडा.', 'Perimeter is the distance walked around the figure — the outside edges only.'),
+      easy: tx(en, 'बाहेरच्या कडा मोजा आणि एका चौरसाच्या बाजूने गुणा.', 'Count the outside edges and multiply by one square\'s side.'),
+      trap: tx(en, 'आतल्या (दोन चौरसांच्या मधल्या) रेषा मोजणे.', 'Counting the lines between two squares inside.'),
+      tip: tx(en, 'एका कोपऱ्यापासून गोल फिरत मोजा.', 'Count going round from one corner.'),
+    }),
+    fence: (q, en) => ({
+      idea: tx(en, 'कुंपण बागेच्या भोवती — म्हणून परिमिती लागते, क्षेत्रफळ नाही. चार पदरी म्हणजे तार चार वेळा फिरते.', 'A fence goes around the garden — so we need the perimeter, not the area. Four strands means the wire goes round four times.'),
+      easy: tx(en, 'चौरसाचं क्षेत्रफळ दिलं असेल तर बाजू = त्याचं वर्गमूळ (64 → 8).', 'If the square\'s area is given, side = its square root (64 → 8).'),
+      trap: tx(en, 'क्षेत्रफळ × दर करणे (कुंपणाऐवजी फरशी).', 'Doing area × rate (that is tiles, not a fence).'),
+      tip: tx(en, 'परिमिती × पदर × दर.', 'Perimeter × strands × rate.'),
+    }),
+    tiling: (q, en) => ({
+      idea: tx(en, 'फरशी जमिनीवर — म्हणून क्षेत्रफळ लागतं (लांबी × रुंदी). कुंपण भोवती — परिमिती.', 'Tiles cover the floor — so the area is needed (length × breadth). A fence goes around — the perimeter.'),
+      easy: tx(en, 'खर्च = क्षेत्रफळ × दर; रुंदी हवी असेल तर क्षेत्रफळ ÷ लांबी.', 'Cost = area × rate; for the breadth, area ÷ length.'),
+      trap: tx(en, 'परिमितीने गुणणे — फरशीसाठी चूक.', 'Multiplying by the perimeter — wrong for tiles.'),
+      tip: tx(en, 'जमीन/भिंत झाकायची → क्षेत्रफळ; भोवती → परिमिती.', 'Cover a floor/wall → area; go around → perimeter.'),
+    }),
+    perimStory: (q, en) => ({
+      idea: tx(en, 'तार वाकवून आकार बदलला तरी तारेची लांबी बदलत नाही — म्हणजे परिमिती तीच राहते.', 'Bend a wire into a new shape and its length stays the same — so the perimeter stays the same.'),
+      easy: tx(en, 'आयतात लांबी + रुंदी = परिमितीचे अर्धे.', 'In a rectangle, length + breadth = half the perimeter.'),
+      trap: tx(en, 'अर्धी परिमिती न घेता पूर्ण परिमितीतून लांबी वजा करणे.', 'Subtracting the length from the whole perimeter instead of half of it.'),
+      tip: tx(en, 'आधी तारेची लांबी, मग नवा आकार.', 'Wire length first, then the new shape.'),
+    }),
+    fitCount: (q, en) => ({
+      idea: tx(en, 'किती फरशा बसतील: लांबीत किती आणि रुंदीत किती — मग दोन्हींचा गुणाकार. जसं वहीतले चौकोन: ओळी × स्तंभ.', 'How many tiles fit: how many along the length and how many along the breadth — then multiply. Like squares in a notebook: rows × columns.'),
+      easy: tx(en, 'आधी सगळं एकाच एककात (मी → सेमी), मग भागाकार.', 'Bring everything to one unit first (m → cm), then divide.'),
+      trap: tx(en, 'मीटर आणि सेंटीमीटर मिसळून भागणे — उत्तर 100 पट चुकतं.', 'Dividing with metres and centimetres mixed — the answer is 100 times off.'),
+      tip: tx(en, 'क्षेत्रफळ ÷ एका फरशीचं क्षेत्रफळ — असंही तपासता येतं.', 'Check also: area ÷ one tile\'s area.'),
+    }),
+    picto: (q, en) => ({
+      idea: tx(en, 'चित्रालेखात एक चित्र म्हणजे ठरावीक संख्या (उदा. 1 चित्र = 20). म्हणून चित्रे मोजा आणि त्या संख्येने गुणा.', 'In a pictograph one picture stands for a fixed number (e.g. 1 picture = 20). Count the pictures and multiply by that number.'),
+      easy: tx(en, 'अर्धं चित्र = अर्धी किंमत.', 'Half a picture = half the value.'),
+      trap: tx(en, 'चित्रांची संख्या हेच उत्तर म्हणून निवडणे (7) — गुणायला विसरणे.', 'Choosing the number of pictures (7) — forgetting to multiply.'),
+      tip: tx(en, 'आधी "1 चित्र = ?" वाचा.', 'Read "1 picture = ?" first.'),
+    }),
+    pictoPair: (q, en) => ({
+      idea: tx(en, 'एका चित्रालेखावर दोन प्रश्न: आधी प्रत्येक ओळीची किंमत एकदाच काढून ठेवा, मग दोन्ही प्रश्न लगेच.', 'Two questions on one pictograph: work out each row\'s value once, then answer both at once.'),
+      easy: tx(en, 'फरक विचारला असेल तर चित्रांचा फरक × प्रमाण — पूर्ण किंमत काढायची गरज नाही.', 'For a difference: difference in pictures × the scale — no need for full values.'),
+      trap: tx(en, 'प्रमाण (1 चित्र = ?) प्रत्येक चित्रालेखात वेगळं असू शकतं.', 'The scale (1 picture = ?) can differ in each pictograph.'),
+      tip: tx(en, 'ओळींच्या बाजूला किंमत लिहून ठेवा.', 'Write each row\'s value beside it.'),
+    }),
+    pictoSet: (q, en) => ({
+      idea: tx(en, 'एका चित्रालेखावर तीन प्रश्न येतात — म्हणून आधी सगळ्या ओळींच्या किमती एकदाच काढा; वेळ वाचतो.', 'Three questions come on one pictograph — so work out all rows\' values once; it saves time.'),
+      easy: tx(en, 'सर्वांत जास्त/कमी विचारलं तर गुणाकार न करता फक्त चित्रे तुलना करा.', 'For most/least, compare the pictures without multiplying.'),
+      trap: tx(en, 'अर्धं चित्र पूर्ण मोजणे.', 'Counting a half picture as whole.'),
+      tip: tx(en, 'एकदा तक्ता बनवा, तीन उत्तरं.', 'Make the table once, answer three.'),
+    }),
+    patternPair: (q, en) => ({
+      idea: tx(en, 'आकृतिबंध म्हणजे दरवेळी एकाच नियमाने बदलणारी रचना. पहिल्या दोन-तीन आकृतींमध्ये काय वाढतं/फिरतं ते शोधा.', 'A pattern changes by the same rule every time. Find what grows or turns between the first two or three figures.'),
+      easy: tx(en, 'संख्या असेल तर लगतच्या पदांतील फरक लिहा; फरकातच नियम दिसतो.', 'With numbers, write the differences between neighbours; the rule shows in the differences.'),
+      trap: tx(en, 'फक्त पहिल्या दोन पदांवरून नियम ठरवणे — तिसऱ्यावर तपासा.', 'Deciding the rule from the first two terms only — check it on the third.'),
+      tip: tx(en, 'नियम सापडला की तो सगळ्या पदांवर लावून पाहा.', 'Once found, test the rule on every term.'),
+    }),
+  });
 })(typeof window !== 'undefined' ? window : globalThis);

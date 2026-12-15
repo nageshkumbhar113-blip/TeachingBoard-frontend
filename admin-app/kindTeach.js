@@ -173,7 +173,7 @@
       const own = Array.isArray(t.steps) && t.steps.length;
       if (!own) t.steps = genSteps(q);               // the rule's steps = the generator's own worked steps
       const ownEasy = !!t.easy; if (!t.easy) t.easy = genTrick(q);
-      if (!t.steps.length) return q;
+      if (!t.steps.length) { const tr = genTrick(q); if (!tr) return q; t.steps = [tr]; if (!ownEasy) t.easy = ''; }   // a kind whose solution is one trick line
       q.teach = t;
       const L = en ? { idea: 'Understand', m1: 'Way 1 (the rule)', easy: 'Way 2 (quick)', trap: 'Common mistake', tip: 'In the paper' }
         : { idea: 'समजून घ्या', m1: 'पद्धत 1 (नियम)', easy: 'पद्धत 2 (तोंडी / तर्क)', trap: 'नेहमीची चूक', tip: 'परीक्षेत' };
