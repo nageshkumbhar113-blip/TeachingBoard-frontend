@@ -131,6 +131,7 @@ const DIGITAL_TEACHER = (() => {
   let S = null;            // { date, log:[{k,h}], opened, shared, referAt, pending, planAsked }
   let D = { tasks: [], plan: null, profile: null, newTests: [], weekly: null, loadedAt: 0 };
   let _onHome = false;
+  let _autoSheet = false;   // the window opened by itself after a practice/notes (J12 2026-12-15): it closes when the student moves on
 
   const today = () => { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
   const firstName = () => String(D.profile?.name || '').trim().split(/\s+/)[0] || '';
@@ -281,6 +282,7 @@ const DIGITAL_TEACHER = (() => {
   const dmy = iso => { const d = new Date(iso); return `${d.getDate()} ${T().months[d.getMonth()]}`; };
   const greetWord = () => { const h = new Date().getHours(), g = T().greet; return h < 12 ? g[0] : h < 17 ? g[1] : h < 21 ? g[2] : g[3]; };
   async function open() {
+    _autoSheet = false;
     if (!(await isActive())) return;
     await _load();
     window.TOUR?.stop?.(false);   // a running Home tour waits (it comes back later)
@@ -450,7 +452,7 @@ const DIGITAL_TEACHER = (() => {
     const secs = (Date.now() - p.at) / 1000;
     let line = '', done = false;
     // a Digital Teacher (engine) test: the chat itself reads the saved result and says what next
-    if (/^dt-/.test(String(p.refId || ''))) { D.loadedAt = 0; return open(); }
+    if (/^dt-/.test(String(p.refId || ''))) { D.loadedAt = 0; if (!_onHome) return; await open(); _autoSheet = _onHome && !!$('dt-sheet'); if (!_onHome) close(); return; }
     const isTest = p.type === 'mcq' && !String(p.refId).includes('::');
     if (isTest) {
       const a = (await DB.getAllAttempts().catch(() => [])).find(x => x.quiz_id === p.refId && Date.parse(x.date) >= p.at - 1000);
@@ -469,7 +471,10 @@ const DIGITAL_TEACHER = (() => {
     if (p.kind === 'quiz') D.newTests = D.newTests.filter(q => q.quiz_id !== p.refId);
     remember(line);
     D.loadedAt = 0;
+    if (!_onHome) return;   // the student already moved on: the line waits for the next open
     await open();
+    _autoSheet = _onHome && !!$('dt-sheet');
+    if (!_onHome) close();
   }
   async function _tick(id) {
     const t = D.tasks.find(x => x.id === id);
@@ -481,7 +486,7 @@ const DIGITAL_TEACHER = (() => {
   // ── hooks from app.js ──
   async function onScreen(name) {
     _onHome = name === 'home';
-    if (!_onHome) { $('dt-fab')?.classList.add('hidden'); return; }
+    if (!_onHome) { $('dt-fab')?.classList.add('hidden'); if (_autoSheet && $('dt-sheet')) close(); _autoSheet = false; return; }
     if (!(await isActive())) { $('dt-fab')?.classList.add('hidden'); return; }
     await _load();
     if (S.pending) return _back();

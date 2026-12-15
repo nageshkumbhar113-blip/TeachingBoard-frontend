@@ -9,6 +9,16 @@ const PARENT_DASHBOARD = (() => {
   let _children    = [];
   let _activeTab   = 'analytics'; // 'analytics' | 'fee'
   let _activeCode  = null;
+  // English when every child is English medium (J12 2026-12-15) — the texts follow the class medium
+  let _en = false;
+  const t = (mr, en) => (_en ? en : mr);
+  const _loc = () => (_en ? 'en-IN' : 'mr-IN');
+  function _setLang() {
+    const bs = (_children || []).map(c => (c.assigned_batches || [])[0]).filter(Boolean);
+    _en = bs.length > 0 && bs.every(b => (window.DT_ENGINE?.langOf?.(b) || (/english/i.test(b) ? 'en' : 'mr')) === 'en');
+    const h = document.querySelector('#pd-child-list-view > .td-hint');
+    if (h) h.textContent = t('मुलांची यादी', 'Children');
+  }
 
   // Cache-first, background-refresh, offline-clear-error — same pattern as
   // teacherDashboard.js, sharing a generic encrypted store per (key).
@@ -25,7 +35,7 @@ const PARENT_DASHBOARD = (() => {
       await DB.putGenericCache('parent_dashboard_cache', cacheKey, fresh).catch(() => {});
       return fresh;
     }
-    throw new Error('Internet नाही — हा data आधी online पाहा.');
+    throw new Error(t('Internet नाही — हा data आधी online पाहा.', 'No internet — open this once online first.'));
   }
 
   // ── Init ─────────────────────────────────────────────────────────────────────
@@ -55,6 +65,7 @@ const PARENT_DASHBOARD = (() => {
       return;
     }
 
+    _setLang();
     _renderChildList();
     // 📝 Paper Pattern Practice: the child's daily marks (MAT / SAT / total / rank)
     _cacheFirst('practice', () => API.fetchParentPractice(14)).then(data => {
@@ -81,13 +92,13 @@ const PARENT_DASHBOARD = (() => {
     if (!listEl) return;
 
     if (!_children.length) {
-      listEl.innerHTML = '<p class="td-hint">कोणतेही मुले जोडलेले नाहीत.<br>Admin ला सांगा.</p>';
+      listEl.innerHTML = `<p class="td-hint">${t('कोणतेही मुले जोडलेले नाहीत.<br>Admin ला सांगा.', 'No children linked yet.<br>Please tell the Admin.')}</p>`;
       return;
     }
 
     listEl.innerHTML = _children.map(c => {
       const lastDate = c.last_attempt
-        ? new Date(c.last_attempt).toLocaleDateString('mr-IN')
+        ? new Date(c.last_attempt).toLocaleDateString(_loc())
         : '—';
       const avg      = c.avg_score_pct ?? 0;
       const avgClass = avg >= 70 ? 'td-score-good' : avg >= 40 ? 'td-score-avg' : 'td-score-low';
@@ -124,7 +135,7 @@ const PARENT_DASHBOARD = (() => {
     $('pd-back-btn')?.classList.remove('hidden');
 
     const titleEl = $('pd-detail-name');
-    if (titleEl) titleEl.textContent = (child?.name || studentCode) + ' चे Dashboard';
+    if (titleEl) titleEl.textContent = (child?.name || studentCode) + t(' चे Dashboard', "'s Dashboard");
 
     // Render tab bar
     const detailEl = $('pd-child-detail-view');
@@ -163,26 +174,26 @@ const PARENT_DASHBOARD = (() => {
     body.innerHTML = '<p class="td-hint">Loading...</p>';
     try {
       const d = await _cacheFirst('plan:' + studentCode, () => API.fetchChildStudyPlan(studentCode));
-      if (!d) { body.innerHTML = '<p class="td-hint">मुलाने अजून Study Plan बनवलेला नाही.</p>'; return; }
+      if (!d) { body.innerHTML = `<p class="td-hint">${t('मुलाने अजून Study Plan बनवलेला नाही.', 'No Study Plan made yet.')}</p>`; return; }
       const pr = d.progress;
-      const st = { ahead: '🚀 पुढे आहे', on_track: '✅ वेळेवर', behind: '⚠️ मागे पडलाय' }[pr.onTrack.status] || '';
+      const st = (_en ? { ahead: '🚀 Ahead', on_track: '✅ On track', behind: '⚠️ Behind' } : { ahead: '🚀 पुढे आहे', on_track: '✅ वेळेवर', behind: '⚠️ मागे पडलाय' })[pr.onTrack.status] || '';
       const icon = { notes: '📓', exercise: '📄', passage: '📖', mcq: '📝' };
       body.innerHTML = `
         <div class="pd-fee-card">
-          <div class="pd-fee-header"><span class="pd-fee-label">📅 ${_esc(d.examName)}</span><span class="pd-fee-badge">${pr.examCountdownDays} दिवस बाकी</span></div>
+          <div class="pd-fee-header"><span class="pd-fee-label">📅 ${_esc(d.examName)}</span><span class="pd-fee-badge">${pr.examCountdownDays} ${t('दिवस बाकी', 'days left')}</span></div>
           <div class="fee-progress-wrap" style="margin:8px 0 4px"><div class="fee-progress-bar" style="width:${pr.overallPercent}%"></div></div>
-          <div style="font-size:0.8rem;text-align:right">${pr.overallPercent}% पूर्ण (${pr.completedOverall}/${pr.totalItemsOverall})</div>
+          <div style="font-size:0.8rem;text-align:right">${pr.overallPercent}% ${t('पूर्ण', 'done')} (${pr.completedOverall}/${pr.totalItemsOverall})</div>
           <div class="pd-fee-amounts">
-            <div class="pd-fee-amt-row"><span>स्थिती</span><strong>${st}</strong></div>
-            <div class="pd-fee-amt-row"><span>अपेक्षित / प्रत्यक्ष</span><strong>${pr.onTrack.expectedPercent}% / ${pr.onTrack.actualPercent}%</strong></div>
-            <div class="pd-fee-amt-row"><span>🔥 Streak</span><strong>${pr.streak} दिवस</strong></div>
-            <div class="pd-fee-amt-row"><span>आजचे काम</span><strong>${pr.today.completed}/${pr.today.total}</strong></div>
+            <div class="pd-fee-amt-row"><span>${t('स्थिती', 'Status')}</span><strong>${st}</strong></div>
+            <div class="pd-fee-amt-row"><span>${t('अपेक्षित / प्रत्यक्ष', 'Expected / actual')}</span><strong>${pr.onTrack.expectedPercent}% / ${pr.onTrack.actualPercent}%</strong></div>
+            <div class="pd-fee-amt-row"><span>🔥 Streak</span><strong>${pr.streak} ${t('दिवस', 'days')}</strong></div>
+            <div class="pd-fee-amt-row"><span>${t('आजचे काम', "Today's work")}</span><strong>${pr.today.completed}/${pr.today.total}</strong></div>
           </div>
         </div>
-        <h4 style="margin:12px 0 4px">विषयानुसार</h4>
+        <h4 style="margin:12px 0 4px">${t('विषयानुसार', 'By subject')}</h4>
         ${pr.bySubject.map(s => `<div class="pd-sug-row"><span class="pd-sug-subject">${_esc(s.subjectId)}</span><span class="pd-sug-pct">${s.percent}%</span><span class="pd-sug-tag">${s.completed}/${s.totalItems}</span></div>`).join('')}
-        <h4 style="margin:12px 0 4px">आजचे tasks</h4>
-        ${d.engine ? `<p class="td-hint">🧑‍🏫 Digital Teacher रोज धडा निवडतो — आज ${pr.today.completed}/${pr.today.total} tests झाल्या.</p>` : (d.today || []).length ? d.today.map(t => `<div class="pd-sug-row"><span class="pd-sug-subject">${icon[t.itemType] || '📌'} ${_esc(t.label || t.chapterName)}</span><span class="pd-sug-tag">${t.status === 'completed' ? '✔ पूर्ण' : t.status === 'skipped' ? 'वगळले' : 'बाकी'}</span></div>`).join('') : '<p class="td-hint">आज काही task नाही.</p>'}`;
+        <h4 style="margin:12px 0 4px">${t('आजचे tasks', "Today's tasks")}</h4>
+        ${d.engine ? `<p class="td-hint">${t(`🧑‍🏫 Digital Teacher रोज धडा निवडतो — आज ${pr.today.completed}/${pr.today.total} tests झाल्या.`, `🧑‍🏫 The Digital Teacher picks a lesson every day — today ${pr.today.completed}/${pr.today.total} tests done.`)}</p>` : (d.today || []).length ? d.today.map(x => `<div class="pd-sug-row"><span class="pd-sug-subject">${icon[x.itemType] || '📌'} ${_esc(x.label || x.chapterName)}</span><span class="pd-sug-tag">${x.status === 'completed' ? t('✔ पूर्ण', '✔ Done') : x.status === 'skipped' ? t('वगळले', 'Skipped') : t('बाकी', 'Pending')}</span></div>`).join('') : `<p class="td-hint">${t('आज काही task नाही.', 'No task today.')}</p>`}`;
     } catch (err) {
       body.innerHTML = `<p class="td-hint" style="color:var(--error)">${_esc(err.message || 'Failed to load')}</p>`;
     }
@@ -198,7 +209,7 @@ const PARENT_DASHBOARD = (() => {
     try {
       const attempts = await _cacheFirst('attempts:' + studentCode, () => API.fetchChildAttempts(studentCode));
       if (!attempts.length) {
-        body.innerHTML = '<p class="td-hint">कोणतेही test attempts नाहीत.</p>';
+        body.innerHTML = `<p class="td-hint">${t('कोणतेही test attempts नाहीत.', 'No tests taken yet.')}</p>`;
         return;
       }
 
@@ -248,7 +259,7 @@ const PARENT_DASHBOARD = (() => {
     const recentRows = attempts.slice(0, 10).map(a => {
       const pct  = _max(a) > 0 ? Math.round((_got(a) / _max(a)) * 100) : 0;
       const cls  = pct >= 70 ? 'td-score-good' : pct >= 40 ? 'td-score-avg' : 'td-score-low';
-      const date = new Date(a.submitted_at).toLocaleString('mr-IN', { dateStyle: 'short', timeStyle: 'short' });
+      const date = new Date(a.submitted_at).toLocaleString(_loc(), { dateStyle: 'short', timeStyle: 'short' });
       return `<div class="td-attempt-row">
         <div class="td-attempt-meta">
           <span class="td-attempt-title">${_esc(a.quiz_title || a.quiz_id)}</span>
@@ -262,7 +273,7 @@ const PARENT_DASHBOARD = (() => {
       <div class="pd-overview-chips">
         <div class="pd-chip">
           <strong>${totalTests}</strong>
-          <small>Tests दिले</small>
+          <small>${t('Tests दिले', 'Tests taken')}</small>
         </div>
         <div class="pd-chip ${overallCls}">
           <strong>${overallPct}%</strong>
@@ -276,10 +287,10 @@ const PARENT_DASHBOARD = (() => {
 
       <div class="pd-sug-card">
         <div class="pd-sug-header">📚 Subject-wise Performance</div>
-        ${subRows || '<p class="td-hint" style="margin:4px 0">Data नाही</p>'}
+        ${subRows || `<p class="td-hint" style="margin:4px 0">${t('Data नाही', 'No data')}</p>`}
       </div>
 
-      <div class="pd-section-title">🕐 अलीकडील Tests</div>
+      <div class="pd-section-title">🕐 ${t('अलीकडील Tests', 'Recent tests')}</div>
       ${recentRows}`;
   }
 
@@ -293,7 +304,7 @@ const PARENT_DASHBOARD = (() => {
     try {
       const records = await _cacheFirst('fee:' + studentCode, () => API.fetchChildFee(studentCode));
       if (!records.length) {
-        body.innerHTML = '<p class="td-hint">कोणतीही fee entry नाही.<br>Admin / Teacher ला सांगा.</p>';
+        body.innerHTML = `<p class="td-hint">${t('कोणतीही fee entry नाही.<br>Admin / Teacher ला सांगा.', 'No fee entry yet.<br>Please tell the Admin / Teacher.')}</p>`;
         return;
       }
       body.innerHTML = records.map(_buildFeeCard).join('');
@@ -306,13 +317,13 @@ const PARENT_DASHBOARD = (() => {
     const remaining = r.total_amount - r.paid_amount;
     const pct       = r.total_amount > 0 ? Math.round((r.paid_amount / r.total_amount) * 100) : 0;
     const statusIcon = r.status === 'paid' ? '✅' : r.status === 'partial' ? '🟡' : '🔴';
-    const statusText = r.status === 'paid' ? 'पूर्ण भरली' : r.status === 'partial' ? 'अंशतः भरली' : 'बाकी आहे';
-    const dueDate    = r.due_date ? new Date(r.due_date).toLocaleDateString('mr-IN') : '—';
+    const statusText = r.status === 'paid' ? t('पूर्ण भरली', 'Paid in full') : r.status === 'partial' ? t('अंशतः भरली', 'Partly paid') : t('बाकी आहे', 'Due');
+    const dueDate    = r.due_date ? new Date(r.due_date).toLocaleDateString(_loc()) : '—';
 
     const nextInstallRow = (r.status !== 'paid' && r.next_installment_amount > 0)
       ? `<div class="pd-fee-next">
-           📅 पुढची Installment: <strong>₹${r.next_installment_amount}</strong>
-           ${r.next_installment_date ? ' — ' + new Date(r.next_installment_date).toLocaleDateString('mr-IN') : ''}
+           📅 ${t('पुढची Installment', 'Next installment')}: <strong>₹${r.next_installment_amount}</strong>
+           ${r.next_installment_date ? ' — ' + new Date(r.next_installment_date).toLocaleDateString(_loc()) : ''}
          </div>`
       : '';
 
@@ -320,7 +331,7 @@ const PARENT_DASHBOARD = (() => {
       ? `<details class="fee-payment-history">
            <summary>Payment History (${r.payments.length})</summary>
            ${r.payments.map(p => {
-             const d = new Date(p.paid_at).toLocaleDateString('mr-IN');
+             const d = new Date(p.paid_at).toLocaleDateString(_loc());
              return `<div class="fee-pay-hist-row">₹${p.amount} · ${_modeLabel(p.payment_mode)} — ${d}${p.note ? ' · ' + _esc(p.note) : ''}</div>`;
            }).join('')}
          </details>`
@@ -335,15 +346,15 @@ const PARENT_DASHBOARD = (() => {
 
       <div class="pd-fee-amounts">
         <div class="pd-fee-amt-row">
-          <span>एकूण फी</span>
+          <span>${t('एकूण फी', 'Total fee')}</span>
           <strong>₹${r.total_amount}</strong>
         </div>
         <div class="pd-fee-amt-row">
-          <span>भरलेली</span>
+          <span>${t('भरलेली', 'Paid')}</span>
           <strong style="color:var(--success,#22c55e)">₹${r.paid_amount}</strong>
         </div>
         <div class="pd-fee-amt-row">
-          <span>बाकी</span>
+          <span>${t('बाकी', 'Due')}</span>
           <strong style="color:var(--error,#ef4444)">₹${remaining}</strong>
         </div>
       </div>
@@ -351,7 +362,7 @@ const PARENT_DASHBOARD = (() => {
       <div class="fee-progress-wrap" style="margin:8px 0 4px">
         <div class="fee-progress-bar" style="width:${pct}%"></div>
       </div>
-      <div style="font-size:0.75rem;color:var(--text2);text-align:right;margin-bottom:6px">${pct}% भरली</div>
+      <div style="font-size:0.75rem;color:var(--text2);text-align:right;margin-bottom:6px">${pct}% ${t('भरली', 'paid')}</div>
 
       ${nextInstallRow}
       ${payHistory}
