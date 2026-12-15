@@ -300,6 +300,13 @@ const EXAM_SECTION = (() => {
   function startExamRegistration(b, l) {
     setSection('exam', l); ls.put(CHKEY, { name: b.name, group: 'exam', lang: l }); ls.set(OPENREG, '1');
   }
+  // 🎯 one ad for every exam course (?free=1&sec=exam, owner 2026-12-15): Register opens on the exam tab, nothing chosen yet;
+  // the ad id goes with the registration (selfRegister ad_id) so Ads studio counts it per course
+  const REGAD = 'xs_reg_ad';
+  function openExamRegistration(l, ad) { setSection('exam', l); ls.set(CHKEY, ''); if (ad) ls.set(REGAD, ad); ls.set(OPENREG, '1'); }
+  function regAd() { return ls.get(REGAD).replace(/[^a-z0-9-]/gi, '').slice(0, 40); }
+  function setRegAd(ad) { ls.set(REGAD, ad || ''); }
+  function clearRegAd() { ls.set(REGAD, ''); }
   function takeOpenReg() { const x = ls.get(OPENREG) === '1'; if (x) ls.set(OPENREG, ''); return x; }
 
   // ── 2. the login / registration screen follows the section ──
@@ -795,7 +802,7 @@ const EXAM_SECTION = (() => {
 
   return {
     current, isExam, isExamBatch, isExamStudent, lang, t, regLang, regT, applyRegLang, applyRegDone, freeDaysOf, filter, setSection, choose, beforeOnboarding, applyOnboarding, needsSchool,
-    mountPicker, mountRegPicker, startExamRegistration, takeOpenReg, ensureCss: css,
+    mountPicker, mountRegPicker, startExamRegistration, openExamRegistration, regAd, setRegAd, clearRegAd, takeOpenReg, ensureCss: css,
     tone, parseReferrer, rememberReferrer, referrerCourse, applyReferrerToRegistration, applyChosenToRegistration, chosenCourse, afterLogin,
     schedule, mahaState, mahaLocked, openMaha, onResult, showResult, rankCanvas, shareCard, sendRank, retryPending, results,
     onHome, soonList, sendVotes, votes, customs, addCustom, changeFromProfile, refresh, setClock,

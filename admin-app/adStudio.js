@@ -38,8 +38,11 @@ const AD_STUDIO = (() => {
   // 11वी–12वी (JEE / NEET / CET / CUET / NDA): the student chooses as much as the parent
   const SENIOR = { parent: { share: 45, ages: [38, 55] }, student: { share: 40, ages: [16, 21] } };
   const _senior = () => (_content[st.batch]?.exam?.group === 'senior') || /\b(11|12)(th|वी)?\b|\bjee\b|neet|\bcet\b|cuet|\bnda\b/i.test(st.batch || '');
-  const _share = k => (_senior() && SENIOR[k]?.share) || AUD[k].share;
-  const _ages = k => (_senior() && SENIOR[k]?.ages) || AUD[k].ages;
+  // 🎯 MAHATET (owner 2026-12-15): the candidates themselves (D.Ed / B.Ed, about 21–40), not parents
+  const TETAUD = { parent: { share: 0 }, student: { share: 100, ages: [21, 40] }, school: { share: 0 } };
+  const _tet = () => st.batch === '__tet__' || /mahatet|\btet\b/i.test(st.batch || '');
+  const _share = k => (_tet() ? TETAUD[k]?.share ?? AUD[k].share : (_senior() && SENIOR[k]?.share) || AUD[k].share);
+  const _ages = k => (_tet() && TETAUD[k]?.ages) || (_senior() && SENIOR[k]?.ages) || AUD[k].ages;
 
   let _batches = [], _exams = [], _events = [], _cfg = {}, _ready = false;
   // what a class is: 'comp' = स्पर्धा परीक्षा (MCQ ads), 'reg' = regular class (notes + exercise
@@ -82,7 +85,7 @@ const AD_STUDIO = (() => {
       mcqs, mcq: mcqs.length ? mcqs[(st.qi || 0) % mcqs.length] : null, site: sx, loaded: !!_content[st.batch],
       trio: _trio(mcqs),
       // the figure question (बाण फिरतो) fits only school-level ability tests
-      matType: isAll() || /nmms|navodaya|नवोदय|scholar|शिष्यवृत्ती|aissee|sainik|सैनिक|\brms\b|rimc|mts|olymp|ntse/i.test(st.batch || ''),
+      matType: st.batch === SCHOOL_ALL || /nmms|navodaya|नवोदय|scholar|शिष्यवृत्ती|aissee|sainik|सैनिक|\brms\b|rimc|mts|olymp|ntse/i.test(st.batch || ''),
       loss: sx?.ad_loss_mr ? [sx.ad_loss_mr, sx.ad_loss_en || sx.ad_loss_mr] : nmms ? ['…आणि ₹48,000 ची NMMS शिष्यवृत्ती गेली', '…and lost the ₹48,000 NMMS scholarship'] : null,
       days: exam ? Math.max(0, Math.ceil((new Date(exam.date).setHours(0, 0, 0, 0) - new Date().setHours(0, 0, 0, 0)) / 864e5)) : null,
       examTitle: exam?.title || '',
@@ -177,6 +180,25 @@ const AD_STUDIO = (() => {
       let i = v.scenes.findIndex(k => k === 'trio' || k === 'question');
       if (i < 0) i = v.scenes.indexOf('exdemo'); if (i < 0) i = v.scenes.indexOf('notes');
       v.scenes.splice(i >= 0 ? i + 1 : v.scenes.length - 1, 0, 'penphone');
+    }
+    // 🎯 MAHATET: one ad for the candidates; the parent / child texts do not fit an adult exam
+    if (_tet()) {
+      for (const v of Object.values(V)) if (!isTeacher(v.aud) && !v.custom) { v.ok = false; v.why = 'MAHATET साठी 🎓 विभागातला "🎯 MAHATET उमेदवार" ad वापरा'; }
+      V.tet = {
+        aud: 'student', kind: 'comp', name: '🎯 MAHATET उमेदवार', ok: true,
+        hook: ['शिक्षक व्हायचंय?', 'Want to be a teacher?'], hook2: ['MAHATET ची तयारी · फोनवर', 'MAHATET prep · on your phone'],
+        scenes: ['hook', 'features', 'offer'],
+        copy: [`👩‍🏫 शिक्षक व्हायचंय? MAHATET पेपर 1 (1ली–5वी) आणि पेपर 2 (गणित-विज्ञान, सामाजिक शास्त्रे) ची तयारी आता फोनवर.
+🎓 Digital Teacher धडा शिकवतो · ⭐ जुन्या पेपरचे प्रश्न · प्रत्येक धड्याला Test 1–4 + Unlimited · 🏆 दर रविवारी महा-Test आणि क्रमांक.
+🎁 पहिले 2 दिवस App पूर्ण मोफत · मराठी व English
+🔜 लवकरच: TAIT, CTET, पोलीस भरती, तलाठी, MPSC`,
+          `👩‍🏫 Want to be a teacher? Prepare for MAHATET Paper 1 (Classes 1–5) and Paper 2 (Maths-Science, Social Science) on your phone.
+🎓 The Digital Teacher teaches every lesson · ⭐ past-paper questions · Test 1–4 + unlimited tests for every lesson · 🏆 a Maha-Test with ranks every Sunday.
+🎁 The first 2 days of the app are fully free · Marathi and English
+🔜 Coming soon: TAIT, CTET, Police Bharti, Talathi, MPSC`],
+        headline: ['MAHATET तयारी · 2 दिवस मोफत', 'MAHATET prep · 2 days free'],
+      };
+      return V;
     }
     if (!f.mcq && !f.matType) {
       const why = !f.loaded ? '⏳ उघडत आहे…' : 'या class च्या free test मध्ये अजून ad साठी योग्य प्रश्न नाही (चित्र / सूत्र नसलेला, 4 पर्यायांचा)';
@@ -1112,8 +1134,12 @@ const AD_STUDIO = (() => {
   // ── ad id + link + text ──
   // 🎒 one ad for every school course (owner 2026-12-15): the link carries no class, the parent picks it (the
   // funnel then counts the ad per chosen course — /guest/admin/funnel by_ad_course)
-  const SCHOOL_ALL = '__school__', isAll = () => st.batch === SCHOOL_ALL;
-  const _bslug = () => (isAll() ? 'school' : _slug(st.batch));
+  // 🎯 the same for every MAHATET course (owner 2026-12-15): the link opens Register on the exam tab (?sec=exam), the
+  // candidate picks the paper; the registration is the ad's row, split per course (guest leadForAdRegistration)
+  const SCHOOL_ALL = '__school__', TET_ALL = '__tet__';
+  const ALL = { [SCHOOL_ALL]: { slug: 'school', sec: 'school', label: 'शालेय परीक्षा (4थी · 7वी · AISSEE)' }, [TET_ALL]: { slug: 'mahatet', sec: 'exam', label: 'MAHATET (पेपर 1 · पेपर 2)' } };
+  const isAll = () => !!ALL[st.batch];
+  const _bslug = () => (isAll() ? ALL[st.batch].slug : _slug(st.batch));
   const _slug = s => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 24) || 'class';
   const _audOf = v => _variants(_facts())[v]?.aud || 'parent';
   // teacher ads are not tied to a class: t-<variant>
@@ -1125,7 +1151,7 @@ const AD_STUDIO = (() => {
   //    for the class chosen here (the ad's course)
   const adLink = (v = st.v) => isTeacher(_audOf(v))
     ? `${SITE}/book-demo?src=${_src()}&ad=${encodeURIComponent(adId(v))}${st.batch && !isAll() ? '&course=' + encodeURIComponent(st.batch) : ''}`
-    : isAll() ? `${SITE}/student-app/?free=1&sec=school&src=${_src()}&ad=${encodeURIComponent(adId(v))}`
+    : isAll() ? `${SITE}/student-app/?free=1&sec=${ALL[st.batch].sec}&src=${_src()}&ad=${encodeURIComponent(adId(v))}`
     : `${SITE}/student-app/?free=1&batch=${encodeURIComponent(st.batch)}${_variants(_facts())[v]?.kind === 'reg' ? '&k=r' : ''}&src=${_src()}&ad=${encodeURIComponent(adId(v))}`;
   // the ad's parts (also what goes to Meta)
   function adParts(v = st.v) {
@@ -1781,7 +1807,7 @@ const AD_STUDIO = (() => {
         // one ad, several courses (owner 2026-12-15: the school video): the course each parent picked under the ad
         const courseSplit = id => {
           const c = f.by_ad_course?.[id] || {}, ks = Object.keys(c);
-          if (ks.length < 2 && !(ks.length === 1 && ks[0] === '—') && !id.startsWith('school-')) return '';
+          if (ks.length < 2 && !(ks.length === 1 && ks[0] === '—') && !/^(yt-)?(school|mahatet)-/.test(id)) return '';
           return '<small class="ads-meta" style="display:block">' + ks.sort((p, q) => (c[q].tested || 0) - (c[p].tested || 0))
             .map(k => `📚 ${_esc(k === '—' ? 'course निवडला नाही' : k)}: उघडली ${c[k].opened || 0} · test ${c[k].tested || 0} · नंबर ${c[k].lead || 0} · pay ${c[k].paid || 0}`).join('<br>') + '</small>';
         };
@@ -2620,7 +2646,7 @@ const AD_STUDIO = (() => {
     ]);
     _batches = b; _exams = ex; _events = ev; _cfg = cfgRes || {};
     const sel = $('ads-batch');
-    sel.innerHTML = `<option value="${SCHOOL_ALL}">🎒 सगळे शालेय courses (एकच video) — पालक course निवडतात</option>` + _batches.map(x0 => `<option value="${_esc(x0.name)}">${_esc(x0.name)} (${Number(x0.free_tests) || 0} free tests)</option>`).join('');
+    sel.innerHTML = `<option value="${SCHOOL_ALL}">🎒 सगळे शालेय courses (एकच video) — पालक course निवडतात</option><option value="${TET_ALL}">🎯 सगळे MAHATET courses (एकच video) — उमेदवार पेपर निवडतात</option>` + _batches.map(x0 => `<option value="${_esc(x0.name)}">${_esc(x0.name)} (${Number(x0.free_tests) || 0} free tests)</option>`).join('');
     if (!isAll() && (!st.batch || !_batches.some(x0 => x0.name === st.batch))) st.batch = (_batches.find(x0 => /nmms/i.test(x0.name)) || _batches[0] || {}).name || '';
     sel.value = st.batch;
     if (!st.label) $('ads-label').value = _defaultLabel();
@@ -2635,7 +2661,7 @@ const AD_STUDIO = (() => {
   // the class's kind (guessed / chosen) and, for a regular class, its real content
   function _setBatchKind() {
     st.kind = isAll() ? 'comp' : _kindOf(st.batch);
-    if (isAll()) _content[SCHOOL_ALL] = _content[SCHOOL_ALL] || { subjects: [] };
+    if (isAll()) _content[st.batch] = _content[st.batch] || { subjects: [] };
     st.t0 = performance.now();
     _paintSide();
     if (st.batch && !_content[st.batch]) {
@@ -2645,7 +2671,7 @@ const AD_STUDIO = (() => {
     }
   }
   // "8th NMMS EXAM 26-27 BATCH" → "8th NMMS"
-  function _defaultLabel() { if (isAll()) return 'शालेय परीक्षा (4थी · 7वी · AISSEE)'; return String(st.batch || '').replace(/\b(batch|exam|class)\b/gi, '').replace(/\d{2}\s*-\s*\d{2}/g, '').replace(/\s+/g, ' ').trim().slice(0, 30); }
+  function _defaultLabel() { if (isAll()) return ALL[st.batch].label; return String(st.batch || '').replace(/\b(batch|exam|class)\b/gi, '').replace(/\d{2}\s*-\s*\d{2}/g, '').replace(/\s+/g, ' ').trim().slice(0, 30); }
 
   return { init, verdicts, adLink, adText, adParts, record, drawAt, sendToMeta, sendAllToMeta, sendLibToMeta, __fileId: f => _fileId(f), audioPlan, playWithSound, __mix: _mix, __score: (...a) => _score(...a), __scripts: _scripts, __shots: _shots, __phValues: () => _phValues(_facts()), __st: st, __content: _content, __voice: _voice, __adId: adId, __vidCheck: (...a) => _vidCheck(...a) };
 })();

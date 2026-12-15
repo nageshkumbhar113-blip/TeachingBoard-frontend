@@ -150,6 +150,8 @@ const GUEST = (() => {
       g: (q.get('g') || '').toUpperCase().replace(/[^0-9A-F]/g, '').slice(0, 10),
       // pe=1: straight to the parent's "register + send the child the link" (from the महा-Test page)
       pe: q.get('pe') === '1',
+      // sec=exam: one ad for every exam course (Ads studio 🎯) — straight to Register on the exam tab
+      sec: q.get('sec') === 'exam' ? 'exam' : '',
     };
   }
   function wantsEntry() { return entryParams().free; }
@@ -184,6 +186,10 @@ const GUEST = (() => {
       _toast(T(`👋 ${prof?.name || 'नमस्कार'}, तुझी Free test उघडत आहे…`, `👋 ${prof?.name || 'Hello'}, your free test is opening…`), 'success');
       _auto = true;
       return true;
+    }
+    if (p.sec === 'exam' && !p.batch && window.EXAM_SECTION?.openExamRegistration) {
+      EXAM_SECTION.openExamRegistration('', p.ad ? p.ad : '');
+      return false;
     }
     const challenge = p.quiz && p.batch ? { quiz: p.quiz, batch: p.batch, from: p.from, fp: p.fp, ref: p.ref } : null;
     // ?ref=CODE without a test = a student's own share link (Refer & Earn)
@@ -433,7 +439,7 @@ const GUEST = (() => {
           try {
             const plans = await API.getBatchPlans();
             examBox.dataset.ok = '1';
-            EXAM_SECTION.mountPicker(examBox, { list: plans, only: 'exam', onPick: (c, l) => { EXAM_SECTION.startExamRegistration(c, l); _close(el); resolve(false); } });
+            EXAM_SECTION.mountPicker(examBox, { list: plans, only: 'exam', onPick: (c, l) => { EXAM_SECTION.startExamRegistration(c, l); if (src === 'ad' && ref) EXAM_SECTION.setRegAd?.(ref); _close(el); resolve(false); } });
           } catch { examBox.innerHTML = `<p class="gx-sub">${navigator.onLine ? T('Server ला जोडता आलं नाही.', 'Could not reach the server.') : T('Internet नाही.', 'No internet.')}</p>`; }
         }
       };

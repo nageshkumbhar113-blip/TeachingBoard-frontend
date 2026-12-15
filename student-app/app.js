@@ -1489,8 +1489,9 @@ const APP = (() => {
         if (server && window.API?.setApiUrl) API.setApiUrl(server);
 
         const tgReg = (await window.EXAM_SECTION?.tgRegFields?.().catch(() => ({}))) || {};   // 📨 the signed Telegram link
-        const res = await API.selfRegister({ name, mobile, school_name, pin, batch, ...(teacher_code ? { teacher_code } : {}), ...(_friendRefCode ? { ref_code: _friendRefCode } : {}), ...tgReg });
+        const res = await API.selfRegister({ name, mobile, school_name, pin, batch, ...(teacher_code ? { teacher_code } : {}), ...(_friendRefCode ? { ref_code: _friendRefCode } : {}), ...tgReg, ...(window.EXAM_SECTION?.regAd?.() ? { ad_id: EXAM_SECTION.regAd() } : {}) });
         const code = res?.student_code || '';
+        window.EXAM_SECTION?.clearRegAd?.();   // the ad counted once
 
         const codeEl = document.getElementById('reg-success-code');
         if (codeEl) codeEl.textContent = code;
