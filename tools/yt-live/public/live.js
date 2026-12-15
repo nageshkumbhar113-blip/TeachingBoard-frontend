@@ -58,6 +58,10 @@
     const W = en ? { '×': ' times ', '÷': ' divided by ', '=': ' equals ', '→': ', then ', '−': ' minus ', '+': ' plus ', '%': ' percent', '₹': ' rupees ', '²': ' squared', '³': ' cubed', '√': ' square root of ', '≠': ' is not ', '>': ' greater than ', '<': ' less than ' }
       : { '×': ' गुणिले ', '÷': ' भागिले ', '=': ' बरोबर ', '→': ', मग ', '−': ' वजा ', '+': ' अधिक ', '%': ' टक्के', '₹': ' रुपये ', '²': ' चा वर्ग', '³': ' चा घन', '√': ' वर्गमूळ ', '≠': ' बरोबर नाही ', '>': ' पेक्षा मोठा ', '<': ' पेक्षा लहान ' };
     t = t.replace(/(\d)\s*-\s*(\d)/g, '$1 − $2').replace(/(\d+)\s*\/\s*(\d+)/g, en ? '$1 by $2' : '$1 बटा $2');
+    // units after a number are read in full (owner 2026-12-15: "मी" was read as "I", "सेमी" as "से मी")
+    const U = en ? [['sq\\.?\\s*cm', 'square centimetres'], ['sq\\.?\\s*m', 'square metres'], ['cm', 'centimetres'], ['mm', 'millimetres'], ['km', 'kilometres'], ['kg', 'kilograms'], ['ml', 'millilitres'], ['m', 'metres'], ['g', 'grams'], ['l', 'litres'], ['hrs?', 'hours'], ['mins?', 'minutes'], ['secs?', 'seconds']]
+      : [['चौ\\.?\\s*से\\.?\\s*मी\\.?', 'चौरस सेंटीमीटर'], ['चौ\\.?\\s*मी\\.?', 'चौरस मीटर'], ['घ\\.?\\s*से\\.?\\s*मी\\.?', 'घन सेंटीमीटर'], ['घ\\.?\\s*मी\\.?', 'घन मीटर'], ['से\\.?\\s*मी\\.?', 'सेंटीमीटर'], ['मि\\.?\\s*मी\\.?', 'मिलिमीटर'], ['कि\\.?\\s*मी\\.?', 'किलोमीटर'], ['कि\\.?\\s*ग्रॅ\\.?(?:म)?', 'किलोग्रॅम'], ['मि\\.?\\s*ली\\.?', 'मिलिलीटर'], ['ग्रॅ\\.?', 'ग्रॅम'], ['ली\\.?', 'लीटर'], ['लि\\.?', 'लीटर'], ['मी\\.?', 'मीटर'], ['मि\\.?', 'मिनिटे'], ['से\\.?', 'सेकंद']];
+    for (const [a, b] of U) t = t.replace(new RegExp(`(\\d)\\s*${a}(?![\\u0900-\\u097FA-Za-z])`, en ? 'gi' : 'g'), `$1 ${b}`);
     for (const [k, v] of Object.entries(W)) t = t.split(k).join(v);
     return t.replace(/_{2,}/g, en ? ' blank ' : ' रिकामी जागा ').replace(/\s+/g, ' ').trim();
   }
