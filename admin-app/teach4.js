@@ -334,4 +334,136 @@
       tip: tx(en, 'शेवटी उत्तर परत कि.ग्रॅ.–ग्रॅ. मध्ये पर्यायांसारखं लिहा.', 'Finally write the answer back in kg–g like the options.'),
     }),
   });
+
+  // ───────── विभाज्यता, मूळ संख्या ─────────
+  E.teachAdd({
+    divisors: (q, en) => ({
+      idea: tx(en, '36 लाडू समान रांगांत लावायचे: 1 रांग 36, 2 रांगा 18, 3 रांगा 12, 4 रांगा 9, 6 रांगा 6. प्रत्येक रांगांची संख्या म्हणजे एक विभाजक — म्हणून विभाजक जोडीने येतात.', 'Arrange 36 sweets in equal rows: 1 row of 36, 2 of 18, 3 of 12, 4 of 9, 6 of 6. Each number of rows is a divisor — so divisors come in pairs.'),
+      easy: tx(en, '1 पासून भागत जा आणि जोडी लिहा; जोडीतले दोन आकडे एकमेकांना भेटले की थांबा.', 'Divide from 1 upwards and write the pairs; stop when the pair meets in the middle.'),
+      trap: tx(en, '1 आणि ती संख्या स्वतः हेही विभाजक आहेत — त्यांना मोजायला विसरू नका. वर्गसंख्येत मधला विभाजक (6 × 6) एकदाच मोजा.', '1 and the number itself are divisors too — do not forget them. In a square number count the middle divisor (6 × 6) once.'),
+      tip: tx(en, 'जोड्या लिहा, मग मोजा — काहीही सुटत नाही.', 'Write the pairs, then count — nothing is missed.'),
+    }),
+    divisible: (q, en) => ({
+      idea: tx(en, 'मोठी संख्या न भागता "भाग जातो का" हे ओळखायच्या कसोट्या: 2 — शेवटचा अंक सम; 5 — शेवटी 0 किंवा 5; 10 — शेवटी 0; 3 आणि 9 — अंकांची बेरीज 3/9 ने भागते; 4 — शेवटचे दोन अंक 4 ने भागतात.', 'Tests to know "does it divide" without dividing: 2 — last digit even; 5 — ends in 0 or 5; 10 — ends in 0; 3 and 9 — digit sum divisible by 3/9; 4 — last two digits divisible by 4.'),
+      easy: tx(en, 'अंकांची बेरीज मोठी आली तर तिचीही पुन्हा बेरीज करा (33 → 6).', 'If the digit sum is big, add its digits again (33 → 6).'),
+      trap: tx(en, '3 ची कसोटी फक्त शेवटच्या अंकावर लावणे — 3 साठी सगळ्या अंकांची बेरीज लागते.', 'Using only the last digit for 3 — the test for 3 needs the sum of all digits.'),
+      tip: tx(en, 'प्रत्येक पर्यायाची अंक-बेरीज मनात करा — भागाकार नको.', 'Add each option\'s digits in your head — no division needed.'),
+    }),
+    multNth: (q, en) => ({
+      idea: tx(en, '14 च्या पटी म्हणजे 14 चा पाढा: 14, 28, 42, 56… पाढ्यात 4 थी संख्या = 14 × 4.', 'Multiples of 14 are its table: 14, 28, 42, 56… The 4th one = 14 × 4.'),
+      easy: tx(en, 'n वी संख्या = संख्या × n — पाढा लिहायची गरज नाही.', 'The nth one = number × n — no need to write the table.'),
+      trap: tx(en, 'पहिली पट 0 समजणे — पहिली पट ती संख्या स्वतःच.', 'Taking 0 as the first multiple — the first multiple is the number itself.'),
+      tip: tx(en, 'एक गुणाकार — 5 सेकंद.', 'One multiplication — 5 seconds.'),
+    }),
+    primePair: (q, en) => ({
+      idea: tx(en, 'जोडमूळ = दोन्ही मूळ संख्या आणि फरक 2 (11, 13). सहमूळ = दोघांना 1 शिवाय दुसरा सामाईक विभाजक नाही (8, 9) — त्या मूळ असायलाच हव्या असं नाही.', 'Twin primes = both prime with a difference of 2 (11, 13). Co-primes = no common divisor except 1 (8, 9) — they need not be prime.'),
+      easy: tx(en, 'दोन्ही सम असतील तर 2 सामाईक — लगेच सहमूळ नाहीत.', 'If both are even, 2 is common — at once not co-prime.'),
+      trap: tx(en, 'सहमूळ संख्या मूळच असल्या पाहिजेत असं समजणे — 8 व 9 सहमूळ आहेत.', 'Thinking co-primes must be primes — 8 and 9 are co-prime.'),
+      tip: tx(en, 'फरक 2 आणि दोन्ही मूळ? → जोडमूळ. सामाईक विभाजक फक्त 1? → सहमूळ.', 'Difference 2 and both prime? → twin. Only 1 in common? → co-prime.'),
+    }),
+    primeCount: (q, en) => ({
+      idea: tx(en, 'मूळ संख्येला फक्त दोन विभाजक: 1 आणि ती स्वतः. 1 ला एकच विभाजक, म्हणून 1 मूळही नाही, संयुक्तही नाही.', 'A prime has exactly two divisors: 1 and itself. 1 has only one, so 1 is neither prime nor composite.'),
+      easy: tx(en, 'हे आकडे पाठ करा: 1–10 मध्ये 4, 1–20 मध्ये 8, 1–30 मध्ये 10, 1–50 मध्ये 15, 1–100 मध्ये 25 मूळ संख्या.', 'Learn these: 4 primes in 1–10, 8 in 1–20, 10 in 1–30, 15 in 1–50, 25 in 1–100.'),
+      trap: tx(en, 'संयुक्त संख्या मोजताना 1 सुद्धा मोजणे — संयुक्त = एकूण − मूळ − 1.', 'Counting 1 among composites — composites = total − primes − 1.'),
+      tip: tx(en, 'पाठ असलेले आकडे वापरा — मोजायची गरज नाही.', 'Use the numbers you learnt — no counting.'),
+    }),
+    squareCount: (q, en) => ({
+      idea: tx(en, 'वर्गसंख्या = एखादी संख्या × तीच: 1, 4, 9, 16, 25, 36, 49, 64, 81, 100. चौरसात मांडता येणारे ठिपके.', 'A square number = a number × itself: 1, 4, 9, 16, 25, 36, 49, 64, 81, 100. Dots that make a square.'),
+      easy: tx(en, '1 ते 10 चे वर्ग एका ओळीत लिहा, मग अट लावून मोजा.', 'Write the squares of 1 to 10 in a row, then count those that fit the condition.'),
+      trap: tx(en, '1 ही सुद्धा वर्गसंख्या (1 × 1) — ती विसरू नका.', '1 is also a square (1 × 1) — do not forget it.'),
+      tip: tx(en, 'वर्गांची ओळ पाठ असली की प्रश्न 10 सेकंदांत.', 'With the squares learnt, 10 seconds.'),
+    }),
+    triNum: (q, en) => ({
+      idea: tx(en, 'त्रिकोणी संख्या = ठिपक्यांचा त्रिकोण: 1, 3, 6, 10, 15 … म्हणजे 1, 1+2, 1+2+3 … वर्गसंख्येचा एकक अंक फक्त 0, 1, 4, 5, 6, 9 असतो.', 'Triangular numbers make a triangle of dots: 1, 3, 6, 10, 15 … i.e. 1, 1+2, 1+2+3 … A square number ends only in 0, 1, 4, 5, 6, 9.'),
+      easy: tx(en, 'n वी त्रिकोणी संख्या = n × (n + 1) ÷ 2. उदा. 10 वी = 10 × 11 ÷ 2 = 55.', 'The nth triangular number = n × (n + 1) ÷ 2. E.g. the 10th = 10 × 11 ÷ 2 = 55.'),
+      trap: tx(en, '2, 3, 7, 8 ने संपणारी संख्या कधीच पूर्ण वर्ग नसते.', 'A number ending in 2, 3, 7 or 8 is never a perfect square.'),
+      tip: tx(en, 'सूत्र वापरा: बेरीज लिहीत बसू नका.', 'Use the formula: do not write out the sum.'),
+    }),
+  });
+
+  // ───────── नफा-तोटा, शेकडेवारी, व्याज ─────────
+  E.teachAdd({
+    profit2: (q, en) => ({
+      idea: tx(en, 'खरेदीपेक्षा जास्त किमतीला विकलं तर नफा, कमी किमतीला विकलं तर तोटा. खराब झालेला माल विकता येत नाही, पण त्याचे पैसे खरेदीत आधीच गेले.', 'Sell for more than you paid — profit; for less — loss. Spoiled goods cannot be sold, but their cost was already paid.'),
+      easy: tx(en, 'तीन ओळी: एकूण खरेदी, एकूण विक्री (फक्त चांगल्या मालाची), फरक.', 'Three lines: total cost, total sale (good items only), difference.'),
+      trap: tx(en, 'खराब माल वजा न करता सगळ्यांची विक्री मोजणे; किंवा नफा-तोटा उलटा लिहिणे — दोन्ही पर्यायात.', 'Counting the sale of all items without removing spoiled ones; or swapping profit and loss — both in the options.'),
+      tip: tx(en, 'डझन असेल तर आधी नग करा (× 12).', 'Dozens? Turn into pieces first (× 12).'),
+    }),
+    pct: (q, en) => ({
+      idea: tx(en, 'टक्के = 100 पैकी किती. 45% मुली म्हणजे प्रत्येक 100 पैकी 45. 80 मुलांत किती? 80 × 45 ÷ 100.', 'Percent = how many out of 100. 45% girls means 45 in every 100. How many in 80? 80 × 45 ÷ 100.'),
+      easy: tx(en, '10% म्हणजे एक शून्य काढा, 5% म्हणजे त्याचा अर्धा, 1% म्हणजे दोन शून्य काढा — यांनी कोणताही टक्का बनवा.', '10% means drop one zero, 5% is half of that, 1% means drop two zeros — build any percent from these.'),
+      trap: tx(en, 'दोन्ही टक्के आधी मिळवून (45% + 70%) एकूण विद्यार्थ्यांवर लावणे — शाळा वेगवेगळ्या आहेत.', 'Adding the two percents first (45% + 70%) and applying to all — the schools are different.'),
+      tip: tx(en, 'प्रत्येक गटाचे टक्के वेगळे काढा, मग बेरीज.', 'Work each group\'s percent separately, then add.'),
+    }),
+    cancel: (q, en) => ({
+      idea: tx(en, 'तिकीट रद्द केलं की कंपनी काही टक्के रक्कम ठेवून घेते — तेच आपलं नुकसान. उरलेली रक्कम परत मिळते.', 'When a ticket is cancelled, the company keeps some percent — that is our loss. The rest is returned.'),
+      easy: tx(en, '10% = एक शून्य काढा; 20% = त्याचे दुप्पट.', '10% = drop a zero; 20% = double that.'),
+      trap: tx(en, 'परत मिळालेली रक्कम आणि नुकसान गोंधळणे — प्रश्न कोणतं विचारतो ते पाहा.', 'Mixing up the money returned and the loss — check which one is asked.'),
+      tip: tx(en, 'नुकसान + परत मिळालेले = तिकीट — हे तपासून पाहा.', 'Check: loss + returned = ticket price.'),
+    }),
+    si: (q, en) => ({
+      idea: tx(en, 'सरळव्याज म्हणजे दरवर्षी मुद्दलावर तेवढंच व्याज. ₹100 वर 4% म्हणजे दरवर्षी ₹4.', 'Simple interest is the same interest on the principal every year. 4% on ₹100 is ₹4 a year.'),
+      easy: tx(en, 'एका वर्षाचं व्याज आधी काढा, मग वर्षांनी गुणा — सूत्राची गरजच नाही.', 'Find one year\'s interest first, then multiply by the years — no formula needed.'),
+      trap: tx(en, 'रास (मुद्दल + व्याज) आणि व्याज गोंधळणे.', 'Confusing the amount (principal + interest) with the interest.'),
+      tip: tx(en, 'व्याज = मुद्दल × दर × वर्षे ÷ 100 — कोणताही एक माहीत नसेल तर तो या सूत्रातून.', 'Interest = P × R × T ÷ 100 — any one unknown comes from it.'),
+    }),
+    si2: (q, en) => ({
+      idea: tx(en, 'मुद्दल शोधायचं: व्याज, दर, वर्षे माहीत आहेत. एका वर्षाचं व्याज = एकूण व्याज ÷ वर्षे; ते मुद्दलाचे दर% आहे.', 'Find the principal: interest, rate and years are known. One year\'s interest = total ÷ years; that is rate% of the principal.'),
+      easy: tx(en, '10% दर असेल तर मुद्दल = एका वर्षाचं व्याज × 10.', 'At 10%, principal = one year\'s interest × 10.'),
+      trap: tx(en, 'वर्षांनी न भागता व्याजावरून थेट मुद्दल काढणे.', 'Getting the principal straight from the interest without dividing by the years.'),
+      tip: tx(en, 'उत्तर तपासा: मुद्दल × दर × वर्षे ÷ 100 = दिलेलं व्याज.', 'Check: P × R × T ÷ 100 = the given interest.'),
+    }),
+  });
+
+  // ───────── व्यवहारी उदाहरणे ─────────
+  E.teachAdd({
+    notesQuire: (q, en) => ({
+      idea: tx(en, '1 दस्ता = 24 कागद, 1 रीम = 20 दस्ते = 480 कागद. एका फाईलला एक दस्ता लागत असेल तर फाईली = दस्ते.', '1 quire = 24 sheets, 1 ream = 20 quires = 480 sheets. If one file takes a quire, files = quires.'),
+      easy: tx(en, 'सगळं दस्त्यांत बदला: रीम × 20.', 'Turn everything into quires: reams × 20.'),
+      trap: tx(en, 'कागद (480) हाच उत्तर म्हणून निवडणे — प्रश्न फाईली विचारतो.', 'Choosing the sheets (480) — the question asks for files.'),
+      tip: tx(en, 'एकक पाहा: कागद, दस्ते की रीम.', 'Watch the unit: sheets, quires or reams.'),
+    }),
+    wordStory: (q, en) => ({
+      idea: tx(en, 'शाब्दिक उदाहरणात एक शब्द क्रिया ठरवतो: "एकूण/मिळून/जास्त" → बेरीज; "फरक/कमी/उरले" → वजाबाकी; "प्रत्येकी" → गुणाकार; "वाटले" → भागाकार.', 'In a word problem one word decides the operation: "total/together/more" → add; "difference/less/left" → subtract; "each" → multiply; "shared" → divide.'),
+      easy: tx(en, 'उत्तराचा अंदाज आधी करा (हजारात पूर्णांक करून) — दूरचे पर्याय बाद.', 'Estimate first (round to thousands) — far-off options are out.'),
+      trap: tx(en, '"जास्त" पाहून वजाबाकी करणे: "ब मध्ये अ पेक्षा जास्त" म्हणजे अ + जास्त.', 'Seeing "more" and subtracting: "B has more than A" means A + more.'),
+      tip: tx(en, 'क्रिया ठरवणारा शब्द आधी अधोरेखित करा.', 'Underline the operation word first.'),
+    }),
+    wheels: (q, en) => ({
+      idea: tx(en, 'सगळी वाहनं आधी तीनचाकी आहेत असं समजा. मग उरलेली चाकं म्हणजे चारचाकींची जादा चाकं.', 'First pretend every vehicle is a three-wheeler. The extra wheels left over belong to the four-wheelers.'),
+      easy: tx(en, 'माहीत असलेल्या वाहनांची चाकं वजा करा, उरलेली ÷ 4 (किंवा ÷ 2).', 'Take away the known vehicles\' wheels; divide the rest by 4 (or 2).'),
+      trap: tx(en, 'उरलेली चाकं (32) हेच उत्तर म्हणून निवडणे — ती वाहनं नाहीत.', 'Choosing the leftover wheels (32) — those are not vehicles.'),
+      tip: tx(en, 'उत्तर तपासा: सगळ्या वाहनांची चाकं मिळवून दिलेली संख्या आली का.', 'Check: do all the wheels add to the given number?'),
+    }),
+    unitary: (q, en) => ({
+      idea: tx(en, 'एकमान पद्धत: आधी एकाची किंमत, मग हव्या तितक्यांची. 17 पिशव्यांची किंमत माहीत → 1 ची → 13 ची.', 'The unitary method: first the price of one, then of as many as you need. 17 bags → 1 bag → 13 bags.'),
+      easy: tx(en, 'गुणाकार-भागाकार एकत्र: किंमत × हवी संख्या ÷ दिलेली संख्या.', 'All in one: price × wanted ÷ given.'),
+      trap: tx(en, 'एकाची किंमत (मधलं उत्तर) हेच अंतिम उत्तर म्हणून निवडणे.', 'Choosing the price of one (the middle step) as the final answer.'),
+      tip: tx(en, 'आधी एकाची — हे पायरी कधीच वगळू नका.', 'One first — never skip that step.'),
+    }),
+    notes: (q, en) => ({
+      idea: tx(en, 'नोटा बदलल्या तरी रक्कम तीच. म्हणून आधी एकूण रक्कम, मग नव्या नोटेच्या किमतीने भागा.', 'Changing notes keeps the total the same. So find the total first, then divide by the new note\'s value.'),
+      easy: tx(en, 'प्रत्येक जुन्या नोटेत किती नव्या नोटा बसतात ते मनात मोजा आणि मिळवा.', 'Count how many new notes fit in each old note and add them up.'),
+      trap: tx(en, 'नोटांची संख्या आणि रक्कम गोंधळणे (800 नोटा नव्हे, ₹800).', 'Mixing up the number of notes and the amount (not 800 notes but ₹800).'),
+      tip: tx(en, 'एकूण रक्कम ÷ नव्या नोटेची किंमत.', 'Total ÷ the new note\'s value.'),
+    }),
+    serial: (q, en) => ({
+      idea: tx(en, '5 ते 9 क्रमांकाच्या नोटा किती? 5, 6, 7, 8, 9 = 5 नोटा, म्हणजे 9 − 5 + 1. दोन्ही टोकांच्या नोटा मोजायच्या.', 'How many notes numbered 5 to 9? 5, 6, 7, 8, 9 = 5 notes, i.e. 9 − 5 + 1. Both end notes count.'),
+      easy: tx(en, 'शेवटचा − पहिला + 1 = नोटा; मग नोटा × किंमत = रक्कम.', 'Last − first + 1 = notes; then notes × value = amount.'),
+      trap: tx(en, '+1 विसरणे — एक नोट कमी मोजली जाते (69 ऐवजी 70).', 'Forgetting +1 — one note short (69 instead of 70).'),
+      tip: tx(en, '+1 कधीच विसरू नका.', 'Never forget the +1.'),
+    }),
+    trees: (q, en) => ({
+      idea: tx(en, 'तार एका ठिकाणी कापली की 2 तुकडे, 2 ठिकाणी कापली की 3. म्हणजे तुकडे = कापलेली ठिकाणं + 1. रस्त्याच्या दोन्ही टोकांना झाडं लावली तर झाडं = अंतरं + 1.', 'Cut a wire once → 2 pieces; twice → 3. So pieces = cuts + 1. Trees at both ends of a road: trees = gaps + 1.'),
+      easy: tx(en, 'छोटं चित्र काढा: 3–4 रेषा काढून मोजा, मग नियम लावा.', 'Draw a small picture: 3–4 lines, count, then apply the rule.'),
+      trap: tx(en, 'कापलेल्या ठिकाणांनी थेट भागणे (25 ÷ 4) — तुकडे एक जास्त असतात.', 'Dividing by the cuts directly (25 ÷ 4) — there is one more piece.'),
+      tip: tx(en, 'कापणी → +1; गोल रस्ता (टोकं जुळलेली) → अंतरं = झाडं.', 'Cuts → +1; a closed loop → gaps = trees.'),
+    }),
+    expr: (q, en) => ({
+      idea: tx(en, 'अक्षर म्हणजे माहीत नसलेली संख्या. दर × वेळ = एकूण, आकडा अक्षराच्या आधी लिहितात: 3 × क्ष = 3क्ष.', 'A letter is an unknown number. Rate × time = total; the number is written before the letter: 3 × x = 3x.'),
+      easy: tx(en, 'प्रत्येक व्यक्तीचं काम वेगळं लिहा, मग "+" ने जोडा.', 'Write each person\'s work separately, then join with "+".'),
+      trap: tx(en, 'अक्षर आणि आकडे अदलाबदल करणे (3म ऐवजी 3क्ष) — कोणाचा दर कोणता ते नीट पाहा.', 'Swapping letters and numbers (3m instead of 3x) — match each person\'s rate carefully.'),
+      tip: tx(en, 'वेगवेगळी अक्षरं एकत्र होत नाहीत: 3क्ष + 6म असंच राहतं.', 'Different letters do not combine: 3x + 6m stays as it is.'),
+    }),
+  });
 })(typeof window !== 'undefined' ? window : globalThis);
