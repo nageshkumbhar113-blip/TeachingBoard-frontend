@@ -136,16 +136,54 @@
     };
   };
 
+  // the generator's own worked steps (the "1. … 2. …" lines of the explanation, without its trick line)
+  const genSteps = q => String(q.explanation || '').split(/\n\s*\*\*👩‍🏫/)[0].split('\n').map(x => x.trim())
+    .filter(x => /^\d+[.)]\s/.test(x)).map(x => x.replace(/^\d+[.)]\s*/, '')).filter(x => !/^(युक्ती|Trick|Tip)\s*[:：]/i.test(x));
+  const genTrick = q => (String(q.explanation || '').match(/(?:युक्ती|Trick)\s*[:：]\s*(.+)/) || [])[1] || '';
+  const nums = s => (String(s ?? '').replace(/,/g, '').match(/\d+(?:\.\d+)?/g) || []).map(Number);
+
   // ── add the teacher to every question the engine makes ──
   const HEAD = { mr: '**👩‍🏫 शिक्षक समजावतात**', en: '**👩‍🏫 The teacher explains**' };
+  // a kind with no teacher of its own still gets one: the generator's worked steps and trick, plus the lesson's notes
+  // (the notes step that best matches this kind → "समजून घ्या", the notes trap → "नेहमीची चूक"). So a new course
+  // teaches from day one; a teacher written for the kind later makes it richer.
+  const words = s => new Set(String(s || '').toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(w => w.length > 2));
+  function fromNotes(q, en) {
+    const N = root.NOTES_DATA; if (!N || !q.lesson) return null;
+    for (const ex of Object.keys(N)) {
+      const id = N[ex].ids?.[q.lesson]; if (!id) continue;
+      const nt = N[ex][en ? 'en' : 'mr']?.notes?.[id] || N[ex].mr?.notes?.[id]; if (!nt) continue;
+      const kn = words((E.catalog(ex)[0]?.subjects || []).flatMap(s => s.lessons).flatMap(l => l.kinds || []).find(k => k.key === q.key)?.name + ' ' + q.question);
+      let best = null, score = 0;
+      for (const b of nt.blocks || []) {
+        if (b.t !== 'step' || !Array.isArray(b.say) || !b.say.length) continue;
+        const w = words(`${b.title} ${b.goal} ${b.say.join(' ')}`); let s = 0; for (const x of kn) if (w.has(x)) s++;
+        if (s > score) { score = s; best = b; }
+      }
+      const trap = (nt.blocks || []).find(b => b.t === 'trap')?.items || [];
+      return { idea: best ? best.say.join(' ') : '', trap: trap.slice(0, 2).join(' ') };
+    }
+    return null;
+  }
+  function generic(q, en) { const n = fromNotes(q, en) || {}; return { idea: n.idea || '', trap: n.trap || '' }; }
   function enrich(q) {
     try {
-      if (!q || q.teach || !K[q.key]) return q;
-      const en = q.lang === 'en', t = K[q.key](q, en); if (!t) return q;
+      if (!q || q.teach) return q;
+      const en = q.lang === 'en', t = (K[q.key] ? K[q.key](q, en) : null) || generic(q, en); if (!t) return q;
+      const own = Array.isArray(t.steps) && t.steps.length;
+      if (!own) t.steps = genSteps(q);               // the rule's steps = the generator's own worked steps
+      if (!t.easy) t.easy = genTrick(q);
+      if (!t.steps.length) return q;
       q.teach = t;
       const L = en ? { idea: 'Understand', m1: 'Way 1 (the rule)', easy: 'Way 2 (quick)', trap: 'Common mistake', tip: 'In the paper' }
         : { idea: 'समजून घ्या', m1: 'पद्धत 1 (नियम)', easy: 'पद्धत 2 (तोंडी / तर्क)', trap: 'नेहमीची चूक', tip: 'परीक्षेत' };
-      q.explanation = `${q.explanation || ''}\n\n${HEAD[en ? 'en' : 'mr']}\n${L.idea}: ${t.idea}\n${L.m1}:\n${t.steps.map((s, i) => `${i + 1}. ${s}`).join('\n')}\n${L.easy}: ${t.easy}\n${L.trap}: ${t.trap}${t.tip ? `\n${L.tip}: ${t.tip}` : ''}`;
+      const out = [HEAD[en ? 'en' : 'mr']];
+      if (t.idea) out.push(`${L.idea}: ${t.idea}`);
+      if (own) out.push(`${L.m1}:`, ...t.steps.map((x, i) => `${i + 1}. ${x}`));   // the generator's own steps are already above
+      if (t.easy) out.push(`${L.easy}: ${t.easy}`);
+      if (t.trap) out.push(`${L.trap}: ${t.trap}`);
+      if (t.tip) out.push(`${L.tip}: ${t.tip}`);
+      q.explanation = `${q.explanation || ''}\n\n${out.join('\n')}`;
     } catch { /* never break a question */ }
     return q;
   }
@@ -154,6 +192,9 @@
     const f = E[fn]; if (typeof f !== 'function') continue;
     E[fn] = function (...a) { const r = f.apply(this, a); return r && typeof r.then === 'function' ? r.then(all) : all(r); };
   }
-  E.teachOf = q => (K[q?.key] ? enrich(q).teach || null : null);
+  E.teachOf = q => enrich(q).teach || null;
   E.teachKinds = () => Object.keys(K);
+  // the teacher files of each class add their kinds here (teach4.js …)
+  E.teachAdd = obj => Object.assign(K, obj);
+  E.teachKit = { gcd, lcm, frac, mixedOf, red, fs, nums, genSteps, genTrick, OPT };
 })(typeof window !== 'undefined' ? window : globalThis);
