@@ -41,23 +41,25 @@
   }
 
   // ── voice: the server makes the MP3 (Edge voice), the page plays it; the teacher's mouth moves while it plays ──
-  const sayUrl = t => `/api/tts?l=${EN ? 'en' : 'mr'}&t=${encodeURIComponent(t)}`;
-  const pre = t => { if (t) fetch(sayUrl(t)).catch(() => {}); };
+  // the voice follows the words: an English line in a Marathi live is read by the English voice (and the other way)
+  const langOf = t => { const s = String(t || ''), dev = (s.match(/[ऀ-ॿ]/g) || []).length, lat = (s.match(/[A-Za-z]/g) || []).length; return dev === 0 && lat === 0 ? (en ? 'en' : 'mr') : lat > dev ? 'en' : 'mr'; };
+  const sayUrl = (t, l) => `/api/tts?l=${l}&t=${encodeURIComponent(t)}`;
+  const pre = t => { const l = langOf(t), s = speakable(t, l === 'en'); if (s) fetch(sayUrl(s, l)).catch(() => {}); };
   async function say(t, show = true) {
-    t = speakable(t); if (!t) return;
+    const l = langOf(t); t = speakable(t, l === 'en'); if (!t) return;
     if (show) $('t-say').textContent = t.length > 120 ? t.slice(0, 118) + '…' : t;
-    const a = new Audio(sayUrl(t));
+    const a = new Audio(sayUrl(t, l));
     $('teacher').classList.add('talk');
     try { await new Promise(ok => { a.onended = ok; a.onerror = ok; a.play().catch(ok); setTimeout(ok, 60000); }); } finally { $('teacher').classList.remove('talk'); }
   }
   // what the voice reads: maths signs as words, no TeX / markdown
-  function speakable(s) {
-    let t = String(s || '').replace(/NKs\s*Edu/gi, EN ? 'N K S Education' : 'एन के एस एज्युकेशन').replace(/\*\*/g, '').replace(/\$+/g, '').replace(/\\frac\{([^}]*)\}\{([^}]*)\}/g, EN ? '$1 by $2' : '$1 बटा $2').replace(/\\times/g, '×').replace(/\\div/g, '÷').replace(/\\[a-z]+/gi, ' ').replace(/[{}]/g, '');
-    const W = EN ? { '×': ' times ', '÷': ' divided by ', '=': ' equals ', '→': ', then ', '−': ' minus ', '+': ' plus ', '%': ' percent', '₹': ' rupees ', '²': ' squared', '³': ' cubed', '√': ' square root of ', '≠': ' is not ', '>': ' greater than ', '<': ' less than ' }
+  function speakable(s, en = EN) {
+    let t = String(s || '').replace(/NKs\s*Edu/gi, en ? 'N K S Education' : 'एन के एस एज्युकेशन').replace(/\*\*/g, '').replace(/\$+/g, '').replace(/\\frac\{([^}]*)\}\{([^}]*)\}/g, en ? '$1 by $2' : '$1 बटा $2').replace(/\\times/g, '×').replace(/\\div/g, '÷').replace(/\\[a-z]+/gi, ' ').replace(/[{}]/g, '');
+    const W = en ? { '×': ' times ', '÷': ' divided by ', '=': ' equals ', '→': ', then ', '−': ' minus ', '+': ' plus ', '%': ' percent', '₹': ' rupees ', '²': ' squared', '³': ' cubed', '√': ' square root of ', '≠': ' is not ', '>': ' greater than ', '<': ' less than ' }
       : { '×': ' गुणिले ', '÷': ' भागिले ', '=': ' बरोबर ', '→': ', मग ', '−': ' वजा ', '+': ' अधिक ', '%': ' टक्के', '₹': ' रुपये ', '²': ' चा वर्ग', '³': ' चा घन', '√': ' वर्गमूळ ', '≠': ' बरोबर नाही ', '>': ' पेक्षा मोठा ', '<': ' पेक्षा लहान ' };
-    t = t.replace(/(\d)\s*-\s*(\d)/g, '$1 − $2').replace(/(\d+)\s*\/\s*(\d+)/g, EN ? '$1 by $2' : '$1 बटा $2');
+    t = t.replace(/(\d)\s*-\s*(\d)/g, '$1 − $2').replace(/(\d+)\s*\/\s*(\d+)/g, en ? '$1 by $2' : '$1 बटा $2');
     for (const [k, v] of Object.entries(W)) t = t.split(k).join(v);
-    return t.replace(/_{2,}/g, EN ? ' blank ' : ' रिकामी जागा ').replace(/\s+/g, ' ').trim();
+    return t.replace(/_{2,}/g, en ? ' blank ' : ' रिकामी जागा ').replace(/\s+/g, ' ').trim();
   }
 
   // ── chat: viewers answer A / B / C / D (or 1–4, अ ब क ड) ──
@@ -144,19 +146,20 @@
       <ul class="steps">${st.map((s, i) => `<li class="${s.trick ? 'trick' : ''}"><span class="n">${s.trick ? '💡' : i + 1}</span>${esc(s.t)}</li>`).join('')}</ul>`;
     render(c);
     const lis = [...c.querySelectorAll('.steps li')];
-    st.forEach((s, i) => pre(lead(i, st.length, s.trick) + s.t));
-    await say(T(`बरोबर उत्तर आहे ${q.answer}. ${q.options[q.answer] ?? ''}`, `The right answer is ${q.answer}. ${q.options[q.answer] ?? ''}`));
+    const qe = langOf(q.question + ' ' + (q.explanation || '')) === 'en', TT = (mr, en) => (qe ? en : mr);
+    st.forEach((s, i) => pre(lead(i, st.length, s.trick, TT) + s.t));
+    await say(TT(`बरोबर उत्तर आहे ${q.answer}. ${q.options[q.answer] ?? ''}`, `The right answer is ${q.answer}. ${q.options[q.answer] ?? ''}`));
     for (let i = 0; i < st.length; i++) {
       if (run !== token) return;
       lis.forEach(l => l.classList.remove('now')); lis[i].classList.add('on', 'now');
-      await say(lead(i, st.length, st[i].trick) + st[i].t);
+      await say(lead(i, st.length, st[i].trick, TT) + st[i].t);
       await sleep(350);
     }
     if (!st.length) await sleep(4000);
     lis.forEach(l => l.classList.remove('now'));
     await sleep(1200);
   }
-  function lead(i, n, trick) {
+  function lead(i, n, trick, T) {
     if (trick) return T('आता एक सोपी युक्ती. ', 'Now an easy trick. ');
     if (i === 0) return T('आधी पाहा. ', 'First, ');
     return i === n - 1 ? T('आणि शेवटी, ', 'And finally, ') : T('मग, ', 'Then, ');
@@ -213,7 +216,7 @@
       votes = { n: { A: 0, B: 0, C: 0, D: 0 }, by: new Map(), order: [] }; paintVotes(); $('firsts').innerHTML = '';
       showQuestion(q);
       const short = ['A', 'B', 'C', 'D'].every(k => String(q.options[k] ?? '').length <= 28);
-      const read = speakable(q.question) + (short ? ' ' + ['A', 'B', 'C', 'D'].map(k => `${T('पर्याय', 'option')} ${k}, ${q.options[k]}.`).join(' ') : '');
+      const qe = langOf(q.question) === 'en', read = String(q.question) + (short ? ' ' + ['A', 'B', 'C', 'D'].map(k => `${qe ? 'option' : 'पर्याय'} ${k}, ${q.options[k]}.`).join(' ') : '');
       pre(read);
       const sec = EXAM && C.exam === 'aissee6' ? 72 : 60;
       await Promise.all([say(read), timer(sec, token)]);

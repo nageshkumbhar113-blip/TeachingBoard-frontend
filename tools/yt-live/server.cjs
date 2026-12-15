@@ -42,7 +42,7 @@ function slotNow() {
 
 // ── voice: Edge's free voices, one MP3 per line, kept on disk (the same line is never fetched twice) ──
 const VOICE = { mr: 'mr-IN-ManoharNeural', en: 'en-IN-PrabhatNeural' };
-let ttsQ = Promise.resolve();
+let ttsQ = Promise.resolve(), ttsLast = 0;   // Edge answers 429 when asked too fast: one request at a time, 1.5 s apart
 function tts(text, lang) {
   const t = String(text || '').replace(/\s+/g, ' ').trim().slice(0, 900), v = VOICE[lang] || VOICE.mr, rate = settings().voiceRate ?? 0;
   const f = path.join(CACHE, crypto.createHash('sha1').update(`${v}|${rate}|${t}`).digest('hex') + '.mp3');
@@ -51,13 +51,15 @@ function tts(text, lang) {
     if (fs.existsSync(f)) return f;
     const { MsEdgeTTS, OUTPUT_FORMAT } = require(path.join(ROOT, 'TeachingBoard-backend/node_modules/msedge-tts'));
     for (let i = 0; i < 4; i++) {
+      const gap = 1500 - (Date.now() - ttsLast); if (gap > 0) await new Promise(r => setTimeout(r, gap));
+      ttsLast = Date.now();
       const c = new MsEdgeTTS();
       try {
         await c.setMetadata(v, OUTPUT_FORMAT.AUDIO_24KHZ_96KBITRATE_MONO_MP3);
         const { audioStream } = c.toStream(t, { rate: `${rate >= 0 ? '+' : ''}${rate}%` });
         const buf = await new Promise((ok, no) => { const p = [], tm = setTimeout(() => no(new Error('tts timeout')), 25000); audioStream.on('data', d => p.push(d)); audioStream.on('end', () => { clearTimeout(tm); ok(Buffer.concat(p)); }); audioStream.on('error', e => { clearTimeout(tm); no(e); }); });
         if (buf.length) { fs.writeFileSync(f, buf); return f; }
-      } catch (e) { log('tts retry', i + 1, e.message); await new Promise(r => setTimeout(r, 3000 * (i + 1))); }
+      } catch (e) { log('tts retry', i + 1, e.message); await new Promise(r => setTimeout(r, (/429/.test(e.message) ? 8000 : 3000) * (i + 1))); }
       finally { try { c.close(); } catch { /* closed */ } }
     }
     throw new Error('tts failed');
@@ -73,15 +75,17 @@ const appLink = key => `${PLAY}&referrer=${encodeURIComponent(`utm_source=youtub
 // ── YouTube live chat without an API key ──
 const chat = { video: '', key: '', ver: '', cont: '', msgs: [], seq: 0, err: '', lastFind: 0, timer: null };
 const UA = { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36', 'Accept-Language': 'en-IN,en;q=0.9' };
+// the video that is live on the channel NOW (an upcoming / old broadcast is not it)
+async function liveNow() {
+  const h = String(settings().channel || '').trim(); if (!h) { chat.err = 'channel not set'; return ''; }
+  const url = /^https?:/.test(h) ? h.replace(/\/$/, '') + '/live' : `https://www.youtube.com/${h.startsWith('@') || h.startsWith('channel/') ? h : '@' + h}/live`;
+  const html = await (await fetch(url, { headers: UA })).text();
+  const vid = (html.match(/<link rel="canonical" href="https:\/\/www\.youtube\.com\/watch\?v=([\w-]{11})"/) || [])[1] || '';
+  return vid && /"isLiveNow":true/.test(html) ? vid : '';
+}
 async function chatFind() {
-  const s = settings(); let vid = String(s.videoId || '').trim();
-  if (!vid) {
-    const h = String(s.channel || '').trim(); if (!h) { chat.err = 'channel not set'; return false; }
-    const url = /^https?:/.test(h) ? h.replace(/\/$/, '') + '/live' : `https://www.youtube.com/${h.startsWith('@') || h.startsWith('channel/') ? h : '@' + h}/live`;
-    const html = await (await fetch(url, { headers: UA })).text();
-    vid = (html.match(/<link rel="canonical" href="https:\/\/www\.youtube\.com\/watch\?v=([\w-]{11})"/) || [])[1] || '';
-    if (!vid || !/"isLive(Now|Content)":true/.test(html)) { chat.err = 'no live video yet'; return false; }
-  }
+  const vid = String(settings().videoId || '').trim() || await liveNow();
+  if (!vid) { chat.err = chat.err === 'channel not set' ? chat.err : 'no live video yet'; return false; }
   const page = await (await fetch(`https://www.youtube.com/live_chat?is_popout=1&v=${vid}`, { headers: UA })).text();
   chat.key = (page.match(/"INNERTUBE_API_KEY":"([^"]+)"/) || [])[1] || '';
   chat.ver = (page.match(/"clientVersion":"([^"]+)"/) || [])[1] || '2.20241201.00.00';
@@ -108,7 +112,15 @@ async function chatLoop() {
   try {
     if (!slotNow().cur) { chat.video = ''; wait = 30000; }
     else if (!chat.video) { if (Date.now() - chat.lastFind > 45000) { chat.lastFind = Date.now(); await chatFind(); } wait = chat.video ? 1000 : 15000; }
-    else wait = await chatPoll();
+    else {
+      // the channel's live may change (a new broadcast): look again every minute and follow it
+      if (Date.now() - chat.lastFind > 60000 && !settings().videoId) {
+        chat.lastFind = Date.now();
+        const vid = await liveNow();
+        if (vid && vid !== chat.video) { log('chat: live moved to', vid); chat.video = ''; chat.lastFind = 0; }
+      }
+      wait = chat.video ? await chatPoll() : 1000;
+    }
   } catch (e) { chat.err = e.message; chat.video = ''; wait = 20000; }
   chat.timer = setTimeout(chatLoop, wait);
 }

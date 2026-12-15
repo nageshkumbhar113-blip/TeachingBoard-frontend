@@ -1,14 +1,23 @@
 {
- "channel": "",
+ "channel": "@NksEducation2323",
  "videoId": "",
  "autoObs": false,
  "obsLeadSec": 60,
  "minutes": 60,
  "count": 20,
  "breakEvery": 5,
- "voiceRate": 15,
+ "voiceRate": 0,
  "offerText": "",
  "schedule": [
+  {
+   "time": "17:15",
+   "course": "tet1-mr",
+   "days": [
+    2
+   ],
+   "minutes": 65,
+   "test": true
+  },
   {
    "time": "07:00",
    "course": "sch4-mr",
