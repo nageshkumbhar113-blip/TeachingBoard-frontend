@@ -167,13 +167,21 @@
 
   // practice paper / weekly test: several subjects and lessons in one paper, in this order
   // parts: [{ subject, lessons?, count }]; seed optional (the same seed → the same paper)
-  async function paper({ exam, parts = [], level = 3, lang = 'mr', seed } = {}) {
-    const out = [];
+  // extra: true (owner 2026-12-15) → each part follows the exam pattern with the old kinds only; the kinds added later
+  // from the guide books (late) come as extra questions (count / 5, at least 1) at the end of the paper, q.extra = 1
+  async function paper({ exam, parts = [], level = 3, lang = 'mr', seed, extra = false } = {}) {
+    const out = [], more = [];
     parts.forEach((pt, i) => {
-      const qs = build({ exam, subject: pt.subject, lessons: pt.lessons, count: pt.count || 10, level: pt.level ?? level, lang, seed: seed !== undefined && seed !== null ? `${seed}|${i}` : undefined });
+      const sd = seed !== undefined && seed !== null ? `${seed}|${i}` : undefined, count = pt.count || 10, L = pt.level ?? level;
+      let keys = null; try { keys = keysOf(exam, pt.subject, pt.lessons); } catch { keys = null; }
+      const old = keys ? keys.filter(k => !S.T[k]?.late) : [], neu = keys ? keys.filter(k => S.T[k]?.late) : [];
+      const split = extra && old.length && neu.length;
+      const qs = build({ exam, subject: pt.subject, lessons: pt.lessons, only: split ? old : undefined, count, level: L, lang, seed: sd });
       qs.forEach(q => { q.subject = pt.subject; out.push(q); });
+      if (split) build({ exam, subject: pt.subject, only: neu, count: Math.max(1, Math.round(count / 5)), level: L, lang, seed: sd && sd + '|x' })
+        .forEach(q => { q.subject = pt.subject; q.extra = 1; more.push(q); });
     });
-    return out;
+    return out.concat(more);
   }
 
   // साठा (stock) that reached the phone through the app's sync: { '4': {batches, items}, '7': {...} }

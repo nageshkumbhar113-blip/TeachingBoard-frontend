@@ -93,10 +93,11 @@ const DT_ENGINE = (() => {
   // a paper whose parts may be in two languages (English medium: मराठी + बुद्धिमत्ता) — one language: as before
   async function paperOf(E, { parts, level = 3, seed }) {
     const langs = [...new Set(parts.map(p => langFor(p.subject)))];
-    if (langs.length === 1) return E.paper({ exam: C.exam, lang: langs[0], level, parts, seed });
+    // extra: the guide-book kinds come after the pattern questions (old packs ignore it)
+    if (langs.length === 1) return E.paper({ exam: C.exam, lang: langs[0], level, parts, seed, extra: true });
     const out = [];
-    for (let i = 0; i < parts.length; i++) out.push(...await E.paper({ exam: C.exam, lang: langFor(parts[i].subject), level, parts: [parts[i]], seed: seed === undefined ? undefined : `${seed}|${i}` }));
-    return out;
+    for (let i = 0; i < parts.length; i++) out.push(...await E.paper({ exam: C.exam, lang: langFor(parts[i].subject), level, parts: [parts[i]], seed: seed === undefined ? undefined : `${seed}|${i}`, extra: true }));
+    return out.filter(q => !q.extra).concat(out.filter(q => q.extra));
   }
   // 🎯 an exam-group student is an adult (owner 2026-12-09): the same words, no parents, "तुम्ही" (EXAM_SECTION.tone)
   const T = (mr, en) => { const s = C?.en ? String(en).replace(/महा-Test/g, 'Maha-Test') : mr; return window.EXAM_SECTION?.tone ? EXAM_SECTION.tone(s) : s; };
