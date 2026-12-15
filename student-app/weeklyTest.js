@@ -703,6 +703,7 @@ const WEEKLY = (() => {
         </details>`}
       </div>`;
     document.body.appendChild(el);
+    window.MATH?.renderElement?.(el);   // the answers and उकल: maths in dollar signs shown as maths (owner 2026-12-15: raw TeX showed)
     if (me?.rank && me.rank <= 10) window.GUEST?.fireworks?.(me.rank <= 3 ? 1.6 : 1); else window.GUEST?.fireworks?.(.6);
     // good marks -> Google Play review sheet (app only, at most once a month)
     if (me?.total) window.APP_REVIEW?.afterResult((me.score / me.total) * 100, 3500);

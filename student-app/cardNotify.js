@@ -86,6 +86,19 @@ const CARD_NOTIFY = (() => {
       };
       return { ...one(slots[0]), also: one(slots[1]) };
     }
+    // the free days end within 36 h → one 7 pm card before the end (owner 2026-12-15: families hear it before the lock)
+    const fu = Date.parse(p.free_until || 0), nowP = window.API?.safeNow?.(p) || Date.now();
+    if (p.access_level === 'free' && fu > nowP && fu - nowP <= 36 * 3600e3) {
+      const when = [at(19, 0), at(19, 0, 1)].find(t => t > Date.now() && t < fu - 3600e3);
+      if (when) {
+        const hl = Math.max(1, Math.round((fu - when) / 3600e3)), adult = !!window.EXAM_SECTION?.isExamBatch?.(batch);
+        const pl = (await API.getBatchPlans?.().catch(() => []) || []).find(b => b.name === batch) || {};
+        const price = pl.yearly_price || pl.monthly_price || 0;
+        return { at: when, title: T(`⏳ ${name}, मोफत वापर ${hl} तासांत संपतो`, `⏳ ${name}, your free days end in ${hl} hours`),
+          body: T(`त्यानंतर tests आणि पेपरसाठी Course घ्यावा लागेल.${adult ? '' : ' आई-बाबांना दाखव.'}`, `After that, the tests and papers need the course.${adult ? '' : ' Show your parents.'}`),
+          image: offerCard(en, price, price, 0, hl), action: 'buy', actionLabel: T('💳 Course पाहा', '💳 See the course') };
+      }
+    }
     // a paid plan ends in 3 days or less → 7 pm "renew" (owner 2026-12-06: the server no longer sends these to engine courses)
     const exp = Date.parse(p.expiry_date || 0), left = exp ? Math.ceil((exp - (window.API?.safeNow?.(p) || Date.now())) / 864e5) : 99;
     if (p.access_level !== 'free' && exp && left >= 0 && left <= 3) {

@@ -224,6 +224,7 @@ const DIGITAL_TEACHER = (() => {
   }
   function _paintFab() {
     const f = _fab();
+    f.setAttribute('aria-label', T().openFab);   // the medium is known by now (English medium: no Marathi label)
     const n = pending().length + D.newTests.length;
     $('dt-badge').textContent = n; $('dt-badge').classList.toggle('hidden', !n);
     const name = firstName();

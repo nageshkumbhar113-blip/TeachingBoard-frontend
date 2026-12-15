@@ -38,10 +38,14 @@ const REPORT_ENGINE = (() => {
     const bySubject = Object.entries(bs).map(([s, x]) => ({ s, name: sn(s), pct: pc(x[0], x[1]), n: x[2], own: x[3] })).sort((a, b) => b.pct - a.pct);
     // lessons done: Test 4 passed (60 %+)
     const done = [...new Set(rows.filter(r => r.no === 4 && r.max && r.marks / r.max >= 0.6).map(r => r.lesson))];
-    // kinds: strong (80 %+, 5+ questions) and weak (2+ wrong)
-    const ks = {}; for (const r of rows) for (const [k, [ok, of]] of Object.entries(r.kinds || {})) { const x = (ks[k] = ks[k] || { ok: 0, of: 0, sub: r.subject }); x.ok += ok; x.of += of; }
-    const kl = Object.entries(ks).map(([k, x]) => ({ k, name: kindLabel(x.sub, k), acc: pc(x.ok, x.of), wrong: x.of - x.ok, of: x.of }));
-    const weak = kl.filter(x => x.wrong >= 2).sort((a, b) => b.wrong - a.wrong).slice(0, 3);
+    // question kinds per lesson (owner 2026-12-15: the child hears which lesson and which small point went wrong, not only
+    // the subject): strong (80 %+, 5+ questions) and weak (2+ wrong, or most of them wrong)
+    const ks = {}; for (const r of rows) for (const [k, [ok, of]] of Object.entries(r.kinds || {})) { const key = (r.lesson || '') + '|' + k; const x = (ks[key] = ks[key] || { k, ok: 0, of: 0, sub: r.subject, les: r.title || r.lesson || '' }); x.ok += ok; x.of += of; }
+    const kl = Object.values(ks).map(x => ({ k: x.k, name: kindLabel(x.sub, x.k), les: x.les, sub: sn(x.sub), acc: pc(x.ok, x.of), wrong: x.of - x.ok, of: x.of }));
+    const weak = kl.filter(x => x.wrong >= 2 || (x.wrong >= 1 && x.acc < 50)).sort((a, b) => b.wrong - a.wrong || a.acc - b.acc).slice(0, 8);
+    // the same, lesson by lesson (the worst lessons first)
+    const wl = {}; for (const x of weak) (wl[x.les] = wl[x.les] || { les: x.les, sub: x.sub, wrong: 0, items: [] }).items.push(x);
+    const weakLessons = Object.values(wl).map(l => ({ ...l, wrong: l.items.reduce((a, x) => a + x.wrong, 0) })).sort((a, b) => b.wrong - a.wrong).slice(0, 4);
     const strong = kl.filter(x => x.of >= 5 && x.acc >= 80).sort((a, b) => b.acc - a.acc).slice(0, 2);
     // the favourite subject: most tests taken by choice (new tests, kind practice); else the most tests
     const fav = [...bySubject].sort((a, b) => b.own - a.own || b.n - a.n)[0] || null;
@@ -65,11 +69,11 @@ const REPORT_ENGINE = (() => {
     const best = bySubject[0], worst = bySubject.length > 1 ? bySubject[bySubject.length - 1] : null;
     const remark = !rows.length ? T('या कालावधीत एकही test नाही. रोज 10 मिनिटे पुरेत.', 'No tests in this period. 10 minutes a day is enough.')
       : [best ? T(`${best.name} मध्ये छान (${best.pct}%).`, `Good in ${best.name} (${best.pct}%).`) : '', avg != null && prev != null && avg !== prev ? T(`मागच्यापेक्षा ${avg > prev ? '+' : ''}${avg - prev}%.`, `${avg > prev ? '+' : ''}${avg - prev}% on last ${kind === 'month' ? 'month' : 'week'}.`) : '', worst && worst.pct < 70 ? T(`${worst.name} मध्ये रोज एक test दे.`, `One ${worst.name} test a day.`) : ''].filter(Boolean).join(' ');
-    const tips = [worst && worst.pct < 70 ? T(`रोज 10 मिनिटे ${worst.name} चा सराव घ्या.`, `10 minutes of ${worst.name} a day.`) : T('रोज एक test, ठराविक वेळी.', 'One test a day, at a fixed time.'),
-      weak[0] ? T(`"${weak[0].name}" एकदा वहीत सोडवून घ्या.`, `Work through "${weak[0].name}" once in a notebook.`) : T('एक उकल मुलाला तुम्हाला समजावून सांगू द्या.', 'Ask your child to explain one solution to you.')];
+    const tips = [weakLessons[0] ? T(`रोज 10 मिनिटे "${weakLessons[0].les}" (${weakLessons[0].sub}) धड्याचा सराव घ्या.`, `10 minutes a day on "${weakLessons[0].les}" (${weakLessons[0].sub}).`) : worst && worst.pct < 70 ? T(`रोज 10 मिनिटे ${worst.name} चा सराव घ्या.`, `10 minutes of ${worst.name} a day.`) : T('रोज एक test, ठराविक वेळी.', 'One test a day, at a fixed time.'),
+      weak[0] ? T(`"${weak[0].les}" धड्यातला "${weak[0].name}" हा प्रकार Notes पाहून पुन्हा सराव करा.`, `In "${weak[0].les}", read the notes on "${weak[0].name}" and practise it again.`) : T('एक उकल मुलाला तुम्हाला समजावून सांगू द्या.', 'Ask your child to explain one solution to you.')];
     const goal = T(`${worst ? `${worst.name} ${Math.min(90, Math.max(60, (worst.pct || 0) + 10))}%, ` : ''}${Math.max(3, done.length + 1)} धडे पूर्ण.`, `${worst ? `${worst.name} ${Math.min(90, Math.max(60, (worst.pct || 0) + 10))}%, ` : ''}${Math.max(3, done.length + 1)} lessons done.`);
     const lastMaha = maha[0] || null;
-    return { kind, L, label: label(kind, p, L), tests: rows.length, days: days.size, period: kind === 'week' ? 7 : Math.round((p.to - p.from) / 864e5), avg, prev, grade: grade(avg), bySubject, done, lessonsTotal, weak, strong, fav, speed, imp, wk, streak, trend, badges, remark, tips, goal, maha, rank: lastMaha?.rank || null, classTop };
+    return { kind, L, label: label(kind, p, L), tests: rows.length, days: days.size, period: kind === 'week' ? 7 : Math.round((p.to - p.from) / 864e5), avg, prev, grade: grade(avg), bySubject, done, lessonsTotal, weak, strong, fav, speed, imp, wk, streak, trend, badges, remark, tips, goal, weakLessons, maha, rank: lastMaha?.rank || null, classTop };
   }
 
   // ── the card (HTML) ──
@@ -88,7 +92,7 @@ const REPORT_ENGINE = (() => {
       .rpt-pc{text-align:right;font-weight:700}.rpt-g4{display:grid;grid-template-columns:1fr 1fr;gap:6px}.rpt-g4 div{border:1px solid ${LINE};border-radius:10px;padding:6px 8px}.rpt-g4 b{display:block;font-size:.86rem}.rpt-g4 small{font-size:.78rem;color:#5d6877}
       .rpt-dy{display:flex;gap:5px}.rpt-dy span{flex:1;text-align:center;border-radius:7px;padding:5px 0;font-size:.76rem;font-weight:700;background:${LINE};color:#5d6877}.rpt-dy span.on{background:${NAVY};color:#fff}
       .rpt-bd{display:flex;flex-wrap:wrap;gap:6px}.rpt-bd span{border:1px solid ${LINE};border-radius:99px;padding:2px 9px;font-size:.8rem;font-weight:600;color:${NAVY}}
-      .rpt-nt{background:${SOFT};border-radius:10px;padding:8px 10px;font-size:.88rem}.rpt-gr{display:flex;gap:10px;align-items:center}.rpt-gr b{font-size:2.2rem;color:${NAVY};line-height:1}
+      .rpt-wl{margin:4px 0 8px}.rpt-wl small{color:#5d6877}.rpt-wl .rpt-bd{margin-top:4px}.rpt-nt{background:${SOFT};border-radius:10px;padding:8px 10px;font-size:.88rem}.rpt-gr{display:flex;gap:10px;align-items:center}.rpt-gr b{font-size:2.2rem;color:${NAVY};line-height:1}
       .rpt-t{width:100%;border-collapse:collapse;font-size:.84rem}.rpt-t td,.rpt-t th{padding:4px;border-bottom:1px solid ${LINE};text-align:left}.rpt-t th{color:#5d6877;font-size:.74rem}
       .rpt-f{font-size:.74rem;color:#5d6877;border-top:1px dashed ${LINE};padding-top:6px;display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}`;
     document.head.appendChild(st);
@@ -108,7 +112,7 @@ const REPORT_ENGINE = (() => {
       ${d.speed ? `<div><b>⚡ ${T('वेग', 'Speed')}</b><small>${T(`प्रश्नाला ${d.speed} से.`, `${d.speed} s a question`)}</small></div>` : ''}
       ${d.imp ? `<div><b>📈 ${T('सुधारणा', 'Improvement')}</b><small>${esc(d.imp.les)}: ${d.imp.a}% → ${d.imp.b}%</small></div>` : ''}</div></div>`;
     const week = d.kind === 'week' ? `<div><div class="rpt-s">${T('सातत्य', 'CONSISTENCY')}</div><div class="rpt-dy">${d.wk.map((on, i) => `<span class="${on ? 'on' : ''}">${DAYS[d.L][i]}</span>`).join('')}</div></div>` : '';
-    const weakH = d.weak.length ? `<div><div class="rpt-s">⚠️ ${T('सुधारायचे', 'TO IMPROVE')}</div><div class="rpt-bd">${d.weak.map(x => `<span>${esc(x.name)} · ${x.wrong}/${x.of}</span>`).join('')}</div></div>` : '';
+    const weakH = d.weakLessons?.length ? `<div><div class="rpt-s">⚠️ ${T('धडानिहाय कमकुवत मुद्दे', 'WEAK POINTS, LESSON BY LESSON')}</div>${d.weakLessons.map(l => `<div class="rpt-wl"><b>📘 ${esc(l.les)}</b> <small>${esc(l.sub || '')}</small><div class="rpt-bd">${l.items.map(x => `<span>${esc(x.name)} · ${T(`${x.of} पैकी ${x.wrong} चुकले`, `${x.wrong} of ${x.of} wrong`)}</span>`).join('')}</div></div>`).join('')}</div>` : d.weak.length ? `<div><div class="rpt-s">⚠️ ${T('सुधारायचे', 'TO IMPROVE')}</div><div class="rpt-bd">${d.weak.map(x => `<span>${esc(x.name)} · ${x.wrong}/${x.of}</span>`).join('')}</div></div>` : '';
     const month = d.kind === 'month' ? `<div class="rpt-gr"><b>${d.grade}</b><div><b>${T('एकूण श्रेणी', 'Overall grade')}</b><br><small>${T('सरासरी', 'Average')} ${d.avg ?? '–'}%${d.classTop ? ` · ${T('वर्गात', 'in class')} Top ${d.classTop}%` : ''}</small></div></div>
       ${d.trend.length ? `<div><div class="rpt-s">${T('आठवड्यानुसार सरासरी', 'AVERAGE BY WEEK')}</div><div class="rpt-dy">${d.trend.map((t, i) => `<span class="${t != null ? 'on' : ''}">${T('आ.', 'W')}${i + 1} · ${t ?? '–'}${t != null ? '%' : ''}</span>`).join('')}</div></div>` : ''}
       ${d.maha.length ? `<div><div class="rpt-s">🏆 महा-Test</div><table class="rpt-t"><tr><th>${T('दिनांक', 'Date')}</th><th>${T('गुण', 'Marks')}</th><th>Rank</th></tr>${d.maha.map(m => `<tr><td>${esc(m.date)}</td><td>${m.score ?? '–'}/${m.total || '–'}</td><td>${m.rank ? '#' + m.rank + (m.of ? ' / ' + m.of : '') : '–'}</td></tr>`).join('')}</table></div>` : ''}` : '';
@@ -175,7 +179,7 @@ const REPORT_ENGINE = (() => {
     const rowOf = a => {
       const q = quizzes.get(a.quiz_id), d = q.dt, ans = Array.isArray(a.answers) ? a.answers : [], keyOf = new Map((q.questions || []).map(x => [x.q_id, x.key])), kinds = {};
       for (const x of ans) { const k = keyOf.get(x.q_id); if (!k) continue; const v = (kinds[k] = kinds[k] || [0, 0]); v[1]++; if (x.correct) v[0]++; }
-      return { at: Date.parse(a.date), day: ymd(a.date), subject: d.subject || (d.kind ? 'Mixed' : ''), lesson: d.lesson || '', no: d.no || 0, kind: d.kind || '', marks: Number(a.score) || 0, max: Number(a.max_score) || 0, n: ans.length, sec: Math.round(ans.reduce((s, x) => s + (Number(x.time_ms) || 0), 0) / 1000), own: d.kind === 'type' || (!d.kind && !d.no), kinds };
+      return { at: Date.parse(a.date), day: ymd(a.date), subject: d.subject || (d.kind ? 'Mixed' : ''), lesson: d.lesson || '', title: q.chapter || d.lesson || '', no: d.no || 0, kind: d.kind || '', marks: Number(a.score) || 0, max: Number(a.max_score) || 0, n: ans.length, sec: Math.round(ans.reduce((s, x) => s + (Number(x.time_ms) || 0), 0) / 1000), own: d.kind === 'type' || (!d.kind && !d.no), kinds };
     };
     const inP = (a, P) => { const t = Date.parse(a.date); return t >= P.from.getTime() && t < P.to.getTime(); };
     const rows = att.filter(a => inP(a, p)).map(rowOf), prevRows = att.filter(a => inP(a, pp)).map(rowOf);
@@ -199,11 +203,14 @@ const REPORT_ENGINE = (() => {
     const T = (mr, en) => (L === 'en' ? en : mr), sn = s => (L === 'en' ? SUB_EN[s] || s : s === 'English' ? 'इंग्रजी' : s);
     const bySubject = Object.entries(subj).map(([s, [ok, n]]) => ({ s, name: sn(s), pct: pc(ok, n), n: 0, own: 0 })).filter(x => x.pct != null).sort((a, b) => b.pct - a.pct);
     const types = {}; for (const s of S) for (const [k, [ok, n]] of Object.entries(s.types || {})) { const x = (types[k] = types[k] || [0, 0]); x[0] += ok; x[1] += n; }
-    const tl = Object.entries(types).map(([k, [ok, n]]) => ({ name: k.split('|')[2] || k, acc: pc(ok, n), wrong: n - ok, of: n }));
+    const tl = Object.entries(types).map(([k, [ok, n]]) => ({ name: k.split('|')[2] || k, les: k.split('|')[1] || '', sub: sn(k.split('|')[0] || ''), acc: pc(ok, n), wrong: n - ok, of: n }));
+    const wk8 = tl.filter(x => x.wrong >= 2 || (x.wrong >= 1 && x.acc < 50)).sort((a, b) => b.wrong - a.wrong).slice(0, 8), wl = {};
+    for (const x of wk8) (wl[x.les] = wl[x.les] || { les: x.les, sub: x.sub, wrong: 0, items: [] }).items.push(x);
+    const weakLessons = Object.values(wl).map(l => ({ ...l, wrong: l.items.reduce((a, x) => a + x.wrong, 0) })).sort((a, b) => b.wrong - a.wrong).slice(0, 4);
     const avg = pc(right, total), worst = bySubject.length > 1 ? bySubject[bySubject.length - 1] : null;
     void rows;
     const d = { kind, L, label: lbl, tests, days, period: kind === 'week' ? 7 : weeks.length * 7, avg, prev: null, grade: grade(avg), bySubject, done: [], lessonsTotal: 0,
-      weak: tl.filter(x => x.wrong >= 2).sort((a, b) => b.wrong - a.wrong).slice(0, 3), strong: tl.filter(x => x.of >= 5 && x.acc >= 80).slice(0, 2), fav: null, speed: null, imp: null, wk: kind === 'week' ? Array.from({ length: 7 }, (_, i) => i < (s0.days || 0)) : [], streak: 0, trend: kind === 'month' ? S.map(s => pc(s.right, s.total)) : [], badges: [], maha: [], rank: null,
+      weak: wk8, weakLessons, strong: tl.filter(x => x.of >= 5 && x.acc >= 80).slice(0, 2), fav: null, speed: null, imp: null, wk: kind === 'week' ? Array.from({ length: 7 }, (_, i) => i < (s0.days || 0)) : [], streak: 0, trend: kind === 'month' ? S.map(s => pc(s.right, s.total)) : [], badges: [], maha: [], rank: null,
       remark: !tests ? T('या कालावधीत एकही test नाही.', 'No tests in this period.') : [bySubject[0] ? T(`${bySubject[0].name} मध्ये छान (${bySubject[0].pct}%).`, `Good in ${bySubject[0].name} (${bySubject[0].pct}%).`) : '', worst && worst.pct < 70 ? T(`${worst.name} मध्ये रोज एक test.`, `One ${worst.name} test a day.`) : ''].filter(Boolean).join(' '),
       tips: [worst && worst.pct < 70 ? T(`रोज 10 मिनिटे ${worst.name} चा सराव घ्या.`, `10 minutes of ${worst.name} a day.`) : T('रोज एक test, ठराविक वेळी.', 'One test a day, at a fixed time.')], goal: T(`${worst ? worst.name + ' ' + Math.min(90, Math.max(60, worst.pct + 10)) + '%' : 'सरासरी 75%'}.`, `${worst ? worst.name + ' ' + Math.min(90, Math.max(60, worst.pct + 10)) + '%' : 'Average 75%'}.`), classTop: null };
     if ((s0.days || 0) >= 5) d.badges.push(T(`🔥 ${s0.days} दिवस अभ्यास`, `🔥 ${s0.days} days of study`));
