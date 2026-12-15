@@ -787,6 +787,17 @@ const TEST_PLAYER = (() => {
     const en = !!window.ENGINE_APP?.isEnglish?.();
     return `<button type="button" class="tp-notes-btn" data-nkey="${String(key).replace(/"/g, '&quot;')}" style="margin-top:10px;border:0;border-radius:10px;padding:9px 12px;font:inherit;font-weight:700;background:#0f5e7c;color:#fff">${en ? '📘 See this point in the notes' : '📘 हा मुद्दा Notes मध्ये पाहा'}</button>`;
   }
+  // 👩‍🏫 the experienced teacher explains this answer on a board with the voice (engine pack teachBoard.js; owner
+  // 2026-12-15: the same teacher as the YouTube live class)
+  function _teachBtn(q) {
+    if (!q || !window.ENGINE?.teachBoard?.has?.(q)) return '';
+    const en = !!window.ENGINE_APP?.isEnglish?.(), i = state.questions.indexOf(q);
+    return `<button type="button" class="tp-teach-btn" data-qi="${i}" style="display:block;width:100%;margin-top:10px;border:0;border-radius:10px;padding:11px 12px;font:inherit;font-weight:800;background:#173b2f;color:#ffd54a">${en ? '👩‍🏫 Learn it from the teacher' : '👩‍🏫 Teacher कडून समजून घ्या'}</button>`;
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest?.('.tp-teach-btn'); if (!b) return;
+    e.preventDefault(); const q = state.questions[+b.dataset.qi]; if (q) window.ENGINE?.teachBoard?.open(q, { en: !!window.ENGINE_APP?.isEnglish?.() });
+  });
   document.addEventListener('click', e => {
     const b = e.target.closest?.('.tp-notes-btn'); if (!b) return;
     e.preventDefault(); window.DT_ENGINE?.openNotesAt?.(state.quiz?.dt, b.dataset.nkey || '');
@@ -807,6 +818,7 @@ const TEST_PLAYER = (() => {
     if (window.MATH) MATH.renderElement(bar);
     _renderSolutionBox($('tp-feedback-solution'), explanation);
     if (!isCorrect) { const nb = _notesBtn(state.questions[state.current]); const sol = $('tp-feedback-solution'); if (nb && sol) { sol.insertAdjacentHTML('beforeend', nb); sol.classList.remove('hidden'); } }
+    { const tb = _teachBtn(state.questions[state.current]); const sol = $('tp-feedback-solution'); if (tb && sol) { sol.insertAdjacentHTML('beforeend', tb); sol.classList.remove('hidden'); } }
     bar.classList.remove('hidden');
   }
 
@@ -1000,6 +1012,7 @@ const TEST_PLAYER = (() => {
     $('tp-feedback-text').textContent = `Time up! Answer: ${q?.answer || ''}${answerText ? ` (${answerText})` : ''}`;
     if (window.MATH) MATH.renderElement(bar);
     _renderSolutionBox($('tp-feedback-solution'), q?.explanation);
+    { const tb = _teachBtn(q); const sol = $('tp-feedback-solution'); if (tb && sol) { sol.insertAdjacentHTML('beforeend', tb); sol.classList.remove('hidden'); } }
     bar.classList.remove('hidden');
 
     if (q) state.answers[q.q_id] = { given: null, correct: false, time_ms: 0, skipped: true };
@@ -1408,6 +1421,7 @@ const TEST_PLAYER = (() => {
         </div>
         ${q.explanation ? `<div class="feedback-solution">💡 ${_richSolution(q.explanation)}</div>` : ''}
         ${_notesBtn(q)}
+        ${_teachBtn(q)}
       `;
       // "Correct: ..." line can itself contain $..$ math (a fraction option
       // etc.), not just the solution box - render the whole card.

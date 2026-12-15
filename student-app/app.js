@@ -2827,6 +2827,7 @@ const APP = (() => {
 
   async function handleBack({ fromButton = false } = {}) {
     if (!fromButton) {
+      if (window.ENGINE?.teachBoard?.isOpen?.()) { ENGINE.teachBoard.close(); return; }   // 👩‍🏫 the teacher's board closes first
       const popup = _topPopup();
       if (popup) { if (!_closePopup(popup)) _armOrLeave(); return; }
       if (_isShown($('onboarding-screen')) || _isShown($('pin-lock-screen'))) { _armOrLeave(); return; }
