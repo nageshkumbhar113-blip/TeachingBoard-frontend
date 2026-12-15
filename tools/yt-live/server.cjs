@@ -42,30 +42,51 @@ function slotNow() {
 
 // ── voice: Edge's free voices, one MP3 per line, kept on disk (the same line is never fetched twice) ──
 const VOICE = { mr: 'mr-IN-ManoharNeural', en: 'en-IN-PrabhatNeural' };
-let ttsQ = Promise.resolve(), ttsLast = 0;   // Edge answers 429 when asked too fast: one request at a time, 1.5 s apart
-function tts(text, lang) {
-  const t = String(text || '').replace(/\s+/g, ' ').trim().slice(0, 900), v = VOICE[lang] || VOICE.mr, rate = settings().voiceRate ?? 0;
+// One worker makes the voice: the line the live needs NOW goes first, lines made early (warm-up) wait behind it.
+// One open connection per voice (a new one for every line made Edge answer 429), a short gap between lines, and a
+// long pause for everybody after a 429.
+const TQ = { now: [], later: [], busy: false, cool: 0, clients: {} };
+function tts(text, lang, now = false) {
+  const t = String(text || '').replace(/s+/g, ' ').trim().slice(0, 900), v = VOICE[lang] || VOICE.mr, rate = settings().voiceRate ?? 0;
   const f = path.join(CACHE, crypto.createHash('sha1').update(`${v}|${rate}|${t}`).digest('hex') + '.mp3');
   if (fs.existsSync(f)) return Promise.resolve(f);
-  const job = ttsQ.then(async () => {
-    if (fs.existsSync(f)) return f;
-    const { MsEdgeTTS, OUTPUT_FORMAT } = require(path.join(ROOT, 'TeachingBoard-backend/node_modules/msedge-tts'));
-    for (let i = 0; i < 4; i++) {
-      const gap = 1500 - (Date.now() - ttsLast); if (gap > 0) await new Promise(r => setTimeout(r, gap));
-      ttsLast = Date.now();
-      const c = new MsEdgeTTS();
-      try {
-        await c.setMetadata(v, OUTPUT_FORMAT.AUDIO_24KHZ_96KBITRATE_MONO_MP3);
-        const { audioStream } = c.toStream(t, { rate: `${rate >= 0 ? '+' : ''}${rate}%` });
-        const buf = await new Promise((ok, no) => { const p = [], tm = setTimeout(() => no(new Error('tts timeout')), 25000); audioStream.on('data', d => p.push(d)); audioStream.on('end', () => { clearTimeout(tm); ok(Buffer.concat(p)); }); audioStream.on('error', e => { clearTimeout(tm); no(e); }); });
-        if (buf.length) { fs.writeFileSync(f, buf); return f; }
-      } catch (e) { log('tts retry', i + 1, e.message); await new Promise(r => setTimeout(r, (/429/.test(e.message) ? 8000 : 3000) * (i + 1))); }
-      finally { try { c.close(); } catch { /* closed */ } }
+  const same = [...TQ.now, ...TQ.later].find(j => j.f === f);
+  if (same) { if (now && TQ.later.includes(same)) { TQ.later.splice(TQ.later.indexOf(same), 1); TQ.now.push(same); } return same.p; }
+  const job = { t, v, rate, f }; job.p = new Promise((ok, no) => { job.ok = ok; job.no = no; });
+  (now ? TQ.now : TQ.later).push(job); ttsWork();
+  return job.p;
+}
+async function ttsClient(v, rate) {
+  const k = v + '|' + rate; if (TQ.clients[k]) return TQ.clients[k];
+  const { MsEdgeTTS, OUTPUT_FORMAT } = require(path.join(ROOT, 'TeachingBoard-backend/node_modules/msedge-tts'));
+  const c = new MsEdgeTTS(); await c.setMetadata(v, OUTPUT_FORMAT.AUDIO_24KHZ_96KBITRATE_MONO_MP3); TQ.clients[k] = c; return c;
+}
+async function ttsWork() {
+  if (TQ.busy) return; TQ.busy = true;
+  try {
+    while (TQ.now.length || TQ.later.length) {
+      const wait = TQ.cool - Date.now(); if (wait > 0) await new Promise(r => setTimeout(r, wait));
+      const job = TQ.now.shift() || TQ.later.shift();
+      if (fs.existsSync(job.f)) { job.ok(job.f); continue; }
+      let done = false;
+      for (let i = 0; i < 4 && !done; i++) {
+        try {
+          const c = await ttsClient(job.v, job.rate);
+          const { audioStream } = c.toStream(job.t, { rate: `${job.rate >= 0 ? '+' : ''}${job.rate}%` });
+          const buf = await new Promise((ok, no) => { const p = [], tm = setTimeout(() => no(new Error('tts timeout')), 25000); audioStream.on('data', d => p.push(d)); audioStream.on('end', () => { clearTimeout(tm); ok(Buffer.concat(p)); }); audioStream.on('error', e => { clearTimeout(tm); no(e); }); });
+          if (!buf.length) throw new Error('empty');
+          fs.writeFileSync(job.f, buf); job.ok(job.f); done = true;
+        } catch (e) {
+          const k = job.v + '|' + job.rate; try { TQ.clients[k]?.close(); } catch { /* */ } delete TQ.clients[k];
+          const is429 = /429/.test(e.message); log('tts retry', i + 1, e.message.slice(0, 80));
+          TQ.cool = Date.now() + (is429 ? 20000 * (i + 1) : 2000);
+          await new Promise(r => setTimeout(r, TQ.cool - Date.now()));
+        }
+      }
+      if (!done) job.no(new Error('tts failed'));
+      await new Promise(r => setTimeout(r, 400));
     }
-    throw new Error('tts failed');
-  });
-  ttsQ = job.catch(() => {});
-  return job;
+  } finally { TQ.busy = false; }
 }
 
 // ── QR to the app (Play Store, with the live's tag so Play Console counts the installs from YouTube) ──
@@ -184,7 +205,7 @@ http.createServer(async (req, res) => {
     if (p === '/api/settings' && req.method === 'POST') { const j = JSON.parse(await body(req)); fs.writeFileSync(SFILE, JSON.stringify(j, null, 1)); return send(res, 200, { ok: true }); }
     if (p === '/api/state') { const sn = slotNow(); return send(res, 200, { ...sn, progress: sn.cur ? state.progress[sn.cur.id] || 0 : 0, chat: { on: !!chat.video, err: chat.err }, obs: obs.msg, today: slotsOn(new Date()) }); }
     if (p === '/api/progress' && req.method === 'POST') { const j = JSON.parse(await body(req)); if (j.id) { state.progress[j.id] = +j.i || 0; saveState(); } return send(res, 200, { ok: true }); }
-    if (p === '/api/tts') { const f = await tts(u.searchParams.get('t'), u.searchParams.get('l')); return file(res, f); }
+    if (p === '/api/tts') { const f = await tts(u.searchParams.get('t'), u.searchParams.get('l'), u.searchParams.get('now') === '1'); return file(res, f); }
     if (p === '/api/qr') { const QR = require('qrcode'); const png = await QR.toBuffer(appLink(u.searchParams.get('k')), { margin: 1, width: 520, errorCorrectionLevel: 'M' }); return send(res, 200, png, 'image/png'); }
     if (p === '/api/chat') { const since = +u.searchParams.get('since') || 0; return send(res, 200, { seq: chat.seq, msgs: chat.msgs.filter(m => m.n > since).slice(-200) }); }
     return send(res, 404, 'not found', 'text/plain');

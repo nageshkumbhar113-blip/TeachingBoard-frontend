@@ -95,3 +95,8 @@ body { font-family: 'Noto Sans Devanagari', 'Baloo 2', system-ui, sans-serif; co
 .steps li.trick.idea { border-color: #8fd3ff; background: rgba(143,211,255,.12); color: #e3f4ff; }
 .steps li.trick.trap { border-color: #ff8f8f; background: rgba(255,143,143,.12); color: #ffe3e3; }
 .steps { font-size: 34px; }
+#card.board { display: flex; flex-direction: column; }
+#card.board .steps { flex: 1; min-height: 0; overflow: hidden; }
+.steps li .lab { color: var(--yellow); }
+.steps li.trick.tip { border-color: #b6f0c2; background: rgba(182,240,194,.12); color: #e6ffe9; }
+.board .bimg { float: right; max-width: 300px; max-height: 260px; background: #fff; border-radius: 14px; padding: 8px; margin: 0 0 10px 18px; }

@@ -30,8 +30,27 @@
     const base = Math.floor(n / subs.length); let extra = n - base * subs.length;
     return subs.map(subject => ({ subject, count: base + (extra-- > 0 ? 1 : 0), lang: en ? 'en' : 'mr' }));
   }
-  async function makeQs(c, slotId) {
-    const out = [], parts = partsFor(c);
+  // one lesson only (a demo: /live?test=sch4-mr&lesson=अपूर्णांक 1)
+  function lessonParts(c, les) {
+    for (const s of ENGINE.catalog(c.exam)[0].subjects) {
+      const l = s.lessons.find(x => x.name.startsWith(les) || (x.name_en || '').startsWith(les)); if (!l) continue;
+      const lang = c.lang === 'en' ? 'en' : c.lang === 'semi' && s.subject === 'गणित' ? 'semix' : 'mr';
+      return [{ subject: s.subject, count: +S.count || 20, lang, lessons: [l.name] }];
+    }
+    return null;
+  }
+  async function makeQs(c, slotId, les) {
+    const out = [], parts = (les && lessonParts(c, les)) || partsFor(c);
+    // a lesson demo shows the kinds that already have the experienced teacher, taking turns
+    if (les && parts[0]?.lessons && ENGINE.teachKinds) {
+      const p = parts[0], cat = ENGINE.catalog(c.exam)[0].subjects.find(s => s.subject === p.subject).lessons.find(l => l.name === p.lessons[0]);
+      const ks = cat.kinds.map(k => k.key).filter(k => ENGINE.teachKinds().includes(k));
+      if (ks.length) {
+        const per = Math.ceil(p.count / ks.length), lists = await Promise.all(ks.map(key => ENGINE.kindPractice({ exam: c.exam, subject: p.subject, key, level: 2, lang: p.lang, count: per })));
+        for (let i = 0; i < per; i++) for (const l of lists) if (l[i]) out.push({ ...l[i], subject: p.subject });
+        return out;
+      }
+    }
     for (let i = 0; i < parts.length; i++) {
       const p = parts[i], part = { subject: p.subject, count: p.count, ...(p.lessons ? { lessons: p.lessons } : {}) };
       try { out.push(...(await ENGINE.paper({ exam: c.exam, lang: p.lang, level: 3, parts: [part], seed: `live|${slotId}|${c.key}|${i}` })).map(q => ({ ...q, subject: q.subject || p.subject }))); }
@@ -48,15 +67,15 @@
   async function say(t, show = true) {
     const l = langOf(t); t = speakable(t, l === 'en'); if (!t) return;
     if (show) $('t-say').textContent = t.length > 120 ? t.slice(0, 118) + '…' : t;
-    const a = new Audio(sayUrl(t, l));
+    const a = new Audio(sayUrl(t, l) + '&now=1');
     $('teacher').classList.add('talk');
     try { await new Promise(ok => { a.onended = ok; a.onerror = ok; a.play().catch(ok); setTimeout(ok, 60000); }); } finally { $('teacher').classList.remove('talk'); }
   }
   // what the voice reads: maths signs as words, no TeX / markdown
   function speakable(s, en = EN) {
     let t = String(s || '').replace(/NKs\s*Edu/gi, en ? 'N K S Education' : 'एन के एस एज्युकेशन').replace(/\*\*/g, '').replace(/\$+/g, '').replace(/\\frac\{([^}]*)\}\{([^}]*)\}/g, en ? '$1 by $2' : '$1 बटा $2').replace(/\\times/g, '×').replace(/\\div/g, '÷').replace(/\\[a-z]+/gi, ' ').replace(/[{}]/g, '');
-    const W = en ? { '×': ' times ', '÷': ' divided by ', '=': ' equals ', '→': ', then ', '−': ' minus ', '+': ' plus ', '%': ' percent', '₹': ' rupees ', '²': ' squared', '³': ' cubed', '√': ' square root of ', '≠': ' is not ', '>': ' greater than ', '<': ' less than ' }
-      : { '×': ' गुणिले ', '÷': ' भागिले ', '=': ' बरोबर ', '→': ', मग ', '−': ' वजा ', '+': ' अधिक ', '%': ' टक्के', '₹': ' रुपये ', '²': ' चा वर्ग', '³': ' चा घन', '√': ' वर्गमूळ ', '≠': ' बरोबर नाही ', '>': ' पेक्षा मोठा ', '<': ' पेक्षा लहान ' };
+    const W = en ? { '×': ' times ', '÷': ' divided by ', '=': ' equals ', '→': ', then ', '−': ' minus ', '+': ' plus ', '%': ' percent', '₹': ' rupees ', '²': ' squared', '³': ' cubed', '√': ' square root of ', '≠': ' is not ', '½': ' one half ', '¼': ' one quarter ', '¾': ' three quarters ', '>': ' greater than ', '<': ' less than ' }
+      : { '×': ' गुणिले ', '÷': ' भागिले ', '=': ' बरोबर ', '→': ', मग ', '−': ' वजा ', '+': ' अधिक ', '%': ' टक्के', '₹': ' रुपये ', '²': ' चा वर्ग', '³': ' चा घन', '√': ' वर्गमूळ ', '≠': ' बरोबर नाही ', '½': ' अर्धा ', '¼': ' पाव ', '¾': ' पाऊण ', '>': ' पेक्षा मोठा ', '<': ' पेक्षा लहान ' };
     t = t.replace(/(\d)\s*-\s*(\d)/g, '$1 − $2').replace(/(\d+)\s*\/\s*(\d+)/g, en ? '$1 by $2' : '$1 बटा $2');
     // units after a number are read in full (owner 2026-12-15: "मी" was read as "I", "सेमी" as "से मी")
     const U = en ? [['sq\\.?\\s*cm', 'square centimetres'], ['sq\\.?\\s*m', 'square metres'], ['cm', 'centimetres'], ['mm', 'millimetres'], ['km', 'kilometres'], ['kg', 'kilograms'], ['ml', 'millilitres'], ['m', 'metres'], ['g', 'grams'], ['l', 'litres'], ['hrs?', 'hours'], ['mins?', 'minutes'], ['secs?', 'seconds']]
@@ -162,7 +181,19 @@
   }
   // the explanation → the board's steps (the engine writes "1. …" lines and a "युक्ती / Trick" line)
   function stepsOf(q) {
-    const lines = String(q.explanation || '').split('\n').map(x => x.trim()).filter(Boolean);
+    // 👩‍🏫 the experienced teacher (engine kindTeach.js): understand → way 1 with this question's numbers → way 2 → mistake → paper tip
+    const t = q.teach;
+    if (t && Array.isArray(t.steps) && t.steps.length) {
+      const qe = langOf(q.question) === 'en', L = qe ? { idea: 'Understand', easy: 'Way 2 — quick', trap: 'Common mistake', tip: 'In the paper' } : { idea: 'समजून घ्या', easy: 'पद्धत 2 — तोंडी', trap: 'नेहमीची चूक', tip: 'परीक्षेत' };
+      return [
+        ...(t.idea ? [{ t: t.idea, kind: 'idea', lab: L.idea, trick: true }] : []),
+        ...t.steps.map(s => ({ t: s, kind: 'step' })),
+        ...(t.easy ? [{ t: t.easy, kind: 'trick', lab: L.easy, trick: true }] : []),
+        ...(t.trap ? [{ t: t.trap, kind: 'trap', lab: L.trap, trick: true }] : []),
+        ...(t.tip ? [{ t: t.tip, kind: 'tip', lab: L.tip, trick: true }] : []),
+      ];
+    }
+    const lines = String(q.explanation || '').split(/\n\s*\*\*👩‍🏫/)[0].split('\n').map(x => x.trim()).filter(Boolean);
     const out = [];
     for (const l of lines) {
       if (/^(उत्तर|Answer)\s*:/i.test(l) || /^\*\*.*\*\*$/.test(l)) continue;
@@ -177,34 +208,54 @@
     const steps = out.filter(x => x.kind === 'step').slice(0, 6), extra = ['idea', 'trick', 'trap'].map(k => out.find(x => x.kind === k)).filter(Boolean);
     return [...steps, ...extra];
   }
+  // the exact words of a question (used to speak AND to make the voice early, so nothing waits during the live)
+  function readOf(q) {
+    const short = ['A', 'B', 'C', 'D'].every(k => String(q.options[k] ?? '').length <= 28), qe = langOf(q.question) === 'en';
+    return String(q.question) + (short ? ' ' + ['A', 'B', 'C', 'D'].map(k => `${qe ? 'option' : 'पर्याय'} ${k}, ${q.options[k]}.`).join(' ') : '');
+  }
+  function talkOf(q) {
+    const st = stepsOf(q), qe = langOf(q.question + ' ' + (q.explanation || '')) === 'en', TT = (mr, en) => (qe ? en : mr);
+    return { st, TT, ans: TT(`बरोबर उत्तर आहे ${q.answer}. ${q.options[q.answer] ?? ''}`, `The right answer is ${q.answer}. ${q.options[q.answer] ?? ''}`), lines: st.map((x, i) => lead(i, st, TT) + x.t) };
+  }
+  // make every voice line of these questions now, one after another (the server keeps them on disk)
+  const warmed = new Set();
+  async function warm(qs, stop) {
+    for (const q of qs) for (const t of [readOf(q), ...(({ ans, lines }) => [ans, ...lines])(talkOf(q))]) {
+      if (stop && stop()) return;
+      const l = langOf(t), sp = speakable(t, l === 'en'); if (!sp || warmed.has(l + sp)) continue;
+      try { await fetch(sayUrl(sp, l)); warmed.add(l + sp); } catch { /* next */ }
+    }
+  }
   async function explain(q, token) {
-    const c = $('card'), st = stepsOf(q), ans = `${q.answer}) ${q.options[q.answer] ?? ''}`;
+    const c = $('card'), { st, TT, ans: ansLine, lines } = talkOf(q), ans = `${q.answer}) ${q.options[q.answer] ?? ''}`;
     c.className = 'panel board';
     c.innerHTML = `<h2>✍️ ${T('उत्तर कसं आलं? चला समजून घेऊ', "How do we get it? Let's understand")}</h2>
       <div class="q-mini">${esc(String(q.question).replace(/\s+/g, ' ').slice(0, 200))}</div>
-      <div class="ans">${T('बरोबर उत्तर', 'Right answer')}: <b>${esc(ans)}</b></div>
-      <ul class="steps">${st.map((s, i) => `<li class="${s.trick ? 'trick ' + s.kind : ''}"><span class="n">${{ trick: '💡', idea: '🧠', trap: '⚠️' }[s.kind] || i + 1}</span>${esc(s.t)}</li>`).join('')}</ul>`;
+      ${q.image ? `<img class="bimg" src="${esc(q.image)}" alt="">` : ''}<div class="ans">${T('बरोबर उत्तर', 'Right answer')}: <b>${esc(ans)}</b></div>
+      <ul class="steps">${(() => { let n = 0; return st.map(s => `<li class="${s.trick ? 'trick ' + s.kind : ''}"><span class="n">${{ trick: '💡', idea: '🧠', trap: '⚠️', tip: '🎯' }[s.kind] || ++n}</span>${s.lab ? `<b class="lab">${esc(s.lab)}:</b> ` : ''}${esc(s.t)}</li>`).join(''); })()}</ul>`;
     render(c);
-    const lis = [...c.querySelectorAll('.steps li')];
-    const qe = langOf(q.question + ' ' + (q.explanation || '')) === 'en', TT = (mr, en) => (qe ? en : mr);
-    st.forEach((s, i) => pre(lead(i, st.length, s.kind, TT) + s.t));
-    await say(TT(`बरोबर उत्तर आहे ${q.answer}. ${q.options[q.answer] ?? ''}`, `The right answer is ${q.answer}. ${q.options[q.answer] ?? ''}`));
+    const lis = [...c.querySelectorAll('.steps li')], ul = c.querySelector('.steps');
+    const follow = li => { const over = li.offsetTop + li.offsetHeight - (ul.scrollTop + ul.clientHeight); if (over > 0) ul.scrollTo({ top: ul.scrollTop + over + 16, behavior: 'smooth' }); };
+    await say(ansLine);
     for (let i = 0; i < st.length; i++) {
       if (run !== token) return;
-      lis.forEach(l => l.classList.remove('now')); lis[i].classList.add('on', 'now');
-      await say(lead(i, st.length, st[i].kind, TT) + st[i].t);
+      lis.forEach(l => l.classList.remove('now')); lis[i].classList.add('on', 'now'); follow(lis[i]);
+      await say(lines[i]);
       await sleep(350);
     }
     if (!st.length) await sleep(4000);
     lis.forEach(l => l.classList.remove('now'));
     await sleep(1200);
   }
-  function lead(i, n, kind, T) {
-    if (kind === 'trick') return T('आता एक सोपी युक्ती. ', 'Now an easy trick. ');
-    if (kind === 'idea') return T('हे असं का होतं, ते समजून घ्या. ', 'Now understand why it works. ');
+  // what the teacher says before each board line (like a teacher moving through the lesson)
+  function lead(i, st, T) {
+    const kind = st[i].kind, teach = st.some(x => x.kind === 'idea'), stepNo = st.slice(0, i + 1).filter(x => x.kind === 'step').length, steps = st.filter(x => x.kind === 'step').length;
+    if (kind === 'idea') return T('आधी हे नीट समजून घेऊ. ', "First, let's understand the idea. ");
+    if (kind === 'trick') return teach ? T('आता दुसरी पद्धत, तोंडी, जास्त जलद. ', 'Now the second way, quicker, in your head. ') : T('आता एक सोपी युक्ती. ', 'Now an easy trick. ');
     if (kind === 'trap') return T('आणि लक्ष ठेवा, इथे बरेच जण चुकतात. ', 'And be careful, many students go wrong here. ');
-    if (i === 0) return T('आधी पाहा. ', 'First, ');
-    return i === n - 1 ? T('आणि शेवटी, ', 'And finally, ') : T('मग, ', 'Then, ');
+    if (kind === 'tip') return T('मग परीक्षेत काय कराल? ', 'So what do you do in the paper? ');
+    if (stepNo === 1) return teach ? T('आता पहिली पद्धत, नियमाने. पहिली पायरी, ', 'Now the first way, by the rule. Step one, ') : T('आधी पाहा. ', 'First, ');
+    return stepNo === steps ? T('आणि शेवटची पायरी, ', 'And the last step, ') : T('मग पुढची पायरी, ', 'Then the next step, ');
   }
   const ovl = html => { const o = $('overlay'); o.innerHTML = html; o.classList.remove('hide'); };
   const ovlOff = () => $('overlay').classList.add('hide');
@@ -244,8 +295,9 @@
     applyChrome();
     header(null);
     ovl(`<h1>${T('⏳ आजचे प्रश्न तयार होत आहेत…', "⏳ Getting today's questions ready…")}</h1>`);
-    token.qs = (await makeQs(C, slot.id.startsWith("test-") ? slot.day : slot.id)).slice(0, +S.count || 20);
+    token.qs = (await makeQs(C, slot.id.startsWith("test-") ? slot.day : slot.id, slot.lesson)).slice(0, +S.count || 20);
     if (run !== token) return;
+    warm(token.qs, () => run !== token).then(() => run === token && warmNext());
     if (!token.qs.length) return ovl(`<h1>${T('आज प्रश्न तयार झाले नाहीत', 'No questions today')}</h1>`);
     const n = token.qs.length, every = +S.breakEvery || 5;
     if (from <= 0) {
@@ -258,9 +310,8 @@
       votes = { n: { A: 0, B: 0, C: 0, D: 0 }, by: new Map(), order: [] }; paintVotes(); $('firsts').innerHTML = '';
       showQuestion(q);
       const short = ['A', 'B', 'C', 'D'].every(k => String(q.options[k] ?? '').length <= 28);
-      const qe = langOf(q.question) === 'en', read = String(q.question) + (short ? ' ' + ['A', 'B', 'C', 'D'].map(k => `${qe ? 'option' : 'पर्याय'} ${k}, ${q.options[k]}.`).join(' ') : '');
-      pre(read);
-      const sec = EXAM && C.exam === 'aissee6' ? 72 : 60;
+      const read = readOf(q);
+      const sec = +new URLSearchParams(location.search).get('sec') || (EXAM && C.exam === 'aissee6' ? 72 : 60);
       const mus = MUSIC.start(sec);
       try { await Promise.all([say(read).then(() => mus.up()), timer(sec, token)]); } finally { mus.stop(); }
       if (run !== token) return;
@@ -280,8 +331,14 @@
     while (run === token) { await sleep(150000); if (run !== token) return; await promo(token, true); ending(); }
   }
 
+  // the next live's voice is made while this one runs (or while waiting), so its first minute never waits
+  let lastSt = null, nextWarm = '';
+  function warmNext() {
+    const nx = lastSt?.next, nc = nx && COURSES.find(c => c.key === nx.course); if (!nc || nextWarm === nx.id) return;
+    nextWarm = nx.id; makeQs(nc, nx.id).then(qs => warm(qs.slice(0, +S.count || 20))).catch(() => {});
+  }
   function idle(st) {
-    run = null; C = null; votes = null;
+    run = null; C = null; votes = null; warmNext();
     const nx = st?.next, nc = nx && COURSES.find(c => c.key === nx.course);
     EN = nc?.lang === 'en'; EXAM = nc?.group === 'exam';
     applyChrome(nc);
@@ -311,7 +368,7 @@
 
   async function tick() {
     try {
-      const [st, s] = await Promise.all([api('/api/state'), api('/api/settings')]); S = s;
+      const [st, s] = await Promise.all([api('/api/state'), api('/api/settings')]); S = s; lastSt = st;
       if (st.cur && st.now >= st.cur.start) { if (!run || run.id !== st.cur.id) startRun(st.cur, st.progress); }
       else if (run || !$('overlay').innerHTML) idle(st);
       else if (!run) idle(st);
@@ -325,7 +382,7 @@
     const test = new URLSearchParams(location.search);
     if (test.get('test')) {   // a dry run without the schedule: /live?test=sch4-mr&from=0
       const d = new Date(), day = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
-      startRun({ id: 'test-' + Date.now(), course: test.get('test'), day }, +test.get('from') || 0);
+      startRun({ id: 'test-' + Date.now(), course: test.get('test'), day, lesson: test.get('lesson') || '' }, +test.get('from') || 0);
     } else { await tick(); setInterval(tick, 5000); }
     setInterval(readChat, 2000);
   })();
