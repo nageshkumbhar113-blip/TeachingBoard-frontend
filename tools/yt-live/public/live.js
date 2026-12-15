@@ -73,10 +73,11 @@
   }
   // what the voice reads: maths signs as words, no TeX / markdown
   function speakable(s, en = EN) {
-    let t = String(s || '').replace(/NKs\s*Edu/gi, en ? 'N K S Education' : 'एन के एस एज्युकेशन').replace(/\*\*/g, '').replace(/\$+/g, '').replace(/\\frac\{([^}]*)\}\{([^}]*)\}/g, en ? '$1 by $2' : '$1 बटा $2').replace(/\\times/g, '×').replace(/\\div/g, '÷').replace(/\\[a-z]+/gi, ' ').replace(/[{}]/g, '');
+    let t = String(s || '').replace(/NKs\s*Edu/gi, en ? 'N K S Education' : 'एन के एस एज्युकेशन').replace(/\*\*/g, '').replace(/\$+/g, '').replace(/\\frac\{([^}]*)\}\{([^}]*)\}/g, en ? '$1 over $2' : '$1 छेद $2').replace(/\\times/g, '×').replace(/\\div/g, '÷').replace(/\\[a-z]+/gi, ' ').replace(/[{}]/g, '');
     const W = en ? { '×': ' times ', '÷': ' divided by ', '=': ' equals ', '→': ', then ', '−': ' minus ', '+': ' plus ', '%': ' percent', '₹': ' rupees ', '²': ' squared', '³': ' cubed', '√': ' square root of ', '≠': ' is not ', '½': ' one half ', '¼': ' one quarter ', '¾': ' three quarters ', '>': ' greater than ', '<': ' less than ' }
       : { '×': ' गुणिले ', '÷': ' भागिले ', '=': ' बरोबर ', '→': ', मग ', '−': ' वजा ', '+': ' अधिक ', '%': ' टक्के', '₹': ' रुपये ', '²': ' चा वर्ग', '³': ' चा घन', '√': ' वर्गमूळ ', '≠': ' बरोबर नाही ', '½': ' अर्धा ', '¼': ' पाव ', '¾': ' पाऊण ', '>': ' पेक्षा मोठा ', '<': ' पेक्षा लहान ' };
-    t = t.replace(/(\d)\s*-\s*(\d)/g, '$1 − $2').replace(/(\d+)\s*\/\s*(\d+)/g, en ? '$1 by $2' : '$1 बटा $2');
+    // fractions: "3 छेद 4" (owner 2026-12-03 / 12-15: never "बटा"); a mixed number "4 3/4" → "4 पूर्णांक 3 छेद 4"
+    t = t.replace(/(\d)\s*-\s*(\d)/g, '$1 − $2').replace(/(\d+)\s+(\d+)\s*\/\s*(\d+)/g, en ? '$1 and $2 over $3' : '$1 पूर्णांक $2 छेद $3').replace(/(\d+)\s*\/\s*(\d+)/g, en ? '$1 over $2' : '$1 छेद $2');
     // units after a number are read in full (owner 2026-12-15: "मी" was read as "I", "सेमी" as "से मी")
     const U = en ? [['sq\\.?\\s*cm', 'square centimetres'], ['sq\\.?\\s*m', 'square metres'], ['cm', 'centimetres'], ['mm', 'millimetres'], ['km', 'kilometres'], ['kg', 'kilograms'], ['ml', 'millilitres'], ['m', 'metres'], ['g', 'grams'], ['l', 'litres'], ['hrs?', 'hours'], ['mins?', 'minutes'], ['secs?', 'seconds']]
       : [['चौ\\.?\\s*से\\.?\\s*मी\\.?', 'चौरस सेंटीमीटर'], ['चौ\\.?\\s*मी\\.?', 'चौरस मीटर'], ['घ\\.?\\s*से\\.?\\s*मी\\.?', 'घन सेंटीमीटर'], ['घ\\.?\\s*मी\\.?', 'घन मीटर'], ['से\\.?\\s*मी\\.?', 'सेंटीमीटर'], ['मि\\.?\\s*मी\\.?', 'मिलिमीटर'], ['कि\\.?\\s*मी\\.?', 'किलोमीटर'], ['कि\\.?\\s*ग्रॅ\\.?(?:म)?', 'किलोग्रॅम'], ['मि\\.?\\s*ली\\.?', 'मिलिलीटर'], ['ग्रॅ\\.?', 'ग्रॅम'], ['ली\\.?', 'लीटर'], ['लि\\.?', 'लीटर'], ['मी\\.?', 'मीटर'], ['मि\\.?', 'मिनिटे'], ['से\\.?', 'सेकंद']];
