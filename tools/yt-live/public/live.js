@@ -1,0 +1,280 @@
+// 📺 NKs Live Class — the page OBS streams (see ../server.cjs). Runs by itself from the schedule.
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const api = (p, o) => fetch(p, o).then(r => r.json());
+
+  // fit the 1920×1080 stage into the window (OBS: exactly 1920×1080)
+  const fit = () => { const k = Math.min(innerWidth / 1920, innerHeight / 1080); $('stage').style.transform = `scale(${k})`; };
+  addEventListener('resize', fit); fit();
+
+  let S = {}, COURSES = [], run = null, chatSeq = 0, C = null, EN = false, EXAM = false;
+  const T = (mr, en) => (EN ? en : mr);
+
+  // ── engine (the same files as the app's engine pack, loaded from this PC) ──
+  async function loadEngine() {
+    for (const f of await api('/api/engine-files')) await new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/engine/' + f; s.onload = ok; s.onerror = () => no(new Error(f)); document.head.appendChild(s); });
+  }
+  function partsFor(c) {
+    const ex = c.exam, en = c.lang === 'en', cat = ENGINE.catalog(ex)[0], names = cat.subjects.map(s => s.subject), n = +S.count || 20;
+    if (ex === '4' || ex === '7') {
+      const eng = (cat.subjects.find(s => s.subject === 'English')?.lessons || []).map(l => l.name).filter(x => en || !/^English medium/i.test(x));
+      const p = en ? [['English', 5, 'en', eng], ['गणित', 8, 'en'], ['बुद्धिमत्ता', 7, 'en']]
+        : [['मराठी', 3, 'mr'], ['गणित', 7, c.lang === 'semi' ? 'semix' : 'mr'], ['English', 3, 'mr', eng], ['बुद्धिमत्ता', 7, 'mr']];
+      const k = n / 20; return p.map(([subject, cnt, lang, lessons]) => ({ subject, count: Math.max(1, Math.round(cnt * k)), lang, lessons }));
+    }
+    let subs = ENGINE.profile?.(ex)?.subjects?.[en ? 'en' : 'mr'] || names;
+    subs = subs.filter(s => names.includes(s) && !(en && s === 'मराठी'));
+    const base = Math.floor(n / subs.length); let extra = n - base * subs.length;
+    return subs.map(subject => ({ subject, count: base + (extra-- > 0 ? 1 : 0), lang: en ? 'en' : 'mr' }));
+  }
+  async function makeQs(c, day) {
+    const out = [], parts = partsFor(c);
+    for (let i = 0; i < parts.length; i++) {
+      const p = parts[i], part = { subject: p.subject, count: p.count, ...(p.lessons ? { lessons: p.lessons } : {}) };
+      try { out.push(...(await ENGINE.paper({ exam: c.exam, lang: p.lang, level: 3, parts: [part], seed: `live|${day}|${c.key}|${i}` })).map(q => ({ ...q, subject: q.subject || p.subject }))); }
+      catch (e) { console.warn('paper', p.subject, e); }
+    }
+    return out.filter(q => q && q.question && q.options && q.answer);
+  }
+
+  // ── voice: the server makes the MP3 (Edge voice), the page plays it; the teacher's mouth moves while it plays ──
+  const sayUrl = t => `/api/tts?l=${EN ? 'en' : 'mr'}&t=${encodeURIComponent(t)}`;
+  const pre = t => { if (t) fetch(sayUrl(t)).catch(() => {}); };
+  async function say(t, show = true) {
+    t = speakable(t); if (!t) return;
+    if (show) $('t-say').textContent = t.length > 120 ? t.slice(0, 118) + '…' : t;
+    const a = new Audio(sayUrl(t));
+    $('teacher').classList.add('talk');
+    try { await new Promise(ok => { a.onended = ok; a.onerror = ok; a.play().catch(ok); setTimeout(ok, 60000); }); } finally { $('teacher').classList.remove('talk'); }
+  }
+  // what the voice reads: maths signs as words, no TeX / markdown
+  function speakable(s) {
+    let t = String(s || '').replace(/\*\*/g, '').replace(/\$+/g, '').replace(/\\frac\{([^}]*)\}\{([^}]*)\}/g, EN ? '$1 by $2' : '$1 बटा $2').replace(/\\times/g, '×').replace(/\\div/g, '÷').replace(/\\[a-z]+/gi, ' ').replace(/[{}]/g, '');
+    const W = EN ? { '×': ' times ', '÷': ' divided by ', '=': ' equals ', '→': ', then ', '−': ' minus ', '+': ' plus ', '%': ' percent', '₹': ' rupees ', '²': ' squared', '³': ' cubed', '√': ' square root of ', '≠': ' is not ', '>': ' greater than ', '<': ' less than ' }
+      : { '×': ' गुणिले ', '÷': ' भागिले ', '=': ' बरोबर ', '→': ', मग ', '−': ' वजा ', '+': ' अधिक ', '%': ' टक्के', '₹': ' रुपये ', '²': ' चा वर्ग', '³': ' चा घन', '√': ' वर्गमूळ ', '≠': ' बरोबर नाही ', '>': ' पेक्षा मोठा ', '<': ' पेक्षा लहान ' };
+    t = t.replace(/(\d)\s*-\s*(\d)/g, '$1 − $2').replace(/(\d+)\s*\/\s*(\d+)/g, EN ? '$1 by $2' : '$1 बटा $2');
+    for (const [k, v] of Object.entries(W)) t = t.split(k).join(v);
+    return t.replace(/_{2,}/g, EN ? ' blank ' : ' रिकामी जागा ').replace(/\s+/g, ' ').trim();
+  }
+
+  // ── chat: viewers answer A / B / C / D (or 1–4, अ ब क ड) ──
+  const LET = { a: 'A', b: 'B', c: 'C', d: 'D', '1': 'A', '2': 'B', '3': 'C', '4': 'D', 'अ': 'A', 'ब': 'B', 'क': 'C', 'ड': 'D' };
+  let votes = null, board = {};
+  async function readChat() {
+    try {
+      const j = await api('/api/chat?since=' + chatSeq); chatSeq = j.seq;
+      if (!votes) return;
+      for (const m of j.msgs) {
+        const k = LET[(String(m.text).trim().match(/^[\(\[]?([abcd1-4]|अ|ब|क|ड)(?![a-z])/i) || [])[1]?.toLowerCase()];
+        if (!k || votes.by.has(m.name)) continue;
+        votes.by.set(m.name, k); votes.n[k]++; votes.order.push({ name: m.name, k });
+      }
+      paintVotes();
+    } catch { /* the chat is optional */ }
+  }
+  function paintVotes(right) {
+    const n = votes ? votes.n : { A: 0, B: 0, C: 0, D: 0 }, tot = Object.values(n).reduce((a, b) => a + b, 0);
+    $('t-votes').textContent = tot ? T(`💬 तुमची उत्तरे (${tot})`, `💬 Your answers (${tot})`) : T('💬 Comment मध्ये उत्तर लिहा: A / B / C / D', '💬 Comment your answer: A / B / C / D');
+    $('bars').innerHTML = ['A', 'B', 'C', 'D'].map(k => `<div class="bar ${right === k ? 'right' : ''}"><span>${k}</span><i style="width:${tot ? Math.round(n[k] * 300 / tot) : 4}px"></i><em>${tot ? Math.round(n[k] * 100 / tot) + '%' : ''}</em></div>`).join('');
+  }
+
+  // ── screens ──
+  function header(i, n) {
+    $('course').textContent = C ? (C.name) : '';
+    $('qno').textContent = i == null ? '' : T(`प्रश्न ${i + 1}/${n}`, `Q ${i + 1}/${n}`);
+  }
+  const img = src => src ? `<img class="qimg" src="${esc(src)}" alt="">` : '';
+  function render(el) { try { window.MATH?.renderElement?.(el); } catch { /* plain text */ } }
+  const subjName = s => EN ? (ENGINE.nameEn?.(s) || s) : s;
+  function showQuestion(q) {
+    const c = $('card'); c.className = 'panel';
+    const opts = ['A', 'B', 'C', 'D'].map(k => `<div class="opt" data-k="${k}"><b>${k}</b><span>${q.option_images?.[k] ? `<img src="${esc(q.option_images[k])}" alt="">` : ''}${esc(q.options[k] ?? '')}</span></div>`).join('');
+    const long = String(q.question).length > 160;
+    c.innerHTML = `<div><span class="subj">${esc(subjName(q.subject))}</span><span class="lesson">${esc(EN ? (ENGINE.nameEn?.(q.lesson) || q.lesson || '') : q.lesson || '')}</span></div>
+      <div class="qtext ${long ? 'small' : ''}">${esc(q.question)}</div>${img(q.image)}<div class="opts">${opts}</div>
+      <div class="hint">${T('💬 उत्तर comment मध्ये लिहा — A, B, C किंवा D', '💬 Write your answer in the comments — A, B, C or D')}</div>
+      <div class="timer"><i id="tbar"></i><span id="tsec"></span></div>`;
+    render(c);
+  }
+  async function timer(sec, token) {
+    const bar = $('tbar'), lab = $('tsec'), t0 = Date.now();
+    while (Date.now() - t0 < sec * 1000) {
+      if (run !== token) return;
+      const left = sec - (Date.now() - t0) / 1000;
+      if (bar) bar.style.transform = `scaleX(${Math.max(0, left / sec)})`; if (lab) lab.textContent = `⏱ ${Math.ceil(left)}s`;
+      await sleep(250);
+    }
+  }
+  function reveal(q) {
+    document.querySelectorAll('.opt').forEach(o => o.classList.add(o.dataset.k === q.answer ? 'right' : 'dim'));
+    paintVotes(q.answer);
+    const ok = votes ? votes.order.filter(v => v.k === q.answer) : [];
+    for (const v of ok) board[v.name] = (board[v.name] || 0) + 1;
+    $('firsts').innerHTML = ok.length ? `<b>${T('🏅 आधी बरोबर उत्तर:', '🏅 First right answers:')}</b>` + ok.slice(0, 5).map((v, i) => `<div>${i + 1}. ${esc(v.name)}</div>`).join('') : '';
+    return ok;
+  }
+  // the explanation → the board's steps (the engine writes "1. …" lines and a "युक्ती / Trick" line)
+  function stepsOf(q) {
+    const lines = String(q.explanation || '').split('\n').map(x => x.trim()).filter(Boolean);
+    const out = [];
+    for (const l of lines) {
+      if (/^(उत्तर|Answer)\s*:/i.test(l) || /^\*\*.*\*\*$/.test(l)) continue;
+      const t = l.replace(/^\d+[.)]\s*/, '').replace(/\*\*/g, '');
+      const trick = /^(युक्ती|Trick|Tip|लक्षात ठेवा|Remember)\s*[:：]/i.test(t);
+      out.push({ t, trick });
+    }
+    if (q.trick && !out.some(s => s.trick)) out.push({ t: `${T('युक्ती', 'Trick')}: ${q.trick}`, trick: true });
+    return out.slice(0, 7);
+  }
+  async function explain(q, token) {
+    const c = $('card'), st = stepsOf(q), ans = `${q.answer}) ${q.options[q.answer] ?? ''}`;
+    c.className = 'panel board';
+    c.innerHTML = `<h2>✍️ ${T('उत्तर कसं आलं? चला समजून घेऊ', "How do we get it? Let's understand")}</h2>
+      <div class="q-mini">${esc(String(q.question).replace(/\s+/g, ' ').slice(0, 200))}</div>
+      <div class="ans">${T('बरोबर उत्तर', 'Right answer')}: <b>${esc(ans)}</b></div>
+      <ul class="steps">${st.map((s, i) => `<li class="${s.trick ? 'trick' : ''}"><span class="n">${s.trick ? '💡' : i + 1}</span>${esc(s.t)}</li>`).join('')}</ul>`;
+    render(c);
+    const lis = [...c.querySelectorAll('.steps li')];
+    st.forEach((s, i) => pre(lead(i, st.length, s.trick) + s.t));
+    await say(T(`बरोबर उत्तर आहे ${q.answer}. ${q.options[q.answer] ?? ''}`, `The right answer is ${q.answer}. ${q.options[q.answer] ?? ''}`));
+    for (let i = 0; i < st.length; i++) {
+      if (run !== token) return;
+      lis.forEach(l => l.classList.remove('now')); lis[i].classList.add('on', 'now');
+      await say(lead(i, st.length, st[i].trick) + st[i].t);
+      await sleep(350);
+    }
+    if (!st.length) await sleep(4000);
+    lis.forEach(l => l.classList.remove('now'));
+    await sleep(1200);
+  }
+  function lead(i, n, trick) {
+    if (trick) return T('आता एक सोपी युक्ती. ', 'Now an easy trick. ');
+    if (i === 0) return T('आधी पाहा. ', 'First, ');
+    return i === n - 1 ? T('आणि शेवटी, ', 'And finally, ') : T('मग, ', 'Then, ');
+  }
+  const ovl = html => { const o = $('overlay'); o.innerHTML = html; o.classList.remove('hide'); };
+  const ovlOff = () => $('overlay').classList.add('hide');
+
+  // ── the teacher's words (school: children + parents; exam courses: adults, "तुम्ही", no parents) ──
+  const L = {
+    hello: () => EXAM ? T(`नमस्कार! NKs Edu च्या live class मध्ये तुमचं स्वागत. आज ${C.name} चे ${run.qs.length} प्रश्न आपण परीक्षेसारखे सोडवणार आहोत. प्रत्येक प्रश्नाला वेळ आहे. उत्तर comment मध्ये A, B, C किंवा D लिहा. मग मी प्रत्येक प्रश्न समजावून सांगणार आहे.`, `Hello and welcome to the NKs Edu live class. Today we solve ${run.qs.length} questions of ${C.name}, exactly like the exam. Each question has a timer. Write your answer in the comments: A, B, C or D. Then I explain every question.`)
+      : T(`नमस्कार मुलांनो! NKs Edu च्या live class मध्ये तुमचं स्वागत. आज ${C.name} चे ${run.qs.length} प्रश्न आपण परीक्षेसारखे सोडवणार आहोत. उत्तर comment मध्ये A, B, C किंवा D लिहा. मग मी प्रत्येक प्रश्न समजावून सांगणार आहे.`, `Hello children, welcome to the NKs Edu live class. Today we solve ${run.qs.length} questions of ${C.name}, just like the exam. Write your answer in the comments: A, B, C or D. Then I explain every question.`),
+    like: () => T('प्रश्न आवडले? मग आत्ताच Like करा, आणि चॅनेल Subscribe करून बेलचं बटण दाबा. म्हणजे रोजचा live चुकणार नाही.', 'Enjoying the questions? Press Like now, Subscribe to the channel and tap the bell, so you never miss the daily live.'),
+    app: () => EXAM ? T('असे हजारो प्रश्न, प्रत्येक धड्याच्या टेस्ट, आणि मी, तुमचा डिजिटल टीचर, NKs Edu ॲपमध्ये रोज तुमच्यासोबत. स्क्रीनवरचा QR कोड स्कॅन करा आणि ॲप मोफत सुरू करा.', 'Thousands of such questions, tests for every lesson, and me, your Digital Teacher, every day in the NKs Edu app. Scan the QR code on the screen and start the app free.')
+      : T('असे हजारो प्रश्न, प्रत्येक धड्याच्या टेस्ट, आणि मी, तुमचा डिजिटल टीचर, NKs Edu ॲपमध्ये रोज तुमच्यासोबत. स्क्रीनवरचा QR कोड स्कॅन करा आणि ॲप मोफत सुरू करा.', 'Thousands of such questions, tests for every lesson, and me, your Digital Teacher, every day in the NKs Edu app. Scan the QR code on the screen and start the app free.'),
+    share: () => EXAM ? T('तुमच्या मित्रांना हा live नक्की share करा.', 'Share this live with your friends.') : T('आई-बाबांना आणि मित्रांना हा live नक्की share करा.', 'Share this live with your parents and friends.'),
+    next: () => T('चला, पुढचा प्रश्न.', "Let's go to the next question."),
+    bye: () => T(`आजचे सगळे प्रश्न पूर्ण! छान. उद्या याच वेळी पुन्हा भेटूया. Subscribe करा, आणि रोज सराव करण्यासाठी NKs Edu ॲप डाउनलोड करा.`, `All of today's questions are done. Well done! See you tomorrow at the same time. Subscribe, and download the NKs Edu app to practise every day.`),
+  };
+
+  async function promo(token, final) {
+    const qr = `/api/qr?k=${encodeURIComponent(C.key)}`;
+    ovl(`<div class="thumbs">👍</div><h1>${T('Like करा · Subscribe करा', 'Like · Subscribe')}</h1><div class="bell">🔔 SUBSCRIBE</div>`);
+    await say(L.like()); if (run !== token) return;
+    ovl(`<div class="big"><img src="${qr}" alt=""><div style="text-align:left"><h1>📲 NKs Edu App</h1><p>${T('QR scan करा · App मोफत सुरू करा', 'Scan the QR · Start the app free')}</p><p class="list">${T('✅ प्रत्येक धड्याच्या टेस्ट<br>✅ डिजिटल टीचर रोज सोबत<br>✅ दर रविवारी महा-Test व क्रमांक', '✅ Tests for every lesson<br>✅ Your Digital Teacher every day<br>✅ Sunday Maha-Test with your rank')}</p>${S.offerText ? `<p style="color:#ffd54a">🎁 ${esc(S.offerText)}</p>` : ''}</div></div>`);
+    await say(L.app()); if (run !== token) return;
+    await say(L.share()); if (run !== token) return;
+    if (!final) { await sleep(800); ovlOff(); }
+  }
+  function ending() {
+    const top = Object.entries(board).sort((a, b) => b[1] - a[1]).slice(0, 5);
+    ovl(`<h1>🎉 ${T('आजचा live पूर्ण!', "Today's live is done!")}</h1>
+      ${top.length ? `<p>${T('🏆 आजचे toppers (comment मधील बरोबर उत्तरे)', "🏆 Today's toppers (right answers in the comments)")}</p><ol>${top.map(([n, s]) => `<li>${esc(n)} — ${s}</li>`).join('')}</ol>` : ''}
+      <div class="big"><img src="/api/qr?k=${encodeURIComponent(C.key)}" alt=""><p>${T('📲 App मोफत सुरू करा<br>🔔 Subscribe करा — उद्या याच वेळी पुन्हा!', '📲 Start the app free<br>🔔 Subscribe — same time tomorrow!')}</p></div>`);
+  }
+
+  async function startRun(slot, from) {
+    const token = { id: slot.id }; run = token;
+    C = COURSES.find(c => c.key === slot.course); if (!C) return idle(null);
+    EN = C.lang === 'en'; EXAM = C.group === 'exam'; document.documentElement.lang = EN ? 'en' : 'mr';
+    applyChrome();
+    header(null);
+    ovl(`<h1>${T('⏳ आजचे प्रश्न तयार होत आहेत…', "⏳ Getting today's questions ready…")}</h1>`);
+    token.qs = (await makeQs(C, slot.day)).slice(0, +S.count || 20);
+    if (run !== token) return;
+    if (!token.qs.length) return ovl(`<h1>${T('आज प्रश्न तयार झाले नाहीत', 'No questions today')}</h1>`);
+    const n = token.qs.length, every = +S.breakEvery || 5;
+    if (from <= 0) {
+      ovl(`<h1>👋 ${esc(C.name)}</h1><p>${T(`आज ${n} प्रश्न · परीक्षेसारखी वेळ · मग सोपं explanation`, `${n} questions today · exam timing · then an easy explanation`)}</p><div class="bell">🔔 SUBSCRIBE</div>`);
+      await say(L.hello()); ovlOff();
+    } else ovlOff();
+    for (let i = Math.max(0, from); i < n; i++) {
+      if (run !== token) return;
+      const q = token.qs[i]; header(i, n);
+      votes = { n: { A: 0, B: 0, C: 0, D: 0 }, by: new Map(), order: [] }; paintVotes(); $('firsts').innerHTML = '';
+      showQuestion(q);
+      const short = ['A', 'B', 'C', 'D'].every(k => String(q.options[k] ?? '').length <= 28);
+      const read = speakable(q.question) + (short ? ' ' + ['A', 'B', 'C', 'D'].map(k => `${T('पर्याय', 'option')} ${k}, ${q.options[k]}.`).join(' ') : '');
+      pre(read);
+      const sec = EXAM && C.exam === 'aissee6' ? 72 : 60;
+      await Promise.all([say(read), timer(sec, token)]);
+      if (run !== token) return;
+      await sleep(600); votes.closed = true;
+      const ok = reveal(q);
+      await say(ok.length ? T(`वेळ संपली. ${ok.length} जणांनी बरोबर उत्तर दिलं. सगळ्यात आधी ${ok[0].name}. शाब्बास!`, `Time is up. ${ok.length} of you got it right. First was ${ok[0].name}. Well done!`) : T('वेळ संपली. उत्तर पाहूया.', "Time is up. Let's see the answer."));
+      votes = null;
+      await explain(q, token);
+      if (run !== token) return;
+      api('/api/progress', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: slot.id, i: i + 1 }) }).catch(() => {});
+      if ((i + 1) % every === 0 && i + 1 < n) await promo(token);
+      else if (i + 1 < n) await say(L.next());
+    }
+    if (run !== token) return;
+    header(null); ending(); await say(L.bye()); await sleep(2000);
+    // until the slot ends: the promo again every few minutes (the stream stays useful)
+    while (run === token) { await sleep(150000); if (run !== token) return; await promo(token, true); ending(); }
+  }
+
+  function idle(st) {
+    run = null; C = null; votes = null;
+    const nx = st?.next, nc = nx && COURSES.find(c => c.key === nx.course);
+    EN = nc?.lang === 'en'; EXAM = nc?.group === 'exam';
+    applyChrome(nc);
+    $('course').textContent = ''; $('qno').textContent = '';
+    const when = nx ? new Date(nx.start).toLocaleTimeString(EN ? 'en-IN' : 'mr-IN', { hour: 'numeric', minute: '2-digit' }) : '';
+    ovl(`<h1>📺 NKs Live Class</h1>${nc ? `<p>${T('पुढचा live', 'Next live')}: <b>${when}</b><br>${esc(nc.name)}</p>` : ''}<div class="bell">🔔 SUBSCRIBE</div>`);
+  }
+  // the side, the QR, the ticker in the live's language (English medium never sees Marathi)
+  function applyChrome(c = C) {
+    $('t-class').textContent = 'Live Class';
+    $('t-name').textContent = 'Digital Teacher';
+    $('t-qr1').innerHTML = T('📲 App मोफत<br>सुरू करा', '📲 Start the<br>app free');
+    $('t-qr2').textContent = T('QR scan करा → Play Store', 'Scan the QR → Play Store');
+    $('qr').src = `/api/qr?k=${encodeURIComponent(c?.key || 'live')}`;
+    paintVotes();
+    const list = COURSES.filter(x => (EN ? x.lang === 'en' : x.lang !== 'en')).map(x => x.name);
+    const items = [
+      T('📚 NKs Edu वर उपलब्ध Test Series:', '📚 Test Series on NKs Edu:') + ' ' + list.join(' • '),
+      T('📲 QR scan करा — App मोफत सुरू करा', '📲 Scan the QR — start the app free'),
+      ...(S.offerText ? ['🎁 ' + S.offerText] : []),
+      T('🔔 रोज live — Subscribe करा, बेल दाबा', '🔔 Live every day — Subscribe and tap the bell'),
+      T('👍 Like · ↗ आई-बाबा व मित्रांना Share करा', '👍 Like · ↗ Share with friends'),
+    ];
+    $('tick').innerHTML = items.map(x => `<span>${esc(x)}</span>`).join('');
+    $('tick').style.animationDuration = Math.max(40, items.join(' ').length / 6) + 's';
+  }
+
+  async function tick() {
+    try {
+      const [st, s] = await Promise.all([api('/api/state'), api('/api/settings')]); S = s;
+      if (st.cur && st.now >= st.cur.start) { if (!run || run.id !== st.cur.id) startRun(st.cur, st.progress); }
+      else if (run || !$('overlay').innerHTML) idle(st);
+      else if (!run) idle(st);
+    } catch (e) { console.warn(e); }
+  }
+
+  (async () => {
+    COURSES = await api('/api/courses'); S = await api('/api/settings');
+    applyChrome(); ovl('<h1>📺 NKs Live Class</h1>');
+    await loadEngine();
+    const test = new URLSearchParams(location.search);
+    if (test.get('test')) {   // a dry run without the schedule: /live?test=sch4-mr&from=0
+      const d = new Date(), day = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
+      startRun({ id: 'test-' + Date.now(), course: test.get('test'), day }, +test.get('from') || 0);
+    } else { await tick(); setInterval(tick, 5000); }
+    setInterval(readChat, 2000);
+  })();
+})();

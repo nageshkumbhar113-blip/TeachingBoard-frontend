@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NKs Live Class</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Noto+Sans+Devanagari:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/katex/katex.min.css">
+<script defer src="/katex/katex.min.js"></script>
+<script defer src="/katex/contrib/auto-render.min.js"></script>
+<script defer src="/math.js"></script>
+<link rel="stylesheet" href="/pub/live.css">
+</head>
+<body>
+<div id="stage">
+  <header id="top">
+    <div class="brand"><span class="logo">NKs</span><b>Edu</b> <span class="sub" id="t-class">Live Class</span></div>
+    <div id="course"></div>
+    <div class="right"><span id="qno"></span><span class="live">● LIVE</span></div>
+  </header>
+
+  <main id="main">
+    <section id="card" class="panel"></section>
+  </main>
+
+  <aside id="side">
+    <div id="teacher">
+      <svg viewBox="0 0 200 200" id="tface" aria-hidden="true">
+        <circle cx="100" cy="100" r="96" fill="#ffe0b8"/>
+        <path d="M18 88 Q22 18 100 14 Q178 18 182 88 Q160 46 100 44 Q40 46 18 88Z" fill="#2b2b38"/>
+        <circle cx="70" cy="96" r="22" fill="none" stroke="#2b2b38" stroke-width="5"/>
+        <circle cx="130" cy="96" r="22" fill="none" stroke="#2b2b38" stroke-width="5"/>
+        <line x1="92" y1="96" x2="108" y2="96" stroke="#2b2b38" stroke-width="5"/>
+        <circle cx="70" cy="98" r="6" fill="#2b2b38"/><circle cx="130" cy="98" r="6" fill="#2b2b38"/>
+        <path d="M60 150 Q100 152 140 150" stroke="#2b2b38" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <ellipse id="mouth" cx="100" cy="146" rx="18" ry="4" fill="#9b2c2c"/>
+      </svg>
+      <div><b id="t-name">Digital Teacher</b><span id="t-say"></span></div>
+    </div>
+    <div id="qrbox">
+      <img id="qr" alt="">
+      <div><b id="t-qr1"></b><span id="t-qr2"></span></div>
+    </div>
+    <div id="votes" class="panel">
+      <div class="vt" id="t-votes"></div>
+      <div id="bars"></div>
+      <div id="firsts"></div>
+    </div>
+    <div id="cta"><span class="pill like">👍 Like</span><span class="pill sub">🔔 Subscribe</span><span class="pill share">↗ Share</span></div>
+  </aside>
+
+  <footer id="ticker"><div id="tick"></div></footer>
+
+  <div id="overlay" class="hide"></div>
+</div>
+<script src="/pub/live.js"></script>
+</body>
+</html>

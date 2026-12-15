@@ -14,3 +14,4 @@ MOBILE_SETUP.md
 playwright.config.mjs
 package-lock.json
 package.json
+tools/yt-live

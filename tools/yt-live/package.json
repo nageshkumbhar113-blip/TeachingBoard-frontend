@@ -1,0 +1,8 @@
+{
+  "name": "nks-yt-live",
+  "private": true,
+  "description": "NKs Live Class: a local page for OBS → YouTube live (owner 2026-12-15)",
+  "dependencies": {
+    "qrcode": "^1.5.4"
+  }
+}
