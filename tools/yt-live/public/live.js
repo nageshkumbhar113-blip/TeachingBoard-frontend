@@ -30,11 +30,11 @@
     const base = Math.floor(n / subs.length); let extra = n - base * subs.length;
     return subs.map(subject => ({ subject, count: base + (extra-- > 0 ? 1 : 0), lang: en ? 'en' : 'mr' }));
   }
-  async function makeQs(c, day) {
+  async function makeQs(c, slotId) {
     const out = [], parts = partsFor(c);
     for (let i = 0; i < parts.length; i++) {
       const p = parts[i], part = { subject: p.subject, count: p.count, ...(p.lessons ? { lessons: p.lessons } : {}) };
-      try { out.push(...(await ENGINE.paper({ exam: c.exam, lang: p.lang, level: 3, parts: [part], seed: `live|${day}|${c.key}|${i}` })).map(q => ({ ...q, subject: q.subject || p.subject }))); }
+      try { out.push(...(await ENGINE.paper({ exam: c.exam, lang: p.lang, level: 3, parts: [part], seed: `live|${slotId}|${c.key}|${i}` })).map(q => ({ ...q, subject: q.subject || p.subject }))); }
       catch (e) { console.warn('paper', p.subject, e); }
     }
     return out.filter(q => q && q.question && q.options && q.answer);
@@ -193,7 +193,7 @@
     applyChrome();
     header(null);
     ovl(`<h1>${T('⏳ आजचे प्रश्न तयार होत आहेत…', "⏳ Getting today's questions ready…")}</h1>`);
-    token.qs = (await makeQs(C, slot.day)).slice(0, +S.count || 20);
+    token.qs = (await makeQs(C, slot.id.startsWith("test-") ? slot.day : slot.id)).slice(0, +S.count || 20);
     if (run !== token) return;
     if (!token.qs.length) return ovl(`<h1>${T('आज प्रश्न तयार झाले नाहीत', 'No questions today')}</h1>`);
     const n = token.qs.length, every = +S.breakEvery || 5;
