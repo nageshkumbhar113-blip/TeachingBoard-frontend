@@ -42,10 +42,10 @@ const REPORT_ENGINE = (() => {
     // the subject): strong (80 %+, 5+ questions) and weak (2+ wrong, or most of them wrong)
     const ks = {}; for (const r of rows) for (const [k, [ok, of]] of Object.entries(r.kinds || {})) { const key = (r.lesson || '') + '|' + k; const x = (ks[key] = ks[key] || { k, ok: 0, of: 0, sub: r.subject, les: r.title || r.lesson || '' }); x.ok += ok; x.of += of; }
     const kl = Object.values(ks).map(x => ({ k: x.k, name: kindLabel(x.sub, x.k), les: x.les, sub: sn(x.sub), acc: pc(x.ok, x.of), wrong: x.of - x.ok, of: x.of }));
-    const weak = kl.filter(x => x.wrong >= 2 || (x.wrong >= 1 && x.acc < 50)).sort((a, b) => b.wrong - a.wrong || a.acc - b.acc).slice(0, 8);
+    const weak = kl.filter(x => (x.wrong >= 2 && x.acc < 75) || (x.wrong >= 1 && x.acc < 50)).sort((a, b) => a.acc - b.acc || b.wrong - a.wrong).slice(0, 8);
     // the same, lesson by lesson (the worst lessons first)
     const wl = {}; for (const x of weak) (wl[x.les] = wl[x.les] || { les: x.les, sub: x.sub, wrong: 0, items: [] }).items.push(x);
-    const weakLessons = Object.values(wl).map(l => ({ ...l, wrong: l.items.reduce((a, x) => a + x.wrong, 0) })).sort((a, b) => b.wrong - a.wrong).slice(0, 4);
+    const weakLessons = Object.values(wl).map(l => ({ ...l, wrong: l.items.reduce((a, x) => a + x.wrong, 0) })).sort((a, b) => Math.min(...a.items.map(x => x.acc)) - Math.min(...b.items.map(x => x.acc))).slice(0, 4);
     const strong = kl.filter(x => x.of >= 5 && x.acc >= 80).sort((a, b) => b.acc - a.acc).slice(0, 2);
     // the favourite subject: most tests taken by choice (new tests, kind practice); else the most tests
     const fav = [...bySubject].sort((a, b) => b.own - a.own || b.n - a.n)[0] || null;
@@ -204,9 +204,9 @@ const REPORT_ENGINE = (() => {
     const bySubject = Object.entries(subj).map(([s, [ok, n]]) => ({ s, name: sn(s), pct: pc(ok, n), n: 0, own: 0 })).filter(x => x.pct != null).sort((a, b) => b.pct - a.pct);
     const types = {}; for (const s of S) for (const [k, [ok, n]] of Object.entries(s.types || {})) { const x = (types[k] = types[k] || [0, 0]); x[0] += ok; x[1] += n; }
     const tl = Object.entries(types).map(([k, [ok, n]]) => ({ name: k.split('|')[2] || k, les: k.split('|')[1] || '', sub: sn(k.split('|')[0] || ''), acc: pc(ok, n), wrong: n - ok, of: n }));
-    const wk8 = tl.filter(x => x.wrong >= 2 || (x.wrong >= 1 && x.acc < 50)).sort((a, b) => b.wrong - a.wrong).slice(0, 8), wl = {};
+    const wk8 = tl.filter(x => (x.wrong >= 2 && x.acc < 75) || (x.wrong >= 1 && x.acc < 50)).sort((a, b) => a.acc - b.acc || b.wrong - a.wrong).slice(0, 8), wl = {};
     for (const x of wk8) (wl[x.les] = wl[x.les] || { les: x.les, sub: x.sub, wrong: 0, items: [] }).items.push(x);
-    const weakLessons = Object.values(wl).map(l => ({ ...l, wrong: l.items.reduce((a, x) => a + x.wrong, 0) })).sort((a, b) => b.wrong - a.wrong).slice(0, 4);
+    const weakLessons = Object.values(wl).map(l => ({ ...l, wrong: l.items.reduce((a, x) => a + x.wrong, 0) })).sort((a, b) => Math.min(...a.items.map(x => x.acc)) - Math.min(...b.items.map(x => x.acc))).slice(0, 4);
     const avg = pc(right, total), worst = bySubject.length > 1 ? bySubject[bySubject.length - 1] : null;
     void rows;
     const d = { kind, L, label: lbl, tests, days, period: kind === 'week' ? 7 : weeks.length * 7, avg, prev: null, grade: grade(avg), bySubject, done: [], lessonsTotal: 0,
