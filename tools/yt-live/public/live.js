@@ -105,6 +105,36 @@
     const over = () => qt.scrollHeight > qt.clientHeight + 2;
     while (over() && fs > 30) { fs -= 2; qt.style.fontSize = fs + 'px'; }
   }
+  // 🎵 soft music while the clock runs (owner 2026-12-15): made here by the browser (Web Audio), so no song,
+  // no copyright claim on YouTube. A calm 4-chord pad + a light pluck + a soft tick each second (louder in the last 10 s).
+  // Low while the teacher reads the question, a little up after.
+  const MUSIC = (() => {
+    let ctx = null;
+    const CH = [[220, 277.18, 329.63], [196, 246.94, 293.66], [174.61, 220, 261.63], [196, 246.94, 293.66]];
+    function start(sec) {
+      try { ctx ||= new (window.AudioContext || window.webkitAudioContext)(); ctx.resume?.(); } catch { return { up() {}, stop() {} }; }
+      const t0 = ctx.currentTime + 0.05, end = t0 + sec, master = ctx.createGain(), lp = ctx.createBiquadFilter();
+      lp.type = 'lowpass'; lp.frequency.value = 1400; lp.connect(master); master.connect(ctx.destination);
+      master.gain.setValueAtTime(0, t0); master.gain.linearRampToValueAtTime(0.05, t0 + 2);
+      const note = (f, at, dur, vol, type = 'triangle', to = lp) => {
+        const o = ctx.createOscillator(), g = ctx.createGain(); o.type = type; o.frequency.value = f;
+        g.gain.setValueAtTime(0.0001, at); g.gain.exponentialRampToValueAtTime(vol, at + Math.min(0.6, dur / 4)); g.gain.exponentialRampToValueAtTime(0.0001, at + dur);
+        o.connect(g); g.connect(to); o.start(at); o.stop(at + dur + 0.05);
+      };
+      for (let t = t0, i = 0; t < end; t += 4, i++) {
+        const c = CH[i % 4], d = Math.min(4.2, end - t + 0.2);
+        c.forEach(f => note(f, t, d, 0.18));                                  // the pad
+        [0, 1, 2, 1, 2, 1, 0, 2].forEach((k, j) => { if (t + j * 0.5 < end) note(c[k] * 2, t + j * 0.5, 0.45, 0.07, 'sine'); });   // the pluck
+      }
+      for (let s = 1; s < sec; s++) { const at = t0 + s; note(s >= sec - 10 ? 1760 : 1320, at, 0.06, s >= sec - 10 ? 0.25 : 0.08, 'sine', master); }   // the tick
+      return {
+        up() { const n = ctx.currentTime; master.gain.cancelScheduledValues(n); master.gain.setValueAtTime(master.gain.value, n); master.gain.linearRampToValueAtTime(0.11, n + 1.5); },
+        stop() { const n = ctx.currentTime; master.gain.cancelScheduledValues(n); master.gain.setValueAtTime(master.gain.value, n); master.gain.linearRampToValueAtTime(0, n + 1); setTimeout(() => { try { master.disconnect(); } catch { /* gone */ } }, 1500); },
+      };
+    }
+    return { start };
+  })();
+
   async function timer(sec, token) {
     const bar = $('tbar'), lab = $('tsec'), t0 = Date.now();
     while (Date.now() - t0 < sec * 1000) {
@@ -219,7 +249,8 @@
       const qe = langOf(q.question) === 'en', read = String(q.question) + (short ? ' ' + ['A', 'B', 'C', 'D'].map(k => `${qe ? 'option' : 'पर्याय'} ${k}, ${q.options[k]}.`).join(' ') : '');
       pre(read);
       const sec = EXAM && C.exam === 'aissee6' ? 72 : 60;
-      await Promise.all([say(read), timer(sec, token)]);
+      const mus = MUSIC.start(sec);
+      try { await Promise.all([say(read).then(() => mus.up()), timer(sec, token)]); } finally { mus.stop(); }
       if (run !== token) return;
       await sleep(600); votes.closed = true;
       const ok = reveal(q);
