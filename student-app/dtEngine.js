@@ -24,6 +24,7 @@ const DT_ENGINE = (() => {
   // 📋 an exam with its own pattern in the engine (ENGINE.profile: AISSEE …) — subjects, marks, papers come from it;
   // without one (4थी / 7वी / TET) everything stays as before
   const prof = () => { if (!C) return null; if (C._p === undefined && window.ENGINE?.profile) C._p = ENGINE.profile(C.exam) || null; return C._p || null; };
+  const examProf = () => prof();   // for functions whose own `prof` (the student's profile) hides the one above
   // marks of one question of a subject: the profile's (AISSEE गणित 3, the rest 2), else शिष्यवृत्ती 2, TET 1
   const MARKS_OF = sub => { const p = prof(); if (p) return p.marks?.[sub] ?? p.marks?.['*'] ?? 2; return isTet() ? 1 : 2; };
   const marksSum = (qs, sub) => qs.reduce((a, q) => a + MARKS_OF(q.subject || sub), 0);
@@ -747,7 +748,7 @@ Answers at the end.`) };
       let name = x.q.title, sm = `${n} ${T('प्रश्न', 'questions')}`;
       if (kind === 'paper') name = `${T('पेपर', 'Paper')} ${d.i || ''} — ${paperLabel(d.k || (d.i % 2 ? 1 : 2))}`;
       if (kind === 'weekly') { name = T(`साप्ताहिक test ${d.w}`, `Weekly test ${d.w}`); sm = `${esc(dLbl(x.when).replace(/^.*· /, ''))} · ${(d.lessons || []).length || 5} ${T('धडे', 'lessons')} · ${sm}`; }
-      if (kind === 'maha') { name = `🏆 महा-Test${d.subject_name ? ' · ' + d.subject_name : ''}`; if (d.rank) sm = `Rank ${d.rank}${d.of ? ` · ${d.of} ${T('मुले', 'students')}` : ''}`; }
+      if (kind === 'maha') { name = `🏆 ${T('महा-Test', 'Maha-Test')}${d.subject_name ? ' · ' + d.subject_name : ''}`; if (d.rank) sm = `Rank ${d.rank}${d.of ? ` · ${d.of} ${T('मुले', 'students')}` : ''}`; }
       const sc = x.last ? `${x.last.score}/${x.last.max_score}` : (d.score != null && d.total ? `${d.score}/${d.total}` : '');
       html += `<div class="dtp-row"><div><b>${esc(name)}</b><small>${sm}${x.n > 1 ? ` · ${x.n} ${T('वेळा', 'times')}` : ''}</small></div>${sc ? `<span class="dtp-sc">${sc}</span>` : ''}<button type="button" class="dtp-again" data-q="${esc(x.q.quiz_id)}">${x.n ? T('🔁 परत', '🔁 Again') : T('▶ सोडवा', '▶ Solve')}</button></div>`;
     }
@@ -831,8 +832,8 @@ Answers at the end.`) };
       try {
         const url = await payLink(fe, main);
         const amt = fe[main].offer_price;
-        const text = T(`नमस्कार 🙏\n${NM || 'आमच्या मुलाच्या'} साठी NKs Edu ची ${prof()?.name?.mr || `${C.exam === '4' ? '4थी' : '7वी'} शिष्यवृत्ती`} Test Series${offer ? ` — ${offer.percent}% सूट (${leftTxt(ms)} साठी)` : ''}: ₹${amt} (${main === 'monthly' ? 'महिना' : 'वर्ष'}).\nपैसे भरण्यासाठी link:\n${url}\nमदत: ${HELP.join(' / ')}`,
-          `Hello 🙏\nNKs Edu ${prof()?.name?.en || `${C.exam}th Scholarship`} Test Series for ${NM || 'our child'}${offer ? ` — ${offer.percent}% off (for ${leftTxt(ms)})` : ''}: ₹${amt} (${main}).\nPay here:\n${url}\nHelp: ${HELP.join(' / ')}`);
+        const text = T(`नमस्कार 🙏\n${NM || 'आमच्या मुलाच्या'} साठी NKs Edu ची ${examProf()?.name?.mr || `${C.exam === '4' ? '4थी' : '7वी'} शिष्यवृत्ती`} Test Series${offer ? ` — ${offer.percent}% सूट (${leftTxt(ms)} साठी)` : ''}: ₹${amt} (${main === 'monthly' ? 'महिना' : 'वर्ष'}).\nपैसे भरण्यासाठी link:\n${url}\nमदत: ${HELP.join(' / ')}`,
+          `Hello 🙏\nNKs Edu ${examProf()?.name?.en || `${C.exam}th Scholarship`} Test Series for ${NM || 'our child'}${offer ? ` — ${offer.percent}% off (for ${leftTxt(ms)})` : ''}: ₹${amt} (${main}).\nPay here:\n${url}\nHelp: ${HELP.join(' / ')}`);
         msgEl.innerHTML = `<small>${T('👇 हा message आई-बाबांना पाठवा, किंवा याच phone वर pay करा:', '👇 Send this message to your parents, or pay on this phone:')}</small><pre class="dtf-text">${esc(text.replace(url, T('🔗 (pay link — पाठवल्यावर पूर्ण दिसेल)', '🔗 (pay link — sent in full)')))}</pre>
           <div class="dt-row"><a class="dt-pill" href="${esc(url)}" target="_blank" rel="noopener">💳 ${T('इथेच pay करा', 'Pay here')}</a><button type="button" class="dt-pill alt" data-fwd>📤 ${T('आई-बाबांना पाठवा', 'Send to parents')}</button></div>`;
         msgEl.querySelector('[data-fwd]').onclick = async () => {
@@ -1155,7 +1156,7 @@ Answers at the end.`) };
     const nl = await nextLesson(at, qzOf);
     const lessonToday = todayAt.some(a => { const q = qzOf.get(a.quiz_id); return q?.dt && !q.dt.kind; });
     if (nl && noteOf(nl.lesson)) { const nr = await notesRead(nl.lesson); if (nr && !nr.done) nl.notes = nr; }
-    const due = isTet() || prof() ? await reviewDue().catch(() => []) : [];
+    const due = isTet() || examProf() ? await reviewDue().catch(() => []) : [];
     if (due.length) L.push({ k: 'review', cls: 'wk-prac', tag: T('🔁 आजची उजळणी', "🔁 Today's review"), sub: T(`${due.length} चुकलेले प्रकार`, `${due.length} kinds you got wrong`), meta: T('1, 3, 7, 14, 30 दिवसांनी परत', 'Back after 1, 3, 7, 14, 30 days'), btn: T('🔁 उजळणी करा', '🔁 Review'), due });
     if (nl) L.push({ k: 'lesson', cls: 'wk-prac', tag: T('📚 आजचा धडा', "📚 Today's lesson"), sub: E.testName(nl.lesson, nl.no, nl.no - 1, C.en ? 'en' : 'mr'), meta: `${esc(subName(nl.subject))} · ${esc(subName(nl.lesson))}`, btn: T('▶ सुरू करा', '▶ Start'), say: T(`${nmC()}चला, ${nl.no === 1 ? 'नवा धडा' : 'पुढची test'} देऊया.`, `${nmC()}let's take the ${nl.no === 1 ? 'new lesson' : 'next test'}.`), alt: true, nl, done: lessonToday });
     // 🎯 the weak kind of the last lesson test (not practised today)

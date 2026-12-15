@@ -330,14 +330,15 @@ const EXAM_SECTION = (() => {
   }
   const regT = (mr, en) => (regLang() === 'en' ? String(en).replace(/महा-Test/g, 'Maha-Test') : mr);
   // the free days of a course on registering (server: contentAccess.freeUntil): exam courses 2, every school course 5
-  const freeDaysOf = batch => (isExamBatch(batch) ? 2 : 5);
+  // owner 2026-12-15: engine school courses (4थी / 7वी / AISSEE) 3 days, exam courses 2, other classes (8th NMMS) 5
+  const freeDaysOf = batch => (isExamBatch(batch) ? 2 : window.API?.engineKeyOf?.(batch) ? 3 : 5);
   function applyRegLang() {
     const $ = id => document.getElementById(id), exam = isExam();
     const R = (mr, en) => regT(mr, en), star = ' <span class="ob-required">*</span>';
     const lbl = (id, html) => { const l = document.querySelector(`label[for="${id}"]`); if (l) l.innerHTML = html; };
     const ph = (id, v) => { const x = $(id); if (x) x.placeholder = v; };
     const tx = (el, v) => { if (el) el.textContent = v; };
-    const bsel = $('reg-batch')?.value || '', days = bsel ? freeDaysOf(bsel) : exam ? 2 : 5;
+    const bsel = $('reg-batch')?.value || '', days = bsel ? freeDaysOf(bsel) : exam ? 2 : 3;
     tx(document.querySelector('#reg-card .admit-eyebrow'), R('नवीन नोंदणी', 'NEW ENROLLMENT'));
     tx(document.querySelector('#reg-card .onboarding-title'), R('विद्यार्थी नोंदणी', 'Student Registration'));
     const sub = document.querySelector('#reg-card .onboarding-sub');

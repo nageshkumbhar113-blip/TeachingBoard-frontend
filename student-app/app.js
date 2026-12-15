@@ -1178,7 +1178,9 @@ const APP = (() => {
     const left = until - _safeNow(profile);
     if (_freeOverNow) {
       el.classList.add('over');
-      el.innerHTML = `<div class="fw-text"><b>🔒 मोफत वापराचे दिवस संपले</b><span>सगळे Notes, Exercise आणि Tests उघडण्यासाठी Course घ्या. 🏆 महा-Test मात्र मोफत सुरू राहील.</span></div><button type="button" class="fw-btn" data-fw="buy">🔓 Course घ्या</button>`;
+      el.innerHTML = window.ENGINE_APP?.isEnglish?.()   // English medium: English
+        ? `<div class="fw-text"><b>🔒 The free days are over</b><span>Take the course to open all the tests and papers. 🏆 The Maha-Test stays free.</span></div><button type="button" class="fw-btn" data-fw="buy">🔓 Take the course</button>`
+        : `<div class="fw-text"><b>🔒 मोफत वापराचे दिवस संपले</b><span>सगळे Notes, Exercise आणि Tests उघडण्यासाठी Course घ्या. 🏆 महा-Test मात्र मोफत सुरू राहील.</span></div><button type="button" class="fw-btn" data-fw="buy">🔓 Course घ्या</button>`;
     } else {
       el.classList.remove('over');
       const days = Math.max(1, Math.ceil(left / _DAY));
@@ -1251,8 +1253,9 @@ const APP = (() => {
       return;
     }
     const profile = await API.getStudentProfile().catch(() => null);
-    if (!navigator.onLine) { toast(_freeOver(profile) ? '🔒 मोफत वापराचे दिवस संपले. Course घेण्यासाठी Internet सुरू करा.' : '🔒 Subscribe करण्यासाठी Internet सुरू करा.', 'info'); return; }
-    toast(_freeOver(profile) ? '🔒 मोफत वापराचे दिवस संपले — Course घेऊन सगळं उघडा' : '🔒 Subscribe to unlock this chapter', 'info');
+    const EN = !!window.ENGINE_APP?.isEnglish?.();   // English medium: English
+    if (!navigator.onLine) { toast(EN ? '🔒 Turn on the internet to take the course.' : _freeOver(profile) ? '🔒 मोफत वापराचे दिवस संपले. Course घेण्यासाठी Internet सुरू करा.' : '🔒 Subscribe करण्यासाठी Internet सुरू करा.', 'info'); return; }
+    toast(_freeOver(profile) ? (EN ? '🔒 The free days are over — take the course to open everything' : '🔒 मोफत वापराचे दिवस संपले — Course घेऊन सगळं उघडा') : '🔒 Subscribe to unlock this chapter', 'info');
 
     PAYMENT.openPlanSelect(
       { student_code: code, pin, name: profile?.name || '', contact: profile?.mobile || '' },
@@ -1493,10 +1496,10 @@ const APP = (() => {
         if (pinEl) pinEl.textContent = pin;
         const detailEl = document.getElementById('reg-success-detail');
         if (window.EXAM_SECTION?.applyRegDone) {
-          // the course's language and its free days (exam courses 2, school courses 5 — server contentAccess.freeUntil)
+          // the course's language and its free days (exam courses 2, engine school courses 3, other classes 5 — server contentAccess.freeUntil)
           EXAM_SECTION.applyRegDone(batch, res?.teacher_linked ? (res.teacher_name || '') : undefined);
         } else if (detailEl) {
-          detailEl.textContent = 'Keep both safe. You need them to log in. Everything is free for 5 days from now!' +
+          detailEl.textContent = 'Keep both safe. You need them to log in. Everything is free for the first 3 days from now!' +
             (res?.teacher_linked ? ` You are linked to ${res.teacher_name || 'your teacher'}.` : '');
         }
 
@@ -1525,7 +1528,7 @@ const APP = (() => {
 
         document.getElementById('reg-choose-plan')?.addEventListener('click', () => {
           if (window.PAYMENT?.openPlanSelect) {
-            PAYMENT.openPlanSelect({ student_code: code, pin, name, contact: mobile }, () => _goLogin(true));
+            PAYMENT.openPlanSelect({ student_code: code, pin, name, contact: mobile, batch }, () => _goLogin(true));
           } else {
             toast('Payment is not available right now', 'error');
           }
@@ -3004,15 +3007,16 @@ const APP = (() => {
     const stillThere = last && myBatches.includes(String(last.batch).toLowerCase())
       && chapters.some(c => String(c.name || '').trim() === String(last.chapter).trim());
     if (!stillThere) { card.classList.add('hidden'); return; }
+    const goOn = window.ENGINE_APP?.t ? ENGINE_APP.t('पुढे सुरू ठेवा', 'Continue') : 'पुढे सुरू ठेवा';   // English medium: English
     card.innerHTML = `
       <span class="home-continue-icon" aria-hidden="true">▶</span>
       <span class="home-continue-text">
-        <small>पुढे सुरू ठेवा</small>
+        <small>${goOn}</small>
         <strong>${_escHtml(last.chapter)}</strong>
         <small>${_escHtml(last.subject)} · ${_escHtml(last.batch)}</small>
       </span>
       <span class="home-continue-arrow" aria-hidden="true">›</span>`;
-    card.setAttribute('aria-label', `पुढे सुरू ठेवा: ${last.chapter}`);
+    card.setAttribute('aria-label', `${goOn}: ${last.chapter}`);
     card.onclick = () => { _bindChapterFlow(last.batch, last.subject)(last.chapter).catch(err => console.warn('continue failed', err)); };
     card.classList.remove('hidden');
   }

@@ -36,15 +36,15 @@ const ENGINE_APP = (() => {
   // 🎯 सराव करा: the Digital Teacher opens on the lesson's kinds (10 new questions of one kind)
   async function practice(batch, subject, chapter) {
     const x = await window.DT_ENGINE?.lessonOf?.(batch, subject, chapter).catch(() => null);
-    if (!x) return window.APP?.toast?.('हा धडा अजून तयार होत आहे', 'info');
-    return window.DIGITAL_TEACHER?.ask?.({ practice: x }, `🎯 ${chapter} — सराव`);
+    if (!x) return window.APP?.toast?.(t('हा धडा अजून तयार होत आहे', 'This lesson is still being made'), 'info');
+    return window.DIGITAL_TEACHER?.ask?.({ practice: x }, `🎯 ${chapter} — ${t('सराव', 'Practice')}`);
   }
 
   // 📘 नोट्स: a lesson with engine notes opens them with the Digital Teacher (note → समजले का → सराव → टेस्ट); else false
   async function notes(batch, subject, chapter) {
     const x = await window.DT_ENGINE?.lessonOf?.(batch, subject, chapter).catch(() => null);
     if (!x || !window.ENGINE?.notes?.get?.(API.engineExamOf?.(keyOf(batch)) || '', x.les, { lang: isEnglish() ? 'en' : 'mr' })) return false;
-    window.DIGITAL_TEACHER?.ask?.({ notes: x }, `📘 ${chapter} — नोट्स`);
+    window.DIGITAL_TEACHER?.ask?.({ notes: x }, `📘 ${chapter} — ${t('नोट्स', 'Notes')}`);
     return true;
   }
 

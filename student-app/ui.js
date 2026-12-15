@@ -240,7 +240,7 @@ const UI = (() => {
    * @param {() => any} action  may return a promise
    * @param {string} [label]
    */
-  async function withBusy(btn, action, label = 'उघडत आहे') {
+  async function withBusy(btn, action, label = (window.ENGINE_APP?.isEnglish?.() ? 'Opening' : 'उघडत आहे')) {   // English medium: English
     if (!btn) return action();
     if (btn.dataset.busy === '1') return undefined;
     btn.dataset.busy = '1';

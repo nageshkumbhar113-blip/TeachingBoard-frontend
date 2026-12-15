@@ -16,6 +16,9 @@ const PAYMENT = (() => {
   }
 
   let _overlay = null;
+  // English medium (owner: English medium never sees Marathi): the checkout's own words in English
+  let _en = false;
+  const L = (mr, en) => (_en ? en : mr);
   function _close() { _overlay?.remove(); _overlay = null; }
 
   /**
@@ -25,13 +28,16 @@ const PAYMENT = (() => {
    */
   async function openPlanSelect(student, onActivated) {
     _close();
+    _en = !!(window.ENGINE_APP?.isEnglish?.() || (student?.batch && window.DT_ENGINE?.langOf?.(student.batch) === 'en'));
 
     let batches = [];
     try { batches = await API.getBatchPlans(); } catch (e) { console.warn('plans load failed', e); }
     // 🎒 / 🎯 only the student's own section (the course group; a new phone: the section chosen first)
-    const paid = (window.EXAM_SECTION?.filter?.(batches || []) || batches || []).filter(b => _PLANS.some(([k]) => b[k + '_price'] > 0));
+    let paid = (window.EXAM_SECTION?.filter?.(batches || []) || batches || []).filter(b => _PLANS.some(([k]) => b[k + '_price'] > 0));
+    // English medium: only the English-medium courses (owner: English medium never sees Marathi)
+    if (_en) { const enOnly = paid.filter(b => window.DT_ENGINE?.langOf?.(b.name, b.medium) === 'en'); if (enOnly.length) paid = enOnly; }
     // the student's own course first (it is the one chosen when the sheet opens)
-    const mine = ((await API.getStudentProfile?.().catch(() => null))?.assigned_batches) || [];
+    const mine = [...(((await API.getStudentProfile?.().catch(() => null))?.assigned_batches) || []), ...(student?.batch ? [student.batch] : [])];   // just registered: the course chosen on the form
     paid.sort((a, b) => (mine.includes(b.name) ? 1 : 0) - (mine.includes(a.name) ? 1 : 0));
 
     // Board/Medium search filter — only shown when there's actually more
@@ -51,11 +57,11 @@ const PAYMENT = (() => {
     const filterHtml = (boards.length > 1 || mediums.length > 1)
       ? `<div class="admit-filter-row">
            ${boards.length > 1 ? `<select id="pay-filter-board" class="admit-filter-select" aria-label="Board">
-             <option value="">सर्व Boards</option>
+             <option value="">${L('सर्व Boards', 'All boards')}</option>
              ${boards.map(v => `<option value="${_esc(v)}">${_esc(v)}</option>`).join('')}
            </select>` : ''}
            ${mediums.length > 1 ? `<select id="pay-filter-medium" class="admit-filter-select" aria-label="Medium">
-             <option value="">सर्व Mediums</option>
+             <option value="">${L('सर्व Mediums', 'All mediums')}</option>
              ${mediums.map(v => `<option value="${_esc(v)}">${_esc(v)}</option>`).join('')}
            </select>` : ''}
          </div>`
@@ -63,14 +69,14 @@ const PAYMENT = (() => {
 
     const bodyHtml = paid.length
       ? `${filterHtml}
-         <p class="admit-slides-hint">← स्वाइप करा →</p>
+         <p class="admit-slides-hint">← ${L('स्वाइप करा', 'swipe')} →</p>
          <div id="pay-batch-slides" class="admit-batch-slides"></div>
          <div class="admit-ledger-row"><span class="l">Batch</span><span class="v" id="pay-batch-label"></span></div>
          <div class="admit-ledger-row"><span class="l">Student</span><span class="v">${_esc(student.name || '')} · ${_esc(student.student_code || '')}</span></div>
          <div class="admit-gold-rule"></div>
          <div id="pay-plans"></div>
          <div id="pay-yt-discount"></div>`
-      : `<p style="color:var(--text2,#8b949e);text-align:center">अजून कोणतीही paid batch उपलब्ध नाही. Admin शी संपर्क करा.</p>`;
+      : `<p style="color:var(--text2,#8b949e);text-align:center">${L('अजून कोणतीही paid batch उपलब्ध नाही. Admin शी संपर्क करा.', 'No paid course is open yet. Please contact us.')}</p>`;
 
     _overlay.innerHTML = `
       <div class="onboarding-card admit-card" style="max-width:380px;margin:0">
@@ -78,14 +84,14 @@ const PAYMENT = (() => {
           <div class="admit-seal" aria-hidden="true"><div class="admit-seal-inner">VERIFIED<br>STUDENT</div></div>
           <div>
             <div class="admit-eyebrow">CHOOSE ACCESS</div>
-            <h2 class="onboarding-title" style="font-size:1.15rem">Plan निवडा</h2>
+            <h2 class="onboarding-title" style="font-size:1.15rem">${L('Plan निवडा', 'Choose a plan')}</h2>
             <p class="onboarding-sub">${_esc(student.name || '')} — ${_esc(student.student_code || '')}</p>
           </div>
         </div>
         <div class="admit-perforation" aria-hidden="true"></div>
         <div class="admit-body">
           ${bodyHtml}
-          <button id="pay-close" class="onboarding-skip" style="margin-top:2px">नंतर करेन (बंद करा)</button>
+          <button id="pay-close" class="onboarding-skip" style="margin-top:2px">${L('नंतर करेन (बंद करा)', 'Later (close)')}</button>
           <p style="text-align:center;margin-top:12px;font-size:0.72rem;color:var(--text2,#8b949e)">
             <a href="https://nkseduorbit.in/terms-and-conditions.html" target="_blank" rel="noopener noreferrer" style="color:inherit">Terms</a> ·
             <a href="https://nkseduorbit.in/privacy-policy.html" target="_blank" rel="noopener noreferrer" style="color:inherit">Privacy</a> ·
@@ -111,7 +117,7 @@ const PAYMENT = (() => {
       if (!slidesHost) return;
 
       if (!list.length) {
-        slidesHost.innerHTML = `<p style="color:var(--text2,#8b949e);text-align:center;padding:12px 0">या Board/Medium साठी कोणतीही batch नाही.</p>`;
+        slidesHost.innerHTML = `<p style="color:var(--text2,#8b949e);text-align:center;padding:12px 0">${L('या Board/Medium साठी कोणतीही batch नाही.', 'No course for this board / medium.')}</p>`;
         if (label) label.textContent = '';
         if (plansHost) plansHost.innerHTML = '';
         currentBatch = null;
@@ -256,7 +262,9 @@ const PAYMENT = (() => {
 
     const btns = [];
     // 1, 3, 6 months and a year (owner 2026-12-05) — a plan shows only when the class has its price
-    _PLANS.forEach(([k, icon, name, badge], i) => {
+    const EN_PLAN = { monthly: '1 month', quarterly: '3 months', halfyearly: '6 months', yearly: 'Full year (till 30 April)' };
+    _PLANS.forEach(([k, icon, name0, badge], i) => {
+      const name = L(name0, EN_PLAN[k]);
       const pr = Number(batch[k + '_price'] || 0); if (!(pr > 0)) return;
       btns.push(`<button class="admit-plan-btn${i === 0 ? ' featured' : ''}" data-plan="${k}" data-price="${pr}">
         <span class="admit-plan-name">${icon} ${name}${badge ? ` <span class="admit-plan-badge">${badge}</span>` : ''}</span>
@@ -264,9 +272,9 @@ const PAYMENT = (() => {
       </button>`);
     });
     // 🎯 what the Test Series holds — the same lines as the WhatsApp bot and the pay page (server: utils/seriesInfo.js)
-    const lines = Array.isArray(batch.series_lines) ? batch.series_lines.filter(l => !/^💳/.test(l)) : [];
+    const lines = Array.isArray(batch.series_lines) ? batch.series_lines.filter(l => !/^💳/.test(l) && !(_en && /[ऀ-ॿ]/.test(l))) : [];   // English medium: the server's Marathi lines are left out
     const about = lines.length ? `<div class="admit-series" style="text-align:left;margin:4px 0 10px;padding:10px 12px;border-radius:12px;background:var(--surface2,rgba(127,127,127,.1));font-size:.82rem;line-height:1.55">
-        <b>🎯 ${_esc(batch.series_name || batch.name)} Test Series</b>${lines.map(l => `<div>${_esc(l)}</div>`).join('')}</div>` : '';
+        <b>🎯 ${_esc((_en ? '' : batch.series_name) || batch.name)} Test Series</b>${lines.map(l => `<div>${_esc(l)}</div>`).join('')}</div>` : '';
     host.innerHTML = `${about}${btns.join('')}<p id="pay-msg" class="pin-error hidden" role="alert" style="margin-top:6px"></p>`;
 
     host.querySelectorAll('button[data-plan]').forEach(btn => {
@@ -298,7 +306,8 @@ const PAYMENT = (() => {
           const note = document.createElement('p');
           note.className = 'admit-plan-discount-note';
           note.textContent = preview.discount_reason === 'first_test_offer'
-            ? `🎁 पहिली free test दिल्याबद्दल सवलत${preview.discount_ends ? ' — ' + new Date(preview.discount_ends).toLocaleString('mr-IN-u-nu-latn', { weekday: 'long', hour: 'numeric', minute: '2-digit' }) + ' पर्यंत' : ''}. फक्त पहिल्या payment वर; नंतरचे payments पूर्ण किमतीत.`
+            ? (_en ? `🎁 Discount for giving the first free test${preview.discount_ends ? ' — till ' + new Date(preview.discount_ends).toLocaleString('en-IN', { weekday: 'long', hour: 'numeric', minute: '2-digit' }) : ''}. Only on the first payment; later payments at full price.`
+              : `🎁 पहिली free test दिल्याबद्दल सवलत${preview.discount_ends ? ' — ' + new Date(preview.discount_ends).toLocaleString('mr-IN-u-nu-latn', { weekday: 'long', hour: 'numeric', minute: '2-digit' }) + ' पर्यंत' : ''}. फक्त पहिल्या payment वर; नंतरचे payments पूर्ण किमतीत.`)
             : `🎓 ही सवलत YouTube teacher चा channel subscribe केल्याबद्दल आहे — तुमच्या teacher ने subscribe तपासून मंजूर केलं आहे.${preview.discount_first_payment_only ? ' फक्त पहिल्या payment वर; नंतरचे payments पूर्ण किमतीत.' : ''} Teacher चं partner खातं बंद झालं तर सवलत संपते.`;
           host.querySelector('#pay-msg')?.before(note);
         }
@@ -322,7 +331,7 @@ const PAYMENT = (() => {
       // Razorpay's script: it was a blocking download on every app start,
       // used here only as an "is there internet" check.
       if (!navigator.onLine) {
-        _msg(host, 'Internet नाही. Internet चालू करून पुन्हा प्रयत्न करा.');
+        _msg(host, L('Internet नाही. Internet चालू करून पुन्हा प्रयत्न करा.', 'No internet. Turn it on and try again.'));
         return;
       }
       const order = await API.createPaymentOrder({
@@ -330,7 +339,7 @@ const PAYMENT = (() => {
       });
       _openCheckout(order, plan, batch, student, onActivated, host);
     } catch (err) {
-      _msg(host, err?.message || 'काहीतरी चूक झाली, पुन्हा प्रयत्न करा');
+      _msg(host, err?.message || L('काहीतरी चूक झाली, पुन्हा प्रयत्न करा', 'Something went wrong, please try again'));
     } finally {
       buttons.forEach(b => b.disabled = false);
     }
@@ -370,9 +379,9 @@ const PAYMENT = (() => {
     host.innerHTML = `
       <div style="text-align:center;padding:8px 0">
         <p style="font-size:0.85rem;color:var(--text2,#8b949e);line-height:1.6;margin-bottom:14px">
-          Payment साठी browser उघडला आहे. पूर्ण झाल्यावर इथे परत या आणि खालील बटण दाबा.
+          ${L('Payment साठी browser उघडला आहे. पूर्ण झाल्यावर इथे परत या आणि खालील बटण दाबा.', 'The browser is open for the payment. When it is done, come back here and tap the button below.')}
         </p>
-        <button id="pay-check-status" class="admit-plan-btn featured" style="width:100%">✅ मी Payment केलं — Check करा</button>
+        <button id="pay-check-status" class="admit-plan-btn featured" style="width:100%">${L('✅ मी Payment केलं — Check करा', '✅ I have paid — Check')}</button>
         <p id="pay-msg" class="pin-error hidden" role="alert" style="margin-top:10px"></p>
       </div>
     `;
@@ -394,7 +403,7 @@ const PAYMENT = (() => {
     try {
       const res = await API.getSubscriptionStatus({ student_code: student.student_code, pin: student.pin });
       if (res?.student?.status === 'active') {
-        _toast('✅ Account active! आता login करा.', 'success');
+        _toast(L('✅ Account active! आता login करा.', '✅ Account active! Now log in.'), 'success');
         _close();
         window.SYNC?.requestFullSync?.(); // newly unlocked tests/questions download right away
         onActivated?.();
@@ -402,8 +411,8 @@ const PAYMENT = (() => {
       }
     } catch {}
     if (tries >= 10) {
-      _msg(host, 'अजून payment दिसत नाही. Payment पूर्ण केलं असेल तर १ मिनिटाने परत Check करा.', true);
-      if (btn) { btn.disabled = false; btn.textContent = '✅ मी Payment केलं — Check करा'; }
+      _msg(host, L('अजून payment दिसत नाही. Payment पूर्ण केलं असेल तर १ मिनिटाने परत Check करा.', 'The payment is not seen yet. If you have paid, check again in a minute.'), true);
+      if (btn) { btn.disabled = false; btn.textContent = L('✅ मी Payment केलं — Check करा', '✅ I have paid — Check'); }
       return;
     }
     setTimeout(() => _pollActivation(student, onActivated, host, tries + 1, singleShot), 2000);
