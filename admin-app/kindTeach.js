@@ -172,7 +172,7 @@
       const en = q.lang === 'en', t = (K[q.key] ? K[q.key](q, en) : null) || generic(q, en); if (!t) return q;
       const own = Array.isArray(t.steps) && t.steps.length;
       if (!own) t.steps = genSteps(q);               // the rule's steps = the generator's own worked steps
-      if (!t.easy) t.easy = genTrick(q);
+      const ownEasy = !!t.easy; if (!t.easy) t.easy = genTrick(q);
       if (!t.steps.length) return q;
       q.teach = t;
       const L = en ? { idea: 'Understand', m1: 'Way 1 (the rule)', easy: 'Way 2 (quick)', trap: 'Common mistake', tip: 'In the paper' }
@@ -180,7 +180,7 @@
       const out = [HEAD[en ? 'en' : 'mr']];
       if (t.idea) out.push(`${L.idea}: ${t.idea}`);
       if (own) out.push(`${L.m1}:`, ...t.steps.map((x, i) => `${i + 1}. ${x}`));   // the generator's own steps are already above
-      if (t.easy) out.push(`${L.easy}: ${t.easy}`);
+      if (t.easy && ownEasy) out.push(`${L.easy}: ${t.easy}`);
       if (t.trap) out.push(`${L.trap}: ${t.trap}`);
       if (t.tip) out.push(`${L.tip}: ${t.tip}`);
       q.explanation = `${q.explanation || ''}\n\n${out.join('\n')}`;

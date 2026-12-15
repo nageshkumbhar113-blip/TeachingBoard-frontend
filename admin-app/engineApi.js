@@ -56,8 +56,8 @@
   const SPLITS = [
     ['4', 'गणित', 'संख्याज्ञान', [['संख्याज्ञान 1 — संख्यांचे वाचन, लेखन व स्थानिक किंमत', ['words', 'numWords', 'sawa', 'roman', 'place', 'expandMix', 'numErr']], ['संख्याज्ञान 2 — अंकांपासून संख्या, तुलना व क्रम', ['digits', 'extremes', 'countDigit', 'whoRight', 'orderDiff', 'orderPick', 'digitCmp', 'oddEven2']]]],
     ['4', 'गणित', 'अपूर्णांक', [['अपूर्णांक 1 — ओळख, आकृती व तुलना', ['fracPair', 'circleFrac', 'shadePct', 'fracOrder', 'mixed']], ['अपूर्णांक 2 — क्रिया व शाब्दिक उदाहरणे', ['fracAdd', 'fracMissing', 'fracOf', 'fracTimes', 'fracStory']]]],
-    ['4', 'गणित', 'भूमिती, परिमिती, क्षेत्रफळ', [['भूमिती — आकार, कोन, सममिती व वर्तुळ', ['solidPair', 'solids', 'star', 'symPair', 'anglePair', 'countPair', 'circlePair', 'circle']], ['परिमिती व क्षेत्रफळ', ['figRect2', 'gridPerim', 'fence', 'tiling']]]],
-    ['4', 'मराठी', 'नामे, क्रियापद, साहित्य, परिच्छेद (2026 पेपर)', [['व्याकरण (2026 पेपर)', ['mrNounCount', 'mrVerb', 'mrVerbFind', 'mrSubject', 'mrSuffix', 'mrPunctCount']], ['शब्द, साहित्य व परिच्छेद (2026 पेपर)', ['mrSpellCount', 'mrTitle', 'mrLit', 'mrGroupWord', 'mrNotAnt', 'mrCloze']]]],
+    ['4', 'गणित', 'भूमिती, परिमिती, क्षेत्रफळ', [['भूमिती — आकार, कोन, सममिती व वर्तुळ', ['solidPair', 'solids', 'star', 'symPair', 'anglePair', 'countPair', 'circlePair', 'circle']], ['परिमिती व क्षेत्रफळ', ['figRect2', 'gridPerim', 'fence', 'tiling', 'perimStory', 'fitCount']]]],
+    ['4', 'मराठी', 'नामे, क्रियापद, साहित्य, परिच्छेद (2026 पेपर)', [['व्याकरण (2026 पेपर)', ['mrNounCount', 'mrVerb', 'mrVerbFind', 'mrSubject', 'mrSuffix', 'mrPunctCount']], ['शब्द, साहित्य व परिच्छेद (2026 पेपर)', ['mrSpellCount', 'mrTitle', 'mrLit', 'mrGroupWord', 'mrNotAnt', 'mrCloze', 'mrGroupWord2', 'mrGK']]]],
     ['4', 'English', 'English medium (first language)', [['English medium — grammar', ['enPronoun', 'enPos', 'enAdverb', 'enCollective', 'enContraction', 'enPluralPair']], ['English medium — words and spelling', ['enAnagram', 'enAlpha', 'enMissing', 'enHomophone', 'enAssoc', 'enSuffix', 'enOrdSpell', 'enStory']]]],
     ['7', 'गणित', 'संख्याज्ञान व विभाज्यता', [['संख्याज्ञान — संख्यांचे प्रकार व परिमेय संख्या', ['m7intDiff', 'm7oddSum', 'm7recur', 'm7between', 'm7numLine', 'm7greatest', 'm7inverse']], ['विभाज्यता', ['m7divisible', 'm7cycStmt', 'm7lcmOdd', 'm7stmt']]]],
     ['7', 'गणित', 'भूमिती: कोन, त्रिकोण, चौकोन', [['भूमिती — कोन व रेषा', ['m7angles', 'm7parallel', 'm7triAngle', 'm7polygon', 'm7lineStmt']], ['भूमिती — त्रिकोण, चौकोन व वर्तुळ', ['m7pyth', 'm7quad', 'm7cyclic', 'm7inscribed']]]],
@@ -146,9 +146,10 @@
   const fixedSeed = (exam, subject, lesson, no) => `${exam}|${subject}|${lesson}|T${no}`;
   async function fixedTest({ exam, subject, lesson, no = 1, lang = 'mr' } = {}) {
     if (!(no >= 1 && no <= 4)) throw new Error('fixed tests are 1–4');
-    const ks = keysOf(exam, subject, [lesson]);
+    // kinds added after Test 1–4 were frozen (S.T[k].late) never enter Test 1–4 (teachers' videos); they come in every other test, practice and paper
+    const all = keysOf(exam, subject, [lesson]), ks = all.filter(k => !S.T[k]?.late);
     const must = ks.filter((k, i) => i % 4 === no - 1 || (i + 1) % 4 === no - 1);   // each kind in two of the four tests
-    return build({ exam, subject, lessons: [lesson], count: 20, level: no - 1, lang, seed: fixedSeed(exam, subject, lesson, no), base: true, must });
+    return build({ exam, subject, lessons: [lesson], only: ks.length < all.length ? ks : undefined, count: 20, level: no - 1, lang, seed: fixedSeed(exam, subject, lesson, no), base: true, must });
   }
   // 🎯 practice of one kind of question (Digital Teacher "प्रकारानुसार सराव"): new questions every time, not frozen
   async function kindPractice({ exam, subject, key, level = 0, lang = 'mr', count = 10 } = {}) {

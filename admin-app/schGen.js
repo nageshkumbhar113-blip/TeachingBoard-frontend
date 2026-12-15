@@ -1594,6 +1594,7 @@ ${b.q.q}`, options: o, fig: a.q.fig || b.q.fig, lang: 'semi' } });
       return en && mr ? semiMerge(en, mr) || mr : mr;
     }
     if (!langOk(key)) return null;
+    if (LANG === 'mrd' && S.T[key]?.noMrd) return null;   // a kind about 1 2 3 ↔ १ २ ३ itself has no meaning in the १२३ medium
     const it = makeOne0(exam, sub, key, L, R);
     if (it && LANG === 'en') for (let x = it; x; x = x.next) x.q.lang = 'en';
     return it && LANG === 'mrd' && sub !== 'English' ? toDevItem(it) : it;   // the English subject keeps 1 2 3 in every medium

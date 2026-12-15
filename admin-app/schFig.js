@@ -2095,6 +2095,441 @@
     return mk(R, { fig, q: t(`आकृतीत चौरस PQRS ची बाजू ${s} सेमी आहे. मध्यबिंदू जोडून बनलेल्या चौरस ABCD चे क्षेत्रफळ किती?`, `In the figure, the side of square PQRS is ${s} cm. What is the area of square ABCD formed by joining the midpoints?`), a: A / 2, fmt: SQ, w: [A, A / 4, s * 2, A / 2 + s], steps: [`PQRS = ${s} × ${s} = ${A}`, `${A} ÷ 2 = ${A / 2}`, ...st] });
   } };
 
+  /* ═════════════ 4थी गणित: शिष्यवृत्ती मार्गदर्शक पुस्तकातील राहिलेले प्रकार (owner 2026-12-15) ═════════════
+     आमचे स्वतःचे प्रश्न व संख्या. late = धड्यांच्या Test 1–4 मध्ये कधीच नाहीत (शिक्षकांचे व्हिडिओ). मराठी + English (numScript फक्त मराठी). */
+  const defM = (key, name, gen, o = {}) => { T[key] = { name, gen, late: 1, ...o }; };
+  const putM = (lessonStart, key, en = true) => { if (en) S.EN_TYPES.add(key); const row = ((S.GROUPS[4] || {})['गणित'] || []).find(([l]) => l.startsWith(lessonStart)); if (row && !row[1].includes(key)) row[1].push(key); };
+  const TR = (mr, en) => t('युक्ती: ' + mr, 'Trick: ' + en);
+  const ordS = d => (d % 100 >= 11 && d % 100 <= 13) ? 'th' : ['th', 'st', 'nd', 'rd'][d % 10] || 'th';
+  const PLR = [['एकक', 'units'], ['दशक', 'tens'], ['शतक', 'hundreds'], ['हजार', 'thousands'], ['दशहजार', 'ten thousands']];
+  const pv = (n, p) => t(`${n} ${PLR[p][0]}`, `${n} ${PLR[p][1]}`);
+
+  defM('regroup', 'संख्या वेगळ्या एककांत — "23 शतक + 15 दशक + 8 एकक", किती दशक = किती एकक', (R, L) => {
+    L = L || 2;
+    const kind = L === 1 ? R.pick(['sum', 'tens']) : L === 2 ? R.pick(['sum', 'tens', 'back']) : R.pick(['odd', 'odd', 'sum']);
+    if (kind === 'sum') {
+      const h = R.ri(L === 1 ? 3 : 12, L === 1 ? 9 : 48), d = R.ri(11, L === 1 ? 19 : 45), u = R.ri(L === 1 ? 2 : 11, L === 1 ? 9 : 29), N = 100 * h + 10 * d + u;
+      return mk(R, { q: t(`${pv(h, 2)} + ${pv(d, 1)} + ${pv(u, 0)} = किती?`, `${pv(h, 2)} + ${pv(d, 1)} + ${pv(u, 0)} = ?`), a: N, fmt: nf, w: [+`${h}${d}${u}`, 100 * h + d + u, N + 100, N - 10, 100 * h + 10 * d + 10 * u],
+        steps: [`${h} × 100 = ${100 * h}`, `${d} × 10 = ${10 * d}`, `${100 * h} + ${10 * d} + ${u} = ${nf(N)}`, TR('प्रत्येक भाग आधी एककांत बदला (शतक × 100, दशक × 10) आणि मगच बेरीज करा — अंक शेजारी शेजारी लिहू नका', 'change every part into units first (hundreds × 100, tens × 10) and then add — do not just write the numbers side by side')] });
+    }
+    if (kind === 'tens') {
+      const X = R.ri(L === 1 ? 23 : 104, L === 1 ? 98 : 2987);
+      return mk(R, { q: t(`${nf(X)} दशक म्हणजे किती एकक?`, `${nf(X)} tens make how many units?`), a: 10 * X, fmt: nf, w: [100 * X, X, 10 * X + 10, 1000 * X],
+        steps: [t('1 दशक = 10 एकक', '1 ten = 10 units'), `${nf(X)} × 10 = ${nf(10 * X)}`, TR('दशकाचे एकक करताना शेवटी एक शून्य जोडा', 'tens into units: put one zero at the end')] });
+    }
+    if (kind === 'back') {
+      const k = R.pick(['u2t', 'th2t', 'u2h']);
+      if (k === 'u2t') { const Y = R.ri(102, 4999) * 10; return mk(R, { q: t(`${nf(Y)} एकक म्हणजे किती दशक?`, `${nf(Y)} units make how many tens?`), a: Y / 10, fmt: nf, w: [Y / 100 === Math.round(Y / 100) ? Y / 100 : Y / 10 + 10, Y * 10, Y / 10 + 1, Y / 10 - 10],
+        steps: [t('10 एकक = 1 दशक', '10 units = 1 ten'), `${nf(Y)} ÷ 10 = ${nf(Y / 10)}`, TR('एककांचे दशक करताना शेवटचे एक शून्य काढा', 'units into tens: remove one zero from the end')] }); }
+      if (k === 'th2t') { const K = R.ri(2, 45); return mk(R, { q: t(`${K} हजार म्हणजे किती दशक?`, `${K} thousands make how many tens?`), a: 100 * K, fmt: nf, w: [10 * K, 1000 * K, K, 100 * K + 10],
+        steps: [t('1 हजार = 100 दशक (1000 ÷ 10)', '1 thousand = 100 tens (1000 ÷ 10)'), `${K} × 100 = ${nf(100 * K)}`, TR('आधी एककांत बदला (× 1000) आणि मग 10 ने भागा', 'first change into units (× 1000), then divide by 10')] }); }
+      const Y = R.ri(12, 480) * 100;
+      return mk(R, { q: t(`${nf(Y)} एकक म्हणजे किती शतक?`, `${nf(Y)} units make how many hundreds?`), a: Y / 100, fmt: nf, w: [Y / 10, Y * 100, Y / 100 + 10, Y / 100 + 1],
+        steps: [t('100 एकक = 1 शतक', '100 units = 1 hundred'), `${nf(Y)} ÷ 100 = ${nf(Y / 100)}`, TR('एककांचे शतक करताना शेवटची दोन शून्ये काढा', 'units into hundreds: remove two zeros from the end')] });
+    }
+    // वेगळी किंमत असलेले रूप
+    const a = R.ri(2, 9), b = R.ri(1, 9), c = R.ri(1, 9), d = R.ri(0, 9); if (c === d) return null;
+    const N = 1000 * a + 100 * b + 10 * c + d, j = (...p) => p.filter(([n]) => n).map(([n, pl]) => pv(n, pl)).join(' + ');
+    const same = R.shuffle([j([a, 3], [b, 2], [c, 1], [d, 0]), j([10 * a + b, 2], [10 * c + d, 0]), j([100 * a + 10 * b + c, 1], [d, 0]), j([a - 1, 3], [b + 10, 2], [c, 1], [d, 0]), j([a, 3], [b, 2], [c - 1, 1], [d + 10, 0])]).slice(0, 3);
+    const bad = R.pick([j([10 * a + b, 2], [10 * d + c, 0]), j([100 * a + 10 * b + d, 1], [c, 0]), ...(b !== c ? [j([a, 3], [c, 2], [b, 1], [d, 0])] : [])]);
+    return mk(R, { q: t('खालीलपैकी कोणत्या पर्यायाची किंमत बाकीच्या तिघांपेक्षा वेगळी आहे?', 'Which of the following has a value different from the other three?'), a: bad, w: same,
+      steps: [t(`बाकीचे तिन्ही = ${nf(N)}`, `The other three = ${nf(N)}`), t(`‘${bad}’ ची किंमत वेगळी येते`, `‘${bad}’ gives a different value`), TR('प्रत्येक पर्याय एककांत बदलून पाहा (हजार × 1000, शतक × 100, दशक × 10)', 'change each option into units (thousands × 1000, hundreds × 100, tens × 10)')] });
+  });
+  putM('संख्याज्ञान', 'regroup');
+
+  defM('placeOps', 'स्थानिक किंमत — एकाच अंकाच्या दोन स्थानिक किमतींचा फरक / बेरीज / पट, सर्वांत लहान स्थानिक किंमत', (R, L) => {
+    L = L || 2;
+    const kind = L === 1 ? R.pick(['diff', 'sum']) : L === 2 ? R.pick(['diff', 'times', 'pvfv']) : R.pick(['times', 'least', 'diff']);
+    const d = R.ri(2, 9), others = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].filter(x => x !== d);
+    const build = (len, at) => { const ds = []; for (let i = 0; i < len; i++) ds.push(at.includes(i) ? d : R.pick(i === len - 1 ? others.filter(x => x) : others)); return ds.reduce((s, x, i) => s + x * 10 ** i, 0); };
+    if (kind === 'least') {
+      const places = R.shuffle([0, 1, 2, 3, 4]).slice(0, 4), nums = places.map(p => build(5, [p])), lo = Math.min(...places), ans = nums[places.indexOf(lo)];
+      return mk(R, { q: t(`खालीलपैकी कोणत्या संख्येत ${d} ची स्थानिक किंमत सर्वांत लहान आहे?`, `In which of the following numbers is the place value of ${d} the smallest?`), a: ans, fmt: nf, w: nums.filter(x => x !== ans),
+        steps: [nums.map((n, i) => `${nf(n)} → ${nf(d * 10 ** places[i])}`).join(' · '), t(`सर्वांत लहान: ${nf(d * 10 ** lo)} (${nf(ans)})`, `The smallest: ${nf(d * 10 ** lo)} (${nf(ans)})`), TR('अंक जितका उजवीकडे, तितकी त्याची स्थानिक किंमत लहान', 'the further right the digit, the smaller its place value')] });
+    }
+    const len = L === 1 ? 4 : 5, [p1, p2] = R.shuffle([...Array(len).keys()]).slice(0, 2).sort((x, y) => y - x), N = build(len, [p1, p2]), v1 = d * 10 ** p1, v2 = d * 10 ** p2;
+    if (kind === 'times') {
+      const a = 10 ** (p1 - p2);
+      return mk(R, { q: t(`${nf(N)} या संख्येतील डावीकडील ${d} ची स्थानिक किंमत उजवीकडील ${d} च्या स्थानिक किमतीच्या किती पट आहे?`, `In ${nf(N)}, the place value of the left ${d} is how many times the place value of the right ${d}?`), a, fmt: nf, w: [10, 100, 1000, 10000, p1 - p2].filter(x => x !== a && x > 1),
+        steps: [`${nf(v1)} ÷ ${nf(v2)} = ${nf(a)}`, TR('दोन्ही अंकांमध्ये किती स्थाने आहेत ते मोजा — प्रत्येक स्थानाला 10 पट', 'count the places between the two digits — each place is 10 times')] });
+    }
+    if (kind === 'pvfv') {
+      const p = R.ri(1, len - 1), M = build(len, [p]), v = d * 10 ** p;
+      return mk(R, { q: t(`${nf(M)} या संख्येतील ${d} ची स्थानिक किंमत आणि दर्शनी किंमत यांतील फरक किती?`, `What is the difference between the place value and the face value of ${d} in ${nf(M)}?`), a: v - d, fmt: nf, w: [v, v + d, d * 10 ** (p - 1) - d || v - 1, v - 10 * d],
+        steps: [t(`स्थानिक किंमत = ${nf(v)}, दर्शनी किंमत = ${d}`, `Place value = ${nf(v)}, face value = ${d}`), `${nf(v)} − ${d} = ${nf(v - d)}`, TR('दर्शनी किंमत म्हणजे अंक स्वतः — ती स्थानावर अवलंबून नसते', 'the face value is the digit itself — it does not depend on the place')] });
+    }
+    const sum = kind === 'sum', a = sum ? v1 + v2 : v1 - v2;
+    return mk(R, { q: t(`${nf(N)} या संख्येतील दोन्ही ${d} च्या स्थानिक किमतींची ${sum ? 'बेरीज' : 'वजाबाकी (फरक)'} किती?`, `What is the ${sum ? 'sum' : 'difference'} of the place values of the two ${d}s in ${nf(N)}?`), a, fmt: nf, w: [sum ? v1 - v2 : v1 + v2, 2 * d, d * 10 ** (p1 + 1) - v2, v1, sum ? a + 10 * d : a - 10 * d],
+      steps: [t(`डावीकडील ${d} = ${nf(v1)}, उजवीकडील ${d} = ${nf(v2)}`, `Left ${d} = ${nf(v1)}, right ${d} = ${nf(v2)}`), `${nf(v1)} ${sum ? '+' : '−'} ${nf(v2)} = ${nf(a)}`, TR('आधी प्रत्येक अंकाची स्थानिक किंमत लिहा (अंक × स्थान), मग क्रिया करा', 'first write each place value (digit × place), then add or subtract')] });
+  });
+  putM('संख्याज्ञान', 'placeOps');
+
+  const DEVD = '०१२३४५६७८९', toDev = s => String(s).replace(/[0-9]/g, x => DEVD[x]);
+  const digitNear = (n, R) => { const s = String(n), out = new Set(); for (let i = 0; i + 1 < s.length; i++) if (s[i] !== s[i + 1] && !(i === 0 && s[1] === '0')) out.add(+(s.slice(0, i) + s[i + 1] + s[i] + s.slice(i + 2))); for (let i = 0; i < s.length; i++) for (const k of [1, -1]) { const v = +s[i] + k; if (v >= 0 && v <= 9 && !(i === 0 && v === 0)) out.add(+(s.slice(0, i) + v + s.slice(i + 1))); } out.delete(n); return R.shuffle([...out]); };
+  defM('numScript', 'देवनागरी (१२३) ↔ आंतरराष्ट्रीय (123) अंक — रूपांतर, चुकीची जोडी, बेरीज', (R, L) => {
+    L = L || 2;
+    const kind = L === 1 ? R.pick(['d2i', 'i2d']) : L === 2 ? R.pick(['d2i', 'i2d', 'pair']) : R.pick(['sum', 'diff', 'pair']);
+    const n = R.ri(L === 1 ? 1001 : 10001, L === 1 ? 9999 : 99999), near = digitNear(n, R);
+    const st0 = `देवनागरी अंक: ${DEVD.split('').join(' ')} = 0 1 2 3 4 5 6 7 8 9`;
+    if (kind === 'd2i') return mk(R, { q: `${toDev(n)} ही संख्या आंतरराष्ट्रीय अंकांत कशी लिहाल?`, a: String(n), w: near.map(String),
+      steps: [st0, `${toDev(n)} = ${n}`, 'युक्ती: डावीकडून एकेक अंक बदला आणि अंकांची संख्या (चार / पाच अंकी) तपासा']});
+    if (kind === 'i2d') return mk(R, { q: `${n} ही संख्या देवनागरी अंकांत कशी लिहाल?`, a: toDev(n), w: near.map(toDev),
+      steps: [st0, `${n} = ${toDev(n)}`, 'युक्ती: ६ आणि ९, ४ आणि ८, १ आणि ७ यांचे आकार नीट पाहा — इथेच गोंधळ होतो']});
+    if (kind === 'pair') {
+      const ns = [n, ...[0, 1, 2].map(() => R.ri(L === 1 ? 1001 : 10001, L === 1 ? 9999 : 99999))], bad = `${toDev(ns[0])} = ${near[0]}`;
+      return mk(R, { q: 'देवनागरी व आंतरराष्ट्रीय अंकांची चुकीची जोडी ओळखा.', a: bad, w: ns.slice(1).map(x => `${toDev(x)} = ${x}`),
+        steps: [st0, `${toDev(ns[0])} = ${ns[0]}, ${near[0]} नाही`, 'युक्ती: प्रत्येक जोडीतील अंक डावीकडून एकेक जुळवून पाहा']});
+    }
+    const m = R.ri(1001, 9999), sum = kind === 'sum', big = Math.max(n, m), sm = Math.min(n, m), a = sum ? n + m : big - sm;
+    const [x, y] = sum ? [n, m] : [big, sm];
+    return mk(R, { q: `${toDev(x)} ${sum ? '+' : '−'} ${y} = किती? (उत्तर आंतरराष्ट्रीय अंकांत)`, a, fmt: v => String(v), w: digitNear(a, R),
+      steps: [`${toDev(x)} = ${x}`, `${x} ${sum ? '+' : '−'} ${y} = ${a}`, 'युक्ती: आधी दोन्ही संख्या एकाच प्रकारच्या अंकांत लिहा, मग क्रिया करा'] });
+  }, { noMrd: true });
+  putM('संख्याज्ञान', 'numScript', false);
+
+  // [मोठे एकक, लहान एकक, पट]
+  const CU = [[['मी', 'm'], ['सेमी', 'cm'], 100], [['सेमी', 'cm'], ['मिमी', 'mm'], 10], [['किमी', 'km'], ['मी', 'm'], 1000], [['कि.ग्रॅ.', 'kg'], ['ग्रॅ.', 'g'], 1000], [['लीटर', 'l'], ['मिली', 'ml'], 1000]];
+  const FW = [[1, 4, 'पाव', 'a quarter of a'], [1, 2, 'अर्धा', 'half a'], [3, 4, 'पाऊण', 'three quarters of a'], [3, 2, 'दीड', 'one and a half'], [5, 2, 'अडीच', 'two and a half'], [7, 2, 'साडेतीन', 'three and a half']];
+  defM('convert', 'लांबी, वजन, धारकता — मी-सेमी-मिमी, पाव / दीड / अडीच एकक, चुकीचे रूपांतर', (R, L) => {
+    L = L || 2;
+    const [B, Sm, f] = R.pick(L === 1 ? CU.slice(0, 3) : CU), U1 = t(B[0], B[1]), U2 = t(Sm[0], Sm[1]), kind = L === 1 ? R.pick(['mixed', 'frac']) : L === 2 ? R.pick(['mixed', 'frac', 'back']) : R.pick(['pair', 'frac', 'back']);
+    const fm = v => `${nf(v)} ${U2}`, base = t(`1 ${U1} = ${f} ${U2}`, `1 ${U1} = ${f} ${U2}`);
+    if (kind === 'mixed') {
+      const a = R.ri(2, 19), b = R.ri(1, f - 1), A = a * f + b;
+      return mk(R, { q: t(`${a} ${U1} ${b} ${U2} = किती ${U2}?`, `${a} ${U1} ${b} ${U2} = how many ${U2}?`), a: A, fmt: fm, w: [a * f * 10 + b, +`${a}${b}`, a * f + b * 10, A + f, (a + 1) * f + b],
+        steps: [base, `${a} × ${f} = ${a * f}`, `${a * f} + ${b} = ${nf(A)} ${U2}`, TR(`${U1} चे ${U2} करताना ${f} ने गुणा आणि मग उरलेले ${U2} मिळवा`, `to change ${U1} into ${U2} multiply by ${f}, then add the extra ${U2}`)] });
+    }
+    if (kind === 'frac') {
+      const ok = FW.filter(([p, q]) => (p * f) % q === 0), [p, q, mr, en] = R.pick(ok), A = p * f / q;
+      return mk(R, { q: t(`${mr} ${U1} म्हणजे किती ${U2}?`, `How many ${U2} are there in ${en} ${U1}?`), a: A, fmt: fm, w: [p * f, f / q === Math.round(f / q) ? f / q : A + f, A + f / 2 === Math.round(A + f / 2) ? A + f / 2 : A * 2, A * 10, Math.floor(p / q) * f || A + f],
+        steps: [base, t(`${mr} = ${p}/${q} → ${f} × ${p} ÷ ${q} = ${A}`, `${en} = ${p}/${q} → ${f} × ${p} ÷ ${q} = ${A}`), TR('पाव = 1/4, अर्धा = 1/2, पाऊण = 3/4, दीड = 1½, अडीच = 2½, साडेतीन = 3½', 'quarter = 1/4, half = 1/2, three quarters = 3/4, one and a half = 1½, two and a half = 2½')] });
+    }
+    if (kind === 'back') {
+      const a = R.ri(2, 19), b = R.ri(1, f - 1), A = a * f + b, txt = (x, y) => `${x} ${U1} ${y} ${U2}`;
+      const w = [txt(Math.floor(A / 100), A % 100), txt(a * 10, b), txt(a, b * 10), txt(a + 1, b), txt(a, f - b)].filter(s => s !== txt(a, b));
+      return mk(R, { q: t(`${nf(A)} ${U2} = किती ${U1} किती ${U2}?`, `${nf(A)} ${U2} = how many ${U1} and ${U2}?`), a: txt(a, b), w,
+        steps: [base, `${nf(A)} ÷ ${f} = ${a}, ${t('बाकी', 'remainder')} ${b}`, txt(a, b), TR(`${f} ने भागा — भागाकार = ${U1}, बाकी = ${U2}`, `divide by ${f} — the quotient is ${U1}, the remainder is ${U2}`)] });
+    }
+    const rows = R.shuffle(CU).slice(0, 4).map(([b, s, g]) => [t(b[0], b[1]), t(s[0], s[1]), g, R.ri(2, 9)]), [bu, su, g, k] = rows[0];
+    const wrongV = R.pick([k * g * 10, k * g / 10]), bad = `${k} ${bu} = ${nf(wrongV)} ${su}`;
+    return mk(R, { q: t('खालीलपैकी चुकीचे रूपांतर कोणते?', 'Which of the following conversions is wrong?'), a: bad, w: rows.slice(1).map(([b, s, gg, kk]) => `${kk} ${b} = ${nf(kk * gg)} ${s}`),
+      steps: [t(`1 ${bu} = ${g} ${su}`, `1 ${bu} = ${g} ${su}`), `${k} ${bu} = ${nf(k * g)} ${su}`, TR('प्रत्येक पर्यायात शून्ये मोजा — मी→सेमी दोन, सेमी→मिमी एक, किमी→मी / कि.ग्रॅ.→ग्रॅ. / लीटर→मिली तीन', 'count the zeros — m→cm two, cm→mm one, km→m, kg→g and l→ml three')] });
+  });
+  putM('मापन', 'convert');
+
+  defM('massStory', 'वजन व अंतराची शाब्दिक उदाहरणे — रिकाम्या डब्याचे वजन, कि.ग्रॅ.–ग्रॅ. मिसळून, ताशी वेग', (R, L) => {
+    L = L || 2;
+    const kind = L === 1 ? R.pick(['box', 'three']) : L === 2 ? R.pick(['box', 'three', 'speed']) : R.pick(['box', 'speed', 'left']);
+    const kg = v => v % 1000 ? t(`${Math.floor(v / 1000)} कि.ग्रॅ. ${v % 1000} ग्रॅ.`, `${Math.floor(v / 1000)} kg ${v % 1000} g`) : t(`${v / 1000} कि.ग्रॅ.`, `${v / 1000} kg`), G = v => t(`${nf(v)} ग्रॅ.`, `${nf(v)} g`), K = R.pick(KIDS);
+    if (kind === 'box') {
+      const n = R.ri(4, 12), w = R.pick([125, 150, 200, 250, 300, 400, 500]), box = R.ri(3, 18) * 25, T = n * w + box;
+      const it = R.pick([['साबणाच्या वड्या', 'soap bars'], ['बिस्किटांचे पुडे', 'biscuit packets'], ['चहाचे पुडे', 'tea packets'], ['पुस्तके', 'books']]);
+      return mk(R, { q: t(`एका खोक्यात ${n} ${it[0]} आहेत; प्रत्येकाचे वजन ${w} ग्रॅ. आहे. भरलेल्या खोक्याचे वजन ${kg(T)} आहे. तर रिकाम्या खोक्याचे वजन किती?`, `A box holds ${n} ${it[1]} of ${w} g each. The full box weighs ${kg(T)}. What is the weight of the empty box?`), a: box, fmt: G, w: [T - w, n * w, box + w, T - n * w * 10 > 0 ? T - n * w * 10 : box + 100, box + 50],
+        steps: [`${n} × ${w} = ${G(n * w)}`, `${kg(T)} = ${G(T)}`, `${nf(T)} − ${nf(n * w)} = ${G(box)}`, TR('आधी सर्व वजन ग्रॅममध्ये बदला; एकूण वजनातून आतल्या वस्तूंचे वजन वजा केले की रिकामा डबा उरतो', 'change every weight into grams first; total − things inside = the empty box')] });
+    }
+    if (kind === 'three' || kind === 'left') {
+      const ws = [0, 1, 2].map(() => R.ri(1, 4) * 1000 + R.ri(1, 19) * 50), s = ws[0] + ws[1] + ws[2], its = R.shuffle([['तांदूळ', 'rice'], ['साखर', 'sugar'], ['गहू', 'wheat'], ['डाळ', 'dal'], ['बटाटे', 'potatoes']]).slice(0, 3);
+      const list = ws.map((x, i) => `${t(its[i][0], its[i][1])} ${kg(x)}`).join(', ');
+      if (kind === 'three') return mk(R, { q: t(`${kidN(K)}च्या आईने बाजारातून ${list} आणले. तर एकूण वजन किती?`, `${kidN(K)}'s mother bought ${list}. What is the total weight?`), a: kg(s), w: [kg(s + 1000), kg(s - 100), kg(s + 50), kg(s - 1000), kg(s + 100)].filter(x => x !== kg(s)),
+        steps: [`${ws.map(nf).join(' + ')} = ${G(s)}`, kg(s), TR('कि.ग्रॅ. आणि ग्रॅ. वेगवेगळे मिळवा; ग्रॅ. 1000 च्या पुढे गेले तर 1 कि.ग्रॅ. पुढे न्या', 'add kg and g separately; if the grams reach 1000, carry 1 kg')] });
+      const bag = (Math.floor(s / 1000) + R.ri(1, 3)) * 1000;
+      return mk(R, { q: t(`${bag / 1000} कि.ग्रॅ. क्षमतेच्या पिशवीत ${list} भरले. पिशवीत आणखी किती वजन मावेल?`, `A bag can hold ${bag / 1000} kg. ${list} were put in it. How much more weight can it hold?`), a: kg(bag - s), w: [kg(bag - s + 1000), kg(bag - s + 100), kg(Math.max(50, bag - s - 50)), kg(s - bag + 2000 > 0 ? s - bag + 2000 : bag - s + 500)].filter(x => x !== kg(bag - s)),
+        steps: [`${ws.map(nf).join(' + ')} = ${G(s)}`, `${nf(bag)} − ${nf(s)} = ${G(bag - s)} = ${kg(bag - s)}`, TR('सर्व वजन ग्रॅममध्ये बदलून बेरीज-वजाबाकी करा आणि शेवटी पुन्हा कि.ग्रॅ.–ग्रॅ. मध्ये लिहा', 'change everything into grams, add or subtract, then write the answer back in kg and g')] });
+    }
+    const v = R.pick([30, 40, 45, 50, 60, 80]), h = R.ri(1, 4), m = R.pick([15, 30, 45]), d = v * h + v * m / 60;
+    if (d !== Math.round(d)) return null;
+    const veh = R.pick([['बस', 'A bus'], ['मोटार', 'A car'], ['ट्रक', 'A truck']]);
+    return mk(R, { q: t(`${veh[0]} ताशी ${v} किमी वेगाने जाते. ती ${h} तास ${m} मिनिटांत किती अंतर जाईल?`, `${veh[1]} goes at ${v} km per hour. How far will it go in ${h} hours ${m} minutes?`), a: d, fmt: x => t(`${x} किमी`, `${x} km`), w: [v * h, v * (h + 1), v * h + m, d + v / 2 === Math.round(d + v / 2) ? d + v / 2 : d + 10],
+      steps: [`${v} × ${h} = ${v * h}`, t(`${m} मिनिटे = ${m}/60 तास → ${v} × ${m} ÷ 60 = ${v * m / 60}`, `${m} minutes = ${m}/60 hour → ${v} × ${m} ÷ 60 = ${v * m / 60}`), `${v * h} + ${v * m / 60} = ${d}`, TR('ताशी वेग × तास = अंतर; पाव तास (15 मि.) = वेगाचा एक चतुर्थांश, अर्धा तास = अर्धा', 'speed per hour × hours = distance; 15 minutes = a quarter of the speed, 30 minutes = half')] });
+  });
+  putM('मापन', 'massStory');
+
+  defM('triNum', 'त्रिकोणी संख्या (1, 3, 6, 10 …), वर्गसंख्येचा एकक अंक', (R, L) => {
+    L = L || 2;
+    const T_ = n => n * (n + 1) / 2, isT = x => { for (let n = 1; T_(n) <= x; n++) if (T_(n) === x) return true; return false; };
+    const kind = L === 1 ? R.pick(['nth', 'sum']) : L === 2 ? R.pick(['nth', 'odd', 'sqd']) : R.pick(['diff', 'odd', 'sqd', 'sq']);
+    const ord = n => t(`${n} वी`, `${n}${ordS(n)}`), dots = t('त्रिकोणी संख्या = 1, 3, 6, 10, 15, 21 … (प्रत्येक वेळी 2, 3, 4, 5 … ने वाढते)', 'Triangular numbers = 1, 3, 6, 10, 15, 21 … (they grow by 2, 3, 4, 5 …)');
+    if (kind === 'nth') {
+      const n = R.ri(L === 1 ? 4 : 7, L === 1 ? 9 : 16);
+      return mk(R, { q: t(`${ord(n)} त्रिकोणी संख्या कोणती?`, `What is the ${ord(n)} triangular number?`), a: T_(n), w: [T_(n - 1), T_(n + 1), n * n, n * (n - 1), 2 * n + 1],
+        steps: [dots, `1 + 2 + … + ${n} = ${n} × ${n + 1} ÷ 2 = ${T_(n)}`, TR('n वी त्रिकोणी संख्या = n × (n + 1) ÷ 2', 'the nth triangular number = n × (n + 1) ÷ 2')] });
+    }
+    if (kind === 'sum') {
+      const n = R.ri(5, 15);
+      return mk(R, { q: t(`1 + 2 + 3 + … + ${n} = किती?`, `1 + 2 + 3 + … + ${n} = ?`), a: T_(n), w: [n * n, T_(n - 1), T_(n + 1), n * (n - 1)],
+        steps: [`${n} × ${n + 1} ÷ 2 = ${T_(n)}`, t(`हीच ${ord(n)} त्रिकोणी संख्या`, `This is the ${ord(n)} triangular number`), TR('शेवटची संख्या × तिच्या पुढची संख्या ÷ 2', 'last number × the next number ÷ 2')] });
+    }
+    if (kind === 'diff') {
+      const n = R.ri(6, 15), m = R.ri(2, n - 2), a = T_(n) - T_(m);
+      return mk(R, { q: t(`${ord(n)} आणि ${ord(m)} त्रिकोणी संख्यांतील फरक किती?`, `What is the difference between the ${ord(n)} and the ${ord(m)} triangular numbers?`), a, w: [T_(n) + T_(m), n * n - m * m, a + n, a - m, T_(n - m)],
+        steps: [`${ord(n)} = ${T_(n)}, ${ord(m)} = ${T_(m)}`, `${T_(n)} − ${T_(m)} = ${a}`, TR(`फरक = ${m + 1} + … + ${n} (मधल्या सर्व संख्यांची बेरीज)`, `difference = ${m + 1} + … + ${n} (the numbers in between, added)`)] });
+    }
+    if (kind === 'odd') {
+      const ns = R.shuffle([3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]).slice(0, 3).map(T_), not = R.pick(ns.map(x => x + R.pick([1, 2, -1])).filter(x => x > 2 && !isT(x)));
+      if (!not) return null;
+      return mk(R, { q: t('खालीलपैकी त्रिकोणी संख्या नसलेली संख्या कोणती?', 'Which of the following is not a triangular number?'), a: not, w: ns,
+        steps: [dots, t(`${ns.join(', ')} या त्रिकोणी संख्या; ${not} नाही`, `${ns.join(', ')} are triangular; ${not} is not`), TR('1, 3, 6, 10, 15, 21, 28, 36, 45, 55, 66, 78, 91 — ही यादी तोंडपाठ ठेवा', 'keep this list in mind: 1, 3, 6, 10, 15, 21, 28, 36, 45, 55, 66, 78, 91')] });
+    }
+    if (kind === 'sqd') {
+      const a = R.pick([2, 3, 7, 8]);
+      return mk(R, { q: t('पूर्ण वर्गसंख्येचा एकक अंक खालीलपैकी कोणता कधीच नसतो?', 'Which of the following can never be the units digit of a perfect square?'), a, w: R.shuffle([0, 1, 4, 5, 6, 9]),
+        steps: [t('1², 2², … 9², 10² यांचे एकक अंक: 1, 4, 9, 6, 5, 6, 9, 4, 1, 0', 'Units digits of 1², 2², … 9², 10²: 1, 4, 9, 6, 5, 6, 9, 4, 1, 0'), t(`${a} कधीच येत नाही`, `${a} never comes`), TR('2, 3, 7, 8 ने संपणारी संख्या कधीच पूर्ण वर्ग नसते', 'a number ending in 2, 3, 7 or 8 is never a perfect square')] });
+    }
+    const sq = R.shuffle([...Array(30).keys()].map(k => (k + 11) ** 2)).slice(0, 3), a = R.ri(11, 40) * 10 + R.pick([2, 3, 7, 8]);
+    return mk(R, { q: t('खालीलपैकी कोणती संख्या पूर्ण वर्गसंख्या नाही?', 'Which of the following is not a perfect square?'), a, fmt: nf, w: sq,
+      steps: [t(`${nf(a)} चा एकक अंक ${a % 10} — वर्गसंख्येचा एकक अंक कधीच 2, 3, 7, 8 नसतो`, `${nf(a)} ends in ${a % 10} — a perfect square never ends in 2, 3, 7 or 8`), sq.map(x => `${nf(x)} = ${Math.sqrt(x)}²`).join(', '), TR('आधी एकक अंक पाहा — 2, 3, 7, 8 असेल तर ती वर्गसंख्या नाहीच', 'look at the units digit first — 2, 3, 7 or 8 means it is not a square')] });
+  });
+  putM('विभाज्यता', 'triNum');
+
+  defM('unitDigit', 'गुणाकाराचा एकक अंक — सारख्या एकक अंकाच्या संख्या, गुणाकारातील हरवलेला अंक', (R, L) => {
+    L = L || 2;
+    const kind = L === 1 ? 'prod' : L === 2 ? R.pick(['prod', 'same']) : R.pick(['same', 'miss']);
+    if (kind === 'prod') {
+      const ns = [0, 1, L === 1 ? null : 2].filter(x => x !== null).map(() => R.ri(12, 98)), a = ns.reduce((p, x) => p * (x % 10), 1) % 10;
+      return mk(R, { q: t(`${ns.join(' × ')} या गुणाकाराचा एकक अंक कोणता?`, `What is the units digit of ${ns.join(' × ')}?`), a: String(a), w: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].filter(x => x !== a).map(String),
+        steps: [t(`फक्त एकक अंक गुणा: ${ns.map(x => x % 10).join(' × ')}`, `Multiply only the units digits: ${ns.map(x => x % 10).join(' × ')}`), t(`त्याचा एकक अंक = ${a}`, `Its units digit = ${a}`), TR('पूर्ण गुणाकार करू नका — एकक अंकांचाच गुणाकार पुरेसा', 'do not multiply the whole numbers — the units digits are enough')] });
+    }
+    if (kind === 'same') {
+      const SOL = { 1: [1, 9], 4: [2, 8], 6: [4, 6], 9: [3, 7], 5: [5] }, target = R.pick(Object.keys(SOL).map(Number)), sols = SOL[target], ans = R.pick(sols);
+      const wr = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].filter(x => !sols.includes(x) && x !== 0).map(String);
+      return mk(R, { q: t(`दोन संख्यांचा एकक अंक सारखाच आहे आणि त्यांच्या गुणाकाराचा एकक अंक ${target} आहे. तर तो सारखा एकक अंक खालीलपैकी कोणता असू शकतो?`, `Two numbers have the same units digit and the units digit of their product is ${target}. Which of these can that units digit be?`), a: String(ans), w: wr,
+        steps: [sols.map(s => `${s} × ${s} = ${s * s}`).join(', '), t(`पर्यायांतील ${ans} बरोबर`, `${ans} from the options is right`), TR('प्रत्येक पर्याय स्वतःशी गुणून एकक अंक पाहा (3×3 = 9, 7×7 = 49)', 'multiply each option by itself and look at the units digit (3×3 = 9, 7×7 = 49)')] });
+    }
+    const b = R.pick([3, 7, 9]), x = R.ri(2, 9), y = R.ri(1, 9), A = 10 * x + y, C = A * b, cs = String(C);
+    if (cs.length < 3) return null;
+    const hid = cs.slice(0, -2) + '□' + cs.slice(-1);
+    return mk(R, { q: t(`${x}△ × ${b} = ${hid} या गुणाकारात △ च्या जागी कोणता अंक येईल?`, `In ${x}△ × ${b} = ${hid}, which digit comes in place of △?`), a: String(y), w: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].filter(v => v !== y).map(String),
+      steps: [t(`△ × ${b} चा एकक अंक = ${cs.slice(-1)} → △ = ${y}`, `units digit of △ × ${b} = ${cs.slice(-1)} → △ = ${y}`), `${A} × ${b} = ${C}`, TR('उत्तराचा एकक अंक पाहा आणि गुणकाच्या पाढ्यात तो एकक अंक कोणत्या अंकाने येतो ते शोधा', 'look at the units digit of the answer and find which digit gives it in the table of the multiplier')] });
+  });
+  putM('मूलभूत क्रिया', 'unitDigit');
+
+  const LET4 = [['अ', 'A'], ['ब', 'B'], ['क', 'C'], ['ड', 'D']];
+  const cryptSols = (rows, sum) => {
+    const letters = [...new Set([...rows.join(''), ...sum])], sols = [], m = {}, used = [];
+    const val = s => [...s].reduce((v, c) => v * 10 + m[c], 0);
+    const rec = i => { if (sols.length > 5) return; if (i === letters.length) { if ([...rows, sum].some(s => m[s[0]] === 0)) return; if (rows.reduce((a, s) => a + val(s), 0) === val(sum)) sols.push({ ...m }); return; }
+      for (let d = 0; d < 10; d++) if (!used[d]) { used[d] = 1; m[letters[i]] = d; rec(i + 1); used[d] = 0; } };
+    rec(0); return sols;
+  };
+  const cryptFig = (rows, sum) => {
+    const w = Math.max(...rows.map(r => r.length), sum.length), cx = j => 150 - j * 28, line = (s, y) => [...s].reverse().map((c, j) => `<text x="${cx(j)}" y="${y}" font-size="22" text-anchor="middle" ${FONT}>${c}</text>`).join('');
+    const H = 40 + rows.length * 30 + 40;
+    return svg(180, H, rows.map((r, i) => line(r, 34 + i * 30)).join('') + `<text x="${cx(w) - 4}" y="${34 + (rows.length - 1) * 30}" font-size="22" text-anchor="middle" ${FONT}>+</text>` +
+      `<line x1="${cx(w) - 18}" y1="${44 + (rows.length - 1) * 30}" x2="166" y2="${44 + (rows.length - 1) * 30}" stroke="#222" stroke-width="2"/>` + line(sum, 74 + (rows.length - 1) * 30));
+  };
+  defM('letterCrypt', 'अक्षर-कोडे — अ, ब, क म्हणजे वेगवेगळे अंक (बेरीज)', (R, L) => {
+    L = L || 2;
+    for (let tr = 0; tr < 300; tr++) {
+      const ds = R.shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9, 0]).slice(0, 3), mk2 = () => +(R.pick(ds.filter(Boolean)) + '' + R.pick(ds));
+      const ns = L === 3 ? [mk2(), mk2(), mk2()] : [mk2(), mk2()], s = ns.reduce((a, b) => a + b, 0), all = [...ns, s].join('');
+      if ([...all].some(c => !ds.includes(+c)) || new Set(all).size !== 3) continue;
+      const map = {}; [...new Set(all)].forEach((c, i) => { map[c] = i; });
+      const enc = n => [...String(n)].map(c => t(LET4[map[c]][0], LET4[map[c]][1])).join('');
+      const rows = ns.map(enc), sum = enc(s), sols = cryptSols(rows, sum);
+      if (sols.length !== 1) continue;
+      const askSum = L >= 2 && R.r() < 0.5, li = R.ri(0, 2), Ln = t(LET4[li][0], LET4[li][1]), digOf = i => +Object.keys(map).find(c => map[c] === i);
+      const ans = askSum ? digOf(0) + digOf(1) + digOf(2) : digOf(li);
+      const names = [0, 1, 2].map(i => t(LET4[i][0], LET4[i][1]));
+      return mk(R, { fig: cryptFig(rows, sum), q: askSum ? t(`आकृतीतील बेरजेत ${names.join(', ')} ही अक्षरे वेगवेगळे अंक दाखवतात. तर ${names.join(' + ')} = किती?`, `In the addition in the figure, ${names.join(', ')} stand for different digits. What is ${names.join(' + ')}?`)
+        : t(`आकृतीतील बेरजेत ${names.join(', ')} ही अक्षरे वेगवेगळे अंक दाखवतात. तर ${Ln} = किती?`, `In the addition in the figure, ${names.join(', ')} stand for different digits. What is ${Ln}?`),
+        a: ans, w: askSum ? [ans + 1, ans - 1, ans + 2, ans - 2] : [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].filter(x => x !== ans && x !== 0),
+        steps: [`${ns.join(' + ')} = ${s}`, names.map((n, i) => `${n} = ${digOf(i)}`).join(', ') + (askSum ? ` → ${names.join(' + ')} = ${ans}` : ''), TR('उत्तरात एक अंक जास्त असेल तर त्याचा पहिला अंक म्हणजे हातचा — दोन संख्यांच्या बेरजेत तो 1 च असतो; मग एकक स्तंभ तपासा', 'if the answer has one digit more, its first digit is the carry — for two numbers it is always 1; then check the units column')] });
+    }
+    return null;
+  });
+  putM('मूलभूत क्रिया', 'letterCrypt');
+
+  const MON = [['जानेवारी', 'January', 31], ['फेब्रुवारी', 'February', 28], ['मार्च', 'March', 31], ['एप्रिल', 'April', 30], ['मे', 'May', 31], ['जून', 'June', 30], ['जुलै', 'July', 31], ['ऑगस्ट', 'August', 31], ['सप्टेंबर', 'September', 30], ['ऑक्टोबर', 'October', 31], ['नोव्हेंबर', 'November', 30], ['डिसेंबर', 'December', 31]];
+  const leapY = y => (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;
+  defM('dateValid', 'दिनांक शक्य आहे का — महिन्याचे दिवस, लीप वर्ष, 29 फेब्रुवारीचे वाढदिवस', (R, L) => {
+    L = L || 2;
+    const dt = (d, m, y) => `${d} ${t(MON[m][0], MON[m][1])} ${y}`, dim = (m, y) => m === 1 ? (leapY(y) ? 29 : 28) : MON[m][2];
+    const valid = () => { const y = R.ri(2001, 2030), m = R.ri(0, 11); return dt(R.ri(Math.max(1, dim(m, y) - 3), dim(m, y)), m, y); };
+    const invalid = () => { const k = R.ri(0, 2), y = R.ri(2001, 2030); if (k === 0) { const m = R.pick([3, 5, 8, 10]); return [dt(31, m, y), t(`${MON[m][0]} महिन्यात 30 च दिवस`, `${MON[m][1]} has only 30 days`)]; }
+      if (k === 1) return [dt(R.pick([30, 31]), 1, y), t('फेब्रुवारीत 28 किंवा 29 च दिवस', 'February has only 28 or 29 days')];
+      const yy = R.pick([2001, 2002, 2003, 2005, 2006, 2007, 2009, 2010, 2011, 2013, 2014, 2015, 2017, 2018, 2019, 2021, 2022, 2023, 2025, 2026, 2027]); return [dt(29, 1, yy), t(`${yy} हे लीप वर्ष नाही (4 ने भाग जात नाही)`, `${yy} is not a leap year (not divisible by 4)`)]; };
+    const kind = L === 1 ? 'ok' : L === 2 ? R.pick(['ok', 'bad', 'bday']) : R.pick(['bday', 'nth', 'leap']);
+    if (kind === 'ok') {
+      const a = valid(), bads = [invalid(), invalid(), invalid(), invalid()];
+      return mk(R, { q: t('खालीलपैकी कोणता दिनांक शक्य आहे?', 'Which of the following dates is possible?'), a, w: bads.map(b => b[0]),
+        steps: [t(`शक्य दिनांक: ${a}`, `Possible date: ${a}`), ...[...new Set(bads.map(b => `${b[0]}: ${b[1]}`))].slice(0, 2)].concat(TR('30 दिवसांचे महिने: एप्रिल, जून, सप्टेंबर, नोव्हेंबर; फेब्रुवारी 28 (लीप वर्षात 29)', 'months of 30 days: April, June, September, November; February has 28 (29 in a leap year)')) });
+    }
+    if (kind === 'bad') {
+      const b = invalid();
+      return mk(R, { q: t('खालीलपैकी कोणता दिनांक अशक्य आहे?', 'Which of the following dates is not possible?'), a: b[0], w: [valid(), valid(), valid(), valid()],
+        steps: [`${b[0]}: ${b[1]}`, TR('30 दिवसांचे महिने: एप्रिल, जून, सप्टेंबर, नोव्हेंबर; फेब्रुवारी 28 (लीप वर्षात 29)', 'months of 30 days: April, June, September, November; February has 28 (29 in a leap year)')] });
+    }
+    if (kind === 'leap') {
+      const a = R.pick([1996, 2000, 2004, 2008, 2012, 2016, 2020, 2024]), w = [1900, 2100, R.pick([2002, 2006, 2010, 2014, 2018, 2022]), R.pick([1998, 2003, 2007, 2011, 2015, 2019, 2025])];
+      return mk(R, { q: t('खालीलपैकी कोणत्या वर्षी 29 फेब्रुवारी हा दिनांक होता / असेल?', 'In which of these years is there a 29th February?'), a, w,
+        steps: [t(`${a} ला 4 ने भाग जातो → लीप वर्ष`, `${a} is divisible by 4 → a leap year`), t('1900, 2100 ही शतक-वर्षे 400 ने विभाज्य नाहीत, म्हणून लीप वर्षे नाहीत', '1900 and 2100 are century years not divisible by 400, so they are not leap years'), TR('शतक-वर्ष (00 ने संपणारे) असेल तर 400 ने भाग जातो का ते पाहा', 'for a century year (ending in 00) check division by 400')] });
+    }
+    const Y = R.pick([2000, 2004, 2008, 2012, 2016]), K = R.pick(KIDS);
+    if (kind === 'nth') {
+      const n = R.ri(2, 6), a = Y + 4 * n;
+      return mk(R, { q: t(`${kidN(K)}चा जन्म 29 फेब्रुवारी ${Y} रोजी झाला. ${his(K, 'त्याचा', 'तिचा')} ${n} वा ‘29 फेब्रुवारीचा’ वाढदिवस कोणत्या वर्षी येईल?`, `${kidN(K)} was born on 29 February ${Y}. In which year will ${gp(K, 'his', 'her')} ${n}${ordS(n)} birthday on 29 February come?`), a, w: [Y + n, a - 4, a + 4, Y + 4 * n + 1],
+        steps: [t('29 फेब्रुवारी दर 4 वर्षांनी येते', '29 February comes once in 4 years'), `${Y} + 4 × ${n} = ${a}`, TR('लीप वर्षे 4-4 वर्षांनी: जन्मवर्षात 4 मिळवत जा', 'leap years come every 4 years: keep adding 4 to the birth year')] });
+    }
+    const N = R.ri(9, 24), till = Y + N, cnt = [...Array(N).keys()].map(i => Y + 1 + i).filter(leapY).length;
+    return mk(R, { q: t(`${kidN(K)}चा जन्म 29 फेब्रुवारी ${Y} रोजी झाला. ${till} च्या मार्च महिन्यापर्यंत ${his(K, 'त्याने', 'तिने')} किती वेळा 29 फेब्रुवारीलाच वाढदिवस साजरा केला?`, `${kidN(K)} was born on 29 February ${Y}. Up to March ${till}, how many times could ${gp(K, 'he', 'she')} celebrate the birthday on 29 February itself?`), a: cnt, w: [N, Math.floor(N / 4) + 1 === cnt ? cnt + 1 : Math.floor(N / 4) + 1, cnt - 1, N - cnt],
+      steps: [t(`${Y + 1} ते ${till} मधील लीप वर्षे: ${[...Array(N).keys()].map(i => Y + 1 + i).filter(leapY).join(', ')}`, `Leap years from ${Y + 1} to ${till}: ${[...Array(N).keys()].map(i => Y + 1 + i).filter(leapY).join(', ')}`), t(`म्हणून ${cnt} वेळा`, `So ${cnt} times`), TR('जन्माचे वर्ष सोडून पुढची लीप वर्षे मोजा', 'leave out the birth year and count the leap years after it')] });
+  });
+  putM('वेळ व दिनदर्शिका', 'dateValid');
+
+  defM('perimStory', 'परिमितीची उदाहरणे — मैदानाला फेऱ्या, तार वाकवून दुसरा आकार, परिमितीवरून बाजू', (R, L) => {
+    L = L || 2;
+    const K = R.pick(KIDS), MU = v => t(`${nf(v)} मी`, `${nf(v)} m`), CMU = v => t(`${v} सेमी`, `${v} cm`);
+    const kind = L === 1 ? R.pick(['rounds', 'side']) : L === 2 ? R.pick(['rounds', 'wire', 'pb', 'side']) : R.pick(['wire', 'lb', 'pb']);
+    if (kind === 'rounds') {
+      const sq = L === 1, l = R.ri(L === 1 ? 20 : 30, L === 1 ? 60 : 120), b = sq ? l : R.ri(15, l - 5), k = R.ri(2, 5), P = 2 * (l + b);
+      return mk(R, { q: sq ? t(`${l} मी बाजू असलेल्या चौरसाकृती मैदानाला ${kidN(K)}ने ${k} फेऱ्या मारल्या. तर ${his(K, 'तो', 'ती')} एकूण किती मीटर चालला?`, `${kidN(K)} walked ${k} rounds of a square ground of side ${l} m. How many metres did ${gp(K, 'he', 'she')} walk in all?`)
+        : t(`एका आयताकृती मैदानाची लांबी ${l} मी व रुंदी ${b} मी आहे. ${kidN(K)}ने मैदानाला ${k} फेऱ्या मारल्या, तर ${his(K, 'तो', 'ती')} एकूण किती मीटर चालला?`, `A rectangular ground is ${l} m long and ${b} m wide. ${kidN(K)} walked ${k} rounds of it. How many metres did ${gp(K, 'he', 'she')} walk in all?`),
+        a: k * P, fmt: MU, w: [P, k * (l + b), (k + 1) * P, k * P / 2 === Math.round(k * P / 2) ? k * P / 2 : k * P + 10, k * l * b],
+        steps: [sq ? t(`एका फेरीचे अंतर = परिमिती = 4 × ${l} = ${P} मी`, `One round = perimeter = 4 × ${l} = ${P} m`) : t(`एका फेरीचे अंतर = परिमिती = 2 × (${l} + ${b}) = ${P} मी`, `One round = perimeter = 2 × (${l} + ${b}) = ${P} m`), `${k} × ${P} = ${nf(k * P)}`, TR('एक फेरी = परिमिती; मग फेऱ्यांच्या संख्येने गुणा', 'one round = the perimeter; then multiply by the number of rounds')] });
+    }
+    if (kind === 'side') {
+      const s = R.ri(15, 90), k = R.ri(2, 5), D = 4 * s * k;
+      return mk(R, { q: t(`एका चौरसाकृती बागेला ${k} फेऱ्या मारल्यावर ${kidN(K)} ${nf(D)} मी ${his(K, 'चालला', 'चालली')}. तर बागेची एक बाजू किती?`, `After ${k} rounds of a square garden ${kidN(K)} walked ${nf(D)} m. What is one side of the garden?`), a: s, fmt: MU, w: [D / k, D / 4, s * 2, D / (2 * k)],
+        steps: [`${t('एक फेरी', 'One round')} = ${nf(D)} ÷ ${k} = ${4 * s}`, `${t('बाजू', 'Side')} = ${4 * s} ÷ 4 = ${s}`, TR('आधी एकूण अंतराला फेऱ्यांनी भागा (परिमिती) आणि मग चौरस असल्याने 4 ने', 'divide the total by the number of rounds (perimeter), then by 4 for a square')] });
+    }
+    if (kind === 'wire') {
+      const s = R.ri(8, 30), l = R.ri(s + 1, 2 * s - 2), b = 2 * s - l, toSq = L === 3 && R.r() < 0.5;
+      if (toSq) { const P = 2 * (l + b); if (P % 4) return null;
+        return mk(R, { q: t(`${l} सेमी लांब व ${b} सेमी रुंद आयताच्या आकारात वाकवलेली तार सरळ करून तिचा चौरस बनवला. चौरसाची बाजू किती?`, `A wire bent into a rectangle ${l} cm long and ${b} cm wide is straightened and bent into a square. What is the side of the square?`), a: P / 4, fmt: CMU, w: [P / 2, l - b, (l + b), P],
+          steps: [t(`तारेची लांबी = आयताची परिमिती = 2 × (${l} + ${b}) = ${P} सेमी`, `Length of wire = perimeter of rectangle = 2 × (${l} + ${b}) = ${P} cm`), `${P} ÷ 4 = ${P / 4}`, TR('तार तीच राहते — दोन्ही आकारांची परिमिती सारखी', 'the wire stays the same — both shapes have the same perimeter')] }); }
+      return mk(R, { q: t(`${s} सेमी बाजू असलेल्या चौरसाच्या आकारात वाकवलेली तार सरळ करून तिचा ${l} सेमी लांबीचा आयत बनवला. आयताची रुंदी किती?`, `A wire bent into a square of side ${s} cm is straightened and bent into a rectangle ${l} cm long. What is the breadth of the rectangle?`), a: b, fmt: CMU, w: [s, 4 * s - l, l - s === b ? b + 2 : l - s, 4 * s - 2 * l > 0 ? 4 * s - 2 * l : b + 1],
+        steps: [t(`तारेची लांबी = 4 × ${s} = ${4 * s} सेमी`, `Length of wire = 4 × ${s} = ${4 * s} cm`), t(`लांबी + रुंदी = ${4 * s} ÷ 2 = ${2 * s} → रुंदी = ${2 * s} − ${l} = ${b}`, `length + breadth = ${4 * s} ÷ 2 = ${2 * s} → breadth = ${2 * s} − ${l} = ${b}`), TR('तार तीच राहते — दोन्ही आकारांची परिमिती सारखी', 'the wire stays the same — both shapes have the same perimeter')] });
+    }
+    if (kind === 'pb') {
+      const l = R.ri(12, 80), b = R.ri(5, l - 3), P = 2 * (l + b);
+      return mk(R, { q: t(`एका आयताची परिमिती ${P} मी व लांबी ${l} मी आहे. तर त्याची रुंदी किती?`, `The perimeter of a rectangle is ${P} m and its length is ${l} m. What is its breadth?`), a: b, fmt: MU, w: [P - l, P / 2, P - 2 * l, l - b === b ? b + 3 : l - b],
+        steps: [`${P} ÷ 2 = ${l + b} (${t('लांबी + रुंदी', 'length + breadth')})`, `${l + b} − ${l} = ${b}`, TR('परिमितीचे अर्धे = लांबी + रुंदी', 'half the perimeter = length + breadth')] });
+    }
+    const l = R.ri(6, 20), b = R.ri(3, l - 1), P = 2 * (l + b), A = l * b, f = (x, y) => t(`लांबी ${x} मी, रुंदी ${y} मी`, `length ${x} m, breadth ${y} m`);
+    const pairsA = []; for (let x = b + 1; x <= A; x++) if (A % x === 0 && x !== l && A / x < x) pairsA.push([x, A / x]);
+    const w = [f(l + 1, b - 1), f(l + 2, b - 2), ...pairsA.map(([x, y]) => f(x, y))].filter((s, i) => i > 1 || (b - 1 - i) > 0);
+    return mk(R, { q: t(`एका आयताची परिमिती ${P} मी आणि क्षेत्रफळ ${A} चौ.मी. आहे. तर त्याची लांबी व रुंदी किती?`, `The perimeter of a rectangle is ${P} m and its area is ${A} sq.m. What are its length and breadth?`), a: f(l, b), w,
+      steps: [t(`लांबी + रुंदी = ${P} ÷ 2 = ${l + b}`, `length + breadth = ${P} ÷ 2 = ${l + b}`), t(`लांबी × रुंदी = ${A} → ${l} × ${b}`, `length × breadth = ${A} → ${l} × ${b}`), TR('बेरीज = परिमितीचे अर्धे आणि गुणाकार = क्षेत्रफळ — दोन्ही अटी पूर्ण करणारी जोडी निवडा', 'sum = half the perimeter and product = area — choose the pair that fits both')] });
+  });
+  putM('भूमिती', 'perimStory');
+
+  const gridFig = (W, H) => { const c = 24, x0 = 10, y0 = 10; let b = `<rect x="${x0}" y="${y0}" width="${W * c}" height="${H * c}" fill="#fff" stroke="#222" stroke-width="2"/>`;
+    for (let i = 0; i < W; i++) b += `<rect x="${x0 + i * c}" y="${y0}" width="${c}" height="${c}" fill="#90caf9" stroke="#222" stroke-width="1"/>`;
+    for (let j = 1; j < H; j++) b += `<rect x="${x0}" y="${y0 + j * c}" width="${c}" height="${c}" fill="#90caf9" stroke="#222" stroke-width="1"/>`;
+    return svg(W * c + 20, H * c + 20, b); };
+  defM('fitCount', 'किती लहान भूखंड / फरशा बसतील — मैदान, खोली, अर्धवट भरलेला आयत (आकृती)', (R, L) => {
+    L = L || 2;
+    const kind = L === 1 ? R.pick(['plots', 'fig']) : L === 2 ? R.pick(['plots', 'tiles', 'fig']) : R.pick(['tiles', 'fig', 'plots']);
+    if (kind === 'plots') {
+      const a = R.ri(4, 15), b = R.ri(3, 12), p = R.ri(3, 9), q = R.ri(2, 8), Lm = a * p, Bm = b * q, n = p * q;
+      return mk(R, { q: t(`${Lm} मी लांब व ${Bm} मी रुंद शेतात ${a} मी लांब व ${b} मी रुंद असे जास्तीत जास्त किती भूखंड पाडता येतील?`, `A field is ${Lm} m long and ${Bm} m wide. At most how many plots ${a} m long and ${b} m wide can be made in it?`), a: n, w: [p + q, 2 * (p + q), n + p, Lm * Bm / a, n - q],
+        steps: [t(`लांबीकडे ${Lm} ÷ ${a} = ${p}, रुंदीकडे ${Bm} ÷ ${b} = ${q}`, `along the length ${Lm} ÷ ${a} = ${p}, along the breadth ${Bm} ÷ ${b} = ${q}`), `${p} × ${q} = ${n}`, TR('मोठ्या क्षेत्रफळाला लहान क्षेत्रफळाने भागले तरी हेच उत्तर येते', 'the big area ÷ the small area gives the same answer')] });
+    }
+    if (kind === 'tiles') {
+      const s = R.pick([20, 25, 50]), Lm = R.ri(2, 6), Bm = R.ri(2, 5), p = 100 * Lm / s, q = 100 * Bm / s, n = p * q;
+      return mk(R, { q: t(`${Lm} मी लांब व ${Bm} मी रुंद खोलीच्या जमिनीवर ${s} सेमी बाजूच्या चौरसाकृती फरशा बसवायच्या आहेत. किती फरशा लागतील?`, `Square tiles of side ${s} cm are to be laid on the floor of a room ${Lm} m long and ${Bm} m wide. How many tiles are needed?`), a: n, fmt: nf, w: [Lm * Bm, p + q, n / 2 === Math.round(n / 2) ? n / 2 : n + p, n * 10, 2 * (p + q)],
+        steps: [t(`${Lm} मी = ${100 * Lm} सेमी → ${100 * Lm} ÷ ${s} = ${p}; ${Bm} मी = ${100 * Bm} सेमी → ${100 * Bm} ÷ ${s} = ${q}`, `${Lm} m = ${100 * Lm} cm → ${100 * Lm} ÷ ${s} = ${p}; ${Bm} m = ${100 * Bm} cm → ${100 * Bm} ÷ ${s} = ${q}`), `${p} × ${q} = ${nf(n)}`, TR('आधी मीटरचे सेंटिमीटर करा — मगच भागाकार', 'change metres into centimetres first — then divide')] });
+    }
+    const W = R.ri(L === 1 ? 4 : 5, L === 1 ? 6 : 9), H = R.ri(3, L === 1 ? 4 : 6), a = (W - 1) * (H - 1);
+    return mk(R, { fig: gridFig(W, H), q: t('आकृतीतील आयत एकाच आकाराच्या चौरसांनी पूर्ण भरायचा आहे. पहिली ओळ आणि पहिला स्तंभ भरला आहे. आणखी किती चौरस लागतील?', 'The rectangle in the figure is to be filled with squares of the same size. The first row and the first column are done. How many more squares are needed?'), a, w: [W * H, W * H - W, W + H - 1, a + W - 1, a - 1],
+      steps: [t(`पूर्ण आयत = ${W} × ${H} = ${W * H} चौरस`, `Whole rectangle = ${W} × ${H} = ${W * H} squares`), t(`आधीच भरलेले = ${W} + ${H} − 1 = ${W + H - 1}`, `Already done = ${W} + ${H} − 1 = ${W + H - 1}`), `${W * H} − ${W + H - 1} = ${a}`, TR('कोपऱ्यातील चौरस ओळीत आणि स्तंभात दोन्हीकडे मोजला जातो — तो एकदाच धरा', 'the corner square is in both the row and the column — count it once')] });
+  });
+  putM('भूमिती', 'fitCount');
+
+  // नावे दिलेला चौकोन: शिरोबिंदू क्रमाने (घड्याळाच्या उलट दिशेने नाही — आकृतीत दिसतात तसे)
+  const VSET = [[['अ', 'ब', 'क', 'ड'], ['A', 'B', 'C', 'D']], [['प', 'फ', 'ब', 'भ'], ['P', 'Q', 'R', 'S']], [['क', 'ख', 'ग', 'घ'], ['K', 'L', 'M', 'N']], [['म', 'न', 'र', 'ल'], ['W', 'X', 'Y', 'Z']]];
+  const quadFig = (V, rect, R) => { const P = rect ? [[30, 30], [190, 30], [190, 120], [30, 120]] : [[40 + R.ri(0, 20), 28], [180 + R.ri(0, 15), 35], [195, 125], [25, 115 + R.ri(0, 10)]];
+    const off = [[-12, -6], [12, -6], [12, 16], [-12, 16]];
+    return svg(230, 150, `<polygon points="${P.map(p => p.join(',')).join(' ')}" fill="#fffde7" stroke="#222" stroke-width="2"/>` + P.map((p, i) => `<circle cx="${p[0]}" cy="${p[1]}" r="3" fill="#222"/><text x="${p[0] + off[i][0]}" y="${p[1] + off[i][1]}" font-size="16" text-anchor="middle" ${FONT}>${V[i]}</text>`).join('')); };
+  defM('polyLabel', 'नावे दिलेला चौकोन — समोरील शिरोबिंदू / बाजू, लगतच्या बाजू, कर्ण, कोनाचे दुसरे नाव', (R, L) => {
+    L = L || 2;
+    const vs = R.pick(VSET), V = t(vs[0], vs[1]), rect = L === 1 || R.r() < 0.5, nm = V.join('');
+    const shape = rect ? t('आयत', 'rectangle') : t('चौकोन', 'quadrilateral'), fig = quadFig(V, rect, R);
+    const kind = L === 1 ? R.pick(['oppV', 'oppS']) : L === 2 ? R.pick(['oppS', 'adj', 'diag']) : R.pick(['angle', 'adj', 'diag']);
+    const S2 = (i, j) => V[i] + V[j], i0 = R.ri(0, 3), [a, b, c, d] = [0, 1, 2, 3].map(k => (i0 + k) % 4);
+    const trick = TR('शिरोबिंदूंची नावे क्रमाने वाचा — लगतचे शेजारी असतात, समोरचे एक सोडून येतात', 'read the vertex names in order — next ones are neighbours, opposite ones skip one');
+    if (kind === 'oppV') return mk(R, { fig, q: t(`आकृतीतील ${shape} ${nm} मध्ये शिरोबिंदू ${V[a]} च्या समोरील शिरोबिंदू कोणता?`, `In ${shape} ${nm} in the figure, which vertex is opposite vertex ${V[a]}?`), a: V[c], w: [V[b], V[d], V[a]],
+      steps: [t(`${V[a]} चे शेजारी ${V[b]} व ${V[d]}; समोर ${V[c]}`, `${V[a]} has neighbours ${V[b]} and ${V[d]}; opposite is ${V[c]}`), trick] });
+    if (kind === 'oppS') return mk(R, { fig, q: t(`आकृतीतील ${shape} ${nm} मध्ये बाजू ${S2(a, b)} ची समोरील बाजू कोणती?`, `In ${shape} ${nm} in the figure, which side is opposite side ${S2(a, b)}?`), a: S2(c, d), w: [S2(b, c), S2(d, a), S2(a, c)],
+      steps: [t(`${S2(a, b)} ला ${V[a]} व ${V[b]} हे शिरोबिंदू; उरलेले ${V[c]} व ${V[d]} → समोरील बाजू ${S2(c, d)}`, `${S2(a, b)} uses ${V[a]} and ${V[b]}; the other two are ${V[c]} and ${V[d]} → opposite side ${S2(c, d)}`), trick] });
+    if (kind === 'adj') return mk(R, { fig, q: t(`आकृतीतील ${shape} ${nm} मध्ये बाजू ${S2(a, b)} च्या लगतच्या बाजू कोणत्या?`, `In ${shape} ${nm} in the figure, which sides are adjacent to side ${S2(a, b)}?`), a: t(`${S2(b, c)} व ${S2(d, a)}`, `${S2(b, c)} and ${S2(d, a)}`),
+      w: [t(`${S2(c, d)} व ${S2(d, a)}`, `${S2(c, d)} and ${S2(d, a)}`), t(`${S2(b, c)} व ${S2(c, d)}`, `${S2(b, c)} and ${S2(c, d)}`), t(`${S2(a, c)} व ${S2(b, d)}`, `${S2(a, c)} and ${S2(b, d)}`)],
+      steps: [t(`${S2(a, b)} बरोबर एक शिरोबिंदू सामाईक असलेल्या बाजू: ${S2(b, c)} (${V[b]}) व ${S2(d, a)} (${V[a]})`, `Sides sharing a vertex with ${S2(a, b)}: ${S2(b, c)} (${V[b]}) and ${S2(d, a)} (${V[a]})`), t(`उत्तर: ${S2(b, c)} व ${S2(d, a)}`, `Answer: ${S2(b, c)} and ${S2(d, a)}`), trick] });
+    if (kind === 'diag') return mk(R, { fig, q: t(`आकृतीतील ${shape} ${nm} चे कर्ण कोणते?`, `Which are the diagonals of ${shape} ${nm} in the figure?`), a: t(`${S2(0, 2)} व ${S2(1, 3)}`, `${S2(0, 2)} and ${S2(1, 3)}`),
+      w: [t(`${S2(0, 1)} व ${S2(2, 3)}`, `${S2(0, 1)} and ${S2(2, 3)}`), t(`${S2(1, 2)} व ${S2(3, 0)}`, `${S2(1, 2)} and ${S2(3, 0)}`), t(`${S2(0, 2)} व ${S2(2, 3)}`, `${S2(0, 2)} and ${S2(2, 3)}`)],
+      steps: [t('समोरासमोरचे शिरोबिंदू जोडणारे रेषाखंड म्हणजे कर्ण', 'Line segments joining opposite vertices are the diagonals'), t(`${S2(0, 2)} व ${S2(1, 3)}`, `${S2(0, 2)} and ${S2(1, 3)}`), trick] });
+    const ang = (x, y, z) => t(`कोन ${V[x]}${V[y]}${V[z]}`, `angle ${V[x]}${V[y]}${V[z]}`);
+    return mk(R, { fig, q: t(`आकृतीतील ${ang(a, b, c)} हा खालीलपैकी कोणत्या नावानेही लिहिता येतो?`, `In the figure, ${ang(a, b, c)} can also be written as which of the following?`), a: ang(c, b, a), w: [ang(b, a, c), ang(a, c, b), ang(b, c, a)],
+      steps: [t(`कोनाचा शिरोबिंदू (${V[b]}) नेहमी मधोमध येतो; दोन्ही टोके उलट क्रमाने लिहिली तरी कोन तोच`, `The vertex of the angle (${V[b]}) is always in the middle; the two ends can be written in either order`), ang(c, b, a), TR('कोनाच्या नावात मधले अक्षर बदलू नका', 'never change the middle letter of an angle name')] });
+  });
+  putM('भूमिती', 'polyLabel');
+
+  defM('circlePos', 'बिंदू वर्तुळाच्या आत / वर / बाहेर, व्यास व जीवा किती काढता येतात', (R, L) => {
+    L = L || 2;
+    const kind = L === 1 ? 'pos' : L === 2 ? R.pick(['pos', 'many']) : R.pick(['pos', 'count']);
+    const POS = [t('वर्तुळाच्या आत', 'inside the circle'), t('वर्तुळावर', 'on the circle'), t('वर्तुळाच्या बाहेर', 'outside the circle'), t('केंद्रावर', 'at the centre')];
+    const trick = TR('केंद्रापासूनचे अंतर त्रिज्येशी तुलना करा — कमी: आत, सारखे: वर, जास्त: बाहेर (व्यास दिला असेल तर आधी त्याचे अर्धे करा)', 'compare the distance from the centre with the radius — less: inside, equal: on, more: outside (if the diameter is given, halve it first)');
+    if (kind === 'pos') {
+      const r = R.ri(3, 15), byD = L >= 2 && R.r() < 0.5, k = R.ri(0, 2), dd = k === 0 ? R.ri(1, r - 1) : k === 1 ? r : R.ri(r + 1, 2 * r);
+      return mk(R, { q: byD ? t(`O केंद्र असलेल्या वर्तुळाचा व्यास ${2 * r} सेमी आहे. बिंदू P हा O पासून ${dd} सेमी अंतरावर आहे. तर P कोठे आहे?`, `A circle with centre O has a diameter of ${2 * r} cm. Point P is ${dd} cm from O. Where is P?`)
+        : t(`O केंद्र असलेल्या वर्तुळाची त्रिज्या ${r} सेमी आहे. बिंदू P हा O पासून ${dd} सेमी अंतरावर आहे. तर P कोठे आहे?`, `A circle with centre O has a radius of ${r} cm. Point P is ${dd} cm from O. Where is P?`), a: POS[k], w: POS.filter((_, i) => i !== k),
+        steps: [byD ? t(`त्रिज्या = ${2 * r} ÷ 2 = ${r} सेमी`, `Radius = ${2 * r} ÷ 2 = ${r} cm`) : t(`त्रिज्या = ${r} सेमी`, `Radius = ${r} cm`), t(`${dd} ${k === 0 ? '<' : k === 1 ? '=' : '>'} ${r} → ${POS[k]}`, `${dd} ${k === 0 ? '<' : k === 1 ? '=' : '>'} ${r} → ${POS[k]}`), trick] });
+    }
+    if (kind === 'many') {
+      const what = R.pick([[t('व्यास', 'diameters')], [t('त्रिज्या', 'radii')], [t('जीवा', 'chords')]])[0], A = t('असंख्य', 'countless');
+      return mk(R, { q: t(`एका वर्तुळात किती ${what} काढता येतात?`, `How many ${what} can be drawn in a circle?`), a: A, w: [t('फक्त एक', 'only one'), t('दोन', 'two'), t('चार', 'four'), t('फक्त आठ', 'only eight')],
+        steps: [t(`${what}: ${A} — केंद्रातून किंवा वर्तुळावरील बिंदूंमधून कितीही काढता येतात`, `As many ${what} as we like can be drawn → ${A}`), TR('वर्तुळावर बिंदू असंख्य असतात, म्हणून त्यांना जोडणाऱ्या रेषाही असंख्य', 'a circle has countless points, so the lines joining them are countless too')] });
+    }
+    const r = R.ri(5, 12), ds = [0, 1, 2, 3, 4].map(() => R.ri(1, 2 * r)), inside = ds.filter(x => x < r).length, names = ['P', 'Q', 'R', 'S', 'T'];
+    return mk(R, { q: t(`वर्तुळाची त्रिज्या ${r} सेमी आहे. केंद्रापासून P, Q, R, S, T या बिंदूंची अंतरे अनुक्रमे ${ds.join(', ')} सेमी आहेत. तर किती बिंदू वर्तुळाच्या आत आहेत?`, `The radius of a circle is ${r} cm. The distances of points P, Q, R, S, T from the centre are ${ds.join(', ')} cm. How many points are inside the circle?`), a: inside, w: [0, 1, 2, 3, 4, 5].filter(x => x !== inside),
+      steps: [t(`${r} पेक्षा कमी अंतरे: ${ds.map((x, i) => x < r ? `${names[i]} (${x})` : '').filter(Boolean).join(', ') || 'एकही नाही'}`, `Distances less than ${r}: ${ds.map((x, i) => x < r ? `${names[i]} (${x})` : '').filter(Boolean).join(', ') || 'none'}`), t(`म्हणून ${inside}`, `So ${inside}`), trick] });
+  });
+  putM('भूमिती', 'circlePos');
+
+  // मणी-चौकट (abacus) व चिन्ह-संख्या
+  const abacus = (ds, R) => { const n = ds.length, gap = 46, W = n * gap + 30, H = 190, lab = [t('ए', 'O'), t('द', 'T'), t('श', 'H'), t('ह', 'Th'), t('दह', 'TTh')];
+    let b = `<rect x="8" y="160" width="${W - 16}" height="10" fill="#8d6e63"/>`;
+    ds.forEach((d, i) => { const x = 22 + i * gap + 8; b += `<line x1="${x}" y1="20" x2="${x}" y2="160" stroke="#555" stroke-width="3"/>`;
+      for (let k = 0; k < d; k++) b += `<ellipse cx="${x}" cy="${152 - k * 13}" rx="12" ry="6" fill="#ef6c00" stroke="#222" stroke-width="1"/>`;
+      b += `<text x="${x}" y="186" font-size="13" text-anchor="middle" ${FONT}>${lab[n - 1 - i]}</text>`; });
+    return svg(W, H, b); };
+  const SYM4 = [['sq', 1000], ['tri', 100], ['cir', 10], ['dot', 1]];
+  const symDraw = (k, x, y) => k === 'sq' ? `<rect x="${x - 7}" y="${y - 7}" width="14" height="14" fill="#64b5f6" stroke="#222"/>` : k === 'tri' ? `<path d="M${x},${y - 8} L${x + 8},${y + 7} L${x - 8},${y + 7} Z" fill="#81c784" stroke="#222"/>` : k === 'cir' ? `<circle cx="${x}" cy="${y}" r="7" fill="#ffb74d" stroke="#222"/>` : `<circle cx="${x}" cy="${y}" r="3.5" fill="#222"/>`;
+  defM('placeFig', 'आकृतीवरून संख्या — मणी-चौकट (अबॅकस), चिन्हांनी दाखवलेली संख्या', (R, L) => {
+    L = L || 2;
+    if (L <= 2) {
+      const n = L === 1 ? R.pick([3, 4]) : R.pick([4, 5]), ds = [...Array(n).keys()].map(i => i === 0 ? R.ri(1, 9) : (L === 2 && R.r() < 0.3 ? 0 : R.ri(1, 9))), N = +ds.join('');
+      const noZero = +ds.filter(Boolean).join(''), rev = +[...ds].reverse().join('');
+      return mk(R, { fig: abacus(ds, R), q: t('मणी-चौकटीत दाखवलेली संख्या कोणती?', 'Which number is shown on the abacus?'), a: N, fmt: nf, w: [noZero !== N ? noZero : N + 10 ** (n - 1), rev !== N && String(rev).length === n ? rev : N + 1, N + 10, N - 1, N + 100],
+        steps: [t(`उजवीकडून: एकक ${ds[n - 1]}, दशक ${ds[n - 2]}${n > 2 ? `, शतक ${ds[n - 3]}` : ''}${n > 3 ? `, हजार ${ds[n - 4]}` : ''}${n > 4 ? `, दशहजार ${ds[0]}` : ''}`, `From the right: units ${ds[n - 1]}, tens ${ds[n - 2]}${n > 2 ? `, hundreds ${ds[n - 3]}` : ''}${n > 3 ? `, thousands ${ds[n - 4]}` : ''}${n > 4 ? `, ten thousands ${ds[0]}` : ''}`), nf(N), TR('प्रत्येक तारेवरील मणी मोजा; रिकाम्या तारेसाठी 0 लिहायला विसरू नका', 'count the beads on each rod; write 0 for an empty rod')] });
+    }
+    const cnt = SYM4.map(() => R.ri(0, 9)); cnt[0] = R.ri(1, 6); const N = cnt.reduce((s, c, i) => s + c * SYM4[i][1], 0);
+    const order = R.shuffle(SYM4.flatMap(([k], i) => Array(cnt[i]).fill(k)));
+    let b = SYM4.map(([k, v], i) => symDraw(k, 18 + i * 70, 18) + `<text x="${30 + i * 70}" y="23" font-size="13" ${FONT}>= ${v}</text>`).join('');
+    order.forEach((k, j) => { b += symDraw(k, 18 + (j % 12) * 22, 52 + Math.floor(j / 12) * 22); });
+    const fig = svg(290, 60 + Math.ceil(order.length / 12) * 22, b);
+    return mk(R, { fig, q: t('चौकटीत दिलेल्या किमती वापरून आकृतीतील सर्व चिन्हांनी दाखवलेली संख्या ओळखा.', 'Using the values given at the top, which number do all the symbols in the figure show?'), a: N, fmt: nf, w: [+cnt.join(''), N + 100, N - 10, N + 1000, N + 9],
+      steps: [SYM4.map(([, v], i) => `${cnt[i]} × ${v}`).join(' + '), `= ${nf(N)}`, TR('प्रत्येक प्रकारचे चिन्ह वेगवेगळे मोजा आणि त्याच्या किमतीने गुणा', 'count each kind of symbol separately and multiply by its value')] });
+  });
+  putM('संख्याज्ञान', 'placeFig');
+
+  defM('numWords2', 'अक्षरी संख्या — लगेच पुढची / मागची संख्या अक्षरांत, चुकीचे वाचन', (R, L) => {
+    L = L || 2;
+    const n0 = L === 1 ? R.ri(1001, 9998) : R.ri(10001, 99998), n = L >= 2 && R.r() < 0.5 ? Math.floor(n0 / 100) * 100 + R.pick([99, 0]) : n0;
+    if (L === 3) {
+      const ns = [n, R.ri(10001, 99999), R.ri(10001, 99999), R.ri(10001, 99999)], r = ns[0] % 100;
+      if (r < 21 || r % 10 === 0 || r % 11 === 0) return null;
+      const sw = Math.floor(ns[0] / 100) * 100 + (r % 10) * 10 + Math.floor(r / 10), bad = `${nf(ns[0])} = ${numW(sw)}`;
+      return mk(R, { q: t('खालीलपैकी चुकीचे वाचन कोणते?', 'Which of the following is read wrongly?'), a: bad, w: ns.slice(1).map(x => `${nf(x)} = ${numW(x)}`),
+        steps: [`${nf(ns[0])} = ${numW(ns[0])}`, t(`दिलेले वाचन ${nf(sw)} चे आहे`, `The reading given is of ${nf(sw)}`), TR('प्रत्येक पर्यायात शेवटच्या दोन अंकांचे नाव आधी तपासा', 'check the name of the last two digits in every option first')] });
+    }
+    const next = R.r() < 0.6, a = next ? n + 1 : n - 1;
+    if (a < 1000) return null;
+    return mk(R, { q: t(`‘${numW(n)}’ या संख्येच्या लगेच ${next ? 'पुढची' : 'मागची'} संख्या अक्षरांत कोणती?`, `Which number comes just ${next ? 'after' : 'before'} ‘${numW(n)}’, in words?`), a: numW(a), w: [numW(next ? n - 1 : n + 1), numW(a + 10), numW(a + 100), numW(next ? n + 10 : n - 10)].filter(x => x !== numW(a)),
+      steps: [`${numW(n)} = ${nf(n)}`, `${nf(n)} ${next ? '+' : '−'} 1 = ${nf(a)} = ${numW(a)}`, TR('आधी संख्या अंकांत लिहा, 1 मिळवा / वजा करा आणि मग पुन्हा अक्षरांत वाचा', 'write the number in figures, add or take away 1, then read it in words again')] });
+  });
+  putM('संख्याज्ञान', 'numWords2');
+
   // lessons (first in the list so the panel shows them)
   // every type registered here speaks मराठी + English (S.lang) → Admin shows only these for an English paper
   S.EN_TYPES = S.EN_TYPES || new Set();
