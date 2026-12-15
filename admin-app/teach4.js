@@ -137,4 +137,201 @@
       tip: tx(en, 'दोन पायऱ्यांचा प्रश्न: आधी दोन्ही संख्या लिहा, मग क्रिया.', 'Two-step question: write both numbers first, then the operation.'),
     }),
   });
+
+  // ───────── मूलभूत क्रिया ─────────
+  E.teachAdd({
+    divLayout: (q, en) => ({
+      idea: tx(en, 'भागाकार म्हणजे समान वाटणी. मांडणीत प्रत्येक पायरीला एकच प्रश्न: "भाजकाचा कितवा पाढा या संख्येत मावतो?" — तो अंक वर, गुणाकार खाली, वजाबाकी करून पुढचा अंक खाली घ्या.', 'Division is fair sharing. In the layout each step asks one thing: "how many times does the divisor fit in this number?" — that digit goes on top, the product below, subtract and bring down the next digit.'),
+      easy: tx(en, 'उत्तर तपासा: भाजक × भागाकार + बाकी = भाज्य आला तर □ चा अंक बरोबर.', 'Check: divisor × quotient + remainder = dividend means the □ digit is right.'),
+      trap: tx(en, 'बाकी भाजकापेक्षा मोठी राहिली तर तो अंक चुकलेला आहे — एक जास्त घ्या.', 'If a remainder is bigger than the divisor, that digit is wrong — take one more.'),
+      tip: tx(en, '□ ज्या ओळीत आहे फक्त तीच पायरी करा — पूर्ण भागाकाराची गरज नसते.', 'Work only the step where □ is — you rarely need the whole division.'),
+    }),
+    colPuzzle: (q, en) => ({
+      idea: tx(en, 'बेरीज-वजाबाकीची मांडणी स्तंभांनी चालते: प्रत्येक स्तंभात एककापासून सुरुवात, आणि 10 झाले की 1 हातचा पुढच्या स्तंभात.', 'Column sums work column by column: start at the ones, and when a column makes 10 or more, carry 1 to the next.'),
+      easy: tx(en, 'पर्यायातील अंक जागी ठेवून बेरीज करून पाहा — दोन पर्यायांत उत्तर मिळतं.', 'Put an option\'s digits in and add — you find it within two tries.'),
+      trap: tx(en, 'हातचा विसरणे: त्यामुळे □ चा अंक 1 ने चुकतो, आणि तो चुकीचा अंक पर्यायात असतो.', 'Forgetting the carry: the □ digit comes out 1 wrong, and that wrong digit is in the options.'),
+      tip: tx(en, 'ज्या स्तंभात एकच अनोळखी अंक आहे, तिथून सुरुवात करा.', 'Start with the column that has only one unknown.'),
+    }),
+    sqStory: (q, en) => ({
+      idea: tx(en, '"जितके मित्र, तितकी पेनं प्रत्येकाला" म्हणजे संख्या × तीच संख्या = वर्गसंख्या. रांगा जितक्या, तितकी मुलं प्रत्येक रांगेत — तोही चौरस.', '"As many pens each as there are friends" means a number × itself = a square number. As many rows as children in each row — also a square.'),
+      easy: tx(en, 'पर्यायांत फक्त वर्गसंख्या शोधा: 1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144.', 'Just find the square number in the options: 1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144.'),
+      trap: tx(en, 'जवळच्या संख्या (80, 82, 90) वर्गसंख्येसारख्या वाटतात — पाढ्यात आहेत का ते तपासा.', 'Nearby numbers (80, 82, 90) look like squares — check them in the tables.'),
+      tip: tx(en, '1 ते 12 चे वर्ग पाठ असले की हा प्रश्न 3 सेकंदांत.', 'Know the squares of 1 to 12 and this takes 3 seconds.'),
+    }),
+    opErr: (q, en) => ({
+      idea: tx(en, 'चुकीची क्रिया केली तर उत्तर किती ने चुकलं ते शोधायचं. बरोबर आणि चुकीचं — दोन्ही उत्तरं काढा आणि फरक घ्या.', 'A wrong operation was done; find by how much the answer is off. Work out both the right and the wrong answer and take the difference.'),
+      easy: tx(en, 'गुणाकारात लहान मार्ग: फरक = संख्या × (दोन गुणकांचा फरक). उदा. 31 × 83 आणि 31 × 38 → 31 × 45.', 'Shortcut for multiplication: difference = number × (difference of the two multipliers). E.g. 31 × 83 and 31 × 38 → 31 × 45.'),
+      trap: tx(en, 'फक्त चुकीचं उत्तर निवडणे, किंवा फक्त दोन गुणकांचा फरक (उदा. 45) निवडणे — दोन्ही पर्यायात असतात.', 'Choosing only the wrong answer, or only the difference of the multipliers (e.g. 45) — both are in the options.'),
+      tip: tx(en, 'लहान मार्ग वापरा — एकच गुणाकार.', 'Use the shortcut — one multiplication.'),
+    }),
+    bodmas: (q, en) => ({
+      idea: tx(en, 'सगळ्यांनी एकाच क्रमाने सोडवलं तर सगळ्यांना एकच उत्तर येतं. म्हणून नियम: आधी कंस, मग भागाकार-गुणाकार (डावीकडून), मग बेरीज-वजाबाकी (डावीकडून).', 'If everyone solves in the same order, everyone gets the same answer. So the rule: brackets first, then ÷ and × (left to right), then + and − (left to right).'),
+      easy: tx(en, 'गुणाकार/भागाकाराच्या भागांभोवती मनात कंस काढा, मग राहिलेली बेरीज-वजाबाकी.', 'Draw imaginary brackets around the × and ÷ parts, then do the + and −.'),
+      trap: tx(en, 'डावीकडून सरळ सोडवणे (27 − 6 = 21, मग × 2) — हे उत्तर पर्यायात दिलेलं असतं.', 'Solving straight from the left (27 − 6 = 21, then × 2) — that answer is in the options.'),
+      tip: tx(en, 'आधी × ÷ च्या खाली रेघ ओढा, ते भाग आधी.', 'Underline the × and ÷ parts first and do them first.'),
+    }),
+    missing: (q, en) => ({
+      idea: tx(en, 'बेरीज म्हणजे दोन भाग मिळून पूर्ण. एक भाग हरवला तर: पूर्ण − दिलेला भाग = हरवलेला भाग.', 'A sum is two parts making a whole. If one part is missing: whole − given part = missing part.'),
+      easy: tx(en, 'एकक अंक आधी तपासा: पर्यायांतील फक्त एकाचा एकक अंक बरोबर बसतो.', 'Check the ones digit first: only one option has the right ones digit.'),
+      trap: tx(en, 'वजाबाकीत "हातचा" (उसने) विसरणे — उत्तर 100 किंवा 1000 ने चुकतं.', 'Forgetting to borrow in subtraction — the answer is off by 100 or 1000.'),
+      tip: tx(en, 'उत्तर मिळाल्यावर ते परत मिळवून तपासा.', 'Add the answer back to check.'),
+    }),
+    divRem: (q, en) => ({
+      idea: tx(en, '17 लाडू 5 जणांत वाटले: प्रत्येकाला 3 (भागाकार), 2 उरले (बाकी). म्हणजे 17 = 5 × 3 + 2 — भाज्य = भाजक × भागाकार + बाकी.', 'Share 17 sweets among 5: each gets 3 (quotient), 2 are left (remainder). So 17 = 5 × 3 + 2 — dividend = divisor × quotient + remainder.'),
+      easy: tx(en, 'नियम उलटा वापरा: भाजक = (भाज्य − बाकी) ÷ भागाकार.', 'Use the rule backwards: divisor = (dividend − remainder) ÷ quotient.'),
+      trap: tx(en, 'बाकी मिळवायला विसरणे — उत्तर बाकीइतकं कमी येतं, आणि तेही पर्यायात असतं.', 'Forgetting to add the remainder — the answer is short by the remainder, and that is in the options.'),
+      tip: tx(en, 'बाकी नेहमी भाजकापेक्षा लहान — याने चुकीचे पर्याय पटकन बाद.', 'The remainder is always smaller than the divisor — this rules out wrong options fast.'),
+    }),
+    crypt: (q, en) => ({
+      idea: tx(en, '★ सगळीकडे एकच अंक आहे. म्हणून एकक स्थानाचा गुणाकार पाहिला तरी ★ बहुतेक कळतो.', '★ is the same digit everywhere. So the ones place alone usually tells you ★.'),
+      easy: tx(en, 'पर्याय एक-एक ठेवून पाहा: फक्त एकच पर्याय संपूर्ण गुणाकार बरोबर करतो.', 'Try the options one by one: only one makes the whole product right.'),
+      trap: tx(en, 'फक्त एकक स्थान जुळलं म्हणून उत्तर ठरवणे — पूर्ण गुणाकार तपासा.', 'Deciding just because the ones digit matched — check the full product.'),
+      tip: tx(en, 'पर्याय ठेवून पूर्ण गुणाकार करा — 15 सेकंद.', 'Put in an option and do the whole product — 15 seconds.'),
+    }),
+    stmt: (q, en) => ({
+      idea: tx(en, 'एखादं विधान खरं आहे का हे तपासण्याचा सोपा मार्ग: त्यावर एक छोटं उदाहरण लावा. एक जरी उदाहरण विरुद्ध गेलं तरी विधान चूक.', 'The easy way to test a statement: try one small example. If even one example goes against it, the statement is wrong.'),
+      easy: tx(en, 'प्रत्येक विधानातला मुख्य शब्द पकडा (मूळ संख्या, काटकोन, नफा) आणि त्याची व्याख्या मनात आठवा.', 'Catch the key word in each statement (prime, right angle, profit) and recall its definition.'),
+      trap: tx(en, '"योग्य" आणि "अयोग्य" विधान — प्रश्न नक्की कोणतं विचारतो ते आधी पाहा.', '"Correct" or "incorrect" statement — first see which one the question asks for.'),
+      tip: tx(en, 'विधानात "नेहमी", "कोणत्याही", "फक्त" असे शब्द असतील तर ते जास्त तपासा.', 'Words like "always", "any", "only" in a statement need the most checking.'),
+    }),
+    unitDigit: (q, en) => ({
+      idea: tx(en, 'गुणाकाराचा एकक अंक फक्त दोन्ही संख्यांच्या एकक अंकांवर ठरतो. 23 × 47 चा एकक अंक = 3 × 7 = 21 चा 1.', 'The ones digit of a product depends only on the ones digits of the two numbers. 23 × 47 ends like 3 × 7 = 21, i.e. 1.'),
+      easy: tx(en, 'पूर्ण गुणाकार करू नका — फक्त एकक अंक गुणा.', 'Do not do the whole product — multiply only the ones digits.'),
+      trap: tx(en, 'पूर्ण गुणाकार करताना वेळ जातो आणि चूकही होते.', 'Doing the full product wastes time and invites mistakes.'),
+      tip: tx(en, '0, 1, 5, 6 ने संपणाऱ्या संख्यांचे गुणाकार नेहमी त्याच अंकाने संपतात (5 × 5 = 25, 6 × 6 = 36).', 'Numbers ending in 0, 1, 5, 6 multiplied by themselves end in the same digit (5 × 5 = 25, 6 × 6 = 36).'),
+    }),
+    letterCrypt: (q, en) => ({
+      idea: tx(en, 'प्रत्येक अक्षर म्हणजे एक लपलेला अंक, आणि वेगळी अक्षरं म्हणजे वेगळे अंक. बेरजेत उत्तरात एक अंक वाढला असेल तर तो सुरुवातीचा अंक हातचा — तो 1 च असतो.', 'Each letter hides a digit, and different letters are different digits. If the answer has one more digit, that first digit is a carry — it is 1.'),
+      easy: tx(en, 'आधी सर्वांत डावीकडचा अंक (हातचा = 1) ठरवा, मग एकक स्तंभ.', 'Fix the leftmost digit first (the carry = 1), then the ones column.'),
+      trap: tx(en, 'दोन वेगळ्या अक्षरांना एकच अंक देणे — नियमात ते चालत नाही.', 'Giving two different letters the same digit — not allowed.'),
+      tip: tx(en, 'उत्तर मिळालं की अक्षरांच्या जागी अंक ठेवून बेरीज तपासा.', 'Once found, put the digits in place of the letters and check the sum.'),
+    }),
+  });
+
+  // ───────── अपूर्णांक 1 (fracPair) व अपूर्णांक 2 ─────────
+  const { gcd, lcm, red, fs } = E.teachKit;
+  E.teachAdd({
+    fracPair: (q, en) => ({
+      idea: tx(en, 'अपूर्णांक = समान भागांपैकी घेतलेले भाग. सम-छेद म्हणजे खालचे आकडे सारखे (भाग सारख्या आकाराचे); सम-अंश म्हणजे वरचे सारखे (घेतलेले तुकडे तितकेच). दीड = 1½ = 3/2, अडीच = 2½ = 5/2.', 'A fraction = parts taken out of equal parts. Like fractions have the same bottom number (same-size parts); same numerator means the same number of pieces taken. 1½ = 3/2, 2½ = 5/2.'),
+      easy: tx(en, '1 पेक्षा लहान अपूर्णांक म्हणजे अंश छेदापेक्षा लहान. आकृती पाहताना आधी एकूण समान भाग मोजा, मग रंगवलेले.', 'A fraction less than 1 has a numerator smaller than the denominator. In a picture, count all equal parts first, then the shaded ones.'),
+      trap: tx(en, 'भाग समान नसतील तर तो अपूर्णांक नाही — असमान तुकड्यांची आकृती पर्यायात असते.', 'If the parts are not equal it is not a fraction — a picture with unequal pieces is in the options.'),
+      tip: tx(en, 'प्रश्नातला शब्द पकडा: सम-छेद, सम-अंश, 1 पेक्षा लहान, दीड/अडीच.', 'Catch the key word: like denominators, same numerators, less than 1, 1½/2½.'),
+    }),
+    fracAdd: (q, en) => {
+      const terms = [...String(q.question).matchAll(/([+−-])?\s*(\d+)\/(\d+)/g)].map(m => ({ s: m[1] === '−' || m[1] === '-' ? -1 : 1, f: [+m[2], +m[3]] }));
+      if (terms.length < 2) return null;
+      const L = terms.reduce((a, t) => lcm(a, t.f[1]), 1), parts = terms.map(t => t.f[0] * L / t.f[1]), tot = terms.reduce((a, t, i) => a + t.s * parts[i], 0), r = red([tot, L]);
+      return {
+        idea: tx(en, 'वेगवेगळ्या आकाराचे तुकडे थेट मिळवता येत नाहीत — अर्धी भाकरी आणि पाव भाकरी. आधी सगळे तुकडे एकाच आकाराचे करा (छेद सारखे), मग मोजा.', 'Pieces of different sizes cannot be added directly — half a bread and a quarter. First make all pieces the same size (same denominator), then count.'),
+        steps: [
+          tx(en, `छेद ${terms.map(t => t.f[1]).join(', ')} यांचा ल.सा.वि. = ${L}.`, `The LCM of ${terms.map(t => t.f[1]).join(', ')} is ${L}.`),
+          terms.map((t, i) => `${fs(t.f)} = ${parts[i]}/${L}`).join(',  '),
+          tx(en, `अंश: ${terms.map((t, i) => (i ? (t.s < 0 ? '− ' : '+ ') : '') + parts[i]).join(' ')} = ${tot}  →  ${tot}/${L}${fs(r) !== `${tot}/${L}` ? ` = ${fs(r)}` : ''}.`, `Numerators: ${terms.map((t, i) => (i ? (t.s < 0 ? '− ' : '+ ') : '') + parts[i]).join(' ')} = ${tot}  →  ${tot}/${L}${fs(r) !== `${tot}/${L}` ? ` = ${fs(r)}` : ''}.`),
+        ],
+        easy: tx(en, 'अंदाज करा: प्रत्येक अपूर्णांक ½ किंवा 1 च्या किती जवळ आहे ते पाहून बेरीज अंदाजे काढा — दूरचे पर्याय लगेच बाद.', 'Estimate: see how close each fraction is to ½ or 1 and add roughly — far-off options drop out at once.'),
+        trap: tx(en, 'अंश-अंश आणि छेद-छेद मिळवणे (1/2 + 1/3 = 2/5) — ही सर्वांत मोठी चूक.', 'Adding tops and bottoms (1/2 + 1/3 = 2/5) — the biggest mistake.'),
+        tip: tx(en, 'छेदांचा ल.सा.वि. लवकर काढा; उत्तर संक्षिप्त रूपात आहे का ते पाहा.', 'Find the LCM of the denominators quickly; check if the answer is in simplest form.'),
+      };
+    },
+    fracMissing: (q, en) => ({
+      idea: tx(en, 'गाळलेला अंश शोधायला दोन्ही बाजू एकाच छेदात आणा — मग फक्त अंशांची बेरीज-वजाबाकी उरते.', 'To find a missing numerator, bring both sides to the same denominator — then only the numerators remain to add or subtract.'),
+      easy: tx(en, 'पर्याय □ मध्ये ठेवून बेरीज करून पाहा.', 'Put an option in □ and add to check.'),
+      trap: tx(en, 'छेद सारखे न करता अंशांची वजाबाकी करणे.', 'Subtracting numerators without making the denominators equal.'),
+      tip: tx(en, 'उत्तर दिलेल्या छेदातच (उदा. 30) सगळं बदला.', 'Change everything into the given answer\'s denominator (e.g. 30).'),
+    }),
+    fracOf: (q, en) => ({
+      idea: tx(en, '36 ची 1/3 पट म्हणजे 36 चे 3 समान भाग केले आणि त्यातला 1 घेतला. आधी भागा (छेद), मग गुणा (अंश).', '1/3 of 36 means cut 36 into 3 equal parts and take 1. Divide first (denominator), then multiply (numerator).'),
+      easy: tx(en, '"चे" म्हणजे गुणाकार: 2/3 चे 36 = 36 ÷ 3 × 2.', '"Of" means multiply: 2/3 of 36 = 36 ÷ 3 × 2.'),
+      trap: tx(en, 'आधी अंशाने गुणून मोठा आकडा होतो आणि भागाकार चुकतो — आधी भागा.', 'Multiplying by the numerator first makes big numbers and errors — divide first.'),
+      tip: tx(en, 'आधी छेदाने भागा — आकडे लहान राहतात.', 'Divide by the denominator first — the numbers stay small.'),
+    }),
+    fracTimes: (q, en) => ({
+      idea: tx(en, '5 मध्ये 1/2 किती वेळा मावतो? प्रत्येक पूर्णात 2 अर्धे, म्हणजे 5 मध्ये 10 अर्धे. पण एक अर्धा आधीच घेतलेला आहे.', 'How many halves fit in 5? Each whole has 2 halves, so 5 has 10 halves. But one half is already there.'),
+      easy: tx(en, 'बेरीज ÷ अपूर्णांक = एकूण वेळा; "आणखी किती वेळा" विचारलं तर 1 वजा.', 'Sum ÷ fraction = total times; for "how many more times", subtract 1.'),
+      trap: tx(en, '1 वजा करायला विसरणे — ते चुकीचं उत्तर (एकूण वेळा) पर्यायात असतं.', 'Forgetting to subtract 1 — that wrong answer (the total) is in the options.'),
+      tip: tx(en, 'प्रश्नात "या अपूर्णांकात" शब्द दिसला की 1 वजा करा.', 'When it says "added to this fraction", subtract 1.'),
+    }),
+    fracStory: (q, en) => ({
+      idea: tx(en, 'शाब्दिक उदाहरणात आधी चित्र डोळ्यासमोर आणा: किती होतं, किती गेलं, किती उरलं. दीड = 1.5, अडीच = 2.5, पाव = 0.25.', 'In a word problem, first picture it: how much there was, how much went, how much is left. 1½ = 1.5, 2½ = 2.5, a quarter = 0.25.'),
+      easy: tx(en, 'अपूर्णांक दशांशात बदला (½ = 0.5, ¼ = 0.25) — बेरीज-वजाबाकी सोपी होते.', 'Turn fractions into decimals (½ = 0.5, ¼ = 0.25) — adding and subtracting gets easy.'),
+      trap: tx(en, '"प्रत्येकी" शब्द दुर्लक्षित करणे — दोघींसाठी दोनदा मोजायचं असतं.', 'Ignoring the word "each" — for two people it must be counted twice.'),
+      tip: tx(en, 'प्रश्नातील संख्या आणि "प्रत्येकी", "उरले" असे शब्द अधोरेखित करा.', 'Underline the numbers and words like "each" and "left".'),
+    }),
+
+    // ───────── दशांश अपूर्णांक ─────────
+    decCompare: (q, en) => ({
+      idea: tx(en, 'दशांश म्हणजे पैसे: 0.5 रुपया = 50 पैसे, 0.05 रुपया = 5 पैसे. 0.5 हा 0.25 पेक्षा मोठा, कारण 50 पैसे > 25 पैसे.', 'Decimals are like money: ₹0.5 = 50 paise, ₹0.05 = 5 paise. 0.5 is bigger than 0.25 because 50 paise > 25 paise.'),
+      easy: tx(en, 'सगळ्यांना शेवटी 0 जोडून दशांश स्थळे सारखी करा (0.5 = 0.500), मग पूर्ण संख्यांसारखी तुलना.', 'Add zeros at the end to make the decimal places equal (0.5 = 0.500), then compare like whole numbers.'),
+      trap: tx(en, 'जास्त अंक म्हणजे मोठी संख्या असं समजणे: 0.16 हा 0.5 पेक्षा लहान आहे.', 'Thinking more digits means bigger: 0.16 is smaller than 0.5.'),
+      tip: tx(en, 'दशांशानंतरचा पहिला अंक आधी पाहा — बहुतेक तिथेच उत्तर.', 'Look at the first digit after the point first — usually that decides.'),
+    }),
+    decOrder: (q, en) => ({
+      idea: tx(en, 'क्रम लावताना आधी पूर्णांक भाग, तो सारखा असेल तर दशांशानंतरचे अंक डावीकडून.', 'To order, look at the whole part first; if equal, the digits after the point from the left.'),
+      easy: tx(en, 'फक्त सर्वांत मोठी आणि सर्वांत लहान शोधा — प्रश्न पहिली व शेवटची विचारतो.', 'Find only the biggest and smallest — the question asks about the first and last.'),
+      trap: tx(en, 'दशांश बिंदू एकाखाली एक न ठेवता वजाबाकी करणे.', 'Subtracting without lining up the decimal points.'),
+      tip: tx(en, 'वजाबाकी करताना बिंदू एकाखाली एक.', 'Line up the points when subtracting.'),
+    }),
+    decExpand: (q, en) => ({
+      idea: tx(en, 'दशांश बिंदू मध्ये उभा आहे: डावीकडे एकक, दशक; उजवीकडे दशांश (1/10), शतांश (1/100). जसे रुपये आणि पैसे.', 'The decimal point stands in the middle: to its left ones, tens; to its right tenths (1/10), hundredths (1/100). Like rupees and paise.'),
+      easy: tx(en, 'स्थानांची नावे काढा: दशक | एकक . दशांश | शतांश — आणि अंक भरा, रिकाम्या जागी 0.', 'Draw the places: tens | ones . tenths | hundredths — fill the digits, 0 in empty places.'),
+      trap: tx(en, 'दशांश आणि दशक गोंधळणे (नावं सारखी वाटतात) — दशांश बिंदूनंतर, दशक बिंदूआधी.', 'Mixing up tenths and tens (the names sound alike) — tenths after the point, tens before it.'),
+      tip: tx(en, 'आधी बिंदू ठेवा, मग दोन्ही बाजू भरा.', 'Put the point first, then fill both sides.'),
+    }),
+    decAddSub: (q, en) => ({
+      idea: tx(en, 'दशांशांची बेरीज-वजाबाकी पैशांसारखीच: रुपयाखाली रुपया, पैशाखाली पैसा. म्हणून बिंदू एकाखाली एक.', 'Adding decimals is like money: rupees under rupees, paise under paise. So the points go one under the other.'),
+      easy: tx(en, 'रिकाम्या जागी 0 लावून सगळ्यांना सारखी दशांश स्थळे द्या, मग पूर्ण संख्यांसारखी क्रिया.', 'Fill empty places with 0 to give equal decimal places, then work like whole numbers.'),
+      trap: tx(en, 'संख्या उजवीकडून जुळवणे (बिंदूप्रमाणे नाही) — उत्तर 10 पटीने चुकतं.', 'Aligning numbers from the right instead of by the point — the answer is off by 10 times.'),
+      tip: tx(en, 'उत्तरातही तितकीच दशांश स्थळे आहेत का ते पाहा.', 'Check the answer has the same number of decimal places.'),
+    }),
+    rupee: (q, en) => ({
+      idea: tx(en, '100 पैसे = 1 रुपया. म्हणून पैसे लिहायला दशांशानंतर दोन जागा: 5 पैसे = 0.05, 50 पैसे = 0.50.', '100 paise = 1 rupee. So paise take two places after the point: 5 paise = 0.05, 50 paise = 0.50.'),
+      easy: tx(en, 'पैसे नेहमी दोन अंकी लिहा (5 → 05), मग रुपयांनंतर बिंदू लावून जोडा.', 'Always write paise as two digits (5 → 05), then join after the rupees with a point.'),
+      trap: tx(en, '₹11.5 म्हणजे 11 रुपये 50 पैसे, 5 पैसे नाही — हा पर्याय मुद्दाम असतो.', '₹11.5 means 11 rupees 50 paise, not 5 paise — that option is a trap.'),
+      tip: tx(en, 'पैशांचे दोन अंक — लक्षात ठेवा.', 'Two digits for paise — remember.'),
+    }),
+
+    // ───────── मापन ─────────
+    count: (q, en) => ({
+      idea: tx(en, 'मोजण्याची मोठी एककं: 1 डझन = 12, 1 ग्रोस = 12 डझन = 144, 1 दस्ता = 24 कागद, 1 रीम = 20 दस्ते = 480.', 'Big counting units: 1 dozen = 12, 1 gross = 12 dozen = 144, 1 quire = 24 sheets, 1 ream = 20 quires = 480.'),
+      easy: tx(en, 'सगळं आधी सुट्ट्या नगांत बदला, क्रिया करा, मग हवं ते एकक.', 'Turn everything into single pieces first, work, then change to the unit asked.'),
+      trap: tx(en, 'उत्तर डझनात विचारलं असताना नगांत देणे — तो आकडा पर्यायात असतो.', 'Giving the answer in pieces when dozens are asked — that number is in the options.'),
+      tip: tx(en, '12, 144, 24, 480 हे चार आकडे पाठ करा.', 'Learn four numbers: 12, 144, 24, 480.'),
+    }),
+    measure: (q, en) => ({
+      idea: tx(en, 'किलो म्हणजे 1000: 1 कि.ग्रॅ. = 1000 ग्रॅ., 1 लीटर = 1000 मिली, 1 किमी = 1000 मी. लहान आणि मोठं एकक एकत्र असेल तर हातचा 1000 चा.', 'Kilo means 1000: 1 kg = 1000 g, 1 litre = 1000 ml, 1 km = 1000 m. With big and small units together, the carry is 1000.'),
+      easy: tx(en, 'सगळं लहान एककात बदला (मिली, ग्रॅ.), क्रिया करा, मग 1000 ने भागून परत मोठ्या एककात.', 'Change all to the small unit (ml, g), work, then divide by 1000 to go back.'),
+      trap: tx(en, 'मिली 1000 पेक्षा जास्त झाले तरी लीटर न वाढवणे.', 'Not raising the litres when the ml go past 1000.'),
+      tip: tx(en, 'एककं वेगळी असतील तर आधी एकच एकक.', 'Different units? Make them one unit first.'),
+    }),
+    unitMul: (q, en) => ({
+      idea: tx(en, '5 लीटर तेल 100 मिलीच्या बाटल्यांत भरायचं: आधी दोन्ही एकाच एककात आणा (5 लीटर = 5000 मिली), मग भागा.', 'Fill 5 litres into 100 ml bottles: first bring both to one unit (5 litres = 5000 ml), then divide.'),
+      easy: tx(en, '1 लीटरमध्ये 100 मिलीच्या 10 बाटल्या — मग 5 लीटरमध्ये 50.', '1 litre holds 10 bottles of 100 ml — so 5 litres hold 50.'),
+      trap: tx(en, 'एकक न बदलता 5 ÷ 100 असं करणे.', 'Doing 5 ÷ 100 without changing the unit.'),
+      tip: tx(en, '1 मोठ्या एककात किती लहान मावतात ते आधी पाहा.', 'First see how many small ones fit in 1 big unit.'),
+    }),
+    prefix: (q, en) => ({
+      idea: tx(en, 'किलो-हेक्टो-डेका-मूळ एकक-डेसि-सेंटि-मिलि ही शिडी आहे: एक पायरी उतरलं की 10 पट. मीटर, ग्रॅम, लीटर सगळ्यांना हीच शिडी.', 'Kilo-hecto-deca-base-deci-centi-milli is a ladder: each step down is 10 times. Metre, gram and litre all use this ladder.'),
+      easy: tx(en, 'दोन एककांमध्ये किती पायऱ्या ते मोजा: 2 पायऱ्या = 100, 3 = 1000.', 'Count the steps between two units: 2 steps = 100, 3 = 1000.'),
+      trap: tx(en, 'डेका (10 पट मोठा) आणि डेसि (10 पट लहान) — नावं सारखी, अर्थ उलट.', 'Deca (10 times bigger) and deci (10 times smaller) — similar names, opposite meaning.'),
+      tip: tx(en, '"किंग हेन्री डाइड …" सारखी आपली ओळ बनवा: कि-हे-डे-मू-डे-से-मि.', 'Make your own line to remember: ki-he-de-base-de-ce-mi.'),
+    }),
+    thick: (q, en) => ({
+      idea: tx(en, 'गठ्ठ्याची उंची = वस्तूंची संख्या × एकाची जाडी. जसे वह्या एकावर एक ठेवल्या.', 'A stack\'s height = number of items × thickness of one. Like notebooks piled up.'),
+      easy: tx(en, 'डझन असतील तर आधी नग (× 12); उत्तर सेमीत हवं असेल तर शेवटी 10 ने भागा.', 'Dozens? Turn into pieces first (× 12); if cm are asked, divide by 10 at the end.'),
+      trap: tx(en, 'मिमी आणि सेमी गोंधळणे — 720 मिमी = 72 सेमी.', 'Mixing mm and cm — 720 mm = 72 cm.'),
+      tip: tx(en, 'उत्तराचं एकक आधी पाहा.', 'Check the unit of the answer first.'),
+    }),
+    convert: (q, en) => ({
+      idea: tx(en, 'एकक बदलणं म्हणजे तेच अंतर/वजन वेगळ्या मापाने सांगणं: 1 मी = 100 सेमी, 1 सेमी = 10 मिमी. पाव = 1/4, अर्धा = 1/2, दीड = 1½.', 'Changing units is saying the same length/weight with a different measure: 1 m = 100 cm, 1 cm = 10 mm. Quarter = 1/4, half = 1/2, one and a half = 1½.'),
+      easy: tx(en, 'मोठ्यातून लहान एककात जाताना गुणा, लहानातून मोठ्यात जाताना भागा.', 'Big unit to small: multiply; small to big: divide.'),
+      trap: tx(en, 'गुणाकाराऐवजी भागाकार (किंवा उलट) केल्याने उत्तर 100 पट चुकतं.', 'Dividing instead of multiplying (or the reverse) makes the answer 100 times off.'),
+      tip: tx(en, 'उत्तराचा आकडा मोठा हवा की लहान, ते आधी अंदाजाने ठरवा.', 'Guess first whether the answer should be a bigger or smaller number.'),
+    }),
+    massStory: (q, en) => ({
+      idea: tx(en, 'वजनाच्या शाब्दिक उदाहरणात कि.ग्रॅ. आणि ग्रॅ. मिसळलेले असतात. सगळं ग्रॅममध्ये बदललं की सरळ बेरीज-वजाबाकी होते.', 'Weight word problems mix kg and g. Turn everything into grams and it becomes plain adding and subtracting.'),
+      easy: tx(en, '1 कि.ग्रॅ. 550 ग्रॅ. = 1550 ग्रॅ. — कि.ग्रॅ. च्या आकड्यापुढे ग्रॅम तीन अंकी लिहा.', '1 kg 550 g = 1550 g — write the grams as three digits after the kg number.'),
+      trap: tx(en, '1 कि.ग्रॅ. 50 ग्रॅ. = 1050 ग्रॅ., 150 नाही — शून्य विसरू नका.', '1 kg 50 g = 1050 g, not 150 — do not lose the zero.'),
+      tip: tx(en, 'शेवटी उत्तर परत कि.ग्रॅ.–ग्रॅ. मध्ये पर्यायांसारखं लिहा.', 'Finally write the answer back in kg–g like the options.'),
+    }),
+  });
 })(typeof window !== 'undefined' ? window : globalThis);
