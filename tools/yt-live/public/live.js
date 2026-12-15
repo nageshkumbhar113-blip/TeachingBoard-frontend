@@ -52,7 +52,7 @@
   }
   // what the voice reads: maths signs as words, no TeX / markdown
   function speakable(s) {
-    let t = String(s || '').replace(/\*\*/g, '').replace(/\$+/g, '').replace(/\\frac\{([^}]*)\}\{([^}]*)\}/g, EN ? '$1 by $2' : '$1 बटा $2').replace(/\\times/g, '×').replace(/\\div/g, '÷').replace(/\\[a-z]+/gi, ' ').replace(/[{}]/g, '');
+    let t = String(s || '').replace(/NKs\s*Edu/gi, EN ? 'N K S Education' : 'एन के एस एज्युकेशन').replace(/\*\*/g, '').replace(/\$+/g, '').replace(/\\frac\{([^}]*)\}\{([^}]*)\}/g, EN ? '$1 by $2' : '$1 बटा $2').replace(/\\times/g, '×').replace(/\\div/g, '÷').replace(/\\[a-z]+/gi, ' ').replace(/[{}]/g, '');
     const W = EN ? { '×': ' times ', '÷': ' divided by ', '=': ' equals ', '→': ', then ', '−': ' minus ', '+': ' plus ', '%': ' percent', '₹': ' rupees ', '²': ' squared', '³': ' cubed', '√': ' square root of ', '≠': ' is not ', '>': ' greater than ', '<': ' less than ' }
       : { '×': ' गुणिले ', '÷': ' भागिले ', '=': ' बरोबर ', '→': ', मग ', '−': ' वजा ', '+': ' अधिक ', '%': ' टक्के', '₹': ' रुपये ', '²': ' चा वर्ग', '³': ' चा घन', '√': ' वर्गमूळ ', '≠': ' बरोबर नाही ', '>': ' पेक्षा मोठा ', '<': ' पेक्षा लहान ' };
     t = t.replace(/(\d)\s*-\s*(\d)/g, '$1 − $2').replace(/(\d+)\s*\/\s*(\d+)/g, EN ? '$1 by $2' : '$1 बटा $2');
@@ -90,7 +90,7 @@
   function render(el) { try { window.MATH?.renderElement?.(el); } catch { /* plain text */ } }
   const subjName = s => EN ? (ENGINE.nameEn?.(s) || s) : s;
   function showQuestion(q) {
-    const c = $('card'); c.className = 'panel';
+    const c = $('card'); c.className = 'panel qcard';
     const opts = ['A', 'B', 'C', 'D'].map(k => `<div class="opt" data-k="${k}"><b>${k}</b><span>${q.option_images?.[k] ? `<img src="${esc(q.option_images[k])}" alt="">` : ''}${esc(q.options[k] ?? '')}</span></div>`).join('');
     const long = String(q.question).length > 160;
     c.innerHTML = `<div><span class="subj">${esc(subjName(q.subject))}</span><span class="lesson">${esc(EN ? (ENGINE.nameEn?.(q.lesson) || q.lesson || '') : q.lesson || '')}</span></div>
@@ -98,13 +98,19 @@
       <div class="hint">${T('💬 उत्तर comment मध्ये लिहा — A, B, C किंवा D', '💬 Write your answer in the comments — A, B, C or D')}</div>
       <div class="timer"><i id="tbar"></i><span id="tsec"></span></div>`;
     render(c);
+    // a long question: smaller letters first (not under 30px), then it scrolls slowly while it is read
+    const qt = c.querySelector('.qtext'); let fs = long ? 36 : 44;
+    const over = () => qt.scrollHeight > qt.clientHeight + 2;
+    while (over() && fs > 30) { fs -= 2; qt.style.fontSize = fs + 'px'; }
   }
   async function timer(sec, token) {
     const bar = $('tbar'), lab = $('tsec'), t0 = Date.now();
     while (Date.now() - t0 < sec * 1000) {
       if (run !== token) return;
       const left = sec - (Date.now() - t0) / 1000;
-      if (bar) bar.style.transform = `scaleX(${Math.max(0, left / sec)})`; if (lab) lab.textContent = `⏱ ${Math.ceil(left)}s`;
+      if (bar) bar.style.transform = `scaleX(${Math.max(0, left / sec)})`;
+      const qt = document.querySelector('#card .qtext'), el = (Date.now() - t0) / 1000;
+      if (qt && qt.scrollHeight > qt.clientHeight + 2) qt.scrollTop = (qt.scrollHeight - qt.clientHeight) * Math.min(1, Math.max(0, (el - 4) / (sec * 0.55))); if (lab) lab.textContent = `⏱ ${Math.ceil(left)}s`;
       await sleep(250);
     }
   }

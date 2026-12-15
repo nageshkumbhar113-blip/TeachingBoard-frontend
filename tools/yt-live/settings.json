@@ -6,7 +6,7 @@
  "minutes": 60,
  "count": 20,
  "breakEvery": 5,
- "voiceRate": 0,
+ "voiceRate": 15,
  "offerText": "",
  "schedule": [
   {

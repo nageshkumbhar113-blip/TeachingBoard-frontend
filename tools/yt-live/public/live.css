@@ -20,7 +20,7 @@ body { font-family: 'Noto Sans Devanagari', 'Baloo 2', system-ui, sans-serif; co
 #card { position: absolute; inset: 0; padding: 40px 48px; overflow: hidden; }
 .subj { display: inline-block; background: #eef1ff; color: #3949ab; font-weight: 800; font-size: 26px; padding: 4px 18px; border-radius: 20px; }
 .lesson { color: var(--muted); font-size: 24px; margin-left: 12px; }
-.qtext { font-size: 44px; line-height: 1.45; font-weight: 600; margin: 22px 0 18px; white-space: pre-line; max-height: 380px; overflow: hidden; }
+.qtext { font-size: 44px; line-height: 1.45; font-weight: 600; margin: 22px 0 18px; white-space: pre-line; overflow: hidden; flex: 0 1 auto; min-height: 120px; }
 .qtext.small { font-size: 36px; }
 .qimg { max-height: 300px; max-width: 100%; display: block; margin: 0 0 14px; background: #fff; border-radius: 12px; }
 .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
@@ -88,3 +88,7 @@ body { font-family: 'Noto Sans Devanagari', 'Baloo 2', system-ui, sans-serif; co
 #overlay .bell { display: inline-block; background: #e5262f; padding: 18px 46px; border-radius: 20px; font-size: 56px; font-weight: 800; animation: pulse 1.2s infinite; }
 #overlay ol { font-size: 44px; text-align: left; }
 #overlay .list { font-size: 34px; line-height: 1.6; }
+#card.qcard { display: flex; flex-direction: column; padding-bottom: 130px; }
+#card.qcard > * { flex: none; }
+#card.qcard > .qtext { flex: 0 1 auto; }
+#card.qcard .opts { margin-top: 8px; }
