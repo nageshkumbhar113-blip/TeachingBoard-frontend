@@ -1,0 +1,36 @@
+{
+ "kind": "m7comm",
+ "items": [
+  {
+   "title": "Commission",
+   "goal": "Commission = rate percent of the price",
+   "demo": {
+    "title": "Price of the house",
+    "q": "An agent got 4500 rupees as commission at 3%. What was the value of the deal?",
+    "opts": {
+     "A": "1,35,000",
+     "B": "15,000",
+     "C": "1,50,000",
+     "D": "4,50,000"
+    },
+    "steps": [
+     {
+      "h": "Step 1: What is 1%",
+      "board": [
+       "3% = 4500",
+       "1% = 1500"
+      ]
+     },
+     {
+      "h": "Step 2: 100%",
+      "board": [
+       "1500 × 100 = 1,50,000"
+      ],
+      "again": "The rate means 3 rupees on every 100. Getting 4500 means 1500 lots of 100 rupees."
+     }
+    ],
+    "answer": "So the right answer is C, 1,50,000."
+   }
+  }
+ ]
+}

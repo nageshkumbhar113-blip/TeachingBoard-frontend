@@ -1,0 +1,40 @@
+{
+ "kind": "m7share",
+ "items": [
+  {
+   "title": "Partnership",
+   "goal": "Profit in the ratio of money × months",
+   "demo": {
+    "title": "Sharing the profit",
+    "q": "Amit put in 40,000 rupees for 12 months and Sumit 60,000 rupees for 6 months. The profit at year end is 14,000 rupees. What is Sumit's share?",
+    "opts": {
+     "A": "8000",
+     "B": "6000",
+     "C": "7000",
+     "D": "9000"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Money × months",
+      "board": [
+       "Amit: 40 × 12 = 480",
+       "Sumit: 60 × 6 = 360",
+       "480 : 360 = 4 : 3"
+      ],
+      "again": "More money or more time both raise the share, so multiply them. The zeros are the same for both, so drop them."
+     },
+     {
+      "h": "Step 2: Share",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 332 60\" width=\"332\" height=\"60\"><rect x=\"2\" y=\"4\" width=\"40.857142857142854\" height=\"34\" fill=\"#1c7ed6\" opacity=\"0.85\"/><rect x=\"44.857142857142854\" y=\"4\" width=\"40.857142857142854\" height=\"34\" fill=\"#1c7ed6\" opacity=\"0.85\"/><rect x=\"87.71428571428571\" y=\"4\" width=\"40.857142857142854\" height=\"34\" fill=\"#1c7ed6\" opacity=\"0.85\"/><rect x=\"130.57142857142858\" y=\"4\" width=\"40.857142857142854\" height=\"34\" fill=\"#1c7ed6\" opacity=\"0.85\"/><rect x=\"173.42857142857142\" y=\"4\" width=\"40.857142857142854\" height=\"34\" fill=\"#e8590c\" opacity=\"0.85\"/><rect x=\"216.28571428571428\" y=\"4\" width=\"40.857142857142854\" height=\"34\" fill=\"#e8590c\" opacity=\"0.85\"/><rect x=\"259.14285714285717\" y=\"4\" width=\"40.857142857142854\" height=\"34\" fill=\"#e8590c\" opacity=\"0.85\"/><text x=\"4\" y=\"56\" font-size=\"14\" fill=\"#1c7ed6\">Amit 4</text><text x=\"175.42857142857142\" y=\"56\" font-size=\"14\" fill=\"#e8590c\">Sumit 3</text></svg>",
+      "board": [
+       "14,000 ÷ 7 = 2000",
+       "Sumit = 3 × 2000 = 6000"
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, 6000.",
+    "trap": "Taking only 40 : 60 is wrong; do not forget the months."
+   }
+  }
+ ]
+}

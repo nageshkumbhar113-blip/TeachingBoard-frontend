@@ -1,0 +1,38 @@
+{
+ "kind": "m7mix",
+ "items": [
+  {
+   "title": "Mixtures",
+   "goal": "Find the actual amounts, then percent of the total",
+   "demo": {
+    "title": "Cream in the mix",
+    "q": "40 litres of milk have 10% cream and 60 litres have 15%. Mixed together, what percent is cream?",
+    "opts": {
+     "A": "12.5%",
+     "B": "13%",
+     "C": "25%",
+     "D": "12%"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Actual cream",
+      "board": [
+       "10% of 40 = 4 litres",
+       "15% of 60 = 9 litres"
+      ]
+     },
+     {
+      "h": "Step 2: In the total",
+      "board": [
+       "13 litres cream in 100 litres",
+       "13%"
+      ],
+      "again": "The bigger quantity pulls more, so it is not the plain average 12.5."
+     }
+    ],
+    "answer": "So the right answer is B, 13%.",
+    "trap": "Do not take 10 + 15 = 25 or the plain average 12.5."
+   }
+  }
+ ]
+}

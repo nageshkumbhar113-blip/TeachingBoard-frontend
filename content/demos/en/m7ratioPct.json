@@ -1,0 +1,37 @@
+{
+ "kind": "m7ratioPct",
+ "items": [
+  {
+   "title": "Percent from a ratio",
+   "goal": "x as a percent of y = x/y × 100",
+   "demo": {
+    "title": "x is what percent of y",
+    "q": "If x : y = 7 : 4, x is what percent of y?",
+    "opts": {
+     "A": "57%",
+     "B": "75%",
+     "C": "175%",
+     "D": "70%"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Take y as 100",
+      "board": [
+       "4 → 100",
+       "7 → 7 × 25 = 175"
+      ],
+      "again": "To make 4 into 100 we multiply by 25, so 7 is multiplied by 25 too."
+     },
+     {
+      "h": "Step 2: Percent",
+      "board": [
+       "7/4 × 100 = 175%"
+      ]
+     }
+    ],
+    "answer": "So the right answer is C, 175%.",
+    "trap": "x is bigger, so the answer is above 100. 57% is y as a percent of x."
+   }
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "kind": "m7votes",
+ "items": [
+  {
+   "title": "Election: percent of votes",
+   "goal": "The percent gap = the vote gap",
+   "demo": {
+    "title": "Total votes",
+    "q": "In a two-person election the winner got 62% of the votes and won by 7200 votes. How many votes in all?",
+    "opts": {
+     "A": "30,000",
+     "B": "24,000",
+     "C": "36,000",
+     "D": "72,000"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Both percents",
+      "board": [
+       "loser = 100 − 62 = 38%",
+       "gap = 62 − 38 = 24%"
+      ]
+     },
+     {
+      "h": "Step 2: Total",
+      "board": [
+       "24% = 7200",
+       "1% = 300",
+       "100% = 30,000"
+      ],
+      "again": "The winning margin is the gap between the two, and that gap is 24 percent."
+     }
+    ],
+    "answer": "So the right answer is A, 30,000."
+   }
+  }
+ ]
+}

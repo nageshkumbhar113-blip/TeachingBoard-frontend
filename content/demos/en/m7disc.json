@@ -1,0 +1,38 @@
+{
+ "kind": "m7disc",
+ "items": [
+  {
+   "title": "Discount",
+   "goal": "Price paid = (100 − discount)% of the marked price",
+   "demo": {
+    "title": "Marked price",
+    "q": "After a 20% discount a cycle cost 2400 rupees. What was the marked price?",
+    "opts": {
+     "A": "2880",
+     "B": "3000",
+     "C": "2000",
+     "D": "3200"
+    },
+    "steps": [
+     {
+      "h": "Step 1: What percent was paid",
+      "board": [
+       "100 − 20 = 80%"
+      ]
+     },
+     {
+      "h": "Step 2: Full price",
+      "board": [
+       "80% = 2400",
+       "10% = 300",
+       "100% = 3000"
+      ],
+      "again": "The discount is on the marked price, not the price paid. So do not add 20% of 2400."
+     }
+    ],
+    "answer": "So the right answer is B, 3000.",
+    "trap": "2400 + 480 = 2880 is the trap."
+   }
+  }
+ ]
+}

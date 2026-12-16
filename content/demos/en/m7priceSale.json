@@ -1,0 +1,38 @@
+{
+ "kind": "m7priceSale",
+ "items": [
+  {
+   "title": "Price up, sales down",
+   "goal": "New income = price factor × sales factor",
+   "demo": {
+    "title": "Change in income",
+    "q": "The price of an item rose 25% and its sales fell 20%. What happened to the income?",
+    "opts": {
+     "A": "5% up",
+     "B": "5% down",
+     "C": "no change",
+     "D": "45% up"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Start with 100",
+      "board": [
+       "price 10, sales 10, income 100"
+      ]
+     },
+     {
+      "h": "Step 2: New",
+      "board": [
+       "price 12.5, sales 8",
+       "12.5 × 8 = 100"
+      ],
+      "again": "Income is price times sales. Percents are multiplied, not added and subtracted."
+     }
+    ],
+    "answer": "So the right answer is C, no change.",
+    "trap": "25 − 20 = 5% up is wrong.",
+    "tip": "Formula: a + b + ab/100 = 25 − 20 − 5 = 0."
+   }
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "kind": "m7avgTable",
+ "items": [
+  {
+   "title": "Average from a table",
+   "goal": "Each value × frequency, sum ÷ total frequency",
+   "demo": {
+    "title": "Average mark",
+    "q": "Marks of 10 pupils: 5 marks → 3 pupils, 6 marks → 4, 8 marks → 3. What is the average mark?",
+    "opts": {
+     "A": "6.3",
+     "B": "6.33",
+     "C": "19",
+     "D": "7"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Multiply",
+      "board": [
+       "5 × 3 = 15",
+       "6 × 4 = 24",
+       "8 × 3 = 24",
+       "sum = 63"
+      ],
+      "again": "Three pupils got 5, so 5 is counted three times. That is why we multiply by the frequency."
+     },
+     {
+      "h": "Step 2: Divide",
+      "board": [
+       "63 ÷ 10 = 6.3"
+      ]
+     }
+    ],
+    "answer": "So the right answer is A, 6.3.",
+    "trap": "(5 + 6 + 8) ÷ 3 = 6.33 is wrong; it forgets the frequencies."
+   }
+  }
+ ]
+}

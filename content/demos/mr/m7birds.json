@@ -1,0 +1,38 @@
+{
+ "kind": "m7birds",
+ "items": [
+  {
+   "title": "अपूर्णांक भाग व उरलेले",
+   "goal": "उरलेला अपूर्णांक = दिलेली संख्या",
+   "demo": {
+    "title": "मुली किती",
+    "q": "एका वर्गात 3/7 मुली आहेत आणि 24 मुलगे आहेत. मुली किती?",
+    "opts": {
+     "A": "18",
+     "B": "24",
+     "C": "42",
+     "D": "14"
+    },
+    "steps": [
+     {
+      "h": "पायरी 1: मुलगे कोणता भाग",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 304 54\" width=\"304\" height=\"54\"><rect x=\"2\" y=\"2\" width=\"42.857142857142854\" height=\"50\" fill=\"#f59f00\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"44.857142857142854\" y=\"2\" width=\"42.857142857142854\" height=\"50\" fill=\"#f59f00\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"87.71428571428571\" y=\"2\" width=\"42.857142857142854\" height=\"50\" fill=\"#f59f00\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"130.57142857142856\" y=\"2\" width=\"42.857142857142854\" height=\"50\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"173.42857142857142\" y=\"2\" width=\"42.857142857142854\" height=\"50\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"216.28571428571428\" y=\"2\" width=\"42.857142857142854\" height=\"50\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"259.1428571428571\" y=\"2\" width=\"42.857142857142854\" height=\"50\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/></svg>",
+      "board": [
+       "मुलगे = 1 − 3/7 = 4/7"
+      ],
+      "again": "पट्टीचे 7 भाग. रंगवलेले 3 मुली, कोरे 4 मुलगे."
+     },
+     {
+      "h": "पायरी 2: एक भाग",
+      "board": [
+       "4 भाग = 24, 1 भाग = 6",
+       "मुली = 3 × 6 = 18"
+      ]
+     }
+    ],
+    "answer": "म्हणून बरोबर उत्तर A, 18.",
+    "trap": "24 चे 3/7 घेऊ नका. 24 हे मुलगे आहेत, पूर्ण वर्ग नाही."
+   }
+  }
+ ]
+}

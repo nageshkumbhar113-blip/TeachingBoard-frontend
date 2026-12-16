@@ -1,0 +1,36 @@
+{
+ "kind": "m7boat",
+ "items": [
+  {
+   "title": "Boat and stream",
+   "goal": "Downstream: add; upstream: subtract",
+   "demo": {
+    "title": "Upstream",
+    "q": "A boat goes 12 km an hour in still water and the stream flows at 3 km an hour. How many hours to go 45 km upstream?",
+    "opts": {
+     "A": "3",
+     "B": "5",
+     "C": "4",
+     "D": "3.75"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Speed",
+      "board": [
+       "12 − 3 = 9 km/h"
+      ],
+      "again": "The water pushes back, so the stream speed is taken away."
+     },
+     {
+      "h": "Step 2: Time",
+      "board": [
+       "45 ÷ 9 = 5 hours"
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, 5.",
+    "trap": "45 ÷ 15 = 3 is the downstream time."
+   }
+  }
+ ]
+}

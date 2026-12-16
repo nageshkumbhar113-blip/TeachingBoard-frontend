@@ -1,0 +1,36 @@
+{
+ "kind": "m7pctEq",
+ "items": [
+  {
+   "title": "Percent equation",
+   "goal": "Percent means out of a hundred",
+   "demo": {
+    "title": "Find x",
+    "q": "If 20% of x = 8% of 5000, find x.",
+    "opts": {
+     "A": "2000",
+     "B": "200",
+     "C": "4000",
+     "D": "1000"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Right side",
+      "board": [
+       "8% of 5000 = 400"
+      ]
+     },
+     {
+      "h": "Step 2: x",
+      "board": [
+       "20% of x = 400",
+       "x = 400 × 5 = 2000"
+      ],
+      "again": "20 percent is one fifth. If a fifth is 400, the whole is 5 times."
+     }
+    ],
+    "answer": "So the right answer is A, 2000."
+   }
+  }
+ ]
+}

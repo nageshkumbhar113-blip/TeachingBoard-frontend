@@ -1,0 +1,38 @@
+{
+ "kind": "m7profit",
+ "items": [
+  {
+   "title": "Profit and loss: same selling price",
+   "goal": "Equal percent gain and loss → always a loss of r²/100 percent",
+   "demo": {
+    "title": "The whole deal",
+    "q": "Two items were sold for 2000 rupees each, one at 20% profit and one at 20% loss. What is the overall result?",
+    "opts": {
+     "A": "no profit no loss",
+     "B": "4% loss",
+     "C": "4% profit",
+     "D": "2% loss"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Cost prices",
+      "board": [
+       "2000 ÷ 1.2 = 1666.67",
+       "2000 ÷ 0.8 = 2500",
+       "total cost 4166.67, sale 4000"
+      ],
+      "again": "The loss item cost more, so its 20 percent is bigger than the 20 percent profit on a smaller cost."
+     },
+     {
+      "h": "Step 2: The short rule",
+      "board": [
+       "loss = 20 × 20 ÷ 100 = 4%"
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, a 4% loss.",
+    "trap": "No profit no loss because 20 − 20 = 0 is the trap."
+   }
+  }
+ ]
+}

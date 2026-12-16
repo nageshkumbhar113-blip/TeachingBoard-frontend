@@ -1,0 +1,42 @@
+{
+ "kind": "m7si",
+ "items": [
+  {
+   "title": "Simple interest",
+   "goal": "Interest = principal × rate × years ÷ 100",
+   "demo": {
+    "title": "The amount",
+    "q": "15,000 rupees are kept at 8 percent a year for 3 years. What is the amount after 3 years?",
+    "opts": {
+     "A": "3600",
+     "B": "18,600",
+     "C": "16,200",
+     "D": "19,200"
+    },
+    "steps": [
+     {
+      "h": "Step 1: One year's interest",
+      "board": [
+       "8% of 15,000 = 1200"
+      ]
+     },
+     {
+      "h": "Step 2: 3 years",
+      "board": [
+       "1200 × 3 = 3600"
+      ],
+      "again": "In simple interest each year's interest is the same, as it is always on the first principal."
+     },
+     {
+      "h": "Step 3: Amount",
+      "board": [
+       "amount = 15,000 + 3600 = 18,600"
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, 18,600.",
+    "trap": "3600 is the interest, not the amount."
+   }
+  }
+ ]
+}

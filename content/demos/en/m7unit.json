@@ -1,0 +1,38 @@
+{
+ "kind": "m7unit",
+ "items": [
+  {
+   "title": "Converting units",
+   "goal": "Bring all to one small unit",
+   "demo": {
+    "title": "Adding lengths",
+    "q": "3 m 4 dm 5 cm + 2 m 7 dm 8 cm = how many metres?",
+    "opts": {
+     "A": "6.23 m",
+     "B": "5.123 m",
+     "C": "62.3 m",
+     "D": "6.13 m"
+    },
+    "steps": [
+     {
+      "h": "Step 1: In centimetres",
+      "board": [
+       "1 m = 10 dm = 100 cm",
+       "3 m 4 dm 5 cm = 345 cm",
+       "2 m 7 dm 8 cm = 278 cm"
+      ],
+      "again": "Metre, decimetre, centimetre are like hundreds, tens and ones. So 3, 4, 5 side by side give 345."
+     },
+     {
+      "h": "Step 2: Add and turn to metres",
+      "board": [
+       "345 + 278 = 623 cm",
+       "623 ÷ 100 = 6.23 m"
+      ]
+     }
+    ],
+    "answer": "So the right answer is A, 6.23 metres."
+   }
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "kind": "m7deprec",
+ "items": [
+  {
+   "title": "Depreciation",
+   "goal": "Each year a drop on last year's value",
+   "demo": {
+    "title": "Value after two years",
+    "q": "A 50,000 rupee machine loses value at 10 percent a year. What is it worth after 2 years?",
+    "opts": {
+     "A": "40,000",
+     "B": "40,500",
+     "C": "41,000",
+     "D": "45,000"
+    },
+    "steps": [
+     {
+      "h": "Step 1: First year",
+      "board": [
+       "50,000 − 5000 = 45,000"
+      ]
+     },
+     {
+      "h": "Step 2: Second year",
+      "board": [
+       "45,000 − 4500 = 40,500"
+      ],
+      "again": "Depreciation works like compound interest: the second drop is on the new value 45,000, so 4500, not 5000."
+     }
+    ],
+    "answer": "So the right answer is B, 40,500.",
+    "tip": "The reverse: to get the first price from a used one, divide by 0.9 each year."
+   }
+  }
+ ]
+}

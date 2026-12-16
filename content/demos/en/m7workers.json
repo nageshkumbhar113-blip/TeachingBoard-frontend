@@ -1,0 +1,37 @@
+{
+ "kind": "m7workers",
+ "items": [
+  {
+   "title": "Work and time: workers",
+   "goal": "Workers × days = total work",
+   "demo": {
+    "title": "More workers",
+    "q": "30 workers finish a job in 24 days. How many more workers are needed to finish it in 18 days?",
+    "opts": {
+     "A": "40",
+     "B": "10",
+     "C": "12",
+     "D": "6"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Total work",
+      "board": [
+       "30 × 24 = 720 worker-days"
+      ],
+      "again": "One worker for one day is one unit. 720 such units make the whole job."
+     },
+     {
+      "h": "Step 2: In 18 days",
+      "board": [
+       "720 ÷ 18 = 40 workers",
+       "more = 40 − 30 = 10"
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, 10.",
+    "trap": "40 is the total, not the extra."
+   }
+  }
+ ]
+}

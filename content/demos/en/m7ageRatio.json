@@ -1,0 +1,44 @@
+{
+ "kind": "m7ageRatio",
+ "items": [
+  {
+   "title": "Ratio of ages",
+   "goal": "Sum ÷ total parts = one part",
+   "demo": {
+    "title": "B's age",
+    "q": "The ages of A and B add to 55 years in the ratio 4:7. What will B's age be after 3 years?",
+    "opts": {
+     "A": "35",
+     "B": "38",
+     "C": "23",
+     "D": "41"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Parts",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 332 60\" width=\"332\" height=\"60\"><rect x=\"2\" y=\"4\" width=\"25.272727272727273\" height=\"34\" fill=\"#1c7ed6\" opacity=\"0.85\"/><rect x=\"29.272727272727273\" y=\"4\" width=\"25.272727272727273\" height=\"34\" fill=\"#1c7ed6\" opacity=\"0.85\"/><rect x=\"56.54545454545455\" y=\"4\" width=\"25.272727272727273\" height=\"34\" fill=\"#1c7ed6\" opacity=\"0.85\"/><rect x=\"83.81818181818181\" y=\"4\" width=\"25.272727272727273\" height=\"34\" fill=\"#1c7ed6\" opacity=\"0.85\"/><rect x=\"111.0909090909091\" y=\"4\" width=\"25.272727272727273\" height=\"34\" fill=\"#e8590c\" opacity=\"0.85\"/><rect x=\"138.36363636363637\" y=\"4\" width=\"25.272727272727273\" height=\"34\" fill=\"#e8590c\" opacity=\"0.85\"/><rect x=\"165.63636363636363\" y=\"4\" width=\"25.272727272727273\" height=\"34\" fill=\"#e8590c\" opacity=\"0.85\"/><rect x=\"192.9090909090909\" y=\"4\" width=\"25.272727272727273\" height=\"34\" fill=\"#e8590c\" opacity=\"0.85\"/><rect x=\"220.1818181818182\" y=\"4\" width=\"25.272727272727273\" height=\"34\" fill=\"#e8590c\" opacity=\"0.85\"/><rect x=\"247.45454545454547\" y=\"4\" width=\"25.272727272727273\" height=\"34\" fill=\"#e8590c\" opacity=\"0.85\"/><rect x=\"274.72727272727275\" y=\"4\" width=\"25.272727272727273\" height=\"34\" fill=\"#e8590c\" opacity=\"0.85\"/><text x=\"4\" y=\"56\" font-size=\"14\" fill=\"#1c7ed6\">A 4</text><text x=\"113.0909090909091\" y=\"56\" font-size=\"14\" fill=\"#e8590c\">B 7</text></svg>",
+      "board": [
+       "4 + 7 = 11 parts",
+       "55 ÷ 11 = 5 years a part"
+      ]
+     },
+     {
+      "h": "Step 2: Age today",
+      "board": [
+       "B = 7 × 5 = 35"
+      ]
+     },
+     {
+      "h": "Step 3: After 3 years",
+      "board": [
+       "35 + 3 = 38"
+      ],
+      "again": "The question asks for the age after 3 years, not today, so add 3."
+     }
+    ],
+    "answer": "So the right answer is B, 38.",
+    "trap": "35 is the age today; it is the trap option."
+   }
+  }
+ ]
+}

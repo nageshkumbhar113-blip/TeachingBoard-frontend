@@ -1,0 +1,45 @@
+{
+ "kind": "m7lossTimes",
+ "items": [
+  {
+   "title": "Loss = k times the profit",
+   "goal": "Let the cost price be x",
+   "demo": {
+    "title": "Cost price",
+    "q": "The loss on selling an item for 60 rupees is three times the profit on selling it for 100 rupees. What is the cost price?",
+    "opts": {
+     "A": "80",
+     "B": "90",
+     "C": "85",
+     "D": "95"
+    },
+    "steps": [
+     {
+      "h": "Step 1: The equation",
+      "board": [
+       "loss = x − 60",
+       "profit = 100 − x",
+       "x − 60 = 3(100 − x)"
+      ]
+     },
+     {
+      "h": "Step 2: Solve",
+      "board": [
+       "x − 60 = 300 − 3x",
+       "4x = 360, x = 90"
+      ]
+     },
+     {
+      "h": "Step 3: Check",
+      "board": [
+       "loss 30, profit 10, 30 = 3 × 10 ✓"
+      ],
+      "again": "Once you have the answer, find the loss and profit again and check the condition."
+     }
+    ],
+    "answer": "So the right answer is B, 90.",
+    "tip": "For k times, directly: (k × higher + lower) ÷ (k + 1) = (300 + 60) ÷ 4."
+   }
+  }
+ ]
+}
