@@ -6619,6 +6619,10 @@ SR('sc_eco', 'sspace', [['स्पुटनिक|Sputnik', 'पहिला �
     'पृथ्वी क्षेपणास्त्र अमेरिकेकडून विकत घेतले': 'पृथ्वी क्षेपणास्त्र भारताने DRDO मार्फत स्वतः विकसित केले|India built the Prithvi missile itself through DRDO',
     'क्षेपणास्त्र विकास कार्यक्रमाचे नेतृत्व डॉ. होमी भाभा यांनी केले': 'क्षेपणास्त्र कार्यक्रमाचे नेतृत्व डॉ. ए. पी. जे. अब्दुल कलाम यांनी; डॉ. भाभा अणुकार्यक्रमाचे जनक|Dr A. P. J. Abdul Kalam led the missile programme; Dr Bhabha fathered the nuclear programme',
     // AISSEE सामान्य ज्ञान (a6g_*) — 2026-12-16
+    "आयझॅक न्यूटन यांनी पेशी (सेल) हे नाव दिले": "पेशी (सेल) हे नाव रॉबर्ट हुक यांनी दिले; न्यूटन यांनी गतीचे नियम मांडले|Robert Hooke named the cell; Newton gave the laws of motion",
+    "चार्ल्स डार्विन यांनी आवर्तसारणी तयार केली": "आवर्तसारणी मेंडेलिव्ह यांनी तयार केली; डार्विन यांनी उत्क्रांतीचा सिद्धांत मांडला|Mendeleev made the periodic table; Darwin gave the theory of evolution",
+    "रॉबर्ट हुक यांनी गतीचे नियम मांडले": "गतीचे नियम आयझॅक न्यूटन यांनी मांडले; रॉबर्ट हुक यांनी पेशी (सेल) हे नाव दिले|Isaac Newton gave the laws of motion; Robert Hooke named the cell",
+    "मेंडेलिव्ह यांनी उत्क्रांतीचा सिद्धांत मांडला": "उत्क्रांतीचा सिद्धांत चार्ल्स डार्विन यांनी मांडला; मेंडेलिव्ह यांनी आवर्तसारणी तयार केली|Charles Darwin gave the theory of evolution; Mendeleev made the periodic table",
     "राष्ट्रीय पक्षी पोपट आहे": "राष्ट्रीय पक्षी मोर आहे; पोपट नाही|the national bird is the peacock, not the parrot",
     "राष्ट्रध्वजाची लांबी व रुंदी 2 : 1 या प्रमाणात असते": "राष्ट्रध्वजाची लांबी व रुंदी 3 : 2 या प्रमाणात असते|the flag's length and width are in the ratio 3 : 2",
     "\"वंदे मातरम्\" हे राष्ट्रगीत आहे": "राष्ट्रगीत \"जन गण मन\" आहे; \"वंदे मातरम्\" हे राष्ट्रीय गीत आहे|the national anthem is \"Jana Gana Mana\"; \"Vande Mataram\" is the national song",
