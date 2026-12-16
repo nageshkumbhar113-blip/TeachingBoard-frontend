@@ -7,6 +7,8 @@ export const SITE = 'https://nkseduorbit.in';
 const BRAND = 'NKs EduOrbit';
 // the Android app on Google Play (linked from every page + in the structured data, so Google ties the site to the app)
 export const PLAY = 'https://play.google.com/store/apps/details?id=com.nkseduorbit.student';
+// owner 2026-12-16: only finished courses get a page, so never "लवकरच" — the page sends the family to the app (Play referrer per page)
+const appLink = e => `${PLAY}&referrer=${encodeURIComponent(`utm_source=site&utm_campaign=${e.slug || ''}`)}`;
 const WHATSAPP = '918390484545';
 
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -137,7 +139,7 @@ function promoData(e) {
   const d = {
     name: e.name, benefit: e.benefit || '', cls: e.class_label || '',
     date: nd ? isoDay(nd.date) : '', dateLabel: nd ? nd.label : '',
-    q: mode === 'days' ? null : sample, cta: e.batch ? '▶ आधी Free Test द्या' : '🔔 लवकरच येत आहे',
+    q: mode === 'days' ? null : sample, cta: e.batch ? '▶ आधी Free Test द्या' : '📲 App मध्ये मोफत सराव',
   };
   if (mode === 'days' && !d.date) d.q = sample;   // no date yet → show the question instead
   if (mode === 'question' && !sample) d.q = null;
@@ -174,7 +176,7 @@ export function examPage(e, { preview = false } = {}) {
     <div class="card cta">
       ${nd ? `<div><b>${esc(nd.label)}:</b> ${esc(fmtDate(nd.date))} <span class="days" data-days-to="${isoDay(nd.date)}"></span></div>` : ''}
       ${fl ? `${freeButtons(e, fl, "▶ आधी Free Test द्या")}<span class="note">Login नाही · लगेच Result आणि क्रमांक · प्रत्येक उत्तराची युक्ती</span>`
-           : `<b>हा course लवकरच येत आहे.</b><a class="btn alt" href="${esc(notifyLink(e))}" rel="noopener">🔔 सुरू झाला की WhatsApp वर कळवा</a>`}
+           : `<b>📲 NKs EduOrbit app मध्ये मोफत सराव सुरू करा</b><a class="btn" href="${esc(appLink(e))}" rel="noopener">📲 App डाउनलोड करा — मोफत</a><span class="note">धडानिहाय tests · प्रत्येक उत्तराचे कारण · Digital Teacher</span>`}
     </div>
   </div>
   ${pd ? `<canvas class="promo" width="720" height="720" aria-hidden="true" data-promo="${esc(JSON.stringify(pd))}"></canvas>` : ''}
@@ -218,7 +220,7 @@ function examCard(e) {
   <h3><a href="/exams/${esc(e.slug)}">${esc(e.name)}</a></h3>
   <div class="chips">${e.class_label ? `<span class="chip">🎓 ${esc(e.class_label)}</span>` : ''}${e.benefit ? `<span class="chip gold">🏆 ${esc(e.benefit)}</span>` : ''}</div>
   ${nd ? `<div class="note">${esc(nd.label)}: ${esc(fmtDate(nd.date))} <span class="days" data-days-to="${isoDay(nd.date)}"></span></div>` : ''}
-  <div class="row"><a class="btn alt" href="/exams/${esc(e.slug)}">माहिती</a>${fl ? `<a class="btn" href="${esc(fl)}">▶ Free Test</a>` : '<span class="chip">🔔 लवकरच</span>'}</div>
+  <div class="row"><a class="btn alt" href="/exams/${esc(e.slug)}">माहिती</a>${fl ? `<a class="btn" href="${esc(fl)}">▶ Free Test</a>` : `<a class="btn" href="${esc(appLink(e))}" rel="noopener">📲 App</a>`}</div>
 </article>`;
 }
 const GROUPS = [['school', '🏫 शाळा स्तर (4थी–8वी)'], ['senior', '🎓 11वी–12वी']];
