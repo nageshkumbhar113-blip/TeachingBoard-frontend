@@ -1,0 +1,32 @@
+{
+ "kind": "g2_quadrant",
+ "items": [
+  {
+   "title": "चरण",
+   "goal": "x व y यांची चिन्हे पाहा",
+   "demo": {
+    "title": "(−3, 5) कुठे",
+    "q": "(−3, 5) हा बिंदू कोणत्या चरणात आहे?",
+    "opts": {
+     "A": "पहिल्या",
+     "B": "दुसऱ्या",
+     "C": "तिसऱ्या",
+     "D": "चौथ्या"
+    },
+    "steps": [
+     {
+      "h": "पायरी 1: चिन्हे",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 220 220\" width=\"220\" height=\"220\"><line x1=\"10\" y1=\"110\" x2=\"210\" y2=\"110\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"110\" y1=\"10\" x2=\"110\" y2=\"210\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"150\" y=\"50\" font-size=\"16\" font-weight=\"700\" fill=\"#1c7ed6\">I</text><text x=\"50\" y=\"50\" font-size=\"16\" font-weight=\"700\" fill=\"#e8590c\">II</text><text x=\"50\" y=\"170\" font-size=\"16\" font-weight=\"700\" fill=\"#1c7ed6\">III</text><text x=\"150\" y=\"170\" font-size=\"16\" font-weight=\"700\" fill=\"#1c7ed6\">IV</text><circle cx=\"62\" cy=\"30\" r=\"6\" fill=\"#e8590c\"/><text x=\"68\" y=\"28\" font-size=\"13\" font-weight=\"700\" fill=\"#e8590c\">(−3, 5)</text></svg>",
+      "board": [
+       "x ऋण → डावीकडे, y धन → वर",
+       "डावीकडे वर = दुसरा चरण"
+      ],
+      "again": "चरण घड्याळाच्या उलट मोजतात: उजवीकडे वर पहिला, डावीकडे वर दुसरा, डावीकडे खाली तिसरा, उजवीकडे खाली चौथा."
+     }
+    ],
+    "answer": "म्हणून बरोबर उत्तर B, दुसऱ्या चरणात.",
+    "tip": "(0, 5) सारखे बिंदू कोणत्याही चरणात नसतात, ते अक्षावर असतात."
+   }
+  }
+ ]
+}

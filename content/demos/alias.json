@@ -187,5 +187,6 @@
  "g2_triSides": "ga_tri3",
  "a6_pctMarks": "ga_pctMax",
  "a6_tableSet": "ga_table",
- "g2_chain": "ga_chain"
+ "g2_chain": "ga_chain",
+ "a6_avgSeq": "g2_avgMix"
 }

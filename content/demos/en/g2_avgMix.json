@@ -1,0 +1,31 @@
+{
+ "kind": "g2_avgMix",
+ "items": [
+  {
+   "title": "Average of consecutive numbers",
+   "goal": "Average = the middle number",
+   "demo": {
+    "title": "The largest",
+    "q": "7 consecutive numbers have average 20. What is the largest?",
+    "opts": {
+     "A": "23",
+     "B": "26",
+     "C": "20",
+     "D": "21"
+    },
+    "steps": [
+     {
+      "h": "Step 1: The middle",
+      "board": [
+       "middle = 20",
+       "17, 18, 19, 20, 21, 22, 23"
+      ],
+      "again": "Consecutive numbers balance around the middle, one less and one more, so the average is the middle."
+     }
+    ],
+    "answer": "So the right answer is A, 23.",
+    "tip": "The first n natural numbers average (n + 1) ÷ 2."
+   }
+  }
+ ]
+}
