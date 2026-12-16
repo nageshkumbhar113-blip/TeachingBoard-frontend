@@ -416,15 +416,26 @@ const DT_ENGINE = (() => {
     const les = dt?.lesson || dt?.by?.[key]?.les, sub = dt?.subject || dt?.by?.[key]?.sub;
     return C && les && sub && noteOf(les) ? { sub, les } : null;
   }
+  // 🔒 free days over: no notes, no test, no practice — only the Test Series offer (owner 2026-12-16; महा-Test stays open)
+  async function lockedNow() {
+    const p = await API.getStudentProfile().catch(() => null);
+    if (!isFreeOver(p)) return false;
+    window.dispatchEvent(new Event('teachingboard:locked'));
+    return true;
+  }
   function openNotesAt(dt, key) {
     const p = notesPlace(dt, key); if (!p || !window.DT_NOTES) return false;
+    lockedNow().then(l => { if (!l) openNotesAtNow(dt, key, p); });
+    return true;
+  }
+  function openNotesAtNow(dt, key, p) {
     hush();
     DT_NOTES.open({ exam: C.exam, lang: noteLang(p.les), subject: p.sub, lesson: p.les, title: chName(p.les), focusKey: key, focusName: key ? kindLbl(p.sub, key) : '', keep: true,
       onPractice: k => startPaper(() => makeKind(p.sub, p.les, k || key, 0)), onTest: () => start(p.sub, p.les, 1) });
     return true;
   }
-  function openNotes(sub, les, teach) {
-    if (!window.DT_NOTES) return;
+  async function openNotes(sub, les, teach) {
+    if (!window.DT_NOTES || await lockedNow()) return;
     hush();
     DT_NOTES.open({ exam: C.exam, lang: noteLang(les), subject: sub, lesson: les, title: chName(les), teach: !!teach,
       onPractice: key => (key ? startPaper(() => makeKind(sub, les, key, 0)) : startPaper(() => makeLessonPractice(sub, les))),
@@ -443,6 +454,7 @@ const DT_ENGINE = (() => {
     return false;
   }
   async function start(sub, les, no, level = 0) {
+    if (await lockedNow()) return;
     // the free days are over → the course page (the teacher says why)
     if (await window.APP?.isQuizLocked?.({ source: 'engine', batch: C.batch })) {
       UI.say(T(`${nmC()}तू छान अभ्यास करत आहेस. पुढेही चालू ठेवूया!`, `${NM ? NM + ', y' : 'Y'}ou are studying well. Let's keep going!`));
@@ -570,7 +582,9 @@ const DT_ENGINE = (() => {
   async function afterTest(prof, at, pc, moment) {
     const free = prof?.access_level === 'free';
     if (free) UI.card(`<b>🎯 NKs Edu Test Series</b><small>${T('सगळ्या tests, सराव पेपर, उकली आणि महा-Test — रोज.', 'All tests, practice papers, solutions and the महा-Test — every day.')}</small><div class="dt-row"><button type="button" class="dt-pill dt-go" data-act="buy">💳 ${T('Test Series घ्या', 'Take the Test Series')}</button></div>`);
-    if (!free && pc >= 70 && await rateCard(at.length)) return;
+    // ⭐ owner 2026-12-16: the Play stars matter most — asked in the free days too (a good result, 2 tests), and once
+    // more after paying when not rated yet (rateCard: never again after a tap)
+    if (pc >= 70 && await rateCard(at.length, free, prof)) return;
     const st = streak(at);
     const special = moment || (st === 3 || st === 7 ? 'streak' + st : '');
     if (special) return shareCard(special);
@@ -648,6 +662,7 @@ const DT_ENGINE = (() => {
     return saveQuiz(id, T(`सराव पेपर ${i} (${d}) — ${paperLabel(k)}`, `Practice paper ${i} (${d}) — ${paperLabel(k)}`), T('सराव पेपर', 'Practice papers'), qs, { kind: 'paper', day, i, k });
   }
   async function startPaper(make) {
+    if (await lockedNow()) return;
     if (await window.APP?.isQuizLocked?.({ source: 'engine', batch: C.batch })) {
       UI.say(T('🎁 मोफत दिवस संपले. NKs Edu ची Test Series घेतली की सगळे पेपर उघडतील.', '🎁 Your free days are over. Take the NKs Edu Test Series to open all papers.'));
       return window.APP?.offerSubscribe?.();
@@ -1286,6 +1301,7 @@ Answers at the end.`) };
     const t = tasks.find(x => x.k === k);
     if (alt || k === 'done') return pickSubject();
     if (!t) return;
+    if (k !== 'maha' && await lockedNow()) return;
     if (k === 'maha') return t.ev?.phone ? window.EXAM_SECTION?.openMaha?.() : t.ev ? window.WEEKLY?.start?.(t.ev) : openPlace('maha');
     if (k === 'resume') return UI.open(t.quiz);
     if (k === 'lesson') return t.nl.notes ? openNotes(t.nl.subject, t.nl.lesson, true) : start(t.nl.subject, t.nl.lesson, t.nl.no);
@@ -1337,8 +1353,12 @@ Answers at the end.`) };
   // ── ⭐ rating card (Play Store): after good results, at most once a week, never again after a tap ──
   // asked once (3 tests done, 70%+); not rated → once more after 30 days. Never "give 5 stars" (Play policy);
   // children under 13 cannot write a review → the parents are asked
-  async function rateCard(nTests) {
-    if (nTests < 3 || !(await once(RATE_KEY, 30))) return false;
+  async function rateCard(nTests, free = false, prof = null) {
+    if (nTests < (free ? 2 : 3)) return false;
+    const r = (await DB.getSetting(RATE_KEY, null).catch(() => null)) || {};
+    const paidAsk = !free && !r.done && !r.paid && prof?.access_level !== 'free';   // first good test after paying: once, whatever the 30 days
+    if (paidAsk) await DB.setSetting(RATE_KEY, { ...r, paid: true, at: Date.now() }).catch(() => {});
+    else if (!(await once(RATE_KEY, free ? 2 : 30))) return false;
     UI.say(T(`${nmC()}आज खूप छान गुण! आई-बाबांना दाखव.`, `${nmC()}great marks today! Show your parents.`));
     UI.say(T('आई-बाबांना सांगा: Play Store वर app ला rating द्या.', 'Ask your parents to rate the app on the Play Store.'));
     UI.card(`<b>⭐ ${T('तुम्हाला app कसे वाटले?', 'How do you like the app?')}</b><small>${T('तुम्हाला app कसे वाटले ते Play Store वर लिहा.', 'Write on the Play Store how you like the app.')}</small><div class="dt-row"><button type="button" class="dt-pill dt-go" data-act="rate">⭐ ${T('Rating द्या', 'Rate the app')}</button></div>`);
