@@ -1300,10 +1300,10 @@
     if (v === 0) return G(R, `${kmh} किमी/तास = किती मीटर/सेकंद?`, `${kmh} km/h = how many m/s?`, LNG(`${ms} मी/से`, `${ms} m/s`), [kmh * 18 / 5, ms * 2, kmh / 10, ms + 5].filter(z => cl(z) && z !== ms).map(z => LNG(`${D(z)} मी/से`, `${D(z)} m/s`)),
       [`1 ${LNG('किमी/तास', 'km/h')} = 1000 ${LNG('मी', 'm')} ÷ 3600 ${LNG('से', 's')} = 5/18 ${LNG('मी/से', 'm/s')}`, `${kmh} × 5/18 = ${ms}`, '⚡ किमी/तास → मी/से: × 5/18 · मी/से → किमी/तास: × 18/5|⚡ km/h → m/s: × 5/18 · m/s → km/h: × 18/5']);
     if (v === 1) return G(R, `${ms} मीटर/सेकंद = किती किमी/तास?`, `${ms} m/s = how many km/h?`, KMH(kmh), [ms * 5 / 18, ms * 60, kmh / 2, kmh + 18].filter(z => cl(z) && z !== kmh).map(KMH),
-      [`${ms} × 18/5 = ${kmh}`]);
+      [LNG('का × 18/5? 1 मी/से = 3600 मी प्रति तास = 3.6 किमी/तास = 18/5 किमी/तास', 'Why × 18/5? 1 m/s = 3600 m per hour = 3.6 km/h = 18/5 km/h'), `${ms} × 18/5 = ${kmh}`]);
     const sec = R.pick([10, 15, 20, 30, 36, 45, 60, 90]), m = ms * sec, ve = R.pick([['एक धावपटू', 'a runner'], ['एक मोटारसायकल', 'a motorbike'], ['एक रेल्वेगाडी', 'a train']]);
     return G(R, `${ve[0]} ${KMH(kmh)} वेगाने ${sec} सेकंदांत किती मीटर अंतर कापेल?`, `How many metres will ${ve[1]} at ${KMH(kmh)} cover in ${sec} seconds?`, LNG(`${IN(m)} मी`, `${IN(m)} m`), [kmh * sec, m * 2, m + ms * 5, Math.round(kmh * sec / 60)].filter(z => isN(z) && z !== m).map(z => LNG(`${IN(z)} मी`, `${IN(z)} m`)),
-      [`${kmh} ${LNG('किमी/तास', 'km/h')} × 5/18 = ${ms} ${LNG('मी/से', 'm/s')}`, `${ms} × ${sec} = ${IN(m)} ${LNG('मी', 'm')}`]); }, 1];
+      [LNG('का × 5/18? 1 किमी = 1000 मी, 1 तास = 3600 सेकंद → 1000 ÷ 3600 = 5/18', 'Why × 5/18? 1 km = 1000 m, 1 hour = 3600 s → 1000 ÷ 3600 = 5/18'), `${kmh} ${LNG('किमी/तास', 'km/h')} × 5/18 = ${ms} ${LNG('मी/से', 'm/s')}`, `${ms} × ${sec} = ${IN(m)} ${LNG('मी', 'm')}`]); }, 1];
   K.a6_timeMin = ['वेळ मिनिटांत: अंतर व वेगावरून, 1 किमीची वेळ दिली|Time in minutes: from distance and speed, or from the time for 1 km', (R, L) => {
     const v = R.ri(0, 2), p = R.pick(BOYS);
     if (v === 0) { for (let t = 0; t < 40; t++) { const s2 = R.pick([12, 15, 18, 20, 24, 30, 36, 40, 45, 48, 60]), d = R.ri(2, 30), m = d / s2 * 60; if (!isN(m) || m >= 120) continue;

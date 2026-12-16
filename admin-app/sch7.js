@@ -534,7 +534,7 @@
     const v = R.pick([36, 54, 72, 90]), ms = v * 5 / 18, L = R.pick([200, 300, 400, 500, 1000]), B = R.pick([300, 400, 500, 800, 1000]), t = (L + B) / ms;
     if (!Number.isInteger(t)) return null;
     return mk(R, { sfig: sfTrain(L, B), q: LNG(`${L} मीटर लांबीच्या आगगाडीचा वेग ताशी ${v} किमी आहे. तर तिला ${B} मीटर लांबीचा बोगदा ओलांडण्यास किती वेळ लागेल?`, `A train ${L} metres long runs at ${v} km per hour. How long will it take to cross a tunnel ${B} metres long?`), a: t + LNG(' सेकंद', " seconds"), w: [(B / ms) + LNG(' सेकंद', " seconds"), (L / ms) + LNG(' सेकंद', " seconds"), (t + 10) + LNG(' सेकंद', " seconds"), r2((L + B) / v) + LNG(' सेकंद', " seconds")],
-      steps: [LNG(`वेग = ${v} × 5/18 = ${ms} मी/से`, `Speed = ${v} × 5/18 = ${ms} m/s`), LNG(`एकूण अंतर = ${L} + ${B} = ${L + B} मी`, `Total distance = ${L} + ${B} = ${L + B} m`), LNG(`वेळ = ${L + B} ÷ ${ms} = ${t} सेकंद`, `Time = ${L + B} ÷ ${ms} = ${t} seconds`)] });
+      steps: [LNG('का × 5/18? 1 किमी = 1000 मी आणि 1 तास = 3600 सेकंद, म्हणून 1 किमी/तास = 1000 ÷ 3600 = 5/18 मी/से', 'Why × 5/18? 1 km = 1000 m and 1 hour = 3600 s, so 1 km/h = 1000 ÷ 3600 = 5/18 m/s'), LNG(`वेग = ${v} × 5/18 = ${ms} मी/से`, `Speed = ${v} × 5/18 = ${ms} m/s`), LNG(`एकूण अंतर = ${L} + ${B} = ${L + B} मी`, `Total distance = ${L} + ${B} = ${L + B} m`), LNG(`वेळ = ${L + B} ÷ ${ms} = ${t} सेकंद`, `Time = ${L + B} ÷ ${ms} = ${t} seconds`)] });
   });
 
   def('m7boat', 'नाव व प्रवाह', (R, Lv) => {
@@ -1583,12 +1583,12 @@
   form('m7train', (R) => {   // खांब ओलांडणे
     const v = R.pick([36, 54, 72, 90, 108]), ms = v * 5 / 18, t = R.ri(6, 30), L = ms * t;
     return mk(R, { q: LNG(`ताशी ${v} किमी वेगाने धावणारी आगगाडी एक खांब ${t} सेकंदांत ओलांडते. तर आगगाडीची लांबी किती?`, `A train running at ${v} km/hr crosses a pole in ${t} seconds. What is the length of the train?`), a: L + LNG(' मीटर', ' m'), w: [v * t, L * 2, L + 50, Math.round(v * t / 5)].map(x => x + LNG(' मीटर', ' m')),
-      steps: [`${v} × 5/18 = ${ms} ${LNG('मी/से', 'm/s')}`, LNG(`खांब ओलांडताना अंतर = गाडीची लांबी = ${ms} × ${t} = ${L} मी`, `To cross a pole the distance = length of the train = ${ms} × ${t} = ${L} m`)] });
+      steps: [LNG('का × 5/18? 1 किमी = 1000 मी आणि 1 तास = 3600 सेकंद, म्हणून 1 किमी/तास = 1000 ÷ 3600 = 5/18 मी/से', 'Why × 5/18? 1 km = 1000 m and 1 hour = 3600 s, so 1 km/h = 1000 ÷ 3600 = 5/18 m/s'), `${v} × 5/18 = ${ms} ${LNG('मी/से', 'm/s')}`, LNG(`खांब ओलांडताना अंतर = गाडीची लांबी = ${ms} × ${t} = ${L} मी`, `To cross a pole the distance = length of the train = ${ms} × ${t} = ${L} m`)] });
   });
   form('m7train', (R) => {   // फलाट ओलांडणे → गाडीची लांबी
     const v = R.pick([36, 54, 72, 90]), ms = v * 5 / 18, t = R.ri(20, 60), P = R.pick([150, 200, 250, 300, 400]), L = ms * t - P; if (L < 80 || L > 600) return null;
     return mk(R, { q: LNG(`ताशी ${v} किमी वेगाने धावणारी आगगाडी ${P} मीटर लांबीचा फलाट ${t} सेकंदांत ओलांडते. तर आगगाडीची लांबी किती?`, `A train running at ${v} km/hr crosses a platform ${P} m long in ${t} seconds. What is the length of the train?`), a: L + LNG(' मीटर', ' m'), w: [ms * t, ms * t + P, L + 50, Math.abs(L - 50)].map(x => x + LNG(' मीटर', ' m')),
-      steps: [`${v} × 5/18 = ${ms} ${LNG('मी/से', 'm/s')}`, LNG(`एकूण अंतर = ${ms} × ${t} = ${ms * t} मी`, `Total distance = ${ms} × ${t} = ${ms * t} m`), LNG(`गाडी = ${ms * t} − ${P} = ${L} मी`, `Train = ${ms * t} − ${P} = ${L} m`)] });
+      steps: [LNG('का × 5/18? 1 किमी = 1000 मी आणि 1 तास = 3600 सेकंद, म्हणून 1 किमी/तास = 1000 ÷ 3600 = 5/18 मी/से', 'Why × 5/18? 1 km = 1000 m and 1 hour = 3600 s, so 1 km/h = 1000 ÷ 3600 = 5/18 m/s'), `${v} × 5/18 = ${ms} ${LNG('मी/से', 'm/s')}`, LNG(`एकूण अंतर = ${ms} × ${t} = ${ms * t} मी`, `Total distance = ${ms} × ${t} = ${ms * t} m`), LNG(`गाडी = ${ms * t} − ${P} = ${L} मी`, `Train = ${ms * t} − ${P} = ${L} m`)] });
   });
   form('m7train', (R, Lv) => {   // विरुद्ध दिशेने जाणाऱ्या दोन गाड्या
     if (Lv < 2) return null;
@@ -2347,7 +2347,7 @@
     const v = 18 * R.ri(2, 5), ms = v * 5 / 18, t = R.ri(6, 20), L = ms * t;
     return mk(R, { q: LNG(`${L} मीटर लांबीची आगगाडी ताशी ${v} किमी वेगाने जात आहे. ती एक खांब किती सेकंदांत ओलांडेल?`, `A train ${L} metres long runs at ${v} km per hour. In how many seconds will it pass a pole?`), a: LNG(`${t} सेकंद`, `${t} seconds`),
       w: [t + 2, t - 2, Math.round(L / v), 2 * t].filter(x => x > 0 && x !== t).map(x => LNG(`${x} सेकंद`, `${x} seconds`)),
-      steps: [`${v} ${LNG('किमी/तास', 'km/h')} × 5/18 = ${ms} ${LNG('मी/से', 'm/s')}`, LNG(`वेळ = गाडीची लांबी ÷ वेग = ${L} ÷ ${ms} = ${t} सेकंद`, `Time = length of the train ÷ speed = ${L} ÷ ${ms} = ${t} seconds`),
+      steps: [LNG('का × 5/18? 1 किमी = 1000 मी आणि 1 तास = 3600 सेकंद, म्हणून 1 किमी/तास = 1000 ÷ 3600 = 5/18 मी/से', 'Why × 5/18? 1 km = 1000 m and 1 hour = 3600 s, so 1 km/h = 1000 ÷ 3600 = 5/18 m/s'), `${v} ${LNG('किमी/तास', 'km/h')} × 5/18 = ${ms} ${LNG('मी/से', 'm/s')}`, LNG(`वेळ = गाडीची लांबी ÷ वेग = ${L} ÷ ${ms} = ${t} सेकंद`, `Time = length of the train ÷ speed = ${L} ÷ ${ms} = ${t} seconds`),
         TRB('खांब ओलांडताना गाडी फक्त स्वतःची लांबी जाते; किमी/तास × 5/18 = मी/से', 'to pass a pole the train covers only its own length; km/h × 5/18 = m/s')] });
   });
 

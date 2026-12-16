@@ -3001,7 +3001,7 @@
   GA.ga_train = ['आगगाडी पूल/बोगदा ओलांडते|A train crosses a bridge', R => {
     const v = R.pick([36, 54, 60, 72, 90]), ms = v * 5 / 18, msS = Number.isInteger(ms) ? String(ms) : `${v * 5 / 6}/3`, t = R.ri(20, 80), tot = ms * t, tl = 50 * R.ri(2, Math.floor(tot / 100)), br = tot - tl; if (br <= 0 || tot !== Math.round(tot)) return null;
     return G(R, `${tl} मी लांबीची आगगाडी ताशी ${v} किमी वेगाने धावते, तर तिला ${br} मी लांबीचा पूल ओलांडण्यास किती वेळ लागेल?`, `A ${tl} m long train runs at ${v} km/h. How long does it take to cross a ${br} m bridge?`, LNG(`${t} सेकंद`, `${t} seconds`), [br / ms, tl / ms, t + 12, t * 2].map(x => +x.toFixed(1)).filter(x => x !== t).map(x => LNG(`${x} सेकंद`, `${x} seconds`)),
-      [`अंतर = ${tl} + ${br} = ${tot} मी (⚠ गाडीची लांबीही)|distance = train + bridge = ${tot} m`, `${v} किमी/तास × 5/18 = ${msS} मी/से → ${tot} ÷ ${msS} = ${t}|${v} km/h × 5/18 = ${msS} m/s → ${tot} ÷ ${msS} = ${t} s`]); }];
+      [`अंतर = ${tl} + ${br} = ${tot} मी (⚠ गाडीची लांबीही)|distance = train + bridge = ${tot} m`, 'का × 5/18? 1 किमी = 1000 मी, 1 तास = 3600 सेकंद → 1000 ÷ 3600 = 5/18|why × 5/18? 1 km = 1000 m, 1 hour = 3600 s → 1000 ÷ 3600 = 5/18', `${v} किमी/तास × 5/18 = ${msS} मी/से → ${tot} ÷ ${msS} = ${t}|${v} km/h × 5/18 = ${msS} m/s → ${tot} ÷ ${msS} = ${t} s`]); }];
   GA.ga_kmhm = ['सव्वा/साडे/पावणे: किमी, हेक्टोमीटर, मीटर|Quarter words with km and hm', R => {
     const fr = [[0.25, 'सव्वा', 'and a quarter'], [0.5, 'साडे', 'and a half'], [-0.25, 'पावणे', 'less a quarter']], a = R.ri(3, 9), b = R.ri(2, 9), [fa, wa, ea] = R.pick(fr), [fb, wb, eb] = R.pick(fr), km = (a + fa) * 1000, hm = (b + fb) * 100, rest = km - hm; if (rest <= 0) return null;
     const nm = (n, f, w) => (f < 0 ? `${w}${MRN[n]}` : `${w}${MRN[n]}`);
