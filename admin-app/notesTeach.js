@@ -320,7 +320,8 @@
         const step = el.closest('details.nv-step');
         if (step && (!n || n.closest('details.nv-step') !== step)) {   // leaving a step: "आता तुम्ही करा", then the step counts as read
           const slot = step.querySelector('.nt-ask');
-          if (slot && !slot.dataset.asked && (o.keys || []).length) { slot.dataset.asked = '1'; const first = await ask(slot, false, o.keys); if (my !== run) return; if (first) { el = first; continue; } }
+          const sk = step.dataset.keys ? step.dataset.keys.split(',') : o.keys || [];   // a step that teaches one topic asks its own kinds
+          if (slot && !slot.dataset.asked && sk.length) { slot.dataset.asked = '1'; const first = await ask(slot, false, sk); if (my !== run) return; if (first) { el = first; continue; } }
           o.onStep && o.onStep(step);
         }
         el = n;

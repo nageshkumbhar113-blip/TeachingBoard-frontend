@@ -33,7 +33,8 @@ const DT_NOTES = (() => {
 
   // "समजले का?" — 3 short questions after a step, from the kinds the note marks for the paper
   async function check(stepEl, n) {
-    const f = O.note.blocks.find(b => b.t === 'focus'), keys = (f?.items || []).flatMap(it => it.keys || []).filter((k, i, a) => a.indexOf(k) === i);
+    const f = O.note.blocks.find(b => b.t === 'focus'), st = O.note.blocks.find(b => b.t === 'step' && b.n === n);
+    const keys = ((st?.keys || []).length ? st.keys : (f?.items || []).flatMap(it => it.keys || [])).filter((k, i, a) => a.indexOf(k) === i);   // a topic step asks its own kinds
     if (!keys.length) return;
     const box = document.createElement('div'); box.className = 'dtn-chk'; box.innerHTML = `<b>${O.T('समजले का? 3 छोटे प्रश्न', 'Got it? 3 short questions')}</b><div class="dtn-qs">⏳</div>`;
     stepEl.querySelector('.nv-sb').appendChild(box);
