@@ -10,6 +10,9 @@
   const E = root.ENGINE; if (!E || !E.teachAdd) return;
   const { nums, OPT } = E.teachKit;
   const tx = (en, m, e) => (en ? e : m);
+  // mrd (अंक १२३): the teacher's own text gets Devanagari digits too, as in teach7m.js
+  const DV = '०१२३४५६७८९', toDv = v => String(v).replace(/[0-9]/g, d => DV[+d]);
+  const dvT = f => (q, en) => { const t = f(q, en); if (t && q.lang === 'mrd') for (const k of Object.keys(t)) t[k] = Array.isArray(t[k]) ? t[k].map(toDv) : toDv(t[k]); return t; };
   const wrongOpts = q => OPT.filter(k => k !== q.answer).map(k => String(q.options[k] ?? ''));
 
   E.teachAdd({
@@ -564,12 +567,12 @@
       trap: tx(en, 'मोठी, संपूर्ण आकृती स्वतः एक त्रिकोण/आयत आहे — ती मोजायला विसरणे.', 'Forgetting that the whole big figure is itself one triangle/rectangle.'),
       tip: tx(en, 'प्रत्येक आकाराला क्रमांक देऊन मोजा.', 'Number each shape as you count.'),
     }),
-    circlePair: (q, en) => ({
+    circlePair: dvT((q, en) => ({
       idea: tx(en, 'केंद्रापासून वर्तुळापर्यंतचं अंतर म्हणजे त्रिज्या; केंद्रातून जाणारी जीवा म्हणजे व्यास = 2 × त्रिज्या. व्यास ही सर्वांत मोठी जीवा.', 'The distance from the centre to the circle is the radius; a chord through the centre is the diameter = 2 × radius. The diameter is the longest chord.'),
       easy: tx(en, 'आयतात सारखी वर्तुळं ओळीत असतील तर आयताची लांबी = वर्तुळांची संख्या × व्यास.', 'Equal circles in a row inside a rectangle: its length = number of circles × diameter.'),
       trap: tx(en, 'त्रिज्या आणि व्यास अदलाबदल — उत्तर दुप्पट किंवा अर्धं.', 'Swapping radius and diameter — the answer doubles or halves.'),
       tip: tx(en, 'प्रश्नात "त्रिज्या" की "व्यास" — आधी गोल करा.', 'Circle the word "radius" or "diameter" first.'),
-    }),
+    })),
     circle: (q, en) => ({
       idea: tx(en, 'वर्तुळात सर्वांत मोठी जीवा व्यास, कारण ती केंद्रातून जाते. व्यास = 2 × त्रिज्या.', 'The longest chord of a circle is the diameter, because it passes through the centre. Diameter = 2 × radius.'),
       easy: tx(en, 'त्रिज्या दिली → दुप्पट करा. कोणतीही दुसरी जीवा व्यासापेक्षा लहान.', 'Radius given → double it. Any other chord is shorter than the diameter.'),
@@ -630,12 +633,12 @@
       trap: tx(en, 'चित्रांची संख्या हेच उत्तर म्हणून निवडणे (7) — गुणायला विसरणे.', 'Choosing the number of pictures (7) — forgetting to multiply.'),
       tip: tx(en, 'आधी "1 चित्र = ?" वाचा.', 'Read "1 picture = ?" first.'),
     }),
-    pictoPair: (q, en) => ({
+    pictoPair: dvT((q, en) => ({
       idea: tx(en, 'एका चित्रालेखावर दोन प्रश्न: आधी प्रत्येक ओळीची किंमत एकदाच काढून ठेवा, मग दोन्ही प्रश्न लगेच.', 'Two questions on one pictograph: work out each row\'s value once, then answer both at once.'),
       easy: tx(en, 'फरक विचारला असेल तर चित्रांचा फरक × प्रमाण — पूर्ण किंमत काढायची गरज नाही.', 'For a difference: difference in pictures × the scale — no need for full values.'),
       trap: tx(en, 'प्रमाण (1 चित्र = ?) प्रत्येक चित्रालेखात वेगळं असू शकतं.', 'The scale (1 picture = ?) can differ in each pictograph.'),
       tip: tx(en, 'ओळींच्या बाजूला किंमत लिहून ठेवा.', 'Write each row\'s value beside it.'),
-    }),
+    })),
     pictoSet: (q, en) => ({
       idea: tx(en, 'एका चित्रालेखावर तीन प्रश्न येतात — म्हणून आधी सगळ्या ओळींच्या किमती एकदाच काढा; वेळ वाचतो.', 'Three questions come on one pictograph — so work out all rows\' values once; it saves time.'),
       easy: tx(en, 'सर्वांत जास्त/कमी विचारलं तर गुणाकार न करता फक्त चित्रे तुलना करा.', 'For most/least, compare the pictures without multiplying.'),

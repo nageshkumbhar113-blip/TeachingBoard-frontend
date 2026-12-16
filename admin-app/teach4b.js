@@ -16,6 +16,9 @@
   const tx = (en, m, e) => (en ? e : m);
   const dg = s => String(s ?? '').replace(/[०-९]/g, d => '०१२३४५६७८९'.indexOf(d));      // मराठी अंक (१२३) → 123 for reading
   const N = s => nums(dg(s));
+  // mrd (अंक १२३): the teacher's own text gets Devanagari digits too, as in teach7m.js
+  const toDv = v => String(v).replace(/[0-9]/g, d => '०१२३४५६७८९'[+d]);
+  const dvT = f => (q, en) => { const t = f(q, en); if (t && q.lang === 'mrd') for (const k of Object.keys(t)) t[k] = Array.isArray(t[k]) ? t[k].map(toDv) : toDv(t[k]); return t; };
   const ansT = q => dg(q.options?.[q.answer]).trim();
   const wr = q => OPT.filter(k => k !== q.answer).map(k => [k, dg(q.options?.[k]).trim()]).filter(x => x[1] !== '');
   const findOpt = (q, v) => (v === undefined || v === null || v === '' ? null : wr(q).find(x => x[1] === String(v)) || null);
@@ -728,7 +731,7 @@
     }),
 
     // ───────── कागदाची घडी, कापणी व घन ─────────
-    cubePair: (q, en) => {
+    cubePair: dvT((q, en) => {
       const Q = dg(q.question), painted = /रंगवल्या|painted/i.test(Q), net = /घडी|net/i.test(Q), tot = N(Q).find(x => [8, 27, 64, 125, 216].includes(x)), n = tot ? Math.round(Math.cbrt(tot)) : 0;
       let trap = null, own;
       if (painted && n >= 3) {
@@ -754,7 +757,7 @@
           : painted ? tx(en, '"फक्त एक बाजू" आणि "दोन बाजू" यांची सूत्रं गोंधळणे.', 'Mixing up the formulas for "only one face" and "two faces".') : tx(en, 'फक्त दिसणारे घन मोजणे — खालचे लपलेले घन विसरणे.', 'Counting only the visible cubes — forgetting the hidden ones below.')),
         tip: tx(en, 'एकाच आकृतीवर 2 प्रश्न — पहिल्यासाठी केलेली मांडणी दुसऱ्यासाठीही वापरा.', 'Two questions on one figure — reuse the working of the first for the second.'),
       };
-    },
+    }),
     'f:fold': (q, en) => ({
       idea: tx(en, 'घडी घातलेल्या कागदाला एक छिद्र पाडलं तर ते सगळ्या थरांतून जातं. घडी उघडली की प्रत्येक थरात एक छिद्र — आणि ते घडीच्या रेषेपासून सारख्या अंतरावर आरशासारखं.', 'One hole punched through folded paper goes through every layer. Unfold it and each layer has a hole — mirrored about the fold line at the same distance.'),
       easy: tx(en, 'आधी छिद्रांची संख्या: छिद्रं × थर (1 घडी = 2 थर, 2 घड्या = 4 थर). संख्या न जुळणारे पर्याय लगेच बाद; मग जागा तपासा.', 'First the number of holes: holes × layers (1 fold = 2 layers, 2 folds = 4 layers). Options with the wrong count are out at once; then check the places.'),

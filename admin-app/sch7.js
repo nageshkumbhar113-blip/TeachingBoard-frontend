@@ -317,7 +317,7 @@
     }
     const n = R.ri(3, 6), k = R.ri(1, n - 1), c = R.ri(2, 9);
     const co = Array.from({ length: n + 1 }, (_, i) => (i === 0 ? 1 : i === n - k ? -c : 0));
-    const A = `(${co.join(', ')})`;
+    const A = `(${co.join(', ')})`.replace(/-/g, '−');
     return mk(R, { q: LNG(`(x^${n} − ${c}x${k === 1 ? '' : '^' + k}) या बहुपदीचे सहगुणक रूप कोणते?`, `What is the coefficient form of the polynomial (x^${n} − ${c}x${k === 1 ? '' : '^' + k})?`), a: A, w: [`(1, −${c})`, `(${co.slice(0, -1).join(', ')})`, `(${co.map(v => Math.abs(v)).join(', ')})`, `(${co.concat([0]).join(', ')})`].map(s => s.replace(/-/g, '−')),
       steps: [LNG(`x^${n} पासून x^0 पर्यंत सर्व सहगुणक लिहा (नसलेल्या पदासाठी 0)`, `Write all the coefficients from x^${n} to x^0 (0 for a missing term)`), `= ${A.replace(/-/g, '−')}`] });
   });
@@ -465,6 +465,8 @@
     }
     const c = R.pick([1200, 1500, 1800]), s12 = R.pick([216, 240, 180, 204]), cost1 = c / 100, sell1 = s12 / 12, p = r2((sell1 - cost1) / cost1 * 100);
     if (!Number.isInteger(p)) return null;
+    if (p === 0) return mk(R, { q: LNG(`${c} रुपये शेकडा दराने घेतलेली मोसंबी ${s12} रुपये डझन दराने विकली. तर या व्यवहारात शेकडा नफा किंवा तोटा किती?`, `Sweet limes bought at Rs. ${c} per hundred were sold at Rs. ${s12} a dozen. What is the percentage profit or loss in this deal?`), a: LNG('ना नफा ना तोटा', 'neither profit nor loss'), w: [LNG('5% नफा', '5% profit'), LNG('5% तोटा', '5% loss'), LNG('10% नफा', '10% profit')],
+      steps: [LNG(`1 मोसंबीची खरेदी = ${cost1} रुपये`, `Cost of 1 sweet lime = Rs. ${cost1}`), LNG(`1 मोसंबीची विक्री = ${s12}/12 = ${sell1} रुपये`, `Sale of 1 sweet lime = ${s12}/12 = Rs. ${sell1}`), LNG('खरेदी = विक्री → ना नफा ना तोटा', 'Cost = sale → neither profit nor loss')] });
     return mk(R, { q: LNG(`${c} रुपये शेकडा दराने घेतलेली मोसंबी ${s12} रुपये डझन दराने विकली. तर या व्यवहारात शेकडा नफा किंवा तोटा किती?`, `Sweet limes bought at Rs. ${c} per hundred were sold at Rs. ${s12} a dozen. What is the percentage profit or loss in this deal?`), a: LNG(`${Math.abs(p)}% ${p >= 0 ? 'नफा' : 'तोटा'}`, `${Math.abs(p)}% ${p >= 0 ? 'profit' : 'loss'}`), w: [LNG(`${Math.abs(p)}% ${p >= 0 ? 'तोटा' : 'नफा'}`, `${Math.abs(p)}% ${p >= 0 ? 'loss' : 'profit'}`), LNG(`${Math.abs(p) + 2}% ${p >= 0 ? 'नफा' : 'तोटा'}`, `${Math.abs(p) + 2}% ${p >= 0 ? 'profit' : 'loss'}`), LNG(`${Math.abs(p) + 5}% ${p >= 0 ? 'नफा' : 'तोटा'}`, `${Math.abs(p) + 5}% ${p >= 0 ? 'profit' : 'loss'}`)],
       steps: [LNG(`1 मोसंबीची खरेदी = ${cost1} रुपये`, `Cost of 1 sweet lime = Rs. ${cost1}`), LNG(`1 मोसंबीची विक्री = ${s12}/12 = ${sell1} रुपये`, `Sale of 1 sweet lime = ${s12}/12 = Rs. ${sell1}`), LNG(`${p >= 0 ? 'नफा' : 'तोटा'}% = ${Math.abs(r2(sell1 - cost1))}/${cost1} × 100 = ${Math.abs(p)}%`, `${p >= 0 ? 'Profit' : 'Loss'}% = ${Math.abs(r2(sell1 - cost1))}/${cost1} × 100 = ${Math.abs(p)}%`)] });
   });
@@ -719,10 +721,10 @@
     }
     if (t === 4) {
       const r = R.pick([7, 14, 21]), h = R.pick([10, 12, 15, 20, 30]), V = r2((1 / 3) * (22 / 7) * r * r * h);
-      return mk(R, { q: LNG(`एका शंकूच्या तळाची त्रिज्या ${r} सेमी व उंची ${h} सेमी आहे. तर त्याचे घनफळ किती?`, `The radius of the base of a cone is ${r} cm and its height is ${h} cm. What is its volume?`), a: nf(V) + LNG(' घसेमी', " c.c."), w: [nf(r2(V * 3)) + LNG(' घसेमी', " c.c."), nf(r2(V + 36)) + LNG(' घसेमी', " c.c."), nf(r2(V / 2)) + LNG(' घसेमी', " c.c."), nf(r2(V - 33)) + LNG(' घसेमी', " c.c.")], steps: [LNG('शंकूचे घनफळ = 1/3 πr²h', "Volume of a cone = 1/3 πr²h"), LNG(`= ${nf(V)} घसेमी`, `= ${nf(V)} c.c.`)] });
+      return mk(R, { q: LNG(`एका शंकूच्या तळाची त्रिज्या ${r} सेमी व उंची ${h} सेमी आहे. तर त्याचे घनफळ किती?`, `The radius of the base of a cone is ${r} cm and its height is ${h} cm. What is its volume?`), a: nf(V) + LNG(' घसेमी', " c.c."), w: [nf(r2((22 / 7) * r * r * h)) + LNG(' घसेमी', " c.c."), nf(r2(V + 36)) + LNG(' घसेमी', " c.c."), nf(r2(V / 2)) + LNG(' घसेमी', " c.c."), nf(r2(V - 33)) + LNG(' घसेमी', " c.c.")], steps: [LNG('शंकूचे घनफळ = 1/3 πr²h', "Volume of a cone = 1/3 πr²h"), LNG(`= ${nf(V)} घसेमी`, `= ${nf(V)} c.c.`)] });
     }
     if (t === 5) {
-      const R0 = 7, H0 = R.pick([5, 10, 20]), r = 3.5, th = R.pick([0.2, 0.5, 1]), n = (R0 * R0 * H0) / (r * r * th);
+      const R0 = 7, H0 = R.pick([5, 10, 20]), r = 3.5, th = R.pick([0.2, 0.5, 1]), n = Math.round((R0 * R0 * H0) / (r * r * th));
       return mk(R, { q: LNG(`वृत्तचिती आकाराच्या धातूच्या ठोकळ्याची त्रिज्या ${R0} सेमी व उंची ${H0} सेमी आहे. तो वितळवून ${r} सेमी त्रिज्येच्या व ${th} सेमी जाडीच्या जास्तीत जास्त किती चकत्या तयार होतील?`, `A cylindrical metal block has radius ${R0} cm and height ${H0} cm. It is melted to make discs of radius ${r} cm and thickness ${th} cm. At most how many discs can be made?`), a: n, w: [n / 2, n * 2, n / 4, n + 25], steps: [LNG(`चकत्या = (${R0}² × ${H0}) ÷ (${r}² × ${th})`, `Discs = (${R0}² × ${H0}) ÷ (${r}² × ${th})`), `= ${n}`] });
     }
     const d = 7, h = R.pick([2, 3, 4]), V = r2((22 / 7) * 3.5 * 3.5 * h);
@@ -1610,7 +1612,7 @@
   });
   form('m7timeAdd', (R) => {   // दोन वेळांमधील कालावधी
     const h1 = R.ri(6, 11), m1 = R.pick([10, 15, 30, 40, 45]), h2 = R.ri(13, 20), m2 = R.pick([0, 5, 20, 25, 35, 50]), d = (h2 * 60 + m2) - (h1 * 60 + m1), f = (H, M) => LNG(`${H} तास ${M} मिनिटे`, `${H} hr ${M} min`);
-    return mk(R, { q: LNG(`एक कार्यक्रम ${HM(h1, m1)} ला सुरू होऊन ${HM(h2, m2)} ला संपला. तर तो किती वेळ चालला?`, `A programme started at ${HM(h1, m1)} and ended at ${HM(h2, m2)}. How long did it last?`), a: f(Math.floor(d / 60), d % 60),
+    return mk(R, { q: LNG(`एक कार्यक्रम ${HM(h1, m1)} ला सुरू होऊन ${HM(h2, m2)} ला संपला. तर तो किती वेळ चालला?`, `A programme started at ${HM(h1, m1)} and ended at ${HM(h2, m2)}. How long did it last?`.replace('m.. ', 'm. ')), a: f(Math.floor(d / 60), d % 60),
       w: [f(Math.floor(d / 60) + 1, d % 60), f(Math.floor(d / 60) - 1, d % 60), f(h2 % 12 - h1 % 12 >= 0 ? h2 % 12 - h1 % 12 : 12 + h2 % 12 - h1 % 12, d % 60 ? 60 - d % 60 : 30), f(Math.floor(d / 60), (d + 20) % 60)],
       steps: [LNG(`${HM(h2, m2)} = ${h2}:${String(m2).padStart(2, '0')} (24 तासांच्या घड्याळात)`, `${HM(h2, m2)} = ${h2}:${String(m2).padStart(2, '0')} (24-hour clock)`), `${h2}:${String(m2).padStart(2, '0')} − ${h1}:${String(m1).padStart(2, '0')} = ${f(Math.floor(d / 60), d % 60)}`] });
   });
@@ -1645,7 +1647,7 @@
   });
   form('m7birds', (R) => {   // वर्गात मुली p/q, मुले दिली → मुली
     const q = R.pick([3, 4, 5, 7, 8, 9]), p = R.ri(1, q - 1); if (gcd(p, q) > 1) return null; const k = R.ri(3, 8), boys = (q - p) * k, girls = p * k;
-    return mk(R, { q: LNG(`एका वर्गातील विद्यार्थ्यांपैकी ${p}/${q} मुली आहेत. वर्गात ${boys} मुले आहेत. तर मुली किती?`, `${p}/${q} of the students in a class are girls. There are ${boys} boys in the class. How many girls are there?`), a: girls, w: [q * k, boys * p / q > 0 ? Math.round(boys * p / q) : girls + 2, girls + k, boys - girls || girls + 1],
+    return mk(R, { q: LNG(`एका वर्गातील विद्यार्थ्यांपैकी ${p}/${q} मुली आहेत. वर्गात ${boys} मुले आहेत. तर मुली किती?`, `${p}/${q} of the students in a class are girls. There are ${boys} boys in the class. How many girls are there?`), a: girls, w: [q * k, boys * p / q > 0 ? Math.round(boys * p / q) : girls + 2, girls + k, boys > girls ? boys - girls : boys],
       steps: [LNG(`मुले = 1 − ${p}/${q} = ${q - p}/${q} भाग = ${boys} → 1/${q} भाग = ${k}`, `Boys = 1 − ${p}/${q} = ${q - p}/${q} = ${boys} → 1/${q} part = ${k}`), LNG(`मुली = ${p} × ${k} = ${girls}`, `Girls = ${p} × ${k} = ${girls}`)] });
   });
   form('m7soil', (R) => {   // उलट: थराची जाडी दिली → रस्त्याची लांबी
@@ -1687,7 +1689,7 @@
     if (k === 'co') { const t = 180 - (p + q) * x; if (t < 10 || t > 120) return null; c1 = R.ri(0, t); c2 = t - c1; }
     else { c2 = R.ri(5, 40); c1 = (q - p) * x + c2; if (p * x + c1 >= 180) return null; }
     return mk(R, { q: LNG(`दोन समांतर रेषांना एका छेदिकेने छेदले आहे. (${p}x + ${c1})° व (${q}x + ${c2})° हे ${nm} आहेत. तर x = ?`, `Two parallel lines are cut by a transversal. (${p}x + ${c1})° and (${q}x + ${c2})° are ${nm}. Then x = ?`),
-      a: x, w: k === 'co' ? [r2((c1 - c2) / (q - p)), x + 2, x - 2, x + 5] : [r2((180 - c1 - c2) / (p + q)), x + 2, x - 2, x + 5],
+      a: x, w: [k === 'co' ? (c1 - c2) / (q - p) : (180 - c1 - c2) / (p + q)].map(v => (Number.isInteger(v) && v > 0 ? v : x + 3)).concat([x + 2, x - 2, x + 5]),
       steps: [k === 'co' ? LNG('आंतरकोनांची बेरीज 180°', 'Interior angles on the same side add up to 180°') : LNG(`${nm} समान असतात`, `${nm} are equal`), k === 'co' ? `${p}x + ${c1} + ${q}x + ${c2} = 180 → ${p + q}x = ${180 - c1 - c2} → x = ${x}` : `${p}x + ${c1} = ${q}x + ${c2} → ${q - p}x = ${c1 - c2} → x = ${x}`] });
   });
   // 2026 पेपर 2 प्र. 72: गटाशी जुळणारी आकृती — बाजू व आतील ठिपके यांचा नियम

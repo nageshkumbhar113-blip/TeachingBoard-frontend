@@ -845,6 +845,8 @@
     }
     if (/मोसंबी|Sweet limes/.test(Q)) {
       const c = g(Q, /([\d,]+) रुपये शेकडा|Rs\. ([\d,]+) per hundred/), s12 = g(Q, /(\d+) रुपये डझन|Rs\. (\d+) a dozen/), c1 = c / 100, s1 = s12 / 12, p = r2((s1 - c1) / c1 * 100);
+      if (p === 0) return { easy: tx(en, `एक मोसंबी: खरेदी ${c} ÷ 100 = ${F(c1)}, विक्री ${s12} ÷ 12 = ${F(s1)} — दोन्ही सारख्याच, म्हणून ना नफा ना तोटा.`, `One sweet lime: cost ${c} ÷ 100 = ${F(c1)}, sale ${s12} ÷ 12 = ${F(s1)} — the same, so neither profit nor loss.`),
+        trap: tx(en, `शेकडा (100) व डझन (12) थेट तुलना करू नका — ${c} व ${s12} वेगवेगळ्या संख्येच्या किमती आहेत.`, `Do not compare per hundred (100) with per dozen (12) directly — ${c} and ${s12} are prices of different numbers of fruit.`) };
       return {
         easy: tx(en, `एक मोसंबी: खरेदी ${c} ÷ 100 = ${F(c1)}, विक्री ${s12} ÷ 12 = ${F(s1)}. ${p >= 0 ? 'नफा' : 'तोटा'} ${F(Math.abs(s1 - c1))}; ${F(Math.abs(s1 - c1))} ÷ ${F(c1)} × 100 = ${Math.abs(p)}%.`, `One sweet lime: cost ${c} ÷ 100 = ${F(c1)}, sale ${s12} ÷ 12 = ${F(s1)}. ${p >= 0 ? 'Profit' : 'Loss'} ${F(Math.abs(s1 - c1))} on ${F(c1)} → ${Math.abs(p)}%.`),
         trap: trapOf(q, en, [[(t, v) => near(v, Math.abs(p)) && (p >= 0) === /तोटा|loss/i.test(t), 'टक्के बरोबर, पण नफा/तोटा उलटा', 'the percent is right but profit/loss is reversed']]) || tx(en, `शेकडा (100) व डझन (12) थेट तुलना करू नका — ${c} व ${s12} वेगवेगळ्या संख्येच्या किमती आहेत.`, `Do not compare per hundred (100) with per dozen (12) directly — ${c} and ${s12} are prices of different numbers of fruit.`),
