@@ -19,7 +19,6 @@
  "ga_days": "m7workers",
  "ga_train": "m7train",
  "speed": "r7arrive",
- "ga_kmhm": "sawa",
  "ga_duration": "time",
  "ga_day": "festDay",
  "ga_unitMax": "convert",
