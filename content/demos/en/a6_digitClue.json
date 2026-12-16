@@ -1,0 +1,37 @@
+{
+ "kind": "a6_digitClue",
+ "items": [
+  {
+   "title": "Number from clues",
+   "goal": "Call one digit x and write the rest from it",
+   "demo": {
+    "title": "The 3-digit number",
+    "q": "In a 3-digit number the hundreds digit is 2 more than the tens, the ones digit is twice the tens, and the digits add to 14. Find it.",
+    "opts": {
+     "A": "536",
+     "B": "635",
+     "C": "518",
+     "D": "347"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Tens = x",
+      "board": [
+       "hundreds x + 2, ones 2x",
+       "(x + 2) + x + 2x = 14",
+       "4x = 12, x = 3"
+      ]
+     },
+     {
+      "h": "Step 2: The number",
+      "board": [
+       "5, 3, 6 → 536"
+      ],
+      "again": "With options, test each clue on them: 635 has ones 5, not twice the tens."
+     }
+    ],
+    "answer": "So the right answer is A, 536."
+   }
+  }
+ ]
+}

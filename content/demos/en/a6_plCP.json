@@ -1,0 +1,31 @@
+{
+ "kind": "a6_plCP",
+ "items": [
+  {
+   "title": "Cost from the sale price",
+   "goal": "With a loss, (100 − loss)% = sale",
+   "demo": {
+    "title": "Cost price",
+    "q": "An item sold for 540 rupees at a 20% loss. Find the cost.",
+    "opts": {
+     "A": "675",
+     "B": "648",
+     "C": "432",
+     "D": "560"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Percent",
+      "board": [
+       "80% = 540",
+       "1% = 6.75",
+       "100% = 675"
+      ],
+      "again": "Sold at a loss, so the cost must be above 540. 432 is out."
+     }
+    ],
+    "answer": "So the right answer is A, 675."
+   }
+  }
+ ]
+}

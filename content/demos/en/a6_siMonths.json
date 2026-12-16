@@ -1,0 +1,36 @@
+{
+ "kind": "a6_siMonths",
+ "items": [
+  {
+   "title": "Time in months",
+   "goal": "Months ÷ 12 = years",
+   "demo": {
+    "title": "Interest for 9 months",
+    "q": "Simple interest on 2400 rupees at 10 percent a year for 9 months?",
+    "opts": {
+     "A": "180",
+     "B": "2160",
+     "C": "240",
+     "D": "18"
+    },
+    "steps": [
+     {
+      "h": "Step 1: One year",
+      "board": [
+       "10% of 2400 = 240"
+      ]
+     },
+     {
+      "h": "Step 2: 9 months",
+      "board": [
+       "240 × 9/12 = 180"
+      ],
+      "again": "The rate is per year, so turn months into years by dividing by 12."
+     }
+    ],
+    "answer": "So the right answer is A, 180.",
+    "trap": "240 × 9 = 2160 is for 9 years."
+   }
+  }
+ ]
+}

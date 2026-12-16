@@ -1,0 +1,36 @@
+{
+ "kind": "a6_fracMulDiv",
+ "items": [
+  {
+   "title": "Dividing fractions",
+   "goal": "Divide = multiply by the flip",
+   "demo": {
+    "title": "3/4 ÷ 9/8",
+    "q": "3/4 ÷ 9/8 = ?",
+    "opts": {
+     "A": "2/3",
+     "B": "27/32",
+     "C": "3/2",
+     "D": "1/3"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Flip",
+      "board": [
+       "3/4 × 8/9"
+      ],
+      "again": "Dividing by a number is multiplying by its flip: dividing by 2 is multiplying by 1/2."
+     },
+     {
+      "h": "Step 2: Cancel",
+      "board": [
+       "(3 × 8) ÷ (4 × 9) = 24/36 = 2/3"
+      ]
+     }
+    ],
+    "answer": "So the right answer is A, 2/3.",
+    "trap": "27/32 is the product, not the quotient."
+   }
+  }
+ ]
+}

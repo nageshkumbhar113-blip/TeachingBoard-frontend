@@ -1,0 +1,36 @@
+{
+ "kind": "a6_mixRatio",
+ "items": [
+  {
+   "title": "Ratio in a mixture",
+   "goal": "Hold on to what does not change",
+   "demo": {
+    "title": "How much water to add",
+    "q": "40 litres of a mix has milk : water = 3 : 1. How much water must be added to make it 1 : 1?",
+    "opts": {
+     "A": "20 litres",
+     "B": "10 litres",
+     "C": "30 litres",
+     "D": "40 litres"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Now",
+      "board": [
+       "milk 30, water 10"
+      ]
+     },
+     {
+      "h": "Step 2: Milk stays",
+      "board": [
+       "for 1 : 1, water 30",
+       "30 − 10 = 20"
+      ],
+      "again": "Adding water does not change the milk, so keep milk at 30 and see how much water is needed."
+     }
+    ],
+    "answer": "So the right answer is A, 20 litres."
+   }
+  }
+ ]
+}

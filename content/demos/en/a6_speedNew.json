@@ -1,0 +1,35 @@
+{
+ "kind": "a6_speedNew",
+ "items": [
+  {
+   "title": "New speed, new time",
+   "goal": "Same distance: speed × time stays",
+   "demo": {
+    "title": "New time",
+    "q": "At 40 km an hour it takes 3 hours. How long at 60 km an hour?",
+    "opts": {
+     "A": "2 hours",
+     "B": "4.5 hours",
+     "C": "1.5 hours",
+     "D": "2.5 hours"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Distance",
+      "board": [
+       "40 × 3 = 120 km"
+      ]
+     },
+     {
+      "h": "Step 2: Time",
+      "board": [
+       "120 ÷ 60 = 2 hours"
+      ],
+      "again": "Faster means less time; it is inverse proportion."
+     }
+    ],
+    "answer": "So the right answer is A, 2 hours."
+   }
+  }
+ ]
+}

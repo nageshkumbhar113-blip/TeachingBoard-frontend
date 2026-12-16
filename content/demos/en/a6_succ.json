@@ -1,0 +1,36 @@
+{
+ "kind": "a6_succ",
+ "items": [
+  {
+   "title": "Successor and predecessor",
+   "goal": "Successor = +1, predecessor = −1",
+   "demo": {
+    "title": "The sum",
+    "q": "Add the successor of 9,999 and the predecessor of 10,000.",
+    "opts": {
+     "A": "19,999",
+     "B": "20,000",
+     "C": "19,998",
+     "D": "20,001"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Both numbers",
+      "board": [
+       "9,999 + 1 = 10,000",
+       "10,000 − 1 = 9,999"
+      ],
+      "again": "Successor is the very next number, predecessor the one just before."
+     },
+     {
+      "h": "Step 2: Add",
+      "board": [
+       "10,000 + 9,999 = 19,999"
+      ]
+     }
+    ],
+    "answer": "So the right answer is A, 19,999."
+   }
+  }
+ ]
+}

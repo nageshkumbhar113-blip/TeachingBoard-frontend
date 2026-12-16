@@ -1,0 +1,37 @@
+{
+ "kind": "a6_avgMix",
+ "items": [
+  {
+   "title": "Combined average of two groups",
+   "goal": "Total ÷ all people",
+   "demo": {
+    "title": "Class average",
+    "q": "Section A has 30 pupils averaging 70, section B 20 pupils averaging 80. Combined average?",
+    "opts": {
+     "A": "75",
+     "B": "74",
+     "C": "72",
+     "D": "76"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Totals",
+      "board": [
+       "30 × 70 = 2100",
+       "20 × 80 = 1600"
+      ]
+     },
+     {
+      "h": "Step 2: Average",
+      "board": [
+       "3700 ÷ 50 = 74"
+      ],
+      "again": "The bigger section pulls more, so the average is not 75 but nearer 70."
+     }
+    ],
+    "answer": "So the right answer is B, 74.",
+    "trap": "(70 + 80) ÷ 2 = 75 is wrong."
+   }
+  }
+ ]
+}

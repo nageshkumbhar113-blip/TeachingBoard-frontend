@@ -1,0 +1,36 @@
+{
+ "kind": "a6_tempCF",
+ "items": [
+  {
+   "title": "Temperature: °C to °F",
+   "goal": "F = C × 9/5 + 32",
+   "demo": {
+    "title": "25 °C",
+    "q": "What is 25 °C in °F?",
+    "opts": {
+     "A": "77",
+     "B": "45",
+     "C": "57",
+     "D": "13"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Multiply",
+      "board": [
+       "25 × 9/5 = 45"
+      ]
+     },
+     {
+      "h": "Step 2: Add 32",
+      "board": [
+       "45 + 32 = 77"
+      ],
+      "again": "Water freezes at 0 °C, which is 32 °F; that is why we add 32."
+     }
+    ],
+    "answer": "So the right answer is A, 77 °F.",
+    "trap": "Do not stop at 45."
+   }
+  }
+ ]
+}

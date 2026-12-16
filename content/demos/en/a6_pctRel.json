@@ -1,0 +1,36 @@
+{
+ "kind": "a6_pctRel",
+ "items": [
+  {
+   "title": "x% of y = y% of x",
+   "goal": "Swapping the percent and the number gives the same answer",
+   "demo": {
+    "title": "25% of 48",
+    "q": "25% of 48 = ? (the easy way)",
+    "opts": {
+     "A": "12",
+     "B": "24",
+     "C": "48",
+     "D": "6"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Swap",
+      "board": [
+       "25% of 48 = 48% of 25"
+      ],
+      "again": "Both are 48 × 25 ÷ 100. Pick the easy side."
+     },
+     {
+      "h": "Step 2: Easy",
+      "board": [
+       "25% = 1/4",
+       "48 ÷ 4 = 12"
+      ]
+     }
+    ],
+    "answer": "So the right answer is A, 12."
+   }
+  }
+ ]
+}

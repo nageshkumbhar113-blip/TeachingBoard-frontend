@@ -1,0 +1,37 @@
+{
+ "kind": "a6_bigOps",
+ "items": [
+  {
+   "title": "Adding big numbers",
+   "goal": "Line up by place",
+   "demo": {
+    "title": "Total people",
+    "q": "A fair had 4,56,789 visitors on day one and 3,48,256 on day two. How many in all?",
+    "opts": {
+     "A": "8,05,045",
+     "B": "7,95,045",
+     "C": "8,04,045",
+     "D": "8,05,145"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Set out",
+      "board": [
+       "  4,56,789",
+       "+ 3,48,256",
+       "= 8,05,045"
+      ],
+      "again": "Start at the ones: 9 + 6 = 15, write 5, carry 1. Do not forget a carry at any place."
+     },
+     {
+      "h": "Step 2: Check by estimate",
+      "board": [
+       "4.6 lakh + 3.5 lakh = 8.1 lakh ✓"
+      ]
+     }
+    ],
+    "answer": "So the right answer is A, 8,05,045."
+   }
+  }
+ ]
+}

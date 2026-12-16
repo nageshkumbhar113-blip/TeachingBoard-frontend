@@ -1,0 +1,36 @@
+{
+ "kind": "a6_avgMonth",
+ "items": [
+  {
+   "title": "Average over a month",
+   "goal": "Count the Sundays first",
+   "demo": {
+    "title": "Daily visitors",
+    "q": "A 30-day month starts on a Sunday. Sundays average 510 visitors, other days 240. Daily average for the month?",
+    "opts": {
+     "A": "285",
+     "B": "375",
+     "C": "270",
+     "D": "300"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Sundays",
+      "board": [
+       "1, 8, 15, 22, 29 → 5 Sundays, 25 others"
+      ],
+      "again": "The month starts on Sunday, so the 29th is Sunday too: 5 Sundays."
+     },
+     {
+      "h": "Step 2: Average",
+      "board": [
+       "5 × 510 + 25 × 240 = 2550 + 6000 = 8550",
+       "8550 ÷ 30 = 285"
+      ]
+     }
+    ],
+    "answer": "So the right answer is A, 285."
+   }
+  }
+ ]
+}

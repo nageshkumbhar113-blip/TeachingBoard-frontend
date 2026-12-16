@@ -1,0 +1,36 @@
+{
+ "kind": "a6_ratioShare",
+ "items": [
+  {
+   "title": "Sharing in a ratio",
+   "goal": "One part = total ÷ sum of parts",
+   "demo": {
+    "title": "The bigger share",
+    "q": "720 rupees are shared in the ratio 4 : 5. What is the bigger share?",
+    "opts": {
+     "A": "400",
+     "B": "320",
+     "C": "360",
+     "D": "450"
+    },
+    "steps": [
+     {
+      "h": "Step 1: One part",
+      "board": [
+       "4 + 5 = 9",
+       "720 ÷ 9 = 80"
+      ]
+     },
+     {
+      "h": "Step 2: Shares",
+      "board": [
+       "4 × 80 = 320, 5 × 80 = 400"
+      ],
+      "again": "Check that the shares add to 720."
+     }
+    ],
+    "answer": "So the right answer is A, 400."
+   }
+  }
+ ]
+}

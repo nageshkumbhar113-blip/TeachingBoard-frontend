@@ -1,0 +1,35 @@
+{
+ "kind": "a6_ratioSimp",
+ "items": [
+  {
+   "title": "Simplify a ratio",
+   "goal": "Same unit first, then divide by the HCF",
+   "demo": {
+    "title": "1.5 m : 75 cm",
+    "q": "Ratio of 1.5 m to 75 cm?",
+    "opts": {
+     "A": "1 : 50",
+     "B": "2 : 1",
+     "C": "1 : 2",
+     "D": "15 : 75"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Units",
+      "board": [
+       "1.5 m = 150 cm"
+      ],
+      "again": "You cannot compare metres with centimetres; first make both cm."
+     },
+     {
+      "h": "Step 2: Simplify",
+      "board": [
+       "150 : 75 = 2 : 1"
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, 2 : 1."
+   }
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "kind": "a6_hcfDiff",
+ "items": [
+  {
+   "title": "HCF and difference",
+   "goal": "Both are multiples of the HCF, and the HCF must be exactly that",
+   "demo": {
+    "title": "Which pair",
+    "q": "Two numbers have HCF 8 and difference 32. Which pair?",
+    "opts": {
+     "A": "32, 64",
+     "B": "40, 72",
+     "C": "24, 48",
+     "D": "16, 48"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Check the difference",
+      "board": [
+       "A 32 ✓, B 32 ✓, C 24 ✗, D 32 ✓"
+      ]
+     },
+     {
+      "h": "Step 2: Check the HCF",
+      "board": [
+       "32, 64 → 32 ✗",
+       "40, 72 → 8 ✓",
+       "16, 48 → 16 ✗"
+      ],
+      "again": "Being multiples of 8 is not enough; there must be no bigger common divisor."
+     }
+    ],
+    "answer": "So the right answer is B, 40 and 72."
+   }
+  }
+ ]
+}

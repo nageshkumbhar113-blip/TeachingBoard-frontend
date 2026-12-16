@@ -1,0 +1,36 @@
+{
+ "kind": "a6_distrib",
+ "items": [
+  {
+   "title": "Distributive property",
+   "goal": "a × (b − c) = a × b − a × c",
+   "demo": {
+    "title": "7 × 98",
+    "q": "Use the distributive property: 7 × 98 = ?",
+    "opts": {
+     "A": "686",
+     "B": "700",
+     "C": "696",
+     "D": "676"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Near 100",
+      "board": [
+       "7 × 98 = 7 × (100 − 2)"
+      ]
+     },
+     {
+      "h": "Step 2: Share out",
+      "board": [
+       "700 − 14 = 686"
+      ],
+      "again": "The 7 multiplies each number in the bracket, so 7 × 100 and 7 × 2."
+     }
+    ],
+    "answer": "So the right answer is A, 686.",
+    "tip": "a × b = b × a is commutative; (a × b) × c = a × (b × c) is associative."
+   }
+  }
+ ]
+}

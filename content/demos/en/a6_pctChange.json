@@ -1,0 +1,36 @@
+{
+ "kind": "a6_pctChange",
+ "items": [
+  {
+   "title": "Percent increase",
+   "goal": "Increase ÷ old value × 100",
+   "demo": {
+    "title": "80 to 100",
+    "q": "A price went from 80 to 100 rupees. What is the percent increase?",
+    "opts": {
+     "A": "20%",
+     "B": "25%",
+     "C": "80%",
+     "D": "125%"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Increase",
+      "board": [
+       "100 − 80 = 20"
+      ]
+     },
+     {
+      "h": "Step 2: On the old value",
+      "board": [
+       "20 ÷ 80 × 100 = 25%"
+      ],
+      "again": "The increase is always measured on the earlier value, not the new one."
+     }
+    ],
+    "answer": "So the right answer is B, 25%.",
+    "trap": "20 ÷ 100 = 20% uses the wrong base."
+   }
+  }
+ ]
+}

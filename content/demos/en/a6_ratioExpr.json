@@ -1,0 +1,30 @@
+{
+ "kind": "a6_ratioExpr",
+ "items": [
+  {
+   "title": "Expressions from x : y",
+   "goal": "Put x = 3 and y = 5",
+   "demo": {
+    "title": "Find the ratio",
+    "q": "If x : y = 3 : 5, find (2x + 5y) : (2x + 3y).",
+    "opts": {
+     "A": "31 : 21",
+     "B": "21 : 31",
+     "C": "11 : 9",
+     "D": "3 : 5"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Values",
+      "board": [
+       "2 × 3 + 5 × 5 = 31",
+       "2 × 3 + 3 × 5 = 21"
+      ],
+      "again": "The ratio stays the same whether x, y are 3, 5 or 6, 10."
+     }
+    ],
+    "answer": "So the right answer is A, 31 : 21."
+   }
+  }
+ ]
+}

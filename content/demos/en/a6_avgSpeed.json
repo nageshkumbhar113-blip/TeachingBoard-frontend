@@ -1,0 +1,37 @@
+{
+ "kind": "a6_avgSpeed",
+ "items": [
+  {
+   "title": "Average speed",
+   "goal": "Average speed = total distance ÷ total time",
+   "demo": {
+    "title": "There and back",
+    "q": "Someone goes at 30 km an hour and returns at 60 km an hour. Average speed?",
+    "opts": {
+     "A": "45",
+     "B": "40",
+     "C": "50",
+     "D": "35"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Take 60 km",
+      "board": [
+       "going 2 hours, back 1 hour",
+       "120 km in 3 hours"
+      ],
+      "again": "Pick a distance both speeds divide; the times come out whole."
+     },
+     {
+      "h": "Step 2: Average",
+      "board": [
+       "120 ÷ 3 = 40"
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, 40.",
+    "trap": "(30 + 60) ÷ 2 = 45 is wrong; more time went at the slow speed."
+   }
+  }
+ ]
+}

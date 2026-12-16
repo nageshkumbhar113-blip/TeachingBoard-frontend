@@ -1,0 +1,36 @@
+{
+ "kind": "a6_kmhMs",
+ "items": [
+  {
+   "title": "km/h to m/s",
+   "goal": "km/h × 5/18 = m/s",
+   "demo": {
+    "title": "54 km/h",
+    "q": "54 km an hour is how many metres a second?",
+    "opts": {
+     "A": "15",
+     "B": "30",
+     "C": "18",
+     "D": "150"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Why 5/18",
+      "board": [
+       "1 km/h = 1000 m ÷ 3600 s = 5/18"
+      ]
+     },
+     {
+      "h": "Step 2: Multiply",
+      "board": [
+       "54 × 5/18 = 15"
+      ],
+      "again": "54 divided by 18 is 3, times 5."
+     }
+    ],
+    "answer": "So the right answer is A, 15.",
+    "tip": "Back: m/s × 18/5 = km/h. Compare speeds in one unit."
+   }
+  }
+ ]
+}

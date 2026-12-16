@@ -1,0 +1,36 @@
+{
+ "kind": "a6_intl",
+ "items": [
+  {
+   "title": "Indian and international system",
+   "goal": "International: a comma after every three digits from the right",
+   "demo": {
+    "title": "Move the commas",
+    "q": "Write 4,56,78,910 in the international system.",
+    "opts": {
+     "A": "45,678,910",
+     "B": "456,789,10",
+     "C": "4,567,8910",
+     "D": "45,67,89,10"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Remove the commas",
+      "board": [
+       "456789 10 → 45678910"
+      ]
+     },
+     {
+      "h": "Step 2: Threes",
+      "board": [
+       "45,678,910"
+      ],
+      "again": "The Indian system takes three, then twos. The international system takes threes all along: thousand, million."
+     }
+    ],
+    "answer": "So the right answer is A.",
+    "tip": "10 lakh = 1 million, 1 crore = 10 million."
+   }
+  }
+ ]
+}

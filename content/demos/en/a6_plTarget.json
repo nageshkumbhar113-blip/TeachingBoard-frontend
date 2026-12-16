@@ -1,0 +1,38 @@
+{
+ "kind": "a6_plTarget",
+ "items": [
+  {
+   "title": "Price for a target profit",
+   "goal": "Find the cost first",
+   "demo": {
+    "title": "For a 30% profit",
+    "q": "Selling a cycle at 1955 rupees gives 15% profit. At what price for 30% profit?",
+    "opts": {
+     "A": "2210",
+     "B": "2250",
+     "C": "2100",
+     "D": "2541.5"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Cost",
+      "board": [
+       "115% = 1955",
+       "1% = 17",
+       "cost = 1700"
+      ],
+      "again": "A 15 percent profit means the sale price is 115 percent of cost."
+     },
+     {
+      "h": "Step 2: New price",
+      "board": [
+       "130% = 130 × 17 = 2210"
+      ]
+     }
+    ],
+    "answer": "So the right answer is A, 2210.",
+    "trap": "Do not take 30% of 1955; profit is on cost."
+   }
+  }
+ ]
+}

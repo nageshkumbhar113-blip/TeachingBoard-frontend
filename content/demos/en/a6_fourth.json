@@ -1,0 +1,31 @@
+{
+ "kind": "a6_fourth",
+ "items": [
+  {
+   "title": "Fourth proportional",
+   "goal": "a : b = c : d → d = b × c ÷ a",
+   "demo": {
+    "title": "4, 6, 10",
+    "q": "Find the fourth proportional to 4, 6, 10.",
+    "opts": {
+     "A": "15",
+     "B": "12",
+     "C": "20",
+     "D": "8"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Proportion",
+      "board": [
+       "4 : 6 = 10 : x",
+       "4x = 60, x = 15"
+      ],
+      "again": "Product of the outer terms = product of the inner terms."
+     }
+    ],
+    "answer": "So the right answer is A, 15.",
+    "tip": "Mean proportional of 4 and 9 = √36 = 6."
+   }
+  }
+ ]
+}

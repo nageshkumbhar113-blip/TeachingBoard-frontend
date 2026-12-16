@@ -1,0 +1,35 @@
+{
+ "kind": "a6_bells",
+ "items": [
+  {
+   "title": "Bells ringing together again",
+   "goal": "Together again = LCM",
+   "demo": {
+    "title": "Next time",
+    "q": "Three bells ring every 6, 8 and 12 minutes. They rang together at 9:00. When together again?",
+    "opts": {
+     "A": "9:24",
+     "B": "9:48",
+     "C": "9:26",
+     "D": "10:00"
+    },
+    "steps": [
+     {
+      "h": "Step 1: LCM",
+      "board": [
+       "LCM(6, 8, 12) = 24"
+      ],
+      "again": "24 is the first number in all three tables: 6 four times, 8 three times, 12 twice."
+     },
+     {
+      "h": "Step 2: Time",
+      "board": [
+       "9:00 + 24 min = 9:24"
+      ]
+     }
+    ],
+    "answer": "So the right answer is A, 9:24."
+   }
+  }
+ ]
+}

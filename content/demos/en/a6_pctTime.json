@@ -1,0 +1,35 @@
+{
+ "kind": "a6_pctTime",
+ "items": [
+  {
+   "title": "Percent with different units",
+   "goal": "Same unit first",
+   "demo": {
+    "title": "84 hours",
+    "q": "84 hours is what percent of 5 days?",
+    "opts": {
+     "A": "84%",
+     "B": "16.8%",
+     "C": "60%",
+     "D": "70%"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Hours",
+      "board": [
+       "5 days = 120 hours"
+      ]
+     },
+     {
+      "h": "Step 2: Percent",
+      "board": [
+       "84 ÷ 120 × 100 = 70%"
+      ],
+      "again": "Hours and days cannot be compared directly; turn days into hours first."
+     }
+    ],
+    "answer": "So the right answer is D, 70%."
+   }
+  }
+ ]
+}

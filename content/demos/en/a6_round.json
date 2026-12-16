@@ -1,0 +1,35 @@
+{
+ "kind": "a6_round",
+ "items": [
+  {
+   "title": "To the nearest hundred",
+   "goal": "Next digit 5 or more → up",
+   "demo": {
+    "title": "4,768",
+    "q": "Round 4,768 to the nearest hundred.",
+    "opts": {
+     "A": "4,700",
+     "B": "4,800",
+     "C": "5,000",
+     "D": "4,770"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Hundreds digit",
+      "board": [
+       "4,7 68 → hundreds 7, tens 6"
+      ],
+      "again": "4,768 lies between 4,700 and 4,800, nearer 4,800 since 68 is more than 50."
+     },
+     {
+      "h": "Step 2: Up",
+      "board": [
+       "6 is 5 or more → 4,800"
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, 4,800."
+   }
+  }
+ ]
+}

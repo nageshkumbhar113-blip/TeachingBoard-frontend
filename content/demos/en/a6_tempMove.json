@@ -1,0 +1,30 @@
+{
+ "kind": "a6_tempMove",
+ "items": [
+  {
+   "title": "Temperature difference",
+   "goal": "Across zero, add both sides",
+   "demo": {
+    "title": "Highest and lowest",
+    "q": "The highest is 7 °C and the lowest −4 °C. What is the difference?",
+    "opts": {
+     "A": "3",
+     "B": "11",
+     "C": "−11",
+     "D": "4"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Subtract",
+      "board": [
+       "7 − (−4) = 7 + 4 = 11"
+      ],
+      "again": "On a thermometer, −4 to 0 is 4 degrees and 0 to 7 is 7 more: 11."
+     }
+    ],
+    "answer": "So the right answer is B, 11 °C.",
+    "trap": "7 − 4 = 3 is wrong."
+   }
+  }
+ ]
+}

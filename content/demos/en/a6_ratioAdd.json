@@ -1,0 +1,37 @@
+{
+ "kind": "a6_ratioAdd",
+ "items": [
+  {
+   "title": "Ratio after taking away",
+   "goal": "Cross multiply into an equation",
+   "demo": {
+    "title": "Which number",
+    "q": "What number taken from 41 and 55 makes the ratio 5 : 7?",
+    "opts": {
+     "A": "6",
+     "B": "5",
+     "C": "7",
+     "D": "4"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Equation",
+      "board": [
+       "7(41 − k) = 5(55 − k)",
+       "287 − 7k = 275 − 5k",
+       "2k = 12, k = 6"
+      ]
+     },
+     {
+      "h": "Step 2: Check",
+      "board": [
+       "35 : 49 = 5 : 7 ✓"
+      ],
+      "again": "With options, just subtract and see: 35 and 49."
+     }
+    ],
+    "answer": "So the right answer is A, 6."
+   }
+  }
+ ]
+}

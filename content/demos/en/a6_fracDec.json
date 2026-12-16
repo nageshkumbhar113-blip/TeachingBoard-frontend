@@ -1,0 +1,35 @@
+{
+ "kind": "a6_fracDec",
+ "items": [
+  {
+   "title": "Fraction to decimal",
+   "goal": "Top ÷ bottom",
+   "demo": {
+    "title": "3/8",
+    "q": "Write 3/8 as a decimal.",
+    "opts": {
+     "A": "0.375",
+     "B": "0.38",
+     "C": "3.8",
+     "D": "0.0375"
+    },
+    "steps": [
+     {
+      "h": "Step 1: 1/8",
+      "board": [
+       "1/8 = 0.125"
+      ],
+      "again": "Half is 0.5, half of that 0.25, half again 0.125."
+     },
+     {
+      "h": "Step 2: 3 times",
+      "board": [
+       "3 × 0.125 = 0.375"
+      ]
+     }
+    ],
+    "answer": "So the right answer is A, 0.375."
+   }
+  }
+ ]
+}

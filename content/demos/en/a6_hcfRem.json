@@ -1,0 +1,37 @@
+{
+ "kind": "a6_hcfRem",
+ "items": [
+  {
+   "title": "Divisor leaving given remainders",
+   "goal": "Take off the remainders, then the HCF",
+   "demo": {
+    "title": "The greatest number",
+    "q": "What is the greatest number that divides 82 and 69 leaving remainders 2 and 9?",
+    "opts": {
+     "A": "20",
+     "B": "10",
+     "C": "40",
+     "D": "5"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Remove the remainders",
+      "board": [
+       "82 − 2 = 80",
+       "69 − 9 = 60"
+      ],
+      "again": "With the remainder removed, the rest divides exactly. The greatest number dividing both is the HCF."
+     },
+     {
+      "h": "Step 2: HCF",
+      "board": [
+       "HCF(80, 60) = 20"
+      ]
+     }
+    ],
+    "answer": "So the right answer is A, 20.",
+    "trap": "The divisor must be bigger than the remainder: 20 > 9 ✓."
+   }
+  }
+ ]
+}

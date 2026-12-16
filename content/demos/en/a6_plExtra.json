@@ -1,0 +1,36 @@
+{
+ "kind": "a6_plExtra",
+ "items": [
+  {
+   "title": "Extra costs",
+   "goal": "Real cost = price + repairs",
+   "demo": {
+    "title": "Profit percent",
+    "q": "Ramesh bought a cupboard for 3900, spent 300 on paint and sold it for 4410. Profit percent?",
+    "opts": {
+     "A": "5%",
+     "B": "13%",
+     "C": "210%",
+     "D": "7%"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Real cost",
+      "board": [
+       "3900 + 300 = 4200"
+      ],
+      "again": "The paint was spent on the item, so add it to the cost."
+     },
+     {
+      "h": "Step 2: Profit",
+      "board": [
+       "4410 − 4200 = 210",
+       "210 ÷ 4200 × 100 = 5%"
+      ]
+     }
+    ],
+    "answer": "So the right answer is A, 5%."
+   }
+  }
+ ]
+}

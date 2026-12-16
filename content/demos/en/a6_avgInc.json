@@ -1,0 +1,36 @@
+{
+ "kind": "a6_avgInc",
+ "items": [
+  {
+   "title": "A batsman's average",
+   "goal": "Rise = (new score − old average) ÷ innings",
+   "demo": {
+    "title": "New average",
+    "q": "After 10 innings a batsman averages 40. He scores 62 in the 11th. New average?",
+    "opts": {
+     "A": "42",
+     "B": "41",
+     "C": "62",
+     "D": "44"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Totals",
+      "board": [
+       "10 × 40 = 400",
+       "400 + 62 = 462"
+      ]
+     },
+     {
+      "h": "Step 2: Average",
+      "board": [
+       "462 ÷ 11 = 42"
+      ],
+      "again": "The extra 22 runs are spread over 11 innings, 2 each."
+     }
+    ],
+    "answer": "So the right answer is A, 42."
+   }
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "kind": "a6_sameRem",
+ "items": [
+  {
+   "title": "The same remainder",
+   "goal": "HCF of the differences",
+   "demo": {
+    "title": "Greatest divisor",
+    "q": "What is the greatest number that leaves the same remainder with 38, 55 and 72?",
+    "opts": {
+     "A": "17",
+     "B": "34",
+     "C": "1",
+     "D": "13"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Differences",
+      "board": [
+       "55 − 38 = 17",
+       "72 − 55 = 17"
+      ],
+      "again": "With the same remainder, it cancels in the difference, so the difference divides exactly."
+     },
+     {
+      "h": "Step 2: HCF",
+      "board": [
+       "HCF(17, 17) = 17",
+       "38 = 17 × 2 + 4, 55 = 17 × 3 + 4 ✓"
+      ]
+     }
+    ],
+    "answer": "So the right answer is A, 17."
+   }
+  }
+ ]
+}

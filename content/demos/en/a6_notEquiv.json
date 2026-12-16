@@ -1,0 +1,32 @@
+{
+ "kind": "a6_notEquiv",
+ "items": [
+  {
+   "title": "Not an equivalent fraction",
+   "goal": "Equivalent only if top and bottom are multiplied by the same number",
+   "demo": {
+    "title": "Not equal to 2/3",
+    "q": "Which is not equal to 2/3?",
+    "opts": {
+     "A": "4/6",
+     "B": "6/9",
+     "C": "10/15",
+     "D": "8/15"
+    },
+    "steps": [
+     {
+      "h": "Step 1: The multiplier",
+      "board": [
+       "4/6: × 2 ✓",
+       "6/9: × 3 ✓",
+       "10/15: × 5 ✓",
+       "8/15: 8 ÷ 2 = 4 but 15 ÷ 3 = 5 ✗"
+      ],
+      "again": "The same multiplier top and bottom. In 8/15 the top is 4 times and the bottom 5 times."
+     }
+    ],
+    "answer": "So the right answer is D, 8/15."
+   }
+  }
+ ]
+}

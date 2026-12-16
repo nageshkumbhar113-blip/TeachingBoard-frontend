@@ -1,0 +1,35 @@
+{
+ "kind": "a6_countN",
+ "items": [
+  {
+   "title": "How many numbers",
+   "goal": "Between, ends left out = bigger − smaller − 1",
+   "demo": {
+    "title": "Numbers in between",
+    "q": "How many numbers lie between the largest 1-digit number and the smallest 3-digit number?",
+    "opts": {
+     "A": "90",
+     "B": "91",
+     "C": "89",
+     "D": "92"
+    },
+    "steps": [
+     {
+      "h": "Step 1: The ends",
+      "board": [
+       "9 and 100"
+      ]
+     },
+     {
+      "h": "Step 2: Count",
+      "board": [
+       "10 to 99 = 99 − 10 + 1 = 90"
+      ],
+      "again": "Between means neither 9 nor 100, so all the 2-digit numbers, which are 90."
+     }
+    ],
+    "answer": "So the right answer is A, 90."
+   }
+  }
+ ]
+}

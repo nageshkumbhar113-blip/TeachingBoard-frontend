@@ -1,0 +1,31 @@
+{
+ "kind": "a6_siRT",
+ "items": [
+  {
+   "title": "When interest equals principal",
+   "goal": "Years = 100 ÷ rate",
+   "demo": {
+    "title": "Money doubles",
+    "q": "At 5 percent a year, after how many years does interest equal the principal?",
+    "opts": {
+     "A": "20",
+     "B": "10",
+     "C": "5",
+     "D": "25"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Take 100",
+      "board": [
+       "interest 5 a year",
+       "100 ÷ 5 = 20 years"
+      ],
+      "again": "Interest equal to principal means the amount doubles. 5 a year on 100 takes 20 years to make 100."
+     }
+    ],
+    "answer": "So the right answer is A, 20.",
+    "tip": "If rate = time, rate² = interest × 100 ÷ principal."
+   }
+  }
+ ]
+}

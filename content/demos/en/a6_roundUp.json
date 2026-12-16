@@ -1,0 +1,35 @@
+{
+ "kind": "a6_roundUp",
+ "items": [
+  {
+   "title": "At least how many",
+   "goal": "Any remainder needs one more",
+   "demo": {
+    "title": "How many buses",
+    "q": "How many 40-seat buses are needed for 250 pupils?",
+    "opts": {
+     "A": "6",
+     "B": "7",
+     "C": "6.25",
+     "D": "8"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Divide",
+      "board": [
+       "250 ÷ 40 = 6 remainder 10"
+      ]
+     },
+     {
+      "h": "Step 2: The rest",
+      "board": [
+       "1 more bus for the 10 left → 7"
+      ],
+      "again": "You cannot order part of a bus or leave 10 pupils behind, so round up."
+     }
+    ],
+    "answer": "So the right answer is B, 7."
+   }
+  }
+ ]
+}
