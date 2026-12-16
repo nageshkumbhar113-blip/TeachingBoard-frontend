@@ -1,0 +1,29 @@
+{
+ "kind": "a6_cubeSide",
+ "items": [
+  {
+   "title": "Edge from the volume",
+   "goal": "Edge = cube root",
+   "demo": {
+    "title": "343",
+    "q": "A cube has volume 343 cubic cm. Find its edge.",
+    "opts": {
+     "A": "7 cm",
+     "B": "49 cm",
+     "C": "8 cm",
+     "D": "6 cm"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Recall cubes",
+      "board": [
+       "5³ = 125, 6³ = 216, 7³ = 343"
+      ],
+      "again": "Knowing cubes 1 to 10 makes it quick. 343 ends in 3, and so does 7³."
+     }
+    ],
+    "answer": "So the right answer is A, 7 cm."
+   }
+  }
+ ]
+}

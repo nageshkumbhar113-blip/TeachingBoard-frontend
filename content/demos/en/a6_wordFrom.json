@@ -1,0 +1,36 @@
+{
+ "kind": "a6_wordFrom",
+ "items": [
+  {
+   "title": "Words from a word's letters",
+   "goal": "Check every letter is there, and how often",
+   "demo": {
+    "title": "GRANDSON",
+    "q": "Which word cannot be made from the letters of GRANDSON?",
+    "opts": {
+     "A": "DRAGON",
+     "B": "ROADS",
+     "C": "SNORE",
+     "D": "GRAND"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Letters",
+      "board": [
+       "G R A N D S O N"
+      ]
+     },
+     {
+      "h": "Step 2: Check",
+      "board": [
+       "DRAGON ✓, ROADS ✓, GRAND ✓",
+       "SNORE: no E ✗"
+      ],
+      "again": "Cross off each letter in the big word. A word with a missing letter is out."
+     }
+    ],
+    "answer": "So the right answer is C, SNORE."
+   }
+  }
+ ]
+}

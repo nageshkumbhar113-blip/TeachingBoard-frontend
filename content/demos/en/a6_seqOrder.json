@@ -1,0 +1,31 @@
+{
+ "kind": "a6_seqOrder",
+ "items": [
+  {
+   "title": "Meaningful order",
+   "goal": "Build a ladder from small to big",
+   "demo": {
+    "title": "Order of places",
+    "q": "Order from small to big: 1. district 2. house 3. country 4. village 5. state",
+    "opts": {
+     "A": "2, 4, 1, 5, 3",
+     "B": "4, 2, 1, 5, 3",
+     "C": "2, 4, 5, 1, 3",
+     "D": "2, 1, 4, 5, 3"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Ladder",
+      "board": [
+       "house → village → district → state → country",
+       "2, 4, 1, 5, 3"
+      ],
+      "again": "Each next place holds the one before: houses in a village, villages in a district."
+     }
+    ],
+    "answer": "So the right answer is A.",
+    "tip": "If asked for a place in the order, count in this ladder: district is third."
+   }
+  }
+ ]
+}

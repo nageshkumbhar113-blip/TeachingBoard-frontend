@@ -1,0 +1,35 @@
+{
+ "kind": "a6_triType",
+ "items": [
+  {
+   "title": "Kinds of triangles",
+   "goal": "By sides: equilateral, isosceles, scalene",
+   "demo": {
+    "title": "5, 5, 8",
+    "q": "A triangle has sides 5 cm, 5 cm, 8 cm. What kind is it?",
+    "opts": {
+     "A": "equilateral",
+     "B": "isosceles",
+     "C": "scalene",
+     "D": "right"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Sides",
+      "board": [
+       "two equal sides → isosceles"
+      ],
+      "again": "All three equal: equilateral; two equal: isosceles; all different: scalene."
+     },
+     {
+      "h": "Step 2: Right angle?",
+      "board": [
+       "5² + 5² = 50, not 64 → not right"
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, isosceles."
+   }
+  }
+ ]
+}

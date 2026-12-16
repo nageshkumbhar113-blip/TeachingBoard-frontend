@@ -1,0 +1,31 @@
+{
+ "kind": "a6_cubesJoin",
+ "items": [
+  {
+   "title": "Cubes joined into a cuboid",
+   "goal": "New length = edge × number of cubes",
+   "demo": {
+    "title": "Volume",
+    "q": "Six cubes of edge 3 cm are joined in a row. Volume of the cuboid?",
+    "opts": {
+     "A": "162 cubic cm",
+     "B": "54 cubic cm",
+     "C": "27 cubic cm",
+     "D": "18 cubic cm"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Sizes",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 80\" width=\"320\" height=\"80\"><rect x=\"10\" y=\"15\" width=\"50\" height=\"50\" fill=\"#d0ebff\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"60\" y=\"15\" width=\"50\" height=\"50\" fill=\"#d0ebff\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"110\" y=\"15\" width=\"50\" height=\"50\" fill=\"#d0ebff\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"160\" y=\"15\" width=\"50\" height=\"50\" fill=\"#d0ebff\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"210\" y=\"15\" width=\"50\" height=\"50\" fill=\"#d0ebff\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"260\" y=\"15\" width=\"50\" height=\"50\" fill=\"#d0ebff\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"140\" y=\"12\" font-size=\"12\" font-weight=\"700\" fill=\"#e8590c\">18 cm</text></svg>",
+      "board": [
+       "18 × 3 × 3 = 162"
+      ],
+      "again": "Joining loses nothing; 6 cubes of 27 each also give 162."
+     }
+    ],
+    "answer": "So the right answer is A, 162.",
+    "tip": "The surface area does drop, because joined faces go inside."
+   }
+  }
+ ]
+}

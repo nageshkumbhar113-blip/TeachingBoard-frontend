@@ -1,0 +1,38 @@
+{
+ "kind": "a6_emoji",
+ "items": [
+  {
+   "title": "Values of pictures",
+   "goal": "Start with the line that has one unknown",
+   "demo": {
+    "title": "Fruit puzzle",
+    "q": "mango + mango = 12, mango + banana = 15, banana + apple = 16. Find mango × banana + apple.",
+    "opts": {
+     "A": "61",
+     "B": "55",
+     "C": "70",
+     "D": "45"
+    },
+    "steps": [
+     {
+      "h": "Step 1: One by one",
+      "board": [
+       "mango = 6",
+       "banana = 15 − 6 = 9",
+       "apple = 16 − 9 = 7"
+      ],
+      "again": "The first line has one fruit only, so start there and carry each value into the next line."
+     },
+     {
+      "h": "Step 2: Order",
+      "board": [
+       "6 × 9 + 7 = 54 + 7 = 61"
+      ]
+     }
+    ],
+    "answer": "So the right answer is A, 61.",
+    "trap": "Multiply first, then add."
+   }
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "kind": "a6_rectNot",
+ "items": [
+  {
+   "title": "Rectangle of a given area",
+   "goal": "Check length × breadth = area",
+   "demo": {
+    "title": "Which cannot be",
+    "q": "A rectangle has area 80 sq cm. Which cannot be its sides?",
+    "opts": {
+     "A": "16 × 5",
+     "B": "20 × 4",
+     "C": "10 × 8",
+     "D": "40 × 4"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Products",
+      "board": [
+       "16 × 5 = 80 ✓",
+       "20 × 4 = 80 ✓",
+       "10 × 8 = 80 ✓",
+       "40 × 4 = 160 ✗"
+      ],
+      "again": "Multiply each option and see if it makes 80."
+     }
+    ],
+    "answer": "So the right answer is D."
+   }
+  }
+ ]
+}

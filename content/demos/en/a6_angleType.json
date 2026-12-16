@@ -1,0 +1,33 @@
+{
+ "kind": "a6_angleType",
+ "items": [
+  {
+   "title": "Kinds of angles",
+   "goal": "Acute < 90° < obtuse < 180° < reflex",
+   "demo": {
+    "title": "What is 135°",
+    "q": "What kind of angle is 135°?",
+    "opts": {
+     "A": "acute",
+     "B": "right",
+     "C": "obtuse",
+     "D": "reflex"
+    },
+    "steps": [
+     {
+      "h": "Step 1: The ranges",
+      "board": [
+       "0° to 90°: acute",
+       "90°: right",
+       "90° to 180°: obtuse",
+       "180° to 360°: reflex"
+      ],
+      "again": "135 is above 90 and below 180, so obtuse."
+     }
+    ],
+    "answer": "So the right answer is C, obtuse.",
+    "tip": "At 4 o'clock the hands make 120°, obtuse."
+   }
+  }
+ ]
+}

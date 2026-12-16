@@ -1,0 +1,37 @@
+{
+ "kind": "a6_starCount",
+ "items": [
+  {
+   "title": "वाढणारा आकृतिबंध",
+   "goal": "आकृती n: ओळी × स्तंभ यांचा नियम शोधा",
+   "demo": {
+    "title": "आकृती 5",
+    "q": "आकृती 1, 2, 3 मध्ये ठिपके 1 × 2, 2 × 3, 3 × 4 असे वाढतात. आकृती 5 मध्ये किती ठिपके?",
+    "opts": {
+     "A": "30",
+     "B": "25",
+     "C": "20",
+     "D": "42"
+    },
+    "steps": [
+     {
+      "h": "पायरी 1: नियम",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 110\" width=\"320\" height=\"110\"><circle cx=\"10\" cy=\"20\" r=\"6\" fill=\"#1c7ed6\"/><circle cx=\"28\" cy=\"20\" r=\"6\" fill=\"#1c7ed6\"/><text x=\"10\" y=\"100\" font-size=\"14\" font-weight=\"700\" fill=\"#e8590c\">1</text><circle cx=\"60\" cy=\"20\" r=\"6\" fill=\"#1c7ed6\"/><circle cx=\"78\" cy=\"20\" r=\"6\" fill=\"#1c7ed6\"/><circle cx=\"96\" cy=\"20\" r=\"6\" fill=\"#1c7ed6\"/><circle cx=\"60\" cy=\"38\" r=\"6\" fill=\"#1c7ed6\"/><circle cx=\"78\" cy=\"38\" r=\"6\" fill=\"#1c7ed6\"/><circle cx=\"96\" cy=\"38\" r=\"6\" fill=\"#1c7ed6\"/><text x=\"60\" y=\"100\" font-size=\"14\" font-weight=\"700\" fill=\"#e8590c\">2</text><circle cx=\"140\" cy=\"20\" r=\"6\" fill=\"#1c7ed6\"/><circle cx=\"158\" cy=\"20\" r=\"6\" fill=\"#1c7ed6\"/><circle cx=\"176\" cy=\"20\" r=\"6\" fill=\"#1c7ed6\"/><circle cx=\"194\" cy=\"20\" r=\"6\" fill=\"#1c7ed6\"/><circle cx=\"140\" cy=\"38\" r=\"6\" fill=\"#1c7ed6\"/><circle cx=\"158\" cy=\"38\" r=\"6\" fill=\"#1c7ed6\"/><circle cx=\"176\" cy=\"38\" r=\"6\" fill=\"#1c7ed6\"/><circle cx=\"194\" cy=\"38\" r=\"6\" fill=\"#1c7ed6\"/><circle cx=\"140\" cy=\"56\" r=\"6\" fill=\"#1c7ed6\"/><circle cx=\"158\" cy=\"56\" r=\"6\" fill=\"#1c7ed6\"/><circle cx=\"176\" cy=\"56\" r=\"6\" fill=\"#1c7ed6\"/><circle cx=\"194\" cy=\"56\" r=\"6\" fill=\"#1c7ed6\"/><text x=\"140\" y=\"100\" font-size=\"14\" font-weight=\"700\" fill=\"#e8590c\">3</text></svg>",
+      "board": [
+       "आकृती n = n × (n + 1)",
+       "2, 6, 12"
+      ],
+      "again": "ओळी आकृतीच्या क्रमांकाइतक्या, स्तंभ एक जास्त."
+     },
+     {
+      "h": "पायरी 2: 5 वी",
+      "board": [
+       "5 × 6 = 30"
+      ]
+     }
+    ],
+    "answer": "म्हणून बरोबर उत्तर A, 30."
+   }
+  }
+ ]
+}

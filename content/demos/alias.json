@@ -194,5 +194,8 @@
  "a6_priceRatio": "a6_ratioSimp",
  "a6_ratioTable": "a6_ratioSimp",
  "a6_speedCmp": "a6_kmhMs",
- "a6_tempTable": "a6_tempMove"
+ "a6_tempTable": "a6_tempMove",
+ "a6_reflexFig": "a6_angleType",
+ "a6_seqPos": "a6_seqOrder",
+ "a6_shapeEq": "a6_emoji"
 }

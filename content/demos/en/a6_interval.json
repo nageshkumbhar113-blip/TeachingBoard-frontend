@@ -1,0 +1,29 @@
+{
+ "kind": "a6_interval",
+ "items": [
+  {
+   "title": "A bus every few minutes",
+   "goal": "Next bus = last bus + gap",
+   "demo": {
+    "title": "How long to wait",
+    "q": "A bus leaves every 40 minutes. One left 25 minutes ago. How long until the next?",
+    "opts": {
+     "A": "15 min",
+     "B": "25 min",
+     "C": "40 min",
+     "D": "65 min"
+    },
+    "steps": [
+     {
+      "h": "Step 1: What is left",
+      "board": [
+       "40 − 25 = 15"
+      ],
+      "again": "The last bus left 25 minutes ago and the next comes at minute 40, so 15 are left."
+     }
+    ],
+    "answer": "So the right answer is A, 15 minutes."
+   }
+  }
+ ]
+}

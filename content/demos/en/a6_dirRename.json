@@ -1,0 +1,35 @@
+{
+ "kind": "a6_dirRename",
+ "items": [
+  {
+   "title": "Renamed directions",
+   "goal": "Find the turn, apply it to every direction",
+   "demo": {
+    "title": "What is east called",
+    "q": "If south is called south-east and north is called north-west, with the rest changed the same way, what is east called?",
+    "opts": {
+     "A": "north-east",
+     "B": "south-east",
+     "C": "north",
+     "D": "south"
+    },
+    "steps": [
+     {
+      "h": "Step 1: The turn",
+      "board": [
+       "south → south-east: 45° against the clock"
+      ],
+      "again": "From south, south-east is half a step towards east; north to north-west is the same half step round."
+     },
+     {
+      "h": "Step 2: East",
+      "board": [
+       "east → 45° against the clock → north-east"
+      ]
+     }
+    ],
+    "answer": "So the right answer is A, north-east."
+   }
+  }
+ ]
+}

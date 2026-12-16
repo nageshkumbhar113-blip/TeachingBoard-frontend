@@ -1,0 +1,31 @@
+{
+ "kind": "a6_triArea",
+ "items": [
+  {
+   "title": "Area of a triangle",
+   "goal": "1/2 × base × height",
+   "demo": {
+    "title": "Area",
+    "q": "Area of a triangle with base 12 cm and height 9 cm?",
+    "opts": {
+     "A": "54 sq cm",
+     "B": "108 sq cm",
+     "C": "21 sq cm",
+     "D": "27 sq cm"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Half a rectangle",
+      "board": [
+       "12 × 9 = 108",
+       "108 ÷ 2 = 54"
+      ],
+      "again": "A triangle is half the rectangle with the same base and height."
+     }
+    ],
+    "answer": "So the right answer is A, 54 sq cm.",
+    "trap": "108 forgets to halve."
+   }
+  }
+ ]
+}

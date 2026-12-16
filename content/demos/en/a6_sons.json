@@ -1,0 +1,30 @@
+{
+ "kind": "a6_sons",
+ "items": [
+  {
+   "title": "How many in the family",
+   "goal": "Count each generation apart",
+   "demo": {
+    "title": "Grandchildren",
+    "q": "Grandfather has 3 sons and each son has 4 children. How many grandchildren?",
+    "opts": {
+     "A": "12",
+     "B": "7",
+     "C": "15",
+     "D": "4"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Multiply",
+      "board": [
+       "3 × 4 = 12"
+      ],
+      "again": "Each son has his own 4 children. Three families means 4 three times."
+     }
+    ],
+    "answer": "So the right answer is A, 12.",
+    "trap": "Do not add 3 + 4 = 7."
+   }
+  }
+ ]
+}

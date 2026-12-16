@@ -1,0 +1,37 @@
+{
+ "kind": "a6_starCount",
+ "items": [
+  {
+   "title": "Growing pattern",
+   "goal": "Figure n: find the rows × columns rule",
+   "demo": {
+    "title": "Figure 5",
+    "q": "Figures 1, 2, 3 have dots in 1 × 2, 2 × 3, 3 × 4 grids. How many dots in figure 5?",
+    "opts": {
+     "A": "30",
+     "B": "25",
+     "C": "20",
+     "D": "42"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Rule",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 110\" width=\"320\" height=\"110\"><circle cx=\"10\" cy=\"20\" r=\"6\" fill=\"#1c7ed6\"/><circle cx=\"28\" cy=\"20\" r=\"6\" fill=\"#1c7ed6\"/><text x=\"10\" y=\"100\" font-size=\"14\" font-weight=\"700\" fill=\"#e8590c\">1</text><circle cx=\"60\" cy=\"20\" r=\"6\" fill=\"#1c7ed6\"/><circle cx=\"78\" cy=\"20\" r=\"6\" fill=\"#1c7ed6\"/><circle cx=\"96\" cy=\"20\" r=\"6\" fill=\"#1c7ed6\"/><circle cx=\"60\" cy=\"38\" r=\"6\" fill=\"#1c7ed6\"/><circle cx=\"78\" cy=\"38\" r=\"6\" fill=\"#1c7ed6\"/><circle cx=\"96\" cy=\"38\" r=\"6\" fill=\"#1c7ed6\"/><text x=\"60\" y=\"100\" font-size=\"14\" font-weight=\"700\" fill=\"#e8590c\">2</text><circle cx=\"140\" cy=\"20\" r=\"6\" fill=\"#1c7ed6\"/><circle cx=\"158\" cy=\"20\" r=\"6\" fill=\"#1c7ed6\"/><circle cx=\"176\" cy=\"20\" r=\"6\" fill=\"#1c7ed6\"/><circle cx=\"194\" cy=\"20\" r=\"6\" fill=\"#1c7ed6\"/><circle cx=\"140\" cy=\"38\" r=\"6\" fill=\"#1c7ed6\"/><circle cx=\"158\" cy=\"38\" r=\"6\" fill=\"#1c7ed6\"/><circle cx=\"176\" cy=\"38\" r=\"6\" fill=\"#1c7ed6\"/><circle cx=\"194\" cy=\"38\" r=\"6\" fill=\"#1c7ed6\"/><circle cx=\"140\" cy=\"56\" r=\"6\" fill=\"#1c7ed6\"/><circle cx=\"158\" cy=\"56\" r=\"6\" fill=\"#1c7ed6\"/><circle cx=\"176\" cy=\"56\" r=\"6\" fill=\"#1c7ed6\"/><circle cx=\"194\" cy=\"56\" r=\"6\" fill=\"#1c7ed6\"/><text x=\"140\" y=\"100\" font-size=\"14\" font-weight=\"700\" fill=\"#e8590c\">3</text></svg>",
+      "board": [
+       "figure n = n × (n + 1)",
+       "2, 6, 12"
+      ],
+      "again": "Rows equal the figure number, columns one more."
+     },
+     {
+      "h": "Step 2: Fifth",
+      "board": [
+       "5 × 6 = 30"
+      ]
+     }
+    ],
+    "answer": "So the right answer is A, 30."
+   }
+  }
+ ]
+}

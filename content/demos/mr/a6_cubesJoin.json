@@ -1,0 +1,31 @@
+{
+ "kind": "a6_cubesJoin",
+ "items": [
+  {
+   "title": "घन जोडून इष्टिकाचिती",
+   "goal": "नवी लांबी = कड × घनांची संख्या",
+   "demo": {
+    "title": "घनफळ",
+    "q": "3 सेमी कडेचे 6 घन एका ओळीत जोडले. इष्टिकाचितीचे घनफळ?",
+    "opts": {
+     "A": "162 घसेमी",
+     "B": "54 घसेमी",
+     "C": "27 घसेमी",
+     "D": "18 घसेमी"
+    },
+    "steps": [
+     {
+      "h": "पायरी 1: मापे",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 80\" width=\"320\" height=\"80\"><rect x=\"10\" y=\"15\" width=\"50\" height=\"50\" fill=\"#d0ebff\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"60\" y=\"15\" width=\"50\" height=\"50\" fill=\"#d0ebff\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"110\" y=\"15\" width=\"50\" height=\"50\" fill=\"#d0ebff\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"160\" y=\"15\" width=\"50\" height=\"50\" fill=\"#d0ebff\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"210\" y=\"15\" width=\"50\" height=\"50\" fill=\"#d0ebff\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"260\" y=\"15\" width=\"50\" height=\"50\" fill=\"#d0ebff\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"130\" y=\"12\" font-size=\"12\" font-weight=\"700\" fill=\"#e8590c\">18 सेमी</text></svg>",
+      "board": [
+       "18 × 3 × 3 = 162"
+      ],
+      "again": "जोडल्याने काहीही कमी-जास्त होत नाही; 6 घनांचे घनफळ मिळवले तरी 6 × 27 = 162."
+     }
+    ],
+    "answer": "म्हणून बरोबर उत्तर A, 162.",
+    "tip": "पृष्ठफळ मात्र कमी होते, कारण जोडलेली पृष्ठे आत जातात."
+   }
+  }
+ ]
+}

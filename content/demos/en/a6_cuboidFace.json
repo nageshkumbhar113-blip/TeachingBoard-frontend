@@ -1,0 +1,29 @@
+{
+ "kind": "a6_cuboidFace",
+ "items": [
+  {
+   "title": "Base area and height",
+   "goal": "Volume = base area × height",
+   "demo": {
+    "title": "Volume of the box",
+    "q": "A box has base area 48 sq cm and height 7 cm. Volume?",
+    "opts": {
+     "A": "336 cubic cm",
+     "B": "55 cubic cm",
+     "C": "96 cubic cm",
+     "D": "672 cubic cm"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Layers",
+      "board": [
+       "48 × 7 = 336"
+      ],
+      "again": "One layer on the base holds 48 cubes, and 7 layers stack up."
+     }
+    ],
+    "answer": "So the right answer is A, 336."
+   }
+  }
+ ]
+}

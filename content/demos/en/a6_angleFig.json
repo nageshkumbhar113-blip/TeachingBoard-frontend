@@ -1,0 +1,32 @@
+{
+ "kind": "a6_angleFig",
+ "items": [
+  {
+   "title": "Angles at crossing lines",
+   "goal": "Neighbours add to 180°, opposites are equal",
+   "demo": {
+    "title": "Find y",
+    "q": "Two lines cross at O. One angle is 55° and y is next to it. Find y.",
+    "opts": {
+     "A": "55°",
+     "B": "35°",
+     "C": "125°",
+     "D": "135°"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Figure",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 170\" width=\"240\" height=\"170\"><g stroke=\"currentColor\" stroke-width=\"2.5\"><line x1=\"20\" y1=\"30\" x2=\"220\" y2=\"140\"/><line x1=\"20\" y1=\"140\" x2=\"220\" y2=\"30\"/></g><text x=\"112\" y=\"74\" font-size=\"16\" font-weight=\"700\" fill=\"currentColor\">O</text><text x=\"150\" y=\"92\" font-size=\"16\" font-weight=\"700\" fill=\"#e8590c\">55°</text><text x=\"112\" y=\"128\" font-size=\"16\" font-weight=\"700\" fill=\"#1c7ed6\">y</text></svg>",
+      "board": [
+       "55° + y = 180°",
+       "y = 125°"
+      ],
+      "again": "Two angles side by side on a straight line make a straight angle, 180 degrees."
+     }
+    ],
+    "answer": "So the right answer is C, 125°.",
+    "tip": "Opposite angles are equal: 55° faces 55°."
+   }
+  }
+ ]
+}

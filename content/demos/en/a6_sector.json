@@ -1,0 +1,29 @@
+{
+ "kind": "a6_sector",
+ "items": [
+  {
+   "title": "Equal parts of a circle",
+   "goal": "Angle of one part = 360° ÷ parts",
+   "demo": {
+    "title": "Pieces of a chapati",
+    "q": "A round chapati is cut from the centre into 15 equal pieces. What angle does each make at the centre?",
+    "opts": {
+     "A": "24°",
+     "B": "15°",
+     "C": "20°",
+     "D": "36°"
+    },
+    "steps": [
+     {
+      "h": "Step 1: A full turn",
+      "board": [
+       "360° ÷ 15 = 24°"
+      ],
+      "again": "A full turn round the centre is 360 degrees, shared equally by 15."
+     }
+    ],
+    "answer": "So the right answer is A, 24°."
+   }
+  }
+ ]
+}

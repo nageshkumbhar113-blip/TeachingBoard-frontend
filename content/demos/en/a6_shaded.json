@@ -1,0 +1,32 @@
+{
+ "kind": "a6_shaded",
+ "items": [
+  {
+   "title": "Area of the shaded part",
+   "goal": "A triangle on the rectangle's side → half the area",
+   "demo": {
+    "title": "The shaded triangle",
+    "q": "In a 50 m by 24 m rectangle a triangle is shaded: base the bottom side, top on the upper side. Shaded area?",
+    "opts": {
+     "A": "600 sq m",
+     "B": "1200 sq m",
+     "C": "300 sq m",
+     "D": "400 sq m"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Figure",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 260 140\" width=\"260\" height=\"140\"><rect x=\"10\" y=\"10\" width=\"240\" height=\"120\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\"/><polygon points=\"10,130 250,130 150,10\" fill=\"#e8590c\" fill-opacity=\"0.35\" stroke=\"#e8590c\" stroke-width=\"2\"/><text x=\"110\" y=\"126\" font-size=\"13\" font-weight=\"700\" fill=\"currentColor\">50</text><text x=\"232\" y=\"76\" font-size=\"13\" font-weight=\"700\" fill=\"currentColor\">24</text></svg>",
+      "board": [
+       "base 50, height 24",
+       "1/2 × 50 × 24 = 600"
+      ],
+      "again": "Wherever the top sits on the upper side, the height is the rectangle's width, so it is always half."
+     }
+    ],
+    "answer": "So the right answer is A, 600 sq m.",
+    "tip": "Unshaded = 1200 − 600 = 600."
+   }
+  }
+ ]
+}
