@@ -1,0 +1,35 @@
+{
+ "kind": "r7dictOrder",
+ "items": [
+  {
+   "title": "Dictionary order",
+   "goal": "First letter; if equal, the second",
+   "demo": {
+    "title": "The third word",
+    "q": "In dictionary order, which word is third? lotus, mango, house, kite, chalk",
+    "opts": {
+     "A": "lotus",
+     "B": "kite",
+     "C": "house",
+     "D": "mango"
+    },
+    "steps": [
+     {
+      "h": "Step 1: First letters",
+      "board": [
+       "c, h, k, l, m"
+      ],
+      "again": "In English just follow a, b, c to z."
+     },
+     {
+      "h": "Step 2: Order",
+      "board": [
+       "chalk, house, kite, lotus, mango"
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, kite."
+   }
+  }
+ ]
+}

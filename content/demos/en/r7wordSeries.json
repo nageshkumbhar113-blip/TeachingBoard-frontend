@@ -1,0 +1,35 @@
+{
+ "kind": "r7wordSeries",
+ "items": [
+  {
+   "title": "Letter-pair series",
+   "goal": "Watch each position separately",
+   "demo": {
+    "title": "Next pair",
+    "q": "AZ, BY, CX, DW, ?",
+    "opts": {
+     "A": "EU",
+     "B": "FV",
+     "C": "EV",
+     "D": "EW"
+    },
+    "steps": [
+     {
+      "h": "Step 1: First letters",
+      "board": [
+       "A, B, C, D → E (+1)"
+      ]
+     },
+     {
+      "h": "Step 2: Second letters",
+      "board": [
+       "Z, Y, X, W → V (−1)"
+      ],
+      "again": "The first letter moves forward, the second moves back. Each pair is opposite letters, like A and Z."
+     }
+    ],
+    "answer": "So the right answer is C, EV."
+   }
+  }
+ ]
+}

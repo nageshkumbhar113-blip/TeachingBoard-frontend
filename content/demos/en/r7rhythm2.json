@@ -1,0 +1,35 @@
+{
+ "kind": "r7rhythm2",
+ "items": [
+  {
+   "title": "Rhythm: the group rotates",
+   "goal": "The group goes abc, bca, cab",
+   "demo": {
+    "title": "The blanks",
+    "q": "a b c b __ a c __ b",
+    "opts": {
+     "A": "c a",
+     "B": "a c",
+     "C": "b a",
+     "D": "c b"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Groups of three",
+      "board": [
+       "a b c | b __ a | c __ b"
+      ],
+      "again": "Move the first letter to the end to get the next group: abc gives bca, bca gives cab."
+     },
+     {
+      "h": "Step 2: Fill",
+      "board": [
+       "a b c | b c a | c a b"
+      ]
+     }
+    ],
+    "answer": "So the right answer is A, c a."
+   }
+  }
+ ]
+}

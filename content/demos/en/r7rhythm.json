@@ -1,0 +1,35 @@
+{
+ "kind": "r7rhythm",
+ "items": [
+  {
+   "title": "Find the rhythm",
+   "goal": "See after how many letters the group starts again",
+   "demo": {
+    "title": "The next two",
+    "q": "M N O P M N O P M N ? ?",
+    "opts": {
+     "A": "M N",
+     "B": "O P",
+     "C": "N O",
+     "D": "P M"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Make groups",
+      "board": [
+       "M N O P | M N O P | M N ? ?"
+      ],
+      "again": "When M comes back a new group starts. Each group has 4 letters."
+     },
+     {
+      "h": "Step 2: Complete the group",
+      "board": [
+       "M N O P"
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, O P."
+   }
+  }
+ ]
+}

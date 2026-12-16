@@ -1,0 +1,37 @@
+{
+ "kind": "r7setCode",
+ "items": [
+  {
+   "title": "Code from common letters",
+   "goal": "Letter common to two words = code common to them",
+   "demo": {
+    "title": "Code for P",
+    "q": "In a code BAT = 5 2 7, TAN = 7 2 9, NAP = 9 3 2 (order may differ). What is the code for P?",
+    "opts": {
+     "A": "2",
+     "B": "9",
+     "C": "3",
+     "D": "5"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Common to all three",
+      "board": [
+       "A in all three, 2 in all three → A = 2"
+      ]
+     },
+     {
+      "h": "Step 2: Pair by pair",
+      "board": [
+       "BAT, TAN: T → 7",
+       "TAN, NAP: N → 9",
+       "NAP: P = the leftover 3"
+      ],
+      "again": "In NAP we know N = 9 and A = 2. The leftover letter is P and the leftover number is 3."
+     }
+    ],
+    "answer": "So the right answer is C, 3."
+   }
+  }
+ ]
+}

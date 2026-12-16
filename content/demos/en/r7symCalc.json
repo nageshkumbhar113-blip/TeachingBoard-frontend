@@ -1,0 +1,36 @@
+{
+ "kind": "r7symCalc",
+ "items": [
+  {
+   "title": "Swapped signs",
+   "goal": "Write the real signs first, then follow the order",
+   "demo": {
+    "title": "Find the value",
+    "q": "If P means +, Q means ×, R means − and S means ÷, find 8 Q 3 R 12 S 4 P 5.",
+    "opts": {
+     "A": "26",
+     "B": "16",
+     "C": "20",
+     "D": "31"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Real signs",
+      "board": [
+       "8 × 3 − 12 ÷ 4 + 5"
+      ]
+     },
+     {
+      "h": "Step 2: Order",
+      "board": [
+       "12 ÷ 4 = 3, 8 × 3 = 24",
+       "24 − 3 + 5 = 26"
+      ],
+      "again": "Divide and multiply first, then add and subtract from the left. Going straight left to right gives a wrong answer."
+     }
+    ],
+    "answer": "So the right answer is A, 26."
+   }
+  }
+ ]
+}

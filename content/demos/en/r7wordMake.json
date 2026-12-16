@@ -1,0 +1,35 @@
+{
+ "kind": "r7wordMake",
+ "items": [
+  {
+   "title": "Make a word",
+   "goal": "Find the word, then count the place",
+   "demo": {
+    "title": "The third letter",
+    "q": "Make an English word from E, H, S, O, U. What is the third letter from the left?",
+    "opts": {
+     "A": "O",
+     "B": "U",
+     "C": "S",
+     "D": "H"
+    },
+    "steps": [
+     {
+      "h": "Step 1: The word",
+      "board": [
+       "H O U S E"
+      ],
+      "again": "Five letters, a place to live: HOUSE."
+     },
+     {
+      "h": "Step 2: Position",
+      "board": [
+       "H(1) O(2) U(3)"
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, U."
+   }
+  }
+ ]
+}

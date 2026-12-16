@@ -1,0 +1,36 @@
+{
+ "kind": "r7gridPuzzle",
+ "items": [
+  {
+   "title": "Logic grid puzzle",
+   "goal": "Fix the sure ones first, then the rest",
+   "demo": {
+    "title": "Who plays cricket",
+    "q": "Gauri, Harsh and Chetan play cricket, chess and kabaddi, one each. Harsh plays chess. Gauri does not play cricket. Who plays cricket?",
+    "opts": {
+     "A": "Gauri",
+     "B": "Harsh",
+     "C": "Chetan",
+     "D": "cannot say"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Sure facts",
+      "board": [
+       "Harsh: chess ✓"
+      ]
+     },
+     {
+      "h": "Step 2: What is left",
+      "board": [
+       "Gauri: not cricket, not chess → kabaddi",
+       "Chetan: cricket"
+      ],
+      "again": "One game each. Harsh has chess, Gauri cannot have cricket, so Gauri has kabaddi. Cricket is left for Chetan."
+     }
+    ],
+    "answer": "So the right answer is C, Chetan."
+   }
+  }
+ ]
+}

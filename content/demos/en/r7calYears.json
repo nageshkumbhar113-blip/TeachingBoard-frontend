@@ -1,0 +1,38 @@
+{
+ "kind": "r7calYears",
+ "items": [
+  {
+   "title": "Same calendar",
+   "goal": "The calendar repeats when odd days add to a multiple of 7",
+   "demo": {
+    "title": "The 2023 calendar",
+    "q": "In which year will the 2023 calendar first be used again?",
+    "opts": {
+     "A": "2029",
+     "B": "2030",
+     "C": "2034",
+     "D": "2028"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Odd days",
+      "board": [
+       "ordinary year = 1, leap year = 2",
+       "2023 1, 2024 2, 2025 1, 2026 1, 2027 1, 2028 2"
+      ],
+      "again": "365 days is 52 weeks and 1 day, so the next year starts one weekday later, two after a leap year."
+     },
+     {
+      "h": "Step 2: Until it makes 7s",
+      "board": [
+       "2023 to 2033: 1+2+1+1+1+2+1+1+1+2+1 = 14",
+       "14 = 7 × 2, 2034 ordinary ✓"
+      ]
+     }
+    ],
+    "answer": "So the right answer is C, 2034.",
+    "trap": "Do not just add 6 years; count the odd days and check whether the new year is a leap year."
+   }
+  }
+ ]
+}

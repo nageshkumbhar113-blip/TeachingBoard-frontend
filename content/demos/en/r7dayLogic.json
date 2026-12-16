@@ -1,0 +1,35 @@
+{
+ "kind": "r7dayLogic",
+ "items": [
+  {
+   "title": "Day logic",
+   "goal": "The same day comes every 7 days",
+   "demo": {
+    "title": "45 days later",
+    "q": "Today is Monday. What day will it be 45 days later?",
+    "opts": {
+     "A": "Wednesday",
+     "B": "Thursday",
+     "C": "Friday",
+     "D": "Tuesday"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Drop whole weeks",
+      "board": [
+       "45 = 7 × 6 + 3"
+      ],
+      "again": "After 42 days it is Monday again, 6 full weeks. Only the 3 left over need counting."
+     },
+     {
+      "h": "Step 2: 3 ahead",
+      "board": [
+       "Monday → Tue, Wed, Thu"
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, Thursday."
+   }
+  }
+ ]
+}

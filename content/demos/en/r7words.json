@@ -1,0 +1,32 @@
+{
+ "kind": "r7words",
+ "items": [
+  {
+   "title": "Letter repeated inside a word",
+   "goal": "Check each word on its own",
+   "demo": {
+    "title": "How many words",
+    "q": "In \"Seema reads books daily.\" how many words have a letter repeated inside them?",
+    "opts": {
+     "A": "1",
+     "B": "2",
+     "C": "3",
+     "D": "4"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Check",
+      "board": [
+       "Seema: e twice ✓",
+       "reads ✗",
+       "books: o twice ✓",
+       "daily ✗"
+      ],
+      "again": "Look for the same letter twice in one word, not across words."
+     }
+    ],
+    "answer": "So the right answer is B, 2."
+   }
+  }
+ ]
+}

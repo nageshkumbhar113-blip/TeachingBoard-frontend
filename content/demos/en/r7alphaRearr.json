@@ -1,0 +1,37 @@
+{
+ "kind": "r7alphaRearr",
+ "items": [
+  {
+   "title": "Rearranged alphabet",
+   "goal": "Write the new order before counting",
+   "demo": {
+    "title": "The fifth letter",
+    "q": "The first 13 letters of the alphabet are reversed and the rest kept. What is the fifth letter from the left?",
+    "opts": {
+     "A": "E",
+     "B": "I",
+     "C": "H",
+     "D": "J"
+    },
+    "steps": [
+     {
+      "h": "Step 1: The new start",
+      "board": [
+       "M L K J I H ... A N O ... Z"
+      ],
+      "again": "Reversing the first 13 means it starts with M, the 13th letter."
+     },
+     {
+      "h": "Step 2: Count",
+      "board": [
+       "M1 L2 K3 J4 I5",
+       "13 − 5 + 1 = 9 = I"
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, I.",
+    "trap": "Do not take E, the fifth of the old order."
+   }
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "kind": "r7age2",
+ "items": [
+  {
+   "title": "Age: group average",
+   "goal": "New total − old total = newcomer's age",
+   "demo": {
+    "title": "The teacher's age",
+    "q": "The average age of 30 pupils is 12. With the teacher it becomes 13. How old is the teacher?",
+    "opts": {
+     "A": "43",
+     "B": "13",
+     "C": "42",
+     "D": "40"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Old total",
+      "board": [
+       "30 × 12 = 360"
+      ]
+     },
+     {
+      "h": "Step 2: New total",
+      "board": [
+       "31 × 13 = 403",
+       "403 − 360 = 43"
+      ],
+      "again": "With the teacher there are 31 people. The rise in the total is the teacher's age."
+     }
+    ],
+    "answer": "So the right answer is A, 43.",
+    "tip": "Shortcut: new average + 30 × rise = 13 + 30 = 43."
+   }
+  }
+ ]
+}

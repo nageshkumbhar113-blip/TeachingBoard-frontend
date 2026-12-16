@@ -1,0 +1,29 @@
+{
+ "kind": "r7sentCount",
+ "items": [
+  {
+   "title": "Counting words in a sentence",
+   "goal": "Tick each word as you count",
+   "demo": {
+    "title": "How many words",
+    "q": "In \"The cat and the dog ran home.\" how many words have exactly three letters?",
+    "opts": {
+     "A": "5",
+     "B": "6",
+     "C": "7",
+     "D": "4"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Word by word",
+      "board": [
+       "The ✓, cat ✓, and ✓, the ✓, dog ✓, ran ✓, home ✗"
+      ],
+      "again": "Count the letters of each word; home has four, so it is out."
+     }
+    ],
+    "answer": "So the right answer is B, 6."
+   }
+  }
+ ]
+}

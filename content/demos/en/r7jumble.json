@@ -1,0 +1,35 @@
+{
+ "kind": "r7jumble",
+ "items": [
+  {
+   "title": "Unjumble the word",
+   "goal": "Find the letter that starts it",
+   "demo": {
+    "title": "What it names",
+    "q": "Arrange R, O, C, A, R, T into a word. What does it name?",
+    "opts": {
+     "A": "fruit",
+     "B": "vegetable",
+     "C": "flower",
+     "D": "animal"
+    },
+    "steps": [
+     {
+      "h": "Step 1: The word",
+      "board": [
+       "C A R R O T → CARROT"
+      ],
+      "again": "Orange, long, grows under the ground."
+     },
+     {
+      "h": "Step 2: Kind",
+      "board": [
+       "carrot → vegetable"
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, vegetable."
+   }
+  }
+ ]
+}

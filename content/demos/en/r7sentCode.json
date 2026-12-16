@@ -1,0 +1,36 @@
+{
+ "kind": "r7sentCode",
+ "items": [
+  {
+   "title": "Sentence codes",
+   "goal": "Word common to two sentences = number common to them",
+   "demo": {
+    "title": "Code of one word",
+    "q": "\"red flower nice\" = 3 5 8, \"nice bird sings\" = 8 2 6, \"red bird\" = 6 3 (order mixed). What is the code for \"flower\"?",
+    "opts": {
+     "A": "3",
+     "B": "8",
+     "C": "5",
+     "D": "6"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Common words",
+      "board": [
+       "first and third: red → 3",
+       "first and second: nice → 8"
+      ],
+      "again": "One word sits in two sentences and one number sits in both, so that is its code."
+     },
+     {
+      "h": "Step 2: The leftover",
+      "board": [
+       "red flower nice = 3 5 8 → flower = 5"
+      ]
+     }
+    ],
+    "answer": "So the right answer is C, 5."
+   }
+  }
+ ]
+}

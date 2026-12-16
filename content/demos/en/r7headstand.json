@@ -1,0 +1,37 @@
+{
+ "kind": "r7headstand",
+ "items": [
+  {
+   "title": "Directions and turns",
+   "goal": "Draw each turn",
+   "demo": {
+    "title": "Where does he face",
+    "q": "Ravi faces east. He turns left 90°, then left again 45°. Which way does he face now?",
+    "opts": {
+     "A": "north",
+     "B": "north-west",
+     "C": "south-west",
+     "D": "north-east"
+    },
+    "steps": [
+     {
+      "h": "Step 1: East to north",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 220 220\" width=\"220\" height=\"220\"><circle cx=\"110\" cy=\"110\" r=\"80\" fill=\"none\" stroke=\"currentColor\" stroke-opacity=\"0.3\"/><g stroke=\"currentColor\" stroke-width=\"1.5\"><line x1=\"110.0\" y1=\"195.0\" x2=\"110.0\" y2=\"25.0\"/><line x1=\"49.9\" y1=\"170.1\" x2=\"170.1\" y2=\"49.9\"/><line x1=\"25.0\" y1=\"110.0\" x2=\"195.0\" y2=\"110.0\"/><line x1=\"49.9\" y1=\"49.9\" x2=\"170.1\" y2=\"170.1\"/></g><text x=\"104\" y=\"16\" font-size=\"14\" font-weight=\"700\" fill=\"#1c7ed6\">N</text><text x=\"104\" y=\"214\" font-size=\"14\" font-weight=\"700\" fill=\"#1c7ed6\">S</text><text x=\"204\" y=\"115\" font-size=\"14\" font-weight=\"700\" fill=\"#1c7ed6\">E</text><text x=\"6\" y=\"115\" font-size=\"14\" font-weight=\"700\" fill=\"#1c7ed6\">W</text><text x=\"24\" y=\"32\" font-size=\"14\" font-weight=\"700\" fill=\"#1c7ed6\">NW</text><g stroke=\"#e8590c\" stroke-width=\"4\" fill=\"none\"><line x1=\"110\" y1=\"110\" x2=\"180\" y2=\"110\"/><line x1=\"110\" y1=\"110\" x2=\"110\" y2=\"40\" stroke=\"#2b8a3e\"/><line x1=\"110\" y1=\"110\" x2=\"60\" y2=\"60\" stroke=\"#ae3ec9\"/></g></svg>",
+      "board": [
+       "east + left 90° = north"
+      ],
+      "again": "Turning left is turning against the clock. From east that brings you to north."
+     },
+     {
+      "h": "Step 2: Another 45°",
+      "board": [
+       "north + left 45° = north-west"
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, north-west.",
+    "tip": "In a headstand left-right flips: facing north, the right hand points west."
+   }
+  }
+ ]
+}

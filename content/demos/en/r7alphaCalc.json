@@ -1,0 +1,35 @@
+{
+ "kind": "r7alphaCalc",
+ "items": [
+  {
+   "title": "Alphabet arithmetic",
+   "goal": "Letter → number → work → letter",
+   "demo": {
+    "title": "Four times D",
+    "q": "Which letter's place is four times the place of D?",
+    "opts": {
+     "A": "P",
+     "B": "Q",
+     "C": "O",
+     "D": "L"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Work",
+      "board": [
+       "D = 4",
+       "4 × 4 = 16"
+      ]
+     },
+     {
+      "h": "Step 2: 16th letter",
+      "board": [
+       "O = 15 → P = 16"
+      ]
+     }
+    ],
+    "answer": "So the right answer is A, P."
+   }
+  }
+ ]
+}

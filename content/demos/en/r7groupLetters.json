@@ -1,0 +1,36 @@
+{
+ "kind": "r7groupLetters",
+ "items": [
+  {
+   "title": "Letter from groups",
+   "goal": "Write the groups out",
+   "demo": {
+    "title": "4th of the 3rd group",
+    "q": "The English alphabet is written in groups of five. What is the fourth letter of the third group?",
+    "opts": {
+     "A": "M",
+     "B": "N",
+     "C": "O",
+     "D": "L"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Groups",
+      "board": [
+       "ABCDE, FGHIJ, KLMNO, PQRST, UVWXY, Z"
+      ]
+     },
+     {
+      "h": "Step 2: Position",
+      "board": [
+       "third group KLMNO → fourth N",
+       "or 2 × 5 + 4 = 14 = N"
+      ],
+      "again": "The first two groups use 10 letters; the fourth after that is the 14th."
+     }
+    ],
+    "answer": "So the right answer is B, N."
+   }
+  }
+ ]
+}

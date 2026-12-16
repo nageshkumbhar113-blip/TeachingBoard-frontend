@@ -1,0 +1,35 @@
+{
+ "kind": "r7alphaPos",
+ "items": [
+  {
+   "title": "Place in the alphabet",
+   "goal": "Right adds, left subtracts",
+   "demo": {
+    "title": "6th to the right of H",
+    "q": "What is the 6th letter to the right of the 8th letter from the left?",
+    "opts": {
+     "A": "M",
+     "B": "N",
+     "C": "O",
+     "D": "B"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Add places",
+      "board": [
+       "8 + 6 = 14"
+      ]
+     },
+     {
+      "h": "Step 2: 14th letter",
+      "board": [
+       "EJOTY: E5 J10 O15 → 14 = N"
+      ],
+      "again": "Remember EJOTY: 5, 10, 15, 20, 25. O is 15, so N is 14."
+     }
+    ],
+    "answer": "So the right answer is B, N."
+   }
+  }
+ ]
+}

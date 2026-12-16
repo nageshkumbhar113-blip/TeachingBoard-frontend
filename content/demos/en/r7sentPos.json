@@ -1,0 +1,35 @@
+{
+ "kind": "r7sentPos",
+ "items": [
+  {
+   "title": "Place of a word in a sentence",
+   "goal": "From right = total − from left + 1",
+   "demo": {
+    "title": "Which from the right",
+    "q": "In \"Today all the children planted trees.\" which word from the right is \"children\"?",
+    "opts": {
+     "A": "4",
+     "B": "3",
+     "C": "2",
+     "D": "5"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Number them",
+      "board": [
+       "Today 1, all 2, the 3, children 4, planted 5, trees 6"
+      ]
+     },
+     {
+      "h": "Step 2: From the right",
+      "board": [
+       "6 − 4 + 1 = 3"
+      ],
+      "again": "Count from the right: last word 1, next 2, then 3. The formula gives the same."
+     }
+    ],
+    "answer": "So the right answer is B, 3."
+   }
+  }
+ ]
+}
