@@ -123,7 +123,7 @@ const SCHSTOCK = (() => {
     sus: (e, ctx) => B().IDIOM.some(x => nk(x[0]) === nk(e[1])) || ctx.idioms.has(nk(e[1])) ? '' : `"${e[1]}" हा वाक्प्रचार साठ्यात नाही — [वाक्प्रचार] मध्येही द्या`,
     keys: e => [nk(e[0])], have: () => new Set(B().IDIOM_FILL.map(x => nk(x[0]))), show: e => `${e[0]} → ${e[1]}`, apply: e => B().IDIOM_FILL.push(e), count: () => B().IDIOM_FILL.length, list: () => [] });
   K.push({ id: 'mrProverb', sub: MR, type: 'line', h: ['म्हणी', 'म्हण'], fmt: 'म्हणीचा पहिला भाग | दुसरा भाग | अर्थ', ex: ['थेंबे थेंबे | तळे साचे | थोडे थोडे जमवल्याने मोठा साठा होतो'], ask: 'प्रचलित म्हणी, दोन भागांत तोडून, अर्थासह',
-    parse: line => { const p = bar(line, 2); return [p[0], p[1], p[2] || '']; },
+    parse: line => { const p = bar(line, 3); return [p[0], p[1], p[2]]; },   // अर्थ required: the teacher explains the proverb from it (2026-12-16)
     keys: e => [nk(e[0] + e[1])], have: () => new Set(B().PROV.map(x => nk(x[0] + x[1]))), show: e => `${e[0]} ${e[1]}${e[2] ? ' — ' + e[2] : ''}`,
     apply: e => { B().PROV.push([e[0], e[1]]); if (e[2]) B().PROV_MEAN.push([`${e[0]} ${e[1]}`, e[2]]); }, count: () => B().PROV.length, list: () => B().PROV.map(x => x[0] + ' ' + x[1]) });
   pair({ id: 'mrAlank', sub: MR, h: ['अलंकारिक', 'अलंकारिक शब्द'], bank: 'ALANK', fmt: 'अलंकारिक शब्द = अर्थ', ex: ['कुंभकर्ण = खूप झोपणारा'], ask: 'प्रचलित अलंकारिक शब्द' });
@@ -205,13 +205,17 @@ const SCHSTOCK = (() => {
   function fill(o) {
     K.push({ type: 'line', exam: E7, ...o,
       parse: line => {
-        const p = line.split('|').map(x => x.trim()); if (p.length < 3) throw '"वाक्य | उत्तर | 3 चुकीचे पर्याय" हवे';
+        const p = line.split('|').map(x => x.trim());
+        // optional last part "why: word = meaning; word = meaning" — the teacher says what each option means (owner 2026-12-16)
+        const why = p.length > 3 && /^(why|का)\s*:/i.test(p[p.length - 1]) ? p.pop().replace(/^(why|का)\s*:\s*/i, '') : '';
+        if (p.length < 3) throw '"वाक्य | उत्तर | 3 चुकीचे पर्याय" हवे';
         let s = p[0].replace(/\s+\/\s+/g, '\n'); const a = p[1], w = (p.length > 3 ? p.slice(2) : list(p[2])).filter(Boolean);
         if (!o.noBlank && !/_{3,}|\.{4,}/.test(s)) throw 'वाक्यात रिकामी जागा ____ हवी'; s = s.replace(/\.{4,}|_{3,}/, '____');
         if (w.length < 3 || new Set([a, ...w.slice(0, 3)].map(nk)).size < 4) throw 'उत्तर व 3 वेगळे चुकीचे पर्याय हवेत';
-        return [s, a, w.slice(0, 3)];
+        if (o.why && !why) throw 'शेवटी "why: पर्याय = अर्थ; पर्याय = अर्थ" हवे (teacher चुकीचा पर्याय का चुकीचा ते सांगतो)';
+        return why ? [s, a, w.slice(0, 3), why] : [s, a, w.slice(0, 3)];
       },
-      keys: e => [nk(e[0])], have: () => new Set(B7()[o.bank].map(x => nk(x[0]))), show: e => `${e[0].replace(/\n/g, ' / ').replace('____', `[${e[1]}]`)} ✘ ${e[2].join(', ')}`,
+      keys: e => [nk(e[0])], have: () => new Set(B7()[o.bank].map(x => nk(x[0]))), show: e => `${e[0].replace(/\n/g, ' / ').replace('____', `[${e[1]}]`)} ✘ ${e[2].join(', ')}${e[3] ? ` — why: ${e[3]}` : ''}`,
       apply: e => B7()[o.bank].push(e), count: () => B7()[o.bank].length, list: () => B7()[o.bank].map(x => x[0].slice(0, 50)) });
   }
   // one sentence per line
@@ -273,8 +277,8 @@ const SCHSTOCK = (() => {
 
   // English 7th
   pair7({ id: 's7Opp', sub: EN, h: ['Opposites', 'Opposite words'], bank: 'OPP7', both: true, fmt: 'word = opposite', ex: ['ancient = modern', 'accept = refuse'], ask: 'Std 7 level words, lowercase; one clear opposite each' });
-  fill({ id: 's7Phrase', sub: EN, h: ['Phrases', 'Phrasal verbs'], bank: 'PHRASE', fmt: 'sentence with ____ | correct phrase | wrong1, wrong2, wrong3', ex: ['The firemen soon ____ the fire. | put out | put on, put up, put off'], ask: 'phrasal verbs and phrases like "in spite of", "plenty of"; the three wrong options must be clearly wrong in that sentence' });
-  fill({ id: 's7Homo', sub: EN, h: ['Homophones'], bank: 'HOMO', fmt: 'sentence with ____ | correct word | wrong1, wrong2, wrong3', ex: ['The ____ rises in the east. | sun | son, sum, soon'], ask: 'the wrong options are homophones or look-alike words' });
+  fill({ id: 's7Phrase', sub: EN, h: ['Phrases', 'Phrasal verbs'], bank: 'PHRASE', why: true, fmt: 'sentence with ____ | correct phrase | wrong1, wrong2, wrong3 | why: each option = its meaning; …', ex: ['The firemen soon ____ the fire. | put out | put on, put up, put off | why: put out = stop a fire; put on = wear; put up = raise or stay; put off = postpone'], ask: 'phrasal verbs and phrases like "in spite of", "plenty of"; the three wrong options must be clearly wrong in that sentence; after "why:" give the short meaning of ALL four options' });
+  fill({ id: 's7Homo', sub: EN, h: ['Homophones'], bank: 'HOMO', why: true, fmt: 'sentence with ____ | correct word | wrong1, wrong2, wrong3 | why: each option = its meaning; …', ex: ['The ____ rises in the east. | sun | son, sum, soon | why: sun = the star that gives us light; son = a male child; sum = a total; soon = in a short time'], ask: 'the wrong options are homophones or look-alike words; after "why:" give the short meaning of ALL four options (a made-up spelling = "not a word")' });
   fill({ id: 's7Modal', sub: EN, h: ['Modals', 'Modal auxiliaries'], bank: 'MODAL', fmt: 'sentence with ____ | correct modal | wrong1, wrong2, wrong3', ex: ['____ I come in, sir? | May | Must, Should, Would'], ask: 'only one modal can fit the meaning; never put two possible answers' });
   fill({ id: 's7Slogan', sub: EN, h: ['Slogans'], bank: 'SLOGAN', fmt: 'slogan with ____ | correct word | wrong1, wrong2, wrong3', ex: ['Save water, save ____. | life | money, time, shoes'], ask: 'short slogans on health, environment, safety, education' });
   fill({ id: 's7Dlg', sub: EN, h: ['Dialogue completion'], bank: 'DLG', fmt: 'line 1 / line 2 with ____ / line 3 | answer | wrong1, wrong2, wrong3', ex: ['“Why are you late?” asked the teacher. / “Sorry, ma’am. I ____ the bus,” said Neha. | missed | caught, drove, bought'], ask: 'put " / " between the lines of the dialogue' });
