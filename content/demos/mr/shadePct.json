@@ -1,0 +1,41 @@
+{
+ "kind": "shadePct",
+ "items": [
+  {
+   "title": "रेखांकित भागाची शेकडेवारी",
+   "goal": "अपूर्णांक × 100",
+   "demo": {
+    "title": "शेकडेवारी",
+    "q": "20 घरांच्या आकृतीतील 7 घरे रंगवली आहेत. रंगवलेला भाग किती टक्के?",
+    "opts": {
+     "A": "7%",
+     "B": "20%",
+     "C": "35%",
+     "D": "70%"
+    },
+    "steps": [
+     {
+      "h": "पायरी 1: अपूर्णांक",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 174 140\" width=\"174\" height=\"140\"><rect x=\"2\" y=\"2\" width=\"34\" height=\"34\" fill=\"#1c7ed6\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"36\" y=\"2\" width=\"34\" height=\"34\" fill=\"#1c7ed6\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"70\" y=\"2\" width=\"34\" height=\"34\" fill=\"#1c7ed6\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"104\" y=\"2\" width=\"34\" height=\"34\" fill=\"#1c7ed6\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"138\" y=\"2\" width=\"34\" height=\"34\" fill=\"#1c7ed6\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"2\" y=\"36\" width=\"34\" height=\"34\" fill=\"#1c7ed6\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"36\" y=\"36\" width=\"34\" height=\"34\" fill=\"#1c7ed6\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"70\" y=\"36\" width=\"34\" height=\"34\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"104\" y=\"36\" width=\"34\" height=\"34\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"138\" y=\"36\" width=\"34\" height=\"34\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"2\" y=\"70\" width=\"34\" height=\"34\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"36\" y=\"70\" width=\"34\" height=\"34\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"70\" y=\"70\" width=\"34\" height=\"34\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"104\" y=\"70\" width=\"34\" height=\"34\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"138\" y=\"70\" width=\"34\" height=\"34\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"2\" y=\"104\" width=\"34\" height=\"34\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"36\" y=\"104\" width=\"34\" height=\"34\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"70\" y=\"104\" width=\"34\" height=\"34\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"104\" y=\"104\" width=\"34\" height=\"34\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"138\" y=\"104\" width=\"34\" height=\"34\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/></svg>",
+      "board": [
+       "7/20"
+      ]
+     },
+     {
+      "h": "पायरी 2: 100 पैकी किती",
+      "board": [
+       "7/20 = (7 × 5)/(20 × 5) = 35/100",
+       "= 35%"
+      ],
+      "say": [
+       "टक्के म्हणजे शंभरापैकी किती. 20 चे 100 करायला 5 ने गुणा, अंशालाही 5 ने."
+      ],
+      "again": "20 घरे म्हणजे 100 टक्के, म्हणून एक घर म्हणजे 5 टक्के. 7 घरे म्हणजे 35 टक्के."
+     }
+    ],
+    "answer": "म्हणून बरोबर उत्तर C, 35%.",
+    "trap": "7 घरे म्हणजे 7 टक्के नाही. एकूण घरे 100 नाहीत."
+   }
+  }
+ ]
+}

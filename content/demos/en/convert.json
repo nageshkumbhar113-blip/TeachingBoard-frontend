@@ -1,0 +1,30 @@
+{
+ "kind": "convert",
+ "items": [
+  {
+   "title": "Metres into kilometres",
+   "goal": "1000 m = 1 km",
+   "demo": {
+    "title": "Conversion",
+    "q": "19,477 m = ?",
+    "opts": {
+     "A": "194 km 77 m",
+     "B": "19 km 477 m",
+     "C": "1 km 9477 m",
+     "D": "1947 km 7 m"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Split by thousands",
+      "board": [
+       "19,477 = 19 thousand + 477",
+       "= 19 km 477 m"
+      ],
+      "again": "Left of the comma are thousands, that is kilometres. The three digits on the right are metres."
+     }
+    ],
+    "answer": "So the right answer is B."
+   }
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "kind": "fracMissing",
+ "items": [
+  {
+   "title": "A missing numerator",
+   "goal": "Make the denominator 15",
+   "demo": {
+    "title": "Missing numerator",
+    "q": "If 3/5 + □/3 = 14/15, then □ = ?",
+    "opts": {
+     "A": "3",
+     "B": "2",
+     "C": "1",
+     "D": "5"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Denominator 15",
+      "board": [
+       "3/5 = 9/15",
+       "□/3 = (5 × □)/15"
+      ]
+     },
+     {
+      "h": "Step 2: Match numerators",
+      "board": [
+       "9 + 5 × □ = 14",
+       "5 × □ = 5",
+       "□ = 1"
+      ],
+      "again": "Take 9 from 14 and 5 is left. 5 times what is 5? 1."
+     }
+    ],
+    "answer": "So the right answer is C, 1."
+   }
+  }
+ ]
+}

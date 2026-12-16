@@ -1,0 +1,37 @@
+{
+ "kind": "cal5",
+ "items": [
+  {
+   "title": "Days that come 5 times in a month",
+   "goal": "31 = 4 weeks + 3 days",
+   "demo": {
+    "title": "Days that come 5 times",
+    "q": "In a 31-day month the 26th is a Thursday. Which day does NOT come 5 times?",
+    "opts": {
+     "A": "Sunday",
+     "B": "Monday",
+     "C": "Tuesday",
+     "D": "Thursday"
+    },
+    "steps": [
+     {
+      "h": "Step 1: The day of the 1st",
+      "board": [
+       "26, 19, 12, 5 are Thursdays",
+       "4 Wed, 3 Tue, 2 Mon, 1 Sun"
+      ]
+     },
+     {
+      "h": "Step 2: The first 3 days",
+      "board": [
+       "31 = 28 + 3",
+       "Sun, Mon, Tue come 5 times"
+      ],
+      "again": "In 28 days every day comes 4 times. The extra 29, 30, 31 are again Sun, Mon, Tue, so they come 5 times."
+     }
+    ],
+    "answer": "So the right answer is D, Thursday."
+   }
+  }
+ ]
+}

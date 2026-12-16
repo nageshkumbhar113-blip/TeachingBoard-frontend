@@ -1,0 +1,40 @@
+{
+ "kind": "fracOf",
+ "items": [
+  {
+   "title": "A fraction of a number",
+   "goal": "Divide by the denominator, multiply by the numerator",
+   "demo": {
+    "title": "2/5 of 55",
+    "q": "What is 2/5 of 55?",
+    "opts": {
+     "A": "11",
+     "B": "27",
+     "C": "22",
+     "D": "33"
+    },
+    "steps": [
+     {
+      "h": "Step 1: One part",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 304 54\" width=\"304\" height=\"54\"><rect x=\"2\" y=\"2\" width=\"60\" height=\"50\" fill=\"#f59f00\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"62\" y=\"2\" width=\"60\" height=\"50\" fill=\"#f59f00\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"122\" y=\"2\" width=\"60\" height=\"50\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"182\" y=\"2\" width=\"60\" height=\"50\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"242\" y=\"2\" width=\"60\" height=\"50\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/></svg>",
+      "board": [
+       "55 ÷ 5 = 11"
+      ],
+      "say": [
+       "Cut 55 into 5 equal parts; one part is 11."
+      ],
+      "again": "55 sweets shared equally among 5 children gives 11 each."
+     },
+     {
+      "h": "Step 2: Two parts",
+      "board": [
+       "11 × 2 = 22"
+      ]
+     }
+    ],
+    "answer": "So the right answer is C, 22.",
+    "trap": "Stopping after dividing by 5 gives 11, option A."
+   }
+  }
+ ]
+}

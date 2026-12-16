@@ -1,0 +1,41 @@
+{
+ "kind": "shadePct",
+ "items": [
+  {
+   "title": "Percentage of the shaded part",
+   "goal": "Fraction × 100",
+   "demo": {
+    "title": "Percentage",
+    "q": "7 squares out of 20 are shaded. What percentage is shaded?",
+    "opts": {
+     "A": "7%",
+     "B": "20%",
+     "C": "35%",
+     "D": "70%"
+    },
+    "steps": [
+     {
+      "h": "Step 1: The fraction",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 174 140\" width=\"174\" height=\"140\"><rect x=\"2\" y=\"2\" width=\"34\" height=\"34\" fill=\"#1c7ed6\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"36\" y=\"2\" width=\"34\" height=\"34\" fill=\"#1c7ed6\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"70\" y=\"2\" width=\"34\" height=\"34\" fill=\"#1c7ed6\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"104\" y=\"2\" width=\"34\" height=\"34\" fill=\"#1c7ed6\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"138\" y=\"2\" width=\"34\" height=\"34\" fill=\"#1c7ed6\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"2\" y=\"36\" width=\"34\" height=\"34\" fill=\"#1c7ed6\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"36\" y=\"36\" width=\"34\" height=\"34\" fill=\"#1c7ed6\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"70\" y=\"36\" width=\"34\" height=\"34\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"104\" y=\"36\" width=\"34\" height=\"34\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"138\" y=\"36\" width=\"34\" height=\"34\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"2\" y=\"70\" width=\"34\" height=\"34\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"36\" y=\"70\" width=\"34\" height=\"34\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"70\" y=\"70\" width=\"34\" height=\"34\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"104\" y=\"70\" width=\"34\" height=\"34\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"138\" y=\"70\" width=\"34\" height=\"34\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"2\" y=\"104\" width=\"34\" height=\"34\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"36\" y=\"104\" width=\"34\" height=\"34\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"70\" y=\"104\" width=\"34\" height=\"34\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"104\" y=\"104\" width=\"34\" height=\"34\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"138\" y=\"104\" width=\"34\" height=\"34\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/></svg>",
+      "board": [
+       "7/20"
+      ]
+     },
+     {
+      "h": "Step 2: Out of 100",
+      "board": [
+       "7/20 = (7 × 5)/(20 × 5) = 35/100",
+       "= 35%"
+      ],
+      "say": [
+       "Per cent means out of a hundred. To make 20 into 100 multiply by 5, and the numerator too."
+      ],
+      "again": "20 squares are 100 per cent, so one square is 5 per cent. 7 squares are 35 per cent."
+     }
+    ],
+    "answer": "So the right answer is C, 35%.",
+    "trap": "7 squares are not 7 per cent. There are not 100 squares in all."
+   }
+  }
+ ]
+}

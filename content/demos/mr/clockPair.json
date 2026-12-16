@@ -1,0 +1,39 @@
+{
+ "kind": "clockPair",
+ "items": [
+  {
+   "title": "घड्याळ आणि पुढची वेळ",
+   "goal": "तास आणि मिनिटे वेगळी मिळवा",
+   "demo": {
+    "title": "काही वेळानंतर",
+    "q": "घड्याळात 3 वाजून 40 मिनिटे झाली आहेत. 1 तास 35 मिनिटांनी किती वाजतील?",
+    "opts": {
+     "A": "4:75",
+     "B": "5:15",
+     "C": "4:15",
+     "D": "5:05"
+    },
+    "steps": [
+     {
+      "h": "पायरी 1: घड्याळ वाचा",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 200\" width=\"200\" height=\"200\"><circle cx=\"100\" cy=\"100\" r=\"90\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"4\"/><text x=\"136.0\" y=\"44.6\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#333\">1</text><text x=\"162.4\" y=\"71.0\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#333\">2</text><text x=\"172.0\" y=\"107.0\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#333\">3</text><text x=\"162.4\" y=\"143.0\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#333\">4</text><text x=\"136.0\" y=\"169.4\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#333\">5</text><text x=\"100.0\" y=\"179.0\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#333\">6</text><text x=\"64.0\" y=\"169.4\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#333\">7</text><text x=\"37.6\" y=\"143.0\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#333\">8</text><text x=\"28.0\" y=\"107.0\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#333\">9</text><text x=\"37.6\" y=\"71.0\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#333\">10</text><text x=\"64.0\" y=\"44.6\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#333\">11</text><text x=\"100.0\" y=\"35.0\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#333\">12</text><line x1=\"100\" y1=\"100\" x2=\"39.4\" y2=\"135.0\" stroke=\"#1c7ed6\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"100\" y1=\"100\" x2=\"142.3\" y2=\"115.4\" stroke=\"#e8590c\" stroke-width=\"8\" stroke-linecap=\"round\"/><circle cx=\"100\" cy=\"100\" r=\"6\" fill=\"#333\"/></svg>",
+      "say": [
+       "लहान काटा 3 च्या पुढे, मोठा काटा 8 वर, म्हणजे 40 मिनिटे. 3 वाजून 40 मिनिटे."
+      ]
+     },
+     {
+      "h": "पायरी 2: मिळवा",
+      "board": [
+       "3 तास + 1 तास = 4 तास",
+       "40 + 35 = 75 मिनिटे = 1 तास 15 मिनिटे",
+       "4 + 1 = 5, म्हणून 5:15"
+      ],
+      "again": "60 मिनिटे झाली की एक तास होतो. 75 मिनिटे म्हणजे एक तास आणि 15 मिनिटे."
+     }
+    ],
+    "answer": "म्हणून बरोबर उत्तर B, 5:15.",
+    "trap": "4:75 अशी वेळ नसते. मिनिटे 60 च्या पुढे गेली की तास वाढवा."
+   }
+  }
+ ]
+}

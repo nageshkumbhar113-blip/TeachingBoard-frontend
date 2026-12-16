@@ -1,0 +1,40 @@
+{
+ "kind": "circleFrac",
+ "items": [
+  {
+   "title": "Equivalent fraction of the shaded part",
+   "goal": "Fraction first, then simplify",
+   "demo": {
+    "title": "Shaded part of a circle",
+    "q": "A circle is cut into 8 equal parts and 6 are shaded. Which fraction is equal to the shaded part?",
+    "opts": {
+     "A": "2/3",
+     "B": "3/4",
+     "C": "6/10",
+     "D": "1/2"
+    },
+    "steps": [
+     {
+      "h": "Step 1: The figure",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 172 172\" width=\"172\" height=\"172\"><path d=\"M86,86 L86.0,6.0 A80,80 0 0 1 142.6,29.4 Z\" fill=\"#f59f00\" stroke=\"currentColor\" stroke-width=\"2\"/><path d=\"M86,86 L142.6,29.4 A80,80 0 0 1 166.0,86.0 Z\" fill=\"#f59f00\" stroke=\"currentColor\" stroke-width=\"2\"/><path d=\"M86,86 L166.0,86.0 A80,80 0 0 1 142.6,142.6 Z\" fill=\"#f59f00\" stroke=\"currentColor\" stroke-width=\"2\"/><path d=\"M86,86 L142.6,142.6 A80,80 0 0 1 86.0,166.0 Z\" fill=\"#f59f00\" stroke=\"currentColor\" stroke-width=\"2\"/><path d=\"M86,86 L86.0,166.0 A80,80 0 0 1 29.4,142.6 Z\" fill=\"#f59f00\" stroke=\"currentColor\" stroke-width=\"2\"/><path d=\"M86,86 L29.4,142.6 A80,80 0 0 1 6.0,86.0 Z\" fill=\"#f59f00\" stroke=\"currentColor\" stroke-width=\"2\"/><path d=\"M86,86 L6.0,86.0 A80,80 0 0 1 29.4,29.4 Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><path d=\"M86,86 L29.4,29.4 A80,80 0 0 1 86.0,6.0 Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/></svg>",
+      "board": [
+       "shaded/total = 6/8"
+      ]
+     },
+     {
+      "h": "Step 2: Equal form",
+      "board": [
+       "6/8 = (6 ÷ 2)/(8 ÷ 2) = 3/4"
+      ],
+      "say": [
+       "Dividing both numerator and denominator by the same number does not change the value."
+      ],
+      "again": "Join the parts two by two: 4 big parts, 3 of them shaded. That is 3/4."
+     }
+    ],
+    "answer": "So the right answer is B, 3/4.",
+    "trap": "6/10 has the same numerator but a different denominator. It is not equal."
+   }
+  }
+ ]
+}

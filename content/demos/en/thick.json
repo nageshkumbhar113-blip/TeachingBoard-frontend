@@ -1,0 +1,37 @@
+{
+ "kind": "thick",
+ "items": [
+  {
+   "title": "Thickness and height",
+   "goal": "One thickness × the number",
+   "demo": {
+    "title": "Height of a bundle",
+    "q": "A bundle has 7 dozen notebooks. One notebook is 10 mm thick. How tall is the bundle?",
+    "opts": {
+     "A": "70 cm",
+     "B": "84 cm",
+     "C": "8.4 cm",
+     "D": "840 cm"
+    },
+    "steps": [
+     {
+      "h": "Step 1: How many notebooks",
+      "board": [
+       "7 × 12 = 84"
+      ]
+     },
+     {
+      "h": "Step 2: Height",
+      "board": [
+       "84 × 10 mm = 840 mm",
+       "840 mm = 84 cm"
+      ],
+      "again": "10 mm is 1 cm. So each notebook is 1 cm and 84 notebooks are 84 cm."
+     }
+    ],
+    "answer": "So the right answer is B, 84 cm.",
+    "trap": "Forgetting the dozen and doing 7 × 10 gives 70."
+   }
+  }
+ ]
+}

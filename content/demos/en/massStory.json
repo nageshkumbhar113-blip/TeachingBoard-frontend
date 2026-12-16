@@ -1,0 +1,37 @@
+{
+ "kind": "massStory",
+ "items": [
+  {
+   "title": "A weight word problem",
+   "goal": "Full − empty",
+   "demo": {
+    "title": "The ghee inside",
+    "q": "A full tin weighs 5 kg 300 g and the empty tin 750 g. How much does the ghee weigh?",
+    "opts": {
+     "A": "4 kg 550 g",
+     "B": "5 kg 450 g",
+     "C": "4 kg 450 g",
+     "D": "6 kg 50 g"
+    },
+    "steps": [
+     {
+      "h": "Step 1: In grams",
+      "board": [
+       "5 kg 300 g = 5300 g"
+      ]
+     },
+     {
+      "h": "Step 2: Subtract",
+      "board": [
+       "5300 − 750 = 4550 g",
+       "= 4 kg 550 g"
+      ],
+      "again": "The full tin is tin plus ghee. Take away the tin and the ghee is left."
+     }
+    ],
+    "answer": "So the right answer is A.",
+    "trap": "Adding gives option D."
+   }
+  }
+ ]
+}

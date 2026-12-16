@@ -1,0 +1,36 @@
+{
+ "kind": "unitMul",
+ "items": [
+  {
+   "title": "Division in measures",
+   "goal": "Use one unit first",
+   "demo": {
+    "title": "How many bottles",
+    "q": "A bottle holds 250 ml of oil. How many bottles are needed for 2 litres?",
+    "opts": {
+     "A": "4",
+     "B": "8",
+     "C": "125",
+     "D": "6"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Litres into ml",
+      "board": [
+       "2 litres = 2000 ml"
+      ]
+     },
+     {
+      "h": "Step 2: Divide",
+      "board": [
+       "2000 ÷ 250 = 8"
+      ],
+      "again": "1 litre fills four 250 ml bottles. 2 litres fill eight."
+     }
+    ],
+    "answer": "So the right answer is B, 8.",
+    "trap": "Mixing units and doing 250 ÷ 2 gives 125."
+   }
+  }
+ ]
+}

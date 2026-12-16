@@ -1,0 +1,40 @@
+{
+ "kind": "clock",
+ "items": [
+  {
+   "title": "Reading a clock",
+   "goal": "Small hand hours, big hand minutes",
+   "demo": {
+    "title": "What time is it",
+    "q": "The small hand is between 4 and 5, very close to 5, and the big hand is on 11. What time is it?",
+    "opts": {
+     "A": "5:55",
+     "B": "11:20",
+     "C": "4:55",
+     "D": "5:11"
+    },
+    "steps": [
+     {
+      "h": "Step 1: The big hand",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 200\" width=\"200\" height=\"200\"><circle cx=\"100\" cy=\"100\" r=\"90\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"4\"/><text x=\"136.0\" y=\"44.6\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#333\">1</text><text x=\"162.4\" y=\"71.0\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#333\">2</text><text x=\"172.0\" y=\"107.0\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#333\">3</text><text x=\"162.4\" y=\"143.0\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#333\">4</text><text x=\"136.0\" y=\"169.4\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#333\">5</text><text x=\"100.0\" y=\"179.0\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#333\">6</text><text x=\"64.0\" y=\"169.4\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#333\">7</text><text x=\"37.6\" y=\"143.0\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#333\">8</text><text x=\"28.0\" y=\"107.0\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#333\">9</text><text x=\"37.6\" y=\"71.0\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#333\">10</text><text x=\"64.0\" y=\"44.6\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#333\">11</text><text x=\"100.0\" y=\"35.0\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#333\">12</text><line x1=\"100\" y1=\"100\" x2=\"65.0\" y2=\"39.4\" stroke=\"#1c7ed6\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"100\" y1=\"100\" x2=\"124.2\" y2=\"138.0\" stroke=\"#e8590c\" stroke-width=\"8\" stroke-linecap=\"round\"/><circle cx=\"100\" cy=\"100\" r=\"6\" fill=\"#333\"/></svg>",
+      "board": [
+       "11 × 5 = 55 minutes"
+      ],
+      "say": [
+       "Each number for the big hand is 5 minutes. On 11 means 55 minutes."
+      ]
+     },
+     {
+      "h": "Step 2: The small hand",
+      "board": [
+       "not yet at 5, so 4:55"
+      ],
+      "again": "When the small hand reaches 5, it is exactly 5. It has not reached, so it is still 4."
+     }
+    ],
+    "answer": "So the right answer is C, 4:55.",
+    "trap": "Do not say 5:55 just because the small hand looks close to 5."
+   }
+  }
+ ]
+}

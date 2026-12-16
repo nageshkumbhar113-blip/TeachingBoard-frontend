@@ -1,0 +1,39 @@
+{
+ "kind": "fracPair",
+ "items": [
+  {
+   "title": "आकृती आणि अपूर्णांक",
+   "goal": "अंश लहान, छेद मोठा तर 1 पेक्षा लहान",
+   "demo": {
+    "title": "1 पेक्षा लहान अपूर्णांक",
+    "q": "खालीलपैकी 1 पेक्षा लहान अपूर्णांक कोणता?",
+    "opts": {
+     "A": "7/5",
+     "B": "3/3",
+     "C": "5/8",
+     "D": "9/4"
+    },
+    "steps": [
+     {
+      "h": "पायरी 1: आकृतीत पाहा",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 304 54\" width=\"304\" height=\"54\"><rect x=\"2\" y=\"2\" width=\"37.5\" height=\"50\" fill=\"#f59f00\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"39.5\" y=\"2\" width=\"37.5\" height=\"50\" fill=\"#f59f00\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"77\" y=\"2\" width=\"37.5\" height=\"50\" fill=\"#f59f00\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"114.5\" y=\"2\" width=\"37.5\" height=\"50\" fill=\"#f59f00\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"152\" y=\"2\" width=\"37.5\" height=\"50\" fill=\"#f59f00\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"189.5\" y=\"2\" width=\"37.5\" height=\"50\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"227\" y=\"2\" width=\"37.5\" height=\"50\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"264.5\" y=\"2\" width=\"37.5\" height=\"50\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/></svg>",
+      "say": [
+       "5/8 म्हणजे एका पट्टीचे 8 समान भाग करून त्यातले 5 भाग. पूर्ण पट्टी भरली नाही, म्हणून 1 पेक्षा लहान."
+      ],
+      "again": "एक भाकरी 8 तुकड्यांत कापली आणि 5 तुकडे खाल्ले, तर पूर्ण भाकरी संपली नाही."
+     },
+     {
+      "h": "पायरी 2: नियम",
+      "board": [
+       "अंश < छेद → 1 पेक्षा लहान",
+       "अंश = छेद → 1",
+       "अंश > छेद → 1 पेक्षा मोठा"
+      ]
+     }
+    ],
+    "answer": "म्हणून बरोबर उत्तर C, 5/8.",
+    "trap": "3/3 म्हणजे पूर्ण 1, त्यापेक्षा लहान नाही."
+   }
+  }
+ ]
+}

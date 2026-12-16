@@ -1,0 +1,37 @@
+{
+ "kind": "calendar",
+ "items": [
+  {
+   "title": "Calendar",
+   "goal": "February’s 28 days = 4 weeks",
+   "demo": {
+    "title": "The day a month later",
+    "q": "In an ordinary year 3 February was a Sunday. What day was 3 March?",
+    "opts": {
+     "A": "Wednesday",
+     "B": "Sunday",
+     "C": "Monday",
+     "D": "Saturday"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Count the days",
+      "board": [
+       "ordinary year: February = 28 days",
+       "3 February to 3 March = 28 days"
+      ]
+     },
+     {
+      "h": "Step 2: Divide by 7",
+      "board": [
+       "28 ÷ 7 = 4, remainder 0",
+       "same day: Sunday"
+      ],
+      "again": "Exactly 4 weeks pass, so the day stays the same. In a leap year it would be one day on, Monday."
+     }
+    ],
+    "answer": "So the right answer is B, Sunday."
+   }
+  }
+ ]
+}

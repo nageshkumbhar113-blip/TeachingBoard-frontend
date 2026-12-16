@@ -1,0 +1,38 @@
+{
+ "kind": "measure",
+ "items": [
+  {
+   "title": "Kilograms and grams",
+   "goal": "1000 g = 1 kg",
+   "demo": {
+    "title": "Adding weights",
+    "q": "5 kg 250 g + 3 kg 875 g = ?",
+    "opts": {
+     "A": "8 kg 125 g",
+     "B": "9 kg 125 g",
+     "C": "9 kg 25 g",
+     "D": "8 kg 925 g"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Add the grams",
+      "board": [
+       "250 + 875 = 1125 g",
+       "1125 g = 1 kg 125 g"
+      ],
+      "again": "Every 1000 g becomes 1 kg, like a carry in addition."
+     },
+     {
+      "h": "Step 2: Add the kilograms",
+      "board": [
+       "5 + 3 + 1 = 9 kg",
+       "answer: 9 kg 125 g"
+      ]
+     }
+    ],
+    "answer": "So the right answer is B.",
+    "trap": "Forgetting the carried 1 kg gives option A."
+   }
+  }
+ ]
+}

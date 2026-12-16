@@ -1,0 +1,37 @@
+{
+ "kind": "prefix",
+ "items": [
+  {
+   "title": "Kilo, hecto, deci, centi, milli",
+   "goal": "Steps of ten",
+   "demo": {
+    "title": "The wrong conversion",
+    "q": "Which statement is wrong?",
+    "opts": {
+     "A": "1 kilogram = 1000 grams",
+     "B": "1 centilitre = 100 millilitres",
+     "C": "1 metre = 100 centimetres",
+     "D": "1 decimetre = 10 centimetres"
+    },
+    "steps": [
+     {
+      "h": "Step 1: The ladder",
+      "board": [
+       "kilo → hecto → deca → base → deci → centi → milli",
+       "each step is 10 times"
+      ],
+      "again": "The base is metre, gram, litre. Kilo above is 1000 times, milli below is one thousandth."
+     },
+     {
+      "h": "Step 2: Check",
+      "board": [
+       "centi to milli: one step, 10 times",
+       "1 centilitre = 10 millilitres"
+      ]
+     }
+    ],
+    "answer": "So the wrong statement is B."
+   }
+  }
+ ]
+}

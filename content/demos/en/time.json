@@ -1,0 +1,38 @@
+{
+ "kind": "time",
+ "items": [
+  {
+   "title": "Subtracting hours and minutes",
+   "goal": "Borrow 1 hour = 60 minutes",
+   "demo": {
+    "title": "Time subtraction",
+    "q": "10 h 40 min − 3 h 46 min = ?",
+    "opts": {
+     "A": "6 h 54 min",
+     "B": "7 h 6 min",
+     "C": "7 h 54 min",
+     "D": "6 h 94 min"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Not enough minutes",
+      "board": [
+       "46 cannot come out of 40",
+       "borrow 1 hour: 9 h 100 min"
+      ],
+      "again": "In subtraction we borrow 10 from tens; here we borrow 60 minutes from an hour. 40 plus 60 is 100."
+     },
+     {
+      "h": "Step 2: Subtract",
+      "board": [
+       "100 − 46 = 54 min",
+       "9 − 3 = 6 h"
+      ]
+     }
+    ],
+    "answer": "So the right answer is A, 6 h 54 min.",
+    "trap": "Borrowing 100 is wrong. An hour always gives 60 minutes."
+   }
+  }
+ ]
+}

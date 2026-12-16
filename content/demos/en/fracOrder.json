@@ -1,0 +1,39 @@
+{
+ "kind": "fracOrder",
+ "items": [
+  {
+   "title": "Comparing fractions",
+   "goal": "Make the denominators equal",
+   "demo": {
+    "title": "The greatest fraction",
+    "q": "Which is the greatest of 1/2, 2/5, 3/4, 3/10?",
+    "opts": {
+     "A": "1/2",
+     "B": "2/5",
+     "C": "3/4",
+     "D": "3/10"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Make the denominator 20",
+      "board": [
+       "1/2 = 10/20",
+       "2/5 = 8/20",
+       "3/4 = 15/20",
+       "3/10 = 6/20"
+      ],
+      "again": "20 is the smallest number in the tables of 2, 5, 4 and 10. So make every denominator 20."
+     },
+     {
+      "h": "Step 2: Compare numerators",
+      "board": [
+       "15 > 10 > 8 > 6"
+      ]
+     }
+    ],
+    "answer": "So the right answer is C, 3/4.",
+    "trap": "Do not take 3/10 as big because of its big denominator."
+   }
+  }
+ ]
+}

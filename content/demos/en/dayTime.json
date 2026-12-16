@@ -1,0 +1,37 @@
+{
+ "kind": "dayTime",
+ "items": [
+  {
+   "title": "Time across midnight",
+   "goal": "Up to midnight, then on",
+   "demo": {
+    "title": "How long he slept",
+    "q": "Rahul slept at 10:30 at night and woke at 6:15 in the morning. How long did he sleep?",
+    "opts": {
+     "A": "4 h 15 min",
+     "B": "7 h 45 min",
+     "C": "8 h 15 min",
+     "D": "7 h 15 min"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Up to midnight",
+      "board": [
+       "10:30 to 12:00 = 1 h 30 min"
+      ]
+     },
+     {
+      "h": "Step 2: Midnight to morning",
+      "board": [
+       "12:00 to 6:15 = 6 h 15 min",
+       "total 7 h 45 min"
+      ],
+      "again": "The day changes at midnight. So count the time in two pieces."
+     }
+    ],
+    "answer": "So the right answer is B.",
+    "trap": "Subtracting 6:15 from 10:30 gives 4 h 15 min, which is wrong."
+   }
+  }
+ ]
+}

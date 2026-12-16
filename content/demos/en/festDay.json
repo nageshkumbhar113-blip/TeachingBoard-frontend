@@ -1,0 +1,42 @@
+{
+ "kind": "festDay",
+ "items": [
+  {
+   "title": "The day from a date",
+   "goal": "Count the days, divide by 7",
+   "demo": {
+    "title": "26 January to 15 August",
+    "q": "In an ordinary year, 26 January was a Friday. What day was 15 August that year?",
+    "opts": {
+     "A": "Wednesday",
+     "B": "Thursday",
+     "C": "Tuesday",
+     "D": "Friday"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Count the days",
+      "board": [
+       "January 5, February 28, March 31",
+       "April 30, May 31, June 30, July 31, August 15",
+       "total 201"
+      ],
+      "again": "After 26 January, 27 to 31 leaves 5 days. Then each full month, and 15 days of August."
+     },
+     {
+      "h": "Step 2: Divide by 7",
+      "board": [
+       "201 ÷ 7 = 28, remainder 5",
+       "Friday + 5 = Wednesday"
+      ],
+      "say": [
+       "Whole weeks do not change the day. Move only the remainder: Saturday, Sunday, Monday, Tuesday, Wednesday."
+      ]
+     }
+    ],
+    "answer": "So the right answer is A, Wednesday.",
+    "trap": "Do not count 26 January itself. It is the starting day."
+   }
+  }
+ ]
+}

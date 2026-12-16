@@ -1,0 +1,43 @@
+{
+ "kind": "fracAdd",
+ "items": [
+  {
+   "title": "Adding fractions",
+   "goal": "Make denominators equal, then add numerators",
+   "demo": {
+    "title": "Addition",
+    "q": "4/6 + 5/7 = ?",
+    "opts": {
+     "A": "9/13",
+     "B": "9/42",
+     "C": "29/21",
+     "D": "20/42"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Simplify",
+      "board": [
+       "4/6 = 2/3"
+      ]
+     },
+     {
+      "h": "Step 2: Make the denominator 21",
+      "board": [
+       "2/3 = 14/21",
+       "5/7 = 15/21"
+      ],
+      "again": "Pieces of different sizes cannot be added directly. First make all pieces the same size, that is, the same denominator."
+     },
+     {
+      "h": "Step 3: Add",
+      "board": [
+       "14/21 + 15/21 = 29/21"
+      ]
+     }
+    ],
+    "answer": "So the right answer is C, 29/21.",
+    "trap": "Adding top to top and bottom to bottom gives 9/13. That is a big mistake."
+   }
+  }
+ ]
+}

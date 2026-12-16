@@ -1,0 +1,38 @@
+{
+ "kind": "fracStory",
+ "items": [
+  {
+   "title": "Fraction word problems",
+   "goal": "Find each part, then what is left",
+   "demo": {
+    "title": "How much cloth is left",
+    "q": "Amey had 12 m of cloth. He used 1/3 for a shirt and 1/4 for trousers. How much is left?",
+    "opts": {
+     "A": "7 m",
+     "B": "5 m",
+     "C": "4 m",
+     "D": "6 m"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Each part",
+      "board": [
+       "1/3 of 12 = 4 m",
+       "1/4 of 12 = 3 m"
+      ]
+     },
+     {
+      "h": "Step 2: What is left",
+      "board": [
+       "4 + 3 = 7 m used",
+       "12 − 7 = 5 m"
+      ],
+      "again": "The question asks what is left. The 7 m used is not the answer."
+     }
+    ],
+    "answer": "So the right answer is B, 5 m.",
+    "trap": "The 7 m used, option A, is the trap."
+   }
+  }
+ ]
+}

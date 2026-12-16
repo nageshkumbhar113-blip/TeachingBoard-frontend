@@ -1,0 +1,38 @@
+{
+ "kind": "dateValid",
+ "items": [
+  {
+   "title": "A possible date",
+   "goal": "Remember the days of each month",
+   "demo": {
+    "title": "An impossible date",
+    "q": "Which date is not possible?",
+    "opts": {
+     "A": "31 March",
+     "B": "30 April",
+     "C": "31 April",
+     "D": "29 February 2024"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Months of 30 days",
+      "board": [
+       "April, June, September, November = 30",
+       "February 28, 29 in a leap year",
+       "the rest 31"
+      ],
+      "again": "Count on your knuckles: a knuckle is 31 days, a dip is 30 or February. April falls in a dip."
+     },
+     {
+      "h": "Step 2: Check",
+      "board": [
+       "31 April is not possible",
+       "2024 ÷ 4 = 506, a leap year"
+      ]
+     }
+    ],
+    "answer": "So the right answer is C, 31 April."
+   }
+  }
+ ]
+}

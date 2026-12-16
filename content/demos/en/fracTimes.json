@@ -1,0 +1,37 @@
+{
+ "kind": "fracTimes",
+ "items": [
+  {
+   "title": "How many times a fraction is added",
+   "goal": "The gap ÷ one part",
+   "demo": {
+    "title": "How many times",
+    "q": "How many times must 1/4 be added to 1/2 to make 2?",
+    "opts": {
+     "A": "4",
+     "B": "6",
+     "C": "8",
+     "D": "3"
+    },
+    "steps": [
+     {
+      "h": "Step 1: How much is short",
+      "board": [
+       "2 − 1/2 = 3/2"
+      ]
+     },
+     {
+      "h": "Step 2: In quarters",
+      "board": [
+       "3/2 = 6/4",
+       "6/4 ÷ 1/4 = 6"
+      ],
+      "again": "Half a roti is there, 2 are needed. One and a half is short, which is 6 quarter pieces."
+     }
+    ],
+    "answer": "So the right answer is B, 6.",
+    "trap": "Dividing 2 by 1/4 to get 8 forgets the 1/2 already there."
+   }
+  }
+ ]
+}

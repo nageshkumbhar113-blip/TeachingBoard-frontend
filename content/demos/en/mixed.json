@@ -1,0 +1,38 @@
+{
+ "kind": "mixed",
+ "items": [
+  {
+   "title": "Mixed fractions",
+   "goal": "Divide the numerator by the denominator",
+   "demo": {
+    "title": "66/8 as a mixed fraction",
+    "q": "What is 66/8 as a mixed fraction?",
+    "opts": {
+     "A": "8 and 1/4",
+     "B": "8 and 1/2",
+     "C": "7 and 2/8",
+     "D": "6 and 6/8"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Divide",
+      "board": [
+       "66 ÷ 8 = 8, remainder 2"
+      ],
+      "say": [
+       "The quotient is the whole number, the remainder is the new numerator, the denominator stays."
+      ],
+      "again": "66 pieces, and 8 pieces make one whole bread. That is 8 whole breads with 2 pieces left."
+     },
+     {
+      "h": "Step 2: Write",
+      "board": [
+       "8 and 2/8 = 8 and 1/4"
+      ]
+     }
+    ],
+    "answer": "So the right answer is A, 8 and 1/4."
+   }
+  }
+ ]
+}
