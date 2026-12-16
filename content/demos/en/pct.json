@@ -1,0 +1,37 @@
+{
+ "kind": "pct",
+ "items": [
+  {
+   "title": "Percentage: the rest",
+   "goal": "The remaining per cent first",
+   "demo": {
+    "title": "How many boys",
+    "q": "A school has 1200 students. 45% are girls. How many are boys?",
+    "opts": {
+     "A": "540",
+     "B": "660",
+     "C": "600",
+     "D": "755"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Boys in per cent",
+      "board": [
+       "100% − 45% = 55%"
+      ]
+     },
+     {
+      "h": "Step 2: 55% of 1200",
+      "board": [
+       "1200 ÷ 100 = 12",
+       "12 × 55 = 660"
+      ],
+      "again": "1 per cent of 1200 is 12. So 55 per cent is 12 times 55."
+     }
+    ],
+    "answer": "So the right answer is B, 660.",
+    "trap": "540 is the girls. The question asks for boys."
+   }
+  }
+ ]
+}

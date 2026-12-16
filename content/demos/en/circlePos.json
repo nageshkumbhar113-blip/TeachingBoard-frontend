@@ -1,0 +1,40 @@
+{
+ "kind": "circlePos",
+ "items": [
+  {
+   "title": "A point inside, on, or outside a circle",
+   "goal": "Compare the distance from the centre with the radius",
+   "demo": {
+    "title": "The point on the circle",
+    "q": "A circle has radius 6 cm. A is 4 cm, B is 6 cm and C is 7 cm from the centre. Which point is on the circle?",
+    "opts": {
+     "A": "A",
+     "B": "B",
+     "C": "C",
+     "D": "none"
+    },
+    "steps": [
+     {
+      "h": "Step 1: The rule",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 220 200\" width=\"220\" height=\"200\"><circle cx=\"100\" cy=\"100\" r=\"75\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\"/><circle cx=\"100\" cy=\"100\" r=\"4\" fill=\"currentColor\"/><g font-size=\"16\" font-weight=\"700\"><circle cx=\"150\" cy=\"100\" r=\"5\" fill=\"#2b8a3e\"/><text x=\"146\" y=\"92\" fill=\"#2b8a3e\">A</text><circle cx=\"100\" cy=\"25\" r=\"5\" fill=\"#1c7ed6\"/><text x=\"106\" y=\"22\" fill=\"#1c7ed6\">B</text><circle cx=\"100\" cy=\"188\" r=\"5\" fill=\"#e03131\"/><text x=\"108\" y=\"192\" fill=\"#e03131\">C</text></g></svg>",
+      "board": [
+       "distance < radius: inside",
+       "distance = radius: on the circle",
+       "distance > radius: outside"
+      ],
+      "again": "A circle is all points exactly one radius from the centre. So the point at exactly that distance is on the circle."
+     },
+     {
+      "h": "Step 2: Check",
+      "board": [
+       "A: 4 < 6, inside",
+       "B: 6 = 6, on the circle",
+       "C: 7 > 6, outside"
+      ]
+     }
+    ],
+    "answer": "So the right answer is B."
+   }
+  }
+ ]
+}

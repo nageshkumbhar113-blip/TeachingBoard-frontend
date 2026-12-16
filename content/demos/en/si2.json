@@ -1,0 +1,36 @@
+{
+ "kind": "si2",
+ "items": [
+  {
+   "title": "Principal from interest",
+   "goal": "Principal = interest × 100 ÷ (rate × years)",
+   "demo": {
+    "title": "How much principal",
+    "q": "The simple interest for 3 years at 8% a year is 1200 rupees. What is the principal?",
+    "opts": {
+     "A": "4000",
+     "B": "5000",
+     "C": "3600",
+     "D": "6000"
+    },
+    "steps": [
+     {
+      "h": "Step 1: One year’s interest",
+      "board": [
+       "1200 ÷ 3 = 400"
+      ]
+     },
+     {
+      "h": "Step 2: 8% is 400",
+      "board": [
+       "1% = 400 ÷ 8 = 50",
+       "100% = 50 × 100 = 5000"
+      ],
+      "again": "8 per cent of the principal is 400. So 1 per cent is 50 and the full 100 per cent is 5000."
+     }
+    ],
+    "answer": "So the right answer is B, 5000."
+   }
+  }
+ ]
+}

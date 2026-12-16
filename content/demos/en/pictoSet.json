@@ -1,0 +1,34 @@
+{
+ "kind": "pictoSet",
+ "items": [
+  {
+   "title": "Questions on a pictograph",
+   "goal": "Total = all pictures × value",
+   "demo": {
+    "title": "Total students",
+    "q": "In the same pictograph (A 4, B 6, C 3 pictures, one picture = 10), how many students in all?",
+    "opts": {
+     "A": "13",
+     "B": "130",
+     "C": "120",
+     "D": "100"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Count pictures",
+      "board": [
+       "4 + 6 + 3 = 13 pictures"
+      ]
+     },
+     {
+      "h": "Step 2: Value",
+      "board": [
+       "13 × 10 = 130"
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, 130."
+   }
+  }
+ ]
+}

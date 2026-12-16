@@ -1,0 +1,38 @@
+{
+ "kind": "fence",
+ "items": [
+  {
+   "title": "Square perimeter and fencing",
+   "goal": "Side from the area",
+   "demo": {
+    "title": "Rounds of wire",
+    "q": "A square garden of area 36 sq m needs 3 rounds of wire. How many metres of wire are needed?",
+    "opts": {
+     "A": "24",
+     "B": "108",
+     "C": "72",
+     "D": "36"
+    },
+    "steps": [
+     {
+      "h": "Step 1: The side",
+      "board": [
+       "side × side = 36",
+       "side = 6 m"
+      ]
+     },
+     {
+      "h": "Step 2: One round = perimeter",
+      "board": [
+       "4 × 6 = 24 m",
+       "3 rounds: 3 × 24 = 72 m"
+      ],
+      "again": "Walking once round the garden covers all four sides, the perimeter. Three rounds is three times that."
+     }
+    ],
+    "answer": "So the right answer is C, 72.",
+    "trap": "Multiplying 36 by 3 gives 108. Area and perimeter are different."
+   }
+  }
+ ]
+}

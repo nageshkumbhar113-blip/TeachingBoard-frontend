@@ -1,0 +1,36 @@
+{
+ "kind": "perimStory",
+ "items": [
+  {
+   "title": "Bending wire into another shape",
+   "goal": "Same wire, same perimeter",
+   "demo": {
+    "title": "Rectangle into a square",
+    "q": "A wire bent as a 9 cm × 6 cm rectangle is straightened and bent into a square. What is the side of the square?",
+    "opts": {
+     "A": "7.5 cm",
+     "B": "15 cm",
+     "C": "30 cm",
+     "D": "6 cm"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Length of the wire",
+      "board": [
+       "2 × (9 + 6) = 30 cm"
+      ],
+      "again": "The wire is the same, only the shape changes. So its length is the perimeter of both shapes."
+     },
+     {
+      "h": "Step 2: Side of the square",
+      "board": [
+       "30 ÷ 4 = 7.5 cm"
+      ]
+     }
+    ],
+    "answer": "So the right answer is A, 7.5 cm.",
+    "trap": "Taking 9 + 6 = 15 is only half the perimeter."
+   }
+  }
+ ]
+}

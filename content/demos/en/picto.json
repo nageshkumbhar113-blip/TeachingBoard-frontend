@@ -1,0 +1,38 @@
+{
+ "kind": "picto",
+ "items": [
+  {
+   "title": "Reading a pictograph",
+   "goal": "See what one picture stands for",
+   "demo": {
+    "title": "Difference in a pictograph",
+    "q": "In a pictograph one picture = 10 students. Class A: 4 pictures, B: 6, C: 3. What is the difference between B and C?",
+    "opts": {
+     "A": "3",
+     "B": "30",
+     "C": "90",
+     "D": "20"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Read the pictograph",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 172\" width=\"320\" height=\"172\"><text x=\"10\" y=\"24\" font-size=\"14\" font-weight=\"700\" fill=\"currentColor\">1 = 10</text><text x=\"10\" y=\"64\" font-size=\"16\" font-weight=\"700\" fill=\"currentColor\">A</text><circle cx=\"110\" cy=\"58\" r=\"13\" fill=\"#f59f00\"/><text x=\"110\" y=\"63\" font-size=\"13\" text-anchor=\"middle\" fill=\"#fff\">☺</text><circle cx=\"144\" cy=\"58\" r=\"13\" fill=\"#f59f00\"/><text x=\"144\" y=\"63\" font-size=\"13\" text-anchor=\"middle\" fill=\"#fff\">☺</text><circle cx=\"178\" cy=\"58\" r=\"13\" fill=\"#f59f00\"/><text x=\"178\" y=\"63\" font-size=\"13\" text-anchor=\"middle\" fill=\"#fff\">☺</text><circle cx=\"212\" cy=\"58\" r=\"13\" fill=\"#f59f00\"/><text x=\"212\" y=\"63\" font-size=\"13\" text-anchor=\"middle\" fill=\"#fff\">☺</text><text x=\"10\" y=\"108\" font-size=\"16\" font-weight=\"700\" fill=\"currentColor\">B</text><circle cx=\"110\" cy=\"102\" r=\"13\" fill=\"#f59f00\"/><text x=\"110\" y=\"107\" font-size=\"13\" text-anchor=\"middle\" fill=\"#fff\">☺</text><circle cx=\"144\" cy=\"102\" r=\"13\" fill=\"#f59f00\"/><text x=\"144\" y=\"107\" font-size=\"13\" text-anchor=\"middle\" fill=\"#fff\">☺</text><circle cx=\"178\" cy=\"102\" r=\"13\" fill=\"#f59f00\"/><text x=\"178\" y=\"107\" font-size=\"13\" text-anchor=\"middle\" fill=\"#fff\">☺</text><circle cx=\"212\" cy=\"102\" r=\"13\" fill=\"#f59f00\"/><text x=\"212\" y=\"107\" font-size=\"13\" text-anchor=\"middle\" fill=\"#fff\">☺</text><circle cx=\"246\" cy=\"102\" r=\"13\" fill=\"#f59f00\"/><text x=\"246\" y=\"107\" font-size=\"13\" text-anchor=\"middle\" fill=\"#fff\">☺</text><circle cx=\"280\" cy=\"102\" r=\"13\" fill=\"#f59f00\"/><text x=\"280\" y=\"107\" font-size=\"13\" text-anchor=\"middle\" fill=\"#fff\">☺</text><text x=\"10\" y=\"152\" font-size=\"16\" font-weight=\"700\" fill=\"currentColor\">C</text><circle cx=\"110\" cy=\"146\" r=\"13\" fill=\"#f59f00\"/><text x=\"110\" y=\"151\" font-size=\"13\" text-anchor=\"middle\" fill=\"#fff\">☺</text><circle cx=\"144\" cy=\"146\" r=\"13\" fill=\"#f59f00\"/><text x=\"144\" y=\"151\" font-size=\"13\" text-anchor=\"middle\" fill=\"#fff\">☺</text><circle cx=\"178\" cy=\"146\" r=\"13\" fill=\"#f59f00\"/><text x=\"178\" y=\"151\" font-size=\"13\" text-anchor=\"middle\" fill=\"#fff\">☺</text></svg>",
+      "board": [
+       "B = 6 × 10 = 60",
+       "C = 3 × 10 = 30"
+      ],
+      "again": "Each picture is not one student but 10. So multiply the pictures by 10."
+     },
+     {
+      "h": "Step 2: Difference",
+      "board": [
+       "60 − 30 = 30"
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, 30.",
+    "trap": "Just the difference of pictures, 3, is not the answer."
+   }
+  }
+ ]
+}

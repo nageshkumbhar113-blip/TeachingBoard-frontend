@@ -1,0 +1,39 @@
+{
+ "kind": "solidPair",
+ "items": [
+  {
+   "title": "Parts of a solid",
+   "goal": "Count faces, edges, vertices",
+   "demo": {
+    "title": "The cuboid",
+    "q": "What is the sum of the faces, edges and vertices of a cuboid?",
+    "opts": {
+     "A": "24",
+     "B": "26",
+     "C": "20",
+     "D": "18"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Count in the figure",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 220 150\" width=\"220\" height=\"150\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"20\" y=\"50\" width=\"140\" height=\"80\"/><polyline points=\"20,50 60,15 200,15 160,50\"/><polyline points=\"200,15 200,95 160,130\"/><line x1=\"20\" y1=\"130\" x2=\"60\" y2=\"95\" stroke-dasharray=\"5 4\"/><line x1=\"60\" y1=\"95\" x2=\"200\" y2=\"95\" stroke-dasharray=\"5 4\"/><line x1=\"60\" y1=\"15\" x2=\"60\" y2=\"95\" stroke-dasharray=\"5 4\"/></g><circle cx=\"20\" cy=\"50\" r=\"5\" fill=\"#e8590c\"/><circle cx=\"160\" cy=\"50\" r=\"5\" fill=\"#e8590c\"/><circle cx=\"60\" cy=\"15\" r=\"5\" fill=\"#e8590c\"/><circle cx=\"200\" cy=\"15\" r=\"5\" fill=\"#e8590c\"/><circle cx=\"20\" cy=\"130\" r=\"5\" fill=\"#e8590c\"/><circle cx=\"160\" cy=\"130\" r=\"5\" fill=\"#e8590c\"/><circle cx=\"200\" cy=\"95\" r=\"5\" fill=\"#e8590c\"/><circle cx=\"60\" cy=\"95\" r=\"5\" fill=\"#e8590c\"/></svg>",
+      "board": [
+       "faces 6, edges 12, vertices 8"
+      ],
+      "say": [
+       "A box has 6 faces: top, bottom, front, back, left, right. 8 corners. Edges: 4 on top, 4 at the bottom, 4 standing, 12."
+      ],
+      "again": "Take a matchbox and count: 6 sides, 8 corners, 12 edges."
+     },
+     {
+      "h": "Step 2: Add",
+      "board": [
+       "6 + 12 + 8 = 26"
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, 26."
+   }
+  }
+ ]
+}

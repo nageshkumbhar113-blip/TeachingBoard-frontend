@@ -1,0 +1,41 @@
+{
+ "kind": "polyLabel",
+ "items": [
+  {
+   "title": "नावे दिलेला चौकोन",
+   "goal": "क्रमाने फिरा",
+   "demo": {
+    "title": "समोरची बाजू",
+    "q": "चौकोन PQRS मध्ये बाजू PQ ची समोरची बाजू कोणती?",
+    "opts": {
+     "A": "QR",
+     "B": "PS",
+     "C": "SR",
+     "D": "PR"
+    },
+    "steps": [
+     {
+      "h": "पायरी 1: आकृती",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 220 170\" width=\"220\" height=\"170\"><polygon points=\"30,30 190,30 200,140 20,140\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\"/><g font-size=\"18\" font-weight=\"700\" fill=\"#e8590c\"><text x=\"14\" y=\"26\">P</text><text x=\"194\" y=\"26\">Q</text><text x=\"204\" y=\"160\">R</text><text x=\"4\" y=\"160\">S</text></g></svg>",
+      "board": [
+       "बाजू: PQ, QR, RS, SP"
+      ],
+      "say": [
+       "चौकोनाची नावे क्रमाने फिरत असतात: P, Q, R, S आणि परत P."
+      ]
+     },
+     {
+      "h": "पायरी 2: समोरची आणि लगतची",
+      "board": [
+       "PQ ला लागून: QR आणि SP",
+       "PQ च्या समोर: SR",
+       "PR हा कर्ण, बाजू नाही"
+      ],
+      "again": "ज्या बाजूचा PQ शी एकही बिंदू सामाईक नाही, ती समोरची. SR मध्ये P पण नाही आणि Q पण नाही."
+     }
+    ],
+    "answer": "म्हणून बरोबर उत्तर C, SR."
+   }
+  }
+ ]
+}

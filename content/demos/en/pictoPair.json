@@ -1,0 +1,36 @@
+{
+ "kind": "pictoPair",
+ "items": [
+  {
+   "title": "Comparing on a pictograph",
+   "goal": "More than is not equal to",
+   "demo": {
+    "title": "More than 40",
+    "q": "In the same pictograph, how many classes have more than 40 students?",
+    "opts": {
+     "A": "1",
+     "B": "2",
+     "C": "3",
+     "D": "0"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Each class",
+      "board": [
+       "A = 40, B = 60, C = 30"
+      ]
+     },
+     {
+      "h": "Step 2: More than 40",
+      "board": [
+       "only B"
+      ],
+      "again": "A has exactly 40. More than 40 means 41 or more, so A is not counted."
+     }
+    ],
+    "answer": "So the right answer is A, 1.",
+    "trap": "Counting A gives 2. More than 40, not 40."
+   }
+  }
+ ]
+}

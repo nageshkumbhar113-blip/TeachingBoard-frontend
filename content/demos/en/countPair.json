@@ -1,0 +1,40 @@
+{
+ "kind": "countPair",
+ "items": [
+  {
+   "title": "Counting triangles",
+   "goal": "Count single, double and triple parts",
+   "demo": {
+    "title": "How many triangles",
+    "q": "In a triangle, two lines are drawn from the top vertex to the base. How many triangles are there in all?",
+    "opts": {
+     "A": "3",
+     "B": "5",
+     "C": "6",
+     "D": "4"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Small parts",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 170\" width=\"240\" height=\"170\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\"><polygon points=\"120,15 15,155 225,155\"/><line x1=\"120\" y1=\"15\" x2=\"85\" y2=\"155\"/><line x1=\"120\" y1=\"15\" x2=\"155\" y2=\"155\"/></g><g font-size=\"16\" font-weight=\"700\" fill=\"#e8590c\"><text x=\"60\" y=\"140\">1</text><text x=\"115\" y=\"140\">2</text><text x=\"170\" y=\"140\">3</text></g></svg>",
+      "board": [
+       "single parts: 1, 2, 3 → 3 triangles"
+      ]
+     },
+     {
+      "h": "Step 2: Joined",
+      "board": [
+       "two together: 1+2, 2+3 → 2",
+       "all three: 1+2+3 → 1",
+       "total 3 + 2 + 1 = 6"
+      ],
+      "again": "There are 3 parts on the base. Join side by side: one at a time, two at a time, all. 3 plus 2 plus 1."
+     }
+    ],
+    "answer": "So the right answer is C, 6.",
+    "trap": "Counting only the 3 small ones is wrong.",
+    "tip": "With n parts on the base, triangles = 1 + 2 + ... + n."
+   }
+  }
+ ]
+}

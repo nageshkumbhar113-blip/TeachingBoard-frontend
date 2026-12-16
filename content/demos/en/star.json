@@ -1,0 +1,35 @@
+{
+ "kind": "star",
+ "items": [
+  {
+   "title": "Vertices of a figure",
+   "goal": "Inner and outer corners both",
+   "demo": {
+    "title": "Corners of a star",
+    "q": "How many vertices does a five-pointed star figure have?",
+    "opts": {
+     "A": "5",
+     "B": "8",
+     "C": "10",
+     "D": "12"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Count",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 200\" width=\"200\" height=\"200\"><polygon points=\"100.0,10.0 122.3,69.3 185.6,72.2 136.1,111.7 152.9,172.8 100.0,138.0 47.1,172.8 63.9,111.7 14.4,72.2 77.7,69.3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><circle cx=\"100.0\" cy=\"10.0\" r=\"6\" fill=\"#e8590c\"/><circle cx=\"122.3\" cy=\"69.3\" r=\"6\" fill=\"#e8590c\"/><circle cx=\"185.6\" cy=\"72.2\" r=\"6\" fill=\"#e8590c\"/><circle cx=\"136.1\" cy=\"111.7\" r=\"6\" fill=\"#e8590c\"/><circle cx=\"152.9\" cy=\"172.8\" r=\"6\" fill=\"#e8590c\"/><circle cx=\"100.0\" cy=\"138.0\" r=\"6\" fill=\"#e8590c\"/><circle cx=\"47.1\" cy=\"172.8\" r=\"6\" fill=\"#e8590c\"/><circle cx=\"63.9\" cy=\"111.7\" r=\"6\" fill=\"#e8590c\"/><circle cx=\"14.4\" cy=\"72.2\" r=\"6\" fill=\"#e8590c\"/><circle cx=\"77.7\" cy=\"69.3\" r=\"6\" fill=\"#e8590c\"/></svg>",
+      "board": [
+       "5 outer points, 5 inner corners",
+       "5 + 5 = 10"
+      ],
+      "say": [
+       "Every corner where two lines meet is a vertex. Count the inner corners too."
+      ],
+      "again": "Start at one point, go along the lines and count each turn. There are 10 turns."
+     }
+    ],
+    "answer": "So the right answer is C, 10.",
+    "trap": "Counting only the points gives 5."
+   }
+  }
+ ]
+}

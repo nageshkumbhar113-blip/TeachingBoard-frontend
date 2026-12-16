@@ -1,0 +1,37 @@
+{
+ "kind": "profit2",
+ "items": [
+  {
+   "title": "Profit and loss",
+   "goal": "Find the total cost first",
+   "demo": {
+    "title": "Sold after repairs",
+    "q": "A man bought an old cycle for 5800 rupees, spent 700 rupees on repairs and sold it for 7000 rupees. Profit or loss, and how much?",
+    "opts": {
+     "A": "1200 profit",
+     "B": "500 profit",
+     "C": "500 loss",
+     "D": "700 loss"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Total cost price",
+      "board": [
+       "5800 + 700 = 6500"
+      ],
+      "again": "The repair money also came from his pocket, so it is part of the cost."
+     },
+     {
+      "h": "Step 2: Compare",
+      "board": [
+       "selling 7000 > cost 6500 → profit",
+       "7000 − 6500 = 500"
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, 500 profit.",
+    "trap": "Forgetting the repairs gives 1200 profit, option A."
+   }
+  }
+ ]
+}

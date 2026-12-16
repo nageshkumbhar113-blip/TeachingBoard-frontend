@@ -1,0 +1,36 @@
+{
+ "kind": "tiling",
+ "items": [
+  {
+   "title": "Area and cost",
+   "goal": "Area × rate",
+   "demo": {
+    "title": "Cost of flooring",
+    "q": "A classroom is 9 m long and 7 m wide. What is the cost of flooring at 50 rupees per square metre?",
+    "opts": {
+     "A": "1600",
+     "B": "3150",
+     "C": "800",
+     "D": "3500"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Area",
+      "board": [
+       "9 × 7 = 63 square metres"
+      ]
+     },
+     {
+      "h": "Step 2: Cost",
+      "board": [
+       "63 × 50 = 3150 rupees"
+      ],
+      "again": "Each square metre costs 50. The room has 63 square metres, so 63 times 50."
+     }
+    ],
+    "answer": "So the right answer is B, 3150.",
+    "trap": "Using the perimeter 32 gives 1600. Flooring needs the area."
+   }
+  }
+ ]
+}

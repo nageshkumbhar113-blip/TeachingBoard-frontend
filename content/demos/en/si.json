@@ -1,0 +1,36 @@
+{
+ "kind": "si",
+ "items": [
+  {
+   "title": "Simple interest",
+   "goal": "Interest = principal × rate × years ÷ 100",
+   "demo": {
+    "title": "How much interest",
+    "q": "What is the simple interest on 3500 rupees at 7% a year for 2 years?",
+    "opts": {
+     "A": "245",
+     "B": "3990",
+     "C": "490",
+     "D": "700"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Interest for one year",
+      "board": [
+       "3500 × 7 ÷ 100 = 245"
+      ],
+      "again": "7 per cent a year means 7 rupees a year on every 100. 3500 has 35 hundreds, so 35 times 7, 245."
+     },
+     {
+      "h": "Step 2: For 2 years",
+      "board": [
+       "245 × 2 = 490"
+      ]
+     }
+    ],
+    "answer": "So the right answer is C, 490.",
+    "trap": "3990 is the amount, principal plus interest. The question asks only for interest."
+   }
+  }
+ ]
+}

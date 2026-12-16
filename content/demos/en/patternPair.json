@@ -1,0 +1,41 @@
+{
+ "kind": "patternPair",
+ "items": [
+  {
+   "title": "Numbers in a pattern",
+   "goal": "Find the rule from the first figures",
+   "demo": {
+    "title": "Numbers in triangles",
+    "q": "Three triangles have corners (2, 3, 4), (5, 1, 6), (3, 7, 2) and middles 9, 12, ?. What is ?",
+    "opts": {
+     "A": "42",
+     "B": "12",
+     "C": "10",
+     "D": "14"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Find the rule",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 330 120\" width=\"330\" height=\"120\"><polygon points=\"60,10 10,100 110,100\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><g font-size=\"16\" font-weight=\"700\" fill=\"currentColor\"><text x=\"55\" y=\"30\">2</text><text x=\"16\" y=\"95\">3</text><text x=\"94\" y=\"95\">4</text><text x=\"54\" y=\"75\" fill=\"#e8590c\">9</text></g><polygon points=\"168,10 118,100 218,100\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><g font-size=\"16\" font-weight=\"700\" fill=\"currentColor\"><text x=\"163\" y=\"30\">5</text><text x=\"124\" y=\"95\">1</text><text x=\"202\" y=\"95\">6</text><text x=\"162\" y=\"75\" fill=\"#e8590c\">12</text></g><polygon points=\"276,10 226,100 326,100\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><g font-size=\"16\" font-weight=\"700\" fill=\"currentColor\"><text x=\"271\" y=\"30\">3</text><text x=\"232\" y=\"95\">7</text><text x=\"310\" y=\"95\">2</text><text x=\"270\" y=\"75\" fill=\"#e8590c\">?</text></g></svg>",
+      "board": [
+       "2 + 3 + 4 = 9 ✓",
+       "5 + 1 + 6 = 12 ✓"
+      ],
+      "say": [
+       "In the first two figures, adding the corners gives the middle number."
+      ],
+      "again": "Try adding first; if it fails, multiplying, then the difference. The rule that fits both figures is the one."
+     },
+     {
+      "h": "Step 2: Apply",
+      "board": [
+       "3 + 7 + 2 = 12"
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, 12.",
+    "trap": "Do not check the rule on one figure only. It must fit both."
+   }
+  }
+ ]
+}

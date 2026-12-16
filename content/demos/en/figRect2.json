@@ -1,0 +1,38 @@
+{
+ "kind": "figRect2",
+ "items": [
+  {
+   "title": "Area of a joined figure",
+   "goal": "Full rectangle − the cut part",
+   "demo": {
+    "title": "Area of an L shape",
+    "q": "A 4 cm × 2 cm rectangle is cut from a corner of a 10 cm × 6 cm rectangle. What is the area left?",
+    "opts": {
+     "A": "60 sq cm",
+     "B": "52 sq cm",
+     "C": "48 sq cm",
+     "D": "32 sq cm"
+    },
+    "steps": [
+     {
+      "h": "Step 1: The full rectangle",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 280 190\" width=\"280\" height=\"190\"><polygon points=\"20,20 220,20 220,100 140,100 140,140 20,140\" fill=\"#ffe8cc\" stroke=\"currentColor\" stroke-width=\"2.5\"/><polygon points=\"140,100 220,100 220,140 140,140\" fill=\"none\" stroke=\"#e03131\" stroke-width=\"2\" stroke-dasharray=\"6 4\"/><g font-size=\"15\" font-weight=\"700\" fill=\"currentColor\"><text x=\"105\" y=\"15\">10</text><text x=\"226\" y=\"65\">4</text><text x=\"2\" y=\"85\">6</text><text x=\"165\" y=\"160\" fill=\"#e03131\">4</text><text x=\"226\" y=\"125\" fill=\"#e03131\">2</text></g></svg>",
+      "board": [
+       "10 × 6 = 60 square cm"
+      ]
+     },
+     {
+      "h": "Step 2: Take away the cut part",
+      "board": [
+       "4 × 2 = 8",
+       "60 − 8 = 52 square cm"
+      ],
+      "again": "When a piece of paper is cut off, what is left is less by that much. So full minus the cut."
+     }
+    ],
+    "answer": "So the right answer is B, 52 square cm.",
+    "tip": "The perimeter of such a figure stays the same as the full rectangle: 2 × (10 + 6) = 32."
+   }
+  }
+ ]
+}

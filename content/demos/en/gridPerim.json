@@ -1,0 +1,40 @@
+{
+ "kind": "gridPerim",
+ "items": [
+  {
+   "title": "Perimeter of a figure made of squares",
+   "goal": "Count the outside edges",
+   "demo": {
+    "title": "Perimeter of a plus shape",
+    "q": "A plus shape is made of 5 squares of side 2 cm. What is its perimeter?",
+    "opts": {
+     "A": "20 cm",
+     "B": "24 cm",
+     "C": "40 cm",
+     "D": "10 cm"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Outside edges",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 200\" width=\"200\" height=\"200\"><rect x=\"70\" y=\"10\" width=\"60\" height=\"60\" fill=\"#d0ebff\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"10\" y=\"70\" width=\"60\" height=\"60\" fill=\"#d0ebff\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"70\" y=\"70\" width=\"60\" height=\"60\" fill=\"#d0ebff\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"130\" y=\"70\" width=\"60\" height=\"60\" fill=\"#d0ebff\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"70\" y=\"130\" width=\"60\" height=\"60\" fill=\"#d0ebff\" stroke=\"currentColor\" stroke-width=\"2\"/><polygon points=\"70,10 130,10 130,70 190,70 190,130 130,130 130,190 70,190 70,130 10,130 10,70 70,70\" fill=\"none\" stroke=\"#e8590c\" stroke-width=\"4\"/></svg>",
+      "board": [
+       "outside edges = 12"
+      ],
+      "say": [
+       "Only the orange outside line is the perimeter. Inside edges are shared by two squares and are not counted."
+      ],
+      "again": "Count the edges an ant walks along going round the figure. Each arm has 3 outside edges, 4 arms, 12."
+     },
+     {
+      "h": "Step 2: Length",
+      "board": [
+       "12 × 2 = 24 cm"
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, 24 cm.",
+    "trap": "Counting all 20 edges of the 5 squares gives 40, option C."
+   }
+  }
+ ]
+}

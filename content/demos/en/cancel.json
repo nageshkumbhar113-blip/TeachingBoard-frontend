@@ -1,0 +1,39 @@
+{
+ "kind": "cancel",
+ "items": [
+  {
+   "title": "A cut in the amount",
+   "goal": "Find the cut, then subtract",
+   "demo": {
+    "title": "Ticket cancelled",
+    "q": "Swara bought a ticket for 7630 rupees. On cancelling, 10% was cut. How much did she get back?",
+    "opts": {
+     "A": "763",
+     "B": "6867",
+     "C": "7553",
+     "D": "6967"
+    },
+    "steps": [
+     {
+      "h": "Step 1: 10% cut",
+      "board": [
+       "10% of 7630 = 763"
+      ],
+      "say": [
+       "10 per cent means divide by 10."
+      ]
+     },
+     {
+      "h": "Step 2: Money back",
+      "board": [
+       "7630 − 763 = 6867"
+      ],
+      "again": "The cut money is not returned. So take it away from the total."
+     }
+    ],
+    "answer": "So the right answer is B, 6867.",
+    "trap": "763 is the money cut, not the money returned."
+   }
+  }
+ ]
+}

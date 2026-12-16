@@ -1,0 +1,36 @@
+{
+ "kind": "circle",
+ "items": [
+  {
+   "title": "Radius, diameter, chord",
+   "goal": "The longest chord = the diameter",
+   "demo": {
+    "title": "The longest chord",
+    "q": "A circle has radius 8 cm. How long is its longest chord?",
+    "opts": {
+     "A": "8 cm",
+     "B": "16 cm",
+     "C": "4 cm",
+     "D": "24 cm"
+    },
+    "steps": [
+     {
+      "h": "Step 1: What a chord is",
+      "board": [
+       "chord: a line joining two points on the circle",
+       "the chord through the centre = diameter, the longest"
+      ],
+      "again": "Join two points on the circle. The closer the line comes to the centre, the longer it is; through the centre it is the longest."
+     },
+     {
+      "h": "Step 2: The diameter",
+      "board": [
+       "2 × 8 = 16 cm"
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, 16 cm."
+   }
+  }
+ ]
+}

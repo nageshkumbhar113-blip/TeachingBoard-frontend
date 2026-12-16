@@ -1,0 +1,32 @@
+{
+ "kind": "solids",
+ "items": [
+  {
+   "title": "Edges and vertices of a cube",
+   "goal": "A cube is a cuboid with equal sides",
+   "demo": {
+    "title": "The cube",
+    "q": "What is the sum of the edges and vertices of a cube?",
+    "opts": {
+     "A": "18",
+     "B": "20",
+     "C": "14",
+     "D": "26"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Count",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 180 170\" width=\"180\" height=\"170\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"20\" y=\"55\" width=\"100\" height=\"100\"/><polyline points=\"20,55 65,15 165,15 120,55\"/><polyline points=\"165,15 165,115 120,155\"/><g stroke-dasharray=\"5 4\"><line x1=\"20\" y1=\"155\" x2=\"65\" y2=\"115\"/><line x1=\"65\" y1=\"115\" x2=\"165\" y2=\"115\"/><line x1=\"65\" y1=\"15\" x2=\"65\" y2=\"115\"/></g></g></svg>",
+      "board": [
+       "edges 12, vertices 8",
+       "12 + 8 = 20"
+      ],
+      "again": "Look at a dice: 4 edges on the top square, 4 at the bottom and 4 standing. Corners: 4 on top, 4 below."
+     }
+    ],
+    "answer": "So the right answer is B, 20.",
+    "trap": "Adding the 6 faces too gives 26. The question asks only edges and vertices."
+   }
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "kind": "polyLabel",
+ "items": [
+  {
+   "title": "A named quadrilateral",
+   "goal": "Go round in order",
+   "demo": {
+    "title": "The opposite side",
+    "q": "In quadrilateral PQRS, which side is opposite to PQ?",
+    "opts": {
+     "A": "QR",
+     "B": "PS",
+     "C": "SR",
+     "D": "PR"
+    },
+    "steps": [
+     {
+      "h": "Step 1: The figure",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 220 170\" width=\"220\" height=\"170\"><polygon points=\"30,30 190,30 200,140 20,140\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\"/><g font-size=\"18\" font-weight=\"700\" fill=\"#e8590c\"><text x=\"14\" y=\"26\">P</text><text x=\"194\" y=\"26\">Q</text><text x=\"204\" y=\"160\">R</text><text x=\"4\" y=\"160\">S</text></g></svg>",
+      "board": [
+       "sides: PQ, QR, RS, SP"
+      ],
+      "say": [
+       "A quadrilateral is named going round in order: P, Q, R, S and back to P."
+      ]
+     },
+     {
+      "h": "Step 2: Opposite and adjacent",
+      "board": [
+       "next to PQ: QR and SP",
+       "opposite PQ: SR",
+       "PR is a diagonal, not a side"
+      ],
+      "again": "The side sharing no point with PQ is opposite. SR has neither P nor Q."
+     }
+    ],
+    "answer": "So the right answer is C, SR."
+   }
+  }
+ ]
+}
