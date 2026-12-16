@@ -1,0 +1,31 @@
+{
+ "kind": "f:count",
+ "items": [
+  {
+   "title": "Counting squares",
+   "goal": "Small and big both",
+   "demo": {
+    "title": "How many squares",
+    "q": "A square is divided into 4 equal small squares. How many squares in all?",
+    "opts": {
+     "A": "4",
+     "B": "5",
+     "C": "6",
+     "D": "8"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Count",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 150 150\" width=\"150\" height=\"150\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"><rect x=\"5\" y=\"5\" width=\"140\" height=\"140\"/><line x1=\"75\" y1=\"5\" x2=\"75\" y2=\"145\"/><line x1=\"5\" y1=\"75\" x2=\"145\" y2=\"75\"/></g></svg>",
+      "board": [
+       "4 small + 1 big = 5"
+      ],
+      "again": "Count the smallest first, then the bigger ones they make. Do not forget the whole outer square."
+     }
+    ],
+    "answer": "So the right answer is B, 5.",
+    "tip": "A 3 × 3 grid has 9 + 4 + 1 = 14 squares."
+   }
+  }
+ ]
+}

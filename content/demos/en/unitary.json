@@ -1,0 +1,35 @@
+{
+ "kind": "unitary",
+ "items": [
+  {
+   "title": "Unitary method",
+   "goal": "The price of one first",
+   "demo": {
+    "title": "Price of chairs",
+    "q": "8 chairs cost 5480 rupees. What do 15 such chairs cost?",
+    "opts": {
+     "A": "10,960",
+     "B": "10,275",
+     "C": "685",
+     "D": "9,590"
+    },
+    "steps": [
+     {
+      "h": "Step 1: One chair",
+      "board": [
+       "5480 ÷ 8 = 685"
+      ],
+      "again": "Once the price of one is known, the price of any number can be found."
+     },
+     {
+      "h": "Step 2: 15 chairs",
+      "board": [
+       "685 × 15 = 10,275"
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, 10,275."
+   }
+  }
+ ]
+}

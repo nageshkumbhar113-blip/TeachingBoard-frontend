@@ -1,0 +1,31 @@
+{
+ "kind": "f:mirror",
+ "items": [
+  {
+   "title": "Mirror image",
+   "goal": "Left and right swap, up and down do not",
+   "demo": {
+    "title": "Mirror on the right",
+    "q": "A flag points right. With a standing mirror on the right, which way does the flag point in the mirror?",
+    "opts": {
+     "A": "right",
+     "B": "left",
+     "C": "up",
+     "D": "down"
+    },
+    "steps": [
+     {
+      "h": "Step 1: The figure",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 260 110\" width=\"260\" height=\"110\"><g transform=\"translate(60,20)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"70\" stroke=\"currentColor\" stroke-width=\"4\"/><polygon points=\"0,0 40,12 0,24\" fill=\"#e8590c\"/></g><line x1=\"130\" y1=\"5\" x2=\"130\" y2=\"105\" stroke=\"#1c7ed6\" stroke-width=\"4\" stroke-dasharray=\"6 4\"/><g transform=\"translate(200,20) scale(-1,1)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"70\" stroke=\"currentColor\" stroke-width=\"4\"/><polygon points=\"0,0 40,12 0,24\" fill=\"#e8590c\"/></g></svg>",
+      "board": [
+       "standing mirror: left ↔ right",
+       "up and down stay"
+      ],
+      "again": "Raise your right hand before a mirror. The person in it seems to raise the left hand. The head stays on top."
+     }
+    ],
+    "answer": "So the right answer is B, left."
+   }
+  }
+ ]
+}

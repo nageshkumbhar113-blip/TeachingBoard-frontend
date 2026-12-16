@@ -1,0 +1,37 @@
+{
+ "kind": "matrix",
+ "items": [
+  {
+   "title": "अंकांचा तक्ता",
+   "goal": "ओळीचा नियम",
+   "demo": {
+    "title": "तक्त्यातील ?",
+    "q": "तक्ता: 2 4 6 / 3 5 8 / 4 6 ?. ? च्या जागी कोणती संख्या?",
+    "opts": {
+     "A": "8",
+     "B": "12",
+     "C": "10",
+     "D": "24"
+    },
+    "steps": [
+     {
+      "h": "पायरी 1: ओळीचा नियम",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 140\" width=\"200\" height=\"140\"><rect x=\"10\" y=\"5\" width=\"60\" height=\"43\" fill=\"none\" stroke=\"currentColor\"/><text x=\"40\" y=\"33\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\" >2</text><rect x=\"70\" y=\"5\" width=\"60\" height=\"43\" fill=\"none\" stroke=\"currentColor\"/><text x=\"100\" y=\"33\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\" >4</text><rect x=\"130\" y=\"5\" width=\"60\" height=\"43\" fill=\"none\" stroke=\"currentColor\"/><text x=\"160\" y=\"33\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\" >6</text><rect x=\"10\" y=\"48\" width=\"60\" height=\"43\" fill=\"none\" stroke=\"currentColor\"/><text x=\"40\" y=\"76\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\" >3</text><rect x=\"70\" y=\"48\" width=\"60\" height=\"43\" fill=\"none\" stroke=\"currentColor\"/><text x=\"100\" y=\"76\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\" >5</text><rect x=\"130\" y=\"48\" width=\"60\" height=\"43\" fill=\"none\" stroke=\"currentColor\"/><text x=\"160\" y=\"76\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\" >8</text><rect x=\"10\" y=\"91\" width=\"60\" height=\"43\" fill=\"none\" stroke=\"currentColor\"/><text x=\"40\" y=\"119\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\" >4</text><rect x=\"70\" y=\"91\" width=\"60\" height=\"43\" fill=\"none\" stroke=\"currentColor\"/><text x=\"100\" y=\"119\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\" >6</text><rect x=\"130\" y=\"91\" width=\"60\" height=\"43\" fill=\"none\" stroke=\"currentColor\"/><text x=\"160\" y=\"119\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#e8590c\" >?</text></svg>",
+      "board": [
+       "2 + 4 = 6 ✓",
+       "3 + 5 = 8 ✓"
+      ],
+      "again": "प्रत्येक ओळीत तिसरी संख्या पहिल्या दोन संख्यांची बेरीज आहे का ते पाहा. नसेल तर स्तंभ तपासा."
+     },
+     {
+      "h": "पायरी 2: लावा",
+      "board": [
+       "4 + 6 = 10"
+      ]
+     }
+    ],
+    "answer": "म्हणून बरोबर उत्तर C, 10."
+   }
+  }
+ ]
+}

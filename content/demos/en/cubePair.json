@@ -1,0 +1,42 @@
+{
+ "kind": "cubePair",
+ "items": [
+  {
+   "title": "A painted cube",
+   "goal": "Corners, edges, faces, inside",
+   "demo": {
+    "title": "Cubes with two painted faces",
+    "q": "A cube painted on all sides is cut into 3 × 3 × 3 = 27 small cubes. How many have exactly two painted faces?",
+    "opts": {
+     "A": "8",
+     "B": "12",
+     "C": "6",
+     "D": "1"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Look at one face",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 200\" width=\"200\" height=\"200\"><rect x=\"22\" y=\"22\" width=\"50\" height=\"50\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"72\" y=\"22\" width=\"50\" height=\"50\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"122\" y=\"22\" width=\"50\" height=\"50\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"22\" y=\"72\" width=\"50\" height=\"50\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"72\" y=\"72\" width=\"50\" height=\"50\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"122\" y=\"72\" width=\"50\" height=\"50\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"22\" y=\"122\" width=\"50\" height=\"50\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"72\" y=\"122\" width=\"50\" height=\"50\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"122\" y=\"122\" width=\"50\" height=\"50\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><circle cx=\"45\" cy=\"45\" r=\"9\" fill=\"#e03131\"/><circle cx=\"145\" cy=\"45\" r=\"9\" fill=\"#e03131\"/><circle cx=\"45\" cy=\"145\" r=\"9\" fill=\"#e03131\"/><circle cx=\"145\" cy=\"145\" r=\"9\" fill=\"#e03131\"/><circle cx=\"95\" cy=\"45\" r=\"9\" fill=\"#1c7ed6\"/><circle cx=\"45\" cy=\"95\" r=\"9\" fill=\"#1c7ed6\"/><circle cx=\"145\" cy=\"95\" r=\"9\" fill=\"#1c7ed6\"/><circle cx=\"95\" cy=\"145\" r=\"9\" fill=\"#1c7ed6\"/><circle cx=\"95\" cy=\"95\" r=\"9\" fill=\"#2b8a3e\"/></svg>",
+      "board": [
+       "red: corner, 3 faces",
+       "blue: edge, 2 faces",
+       "green: middle, 1 face"
+      ]
+     },
+     {
+      "h": "Step 2: The whole cube",
+      "board": [
+       "corners 8 (3 faces)",
+       "middle of edges 12 (2 faces)",
+       "centre of faces 6 (1 face)",
+       "inside 1 (0 faces)",
+       "8 + 12 + 6 + 1 = 27 ✓"
+      ],
+      "again": "A cube has 12 edges. Each edge has 3 small cubes; the two at the ends are corners. So one middle cube per edge, 12 in all."
+     }
+    ],
+    "answer": "So the right answer is B, 12."
+   }
+  }
+ ]
+}

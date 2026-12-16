@@ -1,0 +1,37 @@
+{
+ "kind": "f:numfig",
+ "items": [
+  {
+   "title": "Number figure",
+   "goal": "The rule from the first figures",
+   "demo": {
+    "title": "The top number",
+    "q": "Triangles: top 6, bottom 2 and 3; top 20, bottom 4 and 5; top ?, bottom 3 and 7. ? = ?",
+    "opts": {
+     "A": "10",
+     "B": "21",
+     "C": "4",
+     "D": "24"
+    },
+    "steps": [
+     {
+      "h": "Step 1: The rule",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 330 110\" width=\"330\" height=\"110\"><polygon points=\"55,8 10,95 100,95\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"55\" y=\"40\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\" >6</text><text x=\"30\" y=\"88\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\" >2</text><text x=\"80\" y=\"88\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\" >3</text><polygon points=\"165,8 120,95 210,95\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"165\" y=\"40\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\" >20</text><text x=\"140\" y=\"88\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\" >4</text><text x=\"190\" y=\"88\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\" >5</text><polygon points=\"275,8 230,95 320,95\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"275\" y=\"40\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#e8590c\" >?</text><text x=\"250\" y=\"88\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\" >3</text><text x=\"300\" y=\"88\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\" >7</text></svg>",
+      "board": [
+       "2 × 3 = 6 ✓",
+       "4 × 5 = 20 ✓"
+      ],
+      "again": "Try adding: 2 + 3 = 5, not 6. Multiplying: 2 × 3 = 6, it fits. In the second figure too, multiplying fits."
+     },
+     {
+      "h": "Step 2: Apply",
+      "board": [
+       "3 × 7 = 21"
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, 21."
+   }
+  }
+ ]
+}

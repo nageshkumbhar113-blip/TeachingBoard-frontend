@@ -1,0 +1,36 @@
+{
+ "kind": "expr",
+ "items": [
+  {
+   "title": "Algebraic expression",
+   "goal": "A letter stands for a number",
+   "demo": {
+    "title": "Total letters",
+    "q": "Chandu types x letters an hour for 9 hours and Ali types y letters an hour for 3 hours. If x = 5 and y = 10, how many letters in all?",
+    "opts": {
+     "A": "45",
+     "B": "30",
+     "C": "75",
+     "D": "60"
+    },
+    "steps": [
+     {
+      "h": "Step 1: The expression",
+      "board": [
+       "Chandu: 9 × x, Ali: 3 × y",
+       "total = 9x + 3y"
+      ],
+      "again": "5 letters an hour for 9 hours is 9 times 5. A letter just holds the place of an unknown number."
+     },
+     {
+      "h": "Step 2: Put the values",
+      "board": [
+       "9 × 5 + 3 × 10 = 45 + 30 = 75"
+      ]
+     }
+    ],
+    "answer": "So the right answer is C, 75."
+   }
+  }
+ ]
+}

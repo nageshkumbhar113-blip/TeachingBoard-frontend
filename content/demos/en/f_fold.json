@@ -1,0 +1,31 @@
+{
+ "kind": "f:fold",
+ "items": [
+  {
+   "title": "Fold and punch",
+   "goal": "Each fold doubles the holes",
+   "demo": {
+    "title": "Holes when opened",
+    "q": "A square paper is folded in half, then in half again, and one hole is punched. How many holes when opened?",
+    "opts": {
+     "A": "1",
+     "B": "2",
+     "C": "4",
+     "D": "8"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Count the layers",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 330 110\" width=\"330\" height=\"110\"><rect x=\"5\" y=\"5\" width=\"90\" height=\"90\" fill=\"#fff3bf\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"50\" y1=\"5\" x2=\"50\" y2=\"95\" stroke=\"#1c7ed6\" stroke-dasharray=\"5 4\"/><line x1=\"5\" y1=\"50\" x2=\"95\" y2=\"50\" stroke=\"#1c7ed6\" stroke-dasharray=\"5 4\"/><text x=\"115\" y=\"55\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\" >→</text><rect x=\"135\" y=\"30\" width=\"45\" height=\"45\" fill=\"#fff3bf\" stroke=\"currentColor\" stroke-width=\"2\"/><circle cx=\"150\" cy=\"45\" r=\"5\" fill=\"currentColor\"/><text x=\"200\" y=\"55\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\" >→</text><rect x=\"225\" y=\"5\" width=\"90\" height=\"90\" fill=\"#fff3bf\" stroke=\"currentColor\" stroke-width=\"2\"/><circle cx=\"245\" cy=\"25\" r=\"5\" fill=\"currentColor\"/><circle cx=\"295\" cy=\"25\" r=\"5\" fill=\"currentColor\"/><circle cx=\"245\" cy=\"75\" r=\"5\" fill=\"currentColor\"/><circle cx=\"295\" cy=\"75\" r=\"5\" fill=\"currentColor\"/></svg>",
+      "board": [
+       "one fold: 2 layers, two folds: 4 layers",
+       "one punch goes through all 4 layers"
+      ],
+      "again": "A folded paper is layers on top of each other. The hole goes through every layer."
+     }
+    ],
+    "answer": "So the right answer is C, 4."
+   }
+  }
+ ]
+}

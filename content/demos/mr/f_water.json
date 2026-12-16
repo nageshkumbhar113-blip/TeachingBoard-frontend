@@ -1,0 +1,31 @@
+{
+ "kind": "f:water",
+ "items": [
+  {
+   "title": "पाण्यातील प्रतिमा",
+   "goal": "वर-खाली उलटते",
+   "demo": {
+    "title": "पाण्यात झेंडा",
+    "q": "खांबाच्या वरच्या टोकाला झेंडा आहे. पाण्यातील प्रतिमेत झेंडा कुठे दिसेल?",
+    "opts": {
+     "A": "वर",
+     "B": "खाली",
+     "C": "डावीकडे",
+     "D": "दिसणार नाही"
+    },
+    "steps": [
+     {
+      "h": "पायरी 1: आकृती",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 200\" width=\"160\" height=\"200\"><g transform=\"translate(60,10)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"70\" stroke=\"currentColor\" stroke-width=\"4\"/><polygon points=\"0,0 40,12 0,24\" fill=\"#e8590c\"/></g><line x1=\"10\" y1=\"95\" x2=\"150\" y2=\"95\" stroke=\"#1c7ed6\" stroke-width=\"4\" stroke-dasharray=\"6 4\"/><g transform=\"translate(60,180) scale(1,-1)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"70\" stroke=\"currentColor\" stroke-width=\"4\"/><polygon points=\"0,0 40,12 0,24\" fill=\"#e8590c\"/></g></svg>",
+      "board": [
+       "पाण्यात वर ↔ खाली",
+       "डावे आणि उजवे तसेच"
+      ],
+      "again": "तलावाकाठचे झाड पाण्यात उलटे दिसते: फांद्या खाली, बुंधा वर."
+     }
+    ],
+    "answer": "म्हणून बरोबर उत्तर B, खाली."
+   }
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "kind": "f:water",
+ "items": [
+  {
+   "title": "Water image",
+   "goal": "Up and down swap",
+   "demo": {
+    "title": "A flag in water",
+    "q": "A flag is at the top of a pole. Where is the flag in its water image?",
+    "opts": {
+     "A": "at the top",
+     "B": "at the bottom",
+     "C": "on the left",
+     "D": "not seen"
+    },
+    "steps": [
+     {
+      "h": "Step 1: The figure",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 200\" width=\"160\" height=\"200\"><g transform=\"translate(60,10)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"70\" stroke=\"currentColor\" stroke-width=\"4\"/><polygon points=\"0,0 40,12 0,24\" fill=\"#e8590c\"/></g><line x1=\"10\" y1=\"95\" x2=\"150\" y2=\"95\" stroke=\"#1c7ed6\" stroke-width=\"4\" stroke-dasharray=\"6 4\"/><g transform=\"translate(60,180) scale(1,-1)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"70\" stroke=\"currentColor\" stroke-width=\"4\"/><polygon points=\"0,0 40,12 0,24\" fill=\"#e8590c\"/></g></svg>",
+      "board": [
+       "in water: up ↔ down",
+       "left and right stay"
+      ],
+      "again": "A tree by a lake looks upside down in the water: branches below, trunk above."
+     }
+    ],
+    "answer": "So the right answer is B, at the bottom."
+   }
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "kind": "cubePair",
+ "items": [
+  {
+   "title": "रंगवलेला घन",
+   "goal": "कोपरे, कडा, पृष्ठे, आत",
+   "demo": {
+    "title": "दोन बाजू रंगलेले घन",
+    "q": "सगळ्या बाजूंनी रंगवलेल्या घनाचे 3 × 3 × 3 = 27 सारखे लहान घन केले. फक्त दोन बाजू रंगलेले लहान घन किती?",
+    "opts": {
+     "A": "8",
+     "B": "12",
+     "C": "6",
+     "D": "1"
+    },
+    "steps": [
+     {
+      "h": "पायरी 1: एक पृष्ठ पाहा",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 200\" width=\"200\" height=\"200\"><rect x=\"22\" y=\"22\" width=\"50\" height=\"50\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"72\" y=\"22\" width=\"50\" height=\"50\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"122\" y=\"22\" width=\"50\" height=\"50\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"22\" y=\"72\" width=\"50\" height=\"50\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"72\" y=\"72\" width=\"50\" height=\"50\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"122\" y=\"72\" width=\"50\" height=\"50\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"22\" y=\"122\" width=\"50\" height=\"50\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"72\" y=\"122\" width=\"50\" height=\"50\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"122\" y=\"122\" width=\"50\" height=\"50\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><circle cx=\"45\" cy=\"45\" r=\"9\" fill=\"#e03131\"/><circle cx=\"145\" cy=\"45\" r=\"9\" fill=\"#e03131\"/><circle cx=\"45\" cy=\"145\" r=\"9\" fill=\"#e03131\"/><circle cx=\"145\" cy=\"145\" r=\"9\" fill=\"#e03131\"/><circle cx=\"95\" cy=\"45\" r=\"9\" fill=\"#1c7ed6\"/><circle cx=\"45\" cy=\"95\" r=\"9\" fill=\"#1c7ed6\"/><circle cx=\"145\" cy=\"95\" r=\"9\" fill=\"#1c7ed6\"/><circle cx=\"95\" cy=\"145\" r=\"9\" fill=\"#1c7ed6\"/><circle cx=\"95\" cy=\"95\" r=\"9\" fill=\"#2b8a3e\"/></svg>",
+      "board": [
+       "लाल: कोपरा, 3 बाजू",
+       "निळा: कडा, 2 बाजू",
+       "हिरवा: मध्य, 1 बाजू"
+      ]
+     },
+     {
+      "h": "पायरी 2: पूर्ण घन",
+      "board": [
+       "कोपरे 8 (3 बाजू)",
+       "कडांच्या मधले 12 (2 बाजू)",
+       "पृष्ठांच्या मधले 6 (1 बाजू)",
+       "आतला 1 (0 बाजू)",
+       "8 + 12 + 6 + 1 = 27 ✓"
+      ],
+      "again": "घनाला 12 कडा. प्रत्येक कडेवर 3 लहान घन, त्यातले टोकाचे दोन कोपरे. म्हणून प्रत्येक कडेवर मधला एकच, 12 कडा म्हणजे 12."
+     }
+    ],
+    "answer": "म्हणून बरोबर उत्तर B, 12."
+   }
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "kind": "wordStory",
+ "items": [
+  {
+   "title": "Word problems",
+   "goal": "Decide what is asked first",
+   "demo": {
+    "title": "The change",
+    "q": "Tanvi bought a book for 85 rupees and one for 45 rupees and paid with a 500 rupee note. How much change did she get?",
+    "opts": {
+     "A": "130",
+     "B": "370",
+     "C": "415",
+     "D": "455"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Total cost",
+      "board": [
+       "85 + 45 = 130"
+      ]
+     },
+     {
+      "h": "Step 2: Change",
+      "board": [
+       "500 − 130 = 370"
+      ],
+      "again": "Money given minus money spent is the change."
+     }
+    ],
+    "answer": "So the right answer is B, 370.",
+    "trap": "130 is the cost, not the change."
+   }
+  }
+ ]
+}

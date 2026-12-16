@@ -1,0 +1,32 @@
+{
+ "kind": "f:textmirror",
+ "items": [
+  {
+   "title": "Mirror image of letters",
+   "goal": "The order reverses and each letter flips",
+   "demo": {
+    "title": "A word that looks the same",
+    "q": "Which word looks exactly the same in a standing mirror?",
+    "opts": {
+     "A": "BOOK",
+     "B": "TOOT",
+     "C": "DEER",
+     "D": "PARK"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Two conditions",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 70\" width=\"300\" height=\"70\"><text x=\"75\" y=\"45\" font-size=\"30\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\" >TOOT</text><line x1=\"150\" y1=\"5\" x2=\"150\" y2=\"65\" stroke=\"#1c7ed6\" stroke-width=\"3\" stroke-dasharray=\"6 4\"/><text x=\"-225\" y=\"45\" font-size=\"30\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#e8590c\" transform=\"scale(-1,1)\">TOOT</text></svg>",
+      "board": [
+       "the word reads the same backwards",
+       "each letter is the same on both sides: A H I M O T U V W X Y"
+      ],
+      "again": "A mirror reverses the order and flips each letter. TOOT backwards is TOOT, and T and O look the same both ways."
+     }
+    ],
+    "answer": "So the right answer is B, TOOT.",
+    "trap": "In BOOK, B and K flip in a mirror."
+   }
+  }
+ ]
+}

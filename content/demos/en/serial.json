@@ -1,0 +1,37 @@
+{
+ "kind": "serial",
+ "items": [
+  {
+   "title": "Serial numbers of notes",
+   "goal": "Last − first + 1",
+   "demo": {
+    "title": "Notes in a bundle",
+    "q": "A bundle has 100 rupee notes numbered 65867 to 65886. How many 500 rupee notes can it be changed for?",
+    "opts": {
+     "A": "19",
+     "B": "4",
+     "C": "20",
+     "D": "5"
+    },
+    "steps": [
+     {
+      "h": "Step 1: How many notes",
+      "board": [
+       "65886 − 65867 + 1 = 20"
+      ],
+      "again": "From 1 to 5 there are 5 numbers, that is 5 − 1 + 1. The first also counts, so add 1."
+     },
+     {
+      "h": "Step 2: Money and change",
+      "board": [
+       "20 × 100 = 2000",
+       "2000 ÷ 500 = 4"
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, 4.",
+    "trap": "Taking 19 notes without adding 1 is wrong."
+   }
+  }
+ ]
+}

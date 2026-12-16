@@ -1,0 +1,31 @@
+{
+ "kind": "f:fold",
+ "items": [
+  {
+   "title": "घडी आणि छिद्र",
+   "goal": "प्रत्येक घडी छिद्रे दुप्पट करते",
+   "demo": {
+    "title": "उघडल्यावर छिद्रे",
+    "q": "चौरस कागदाची अर्धी घडी, मग पुन्हा अर्धी घडी करून एक छिद्र पाडले. उघडल्यावर किती छिद्रे?",
+    "opts": {
+     "A": "1",
+     "B": "2",
+     "C": "4",
+     "D": "8"
+    },
+    "steps": [
+     {
+      "h": "पायरी 1: थर मोजा",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 330 110\" width=\"330\" height=\"110\"><rect x=\"5\" y=\"5\" width=\"90\" height=\"90\" fill=\"#fff3bf\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"50\" y1=\"5\" x2=\"50\" y2=\"95\" stroke=\"#1c7ed6\" stroke-dasharray=\"5 4\"/><line x1=\"5\" y1=\"50\" x2=\"95\" y2=\"50\" stroke=\"#1c7ed6\" stroke-dasharray=\"5 4\"/><text x=\"115\" y=\"55\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\" >→</text><rect x=\"135\" y=\"30\" width=\"45\" height=\"45\" fill=\"#fff3bf\" stroke=\"currentColor\" stroke-width=\"2\"/><circle cx=\"150\" cy=\"45\" r=\"5\" fill=\"currentColor\"/><text x=\"200\" y=\"55\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\" >→</text><rect x=\"225\" y=\"5\" width=\"90\" height=\"90\" fill=\"#fff3bf\" stroke=\"currentColor\" stroke-width=\"2\"/><circle cx=\"245\" cy=\"25\" r=\"5\" fill=\"currentColor\"/><circle cx=\"295\" cy=\"25\" r=\"5\" fill=\"currentColor\"/><circle cx=\"245\" cy=\"75\" r=\"5\" fill=\"currentColor\"/><circle cx=\"295\" cy=\"75\" r=\"5\" fill=\"currentColor\"/></svg>",
+      "board": [
+       "एक घडी: 2 थर, दोन घड्या: 4 थर",
+       "एक छिद्र सगळ्या 4 थरांतून"
+      ],
+      "again": "घडी घातलेला कागद म्हणजे एकावर एक ठेवलेले थर. छिद्र प्रत्येक थरात पडते."
+     }
+    ],
+    "answer": "म्हणून बरोबर उत्तर C, 4."
+   }
+  }
+ ]
+}

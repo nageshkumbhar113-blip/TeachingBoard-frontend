@@ -1,0 +1,36 @@
+{
+ "kind": "trees",
+ "items": [
+  {
+   "title": "Cutting wire, planting trees",
+   "goal": "n cuts make n + 1 pieces",
+   "demo": {
+    "title": "Pieces of wire",
+    "q": "A 126 m wire is cut at 6 places into equal pieces. How long is each piece?",
+    "opts": {
+     "A": "21 m",
+     "B": "25 m",
+     "C": "18 m",
+     "D": "20 m"
+    },
+    "steps": [
+     {
+      "h": "Step 1: How many pieces",
+      "board": [
+       "6 cuts → 7 pieces"
+      ],
+      "again": "Cut a rope at one place and you get 2 pieces; at two places, 3. Cuts plus 1."
+     },
+     {
+      "h": "Step 2: Length",
+      "board": [
+       "126 ÷ 7 = 18 m"
+      ]
+     }
+    ],
+    "answer": "So the right answer is C, 18 m.",
+    "trap": "Dividing by 6 to get 21 misses one piece."
+   }
+  }
+ ]
+}

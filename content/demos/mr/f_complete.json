@@ -1,0 +1,31 @@
+{
+ "kind": "f:complete",
+ "items": [
+  {
+   "title": "अपूर्ण आकृती",
+   "goal": "ओळ आणि स्तंभाचा नियम",
+   "demo": {
+    "title": "रिकामी जागा",
+    "q": "चौकटीत वरची ओळ: भरलेले वर्तुळ, रिकामे वर्तुळ. खालची ओळ: रिकामे वर्तुळ, ?. ? च्या जागी काय?",
+    "opts": {
+     "A": "भरलेले वर्तुळ",
+     "B": "रिकामे वर्तुळ",
+     "C": "चौरस",
+     "D": "काही नाही"
+    },
+    "steps": [
+     {
+      "h": "पायरी 1: नियम",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 150 150\" width=\"150\" height=\"150\"><rect x=\"5\" y=\"5\" width=\"70\" height=\"70\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><circle cx=\"40\" cy=\"40\" r=\"20\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"3\"/><rect x=\"75\" y=\"5\" width=\"70\" height=\"70\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><circle cx=\"110\" cy=\"40\" r=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><rect x=\"5\" y=\"75\" width=\"70\" height=\"70\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><circle cx=\"40\" cy=\"110\" r=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><rect x=\"75\" y=\"75\" width=\"70\" height=\"70\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"110\" y=\"120\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#e8590c\" >?</text></svg>",
+      "board": [
+       "प्रत्येक ओळीत एक भरलेले, एक रिकामे",
+       "कर्णावर सारखे"
+      ],
+      "again": "वरची ओळ आणि खालची ओळ पाहा: रंग अदलाबदल झाले आहेत. म्हणून खाली उजवीकडे भरलेले."
+     }
+    ],
+    "answer": "म्हणून बरोबर उत्तर A, भरलेले वर्तुळ."
+   }
+  }
+ ]
+}

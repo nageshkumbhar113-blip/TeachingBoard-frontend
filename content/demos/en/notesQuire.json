@@ -1,0 +1,36 @@
+{
+ "kind": "notesQuire",
+ "items": [
+  {
+   "title": "Equal numbers of notes",
+   "goal": "One set = one of each note",
+   "demo": {
+    "title": "How many of each note",
+    "q": "Omkar has equal numbers of 20, 50, 100 and 200 rupee notes. The total is 2220 rupees. How many of each?",
+    "opts": {
+     "A": "5",
+     "B": "6",
+     "C": "4",
+     "D": "10"
+    },
+    "steps": [
+     {
+      "h": "Step 1: One set",
+      "board": [
+       "20 + 50 + 100 + 200 = 370"
+      ],
+      "again": "One note of each kind makes 370 rupees. The number of such sets is the answer."
+     },
+     {
+      "h": "Step 2: How many sets",
+      "board": [
+       "2220 ÷ 370 = 6"
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, 6.",
+    "tip": "A ream = 20 quires, a quire = 24 sheets."
+   }
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "kind": "f:cube",
+ "items": [
+  {
+   "title": "फासा",
+   "goal": "समोरासमोरच्या बाजूंची बेरीज 7",
+   "demo": {
+    "title": "3 च्या समोर",
+    "q": "फाशावर 1 च्या समोर 6 आणि 2 च्या समोर 5 आहे. 3 च्या समोर कोणता अंक?",
+    "opts": {
+     "A": "1",
+     "B": "4",
+     "C": "5",
+     "D": "6"
+    },
+    "steps": [
+     {
+      "h": "पायरी 1: घडी उघडलेला फासा",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 120\" width=\"320\" height=\"120\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"10\" y=\"40\" width=\"40\" height=\"40\"/><rect x=\"50\" y=\"40\" width=\"40\" height=\"40\"/><rect x=\"90\" y=\"40\" width=\"40\" height=\"40\"/><rect x=\"130\" y=\"40\" width=\"40\" height=\"40\"/><rect x=\"50\" y=\"0\" width=\"40\" height=\"40\"/><rect x=\"50\" y=\"80\" width=\"40\" height=\"40\"/></g><text x=\"30\" y=\"66\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\" >1</text><text x=\"70\" y=\"66\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\" >2</text><text x=\"110\" y=\"66\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\" >6</text><text x=\"150\" y=\"66\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\" >5</text><text x=\"70\" y=\"26\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\" >3</text><text x=\"70\" y=\"106\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\" >4</text><text x=\"250\" y=\"50\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#e8590c\" >1 ↔ 6</text><text x=\"250\" y=\"75\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#e8590c\" >2 ↔ 5</text><text x=\"250\" y=\"100\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#e8590c\" >3 ↔ 4</text></svg>",
+      "board": [
+       "1 + 6 = 7, 2 + 5 = 7",
+       "3 + 4 = 7"
+      ],
+      "again": "उरलेले अंक 3 आणि 4 च. ते एकमेकांच्या समोर येतात."
+     }
+    ],
+    "answer": "म्हणून बरोबर उत्तर B, 4.",
+    "tip": "फाशाच्या उघडलेल्या आकृतीत एक आड एक चौरस समोरासमोर येतात."
+   }
+  }
+ ]
+}

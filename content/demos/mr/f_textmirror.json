@@ -1,0 +1,32 @@
+{
+ "kind": "f:textmirror",
+ "items": [
+  {
+   "title": "अक्षरांची आरशातील प्रतिमा",
+   "goal": "अक्षरांचा क्रम उलटतो आणि प्रत्येक अक्षर उलटते",
+   "demo": {
+    "title": "तसाच दिसणारा शब्द",
+    "q": "उभ्या आरशात कोणता शब्द जसाच्या तसा दिसेल?",
+    "opts": {
+     "A": "BOOK",
+     "B": "TOOT",
+     "C": "DEER",
+     "D": "PARK"
+    },
+    "steps": [
+     {
+      "h": "पायरी 1: दोन अटी",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 70\" width=\"300\" height=\"70\"><text x=\"75\" y=\"45\" font-size=\"30\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\" >TOOT</text><line x1=\"150\" y1=\"5\" x2=\"150\" y2=\"65\" stroke=\"#1c7ed6\" stroke-width=\"3\" stroke-dasharray=\"6 4\"/><text x=\"-225\" y=\"45\" font-size=\"30\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#e8590c\" transform=\"scale(-1,1)\">TOOT</text></svg>",
+      "board": [
+       "उलट वाचला तरी शब्द तसाच",
+       "प्रत्येक अक्षर डाव्या-उजव्या बाजूने सारखे: A H I M O T U V W X Y"
+      ],
+      "again": "आरसा शब्दाचा क्रम उलटा करतो आणि प्रत्येक अक्षराला उलटवतो. TOOT उलट वाचला तरी TOOT, आणि T, O दोन्ही बाजूंनी सारखे."
+     }
+    ],
+    "answer": "म्हणून बरोबर उत्तर B, TOOT.",
+    "trap": "BOOK मध्ये B आणि K आरशात उलटतात."
+   }
+  }
+ ]
+}

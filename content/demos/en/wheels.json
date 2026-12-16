@@ -1,0 +1,37 @@
+{
+ "kind": "wheels",
+ "items": [
+  {
+   "title": "Wheels and vehicles",
+   "goal": "Take all as the fewer-wheeled",
+   "demo": {
+    "title": "How many cars",
+    "q": "A stand has 26 rickshaws and some cars. All the wheels together are 138. How many cars?",
+    "opts": {
+     "A": "15",
+     "B": "20",
+     "C": "12",
+     "D": "18"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Rickshaw wheels",
+      "board": [
+       "26 × 3 = 78"
+      ],
+      "again": "A rickshaw has three wheels. 26 rickshaws, 3 each."
+     },
+     {
+      "h": "Step 2: Cars",
+      "board": [
+       "138 − 78 = 60 wheels",
+       "60 ÷ 4 = 15 cars"
+      ]
+     }
+    ],
+    "answer": "So the right answer is A, 15.",
+    "tip": "The hens and goats question is the same: give everyone 2 legs first; the extra legs divided by 2 give the goats."
+   }
+  }
+ ]
+}

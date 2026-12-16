@@ -1,0 +1,29 @@
+{
+ "kind": "nestMatch",
+ "items": [
+  {
+   "title": "Shapes one inside another",
+   "goal": "See the order and the number",
+   "demo": {
+    "title": "Inner shapes",
+    "q": "The group has a circle inside a square and a triangle inside the circle. Which figure matches the group?",
+    "opts": {
+     "A": "a square in a circle, a triangle in the square",
+     "B": "a circle in a square, a triangle in the circle",
+     "C": "a circle in a triangle",
+     "D": "two circles"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Outside to inside",
+      "board": [
+       "square outside, then circle, then triangle"
+      ],
+      "again": "Like peeling an onion, write the shapes from outside in. Find the same order in an option."
+     }
+    ],
+    "answer": "So the right answer is B."
+   }
+  }
+ ]
+}

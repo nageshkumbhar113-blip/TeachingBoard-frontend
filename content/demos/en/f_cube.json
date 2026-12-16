@@ -1,0 +1,32 @@
+{
+ "kind": "f:cube",
+ "items": [
+  {
+   "title": "The dice",
+   "goal": "Opposite faces add up to 7",
+   "demo": {
+    "title": "Opposite 3",
+    "q": "On a dice, 6 is opposite 1 and 5 is opposite 2. Which number is opposite 3?",
+    "opts": {
+     "A": "1",
+     "B": "4",
+     "C": "5",
+     "D": "6"
+    },
+    "steps": [
+     {
+      "h": "Step 1: The opened dice",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 120\" width=\"320\" height=\"120\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"10\" y=\"40\" width=\"40\" height=\"40\"/><rect x=\"50\" y=\"40\" width=\"40\" height=\"40\"/><rect x=\"90\" y=\"40\" width=\"40\" height=\"40\"/><rect x=\"130\" y=\"40\" width=\"40\" height=\"40\"/><rect x=\"50\" y=\"0\" width=\"40\" height=\"40\"/><rect x=\"50\" y=\"80\" width=\"40\" height=\"40\"/></g><text x=\"30\" y=\"66\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\" >1</text><text x=\"70\" y=\"66\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\" >2</text><text x=\"110\" y=\"66\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\" >6</text><text x=\"150\" y=\"66\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\" >5</text><text x=\"70\" y=\"26\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\" >3</text><text x=\"70\" y=\"106\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\" >4</text><text x=\"250\" y=\"50\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#e8590c\" >1 ↔ 6</text><text x=\"250\" y=\"75\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#e8590c\" >2 ↔ 5</text><text x=\"250\" y=\"100\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#e8590c\" >3 ↔ 4</text></svg>",
+      "board": [
+       "1 + 6 = 7, 2 + 5 = 7",
+       "3 + 4 = 7"
+      ],
+      "again": "The only numbers left are 3 and 4, so they face each other."
+     }
+    ],
+    "answer": "So the right answer is B, 4.",
+    "tip": "In an opened net, squares with one square between them face each other."
+   }
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "kind": "f:numfig",
+ "items": [
+  {
+   "title": "संख्या आकृती",
+   "goal": "पहिल्या आकृत्यांचा नियम",
+   "demo": {
+    "title": "वरची संख्या",
+    "q": "त्रिकोणांत वर 6, खाली 2 आणि 3; वर 20, खाली 4 आणि 5; वर ?, खाली 3 आणि 7. ? = ?",
+    "opts": {
+     "A": "10",
+     "B": "21",
+     "C": "4",
+     "D": "24"
+    },
+    "steps": [
+     {
+      "h": "पायरी 1: नियम",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 330 110\" width=\"330\" height=\"110\"><polygon points=\"55,8 10,95 100,95\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"55\" y=\"40\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\" >6</text><text x=\"30\" y=\"88\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\" >2</text><text x=\"80\" y=\"88\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\" >3</text><polygon points=\"165,8 120,95 210,95\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"165\" y=\"40\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\" >20</text><text x=\"140\" y=\"88\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\" >4</text><text x=\"190\" y=\"88\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\" >5</text><polygon points=\"275,8 230,95 320,95\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"275\" y=\"40\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#e8590c\" >?</text><text x=\"250\" y=\"88\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\" >3</text><text x=\"300\" y=\"88\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\" >7</text></svg>",
+      "board": [
+       "2 × 3 = 6 ✓",
+       "4 × 5 = 20 ✓"
+      ],
+      "again": "बेरीज करून पाहा: 2 + 3 = 5, 6 नाही. गुणाकार: 2 × 3 = 6, जुळतो. दुसऱ्या आकृतीतही गुणाकारच जुळतो."
+     },
+     {
+      "h": "पायरी 2: लावा",
+      "board": [
+       "3 × 7 = 21"
+      ]
+     }
+    ],
+    "answer": "म्हणून बरोबर उत्तर B, 21."
+   }
+  }
+ ]
+}

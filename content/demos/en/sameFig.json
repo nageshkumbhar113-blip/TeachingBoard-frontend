@@ -1,0 +1,31 @@
+{
+ "kind": "sameFig",
+ "items": [
+  {
+   "title": "The exact same figure",
+   "goal": "Check each part one by one",
+   "demo": {
+    "title": "The same figure",
+    "q": "What do you check to find an exactly matching figure?",
+    "opts": {
+     "A": "only the outline",
+     "B": "shape, inside lines, dots, direction, all",
+     "C": "only colour",
+     "D": "only size"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Part by part",
+      "board": [
+       "outline",
+       "inside lines and their direction",
+       "how many dots and where"
+      ],
+      "again": "Look at one part at a time and strike out options that differ. The one left is the match."
+     }
+    ],
+    "answer": "So the right answer is B."
+   }
+  }
+ ]
+}

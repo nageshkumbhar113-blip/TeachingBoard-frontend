@@ -1,0 +1,39 @@
+{
+ "kind": "notes",
+ "items": [
+  {
+   "title": "Changing notes",
+   "goal": "Total ÷ the new note",
+   "demo": {
+    "title": "10 rupee notes",
+    "q": "4 notes of 500, 2 of 50 and 3 of 200 are changed for 10 rupee notes. How many 10 rupee notes?",
+    "opts": {
+     "A": "270",
+     "B": "9",
+     "C": "2700",
+     "D": "250"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Total money",
+      "board": [
+       "4 × 500 = 2000",
+       "2 × 50 = 100",
+       "3 × 200 = 600",
+       "2000 + 100 + 600 = 2700"
+      ]
+     },
+     {
+      "h": "Step 2: Divide",
+      "board": [
+       "2700 ÷ 10 = 270"
+      ],
+      "again": "The money stays the same, only the notes change. So see how many 10s fit in the total."
+     }
+    ],
+    "answer": "So the right answer is A, 270.",
+    "trap": "Do not just count the 9 notes."
+   }
+  }
+ ]
+}
