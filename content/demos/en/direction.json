@@ -1,0 +1,38 @@
+{
+ "kind": "direction",
+ "items": [
+  {
+   "title": "Directions and turns",
+   "goal": "Left = anticlockwise",
+   "demo": {
+    "title": "Left twice",
+    "q": "Pranav faces south-west. He turns left by a right angle, then left again by a right angle. Which way does he face now?",
+    "opts": {
+     "A": "north-west",
+     "B": "south-east",
+     "C": "north-east",
+     "D": "north"
+    },
+    "steps": [
+     {
+      "h": "Step 1: The direction wheel",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 220 220\" width=\"220\" height=\"220\"><circle cx=\"110\" cy=\"110\" r=\"95\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><line x1=\"110\" y1=\"110\" x2=\"110.0\" y2=\"30.0\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"110.0\" y=\"15.0\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">N</text><line x1=\"110\" y1=\"110\" x2=\"166.6\" y2=\"53.4\" stroke=\"#adb5bd\" stroke-width=\"2\"/><text x=\"180.7\" y=\"44.3\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">NE</text><line x1=\"110\" y1=\"110\" x2=\"190.0\" y2=\"110.0\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"210.0\" y=\"115.0\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">E</text><line x1=\"110\" y1=\"110\" x2=\"166.6\" y2=\"166.6\" stroke=\"#adb5bd\" stroke-width=\"2\"/><text x=\"180.7\" y=\"185.7\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">SE</text><line x1=\"110\" y1=\"110\" x2=\"110.0\" y2=\"190.0\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"110.0\" y=\"215.0\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">S</text><line x1=\"110\" y1=\"110\" x2=\"53.4\" y2=\"166.6\" stroke=\"#adb5bd\" stroke-width=\"2\"/><text x=\"39.3\" y=\"185.7\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">SW</text><line x1=\"110\" y1=\"110\" x2=\"30.0\" y2=\"110.0\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"10.0\" y=\"115.0\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">W</text><line x1=\"110\" y1=\"110\" x2=\"53.4\" y2=\"53.4\" stroke=\"#adb5bd\" stroke-width=\"2\"/><text x=\"39.3\" y=\"44.3\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">NW</text></svg>",
+      "board": [
+       "N north, E east, S south, W west",
+       "NE, SE, SW, NW"
+      ]
+     },
+     {
+      "h": "Step 2: Turn",
+      "board": [
+       "SW, left 90 → SE",
+       "SE, left 90 → NE"
+      ],
+      "again": "Two right-angle turns the same way make you face the opposite. The opposite of south-west is north-east."
+     }
+    ],
+    "answer": "So the right answer is C, north-east."
+   }
+  }
+ ]
+}

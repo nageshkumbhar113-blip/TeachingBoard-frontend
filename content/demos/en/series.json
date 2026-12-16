@@ -1,0 +1,39 @@
+{
+ "kind": "series",
+ "items": [
+  {
+   "title": "Number series",
+   "goal": "A gap or a multiple?",
+   "demo": {
+    "title": "A doubling series",
+    "q": "3, 6, 12, 24, 48, ?",
+    "opts": {
+     "A": "72",
+     "B": "96",
+     "C": "60",
+     "D": "84"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Look at the gaps",
+      "board": [
+       "3, 6, 12, 24: the gaps grow"
+      ],
+      "say": [
+       "If the gaps are not equal, look for a multiple."
+      ]
+     },
+     {
+      "h": "Step 2: The multiple",
+      "board": [
+       "each term × 2",
+       "48 × 2 = 96"
+      ],
+      "again": "Each number is double the one before: 3 to 6, 6 to 12."
+     }
+    ],
+    "answer": "So the right answer is B, 96."
+   }
+  }
+ ]
+}

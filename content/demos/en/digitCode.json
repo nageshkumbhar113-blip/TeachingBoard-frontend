@@ -1,0 +1,38 @@
+{
+ "kind": "digitCode",
+ "items": [
+  {
+   "title": "Digit code",
+   "goal": "A rule that fits all examples",
+   "demo": {
+    "title": "The digit rule",
+    "q": "In a code 888 = 56, 813 = 5, 864 = 44. Then 625 = ?",
+    "opts": {
+     "A": "7",
+     "B": "17",
+     "C": "13",
+     "D": "10"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Find the rule",
+      "board": [
+       "8 × 8 − 8 = 56 ✓",
+       "8 × 1 − 3 = 5 ✓",
+       "8 × 6 − 4 = 44 ✓",
+       "first × second − third"
+      ],
+      "again": "Try adding, then multiplying. Multiplying the first two digits and taking away the third fits all three."
+     },
+     {
+      "h": "Step 2: Apply",
+      "board": [
+       "6 × 2 − 5 = 7"
+      ]
+     }
+    ],
+    "answer": "So the right answer is A, 7."
+   }
+  }
+ ]
+}

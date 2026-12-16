@@ -1,0 +1,36 @@
+{
+ "kind": "naming",
+ "items": [
+  {
+   "title": "If names are changed",
+   "goal": "Give the new name of the real answer",
+   "demo": {
+    "title": "Who lives on a tree",
+    "q": "If squirrel is called rabbit, rabbit is called elephant, elephant is called tiger and tiger is called mouse, who lives on a tree?",
+    "opts": {
+     "A": "squirrel",
+     "B": "rabbit",
+     "C": "elephant",
+     "D": "mouse"
+    },
+    "steps": [
+     {
+      "h": "Step 1: The real answer",
+      "board": [
+       "in fact the squirrel lives on a tree"
+      ]
+     },
+     {
+      "h": "Step 2: Its new name",
+      "board": [
+       "the squirrel is called rabbit → rabbit"
+      ],
+      "again": "First find the answer in the real world, then see what the question calls it."
+     }
+    ],
+    "answer": "So the right answer is B, rabbit.",
+    "trap": "Squirrel is the real name, but in the question’s language it is called rabbit."
+   }
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "kind": "symTable",
+ "items": [
+  {
+   "title": "A code table",
+   "goal": "Each letter’s code from the table",
+   "demo": {
+    "title": "A word from the table",
+    "q": "Table: C = 1, A = 2, T = 3, R = 4. CAT = 123, then TCA = ?",
+    "opts": {
+     "A": "213",
+     "B": "312",
+     "C": "321",
+     "D": "132"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Letter by letter",
+      "board": [
+       "T = 3, C = 1, A = 2",
+       "TCA = 312"
+      ],
+      "again": "The codes come in the same order as the letters of the word."
+     }
+    ],
+    "answer": "So the right answer is B, 312."
+   }
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "kind": "seating",
+ "items": [
+  {
+   "title": "Seating",
+   "goal": "Fixed facts first",
+   "demo": {
+    "title": "Who sits where",
+    "q": "Farukh, Chetan, Deepak, Ishwar and Baban sit in a row. Deepak is in the middle. Chetan is just left of Deepak. Baban is at the right end. Farukh is left of Chetan. Who is just left of Ishwar?",
+    "opts": {
+     "A": "Chetan",
+     "B": "Deepak",
+     "C": "Baban",
+     "D": "Farukh"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Fixed places",
+      "board": [
+       "Deepak 3rd, Baban 5th",
+       "Chetan 2nd, Farukh 1st",
+       "the 4th left: Ishwar"
+      ],
+      "again": "First seat those whose place is fixed: the middle and the end. Then their neighbours."
+     },
+     {
+      "h": "Step 2: The row",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 330 70\" width=\"330\" height=\"70\"><circle cx=\"35\" cy=\"30\" r=\"22\" fill=\"#d0ebff\" stroke=\"currentColor\"/><text x=\"35\" y=\"36\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#222\">F</text><circle cx=\"100\" cy=\"30\" r=\"22\" fill=\"#d0ebff\" stroke=\"currentColor\"/><text x=\"100\" y=\"36\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#222\">C</text><circle cx=\"165\" cy=\"30\" r=\"22\" fill=\"#f59f00\" stroke=\"currentColor\"/><text x=\"165\" y=\"36\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#222\">D</text><circle cx=\"230\" cy=\"30\" r=\"22\" fill=\"#d0ebff\" stroke=\"currentColor\"/><text x=\"230\" y=\"36\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#222\">E</text><circle cx=\"295\" cy=\"30\" r=\"22\" fill=\"#d0ebff\" stroke=\"currentColor\"/><text x=\"295\" y=\"36\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#222\">B</text><text x=\"5\" y=\"66\" font-size=\"12\" fill=\"currentColor\">←</text><text x=\"315\" y=\"66\" font-size=\"12\" fill=\"currentColor\">→</text></svg>",
+      "board": [
+       "F, C, D, E, B",
+       "Deepak is left of Ishwar"
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, Deepak."
+   }
+  }
+ ]
+}

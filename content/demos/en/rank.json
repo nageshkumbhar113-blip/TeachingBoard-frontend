@@ -1,0 +1,31 @@
+{
+ "kind": "rank",
+ "items": [
+  {
+   "title": "Rank in a line",
+   "goal": "From front + from back = total + 1",
+   "demo": {
+    "title": "From the back",
+    "q": "In a line of 23 children Soham is 16th from the front. What is his place from the back?",
+    "opts": {
+     "A": "7th",
+     "B": "8th",
+     "C": "9th",
+     "D": "6th"
+    },
+    "steps": [
+     {
+      "h": "Step 1: The rule",
+      "board": [
+       "from back = total − from front + 1",
+       "23 − 16 + 1 = 8"
+      ],
+      "again": "15 children are ahead of Soham. Take those 15 and Soham from 23 and 7 are behind. So he is 8th from the back."
+     }
+    ],
+    "answer": "So the right answer is B, 8th.",
+    "trap": "Just 23 − 16 = 7 is one short."
+   }
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "kind": "code",
+ "items": [
+  {
+   "title": "Shifting letters",
+   "goal": "How far each letter moves",
+   "demo": {
+    "title": "MILK = KGJI",
+    "q": "In a code MILK = KGJI. Then SOFT = ?",
+    "opts": {
+     "A": "QMDR",
+     "B": "UQHV",
+     "C": "QNDR",
+     "D": "RMDQ"
+    },
+    "steps": [
+     {
+      "h": "Step 1: The rule",
+      "board": [
+       "M → K, I → G, L → J, K → I",
+       "each letter 2 back"
+      ],
+      "again": "Before M is L, before that K. Two steps back."
+     },
+     {
+      "h": "Step 2: Apply",
+      "board": [
+       "S → Q, O → M, F → D, T → R",
+       "SOFT = QMDR"
+      ]
+     }
+    ],
+    "answer": "So the right answer is A, QMDR."
+   }
+  }
+ ]
+}

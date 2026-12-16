@@ -1,0 +1,37 @@
+{
+ "kind": "symSeries",
+ "items": [
+  {
+   "title": "Symbol series",
+   "goal": "See what moves each time",
+   "demo": {
+    "title": "The last comes to the front",
+    "q": "Series: ABCD, DABC, CDAB, ?",
+    "opts": {
+     "A": "BCDA",
+     "B": "DCBA",
+     "C": "ABCD",
+     "D": "CABD"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Watch the change",
+      "board": [
+       "ABCD → DABC: the last D came to the front",
+       "DABC → CDAB: the last C came to the front"
+      ],
+      "again": "The last child in the line comes to the front and the rest move back one place."
+     },
+     {
+      "h": "Step 2: The next term",
+      "board": [
+       "CDAB → BCDA"
+      ]
+     }
+    ],
+    "answer": "So the right answer is A, BCDA.",
+    "tip": "With symbols too, look for one symbol moving like this."
+   }
+  }
+ ]
+}

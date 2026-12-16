@@ -1,0 +1,36 @@
+{
+ "kind": "partCode",
+ "items": [
+  {
+   "title": "Code for parts of words",
+   "goal": "Common part = common code",
+   "demo": {
+    "title": "Code by parts",
+    "q": "In a code, SUNFLOWER = 12 34 and FLOWERBED = 34 56. Then SUN = ?",
+    "opts": {
+     "A": "34",
+     "B": "56",
+     "C": "12",
+     "D": "13"
+    },
+    "steps": [
+     {
+      "h": "Step 1: The common part",
+      "board": [
+       "both have FLOWER and both have 34",
+       "so FLOWER = 34"
+      ],
+      "again": "The part that is the same in two words has the same code."
+     },
+     {
+      "h": "Step 2: The other part",
+      "board": [
+       "SUN = 12"
+      ]
+     }
+    ],
+    "answer": "So the right answer is C, 12."
+   }
+  }
+ ]
+}

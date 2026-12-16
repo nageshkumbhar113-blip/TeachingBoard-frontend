@@ -1,0 +1,31 @@
+{
+ "kind": "ageSum",
+ "items": [
+  {
+   "title": "Sum of ages",
+   "goal": "Everyone grows the same",
+   "demo": {
+    "title": "The sum today",
+    "q": "2 years ago the sum of the ages of four people was 40. What is the sum today?",
+    "opts": {
+     "A": "42",
+     "B": "44",
+     "C": "48",
+     "D": "46"
+    },
+    "steps": [
+     {
+      "h": "Step 1: 2 years each",
+      "board": [
+       "4 people × 2 years = 8",
+       "40 + 8 = 48"
+      ],
+      "again": "In two years each grew 2 years older. All four together, 8."
+     }
+    ],
+    "answer": "So the right answer is C, 48.",
+    "trap": "Adding just 2 gives 42."
+   }
+  }
+ ]
+}

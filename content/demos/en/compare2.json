@@ -1,0 +1,31 @@
+{
+ "kind": "compare2",
+ "items": [
+  {
+   "title": "Comparison: but not",
+   "goal": "Put them in a line",
+   "demo": {
+    "title": "The tallest",
+    "q": "Amit is taller than Baban but not taller than Chandu. Who is the tallest?",
+    "opts": {
+     "A": "Amit",
+     "B": "Baban",
+     "C": "Chandu",
+     "D": "cannot say"
+    },
+    "steps": [
+     {
+      "h": "Step 1: The line",
+      "board": [
+       "Amit > Baban",
+       "Chandu > Amit",
+       "Chandu > Amit > Baban"
+      ],
+      "again": "Not taller means Chandu is taller than Amit. Stand them by height."
+     }
+    ],
+    "answer": "So the right answer is C, Chandu."
+   }
+  }
+ ]
+}

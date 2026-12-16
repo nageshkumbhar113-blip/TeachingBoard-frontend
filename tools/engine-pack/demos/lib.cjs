@@ -31,7 +31,7 @@ const step = (kind, title, goal, demo) => ({ kind, title, goal, demo });
 function saveAll(lang, list) {
   const fs = require('fs'), path = require('path'), dir = path.join(__dirname, '../../../content/demos', lang); fs.mkdirSync(dir, { recursive: true });
   const by = {}; for (const it of list) (by[it.kind] = by[it.kind] || []).push({ title: it.title, goal: it.goal, demo: it.demo });
-  for (const [kind, items] of Object.entries(by)) fs.writeFileSync(path.join(dir, kind + '.json'), JSON.stringify({ kind, items }, null, 1) + String.fromCharCode(10));
+  for (const [kind, items] of Object.entries(by)) fs.writeFileSync(path.join(dir, kind.replace(/[^A-Za-z0-9_-]/g, '_') + '.json'), JSON.stringify({ kind, items }, null, 1) + String.fromCharCode(10));
   console.log(`${lang}: ${list.length} demos → ${Object.keys(by).length} kinds (${Object.keys(by).join(', ')})`);
 }
 // put demo steps into a note right after its focus block (old demo steps with the same titles are replaced), renumber

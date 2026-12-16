@@ -1,0 +1,30 @@
+{
+ "kind": "f:series",
+ "items": [
+  {
+   "title": "क्रमाने बदलणारी आकृती",
+   "goal": "प्रत्येक वेळी किती फिरते",
+   "demo": {
+    "title": "फिरणारा बाण",
+    "q": "बाण वर, उजवीकडे, खाली असा फिरतो. पुढच्या आकृतीत बाण कोणत्या दिशेला?",
+    "opts": {
+     "A": "वर",
+     "B": "डावीकडे",
+     "C": "उजवीकडे",
+     "D": "खाली"
+    },
+    "steps": [
+     {
+      "h": "पायरी 1: फिरणे पाहा",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 330 90\" width=\"330\" height=\"90\"><rect x=\"8\" y=\"5\" width=\"70\" height=\"80\" fill=\"none\" stroke=\"currentColor\"/><g transform=\"translate(43,45) rotate(0)\"><line x1=\"0\" y1=\"22\" x2=\"0\" y2=\"-20\" stroke=\"currentColor\" stroke-width=\"5\"/><polygon points=\"0,-30 -11,-12 11,-12\" fill=\"currentColor\"/></g><rect x=\"88\" y=\"5\" width=\"70\" height=\"80\" fill=\"none\" stroke=\"currentColor\"/><g transform=\"translate(123,45) rotate(90)\"><line x1=\"0\" y1=\"22\" x2=\"0\" y2=\"-20\" stroke=\"currentColor\" stroke-width=\"5\"/><polygon points=\"0,-30 -11,-12 11,-12\" fill=\"currentColor\"/></g><rect x=\"168\" y=\"5\" width=\"70\" height=\"80\" fill=\"none\" stroke=\"currentColor\"/><g transform=\"translate(203,45) rotate(180)\"><line x1=\"0\" y1=\"22\" x2=\"0\" y2=\"-20\" stroke=\"currentColor\" stroke-width=\"5\"/><polygon points=\"0,-30 -11,-12 11,-12\" fill=\"currentColor\"/></g><rect x=\"248\" y=\"5\" width=\"70\" height=\"80\" fill=\"none\" stroke=\"#e8590c\" stroke-dasharray=\"5 4\"/><text x=\"283\" y=\"55\" font-size=\"30\" text-anchor=\"middle\" fill=\"#e8590c\">?</text></svg>",
+      "board": [
+       "प्रत्येक वेळी घड्याळाच्या दिशेने काटकोनात"
+      ],
+      "again": "घड्याळाचा काटा 12 वरून 3 वर, मग 6 वर जातो. पुढे 9, म्हणजे डावीकडे."
+     }
+    ],
+    "answer": "म्हणून बरोबर उत्तर B, डावीकडे."
+   }
+  }
+ ]
+}

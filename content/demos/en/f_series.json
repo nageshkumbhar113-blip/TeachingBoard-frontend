@@ -1,0 +1,30 @@
+{
+ "kind": "f:series",
+ "items": [
+  {
+   "title": "Figures changing in order",
+   "goal": "How much it turns each time",
+   "demo": {
+    "title": "The turning arrow",
+    "q": "The arrow turns up, right, down. Where does it point next?",
+    "opts": {
+     "A": "up",
+     "B": "left",
+     "C": "right",
+     "D": "down"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Watch the turn",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 330 90\" width=\"330\" height=\"90\"><rect x=\"8\" y=\"5\" width=\"70\" height=\"80\" fill=\"none\" stroke=\"currentColor\"/><g transform=\"translate(43,45) rotate(0)\"><line x1=\"0\" y1=\"22\" x2=\"0\" y2=\"-20\" stroke=\"currentColor\" stroke-width=\"5\"/><polygon points=\"0,-30 -11,-12 11,-12\" fill=\"currentColor\"/></g><rect x=\"88\" y=\"5\" width=\"70\" height=\"80\" fill=\"none\" stroke=\"currentColor\"/><g transform=\"translate(123,45) rotate(90)\"><line x1=\"0\" y1=\"22\" x2=\"0\" y2=\"-20\" stroke=\"currentColor\" stroke-width=\"5\"/><polygon points=\"0,-30 -11,-12 11,-12\" fill=\"currentColor\"/></g><rect x=\"168\" y=\"5\" width=\"70\" height=\"80\" fill=\"none\" stroke=\"currentColor\"/><g transform=\"translate(203,45) rotate(180)\"><line x1=\"0\" y1=\"22\" x2=\"0\" y2=\"-20\" stroke=\"currentColor\" stroke-width=\"5\"/><polygon points=\"0,-30 -11,-12 11,-12\" fill=\"currentColor\"/></g><rect x=\"248\" y=\"5\" width=\"70\" height=\"80\" fill=\"none\" stroke=\"#e8590c\" stroke-dasharray=\"5 4\"/><text x=\"283\" y=\"55\" font-size=\"30\" text-anchor=\"middle\" fill=\"#e8590c\">?</text></svg>",
+      "board": [
+       "each time a right-angle turn, clockwise"
+      ],
+      "again": "A clock hand goes from 12 to 3, then 6. Next 9, that is left."
+     }
+    ],
+    "answer": "So the right answer is B, left."
+   }
+  }
+ ]
+}

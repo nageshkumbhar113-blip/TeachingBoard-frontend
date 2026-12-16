@@ -1,0 +1,36 @@
+{
+ "kind": "numCode",
+ "items": [
+  {
+   "title": "Letter numbers",
+   "goal": "A = 1, B = 2 … Z = 26",
+   "demo": {
+    "title": "BAT = 2120",
+    "q": "In a code BAT = 2120. Then CAT = ?",
+    "opts": {
+     "A": "3120",
+     "B": "3220",
+     "C": "2130",
+     "D": "31200"
+    },
+    "steps": [
+     {
+      "h": "Step 1: The rule",
+      "board": [
+       "B = 2, A = 1, T = 20",
+       "numbers written side by side: 2 1 20"
+      ]
+     },
+     {
+      "h": "Step 2: CAT",
+      "board": [
+       "C = 3, A = 1, T = 20",
+       "3120"
+      ]
+     }
+    ],
+    "answer": "So the right answer is A, 3120."
+   }
+  }
+ ]
+}

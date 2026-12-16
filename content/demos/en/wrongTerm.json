@@ -1,0 +1,40 @@
+{
+ "kind": "wrongTerm",
+ "items": [
+  {
+   "title": "The wrong term in a series",
+   "goal": "Find the rule of the gaps",
+   "demo": {
+    "title": "The wrong term",
+    "q": "Which term is wrong in 9, 12, 18, 27, 39, 51, 72?",
+    "opts": {
+     "A": "27",
+     "B": "39",
+     "C": "51",
+     "D": "18"
+    },
+    "steps": [
+     {
+      "h": "Step 1: The gaps",
+      "board": [
+       "3, 6, 9, 12, 12, 21"
+      ],
+      "say": [
+       "The gaps follow the 3 table: 3, 6, 9, 12, then 15 and 18."
+      ]
+     },
+     {
+      "h": "Step 2: Correct it",
+      "board": [
+       "39 + 15 = 54",
+       "54 + 18 = 72 ✓",
+       "51 is wrong"
+      ],
+      "again": "To find the mistake, put the right term and check the next one fits. With 54, 72 fits."
+     }
+    ],
+    "answer": "So the right answer is C, 51."
+   }
+  }
+ ]
+}

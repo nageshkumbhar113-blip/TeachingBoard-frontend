@@ -1,0 +1,37 @@
+{
+ "kind": "wrongAlt",
+ "items": [
+  {
+   "title": "The wrong term in an alternating series",
+   "goal": "Split into two series",
+   "demo": {
+    "title": "The wrong term",
+    "q": "Which term is wrong in 2, 10, 4, 20, 6, 30, 9, 40?",
+    "opts": {
+     "A": "30",
+     "B": "9",
+     "C": "4",
+     "D": "40"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Two series",
+      "board": [
+       "1st, 3rd, 5th, 7th: 2, 4, 6, 9",
+       "2nd, 4th, 6th, 8th: 10, 20, 30, 40"
+      ],
+      "again": "Look at every other term in a different colour. Two series are woven into one."
+     },
+     {
+      "h": "Step 2: The mistake",
+      "board": [
+       "2, 4, 6, 8 expected",
+       "9 is wrong"
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, 9."
+   }
+  }
+ ]
+}

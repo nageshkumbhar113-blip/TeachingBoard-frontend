@@ -1,0 +1,38 @@
+{
+ "kind": "direction",
+ "items": [
+  {
+   "title": "दिशा आणि वळणे",
+   "goal": "डावे = घड्याळाच्या उलट",
+   "demo": {
+    "title": "दोनदा डावीकडे",
+    "q": "प्रणव नैऋत्येकडे तोंड करून उभा आहे. तो डावीकडे काटकोनात वळला, मग पुन्हा डावीकडे काटकोनात वळला. आता त्याचे तोंड कोणत्या दिशेला?",
+    "opts": {
+     "A": "वायव्य",
+     "B": "आग्नेय",
+     "C": "ईशान्य",
+     "D": "उत्तर"
+    },
+    "steps": [
+     {
+      "h": "पायरी 1: दिशांचे चक्र",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 220 220\" width=\"220\" height=\"220\"><circle cx=\"110\" cy=\"110\" r=\"95\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><line x1=\"110\" y1=\"110\" x2=\"110.0\" y2=\"30.0\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"110.0\" y=\"15.0\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">N</text><line x1=\"110\" y1=\"110\" x2=\"166.6\" y2=\"53.4\" stroke=\"#adb5bd\" stroke-width=\"2\"/><text x=\"180.7\" y=\"44.3\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">NE</text><line x1=\"110\" y1=\"110\" x2=\"190.0\" y2=\"110.0\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"210.0\" y=\"115.0\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">E</text><line x1=\"110\" y1=\"110\" x2=\"166.6\" y2=\"166.6\" stroke=\"#adb5bd\" stroke-width=\"2\"/><text x=\"180.7\" y=\"185.7\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">SE</text><line x1=\"110\" y1=\"110\" x2=\"110.0\" y2=\"190.0\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"110.0\" y=\"215.0\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">S</text><line x1=\"110\" y1=\"110\" x2=\"53.4\" y2=\"166.6\" stroke=\"#adb5bd\" stroke-width=\"2\"/><text x=\"39.3\" y=\"185.7\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">SW</text><line x1=\"110\" y1=\"110\" x2=\"30.0\" y2=\"110.0\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"10.0\" y=\"115.0\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">W</text><line x1=\"110\" y1=\"110\" x2=\"53.4\" y2=\"53.4\" stroke=\"#adb5bd\" stroke-width=\"2\"/><text x=\"39.3\" y=\"44.3\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">NW</text></svg>",
+      "board": [
+       "N उत्तर, E पूर्व, S दक्षिण, W पश्चिम",
+       "NE ईशान्य, SE आग्नेय, SW नैऋत्य, NW वायव्य"
+      ]
+     },
+     {
+      "h": "पायरी 2: वळा",
+      "board": [
+       "SW, डावीकडे 90 → SE",
+       "SE, डावीकडे 90 → NE"
+      ],
+      "again": "दोनदा काटकोनात एकाच बाजूला वळले की तोंड पूर्ण उलटे होते. नैऋत्याच्या उलट ईशान्य."
+     }
+    ],
+    "answer": "म्हणून बरोबर उत्तर C, ईशान्य."
+   }
+  }
+ ]
+}

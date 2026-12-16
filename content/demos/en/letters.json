@@ -1,0 +1,36 @@
+{
+ "kind": "letters",
+ "items": [
+  {
+   "title": "Letter series",
+   "goal": "Use letter numbers",
+   "demo": {
+    "title": "The next letter",
+    "q": "N, O, Q, T, ?",
+    "opts": {
+     "A": "V",
+     "B": "W",
+     "C": "U",
+     "D": "X"
+    },
+    "steps": [
+     {
+      "h": "Step 1: The jumps",
+      "board": [
+       "N to O: +1, O to Q: +2, Q to T: +3"
+      ],
+      "again": "Count how many letters are skipped: none, one, two. Next skip three."
+     },
+     {
+      "h": "Step 2: +4",
+      "board": [
+       "T + 4 = X"
+      ]
+     }
+    ],
+    "answer": "So the right answer is D, X.",
+    "tip": "Remember EJOTY: E 5, J 10, O 15, T 20, Y 25."
+   }
+  }
+ ]
+}

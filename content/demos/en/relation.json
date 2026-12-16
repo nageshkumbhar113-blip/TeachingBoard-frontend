@@ -1,0 +1,35 @@
+{
+ "kind": "relation",
+ "items": [
+  {
+   "title": "Relations",
+   "goal": "Take one relation at a time",
+   "demo": {
+    "title": "Maternal uncle’s wife",
+    "q": "Who is Kavita’s maternal uncle’s wife to Kavita?",
+    "opts": {
+     "A": "paternal aunt",
+     "B": "father’s brother’s wife",
+     "C": "maternal aunt by marriage",
+     "D": "mother’s sister"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Who is the uncle",
+      "board": [
+       "mama = mother’s brother"
+      ]
+     },
+     {
+      "h": "Step 2: His wife",
+      "board": [
+       "mama’s wife = mami"
+      ],
+      "again": "Father’s brother’s wife is kaku, mother’s brother’s wife is mami. Mother’s sister is mavshi, father’s sister is atya."
+     }
+    ],
+    "answer": "So the right answer is C, mami."
+   }
+  }
+ ]
+}

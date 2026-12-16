@@ -1,0 +1,29 @@
+{
+ "kind": "compare",
+ "items": [
+  {
+   "title": "Comparing heights",
+   "goal": "All in one line",
+   "demo": {
+    "title": "The shortest",
+    "q": "Ajay is taller than Ramesh. Sadu is taller than Ajay. Ramesh is taller than Vinay. Who is the shortest?",
+    "opts": {
+     "A": "Ramesh",
+     "B": "Ajay",
+     "C": "Vinay",
+     "D": "Sadu"
+    },
+    "steps": [
+     {
+      "h": "Step 1: The line",
+      "board": [
+       "Sadu > Ajay > Ramesh > Vinay"
+      ],
+      "again": "From each sentence write the order of two, and join them at the common name into one line."
+     }
+    ],
+    "answer": "So the right answer is C, Vinay."
+   }
+  }
+ ]
+}

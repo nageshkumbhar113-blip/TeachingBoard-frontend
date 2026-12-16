@@ -1,0 +1,37 @@
+{
+ "kind": "age",
+ "items": [
+  {
+   "title": "Ratio of ages",
+   "goal": "One part = sum ÷ parts",
+   "demo": {
+    "title": "Ram’s age",
+    "q": "The ratio of Ram’s and Shyam’s ages is 4 : 7 and their sum is 33 years. How old is Ram?",
+    "opts": {
+     "A": "12",
+     "B": "21",
+     "C": "11",
+     "D": "16"
+    },
+    "steps": [
+     {
+      "h": "Step 1: One part",
+      "board": [
+       "4 + 7 = 11 parts",
+       "33 ÷ 11 = 3 years"
+      ],
+      "again": "Sharing 33 sweets as 4 and 7 means 11 equal shares, and Ram gets 4 shares."
+     },
+     {
+      "h": "Step 2: Ram’s",
+      "board": [
+       "4 × 3 = 12"
+      ]
+     }
+    ],
+    "answer": "So the right answer is A, 12.",
+    "trap": "21 is Shyam’s age."
+   }
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "kind": "distance",
+ "items": [
+  {
+   "title": "Direction and distance",
+   "goal": "Draw the path",
+   "demo": {
+    "title": "Distance from the start",
+    "q": "Vijay went 28 km south, then 19 km east, then 28 km north. How far is he from the start?",
+    "opts": {
+     "A": "75 km",
+     "B": "19 km",
+     "C": "28 km",
+     "D": "47 km"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Draw the path",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 220 170\" width=\"220\" height=\"170\"><polyline points=\"40,20 40,140 140,140 140,20\" fill=\"none\" stroke=\"#1c7ed6\" stroke-width=\"4\"/><circle cx=\"40\" cy=\"20\" r=\"7\" fill=\"#2b8a3e\"/><circle cx=\"140\" cy=\"20\" r=\"7\" fill=\"#e03131\"/><line x1=\"40\" y1=\"20\" x2=\"140\" y2=\"20\" stroke=\"#e8590c\" stroke-width=\"3\" stroke-dasharray=\"6 4\"/><g font-size=\"14\" font-weight=\"700\" fill=\"currentColor\"><text x=\"8\" y=\"85\">28</text><text x=\"80\" y=\"160\">19</text><text x=\"148\" y=\"85\">28</text><text x=\"80\" y=\"14\" fill=\"#e8590c\">?</text></g></svg>",
+      "say": [
+       "Down 28, right 19, up 28. Down and up are equal, so they cancel."
+      ],
+      "again": "In the picture the green dot is the start and the red the end. The line joining them is 19 km."
+     }
+    ],
+    "answer": "So the right answer is B, 19 km.",
+    "trap": "Adding all gives 75, the distance walked, not from the start."
+   }
+  }
+ ]
+}

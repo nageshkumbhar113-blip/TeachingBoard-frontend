@@ -1,0 +1,39 @@
+{
+ "kind": "seating",
+ "items": [
+  {
+   "title": "बैठक व्यवस्था",
+   "goal": "पक्की माहिती आधी",
+   "demo": {
+    "title": "रांगेत कोण कुठे",
+    "q": "फारूक, चेतन, दीपक, ईश्वर, बबन एका रांगेत बसले. दीपक मध्यभागी आहे. चेतन दीपकच्या लगेच डावीकडे. बबन उजव्या टोकाला. फारूक चेतनच्या डावीकडे. ईश्वरच्या लगेच डावीकडे कोण?",
+    "opts": {
+     "A": "चेतन",
+     "B": "दीपक",
+     "C": "बबन",
+     "D": "फारूक"
+    },
+    "steps": [
+     {
+      "h": "पायरी 1: पक्की जागा",
+      "board": [
+       "दीपक 3 री जागा, बबन 5 वी",
+       "चेतन 2 री, फारूक 1 ली",
+       "उरलेली 4 थी: ईश्वर"
+      ],
+      "again": "आधी ज्याची जागा नक्की सांगितली ते बसवा: मध्यभागी आणि टोकाला. मग त्यांच्या शेजारचे."
+     },
+     {
+      "h": "पायरी 2: रांग",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 330 70\" width=\"330\" height=\"70\"><circle cx=\"35\" cy=\"30\" r=\"22\" fill=\"#d0ebff\" stroke=\"currentColor\"/><text x=\"35\" y=\"36\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#222\">F</text><circle cx=\"100\" cy=\"30\" r=\"22\" fill=\"#d0ebff\" stroke=\"currentColor\"/><text x=\"100\" y=\"36\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#222\">C</text><circle cx=\"165\" cy=\"30\" r=\"22\" fill=\"#f59f00\" stroke=\"currentColor\"/><text x=\"165\" y=\"36\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#222\">D</text><circle cx=\"230\" cy=\"30\" r=\"22\" fill=\"#d0ebff\" stroke=\"currentColor\"/><text x=\"230\" y=\"36\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#222\">E</text><circle cx=\"295\" cy=\"30\" r=\"22\" fill=\"#d0ebff\" stroke=\"currentColor\"/><text x=\"295\" y=\"36\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#222\">B</text><text x=\"5\" y=\"66\" font-size=\"12\" fill=\"currentColor\">←</text><text x=\"315\" y=\"66\" font-size=\"12\" fill=\"currentColor\">→</text></svg>",
+      "board": [
+       "F, C, D, E, B",
+       "ईश्वरच्या डावीकडे दीपक"
+      ]
+     }
+    ],
+    "answer": "म्हणून बरोबर उत्तर B, दीपक."
+   }
+  }
+ ]
+}
