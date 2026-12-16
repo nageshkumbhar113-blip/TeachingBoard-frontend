@@ -138,7 +138,7 @@
 
   // the generator's own worked steps (the "1. … 2. …" lines of the explanation, without its trick line)
   const genSteps = q => String(q.explanation || '').split(/\n\s*\*\*👩‍🏫/)[0].split('\n').map(x => x.trim())
-    .filter(x => /^\d+[.)]\s/.test(x)).map(x => x.replace(/^\d+[.)]\s*/, '')).filter(x => !/^(युक्ती|Trick|Tip)\s*[:：]/i.test(x));
+    .filter(x => /^[\d०-९]+[.)]\s/.test(x)).map(x => x.replace(/^[\d०-९]+[.)]\s*/, '')).filter(x => !/^(युक्ती|Trick|Tip)\s*[:：]/i.test(x));
   const genTrick = q => (String(q.explanation || '').match(/(?:युक्ती|Trick)\s*[:：]\s*(.+)/) || [])[1] || '';
   const nums = s => (String(s ?? '').replace(/,/g, '').match(/\d+(?:\.\d+)?/g) || []).map(Number);
 
