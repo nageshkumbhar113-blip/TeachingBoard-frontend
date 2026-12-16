@@ -1,0 +1,30 @@
+{
+ "kind": "f:analogy",
+ "items": [
+  {
+   "title": "Figure analogy",
+   "goal": "What changed in the first pair",
+   "demo": {
+    "title": "Small to big",
+    "q": "Small circle : big circle :: small square : ?",
+    "opts": {
+     "A": "big square",
+     "B": "big circle",
+     "C": "small triangle",
+     "D": "small square"
+    },
+    "steps": [
+     {
+      "h": "Step 1: See the change",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 330 90\" width=\"330\" height=\"90\"><circle cx=\"35\" cy=\"45\" r=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><text x=\"80\" y=\"52\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">:</text><circle cx=\"125\" cy=\"45\" r=\"34\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><text x=\"175\" y=\"52\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">::</text><rect x=\"205\" y=\"31\" width=\"28\" height=\"28\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><text x=\"255\" y=\"52\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">:</text><text x=\"300\" y=\"55\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#e8590c\">?</text></svg>",
+      "board": [
+       "same shape, only bigger"
+      ],
+      "again": "In the first pair the shape and colour stay; only the size grows. Make the same change to the square."
+     }
+    ],
+    "answer": "So the right answer is A, big square."
+   }
+  }
+ ]
+}

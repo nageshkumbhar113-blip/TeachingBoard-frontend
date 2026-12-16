@@ -1,0 +1,31 @@
+{
+ "kind": "alphaWord",
+ "items": [
+  {
+   "title": "A word from letter places",
+   "goal": "n-th from the right = 27 − n",
+   "demo": {
+    "title": "An animal’s name",
+    "q": "Join the 24th, 26th and 7th letters from the right of the English alphabet. Which animal?",
+    "opts": {
+     "A": "DOG",
+     "B": "CAT",
+     "C": "RAT",
+     "D": "COW"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Number from the left",
+      "board": [
+       "27 − 24 = 3 → C",
+       "27 − 26 = 1 → A",
+       "27 − 7 = 20 → T"
+      ],
+      "again": "Z is 1st from the right and 26th from the left. So the two numbers always add up to 27."
+     }
+    ],
+    "answer": "So the right answer is B, CAT."
+   }
+  }
+ ]
+}

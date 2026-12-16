@@ -1,0 +1,36 @@
+{
+ "kind": "letterAnalogy",
+ "items": [
+  {
+   "title": "Letter analogy",
+   "goal": "How far each letter moves",
+   "demo": {
+    "title": "LN : NP",
+    "q": "LN : NP :: PR : ?",
+    "opts": {
+     "A": "RT",
+     "B": "QS",
+     "C": "ST",
+     "D": "RS"
+    },
+    "steps": [
+     {
+      "h": "Step 1: The rule",
+      "board": [
+       "L → N (+2), N → P (+2)"
+      ]
+     },
+     {
+      "h": "Step 2: Apply",
+      "board": [
+       "P → R, R → T",
+       "RT"
+      ],
+      "again": "Each letter moves two steps on. After P come Q, R; after R come S, T."
+     }
+    ],
+    "answer": "So the right answer is A, RT."
+   }
+  }
+ ]
+}

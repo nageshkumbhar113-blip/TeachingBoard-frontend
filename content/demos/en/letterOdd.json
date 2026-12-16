@@ -1,0 +1,32 @@
+{
+ "kind": "letterOdd",
+ "items": [
+  {
+   "title": "The odd letter group",
+   "goal": "Gaps between letters",
+   "demo": {
+    "title": "The gap is not equal",
+    "q": "The odd group: ACE, BDF, LNQ, PRT",
+    "opts": {
+     "A": "ACE",
+     "B": "BDF",
+     "C": "LNQ",
+     "D": "PRT"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Gaps",
+      "board": [
+       "ACE: +2 +2",
+       "BDF: +2 +2",
+       "LNQ: +2 +3",
+       "PRT: +2 +2"
+      ],
+      "again": "See if one letter is skipped each time. In LNQ both O and P are skipped after N."
+     }
+    ],
+    "answer": "So the right answer is C, LNQ."
+   }
+  }
+ ]
+}

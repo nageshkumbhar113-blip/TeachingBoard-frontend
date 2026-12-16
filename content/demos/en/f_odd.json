@@ -1,0 +1,31 @@
+{
+ "kind": "f:odd",
+ "items": [
+  {
+   "title": "The odd figure",
+   "goal": "Count sides, corners, lines",
+   "demo": {
+    "title": "The three-sided figure",
+    "q": "Which is the odd figure: square, rectangle, parallelogram, triangle?",
+    "opts": {
+     "A": "A",
+     "B": "B",
+     "C": "C",
+     "D": "D"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Count the sides",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 330 90\" width=\"330\" height=\"90\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"><rect x=\"15\" y=\"20\" width=\"50\" height=\"50\"/></g><text x=\"40\" y=\"88\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#e8590c\">A</text><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"><rect x=\"95\" y=\"28\" width=\"70\" height=\"36\"/></g><text x=\"130\" y=\"88\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#e8590c\">B</text><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"><polygon points=\"185,70 205,22 255,22 235,70\"/></g><text x=\"220\" y=\"88\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#e8590c\">C</text><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"><polygon points=\"295,20 270,70 320,70\"/></g><text x=\"295\" y=\"88\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#e8590c\">D</text></svg>",
+      "board": [
+       "A, B, C: 4 sides",
+       "D: 3 sides"
+      ],
+      "again": "Count sides first, then corners, then inside lines, then colour, until only one is different."
+     }
+    ],
+    "answer": "So the right answer is D."
+   }
+  }
+ ]
+}

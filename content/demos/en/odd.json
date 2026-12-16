@@ -1,0 +1,30 @@
+{
+ "kind": "odd",
+ "items": [
+  {
+   "title": "The odd number",
+   "goal": "Square, prime, even?",
+   "demo": {
+    "title": "Not a square",
+    "q": "The odd number: 121, 144, 169, 182",
+    "opts": {
+     "A": "121",
+     "B": "144",
+     "C": "169",
+     "D": "182"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Check",
+      "board": [
+       "121 = 11 × 11, 144 = 12 × 12, 169 = 13 × 13",
+       "182 is not a square"
+      ],
+      "again": "Check each feature: even or odd, prime, square, a table. Here three are squares."
+     }
+    ],
+    "answer": "So the right answer is D, 182."
+   }
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "kind": "poemCount",
+ "items": [
+  {
+   "title": "Counting words in a line",
+   "goal": "Count each word",
+   "demo": {
+    "title": "Five-letter words",
+    "q": "How many five-letter words are in the line \"The small birds sang sweet songs\"?",
+    "opts": {
+     "A": "1",
+     "B": "2",
+     "C": "3",
+     "D": "4"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Word by word",
+      "board": [
+       "The 3, small 5 ✓",
+       "birds 5 ✓, sang 4",
+       "sweet 5 ✓",
+       "songs 5 ✓"
+      ],
+      "again": "Put a finger on each word, count its letters and tick the ones that fit. Skip none."
+     },
+     {
+      "h": "Step 2: Count",
+      "board": [
+       "small, birds, sweet, songs = 4"
+      ]
+     }
+    ],
+    "answer": "So the right answer is D, 4.",
+    "tip": "Tick the words while counting so none is missed."
+   }
+  }
+ ]
+}

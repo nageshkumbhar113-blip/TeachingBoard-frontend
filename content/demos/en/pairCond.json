@@ -1,0 +1,31 @@
+{
+ "kind": "pairCond",
+ "items": [
+  {
+   "title": "Pairs by a condition",
+   "goal": "Look at neighbours",
+   "demo": {
+    "title": "4 right after 5",
+    "q": "In 5 3 2 7 5 4 5 4 5 4 9 3 5 4 2 6, how many times does 4 come right after 5?",
+    "opts": {
+     "A": "3",
+     "B": "5",
+     "C": "4",
+     "D": "2"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Check every 5",
+      "board": [
+       "5 3 no",
+       "5 4 ✓, 5 4 ✓, 5 4 ✓",
+       "5 4 ✓ (last one)"
+      ],
+      "again": "Stop at each 5 and look only at the digit just to its right."
+     }
+    ],
+    "answer": "So the right answer is C, 4."
+   }
+  }
+ ]
+}

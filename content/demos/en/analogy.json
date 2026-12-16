@@ -1,0 +1,36 @@
+{
+ "kind": "analogy",
+ "items": [
+  {
+   "title": "Number analogy",
+   "goal": "The first pair’s rule",
+   "demo": {
+    "title": "Squares",
+    "q": "5 : 25 :: 7 : ?",
+    "opts": {
+     "A": "35",
+     "B": "14",
+     "C": "42",
+     "D": "49"
+    },
+    "steps": [
+     {
+      "h": "Step 1: The rule",
+      "board": [
+       "5 × 5 = 25"
+      ],
+      "again": "25 is 5 five times, the square of 5. Choose the rule that fits exactly."
+     },
+     {
+      "h": "Step 2: Apply",
+      "board": [
+       "7 × 7 = 49"
+      ]
+     }
+    ],
+    "answer": "So the right answer is D, 49.",
+    "trap": "Do not do 7 × 5 = 35. The rule is the number times itself."
+   }
+  }
+ ]
+}

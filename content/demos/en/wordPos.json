@@ -1,0 +1,29 @@
+{
+ "kind": "wordPos",
+ "items": [
+  {
+   "title": "A letter’s place in a word",
+   "goal": "Count in the word, not the alphabet",
+   "demo": {
+    "title": "KNOWLEDGE",
+    "q": "In KNOWLEDGE, which is the 3rd letter to the right of K?",
+    "opts": {
+     "A": "N",
+     "B": "O",
+     "C": "W",
+     "D": "L"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Count",
+      "board": [
+       "K → N 1, O 2, W 3"
+      ],
+      "again": "Not the letters after K in the alphabet, but those after K in this word."
+     }
+    ],
+    "answer": "So the right answer is C, W."
+   }
+  }
+ ]
+}

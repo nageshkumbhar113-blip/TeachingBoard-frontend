@@ -1,0 +1,30 @@
+{
+ "kind": "groupMatch",
+ "items": [
+  {
+   "title": "What fits the group",
+   "goal": "The group’s common feature",
+   "demo": {
+    "title": "A group of flowers",
+    "q": "Which fits the group rose, jasmine, hibiscus?",
+    "opts": {
+     "A": "mango",
+     "B": "champa flower",
+     "C": "wheat",
+     "D": "neem"
+    },
+    "steps": [
+     {
+      "h": "Step 1: The common feature",
+      "board": [
+       "all three are flowers",
+       "champa is also a flower"
+      ],
+      "again": "Find one sentence true for all: these are all flowers. Then see which option fits that sentence."
+     }
+    ],
+    "answer": "So the right answer is B, champa."
+   }
+  }
+ ]
+}

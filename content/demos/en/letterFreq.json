@@ -1,0 +1,29 @@
+{
+ "kind": "letterFreq",
+ "items": [
+  {
+   "title": "Letters that come equally often",
+   "goal": "Tally each letter",
+   "demo": {
+    "title": "How many times",
+    "q": "In P P P B P B P R R T T T, which letters come the same number of times?",
+    "opts": {
+     "A": "P and T",
+     "B": "B and R",
+     "C": "R and T",
+     "D": "P and B"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Count",
+      "board": [
+       "P 5, B 2, R 2, T 3"
+      ],
+      "again": "Take one letter, count it through the whole line, then the next letter."
+     }
+    ],
+    "answer": "So the right answer is B."
+   }
+  }
+ ]
+}

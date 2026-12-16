@@ -1,0 +1,32 @@
+{
+ "kind": "f:vennrel",
+ "items": [
+  {
+   "title": "संबंध दाखवणारी वेन आकृती",
+   "goal": "कोण कशात सामावले आहे",
+   "demo": {
+    "title": "भारत, महाराष्ट्र, पुणे",
+    "q": "भारत, महाराष्ट्र, पुणे यांचा संबंध कोणती आकृती दाखवते?",
+    "opts": {
+     "A": "एकात एक तीन वर्तुळे",
+     "B": "तीन वेगळी वर्तुळे",
+     "C": "तीन एकमेकांत शिरलेली वर्तुळे",
+     "D": "दोन वेगळी, एक आत"
+    },
+    "steps": [
+     {
+      "h": "पायरी 1: सामावणे",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 200\" width=\"200\" height=\"200\"><circle cx=\"100\" cy=\"100\" r=\"90\" fill=\"#d0ebff\" stroke=\"currentColor\" stroke-width=\"2\"/><circle cx=\"100\" cy=\"115\" r=\"58\" fill=\"#ffe8cc\" stroke=\"currentColor\" stroke-width=\"2\"/><circle cx=\"100\" cy=\"130\" r=\"28\" fill=\"#b2f2bb\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"100\" y=\"40\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">1</text><text x=\"100\" y=\"82\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">2</text><text x=\"100\" y=\"136\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">3</text></svg>",
+      "board": [
+       "1 भारत, 2 महाराष्ट्र, 3 पुणे",
+       "पुणे महाराष्ट्रात, महाराष्ट्र भारतात"
+      ],
+      "again": "मोठा डबा, त्यात लहान डबा, त्यात आणखी लहान. एक पूर्ण दुसऱ्याच्या आत असेल तर वर्तुळ आत काढायचे."
+     }
+    ],
+    "answer": "म्हणून बरोबर उत्तर A.",
+    "tip": "काही भाग सामाईक असेल, जसे शिक्षक, पुरुष, खेळाडू, तर वर्तुळे एकमेकांत शिरतात."
+   }
+  }
+ ]
+}

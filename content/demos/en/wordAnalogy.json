@@ -1,0 +1,36 @@
+{
+ "kind": "wordAnalogy",
+ "items": [
+  {
+   "title": "Word analogy",
+   "goal": "Find the link in the first pair",
+   "demo": {
+    "title": "Opposites",
+    "q": "Beginning : end :: light : ?",
+    "opts": {
+     "A": "lamp",
+     "B": "sun",
+     "C": "darkness",
+     "D": "brightness"
+    },
+    "steps": [
+     {
+      "h": "Step 1: The first pair",
+      "board": [
+       "beginning and end are opposites"
+      ],
+      "again": "Say the first pair’s link in a sentence: end is the opposite of beginning. Use the same sentence for the second pair."
+     },
+     {
+      "h": "Step 2: Apply",
+      "board": [
+       "the opposite of light is darkness"
+      ]
+     }
+    ],
+    "answer": "So the right answer is C, darkness.",
+    "trap": "Lamp and sun go with light, but are not its opposite."
+   }
+  }
+ ]
+}

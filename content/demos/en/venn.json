@@ -1,0 +1,41 @@
+{
+ "kind": "venn",
+ "items": [
+  {
+   "title": "Venn diagram",
+   "goal": "Both = first + second − total",
+   "demo": {
+    "title": "Both games",
+    "q": "Of 30 children, 18 play cricket and 15 play football. Each plays at least one. How many play both?",
+    "opts": {
+     "A": "3",
+     "B": "33",
+     "C": "12",
+     "D": "15"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Counted twice",
+      "board": [
+       "18 + 15 = 33",
+       "33 − 30 = 3"
+      ],
+      "say": [
+       "Those who play both were counted in both groups. So the sum is more than the total, and the extra is those who play both."
+      ]
+     },
+     {
+      "h": "Step 2: The diagram",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 260 160\" width=\"260\" height=\"160\"><circle cx=\"95\" cy=\"80\" r=\"65\" fill=\"#1c7ed6\" fill-opacity=\".2\" stroke=\"#1c7ed6\" stroke-width=\"2\"/><circle cx=\"165\" cy=\"80\" r=\"65\" fill=\"#f59f00\" fill-opacity=\".25\" stroke=\"#f59f00\" stroke-width=\"2\"/><text x=\"70\" y=\"85\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">15</text><text x=\"130\" y=\"85\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#e03131\">3</text><text x=\"190\" y=\"85\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">12</text><text x=\"70\" y=\"155\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1c7ed6\">C</text><text x=\"190\" y=\"155\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#f59f00\">F</text></svg>",
+      "board": [
+       "only cricket 15, both 3, only football 12",
+       "15 + 3 + 12 = 30 ✓"
+      ],
+      "again": "The two circles overlap. The middle part is those in both."
+     }
+    ],
+    "answer": "So the right answer is A, 3."
+   }
+  }
+ ]
+}

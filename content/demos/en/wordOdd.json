@@ -1,0 +1,30 @@
+{
+ "kind": "wordOdd",
+ "items": [
+  {
+   "title": "The odd word",
+   "goal": "Three share a feature, one does not",
+   "demo": {
+    "title": "Growing under the ground",
+    "q": "The odd one: carrot, radish, potato, mango",
+    "opts": {
+     "A": "carrot",
+     "B": "radish",
+     "C": "potato",
+     "D": "mango"
+    },
+    "steps": [
+     {
+      "h": "Step 1: The common feature",
+      "board": [
+       "carrot, radish, potato grow under the ground",
+       "mango grows on a tree"
+      ],
+      "again": "Ask about each: where it grows, how it is eaten, its colour. The question that leaves only one out is the rule."
+     }
+    ],
+    "answer": "So the right answer is D, mango."
+   }
+  }
+ ]
+}

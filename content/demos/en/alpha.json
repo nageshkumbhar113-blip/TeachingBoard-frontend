@@ -1,0 +1,35 @@
+{
+ "kind": "alpha",
+ "items": [
+  {
+   "title": "Place in the alphabet",
+   "goal": "Use EJOTY",
+   "demo": {
+    "title": "The 22nd letter",
+    "q": "In the English alphabet, which is the 3rd letter to the right of the 22nd letter from the left?",
+    "opts": {
+     "A": "X",
+     "B": "Y",
+     "C": "Z",
+     "D": "W"
+    },
+    "steps": [
+     {
+      "h": "Step 1: The 22nd",
+      "board": [
+       "T = 20, U 21, V 22"
+      ]
+     },
+     {
+      "h": "Step 2: 3 to the right",
+      "board": [
+       "22 + 3 = 25 → Y"
+      ],
+      "again": "To the right means the letters after: W, X, Y. The third is Y."
+     }
+    ],
+    "answer": "So the right answer is B, Y."
+   }
+  }
+ ]
+}
