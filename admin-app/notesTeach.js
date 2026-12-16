@@ -189,7 +189,7 @@
     c.onclick = async e => {
       const b = e.target.closest('button'); if (!b) return;
       if (b.classList.contains('nt-vlater')) { try { localStorage.setItem('nt_voice_later', String(Date.now())); } catch { /* none */ } document.removeEventListener('visibilitychange', back); c.remove(); onDone && onDone('later'); return; }
-      if (b.classList.contains('nt-vtry')) { try { NT().speak({ text: T('नमस्कार! मी तुमचा शिक्षक. चला, शेकडेवारी शिकूया.', 'Hello! I am your teacher. Let us learn.'), lang: await nativeLang(lang), rate: 0.92 }); } catch { /* no voice */ } return; }
+      if (b.classList.contains('nt-vtry')) { try { NT().speak({ text: T('नमस्कार! मी तुमचा शिक्षक. चला, शेकडेवारी शिकूया.', 'Hello! I am your teacher. Let us learn.'), lang: await nativeLang(lang), rate: 0.85 }); } catch { /* no voice */ } return; }
       try {
         if (b.classList.contains('nt-vstore')) return VC() ? VC().openStore() : null;
         if (b.classList.contains('nt-veng')) return VC() ? VC().openSettings() : null;
@@ -204,11 +204,12 @@
 
   // ---------- the teacher ----------
   function start(box, o) {
+    if (box?.dataset) { box.dataset.ntExam = o.exam || ''; box.dataset.ntSub = o.subject || ''; box.dataset.ntLang = o.lang === 'en' ? 'en' : (o.lang || 'mr'); }   // for 👩‍🏫 सोडवून दाखवा (teachBoard.js)
     const lang = o.lang === 'en' ? 'en' : 'mr', T = o.T || ((mr, en) => (lang === 'en' ? en : mr));
     // the teacher's speaking speed at 1× (owner 2026-12-17: was 1.08, too fast → a little slower)
-    const SPEED = 0.92;
+    const SPEED = 0.85;   // 2026-12-17 again: 0.92 still fast
     let lastSaid = '', cur = null, run = 0, playing = false, waiting = null, stopNow = null, rate = 1, voice = true;
-    const units = () => [...box.querySelectorAll('[data-l]')].filter(el => { const d = el.closest('details.nv-step'); return !(d && d.hasAttribute('data-nt') && !el.closest('summary')) && !el.closest('details.nv-pyq') && el.textContent.trim(); });
+    const units = () => [...box.querySelectorAll('[data-l]')].filter(el => { if (el.closest('[hidden]')) return false; const d = el.closest('details.nv-step'); return !(d && d.hasAttribute('data-nt') && !el.closest('summary')) && !el.closest('details.nv-pyq') && el.textContent.trim(); });
     const nextOf = el => { const l = units(); return l[l.indexOf(el) + 1] || null; };
     const prevOf = el => { const l = units(); return l[Math.max(0, l.indexOf(el) - 1)] || null; };
     // "आता तुम्ही करा" places: the end of every step the teacher reads
@@ -315,7 +316,11 @@
         if (my !== run) return;
         await new Promise(r => setTimeout(r, (/^H[1-4]$/.test(el.tagName) || el.closest('summary') ? 320 : 150) / rate));
         if (my !== run) return;
-        if (el.dataset.wait && !el.dataset.done) { await new Promise(r => (waiting = r)); waiting = null; if (my !== run) return; }
+        if (el.dataset.wait && !el.dataset.done) {
+          // "समजलं का?" waits for हो / नाही; no answer in 40 s → the teacher goes on (owner 2026-12-17)
+          await new Promise(r => { waiting = r; if (el.classList.contains('nv-chk')) setTimeout(() => { if (waiting === r && cur === el) { el.dataset.done = '1'; el.classList.add('nv-ok'); r(); } }, 40000); });
+          waiting = null; if (my !== run) return;
+        }
         let n = nextOf(el);
         const step = el.closest('details.nv-step');
         if (step && (!n || n.closest('details.nv-step') !== step)) {   // leaving a step: "आता तुम्ही करा", then the step counts as read
@@ -357,6 +362,17 @@
     // tap a line → read from there
     const onTap = e => { if (e.target.closest('button,summary .nv-sn,.nt-opts')) return; const el = e.target.closest('[data-l]'); if (!el || !box.contains(el) || !units().includes(el)) return; stop(); play(el); };
     box.addEventListener('click', onTap);
+    // "समजलं का?" (demo blocks): हो → next; नाही → the step told another way (or the step again), then asked again
+    box.addEventListener('click', e => {
+      const b = e.target.closest('.nv-yes,.nv-no'); if (!b || !box.contains(b)) return;
+      const c = b.closest('.nv-chk'); c.dataset.done = '1'; c.classList.add('nv-ok');
+      if (b.classList.contains('nv-yes')) { if (waiting && cur === c) waiting(); else if (!playing) { stop(); play(nextOf(c)); } return; }
+      const ag = c.nextElementSibling?.classList.contains('nv-again') ? c.nextElementSibling : c.closest('.nv-again');
+      let from;
+      if (ag) { ag.hidden = false; ag.querySelectorAll('.nv-chk').forEach(x => { delete x.dataset.done; x.classList.remove('nv-ok'); }); from = ag.querySelector('[data-l]'); }
+      else { const st = c.closest('.nv-dstep'); delete c.dataset.done; c.classList.remove('nv-ok'); from = st?.querySelector('[data-l]'); }
+      if (from) { stop(); lastSaid = ''; play(from); }
+    });
     // the lesson's sounds come down in the background and stay on the phone
     if (SD() && o.lesson) { const files = []; units().forEach(el => { const s = soundOf(lang, plan(el, lang).text); if (s) files.push(s.file); }); remember(o.lesson, files).then(async () => { for (const f of files) { if (!playing) await fileUrl(f).then(u => u && u.startsWith('blob:') && URL.revokeObjectURL(u)); } }); }
     // the family leaves the app (voice settings, a call…) → the teacher stops where it was, never reads on alone

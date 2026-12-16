@@ -42,7 +42,7 @@ const TTS = (() => {
   }
   function read(text) {
     if (!enabled) return;
-    if (_native()) { _native().stop().catch(() => {}); _nativeLang().then(lang => _native().speak({ text: String(text || ''), lang, rate: 0.9, pitch: 1, volume: 1 })).catch(() => {}); return; }
+    if (_native()) { _native().stop().catch(() => {}); _nativeLang().then(lang => _native().speak({ text: String(text || ''), lang, rate: 0.85, pitch: 1, volume: 1 })).catch(() => {}); return; }
     if (!synth) return;
     synth.cancel();
     const utt   = new SpeechSynthesisUtterance(text);

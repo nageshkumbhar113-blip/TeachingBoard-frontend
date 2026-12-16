@@ -54,10 +54,10 @@
   }
   async function speak(text, en, alive) {
     const s = speech(text, en); if (!s || muted || !alive()) return waitRead(text, alive);
-    if (NT()) { try { await NT().speak({ text: s, lang: await nativeLang(en), rate: 0.95, pitch: 1, volume: 1 }); return; } catch { return waitRead(text, alive); } }
+    if (NT()) { try { await NT().speak({ text: s, lang: await nativeLang(en), rate: 0.85, pitch: 1, volume: 1 }); return; } catch { return waitRead(text, alive); } }
     const sy = root.speechSynthesis; if (!sy) return waitRead(text, alive);
     await new Promise(ok => {
-      const u = new SpeechSynthesisUtterance(s); u.lang = en ? 'en-IN' : 'hi-IN'; u.rate = 0.95;
+      const u = new SpeechSynthesisUtterance(s); u.lang = en ? 'en-IN' : 'hi-IN'; u.rate = 0.85;
       const v = sy.getVoices().find(x => x.lang === (en ? 'en-IN' : 'mr-IN')) || sy.getVoices().find(x => x.lang === (en ? 'en-IN' : 'hi-IN')); if (v) u.voice = v;
       u.onend = ok; u.onerror = ok; sy.speak(u); setTimeout(ok, 30000);
     });
@@ -86,12 +86,13 @@
   .tb-list li .lab{color:#ffd54a}
   .tb-bar{display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));border-top:1px solid rgba(255,255,255,.15)}
   .tb-bar button{flex:1;border:0;border-radius:10px;padding:10px 4px;font:inherit;font-weight:700;background:#24584a;color:#fff}
-  .tb-bar .tb-main{background:#ffd54a;color:#1d2233}`;
+  .tb-bar .tb-main{background:#ffd54a;color:#1d2233}.tb-bar .tb-new{background:#e8590c}
+  .tb-opts{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;padding:0 16px 8px;font-size:15px}.tb-fig{display:flex;justify-content:center;padding:4px 16px}.tb-fig svg{max-width:100%;height:auto;background:#fff;border-radius:8px}`;
   let open = null;
   function close() { if (!open) return; open.alive = false; hush(); open.el.remove(); open = null; }
 
   function start(q, opts = {}) {
-    const en = opts.en ?? q?.lang === 'en';
+    const en = opts.en ?? q?.lang === 'en', solve = !!opts.solve;   // solve: the teacher solves a new question on the board (notes 👩‍🏫), the answer comes last
     let t = q?.teach;
     if (!t && E.teachOf) { try { t = E.teachOf({ ...q, teach: null, explanation: String(q.explanation || '').split(/\n\s*\*\*👩‍🏫/)[0] }); } catch { t = null; } }
     if (!t || !t.steps?.length) return false;
@@ -103,9 +104,10 @@
     el.innerHTML = `<div class="tb-board" role="dialog" aria-label="${T('शिक्षक समजावतात', 'The teacher explains')}">
       <div class="tb-head"><b>👩‍🏫 ${T('शिक्षक समजावतात', 'The teacher explains')}</b><button class="tb-x" aria-label="${T('बंद', 'Close')}">✕</button></div>
       <div class="tb-q">${esc(String(q.question || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').slice(0, 220))}</div>
-      <div class="tb-ans">${q.image ? `<img class="tb-img" src="${esc(q.image)}" alt="">` : ''}${T('बरोबर उत्तर', 'Right answer')}: <b>${esc(ans)}</b></div>
+      ${solve && /^<svg[\s>]/.test(String(q.fig || '')) ? `<div class="tb-fig">${q.fig}</div>` : ''}${solve ? `<div class="tb-opts">${['A', 'B', 'C', 'D'].map(k => `<span>${k}) ${esc(String(q.options?.[k] ?? '').replace(/<[^>]+>/g, ' '))}</span>`).join('')}</div>` : ''}
+      <div class="tb-ans"${solve ? ' hidden' : ''}>${q.image ? `<img class="tb-img" src="${esc(q.image)}" alt="">` : ''}${T('बरोबर उत्तर', 'Right answer')}: <b>${esc(ans)}</b></div>
       <ul class="tb-list">${list.map(x => `<li class="${x.k === 'step' ? '' : 'box ' + x.k}"><span class="n">${{ idea: '🧠', trick: '💡', trap: '⚠️', tip: '🎯' }[x.k] || ++n}</span>${x.lab ? `<b class="lab">${esc(x.lab)}:</b> ` : ''}${esc(x.t)}</li>`).join('')}</ul>
-      <div class="tb-bar"><button class="tb-again">🔁 ${T('पुन्हा', 'Again')}</button><button class="tb-main tb-play">⏸ ${T('थांबा', 'Pause')}</button><button class="tb-next">⏭ ${T('पुढे', 'Next')}</button><button class="tb-mute">${muted ? '🔇' : '🔊'}</button></div>
+      <div class="tb-bar"><button class="tb-again">🔁 ${T('पुन्हा', 'Again')}</button><button class="tb-main tb-play">⏸ ${T('थांबा', 'Pause')}</button><button class="tb-next">⏭ ${T('पुढे', 'Next')}</button>${opts.onNew ? `<button class="tb-new">🆕 ${T('नवीन उदाहरण', 'New example')}</button>` : ''}<button class="tb-mute">${muted ? '🔇' : '🔊'}</button></div>
     </div>`;
     document.body.appendChild(el);
     try { root.MATH?.renderElement?.(el); } catch { /* plain */ }
@@ -115,11 +117,13 @@
     const show = i => { lis.forEach((l, j) => { l.classList.toggle('on', j <= i); l.classList.remove('now'); }); if (lis[i]) { lis[i].classList.add('now'); const over = lis[i].offsetTop + lis[i].offsetHeight - (ul.scrollTop + ul.clientHeight); if (over > 0) ul.scrollTo({ top: ul.scrollTop + over + 12, behavior: 'smooth' }); } };
     async function play() {
       const my = ++st.run, alive = () => st.alive && !st.paused && st.run === my;
-      if (st.i === 0) await say(T(`बरोबर उत्तर आहे ${q.answer}. ${q.options?.[q.answer] ?? ''}`, `The right answer is ${q.answer}. ${q.options?.[q.answer] ?? ''}`), en, alive);
+      if (st.i === 0 && !solve) await say(T(`बरोबर उत्तर आहे ${q.answer}. ${q.options?.[q.answer] ?? ''}`, `The right answer is ${q.answer}. ${q.options?.[q.answer] ?? ''}`), en, alive);
+      if (st.i === 0 && solve) await say(T('हा प्रश्न पाहा. ', 'Look at this question. ') + String(q.question || '').replace(/<[^>]+>/g, ' ') + T(' चला, हा कसा सोडवायचा ते पायरी पायरीने पाहू.', " Let's solve it step by step."), en, alive);
       while (alive() && st.i < list.length) {
         show(st.i); await say(list[st.i].say + list[st.i].t, en, alive);
         if (!alive()) return; st.i++; await new Promise(r => setTimeout(r, 300));
       }
+      if (alive() && solve) { const a = el.querySelector('.tb-ans'); a.hidden = false; a.scrollIntoView?.({ block: 'nearest' }); await say(T(`म्हणून बरोबर उत्तर ${q.answer}. ${q.options?.[q.answer] ?? ''}`, `So the right answer is ${q.answer}. ${q.options?.[q.answer] ?? ''}`), en, alive); }
       if (alive()) { lis.forEach(l => l.classList.remove('now')); playBtn.textContent = '✔ ' + T('समजलं', 'Got it'); st.done = true; }
     }
     el.addEventListener('click', e => {
@@ -132,10 +136,24 @@
         if (!st.paused) play();
       } else if (b.classList.contains('tb-next')) { hush(); st.i = Math.min(list.length - 1, st.i + 1); show(st.i); if (!st.paused) play(); }
       else if (b.classList.contains('tb-again')) { hush(); st.i = 0; st.done = false; st.paused = false; playBtn.textContent = '⏸ ' + T('थांबा', 'Pause'); lis.forEach(l => l.classList.remove('on', 'now')); play(); }
+      else if (b.classList.contains('tb-new')) { close(); opts.onNew(); }
       else if (b.classList.contains('tb-mute')) { muted = !muted; try { localStorage.setItem('tb_mute', muted ? '1' : '0'); } catch { /* */ } b.textContent = muted ? '🔇' : '🔊'; if (muted) hush(); }
     });
     play();
     return true;
   }
+  // 👩‍🏫 "सोडवून दाखवा" in the notes (owner 2026-12-17): a NEW question of that topic, solved on the board with the voice
+  async function solveKind(btn) {
+    const box = btn.closest('[data-nt-exam]'), keys = String(btn.dataset.keys || '').split(',').filter(Boolean); if (!box || !keys.length) return;
+    const pp = document.querySelector('.nt-pp'); if (pp && pp.textContent.includes('⏸')) pp.click();   // the notes teacher waits
+    const { ntExam: exam, ntSub: subject, ntLang: lang } = box.dataset, en = lang === 'en';
+    const tryKeys = [...keys.filter(k => !/_pyq$/.test(k)), ...keys.filter(k => /_pyq$/.test(k))];
+    for (let i = 0; i < tryKeys.length * 2; i++) {
+      const key = tryKeys[(+(btn.dataset.turn || 0) + i) % tryKeys.length];
+      let q = null; try { q = (await E.kindPractice({ exam, subject, key, level: 0, lang, count: 1 }))[0]; } catch { q = null; }
+      if (q && start(q, { en, solve: true, onNew: () => solveKind(btn) })) { btn.dataset.turn = String(+(btn.dataset.turn || 0) + i + 1); return; }
+    }
+  }
+  if (!root.__nvBoardClick) { root.__nvBoardClick = true; document.addEventListener('click', e => { const b = e.target.closest?.('.nv-board'); if (b) { e.preventDefault(); e.stopPropagation(); solveKind(b); } }, true); }
   E.teachBoard = { open: start, close, isOpen: () => !!open, has: q => !!(q && (q.teach || (q.key && E.teachOf))) };
 })(typeof window !== 'undefined' ? window : globalThis);

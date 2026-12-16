@@ -289,13 +289,13 @@ const DT_ENGINE = (() => {
     // lines said together (one reply) play one after another; a new reply stops what was still playing
     const now = Date.now(), burst = now - lastSay < 1500; lastSay = now;
     if (!burst) hush(true);
-    if (NT()) { nativeLang().then(lang => NT().speak({ text: say, lang, rate: 0.9, pitch: 1.05, volume: 1, queueStrategy: 1 })).catch(() => {}); return; }
+    if (NT()) { nativeLang().then(lang => NT().speak({ text: say, lang, rate: 0.85, pitch: 1.05, volume: 1, queueStrategy: 1 })).catch(() => {}); return; }
     if (!window.speechSynthesis) return;
     try {
       const u = new SpeechSynthesisUtterance(say);
       const want = C.en ? ['en-IN', 'en'] : ['mr-IN', 'mr', 'hi-IN', 'hi'];
       u.voice = want.map(l => voices.find(v => v.lang && v.lang.toLowerCase().startsWith(l.toLowerCase()))).find(Boolean) || null;
-      u.lang = u.voice?.lang || (C.en ? 'en-IN' : 'mr-IN'); u.rate = 0.9; u.pitch = 1.08;
+      u.lang = u.voice?.lang || (C.en ? 'en-IN' : 'mr-IN'); u.rate = 0.85; u.pitch = 1.08;
       speechSynthesis.speak(u);   // queued: the teacher's lines one after another
     } catch { /* no voice on this phone */ }
   }
