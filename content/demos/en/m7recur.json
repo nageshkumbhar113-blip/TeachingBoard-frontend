@@ -1,0 +1,39 @@
+{
+ "kind": "m7recur",
+ "items": [
+  {
+   "title": "Recurring decimals",
+   "goal": "Repeating digits over as many 9s",
+   "demo": {
+    "title": "0.3636 ... as a fraction",
+    "q": "Write 0.363636 ... (36 repeating) as a fraction.",
+    "opts": {
+     "A": "36/100",
+     "B": "4/11",
+     "C": "9/25",
+     "D": "3/10"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Call it x",
+      "board": [
+       "x = 0.3636 ...",
+       "100x = 36.3636 ..."
+      ],
+      "again": "Two digits repeat, so multiply by 100. Then both have the same part after the point."
+     },
+     {
+      "h": "Step 2: Subtract",
+      "board": [
+       "100x − x = 36",
+       "99x = 36",
+       "x = 36/99 = 4/11"
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, 4/11.",
+    "tip": "Shortcut: one repeating digit gives 9 below, two give 99. 0.777 ... = 7/9."
+   }
+  }
+ ]
+}

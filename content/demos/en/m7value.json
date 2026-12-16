@@ -1,0 +1,35 @@
+{
+ "kind": "m7value",
+ "items": [
+  {
+   "title": "Value of an expression",
+   "goal": "Put numbers in brackets for letters",
+   "demo": {
+    "title": "Find the value",
+    "q": "If x = −3, y = 4, z = 1/2, find 5x − 2y + 4z.",
+    "opts": {
+     "A": "−21",
+     "B": "−25",
+     "C": "9",
+     "D": "−19"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Values in brackets",
+      "board": [
+       "5(−3) − 2(4) + 4(1/2)"
+      ],
+      "again": "Always put a negative number in brackets so the sign is not lost."
+     },
+     {
+      "h": "Step 2: Work it out",
+      "board": [
+       "−15 − 8 + 2 = −21"
+      ]
+     }
+    ],
+    "answer": "So the right answer is A, −21."
+   }
+  }
+ ]
+}

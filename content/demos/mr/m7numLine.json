@@ -1,0 +1,34 @@
+{
+ "kind": "m7numLine",
+ "items": [
+  {
+   "title": "संख्यारेषेवरील बिंदू",
+   "goal": "दोन पूर्णांकांमध्ये किती भाग ते मोजा",
+   "demo": {
+    "title": "19/5 कुठे",
+    "q": "3 ते 4 मधील अंतराचे 5 समान भाग केले आहेत. 19/5 ही संख्या कोणत्या खुणेवर येईल?",
+    "opts": {
+     "A": "पहिली",
+     "B": "दुसरी",
+     "C": "तिसरी",
+     "D": "चौथी"
+    },
+    "steps": [
+     {
+      "h": "पायरी 1: मिश्र संख्या",
+      "board": [
+       "19 ÷ 5 = 3 बाकी 4",
+       "19/5 = 3 पूर्णांक 4/5"
+      ]
+     },
+     {
+      "h": "पायरी 2: खुणा मोजा",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 80\" width=\"340\" height=\"80\"><line x1=\"10\" y1=\"40\" x2=\"330\" y2=\"40\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"20\" y1=\"28\" x2=\"20\" y2=\"52\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"80\" y1=\"33\" x2=\"80\" y2=\"47\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"140\" y1=\"33\" x2=\"140\" y2=\"47\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"200\" y1=\"33\" x2=\"200\" y2=\"47\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"260\" y1=\"33\" x2=\"260\" y2=\"47\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"320\" y1=\"28\" x2=\"320\" y2=\"52\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"12\" y=\"72\" font-size=\"16\" fill=\"currentColor\">3</text><text x=\"310\" y=\"72\" font-size=\"16\" fill=\"currentColor\">4</text><circle cx=\"260\" cy=\"40\" r=\"7\" fill=\"#e8590c\"/><text x=\"246\" y=\"20\" font-size=\"15\" font-weight=\"700\" fill=\"#e8590c\">19/5</text></svg>",
+      "again": "3 पासून पुढे चार छोटे भाग, म्हणजे चौथी खूण."
+     }
+    ],
+    "answer": "म्हणून बरोबर उत्तर D, चौथी खूण."
+   }
+  }
+ ]
+}

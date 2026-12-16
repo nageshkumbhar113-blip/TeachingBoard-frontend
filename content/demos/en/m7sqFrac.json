@@ -1,0 +1,36 @@
+{
+ "kind": "m7sqFrac",
+ "items": [
+  {
+   "title": "Difference of squares",
+   "goal": "a² − b² = (a + b)(a − b)",
+   "demo": {
+    "title": "Quick product",
+    "q": "102 × 98 = ?",
+    "opts": {
+     "A": "9996",
+     "B": "10004",
+     "C": "9994",
+     "D": "9896"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Write around 100",
+      "board": [
+       "102 × 98 = (100 + 2)(100 − 2)"
+      ],
+      "again": "Both are the same distance from 100, one 2 above and one 2 below."
+     },
+     {
+      "h": "Step 2: Difference of squares",
+      "board": [
+       "100² − 2² = 10000 − 4 = 9996"
+      ]
+     }
+    ],
+    "answer": "So the right answer is A, 9996.",
+    "tip": "Used the other way: (196² − 1) ÷ 197 = 195, since 196² − 1 = 197 × 195."
+   }
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "kind": "m7inverse",
+ "items": [
+  {
+   "title": "Additive and multiplicative inverse",
+   "goal": "Additive: change sign; multiplicative: flip",
+   "demo": {
+    "title": "Multiplicative inverse of −7/3",
+    "q": "What is the multiplicative inverse of −7/3?",
+    "opts": {
+     "A": "7/3",
+     "B": "3/7",
+     "C": "−3/7",
+     "D": "−7/3"
+    },
+    "steps": [
+     {
+      "h": "Step 1: The rule",
+      "board": [
+       "additive: a + (−a) = 0",
+       "multiplicative: a × (1/a) = 1"
+      ]
+     },
+     {
+      "h": "Step 2: Flip it",
+      "board": [
+       "−7/3 × −3/7 = 1"
+      ],
+      "again": "Top and bottom swap, the sign stays. Minus times minus is plus, so the product is 1."
+     }
+    ],
+    "answer": "So the right answer is C, −3/7.",
+    "trap": "Do not change the sign for the multiplicative inverse. 3/7 gives a product of −1."
+   }
+  }
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "kind": "m7oddSum",
+ "items": [
+  {
+   "title": "Sum of odd numbers",
+   "goal": "The first n odd numbers add to n²",
+   "demo": {
+    "title": "Odd numbers 1 to 100",
+    "q": "What is the sum of all odd numbers from 1 to 100?",
+    "opts": {
+     "A": "5000",
+     "B": "2550",
+     "C": "2450",
+     "D": "2500"
+    },
+    "steps": [
+     {
+      "h": "Step 1: See it in a picture",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 170 170\" width=\"170\" height=\"170\"><rect x=\"5\" y=\"5\" width=\"36\" height=\"36\" fill=\"#e8590c\" opacity=\"0.8\"/><rect x=\"45\" y=\"5\" width=\"36\" height=\"36\" fill=\"#1c7ed6\" opacity=\"0.8\"/><rect x=\"5\" y=\"45\" width=\"36\" height=\"36\" fill=\"#1c7ed6\" opacity=\"0.8\"/><rect x=\"45\" y=\"45\" width=\"36\" height=\"36\" fill=\"#1c7ed6\" opacity=\"0.8\"/><rect x=\"85\" y=\"5\" width=\"36\" height=\"36\" fill=\"#2b8a3e\" opacity=\"0.8\"/><rect x=\"85\" y=\"45\" width=\"36\" height=\"36\" fill=\"#2b8a3e\" opacity=\"0.8\"/><rect x=\"5\" y=\"85\" width=\"36\" height=\"36\" fill=\"#2b8a3e\" opacity=\"0.8\"/><rect x=\"45\" y=\"85\" width=\"36\" height=\"36\" fill=\"#2b8a3e\" opacity=\"0.8\"/><rect x=\"85\" y=\"85\" width=\"36\" height=\"36\" fill=\"#2b8a3e\" opacity=\"0.8\"/><rect x=\"125\" y=\"5\" width=\"36\" height=\"36\" fill=\"#ae3ec9\" opacity=\"0.8\"/><rect x=\"125\" y=\"45\" width=\"36\" height=\"36\" fill=\"#ae3ec9\" opacity=\"0.8\"/><rect x=\"125\" y=\"85\" width=\"36\" height=\"36\" fill=\"#ae3ec9\" opacity=\"0.8\"/><rect x=\"5\" y=\"125\" width=\"36\" height=\"36\" fill=\"#ae3ec9\" opacity=\"0.8\"/><rect x=\"45\" y=\"125\" width=\"36\" height=\"36\" fill=\"#ae3ec9\" opacity=\"0.8\"/><rect x=\"85\" y=\"125\" width=\"36\" height=\"36\" fill=\"#ae3ec9\" opacity=\"0.8\"/><rect x=\"125\" y=\"125\" width=\"36\" height=\"36\" fill=\"#ae3ec9\" opacity=\"0.8\"/></svg>",
+      "board": [
+       "1 + 3 + 5 + 7 = 16 = 4²"
+      ],
+      "again": "Each coloured L is the next odd number: 1, 3, 5, 7. Four Ls make a 4 by 4 square."
+     },
+     {
+      "h": "Step 2: How many odd numbers",
+      "board": [
+       "1 to 100: 100 ÷ 2 = 50 odd numbers"
+      ]
+     },
+     {
+      "h": "Step 3: Square",
+      "board": [
+       "50² = 2500"
+      ]
+     }
+    ],
+    "answer": "So the right answer is D, 2500.",
+    "tip": "Even numbers 2 to 2n add to n(n + 1). Cubes 1³ to n³ add to (1 + 2 + ... + n)²."
+   }
+  }
+ ]
+}

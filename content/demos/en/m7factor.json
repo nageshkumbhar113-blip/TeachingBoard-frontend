@@ -1,0 +1,38 @@
+{
+ "kind": "m7factor",
+ "items": [
+  {
+   "title": "Factorising",
+   "goal": "Spot which identity fits",
+   "demo": {
+    "title": "Difference of cubes",
+    "q": "Factorise a³ − 8b³.",
+    "opts": {
+     "A": "(a − 2b)(a² + 2ab + 4b²)",
+     "B": "(a − 2b)(a² − 2ab + 4b²)",
+     "C": "(a − 2b)³",
+     "D": "(a + 2b)(a² − 2ab + 4b²)"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Spot the cubes",
+      "board": [
+       "8b³ = (2b)³",
+       "x³ − y³ = (x − y)(x² + xy + y²)"
+      ]
+     },
+     {
+      "h": "Step 2: Apply",
+      "board": [
+       "x = a, y = 2b",
+       "(a − 2b)(a² + 2ab + 4b²)"
+      ],
+      "again": "Minus in the first bracket, plus for the middle term. For a sum of cubes it flips: plus first, minus in the middle."
+     }
+    ],
+    "answer": "So the right answer is A.",
+    "tip": "Difference of squares: 4a² − b²/25 = (2a + b/5)(2a − b/5)."
+   }
+  }
+ ]
+}

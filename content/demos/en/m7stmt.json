@@ -1,0 +1,37 @@
+{
+ "kind": "m7stmt",
+ "items": [
+  {
+   "title": "Statements about numbers",
+   "goal": "Check each statement with one example",
+   "demo": {
+    "title": "Find the true statement",
+    "q": "Find the true statement.",
+    "opts": {
+     "A": "every whole number is natural",
+     "B": "every prime is odd",
+     "C": "every prime is a natural number",
+     "D": "1 is prime"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Counter examples",
+      "board": [
+       "A: 0 is whole but not natural ✗",
+       "B: 2 is prime and even ✗",
+       "D: 1 has only one divisor ✗"
+      ],
+      "again": "A prime has exactly two divisors, 1 and itself. 1 has only one, so it is not prime."
+     },
+     {
+      "h": "Step 2: What is left",
+      "board": [
+       "2, 3, 5, 7 ... all lie in 1, 2, 3 ... ✓"
+      ]
+     }
+    ],
+    "answer": "So the right answer is C."
+   }
+  }
+ ]
+}

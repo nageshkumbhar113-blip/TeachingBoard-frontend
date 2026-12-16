@@ -1,0 +1,38 @@
+{
+ "kind": "m7divisible",
+ "items": [
+  {
+   "title": "A divisor of all the numbers",
+   "goal": "Test for 7: double the last digit and subtract",
+   "demo": {
+    "title": "Divisible by 7?",
+    "q": "Which number divides all of 203, 427, 133, 413, 553?",
+    "opts": {
+     "A": "3",
+     "B": "9",
+     "C": "7",
+     "D": "11"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Drop easy options",
+      "board": [
+       "203: 2 + 0 + 3 = 5, so not 3, not 9"
+      ]
+     },
+     {
+      "h": "Step 2: Test for 7",
+      "board": [
+       "203: 20 − 2 × 3 = 14 ✓",
+       "427: 42 − 14 = 28 ✓",
+       "553: 55 − 6 = 49 ✓"
+      ],
+      "again": "Remove the last digit and subtract twice it from what is left. If the answer is in the 7 times table, so is the number."
+     }
+    ],
+    "answer": "So the right answer is C, 7.",
+    "tip": "Test all options on the first number instead of every number."
+   }
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "kind": "m7identity",
+ "items": [
+  {
+   "title": "Identities",
+   "goal": "(a + b)² − (a − b)² = 4ab",
+   "demo": {
+    "title": "Without expanding",
+    "q": "(7a + 6b)² − (7a − 6b)² = ?",
+    "opts": {
+     "A": "168ab",
+     "B": "84ab",
+     "C": "0",
+     "D": "42ab"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Both expansions",
+      "board": [
+       "(x + y)² = x² + 2xy + y²",
+       "(x − y)² = x² − 2xy + y²",
+       "difference = 4xy"
+      ],
+      "again": "The square terms are the same in both and cancel. Only the middle term is left, twice."
+     },
+     {
+      "h": "Step 2: Apply",
+      "board": [
+       "4 × 7a × 6b = 168ab"
+      ]
+     }
+    ],
+    "answer": "So the right answer is A, 168ab.",
+    "trap": "Do not take 2 × 7 × 6 = 84; multiply by 4."
+   }
+  }
+ ]
+}

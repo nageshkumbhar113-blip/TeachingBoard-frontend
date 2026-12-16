@@ -1,0 +1,38 @@
+{
+ "kind": "m7nested",
+ "items": [
+  {
+   "title": "Four consecutive numbers times + 1",
+   "goal": "First × last + 1",
+   "demo": {
+    "title": "Find the square root",
+    "q": "√(7 × 8 × 9 × 10 + 1) = ?",
+    "opts": {
+     "A": "71",
+     "B": "70",
+     "C": "72",
+     "D": "5041"
+    },
+    "steps": [
+     {
+      "h": "Step 1: See the rule on a small one",
+      "board": [
+       "1 × 2 × 3 × 4 + 1 = 25 = 5²",
+       "1 × 4 + 1 = 5"
+      ],
+      "again": "Four consecutive numbers multiplied, plus 1, is always a perfect square. Its root is first times last plus 1."
+     },
+     {
+      "h": "Step 2: Apply",
+      "board": [
+       "7 × 10 + 1 = 71",
+       "check: 71² = 5041 = 5040 + 1"
+      ]
+     }
+    ],
+    "answer": "So the right answer is A, 71.",
+    "trap": "5041 is the number under the root, not the answer."
+   }
+  }
+ ]
+}

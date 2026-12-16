@@ -1,0 +1,38 @@
+{
+ "kind": "m7cycStmt",
+ "items": [
+  {
+   "title": "Statements on divisibility",
+   "goal": "Multiply only when the two are co-prime",
+   "demo": {
+    "title": "The true statement",
+    "q": "Which statement is true?",
+    "opts": {
+     "A": "divisible by 4 and 6 means divisible by 24",
+     "B": "divisible by 5 and 6 means divisible by 30",
+     "C": "divisible by 2 and 4 means divisible by 8",
+     "D": "none"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Test with an example",
+      "board": [
+       "12: by 4 ✓, by 6 ✓, by 24 ✗",
+       "4: by 2 ✓, by 4 ✓, by 8 ✗"
+      ],
+      "again": "One counter example is enough to break a statement. 12 divides by 4 and 6 but not by 24."
+     },
+     {
+      "h": "Step 2: Co-prime",
+      "board": [
+       "HCF of 5 and 6 = 1",
+       "so divisible by 5 × 6 = 30 ✓"
+      ]
+     }
+    ],
+    "answer": "So the right answer is B.",
+    "tip": "Only when the HCF is 1 is the product a divisor. Otherwise take the LCM: for 4 and 6 it is 12."
+   }
+  }
+ ]
+}

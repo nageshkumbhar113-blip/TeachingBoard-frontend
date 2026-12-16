@@ -1,0 +1,43 @@
+{
+ "kind": "m7linear",
+ "items": [
+  {
+   "title": "Solving an equation",
+   "goal": "Same operation on both sides",
+   "demo": {
+    "title": "Find x",
+    "q": "If (8x + 12) ÷ 3 = 20, find x.",
+    "opts": {
+     "A": "6",
+     "B": "7",
+     "C": "5",
+     "D": "8"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Multiply by 3",
+      "board": [
+       "8x + 12 = 60"
+      ],
+      "again": "Keep the scale balanced: multiply one side by 3, the other side too."
+     },
+     {
+      "h": "Step 2: Take 12, divide by 8",
+      "board": [
+       "8x = 48",
+       "x = 6"
+      ]
+     },
+     {
+      "h": "Step 3: Check",
+      "board": [
+       "(48 + 12) ÷ 3 = 20 ✓"
+      ]
+     }
+    ],
+    "answer": "So the right answer is A, 6.",
+    "tip": "Short of time? Put the options in and check."
+   }
+  }
+ ]
+}

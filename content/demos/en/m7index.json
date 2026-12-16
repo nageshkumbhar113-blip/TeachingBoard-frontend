@@ -1,0 +1,38 @@
+{
+ "kind": "m7index",
+ "items": [
+  {
+   "title": "Laws of indices",
+   "goal": "Bring everything to one base",
+   "demo": {
+    "title": "Simplify the powers",
+    "q": "(2⁴)³ ÷ (2⁴ × 4³) = ?",
+    "opts": {
+     "A": "2",
+     "B": "8",
+     "C": "16",
+     "D": "4"
+    },
+    "steps": [
+     {
+      "h": "Step 1: 4 = 2²",
+      "board": [
+       "4³ = (2²)³ = 2⁶"
+      ],
+      "again": "A power of a power multiplies the indices: 2 times 3 is 6."
+     },
+     {
+      "h": "Step 2: Top and bottom",
+      "board": [
+       "(2⁴)³ = 2¹²",
+       "2⁴ × 2⁶ = 2¹⁰",
+       "2¹² ÷ 2¹⁰ = 2² = 4"
+      ]
+     }
+    ],
+    "answer": "So the right answer is D, 4.",
+    "tip": "Add indices when multiplying, subtract when dividing, multiply for a power of a power."
+   }
+  }
+ ]
+}

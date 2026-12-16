@@ -1,0 +1,39 @@
+{
+ "kind": "m7polyAdd",
+ "items": [
+  {
+   "title": "Adding and subtracting polynomials",
+   "goal": "Like terms one under another",
+   "demo": {
+    "title": "What must be added",
+    "q": "What must be added to 2x² − 3x + 1 to get 7x² − x + 7?",
+    "opts": {
+     "A": "5x² − 4x + 6",
+     "B": "5x² + 2x + 6",
+     "C": "9x² − 4x + 8",
+     "D": "5x² + 2x + 8"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Subtract",
+      "board": [
+       "to add = result − given",
+       "(7x² − x + 7) − (2x² − 3x + 1)"
+      ],
+      "again": "What is added to 5 to make 8? 8 − 5. Same here."
+     },
+     {
+      "h": "Step 2: Like terms",
+      "board": [
+       "x²: 7 − 2 = 5",
+       "x: −1 − (−3) = 2",
+       "number: 7 − 1 = 6"
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, 5x² + 2x + 6.",
+    "trap": "Every sign changes when the bracket opens: −(−3x) = +3x."
+   }
+  }
+ ]
+}

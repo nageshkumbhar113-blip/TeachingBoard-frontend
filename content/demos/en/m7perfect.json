@@ -1,0 +1,37 @@
+{
+ "kind": "m7perfect",
+ "items": [
+  {
+   "title": "Perfect square",
+   "goal": "Middle term = 2 × first × last",
+   "demo": {
+    "title": "Spot the perfect square",
+    "q": "x² − 14xy + 49y² = ?",
+    "opts": {
+     "A": "(x + 7y)²",
+     "B": "(x − 7y)²",
+     "C": "(x − 7y)(x + 7y)",
+     "D": "(x − 49y)²"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Roots of the ends",
+      "board": [
+       "x² → x",
+       "49y² → 7y"
+      ]
+     },
+     {
+      "h": "Step 2: Check the middle",
+      "board": [
+       "2 × x × 7y = 14xy ✓",
+       "sign minus → (x − 7y)²"
+      ],
+      "again": "The sign of the middle term goes into the bracket. Minus in the middle means minus inside."
+     }
+    ],
+    "answer": "So the right answer is B, (x − 7y)²."
+   }
+  }
+ ]
+}

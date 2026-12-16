@@ -1,0 +1,39 @@
+{
+ "kind": "m7polyDeg",
+ "items": [
+  {
+   "title": "Degree of a polynomial",
+   "goal": "The highest power is the degree",
+   "demo": {
+    "title": "What is the degree",
+    "q": "What is the degree of 4x³ − 2x⁵ + 7x + 9?",
+    "opts": {
+     "A": "3",
+     "B": "9",
+     "C": "5",
+     "D": "4"
+    },
+    "steps": [
+     {
+      "h": "Step 1: List the powers",
+      "board": [
+       "4x³ → 3",
+       "−2x⁵ → 5",
+       "7x → 1",
+       "9 → 0"
+      ]
+     },
+     {
+      "h": "Step 2: Coefficient form",
+      "board": [
+       "from x⁵ down: (−2, 0, 4, 0, 7, 9)"
+      ],
+      "again": "In coefficient form start from the highest power and write 0 for a missing power."
+     }
+    ],
+    "answer": "So the right answer is C, 5.",
+    "trap": "The first term power 3 is not the degree. Look for the highest."
+   }
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "kind": "m7lcmOdd",
+ "items": [
+  {
+   "title": "LCM of consecutive odd numbers",
+   "goal": "Consecutive odds are co-prime: LCM = product",
+   "demo": {
+    "title": "The larger number",
+    "q": "The LCM of two consecutive odd numbers is 5475. What is the larger one?",
+    "opts": {
+     "A": "73",
+     "B": "75",
+     "C": "77",
+     "D": "71"
+    },
+    "steps": [
+     {
+      "h": "Step 1: LCM = product",
+      "board": [
+       "n × (n + 2) = 5475"
+      ],
+      "again": "Two consecutive odd numbers share no divisor but 1, so the LCM is just the product."
+     },
+     {
+      "h": "Step 2: Look near the square root",
+      "board": [
+       "74² = 5476",
+       "73 × 75 = 74² − 1 = 5475"
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, 75.",
+    "trap": "The question asks for the larger one, not 73."
+   }
+  }
+ ]
+}

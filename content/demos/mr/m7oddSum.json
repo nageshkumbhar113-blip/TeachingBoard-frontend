@@ -1,0 +1,43 @@
+{
+ "kind": "m7oddSum",
+ "items": [
+  {
+   "title": "विषम संख्यांची बेरीज",
+   "goal": "पहिल्या n विषम संख्यांची बेरीज = n²",
+   "demo": {
+    "title": "1 ते 100 मधील विषम",
+    "q": "1 ते 100 पर्यंतच्या सर्व विषम संख्यांची बेरीज किती?",
+    "opts": {
+     "A": "5000",
+     "B": "2550",
+     "C": "2450",
+     "D": "2500"
+    },
+    "steps": [
+     {
+      "h": "पायरी 1: चित्रात पाहा",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 170 170\" width=\"170\" height=\"170\"><rect x=\"5\" y=\"5\" width=\"36\" height=\"36\" fill=\"#e8590c\" opacity=\"0.8\"/><rect x=\"45\" y=\"5\" width=\"36\" height=\"36\" fill=\"#1c7ed6\" opacity=\"0.8\"/><rect x=\"5\" y=\"45\" width=\"36\" height=\"36\" fill=\"#1c7ed6\" opacity=\"0.8\"/><rect x=\"45\" y=\"45\" width=\"36\" height=\"36\" fill=\"#1c7ed6\" opacity=\"0.8\"/><rect x=\"85\" y=\"5\" width=\"36\" height=\"36\" fill=\"#2b8a3e\" opacity=\"0.8\"/><rect x=\"85\" y=\"45\" width=\"36\" height=\"36\" fill=\"#2b8a3e\" opacity=\"0.8\"/><rect x=\"5\" y=\"85\" width=\"36\" height=\"36\" fill=\"#2b8a3e\" opacity=\"0.8\"/><rect x=\"45\" y=\"85\" width=\"36\" height=\"36\" fill=\"#2b8a3e\" opacity=\"0.8\"/><rect x=\"85\" y=\"85\" width=\"36\" height=\"36\" fill=\"#2b8a3e\" opacity=\"0.8\"/><rect x=\"125\" y=\"5\" width=\"36\" height=\"36\" fill=\"#ae3ec9\" opacity=\"0.8\"/><rect x=\"125\" y=\"45\" width=\"36\" height=\"36\" fill=\"#ae3ec9\" opacity=\"0.8\"/><rect x=\"125\" y=\"85\" width=\"36\" height=\"36\" fill=\"#ae3ec9\" opacity=\"0.8\"/><rect x=\"5\" y=\"125\" width=\"36\" height=\"36\" fill=\"#ae3ec9\" opacity=\"0.8\"/><rect x=\"45\" y=\"125\" width=\"36\" height=\"36\" fill=\"#ae3ec9\" opacity=\"0.8\"/><rect x=\"85\" y=\"125\" width=\"36\" height=\"36\" fill=\"#ae3ec9\" opacity=\"0.8\"/><rect x=\"125\" y=\"125\" width=\"36\" height=\"36\" fill=\"#ae3ec9\" opacity=\"0.8\"/></svg>",
+      "board": [
+       "1 + 3 + 5 + 7 = 16 = 4²"
+      ],
+      "again": "प्रत्येक रंगाचा काटकोन पुढची विषम संख्या आहे: 1, 3, 5, 7. चार काटकोन मिळून 4 बाय 4 चा चौरस बनतो."
+     },
+     {
+      "h": "पायरी 2: विषम संख्या किती",
+      "board": [
+       "1 ते 100: 100 ÷ 2 = 50 विषम संख्या"
+      ]
+     },
+     {
+      "h": "पायरी 3: वर्ग",
+      "board": [
+       "50² = 2500"
+      ]
+     }
+    ],
+    "answer": "म्हणून बरोबर उत्तर D, 2500.",
+    "tip": "सम संख्या 2 ते 2n ची बेरीज = n(n + 1). घनांची बेरीज 1³ ते n³ = (1 + 2 + ... + n)²."
+   }
+  }
+ ]
+}
