@@ -189,7 +189,7 @@
     c.onclick = async e => {
       const b = e.target.closest('button'); if (!b) return;
       if (b.classList.contains('nt-vlater')) { try { localStorage.setItem('nt_voice_later', String(Date.now())); } catch { /* none */ } document.removeEventListener('visibilitychange', back); c.remove(); onDone && onDone('later'); return; }
-      if (b.classList.contains('nt-vtry')) { try { NT().speak({ text: T('नमस्कार! मी तुमचा शिक्षक. चला, शेकडेवारी शिकूया.', 'Hello! I am your teacher. Let us learn.'), lang: await nativeLang(lang), rate: 0.95 }); } catch { /* no voice */ } return; }
+      if (b.classList.contains('nt-vtry')) { try { NT().speak({ text: T('नमस्कार! मी तुमचा शिक्षक. चला, शेकडेवारी शिकूया.', 'Hello! I am your teacher. Let us learn.'), lang: await nativeLang(lang), rate: 0.92 }); } catch { /* no voice */ } return; }
       try {
         if (b.classList.contains('nt-vstore')) return VC() ? VC().openStore() : null;
         if (b.classList.contains('nt-veng')) return VC() ? VC().openSettings() : null;
@@ -205,6 +205,8 @@
   // ---------- the teacher ----------
   function start(box, o) {
     const lang = o.lang === 'en' ? 'en' : 'mr', T = o.T || ((mr, en) => (lang === 'en' ? en : mr));
+    // the teacher's speaking speed at 1× (owner 2026-12-17: was 1.08, too fast → a little slower)
+    const SPEED = 0.92;
     let lastSaid = '', cur = null, run = 0, playing = false, waiting = null, stopNow = null, rate = 1, voice = true;
     const units = () => [...box.querySelectorAll('[data-l]')].filter(el => { const d = el.closest('details.nv-step'); return !(d && d.hasAttribute('data-nt') && !el.closest('summary')) && !el.closest('details.nv-pyq') && el.textContent.trim(); });
     const nextOf = el => { const l = units(); return l[l.indexOf(el) + 1] || null; };
@@ -221,7 +223,7 @@
     function say(el) {
       return new Promise(res => {
         const p = plan(el, lang), words = p.words, text = p.text;
-        let done = false, raf = 0, guard = 0, ranged = false; const t0 = performance.now(), dur = Math.max(800, text.length * (lang === 'mr' ? 75 : 60) / rate);
+        let done = false, raf = 0, guard = 0, ranged = false; const t0 = performance.now(), dur = Math.max(800, text.length * (lang === 'mr' ? 75 : 60) / (rate * SPEED));
         const mark = i => words.forEach((w, j) => w.classList.toggle('on', j === i));
         const byChar = c => { if (!p.starts) return mark(Math.min(words.length - 1, Math.floor(c / Math.max(1, text.length) * words.length))); let i = 0; p.starts.forEach((s, j) => { if (s >= 0 && s <= c) i = j; }); mark(i); };
         const finish = () => { if (done) return; done = true; cancelAnimationFrame(raf); clearTimeout(guard); rangeCb = null; mark(-1); stopNow = null; res(); };
@@ -248,14 +250,14 @@
             for (const sg of parts(text, lang)) {
               if (done) break; off = sg.off;
               const v = sg.en ? { lang: await nativeLang('en') } : main;
-              try { await NT().speak({ text: sg.t, ...v, rate: 1.08 * rate, pitch: 1.0, volume: 1, queueStrategy: 0 }); } catch { break; }
+              try { await NT().speak({ text: sg.t, ...v, rate: SPEED * rate, pitch: 1.0, volume: 1, queueStrategy: 0 }); } catch { break; }
             }
             return finish();
           }
           const wv = voice && root.speechSynthesis && webVoice(lang);
           if (wv) {   // 3. the browser's voice
             try {
-              speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.voice = wv; u.lang = wv.lang; u.rate = rate;
+              speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.voice = wv; u.lang = wv.lang; u.rate = SPEED * rate;
               u.onboundary = e => { if (e.name && e.name !== 'word') return; ranged = true; byChar(e.charIndex); }; u.onend = u.onerror = finish;
               speechSynthesis.speak(u); tick(false); guard = setTimeout(finish, dur * 3 + 5000); return;
             } catch { /* fall through */ }
