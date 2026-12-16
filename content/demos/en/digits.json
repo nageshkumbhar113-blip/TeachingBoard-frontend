@@ -1,0 +1,42 @@
+{
+ "kind": "digits",
+ "items": [
+  {
+   "title": "The greatest even number from digits",
+   "goal": "Fix the units digit first",
+   "demo": {
+    "title": "Numbers from given digits",
+    "q": "Using each of 9, 7, 2, 3, 5 once, which is the greatest five-digit even number?",
+    "opts": {
+     "A": "97,523",
+     "B": "97,532",
+     "C": "97,352",
+     "D": "29,753"
+    },
+    "steps": [
+     {
+      "h": "Step 1: The units digit of an even number",
+      "board": [
+       "even: units digit 0, 2, 4, 6, 8",
+       "even digit given: only 2"
+      ],
+      "say": [
+       "The number must be even, so the units digit must be even. Only 2 is even, so 2 goes last."
+      ],
+      "again": "To check even or odd, look only at the last digit. If it is 2, the number is even."
+     },
+     {
+      "h": "Step 2: The rest from big to small",
+      "board": [
+       "the rest: 9, 7, 5, 3",
+       "9 7 5 3 then 2",
+       "= 97,532"
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, 97,532.",
+    "trap": "97,523 looks bigger but ends in 3, so it is odd."
+   }
+  }
+ ]
+}

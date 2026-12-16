@@ -1,0 +1,45 @@
+{
+ "kind": "orderDiff",
+ "items": [
+  {
+   "title": "Ascending order and a given position",
+   "goal": "Compare digits from the left",
+   "demo": {
+    "title": "Ascending order",
+    "q": "Arrange 57462, 57011, 58177, 58966, 59982 in ascending order. What is the sum of the second and the fifth numbers?",
+    "opts": {
+     "A": "1,17,444",
+     "B": "1,16,993",
+     "C": "1,18,143",
+     "D": "1,15,473"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Compare from the left",
+      "board": [
+       "all start with 5; next digits 7, 8, 9",
+       "57s: 57011 smaller, 57462 bigger",
+       "58s: 58177 smaller, 58966 bigger"
+      ],
+      "again": "Like words in a dictionary: by the first letter, and if that is the same, by the second."
+     },
+     {
+      "h": "Step 2: Ascending order",
+      "board": [
+       "57011, 57462, 58177, 58966, 59982",
+       "second = 57462, fifth = 59982"
+      ]
+     },
+     {
+      "h": "Step 3: Add",
+      "board": [
+       "57462 + 59982 = 1,17,444"
+      ]
+     }
+    ],
+    "answer": "So the right answer is A, 1,17,444.",
+    "trap": "Ascending means small to big. Taking descending order changes the second number."
+   }
+  }
+ ]
+}

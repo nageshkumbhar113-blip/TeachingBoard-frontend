@@ -1,0 +1,37 @@
+{
+ "kind": "orderPick",
+ "items": [
+  {
+   "title": "Order of fractions",
+   "goal": "Same numerator: look at the denominator",
+   "demo": {
+    "title": "Fractions in descending order",
+    "q": "Arrange 3/12, 3/10, 3/4, 3/11, 3/7 in descending order. Which fraction is third?",
+    "opts": {
+     "A": "3/11",
+     "B": "3/7",
+     "C": "3/10",
+     "D": "3/12"
+    },
+    "steps": [
+     {
+      "h": "Step 1: The rule",
+      "board": [
+       "same numerator: smaller denominator, bigger fraction"
+      ],
+      "again": "Share one bread among 4 people and each gets a big piece; among 12 and each gets a small piece. So 3/4 is bigger than 3/12."
+     },
+     {
+      "h": "Step 2: Descending order",
+      "board": [
+       "3/4, 3/7, 3/10, 3/11, 3/12",
+       "third = 3/10"
+      ]
+     }
+    ],
+    "answer": "So the right answer is C, 3/10.",
+    "trap": "A bigger denominator does not mean a bigger fraction. It is the other way."
+   }
+  }
+ ]
+}

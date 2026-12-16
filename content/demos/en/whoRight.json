@@ -1,0 +1,45 @@
+{
+ "kind": "whoRight",
+ "items": [
+  {
+   "title": "Who wrote it right?",
+   "goal": "Make the number yourself, then match",
+   "demo": {
+    "title": "Four answers",
+    "q": "Using 4, 0, 6, 8, 2 once each, the smallest five-digit number had to be written. Amar wrote 02468, Bela 20468, Chinu 24068, Deepa 20486. Who is right?",
+    "opts": {
+     "A": "Amar",
+     "B": "Bela",
+     "C": "Chinu",
+     "D": "Deepa"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Which digit first",
+      "board": [
+       "0 cannot be first",
+       "smallest non-zero digit: 2"
+      ],
+      "again": "02468 is just 2468, a four-digit number. So Amar is wrong."
+     },
+     {
+      "h": "Step 2: The rest from small to big",
+      "board": [
+       "the rest: 0, 4, 6, 8",
+       "2 0 4 6 8 = 20,468"
+      ]
+     },
+     {
+      "h": "Step 3: Match",
+      "board": [
+       "Bela: 20468 right",
+       "Deepa: 20486, last two swapped"
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, Bela.",
+    "trap": "Do not look at the answers first. Make the number yourself, then match."
+   }
+  }
+ ]
+}

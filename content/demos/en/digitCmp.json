@@ -1,0 +1,48 @@
+{
+ "kind": "digitCmp",
+ "items": [
+  {
+   "title": "Comparing prime numbers",
+   "goal": "1 is not a prime number",
+   "demo": {
+    "title": "Greatest and smallest prime",
+    "q": "What is the difference between the greatest and the smallest prime numbers from 1 to 50?",
+    "opts": {
+     "A": "46",
+     "B": "45",
+     "C": "48",
+     "D": "47"
+    },
+    "steps": [
+     {
+      "h": "Step 1: What is a prime",
+      "board": [
+       "divisible only by 1 and itself"
+      ],
+      "say": [
+       "1 has only one factor, so 1 is not a prime number."
+      ]
+     },
+     {
+      "h": "Step 2: Check down from 50",
+      "board": [
+       "50, 48: even",
+       "49 = 7 × 7",
+       "47: only 1 and 47, prime"
+      ],
+      "again": "Going down from 50, check if 2, 3, 5 or 7 divides the number. The first one none of them divides is prime."
+     },
+     {
+      "h": "Step 3: Difference",
+      "board": [
+       "smallest prime = 2",
+       "47 − 2 = 45"
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, 45.",
+    "trap": "Taking 1 as prime gives 46, option A. 49 is not prime."
+   }
+  }
+ ]
+}

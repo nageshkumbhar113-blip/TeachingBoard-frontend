@@ -1,0 +1,40 @@
+{
+ "kind": "oddEven2",
+ "items": [
+  {
+   "title": "Rules of even and odd sums",
+   "goal": "Answer without adding",
+   "demo": {
+    "title": "Is the sum even or odd?",
+    "q": "Is 37 + 58 + 21 even or odd?",
+    "opts": {
+     "A": "Odd",
+     "B": "Even",
+     "C": "Cannot say",
+     "D": "Zero"
+    },
+    "steps": [
+     {
+      "h": "Step 1: The rules",
+      "board": [
+       "even + even = even",
+       "odd + odd = even",
+       "even + odd = odd"
+      ],
+      "again": "An odd number leaves one out when paired. Two odd numbers: the two left-over ones make a pair, so the sum is even."
+     },
+     {
+      "h": "Step 2: Apply them",
+      "board": [
+       "37 odd + 21 odd = even",
+       "even + 58 even = even",
+       "check: 37 + 58 + 21 = 116"
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, even.",
+    "tip": "Count the odd numbers: if there is an even count of them, the sum is even."
+   }
+  }
+ ]
+}

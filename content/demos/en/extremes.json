@@ -1,0 +1,45 @@
+{
+ "kind": "extremes",
+ "items": [
+  {
+   "title": "Greatest and smallest numbers",
+   "goal": "Check the number of digits and even or odd",
+   "demo": {
+    "title": "Greatest and smallest",
+    "q": "What is the sum of the greatest five-digit even number and the smallest three-digit odd number?",
+    "opts": {
+     "A": "1,00,098",
+     "B": "1,00,099",
+     "C": "1,00,001",
+     "D": "99,999"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Greatest five-digit even",
+      "board": [
+       "greatest five-digit = 99,999",
+       "it is odd, so one less: 99,998"
+      ],
+      "again": "With 9 in every place we get the greatest number. To make it even, change the last 9 to the even digit below it, 8."
+     },
+     {
+      "h": "Step 2: Smallest three-digit odd",
+      "board": [
+       "smallest three-digit = 100",
+       "it is even, so one more: 101"
+      ]
+     },
+     {
+      "h": "Step 3: Add",
+      "board": [
+       "99,998 + 101",
+       "= 1,00,099"
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, 1,00,099.",
+    "trap": "Mixing up even and odd changes the answer. Check both conditions for each number."
+   }
+  }
+ ]
+}

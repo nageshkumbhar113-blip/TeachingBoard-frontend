@@ -1,0 +1,47 @@
+{
+ "kind": "countDigit",
+ "items": [
+  {
+   "title": "Counting numbers with a given digit",
+   "goal": "Count tens and units separately",
+   "demo": {
+    "title": "Numbers with a given digit",
+    "q": "How many two-digit numbers have the digit 2 in them?",
+    "opts": {
+     "A": "10",
+     "B": "19",
+     "C": "20",
+     "D": "18"
+    },
+    "steps": [
+     {
+      "h": "Step 1: 2 in the tens place",
+      "board": [
+       "20, 21, 22, ..., 29",
+       "= 10 numbers"
+      ]
+     },
+     {
+      "h": "Step 2: 2 in the units place",
+      "board": [
+       "12, 32, 42, 52, 62, 72, 82, 92",
+       "= 8 numbers"
+      ],
+      "say": [
+       "22 is already counted, so do not count it again."
+      ],
+      "again": "22 has 2 in both places. It came in the first list, so taking it again counts one number twice."
+     },
+     {
+      "h": "Step 3: Total",
+      "board": [
+       "10 + 8 = 18"
+      ]
+     }
+    ],
+    "answer": "So the right answer is D, 18.",
+    "trap": "Counting 22 twice gives 19, option B."
+   }
+  }
+ ]
+}
