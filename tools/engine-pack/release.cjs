@@ -4,7 +4,7 @@
 //   node tools/engine-pack/release.cjs kill | unkill → apps stop using any downloaded pack (bundled copy) / start again
 //   node tools/engine-pack/release.cjs status
 // The manifest is public only after the website push (git push origin HEAD:main) — and only after the owner's "ok".
-const { fs, path, PACKS, MANIFEST, HISTORY, sign, verify, sha256, readJson } = require('./common.cjs');
+const { fs, path, PACKS, MANIFEST, MANIFEST2, HISTORY, sign, verify, sha256, readJson } = require('./common.cjs');
 const FPDIR = path.join(__dirname, 'fp');
 const [cmd] = process.argv.slice(2);
 const hist = readJson(HISTORY, { seq: 0, releases: [] }), cur = hist.releases[hist.releases.length - 1];
@@ -17,6 +17,17 @@ function publish(meta, note, killed = false) {
   m.signature = sign(m);
   if (!verify(m)) throw new Error('signature check failed');
   fs.writeFileSync(MANIFEST, JSON.stringify(m, null, 1) + '\n');
+  // 🧩 apps 11.0.1+ read manifest2.json (the course-wise file, apiVersion 2); the same seq / version / kill.
+  // A pack built before the pieces has no v2 file: then manifest2 says "killed" → those apps use their own copy.
+  const m1 = readJson(MANIFEST2, null), v2 = meta.v2;
+  if (v2 || m1) {
+    if (v2) { const b2 = fs.readFileSync(path.join(PACKS, path.basename(v2.file))); if (sha256(b2) !== v2.sha256 || b2.length !== v2.size) throw new Error(`pack file ${v2.file} does not match its build record`); }
+    const src = v2 ? { version: meta.version, apiVersion: v2.apiVersion, file: v2.file, sha256: v2.sha256, size: v2.size, builtAt: meta.builtAt } : m1;
+    const n = { seq: m.seq, version: src.version, apiVersion: src.apiVersion, minApp: '11.0.1', file: src.file, sha256: src.sha256, size: src.size, builtAt: src.builtAt, releasedAt: m.releasedAt, killed: killed || !v2 };
+    n.signature = sign(n); if (!verify(n)) throw new Error('signature check failed (manifest2)');
+    fs.writeFileSync(MANIFEST2, JSON.stringify(n, null, 1) + '\n');
+    console.log(`manifest2 seq ${n.seq} → ${n.version}${n.killed ? ' (KILLED)' : ''} — signed ✓`);
+  }
   hist.seq = m.seq; if (note !== 'kill' && note !== 'unkill') hist.releases.push({ version: m.version, seq: m.seq, at: m.releasedAt, note });
   hist.log = (hist.log || []).concat({ seq: m.seq, version: m.version, at: m.releasedAt, what: note });
   fs.writeFileSync(HISTORY, JSON.stringify(hist, null, 1) + '\n');

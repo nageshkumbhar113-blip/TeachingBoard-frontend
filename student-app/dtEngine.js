@@ -51,6 +51,8 @@ const DT_ENGINE = (() => {
     if (!exam) { C = null; return null; }
     const md = await DB.getSetting('dt_medium', null).catch(() => null);
     const lang = langOf(batch, md && md.batch === batch ? md.medium : '');
+    // 🧩 the engine started only the last course's pieces: a new course needs its own → the app starts again once
+    if (window.ENGINE && window.ENGINE_LOADER?.want && !(await ENGINE_LOADER.want(exam))) { location.reload(); return null; }
     C = { exam, lang, batch, en: lang === 'en' };
     if (lang === 'semi') setSemi(await DB.getSetting('dt_semi_en', null).catch(() => null));
     return C;

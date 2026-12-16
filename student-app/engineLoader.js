@@ -13,18 +13,21 @@
    • Only a student who used the Digital Teacher ever downloads a pack (8वी NMMS etc. never do),
      the manifest is checked at most every 6 h, and only on Vercel (no Render / Cloudinary load).
    • A pack that fails to start is marked bad on this phone and the app's own copy is used.
-   Global: ENGINE_LOADER  { ready() → ENGINE, check(), info() }
+   • 🧩 Course-wise (11.0.1, apiVersion 2): the pack holds pieces, each locked on its own; only the pieces of this
+     phone's course start (4थी never starts MAHATET / AISSEE) — less memory, faster start. A teacher, or a phone whose
+     course is not known yet, starts all. A course that needs more pieces → want(exam) + the app restarts once.
+   Global: ENGINE_LOADER  { ready() → ENGINE, check(), info(), covers(exam), want(exam) }
 ═══════════════════════════════════════════════════════════════ */
 const ENGINE_LOADER = (() => {
   'use strict';
-  const API_VERSION = 1;
+  const API_VERSION = 2;   // 🧩 course-wise packs (manifest2.json); apps before 11.0.1 read manifest.json (apiVersion 1)
   const PUBLIC_KEY = { kty: 'EC', crv: 'P-256', x: 'UJH1WSr2nP_4gSHt2Uw0IJHtuwQhiBVuuxisKKrSze4', y: 'kjED8U8yqIg5C4wT8iaiL4UAz1qzuY2DmLYekFXD54k' };
   const SITE = (window.ENGINE_SITE || 'https://nkseduorbit.in').replace(/\/$/, '');
   const BUNDLED = new URL('engine/engine-bundled.enc', document.currentScript?.src || location.href).href;
   const LOCK = 'nks-engine-lock-v1|owaQWHlNdE2N6a/LnM3TMudMNORXMTI/';   // = tools/engine-pack/common.cjs LOCK
-  const K_PACK = 'engine_pack', K_MAN = 'engine_manifest', K_USED = 'engine_used', K_BAD = 'engine_bad', K_AT = 'engine_checked_at';
+  const K_PACK = 'engine_pack2', K_MAN = 'engine_manifest2', K_USED = 'engine_used', K_BAD = 'engine_bad2', K_AT = 'engine_checked_at2', K_MORE = 'engine_more';
   const CHECK_MS = 6 * 3600_000;
-  let _ready = null, _checking = null, _source = '';
+  let _ready = null, _checking = null, _source = '', _all = true, _have = new Set(), _pieces = 0;
 
   const hasDB = () => typeof DB !== 'undefined' && DB.getSetting;   // core/db.js (a top-level const, not on window)
   const get = (k, d) => (hasDB() ? DB.getSetting(k, d).then(v => (v == null ? d : v)).catch(() => d) : Promise.resolve(d));
@@ -74,6 +77,29 @@ const ENGINE_LOADER = (() => {
     });
   }
 
+  // 🧩 which exams this phone needs: the student's course(s) (+ one asked by want() before the restart); a teacher → all
+  async function wanted() {
+    const more = await get(K_MORE, []); if (more.length) set(K_MORE, []);
+    if (await get('teacher_profile', null)) return null;
+    const p = await get('student_profile', null), bs = (p && p.assigned_batches) || [], A = window.API;
+    if (!bs.length || !A?.engineKeyOf || !A?.engineExamOf) return null;
+    const ex = bs.map(b => A.engineKeyOf(b)).filter(Boolean).map(k => String(A.engineExamOf(k)));
+    return ex.length ? [...new Set([...ex, ...more.map(String)])] : null;
+  }
+  // start a pack: the course's pieces in the pack's order (the order matters: later pieces finish earlier ones' lessons)
+  async function start(text) {
+    const t = String(text || '');
+    if (!t.startsWith('NKSPACK2')) throw new Error('not a course-wise pack');
+    const P = JSON.parse(t.slice(8)), ex = await wanted(), need = P.need || {};
+    const all = !ex || ex.some(e => !need[e]);
+    const ids = all ? P.order : P.order.filter(id => ex.some(e => need[e].includes(id)));
+    for (const id of ids) { if (!P.chunks[id]) throw new Error('piece missing ' + id); await runScript(await unlock(P.chunks[id]), true); }
+    _all = all; _pieces = ids.length; _have = new Set(Object.keys(need).filter(e => need[e].every(id => ids.includes(id))));
+  }
+  const covers = exam => _all || _have.has(String(exam));
+  // a course this session did not start (the student moved to another course): remembered for the next start
+  async function want(exam) { if (!window.ENGINE || covers(exam)) return true; await set(K_MORE, [String(exam)]); return false; }
+
   // the engine for this app session (loaded once)
   function ready() {
     if (window.ENGINE) return Promise.resolve(window.ENGINE);
@@ -84,8 +110,8 @@ const ENGINE_LOADER = (() => {
       // a downloaded pack: only if the manifest still says so, it is signed, whole, and not marked bad here
       if (usable(m) && pack && pack.version === m.version && !older(m.version, await ownVersion()) && !bad.includes(m.sha256) && await verifyManifest(m) && await sha(pack.code) === m.sha256) {
         try {
-          await runScript(await unlock(pack.code), true);
-          if (window.ENGINE?.apiVersion === API_VERSION && window.ENGINE.version === m.version) { _source = 'pack ' + m.version; return done(); }
+          await start(pack.code);
+          if (window.ENGINE?.apiVersion === 1 /* engineApi.js's own api */ && window.ENGINE.version === m.version) { _source = 'pack ' + m.version; return done(); }
           throw new Error('pack did not start');
         } catch (e) {
           console.warn('engine pack refused, using the app copy:', e.message);
@@ -94,7 +120,7 @@ const ENGINE_LOADER = (() => {
         }
       }
       const own = await (await fetch(BUNDLED)).text();
-      await runScript(await unlock(own), true);
+      await start(own);
       if (!window.ENGINE) throw new Error('engine missing');
       _source = 'app ' + window.ENGINE.version;
       return done();
@@ -115,7 +141,7 @@ const ENGINE_LOADER = (() => {
       if (!(await get(K_USED, false))) return 'not used';
       if (!force && Date.now() - (await get(K_AT, 0)) < CHECK_MS) return 'recent';
       if (navigator.onLine === false) return 'offline';
-      const m = await (await fetch(SITE + '/engine/manifest.json', { cache: 'no-store' })).json();
+      const m = await (await fetch(SITE + '/engine/manifest2.json', { cache: 'no-store' })).json();
       if (!(await verifyManifest(m))) return 'bad signature';
       await set(K_AT, Date.now());
       const have = await get(K_MAN, null);
@@ -134,7 +160,7 @@ const ENGINE_LOADER = (() => {
     return _checking;
   }
 
-  const info = () => ({ source: _source, apiVersion: API_VERSION });
-  return { ready, check, info, _signedText: signedText };
+  const info = () => ({ source: _source, apiVersion: API_VERSION, pieces: _pieces, all: _all, exams: [..._have] });
+  return { ready, check, info, covers, want, _signedText: signedText };
 })();
 window.ENGINE_LOADER = ENGINE_LOADER;
