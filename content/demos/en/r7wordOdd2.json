@@ -1,0 +1,31 @@
+{
+ "kind": "r7wordOdd2",
+ "items": [
+  {
+   "title": "Odd word out",
+   "goal": "Find what three share",
+   "demo": {
+    "title": "The odd word",
+    "q": "Which is the odd one: Earth, Mars, Jupiter, Sun?",
+    "opts": {
+     "A": "Earth",
+     "B": "Mars",
+     "C": "Jupiter",
+     "D": "Sun"
+    },
+    "steps": [
+     {
+      "h": "Step 1: What they share",
+      "board": [
+       "Earth, Mars, Jupiter: planets",
+       "Sun: a star"
+      ],
+      "again": "Planets go round the Sun. The Sun is a star that gives its own light."
+     }
+    ],
+    "answer": "So the right answer is D, Sun.",
+    "trap": "The Moon would also be odd; it is a satellite."
+   }
+  }
+ ]
+}

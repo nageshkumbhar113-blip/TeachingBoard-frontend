@@ -1,0 +1,37 @@
+{
+ "kind": "r7letterAnalogy2",
+ "items": [
+  {
+   "title": "Letter analogy: opposite letters",
+   "goal": "A ↔ Z, B ↔ Y: places add to 27",
+   "demo": {
+    "title": "Partner of DEF",
+    "q": "ABC : ZYX :: DEF : ?",
+    "opts": {
+     "A": "WVU",
+     "B": "UVW",
+     "C": "XWV",
+     "D": "VUT"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Rule",
+      "board": [
+       "A → Z, B → Y, C → X"
+      ],
+      "again": "Each letter becomes its opposite: 27 minus its place."
+     },
+     {
+      "h": "Step 2: Apply",
+      "board": [
+       "D 4 → 23 W",
+       "E 5 → 22 V",
+       "F 6 → 21 U"
+      ]
+     }
+    ],
+    "answer": "So the right answer is A, WVU."
+   }
+  }
+ ]
+}

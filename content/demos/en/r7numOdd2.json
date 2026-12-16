@@ -1,0 +1,32 @@
+{
+ "kind": "r7numOdd2",
+ "items": [
+  {
+   "title": "Odd number out",
+   "goal": "Find the rule among the digits",
+   "demo": {
+    "title": "The odd number",
+    "q": "Which is the odd one: 253, 374, 495, 362?",
+    "opts": {
+     "A": "253",
+     "B": "374",
+     "C": "495",
+     "D": "362"
+    },
+    "steps": [
+     {
+      "h": "Step 1: The middle digit",
+      "board": [
+       "253: 2 + 3 = 5 ✓",
+       "374: 3 + 4 = 7 ✓",
+       "495: 4 + 5 = 9 ✓",
+       "362: 3 + 2 = 5, middle 6 ✗"
+      ],
+      "again": "The middle digit is the sum of the two end digits. In 362 it does not fit."
+     }
+    ],
+    "answer": "So the right answer is D, 362."
+   }
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "kind": "r7capital",
+ "items": [
+  {
+   "title": "States and capitals",
+   "goal": "Recall which state each is the capital of",
+   "demo": {
+    "title": "The odd one",
+    "q": "Odd one out: Bhopal, Patna, Nagpur, Lucknow",
+    "opts": {
+     "A": "Bhopal",
+     "B": "Patna",
+     "C": "Nagpur",
+     "D": "Lucknow"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Capital?",
+      "board": [
+       "Bhopal: Madhya Pradesh ✓",
+       "Patna: Bihar ✓",
+       "Lucknow: Uttar Pradesh ✓",
+       "Nagpur: second capital, not the capital ✗"
+      ],
+      "again": "The capital of Maharashtra is Mumbai. Nagpur is big but not the capital."
+     }
+    ],
+    "answer": "So the right answer is C, Nagpur."
+   }
+  }
+ ]
+}

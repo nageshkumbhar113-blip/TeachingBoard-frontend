@@ -1,0 +1,38 @@
+{
+ "kind": "r7shapeVenn",
+ "items": [
+  {
+   "title": "आकृत्यांची वेन आकृती",
+   "goal": "प्रत्येक संख्या कोणत्या आकृत्यांत आहे ते पाहा",
+   "demo": {
+    "title": "दोन्हींत असलेल्या",
+    "q": "आकृतीत वर्तुळ आणि त्रिकोण एकमेकांवर आहेत. दोन्ही आकृत्यांत असलेल्या संख्यांची बेरीज किती?",
+    "opts": {
+     "A": "11",
+     "B": "16",
+     "C": "27",
+     "D": "5"
+    },
+    "steps": [
+     {
+      "h": "पायरी 1: सामाईक भाग",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 280 170\" width=\"280\" height=\"170\"><circle cx=\"105\" cy=\"85\" r=\"70\" fill=\"#1c7ed6\" fill-opacity=\"0.15\" stroke=\"#1c7ed6\" stroke-width=\"2.5\"/><polygon points=\"190,10 270,160 110,160\" fill=\"#e8590c\" fill-opacity=\"0.15\" stroke=\"#e8590c\" stroke-width=\"2.5\"/><text x=\"60\" y=\"80\" font-size=\"16\" font-weight=\"700\" fill=\"currentColor\">4</text><text x=\"70\" y=\"120\" font-size=\"16\" font-weight=\"700\" fill=\"currentColor\">7</text><text x=\"140\" y=\"110\" font-size=\"16\" font-weight=\"700\" fill=\"currentColor\">3</text><text x=\"150\" y=\"140\" font-size=\"16\" font-weight=\"700\" fill=\"currentColor\">8</text><text x=\"210\" y=\"130\" font-size=\"16\" font-weight=\"700\" fill=\"currentColor\">5</text></svg>",
+      "board": [
+       "फक्त वर्तुळ: 4, 7",
+       "दोन्ही: 3, 8",
+       "फक्त त्रिकोण: 5"
+      ],
+      "again": "दोन्ही आकृत्या जिथे एकमेकांवर येतात, तो भाग दोन्हींत असतो."
+     },
+     {
+      "h": "पायरी 2: बेरीज",
+      "board": [
+       "3 + 8 = 11"
+      ]
+     }
+    ],
+    "answer": "म्हणून बरोबर उत्तर A, 11."
+   }
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "kind": "r7figGroup",
+ "items": [
+  {
+   "title": "Group of figures",
+   "goal": "Link the sides and the dots",
+   "demo": {
+    "title": "The matching figure",
+    "q": "Group: a triangle with 3 dots, a square with 4, a pentagon with 5. Which figure fits the group?",
+    "opts": {
+     "A": "hexagon, 5 dots",
+     "B": "hexagon, 6 dots",
+     "C": "square, 3 dots",
+     "D": "triangle, 4 dots"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Rule",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 330 100\" width=\"330\" height=\"100\"><polygon points=\"55.0,10.0 89.6,70.0 20.4,70.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\"/><circle cx=\"45\" cy=\"55\" r=\"3.5\" fill=\"#e8590c\"/><circle cx=\"55\" cy=\"55\" r=\"3.5\" fill=\"#e8590c\"/><circle cx=\"65\" cy=\"55\" r=\"3.5\" fill=\"#e8590c\"/><polygon points=\"155.0,10.0 195.0,50.0 155.0,90.0 115.0,50.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\"/><circle cx=\"140\" cy=\"55\" r=\"3.5\" fill=\"#e8590c\"/><circle cx=\"150\" cy=\"55\" r=\"3.5\" fill=\"#e8590c\"/><circle cx=\"160\" cy=\"55\" r=\"3.5\" fill=\"#e8590c\"/><circle cx=\"170\" cy=\"55\" r=\"3.5\" fill=\"#e8590c\"/><polygon points=\"255.0,10.0 293.0,37.6 278.5,82.4 231.5,82.4 217.0,37.6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\"/><circle cx=\"235\" cy=\"55\" r=\"3.5\" fill=\"#e8590c\"/><circle cx=\"245\" cy=\"55\" r=\"3.5\" fill=\"#e8590c\"/><circle cx=\"255\" cy=\"55\" r=\"3.5\" fill=\"#e8590c\"/><circle cx=\"265\" cy=\"55\" r=\"3.5\" fill=\"#e8590c\"/><circle cx=\"275\" cy=\"55\" r=\"3.5\" fill=\"#e8590c\"/></svg>",
+      "board": [
+       "dots = sides"
+      ],
+      "again": "Count the sides and the dots inside each figure. They match."
+     },
+     {
+      "h": "Step 2: Options",
+      "board": [
+       "hexagon 6 sides, 6 dots ✓"
+      ]
+     }
+    ],
+    "answer": "So the right answer is B."
+   }
+  }
+ ]
+}

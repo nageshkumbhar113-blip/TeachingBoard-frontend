@@ -1,0 +1,38 @@
+{
+ "kind": "r7shapeVenn",
+ "items": [
+  {
+   "title": "Venn diagram of shapes",
+   "goal": "See which shapes hold each number",
+   "demo": {
+    "title": "In both",
+    "q": "A circle and a triangle overlap. What is the sum of the numbers inside both?",
+    "opts": {
+     "A": "11",
+     "B": "16",
+     "C": "27",
+     "D": "5"
+    },
+    "steps": [
+     {
+      "h": "Step 1: The shared part",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 280 170\" width=\"280\" height=\"170\"><circle cx=\"105\" cy=\"85\" r=\"70\" fill=\"#1c7ed6\" fill-opacity=\"0.15\" stroke=\"#1c7ed6\" stroke-width=\"2.5\"/><polygon points=\"190,10 270,160 110,160\" fill=\"#e8590c\" fill-opacity=\"0.15\" stroke=\"#e8590c\" stroke-width=\"2.5\"/><text x=\"60\" y=\"80\" font-size=\"16\" font-weight=\"700\" fill=\"currentColor\">4</text><text x=\"70\" y=\"120\" font-size=\"16\" font-weight=\"700\" fill=\"currentColor\">7</text><text x=\"140\" y=\"110\" font-size=\"16\" font-weight=\"700\" fill=\"currentColor\">3</text><text x=\"150\" y=\"140\" font-size=\"16\" font-weight=\"700\" fill=\"currentColor\">8</text><text x=\"210\" y=\"130\" font-size=\"16\" font-weight=\"700\" fill=\"currentColor\">5</text></svg>",
+      "board": [
+       "circle only: 4, 7",
+       "both: 3, 8",
+       "triangle only: 5"
+      ],
+      "again": "Where the two shapes lie on each other, that part is in both."
+     },
+     {
+      "h": "Step 2: Add",
+      "board": [
+       "3 + 8 = 11"
+      ]
+     }
+    ],
+    "answer": "So the right answer is A, 11."
+   }
+  }
+ ]
+}

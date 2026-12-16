@@ -1,0 +1,29 @@
+{
+ "kind": "r7wordAnalogy2",
+ "items": [
+  {
+   "title": "Word analogy",
+   "goal": "Put the first pair's link in a sentence",
+   "demo": {
+    "title": "Diamond jubilee",
+    "q": "golden jubilee : 50 years :: diamond jubilee : ?",
+    "opts": {
+     "A": "25 years",
+     "B": "60 years",
+     "C": "75 years",
+     "D": "100 years"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Link",
+      "board": [
+       "silver 25, golden 50, diamond 60, platinum 70, centenary 100"
+      ],
+      "again": "A jubilee and the years it marks. Learn the list once."
+     }
+    ],
+    "answer": "So the right answer is B, 60 years."
+   }
+  }
+ ]
+}

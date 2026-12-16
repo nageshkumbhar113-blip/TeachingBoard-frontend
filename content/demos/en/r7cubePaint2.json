@@ -1,0 +1,31 @@
+{
+ "kind": "r7cubePaint2",
+ "items": [
+  {
+   "title": "Cube with three colours",
+   "goal": "Opposite faces share a colour → an edge has two colours",
+   "demo": {
+    "title": "Two colours",
+    "q": "Opposite faces of a cube are painted the same colour (yellow, green, red). It is cut into 27 equal cubes. How many have exactly two colours?",
+    "opts": {
+     "A": "8",
+     "B": "12",
+     "C": "6",
+     "D": "24"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Where two colours meet",
+      "board": [
+       "27 = 3³, n = 3",
+       "middle cubes on the edges = 12(n − 2) = 12"
+      ],
+      "again": "Two touching faces always differ, since same-coloured faces are opposite. So each edge cube gets two different colours."
+     }
+    ],
+    "answer": "So the right answer is B, 12.",
+    "tip": "The 8 corner cubes have all three colours."
+   }
+  }
+ ]
+}

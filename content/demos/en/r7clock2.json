@@ -1,0 +1,36 @@
+{
+ "kind": "r7clock2",
+ "items": [
+  {
+   "title": "Time in a mirror",
+   "goal": "Mirror time = 11:60 − real time",
+   "demo": {
+    "title": "3:40 in a mirror",
+    "q": "A clock shows 3:40. What time does its mirror image show?",
+    "opts": {
+     "A": "8:20",
+     "B": "9:20",
+     "C": "8:40",
+     "D": "9:40"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Subtract",
+      "board": [
+       "11:60 − 3:40 = 8:20"
+      ],
+      "again": "In a mirror the 12 to 6 line stays and left and right swap. So the two times add to 12 hours."
+     },
+     {
+      "h": "Step 2: Check",
+      "board": [
+       "3:40 + 8:20 = 12:00 ✓"
+      ]
+     }
+    ],
+    "answer": "So the right answer is A, 8:20.",
+    "tip": "A clock gaining 2 minutes an hour is 14 minutes ahead after 7 hours."
+   }
+  }
+ ]
+}

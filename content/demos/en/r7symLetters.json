@@ -1,0 +1,36 @@
+{
+ "kind": "r7symLetters",
+ "items": [
+  {
+   "title": "Same in a mirror",
+   "goal": "Can each letter be split into equal halves by a standing line",
+   "demo": {
+    "title": "Which word",
+    "q": "A standing mirror is on the right of the word. Which word looks the same in it?",
+    "opts": {
+     "A": "DAD",
+     "B": "MOM",
+     "C": "BOB",
+     "D": "NUN"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Letters",
+      "board": [
+       "symmetric ✓",
+       "not symmetric ✗"
+      ],
+      "again": "A standing mirror swaps left and right. Letters with matching halves look the same, and the word is read backwards too."
+     },
+     {
+      "h": "Step 2: Word",
+      "board": [
+       "MOM: symmetric letters and the same backwards ✓"
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, MOM."
+   }
+  }
+ ]
+}

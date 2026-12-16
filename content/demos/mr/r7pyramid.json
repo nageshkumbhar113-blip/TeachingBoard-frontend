@@ -1,0 +1,31 @@
+{
+ "kind": "r7pyramid",
+ "items": [
+  {
+   "title": "मनोरा",
+   "goal": "प्रत्येक ओळीत काय वाढते ते पाहा",
+   "demo": {
+    "title": "चौथी ओळ",
+    "q": "मनोरा: A; B ★; C ★ ★; चौथी ओळ कोणती?",
+    "opts": {
+     "A": "D ★ ★",
+     "B": "D ★ ★ ★",
+     "C": "E ★ ★ ★",
+     "D": "★ ★ ★ D"
+    },
+    "steps": [
+     {
+      "h": "पायरी 1: निरीक्षण",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 150\" width=\"240\" height=\"150\"><text x=\"112\" y=\"24\" font-size=\"16\" font-weight=\"700\" fill=\"#e8590c\">A</text><text x=\"92\" y=\"56\" font-size=\"16\" font-weight=\"700\" fill=\"#1c7ed6\">B ★</text><text x=\"72\" y=\"88\" font-size=\"16\" font-weight=\"700\" fill=\"#2b8a3e\">C ★ ★</text><text x=\"52\" y=\"120\" font-size=\"16\" font-weight=\"700\" fill=\"#ae3ec9\">? ? ? ?</text></svg>",
+      "board": [
+       "अक्षर: A, B, C → D",
+       "चांदण्या: 0, 1, 2 → 3"
+      ],
+      "again": "दोन गोष्टी वेगळ्या पाहा: ओळीतील अक्षर आणि चांदण्यांची संख्या. अक्षर नेहमी सुरुवातीला."
+     }
+    ],
+    "answer": "म्हणून बरोबर उत्तर B, D ★ ★ ★."
+   }
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "kind": "r7arrive",
+ "items": [
+  {
+   "title": "Arrival time",
+   "goal": "Time = distance ÷ speed",
+   "demo": {
+    "title": "When the bus arrives",
+    "q": "A bus left at 8:00 in the morning and went 225 km at 50 km an hour. When did it arrive?",
+    "opts": {
+     "A": "12:00",
+     "B": "12:15",
+     "C": "12:30",
+     "D": "1:30"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Journey time",
+      "board": [
+       "225 ÷ 50 = 4.5 hours = 4 h 30 min"
+      ],
+      "again": "0.5 hour is half an hour, 30 minutes, not 50."
+     },
+     {
+      "h": "Step 2: Add",
+      "board": [
+       "8:00 + 4:30 = 12:30"
+      ]
+     }
+    ],
+    "answer": "So the right answer is C, 12:30.",
+    "tip": "A train passing a pole covers only its own length."
+   }
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "kind": "r7triQuad",
+ "items": [
+  {
+   "title": "Counting triangles and quadrilaterals",
+   "goal": "Small ones, then joined ones, then the big one",
+   "demo": {
+    "title": "How many triangles",
+    "q": "A big triangle has a line from the top to the base and a line across the middle. How many triangles?",
+    "opts": {
+     "A": "3",
+     "B": "5",
+     "C": "6",
+     "D": "4"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Top part",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 190\" width=\"240\" height=\"190\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\"><polygon points=\"120,10 10,180 230,180\"/><line x1=\"120\" y1=\"10\" x2=\"120\" y2=\"180\"/><line x1=\"65\" y1=\"95\" x2=\"175\" y2=\"95\"/></g></svg>",
+      "board": [
+       "2 small at the top + both together 1 = 3"
+      ]
+     },
+     {
+      "h": "Step 2: Full height",
+      "board": [
+       "left half, right half, whole = 3",
+       "total = 6"
+      ],
+      "again": "The lower pieces are four-sided, not triangles. But do count the big half triangles that reach the base."
+     }
+    ],
+    "answer": "So the right answer is C, 6.",
+    "tip": "Quadrilaterals: 2 lower + both together 1 = 3."
+   }
+  }
+ ]
+}

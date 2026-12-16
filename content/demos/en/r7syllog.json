@@ -1,0 +1,34 @@
+{
+ "kind": "r7syllog",
+ "items": [
+  {
+   "title": "Statements and conclusions",
+   "goal": "Draw circles and take only what is certain",
+   "demo": {
+    "title": "Which conclusion",
+    "q": "Statements: All pens are books. Some books are bags. Conclusions: I) Some pens are bags. II) Some books are pens.",
+    "opts": {
+     "A": "only I",
+     "B": "only II",
+     "C": "both",
+     "D": "neither"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Diagram",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 170\" width=\"300\" height=\"170\"><ellipse cx=\"150\" cy=\"85\" rx=\"140\" ry=\"78\" fill=\"#2b8a3e\" fill-opacity=\"0.12\" stroke=\"#2b8a3e\" stroke-width=\"2.5\"/><circle cx=\"95\" cy=\"90\" r=\"45\" fill=\"#1c7ed6\" fill-opacity=\"0.2\" stroke=\"#1c7ed6\" stroke-width=\"2.5\"/><circle cx=\"215\" cy=\"85\" r=\"45\" fill=\"#e8590c\" fill-opacity=\"0.2\" stroke=\"#e8590c\" stroke-width=\"2.5\"/><text x=\"78\" y=\"95\" font-size=\"14\" font-weight=\"700\" fill=\"#1c7ed6\">pens</text><text x=\"130\" y=\"30\" font-size=\"14\" font-weight=\"700\" fill=\"#2b8a3e\">books</text><text x=\"196\" y=\"90\" font-size=\"14\" font-weight=\"700\" fill=\"#e8590c\">bags</text></svg>",
+      "again": "The pens circle sits inside books. Bags touch books but need not touch pens."
+     },
+     {
+      "h": "Step 2: Check",
+      "board": [
+       "I: pens and bags may be apart ✗",
+       "II: all pens are books → some books are pens ✓"
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, only II."
+   }
+  }
+ ]
+}

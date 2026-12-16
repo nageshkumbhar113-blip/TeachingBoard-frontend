@@ -1,0 +1,39 @@
+{
+ "kind": "r7score",
+ "items": [
+  {
+   "title": "Marks: right and wrong",
+   "goal": "Take all right, then see what each wrong one costs",
+   "demo": {
+    "title": "How many right",
+    "q": "25 questions, 4 marks for right, minus 1 for wrong. All were tried and the score is 60. How many were right?",
+    "opts": {
+     "A": "17",
+     "B": "15",
+     "C": "8",
+     "D": "20"
+    },
+    "steps": [
+     {
+      "h": "Step 1: If all were right",
+      "board": [
+       "25 × 4 = 100",
+       "100 − 60 = 40 marks short"
+      ]
+     },
+     {
+      "h": "Step 2: Cost of one wrong",
+      "board": [
+       "4 + 1 = 5 marks",
+       "40 ÷ 5 = 8 wrong",
+       "25 − 8 = 17 right"
+      ],
+      "again": "One wrong answer loses the 4 and also takes 1, a swing of 5."
+     }
+    ],
+    "answer": "So the right answer is A, 17.",
+    "trap": "8 is the number wrong."
+   }
+  }
+ ]
+}

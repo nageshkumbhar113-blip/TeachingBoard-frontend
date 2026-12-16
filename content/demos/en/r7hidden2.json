@@ -1,0 +1,30 @@
+{
+ "kind": "r7hidden2",
+ "items": [
+  {
+   "title": "Hidden figure",
+   "goal": "Trace the small figure along the big one's lines",
+   "demo": {
+    "title": "Which is hidden",
+    "q": "In a square with both diagonals drawn, which figure is hidden?",
+    "opts": {
+     "A": "circle",
+     "B": "pentagon",
+     "C": "right triangle",
+     "D": "hexagon"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Look at the lines",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 170 170\" width=\"170\" height=\"170\"><rect x=\"10\" y=\"10\" width=\"150\" height=\"150\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\"/><line x1=\"10\" y1=\"10\" x2=\"160\" y2=\"160\" stroke=\"currentColor\" stroke-width=\"2.5\"/><line x1=\"160\" y1=\"10\" x2=\"10\" y2=\"160\" stroke=\"currentColor\" stroke-width=\"2.5\"/><polygon points=\"10,160 160,160 85,85\" fill=\"#e8590c\" fill-opacity=\"0.35\"/></svg>",
+      "board": [
+       "bottom side + two half diagonals = right triangle"
+      ],
+      "again": "The diagonals of a square meet at right angles, so the shaded triangle has a 90 degree top."
+     }
+    ],
+    "answer": "So the right answer is C."
+   }
+  }
+ ]
+}

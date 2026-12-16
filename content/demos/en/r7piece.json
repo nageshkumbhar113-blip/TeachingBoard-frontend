@@ -1,0 +1,31 @@
+{
+ "kind": "r7piece",
+ "items": [
+  {
+   "title": "The missing piece",
+   "goal": "Count the empty squares and see the shape",
+   "demo": {
+    "title": "Which piece",
+    "q": "A piece is missing from a 4 by 4 square. Which piece completes it?",
+    "opts": {
+     "A": "a 2-square piece",
+     "B": "a 3-square L piece",
+     "C": "a straight 3-square strip",
+     "D": "a 4-square L"
+    },
+    "steps": [
+     {
+      "h": "Step 1: The empty space",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 152 152\" width=\"152\" height=\"152\"><rect x=\"4\" y=\"4\" width=\"36\" height=\"36\" fill=\"#d0ebff\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-dasharray=\"\"/><rect x=\"40\" y=\"4\" width=\"36\" height=\"36\" fill=\"#d0ebff\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-dasharray=\"\"/><rect x=\"76\" y=\"4\" width=\"36\" height=\"36\" fill=\"#d0ebff\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-dasharray=\"\"/><rect x=\"112\" y=\"4\" width=\"36\" height=\"36\" fill=\"#d0ebff\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-dasharray=\"\"/><rect x=\"4\" y=\"40\" width=\"36\" height=\"36\" fill=\"#d0ebff\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-dasharray=\"\"/><rect x=\"40\" y=\"40\" width=\"36\" height=\"36\" fill=\"#d0ebff\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-dasharray=\"\"/><rect x=\"76\" y=\"40\" width=\"36\" height=\"36\" fill=\"#d0ebff\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-dasharray=\"\"/><rect x=\"112\" y=\"40\" width=\"36\" height=\"36\" fill=\"#d0ebff\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-dasharray=\"\"/><rect x=\"4\" y=\"76\" width=\"36\" height=\"36\" fill=\"#d0ebff\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-dasharray=\"\"/><rect x=\"40\" y=\"76\" width=\"36\" height=\"36\" fill=\"#d0ebff\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-dasharray=\"\"/><rect x=\"76\" y=\"76\" width=\"36\" height=\"36\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><rect x=\"112\" y=\"76\" width=\"36\" height=\"36\" fill=\"#d0ebff\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-dasharray=\"\"/><rect x=\"4\" y=\"112\" width=\"36\" height=\"36\" fill=\"#d0ebff\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-dasharray=\"\"/><rect x=\"40\" y=\"112\" width=\"36\" height=\"36\" fill=\"#d0ebff\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-dasharray=\"\"/><rect x=\"76\" y=\"112\" width=\"36\" height=\"36\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><rect x=\"112\" y=\"112\" width=\"36\" height=\"36\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/></svg>",
+      "board": [
+       "empty squares = 3",
+       "shape: L"
+      ],
+      "again": "The piece needs as many squares and the same shape; turning it is allowed."
+     }
+    ],
+    "answer": "So the right answer is B."
+   }
+  }
+ ]
+}

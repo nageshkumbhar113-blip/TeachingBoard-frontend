@@ -1,0 +1,37 @@
+{
+ "kind": "r7legs",
+ "items": [
+  {
+   "title": "Heads and legs",
+   "goal": "Give everyone 2 legs first",
+   "demo": {
+    "title": "How many cows",
+    "q": "Hens and cows have 30 heads and 84 legs. How many cows?",
+    "opts": {
+     "A": "18",
+     "B": "12",
+     "C": "15",
+     "D": "10"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Pretend all are hens",
+      "board": [
+       "30 × 2 = 60 legs",
+       "84 − 60 = 24 extra"
+      ]
+     },
+     {
+      "h": "Step 2: Cows",
+      "board": [
+       "24 ÷ 2 = 12 cows"
+      ],
+      "again": "Each cow has 2 legs more than a hen. 24 extra legs means 12 cows."
+     }
+    ],
+    "answer": "So the right answer is B, 12.",
+    "tip": "If legs are 24 more than twice the heads, it is straight 24 ÷ 2."
+   }
+  }
+ ]
+}

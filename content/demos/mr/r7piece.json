@@ -1,0 +1,31 @@
+{
+ "kind": "r7piece",
+ "items": [
+  {
+   "title": "हरवलेला तुकडा",
+   "goal": "रिकाम्या जागेचे चौकोन मोजा आणि आकार पाहा",
+   "demo": {
+    "title": "कोणता तुकडा",
+    "q": "4 × 4 चौरसातून एक तुकडा काढला आहे. कोणता तुकडा बसवला तर चौरस पूर्ण होईल?",
+    "opts": {
+     "A": "2 चौकोनांचा तुकडा",
+     "B": "3 चौकोनांचा L तुकडा",
+     "C": "3 चौकोनांची सरळ पट्टी",
+     "D": "4 चौकोनांचा L"
+    },
+    "steps": [
+     {
+      "h": "पायरी 1: रिकामी जागा",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 152 152\" width=\"152\" height=\"152\"><rect x=\"4\" y=\"4\" width=\"36\" height=\"36\" fill=\"#d0ebff\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-dasharray=\"\"/><rect x=\"40\" y=\"4\" width=\"36\" height=\"36\" fill=\"#d0ebff\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-dasharray=\"\"/><rect x=\"76\" y=\"4\" width=\"36\" height=\"36\" fill=\"#d0ebff\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-dasharray=\"\"/><rect x=\"112\" y=\"4\" width=\"36\" height=\"36\" fill=\"#d0ebff\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-dasharray=\"\"/><rect x=\"4\" y=\"40\" width=\"36\" height=\"36\" fill=\"#d0ebff\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-dasharray=\"\"/><rect x=\"40\" y=\"40\" width=\"36\" height=\"36\" fill=\"#d0ebff\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-dasharray=\"\"/><rect x=\"76\" y=\"40\" width=\"36\" height=\"36\" fill=\"#d0ebff\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-dasharray=\"\"/><rect x=\"112\" y=\"40\" width=\"36\" height=\"36\" fill=\"#d0ebff\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-dasharray=\"\"/><rect x=\"4\" y=\"76\" width=\"36\" height=\"36\" fill=\"#d0ebff\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-dasharray=\"\"/><rect x=\"40\" y=\"76\" width=\"36\" height=\"36\" fill=\"#d0ebff\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-dasharray=\"\"/><rect x=\"76\" y=\"76\" width=\"36\" height=\"36\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><rect x=\"112\" y=\"76\" width=\"36\" height=\"36\" fill=\"#d0ebff\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-dasharray=\"\"/><rect x=\"4\" y=\"112\" width=\"36\" height=\"36\" fill=\"#d0ebff\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-dasharray=\"\"/><rect x=\"40\" y=\"112\" width=\"36\" height=\"36\" fill=\"#d0ebff\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-dasharray=\"\"/><rect x=\"76\" y=\"112\" width=\"36\" height=\"36\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><rect x=\"112\" y=\"112\" width=\"36\" height=\"36\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/></svg>",
+      "board": [
+       "रिकामे चौकोन = 3",
+       "आकार: L"
+      ],
+      "again": "तुकड्यात चौकोन तितकेच हवेत आणि आकारही तोच, फिरवला तरी चालेल."
+     }
+    ],
+    "answer": "म्हणून बरोबर उत्तर B."
+   }
+  }
+ ]
+}

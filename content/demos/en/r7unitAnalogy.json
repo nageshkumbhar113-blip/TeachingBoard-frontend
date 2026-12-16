@@ -1,0 +1,35 @@
+{
+ "kind": "r7unitAnalogy",
+ "items": [
+  {
+   "title": "Quantity and unit",
+   "goal": "Say the first pair's link in words",
+   "demo": {
+    "title": "Unit of energy",
+    "q": "force : newton :: energy : ?",
+    "opts": {
+     "A": "watt",
+     "B": "joule",
+     "C": "pascal",
+     "D": "metre"
+    },
+    "steps": [
+     {
+      "h": "Step 1: The link",
+      "board": [
+       "force is measured in newtons"
+      ],
+      "again": "A quantity and its unit. Watt is for power, pascal for pressure."
+     },
+     {
+      "h": "Step 2: Apply",
+      "board": [
+       "energy → joule"
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, joule."
+   }
+  }
+ ]
+}

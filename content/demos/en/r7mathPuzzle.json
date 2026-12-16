@@ -1,0 +1,36 @@
+{
+ "kind": "r7mathPuzzle",
+ "items": [
+  {
+   "title": "Maths puzzles",
+   "goal": "Try it with a small number to see the rule",
+   "demo": {
+    "title": "Handshakes",
+    "q": "8 people each shake hands once with every other. How many handshakes?",
+    "opts": {
+     "A": "56",
+     "B": "28",
+     "C": "64",
+     "D": "16"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Small case",
+      "board": [
+       "3 people: 3 handshakes = 3 × 2 ÷ 2"
+      ]
+     },
+     {
+      "h": "Step 2: 8 people",
+      "board": [
+       "8 × 7 ÷ 2 = 28"
+      ],
+      "again": "Each person shakes 7 hands, but A with B and B with A is one handshake, so halve it."
+     }
+    ],
+    "answer": "So the right answer is B, 28.",
+    "tip": "Two subjects: total − (fail1 + fail2 − both) = passed both. 80 − (15 + 11 − 7) = 61."
+   }
+  }
+ ]
+}

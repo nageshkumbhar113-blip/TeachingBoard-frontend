@@ -1,0 +1,33 @@
+{
+ "kind": "r7foldOver",
+ "items": [
+  {
+   "title": "Folding see-through paper",
+   "goal": "The distance from the fold line stays the same",
+   "demo": {
+    "title": "After the fold",
+    "q": "See-through paper has a blue circle at top left and a green square at bottom right. It is folded on the red line, left over right. What shows on the right half?",
+    "opts": {
+     "A": "only the square",
+     "B": "circle at the top, square below",
+     "C": "circle below, square at the top",
+     "D": "only the circle"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Figure",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 130\" width=\"300\" height=\"130\"><rect x=\"10\" y=\"10\" width=\"280\" height=\"110\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"150\" y1=\"5\" x2=\"150\" y2=\"125\" stroke=\"#e03131\" stroke-width=\"2.5\" stroke-dasharray=\"7 5\"/><circle cx=\"80\" cy=\"35\" r=\"10\" fill=\"#1c7ed6\"/><rect x=\"200\" y=\"85\" width=\"22\" height=\"22\" fill=\"#2b8a3e\"/></svg>",
+      "again": "The fold is on a standing line, so top and bottom stay; only left and right flip. The paper is see-through, so both show."
+     },
+     {
+      "h": "Step 2: Answer",
+      "board": [
+       "the circle stays at the top, the square below"
+      ]
+     }
+    ],
+    "answer": "So the right answer is B."
+   }
+  }
+ ]
+}
