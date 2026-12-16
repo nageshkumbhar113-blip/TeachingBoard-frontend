@@ -1,0 +1,38 @@
+{
+ "kind": "m7triAngle",
+ "items": [
+  {
+   "title": "Angle bisectors of a triangle",
+   "goal": "∠QOR = 90° + ∠P/2",
+   "demo": {
+    "title": "Find ∠P",
+    "q": "In △PQR the bisectors of ∠Q and ∠R meet at O and ∠QOR = 125°. Find ∠P.",
+    "opts": {
+     "A": "70°",
+     "B": "55°",
+     "C": "35°",
+     "D": "60°"
+    },
+    "steps": [
+     {
+      "h": "Step 1: The small triangle",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 260 190\" width=\"260\" height=\"190\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\"><polygon points=\"130,15 20,170 240,170\"/></g><g stroke=\"#1c7ed6\" stroke-width=\"2\" stroke-dasharray=\"6 4\"><line x1=\"20\" y1=\"170\" x2=\"130\" y2=\"118\"/><line x1=\"240\" y1=\"170\" x2=\"130\" y2=\"118\"/></g><text x=\"124\" y=\"12\" font-size=\"16\" font-weight=\"700\" fill=\"currentColor\">P</text><text x=\"4\" y=\"184\" font-size=\"16\" font-weight=\"700\" fill=\"currentColor\">Q</text><text x=\"242\" y=\"184\" font-size=\"16\" font-weight=\"700\" fill=\"currentColor\">R</text><text x=\"124\" y=\"110\" font-size=\"16\" font-weight=\"700\" fill=\"#1c7ed6\">O</text><text x=\"104\" y=\"152\" font-size=\"16\" font-weight=\"700\" fill=\"#e8590c\">125°</text></svg>",
+      "board": [
+       "△QOR: ∠Q/2 + ∠R/2 = 180° − 125° = 55°",
+       "∠Q + ∠R = 110°"
+      ],
+      "again": "A bisector cuts an angle into two equal halves, so the small triangle has the half angles."
+     },
+     {
+      "h": "Step 2: The big triangle",
+      "board": [
+       "∠P = 180° − 110° = 70°"
+      ]
+     }
+    ],
+    "answer": "So the right answer is A, 70°.",
+    "tip": "Directly: ∠P = 2 × (125° − 90°) = 70°."
+   }
+  }
+ ]
+}

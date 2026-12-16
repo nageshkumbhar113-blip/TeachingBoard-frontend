@@ -45,7 +45,7 @@
     t = t.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹ᵐⁿᵀˣ⁺⁻]+/g, s => (s === '²' || s === '³' ? s : (M ? ' घात ' : ' to the power ') + [...s].map(c => (SUP.includes(c) ? SUP.indexOf(c) : SUPL[c])).join('') + ' '));
     t = t.replace(/(\d)\s*–\s*(\d)/g, M ? '$1 ते $2' : '$1 to $2').replace(/[₀-₉]/g, d => ' ' + '₀₁₂₃₄₅₆₇₈₉'.indexOf(d) + ' ').replace(/(\d)([A-Za-z])/g, '$1 $2');
     t = t.replace(/²/g, M ? ' चा वर्ग' : ' squared').replace(/³/g, M ? ' चा घन' : ' cubed').replace(/≠/g, M ? ' बरोबर नाही ' : ' is not ').replace(/±/g, M ? ' अधिक वजा ' : ' plus minus ')
-      .replace(/</g, M ? ' पेक्षा लहान ' : ' less than ').replace(/>/g, M ? ' पेक्षा मोठा ' : ' greater than ').replace(/□|_{2,}/g, M ? ' रिकामी जागा ' : ' blank ').replace(/△/g, M ? ' त्रिकोण ' : ' triangle ').replace(/★/g, M ? ' चांदणी ' : ' star ').replace(/✓/g, ' ').replace(/∑/g, M ? ' बेरीज ' : ' sum ')
+      .replace(/</g, M ? ' पेक्षा लहान ' : ' less than ').replace(/>/g, M ? ' पेक्षा मोठा ' : ' greater than ').replace(/□|_{2,}/g, M ? ' रिकामी जागा ' : ' blank ').replace(/∠/g, M ? ' कोन ' : ' angle ').replace(/⊥/g, M ? ' लंब ' : ' perpendicular to ').replace(/∥/g, M ? ' समांतर ' : ' parallel to ').replace(/△/g, M ? ' त्रिकोण ' : ' triangle ').replace(/★/g, M ? ' चांदणी ' : ' star ').replace(/✓/g, ' ').replace(/∑/g, M ? ' बेरीज ' : ' sum ')
       .replace(/\s\/\s|(?<=[^\d\s])\/(?=[^\d\s])/g, M ? ' किंवा ' : ' or ').replace(/[–—⇄⟂^]/g, ', ');
     t = t.replace(/[%÷×−+=₹°√π]/g, c => SYM[lang][c]).replace(/[·;]/g, '. ').replace(/[→←↔:]/g, ', ').replace(/(\d)-(?=\d)/g, M ? '$1 ते ' : '$1 to ').replace(/-(?=\d)/g, lang === 'mr' ? ' वजा ' : ' minus ');
     if (lang === 'mr') t = t.replace(/\d[\d,]*(\.\d+)?/g, mrNum);

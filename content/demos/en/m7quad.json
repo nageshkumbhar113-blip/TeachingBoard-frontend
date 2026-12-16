@@ -1,0 +1,32 @@
+{
+ "kind": "m7quad",
+ "items": [
+  {
+   "title": "Properties of quadrilaterals",
+   "goal": "Check three things about the diagonals: equal, bisect, perpendicular",
+   "demo": {
+    "title": "Which quadrilateral",
+    "q": "Which quadrilateral has equal diagonals that bisect each other at right angles?",
+    "opts": {
+     "A": "rhombus",
+     "B": "rectangle",
+     "C": "square",
+     "D": "trapezium"
+    },
+    "steps": [
+     {
+      "h": "Step 1: The table",
+      "board": [
+       "rectangle: equal ✓, bisect ✓, perpendicular ✗",
+       "rhombus: equal ✗, bisect ✓, perpendicular ✓",
+       "square: all three ✓"
+      ],
+      "again": "A square is both a rectangle and a rhombus, so it has the properties of both."
+     }
+    ],
+    "answer": "So the right answer is C, square.",
+    "tip": "Trapezium: only one pair of opposite sides parallel."
+   }
+  }
+ ]
+}

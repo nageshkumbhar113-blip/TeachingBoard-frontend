@@ -1,0 +1,35 @@
+{
+ "kind": "m7cyclic",
+ "items": [
+  {
+   "title": "चक्रीय चौकोन",
+   "goal": "संमुख कोनांची बेरीज 180°",
+   "demo": {
+    "title": "∠C किती",
+    "q": "चौकोन ABCD हा चक्रीय चौकोन आहे. ∠A = 75° असेल तर ∠C किती?",
+    "opts": {
+     "A": "75°",
+     "B": "105°",
+     "C": "115°",
+     "D": "285°"
+    },
+    "steps": [
+     {
+      "h": "पायरी 1: आकृती",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 220 210\" width=\"220\" height=\"210\"><circle cx=\"110\" cy=\"105\" r=\"90\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\"/><polygon points=\"30,64 160,30 190,146 60,180\" fill=\"none\" stroke=\"#1c7ed6\" stroke-width=\"2.5\"/><text x=\"12\" y=\"62\" font-size=\"16\" font-weight=\"700\" fill=\"#e8590c\">A</text><text x=\"162\" y=\"26\" font-size=\"16\" font-weight=\"700\" fill=\"#e8590c\">B</text><text x=\"192\" y=\"162\" font-size=\"16\" font-weight=\"700\" fill=\"#e8590c\">C</text><text x=\"46\" y=\"200\" font-size=\"16\" font-weight=\"700\" fill=\"#e8590c\">D</text><text x=\"40\" y=\"84\" font-size=\"16\" font-weight=\"700\" fill=\"#e8590c\">75°</text></svg>",
+      "again": "चारही शिरोबिंदू वर्तुळावर, म्हणून तो चक्रीय. A आणि C समोरासमोर आहेत."
+     },
+     {
+      "h": "पायरी 2: संमुख कोन",
+      "board": [
+       "∠A + ∠C = 180°",
+       "∠C = 180° − 75° = 105°"
+      ]
+     }
+    ],
+    "answer": "म्हणून बरोबर उत्तर B, 105°.",
+    "tip": "वर्तुळकंस: लघुकंस + विशालकंस = 360°."
+   }
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "kind": "m7squareCircle",
+ "items": [
+  {
+   "title": "Square inside a circle",
+   "goal": "Square's diagonal = circle's diameter",
+   "demo": {
+    "title": "Shaded part",
+    "q": "A square has all four corners on a circle of radius 7 cm. Find the area of the circle outside the square.",
+    "opts": {
+     "A": "56 sq cm",
+     "B": "98 sq cm",
+     "C": "154 sq cm",
+     "D": "42 sq cm"
+    },
+    "steps": [
+     {
+      "h": "Step 1: The square",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 200\" width=\"200\" height=\"200\"><circle cx=\"100\" cy=\"100\" r=\"85\" fill=\"#ffe8cc\" stroke=\"currentColor\" stroke-width=\"2.5\"/><polygon points=\"100,15 185,100 100,185 15,100\" fill=\"#ffffff\" fill-opacity=\"0.9\" stroke=\"#1c7ed6\" stroke-width=\"2.5\"/><line x1=\"15\" y1=\"100\" x2=\"185\" y2=\"100\" stroke=\"#1c7ed6\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/><text x=\"60\" y=\"95\" font-size=\"16\" font-weight=\"700\" fill=\"#1c7ed6\">7</text><text x=\"130\" y=\"95\" font-size=\"16\" font-weight=\"700\" fill=\"#1c7ed6\">7</text></svg>",
+      "board": [
+       "diagonal = 14",
+       "area = 14 × 14 ÷ 2 = 98"
+      ],
+      "again": "A square is also a rhombus, so area = product of diagonals ÷ 2. Both diagonals are 14."
+     },
+     {
+      "h": "Step 2: Subtract",
+      "board": [
+       "circle = 154",
+       "154 − 98 = 56"
+      ]
+     }
+    ],
+    "answer": "So the right answer is A, 56 sq cm."
+   }
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "kind": "m7lineStmt",
+ "items": [
+  {
+   "title": "Lines and triangles: statements",
+   "goal": "Draw a quick figure for each statement",
+   "demo": {
+    "title": "The true statement",
+    "q": "Which statement is true?",
+    "opts": {
+     "A": "through a point outside a line exactly one parallel can be drawn",
+     "B": "a triangle can have two right angles",
+     "C": "two sides of a triangle add to less than the third",
+     "D": "an exterior angle = all three interior angles"
+    },
+    "steps": [
+     {
+      "h": "Step 1: The false ones",
+      "board": [
+       "B: 90° + 90° = 180°, no room for a third ✗",
+       "C: two sides always add to more ✗",
+       "D: exterior angle = the two far interior angles ✗"
+      ],
+      "again": "Make a triangle with three sticks. If two together are shorter than the third, the ends never meet."
+     },
+     {
+      "h": "Step 2: What is left",
+      "board": [
+       "A ✓"
+      ]
+     }
+    ],
+    "answer": "So the right answer is A."
+   }
+  }
+ ]
+}

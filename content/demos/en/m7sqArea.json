@@ -1,0 +1,36 @@
+{
+ "kind": "m7sqArea",
+ "items": [
+  {
+   "title": "Rectangle: area and perimeter",
+   "goal": "Perimeter = 2(l + b), area = l × b",
+   "demo": {
+    "title": "Find the area",
+    "q": "A rectangle has perimeter 60 cm and length 18 cm. Find its area.",
+    "opts": {
+     "A": "216 sq cm",
+     "B": "1080 sq cm",
+     "C": "108 sq cm",
+     "D": "240 sq cm"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Breadth",
+      "board": [
+       "l + b = 60 ÷ 2 = 30",
+       "b = 30 − 18 = 12"
+      ],
+      "again": "The perimeter has the length twice and the breadth twice. Half of it is one length plus one breadth."
+     },
+     {
+      "h": "Step 2: Area",
+      "board": [
+       "18 × 12 = 216"
+      ]
+     }
+    ],
+    "answer": "So the right answer is A, 216 sq cm."
+   }
+  }
+ ]
+}

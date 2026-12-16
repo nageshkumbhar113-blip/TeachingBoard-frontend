@@ -1,0 +1,37 @@
+{
+ "kind": "m7solid",
+ "items": [
+  {
+   "title": "Melting into new solids",
+   "goal": "The volume stays the same",
+   "demo": {
+    "title": "How many cubes",
+    "q": "A 10 cm by 8 cm by 6 cm cuboid is melted into cubes of side 2 cm. How many cubes?",
+    "opts": {
+     "A": "60",
+     "B": "240",
+     "C": "30",
+     "D": "48"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Both volumes",
+      "board": [
+       "10 × 8 × 6 = 480",
+       "2 × 2 × 2 = 8"
+      ],
+      "again": "Melting keeps the same metal; only the shape changes. So divide the volumes."
+     },
+     {
+      "h": "Step 2: Divide",
+      "board": [
+       "480 ÷ 8 = 60"
+      ]
+     }
+    ],
+    "answer": "So the right answer is A, 60.",
+    "tip": "Cylinder = πr²h, cone = 1/3 πr²h, sphere = 4/3 πr³."
+   }
+  }
+ ]
+}

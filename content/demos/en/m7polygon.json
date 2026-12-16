@@ -1,0 +1,39 @@
+{
+ "kind": "m7polygon",
+ "items": [
+  {
+   "title": "Angles of a polygon",
+   "goal": "Sum of interior angles = (n − 2) × 180°",
+   "demo": {
+    "title": "Regular hexagon",
+    "q": "What is each interior angle of a regular hexagon?",
+    "opts": {
+     "A": "108°",
+     "B": "120°",
+     "C": "135°",
+     "D": "720°"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Cut into triangles",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 180\" width=\"200\" height=\"180\"><polygon points=\"175.0,90.0 137.5,155.0 62.5,155.0 25.0,90.0 62.5,25.0 137.5,25.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\"/><g stroke=\"#1c7ed6\" stroke-width=\"2\" stroke-dasharray=\"6 4\"><line x1=\"175\" y1=\"90\" x2=\"62.5\" y2=\"25\"/><line x1=\"175\" y1=\"90\" x2=\"25\" y2=\"90\"/><line x1=\"175\" y1=\"90\" x2=\"62.5\" y2=\"155\"/></g><text x=\"80\" y=\"60\" font-size=\"16\" font-weight=\"700\" fill=\"#1c7ed6\">1</text><text x=\"80\" y=\"85\" font-size=\"16\" font-weight=\"700\" fill=\"#1c7ed6\">2</text><text x=\"80\" y=\"118\" font-size=\"16\" font-weight=\"700\" fill=\"#1c7ed6\">3</text><text x=\"80\" y=\"145\" font-size=\"16\" font-weight=\"700\" fill=\"#1c7ed6\">4</text></svg>",
+      "board": [
+       "6 sides → 4 triangles",
+       "4 × 180° = 720°"
+      ],
+      "again": "Diagonals from one corner make 6 − 2 = 4 triangles, each with 180°."
+     },
+     {
+      "h": "Step 2: One angle",
+      "board": [
+       "720° ÷ 6 = 120°"
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, 120°.",
+    "trap": "720° is the sum, not one angle.",
+    "tip": "Exterior angles always add to 360°, so one is 60° and the interior is 180° − 60°."
+   }
+  }
+ ]
+}

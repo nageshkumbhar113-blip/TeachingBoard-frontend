@@ -1,0 +1,31 @@
+{
+ "kind": "m7graph",
+ "items": [
+  {
+   "title": "Double bar graph",
+   "goal": "Know which colour is which, then read",
+   "demo": {
+    "title": "Total girls",
+    "q": "The double bar graph shows boys (blue) and girls (orange) in classes 5, 6, 7. How many girls in all three?",
+    "opts": {
+     "A": "85",
+     "B": "95",
+     "C": "180",
+     "D": "90"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Read the orange bars",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 194\" width=\"300\" height=\"194\"><line x1=\"30\" y1=\"170\" x2=\"290\" y2=\"170\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"30\" y1=\"10\" x2=\"30\" y2=\"170\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"4\" y=\"138\" font-size=\"12\" fill=\"currentColor\">10</text><line x1=\"30\" y1=\"134\" x2=\"290\" y2=\"134\" stroke=\"currentColor\" stroke-opacity=\"0.15\"/><text x=\"4\" y=\"102\" font-size=\"12\" fill=\"currentColor\">20</text><line x1=\"30\" y1=\"98\" x2=\"290\" y2=\"98\" stroke=\"currentColor\" stroke-opacity=\"0.15\"/><text x=\"4\" y=\"66\" font-size=\"12\" fill=\"currentColor\">30</text><line x1=\"30\" y1=\"62\" x2=\"290\" y2=\"62\" stroke=\"currentColor\" stroke-opacity=\"0.15\"/><text x=\"4\" y=\"30\" font-size=\"12\" fill=\"currentColor\">40</text><line x1=\"30\" y1=\"26\" x2=\"290\" y2=\"26\" stroke=\"currentColor\" stroke-opacity=\"0.15\"/><rect x=\"55\" y=\"62\" width=\"24\" height=\"108\" fill=\"#1c7ed6\"/><rect x=\"81\" y=\"80\" width=\"24\" height=\"90\" fill=\"#e8590c\"/><text x=\"69\" y=\"188\" font-size=\"13\" fill=\"currentColor\">5</text><rect x=\"135\" y=\"44\" width=\"24\" height=\"126\" fill=\"#1c7ed6\"/><rect x=\"161\" y=\"26\" width=\"24\" height=\"144\" fill=\"#e8590c\"/><text x=\"149\" y=\"188\" font-size=\"13\" fill=\"currentColor\">6</text><rect x=\"215\" y=\"98\" width=\"24\" height=\"72\" fill=\"#1c7ed6\"/><rect x=\"241\" y=\"62\" width=\"24\" height=\"108\" fill=\"#e8590c\"/><text x=\"229\" y=\"188\" font-size=\"13\" fill=\"currentColor\">7</text></svg>",
+      "board": [
+       "25 + 40 + 30 = 95"
+      ],
+      "again": "Read each bar top straight across to the scale on the left."
+     }
+    ],
+    "answer": "So the right answer is B, 95.",
+    "trap": "180 is boys and girls together."
+   }
+  }
+ ]
+}

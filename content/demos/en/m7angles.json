@@ -1,0 +1,38 @@
+{
+ "kind": "m7angles",
+ "items": [
+  {
+   "title": "Complementary and supplementary angles",
+   "goal": "Complementary: sum 90°; supplementary: sum 180°",
+   "demo": {
+    "title": "Find the angle",
+    "q": "The supplement of the complement of an angle is 150°. Find the angle.",
+    "opts": {
+     "A": "30°",
+     "B": "60°",
+     "C": "120°",
+     "D": "90°"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Call it x",
+      "board": [
+       "complement = 90° − x",
+       "its supplement = 180° − (90° − x) = 90° + x"
+      ],
+      "again": "Unwrap from inside: first the complement, then its supplement."
+     },
+     {
+      "h": "Step 2: Equation",
+      "board": [
+       "90° + x = 150°",
+       "x = 60°"
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, 60°.",
+    "tip": "The supplement of the complement is always 90° plus the angle."
+   }
+  }
+ ]
+}

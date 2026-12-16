@@ -1,0 +1,36 @@
+{
+ "kind": "m7midSquare",
+ "items": [
+  {
+   "title": "Square from the midpoints",
+   "goal": "Inner square = half the outer",
+   "demo": {
+    "title": "The outer square",
+    "q": "The square made by joining the midpoints of a square has area 72 sq cm. Find the area of the big square.",
+    "opts": {
+     "A": "144 sq cm",
+     "B": "36 sq cm",
+     "C": "288 sq cm",
+     "D": "72 sq cm"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Fold and see",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 200\" width=\"200\" height=\"200\"><rect x=\"20\" y=\"20\" width=\"160\" height=\"160\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\"/><polygon points=\"100,20 180,100 100,180 20,100\" fill=\"#ffe8cc\" stroke=\"#e8590c\" stroke-width=\"2.5\"/><g stroke=\"#1c7ed6\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"><line x1=\"100\" y1=\"20\" x2=\"100\" y2=\"180\"/><line x1=\"20\" y1=\"100\" x2=\"180\" y2=\"100\"/></g></svg>",
+      "board": [
+       "8 small triangles, 4 inside"
+      ],
+      "again": "With the middle lines the big square splits into 8 equal triangles. The inner square holds 4 of them, so half."
+     },
+     {
+      "h": "Step 2: Double",
+      "board": [
+       "72 × 2 = 144"
+      ]
+     }
+    ],
+    "answer": "So the right answer is A, 144 sq cm."
+   }
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "kind": "m7pyth",
+ "items": [
+  {
+   "title": "पायथागोरसचे प्रमेय",
+   "goal": "कर्ण² = बाजू² + बाजू²",
+   "demo": {
+    "title": "लंबाची लांबी",
+    "q": "△PQR मध्ये ∠Q = 90°, PQ = 6 सेमी, QR = 8 सेमी आणि QM ⊥ PR. QM किती?",
+    "opts": {
+     "A": "4.8 सेमी",
+     "B": "5 सेमी",
+     "C": "7 सेमी",
+     "D": "2.4 सेमी"
+    },
+    "steps": [
+     {
+      "h": "पायरी 1: कर्ण",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 190\" width=\"240\" height=\"190\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\"><polygon points=\"20,170 20,20 220,170\"/></g><line x1=\"20\" y1=\"170\" x2=\"92\" y2=\"74\" stroke=\"#1c7ed6\" stroke-width=\"2\" stroke-dasharray=\"6 4\"/><rect x=\"20\" y=\"155\" width=\"15\" height=\"15\" fill=\"none\" stroke=\"currentColor\"/><text x=\"4\" y=\"18\" font-size=\"16\" font-weight=\"700\" fill=\"currentColor\">P</text><text x=\"4\" y=\"186\" font-size=\"16\" font-weight=\"700\" fill=\"currentColor\">Q</text><text x=\"222\" y=\"186\" font-size=\"16\" font-weight=\"700\" fill=\"currentColor\">R</text><text x=\"94\" y=\"70\" font-size=\"16\" font-weight=\"700\" fill=\"#1c7ed6\">M</text><text x=\"0\" y=\"100\" font-size=\"16\" font-weight=\"700\" fill=\"#e8590c\">6</text><text x=\"110\" y=\"188\" font-size=\"16\" font-weight=\"700\" fill=\"#e8590c\">8</text></svg>",
+      "board": [
+       "PR² = 6² + 8² = 36 + 64 = 100",
+       "PR = 10"
+      ]
+     },
+     {
+      "h": "पायरी 2: क्षेत्रफळ दोन प्रकारे",
+      "board": [
+       "1/2 × 6 × 8 = 1/2 × 10 × QM",
+       "QM = 48 ÷ 10 = 4.8"
+      ],
+      "again": "एकाच त्रिकोणाचे क्षेत्रफळ: एकदा PQ आणि QR घेऊन, एकदा PR पाया आणि QM उंची घेऊन. दोन्ही सारखेच."
+     }
+    ],
+    "answer": "म्हणून बरोबर उत्तर A, 4.8 सेमी.",
+    "tip": "लंब = दोन बाजूंचा गुणाकार ÷ कर्ण. 3, 4, 5 आणि 5, 12, 13 या त्रिकुटांची आठवण ठेवा."
+   }
+  }
+ ]
+}

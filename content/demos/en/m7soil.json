@@ -1,0 +1,37 @@
+{
+ "kind": "m7soil",
+ "items": [
+  {
+   "title": "Spreading the earth from a pit",
+   "goal": "Pit volume = spread layer volume",
+   "demo": {
+    "title": "Thickness of the layer",
+    "q": "Earth from a 10 m by 8 m by 3 m pit is spread evenly over a 40 m by 30 m field. How thick is the layer?",
+    "opts": {
+     "A": "20 cm",
+     "B": "2 cm",
+     "C": "25 cm",
+     "D": "0.2 cm"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Volume of earth",
+      "board": [
+       "10 × 8 × 3 = 240 cubic m"
+      ]
+     },
+     {
+      "h": "Step 2: Thickness",
+      "board": [
+       "40 × 30 × h = 240",
+       "h = 240 ÷ 1200 = 0.2 m = 20 cm"
+      ],
+      "again": "The earth is the same; it just became a thin wide layer instead of a deep pit."
+     }
+    ],
+    "answer": "So the right answer is A, 20 cm.",
+    "trap": "0.2 is in metres; in cm it is 20."
+   }
+  }
+ ]
+}

@@ -28,7 +28,7 @@
   const UNITS_MR = [['चौ\\.?\\s*से\\.?\\s*मी\\.?', 'चौरस सेंटीमीटर'], ['चौ\\.?\\s*मी\\.?', 'चौरस मीटर'], ['से\\.?\\s*मी\\.?', 'सेंटीमीटर'], ['मि\\.?\\s*मी\\.?', 'मिलिमीटर'], ['कि\\.?\\s*मी\\.?', 'किलोमीटर'], ['कि\\.?\\s*ग्रॅ\\.?(?:म)?', 'किलोग्रॅम'], ['मि\\.?\\s*ली\\.?', 'मिलिलीटर'], ['ग्रॅ\\.?', 'ग्रॅम'], ['ली\\.?', 'लीटर'], ['लि\\.?', 'लीटर'], ['मी\\.?', 'मीटर'], ['मि\\.?', 'मिनिटे']];
   const UNITS_EN = [['sq\\.?\\s*cm', 'square centimetres'], ['sq\\.?\\s*m', 'square metres'], ['cm', 'centimetres'], ['mm', 'millimetres'], ['km', 'kilometres'], ['kg', 'kilograms'], ['ml', 'millilitres'], ['m', 'metres'], ['g', 'grams']];
   function speech(text, en) {
-    let t = String(text || '').replace(/△/g, en ? ' triangle ' : ' त्रिकोण ').replace(/★/g, en ? ' star ' : ' चांदणी ').replace(/✓/g, ' ').replace(/\*\*/g, '').replace(/\$+/g, '').replace(/→/g, en ? ', then ' : ', मग ').replace(/NKs\s*Edu/gi, en ? 'N K S Education' : 'एन के एस एज्युकेशन');
+    let t = String(text || '').replace(/△/g, en ? ' triangle ' : ' त्रिकोण ').replace(/∠/g, en ? ' angle ' : ' कोन ').replace(/⊥/g, en ? ' perpendicular to ' : ' लंब ').replace(/∥/g, en ? ' parallel to ' : ' समांतर ').replace(/★/g, en ? ' star ' : ' चांदणी ').replace(/✓/g, ' ').replace(/\*\*/g, '').replace(/\$+/g, '').replace(/→/g, en ? ', then ' : ', मग ').replace(/NKs\s*Edu/gi, en ? 'N K S Education' : 'एन के एस एज्युकेशन');
     for (const [a, b] of en ? UNITS_EN : UNITS_MR) t = t.replace(new RegExp(`(\\d)\\s*${a}(?![\\u0900-\\u097FA-Za-z])`, 'g'), `$1 ${b}`);
     t = t.replace(/(\d+)\s+(\d+)\s*\/\s*(\d+)/g, en ? '$1 and $2/$3' : '$1 पूर्णांक $2/$3');
     if (!en) t = t.replace(/(^|[^A-Za-z])([A-D])(?![A-Za-z])/g, (m, p, k) => p + { A: 'ए', B: 'बी', C: 'सी', D: 'डी' }[k]);

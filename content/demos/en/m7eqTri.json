@@ -1,0 +1,39 @@
+{
+ "kind": "m7eqTri",
+ "items": [
+  {
+   "title": "Rhombus",
+   "goal": "The diagonals bisect at right angles",
+   "demo": {
+    "title": "Perimeter",
+    "q": "A rhombus has diagonals 10 cm and 24 cm. Find its perimeter.",
+    "opts": {
+     "A": "52 cm",
+     "B": "34 cm",
+     "C": "68 cm",
+     "D": "48 cm"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Half diagonals",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 160\" width=\"240\" height=\"160\"><polygon points=\"120,10 230,80 120,150 10,80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\"/><g stroke=\"#1c7ed6\" stroke-width=\"2\" stroke-dasharray=\"6 4\"><line x1=\"10\" y1=\"80\" x2=\"230\" y2=\"80\"/><line x1=\"120\" y1=\"10\" x2=\"120\" y2=\"150\"/></g><text x=\"150\" y=\"75\" font-size=\"16\" font-weight=\"700\" fill=\"#1c7ed6\">12</text><text x=\"124\" y=\"40\" font-size=\"16\" font-weight=\"700\" fill=\"#1c7ed6\">5</text><text x=\"170\" y=\"40\" font-size=\"16\" font-weight=\"700\" fill=\"#e8590c\">13</text></svg>",
+      "board": [
+       "10 ÷ 2 = 5, 24 ÷ 2 = 12"
+      ],
+      "again": "The diagonals meet at the middle at right angles, making 4 right triangles."
+     },
+     {
+      "h": "Step 2: Side",
+      "board": [
+       "side² = 5² + 12² = 169",
+       "side = 13",
+       "perimeter = 4 × 13 = 52"
+      ]
+     }
+    ],
+    "answer": "So the right answer is A, 52 cm.",
+    "tip": "Area = product of diagonals ÷ 2 = 120. Equilateral triangle area = √3/4 × side²."
+   }
+  }
+ ]
+}

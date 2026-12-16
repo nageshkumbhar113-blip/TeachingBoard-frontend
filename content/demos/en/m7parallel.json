@@ -1,0 +1,35 @@
+{
+ "kind": "m7parallel",
+ "items": [
+  {
+   "title": "Parallel lines and a transversal",
+   "goal": "Interior angles on the same side add to 180°",
+   "demo": {
+    "title": "Find ∠a",
+    "q": "In the figure l ∥ m with a transversal. The top angle is 65°. Find ∠a.",
+    "opts": {
+     "A": "65°",
+     "B": "115°",
+     "C": "125°",
+     "D": "25°"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Look at the figure",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 180\" width=\"300\" height=\"180\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\"><line x1=\"10\" y1=\"50\" x2=\"290\" y2=\"50\"/><line x1=\"10\" y1=\"130\" x2=\"290\" y2=\"130\"/><line x1=\"90\" y1=\"10\" x2=\"210\" y2=\"170\"/></g><text x=\"268\" y=\"44\" font-size=\"16\" font-weight=\"700\" fill=\"currentColor\">l</text><text x=\"268\" y=\"124\" font-size=\"16\" font-weight=\"700\" fill=\"currentColor\">m</text><text x=\"130\" y=\"44\" font-size=\"16\" font-weight=\"700\" fill=\"#e8590c\">65°</text><text x=\"110\" y=\"150\" font-size=\"16\" font-weight=\"700\" fill=\"#1c7ed6\">a</text></svg>",
+      "again": "65° and ∠a both lie between the parallel lines on the same side of the transversal."
+     },
+     {
+      "h": "Step 2: Interior angles",
+      "board": [
+       "65° + ∠a = 180°",
+       "∠a = 115°"
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, 115°.",
+    "tip": "Corresponding and alternate angles are equal; same-side interior angles add to 180°."
+   }
+  }
+ ]
+}

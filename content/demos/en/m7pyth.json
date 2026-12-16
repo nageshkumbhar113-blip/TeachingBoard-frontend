@@ -1,0 +1,39 @@
+{
+ "kind": "m7pyth",
+ "items": [
+  {
+   "title": "Pythagoras theorem",
+   "goal": "Hypotenuse² = side² + side²",
+   "demo": {
+    "title": "Length of the perpendicular",
+    "q": "In △PQR, ∠Q = 90°, PQ = 6 cm, QR = 8 cm and QM ⊥ PR. Find QM.",
+    "opts": {
+     "A": "4.8 cm",
+     "B": "5 cm",
+     "C": "7 cm",
+     "D": "2.4 cm"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Hypotenuse",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 190\" width=\"240\" height=\"190\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\"><polygon points=\"20,170 20,20 220,170\"/></g><line x1=\"20\" y1=\"170\" x2=\"92\" y2=\"74\" stroke=\"#1c7ed6\" stroke-width=\"2\" stroke-dasharray=\"6 4\"/><rect x=\"20\" y=\"155\" width=\"15\" height=\"15\" fill=\"none\" stroke=\"currentColor\"/><text x=\"4\" y=\"18\" font-size=\"16\" font-weight=\"700\" fill=\"currentColor\">P</text><text x=\"4\" y=\"186\" font-size=\"16\" font-weight=\"700\" fill=\"currentColor\">Q</text><text x=\"222\" y=\"186\" font-size=\"16\" font-weight=\"700\" fill=\"currentColor\">R</text><text x=\"94\" y=\"70\" font-size=\"16\" font-weight=\"700\" fill=\"#1c7ed6\">M</text><text x=\"0\" y=\"100\" font-size=\"16\" font-weight=\"700\" fill=\"#e8590c\">6</text><text x=\"110\" y=\"188\" font-size=\"16\" font-weight=\"700\" fill=\"#e8590c\">8</text></svg>",
+      "board": [
+       "PR² = 6² + 8² = 36 + 64 = 100",
+       "PR = 10"
+      ]
+     },
+     {
+      "h": "Step 2: Area two ways",
+      "board": [
+       "1/2 × 6 × 8 = 1/2 × 10 × QM",
+       "QM = 48 ÷ 10 = 4.8"
+      ],
+      "again": "The same triangle's area once with PQ and QR, once with base PR and height QM. Both are equal."
+     }
+    ],
+    "answer": "So the right answer is A, 4.8 cm.",
+    "tip": "Perpendicular = product of the two sides ÷ hypotenuse. Remember the triples 3, 4, 5 and 5, 12, 13."
+   }
+  }
+ ]
+}

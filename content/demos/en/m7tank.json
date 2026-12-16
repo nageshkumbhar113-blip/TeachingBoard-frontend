@@ -1,0 +1,36 @@
+{
+ "kind": "m7tank",
+ "items": [
+  {
+   "title": "Filling a tank",
+   "goal": "1 cubic metre = 1000 litres",
+   "demo": {
+    "title": "How long",
+    "q": "Water flows at 50 litres a minute into a 2 m by 1.5 m by 1 m tank. How long to fill it?",
+    "opts": {
+     "A": "1 hour",
+     "B": "60 hours",
+     "C": "6 hours",
+     "D": "30 minutes"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Volume in litres",
+      "board": [
+       "2 × 1.5 × 1 = 3 cubic m",
+       "3 × 1000 = 3000 litres"
+      ],
+      "again": "A 1 m cube holds 1000 small 10 cm cubes, and each small cube is 1 litre."
+     },
+     {
+      "h": "Step 2: Time",
+      "board": [
+       "3000 ÷ 50 = 60 minutes = 1 hour"
+      ]
+     }
+    ],
+    "answer": "So the right answer is A, 1 hour."
+   }
+  }
+ ]
+}

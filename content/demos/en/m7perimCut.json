@@ -1,0 +1,38 @@
+{
+ "kind": "m7perimCut",
+ "items": [
+  {
+   "title": "Perimeter after cutting a corner",
+   "goal": "Corner cut: the sides that go in = the sides taken out",
+   "demo": {
+    "title": "New perimeter",
+    "q": "A 3 cm by 4 cm piece is cut from one corner of a 20 cm by 12 cm rectangle. What is the perimeter now?",
+    "opts": {
+     "A": "50 cm",
+     "B": "57 cm",
+     "C": "64 cm",
+     "D": "71 cm"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Before",
+      "board": [
+       "2 × (20 + 12) = 64"
+      ]
+     },
+     {
+      "h": "Step 2: After the cut",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 260 170\" width=\"260\" height=\"170\"><polygon points=\"10,10 190,10 190,40 250,40 250,160 10,160\" fill=\"#d0ebff\" stroke=\"currentColor\" stroke-width=\"2.5\"/><rect x=\"190\" y=\"10\" width=\"60\" height=\"30\" fill=\"none\" stroke=\"#e8590c\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"100\" y=\"100\" font-size=\"16\" font-weight=\"700\" fill=\"#1c7ed6\">20 × 12</text></svg>",
+      "board": [
+       "lost: 3 + 4, gained: 3 + 4",
+       "perimeter = 64"
+      ],
+      "again": "Pushing the corner in only moves the lines inward; their lengths stay the same. The area does go down."
+     }
+    ],
+    "answer": "So the right answer is C, 64 cm.",
+    "trap": "If the piece is cut from the middle of a side, the perimeter does go up."
+   }
+  }
+ ]
+}

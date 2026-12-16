@@ -1,0 +1,35 @@
+{
+ "kind": "m7cyclic",
+ "items": [
+  {
+   "title": "Cyclic quadrilateral",
+   "goal": "Opposite angles add to 180°",
+   "demo": {
+    "title": "Find ∠C",
+    "q": "ABCD is a cyclic quadrilateral with ∠A = 75°. Find ∠C.",
+    "opts": {
+     "A": "75°",
+     "B": "105°",
+     "C": "115°",
+     "D": "285°"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Figure",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 220 210\" width=\"220\" height=\"210\"><circle cx=\"110\" cy=\"105\" r=\"90\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\"/><polygon points=\"30,64 160,30 190,146 60,180\" fill=\"none\" stroke=\"#1c7ed6\" stroke-width=\"2.5\"/><text x=\"12\" y=\"62\" font-size=\"16\" font-weight=\"700\" fill=\"#e8590c\">A</text><text x=\"162\" y=\"26\" font-size=\"16\" font-weight=\"700\" fill=\"#e8590c\">B</text><text x=\"192\" y=\"162\" font-size=\"16\" font-weight=\"700\" fill=\"#e8590c\">C</text><text x=\"46\" y=\"200\" font-size=\"16\" font-weight=\"700\" fill=\"#e8590c\">D</text><text x=\"40\" y=\"84\" font-size=\"16\" font-weight=\"700\" fill=\"#e8590c\">75°</text></svg>",
+      "again": "All four corners are on the circle, so it is cyclic. A and C face each other."
+     },
+     {
+      "h": "Step 2: Opposite angles",
+      "board": [
+       "∠A + ∠C = 180°",
+       "∠C = 180° − 75° = 105°"
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, 105°.",
+    "tip": "Arcs: minor arc + major arc = 360°."
+   }
+  }
+ ]
+}

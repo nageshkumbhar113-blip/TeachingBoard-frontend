@@ -1,0 +1,40 @@
+{
+ "kind": "m7road",
+ "items": [
+  {
+   "title": "Path around a garden",
+   "goal": "Path = outer rectangle − inner rectangle",
+   "demo": {
+    "title": "Area of the path",
+    "q": "A 2 m wide path runs outside a 30 m by 20 m garden. Find the area of the path.",
+    "opts": {
+     "A": "200 sq m",
+     "B": "216 sq m",
+     "C": "100 sq m",
+     "D": "196 sq m"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Outer rectangle",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 260 190\" width=\"260\" height=\"190\"><rect x=\"10\" y=\"10\" width=\"240\" height=\"170\" fill=\"#ffe8cc\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"30\" y=\"30\" width=\"200\" height=\"130\" fill=\"#d3f9d8\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"90\" y=\"100\" font-size=\"16\" font-weight=\"700\" fill=\"#2b8a3e\">30 × 20</text><text x=\"14\" y=\"26\" font-size=\"12\" font-weight=\"700\" fill=\"#e8590c\">2 m</text></svg>",
+      "board": [
+       "30 + 2 + 2 = 34",
+       "20 + 2 + 2 = 24",
+       "34 × 24 = 816"
+      ],
+      "again": "The path is on both sides, so add 2 twice to the length and the breadth."
+     },
+     {
+      "h": "Step 2: Subtract",
+      "board": [
+       "30 × 20 = 600",
+       "816 − 600 = 216"
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, 216 sq m.",
+    "trap": "Do not add 2 only once to get 32 × 22."
+   }
+  }
+ ]
+}

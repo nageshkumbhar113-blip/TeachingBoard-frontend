@@ -1,0 +1,37 @@
+{
+ "kind": "m7circle",
+ "items": [
+  {
+   "title": "Circle: circumference and area",
+   "goal": "Circumference = 2πr, area = πr²",
+   "demo": {
+    "title": "Circle from a wire",
+    "q": "A 44 cm wire is bent into a circle. Find its area (π = 22/7).",
+    "opts": {
+     "A": "154 sq cm",
+     "B": "616 sq cm",
+     "C": "44 sq cm",
+     "D": "77 sq cm"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Radius",
+      "board": [
+       "2 × 22/7 × r = 44",
+       "r = 44 × 7 ÷ 44 = 7"
+      ],
+      "again": "The wire length is the circumference, as the wire goes round the edge."
+     },
+     {
+      "h": "Step 2: Area",
+      "board": [
+       "22/7 × 7 × 7 = 154"
+      ]
+     }
+    ],
+    "answer": "So the right answer is A, 154 sq cm.",
+    "tip": "A square from the same wire: side 11, area 121. The circle always holds more."
+   }
+  }
+ ]
+}
