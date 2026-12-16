@@ -575,7 +575,7 @@ const TEST_PLAYER = (() => {
     if (prev) {
       state.answered = true;
       if (state.mode === 'practice' && !prev.skipped) {
-        _showFeedback(prev.correct, q.answer, _getAnswerFeedbackText(q, q.answer), q.explanation);
+        _showFeedback(prev.correct, q.answer, _getAnswerFeedbackText(q, q.answer), q.explanation, prev.given);
       }
     }
 
@@ -646,7 +646,7 @@ const TEST_PLAYER = (() => {
 
     _recordAnswer(q, selected, isCorrect);
     _sfx(state.mode === 'practice' ? (isCorrect ? 'right' : 'wrong') : 'tap');
-    if (state.mode === 'practice') _showFeedback(isCorrect, q.answer, _getAnswerFeedbackText(q, q.answer), q.explanation);
+    if (state.mode === 'practice') _showFeedback(isCorrect, q.answer, _getAnswerFeedbackText(q, q.answer), q.explanation, selected);
     if (state.mode === 'exam')     setTimeout(_nextQ, 700);
   }
 
@@ -802,16 +802,25 @@ const TEST_PLAYER = (() => {
     const b = e.target.closest?.('.tp-notes-btn'); if (!b) return;
     e.preventDefault(); window.DT_ENGINE?.openNotesAt?.(state.quiz?.dt, b.dataset.nkey || '');
   });
-  function _showFeedback(isCorrect, correctAns, correctText, explanation) {
+  function _showFeedback(isCorrect, correctAns, correctText, explanation, chosen) {
     const bar = $('tp-feedback-bar');
     const icon = $('tp-feedback-icon');
     const text = $('tp-feedback-text');
     if (!bar || !icon || !text) return;
     bar.className = `feedback-bar ${isCorrect ? 'correct-fb' : 'wrong-fb'}`;
     $('tp-feedback-icon').textContent = isCorrect ? '✅' : '❌';
+    // owner 2026-12-16: Marathi medium reads Marathi here too
     $('tp-feedback-text').textContent = isCorrect
-      ? 'Correct!'
-      : `Wrong — Answer: ${correctAns}${correctText ? ` (${correctText})` : ''}`;
+      ? (_EN() ? 'Correct!' : 'बरोबर!')
+      : `${_EN() ? 'Wrong — Answer' : 'चूक — उत्तर'}: ${correctAns}${correctText ? ` (${correctText})` : ''}`;
+    // the teacher's "नेहमीची चूक" speaks about the wrong option THIS student chose (owner 2026-12-16)
+    if (!isCorrect && chosen) {
+      const q = state.questions[state.current];
+      try {
+        const old = q?.teach?.trap, mine = old && window.ENGINE?.teachTrapFor?.(q, chosen);
+        if (mine && mine !== old) { explanation = String(explanation || '').split(old).join(mine); if (q.explanation) q.explanation = q.explanation.split(old).join(mine); q.teach.trap = mine; }
+      } catch { /* keep the question's own trap */ }
+    }
     // correctText (an option's own text) can itself contain $..$ math — e.g. a
     // fraction option — so the feedback bar needs KaTeX too, not just the
     // solution box below it.
@@ -1009,7 +1018,7 @@ const TEST_PLAYER = (() => {
     bar.className = 'feedback-bar wrong-fb';
     $('tp-feedback-icon').textContent = '⏰';
     const answerText = _getAnswerFeedbackText(q, q?.answer);
-    $('tp-feedback-text').textContent = `Time up! Answer: ${q?.answer || ''}${answerText ? ` (${answerText})` : ''}`;
+    $('tp-feedback-text').textContent = `${_EN() ? 'Time up! Answer' : 'वेळ संपली! उत्तर'}: ${q?.answer || ''}${answerText ? ` (${answerText})` : ''}`;
     if (window.MATH) MATH.renderElement(bar);
     _renderSolutionBox($('tp-feedback-solution'), q?.explanation);
     { const tb = _teachBtn(q); const sol = $('tp-feedback-solution'); if (tb && sol) { sol.insertAdjacentHTML('beforeend', tb); sol.classList.remove('hidden'); } }
@@ -1407,6 +1416,9 @@ const TEST_PLAYER = (() => {
       if (!q) return;
       const div = document.createElement('div');
       div.className = 'tp-wrong-item';
+      // after the test too: the teacher speaks about the option THIS student chose (owner 2026-12-16)
+      try { const old = q.teach?.trap, mine = old && a.given && a.given !== q.answer && window.ENGINE?.teachTrapFor?.(q, a.given);
+        if (mine && mine !== old) { if (q.explanation) q.explanation = q.explanation.split(old).join(mine); q.teach.trap = mine; } } catch { /* keep its own trap */ }
       div.innerHTML = `
         <div class="tp-wrong-header">
           <span class="tp-wrong-num">✗ ${i + 1}</span>
@@ -1414,9 +1426,9 @@ const TEST_PLAYER = (() => {
         </div>
         <div class="tp-wrong-qtext">${(window.FIG_PAIRS ? FIG_PAIRS.strip(q.question) : q.question) || (q.image ? '[Image Question]' : '')}</div>
         <div class="tp-wrong-ans-row">
-          <span class="tp-ans-given">Your: ${a.given || '—'}</span>
+          <span class="tp-ans-given">${_EN() ? 'Your' : 'तुमचे'}: ${a.given || '—'}</span>
           <span class="tp-ans-correct">
-            Correct: ${q.answer}${_getAnswerFeedbackText(q, q.answer) ? ` — ${_getAnswerFeedbackText(q, q.answer)}` : ''}
+            ${_EN() ? 'Correct' : 'बरोबर'}: ${q.answer}${_getAnswerFeedbackText(q, q.answer) ? ` — ${_getAnswerFeedbackText(q, q.answer)}` : ''}
           </span>
         </div>
         ${q.explanation ? `<div class="feedback-solution">💡 ${_richSolution(q.explanation)}</div>` : ''}

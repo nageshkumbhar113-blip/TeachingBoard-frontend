@@ -45,6 +45,7 @@
   };
   // trap: the first [value, why मराठी, why English] whose value is a wrong option of this question
   const trapOf = (q, en, list) => {
+    const pref = E.teachKit.prefer; if (pref) list = [...list.filter(c => { try { return c && c[0] != null && c[0] !== '' && !(typeof c[0] === 'number' && !isFinite(c[0])) && (hit(q, c[0]) || [])[0] === pref; } catch { return false; } }), ...list];   // the student's own wrong option first
     for (const c of list) {
       if (!c) continue; const [v, m, e] = c;
       if (v === undefined || v === null || (typeof v === 'number' && !isFinite(v))) continue;

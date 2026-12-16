@@ -194,6 +194,18 @@
   }
   E.teachOf = q => enrich(q).teach || null;
   E.teachKinds = () => Object.keys(K);
+  // the "नेहमीची चूक" for the wrong option THIS student chose (owner 2026-12-16): the kind's teacher is run again with
+  // that letter first (the teachers walk E.teachKit.OPT in order; trapOf files read E.teachKit.prefer). Only a trap that
+  // really names that letter is returned — otherwise null and the question keeps its own trap.
+  E.teachTrapFor = (q, key) => {
+    if (!q || !key || key === q.answer || !K[q.key] || !OPT.includes(key)) return null;
+    const kit = E.teachKit, save = OPT.slice();
+    try {
+      OPT.splice(0, OPT.length, key, ...save.filter(k => k !== key)); kit.prefer = key;
+      const t = K[q.key](q, q.lang === 'en'), tr = t && t.trap;
+      return typeof tr === 'string' && new RegExp(`^(पर्याय|Option) ${key}\\b`).test(tr) ? tr : null;
+    } catch { return null; } finally { OPT.splice(0, OPT.length, ...save); kit.prefer = null; }
+  };
   // the teacher files of each class add their kinds here (teach4.js …)
   E.teachAdd = obj => Object.assign(K, obj);
   E.teachKit = { gcd, lcm, frac, mixedOf, red, fs, nums, genSteps, genTrick, OPT };
