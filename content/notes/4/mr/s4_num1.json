@@ -41,6 +41,601 @@
   },
   {
    "t": "step",
+   "title": "प्रकार 1: अक्षरांतली संख्या अंकांत",
+   "goal": "लाख, हजार, शतक असे भाग",
+   "min": 3,
+   "keys": [
+    "words"
+   ],
+   "blocks": [
+    {
+     "t": "demo",
+     "title": "अक्षरांतली संख्या अंकांत लिहा",
+     "q": "\"सहा लाख सात हजार सहाशे अठ्ठावीस\" ही संख्या अंकांत कशी लिहाल?",
+     "opts": {
+      "A": "67,628",
+      "B": "6,70,628",
+      "C": "6,07,628",
+      "D": "6,07,682"
+     },
+     "think": "आधी विचार करा: या संख्येत किती लाख, किती हजार आणि उरलेले किती?",
+     "steps": [
+      {
+       "h": "पायरी 1: संख्येचे तीन भाग करा",
+       "say": [
+        "संख्या ऐकताना ती लाख, हजार आणि उरलेले अशा तीन भागांत तोडा."
+       ],
+       "board": [
+        "सहा लाख = 6 लाख",
+        "सात हजार = 7 हजार",
+        "सहाशे अठ्ठावीस = 628"
+       ],
+       "again": "जसे पैसे मोजताना आधी मोठ्या नोटा, मग लहान, तसेच. आधी लाख, मग हजार, मग उरलेले."
+      },
+      {
+       "h": "पायरी 2: स्थानांच्या तक्त्यात लिहा",
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 352 92\" width=\"352\" height=\"92\"><rect x=\"2\" y=\"2\" width=\"58\" height=\"34\" fill=\"#f59f00\" opacity=\".25\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"31\" y=\"24\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">लाख</text><rect x=\"2\" y=\"36\" width=\"58\" height=\"52\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"31\" y=\"72\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">6</text><rect x=\"60\" y=\"2\" width=\"58\" height=\"34\" fill=\"#f59f00\" opacity=\".25\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"89\" y=\"24\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">दशहजार</text><rect x=\"60\" y=\"36\" width=\"58\" height=\"52\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"89\" y=\"72\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#e03131\">0</text><rect x=\"118\" y=\"2\" width=\"58\" height=\"34\" fill=\"#f59f00\" opacity=\".25\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"147\" y=\"24\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">हजार</text><rect x=\"118\" y=\"36\" width=\"58\" height=\"52\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"147\" y=\"72\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">7</text><rect x=\"176\" y=\"2\" width=\"58\" height=\"34\" fill=\"#f59f00\" opacity=\".25\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"205\" y=\"24\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">शतक</text><rect x=\"176\" y=\"36\" width=\"58\" height=\"52\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"205\" y=\"72\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">6</text><rect x=\"234\" y=\"2\" width=\"58\" height=\"34\" fill=\"#f59f00\" opacity=\".25\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"263\" y=\"24\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">दशक</text><rect x=\"234\" y=\"36\" width=\"58\" height=\"52\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"263\" y=\"72\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">2</text><rect x=\"292\" y=\"2\" width=\"58\" height=\"34\" fill=\"#f59f00\" opacity=\".25\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"321\" y=\"24\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">एकक</text><rect x=\"292\" y=\"36\" width=\"58\" height=\"52\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"321\" y=\"72\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">8</text></svg>",
+       "say": [
+        "लाखाच्या घरात 6. हजार दोन घरांचे असतात, दशहजार आणि हजार. सात हजार म्हणजे दशहजाराच्या घरात काहीच नाही, म्हणून तिथे 0, आणि हजाराच्या घरात 7. मग 6, 2, 8."
+       ],
+       "again": "प्रत्येक घरात एकच अंक बसतो. रिकामे घर कधीच सोडायचे नाही, तिथे 0 लिहायचा. नाहीतर संख्या लहान होते."
+      },
+      {
+       "h": "पायरी 3: स्वल्पविराम द्या",
+       "board": [
+        "6 लाख, 07 हजार, 628",
+        "= 6,07,628"
+       ],
+       "say": [
+        "शेवटून आधी तीन अंक, मग दोन दोन अंकांनी स्वल्पविराम. 6,07,628."
+       ]
+      }
+     ],
+     "answer": "म्हणून बरोबर उत्तर C, 6,07,628.",
+     "trap": "दशहजाराचा 0 विसरलात तर 67,628 येते, म्हणजे पर्याय A. शेवटचे दोन अंक उलटे लिहिले तर पर्याय D.",
+     "tip": "हजार आणि लाख यांचे प्रत्येकी दोन घर असतात. त्यातले रिकामे घर 0 ने भरा."
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "प्रकार 2: अंकांतली संख्या अक्षरांत (धनादेश)",
+   "goal": "69 म्हणजे एकोणसत्तर",
+   "min": 3,
+   "keys": [
+    "numWords"
+   ],
+   "blocks": [
+    {
+     "t": "demo",
+     "title": "धनादेशावर रक्कम अक्षरांत",
+     "q": "यशने 69,794 रुपयांचा धनादेश दिला. ही रक्कम अक्षरांत कशी लिहावी?",
+     "opts": {
+      "A": "एकोणसत्तर हजार सातशे चौऱ्याण्णव",
+      "B": "एकोणसाठ हजार सातशे चौऱ्याण्णव",
+      "C": "एकोणसत्तर हजार चौऱ्याण्णव",
+      "D": "सहा हजार नऊशे एकोणऐंशी"
+     },
+     "steps": [
+      {
+       "h": "पायरी 1: स्वल्पविरामाने भाग करा",
+       "board": [
+        "69,794",
+        "69 हजार आणि 794"
+       ],
+       "say": [
+        "स्वल्पविरामाच्या डावीकडे 69 हजार आणि उजवीकडे 794."
+       ]
+      },
+      {
+       "h": "पायरी 2: प्रत्येक भाग अक्षरांत",
+       "board": [
+        "69 = एकोणसत्तर",
+        "794 = सातशे चौऱ्याण्णव"
+       ],
+       "say": [
+        "69 म्हणजे सत्तरच्या एक कमी, म्हणून एकोणसत्तर. 794 म्हणजे सातशे आणि चौऱ्याण्णव."
+       ],
+       "again": "एकोण म्हणजे एक कमी. एकोणसत्तर म्हणजे सत्तरपेक्षा एक कमी, 69. एकोणसाठ म्हणजे साठपेक्षा एक कमी, 59."
+      },
+      {
+       "h": "पायरी 3: दोन्ही जोडा",
+       "board": [
+        "एकोणसत्तर हजार सातशे चौऱ्याण्णव"
+       ]
+      }
+     ],
+     "answer": "म्हणून बरोबर उत्तर A.",
+     "trap": "एकोणसाठ म्हणजे 59, सत्तर नाही. आणि सातशे हा शब्द सोडला तर पर्याय C.",
+     "tip": "आधी स्वल्पविरामाने भाग करा, मग प्रत्येक भाग वेगळा वाचा."
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "प्रकार 3: सव्वा, साडे, पावणे",
+   "goal": "पाव जास्त, अर्धा जास्त, पाव कमी",
+   "min": 3,
+   "keys": [
+    "sawa"
+   ],
+   "blocks": [
+    {
+     "t": "demo",
+     "title": "सव्वा, साडे, पावणे",
+     "q": "\"पावणे बारा लाख\" आणि \"सव्वा सात लाख\" यांची बेरीज किती?",
+     "opts": {
+      "A": "19,00,000",
+      "B": "18,50,000",
+      "C": "20,00,000",
+      "D": "19,50,000"
+     },
+     "steps": [
+      {
+       "h": "पायरी 1: शब्दांचा अर्थ",
+       "board": [
+        "सव्वा = पाव जास्त",
+        "साडे = अर्धा जास्त",
+        "पावणे = पाव कमी"
+       ],
+       "say": [
+        "सव्वा म्हणजे एक पाव जास्त. साडे म्हणजे अर्धा जास्त. पावणे म्हणजे एक पाव कमी. एक लाखाचा पाव म्हणजे 25 हजार."
+       ],
+       "again": "सव्वा दोन वाजले म्हणजे दोन वाजून 15 मिनिटे, तासाचा पाव जास्त. पावणे दोन म्हणजे दोनला 15 मिनिटे कमी. लाखाचे पण तसेच."
+      },
+      {
+       "h": "पायरी 2: प्रत्येक संख्या काढा",
+       "board": [
+        "पावणे बारा लाख = 12 लाख − 25 हजार = 11,75,000",
+        "सव्वा सात लाख = 7 लाख + 25 हजार = 7,25,000"
+       ]
+      },
+      {
+       "h": "पायरी 3: बेरीज",
+       "board": [
+        "11,75,000 + 7,25,000",
+        "= 19,00,000"
+       ],
+       "say": [
+        "तोंडी पद्धत: पावणे म्हणजे पाव कमी, सव्वा म्हणजे पाव जास्त. दोन्ही पाव एकमेकांना रद्द करतात. म्हणून 12 अधिक 7, म्हणजे 19 लाख."
+       ]
+      }
+     ],
+     "answer": "म्हणून बरोबर उत्तर A, 19,00,000.",
+     "trap": "पावणे बारा म्हणजे बारापेक्षा कमी, 11 पूर्णांक 3 छेद 4. त्याला 12 पेक्षा जास्त समजू नका."
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "प्रकार 4: रोमन अंक",
+   "goal": "लहान आधी आला तर वजा",
+   "min": 3,
+   "keys": [
+    "roman"
+   ],
+   "blocks": [
+    {
+     "t": "demo",
+     "title": "रोमन अंकांत लिहा",
+     "q": "24 ही संख्या रोमन अंकांत कशी लिहाल?",
+     "opts": {
+      "A": "XXVI",
+      "B": "XXIV",
+      "C": "XIVX",
+      "D": "XXIIII"
+     },
+     "steps": [
+      {
+       "h": "पायरी 1: अक्षरांच्या किमती",
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 224 84\" width=\"224\" height=\"84\"><rect x=\"2\" y=\"2\" width=\"44\" height=\"80\" fill=\"none\" stroke=\"currentColor\"/><line x1=\"2\" y1=\"42\" x2=\"46\" y2=\"42\" stroke=\"currentColor\"/><text x=\"24\" y=\"31\" font-size=\"22\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#f59f00\">I</text><text x=\"24\" y=\"71\" font-size=\"22\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1c7ed6\">1</text><rect x=\"46\" y=\"2\" width=\"44\" height=\"80\" fill=\"none\" stroke=\"currentColor\"/><line x1=\"46\" y1=\"42\" x2=\"90\" y2=\"42\" stroke=\"currentColor\"/><text x=\"68\" y=\"31\" font-size=\"22\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#f59f00\">V</text><text x=\"68\" y=\"71\" font-size=\"22\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1c7ed6\">5</text><rect x=\"90\" y=\"2\" width=\"44\" height=\"80\" fill=\"none\" stroke=\"currentColor\"/><line x1=\"90\" y1=\"42\" x2=\"134\" y2=\"42\" stroke=\"currentColor\"/><text x=\"112\" y=\"31\" font-size=\"22\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#f59f00\">X</text><text x=\"112\" y=\"71\" font-size=\"22\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1c7ed6\">10</text><rect x=\"134\" y=\"2\" width=\"44\" height=\"80\" fill=\"none\" stroke=\"currentColor\"/><line x1=\"134\" y1=\"42\" x2=\"178\" y2=\"42\" stroke=\"currentColor\"/><text x=\"156\" y=\"31\" font-size=\"22\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#f59f00\">L</text><text x=\"156\" y=\"71\" font-size=\"22\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1c7ed6\">50</text><rect x=\"178\" y=\"2\" width=\"44\" height=\"80\" fill=\"none\" stroke=\"currentColor\"/><line x1=\"178\" y1=\"42\" x2=\"222\" y2=\"42\" stroke=\"currentColor\"/><text x=\"200\" y=\"31\" font-size=\"22\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#f59f00\">C</text><text x=\"200\" y=\"71\" font-size=\"22\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1c7ed6\">100</text></svg>",
+       "say": [
+        "I म्हणजे 1, V म्हणजे 5, X म्हणजे 10, L म्हणजे 50, C म्हणजे 100."
+       ]
+      },
+      {
+       "h": "पायरी 2: संख्येचे भाग",
+       "board": [
+        "24 = 20 + 4",
+        "20 = X X",
+        "4 = I V"
+       ],
+       "say": [
+        "लहान अक्षर मोठ्याच्या आधी आले तर वजा करायचे. म्हणून 4 म्हणजे I V, 5 मधून 1 कमी."
+       ],
+       "again": "एकच अक्षर चार वेळा लिहीत नाहीत. म्हणून 4 साठी I I I I नाही, तर 5 च्या आधी 1, म्हणजे I V."
+      },
+      {
+       "h": "पायरी 3: जोडा",
+       "board": [
+        "24 = XXIV"
+       ]
+      }
+     ],
+     "answer": "म्हणून बरोबर उत्तर B, XXIV.",
+     "trap": "XXVI म्हणजे 26, कारण I नंतर आला तर मिळवायचा. चार I एकत्र लिहिणे चूक."
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "प्रकार 5: स्थानिक किंमत",
+   "goal": "अंक कोणत्या घरात आहे",
+   "min": 3,
+   "keys": [
+    "place"
+   ],
+   "blocks": [
+    {
+     "t": "demo",
+     "title": "स्थानिक किंमत",
+     "q": "7,42,936 या संख्येतील 3 ची स्थानिक किंमत किती?",
+     "opts": {
+      "A": "30",
+      "B": "3",
+      "C": "300",
+      "D": "3,000"
+     },
+     "steps": [
+      {
+       "h": "पायरी 1: तक्त्यात मांडा",
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 352 92\" width=\"352\" height=\"92\"><rect x=\"2\" y=\"2\" width=\"58\" height=\"34\" fill=\"#f59f00\" opacity=\".25\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"31\" y=\"24\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">लाख</text><rect x=\"2\" y=\"36\" width=\"58\" height=\"52\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"31\" y=\"72\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">7</text><rect x=\"60\" y=\"2\" width=\"58\" height=\"34\" fill=\"#f59f00\" opacity=\".25\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"89\" y=\"24\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">दशहजार</text><rect x=\"60\" y=\"36\" width=\"58\" height=\"52\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"89\" y=\"72\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">4</text><rect x=\"118\" y=\"2\" width=\"58\" height=\"34\" fill=\"#f59f00\" opacity=\".25\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"147\" y=\"24\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">हजार</text><rect x=\"118\" y=\"36\" width=\"58\" height=\"52\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"147\" y=\"72\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">2</text><rect x=\"176\" y=\"2\" width=\"58\" height=\"34\" fill=\"#f59f00\" opacity=\".25\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"205\" y=\"24\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">शतक</text><rect x=\"176\" y=\"36\" width=\"58\" height=\"52\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"205\" y=\"72\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">9</text><rect x=\"234\" y=\"2\" width=\"58\" height=\"34\" fill=\"#f59f00\" opacity=\".25\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"263\" y=\"24\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">दशक</text><rect x=\"234\" y=\"36\" width=\"58\" height=\"52\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"263\" y=\"72\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#e03131\">3</text><rect x=\"292\" y=\"2\" width=\"58\" height=\"34\" fill=\"#f59f00\" opacity=\".25\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"321\" y=\"24\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">एकक</text><rect x=\"292\" y=\"36\" width=\"58\" height=\"52\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"321\" y=\"72\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">6</text></svg>",
+       "say": [
+        "3 दशकाच्या घरात आहे."
+       ]
+      },
+      {
+       "h": "पायरी 2: घराची किंमत गुणा",
+       "board": [
+        "स्थानिक किंमत = अंक × घराची किंमत",
+        "= 3 × 10",
+        "= 30"
+       ],
+       "say": [
+        "दशकाचे घर म्हणजे 10. म्हणून 3 गुणिले 10, म्हणजे 30."
+       ],
+       "again": "3 दशक म्हणजे दहाच्या तीन नोटा. एकूण 30 रुपये. म्हणून स्थानिक किंमत 30."
+      }
+     ],
+     "answer": "म्हणून बरोबर उत्तर A, 30.",
+     "trap": "3 ही दर्शनी किंमत आहे, स्थानिक नाही. पर्याय B हा सापळा आहे.",
+     "tip": "स्थानिक किंमत म्हणजे अंक गुणिले त्याच्या घराची किंमत. दर्शनी किंमत म्हणजे अंक स्वतः."
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "प्रकार 6: विस्तारित रूप उलटसुलट",
+   "goal": "प्रत्येक भाग त्याच्या घरात",
+   "min": 3,
+   "keys": [
+    "expandMix"
+   ],
+   "blocks": [
+    {
+     "t": "demo",
+     "title": "विस्तारित रूप उलटसुलट क्रमाने",
+     "q": "सूरजने \"4 एकक + 1 दशहजार + 2 शतक + 5 हजार\" ही संख्या 1524 अशी लिहिली. बरोबर संख्या आणि त्याने लिहिलेली संख्या यांतील फरक किती?",
+     "opts": {
+      "A": "13,680",
+      "B": "13,860",
+      "C": "15,204",
+      "D": "1,524"
+     },
+     "steps": [
+      {
+       "h": "पायरी 1: प्रत्येक भाग त्याच्या घरात",
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 294 92\" width=\"294\" height=\"92\"><rect x=\"2\" y=\"2\" width=\"58\" height=\"34\" fill=\"#f59f00\" opacity=\".25\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"31\" y=\"24\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">दशहजार</text><rect x=\"2\" y=\"36\" width=\"58\" height=\"52\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"31\" y=\"72\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">1</text><rect x=\"60\" y=\"2\" width=\"58\" height=\"34\" fill=\"#f59f00\" opacity=\".25\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"89\" y=\"24\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">हजार</text><rect x=\"60\" y=\"36\" width=\"58\" height=\"52\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"89\" y=\"72\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">5</text><rect x=\"118\" y=\"2\" width=\"58\" height=\"34\" fill=\"#f59f00\" opacity=\".25\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"147\" y=\"24\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">शतक</text><rect x=\"118\" y=\"36\" width=\"58\" height=\"52\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"147\" y=\"72\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">2</text><rect x=\"176\" y=\"2\" width=\"58\" height=\"34\" fill=\"#f59f00\" opacity=\".25\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"205\" y=\"24\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">दशक</text><rect x=\"176\" y=\"36\" width=\"58\" height=\"52\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"205\" y=\"72\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#e03131\">0</text><rect x=\"234\" y=\"2\" width=\"58\" height=\"34\" fill=\"#f59f00\" opacity=\".25\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"263\" y=\"24\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">एकक</text><rect x=\"234\" y=\"36\" width=\"58\" height=\"52\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"263\" y=\"72\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">4</text></svg>",
+       "say": [
+        "दशहजाराच्या घरात 1, हजारात 5, शतकात 2, दशकात काहीच नाही म्हणून 0, एककात 4."
+       ],
+       "again": "भाग कोणत्याही क्रमाने दिले तरी प्रत्येकाचे घर ठरलेले असते. सूरजने क्रमाने अंक लिहिले आणि दशकाचा 0 विसरला."
+      },
+      {
+       "h": "पायरी 2: बरोबर संख्या",
+       "board": [
+        "बरोबर संख्या = 15,204"
+       ]
+      },
+      {
+       "h": "पायरी 3: फरक",
+       "board": [
+        "15,204 − 1,524",
+        "= 13,680"
+       ]
+      }
+     ],
+     "answer": "म्हणून बरोबर उत्तर A, 13,680.",
+     "trap": "फक्त बरोबर संख्या, 15,204, हे उत्तर नाही. प्रश्न फरक विचारतो."
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "प्रकार 7: संख्या लिहिताना झालेली चूक",
+   "goal": "बरोबर आणि चूक यांचा फरक",
+   "min": 3,
+   "keys": [
+    "numErr"
+   ],
+   "blocks": [
+    {
+     "t": "demo",
+     "title": "चुकीचे लिखाण आणि फरक",
+     "q": "\"आठ लाख पाच\" ही संख्या अंकांत लिहिताना प्रणवने चुकून 80,005 लिहिले. त्याचे उत्तर किती फरकाने चुकले?",
+     "opts": {
+      "A": "72,000",
+      "B": "7,20,000",
+      "C": "8,00,000",
+      "D": "7,99,995"
+     },
+     "steps": [
+      {
+       "h": "पायरी 1: बरोबर संख्या",
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 352 92\" width=\"352\" height=\"92\"><rect x=\"2\" y=\"2\" width=\"58\" height=\"34\" fill=\"#f59f00\" opacity=\".25\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"31\" y=\"24\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">लाख</text><rect x=\"2\" y=\"36\" width=\"58\" height=\"52\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"31\" y=\"72\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">8</text><rect x=\"60\" y=\"2\" width=\"58\" height=\"34\" fill=\"#f59f00\" opacity=\".25\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"89\" y=\"24\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">दशहजार</text><rect x=\"60\" y=\"36\" width=\"58\" height=\"52\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"89\" y=\"72\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#e03131\">0</text><rect x=\"118\" y=\"2\" width=\"58\" height=\"34\" fill=\"#f59f00\" opacity=\".25\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"147\" y=\"24\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">हजार</text><rect x=\"118\" y=\"36\" width=\"58\" height=\"52\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"147\" y=\"72\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#e03131\">0</text><rect x=\"176\" y=\"2\" width=\"58\" height=\"34\" fill=\"#f59f00\" opacity=\".25\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"205\" y=\"24\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">शतक</text><rect x=\"176\" y=\"36\" width=\"58\" height=\"52\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"205\" y=\"72\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#e03131\">0</text><rect x=\"234\" y=\"2\" width=\"58\" height=\"34\" fill=\"#f59f00\" opacity=\".25\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"263\" y=\"24\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">दशक</text><rect x=\"234\" y=\"36\" width=\"58\" height=\"52\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"263\" y=\"72\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#e03131\">0</text><rect x=\"292\" y=\"2\" width=\"58\" height=\"34\" fill=\"#f59f00\" opacity=\".25\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"321\" y=\"24\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">एकक</text><rect x=\"292\" y=\"36\" width=\"58\" height=\"52\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"321\" y=\"72\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">5</text></svg>",
+       "say": [
+        "आठ लाख पाच म्हणजे लाखाच्या घरात 8 आणि एककात 5. मधली सगळी घरे 0."
+       ],
+       "board": [
+        "8,00,005"
+       ],
+       "again": "लाखानंतर पाच घरे असतात. आठ लाख पाच मध्ये मधले चार घर रिकामे, म्हणून चार शून्य."
+      },
+      {
+       "h": "पायरी 2: फरक",
+       "board": [
+        "8,00,005 − 80,005",
+        "= 7,20,000"
+       ],
+       "say": [
+        "दोन्हींच्या शेवटी 5 सारखा आहे, म्हणून फरक फक्त 8 लाख वजा 80 हजार."
+       ]
+      }
+     ],
+     "answer": "म्हणून बरोबर उत्तर B, 7,20,000."
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "प्रकार 8: शतक, दशक, एकक एकत्र करणे",
+   "goal": "प्रत्येकाची किंमत काढून मिळवा",
+   "min": 3,
+   "keys": [
+    "regroup"
+   ],
+   "blocks": [
+    {
+     "t": "demo",
+     "title": "वेगवेगळ्या एककांतली संख्या",
+     "q": "23 शतक + 15 दशक + 8 एकक म्हणजे कोणती संख्या?",
+     "opts": {
+      "A": "23,158",
+      "B": "2,458",
+      "C": "2,358",
+      "D": "3,858"
+     },
+     "steps": [
+      {
+       "h": "पायरी 1: प्रत्येकाची किंमत",
+       "board": [
+        "23 शतक = 23 × 100 = 2,300",
+        "15 दशक = 15 × 10 = 150",
+        "8 एकक = 8"
+       ],
+       "say": [
+        "शतक म्हणजे शंभर, दशक म्हणजे दहा. म्हणून प्रत्येकाची किंमत गुणून काढा."
+       ],
+       "again": "23 शंभराच्या नोटा म्हणजे 2,300 रुपये. 15 दहाच्या नोटा म्हणजे 150 रुपये. आणि 8 रुपये सुटे."
+      },
+      {
+       "h": "पायरी 2: बेरीज",
+       "board": [
+        "2,300 + 150 + 8",
+        "= 2,458"
+       ]
+      }
+     ],
+     "answer": "म्हणून बरोबर उत्तर B, 2,458.",
+     "trap": "23, 15, 8 हे शेजारी लिहिले तर 23,158 येते, पर्याय A. 15 दशक दशकाच्या घरात बसत नाहीत, त्यांचे 1 शतक 5 दशक होतात.",
+     "tip": "उलटे विचारले, जसे 27,100 एकक म्हणजे किती शतक, तर 100 ने भागा: 271."
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "प्रकार 9: एकाच अंकाच्या दोन स्थानिक किमती",
+   "goal": "घरांमधले अंतर मोजा",
+   "min": 3,
+   "keys": [
+    "placeOps"
+   ],
+   "blocks": [
+    {
+     "t": "demo",
+     "title": "स्थानिक किमतींची पट",
+     "q": "12,454 या संख्येतील डावीकडील 4 ची स्थानिक किंमत उजवीकडील 4 च्या स्थानिक किमतीच्या किती पट आहे?",
+     "opts": {
+      "A": "10",
+      "B": "4",
+      "C": "1,000",
+      "D": "100"
+     },
+     "steps": [
+      {
+       "h": "पायरी 1: दोन्ही 4 कुठे",
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 294 92\" width=\"294\" height=\"92\"><rect x=\"2\" y=\"2\" width=\"58\" height=\"34\" fill=\"#f59f00\" opacity=\".25\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"31\" y=\"24\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">दशहजार</text><rect x=\"2\" y=\"36\" width=\"58\" height=\"52\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"31\" y=\"72\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">1</text><rect x=\"60\" y=\"2\" width=\"58\" height=\"34\" fill=\"#f59f00\" opacity=\".25\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"89\" y=\"24\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">हजार</text><rect x=\"60\" y=\"36\" width=\"58\" height=\"52\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"89\" y=\"72\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">2</text><rect x=\"118\" y=\"2\" width=\"58\" height=\"34\" fill=\"#f59f00\" opacity=\".25\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"147\" y=\"24\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">शतक</text><rect x=\"118\" y=\"36\" width=\"58\" height=\"52\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"147\" y=\"72\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#e03131\">4</text><rect x=\"176\" y=\"2\" width=\"58\" height=\"34\" fill=\"#f59f00\" opacity=\".25\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"205\" y=\"24\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">दशक</text><rect x=\"176\" y=\"36\" width=\"58\" height=\"52\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"205\" y=\"72\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">5</text><rect x=\"234\" y=\"2\" width=\"58\" height=\"34\" fill=\"#f59f00\" opacity=\".25\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"263\" y=\"24\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">एकक</text><rect x=\"234\" y=\"36\" width=\"58\" height=\"52\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"263\" y=\"72\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#e03131\">4</text></svg>",
+       "board": [
+        "डावा 4: शतक, 400",
+        "उजवा 4: एकक, 4"
+       ]
+      },
+      {
+       "h": "पायरी 2: भागाकार",
+       "board": [
+        "400 ÷ 4 = 100"
+       ],
+       "say": [
+        "तोंडी पद्धत: दोन्ही 4 मध्ये दोन घरांचे अंतर आहे. म्हणून 1 पुढे दोन शून्य, 100 पट."
+       ],
+       "again": "प्रत्येक घर डावीकडे गेले की किंमत दहापट होते. एकक ते दशक दहापट, दशक ते शतक आणखी दहापट. म्हणजे 10 गुणिले 10, 100."
+      }
+     ],
+     "answer": "म्हणून बरोबर उत्तर D, 100.",
+     "trap": "घरांचे अंतर दोन आहे म्हणून उत्तर 10 नाही. प्रत्येक घराला दहापट, म्हणून दोन घरांना 100."
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "प्रकार 10: देवनागरी आणि आंतरराष्ट्रीय अंक",
+   "goal": "प्रत्येक अंकाची जोडी",
+   "min": 3,
+   "keys": [
+    "numScript"
+   ],
+   "blocks": [
+    {
+     "t": "demo",
+     "title": "देवनागरी अंक आंतरराष्ट्रीय अंकांत",
+     "q": "१०९६४ ही संख्या आंतरराष्ट्रीय अंकांत कशी लिहाल?",
+     "opts": {
+      "A": "10694",
+      "B": "19064",
+      "C": "10946",
+      "D": "10964"
+     },
+     "steps": [
+      {
+       "h": "पायरी 1: अंकांच्या जोड्या",
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 444 84\" width=\"444\" height=\"84\"><rect x=\"2\" y=\"2\" width=\"44\" height=\"80\" fill=\"none\" stroke=\"currentColor\"/><line x1=\"2\" y1=\"42\" x2=\"46\" y2=\"42\" stroke=\"currentColor\"/><text x=\"24\" y=\"31\" font-size=\"22\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#f59f00\">०</text><text x=\"24\" y=\"71\" font-size=\"22\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1c7ed6\">0</text><rect x=\"46\" y=\"2\" width=\"44\" height=\"80\" fill=\"none\" stroke=\"currentColor\"/><line x1=\"46\" y1=\"42\" x2=\"90\" y2=\"42\" stroke=\"currentColor\"/><text x=\"68\" y=\"31\" font-size=\"22\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#f59f00\">१</text><text x=\"68\" y=\"71\" font-size=\"22\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1c7ed6\">1</text><rect x=\"90\" y=\"2\" width=\"44\" height=\"80\" fill=\"none\" stroke=\"currentColor\"/><line x1=\"90\" y1=\"42\" x2=\"134\" y2=\"42\" stroke=\"currentColor\"/><text x=\"112\" y=\"31\" font-size=\"22\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#f59f00\">२</text><text x=\"112\" y=\"71\" font-size=\"22\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1c7ed6\">2</text><rect x=\"134\" y=\"2\" width=\"44\" height=\"80\" fill=\"none\" stroke=\"currentColor\"/><line x1=\"134\" y1=\"42\" x2=\"178\" y2=\"42\" stroke=\"currentColor\"/><text x=\"156\" y=\"31\" font-size=\"22\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#f59f00\">३</text><text x=\"156\" y=\"71\" font-size=\"22\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1c7ed6\">3</text><rect x=\"178\" y=\"2\" width=\"44\" height=\"80\" fill=\"none\" stroke=\"currentColor\"/><line x1=\"178\" y1=\"42\" x2=\"222\" y2=\"42\" stroke=\"currentColor\"/><text x=\"200\" y=\"31\" font-size=\"22\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#f59f00\">४</text><text x=\"200\" y=\"71\" font-size=\"22\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1c7ed6\">4</text><rect x=\"222\" y=\"2\" width=\"44\" height=\"80\" fill=\"none\" stroke=\"currentColor\"/><line x1=\"222\" y1=\"42\" x2=\"266\" y2=\"42\" stroke=\"currentColor\"/><text x=\"244\" y=\"31\" font-size=\"22\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#f59f00\">५</text><text x=\"244\" y=\"71\" font-size=\"22\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1c7ed6\">5</text><rect x=\"266\" y=\"2\" width=\"44\" height=\"80\" fill=\"none\" stroke=\"currentColor\"/><line x1=\"266\" y1=\"42\" x2=\"310\" y2=\"42\" stroke=\"currentColor\"/><text x=\"288\" y=\"31\" font-size=\"22\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#f59f00\">६</text><text x=\"288\" y=\"71\" font-size=\"22\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1c7ed6\">6</text><rect x=\"310\" y=\"2\" width=\"44\" height=\"80\" fill=\"none\" stroke=\"currentColor\"/><line x1=\"310\" y1=\"42\" x2=\"354\" y2=\"42\" stroke=\"currentColor\"/><text x=\"332\" y=\"31\" font-size=\"22\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#f59f00\">७</text><text x=\"332\" y=\"71\" font-size=\"22\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1c7ed6\">7</text><rect x=\"354\" y=\"2\" width=\"44\" height=\"80\" fill=\"none\" stroke=\"currentColor\"/><line x1=\"354\" y1=\"42\" x2=\"398\" y2=\"42\" stroke=\"currentColor\"/><text x=\"376\" y=\"31\" font-size=\"22\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#f59f00\">८</text><text x=\"376\" y=\"71\" font-size=\"22\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1c7ed6\">8</text><rect x=\"398\" y=\"2\" width=\"44\" height=\"80\" fill=\"none\" stroke=\"currentColor\"/><line x1=\"398\" y1=\"42\" x2=\"442\" y2=\"42\" stroke=\"currentColor\"/><text x=\"420\" y=\"31\" font-size=\"22\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#f59f00\">९</text><text x=\"420\" y=\"71\" font-size=\"22\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1c7ed6\">9</text></svg>",
+       "say": [
+        "वरचे देवनागरी अंक, खालचे आंतरराष्ट्रीय. प्रत्येक अंक त्याच्या जोडीने बदला."
+       ]
+      },
+      {
+       "h": "पायरी 2: एक एक अंक बदला",
+       "board": [
+        "१ 0 ९ ६ ४",
+        "1 0 9 6 4"
+       ],
+       "say": [
+        "क्रम बदलायचा नाही. फक्त प्रत्येक अंकाचे रूप बदलायचे."
+       ],
+       "again": "नऊ आणि सहा यांची रूपे सारखी दिसतात. देवनागरी ९ म्हणजे 9 आणि ६ म्हणजे 6. त्यांची अदलाबदल करू नका."
+      }
+     ],
+     "answer": "म्हणून बरोबर उत्तर D, 10964.",
+     "trap": "६ आणि ९ ची अदलाबदल केली तर पर्याय A येतो."
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "प्रकार 11: मणी-चौकट (अबॅकस)",
+   "goal": "मणी मोजा, रिकामी तार म्हणजे 0",
+   "min": 3,
+   "keys": [
+    "placeFig"
+   ],
+   "blocks": [
+    {
+     "t": "demo",
+     "title": "मणी-चौकटीतली संख्या",
+     "q": "मणी-चौकटीत दाखवलेली संख्या कोणती? (हजार 9 मणी, शतक 2, दशक 9, एकक एकही नाही)",
+     "opts": {
+      "A": "9,209",
+      "B": "9,290",
+      "C": "2,909",
+      "D": "929"
+     },
+     "steps": [
+      {
+       "h": "पायरी 1: प्रत्येक तारेवरचे मणी मोजा",
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 268 230\" width=\"268\" height=\"230\"><rect x=\"4\" y=\"196\" width=\"260\" height=\"10\" rx=\"3\" fill=\"#8d6e63\"/><line x1=\"45\" y1=\"20\" x2=\"45\" y2=\"196\" stroke=\"#8d6e63\" stroke-width=\"4\"/><ellipse cx=\"45\" cy=\"186\" rx=\"20\" ry=\"8\" fill=\"#f59f00\"/><ellipse cx=\"45\" cy=\"169\" rx=\"20\" ry=\"8\" fill=\"#f59f00\"/><ellipse cx=\"45\" cy=\"152\" rx=\"20\" ry=\"8\" fill=\"#f59f00\"/><ellipse cx=\"45\" cy=\"135\" rx=\"20\" ry=\"8\" fill=\"#f59f00\"/><ellipse cx=\"45\" cy=\"118\" rx=\"20\" ry=\"8\" fill=\"#f59f00\"/><ellipse cx=\"45\" cy=\"101\" rx=\"20\" ry=\"8\" fill=\"#f59f00\"/><ellipse cx=\"45\" cy=\"84\" rx=\"20\" ry=\"8\" fill=\"#f59f00\"/><ellipse cx=\"45\" cy=\"67\" rx=\"20\" ry=\"8\" fill=\"#f59f00\"/><ellipse cx=\"45\" cy=\"50\" rx=\"20\" ry=\"8\" fill=\"#f59f00\"/><text x=\"45\" y=\"224\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">हजार</text><line x1=\"107\" y1=\"20\" x2=\"107\" y2=\"196\" stroke=\"#8d6e63\" stroke-width=\"4\"/><ellipse cx=\"107\" cy=\"186\" rx=\"20\" ry=\"8\" fill=\"#1c7ed6\"/><ellipse cx=\"107\" cy=\"169\" rx=\"20\" ry=\"8\" fill=\"#1c7ed6\"/><text x=\"107\" y=\"224\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">शतक</text><line x1=\"169\" y1=\"20\" x2=\"169\" y2=\"196\" stroke=\"#8d6e63\" stroke-width=\"4\"/><ellipse cx=\"169\" cy=\"186\" rx=\"20\" ry=\"8\" fill=\"#2b8a3e\"/><ellipse cx=\"169\" cy=\"169\" rx=\"20\" ry=\"8\" fill=\"#2b8a3e\"/><ellipse cx=\"169\" cy=\"152\" rx=\"20\" ry=\"8\" fill=\"#2b8a3e\"/><ellipse cx=\"169\" cy=\"135\" rx=\"20\" ry=\"8\" fill=\"#2b8a3e\"/><ellipse cx=\"169\" cy=\"118\" rx=\"20\" ry=\"8\" fill=\"#2b8a3e\"/><ellipse cx=\"169\" cy=\"101\" rx=\"20\" ry=\"8\" fill=\"#2b8a3e\"/><ellipse cx=\"169\" cy=\"84\" rx=\"20\" ry=\"8\" fill=\"#2b8a3e\"/><ellipse cx=\"169\" cy=\"67\" rx=\"20\" ry=\"8\" fill=\"#2b8a3e\"/><ellipse cx=\"169\" cy=\"50\" rx=\"20\" ry=\"8\" fill=\"#2b8a3e\"/><text x=\"169\" y=\"224\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">दशक</text><line x1=\"231\" y1=\"20\" x2=\"231\" y2=\"196\" stroke=\"#8d6e63\" stroke-width=\"4\"/><text x=\"231\" y=\"224\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">एकक</text></svg>",
+       "say": [
+        "हजाराच्या तारेवर 9 मणी, शतकावर 2, दशकावर 9, आणि एककाची तार रिकामी."
+       ],
+       "again": "प्रत्येक तार म्हणजे एक घर. त्या तारेवर जितके मणी, तितका त्या घरातला अंक. मणी नाही म्हणजे 0."
+      },
+      {
+       "h": "पायरी 2: अंक क्रमाने लिहा",
+       "board": [
+        "9, 2, 9, 0",
+        "= 9,290"
+       ]
+      }
+     ],
+     "answer": "म्हणून बरोबर उत्तर B, 9,290.",
+     "trap": "रिकामी तार सोडली तर 929 येते, पर्याय D. रिकाम्या तारेचा 0 लिहायलाच हवा."
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "प्रकार 12: लगेच मागची किंवा पुढची संख्या",
+   "goal": "आधी अंकांत, मग अक्षरांत",
+   "min": 3,
+   "keys": [
+    "numWords2"
+   ],
+   "blocks": [
+    {
+     "t": "demo",
+     "title": "लगेच मागची संख्या अक्षरांत",
+     "q": "\"एकोणनव्वद हजार पाचशे\" या संख्येच्या लगेच मागची संख्या अक्षरांत कोणती?",
+     "opts": {
+      "A": "एकोणनव्वद हजार पाचशे एक",
+      "B": "एकोणनव्वद हजार चारशे नव्व्याण्णव",
+      "C": "एकोणऐंशी हजार चारशे नव्व्याण्णव",
+      "D": "अठ्ठ्याऐंशी हजार चारशे नव्व्याण्णव"
+     },
+     "steps": [
+      {
+       "h": "पायरी 1: आधी अंकांत लिहा",
+       "board": [
+        "एकोणनव्वद हजार पाचशे = 89,500"
+       ],
+       "say": [
+        "एकोणनव्वद म्हणजे नव्वदच्या एक कमी, 89."
+       ]
+      },
+      {
+       "h": "पायरी 2: लगेच मागची",
+       "board": [
+        "89,500 − 1 = 89,499"
+       ],
+       "say": [
+        "मागची म्हणजे एक कमी, पुढची म्हणजे एक जास्त."
+       ],
+       "again": "500 च्या लगेच आधी 499 येतो, जसा 100 च्या आधी 99. हजाराचा भाग 89 तसाच राहतो."
+      },
+      {
+       "h": "पायरी 3: अक्षरांत",
+       "board": [
+        "89,499 = एकोणनव्वद हजार चारशे नव्व्याण्णव"
+       ]
+      }
+     ],
+     "answer": "म्हणून बरोबर उत्तर B.",
+     "trap": "पर्याय A लगेच पुढची संख्या आहे, मागची नाही. एकोणऐंशी म्हणजे 79."
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
    "title": "स्थानिक किंमत",
    "goal": "अंक कुठे आहे ते पाहा",
    "min": 3,
@@ -83,7 +678,8 @@
       ]
      ]
     }
-   ]
+   ],
+   "n": 13
   },
   {
    "t": "step",
@@ -108,7 +704,8 @@
       ]
      ]
     }
-   ]
+   ],
+   "n": 14
   },
   {
    "t": "trap",
