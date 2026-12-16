@@ -789,10 +789,25 @@ const TEST_PLAYER = (() => {
   }
   // 👩‍🏫 the experienced teacher explains this answer on a board with the voice (engine pack teachBoard.js; owner
   // 2026-12-15: the same teacher as the YouTube live class)
+  // 🧑‍🏫 the same question TYPE solved step by step, with pictures and "समजलं का?" (owner 2026-12-17: wrong answers after a
+  // test are taught the same way as in the notes; ENGINE.demo = one demo per type, used in notes, here and in the live class)
+  function _demoBtn(q) {
+    const E = window.ENGINE, en = !!window.ENGINE_APP?.isEnglish?.(), lang = en ? 'en' : 'mr';
+    if (!q?.key || !E?.demo?.has?.(q.key, lang) || !window.DT_NOTES) return '';
+    const i = state.questions.indexOf(q);
+    return `<button type="button" class="tp-demo-btn" data-qi="${i}" style="display:block;width:100%;margin-top:10px;border:0;border-radius:10px;padding:11px 12px;font:inherit;font-weight:800;background:#e8590c;color:#fff">${en ? '🧑‍🏫 How to solve this type — step by step' : '🧑‍🏫 हा प्रकार कसा सोडवायचा — पायरी पायरीने'}</button>`;
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest?.('.tp-demo-btn'); if (!b) return;
+    e.preventDefault(); const q = state.questions[+b.dataset.qi], E = window.ENGINE; if (!q || !E?.demo) return;
+    const en = !!window.ENGINE_APP?.isEnglish?.(), lang = en ? 'en' : 'mr', dt = state.quiz?.dt || {};
+    const note = E.demo.note([q.key], lang, en ? 'How to solve this type' : 'हा प्रकार कसा सोडवायचा'); if (!note) return;
+    window.DT_NOTES.open({ note, exam: dt.exam || q.exam, subject: dt.subject || q.subject, lang, teach: true, demo: true });
+  });
   function _teachBtn(q) {
-    if (!q || !window.ENGINE?.teachBoard?.has?.(q)) return '';
+    if (!q || !window.ENGINE?.teachBoard?.has?.(q)) return _demoBtn(q);
     const en = !!window.ENGINE_APP?.isEnglish?.(), i = state.questions.indexOf(q);
-    return `<button type="button" class="tp-teach-btn" data-qi="${i}" style="display:block;width:100%;margin-top:10px;border:0;border-radius:10px;padding:11px 12px;font:inherit;font-weight:800;background:#173b2f;color:#ffd54a">${en ? '👩‍🏫 Learn it from the teacher' : '👩‍🏫 Teacher कडून समजून घ्या'}</button>`;
+    return `<button type="button" class="tp-teach-btn" data-qi="${i}" style="display:block;width:100%;margin-top:10px;border:0;border-radius:10px;padding:11px 12px;font:inherit;font-weight:800;background:#173b2f;color:#ffd54a">${en ? '👩‍🏫 Learn it from the teacher' : '👩‍🏫 Teacher कडून समजून घ्या'}</button>` + _demoBtn(q);
   }
   document.addEventListener('click', e => {
     const b = e.target.closest?.('.tp-teach-btn'); if (!b) return;

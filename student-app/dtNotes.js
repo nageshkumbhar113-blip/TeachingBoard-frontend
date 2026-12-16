@@ -85,13 +85,14 @@ const DT_NOTES = (() => {
     close();
     const E = await (window.ENGINE_LOADER?.ready?.() || Promise.resolve(window.ENGINE)).catch(() => null);
     const T = (mr, en) => (opts.lang === 'en' ? en : mr);
-    const note = E?.notes?.get?.(opts.exam, opts.lesson, { lang: opts.lang });
+    const note = opts.note || E?.notes?.get?.(opts.exam, opts.lesson, { lang: opts.lang });   // opts.note: a ready page (a question type's solved demos, after a test)
     if (!note) return window.APP?.toast?.(T('या धड्याच्या नोट्स अजून तयार नाहीत', 'Notes for this lesson are not ready yet'), 'info');
     const el = document.createElement('div'); el.id = 'dtn'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true');
     el.innerHTML = `<style>${E.notes.css}${CSS}</style><div class="dtn-top"><button type="button" class="dtn-x" id="dtn-close" aria-label="Close">←</button><b>📘 ${esc(opts.title || note.title)}</b><span class="dtn-prog"></span>${E.teach ? `<button type="button" class="dtn-teach">${T('▶ शिकवा', '▶ Teach')}</button>` : ''}</div>
       <div class="dtn-body">${E.notes.html(note, { lang: note.lang || opts.lang })}</div>
       <div class="dtn-tbar" hidden></div><div class="dtn-foot"><button type="button" class="dtn-prac">${T('🎯 धड्याचा सराव (10)', '🎯 Lesson practice (10)')}</button><button type="button" class="dtn-test">${T('📝 टेस्ट 1', '📝 Test 1')}</button></div>`;
     document.body.appendChild(el);
+    if (opts.demo) el.querySelector('.dtn-foot').style.display = 'none';   // a demo page: no lesson practice / test buttons
     O = { el, opts, note, E, T, read: new Set((await readMap())[note.id] || []) };
     paintRead();
     if (opts.focusKey) setTimeout(() => focusOn(opts.focusKey, opts.focusName), 150);

@@ -248,6 +248,30 @@
     lis.forEach(l => l.classList.remove('now'));
     await sleep(1200);
   }
+  // 🧑‍🏫 a question TYPE taught the same way as in the app's notes (owner 2026-12-17: one teaching, used everywhere):
+  // the type's solved demo (ENGINE.demo), each step with its picture and board lines, the teacher says every line; once per type per class
+  const typeDone = new Set();
+  async function teachType(q, token) {
+    const lang = langOf(q.question) === 'en' ? 'en' : 'mr', items = window.ENGINE?.demo?.items?.(q.key, lang) || [];
+    if (!items.length || typeDone.has(q.key)) return; typeDone.add(q.key);
+    const d = items[0].demo, c = $('card'), TT = (mr, en) => (lang === 'en' ? en : mr), strip = x => String(x || '').replace(/\*\*/g, '');
+    await say(TT('आता हा प्रकार नीट शिकूया, म्हणजे पुढच्या वेळी असा प्रश्न चुकणार नाही.', "Now let's learn this type properly, so you never miss it again."));
+    for (const st of d.steps || []) {
+      if (run !== token) return;
+      c.className = 'panel board';
+      c.innerHTML = `<h2>🧑‍🏫 ${esc(items[0].title)}</h2><div class="q-mini">${esc(strip(d.q))}${d.opts ? '<br>' + ['A', 'B', 'C', 'D'].map(k => `${k}) ${esc(d.opts[k])}`).join(' &nbsp; ') : ''}</div>
+        <h3 style="margin:10px 0">${esc(st.h)}</h3>${/^<svg[\s>]/.test(st.svg || '') ? `<div class="demo-fig" style="background:#fff;border-radius:12px;padding:10px;display:inline-block;color:#222">${st.svg}</div>` : ''}
+        <ul class="steps">${(st.board || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
+      render(c);
+      for (const t of st.say || []) { if (run !== token) return; await say(strip(t)); }
+      const lis = [...c.querySelectorAll('.steps li')];
+      for (let i = 0; i < lis.length; i++) { if (run !== token) return; lis[i].classList.add('on', 'now'); await say(st.board[i]); lis[i].classList.remove('now'); await sleep(300); }
+      await sleep(1500);
+    }
+    if (run !== token) return;
+    for (const t of [d.answer, d.trap ? TT('लक्ष ठेवा: ', 'Be careful: ') + d.trap : '', d.tip ? TT('परीक्षेत: ', 'In the paper: ') + d.tip : ''].filter(Boolean)) await say(strip(t));
+    await sleep(1200);
+  }
   // what the teacher says before each board line (like a teacher moving through the lesson)
   function lead(i, st, T) {
     const kind = st[i].kind, teach = st.some(x => x.kind === 'idea'), stepNo = st.slice(0, i + 1).filter(x => x.kind === 'step').length, steps = st.filter(x => x.kind === 'step').length;
@@ -321,6 +345,8 @@
       await say(ok.length ? T(`वेळ संपली. ${ok.length} जणांनी बरोबर उत्तर दिलं. सगळ्यात आधी ${ok[0].name}. शाब्बास!`, `Time is up. ${ok.length} of you got it right. First was ${ok[0].name}. Well done!`) : T('वेळ संपली. उत्तर पाहूया.', "Time is up. Let's see the answer."));
       votes = null;
       await explain(q, token);
+      if (run !== token) return;
+      await teachType(q, token);   // 🧑‍🏫 the first question of a type in this class → that type taught step by step (ENGINE.demo)
       if (run !== token) return;
       api('/api/progress', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: slot.id, i: i + 1 }) }).catch(() => {});
       if ((i + 1) % every === 0 && i + 1 < n) await promo(token);
