@@ -1,0 +1,38 @@
+{
+ "kind": "decOrder",
+ "items": [
+  {
+   "title": "Order and difference of decimals",
+   "goal": "Whole part, then tenths, then hundredths",
+   "demo": {
+    "title": "Ascending order",
+    "q": "Arrange 6.039, 6.379, 6.207, 6.306 in ascending order. What is the difference between the first and the last?",
+    "opts": {
+     "A": "0.34",
+     "B": "0.267",
+     "C": "0.073",
+     "D": "0.168"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Order",
+      "board": [
+       "all have 6 as the whole part",
+       "tenths: 0, 2, 3, 3",
+       "6.039, 6.207, 6.306, 6.379"
+      ],
+      "again": "6.306 and 6.379 have the same tenths, 3. Then look at hundredths: 0 and 7. So 6.306 is smaller."
+     },
+     {
+      "h": "Step 2: Difference",
+      "board": [
+       "6.379 − 6.039",
+       "= 0.340 = 0.34"
+      ]
+     }
+    ],
+    "answer": "So the right answer is A, 0.34."
+   }
+  }
+ ]
+}

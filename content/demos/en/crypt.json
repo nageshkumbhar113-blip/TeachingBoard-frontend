@@ -1,0 +1,41 @@
+{
+ "kind": "crypt",
+ "items": [
+  {
+   "title": "The ★ in a product",
+   "goal": "Try the options",
+   "demo": {
+    "title": "Star puzzle",
+    "q": "3★ × 3 = 10★. The same digit is in place of every ★. Which digit?",
+    "opts": {
+     "A": "4",
+     "B": "6",
+     "C": "5",
+     "D": "7"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Estimate",
+      "board": [
+       "30 × 3 = 90, 39 × 3 = 117",
+       "the answer is between 100 and 109"
+      ]
+     },
+     {
+      "h": "Step 2: Check the options",
+      "board": [
+       "34 × 3 = 102",
+       "35 × 3 = 105 ✓",
+       "36 × 3 = 108"
+      ],
+      "say": [
+       "With ★ as 5, 35 times 3 is 105, which also ends in 5. It fits."
+      ],
+      "again": "Both ★ must be the same. 36 times 3 is 108, but then the end should be 6, not 8."
+     }
+    ],
+    "answer": "So the right answer is C, 5."
+   }
+  }
+ ]
+}

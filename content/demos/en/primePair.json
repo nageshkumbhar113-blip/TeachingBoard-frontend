@@ -1,0 +1,39 @@
+{
+ "kind": "primePair",
+ "items": [
+  {
+   "title": "Twin primes",
+   "goal": "Both prime, difference 2",
+   "demo": {
+    "title": "A twin-prime pair",
+    "q": "Which pair is a twin-prime pair?",
+    "opts": {
+     "A": "7, 9",
+     "B": "9, 11",
+     "C": "5, 7",
+     "D": "13, 17"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Meaning",
+      "board": [
+       "both prime and the difference is 2"
+      ]
+     },
+     {
+      "h": "Step 2: Check",
+      "board": [
+       "7, 9: 9 is not prime",
+       "9, 11: 9 is not prime",
+       "5, 7: both prime, difference 2 ✓",
+       "13, 17: difference 4"
+      ],
+      "again": "Both conditions are needed. 13 and 17 are both prime, but the difference is 4."
+     }
+    ],
+    "answer": "So the right answer is C, 5 and 7.",
+    "tip": "Co-primes have only 1 as a common factor, e.g. 8 and 9."
+   }
+  }
+ ]
+}

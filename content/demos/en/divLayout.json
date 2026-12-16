@@ -1,0 +1,38 @@
+{
+ "kind": "divLayout",
+ "items": [
+  {
+   "title": "A missing digit in a division",
+   "goal": "Dividend = divisor × quotient + remainder",
+   "demo": {
+    "title": "Find □ in the division",
+    "q": "□56 ÷ 4 = 139, remainder 0. Which digit is □?",
+    "opts": {
+     "A": "4",
+     "B": "5",
+     "C": "6",
+     "D": "3"
+    },
+    "steps": [
+     {
+      "h": "Step 1: The rule",
+      "board": [
+       "dividend = divisor × quotient + remainder"
+      ],
+      "again": "To check a division we multiply back. Use the same here."
+     },
+     {
+      "h": "Step 2: Multiply",
+      "board": [
+       "4 × 139 + 0",
+       "= 556",
+       "□56 = 556, □ = 5"
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, 5.",
+    "tip": "Multiplying back is faster than guessing digits."
+   }
+  }
+ ]
+}

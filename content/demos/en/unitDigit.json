@@ -1,0 +1,39 @@
+{
+ "kind": "unitDigit",
+ "items": [
+  {
+   "title": "The units digit of a product",
+   "goal": "Multiply only the units digits",
+   "demo": {
+    "title": "Units digit",
+    "q": "What is the units digit of 23 × 47 × 61?",
+    "opts": {
+     "A": "3",
+     "B": "1",
+     "C": "7",
+     "D": "9"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Only the units digits",
+      "board": [
+       "3, 7, 1"
+      ],
+      "say": [
+       "The units digit of a product depends only on the units digits. No need to multiply the rest."
+      ],
+      "again": "13 times 12 is 156, and 3 times 2 is 6. Both end in 6."
+     },
+     {
+      "h": "Step 2: Multiply",
+      "board": [
+       "3 × 7 = 21, units 1",
+       "1 × 1 = 1"
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, 1."
+   }
+  }
+ ]
+}

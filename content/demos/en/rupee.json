@@ -1,0 +1,42 @@
+{
+ "kind": "rupee",
+ "items": [
+  {
+   "title": "Rupees and paise",
+   "goal": "Each item’s cost, then add",
+   "demo": {
+    "title": "Total cost",
+    "q": "5 pens at 8.25 rupees each and 3 pencils at 3.25 rupees each were bought. What is the total cost?",
+    "opts": {
+     "A": "50.25 rupees",
+     "B": "51 rupees",
+     "C": "11.50 rupees",
+     "D": "49.75 rupees"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Pens",
+      "board": [
+       "8.25 × 5 = 41.25"
+      ],
+      "again": "8 rupees times 5 is 40, and 25 paise times 5 is 1.25. Total 41.25."
+     },
+     {
+      "h": "Step 2: Pencils",
+      "board": [
+       "3.25 × 3 = 9.75"
+      ]
+     },
+     {
+      "h": "Step 3: Add",
+      "board": [
+       "41.25 + 9.75 = 51.00"
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, 51 rupees.",
+    "trap": "Adding just the two rates gives 11.50, option C."
+   }
+  }
+ ]
+}

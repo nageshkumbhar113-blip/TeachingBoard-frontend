@@ -1,0 +1,37 @@
+{
+ "kind": "divRem",
+ "items": [
+  {
+   "title": "Dividend, divisor, quotient, remainder",
+   "goal": "Dividend = divisor × quotient + remainder",
+   "demo": {
+    "title": "Find the dividend",
+    "q": "If the divisor is 17, quotient 201 and remainder 11, what is the dividend?",
+    "opts": {
+     "A": "3417",
+     "B": "3428",
+     "C": "3406",
+     "D": "229"
+    },
+    "steps": [
+     {
+      "h": "Step 1: The rule",
+      "board": [
+       "dividend = divisor × quotient + remainder"
+      ],
+      "again": "7 divided by 2 is 3, remainder 1. And 2 times 3 plus 1 is 7."
+     },
+     {
+      "h": "Step 2: Put the values",
+      "board": [
+       "17 × 201 = 3417",
+       "3417 + 11 = 3428"
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, 3428.",
+    "trap": "Forgetting the remainder gives 3417, option A."
+   }
+  }
+ ]
+}

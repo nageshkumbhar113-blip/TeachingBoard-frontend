@@ -1,0 +1,38 @@
+{
+ "kind": "squareCount",
+ "items": [
+  {
+   "title": "Counting square numbers",
+   "goal": "Write the squares and count",
+   "demo": {
+    "title": "Two-digit squares",
+    "q": "How many two-digit square numbers are there?",
+    "opts": {
+     "A": "5",
+     "B": "6",
+     "C": "7",
+     "D": "9"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Write the squares",
+      "board": [
+       "4 × 4 = 16, 5 × 5 = 25, 6 × 6 = 36",
+       "7 × 7 = 49, 8 × 8 = 64, 9 × 9 = 81",
+       "10 × 10 = 100, three digits"
+      ],
+      "again": "3 × 3 = 9 is one digit and 10 × 10 = 100 is three digits. So only squares of 4 to 9 are two-digit."
+     },
+     {
+      "h": "Step 2: Count",
+      "board": [
+       "4 to 9: 6 numbers"
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, 6.",
+    "tip": "A square ends only in 0, 1, 4, 5, 6 or 9, never 2, 3, 7, 8."
+   }
+  }
+ ]
+}

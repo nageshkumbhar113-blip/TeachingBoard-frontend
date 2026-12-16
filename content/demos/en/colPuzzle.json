@@ -1,0 +1,49 @@
+{
+ "kind": "colPuzzle",
+ "items": [
+  {
+   "title": "□ and △ in an addition",
+   "goal": "From the units, with the carry",
+   "demo": {
+    "title": "Digit puzzle",
+    "q": "If □47 + 3△8 = 925, what are □ and △?",
+    "opts": {
+     "A": "5 and 7",
+     "B": "6 and 7",
+     "C": "5 and 8",
+     "D": "4 and 7"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Units",
+      "board": [
+       "7 + 8 = 15",
+       "write 5, carry 1"
+      ]
+     },
+     {
+      "h": "Step 2: Tens",
+      "board": [
+       "4 + △ + 1 = 12",
+       "△ = 7, carry 1"
+      ],
+      "say": [
+       "The tens digit of the answer is 2. 4 plus 1 is 5; to get 2 we must reach 12, so △ is 7."
+      ],
+      "again": "5 plus △ must end in 2. 5 plus 7 is 12, which ends in 2."
+     },
+     {
+      "h": "Step 3: Hundreds",
+      "board": [
+       "□ + 3 + 1 = 9",
+       "□ = 5",
+       "check: 547 + 378 = 925"
+      ]
+     }
+    ],
+    "answer": "So the right answer is A, 5 and 7.",
+    "trap": "Forgetting the carry gives △ 8 and □ 6."
+   }
+  }
+ ]
+}

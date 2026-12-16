@@ -42,3 +42,7 @@ function insert(note, steps) {
   let k = 0; note.blocks.forEach(b => { if (b.t === 'step') b.n = ++k; }); return note;
 }
 module.exports = { O, B, GR, RD, placeChart, abacus, pairs, step, insert, saveAll };
+// bilingual writing: every string may be "मराठी || English" (no ' || ' → the same in both); saveBoth writes mr and en
+const pickLang = (x, i) => typeof x === 'string' ? (x.includes(' || ') ? x.split(' || ')[i] : x) : Array.isArray(x) ? x.map(y => pickLang(y, i)) : x && typeof x === 'object' ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, pickLang(v, i)])) : x;
+function saveBoth(list, { mrOnly = [] } = {}) { saveAll('mr', pickLang(list, 0)); saveAll('en', pickLang(list.filter(d => !mrOnly.includes(d.kind)), 1)); }
+module.exports.saveBoth = saveBoth; module.exports.pickLang = pickLang;

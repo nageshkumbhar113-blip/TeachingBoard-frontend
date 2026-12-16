@@ -1,0 +1,39 @@
+{
+ "kind": "letterCrypt",
+ "items": [
+  {
+   "title": "Letter puzzle",
+   "goal": "A two-digit number = 10 × tens + units",
+   "demo": {
+    "title": "AB + BA",
+    "q": "AB + BA = 121, where A and B are different digits. Find A + B.",
+    "opts": {
+     "A": "10",
+     "B": "11",
+     "C": "12",
+     "D": "9"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Open the numbers",
+      "board": [
+       "AB = 10 × A + B",
+       "BA = 10 × B + A",
+       "sum = 11 × (A + B)"
+      ],
+      "again": "34 is 3 tens and 4 units, 30 plus 4. AB is the same."
+     },
+     {
+      "h": "Step 2: Divide",
+      "board": [
+       "11 × (A + B) = 121",
+       "A + B = 11",
+       "e.g. 38 + 83 = 121"
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, 11."
+   }
+  }
+ ]
+}

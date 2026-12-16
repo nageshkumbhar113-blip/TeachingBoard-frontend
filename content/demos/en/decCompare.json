@@ -1,0 +1,42 @@
+{
+ "kind": "decCompare",
+ "items": [
+  {
+   "title": "Comparing decimals",
+   "goal": "Make the digits equal",
+   "demo": {
+    "title": "The greatest decimal",
+    "q": "Which is the greatest?",
+    "opts": {
+     "A": "0.729",
+     "B": "0.73",
+     "C": "0.7",
+     "D": "0.079"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Add zeros to make them equal",
+      "board": [
+       "0.729",
+       "0.730",
+       "0.700",
+       "0.079"
+      ],
+      "say": [
+       "Zeros at the end after the point do not change the value. So make all of them three digits."
+      ],
+      "again": "0.7 is 7 tenths, that is 70 hundredths, that is 700 thousandths. The same value."
+     },
+     {
+      "h": "Step 2: Compare like whole numbers",
+      "board": [
+       "730 > 729 > 700 > 79"
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, 0.73.",
+    "trap": "More digits does not mean bigger. 0.729 is smaller than 0.73."
+   }
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "kind": "decAddSub",
+ "items": [
+  {
+   "title": "Adding decimals",
+   "goal": "Points one below the other",
+   "demo": {
+    "title": "Decimal addition",
+    "q": "471.37 + 8.029 = ?",
+    "opts": {
+     "A": "479.399",
+     "B": "551.66",
+     "C": "479.4",
+     "D": "480.399"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Set it out",
+      "board": [
+       "471.370",
+       "+ 8.029"
+      ],
+      "say": [
+       "Keep the points one below the other and put 0 in the empty place."
+      ],
+      "again": "The 8 in 8.029 is units, so it goes under the 1 of 471, not under the 7."
+     },
+     {
+      "h": "Step 2: Add",
+      "board": [
+       "471.370 + 8.029 = 479.399"
+      ]
+     }
+    ],
+    "answer": "So the right answer is A, 479.399.",
+    "trap": "Lining up the last digits gives a wrong answer like option B."
+   }
+  }
+ ]
+}

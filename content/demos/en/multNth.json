@@ -1,0 +1,37 @@
+{
+ "kind": "multNth",
+ "items": [
+  {
+   "title": "A given position among multiples",
+   "goal": "Find the first multiple first",
+   "demo": {
+    "title": "Multiples after 100",
+    "q": "Among numbers greater than 100 that are divisible by 16, in ascending order, which is third?",
+    "opts": {
+     "A": "128",
+     "B": "144",
+     "C": "112",
+     "D": "160"
+    },
+    "steps": [
+     {
+      "h": "Step 1: The first multiple after 100",
+      "board": [
+       "100 ÷ 16 = 6, remainder 4",
+       "16 × 7 = 112"
+      ],
+      "again": "Say the 16 table: 16, 32, 48, 64, 80, 96, 112. 96 is below 100, 112 above."
+     },
+     {
+      "h": "Step 2: The third",
+      "board": [
+       "112, 128, 144"
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, 144.",
+    "trap": "112 is the first, not the third."
+   }
+  }
+ ]
+}

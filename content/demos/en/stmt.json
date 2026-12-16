@@ -1,0 +1,33 @@
+{
+ "kind": "stmt",
+ "items": [
+  {
+   "title": "Find the true statement",
+   "goal": "Check each statement",
+   "demo": {
+    "title": "True statement",
+    "q": "Which statement is true?",
+    "opts": {
+     "A": "The smallest prime number is 1.",
+     "B": "0 is the smallest odd number.",
+     "C": "The diameter of a circle is twice its radius.",
+     "D": "A square has three sides."
+    },
+    "steps": [
+     {
+      "h": "Step 1: Check each one",
+      "board": [
+       "A: the smallest prime is 2, false",
+       "B: 0 is even, false",
+       "C: diameter = 2 × radius, true",
+       "D: a square has 4 sides, false"
+      ],
+      "again": "For each statement ask: is it always true? One example against it makes it false."
+     }
+    ],
+    "answer": "So the right answer is C.",
+    "tip": "Strike out the false ones first; what is left is true."
+   }
+  }
+ ]
+}

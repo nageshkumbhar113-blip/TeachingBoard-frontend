@@ -1,0 +1,39 @@
+{
+ "kind": "divisible",
+ "items": [
+  {
+   "title": "Divisibility test",
+   "goal": "Test of 9: sum of digits",
+   "demo": {
+    "title": "Divisible by 9?",
+    "q": "Which number is divisible by 9?",
+    "opts": {
+     "A": "41,005",
+     "B": "40,005",
+     "C": "40,105",
+     "D": "40,015"
+    },
+    "steps": [
+     {
+      "h": "Step 1: The test",
+      "board": [
+       "digit sum divisible by 9 → number divisible by 9"
+      ]
+     },
+     {
+      "h": "Step 2: Each option",
+      "board": [
+       "41,005: 4 + 1 + 5 = 10",
+       "40,005: 4 + 5 = 9 ✓",
+       "40,105: 10",
+       "40,015: 10"
+      ],
+      "again": "Zeros do not change the sum, so add only the non-zero digits."
+     }
+    ],
+    "answer": "So the right answer is B, 40,005.",
+    "tip": "The test of 3 is the same: the digit sum divisible by 3."
+   }
+  }
+ ]
+}

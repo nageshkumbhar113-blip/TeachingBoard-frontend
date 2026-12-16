@@ -1,0 +1,39 @@
+{
+ "kind": "primeCount",
+ "items": [
+  {
+   "title": "Counting primes",
+   "goal": "Count ten by ten",
+   "demo": {
+    "title": "Primes from 1 to 30",
+    "q": "How many prime numbers are there from 1 to 30?",
+    "opts": {
+     "A": "11",
+     "B": "9",
+     "C": "10",
+     "D": "12"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Write group by group",
+      "board": [
+       "1 to 10: 2, 3, 5, 7",
+       "11 to 20: 11, 13, 17, 19",
+       "21 to 30: 23, 29"
+      ],
+      "again": "Check 2, 3 and 5 for each number. 21 is divided by 3, 25 by 5, 27 by 3, so they are not prime."
+     },
+     {
+      "h": "Step 2: Total",
+      "board": [
+       "4 + 4 + 2 = 10"
+      ]
+     }
+    ],
+    "answer": "So the right answer is C, 10.",
+    "trap": "1 is not prime. Counting 1 gives 11.",
+    "tip": "Remember: there are 25 primes from 1 to 100."
+   }
+  }
+ ]
+}

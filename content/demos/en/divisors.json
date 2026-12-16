@@ -1,0 +1,42 @@
+{
+ "kind": "divisors",
+ "items": [
+  {
+   "title": "Sum of factors",
+   "goal": "Make pairs",
+   "demo": {
+    "title": "Factors",
+    "q": "What is the sum of all factors of 96?",
+    "opts": {
+     "A": "156",
+     "B": "252",
+     "C": "248",
+     "D": "192"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Pairs",
+      "board": [
+       "1 × 96, 2 × 48, 3 × 32",
+       "4 × 24, 6 × 16, 8 × 12"
+      ],
+      "say": [
+       "Make pairs whose product is 96. Start from 1. After 8 comes 12, so the pairs are complete."
+      ],
+      "again": "Every factor has a partner. Going up from the small ones, stop when you meet the big partner."
+     },
+     {
+      "h": "Step 2: Add",
+      "board": [
+       "1 + 2 + 3 + 4 + 6 + 8 = 24",
+       "96 + 48 + 32 + 24 + 16 + 12 = 228",
+       "24 + 228 = 252"
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, 252.",
+    "trap": "Do not forget 1 and 96 themselves."
+   }
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "kind": "missing",
+ "items": [
+  {
+   "title": "The missing number",
+   "goal": "The opposite operation",
+   "demo": {
+    "title": "Missing number",
+    "q": "If 90929 − □ = 38492, then □ = ?",
+    "opts": {
+     "A": "52437",
+     "B": "52537",
+     "C": "1,29,421",
+     "D": "52447"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Opposite operation",
+      "board": [
+       "big − □ = small → □ = big − small"
+      ],
+      "again": "If 10 − □ = 3 then □ = 10 − 3 = 7. The same with big numbers."
+     },
+     {
+      "h": "Step 2: Subtract",
+      "board": [
+       "90929 − 38492 = 52437",
+       "check: 38492 + 52437 = 90929"
+      ]
+     }
+    ],
+    "answer": "So the right answer is A, 52437.",
+    "trap": "Adding them gives option C."
+   }
+  }
+ ]
+}

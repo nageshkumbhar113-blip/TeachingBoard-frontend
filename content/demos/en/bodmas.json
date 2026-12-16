@@ -1,0 +1,38 @@
+{
+ "kind": "bodmas",
+ "items": [
+  {
+   "title": "The order of operations (BODMAS)",
+   "goal": "Divide and multiply first, then add and subtract",
+   "demo": {
+    "title": "Order of operations",
+    "q": "Solve: 14 ÷ 2 + 7 × 5 = ?",
+    "opts": {
+     "A": "70",
+     "B": "42",
+     "C": "49",
+     "D": "35"
+    },
+    "steps": [
+     {
+      "h": "Step 1: The order",
+      "board": [
+       "brackets, orders, divide, multiply, add, subtract"
+      ],
+      "again": "Do not just go left to right. Divide and multiply first, then add and subtract."
+     },
+     {
+      "h": "Step 2: Solve",
+      "board": [
+       "14 ÷ 2 = 7",
+       "7 × 5 = 35",
+       "7 + 35 = 42"
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, 42.",
+    "trap": "Going straight left to right, 7 plus 7 is 14, times 5, gives 70. That is the trap."
+   }
+  }
+ ]
+}
