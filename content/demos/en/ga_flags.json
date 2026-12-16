@@ -1,0 +1,36 @@
+{
+ "kind": "ga_flags",
+ "items": [
+  {
+   "title": "Flags cut on the diagonals",
+   "goal": "The four triangles from the diagonals have equal area",
+   "demo": {
+    "title": "Area of one flag",
+    "q": "A 12 cm by 16 cm paper is cut on both diagonals into four flags. Area of one flag?",
+    "opts": {
+     "A": "48 sq cm",
+     "B": "96 sq cm",
+     "C": "24 sq cm",
+     "D": "64 sq cm"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Total",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 160\" width=\"240\" height=\"160\"><rect x=\"20\" y=\"20\" width=\"200\" height=\"120\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\"/><g stroke=\"#1c7ed6\" stroke-width=\"2\"><line x1=\"20\" y1=\"20\" x2=\"220\" y2=\"140\"/><line x1=\"220\" y1=\"20\" x2=\"20\" y2=\"140\"/></g><text x=\"4\" y=\"18\" font-size=\"16\" font-weight=\"700\" fill=\"currentColor\">A</text><text x=\"222\" y=\"18\" font-size=\"16\" font-weight=\"700\" fill=\"currentColor\">B</text><text x=\"222\" y=\"156\" font-size=\"16\" font-weight=\"700\" fill=\"currentColor\">C</text><text x=\"4\" y=\"156\" font-size=\"16\" font-weight=\"700\" fill=\"currentColor\">D</text><text x=\"112\" y=\"72\" font-size=\"16\" font-weight=\"700\" fill=\"#1c7ed6\">O</text><text x=\"40\" y=\"40\" font-size=\"13\" font-weight=\"700\" fill=\"#e8590c\">25°</text></svg>",
+      "board": [
+       "12 × 16 = 192"
+      ]
+     },
+     {
+      "h": "Step 2: Four parts",
+      "board": [
+       "192 ÷ 4 = 48"
+      ],
+      "again": "The shapes look different, but base times height is the same for each because O is in the middle."
+     }
+    ],
+    "answer": "So the right answer is A, 48 sq cm."
+   }
+  }
+ ]
+}

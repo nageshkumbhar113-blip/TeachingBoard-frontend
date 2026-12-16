@@ -1,0 +1,36 @@
+{
+ "kind": "ga_nItems",
+ "items": [
+  {
+   "title": "Selling price of m = cost of n",
+   "goal": "Profit% = (n − m) ÷ m × 100",
+   "demo": {
+    "title": "Profit percent",
+    "q": "The selling price of 8 items equals the cost of 10. What is the profit percent?",
+    "opts": {
+     "A": "20%",
+     "B": "25%",
+     "C": "2%",
+     "D": "80%"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Let one cost 1",
+      "board": [
+       "8 items cost 8, sell for 10"
+      ],
+      "again": "Selling 8 brings the money of 10, so the profit is the price of 2."
+     },
+     {
+      "h": "Step 2: Percent",
+      "board": [
+       "2 ÷ 8 × 100 = 25%"
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, 25%.",
+    "trap": "2 ÷ 10 = 20% uses the wrong base; profit is on cost."
+   }
+  }
+ ]
+}

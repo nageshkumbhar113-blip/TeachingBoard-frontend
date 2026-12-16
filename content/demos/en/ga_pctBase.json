@@ -1,0 +1,36 @@
+{
+ "kind": "ga_pctBase",
+ "items": [
+  {
+   "title": "More by what percent: which base",
+   "goal": "The number after \"than\" is the base",
+   "demo": {
+    "title": "Comparing attendance",
+    "q": "October attendance is 80 and August is 75. October is what percent more than August?",
+    "opts": {
+     "A": "5%",
+     "B": "6.67%",
+     "C": "6.25%",
+     "D": "20%"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Difference",
+      "board": [
+       "80 − 75 = 5"
+      ]
+     },
+     {
+      "h": "Step 2: Base = August",
+      "board": [
+       "5 ÷ 75 × 100 = 6.67%"
+      ],
+      "again": "It compares with August, so August's 75 is the base. Asked the other way, 80 would be the base."
+     }
+    ],
+    "answer": "So the right answer is B, 6.67%.",
+    "trap": "5 ÷ 80 = 6.25% uses the wrong base."
+   }
+  }
+ ]
+}

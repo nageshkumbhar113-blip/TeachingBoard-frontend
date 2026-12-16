@@ -1,0 +1,37 @@
+{
+ "kind": "ga_rightCnt",
+ "items": [
+  {
+   "title": "How often a right angle",
+   "goal": "22 times in 12 hours",
+   "demo": {
+    "title": "In one day",
+    "q": "How many times in a day (24 hours) do the hands make a right angle?",
+    "opts": {
+     "A": "48",
+     "B": "44",
+     "C": "22",
+     "D": "24"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Twice an hour",
+      "board": [
+       "12 hours × 2 = 24"
+      ],
+      "again": "The minute hand is once 90 degrees ahead and once 90 behind, so about twice an hour."
+     },
+     {
+      "h": "Step 2: Shared times",
+      "board": [
+       "3:00 and 9:00 count for two hours → 24 − 2 = 22",
+       "24 hours: 22 × 2 = 44"
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, 44.",
+    "tip": "Hands together: 11 times in 12 hours; opposite: 11 times."
+   }
+  }
+ ]
+}

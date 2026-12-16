@@ -1,0 +1,36 @@
+{
+ "kind": "ga_consec",
+ "items": [
+  {
+   "title": "Consecutive even numbers",
+   "goal": "Middle = sum ÷ count",
+   "demo": {
+    "title": "The largest",
+    "q": "5 consecutive even numbers add to 120. What is the largest?",
+    "opts": {
+     "A": "24",
+     "B": "28",
+     "C": "26",
+     "D": "30"
+    },
+    "steps": [
+     {
+      "h": "Step 1: The middle one",
+      "board": [
+       "120 ÷ 5 = 24"
+      ],
+      "again": "Consecutive numbers balance around the middle, so the average is the middle one."
+     },
+     {
+      "h": "Step 2: Both sides",
+      "board": [
+       "20, 22, 24, 26, 28"
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, 28.",
+    "tip": "With an even count, like 10, the sum ÷ 10 is the average of the two middle ones."
+   }
+  }
+ ]
+}

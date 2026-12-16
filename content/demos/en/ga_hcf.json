@@ -1,0 +1,38 @@
+{
+ "kind": "ga_hcf",
+ "items": [
+  {
+   "title": "Equal bundles: HCF",
+   "goal": "The biggest equal bundle = HCF",
+   "demo": {
+    "title": "How many in a bundle",
+    "q": "36 pens and 48 pencils are tied in bundles of one kind each, all bundles the same size. What is the largest bundle?",
+    "opts": {
+     "A": "6",
+     "B": "12",
+     "C": "144",
+     "D": "4"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Factors",
+      "board": [
+       "36 = 2 × 2 × 3 × 3",
+       "48 = 2 × 2 × 2 × 2 × 3",
+       "common = 2 × 2 × 3 = 12"
+      ],
+      "again": "The bundle size must divide both, and be the biggest. That is the HCF."
+     },
+     {
+      "h": "Step 2: Check",
+      "board": [
+       "36 ÷ 12 = 3, 48 ÷ 12 = 4"
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, 12.",
+    "tip": "Sharing, cutting, bundles → HCF. Meeting again, the least number → LCM."
+   }
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "kind": "ga_wage",
+ "items": [
+  {
+   "title": "Wages",
+   "goal": "One worker's pay for one day first",
+   "demo": {
+    "title": "New wages",
+    "q": "12 workers earn 7200 rupees for 5 days. What do 8 workers earn for 9 days?",
+    "opts": {
+     "A": "8640",
+     "B": "7200",
+     "C": "9600",
+     "D": "6480"
+    },
+    "steps": [
+     {
+      "h": "Step 1: One worker, one day",
+      "board": [
+       "12 × 5 = 60 worker-days",
+       "7200 ÷ 60 = 120"
+      ]
+     },
+     {
+      "h": "Step 2: New",
+      "board": [
+       "8 × 9 = 72 worker-days",
+       "72 × 120 = 8640"
+      ],
+      "again": "Pay grows with both workers and days, so multiply them into worker-days."
+     }
+    ],
+    "answer": "So the right answer is A, 8640."
+   }
+  }
+ ]
+}

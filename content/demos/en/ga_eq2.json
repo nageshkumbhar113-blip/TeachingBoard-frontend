@@ -1,0 +1,37 @@
+{
+ "kind": "ga_eq2",
+ "items": [
+  {
+   "title": "Two items, two prices",
+   "goal": "Add the two lines and subtract them",
+   "demo": {
+    "title": "Price of a plate",
+    "q": "2 plates and 3 bowls cost 130 rupees; 3 plates and 2 bowls cost 120. What does one plate cost?",
+    "opts": {
+     "A": "20",
+     "B": "30",
+     "C": "50",
+     "D": "25"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Add",
+      "board": [
+       "5 plates + 5 bowls = 250",
+       "1 plate + 1 bowl = 50"
+      ]
+     },
+     {
+      "h": "Step 2: Subtract",
+      "board": [
+       "first − second: bowl − plate = 10",
+       "plate = (50 − 10) ÷ 2 = 20"
+      ],
+      "again": "With sum and difference known, the smaller = (sum − difference) ÷ 2. The bowl costs 10 more, so the plate is smaller."
+     }
+    ],
+    "answer": "So the right answer is A, 20."
+   }
+  }
+ ]
+}

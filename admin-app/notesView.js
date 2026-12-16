@@ -123,7 +123,9 @@
 @media (prefers-color-scheme:dark){.nv{--nv-fg:#e8ebf1;--nv-mute:#a3abb8;--nv-card:#1f2530;--nv-bg:#161b23;--nv-focus:#3a3220}.nv-tip,.nv-sol{background:#173226}.nv-trap{background:#3a1d1d}.nv-imp{background:#1c2540}}`;
   // ── 👩‍🏫 teaching demos: one solved question per type (kind), written once, used in notes, after a test and in the live class ──
   const DD = lang => ((root.DEMO_DATA || {})[lang === 'en' ? 'en' : 'mr'] || {});
-  function demoSteps(kind, lang) { return (DD(lang)[kind] || []).map(it => ({ t: 'step', title: it.title, goal: it.goal || '', min: it.min || 3, keys: [kind], blocks: [{ t: 'demo', ...it.demo }] })); }
+  // alias: a kind of another course that is the same type as a written demo (TET / AISSEE ga_x → m7x) uses that demo
+  const DI = (kind, lang) => { const d = DD(lang), a = (root.DEMO_DATA || {}).alias || {}; return d[kind] || d[a[kind]] || []; };
+  function demoSteps(kind, lang) { return DI(kind, lang).map(it => ({ t: 'step', title: it.title, goal: it.goal || '', min: it.min || 3, keys: [kind], blocks: [{ t: 'demo', ...it.demo }] })); }
   // the kinds of a lesson in the engine (by its name, or the notes id for MAHATET / AISSEE)
   function kindsOf(exam, name, id) {
     const G = (S.GROUPS || {})[String(exam)] || {}, T = SRC(exam, 'mr') || {};
@@ -135,6 +137,6 @@
     const blocks = [...new Set(kinds)].flatMap(k => demoSteps(k, lang)); if (!blocks.length) return null;
     let k = 0; blocks.forEach(b => (b.n = ++k)); return { id: 'demo', lang: lang === 'en' ? 'en' : 'mr', title: title || (lang === 'en' ? 'How to solve it' : 'कसे सोडवायचे'), blocks };
   }
-  E.demo = { has: (kind, lang) => !!(DD(lang)[kind] || []).length, items: (kind, lang) => DD(lang)[kind] || [], steps: demoSteps, note: demoNote, kinds: lang => Object.keys(DD(lang)) };
+  E.demo = { has: (kind, lang) => !!DI(kind, lang).length, items: DI, steps: demoSteps, note: demoNote, kinds: lang => [...Object.keys(DD(lang)), ...Object.keys((root.DEMO_DATA || {}).alias || {}).filter(k => DI(k, lang).length)] };
   E.notes = { list, get, html, css, stepKeys };
 })(typeof window !== 'undefined' ? window : globalThis);

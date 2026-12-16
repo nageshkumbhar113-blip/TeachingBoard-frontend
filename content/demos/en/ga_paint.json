@@ -1,0 +1,43 @@
+{
+ "kind": "ga_paint",
+ "items": [
+  {
+   "title": "Cost of painting a box",
+   "goal": "Change cm to m first",
+   "demo": {
+    "title": "Painting cost",
+    "q": "A 90 cm by 150 cm by 60 cm box is painted outside at 20 rupees a sq m. What is the cost?",
+    "opts": {
+     "A": "111.60",
+     "B": "5.58",
+     "C": "1116",
+     "D": "55.80"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Metres",
+      "board": [
+       "0.9 m, 1.5 m, 0.6 m"
+      ]
+     },
+     {
+      "h": "Step 2: Surface area",
+      "board": [
+       "2(0.9 × 1.5 + 1.5 × 0.6 + 0.9 × 0.6)",
+       "2(1.35 + 0.9 + 0.54) = 5.58 sq m"
+      ],
+      "again": "A box has 6 faces in matching pairs, so find three areas and double."
+     },
+     {
+      "h": "Step 3: Cost",
+      "board": [
+       "5.58 × 20 = 111.60"
+      ]
+     }
+    ],
+    "answer": "So the right answer is A, 111.60 rupees.",
+    "trap": "In cm you get 55,800 sq cm, but the rate is per sq m."
+   }
+  }
+ ]
+}

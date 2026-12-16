@@ -1,0 +1,44 @@
+{
+ "kind": "lcm",
+ "items": [
+  {
+   "title": "LCM and HCF",
+   "goal": "Prime factors: HCF = common, LCM = all, most times",
+   "demo": {
+    "title": "12 and 18",
+    "q": "What is the LCM of 12 and 18?",
+    "opts": {
+     "A": "6",
+     "B": "36",
+     "C": "216",
+     "D": "72"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Factors",
+      "board": [
+       "12 = 2 × 2 × 3",
+       "18 = 2 × 3 × 3"
+      ]
+     },
+     {
+      "h": "Step 2: LCM",
+      "board": [
+       "2 × 2 × 3 × 3 = 36",
+       "HCF = 2 × 3 = 6"
+      ],
+      "again": "In the LCM take each factor as many times as it appears most: 2 twice, 3 twice."
+     },
+     {
+      "h": "Step 3: Check",
+      "board": [
+       "6 × 36 = 216 = 12 × 18 ✓"
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, 36.",
+    "trap": "216 is the product, not the LCM."
+   }
+  }
+ ]
+}

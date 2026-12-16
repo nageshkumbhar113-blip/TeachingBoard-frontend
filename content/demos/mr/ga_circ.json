@@ -1,0 +1,37 @@
+{
+ "kind": "ga_circ",
+ "items": [
+  {
+   "title": "स्पर्शिका व त्रिज्या",
+   "goal": "स्पर्शिका ⊥ त्रिज्या",
+   "demo": {
+    "title": "∠AOB किती",
+    "q": "D बिंदूतून वर्तुळाला DA व DB स्पर्शिका आहेत, O केंद्र. ∠ADB = 50° तर ∠AOB = ?",
+    "opts": {
+     "A": "130°",
+     "B": "50°",
+     "C": "40°",
+     "D": "230°"
+    },
+    "steps": [
+     {
+      "h": "पायरी 1: काटकोन",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 260 180\" width=\"260\" height=\"180\"><circle cx=\"80\" cy=\"90\" r=\"60\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\"/><g stroke=\"#1c7ed6\" stroke-width=\"2\"><line x1=\"80\" y1=\"30\" x2=\"245\" y2=\"90\"/><line x1=\"80\" y1=\"150\" x2=\"245\" y2=\"90\"/></g><g stroke=\"#e8590c\" stroke-width=\"2\" stroke-dasharray=\"5 4\"><line x1=\"80\" y1=\"90\" x2=\"80\" y2=\"30\"/><line x1=\"80\" y1=\"90\" x2=\"80\" y2=\"150\"/></g><circle cx=\"80\" cy=\"90\" r=\"4\" fill=\"currentColor\"/><text x=\"64\" y=\"96\" font-size=\"16\" font-weight=\"700\" fill=\"currentColor\">O</text><text x=\"72\" y=\"24\" font-size=\"16\" font-weight=\"700\" fill=\"currentColor\">A</text><text x=\"72\" y=\"172\" font-size=\"16\" font-weight=\"700\" fill=\"currentColor\">B</text><text x=\"240\" y=\"84\" font-size=\"16\" font-weight=\"700\" fill=\"currentColor\">D</text><text x=\"200\" y=\"96\" font-size=\"13\" font-weight=\"700\" fill=\"#e8590c\">50°</text></svg>",
+      "board": [
+       "∠OAD = ∠OBD = 90°"
+      ],
+      "again": "स्पर्शबिंदूत त्रिज्या स्पर्शिकेला लंब असते. चौकोन OADB मध्ये दोन कोन 90 अंश."
+     },
+     {
+      "h": "पायरी 2: चौकोन",
+      "board": [
+       "360° − 90° − 90° − 50° = 130°"
+      ]
+     }
+    ],
+    "answer": "म्हणून बरोबर उत्तर A, 130°.",
+    "tip": "विशालकंस = 360° − लघुकंस = 230°."
+   }
+  }
+ ]
+}

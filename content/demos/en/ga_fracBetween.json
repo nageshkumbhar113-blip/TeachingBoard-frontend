@@ -1,0 +1,39 @@
+{
+ "kind": "ga_fracBetween",
+ "items": [
+  {
+   "title": "A number between two fractions",
+   "goal": "Change all to decimals",
+   "demo": {
+    "title": "Which lies between",
+    "q": "Which number lies between 2/9 and 4/7?",
+    "opts": {
+     "A": "1/5",
+     "B": "1/2",
+     "C": "3/5",
+     "D": "2/3"
+    },
+    "steps": [
+     {
+      "h": "Step 1: The ends",
+      "board": [
+       "2/9 = 0.22",
+       "4/7 = 0.57"
+      ]
+     },
+     {
+      "h": "Step 2: Options",
+      "board": [
+       "1/5 = 0.2 ✗",
+       "1/2 = 0.5 ✓",
+       "3/5 = 0.6 ✗",
+       "2/3 = 0.67 ✗"
+      ],
+      "again": "Only 0.5 is above 0.22 and below 0.57."
+     }
+    ],
+    "answer": "So the right answer is B, 1/2."
+   }
+  }
+ ]
+}

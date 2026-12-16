@@ -1,0 +1,37 @@
+{
+ "kind": "ga_cfac",
+ "items": [
+  {
+   "title": "Common divisors",
+   "goal": "Common divisors = divisors of the HCF",
+   "demo": {
+    "title": "How many common divisors",
+    "q": "How many common divisors do 120 and 150 have?",
+    "opts": {
+     "A": "6",
+     "B": "8",
+     "C": "4",
+     "D": "10"
+    },
+    "steps": [
+     {
+      "h": "Step 1: HCF",
+      "board": [
+       "150 − 120 = 30",
+       "120 ÷ 30 = 4 ✓, 150 ÷ 30 = 5 ✓",
+       "HCF = 30"
+      ],
+      "again": "A number dividing both also divides their difference, so start from the difference 30."
+     },
+     {
+      "h": "Step 2: Divisors of 30",
+      "board": [
+       "1, 2, 3, 5, 6, 10, 15, 30 → 8"
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, 8."
+   }
+  }
+ ]
+}

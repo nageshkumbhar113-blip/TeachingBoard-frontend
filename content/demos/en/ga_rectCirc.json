@@ -1,0 +1,37 @@
+{
+ "kind": "ga_rectCirc",
+ "items": [
+  {
+   "title": "Rectangle inside a circle",
+   "goal": "The rectangle's diagonal = the circle's diameter",
+   "demo": {
+    "title": "The radius",
+    "q": "A 56 m by 42 m field has its corners on a circular garden's edge. Find the radius.",
+    "opts": {
+     "A": "35 m",
+     "B": "70 m",
+     "C": "49 m",
+     "D": "28 m"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Diagonal",
+      "board": [
+       "56² + 42² = 3136 + 1764 = 4900",
+       "diagonal = 70"
+      ],
+      "again": "56 and 42 are 14 times 4 and 3, the 3, 4, 5 triple: diagonal 14 × 5 = 70."
+     },
+     {
+      "h": "Step 2: Radius",
+      "board": [
+       "70 ÷ 2 = 35"
+      ]
+     }
+    ],
+    "answer": "So the right answer is A, 35 m.",
+    "tip": "Garden left = 3850 − 2352 = 1498 sq m."
+   }
+  }
+ ]
+}

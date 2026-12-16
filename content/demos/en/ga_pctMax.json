@@ -1,0 +1,33 @@
+{
+ "kind": "ga_pctMax",
+ "items": [
+  {
+   "title": "Which subject has the higher percent",
+   "goal": "Turn all into out of 100",
+   "demo": {
+    "title": "The best subject",
+    "q": "Hindi 126 out of 150, Science 66 out of 75, English 72 out of 90, Maths 85 out of 100. Which has the highest percent?",
+    "opts": {
+     "A": "Hindi",
+     "B": "Science",
+     "C": "English",
+     "D": "Maths"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Percents",
+      "board": [
+       "126/150 = 84%",
+       "66/75 = 88%",
+       "72/90 = 80%",
+       "85/100 = 85%"
+      ],
+      "again": "More marks is not more percent. Each subject is out of a different total, so compare out of 100."
+     }
+    ],
+    "answer": "So the right answer is B, Science.",
+    "trap": "Hindi has the most marks, 126, but Science has the best percent."
+   }
+  }
+ ]
+}

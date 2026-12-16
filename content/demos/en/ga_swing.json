@@ -1,0 +1,37 @@
+{
+ "kind": "ga_swing",
+ "items": [
+  {
+   "title": "From loss to profit",
+   "goal": "Loss% + profit% = the added money",
+   "demo": {
+    "title": "Cost price",
+    "q": "Selling an item gives a 7% loss. Raising the price by 480 rupees gives a 5% profit. Find the cost.",
+    "opts": {
+     "A": "4000",
+     "B": "480",
+     "C": "3600",
+     "D": "4800"
+    },
+    "steps": [
+     {
+      "h": "Step 1: The jump in percent",
+      "board": [
+       "−7% to +5% = 12%"
+      ],
+      "again": "7 percent to get from loss to zero, then 5 more. 12 in all."
+     },
+     {
+      "h": "Step 2: Cost",
+      "board": [
+       "12% = 480, 1% = 40",
+       "100% = 4000"
+      ]
+     }
+    ],
+    "answer": "So the right answer is A, 4000.",
+    "tip": "If both are profits, like 5% and 12%, take the difference, 7%."
+   }
+  }
+ ]
+}

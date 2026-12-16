@@ -1,0 +1,37 @@
+{
+ "kind": "ga_lcmRem",
+ "items": [
+  {
+   "title": "LCM: the same remainder",
+   "goal": "Answer = LCM + remainder",
+   "demo": {
+    "title": "Smallest number",
+    "q": "A number leaves remainder 3 when divided by 6, 8 or 10. What is the smallest such number?",
+    "opts": {
+     "A": "120",
+     "B": "123",
+     "C": "117",
+     "D": "243"
+    },
+    "steps": [
+     {
+      "h": "Step 1: LCM",
+      "board": [
+       "6 = 2 × 3, 8 = 2 × 2 × 2, 10 = 2 × 5",
+       "LCM = 8 × 3 × 5 = 120"
+      ]
+     },
+     {
+      "h": "Step 2: Add the remainder",
+      "board": [
+       "120 + 3 = 123"
+      ],
+      "again": "120 divides exactly by all three. Take 3 more and 3 is left each time."
+     }
+    ],
+    "answer": "So the right answer is B, 123.",
+    "tip": "If it is short by 2 each time, take LCM − 2."
+   }
+  }
+ ]
+}

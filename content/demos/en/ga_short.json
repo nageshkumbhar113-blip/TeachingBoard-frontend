@@ -1,0 +1,36 @@
+{
+ "kind": "ga_short",
+ "items": [
+  {
+   "title": "Giving more falls short",
+   "goal": "Shortfall ÷ extra each = people",
+   "demo": {
+    "title": "How many children",
+    "q": "Giving 12 notebooks to each child uses them all. Giving 15 each falls 30 short. How many children?",
+    "opts": {
+     "A": "10",
+     "B": "30",
+     "C": "12",
+     "D": "120"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Extra for each",
+      "board": [
+       "15 − 12 = 3 more each"
+      ]
+     },
+     {
+      "h": "Step 2: Children",
+      "board": [
+       "30 ÷ 3 = 10 children",
+       "notebooks = 10 × 12 = 120"
+      ],
+      "again": "Giving each child 3 more made it 30 short, so the children are 30 ÷ 3."
+     }
+    ],
+    "answer": "So the right answer is A, 10."
+   }
+  }
+ ]
+}

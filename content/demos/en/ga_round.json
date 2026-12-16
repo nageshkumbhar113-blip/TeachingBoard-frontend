@@ -1,0 +1,37 @@
+{
+ "kind": "ga_round",
+ "items": [
+  {
+   "title": "Rounds of a field",
+   "goal": "One round = the perimeter",
+   "demo": {
+    "title": "The breadth",
+    "q": "10 rounds of a rectangular field 60 m long make 2 km. Find its breadth.",
+    "opts": {
+     "A": "40 m",
+     "B": "50 m",
+     "C": "140 m",
+     "D": "20 m"
+    },
+    "steps": [
+     {
+      "h": "Step 1: One round",
+      "board": [
+       "2 km = 2000 m",
+       "2000 ÷ 10 = 200 m = perimeter"
+      ]
+     },
+     {
+      "h": "Step 2: Breadth",
+      "board": [
+       "l + b = 100",
+       "b = 100 − 60 = 40"
+      ],
+      "again": "One round along the edge is two lengths and two breadths. Half a round is one of each."
+     }
+    ],
+    "answer": "So the right answer is A, 40 m."
+   }
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "kind": "ga_net",
+ "items": [
+  {
+   "title": "घडण: समोरासमोरची पृष्ठे",
+   "goal": "ओळीत एक सोडून पुढचे समोरासमोर",
+   "demo": {
+    "title": "A च्या समोर",
+    "q": "घनाच्या घडणीत B, A, F, C एका ओळीत आहेत, D हे C च्या वर आणि E हे A च्या खाली. A च्या समोर कोणते पृष्ठ?",
+    "opts": {
+     "A": "B",
+     "B": "F",
+     "C": "C",
+     "D": "D"
+    },
+    "steps": [
+     {
+      "h": "पायरी 1: ओळ",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 260 180\" width=\"260\" height=\"180\"><rect x=\"10\" y=\"65\" width=\"58\" height=\"58\" fill=\"#d0ebff\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"32\" y=\"101\" font-size=\"18\" font-weight=\"700\" fill=\"#1c7ed6\">B</text><rect x=\"70\" y=\"65\" width=\"58\" height=\"58\" fill=\"#d0ebff\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"92\" y=\"101\" font-size=\"18\" font-weight=\"700\" fill=\"#1c7ed6\">A</text><rect x=\"130\" y=\"65\" width=\"58\" height=\"58\" fill=\"#d0ebff\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"152\" y=\"101\" font-size=\"18\" font-weight=\"700\" fill=\"#1c7ed6\">F</text><rect x=\"190\" y=\"65\" width=\"58\" height=\"58\" fill=\"#d0ebff\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"212\" y=\"101\" font-size=\"18\" font-weight=\"700\" fill=\"#1c7ed6\">C</text><rect x=\"190\" y=\"5\" width=\"58\" height=\"58\" fill=\"#d0ebff\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"212\" y=\"41\" font-size=\"18\" font-weight=\"700\" fill=\"#1c7ed6\">D</text><rect x=\"70\" y=\"125\" width=\"58\" height=\"58\" fill=\"#d0ebff\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"92\" y=\"161\" font-size=\"18\" font-weight=\"700\" fill=\"#1c7ed6\">E</text></svg>",
+      "board": [
+       "B, F: समोरासमोर",
+       "A, C: समोरासमोर"
+      ],
+      "again": "ओळ गुंडाळली की चार पृष्ठे एका पट्ट्यासारखी फिरतात; एक सोडून पुढचे पृष्ठ बरोबर समोर येते."
+     },
+     {
+      "h": "पायरी 2: उरलेले",
+      "board": [
+       "D आणि E समोरासमोर"
+      ]
+     }
+    ],
+    "answer": "म्हणून बरोबर उत्तर C, C.",
+    "tip": "लगतची पृष्ठे कधीच समोरासमोर नसतात."
+   }
+  }
+ ]
+}

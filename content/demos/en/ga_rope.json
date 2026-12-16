@@ -1,0 +1,37 @@
+{
+ "kind": "ga_rope",
+ "items": [
+  {
+   "title": "Cutting a doubled rope",
+   "goal": "One cut on a doubled rope = two cuts on the rope",
+   "demo": {
+    "title": "How many pieces",
+    "q": "A 12 m rope is folded so the ends meet, and the doubled rope is cut at 2 places. How many pieces?",
+    "opts": {
+     "A": "3",
+     "B": "4",
+     "C": "5",
+     "D": "6"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Cuts on the real rope",
+      "board": [
+       "2 cuts × 2 strands = 4 cuts",
+       "4 cuts → 5 pieces"
+      ],
+      "again": "The scissors go through both strands. Unfold the rope and you see 4 cuts."
+     },
+     {
+      "h": "Step 2: Lengths",
+      "board": [
+       "2, 2, 4, 2, 2 m"
+      ]
+     }
+    ],
+    "answer": "So the right answer is C, 5.",
+    "tip": "The middle piece at the fold is twice as long."
+   }
+  }
+ ]
+}

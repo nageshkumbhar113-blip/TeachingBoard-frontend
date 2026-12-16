@@ -1,0 +1,36 @@
+{
+ "kind": "ga_flags",
+ "items": [
+  {
+   "title": "कर्णांवर कापून पताका",
+   "goal": "कर्णांनी झालेले चारही त्रिकोण क्षेत्रफळात समान",
+   "demo": {
+    "title": "एका पताकेचे क्षेत्रफळ",
+    "q": "12 सेमी × 16 सेमी आयताकृती कागद दोन्ही कर्णांवर कापून चार पताका केल्या. एका पताकेचे क्षेत्रफळ?",
+    "opts": {
+     "A": "48 चौसेमी",
+     "B": "96 चौसेमी",
+     "C": "24 चौसेमी",
+     "D": "64 चौसेमी"
+    },
+    "steps": [
+     {
+      "h": "पायरी 1: एकूण",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 160\" width=\"240\" height=\"160\"><rect x=\"20\" y=\"20\" width=\"200\" height=\"120\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\"/><g stroke=\"#1c7ed6\" stroke-width=\"2\"><line x1=\"20\" y1=\"20\" x2=\"220\" y2=\"140\"/><line x1=\"220\" y1=\"20\" x2=\"20\" y2=\"140\"/></g><text x=\"4\" y=\"18\" font-size=\"16\" font-weight=\"700\" fill=\"currentColor\">A</text><text x=\"222\" y=\"18\" font-size=\"16\" font-weight=\"700\" fill=\"currentColor\">B</text><text x=\"222\" y=\"156\" font-size=\"16\" font-weight=\"700\" fill=\"currentColor\">C</text><text x=\"4\" y=\"156\" font-size=\"16\" font-weight=\"700\" fill=\"currentColor\">D</text><text x=\"112\" y=\"72\" font-size=\"16\" font-weight=\"700\" fill=\"#1c7ed6\">O</text><text x=\"40\" y=\"40\" font-size=\"13\" font-weight=\"700\" fill=\"#e8590c\">25°</text></svg>",
+      "board": [
+       "12 × 16 = 192"
+      ]
+     },
+     {
+      "h": "पायरी 2: चार भाग",
+      "board": [
+       "192 ÷ 4 = 48"
+      ],
+      "again": "आकार वेगळे दिसले तरी प्रत्येक त्रिकोणाचा पाया आणि उंची यांचा गुणाकार सारखाच, कारण O मधोमध आहे."
+     }
+    ],
+    "answer": "म्हणून बरोबर उत्तर A, 48 चौसेमी."
+   }
+  }
+ ]
+}

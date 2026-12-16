@@ -1,0 +1,39 @@
+{
+ "kind": "ga_sqrt",
+ "items": [
+  {
+   "title": "Square root of a decimal",
+   "goal": "The decimal places halve",
+   "demo": {
+    "title": "Sum of roots",
+    "q": "√0.81 + √0.0016 = ?",
+    "opts": {
+     "A": "0.94",
+     "B": "0.13",
+     "C": "0.904",
+     "D": "9.4"
+    },
+    "steps": [
+     {
+      "h": "Step 1: First",
+      "board": [
+       "√81 = 9, two places → one place",
+       "√0.81 = 0.9"
+      ],
+      "again": "0.9 × 0.9 = 0.81. Squaring a one-place decimal gives two places, so the root has half."
+     },
+     {
+      "h": "Step 2: Second",
+      "board": [
+       "√16 = 4, four places → two",
+       "√0.0016 = 0.04",
+       "0.9 + 0.04 = 0.94"
+      ]
+     }
+    ],
+    "answer": "So the right answer is A, 0.94.",
+    "trap": "√0.0016 is not 0.4; 0.4 × 0.4 = 0.16."
+   }
+  }
+ ]
+}

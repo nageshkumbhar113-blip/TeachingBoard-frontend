@@ -1,0 +1,37 @@
+{
+ "kind": "ga_rectDiag",
+ "items": [
+  {
+   "title": "आयताचे कर्ण व कोन",
+   "goal": "कर्ण समान व दुभागतात → समद्विभुज त्रिकोण",
+   "demo": {
+    "title": "∠BOC किती",
+    "q": "आयत ABCD चे कर्ण O मध्ये छेदतात. ∠OAB = 25° तर ∠BOC = ?",
+    "opts": {
+     "A": "25°",
+     "B": "130°",
+     "C": "65°",
+     "D": "50°"
+    },
+    "steps": [
+     {
+      "h": "पायरी 1: समद्विभुज",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 160\" width=\"240\" height=\"160\"><rect x=\"20\" y=\"20\" width=\"200\" height=\"120\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\"/><g stroke=\"#1c7ed6\" stroke-width=\"2\"><line x1=\"20\" y1=\"20\" x2=\"220\" y2=\"140\"/><line x1=\"220\" y1=\"20\" x2=\"20\" y2=\"140\"/></g><text x=\"4\" y=\"18\" font-size=\"16\" font-weight=\"700\" fill=\"currentColor\">A</text><text x=\"222\" y=\"18\" font-size=\"16\" font-weight=\"700\" fill=\"currentColor\">B</text><text x=\"222\" y=\"156\" font-size=\"16\" font-weight=\"700\" fill=\"currentColor\">C</text><text x=\"4\" y=\"156\" font-size=\"16\" font-weight=\"700\" fill=\"currentColor\">D</text><text x=\"112\" y=\"72\" font-size=\"16\" font-weight=\"700\" fill=\"#1c7ed6\">O</text><text x=\"40\" y=\"40\" font-size=\"13\" font-weight=\"700\" fill=\"#e8590c\">25°</text></svg>",
+      "board": [
+       "OA = OB → ∠OBA = 25°",
+       "∠AOB = 180° − 50° = 130°"
+      ],
+      "again": "आयताचे कर्ण समान आणि मध्यावर दुभागतात, म्हणून OA आणि OB समान. समान बाजूंसमोरचे कोन समान."
+     },
+     {
+      "h": "पायरी 2: रेषीय जोडी",
+      "board": [
+       "∠BOC = 180° − 130° = 50°"
+      ]
+     }
+    ],
+    "answer": "म्हणून बरोबर उत्तर D, 50°."
+   }
+  }
+ ]
+}

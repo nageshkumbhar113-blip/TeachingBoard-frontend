@@ -1,0 +1,38 @@
+{
+ "kind": "ga_unit",
+ "items": [
+  {
+   "title": "Unit digit of a power",
+   "goal": "The unit digit repeats in a cycle of 4",
+   "demo": {
+    "title": "23 to the power 71",
+    "q": "23 is multiplied by itself 71 times. What is the unit digit?",
+    "opts": {
+     "A": "3",
+     "B": "9",
+     "C": "7",
+     "D": "1"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Only the unit digit",
+      "board": [
+       "3, 3 × 3 = 9, 9 × 3 = 27 → 7, 7 × 3 = 21 → 1",
+       "cycle: 3, 9, 7, 1"
+      ],
+      "again": "The unit digit depends only on unit digits; the 20 does not matter. After 4 steps the digit comes back."
+     },
+     {
+      "h": "Step 2: 71 ÷ 4",
+      "board": [
+       "71 = 4 × 17 + 3",
+       "third in the cycle = 7"
+      ]
+     }
+    ],
+    "answer": "So the right answer is C, 7.",
+    "tip": "If the remainder is 0, take the fourth digit. 0, 1, 5, 6 never change."
+   }
+  }
+ ]
+}

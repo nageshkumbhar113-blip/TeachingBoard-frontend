@@ -1,0 +1,36 @@
+{
+ "kind": "ga_scale",
+ "items": [
+  {
+   "title": "Area when sides change",
+   "goal": "New area = old × both changes",
+   "demo": {
+    "title": "New area",
+    "q": "A rectangle has area 400 sq cm. Its length is doubled and breadth tripled. New area?",
+    "opts": {
+     "A": "2400",
+     "B": "800",
+     "C": "1200",
+     "D": "500"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Factors",
+      "board": [
+       "2 × 3 = 6 times"
+      ],
+      "again": "Area is length times breadth, so the changes multiply, not add."
+     },
+     {
+      "h": "Step 2: Area",
+      "board": [
+       "400 × 6 = 2400"
+      ]
+     }
+    ],
+    "answer": "So the right answer is A, 2400.",
+    "tip": "Double one side and halve the other: the area stays."
+   }
+  }
+ ]
+}

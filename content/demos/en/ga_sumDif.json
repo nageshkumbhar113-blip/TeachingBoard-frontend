@@ -1,0 +1,37 @@
+{
+ "kind": "ga_sumDif",
+ "items": [
+  {
+   "title": "Sum and difference",
+   "goal": "Smaller = (sum − difference) ÷ 2",
+   "demo": {
+    "title": "Price of the stool",
+    "q": "A bench and a stool cost 900 rupees. The bench costs 300 more than the stool. What does the stool cost?",
+    "opts": {
+     "A": "300",
+     "B": "600",
+     "C": "450",
+     "D": "200"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Take away the extra",
+      "board": [
+       "900 − 300 = 600 = two stools"
+      ],
+      "again": "Take the extra 300 off the bench and both become equal."
+     },
+     {
+      "h": "Step 2: Half",
+      "board": [
+       "600 ÷ 2 = 300",
+       "bench = 600"
+      ]
+     }
+    ],
+    "answer": "So the right answer is A, 300.",
+    "trap": "450 is the plain half; it forgets the difference."
+   }
+  }
+ ]
+}

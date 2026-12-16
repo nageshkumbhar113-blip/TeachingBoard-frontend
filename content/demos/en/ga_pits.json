@@ -1,0 +1,37 @@
+{
+ "kind": "ga_pits",
+ "items": [
+  {
+   "title": "Plot minus pits",
+   "goal": "Land left = total − the pit openings",
+   "demo": {
+    "title": "Land left",
+    "q": "Six cube-shaped pits of side 2 m are dug in a 13 m by 9 m plot. What area is left?",
+    "opts": {
+     "A": "93 sq m",
+     "B": "117 sq m",
+     "C": "69 sq m",
+     "D": "105 sq m"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Plot",
+      "board": [
+       "13 × 9 = 117"
+      ]
+     },
+     {
+      "h": "Step 2: Pits",
+      "board": [
+       "one opening 2 × 2 = 4, six = 24",
+       "117 − 24 = 93"
+      ],
+      "again": "Only the top opening takes up ground, not the depth."
+     }
+    ],
+    "answer": "So the right answer is A, 93 sq m.",
+    "tip": "Earth dug out = 6 × 2 × 2 × 2 = 48 cubic m."
+   }
+  }
+ ]
+}

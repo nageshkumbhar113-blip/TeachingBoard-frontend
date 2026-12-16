@@ -1,0 +1,38 @@
+{
+ "kind": "ga_net",
+ "items": [
+  {
+   "title": "Net of a cube: opposite faces",
+   "goal": "In a row, faces one apart are opposite",
+   "demo": {
+    "title": "Opposite A",
+    "q": "In a cube net B, A, F, C are in a row, D is above C and E is below A. Which face is opposite A?",
+    "opts": {
+     "A": "B",
+     "B": "F",
+     "C": "C",
+     "D": "D"
+    },
+    "steps": [
+     {
+      "h": "Step 1: The row",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 260 180\" width=\"260\" height=\"180\"><rect x=\"10\" y=\"65\" width=\"58\" height=\"58\" fill=\"#d0ebff\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"32\" y=\"101\" font-size=\"18\" font-weight=\"700\" fill=\"#1c7ed6\">B</text><rect x=\"70\" y=\"65\" width=\"58\" height=\"58\" fill=\"#d0ebff\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"92\" y=\"101\" font-size=\"18\" font-weight=\"700\" fill=\"#1c7ed6\">A</text><rect x=\"130\" y=\"65\" width=\"58\" height=\"58\" fill=\"#d0ebff\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"152\" y=\"101\" font-size=\"18\" font-weight=\"700\" fill=\"#1c7ed6\">F</text><rect x=\"190\" y=\"65\" width=\"58\" height=\"58\" fill=\"#d0ebff\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"212\" y=\"101\" font-size=\"18\" font-weight=\"700\" fill=\"#1c7ed6\">C</text><rect x=\"190\" y=\"5\" width=\"58\" height=\"58\" fill=\"#d0ebff\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"212\" y=\"41\" font-size=\"18\" font-weight=\"700\" fill=\"#1c7ed6\">D</text><rect x=\"70\" y=\"125\" width=\"58\" height=\"58\" fill=\"#d0ebff\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"92\" y=\"161\" font-size=\"18\" font-weight=\"700\" fill=\"#1c7ed6\">E</text></svg>",
+      "board": [
+       "B, F: opposite",
+       "A, C: opposite"
+      ],
+      "again": "Roll the row into a band: the face one step away lands opposite."
+     },
+     {
+      "h": "Step 2: The rest",
+      "board": [
+       "D and E: opposite"
+      ]
+     }
+    ],
+    "answer": "So the right answer is C, face C.",
+    "tip": "Touching faces are never opposite."
+   }
+  }
+ ]
+}

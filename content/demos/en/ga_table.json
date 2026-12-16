@@ -1,0 +1,30 @@
+{
+ "kind": "ga_table",
+ "items": [
+  {
+   "title": "Questions on a table",
+   "goal": "Write the needed working beside each row",
+   "demo": {
+    "title": "The biggest gap",
+    "q": "Highest/lowest temperatures: Mon 32/20, Tue 35/21, Wed 30/19, Thu 33/22. Which day has the biggest gap?",
+    "opts": {
+     "A": "Monday",
+     "B": "Tuesday",
+     "C": "Wednesday",
+     "D": "Thursday"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Gaps",
+      "board": [
+       "Mon 12, Tue 14, Wed 11, Thu 11"
+      ],
+      "again": "The question is not the highest temperature but the gap, so work out each day's gap."
+     }
+    ],
+    "answer": "So the right answer is B, Tuesday.",
+    "tip": "One table carries 4 or 5 questions; write all gaps and totals once."
+   }
+  }
+ ]
+}

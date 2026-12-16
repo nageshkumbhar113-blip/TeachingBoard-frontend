@@ -1,0 +1,38 @@
+{
+ "kind": "ga_dozen",
+ "items": [
+  {
+   "title": "Buy by the dozen, sell by the hundred",
+   "goal": "First bring both to single pieces",
+   "demo": {
+    "title": "The profit",
+    "q": "10 dozen bananas were bought at 30 rupees a dozen and sold at 300 rupees a hundred. What is the profit?",
+    "opts": {
+     "A": "60",
+     "B": "0",
+     "C": "30",
+     "D": "120"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Cost",
+      "board": [
+       "10 × 30 = 300 rupees, 120 bananas"
+      ]
+     },
+     {
+      "h": "Step 2: Sale",
+      "board": [
+       "300 rupees a hundred = 3 rupees each",
+       "120 × 3 = 360",
+       "profit = 360 − 300 = 60"
+      ],
+      "again": "A dozen is 12 and a hundred is 100. Price of one banana makes it easy."
+     }
+    ],
+    "answer": "So the right answer is A, 60.",
+    "trap": "Do not say 0 because both are 300; the counts differ."
+   }
+  }
+ ]
+}

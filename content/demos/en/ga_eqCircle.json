@@ -1,0 +1,36 @@
+{
+ "kind": "ga_eqCircle",
+ "items": [
+  {
+   "title": "Equilateral triangle in a circle",
+   "goal": "Opposite angles of a cyclic quadrilateral add to 180°",
+   "demo": {
+    "title": "Find ∠BEC",
+    "q": "Equilateral △ABC has its corners on a circle. E is on the minor arc BC. Find ∠BEC.",
+    "opts": {
+     "A": "60°",
+     "B": "120°",
+     "C": "90°",
+     "D": "30°"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Cyclic quadrilateral",
+      "board": [
+       "ABEC is cyclic, ∠A = 60°"
+      ],
+      "again": "A, B, E, C are all on the circle, with A and E facing each other."
+     },
+     {
+      "h": "Step 2: Supplement",
+      "board": [
+       "∠BEC = 180° − 60° = 120°"
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, 120°.",
+    "tip": "If E were on the major arc, ∠BEC = ∠A = 60°."
+   }
+  }
+ ]
+}
