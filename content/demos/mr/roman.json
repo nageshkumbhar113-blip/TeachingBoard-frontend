@@ -1,0 +1,48 @@
+{
+ "kind": "roman",
+ "items": [
+  {
+   "title": "प्रकार 4: रोमन अंक",
+   "goal": "लहान आधी आला तर वजा",
+   "demo": {
+    "title": "रोमन अंकांत लिहा",
+    "q": "24 ही संख्या रोमन अंकांत कशी लिहाल?",
+    "opts": {
+     "A": "XXVI",
+     "B": "XXIV",
+     "C": "XIVX",
+     "D": "XXIIII"
+    },
+    "steps": [
+     {
+      "h": "पायरी 1: अक्षरांच्या किमती",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 224 84\" width=\"224\" height=\"84\"><rect x=\"2\" y=\"2\" width=\"44\" height=\"80\" fill=\"none\" stroke=\"currentColor\"/><line x1=\"2\" y1=\"42\" x2=\"46\" y2=\"42\" stroke=\"currentColor\"/><text x=\"24\" y=\"31\" font-size=\"22\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#f59f00\">I</text><text x=\"24\" y=\"71\" font-size=\"22\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1c7ed6\">1</text><rect x=\"46\" y=\"2\" width=\"44\" height=\"80\" fill=\"none\" stroke=\"currentColor\"/><line x1=\"46\" y1=\"42\" x2=\"90\" y2=\"42\" stroke=\"currentColor\"/><text x=\"68\" y=\"31\" font-size=\"22\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#f59f00\">V</text><text x=\"68\" y=\"71\" font-size=\"22\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1c7ed6\">5</text><rect x=\"90\" y=\"2\" width=\"44\" height=\"80\" fill=\"none\" stroke=\"currentColor\"/><line x1=\"90\" y1=\"42\" x2=\"134\" y2=\"42\" stroke=\"currentColor\"/><text x=\"112\" y=\"31\" font-size=\"22\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#f59f00\">X</text><text x=\"112\" y=\"71\" font-size=\"22\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1c7ed6\">10</text><rect x=\"134\" y=\"2\" width=\"44\" height=\"80\" fill=\"none\" stroke=\"currentColor\"/><line x1=\"134\" y1=\"42\" x2=\"178\" y2=\"42\" stroke=\"currentColor\"/><text x=\"156\" y=\"31\" font-size=\"22\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#f59f00\">L</text><text x=\"156\" y=\"71\" font-size=\"22\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1c7ed6\">50</text><rect x=\"178\" y=\"2\" width=\"44\" height=\"80\" fill=\"none\" stroke=\"currentColor\"/><line x1=\"178\" y1=\"42\" x2=\"222\" y2=\"42\" stroke=\"currentColor\"/><text x=\"200\" y=\"31\" font-size=\"22\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#f59f00\">C</text><text x=\"200\" y=\"71\" font-size=\"22\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1c7ed6\">100</text></svg>",
+      "say": [
+       "I म्हणजे 1, V म्हणजे 5, X म्हणजे 10, L म्हणजे 50, C म्हणजे 100."
+      ]
+     },
+     {
+      "h": "पायरी 2: संख्येचे भाग",
+      "board": [
+       "24 = 20 + 4",
+       "20 = X X",
+       "4 = I V"
+      ],
+      "say": [
+       "लहान अक्षर मोठ्याच्या आधी आले तर वजा करायचे. म्हणून 4 म्हणजे I V, 5 मधून 1 कमी."
+      ],
+      "again": "एकच अक्षर चार वेळा लिहीत नाहीत. म्हणून 4 साठी I I I I नाही, तर 5 च्या आधी 1, म्हणजे I V."
+     },
+     {
+      "h": "पायरी 3: जोडा",
+      "board": [
+       "24 = XXIV"
+      ]
+     }
+    ],
+    "answer": "म्हणून बरोबर उत्तर B, XXIV.",
+    "trap": "XXVI म्हणजे 26, कारण I नंतर आला तर मिळवायचा. चार I एकत्र लिहिणे चूक."
+   }
+  }
+ ]
+}

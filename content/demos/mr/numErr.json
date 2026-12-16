@@ -1,0 +1,43 @@
+{
+ "kind": "numErr",
+ "items": [
+  {
+   "title": "प्रकार 7: संख्या लिहिताना झालेली चूक",
+   "goal": "बरोबर आणि चूक यांचा फरक",
+   "demo": {
+    "title": "चुकीचे लिखाण आणि फरक",
+    "q": "\"आठ लाख पाच\" ही संख्या अंकांत लिहिताना प्रणवने चुकून 80,005 लिहिले. त्याचे उत्तर किती फरकाने चुकले?",
+    "opts": {
+     "A": "72,000",
+     "B": "7,20,000",
+     "C": "8,00,000",
+     "D": "7,99,995"
+    },
+    "steps": [
+     {
+      "h": "पायरी 1: बरोबर संख्या",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 352 92\" width=\"352\" height=\"92\"><rect x=\"2\" y=\"2\" width=\"58\" height=\"34\" fill=\"#f59f00\" opacity=\".25\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"31\" y=\"24\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">लाख</text><rect x=\"2\" y=\"36\" width=\"58\" height=\"52\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"31\" y=\"72\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">8</text><rect x=\"60\" y=\"2\" width=\"58\" height=\"34\" fill=\"#f59f00\" opacity=\".25\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"89\" y=\"24\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">दशहजार</text><rect x=\"60\" y=\"36\" width=\"58\" height=\"52\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"89\" y=\"72\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#e03131\">0</text><rect x=\"118\" y=\"2\" width=\"58\" height=\"34\" fill=\"#f59f00\" opacity=\".25\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"147\" y=\"24\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">हजार</text><rect x=\"118\" y=\"36\" width=\"58\" height=\"52\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"147\" y=\"72\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#e03131\">0</text><rect x=\"176\" y=\"2\" width=\"58\" height=\"34\" fill=\"#f59f00\" opacity=\".25\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"205\" y=\"24\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">शतक</text><rect x=\"176\" y=\"36\" width=\"58\" height=\"52\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"205\" y=\"72\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#e03131\">0</text><rect x=\"234\" y=\"2\" width=\"58\" height=\"34\" fill=\"#f59f00\" opacity=\".25\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"263\" y=\"24\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">दशक</text><rect x=\"234\" y=\"36\" width=\"58\" height=\"52\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"263\" y=\"72\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#e03131\">0</text><rect x=\"292\" y=\"2\" width=\"58\" height=\"34\" fill=\"#f59f00\" opacity=\".25\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"321\" y=\"24\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">एकक</text><rect x=\"292\" y=\"36\" width=\"58\" height=\"52\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"321\" y=\"72\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">5</text></svg>",
+      "say": [
+       "आठ लाख पाच म्हणजे लाखाच्या घरात 8 आणि एककात 5. मधली सगळी घरे 0."
+      ],
+      "board": [
+       "8,00,005"
+      ],
+      "again": "लाखानंतर पाच घरे असतात. आठ लाख पाच मध्ये मधले चार घर रिकामे, म्हणून चार शून्य."
+     },
+     {
+      "h": "पायरी 2: फरक",
+      "board": [
+       "8,00,005 − 80,005",
+       "= 7,20,000"
+      ],
+      "say": [
+       "दोन्हींच्या शेवटी 5 सारखा आहे, म्हणून फरक फक्त 8 लाख वजा 80 हजार."
+      ]
+     }
+    ],
+    "answer": "म्हणून बरोबर उत्तर B, 7,20,000."
+   }
+  }
+ ]
+}

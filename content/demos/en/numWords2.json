@@ -1,0 +1,45 @@
+{
+ "kind": "numWords2",
+ "items": [
+  {
+   "title": "Type 10: The number just before or after",
+   "goal": "Figures first, then words",
+   "demo": {
+    "title": "The number just before, in words",
+    "q": "Which number comes just before \"eighty-nine thousand five hundred\", in words?",
+    "opts": {
+     "A": "Eighty-nine thousand five hundred one",
+     "B": "Eighty-nine thousand four hundred ninety-nine",
+     "C": "Seventy-nine thousand four hundred ninety-nine",
+     "D": "Eighty-eight thousand four hundred ninety-nine"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Write it in figures first",
+      "board": [
+       "eighty-nine thousand five hundred = 89,500"
+      ]
+     },
+     {
+      "h": "Step 2: Just before",
+      "board": [
+       "89,500 − 1 = 89,499"
+      ],
+      "say": [
+       "Just before means one less, just after means one more."
+      ],
+      "again": "Just before 500 comes 499, like 99 comes just before 100. The thousands part, 89, stays the same."
+     },
+     {
+      "h": "Step 3: In words",
+      "board": [
+       "89,499 = eighty-nine thousand four hundred ninety-nine"
+      ]
+     }
+    ],
+    "answer": "So the right answer is B.",
+    "trap": "Option A is the number just after, not before."
+   }
+  }
+ ]
+}

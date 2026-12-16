@@ -1,0 +1,43 @@
+{
+ "kind": "place",
+ "items": [
+  {
+   "title": "प्रकार 5: स्थानिक किंमत",
+   "goal": "अंक कोणत्या घरात आहे",
+   "demo": {
+    "title": "स्थानिक किंमत",
+    "q": "7,42,936 या संख्येतील 3 ची स्थानिक किंमत किती?",
+    "opts": {
+     "A": "30",
+     "B": "3",
+     "C": "300",
+     "D": "3,000"
+    },
+    "steps": [
+     {
+      "h": "पायरी 1: तक्त्यात मांडा",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 352 92\" width=\"352\" height=\"92\"><rect x=\"2\" y=\"2\" width=\"58\" height=\"34\" fill=\"#f59f00\" opacity=\".25\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"31\" y=\"24\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">लाख</text><rect x=\"2\" y=\"36\" width=\"58\" height=\"52\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"31\" y=\"72\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">7</text><rect x=\"60\" y=\"2\" width=\"58\" height=\"34\" fill=\"#f59f00\" opacity=\".25\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"89\" y=\"24\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">दशहजार</text><rect x=\"60\" y=\"36\" width=\"58\" height=\"52\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"89\" y=\"72\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">4</text><rect x=\"118\" y=\"2\" width=\"58\" height=\"34\" fill=\"#f59f00\" opacity=\".25\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"147\" y=\"24\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">हजार</text><rect x=\"118\" y=\"36\" width=\"58\" height=\"52\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"147\" y=\"72\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">2</text><rect x=\"176\" y=\"2\" width=\"58\" height=\"34\" fill=\"#f59f00\" opacity=\".25\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"205\" y=\"24\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">शतक</text><rect x=\"176\" y=\"36\" width=\"58\" height=\"52\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"205\" y=\"72\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">9</text><rect x=\"234\" y=\"2\" width=\"58\" height=\"34\" fill=\"#f59f00\" opacity=\".25\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"263\" y=\"24\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">दशक</text><rect x=\"234\" y=\"36\" width=\"58\" height=\"52\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"263\" y=\"72\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#e03131\">3</text><rect x=\"292\" y=\"2\" width=\"58\" height=\"34\" fill=\"#f59f00\" opacity=\".25\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"321\" y=\"24\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">एकक</text><rect x=\"292\" y=\"36\" width=\"58\" height=\"52\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"321\" y=\"72\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">6</text></svg>",
+      "say": [
+       "3 दशकाच्या घरात आहे."
+      ]
+     },
+     {
+      "h": "पायरी 2: घराची किंमत गुणा",
+      "board": [
+       "स्थानिक किंमत = अंक × घराची किंमत",
+       "= 3 × 10",
+       "= 30"
+      ],
+      "say": [
+       "दशकाचे घर म्हणजे 10. म्हणून 3 गुणिले 10, म्हणजे 30."
+      ],
+      "again": "3 दशक म्हणजे दहाच्या तीन नोटा. एकूण 30 रुपये. म्हणून स्थानिक किंमत 30."
+     }
+    ],
+    "answer": "म्हणून बरोबर उत्तर A, 30.",
+    "trap": "3 ही दर्शनी किंमत आहे, स्थानिक नाही. पर्याय B हा सापळा आहे.",
+    "tip": "स्थानिक किंमत म्हणजे अंक गुणिले त्याच्या घराची किंमत. दर्शनी किंमत म्हणजे अंक स्वतः."
+   }
+  }
+ ]
+}

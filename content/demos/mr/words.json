@@ -1,0 +1,55 @@
+{
+ "kind": "words",
+ "items": [
+  {
+   "title": "प्रकार 1: अक्षरांतली संख्या अंकांत",
+   "goal": "लाख, हजार, शतक असे भाग",
+   "demo": {
+    "title": "अक्षरांतली संख्या अंकांत लिहा",
+    "q": "\"सहा लाख सात हजार सहाशे अठ्ठावीस\" ही संख्या अंकांत कशी लिहाल?",
+    "opts": {
+     "A": "67,628",
+     "B": "6,70,628",
+     "C": "6,07,628",
+     "D": "6,07,682"
+    },
+    "think": "आधी विचार करा: या संख्येत किती लाख, किती हजार आणि उरलेले किती?",
+    "steps": [
+     {
+      "h": "पायरी 1: संख्येचे तीन भाग करा",
+      "say": [
+       "संख्या ऐकताना ती लाख, हजार आणि उरलेले अशा तीन भागांत तोडा."
+      ],
+      "board": [
+       "सहा लाख = 6 लाख",
+       "सात हजार = 7 हजार",
+       "सहाशे अठ्ठावीस = 628"
+      ],
+      "again": "जसे पैसे मोजताना आधी मोठ्या नोटा, मग लहान, तसेच. आधी लाख, मग हजार, मग उरलेले."
+     },
+     {
+      "h": "पायरी 2: स्थानांच्या तक्त्यात लिहा",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 352 92\" width=\"352\" height=\"92\"><rect x=\"2\" y=\"2\" width=\"58\" height=\"34\" fill=\"#f59f00\" opacity=\".25\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"31\" y=\"24\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">लाख</text><rect x=\"2\" y=\"36\" width=\"58\" height=\"52\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"31\" y=\"72\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">6</text><rect x=\"60\" y=\"2\" width=\"58\" height=\"34\" fill=\"#f59f00\" opacity=\".25\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"89\" y=\"24\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">दशहजार</text><rect x=\"60\" y=\"36\" width=\"58\" height=\"52\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"89\" y=\"72\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#e03131\">0</text><rect x=\"118\" y=\"2\" width=\"58\" height=\"34\" fill=\"#f59f00\" opacity=\".25\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"147\" y=\"24\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">हजार</text><rect x=\"118\" y=\"36\" width=\"58\" height=\"52\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"147\" y=\"72\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">7</text><rect x=\"176\" y=\"2\" width=\"58\" height=\"34\" fill=\"#f59f00\" opacity=\".25\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"205\" y=\"24\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">शतक</text><rect x=\"176\" y=\"36\" width=\"58\" height=\"52\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"205\" y=\"72\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">6</text><rect x=\"234\" y=\"2\" width=\"58\" height=\"34\" fill=\"#f59f00\" opacity=\".25\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"263\" y=\"24\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">दशक</text><rect x=\"234\" y=\"36\" width=\"58\" height=\"52\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"263\" y=\"72\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">2</text><rect x=\"292\" y=\"2\" width=\"58\" height=\"34\" fill=\"#f59f00\" opacity=\".25\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"321\" y=\"24\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">एकक</text><rect x=\"292\" y=\"36\" width=\"58\" height=\"52\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"321\" y=\"72\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">8</text></svg>",
+      "say": [
+       "लाखाच्या घरात 6. हजार दोन घरांचे असतात, दशहजार आणि हजार. सात हजार म्हणजे दशहजाराच्या घरात काहीच नाही, म्हणून तिथे 0, आणि हजाराच्या घरात 7. मग 6, 2, 8."
+      ],
+      "again": "प्रत्येक घरात एकच अंक बसतो. रिकामे घर कधीच सोडायचे नाही, तिथे 0 लिहायचा. नाहीतर संख्या लहान होते."
+     },
+     {
+      "h": "पायरी 3: स्वल्पविराम द्या",
+      "board": [
+       "6 लाख, 07 हजार, 628",
+       "= 6,07,628"
+      ],
+      "say": [
+       "शेवटून आधी तीन अंक, मग दोन दोन अंकांनी स्वल्पविराम. 6,07,628."
+      ]
+     }
+    ],
+    "answer": "म्हणून बरोबर उत्तर C, 6,07,628.",
+    "trap": "दशहजाराचा 0 विसरलात तर 67,628 येते, म्हणजे पर्याय A. शेवटचे दोन अंक उलटे लिहिले तर पर्याय D.",
+    "tip": "हजार आणि लाख यांचे प्रत्येकी दोन घर असतात. त्यातले रिकामे घर 0 ने भरा."
+   }
+  }
+ ]
+}

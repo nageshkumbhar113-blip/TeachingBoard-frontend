@@ -87,5 +87,5 @@ const steps = [
       { h: 'पायरी 2: बेरीज', board: ['9 + 8 + 7 + ... + 1', '= 9 × 10 ÷ 2', '= 45'] } ],
     answer: 'म्हणून बरोबर उत्तर C, 45.', trap: '10 गुणिले 9 म्हणजे 90 घेतले तर प्रत्येक हस्तांदोलन दोनदा मोजले जाते. म्हणून 2 ने भागायचे.' }),
 ];
-require('fs').writeFileSync(__dirname + '/tri-steps.json', JSON.stringify(steps));
+{ const items = steps.map(s => { const { t, ...demo } = s.blocks[0]; return { title: s.title, goal: s.goal, demo }; }); require('fs').writeFileSync(require('path').join(__dirname, '../../../content/demos/mr/ga_tri.json'), JSON.stringify({ kind: 'ga_tri', items }, null, 1) + String.fromCharCode(10)); }
 console.log('steps', steps.length, JSON.stringify(steps).length);

@@ -1,0 +1,38 @@
+{
+ "kind": "placeFig",
+ "items": [
+  {
+   "title": "Type 9: The abacus",
+   "goal": "Count the beads; an empty rod is 0",
+   "demo": {
+    "title": "The number on an abacus",
+    "q": "Which number is shown on the abacus? (thousands 9 beads, hundreds 2, tens 9, units none)",
+    "opts": {
+     "A": "9,209",
+     "B": "9,290",
+     "C": "2,909",
+     "D": "929"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Count the beads on each rod",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 268 230\" width=\"268\" height=\"230\"><rect x=\"4\" y=\"196\" width=\"260\" height=\"10\" rx=\"3\" fill=\"#8d6e63\"/><line x1=\"45\" y1=\"20\" x2=\"45\" y2=\"196\" stroke=\"#8d6e63\" stroke-width=\"4\"/><ellipse cx=\"45\" cy=\"186\" rx=\"20\" ry=\"8\" fill=\"#f59f00\"/><ellipse cx=\"45\" cy=\"169\" rx=\"20\" ry=\"8\" fill=\"#f59f00\"/><ellipse cx=\"45\" cy=\"152\" rx=\"20\" ry=\"8\" fill=\"#f59f00\"/><ellipse cx=\"45\" cy=\"135\" rx=\"20\" ry=\"8\" fill=\"#f59f00\"/><ellipse cx=\"45\" cy=\"118\" rx=\"20\" ry=\"8\" fill=\"#f59f00\"/><ellipse cx=\"45\" cy=\"101\" rx=\"20\" ry=\"8\" fill=\"#f59f00\"/><ellipse cx=\"45\" cy=\"84\" rx=\"20\" ry=\"8\" fill=\"#f59f00\"/><ellipse cx=\"45\" cy=\"67\" rx=\"20\" ry=\"8\" fill=\"#f59f00\"/><ellipse cx=\"45\" cy=\"50\" rx=\"20\" ry=\"8\" fill=\"#f59f00\"/><text x=\"45\" y=\"224\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">Th</text><line x1=\"107\" y1=\"20\" x2=\"107\" y2=\"196\" stroke=\"#8d6e63\" stroke-width=\"4\"/><ellipse cx=\"107\" cy=\"186\" rx=\"20\" ry=\"8\" fill=\"#1c7ed6\"/><ellipse cx=\"107\" cy=\"169\" rx=\"20\" ry=\"8\" fill=\"#1c7ed6\"/><text x=\"107\" y=\"224\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">H</text><line x1=\"169\" y1=\"20\" x2=\"169\" y2=\"196\" stroke=\"#8d6e63\" stroke-width=\"4\"/><ellipse cx=\"169\" cy=\"186\" rx=\"20\" ry=\"8\" fill=\"#2b8a3e\"/><ellipse cx=\"169\" cy=\"169\" rx=\"20\" ry=\"8\" fill=\"#2b8a3e\"/><ellipse cx=\"169\" cy=\"152\" rx=\"20\" ry=\"8\" fill=\"#2b8a3e\"/><ellipse cx=\"169\" cy=\"135\" rx=\"20\" ry=\"8\" fill=\"#2b8a3e\"/><ellipse cx=\"169\" cy=\"118\" rx=\"20\" ry=\"8\" fill=\"#2b8a3e\"/><ellipse cx=\"169\" cy=\"101\" rx=\"20\" ry=\"8\" fill=\"#2b8a3e\"/><ellipse cx=\"169\" cy=\"84\" rx=\"20\" ry=\"8\" fill=\"#2b8a3e\"/><ellipse cx=\"169\" cy=\"67\" rx=\"20\" ry=\"8\" fill=\"#2b8a3e\"/><ellipse cx=\"169\" cy=\"50\" rx=\"20\" ry=\"8\" fill=\"#2b8a3e\"/><text x=\"169\" y=\"224\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">T</text><line x1=\"231\" y1=\"20\" x2=\"231\" y2=\"196\" stroke=\"#8d6e63\" stroke-width=\"4\"/><text x=\"231\" y=\"224\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">U</text></svg>",
+      "say": [
+       "9 beads on thousands, 2 on hundreds, 9 on tens, and the units rod is empty."
+      ],
+      "again": "Each rod is one place. The number of beads on it is the digit of that place. No bead means 0."
+     },
+     {
+      "h": "Step 2: Write the digits in order",
+      "board": [
+       "9, 2, 9, 0",
+       "= 9,290"
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, 9,290.",
+    "trap": "Skipping the empty rod gives 929, option D. Always write 0 for an empty rod."
+   }
+  }
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "kind": "numErr",
+ "items": [
+  {
+   "title": "Type 6: A mistake while writing a number",
+   "goal": "Right number minus the wrong one",
+   "demo": {
+    "title": "Wrong writing and the difference",
+    "q": "While writing \"eight lakh five\" in figures, Pranav wrote 80,005 by mistake. By how much was his answer wrong?",
+    "opts": {
+     "A": "72,000",
+     "B": "7,20,000",
+     "C": "8,00,000",
+     "D": "7,99,995"
+    },
+    "steps": [
+     {
+      "h": "Step 1: The right number",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 352 92\" width=\"352\" height=\"92\"><rect x=\"2\" y=\"2\" width=\"58\" height=\"34\" fill=\"#f59f00\" opacity=\".25\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"31\" y=\"24\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">Lakh</text><rect x=\"2\" y=\"36\" width=\"58\" height=\"52\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"31\" y=\"72\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">8</text><rect x=\"60\" y=\"2\" width=\"58\" height=\"34\" fill=\"#f59f00\" opacity=\".25\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"89\" y=\"24\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">T-Th</text><rect x=\"60\" y=\"36\" width=\"58\" height=\"52\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"89\" y=\"72\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#e03131\">0</text><rect x=\"118\" y=\"2\" width=\"58\" height=\"34\" fill=\"#f59f00\" opacity=\".25\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"147\" y=\"24\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">Th</text><rect x=\"118\" y=\"36\" width=\"58\" height=\"52\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"147\" y=\"72\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#e03131\">0</text><rect x=\"176\" y=\"2\" width=\"58\" height=\"34\" fill=\"#f59f00\" opacity=\".25\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"205\" y=\"24\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">H</text><rect x=\"176\" y=\"36\" width=\"58\" height=\"52\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"205\" y=\"72\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#e03131\">0</text><rect x=\"234\" y=\"2\" width=\"58\" height=\"34\" fill=\"#f59f00\" opacity=\".25\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"263\" y=\"24\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">T</text><rect x=\"234\" y=\"36\" width=\"58\" height=\"52\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"263\" y=\"72\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#e03131\">0</text><rect x=\"292\" y=\"2\" width=\"58\" height=\"34\" fill=\"#f59f00\" opacity=\".25\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"321\" y=\"24\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">U</text><rect x=\"292\" y=\"36\" width=\"58\" height=\"52\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"321\" y=\"72\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">5</text></svg>",
+      "board": [
+       "8,00,005"
+      ],
+      "say": [
+       "Eight lakh five: 8 in the lakh place and 5 in units. All the places between are 0."
+      ],
+      "again": "After the lakh place there are five places. In eight lakh five, the four middle places are empty, so four zeros."
+     },
+     {
+      "h": "Step 2: Difference",
+      "board": [
+       "8,00,005 − 80,005",
+       "= 7,20,000"
+      ],
+      "say": [
+       "Both end in 5, so the difference is just 8 lakh minus 80 thousand."
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, 7,20,000."
+   }
+  }
+ ]
+}

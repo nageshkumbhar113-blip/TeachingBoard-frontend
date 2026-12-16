@@ -1,4 +1,4 @@
-const { placeChart, abacus, pairs, step, insert } = require('./lib.cjs');
+const { placeChart, abacus, pairs, step } = require('./lib.cjs');
 const H6 = ['लाख', 'दशहजार', 'हजार', 'शतक', 'दशक', 'एकक'], H5 = H6.slice(1);
 const S = [
 step('words', 'प्रकार 1: अक्षरांतली संख्या अंकांत', 'लाख, हजार, शतक असे भाग', { title: 'अक्षरांतली संख्या अंकांत लिहा',
@@ -94,6 +94,4 @@ step('numWords2', 'प्रकार 12: लगेच मागची किं
     { h: 'पायरी 3: अक्षरांत', board: ['89,499 = एकोणनव्वद हजार चारशे नव्व्याण्णव'] } ],
   answer: 'म्हणून बरोबर उत्तर B.', trap: 'पर्याय A लगेच पुढची संख्या आहे, मागची नाही. एकोणऐंशी म्हणजे 79.' }),
 ];
-const fs = require('fs'), f = 'e:/Teaching Board/content/notes/4/mr/s4_num1.json', note = JSON.parse(fs.readFileSync(f, 'utf8'));
-fs.writeFileSync(f, JSON.stringify(insert(note, S), null, 1) + '\n');
-console.log('s4_num1 mr: demos', S.length, 'steps', note.blocks.filter(b => b.t === 'step').length);
+require('./lib.cjs').saveAll('mr', S);

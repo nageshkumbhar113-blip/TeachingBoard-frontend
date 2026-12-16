@@ -1,0 +1,55 @@
+{
+ "kind": "words",
+ "items": [
+  {
+   "title": "Type 1: Number names into figures",
+   "goal": "Split into lakh, thousand and the rest",
+   "demo": {
+    "title": "Write the number in figures",
+    "q": "How will you write \"six lakh seven thousand six hundred twenty-eight\" in figures?",
+    "opts": {
+     "A": "67,628",
+     "B": "6,70,628",
+     "C": "6,07,628",
+     "D": "6,07,682"
+    },
+    "think": "First think: how many lakhs, how many thousands, and what is left?",
+    "steps": [
+     {
+      "h": "Step 1: Split the number into three parts",
+      "say": [
+       "While reading, break the number into lakhs, thousands and the rest."
+      ],
+      "board": [
+       "six lakh = 6 lakh",
+       "seven thousand = 7 thousand",
+       "six hundred twenty-eight = 628"
+      ],
+      "again": "Like counting money: big notes first, then small ones. Lakhs first, then thousands, then the rest."
+     },
+     {
+      "h": "Step 2: Write it in the place-value chart",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 352 92\" width=\"352\" height=\"92\"><rect x=\"2\" y=\"2\" width=\"58\" height=\"34\" fill=\"#f59f00\" opacity=\".25\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"31\" y=\"24\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">Lakh</text><rect x=\"2\" y=\"36\" width=\"58\" height=\"52\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"31\" y=\"72\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">6</text><rect x=\"60\" y=\"2\" width=\"58\" height=\"34\" fill=\"#f59f00\" opacity=\".25\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"89\" y=\"24\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">T-Th</text><rect x=\"60\" y=\"36\" width=\"58\" height=\"52\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"89\" y=\"72\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#e03131\">0</text><rect x=\"118\" y=\"2\" width=\"58\" height=\"34\" fill=\"#f59f00\" opacity=\".25\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"147\" y=\"24\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">Th</text><rect x=\"118\" y=\"36\" width=\"58\" height=\"52\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"147\" y=\"72\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">7</text><rect x=\"176\" y=\"2\" width=\"58\" height=\"34\" fill=\"#f59f00\" opacity=\".25\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"205\" y=\"24\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">H</text><rect x=\"176\" y=\"36\" width=\"58\" height=\"52\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"205\" y=\"72\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">6</text><rect x=\"234\" y=\"2\" width=\"58\" height=\"34\" fill=\"#f59f00\" opacity=\".25\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"263\" y=\"24\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">T</text><rect x=\"234\" y=\"36\" width=\"58\" height=\"52\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"263\" y=\"72\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">2</text><rect x=\"292\" y=\"2\" width=\"58\" height=\"34\" fill=\"#f59f00\" opacity=\".25\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"321\" y=\"24\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">U</text><rect x=\"292\" y=\"36\" width=\"58\" height=\"52\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"321\" y=\"72\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">8</text></svg>",
+      "say": [
+       "6 in the lakh place. Thousands have two places, ten thousands and thousands. Seven thousand has nothing in the ten thousands place, so write 0 there and 7 in the thousands place. Then 6, 2, 8."
+      ],
+      "again": "Each place holds one digit. Never leave a place empty, write 0 there. Otherwise the number becomes smaller."
+     },
+     {
+      "h": "Step 3: Put the commas",
+      "board": [
+       "6 lakh, 07 thousand, 628",
+       "= 6,07,628"
+      ],
+      "say": [
+       "From the right, first three digits, then two by two. 6,07,628."
+      ]
+     }
+    ],
+    "answer": "So the right answer is C, 6,07,628.",
+    "trap": "If you forget the 0 of the ten thousands place, you get 67,628, option A. Swapping the last two digits gives option D.",
+    "tip": "Lakhs and thousands have two places each. Fill an empty place with 0."
+   }
+  }
+ ]
+}

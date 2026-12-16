@@ -17,6 +17,7 @@ const FPDIR = path.join(__dirname, 'fp');
   // 0) TET data (notes, साठा, चालू घडामोडी) from E:\TET PAPERS → admin-app/tetData.js
   console.log(execFileSync(process.execPath, [path.join(__dirname, 'tet-compile.cjs')], { encoding: 'utf8' }).trim());
   console.log(execFileSync(process.execPath, [path.join(__dirname, 'notes-compile.cjs')], { encoding: 'utf8' }).trim());
+  console.log(execFileSync(process.execPath, [path.join(__dirname, 'demos-compile.cjs')], { encoding: 'utf8' }).trim());   // teaching demos, one per question type
   console.log(execFileSync(process.execPath, [path.join(__dirname, 'aissee-compile.cjs')], { encoding: 'utf8' }).trim());   // AISSEE (E:\AISSEE PAPERS) → admin-app/aisseeData.js
   if (!has('no-audit')) for (const [f, a] of [['audit.cjs', ['30']], ['sameval.cjs', []], ['tet-gate.cjs', ['--quick']], ['aissee-gate.cjs', ['--quick']], ['notes-gate.cjs', []]]) {
     process.stdout.write(`gate ${f} … `);

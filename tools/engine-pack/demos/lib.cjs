@@ -26,7 +26,14 @@ function pairs(list) {
   list.forEach(([a, b], i) => { const x = 2 + i * cw; s += `<rect x="${x}" y="2" width="${cw}" height="80" fill="none" stroke="currentColor"/><line x1="${x}" y1="42" x2="${x + cw}" y2="42" stroke="currentColor"/><text x="${x + cw / 2}" y="31" font-size="22" font-weight="700" text-anchor="middle" fill="${O}">${esc(a)}</text><text x="${x + cw / 2}" y="71" font-size="22" font-weight="700" text-anchor="middle" fill="${B}">${esc(b)}</text>`; });
   return s + '</svg>';
 }
-const step = (key, title, goal, demo) => ({ t: 'step', title, goal, min: 3, keys: [].concat(key), blocks: [{ t: 'demo', ...demo }] });
+// one teaching demo of a question type (kind); saveAll writes content/demos/<lang>/<kind>.json (all items of a kind together)
+const step = (kind, title, goal, demo) => ({ kind, title, goal, demo });
+function saveAll(lang, list) {
+  const fs = require('fs'), path = require('path'), dir = path.join(__dirname, '../../../content/demos', lang); fs.mkdirSync(dir, { recursive: true });
+  const by = {}; for (const it of list) (by[it.kind] = by[it.kind] || []).push({ title: it.title, goal: it.goal, demo: it.demo });
+  for (const [kind, items] of Object.entries(by)) fs.writeFileSync(path.join(dir, kind + '.json'), JSON.stringify({ kind, items }, null, 1) + String.fromCharCode(10));
+  console.log(`${lang}: ${list.length} demos → ${Object.keys(by).length} kinds (${Object.keys(by).join(', ')})`);
+}
 // put demo steps into a note right after its focus block (old demo steps with the same titles are replaced), renumber
 function insert(note, steps) {
   const titles = new Set(steps.map(s => s.title));
@@ -34,4 +41,4 @@ function insert(note, steps) {
   const at = note.blocks.findIndex(b => b.t === 'step'); note.blocks.splice(at < 0 ? note.blocks.length : at, 0, ...steps);
   let k = 0; note.blocks.forEach(b => { if (b.t === 'step') b.n = ++k; }); return note;
 }
-module.exports = { O, B, GR, RD, placeChart, abacus, pairs, step, insert };
+module.exports = { O, B, GR, RD, placeChart, abacus, pairs, step, insert, saveAll };

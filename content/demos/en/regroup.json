@@ -1,0 +1,40 @@
+{
+ "kind": "regroup",
+ "items": [
+  {
+   "title": "Type 7: Hundreds, tens and units together",
+   "goal": "Find the value of each, then add",
+   "demo": {
+    "title": "A number in mixed units",
+    "q": "What number is 23 hundreds + 15 tens + 8 units?",
+    "opts": {
+     "A": "23,158",
+     "B": "2,458",
+     "C": "2,358",
+     "D": "3,858"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Value of each",
+      "board": [
+       "23 hundreds = 23 × 100 = 2,300",
+       "15 tens = 15 × 10 = 150",
+       "8 units = 8"
+      ],
+      "again": "23 hundred-rupee notes are 2,300 rupees. 15 ten-rupee notes are 150 rupees. And 8 rupees in coins."
+     },
+     {
+      "h": "Step 2: Add",
+      "board": [
+       "2,300 + 150 + 8",
+       "= 2,458"
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, 2,458.",
+    "trap": "Writing 23, 15, 8 side by side gives 23,158, option A. 15 tens do not fit in the tens place; they make 1 hundred and 5 tens.",
+    "tip": "If asked the other way, like 27,100 units make how many hundreds, divide by 100: 271."
+   }
+  }
+ ]
+}

@@ -50,6 +50,12 @@
     const ais = /^aissee/.test(String(exam)), pyq = T.PYQ.filter(p => p[0] === id && (!ais || (lang === 'en' ? p[5] : p[2] != null)));   // AISSEE: each medium only its own text
     if (pyq.length) n.blocks.push({ t: 'step', auto: 'pyq', title: '⭐ ' + T.past + (lang === 'en' ? ' with solutions' : ' व उकल'), goal: lang === 'en' ? `${pyq.length} questions` : `${pyq.length} प्रश्न`, min: Math.min(15, Math.ceil(pyq.length / 2)),
       blocks: [{ t: 'pyqlist', items: pyq.map(p => ({ src: lang === 'en' && p[5] && p[5].src ? p[5].src : p[1], q: lang === 'en' && p[5] ? p[5].q : p[2], o: lang === 'en' && p[5] ? p[5].o : p[3], k: p[4], steps: (p[6] || []).map(x => pick(x, lang)) })) }] });
+    // 👩‍🏫 one solved demo per question type of this lesson (content/demos → demoData.js), right after the focus rows
+    const have = new Set(n.blocks.filter(b => b.t === 'step' && (b.blocks || []).some(x => x.t === 'demo')).flatMap(b => b.keys || []));
+    const fk = ((n.blocks.find(b => b.t === 'focus') || {}).items || []).flatMap(it => it.keys || []);
+    const ks = [...new Set([...fk, ...kindsOf(exam, lessonName, id)])].filter(k => !have.has(k));
+    const ds = ks.flatMap(k => demoSteps(k, lang));
+    if (ds.length) { const at = n.blocks.findIndex(b => b.t === 'step'); n.blocks.splice(at < 0 ? n.blocks.length : at, 0, ...ds); }
     let k = 0; n.blocks.forEach(b => { if (b.t === 'step') b.n = ++k; });
     n.id = id; n.lang = base.lang || lang; return n;
   }
@@ -115,5 +121,20 @@
 .nt-bar{display:flex;gap:6px;justify-content:center;align-items:center;flex-wrap:nowrap}.nt-bar button{min-width:42px;height:42px;border-radius:12px;border:1px solid rgba(0,0,0,.12);background:var(--nv-card,#f6f7fb);color:inherit;font:inherit;font-size:17px;padding:0 6px}.nt-bar .nt-pp{background:#0f5e7c;color:#fff;border:0;min-width:54px}.nt-bar .nt-rate{font-size:13px;min-width:30px;text-align:center}
 @media (prefers-color-scheme:dark){.nv-dq{background:#2a2416;color:#ffe9b8}.nv-chk{background:#1d2b20}.nv-dtrap{background:#3a1c1c;color:#ffc9c9}.nv-dtip{background:#1b2440;color:#c5d4ff}.nv-dans{color:#8ce99a}.nv-fig{background:#2a2416;color:#ffe9b8}.nv-say{background:#16303b;color:#bfe3f2}.nt-hl,.nt-hl td{background:#7a6512!important;color:#fff8d6!important;box-shadow:0 0 0 3px #7a6512}.nv .w.on{color:#ffb347}.nt-hl .w.on{color:#fff}}
 @media (prefers-color-scheme:dark){.nv{--nv-fg:#e8ebf1;--nv-mute:#a3abb8;--nv-card:#1f2530;--nv-bg:#161b23;--nv-focus:#3a3220}.nv-tip,.nv-sol{background:#173226}.nv-trap{background:#3a1d1d}.nv-imp{background:#1c2540}}`;
+  // ── 👩‍🏫 teaching demos: one solved question per type (kind), written once, used in notes, after a test and in the live class ──
+  const DD = lang => ((root.DEMO_DATA || {})[lang === 'en' ? 'en' : 'mr'] || {});
+  function demoSteps(kind, lang) { return (DD(lang)[kind] || []).map(it => ({ t: 'step', title: it.title, goal: it.goal || '', min: it.min || 3, keys: [kind], blocks: [{ t: 'demo', ...it.demo }] })); }
+  // the kinds of a lesson in the engine (by its name, or the notes id for MAHATET / AISSEE)
+  function kindsOf(exam, name, id) {
+    const G = (S.GROUPS || {})[String(exam)] || {}, T = SRC(exam, 'mr') || {};
+    for (const rows of Object.values(G)) for (const r of rows || []) if (r[0] === name || (T.IDS && T.IDS[r[0]] === id)) return (r[1] || []).filter(k => typeof k === 'string');
+    return [];
+  }
+  // a stand-alone page of demos (after a test, a wrong answer → "हा प्रकार कसा सोडवायचा"): a note with only those steps
+  function demoNote(kinds, lang, title) {
+    const blocks = [...new Set(kinds)].flatMap(k => demoSteps(k, lang)); if (!blocks.length) return null;
+    let k = 0; blocks.forEach(b => (b.n = ++k)); return { id: 'demo', lang: lang === 'en' ? 'en' : 'mr', title: title || (lang === 'en' ? 'How to solve it' : 'कसे सोडवायचे'), blocks };
+  }
+  E.demo = { has: (kind, lang) => !!(DD(lang)[kind] || []).length, items: (kind, lang) => DD(lang)[kind] || [], steps: demoSteps, note: demoNote, kinds: lang => Object.keys(DD(lang)) };
   E.notes = { list, get, html, css, stepKeys };
 })(typeof window !== 'undefined' ? window : globalThis);

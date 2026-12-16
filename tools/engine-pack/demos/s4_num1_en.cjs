@@ -1,4 +1,4 @@
-const { placeChart, abacus, pairs, step, insert } = require('./lib.cjs');
+const { placeChart, abacus, pairs, step } = require('./lib.cjs');
 const H6 = ['Lakh', 'T-Th', 'Th', 'H', 'T', 'U'], H5 = H6.slice(1);
 const S = [
 step('words', 'Type 1: Number names into figures', 'Split into lakh, thousand and the rest', { title: 'Write the number in figures',
@@ -79,6 +79,4 @@ step('numWords2', 'Type 10: The number just before or after', 'Figures first, th
     { h: 'Step 3: In words', board: ['89,499 = eighty-nine thousand four hundred ninety-nine'] } ],
   answer: 'So the right answer is B.', trap: 'Option A is the number just after, not before.' }),
 ];
-const fs = require('fs'), f = 'e:/Teaching Board/content/notes/4/en/s4_num1.json', note = JSON.parse(fs.readFileSync(f, 'utf8'));
-fs.writeFileSync(f, JSON.stringify(insert(note, S), null, 1) + '\n');
-console.log('s4_num1 en: demos', S.length, 'steps', note.blocks.filter(b => b.t === 'step').length);
+require('./lib.cjs').saveAll('en', S);

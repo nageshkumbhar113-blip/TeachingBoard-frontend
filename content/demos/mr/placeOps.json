@@ -1,0 +1,41 @@
+{
+ "kind": "placeOps",
+ "items": [
+  {
+   "title": "प्रकार 9: एकाच अंकाच्या दोन स्थानिक किमती",
+   "goal": "घरांमधले अंतर मोजा",
+   "demo": {
+    "title": "स्थानिक किमतींची पट",
+    "q": "12,454 या संख्येतील डावीकडील 4 ची स्थानिक किंमत उजवीकडील 4 च्या स्थानिक किमतीच्या किती पट आहे?",
+    "opts": {
+     "A": "10",
+     "B": "4",
+     "C": "1,000",
+     "D": "100"
+    },
+    "steps": [
+     {
+      "h": "पायरी 1: दोन्ही 4 कुठे",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 294 92\" width=\"294\" height=\"92\"><rect x=\"2\" y=\"2\" width=\"58\" height=\"34\" fill=\"#f59f00\" opacity=\".25\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"31\" y=\"24\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">दशहजार</text><rect x=\"2\" y=\"36\" width=\"58\" height=\"52\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"31\" y=\"72\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">1</text><rect x=\"60\" y=\"2\" width=\"58\" height=\"34\" fill=\"#f59f00\" opacity=\".25\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"89\" y=\"24\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">हजार</text><rect x=\"60\" y=\"36\" width=\"58\" height=\"52\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"89\" y=\"72\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">2</text><rect x=\"118\" y=\"2\" width=\"58\" height=\"34\" fill=\"#f59f00\" opacity=\".25\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"147\" y=\"24\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">शतक</text><rect x=\"118\" y=\"36\" width=\"58\" height=\"52\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"147\" y=\"72\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#e03131\">4</text><rect x=\"176\" y=\"2\" width=\"58\" height=\"34\" fill=\"#f59f00\" opacity=\".25\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"205\" y=\"24\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">दशक</text><rect x=\"176\" y=\"36\" width=\"58\" height=\"52\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"205\" y=\"72\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">5</text><rect x=\"234\" y=\"2\" width=\"58\" height=\"34\" fill=\"#f59f00\" opacity=\".25\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"263\" y=\"24\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">एकक</text><rect x=\"234\" y=\"36\" width=\"58\" height=\"52\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"263\" y=\"72\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#e03131\">4</text></svg>",
+      "board": [
+       "डावा 4: शतक, 400",
+       "उजवा 4: एकक, 4"
+      ]
+     },
+     {
+      "h": "पायरी 2: भागाकार",
+      "board": [
+       "400 ÷ 4 = 100"
+      ],
+      "say": [
+       "तोंडी पद्धत: दोन्ही 4 मध्ये दोन घरांचे अंतर आहे. म्हणून 1 पुढे दोन शून्य, 100 पट."
+      ],
+      "again": "प्रत्येक घर डावीकडे गेले की किंमत दहापट होते. एकक ते दशक दहापट, दशक ते शतक आणखी दहापट. म्हणजे 10 गुणिले 10, 100."
+     }
+    ],
+    "answer": "म्हणून बरोबर उत्तर D, 100.",
+    "trap": "घरांचे अंतर दोन आहे म्हणून उत्तर 10 नाही. प्रत्येक घराला दहापट, म्हणून दोन घरांना 100."
+   }
+  }
+ ]
+}

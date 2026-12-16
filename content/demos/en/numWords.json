@@ -1,0 +1,48 @@
+{
+ "kind": "numWords",
+ "items": [
+  {
+   "title": "Type 2: Figures into words (cheque)",
+   "goal": "Split at the comma, read each part",
+   "demo": {
+    "title": "Amount in words on a cheque",
+    "q": "Yash gave a cheque of Rs. 69,794. How should the amount be written in words?",
+    "opts": {
+     "A": "Sixty-nine thousand seven hundred ninety-four",
+     "B": "Fifty-nine thousand seven hundred ninety-four",
+     "C": "Sixty-nine thousand ninety-four",
+     "D": "Six thousand nine hundred seventy-nine"
+    },
+    "steps": [
+     {
+      "h": "Step 1: Split at the comma",
+      "board": [
+       "69,794",
+       "69 thousand and 794"
+      ],
+      "say": [
+       "Left of the comma, 69 thousand. Right of the comma, 794."
+      ]
+     },
+     {
+      "h": "Step 2: Each part in words",
+      "board": [
+       "69 = sixty-nine",
+       "794 = seven hundred ninety-four"
+      ],
+      "again": "Read the left part as a normal number and add the word thousand. Then read the last three digits as hundreds, tens and units."
+     },
+     {
+      "h": "Step 3: Join them",
+      "board": [
+       "sixty-nine thousand seven hundred ninety-four"
+      ]
+     }
+    ],
+    "answer": "So the right answer is A.",
+    "trap": "Fifty-nine is 59. Leaving out seven hundred gives option C.",
+    "tip": "Split at the comma first, then read each part."
+   }
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "kind": "expandMix",
+ "items": [
+  {
+   "title": "प्रकार 6: विस्तारित रूप उलटसुलट",
+   "goal": "प्रत्येक भाग त्याच्या घरात",
+   "demo": {
+    "title": "विस्तारित रूप उलटसुलट क्रमाने",
+    "q": "सूरजने \"4 एकक + 1 दशहजार + 2 शतक + 5 हजार\" ही संख्या 1524 अशी लिहिली. बरोबर संख्या आणि त्याने लिहिलेली संख्या यांतील फरक किती?",
+    "opts": {
+     "A": "13,680",
+     "B": "13,860",
+     "C": "15,204",
+     "D": "1,524"
+    },
+    "steps": [
+     {
+      "h": "पायरी 1: प्रत्येक भाग त्याच्या घरात",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 294 92\" width=\"294\" height=\"92\"><rect x=\"2\" y=\"2\" width=\"58\" height=\"34\" fill=\"#f59f00\" opacity=\".25\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"31\" y=\"24\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">दशहजार</text><rect x=\"2\" y=\"36\" width=\"58\" height=\"52\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"31\" y=\"72\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">1</text><rect x=\"60\" y=\"2\" width=\"58\" height=\"34\" fill=\"#f59f00\" opacity=\".25\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"89\" y=\"24\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">हजार</text><rect x=\"60\" y=\"36\" width=\"58\" height=\"52\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"89\" y=\"72\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">5</text><rect x=\"118\" y=\"2\" width=\"58\" height=\"34\" fill=\"#f59f00\" opacity=\".25\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"147\" y=\"24\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">शतक</text><rect x=\"118\" y=\"36\" width=\"58\" height=\"52\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"147\" y=\"72\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">2</text><rect x=\"176\" y=\"2\" width=\"58\" height=\"34\" fill=\"#f59f00\" opacity=\".25\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"205\" y=\"24\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">दशक</text><rect x=\"176\" y=\"36\" width=\"58\" height=\"52\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"205\" y=\"72\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#e03131\">0</text><rect x=\"234\" y=\"2\" width=\"58\" height=\"34\" fill=\"#f59f00\" opacity=\".25\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"263\" y=\"24\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">एकक</text><rect x=\"234\" y=\"36\" width=\"58\" height=\"52\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"263\" y=\"72\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"currentColor\">4</text></svg>",
+      "say": [
+       "दशहजाराच्या घरात 1, हजारात 5, शतकात 2, दशकात काहीच नाही म्हणून 0, एककात 4."
+      ],
+      "again": "भाग कोणत्याही क्रमाने दिले तरी प्रत्येकाचे घर ठरलेले असते. सूरजने क्रमाने अंक लिहिले आणि दशकाचा 0 विसरला."
+     },
+     {
+      "h": "पायरी 2: बरोबर संख्या",
+      "board": [
+       "बरोबर संख्या = 15,204"
+      ]
+     },
+     {
+      "h": "पायरी 3: फरक",
+      "board": [
+       "15,204 − 1,524",
+       "= 13,680"
+      ]
+     }
+    ],
+    "answer": "म्हणून बरोबर उत्तर A, 13,680.",
+    "trap": "फक्त बरोबर संख्या, 15,204, हे उत्तर नाही. प्रश्न फरक विचारतो."
+   }
+  }
+ ]
+}
