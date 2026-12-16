@@ -7,7 +7,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { createHash, randomBytes } from 'node:crypto';
 
-export const ENGINE_FILES = ['figureGen.js', 'schGen.js', 'schLang.js', 'sch7.js', 'sch7Mr.js', 'sch7En.js', 'schFig.js', 'schStock.js', 'kindNamesEn.js', 'engineApi.js', 'kindTeach.js', 'teach4.js', 'teach4b.js', 'teach4l.js'];
+export const ENGINE_FILES = ['figureGen.js', 'schGen.js', 'schLang.js', 'sch7.js', 'sch7Mr.js', 'sch7En.js', 'schFig.js', 'schStock.js', 'kindNamesEn.js', 'engineApi.js', 'kindTeach.js', 'teach4.js', 'teach4b.js', 'teach4l.js', 'teach7m.js'];
 
 // a keystream from a seed (xorshift32), the same in the browser stub below
 function stream(seed, n) {
