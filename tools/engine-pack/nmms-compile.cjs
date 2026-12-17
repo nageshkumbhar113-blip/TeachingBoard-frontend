@@ -28,6 +28,11 @@ for (const r of rows) {
   const fix = t => String(t).trim().replace(/([ा-ौ][ँं]?)+/g, '$1').replace(/([ँं])+/g, '$1');
   (bank[id] = bank[id] || []).push([fix(r.q), r.o.map(fix), r.a]);
 }
+// book audit while each lesson moves to facts: E:NMMS PAPERSDataank_drop.json = { <lesson id>: { <question>: <reason> } }
+const DROPF = 'E:/NMMS PAPERS/Data/bank_drop.json', drop = fs.existsSync(DROPF) ? JSON.parse(fs.readFileSync(DROPF, 'utf8')) : {};
+let dropped = 0;
+for (const [id, qs] of Object.entries(drop)) if (bank[id]) { const n = bank[id].length; bank[id] = bank[id].filter(r => !(r[0] in qs)); dropped += n - bank[id].length; }
+skip['book-audit dropped'] = dropped;
 // own fact tables (J2–J5): every E:\NMMS PAPERS\Data\facts\*.cjs exports ({ cat, tab, st, seq, ar, tip }) => { … }
 const FDIR = 'E:/NMMS PAPERS/Data/facts', facts = { cats: {}, rel: [], st: [], seq: [], ar: [], tips: {} }, errs = [];
 const api = {
