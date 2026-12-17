@@ -3517,6 +3517,36 @@ const ADMIN = (() => {
   const _STU_PLAN = { paid: '💳 Paid', free: '🆓 Free plan', expired: '🔴 Expired', soon: '🟡 7 दिवसांत संपणार' };
   const _STU_DEV = { bound: '🔒 Bound (app मध्ये login)', none: '🔓 Bound नाही', shared: '👨‍👩‍👧 Shared' };
   const _digits = v => String(v || '').replace(/\D/g, '');
+  // 💬 WhatsApp one by one (owner 2026-12-18): Admin › Students — a message box above the list ({name}, {code}) and a
+  // 💬 button on every student with a number; it opens WhatsApp with the message ready. Opened ones show ✅ on this phone.
+  const _STU_WA_KEY = 'stuWaMsg', _STU_WA_SENT = 'stuWaSent';
+  const _STU_WA_DEFAULT = 'नमस्कार {name}!\nNMMS परीक्षा 20 डिसेंबरला आहे. मागील 6 वर्षांच्या पेपरचा अभ्यास करून 160 गुणांसाठी खास उजळणी तयार केली आहे: महत्त्वाचे मुद्दे, नेहमीच्या चुका, उत्तरांसह सराव प्रश्न आणि दोन दिवसांचे नियोजन.\n👉 https://nkseduorbit.in/nmms-160\nApp मधला Student code ({code}) आणि PIN टाकून उघडा.\n— Nks EduOrbit';
+  function _stuWaMsg() { try { return localStorage.getItem(_STU_WA_KEY) || _STU_WA_DEFAULT; } catch { return _STU_WA_DEFAULT; } }
+  function _stuWaSentMap() { try { return JSON.parse(localStorage.getItem(_STU_WA_SENT) || '{}'); } catch { return {}; } }
+  function _stuWaNum(s) { const d = String(s.mobile || '').replace(/\D/g, '').slice(-10); return d.length === 10 ? d : ''; }
+  function _stuWaBtn(s) {
+    if (!_stuWaNum(s)) return '';
+    const sent = !!_stuWaSentMap()[s.student_code];
+    return '<button type="button" class="stu-wa-btn' + (sent ? ' sent' : '') + '" title="WhatsApp वर संदेश उघडा">' + (sent ? '✅ पाठवला' : '💬 WhatsApp') + '</button>';
+  }
+  function _stuWaSend(s, btn) {
+    const n = _stuWaNum(s); if (!n) return;
+    const msg = _stuWaMsg().replace(/\{name\}/g, s.name || '').replace(/\{code\}/g, s.student_code || '');
+    window.open('https://wa.me/91' + n + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+    const m = _stuWaSentMap(); m[s.student_code] = Date.now();
+    try { localStorage.setItem(_STU_WA_SENT, JSON.stringify(m)); } catch {}
+    btn.classList.add('sent'); btn.textContent = '✅ पाठवला';
+  }
+  function _stuWaInit() {
+    const ta = $('stu-wa-msg'); if (!ta || ta.dataset.ready) return; ta.dataset.ready = '1';
+    ta.value = _stuWaMsg();
+    ta.addEventListener('input', () => { try { localStorage.setItem(_STU_WA_KEY, ta.value); } catch {} });
+    $('stu-wa-default')?.addEventListener('click', () => { ta.value = _STU_WA_DEFAULT; try { localStorage.removeItem(_STU_WA_KEY); } catch {} });
+    $('stu-wa-reset')?.addEventListener('click', () => {
+      try { localStorage.removeItem(_STU_WA_SENT); } catch {}
+      document.querySelectorAll('.stu-wa-btn.sent').forEach(b => { b.classList.remove('sent'); b.textContent = '💬 WhatsApp'; });
+    });
+  }
   function _studentFilters() {
     return {
       q: String($('student-search')?.value || '').trim().toLowerCase(),
@@ -3572,6 +3602,7 @@ const ADMIN = (() => {
     }
 
     list.innerHTML = '';
+    _stuWaInit();
     students.forEach((student, idx) => {
       const isShared = !!student.shared_device;
       const deviceBadge = isShared
@@ -3602,7 +3633,7 @@ const ADMIN = (() => {
           </div>
           <div class="student-meta-row">
             <span>${_escHtml(student.student_code || '')}</span>
-            ${student.mobile ? `<span>${_escHtml(student.mobile)}</span>` : ''}
+            ${student.mobile ? `<span>${_escHtml(student.mobile)}</span>` : ''}${_stuWaBtn(student)}
             ${student.expiry_date ? `<span>Expiry: ${_escHtml(student.expiry_date)}</span>` : '<span>No expiry</span>'}
             ${expiryBadge}
           </div>
@@ -3612,6 +3643,7 @@ const ADMIN = (() => {
       `;
 
       item.querySelector('.student-menu-btn').addEventListener('click', () => _openStudentDrawer(student));
+      item.querySelector('.stu-wa-btn')?.addEventListener('click', e => _stuWaSend(student, e.currentTarget));
 
       list.appendChild(item);
     });
