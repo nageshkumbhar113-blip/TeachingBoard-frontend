@@ -31,10 +31,130 @@
     const [q, o, a] = R.pick(list), keep = o.some(x => FIXED.test(x));
     const ord = keep ? [0, 1, 2, 3] : R.shuffle([0, 1, 2, 3]), opts = ord.map(i => o[i]);
     return { q, fig: '', sfig: '', keepOrder: keep, options: { A: opts[0], B: opts[1], C: opts[2], D: opts[3] }, answer: OPT[ord.indexOf(a)],
-      steps: [`उत्तर: ${o[a]}`] };
+      steps: [`✔ उत्तर: ${o[a]}`, ...(WHY.get(o[a]) ? [`कारण: ${WHY.get(o[a])}`] : []), ...tail(id)] };
   }
-  for (const id of Object.keys(BANK)) { const k = `n8b_${id.slice(3)}`; S.T[k] = { name: 'पाठावरील प्रश्न (तपासलेला संच)', gen: R => fBank(R, id) }; S.WEIGHT[k] = 3; }
-  const bk = id => (BANK[id] ? `n8b_${id.slice(3)}` : '');
+  for (const id of Object.keys(BANK)) { const k = `n8b_${id.slice(2)}`; S.T[k] = { name: 'पाठावरील प्रश्न (तपासलेला संच)', gen: R => fBank(R, id) }; S.WEIGHT[k] = 3; }
+  const bk = id => (BANK[id] ? `n8b_${id.slice(2)}` : '');
+
+  /* ── 1b. own fact tables (jobs J2–J5): E:\NMMS PAPERS\Data\facts\*.cjs → nmmsData.js `facts`. Every row carries its
+     reason ("का?") and the book page, so the teacher explains every option: why the right one is right, and whose
+     each wrong one is. A lesson's ⚡ trick and its trap come at the end of every explanation (owner 2026-12-17:
+     "अनुभवी शिक्षक — कारण सांगणे, step by step, short tricks").
+     rel: [lesson, cat, left, right, why, page] · st: [lesson, true, false, why, page] · seq: [lesson, name, items[], why]
+     ar: [lesson, A, R, k (0 R explains A · 1 both true, not the reason · 2 A true R false · 3 A false R true), why]
+     cats: { key: { head:[l, r], who, what, not } } (who: {r}, what / not: {l}) · tips: { lesson: { trick, trap } } */
+  const FX = ND.facts || {}, CATS = FX.cats || {}, TIPS = FX.tips || {};
+  const relOf = id => (FX.rel || []).filter(r => r[0] === id), stOf = id => (FX.st || []).filter(r => r[0] === id);
+  const seqOf = id => (FX.seq || []).filter(r => r[0] === id), arOf = id => (FX.ar || []).filter(r => r[0] === id);
+  const fill = (t, k, v) => String(t).split(`{${k}}`).join(v);
+  const pg = p => (p ? ` (पुस्तक ${p})` : '');
+  const tail = () => [];   // the lesson's ⚡ trick and trap come in the teacher's block (S.N8.TEACH), not twice
+  function opt4(R, q, a, wrong, steps, keep) {
+    const ws = [...new Set(wrong.filter(w => w && w !== a))]; if (ws.length < 3) return null;
+    const o = keep ? [a, ...ws.slice(0, 3)] : R.shuffle([a, ...R.shuffle(ws).slice(0, 3)]);
+    if (keep) { const i = keep.indexOf(a); if (i < 0) return null; return { q, fig: '', sfig: '', keepOrder: true, options: { A: keep[0], B: keep[1], C: keep[2], D: keep[3] }, answer: OPT[i], steps }; }
+    return { q, fig: '', sfig: '', options: { A: o[0], B: o[1], C: o[2], D: o[3] }, answer: OPT[o.indexOf(a)], steps };
+  }
+  // one table of a lesson: left → [rights], right → [lefts]
+  function table(id, cat) {
+    const rows = relOf(id).filter(r => r[1] === cat), L2R = new Map(), R2L = new Map(), why = new Map();
+    for (const [, , l, r, w, p] of rows) { (L2R.get(l) || L2R.set(l, []).get(l)).push(r); (R2L.get(r) || R2L.set(r, []).get(r)).push(l); why.set(l + '\u0001' + r, [w, p]); }
+    return { rows, L2R, R2L, why: (l, r) => why.get(l + '\u0001' + r) || ['', ''] };
+  }
+  const tabsOf = id => [...new Set(relOf(id).map(r => r[1]))].filter(c => CATS[c]);
+  const fWhat = (R, id) => { const cat = R.pick(tabsOf(id)); if (!cat) return null; const T = table(id, cat), C = CATS[cat];
+    const l = R.pick([...T.L2R.keys()]), rs = T.L2R.get(l), r = R.pick(rs), [w, p] = T.why(l, r);
+    const wrong = R.shuffle([...T.R2L.keys()].filter(x => !rs.includes(x))); if (wrong.length < 3) return null;
+    const o = opt4(R, fill(R.pick([].concat(C.what)), 'l', l), r, wrong, []); if (!o) return null;
+    o.steps = [`✔ ${l} → ${r}${w ? ` — कारण: ${w}` : ''}${pg(p)}`, ...Object.values(o.options).filter(x => x !== r).map(x => `✘ ${x} — हे ${T.R2L.get(x).slice(0, 2).join(' / ')} याच्याशी जुळते`), ...tail(id)];
+    return o; };
+  const fWho = (R, id) => { const cat = R.pick(tabsOf(id)); if (!cat) return null; const T = table(id, cat), C = CATS[cat];
+    const r = R.pick([...T.R2L.keys()]), ls = T.R2L.get(r); if (ls.length > 1 && R.r() < 0.5) return null;
+    const l = R.pick(ls), [w, p] = T.why(l, r), wrong = R.shuffle([...T.L2R.keys()].filter(x => !ls.includes(x))); if (wrong.length < 3) return null;
+    const o = opt4(R, fill(R.pick([].concat(C.who)), 'r', r), l, wrong, []); if (!o) return null;
+    o.steps = [`✔ ${l} → ${r}${w ? ` — कारण: ${w}` : ''}${pg(p)}`, ...Object.values(o.options).filter(x => x !== l).map(x => `✘ ${x} → ${T.L2R.get(x).slice(0, 2).join(' / ')}`), ...tail(id)];
+    return o; };
+  // "which is NOT …": a template with {l} → three rights of one left + one other right; with {r} → three lefts of one
+  // right (a class: रासायनिक बदल) + one left of another class
+  const fNotR = (R, id, cat) => { const T = table(id, cat), C = CATS[cat], tpl = [].concat(C.not).find(t => t.includes('{r}'));
+    const r = R.pick([...T.R2L.keys()].filter(x => T.R2L.get(x).length >= 3)); if (!r || !tpl) return null;
+    const ls = T.R2L.get(r), odd = R.pick([...T.L2R.keys()].filter(x => !T.L2R.get(x).includes(r))); if (!odd) return null;
+    const o = opt4(R, fill(tpl, 'r', r), odd, R.shuffle(ls), []); if (!o) return null;
+    o.steps = [`✔ ${odd} — हा ${T.L2R.get(odd).join(' / ')}${(() => { const [w] = T.why(odd, T.L2R.get(odd)[0]); return w ? ` (कारण: ${w})` : ''; })()}`, ...Object.values(o.options).filter(x => x !== odd).map(x => { const [w] = T.why(x, r); return `• ${x} — ${r}${w ? ` (${w})` : ''}`; })];
+    return o; };
+  const notMode = (id, c) => { const t = [].concat(CATS[c].not || []); if (!t.length) return ''; const T = table(id, c);
+    if (t.some(x => x.includes('{r}'))) return [...T.R2L.values()].some(v => v.length >= 3) ? 'r' : '';
+    return [...T.L2R.values()].some(v => v.length >= 3) ? 'l' : ''; };
+  const fNot = (R, id) => { const cs = tabsOf(id).filter(c => notMode(id, c)); const c0 = R.pick(cs); if (!c0) return null; if (notMode(id, c0) === 'r') return fNotR(R, id, c0); const cat = c0; if (!cat) return null; const T = table(id, cat), C = CATS[cat];
+    const l = R.pick([...T.L2R.keys()].filter(x => T.L2R.get(x).length >= 3)); if (!l) return null;
+    const rs = T.L2R.get(l), odd = R.pick([...T.R2L.keys()].filter(x => !rs.includes(x))); if (!odd) return null;
+    const o = opt4(R, fill(R.pick([].concat(C.not).filter(t => t.includes('{l}'))), 'l', l), odd, R.shuffle(rs), []); if (!o) return null;
+    o.steps = [`✔ ${odd} — हे ${l} याचे नाही; ते ${T.R2L.get(odd).slice(0, 2).join(' / ')} याचे आहे`, ...Object.values(o.options).filter(x => x !== odd).map(x => { const [w] = T.why(l, x); return `• ${x} — ${l} याचेच${w ? ` (${w})` : ''}`; }), ...tail(id)];
+    return o; };
+  const fMatch = (R, id) => { const cat = R.pick(tabsOf(id)); if (!cat) return null; const T = table(id, cat), C = CATS[cat];
+    const ls = R.shuffle([...T.L2R.keys()]), pick = [];
+    for (const l of ls) { const r = R.pick(T.L2R.get(l)); if (pick.some(([pl, pr]) => pr === r || T.L2R.get(l).includes(pr) || T.L2R.get(pl).includes(r))) continue; pick.push([l, r]); if (pick.length === 4) break; }
+    if (pick.length < 4) return null;
+    const ro = R.shuffle([0, 1, 2, 3]), NUM = ['i', 'ii', 'iii', 'iv'], AB = ['अ', 'ब', 'क', 'ड'], key = pick.map((_, i) => NUM[ro.indexOf(i)]), s = k => k.map((n, i) => `${AB[i]}-${n}`).join(', ');
+    const wrong = new Set(); for (let t = 0; wrong.size < 3 && t < 60; t++) { const p = R.shuffle(key.slice()); if (p.join() !== key.join()) wrong.add(s(p)); }
+    const q = `जोड्या लावा:\nस्तंभ I (${C.head[0]}):\n${pick.map((p, i) => `(${AB[i]}) ${p[0]}`).join('\n')}\nस्तंभ II (${C.head[1]}):\n${ro.map((j, i) => `(${NUM[i]}) ${pick[j][1]}`).join('\n')}`;
+    const o = opt4(R, q, s(key), [...wrong], []); if (!o) return null;
+    o.steps = [...pick.map(([l, r], i) => { const [w] = T.why(l, r); return `(${AB[i]}) ${l} → ${r}${w ? ` — ${w}` : ''}`; }), 'युक्ती: खात्रीची एक जोडी आधी लावा आणि ती न जुळणारे पर्याय खोडा', ...tail(id).filter(x => !/^युक्ती/.test(x))];
+    return o; };
+  // statements: ok = the one true of four, bad = the one false of four (a false one = a true fact with one word changed)
+  const fOkBad = (R, id, bad) => { const S4 = stOf(id); if (S4.length < 4) return null;
+    const pick = R.shuffle(S4).slice(0, 4), odd = pick[0];
+    const show = pick.map((s, i) => (i === 0 ? (bad ? s[2] : s[1]) : (bad ? s[1] : s[2])));
+    const q = bad ? 'खालीलपैकी चुकीचे विधान कोणते?' : 'खालीलपैकी योग्य विधान कोणते?';
+    const o = opt4(R, q, show[0], show.slice(1), []); if (!o) return null;
+    o.steps = [bad ? `✔ चुकीचे: "${odd[2]}" — बरोबर विधान: ${odd[1]}${odd[3] ? ` (कारण: ${odd[3]})` : ''}${pg(odd[4])}` : `✔ योग्य: "${odd[1]}"${odd[3] ? ` — कारण: ${odd[3]}` : ''}${pg(odd[4])}`,
+      ...pick.slice(1).map(s => (bad ? `• "${s[1]}" — बरोबर` : `✘ "${s[2]}" — चूक; खरे: ${s[1]}`)), ...tail(id)];
+    return o; };
+  const fTwo = (R, id) => { const S4 = stOf(id); if (S4.length < 2) return null;
+    const [a, b] = R.shuffle(S4).slice(0, 2), ta = R.r() < 0.5, tb = R.r() < 0.5, k = ta && tb ? 2 : ta ? 0 : tb ? 1 : 3;
+    const keep = ['फक्त विधान I बरोबर', 'फक्त विधान II बरोबर', 'विधान I व II दोन्ही बरोबर', 'दोन्ही विधाने चूक'];
+    const o = opt4(R, `विधान I: ${ta ? a[1] : a[2]}\nविधान II: ${tb ? b[1] : b[2]}\nयोग्य पर्याय निवडा.`, keep[k], keep.filter((_, i) => i !== k), [], keep); if (!o) return null;
+    o.steps = [[a, ta, 'I'], [b, tb, 'II']].map(([s, t, n]) => (t ? `विधान ${n} बरोबर${s[3] ? ` — ${s[3]}` : ''}` : `विधान ${n} चूक — खरे: ${s[1]}`)).concat(['युक्ती: प्रत्येक विधान स्वतंत्र तपासा; एकाचे उत्तर दुसऱ्यावर ठरवू नका'], tail(id).filter(x => !/^युक्ती/.test(x)));
+    return o; };
+  const fAll = (R, id) => { const S4 = stOf(id); if (S4.length < 4) return null;
+    const pick = R.shuffle(S4).slice(0, 4), tr = pick.map(() => R.r() < 0.6); if (!tr.some(Boolean)) tr[0] = true;
+    const AB = ['अ', 'ब', 'क', 'ड'], set = tr.map((t, i) => (t ? i : -1)).filter(i => i >= 0);
+    const say = s => (s.length === 4 ? 'सर्व (अ), (ब), (क), (ड)' : `फक्त ${s.map(i => `(${AB[i]})`).join(', ')}`);
+    const cand = [[0, 1, 2, 3], [0, 1, 2], [0, 1, 3], [0, 2, 3], [1, 2, 3], [0, 1], [0, 2], [0, 3], [1, 2], [1, 3], [2, 3], [0], [1], [2], [3]].filter(c => say(c) !== say(set));
+    const q = `खालीलपैकी योग्य विधाने कोणती?\n${pick.map((s, i) => `(${AB[i]}) ${tr[i] ? s[1] : s[2]}`).join('\n')}`;
+    const o = opt4(R, q, say(set), R.shuffle(cand).slice(0, 6).map(say), []); if (!o) return null;
+    o.steps = [...pick.map((s, i) => (tr[i] ? `(${AB[i]}) बरोबर${s[3] ? ` — ${s[3]}` : ''}` : `(${AB[i]}) चूक — खरे: ${s[1]}`)), ...tail(id)];
+    return o; };
+  const fOrder = (R, id) => { const sq = R.pick(seqOf(id)); if (!sq) return null; const [, name, items, why] = sq, n = Math.min(4, items.length);
+    const st = R.ri(0, items.length - n), part = items.slice(st, st + n), AB = ['अ', 'ब', 'क', 'ड'], shown = R.shuffle(part.map((x, i) => i));
+    const lab = shown.map((j, i) => [AB[i], part[j]]), right = part.map(x => AB[lab.findIndex(z => z[1] === x)]).join(', ');
+    const wrong = new Set(); for (let t = 0; wrong.size < 3 && t < 60; t++) { const p = R.shuffle(right.split(', ')); if (p.join(', ') !== right) wrong.add(p.join(', ')); }
+    const o = opt4(R, `${name} — योग्य क्रम लावा:\n${lab.map(([a, x]) => `(${a}) ${x}`).join('\n')}`, right, [...wrong], []); if (!o) return null;
+    o.steps = [`योग्य क्रम: ${part.join(' → ')}`, why ? `कारण: ${why}` : '', 'युक्ती: पहिली व शेवटची पायरी आधी ठरवा; त्यानेच दोन-तीन पर्याय बाद होतात', ...tail(id).filter(x => !/^युक्ती/.test(x))].filter(Boolean);
+    return o; };
+  const fAr = (R, id) => { const a = R.pick(arOf(id)); if (!a) return null; const [, A, Rr, k, why] = a;
+    const keep = ['(A) व (R) दोन्ही बरोबर आणि (R) हे (A) चे योग्य स्पष्टीकरण', '(A) व (R) दोन्ही बरोबर, पण (R) हे (A) चे स्पष्टीकरण नाही', '(A) बरोबर, (R) चूक', '(A) चूक, (R) बरोबर'];
+    const o = opt4(R, `विधान (A): ${A}\nकारण (R): ${Rr}\nयोग्य पर्याय निवडा.`, keep[k], keep.filter((_, i) => i !== k), [], keep); if (!o) return null;
+    o.steps = [why, 'युक्ती: आधी A व R वेगवेगळे खरे-खोटे तपासा; दोन्ही खरे असतील तरच "R मुळे A घडते का?" हे विचारा', ...tail(id).filter(x => !/^युक्ती/.test(x))].filter(Boolean);
+    return o; };
+  const FFORMS = { what: ['माहिती ओळखा (थेट)', fWhat, 4], who: ['माहिती ओळखा (उलट)', fWho, 3], not: ['न जुळणारे ओळखा', fNot, 2], match: ['जोड्या लावा', fMatch, 2],
+    ok: ['योग्य विधान ओळखा', (R, id) => fOkBad(R, id, false), 2], bad: ['चुकीचे विधान ओळखा', (R, id) => fOkBad(R, id, true), 3], two: ['विधान I / II', fTwo, 2],
+    all: ['योग्य विधाने (अ)–(ड)', fAll, 1], order: ['योग्य क्रम', fOrder, 2], ar: ['विधान–कारण (A–R)', fAr, 1] };
+  const FACT_KEYS = {};
+  for (const id of new Set([...(FX.rel || []), ...(FX.st || []), ...(FX.seq || []), ...(FX.ar || [])].map(r => r[0]))) {
+    const ks = [];
+    for (const [f, [nm, fn, w]] of Object.entries(FFORMS)) {
+      const ok = f === 'order' ? seqOf(id).length : f === 'ar' ? arOf(id).length : ['ok', 'bad', 'two', 'all'].includes(f) ? stOf(id).length >= (f === 'two' ? 2 : 4)
+        : f === 'not' ? tabsOf(id).some(c => notMode(id, c)) : f === 'match' ? tabsOf(id).some(c => table(id, c).L2R.size >= 4) : tabsOf(id).length;
+      if (!ok) continue;
+      const k = `n8f_${id.slice(2)}_${f}`; S.T[k] = { name: nm, gen: R => fn(R, id) }; S.WEIGHT[k] = w; ks.push(k);
+    }
+    FACT_KEYS[id] = ks;
+  }
+  const fk = id => (FACT_KEYS[id] || []).join(' ');
+  // the checked bank's explanation: the fact row whose right / left is the bank's answer gives the reason
+  const WHY = new Map(); for (const [, , l, r, w, p] of FX.rel || []) if (w) { WHY.set(r, `${l} → ${r} — ${w}${pg(p)}`); if (!WHY.has(l)) WHY.set(l, `${l} → ${r} — ${w}${pg(p)}`); }
+  for (const [, t, , w, p] of FX.st || []) if (w) WHY.set(t, `${t} — ${w}${pg(p)}`);
 
   /* ── 2. reused fact-table kinds (MAHATET Paper 2, Balbharati 6th–8th) — only the plain forms, never TET PYQ / pedagogy ── */
   const TC_FORMS = ['who', 'what', 'not', 'match', 'stmt', 'order', 'ok', 'bad', 'tf', 'two', 'all', 'split'];
@@ -150,7 +270,7 @@
   for (const [sub, rows] of SUBJECTS) {
     GROUP[sub] = [];
     for (const [id, mr, en, share, reuse] of rows) {
-      const want = [...new Set(`${bk(id)} ${reuse}`.split(/\s+/).filter(Boolean))];
+      const want = [...new Set(`${fk(id)} ${bk(id)} ${reuse}`.split(/\s+/).filter(Boolean))];
       const keys = want.filter(has), missing = want.filter(k => !keys.includes(k) && !/^tc_/.test(k));   // a table form a topic lacks is no gap
       LESSONS.push({ id, subject: sub, medium: 'both', name: mr, name_en: en, share, keys, missing, bank: (BANK[id] || []).length, ready: keys.length > 0 });
       NAME_EN[mr] = en;
@@ -173,5 +293,18 @@
     qualify: { each: 0, total: 0.40 }, g7: true, figLevel: 7, lateOk: true,   // MSCE: 40 % of each paper (MAT, SAT); a practice paper is one paper
     secPer: { '*': 60 },
   };
-  S.N8 = { LESSONS, IDS: Object.fromEntries(LESSONS.map(l => [l.name, l.id])), BANK_N: Object.fromEntries(Object.entries(BANK).map(([k, v]) => [k, v.length])), DATA_V: ND.v || '' };
+  // 👩‍🏫 the teacher of every own kind (kindTeach.js picks S.N8.TEACH up): समजून घ्या = the reason of the right answer,
+  // पद्धत 2 = the lesson's ⚡ trick, नेहमीची चूक = the lesson's trap, परीक्षेत = how to attack this form
+  const FTIP = { what: 'प्रश्नातील मुख्य शब्द पकडा आणि त्याचे काम / वैशिष्ट्य आठवा; मग उरलेले पर्याय "हे कोणाचे?" विचारून खोडा.',
+    who: 'दिलेले वर्णन कोणाचे ते आठवा; प्रत्येक पर्यायाचे खरे काम मनात आणले की तीन पर्याय आपोआप बाद होतात.',
+    not: 'तीन पर्याय एकाच गटातील असतात; चौथा दुसऱ्या गटाचा — तोच उत्तर.', match: 'खात्रीची एक जोडी आधी लावा आणि ती न जुळणारे पर्याय खोडा.',
+    ok: 'प्रत्येक विधानातील एक शब्द बदललेला असतो (नसते ↔ असते, जास्त ↔ कमी); तो शब्द शोधा.', bad: 'चुकीच्या विधानात एकच शब्द उलटा केलेला असतो — "नाही/असते", "जास्त/कमी", नावे तपासा.',
+    two: 'प्रत्येक विधान स्वतंत्र तपासा; एकाचे उत्तर दुसऱ्यावर ठरवू नका.', all: 'आधी एक नक्की चूक विधान शोधा — ते असलेले सगळे पर्याय एकदम बाद.',
+    order: 'पहिली व शेवटची पायरी आधी ठरवा; त्यानेच दोन-तीन पर्याय बाद होतात.', ar: 'आधी A व R वेगवेगळे खरे-खोटे तपासा; दोन्ही खरे असतील तरच "R मुळे A घडते का?" हे विचारा.' };
+  const LES_OF = {}; for (const [id, ks] of Object.entries(FACT_KEYS)) for (const k of ks) LES_OF[k] = id; for (const id of Object.keys(BANK)) LES_OF[`n8b_${id.slice(2)}`] = id;
+  const TEACH = {};
+  for (const k of Object.keys(LES_OF)) TEACH[k] = q => { const id = LES_OF[k], t = TIPS[id] || {}, f = k.startsWith('n8b_') ? 'what' : k.split('_').pop();
+    const r = (String(q.explanation || '').match(/कारण:\s*([^\n]+)/) || [])[1] || '';
+    return { idea: r ? r.replace(/\s*\(पुस्तक[^)]*\)\s*$/, '').replace(/^([^(]*)\)$/, '$1') : '', steps: undefined, easy: t.trick || '', trap: t.trap || '', tip: FTIP[f] || '' }; };
+  S.N8 = { TEACH, LESSONS, IDS: Object.fromEntries(LESSONS.map(l => [l.name, l.id])), BANK_N: Object.fromEntries(Object.entries(BANK).map(([k, v]) => [k, v.length])), DATA_V: ND.v || '' };
 })(this);
