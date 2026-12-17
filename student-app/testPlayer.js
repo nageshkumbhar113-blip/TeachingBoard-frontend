@@ -1406,7 +1406,10 @@ const TEST_PLAYER = (() => {
     const low = Object.entries(sec).filter(([, r]) => r.got < r.max * rule.each).map(([l]) => l), ok = !low.length && got >= max * rule.total;
     const en = _EN(), row = document.createElement('div');
     row.className = 'tp-qualify'; row.style.cssText = `margin:10px 0 2px;padding:10px 12px;border-radius:12px;font-weight:700;background:${ok ? '#dcfce7' : '#fef3c7'};color:${ok ? '#14532d' : '#78350f'}`;
-    row.textContent = ok
+    if (!rule.each) {   // NMMS: only the paper's total counts (40 % of MAT, 40 % of SAT)
+      row.textContent = ok ? (en ? `✅ Qualifying marks reached (≥ ${rule.total * 100}% of the paper)` : `✅ पात्रता गुण मिळाले (पेपरच्या ≥ ${rule.total * 100}%)`)
+        : (en ? `⚠️ Not qualifying yet: the paper needs ≥ ${rule.total * 100}%` : `⚠️ अजून पात्र नाही: पेपरचे ≥ ${rule.total * 100}% गुण हवेत`);
+    } else row.textContent = ok
       ? (en ? `✅ Qualifying marks reached (each section ≥ ${rule.each * 100}% and total ≥ ${rule.total * 100}%)` : `✅ पात्रता गुण मिळाले (प्रत्येक विभागात ≥ ${rule.each * 100}% व एकूण ≥ ${rule.total * 100}%)`)
       : (en ? `⚠️ Not qualifying yet: each section needs ≥ ${rule.each * 100}% and the total ≥ ${rule.total * 100}%${low.length ? ` — short in ${low.join(', ')}` : ''}`
         : `⚠️ अजून पात्र नाही: प्रत्येक विभागात ≥ ${rule.each * 100}% व एकूण ≥ ${rule.total * 100}% हवेत${low.length ? ` — कमी: ${low.join(', ')}` : ''}`);

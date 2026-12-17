@@ -147,7 +147,7 @@
   async function fixedTest({ exam, subject, lesson, no = 1, lang = 'mr' } = {}) {
     if (!(no >= 1 && no <= 4)) throw new Error('fixed tests are 1–4');
     // kinds added after Test 1–4 were frozen (S.T[k].late) never enter Test 1–4 (teachers' videos); they come in every other test, practice and paper
-    const all = keysOf(exam, subject, [lesson]), ks = all.filter(k => !S.T[k]?.late);
+    const all = keysOf(exam, subject, [lesson]), lateOk = !!S.PROFILE?.[String(exam)]?.lateOk, ks = all.filter(k => lateOk || !S.T[k]?.late);   // a new exam (NMMS) froze its tests after the late kinds came: they are its own
     const must = ks.filter((k, i) => i % 4 === no - 1 || (i + 1) % 4 === no - 1);   // each kind in two of the four tests
     return build({ exam, subject, lessons: [lesson], only: ks.length < all.length ? ks : undefined, count: 20, level: no - 1, lang, seed: fixedSeed(exam, subject, lesson, no), base: true, must });
   }
@@ -245,7 +245,7 @@
   function marksOf(exam, subject) { const p = S.PROFILE?.[String(exam)]; if (!p) return null; return p.marks?.[subject] ?? p.marks?.['*'] ?? 1; }
   // the lessons of the exam that have no kind yet (a later job fills them): shown as "लवकरच", never as an empty test
   function soon(exam, lang = 'mr') {
-    const p = S.PROFILE?.[String(exam)], ls = String(exam) === 'aissee6' ? S.AIS?.LESSONS || [] : [];
+    const p = S.PROFILE?.[String(exam)], ls = S.LESSON_INFO?.[String(exam)] || (String(exam) === 'aissee6' ? S.AIS?.LESSONS || [] : []);
     const subs = p?.subjects?.[lang === 'en' ? 'en' : 'mr'];
     return ls.filter(l => !l.ready && (!subs || subs.includes(l.subject))).map(l => ({ subject: l.subject, subject_en: nameEn(l.subject), name: l.name, name_en: l.name_en, id: l.id }));
   }
@@ -256,7 +256,7 @@
     const p = S.PROFILE?.[String(exam)]; if (!p) return null;
     const L = lang === 'en' ? 'en' : 'mr', langSub = p.lang?.[L] || 'मराठी';
     const counts = which === 'full' ? p.full.map(x => x.count) : (p.halves[(+which || 1) - 1] || p.halves[0]);
-    const cat = (catalog(exam)[0]?.subjects || []), info = String(exam) === 'aissee6' ? S.AIS?.LESSONS || [] : [];
+    const cat = (catalog(exam)[0]?.subjects || []), info = S.LESSON_INFO?.[String(exam)] || (String(exam) === 'aissee6' ? S.AIS?.LESSONS || [] : []);
     const parts = [], missing = [], sections = [];
     p.full.forEach((x, i) => {
       const subject = x.subject === '$lang' ? langSub : x.subject, count = counts[i] || 0;

@@ -19,7 +19,8 @@ const FPDIR = path.join(__dirname, 'fp');
   console.log(execFileSync(process.execPath, [path.join(__dirname, 'notes-compile.cjs')], { encoding: 'utf8' }).trim());
   console.log(execFileSync(process.execPath, [path.join(__dirname, 'demos-compile.cjs')], { encoding: 'utf8' }).trim());   // teaching demos, one per question type
   console.log(execFileSync(process.execPath, [path.join(__dirname, 'aissee-compile.cjs')], { encoding: 'utf8' }).trim());   // AISSEE (E:\AISSEE PAPERS) → admin-app/aisseeData.js
-  if (!has('no-audit')) for (const [f, a] of [['audit.cjs', ['30']], ['sameval.cjs', []], ['tet-gate.cjs', ['--quick']], ['aissee-gate.cjs', ['--quick']], ['notes-gate.cjs', []]]) {
+  console.log(execFileSync(process.execPath, [path.join(__dirname, 'nmms-compile.cjs')], { encoding: 'utf8' }).trim());   // 8वी NMMS (E:/NMMS PAPERS) → admin-app/nmmsData.js
+  if (!has('no-audit')) for (const [f, a] of [['audit.cjs', ['30']], ['sameval.cjs', []], ['tet-gate.cjs', ['--quick']], ['aissee-gate.cjs', ['--quick']], ['nmms-gate.cjs', ['--quick']], ['notes-gate.cjs', []]]) {
     process.stdout.write(`gate ${f} … `);
     try { const out = execFileSync(process.execPath, [path.join(__dirname, f), ...a], { encoding: 'utf8', maxBuffer: 64e6 }); console.log((out.match(/GATE: \w+/) || ['?'])[0]); }
     catch (e) { console.log('FAIL'); console.log(String(e.stdout || '').split('\n').filter(l => /CRASH|SAME AS|GATE|FAIL|not defined|empty|missing|undefined/.test(l)).slice(0, 20).join('\n')); process.exit(1); }
