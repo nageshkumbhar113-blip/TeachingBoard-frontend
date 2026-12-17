@@ -78,10 +78,10 @@
   // right (a class: रासायनिक बदल) + one left of another class
   const fNotR = (R, id, cat) => { const T = table(id, cat), C = CATS[cat], tpl = [].concat(C.not).find(t => t.includes('{r}'));
     const r = R.pick([...T.R2L.keys()].filter(x => T.R2L.get(x).length >= 3)); if (!r || !tpl) return null;
-    const cls = x => T.L2R.get(x).find(y => y !== r && T.R2L.get(y).length >= 3); // the odd one must belong to another class (never a row whose class the book does not give)
+    const pure = [...T.L2R.values()].every(v => v.length === 1), cls = x => T.L2R.get(x).find(y => y !== r && (pure || T.R2L.get(y).length >= 2)); // the odd one must belong to another class (never a row whose class the book does not give)
     const ls = T.R2L.get(r), odd = R.pick([...T.L2R.keys()].filter(x => !T.L2R.get(x).includes(r) && cls(x))); if (!odd) return null;
     const o = opt4(R, fill(tpl, 'r', r), odd, R.shuffle(ls), []); if (!o) return null;
-    o.steps = [`✔ ${odd} — हा ${cls(odd)}${(() => { const [w] = T.why(odd, cls(odd)); return w ? ` (कारण: ${w})` : ''; })()}`, ...Object.values(o.options).filter(x => x !== odd).map(x => { const [w] = T.why(x, r); return `• ${x} — ${r}${w ? ` (${w})` : ''}`; })];
+    o.steps = [`✔ ${odd} → ${cls(odd)}${(() => { const [w] = T.why(odd, cls(odd)); return w ? ` (कारण: ${w})` : ''; })()}`, ...Object.values(o.options).filter(x => x !== odd).map(x => { const [w] = T.why(x, r); return `• ${x} — ${r}${w ? ` (${w})` : ''}`; })];
     return o; };
   const notMode = (id, c) => { const t = [].concat(CATS[c].not || []); if (!t.length) return ''; const T = table(id, c);
     if (t.some(x => x.includes('{r}'))) return [...T.R2L.values()].some(v => v.length >= 3) ? 'r' : '';
