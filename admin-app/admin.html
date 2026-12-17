@@ -812,6 +812,14 @@ For Fill in the blank use Type: fib and put ___ in the question</pre>
               </div>
               <div id="student-tools" class="stu-tools hidden"></div>
               <p id="student-count-line" class="import-hint" style="margin:-6px 0 10px;font-weight:600"></p>
+              <details id="stu-wa-box" style="margin:0 0 10px">
+                <summary style="cursor:pointer;font-weight:600">💬 WhatsApp संदेश — प्रत्येक विद्यार्थ्यासमोर 💬 बटण</summary>
+                <textarea id="stu-wa-msg" rows="7" class="admin-input" style="width:100%;margin-top:6px" aria-label="WhatsApp संदेश"></textarea>
+                <p class="import-hint">{name} = नाव, {code} = Student code. आधी Plan मध्ये 💳 Paid निवडा, मग एकेकाचे 💬 दाबा — WhatsApp संदेश तयार उघडेल. पाठवलेल्यांसमोर ✅ दिसते (या phone वर).
+                  <button id="stu-wa-default" class="admin-btn-secondary" type="button">↺ मूळ संदेश</button>
+                  <button id="stu-wa-reset" class="admin-btn-secondary" type="button">✅ खुणा पुसा</button></p>
+              </details>
+              <style>.stu-wa-btn{border:1px solid #25d366;background:transparent;color:#128c4a;border-radius:999px;padding:1px 10px;font:inherit;font-size:.85em;cursor:pointer}.stu-wa-btn.sent{border-color:#9aa0a6;color:#6b7280}</style>
               <div id="student-admin-list" class="batch-admin-list" role="list" aria-label="Student list"></div>
             </section>
 
