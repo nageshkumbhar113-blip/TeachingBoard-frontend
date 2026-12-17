@@ -37,7 +37,7 @@ const api = {
   st(les, page, rows) { for (const [t, f, why, p] of rows) { if (!t || !f || t === f) errs.push(`bad statement ${les}: ${t}`); facts.st.push([les, t, f, why || '', p || page]); } },
   seq(les, name, items, why) { if (new Set(items).size !== items.length || items.length < 4) errs.push(`bad seq ${les} ${name}`); facts.seq.push([les, name, items, why || '']); },
   ar(les, rows) { for (const [a, r, k, why] of rows) { if (!(k >= 0 && k <= 3)) errs.push(`bad ar ${les}`); facts.ar.push([les, a, r, k, why || '']); } },
-  tip(les, trick, trap) { facts.tips[les] = { trick, trap }; },
+  tip(les, trick, trap, key) { const t = facts.tips[les] = facts.tips[les] || {}; if (key) (t.by = t.by || {})[key] = { trick, trap }; else Object.assign(t, { trick, trap }); }, // key = a cat, or 'st' / 'seq' / 'ar'
 };
 if (fs.existsSync(FDIR)) for (const f of fs.readdirSync(FDIR).filter(f => f.endsWith('.cjs')).sort()) { delete require.cache[require.resolve(path.join(FDIR, f))]; require(path.join(FDIR, f))(api); }
 // single answer: inside one table a right that two lefts share must be listed for both (closure) — a duplicate pair is an error
