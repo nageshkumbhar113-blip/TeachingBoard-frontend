@@ -85,6 +85,7 @@ body{margin:0}
 <label for="pin">PIN</label><input id="pin" name="pin" type="password" inputmode="numeric" required>
 <button id="go" type="submit">पान उघडा</button>
 <p class="msg" id="msg" role="status"></p>
+<p class="lead" style="font-size:.9rem;margin:6px 0 0">Code / PIN आठवत नाही? App मध्ये Profile मध्ये code दिसतो; PIN साठी तुमच्या शिक्षकांना किंवा आम्हाला संपर्क करा. App नसेल तर <a href="/get-app">येथून घ्या</a>.</p>
 </form>
 <div id="content" hidden></div>
 </div>
@@ -111,7 +112,7 @@ $('gate').addEventListener('submit',function(ev){
     $('go').disabled=false;
     if(x.j&&x.j.success&&x.j.user){
       if(x.j.user.access_level==='full'){ try{localStorage.setItem(KEY,JSON.stringify({code:code,until:Date.now()+3*864e5}))}catch(e){} show(); return; }
-      $('msg').textContent='हे पान paid विद्यार्थ्यांसाठी आहे. तुमचा plan सुरू नाही — app मधून plan घ्या.'; return;
+      $('msg').innerHTML='हे पान paid विद्यार्थ्यांसाठी आहे. तुमचा plan सुरू नाही — <a href="/get-app">app मधून plan घ्या</a>.'; return;
     }
     if(x.s===429){$('msg').textContent='खूप प्रयत्न झाले. थोड्या वेळाने पुन्हा करा.';return;}
     if(x.j&&x.j.code==='ACCOUNT_BLOCKED'){$('msg').textContent='हे account बंद आहे. आमच्याशी संपर्क करा.';return;}
