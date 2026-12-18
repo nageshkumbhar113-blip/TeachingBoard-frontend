@@ -1092,6 +1092,128 @@
       [`लघुकंस = 360° − विशालकंस = 360 − ${360 - a} = ${a}°`, `लघुकंसाचे माप = केंद्रीय कोन, म्हणून ∠AOB = ${a}°`]);
   });
 
+  /* ── 1f. बुद्धिमत्ता (J7): the MAT forms the 2020–26 papers repeat most that the reused 7th kinds do not cover —
+     एकाच शब्दाच्या चार सांकेतिक भाषा (23 प्रश्न), स्तंभ I–II सांकेतिक अंक (15), कंसातील संख्या (10), अक्षर-अंक गुणाकार (4),
+     अक्षर / अंक मनोरा (26). Keys n8q_*. ── */
+  const AZ = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', sh = (c, k) => AZ[((AZ.indexOf(c) + k) % 26 + 26) % 26], opp = c => AZ[25 - AZ.indexOf(c)];
+  const CODE4 = [
+    ['प्रत्येक अक्षर पुढचे 1', w => [...w].map(c => sh(c, 1)).join('')], ['प्रत्येक अक्षर पुढचे 2', w => [...w].map(c => sh(c, 2)).join('')],
+    ['प्रत्येक अक्षर मागचे 1', w => [...w].map(c => sh(c, -1)).join('')], ['प्रत्येक अक्षर मागचे 3', w => [...w].map(c => sh(c, -3)).join('')],
+    ['प्रत्येक अक्षराचे विरुद्ध अक्षर (A ↔ Z, B ↔ Y …)', w => [...w].map(opp).join('')], ['शब्द उलटा लिहून प्रत्येकाचे विरुद्ध अक्षर', w => [...w].reverse().map(opp).join('')],
+    ['आळीपाळीने +2 व −1', w => [...w].map((c, i) => sh(c, i % 2 ? -1 : 2)).join('')], ['जोड्यांनी +1, +2, +3, +4 …', w => [...w].map((c, i) => sh(c, Math.floor(i / 2) + 1)).join('')],
+    ['आधी विषम स्थानांची अक्षरे, मग सम स्थानांची', w => [...w].filter((_, i) => !(i % 2)).join('') + [...w].filter((_, i) => i % 2).join('')], ['शब्द उलटा व प्रत्येक अक्षर पुढचे 1', w => [...w].reverse().map(c => sh(c, 1)).join('')]];
+  X('n8q_code4', 'एकाच शब्दाच्या चार सांकेतिक भाषा', 4, {
+    idea: 'दिलेल्या शब्दाच्या चारही सांकेतिक रूपांचे नियम आधी शोधा (पहिली दोन-तीन अक्षरे पुरतात): पुढचे / मागचे अक्षर, विरुद्ध अक्षर, उलटा शब्द, आळीपाळीने बदल. मग प्रश्नातील शब्दाला एकेक नियम लावून पाहा.',
+    easy: 'विरुद्ध अक्षरांच्या जोड्या: A-Z, B-Y, C-X, D-W, E-V, F-U, G-T, H-S, I-R, J-Q, K-P, L-O, M-N (बेरीज 27).',
+    trap: 'फक्त पहिले अक्षर जुळले म्हणून उत्तर ठरवू नका — किमान तीन अक्षरे तपासा; दोन नियम पहिल्या अक्षरावर सारखे असू शकतात.',
+    tip: 'प्रश्नातील शब्दाची लांबी व अक्षरांचा क्रम पाहा: अक्षरे जागा बदलून आली असतील तर तो "स्थान बदल" नियम.' }, R => {
+    const W = ['MULTIPLE', 'TRIANGLE', 'NOTEBOOK', 'COMPUTER', 'HOSPITAL', 'ELEPHANT', 'MOUNTAIN', 'TEACHING', 'BRIGHTEN', 'SCHOLAR', 'PLANETS', 'FARMING'];
+    const Q = ['PREMIUM', 'GRAPHIC', 'DRYING', 'LASERJET', 'SUNDAY', 'WINDOW', 'MARKET', 'GARDEN', 'FRIEND', 'CANDLE', 'PENCIL', 'RIVER', 'TABLE', 'SCHOOL'];
+    const base = R.pick(W), q = R.pick(Q.filter(x => x !== base)), rules = R.shuffle(CODE4).slice(0, 4), k = R.ri(0, 3), code = rules[k][1](q);
+    if (new Set(rules.map(r => r[1](q))).size < 4 || new Set(rules.map(r => r[1](base))).size < 4) return null;
+    const show = rules.map((r, i) => `(${i + 1}) ${r[1](base)}`).join('  ');
+    return opt4(R, `एका सांकेतिक भाषेत ${base} हा शब्द चार प्रकारे लिहिला आहे: ${show}. तर ${q} = ${code} हा शब्द यांपैकी कोणत्या प्रकारात लिहिला आहे?`, `प्रकार (${k + 1})`, [0, 1, 2, 3].filter(i => i !== k).map(i => `प्रकार (${i + 1})`), [
+      ...rules.map((r, i) => `(${i + 1}) ${base} → ${r[1](base)}: ${r[0]}`), `${q} ला प्रकार (${k + 1}) चा नियम लावला: ${q} → ${code} ✓`], ['प्रकार (1)', 'प्रकार (2)', 'प्रकार (3)', 'प्रकार (4)']);
+  });
+
+  X('n8q_codeTab', 'स्तंभ I शब्द, स्तंभ II अंक (क्रम बदललेला)', 3, {
+    idea: 'शब्दांची अक्षरे व त्यांचे अंक एकाच क्रमाने नसतात. दोन शब्दांत सामाईक असलेले अक्षर आणि त्यांच्या अंकांत सामाईक असलेला अंक जोडा — त्यातून एकेक अक्षराचा अंक ठरतो.',
+    easy: 'प्रत्येक अक्षर किती शब्दांत येते ते मोजा; तितक्याच संकेतांत येणारा अंक बहुधा त्याचाच.',
+    trap: 'शब्दाच्या पहिल्या अक्षराला संकेताचा पहिला अंक लावू नका — संकेतातील अंकांचा क्रम बदललेला आहे.',
+    tip: 'सर्व अक्षरे ठरल्यावर उत्तराचे अंक प्रश्नातील शब्दाच्या अक्षरांच्या क्रमाने लिहा.' }, R => {
+    const L = R.shuffle('AEIMOPRSTWY'.split('')).slice(0, 7), D = R.shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9]).slice(0, 7), M = Object.fromEntries(L.map((l, i) => [l, D[i]]));
+    const words = []; for (let k = 0; k < 40 && words.length < 4; k++) { const w = R.shuffle(L).slice(0, 3); if (!words.some(x => x.join() === w.join())) words.push(w); }
+    const enc = w => R.shuffle(w.map(c => M[c])).join('');
+    const rows = words.map(w => [w.join(''), enc(w)]);
+    // every assignment that fits the table
+    const sets = rows.map(([w, c]) => [w.split(''), c.split('').map(Number)]), letters = [...new Set(words.flat())], sols = [];
+    const fit = (i, A, used) => { if (sols.length > 2) return; if (i === letters.length) { sols.push({ ...A }); return; }
+      for (const d of D) { if (used.has(d)) continue; A[letters[i]] = d; if (sets.every(([w, c]) => { const ds = w.filter(x => x in A).map(x => A[x]); return ds.every(x => c.includes(x)) && new Set(ds).size === ds.length; })) { used.add(d); fit(i + 1, A, used); used.delete(d); } delete A[letters[i]]; } };
+    fit(0, {}, new Set());
+    const ask = R.shuffle(letters).slice(0, 3); if (sols.length < 1) return null;
+    const codeOf = s => ask.map(c => s[c]).join(''); if (new Set(sols.map(codeOf)).size !== 1) return null;
+    const a = codeOf(M), w = [ask.map(c => M[c]).reverse().join(''), [M[ask[1]], M[ask[0]], M[ask[2]]].join(''), [M[ask[0]], M[ask[2]], M[ask[1]]].join(''), ask.map(c => (M[c] % 9) + 1).join('')];
+    const steps = letters.filter(c => ask.includes(c)).map(c => { const inW = rows.filter(([x]) => x.includes(c)); return `${c}: ${inW.map(([x, y]) => `${x} (${y})`).join(' व ')} — सामाईक अंक ${M[c]}`; });
+    return opt4(R, `स्तंभ I मधील शब्दांचे संकेत स्तंभ II मध्ये आहेत, पण अंक अक्षरांच्या क्रमाने नाहीत: ${rows.map(([x, y]) => `${x} – ${y}`).join(', ')}. तर ${ask.join('')} = ?`, a, w, [...steps, `म्हणून ${ask.join('')} = ${a}`]);
+  });
+
+  X('n8q_bracket', 'कंसातील संख्या', 3, {
+    idea: 'a (b) c अशा तीन गटांत पहिल्या दोन गटांवरून कंसातील संख्येचा नियम शोधा — बेरीज, फरक, सरासरी, अर्धा फरक, अंकबेरीज, घनमूळांची बेरीज किंवा बेरीज उलटी लिहिणे — आणि तोच तिसऱ्या गटाला लावा.',
+    easy: 'आधी बेरीज व फरक काढून पाहा; ते जुळत नसेल तर अंकांवर (अंकबेरीज, उलटे अंक) व घन-वर्गांवर नियम शोधा.',
+    trap: 'एकाच गटावर जुळणारा नियम पुरेसा नाही — तो दोन्ही उदाहरणांत बरोबर यायला हवा.',
+    tip: 'संख्या 8, 27, 64, 125 … असतील तर घनमूळांचा विचार करा.' }, R => {
+    const ds = n => String(n).split('').reduce((a, b) => a + +b, 0), rev = n => +String(n).split('').reverse().join('');
+    const RU = [
+      ['दोन्ही संख्यांची बेरीज', (a, c) => a + c, () => [R.ri(11, 60), R.ri(11, 60)]],
+      ['मोठ्या संख्येतून लहान वजा', (a, c) => Math.abs(a - c), () => [R.ri(40, 99), R.ri(10, 39)]],
+      ['दोन्हींची सरासरी', (a, c) => (a + c) / 2, () => { const a = R.ri(10, 80); return [a, a + 2 * R.ri(2, 15)]; }],
+      ['फरकाचा अर्धा', (a, c) => Math.abs(a - c) / 2, () => { const c = R.ri(10, 40); return [c + 2 * R.ri(3, 25), c]; }],
+      ['दोन्ही संख्यांच्या अंकांची बेरीज', (a, c) => ds(a) + ds(c), () => [R.ri(12, 98), R.ri(12, 98)]],
+      ['घनमूळांची बेरीज', (a, c) => Math.round(Math.cbrt(a) + Math.cbrt(c)), () => R.shuffle([8, 27, 64, 125, 216, 343, 512, 729]).slice(0, 2)],
+      ['बेरीज करून तिचे अंक उलटे लिहा', (a, c) => rev(a + c), () => { for (;;) { const a = R.ri(12, 60), c = R.ri(12, 38), s = a + c; if (s < 100 && s % 10 && s % 11 && Math.floor(s / 10) !== s % 10) return [a, c]; } }]];
+    const k = R.ri(0, RU.length - 1), [nm, f, g] = RU[k], G = [g(), g(), g()].map(([a, c]) => [a, f(a, c), c]);
+    if (G.some(x => !Number.isInteger(x[1]) || x[1] < 0) || new Set(G.map(x => x[1])).size < 3) return null;
+    const ans = G[2][1], others = RU.filter((_, i) => i !== k).map(([, h]) => h(G[2][0], G[2][2])).filter(v => Number.isInteger(v) && v >= 0 && v !== ans);
+    if (RU.some((r, i) => i !== k && G.slice(0, 2).every(([a, b, c]) => r[1](a, c) === b))) return null;   // only one rule may fit both examples
+    return opt4(R, `${G.map(([a, b, c], i) => `${a} (${i === 2 ? '?' : b}) ${c}`).join('  ')}`, `${ans}`, [...others, ans + 1, ans + 10].map(String),
+      [`नियम: ${nm}`, ...G.slice(0, 2).map(([a, b, c]) => `${a}, ${c} → ${b} ✓`), `तिसरा गट: ${G[2][0]}, ${G[2][2]} → ${ans}`]);
+  });
+
+  X('n8q_letArith', 'अक्षर-अंक गुणाकार (AP × DP = BBB)', 2, {
+    idea: 'BBB = B × 111 = B × 3 × 37. म्हणून दोन दोन-अंकी संख्यांपैकी एक 37 किंवा 74 (37 × 2) असते; दुसरी उरलेल्या गुणकांतून मिळते. दोन्ही संख्यांचे एकक अंक सारखे (P) हे तपासा.',
+    easy: '37 × 3 = 111 हे लक्षात ठेवा: 37 × 27 = 999, 37 × 12 = 444 वगैरे.',
+    trap: 'वेगवेगळ्या अक्षरांना वेगवेगळे अंक — दोन अक्षरांना एकच अंक देऊ नका.',
+    tip: 'उत्तर मिळाल्यावर पूर्ण गुणाकार करून BBB येतो का तपासा.' }, R => {
+    const S = []; for (let b = 1; b <= 9; b++) for (let x = 10; x <= 99; x++) { const n = 111 * b; if (n % x) continue; const y = n / x; if (y < 10 || y > 99 || x % 10 !== y % 10 || x >= y) continue;
+      const A = Math.floor(x / 10), D = Math.floor(y / 10), P = x % 10; if (new Set([A, D, P, b]).size === 4) S.push([A, D, P, b]); }
+    const [A, D, P, B] = R.pick(S), ask = R.pick(['P', 'A', 'B', 'sum']), val = { P, A, B, sum: 10 * A + P + 10 * D + P }[ask], nm = { P: 'P', A: 'A', B: 'B', sum: 'AP + DP' }[ask];
+    return opt4(R, `प्रत्येक अक्षर 0 ते 9 पैकी वेगळा अंक दाखवते. जर AP × DP = BBB असेल, तर ${nm} ची किंमत किती?`, `${val}`, [val + 1, val - 1, val + 2, ask === 'sum' ? val + 10 : (val + 3) % 10, D].filter(v => v >= 0 && v !== val && (ask === 'sum' || v <= 9)).map(String),
+      [`BBB = B × 111 = B × 3 × 37`, `दोन्ही संख्यांचे एकक अंक P सारखे; ${10 * A + P} × ${10 * D + P} = ${111 * B} ✓`, `म्हणून A = ${A}, D = ${D}, P = ${P}, B = ${B}`, ask === 'sum' ? `AP + DP = ${10 * A + P} + ${10 * D + P} = ${val}` : `${nm} = ${val}`]);
+  });
+
+  /* अक्षर / अंक मनोरा: ओळ n मध्ये n अक्षरे, ओळी आळीपाळीने डावीकडून व उजवीकडून लिहिलेल्या (पेपरसारखा); एका आकाराची अक्षरे → तोच आकार दुसरीकडे */
+  X('n8q_pyr', 'अक्षर / अंक मनोरा (आकृती)', 4, {
+    idea: 'मनोऱ्यात एका ठिकाणची अक्षरे ज्या आकारात (आडवी ओळ, खाली उतरती रेषा, त्रिकोण) घेतली, तोच आकार व तोच वाचण्याचा क्रम दुसऱ्या दिलेल्या अक्षरापासून लावा.',
+    easy: 'पहिल्या जोडीतील पहिले अक्षर कुठे आहे व दुसरे कोणत्या दिशेला — ओळीत पुढे, खालच्या ओळीत की वरच्या — एवढे बोटाने दाखवा.',
+    trap: 'ओळी आळीपाळीने उलट्या लिहिलेल्या असतात; अक्षरमालेचा क्रम नव्हे, मनोऱ्यातील जागा महत्त्वाची.',
+    tip: 'उत्तर निवडल्यावर त्याच आकारात ते मनोऱ्यात खरेच आहे का, एकदा बोट फिरवून तपासा.' }, R => {
+    const N = 7, dig = R.pick([0, 0, 1]), start = R.ri(0, 25), rows = []; let t = start;
+    for (let r = 1; r <= N; r++) { const row = []; for (let c = 0; c < r; c++) row.push(dig ? String((t++) % 10) : AZ[(t++) % 26].toLowerCase()); rows.push(r % 2 ? row : row.reverse()); }
+    const SH = [['ओळीत डावीकडून उजवीकडे 3 अक्षरे', [[0, 0], [0, 1], [0, 2]]], ['खाली-डावीकडे तिरप्या 3 जागा', [[0, 0], [1, 0], [2, 0]]], ['खाली-उजवीकडे तिरप्या 3 जागा', [[0, 0], [1, 1], [2, 2]]], ['त्रिकोण: एक वर, दोन खाली', [[0, 0], [1, 0], [1, 1]]]];
+    const [snm, sh0] = R.pick(SH), ok = (r, c) => sh0.every(([dr, dc]) => r + dr < N && c + dc >= 0 && c + dc <= r + dr), at = (r, c) => sh0.map(([dr, dc]) => rows[r + dr][c + dc]).join('');
+    const spots = []; for (let r = 0; r < N; r++) for (let c = 0; c <= r; c++) if (ok(r, c)) spots.push([r, c]);
+    if (spots.length < 4) return null; const [p1, p2] = R.shuffle(spots).slice(0, 2); if (at(...p1) === at(...p2)) return null;
+    const ans = at(...p2), wr = [ans.split('').reverse().join(''), ...R.shuffle(spots).filter(s => at(...s) !== ans).slice(0, 2).map(s => at(...s)), rows[p2[0]].slice(0, 3).join('')].filter(w => w !== ans);
+    const W2 = 26, base = (hl, col) => svg(N * W2 + 20, N * 24 + 12, rows.map((row, r) => row.map((ch, c) => { const x = 10 + (N - 1 - r) * W2 / 2 + c * W2 + W2 / 2, y = 22 + r * 24, on = hl && hl.some(([rr, cc]) => rr === r && cc === c);
+      return (on ? `<circle cx="${x}" cy="${y - 5}" r="11" fill="${col}"/>` : '') + tx(x, y, ch, on ? 'font-weight="700"' : ''); }).join('')).join(''));
+    const cells = p => sh0.map(([dr, dc]) => [p[0] + dr, p[1] + dc]);
+    const fig = base(cells(p1), '#e5e7eb'), sfig = base([...cells(p1), ...cells(p2)], '#fde7cf');
+    return withFig(opt4(R, `आकृतीतील ${dig ? 'अंकांच्या' : 'अक्षरांच्या'} मनोऱ्याचे निरीक्षण करा. ${at(...p1)} : ? — ${at(...p1)} ज्या आकारात आहे त्याच आकारात ${rows[p2[0]][p2[1]]} पासून सुरू होणारा गट कोणता?`, ans, wr,
+      [`${at(...p1)}: ${snm} (आकृतीत राखाडी)`, `${rows[p2[0]][p2[1]]} पासून तोच आकार व तोच क्रम: ${ans}`]), fig, sfig);
+  });
+
+  X('n8q_oddNum', 'विसंगत संख्या (भाग जाणे, मूळ, वर्ग, घन, a व a³)', 4, {
+    idea: 'तीन संख्यांत एकच गुणधर्म असतो: एकाच संख्येने भाग जाणे (7, 9, 17 …), मूळ संख्या, पूर्ण वर्ग / घन, किंवा n व n³ (2 | 8, 4 | 64) सारखी जोड. तो गुणधर्म नसलेली संख्या विसंगत.',
+    easy: '9 ने भाग: अंकांची बेरीज 9 ने भाग जाते का पाहा. मूळ संख्या तपासताना √ पर्यंतच्या मूळ संख्यांनी भागून पाहा (133 = 7 × 19).',
+    trap: 'विषम / सम एवढ्यावर थांबू नका — पेपरमध्ये बहुधा भाजक, वर्ग-घन किंवा अंकांतील नाते असते.',
+    tip: 'चारही संख्यांचे अवयव पाडले की नियम बहुधा लगेच दिसतो.' }, R => {
+    const isP = n => { if (n < 2) return false; for (let d = 2; d * d <= n; d++) if (n % d === 0) return false; return true; };
+    const sm = n => { for (let d = 2; d * d <= n; d++) if (n % d === 0) return d; return n; };
+    const t = R.pick(['div', 'div', 'prime', 'sq', 'cube', 'acube']);
+    if (t === 'div') { const k = R.pick([7, 9, 11, 13, 17]), good = R.shuffle([...Array(60)].map((_, i) => k * (i + 8)).filter(v => v < 1000)).slice(0, 3);
+      let bad; do bad = R.ri(100, 999); while (bad % k === 0 || good.includes(bad));
+      return opt4(R, 'खालीलपैकी विसंगत संख्या कोणती?', `${bad}`, good.map(String), [`${good.join(', ')} — प्रत्येकीला ${k} ने पूर्ण भाग जातो (${good.map(g => `${g} = ${k} × ${g / k}`).join(', ')})`, `${bad} ÷ ${k} → बाकी ${bad % k}, म्हणून ${bad} विसंगत`]); }
+    if (t === 'prime') { const P = R.shuffle([101, 103, 107, 109, 113, 127, 131, 137, 139, 149, 151, 157, 163, 167, 173, 179, 181, 191, 193, 197, 199]), B = R.pick([119, 133, 143, 161, 187, 169, 121, 209, 221, 247]);
+      const three = P.slice(0, 3), odd = R.pick([1, 0]);   // odd = एकच मूळ संख्या (बाकी संयुक्त) की एकच संयुक्त
+      if (odd) return opt4(R, 'खालीलपैकी विसंगत संख्या कोणती?', `${B}`, three.map(String), [`${three.join(', ')} — मूळ संख्या (1 व स्वतः शिवाय भाजक नाही)`, `${B} = ${sm(B)} × ${B / sm(B)}, म्हणून संयुक्त — विसंगत`]);
+      const C = R.shuffle([119, 133, 143, 161, 187, 169, 121, 209, 221, 247]).slice(0, 3), p = P[3];
+      return opt4(R, 'खालीलपैकी विसंगत संख्या कोणती?', `${p}`, C.map(String), [`${C.map(c => `${c} = ${sm(c)} × ${c / sm(c)}`).join(', ')} — संयुक्त संख्या`, `${p} ला 1 व ${p} शिवाय भाजक नाही — मूळ संख्या, म्हणून विसंगत`]); }
+    if (t === 'sq' || t === 'cube') { const e = t === 'sq' ? 2 : 3, base = R.shuffle(e === 2 ? [13, 14, 15, 16, 17, 18, 19, 21, 23, 24, 25, 27] : [4, 5, 6, 7, 8, 9, 11, 12]).slice(0, 3), good = base.map(b => b ** e), n = R.pick(base) ** e + R.pick([1, -1, 2]);
+      return opt4(R, 'खालीलपैकी विसंगत संख्या कोणती?', `${n}`, good.map(String), [`${good.map((g, i) => `${g} = ${base[i]}${e === 2 ? '²' : '³'}`).join(', ')} — पूर्ण ${e === 2 ? 'वर्ग' : 'घन'}`, `${n} पूर्ण ${e === 2 ? 'वर्ग' : 'घन'} नाही, म्हणून विसंगत`]); }
+    const ns = R.shuffle([2, 3, 4, 5, 6, 7, 9]).slice(0, 4), good = ns.slice(0, 3).map(a => `${a}${a ** 3}`), m = ns[3], bad = `${m}${m * m}`;
+    return opt4(R, 'खालीलपैकी विसंगत संख्या कोणती?', bad, good, [`${good.map((g, i) => `${g} = ${ns[i]} | ${ns[i] ** 3} (${ns[i]} व त्याचा घन)`).join(', ')}`, `${bad} = ${m} | ${m * m} — इथे ${m} चा वर्ग आहे, घन नाही, म्हणून विसंगत`]);
+  });
+
   const tc = (...topics) => topics.flatMap(t => TC_FORMS.map(f => `tc_${t}_${f}`)).join(' ');
 
   // [id, मराठी name, English name, paper share %, reuse kinds]   (bank kind added from nmmsData.js)
@@ -1181,18 +1303,18 @@
   ];
   const MAT = [
     ['n8i_an', 'सहसंबंध (अक्षर, अंक, शब्द)', 'Analogy (letters, numbers, words)', 7, 'wordAnalogy analogy letterAnalogy r7unitAnalogy r7numAnalogy2 r7letterAnalogy2 r7wordAnalogy2'],
-    ['n8i_odd', 'वर्गीकरण — विसंगत पद', 'Classification — the odd one', 8, 'wordOdd odd letterOdd r7numOdd2 r7letterOdd2 r7wordOdd2'],
+    ['n8i_odd', 'वर्गीकरण — विसंगत पद', 'Classification — the odd one', 8, 'wordOdd odd letterOdd r7numOdd2 r7letterOdd2 r7wordOdd2 n8q_oddNum'],
     ['n8i_ser', 'संख्या व अक्षर मालिका, चुकीचे पद', 'Number and letter series, wrong term', 9, 'wrongAlt seriesDown series wrongTerm letters r7series2 symSeries'],
-    ['n8i_code', 'सांकेतिक भाषा', 'Coding and decoding', 7, 'partCode digitCode symTable code numCode naming r7setCode r7symCalc r7sentCode'],
+    ['n8i_code', 'सांकेतिक भाषा', 'Coding and decoding', 7, 'partCode digitCode symTable code numCode naming r7setCode r7symCalc r7sentCode n8q_code4 n8q_codeTab'],
     ['n8i_rhythm', 'अक्षर लय (रिकाम्या जागा)', 'Letter rhythm (fill the gaps)', 4, 'r7rhythm r7rhythm2 r7wordSeries'],
     ['n8i_group', 'गटाशी जुळणारे पद', 'The term that fits the group', 4, 'r7groupLetters groupMatch nestMatch'],
-    ['n8i_num', 'संख्यांची कोडी (चौकट, आकृती)', 'Number puzzles (boxes, figures)', 7, 'matrix f:numfig r7mathPuzzle r7triNum'],
+    ['n8i_num', 'संख्यांची कोडी (चौकट, आकृती)', 'Number puzzles (boxes, figures)', 7, 'matrix f:numfig r7mathPuzzle r7triNum n8q_bracket n8q_letArith'],
     ['n8i_dir', 'दिशा, घड्याळ व सावली', 'Directions, clock and shadow', 5, 'direction distance r7sunDir r7headstand poles clockPair r7clock r7clock2'],
     ['n8i_rank', 'रांगेतील क्रमांक व बैठक व्यवस्था', 'Ranking and seating', 4, 'rank compare compare2 seating r7rankPlus r7gridPuzzle'],
     ['n8i_cal', 'दिनदर्शिका व वय', 'Calendar and age', 3, 'festDay calendar age ageSum r7calYears r7dayLogic r7age2'],
     ['n8i_logic', 'तर्क कोडी, नाती व विधाने', 'Logic puzzles, relations and statements', 4, 'r7syllog r7syllog2 r7score r7legs r7arrive relation'],
     ['n8i_venn', 'वेन आकृती', 'Venn diagrams', 3, 'venn f:vennrel r7shapeVenn'],
-    ['n8i_alpha', 'अक्षरमाला व अक्षर मनोरा', 'Alphabet and letter pyramids', 4, 'r7alphaPos r7alphaCalc alphaWord alpha wordPos letterFreq r7dictOrder r7alphaRearr'],
+    ['n8i_alpha', 'अक्षरमाला व अक्षर मनोरा', 'Alphabet and letter pyramids', 4, 'r7alphaPos r7alphaCalc alphaWord alpha wordPos letterFreq r7dictOrder r7alphaRearr n8q_pyr'],
     ['n8i_cube', 'घन, फासा व रंगवलेला घन', 'Cube, dice and painted cube', 6, 'r7cubePaint r7cubePaint2 cubePair f:cube'],
     ['n8i_mirror', 'आरसा, पाणी, घडी व कापणी', 'Mirror, water, folding and cutting', 7, 'f:mirror f:water f:textmirror f:fold f:cut r7foldOver r7symLetters'],
     ['n8i_fig', 'आकृती मालिका, सहसंबंध, विसंगत व मोजणी', 'Figure series, analogy, odd one and counting', 8, 'f:series f:analogy f:odd f:complete f:embed f:count countPair r7triQuad r7figGroup sameFig'],
