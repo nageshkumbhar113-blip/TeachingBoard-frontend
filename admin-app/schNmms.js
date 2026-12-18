@@ -1487,6 +1487,19 @@
     ['n8i_fig', 'आकृती मालिका, सहसंबंध, विसंगत व मोजणी', 'Figure series, analogy, odd one and counting', 8, 'f:series f:analogy f:odd f:complete f:embed f:count countPair r7triQuad r7figGroup sameFig'],
   ];
 
+  /* ── J8: the papers' own questions (PYQ), word for word, one kind per lesson `<lesson>_pyq`. Rows (nmmsData pyq, made by
+     E:\NMMS PAPERS\Data\pyq\build.cjs): [lesson, src, question (Marathi), options[4] in the paper's order, key 0–3, steps, meta].
+     MSCE gives no answer key — the answer is ours (solved and checked), and the explanation says so. Figure questions stay out. ── */
+  const PYQ = ND.pyq || [];
+  for (const rows of [MAT, SCI, HIS, GEO, MATH]) for (const row of rows) {
+    const id = row[0], list = PYQ.filter(p => p[0] === id); if (!list.length) continue;
+    const key = `${id}_pyq`;
+    S.T[key] = { name: '⭐ NMMS चा मूळ प्रश्न (PYQ)', gen: R => { const p = R.pick(list), o = p[3], k = p[4];
+      return { q: `⭐ ${p[1]}\n${p[2]}`, fig: '', sfig: '', keepOrder: true, options: { A: o[0], B: o[1], C: o[2], D: o[3] }, answer: OPT[k],
+        steps: [`${p[1]} — उत्तर: (${k + 1}) ${o[k]}`, 'परीक्षा परिषदेची अधिकृत उत्तरसूची उपलब्ध नाही; हे उत्तर आम्ही सोडवून तपासले आहे.', ...p[5].slice(1)] }; } };
+    S.WEIGHT[key] = 2; row[4] = `${row[4]} ${key}`;
+  }
+
   // the paper's order: MAT, then SAT (विज्ञान, इतिहास व नागरिकशास्त्र, भूगोल, गणित)
   const SUBJECTS = [['बुद्धिमत्ता', MAT], ['विज्ञान', SCI], ['इतिहास व नागरिकशास्त्र', HIS], ['भूगोल', GEO], ['गणित', MATH]];
   const LESSONS = [], GROUP = {}, NAME_EN = { 'बुद्धिमत्ता': 'Mental Ability', 'विज्ञान': 'Science', 'इतिहास व नागरिकशास्त्र': 'History and Civics', 'भूगोल': 'Geography', 'गणित': 'Mathematics' };
