@@ -19,9 +19,9 @@
   var SCREENS = {
     hello: function () {
       scr.innerHTML = hd('NKs EduOrbit') + '<div class="big fx" id="s1">👩‍🏫</div><div class="bub fx" id="s2">नमस्कार 🙏 मी तुमची Digital Teacher.</div>' +
-        '<div class="rw fx" id="s3"><b>' + esc(D.name) + '</b></div>' + (D.benefit ? '<div class="tip fx" id="s4">🏆 ' + esc(D.benefit) + '</div>' : '') +
+        '<div class="rw fx" id="s3"><b>' + esc(D.name) + '</b></div>' + (D.benefit ? '<div class="tip fx" id="s4">🏆 ' + esc(D.benefit) + '</div>' : '') + (D.media ? '<div class="rw fx" id="s6">🗣️ ' + esc(D.media) + '</div>' : '') +
         '<div class="cbtn fx" id="s5">▶ शेवटी free test</div>';
-      ['#s1', '#s2', '#s3', '#s4', '#s5'].forEach(function (s, i) { at(300 + i * 900, function () { fx(s); }); });
+      ['#s1', '#s2', '#s3', '#s4', '#s6', '#s5'].forEach(function (s, i) { at(300 + i * 900, function () { fx(s); }); });
     },
     lessons: function () {
       var L = (D.lessons && D.lessons.length >= 3 ? D.lessons : [D.lesson, 'धडा 2', 'धडा 3', 'धडा 4']).slice(0, 4);
