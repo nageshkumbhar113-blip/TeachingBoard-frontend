@@ -184,17 +184,18 @@ function promoData(e) {
 // (/site/tour.js), the phone on the side shows a small example screen for that part, the last button opens the test.
 // The words are real text in the HTML (Google reads them too); the screens are drawn by tour.js.
 // what the side phone shows, by course: example lessons, subjects (analytics) and the paper's clock / marks (महा-Test)
-const TOUR_LESSONS = { 4: ['संख्याज्ञान', 'बेरीज-वजाबाकी', 'अपूर्णांक', 'मापन'], 7: ['पूर्णांक संख्या', 'अपूर्णांक', 'कोन', 'समीकरण'], 8: ['परिमेय संख्या', 'घातांक', 'समांतर रेषा', 'बहुपदी'] };
+const TOUR_LESSONS = { 4: ['संख्याज्ञान', 'बेरीज-वजाबाकी', 'अपूर्णांक', 'मापन'], 6: ['अपूर्णांक', 'रोमन अंक', 'कोन', 'सरासरी'], 7: ['पूर्णांक संख्या', 'अपूर्णांक', 'कोन', 'समीकरण'], 8: ['परिमेय संख्या', 'घातांक', 'समांतर रेषा', 'बहुपदी'] };
 const TOUR_LESSON = { 4: 'अपूर्णांक', 5: 'अपूर्णांक', 6: 'अपूर्णांक', 7: 'पूर्णांक संख्या', 8: 'परिमेय संख्या' };
 function tourSection(e, fl) {
   const cls = +((String(e.class_label || e.name || '').match(/\d+/) || [])[0] || 0);
   const lesson = TOUR_LESSON[cls] || 'एखादा धडा';
-  const nmms = /nmms/i.test(`${e.slug} ${e.name}`), sch = !nmms && /scholarship|शिष्यवृत्ती/i.test(`${e.slug} ${e.name}`);
+  const nmms = /nmms/i.test(`${e.slug} ${e.name}`), sch = !nmms && /scholarship|शिष्यवृत्ती/i.test(`${e.slug} ${e.name}`), sainik = /aissee|sainik|सैनिक/i.test(`${e.slug} ${e.name}`);
   const exam = nmms ? 'परीक्षेच्या दिवशी 3 तास, 180 प्रश्न आणि घड्याळावर नजर'
-    : sch ? 'परीक्षेच्या दिवशी दोन पेपर, प्रत्येकी 75 प्रश्न, 90 मिनिटं आणि घड्याळावर नजर' : 'परीक्षेच्या दिवशी पूर्ण पेपर, ठरलेला वेळ आणि घड्याळावर नजर';
+    : sch ? 'परीक्षेच्या दिवशी दोन पेपर, प्रत्येकी 75 प्रश्न, 90 मिनिटं आणि घड्याळावर नजर'
+    : sainik ? 'परीक्षेच्या दिवशी 125 प्रश्न, 300 गुण, अडीच तास आणि घड्याळावर नजर' : 'परीक्षेच्या दिवशी पूर्ण पेपर, ठरलेला वेळ आणि घड्याळावर नजर';
   const lessons = TOUR_LESSONS[cls] || [];
-  const subjects = sch ? ['गणित', 'बुद्धिमत्ता', 'मराठी', 'इंग्रजी'] : ['गणित', 'बुद्धिमत्ता', 'विज्ञान', 'इतिहास'];
-  const paper = nmms ? { clock: '3:00:00', total: 180, score: 142 } : sch ? { clock: '1:30:00', total: 150, score: 118 } : { clock: '', total: 0, score: 0 };
+  const subjects = sainik ? ['गणित', 'बुद्धिमत्ता', 'भाषा', 'सामान्य ज्ञान'] : sch ? ['गणित', 'बुद्धिमत्ता', 'मराठी', 'इंग्रजी'] : ['गणित', 'बुद्धिमत्ता', 'विज्ञान', 'इतिहास'];
+  const paper = nmms ? { clock: '3:00:00', total: 180, score: 142 } : sch ? { clock: '1:30:00', total: 150, score: 118 } : sainik ? { clock: '2:30:00', total: 300, score: 236 } : { clock: '', total: 0, score: 0 };
   const data = { name: e.name, cls: e.class_label || '', level: cls, benefit: e.benefit || '', lesson, lessons, subjects, paper };
   const go = fl ? freeButtons(e, fl, '✅ माहिती वाचली — आता Test द्या') : `<a class="btn" href="${esc(appLink(e))}" rel="noopener">📲 App डाउनलोड करा — मोफत</a>`;
   const part = (k, h, body) => `<section class="tp" data-s="${k}"><h3>${h}</h3>${body}</section>`;
