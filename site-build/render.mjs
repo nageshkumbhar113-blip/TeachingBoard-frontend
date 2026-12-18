@@ -183,7 +183,9 @@ function tourSection(e, fl) {
   const lessons = TOUR_LESSONS[cls] || [];
   const subjects = sainik ? ['गणित', 'बुद्धिमत्ता', 'भाषा', 'सामान्य ज्ञान'] : sch ? ['गणित', 'बुद्धिमत्ता', 'मराठी', 'इंग्रजी'] : ['गणित', 'बुद्धिमत्ता', 'विज्ञान', 'इतिहास'];
   const paper = nmms ? { clock: '3:00:00', total: 180, score: 142 } : sch ? { clock: '1:30:00', total: 150, score: 118 } : sainik ? { clock: '2:30:00', total: 300, score: 236 } : { clock: '', total: 0, score: 0 };
-  const data = { name: e.name, cls: e.class_label || '', level: cls, benefit: e.benefit || '', lesson, lessons, subjects, paper };
+  // owner 2026-12-19: English / Semi medium parents get this same Marathi page — it tells them the course is in their medium too
+  const media = sch ? 'मराठी, सेमी इंग्रजी आणि English' : sainik ? 'मराठी आणि English' : '';
+  const data = { name: e.name, media, cls: e.class_label || '', level: cls, benefit: e.benefit || '', lesson, lessons, subjects, paper };
   const go = `<a class="btn" href="${esc(fl)}">✅ माहिती वाचली — आता Test द्या</a>`;   // release branch: the tour shows only on exams with their free test
   const part = (k, h, body) => `<section class="tp" data-s="${k}"><h3>${h}</h3>${body}</section>`;
   const ul = a => `<ul>${a.map(([b, t]) => `<li><b>${b}</b>${t ? ` ${t}` : ''}</li>`).join('')}</ul>`;
@@ -192,7 +194,7 @@ function tourSection(e, fl) {
 <div class="tour" data-tour="${esc(JSON.stringify(data))}">
   <div class="tour-text">
     <div class="tour-bar"><span class="tour-hint" hidden>🔊 आवाज ऐकण्यासाठी screen वर कुठेही एकदा टॅप करा</span><a class="tour-skip" href="#tour-go">थेट Test →</a></div>
-    ${part('hello', '👋 नमस्कार', `<p>नमस्कार 🙏 मी ${BRAND} ची Digital Teacher. पुढची काही मिनिटं मी तुम्हाला सांगते की ${esc(e.name)} च्या तयारीत आमचा course मुलांना कशी मदत करतो. शेवटी तुमच्या मुलाची free test आहे.</p>`)}
+    ${part('hello', '👋 नमस्कार', `<p>नमस्कार 🙏 मी ${BRAND} ची Digital Teacher. पुढची काही मिनिटं मी तुम्हाला सांगते की ${esc(e.name)} च्या तयारीत आमचा course मुलांना कशी मदत करतो. शेवटी तुमच्या मुलाची free test आहे.</p>${media ? `<p>हा course <b>${media}</b> माध्यमात आहे. तुमच्या मुलाच्या माध्यमात tests, उकल आणि Digital Teacher मिळतात.</p>` : ''}`)}
     ${part('lessons', '📚 1. धडेवार tests: पाठ्यपुस्तकाप्रमाणे, एक एक धडा', `<p>बहुतेक मुलं थेट पूर्ण पेपर सोडवायला घेतात. त्यात 30–40 गुण येतात आणि ती निराश होतात. कारण कोणता धडा कच्चा आहे हेच कळत नाही.</p>
 <p>आमच्याकडे प्रत्येक धड्यासाठी वेगळ्या tests आहेत. पाठ्यपुस्तकात जो धडा आहे, त्याच धड्यावर, त्याच क्रमाने.</p>
 ${ul([[`शाळेत "${esc(lesson)}" शिकवली की`, 'त्याच आठवड्यात त्याच धड्याची test द्यायची.'], ['एक धडा पक्का झाला की पुढचा धडा.', 'पाया आपोआप मजबूत होतो.'], ['प्रत्येक धड्यात सोप्या प्रश्नांपासून परीक्षेच्या पातळीपर्यंत अनेक प्रकारचे प्रश्न आहेत.', 'त्यामुळे एकच प्रश्न पाठ करून चालत नाही, संकल्पना समजावीच लागते.']])}
