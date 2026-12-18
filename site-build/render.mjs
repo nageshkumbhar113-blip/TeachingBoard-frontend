@@ -77,9 +77,43 @@ summary{font-weight:700;cursor:pointer}
 .feat{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
 footer{margin:40px 0 0;padding:20px 0 30px;border-top:1px solid var(--line);font-size:.9rem;color:var(--muted)}
 footer a{color:var(--muted);margin-right:12px}
+.tour{display:grid;gap:18px;grid-template-columns:1fr;align-items:start}
+.tour-side{position:sticky;top:8px;z-index:2;order:-1}
+@media (min-width:760px){.tour{grid-template-columns:1.25fr .75fr}.tour-side{order:2}}
+.tour-bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:10px}
+.tour-hint{font-weight:800;color:var(--p);animation:tblink 1.4s ease-in-out infinite}
+@keyframes tblink{50%{opacity:.45}}.tour-skip{font-weight:700}
+.tp{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--line);border-radius:16px;padding:12px 16px;margin:0 0 12px;cursor:pointer;transition:border-color .3s,box-shadow .3s}
+.tp h3{margin:2px 0 6px;font-size:1.08rem}.tp p{margin:6px 0}
+.tp.on{border-left-color:var(--p);box-shadow:0 6px 22px rgba(109,60,240,.18)}
+.tp .say{background:rgba(255,201,60,.38);border-radius:6px}
+.gain{background:rgba(21,128,61,.09);border-radius:10px;padding:6px 10px}
+.tour-go{margin:6px 0 10px;display:flex;flex-direction:column;gap:8px}.tour-go .btn{font-size:1.08rem;padding:14px 18px}
+.tour-go.pulse .btn{animation:tpulse 1.2s ease-in-out infinite}
+@keyframes tpulse{50%{transform:scale(1.04);box-shadow:0 0 0 8px rgba(255,77,141,.18)}}
+.phone{margin:0 auto;width:100%;max-width:300px;height:300px;border-radius:26px;border:8px solid #1d1640;background:#f7f5ff;overflow:hidden;box-shadow:0 10px 30px rgba(29,22,64,.25)}
+@media (min-width:760px){.phone{height:500px}}
+.scr{height:100%;padding:12px;color:#1d1640;font-size:.86rem;line-height:1.35;display:flex;flex-direction:column;gap:7px;overflow:hidden}
+.scr .hd{font-weight:800;color:#fff;background:linear-gradient(90deg,#6d3cf0,#ff4d8d);margin:-12px -12px 2px;padding:9px 12px}
+.scr .rw{background:#fff;border:1px solid #e6e1f7;border-radius:11px;padding:7px 10px;display:flex;justify-content:space-between;gap:6px;align-items:center}
+.scr .rw.ok{border-color:#15803d;background:#ecfdf3}.scr .rw.bad{border-color:#dc2626;background:#fef2f2}.scr .rw.hi{border-color:#6d3cf0;box-shadow:0 0 0 3px rgba(109,60,240,.2)}
+.scr .bub{background:#fff;border:1px solid #e6e1f7;border-radius:14px 14px 14px 4px;padding:8px 10px;max-width:92%}
+.scr .tip{background:#fff3c4;border-radius:10px;padding:6px 9px}.scr .trap{background:#fee2e2;border-radius:10px;padding:6px 9px}
+.scr .big{font-size:1.9rem;font-weight:800;text-align:center;color:#6d3cf0;margin:0;padding:0;background:none}
+.scr .bar{height:12px;border-radius:6px;background:#e6e1f7;overflow:hidden}.scr .bar i{display:block;height:100%;width:0;transition:width 1.2s ease}
+.scr .ntf{background:#1d1640;color:#fff;border-radius:12px;padding:8px 10px;transform:translateY(-140%);transition:transform .6s}
+.scr .fx{opacity:0;transform:translateY(8px);transition:opacity .45s,transform .45s}.scr .fx.in{opacity:1;transform:none}
+.tour-card{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:24px max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(safe-area-inset-left,0px));background:linear-gradient(160deg,#2a0e6b,#6d3cf0 55%,#ff4d8d);color:#fff;text-align:center}
+.tc-in{max-width:420px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.tc-face{font-size:4.5rem;line-height:1;animation:tbob 2.4s ease-in-out infinite}@keyframes tbob{50%{transform:translateY(-8px)}}
+.tc-hi{font-size:1.9rem;font-weight:800;margin:0}.tc-name{font-size:1.15rem;font-weight:800;background:rgba(255,255,255,.15);border-radius:12px;padding:6px 14px;margin:0}
+.tc-play{font:inherit;font-size:1.3rem;font-weight:800;border:0;border-radius:18px;padding:18px 28px;margin-top:8px;background:#fff;color:#5b21d6;cursor:pointer;animation:tpulse 1.3s ease-in-out infinite}
+.tc-read{color:#fff;opacity:.85;font-weight:700}
+@media (prefers-reduced-motion:reduce){.tc-face,.tc-play,.tour-go.pulse .btn,.tour-hint{animation:none}}
+.scr .cbtn{margin-top:auto;text-align:center;font-weight:800;color:#fff;border-radius:12px;padding:11px;background:linear-gradient(90deg,#6d3cf0,#ff4d8d)}
 `;
 
-function shell({ title, description, canonical, body, jsonld = [], promo = false }) {
+function shell({ title, description, canonical, body, jsonld = [], promo = false, tour = false }) {
   return `<!doctype html>
 <html lang="mr">
 <head>
@@ -111,7 +145,7 @@ ${body}
   <p>© ${new Date().getFullYear()} ${BRAND} · Kolhapur, Maharashtra · <a href="mailto:nkseducation60@gmail.com">nkseducation60@gmail.com</a></p>
   <p><a href="/exams">परीक्षा</a><a href="${PLAY}" rel="noopener">Google Play वर App</a><a href="/get-app.html">App</a><a href="/contact-us.html">संपर्क</a><a href="/privacy-policy.html">Privacy</a><a href="/terms-and-conditions.html">Terms</a><a href="/refund-policy.html">Refund</a></p>
 </div></footer>
-${promo ? '<script src="/site/promo.js" defer></script>' : ''}
+${promo ? '<script src="/site/promo.js" defer></script>' : ''}${tour ? '<script src="/site/tour.js" defer></script>' : ''}
 <script>document.querySelectorAll('[data-days-to]').forEach(function(el){var t=new Date(el.getAttribute('data-days-to')+'T00:00:00'),n=new Date();n.setHours(0,0,0,0);var d=Math.round((t-n)/864e5);el.textContent=d>0?'⏰ '+d+' दिवस बाकी':d===0?'⏰ आज':'';});</script>
 </body>
 </html>`;
@@ -131,6 +165,68 @@ function promoData(e) {
   if (mode === 'days' && !d.date) d.q = sample;   // no date yet → show the question instead
   if (mode === 'question' && !sample) d.q = null;
   return d;
+}
+
+// 🎙️ "या course मध्ये काय मिळतं" — the talking tour (owner 2026-12-19): the teacher reads each part aloud
+// (/site/tour.js), the phone on the side shows a small example screen for that part, the last button opens the test.
+// The words are real text in the HTML (Google reads them too); the screens are drawn by tour.js.
+// what the side phone shows, by course: example lessons, subjects (analytics) and the paper's clock / marks (महा-Test)
+const TOUR_LESSONS = { 4: ['संख्याज्ञान', 'बेरीज-वजाबाकी', 'अपूर्णांक', 'मापन'], 7: ['पूर्णांक संख्या', 'अपूर्णांक', 'कोन', 'समीकरण'], 8: ['परिमेय संख्या', 'घातांक', 'समांतर रेषा', 'बहुपदी'] };
+const TOUR_LESSON = { 4: 'अपूर्णांक', 5: 'अपूर्णांक', 6: 'अपूर्णांक', 7: 'पूर्णांक संख्या', 8: 'परिमेय संख्या' };
+function tourSection(e, fl) {
+  const cls = +((String(e.class_label || e.name || '').match(/\d+/) || [])[0] || 0);
+  const lesson = TOUR_LESSON[cls] || 'एखादा धडा';
+  const nmms = /nmms/i.test(`${e.slug} ${e.name}`), sch = !nmms && /scholarship|शिष्यवृत्ती/i.test(`${e.slug} ${e.name}`);
+  const exam = nmms ? 'परीक्षेच्या दिवशी 3 तास, 180 प्रश्न आणि घड्याळावर नजर'
+    : sch ? 'परीक्षेच्या दिवशी दोन पेपर, प्रत्येकी 75 प्रश्न, 90 मिनिटं आणि घड्याळावर नजर' : 'परीक्षेच्या दिवशी पूर्ण पेपर, ठरलेला वेळ आणि घड्याळावर नजर';
+  const lessons = TOUR_LESSONS[cls] || [];
+  const subjects = sch ? ['गणित', 'बुद्धिमत्ता', 'मराठी', 'इंग्रजी'] : ['गणित', 'बुद्धिमत्ता', 'विज्ञान', 'इतिहास'];
+  const paper = nmms ? { clock: '3:00:00', total: 180, score: 142 } : sch ? { clock: '1:30:00', total: 150, score: 118 } : { clock: '', total: 0, score: 0 };
+  const data = { name: e.name, cls: e.class_label || '', level: cls, benefit: e.benefit || '', lesson, lessons, subjects, paper };
+  const go = `<a class="btn" href="${esc(fl)}">✅ माहिती वाचली — आता Test द्या</a>`;   // release branch: the tour shows only on exams with their free test
+  const part = (k, h, body) => `<section class="tp" data-s="${k}"><h3>${h}</h3>${body}</section>`;
+  const ul = a => `<ul>${a.map(([b, t]) => `<li><b>${b}</b>${t ? ` ${t}` : ''}</li>`).join('')}</ul>`;
+  const gain = t => `<p class="gain">👉 <b>फायदा:</b> ${t}</p>`;
+  return `<h2 id="tour">📱 या course मध्ये काय मिळतं</h2>
+<div class="tour" data-tour="${esc(JSON.stringify(data))}">
+  <div class="tour-text">
+    <div class="tour-bar"><span class="tour-hint" hidden>🔊 आवाज ऐकण्यासाठी screen वर कुठेही एकदा टॅप करा</span><a class="tour-skip" href="#tour-go">थेट Test →</a></div>
+    ${part('hello', '👋 नमस्कार', `<p>नमस्कार 🙏 मी ${BRAND} ची Digital Teacher. पुढची काही मिनिटं मी तुम्हाला सांगते की ${esc(e.name)} च्या तयारीत आमचा course मुलांना कशी मदत करतो. शेवटी तुमच्या मुलाची free test आहे.</p>`)}
+    ${part('lessons', '📚 1. धडेवार tests: पाठ्यपुस्तकाप्रमाणे, एक एक धडा', `<p>बहुतेक मुलं थेट पूर्ण पेपर सोडवायला घेतात. त्यात 30–40 गुण येतात आणि ती निराश होतात. कारण कोणता धडा कच्चा आहे हेच कळत नाही.</p>
+<p>आमच्याकडे प्रत्येक धड्यासाठी वेगळ्या tests आहेत. पाठ्यपुस्तकात जो धडा आहे, त्याच धड्यावर, त्याच क्रमाने.</p>
+${ul([[`शाळेत "${esc(lesson)}" शिकवली की`, 'त्याच आठवड्यात त्याच धड्याची test द्यायची.'], ['एक धडा पक्का झाला की पुढचा धडा.', 'पाया आपोआप मजबूत होतो.'], ['प्रत्येक धड्यात सोप्या प्रश्नांपासून परीक्षेच्या पातळीपर्यंत अनेक प्रकारचे प्रश्न आहेत.', 'त्यामुळे एकच प्रश्न पाठ करून चालत नाही, संकल्पना समजावीच लागते.']])}
+${gain('परीक्षेच्या आधी पूर्ण अभ्यासक्रमाचा सराव धडा-धडा करून पूर्ण होतो. एकही धडा मागे राहत नाही.')}`)}
+    ${part('solve', '💡 2. प्रत्येक प्रश्नाची उकल: फक्त उत्तर नाही, तर "का"', `<p>Guide मध्ये फक्त उत्तर असतं, जसं "(3)". पण मूल का चुकलं ते त्यात कुठेच नसतं. मग पुढच्या वेळी तेच मूल तसाच प्रश्न पुन्हा चुकतं.</p>
+<p>आमच्याकडे प्रत्येक प्रश्नाखाली उकल आहे, जशी एखादा चांगला शिक्षक फळ्यावर समजावतो:</p>
+${ul([['पायरी-पायरीने हिशोब:', 'कुठून सुरुवात करायची, पुढे काय करायचं.'], ['सोपी युक्ती:', 'मोठा हिशोब न करता 30 सेकंदांत उत्तर कसं काढायचं, किंवा पर्यायांवरून उत्तर कसं ओळखायचं.'], ['सापळा:', 'या प्रश्नात मुलं नेहमी कुठे चुकतात, आणि ती चूक कशी टाळायची.'], ['आकृती:', 'भूमिती आणि बुद्धिमत्तेच्या प्रश्नांत उत्तर आकृती काढून समजावलं आहे.']])}
+${gain('एकदा चुकलेला प्रश्न मूल पुन्हा चुकत नाही. शिकवणी नसतानाही घरी बसून शंका दूर होतात.')}`)}
+    ${part('maha', '🏆 3. दर रविवारी महा-Test: खरी परीक्षा, खरा क्रमांक', `<p>रोजच्या छोट्या tests मुळे सराव होतो. पण ${exam}, असं वातावरण असतं. त्याची सवय नसेल तर येणारी उत्तरंही चुकतात.</p>
+<p>दर रविवारी महा-Test होते:</p>
+${ul([['पूर्ण पेपरसारखी:', 'तेवढेच प्रश्न, तेवढाच वेळ, तसेच विषय.'], ['Test झाल्यावर लगेच result,', 'आणि सगळ्या मुलांमध्ये तुमच्या मुलाचा क्रमांक.'], ['दर आठवड्याला क्रमांक वर जातो का,', 'ते तुम्ही स्वतः पाहू शकता.']])}
+${gain('परीक्षेची भीती जाते. वेळेचं नियोजन जमतं, म्हणजे कोणता प्रश्न आधी सोडवायचा आणि कोणता सोडून द्यायचा. आणि क्रमांक बघून मुलं स्वतःहून अभ्यास करू लागतात.')}`)}
+    ${part('dt', '🧑‍🏫 4. Digital Teacher: रोज मार्गदर्शन करणारी शिक्षिका', `<p>पालकांची सगळ्यात मोठी अडचण असते: "आज काय अभ्यास करू?" हे मुलाला रोज कोण सांगणार? कामाच्या गडबडीत ते रोज जमत नाही.</p>
+<p>App मधली Digital Teacher हे काम रोज करते:</p>
+${ul([['रोजचा अभ्यास ठरवते:', 'आज कोणता धडा, कोणती test.'], ['आठवण करते:', 'संध्याकाळी phone वर notification, "आजचा अभ्यास बाकी आहे."'], ['कमकुवत भागावर लक्ष देते:', 'मूल ज्या धड्यात चुकतं, तो धडा पुन्हा सरावाला देते.'], ['परीक्षेपर्यंतचा plan:', 'परीक्षेला किती दिवस उरले, ते पाहून अभ्यासाचा वेग ठरवते.']])}
+${gain('अभ्यासात सातत्य येतं. रोज थोडा पण नियमित अभ्यास होतो, आणि शेवटच्या आठवड्यात घाई होत नाही.')}`)}
+    ${part('analytics', '📊 5. Analytics: मुलाची प्रगती तुमच्या हातात', `<p>शाळेत वर्षातून 2–3 वेळा गुण कळतात, आणि तेव्हा सुधारायला वेळ उरलेला नसतो.</p>
+<p>App मध्ये तुम्हाला कधीही दिसतं:</p>
+${ul([['कोणता धडा कच्चा आहे:', 'रंगाने लगेच कळतं.'], ['दर आठवड्याची प्रगती:', 'मागच्या आठवड्यापेक्षा गुण वाढले की कमी झाले.'], ['विषयानुसार चित्र:', 'गणित चांगलं आहे पण बुद्धिमत्तेत मागे, असं अचूक कळतं.'], ['किती tests दिल्या,', 'आणि किती वेळ अभ्यास केला.']])}
+${gain('अंदाजाने नाही, तर आकड्यांवरून ठरवता येतं की मुलाला कुठे मदत हवी. पालक म्हणून तुम्हाला मनाची खात्री मिळते.')}`)}
+    ${part('offline', '✈️ 6. Internet शिवायही अभ्यास', `<p>गावात net नेहमी चालत नाही, recharge संपतो, किंवा data कमी असतो. त्यामुळे अभ्यास थांबायला नको.</p>
+${ul([['एकदा उघडलेल्या tests आणि उकल', 'net नसतानाही चालतात.'], ['App हलकं आहे', 'आणि कमी data वापरतं.'], ['Net आल्यावर', 'result आपोआप जतन होतो.']])}
+${gain('कुठेही, कधीही अभ्यास. प्रवासात, गावी गेल्यावर किंवा net बंद असतानाही.')}`)}
+    ${part('end', '🤝 थोडक्यात', `<p>शिकवणीला रोज 1–2 तास जाणं-येणं आणि हजारो रुपये फी, त्याऐवजी घरीच, रोज 15 मिनिटं, आणि प्रत्येक प्रश्नाचं स्पष्टीकरण. शिक्षक, परीक्षा आणि प्रगतीचा अहवाल हे तिन्ही एकाच app मध्ये.</p>
+<p>${fl ? 'आता खालची free test द्या. 10 मिनिटं लागतात, login नाही. Result आणि उकल बघा, आणि मग ठरवा.' : 'App मोफत download करा आणि सराव सुरू करा.'}</p>`)}
+    <div class="tour-go" id="tour-go">${go}</div>
+  </div>
+  <div class="tour-side" aria-hidden="true"><div class="phone"><div class="scr"></div></div></div>
+</div>
+<div class="tour-card" id="tour-card" hidden><div class="tc-in">
+  <div class="tc-face">👩‍🏫</div><p class="tc-hi">नमस्कार 🙏</p><p class="tc-name">${esc(e.name)}</p>
+  <p>या course मध्ये मुलांना काय मिळतं, ते 2 मिनिटांत ऐका. शेवटी free test आहे.</p>
+  <button type="button" class="tc-play">▶ माहिती ऐका (2 मिनिटं)</button>
+  <a href="#tour" class="tc-read">आवाज नको, थेट वाचतो →</a>
+</div></div>`;
 }
 
 function patternTable(e) {
@@ -177,14 +273,7 @@ ${lines(e.eligibility).length ? `<h2>✅ पात्रता</h2><ul>${lines(e
 ${e.pattern ? `<h2>📝 पेपरची रचना</h2>${patternTable(e)}` : ''}
 ${lines(e.syllabus).length ? `<h2>📚 अभ्यासक्रम</h2><ul>${lines(e.syllabus).map(l => `<li>${esc(l)}</li>`).join('')}</ul>` : ''}
 
-${fl ? `<h2>📱 ${BRAND} App कशी मदत करते</h2>
-<div class="feat">
-  <div class="card">✅ <b>Free Tests</b><br>आधी मोफत test देऊन पाहा — login नाही.</div>
-  <div class="card">💡 <b>प्रत्येक उत्तराची युक्ती</b><br>चुकलेला प्रश्न पुन्हा का चुकणार नाही ते समजतं.</div>
-  <div class="card">🏆 <b>दर रविवारी महा-Test</b><br>पूर्ण पेपरसारखा test आणि तुमचा क्रमांक.</div>
-  <div class="card">✈️ <b>Internet शिवाय पण</b><br>एकदा उघडलेलं offline पण चालतं.</div>
-</div>
-<p><a class="btn" href="${esc(fl)}">▶ ${esc(e.name)} चा Free Test द्या</a></p>` : ''}
+${fl ? tourSection(e, fl) : ''}
 
 ${faq.length ? `<h2>❓ नेहमीचे प्रश्न</h2>${faq.map(f => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('')}` : ''}
 
@@ -198,7 +287,7 @@ ${preview ? '<p class="note" style="color:#b91c3c;font-weight:700">PREVIEW — �
     ] },
   ];
   if (faq.length) jsonld.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
-  return shell({ title, description, canonical: url, body, jsonld, promo: !!pd });
+  return shell({ title, description, canonical: url, body, jsonld, promo: !!pd, tour: true });
 }
 
 function examCard(e) {
