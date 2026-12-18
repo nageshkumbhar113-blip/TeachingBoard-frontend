@@ -1221,6 +1221,79 @@
     return opt4(R, 'खालीलपैकी विसंगत संख्या कोणती?', bad, good, [`${good.map((g, i) => `${g} = ${ns[i]} | ${ns[i] ** 3} (${ns[i]} व त्याचा घन)`).join(', ')}`, `${bad} = ${m} | ${m * m} — इथे ${m} चा वर्ग आहे, घन नाही, म्हणून विसंगत`]);
   });
 
+  X('n8q_cube3', 'तीन रंगांनी रंगवलेला घन (समोरासमोरची पृष्ठे एकाच रंगाची)', 3, {
+    idea: 'n × n × n घनाची समोरासमोरची पृष्ठे एकाच रंगाची म्हणजे प्रत्येक रंग दोन समोरासमोरच्या पृष्ठांवर. कोपरे (8) — तीन रंग, कडांवरचे मधले (12 कडा × (n − 2)) — दोन रंग, पृष्ठांच्या मधले (6 × (n − 2)²) — एक रंग, आतले (n − 2)³ — रंग नाही.',
+    easy: 'एका कडेवर दोन वेगळे रंग मिळतात; रंगांची प्रत्येक जोडी 4 कडांवर येते — म्हणून "फक्त हे दोन रंग" = 4 × (n − 2).',
+    trap: 'एकाच रंगाची दोन पृष्ठे समोरासमोर असल्याने ती कधीच शेजारी नसतात — "दोन पृष्ठांवर लाल" असा घन 0. "दोन्ही रंग असलेले" विचारले तर कोपरेही (8) मोजा.',
+    tip: 'तपासणी: 8 + 12(n − 2) + 6(n − 2)² + (n − 2)³ = n³.' }, R => {
+    const n = R.pick([3, 4, 4, 5]), m = n - 2, C = R.shuffle(['लाल', 'निळा', 'पिवळा']), t = R.pick(['none', 'only2', 'both2', 'two', 'one1', 'any', 'max3', 'atleast2']);
+    const Q = {
+      none: [`एकही पृष्ठ रंगीत नाही असे घन किती?`, m ** 3, [`आतले घन = (n − 2)³ = ${m}³ = ${m ** 3}`]],
+      only2: [`फक्त ${C[0]} व ${C[1]} हे दोनच रंग असलेले घन किती?`, 4 * m, [`${C[0]} व ${C[1]} पृष्ठे 4 कडांवर मिळतात`, `प्रत्येक कडेवर कोपरे सोडून ${m} घन`, `4 × ${m} = ${4 * m}`]],
+      both2: [`${C[0]} व ${C[1]} हे दोन्ही रंग असलेले घन किती? (तिसरा रंग असला तरी चालेल)`, 4 * m + 8, [`कडांवरचे मधले: 4 × ${m} = ${4 * m}`, 'आठही कोपऱ्यांवर तीनही रंग — त्यांतही दोन्ही रंग आहेत: 8', `${4 * m} + 8 = ${4 * m + 8}`]],
+      two: [`दोन पृष्ठांवर ${C[0]} रंग असलेले घन किती?`, 0, [`${C[0]} रंगाची दोन पृष्ठे समोरासमोर — ती कधीच एकमेकांना लागून नसतात`, 'म्हणून एकाच घनाला दोन लाल / निळी / पिवळी पृष्ठे शक्य नाहीत: 0']],
+      one1: [`फक्त ${C[0]} रंगाचे एकच पृष्ठ (बाकी पृष्ठे रंगहीन) असलेले घन किती?`, 2 * m * m, [`${C[0]} रंगाची 2 पृष्ठे; प्रत्येकाच्या मधल्या भागात ${m} × ${m} = ${m * m} घन`, `2 × ${m * m} = ${2 * m * m}`]],
+      any: [`${C[0]} रंग (निदान एका पृष्ठावर) असलेले घन किती?`, 2 * n * n, [`${C[0]} रंगाची 2 समोरासमोरची पृष्ठे, प्रत्येकावर ${n} × ${n} = ${n * n} घन`, `दोन्ही पृष्ठे वेगळी (एकही घन दोन्हींत नाही): 2 × ${n * n} = ${2 * n * n}`]],
+      max3: [`जास्तीत जास्त 3 पृष्ठे रंगीत असलेले घन किती?`, n ** 3, ['कोणत्याही घनाला 3 पेक्षा जास्त पृष्ठे रंगीत होत नाहीत (कोपऱ्यालाही 3)', `म्हणून सर्वच घन: ${n}³ = ${n ** 3}`]],
+      atleast2: [`निदान दोन पृष्ठे रंगीत असलेले घन किती?`, 12 * m + 8, [`दोन पृष्ठे रंगीत: 12 कडा × ${m} = ${12 * m}`, 'तीन पृष्ठे रंगीत: 8 कोपरे', `${12 * m} + 8 = ${12 * m + 8}`]] }[t];
+    const [q, a, steps] = Q, W = [m ** 3, 4 * m, 4 * m + 8, 8, 6 * m * m, 12 * m, 2 * m * m, 2 * n * n, n * n, n ** 3, 12 * m + 8, 24].filter(v => v !== a);
+    const s = 22, f = (k, col) => col, top = (x0, y0) => { let b = ''; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const x = x0 + j * s + i * s * 0.5, y = y0 - i * s * 0.5;
+      b += `<polygon points="${x},${y} ${x + s},${y} ${x + s * 1.5},${y - s * 0.5} ${x + s * 0.5},${y - s * 0.5}" fill="#fde68a" stroke="#222" stroke-width="1"/>`; } return b; };
+    const X0 = 20, Y0 = 30 + n * s * 0.5, front = Array.from({ length: n * n }, (_, k) => `<rect x="${X0 + (k % n) * s}" y="${Y0 + Math.floor(k / n) * s}" width="${s}" height="${s}" fill="#fca5a5" stroke="#222" stroke-width="1"/>`).join('');
+    const side = Array.from({ length: n * n }, (_, k) => { const i = k % n, j = Math.floor(k / n), x = X0 + n * s + i * s * 0.5, y = Y0 + j * s - i * s * 0.5;
+      return `<polygon points="${x},${y} ${x + s * 0.5},${y - s * 0.5} ${x + s * 0.5},${y + s * 0.5} ${x},${y + s}" fill="#93c5fd" stroke="#222" stroke-width="1"/>`; }).join('');
+    const fig = svg(X0 * 2 + n * s * 1.5 + 70, Y0 + n * s + 14, top(X0, Y0) + front + side + tx(X0 + n * s * 1.5 + 40, 30, 'पिवळा', 'font-size="11"') + tx(X0 + n * s / 2, Y0 + n * s + 12, 'लाल', 'font-size="11"') + tx(X0 + n * s * 1.5 + 40, Y0 + n * s / 2, 'निळा', 'font-size="11"'));
+    return withFig(opt4(R, `${n} × ${n} × ${n} मापाच्या लाकडी घनाची समोरासमोरची पृष्ठे एकाच रंगाची होतील अशा प्रकारे लाल, निळा व पिवळा रंग दिला. मग त्याचे 1 × 1 × 1 मापाचे ${n ** 3} घन केले. ${q}`, `${a}`, W.map(String), [`लहान घन: n = ${n}, म्हणून n − 2 = ${m}`, ...steps]), fig, '');
+  });
+
+  X('n8q_hex', 'षट्कोनी / गोल टेबलाभोवती बैठक (आकृती)', 3, {
+    idea: 'सर्वजण टेबलाच्या केंद्राकडे तोंड करून बसले आहेत. आधी खात्रीची माहिती (विरुद्ध बसलेले, शेजारी) आकृतीत लिहा; केंद्राकडे तोंड असताना एखाद्याचा डावा हात घड्याळाच्या काट्यांच्या दिशेने (वरून पाहता) असतो.',
+    easy: 'सहा जागा असतील तर विरुद्ध जागा = तीन जागा पुढे. एकाला वरती बसवा आणि बाकीचे त्याच्याभोवती लावा.',
+    trap: 'केंद्राकडे तोंड करून बसलेल्याची डावी बाजू आणि तुमची (कागद पाहणाऱ्याची) डावी बाजू सारखी नसते.',
+    tip: 'प्रत्येक माहिती आकृतीत भरल्यावर उरलेली नावे शेवटच्या रिकाम्या जागी जातात — शेवटी सर्व माहिती पुन्हा तपासा.' }, R => {
+    const NM = R.shuffle(['फरिदा', 'इशा', 'दीपिका', 'समीरा', 'बबिता', 'अंतरा', 'नेहा', 'पूजा']).slice(0, 6), pos = R.shuffle([0, 1, 2, 3, 4, 5]), at = {}; NM.forEach((x, i) => { at[x] = pos[i]; });
+    const who = p => NM.find(x => at[x] === ((p % 6) + 6) % 6);
+    const all = []; for (const x of NM) { all.push(['opp', x, who(at[x] + 3)]); all.push(['left', x, who(at[x] + 1)]); all.push(['both', x, who(at[x] + 1), who(at[x] - 1)]); }
+    const holds = (c, A) => c[0] === 'opp' ? (A[c[1]] + 3) % 6 === A[c[2]] : c[0] === 'left' ? (A[c[1]] + 1) % 6 === A[c[2]] : new Set([(A[c[1]] + 1) % 6, (A[c[1]] + 5) % 6]).size && [A[c[2]], A[c[3]]].sort().join() === [(A[c[1]] + 1) % 6, (A[c[1]] + 5) % 6].sort().join();
+    const perms = []; const rest = NM.slice(1); const pm = (arr, p) => { if (!arr.length) { perms.push(p); return; } arr.forEach((v, i) => pm([...arr.slice(0, i), ...arr.slice(i + 1)], [...p, v])); }; pm(rest, []);
+    const sols = cl => perms.map(p => { const A = { [NM[0]]: 0 }; p.forEach((x, i) => { A[x] = i + 1; }); return A; }).filter(A => cl.every(c => holds(c, A)));
+    let clues = []; for (const c of R.shuffle(all)) { if (sols(clues).length === 1) break; if (sols([...clues, c]).length < sols(clues).length) clues.push(c); }
+    if (sols(clues).length !== 1 || clues.length > 5) return null;
+    const txt = c => c[0] === 'opp' ? `${c[1]} व ${c[2]} समोरासमोर (विरुद्ध) बसल्या आहेत` : c[0] === 'left' ? `${c[1]}च्या डाव्या हाताला ${c[2]} आहे` : `${c[1]}च्या एका बाजूला ${c[2]} व दुसऱ्या बाजूला ${c[3]} आहे`;
+    const t = R.pick(['opp', 'swapOpp', 'swap2']), x = R.pick(NM);
+    let q, a, st, fin = at;   // fin = the seating the answer figure shows (after the swap, if any)
+    if (t === 'opp') { a = who(at[x] + 3); q = `${x}च्या विरुद्ध बाजूस कोण बसली आहे?`; st = [`विरुद्ध जागा = तीन जागा पुढे: ${x}च्या विरुद्ध ${a}`]; }
+    else if (t === 'swapOpp') {   // everyone moves three places: the ring turns half-way, neighbours stay neighbours
+      const B = {}; NM.forEach(z => { B[z] = (at[z] + 3) % 6; }); const y2 = NM.find(z => B[z] === (B[x] + 2) % 6), mid = NM.find(z => B[z] === (B[x] + 1) % 6); a = mid; fin = B;
+      q = `प्रत्येकीने आपल्या विरुद्ध बसलेल्या व्यक्तीशी जागा बदलली, तर ${x} व ${y2} यांच्या मध्ये कोण असेल?`; st = ['प्रत्येकजण तीन जागा पुढे सरकते — म्हणजे संपूर्ण वर्तुळ अर्धे फिरते; शेजारी तेच राहतात', `मूळ बैठकीत ${x} व ${y2} यांच्या मध्ये ${a} होती, म्हणून आताही ${a}`]; }
+    else { const [p1, p2] = R.shuffle(NM).slice(0, 2), B = { ...at }; [B[p1], B[p2]] = [at[p2], at[p1]]; fin = B; const s0 = R.pick([0, 1, 2, 3, 4, 5]), L = NM.find(z => B[z] === s0), Rr = NM.find(z => B[z] === (s0 + 2) % 6); a = NM.find(z => B[z] === (s0 + 1) % 6);
+      q = `मूळ बैठकीत फक्त ${p1} व ${p2} यांनी परस्परांच्या जागा बदलल्या, तर ${L} व ${Rr} यांच्या मध्ये कोण असेल?`; st = [`${p1} ही ${p2}च्या जागी व ${p2} ही ${p1}च्या जागी गेली; बाकी सगळे तसेच`, `${L} व ${Rr} यांच्या मधल्या जागी आता ${a}`]; }
+    const W = NM.filter(z => z !== a);
+    const ang = k => -Math.PI / 2 + k * Math.PI / 3, P6 = [0, 1, 2, 3, 4, 5].map(k => [150 + 70 * Math.cos(ang(k)), 110 + 70 * Math.sin(ang(k))]);
+    const sfig = svg(300, 220, `<polygon points="${P6.map(p => p.map(r1).join(',')).join(' ')}" fill="#fff7ef" ${INK}/>` + NM.map(z => { const k = fin[z], x0 = 150 + 98 * Math.cos(ang(k)), y0 = 114 + 96 * Math.sin(ang(k)); return tx(x0, y0, z, `font-size="12" ${z === a ? HL : ''}`); }).join('') + tx(150, 114, 'केंद्राकडे तोंड', 'font-size="10" fill="#666"'));
+    return withFig(opt4(R, `${NM.join(', ')} या सहाजणी षट्कोनी टेबलाभोवती प्रत्येक कोपऱ्यावर केंद्राकडे तोंड करून बसल्या आहेत. ${clues.map(txt).join('. ')}. ${q}`, a, W,
+      ['सर्व माहितीवरून बैठक (उत्तराच्या आकृतीत, वरून पाहता घड्याळाच्या दिशेने डावी बाजू):', ...clues.map(c => `${txt(c)} ✓`), ...st]), '', sfig);
+  });
+
+  X('n8q_table', 'माहिती-तक्त्याचे कोडे (कोणाला कोणत्या विषयात)', 3, {
+    idea: 'नावे ओळीत व विषय स्तंभात असा तक्ता काढा; प्रत्येक माहितीनुसार ✓ किंवा ✗ भरा. "बाकी सर्वांना", "फक्त दोघांना" अशी माहिती शेवटी भरा.',
+    easy: 'प्रश्न वाचताना तक्त्यातील फक्त ती ओळ किंवा तो स्तंभ पाहा — पूर्ण कोडे पुन्हा वाचण्याची गरज नाही.',
+    trap: '"मिळाली नाही" विचारले असेल तर ✗ असलेले नाव निवडा; दोन विषय विचारले असतील तर दोन्ही स्तंभांत ✓ हवे.',
+    tip: 'तक्ता भरल्यावर प्रत्येक विषयातील ✓ ची संख्या माहितीशी जुळते का तपासा.' }, R => {
+    const P = R.shuffle(['राज', 'संगीता', 'अलका', 'वैभव', 'प्रसाद', 'निशा', 'विजय']).slice(0, 5), S2 = R.shuffle(['गणित', 'इतिहास', 'विज्ञान', 'इंग्रजी', 'भूगोल']).slice(0, 4);
+    const T = S2.map(() => { let r; do r = P.map(() => R.pick([0, 1])); while (r.every(Boolean) || !r.some(Boolean)); return r; });
+    const has = (si, pi) => T[si][pi], list = si => P.filter((_, pi) => has(si, pi)), not = si => P.filter((_, pi) => !has(si, pi));
+    const info = S2.map((s, si) => (not(si).length === 1 ? `${not(si)[0]} सोडून सर्वांना ${s} विषयात प्रथम श्रेणी मिळाली` : `${list(si).length === 1 ? list(si)[0] + 'ला' : list(si).join(', ') + ' यांना'} ${s} विषयात प्रथम श्रेणी मिळाली`));
+    const t = R.pick(['no', 'count', 'both']); let q, a, W, st;
+    if (t === 'no') { const si = R.ri(0, 3); if (not(si).length !== 1) return null; a = not(si)[0]; q = `${S2[si]} विषयात प्रथम श्रेणी कोणाला मिळाली नाही?`; W = list(si); st = [`${S2[si]} स्तंभात ✗ फक्त ${a} समोर`]; }
+    else if (t === 'count') { const pi = R.ri(0, 4), c = S2.filter((_, si) => has(si, pi)).length; a = `${c}`; q = `${P[pi]}ला किती विषयांत प्रथम श्रेणी मिळाली?`; W = [c + 1, c - 1, c + 2, 4 - c].filter(v => v >= 0 && v !== c && v <= 4).map(String);
+      st = [`${P[pi]}ची ओळ: ${S2.map((s, si) => `${s} ${has(si, pi) ? '✓' : '✗'}`).join(', ')}`, `✓ = ${c}`]; }
+    else { const [s1, s2] = R.shuffle([0, 1, 2, 3]).slice(0, 2), bothP = P.filter((_, pi) => has(s1, pi) && has(s2, pi)); if (bothP.length !== 2) return null; a = bothP.join(' व ');
+      const pairs = []; for (let i = 0; i < 5; i++) for (let j = i + 1; j < 5; j++) pairs.push(`${P[i]} व ${P[j]}`); W = R.shuffle(pairs.filter(x => x !== a && x !== bothP.slice().reverse().join(' व ')));
+      q = `${S2[s1]} व ${S2[s2]} या दोन्ही विषयांत प्रथम श्रेणी कोणाला मिळाली?`; st = [`${S2[s1]}: ${list(s1).join(', ')}`, `${S2[s2]}: ${list(s2).join(', ')}`, `दोन्ही यादींत असलेले: ${a}`]; }
+    return opt4(R, `${P.join(', ')} यांचा निकाल: ${info.join('. ')}. ${q}`, a, W, ['तक्ता: ' + P.map((p, pi) => `${p} — ${S2.filter((_, si) => has(si, pi)).join(', ') || 'एकही नाही'}`).join('; '), ...st]);
+  });
+
   const tc = (...topics) => topics.flatMap(t => TC_FORMS.map(f => `tc_${t}_${f}`)).join(' ');
 
   // [id, मराठी name, English name, paper share %, reuse kinds]   (bank kind added from nmmsData.js)
@@ -1317,12 +1390,12 @@
     ['n8i_group', 'गटाशी जुळणारे पद', 'The term that fits the group', 4, 'r7groupLetters groupMatch nestMatch'],
     ['n8i_num', 'संख्यांची कोडी (चौकट, आकृती)', 'Number puzzles (boxes, figures)', 7, 'matrix f:numfig r7mathPuzzle r7triNum n8q_bracket n8q_letArith'],
     ['n8i_dir', 'दिशा, घड्याळ व सावली', 'Directions, clock and shadow', 5, 'direction distance r7sunDir r7headstand poles clockPair r7clock r7clock2'],
-    ['n8i_rank', 'रांगेतील क्रमांक व बैठक व्यवस्था', 'Ranking and seating', 4, 'rank compare compare2 seating r7rankPlus r7gridPuzzle'],
+    ['n8i_rank', 'रांगेतील क्रमांक व बैठक व्यवस्था', 'Ranking and seating', 4, 'rank compare compare2 seating r7rankPlus r7gridPuzzle n8q_hex'],
     ['n8i_cal', 'दिनदर्शिका व वय', 'Calendar and age', 3, 'festDay calendar age ageSum r7calYears r7dayLogic r7age2'],
-    ['n8i_logic', 'तर्क कोडी, नाती व विधाने', 'Logic puzzles, relations and statements', 4, 'r7syllog r7syllog2 r7score r7legs r7arrive relation'],
+    ['n8i_logic', 'तर्क कोडी, नाती व विधाने', 'Logic puzzles, relations and statements', 4, 'r7syllog r7syllog2 r7score r7legs r7arrive relation n8q_table'],
     ['n8i_venn', 'वेन आकृती', 'Venn diagrams', 3, 'venn f:vennrel r7shapeVenn'],
     ['n8i_alpha', 'अक्षरमाला व अक्षर मनोरा', 'Alphabet and letter pyramids', 4, 'r7alphaPos r7alphaCalc alphaWord alpha wordPos letterFreq r7dictOrder r7alphaRearr n8q_pyr'],
-    ['n8i_cube', 'घन, फासा व रंगवलेला घन', 'Cube, dice and painted cube', 6, 'r7cubePaint r7cubePaint2 cubePair f:cube'],
+    ['n8i_cube', 'घन, फासा व रंगवलेला घन', 'Cube, dice and painted cube', 6, 'r7cubePaint r7cubePaint2 cubePair f:cube n8q_cube3'],
     ['n8i_mirror', 'आरसा, पाणी, घडी व कापणी', 'Mirror, water, folding and cutting', 7, 'f:mirror f:water f:textmirror f:fold f:cut r7foldOver r7symLetters'],
     ['n8i_fig', 'आकृती मालिका, सहसंबंध, विसंगत व मोजणी', 'Figure series, analogy, odd one and counting', 8, 'f:series f:analogy f:odd f:complete f:embed f:count countPair r7triQuad r7figGroup sameFig'],
   ];
