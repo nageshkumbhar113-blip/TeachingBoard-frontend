@@ -8,7 +8,7 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#5b21d6">
 <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
-<!-- 👔 Hiring page from the newspaper ad (owner 2026-12-19): first the work in full, then Register (questions + 30-second voice + optional resume)
+<!-- 👔 Hiring page from the newspaper ad (owner 2026-12-19): first the work in full, then Register (questions + 30-second voice; no resume file — Admin builds it from the answers)
      → POST /api/jobs/apply → Admin › 👔 भरती. No voice-over on this page (owner). -->
 <style>
 :root{--ink:#1d1640;--muted:#625b86;--line:#e6e1f7;--bg:#f7f5ff;--card:#fff;--v:#6d3cf0;--p:#ff4d8d;--ok:#15803d;--okbg:#ecfdf3;--warn:#b45309;--warnbg:#fff7e6;--bad:#b91c1c;--badbg:#fef2f2;--gold:#fff3c4}
@@ -101,7 +101,10 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-si
     <tr><td><b>JEE Main · NEET UG</b></td><td>11वी–12वी, इंजिनिअरिंग / मेडिकल प्रवेशासाठी</td></tr>
     <tr><td><b>CUET UG</b></td><td>12वी, केंद्रीय विद्यापीठ प्रवेशासाठी</td></tr>
     <tr><td><b>NDA</b></td><td>11वी–12वी, सैन्यदलात अधिकारी होण्यासाठी</td></tr>
-    <tr><td><b>MAHA TET / CTET</b></td><td>शिक्षक होऊ इच्छिणारे (D.Ed / B.Ed)</td></tr>
+    <tr><td><b>MAHA TET / CTET · TAIT</b></td><td>शिक्षक होऊ इच्छिणारे (D.Ed / B.Ed)</td></tr>
+    <tr><td><b>पोलीस भरती</b></td><td>पोलीस शिपाई भरतीची लेखी परीक्षा देणारे तरुण</td></tr>
+    <tr><td><b>सरळ सेवा भरती</b></td><td>तलाठी आणि इतर शासकीय पदांच्या भरती परीक्षा</td></tr>
+    <tr><td><b>MPSC</b></td><td>राज्य सेवा आणि MPSC च्या इतर परीक्षा</td></tr>
   </tbody>
 </table></div>
 
@@ -190,6 +193,7 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-si
   <label>तालुका आणि जिल्हा <input id="district" name="district" maxlength="80" placeholder="उदा. करवीर, कोल्हापूर"></label>
   <label>वय <input id="age" name="age" inputmode="numeric" maxlength="2"></label>
   <label>शिक्षण <select id="edu" name="edu"><option value="">— निवडा —</option><option>10वी</option><option>12वी</option><option>Graduate (पदवी)</option><option>Post Graduate</option><option>D.Ed / B.Ed</option><option>इतर</option></select></label>
+  <label id="eduOtherBox" hidden>कोणतं शिक्षण? <input id="eduOther" name="eduOther" maxlength="80" placeholder="उदा. ITI, Diploma, B.Com"></label>
   <fieldset><legend>घरात शांत जागा, Android smartphone आणि internet आहे का?</legend><div class="opts">
     <label><input type="radio" name="setup" value="हो, सगळं आहे"> हो, सगळं आहे</label><label><input type="radio" name="setup" value="थोडं कमी आहे"> थोडं कमी आहे</label><label><input type="radio" name="setup" value="नाही"> नाही</label></div></fieldset>
   <fieldset><legend>रोज किती तास देऊ शकता?</legend><div class="opts">
@@ -211,7 +215,6 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-si
     <div class="row"><button type="button" class="btn" id="recBtn">🎙️ Record सुरू करा</button><span class="timer" id="timer" aria-live="polite"></span></div>
     <audio id="play" controls hidden></audio>
   </div>
-  <label>Resume <span class="hint">(असेल तर) PDF किंवा photo, 4 MB पर्यंत</span><input id="resume" type="file" accept="application/pdf,image/jpeg,image/png,image/webp"></label>
   <p class="err" id="err" role="alert"></p>
   <button type="submit" class="btn big" id="send">📨 अर्ज पाठवा</button>
 </form>
@@ -252,21 +255,8 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-si
     }).catch(function () { $('err').textContent = 'Microphone ची परवानगी द्या (Allow), मग पुन्हा दाबा.'; });
   });
 
-  // resume: a photo is made smaller on the phone (≤ 1400 px JPEG); a PDF goes as it is (≤ 4 MB)
-  var readResume = function () {
-    var f = $('resume').files[0]; if (!f) return Promise.resolve('');
-    if (f.type === 'application/pdf') {
-      if (f.size > 4e6) return Promise.reject('Resume ची PDF 4 MB पेक्षा लहान हवी');
-      return new Promise(function (ok) { var r = new FileReader(); r.onload = function () { ok(r.result); }; r.readAsDataURL(f); });
-    }
-    return new Promise(function (ok, no) {
-      var img = new Image(); img.onload = function () {
-        var k = Math.min(1, 1400 / Math.max(img.width, img.height)), c = document.createElement('canvas');
-        c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-        ok(c.toDataURL('image/jpeg', 0.8));
-      }; img.onerror = function () { no('Resume चा photo उघडता आला नाही'); }; img.src = URL.createObjectURL(f);
-    });
-  };
+  // "इतर" → a box to write it (owner 2026-12-19); no resume file — Admin makes the resume from these answers
+  $('edu').addEventListener('change', function () { $('eduOtherBox').hidden = $('edu').value !== 'इतर'; if (!$('eduOtherBox').hidden) $('eduOther').focus(); });
 
   var val = function (n) { var el = document.querySelector('[name="' + n + '"]:checked'); return el ? el.value : ''; };
   var vals = function (n) { return [].map.call(document.querySelectorAll('[name="' + n + '"]:checked'), function (x) { return x.value; }); };
@@ -276,15 +266,15 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-si
     if (name.length < 2) { err.textContent = 'पूर्ण नाव लिहा'; return $('name').focus(); }
     if (!/^[6-9]\d{9}$/.test(mobile)) { err.textContent = '10 अंकी WhatsApp नंबर लिहा'; return $('mobile').focus(); }
     if (!val('setup') || !val('hours') || !val('target')) { err.textContent = 'सगळ्या प्रश्नांची उत्तरं निवडा'; return; }
+    if ($('edu').value === 'इतर' && !$('eduOther').value.trim()) { err.textContent = 'कोणतं शिक्षण ते लिहा'; return $('eduOther').focus(); }
     if (!voice) { err.textContent = '🎙️ 30 सेकंद स्वतःबद्दल बोलून record करा'; return $('recBtn').focus(); }
-    var answers = { 'गाव': $('village').value, 'तालुका / जिल्हा': $('district').value, 'वय': $('age').value, 'शिक्षण': $('edu').value,
+    var answers = { 'गाव': $('village').value, 'तालुका / जिल्हा': $('district').value, 'वय': $('age').value, 'शिक्षण': $('edu').value === 'इतर' ? 'इतर: ' + $('eduOther').value.trim() : $('edu').value,
       'शांत जागा / phone / net': val('setup'), 'रोज तास': val('hours'), 'वेळ': vals('time'), 'अनुभव': $('exp').value, 'भाषा': vals('lang'),
       '"फी जास्त आहे" — उत्तर': $('fee').value, '₹20,000 target': val('target'), 'App वापरलं': $('tried').value, 'कधीपासून': $('from').value };
     $('send').disabled = true; $('send').textContent = '⏳ पाठवत आहे… (1 मिनिट लागू शकतो)';
-    readResume().then(function (resume) {
-      return fetch(API + '/jobs/apply', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ role: 'calling', name: name, mobile: mobile, answers: answers, voice: voice, resume: resume, website: document.querySelector('.hp').value }) });
-    }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || !j.success) throw (j.message || j.error || 'अर्ज पोहोचला नाही — पुन्हा पाठवा'); }); })
+    fetch(API + '/jobs/apply', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ role: 'calling', name: name, mobile: mobile, answers: answers, voice: voice, website: document.querySelector('.hp').value }) })
+    .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || !j.success) throw (j.message || j.error || 'अर्ज पोहोचला नाही — पुन्हा पाठवा'); }); })
       .then(function () { $('reg').hidden = true; $('thanks').hidden = false; window.scrollTo(0, 0); })
       .catch(function (e) { err.textContent = typeof e === 'string' ? e : 'Internet तपासा आणि पुन्हा पाठवा'; $('send').disabled = false; $('send').textContent = '📨 अर्ज पाठवा'; });
   });

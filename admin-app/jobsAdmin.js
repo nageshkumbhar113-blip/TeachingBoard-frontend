@@ -55,7 +55,7 @@ const JOBS_ADMIN = (() => {
         <dl>${Object.entries(a.answers).filter(([, v]) => _ans(v)).map(([k, v]) => `<dt>${_esc(k)}</dt><dd>${_esc(_ans(v))}</dd>`).join('')}</dl>
         <div class="row">
           ${a.files.some(f => f.kind === 'voice') ? '<button type="button" class="btn btn-primary" data-file="voice">▶ आवाज ऐका</button>' : ''}
-          ${a.files.some(f => f.kind === 'resume') ? '<button type="button" class="btn btn-secondary" data-file="resume">📄 Resume</button>' : '<span class="meta">Resume नाही</span>'}
+          <button type="button" class="btn btn-secondary" data-cv>📄 Resume</button>
           <a class="btn btn-secondary" href="tel:+91${_esc(a.mobile)}">📞 Call</a>
           <a class="btn btn-secondary" href="https://wa.me/91${_esc(a.mobile)}?text=${encodeURIComponent(`नमस्कार ${a.name}, NKs EduOrbit मधून. तुमचा Calling च्या कामाचा अर्ज मिळाला आहे.`)}" target="_blank" rel="noopener">💬 WhatsApp</a>
         </div>
@@ -67,6 +67,7 @@ const JOBS_ADMIN = (() => {
   async function _click(ev) {
     const card = ev.target.closest('.job'); if (!card) return; const id = card.dataset.id, a = _list.find(x => x.id === id);
     const fb = ev.target.closest('[data-file]'), sb = ev.target.closest('[data-st]');
+    if (ev.target.closest('[data-cv]') && a) return _cv(a);
     if (fb) {
       fb.disabled = true;
       try {
@@ -84,6 +85,21 @@ const JOBS_ADMIN = (() => {
     try { Object.assign(a, (await API.jobsUpdate(id, { note: ev.target.value })).data); ev.target.style.borderColor = '#15803d'; } catch (e) { alertBox(e?.message || 'टीप save झाली नाही'); }
   }
   const alertBox = m => { const p = document.createElement('p'); p.className = 'import-hint'; p.style.color = '#b91c1c'; p.textContent = '⚠️ ' + m; $('jobs-list').prepend(p); setTimeout(() => p.remove(), 5000); };
+
+  // 📄 the resume, made from the Register answers (owner 2026-12-19: no resume file is asked) — a clean page to read, print or save as PDF
+  function _cv(a) {
+    const row = (k, v) => v ? `<tr><th>${_esc(k)}</th><td>${_esc(v)}</td></tr>` : '';
+    const html = `<!doctype html><html lang="mr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Resume · ${_esc(a.name)}</title>
+      <style>body{font:15px/1.6 system-ui,"Noto Sans Devanagari",sans-serif;color:#1d1640;max-width:720px;margin:24px auto;padding:0 16px}h1{margin:0}p.s{margin:2px 0 16px;color:#625b86}
+      h2{font-size:1rem;margin:18px 0 6px;border-bottom:2px solid #6d3cf0;padding-bottom:3px}table{width:100%;border-collapse:collapse}th,td{text-align:left;vertical-align:top;padding:5px 8px;border-bottom:1px solid #e6e1f7}th{width:38%;color:#625b86;font-weight:600}</style></head><body>
+      <h1>${_esc(a.name)}</h1><p class="s">${ROLE[a.role] || a.role} · 📱 ${_esc(a.mobile)} · अर्ज: ${fmt(a.at)}</p>
+      <h2>वैयक्तिक माहिती</h2><table>${['गाव', 'तालुका / जिल्हा', 'वय', 'शिक्षण', 'भाषा'].map(k => row(k, _ans(a.answers[k]))).join('')}</table>
+      <h2>कामाची तयारी</h2><table>${['शांत जागा / phone / net', 'रोज तास', 'वेळ', 'कधीपासून', 'App वापरलं', '₹20,000 target'].map(k => row(k, _ans(a.answers[k]))).join('')}</table>
+      <h2>अनुभव</h2><p>${_esc(_ans(a.answers['अनुभव']) || '—')}</p>
+      <h2>"फी जास्त आहे" — उमेदवाराचं उत्तर</h2><p>${_esc(_ans(a.answers['"फी जास्त आहे" — उत्तर']) || '—')}</p>
+      ${a.note ? `<h2>आमची टीप</h2><p>${_esc(a.note)}</p>` : ''}</body></html>`;
+    window.open(URL.createObjectURL(new Blob([html], { type: 'text/html' })), '_blank');
+  }
 
   function _csv() {
     const keys = [...new Set(_list.flatMap(a => Object.keys(a.answers)))];
