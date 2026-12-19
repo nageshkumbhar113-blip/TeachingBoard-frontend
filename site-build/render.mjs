@@ -184,7 +184,7 @@ function promoData(e) {
 // (/site/tour.js), the phone on the side shows a small example screen for that part, the last button opens the test.
 // The words are real text in the HTML (Google reads them too); the screens are drawn by tour.js.
 // what the side phone shows, by course: example lessons, subjects (analytics) and the paper's clock / marks (महा-Test)
-const TOUR_LESSONS = { 4: ['संख्याज्ञान', 'बेरीज-वजाबाकी', 'अपूर्णांक', 'मापन'], 6: ['अपूर्णांक', 'रोमन अंक', 'कोन', 'सरासरी'], 7: ['पूर्णांक संख्या', 'अपूर्णांक', 'कोन', 'समीकरण'], 8: ['परिमेय संख्या', 'घातांक', 'समांतर रेषा', 'बहुपदी'] };
+const TOUR_LESSONS = { 4: ['संख्याज्ञान', 'बेरीज-वजाबाकी', 'अपूर्णांक', 'मापन'], 5: ['अपूर्णांक', 'रोमन अंक', 'कोन', 'सरासरी'], 6: ['अपूर्णांक', 'रोमन अंक', 'कोन', 'सरासरी'], 7: ['पूर्णांक संख्या', 'अपूर्णांक', 'कोन', 'समीकरण'], 8: ['परिमेय संख्या', 'घातांक', 'समांतर रेषा', 'बहुपदी'] };
 const TOUR_LESSON = { 4: 'अपूर्णांक', 5: 'अपूर्णांक', 6: 'अपूर्णांक', 7: 'पूर्णांक संख्या', 8: 'परिमेय संख्या' };
 function tourSection(e, fl) {
   const cls = +((String(e.class_label || e.name || '').match(/\d+/) || [])[0] || 0);
