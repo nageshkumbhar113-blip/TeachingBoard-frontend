@@ -289,7 +289,7 @@ ${lines(e.eligibility).length ? `<h2>✅ पात्रता</h2><ul>${lines(e
 ${e.pattern ? `<h2>📝 पेपरची रचना</h2>${patternTable(e)}` : ''}
 ${lines(e.syllabus).length ? `<h2>📚 अभ्यासक्रम</h2><ul>${lines(e.syllabus).map(l => `<li>${esc(l)}</li>`).join('')}</ul>` : ''}
 
-${tourSection(e, fl)}
+${e.group === 'exam' ? '' : tourSection(e, fl)}
 
 ${faq.length ? `<h2>❓ नेहमीचे प्रश्न</h2>${faq.map(f => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('')}` : ''}
 
@@ -315,7 +315,7 @@ function examCard(e) {
   <div class="row"><a class="btn alt" href="/exams/${esc(e.slug)}">माहिती</a>${fl ? `<a class="btn" href="${esc(fl)}">▶ Free Test</a>` : `<a class="btn" href="${esc(appLink(e))}" rel="noopener">📲 App</a>`}</div>
 </article>`;
 }
-const GROUPS = [['school', '🏫 शाळा स्तर (4थी–8वी)'], ['senior', '🎓 11वी–12वी']];
+const GROUPS = [['school', '🏫 शाळा स्तर (4थी–8वी)'], ['senior', '🎓 11वी–12वी'], ['exam', '🎯 स्पर्धा परीक्षा (MAHA TET …)']];
 
 export function hubPage(exams) {
   const body = `
