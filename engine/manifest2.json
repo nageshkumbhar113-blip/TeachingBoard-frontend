@@ -1,0 +1,13 @@
+{
+ "seq": 5,
+ "version": "2026.12.17-2",
+ "apiVersion": 2,
+ "minApp": "11.0.1",
+ "file": "packs/engine-2026.12.17-2.p2",
+ "sha256": "9f326b9d6e64aa77e6230cf308eb4901274b0a14443f601bde892ee2a843b72b",
+ "size": 3840276,
+ "builtAt": "2026-12-16T21:17:04.375Z",
+ "releasedAt": "2026-12-19T12:48:31.393Z",
+ "killed": false,
+ "signature": "vfHhStpv251+3tp0Yt5HEoTpgPiixZyjlP7ElxtP8SW33+7jOAsDLrADic5Qq0caFpggNhOAryY3NGQg1FSxUQ=="
+}
