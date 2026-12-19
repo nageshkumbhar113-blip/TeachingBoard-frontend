@@ -11,7 +11,7 @@ const JOBS_ADMIN = (() => {
   const $ = id => document.getElementById(id);
   const _esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const ST = [['new', '🆕 नवीन'], ['talked', '📞 बोललो'], ['interview', '🗓️ Interview'], ['selected', '✅ निवड'], ['no', '❌ नाही']];
-  const ROLE = { calling: '📞 Calling', field: '🏫 Field' };
+  const ROLE = { calling: '📞 Calling', field: '🏫 Marketing Executive' };
   let _list = [], _f = { st: '', role: '', q: '' }, _ready = false;
   const fmt = d => d ? new Date(d).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '';
 
@@ -56,7 +56,7 @@ const JOBS_ADMIN = (() => {
         <div class="row">
           <button type="button" class="btn btn-primary" data-cv>📄 Resume</button>
           <a class="btn btn-secondary" href="tel:+91${_esc(a.mobile)}">📞 Call</a>
-          <a class="btn btn-secondary" href="https://wa.me/91${_esc(a.mobile)}?text=${encodeURIComponent(`नमस्कार ${a.name}, NKs EduOrbit मधून. तुमचा ${a.role === 'field' ? 'Field (शाळा भेट)' : 'Calling'} च्या कामाचा अर्ज मिळाला आहे.`)}" target="_blank" rel="noopener">💬 WhatsApp</a>
+          <a class="btn btn-secondary" href="https://wa.me/91${_esc(a.mobile)}?text=${encodeURIComponent(`नमस्कार ${a.name}, NKs EduOrbit मधून. तुमचा ${a.role === 'field' ? 'Marketing Executive' : 'Calling'} च्या कामाचा अर्ज मिळाला आहे.`)}" target="_blank" rel="noopener">💬 WhatsApp</a>
         </div>
         <div class="row">${ST.map(([k, t]) => `<button type="button" class="btn btn-secondary stb" data-st="${k}" aria-pressed="${a.status === k}">${t}</button>`).join('')}</div>
         <textarea class="admin-input" data-note placeholder="तुमची टीप (उदा. बोलणं चांगलं, सोमवारी interview)">${_esc(a.note)}</textarea>
@@ -82,9 +82,10 @@ const JOBS_ADMIN = (() => {
       <style>body{font:15px/1.6 system-ui,"Noto Sans Devanagari",sans-serif;color:#1d1640;max-width:720px;margin:24px auto;padding:0 16px}h1{margin:0}p.s{margin:2px 0 16px;color:#625b86}
       h2{font-size:1rem;margin:18px 0 6px;border-bottom:2px solid #6d3cf0;padding-bottom:3px}table{width:100%;border-collapse:collapse}th,td{text-align:left;vertical-align:top;padding:5px 8px;border-bottom:1px solid #e6e1f7}th{width:38%;color:#625b86;font-weight:600}</style></head><body>
       <h1>${_esc(a.name)}</h1><p class="s">${ROLE[a.role] || a.role} · 📱 ${_esc(a.mobile)} · अर्ज: ${fmt(a.at)}</p>
-      <h2>वैयक्तिक माहिती</h2><table>${['गाव', 'तालुका / जिल्हा', 'वय', 'शिक्षण', 'भाषा', 'Two-wheeler + licence'].map(k => row(k, _ans(a.answers[k]))).join('')}</table>
+      <h2>वैयक्तिक माहिती</h2><table>${['गाव', 'तालुका / जिल्हा', 'वय', 'शिक्षण', 'भाषा', 'Two-wheeler + licence', 'फिरू शकतील ते तालुके', 'शाळांशी ओळख'].map(k => row(k, _ans(a.answers[k]))).join('')}</table>
       <h2>कामाची तयारी</h2><table>${['शांत जागा / phone / net', 'रोज तास', 'वेळ', 'कधीपासून', 'App वापरलं', '₹20,000 target'].map(k => row(k, _ans(a.answers[k]))).join('')}</table>
-      ${a.role === 'field' ? '' : `<h2>अनुभव</h2><p>${_esc(_ans(a.answers['अनुभव']) || '—')}</p>
+      <h2>अनुभव</h2><p>${_esc(_ans(a.answers['अनुभव']) || '—')}</p>
+      ${a.role === 'field' ? '' : `
       <h2>"फी जास्त आहे" — उमेदवाराचं उत्तर</h2><p>${_esc(_ans(a.answers['"फी जास्त आहे" — उत्तर']) || '—')}</p>`}
       ${a.note ? `<h2>आमची टीप</h2><p>${_esc(a.note)}</p>` : ''}</body></html>`;
     window.open(URL.createObjectURL(new Blob([html], { type: 'text/html' })), '_blank');

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>घरून Calling चं काम · NKs EduOrbit</title>
-<meta name="description" content="NKs EduOrbit मध्ये घरून Calling चं काम: ₹5,000 base + target वर 20% incentive. आधी कामाची पूर्ण माहिती वाचा, मग Register करा.">
+<title>नोकरी: Calling आणि Marketing Executive · NKs EduOrbit</title>
+<meta name="description" content="NKs EduOrbit मध्ये नोकरी: घरून Calling (₹5,000 + incentive) आणि Marketing Executive (शाळांना भेट). आधी कामाची पूर्ण माहिती वाचा, मग Register करा.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#5b21d6">
 <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
@@ -39,6 +39,14 @@ td.n{text-align:right;white-space:nowrap}
 .btn.alt{background:var(--card);color:var(--v);border:2px solid var(--v)}
 .btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--p);outline-offset:2px}
 .big{display:block;width:100%;font-size:1.12rem;padding:16px;margin-top:26px}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.pk{font:inherit;text-align:left;cursor:pointer;border:2px solid rgba(255,255,255,.45);border-radius:16px;padding:12px 14px;background:rgba(255,255,255,.1);color:#fff;display:flex;flex-direction:column;gap:2px;min-width:0}
+.pk b{font-size:1.05rem}.pk span{font-size:.85rem;opacity:.9}
+.pk[aria-selected=true]{background:#fff;color:#5b21d6;border-color:#fff}
+.rolehead{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:4px 16px 10px;margin-top:30px}
+.rolehead .chip{background:rgba(109,60,240,.1);color:var(--v)}
+.warnc{background:var(--warnbg);border-color:transparent;margin-top:14px}
+@media (max-width:420px){.pick{grid-template-columns:1fr}}
 form{display:flex;flex-direction:column;gap:14px}
 label{font-weight:700;display:flex;flex-direction:column;gap:5px}
 .hint{font-weight:400;font-size:.88rem;color:var(--muted)}
@@ -59,9 +67,12 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-si
 <body>
 <header><div class="wrap">
   <div class="brand"><img src="/icons/icon-72.png" alt="" width="30" height="30">NKs EduOrbit</div>
-  <h1>📞 घरून Calling चं काम</h1>
-  <p class="sub">शाळकरी मुलांच्या पालकांना फोनवर आमच्या courses ची माहिती द्या, आणि घरबसल्या कमाई करा.</p>
-  <div class="chips"><span class="chip">🏠 घरून काम</span><span class="chip">💰 ₹5,000 + incentive</span><span class="chip">⏰ रोज 4–6 तास</span><span class="chip">🎓 प्रशिक्षण आम्ही देतो</span><a class="chip" href="#field" style="color:#fff">🏫 Field चं काम →</a></div>
+  <h1>👔 NKs EduOrbit मध्ये नोकरी</h1>
+  <p class="sub">दोन प्रकारची कामं आहेत. तुम्हाला हवं ते निवडा, त्याची पूर्ण माहिती वाचा, आणि मगच Register करा.</p>
+  <div class="pick" role="tablist" aria-label="कोणतं काम">
+    <button type="button" class="pk" role="tab" data-pick="calling" aria-selected="true"><b>📞 Calling</b><span>घरून काम · ₹5,000 + incentive</span></button>
+    <button type="button" class="pk" role="tab" data-pick="marketing" aria-selected="false"><b>🏫 Marketing Executive</b><span>शाळांना भेट · लवकरच</span></button>
+  </div>
 </div></header>
 
 <main class="wrap" id="info">
@@ -105,7 +116,7 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-si
 </table></div>
 
 <h2>⭐ Course मध्ये मुलांना काय मिळतं?</h2>
-<p>हेच मुद्दे तुम्ही पालकांना सांगणार आहात.</p>
+<p>हेच मुद्दे तुम्ही पालक, शिक्षक आणि मुख्याध्यापकांना सांगणार आहात.</p>
 <ol>
   <li><b>धडेवार tests:</b> पाठ्यपुस्तकाच्या क्रमाने प्रत्येक धड्यावर tests, सोप्या प्रश्नांपासून परीक्षेच्या पातळीपर्यंत.</li>
   <li><b>प्रत्येक प्रश्नाची उकल:</b> पायरी-पायरीने हिशोब, सोपी युक्ती, मुलं कुठे चुकतात तो सापळा, आणि गरज तिथे आकृती.</li>
@@ -115,6 +126,11 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-si
   <li><b>Internet शिवायही अभ्यास:</b> एकदा उघडलेलं offline चालतं.</li>
   <li><b>आधी मोफत demo test:</b> पालक आधी मुलाची test घेऊन बघतात, आणि मग ठरवतात.</li>
 </ol>
+
+<section class="role" data-role="calling" id="calling">
+<div class="rolehead"><h2>📞 Calling: घरून काम</h2>
+  <div class="chips"><span class="chip">🏠 घरून काम</span><span class="chip">💰 ₹5,000 + incentive</span><span class="chip">⏰ रोज 4–6 तास</span><span class="chip">🎓 प्रशिक्षण आम्ही देतो</span></div>
+  <p>शाळकरी मुलांच्या पालकांना फोनवर आमच्या courses ची माहिती द्या, आणि घरबसल्या कमाई करा.</p></div>
 
 <h2>📞 तुमचं रोजचं काम</h2>
 <ol>
@@ -178,28 +194,85 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-si
   <li>तुम्ही target ठेवून काम करू शकत असाल, आणि जास्त काम केलं तर जास्त कमाई हवी असेल</li>
 </ul></div>
 
-<button type="button" class="btn big" id="open">✅ मला हे काम करायचं आहे — Register करा</button>
-<p class="yes" style="margin-top:12px">🔒 <b>ही भरती पूर्णपणे मोफत आहे.</b> Register, प्रशिक्षण किंवा नोकरीसाठी आम्ही कधीही, कोणतेही पैसे मागत नाही. कोणी पैसे मागितले तर तो फसवणुकीचा प्रयत्न समजा.</p>
+<button type="button" class="btn big" id="open">✅ मला Calling चं काम करायचं आहे — Register करा</button>
+</section>
 
-<h2 id="field">🏫 Field चं काम (शाळांना भेट)</h2>
-<div class="card">
-  <p><b>⏳ ही जागा अजून open नाही.</b> पुढे आपल्या भागातल्या शाळांना भेट देऊन मुख्याध्यापक आणि शिक्षकांना app दाखवण्याचं काम सुरू होईल.</p>
-  <p>हे काम हवं असेल तर आत्ता नाव नोंदवा. जागा open झाली की आम्ही तुम्हाला call करू.</p>
-  <button type="button" class="btn alt" id="openField">📝 Field कामासाठी नाव नोंदवा</button>
-</div>
+<section class="role" data-role="marketing" id="marketing" hidden>
+<div class="rolehead"><h2>🏫 Marketing Executive: शाळांना भेट</h2>
+  <div class="chips"><span class="chip">🏍️ आपल्या तालुक्यात फिरणं</span><span class="chip">🏫 शाळा आणि शिक्षक</span><span class="chip">🎓 प्रशिक्षण आम्ही देतो</span><span class="chip">⏳ जागा लवकरच</span></div>
+  <p>आपल्या भागातल्या शाळांना भेट देऊन मुख्याध्यापक आणि शिक्षकांना NKs EduOrbit app दाखवा, आणि शाळा आमच्याशी जोडा.</p></div>
+
+<div class="card warnc"><b>⏳ ही जागा अजून open नाही.</b> हे काम हवं असेल तर खालची माहिती वाचून आत्ता नाव नोंदवा. जागा open झाली की आम्ही तुम्हाला call करू.</div>
+
+<h2>🏫 तुमचं रोजचं काम</h2>
+<ol>
+  <li>तुमच्या तालुक्यातल्या शाळांची यादी Team app मध्ये असेल. रोज ठरलेल्या 4–5 शाळांना भेट द्या.</li>
+  <li>मुख्याध्यापक आणि 4थी, 5वी, 7वी च्या शिक्षकांना भेटा. Phone वर किंवा वर्गात app दाखवा: धडेवार tests, उकल, महा-Test आणि शिक्षकांसाठीचा भाग.</li>
+  <li>शाळेत मुलांची मोफत demo test ठरवा. त्याचे result शिक्षकांना आणि पालकांना दिसतात.</li>
+  <li>शिक्षकांना आमच्या शिक्षक भागाची माहिती द्या, आणि ज्यांना हवं त्यांचं account उघडून द्या.</li>
+  <li>शाळेतल्या पालक सभेत किंवा शाळा सुटताना पालकांना app ची माहिती द्या.</li>
+  <li>प्रत्येक भेटीनंतर Team app मध्ये नोंद करा: कोणाला भेटलात, काय ठरलं, आणि पुढची भेट कधी.</li>
+  <li>आधी भेट दिलेल्या शाळांना पुन्हा भेटा (follow-up), आणि शिक्षकांच्या शंकांची उत्तरं द्या.</li>
+</ol>
+
+<h2>✅ काय लागेल?</h2>
+<ul>
+  <li>Two-wheeler आणि driving licence</li>
+  <li>Android smartphone आणि internet</li>
+  <li>आपल्या तालुक्याची आणि शाळांची चांगली माहिती</li>
+  <li>मुख्याध्यापक आणि शिक्षकांशी आत्मविश्वासाने बोलता येणं, आणि नीटनेटका पेहराव</li>
+  <li>आठवड्यातून किमान 5 दिवस, शाळेच्या वेळेत फिरता येणं</li>
+  <li>शिक्षण किंवा sales चा अनुभव असेल तर उत्तम, नसेल तरी चालेल</li>
+</ul>
+
+<h2>🎓 प्रशिक्षण</h2>
+<ul>
+  <li>App आणि सगळ्या courses ची पूर्ण माहिती</li>
+  <li>मुख्याध्यापक आणि शिक्षकांशी कसं बोलायचं, आणि 10 मिनिटांत app कसं दाखवायचं</li>
+  <li>शाळेत demo test कशी घ्यायची</li>
+  <li>Team app मध्ये भेटींची नोंद कशी करायची</li>
+</ul>
+
+<h2>💰 पगार</h2>
+<p>पगार आणि incentive ची पूर्ण माहिती जागा open झाल्यावर, call वर सांगू.</p>
+
+<h2>⚠️ हे काम तुमच्यासाठी नाही, जर…</h2>
+<div class="no"><ul>
+  <li>Two-wheeler किंवा licence नसेल</li>
+  <li>रोज बाहेर फिरायला जमत नसेल</li>
+  <li>अनोळखी शाळांमध्ये जाऊन बोलायला संकोच वाटत असेल</li>
+</ul></div>
+
+<h2>✅ हे काम तुम्हाला जमेल, जर…</h2>
+<div class="yes"><ul>
+  <li>तुम्हाला लोकांना भेटायला आणि बोलायला आवडत असेल</li>
+  <li>तुमच्या भागातल्या शाळा आणि शिक्षकांशी ओळख असेल</li>
+  <li>गावातल्या मुलांच्या शिक्षणासाठी काहीतरी करायची इच्छा असेल</li>
+</ul></div>
+
+<button type="button" class="btn big" id="openField">📝 Marketing Executive साठी नाव नोंदवा</button>
+</section>
+
+<p class="yes" style="margin-top:14px">🔒 <b>ही भरती पूर्णपणे मोफत आहे.</b> Register, प्रशिक्षण किंवा नोकरीसाठी आम्ही कधीही, कोणतेही पैसे मागत नाही. कोणी पैसे मागितले तर तो फसवणुकीचा प्रयत्न समजा.</p>
 </main>
 
 <main class="wrap" id="fieldReg" hidden>
-<h2>📝 Field चं काम: नाव नोंदणी</h2>
-<p class="hint">जागा open झाली की आम्ही याच नंबरवर call करू. तुमची माहिती फक्त या भरतीसाठी वापरली जाईल.</p>
+<h2>📝 Marketing Executive: नाव नोंदणी</h2>
+<p class="hint">जागा open झाली की आम्ही याच नंबरवर call करू. तुमची माहिती फक्त या भरतीसाठी वापरली जाईल. कोणतीही फी नाही.</p>
 <form id="ff" novalidate>
   <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
   <label>पूर्ण नाव <input id="fName" maxlength="80" autocomplete="name"></label>
   <label>WhatsApp नंबर <input id="fMobile" inputmode="numeric" maxlength="13" autocomplete="tel"></label>
+  <label>गाव / शहर <input id="fVillage" maxlength="60"></label>
   <label>तालुका आणि जिल्हा <input id="fDistrict" maxlength="80" placeholder="उदा. करवीर, कोल्हापूर"></label>
+  <label>वय <input id="fAge" inputmode="numeric" maxlength="2"></label>
   <label>शिक्षण <input id="fEdu" maxlength="80" placeholder="उदा. 12वी, B.A., D.Ed"></label>
   <fieldset><legend>Two-wheeler आणि licence आहे का?</legend><div class="opts">
     <label><input type="radio" name="bike" value="हो"> हो</label><label><input type="radio" name="bike" value="नाही"> नाही</label></div></fieldset>
+  <label>कोणत्या तालुक्यांत फिरू शकता? <input id="fArea" maxlength="160" placeholder="उदा. करवीर, पन्हाळा, हातकणंगले"></label>
+  <label>शिक्षण क्षेत्रात किंवा sales चा अनुभव <span class="hint">किती वर्षं, कुठे? नसेल तर "नाही" लिहा</span><textarea id="fExp" maxlength="400"></textarea></label>
+  <fieldset><legend>तुमच्या भागातल्या शाळांशी ओळख आहे का?</legend><div class="opts">
+    <label><input type="radio" name="schools" value="खूप शाळांशी"> खूप शाळांशी</label><label><input type="radio" name="schools" value="काही शाळांशी"> काही शाळांशी</label><label><input type="radio" name="schools" value="नाही"> नाही</label></div></fieldset>
   <p class="err" id="fErr" role="alert"></p>
   <button type="submit" class="btn big" id="fSend">📨 नाव नोंदवा</button>
 </form>
@@ -251,6 +324,15 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-si
 
   $('openField').addEventListener('click', function () { $('info').hidden = true; $('fieldReg').hidden = false; window.scrollTo(0, 0); $('fName').focus(); });
 
+  // the two jobs: the picker at the top shows one job's details (owner 2026-12-19); #marketing opens the second
+  var pick = function (role, jump) {
+    [].forEach.call(document.querySelectorAll('.pk'), function (b) { b.setAttribute('aria-selected', String(b.dataset.pick === role)); });
+    [].forEach.call(document.querySelectorAll('.role'), function (s) { s.hidden = s.dataset.role !== role; });
+    if (jump) document.getElementById(role).scrollIntoView({ behavior: 'smooth' });
+  };
+  [].forEach.call(document.querySelectorAll('.pk'), function (b) { b.addEventListener('click', function () { pick(b.dataset.pick, true); }); });
+  if (/^#(marketing|field)$/.test(location.hash)) pick('marketing', false);
+
   // one sender for both forms (answers are text only — owner 2026-12-19: no voice, no resume file)
   var send = function (body, btn, label, err, done) {
     btn.disabled = true; btn.textContent = '⏳ पाठवत आहे…';
@@ -267,8 +349,9 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-si
     if (!/^[6-9]\d{9}$/.test(mobile)) { err.textContent = '10 अंकी WhatsApp नंबर लिहा'; return $('fMobile').focus(); }
     if (!$('fDistrict').value.trim()) { err.textContent = 'तालुका आणि जिल्हा लिहा'; return $('fDistrict').focus(); }
     send({ role: 'field', name: name, mobile: mobile, website: $('ff').querySelector('.hp').value,
-      answers: { 'तालुका / जिल्हा': $('fDistrict').value, 'शिक्षण': $('fEdu').value, 'Two-wheeler + licence': bike ? bike.value : '' } },
-      $('fSend'), '📨 नाव नोंदवा', err, 'तुमचं नाव नोंदवलं आहे. Field ची जागा open झाली की आम्ही याच नंबरवर call करू.');
+      answers: { 'गाव': $('fVillage').value, 'तालुका / जिल्हा': $('fDistrict').value, 'वय': $('fAge').value, 'शिक्षण': $('fEdu').value, 'Two-wheeler + licence': bike ? bike.value : '',
+        'फिरू शकतील ते तालुके': $('fArea').value, 'अनुभव': $('fExp').value, 'शाळांशी ओळख': (document.querySelector('[name="schools"]:checked') || {}).value || '' } },
+      $('fSend'), '📨 नाव नोंदवा', err, 'तुमचं नाव नोंदवलं आहे. Marketing Executive ची जागा open झाली की आम्ही याच नंबरवर call करू.');
   });
 
   // "इतर" → a box to write it (owner 2026-12-19); no resume file — Admin makes the resume from these answers
