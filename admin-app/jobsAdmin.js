@@ -2,8 +2,8 @@
    jobsAdmin.js — Admin › 👔 भरती
    Global: JOBS_ADMIN
 
-   Applications from nkseduorbit.in/job (newspaper ad, owner 2026-12-19): the Register answers, the 30-second
-   voice and the resume (private files — opened through a link made for the admin only), status
+   Applications from nkseduorbit.in/job (newspaper ad, owner 2026-12-19): the Register answers (text only, in
+   Atlas), a 📄 Resume page made from them, 🏫 Field names (no post open yet — call when it opens), status
    🆕 नवीन → 📞 बोललो → 🗓️ Interview → ✅ निवड / ❌ नाही ("नाही" is deleted by itself after 180 days), a note,
    📞 Call / 💬 WhatsApp, and the list as a CSV for Excel.
 ════════════════════════════════════════ */
@@ -33,7 +33,7 @@ const JOBS_ADMIN = (() => {
         .job.new{border-left:5px solid #ff4d8d}.job h3{margin:0;font-size:1.05rem}.job .meta{font-size:.85rem;opacity:.75}
         .job dl{display:grid;grid-template-columns:minmax(110px,max-content) 1fr;gap:3px 12px;margin:8px 0;font-size:.92rem}.job dt{opacity:.7}.job dd{margin:0;min-width:0;overflow-wrap:anywhere}
         .job .row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px}.job .row .btn{padding:6px 10px;font-size:.88rem}
-        .job .stb[aria-pressed=true]{outline:2px solid #6d3cf0}.job textarea{width:100%;min-height:52px;margin-top:8px}.job audio{width:100%;margin-top:8px}
+        .job .stb[aria-pressed=true]{outline:2px solid #6d3cf0}.job textarea{width:100%;min-height:52px;margin-top:8px}
       </style>`;
     $('jobs-reload').onclick = _load; $('jobs-csv').onclick = _csv;
     $('jobs-st').onchange = e => { _f.st = e.target.value; _paint(); };
@@ -54,30 +54,19 @@ const JOBS_ADMIN = (() => {
         <h3>${_esc(a.name)} <span class="meta">· ${ROLE[a.role] || a.role} · ${_esc(a.mobile)} · ${fmt(a.at)}</span></h3>
         <dl>${Object.entries(a.answers).filter(([, v]) => _ans(v)).map(([k, v]) => `<dt>${_esc(k)}</dt><dd>${_esc(_ans(v))}</dd>`).join('')}</dl>
         <div class="row">
-          ${a.files.some(f => f.kind === 'voice') ? '<button type="button" class="btn btn-primary" data-file="voice">▶ आवाज ऐका</button>' : ''}
-          <button type="button" class="btn btn-secondary" data-cv>📄 Resume</button>
+          <button type="button" class="btn btn-primary" data-cv>📄 Resume</button>
           <a class="btn btn-secondary" href="tel:+91${_esc(a.mobile)}">📞 Call</a>
-          <a class="btn btn-secondary" href="https://wa.me/91${_esc(a.mobile)}?text=${encodeURIComponent(`नमस्कार ${a.name}, NKs EduOrbit मधून. तुमचा Calling च्या कामाचा अर्ज मिळाला आहे.`)}" target="_blank" rel="noopener">💬 WhatsApp</a>
+          <a class="btn btn-secondary" href="https://wa.me/91${_esc(a.mobile)}?text=${encodeURIComponent(`नमस्कार ${a.name}, NKs EduOrbit मधून. तुमचा ${a.role === 'field' ? 'Field (शाळा भेट)' : 'Calling'} च्या कामाचा अर्ज मिळाला आहे.`)}" target="_blank" rel="noopener">💬 WhatsApp</a>
         </div>
         <div class="row">${ST.map(([k, t]) => `<button type="button" class="btn btn-secondary stb" data-st="${k}" aria-pressed="${a.status === k}">${t}</button>`).join('')}</div>
-        <textarea class="admin-input" data-note placeholder="तुमची टीप (उदा. आवाज चांगला, सोमवारी interview)">${_esc(a.note)}</textarea>
+        <textarea class="admin-input" data-note placeholder="तुमची टीप (उदा. बोलणं चांगलं, सोमवारी interview)">${_esc(a.note)}</textarea>
       </article>`).join('') : '<p class="import-hint">अजून अर्ज नाहीत.</p>';
   }
 
   async function _click(ev) {
     const card = ev.target.closest('.job'); if (!card) return; const id = card.dataset.id, a = _list.find(x => x.id === id);
-    const fb = ev.target.closest('[data-file]'), sb = ev.target.closest('[data-st]');
+    const sb = ev.target.closest('[data-st]');
     if (ev.target.closest('[data-cv]') && a) return _cv(a);
-    if (fb) {
-      fb.disabled = true;
-      try {
-        const r = await API.jobsFile(id, fb.dataset.file); const url = r.url;
-        if (fb.dataset.file === 'voice') { let au = card.querySelector('audio'); if (!au) { au = document.createElement('audio'); au.controls = true; card.querySelector('.row').after(au); } au.src = url; au.play().catch(() => {}); }
-        else if (url.startsWith('data:')) { const b = await (await fetch(url)).blob(); window.open(URL.createObjectURL(b), '_blank'); }
-        else window.open(url, '_blank', 'noopener');
-      } catch (e) { alertBox(e?.message || 'file उघडली नाही'); }
-      fb.disabled = false;
-    }
     if (sb && a && a.status !== sb.dataset.st) { try { Object.assign(a, (await API.jobsUpdate(id, { status: sb.dataset.st })).data); _paint(); } catch (e) { alertBox(e?.message || 'Save झालं नाही'); } }
   }
   async function _change(ev) {
@@ -93,10 +82,10 @@ const JOBS_ADMIN = (() => {
       <style>body{font:15px/1.6 system-ui,"Noto Sans Devanagari",sans-serif;color:#1d1640;max-width:720px;margin:24px auto;padding:0 16px}h1{margin:0}p.s{margin:2px 0 16px;color:#625b86}
       h2{font-size:1rem;margin:18px 0 6px;border-bottom:2px solid #6d3cf0;padding-bottom:3px}table{width:100%;border-collapse:collapse}th,td{text-align:left;vertical-align:top;padding:5px 8px;border-bottom:1px solid #e6e1f7}th{width:38%;color:#625b86;font-weight:600}</style></head><body>
       <h1>${_esc(a.name)}</h1><p class="s">${ROLE[a.role] || a.role} · 📱 ${_esc(a.mobile)} · अर्ज: ${fmt(a.at)}</p>
-      <h2>वैयक्तिक माहिती</h2><table>${['गाव', 'तालुका / जिल्हा', 'वय', 'शिक्षण', 'भाषा'].map(k => row(k, _ans(a.answers[k]))).join('')}</table>
+      <h2>वैयक्तिक माहिती</h2><table>${['गाव', 'तालुका / जिल्हा', 'वय', 'शिक्षण', 'भाषा', 'Two-wheeler + licence'].map(k => row(k, _ans(a.answers[k]))).join('')}</table>
       <h2>कामाची तयारी</h2><table>${['शांत जागा / phone / net', 'रोज तास', 'वेळ', 'कधीपासून', 'App वापरलं', '₹20,000 target'].map(k => row(k, _ans(a.answers[k]))).join('')}</table>
-      <h2>अनुभव</h2><p>${_esc(_ans(a.answers['अनुभव']) || '—')}</p>
-      <h2>"फी जास्त आहे" — उमेदवाराचं उत्तर</h2><p>${_esc(_ans(a.answers['"फी जास्त आहे" — उत्तर']) || '—')}</p>
+      ${a.role === 'field' ? '' : `<h2>अनुभव</h2><p>${_esc(_ans(a.answers['अनुभव']) || '—')}</p>
+      <h2>"फी जास्त आहे" — उमेदवाराचं उत्तर</h2><p>${_esc(_ans(a.answers['"फी जास्त आहे" — उत्तर']) || '—')}</p>`}
       ${a.note ? `<h2>आमची टीप</h2><p>${_esc(a.note)}</p>` : ''}</body></html>`;
     window.open(URL.createObjectURL(new Blob([html], { type: 'text/html' })), '_blank');
   }

@@ -8,7 +8,7 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#5b21d6">
 <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
-<!-- 👔 Hiring page from the newspaper ad (owner 2026-12-19): first the work in full, then Register (questions + 30-second voice; no resume file — Admin builds it from the answers)
+<!-- 👔 Hiring page from the newspaper ad (owner 2026-12-19): first the work in full, then Register (text answers only; no voice, no resume file — Admin builds it from the answers)
      → POST /api/jobs/apply → Admin › 👔 भरती. No voice-over on this page (owner). -->
 <style>
 :root{--ink:#1d1640;--muted:#625b86;--line:#e6e1f7;--bg:#f7f5ff;--card:#fff;--v:#6d3cf0;--p:#ff4d8d;--ok:#15803d;--okbg:#ecfdf3;--warn:#b45309;--warnbg:#fff7e6;--bad:#b91c1c;--badbg:#fef2f2;--gold:#fff3c4}
@@ -49,10 +49,6 @@ legend{font-weight:700;padding:0 6px}
 .opts{display:flex;flex-wrap:wrap;gap:8px}
 .opts label{flex-direction:row;align-items:center;gap:7px;font-weight:600;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:7px 12px;cursor:pointer}
 .opts input{width:auto;margin:0}
-.rec{display:flex;flex-direction:column;gap:10px;background:var(--bg);border-radius:14px;padding:12px}
-.rec .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.timer{font-weight:800;font-variant-numeric:tabular-nums;color:var(--p)}
-audio{width:100%}
 .err{color:var(--bad);font-weight:700;min-height:1.2em}
 .done{background:var(--okbg);border-radius:16px;padding:18px;text-align:center}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
@@ -65,7 +61,7 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-si
   <div class="brand"><img src="/icons/icon-72.png" alt="" width="30" height="30">NKs EduOrbit</div>
   <h1>📞 घरून Calling चं काम</h1>
   <p class="sub">शाळकरी मुलांच्या पालकांना फोनवर आमच्या courses ची माहिती द्या, आणि घरबसल्या कमाई करा.</p>
-  <div class="chips"><span class="chip">🏠 घरून काम</span><span class="chip">💰 ₹5,000 + incentive</span><span class="chip">⏰ रोज 4–6 तास</span><span class="chip">🎓 प्रशिक्षण आम्ही देतो</span></div>
+  <div class="chips"><span class="chip">🏠 घरून काम</span><span class="chip">💰 ₹5,000 + incentive</span><span class="chip">⏰ रोज 4–6 तास</span><span class="chip">🎓 प्रशिक्षण आम्ही देतो</span><a class="chip" href="#field" style="color:#fff">🏫 Field चं काम →</a></div>
 </div></header>
 
 <main class="wrap" id="info">
@@ -150,9 +146,11 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-si
 
 <h2>💰 पगार</h2>
 <ul>
-  <li><b>Base:</b> ₹5,000 दरमहा</li>
+  <li><b>Base:</b> ₹5,000 दरमहा. महिन्यात किमान 22 दिवस काम, आणि रोज किमान 60 calls (Team app मध्ये आपोआप नोंद होते).</li>
   <li><b>Target:</b> दरमहा ₹20,000 ची course sale</li>
-  <li><b>Incentive:</b> ₹20,000 च्या वरच्या sale वर <b>20%</b>, ₹50,000 पर्यंत</li>
+  <li><b>Incentive:</b> ₹20,000 ते ₹50,000 मधल्या sale वर <b>20%</b>, आणि ₹50,000 च्या वरच्या sale वर <b>25%</b>. वरची मर्यादा नाही.</li>
+  <li><b>पहिला महिना प्रशिक्षणाचा:</b> target नाही, पूर्ण base मिळतो.</li>
+  <li>Incentive फक्त तुमच्या link / code ने झालेल्या payment वर, आणि refund चा काळ संपल्यावर मोजला जातो.</li>
 </ul>
 <div class="tablebox"><table>
   <thead><tr><th>तुमची महिन्याची sale</th><th>Base</th><th>Incentive</th><th>एकूण कमाई</th></tr></thead>
@@ -161,6 +159,7 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-si
     <tr><td class="n">₹30,000</td><td class="n">₹5,000</td><td class="n">₹2,000</td><td class="n"><b>₹7,000</b></td></tr>
     <tr><td class="n">₹40,000</td><td class="n">₹5,000</td><td class="n">₹4,000</td><td class="n"><b>₹9,000</b></td></tr>
     <tr><td class="n">₹50,000</td><td class="n">₹5,000</td><td class="n">₹6,000</td><td class="n"><b>₹11,000</b></td></tr>
+    <tr><td class="n">₹70,000</td><td class="n">₹5,000</td><td class="n">₹6,000 + ₹5,000</td><td class="n"><b>₹16,000</b></td></tr>
   </tbody>
 </table></div>
 
@@ -180,6 +179,29 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-si
 </ul></div>
 
 <button type="button" class="btn big" id="open">✅ मला हे काम करायचं आहे — Register करा</button>
+
+<h2 id="field">🏫 Field चं काम (शाळांना भेट)</h2>
+<div class="card">
+  <p><b>⏳ ही जागा अजून open नाही.</b> पुढे आपल्या भागातल्या शाळांना भेट देऊन मुख्याध्यापक आणि शिक्षकांना app दाखवण्याचं काम सुरू होईल.</p>
+  <p>हे काम हवं असेल तर आत्ता नाव नोंदवा. जागा open झाली की आम्ही तुम्हाला call करू.</p>
+  <button type="button" class="btn alt" id="openField">📝 Field कामासाठी नाव नोंदवा</button>
+</div>
+</main>
+
+<main class="wrap" id="fieldReg" hidden>
+<h2>📝 Field चं काम: नाव नोंदणी</h2>
+<p class="hint">जागा open झाली की आम्ही याच नंबरवर call करू. तुमची माहिती फक्त या भरतीसाठी वापरली जाईल.</p>
+<form id="ff" novalidate>
+  <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <label>पूर्ण नाव <input id="fName" maxlength="80" autocomplete="name"></label>
+  <label>WhatsApp नंबर <input id="fMobile" inputmode="numeric" maxlength="13" autocomplete="tel"></label>
+  <label>तालुका आणि जिल्हा <input id="fDistrict" maxlength="80" placeholder="उदा. करवीर, कोल्हापूर"></label>
+  <label>शिक्षण <input id="fEdu" maxlength="80" placeholder="उदा. 12वी, B.A., D.Ed"></label>
+  <fieldset><legend>Two-wheeler आणि licence आहे का?</legend><div class="opts">
+    <label><input type="radio" name="bike" value="हो"> हो</label><label><input type="radio" name="bike" value="नाही"> नाही</label></div></fieldset>
+  <p class="err" id="fErr" role="alert"></p>
+  <button type="submit" class="btn big" id="fSend">📨 नाव नोंदवा</button>
+</form>
 </main>
 
 <main class="wrap" id="reg" hidden>
@@ -208,20 +230,13 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-si
     <label><input type="radio" name="target" value="जमेल"> जमेल</label><label><input type="radio" name="target" value="प्रयत्न करीन"> प्रयत्न करीन</label><label><input type="radio" name="target" value="कठीण वाटतं"> कठीण वाटतं</label></div></fieldset>
   <label>App download करून वापरून पाहिलं का? <select id="tried" name="tried"><option value="">— निवडा —</option><option>हो, वापरून पाहिलं</option><option>अजून नाही</option></select></label>
   <label>कधीपासून सुरू करू शकता? <select id="from" name="from"><option value="">— निवडा —</option><option>लगेच</option><option>1 आठवड्यात</option><option>15 दिवसांत</option><option>1 महिन्यात</option></select></label>
-
-  <div class="rec" id="rec">
-    <b>🎙️ 30 सेकंद स्वतःबद्दल बोला <span class="hint">(आवश्यक)</span></b>
-    <span class="hint">नाव, गाव, शिक्षण, आणि हे काम का करायचं आहे, ते सांगा. Calling च्या कामात तुमचा आवाज आणि बोलण्याची पद्धत महत्त्वाची आहे.</span>
-    <div class="row"><button type="button" class="btn" id="recBtn">🎙️ Record सुरू करा</button><span class="timer" id="timer" aria-live="polite"></span></div>
-    <audio id="play" controls hidden></audio>
-  </div>
   <p class="err" id="err" role="alert"></p>
   <button type="submit" class="btn big" id="send">📨 अर्ज पाठवा</button>
 </form>
 </main>
 
 <main class="wrap" id="thanks" hidden>
-  <div class="done"><h2>✅ अर्ज मिळाला, धन्यवाद!</h2><p>आम्ही तुमची माहिती आणि आवाज ऐकू. निवड झाल्यास 7 दिवसांत WhatsApp किंवा call वर संपर्क करू.</p>
+  <div class="done"><h2>✅ अर्ज मिळाला, धन्यवाद!</h2><p id="thanksText">आम्ही तुमची माहिती वाचू. निवड झाल्यास 7 दिवसांत WhatsApp किंवा call वर संपर्क करू.</p>
   <p>तोपर्यंत app वापरून पाहा 👇</p><a class="btn" href="https://play.google.com/store/apps/details?id=com.nkseduorbit.student&amp;referrer=utm_source%3Djob" rel="noopener">▶ App Download करा (Free)</a></div>
 </main>
 
@@ -233,26 +248,26 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-si
   var $ = function (id) { return document.getElementById(id); };
   $('open').addEventListener('click', function () { $('info').hidden = true; $('reg').hidden = false; window.scrollTo(0, 0); $('name').focus(); });
 
-  // 🎙️ the 30-second voice (MediaRecorder; Android Chrome → webm/opus, iPhone → mp4)
-  var voice = '', rec = null, chunks = [], tick = null;
-  var stop = function () { if (rec && rec.state === 'recording') rec.stop(); };
-  $('recBtn').addEventListener('click', function () {
-    if (rec && rec.state === 'recording') return stop();
-    if (!navigator.mediaDevices || !window.MediaRecorder) { $('err').textContent = 'या browser मध्ये record होत नाही — Chrome मध्ये ही link उघडा.'; return; }
-    navigator.mediaDevices.getUserMedia({ audio: true }).then(function (st) {
-      chunks = []; voice = ''; var t0 = Date.now();
-      try { rec = new MediaRecorder(st, { audioBitsPerSecond: 32000 }); } catch (e) { rec = new MediaRecorder(st); }
-      rec.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
-      rec.onstop = function () {
-        clearInterval(tick); st.getTracks().forEach(function (t) { t.stop(); });
-        var blob = new Blob(chunks, { type: (rec.mimeType || 'audio/webm').split(';')[0] });
-        $('play').src = URL.createObjectURL(blob); $('play').hidden = false;
-        var fr = new FileReader(); fr.onload = function () { voice = fr.result; }; fr.readAsDataURL(blob);
-        $('recBtn').textContent = '🔁 पुन्हा record करा'; $('timer').textContent = '✅ झालं — एकदा ऐकून बघा';
-      };
-      rec.start(); $('recBtn').textContent = '⏹ थांबवा'; $('err').textContent = '';
-      tick = setInterval(function () { var s = Math.floor((Date.now() - t0) / 1000); $('timer').textContent = '● ' + s + ' / 30 सेकंद'; if (s >= 30) stop(); }, 250);
-    }).catch(function () { $('err').textContent = 'Microphone ची परवानगी द्या (Allow), मग पुन्हा दाबा.'; });
+  $('openField').addEventListener('click', function () { $('info').hidden = true; $('fieldReg').hidden = false; window.scrollTo(0, 0); $('fName').focus(); });
+
+  // one sender for both forms (answers are text only — owner 2026-12-19: no voice, no resume file)
+  var send = function (body, btn, label, err, done) {
+    btn.disabled = true; btn.textContent = '⏳ पाठवत आहे…';
+    fetch(API + '/jobs/apply', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || !j.success) throw (j.message || j.error || 'अर्ज पोहोचला नाही — पुन्हा पाठवा'); }); })
+      .then(function () { $('reg').hidden = true; $('fieldReg').hidden = true; $('thanks').hidden = false; if (done) $('thanksText').textContent = done; window.scrollTo(0, 0); })
+      .catch(function (e) { err.textContent = typeof e === 'string' ? e : 'Internet तपासा आणि पुन्हा पाठवा'; btn.disabled = false; btn.textContent = label; });
+  };
+  var mob = function (id) { return $(id).value.replace(/\D/g, '').replace(/^91(?=\d{10}$)/, ''); };
+  $('ff').addEventListener('submit', function (ev) {
+    ev.preventDefault(); var err = $('fErr'); err.textContent = '';
+    var name = $('fName').value.trim(), mobile = mob('fMobile'), bike = document.querySelector('[name="bike"]:checked');
+    if (name.length < 2) { err.textContent = 'पूर्ण नाव लिहा'; return $('fName').focus(); }
+    if (!/^[6-9]\d{9}$/.test(mobile)) { err.textContent = '10 अंकी WhatsApp नंबर लिहा'; return $('fMobile').focus(); }
+    if (!$('fDistrict').value.trim()) { err.textContent = 'तालुका आणि जिल्हा लिहा'; return $('fDistrict').focus(); }
+    send({ role: 'field', name: name, mobile: mobile, website: $('ff').querySelector('.hp').value,
+      answers: { 'तालुका / जिल्हा': $('fDistrict').value, 'शिक्षण': $('fEdu').value, 'Two-wheeler + licence': bike ? bike.value : '' } },
+      $('fSend'), '📨 नाव नोंदवा', err, 'तुमचं नाव नोंदवलं आहे. Field ची जागा open झाली की आम्ही याच नंबरवर call करू.');
   });
 
   // "इतर" → a box to write it (owner 2026-12-19); no resume file — Admin makes the resume from these answers
@@ -262,21 +277,15 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-si
   var vals = function (n) { return [].map.call(document.querySelectorAll('[name="' + n + '"]:checked'), function (x) { return x.value; }); };
   $('f').addEventListener('submit', function (ev) {
     ev.preventDefault(); var err = $('err'); err.textContent = '';
-    var name = $('name').value.trim(), mobile = $('mobile').value.replace(/\D/g, '').replace(/^91(?=\d{10}$)/, '');
+    var name = $('name').value.trim(), mobile = mob('mobile');
     if (name.length < 2) { err.textContent = 'पूर्ण नाव लिहा'; return $('name').focus(); }
     if (!/^[6-9]\d{9}$/.test(mobile)) { err.textContent = '10 अंकी WhatsApp नंबर लिहा'; return $('mobile').focus(); }
     if (!val('setup') || !val('hours') || !val('target')) { err.textContent = 'सगळ्या प्रश्नांची उत्तरं निवडा'; return; }
     if ($('edu').value === 'इतर' && !$('eduOther').value.trim()) { err.textContent = 'कोणतं शिक्षण ते लिहा'; return $('eduOther').focus(); }
-    if (!voice) { err.textContent = '🎙️ 30 सेकंद स्वतःबद्दल बोलून record करा'; return $('recBtn').focus(); }
     var answers = { 'गाव': $('village').value, 'तालुका / जिल्हा': $('district').value, 'वय': $('age').value, 'शिक्षण': $('edu').value === 'इतर' ? 'इतर: ' + $('eduOther').value.trim() : $('edu').value,
       'शांत जागा / phone / net': val('setup'), 'रोज तास': val('hours'), 'वेळ': vals('time'), 'अनुभव': $('exp').value, 'भाषा': vals('lang'),
       '"फी जास्त आहे" — उत्तर': $('fee').value, '₹20,000 target': val('target'), 'App वापरलं': $('tried').value, 'कधीपासून': $('from').value };
-    $('send').disabled = true; $('send').textContent = '⏳ पाठवत आहे… (1 मिनिट लागू शकतो)';
-    fetch(API + '/jobs/apply', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ role: 'calling', name: name, mobile: mobile, answers: answers, voice: voice, website: document.querySelector('.hp').value }) })
-    .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || !j.success) throw (j.message || j.error || 'अर्ज पोहोचला नाही — पुन्हा पाठवा'); }); })
-      .then(function () { $('reg').hidden = true; $('thanks').hidden = false; window.scrollTo(0, 0); })
-      .catch(function (e) { err.textContent = typeof e === 'string' ? e : 'Internet तपासा आणि पुन्हा पाठवा'; $('send').disabled = false; $('send').textContent = '📨 अर्ज पाठवा'; });
+    send({ role: 'calling', name: name, mobile: mobile, answers: answers, website: $('f').querySelector('.hp').value }, $('send'), '📨 अर्ज पाठवा', err);
   });
 })();
 </script>
