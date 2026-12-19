@@ -34,7 +34,7 @@ const SITE_ADMIN = (() => {
 
   function _paintList() {
     const d = _data; if (!d) return;
-    const missing = d.seed_count - d.exams.length;
+    const missing = d.seed_missing ?? (d.seed_count - d.exams.length);   // by slug (a new seed exam shows even when the list is long)
     $('site-status').innerHTML = [
       d.hook ? '✅ Vercel जोडलेलं (Publish दाबलं की site 1–2 मिनिटांत बदलते)' : '⚠️ Render मध्ये <b>VERCEL_DEPLOY_HOOK</b> नाही — Publish नंतर pages पुढच्या push ला बदलतील',
       `Live: <b>${d.exams.filter(e => e.is_live && e.enabled).length}</b> / ${d.exams.length}`,
