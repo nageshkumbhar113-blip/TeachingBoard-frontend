@@ -17,6 +17,7 @@
   "rewrites": [
     { "source": "/demo",         "destination": "/demo/index.html" },
     { "source": "/teacher-rules", "destination": "/teacher-rules.html" },
+    { "source": "/job",          "destination": "/job.html" },
     { "source": "/book-demo",    "destination": "/teacher-demo.html" },
     { "source": "/teacher-guide", "destination": "/teacher-guide.html" },
     { "source": "/live-demo", "destination": "/live-demo.html" },

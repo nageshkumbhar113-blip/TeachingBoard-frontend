@@ -352,6 +352,7 @@ const ADMIN = (() => {
         if (tab.dataset.tab === 'sync')        { _loadGuestFunnel(); _loadExamDates(); _loadWeekly(); _loadFreeLinkClasses(); _loadOfferSettings(); }
         if (tab.dataset.tab === 'ads')         window.AD_STUDIO?.init();
         if (tab.dataset.tab === 'site')        window.SITE_ADMIN?.init();
+        if (tab.dataset.tab === 'jobs')        window.JOBS_ADMIN?.init();
         if (tab.dataset.tab === 'crm')         window.CRM_ADMIN?.init();
         if (tab.dataset.tab === 'word-tests')  window.WORD_TEST_BUILDER?.onTabActivated();
         if (tab.dataset.tab === 'notes')       window.NOTES_MANAGER?.init();
