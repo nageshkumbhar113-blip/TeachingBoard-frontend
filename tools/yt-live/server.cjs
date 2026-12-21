@@ -419,8 +419,19 @@ async function nightLive(j, test = false) {
     if (!live) throw new Error('YouTube did not go live');
     await wait(4000); j.go = true; const goAt = Date.now();
     NIGHT.msg = `${j.title}: LIVE (${vid})`; log('night: live', j.code, vid);
-    await until(() => j.end, 3 * 60 * 60e3, 'video end');
+    // while it runs: YouTube must still call it "live" (a live ended by YouTube = start this test again later)
+    const tEnd = Date.now() + 3 * 60 * 60e3; let lastCheck = Date.now();
+    while (!j.end) {
+      if (Date.now() > tEnd) throw new Error('timeout: video end');
+      await wait(2000);
+      if (Date.now() - lastCheck > 60000) {
+        lastCheck = Date.now();
+        const st = await YT.status(vid).catch(() => null);
+        if (st && st.lifeCycleStatus && !['live', 'liveStarting', 'testing'].includes(st.lifeCycleStatus)) throw new Error('YouTube ended the live (' + st.lifeCycleStatus + ') — this test runs again');
+      }
+    }
     await wait(4000); await obsRequest('StopStream');
+    await wait(5000); await YT.complete(vid).catch(e => log('complete', e.message));
     // 4. after the live: chapters (the page counts from its start, the video from YouTube's "live"), public time
     const shift = goAt - live + 8000 - 1500, ch = (j.end.chapters || []).map(c => ({ ...c, t: c.t + shift }));
     const parts = uploadSheet(j, ch, j.end.n || 20, true), publishAt = test ? null : publishSlot(j.key);
@@ -440,6 +451,7 @@ async function nightLive(j, test = false) {
     log('night ERR', j.title, e.message); NIGHT.msg = 'error: ' + e.message;
     NS.fails[j.code] = (NS.fails[j.code] || 0) + 1; saveNS();
     try { if ((await obsRequest('GetStreamStatus')).responseData?.outputActive) await obsRequest('StopStream'); } catch { /* */ }
+    if (vid) await YT.complete(vid).catch(() => {});   // never leave a half live open on YouTube
     return { error: e.message, vid };
   } finally { REC.cur = null; NIGHT.busy = false; NIGHT.lastEnd = Date.now(); }
 }

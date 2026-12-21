@@ -52,11 +52,14 @@ async function broadcast({ title, description, streamId }) {
   const b = await call('POST', '/liveBroadcasts?part=id,snippet,status,contentDetails', {
     snippet: { title: title.slice(0, 100), description: description.slice(0, 4900), scheduledStartTime: new Date(Date.now() + 60e3).toISOString() },
     status: { privacyStatus: 'private', selfDeclaredMadeForKids: false },
-    contentDetails: { enableAutoStart: true, enableAutoStop: true, enableDvr: true, recordFromStart: true, latencyPreference: 'normal', monitorStream: { enableMonitorStream: false } },
+    // autoStop OFF (2026-12-21: a 1-minute internet drop made YouTube end the live while OBS reconnected); the tool ends it
+    contentDetails: { enableAutoStart: true, enableAutoStop: false, enableDvr: true, recordFromStart: true, latencyPreference: 'normal', monitorStream: { enableMonitorStream: false } },
   });
   await call('POST', `/liveBroadcasts/bind?id=${b.id}&streamId=${streamId}&part=id,contentDetails`);
   return b.id;
 }
+// end the live ("complete") — after OBS has stopped
+const complete = id => call('POST', `/liveBroadcasts/transition?broadcastStatus=complete&id=${id}&part=status`);
 const status = async id => (await call('GET', `/liveBroadcasts?part=status&id=${id}`)).items?.[0]?.status || {};
 const thumbnail = (id, png) => call('POST', `https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=${id}`, fs.readFileSync(png), 'image/png');
 async function playlist(title, cache) {
@@ -75,4 +78,4 @@ async function finish(id, { title, description, tags, publishAt }) {
     status: { privacyStatus: 'private', publishAt, selfDeclaredMadeForKids: false, embeddable: true, publicStatsViewable: true },
   });
 }
-module.exports = { DIR, ready, loginUrl, loginDone, stream, broadcast, status, thumbnail, playlist, addToPlaylist, finish, call };
+module.exports = { DIR, ready, loginUrl, loginDone, stream, broadcast, status, complete, thumbnail, playlist, addToPlaylist, finish, call };
