@@ -47,7 +47,7 @@ const VOICE = { mr: 'mr-IN-ManoharNeural', en: 'en-IN-PrabhatNeural' };
 // long pause for everybody after a 429.
 const TQ = { now: [], later: [], busy: false, cool: 0, clients: {} };
 function tts(text, lang, now = false) {
-  const t = String(text || '').replace(/s+/g, ' ').trim().slice(0, 900), v = VOICE[lang] || VOICE.mr, rate = settings().voiceRate ?? 0;
+  const t = String(text || '').replace(/\s+/g, ' ').trim().slice(0, 900), v = VOICE[lang] || VOICE.mr, rate = settings().voiceRate ?? 0;
   const f = path.join(CACHE, crypto.createHash('sha1').update(`${v}|${rate}|${t}`).digest('hex') + '.mp3');
   if (fs.existsSync(f)) return Promise.resolve(f);
   const same = [...TQ.now, ...TQ.later].find(j => j.f === f);
@@ -184,6 +184,263 @@ async function obsTick() {
   } catch (e) { obs.msg = e.message; }
 }
 
+// ── 🎬 recorded test videos (owner 2026-12-21): one video per lesson Test 1–4, recorded by OBS (no live), saved on F:
+// with a thumbnail (.png) and an upload sheet (.txt: title, description with links, chapters, tags, pin comment).
+// The page (live.html?rec=ID) makes the test, makes every voice line first (so the video never waits), says "ready";
+// then OBS records, the page plays and sends its chapter times, OBS stops, the page draws the thumbnail, OBS saves it.
+const REC_DIR = process.env.REC_DIR || 'F:/NKs Videos', PAGE_SRC = 'NKs Live Page';
+const PROMO = 'https://youtu.be/I6xY0K1JTY4';   // NKs Play promo video (owner 2026-12-21: in every description)
+const SITE = 'https://nkseduorbit.in', BOT_WA = '919226719313';
+const SLUG = { 4: 'mh-scholarship-4', 7: 'mh-scholarship-7', aissee6: 'aissee-6', tet1: 'mahatet-1', tet2ms: 'mahatet-2-ms', tet2ss: 'mahatet-2-ss', nmms8: 'nmms' };
+const TG = { 'tet1-mr': 'NksTETpaper1', 'tet2ms-mr': 'NKsMahaTET2MS', 'tet2ss-mr': 'NKsTET2SS' };
+// what people search: the exam's short name (+ the year of the next paper for the school exams)
+const EXAM_TXT = {
+  4: { mr: '4थी शिष्यवृत्ती परीक्षा 2027', en: '4th Scholarship Exam 2027', short: '4थी', tags: ['4थी शिष्यवृत्ती', 'शिष्यवृत्ती परीक्षा 2027', 'scholarship exam 4th', 'शिष्यवृत्ती परीक्षा 4थी', 'scholarship exam maharashtra', 'पूर्व उच्च प्राथमिक शिष्यवृत्ती'] , color: ['#1e4fd8', '#0b2a7a'] },
+  7: { mr: '7वी शिष्यवृत्ती परीक्षा 2027', en: '7th Scholarship Exam 2027', short: '7वी', tags: ['7वी शिष्यवृत्ती', 'शिष्यवृत्ती परीक्षा 2027', 'scholarship exam 7th', 'शिष्यवृत्ती परीक्षा 7वी', 'scholarship exam maharashtra', 'पूर्व माध्यमिक शिष्यवृत्ती'], color: ['#11895a', '#064d31'] },
+  aissee6: { mr: 'सैनिक स्कूल प्रवेश परीक्षा AISSEE 2027', en: 'Sainik School AISSEE 2027 Class 6', short: 'AISSEE', tags: ['sainik school', 'AISSEE 2027', 'सैनिक स्कूल', 'sainik school class 6'], color: ['#7a3fc4', '#3b1670'] },
+  tet1: { mr: 'MAHA TET पेपर 1', en: 'MAHA TET Paper 1', short: 'TET', tags: ['MAHA TET', 'mahatet paper 1', 'टीईटी', 'maha tet 2026'], color: ['#d0521b', '#6e2405'] },
+  tet2ms: { mr: 'MAHA TET पेपर 2 गणित-विज्ञान', en: 'MAHA TET Paper 2 Maths-Science', short: 'TET', tags: ['MAHA TET', 'mahatet paper 2'], color: ['#d0521b', '#6e2405'] },
+  tet2ss: { mr: 'MAHA TET पेपर 2 सामाजिक शास्त्रे', en: 'MAHA TET Paper 2 Social Science', short: 'TET', tags: ['MAHA TET', 'mahatet paper 2'], color: ['#d0521b', '#6e2405'] },
+};
+const MED = { mr: 'मराठी माध्यम', semi: 'सेमी इंग्रजी', en: 'English medium' };
+const LEVEL = { mr: ['सोपी', 'मध्यम', 'कठीण', 'मिक्स'], en: ['Easy', 'Medium', 'Hard', 'Mix'] };
+const shortLesson = n => String(n || '').split(/\s+[—–-]\s+/)[0].trim();
+const fileSafe = s => String(s).replace(/[\\/:*?"<>|]+/g, ' ').replace(/\s+/g, ' ').trim();
+const REC = { queue: [], cur: null, busy: false, msg: 'idle', done: [] };
+function recJob(j) {   // everything the page and the upload sheet need, made once
+  const c = COURSES.find(x => x.key === j.course); if (!c) throw new Error('no course ' + j.course);
+  const en = c.lang === 'en', ex = EXAM_TXT[c.exam] || { mr: c.name, en: c.name, short: c.exam, tags: [], color: ['#1e4fd8', '#0b2a7a'] };
+  const les = shortLesson(j.lesson), code = `${c.key}-${String(j.li ?? 0).padStart(2, '0')}-${j.no}`;
+  const title = en ? `${shortLesson(j.lesson_en || j.lesson)} Test ${j.no}` : `${les} टेस्ट ${j.no}`;
+  const nextTitle = j.no < 4 ? (en ? `${shortLesson(j.lesson_en || j.lesson)} Test ${j.no + 1}` : `${les} टेस्ट ${j.no + 1}`) : '';
+  const testLink = `${SITE}/exams/${SLUG[c.exam] || ''}?yt=${code}#tour`;
+  const play = `${PLAY}&referrer=${encodeURIComponent(`utm_source=youtube&utm_medium=video&utm_campaign=${code}`)}`;
+  // short English words: a Marathi text makes a 600-letter link in the description
+  const waText = `Free test - ${ex.en.replace(/ \d{4}/, '')} (YT ${code})`;
+  const folder = path.join(REC_DIR, fileSafe(`${ex.short} ${MED[c.lang] || c.lang}`), fileSafe(en ? shortLesson(j.lesson_en || j.lesson) : les));
+  return { ...j, sec: { 4: 72, 7: 72, aissee6: 72 }[c.exam] || 60, id: j.id || crypto.randomBytes(5).toString('hex'), key: c.key, exam: c.exam, lang: c.lang, courseName: c.name, en, ex, les, code, title, nextTitle,
+    level: LEVEL[en ? 'en' : 'mr'][j.no - 1], testLink, play, wa: `https://wa.me/${BOT_WA}?text=${encodeURIComponent(waText)}`, tg: TG[c.key] ? `https://t.me/${TG[c.key]}` : '', folder, base: fileSafe(title) };
+}
+const hms = ms => { const s = Math.max(0, Math.round(ms / 1000)), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60); return (h ? h + ':' + pad(m) : m) + ':' + pad(s % 60); };
+function uploadSheet(j, chapters, n, asParts) {
+  const E = j.en, ex = j.ex;
+  // YouTube chapters: the first at 0:00, each at least 10 s
+  const ch = []; for (const c of chapters) { if (!ch.length) { ch.push({ ...c, t: 0 }); continue; } if (c.t - ch[ch.length - 1].t >= 10000) ch.push(c); }
+  const title = E ? `${j.title} | ${ex.en} | Solved Questions | NKs EduOrbit` : `${j.title} | ${ex.mr} | सोडवलेले प्रश्न | NKs EduOrbit`;
+  const tags = [...new Set([j.les, `${j.les} ${ex.short}`, j.title, ...ex.tags, E ? 'solved questions' : 'सोडवलेले प्रश्न', 'NKs EduOrbit', 'Digital Teacher'])];
+  const hash = ['#' + ex.short.replace(/\s/g, ''), E ? '#ScholarshipExam' : '#शिष्यवृत्ती', '#' + j.les.replace(/[\s0-9]+/g, '')].filter(x => x.length > 2);
+  const desc = E ? [
+    `${ex.en} – ${j.title} (${j.level}): all ${n} questions solved step by step, with the easy way, the trick and the common mistake.`,
+    ``, j.testLink === j.play ? `📝 Take this test in the app:` : `📝 Take this test FREE (no login):`, j.testLink, ``,
+    `💬 WhatsApp – free test + daily practice:`, j.wa, ...(j.tg ? [``, `📢 Telegram:`, j.tg] : []), ``,
+    `📱 NKs EduOrbit app (tests for every lesson + Digital Teacher):`, j.play, ``, `🎬 See the app in 1 minute:`, PROMO, ``,
+    ...(j.nextTitle ? [`▶ Next video: ${j.nextTitle}`, ``] : []),
+    ...ch.map(c => `${hms(c.t)} ${c.label}`), ``, hash.join(' ')]
+    : [
+    `${ex.mr} – ${j.title} (${j.level}): सगळे ${n} प्रश्न टप्प्याटप्प्याने सोडवले आहेत, सोपी पद्धत, युक्ती आणि नेहमीची चूक सोबत.`,
+    ``, j.testLink === j.play ? `📝 ही टेस्ट ॲपमध्ये सोडवा:` : `📝 हीच टेस्ट मोफत सोडवा (login नाही):`, j.testLink, ``,
+    `💬 WhatsApp वर मोफत टेस्ट + रोजचा सराव:`, j.wa, ...(j.tg ? [``, `📢 Telegram चॅनेल:`, j.tg] : []), ``,
+    `📱 NKs EduOrbit ॲप (प्रत्येक धड्याच्या टेस्ट + डिजिटल टीचर):`, j.play, ``, `🎬 ॲप कसं आहे ते पाहा (NKs Play promo):`, PROMO, ``,
+    ...(j.nextTitle ? [`▶ पुढचा व्हिडिओ: ${j.nextTitle}`, ``] : []),
+    ...ch.map(c => `${hms(c.t)} ${c.label}`), ``, hash.join(' ')];
+  const pin = E ? `📝 Free test: ${j.testLink}\n💬 WhatsApp: ${j.wa}` : `📝 ही टेस्ट मोफत 👉 ${j.testLink}\n💬 WhatsApp 👉 ${j.wa}`;
+  const P = { title: title.length > 100 ? `${j.title} | ${ex.short} | NKs EduOrbit` : title, description: desc.join('\n'), pin, tags, playlist: `${ex.mr} – ${MED[j.lang] || j.lang}` };
+  if (asParts) return P;
+  return [
+    '===== शीर्षक (Title) =====', P.title, '',
+    '===== वर्णन (Description) =====', ...desc, '',
+    '===== पिन कमेंट (Pinned comment) =====', pin, '',
+    '===== टॅग (Tags) =====', tags.join(', '), '',
+    '===== प्लेलिस्ट (Playlist) =====', P.playlist, '',
+    '===== Thumbnail =====', `${j.base}.png (याच फोल्डरमध्ये)`, '',
+  ].join('\r\n');
+}
+const until = async (fn, ms, what) => { const t0 = Date.now(); while (!(await fn())) { if (Date.now() - t0 > ms) throw new Error('timeout: ' + what); await new Promise(r => setTimeout(r, 1000)); } };
+async function obsUp() {
+  if (!obsRunning()) spawn(path.join(OBS_DIR, 'obs64.exe'), ['--collection', 'NKs Live', '--profile', 'NKs Live', '--scene', 'Live', '--disable-shutdown-check', '--minimize-to-tray'], { cwd: OBS_DIR, detached: true, stdio: 'ignore' }).unref();
+  // OBS answers before its scenes are loaded: wait until the page source is really there
+  await until(async () => { try { return (await obsRequest('GetInputSettings', { inputName: PAGE_SRC })).requestStatus?.result; } catch { return false; } }, 90000, 'OBS start');
+  await new Promise(r => setTimeout(r, 3000));
+}
+async function pageUrl(q) {
+  const url = `http://localhost:${PORT}/live${q}`;
+  const r = await obsRequest('SetInputSettings', { inputName: PAGE_SRC, inputSettings: { url } });
+  if (!r.requestStatus?.result) throw new Error('OBS page: ' + (r.requestStatus?.comment || 'not set'));
+  const now = (await obsRequest('GetInputSettings', { inputName: PAGE_SRC })).responseData?.inputSettings?.url;
+  if (now !== url) throw new Error('OBS page url did not change');
+}
+async function recLoop() {
+  if (REC.busy) return; REC.busy = true;
+  try {
+    await obsUp();
+    if ((await obsRequest('GetStreamStatus')).responseData?.outputActive) throw new Error('OBS is live right now');
+    // "Same as stream" recording (the "Small" setting fails on this PC's encoder); 1080p needs more than the live's 2500
+    await obsRequest('SetProfileParameter', { parameterCategory: 'SimpleOutput', parameterName: 'RecQuality', parameterValue: 'Stream' }).catch(() => {});
+    await obsRequest('SetProfileParameter', { parameterCategory: 'SimpleOutput', parameterName: 'VBitrate', parameterValue: '4000' }).catch(() => {});
+    await obsRequest('SetVideoSettings', { baseWidth: 1920, baseHeight: 1080, outputWidth: 1920, outputHeight: 1080 }).catch(() => {});
+    while (REC.queue.length) {
+      const j = REC.cur = REC.queue.shift(); j.ready = false; j.go = false; j.end = null; j.thumb = false;
+      try {
+        fs.mkdirSync(j.folder, { recursive: true });
+        const mp4 = path.join(j.folder, j.base + '.mp4');
+        if (fs.existsSync(mp4) && !j.again) { log('rec: already there', mp4); continue; }
+        REC.msg = `${j.title}: preparing the voice`; log('rec:', j.code, j.title);
+        await obsRequest('SetRecordDirectory', { recordDirectory: path.join(REC_DIR, '_raw') });
+        fs.mkdirSync(path.join(REC_DIR, '_raw'), { recursive: true });
+        await pageUrl(`?rec=${j.id}&t=${Date.now()}`);
+        await until(() => j.ready, 60 * 60e3, 'page ready');
+        REC.msg = `${j.title}: recording`;
+        await obsRequest('StartRecord');
+        await until(async () => (await obsRequest('GetRecordStatus')).responseData?.outputActive, 20000, 'record start');
+        await new Promise(r => setTimeout(r, 1500)); j.go = true;
+        await until(() => j.end, 3 * 60 * 60e3, 'video end');
+        await new Promise(r => setTimeout(r, 2500));
+        const out = (await obsRequest('StopRecord')).responseData?.outputPath;
+        // the thumbnail: the page draws it, OBS saves a picture of the page
+        j.thumb = true; j.ready = false; await pageUrl(`?rec=${j.id}&thumb=1&t=${Date.now()}`);
+        await until(() => j.ready, 60000, 'thumbnail'); await new Promise(r => setTimeout(r, 2500));
+        await obsRequest('SaveSourceScreenshot', { sourceName: PAGE_SRC, imageFormat: 'png', imageFilePath: path.join(j.folder, j.base + '.png').replace(/\//g, '\\'), imageWidth: 1280, imageHeight: 720 });
+        await until(() => { try { fs.renameSync(out, mp4); return true; } catch { return false; } }, 60000, 'move video');
+        fs.writeFileSync(path.join(j.folder, j.base + '.txt'), '\ufeff' + uploadSheet(j, j.end.chapters || [], j.end.n || 20));
+        const sheet = path.join(REC_DIR, fileSafe(path.basename(path.dirname(j.folder))), '_अपलोड यादी.csv');
+        if (!fs.existsSync(sheet)) fs.writeFileSync(sheet, '\ufeffव्हिडिओ,फोल्डर,लांबी,कोड,अपलोड झाला?,YouTube लिंक\r\n');
+        fs.appendFileSync(sheet, `"${j.title}","${path.basename(j.folder)}",${hms(j.end.ms || 0)},${j.code},,\r\n`);
+        REC.done.push({ title: j.title, file: mp4, ms: j.end.ms }); log('rec: saved', mp4, hms(j.end.ms || 0));
+      } catch (e) {
+        log('rec ERR', j.title, e.message); REC.msg = 'error: ' + e.message;
+        try { if ((await obsRequest('GetRecordStatus')).responseData?.outputActive) await obsRequest('StopRecord'); } catch { /* */ }
+      }
+    }
+    REC.msg = 'done';
+  } catch (e) { REC.msg = 'error: ' + e.message; log('rec ERR', e.message); }
+  finally {
+    REC.cur = null; REC.busy = false;
+    try { await pageUrl(''); await obsRequest('SetProfileParameter', { parameterCategory: 'SimpleOutput', parameterName: 'VBitrate', parameterValue: '2500' }); await obsRequest('SetVideoSettings', { baseWidth: 1920, baseHeight: 1080, outputWidth: 1280, outputHeight: 720 }); } catch { /* */ }
+  }
+}
+
+// ── 🌙 night lives (owner 2026-12-21): 22:00–05:00 one PRIVATE live per lesson test (Test 1 of every lesson first,
+// 4थी / 7वी taking turns). YouTube keeps each live as its own video; this sets its title, description (links, chapters),
+// thumbnail, playlist, Made for Kids = no, and the time it goes public by itself (settings.night.publish). Nobody gets a
+// notification at night; the subscribers get it when the video goes public in the day.
+const YT = require('./yt.cjs');
+const NFILE = path.join(__dirname, 'night.json');
+const NS = Object.assign({ done: {}, used: {}, playlists: {}, lists: {}, fails: {} }, readJ(NFILE, {}));
+const saveNS = () => fs.writeFileSync(NFILE, JSON.stringify(NS, null, 1));
+const NIGHT = { busy: false, msg: 'off' };
+const nightCfg = () => Object.assign({ on: false, start: '22:00', end: '05:00', courses: ['sch4-mr', 'sch7-mr'], publish: { 'sch4-mr': ['16:00', '16:30'], 'sch7-mr': ['19:00', '19:30'] }, liveMin: 65 }, settings().night || {});
+const hm = s => { const [h, m] = String(s).split(':').map(Number); return h * 60 + (m || 0); };
+// the live windows (owner 2026-12-21): night 4थी / 7वी, day MAHA TET; settings.lives, else the night alone
+const windows = () => (settings().lives || [{ name: 'night', ...nightCfg() }]).map(w => ({ liveMin: 65, ...w }));
+function windowLeft(c = windows()[0], now = new Date()) {   // minutes left in this window (0 = outside)
+  const t = now.getHours() * 60 + now.getMinutes(), a = hm(c.start), b = hm(c.end);
+  const inside = a < b ? t >= a && t < b : t >= a || t < b;
+  return inside ? ((b - t) + 1440) % 1440 : 0;
+}
+function lessonsOf(course) {
+  if (!NS.lists[course]?.length) {
+    NS.lists[course] = JSON.parse(execSync(`node rec.cjs ${course} "" 1-4 --json`, { cwd: __dirname, encoding: 'utf8', maxBuffer: 1 << 26 }));
+    saveNS();
+  }
+  return NS.lists[course];
+}
+// Test 1 of every lesson (courses take turns), then Test 2, 3, 4
+function nightNext(cs = windows()[0].courses) {
+  const lists = cs.map(lessonsOf);
+  for (let no = 1; no <= 4; no++) {
+    const per = lists.map(l => l.filter(x => x.no === no)), max = Math.max(...per.map(p => p.length));
+    for (let i = 0; i < max; i++) for (const p of per) { const j = p[i]; if (!j) continue; const r = recJob(j); if (!NS.done[r.code] && (NS.fails[r.code] || 0) < 3) return r; }
+  }
+  return null;
+}
+// owner 2026-12-21: every video of the night goes public the next MORNING (morning time, then 5 min apart, in the
+// order they were made); settings.night.morning = '07:00'. Without it: the old per-course times.
+function publishSlot(course) {
+  const c = nightCfg();
+  if (c.morning) {
+    const now = new Date(), m = hm(c.morning), step = +c.stepMin || 5;
+    // the morning after this night (a live after midnight belongs to the same night)
+    const day = now.getHours() * 60 + now.getMinutes() < m ? 0 : 1;
+    for (let i = 0; i < 288; i++) {
+      const t = m + i * step, at = new Date(now.getFullYear(), now.getMonth(), now.getDate() + day, Math.floor(t / 60), t % 60);
+      const k = 'morning|' + at.toISOString();
+      if (+at > Date.now() + 30 * 60e3 && !NS.used[k]) { NS.used[k] = 1; return at.toISOString(); }
+    }
+  }
+  const times = (c.publish[course] || ['17:00']).map(hm).sort((a, b) => a - b), d0 = new Date();
+  for (let day = 0; day < 400; day++) for (const t of times) {
+    const at = new Date(d0.getFullYear(), d0.getMonth(), d0.getDate() + day, Math.floor(t / 60), t % 60);
+    const k = course + '|' + at.toISOString();
+    if (+at > Date.now() + 3 * 3600e3 && !NS.used[k]) { NS.used[k] = 1; return at.toISOString(); }
+  }
+  return null;
+}
+const wait = ms => new Promise(r => setTimeout(r, ms));
+async function nightLive(j, test = false) {
+  REC.cur = j; NIGHT.busy = true; j.ready = false; j.go = false; j.end = null;
+  let vid = '';
+  try {
+    if (!YT.ready()) throw new Error('YouTube login needed: http://localhost:4990/yt/login');
+    await obsUp();
+    if ((await obsRequest('GetStreamStatus')).responseData?.outputActive) throw new Error('OBS is already live');
+    await obsRequest('SetVideoSettings', { baseWidth: 1920, baseHeight: 1080, outputWidth: 1920, outputHeight: 1080 }).catch(() => {});
+    await obsRequest('SetProfileParameter', { parameterCategory: 'SimpleOutput', parameterName: 'VBitrate', parameterValue: '4000' }).catch(() => {});
+    // 1. the thumbnail (OBS takes a picture of the page)
+    NIGHT.msg = `${j.title}: thumbnail`;
+    const tdir = path.join(REC_DIR, '_live', fileSafe(path.basename(path.dirname(j.folder)))); fs.mkdirSync(tdir, { recursive: true });
+    const png = path.join(tdir, j.base + '.png');
+    j.thumb = true; await pageUrl(`?rec=${j.id}&thumb=1&t=${Date.now()}`); await until(() => j.ready, 60000, 'thumbnail'); await wait(2500);
+    await obsRequest('SaveSourceScreenshot', { sourceName: PAGE_SRC, imageFormat: 'png', imageFilePath: png.replace(/\//g, '\\'), imageWidth: 1280, imageHeight: 720 });
+    try { const r = await fetch(j.testLink.split('#')[0], { redirect: 'follow' }); if (!r.ok) throw 0; } catch { log('no exam page yet, link = app:', j.testLink); j.testLink = j.play; }
+    // 2. the private live on YouTube + OBS pointed at its stream
+    NIGHT.msg = `${j.title}: YouTube`;
+    const s = await YT.stream(), p0 = uploadSheet(j, [], 20, true);
+    await obsRequest('SetStreamServiceSettings', { streamServiceType: 'rtmp_custom', streamServiceSettings: { server: s.server, key: s.key, use_auth: false } });
+    vid = j.vid = await YT.broadcast({ title: p0.title, description: p0.description, streamId: s.id });
+    await YT.thumbnail(vid, png).catch(e => log('thumbnail', e.message));
+    await YT.addToPlaylist(await YT.playlist(p0.playlist, NS.playlists), vid).then(saveNS).catch(e => log('playlist', e.message));
+    // 3. the page makes the test and its voice, then OBS goes live; the video starts when YouTube says "live"
+    NIGHT.msg = `${j.title}: voice`;
+    j.thumb = false; j.ready = false; await pageUrl(`?rec=${j.id}&t=${Date.now()}`); await until(() => j.ready, 60 * 60e3, 'page ready');
+    await obsRequest('StartStream');
+    NIGHT.msg = `${j.title}: going live`;
+    const t0 = Date.now(); let live = 0;
+    while (Date.now() - t0 < 4 * 60e3) { await wait(5000); if ((await YT.status(vid)).lifeCycleStatus === 'live') { live = Date.now(); break; } }
+    if (!live) throw new Error('YouTube did not go live');
+    await wait(4000); j.go = true; const goAt = Date.now();
+    NIGHT.msg = `${j.title}: LIVE (${vid})`; log('night: live', j.code, vid);
+    await until(() => j.end, 3 * 60 * 60e3, 'video end');
+    await wait(4000); await obsRequest('StopStream');
+    // 4. after the live: chapters (the page counts from its start, the video from YouTube's "live"), public time
+    const shift = goAt - live + 8000 - 1500, ch = (j.end.chapters || []).map(c => ({ ...c, t: c.t + shift }));
+    const parts = uploadSheet(j, ch, j.end.n || 20, true), publishAt = test ? null : publishSlot(j.key);
+    await wait(60000);
+    let done = false;
+    for (let i = 0; i < 10 && !done; i++) { try { await YT.finish(vid, { ...parts, publishAt }); done = true; } catch (e) { log('finish retry', e.message); await wait(60000); } }
+    fs.writeFileSync(path.join(tdir, j.base + '.txt'), '﻿' + uploadSheet(j, ch, j.end.n || 20) + `\r\nYouTube: https://youtu.be/${vid}\r\nPublic: ${publishAt || '(private test)'}\r\n`);
+    if (!test) { NS.done[j.code] = { vid, at: new Date().toISOString(), publishAt, title: j.title, ok: done }; saveNS(); }
+    NIGHT.msg = `${j.title}: done → public ${publishAt || 'no (test)'}`; log('night: done', j.code, vid, publishAt);
+    return { vid, publishAt, finished: done };
+  } catch (e) {
+    log('night ERR', j.title, e.message); NIGHT.msg = 'error: ' + e.message;
+    NS.fails[j.code] = (NS.fails[j.code] || 0) + 1; saveNS();
+    try { if ((await obsRequest('GetStreamStatus')).responseData?.outputActive) await obsRequest('StopStream'); } catch { /* */ }
+    return { error: e.message, vid };
+  } finally { REC.cur = null; NIGHT.busy = false; }
+}
+async function nightRestore() {
+  try { await pageUrl(''); await obsRequest('SetProfileParameter', { parameterCategory: 'SimpleOutput', parameterName: 'VBitrate', parameterValue: '2500' }); await obsRequest('SetVideoSettings', { baseWidth: 1920, baseHeight: 1080, outputWidth: 1280, outputHeight: 720 }); } catch { /* OBS closed */ }
+}
+async function nightTick() {
+  if (NIGHT.busy || REC.busy) return;
+  const ws = windows().filter(w => w.on), c = ws.find(w => windowLeft(w) >= w.liveMin);
+  if (!c) { if (NIGHT.active) { NIGHT.active = false; NIGHT.msg = 'window over'; await nightRestore(); } else NIGHT.msg = ws.length ? 'waiting: ' + ws.map(w => w.name + ' ' + w.start).join(', ') : 'off'; return; }
+  let j; try { j = nightNext(c.courses); } catch (e) { NIGHT.msg = 'list error: ' + e.message; return; }
+  if (!j) { NIGHT.msg = c.name + ': all tests done 🎉'; return; }
+  NIGHT.active = true; await nightLive(j);
+}
+setInterval(() => nightTick().catch(e => log('night tick', e.message)), 30000);
+
 // ── http ──
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.mp3': 'audio/mpeg', '.png': 'image/png', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.ttf': 'font/ttf', '.woff': 'font/woff' };
 const send = (res, code, body, type = 'application/json') => { res.writeHead(code, { 'Content-Type': type, 'Cache-Control': 'no-store' }); res.end(typeof body === 'string' || Buffer.isBuffer(body) ? body : JSON.stringify(body)); };
@@ -206,7 +463,27 @@ http.createServer(async (req, res) => {
     if (p === '/api/state') { const sn = slotNow(); return send(res, 200, { ...sn, progress: sn.cur ? state.progress[sn.cur.id] || 0 : 0, chat: { on: !!chat.video, err: chat.err }, obs: obs.msg, today: slotsOn(new Date()) }); }
     if (p === '/api/progress' && req.method === 'POST') { const j = JSON.parse(await body(req)); if (j.id) { state.progress[j.id] = +j.i || 0; saveState(); } return send(res, 200, { ok: true }); }
     if (p === '/api/tts') { const f = await tts(u.searchParams.get('t'), u.searchParams.get('l'), u.searchParams.get('now') === '1'); return file(res, f); }
-    if (p === '/api/qr') { const QR = require('qrcode'); const png = await QR.toBuffer(appLink(u.searchParams.get('k')), { margin: 1, width: 520, errorCorrectionLevel: 'M' }); return send(res, 200, png, 'image/png'); }
+    if (p === '/api/qr') { const QR = require('qrcode'), to = u.searchParams.get('u'); const png = await QR.toBuffer(to && /^https:\/\/(nkseduorbit\.in|wa\.me|t\.me|play\.google\.com)\//.test(to) ? to : appLink(u.searchParams.get('k')), { margin: 1, width: 520, errorCorrectionLevel: 'M' }); return send(res, 200, png, 'image/png'); }
+    // 🎬 recorded videos: add jobs [{course, subject, lesson, lesson_en, li, no}], see the queue, the page's handshake
+    if (p === '/api/rec/add' && req.method === 'POST') { const j = JSON.parse(await body(req)); for (const x of j.jobs || []) REC.queue.push(recJob(x)); recLoop(); return send(res, 200, { ok: true, queued: REC.queue.length }); }
+    // ▶️ YouTube login (once) and the night lives
+    const REDIR = `http://127.0.0.1:${PORT}/yt/callback`;
+    if (p === '/yt/login') { res.writeHead(302, { Location: YT.loginUrl(REDIR) }); return res.end(); }
+    if (p === '/yt/callback') { const name = await YT.loginDone(u.searchParams.get('code'), REDIR); return send(res, 200, `<meta charset="utf-8"><h1 style="font-family:sans-serif">✅ YouTube जोडलं: ${name.replace(/[<>&]/g, '')}</h1><p style="font-family:sans-serif">ही खिडकी बंद करा.</p>`, 'text/html; charset=utf-8'); }
+    if (p === '/api/night/status') { return send(res, 200, { windows: windows().map(w => ({ name: w.name, on: !!w.on, start: w.start, end: w.end, left: windowLeft(w), next: (() => { try { return nightNext(w.courses)?.title; } catch { return null; } })() })), msg: NIGHT.msg, cur: REC.cur?.title, vid: REC.cur?.vid, youtube: YT.ready(), done: Object.keys(NS.done).length }); }
+    if (p === '/api/night/test' && req.method === 'POST') {   // one private live now (no public time): the owner checks it
+      if (NIGHT.busy || REC.busy) return send(res, 409, { error: 'busy' });
+      const j = JSON.parse(await body(req)), list = lessonsOf(j.course), x = list.find(l => new RegExp(j.lesson || '.').test(l.lesson) && l.no === (+j.no || 1));
+      if (!x) return send(res, 404, { error: 'no such test' });
+      nightLive(recJob(x), true).then(r => { log('night test', JSON.stringify(r)); nightRestore(); });
+      return send(res, 200, { ok: true, title: recJob(x).title });
+    }
+    if (p === '/api/rec/preview') return send(res, 200, recJob({ id: 'preview', course: u.searchParams.get('course'), subject: u.searchParams.get('subject'), lesson: u.searchParams.get('lesson'), li: +u.searchParams.get('li') || 1, no: +u.searchParams.get('no') || 1 }));
+    if (p === '/api/rec/status') return send(res, 200, { msg: REC.msg, cur: REC.cur && REC.cur.title, left: REC.queue.length, done: REC.done });
+    if (p === '/api/rec/job') { const j = REC.cur && REC.cur.id === u.searchParams.get('id') ? REC.cur : null; return send(res, 200, j ? { ...j, end: undefined } : { none: true }); }
+    if (p === '/api/rec/ready' && req.method === 'POST') { const j = JSON.parse(await body(req)); if (REC.cur && REC.cur.id === j.id) REC.cur.ready = true; return send(res, 200, { ok: true }); }
+    if (p === '/api/rec/go') return send(res, 200, { go: !!(REC.cur && REC.cur.id === u.searchParams.get('id') && REC.cur.go) });
+    if (p === '/api/rec/end' && req.method === 'POST') { const j = JSON.parse(await body(req)); if (REC.cur && REC.cur.id === j.id) REC.cur.end = j; return send(res, 200, { ok: true }); }
     if (p === '/api/chat') { const since = +u.searchParams.get('since') || 0; return send(res, 200, { seq: chat.seq, msgs: chat.msgs.filter(m => m.n > since).slice(-200) }); }
     return send(res, 404, 'not found', 'text/plain');
   } catch (e) { log('ERR', p, e.message); return send(res, 500, { error: e.message }); }

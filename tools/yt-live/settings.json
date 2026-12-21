@@ -211,5 +211,52 @@
     6
    ]
   }
+ ],
+ "night": {
+  "on": false,
+  "start": "22:00",
+  "end": "05:00",
+  "courses": [
+   "sch4-mr",
+   "sch7-mr"
+  ],
+  "publish": {
+   "sch4-mr": [
+    "16:00",
+    "16:30"
+   ],
+   "sch7-mr": [
+    "19:00",
+    "19:30"
+   ]
+  },
+  "liveMin": 65,
+  "morning": "07:00",
+  "stepMin": 5
+ },
+ "lives": [
+  {
+   "name": "night",
+   "on": true,
+   "start": "22:00",
+   "end": "05:00",
+   "courses": [
+    "sch4-mr",
+    "sch7-mr"
+   ],
+   "liveMin": 65
+  },
+  {
+   "name": "day",
+   "on": true,
+   "start": "09:00",
+   "end": "21:00",
+   "courses": [
+    "tet1-mr",
+    "tet2ms-mr",
+    "tet2ss-mr"
+   ],
+   "liveMin": 55
+  }
  ]
 }
