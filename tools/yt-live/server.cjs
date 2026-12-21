@@ -335,7 +335,12 @@ const windows = () => (settings().lives || [{ name: 'night', ...nightCfg() }]).m
 function windowLeft(c = windows()[0], now = new Date()) {   // minutes left in this window (0 = outside)
   const t = now.getHours() * 60 + now.getMinutes(), a = hm(c.start), b = hm(c.end);
   const inside = a < b ? t >= a && t < b : t >= a || t < b;
-  return inside ? ((b - t) + 1440) % 1440 : 0;
+  // owner 2026-12-21: no live on the rest days (Monday: no electricity) — none starts that day, and a live of the night
+  // before must end by midnight
+  const off = settings().offDays || [];
+  if (!inside || off.includes(now.getDay())) return 0;
+  const left = ((b - t) + 1440) % 1440;
+  return off.includes((now.getDay() + 1) % 7) ? Math.min(left, 1440 - t) : left;
 }
 function lessonsOf(course) {
   if (!NS.lists[course]?.length) {
@@ -426,13 +431,14 @@ async function nightLive(j, test = false) {
     NS.fails[j.code] = (NS.fails[j.code] || 0) + 1; saveNS();
     try { if ((await obsRequest('GetStreamStatus')).responseData?.outputActive) await obsRequest('StopStream'); } catch { /* */ }
     return { error: e.message, vid };
-  } finally { REC.cur = null; NIGHT.busy = false; }
+  } finally { REC.cur = null; NIGHT.busy = false; NIGHT.lastEnd = Date.now(); }
 }
 async function nightRestore() {
   try { await pageUrl(''); await obsRequest('SetProfileParameter', { parameterCategory: 'SimpleOutput', parameterName: 'VBitrate', parameterValue: '2500' }); await obsRequest('SetVideoSettings', { baseWidth: 1920, baseHeight: 1080, outputWidth: 1280, outputHeight: 720 }); } catch { /* OBS closed */ }
 }
 async function nightTick() {
   if (NIGHT.busy || REC.busy) return;
+  if (Date.now() - (NIGHT.lastEnd || 0) < (+settings().restMin || 0) * 60e3) { NIGHT.msg = 'rest between lives'; return; }   // the PC rests a little after each live
   const ws = windows().filter(w => w.on), c = ws.find(w => windowLeft(w) >= w.liveMin);
   if (!c) { if (NIGHT.active) { NIGHT.active = false; NIGHT.msg = 'window over'; await nightRestore(); } else NIGHT.msg = ws.length ? 'waiting: ' + ws.map(w => w.name + ' ' + w.start).join(', ') : 'off'; return; }
   let j; try { j = nightNext(c.courses); } catch (e) { NIGHT.msg = 'list error: ' + e.message; return; }

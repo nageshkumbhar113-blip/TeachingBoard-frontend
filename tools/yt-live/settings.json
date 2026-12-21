@@ -247,16 +247,32 @@
    "liveMin": 65
   },
   {
-   "name": "day",
+   "name": "morning",
    "on": true,
    "start": "09:00",
+   "end": "14:00",
+   "courses": [
+    "tet1-mr",
+    "tet2ms-mr",
+    "tet2ss-mr"
+   ],
+   "liveMin": 65
+  },
+  {
+   "name": "afternoon",
+   "on": true,
+   "start": "15:00",
    "end": "21:00",
    "courses": [
     "tet1-mr",
     "tet2ms-mr",
     "tet2ss-mr"
    ],
-   "liveMin": 55
+   "liveMin": 65
   }
- ]
+ ],
+ "offDays": [
+  1
+ ],
+ "restMin": 5
 }
