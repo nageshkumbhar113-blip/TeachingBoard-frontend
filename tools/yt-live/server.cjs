@@ -335,12 +335,17 @@ const windows = () => (settings().lives || [{ name: 'night', ...nightCfg() }]).m
 function windowLeft(c = windows()[0], now = new Date()) {   // minutes left in this window (0 = outside)
   const t = now.getHours() * 60 + now.getMinutes(), a = hm(c.start), b = hm(c.end);
   const inside = a < b ? t >= a && t < b : t >= a || t < b;
-  // owner 2026-12-21: no live on the rest days (Monday: no electricity) — none starts that day, and a live of the night
-  // before must end by midnight
-  const off = settings().offDays || [];
-  if (!inside || off.includes(now.getDay())) return 0;
-  const left = ((b - t) + 1440) % 1440;
-  return off.includes((now.getDay() + 1) % 7) ? Math.min(left, 1440 - t) : left;
+  // owner 2026-12-21: no electricity on Monday after 09:00 → settings.off = [{ day: 1, from: '09:00', to: '24:00' }]:
+  // no live starts inside such a time, and a live before it must end before it starts
+  if (!inside) return 0;
+  let left = ((b - t) + 1440) % 1440;
+  const nowAbs = now.getDay() * 1440 + t, WEEK = 7 * 1440;
+  for (const o of settings().off || []) {
+    const f = o.day * 1440 + hm(o.from), e = o.day * 1440 + hm(o.to || '24:00');
+    if (nowAbs >= f && nowAbs < e) return 0;
+    left = Math.min(left, ((f - nowAbs) + WEEK) % WEEK);
+  }
+  return left;
 }
 function lessonsOf(course) {
   if (!NS.lists[course]?.length) {

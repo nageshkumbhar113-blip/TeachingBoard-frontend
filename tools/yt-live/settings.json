@@ -271,8 +271,12 @@
    "liveMin": 65
   }
  ],
- "offDays": [
-  1
- ],
- "restMin": 5
+ "restMin": 5,
+ "off": [
+  {
+   "day": 1,
+   "from": "09:00",
+   "to": "24:00"
+  }
+ ]
 }
