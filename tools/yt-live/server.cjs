@@ -428,7 +428,12 @@ async function nightLive(j, test = false) {
     let done = false;
     for (let i = 0; i < 10 && !done; i++) { try { await YT.finish(vid, { ...parts, publishAt }); done = true; } catch (e) { log('finish retry', e.message); await wait(60000); } }
     fs.writeFileSync(path.join(tdir, j.base + '.txt'), '﻿' + uploadSheet(j, ch, j.end.n || 20) + `\r\nYouTube: https://youtu.be/${vid}\r\nPublic: ${publishAt || '(private test)'}\r\n`);
-    if (!test) { NS.done[j.code] = { vid, at: new Date().toISOString(), publishAt, title: j.title, ok: done }; saveNS(); }
+    if (!test) {
+      NS.done[j.code] = { vid, at: new Date().toISOString(), publishAt, title: j.title, ok: done };
+      // 🎬 the app's default video of this lesson test (backend /api/engine-videos; shown from its public time)
+      if (done && publishAt) (NS.send = NS.send || []).push({ exam: j.exam, lang: vlangOf(j), subject: j.subject, lesson: j.lesson, no: j.no, course: j.key, title: j.title, video_id: vid, public_at: publishAt });
+      saveNS(); sendVideos();
+    }
     NIGHT.msg = `${j.title}: done → public ${publishAt || 'no (test)'}`; log('night: done', j.code, vid, publishAt);
     return { vid, publishAt, finished: done };
   } catch (e) {
@@ -438,6 +443,19 @@ async function nightLive(j, test = false) {
     return { error: e.message, vid };
   } finally { REC.cur = null; NIGHT.busy = false; NIGHT.lastEnd = Date.now(); }
 }
+// the language the app makes this test in (student-app/dtEngine.js langFor): English medium → en (मराठी stays mr)
+const vlangOf = j => j.lang === 'en' ? (j.subject === 'मराठी' ? 'mr' : 'en') : j.lang === 'semi' ? 'semi' : 'mr';
+// ~/.nks-youtube/backend.json = { url, key } (key = Render env ENGINE_VIDEO_KEY); unsent videos wait in night.json
+async function sendVideos() {
+  const cfg = readJ(path.join(YT.DIR, 'backend.json'), null), list = NS.send || [];
+  if (!cfg?.key || !list.length) return;
+  try {
+    const r = await fetch(String(cfg.url).replace(/\/+$/, '') + '/engine-videos/tool', { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-engine-video-key': cfg.key }, body: JSON.stringify({ videos: list }) });
+    const j = await r.json().catch(() => ({}));
+    if (r.ok && j.success) { NS.send = []; saveNS(); log('app videos sent:', j.saved); } else log('app videos not sent:', r.status, j.message || '');
+  } catch (e) { log('app videos not sent:', e.message); }
+}
+setInterval(() => sendVideos().catch(() => {}), 15 * 60e3);
 async function nightRestore() {
   try { await pageUrl(''); await obsRequest('SetProfileParameter', { parameterCategory: 'SimpleOutput', parameterName: 'VBitrate', parameterValue: '2500' }); await obsRequest('SetVideoSettings', { baseWidth: 1920, baseHeight: 1080, outputWidth: 1280, outputHeight: 720 }); } catch { /* OBS closed */ }
 }

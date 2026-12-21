@@ -3480,6 +3480,21 @@ const API = (() => {
     const token = await ensureStudentSession();
     return (await _sharedGet('tvideos|' + token, 60000, () => request('/teacher-videos/for-me', { headers: { Authorization: `Bearer ${token}` } })))?.data || [];
   }
+  // 🎬 NKs's default video of each lesson Test 1–4 (owner 2026-12-21): { "exam|lang|subject|lesson|no": { v, t } }.
+  // No login (free children too). Kept in localStorage, so an offline phone still has yesterday's list.
+  async function fetchEngineVideos(exam, lang) {
+    const k = `ev|${exam}|${lang}`;
+    let old = null; try { old = JSON.parse(localStorage.getItem(k) || 'null'); } catch { /* none */ }
+    if (old && Date.now() - old.at < 3 * 3600e3) return old.data || {};
+    try {
+      const r = await _sharedGet(k, 600000, () => request(`/engine-videos?exam=${encodeURIComponent(exam)}&lang=${encodeURIComponent(lang)}`));
+      const data = r?.data || {};
+      try { localStorage.setItem(k, JSON.stringify({ at: Date.now(), data })); } catch { /* full */ }
+      return data;
+    } catch { return old?.data || {}; }
+  }
+  async function adminEngineVideos() { return (await request('/engine-videos/admin', { headers: await _adminAuth() }))?.data || []; }
+  async function adminHideEngineVideo(key, hidden) { return request('/engine-videos/admin/hide', { method: 'POST', headers: await _adminAuth(), body: JSON.stringify({ key, hidden }) }); }
   // admin: every teacher's videos · take one off the students' side (or put it back)
   async function adminTeacherVideos(q = '') {
     return (await request(`/teacher-videos/admin${q ? '?q=' + encodeURIComponent(q) : ''}`, { headers: await _adminAuth() }))?.data || [];
@@ -3659,7 +3674,7 @@ const API = (() => {
     fetchTeacherSlsQuestions, createTeacherSlsPaperManual, fetchMcqBankAdmin, fetchMcqBankTeacher, fetchQuizzesTeacher,
     fetchTeacherSlsPapers, fetchTeacherSlsPaper,
     fetchStudentExerciseQuestions,
-    teacherVideos, teacherOrders, fetchMyTeacherVideos, adminTeacherVideos, adminRemoveTeacherVideo,
+    teacherVideos, teacherOrders, fetchMyTeacherVideos, adminTeacherVideos, adminRemoveTeacherVideo, fetchEngineVideos, adminEngineVideos, adminHideEngineVideo,
     schStockGet, schStockSave, schStockBatch, schStockDeleteBatch, schStockDeleteItem,
     fetchYoutubeVideosForExercise, recordYoutubeVideoOpen,
   };

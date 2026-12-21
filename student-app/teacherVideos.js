@@ -24,7 +24,7 @@ const TEACHER_VIDEOS = (() => {
       || s.match(/^https?:\/\/(?:www\.|m\.)?(?:youtube|youtube-nocookie)\.com\/(?:shorts|live|embed)\/([A-Za-z0-9_-]{11})/);
     return m ? m[1] : /^[A-Za-z0-9_-]{11}$/.test(s) ? s : '';
   }
-  const whereText = v => [v.batch || 'सगळे माझे students', v.chapter, v.exercise_no ? `Exercise ${v.exercise_no}` : v.concept_title ? `📓 ${v.concept_title}` : v.quiz_title ? `📝 ${v.quiz_title}` : ''].filter(Boolean).join(' · ');
+  const whereText = v => [v.batch || 'सगळे माझे students', v.chapter, v.exercise_no ? `Exercise ${v.exercise_no}` : v.concept_title ? `📓 ${v.concept_title}` : v.quiz_title ? `📝 ${v.quiz_title}` : v.engine_no ? `🎯 टेस्ट ${v.engine_no}` : ''].filter(Boolean).join(' · ');
   const play = (v, record) => window.VIDEO_TEACHER_SELECT?.play?.(record ? v.id : null, v.video_id, v.title);
 
   // ══ Teacher: the "🎬 Videos" tab ══════════════════════════════════════════
@@ -50,7 +50,7 @@ const TEACHER_VIDEOS = (() => {
           <label class="tv-l">विषय<select id="tv-subject" class="td-modal-select"><option value="">— विषय (हवं असेल तर) —</option></select></label>
           <label class="tv-l">धडा<select id="tv-chapter" class="td-modal-select"><option value="">— धडा —</option></select></label>
           <label class="tv-l">कुठे दाखवायचा<select id="tv-kind" class="td-modal-select">
-            <option value="">फक्त "माझ्या सरांचे Videos" यादीत</option><option value="exercise">📝 एका Exercise जवळ</option><option value="concept">📓 एका Notes जवळ</option><option value="quiz">🧪 एका Test जवळ</option></select></label>
+            <option value="">फक्त "माझ्या सरांचे Videos" यादीत</option><option value="exercise">📝 एका Exercise जवळ</option><option value="concept">📓 एका Notes जवळ</option><option value="quiz">🧪 एका Test जवळ</option><option value="engine">🎯 धड्याची Test 1–4 (NKs व्हिडिओच्या जागी)</option></select></label>
           <label class="tv-l hidden" id="tv-item-l"><span id="tv-item-name">निवडा</span><select id="tv-item" class="td-modal-select"></select></label>
         </div>
         <label class="tv-chk"><input type="checkbox" id="tv-notify" checked /> 🔔 students आणि पालकांना notification पाठवा</label>
@@ -133,6 +133,11 @@ const TEACHER_VIDEOS = (() => {
         $('tv-item-name').textContent = 'Notes';
         const list = (await API.teacherVideos('GET', '/pick/concepts' + qs))?.data || [];
         sel.innerHTML = list.length ? list.map(c => `<option value="${esc(c.id)}" data-title="${esc(c.title)}">${esc(c.title)}</option>`).join('') : '<option value="">या धड्यात Notes नाहीत</option>';
+      } else if (kind === 'engine') {
+        // 🎯 owner 2026-12-21: the lesson's Test 1–4 (the same questions for every student) — the teacher's video is
+        // shown instead of NKs's default video of that test
+        $('tv-item-name').textContent = 'धड्याची Test';
+        sel.innerHTML = ['सोपी', 'मध्यम', 'कठीण', 'मिक्स'].map((lv, i) => `<option value="${i + 1}" data-title="${esc(chapter)} टेस्ट ${i + 1}">टेस्ट ${i + 1} (${lv})</option>`).join('');
       } else {
         $('tv-item-name').textContent = 'Test';
         const list = (await API.teacherVideos('GET', '/pick/quiz-tests' + qs))?.data || [];
@@ -144,11 +149,12 @@ const TEACHER_VIDEOS = (() => {
   function _body() {
     const kind = $('tv-kind').value, item = $('tv-item'), opt = item.selectedOptions?.[0];
     const batch = $('tv-batch').value, subject = batch ? $('tv-subject').value : '', chapter = batch ? $('tv-chapter').value : '';
-    const b = { url: $('tv-url').value.trim(), title: $('tv-title').value.trim(), batch, subject, chapter, exercise_no: '', concept_id: '', concept_title: '', quiz_id: '', quiz_title: '' };
+    const b = { url: $('tv-url').value.trim(), title: $('tv-title').value.trim(), batch, subject, chapter, exercise_no: '', concept_id: '', concept_title: '', quiz_id: '', quiz_title: '', engine_no: '' };
     if (batch && chapter && kind && item.value) {
       if (kind === 'exercise') b.exercise_no = item.value;
       if (kind === 'concept') { b.concept_id = item.value; b.concept_title = opt?.dataset.title || ''; }
       if (kind === 'quiz') { b.quiz_id = item.value; b.quiz_title = opt?.dataset.title || ''; }
+      if (kind === 'engine') b.engine_no = item.value;
     }
     return b;
   }
@@ -195,9 +201,9 @@ const TEACHER_VIDEOS = (() => {
     if (v.batch) {
       $('tv-subject').value = v.subject || ''; await _onSubject();
       $('tv-chapter').value = v.chapter || '';
-      $('tv-kind').value = v.exercise_no ? 'exercise' : v.concept_id ? 'concept' : v.quiz_id ? 'quiz' : '';
+      $('tv-kind').value = v.exercise_no ? 'exercise' : v.concept_id ? 'concept' : v.quiz_id ? 'quiz' : v.engine_no ? 'engine' : '';
       await _onKind();
-      $('tv-item').value = v.exercise_no || v.concept_id || v.quiz_id || '';
+      $('tv-item').value = v.exercise_no || v.concept_id || v.quiz_id || v.engine_no || '';
     }
     $('tv-form-title').textContent = '✏️ Video बदला';
     $('tv-save').textContent = '💾 बदल जतन करा';

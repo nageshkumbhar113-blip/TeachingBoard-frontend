@@ -565,6 +565,9 @@ const DT_ENGINE = (() => {
           `<b>${esc(qz.title)}</b>: ${sc} (${pc}%). At ${PASS}% we move on — read the solutions of the wrong ones and try again 💪 Or take the next test now if you like.`));
         UI.buttons([[T('🔁 हीच test पुन्हा', '🔁 This test again'), () => UI.open(qz.quiz_id)], [T('⬆️ पुढची test दे', '⬆️ Next test'), goNext], [T('📚 दुसरा धडा', '📚 Another lesson'), () => pickSubject()]]);
       }
+      // 🎬 this test solved on video (owner 2026-12-21): the student's own teacher's video, else NKs's default one
+      const vid = await testVideo(qz);
+      if (vid) UI.buttons([[T('🎬 या टेस्टचा व्हिडिओ पाहा', "🎬 Watch this test's video"), () => window.VIDEO_TEACHER_SELECT?.play?.(vid.id || null, vid.v, vid.t)]]);
       if (now) post = [pc, lessonDone ? 'lesson:' + d.subject + '|' + d.lesson : ''];
     } else {
       note(T('📚 प्रत्येक धड्याच्या 4 tests: सोपी, मध्यम, कठीण, मिक्स — 20 प्रश्न, 40 गुण.', '📚 Every lesson has 4 tests: Easy, Medium, Hard, Mix — 20 questions, 40 marks.'));
@@ -576,6 +579,17 @@ const DT_ENGINE = (() => {
     await practiceOffer(at);
     // 5) only after a test just done: Test Series (free), rating, share — said by afterChat(), after the Study Plan
     _post = post ? [prof, at, ...post] : null;
+  }
+  // 🎬 the video of a lesson Test 1–4: a video the student's own teacher put on this test (Teacher › Videos › धड्याची
+  // Test) wins; else NKs's default video (tools/yt-live → /api/engine-videos). null = none yet.
+  async function testVideo(qz) {
+    const d = qz?.dt; if (!d?.no || !d.lesson) return null;
+    try {
+      const mine = (await API.fetchMyTeacherVideos().catch(() => [])).find(v => v.engine_no === String(d.no) && v.chapter === qz.chapter && v.subject === qz.subject);
+      if (mine) return { v: mine.video_id, t: mine.title, id: mine.id };
+      const x = (await API.fetchEngineVideos(d.exam, d.lang))[[d.exam, d.lang, d.subject, d.lesson, d.no].join('|')];
+      return x ? { v: x.v, t: x.t || qz.title } : null;
+    } catch { return null; }
   }
   let _post = null;
   async function afterChat() { const p = _post; _post = null; if (p && UI) await afterTest(...p); }
