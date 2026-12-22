@@ -195,12 +195,12 @@ const SLUG = { 4: 'mh-scholarship-4', 7: 'mh-scholarship-7', aissee6: 'aissee-6'
 const TG = { 'tet1-mr': 'NksTETpaper1', 'tet2ms-mr': 'NKsMahaTET2MS', 'tet2ss-mr': 'NKsTET2SS' };
 // what people search: the exam's short name (+ the year of the next paper for the school exams)
 const EXAM_TXT = {
-  4: { mr: '4थी शिष्यवृत्ती परीक्षा 2027', en: '4th Scholarship Exam 2027', short: '4थी', tags: ['4थी शिष्यवृत्ती', 'शिष्यवृत्ती परीक्षा 2027', 'scholarship exam 4th', 'शिष्यवृत्ती परीक्षा 4थी', 'scholarship exam maharashtra', 'पूर्व उच्च प्राथमिक शिष्यवृत्ती'] , color: ['#1e4fd8', '#0b2a7a'] },
-  7: { mr: '7वी शिष्यवृत्ती परीक्षा 2027', en: '7th Scholarship Exam 2027', short: '7वी', tags: ['7वी शिष्यवृत्ती', 'शिष्यवृत्ती परीक्षा 2027', 'scholarship exam 7th', 'शिष्यवृत्ती परीक्षा 7वी', 'scholarship exam maharashtra', 'पूर्व माध्यमिक शिष्यवृत्ती'], color: ['#11895a', '#064d31'] },
-  aissee6: { mr: 'सैनिक स्कूल प्रवेश परीक्षा AISSEE 2027', en: 'Sainik School AISSEE 2027 Class 6', short: 'AISSEE', tags: ['sainik school', 'AISSEE 2027', 'सैनिक स्कूल', 'sainik school class 6'], color: ['#7a3fc4', '#3b1670'] },
-  tet1: { mr: 'MAHA TET पेपर 1', en: 'MAHA TET Paper 1', short: 'TET', tags: ['MAHA TET', 'mahatet paper 1', 'टीईटी', 'maha tet 2026'], color: ['#d0521b', '#6e2405'] },
-  tet2ms: { mr: 'MAHA TET पेपर 2 गणित-विज्ञान', en: 'MAHA TET Paper 2 Maths-Science', short: 'TET', tags: ['MAHA TET', 'mahatet paper 2'], color: ['#d0521b', '#6e2405'] },
-  tet2ss: { mr: 'MAHA TET पेपर 2 सामाजिक शास्त्रे', en: 'MAHA TET Paper 2 Social Science', short: 'TET', tags: ['MAHA TET', 'mahatet paper 2'], color: ['#d0521b', '#6e2405'] },
+  4: { kw: '4 थी स्कॉलरशिप 2027', kwEn: '4th Scholarship 2027', thumb: 'स्कॉलरशिप 2027 · शिष्यवृत्ती', more: ['4 थी स्कॉलरशिप', '4 थी स्कॉलरशिप 2027', 'इयत्ता चौथी स्कॉलरशिप', '4th scholarship exam 2027', 'scholarship exam 4th class maharashtra', 'शिष्यवृत्ती परीक्षा सराव प्रश्नपत्रिका', 'स्कॉलरशिप सराव पेपर'], mr: '4थी शिष्यवृत्ती परीक्षा 2027', en: '4th Scholarship Exam 2027', short: '4थी', tags: ['4थी शिष्यवृत्ती', 'शिष्यवृत्ती परीक्षा 2027', 'scholarship exam 4th', 'शिष्यवृत्ती परीक्षा 4थी', 'scholarship exam maharashtra', 'पूर्व उच्च प्राथमिक शिष्यवृत्ती'] , color: ['#1e4fd8', '#0b2a7a'] },
+  7: { kw: '7 वी स्कॉलरशिप 2027', kwEn: '7th Scholarship 2027', thumb: 'स्कॉलरशिप 2027 · शिष्यवृत्ती', more: ['7 वी स्कॉलरशिप', '7 वी स्कॉलरशिप 2027', 'इयत्ता सातवी स्कॉलरशिप', '7th scholarship exam 2027', 'scholarship exam 7th class maharashtra', 'शिष्यवृत्ती परीक्षा सराव प्रश्नपत्रिका', 'स्कॉलरशिप सराव पेपर', 'NMMS'], mr: '7वी शिष्यवृत्ती परीक्षा 2027', en: '7th Scholarship Exam 2027', short: '7वी', tags: ['7वी शिष्यवृत्ती', 'शिष्यवृत्ती परीक्षा 2027', 'scholarship exam 7th', 'शिष्यवृत्ती परीक्षा 7वी', 'scholarship exam maharashtra', 'पूर्व माध्यमिक शिष्यवृत्ती'], color: ['#11895a', '#064d31'] },
+  aissee6: { kw: 'Sainik School 2027 Class 6', kwEn: 'Sainik School 2027 Class 6', thumb: 'Sainik School 2027', more: ['sainik school entrance exam 2027', 'AISSEE class 6 practice'], mr: 'सैनिक स्कूल प्रवेश परीक्षा AISSEE 2027', en: 'Sainik School AISSEE 2027 Class 6', short: 'AISSEE', tags: ['sainik school', 'AISSEE 2027', 'सैनिक स्कूल', 'sainik school class 6'], color: ['#7a3fc4', '#3b1670'] },
+  tet1: { kw: 'Maha TET 2026 पेपर 1', kwEn: 'Maha TET 2026 Paper 1', thumb: 'Maha TET 2026 · पेपर 1', more: ['Maha TET 2026', 'TET 2026 marathi', 'maha tet question paper', 'TET PYQ', 'टीईटी सराव प्रश्न', 'शिक्षक पात्रता परीक्षा'], mr: 'MAHA TET पेपर 1', en: 'MAHA TET Paper 1', short: 'TET', tags: ['MAHA TET', 'mahatet paper 1', 'टीईटी', 'maha tet 2026'], color: ['#d0521b', '#6e2405'] },
+  tet2ms: { kw: 'TET 2026 पेपर 2 गणित-विज्ञान', kwEn: 'Maha TET 2026 Paper 2 Maths-Science', thumb: 'Maha TET 2026 · पेपर 2 गणित-विज्ञान', more: ['Maha TET 2026', 'tet paper 2 maths science', 'maha tet question paper', 'शिक्षक पात्रता परीक्षा'], mr: 'MAHA TET पेपर 2 गणित-विज्ञान', en: 'MAHA TET Paper 2 Maths-Science', short: 'TET', tags: ['MAHA TET', 'mahatet paper 2'], color: ['#d0521b', '#6e2405'] },
+  tet2ss: { kw: 'TET 2026 पेपर 2 सामाजिक शास्त्रे', kwEn: 'Maha TET 2026 Paper 2 Social Science', thumb: 'Maha TET 2026 · पेपर 2 सामाजिक शास्त्रे', more: ['Maha TET 2026', 'tet paper 2 social science', 'maha tet question paper', 'शिक्षक पात्रता परीक्षा'], mr: 'MAHA TET पेपर 2 सामाजिक शास्त्रे', en: 'MAHA TET Paper 2 Social Science', short: 'TET', tags: ['MAHA TET', 'mahatet paper 2'], color: ['#d0521b', '#6e2405'] },
 };
 const MED = { mr: 'मराठी माध्यम', semi: 'सेमी इंग्रजी', en: 'English medium' };
 const LEVEL = { mr: ['सोपी', 'मध्यम', 'कठीण', 'मिक्स'], en: ['Easy', 'Medium', 'Hard', 'Mix'] };
@@ -226,25 +226,37 @@ function uploadSheet(j, chapters, n, asParts) {
   const E = j.en, ex = j.ex;
   // YouTube chapters: the first at 0:00, each at least 10 s
   const ch = []; for (const c of chapters) { if (!ch.length) { ch.push({ ...c, t: 0 }); continue; } if (c.t - ch[ch.length - 1].t >= 10000) ch.push(c); }
-  const title = E ? `${j.title} | ${ex.en} | Solved Questions | NKs EduOrbit` : `${j.title} | ${ex.mr} | सोडवलेले प्रश्न | NKs EduOrbit`;
-  const tags = [...new Set([j.les, `${j.les} ${ex.short}`, j.title, ...ex.tags, E ? 'solved questions' : 'सोडवलेले प्रश्न', 'NKs EduOrbit', 'Digital Teacher'])];
-  const hash = ['#' + ex.short.replace(/\s/g, ''), E ? '#ScholarshipExam' : '#शिष्यवृत्ती', '#' + j.les.replace(/[\s0-9]+/g, '')].filter(x => x.length > 2);
+  // SEO (owner 2026-12-22, from a YouTube search study): the words people type first ("4 थी स्कॉलरशिप 2027", "TET 2026 मराठी"),
+  // then subject + lesson, then "सराव प्रश्न टेस्ट N" — nobody searches "टेस्ट 1" alone. MAHA TET Marathi / English / CDP are
+  // the same for papers 1 and 2: made once (tet1) and named "पेपर 1 व 2".
+  const SHARED = ["मराठी", "English", "बालमानसशास्त्र"], both = String(j.exam).startsWith("tet") && SHARED.includes(j.subject);
+  const kw = E ? (ex.kwEn || ex.en) : both ? "Maha TET 2026" : (ex.kw || ex.mr), subj = j.subject && j.subject !== j.les ? `${j.subject}: ` : "";
+  const lesName = E ? shortLesson(j.lesson_en || j.lesson) : j.les;
+  const tail = E ? `Practice Questions Test ${j.no} with Solutions` : `सराव प्रश्न टेस्ट ${j.no} स्पष्टीकरणासह`;
+  const both12 = both ? (E ? " | Paper 1 & 2" : " | पेपर 1 व 2") : "";
+  let title = `${kw} | ${subj}${lesName} | ${tail}${both12}`;
+  if (title.length > 100) title = `${kw} | ${lesName} | ${tail}${both12}`;
+  if (title.length > 100) title = `${kw} | ${lesName} | ${E ? "Test" : "सराव टेस्ट"} ${j.no}${both12}`;
+  const tags = [...new Set([`${kw} ${lesName}`, `${lesName} ${E ? "practice questions" : "सराव प्रश्न"}`, lesName, ...(j.subject ? [`${ex.short} ${j.subject}`] : []), kw, ...(ex.more || []), ...ex.tags, E ? "solved questions" : "प्रश्नोत्तरे", "NKs EduOrbit"])].map(t => String(t).replace(/[,<>"]/g, " ").replace(/s+/g, " ").trim()).filter(t => t && t.length <= 60).reduce((a, t) => (a.reduce((n, x) => n + x.length + (/s/.test(x) ? 3 : 1), 0) + t.length + 3 < 450 ? [...a, t] : a), []);   // YouTube: tags ≤ 500 (a tag with a space counts its quotes)
+  const hash = (String(j.exam).startsWith("tet") ? ["#TET2026", "#MahaTET", "#टीईटी"] : E ? ["#ScholarshipExam", "#" + String(ex.short).replace(/s/g, "") + "Scholarship", "#Scholarship2027"] : ["#" + String(ex.short).replace(/s/g, "") + "स्कॉलरशिप", "#स्कॉलरशिप2027", "#शिष्यवृत्तीपरीक्षा"]);
+  const lead = E ? `${kw} – ${subj}${lesName}: practice questions test ${j.no} (${j.level}) with full solutions. ${ex.en} practice paper questions, explained step by step.`
+    : `${kw} – ${subj}${lesName}: सराव प्रश्न टेस्ट ${j.no} (${j.level}) उत्तरे व स्पष्टीकरणासह. ${both ? "MAHA TET पेपर 1 व पेपर 2 दोन्हीसाठी. " : ""}${ex.mr} सराव प्रश्नपत्रिका — प्रत्येक प्रश्न टप्प्याटप्प्याने.`;
   const desc = E ? [
-    `${ex.en} – ${j.title} (${j.level}): all ${n} questions solved step by step, with the easy way, the trick and the common mistake.`,
+    lead, `All ${n} questions solved step by step, with the easy way, the trick and the common mistake.`,
     ``, j.testLink === j.play ? `📝 Take this test in the app:` : `📝 Take this test FREE (no login):`, j.testLink, ``,
     `💬 WhatsApp – free test + daily practice:`, j.wa, ...(j.tg ? [``, `📢 Telegram:`, j.tg] : []), ``,
     `📱 NKs EduOrbit app (tests for every lesson + Digital Teacher):`, j.play, ``, `🎬 See the app in 1 minute:`, PROMO, ``,
     ...(j.nextTitle ? [`▶ Next video: ${j.nextTitle}`, ``] : []),
     ...ch.map(c => `${hms(c.t)} ${c.label}`), ``, hash.join(' ')]
     : [
-    `${ex.mr} – ${j.title} (${j.level}): सगळे ${n} प्रश्न टप्प्याटप्प्याने सोडवले आहेत, सोपी पद्धत, युक्ती आणि नेहमीची चूक सोबत.`,
+    lead, `सगळे ${n} प्रश्न टप्प्याटप्प्याने सोडवले आहेत, सोपी पद्धत, युक्ती आणि नेहमीची चूक सोबत.`,
     ``, j.testLink === j.play ? `📝 ही टेस्ट ॲपमध्ये सोडवा:` : `📝 हीच टेस्ट मोफत सोडवा (login नाही):`, j.testLink, ``,
     `💬 WhatsApp वर मोफत टेस्ट + रोजचा सराव:`, j.wa, ...(j.tg ? [``, `📢 Telegram चॅनेल:`, j.tg] : []), ``,
     `📱 NKs EduOrbit ॲप (प्रत्येक धड्याच्या टेस्ट + डिजिटल टीचर):`, j.play, ``, `🎬 ॲप कसं आहे ते पाहा (NKs Play promo):`, PROMO, ``,
     ...(j.nextTitle ? [`▶ पुढचा व्हिडिओ: ${j.nextTitle}`, ``] : []),
     ...ch.map(c => `${hms(c.t)} ${c.label}`), ``, hash.join(' ')];
   const pin = E ? `📝 Free test: ${j.testLink}\n💬 WhatsApp: ${j.wa}` : `📝 ही टेस्ट मोफत 👉 ${j.testLink}\n💬 WhatsApp 👉 ${j.wa}`;
-  const P = { title: title.length > 100 ? `${j.title} | ${ex.short} | NKs EduOrbit` : title, description: desc.join('\n'), pin, tags, playlist: `${ex.mr} – ${MED[j.lang] || j.lang}` };
+  const P = { title, description: desc.join('\n'), pin, tags, playlist: `${ex.mr} – ${MED[j.lang] || j.lang}` };
   if (asParts) return P;
   return [
     '===== शीर्षक (Title) =====', P.title, '',
@@ -352,7 +364,8 @@ function lessonsOf(course) {
     NS.lists[course] = JSON.parse(execSync(`node rec.cjs ${course} "" 1-4 --json`, { cwd: __dirname, encoding: 'utf8', maxBuffer: 1 << 26 }));
     saveNS();
   }
-  return NS.lists[course];
+  // MAHA TET paper 2: मराठी / English / बालमानसशास्त्र are the same lessons as paper 1 → made once there (owner 2026-12-22: no duplicate videos)
+  return NS.lists[course].filter(x => !(/^tet2/.test(course) && ['मराठी', 'English', 'बालमानसशास्त्र'].includes(x.subject)));
 }
 // Test 1 of every lesson (courses take turns), then Test 2, 3, 4
 function nightNext(cs = windows()[0].courses) {

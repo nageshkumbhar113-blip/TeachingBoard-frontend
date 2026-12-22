@@ -432,12 +432,12 @@
   function thumbnail() {
     const ex = J.ex, len = [...J.les].length, fsz = len <= 9 ? 200 : len <= 14 ? 160 : len <= 20 ? 124 : 100;
     const face = document.getElementById('tface').outerHTML.replace('id="tface"', 'class="th-face"');
-    const exam = J.en ? ex.en : ex.mr.replace(/^\S+\s+/, '');
+    const exam = J.en ? (ex.kwEn || ex.en) : (ex.thumb || ex.mr.replace(/^\S+\s+/, ''));   // the words people search (2026-12-22)
     const el = document.createElement('div'); el.id = 'thumb'; el.style.background = `linear-gradient(135deg, ${ex.color[0]}, ${ex.color[1]})`;
     el.innerHTML = `<div class="th-top"><span class="th-cls">${esc(ex.short)}</span><span class="th-exam">${esc(exam)}</span></div>
       <div class="th-les" style="font-size:${fsz}px">${esc(J.en ? J.title.replace(/ Test \d$/, '') : J.les)}</div>
       <div class="th-test">${T('टेस्ट', 'Test')} ${J.no}<small>${esc(J.level)}</small></div>
-      <div class="th-foot">✔ ${T('सगळे प्रश्न सोडवून + युक्ती', 'All questions solved + tricks')}</div>
+      <div class="th-foot">✔ ${T('सराव प्रश्न + उत्तरे + सोपी युक्ती', 'Practice questions + answers + tricks')}</div>
       ${face}<div class="th-brand"><span class="logo">NKs</span> EduOrbit</div>`;
     $('stage').appendChild(el);
   }

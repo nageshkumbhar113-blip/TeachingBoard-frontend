@@ -3,7 +3,7 @@
 // Files (never in git): ~/.nks-youtube/client.json (downloaded from Cloud Console › Credentials) and token.json.
 const fs = require('fs'), path = require('path'), os = require('os');
 const DIR = path.join(os.homedir(), '.nks-youtube'), CLIENT = path.join(DIR, 'client.json'), TOKEN = path.join(DIR, 'token.json');
-const SCOPE = 'https://www.googleapis.com/auth/youtube';
+const SCOPE = 'https://www.googleapis.com/auth/youtube https://www.googleapis.com/auth/yt-analytics.readonly';   // + Analytics (views, CTR, watch time) — needs a new login once
 const API = 'https://www.googleapis.com/youtube/v3';
 fs.mkdirSync(DIR, { recursive: true });
 const readJ = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return d; } };
