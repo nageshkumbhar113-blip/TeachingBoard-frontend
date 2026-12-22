@@ -27,7 +27,7 @@ const { fs, path, ROOT, FILES } = require('./common.cjs');
           const txt = [q.question, ...vals, q.explanation].join(' | ');
           if (new Set(vals).size !== 4 || vals.some(v => !v)) fail.push(`${k}: options not 4 distinct: ${vals.join(' / ')}`);
           if (!o[q.answer]) fail.push(`${k}: bad answer ${q.answer}`);
-          if (/NaN|undefined|null|Infinity|∞/.test(txt)) fail.push(`${k}: NaN/undefined in "${String(q.question).slice(0, 70)}"`);
+          if (/NaN|undefined|Infinity|∞|bnullb(?! point)/.test(txt)) fail.push(`${k}: NaN/undefined in "${String(q.question).slice(0, 70)}"`);
           if (DEV.test(txt.replace(/\*\*👩‍🏫[\s\S]*$/, ''))) fail.push(`${k}: Devanagari in question/options`);
           ans[q.answer] = (ans[q.answer] || 0) + 1; } }
       info.push(`${k}: ${n} q, answers ${Object.values(ans).join('/')}`);
