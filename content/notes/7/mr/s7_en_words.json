@@ -1,9 +1,9 @@
 {
  "id": "s7_en_words",
  "lesson": "Words and phrases",
- "title": "शब्द व वाक्प्रचार",
+ "title": "शब्द व वाक्प्रचार (English)",
  "sub": "",
- "read_min": 8,
+ "read_min": 20,
  "paper_q": "दरवर्षी 1–3 प्रश्न",
  "blocks": [
   {
@@ -30,6 +30,53 @@
      ]
     }
    ]
+  },
+  {
+   "t": "step",
+   "title": "धड्याचा नकाशा",
+   "goal": "संपूर्ण धडा एका नजरेत",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "शब्द व वाक्प्रचार (English)",
+     "root": "हा धडा",
+     "kids": [
+      {
+       "h": "Opposites and spelling"
+      },
+      {
+       "h": "Phrases and idioms"
+      },
+      {
+       "h": "Similes"
+      },
+      {
+       "h": "Same-sound words"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "हे आधी समजून घ्या",
+   "goal": "शब्द व संकल्पना",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "लक्षात ठेवा",
+     "items": [
+      "**Opposites:** with prefixes un-, dis-, im- (happy — unhappy).",
+      "**Idioms:** a piece of cake (very easy), once in a blue moon (rarely).",
+      "**Similes:** as brave as a lion, as busy as a bee.",
+      "**Homophones:** their / there, hear / here."
+     ]
+    }
+   ],
+   "n": 2
   },
   {
    "t": "step",
@@ -62,7 +109,137 @@
       ]
      ]
     }
-   ]
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "परीक्षेतील प्रश्नप्रकार व पद्धत",
+   "goal": "प्रश्न ओळखा → पद्धत वापरा",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "परीक्षेतील प्रश्नप्रकार व पद्धत",
+     "head": [
+      "प्रश्नप्रकार",
+      "कसा ओळखायचा",
+      "पद्धत"
+     ],
+     "rows": [
+      [
+       "Opposite",
+       "word",
+       "prefix / word"
+      ],
+      [
+       "Idiom meaning",
+       "phrase",
+       "not literal"
+      ],
+      [
+       "Simile",
+       "\"as … as\"",
+       "fixed pairs"
+      ],
+      [
+       "Spelling",
+       "four options",
+       "letter by letter"
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "सोडवलेली उदाहरणे",
+   "goal": "प्रत्येक पायरी पाहा",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "सोडवलेली उदाहरणे",
+     "head": [
+      "प्रश्न",
+      "पायऱ्या → उत्तर"
+     ],
+     "rows": [
+      [
+       "Opposite of \"agree\"",
+       "disagree"
+      ],
+      [
+       "\"a piece of cake\"",
+       "very easy"
+      ],
+      [
+       "as white as __",
+       "snow"
+      ],
+      [
+       "\"I can __ you\" (hear / here)",
+       "hear"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "स्वतः सोडवा",
+   "goal": "उत्तर झाकून सोडवा",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "6 प्रश्न — उत्तर कंसात",
+     "items": [
+      "Opposite of \"possible\"? (impossible)",
+      "as cool as a __? (cucumber)",
+      "\"break the ice\"? (start talking)",
+      "Correct: recieve / receive? (receive)",
+      "their / there: \"Put it __.\" (there)",
+      "Opposite of \"honest\"? (dishonest)"
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "उजळणी — एका पानात संपूर्ण धडा",
+   "goal": "परीक्षेआधी 2 मिनिटे",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "हे आठवले तर धडा पक्का",
+     "items": [
+      "Prefix opposites; idioms; similes; homophones."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "पालक व शिक्षकांसाठी",
+   "goal": "घरी व वर्गात कसे शिकवायचे",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "असे शिकवा",
+     "items": [
+      "रोज 10 मिनिटे वाचन व 5 नवे शब्द.",
+      "मुलाला नियम स्वतःच्या शब्दांत सांगायला लावा."
+     ]
+    }
+   ],
+   "n": 8
   },
   {
    "t": "step",
@@ -83,13 +260,15 @@
       ]
      ]
     }
-   ]
+   ],
+   "n": 9
   },
   {
    "t": "trap",
    "title": "इथे चूक होते",
    "items": [
-    "phrase चा अर्थ शब्दशः घेऊ नका."
+    "phrase चा अर्थ शब्दशः घेऊ नका.",
+    "Idioms are not literal."
    ]
   }
  ]

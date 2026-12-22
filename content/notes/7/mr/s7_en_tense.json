@@ -1,9 +1,9 @@
 {
  "id": "s7_en_tense",
  "lesson": "Grammar: tenses, voice, speech",
- "title": "काळ, प्रयोग व कथन",
+ "title": "काळ, प्रयोग व कथन (English)",
  "sub": "",
- "read_min": 8,
+ "read_min": 20,
  "paper_q": "दरवर्षी 1–3 प्रश्न",
  "blocks": [
   {
@@ -40,6 +40,53 @@
   },
   {
    "t": "step",
+   "title": "धड्याचा नकाशा",
+   "goal": "संपूर्ण धडा एका नजरेत",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "काळ, प्रयोग व कथन (English)",
+     "root": "हा धडा",
+     "kids": [
+      {
+       "h": "Tenses"
+      },
+      {
+       "h": "Active-passive"
+      },
+      {
+       "h": "Direct-indirect"
+      },
+      {
+       "h": "Degrees of comparison"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "हे आधी समजून घ्या",
+   "goal": "शब्द व संकल्पना",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "लक्षात ठेवा",
+     "items": [
+      "**Tenses:** present, past, future — simple, continuous, perfect.",
+      "**Passive:** be + V3 (The letter was written by Ravi).",
+      "**Indirect speech:** said → said that; tense moves back (is → was).",
+      "**Degrees:** tall, taller, tallest; good, better, best."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
    "title": "काळ, प्रयोग व कथन",
    "goal": "नियम",
    "min": 3,
@@ -70,7 +117,137 @@
       ]
      ]
     }
-   ]
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "परीक्षेतील प्रश्नप्रकार व पद्धत",
+   "goal": "प्रश्न ओळखा → पद्धत वापरा",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "परीक्षेतील प्रश्नप्रकार व पद्धत",
+     "head": [
+      "प्रश्नप्रकार",
+      "कसा ओळखायचा",
+      "पद्धत"
+     ],
+     "rows": [
+      [
+       "Tense",
+       "clue words",
+       "always, now, yesterday"
+      ],
+      [
+       "Passive",
+       "active given",
+       "object first, be + V3"
+      ],
+      [
+       "Indirect",
+       "quotes",
+       "tense back, pronoun change"
+      ],
+      [
+       "Degrees",
+       "compare",
+       "-er / -est, more / most"
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "सोडवलेली उदाहरणे",
+   "goal": "प्रत्येक पायरी पाहा",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "सोडवलेली उदाहरणे",
+     "head": [
+      "प्रश्न",
+      "पायऱ्या → उत्तर"
+     ],
+     "rows": [
+      [
+       "She __ (write) a letter now.",
+       "is writing"
+      ],
+      [
+       "Passive: Ravi opened the door.",
+       "The door was opened by Ravi."
+      ],
+      [
+       "He said, \"I am happy.\"",
+       "He said that he was happy."
+      ],
+      [
+       "good — comparative",
+       "better"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "स्वतः सोडवा",
+   "goal": "उत्तर झाकून सोडवा",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "6 प्रश्न — उत्तर कंसात",
+     "items": [
+      "I __ (go) to school every day. (go)",
+      "They __ (play) yesterday. (played)",
+      "Passive: She sings a song. (A song is sung by her.)",
+      "bad — superlative? (worst)",
+      "Indirect: She said, \"I like milk.\" (She said that she liked milk.)",
+      "He has __ (eat) lunch. (eaten)"
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "उजळणी — एका पानात संपूर्ण धडा",
+   "goal": "परीक्षेआधी 2 मिनिटे",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "हे आठवले तर धडा पक्का",
+     "items": [
+      "Clue words for tenses; passive be + V3; indirect tense back; degrees."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "पालक व शिक्षकांसाठी",
+   "goal": "घरी व वर्गात कसे शिकवायचे",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "असे शिकवा",
+     "items": [
+      "रोज 10 मिनिटे वाचन व 5 नवे शब्द.",
+      "मुलाला नियम स्वतःच्या शब्दांत सांगायला लावा."
+     ]
+    }
+   ],
+   "n": 8
   },
   {
    "t": "step",
@@ -91,13 +268,15 @@
       ]
      ]
     }
-   ]
+   ],
+   "n": 9
   },
   {
    "t": "trap",
    "title": "इथे चूक होते",
    "items": [
-    "did नंतर क्रियापदाचे पहिले रूप: did go, did went नाही."
+    "did नंतर क्रियापदाचे पहिले रूप: did go, did went नाही.",
+    "\"more better\" is wrong — better."
    ]
   }
  ]

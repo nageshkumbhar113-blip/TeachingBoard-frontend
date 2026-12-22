@@ -1,9 +1,9 @@
 {
  "id": "s7_en_read",
  "lesson": "Passage, notice, conversation",
- "title": "उतारा, सूचना, संवाद",
+ "title": "उतारा, सूचना, संवाद (English)",
  "sub": "",
- "read_min": 8,
+ "read_min": 20,
  "paper_q": "दरवर्षी 1–3 प्रश्न",
  "blocks": [
   {
@@ -28,6 +28,91 @@
      ]
     }
    ]
+  },
+  {
+   "t": "step",
+   "title": "धड्याचा नकाशा",
+   "goal": "संपूर्ण धडा एका नजरेत",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "उतारा, सूचना, संवाद (English)",
+     "root": "हा धडा",
+     "kids": [
+      {
+       "h": "Passage"
+      },
+      {
+       "h": "Notice"
+      },
+      {
+       "h": "Conversation"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "हे आधी समजून घ्या",
+   "goal": "शब्द व संकल्पना",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "लक्षात ठेवा",
+     "items": [
+      "**Questions first, then the passage.**",
+      "**Notice:** what, when, where, who.",
+      "**Conversation:** choose the reply that fits the question."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Practice passage (own)",
+   "goal": "try it",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Passage",
+     "items": [
+      "Every Saturday, Anil helps his grandfather in the vegetable garden. They grow tomatoes, brinjals and spinach. Anil waters the plants, and his grandfather teaches him the names of birds that visit the garden."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Questions",
+     "head": [
+      "Question",
+      "Answer"
+     ],
+     "rows": [
+      [
+       "When does Anil help?",
+       "every Saturday"
+      ],
+      [
+       "Name two vegetables.",
+       "tomatoes, brinjals (spinach)"
+      ],
+      [
+       "What does Anil do?",
+       "waters the plants"
+      ],
+      [
+       "What does grandfather teach?",
+       "names of birds"
+      ]
+     ]
+    }
+   ],
+   "n": 3
   },
   {
    "t": "step",
@@ -60,7 +145,122 @@
       ]
      ]
     }
-   ]
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "परीक्षेतील प्रश्नप्रकार व पद्धत",
+   "goal": "प्रश्न ओळखा → पद्धत वापरा",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "परीक्षेतील प्रश्नप्रकार व पद्धत",
+     "head": [
+      "प्रश्नप्रकार",
+      "कसा ओळखायचा",
+      "पद्धत"
+     ],
+     "rows": [
+      [
+       "Fact",
+       "who / what / when",
+       "find it"
+      ],
+      [
+       "Inference",
+       "\"we can say that…\"",
+       "main idea"
+      ],
+      [
+       "Notice",
+       "details",
+       "read carefully"
+      ],
+      [
+       "Reply",
+       "dialogue",
+       "fits the question"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "सोडवलेली उदाहरणे",
+   "goal": "प्रत्येक पायरी पाहा",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "सोडवलेली उदाहरणे",
+     "head": [
+      "प्रश्न",
+      "पायऱ्या → उत्तर"
+     ],
+     "rows": [
+      [
+       "\"Can I borrow your pen?\" — best reply",
+       "\"Sure, here it is.\""
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "स्वतः सोडवा",
+   "goal": "उत्तर झाकून सोडवा",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "3 प्रश्न — उत्तर कंसात",
+     "items": [
+      "Who teaches bird names? (grandfather)",
+      "How many vegetables are named? (3)",
+      "Questions or passage first? (questions)"
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "उजळणी — एका पानात संपूर्ण धडा",
+   "goal": "परीक्षेआधी 2 मिनिटे",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "हे आठवले तर धडा पक्का",
+     "items": [
+      "Questions first; answers from the text."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "पालक व शिक्षकांसाठी",
+   "goal": "घरी व वर्गात कसे शिकवायचे",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "असे शिकवा",
+     "items": [
+      "रोज 10 मिनिटे वाचन व 5 नवे शब्द.",
+      "मुलाला नियम स्वतःच्या शब्दांत सांगायला लावा."
+     ]
+    }
+   ],
+   "n": 9
   },
   {
    "t": "step",
@@ -81,13 +281,15 @@
       ]
      ]
     }
-   ]
+   ],
+   "n": 10
   },
   {
    "t": "trap",
    "title": "इथे चूक होते",
    "items": [
-    "एका ओळीवरून शीर्षक ठरवू नका."
+    "एका ओळीवरून शीर्षक ठरवू नका.",
+    "Do not answer from outside knowledge."
    ]
   }
  ]
