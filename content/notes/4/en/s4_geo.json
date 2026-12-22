@@ -3,7 +3,7 @@
  "lesson": "भूमिती — आकार, कोन, सममिती व वर्तुळ",
  "title": "Geometry — shapes, angles, symmetry and circles",
  "sub": "",
- "read_min": 8,
+ "read_min": 20,
  "paper_q": "2–3 questions every year",
  "blocks": [
   {
@@ -41,6 +41,131 @@
   },
   {
    "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Geometry — shapes, angles, symmetry and circles",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Point, line, line segment"
+      },
+      {
+       "h": "Angles"
+      },
+      {
+       "h": "Triangles, quadrilaterals"
+      },
+      {
+       "h": "Circle"
+      },
+      {
+       "h": "Symmetry"
+      },
+      {
+       "h": "Solid shapes"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**Line segment:** two end points; **ray:** one; **line:** none (endless).",
+      "**Right angle** 90°; **acute** less than 90°; **obtuse** between 90° and 180°.",
+      "**Circle:** centre, radius, diameter = 2 × radius.",
+      "**Line of symmetry:** folding gives two matching halves."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Solid shapes",
+   "goal": "faces, edges, vertices",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "frames": [
+      {
+       "svg": "<svg class=\"qfig\" viewBox=\"0 0 320 170\" width=\"320\" height=\"170\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M60,60 L140,60 L140,140 L60,140 Z\" fill=\"#e0f2fe\" stroke=\"#333\"/><path d=\"M60,60 L95,30 L175,30 L140,60 Z\" fill=\"#bae6fd\" stroke=\"#333\"/><path d=\"M140,60 L175,30 L175,110 L140,140 Z\" fill=\"#7dd3fc\" stroke=\"#333\"/><text x=\"255\" y=\"50\" font-family=\"Nirmala UI, Noto Sans Devanagari, Mangal, Arial, sans-serif\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\">faces 6</text><text x=\"255\" y=\"80\" font-family=\"Nirmala UI, Noto Sans Devanagari, Mangal, Arial, sans-serif\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\">edges 12</text><text x=\"255\" y=\"110\" font-family=\"Nirmala UI, Noto Sans Devanagari, Mangal, Arial, sans-serif\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\">vertices 8</text><text x=\"117\" y=\"165\" font-family=\"Nirmala UI, Noto Sans Devanagari, Mangal, Arial, sans-serif\" text-anchor=\"middle\" font-size=\"12\">cube / cuboid</text></svg>",
+       "say": "A cube has 6 faces, 12 edges and 8 vertices."
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Solids",
+     "head": [
+      "Shape",
+      "Faces",
+      "Edges",
+      "Vertices"
+     ],
+     "rows": [
+      [
+       "Cube",
+       "6",
+       "12",
+       "8"
+      ],
+      [
+       "Cuboid",
+       "6",
+       "12",
+       "8"
+      ],
+      [
+       "Triangular prism",
+       "5",
+       "9",
+       "6"
+      ],
+      [
+       "Square pyramid",
+       "5",
+       "8",
+       "5"
+      ],
+      [
+       "Cylinder",
+       "3 (2 flat + 1 curved)",
+       "2",
+       "0"
+      ],
+      [
+       "Cone",
+       "2 (1 flat + 1 curved)",
+       "1",
+       "1"
+      ],
+      [
+       "Sphere",
+       "1 curved",
+       "0",
+       "0"
+      ]
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
    "title": "Shapes and angles",
    "goal": "Names and properties",
    "min": 3,
@@ -75,7 +200,139 @@
       ]
      ]
     }
-   ]
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types in the exam and the method",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Kind of angle",
+       "clock hands, figure",
+       "compare with 90°"
+      ],
+      [
+       "Lines of symmetry",
+       "letters, shapes",
+       "fold and check"
+      ],
+      [
+       "Radius ↔ diameter",
+       "\"diameter 14\"",
+       "diameter = 2 × radius"
+      ],
+      [
+       "Solids",
+       "faces, edges",
+       "table"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "Angle at 3 o'clock",
+       "90° — right angle"
+      ],
+      [
+       "Lines of symmetry of a square",
+       "4"
+      ],
+      [
+       "Radius 6 cm → diameter",
+       "12 cm"
+      ],
+      [
+       "Vertices of a cuboid",
+       "8"
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "6 questions — answers in brackets",
+     "items": [
+      "Lines of symmetry of a rectangle? (2)",
+      "120° is? (obtuse)",
+      "Diameter 10 → radius? (5)",
+      "Edges of a cube? (12)",
+      "Symmetry lines of a circle? (endless)",
+      "Vertical symmetry in A, H, M? (all three)"
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is yours",
+     "items": [
+      "Acute < 90° = right < obtuse < 180°.",
+      "Diameter = 2 × radius; cube 6, 12, 8."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "For parents and teachers",
+   "goal": "how to teach at home and in class",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Teach like this",
+     "items": [
+      "Use boxes, balls and tins to count faces and edges.",
+      "Use objects at home (beads, coins, paper) before the book.",
+      "Ask the child to explain the method aloud in his or her own words."
+     ]
+    }
+   ],
+   "n": 9
   },
   {
    "t": "step",
@@ -104,13 +361,15 @@
       ]
      ]
     }
-   ]
+   ],
+   "n": 10
   },
   {
    "t": "trap",
    "title": "Traps",
    "items": [
-    "The diagonals of a rectangle are not lines of symmetry."
+    "The diagonals of a rectangle are not lines of symmetry.",
+    "A cylinder has no vertices."
    ]
   }
  ]

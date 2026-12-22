@@ -3,7 +3,7 @@
  "lesson": "दिशा, क्रम व बैठक व्यवस्था",
  "title": "Directions, ranking and seating",
  "sub": "",
- "read_min": 8,
+ "read_min": 20,
  "paper_q": "1–3 questions every year",
  "blocks": [
   {
@@ -30,6 +30,74 @@
      ]
     }
    ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Directions, ranking and seating",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Directions"
+      },
+      {
+       "h": "Turning right and left"
+      },
+      {
+       "h": "Distance"
+      },
+      {
+       "h": "Rank in a row"
+      },
+      {
+       "h": "Seating"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**Main directions:** north, south, east, west; **in between:** NE, SE, SW, NW.",
+      "**Facing north:** right is east, left is west.",
+      "**The Sun rises in the east** — in the morning shadows fall to the west.",
+      "**Row:** total = rank from left + rank from right − 1."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Direction picture",
+   "goal": "draw first",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "frames": [
+      {
+       "svg": "<svg class=\"qfig\" viewBox=\"0 0 300 170\" width=\"300\" height=\"170\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"150\" y1=\"20\" x2=\"150\" y2=\"150\" stroke=\"#333\"/><line x1=\"70\" y1=\"85\" x2=\"230\" y2=\"85\" stroke=\"#333\"/><text x=\"150\" y=\"15\" font-family=\"Nirmala UI, Noto Sans Devanagari, Mangal, Arial, sans-serif\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\">North</text><text x=\"150\" y=\"166\" font-family=\"Nirmala UI, Noto Sans Devanagari, Mangal, Arial, sans-serif\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\">South</text><text x=\"255\" y=\"89\" font-family=\"Nirmala UI, Noto Sans Devanagari, Mangal, Arial, sans-serif\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\">East</text><text x=\"48\" y=\"89\" font-family=\"Nirmala UI, Noto Sans Devanagari, Mangal, Arial, sans-serif\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\">West</text><text x=\"205\" y=\"40\" font-family=\"Nirmala UI, Noto Sans Devanagari, Mangal, Arial, sans-serif\" text-anchor=\"middle\" font-size=\"11\">NE</text><text x=\"95\" y=\"40\" font-family=\"Nirmala UI, Noto Sans Devanagari, Mangal, Arial, sans-serif\" text-anchor=\"middle\" font-size=\"11\">NW</text><text x=\"205\" y=\"135\" font-family=\"Nirmala UI, Noto Sans Devanagari, Mangal, Arial, sans-serif\" text-anchor=\"middle\" font-size=\"11\">SE</text><text x=\"95\" y=\"135\" font-family=\"Nirmala UI, Noto Sans Devanagari, Mangal, Arial, sans-serif\" text-anchor=\"middle\" font-size=\"11\">SW</text></svg>",
+       "say": "North at the top, south at the bottom, east on the right, west on the left. The corners are north-east, south-east, south-west and north-west."
+      }
+     ]
+    }
+   ],
+   "n": 3
   },
   {
    "t": "step",
@@ -67,7 +135,139 @@
       ]
      ]
     }
-   ]
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types in the exam and the method",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Turns",
+       "\"walked north, turned right\"",
+       "draw"
+      ],
+      [
+       "Straight distance",
+       "\"3 km north, 4 km east\"",
+       "3-4-5"
+      ],
+      [
+       "Row",
+       "\"7th from left, 5th from right\"",
+       "7 + 5 − 1"
+      ],
+      [
+       "Seating",
+       "\"B is to the right of A\"",
+       "draw a line / circle"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "Facing east, turns left",
+       "north"
+      ],
+      [
+       "8th from left, 6th from right",
+       "13"
+      ],
+      [
+       "Morning shadow",
+       "west"
+      ],
+      [
+       "7th from the top of 20",
+       "14th from the bottom"
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "6 questions — answers in brackets",
+     "items": [
+      "Facing south — right? (west)",
+      "Between north and east? (north-east)",
+      "4th from top, 9th from bottom → total? (12)",
+      "Facing north, two right turns? (south)",
+      "Evening shadow? (east)",
+      "10th from left of 30 → from right? (21)"
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is yours",
+     "items": [
+      "Draw; note the facing direction first.",
+      "Right turn = clockwise; total = ranks − 1."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "For parents and teachers",
+   "goal": "how to teach at home and in class",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Teach like this",
+     "items": [
+      "Find which way your windows face.",
+      "Use objects at home (beads, coins, paper) before the book.",
+      "Ask the child to explain the method aloud in his or her own words."
+     ]
+    }
+   ],
+   "n": 9
   },
   {
    "t": "step",
@@ -88,13 +288,15 @@
       ]
      ]
     }
-   ]
+   ],
+   "n": 10
   },
   {
    "t": "trap",
    "title": "Traps",
    "items": [
-    "For right and left, see which way the person is facing."
+    "For right and left, see which way the person is facing.",
+    "Facing south, right and left swap."
    ]
   }
  ]

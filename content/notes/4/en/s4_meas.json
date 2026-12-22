@@ -3,7 +3,7 @@
  "lesson": "मापन",
  "title": "Measurement",
  "sub": "",
- "read_min": 8,
+ "read_min": 20,
  "paper_q": "1–2 questions every year",
  "blocks": [
   {
@@ -30,6 +30,53 @@
      ]
     }
    ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Measurement",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Length"
+      },
+      {
+       "h": "Mass"
+      },
+      {
+       "h": "Capacity"
+      },
+      {
+       "h": "Converting units"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**Length:** 1 km = 1000 m; 1 m = 100 cm; 1 cm = 10 mm.",
+      "**Mass:** 1 kg = 1000 g.",
+      "**Capacity:** 1 litre = 1000 ml.",
+      "**Big unit → small: multiply; small → big: divide.**"
+     ]
+    }
+   ],
+   "n": 2
   },
   {
    "t": "step",
@@ -66,7 +113,139 @@
       ]
      ]
     }
-   ]
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types in the exam and the method",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Convert",
+       "\"3 km 250 m = ? m\"",
+       "× 1000 + the rest"
+      ],
+      [
+       "Add / subtract",
+       "mixed units",
+       "same unit first"
+      ],
+      [
+       "Thickness",
+       "\"100 pages\"",
+       "one × number"
+      ],
+      [
+       "Compare",
+       "different units",
+       "bring to one unit"
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "4 km 75 m in m",
+       "4,075"
+      ],
+      [
+       "2,500 g",
+       "2 kg 500 g"
+      ],
+      [
+       "1 litre − 350 ml",
+       "650 ml"
+      ],
+      [
+       "Page 0.1 mm, 200 pages",
+       "20 mm = 2 cm"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "6 questions — answers in brackets",
+     "items": [
+      "5 m = ? cm (500)",
+      "3,000 ml = ? l (3)",
+      "1 kg − 250 g? (750 g)",
+      "2 km 5 m = ? m (2,005)",
+      "45 mm = ? cm (4.5)",
+      "Half a kilo = ? g (500)"
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is yours",
+     "items": [
+      "1000, 100, 10, 1000, 1000.",
+      "Big → small multiply; small → big divide."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "For parents and teachers",
+   "goal": "how to teach at home and in class",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Teach like this",
+     "items": [
+      "Let the child use a measuring jug and a kitchen scale.",
+      "Use objects at home (beads, coins, paper) before the book.",
+      "Ask the child to explain the method aloud in his or her own words."
+     ]
+    }
+   ],
+   "n": 8
   },
   {
    "t": "step",
@@ -87,13 +266,15 @@
       ]
      ]
     }
-   ]
+   ],
+   "n": 9
   },
   {
    "t": "trap",
    "title": "Traps",
    "items": [
-    "Check the unit asked for in the answer."
+    "Check the unit asked for in the answer.",
+    "2 km 5 m = 2,005 m, not 2,500."
    ]
   }
  ]

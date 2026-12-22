@@ -3,7 +3,7 @@
  "lesson": "सहसंबंध",
  "title": "Analogy",
  "sub": "",
- "read_min": 8,
+ "read_min": 20,
  "paper_q": "1–3 questions every year",
  "blocks": [
   {
@@ -28,6 +28,55 @@
      ]
     }
    ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Analogy",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "What an analogy is"
+      },
+      {
+       "h": "Word analogy"
+      },
+      {
+       "h": "Number analogy"
+      },
+      {
+       "h": "Letter analogy"
+      },
+      {
+       "h": "Figure analogy"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**Analogy:** the relation in the first pair is used in the second (cow : calf :: dog : puppy).",
+      "**Relations:** worker-place, young one, home, sound, opposite, part-whole, thing-use.",
+      "**Numbers:** double, square, +/−."
+     ]
+    }
+   ],
+   "n": 2
   },
   {
    "t": "step",
@@ -65,7 +114,139 @@
       ]
      ]
     }
-   ]
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types in the exam and the method",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Word",
+       "farmer : field :: teacher : ?",
+       "say the relation in words"
+      ],
+      [
+       "Number",
+       "3 : 9 :: 5 : ?",
+       "square / multiply"
+      ],
+      [
+       "Letter",
+       "AC : BD :: EG : ?",
+       "letter numbers"
+      ],
+      [
+       "Figure",
+       "turning / colour change",
+       "find what changed"
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "Bird : nest :: bee : ?",
+       "hive"
+      ],
+      [
+       "4 : 16 :: 6 : ?",
+       "36"
+      ],
+      [
+       "AB : CD :: EF : ?",
+       "GH"
+      ],
+      [
+       "Eye : see :: ear : ?",
+       "hear"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "6 questions — answers in brackets",
+     "items": [
+      "Lion : den :: horse : ? (stable)",
+      "2 : 8 :: 3 : ? (27)",
+      "Day : night :: light : ? (dark)",
+      "B : D :: F : ? (H)",
+      "Pen : write :: scissors : ? (cut)",
+      "5 : 25 :: 7 : ? (49)"
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is yours",
+     "items": [
+      "Say the first relation in words.",
+      "Letters: write numbers (A = 1)."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "For parents and teachers",
+   "goal": "how to teach at home and in class",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Teach like this",
+     "items": [
+      "Play pair games (lock-key).",
+      "Use objects at home (beads, coins, paper) before the book.",
+      "Ask the child to explain the method aloud in his or her own words."
+     ]
+    }
+   ],
+   "n": 8
   },
   {
    "t": "step",
@@ -86,13 +267,15 @@
       ]
      ]
     }
-   ]
+   ],
+   "n": 9
   },
   {
    "t": "trap",
    "title": "Traps",
    "items": [
-    "Do not reverse the order of the pair."
+    "Do not reverse the order of the pair.",
+    "Keep the order: cow : calf, not calf : cow."
    ]
   }
  ]

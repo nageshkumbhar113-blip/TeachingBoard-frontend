@@ -3,7 +3,7 @@
  "lesson": "English medium — grammar",
  "title": "English medium — grammar",
  "sub": "",
- "read_min": 8,
+ "read_min": 20,
  "paper_q": "1–3 questions every year",
  "blocks": [
   {
@@ -31,6 +31,52 @@
      ]
     }
    ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "English medium — grammar",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Pronouns"
+      },
+      {
+       "h": "Parts of speech"
+      },
+      {
+       "h": "Collective nouns"
+      },
+      {
+       "h": "Short forms"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**Pronoun:** he, she, it, they, we — used instead of a noun.",
+      "**Collective noun:** a flock of birds, a herd of cows, a bunch of keys.",
+      "**Short forms:** don't (do not), isn't (is not), I'm (I am), can't (cannot)."
+     ]
+    }
+   ],
+   "n": 2
   },
   {
    "t": "step",
@@ -67,7 +113,129 @@
       ]
      ]
     }
-   ]
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types in the exam and the method",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Pronoun",
+       "instead of a noun",
+       "he / she / it / they"
+      ],
+      [
+       "Collective",
+       "\"a … of\"",
+       "table"
+      ],
+      [
+       "Short form",
+       "apostrophe",
+       "full form"
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "Sita is my friend. __ is kind.",
+       "She"
+      ],
+      [
+       "a __ of fish",
+       "school / shoal"
+      ],
+      [
+       "can't",
+       "cannot"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "6 questions — answers in brackets",
+     "items": [
+      "Ravi and I → ? (we)",
+      "a __ of bees (swarm)",
+      "I'm = ? (I am)",
+      "The book → ? (it)",
+      "a __ of cows (herd)",
+      "doesn't = ? (does not)"
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is yours",
+     "items": [
+      "Pronouns, collective nouns, short forms."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "For parents and teachers",
+   "goal": "how to teach at home and in class",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Teach like this",
+     "items": [
+      "Replace names with he / she in sentences.",
+      "Use objects at home (beads, coins, paper) before the book.",
+      "Ask the child to explain the method aloud in his or her own words."
+     ]
+    }
+   ],
+   "n": 8
   },
   {
    "t": "step",
@@ -88,13 +256,15 @@
       ]
      ]
     }
-   ]
+   ],
+   "n": 9
   },
   {
    "t": "trap",
    "title": "Traps",
    "items": [
-    "it's means it is; its means belonging to it."
+    "it's means it is; its means belonging to it.",
+    "it's (it is) and its (belonging to it) differ."
    ]
   }
  ]

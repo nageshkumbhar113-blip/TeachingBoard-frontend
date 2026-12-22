@@ -3,7 +3,7 @@
  "lesson": "अक्षर-अंक मोजणी",
  "title": "Letter and number counting",
  "sub": "",
- "read_min": 8,
+ "read_min": 20,
  "paper_q": "1–3 questions every year",
  "blocks": [
   {
@@ -30,6 +30,49 @@
      ]
     }
    ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Letter and number counting",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "How many times a letter comes"
+      },
+      {
+       "h": "How many times a digit comes"
+      },
+      {
+       "h": "Counting with a condition"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "Counting questions ask how often a letter / digit / symbol comes, sometimes with a condition.",
+      "**Read the condition:** \"with 5 before it but not 3 after it\" — check both sides.",
+      "Mark as you count; check twice."
+     ]
+    }
+   ],
+   "n": 2
   },
   {
    "t": "step",
@@ -63,7 +106,139 @@
       ]
      ]
     }
-   ]
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types in the exam and the method",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Simple count",
+       "\"how many 7s\"",
+       "mark each"
+      ],
+      [
+       "Before / after",
+       "\"4 just after 2\"",
+       "find pairs"
+      ],
+      [
+       "Even / odd digits",
+       "\"how many even\"",
+       "0, 2, 4, 6, 8"
+      ],
+      [
+       "Digit from 1 to 100",
+       "\"how many 5s\"",
+       "ones + tens"
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "3 5 2 5 3 5 8 5 — how many 5s?",
+       "4"
+      ],
+      [
+       "Just after 3 in 3 5 2 5 3 5",
+       "5, 5 → 2"
+      ],
+      [
+       "How many 0s from 1 to 50?",
+       "5"
+      ],
+      [
+       "How many 1s from 1 to 20?",
+       "12"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "6 questions — answers in brackets",
+     "items": [
+      "2 4 2 6 2 8 — how many 2s? (3)",
+      "4 7 4 7 7 — 4 just before 7? (2)",
+      "Even digits in 3 8 5 2 6 1? (3)",
+      "How many 7s from 1 to 100? (20)",
+      "A B A C A — how many A? (3)",
+      "How many 0s from 1 to 100? (11)"
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is yours",
+     "items": [
+      "Read the condition; mark as you count.",
+      "1–100: each digit 1–9 twenty times; 0 eleven times."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "For parents and teachers",
+   "goal": "how to teach at home and in class",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Teach like this",
+     "items": [
+      "Count a letter in a newspaper line.",
+      "Use objects at home (beads, coins, paper) before the book.",
+      "Ask the child to explain the method aloud in his or her own words."
+     ]
+    }
+   ],
+   "n": 8
   },
   {
    "t": "step",
@@ -84,13 +259,15 @@
       ]
      ]
     }
-   ]
+   ],
+   "n": 9
   },
   {
    "t": "trap",
    "title": "Traps",
    "items": [
-    "When counting 1 to 100, include the digits of 100."
+    "When counting 1 to 100, include the digits of 100.",
+    "11 has two 1s."
    ]
   }
  ]

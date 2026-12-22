@@ -3,7 +3,7 @@
  "lesson": "दशांश अपूर्णांक",
  "title": "Decimal fractions",
  "sub": "",
- "read_min": 8,
+ "read_min": 20,
  "paper_q": "1–2 questions every year",
  "blocks": [
   {
@@ -40,6 +40,53 @@
   },
   {
    "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Decimal fractions",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "What a decimal is"
+      },
+      {
+       "h": "Tenths and hundredths"
+      },
+      {
+       "h": "Comparing"
+      },
+      {
+       "h": "Rupees and paise"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**Tenth:** 1/10 = 0.1; **hundredth:** 1/100 = 0.01.",
+      "**Decimal point** separates the whole and the part (12.5).",
+      "**Money:** 1 rupee = 100 paise → 7 rupees 50 paise = 7.50.",
+      "Zeros at the end after the point do not change the value (0.5 = 0.50)."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
    "title": "Decimals",
    "goal": "Places after the point",
    "min": 3,
@@ -70,7 +117,139 @@
       ]
      ]
     }
-   ]
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types in the exam and the method",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Fraction ↔ decimal",
+       "3/10, 0.07",
+       "10 → 1 place, 100 → 2 places"
+      ],
+      [
+       "Compare",
+       "0.5 and 0.45",
+       "make places equal: 0.50 > 0.45"
+      ],
+      [
+       "Add / subtract",
+       "money",
+       "points one below the other"
+      ],
+      [
+       "Expanded form",
+       "4.36",
+       "4 + 0.3 + 0.06"
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "7/100",
+       "0.07"
+      ],
+      [
+       "0.6 or 0.58",
+       "0.60 > 0.58"
+      ],
+      [
+       "12.75 + 3.50",
+       "16.25"
+      ],
+      [
+       "25 paise in rupees",
+       "0.25"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "6 questions — answers in brackets",
+     "items": [
+      "9/10? (0.9)",
+      "0.3 or 0.29 bigger? (0.3)",
+      "5 rupees 5 paise? (5.05)",
+      "2.5 + 1.75? (4.25)",
+      "0.08 as a fraction? (8/100)",
+      "10 − 3.40? (6.60)"
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is yours",
+     "items": [
+      "0.1 = 1/10, 0.01 = 1/100.",
+      "Make decimal places equal before comparing."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "For parents and teachers",
+   "goal": "how to teach at home and in class",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Teach like this",
+     "items": [
+      "Use shop bills to show decimals.",
+      "Use objects at home (beads, coins, paper) before the book.",
+      "Ask the child to explain the method aloud in his or her own words."
+     ]
+    }
+   ],
+   "n": 8
   },
   {
    "t": "step",
@@ -91,13 +270,15 @@
       ]
      ]
     }
-   ]
+   ],
+   "n": 9
   },
   {
    "t": "trap",
    "title": "Traps",
    "items": [
-    "0.25 is less than 0.3. Do not be fooled because 25 looks bigger."
+    "0.25 is less than 0.3. Do not be fooled because 25 looks bigger.",
+    "More digits do not mean a bigger decimal (0.45 < 0.5)."
    ]
   }
  ]

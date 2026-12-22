@@ -3,7 +3,7 @@
  "lesson": "नफा-तोटा, शेकडेवारी, व्याज",
  "title": "Profit-loss, percentage and interest",
  "sub": "",
- "read_min": 8,
+ "read_min": 20,
  "paper_q": "1–2 questions every year",
  "blocks": [
   {
@@ -37,6 +37,50 @@
      ]
     }
    ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Profit-loss, percentage and interest",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Cost price, selling price, profit, loss"
+      },
+      {
+       "h": "Percentage"
+      },
+      {
+       "h": "Simple interest"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**Cost price** — bought for; **selling price** — sold for.",
+      "**Profit** = SP − CP (SP bigger); **loss** = CP − SP.",
+      "**Per cent (%):** out of 100.",
+      "**Simple interest** = principal × rate × years ÷ 100."
+     ]
+    }
+   ],
+   "n": 2
   },
   {
    "t": "step",
@@ -74,7 +118,139 @@
       ]
      ]
     }
-   ]
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types in the exam and the method",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Profit / loss",
+       "CP, SP given",
+       "difference"
+      ],
+      [
+       "Selling price",
+       "\"sold at a profit of …\"",
+       "CP + profit"
+      ],
+      [
+       "Percentage",
+       "\"20 % of …\"",
+       "× 20 ÷ 100"
+      ],
+      [
+       "Interest",
+       "principal, rate, years",
+       "P × R × N ÷ 100"
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "CP 450, SP 520",
+       "profit 70"
+      ],
+      [
+       "CP 800, loss 75",
+       "SP 725"
+      ],
+      [
+       "15 % of 300",
+       "45"
+      ],
+      [
+       "P 2,000, R 5 %, 3 years",
+       "interest 300; amount 2,300"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "6 questions — answers in brackets",
+     "items": [
+      "CP 250, SP 200? (loss 50)",
+      "10 % of 500? (50)",
+      "P 1,000, R 6 %, 2 years? (120)",
+      "10 out of 40 = ? % (25 %)",
+      "CP 600, profit 90 → SP? (690)",
+      "50 % means? (half)"
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is yours",
+     "items": [
+      "Profit = SP − CP; loss = CP − SP.",
+      "Interest = P × R × N ÷ 100; amount = P + interest."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "For parents and teachers",
+   "goal": "how to teach at home and in class",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Teach like this",
+     "items": [
+      "Play shop at home.",
+      "Use objects at home (beads, coins, paper) before the book.",
+      "Ask the child to explain the method aloud in his or her own words."
+     ]
+    }
+   ],
+   "n": 8
   },
   {
    "t": "step",
@@ -99,13 +275,15 @@
       ]
      ]
     }
-   ]
+   ],
+   "n": 9
   },
   {
    "t": "trap",
    "title": "Traps",
    "items": [
-    "Amount is principal plus interest. Check if only interest is asked."
+    "Amount is principal plus interest. Check if only interest is asked.",
+    "If SP is smaller it is a loss."
    ]
   }
  ]

@@ -3,7 +3,7 @@
  "lesson": "Spelling and punctuation",
  "title": "Spelling and punctuation",
  "sub": "",
- "read_min": 8,
+ "read_min": 20,
  "paper_q": "1–3 questions every year",
  "blocks": [
   {
@@ -27,6 +27,52 @@
      ]
     }
    ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Spelling and punctuation",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Alphabet — vowels, consonants"
+      },
+      {
+       "h": "Correct spelling"
+      },
+      {
+       "h": "Capital letters"
+      },
+      {
+       "h": "Punctuation"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**Vowels:** a, e, i, o, u; the other 21 are **consonants**.",
+      "**Capital letter:** start of a sentence, names (Ravi, Pune), \"I\", days and months.",
+      "**Full stop (.)** end; **question mark (?)** question; **comma (,)** lists."
+     ]
+    }
+   ],
+   "n": 2
   },
   {
    "t": "step",
@@ -63,7 +109,139 @@
       ]
      ]
     }
-   ]
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types in the exam and the method",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Correct spelling",
+       "one of four",
+       "check letter by letter"
+      ],
+      [
+       "Missing letter",
+       "b□ok",
+       "see the word"
+      ],
+      [
+       "Capitals",
+       "sentence",
+       "names, start"
+      ],
+      [
+       "Punctuation",
+       "kind of sentence",
+       ". ? ! ,"
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "freind / friend",
+       "friend"
+      ],
+      [
+       "sch□□l",
+       "oo → school"
+      ],
+      [
+       "\"my name is ravi\"",
+       "My name is Ravi."
+      ],
+      [
+       "\"Where do you live\"",
+       "?"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "6 questions — answers in brackets",
+     "items": [
+      "beautiful / beautifull? (beautiful)",
+      "Vowels in \"apple\"? (a, e)",
+      "Mon□ay (d)",
+      "\"i like mangoes\" — which capital? (I)",
+      "tommorow / tomorrow? (tomorrow)",
+      "\"What a big elephant\" ends with? (!)"
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is yours",
+     "items": [
+      "a, e, i, o, u.",
+      "Capitals: start, names, I, days, months."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "For parents and teachers",
+   "goal": "how to teach at home and in class",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Teach like this",
+     "items": [
+      "Play a spelling bee at home.",
+      "Use objects at home (beads, coins, paper) before the book.",
+      "Ask the child to explain the method aloud in his or her own words."
+     ]
+    }
+   ],
+   "n": 8
   },
   {
    "t": "step",
@@ -84,13 +262,15 @@
       ]
      ]
     }
-   ]
+   ],
+   "n": 9
   },
   {
    "t": "trap",
    "title": "Traps",
    "items": [
-    "The word I is always a capital."
+    "The word I is always a capital.",
+    "\"I\" is always capital."
    ]
   }
  ]

@@ -3,7 +3,7 @@
  "lesson": "अपूर्ण व लपलेली आकृती",
  "title": "Incomplete and hidden figures",
  "sub": "",
- "read_min": 8,
+ "read_min": 20,
  "paper_q": "1–3 questions every year",
  "blocks": [
   {
@@ -25,6 +25,45 @@
      "keys": []
     }
    ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Incomplete and hidden figures",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Completing a figure"
+      },
+      {
+       "h": "Finding a hidden figure"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**Missing part:** choose the part that completes the pattern / symmetry.",
+      "**Hidden figure:** the small figure is inside the big one exactly — same size, same direction, not turned."
+     ]
+    }
+   ],
+   "n": 2
   },
   {
    "t": "step",
@@ -57,7 +96,127 @@
       ]
      ]
     }
-   ]
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types in the exam and the method",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Missing part",
+       "one box empty",
+       "rows / columns / symmetry"
+      ],
+      [
+       "Hidden figure",
+       "\"in which figure is … hidden\"",
+       "match line by line"
+      ],
+      [
+       "Fourth quarter",
+       "one of 4 parts missing",
+       "diagonal / turning rule"
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "Right half of a symmetric figure missing",
+       "the mirror of the left"
+      ],
+      [
+       "Arrow turns 90° each part",
+       "the next turned arrow"
+      ],
+      [
+       "Hidden triangle",
+       "the option with the same size and direction"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "3 questions — answers in brackets",
+     "items": [
+      "Can a hidden figure be turned? (no)",
+      "What to see first for a missing part? (symmetry / pattern)",
+      "90° clockwise four times → ? (back to start)"
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is yours",
+     "items": [
+      "Look at symmetry and pattern.",
+      "Hidden figure — same size, same direction."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "For parents and teachers",
+   "goal": "how to teach at home and in class",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Teach like this",
+     "items": [
+      "Give jigsaw puzzles.",
+      "Use objects at home (beads, coins, paper) before the book.",
+      "Ask the child to explain the method aloud in his or her own words."
+     ]
+    }
+   ],
+   "n": 8
   },
   {
    "t": "step",
@@ -78,13 +237,15 @@
       ]
      ]
     }
-   ]
+   ],
+   "n": 9
   },
   {
    "t": "trap",
    "title": "Traps",
    "items": [
-    "A turned figure is not the answer unless the question allows it."
+    "A turned figure is not the answer unless the question allows it.",
+    "A bigger or smaller copy is not the same figure."
    ]
   }
  ]

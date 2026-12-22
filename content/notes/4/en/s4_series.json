@@ -3,7 +3,7 @@
  "lesson": "मालिका (संख्या, अक्षर, आकृती)",
  "title": "Series",
  "sub": "",
- "read_min": 8,
+ "read_min": 20,
  "paper_q": "1–3 questions every year",
  "blocks": [
   {
@@ -31,6 +31,52 @@
      ]
     }
    ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Series",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "What a series is"
+      },
+      {
+       "h": "Number series"
+      },
+      {
+       "h": "Letter series"
+      },
+      {
+       "h": "Symbol series"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**Series:** numbers / letters going on by a rule.",
+      "**Look for:** difference → multiplication → squares → alternate rules.",
+      "**Letters:** write numbers (A = 1 … Z = 26)."
+     ]
+    }
+   ],
+   "n": 2
   },
   {
    "t": "step",
@@ -68,7 +114,143 @@
       ]
      ]
     }
-   ]
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types in the exam and the method",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Difference",
+       "2, 5, 8, 11",
+       "+3"
+      ],
+      [
+       "Growing difference",
+       "1, 2, 4, 7, 11",
+       "+1, +2, +3…"
+      ],
+      [
+       "Multiply",
+       "3, 6, 12, 24",
+       "× 2"
+      ],
+      [
+       "Alternate",
+       "1, 10, 2, 20, 3, ?",
+       "two series"
+      ],
+      [
+       "Letters",
+       "A, C, E, G",
+       "+2"
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "5, 10, 20, 40, ?",
+       "80"
+      ],
+      [
+       "1, 4, 9, 16, ?",
+       "25"
+      ],
+      [
+       "B, E, H, K, ?",
+       "N"
+      ],
+      [
+       "2, 3, 5, 8, 12, ?",
+       "17"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "6 questions — answers in brackets",
+     "items": [
+      "7, 14, 21, ? (28)",
+      "100, 90, 81, 73, ? (66)",
+      "A, D, G, J, ? (M)",
+      "2, 6, 18, ? (54)",
+      "1, 8, 27, ? (64)",
+      "Z, X, V, ? (T)"
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is yours",
+     "items": [
+      "Difference → multiply → squares / cubes → alternate."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "For parents and teachers",
+   "goal": "how to teach at home and in class",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Teach like this",
+     "items": [
+      "Show series in steps and calendar dates.",
+      "Use objects at home (beads, coins, paper) before the book.",
+      "Ask the child to explain the method aloud in his or her own words."
+     ]
+    }
+   ],
+   "n": 8
   },
   {
    "t": "step",
@@ -93,13 +275,15 @@
       ]
      ]
     }
-   ]
+   ],
+   "n": 9
   },
   {
    "t": "trap",
    "title": "Traps",
    "items": [
-    "Check the rule on every term."
+    "Check the rule on every term.",
+    "In a backward letter series, subtract."
    ]
   }
  ]

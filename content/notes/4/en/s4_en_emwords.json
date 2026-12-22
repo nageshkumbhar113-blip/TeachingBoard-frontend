@@ -3,7 +3,7 @@
  "lesson": "English medium — words and spelling",
  "title": "English medium — words and spelling",
  "sub": "",
- "read_min": 8,
+ "read_min": 20,
  "paper_q": "1–3 questions every year",
  "blocks": [
   {
@@ -32,6 +32,52 @@
      ]
     }
    ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "English medium — words and spelling",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Alphabetical order"
+      },
+      {
+       "h": "Missing letters"
+      },
+      {
+       "h": "Same-sound words"
+      },
+      {
+       "h": "Suffixes"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**Alphabetical order:** first letter; if the same, the second (ant, apple, ball).",
+      "**Same sound:** see — sea, right — write.",
+      "**Suffix:** added at the end (kind → kindness, help → helpful)."
+     ]
+    }
+   ],
+   "n": 2
   },
   {
    "t": "step",
@@ -64,7 +110,138 @@
       ]
      ]
     }
-   ]
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types in the exam and the method",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Order",
+       "words",
+       "by letters"
+      ],
+      [
+       "Missing letter",
+       "pl□nt",
+       "recognise the word"
+      ],
+      [
+       "Same sound",
+       "pair",
+       "different meaning"
+      ],
+      [
+       "Suffix",
+       "new word",
+       "-ful, -ness, -er"
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "cat, ball, apple",
+       "apple, ball, cat"
+      ],
+      [
+       "el□phant",
+       "e"
+      ],
+      [
+       "Same sound as flower",
+       "flour"
+      ],
+      [
+       "teach + er",
+       "teacher"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "6 questions — answers in brackets",
+     "items": [
+      "dog, duck, door? (dog, door, duck)",
+      "gr□en (e)",
+      "Same sound as night? (knight)",
+      "care + ful? (careful)",
+      "pen, pan, pin? (pan, pen, pin)",
+      "dark + ness? (darkness)"
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is yours",
+     "items": [
+      "Alphabetical order; same sound, different meaning; suffixes."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "For parents and teachers",
+   "goal": "how to teach at home and in class",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Teach like this",
+     "items": [
+      "Look up words in a dictionary together.",
+      "Use objects at home (beads, coins, paper) before the book.",
+      "Ask the child to explain the method aloud in his or her own words."
+     ]
+    }
+   ],
+   "n": 8
   },
   {
    "t": "step",
@@ -85,13 +262,15 @@
       ]
      ]
     }
-   ]
+   ],
+   "n": 9
   },
   {
    "t": "trap",
    "title": "Traps",
    "items": [
-    "In homophones the spellings differ."
+    "In homophones the spellings differ.",
+    "If the first letter is the same, look at the second."
    ]
   }
  ]

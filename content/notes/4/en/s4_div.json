@@ -3,7 +3,7 @@
  "lesson": "विभाज्यता, मूळ संख्या",
  "title": "Divisibility and prime numbers",
  "sub": "",
- "read_min": 8,
+ "read_min": 20,
  "paper_q": "1–2 questions every year",
  "blocks": [
   {
@@ -38,6 +38,106 @@
      ]
     }
    ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Divisibility and prime numbers",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Factors and multiples"
+      },
+      {
+       "h": "Divisibility tests"
+      },
+      {
+       "h": "Prime and composite"
+      },
+      {
+       "h": "Even and odd"
+      },
+      {
+       "h": "Square numbers"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**Factor:** divides a number exactly (factors of 12: 1, 2, 3, 4, 6, 12). **Multiple:** in the table (3, 6, 9…).",
+      "**Prime:** only two factors (2, 3, 5, 7, 11…); **composite:** more than two.",
+      "1 is neither prime nor composite; 2 is the only even prime.",
+      "**Square number:** a number × itself (1, 4, 9, 16…)."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Tests",
+   "goal": "without dividing",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Divisibility",
+     "head": [
+      "By",
+      "Test"
+     ],
+     "rows": [
+      [
+       "2",
+       "ones digit 0, 2, 4, 6, 8"
+      ],
+      [
+       "3",
+       "sum of digits divisible by 3"
+      ],
+      [
+       "4",
+       "last two digits divisible by 4"
+      ],
+      [
+       "5",
+       "ones digit 0 or 5"
+      ],
+      [
+       "9",
+       "sum of digits divisible by 9"
+      ],
+      [
+       "10",
+       "ones digit 0"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Primes up to 100",
+     "items": [
+      "25 primes: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97."
+     ]
+    }
+   ],
+   "n": 3
   },
   {
    "t": "step",
@@ -79,7 +179,139 @@
       ]
      ]
     }
-   ]
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types in the exam and the method",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Divisible number",
+       "\"exactly divisible by\"",
+       "use the test"
+      ],
+      [
+       "Missing digit",
+       "\"digit in □\"",
+       "complete the digit sum"
+      ],
+      [
+       "Count primes",
+       "\"between … and …\"",
+       "remember the list"
+      ],
+      [
+       "Number of factors",
+       "\"factors of …\"",
+       "write in pairs"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "7□2 divisible by 9",
+       "7 + 2 = 9 → □ = 0 or 9"
+      ],
+      [
+       "Factors of 36",
+       "1×36, 2×18, 3×12, 4×9, 6×6 → 9"
+      ],
+      [
+       "Primes between 20 and 30",
+       "23, 29 → 2"
+      ],
+      [
+       "Is 4,116 divisible by 4?",
+       "last two 16 → yes"
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "6 questions — answers in brackets",
+     "items": [
+      "Primes from 1 to 20? (8)",
+      "5□4 divisible by 3 — least □? (0)",
+      "Factors of 24? (8)",
+      "10th square number? (100)",
+      "Smallest composite number? (4)",
+      "Is 2,345 divisible by 5? (yes)"
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is yours",
+     "items": [
+      "2, 5, 10 — last digit; 3, 9 — digit sum; 4 — last two digits.",
+      "1 neither; 2 the only even prime; 25 primes up to 100."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "For parents and teachers",
+   "goal": "how to teach at home and in class",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Teach like this",
+     "items": [
+      "Arrange 12 beads in rectangles to find factors.",
+      "Use objects at home (beads, coins, paper) before the book.",
+      "Ask the child to explain the method aloud in his or her own words."
+     ]
+    }
+   ],
+   "n": 9
   },
   {
    "t": "step",
@@ -104,14 +336,16 @@
       ]
      ]
     }
-   ]
+   ],
+   "n": 10
   },
   {
    "t": "trap",
    "title": "Traps",
    "items": [
     "1 is not a prime number.",
-    "9, 15, 21 are odd but not prime."
+    "9, 15, 21 are odd but not prime.",
+    "Not every odd number is prime (9, 15, 21)."
    ]
   }
  ]

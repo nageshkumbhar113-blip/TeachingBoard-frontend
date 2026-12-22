@@ -3,7 +3,7 @@
  "lesson": "संख्याज्ञान 1 — संख्यांचे वाचन, लेखन व स्थानिक किंमत",
  "title": "Reading, writing numbers and place value",
  "sub": "",
- "read_min": 8,
+ "read_min": 20,
  "paper_q": "2–3 questions every year",
  "blocks": [
   {
@@ -38,6 +38,94 @@
      ]
     }
    ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Reading, writing numbers and place value",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Digits and numbers"
+      },
+      {
+       "h": "Place value and face value"
+      },
+      {
+       "h": "Number names ↔ numerals"
+      },
+      {
+       "h": "Expanded form"
+      },
+      {
+       "h": "Roman numerals"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**Digits:** 0 to 9. **Number:** made of digits (4725).",
+      "**Face value:** the digit itself (in 4725, face value of 7 is 7).",
+      "**Place value:** digit × value of its place (in 4725, place value of 7 is 700).",
+      "**Places (from the right):** ones, tens, hundreds, thousands, ten thousands, lakhs."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Place-value chart",
+   "goal": "write the number in the chart",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "35,402 in the chart",
+     "head": [
+      "Ten thousands",
+      "Thousands",
+      "Hundreds",
+      "Tens",
+      "Ones"
+     ],
+     "rows": [
+      [
+       "3",
+       "5",
+       "4",
+       "0",
+       "2"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Expanded form",
+     "items": [
+      "35,402 = 30,000 + 5,000 + 400 + 0 + 2.",
+      "The place value of 0 is always 0, but it holds the place.",
+      "Read: thirty-five thousand four hundred two."
+     ]
+    }
+   ],
+   "n": 3
   },
   {
    "t": "step",
@@ -83,7 +171,139 @@
       ]
      ]
     }
-   ]
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types in the exam and the method",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Place / face value",
+       "\"place value of …\"",
+       "digit × place"
+      ],
+      [
+       "Difference of values",
+       "\"place value − face value\"",
+       "subtract"
+      ],
+      [
+       "Words → numeral",
+       "number in words",
+       "chart; empty places get 0"
+      ],
+      [
+       "Roman numerals",
+       "I, V, X, L, C",
+       "small before big = subtract"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "Place value of 3 in 63,518",
+       "thousands place → 3,000"
+      ],
+      [
+       "\"Forty thousand seven\" in numerals",
+       "40,007 (middle places 0)"
+      ],
+      [
+       "5,555: difference of place values of the first and last 5",
+       "5,000 − 5 = 4,995"
+      ],
+      [
+       "XIV",
+       "X (10) + IV (4) = 14"
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "6 questions — answers in brackets",
+     "items": [
+      "Place value of 9 in 72,690? (90)",
+      "Place value of 0 in 8,046? (0)",
+      "\"Nineteen thousand thirty\"? (19,030)",
+      "XL? (40)",
+      "Face value of 4? (4)",
+      "50,000 + 300 + 6? (50,306)"
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is yours",
+     "items": [
+      "Face value = digit; place value = digit × place.",
+      "I 1, V 5, X 10, L 50, C 100; IV 4, IX 9, XL 40."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "For parents and teachers",
+   "goal": "how to teach at home and in class",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Teach like this",
+     "items": [
+      "Show place value with bundles of ten sticks.",
+      "Use objects at home (beads, coins, paper) before the book.",
+      "Ask the child to explain the method aloud in his or her own words."
+     ]
+    }
+   ],
+   "n": 9
   },
   {
    "t": "step",
@@ -108,14 +328,16 @@
       ]
      ]
     }
-   ]
+   ],
+   "n": 10
   },
   {
    "t": "trap",
    "title": "Traps",
    "items": [
     "Do not mix up face value and place value.",
-    "When writing in figures keep the zeros: five thousand seven is 5,007."
+    "When writing in figures keep the zeros: five thousand seven is 5,007.",
+    "Do not forget the zeros in \"one thousand seven\" (1,007)."
    ]
   }
  ]

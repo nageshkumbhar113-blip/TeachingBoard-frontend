@@ -3,7 +3,7 @@
  "lesson": "वेळ व दिनदर्शिका",
  "title": "Time and calendar",
  "sub": "",
- "read_min": 8,
+ "read_min": 20,
  "paper_q": "2 questions every year",
  "blocks": [
   {
@@ -42,6 +42,53 @@
   },
   {
    "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Time and calendar",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Units of time"
+      },
+      {
+       "h": "Reading a clock"
+      },
+      {
+       "h": "12-hour and 24-hour time"
+      },
+      {
+       "h": "Calendar, date and day"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**1 hour = 60 minutes; 1 minute = 60 seconds; 1 day = 24 hours.**",
+      "**Week 7 days; year 365 days, leap year 366 (February 29).**",
+      "**31-day months:** January, March, May, July, August, October, December; **30-day:** April, June, September, November.",
+      "**24-hour time:** 3 pm = 15:00; 9 pm = 21:00."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
    "title": "Calendar",
    "goal": "Same day after 7 days",
    "min": 3,
@@ -72,7 +119,139 @@
       ]
      ]
     }
-   ]
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types in the exam and the method",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Day from date",
+       "\"1st is Monday, the 20th?\"",
+       "difference ÷ 7 → remainder"
+      ],
+      [
+       "Duration",
+       "\"9:40 to 12:15\"",
+       "hours and minutes apart"
+      ],
+      [
+       "12 ↔ 24 hour",
+       "\"6:30 pm\"",
+       "after noon add 12"
+      ],
+      [
+       "Units",
+       "hours → minutes",
+       "× 60"
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "5th Thursday; 26th?",
+       "21 days → Thursday"
+      ],
+      [
+       "10:45 am to 1:20 pm",
+       "2 h 35 min"
+      ],
+      [
+       "8:15 pm",
+       "20:15"
+      ],
+      [
+       "3 h 20 min in minutes",
+       "200"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "6 questions — answers in brackets",
+     "items": [
+      "2 h 15 min = ? min (135)",
+      "4 pm = ? (16:00)",
+      "10th Saturday; 17th? (Saturday)",
+      "1st Monday; 10th? (Wednesday)",
+      "February in a leap year? (29 days)",
+      "7:50 to 9:10? (1 h 20 min)"
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is yours",
+     "items": [
+      "60, 60, 24, 7.",
+      "Multiples of 7 days → same day."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "For parents and teachers",
+   "goal": "how to teach at home and in class",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Teach like this",
+     "items": [
+      "Let the child read the clock at home every day.",
+      "Use objects at home (beads, coins, paper) before the book.",
+      "Ask the child to explain the method aloud in his or her own words."
+     ]
+    }
+   ],
+   "n": 8
   },
   {
    "t": "step",
@@ -97,13 +276,15 @@
       ]
      ]
     }
-   ]
+   ],
+   "n": 9
   },
   {
    "t": "trap",
    "title": "Traps",
    "items": [
-    "Half an hour is 30 minutes; 1.5 hours is 1 hour 30 minutes."
+    "Half an hour is 30 minutes; 1.5 hours is 1 hour 30 minutes.",
+    "1 hour = 60 minutes, not 100."
    ]
   }
  ]

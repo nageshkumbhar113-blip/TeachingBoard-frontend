@@ -3,7 +3,7 @@
  "lesson": "व्यवहारी उदाहरणे",
  "title": "Word problems",
  "sub": "",
- "read_min": 8,
+ "read_min": 20,
  "paper_q": "2–3 questions every year",
  "blocks": [
   {
@@ -42,6 +42,53 @@
   },
   {
    "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Word problems",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Read: what is given, what is asked"
+      },
+      {
+       "h": "Unitary method"
+      },
+      {
+       "h": "Notes and coins"
+      },
+      {
+       "h": "Trees, poles, wheels"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**Word problem:** maths in a story — first separate the facts and the question.",
+      "**Unitary method:** find one, then many.",
+      "**Trees in a row:** with trees at both ends, trees = gaps + 1.",
+      "**Clue words:** total — add; left — subtract; each — multiply / divide."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
    "title": "How to solve",
    "goal": "What is given, what is asked",
    "min": 3,
@@ -76,7 +123,139 @@
       ]
      ]
     }
-   ]
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types in the exam and the method",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Unitary",
+       "\"5 notebooks cost 60, 8 cost?\"",
+       "÷ then ×"
+      ],
+      [
+       "Notes",
+       "\"how many 500-rupee notes\"",
+       "total ÷ note value"
+      ],
+      [
+       "Trees / poles",
+       "\"a tree every 5 m\"",
+       "gaps + 1 (straight row)"
+      ],
+      [
+       "Pages / digits",
+       "\"digits from 1 to 50\"",
+       "9 + 2 × rest"
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "6 pens cost 90; 10 pens?",
+       "1 pen 15 → 150"
+      ],
+      [
+       "100 m road, a tree every 10 m (both ends)",
+       "11 trees"
+      ],
+      [
+       "3,500 in 500-rupee notes",
+       "7"
+      ],
+      [
+       "Digits in page numbers 1 to 50",
+       "9 + 41 × 2 = 91"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "6 questions — answers in brackets",
+     "items": [
+      "4 kg sugar 160; 7 kg? (280)",
+      "50 m, a tree every 5 m, both ends? (11)",
+      "2,000 in 100-rupee notes? (20)",
+      "Digits in pages 1 to 30? (51)",
+      "60 sweets among 12 children? (5 each)",
+      "Circular 60 m path, a pole every 6 m? (10)"
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is yours",
+     "items": [
+      "Given / asked first.",
+      "Straight row: gaps + 1; circle: same as gaps."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "For parents and teachers",
+   "goal": "how to teach at home and in class",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Teach like this",
+     "items": [
+      "Use daily shopping for unitary problems.",
+      "Use objects at home (beads, coins, paper) before the book.",
+      "Ask the child to explain the method aloud in his or her own words."
+     ]
+    }
+   ],
+   "n": 8
   },
   {
    "t": "step",
@@ -105,13 +284,15 @@
       ]
      ]
     }
-   ]
+   ],
+   "n": 9
   },
   {
    "t": "trap",
    "title": "Traps",
    "items": [
-    "On a closed round path, do not add 1."
+    "On a closed round path, do not add 1.",
+    "Do not add 1 on a circular path."
    ]
   }
  ]

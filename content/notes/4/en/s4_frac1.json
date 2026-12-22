@@ -3,7 +3,7 @@
  "lesson": "अपूर्णांक 1 — ओळख, आकृती व तुलना",
  "title": "Fractions — meaning, figures and comparing",
  "sub": "",
- "read_min": 8,
+ "read_min": 20,
  "paper_q": "2–3 questions every year",
  "blocks": [
   {
@@ -40,6 +40,82 @@
   },
   {
    "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Fractions — meaning, figures and comparing",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "What a fraction is"
+      },
+      {
+       "h": "Shaded part of a figure"
+      },
+      {
+       "h": "Like fractions"
+      },
+      {
+       "h": "Comparing and ordering"
+      },
+      {
+       "h": "Mixed numbers"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**Fraction:** some of the equal parts of a whole — numerator / denominator.",
+      "**Denominator:** total equal parts; **numerator:** parts taken.",
+      "**Proper** (numerator smaller), **improper** (numerator bigger or equal), **mixed** (whole + proper).",
+      "**Equivalent fractions:** same value (1/2 = 2/4 = 3/6)."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Fractions from figures",
+   "goal": "count the parts",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "frames": [
+      {
+       "svg": "<svg class=\"qfig\" viewBox=\"0 0 340 150\" width=\"340\" height=\"150\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M60,70 L60.0,20.0 A50,50 0 0 1 110.0,70.0 Z\" fill=\"#fde68a\" stroke=\"#444\"/><path d=\"M60,70 L110.0,70.0 A50,50 0 0 1 60.0,120.0 Z\" fill=\"#fff\" stroke=\"#444\"/><path d=\"M60,70 L60.0,120.0 A50,50 0 0 1 10.0,70.0 Z\" fill=\"#fff\" stroke=\"#444\"/><path d=\"M60,70 L10.0,70.0 A50,50 0 0 1 60.0,20.0 Z\" fill=\"#fff\" stroke=\"#444\"/><text x=\"60\" y=\"140\" font-family=\"Nirmala UI, Noto Sans Devanagari, Mangal, Arial, sans-serif\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\">1/4</text><path d=\"M170,70 L170.0,20.0 A50,50 0 0 1 220.0,70.0 Z\" fill=\"#bbf7d0\" stroke=\"#444\"/><path d=\"M170,70 L220.0,70.0 A50,50 0 0 1 170.0,120.0 Z\" fill=\"#bbf7d0\" stroke=\"#444\"/><path d=\"M170,70 L170.0,120.0 A50,50 0 0 1 120.0,70.0 Z\" fill=\"#bbf7d0\" stroke=\"#444\"/><path d=\"M170,70 L120.0,70.0 A50,50 0 0 1 170.0,20.0 Z\" fill=\"#fff\" stroke=\"#444\"/><text x=\"170\" y=\"140\" font-family=\"Nirmala UI, Noto Sans Devanagari, Mangal, Arial, sans-serif\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\">3/4</text><path d=\"M280,70 L280.0,20.0 A50,50 0 0 1 315.4,34.6 Z\" fill=\"#bfdbfe\" stroke=\"#444\"/><path d=\"M280,70 L315.4,34.6 A50,50 0 0 1 330.0,70.0 Z\" fill=\"#bfdbfe\" stroke=\"#444\"/><path d=\"M280,70 L330.0,70.0 A50,50 0 0 1 315.4,105.4 Z\" fill=\"#bfdbfe\" stroke=\"#444\"/><path d=\"M280,70 L315.4,105.4 A50,50 0 0 1 280.0,120.0 Z\" fill=\"#fff\" stroke=\"#444\"/><path d=\"M280,70 L280.0,120.0 A50,50 0 0 1 244.6,105.4 Z\" fill=\"#fff\" stroke=\"#444\"/><path d=\"M280,70 L244.6,105.4 A50,50 0 0 1 230.0,70.0 Z\" fill=\"#fff\" stroke=\"#444\"/><path d=\"M280,70 L230.0,70.0 A50,50 0 0 1 244.6,34.6 Z\" fill=\"#fff\" stroke=\"#444\"/><path d=\"M280,70 L244.6,34.6 A50,50 0 0 1 280.0,20.0 Z\" fill=\"#fff\" stroke=\"#444\"/><text x=\"280\" y=\"140\" font-family=\"Nirmala UI, Noto Sans Devanagari, Mangal, Arial, sans-serif\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\">3/8</text></svg>",
+       "say": "The first circle has 4 equal parts and 1 is shaded: one-fourth. The second shows three-fourths. The third has 8 parts and 3 shaded: three-eighths."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Mixed ↔ improper",
+     "items": [
+      "7/4 = 7 ÷ 4 = 1 whole and 3 left → 1 3/4.",
+      "2 1/3 = (2 × 3 + 1)/3 = 7/3."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
    "title": "What a fraction is",
    "goal": "Numerator and denominator",
    "min": 3,
@@ -70,7 +146,139 @@
       ]
      ]
     }
-   ]
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types in the exam and the method",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Shaded part",
+       "figure",
+       "shaded ÷ total equal parts"
+      ],
+      [
+       "Compare",
+       "two fractions",
+       "same denominators or cross-multiply"
+      ],
+      [
+       "Order",
+       "ascending / descending",
+       "same numerators → smaller denominator is bigger"
+      ],
+      [
+       "Mixed ↔ improper",
+       "1 3/4 or 7/4",
+       "divide / (whole × denominator + numerator)"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "Bigger: 2/3 or 3/5?",
+       "2 × 5 = 10 > 3 × 3 = 9 → 2/3"
+      ],
+      [
+       "Ascending: 1/3, 1/6, 1/2",
+       "1/6, 1/3, 1/2"
+      ],
+      [
+       "11/3 as a mixed number",
+       "3 2/3"
+      ],
+      [
+       "Unshaded part (3 of 8 shaded)",
+       "5/8"
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "6 questions — answers in brackets",
+     "items": [
+      "3/8 or 5/8 bigger? (5/8)",
+      "1/4 or 1/5 bigger? (1/4)",
+      "9/2 as mixed? (4 1/2)",
+      "1 2/5 as improper? (7/5)",
+      "Equal to 2/4? (1/2)",
+      "2 of 6 parts shaded, simplest? (1/3)"
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is yours",
+     "items": [
+      "Parts must be equal.",
+      "Same denominator → bigger numerator is bigger; same numerator → smaller denominator is bigger."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "For parents and teachers",
+   "goal": "how to teach at home and in class",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Teach like this",
+     "items": [
+      "Fold paper or cut a chapati into equal parts.",
+      "Use objects at home (beads, coins, paper) before the book.",
+      "Ask the child to explain the method aloud in his or her own words."
+     ]
+    }
+   ],
+   "n": 9
   },
   {
    "t": "step",
@@ -95,14 +303,16 @@
       ]
      ]
     }
-   ]
+   ],
+   "n": 10
   },
   {
    "t": "trap",
    "title": "Traps",
    "items": [
     "If the parts are not equal, it is not a fraction.",
-    "2/9 is smaller than 2/5."
+    "2/9 is smaller than 2/5.",
+    "A bigger denominator does not mean a bigger fraction (1/8 < 1/2)."
    ]
   }
  ]

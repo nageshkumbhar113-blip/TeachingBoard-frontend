@@ -3,7 +3,7 @@
  "lesson": "अपूर्णांक 2 — क्रिया व शाब्दिक उदाहरणे",
  "title": "Operations on fractions",
  "sub": "",
- "read_min": 8,
+ "read_min": 20,
  "paper_q": "1–2 questions every year",
  "blocks": [
   {
@@ -40,6 +40,49 @@
   },
   {
    "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Operations on fractions",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Adding and subtracting like fractions"
+      },
+      {
+       "h": "Fraction of a number"
+      },
+      {
+       "h": "Word problems"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**Like fractions:** same denominator — add / subtract only numerators.",
+      "**Fraction of a number:** 1/4 of 24 = 24 ÷ 4 = 6; 3/4 of 24 = 18.",
+      "**Whole = denominator / denominator** (1 = 5/5)."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
    "title": "Add and subtract",
    "goal": "Make denominators equal",
    "min": 3,
@@ -70,7 +113,139 @@
       ]
      ]
     }
-   ]
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types in the exam and the method",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Add like fractions",
+       "3/8 + 2/8",
+       "add numerators"
+      ],
+      [
+       "Part left",
+       "\"… spent, how much left?\"",
+       "1 − part used"
+      ],
+      [
+       "Fraction of a number",
+       "\"2/3 of 60\"",
+       "÷ denominator × numerator"
+      ],
+      [
+       "Whole from a part",
+       "\"1/5 is 8\"",
+       "8 × 5"
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "3/9 + 4/9",
+       "7/9"
+      ],
+      [
+       "Ate 3/8 of a cake; left?",
+       "5/8"
+      ],
+      [
+       "3/5 of 40 rupees",
+       "24"
+      ],
+      [
+       "1/4 of a number is 9",
+       "36"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "6 questions — answers in brackets",
+     "items": [
+      "5/12 + 4/12? (9/12 = 3/4)",
+      "1 − 2/7? (5/7)",
+      "2/9 of 36? (8)",
+      "1/6 is 7 → whole? (42)",
+      "7/10 − 3/10? (2/5)",
+      "Half of 50? (25)"
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is yours",
+     "items": [
+      "Like fractions: work on numerators.",
+      "Fraction of a number: ÷ denominator × numerator."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "For parents and teachers",
+   "goal": "how to teach at home and in class",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Teach like this",
+     "items": [
+      "Use \"half\", \"one-third\" while sharing at home.",
+      "Use objects at home (beads, coins, paper) before the book.",
+      "Ask the child to explain the method aloud in his or her own words."
+     ]
+    }
+   ],
+   "n": 8
   },
   {
    "t": "step",
@@ -91,14 +266,16 @@
       ]
      ]
     }
-   ]
+   ],
+   "n": 9
   },
   {
    "t": "trap",
    "title": "Traps",
    "items": [
     "Do not add denominators: 1/2 + 1/3 is not 2/5.",
-    "If the part left is asked, the part spent is not the answer."
+    "If the part left is asked, the part spent is not the answer.",
+    "Do not add denominators (2/7 + 3/7 is not 5/14)."
    ]
   }
  ]

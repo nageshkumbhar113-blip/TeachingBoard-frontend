@@ -3,7 +3,7 @@
  "lesson": "मूलभूत क्रिया",
  "title": "Basic operations",
  "sub": "",
- "read_min": 8,
+ "read_min": 20,
  "paper_q": "2–3 questions every year",
  "blocks": [
   {
@@ -41,6 +41,55 @@
   },
   {
    "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Basic operations",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Addition and subtraction"
+      },
+      {
+       "h": "Multiplication"
+      },
+      {
+       "h": "Division and remainder"
+      },
+      {
+       "h": "Missing digits"
+      },
+      {
+       "h": "Order of operations"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**Dividend = divisor × quotient + remainder**; the remainder is always less than the divisor.",
+      "**We cannot divide by 0**; any number × 1 = the same number.",
+      "**Order of operations:** brackets first, then × and ÷, then + and −."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
    "title": "Four operations",
    "goal": "Order matters",
    "min": 3,
@@ -67,7 +116,140 @@
       ]
      ]
     }
-   ]
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types in the exam and the method",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Missing digit",
+       "□ in a sum",
+       "start from the ones place, see the carry"
+      ],
+      [
+       "Find the dividend",
+       "divisor, quotient, remainder given",
+       "divisor × quotient + remainder"
+      ],
+      [
+       "Order of operations",
+       "brackets, ×, ÷, +, −",
+       "brackets → ×÷ → +−"
+      ],
+      [
+       "Least to add / subtract",
+       "\"to be exactly divisible\"",
+       "find the remainder"
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "Divisor 12, quotient 15, remainder 7",
+       "12 × 15 + 7 = 187"
+      ],
+      [
+       "4□6 + 2□9 = 765",
+       "6 + 9 = 15 (carry 1); hundreds 4 + 2 = 6 but answer has 7 → tens give a carry → tens 7 + 8 + 1 = 16 → 476 + 289 = 765"
+      ],
+      [
+       "20 − 4 × 3 + 6",
+       "20 − 12 + 6 = 14"
+      ],
+      [
+       "Least number to subtract from 500 to divide by 7",
+       "500 ÷ 7 leaves 3 → 3"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "6 questions — answers in brackets",
+     "items": [
+      "Divisor 9, quotient 11, remainder 5 → dividend? (104)",
+      "36 ÷ 4 + 2 × 3? (15)",
+      "25 × 4 × 10? (1,000)",
+      "Remainder of 100 ÷ 8? (4)",
+      "(18 − 6) ÷ 3? (4)",
+      "999 + 1? (1,000)"
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is yours",
+     "items": [
+      "Dividend = divisor × quotient + remainder.",
+      "Remainder < divisor.",
+      "Brackets → ×÷ → +−."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "For parents and teachers",
+   "goal": "how to teach at home and in class",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Teach like this",
+     "items": [
+      "Share sweets to show division and remainder.",
+      "Use objects at home (beads, coins, paper) before the book.",
+      "Ask the child to explain the method aloud in his or her own words."
+     ]
+    }
+   ],
+   "n": 8
   },
   {
    "t": "step",
@@ -92,14 +274,16 @@
       ]
      ]
     }
-   ]
+   ],
+   "n": 9
   },
   {
    "t": "trap",
    "title": "Traps",
    "items": [
     "If the remainder is bigger than the divisor, the division is wrong.",
-    "Do not just work left to right; division and multiplication come first."
+    "Do not just work left to right; division and multiplication come first.",
+    "Working only left to right gives wrong answers — follow the order."
    ]
   }
  ]
