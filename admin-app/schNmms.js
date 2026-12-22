@@ -1489,13 +1489,14 @@
 
   /* ── J8: the papers' own questions (PYQ), word for word, one kind per lesson `<lesson>_pyq`. Rows (nmmsData pyq, made by
      E:\NMMS PAPERS\Data\pyq\build.cjs): [lesson, src, question (Marathi), options[4] in the paper's order, key 0–3, steps, meta].
-     MSCE gives no answer key — the answer is ours (solved and checked), and the explanation says so. Figure questions stay out. ── */
+     MSCE gives no answer key — the answer is ours (solved and checked), and the explanation says so. Figure questions come in
+     only with our own drawn figure (meta.fig / meta.sfig from Data\pyq\figs.cjs) — never as words. ── */
   const PYQ = ND.pyq || [];
   for (const rows of [MAT, SCI, HIS, GEO, MATH]) for (const row of rows) {
     const id = row[0], list = PYQ.filter(p => p[0] === id); if (!list.length) continue;
     const key = `${id}_pyq`;
     S.T[key] = { name: '⭐ NMMS चा मूळ प्रश्न (PYQ)', gen: R => { const p = R.pick(list), o = p[3], k = p[4];
-      return { q: `⭐ ${p[1]}\n${p[2]}`, fig: '', sfig: '', keepOrder: true, options: { A: o[0], B: o[1], C: o[2], D: o[3] }, answer: OPT[k],
+      return { q: `⭐ ${p[1]}\n${p[2]}`, fig: (p[6] && p[6].fig) || '', sfig: (p[6] && p[6].sfig) || '', keepOrder: true, options: { A: o[0], B: o[1], C: o[2], D: o[3] }, answer: OPT[k],
         steps: [`${p[1]} — उत्तर: (${k + 1}) ${o[k]}`, 'परीक्षा परिषदेची अधिकृत उत्तरसूची उपलब्ध नाही; हे उत्तर आम्ही सोडवून तपासले आहे.', ...p[5].slice(1)] }; } };
     S.WEIGHT[key] = 2; row[4] = `${row[4]} ${key}`;
   }
