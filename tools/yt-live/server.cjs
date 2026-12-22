@@ -218,7 +218,8 @@ function recJob(j) {   // everything the page and the upload sheet need, made on
   // short English words: a Marathi text makes a 600-letter link in the description
   const waText = `Free test - ${ex.en.replace(/ \d{4}/, '')} (YT ${code})`;
   const folder = path.join(REC_DIR, fileSafe(`${ex.short} ${MED[c.lang] || c.lang}`), fileSafe(en ? shortLesson(j.lesson_en || j.lesson) : les));
-  return { ...j, sec: 25,   // owner 2026-12-23: 25 s per question in the video (the paper time made viewers leave); the voice says to pause for the full time id: j.id || crypto.randomBytes(5).toString('hex'), key: c.key, exam: c.exam, lang: c.lang, courseName: c.name, en, ex, les, code, title, nextTitle,
+  // owner 2026-12-23: 25 s per question in the video (the paper time made viewers leave); the voice says to pause for the full time
+  return { ...j, sec: 25, id: j.id || crypto.randomBytes(5).toString('hex'), key: c.key, exam: c.exam, lang: c.lang, courseName: c.name, en, ex, les, code, title, nextTitle,
     level: LEVEL[en ? 'en' : 'mr'][j.no - 1], testLink, play, wa: `https://wa.me/${BOT_WA}?text=${encodeURIComponent(waText)}`, tg: TG[c.key] ? `https://t.me/${TG[c.key]}` : '', folder, base: fileSafe(title) };
 }
 const hms = ms => { const s = Math.max(0, Math.round(ms / 1000)), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60); return (h ? h + ':' + pad(m) : m) + ':' + pad(s % 60); };
@@ -237,8 +238,8 @@ function uploadSheet(j, chapters, n, asParts) {
   let title = `${kw} | ${subj}${lesName} | ${tail}${both12}`;
   if (title.length > 100) title = `${kw} | ${lesName} | ${tail}${both12}`;
   if (title.length > 100) title = `${kw} | ${lesName} | ${E ? "Test" : "सराव टेस्ट"} ${j.no}${both12}`;
-  const tags = [...new Set([`${kw} ${lesName}`, `${lesName} ${E ? "practice questions" : "सराव प्रश्न"}`, lesName, ...(j.subject ? [`${ex.short} ${j.subject}`] : []), kw, ...(ex.more || []), ...ex.tags, E ? "solved questions" : "प्रश्नोत्तरे", "NKs EduOrbit"])].map(t => String(t).replace(/[,<>"]/g, " ").replace(/s+/g, " ").trim()).filter(t => t && t.length <= 60).reduce((a, t) => (a.reduce((n, x) => n + x.length + (/s/.test(x) ? 3 : 1), 0) + t.length + 3 < 450 ? [...a, t] : a), []);   // YouTube: tags ≤ 500 (a tag with a space counts its quotes)
-  const hash = (String(j.exam).startsWith("tet") ? ["#TET2026", "#MahaTET", "#टीईटी"] : E ? ["#ScholarshipExam", "#" + String(ex.short).replace(/s/g, "") + "Scholarship", "#Scholarship2027"] : ["#" + String(ex.short).replace(/s/g, "") + "स्कॉलरशिप", "#स्कॉलरशिप2027", "#शिष्यवृत्तीपरीक्षा"]);
+  const tags = [...new Set([`${kw} ${lesName}`, `${lesName} ${E ? "practice questions" : "सराव प्रश्न"}`, lesName, ...(j.subject ? [`${ex.short} ${j.subject}`] : []), kw, ...(ex.more || []), ...ex.tags, E ? "solved questions" : "प्रश्नोत्तरे", "NKs EduOrbit"])].map(t => String(t).replace(/[,<>"]/g, " ").replace(/\s+/g, " ").trim()).filter(t => t && t.length <= 60).reduce((a, t) => (a.reduce((n, x) => n + x.length + (/\s/.test(x) ? 3 : 1), 0) + t.length + 3 < 450 ? [...a, t] : a), []);   // YouTube: tags ≤ 500 (a tag with a space counts its quotes)
+  const hash = (String(j.exam).startsWith("tet") ? ["#TET2026", "#MahaTET", "#टीईटी"] : E ? ["#ScholarshipExam", "#" + String(ex.short).replace(/\s/g, "") + "Scholarship", "#Scholarship2027"] : ["#" + String(ex.short).replace(/\s/g, "") + "स्कॉलरशिप", "#स्कॉलरशिप2027", "#शिष्यवृत्तीपरीक्षा"]);
   const lead = E ? `${kw} – ${subj}${lesName}: practice questions test ${j.no} (${j.level}) with full solutions. ${ex.en} practice paper questions, explained step by step.`
     : `${kw} – ${subj}${lesName}: सराव प्रश्न टेस्ट ${j.no} (${j.level}) उत्तरे व स्पष्टीकरणासह. ${both ? "MAHA TET पेपर 1 व पेपर 2 दोन्हीसाठी. " : ""}${ex.mr} सराव प्रश्नपत्रिका — प्रत्येक प्रश्न टप्प्याटप्प्याने.`;
   const desc = E ? [
