@@ -1,0 +1,316 @@
+{
+ "id": "cc12_coord",
+ "lesson": "Coordination Compounds",
+ "title": "Coordination Compounds",
+ "sub": "ligands, coordination number, oxidation state, IUPAC names, EAN rule, isomerism, bonding",
+ "read_min": 20,
+ "paper_q": "",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Oxidation state, coordination number, EAN, ligands",
+     "form": "",
+     "keys": [
+      "cc_coord"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Coordination Compounds",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Double salts and complexes"
+      },
+      {
+       "h": "Ligands: mono-, bi-, polydentate, ambidentate"
+      },
+      {
+       "h": "Coordination number and oxidation state"
+      },
+      {
+       "h": "IUPAC naming"
+      },
+      {
+       "h": "EAN rule"
+      },
+      {
+       "h": "Isomerism; valence bond and crystal field ideas"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**Ligand**: ion or molecule that donates an electron pair to the metal.",
+      "**Coordination number**: number of donor atoms bonded to the metal.",
+      "**Bidentate** (en, oxalate) gives 2 donor atoms; **EDTA⁴⁻** is hexadentate.",
+      "**Ambidentate**: can bind through two different atoms (NO₂⁻, SCN⁻).",
+      "**EAN** = Z − oxidation state + 2 × C.N.; 36, 54 or 86 = rule obeyed.",
+      "**Chelate**: ring formed by a polydentate ligand — extra stable."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "An octahedral complex",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 220 170\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"110\" y1=\"85\" x2=\"110\" y2=\"20\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"110\" cy=\"20\" r=\"10\" fill=\"#85c1e9\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"110\" y1=\"85\" x2=\"110\" y2=\"150\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"110\" cy=\"150\" r=\"10\" fill=\"#85c1e9\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"110\" y1=\"85\" x2=\"40\" y2=\"85\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"40\" cy=\"85\" r=\"10\" fill=\"#85c1e9\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"110\" y1=\"85\" x2=\"180\" y2=\"85\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"180\" cy=\"85\" r=\"10\" fill=\"#85c1e9\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"110\" y1=\"85\" x2=\"65\" y2=\"45\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"65\" cy=\"45\" r=\"10\" fill=\"#85c1e9\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"110\" y1=\"85\" x2=\"155\" y2=\"125\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"155\" cy=\"125\" r=\"10\" fill=\"#85c1e9\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"110\" cy=\"85\" r=\"14\" fill=\"#f5b041\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"104\" y=\"90\" fill=\"#222\">M</text><text x=\"124\" y=\"22\" fill=\"#222\">L</text><text x=\"5\" y=\"15\" fill=\"#222\">C.N. 6</text></svg>",
+       "say": "Six ligands around the metal ion point to the corners of an octahedron."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "An octahedral complex",
+     "items": [
+      "Oxidation state: charge on the bracket minus the ligand charges.",
+      "K₄[Fe(CN)₆]: bracket −4; 6 CN⁻ = −6 ⇒ Fe = +2."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Naming",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Naming",
+     "items": [
+      "Cation first, then anion; inside the bracket ligands in alphabetical order, then the metal with its oxidation state in Roman numerals.",
+      "An anionic complex ends in -ate: ferrate, cobaltate, cuprate, argentate.",
+      "Prefixes di, tri, tetra; for ligands with numbers inside: bis, tris.",
+      "Example: [Co(NH₃)₆]Cl₃ — hexaamminecobalt(III) chloride."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Isomerism",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Isomerism",
+     "items": [
+      "Geometrical (cis/trans) in square planar [MA₂B₂] and octahedral [MA₄B₂].",
+      "Optical isomers in [Co(en)₃]³⁺.",
+      "Linkage isomers with ambidentate ligands (nitro and nitrito).",
+      "Ionisation isomers exchange ions inside and outside the bracket."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Formula sheet",
+   "goal": "every formula of the lesson with its symbols",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulas",
+     "head": [
+      "Quantity",
+      "Formula",
+      "Symbols / unit"
+     ],
+     "rows": [
+      [
+       "EAN",
+       "Z − ox. state + 2 × C.N.",
+       ""
+      ],
+      [
+       "Oxidation state",
+       "bracket charge − ligand charges",
+       ""
+      ],
+      [
+       "C.N.",
+       "sum of donor atoms",
+       ""
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Oxidation state of the metal",
+       "formula given",
+       "balance the charges"
+      ],
+      [
+       "Coordination number",
+       "en, EDTA present",
+       "count donor atoms"
+      ],
+      [
+       "EAN",
+       "Z given",
+       "Z − ox + 2 CN"
+      ],
+      [
+       "Name / isomer",
+       "IUPAC name, cis–trans",
+       "naming rules"
+      ]
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "EAN of Co in [Co(NH₃)₆]³⁺ (Z = 27)?",
+       "27 − 3 + 12 = 36."
+      ],
+      [
+       "C.N. of Co in [Co(en)₃]³⁺?",
+       "6 (3 × 2)."
+      ],
+      [
+       "Oxidation state of Ni in [Ni(CO)₄]?",
+       "0."
+      ]
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4 questions — answers in brackets",
+     "items": [
+      "Denticity of EDTA⁴⁻? [6]",
+      "Ambidentate ligand example? [NO₂⁻ or SCN⁻]",
+      "Name of K₃[Fe(CN)₆]? [potassium hexacyanoferrate(III)]",
+      "Which shows optical isomerism: [Co(en)₃]³⁺? [yes]"
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Last look",
+     "items": [
+      "C.N. = donor atoms (en counts 2).",
+      "Ox. state from charges; EAN = Z − ox + 2CN.",
+      "Anionic complex: -ate.",
+      "Isomers: geometrical, optical, linkage, ionisation."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Neutral ligands",
+       "NH₃, H₂O, CO, en count 0 in the charge sum."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 11
+  },
+  {
+   "t": "trap",
+   "title": "Traps — where students lose marks",
+   "items": [
+    "Counting en as one donor.",
+    "Forgetting the counter-ion charge.",
+    "Writing ferrate for a cationic complex."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,363 @@
+{
+ "id": "cc12_sol",
+ "lesson": "Solid State",
+ "title": "Solid State",
+ "sub": "crystalline and amorphous solids, cubic unit cells, packing, density, defects, electrical and magnetic properties",
+ "read_min": 20,
+ "paper_q": "",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Unit cell: atoms per cell, density, radius, packing efficiency",
+     "form": "",
+     "keys": [
+      "cc_ss_cell"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Defects and kinds of solids",
+     "form": "",
+     "keys": [
+      "cc_ss_defect"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Solid State",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Crystalline and amorphous solids"
+      },
+      {
+       "h": "Kinds of crystalline solids: ionic, molecular, covalent network, metallic"
+      },
+      {
+       "h": "Unit cell; sc, bcc, fcc; atoms per cell"
+      },
+      {
+       "h": "Packing efficiency and coordination number"
+      },
+      {
+       "h": "Density from the unit cell"
+      },
+      {
+       "h": "Defects; band theory; magnetic properties"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**Crystalline solid**: long-range order, sharp melting point, anisotropic.",
+      "**Amorphous solid**: short-range order only, melts over a range, isotropic (glass).",
+      "**Unit cell**: the smallest repeating part of a crystal lattice.",
+      "**Coordination number**: nearest neighbours of a particle (sc 6, bcc 8, fcc 12).",
+      "**Schottky defect**: equal cation and anion vacancies — density falls.",
+      "**Frenkel defect**: an ion moves to an interstitial site — density unchanged."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "The three cubic cells",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 300 125\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"15\" y=\"40\" width=\"60\" height=\"60\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M15 40 l20 -20 h60 v60 l-20 20 M75 40 l20 -20\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"15\" cy=\"40\" r=\"4\" fill=\"#2e86de\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"75\" cy=\"40\" r=\"4\" fill=\"#2e86de\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"15\" cy=\"100\" r=\"4\" fill=\"#2e86de\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"75\" cy=\"100\" r=\"4\" fill=\"#2e86de\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"35\" cy=\"20\" r=\"4\" fill=\"#2e86de\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"95\" cy=\"20\" r=\"4\" fill=\"#2e86de\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"95\" cy=\"80\" r=\"4\" fill=\"#2e86de\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"25\" y=\"120\" fill=\"#222\">sc: 1</text><rect x=\"115\" y=\"40\" width=\"60\" height=\"60\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M115 40 l20 -20 h60 v60 l-20 20 M175 40 l20 -20\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"115\" cy=\"40\" r=\"4\" fill=\"#2e86de\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"175\" cy=\"40\" r=\"4\" fill=\"#2e86de\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"115\" cy=\"100\" r=\"4\" fill=\"#2e86de\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"175\" cy=\"100\" r=\"4\" fill=\"#2e86de\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"135\" cy=\"20\" r=\"4\" fill=\"#2e86de\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"195\" cy=\"20\" r=\"4\" fill=\"#2e86de\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"195\" cy=\"80\" r=\"4\" fill=\"#2e86de\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"155\" cy=\"60\" r=\"5\" fill=\"#c0392b\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"125\" y=\"120\" fill=\"#222\">bcc: 2</text><rect x=\"215\" y=\"40\" width=\"60\" height=\"60\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M215 40 l20 -20 h60 v60 l-20 20 M275 40 l20 -20\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"215\" cy=\"40\" r=\"4\" fill=\"#2e86de\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"275\" cy=\"40\" r=\"4\" fill=\"#2e86de\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"215\" cy=\"100\" r=\"4\" fill=\"#2e86de\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"275\" cy=\"100\" r=\"4\" fill=\"#2e86de\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"235\" cy=\"20\" r=\"4\" fill=\"#2e86de\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"295\" cy=\"20\" r=\"4\" fill=\"#2e86de\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"295\" cy=\"80\" r=\"4\" fill=\"#2e86de\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"245\" cy=\"70\" r=\"5\" fill=\"#27ae60\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"255\" cy=\"30\" r=\"5\" fill=\"#27ae60\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"285\" cy=\"60\" r=\"5\" fill=\"#27ae60\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"225\" y=\"120\" fill=\"#222\">fcc: 4</text></svg>",
+       "say": "Corner atoms count one-eighth, a body-centre atom counts one, face atoms count half."
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Cubic cells",
+     "head": [
+      "Cell",
+      "Atoms per cell",
+      "Radius and edge",
+      "Packing",
+      "C.N."
+     ],
+     "rows": [
+      [
+       "sc",
+       "1",
+       "a = 2r",
+       "52.4%",
+       "6"
+      ],
+      [
+       "bcc",
+       "2",
+       "√3 a = 4r",
+       "68%",
+       "8"
+      ],
+      [
+       "fcc (ccp)",
+       "4",
+       "√2 a = 4r",
+       "74%",
+       "12"
+      ]
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Density and voids",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Density and voids",
+     "items": [
+      "Density ρ = n M /(a³ Nₐ) — put a in cm (1 pm = 10⁻¹⁰ cm).",
+      "In ccp/hcp with N spheres: N octahedral voids and 2N tetrahedral voids.",
+      "Compound formula from positions: count each kind of atom per cell, then take the ratio."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Electrical and magnetic properties",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Electrical and magnetic properties",
+     "items": [
+      "Band theory: conductors have overlapping bands; insulators a large gap; semiconductors a small gap.",
+      "n-type: doped with group 15; p-type: doped with group 13.",
+      "Paramagnetic: unpaired electrons, weakly attracted; diamagnetic: all paired, weakly repelled; ferromagnetic: strongly attracted (Fe, Co, Ni)."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Formula sheet",
+   "goal": "every formula of the lesson with its symbols",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulas",
+     "head": [
+      "Quantity",
+      "Formula",
+      "Symbols / unit"
+     ],
+     "rows": [
+      [
+       "Atoms per cell",
+       "corner 1/8, face 1/2, body 1, edge 1/4",
+       ""
+      ],
+      [
+       "Density",
+       "ρ = nM/(a³Nₐ)",
+       "g cm⁻³"
+      ],
+      [
+       "sc",
+       "a = 2r",
+       ""
+      ],
+      [
+       "bcc",
+       "√3 a = 4r",
+       ""
+      ],
+      [
+       "fcc",
+       "√2 a = 4r",
+       ""
+      ],
+      [
+       "Voids (N spheres)",
+       "N octahedral, 2N tetrahedral",
+       ""
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Density of a metal",
+       "edge length, cell type, M",
+       "ρ = nM/a³Nₐ"
+      ],
+      [
+       "Radius from edge",
+       "fcc / bcc, edge in pm",
+       "use the touching line"
+      ],
+      [
+       "Formula of a compound",
+       "A at corners, B at faces",
+       "count per cell"
+      ],
+      [
+       "Defect and density",
+       "Schottky or Frenkel",
+       "Schottky lowers density"
+      ]
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "Gold (fcc, M = 197) with a = 408 pm. ρ?",
+       "ρ = 4 × 197 /((4.08 × 10⁻⁸)³ × 6.022 × 10²³) ≈ 19.2 g cm⁻³."
+      ],
+      [
+       "bcc metal with a = 400 pm. r?",
+       "r = √3 × 400/4 ≈ 173 pm."
+      ],
+      [
+       "A at corners, B at body centre. Formula?",
+       "A: 1, B: 1 → AB."
+      ]
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "5 questions — answers in brackets",
+     "items": [
+      "Packing efficiency of bcc? [68%]",
+      "C.N. in fcc? [12]",
+      "Tetrahedral voids for 10 spheres in ccp? [20]",
+      "Defect that keeps density the same? [Frenkel]",
+      "Atoms in an fcc unit cell? [4]"
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Last look",
+     "items": [
+      "sc 1/52.4%/6; bcc 2/68%/8; fcc 4/74%/12.",
+      "ρ = nM/a³Nₐ (a in cm).",
+      "Schottky: density falls; Frenkel: same."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Touching line",
+       "sc edge, bcc body diagonal, fcc face diagonal."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 11
+  },
+  {
+   "t": "trap",
+   "title": "Traps — where students lose marks",
+   "items": [
+    "Leaving a in pm in the density formula.",
+    "Giving fcc 2 atoms (that is bcc).",
+    "Saying Frenkel lowers density."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,307 @@
+{
+ "id": "cc12_p",
+ "lesson": "Elements of Groups 16, 17 and 18",
+ "title": "Elements of Groups 16, 17 and 18",
+ "sub": "oxygen family, halogens, noble gases: trends, hydrides, oxoacids, interhalogens, xenon compounds",
+ "read_min": 20,
+ "paper_q": "",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Trends, hydrides, oxoacids, xenon compounds",
+     "form": "",
+     "keys": [
+      "cc_p_block"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Elements of Groups 16, 17 and 18",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Electronic configuration ns² np⁴, ns² np⁵, ns² np⁶"
+      },
+      {
+       "h": "Trends: size, ionisation enthalpy, electronegativity, oxidation states"
+      },
+      {
+       "h": "Hydrides: acidity and stability"
+      },
+      {
+       "h": "Oxides and oxoacids; sulfuric acid (contact process)"
+      },
+      {
+       "h": "Halogens: oxidising power, interhalogens"
+      },
+      {
+       "h": "Noble gases and xenon compounds"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "Group 16 shows −2, +2, +4, +6; oxygen mostly −2.",
+      "Fluorine is the most electronegative element and always −1.",
+      "Acid strength of HX: HF < HCl < HBr < HI; stability the other way.",
+      "From H₂O to H₂Te: acidity rises, thermal stability falls.",
+      "Contact process: 2SO₂ + O₂ → 2SO₃ over V₂O₅.",
+      "Xenon fluorides: XeF₂ linear, XeF₄ square planar, XeF₆ distorted octahedral."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Shapes of xenon compounds",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Xenon compounds",
+     "head": [
+      "Compound",
+      "Oxidation state",
+      "Shape"
+     ],
+     "rows": [
+      [
+       "XeF₂",
+       "+2",
+       "linear"
+      ],
+      [
+       "XeF₄",
+       "+4",
+       "square planar"
+      ],
+      [
+       "XeF₆",
+       "+6",
+       "distorted octahedral"
+      ],
+      [
+       "XeO₃",
+       "+6",
+       "trigonal pyramidal"
+      ],
+      [
+       "XeOF₄",
+       "+6",
+       "square pyramidal"
+      ]
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Why the trends",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Why the trends",
+     "items": [
+      "Bond enthalpy of F₂ is lower than Cl₂ because the small F atoms' lone pairs repel strongly.",
+      "Oxygen is a gas (small O₂ molecules) while sulfur is a solid (large S₈ rings).",
+      "More O atoms on the central atom make an oxoacid stronger: HClO < HClO₂ < HClO₃ < HClO₄."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Formula sheet",
+   "goal": "every formula of the lesson with its symbols",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulas",
+     "head": [
+      "Quantity",
+      "Formula",
+      "Symbols / unit"
+     ],
+     "rows": [
+      [
+       "Contact process",
+       "2SO₂ + O₂ ⇌ 2SO₃ (V₂O₅)",
+       ""
+      ],
+      [
+       "SO₂ in water",
+       "SO₂ + H₂O → H₂SO₃",
+       ""
+      ],
+      [
+       "Hydrolysis of XeF₂",
+       "2XeF₂ + 2H₂O → 2Xe + 4HF + O₂",
+       ""
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Order of a property",
+       "acid strength, stability, bond enthalpy",
+       "bond strength decides"
+      ],
+      [
+       "Shape of a xenon compound",
+       "XeF₄, XeO₃",
+       "use the table"
+      ],
+      [
+       "Oxidation state",
+       "S in H₂SO₄, Xe in XeF₆",
+       "sum of oxidation numbers = charge"
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "Strongest acid: HF, HCl, HBr, HI?",
+       "HI — weakest H–X bond."
+      ],
+      [
+       "Shape of XeF₄?",
+       "square planar (+4)."
+      ],
+      [
+       "Catalyst for SO₂ → SO₃?",
+       "V₂O₅."
+      ]
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4 questions — answers in brackets",
+     "items": [
+      "Most stable hydrogen halide? [HF]",
+      "Oxidation state of Xe in XeO₃? [+6]",
+      "Strongest oxoacid of chlorine? [HClO₄]",
+      "Why is HF a weak acid? [strong H–F bond]"
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Last look",
+     "items": [
+      "HX acidity HF < HCl < HBr < HI.",
+      "XeF₂ line, XeF₄ square, XeF₆ distorted octahedron.",
+      "V₂O₅ in the contact process."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Xenon",
+       "oxidation state = number of F atoms (for fluorides)."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 10
+  },
+  {
+   "t": "trap",
+   "title": "Traps — where students lose marks",
+   "items": [
+    "Calling HF the strongest acid.",
+    "Giving F₂ the highest bond enthalpy among halogens (Cl₂ is higher)."
+   ]
+  }
+ ]
+}

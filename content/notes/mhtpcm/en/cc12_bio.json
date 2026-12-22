@@ -1,0 +1,313 @@
+{
+ "id": "cc12_bio",
+ "lesson": "Biomolecules",
+ "title": "Biomolecules",
+ "sub": "carbohydrates, proteins, enzymes, nucleic acids",
+ "read_min": 20,
+ "paper_q": "",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Carbohydrates, proteins, nucleic acids",
+     "form": "",
+     "keys": [
+      "cc_bio"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Biomolecules",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Carbohydrates: mono-, di-, polysaccharides"
+      },
+      {
+       "h": "Glucose and fructose structures"
+      },
+      {
+       "h": "Glycosidic linkage; sucrose, maltose, lactose; starch, cellulose"
+      },
+      {
+       "h": "Amino acids, peptide bond, protein structure"
+      },
+      {
+       "h": "Enzymes"
+      },
+      {
+       "h": "Nucleic acids: DNA and RNA"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**Glucose**: aldohexose; **fructose**: ketohexose.",
+      "**Glycosidic linkage**: C–O–C link joining two sugar units.",
+      "Sucrose → glucose + fructose; maltose → 2 glucose; lactose → glucose + galactose.",
+      "**Peptide bond**: –CO–NH– between amino acids.",
+      "**Enzymes**: protein catalysts of the body.",
+      "DNA: bases A, G, C, T and sugar 2-deoxyribose; RNA: A, G, C, U and ribose."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Sugars in one table",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Common carbohydrates",
+     "head": [
+      "Sugar",
+      "Kind",
+      "Gives on hydrolysis"
+     ],
+     "rows": [
+      [
+       "Glucose",
+       "monosaccharide (aldohexose)",
+       "—"
+      ],
+      [
+       "Fructose",
+       "monosaccharide (ketohexose)",
+       "—"
+      ],
+      [
+       "Sucrose",
+       "disaccharide",
+       "glucose + fructose"
+      ],
+      [
+       "Maltose",
+       "disaccharide",
+       "glucose + glucose"
+      ],
+      [
+       "Lactose",
+       "disaccharide",
+       "glucose + galactose"
+      ],
+      [
+       "Starch, cellulose",
+       "polysaccharides",
+       "glucose"
+      ]
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Proteins and nucleic acids",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Proteins and nucleic acids",
+     "items": [
+      "Primary structure = order of amino acids; secondary = α-helix or β-sheet (hydrogen bonds).",
+      "Denaturation destroys the shape but not the peptide bonds.",
+      "In DNA, A pairs with T and G pairs with C (double helix)."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Formula sheet",
+   "goal": "every formula of the lesson with its symbols",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulas",
+     "head": [
+      "Quantity",
+      "Formula",
+      "Symbols / unit"
+     ],
+     "rows": [
+      [
+       "Glucose",
+       "C₆H₁₂O₆",
+       ""
+      ],
+      [
+       "Sucrose",
+       "C₁₂H₂₂O₁₁",
+       ""
+      ],
+      [
+       "Peptide link",
+       "–CO–NH–",
+       ""
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Kind of sugar",
+       "aldo- or keto-, mono- or di-",
+       "use the table"
+      ],
+      [
+       "Hydrolysis products",
+       "sucrose, maltose, lactose",
+       "table"
+      ],
+      [
+       "Bases of DNA / RNA",
+       "which base is missing",
+       "T in DNA, U in RNA"
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "Hydrolysis of maltose?",
+       "two glucose units."
+      ],
+      [
+       "Bond between amino acids?",
+       "peptide bond."
+      ],
+      [
+       "Base pairing with adenine in DNA?",
+       "thymine."
+      ]
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4 questions — answers in brackets",
+     "items": [
+      "Fructose is? [ketohexose]",
+      "Sugar in RNA? [ribose]",
+      "Link between sugars? [glycosidic]",
+      "Enzymes are chemically? [proteins]"
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Last look",
+     "items": [
+      "Glucose aldo, fructose keto.",
+      "Sucrose = glucose + fructose.",
+      "Peptide –CO–NH–.",
+      "DNA A–T, G–C; RNA has U."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "DNA vs RNA",
+       "deoxyribose + T vs ribose + U."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 10
+  },
+  {
+   "t": "trap",
+   "title": "Traps — where students lose marks",
+   "items": [
+    "Giving RNA thymine.",
+    "Saying maltose gives fructose."
+   ]
+  }
+ ]
+}

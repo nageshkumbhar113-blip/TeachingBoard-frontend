@@ -1,0 +1,320 @@
+{
+ "id": "cc12_soln",
+ "lesson": "Solutions",
+ "title": "Solutions",
+ "sub": "solubility, Henry's law, vapour pressure, Raoult's law, colligative properties, van't Hoff factor",
+ "read_min": 20,
+ "paper_q": "",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Colligative properties and molar mass; van't Hoff factor",
+     "form": "",
+     "keys": [
+      "cc_soln_coll"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Raoult's and Henry's laws",
+     "form": "",
+     "keys": [
+      "cc_soln_raoult"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Solutions",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Kinds of solutions and concentration terms"
+      },
+      {
+       "h": "Solubility of gases: Henry's law"
+      },
+      {
+       "h": "Vapour pressure and Raoult's law"
+      },
+      {
+       "h": "Ideal and non-ideal solutions"
+      },
+      {
+       "h": "Colligative properties: ΔP, ΔTb, ΔTf, π"
+      },
+      {
+       "h": "Abnormal molar mass and van't Hoff factor i"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**Molality** m = moles of solute per kg of solvent.",
+      "**Henry's law**: S = KH P (gas solubility ∝ its pressure).",
+      "**Raoult's law**: relative lowering of vapour pressure = mole fraction of the solute.",
+      "**Colligative property**: depends only on the number of solute particles.",
+      "**Isotonic solutions**: same osmotic pressure.",
+      "**van't Hoff factor** i = observed colligative property ÷ value expected without dissociation."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Boiling point rises, freezing point falls",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 260 160\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"30\" y1=\"140\" x2=\"250\" y2=\"140\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"30\" y1=\"140\" x2=\"30\" y2=\"10\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"235\" y=\"155\" fill=\"#222\">T</text><text x=\"5\" y=\"20\" fill=\"#222\">P</text><path d=\"M40 130 Q140 110 200 30\" fill=\"none\" stroke=\"#2e86de\" stroke-width=\"2\"/><path d=\"M60 135 Q160 120 225 40\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2\"/><line x1=\"30\" y1=\"60\" x2=\"240\" y2=\"60\" stroke=\"#222\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"36\" y=\"56\" fill=\"#222\">1 atm</text><text x=\"185\" y=\"25\" fill=\"#222\">solvent</text><text x=\"205\" y=\"90\" fill=\"#222\">solution</text></svg>",
+       "say": "The solution has a lower vapour pressure, so it must be heated more to reach one atmosphere — its boiling point rises."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Boiling point rises, freezing point falls",
+     "items": [
+      "ΔTb = i Kb m; ΔTf = i Kf m (water Kf = 1.86 K kg mol⁻¹).",
+      "Molar mass M₂ = Kb W₂ × 1000 /(ΔTb W₁).",
+      "Osmotic pressure π = i M R T; reverse osmosis purifies sea water."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Electrolytes",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Electrolytes",
+     "items": [
+      "i = number of ions for complete dissociation: NaCl 2, CaCl₂ 3, K₄[Fe(CN)₆] 5.",
+      "Degree of dissociation α = (i − 1)/(n − 1).",
+      "Association (like acetic acid in benzene) gives i < 1."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Formula sheet",
+   "goal": "every formula of the lesson with its symbols",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulas",
+     "head": [
+      "Quantity",
+      "Formula",
+      "Symbols / unit"
+     ],
+     "rows": [
+      [
+       "Raoult",
+       "(P⁰ − P)/P⁰ = x₂",
+       ""
+      ],
+      [
+       "Boiling point",
+       "ΔTb = iKbm",
+       "K"
+      ],
+      [
+       "Freezing point",
+       "ΔTf = iKfm",
+       "K"
+      ],
+      [
+       "Osmotic pressure",
+       "π = iMRT",
+       "atm"
+      ],
+      [
+       "Molar mass",
+       "M₂ = KbW₂ × 1000/(ΔTbW₁)",
+       "g mol⁻¹"
+      ],
+      [
+       "Henry",
+       "S = KH P",
+       ""
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Molar mass from ΔTb or ΔTf",
+       "grams of solute in grams of solvent",
+       "M₂ = K W₂ × 1000/(ΔT W₁)"
+      ],
+      [
+       "Electrolyte ΔTf",
+       "salt solution, complete dissociation",
+       "multiply by i"
+      ],
+      [
+       "Osmotic pressure",
+       "moles, volume, T",
+       "π = MRT"
+      ],
+      [
+       "Vapour pressure of solution",
+       "mole fraction of solute",
+       "P = P⁰(1 − x₂)"
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "0.1 m NaCl in water (Kf = 1.86). ΔTf?",
+       "2 × 1.86 × 0.1 = 0.372 K."
+      ],
+      [
+       "0.1 mol in 1 L at 300 K. π?",
+       "0.1 × 0.08205 × 300 ≈ 2.46 atm."
+      ],
+      [
+       "P⁰ = 100 mm, x₂ = 0.1. P?",
+       "90 mm Hg."
+      ]
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "5 questions — answers in brackets",
+     "items": [
+      "i for CaCl₂? [3]",
+      "Unit of Kb? [K kg mol⁻¹]",
+      "Which has the lowest freezing point: 0.1 m glucose, NaCl or CaCl₂? [CaCl₂]",
+      "Gas solubility on heating? [decreases]",
+      "Isotonic means? [same osmotic pressure]"
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Last look",
+     "items": [
+      "Colligative = number of particles; multiply by i.",
+      "ΔTb = iKbm, ΔTf = iKfm, π = iMRT.",
+      "Raoult: ΔP/P⁰ = x₂."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Lowest freezing point",
+       "largest i × m."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 10
+  },
+  {
+   "t": "trap",
+   "title": "Traps — where students lose marks",
+   "items": [
+    "Forgetting i for salts.",
+    "Using grams of solution in place of kg of solvent.",
+    "Using R = 8.314 with atm."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,277 @@
+{
+ "id": "cc12_hal",
+ "lesson": "Halogen Derivatives",
+ "title": "Halogen Derivatives",
+ "sub": "classification, preparation, SN1 and SN2, elimination, named reactions, polyhalogen compounds",
+ "read_min": 20,
+ "paper_q": "",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Reactions and mechanisms of alkyl / aryl halides",
+     "form": "",
+     "keys": [
+      "cc_halo"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Halogen Derivatives",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Classification: alkyl, allyl, benzyl, vinyl, aryl halides"
+      },
+      {
+       "h": "Preparation: from alcohols (Lucas reagent, PCl₅, SOCl₂), Finkelstein, Sandmeyer"
+      },
+      {
+       "h": "Nucleophilic substitution: SN1 and SN2"
+      },
+      {
+       "h": "Elimination with alcoholic KOH"
+      },
+      {
+       "h": "Reaction with metals: Wurtz"
+      },
+      {
+       "h": "Uses and effects of polyhalogen compounds"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**SN2**: one step, back-side attack, inversion; fastest for 1°.",
+      "**SN1**: two steps through a carbocation, racemisation; fastest for 3°.",
+      "**Finkelstein**: R–Cl/R–Br + NaI (dry acetone) → R–I.",
+      "**Sandmeyer**: ArN₂⁺Cl⁻ + CuCl/HCl → Ar–Cl.",
+      "**Wurtz**: 2R–X + 2Na (dry ether) → R–R.",
+      "Aryl halides react slowly in substitution because the C–X bond has partial double-bond character."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "SN2: inversion",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 340 110\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><text x=\"10\" y=\"60\" fill=\"#222\">HO⁻</text><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"40\" y1=\"56\" x2=\"70\" y2=\"56\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"110\" y1=\"56\" x2=\"160\" y2=\"56\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"110\" y1=\"56\" x2=\"95\" y2=\"20\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"110\" y1=\"56\" x2=\"125\" y2=\"20\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"110\" y1=\"56\" x2=\"92\" y2=\"90\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"110\" cy=\"56\" r=\"12\" fill=\"#f5b041\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"104\" y=\"61\" fill=\"#222\">C</text><text x=\"165\" y=\"61\" fill=\"#222\">Br</text><text x=\"195\" y=\"61\" fill=\"#222\">→ inverted + Br⁻</text></svg>",
+       "say": "The nucleophile attacks from the side opposite the leaving group, so the molecule turns inside out like an umbrella."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "SN2: inversion",
+     "items": [
+      "Aqueous KOH → alcohol (substitution); alcoholic KOH → alkene (elimination).",
+      "Saytzeff rule: the more substituted alkene is the main product of elimination."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Formula sheet",
+   "goal": "every formula of the lesson with its symbols",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulas",
+     "head": [
+      "Quantity",
+      "Formula",
+      "Symbols / unit"
+     ],
+     "rows": [
+      [
+       "SN2 rate",
+       "rate = k[RX][Nu⁻]",
+       ""
+      ],
+      [
+       "SN1 rate",
+       "rate = k[RX]",
+       ""
+      ],
+      [
+       "Wurtz",
+       "2RX + 2Na → R–R + 2NaX",
+       ""
+      ],
+      [
+       "Finkelstein",
+       "RX + NaI → RI + NaX",
+       ""
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Name the reaction",
+       "reagents given",
+       "match: NaI/acetone, CuCl, Na/ether"
+      ],
+      [
+       "SN1 or SN2",
+       "1°, 3°, inversion, racemisation",
+       "crowded → SN1"
+      ],
+      [
+       "Product with KOH",
+       "aqueous or alcoholic",
+       "alcohol or alkene"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "(CH₃)₃C–Br in water. Mechanism?",
+       "SN1 (3° carbocation)."
+      ],
+      [
+       "CH₃CH₂Br + NaI in acetone?",
+       "CH₃CH₂I (Finkelstein)."
+      ],
+      [
+       "2-bromobutane + alcoholic KOH. Main product?",
+       "but-2-ene (Saytzeff)."
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4 questions — answers in brackets",
+     "items": [
+      "Order of SN2 reactivity? [1° > 2° > 3°]",
+      "Product of SN1 at a chiral carbon? [racemic mixture]",
+      "Reagent in the Sandmeyer reaction? [CuCl / CuBr]",
+      "Why are aryl halides less reactive? [partial double bond C–X]"
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Last look",
+     "items": [
+      "SN2: 1°, one step, inversion.",
+      "SN1: 3°, carbocation, racemisation.",
+      "Aq. KOH → alcohol; alc. KOH → alkene.",
+      "Finkelstein, Sandmeyer, Wurtz."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Crowded carbon",
+       "favours SN1; open carbon favours SN2."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 9
+  },
+  {
+   "t": "trap",
+   "title": "Traps — where students lose marks",
+   "items": [
+    "Swapping aqueous and alcoholic KOH products.",
+    "Giving SN2 a racemic product."
+   ]
+  }
+ ]
+}

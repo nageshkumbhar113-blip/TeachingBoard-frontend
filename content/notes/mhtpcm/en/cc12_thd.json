@@ -1,0 +1,332 @@
+{
+ "id": "cc12_thd",
+ "lesson": "Chemical Thermodynamics",
+ "title": "Chemical Thermodynamics",
+ "sub": "system and surroundings, work, first law, enthalpy, Hess's law, entropy, Gibbs energy",
+ "read_min": 20,
+ "paper_q": "",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Work, first law, ΔH and ΔU, spontaneity",
+     "form": "",
+     "keys": [
+      "cc_thd_first"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Chemical Thermodynamics",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "System, surroundings, state functions"
+      },
+      {
+       "h": "Work of expansion W = −Pext ΔV"
+      },
+      {
+       "h": "First law ΔU = q + W"
+      },
+      {
+       "h": "Enthalpy, ΔH = ΔU + ΔnRT"
+      },
+      {
+       "h": "Hess's law and enthalpies of reaction"
+      },
+      {
+       "h": "Entropy, Gibbs energy and spontaneity"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**State function**: depends only on the state (U, H, S, G), not on the path.",
+      "**Extensive property**: depends on amount (mass, volume, H); **intensive**: does not (T, P, density).",
+      "**Sign (chemistry book)**: W is work done ON the system; expansion makes W negative.",
+      "**Hess's law**: the total ΔH is the same however the reaction is carried out.",
+      "**Entropy** S: measure of disorder; for a spontaneous change ΔS(total) > 0.",
+      "**Gibbs energy** ΔG = ΔH − TΔS; ΔG < 0 → spontaneous."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Work and the first law",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Work and the first law",
+     "items": [
+      "W = −Pext ΔV (1 L atm = 101.3 J).",
+      "Isothermal reversible: W = −2.303 nRT log₁₀(V₂/V₁).",
+      "ΔU = q + W; at constant volume ΔU = qv; at constant pressure ΔH = qp.",
+      "ΔH = ΔU + Δn(g) RT — count only gas moles."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Spontaneity table",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Spontaneity table",
+     "items": [
+      "ΔG° = −2.303 RT log₁₀ K."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "ΔG = ΔH − TΔS",
+     "head": [
+      "ΔH",
+      "ΔS",
+      "Spontaneous?"
+     ],
+     "rows": [
+      [
+       "−",
+       "+",
+       "at all temperatures"
+      ],
+      [
+       "+",
+       "−",
+       "never"
+      ],
+      [
+       "+",
+       "+",
+       "at high T (T > ΔH/ΔS)"
+      ],
+      [
+       "−",
+       "−",
+       "at low T (T < ΔH/ΔS)"
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Formula sheet",
+   "goal": "every formula of the lesson with its symbols",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulas",
+     "head": [
+      "Quantity",
+      "Formula",
+      "Symbols / unit"
+     ],
+     "rows": [
+      [
+       "Work",
+       "W = −PextΔV",
+       "J"
+      ],
+      [
+       "First law",
+       "ΔU = q + W",
+       "J"
+      ],
+      [
+       "Enthalpy",
+       "ΔH = ΔU + ΔnRT",
+       "kJ"
+      ],
+      [
+       "Gibbs",
+       "ΔG = ΔH − TΔS",
+       "kJ"
+      ],
+      [
+       "Equilibrium",
+       "ΔG° = −2.303RT log K",
+       "kJ"
+      ],
+      [
+       "Switch temperature",
+       "T = ΔH/ΔS",
+       "K"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Work of expansion",
+       "external pressure and volume change",
+       "−PΔV × 101.3"
+      ],
+      [
+       "ΔH from ΔU",
+       "gas moles change",
+       "add ΔnRT"
+      ],
+      [
+       "Temperature of spontaneity",
+       "ΔH and ΔS",
+       "T = ΔH/ΔS (same units)"
+      ],
+      [
+       "Sign of ΔG",
+       "signs of ΔH, ΔS",
+       "use the table"
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "Gas expands 2 L → 7 L at 1 atm. W?",
+       "−5 L atm = −506.5 J."
+      ],
+      [
+       "ΔH = 40 kJ, ΔS = 100 J/K. Above what T?",
+       "400 K."
+      ],
+      [
+       "N₂ + 3H₂ → 2NH₃: Δn?",
+       "2 − 4 = −2."
+      ]
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "5 questions — answers in brackets",
+     "items": [
+      "W in free expansion (Pext = 0)? [zero]",
+      "Intensive property example? [temperature]",
+      "ΔH < 0, ΔS > 0: spontaneous when? [always]",
+      "For C(s) + O₂(g) → CO₂(g), Δn? [0]",
+      "ΔG at equilibrium? [zero]"
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Last look",
+     "items": [
+      "W = −PΔV; ΔU = q + W.",
+      "ΔH = ΔU + ΔnRT.",
+      "ΔG = ΔH − TΔS < 0 spontaneous."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Units",
+       "ΔH in kJ, ΔS in J — divide ΔS by 1000 first."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 10
+  },
+  {
+   "t": "trap",
+   "title": "Traps — where students lose marks",
+   "items": [
+    "Counting solids or liquids in Δn.",
+    "Mixing kJ with J.",
+    "Giving W a positive sign for expansion (chemistry convention)."
+   ]
+  }
+ ]
+}

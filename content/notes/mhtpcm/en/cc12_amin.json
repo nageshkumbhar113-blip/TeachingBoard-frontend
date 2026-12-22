@@ -1,0 +1,298 @@
+{
+ "id": "cc12_amin",
+ "lesson": "Amines",
+ "title": "Amines",
+ "sub": "classification, preparation, basicity, tests, diazonium salts",
+ "read_min": 20,
+ "paper_q": "",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Preparation, basicity and tests of amines",
+     "form": "",
+     "keys": [
+      "cc_amine"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Amines",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Classification: 1°, 2°, 3° amines"
+      },
+      {
+       "h": "Preparation: reduction of nitro compounds, Gabriel, Hofmann degradation"
+      },
+      {
+       "h": "Basic nature and its order"
+      },
+      {
+       "h": "Carbylamine and Hinsberg tests"
+      },
+      {
+       "h": "Reaction with nitrous acid; diazonium salts"
+      },
+      {
+       "h": "Coupling reactions"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**Gabriel phthalimide synthesis**: only primary amines.",
+      "**Hofmann degradation**: RCONH₂ + Br₂ + NaOH → RNH₂ (one C less).",
+      "**Carbylamine test**: 1° amine + CHCl₃ + alc. KOH → foul isocyanide.",
+      "**Hinsberg reagent**: benzenesulfonyl chloride; 2° gives an alkali-insoluble product, 3° does not react.",
+      "Aniline is a weaker base than alkylamines (lone pair in resonance with the ring).",
+      "**Diazotisation**: aniline + NaNO₂/HCl at 273–278 K → benzenediazonium chloride."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Hinsberg test in one table",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Benzenesulfonyl chloride",
+     "head": [
+      "Amine",
+      "Product",
+      "In alkali"
+     ],
+     "rows": [
+      [
+       "1°",
+       "N-alkylsulfonamide (has N–H)",
+       "dissolves"
+      ],
+      [
+       "2°",
+       "N,N-dialkylsulfonamide (no N–H)",
+       "does not dissolve"
+      ],
+      [
+       "3°",
+       "no reaction",
+       "—"
+      ]
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Diazonium salts",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Diazonium salts",
+     "items": [
+      "Kept cold (0–5 °C) — they decompose when warm.",
+      "With CuCl/HCl → chlorobenzene (Sandmeyer); with water on warming → phenol.",
+      "With phenol or aniline → coloured azo dyes (coupling)."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Formula sheet",
+   "goal": "every formula of the lesson with its symbols",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulas",
+     "head": [
+      "Quantity",
+      "Formula",
+      "Symbols / unit"
+     ],
+     "rows": [
+      [
+       "Hofmann degradation",
+       "RCONH₂ + Br₂ + 4NaOH → RNH₂ + Na₂CO₃ + 2NaBr + 2H₂O",
+       ""
+      ],
+      [
+       "Carbylamine",
+       "RNH₂ + CHCl₃ + 3KOH → RNC + 3KCl + 3H₂O",
+       ""
+      ],
+      [
+       "Diazotisation",
+       "C₆H₅NH₂ + NaNO₂ + 2HCl → C₆H₅N₂⁺Cl⁻ + NaCl + 2H₂O",
+       ""
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Name the preparation",
+       "amide with Br₂/NaOH; phthalimide",
+       "Hofmann / Gabriel"
+      ],
+      [
+       "Distinguish 1°, 2°, 3°",
+       "Hinsberg, carbylamine",
+       "use the table"
+      ],
+      [
+       "Basicity",
+       "aniline vs methylamine",
+       "resonance lowers basicity"
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "Acetamide + Br₂ + NaOH?",
+       "methylamine (one C less)."
+      ],
+      [
+       "Which amine gives the carbylamine test?",
+       "primary only."
+      ],
+      [
+       "Aniline + NaNO₂/HCl at 0 °C?",
+       "benzenediazonium chloride."
+      ]
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4 questions — answers in brackets",
+     "items": [
+      "Can Gabriel make aniline? [no]",
+      "Reagent in Hinsberg test? [benzenesulfonyl chloride]",
+      "Smell of carbylamine product? [foul (isocyanide)]",
+      "Why keep diazonium salts cold? [they decompose when warm]"
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Last look",
+     "items": [
+      "Gabriel: 1° only; Hofmann: one C less.",
+      "Carbylamine: 1°; Hinsberg: 2° insoluble.",
+      "Aniline weaker base than CH₃NH₂.",
+      "Diazotisation at 273–278 K."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Tests",
+       "count H on N: two (1°), one (2°), none (3°)."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 10
+  },
+  {
+   "t": "trap",
+   "title": "Traps — where students lose marks",
+   "items": [
+    "Saying 2° amines give the carbylamine test.",
+    "Forgetting Hofmann removes one carbon."
+   ]
+  }
+ ]
+}

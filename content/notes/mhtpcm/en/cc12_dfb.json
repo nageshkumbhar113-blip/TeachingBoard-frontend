@@ -1,0 +1,315 @@
+{
+ "id": "cc12_dfb",
+ "lesson": "Transition and Inner Transition Elements",
+ "title": "Transition and Inner Transition Elements",
+ "sub": "d-block properties, magnetic moment, colour, catalysis, KMnO₄ and K₂Cr₂O₇, lanthanoids and actinoids",
+ "read_min": 20,
+ "paper_q": "",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Spin-only magnetic moment; oxidation states; lanthanoid contraction",
+     "form": "",
+     "keys": [
+      "cc_dblock"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Transition and Inner Transition Elements",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Electronic configuration (n − 1)d¹⁻¹⁰ ns¹⁻²"
+      },
+      {
+       "h": "Variable oxidation states"
+      },
+      {
+       "h": "Colour and magnetic behaviour"
+      },
+      {
+       "h": "Catalytic property; interstitial compounds; alloys"
+      },
+      {
+       "h": "Potassium permanganate and dichromate"
+      },
+      {
+       "h": "Lanthanoids, lanthanoid contraction, actinoids"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**Transition element**: has a partly filled d subshell in the atom or a common ion.",
+      "Ions with unpaired d electrons are coloured and paramagnetic.",
+      "**Spin-only moment** μ = √(n(n + 2)) BM.",
+      "Zn²⁺, Cd²⁺, Sc³⁺, Ti⁴⁺ (d⁰ or d¹⁰) are colourless.",
+      "**Lanthanoid contraction**: steady fall in size from La to Lu (poor shielding by 4f).",
+      "Common oxidation state of lanthanoids: +3."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Counting unpaired electrons",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Counting unpaired electrons",
+     "items": [
+      "Remove the 4s electrons first when making an ion: Fe (3d⁶ 4s²) → Fe²⁺ is 3d⁶."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Spin-only moments",
+     "head": [
+      "Unpaired n",
+      "μ (BM)",
+      "Example ion"
+     ],
+     "rows": [
+      [
+       "1",
+       "1.73",
+       "Ti³⁺, Cu²⁺"
+      ],
+      [
+       "2",
+       "2.83",
+       "V³⁺, Ni²⁺"
+      ],
+      [
+       "3",
+       "3.87",
+       "Cr³⁺, Co²⁺"
+      ],
+      [
+       "4",
+       "4.90",
+       "Fe²⁺, Mn³⁺"
+      ],
+      [
+       "5",
+       "5.92",
+       "Mn²⁺, Fe³⁺"
+      ]
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Oxidising agents",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Oxidising agents",
+     "items": [
+      "KMnO₄: Mn is +7; in acid MnO₄⁻ → Mn²⁺ (5 electrons).",
+      "K₂Cr₂O₇: Cr is +6; in acid Cr₂O₇²⁻ → 2Cr³⁺ (orange to green).",
+      "Lanthanoid contraction makes Zr and Hf almost the same size."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Formula sheet",
+   "goal": "every formula of the lesson with its symbols",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulas",
+     "head": [
+      "Quantity",
+      "Formula",
+      "Symbols / unit"
+     ],
+     "rows": [
+      [
+       "Magnetic moment",
+       "μ = √(n(n + 2)) BM",
+       "BM"
+      ],
+      [
+       "Permanganate (acid)",
+       "MnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O",
+       ""
+      ],
+      [
+       "Dichromate (acid)",
+       "Cr₂O₇²⁻ + 14H⁺ + 6e⁻ → 2Cr³⁺ + 7H₂O",
+       ""
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Magnetic moment of an ion",
+       "Fe³⁺, Cr³⁺",
+       "count unpaired d electrons"
+      ],
+      [
+       "Colourless ion",
+       "list of ions",
+       "d⁰ or d¹⁰"
+      ],
+      [
+       "Oxidation state in an oxoanion",
+       "KMnO₄, K₂Cr₂O₇",
+       "sum to zero"
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "μ of Fe³⁺ (3d⁵)?",
+       "√35 ≈ 5.92 BM."
+      ],
+      [
+       "Oxidation state of Mn in MnO₄²⁻?",
+       "+6."
+      ],
+      [
+       "Which is colourless: Cu²⁺ or Zn²⁺?",
+       "Zn²⁺ (3d¹⁰)."
+      ]
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4 questions — answers in brackets",
+     "items": [
+      "μ of Ni²⁺? [2.83 BM]",
+      "Why are transition metals good catalysts? [variable oxidation states, surfaces]",
+      "Colour change of dichromate in acid reduction? [orange to green]",
+      "Steel is an example of? [interstitial compound]"
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Last look",
+     "items": [
+      "μ = √(n(n+2)); n = 5 gives 5.92.",
+      "d⁰/d¹⁰ colourless.",
+      "KMnO₄ +7; K₂Cr₂O₇ +6.",
+      "Lanthanoids +3; size falls La → Lu."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Moments",
+       "1.73, 2.83, 3.87, 4.90, 5.92 for 1 to 5."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 10
+  },
+  {
+   "t": "trap",
+   "title": "Traps — where students lose marks",
+   "items": [
+    "Keeping 4s electrons in the ion.",
+    "Calling Zn²⁺ coloured."
+   ]
+  }
+ ]
+}

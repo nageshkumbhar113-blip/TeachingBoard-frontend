@@ -1,0 +1,306 @@
+{
+ "id": "cc12_alc",
+ "lesson": "Alcohols, Phenols and Ethers",
+ "title": "Alcohols, Phenols and Ethers",
+ "sub": "classification, preparation, acidity, reactions, tests, named reactions of phenol, ethers",
+ "read_min": 20,
+ "paper_q": "",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Reactions and tests of alcohols, phenols, ethers",
+     "form": "",
+     "keys": [
+      "cc_alc"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Alcohols, Phenols and Ethers",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Classification: 1°, 2°, 3° alcohols; phenols; ethers"
+      },
+      {
+       "h": "Preparation of alcohols and phenols"
+      },
+      {
+       "h": "Acidity: phenol > water > alcohol"
+      },
+      {
+       "h": "Reactions: Lucas test, oxidation, dehydration"
+      },
+      {
+       "h": "Phenol: bromination, Kolbe, Reimer–Tiemann"
+      },
+      {
+       "h": "Ethers: Williamson synthesis"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**Lucas test**: conc. HCl + ZnCl₂; 3° turbid at once, 2° in minutes, 1° not at room temperature.",
+      "Oxidation: 1° → aldehyde → acid; 2° → ketone; 3° resists.",
+      "Phenol is acidic because the phenoxide ion is resonance-stabilised.",
+      "**Kolbe**: sodium phenoxide + CO₂ (398 K, 6 atm) → salicylic acid.",
+      "**Reimer–Tiemann**: phenol + CHCl₃ + NaOH → salicylaldehyde.",
+      "**Williamson**: R–X + R′ONa → R–O–R′."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Phenol reactions in one table",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Phenol",
+     "head": [
+      "Reagent",
+      "Product",
+      "Name"
+     ],
+     "rows": [
+      [
+       "Br₂ water",
+       "2,4,6-tribromophenol (white ppt)",
+       "bromination"
+      ],
+      [
+       "CO₂, NaOH, then acid",
+       "salicylic acid",
+       "Kolbe"
+      ],
+      [
+       "CHCl₃ + aq. NaOH",
+       "salicylaldehyde",
+       "Reimer–Tiemann"
+      ],
+      [
+       "Zn dust",
+       "benzene",
+       "reduction"
+      ]
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Ethers",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Ethers",
+     "items": [
+      "Williamson synthesis uses a primary alkyl halide (a 3° halide gives an alkene).",
+      "Ethers are fairly unreactive — they have no O–H bond."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Formula sheet",
+   "goal": "every formula of the lesson with its symbols",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulas",
+     "head": [
+      "Quantity",
+      "Formula",
+      "Symbols / unit"
+     ],
+     "rows": [
+      [
+       "Williamson",
+       "RX + R′ONa → ROR′ + NaX",
+       ""
+      ],
+      [
+       "Dehydration",
+       "C₂H₅OH → C₂H₄ + H₂O (conc. H₂SO₄, heat)",
+       ""
+      ],
+      [
+       "Kolbe",
+       "C₆H₅ONa + CO₂ → salicylic acid",
+       ""
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Name the reaction",
+       "reagents with phenol",
+       "Kolbe / Reimer–Tiemann"
+      ],
+      [
+       "Distinguish 1°, 2°, 3°",
+       "Lucas test",
+       "speed of turbidity"
+      ],
+      [
+       "Acidity order",
+       "phenol, water, ethanol",
+       "phenol > water > ethanol"
+      ],
+      [
+       "Oxidation product",
+       "2° alcohol",
+       "ketone"
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "Propan-2-ol + oxidising agent?",
+       "acetone (ketone)."
+      ],
+      [
+       "Phenol + bromine water?",
+       "white ppt of 2,4,6-tribromophenol."
+      ],
+      [
+       "Make ethyl methyl ether?",
+       "C₂H₅Br + CH₃ONa (Williamson)."
+      ]
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4 questions — answers in brackets",
+     "items": [
+      "Fastest Lucas test? [tertiary alcohol]",
+      "Kolbe product? [salicylic acid]",
+      "Reimer–Tiemann product? [salicylaldehyde]",
+      "Why is phenol more acidic than ethanol? [resonance-stabilised phenoxide]"
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Last look",
+     "items": [
+      "Lucas: 3° at once.",
+      "Kolbe → –COOH; Reimer–Tiemann → –CHO.",
+      "Williamson: RX + RONa."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Phenol + Br₂ water",
+       "three Br at 2, 4, 6 — no catalyst needed."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 10
+  },
+  {
+   "t": "trap",
+   "title": "Traps — where students lose marks",
+   "items": [
+    "Swapping Kolbe and Reimer–Tiemann products.",
+    "Using a 3° halide in Williamson synthesis."
+   ]
+  }
+ ]
+}

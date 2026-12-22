@@ -1,0 +1,303 @@
+{
+ "id": "cc12_ald",
+ "lesson": "Aldehydes, Ketones and Carboxylic Acids",
+ "title": "Aldehydes, Ketones and Carboxylic Acids",
+ "sub": "preparation, nucleophilic addition, tests, named reactions, acidity of carboxylic acids",
+ "read_min": 20,
+ "paper_q": "",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Named reactions and tests of carbonyl compounds",
+     "form": "",
+     "keys": [
+      "cc_ald"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Aldehydes, Ketones and Carboxylic Acids",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Structure of the carbonyl group"
+      },
+      {
+       "h": "Preparation: Rosenmund, Stephen, Etard, from alcohols"
+      },
+      {
+       "h": "Nucleophilic addition; reactivity"
+      },
+      {
+       "h": "Tollens and Fehling tests; haloform"
+      },
+      {
+       "h": "Aldol and Cannizzaro reactions"
+      },
+      {
+       "h": "Reductions: Clemmensen and Wolff–Kishner; acidity of carboxylic acids"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "Aldehydes are more reactive than ketones (less crowded, less electron push).",
+      "**Aldol**: needs an α-H; dilute alkali.",
+      "**Cannizzaro**: no α-H; conc. alkali → alcohol + acid salt.",
+      "**Tollens**: silver mirror with aldehydes; **Fehling**: red Cu₂O with aliphatic aldehydes.",
+      "**Clemmensen**: Zn–Hg / HCl; **Wolff–Kishner**: NH₂NH₂, KOH, ethylene glycol: C=O → CH₂.",
+      "Electron-pulling groups make a carboxylic acid stronger (ClCH₂COOH > CH₃COOH)."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Making aldehydes",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Named preparations",
+     "head": [
+      "Starting compound",
+      "Reagent",
+      "Product (name)"
+     ],
+     "rows": [
+      [
+       "acyl chloride",
+       "H₂, Pd/BaSO₄",
+       "aldehyde (Rosenmund)"
+      ],
+      [
+       "nitrile",
+       "SnCl₂/HCl, then water",
+       "aldehyde (Stephen)"
+      ],
+      [
+       "toluene",
+       "CrO₂Cl₂",
+       "benzaldehyde (Etard)"
+      ]
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Aldol or Cannizzaro?",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Aldol or Cannizzaro?",
+     "items": [
+      "Look at the carbon next to C=O: has H → aldol (dilute NaOH).",
+      "No H there (HCHO, C₆H₅CHO) → Cannizzaro (conc. NaOH).",
+      "Iodoform (yellow CHI₃) is given by CH₃CO– compounds and by ethanol / CH₃CH(OH)– alcohols."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Formula sheet",
+   "goal": "every formula of the lesson with its symbols",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulas",
+     "head": [
+      "Quantity",
+      "Formula",
+      "Symbols / unit"
+     ],
+     "rows": [
+      [
+       "Cannizzaro",
+       "2HCHO + NaOH → CH₃OH + HCOONa",
+       ""
+      ],
+      [
+       "Aldol",
+       "2CH₃CHO → CH₃CH(OH)CH₂CHO (dil. NaOH)",
+       ""
+      ],
+      [
+       "Rosenmund",
+       "RCOCl + H₂ → RCHO + HCl",
+       ""
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Name the reaction",
+       "reagents given",
+       "match the table"
+      ],
+      [
+       "Aldol or Cannizzaro",
+       "α-H present?",
+       "count α-H"
+      ],
+      [
+       "Test to distinguish",
+       "aldehyde vs ketone",
+       "Tollens / Fehling"
+      ],
+      [
+       "Acid strength",
+       "substituted acids",
+       "electron-pulling groups → stronger"
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "Benzaldehyde + conc. NaOH?",
+       "benzyl alcohol + sodium benzoate (Cannizzaro)."
+      ],
+      [
+       "Which gives iodoform: acetone or propanal?",
+       "acetone (CH₃CO–)."
+      ],
+      [
+       "Ketone → alkane with Zn–Hg/HCl is?",
+       "Clemmensen reduction."
+      ]
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4 questions — answers in brackets",
+     "items": [
+      "Does formaldehyde give aldol? [no — no α-H]",
+      "Reagent of Etard reaction? [CrO₂Cl₂]",
+      "Silver mirror is given by? [aldehydes]",
+      "Stronger acid: CH₃COOH or ClCH₂COOH? [ClCH₂COOH]"
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Last look",
+     "items": [
+      "α-H → aldol; none → Cannizzaro.",
+      "Tollens / Fehling for aldehydes.",
+      "Rosenmund, Stephen, Etard.",
+      "Clemmensen (Zn–Hg/HCl), Wolff–Kishner (hydrazine/KOH)."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Iodoform",
+       "look for CH₃–C=O or CH₃–CH(OH)–."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 10
+  },
+  {
+   "t": "trap",
+   "title": "Traps — where students lose marks",
+   "items": [
+    "Giving Cannizzaro to acetaldehyde.",
+    "Saying ketones reduce Tollens' reagent."
+   ]
+  }
+ ]
+}

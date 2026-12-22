@@ -1,0 +1,310 @@
+{
+ "id": "cc12_poly",
+ "lesson": "Introduction to Polymer Chemistry",
+ "title": "Introduction to Polymer Chemistry",
+ "sub": "classification, addition and condensation polymers, rubber, common polymers and their monomers, biodegradable polymers",
+ "read_min": 20,
+ "paper_q": "",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Polymers and their monomers",
+     "form": "",
+     "keys": [
+      "cc_poly"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Introduction to Polymer Chemistry",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Monomer, polymer, degree of polymerisation"
+      },
+      {
+       "h": "Classification by source, structure, forces"
+      },
+      {
+       "h": "Addition and condensation polymerisation"
+      },
+      {
+       "h": "Thermoplastics, thermosetting polymers, elastomers, fibres"
+      },
+      {
+       "h": "Natural and synthetic rubber; vulcanisation"
+      },
+      {
+       "h": "Common polymers; biodegradable polymers"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**Addition polymer**: monomers with C=C join with no by-product (polythene, PVC, Teflon).",
+      "**Condensation polymer**: monomers join with loss of a small molecule like H₂O (nylon, terylene, bakelite).",
+      "**Thermosetting**: hard on heating, cannot be re-softened (bakelite).",
+      "**Elastomer**: stretches and comes back (rubber, Buna-S, neoprene).",
+      "**Vulcanisation**: heating rubber with sulfur to cross-link it.",
+      "**Biodegradable**: broken down by microbes (PHBV)."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Monomers to remember",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Polymers",
+     "head": [
+      "Polymer",
+      "Monomer(s)",
+      "Kind"
+     ],
+     "rows": [
+      [
+       "Polythene",
+       "ethene",
+       "addition"
+      ],
+      [
+       "PVC",
+       "vinyl chloride",
+       "addition"
+      ],
+      [
+       "Teflon",
+       "tetrafluoroethene",
+       "addition"
+      ],
+      [
+       "Natural rubber",
+       "isoprene",
+       "addition (elastomer)"
+      ],
+      [
+       "Neoprene",
+       "chloroprene",
+       "addition (elastomer)"
+      ],
+      [
+       "Buna-S",
+       "1,3-butadiene + styrene",
+       "addition copolymer"
+      ],
+      [
+       "Nylon 6,6",
+       "hexamethylenediamine + adipic acid",
+       "condensation"
+      ],
+      [
+       "Nylon 6",
+       "caprolactam",
+       "ring opening"
+      ],
+      [
+       "Terylene",
+       "ethylene glycol + terephthalic acid",
+       "condensation"
+      ],
+      [
+       "Bakelite",
+       "phenol + formaldehyde",
+       "condensation, thermosetting"
+      ]
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Formula sheet",
+   "goal": "every formula of the lesson with its symbols",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulas",
+     "head": [
+      "Quantity",
+      "Formula",
+      "Symbols / unit"
+     ],
+     "rows": [
+      [
+       "Addition",
+       "n CH₂=CH₂ → –(CH₂–CH₂)ₙ–",
+       ""
+      ],
+      [
+       "Condensation",
+       "monomers → polymer + n H₂O",
+       ""
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Monomer of a polymer",
+       "name of polymer",
+       "use the table"
+      ],
+      [
+       "Kind of polymer",
+       "addition or condensation",
+       "by-product formed?"
+      ],
+      [
+       "Property class",
+       "thermosetting, elastomer",
+       "definitions"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "Monomers of nylon 6,6?",
+       "hexamethylenediamine and adipic acid."
+      ],
+      [
+       "Monomer of Teflon?",
+       "tetrafluoroethene."
+      ],
+      [
+       "Kind of polymer bakelite?",
+       "thermosetting (condensation)."
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4 questions — answers in brackets",
+     "items": [
+      "Monomer of natural rubber? [isoprene]",
+      "Biodegradable polymer example? [PHBV]",
+      "Monomers of Buna-S? [butadiene + styrene]",
+      "Vulcanisation uses? [sulfur]"
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Last look",
+     "items": [
+      "Nylon 6,6 diamine + adipic acid; nylon 6 caprolactam.",
+      "Terylene glycol + terephthalic acid.",
+      "Bakelite phenol + formaldehyde.",
+      "PHBV biodegradable."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Names",
+       "Buna = butadiene + Na catalyst; S = styrene."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 9
+  },
+  {
+   "t": "trap",
+   "title": "Traps — where students lose marks",
+   "items": [
+    "Mixing nylon 6 and nylon 6,6 monomers.",
+    "Calling bakelite a thermoplastic."
+   ]
+  }
+ ]
+}

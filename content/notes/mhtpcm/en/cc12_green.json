@@ -1,0 +1,257 @@
+{
+ "id": "cc12_green",
+ "lesson": "Green Chemistry and Nanochemistry",
+ "title": "Green Chemistry and Nanochemistry",
+ "sub": "principles of green chemistry, atom economy, nanoscale, properties and uses of nanomaterials",
+ "read_min": 20,
+ "paper_q": "",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Atom economy; green principles; nanoscale",
+     "form": "",
+     "keys": [
+      "cc_green"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Green Chemistry and Nanochemistry",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Why green chemistry"
+      },
+      {
+       "h": "The principles: prevent waste, atom economy, safer solvents …"
+      },
+      {
+       "h": "Calculating % atom economy"
+      },
+      {
+       "h": "Nanoscale and nanomaterials"
+      },
+      {
+       "h": "Properties that change at the nanoscale"
+      },
+      {
+       "h": "Uses and risks of nanomaterials"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**Green chemistry**: designing products and processes that reduce or remove hazardous substances (term by Paul T. Anastas).",
+      "**Atom economy** = formula weight of the desired product ÷ sum of formula weights of all reactants × 100.",
+      "Addition reactions have 100% atom economy.",
+      "Safer solvents: water, supercritical CO₂ in place of CH₂Cl₂, CHCl₃, CCl₄.",
+      "**Nanoscale**: 1–100 nm (1 nm = 10⁻⁹ m).",
+      "Nanoparticles have a very large surface area for their volume."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Atom economy worked out",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Atom economy worked out",
+     "items": [
+      "Butan-1-ol + NaBr + H₂SO₄ → 1-bromobutane + NaHSO₄ + H₂O.",
+      "Product 137; reactants 74 + 103 + 98 = 275.",
+      "% atom economy = 137/275 × 100 ≈ 49.8% — half the atoms are wasted."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Formula sheet",
+   "goal": "every formula of the lesson with its symbols",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulas",
+     "head": [
+      "Quantity",
+      "Formula",
+      "Symbols / unit"
+     ],
+     "rows": [
+      [
+       "% atom economy",
+       "(FW of desired product / Σ FW of reactants) × 100",
+       "%"
+      ],
+      [
+       "Nanoscale",
+       "1–100 nm",
+       "nm"
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "% atom economy",
+       "equation with formula weights",
+       "product ÷ all reactants"
+      ],
+      [
+       "Green principle",
+       "safer solvent, prevent waste",
+       "match the principle"
+      ],
+      [
+       "Nanoscale facts",
+       "size range",
+       "1–100 nm"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "CaCO₃ → CaO + CO₂, CaO wanted?",
+       "56/100 = 56%."
+      ],
+      [
+       "Ethene + H₂ → ethane?",
+       "100%."
+      ],
+      [
+       "Size of the nanoscale?",
+       "1–100 nm."
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4 questions — answers in brackets",
+     "items": [
+      "Who coined green chemistry? [Paul T. Anastas]",
+      "Atom economy of an addition reaction? [100%]",
+      "A green solvent? [water or supercritical CO₂]",
+      "1 nm in metres? [10⁻⁹ m]"
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Last look",
+     "items": [
+      "% AE = product/all reactants × 100.",
+      "Additions 100%.",
+      "Nanoscale 1–100 nm."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Reactants",
+       "add every reactant, even the reagents."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 9
+  },
+  {
+   "t": "trap",
+   "title": "Traps — where students lose marks",
+   "items": [
+    "Dividing by the products in place of the reactants.",
+    "Confusing yield with atom economy."
+   ]
+  }
+ ]
+}

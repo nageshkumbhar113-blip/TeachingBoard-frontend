@@ -1,0 +1,337 @@
+{
+ "id": "cc12_kin",
+ "lesson": "Chemical Kinetics",
+ "title": "Chemical Kinetics",
+ "sub": "rate, rate law, order and molecularity, integrated rate laws, half-life, temperature and catalysts",
+ "read_min": 20,
+ "paper_q": "",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Order, half-life, first-order calculations",
+     "form": "",
+     "keys": [
+      "cc_kin_order"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Chemical Kinetics",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Rate of reaction and its units"
+      },
+      {
+       "h": "Rate law, order and molecularity"
+      },
+      {
+       "h": "Zero-order and first-order integrated laws"
+      },
+      {
+       "h": "Half-life"
+      },
+      {
+       "h": "Pseudo-first-order reactions"
+      },
+      {
+       "h": "Effect of temperature: Arrhenius equation; catalysts"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**Rate law**: rate = k[A]ᵐ[B]ⁿ; order = m + n (found by experiment).",
+      "**Molecularity**: number of particles colliding in one elementary step (1, 2, rarely 3).",
+      "**First order**: k = (2.303/t) log₁₀([A]₀/[A]); t½ = 0.693/k.",
+      "**Zero order**: [A] = [A]₀ − kt; t½ = [A]₀/(2k).",
+      "**Activation energy** Ea: the energy barrier; k = A e^(−Ea/RT).",
+      "**Catalyst**: lowers Ea, does not change ΔH or the equilibrium."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Concentration falls with time",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 260 160\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"30\" y1=\"140\" x2=\"250\" y2=\"140\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"30\" y1=\"140\" x2=\"30\" y2=\"10\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"240\" y=\"155\" fill=\"#222\">t</text><text x=\"5\" y=\"20\" fill=\"#222\">[A]</text><path d=\"M30 25 Q70 100 240 132\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2\"/><line x1=\"30\" y1=\"82\" x2=\"75\" y2=\"82\" stroke=\"#222\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"75\" y1=\"82\" x2=\"75\" y2=\"140\" stroke=\"#222\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"78\" y=\"155\" fill=\"#222\">t½</text><text x=\"110\" y=\"60\" fill=\"#222\">first order: same fraction</text></svg>",
+       "say": "In a first-order reaction the same fraction reacts in each half-life, whatever the starting amount."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Concentration falls with time",
+     "items": [
+      "After n half-lives (1/2)ⁿ of the reactant is left.",
+      "Time for 99% = 2 × time for 90%; 99.9% = 3 × time for 90%."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Units of k and temperature",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Units of k and temperature",
+     "items": [
+      "log₁₀(k₂/k₁) = Ea(T₂ − T₁)/(2.303 R T₁T₂).",
+      "Hydrolysis of an ester in plenty of water is pseudo-first-order."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Units of the rate constant",
+     "head": [
+      "Order",
+      "Unit of k",
+      "Half-life"
+     ],
+     "rows": [
+      [
+       "0",
+       "mol L⁻¹ s⁻¹",
+       "[A]₀/2k"
+      ],
+      [
+       "1",
+       "s⁻¹",
+       "0.693/k"
+      ],
+      [
+       "2",
+       "L mol⁻¹ s⁻¹",
+       "1/(k[A]₀)"
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Formula sheet",
+   "goal": "every formula of the lesson with its symbols",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulas",
+     "head": [
+      "Quantity",
+      "Formula",
+      "Symbols / unit"
+     ],
+     "rows": [
+      [
+       "First order",
+       "k = (2.303/t) log([A]₀/[A])",
+       "s⁻¹"
+      ],
+      [
+       "First-order half-life",
+       "t½ = 0.693/k",
+       "s"
+      ],
+      [
+       "Zero order",
+       "[A] = [A]₀ − kt",
+       "M"
+      ],
+      [
+       "Zero-order half-life",
+       "t½ = [A]₀/2k",
+       "s"
+      ],
+      [
+       "Arrhenius",
+       "k = A e^(−Ea/RT)",
+       ""
+      ],
+      [
+       "Two temperatures",
+       "log(k₂/k₁) = Ea(T₂ − T₁)/(2.303RT₁T₂)",
+       ""
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "k from half-life",
+       "first-order t½",
+       "k = 0.693/t½"
+      ],
+      [
+       "Fraction left",
+       "time = n half-lives",
+       "(1/2)ⁿ"
+      ],
+      [
+       "Time for x % completion",
+       "k given",
+       "2.303/k log(100/(100 − x))"
+      ],
+      [
+       "Order from rate data",
+       "concentration doubled, rate ×4",
+       "2ⁿ = 4 → n = 2"
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "t½ = 20 min. k?",
+       "0.693/20 = 0.0347 min⁻¹."
+      ],
+      [
+       "t½ = 10 min. Left after 40 min?",
+       "4 half-lives → 6.25%."
+      ],
+      [
+       "[A] doubled, rate doubled. Order?",
+       "1."
+      ]
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "5 questions — answers in brackets",
+     "items": [
+      "Unit of k for first order? [s⁻¹]",
+      "Half-life of first order depends on [A]₀? [no]",
+      "Does a catalyst change ΔH? [no]",
+      "Rate ×9 when [A] ×3. Order? [2]",
+      "Time for 99.9% vs 90%? [3 times]"
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Last look",
+     "items": [
+      "First order: t½ = 0.693/k; (1/2)ⁿ left.",
+      "Zero order: t½ = [A]₀/2k.",
+      "Order from experiment; molecularity from the step.",
+      "Catalyst lowers Ea only."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "90/99/99.9%",
+       "times are in the ratio 1 : 2 : 3 for first order."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 10
+  },
+  {
+   "t": "trap",
+   "title": "Traps — where students lose marks",
+   "items": [
+    "Using the fraction reacted in place of the fraction left in the log.",
+    "Thinking a first-order half-life depends on concentration.",
+    "Confusing order with molecularity."
+   ]
+  }
+ ]
+}

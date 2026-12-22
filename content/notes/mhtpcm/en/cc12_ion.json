@@ -1,0 +1,343 @@
+{
+ "id": "cc12_ion",
+ "lesson": "Ionic Equilibria",
+ "title": "Ionic Equilibria",
+ "sub": "acids and bases, Ostwald's law, pH, hydrolysis, buffers, solubility product, common ion effect",
+ "read_min": 20,
+ "paper_q": "",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "pH, degree of dissociation, buffers",
+     "form": "",
+     "keys": [
+      "cc_ion_ph"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Solubility product",
+     "form": "",
+     "keys": [
+      "cc_ion_ksp"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Ionic Equilibria",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Strong and weak electrolytes"
+      },
+      {
+       "h": "Acid–base theories: Arrhenius, Bronsted–Lowry, Lewis"
+      },
+      {
+       "h": "Ostwald's dilution law"
+      },
+      {
+       "h": "Ionic product of water and pH"
+      },
+      {
+       "h": "Salt hydrolysis and buffer solutions"
+      },
+      {
+       "h": "Solubility product and the common ion effect"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**Bronsted acid**: proton donor; **base**: proton acceptor.",
+      "**Lewis acid**: electron-pair acceptor (BF₃, AlCl₃); **Lewis base**: donor (NH₃).",
+      "**Kw** = [H₃O⁺][OH⁻] = 1 × 10⁻¹⁴ at 298 K; pH + pOH = 14.",
+      "**Ostwald**: α = √(Ka/c) for a weak electrolyte.",
+      "**Buffer**: resists change of pH (weak acid + its salt).",
+      "**Ksp**: product of ion concentrations of a saturated solution, each to its power."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "pH in four lines",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "pH in four lines",
+     "items": [
+      "Strong acid of 10⁻ⁿ M: pH = n.",
+      "Strong base of 10⁻ⁿ M: pOH = n, pH = 14 − n.",
+      "Weak acid: [H₃O⁺] = √(Ka c).",
+      "Buffer: pH = pKa + log₁₀([salt]/[acid])."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Hydrolysis and Ksp",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Hydrolysis and Ksp",
+     "items": [
+      "AB: Ksp = S²; AB₂: 4S³; A₂B₃: 108S⁵.",
+      "A precipitate forms when the ionic product exceeds Ksp.",
+      "Common ion effect: adding a common ion lowers the solubility."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Salt hydrolysis",
+     "head": [
+      "Salt of",
+      "Example",
+      "Solution"
+     ],
+     "rows": [
+      [
+       "strong acid + strong base",
+       "NaCl",
+       "neutral"
+      ],
+      [
+       "strong acid + weak base",
+       "NH₄Cl",
+       "acidic"
+      ],
+      [
+       "weak acid + strong base",
+       "CH₃COONa",
+       "basic"
+      ],
+      [
+       "weak acid + weak base",
+       "CH₃COONH₄",
+       "depends on Ka and Kb"
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Formula sheet",
+   "goal": "every formula of the lesson with its symbols",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulas",
+     "head": [
+      "Quantity",
+      "Formula",
+      "Symbols / unit"
+     ],
+     "rows": [
+      [
+       "pH",
+       "pH = −log₁₀[H₃O⁺]",
+       ""
+      ],
+      [
+       "Water",
+       "Kw = 1 × 10⁻¹⁴, pH + pOH = 14",
+       ""
+      ],
+      [
+       "Ostwald",
+       "α = √(Ka/c)",
+       ""
+      ],
+      [
+       "Weak acid",
+       "[H₃O⁺] = √(Ka c)",
+       "M"
+      ],
+      [
+       "Buffer",
+       "pH = pKa + log([salt]/[acid])",
+       ""
+      ],
+      [
+       "Ksp of AₘBₙ",
+       "Ksp = mᵐ nⁿ S to the power (m + n)",
+       ""
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "pH of strong acid / base",
+       "concentration 10⁻ⁿ M",
+       "pH = n or 14 − n"
+      ],
+      [
+       "pH of weak acid",
+       "Ka and c",
+       "√(Ka c)"
+      ],
+      [
+       "Buffer pH",
+       "ratio salt : acid",
+       "Henderson–Hasselbalch"
+      ],
+      [
+       "Ksp ↔ solubility",
+       "salt formula and S",
+       "write ions with S"
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "pH of 10⁻³ M NaOH?",
+       "pOH 3 → pH 11."
+      ],
+      [
+       "0.1 M acid with Ka = 10⁻⁵. pH?",
+       "[H⁺] = 10⁻³ → pH 3."
+      ],
+      [
+       "CaF₂ with S = 2 × 10⁻⁴. Ksp?",
+       "4S³ = 3.2 × 10⁻¹¹."
+      ]
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "5 questions — answers in brackets",
+     "items": [
+      "pH of pure water at 298 K? [7]",
+      "Lewis acid example? [BF₃]",
+      "NH₄Cl solution is? [acidic]",
+      "Buffer with equal acid and salt: pH? [pKa]",
+      "Ksp of AgCl in terms of S? [S²]"
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Last look",
+     "items": [
+      "pH + pOH = 14.",
+      "Weak acid √(Ka c); α = √(Ka/c).",
+      "Buffer pH = pKa + log(salt/acid).",
+      "AB S², AB₂ 4S³."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Dilution",
+       "diluting a weak acid raises α."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 10
+  },
+  {
+   "t": "trap",
+   "title": "Traps — where students lose marks",
+   "items": [
+    "Giving pOH as the answer for a base.",
+    "Using S² for every salt.",
+    "log(acid/salt) in place of log(salt/acid)."
+   ]
+  }
+ ]
+}

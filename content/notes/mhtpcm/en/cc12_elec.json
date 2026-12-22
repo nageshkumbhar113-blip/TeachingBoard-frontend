@@ -1,0 +1,311 @@
+{
+ "id": "cc12_elec",
+ "lesson": "Electrochemistry",
+ "title": "Electrochemistry",
+ "sub": "conductance, Kohlrausch's law, electrolysis, Faraday's laws, galvanic cells, Nernst equation, batteries, corrosion",
+ "read_min": 20,
+ "paper_q": "",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Cell emf, Nernst, ΔG°, Faraday, molar conductivity",
+     "form": "",
+     "keys": [
+      "cc_elec_cell"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Electrochemistry",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Conductivity and molar conductivity"
+      },
+      {
+       "h": "Kohlrausch's law of independent migration"
+      },
+      {
+       "h": "Electrolysis and Faraday's laws"
+      },
+      {
+       "h": "Galvanic cell: anode, cathode, salt bridge"
+      },
+      {
+       "h": "Standard electrode potential and emf"
+      },
+      {
+       "h": "Nernst equation; ΔG° = −nFE°; batteries and corrosion"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**Molar conductivity** Λm = 1000 κ / c (S cm² mol⁻¹).",
+      "**Kohlrausch**: at infinite dilution, Λ⁰m of an electrolyte = sum of the limiting molar conductivities of its ions, each times the number of such ions.",
+      "**Faraday's first law**: mass deposited ∝ charge passed; 1 F = 96500 C.",
+      "**Anode**: oxidation (− in a galvanic cell); **cathode**: reduction (+).",
+      "**E°cell** = E°cathode − E°anode.",
+      "**Nernst** at 25 °C: Ecell = E°cell − (0.0592/n) log₁₀ Q."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "The Daniell cell",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 280 160\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"20\" y=\"60\" width=\"90\" height=\"80\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"170\" y=\"60\" width=\"90\" height=\"80\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"55\" y=\"30\" width=\"14\" height=\"90\" fill=\"#95a5a6\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"205\" y=\"30\" width=\"14\" height=\"90\" fill=\"#e67e22\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M90 70 L90 45 L190 45 L190 70\" fill=\"none\" stroke=\"#222\" stroke-width=\"6\"/><text x=\"30\" y=\"155\" fill=\"#222\">Zn | Zn²⁺ (anode)</text><text x=\"170\" y=\"155\" fill=\"#222\">Cu²⁺ | Cu (cathode)</text><line x1=\"62\" y1=\"30\" x2=\"62\" y2=\"12\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"212\" y1=\"30\" x2=\"212\" y2=\"12\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"62\" y1=\"12\" x2=\"212\" y2=\"12\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"120\" y=\"28\" fill=\"#222\">salt bridge</text><text x=\"130\" y=\"9\" fill=\"#222\">e⁻ →</text></svg>",
+       "say": "Zinc is oxidised and sends electrons through the wire to copper, where copper ions are reduced; the salt bridge keeps both sides neutral."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "The Daniell cell",
+     "items": [
+      "Cell notation: Zn(s) | Zn²⁺ || Cu²⁺ | Cu(s); E° = 0.34 − (−0.76) = 1.10 V.",
+      "ΔG° = −nFE°; a positive E° means a spontaneous cell reaction."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Electrolysis",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Electrolysis",
+     "items": [
+      "Moles of electrons = It/F; mass = (It/F) × M/n.",
+      "Same charge through two cells: masses are in the ratio of their equivalent masses (second law).",
+      "Dry cell, lead storage battery, H₂–O₂ fuel cell; rusting of iron is an electrochemical change."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Formula sheet",
+   "goal": "every formula of the lesson with its symbols",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulas",
+     "head": [
+      "Quantity",
+      "Formula",
+      "Symbols / unit"
+     ],
+     "rows": [
+      [
+       "Molar conductivity",
+       "Λm = 1000κ/c",
+       "S cm² mol⁻¹"
+      ],
+      [
+       "Charge",
+       "Q = It",
+       "C"
+      ],
+      [
+       "Mass deposited",
+       "m = ItM/(nF)",
+       "g"
+      ],
+      [
+       "emf",
+       "E°cell = E°cathode − E°anode",
+       "V"
+      ],
+      [
+       "Nernst",
+       "E = E° − (0.0592/n) log Q",
+       "V"
+      ],
+      [
+       "Gibbs",
+       "ΔG° = −nFE°",
+       "J"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Standard emf",
+       "two E° values",
+       "higher one is the cathode"
+      ],
+      [
+       "Nernst emf",
+       "concentrations given",
+       "log of [anode ion]/[cathode ion]"
+      ],
+      [
+       "Mass in electrolysis",
+       "current, time, ion",
+       "It/F, then ÷ n × M"
+      ],
+      [
+       "Molar conductivity",
+       "κ and c",
+       "1000κ/c"
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "E°(Zn) = −0.76, E°(Cu) = 0.34. E°cell?",
+       "1.10 V."
+      ],
+      [
+       "2 A for 965 s through Cu²⁺. Mass of Cu?",
+       "It = 1930 C = 0.02 mol e⁻ → 0.01 mol Cu = 0.635 g."
+      ],
+      [
+       "n = 2, E° = 1.1 V. ΔG°?",
+       "−2 × 96500 × 1.1 = −212.3 kJ."
+      ]
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "5 questions — answers in brackets",
+     "items": [
+      "Charge of 1 mol electrons? [96500 C]",
+      "Anode in a galvanic cell is? [negative, oxidation]",
+      "Unit of κ? [S cm⁻¹]",
+      "Sign of ΔG for a working cell? [negative]",
+      "Purpose of a salt bridge? [complete the circuit, keep neutrality]"
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Last look",
+     "items": [
+      "E°cell = E°cathode − E°anode.",
+      "E = E° − (0.0592/n) log Q.",
+      "m = ItM/nF; ΔG° = −nFE°."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Faraday",
+       "96500 C deposit 1 mol of a +1 ion, ½ mol of a +2 ion."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 10
+  },
+  {
+   "t": "trap",
+   "title": "Traps — where students lose marks",
+   "items": [
+    "Taking n = 1 for Cu²⁺.",
+    "Subtracting E° the wrong way round.",
+    "Forgetting 1000 in Λm."
+   ]
+  }
+ ]
+}
