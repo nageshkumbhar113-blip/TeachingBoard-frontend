@@ -1,0 +1,37 @@
+{
+ "kind": "n8m_cent",
+ "items": [
+  {
+   "title": "मध्यगा संपातबिंदू 2 : 1",
+   "goal": "G मध्यगेचे 2 : 1 प्रमाणात विभाजन करतो (शिरोबिंदूकडून)",
+   "demo": {
+    "title": "मध्यगेची लांबी",
+    "q": "AD ही मध्यगा, G संपातबिंदू. GD = 4 सेमी तर AD = ?",
+    "opts": {
+     "A": "8 सेमी",
+     "B": "12 सेमी",
+     "C": "6 सेमी",
+     "D": "4 सेमी"
+    },
+    "steps": [
+     {
+      "h": "पायरी 1: भाग",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 190\" width=\"300\" height=\"190\"><polygon points=\"150,15 30,175 270,175\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"150\" y1=\"15\" x2=\"150\" y2=\"175\" stroke=\"#1c7ed6\" stroke-width=\"2\"/><circle cx=\"150\" cy=\"122\" r=\"4\" fill=\"#e8590c\"/><text x=\"150\" y=\"10\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" >A</text><text x=\"150\" y=\"190\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" >D</text><text x=\"166\" y=\"126\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" fill=\"#e8590c\" font-weight=\"700\">G</text><text x=\"170\" y=\"70\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" fill=\"#e8590c\" font-weight=\"700\">2 भाग</text><text x=\"170\" y=\"155\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" fill=\"#e8590c\" font-weight=\"700\">1 भाग = 4</text></svg>",
+      "board": [
+       "AG : GD = 2 : 1",
+       "GD = 1 भाग = 4"
+      ]
+     },
+     {
+      "h": "पायरी 2: पूर्ण",
+      "board": [
+       "AD = 3 भाग = 12 सेमी"
+      ]
+     }
+    ],
+    "answer": "म्हणून बरोबर उत्तर B, 12 सेमी.",
+    "trap": "8 सेमी हे AG आहे, पूर्ण AD नाही."
+   }
+  }
+ ]
+}

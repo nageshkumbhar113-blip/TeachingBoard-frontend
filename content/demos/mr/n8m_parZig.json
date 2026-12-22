@@ -1,0 +1,38 @@
+{
+ "kind": "n8m_parZig",
+ "items": [
+  {
+   "title": "दोन समांतर रेषांमधील बिंदूचा कोन",
+   "goal": "मधल्या बिंदूचा कोन = दोन्ही बाजूच्या व्युत्क्रम कोनांची बेरीज",
+   "demo": {
+    "title": "Z आकृती",
+    "q": "l ∥ m. वरच्या रेषेशी 40° व खालच्या रेषेशी 30° कोन करणाऱ्या रेषा E बिंदूत मिळतात. ∠AEC = ?",
+    "opts": {
+     "A": "70°",
+     "B": "110°",
+     "C": "10°",
+     "D": "140°"
+    },
+    "steps": [
+     {
+      "h": "पायरी 1: E मधून समांतर रेषा",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 170\" width=\"320\" height=\"170\"><line x1=\"20\" y1=\"30\" x2=\"300\" y2=\"30\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"20\" y1=\"150\" x2=\"300\" y2=\"150\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"80\" y1=\"30\" x2=\"190\" y2=\"90\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"190\" y1=\"90\" x2=\"100\" y2=\"150\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"190\" y1=\"90\" x2=\"300\" y2=\"90\" stroke=\"#868e96\" stroke-dasharray=\"5 4\"/><text x=\"70\" y=\"22\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" >A</text><text x=\"205\" y=\"94\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" >E</text><text x=\"90\" y=\"165\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" >C</text><text x=\"112\" y=\"48\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" fill=\"#e8590c\" font-weight=\"700\">40°</text><text x=\"120\" y=\"140\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" fill=\"#e8590c\" font-weight=\"700\">30°</text><text x=\"160\" y=\"92\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" fill=\"#e8590c\" font-weight=\"700\">?</text></svg>",
+      "board": [
+       "E मधून l ला समांतर रेषा काढा"
+      ]
+     },
+     {
+      "h": "पायरी 2: बेरीज",
+      "board": [
+       "वरचा भाग 40° (व्युत्क्रम)",
+       "खालचा भाग 30° (व्युत्क्रम)",
+       "40 + 30 = 70°"
+      ]
+     }
+    ],
+    "answer": "म्हणून बरोबर उत्तर A, 70°.",
+    "trap": "110° हा पूरक कोन; आकृतीत कोणता कोन विचारला ते पाहा."
+   }
+  }
+ ]
+}

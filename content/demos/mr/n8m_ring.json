@@ -1,0 +1,38 @@
+{
+ "kind": "n8m_ring",
+ "items": [
+  {
+   "title": "चौरसात वर्तुळ: उरलेला भाग",
+   "goal": "उरलेले = चौरस − वर्तुळ",
+   "demo": {
+    "title": "उरलेले क्षेत्रफळ",
+    "q": "14 सेमी बाजूच्या चौरसात सर्वांत मोठे वर्तुळ काढले. उरलेल्या भागाचे क्षेत्रफळ?",
+    "opts": {
+     "A": "42 चौसेमी",
+     "B": "154 चौसेमी",
+     "C": "196 चौसेमी",
+     "D": "28 चौसेमी"
+    },
+    "steps": [
+     {
+      "h": "पायरी 1: त्रिज्या",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 200\" width=\"240\" height=\"200\"><rect x=\"20\" y=\"10\" width=\"180\" height=\"180\" fill=\"#fde7c7\" stroke=\"currentColor\" stroke-width=\"2\"/><circle cx=\"110\" cy=\"100\" r=\"90\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"110\" y=\"105\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" fill=\"#e8590c\" font-weight=\"700\">r = 7</text><text x=\"110\" y=\"205\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"12\">14 सेमी</text></svg>",
+      "board": [
+       "व्यास = बाजू = 14, त्रिज्या 7"
+      ]
+     },
+     {
+      "h": "पायरी 2: क्षेत्रफळे",
+      "board": [
+       "चौरस = 196",
+       "वर्तुळ = 22/7 × 7 × 7 = 154",
+       "उरलेले = 42 चौसेमी"
+      ]
+     }
+    ],
+    "answer": "म्हणून बरोबर उत्तर A, 42 चौसेमी.",
+    "trap": "154 हे वर्तुळाचे क्षेत्रफळ आहे, उरलेले नाही."
+   }
+  }
+ ]
+}
