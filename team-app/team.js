@@ -246,16 +246,23 @@ const _ORD = { 1: '1ली', 2: '2री', 3: '3री', 4: '4थी' };
     });
   }
   // 🎯 the day list, numbered; "▶ पुढचा" opens the first one not done
+  // owner 2026-12-23: many courses now → the day list can show one course (chips on top); "सगळे" = the whole list
+  let dayCls = '';
   async function dayList() {
-    const items = desk && desk.day ? desk.day.items : await crm('/crm/desk/day');
+    const all = desk && desk.day ? desk.day.items : await crm('/crm/desk/day');
+    const cnt = {}; for (const x of all) { const k = x.cls || 'इतर'; cnt[k] = (cnt[k] || 0) + (x.status === 'done' ? 0 : 1); }
+    if (dayCls && !(dayCls in cnt)) dayCls = '';
+    const items = dayCls ? all.filter(x => (x.cls || 'इतर') === dayCls) : all;
+    const chips = Object.keys(cnt).length > 1 ? `<div class="dk-quick" style="margin:8px 0">${[['', 'सगळे', all.filter(x => x.status !== 'done').length], ...Object.entries(cnt).sort((a, b) => b[1] - a[1]).map(([k, n]) => [k, k, n])].map(([k, l, n]) => `<button type="button" data-cls="${esc(k)}" class="${dayCls === k ? 'on' : ''}">${esc(l)} · ${n}</button>`).join('')}</div>` : '';
     const done = items.filter(x => x.status === 'done').length, nx = items.find(x => x.status !== 'done' && !x.lock);
-    shell(`<div class="dk-prog light"><i style="width:${items.length ? done / items.length * 100 : 0}%"></i></div>
+    shell(`${chips}<div class="dk-prog light"><i style="width:${items.length ? done / items.length * 100 : 0}%"></i></div>
       ${nx ? `<button type="button" class="btn pri" style="width:100%;margin:10px 0" data-gid="${esc(nx.gid)}">▶ पुढचा: #${nx.n} ${esc(nx.name || '')}</button>` : '<p class="empty">✅ आजची यादी पूर्ण</p>'}
       ${items.map(x => `<button type="button" class="row dk-row${x.status === 'done' ? ' done' : ''}" style="--c:${x.cat === 1 ? '#b91c1c' : x.cat <= 3 ? '#b45309' : '#4338ca'}" data-gid="${esc(x.gid)}"${x.lock ? ' data-lock="' + esc(x.lock) + '"' : ''}>
         <span class="nm"><span class="dk-n">#${x.n}</span> ${esc(x.name || '—')} <small>${esc(x.cls || '')}</small> <small>${HEAT[x.heat] || ''}</small></span>
         <span class="mt">${esc(x.why || '')}${x.status === 'done' ? ` · ✅ ${esc((OUTS.find(o => o[0] === x.outcome) || [0, x.outcome === 'teacher' ? '👩‍🏫 Admin कडे' : x.outcome || ''])[1])}` : ''}${x.lock ? ` · 🔒 ${esc(x.lock)} बोलत आहेत` : ''}</span></button>`).join('')}`,
       '🎯 आजचं काम', `✅ ${done} झाले · बाकी ${items.length - done}`);
     queue = { title: '🎯 आजचं काम', rows: items.filter(x => x.status !== 'done'), i: 0, step: 0, done: 0, sentMob: new Set(), desk: true };
+    app.querySelectorAll('[data-cls]').forEach(b => b.onclick = () => { dayCls = b.dataset.cls; dayList(); });
     app.querySelectorAll('[data-gid]').forEach(b => b.onclick = () => {
       if (b.dataset.lock) return toast(`🔒 ${b.dataset.lock} आत्ता बोलत आहेत`, true);
       const i = queue.rows.findIndex(r => r.gid === b.dataset.gid); if (i >= 0) queue.i = i;
@@ -361,7 +368,21 @@ const _ORD = { 1: '1ली', 2: '2री', 3: '3री', 4: '4थी' };
     $('c-skip')?.addEventListener('click', async () => { await crm('/crm/desk/skip/' + gid, { why: 'नंतर' }).catch(() => {}); nextInQueue(); });
   }
   // back from the phone call / WhatsApp → the outcome is asked before anything else
-  document.addEventListener('visibilitychange', () => { if (!document.hidden && pendingOutcome && !document.querySelector('.sheet-bg')) { const p = pendingOutcome; setTimeout(() => deskOutcome(p.gid, p.L), 400); } });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && pendingOutcome && !document.querySelector('.sheet-bg')) { const p = pendingOutcome; setTimeout(() => askClose(p.gid, p.L), 400); } });
+  // owner 2026-12-23: after a call / message NO result window by itself — only "हे काम बंद करूया का?".
+  // नाही → the family stays as it is (talk still going on, it stays on the list); होय → the reason, then closed.
+  function askClose(gid, L) {
+    pendingOutcome = null;
+    if (document.querySelector('.sheet-bg')) return;
+    const bg = document.createElement('div'); bg.className = 'sheet-bg';
+    bg.innerHTML = `<div class="sheet" role="dialog" aria-label="काम बंद करूया का?">
+      <h3>${esc(L.name || 'हे कुटुंब')} — हे काम बंद करूया का?</h3>
+      <p class="mt">बोलणं / काम अजून चालू असेल तर "नाही" — हे कुटुंब यादीत तसंच राहील.</p>
+      <div class="outs"><button type="button" class="btn ghost" id="ac-no">⏳ नाही, चालू ठेवा</button><button type="button" class="btn pri" id="ac-yes">✅ होय, बंद करा</button></div></div>`;
+    document.body.appendChild(bg);
+    bg.querySelector('#ac-no').onclick = () => { bg.remove(); toast('⏳ चालू — यादीत तसंच आहे'); };
+    bg.querySelector('#ac-yes').onclick = () => { bg.remove(); deskOutcome(gid, L); };
+  }
 
   // 💬 the family's WhatsApp chat + ready messages (or ✍️ your own) + the discount
   function chatScreen(gid, d) {
@@ -427,7 +448,7 @@ const _ORD = { 1: '1ली', 2: '2री', 3: '3री', 4: '4थी' };
       $('dk-bot')?.addEventListener('click', async () => {
         const text = ta.value.trim(); if (!text) return toast('Message लिहा', true);
         $('dk-bot').disabled = true;
-        try { await crm('/crm/desk/attempt/' + gid, { via: 'wa' }).catch(() => {}); await crm(`/crm/lead/${gid}/reply`, { text, btn }); toast('📤 Bot मधून गेलं'); deskOutcome(gid, L); }
+        try { await crm('/crm/desk/attempt/' + gid, { via: 'wa' }).catch(() => {}); await crm(`/crm/lead/${gid}/reply`, { text, btn }); toast('📤 Bot मधून गेलं'); askClose(gid, L); }
         catch (e) { toast(e.message, true); $('dk-bot').disabled = false; }
       });
       wa.addEventListener('click', () => {
@@ -456,8 +477,8 @@ const _ORD = { 1: '1ली', 2: '2री', 3: '3री', 4: '4थी' };
         ${pick === 'later' ? '<label class="f">कधी<input class="in" id="o-at" type="datetime-local"></label>' : ''}
         <label class="f">एक ओळ (हवं तर)<input class="in" id="o-note" maxlength="200" placeholder="उदा. वडिलांशी बोलून सांगणार"></label>
         <p class="msg" id="o-msg"></p>
-        <button type="button" class="btn pri" id="o-save" style="width:100%"${!pick || (pick === 'no' && !reason) ? ' disabled' : ''}>✅ Save करा</button>
-        <p class="mt" style="text-align:center">निकाल दिल्याशिवाय पुढचं कुटुंब उघडत नाही.</p></div>`;
+        <div class="outs"><button type="button" class="btn ghost" id="o-cancel">रद्द</button><button type="button" class="btn pri" id="o-save"${!pick || (pick === 'no' && !reason) ? ' disabled' : ''}>✅ Save करा</button></div></div>`;
+      bg.querySelector('#o-cancel').onclick = () => bg.remove();
       bg.querySelectorAll('[data-o]').forEach(b => b.onclick = () => { pick = b.dataset.o; reason = ''; draw(); });
       bg.querySelectorAll('[data-r]').forEach(b => b.onclick = () => { reason = b.dataset.r; draw(); });
       const atEl = bg.querySelector('#o-at');
