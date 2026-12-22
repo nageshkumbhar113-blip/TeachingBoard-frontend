@@ -558,7 +558,7 @@
   //    "both false" is never made — it is not one of the four options.
   const AR = [];
   const arOf = lesson => AR.filter(a => a[0] === lesson);
-  const AR_LES = new Set(['dev', 'devth', 'learn', 'intel', 'cog', 'motiv', 'ped', 'eval', 'incl', 'constr', 'subped', 'school', 'tech', 'ev_ped', 'ga_ped', 'm2_ped', 'sc_ped', 'hi_ped']);
+  const AR_LES = new Set(['dev', 'devth', 'learn', 'intel', 'cog', 'motiv', 'ped', 'eval', 'incl', 'constr', 'subped', 'school', 'tech', 'ev_ped', 'ga_ped', 'm2_ped', 'sc_ped', 'hi_ped', 'bh_ped', 'na_ped', 'mr_ped', 'en_ped']);
   function fAR(R, lesson) {
     const pairs = arOf(lesson), tfs = tfOf(lesson).filter(t => t[2].length && t[3].length && /बाबत/.test(String(t[1]).split('|')[0]));
     const ks = [...(pairs.length ? [0, 0, 1] : []), ...(tfs.length ? [2, 3] : [])]; if (!ks.length) return null;
@@ -1863,6 +1863,7 @@
     ['mr_mhani', 'वाक्प्रचार व म्हणी', 'Idioms and proverbs', ['m7mrIdiom', 'm7mrProverb', 'm7mrProverb2', 'm7mrLetterFig']],
     ['mr_sahitya', 'साहित्य, संत व पत्रलेखन', 'Literature, saints and letters', ['m7mrLekhak', 'm7mrSahitya']],
     ['mr_akalan', 'आकलन: कविता व उतारा', 'Comprehension: poem and passage', ['m7mrPoem', 'm7mrPassage', 'm7mrCloze']],
+    ['mr_ped', 'मराठी भाषेचे अध्यापनशास्त्र', 'Teaching Marathi', []],
   ];
 
   /* ═════════════ 2. register: types, lessons, English ═════════════ */
@@ -2651,6 +2652,7 @@
     ['en_voice', 'Voice and narration', ['e7Voice', 'e7Speech']],
     ['en_trans', 'Transformation and clauses', ['e7Degree', 'e7SentType', 'e7Clause', 'e7Wh', 'e7Tag']],
     ['en_read', 'Sentence order, errors and reading', ['e7Jumble', 'e7Passage', 'e7Figure', 'e7Punct', 'enAnagram', 'e7Simile']],
+    ['en_ped', 'Teaching English', []],
   ];
   /* ═════════════ 6. गणित (प्र. 91–120) — owner 2026-12-06 ═════════════
      अभ्यासक्रम: 1ली–5वी घटक, मूलभूत संबोध, तार्किकता, समस्या निराकरण, गणित अध्यापनशास्त्र; पातळी माध्यमिक.
@@ -4615,11 +4617,13 @@ SR('sc_eco', 'sspace', [['स्पुटनिक|Sputnik', 'पहिला �
     ['bh_india', 'भारत व महाराष्ट्राचा भूगोल', 'Geography of India and Maharashtra', 'भूगोल', [], ['ev_ind']],
     ['bh_econ', 'लोकसंख्या, शेती, उद्योग व वाहतूक', 'Population, agriculture, industry and transport', 'भूगोल', [], []],
     ['bh_map', 'नकाशाशास्त्र व प्रात्यक्षिक भूगोल', 'Cartography and practical geography', 'भूगोल', [], []],
+    ['bh_ped', 'भूगोलाचे अध्यापनशास्त्र', 'Teaching geography', 'भूगोल', [], []],
     ['na_const', 'भारतीय संविधान', 'The Constitution of India', 'नागरिकशास्त्र व अर्थशास्त्र', [], ['ev_civ']],
     ['na_gov', 'केंद्र व राज्य शासन, न्यायव्यवस्था', 'Union and State government, judiciary', 'नागरिकशास्त्र व अर्थशास्त्र', [], []],
     ['na_local', 'स्थानिक स्वराज्य संस्था', 'Local self-government', 'नागरिकशास्त्र व अर्थशास्त्र', [], []],
     ['na_eco', 'अर्थशास्त्र व विकास', 'Economics and development', 'नागरिकशास्त्र व अर्थशास्त्र', [], []],
     ['na_intl', 'भारत व जग: सीमा, संघटना, परराष्ट्र धोरण', 'India and the world: borders, organisations, foreign policy', 'नागरिकशास्त्र व अर्थशास्त्र', [], []],
+    ['na_ped', 'नागरिकशास्त्राचे अध्यापनशास्त्र', 'Teaching civics', 'नागरिकशास्त्र व अर्थशास्त्र', [], []],
   ];
   GB.g2_lonTime = ['रेखावृत्तावरून वेळ|Time from longitude', R => {
     const a = R.ri(0, 12) * 15 + R.pick([0, 0, 15]), d = R.ri(2, 8) * 15 + R.pick([0, 15, 30]), east = R.r() < 0.6, b = east ? a + d : a - d; if (b > 180 || b < -180) return null;
@@ -4773,6 +4777,68 @@ SR('sc_eco', 'sspace', [['स्पुटनिक|Sputnik', 'पहिला �
     ['पाठ्यपुस्तक हे इतिहासाचे प्राथमिक साधन आहे|a textbook is a primary source of history', 'कथाकथन पद्धत फक्त महाविद्यालयीन वर्गांसाठी आहे|storytelling is only for college classes', 'इतिहास अध्यापनात कालरेषेचा काहीच उपयोग नसतो|a timeline is of no use in teaching history']]);
   AR.push(['hi_ped', 'लहान वर्गांत इतिहास कथाकथन पद्धतीने शिकवणे प्रभावी ठरते|storytelling works well for history in younger classes', 'लहान मुलांना गोष्टी ऐकायला आवडतात व त्या लक्षात राहतात|young children love stories and remember them', 'शिलालेख हे इतिहासाचे प्राथमिक साधन आहे|an inscription is a primary source of history'],
     ['hi_ped', 'शिलालेख व ताम्रपट ही इतिहासाची प्राथमिक साधने मानली जातात|inscriptions and copper plates are taken as primary sources', 'ती त्या काळात प्रत्यक्ष तयार झालेली मूळ साधने आहेत|they are originals made at that very time', 'कालरेषा घटनांचा क्रम दाखवते|a timeline shows the order of events']);
+  // ── नवीन अध्यापनशास्त्र धडे (owner 2026-12-22: प्रत्येक विषयाचे स्वतंत्र अध्यापनशास्त्र): bh_ped, na_ped (पेपर 2), mr_ped, en_ped (पेपर 1 व 2) ──
+  //    Own words; facts as in the notes E:\TET PAPERS\Notes\P1|P2\<id>.json (Balbharati teacher's notes, D.El.Ed. methods). No PYQ yet.
+  cat('gped', r => [`"${r}" — भूगोल अध्यापनाची ही कोणती पद्धत / कोणते साधन?`, `"${r}" — which method or aid of teaching geography?`], l => [`${l} — याचे वैशिष्ट्य कोणते?`, `${l} — what is its feature?`], null, ['पद्धत / साधन|Method / aid', 'वैशिष्ट्य|Feature']);
+  HR('bh_ped', 'gped', [['क्षेत्रभेट|Field trip', ['परिसरातील भूरूपांचे प्रत्यक्ष निरीक्षण|direct observation of landforms nearby', 'आधी प्रश्नावली व परवानगी, नंतर अहवाल|questionnaire and permission first, report afterwards']],
+    ['पृथ्वीगोल|Globe', ['खंडांचे खरे आकार व आकारमान दाखवतो|shows the true shapes and sizes of continents', 'दिवस-रात्र, परिवलन समजावण्यासाठी|to explain day, night and rotation']],
+    ['नकाशा|Map', ['स्थान, दिशा, प्रमाण व चिन्हे|location, direction, scale and symbols', 'मोठ्या प्रदेशाची माहिती एका नजरेत|a large area at one glance']],
+    ['प्रादेशिक पद्धत|Regional method', ['एका प्रदेशाचे हवामान, शेती, लोकजीवन एकत्र अभ्यासणे|studying a region’s climate, farming and life together']],
+    ['प्रकल्प पद्धत|Project method', ['गावाचे पाणी, कचरा यावर अभ्यास व अहवाल|a study and report on the village’s water or waste']],
+    ['प्रयोग / प्रात्यक्षिक पद्धत|Experiment / demonstration', ['पर्जन्यमापकाने पाऊस मोजणे|measuring rain with a rain gauge', 'टॉर्च व चेंडूने ग्रहण दाखवणे|showing an eclipse with a torch and a ball']]]);
+  SPLIT.push(['bh_ped', ['क्षेत्रभेटीपूर्वी|Before the field trip', 'क्षेत्रभेटीनंतर|After the field trip'], ['उद्देश ठरवणे|deciding the aim', 'परवानगी घेणे|getting permission', 'प्रश्नावली तयार करणे|preparing a questionnaire', 'पालकांची संमती|parents’ consent'], ['अहवाल लेखन|writing the report', 'वर्गात सादरीकरण|presenting in class', 'माहितीचे संकलन|compiling the information', 'भेटीचे मूल्यमापन|evaluating the trip']]);
+  TF.push(['bh_ped', 'भूगोल अध्यापनाबाबत|about teaching geography',
+    ['भूगोल शिकवताना जवळच्या परिसरापासून जगाकडे जावे|geography should go from the nearby surroundings to the world', 'खंडांचे खरे आकार पृथ्वीगोलावर दिसतात|the true shapes of continents are seen on a globe', 'क्षेत्रभेटीची प्रश्नावली भेटीपूर्वी तयार करतात|the field-trip questionnaire is made before the trip', 'नकाशावाचन हे भूगोलाचे मूलभूत कौशल्य आहे|map reading is a basic skill of geography'],
+    ['भूगोल शिकवताना आधी जगाचा व नंतर गावाचा अभ्यास करावा|geography should begin with the world and end with the village', 'नकाशावर खंडांचे खरे आकार दिसतात|a map shows the true shapes of continents', 'वर्गात चित्र दाखवणे म्हणजे क्षेत्रभेट|showing a picture in class is a field trip']]);
+  AR.push(['bh_ped', 'भूगोल अध्यापनात क्षेत्रभेट उपयुक्त ठरते|a field trip is useful in teaching geography', 'तिच्यामुळे विद्यार्थी भूरूपे प्रत्यक्ष पाहून शिकतात|through it pupils learn by seeing landforms directly', 'नकाशावाचन हे भूगोलाचे मूलभूत कौशल्य आहे|map reading is a basic skill of geography'],
+    ['bh_ped', 'खंडांचे खरे आकार दाखवण्यासाठी पृथ्वीगोल वापरतात|a globe is used to show the true shapes of continents', 'पृथ्वीगोल हा पृथ्वीसारखाच गोल असतो|a globe is round like the Earth', 'क्षेत्रभेटीचा अहवाल भेटीनंतर लिहितात|the field-trip report is written after the trip']);
+
+  cat('cped', r => [`"${r}" — नागरिकशास्त्र अध्यापनाची ही कोणती पद्धत?`, `"${r}" — which method of teaching civics?`], l => [`${l} — या पद्धतीत काय होते?`, `${l} — what happens in this method?`], null, ['पद्धत|Method', 'वर्गात काय होते|What happens in class']);
+  HR('na_ped', 'cped', [['अभिरूप संसद|Mock parliament', ['विद्यार्थी सदस्य बनून प्रश्नोत्तरे व ठराव करतात|pupils act as members, ask questions and pass resolutions']],
+    ['प्रकल्प पद्धत|Project method', ['गावाच्या समस्येचा अभ्यास करून अहवाल तयार करणे|studying a village problem and preparing a report']],
+    ['प्रसंग अभ्यास|Case study', ['वृत्तपत्रातील घटनेवरून हक्क-कर्तव्यांची चर्चा|discussing rights and duties from a news event']],
+    ['भूमिका पालन|Role play', ['सरपंच, ग्रामसेवक, नागरिक यांच्या भूमिका करणे|acting as the sarpanch, gram sevak and citizens']],
+    ['चर्चा पद्धत|Discussion method', ['एका मुद्द्यावर गटात मते मांडणे|groups giving views on one issue']],
+    ['क्षेत्रभेट|Field trip', ['ग्रामपंचायत, न्यायालय, पोलीस ठाण्याला भेट|a visit to the gram panchayat, a court or a police station']]]);
+  SPLIT.push(['na_ped', ['ज्ञानाचे मूल्यमापन|Evaluating knowledge', 'मूल्यांचे / वृत्तीचे मूल्यमापन|Evaluating values and attitudes'], ['लेखी परीक्षा|a written test', 'तोंडी प्रश्न|oral questions', 'प्रश्नमंजूषा|a quiz', 'वस्तुनिष्ठ चाचणी|an objective test'], ['किस्सा नोंद|anecdotal record', 'वर्तनाचे निरीक्षण|observing behaviour', 'उपक्रमातील सहभागाची नोंद|record of participation in activities', 'पदनिश्चयन श्रेणी|rating scale']]);
+  TF.push(['na_ped', 'नागरिकशास्त्र अध्यापनाबाबत|about teaching civics',
+    ['नागरिकशास्त्राचे ध्येय सक्रिय व जबाबदार नागरिक घडवणे आहे|the aim of civics is to make active, responsible citizens', 'अभिरूप संसदेतून संसदेचे कामकाज अनुभवातून शिकता येते|a mock parliament teaches how parliament works through experience', 'मूल्यांचे मूल्यमापन निरीक्षणाने करतात|values are evaluated by observation', 'शाळेच्या नियमांपासून संविधानाकडे जाणे हे ज्ञाताकडून अज्ञाताकडे सूत्र आहे|going from school rules to the Constitution is known-to-unknown'],
+    ['नागरिकशास्त्र म्हणजे फक्त कलमे पाठ करणे|civics means only learning articles by heart', 'मूल्यांचे मूल्यमापन फक्त लेखी परीक्षेने होते|values are evaluated only by a written test', 'प्रकल्प पद्धत फक्त महाविद्यालयासाठी आहे|the project method is only for college']]);
+  AR.push(['na_ped', 'नागरिकशास्त्र अध्यापनात अभिरूप संसद उपयुक्त ठरते|a mock parliament is useful in teaching civics', 'त्यातून विद्यार्थी संसदेचे कामकाज अनुभवातून शिकतात|through it pupils learn the working of parliament by experience', 'मूल्यांचे मूल्यमापन निरीक्षणाने करतात|values are evaluated by observation'],
+    ['na_ped', 'मूल्यांचे मूल्यमापन निरीक्षण व किस्सा नोंदीने करतात|values are evaluated by observation and anecdotal records', 'मूल्ये लेखी उत्तरात नव्हे तर वर्तनात दिसतात|values show in behaviour, not in written answers', 'अभिरूप संसद ही एक अध्यापन पद्धत आहे|a mock parliament is a teaching method']);
+
+  cat('mped', r => [`"${r}" — हे कोणत्या भाषिक कौशल्याचे / पद्धतीचे आहे?`, `"${r}" — which skill or method is this?`], l => [`${l} — यासाठी योग्य उपक्रम / वैशिष्ट्य कोणते?`, `${l} — which activity or feature fits it?`], null, ['कौशल्य / पद्धत', 'उपक्रम / वैशिष्ट्य']);
+  HR('mr_ped', 'mped', [['श्रवण कौशल्य', ['गोष्ट ऐकून प्रश्नांची उत्तरे देणे', 'सूचना ऐकून कृती करणे', 'ध्वनी ओळखण्याचा खेळ']],
+    ['भाषण कौशल्य', ['अनुभव कथन', 'चित्रवर्णन', 'संवाद व नाट्यीकरण']],
+    ['वाचन कौशल्य', ['प्रकट वाचन — शुद्ध उच्चार', 'मूक वाचन — आकलन व वेग', 'चित्रवाचन']],
+    ['लेखन कौशल्य', ['अनुलेखन — पाहून लिहिणे', 'श्रुतलेखन — ऐकून लिहिणे', 'सुलेखन']],
+    ['वाक्य पद्धत (वाचन)', ['वाक्य → शब्द → अक्षर (पृथक्करणात्मक)']],
+    ['अक्षर पद्धत (वाचन)', ['अक्षर → शब्द → वाक्य (संश्लेषणात्मक)']],
+    ['व्याकरण अध्यापन', ['उदाहरणांतून नियम — उद्गामी पद्धत']],
+    ['पद्य अध्यापन', ['आदर्श गायन व रसास्वाद']]]);
+  SPLIT.push(['mr_ped', ['ग्रहणात्मक कौशल्ये (श्रवण, वाचन)', 'अभिव्यक्तीची कौशल्ये (भाषण, लेखन)'], ['गोष्ट ऐकणे', 'सूचना ऐकून कृती करणे', 'उतारा मूक वाचणे', 'प्रकट वाचन करणे'], ['अनुभव कथन करणे', 'पत्र लिहिणे', 'चित्रवर्णन सांगणे', 'निबंध लिहिणे']]);
+  TF.push(['mr_ped', 'भाषा अध्यापनाबाबत',
+    ['भाषिक कौशल्यांचा नैसर्गिक क्रम श्रवण, भाषण, वाचन, लेखन असा आहे', 'मातृभाषा हे शिक्षणाचे सर्वात प्रभावी माध्यम आहे', 'मूक वाचनाने आकलन व वाचनाचा वेग वाढतो', 'व्याकरण उदाहरणांतून नियमाकडे शिकवावे', 'घरच्या बोलीचा आदर करून प्रमाणभाषा शिकवावी'],
+    ['भाषिक कौशल्यांचा क्रम लेखन, वाचन, भाषण, श्रवण असा आहे', 'व्याकरणाचे नियम आधी पाठ करून घ्यावेत', 'प्रकट वाचन फक्त आकलन तपासण्यासाठी असते', 'मुलाची घरची बोली ही अशुद्ध भाषा आहे', 'कविता शिकवताना प्रत्येक शब्दाचे विच्छेदन करावे']]);
+  AR.push(['mr_ped', 'भाषा शिकवताना श्रवण व भाषण आधी शिकवावे', 'मूल नैसर्गिकरीत्या आधी ऐकून व बोलून भाषा शिकते', 'मूक वाचनाने आकलन वाढते'],
+    ['mr_ped', 'व्याकरण उदाहरणांतून नियमाकडे शिकवावे', 'उदाहरणांतून नियम मुलांना स्वतः शोधता येतो व लक्षात राहतो', 'मातृभाषा हे शिक्षणाचे प्रभावी माध्यम आहे']);
+
+  cat('eped', r => [`"${r}" — which method / skill is this?`, `"${r}" — which method / skill is this?`], l => [`${l} — which feature or activity fits it?`, `${l} — which feature or activity fits it?`], null, ['Method / skill', 'Feature / activity']);
+  HR('en_ped', 'eped', [['Grammar-Translation Method', ['translation into the mother tongue', 'rules of grammar learnt by heart']],
+    ['Direct Method', ['no use of the mother tongue', 'teaching through objects, actions and pictures']],
+    ['Structural Approach', ['sentence patterns taught in order', 'pattern drill']],
+    ['Communicative Approach', ['real-life conversations in pairs and groups', 'fluency before accuracy']],
+    ['Bilingual Method', ['limited use of the mother tongue for meaning (C. J. Dodson)']],
+    ['Listening skill', ['TPR — Total Physical Response', 'listening to stories and rhymes']],
+    ['Speaking skill', ['role play', 'show and tell']],
+    ['Writing skill', ['dictation', 'guided composition']]]);
+  SPLIT.push(['en_ped', ['Receptive skills (L, R)', 'Productive skills (S, W)'], ['listening to a story', 'following instructions', 'silent reading of a passage', 'scanning a timetable'], ['describing a picture', 'writing a letter', 'role play', 'writing a paragraph']]);
+  TF.push(['en_ped', 'about teaching English',
+    ['the natural order of skills is listening, speaking, reading, writing', 'the Direct Method avoids the mother tongue', 'grammar is best taught through examples in context', 'early errors are a natural part of learning a language', 'Krashen stressed comprehensible input'],
+    ['the Grammar-Translation Method develops speaking best', 'speaking and writing are receptive skills', 'the Direct Method uses translation into the mother tongue', 'every error must be corrected at once, even while the child is speaking']]);
+  AR.push(['en_ped', 'the Direct Method avoids the mother tongue', 'it aims to make pupils think directly in English', 'listening is a receptive skill'],
+    ['en_ped', 'the communicative approach uses pair and group work', 'pupils learn a language by using it in real situations', 'grammar can be taught through examples']);
+
   // ── भूगोल ──
   cat('bterm', r => [`"${r}" — याला काय म्हणतात?`, `"${r}" — what is this called?`], l => [`${l} म्हणजे काय?`, `What is ${l}?`], null, ['संज्ञा|Term', 'अर्थ|Meaning']);
   HR('bh_earth', 'bterm', [['मूळ रेखावृत्त|Prime meridian', '0° रेखावृत्त — ग्रीनिच (लंडन)|0° longitude — Greenwich (London)'], ['आंतरराष्ट्रीय वाररेषा|International Date Line', 'साधारण 180° रेखावृत्त|roughly the 180° meridian'], ['भारतीय प्रमाणवेळ|Indian Standard Time', '82°30′ पूर्व रेखावृत्त (मिर्झापूरजवळ); GMT + 5:30|82°30′ E (near Mirzapur); GMT + 5:30'], ['कर्कवृत्त|Tropic of Cancer', '23°30′ उत्तर अक्षवृत्त; भारताच्या मध्यातून|23°30′ N; passes through central India'],
@@ -6479,6 +6545,25 @@ SR('sc_eco', 'sspace', [['स्पुटनिक|Sputnik', 'पहिला �
     'पाठ्यपुस्तक हे इतिहासाचे प्राथमिक साधन आहे': 'पाठ्यपुस्तक हे दुय्यम साधन; शिलालेख, नाणी ही प्राथमिक साधने|a textbook is a secondary source; inscriptions and coins are primary sources',
     'कथाकथन पद्धत फक्त महाविद्यालयीन वर्गांसाठी आहे': 'कथाकथन पद्धत लहान इयत्तांसाठी सर्वाधिक योग्य|storytelling suits the younger classes best',
     'इतिहास अध्यापनात कालरेषेचा काहीच उपयोग नसतो': 'कालरेषा घटनांचा क्रम व कालावधी दाखवते; ती उपयुक्त असते|a timeline shows the order and span of events; it is useful',
+    // bh_ped
+    'भूगोल शिकवताना आधी जगाचा व नंतर गावाचा अभ्यास करावा': 'जवळच्या परिसरापासून (घर, गाव) जगाकडे जावे — ज्ञाताकडून अज्ञाताकडे|go from the nearby surroundings (home, village) to the world — known to unknown',
+    'नकाशावर खंडांचे खरे आकार दिसतात': 'नकाशावर आकार विकृत दिसतात; खरे आकार पृथ्वीगोलावर|a map distorts shapes; the true shapes are on a globe',
+    'वर्गात चित्र दाखवणे म्हणजे क्षेत्रभेट': 'क्षेत्रभेट म्हणजे प्रत्यक्ष जागेवर जाऊन निरीक्षण|a field trip means going to the place and observing it',
+    // na_ped
+    'नागरिकशास्त्र म्हणजे फक्त कलमे पाठ करणे': 'ध्येय मूल्ये, कौशल्ये व सक्रिय सहभाग; पाठांतर नव्हे|the aim is values, skills and active participation, not rote learning',
+    'मूल्यांचे मूल्यमापन फक्त लेखी परीक्षेने होते': 'मूल्ये वर्तनात दिसतात — निरीक्षण, किस्सा नोंद, सहभाग|values show in behaviour — observation, anecdotal records, participation',
+    'प्रकल्प पद्धत फक्त महाविद्यालयासाठी आहे': 'प्रकल्प पद्धत शाळेतही (गावाची समस्या) वापरता येते|the project method is used in school too (a village problem)',
+    // mr_ped
+    'भाषिक कौशल्यांचा क्रम लेखन, वाचन, भाषण, श्रवण असा आहे': 'नैसर्गिक क्रम: श्रवण, भाषण, वाचन, लेखन',
+    'व्याकरणाचे नियम आधी पाठ करून घ्यावेत': 'आधी उदाहरणे, मग नियम (उद्गामी)',
+    'प्रकट वाचन फक्त आकलन तपासण्यासाठी असते': 'प्रकट वाचन — शुद्ध उच्चार; आकलनासाठी मूक वाचन',
+    'मुलाची घरची बोली ही अशुद्ध भाषा आहे': 'बोली अशुद्ध नसते; तिचा आदर करून प्रमाणभाषा जोडावी',
+    'कविता शिकवताना प्रत्येक शब्दाचे विच्छेदन करावे': 'कवितेत आधी रसास्वाद व लय; शब्दशः विच्छेदन टाळावे',
+    // en_ped
+    'the Grammar-Translation Method develops speaking best': 'it stresses translation and rules, so speaking stays weak',
+    'speaking and writing are receptive skills': 'speaking and writing are productive; listening and reading are receptive',
+    'the Direct Method uses translation into the mother tongue': 'the Direct Method avoids the mother tongue',
+    'every error must be corrected at once, even while the child is speaking': 'early errors are natural; let the child speak, correct later through models',
     // bh_earth
     '1° रेखावृत्ताचा फरक म्हणजे 15 मिनिटे': '1° रेखावृत्ताचा फरक म्हणजे 4 मिनिटे; 15° म्हणजे 1 तास|1° of longitude means 4 minutes; 15° means 1 hour',
     'पश्चिमेकडील ठिकाणी वेळ पुढे असते': 'पूर्वेकडील ठिकाणी वेळ पुढे; पश्चिमेकडील ठिकाणी मागे|places to the east are ahead; places to the west are behind',
