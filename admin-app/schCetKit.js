@@ -39,5 +39,23 @@
   // add a kind: key, name, gen(R, L), teacher { idea, easy, trap, tip }
   const kind = (key, name, gen, t, w = 2) => { K[key] = { name, gen, w }; if (t) TEACH[key] = () => ({ idea: t.idea, steps: undefined, easy: t.easy, trap: t.trap, tip: t.tip }); };
   const G = 'g = 10 m/s²';
-  S.CETKIT = { OPT, sup, fmt, u, q4, qn, pick, K, TEACH, kind, G };
+  // a fact bank: rows [question, right, [wrong…], why]. Besides the plain question, rows that read as a sentence
+  // ("Glucose is" + "an aldohexose") make the paper's statement forms: "Which statement is correct / NOT correct?"
+  // with true and false sentences from different rows — many different questions from one checked bank.
+  const sent = (q, x) => `${q.replace(/[:\s]+$/, '')} ${x}`.replace(/\s+/g, ' ').trim().replace(/[^.?!]$/, m => m + '.');
+  const bank = rows => (R, L) => {
+    const st = rows.filter(r => !/\?\s*$/.test(r[0]) && !/^Which\b/i.test(r[0]));
+    const f = R.r();
+    if (st.length >= 5 && f < 0.5) {   // three numbered statements, true or false: "Which of these is / are correct?"
+      const rs = R.shuffle(st.slice()).slice(0, 3); let tv = rs.map(() => R.r() < 0.55); if (!tv.some(Boolean)) tv[R.ri(0, 2)] = true;
+      const txt = rs.map((r, i) => (tv[i] ? sent(r[0], r[1]) : sent(r[0], R.pick(r[2]))));
+      const N = ['I', 'II', 'III'], lab = set => { const t = N.filter((_, i) => set[i]); return t.length === 3 ? 'I, II and III' : t.length === 2 ? `${t[0]} and ${t[1]}` : `${t[0]} only`; };
+      const all = []; for (let m = 1; m < 8; m++) all.push([m & 1, m & 2, m & 4].map(Boolean));
+      const right = lab(tv), wrong = R.shuffle(all.map(lab).filter(x => x !== right));
+      return q4(R, `Which of these statements is / are correct?\n(I) ${txt[0]}\n(II) ${txt[1]}\n(III) ${txt[2]}`, right, wrong,
+        rs.map((r, i) => `(${N[i]}) ${tv[i] ? 'Correct' : 'Wrong — ' + sent(r[0], r[1])}${tv[i] ? ' — ' + r[3] : ''}`));
+    }
+    const [q, a, w, s] = R.pick(rows); return q4(R, q, a, w, [s]);
+  };
+  S.CETKIT = { OPT, sup, fmt, u, q4, qn, pick, K, TEACH, kind, G, bank };
 })(this);

@@ -35,15 +35,15 @@
     ['cp11_snd', 'Sound (Std XI)', 11, 1, 'cp_s11_sound'], ['cp11_opt', 'Optics (Std XI)', 11, 1, 'cp_o11_lens'], ['cp11_est', 'Electrostatics (Std XI)', 11, 1, 'cp_e11_coul'], ['cp11_semi', 'Semiconductors (Std XI)', 11, 1, 'cp_s11_semi'],
   ];
   const CHE = [
-    ['cc12_sol', 'Solid State', 12, 2.5, ''], ['cc12_soln', 'Solutions', 12, 2.5, ''], ['cc12_ion', 'Ionic Equilibria', 12, 2.5, ''], ['cc12_thd', 'Chemical Thermodynamics', 12, 2.5, ''],
-    ['cc12_elec', 'Electrochemistry', 12, 2.5, ''], ['cc12_kin', 'Chemical Kinetics', 12, 2.5, ''], ['cc12_p', 'Elements of Groups 16, 17 and 18', 12, 2.5, ''],
-    ['cc12_dfb', 'Transition and Inner Transition Elements', 12, 2.5, ''], ['cc12_coord', 'Coordination Compounds', 12, 2.5, ''], ['cc12_hal', 'Halogen Derivatives', 12, 2.5, ''],
-    ['cc12_alc', 'Alcohols, Phenols and Ethers', 12, 2.5, ''], ['cc12_ald', 'Aldehydes, Ketones and Carboxylic Acids', 12, 2.5, ''], ['cc12_amin', 'Amines', 12, 2.5, ''],
-    ['cc12_bio', 'Biomolecules', 12, 2.5, ''], ['cc12_poly', 'Introduction to Polymer Chemistry', 12, 2.5, ''], ['cc12_green', 'Green Chemistry and Nanochemistry', 12, 2.5, ''],
-    ['cc11_basic', 'Some Basic Concepts of Chemistry (Std XI)', 11, 1, ''], ['cc11_atom', 'Structure of Atom (Std XI)', 11, 1, ''], ['cc11_bond', 'Chemical Bonding (Std XI)', 11, 1, ''],
-    ['cc11_redox', 'Redox Reactions (Std XI)', 11, 1, ''], ['cc11_s', 'Elements of Group 1 and 2 (Std XI)', 11, 1, ''], ['cc11_states', 'States of Matter: Gases and Liquids (Std XI)', 11, 1, ''],
-    ['cc11_surf', 'Adsorption and Colloids (Std XI)', 11, 1, ''], ['cc11_hc', 'Hydrocarbons (Std XI)', 11, 1, ''], ['cc11_goc', 'Basic Principles of Organic Chemistry (Std XI)', 11, 1, ''],
-    ['cc11_life', 'Chemistry in Everyday Life (Std XI)', 11, 1, ''],
+    ['cc12_sol', 'Solid State', 12, 2.5, 'cc_ss_cell cc_ss_defect'], ['cc12_soln', 'Solutions', 12, 2.5, 'cc_soln_coll cc_soln_raoult'], ['cc12_ion', 'Ionic Equilibria', 12, 2.5, 'cc_ion_ph cc_ion_ksp'], ['cc12_thd', 'Chemical Thermodynamics', 12, 2.5, 'cc_thd_first'],
+    ['cc12_elec', 'Electrochemistry', 12, 2.5, 'cc_elec_cell'], ['cc12_kin', 'Chemical Kinetics', 12, 2.5, 'cc_kin_order'], ['cc12_p', 'Elements of Groups 16, 17 and 18', 12, 2.5, 'cc_p_block'],
+    ['cc12_dfb', 'Transition and Inner Transition Elements', 12, 2.5, 'cc_dblock'], ['cc12_coord', 'Coordination Compounds', 12, 2.5, 'cc_coord'], ['cc12_hal', 'Halogen Derivatives', 12, 2.5, 'cc_halo'],
+    ['cc12_alc', 'Alcohols, Phenols and Ethers', 12, 2.5, 'cc_alc'], ['cc12_ald', 'Aldehydes, Ketones and Carboxylic Acids', 12, 2.5, 'cc_ald'], ['cc12_amin', 'Amines', 12, 2.5, 'cc_amine'],
+    ['cc12_bio', 'Biomolecules', 12, 2.5, 'cc_bio'], ['cc12_poly', 'Introduction to Polymer Chemistry', 12, 2.5, 'cc_poly'], ['cc12_green', 'Green Chemistry and Nanochemistry', 12, 2.5, 'cc_green'],
+    ['cc11_basic', 'Some Basic Concepts of Chemistry (Std XI)', 11, 1, 'cc_x_mole'], ['cc11_atom', 'Structure of Atom (Std XI)', 11, 1, 'cc_x_atom'], ['cc11_bond', 'Chemical Bonding (Std XI)', 11, 1, 'cc_x_bond'],
+    ['cc11_redox', 'Redox Reactions (Std XI)', 11, 1, 'cc_x_redox'], ['cc11_s', 'Elements of Group 1 and 2 (Std XI)', 11, 1, 'cc_x_sblock'], ['cc11_states', 'States of Matter: Gases and Liquids (Std XI)', 11, 1, 'cc_x_gas'],
+    ['cc11_surf', 'Adsorption and Colloids (Std XI)', 11, 1, 'cc_x_surf'], ['cc11_hc', 'Hydrocarbons (Std XI)', 11, 1, 'cc_x_hc'], ['cc11_goc', 'Basic Principles of Organic Chemistry (Std XI)', 11, 1, 'cc_x_goc'],
+    ['cc11_life', 'Chemistry in Everyday Life (Std XI)', 11, 1, 'cc_x_life'],
   ];
   const MAT = [
     ['cm12_logic', 'Mathematical Logic', 12, 3, 'cm_log_truth cm_log_neg cm_log_taut'], ['cm12_mat', 'Matrices', 12, 2.5, 'cm_mat_inv'], ['cm12_trig', 'Trigonometric Functions', 12, 3, 'cm_trig_pv cm_trig_gen'], ['cm12_pair', 'Pair of Straight Lines', 12, 2.5, 'cm_pair'],
