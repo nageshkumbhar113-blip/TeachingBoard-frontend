@@ -48,10 +48,10 @@ async function stream() {
   return { id: s.id, server: s.cdn.ingestionInfo.ingestionAddress, key: s.cdn.ingestionInfo.streamName };
 }
 // a private live, starts and ends by itself with the stream; Made for Kids = no (owner: the videos are for parents)
-async function broadcast({ title, description, streamId }) {
+async function broadcast({ title, description, streamId, privacy = 'private' }) {
   const b = await call('POST', '/liveBroadcasts?part=id,snippet,status,contentDetails', {
     snippet: { title: title.slice(0, 100), description: description.slice(0, 4900), scheduledStartTime: new Date(Date.now() + 60e3).toISOString() },
-    status: { privacyStatus: 'private', selfDeclaredMadeForKids: false },
+    status: { privacyStatus: privacy, selfDeclaredMadeForKids: false },
     // autoStop OFF (2026-12-21: a 1-minute internet drop made YouTube end the live while OBS reconnected); the tool ends it
     contentDetails: { enableAutoStart: true, enableAutoStop: false, enableDvr: true, recordFromStart: true, latencyPreference: 'normal', monitorStream: { enableMonitorStream: false } },
   });
@@ -71,11 +71,11 @@ async function playlist(title, cache) {
 }
 const addToPlaylist = (pl, vid) => call('POST', '/playlistItems?part=snippet', { snippet: { playlistId: pl, resourceId: { kind: 'youtube#video', videoId: vid } } });
 // after the live: the description with the chapters, the tags, and the time it goes public by itself
-async function finish(id, { title, description, tags, publishAt }) {
+async function finish(id, { title, description, tags, publishAt, privacy = 'private' }) {
   return call('PUT', '/videos?part=snippet,status', {
     id, snippet: { title: title.slice(0, 100), description: description.slice(0, 4900), tags, categoryId: '27', defaultLanguage: 'mr', defaultAudioLanguage: 'mr' },
     // a status update resets what it does not name: embeddable / stats stay on
-    status: { privacyStatus: 'private', publishAt, selfDeclaredMadeForKids: false, embeddable: true, publicStatsViewable: true },
+    status: { privacyStatus: privacy, ...(privacy === 'private' ? { publishAt } : {}), selfDeclaredMadeForKids: false, embeddable: true, publicStatsViewable: true },
   });
 }
 module.exports = { DIR, ready, loginUrl, loginDone, stream, broadcast, status, complete, thumbnail, playlist, addToPlaylist, finish, call };

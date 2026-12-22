@@ -386,7 +386,7 @@ function publishSlot(course) {
   return null;
 }
 const wait = ms => new Promise(r => setTimeout(r, ms));
-async function nightLive(j, test = false) {
+async function nightLive(j, test = false, win = null) {
   REC.cur = j; NIGHT.busy = true; j.ready = false; j.go = false; j.end = null;
   let vid = '';
   try {
@@ -406,7 +406,9 @@ async function nightLive(j, test = false) {
     NIGHT.msg = `${j.title}: YouTube`;
     const s = await YT.stream(), p0 = uploadSheet(j, [], 20, true);
     await obsRequest('SetStreamServiceSettings', { streamServiceType: 'rtmp_custom', streamServiceSettings: { server: s.server, key: s.key, use_auth: false } });
-    vid = j.vid = await YT.broadcast({ title: p0.title, description: p0.description, streamId: s.id });
+    // owner 2026-12-22: the day lives are PUBLIC lives; only the night ones are private (public next morning)
+    const pub = !test && win?.publish === 'now';
+    vid = j.vid = await YT.broadcast({ title: p0.title, description: p0.description, streamId: s.id, privacy: pub ? 'public' : 'private' });
     await YT.thumbnail(vid, png).catch(e => log('thumbnail', e.message));
     await YT.addToPlaylist(await YT.playlist(p0.playlist, NS.playlists), vid).then(saveNS).catch(e => log('playlist', e.message));
     // 3. the page makes the test and its voice, then OBS goes live; the video starts when YouTube says "live"
@@ -434,10 +436,10 @@ async function nightLive(j, test = false) {
     await wait(5000); await YT.complete(vid).catch(e => log('complete', e.message));
     // 4. after the live: chapters (the page counts from its start, the video from YouTube's "live"), public time
     const shift = goAt - live + 8000 - 1500, ch = (j.end.chapters || []).map(c => ({ ...c, t: c.t + shift }));
-    const parts = uploadSheet(j, ch, j.end.n || 20, true), publishAt = test ? null : publishSlot(j.key);
+    const parts = uploadSheet(j, ch, j.end.n || 20, true), publishAt = test ? null : pub ? new Date().toISOString() : publishSlot(j.key);   // a day live is already public
     await wait(60000);
     let done = false;
-    for (let i = 0; i < 10 && !done; i++) { try { await YT.finish(vid, { ...parts, publishAt }); done = true; } catch (e) { log('finish retry', e.message); await wait(60000); } }
+    for (let i = 0; i < 10 && !done; i++) { try { await YT.finish(vid, { ...parts, publishAt, privacy: pub ? 'public' : 'private' }); done = true; } catch (e) { log('finish retry', e.message); await wait(60000); } }
     fs.writeFileSync(path.join(tdir, j.base + '.txt'), '﻿' + uploadSheet(j, ch, j.end.n || 20) + `\r\nYouTube: https://youtu.be/${vid}\r\nPublic: ${publishAt || '(private test)'}\r\n`);
     if (!test) {
       NS.done[j.code] = { vid, at: new Date().toISOString(), publishAt, title: j.title, ok: done };
@@ -478,7 +480,7 @@ async function nightTick() {
   if (!c) { if (NIGHT.active) { NIGHT.active = false; NIGHT.msg = 'window over'; await nightRestore(); } else NIGHT.msg = ws.length ? 'waiting: ' + ws.map(w => w.name + ' ' + w.start).join(', ') : 'off'; return; }
   let j; try { j = nightNext(c.courses); } catch (e) { NIGHT.msg = 'list error: ' + e.message; return; }
   if (!j) { NIGHT.msg = c.name + ': all tests done 🎉'; return; }
-  NIGHT.active = true; await nightLive(j);
+  NIGHT.active = true; await nightLive(j, false, c);
 }
 setInterval(() => nightTick().catch(e => log('night tick', e.message)), 30000);
 

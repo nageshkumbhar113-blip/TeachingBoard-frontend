@@ -256,7 +256,8 @@
     "tet2ms-mr",
     "tet2ss-mr"
    ],
-   "liveMin": 65
+   "liveMin": 65,
+   "publish": "now"
   },
   {
    "name": "afternoon",
@@ -268,7 +269,8 @@
     "tet2ms-mr",
     "tet2ss-mr"
    ],
-   "liveMin": 65
+   "liveMin": 65,
+   "publish": "now"
   }
  ],
  "restMin": 5,
