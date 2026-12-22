@@ -617,7 +617,7 @@ const APP = (() => {
       const tourNotDone = (() => { try { return localStorage.getItem('tour_done_home') !== '1'; } catch { return false; } })();
       if (tourNotDone || document.querySelector('.tour-bubble, .tour-spot')) return;
 
-      const batchName = (profile.assigned_batches || [])[0];
+      const batchName = API.activeBatch(profile);
       if (!batchName) return;
 
       const plans = await API.getBatchPlans().catch(() => []);
@@ -2480,7 +2480,7 @@ const APP = (() => {
   async function _quoteSlides() {
     if (!window.QUOTE_BANK) return null;
     const p = await API.getStudentProfile?.().catch(() => null);
-    const b = (p?.assigned_batches || [])[0] || '';
+    const b = API.activeBatch(p) || '';
     if (!p?.student_code || !window.ENGINE_APP?.owns?.(b)) return null;   // 8वी NMMS etc.: as before
     await QUOTE_BANK.loadStock();
     const en = window.DT_ENGINE?.langOf?.(b) === 'en';
@@ -3055,6 +3055,7 @@ const APP = (() => {
   async function _renderCourse({ keepSubject = false } = {}) {
     const batchName = _homeBatch?.name;
     if (!batchName) return;
+    API.setActiveBatch?.(batchName);   // 📂 the opened course drives the engine (owner 2026-12-22)
     const gen = ++_courseGen;
     const stale = () => gen !== _courseGen;
 

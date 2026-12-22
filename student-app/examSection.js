@@ -36,7 +36,7 @@ const EXAM_SECTION = (() => {
   const groupOf = b => (window.API?.engineGroupOf ? API.engineGroupOf(b) : 'school');
   const isExamBatch = b => !!b && groupOf(b) === 'exam';
   let _prof = null;
-  const profBatch = () => (_prof?.assigned_batches || [])[0] || '';
+  const profBatch = () => API.activeBatch(_prof) || '';
   async function refresh() { _prof = (await window.API?.getStudentProfile?.().catch(() => null)) || null; return _prof; }
   // logged in: the course's group; a new phone: the choice made on the first screen ('' = not chosen yet)
   function current() { const b = profBatch(); return b ? groupOf(b) : (ls.get(SKEY) === 'exam' ? 'exam' : ls.get(SKEY) === 'school' ? 'school' : ''); }

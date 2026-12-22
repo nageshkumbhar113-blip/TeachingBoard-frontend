@@ -171,7 +171,7 @@ const REPORT_ENGINE = (() => {
   // ── the student's own card, from the phone ──
   async function forStudent(kind = 'week', back = 0) {
     const prof = await API.getStudentProfile?.().catch(() => null); if (!prof) return null;
-    const batch = (prof.assigned_batches || [])[0] || '', exam = window.DT_ENGINE?.examOf?.(batch);
+    const batch = API.activeBatch(prof) || '', exam = window.DT_ENGINE?.examOf?.(batch);
     const md = await DB.getSetting('dt_medium', null).catch(() => null), lang = window.DT_ENGINE?.langOf?.(batch, md && md.batch === batch ? md.medium : '') || 'mr', L = lang === 'en' ? 'en' : 'mr';
     const p = period(kind, back), pp = period(kind, back + 1);
     const quizzes = new Map((await DB.getAllQuizzes().catch(() => [])).filter(q => q.source === 'engine' && q.dt).map(q => [q.quiz_id, q]));

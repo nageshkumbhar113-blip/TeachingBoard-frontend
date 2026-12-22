@@ -118,7 +118,7 @@ const DIGITAL_TEACHER = (() => {
   const T = () => X[L] || X.mr;
   // the class's medium (public batch list, cached on the phone)
   async function _lang() {
-    const batch = (D.profile?.assigned_batches || [])[0] || '';
+    const batch = API.activeBatch(D.profile) || '';
     let medium = await DB.getSetting('dt_medium', null).catch(() => null);
     if (!medium || medium.batch !== batch) {
       if (navigator.onLine) {
@@ -147,7 +147,7 @@ const DIGITAL_TEACHER = (() => {
   async function isActive() {
     if (window.GUEST?.isActive?.()) {
       const g = await API.getStudentProfile?.().catch(() => null);
-      return !!window.DT_ENGINE?.examOf?.((g?.assigned_batches || [])[0] || '');
+      return !!window.DT_ENGINE?.examOf?.(API.activeBatch(g) || '');
     }
     if (document.body.classList.contains('teacher-mode') || document.body.classList.contains('parent-mode')) return false;
     const p = await API.getStudentProfile?.().catch(() => null);
@@ -384,7 +384,7 @@ const DIGITAL_TEACHER = (() => {
     say(T().hello(esc(name)));
     _tiles();
     if (!navigator.onLine) { say(T().needNet); return; }
-    const batch = (D.profile?.assigned_batches || [])[0] || '';
+    const batch = API.activeBatch(D.profile) || '';
     const exam = await API.fetchNextExam?.(batch).catch(() => null);
     const date = exam?.date ? String(exam.date).slice(0, 10) : '';
     if (date && Date.parse(date) > Date.now()) {
@@ -405,7 +405,7 @@ const DIGITAL_TEACHER = (() => {
     S.planAsked = true; _save();
     try {
       const all = await API.fetchStudyHierarchy();
-      const batch = (D.profile?.assigned_batches || [])[0];
+      const batch = API.activeBatch(D.profile);
       const b = all.find(x => x.name === batch) || all[0];
       const subjects = (b?.subjects || []).map(s => ({ subjectId: s }));
       if (!subjects.length) throw new Error(T().noSubj);
@@ -424,7 +424,7 @@ const DIGITAL_TEACHER = (() => {
 
   // ── open a task in the existing viewer; remember it for the way back ──
   async function _openTask(t) {
-    const batch = (D.profile?.assigned_batches || [])[0] || '';
+    const batch = API.activeBatch(D.profile) || '';
     S.pending = { kind: 'task', id: t.id, type: t.itemType, refId: t.refId || '', at: Date.now(), label: t.label || '' };
     _save();
     close();

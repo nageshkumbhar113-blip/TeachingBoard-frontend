@@ -231,6 +231,20 @@ const API = (() => {
     return ex ? `sch${ex}-${/semi|सेमी/i.test(n) ? 'semi' : /english/i.test(n) ? 'en' : 'mr'}` : '';
   }
 
+  // ── 📂 the course the student works in (owner 2026-12-22: "एक student 2 किंवा जास्त course घेतले असतील तर"):
+  // the course last opened on the course page; never opened → the first engine course (4थी / 7वी / MAHATET / AISSEE …),
+  // else the first course. The engine, Digital Teacher, Study Plan and reports all follow it, so every course of a
+  // student with two or more courses gets its own Test 1–4 (it used to be only the first assigned course).
+  const ACTIVE_KEY = 'nks_active_course';
+  function activeBatch(profile) {
+    const list = Array.isArray(profile?.assigned_batches) ? profile.assigned_batches.filter(Boolean) : [];
+    if (!list.length) return '';
+    let a = ''; try { a = localStorage.getItem(ACTIVE_KEY) || ''; } catch { /* private mode */ }
+    if (a && list.includes(a)) return a;
+    return list.find(b => engineKeyOf(b)) || list[0];
+  }
+  function setActiveBatch(name) { if (!name) return; try { localStorage.setItem(ACTIVE_KEY, String(name)); } catch { /* private mode */ } }
+
   // ── a clock that never goes back (owner 2026-12-05) ──
   // The free days and a paid plan end on time offline too: every check remembers the latest phone time seen,
   // so turning the phone's date back does not reopen anything. The server's time (login / me) resets it, so a
@@ -3601,7 +3615,7 @@ const API = (() => {
     guestEvent, guestEngineTest, saveGuestContact, claimGuestOffer, fetchGuestRank, saveGuestDeviceToken,
     fetchGuestLeads, fetchGuestFunnel, fetchAdContent, fetchMetaAds, fetchMetaStatus, botToken, crmLeadPin, crmBackfill, crmLeadsAdd, crmAppStudents, crmMtList, crmMtReminded, crmLeadPaid, teamMembers, fetchBotConfig, metaUpload, metaVideos, metaAdsets, metaCreateAd, metaAction, fetchGoogleAds, googleAction, googleTopup, googleTopupDelete, adScripts, adScriptSave, adVoice, adScriptDelete, siteExams, siteSeed, jobsList, jobsUpdate, siteSave, sitePublish,
     adminOfferConfig, adminStopOffer, adminNotifySchedule, adminTeacherDemo, fetchOfferConfig, fetchWeeklyTests, weeklyHistory, weeklyPracticeMe, fetchTeacherPractice, fetchParentPractice, weeklyRegister, weeklyPaper, weeklyKey, weeklySubmit, weeklyResult, adminWeekly, fetchNextExam, fetchExamDates, addExamDate, deleteExamDate,
-    getStudentProfile, clearStudentProfile, safeNow, engineKeyOf, engineExamOf, rememberEngineCourses, engineGroups, engineGroupOf, rememberEngineGroups,
+    getStudentProfile, clearStudentProfile, safeNow, engineKeyOf, engineExamOf, activeBatch, setActiveBatch, rememberEngineCourses, engineGroups, engineGroupOf, rememberEngineGroups,
     getTeacherProfile, clearTeacherProfile,
     getParentProfile, clearParentProfile,
     fetchQuiz, fetchPublishedQuizzes, fetchQuizVersions, fetchQuizzesByIds, fetchQuizById, generateQuizQuestions,

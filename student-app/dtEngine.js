@@ -46,7 +46,7 @@ const DT_ENGINE = (() => {
   }
   let C = null;   // { exam, lang, batch, en }
   async function context(profile) {
-    const batch = (profile?.assigned_batches || [])[0] || '';
+    const batch = API.activeBatch(profile) || '';
     const exam = examOf(batch);
     if (!exam) { C = null; return null; }
     const md = await DB.getSetting('dt_medium', null).catch(() => null);

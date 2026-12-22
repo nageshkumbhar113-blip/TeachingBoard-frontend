@@ -13,13 +13,13 @@ const ENGINE_APP = (() => {
   let _profile = null;
   // the logged-in student's (first) course is an engine course
   function isEngineStudent() {
-    const b = (_profile?.assigned_batches || [])[0] || '';
+    const b = API.activeBatch(_profile) || '';
     return !!b && owns(b);
   }
   let _restoring = false;
   // English medium (owner 2026-12-06: English medium never gets Marathi): the app's own words in English too
   function isEnglish() {
-    const b = (_profile?.assigned_batches || [])[0] || '';
+    const b = API.activeBatch(_profile) || '';
     return !!b && owns(b) && (window.DT_ENGINE?.langOf?.(b) === 'en');
   }
   const t = (mr, en) => (isEnglish() ? String(en).replace(/महा-Test/g, 'Maha-Test') : mr);
@@ -50,7 +50,7 @@ const ENGINE_APP = (() => {
 
   // 🔍 Home search: the course's lessons (names on the phone), every word of the query must match
   async function searchLessons(q) {
-    const batch = (_profile?.assigned_batches || [])[0] || ''; if (!owns(batch)) return [];
+    const batch = API.activeBatch(_profile) || ''; if (!owns(batch)) return [];
     const words = String(q || '').toLowerCase().split(/\s+/).filter(Boolean), out = [];
     for (const s of (await DB.getSubjectsByBatch(batch).catch(() => [])) || []) {
       const subject = s.name || s;

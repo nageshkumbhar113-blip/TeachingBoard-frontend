@@ -29,7 +29,7 @@ const STUDY_PLAN = (() => {
   async function _batchName() {
     if (_batch) return _batch;
     const p = await API.getStudentProfile?.().catch(() => null);
-    _batch = (p?.assigned_batches || [])[0] || '';
+    _batch = API.activeBatch(p) || '';
     return _batch;
   }
 
