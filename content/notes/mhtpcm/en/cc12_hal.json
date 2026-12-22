@@ -273,6 +273,34 @@
        "steps": [
         "Saytzeff: the most substituted alkene is the most stable and forms most easily."
        ]
+      },
+      {
+       "src": "MHT-CET 2025 (19 April, shift 2)",
+       "q": "Which is an allylic halide?",
+       "o": [
+        "1-bromopropene",
+        "2-bromopropene",
+        "3-bromopropene",
+        "4-bromobut-1-ene"
+       ],
+       "k": 2,
+       "steps": [
+        "Allylic: X on the carbon next to C=C — CH₂=CH–CH₂Br."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (19 April, shift 2)",
+       "q": "tert-Butyl bromide heated with silver fluoride mainly gives",
+       "o": [
+        "1-fluoro-2-methylpropane",
+        "2-fluoro-2-methylpropane",
+        "1-fluorobutane",
+        "2-fluorobutane"
+       ],
+       "k": 1,
+       "steps": [
+        "F simply replaces Br on the same carbon (Swarts-type exchange)."
+       ]
       }
      ]
     }

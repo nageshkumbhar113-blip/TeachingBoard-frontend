@@ -211,6 +211,34 @@
   },
   {
    "t": "step",
+   "title": "Previous year questions",
+   "goal": "asked in the real paper — solved by us",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "pyqlist",
+     "items": [
+      {
+       "src": "MHT-CET 2025 (19 April, shift 2)",
+       "q": "The escape velocity from the Earth does NOT depend on",
+       "o": [
+        "the mass of the Earth",
+        "the mass of the body thrown",
+        "the radius of the Earth",
+        "the gravitational constant"
+       ],
+       "k": 1,
+       "steps": [
+        "vₑ = √(2GM/R): no mass of the body in it."
+       ]
+      }
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
    "title": "Solve yourself",
    "goal": "cover the answers and solve",
    "min": 3,
@@ -226,7 +254,7 @@
      ]
     }
    ],
-   "n": 7
+   "n": 8
   },
   {
    "t": "step",
@@ -244,7 +272,7 @@
      ]
     }
    ],
-   "n": 8
+   "n": 9
   },
   {
    "t": "step",
@@ -263,7 +291,7 @@
     }
    ],
    "quick": 1,
-   "n": 9
+   "n": 10
   },
   {
    "t": "trap",

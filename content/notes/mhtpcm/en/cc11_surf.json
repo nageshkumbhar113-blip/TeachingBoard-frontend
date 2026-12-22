@@ -246,6 +246,20 @@
        "steps": [
         "Dialysis purifies; peptisation prepares; soap works by emulsifying; electrophoresis brings particles together (coagulation)."
        ]
+      },
+      {
+       "src": "MHT-CET 2025 (19 April, shift 2)",
+       "q": "Which is an example of sorption (adsorption and absorption together)?",
+       "o": [
+        "charcoal added to methylene blue solution",
+        "chalk dipped in ink",
+        "hydrogen passed over finely divided nickel",
+        "oxygen passed over platinum"
+       ],
+       "k": 1,
+       "steps": [
+        "The chalk surface takes the colour while the solvent soaks inside."
+       ]
       }
      ]
     }

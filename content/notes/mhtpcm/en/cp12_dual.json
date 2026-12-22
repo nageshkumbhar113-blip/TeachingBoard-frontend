@@ -252,6 +252,50 @@
   },
   {
    "t": "step",
+   "title": "Previous year questions",
+   "goal": "asked in the real paper — solved by us",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "pyqlist",
+     "items": [
+      {
+       "src": "MHT-CET 2025 (19 April, shift 2)",
+       "q": "An electron accelerated through V has de Broglie wavelength λ. Accelerated through 9V, its wavelength is",
+       "o": [
+        "λ/9",
+        "λ/3",
+        "λ/2",
+        "3λ"
+       ],
+       "k": 1,
+       "steps": [
+        "λ ∝ 1/√V.",
+        "λ′ = λ/√9 = λ/3."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (19 April, shift 2)",
+       "q": "The fastest photoelectrons have speed 9 × 10⁵ m/s; e/m = 1.8 × 10¹¹ C/kg. The stopping potential is",
+       "o": [
+        "2.00 V",
+        "2.25 V",
+        "2.50 V",
+        "3.00 V"
+       ],
+       "k": 1,
+       "steps": [
+        "eV₀ = ½ m v² ⇒ V₀ = v²/(2 e/m).",
+        "= 8.1 × 10¹¹ / 3.6 × 10¹¹ = 2.25 V."
+       ]
+      }
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
    "title": "Solve yourself",
    "goal": "cover the answers and solve",
    "min": 3,
@@ -268,7 +312,7 @@
      ]
     }
    ],
-   "n": 8
+   "n": 9
   },
   {
    "t": "step",
@@ -286,7 +330,7 @@
      ]
     }
    ],
-   "n": 9
+   "n": 10
   },
   {
    "t": "step",
@@ -305,7 +349,7 @@
     }
    ],
    "quick": 1,
-   "n": 10
+   "n": 11
   },
   {
    "t": "trap",

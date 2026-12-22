@@ -241,6 +241,49 @@
   },
   {
    "t": "step",
+   "title": "Previous year questions",
+   "goal": "asked in the real paper — solved by us",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "pyqlist",
+     "items": [
+      {
+       "src": "MHT-CET 2025 (19 April, shift 2)",
+       "q": "The molecular formula of oleum is",
+       "o": [
+        "H₂S₂O₃",
+        "H₂S₂O₇",
+        "H₂S₂O₅",
+        "H₂S₂O₈"
+       ],
+       "k": 1,
+       "steps": [
+        "Oleum (pyrosulfuric acid) = H₂S₂O₇ (SO₃ dissolved in H₂SO₄)."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (19 April, shift 2)",
+       "q": "Which statement about O₂ and O₃ is correct?",
+       "o": [
+        "both are paramagnetic",
+        "the enthalpy change for O₃ formation from O₂ is positive",
+        "the entropy change for O₃ formation from O₂ is positive",
+        "O₃ is more stable than O₂"
+       ],
+       "k": 1,
+       "steps": [
+        "3O₂ → 2O₃ needs energy (endothermic) — O₃ is less stable.",
+        "Fewer gas molecules form, so entropy falls."
+       ]
+      }
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
    "title": "Solve yourself",
    "goal": "cover the answers and solve",
    "min": 3,
@@ -256,7 +299,7 @@
      ]
     }
    ],
-   "n": 8
+   "n": 9
   },
   {
    "t": "step",
@@ -274,7 +317,7 @@
      ]
     }
    ],
-   "n": 9
+   "n": 10
   },
   {
    "t": "step",
@@ -293,7 +336,7 @@
     }
    ],
    "quick": 1,
-   "n": 10
+   "n": 11
   },
   {
    "t": "trap",

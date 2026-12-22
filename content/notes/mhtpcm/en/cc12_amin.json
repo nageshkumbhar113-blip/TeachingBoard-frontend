@@ -252,6 +252,20 @@
         "Secondary alkylamines are the strongest bases here.",
         "Aniline is the weakest (lone pair in resonance)."
        ]
+      },
+      {
+       "src": "MHT-CET 2025 (19 April, shift 2)",
+       "q": "In Hofmann degradation, the molar mass lost from the amide to the amine is",
+       "o": [
+        "32 g/mol",
+        "14 g/mol",
+        "28 g/mol",
+        "30 g/mol"
+       ],
+       "k": 2,
+       "steps": [
+        "RCONH₂ → RNH₂: one CO (28 g/mol) is lost."
+       ]
       }
      ]
     }

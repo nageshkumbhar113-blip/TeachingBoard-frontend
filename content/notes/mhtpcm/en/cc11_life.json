@@ -213,6 +213,34 @@
   },
   {
    "t": "step",
+   "title": "Previous year questions",
+   "goal": "asked in the real paper — solved by us",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "pyqlist",
+     "items": [
+      {
+       "src": "MHT-CET 2025 (19 April, shift 2)",
+       "q": "The number of C=C bonds in a linolenic acid molecule is",
+       "o": [
+        "zero",
+        "one",
+        "two",
+        "three"
+       ],
+       "k": 3,
+       "steps": [
+        "Linolenic acid is an omega-3 fatty acid with three C=C bonds."
+       ]
+      }
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
    "title": "Solve yourself",
    "goal": "cover the answers and solve",
    "min": 3,
@@ -228,7 +256,7 @@
      ]
     }
    ],
-   "n": 7
+   "n": 8
   },
   {
    "t": "step",
@@ -246,7 +274,7 @@
      ]
     }
    ],
-   "n": 8
+   "n": 9
   },
   {
    "t": "step",
@@ -265,7 +293,7 @@
     }
    ],
    "quick": 1,
-   "n": 9
+   "n": 10
   },
   {
    "t": "trap",

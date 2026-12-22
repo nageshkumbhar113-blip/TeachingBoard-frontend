@@ -263,6 +263,20 @@
        "steps": [
         "Teflon comes from CF₂=CF₂ adding up; the others are condensation (or ring-opening) polymers."
        ]
+      },
+      {
+       "src": "MHT-CET 2025 (19 April, shift 2)",
+       "q": "Which polymer is made by condensation polymerisation?",
+       "o": [
+        "polythene",
+        "nylon 6,6",
+        "polyacrylonitrile",
+        "Teflon"
+       ],
+       "k": 1,
+       "steps": [
+        "Nylon 6,6 forms with loss of water from a diamine and a diacid."
+       ]
       }
      ]
     }

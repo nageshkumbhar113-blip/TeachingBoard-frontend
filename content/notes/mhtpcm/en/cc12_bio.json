@@ -281,6 +281,20 @@
         "Raffinose and stachyose are oligosaccharides that contain galactose units.",
         "Sucrose and maltose have no galactose."
        ]
+      },
+      {
+       "src": "MHT-CET 2025 (19 April, shift 2)",
+       "q": "Which carbohydrate gives, per mole, twice as much glucose as sucrose on hydrolysis?",
+       "o": [
+        "lactose",
+        "raffinose",
+        "stachyose",
+        "maltose"
+       ],
+       "k": 3,
+       "steps": [
+        "Sucrose gives 1 glucose; maltose gives 2."
+       ]
       }
      ]
     }

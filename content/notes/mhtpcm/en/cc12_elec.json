@@ -278,6 +278,36 @@
        "steps": [
         "Λ = 1000κ/C ⇒ κ = ΛC/1000."
        ]
+      },
+      {
+       "src": "MHT-CET 2025 (19 April, shift 2)",
+       "q": "In a cell of a zinc electrode (E° = −0.76 V) and the SHE, the reaction at the positive electrode is",
+       "o": [
+        "Zn → Zn²⁺ + 2e⁻",
+        "Zn²⁺ + 2e⁻ → Zn",
+        "H₂ → 2H⁺ + 2e⁻",
+        "2H⁺ + 2e⁻ → H₂"
+       ],
+       "k": 3,
+       "steps": [
+        "SHE has the higher potential ⇒ it is the cathode (+).",
+        "Reduction there: 2H⁺ + 2e⁻ → H₂."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (19 April, shift 2)",
+       "q": "For Zn | Zn²⁺(1 M) || Ag⁺(1 M) | Ag, if [Zn²⁺] falls to 0.1 M at 298 K, the emf",
+       "o": [
+        "rises by 0.0592 V",
+        "falls by 0.0592 V",
+        "rises by 0.0296 V",
+        "falls by 0.0296 V"
+       ],
+       "k": 2,
+       "steps": [
+        "E = E° − (0.0592/2) log([Zn²⁺]/[Ag⁺]²) = E° − 0.0296 × (−1).",
+        "E rises by 0.0296 V."
+       ]
       }
      ]
     }

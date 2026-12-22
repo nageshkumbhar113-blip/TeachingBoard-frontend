@@ -322,6 +322,35 @@
        "steps": [
         "KNO₃ comes from a strong acid and a strong base."
        ]
+      },
+      {
+       "src": "MHT-CET 2025 (19 April, shift 2)",
+       "q": "A buffer has 0.01 M weak acid and 0.02 M of its salt (pKa = 4.680). Its pH is",
+       "o": [
+        "4.379",
+        "2.379",
+        "4.981",
+        "2.981"
+       ],
+       "k": 2,
+       "steps": [
+        "pH = 4.680 + log 2 = 4.680 + 0.301 = 4.981."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (19 April, shift 2)",
+       "q": "Ba(OH)₂ solution (saturated) has pH 12. Its Ksp is",
+       "o": [
+        "4 × 10⁻⁴",
+        "4 × 10⁻⁶",
+        "5 × 10⁻⁶",
+        "5 × 10⁻⁷"
+       ],
+       "k": 3,
+       "steps": [
+        "[OH⁻] = 10⁻² ⇒ S = 5 × 10⁻³.",
+        "Ksp = 4S³ = 4 × 1.25 × 10⁻⁷ = 5 × 10⁻⁷."
+       ]
       }
      ]
     }

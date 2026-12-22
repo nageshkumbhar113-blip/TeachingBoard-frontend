@@ -357,6 +357,21 @@
         "ω² = ω₀² − 2αθ: (ω₀/3)² = ω₀² − 2α(24) ⇒ 2α = ω₀²/27 per rotation.",
         "Then 0 = ω₀²/9 − 2αθ′ ⇒ θ′ = (ω₀²/9)/(ω₀²/27) = 3."
        ]
+      },
+      {
+       "src": "MHT-CET 2025 (19 April, shift 2)",
+       "q": "A thread can bear 3.7 kg-wt. A 500 g stone on it moves in a vertical circle of radius 4 m (g = 10). The greatest angular speed is",
+       "o": [
+        "16 rad/s",
+        "4 rad/s",
+        "2 rad/s",
+        "8 rad/s"
+       ],
+       "k": 1,
+       "steps": [
+        "Tension is largest at the bottom: T − mg = mω²r.",
+        "37 − 5 = 0.5 × ω² × 4 ⇒ ω = 4 rad/s."
+       ]
       }
      ]
     }

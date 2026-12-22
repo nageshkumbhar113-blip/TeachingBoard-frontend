@@ -212,6 +212,35 @@
   },
   {
    "t": "step",
+   "title": "Previous year questions",
+   "goal": "asked in the real paper — solved by us",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "pyqlist",
+     "items": [
+      {
+       "src": "MHT-CET 2025 (19 April, shift 2)",
+       "q": "A stone is thrown with kinetic energy E at angle θ to the horizontal. At the highest point its kinetic energy is",
+       "o": [
+        "E sin²θ",
+        "E sin θ",
+        "E cos²θ",
+        "E cos θ"
+       ],
+       "k": 2,
+       "steps": [
+        "At the top only the horizontal velocity u cos θ is left.",
+        "KE = ½ m u² cos²θ = E cos²θ."
+       ]
+      }
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
    "title": "Solve yourself",
    "goal": "cover the answers and solve",
    "min": 3,
@@ -227,7 +256,7 @@
      ]
     }
    ],
-   "n": 7
+   "n": 8
   },
   {
    "t": "step",
@@ -244,7 +273,7 @@
      ]
     }
    ],
-   "n": 8
+   "n": 9
   },
   {
    "t": "step",
@@ -263,7 +292,7 @@
     }
    ],
    "quick": 1,
-   "n": 9
+   "n": 10
   },
   {
    "t": "trap",

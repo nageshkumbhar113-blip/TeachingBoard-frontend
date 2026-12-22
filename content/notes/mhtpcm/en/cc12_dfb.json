@@ -269,6 +269,20 @@
         "Unpaired electrons: V³⁺ 2, Cr³⁺ 3, Mn²⁺ 5, Fe²⁺ 4.",
         "Fewest unpaired ⇒ lowest μ: V³⁺."
        ]
+      },
+      {
+       "src": "MHT-CET 2025 (19 April, shift 2)",
+       "q": "Co and Mo belong to the transition series",
+       "o": [
+        "4d and 5d",
+        "5d and 6d",
+        "3d and 4d",
+        "3d and 6d"
+       ],
+       "k": 2,
+       "steps": [
+        "Co is in period 4 (3d); Mo in period 5 (4d)."
+       ]
       }
      ]
     }

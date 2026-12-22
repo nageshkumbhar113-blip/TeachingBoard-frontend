@@ -256,6 +256,34 @@
        "steps": [
         "Semicarbazide (NH₂NHCONH₂) condenses with C=O to form a semicarbazone."
        ]
+      },
+      {
+       "src": "MHT-CET 2025 (19 April, shift 2)",
+       "q": "Benzonitrile + SnCl₂/HCl, then acid hydrolysis, gives",
+       "o": [
+        "benzal chloride",
+        "benzoyl chloride",
+        "benzophenone",
+        "benzaldehyde"
+       ],
+       "k": 3,
+       "steps": [
+        "This is the Stephen reaction: nitrile → aldehyde."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (19 April, shift 2)",
+       "q": "CH₃MgBr + CdCl₂ → A; A + CH₃COCl → B. B is",
+       "o": [
+        "dimethylcadmium",
+        "propanone",
+        "butanone",
+        "propanal"
+       ],
+       "k": 1,
+       "steps": [
+        "A = (CH₃)₂Cd; with an acyl chloride it gives a ketone: CH₃COCH₃."
+       ]
       }
      ]
     }

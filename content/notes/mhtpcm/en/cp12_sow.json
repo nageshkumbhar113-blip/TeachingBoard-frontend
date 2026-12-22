@@ -253,6 +253,80 @@
   },
   {
    "t": "step",
+   "title": "Previous year questions",
+   "goal": "asked in the real paper — solved by us",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "pyqlist",
+     "items": [
+      {
+       "src": "MHT-CET 2025 (19 April, shift 2)",
+       "q": "A tuning fork of 256 Hz will NOT resonate with a fork of",
+       "o": [
+        "256 Hz",
+        "512 Hz",
+        "754 Hz",
+        "768 Hz"
+       ],
+       "k": 2,
+       "steps": [
+        "Resonance needs the same frequency or a whole-number multiple (harmonic).",
+        "754 is not a multiple of 256."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (19 April, shift 2)",
+       "q": "For a pipe closed at one end, the sum of the first three overtones is 3930 Hz. The fundamental frequency is",
+       "o": [
+        "256 Hz",
+        "262 Hz",
+        "320 Hz",
+        "384 Hz"
+       ],
+       "k": 1,
+       "steps": [
+        "Overtones of a closed pipe: 3n, 5n, 7n.",
+        "15n = 3930 ⇒ n = 262 Hz."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (19 April, shift 2)",
+       "q": "A wave of 400 Hz travels at 336 m/s. Two points 60° out of phase are apart by",
+       "o": [
+        "0.12 m",
+        "0.14 m",
+        "0.21 m",
+        "0.28 m"
+       ],
+       "k": 1,
+       "steps": [
+        "λ = 336/400 = 0.84 m.",
+        "60° = λ/6 ⇒ 0.14 m."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (19 April, shift 2)",
+       "q": "Two forks give 6 beats/s. One is in unison with 0.70 m of a sonometer wire, the other with 0.69 m of the same wire. Their frequencies are",
+       "o": [
+        "320, 326 Hz",
+        "414, 420 Hz",
+        "420, 426 Hz",
+        "480, 486 Hz"
+       ],
+       "k": 1,
+       "steps": [
+        "n ∝ 1/L: n₁ × 0.70 = (n₁ + 6) × 0.69.",
+        "0.01 n₁ = 4.14 ⇒ n₁ = 414 Hz, n₂ = 420 Hz."
+       ]
+      }
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
    "title": "Solve yourself",
    "goal": "cover the answers and solve",
    "min": 3,
@@ -269,7 +343,7 @@
      ]
     }
    ],
-   "n": 8
+   "n": 9
   },
   {
    "t": "step",
@@ -288,7 +362,7 @@
      ]
     }
    ],
-   "n": 9
+   "n": 10
   },
   {
    "t": "step",
@@ -311,7 +385,7 @@
     }
    ],
    "quick": 1,
-   "n": 10
+   "n": 11
   },
   {
    "t": "trap",

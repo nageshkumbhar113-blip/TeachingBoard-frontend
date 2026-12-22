@@ -208,6 +208,35 @@
   },
   {
    "t": "step",
+   "title": "Previous year questions",
+   "goal": "asked in the real paper — solved by us",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "pyqlist",
+     "items": [
+      {
+       "src": "MHT-CET 2025 (19 April, shift 2)",
+       "q": "(x − 2y + 1)² + k(x − 2y + 1) = 0 is a pair of lines √5 apart. k equals",
+       "o": [
+        "5",
+        "2",
+        "4",
+        "6"
+       ],
+       "k": 0,
+       "steps": [
+        "The lines are x − 2y + 1 = 0 and x − 2y + 1 + k = 0.",
+        "Distance |k|/√5 = √5 ⇒ k = 5."
+       ]
+      }
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
    "title": "Solve yourself",
    "goal": "cover the answers and solve",
    "min": 3,
@@ -223,7 +252,7 @@
      ]
     }
    ],
-   "n": 7
+   "n": 8
   },
   {
    "t": "step",
@@ -241,7 +270,7 @@
      ]
     }
    ],
-   "n": 8
+   "n": 9
   },
   {
    "t": "step",
@@ -260,7 +289,7 @@
     }
    ],
    "quick": 1,
-   "n": 9
+   "n": 10
   },
   {
    "t": "trap",

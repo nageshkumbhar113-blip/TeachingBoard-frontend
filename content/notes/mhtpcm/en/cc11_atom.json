@@ -267,6 +267,20 @@
         "Longest λ = smallest jump: n = 2 → 1.",
         "1/λ = R(1 − 1/4) = 3R/4 ⇒ λ = 4/(3 × 109677) ≈ 1.216 × 10⁻⁵ cm."
        ]
+      },
+      {
+       "src": "MHT-CET 2025 (19 April, shift 2)",
+       "q": "The wavenumber for the hydrogen transition n = 5 → n = 2 is (R = 109677 cm⁻¹)",
+       "o": [
+        "23032 cm⁻¹",
+        "46064 cm⁻¹",
+        "69096 cm⁻¹",
+        "92128 cm⁻¹"
+       ],
+       "k": 0,
+       "steps": [
+        "ν̄ = R(1/4 − 1/25) = 109677 × 21/100 ≈ 23032 cm⁻¹."
+       ]
       }
      ]
     }

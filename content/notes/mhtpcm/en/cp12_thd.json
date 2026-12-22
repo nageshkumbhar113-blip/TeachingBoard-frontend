@@ -260,6 +260,35 @@
   },
   {
    "t": "step",
+   "title": "Previous year questions",
+   "goal": "asked in the real paper — solved by us",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "pyqlist",
+     "items": [
+      {
+       "src": "MHT-CET 2025 (19 April, shift 2)",
+       "q": "A monatomic ideal gas is heated at constant pressure. The ratio of heat used to raise internal energy to heat used for external work is",
+       "o": [
+        "5 : 3",
+        "2 : 3",
+        "3 : 2",
+        "2 : 5"
+       ],
+       "k": 2,
+       "steps": [
+        "ΔU : W = nCvΔT : nRΔT = (3/2)R : R.",
+        "= 3 : 2."
+       ]
+      }
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
    "title": "Solve yourself",
    "goal": "cover the answers and solve",
    "min": 3,
@@ -276,7 +305,7 @@
      ]
     }
    ],
-   "n": 8
+   "n": 9
   },
   {
    "t": "step",
@@ -295,7 +324,7 @@
      ]
     }
    ],
-   "n": 9
+   "n": 10
   },
   {
    "t": "step",
@@ -318,7 +347,7 @@
     }
    ],
    "quick": 1,
-   "n": 10
+   "n": 11
   },
   {
    "t": "trap",

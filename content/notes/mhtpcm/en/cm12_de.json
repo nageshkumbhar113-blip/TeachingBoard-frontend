@@ -230,6 +230,20 @@
         "dP/dt = (x/100)P ⇒ P = P₀e^(xt/100).",
         "e^(x/10) = 2 ⇒ x = 10 × 0.6931 = 6.93%."
        ]
+      },
+      {
+       "src": "MHT-CET 2025 (19 April, shift 2)",
+       "q": "The differential equation of all straight lines through (1, −1) is",
+       "o": [
+        "y = (x − 1) dy/dx − 1",
+        "x = (x − 1) dy/dx + 1",
+        "y = (x − 1) dy/dx",
+        "y = 2(x − 1) dy/dx"
+       ],
+       "k": 0,
+       "steps": [
+        "y + 1 = m(x − 1) with m = dy/dx."
+       ]
       }
      ]
     }

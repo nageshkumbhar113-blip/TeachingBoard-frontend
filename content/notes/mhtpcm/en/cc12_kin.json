@@ -317,6 +317,20 @@
        "steps": [
         "t½ = 0.693/k does not depend on concentration."
        ]
+      },
+      {
+       "src": "MHT-CET 2025 (19 April, shift 2)",
+       "q": "C₂H₅I(g) → C₂H₄(g) + HI(g) has rate = k[C₂H₅I]. Its order and molecularity are",
+       "o": [
+        "both 1",
+        "order 1, molecularity 2",
+        "order 2, molecularity 1",
+        "both 2"
+       ],
+       "k": 0,
+       "steps": [
+        "One molecule breaks up in one step; the rate law is first order."
+       ]
       }
      ]
     }

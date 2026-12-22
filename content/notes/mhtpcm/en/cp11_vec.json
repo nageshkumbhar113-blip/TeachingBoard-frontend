@@ -237,6 +237,21 @@
         "τ = (xFy − yFx) k̂ = (4 × (−10) − (−3) × 5) k̂.",
         "= (−40 + 15) k̂ = −25k̂ N m."
        ]
+      },
+      {
+       "src": "MHT-CET 2025 (19 April, shift 2)",
+       "q": "The resultant of A and B is C. If B is doubled, the new resultant is perpendicular to A. Then |C| equals",
+       "o": [
+        "4B",
+        "3B",
+        "B",
+        "2B"
+       ],
+       "k": 2,
+       "steps": [
+        "(A + 2B) · A = 0 ⇒ A² + 2A · B = 0.",
+        "C² = A² + B² + 2A · B = B² ⇒ C = B."
+       ]
       }
      ]
     }

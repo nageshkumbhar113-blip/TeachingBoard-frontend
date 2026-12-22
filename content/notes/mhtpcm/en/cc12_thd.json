@@ -285,6 +285,35 @@
         "W = −Δn(g)RT; it is zero when Δn(g) = 0.",
         "2 mol gas → 2 mol gas in the first reaction."
        ]
+      },
+      {
+       "src": "MHT-CET 2025 (19 April, shift 2)",
+       "q": "13 g of benzene (M = 78) vaporises on taking 5.1 kJ. ΔvapH is",
+       "o": [
+        "43.5 kJ/mol",
+        "35.3 kJ/mol",
+        "30.6 kJ/mol",
+        "40.7 kJ/mol"
+       ],
+       "k": 2,
+       "steps": [
+        "13 g = 1/6 mol.",
+        "5.1 × 6 = 30.6 kJ/mol."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (19 April, shift 2)",
+       "q": "2H₂ + O₂ → 2H₂O(l) gives 525 kJ to the surroundings at 300 K (constant P). ΔS(surroundings) is",
+       "o": [
+        "1700 J/K",
+        "1750 J/K",
+        "1800 J/K",
+        "1650 J/K"
+       ],
+       "k": 1,
+       "steps": [
+        "ΔS(surr) = q(surr)/T = 525000/300 = 1750 J/K."
+       ]
       }
      ]
     }

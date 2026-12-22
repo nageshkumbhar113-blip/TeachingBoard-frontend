@@ -227,6 +227,21 @@
        "steps": [
         "1 mol = 22.4 dm³ at STP ⇒ 0.5 mol = 11.2 dm³."
        ]
+      },
+      {
+       "src": "MHT-CET 2025 (19 April, shift 2)",
+       "q": "The mass of KClO₃ (M = 122.5) needed to give 5.6 dm³ of O₂ at STP is",
+       "o": [
+        "12.25 g",
+        "15.32 g",
+        "20.40 g",
+        "49.00 g"
+       ],
+       "k": 2,
+       "steps": [
+        "2KClO₃ → 2KCl + 3O₂; 5.6 dm³ = 0.25 mol O₂.",
+        "KClO₃ = 0.25 × 2/3 = 1/6 mol ⇒ 20.4 g."
+       ]
       }
      ]
     }

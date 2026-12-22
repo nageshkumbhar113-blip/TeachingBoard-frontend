@@ -342,6 +342,36 @@
         "Cp − Cv = R ⇒ R/Cv = γ − 1.",
         "= 9/7 − 1 = 2/7 ≈ 0.28."
        ]
+      },
+      {
+       "src": "MHT-CET 2025 (19 April, shift 2)",
+       "q": "The rms speed of hydrogen is 4 times that of oxygen at 47 °C. The temperature of hydrogen is (M: H₂ 2, O₂ 32)",
+       "o": [
+        "23 °C",
+        "47 °C",
+        "80 °C",
+        "114 °C"
+       ],
+       "k": 1,
+       "steps": [
+        "vrms ∝ √(T/M): 16 = (T_H/2)/(320/32).",
+        "T_H = 320 K = 47 °C."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (19 April, shift 2)",
+       "q": "A plate has absorption coefficient 0.77 and reflection coefficient 0.17. Of 250 kcal falling on it, the heat transmitted is",
+       "o": [
+        "7 kcal",
+        "12 kcal",
+        "15 kcal",
+        "22 kcal"
+       ],
+       "k": 2,
+       "steps": [
+        "a + r + t = 1 ⇒ t = 0.06.",
+        "0.06 × 250 = 15 kcal."
+       ]
       }
      ]
     }

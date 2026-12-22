@@ -260,6 +260,35 @@
        "steps": [
         "Pyrogallol has three –OH groups side by side: 1, 2, 3."
        ]
+      },
+      {
+       "src": "MHT-CET 2025 (19 April, shift 2)",
+       "q": "Which is NOT a dihydric phenol?",
+       "o": [
+        "catechol",
+        "phloroglucinol",
+        "resorcinol",
+        "hydroquinone"
+       ],
+       "k": 1,
+       "steps": [
+        "Phloroglucinol has three –OH groups (trihydric)."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (19 April, shift 2)",
+       "q": "Chlorobenzene → (NaOH, 623 K, 150 atm; then H₃O⁺) → A → (bromine water) → B. B is",
+       "o": [
+        "phenol",
+        "o-bromophenol",
+        "p-bromophenol",
+        "2,4,6-tribromophenol"
+       ],
+       "k": 3,
+       "steps": [
+        "A is phenol.",
+        "Phenol + bromine water → 2,4,6-tribromophenol."
+       ]
       }
      ]
     }

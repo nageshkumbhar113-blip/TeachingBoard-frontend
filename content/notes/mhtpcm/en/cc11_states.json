@@ -210,6 +210,34 @@
   },
   {
    "t": "step",
+   "title": "Previous year questions",
+   "goal": "asked in the real paper — solved by us",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "pyqlist",
+     "items": [
+      {
+       "src": "MHT-CET 2025 (19 April, shift 2)",
+       "q": "Gay-Lussac's law says that for a fixed mass of gas",
+       "o": [
+        "V/T is constant at constant P",
+        "P/d is constant at constant T",
+        "P/T is constant at constant V",
+        "PV is constant at constant T"
+       ],
+       "k": 2,
+       "steps": [
+        "At constant volume, pressure ∝ kelvin temperature."
+       ]
+      }
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
    "title": "Solve yourself",
    "goal": "cover the answers and solve",
    "min": 3,
@@ -225,7 +253,7 @@
      ]
     }
    ],
-   "n": 7
+   "n": 8
   },
   {
    "t": "step",
@@ -243,7 +271,7 @@
      ]
     }
    ],
-   "n": 8
+   "n": 9
   },
   {
    "t": "step",
@@ -262,7 +290,7 @@
     }
    ],
    "quick": 1,
-   "n": 9
+   "n": 10
   },
   {
    "t": "trap",

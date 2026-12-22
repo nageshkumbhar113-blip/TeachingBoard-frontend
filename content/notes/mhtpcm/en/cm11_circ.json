@@ -204,6 +204,36 @@
   },
   {
    "t": "step",
+   "title": "Previous year questions",
+   "goal": "asked in the real paper — solved by us",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "pyqlist",
+     "items": [
+      {
+       "src": "MHT-CET 2025 (19 April, shift 2)",
+       "q": "The tangent to x² = y − 6 at (1, 7) touches the circle x² + y² + 16x + 12y + C = 0. C equals",
+       "o": [
+        "85",
+        "95",
+        "185",
+        "195"
+       ],
+       "k": 1,
+       "steps": [
+        "Slope 2x = 2 ⇒ tangent y = 2x + 5.",
+        "Centre (−8, −6): distance |−16 + 6 + 5|/√5 = √5 = radius.",
+        "100 − C = 5 ⇒ C = 95."
+       ]
+      }
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
    "title": "Solve yourself",
    "goal": "cover the answers and solve",
    "min": 3,
@@ -219,7 +249,7 @@
      ]
     }
    ],
-   "n": 7
+   "n": 8
   },
   {
    "t": "step",
@@ -237,7 +267,7 @@
      ]
     }
    ],
-   "n": 8
+   "n": 9
   },
   {
    "t": "step",
@@ -256,7 +286,7 @@
     }
    ],
    "quick": 1,
-   "n": 9
+   "n": 10
   },
   {
    "t": "trap",

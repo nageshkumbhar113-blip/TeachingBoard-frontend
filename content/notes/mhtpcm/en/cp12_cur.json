@@ -304,6 +304,21 @@
         "G = 80 mV / 16 mA = 5 Ω.",
         "R = V/Ig − G = 160/0.016 − 5 = 9995 Ω, in series."
        ]
+      },
+      {
+       "src": "MHT-CET 2025 (19 April, shift 2)",
+       "q": "In a potentiometer, a cell shunted by 5 Ω balances at 250 cm and shunted by 20 Ω at 400 cm. Its internal resistance is",
+       "o": [
+        "3 Ω",
+        "4 Ω",
+        "5 Ω",
+        "6 Ω"
+       ],
+       "k": 2,
+       "steps": [
+        "V = ER/(R + r) ∝ balancing length.",
+        "[5/(5 + r)] ÷ [20/(20 + r)] = 250/400 ⇒ r = 5 Ω."
+       ]
       }
      ]
     }

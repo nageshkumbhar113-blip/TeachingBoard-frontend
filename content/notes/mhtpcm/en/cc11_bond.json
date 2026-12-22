@@ -272,6 +272,21 @@
         "A small cation polarises a large anion most.",
         "Li⁺ is the smallest cation and I⁻ the largest anion ⇒ LiI."
        ]
+      },
+      {
+       "src": "MHT-CET 2025 (19 April, shift 2)",
+       "q": "Which molecule has the regular geometry expected for its number of bonds?",
+       "o": [
+        "SiCl₄",
+        "SF₄",
+        "BrF₅",
+        "XeF₄"
+       ],
+       "k": 0,
+       "steps": [
+        "SiCl₄ has no lone pair on Si — a regular tetrahedron.",
+        "The others have lone pairs that distort the shape."
+       ]
       }
      ]
     }

@@ -303,6 +303,20 @@
         "IC is a little less than IE ⇒ α < 1.",
         "IC is much larger than IB ⇒ β > 1 (β = α/(1 − α))."
        ]
+      },
+      {
+       "src": "MHT-CET 2025 (19 April, shift 2)",
+       "q": "A transistor amplifier has a.c. current gain 64, load 5400 Ω and input resistance 540 Ω. The voltage gain is",
+       "o": [
+        "540",
+        "600",
+        "640",
+        "6400"
+       ],
+       "k": 2,
+       "steps": [
+        "Av = β × RL/Rin = 64 × 10 = 640."
+       ]
       }
      ]
     }

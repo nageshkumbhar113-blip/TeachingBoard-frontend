@@ -287,6 +287,34 @@
        "steps": [
         "Benzene and toluene have very similar molecules and attractions."
        ]
+      },
+      {
+       "src": "MHT-CET 2025 (19 April, shift 2)",
+       "q": "A 0.12 m solution boils at 319.8 K; the solvent boils at 319.5 K. Kb is",
+       "o": [
+        "2.0",
+        "3.0",
+        "2.5",
+        "3.5"
+       ],
+       "k": 2,
+       "steps": [
+        "Kb = ΔTb/m = 0.3/0.12 = 2.5 K kg mol⁻¹."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (19 April, shift 2)",
+       "q": "A non-electrolyte solution has osmotic pressure 12 atm at 300 K (R = 0.0821). Its concentration is",
+       "o": [
+        "0.371 M",
+        "0.615 M",
+        "0.487 M",
+        "0.726 M"
+       ],
+       "k": 2,
+       "steps": [
+        "C = π/RT = 12/(0.0821 × 300) ≈ 0.487 M."
+       ]
       }
      ]
     }
