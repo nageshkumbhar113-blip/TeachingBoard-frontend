@@ -1,0 +1,276 @@
+{
+ "id": "cc11_states",
+ "lesson": "States of Matter: Gases and Liquids (Std XI)",
+ "title": "States of Matter: Gases and Liquids (Std XI)",
+ "sub": "gas laws, ideal gas equation, Dalton's law, kinetic theory, real gases, liquids",
+ "read_min": 20,
+ "paper_q": "",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Gas laws and partial pressures",
+     "form": "",
+     "keys": [
+      "cc_x_gas"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "States of Matter: Gases and Liquids (Std XI)",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Intermolecular forces"
+      },
+      {
+       "h": "Boyle's, Charles' and Avogadro's laws"
+      },
+      {
+       "h": "Ideal gas equation PV = nRT"
+      },
+      {
+       "h": "Dalton's law of partial pressures"
+      },
+      {
+       "h": "Kinetic theory; real gases and van der Waals equation"
+      },
+      {
+       "h": "Liquids: vapour pressure, surface tension, viscosity"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**Boyle**: PV = constant (T, n fixed).",
+      "**Charles**: V/T = constant (P, n fixed; T in kelvin).",
+      "**Avogadro**: equal volumes of gases at the same T and P have equal numbers of molecules.",
+      "**Ideal gas equation** PV = nRT; R = 0.0821 L atm K⁻¹ mol⁻¹ = 8.314 J K⁻¹ mol⁻¹.",
+      "**Dalton**: total pressure = sum of partial pressures; pA = xA × P.",
+      "Real gases behave ideally at high temperature and low pressure."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Boyle's law graph",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 240 160\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"30\" y1=\"140\" x2=\"230\" y2=\"140\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"30\" y1=\"140\" x2=\"30\" y2=\"10\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"222\" y=\"155\" fill=\"#222\">V</text><text x=\"8\" y=\"18\" fill=\"#222\">P</text><path d=\"M45 20 Q70 120 220 128\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"120\" y=\"70\" fill=\"#222\">PV = constant</text></svg>",
+       "say": "At constant temperature, as the volume grows the pressure falls along a curve."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Boyle's law graph",
+     "items": [
+      "Combined: P₁V₁/T₁ = P₂V₂/T₂.",
+      "Density of a gas d = PM/(RT)."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Formula sheet",
+   "goal": "every formula of the lesson with its symbols",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulas",
+     "head": [
+      "Quantity",
+      "Formula",
+      "Symbols / unit"
+     ],
+     "rows": [
+      [
+       "Ideal gas",
+       "PV = nRT",
+       ""
+      ],
+      [
+       "Combined",
+       "P₁V₁/T₁ = P₂V₂/T₂",
+       ""
+      ],
+      [
+       "Dalton",
+       "pA = xA P",
+       "atm"
+      ],
+      [
+       "Gas density",
+       "d = PM/RT",
+       "g L⁻¹"
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "New volume / pressure",
+       "one variable changes",
+       "combined gas law"
+      ],
+      [
+       "Pressure from moles",
+       "n, V, T",
+       "PV = nRT"
+      ],
+      [
+       "Partial pressure",
+       "moles of each gas",
+       "mole fraction × total"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "6 L at 1 atm compressed to 2 atm (T fixed). V?",
+       "3 L."
+      ],
+      [
+       "1 mol at 273 K in 22.4 L. P?",
+       "1 atm."
+      ],
+      [
+       "2 mol N₂ + 2 mol O₂ at 4 atm. pN₂?",
+       "2 atm."
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4 questions — answers in brackets",
+     "items": [
+      "Charles' law needs T in? [kelvin]",
+      "R in L atm units? [0.0821]",
+      "Real gases behave ideally at? [high T, low P]",
+      "Avogadro's law links V with? [number of moles]"
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Last look",
+     "items": [
+      "PV = nRT.",
+      "P₁V₁/T₁ = P₂V₂/T₂.",
+      "pA = xA P."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "R",
+       "L and atm → 0.0821; SI → 8.314."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 9
+  },
+  {
+   "t": "trap",
+   "title": "Traps — where students lose marks",
+   "items": [
+    "Using °C in gas laws.",
+    "Using the wrong R for the units."
+   ]
+  }
+ ]
+}

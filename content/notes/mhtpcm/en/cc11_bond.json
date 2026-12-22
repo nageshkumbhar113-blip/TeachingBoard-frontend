@@ -1,0 +1,317 @@
+{
+ "id": "cc11_bond",
+ "lesson": "Chemical Bonding (Std XI)",
+ "title": "Chemical Bonding (Std XI)",
+ "sub": "ionic and covalent bonds, VSEPR, hybridisation, molecular orbitals, hydrogen bonding",
+ "read_min": 20,
+ "paper_q": "",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Hybridisation, shapes, bond angles, bond order",
+     "form": "",
+     "keys": [
+      "cc_x_bond"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Chemical Bonding (Std XI)",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Octet rule; ionic and covalent bonds"
+      },
+      {
+       "h": "Lewis structures; formal charge"
+      },
+      {
+       "h": "VSEPR theory and shapes"
+      },
+      {
+       "h": "Hybridisation: sp, sp², sp³, sp³d, sp³d²"
+      },
+      {
+       "h": "Molecular orbital theory; bond order; magnetism"
+      },
+      {
+       "h": "Hydrogen bonding"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**VSEPR**: electron pairs around the central atom keep as far apart as possible; lone pairs repel more.",
+      "**Hybridisation**: mixing of orbitals; number of hybrid orbitals = σ bonds + lone pairs.",
+      "**Bond order** = ½ (bonding − antibonding electrons).",
+      "Higher bond order → shorter, stronger bond.",
+      "O₂ is paramagnetic (two unpaired electrons in π*).",
+      "**Hydrogen bond**: H between two small electronegative atoms (F, O, N)."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Shapes",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 300 110\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><circle cx=\"40\" cy=\"55\" r=\"8\" fill=\"#f5b041\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"10\" y1=\"55\" x2=\"32\" y2=\"55\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"48\" y1=\"55\" x2=\"70\" y2=\"55\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"15\" y=\"95\" fill=\"#222\">sp 180°</text><circle cx=\"150\" cy=\"60\" r=\"8\" fill=\"#f5b041\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"150\" y1=\"52\" x2=\"150\" y2=\"22\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"143\" y1=\"64\" x2=\"118\" y2=\"80\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"157\" y1=\"64\" x2=\"182\" y2=\"80\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"115\" y=\"105\" fill=\"#222\">sp² 120°</text><circle cx=\"255\" cy=\"60\" r=\"8\" fill=\"#f5b041\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"255\" y1=\"52\" x2=\"255\" y2=\"20\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"248\" y1=\"65\" x2=\"225\" y2=\"90\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"262\" y1=\"65\" x2=\"285\" y2=\"90\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"255\" y1=\"68\" x2=\"258\" y2=\"98\" stroke=\"#222\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"225\" y=\"108\" fill=\"#222\">sp³ 109.5°</text></svg>",
+       "say": "Two pairs make a straight line, three a flat triangle, four a tetrahedron."
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Shapes and angles",
+     "head": [
+      "Molecule",
+      "Hybridisation",
+      "Shape",
+      "Angle"
+     ],
+     "rows": [
+      [
+       "BeCl₂",
+       "sp",
+       "linear",
+       "180°"
+      ],
+      [
+       "BF₃",
+       "sp²",
+       "trigonal planar",
+       "120°"
+      ],
+      [
+       "CH₄",
+       "sp³",
+       "tetrahedral",
+       "109.5°"
+      ],
+      [
+       "NH₃",
+       "sp³",
+       "trigonal pyramidal",
+       "107°"
+      ],
+      [
+       "H₂O",
+       "sp³",
+       "bent",
+       "104.5°"
+      ],
+      [
+       "PCl₅",
+       "sp³d",
+       "trigonal bipyramidal",
+       "90°, 120°"
+      ],
+      [
+       "SF₆",
+       "sp³d²",
+       "octahedral",
+       "90°"
+      ]
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Formula sheet",
+   "goal": "every formula of the lesson with its symbols",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulas",
+     "head": [
+      "Quantity",
+      "Formula",
+      "Symbols / unit"
+     ],
+     "rows": [
+      [
+       "Bond order",
+       "½(Nb − Na)",
+       ""
+      ],
+      [
+       "Hybrid orbitals",
+       "σ bonds + lone pairs",
+       ""
+      ],
+      [
+       "Formal charge",
+       "V − L − ½B",
+       ""
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Hybridisation / shape",
+       "molecule given",
+       "count σ + lone pairs"
+      ],
+      [
+       "Bond angle order",
+       "CH₄, NH₃, H₂O",
+       "109.5 > 107 > 104.5"
+      ],
+      [
+       "Bond order / magnetism",
+       "O₂, N₂, ions",
+       "MO filling"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "Shape of NH₃?",
+       "trigonal pyramidal (one lone pair)."
+      ],
+      [
+       "Bond order of N₂?",
+       "3."
+      ],
+      [
+       "Hybridisation in SF₆?",
+       "sp³d²."
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4 questions — answers in brackets",
+     "items": [
+      "Bond order of O₂? [2]",
+      "Is N₂ paramagnetic? [no]",
+      "Angle in BF₃? [120°]",
+      "Why is water's angle 104.5°? [two lone pairs]"
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Last look",
+     "items": [
+      "2 sp, 3 sp², 4 sp³, 5 sp³d, 6 sp³d².",
+      "Lone pairs shrink angles.",
+      "Bond order ½(Nb − Na); O₂ paramagnetic."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Angles",
+       "CH₄ 109.5 > NH₃ 107 > H₂O 104.5."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 9
+  },
+  {
+   "t": "trap",
+   "title": "Traps — where students lose marks",
+   "items": [
+    "Ignoring lone pairs while counting.",
+    "Calling O₂ diamagnetic."
+   ]
+  }
+ ]
+}

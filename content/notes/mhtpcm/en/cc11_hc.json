@@ -1,0 +1,276 @@
+{
+ "id": "cc11_hc",
+ "lesson": "Hydrocarbons (Std XI)",
+ "title": "Hydrocarbons (Std XI)",
+ "sub": "alkanes, alkenes, alkynes, aromatic hydrocarbons: preparation, reactions, rules",
+ "read_min": 20,
+ "paper_q": "",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Addition rules, ozonolysis, aromaticity, conformations",
+     "form": "",
+     "keys": [
+      "cc_x_hc"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Hydrocarbons (Std XI)",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Alkanes: preparation (Wurtz, Kolbe electrolysis), conformations"
+      },
+      {
+       "h": "Alkenes: addition, Markovnikov and peroxide effect, ozonolysis"
+      },
+      {
+       "h": "Alkynes: acidity of terminal H, addition"
+      },
+      {
+       "h": "Benzene: structure, aromaticity (Huckel)"
+      },
+      {
+       "h": "Electrophilic substitution of benzene"
+      },
+      {
+       "h": "Directive influence of groups"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**Markovnikov**: in HX addition, H goes to the carbon that already has more H atoms.",
+      "**Peroxide effect** (anti-Markovnikov): only with HBr.",
+      "**Ozonolysis**: O₃ then Zn/H₂O cuts C=C into two C=O.",
+      "**Staggered** ethane is more stable than **eclipsed**.",
+      "**Huckel rule**: planar, cyclic, conjugated with (4n + 2) π electrons → aromatic.",
+      "Benzene prefers electrophilic substitution (nitration, halogenation, Friedel–Crafts)."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Addition to propene",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 300 100\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><text x=\"10\" y=\"40\" fill=\"#222\">CH₃–CH=CH₂ + HBr</text><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"150\" y1=\"36\" x2=\"190\" y2=\"36\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"195\" y=\"40\" fill=\"#222\">CH₃–CHBr–CH₃</text><text x=\"10\" y=\"80\" fill=\"#222\">with peroxide</text><line x1=\"150\" y1=\"76\" x2=\"190\" y2=\"76\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"195\" y=\"80\" fill=\"#222\">CH₃–CH₂–CH₂Br</text></svg>",
+       "say": "Without peroxide the bromine goes to the middle carbon; with peroxide it goes to the end carbon."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Addition to propene",
+     "items": [
+      "–OH, –NH₂, –CH₃ direct to ortho/para; –NO₂, –COOH, –CHO direct to meta."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Formula sheet",
+   "goal": "every formula of the lesson with its symbols",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulas",
+     "head": [
+      "Quantity",
+      "Formula",
+      "Symbols / unit"
+     ],
+     "rows": [
+      [
+       "Combustion",
+       "hydrocarbon + O₂ → CO₂ + H₂O",
+       ""
+      ],
+      [
+       "Huckel",
+       "(4n + 2) π electrons",
+       ""
+      ],
+      [
+       "Ozonolysis",
+       "R–CH=CH–R → 2 R–CHO",
+       ""
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Product of HX addition",
+       "propene + HBr ± peroxide",
+       "Markovnikov / anti"
+      ],
+      [
+       "Ozonolysis products",
+       "alkene given",
+       "cut and add =O"
+      ],
+      [
+       "Aromatic or not",
+       "ring, π electrons",
+       "Huckel"
+      ],
+      [
+       "Directing group",
+       "substituted benzene",
+       "o/p or m"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "Ozonolysis of propene?",
+       "ethanal + methanal."
+      ],
+      [
+       "Is cyclooctatetraene (8 π) aromatic?",
+       "no (4n)."
+      ],
+      [
+       "Nitration of toluene gives?",
+       "o- and p-nitrotoluene."
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4 questions — answers in brackets",
+     "items": [
+      "More stable ethane conformation? [staggered]",
+      "Peroxide effect works with? [HBr only]",
+      "π electrons in benzene? [6]",
+      "Group that directs meta? [–NO₂]"
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Last look",
+     "items": [
+      "Markovnikov; peroxide effect only HBr.",
+      "Ozonolysis cuts C=C.",
+      "Huckel 4n + 2.",
+      "o/p: –OH, –CH₃; m: –NO₂, –COOH."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Ozonolysis",
+       "draw the alkene, break the double bond, put O on both ends."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 9
+  },
+  {
+   "t": "trap",
+   "title": "Traps — where students lose marks",
+   "items": [
+    "Using the peroxide effect with HCl.",
+    "Calling 4n π systems aromatic."
+   ]
+  }
+ ]
+}

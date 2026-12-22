@@ -1,0 +1,289 @@
+{
+ "id": "cc11_s",
+ "lesson": "Elements of Group 1 and 2 (Std XI)",
+ "title": "Elements of Group 1 and 2 (Std XI)",
+ "sub": "alkali and alkaline earth metals: trends, reactions, diagonal relationship, important compounds",
+ "read_min": 20,
+ "paper_q": "",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Trends, compounds, diagonal relationship",
+     "form": "",
+     "keys": [
+      "cc_x_sblock"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Elements of Group 1 and 2 (Std XI)",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Electronic configuration ns¹ and ns²"
+      },
+      {
+       "h": "Trends: size, ionisation enthalpy, reducing power"
+      },
+      {
+       "h": "Reactions with water, oxygen, hydrogen; solutions in liquid ammonia"
+      },
+      {
+       "h": "Diagonal relationship: Li–Mg, Be–Al"
+      },
+      {
+       "h": "Sodium carbonate (Solvay), sodium bicarbonate"
+      },
+      {
+       "h": "Calcium compounds; biological importance of Na, K, Mg, Ca"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "Group 1 metals lose one electron easily — strong reducing agents.",
+      "Down a group: size increases, ionisation enthalpy decreases.",
+      "Alkali metals in liquid ammonia give blue solutions (solvated electrons).",
+      "**Diagonal relationship**: Li resembles Mg; Be resembles Al (similar size / charge ratio).",
+      "**Solvay process**: makes Na₂CO₃ from brine, NH₃ and CO₂.",
+      "Quicklime CaO; slaked lime Ca(OH)₂."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Important compounds",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Compounds",
+     "head": [
+      "Compound",
+      "Common name",
+      "Note"
+     ],
+     "rows": [
+      [
+       "Na₂CO₃·10H₂O",
+       "washing soda",
+       "Solvay process"
+      ],
+      [
+       "NaHCO₃",
+       "baking soda",
+       "heat → Na₂CO₃ + H₂O + CO₂"
+      ],
+      [
+       "CaO",
+       "quicklime",
+       "from heating limestone"
+      ],
+      [
+       "Ca(OH)₂",
+       "slaked lime",
+       "lime water"
+      ],
+      [
+       "NaOH",
+       "caustic soda",
+       "electrolysis of brine"
+      ]
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Formula sheet",
+   "goal": "every formula of the lesson with its symbols",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulas",
+     "head": [
+      "Quantity",
+      "Formula",
+      "Symbols / unit"
+     ],
+     "rows": [
+      [
+       "Bicarbonate on heating",
+       "2NaHCO₃ → Na₂CO₃ + H₂O + CO₂",
+       ""
+      ],
+      [
+       "Quicklime",
+       "CaCO₃ → CaO + CO₂",
+       ""
+      ],
+      [
+       "Slaking",
+       "CaO + H₂O → Ca(OH)₂",
+       ""
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Trend down the group",
+       "size, ionisation enthalpy",
+       "size up, IE down"
+      ],
+      [
+       "Diagonal pair",
+       "Li with ?",
+       "Mg (Be with Al)"
+      ],
+      [
+       "Name / formula of a compound",
+       "washing soda, slaked lime",
+       "table"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "Diagonal partner of Be?",
+       "Al."
+      ],
+      [
+       "Product of heating NaHCO₃?",
+       "Na₂CO₃ + H₂O + CO₂."
+      ],
+      [
+       "Formula of slaked lime?",
+       "Ca(OH)₂."
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4 questions — answers in brackets",
+     "items": [
+      "Process for washing soda? [Solvay]",
+      "Colour of alkali metal in liquid NH₃? [blue]",
+      "Ionisation enthalpy down group 1? [decreases]",
+      "Be oxide nature? [amphoteric]"
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Last look",
+     "items": [
+      "Down group: bigger, easier to ionise.",
+      "Li–Mg, Be–Al.",
+      "Solvay for Na₂CO₃."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Diagonal",
+       "one period down, one group right."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 9
+  },
+  {
+   "t": "trap",
+   "title": "Traps — where students lose marks",
+   "items": [
+    "Pairing Li with Na as diagonal.",
+    "Mixing quicklime and slaked lime."
+   ]
+  }
+ ]
+}

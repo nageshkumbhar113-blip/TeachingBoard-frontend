@@ -1,0 +1,279 @@
+{
+ "id": "cc11_goc",
+ "lesson": "Basic Principles of Organic Chemistry (Std XI)",
+ "title": "Basic Principles of Organic Chemistry (Std XI)",
+ "sub": "hybridisation, IUPAC names, isomerism, electronic effects, reaction intermediates, purification and analysis",
+ "read_min": 20,
+ "paper_q": "",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Electronic effects, intermediates, fission",
+     "form": "",
+     "keys": [
+      "cc_x_goc"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Basic Principles of Organic Chemistry (Std XI)",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Tetravalency and hybridisation of carbon"
+      },
+      {
+       "h": "IUPAC naming and functional groups"
+      },
+      {
+       "h": "Isomerism: structural and stereo"
+      },
+      {
+       "h": "Bond fission: homolytic and heterolytic"
+      },
+      {
+       "h": "Intermediates: carbocations, carbanions, free radicals"
+      },
+      {
+       "h": "Electronic effects: inductive, resonance, hyperconjugation; nucleophiles and electrophiles"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "Single bond carbon sp³, double bond sp², triple bond sp.",
+      "**Homolytic fission** → free radicals; **heterolytic** → ions.",
+      "Carbocation stability: 3° > 2° > 1° > CH₃⁺.",
+      "**Inductive effect**: shift of σ electrons; −I groups (–NO₂, –F) pull, +I groups (–CH₃) push.",
+      "**Nucleophile**: electron-pair donor (OH⁻, NH₃); **electrophile**: electron-pair seeker (NO₂⁺, H⁺).",
+      "**Resonance**: the true structure is a mix of several drawn structures."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Intermediates",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Reaction intermediates",
+     "head": [
+      "Intermediate",
+      "Carbon",
+      "Stability order"
+     ],
+     "rows": [
+      [
+       "Carbocation",
+       "sp², positive",
+       "3° > 2° > 1° > CH₃⁺"
+      ],
+      [
+       "Carbanion",
+       "sp³, negative",
+       "CH₃⁻ > 1° > 2° > 3°"
+      ],
+      [
+       "Free radical",
+       "sp², one unpaired electron",
+       "3° > 2° > 1° > CH₃ radical"
+      ]
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Formula sheet",
+   "goal": "every formula of the lesson with its symbols",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulas",
+     "head": [
+      "Quantity",
+      "Formula",
+      "Symbols / unit"
+     ],
+     "rows": [
+      [
+       "Degree of unsaturation",
+       "(2C + 2 + N − H − X)/2",
+       ""
+      ],
+      [
+       "Hybridisation",
+       "single sp³, double sp², triple sp",
+       ""
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Most stable intermediate",
+       "carbocations / radicals",
+       "alkyl groups stabilise"
+      ],
+      [
+       "Nucleophile or electrophile",
+       "species given",
+       "pair donor or seeker"
+      ],
+      [
+       "Kind of fission",
+       "radicals or ions formed",
+       "homo / hetero"
+      ],
+      [
+       "Hybridisation of carbon",
+       "molecule given",
+       "count multiple bonds"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "Most stable: (CH₃)₃C⁺ or CH₃CH₂⁺?",
+       "(CH₃)₃C⁺ (3°)."
+      ],
+      [
+       "Hybridisation of C in CO₂?",
+       "sp."
+      ],
+      [
+       "Is BF₃ an electrophile?",
+       "yes — electron deficient."
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4 questions — answers in brackets",
+     "items": [
+      "Homolytic fission gives? [free radicals]",
+      "A +I group? [–CH₃]",
+      "Least stable carbocation? [CH₃⁺]",
+      "Nucleophile example? [OH⁻]"
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Last look",
+     "items": [
+      "Carbocation 3° > 2° > 1° > CH₃⁺.",
+      "Nucleophile gives a pair; electrophile takes.",
+      "Homolytic → radicals."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Carbanions",
+       "opposite order to carbocations."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 9
+  },
+  {
+   "t": "trap",
+   "title": "Traps — where students lose marks",
+   "items": [
+    "Calling NH₃ an electrophile.",
+    "Using the carbocation order for carbanions."
+   ]
+  }
+ ]
+}

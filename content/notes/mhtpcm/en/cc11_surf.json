@@ -1,0 +1,292 @@
+{
+ "id": "cc11_surf",
+ "lesson": "Adsorption and Colloids (Std XI)",
+ "title": "Adsorption and Colloids (Std XI)",
+ "sub": "adsorption, physisorption and chemisorption, Freundlich isotherm, catalysis, colloids and their properties",
+ "read_min": 20,
+ "paper_q": "",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Adsorption and colloid properties",
+     "form": "",
+     "keys": [
+      "cc_x_surf"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Adsorption and Colloids (Std XI)",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Adsorption vs absorption"
+      },
+      {
+       "h": "Physisorption and chemisorption"
+      },
+      {
+       "h": "Freundlich adsorption isotherm"
+      },
+      {
+       "h": "Catalysis"
+      },
+      {
+       "h": "Colloids: kinds, preparation, purification"
+      },
+      {
+       "h": "Properties: Tyndall effect, Brownian motion, charge, coagulation (Hardy–Schulze)"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**Adsorption**: collection of molecules on a surface (exothermic).",
+      "**Physisorption**: weak van der Waals forces, multilayer, reversible.",
+      "**Chemisorption**: chemical bonds, single layer, needs activation energy.",
+      "**Freundlich**: x/m = k P^(1/n), n > 1.",
+      "**Tyndall effect**: colloidal particles scatter light.",
+      "**Hardy–Schulze rule**: the higher the charge of the opposite ion, the stronger the coagulation."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Compare the two adsorptions",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Compare the two adsorptions",
+     "items": [
+      "Colloid size about 1–1000 nm; true solution below 1 nm.",
+      "For a negative sol: Al³⁺ > Mg²⁺ > Na⁺ in coagulating power."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Physisorption and chemisorption",
+     "head": [
+      "Property",
+      "Physisorption",
+      "Chemisorption"
+     ],
+     "rows": [
+      [
+       "Force",
+       "van der Waals",
+       "chemical bond"
+      ],
+      [
+       "Layers",
+       "many",
+       "one"
+      ],
+      [
+       "Reversible",
+       "yes",
+       "usually no"
+      ],
+      [
+       "Heat of adsorption",
+       "low",
+       "high"
+      ],
+      [
+       "With temperature",
+       "falls",
+       "first rises, then falls"
+      ]
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Formula sheet",
+   "goal": "every formula of the lesson with its symbols",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulas",
+     "head": [
+      "Quantity",
+      "Formula",
+      "Symbols / unit"
+     ],
+     "rows": [
+      [
+       "Freundlich",
+       "x/m = kP^(1/n)",
+       ""
+      ],
+      [
+       "Log form",
+       "log(x/m) = log k + (1/n) log P",
+       ""
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Kind of adsorption",
+       "forces, layers, reversibility",
+       "table"
+      ],
+      [
+       "Colloid property",
+       "scattering, zig-zag motion",
+       "Tyndall / Brownian"
+      ],
+      [
+       "Best coagulating ion",
+       "sol charge given",
+       "highest opposite charge"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "Which ion best coagulates a negative As₂S₃ sol: Na⁺, Ba²⁺, Al³⁺?",
+       "Al³⁺."
+      ],
+      [
+       "Slope of log(x/m) vs log P?",
+       "1/n."
+      ],
+      [
+       "Is adsorption endothermic?",
+       "no — exothermic."
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4 questions — answers in brackets",
+     "items": [
+      "Multilayer adsorption is? [physisorption]",
+      "Zig-zag motion of colloids? [Brownian motion]",
+      "Light scattering by colloids? [Tyndall effect]",
+      "Best ion for a positive sol: Cl⁻, SO₄²⁻, PO₄³⁻? [PO₄³⁻]"
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Last look",
+     "items": [
+      "Physi: weak, many layers; chemi: bond, one layer.",
+      "x/m = kP^(1/n).",
+      "Tyndall, Brownian, Hardy–Schulze."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Coagulation",
+       "look at the opposite charge — bigger charge wins."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 9
+  },
+  {
+   "t": "trap",
+   "title": "Traps — where students lose marks",
+   "items": [
+    "Calling adsorption endothermic.",
+    "Using the same-charge ion for coagulation."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,279 @@
+{
+ "id": "cc11_life",
+ "lesson": "Chemistry in Everyday Life (Std XI)",
+ "title": "Chemistry in Everyday Life (Std XI)",
+ "sub": "food chemistry, antioxidants, drugs: analgesics, antipyretics, antiseptics, antibiotics",
+ "read_min": 20,
+ "paper_q": "",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Drugs and food additives",
+     "form": "",
+     "keys": [
+      "cc_x_life"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Chemistry in Everyday Life (Std XI)",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Basic food components"
+      },
+      {
+       "h": "Food spoilage and antioxidants"
+      },
+      {
+       "h": "Drugs and medicines"
+      },
+      {
+       "h": "Analgesics and antipyretics"
+      },
+      {
+       "h": "Antiseptics and disinfectants"
+      },
+      {
+       "h": "Antibiotics"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**Analgesic**: relieves pain (aspirin = acetylsalicylic acid).",
+      "**Antipyretic**: lowers fever (paracetamol).",
+      "**Antiseptic**: kills or stops microbes on living tissue (Dettol — chloroxylenol; boric acid for eyes; iodoform).",
+      "**Antibiotic**: substance of microbial origin acting on microbes (penicillin — Alexander Fleming).",
+      "**Antioxidant**: delays oxidation of food (BHT, vitamin E).",
+      "Generic medicines carry the active ingredient without the brand name."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Classes in one table",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Medicines and additives",
+     "head": [
+      "Class",
+      "Use",
+      "Example"
+     ],
+     "rows": [
+      [
+       "Analgesic",
+       "pain",
+       "aspirin"
+      ],
+      [
+       "Antipyretic",
+       "fever",
+       "paracetamol"
+      ],
+      [
+       "Antiseptic",
+       "wounds, skin",
+       "Dettol, iodoform"
+      ],
+      [
+       "Antibiotic",
+       "infections",
+       "penicillin, chloramphenicol"
+      ],
+      [
+       "Antioxidant",
+       "food shelf life",
+       "BHT, vitamin E"
+      ]
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Formula sheet",
+   "goal": "every formula of the lesson with its symbols",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulas",
+     "head": [
+      "Quantity",
+      "Formula",
+      "Symbols / unit"
+     ],
+     "rows": [
+      [
+       "Aspirin",
+       "acetyl derivative of salicylic acid",
+       ""
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Class of a drug",
+       "name given",
+       "table"
+      ],
+      [
+       "Example of a class",
+       "antiseptic for eyes",
+       "boric acid"
+      ],
+      [
+       "Discoverer",
+       "penicillin",
+       "Fleming"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "Aspirin is derived from?",
+       "salicylic acid."
+      ],
+      [
+       "Active ingredient of Dettol?",
+       "chloroxylenol."
+      ],
+      [
+       "Vitamin E in oils acts as?",
+       "antioxidant."
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4 questions — answers in brackets",
+     "items": [
+      "Drug for fever? [antipyretic]",
+      "Broad-spectrum antibiotic example? [chloramphenicol]",
+      "Synthetic antioxidant? [BHT]",
+      "Antiseptic for eyes? [boric acid]"
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Last look",
+     "items": [
+      "Analgesic pain; antipyretic fever.",
+      "Antiseptic on skin; antibiotic from microbes.",
+      "Antioxidants: BHT, vitamin E."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Word parts",
+       "a-nalgesic = no pain; anti-pyretic = against fever."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 9
+  },
+  {
+   "t": "trap",
+   "title": "Traps — where students lose marks",
+   "items": [
+    "Mixing antiseptic with antibiotic.",
+    "Calling paracetamol an antibiotic."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,312 @@
+{
+ "id": "cc11_atom",
+ "lesson": "Structure of Atom (Std XI)",
+ "title": "Structure of Atom (Std XI)",
+ "sub": "subatomic particles, Bohr model, quantum numbers, orbitals, electronic configuration",
+ "read_min": 20,
+ "paper_q": "",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Bohr energy and radius; quantum numbers; orbitals",
+     "form": "",
+     "keys": [
+      "cc_x_atom"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Structure of Atom (Std XI)",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Electron, proton, neutron; atomic number and mass number"
+      },
+      {
+       "h": "Bohr model of hydrogen"
+      },
+      {
+       "h": "Dual nature: de Broglie; Heisenberg uncertainty"
+      },
+      {
+       "h": "Quantum numbers n, l, m, s"
+      },
+      {
+       "h": "Shapes of s, p, d orbitals"
+      },
+      {
+       "h": "Aufbau, Pauli, Hund; electronic configuration"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**Bohr**: Eₙ = −2.18 × 10⁻¹⁸/n² J; rₙ = 52.9 n² pm (hydrogen).",
+      "**n** (shell), **l** = 0 … n − 1 (s, p, d, f), **m** = −l … +l, **s** = +½ or −½.",
+      "A shell holds n² orbitals and 2n² electrons.",
+      "**Pauli**: no two electrons have the same four quantum numbers.",
+      "**Hund**: fill degenerate orbitals singly first, with parallel spins.",
+      "**Aufbau**: fill in order of (n + l): 1s 2s 2p 3s 3p 4s 3d 4p …"
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Energy levels and orbitals",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Energy levels and orbitals",
+     "items": [
+      "Exceptions: Cr = [Ar] 3d⁵ 4s¹, Cu = [Ar] 3d¹⁰ 4s¹ (half-filled and filled d are extra stable).",
+      "de Broglie λ = h/mv."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Subshells",
+     "head": [
+      "l",
+      "Name",
+      "Orbitals",
+      "Electrons"
+     ],
+     "rows": [
+      [
+       "0",
+       "s",
+       "1",
+       "2"
+      ],
+      [
+       "1",
+       "p",
+       "3",
+       "6"
+      ],
+      [
+       "2",
+       "d",
+       "5",
+       "10"
+      ],
+      [
+       "3",
+       "f",
+       "7",
+       "14"
+      ]
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Formula sheet",
+   "goal": "every formula of the lesson with its symbols",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulas",
+     "head": [
+      "Quantity",
+      "Formula",
+      "Symbols / unit"
+     ],
+     "rows": [
+      [
+       "Bohr energy",
+       "Eₙ = −2.18 × 10⁻¹⁸/n² J",
+       "J"
+      ],
+      [
+       "Bohr radius",
+       "rₙ = 52.9 n² pm",
+       "pm"
+      ],
+      [
+       "de Broglie",
+       "λ = h/mv",
+       "m"
+      ],
+      [
+       "Orbitals in shell",
+       "n²",
+       ""
+      ],
+      [
+       "Electrons in shell",
+       "2n²",
+       ""
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Energy / radius of an orbit",
+       "n given",
+       "formulas"
+      ],
+      [
+       "Allowed quantum numbers",
+       "n = 3, l = ?",
+       "l up to n − 1"
+      ],
+      [
+       "Number of orbitals / electrons",
+       "shell or subshell",
+       "n², 2n², 2l + 1"
+      ],
+      [
+       "Configuration",
+       "Cr, Cu, ions",
+       "Aufbau + exceptions"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "Orbitals in n = 3?",
+       "9."
+      ],
+      [
+       "Configuration of Cu?",
+       "[Ar] 3d¹⁰ 4s¹."
+      ],
+      [
+       "Radius of n = 2 orbit of H?",
+       "52.9 × 4 = 211.6 pm."
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4 questions — answers in brackets",
+     "items": [
+      "Values of l for n = 2? [0, 1]",
+      "Electrons in a d subshell? [10]",
+      "Configuration of Cr? [[Ar] 3d⁵ 4s¹]",
+      "Rule for single filling first? [Hund]"
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Last look",
+     "items": [
+      "E ∝ −1/n²; r ∝ n².",
+      "l = 0 … n − 1; 2l + 1 orbitals.",
+      "Pauli, Hund, Aufbau; Cr and Cu exceptions."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "(n + l) rule",
+       "lower n + l fills first; tie → lower n first."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 9
+  },
+  {
+   "t": "trap",
+   "title": "Traps — where students lose marks",
+   "items": [
+    "Letting l equal n.",
+    "Writing Cr as 3d⁴ 4s²."
+   ]
+  }
+ ]
+}

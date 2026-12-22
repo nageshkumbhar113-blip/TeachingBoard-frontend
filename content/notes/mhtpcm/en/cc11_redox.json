@@ -1,0 +1,255 @@
+{
+ "id": "cc11_redox",
+ "lesson": "Redox Reactions (Std XI)",
+ "title": "Redox Reactions (Std XI)",
+ "sub": "oxidation and reduction, oxidation number, oxidising and reducing agents, balancing",
+ "read_min": 20,
+ "paper_q": "",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Oxidation numbers; oxidising and reducing agents",
+     "form": "",
+     "keys": [
+      "cc_x_redox"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Redox Reactions (Std XI)",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Oxidation and reduction as electron transfer"
+      },
+      {
+       "h": "Rules for oxidation numbers"
+      },
+      {
+       "h": "Oxidising and reducing agents"
+      },
+      {
+       "h": "Kinds of redox reactions: combination, decomposition, displacement, disproportionation"
+      },
+      {
+       "h": "Balancing by the oxidation-number and half-reaction methods"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**Oxidation**: loss of electrons (oxidation number rises).",
+      "**Reduction**: gain of electrons (oxidation number falls).",
+      "**Oxidising agent**: takes electrons and is itself reduced.",
+      "Rules: element 0; H +1 (−1 in metal hydrides); O −2 (−1 in peroxides, +2 in OF₂); F −1.",
+      "The sum of oxidation numbers = the charge on the species.",
+      "**Disproportionation**: one element is both oxidised and reduced."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Finding an oxidation number",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Finding an oxidation number",
+     "items": [
+      "Write x for the unknown atom.",
+      "Add the known values × number of atoms; set equal to the charge.",
+      "Example: Cr₂O₇²⁻ → 2x − 14 = −2 → x = +6.",
+      "Fe₃O₄ gives an average +8/3 (it contains Fe²⁺ and Fe³⁺)."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Formula sheet",
+   "goal": "every formula of the lesson with its symbols",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulas",
+     "head": [
+      "Quantity",
+      "Formula",
+      "Symbols / unit"
+     ],
+     "rows": [
+      [
+       "Sum rule",
+       "Σ oxidation numbers = charge",
+       ""
+      ],
+      [
+       "OIL RIG",
+       "Oxidation Is Loss, Reduction Is Gain",
+       ""
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Oxidation number of an atom",
+       "formula or ion",
+       "sum rule"
+      ],
+      [
+       "Oxidising / reducing agent",
+       "reaction given",
+       "who gains electrons"
+      ],
+      [
+       "Kind of redox reaction",
+       "one element up and down",
+       "disproportionation"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "S in H₂SO₄?",
+       "2 + x − 8 = 0 → +6."
+      ],
+      [
+       "Mn in MnO₄⁻?",
+       "x − 8 = −1 → +7."
+      ],
+      [
+       "2Na + Cl₂ → 2NaCl: oxidising agent?",
+       "Cl₂."
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4 questions — answers in brackets",
+     "items": [
+      "N in HNO₃? [+5]",
+      "O in H₂O₂? [−1]",
+      "C in CH₄? [−4]",
+      "Oxidation is gain or loss of electrons? [loss]"
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Last look",
+     "items": [
+      "Loss = oxidation; gain = reduction.",
+      "Oxidising agent is reduced.",
+      "Sum of oxidation numbers = charge."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Peroxides",
+       "O is −1, not −2."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 9
+  },
+  {
+   "t": "trap",
+   "title": "Traps — where students lose marks",
+   "items": [
+    "Saying the oxidising agent is oxidised.",
+    "Using O = −2 in H₂O₂."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,273 @@
+{
+ "id": "cc11_basic",
+ "lesson": "Some Basic Concepts of Chemistry (Std XI)",
+ "title": "Some Basic Concepts of Chemistry (Std XI)",
+ "sub": "mole concept, molar mass, concentration, empirical and molecular formula, limiting reagent",
+ "read_min": 20,
+ "paper_q": "",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Moles, particles, molarity, empirical formula",
+     "form": "",
+     "keys": [
+      "cc_x_mole"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Some Basic Concepts of Chemistry (Std XI)",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Matter: elements, compounds, mixtures"
+      },
+      {
+       "h": "Laws of chemical combination"
+      },
+      {
+       "h": "Atomic and molecular mass; the mole"
+      },
+      {
+       "h": "Percentage composition; empirical and molecular formula"
+      },
+      {
+       "h": "Stoichiometry and limiting reagent"
+      },
+      {
+       "h": "Concentration: molarity, molality, mole fraction"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**Mole**: 6.022 × 10²³ particles (Avogadro number Nₐ).",
+      "**Molar mass**: mass of one mole in grams (H₂O 18 g mol⁻¹).",
+      "One mole of a gas at STP occupies 22.4 L.",
+      "**Empirical formula**: simplest whole-number ratio of atoms; molecular formula = n × empirical.",
+      "**Limiting reagent**: the reactant that is used up first and decides the amount of product.",
+      "**Molarity** = moles of solute per litre of solution; **molality** = per kg of solvent."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Empirical formula in four steps",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Empirical formula in four steps",
+     "items": [
+      "Write the % of each element.",
+      "Divide by its atomic mass → relative moles.",
+      "Divide all by the smallest → simplest ratio.",
+      "Make whole numbers; molecular formula = empirical × (molar mass ÷ empirical mass)."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Formula sheet",
+   "goal": "every formula of the lesson with its symbols",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulas",
+     "head": [
+      "Quantity",
+      "Formula",
+      "Symbols / unit"
+     ],
+     "rows": [
+      [
+       "Moles",
+       "n = mass/M = N/Nₐ = V(STP)/22.4",
+       "mol"
+      ],
+      [
+       "Molarity",
+       "M = n/V(L)",
+       "mol L⁻¹"
+      ],
+      [
+       "Molality",
+       "m = n/kg solvent",
+       "mol kg⁻¹"
+      ],
+      [
+       "Mole fraction",
+       "xA = nA/(nA + nB)",
+       ""
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Moles or particles",
+       "mass given",
+       "n = m/M, N = nNₐ"
+      ],
+      [
+       "Molarity",
+       "grams in mL",
+       "n ÷ litres"
+      ],
+      [
+       "Empirical formula",
+       "% composition",
+       "four steps"
+      ],
+      [
+       "Limiting reagent",
+       "amounts of two reactants",
+       "compare with the equation ratio"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "Molecules in 9 g of water?",
+       "0.5 mol → 3.011 × 10²³."
+      ],
+      [
+       "4 g NaOH in 500 mL. Molarity?",
+       "0.1 mol / 0.5 L = 0.2 M."
+      ],
+      [
+       "C 40%, H 6.67%, O 53.33%. Empirical formula?",
+       "3.33 : 6.67 : 3.33 → CH₂O."
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4 questions — answers in brackets",
+     "items": [
+      "Moles in 44 g of CO₂? [1]",
+      "Volume of 2 mol gas at STP? [44.8 L]",
+      "Molecular formula if empirical is CH₂O and M = 180? [C₆H₁₂O₆]",
+      "Molarity uses volume of? [solution]"
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Last look",
+     "items": [
+      "n = m/M = N/Nₐ.",
+      "M = n/V(L); m = n/kg solvent.",
+      "Empirical: % ÷ atomic mass → ratio."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Molar volume",
+       "22.4 L at STP for any gas."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 9
+  },
+  {
+   "t": "trap",
+   "title": "Traps — where students lose marks",
+   "items": [
+    "Using mL for molarity.",
+    "Mixing molarity and molality."
+   ]
+  }
+ ]
+}
