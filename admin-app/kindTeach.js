@@ -138,6 +138,7 @@
 
   // 8वी NMMS (schNmms.js): the teacher of its own fact / bank kinds (reason → समजून घ्या, ⚡ trick → पद्धत 2, trap, how to attack the form)
   if (root.SCH?.N8?.TEACH) Object.assign(K, root.SCH.N8.TEACH);
+  if (root.SCH?.CET?.TEACH) Object.assign(K, root.SCH.CET.TEACH);   // MHT-CET (schCet.js)
 
   // the generator's own worked steps (the "1. … 2. …" lines of the explanation, without its trick line)
   const genSteps = q => String(q.explanation || '').split(/\n\s*\*\*👩‍🏫/)[0].split('\n').map(x => x.trim())
