@@ -1,0 +1,277 @@
+{
+ "id": "cm12_mat",
+ "lesson": "Matrices",
+ "title": "Matrices",
+ "sub": "elementary transformations, inverse by adjoint and by transformations, solving equations",
+ "read_min": 20,
+ "paper_q": "",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Inverse of a matrix; adjoint; determinants",
+     "form": "",
+     "keys": [
+      "cm_mat_inv"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Matrices",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Kinds of matrices; transpose"
+      },
+      {
+       "h": "Elementary row and column transformations"
+      },
+      {
+       "h": "Minors, cofactors, adjoint"
+      },
+      {
+       "h": "Inverse A⁻¹ = adj A / |A|"
+      },
+      {
+       "h": "Properties of inverse and adjoint"
+      },
+      {
+       "h": "Solving linear equations by inverse"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**Singular matrix**: |A| = 0 — it has no inverse.",
+      "**Adjoint** = transpose of the cofactor matrix.",
+      "A⁻¹ = (1/|A|) adj A, |A| ≠ 0.",
+      "2 × 2: for [a b; c d], A⁻¹ = (1/(ad − bc)) [d −b; −c a].",
+      "(AB)⁻¹ = B⁻¹A⁻¹; (Aᵀ)⁻¹ = (A⁻¹)ᵀ.",
+      "|adj A| = |A|ⁿ⁻¹ for an n × n matrix."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Solving AX = B",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Solving AX = B",
+     "items": [
+      "Write the system as AX = B.",
+      "If |A| ≠ 0, X = A⁻¹ B — a unique solution.",
+      "Row transformations on [A | I] turn it into [I | A⁻¹]."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Formula sheet",
+   "goal": "every formula of the lesson with its symbols",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulas",
+     "head": [
+      "Quantity",
+      "Formula",
+      "Symbols / unit"
+     ],
+     "rows": [
+      [
+       "Inverse",
+       "A⁻¹ = adj A / |A|",
+       ""
+      ],
+      [
+       "2 × 2 inverse",
+       "swap a, d; change signs of b, c; divide by ad − bc",
+       ""
+      ],
+      [
+       "Product inverse",
+       "(AB)⁻¹ = B⁻¹A⁻¹",
+       ""
+      ],
+      [
+       "Adjoint determinant",
+       "|adj A| = |A|ⁿ⁻¹",
+       ""
+      ],
+      [
+       "Solution",
+       "X = A⁻¹B",
+       ""
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Inverse of a 2 × 2 matrix",
+       "matrix given",
+       "swap, change signs, divide"
+      ],
+      [
+       "Value making A singular",
+       "|A| = 0",
+       "solve for the unknown"
+      ],
+      [
+       "Adjoint determinant",
+       "|A| and order given",
+       "|A|ⁿ⁻¹"
+      ],
+      [
+       "System of equations",
+       "two or three equations",
+       "X = A⁻¹B"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "Inverse of [2 1; 5 3]?",
+       "|A| = 1 → [3 −1; −5 2]."
+      ],
+      [
+       "|A| = 4 for a 3 × 3 matrix. |adj A|?",
+       "4² = 16."
+      ],
+      [
+       "For which k is [k 2; 3 6] singular?",
+       "6k − 6 = 0 → k = 1."
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4 questions — answers in brackets",
+     "items": [
+      "Inverse exists when? [|A| ≠ 0]",
+      "(AB)⁻¹ = ? [B⁻¹A⁻¹]",
+      "|adj A| for 2 × 2 with |A| = 5? [5]",
+      "A A⁻¹ = ? [I]"
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Last look",
+     "items": [
+      "A⁻¹ = adj A/|A|.",
+      "2 × 2: swap diagonal, negate the others.",
+      "|adj A| = |A|ⁿ⁻¹."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Check",
+       "multiply A by your answer — you must get I."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 9
+  },
+  {
+   "t": "trap",
+   "title": "Traps — where students lose marks",
+   "items": [
+    "Writing (AB)⁻¹ = A⁻¹B⁻¹.",
+    "Forgetting to transpose the cofactor matrix."
+   ]
+  }
+ ]
+}

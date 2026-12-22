@@ -1,0 +1,287 @@
+{
+ "id": "cm12_vec",
+ "lesson": "Vectors",
+ "title": "Vectors",
+ "sub": "position vectors, section formula, scalar and vector products, scalar triple product, applications",
+ "read_min": 20,
+ "paper_q": "",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Dot, cross, triple products; section formula; area and volume",
+     "form": "",
+     "keys": [
+      "cm_vec"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Vectors",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Position vector; collinear and coplanar vectors"
+      },
+      {
+       "h": "Section formula"
+      },
+      {
+       "h": "Scalar (dot) product; angle; projection"
+      },
+      {
+       "h": "Vector (cross) product; area"
+      },
+      {
+       "h": "Scalar triple product; volume; coplanarity"
+      },
+      {
+       "h": "Direction cosines and ratios"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**Section formula** (internal, m : n): r = (m b + n a)/(m + n).",
+      "a · b = |a||b| cos θ = a₁b₁ + a₂b₂ + a₃b₃.",
+      "|a × b| = |a||b| sin θ; area of parallelogram = |a × b|, of triangle = ½|a × b|.",
+      "**Scalar triple product** [a b c] = a · (b × c) = volume of the parallelepiped.",
+      "Three vectors are coplanar ⇔ [a b c] = 0.",
+      "Direction cosines: l² + m² + n² = 1."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Area and volume",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 260 140\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"30\" y1=\"120\" x2=\"170\" y2=\"120\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"30\" y1=\"120\" x2=\"90\" y2=\"40\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"90\" y1=\"40\" x2=\"230\" y2=\"40\" stroke=\"#222\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"170\" y1=\"120\" x2=\"230\" y2=\"40\" stroke=\"#222\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"100\" y=\"136\" fill=\"#222\">a</text><text x=\"45\" y=\"75\" fill=\"#222\">b</text><text x=\"120\" y=\"90\" fill=\"#222\">area = |a × b|</text></svg>",
+       "say": "The size of the cross product is the area of the parallelogram made by the two vectors."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Area and volume",
+     "items": [
+      "Projection of a on b = (a · b)/|b|.",
+      "Perpendicular ⇔ a · b = 0; parallel ⇔ a × b = 0.",
+      "Volume of a tetrahedron = (1/6)[a b c]."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Formula sheet",
+   "goal": "every formula of the lesson with its symbols",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulas",
+     "head": [
+      "Quantity",
+      "Formula",
+      "Symbols / unit"
+     ],
+     "rows": [
+      [
+       "Dot",
+       "a · b = a₁b₁ + a₂b₂ + a₃b₃",
+       ""
+      ],
+      [
+       "Angle",
+       "cos θ = a · b /(|a||b|)",
+       ""
+      ],
+      [
+       "Triangle area",
+       "½|a × b|",
+       ""
+      ],
+      [
+       "Triple product",
+       "[a b c] = determinant of components",
+       ""
+      ],
+      [
+       "Section",
+       "r = (mb + na)/(m + n)",
+       ""
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Angle or projection",
+       "two vectors",
+       "dot product"
+      ],
+      [
+       "Area of triangle",
+       "vertices or sides",
+       "½|cross product|"
+      ],
+      [
+       "Coplanar / volume",
+       "three vectors",
+       "triple product (determinant)"
+      ],
+      [
+       "Dividing point",
+       "ratio m : n",
+       "section formula"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "a = î + ĵ, b = î − ĵ. a · b?",
+       "1 − 1 = 0 → perpendicular."
+      ],
+      [
+       "Area of triangle with sides a = 2î, b = 3ĵ?",
+       "½ × 6 = 3."
+      ],
+      [
+       "[î ĵ k̂]?",
+       "1."
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4 questions — answers in brackets",
+     "items": [
+      "Condition for parallel vectors? [a × b = 0]",
+      "Volume of parallelepiped? [[a b c]]",
+      "l² + m² + n²? [1]",
+      "Midpoint of a and b? [(a + b)/2]"
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Last look",
+     "items": [
+      "Dot → angle, projection; cross → area.",
+      "[a b c] → volume; 0 ⇒ coplanar.",
+      "Section formula (mb + na)/(m + n)."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Triple product",
+       "write the 3 × 3 determinant of the components."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 9
+  },
+  {
+   "t": "trap",
+   "title": "Traps — where students lose marks",
+   "items": [
+    "Mixing the order m and n in the section formula.",
+    "Forgetting ½ for the triangle."
+   ]
+  }
+ ]
+}

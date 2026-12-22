@@ -1,0 +1,264 @@
+{
+ "id": "cm12_lpp",
+ "lesson": "Linear Programming",
+ "title": "Linear Programming",
+ "sub": "formulating an LPP, feasible region, corner-point method",
+ "read_min": 20,
+ "paper_q": "",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Corner-point method: maximum and minimum",
+     "form": "",
+     "keys": [
+      "cm_lpp"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Linear Programming",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Linear inequalities and their graphs"
+      },
+      {
+       "h": "Objective function and constraints"
+      },
+      {
+       "h": "Feasible region (bounded / unbounded)"
+      },
+      {
+       "h": "Corner-point (vertex) method"
+      },
+      {
+       "h": "Formulating word problems"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**Objective function** Z = ax + by — to be made largest or smallest.",
+      "**Constraints**: linear inequalities; x ≥ 0, y ≥ 0 (non-negativity).",
+      "**Feasible region**: points satisfying all constraints.",
+      "The optimum (if it exists) lies at a corner point of the feasible region.",
+      "An unbounded region may have no maximum.",
+      "If two corners give the same optimum, every point on the edge joining them is optimal."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Corner-point method",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 240 170\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"30\" y1=\"150\" x2=\"230\" y2=\"150\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"30\" y1=\"150\" x2=\"30\" y2=\"10\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><path d=\"M30 150 L30 60 L110 40 L180 150 Z\" fill=\"#d5f5e3\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"30\" y1=\"60\" x2=\"200\" y2=\"20\" stroke=\"#222\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"110\" y1=\"40\" x2=\"190\" y2=\"165\" stroke=\"#222\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><circle cx=\"30\" cy=\"150\" r=\"4\" fill=\"#c0392b\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"30\" cy=\"60\" r=\"4\" fill=\"#c0392b\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"110\" cy=\"40\" r=\"4\" fill=\"#c0392b\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"180\" cy=\"150\" r=\"4\" fill=\"#c0392b\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"80\" y=\"110\" fill=\"#222\">feasible</text></svg>",
+       "say": "Shade the region that obeys every inequality; the best value of Z is found at one of its corners."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Corner-point method",
+     "items": [
+      "Draw each line, shade the allowed side, find the common region.",
+      "Find the corners (intersections of the boundary lines).",
+      "Put each corner in Z; pick the largest (or smallest)."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Formula sheet",
+   "goal": "every formula of the lesson with its symbols",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulas",
+     "head": [
+      "Quantity",
+      "Formula",
+      "Symbols / unit"
+     ],
+     "rows": [
+      [
+       "Objective",
+       "Z = ax + by",
+       ""
+      ],
+      [
+       "Non-negativity",
+       "x ≥ 0, y ≥ 0",
+       ""
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Maximum / minimum of Z",
+       "constraints and Z given",
+       "corners → Z values"
+      ],
+      [
+       "Corner points",
+       "region drawn",
+       "solve boundary lines"
+      ],
+      [
+       "Formulation",
+       "word problem",
+       "variables, Z, constraints"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "Max Z = 3x + 2y, x + y ≤ 4, x, y ≥ 0?",
+       "corners (0,0),(4,0),(0,4) → Z = 12 at (4,0)."
+      ],
+      [
+       "Min Z = x + 2y, x + y ≥ 2, x, y ≥ 0?",
+       "corners (2,0),(0,2) → Z = 2 at (2,0)."
+      ],
+      [
+       "Where is the optimum found?",
+       "at a corner of the feasible region."
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4 questions — answers in brackets",
+     "items": [
+      "Max of Z = x + y with x + 2y ≤ 4, x, y ≥ 0? [4]",
+      "Name of the region obeying all constraints? [feasible region]",
+      "Is (5, 5) feasible for x + y ≤ 6? [no]",
+      "Two corners give the same max — then? [every point on that edge]"
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Last look",
+     "items": [
+      "Shade, find corners, test Z.",
+      "Optimum at a corner.",
+      "Unbounded region: check carefully."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Speed",
+       "only the corners matter — skip the inside points."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 9
+  },
+  {
+   "t": "trap",
+   "title": "Traps — where students lose marks",
+   "items": [
+    "Testing points that are not corners.",
+    "Forgetting x ≥ 0, y ≥ 0."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,347 @@
+{
+ "id": "cm12_logic",
+ "lesson": "Mathematical Logic",
+ "title": "Mathematical Logic",
+ "sub": "statements, connectives, truth tables, tautology, negation, quantifiers, switching circuits",
+ "read_min": 20,
+ "paper_q": "",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Truth tables and truth values",
+     "form": "",
+     "keys": [
+      "cm_log_truth"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Negation of compound statements",
+     "form": "",
+     "keys": [
+      "cm_log_neg"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Tautology, contradiction, contingency",
+     "form": "",
+     "keys": [
+      "cm_log_taut"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Mathematical Logic",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Statements and truth values"
+      },
+      {
+       "h": "Connectives: p∧q (and), p∨q (or), p→q (if … then), p ↔ q (if and only if), ~p (not)"
+      },
+      {
+       "h": "Truth tables"
+      },
+      {
+       "h": "Tautology, contradiction, contingency"
+      },
+      {
+       "h": "Negation; De Morgan's laws; converse, inverse, contrapositive"
+      },
+      {
+       "h": "Quantifiers; switching circuits"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**Statement**: a sentence that is either true or false (not both).",
+      "p ∧ q is true only when both are true; p ∨ q is false only when both are false.",
+      "p→q is false only when p is true and q is false.",
+      "p ↔ q is true when p and q have the same truth value.",
+      "**Tautology**: always true; **contradiction**: always false; **contingency**: neither.",
+      "**Contrapositive** of p→q is ~q→~p (logically equivalent)."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "The truth table",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Connectives",
+     "head": [
+      "p",
+      "q",
+      "p ∧ q",
+      "p ∨ q",
+      "p→q",
+      "p ↔ q"
+     ],
+     "rows": [
+      [
+       "T",
+       "T",
+       "T",
+       "T",
+       "T",
+       "T"
+      ],
+      [
+       "T",
+       "F",
+       "F",
+       "T",
+       "F",
+       "F"
+      ],
+      [
+       "F",
+       "T",
+       "F",
+       "T",
+       "T",
+       "F"
+      ],
+      [
+       "F",
+       "F",
+       "F",
+       "F",
+       "T",
+       "T"
+      ]
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Negations",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Negations",
+     "items": [
+      "~(p ∧ q) ≡ ~p ∨ ~q; ~(p ∨ q) ≡ ~p ∧ ~q (De Morgan).",
+      "~(p→q) ≡ p ∧ ~q.",
+      "~(p ↔ q) ≡ (p ∧ ~q) ∨ (q ∧ ~p).",
+      "Negation of \"for all x, P(x)\" is \"there exists x such that not P(x)\".",
+      "Switching circuits: switches in series ↔ ∧, in parallel ↔ ∨."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Formula sheet",
+   "goal": "every formula of the lesson with its symbols",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulas",
+     "head": [
+      "Quantity",
+      "Formula",
+      "Symbols / unit"
+     ],
+     "rows": [
+      [
+       "Implication",
+       "p→q ≡ ~p ∨ q",
+       ""
+      ],
+      [
+       "Contrapositive",
+       "p→q ≡ ~q→~p",
+       ""
+      ],
+      [
+       "De Morgan",
+       "~(p ∧ q) ≡ ~p ∨ ~q",
+       ""
+      ],
+      [
+       "Negation of implication",
+       "~(p→q) ≡ p ∧ ~q",
+       ""
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Truth value of a compound statement",
+       "values of p, q given",
+       "use the table step by step"
+      ],
+      [
+       "Negation",
+       "write the negation of a statement",
+       "De Morgan / p ∧ ~q"
+      ],
+      [
+       "Tautology check",
+       "is it always true?",
+       "build all four rows"
+      ],
+      [
+       "Circuit to statement",
+       "series, parallel switches",
+       "series ∧, parallel ∨"
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "p true, q false. Value of p→q?",
+       "false."
+      ],
+      [
+       "Negation of p ∧ ~q?",
+       "~p ∨ q."
+      ],
+      [
+       "Is p ∨ ~p a tautology?",
+       "yes — always true."
+      ]
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "5 questions — answers in brackets",
+     "items": [
+      "Contrapositive of p→q? [~q→~p]",
+      "Value of F → F? [T]",
+      "p ∧ ~p is a? [contradiction]",
+      "Negation of \"all students passed\"? [some student did not pass]",
+      "Switches in parallel stand for? [∨]"
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Last look",
+     "items": [
+      "∧ needs both; ∨ needs one; → fails only T → F.",
+      "~(p→q) ≡ p ∧ ~q.",
+      "Contrapositive is equivalent; converse is not."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "p→q",
+       "think \"a promise\": broken only when p happens and q does not."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 10
+  },
+  {
+   "t": "trap",
+   "title": "Traps — where students lose marks",
+   "items": [
+    "Thinking F → T is false.",
+    "Taking the converse as equivalent.",
+    "Negating \"and\" as \"and\"."
+   ]
+  }
+ ]
+}

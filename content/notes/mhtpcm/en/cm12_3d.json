@@ -1,0 +1,277 @@
+{
+ "id": "cm12_3d",
+ "lesson": "Line and Plane",
+ "title": "Line and Plane",
+ "sub": "equations of lines and planes, angles, distances, coplanarity",
+ "read_min": 20,
+ "paper_q": "",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Lines and planes: equations, angles, distances",
+     "form": "",
+     "keys": [
+      "cm_3d"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Line and Plane",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Vector and Cartesian equations of a line"
+      },
+      {
+       "h": "Angle between two lines; skew lines and shortest distance"
+      },
+      {
+       "h": "Equations of a plane: normal form, intercept form, through three points"
+      },
+      {
+       "h": "Angle between planes; between a line and a plane"
+      },
+      {
+       "h": "Distance of a point from a plane"
+      },
+      {
+       "h": "Coplanarity of two lines"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "Line through (x₁, y₁, z₁) with direction ratios a, b, c: (x − x₁)/a = (y − y₁)/b = (z − z₁)/c.",
+      "Plane: ax + by + cz + d = 0; (a, b, c) is its normal.",
+      "Intercept form: x/a + y/b + z/c = 1.",
+      "Distance of (x₁, y₁, z₁) from the plane: |ax₁ + by₁ + cz₁ + d|/√(a² + b² + c²).",
+      "Angle between planes = angle between their normals.",
+      "Line ∥ plane ⇔ its direction is ⊥ the normal."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Shortest distance",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Shortest distance",
+     "items": [
+      "Skew lines r = a₁ + λb₁ and r = a₂ + μb₂: d = |(a₂ − a₁) · (b₁ × b₂)|/|b₁ × b₂|.",
+      "Lines are coplanar ⇔ (a₂ − a₁) · (b₁ × b₂) = 0.",
+      "Parallel planes: distance = |d₁ − d₂|/√(a² + b² + c²)."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Formula sheet",
+   "goal": "every formula of the lesson with its symbols",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulas",
+     "head": [
+      "Quantity",
+      "Formula",
+      "Symbols / unit"
+     ],
+     "rows": [
+      [
+       "Line",
+       "(x − x₁)/a = (y − y₁)/b = (z − z₁)/c",
+       ""
+      ],
+      [
+       "Plane",
+       "ax + by + cz + d = 0",
+       ""
+      ],
+      [
+       "Point–plane distance",
+       "|ax₁ + by₁ + cz₁ + d|/√(a² + b² + c²)",
+       ""
+      ],
+      [
+       "Angle between lines",
+       "cos θ = |a₁a₂ + b₁b₂ + c₁c₂|/(√… √…)",
+       ""
+      ],
+      [
+       "Skew distance",
+       "|(a₂ − a₁) · (b₁ × b₂)|/|b₁ × b₂|",
+       ""
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Distance of a point from a plane",
+       "point and plane",
+       "formula"
+      ],
+      [
+       "Angle between lines / planes",
+       "direction ratios or normals",
+       "cos formula"
+      ],
+      [
+       "Equation of a plane",
+       "intercepts or normal",
+       "intercept form"
+      ],
+      [
+       "Coplanar lines",
+       "two lines",
+       "triple product = 0"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "Distance of (1, 1, 1) from x + y + z − 6 = 0?",
+       "|3 − 6|/√3 = √3."
+      ],
+      [
+       "Plane with intercepts 2, 3, 4?",
+       "x/2 + y/3 + z/4 = 1."
+      ],
+      [
+       "Planes x + y = 1 and x − y = 3: angle?",
+       "normals (1,1,0),(1,−1,0) → 90°."
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4 questions — answers in brackets",
+     "items": [
+      "Normal of 2x − y + 3z = 5? [(2, −1, 3)]",
+      "Distance of origin from 3x + 4y + 12 = 0? [12/5]",
+      "Perpendicular lines: a₁a₂ + b₁b₂ + c₁c₂ = ? [0]",
+      "Line ∥ plane condition? [direction ⊥ normal]"
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Last look",
+     "items": [
+      "Plane normal = (a, b, c).",
+      "Point–plane distance |ax₁ + by₁ + cz₁ + d|/√(a² + b² + c²).",
+      "Skew distance with b₁ × b₂."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Distance from origin",
+       "|d|/√(a² + b² + c²)."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 9
+  },
+  {
+   "t": "trap",
+   "title": "Traps — where students lose marks",
+   "items": [
+    "Forgetting the absolute value.",
+    "Using the direction of a line as the normal of a plane."
+   ]
+  }
+ ]
+}

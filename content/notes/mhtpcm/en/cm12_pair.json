@@ -1,0 +1,274 @@
+{
+ "id": "cm12_pair",
+ "lesson": "Pair of Straight Lines",
+ "title": "Pair of Straight Lines",
+ "sub": "combined equation of two lines, homogeneous equation, angle between lines, general second-degree equation",
+ "read_min": 20,
+ "paper_q": "",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Pair of lines: sum and product of slopes, angle, condition",
+     "form": "",
+     "keys": [
+      "cm_pair"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Pair of Straight Lines",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Combined equation of two lines through the origin"
+      },
+      {
+       "h": "Homogeneous equation ax² + 2hxy + by² = 0"
+      },
+      {
+       "h": "Sum and product of slopes; angle between the lines"
+      },
+      {
+       "h": "Condition for perpendicular and coincident lines"
+      },
+      {
+       "h": "General equation and the condition for a pair of lines"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "For ax² + 2hxy + by² = 0: m₁ + m₂ = −2h/b, m₁m₂ = a/b.",
+      "Angle: tan θ = |2√(h² − ab)/(a + b)|.",
+      "Perpendicular lines: a + b = 0.",
+      "Coincident lines: h² = ab.",
+      "Real and distinct lines: h² > ab.",
+      "ax² + 2hxy + by² + 2gx + 2fy + c = 0 is a pair of lines if abc + 2fgh − af² − bg² − ch² = 0."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "From two lines to one equation",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "From two lines to one equation",
+     "items": [
+      "Multiply the two line equations: (y − m₁x)(y − m₂x) = 0.",
+      "Join of two lines through the origin is always a homogeneous equation of degree 2.",
+      "Lines perpendicular to the given pair: bx² − 2hxy + ay² = 0."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Formula sheet",
+   "goal": "every formula of the lesson with its symbols",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulas",
+     "head": [
+      "Quantity",
+      "Formula",
+      "Symbols / unit"
+     ],
+     "rows": [
+      [
+       "Sum of slopes",
+       "m₁ + m₂ = −2h/b",
+       ""
+      ],
+      [
+       "Product of slopes",
+       "m₁m₂ = a/b",
+       ""
+      ],
+      [
+       "Angle",
+       "tan θ = |2√(h² − ab)/(a + b)|",
+       ""
+      ],
+      [
+       "Perpendicular",
+       "a + b = 0",
+       ""
+      ],
+      [
+       "Pair condition",
+       "abc + 2fgh − af² − bg² − ch² = 0",
+       ""
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Angle between the lines",
+       "a, h, b given",
+       "tan θ formula"
+      ],
+      [
+       "Perpendicular / coincident",
+       "unknown k",
+       "a + b = 0 or h² = ab"
+      ],
+      [
+       "Slope relation",
+       "one slope is twice the other",
+       "use sum and product"
+      ],
+      [
+       "Is it a pair of lines?",
+       "general equation",
+       "determinant condition"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "x² − 5xy + 6y² = 0. Lines?",
+       "(x − 2y)(x − 3y) = 0."
+      ],
+      [
+       "kx² + 4xy − 3y² = 0 perpendicular. k?",
+       "k − 3 = 0 → k = 3."
+      ],
+      [
+       "Angle between x² − y² = 0?",
+       "a + b = 0 → 90°."
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4 questions — answers in brackets",
+     "items": [
+      "Condition for coincident lines? [h² = ab]",
+      "Sum of slopes of x² + 4xy + 3y² = 0? [−4/3]",
+      "Product of slopes there? [1/3]",
+      "Angle when a + b = 0? [90°]"
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Last look",
+     "items": [
+      "m₁ + m₂ = −2h/b, m₁m₂ = a/b.",
+      "tan θ = 2√(h² − ab)/|a + b|.",
+      "Perpendicular a + b = 0; coincident h² = ab."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Perpendicular check",
+       "add the coefficients of x² and y²."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 9
+  },
+  {
+   "t": "trap",
+   "title": "Traps — where students lose marks",
+   "items": [
+    "Forgetting the 2 in 2h.",
+    "Using m₁ + m₂ = 2h/b (sign)."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,313 @@
+{
+ "id": "cm12_trig",
+ "lesson": "Trigonometric Functions",
+ "title": "Trigonometric Functions",
+ "sub": "trigonometric equations and general solutions, solutions of triangles, inverse trigonometric functions",
+ "read_min": 20,
+ "paper_q": "",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Principal values of inverse functions",
+     "form": "",
+     "keys": [
+      "cm_trig_pv"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "General solutions of equations",
+     "form": "",
+     "keys": [
+      "cm_trig_gen"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Trigonometric Functions",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Trigonometric equations; principal and general solutions"
+      },
+      {
+       "h": "General solutions of sin θ = sin α, cos θ = cos α, tan θ = tan α"
+      },
+      {
+       "h": "Solutions of a triangle: sine rule, cosine rule, projection rule"
+      },
+      {
+       "h": "Inverse trigonometric functions and their principal ranges"
+      },
+      {
+       "h": "Properties of inverse functions"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "sin θ = sin α ⇒ θ = nπ + (−1)ⁿ α.",
+      "cos θ = cos α ⇒ θ = 2nπ ± α.",
+      "tan θ = tan α ⇒ θ = nπ + α.",
+      "**Sine rule**: a/sin A = b/sin B = c/sin C.",
+      "**Cosine rule**: a² = b² + c² − 2bc cos A.",
+      "Principal ranges: sin⁻¹ [−π/2, π/2]; cos⁻¹ [0, π]; tan⁻¹ (−π/2, π/2)."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Inverse functions",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Inverse functions",
+     "items": [
+      "sin⁻¹x + cos⁻¹x = π/2; tan⁻¹x + cot⁻¹x = π/2.",
+      "cos⁻¹(−x) = π − cos⁻¹x; sin⁻¹(−x) = −sin⁻¹x.",
+      "tan⁻¹x + tan⁻¹y = tan⁻¹((x + y)/(1 − xy)) when xy < 1."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Principal value ranges",
+     "head": [
+      "Function",
+      "Domain",
+      "Range"
+     ],
+     "rows": [
+      [
+       "sin⁻¹ x",
+       "[−1, 1]",
+       "[−π/2, π/2]"
+      ],
+      [
+       "cos⁻¹ x",
+       "[−1, 1]",
+       "[0, π]"
+      ],
+      [
+       "tan⁻¹ x",
+       "all real",
+       "(−π/2, π/2)"
+      ]
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Formula sheet",
+   "goal": "every formula of the lesson with its symbols",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulas",
+     "head": [
+      "Quantity",
+      "Formula",
+      "Symbols / unit"
+     ],
+     "rows": [
+      [
+       "sin equation",
+       "θ = nπ + (−1)ⁿα",
+       ""
+      ],
+      [
+       "cos equation",
+       "θ = 2nπ ± α",
+       ""
+      ],
+      [
+       "tan equation",
+       "θ = nπ + α",
+       ""
+      ],
+      [
+       "Sine rule",
+       "a/sin A = b/sin B = c/sin C",
+       ""
+      ],
+      [
+       "Cosine rule",
+       "cos A = (b² + c² − a²)/2bc",
+       ""
+      ],
+      [
+       "Sum",
+       "sin⁻¹x + cos⁻¹x = π/2",
+       ""
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Principal value",
+       "cos⁻¹(−½), sin⁻¹(−1)",
+       "use the principal range"
+      ],
+      [
+       "General solution",
+       "sin θ = ½",
+       "nπ + (−1)ⁿ π/6"
+      ],
+      [
+       "Triangle sides / angles",
+       "two sides and an angle",
+       "sine / cosine rule"
+      ],
+      [
+       "Inverse identities",
+       "sum of inverses",
+       "π/2 rules"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "Principal value of cos⁻¹(−½)?",
+       "π − π/3 = 2π/3."
+      ],
+      [
+       "General solution of tan θ = 1?",
+       "θ = nπ + π/4."
+      ],
+      [
+       "sin⁻¹(⅓) + cos⁻¹(⅓)?",
+       "π/2."
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4 questions — answers in brackets",
+     "items": [
+      "Principal value of sin⁻¹(−1)? [−π/2]",
+      "General solution of cos θ = 0? [θ = (2n + 1)π/2]",
+      "tan⁻¹1 + tan⁻¹(⅓)? [tan⁻¹2]",
+      "Range of cos⁻¹? [[0, π]]"
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Last look",
+     "items": [
+      "sin: nπ + (−1)ⁿα; cos: 2nπ ± α; tan: nπ + α.",
+      "Ranges: sin⁻¹, tan⁻¹ around 0; cos⁻¹ from 0 to π.",
+      "sin⁻¹x + cos⁻¹x = π/2."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "cos⁻¹ of a negative",
+       "π minus the positive value."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 9
+  },
+  {
+   "t": "trap",
+   "title": "Traps — where students lose marks",
+   "items": [
+    "Giving cos⁻¹(−½) = −π/3 (outside the range).",
+    "Using 2nπ ± α for the sine equation."
+   ]
+  }
+ ]
+}
