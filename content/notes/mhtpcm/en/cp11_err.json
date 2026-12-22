@@ -1,0 +1,261 @@
+{
+ "id": "cp11_err",
+ "lesson": "Error Analysis (Std XI)",
+ "title": "Error Analysis (Std XI)",
+ "sub": "accuracy, precision, errors in combined quantities, significant figures",
+ "read_min": 20,
+ "paper_q": "",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Percentage error; significant figures",
+     "form": "",
+     "keys": [
+      "cp_e11_err"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Error Analysis (Std XI)",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Accuracy and precision"
+      },
+      {
+       "h": "Kinds of errors: systematic, random, gross"
+      },
+      {
+       "h": "Absolute, mean absolute, relative and percentage error"
+      },
+      {
+       "h": "Errors in sums, products and powers"
+      },
+      {
+       "h": "Significant figures and rounding"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**Accuracy**: how close a measurement is to the true value; **precision**: how close repeated readings are.",
+      "**Absolute error** = |measured − true (mean)|.",
+      "**Relative error** = mean absolute error ÷ mean value; × 100 gives the percentage error.",
+      "Sum or difference: absolute errors ADD.",
+      "Product, quotient or power: percentage errors ADD (each × its power).",
+      "**Significant figures**: all certain digits plus the first doubtful one."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Counting significant figures",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Counting significant figures",
+     "items": [
+      "All non-zero digits count.",
+      "Zeros between non-zero digits count (2.05 → 3).",
+      "Leading zeros do not count (0.0045 → 2).",
+      "Trailing zeros after a decimal point count (2.50 → 3).",
+      "In × 10ⁿ form, count only the number in front (3.00 × 10⁸ → 3)."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Formula sheet",
+   "goal": "every formula of the lesson with its symbols",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulas",
+     "head": [
+      "Quantity",
+      "Formula",
+      "Symbols / unit"
+     ],
+     "rows": [
+      [
+       "Percentage error",
+       "(Δa/a) × 100",
+       "%"
+      ],
+      [
+       "X = a ± b",
+       "ΔX = Δa + Δb",
+       ""
+      ],
+      [
+       "X = a² b³ / c (example)",
+       "%X = 2(%a) + 3(%b) + 1(%c)",
+       "%"
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Error in a formula",
+       "X = a² b / c, % errors given",
+       "multiply each by its power and add"
+      ],
+      [
+       "Significant figures",
+       "how many in 0.00320",
+       "use the zero rules"
+      ],
+      [
+       "Error in a sum",
+       "lengths added",
+       "add absolute errors"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "X = a³/b; errors 1% and 2%. % error in X?",
+       "3 × 1 + 2 = 5%."
+      ],
+      [
+       "Significant figures in 0.05020?",
+       "4 (5, 0, 2, 0)."
+      ],
+      [
+       "L₁ = 10 ± 0.1 cm, L₂ = 5 ± 0.2 cm. L₁ + L₂?",
+       "15 ± 0.3 cm."
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4 questions — answers in brackets",
+     "items": [
+      "% error in volume of a cube if side has 1%? [3%]",
+      "Significant figures in 6.020 × 10²³? [4]",
+      "Error in a difference of two readings? [sum of absolute errors]",
+      "Significant figures in 4700 (no decimal)? [2]"
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Last look",
+     "items": [
+      "Sums: absolute errors add; products/powers: % errors add.",
+      "Power p multiplies its % error.",
+      "Leading zeros never count."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Division",
+       "errors still ADD, never subtract."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 9
+  },
+  {
+   "t": "trap",
+   "title": "Traps — where students lose marks",
+   "items": [
+    "Subtracting the error of the denominator.",
+    "Counting leading zeros as significant."
+   ]
+  }
+ ]
+}

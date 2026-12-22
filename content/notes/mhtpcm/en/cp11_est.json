@@ -1,0 +1,272 @@
+{
+ "id": "cp11_est",
+ "lesson": "Electrostatics (Std XI)",
+ "title": "Electrostatics (Std XI)",
+ "sub": "charges, Coulomb's law, electric field, dipole",
+ "read_min": 20,
+ "paper_q": "",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Coulomb's law and fields",
+     "form": "",
+     "keys": [
+      "cp_e11_coul"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Electrostatics (Std XI)",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Charge: quantisation and conservation"
+      },
+      {
+       "h": "Coulomb's law"
+      },
+      {
+       "h": "Effect of a medium (dielectric constant)"
+      },
+      {
+       "h": "Electric field of a point charge"
+      },
+      {
+       "h": "Superposition"
+      },
+      {
+       "h": "Electric dipole"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**Quantisation**: q = n e, e = 1.6 × 10⁻¹⁹ C.",
+      "**Coulomb's law** F = k q₁ q₂ / r², k = 9 × 10⁹ N m² C⁻².",
+      "In a medium of dielectric constant K the force becomes F/K.",
+      "**Electric field** E = F/q₀ = kq/r².",
+      "**Dipole moment** p = q × 2a.",
+      "Field lines start on + and end on −; they never cross."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Forces from several charges",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Forces from several charges",
+     "items": [
+      "Find each force separately, then add them as vectors.",
+      "Distance doubled → force becomes one-fourth.",
+      "Charges touched and separated share the total charge equally (equal spheres)."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Formula sheet",
+   "goal": "every formula of the lesson with its symbols",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulas",
+     "head": [
+      "Quantity",
+      "Formula",
+      "Symbols / unit"
+     ],
+     "rows": [
+      [
+       "Coulomb",
+       "F = kq₁q₂/r²",
+       "N"
+      ],
+      [
+       "Field",
+       "E = kq/r²",
+       "N/C"
+      ],
+      [
+       "Medium",
+       "F(medium) = F/K",
+       "N"
+      ],
+      [
+       "Dipole",
+       "p = 2qa",
+       "C m"
+      ],
+      [
+       "Torque on dipole",
+       "τ = pE sin θ",
+       "N m"
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Force when distance / charge changes",
+       "distance halved",
+       "F ∝ 1/r²"
+      ],
+      [
+       "Charge from electrons",
+       "number of electrons removed",
+       "q = ne"
+      ],
+      [
+       "Force after touching",
+       "two spheres touched",
+       "share charge, recalculate"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "Two 1 μC charges 0.1 m apart. F?",
+       "9 × 10⁹ × 10⁻¹² /10⁻² = 0.9 N."
+      ],
+      [
+       "Electrons in 1 C?",
+       "1/1.6 × 10⁻¹⁹ = 6.25 × 10¹⁸."
+      ],
+      [
+       "Distance halved. Force?",
+       "4 times."
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4 questions — answers in brackets",
+     "items": [
+      "Force in water (K = 80) compared to air? [1/80]",
+      "Can a charge be 1.5 e? [no]",
+      "Field lines can cross? [never]",
+      "Torque on a dipole parallel to E? [zero]"
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Last look",
+     "items": [
+      "F = kq₁q₂/r²; in a medium F/K.",
+      "q = ne.",
+      "E = kq/r²."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Touching",
+       "equal spheres end with (q₁ + q₂)/2 each."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 9
+  },
+  {
+   "t": "trap",
+   "title": "Traps — where students lose marks",
+   "items": [
+    "Forgetting to square the distance.",
+    "Using μC without × 10⁻⁶."
+   ]
+  }
+ ]
+}

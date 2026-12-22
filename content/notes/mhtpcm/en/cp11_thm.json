@@ -1,0 +1,272 @@
+{
+ "id": "cp11_thm",
+ "lesson": "Thermal Properties of Matter (Std XI)",
+ "title": "Thermal Properties of Matter (Std XI)",
+ "sub": "expansion, specific heat, calorimetry, latent heat, conduction, Newton's law of cooling",
+ "read_min": 20,
+ "paper_q": "",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Calorimetry, expansion, conduction, cooling",
+     "form": "",
+     "keys": [
+      "cp_t11_heat"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Thermal Properties of Matter (Std XI)",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Temperature scales"
+      },
+      {
+       "h": "Thermal expansion: linear, area, volume"
+      },
+      {
+       "h": "Specific heat and calorimetry"
+      },
+      {
+       "h": "Change of state and latent heat"
+      },
+      {
+       "h": "Conduction, convection, radiation"
+      },
+      {
+       "h": "Newton's law of cooling"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**Linear expansion** ΔL = L α ΔT; β = 2α, γ = 3α.",
+      "**Specific heat** c: heat to raise 1 kg by 1 K; Q = m c ΔT.",
+      "**Latent heat** L: Q = m L at constant temperature.",
+      "**Principle of calorimetry**: heat lost = heat gained.",
+      "**Conduction rate** Q/t = k A ΔT / x.",
+      "**Newton's law of cooling**: rate of cooling ∝ (T − T₀) for small differences."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Scales and mixing",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Scales and mixing",
+     "items": [
+      "F = 9C/5 + 32; K = C + 273.15.",
+      "−40 °C = −40 °F.",
+      "Water specific heat 4200 J kg⁻¹ K⁻¹; latent heat of ice 3.34 × 10⁵ J/kg."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Formula sheet",
+   "goal": "every formula of the lesson with its symbols",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulas",
+     "head": [
+      "Quantity",
+      "Formula",
+      "Symbols / unit"
+     ],
+     "rows": [
+      [
+       "Linear expansion",
+       "ΔL = LαΔT",
+       "m"
+      ],
+      [
+       "Heat",
+       "Q = mcΔT",
+       "J"
+      ],
+      [
+       "Latent heat",
+       "Q = mL",
+       "J"
+      ],
+      [
+       "Conduction",
+       "Q/t = kAΔT/x",
+       "W"
+      ],
+      [
+       "Scales",
+       "C/5 = (F − 32)/9",
+       ""
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Final temperature of a mixture",
+       "hot and cold water mixed",
+       "heat lost = heat gained"
+      ],
+      [
+       "Expansion",
+       "rod length and α",
+       "ΔL = LαΔT"
+      ],
+      [
+       "Scale change",
+       "°C to °F",
+       "F = 9C/5 + 32"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "1 kg water at 80 °C + 1 kg at 20 °C. Final T?",
+       "50 °C (equal masses, same c)."
+      ],
+      [
+       "Steel rod 2 m, α = 1.2 × 10⁻⁵ /K, heated by 50 K. ΔL?",
+       "1.2 mm."
+      ],
+      [
+       "100 °C in °F?",
+       "212 °F."
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4 questions — answers in brackets",
+     "items": [
+      "Temperature same on C and F scales? [−40]",
+      "β in terms of α? [2α]",
+      "Heat to melt 2 kg ice at 0 °C (L = 3.34 × 10⁵)? [6.68 × 10⁵ J]",
+      "Unit of thermal conductivity? [W m⁻¹ K⁻¹]"
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Last look",
+     "items": [
+      "Q = mcΔT; Q = mL.",
+      "β = 2α, γ = 3α.",
+      "Heat lost = heat gained."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Equal masses of water",
+       "final temperature = average."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 9
+  },
+  {
+   "t": "trap",
+   "title": "Traps — where students lose marks",
+   "items": [
+    "Forgetting latent heat when ice melts.",
+    "Using °C where kelvin differences are fine — a difference of 1 °C = 1 K."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,291 @@
+{
+ "id": "cp11_opt",
+ "lesson": "Optics (Std XI)",
+ "title": "Optics (Std XI)",
+ "sub": "reflection, refraction, total internal reflection, prisms, lenses, power",
+ "read_min": 20,
+ "paper_q": "",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Lenses, mirrors, refraction",
+     "form": "",
+     "keys": [
+      "cp_o11_lens"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Optics (Std XI)",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Mirror formula and magnification"
+      },
+      {
+       "h": "Refraction and refractive index"
+      },
+      {
+       "h": "Total internal reflection, critical angle"
+      },
+      {
+       "h": "Lens formula and lens maker's idea"
+      },
+      {
+       "h": "Power of a lens; lenses in contact"
+      },
+      {
+       "h": "Prism and dispersion"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**Mirror formula** 1/v + 1/u = 1/f; f = R/2.",
+      "**Lens formula** 1/v − 1/u = 1/f (sign convention).",
+      "**Refractive index** n = c/v = sin i / sin r.",
+      "**Critical angle** sin C = 1/n.",
+      "**Power** P = 1/f (f in metres), unit dioptre.",
+      "Lenses in contact: P = P₁ + P₂."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Convex lens",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 260 140\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"10\" y1=\"70\" x2=\"250\" y2=\"70\" stroke=\"#222\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><path d=\"M130 15 Q145 70 130 125 Q115 70 130 15\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"40\" y1=\"40\" x2=\"130\" y2=\"40\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"130\" y1=\"40\" x2=\"220\" y2=\"100\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"185\" cy=\"70\" r=\"3\" fill=\"#222\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"180\" y=\"88\" fill=\"#222\">F</text><text x=\"10\" y=\"22\" fill=\"#222\">ray parallel to axis</text></svg>",
+       "say": "A ray parallel to the axis bends through the focus of a convex lens."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Convex lens",
+     "items": [
+      "Convex lens / concave mirror can form real images; concave lens / convex mirror only virtual, smaller images.",
+      "Light going from glass to air beyond C reflects totally (optical fibres, diamonds sparkle)."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Formula sheet",
+   "goal": "every formula of the lesson with its symbols",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulas",
+     "head": [
+      "Quantity",
+      "Formula",
+      "Symbols / unit"
+     ],
+     "rows": [
+      [
+       "Mirror",
+       "1/v + 1/u = 1/f",
+       ""
+      ],
+      [
+       "Lens",
+       "1/v − 1/u = 1/f",
+       ""
+      ],
+      [
+       "Magnification",
+       "m = v/u (lens), −v/u (mirror)",
+       ""
+      ],
+      [
+       "Power",
+       "P = 1/f",
+       "D"
+      ],
+      [
+       "Critical angle",
+       "sin C = 1/n",
+       ""
+      ],
+      [
+       "Apparent depth",
+       "real/apparent = n",
+       ""
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Image position",
+       "object distance and f",
+       "formula with signs"
+      ],
+      [
+       "Power of combination",
+       "two lenses in contact",
+       "add powers"
+      ],
+      [
+       "Critical angle",
+       "n given",
+       "sin C = 1/n"
+      ],
+      [
+       "Apparent depth",
+       "coin in water",
+       "real/n"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "Convex lens f = 10 cm, object at 30 cm. v?",
+       "1/v = 1/10 − 1/30 → v = 15 cm."
+      ],
+      [
+       "Lenses of +4 D and −2 D in contact?",
+       "+2 D, f = 50 cm."
+      ],
+      [
+       "Critical angle for n = 2?",
+       "sin C = ½ → 30°."
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4 questions — answers in brackets",
+     "items": [
+      "Power of a lens of f = 25 cm? [+4 D]",
+      "Image of a convex mirror is always? [virtual, small, erect]",
+      "Coin 12 cm deep in water (n = 4/3) appears at? [9 cm]",
+      "f of a concave mirror of R = 20 cm? [10 cm]"
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Last look",
+     "items": [
+      "Mirror 1/v + 1/u = 1/f; lens 1/v − 1/u = 1/f.",
+      "P = 1/f (m); powers add.",
+      "sin C = 1/n."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Power",
+       "f in cm → P = 100/f."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 9
+  },
+  {
+   "t": "trap",
+   "title": "Traps — where students lose marks",
+   "items": [
+    "Taking f in cm inside P = 1/f.",
+    "Mixing the mirror and lens formulas."
+   ]
+  }
+ ]
+}

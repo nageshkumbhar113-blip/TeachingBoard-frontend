@@ -1,0 +1,277 @@
+{
+ "id": "cp11_mip",
+ "lesson": "Motion in a Plane (Std XI)",
+ "title": "Motion in a Plane (Std XI)",
+ "sub": "projectile motion, uniform circular motion, relative velocity",
+ "read_min": 20,
+ "paper_q": "",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Projectile: range, height, time",
+     "form": "",
+     "keys": [
+      "cp_m11_proj"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Motion in a Plane (Std XI)",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Motion in two dimensions with vectors"
+      },
+      {
+       "h": "Projectile thrown at an angle"
+      },
+      {
+       "h": "Time of flight, greatest height, range"
+      },
+      {
+       "h": "Horizontal projectile from a height"
+      },
+      {
+       "h": "Uniform circular motion: centripetal acceleration"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**Projectile**: moves under gravity only; horizontal speed stays u cos θ.",
+      "**Time of flight** T = 2u sin θ / g.",
+      "**Greatest height** H = u² sin²θ /(2g).",
+      "**Range** R = u² sin 2θ / g; largest at 45° (R = u²/g).",
+      "Angles θ and (90° − θ) give the same range.",
+      "**Centripetal acceleration** a = v²/r = rω²."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "The path of a projectile",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 260 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"20\" y1=\"130\" x2=\"250\" y2=\"130\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><path d=\"M20 130 Q130 -20 240 130\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2\"/><line x1=\"20\" y1=\"130\" x2=\"70\" y2=\"70\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"55\" y=\"110\" fill=\"#222\">θ</text><text x=\"70\" y=\"65\" fill=\"#222\">u</text><line x1=\"130\" y1=\"55\" x2=\"130\" y2=\"130\" stroke=\"#222\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"135\" y=\"95\" fill=\"#222\">H</text><text x=\"120\" y=\"145\" fill=\"#222\">R</text></svg>",
+       "say": "The path is a parabola: steady speed sideways, slowing and falling up and down."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "The path of a projectile",
+     "items": [
+      "Thrown horizontally from height h: time t = √(2h/g), distance = u √(2h/g).",
+      "At the top the velocity is u cos θ (horizontal) and the acceleration is still g downwards."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Formula sheet",
+   "goal": "every formula of the lesson with its symbols",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulas",
+     "head": [
+      "Quantity",
+      "Formula",
+      "Symbols / unit"
+     ],
+     "rows": [
+      [
+       "Time of flight",
+       "T = 2u sin θ / g",
+       "s"
+      ],
+      [
+       "Greatest height",
+       "H = u² sin²θ / 2g",
+       "m"
+      ],
+      [
+       "Range",
+       "R = u² sin 2θ / g",
+       "m"
+      ],
+      [
+       "Horizontal throw",
+       "t = √(2h/g)",
+       "s"
+      ],
+      [
+       "Centripetal",
+       "a = v²/r",
+       "m/s²"
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Range / height / time",
+       "speed and angle given",
+       "use the three formulas"
+      ],
+      [
+       "Same range",
+       "two angles",
+       "θ and 90° − θ"
+      ],
+      [
+       "Horizontal throw",
+       "from a cliff or table",
+       "t = √(2h/g)"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "u = 20 m/s at 45° (g = 10). Range?",
+       "400 × 1 / 10 = 40 m."
+      ],
+      [
+       "u = 20 m/s at 30°. Time of flight?",
+       "2 × 20 × ½ /10 = 2 s."
+      ],
+      [
+       "Ball rolled off a 20 m cliff at 5 m/s. Distance?",
+       "t = 2 s → 10 m."
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4 questions — answers in brackets",
+     "items": [
+      "Angle for the greatest range? [45°]",
+      "Speed at the top for u at θ? [u cos θ]",
+      "Range at 30° equals range at? [60°]",
+      "Time to fall 45 m from rest (g = 10)? [3 s]"
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Last look",
+     "items": [
+      "T = 2u sin θ/g; H = u² sin²θ/2g; R = u² sin 2θ/g.",
+      "Horizontal speed never changes."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "H and T",
+       "H = gT²/8."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 9
+  },
+  {
+   "t": "trap",
+   "title": "Traps — where students lose marks",
+   "items": [
+    "Using sin θ for the range.",
+    "Saying the velocity is zero at the top."
+   ]
+  }
+ ]
+}

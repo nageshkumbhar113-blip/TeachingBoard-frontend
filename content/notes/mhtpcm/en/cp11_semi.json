@@ -1,0 +1,272 @@
+{
+ "id": "cp11_semi",
+ "lesson": "Semiconductors (Std XI)",
+ "title": "Semiconductors (Std XI)",
+ "sub": "conductors, insulators, semiconductors, intrinsic and extrinsic, p and n type",
+ "read_min": 20,
+ "paper_q": "",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Kinds of semiconductors",
+     "form": "",
+     "keys": [
+      "cp_s11_semi"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Semiconductors (Std XI)",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Energy bands: valence and conduction"
+      },
+      {
+       "h": "Conductors, insulators, semiconductors"
+      },
+      {
+       "h": "Intrinsic semiconductors: electrons and holes"
+      },
+      {
+       "h": "Doping: n-type and p-type"
+      },
+      {
+       "h": "Majority and minority carriers"
+      },
+      {
+       "h": "Effect of temperature"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**Band gap**: insulator large (> 3 eV), semiconductor small (about 1 eV), conductor none (bands overlap).",
+      "**Intrinsic**: pure Si or Ge; ne = nh.",
+      "**n-type**: doped with a pentavalent atom (P, As) — electrons are majority carriers.",
+      "**p-type**: doped with a trivalent atom (B, Al, Ga) — holes are majority carriers.",
+      "A doped crystal stays electrically neutral.",
+      "Heating a semiconductor lowers its resistance."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Doping in one table",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "n-type and p-type",
+     "head": [
+      "Type",
+      "Dopant",
+      "Majority carriers",
+      "Example"
+     ],
+     "rows": [
+      [
+       "n-type",
+       "pentavalent (donor)",
+       "electrons",
+       "Si + P"
+      ],
+      [
+       "p-type",
+       "trivalent (acceptor)",
+       "holes",
+       "Si + B"
+      ]
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Formula sheet",
+   "goal": "every formula of the lesson with its symbols",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulas",
+     "head": [
+      "Quantity",
+      "Formula",
+      "Symbols / unit"
+     ],
+     "rows": [
+      [
+       "Intrinsic",
+       "ne = nh = ni",
+       ""
+      ],
+      [
+       "Mass action",
+       "ne × nh = ni²",
+       ""
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Name the type",
+       "dopant given",
+       "pentavalent → n, trivalent → p"
+      ],
+      [
+       "Carriers",
+       "majority / minority",
+       "n: electrons majority"
+      ],
+      [
+       "Temperature effect",
+       "resistance on heating",
+       "falls"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "Si doped with arsenic. Type?",
+       "pentavalent → n-type."
+      ],
+      [
+       "Si doped with boron. Majority carriers?",
+       "holes (p-type)."
+      ],
+      [
+       "ni = 10¹⁶, ne = 10²². nh?",
+       "ni²/ne = 10¹⁰."
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4 questions — answers in brackets",
+     "items": [
+      "Band gap of an insulator is? [large]",
+      "Charge of an n-type crystal? [neutral]",
+      "Minority carriers in p-type? [electrons]",
+      "Conductivity of a semiconductor on heating? [rises]"
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Last look",
+     "items": [
+      "Pentavalent → n (electrons); trivalent → p (holes).",
+      "ne nh = ni².",
+      "Heat lowers the resistance of a semiconductor."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Doping",
+       "P for Pentavalent; n for Negative carriers."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 9
+  },
+  {
+   "t": "trap",
+   "title": "Traps — where students lose marks",
+   "items": [
+    "Saying an n-type crystal is negatively charged.",
+    "Saying heating raises a semiconductor's resistance."
+   ]
+  }
+ ]
+}

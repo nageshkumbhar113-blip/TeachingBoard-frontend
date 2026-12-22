@@ -1,0 +1,277 @@
+{
+ "id": "cp11_grav",
+ "lesson": "Gravitation (Std XI)",
+ "title": "Gravitation (Std XI)",
+ "sub": "Newton's law, g with height and depth, orbits, escape speed, Kepler's laws",
+ "read_min": 20,
+ "paper_q": "",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "g with height / depth, escape and orbital speed, Kepler",
+     "form": "",
+     "keys": [
+      "cp_g11_grav"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Gravitation (Std XI)",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Newton's law of gravitation"
+      },
+      {
+       "h": "Acceleration due to gravity g = GM/R²"
+      },
+      {
+       "h": "Change of g with height and depth"
+      },
+      {
+       "h": "Orbital speed and period of a satellite"
+      },
+      {
+       "h": "Escape speed"
+      },
+      {
+       "h": "Kepler's three laws"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**Gravitational force** F = G m₁ m₂ / r², G = 6.67 × 10⁻¹¹ N m² kg⁻².",
+      "**g at the surface** = GM/R².",
+      "**Orbital speed** (close to Earth) vo = √(gR) ≈ 7.9 km/s.",
+      "**Escape speed** ve = √(2gR) ≈ 11.2 km/s = √2 vo.",
+      "**Kepler III**: T² ∝ r³.",
+      "**Weightlessness** in orbit: the body and the satellite fall together."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "g away from the surface",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "g away from the surface",
+     "items": [
+      "Height h: g(h) = g R²/(R + h)²; for small h, g(1 − 2h/R).",
+      "Depth d: g(d) = g (1 − d/R); zero at the centre.",
+      "Satellite at height h: v = √(GM/(R + h)), T = 2π√((R + h)³/GM)."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Formula sheet",
+   "goal": "every formula of the lesson with its symbols",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulas",
+     "head": [
+      "Quantity",
+      "Formula",
+      "Symbols / unit"
+     ],
+     "rows": [
+      [
+       "Gravitation",
+       "F = Gm₁m₂/r²",
+       "N"
+      ],
+      [
+       "Surface g",
+       "g = GM/R²",
+       "m/s²"
+      ],
+      [
+       "Height",
+       "g(h) = gR²/(R + h)²",
+       ""
+      ],
+      [
+       "Depth",
+       "g(d) = g(1 − d/R)",
+       ""
+      ],
+      [
+       "Escape speed",
+       "ve = √(2GM/R)",
+       "m/s"
+      ],
+      [
+       "Kepler III",
+       "T² ∝ r³",
+       ""
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "g at a height or depth",
+       "h = R, d = R/2",
+       "use the two formulas"
+      ],
+      [
+       "Escape vs orbital speed",
+       "ratio",
+       "ve = √2 vo"
+      ],
+      [
+       "Period of an orbit",
+       "radius made 4 times",
+       "T ∝ r^(3/2) → 8 times"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "g at height h = R?",
+       "g R²/(2R)² = g/4."
+      ],
+      [
+       "g at depth R/2?",
+       "g(1 − ½) = g/2."
+      ],
+      [
+       "Orbit radius made 4 times. Period?",
+       "T ∝ r^(3/2) → 8 T."
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4 questions — answers in brackets",
+     "items": [
+      "g at the centre of the Earth? [zero]",
+      "Escape speed of Earth? [about 11.2 km/s]",
+      "ve/vo? [√2]",
+      "Unit of G? [N m² kg⁻²]"
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Last look",
+     "items": [
+      "F = Gm₁m₂/r²; g = GM/R².",
+      "Height: R²/(R + h)²; depth: (1 − d/R).",
+      "ve = √(2gR) = √2 vo; T² ∝ r³."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Escape speed",
+       "does not depend on the mass of the body thrown."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 9
+  },
+  {
+   "t": "trap",
+   "title": "Traps — where students lose marks",
+   "items": [
+    "Using h in place of R + h in the orbit formulas.",
+    "Thinking g is largest at the centre."
+   ]
+  }
+ ]
+}

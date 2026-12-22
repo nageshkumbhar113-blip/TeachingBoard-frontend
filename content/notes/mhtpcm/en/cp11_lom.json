@@ -1,0 +1,291 @@
+{
+ "id": "cp11_lom",
+ "lesson": "Laws of Motion (Std XI)",
+ "title": "Laws of Motion (Std XI)",
+ "sub": "Newton's laws, momentum, impulse, friction, apparent weight, connected bodies",
+ "read_min": 20,
+ "paper_q": "",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Lift, pulleys, recoil, friction",
+     "form": "",
+     "keys": [
+      "cp_l11_newton"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Laws of Motion (Std XI)",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Newton's three laws"
+      },
+      {
+       "h": "Momentum and impulse"
+      },
+      {
+       "h": "Conservation of momentum (recoil)"
+      },
+      {
+       "h": "Apparent weight in a lift"
+      },
+      {
+       "h": "Connected bodies and pulleys"
+      },
+      {
+       "h": "Friction: static, kinetic, angle of repose"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**Second law** F = dp/dt = ma.",
+      "**Impulse** = F × t = change in momentum.",
+      "**Third law**: action and reaction are equal, opposite and act on different bodies.",
+      "**Limiting friction** f = μs N.",
+      "**Angle of repose**: tan θ = μs.",
+      "Momentum is conserved when no outside force acts."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Two masses on a pulley",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 200 170\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><circle cx=\"100\" cy=\"30\" r=\"18\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"82\" y1=\"30\" x2=\"82\" y2=\"110\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"118\" y1=\"30\" x2=\"118\" y2=\"80\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"66\" y=\"110\" width=\"32\" height=\"30\" fill=\"#f5b041\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"102\" y=\"80\" width=\"32\" height=\"30\" fill=\"#85c1e9\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"74\" y=\"130\" fill=\"#222\">m₁</text><text x=\"110\" y=\"100\" fill=\"#222\">m₂</text><line x1=\"100\" y1=\"12\" x2=\"100\" y2=\"0\" stroke=\"#222\" stroke-width=\"3\"/></svg>",
+       "say": "The heavier mass goes down; both move with the same acceleration."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Two masses on a pulley",
+     "items": [
+      "a = (m₁ − m₂) g /(m₁ + m₂); T = 2 m₁ m₂ g /(m₁ + m₂).",
+      "Lift going up with a: apparent weight m(g + a); down: m(g − a); free fall: 0."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Formula sheet",
+   "goal": "every formula of the lesson with its symbols",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulas",
+     "head": [
+      "Quantity",
+      "Formula",
+      "Symbols / unit"
+     ],
+     "rows": [
+      [
+       "Second law",
+       "F = ma",
+       "N"
+      ],
+      [
+       "Impulse",
+       "J = FΔt = Δp",
+       "N s"
+      ],
+      [
+       "Recoil",
+       "MV = mv",
+       ""
+      ],
+      [
+       "Friction",
+       "f = μN",
+       "N"
+      ],
+      [
+       "Angle of repose",
+       "tan θ = μ",
+       ""
+      ],
+      [
+       "Pulley",
+       "a = (m₁ − m₂)g/(m₁ + m₂)",
+       "m/s²"
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Apparent weight",
+       "lift up / down",
+       "m(g ± a)"
+      ],
+      [
+       "Recoil of a gun",
+       "bullet mass and speed",
+       "MV = mv"
+      ],
+      [
+       "Least force to move a block",
+       "μ and mass",
+       "μmg"
+      ],
+      [
+       "Pulley masses",
+       "two masses on a string",
+       "a = (m₁ − m₂)g/(m₁ + m₂)"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "60 kg man in a lift going up at 2 m/s² (g = 10). Reading?",
+       "60 × 12 = 720 N."
+      ],
+      [
+       "5 kg gun fires a 20 g bullet at 500 m/s. Recoil?",
+       "0.02 × 500 /5 = 2 m/s."
+      ],
+      [
+       "μ = 0.5, block of 4 kg. Least force?",
+       "0.5 × 40 = 20 N."
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4 questions — answers in brackets",
+     "items": [
+      "Apparent weight in free fall? [zero]",
+      "Impulse unit? [N s]",
+      "Masses 3 kg and 1 kg on a pulley; a? [5 m/s²]",
+      "Angle of repose for μ = 1? [45°]"
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Last look",
+     "items": [
+      "F = ma; impulse = Δp.",
+      "Lift: m(g ± a).",
+      "f = μN; tan θ = μ."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Action–reaction",
+       "never cancel — they act on different bodies."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 9
+  },
+  {
+   "t": "trap",
+   "title": "Traps — where students lose marks",
+   "items": [
+    "Using grams in momentum without changing to kg.",
+    "Cancelling action and reaction on one body."
+   ]
+  }
+ ]
+}

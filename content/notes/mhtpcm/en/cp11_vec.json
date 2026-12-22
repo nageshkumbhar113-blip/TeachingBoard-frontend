@@ -1,0 +1,283 @@
+{
+ "id": "cp11_vec",
+ "lesson": "Vectors (Std XI)",
+ "title": "Vectors (Std XI)",
+ "sub": "resultant, resolution, dot and cross product",
+ "read_min": 20,
+ "paper_q": "",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Resultant, dot and cross product",
+     "form": "",
+     "keys": [
+      "cp_v11_res"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Vectors (Std XI)",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Scalars and vectors"
+      },
+      {
+       "h": "Adding vectors: triangle and parallelogram laws"
+      },
+      {
+       "h": "Resolution into components"
+      },
+      {
+       "h": "Unit vectors î, ĵ, k̂"
+      },
+      {
+       "h": "Dot (scalar) product"
+      },
+      {
+       "h": "Cross (vector) product"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**Vector**: has size and direction (displacement, force); a scalar has size only (mass, work).",
+      "**Resultant** of A and B at angle θ: R = √(A² + B² + 2AB cos θ).",
+      "**Components**: Ax = A cos θ, Ay = A sin θ.",
+      "**Dot product** A · B = AB cos θ (a scalar).",
+      "**Cross product** |A × B| = AB sin θ, perpendicular to both (right-hand rule).",
+      "**Unit vector** = vector ÷ its magnitude."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Parallelogram law",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 250 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"30\" y1=\"130\" x2=\"170\" y2=\"130\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"30\" y1=\"130\" x2=\"90\" y2=\"40\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"90\" y1=\"40\" x2=\"230\" y2=\"40\" stroke=\"#222\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"170\" y1=\"130\" x2=\"230\" y2=\"40\" stroke=\"#222\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"30\" y1=\"130\" x2=\"228\" y2=\"42\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"100\" y=\"146\" fill=\"#222\">A</text><text x=\"45\" y=\"80\" fill=\"#222\">B</text><text x=\"130\" y=\"80\" fill=\"#222\">R</text><text x=\"48\" y=\"122\" fill=\"#222\">θ</text></svg>",
+       "say": "Draw both vectors from one point; the diagonal of the parallelogram is the resultant."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Parallelogram law",
+     "items": [
+      "Same direction: R = A + B (largest). Opposite: R = |A − B| (smallest).",
+      "At 90°: R = √(A² + B²).",
+      "A · B = AxBx + AyBy + AzBz; î · î = 1, î · ĵ = 0; î × ĵ = k̂."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Formula sheet",
+   "goal": "every formula of the lesson with its symbols",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulas",
+     "head": [
+      "Quantity",
+      "Formula",
+      "Symbols / unit"
+     ],
+     "rows": [
+      [
+       "Resultant",
+       "R = √(A² + B² + 2AB cos θ)",
+       ""
+      ],
+      [
+       "Direction",
+       "tan α = B sin θ /(A + B cos θ)",
+       ""
+      ],
+      [
+       "Dot product",
+       "A · B = AB cos θ",
+       ""
+      ],
+      [
+       "Cross product",
+       "|A × B| = AB sin θ",
+       ""
+      ],
+      [
+       "Angle between",
+       "cos θ = A · B /(AB)",
+       ""
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Resultant of two forces",
+       "two forces and the angle",
+       "law of cosines form"
+      ],
+      [
+       "Dot product from components",
+       "î, ĵ, k̂ form",
+       "multiply like components, add"
+      ],
+      [
+       "Perpendicular vectors",
+       "A · B = 0",
+       "set the dot product to zero"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "Forces 3 N and 4 N at 90°. Resultant?",
+       "√(9 + 16) = 5 N."
+      ],
+      [
+       "A = 2î + 3ĵ, B = 4î − ĵ. A · B?",
+       "8 − 3 = 5."
+      ],
+      [
+       "|A × B| for 4 and 5 at 30°?",
+       "4 × 5 × ½ = 10."
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "5 questions — answers in brackets",
+     "items": [
+      "Least resultant of 5 N and 8 N? [3 N]",
+      "î × ĵ = ? [k̂]",
+      "A · B when θ = 90°? [0]",
+      "Resultant of 6 and 8 at 0°? [14]",
+      "Component of 10 N at 60° along x? [5 N]"
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Last look",
+     "items": [
+      "R = √(A² + B² + 2AB cos θ).",
+      "Dot: cos, scalar; cross: sin, vector.",
+      "Perpendicular ⇒ dot = 0."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Range of R",
+       "|A − B| ≤ R ≤ A + B."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 9
+  },
+  {
+   "t": "trap",
+   "title": "Traps — where students lose marks",
+   "items": [
+    "Using sin in the dot product.",
+    "Adding magnitudes directly when the angle is not 0°."
+   ]
+  }
+ ]
+}

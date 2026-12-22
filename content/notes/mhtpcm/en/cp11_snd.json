@@ -1,0 +1,266 @@
+{
+ "id": "cp11_snd",
+ "lesson": "Sound (Std XI)",
+ "title": "Sound (Std XI)",
+ "sub": "speed of sound, Doppler effect, characteristics of sound",
+ "read_min": 20,
+ "paper_q": "",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Speed of sound and the Doppler effect",
+     "form": "",
+     "keys": [
+      "cp_s11_sound"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Sound (Std XI)",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Sound as a longitudinal wave"
+      },
+      {
+       "h": "Speed in gases: Newton and Laplace"
+      },
+      {
+       "h": "Effect of temperature and humidity"
+      },
+      {
+       "h": "Echo and reflection"
+      },
+      {
+       "h": "Doppler effect"
+      },
+      {
+       "h": "Loudness, pitch, quality"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**Speed of sound** v = √(γP/ρ) (Laplace).",
+      "v ∝ √T (kelvin); pressure alone does not change v.",
+      "**Echo**: needs a reflecting surface at least about 17 m away (0.1 s).",
+      "**Doppler effect**: the heard frequency changes when the source or listener moves.",
+      "**Pitch** depends on frequency; **loudness** on amplitude (intensity).",
+      "**Quality (timbre)** depends on the overtones."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Doppler formula",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Doppler formula",
+     "items": [
+      "Heard frequency n₁ = n (v + vL)/(v − vS) when listener and source come closer; n (v − vL)/(v + vS) when they move apart.",
+      "Source coming towards you: higher pitch; going away: lower."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Formula sheet",
+   "goal": "every formula of the lesson with its symbols",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulas",
+     "head": [
+      "Quantity",
+      "Formula",
+      "Symbols / unit"
+     ],
+     "rows": [
+      [
+       "Laplace",
+       "v = √(γP/ρ)",
+       "m/s"
+      ],
+      [
+       "Temperature",
+       "v₂/v₁ = √(T₂/T₁)",
+       ""
+      ],
+      [
+       "Doppler (coming closer)",
+       "n₁ = n(v + vL)/(v − vS)",
+       "Hz"
+      ],
+      [
+       "Echo",
+       "distance = v t /2",
+       "m"
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Speed at another temperature",
+       "T in kelvin",
+       "v ∝ √T"
+      ],
+      [
+       "Doppler frequency",
+       "train / car approaching",
+       "n(v)/(v − vS)"
+      ],
+      [
+       "Echo distance",
+       "time of echo",
+       "vt/2"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "v = 330 m/s at 273 K. At 1092 K?",
+       "√4 = 2 → 660 m/s."
+      ],
+      [
+       "330 Hz source moves towards you at 30 m/s (v = 330). Heard?",
+       "330 × 330/300 = 363 Hz."
+      ],
+      [
+       "Echo after 2 s (v = 340). Distance?",
+       "340 m."
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4 questions — answers in brackets",
+     "items": [
+      "Does pressure change the speed of sound? [no]",
+      "Pitch depends on? [frequency]",
+      "Source moving away: pitch? [lower]",
+      "Minimum distance for an echo (v = 340)? [17 m]"
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Last look",
+     "items": [
+      "v = √(γP/ρ) ∝ √T.",
+      "Doppler: closer → higher.",
+      "Echo: d = vt/2."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Doppler signs",
+       "approach → numerator up / denominator down."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 9
+  },
+  {
+   "t": "trap",
+   "title": "Traps — where students lose marks",
+   "items": [
+    "Using °C in √T.",
+    "Forgetting to halve the echo time."
+   ]
+  }
+ ]
+}
