@@ -1,0 +1,37 @@
+{
+ "kind": "g2_reflect",
+ "items": [
+  {
+   "title": "परावर्तनाचे कोन",
+   "goal": "कोन स्तंभिकेपासून मोजायचे; i = r",
+   "demo": {
+    "title": "पृष्ठभागाशी दिलेला कोन",
+    "q": "आपाती किरण आरशाच्या पृष्ठभागाशी 30° कोन करतो. परावर्तन कोन किती?",
+    "opts": {
+     "A": "30°",
+     "B": "60°",
+     "C": "90°",
+     "D": "120°"
+    },
+    "steps": [
+     {
+      "h": "पायरी 1: स्तंभिकेपासून कोन",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 150\" width=\"320\" height=\"150\"><line x1=\"40\" y1=\"120\" x2=\"280\" y2=\"120\" stroke=\"currentColor\" stroke-width=\"4\"/><line x1=\"160\" y1=\"120\" x2=\"160\" y2=\"20\" stroke=\"#868e96\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/><line x1=\"82.05771365940052\" y1=\"75\" x2=\"160\" y2=\"120\" stroke=\"#1c7ed6\" stroke-width=\"2.5\"/><line x1=\"160\" y1=\"120\" x2=\"237.94228634059948\" y2=\"75\" stroke=\"#e8590c\" stroke-width=\"2.5\"/><text x=\"140\" y=\"70\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"13\" fill=\"#1c7ed6\">i = 60°</text><text x=\"182\" y=\"70\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"13\" fill=\"#e8590c\">r = 60°</text><text x=\"160\" y=\"16\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"12\">स्तंभिका</text><text x=\"160\" y=\"142\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"12\">आरसा</text></svg>",
+      "board": [
+       "स्तंभिका आरशाला लंब: 90°",
+       "आपतन कोन i = 90 − 30 = 60°"
+      ]
+     },
+     {
+      "h": "पायरी 2: नियम",
+      "board": [
+       "r = i = 60°"
+      ]
+     }
+    ],
+    "answer": "म्हणून बरोबर उत्तर B, 60°.",
+    "trap": "30° हा पृष्ठभागाशी कोन आहे, आपतन कोन नाही."
+   }
+  }
+ ]
+}

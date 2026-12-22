@@ -1,0 +1,39 @@
+{
+ "kind": "n8x_temp",
+ "items": [
+  {
+   "title": "तापमानातील फरक",
+   "goal": "C मधील 5 अंशांचा फरक = F मधील 9 अंश",
+   "demo": {
+    "title": "फरकाचे रूपांतर",
+    "q": "सेल्सिअस श्रेणीतील 10 अंशांचा फरक फॅरेनहाईट श्रेणीत किती?",
+    "opts": {
+     "A": "50°",
+     "B": "18°",
+     "C": "42°",
+     "D": "10°"
+    },
+    "steps": [
+     {
+      "h": "पायरी 1: फक्त फरक",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 330 110\" width=\"330\" height=\"110\"><rect x=\"50\" y=\"14\" width=\"20\" height=\"72\" rx=\"9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"60\" y=\"104\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" >°C</text><text x=\"96\" y=\"22\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"12\">100</text><text x=\"96\" y=\"86\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"12\">0</text><rect x=\"155\" y=\"14\" width=\"20\" height=\"72\" rx=\"9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"165\" y=\"104\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" >°F</text><text x=\"201\" y=\"22\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"12\">212</text><text x=\"201\" y=\"86\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"12\">32</text><rect x=\"260\" y=\"14\" width=\"20\" height=\"72\" rx=\"9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"270\" y=\"104\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" >K</text><text x=\"306\" y=\"22\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"12\">373</text><text x=\"306\" y=\"86\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"12\">273</text><text x=\"165\" y=\"54\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"12\" fill=\"#e8590c\">0 ते 100 = 32 ते 212 = 273 ते 373</text></svg>",
+      "board": [
+       "100 अंश C फरक = 180 अंश F फरक",
+       "म्हणून 1 अंश C = 1.8 अंश F"
+      ]
+     },
+     {
+      "h": "पायरी 2: गुणाकार",
+      "board": [
+       "10 × 1.8 = 18°"
+      ],
+      "again": "फरकात 32 मिळवायचे नाहीत; 32 फक्त तापमानाचे आकडे बदलताना."
+     }
+    ],
+    "answer": "म्हणून बरोबर उत्तर B, 18°.",
+    "trap": "50° म्हणजे 32 मिळवले; फरक बदलताना 32 नको.",
+    "tip": "−40 या तापमानाला C व F चा आकडा सारखाच असतो."
+   }
+  }
+ ]
+}

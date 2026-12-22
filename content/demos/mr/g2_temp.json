@@ -1,0 +1,38 @@
+{
+ "kind": "g2_temp",
+ "items": [
+  {
+   "title": "तापमान: °C, °F व K",
+   "goal": "F = C × 9 ÷ 5 + 32, K = C + 273",
+   "demo": {
+    "title": "रूपांतर",
+    "q": "50 °F तापमान केल्व्हिन श्रेणीमध्ये किती?",
+    "opts": {
+     "A": "283 K",
+     "B": "323 K",
+     "C": "10 K",
+     "D": "223 K"
+    },
+    "steps": [
+     {
+      "h": "पायरी 1: आधी सेल्सिअस",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 330 110\" width=\"330\" height=\"110\"><rect x=\"50\" y=\"14\" width=\"20\" height=\"72\" rx=\"9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"60\" y=\"104\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" >°C</text><text x=\"96\" y=\"22\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"12\">100</text><text x=\"96\" y=\"86\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"12\">0</text><rect x=\"155\" y=\"14\" width=\"20\" height=\"72\" rx=\"9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"165\" y=\"104\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" >°F</text><text x=\"201\" y=\"22\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"12\">212</text><text x=\"201\" y=\"86\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"12\">32</text><rect x=\"260\" y=\"14\" width=\"20\" height=\"72\" rx=\"9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"270\" y=\"104\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" >K</text><text x=\"306\" y=\"22\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"12\">373</text><text x=\"306\" y=\"86\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"12\">273</text><text x=\"165\" y=\"54\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"12\" fill=\"#e8590c\">0 ते 100 = 32 ते 212 = 273 ते 373</text></svg>",
+      "board": [
+       "C = (F − 32) × 5 ÷ 9",
+       "(50 − 32) × 5 ÷ 9 = 18 × 5 ÷ 9 = 10 °C"
+      ]
+     },
+     {
+      "h": "पायरी 2: केल्व्हिन",
+      "board": [
+       "K = 10 + 273 = 283 K"
+      ],
+      "again": "फॅरेनहाईटमधून थेट केल्व्हिन नाही; आधी सेल्सिअस काढा, मग 273 मिळवा."
+     }
+    ],
+    "answer": "म्हणून बरोबर उत्तर A, 283 K.",
+    "trap": "323 K म्हणजे 50 हे सेल्सिअस समजून 273 मिळवले."
+   }
+  }
+ ]
+}

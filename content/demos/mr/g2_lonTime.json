@@ -1,0 +1,38 @@
+{
+ "kind": "g2_lonTime",
+ "items": [
+  {
+   "title": "रेखावृत्तावरून वेळ",
+   "goal": "1° = 4 मिनिटे; पूर्वेकडे वेळ पुढे",
+   "demo": {
+    "title": "दुसऱ्या ठिकाणची वेळ",
+    "q": "0° रेखावृत्तावर स. 8.00 वाजले असताना 45° पूर्व रेखावृत्तावर किती वाजले?",
+    "opts": {
+     "A": "स. 5.00",
+     "B": "स. 11.00",
+     "C": "दु. 12.00",
+     "D": "स. 8.45"
+    },
+    "steps": [
+     {
+      "h": "पायरी 1: फरक",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 330 70\" width=\"330\" height=\"70\"><line x1=\"20\" y1=\"40\" x2=\"310\" y2=\"40\" stroke=\"currentColor\" stroke-width=\"2\"/><circle cx=\"165\" cy=\"40\" r=\"6\" fill=\"#1c7ed6\"/><text x=\"165\" y=\"24\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" fill=\"#1c7ed6\" font-size=\"12\">0° </text><circle cx=\"201\" cy=\"40\" r=\"6\" fill=\"#e8590c\"/><text x=\"201\" y=\"24\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" fill=\"#e8590c\" font-size=\"12\">45° पू</text><text x=\"165\" y=\"62\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"11\">0° ग्रीनिच</text></svg>",
+      "board": [
+       "45 − 0 = 45°",
+       "45 × 4 = 180 मिनिटे = 3 तास"
+      ]
+     },
+     {
+      "h": "पायरी 2: दिशा",
+      "board": [
+       "पूर्वेकडे सूर्य आधी उगवतो → वेळ पुढे",
+       "8.00 + 3 = स. 11.00"
+      ]
+     }
+    ],
+    "answer": "म्हणून बरोबर उत्तर B, स. 11.00.",
+    "trap": "स. 5.00 म्हणजे वेळ मागे नेली; पूर्वेकडे वेळ पुढे असते."
+   }
+  }
+ ]
+}

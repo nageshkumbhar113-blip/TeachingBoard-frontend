@@ -1,0 +1,36 @@
+{
+ "kind": "n8x_reflect",
+ "items": [
+  {
+   "title": "आपाती व परावर्तित किरणांतील कोन",
+   "goal": "दोन्हींमधील कोन = i + r = 2i",
+   "demo": {
+    "title": "किरणांमधील कोन",
+    "q": "आपतन कोन 35° असल्यास आपाती किरण व परावर्तित किरण यांतील कोन किती?",
+    "opts": {
+     "A": "35°",
+     "B": "55°",
+     "C": "70°",
+     "D": "110°"
+    },
+    "steps": [
+     {
+      "h": "पायरी 1: आकृती",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 150\" width=\"320\" height=\"150\"><line x1=\"40\" y1=\"120\" x2=\"280\" y2=\"120\" stroke=\"currentColor\" stroke-width=\"4\"/><line x1=\"160\" y1=\"120\" x2=\"160\" y2=\"20\" stroke=\"#868e96\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/><line x1=\"108.37812072840586\" y1=\"46.27631601399074\" x2=\"160\" y2=\"120\" stroke=\"#1c7ed6\" stroke-width=\"2.5\"/><line x1=\"160\" y1=\"120\" x2=\"211.62187927159414\" y2=\"46.27631601399074\" stroke=\"#e8590c\" stroke-width=\"2.5\"/><text x=\"140\" y=\"70\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"13\" fill=\"#1c7ed6\">i = 35°</text><text x=\"182\" y=\"70\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"13\" fill=\"#e8590c\">r = 35°</text><text x=\"160\" y=\"16\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"12\">स्तंभिका</text><text x=\"160\" y=\"142\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"12\">आरसा</text></svg>",
+      "board": [
+       "i = 35°, r = 35°"
+      ]
+     },
+     {
+      "h": "पायरी 2: बेरीज",
+      "board": [
+       "35 + 35 = 70°"
+      ]
+     }
+    ],
+    "answer": "म्हणून बरोबर उत्तर C, 70°.",
+    "trap": "55° हा आरशाशी कोन आहे (90 − 35)."
+   }
+  }
+ ]
+}
