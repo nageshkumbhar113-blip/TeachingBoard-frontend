@@ -47,6 +47,19 @@ async function stream() {
   if (!s) s = await call('POST', '/liveStreams?part=id,snippet,cdn,contentDetails', { snippet: { title: 'NKs Night Lives' }, cdn: { ingestionType: 'rtmp', resolution: '1080p', frameRate: '30fps' }, contentDetails: { isReusable: true } });
   return { id: s.id, server: s.cdn.ingestionInfo.ingestionAddress, key: s.cdn.ingestionInfo.streamName };
 }
+// 🧹 owner 2026-12-22 fix: a live left from a stopped run stays bound to our stream, and YouTube then starts THAT one
+// instead of the new one. Before a new live: the old ones on our stream are ended (live) or deleted (never started).
+async function clearStream(streamId) {
+  for (const st of ['upcoming', 'active']) {
+    const r = await call('GET', `/liveBroadcasts?part=id,status,contentDetails&broadcastStatus=${st}&maxResults=50`);
+    for (const b of r.items || []) {
+      if (b.contentDetails?.boundStreamId !== streamId) continue;
+      if (b.status?.lifeCycleStatus === 'live') await complete(b.id).catch(() => {});
+      else await call('DELETE', `/liveBroadcasts?id=${b.id}`).catch(() => {});
+    }
+  }
+}
+const drop = id => call('DELETE', `/liveBroadcasts?id=${id}`);
 // a private live, starts and ends by itself with the stream; Made for Kids = no (owner: the videos are for parents)
 async function broadcast({ title, description, streamId, privacy = 'private' }) {
   const b = await call('POST', '/liveBroadcasts?part=id,snippet,status,contentDetails', {
@@ -78,4 +91,4 @@ async function finish(id, { title, description, tags, publishAt, privacy = 'priv
     status: { privacyStatus: privacy, ...(privacy === 'private' ? { publishAt } : {}), selfDeclaredMadeForKids: false, embeddable: true, publicStatsViewable: true },
   });
 }
-module.exports = { DIR, ready, loginUrl, loginDone, stream, broadcast, status, complete, thumbnail, playlist, addToPlaylist, finish, call };
+module.exports = { DIR, ready, loginUrl, loginDone, stream, broadcast, status, complete, clearStream, drop, thumbnail, playlist, addToPlaylist, finish, call };

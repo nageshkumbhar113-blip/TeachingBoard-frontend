@@ -408,6 +408,7 @@ async function nightLive(j, test = false, win = null) {
     await obsRequest('SetStreamServiceSettings', { streamServiceType: 'rtmp_custom', streamServiceSettings: { server: s.server, key: s.key, use_auth: false } });
     // owner 2026-12-22: the day lives are PUBLIC lives; only the night ones are private (public next morning)
     const pub = !test && win?.publish === 'now';
+    await YT.clearStream(s.id).catch(e => log('clear stream', e.message));
     vid = j.vid = await YT.broadcast({ title: p0.title, description: p0.description, streamId: s.id, privacy: pub ? 'public' : 'private' });
     await YT.thumbnail(vid, png).catch(e => log('thumbnail', e.message));
     await YT.addToPlaylist(await YT.playlist(p0.playlist, NS.playlists), vid).then(saveNS).catch(e => log('playlist', e.message));
@@ -418,7 +419,7 @@ async function nightLive(j, test = false, win = null) {
     NIGHT.msg = `${j.title}: going live`;
     const t0 = Date.now(); let live = 0;
     while (Date.now() - t0 < 4 * 60e3) { await wait(5000); if ((await YT.status(vid)).lifeCycleStatus === 'live') { live = Date.now(); break; } }
-    if (!live) throw new Error('YouTube did not go live');
+    if (!live) { await obsRequest('StopStream').catch(() => {}); await YT.drop(vid).catch(() => {}); vid = ''; throw new Error('YouTube did not go live'); }
     await wait(4000); j.go = true; const goAt = Date.now();
     NIGHT.msg = `${j.title}: LIVE (${vid})`; log('night: live', j.code, vid);
     // while it runs: YouTube must still call it "live" (a live ended by YouTube = start this test again later)
