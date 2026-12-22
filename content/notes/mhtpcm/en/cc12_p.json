@@ -276,6 +276,20 @@
         "3O₂ → 2O₃ needs energy (endothermic) — O₃ is less stable.",
         "Fewer gas molecules form, so entropy falls."
        ]
+      },
+      {
+       "src": "MHT-CET 2025 (20 April, shift 1)",
+       "q": "Which statement about fluorine is FALSE?",
+       "o": [
+        "it is the most electronegative element",
+        "it shows only the −1 oxidation state",
+        "it has the highest bond dissociation enthalpy among the halogens",
+        "it forms only one oxoacid"
+       ],
+       "k": 2,
+       "steps": [
+        "F–F is weaker than Cl–Cl (lone pair repulsion)."
+       ]
       }
      ]
     }

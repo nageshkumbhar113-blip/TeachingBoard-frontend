@@ -284,6 +284,20 @@
        "steps": [
         "A = (CH₃)₂Cd; with an acyl chloride it gives a ketone: CH₃COCH₃."
        ]
+      },
+      {
+       "src": "MHT-CET 2025 (20 April, shift 1)",
+       "q": "The reagent used in Gattermann–Koch formylation of an arene is",
+       "o": [
+        "AlH(i-Bu)₂",
+        "CO, HCl (anhydrous AlCl₃)",
+        "CrO₂Cl₂",
+        "SnCl₂/HCl"
+       ],
+       "k": 1,
+       "steps": [
+        "CO and HCl with anhydrous AlCl₃ put a –CHO group on the ring."
+       ]
       }
      ]
     }

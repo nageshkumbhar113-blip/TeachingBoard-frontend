@@ -351,6 +351,20 @@
         "[OH⁻] = 10⁻² ⇒ S = 5 × 10⁻³.",
         "Ksp = 4S³ = 4 × 1.25 × 10⁻⁷ = 5 × 10⁻⁷."
        ]
+      },
+      {
+       "src": "MHT-CET 2025 (20 April, shift 1)",
+       "q": "The solubility of Ca₃(PO₄)₂ is S mol dm⁻³. Its Ksp is",
+       "o": [
+        "S⁵",
+        "108 S⁵",
+        "54 S⁵",
+        "12 S⁵"
+       ],
+       "k": 1,
+       "steps": [
+        "Ca₃(PO₄)₂ → 3Ca²⁺ + 2PO₄³⁻: (3S)³(2S)² = 108 S⁵."
+       ]
       }
      ]
     }

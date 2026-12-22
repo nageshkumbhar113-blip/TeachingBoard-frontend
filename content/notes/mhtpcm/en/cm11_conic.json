@@ -223,6 +223,21 @@
         "9x² + 5(y − 3)² = 45 ⇒ x²/5 + (y − 3)²/9 = 1.",
         "Major axis along y: e = √(1 − 5/9) = 2/3."
        ]
+      },
+      {
+       "src": "MHT-CET 2025 (20 April, shift 1)",
+       "q": "The area of the triangle formed by the vertex of x² = 20y and the ends of its latus rectum is",
+       "o": [
+        "100",
+        "40",
+        "20",
+        "50"
+       ],
+       "k": 3,
+       "steps": [
+        "4a = 20 ⇒ a = 5; ends of the latus rectum (±10, 5).",
+        "Area = ½ × 20 × 5 = 50 sq. units."
+       ]
       }
      ]
     }

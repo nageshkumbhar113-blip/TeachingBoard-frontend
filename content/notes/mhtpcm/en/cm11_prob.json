@@ -206,6 +206,35 @@
   },
   {
    "t": "step",
+   "title": "Previous year questions",
+   "goal": "asked in the real paper — solved by us",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "pyqlist",
+     "items": [
+      {
+       "src": "MHT-CET 2025 (20 April, shift 1)",
+       "q": "Numbers p and q are chosen one by one, with replacement, from {1, 2, 3, 4}. The probability that p² ≥ 4q is",
+       "o": [
+        "1/4",
+        "7/16",
+        "1/2",
+        "9/16"
+       ],
+       "k": 1,
+       "steps": [
+        "Count pairs: p = 2 → q = 1 (1); p = 3 → q = 1, 2 (2); p = 4 → q = 1 to 4 (4).",
+        "7 favourable out of 16."
+       ]
+      }
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
    "title": "Solve yourself",
    "goal": "cover the answers and solve",
    "min": 3,
@@ -221,7 +250,7 @@
      ]
     }
    ],
-   "n": 7
+   "n": 8
   },
   {
    "t": "step",
@@ -239,7 +268,7 @@
      ]
     }
    ],
-   "n": 8
+   "n": 9
   },
   {
    "t": "step",
@@ -258,7 +287,7 @@
     }
    ],
    "quick": 1,
-   "n": 9
+   "n": 10
   },
   {
    "t": "trap",

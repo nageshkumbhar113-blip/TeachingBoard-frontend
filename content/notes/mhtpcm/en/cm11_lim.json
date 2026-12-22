@@ -206,6 +206,35 @@
   },
   {
    "t": "step",
+   "title": "Previous year questions",
+   "goal": "asked in the real paper — solved by us",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "pyqlist",
+     "items": [
+      {
+       "src": "MHT-CET 2025 (20 April, shift 1)",
+       "q": "lim x→0 (e^(tan x) − eˣ)/(tan x − x) equals",
+       "o": [
+        "1",
+        "0",
+        "1/2",
+        "1/4"
+       ],
+       "k": 0,
+       "steps": [
+        "Take out eˣ: eˣ (e^(tan x − x) − 1)/(tan x − x).",
+        "With u = tan x − x → 0, (eᵘ − 1)/u → 1, and eˣ → 1."
+       ]
+      }
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
    "title": "Solve yourself",
    "goal": "cover the answers and solve",
    "min": 3,
@@ -221,7 +250,7 @@
      ]
     }
    ],
-   "n": 7
+   "n": 8
   },
   {
    "t": "step",
@@ -239,7 +268,7 @@
      ]
     }
    ],
-   "n": 8
+   "n": 9
   },
   {
    "t": "step",
@@ -258,7 +287,7 @@
     }
    ],
    "quick": 1,
-   "n": 9
+   "n": 10
   },
   {
    "t": "trap",

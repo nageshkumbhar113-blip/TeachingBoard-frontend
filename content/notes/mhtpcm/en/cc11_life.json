@@ -233,6 +233,20 @@
        "steps": [
         "Linolenic acid is an omega-3 fatty acid with three C=C bonds."
        ]
+      },
+      {
+       "src": "MHT-CET 2025 (20 April, shift 1)",
+       "q": "Sodium lauryl sulphate is",
+       "o": [
+        "an anionic detergent used in toothpaste",
+        "a cationic detergent used in homes",
+        "a cationic detergent used in hair conditioners",
+        "an ether used as a liquid soap"
+       ],
+       "k": 0,
+       "steps": [
+        "Its head is a sulphate anion — an anionic detergent."
+       ]
       }
      ]
     }
