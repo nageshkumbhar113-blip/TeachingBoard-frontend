@@ -30,9 +30,9 @@
     ['cp12_est', 'Electrostatics', 12, 2.5, 'cp_est_cap cp_est_gauss'], ['cp12_cur', 'Current Electricity', 12, 2.5, 'cp_cur_bridge cp_cur_potm cp_cur_shunt'], ['cp12_mfc', 'Magnetic Fields due to Electric Current', 12, 2.5, 'cp_mfc_field cp_mfc_charge'],
     ['cp12_mag', 'Magnetic Materials', 12, 2, 'cp_mag_mat'], ['cp12_emi', 'Electromagnetic Induction', 12, 2.5, 'cp_emi_emf'], ['cp12_acc', 'AC Circuits', 12, 2.5, 'cp_acc_basic'],
     ['cp12_dual', 'Dual Nature of Radiation and Matter', 12, 2.5, 'cp_dual_photo cp_dual_debroglie'], ['cp12_atom', 'Structure of Atoms and Nuclei', 12, 2.5, 'cp_atom_bohr cp_atom_decay'], ['cp12_semi', 'Semiconductor Devices', 12, 2, 'cp_semi_gate cp_semi_trans'],
-    ['cp11_vec', 'Vectors (Std XI)', 11, 1, ''], ['cp11_err', 'Error Analysis (Std XI)', 11, 1, ''], ['cp11_mip', 'Motion in a Plane (Std XI)', 11, 1, ''],
-    ['cp11_lom', 'Laws of Motion (Std XI)', 11, 1, ''], ['cp11_grav', 'Gravitation (Std XI)', 11, 1, ''], ['cp11_thm', 'Thermal Properties of Matter (Std XI)', 11, 1, ''],
-    ['cp11_snd', 'Sound (Std XI)', 11, 1, ''], ['cp11_opt', 'Optics (Std XI)', 11, 1, ''], ['cp11_est', 'Electrostatics (Std XI)', 11, 1, ''], ['cp11_semi', 'Semiconductors (Std XI)', 11, 1, ''],
+    ['cp11_vec', 'Vectors (Std XI)', 11, 1, 'cp_v11_res'], ['cp11_err', 'Error Analysis (Std XI)', 11, 1, 'cp_e11_err'], ['cp11_mip', 'Motion in a Plane (Std XI)', 11, 1, 'cp_m11_proj'],
+    ['cp11_lom', 'Laws of Motion (Std XI)', 11, 1, 'cp_l11_newton'], ['cp11_grav', 'Gravitation (Std XI)', 11, 1, 'cp_g11_grav'], ['cp11_thm', 'Thermal Properties of Matter (Std XI)', 11, 1, 'cp_t11_heat'],
+    ['cp11_snd', 'Sound (Std XI)', 11, 1, 'cp_s11_sound'], ['cp11_opt', 'Optics (Std XI)', 11, 1, 'cp_o11_lens'], ['cp11_est', 'Electrostatics (Std XI)', 11, 1, 'cp_e11_coul'], ['cp11_semi', 'Semiconductors (Std XI)', 11, 1, 'cp_s11_semi'],
   ];
   const CHE = [
     ['cc12_sol', 'Solid State', 12, 2.5, ''], ['cc12_soln', 'Solutions', 12, 2.5, ''], ['cc12_ion', 'Ionic Equilibria', 12, 2.5, ''], ['cc12_thd', 'Chemical Thermodynamics', 12, 2.5, ''],
