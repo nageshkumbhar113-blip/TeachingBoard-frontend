@@ -257,7 +257,7 @@ function uploadSheet(j, chapters, n, asParts) {
     ...(j.nextTitle ? [`▶ पुढचा व्हिडिओ: ${j.nextTitle}`, ``] : []),
     ...ch.map(c => `${hms(c.t)} ${c.label}`), ``, hash.join(' ')];
   const pin = E ? `📝 Free test: ${j.testLink}\n💬 WhatsApp: ${j.wa}` : `📝 ही टेस्ट मोफत 👉 ${j.testLink}\n💬 WhatsApp 👉 ${j.wa}`;
-  const P = { title, description: desc.join('\n'), pin, tags, playlist: `${ex.mr} – ${MED[j.lang] || j.lang}`, playlist2: `${kw} | ${lesName} – ${E ? "Practice Questions (Test 1–4)" : "सराव प्रश्न (टेस्ट 1–4)"}` };   // + one playlist per lesson: a series viewers watch on
+  const P = { kw, lesName, hash, title, description: desc.join('\n'), pin, tags, playlist: `${ex.mr} – ${MED[j.lang] || j.lang}`, playlist2: `${kw} | ${lesName} – ${E ? "Practice Questions (Test 1–4)" : "सराव प्रश्न (टेस्ट 1–4)"}` };   // + one playlist per lesson: a series viewers watch on
   if (asParts) return P;
   return [
     '===== शीर्षक (Title) =====', P.title, '',
@@ -407,6 +407,7 @@ async function nightLive(j, test = false, win = null) {
     if (!YT.ready()) throw new Error('YouTube login needed: http://localhost:4990/yt/login');
     await obsUp();
     if ((await obsRequest('GetStreamStatus')).responseData?.outputActive) throw new Error('OBS is already live');
+    await obsRequest('SetInputSettings', { inputName: PAGE_SRC, inputSettings: { width: 1920, height: 1080 } }).catch(() => {});   // a Short left it standing
     await obsRequest('SetVideoSettings', { baseWidth: 1920, baseHeight: 1080, outputWidth: 1920, outputHeight: 1080 }).catch(() => {});
     await obsRequest('SetProfileParameter', { parameterCategory: 'SimpleOutput', parameterName: 'VBitrate', parameterValue: '4000' }).catch(() => {});
     // 1. the thumbnail (OBS takes a picture of the page)
@@ -465,6 +466,7 @@ async function nightLive(j, test = false, win = null) {
       saveNS(); sendVideos();
     }
     NIGHT.msg = `${j.title}: done → public ${publishAt || 'no (test)'}`; log('night: done', j.code, vid, publishAt);
+    if (!test && settings().shorts !== false) await makeShort(j, vid, publishAt, tdir);   // owner 2026-12-23: a Short of every live, at once
     return { vid, publishAt, finished: done };
   } catch (e) {
     log('night ERR', j.title, e.message); NIGHT.msg = 'error: ' + e.message;
@@ -473,6 +475,48 @@ async function nightLive(j, test = false, win = null) {
     if (vid) await YT.complete(vid).catch(() => {});   // never leave a half live open on YouTube
     return { error: e.message, vid };
   } finally { REC.cur = null; NIGHT.busy = false; NIGHT.lastEnd = Date.now(); }
+}
+// 📱 a YouTube Short of the live (owner 2026-12-23: "जो video live झाला त्याचा लगेच एक short, मग पुढचा video"):
+// one question of the same test, standing 1080×1920 — the question, 7 s, the answer, the easy way, the full video.
+// OBS records it (the page turns to ?short=1), then it goes up with the live's own public time. A failed Short never stops the lives.
+async function makeShort(j, vid, publishAt, tdir) {
+  const mp4 = path.join(tdir, j.base + ' short.mp4');
+  try {
+    NIGHT.msg = `${j.title}: Short`;
+    j.ready = false; j.go = false; j.end = null;
+    await obsRequest('SetRecordDirectory', { recordDirectory: path.join(REC_DIR, '_raw') }); fs.mkdirSync(path.join(REC_DIR, '_raw'), { recursive: true });
+    await obsRequest('SetProfileParameter', { parameterCategory: 'SimpleOutput', parameterName: 'RecQuality', parameterValue: 'Stream' }).catch(() => {});
+    await obsRequest('SetInputSettings', { inputName: PAGE_SRC, inputSettings: { width: 1080, height: 1920 } });
+    const v = await obsRequest('SetVideoSettings', { baseWidth: 1080, baseHeight: 1920, outputWidth: 1080, outputHeight: 1920 });
+    if (!v.requestStatus?.result) throw new Error('OBS size: ' + (v.requestStatus?.comment || ''));
+    await pageUrl(`?rec=${j.id}&short=1&t=${Date.now()}`); await until(() => j.ready, 10 * 60e3, 'short ready');
+    if (j.ready === 'none') throw new Error('no question fits a Short');
+    await obsRequest('StartRecord');
+    await until(async () => (await obsRequest('GetRecordStatus')).responseData?.outputActive, 20000, 'short record start');
+    await wait(1200); j.go = true;
+    await until(() => j.end, 6 * 60e3, 'short end'); await wait(1500);
+    const out = (await obsRequest('StopRecord')).responseData?.outputPath;
+    await until(() => { try { fs.renameSync(out, mp4); return true; } catch { return false; } }, 60000, 'move short');
+    const sh = j.end; j.end = null;
+    const P = uploadSheet(j, [], 20, true), E = j.en, ask = E ? 'Can you solve it?' : 'हा प्रश्न सोडवा';
+    let title = `${P.kw} | ${P.lesName} | ${ask} #shorts`;
+    if (title.length > 100) title = `${P.lesName} | ${ask} #shorts`;
+    const description = [E ? `${P.kw} – ${P.lesName}: one question in 7 seconds, the answer and the easy way.` : `${P.kw} – ${P.lesName}: एक प्रश्न 7 सेकंदात, उत्तर आणि सोपी पद्धत.`, '',
+      E ? `▶ The full test (${sh.n || 20} questions, solved): https://youtu.be/${vid}` : `▶ पूर्ण टेस्ट (${sh.n || 20} प्रश्न, स्पष्टीकरणासह): https://youtu.be/${vid}`,
+      E ? `📝 Take this test free: ${j.testLink}` : `📝 हीच टेस्ट मोफत: ${j.testLink}`, `💬 WhatsApp: ${j.wa}`, '', ['#shorts', ...P.hash].join(' ')].join('\n');
+    const pub = !publishAt || Date.parse(publishAt) <= Date.now() + 60e3;
+    const svid = await YT.upload(mp4, { title, description, tags: P.tags, publishAt: pub ? null : publishAt, privacy: pub ? 'public' : 'private', lang: vlangOf(j) === 'en' ? 'en' : 'mr' });
+    (NS.shorts = NS.shorts || {})[j.code] = { vid: svid, of: vid, at: new Date().toISOString(), publishAt };
+    if ((sh.captions || []).length) (NS.caps = NS.caps || []).push({ vid: svid, lang: vlangOf(j) === 'en' ? 'en' : 'mr', srt: srtOf(sh.captions, 1200, sh.ms), tries: 0 });
+    saveNS(); log('short: up', j.code, svid, publishAt || 'public');
+  } catch (e) {
+    log('short ERR', j.code, e.message);
+    try { if ((await obsRequest('GetRecordStatus')).responseData?.outputActive) await obsRequest('StopRecord'); } catch { /* */ }
+  } finally {
+    j.end = null;
+    await obsRequest('SetInputSettings', { inputName: PAGE_SRC, inputSettings: { width: 1920, height: 1080 } }).catch(() => {});
+    await obsRequest('SetVideoSettings', { baseWidth: 1920, baseHeight: 1080, outputWidth: 1920, outputHeight: 1080 }).catch(() => {});
+  }
 }
 // captions (owner 2026-12-23: YouTube search reads the words of a video; it cannot write Marathi well itself)
 const srtT = ms => { ms = Math.max(0, Math.round(ms)); const h = Math.floor(ms / 3600e3), m = Math.floor(ms % 3600e3 / 60e3), s = Math.floor(ms % 60e3 / 1000); return `${pad(h)}:${pad(m)}:${pad(s)},${String(ms % 1000).padStart(3, '0')}`; };
@@ -557,7 +601,7 @@ http.createServer(async (req, res) => {
     if (p === '/api/rec/preview') return send(res, 200, recJob({ id: 'preview', course: u.searchParams.get('course'), subject: u.searchParams.get('subject'), lesson: u.searchParams.get('lesson'), li: +u.searchParams.get('li') || 1, no: +u.searchParams.get('no') || 1 }));
     if (p === '/api/rec/status') return send(res, 200, { msg: REC.msg, cur: REC.cur && REC.cur.title, left: REC.queue.length, done: REC.done });
     if (p === '/api/rec/job') { const j = REC.cur && REC.cur.id === u.searchParams.get('id') ? REC.cur : null; return send(res, 200, j ? { ...j, end: undefined } : { none: true }); }
-    if (p === '/api/rec/ready' && req.method === 'POST') { const j = JSON.parse(await body(req)); if (REC.cur && REC.cur.id === j.id) REC.cur.ready = true; return send(res, 200, { ok: true }); }
+    if (p === '/api/rec/ready' && req.method === 'POST') { const j = JSON.parse(await body(req)); if (REC.cur && REC.cur.id === j.id) REC.cur.ready = j.none ? 'none' : true; return send(res, 200, { ok: true }); }
     if (p === '/api/rec/go') return send(res, 200, { go: !!(REC.cur && REC.cur.id === u.searchParams.get('id') && REC.cur.go) });
     if (p === '/api/rec/end' && req.method === 'POST') { const j = JSON.parse(await body(req)); if (REC.cur && REC.cur.id === j.id) REC.cur.end = j; return send(res, 200, { ok: true }); }
     if (p === '/api/chat') { const since = +u.searchParams.get('since') || 0; return send(res, 200, { seq: chat.seq, msgs: chat.msgs.filter(m => m.n > since).slice(-200) }); }

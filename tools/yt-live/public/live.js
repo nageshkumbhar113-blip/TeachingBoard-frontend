@@ -483,12 +483,77 @@
     await sleep(5000);
     return CH;
   }
+  // ── 📱 a YouTube Short of the live (owner 2026-12-23): one question of the same test, standing 1080×1920 ──
+  // the question, 7 s, the answer, the easy way (2 lines), then "the full test is on the channel"
+  function pickShort(qs) {
+    let best = null, bs = -1e9;
+    for (const q of qs) {
+      const ql = String(q.question).length, ol = Math.max(...['A', 'B', 'C', 'D'].map(k => String(q.options[k] ?? '').length)), st = stepsOf(q);
+      if (q.image || ['A', 'B', 'C', 'D'].some(k => q.option_images?.[k]) || ol > 40 || !st.length || ql > 520) continue;
+      const s = (ql > 260 ? -100 : 0) + (st.some(x => x.kind === 'trick') ? 30 : 0) + (st.some(x => x.kind === 'trap') ? 8 : 0) - ql / 20 - Math.abs(st.filter(x => x.kind === 'step').length - 2) * 3;
+      if (s > bs) { bs = s; best = q; }
+    }
+    return best;
+  }
+  const shFit = () => { const el = $('sh'); if (el) el.style.transform = `scale(${Math.min(innerWidth / 1080, innerHeight / 1920)})`; };
+  async function shortPlay(q, token, n) {
+    const ex = J.ex, { st, TT, ans, lines } = talkOf(q);
+    // the easy way first (the trick), else the first two steps; at most 2 lines + the usual mistake if it is short
+    const pick = []; const tr = st.findIndex(x => x.kind === 'trick');
+    if (tr >= 0) pick.push(tr); else st.forEach((x, i) => { if (x.kind === 'step' && pick.length < 2) pick.push(i); });
+    const tp = st.findIndex(x => x.kind === 'trap'); if (tp >= 0 && st[tp].t.length < 110) pick.push(tp);
+    const el = $('sh'), tch = $('teacher'); tch.remove();
+    el.style.background = `linear-gradient(160deg, ${ex.color[0]}, ${ex.color[1]})`;
+    el.innerHTML = `<div class="sh-top"><span class="logo">NKs</span> EduOrbit<em>${esc(J.en ? String(ex.kwEn || ex.en).split(' ')[0] : ex.short)}</em></div>
+      <div class="sh-hook">${T('तुम्हाला येतो का हा प्रश्न?<br>7 सेकंदात सोडवा! ⏱', 'Can you solve this?<br>7 seconds! ⏱')}</div>
+      <div class="sh-les">${esc(J.en ? J.title.replace(/ Test \d$/, '') : J.les)} · ${esc(J.en ? ex.en : ex.mr)}</div>
+      <div class="sh-card"><div class="sh-q${String(q.question).length <= 110 ? ' big' : ''}">${esc(q.question)}</div><div class="sh-opts">${['A', 'B', 'C', 'D'].map(k => `<div class="opt" data-k="${k}"><b>${k}</b><span>${esc(q.options[k] ?? '')}</span></div>`).join('')}</div>
+        <div class="timer"><i id="tbar"></i><span id="tsec"></span></div></div>
+      <div class="sh-exp hide"><div class="ans">✅ ${esc(q.answer)}) ${esc(q.options[q.answer] ?? '')}</div><ul>${pick.map(i => `<li>${{ trick: '💡', trap: '⚠️', idea: '🧠' }[st[i].kind] || '👉'} ${esc(st[i].t)}</li>`).join('')}</ul></div>
+      <div class="sh-end hide">▶ ${T(`पूर्ण टेस्ट: ${n} प्रश्न सोडवून`, `The full test: ${n} questions solved`)}<br><span style="color:var(--brand)">${esc(J.title)}</span><br>${T('चॅनेलवर आहे 👆', 'is on the channel 👆')}<div class="bell">🔔 SUBSCRIBE</div></div>`;
+    el.appendChild(tch); render(el); shFit();
+    const qt = el.querySelector('.sh-q'); let fz = qt.classList.contains('big') ? 60 : 48; while (el.scrollHeight > 1920 && fz > 34) { fz -= 2; qt.style.fontSize = fz + 'px'; }
+    await say(T('तुम्हाला येतो का हा प्रश्न? सात सेकंदात सोडवा!', 'Can you solve this? Seven seconds!')); if (run !== token) return;
+    await say(readOf(q)); if (run !== token) return;
+    const mus = MUSIC.start(8); mus.up();
+    try { await timer(7, token); } finally { mus.stop(); }
+    if (run !== token) return;
+    reveal(q); el.querySelector('.sh-hook').classList.add('hide'); el.querySelector('.timer').classList.add('hide');
+    el.querySelector('.sh-exp').classList.remove('hide');
+    while (el.scrollHeight > 1920 && fz > 30) { fz -= 2; qt.style.fontSize = fz + 'px'; }
+    await say(ans); if (run !== token) return;
+    const lis = [...el.querySelectorAll('.sh-exp li')];
+    for (let k = 0; k < pick.length; k++) { if (run !== token) return; lis[k].classList.add('on'); const x = st[pick[k]]; await say(x.kind === 'trick' ? TT('सोपी युक्ती. ', 'An easy trick. ') + x.t : x.kind === 'trap' ? TT('आणि लक्ष ठेवा, ', 'And be careful: ') + x.t : lines[pick[k]]); await sleep(300); }
+    el.querySelector('.sh-card').classList.add('hide'); el.querySelector('.sh-end').classList.remove('hide');
+    await say(TT(`या धड्याची पूर्ण टेस्ट, सगळे ${n} प्रश्न सोडवलेले, आमच्या चॅनेलवर आहे. Subscribe करा, रोज असे प्रश्न!`, `The full test of this lesson, all ${n} questions solved, is on our channel. Subscribe for a question every day!`));
+    await sleep(1500);
+  }
+  async function shortMain(id, post) {
+    document.body.classList.add('rec', 'short');
+    const el = document.createElement('div'); el.id = 'sh'; document.body.appendChild(el); addEventListener('resize', shFit); shFit();
+    await loadEngine();
+    const qs = (await ENGINE.fixedTest({ exam: C.exam, subject: J.subject, lesson: J.lesson, no: J.no, lang: medLang(J.subject) })).filter(q => q && q.question && q.options && q.answer).map(q => ({ ...q, subject: q.subject || J.subject }));
+    const q = pickShort(qs); if (!q) { await post('/api/rec/ready', { none: true }); return; }
+    DRY = true; LINES = []; const dry = { id: 'dry' }; run = dry;
+    try { await shortPlay(q, dry, qs.length); } finally { DRY = false; }
+    for (const [l, t] of LINES) { try { await fetch(sayUrl(t, l)); } catch { /* made again when said */ } }
+    // the first picture of the recording = the question screen (the dry pass ended on the last screen)
+    for (const [sel, on] of [['.sh-end', 0], ['.sh-exp', 0], ['.sh-card', 1], ['.sh-hook', 1], ['.timer', 1]]) el.querySelector(sel)?.classList.toggle('hide', !on);
+    el.querySelectorAll('.opt').forEach(o => o.classList.remove('right', 'dim'));
+    await post('/api/rec/ready');
+    while (!(await api('/api/rec/go?id=' + encodeURIComponent(id))).go) await sleep(300);
+    const token = { id }; run = token; const T0 = Date.now(); window.__T0 = T0; window.__CAP = [];
+    await shortPlay(q, token, qs.length);
+    const captions = window.__CAP; window.__CAP = null;
+    await post('/api/rec/end', { captions, n: qs.length, ms: Date.now() - T0 + 1500 });
+  }
   async function recMain() {
     const id = P.get('rec'), post = (p, b) => fetch(p, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, ...b }) });
     COURSES = await api('/api/courses'); S = await api('/api/settings');
     J = await api('/api/rec/job?id=' + encodeURIComponent(id));
     if (J.none) { ovl('<h1>🎬 no job</h1>'); return; }
     C = COURSES.find(c => c.key === J.key); EN = !!J.en; EXAM = C.group === 'exam'; document.documentElement.lang = EN ? 'en' : 'mr';
+    if (P.get('short')) return shortMain(id, post);
     recChrome();
     if (P.get('thumb')) { thumbnail(); await document.fonts.ready; await sleep(500); await post('/api/rec/ready'); return; }
     ovl(`<h1>⏳ ${esc(J.title)}</h1><p id="rec-prog">engine…</p>`);

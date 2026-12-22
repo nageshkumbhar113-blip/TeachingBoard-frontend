@@ -100,4 +100,17 @@ async function captions(videoId, srt, language = 'mr') {
     `\r\n--${b}\r\nContent-Type: application/octet-stream\r\n\r\n${srt}\r\n--${b}--`;
   return call('POST', 'https://www.googleapis.com/upload/youtube/v3/captions?part=snippet&uploadType=multipart', Buffer.from(body, 'utf8'), `multipart/related; boundary=${b}`);
 }
-module.exports = { captions, DIR, ready, loginUrl, loginDone, stream, broadcast, status, complete, clearStream, drop, thumbnail, playlist, addToPlaylist, finish, call };
+// a recorded video (the Shorts) — resumable upload: the details first, then the file in one PUT
+async function upload(file, { title, description, tags = [], publishAt = null, privacy = 'private', lang = 'mr' }) {
+  const buf = fs.readFileSync(file);
+  const meta = { snippet: { title: title.slice(0, 100), description: description.slice(0, 4900), tags, categoryId: '27', defaultLanguage: lang, defaultAudioLanguage: lang },
+    status: { privacyStatus: privacy, ...(privacy === 'private' && publishAt ? { publishAt } : {}), selfDeclaredMadeForKids: false, embeddable: true, publicStatsViewable: true } };
+  const r = await fetch('https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status', { method: 'POST',
+    headers: { Authorization: 'Bearer ' + await token(), 'Content-Type': 'application/json; charset=UTF-8', 'X-Upload-Content-Type': 'video/mp4', 'X-Upload-Content-Length': String(buf.length) }, body: JSON.stringify(meta) });
+  const at = r.headers.get('location'); if (!r.ok || !at) throw new Error(`YouTube upload start: ${r.status} ${(await r.text()).slice(0, 200)}`);
+  const u = await fetch(at, { method: 'PUT', headers: { Authorization: 'Bearer ' + await token(), 'Content-Type': 'video/mp4' }, body: buf });
+  const t = await u.text(); let j = {}; try { j = JSON.parse(t); } catch { /* */ }
+  if (!u.ok || !j.id) throw new Error(`YouTube upload: ${u.status} ${j.error?.message || t.slice(0, 200)}`);
+  return j.id;
+}
+module.exports = { upload, captions, DIR, ready, loginUrl, loginDone, stream, broadcast, status, complete, clearStream, drop, thumbnail, playlist, addToPlaylist, finish, call };
