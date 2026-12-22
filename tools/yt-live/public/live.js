@@ -484,9 +484,10 @@
       const q = qs[i]; chap(T(`प्रश्न ${i + 1}`, `Question ${i + 1}`)); header(i, n);
       showQuestion(q);
       await say(readOf(q));
-      if (i === 0) await say(T(`${+J.sec || 25} सेकंद. परीक्षेसारखा पूर्ण वेळ हवा असेल तर व्हिडिओ थांबवा.`, `${+J.sec || 25} seconds. Pause the video if you want the full exam time.`));
+      if (i === 0) await say(T(`${+J.sec || 10} सेकंद. परीक्षेसारखा पूर्ण वेळ हवा असेल तर व्हिडिओ थांबवा.`, `${+J.sec || 10} seconds. Pause the video if you want the full exam time.`));
       const sec = +J.sec || 60, mus = MUSIC.start(sec + 1); mus.up();   // the paper's own time per question (4थी / 7वी: 90 min ÷ 75 = 72 s)
-      try { await timer(sec, token); } finally { mus.stop(); }
+      document.body.classList.add('clock');   // the big ⏸ while the clock runs
+      try { await timer(sec, token); } finally { mus.stop(); document.body.classList.remove('clock'); }
       if (run !== token) return CH;
       reveal(q); await say(T('वेळ संपली. उत्तर पाहूया.', "Time is up. Let's see the answer."));
       await explain(q, token); if (run !== token) return CH;

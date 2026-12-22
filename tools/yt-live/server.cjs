@@ -220,8 +220,8 @@ function recJob(j) {   // everything the page and the upload sheet need, made on
   // short English words: a Marathi text makes a 600-letter link in the description
   const waText = `Free test - ${ex.en.replace(/ \d{4}/, '')} (YT ${code})`;
   const folder = path.join(REC_DIR, fileSafe(`${ex.short} ${MED[c.lang] || c.lang}`), fileSafe(en ? shortLesson(j.lesson_en || j.lesson) : les));
-  // owner 2026-12-23: 25 s per question in the video (the paper time made viewers leave); the voice says to pause for the full time
-  return { ...j, sec: 25, id: j.id || crypto.randomBytes(5).toString('hex'), key: c.key, exam: c.exam, lang: c.lang, courseName: c.name, en, ex, les, code, title, nextTitle,
+  // owner 2026-12-23: 10 s per question (the video explains; who wants to solve pauses it — the voice and the screen say so)
+  return { ...j, sec: 10, id: j.id || crypto.randomBytes(5).toString('hex'), key: c.key, exam: c.exam, lang: c.lang, courseName: c.name, en, ex, les, code, title, nextTitle,
     level: LEVEL[en ? 'en' : 'mr'][j.no - 1], testLink, play, wa: `https://wa.me/${BOT_WA}?text=${encodeURIComponent(waText)}`, tg: TG[c.key] ? `https://t.me/${TG[c.key]}` : '', folder, base: fileSafe(title) };
 }
 const hms = ms => { const s = Math.max(0, Math.round(ms / 1000)), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60); return (h ? h + ':' + pad(m) : m) + ':' + pad(s % 60); };
