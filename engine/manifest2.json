@@ -1,13 +1,13 @@
 {
- "seq": 5,
- "version": "2026.12.17-2",
+ "seq": 6,
+ "version": "2026.12.22-2",
  "apiVersion": 2,
  "minApp": "11.0.1",
- "file": "packs/engine-2026.12.17-2.p2",
- "sha256": "9f326b9d6e64aa77e6230cf308eb4901274b0a14443f601bde892ee2a843b72b",
- "size": 3840276,
- "builtAt": "2026-12-16T21:17:04.375Z",
- "releasedAt": "2026-12-19T12:48:31.393Z",
+ "file": "packs/engine-2026.12.22-2.p2",
+ "sha256": "c0aaf09d5214229e4a7da26a41aa21a157823a5c1142a067a10ada86b89fefa4",
+ "size": 5108980,
+ "builtAt": "2026-12-22T16:25:36.153Z",
+ "releasedAt": "2026-12-22T17:06:51.586Z",
  "killed": false,
- "signature": "vfHhStpv251+3tp0Yt5HEoTpgPiixZyjlP7ElxtP8SW33+7jOAsDLrADic5Qq0caFpggNhOAryY3NGQg1FSxUQ=="
+ "signature": "bR3xB/gR69V9LA/XE5oaJ7K4b5icFHLYpSMjZzTamiA2tCyMmU1ZArPonUkWeE2dS3uEvfWMvU3S4sLGo1WQKA=="
 }
