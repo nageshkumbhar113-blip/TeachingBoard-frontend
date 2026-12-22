@@ -3,7 +3,7 @@
  "lesson": "English medium — words and spelling",
  "title": "इंग्रजी माध्यम — शब्द व स्पेलिंग",
  "sub": "",
- "read_min": 8,
+ "read_min": 20,
  "paper_q": "दरवर्षी 1–3 प्रश्न",
  "blocks": [
   {
@@ -32,6 +32,55 @@
      ]
     }
    ]
+  },
+  {
+   "t": "step",
+   "title": "धड्याचा नकाशा",
+   "goal": "संपूर्ण धडा एका नजरेत",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "इंग्रजी माध्यम — शब्द व स्पेलिंग",
+     "root": "हा धडा",
+     "kids": [
+      {
+       "h": "Alphabetical order"
+      },
+      {
+       "h": "Missing letters"
+      },
+      {
+       "h": "Same sound words"
+      },
+      {
+       "h": "Suffixes"
+      },
+      {
+       "h": "पालकांसाठी"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "हे आधी समजून घ्या",
+   "goal": "शब्द व संकल्पना",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "लक्षात ठेवा",
+     "items": [
+      "**Alphabetical order:** पहिले अक्षर, सारखे असल्यास दुसरे (apple, ant, ball → ant, apple, ball).",
+      "**Same sound words:** see — sea, right — write.",
+      "**Suffix:** शेवटी जोडतात (kind → kindness, help → helpful)."
+     ]
+    }
+   ],
+   "n": 2
   },
   {
    "t": "step",
@@ -64,7 +113,136 @@
       ]
      ]
     }
-   ]
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "परीक्षेतील प्रश्नप्रकार व पद्धत",
+   "goal": "प्रश्न ओळखा → पद्धत वापरा",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "परीक्षेतील प्रश्नप्रकार व पद्धत",
+     "head": [
+      "प्रश्नप्रकार",
+      "कसा ओळखायचा",
+      "पद्धत"
+     ],
+     "rows": [
+      [
+       "Order",
+       "शब्द दिले",
+       "अक्षरानुसार"
+      ],
+      [
+       "Missing letter",
+       "pl□nt",
+       "शब्द ओळखा"
+      ],
+      [
+       "Same sound",
+       "जोडी",
+       "अर्थ वेगळा"
+      ],
+      [
+       "Suffix",
+       "नवा शब्द",
+       "-ful, -ness, -er"
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "सोडवलेली उदाहरणे",
+   "goal": "प्रत्येक पायरी पाहा",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "सोडवलेली उदाहरणे",
+     "head": [
+      "प्रश्न",
+      "पायऱ्या → उत्तर"
+     ],
+     "rows": [
+      [
+       "Order: cat, ball, apple",
+       "apple, ball, cat"
+      ],
+      [
+       "Missing: el□phant",
+       "e"
+      ],
+      [
+       "Same sound as \"flower\"",
+       "flour"
+      ],
+      [
+       "teach + er",
+       "teacher"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "स्वतः सोडवा",
+   "goal": "उत्तर झाकून सोडवा",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "6 प्रश्न — उत्तर कंसात",
+     "items": [
+      "Order: dog, duck, door? (dog, door, duck)",
+      "Missing: gr□en (e)",
+      "Same sound as \"night\"? (knight)",
+      "care + ful? (careful)",
+      "Order: pen, pan, pin? (pan, pen, pin)",
+      "dark + ness? (darkness)"
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "उजळणी — एका पानात संपूर्ण धडा",
+   "goal": "परीक्षेआधी 2 मिनिटे",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "हे आठवले तर धडा पक्का",
+     "items": [
+      "Alphabetical order; same sound, different meaning; suffixes."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "पालक व शिक्षकांसाठी",
+   "goal": "घरी व वर्गात कसे शिकवायचे",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "असे शिकवा",
+     "items": [
+      "Dictionary मध्ये शब्द शोधण्याचा खेळ."
+     ]
+    }
+   ],
+   "n": 8
   },
   {
    "t": "step",
@@ -85,13 +263,15 @@
       ]
      ]
     }
-   ]
+   ],
+   "n": 9
   },
   {
    "t": "trap",
    "title": "इथे चूक होते",
    "items": [
-    "homophone मध्ये स्पेलिंग वेगळे असते."
+    "homophone मध्ये स्पेलिंग वेगळे असते.",
+    "पहिले अक्षर सारखे असल्यास दुसरे अक्षर पाहा."
    ]
   }
  ]
