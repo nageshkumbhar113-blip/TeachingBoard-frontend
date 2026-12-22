@@ -24,7 +24,9 @@
     // English medium: the Marathi-language lessons (keepMr) stay Marathi, read by the Marathi voice
     const keep = lang === 'en' ? Object.fromEntries(Object.entries((d.mr || {}).notes || {}).filter(([, v]) => v.keepMr).map(([k, v]) => [k, { ...v, lang: 'mr' }])) : {};
     const l = d[lang === 'en' ? 'en' : 'mr']; if (!l && !Object.keys(keep).length) return null;
-    return { NOTES: { ...keep, ...((l || {}).notes || {}) }, IDS: d.ids || {}, REL: [], PYQ: d.pyq || [], CAT: {}, past: lang === 'en' ? 'Past exam questions' : 'जुने प्रश्न (मूळ परीक्षा)' };
+    // 8वी NMMS: the papers' own questions from nmmsData.js, with our own drawn figures ([…, steps 6, fig 7, sfig 8])
+    const n8 = exam === 'nmms8' && root.SCH_N8_DATA ? (root.SCH_N8_DATA.pyq || []).map(p => [p[0], p[1], p[2], p[3], p[4], null, p[5], (p[6] || {}).fig, (p[6] || {}).sfig]) : null;
+    return { NOTES: { ...keep, ...((l || {}).notes || {}) }, IDS: d.ids || {}, REL: [], PYQ: n8 || d.pyq || [], CAT: {}, past: lang === 'en' ? (n8 ? 'Past NMMS questions' : 'Past exam questions') : (n8 ? 'जुने प्रश्न (मूळ NMMS)' : 'जुने प्रश्न (मूळ परीक्षा)') };
   }
   const mrOf = s => String(s).split('|')[0], enOf = s => { const p = String(s).split('|'); return p[1] === undefined ? p[0] : p[1]; };
   const pick = (s, lang) => (s && typeof s === 'object' && !Array.isArray(s) ? (lang === 'en' ? s.en || s.mr : s.mr) : lang === 'en' ? enOf(s) : mrOf(s));
@@ -49,7 +51,7 @@
     n.blocks = n.blocks.map(b => (b.more ? { ...b, blocks: liveTables(T, id, lang) } : b)).filter(b => !(b.more && !b.blocks.length));
     const ais = /^aissee/.test(String(exam)), pyq = T.PYQ.filter(p => p[0] === id && (!ais || (lang === 'en' ? p[5] : p[2] != null)));   // AISSEE: each medium only its own text
     if (pyq.length) n.blocks.push({ t: 'step', auto: 'pyq', title: '⭐ ' + T.past + (lang === 'en' ? ' with solutions' : ' व उकल'), goal: lang === 'en' ? `${pyq.length} questions` : `${pyq.length} प्रश्न`, min: Math.min(15, Math.ceil(pyq.length / 2)),
-      blocks: [{ t: 'pyqlist', items: pyq.map(p => ({ src: lang === 'en' && p[5] && p[5].src ? p[5].src : p[1], q: lang === 'en' && p[5] ? p[5].q : p[2], o: lang === 'en' && p[5] ? p[5].o : p[3], k: p[4], steps: (p[6] || []).map(x => pick(x, lang)) })) }] });
+      blocks: [{ t: 'pyqlist', items: pyq.map(p => ({ src: lang === 'en' && p[5] && p[5].src ? p[5].src : p[1], q: lang === 'en' && p[5] ? p[5].q : p[2], o: lang === 'en' && p[5] ? p[5].o : p[3], k: p[4], fig: p[7] || '', sfig: p[8] || '', steps: (p[6] || []).map(x => pick(x, lang)) })) }] });
     // 👩‍🏫 one solved demo per question type of this lesson (content/demos → demoData.js), right after the focus rows
     const have = new Set(n.blocks.filter(b => b.t === 'step' && (b.blocks || []).some(x => x.t === 'demo')).flatMap(b => b.keys || []));
     const fk = ((n.blocks.find(b => b.t === 'focus') || {}).items || []).flatMap(it => it.keys || []);
@@ -86,7 +88,7 @@
       case 'points': case 'imp': return `<section class="nv-blk${b.t === 'imp' ? ' nv-imp' : ''}"><h4 data-l>${esc(b.title || '')}</h4><ul>${(b.items || []).map(x => `<li data-l>${md(x)}</li>`).join('')}</ul></section>`;
       case 'trick': return `<section class="nv-blk nv-tip"><h4>${L('⚡ युक्ती — लक्षात ठेवा', '⚡ Trick — remember')}</h4>${(b.items || []).map(x => Array.isArray(x) ? `<p data-l><b class="nv-big">${esc(x[0])}</b> ${md(x[1])}</p>` : `<p data-l>${md(x)}</p>`).join('')}</section>`;
       case 'trap': return `<section class="nv-blk nv-trap"><h4 data-l>${esc(b.title || L('सापळे', 'Traps'))}</h4><ul>${(b.items || []).map(x => `<li data-l>${md(x)}</li>`).join('')}</ul></section>`;
-      case 'pyqlist': return b.items.map((p, i) => `<details class="nv-pyq"><summary><small>${esc(p.src)}</small><span>${esc(p.q).replace(/\n/g, '<br>')}</span></summary><ol type="A">${p.o.map((o, j) => `<li${j === p.k ? ' class="nv-ok"' : ''}>${esc(o)}</li>`).join('')}</ol>${p.steps.length ? `<div class="nv-sol"><b>${L('कसे सोडवायचे', 'How to solve')}</b><ul>${p.steps.map(s => `<li>${md(s)}</li>`).join('')}</ul></div>` : ''}</details>`).join('');
+      case 'pyqlist': return b.items.map((p, i) => `<details class="nv-pyq"><summary><small>${esc(p.src)}</small><span>${esc(p.q).replace(/\n/g, '<br>')}</span></summary>${p.fig ? `<div class="nv-fig">${p.fig}</div>` : ''}<ol type="A">${p.o.map((o, j) => `<li${j === p.k ? ' class="nv-ok"' : ''}>${esc(o)}</li>`).join('')}</ol>${p.sfig ? `<div class="nv-fig">${p.sfig}</div>` : ''}${p.steps.length ? `<div class="nv-sol"><b>${L('कसे सोडवायचे', 'How to solve')}</b><ul>${p.steps.map(s => `<li>${md(s)}</li>`).join('')}</ul></div>` : ''}</details>`).join('');
       default: return b.items ? `<section class="nv-blk"><ul>${b.items.map(x => `<li>${md(typeof x === 'string' ? x : x.h || '')}</li>`).join('')}</ul></section>` : '';
     }
   }
