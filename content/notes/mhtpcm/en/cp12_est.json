@@ -1,0 +1,342 @@
+{
+ "id": "cp12_est",
+ "lesson": "Electrostatics",
+ "title": "Electrostatics",
+ "sub": "Gauss's law, potential, capacitors, energy, dielectrics",
+ "read_min": 20,
+ "paper_q": "",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Capacitors: combination, energy, dielectric",
+     "form": "",
+     "keys": [
+      "cp_est_cap"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Gauss's law and fields",
+     "form": "",
+     "keys": [
+      "cp_est_gauss"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Electrostatics",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Electric flux and Gauss's law"
+      },
+      {
+       "h": "Fields of a sphere, line charge and sheet"
+      },
+      {
+       "h": "Potential and potential energy"
+      },
+      {
+       "h": "Capacitors and capacitance"
+      },
+      {
+       "h": "Series and parallel combinations"
+      },
+      {
+       "h": "Energy stored; effect of a dielectric"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**Electric flux** Φ = E A cos θ.",
+      "**Gauss's law**: total flux through a closed surface = q/ε₀.",
+      "**Potential** V = W/q₀; V = kq/r for a point charge.",
+      "**Capacitance** C = Q/V; unit farad.",
+      "**Dielectric constant** k = C(with dielectric)/C(air).",
+      "**Equipotential surface**: no work is done moving a charge on it."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Parallel plate capacitor",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 240 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"70\" y1=\"20\" x2=\"70\" y2=\"130\" stroke=\"#222\" stroke-width=\"5\"/><line x1=\"170\" y1=\"20\" x2=\"170\" y2=\"130\" stroke=\"#222\" stroke-width=\"5\"/><text x=\"36\" y=\"75\" fill=\"#222\">+Q</text><text x=\"178\" y=\"75\" fill=\"#222\">−Q</text><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"80\" y1=\"45\" x2=\"160\" y2=\"45\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"80\" y1=\"75\" x2=\"160\" y2=\"75\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"80\" y1=\"105\" x2=\"160\" y2=\"105\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"120\" y=\"145\" text-anchor=\"middle\" fill=\"#222\">d</text><text x=\"100\" y=\"15\" fill=\"#222\">area A</text></svg>",
+       "say": "Equal and opposite charges on two plates give a uniform field between them."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Parallel plate capacitor",
+     "items": [
+      "C = ε₀ A / d; with a dielectric filling the gap, C = k ε₀ A / d.",
+      "Field between plates E = σ/ε₀ = V/d."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Combinations and energy",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Combinations and energy",
+     "items": [
+      "Series: 1/C = 1/C₁ + 1/C₂ (same charge on each).",
+      "Parallel: C = C₁ + C₂ (same voltage).",
+      "Energy U = ½ C V² = Q²/(2C) = ½ Q V.",
+      "Battery kept on: inserting a dielectric raises C, Q and U k times. Battery removed: Q fixed, V and U fall k times."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Fields from Gauss's law",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Fields from Gauss's law",
+     "items": [
+      "Charged spherical shell: E = kq/r² outside, 0 inside.",
+      "Long line charge: E = λ/(2πε₀ r).",
+      "Infinite sheet: E = σ/(2ε₀), independent of distance."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Formula sheet",
+   "goal": "every formula of the lesson with its symbols",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulas",
+     "head": [
+      "Quantity",
+      "Formula",
+      "Symbols / unit"
+     ],
+     "rows": [
+      [
+       "Gauss",
+       "Φ = q/ε₀",
+       "N m²/C"
+      ],
+      [
+       "Point charge potential",
+       "V = kq/r",
+       "V"
+      ],
+      [
+       "Parallel plate",
+       "C = kε₀A/d",
+       "F"
+      ],
+      [
+       "Series",
+       "1/C = Σ 1/Cᵢ",
+       ""
+      ],
+      [
+       "Parallel",
+       "C = Σ Cᵢ",
+       ""
+      ],
+      [
+       "Energy",
+       "U = ½CV² = Q²/2C",
+       "J"
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Equivalent capacitance",
+       "series, parallel, network",
+       "combine step by step"
+      ],
+      [
+       "Energy stored",
+       "charged to V",
+       "½CV²"
+      ],
+      [
+       "Dielectric inserted",
+       "battery on / off",
+       "on: V fixed; off: Q fixed"
+      ],
+      [
+       "Flux through a surface",
+       "charge inside a cube / sphere",
+       "q/ε₀ (one face: q/6ε₀)"
+      ]
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "Two 6 μF capacitors in series?",
+       "1/C = 1/6 + 1/6 → C = 3 μF."
+      ],
+      [
+       "A 10 μF capacitor at 100 V. Energy?",
+       "½ × 10⁻⁵ × 10⁴ = 0.05 J."
+      ],
+      [
+       "A charge q at the centre of a cube. Flux through one face?",
+       "q/(6ε₀)."
+      ]
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "5 questions — answers in brackets",
+     "items": [
+      "Three 3 μF in parallel? [9 μF]",
+      "Field inside a charged conducting sphere? [zero]",
+      "Dielectric k = 4 put in with the battery removed; energy? [falls to ¼]",
+      "Field of an infinite sheet? [σ/2ε₀]",
+      "Plate gap doubled; C? [halved]"
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Last look",
+     "items": [
+      "Φ = q/ε₀; shell field 0 inside.",
+      "C = kε₀A/d; series reciprocal, parallel add.",
+      "U = ½CV²; battery on → V fixed, off → Q fixed."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Equal capacitors",
+       "n in series: C/n; n in parallel: nC."
+      ],
+      [
+       "Cube face",
+       "charge at centre → each face q/6ε₀."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 11
+  },
+  {
+   "t": "trap",
+   "title": "Traps — where students lose marks",
+   "items": [
+    "Adding capacitors in series directly (that is for parallel).",
+    "Forgetting whether the battery stays connected when a dielectric goes in.",
+    "Using μF without × 10⁻⁶ in the energy."
+   ]
+  }
+ ]
+}

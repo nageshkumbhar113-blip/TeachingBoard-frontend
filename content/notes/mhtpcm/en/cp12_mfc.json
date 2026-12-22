@@ -1,0 +1,351 @@
+{
+ "id": "cp12_mfc",
+ "lesson": "Magnetic Fields due to Electric Current",
+ "title": "Magnetic Fields due to Electric Current",
+ "sub": "Biot–Savart, Ampere, fields of wire, loop, solenoid, force on charges, cyclotron, moving coil galvanometer",
+ "read_min": 20,
+ "paper_q": "",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Field of a wire, loop and solenoid",
+     "form": "",
+     "keys": [
+      "cp_mfc_field"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Force on a moving charge; cyclotron",
+     "form": "",
+     "keys": [
+      "cp_mfc_charge"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Magnetic Fields due to Electric Current",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Magnetic force on a moving charge: F = q v B sin θ"
+      },
+      {
+       "h": "Circular path of a charge; cyclotron"
+      },
+      {
+       "h": "Force on a current-carrying wire"
+      },
+      {
+       "h": "Biot–Savart law"
+      },
+      {
+       "h": "Fields: straight wire, circular loop, solenoid, toroid"
+      },
+      {
+       "h": "Torque on a coil; moving coil galvanometer"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**Lorentz force** F = q(E + v × B).",
+      "**Biot–Savart law**: dB = (μ₀/4π) I dl sin θ / r².",
+      "**Ampere's law**: the line integral of B around a closed loop = μ₀ I.",
+      "**μ₀** = 4π × 10⁻⁷ T m/A.",
+      "**Magnetic dipole moment** of a coil m = N I A.",
+      "Parallel currents attract; opposite currents repel."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Fields to remember",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Magnetic field B",
+     "head": [
+      "Source",
+      "Where",
+      "B"
+     ],
+     "rows": [
+      [
+       "Long straight wire",
+       "distance r",
+       "μ₀I/(2πr)"
+      ],
+      [
+       "Circular loop (N turns)",
+       "centre",
+       "μ₀NI/(2R)"
+      ],
+      [
+       "Solenoid",
+       "inside, n turns per metre",
+       "μ₀nI"
+      ],
+      [
+       "Toroid",
+       "inside, radius r",
+       "μ₀NI/(2πr)"
+      ]
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Charges in a field",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 240 170\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><circle cx=\"120\" cy=\"85\" r=\"60\" fill=\"none\" stroke=\"#2e86de\" stroke-width=\"2\"/><circle cx=\"180\" cy=\"85\" r=\"7\" fill=\"#c0392b\" stroke=\"#222\" stroke-width=\"2\"/><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"180\" y1=\"85\" x2=\"180\" y2=\"40\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"186\" y=\"55\" fill=\"#222\">v</text><line x1=\"172\" y1=\"85\" x2=\"135\" y2=\"85\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"140\" y=\"78\" fill=\"#222\">F</text><text x=\"20\" y=\"20\" fill=\"#222\">× × × B into page</text><text x=\"20\" y=\"165\" fill=\"#222\">r = mv/(qB)</text></svg>",
+       "say": "The magnetic force is always at right angles to the velocity, so the charge moves in a circle."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Charges in a field",
+     "items": [
+      "Radius r = mv/(qB); period T = 2πm/(qB) — independent of speed.",
+      "Cyclotron frequency f = qB/(2πm).",
+      "Force on a wire F = B I L sin θ; between two wires F/L = μ₀ I₁ I₂ /(2π d)."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Formula sheet",
+   "goal": "every formula of the lesson with its symbols",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulas",
+     "head": [
+      "Quantity",
+      "Formula",
+      "Symbols / unit"
+     ],
+     "rows": [
+      [
+       "Force on charge",
+       "F = qvB sin θ",
+       "N"
+      ],
+      [
+       "Radius of path",
+       "r = mv/qB",
+       "m"
+      ],
+      [
+       "Cyclotron frequency",
+       "f = qB/2πm",
+       "Hz"
+      ],
+      [
+       "Straight wire",
+       "B = μ₀I/2πr",
+       "T"
+      ],
+      [
+       "Loop centre",
+       "B = μ₀NI/2R",
+       "T"
+      ],
+      [
+       "Solenoid",
+       "B = μ₀nI",
+       "T"
+      ],
+      [
+       "Torque on coil",
+       "τ = NIAB sin θ",
+       "N m"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Field of wire / loop / solenoid",
+       "distance, turns, current",
+       "use the table"
+      ],
+      [
+       "Radius or period of a charge",
+       "proton, electron in B",
+       "r = mv/qB, T = 2πm/qB"
+      ],
+      [
+       "Force between parallel wires",
+       "two currents, separation",
+       "μ₀I₁I₂/2πd per metre"
+      ],
+      [
+       "Torque on a coil",
+       "area, turns, angle",
+       "NIAB sin θ"
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "Field 10 cm from a long wire with 5 A?",
+       "B = 2 × 10⁻⁷ × 5/0.1 = 10⁻⁵ T."
+      ],
+      [
+       "Solenoid with 1000 turns/m and 2 A?",
+       "B = 4π × 10⁻⁷ × 1000 × 2 ≈ 2.5 × 10⁻³ T."
+      ],
+      [
+       "Speed of a charge doubles in a uniform B. Radius? Period?",
+       "radius doubles; period unchanged."
+      ]
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "5 questions — answers in brackets",
+     "items": [
+      "Field at the centre of a loop when the radius doubles? [halves]",
+      "Work done by the magnetic force on a charge? [zero]",
+      "Force on a charge moving along B? [zero]",
+      "Two parallel wires with currents in the same direction? [attract]",
+      "Unit of μ₀? [T m/A]"
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Last look",
+     "items": [
+      "F = qvB sin θ ⊥ v (no work).",
+      "r = mv/qB; T = 2πm/qB.",
+      "Wire μ₀I/2πr; loop μ₀NI/2R; solenoid μ₀nI."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "μ₀/2π",
+       "= 2 × 10⁻⁷ — use it for wires."
+      ],
+      [
+       "Speed and period",
+       "faster charge, bigger circle, same period."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 10
+  },
+  {
+   "t": "trap",
+   "title": "Traps — where students lose marks",
+   "items": [
+    "Using 2πr for a loop (that is the straight wire formula).",
+    "Thinking the magnetic force speeds up a charge.",
+    "Using diameter in place of radius at the loop centre."
+   ]
+  }
+ ]
+}

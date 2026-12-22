@@ -1,0 +1,379 @@
+{
+ "id": "cp12_ktg",
+ "lesson": "Kinetic Theory of Gases and Radiation",
+ "title": "Kinetic Theory of Gases and Radiation",
+ "sub": "pressure of a gas, rms speed, degrees of freedom, black body radiation, Stefan and Wien",
+ "read_min": 20,
+ "paper_q": "",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "rms speed and kinetic energy of gas molecules",
+     "form": "",
+     "keys": [
+      "cp_ktg_rms"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Radiation: Stefan, Wien, Kirchhoff",
+     "form": "",
+     "keys": [
+      "cp_ktg_rad"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Degrees of freedom and γ",
+     "form": "",
+     "keys": [
+      "cp_ktg_gamma"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Kinetic Theory of Gases and Radiation",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Ideal gas and its assumptions"
+      },
+      {
+       "h": "Pressure from molecular collisions: P = ⅓ ρ c²"
+      },
+      {
+       "h": "rms speed and temperature"
+      },
+      {
+       "h": "Degrees of freedom, equipartition, Cp, Cv, γ"
+      },
+      {
+       "h": "Heat radiation: absorptivity, emissivity, black body"
+      },
+      {
+       "h": "Kirchhoff, Stefan–Boltzmann and Wien laws"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**rms speed** = √(3RT/M) = √(3kT/m): grows with √T, falls with √M.",
+      "**Mean KE per molecule** = 3/2 k T — depends only on temperature.",
+      "**Degrees of freedom**: independent ways a molecule can hold energy; each gets ½ k T.",
+      "**Perfect black body**: absorbs all radiation falling on it (a = 1).",
+      "**Emissive power**: energy radiated per unit area per second.",
+      "**Coefficients**: a + r + t = 1 (absorption, reflection, transmission)."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Molecular speeds",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Molecular speeds",
+     "items": [
+      "P = ⅓ (N m / V) c² = ⅓ ρ c².",
+      "vrms ∝ √(T/M): double the kelvin temperature → speed × √2.",
+      "At the same T all gases have the same mean KE per molecule; the lighter gas moves faster."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Heat capacities",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Heat capacities",
+     "items": [
+      "Cp − Cv = R (Mayer).",
+      "γ = 1 + 2/f."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Degrees of freedom (room temperature)",
+     "head": [
+      "Gas",
+      "f",
+      "Cv",
+      "Cp",
+      "γ = Cp/Cv"
+     ],
+     "rows": [
+      [
+       "Monatomic (He)",
+       "3",
+       "3/2 R",
+       "5/2 R",
+       "5/3 ≈ 1.67"
+      ],
+      [
+       "Diatomic (O₂, N₂)",
+       "5",
+       "5/2 R",
+       "7/2 R",
+       "7/5 = 1.4"
+      ],
+      [
+       "Triatomic, non-linear",
+       "6",
+       "3 R",
+       "4 R",
+       "4/3 ≈ 1.33"
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Radiation laws",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Radiation laws",
+     "items": [
+      "Kirchhoff: good absorbers are good emitters (a = e at a temperature).",
+      "Stefan–Boltzmann: E = σ T⁴ for a black body, E = e σ T⁴ for others; σ = 5.67 × 10⁻⁸ W m⁻² K⁻⁴.",
+      "Wien: λmax T = b, b = 2.898 × 10⁻³ m K — a hotter body glows at a shorter wavelength."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Formula sheet",
+   "goal": "every formula of the lesson with its symbols",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulas",
+     "head": [
+      "Quantity",
+      "Formula",
+      "Symbols / unit"
+     ],
+     "rows": [
+      [
+       "Pressure",
+       "P = ⅓ ρ c²",
+       "Pa"
+      ],
+      [
+       "rms speed",
+       "vrms = √(3RT/M)",
+       "m/s"
+      ],
+      [
+       "Mean KE",
+       "3/2 k T per molecule",
+       "J"
+      ],
+      [
+       "Mayer",
+       "Cp − Cv = R",
+       "J/mol K"
+      ],
+      [
+       "γ",
+       "γ = 1 + 2/f",
+       ""
+      ],
+      [
+       "Stefan",
+       "E = e σ T⁴",
+       "W/m²"
+      ],
+      [
+       "Wien",
+       "λmax T = b",
+       "m K"
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "rms speed ratio of two gases / temperatures",
+       "O₂ and H₂, T doubled",
+       "vrms ∝ √(T/M)"
+      ],
+      [
+       "Power radiated when T changes",
+       "temperature doubled",
+       "E ∝ T⁴"
+      ],
+      [
+       "Wavelength of peak emission",
+       "star, sun, λmax",
+       "λmax T = b"
+      ],
+      [
+       "γ of a gas",
+       "monatomic, diatomic",
+       "γ = 1 + 2/f"
+      ]
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "Temperature of a gas rises from 300 K to 1200 K. rms speed?",
+       "vrms ∝ √T → × √4 = × 2."
+      ],
+      [
+       "A black body at 500 K radiates E. At 1000 K?",
+       "E ∝ T⁴ → 16 E."
+      ],
+      [
+       "λmax = 0.5 μm for a star (b = 2.9 × 10⁻³ m K). T?",
+       "T = b/λ = 2.9 × 10⁻³ / 5 × 10⁻⁷ = 5800 K."
+      ]
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "5 questions — answers in brackets",
+     "items": [
+      "Ratio of vrms of H₂ to O₂ at the same T? [4 : 1]",
+      "γ of a diatomic gas? [1.4]",
+      "If T doubles, λmax becomes? [half]",
+      "Mean KE of a molecule at T? [3/2 kT]",
+      "For a perfect black body, a = ? [1]"
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Last look",
+     "items": [
+      "vrms = √(3RT/M) ∝ √(T/M).",
+      "KE per molecule 3/2 kT (only T).",
+      "γ: 1.67, 1.4, 1.33 for mono-, di-, tri-atomic.",
+      "E = eσT⁴; λmax T = b."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Speed ratio",
+       "vrms(1)/vrms(2) = √(M₂/M₁) at the same T."
+      ],
+      [
+       "Radiation",
+       "T doubled → power × 16, λmax halved."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 11
+  },
+  {
+   "t": "trap",
+   "title": "Traps — where students lose marks",
+   "items": [
+    "Using °C in place of kelvin in √T or T⁴.",
+    "Taking molar mass in g/mol inside √(3RT/M) — use kg/mol.",
+    "Thinking heavier gases have more KE at the same T."
+   ]
+  }
+ ]
+}

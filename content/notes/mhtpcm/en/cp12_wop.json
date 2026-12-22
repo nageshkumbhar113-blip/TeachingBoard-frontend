@@ -1,0 +1,325 @@
+{
+ "id": "cp12_wop",
+ "lesson": "Wave Optics",
+ "title": "Wave Optics",
+ "sub": "Huygens principle, interference, Young's double slit, diffraction, polarisation, resolving power",
+ "read_min": 20,
+ "paper_q": "",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Young's double slit: fringe width",
+     "form": "",
+     "keys": [
+      "cp_wop_ydse"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Polarisation: Brewster and Malus",
+     "form": "",
+     "keys": [
+      "cp_wop_polar"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Wave Optics",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Wavefronts and Huygens principle"
+      },
+      {
+       "h": "Reflection and refraction by wavefronts"
+      },
+      {
+       "h": "Interference and Young's experiment"
+      },
+      {
+       "h": "Fringe width and the effect of a medium"
+      },
+      {
+       "h": "Diffraction at a single slit"
+      },
+      {
+       "h": "Polarisation, Brewster's law, Malus' law, resolving power"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**Wavefront**: the surface of points vibrating in the same phase.",
+      "**Coherent sources**: same frequency and a constant phase difference.",
+      "**Path difference** for a bright fringe = nλ; for a dark fringe = (2n − 1)λ/2.",
+      "**Fringe width** β = λD/d.",
+      "**Polarised light**: vibrations in one plane only.",
+      "**Brewster angle**: tan iB = n; the reflected and refracted rays are then at 90°."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Young's double slit",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 280 170\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"60\" y1=\"20\" x2=\"60\" y2=\"70\" stroke=\"#222\" stroke-width=\"4\"/><line x1=\"60\" y1=\"80\" x2=\"60\" y2=\"90\" stroke=\"#222\" stroke-width=\"4\"/><line x1=\"60\" y1=\"100\" x2=\"60\" y2=\"150\" stroke=\"#222\" stroke-width=\"4\"/><line x1=\"250\" y1=\"15\" x2=\"250\" y2=\"155\" stroke=\"#222\" stroke-width=\"3\"/><line x1=\"60\" y1=\"75\" x2=\"250\" y2=\"60\" stroke=\"#c0392b\" stroke-width=\"2\"/><line x1=\"60\" y1=\"95\" x2=\"250\" y2=\"60\" stroke=\"#2e86de\" stroke-width=\"2\"/><text x=\"30\" y=\"90\" fill=\"#222\">d</text><text x=\"150\" y=\"154\" text-anchor=\"middle\" fill=\"#222\">D</text><line x1=\"60\" y1=\"160\" x2=\"250\" y2=\"160\" stroke=\"#222\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"255\" y=\"60\" fill=\"#222\">P</text></svg>",
+       "say": "Light from two close slits meets on the screen; equal paths give a bright fringe."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Young's double slit",
+     "items": [
+      "β = λD/d: wider fringes for longer λ, farther screen, closer slits.",
+      "In a medium of refractive index μ: β becomes β/μ.",
+      "Intensity: I = 4 I₀ cos²(φ/2)."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Diffraction, polarisation, resolving",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Diffraction, polarisation, resolving",
+     "items": [
+      "Single slit: first minimum at a sin θ = λ; the central maximum is twice as wide as the others.",
+      "Malus: I = I₀ cos² θ. Unpolarised light through one polaroid: I₀/2.",
+      "Brewster: tan iB = μ.",
+      "Resolving power of a telescope ∝ D/λ; of a microscope ∝ 2μ sin θ / λ."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Formula sheet",
+   "goal": "every formula of the lesson with its symbols",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulas",
+     "head": [
+      "Quantity",
+      "Formula",
+      "Symbols / unit"
+     ],
+     "rows": [
+      [
+       "Fringe width",
+       "β = λD/d",
+       "m"
+      ],
+      [
+       "Bright fringe position",
+       "y = nλD/d",
+       "m"
+      ],
+      [
+       "Dark fringe position",
+       "y = (2n − 1)λD/2d",
+       "m"
+      ],
+      [
+       "Single slit minimum",
+       "a sin θ = nλ",
+       ""
+      ],
+      [
+       "Malus",
+       "I = I₀ cos²θ",
+       ""
+      ],
+      [
+       "Brewster",
+       "tan iB = μ",
+       ""
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Fringe width / position",
+       "slit gap, screen distance, wavelength",
+       "β = λD/d"
+      ],
+      [
+       "Experiment in water",
+       "whole apparatus in liquid",
+       "β/μ"
+      ],
+      [
+       "Polariser and analyser",
+       "angle between axes",
+       "I = I₀cos²θ"
+      ],
+      [
+       "Polarising angle",
+       "refractive index given",
+       "tan iB = μ"
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "λ = 600 nm, D = 1 m, d = 1 mm. β?",
+       "β = 6 × 10⁻⁷ × 1 / 10⁻³ = 0.6 mm."
+      ],
+      [
+       "Polariser and analyser at 60°. Intensity?",
+       "I = I₀ cos²60° = I₀/4."
+      ],
+      [
+       "Brewster angle for μ = √3?",
+       "tan iB = √3 → 60°."
+      ]
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "5 questions — answers in brackets",
+     "items": [
+      "d is halved; β becomes? [double]",
+      "Apparatus in water (μ = 4/3); β = 0.6 mm becomes? [0.45 mm]",
+      "Unpolarised light through one polaroid? [I₀/2]",
+      "Path difference for the 2nd dark fringe? [3λ/2]",
+      "Angle between reflected and refracted rays at the Brewster angle? [90°]"
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Last look",
+     "items": [
+      "β = λD/d; in a medium β/μ.",
+      "Bright nλ, dark (2n − 1)λ/2.",
+      "Malus I₀cos²θ; Brewster tan iB = μ."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Fringes in a liquid",
+       "divide by μ (λ shrinks)."
+      ],
+      [
+       "Two polaroids",
+       "first halves, second gives cos²θ of that."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 10
+  },
+  {
+   "t": "trap",
+   "title": "Traps — where students lose marks",
+   "items": [
+    "Using millimetres and nanometres without changing to metres.",
+    "Forgetting the first polaroid halves unpolarised light.",
+    "Using sin in Brewster's law."
+   ]
+  }
+ ]
+}

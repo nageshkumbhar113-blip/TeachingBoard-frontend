@@ -1,0 +1,325 @@
+{
+ "id": "cp12_acc",
+ "lesson": "AC Circuits",
+ "title": "AC Circuits",
+ "sub": "rms values, reactance, impedance, LCR circuit, resonance, power factor",
+ "read_min": 20,
+ "paper_q": "",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Reactance, impedance, resonance, rms",
+     "form": "",
+     "keys": [
+      "cp_acc_basic"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "AC Circuits",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "AC: e = e₀ sin ωt; rms and mean values"
+      },
+      {
+       "h": "Pure R, L and C circuits; phase"
+      },
+      {
+       "h": "Reactances XL = ωL, XC = 1/ωC"
+      },
+      {
+       "h": "Series LCR: impedance and phase angle"
+      },
+      {
+       "h": "Resonance and sharpness (Q factor)"
+      },
+      {
+       "h": "Power, power factor, wattless current"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**rms value** Irms = I₀/√2 ≈ 0.707 I₀ (what meters show).",
+      "**Inductive reactance** XL = ωL = 2πfL.",
+      "**Capacitive reactance** XC = 1/(ωC).",
+      "**Impedance** Z = √(R² + (XL − XC)²).",
+      "**Resonance**: XL = XC, Z = R (smallest), current largest; f₀ = 1/(2π√(LC)).",
+      "**Power factor** cos φ = R/Z."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Phase in pure circuits",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Current and voltage",
+     "head": [
+      "Circuit",
+      "Phase",
+      "Average power"
+     ],
+     "rows": [
+      [
+       "Pure R",
+       "in phase",
+       "Vrms Irms"
+      ],
+      [
+       "Pure L",
+       "current lags voltage by 90°",
+       "zero"
+      ],
+      [
+       "Pure C",
+       "current leads voltage by 90°",
+       "zero"
+      ]
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Series LCR",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Series LCR",
+     "items": [
+      "tan φ = (XL − XC)/R.",
+      "At resonance the circuit behaves like a pure resistor.",
+      "Q factor = ω₀L/R: a large Q gives a sharp resonance.",
+      "Average power P = Vrms Irms cos φ."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Formula sheet",
+   "goal": "every formula of the lesson with its symbols",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulas",
+     "head": [
+      "Quantity",
+      "Formula",
+      "Symbols / unit"
+     ],
+     "rows": [
+      [
+       "rms",
+       "Irms = I₀/√2",
+       "A"
+      ],
+      [
+       "Reactances",
+       "XL = ωL, XC = 1/ωC",
+       "Ω"
+      ],
+      [
+       "Impedance",
+       "Z = √(R² + (XL − XC)²)",
+       "Ω"
+      ],
+      [
+       "Resonance",
+       "f₀ = 1/2π√(LC)",
+       "Hz"
+      ],
+      [
+       "Power",
+       "P = VrmsIrms cos φ",
+       "W"
+      ],
+      [
+       "Q factor",
+       "Q = ω₀L/R",
+       ""
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "rms or peak value",
+       "220 V mains, peak?",
+       "peak = rms × √2"
+      ],
+      [
+       "Resonant frequency",
+       "L and C given",
+       "1/2π√(LC)"
+      ],
+      [
+       "Impedance and current",
+       "R, XL, XC",
+       "Z, then I = V/Z"
+      ],
+      [
+       "Power factor",
+       "R and Z",
+       "cos φ = R/Z"
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "Mains 220 V rms. Peak?",
+       "220 × 1.414 ≈ 311 V."
+      ],
+      [
+       "R = 3 Ω, XL = 8 Ω, XC = 4 Ω. Z?",
+       "Z = √(9 + 16) = 5 Ω."
+      ],
+      [
+       "L = 1 H, C = 1 μF. f₀?",
+       "f₀ = 1/(2π × 10⁻³) ≈ 159 Hz."
+      ]
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "5 questions — answers in brackets",
+     "items": [
+      "Power factor of a pure inductor? [zero]",
+      "XC when frequency doubles? [halves]",
+      "Impedance at resonance? [R]",
+      "Phase of current in a capacitor? [leads by 90°]",
+      "Irms when I₀ = 10√2 A? [10 A]"
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Last look",
+     "items": [
+      "rms = peak/√2.",
+      "XL = ωL, XC = 1/ωC.",
+      "Z = √(R² + (XL − XC)²); resonance XL = XC.",
+      "P = VI cos φ."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Frequency effect",
+       "XL grows with f, XC falls with f."
+      ],
+      [
+       "Wattless current",
+       "pure L or C: power factor 0."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 10
+  },
+  {
+   "t": "trap",
+   "title": "Traps — where students lose marks",
+   "items": [
+    "Adding R, XL and XC directly.",
+    "Using the peak value where rms is asked.",
+    "Giving the capacitor current a lag."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,322 @@
+{
+ "id": "cp12_emi",
+ "lesson": "Electromagnetic Induction",
+ "title": "Electromagnetic Induction",
+ "sub": "Faraday and Lenz laws, motional emf, self and mutual induction, energy in an inductor, generator, transformer",
+ "read_min": 20,
+ "paper_q": "",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Induced emf: Faraday, motional, inductors",
+     "form": "",
+     "keys": [
+      "cp_emi_emf"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Electromagnetic Induction",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Magnetic flux Φ = BA cos θ"
+      },
+      {
+       "h": "Faraday's law and Lenz's law"
+      },
+      {
+       "h": "Motional emf e = Blv"
+      },
+      {
+       "h": "Eddy currents"
+      },
+      {
+       "h": "Self and mutual inductance; energy ½LI²"
+      },
+      {
+       "h": "AC generator and transformer"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**Flux** Φ = B A cos θ, unit weber.",
+      "**Faraday**: e = −N dΦ/dt.",
+      "**Lenz**: the induced current opposes the change that makes it (energy is conserved).",
+      "**Self inductance** L: e = −L dI/dt; unit henry.",
+      "**Mutual inductance** M: e₂ = −M dI₁/dt.",
+      "**Transformer**: Vs/Vp = Ns/Np = Ip/Is (ideal)."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Motional emf",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 260 160\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"30\" y1=\"30\" x2=\"230\" y2=\"30\" stroke=\"#222\" stroke-width=\"3\"/><line x1=\"30\" y1=\"130\" x2=\"230\" y2=\"130\" stroke=\"#222\" stroke-width=\"3\"/><line x1=\"30\" y1=\"30\" x2=\"30\" y2=\"130\" stroke=\"#222\" stroke-width=\"3\"/><line x1=\"160\" y1=\"25\" x2=\"160\" y2=\"135\" stroke=\"#c0392b\" stroke-width=\"5\"/><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"165\" y1=\"80\" x2=\"215\" y2=\"80\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"205\" y=\"72\" fill=\"#222\">v</text><text x=\"150\" y=\"150\" fill=\"#222\">rod, length l</text><text x=\"60\" y=\"85\" fill=\"#222\">× × B ×</text></svg>",
+       "say": "A rod sliding on rails cuts the field lines; the emf is B l v."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Motional emf",
+     "items": [
+      "e = B l v; the current I = Blv/R and the force needed to keep it moving F = B²l²v/R.",
+      "Rotating rod: e = ½ B ω l².",
+      "Coil of N turns rotating at ω: e₀ = N B A ω."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Inductors and transformers",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Inductors and transformers",
+     "items": [
+      "Solenoid L = μ₀ N² A / l.",
+      "Energy stored U = ½ L I².",
+      "Transformer: step-up has Ns > Np; losses come from eddy currents (reduce with laminated cores), hysteresis and copper resistance."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Formula sheet",
+   "goal": "every formula of the lesson with its symbols",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulas",
+     "head": [
+      "Quantity",
+      "Formula",
+      "Symbols / unit"
+     ],
+     "rows": [
+      [
+       "Faraday",
+       "e = −N dΦ/dt",
+       "V"
+      ],
+      [
+       "Motional",
+       "e = Blv",
+       "V"
+      ],
+      [
+       "Rotating rod",
+       "e = ½Bωl²",
+       "V"
+      ],
+      [
+       "Self induction",
+       "e = −L dI/dt",
+       "V"
+      ],
+      [
+       "Energy",
+       "U = ½LI²",
+       "J"
+      ],
+      [
+       "Generator peak",
+       "e₀ = NBAω",
+       "V"
+      ],
+      [
+       "Transformer",
+       "Vs/Vp = Ns/Np",
+       ""
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "emf from a flux change",
+       "flux changes from Φ₁ to Φ₂ in t",
+       "N ΔΦ/Δt"
+      ],
+      [
+       "Rod on rails",
+       "B, length, speed",
+       "Blv"
+      ],
+      [
+       "Energy in a coil",
+       "L and I",
+       "½LI²"
+      ],
+      [
+       "Transformer turns / current",
+       "step up / step down",
+       "V ∝ N, I ∝ 1/N"
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "Flux in a 100-turn coil falls from 0.5 to 0.1 Wb in 0.2 s. emf?",
+       "e = 100 × 0.4/0.2 = 200 V."
+      ],
+      [
+       "Rod 0.5 m moves at 4 m/s across 0.2 T. emf?",
+       "e = 0.2 × 0.5 × 4 = 0.4 V."
+      ],
+      [
+       "L = 2 H, I = 3 A. Energy?",
+       "½ × 2 × 9 = 9 J."
+      ]
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "5 questions — answers in brackets",
+     "items": [
+      "Unit of inductance? [henry]",
+      "Law that gives the direction of induced current? [Lenz]",
+      "Step-up transformer 1:10 with 220 V in; output? [2200 V]",
+      "Why laminate a transformer core? [to cut eddy currents]",
+      "Current doubles in a coil; stored energy? [4 times]"
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Last look",
+     "items": [
+      "e = −N dΦ/dt; Lenz gives the direction.",
+      "e = Blv; ½Bωl² for a rotating rod.",
+      "U = ½LI².",
+      "Vs/Vp = Ns/Np = Ip/Is."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Lenz",
+       "the induced current always fights the change."
+      ],
+      [
+       "Transformer",
+       "voltage up means current down by the same ratio."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 10
+  },
+  {
+   "t": "trap",
+   "title": "Traps — where students lose marks",
+   "items": [
+    "Forgetting N in Faraday's law.",
+    "Thinking a transformer works on DC.",
+    "Writing ½LI (forgetting the square)."
+   ]
+  }
+ ]
+}

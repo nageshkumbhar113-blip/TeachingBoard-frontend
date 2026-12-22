@@ -1,0 +1,343 @@
+{
+ "id": "cp12_osc",
+ "lesson": "Oscillations",
+ "title": "Oscillations",
+ "sub": "simple harmonic motion, pendulum, spring, energy, damping",
+ "read_min": 20,
+ "paper_q": "",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Period of pendulum and spring",
+     "form": "",
+     "keys": [
+      "cp_osc_period"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Speed, acceleration and energy in SHM",
+     "form": "",
+     "keys": [
+      "cp_osc_vmax"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Oscillations",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Periodic and oscillatory motion"
+      },
+      {
+       "h": "SHM: a = −ω² x"
+      },
+      {
+       "h": "Displacement, velocity, acceleration"
+      },
+      {
+       "h": "Simple pendulum and spring–mass system"
+      },
+      {
+       "h": "Energy in SHM"
+      },
+      {
+       "h": "Damped and forced oscillations, resonance"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**SHM**: acceleration ∝ displacement, directed towards the mean position: a = −ω² x.",
+      "**Amplitude** A: the largest displacement.",
+      "**Period** T = 2π/ω; **frequency** n = 1/T.",
+      "**Phase**: tells where the particle is in its cycle.",
+      "**Resonance**: a forced oscillation with the driving frequency equal to the natural frequency gives the largest amplitude.",
+      "**Damping**: amplitude dies out because of friction."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Equations of SHM",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Equations of SHM",
+     "items": [
+      "x = A sin(ωt + α).",
+      "v = ω √(A² − x²): largest (Aω) at the mean position, zero at the ends.",
+      "a = −ω² x: largest (Aω²) at the ends, zero at the mean position."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Pendulum and spring",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 260 170\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"20\" y1=\"10\" x2=\"120\" y2=\"10\" stroke=\"#222\" stroke-width=\"3\"/><line x1=\"70\" y1=\"10\" x2=\"110\" y2=\"120\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"110\" cy=\"128\" r=\"9\" fill=\"#2e86de\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"70\" y1=\"10\" x2=\"70\" y2=\"130\" stroke=\"#222\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"80\" y=\"80\" fill=\"#222\">L</text><line x1=\"150\" y1=\"10\" x2=\"250\" y2=\"10\" stroke=\"#222\" stroke-width=\"3\"/><path d=\"M200 10 l8 8 l-16 8 l16 8 l-16 8 l16 8 l-16 8 l8 8\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"185\" y=\"74\" width=\"30\" height=\"25\" fill=\"#f5b041\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"222\" y=\"92\" fill=\"#222\">m</text></svg>",
+       "say": "A pendulum swings with T = 2π√(L/g); a mass on a spring with T = 2π√(m/k)."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Pendulum and spring",
+     "items": [
+      "Simple pendulum T = 2π√(L/g) — independent of the mass.",
+      "Spring T = 2π√(m/k). Springs in series: 1/k = 1/k₁ + 1/k₂; in parallel: k = k₁ + k₂.",
+      "Seconds pendulum: T = 2 s, L ≈ 1 m."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Energy",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Energy",
+     "items": [
+      "Total energy E = ½ m ω² A² stays constant.",
+      "KE = ½ m ω² (A² − x²); PE = ½ m ω² x².",
+      "KE = PE at x = A/√2."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Formula sheet",
+   "goal": "every formula of the lesson with its symbols",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulas",
+     "head": [
+      "Quantity",
+      "Formula",
+      "Symbols / unit"
+     ],
+     "rows": [
+      [
+       "Displacement",
+       "x = A sin(ωt + α)",
+       "m"
+      ],
+      [
+       "Velocity",
+       "v = ω√(A² − x²)",
+       "m/s"
+      ],
+      [
+       "Acceleration",
+       "a = −ω² x",
+       "m/s²"
+      ],
+      [
+       "Pendulum",
+       "T = 2π√(L/g)",
+       "s"
+      ],
+      [
+       "Spring",
+       "T = 2π√(m/k)",
+       "s"
+      ],
+      [
+       "Energy",
+       "E = ½ m ω² A²",
+       "J"
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Period when length / mass changes",
+       "pendulum made 4 times longer",
+       "T ∝ √L, T ∝ √m"
+      ],
+      [
+       "Maximum speed or acceleration",
+       "amplitude and period given",
+       "Aω, Aω²"
+      ],
+      [
+       "Where KE = PE",
+       "displacement for equal energies",
+       "x = A/√2"
+      ],
+      [
+       "Springs joined",
+       "series / parallel",
+       "combine k first"
+      ]
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "Length of a pendulum is made 4 times. Period?",
+       "T ∝ √L → 2 T."
+      ],
+      [
+       "SHM with A = 0.1 m, T = 0.2π s. Maximum speed?",
+       "ω = 2π/T = 10 rad/s → vmax = Aω = 1 m/s."
+      ],
+      [
+       "A 1 kg mass on a spring k = 100 N/m. Period?",
+       "T = 2π√(1/100) = 0.2π s ≈ 0.63 s."
+      ]
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "5 questions — answers in brackets",
+     "items": [
+      "Period of a pendulum on a planet with g/4? [2 T]",
+      "Speed at the mean position? [Aω]",
+      "Acceleration at the extreme? [Aω²]",
+      "Two equal springs in series; period of the same mass? [√2 T]",
+      "Displacement where KE = PE? [A/√2]"
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Last look",
+     "items": [
+      "a = −ω²x; v = ω√(A² − x²).",
+      "T = 2π√(L/g), T = 2π√(m/k).",
+      "E = ½mω²A² constant.",
+      "Resonance: driving = natural frequency."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Pendulum",
+       "mass does not change T; only L and g."
+      ],
+      [
+       "Springs",
+       "series like resistors in parallel; parallel like resistors in series."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 11
+  },
+  {
+   "t": "trap",
+   "title": "Traps — where students lose marks",
+   "items": [
+    "Saying a heavier bob changes the period.",
+    "Putting the maximum speed at the extreme position.",
+    "Adding spring constants in series."
+   ]
+  }
+ ]
+}

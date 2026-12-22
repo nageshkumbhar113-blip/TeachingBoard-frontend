@@ -1,0 +1,333 @@
+{
+ "id": "cp12_thd",
+ "lesson": "Thermodynamics",
+ "title": "Thermodynamics",
+ "sub": "first law, work, processes, heat engines and refrigerators",
+ "read_min": 20,
+ "paper_q": "",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "First law and processes",
+     "form": "",
+     "keys": [
+      "cp_th_first"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Work done by a gas",
+     "form": "",
+     "keys": [
+      "cp_th_work"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Heat engine and refrigerator",
+     "form": "",
+     "keys": [
+      "cp_th_engine"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Thermodynamics",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Thermal equilibrium and the zeroth law"
+      },
+      {
+       "h": "Internal energy, heat and work"
+      },
+      {
+       "h": "First law: ΔU = Q − W (work done BY the gas)"
+      },
+      {
+       "h": "Isothermal, adiabatic, isobaric, isochoric processes"
+      },
+      {
+       "h": "P–V diagrams: work = area"
+      },
+      {
+       "h": "Heat engine, refrigerator, second law, Carnot"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**Zeroth law**: two bodies each in equilibrium with a third are in equilibrium with each other.",
+      "**First law (physics book)**: Q = ΔU + W, W = work done BY the system.",
+      "**Isothermal**: T constant, ΔU = 0, Q = W.",
+      "**Adiabatic**: Q = 0, P V^γ = constant.",
+      "**Efficiency** of an engine η = W/QH = 1 − QC/QH.",
+      "**Coefficient of performance** of a refrigerator K = QC/W."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Work on a P–V diagram",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 260 190\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"30\" y1=\"170\" x2=\"250\" y2=\"170\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"30\" y1=\"170\" x2=\"30\" y2=\"10\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"240\" y=\"186\" fill=\"#222\">V</text><text x=\"10\" y=\"20\" fill=\"#222\">P</text><path d=\"M70 50 Q120 120 200 140\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2\"/><line x1=\"70\" y1=\"50\" x2=\"70\" y2=\"170\" stroke=\"#222\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"200\" y1=\"140\" x2=\"200\" y2=\"170\" stroke=\"#222\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><path d=\"M70 170 L70 50 Q120 120 200 140 L200 170 Z\" fill=\"#fadbd8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"110\" y=\"160\" fill=\"#222\">W = area</text></svg>",
+       "say": "The work done by a gas is the area under its curve on the P–V graph."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Work on a P–V diagram",
+     "items": [
+      "Isobaric work W = P ΔV; isochoric W = 0.",
+      "Isothermal work W = 2.303 n R T log₁₀(V₂/V₁).",
+      "Cyclic process: ΔU = 0, net work = area inside the loop."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Engines and refrigerators",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Engines and refrigerators",
+     "items": [
+      "Carnot engine: η = 1 − TC/TH (kelvin) — no engine between the same temperatures does better.",
+      "Refrigerator (Carnot): K = TC/(TH − TC).",
+      "Second law: heat does not flow by itself from cold to hot; no engine turns all heat into work."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Formula sheet",
+   "goal": "every formula of the lesson with its symbols",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulas",
+     "head": [
+      "Quantity",
+      "Formula",
+      "Symbols / unit"
+     ],
+     "rows": [
+      [
+       "First law",
+       "Q = ΔU + W",
+       "J"
+      ],
+      [
+       "Isobaric work",
+       "W = P(V₂ − V₁)",
+       "J"
+      ],
+      [
+       "Isothermal work",
+       "W = 2.303 nRT log(V₂/V₁)",
+       "J"
+      ],
+      [
+       "Adiabatic",
+       "PV^γ = constant",
+       ""
+      ],
+      [
+       "Engine efficiency",
+       "η = 1 − QC/QH = 1 − TC/TH",
+       ""
+      ],
+      [
+       "Refrigerator",
+       "K = QC/W = TC/(TH − TC)",
+       ""
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Change in internal energy",
+       "heat given, work done",
+       "ΔU = Q − W"
+      ],
+      [
+       "Efficiency of a Carnot engine",
+       "source and sink temperatures",
+       "1 − TC/TH in kelvin"
+      ],
+      [
+       "Work from a P–V graph",
+       "area, cycle, loop",
+       "area under / inside"
+      ],
+      [
+       "COP of a refrigerator",
+       "freezer, room temperature",
+       "TC/(TH − TC)"
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "A gas gets 500 J of heat and does 200 J of work. ΔU?",
+       "ΔU = Q − W = 300 J."
+      ],
+      [
+       "Carnot engine between 527 °C and 127 °C. η?",
+       "TH = 800 K, TC = 400 K → η = 1 − 400/800 = 50%."
+      ],
+      [
+       "Gas expands at 2 × 10⁵ Pa from 1 L to 3 L. Work?",
+       "W = PΔV = 2 × 10⁵ × 2 × 10⁻³ = 400 J."
+      ]
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "5 questions — answers in brackets",
+     "items": [
+      "ΔU in an isothermal process of an ideal gas? [0]",
+      "Q in an adiabatic process? [0]",
+      "Carnot η between 300 K and 600 K? [50%]",
+      "Net work in a cycle equals? [area of the loop]",
+      "COP of a Carnot refrigerator between 250 K and 300 K? [5]"
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Last look",
+     "items": [
+      "Q = ΔU + W (W by the gas).",
+      "Isothermal ΔU = 0; adiabatic Q = 0; isochoric W = 0.",
+      "Work = area under P–V.",
+      "η = 1 − TC/TH; K = TC/(TH − TC)."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Signs",
+       "heat in +, work BY gas +; the chemistry book writes W = −PΔV (work ON the system) — same physics."
+      ],
+      [
+       "Efficiency",
+       "always change °C to K first."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 10
+  },
+  {
+   "t": "trap",
+   "title": "Traps — where students lose marks",
+   "items": [
+    "Using °C in the Carnot formula.",
+    "Mixing the physics sign (W by gas) with the chemistry sign (W on system).",
+    "Thinking η can be 100%."
+   ]
+  }
+ ]
+}

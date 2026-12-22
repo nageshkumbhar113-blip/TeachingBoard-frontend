@@ -1,0 +1,411 @@
+{
+ "id": "cp12_rot",
+ "lesson": "Rotational Dynamics",
+ "title": "Rotational Dynamics",
+ "sub": "circular motion, banking, vertical circle, moment of inertia, angular momentum, rolling",
+ "read_min": 20,
+ "paper_q": "",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Banking, conical pendulum, vertical circle",
+     "form": "",
+     "keys": [
+      "cp_rot_bank",
+      "cp_rot_vcircle"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Moment of inertia and radius of gyration",
+     "form": "",
+     "keys": [
+      "cp_rot_mi",
+      "cp_rot_gyr"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Angular momentum conservation; rolling",
+     "form": "",
+     "keys": [
+      "cp_rot_amc",
+      "cp_rot_roll"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Rotational Dynamics",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Uniform circular motion: centripetal force"
+      },
+      {
+       "h": "Banking of roads and the conical pendulum"
+      },
+      {
+       "h": "Vertical circle: speeds at top and bottom"
+      },
+      {
+       "h": "Moment of inertia, parallel and perpendicular axes"
+      },
+      {
+       "h": "Torque, angular momentum and its conservation"
+      },
+      {
+       "h": "Rolling: kinetic energy shared between moving and turning"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**Centripetal force** = mv²/r, always towards the centre; it changes only the direction of velocity.",
+      "**Angular velocity** ω = θ/t (rad/s); v = rω.",
+      "**Moment of inertia** I = Σ m r² — how hard a body is to turn about an axis.",
+      "**Radius of gyration** K: I = M K²; K is the distance at which the whole mass could sit.",
+      "**Torque** τ = r F sin θ = I α — the turning effect of a force.",
+      "**Angular momentum** L = I ω; with no outside torque, L stays constant."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Banking and the conical pendulum",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Banking and the conical pendulum",
+     "items": [
+      "On a banked road with no friction, the normal force supplies the centripetal force: tan θ = v²/(r g).",
+      "With friction μ, the greatest safe speed is v² = r g (μ + tan θ)/(1 − μ tan θ).",
+      "Conical pendulum: the string makes angle θ with the vertical; tan θ = v²/(r g) and the period T = 2π√(L cos θ / g)."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "The vertical circle",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 260 200\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><circle cx=\"130\" cy=\"100\" r=\"70\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"130\" cy=\"30\" r=\"8\" fill=\"#2e86de\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"130\" cy=\"170\" r=\"8\" fill=\"#2e86de\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"145\" y=\"25\" fill=\"#222\">top: v² ≥ rg</text><text x=\"145\" y=\"190\" fill=\"#222\">bottom: v² ≥ 5rg</text><line x1=\"130\" y1=\"100\" x2=\"130\" y2=\"38\" stroke=\"#222\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"134\" y=\"70\" fill=\"#222\">r</text></svg>",
+       "say": "At the top gravity alone can give the centripetal force; at the bottom the string must also lift the weight."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "The vertical circle",
+     "items": [
+      "Least speed at the top: v = √(r g) (tension just zero).",
+      "Least speed at the bottom: v = √(5 r g).",
+      "Tension at the bottom − tension at the top = 6 m g (for a whole circle)."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Moment of inertia and rolling",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Moment of inertia and rolling",
+     "items": [
+      "Parallel axes: I = I(cm) + M h². Perpendicular axes (flat body): Iz = Ix + Iy.",
+      "Rolling KE = ½ m v² (1 + K²/R²). Down a slope: v² = 2 g h / (1 + K²/R²) — the smaller K²/R², the faster it rolls."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Moment of inertia of common bodies (about the axis named)",
+     "head": [
+      "Body",
+      "Axis",
+      "I"
+     ],
+     "rows": [
+      [
+       "Thin ring",
+       "through centre, ⊥ plane",
+       "M R²"
+      ],
+      [
+       "Disc",
+       "through centre, ⊥ plane",
+       "½ M R²"
+      ],
+      [
+       "Solid sphere",
+       "diameter",
+       "2/5 M R²"
+      ],
+      [
+       "Hollow sphere",
+       "diameter",
+       "2/3 M R²"
+      ],
+      [
+       "Thin rod",
+       "centre, ⊥ length",
+       "M L²/12"
+      ],
+      [
+       "Thin rod",
+       "one end, ⊥ length",
+       "M L²/3"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Formula sheet",
+   "goal": "every formula of the lesson with its symbols",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulas",
+     "head": [
+      "Quantity",
+      "Formula",
+      "Symbols / unit"
+     ],
+     "rows": [
+      [
+       "Centripetal force",
+       "F = m v²/r = m r ω²",
+       "N"
+      ],
+      [
+       "Banking (no friction)",
+       "tan θ = v²/(r g)",
+       "θ = banking angle"
+      ],
+      [
+       "Vertical circle",
+       "v(top) ≥ √(rg), v(bottom) ≥ √(5rg)",
+       "m/s"
+      ],
+      [
+       "Moment of inertia",
+       "I = Σ m r² = M K²",
+       "kg m²"
+      ],
+      [
+       "Torque",
+       "τ = I α",
+       "N m"
+      ],
+      [
+       "Angular momentum",
+       "L = I ω, I₁ω₁ = I₂ω₂",
+       "kg m²/s"
+      ],
+      [
+       "Rotational KE",
+       "E = ½ I ω²",
+       "J"
+      ],
+      [
+       "Rolling KE",
+       "½ m v² (1 + K²/R²)",
+       "J"
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Safe speed on a banked road",
+       "angle of banking, radius, speed",
+       "tan θ = v²/rg"
+      ],
+      [
+       "Speed / tension in a vertical circle",
+       "string, top, bottom, just completes",
+       "√(rg) at top, √(5rg) at bottom"
+      ],
+      [
+       "Moment of inertia about another axis",
+       "about the end, tangent, edge",
+       "parallel / perpendicular axis theorem"
+      ],
+      [
+       "Skater or turntable",
+       "arms pulled in, man walks to the centre",
+       "I₁ω₁ = I₂ω₂"
+      ],
+      [
+       "Which body reaches first",
+       "ring, disc, sphere rolling down",
+       "smaller K²/R² wins: solid sphere first"
+      ]
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "A road of radius 50 m is banked for 10 m/s (g = 10 m/s²). Angle?",
+       "tan θ = v²/rg = 100/500 = 0.2 → θ = tan⁻¹(0.2)."
+      ],
+      [
+       "A stone on a 1.6 m string just completes a vertical circle. Least speed at the top?",
+       "v = √(rg) = √(16) = 4 m/s."
+      ],
+      [
+       "A skater spins at 2 rev/s; she halves her moment of inertia. New speed?",
+       "I₁ω₁ = I₂ω₂ → ω₂ = 2ω₁ = 4 rev/s."
+      ]
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "5 questions — answers in brackets",
+     "items": [
+      "MI of a disc about a tangent in its plane, given ½MR² about its axis? [5/4 M R²]",
+      "Radius of gyration of a solid sphere about a diameter? [√(2/5) R]",
+      "Banking angle for v = 20 m/s, r = 40 m (g = 10)? [tan θ = 1, 45°]",
+      "Ratio of rotational to total KE of a rolling ring? [1 : 2]",
+      "Least speed at the bottom of a vertical circle of radius 2.5 m? [√125 ≈ 11.2 m/s]"
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Last look",
+     "items": [
+      "F = m v²/r towards the centre; banking tan θ = v²/rg.",
+      "Vertical circle: √(rg) at top, √(5rg) at bottom, T(bottom) − T(top) = 6mg.",
+      "I = Σmr²; ring MR², disc ½MR², solid sphere 2/5 MR².",
+      "No outside torque → I ω constant.",
+      "Rolling: v² = 2gh/(1 + K²/R²)."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Who rolls down first?",
+       "solid sphere (0.4) → disc (0.5) → hollow sphere (0.67) → ring (1): smaller K²/R² first."
+      ],
+      [
+       "Rolling ring",
+       "half the KE is in turning."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 11
+  },
+  {
+   "t": "trap",
+   "title": "Traps — where students lose marks",
+   "items": [
+    "Using sin θ in place of tan θ for banking.",
+    "Using √(5rg) at the top of the circle.",
+    "Forgetting M h² in the parallel axis theorem.",
+    "Taking ω in rev/s inside ½Iω² — change to rad/s (× 2π)."
+   ]
+  }
+ ]
+}

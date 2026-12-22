@@ -1,0 +1,320 @@
+{
+ "id": "cp12_dual",
+ "lesson": "Dual Nature of Radiation and Matter",
+ "title": "Dual Nature of Radiation and Matter",
+ "sub": "photoelectric effect, Einstein equation, stopping potential, de Broglie waves",
+ "read_min": 20,
+ "paper_q": "",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Photoelectric effect",
+     "form": "",
+     "keys": [
+      "cp_dual_photo"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "de Broglie wavelength",
+     "form": "",
+     "keys": [
+      "cp_dual_debroglie"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Dual Nature of Radiation and Matter",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Photoelectric effect and its observations"
+      },
+      {
+       "h": "Work function and threshold frequency"
+      },
+      {
+       "h": "Einstein's equation"
+      },
+      {
+       "h": "Stopping potential and graphs"
+      },
+      {
+       "h": "Photon: energy and momentum"
+      },
+      {
+       "h": "de Broglie waves; Davisson–Germer"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**Photon energy** E = hν = hc/λ.",
+      "**Work function** φ₀ = h ν₀: least energy to free an electron.",
+      "**Einstein**: hν = φ₀ + KEmax.",
+      "**Stopping potential** V₀: e V₀ = KEmax.",
+      "**de Broglie wavelength** λ = h/p = h/mv.",
+      "Electron accelerated through V volts: λ = 1.227/√V nm."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Photoelectric graphs",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 260 170\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"30\" y1=\"150\" x2=\"250\" y2=\"150\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"40\" y1=\"160\" x2=\"40\" y2=\"15\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"240\" y=\"166\" fill=\"#222\">ν</text><text x=\"10\" y=\"20\" fill=\"#222\">KE</text><line x1=\"90\" y1=\"150\" x2=\"220\" y2=\"40\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"80\" y=\"166\" fill=\"#222\">ν₀</text><text x=\"175\" y=\"125\" fill=\"#222\">slope = h</text></svg>",
+       "say": "Maximum kinetic energy rises in a straight line with frequency; the line starts at the threshold frequency and its slope is h."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Photoelectric graphs",
+     "items": [
+      "Below ν₀ no electron comes out, however bright the light.",
+      "Brighter light (same ν): more electrons, same KEmax.",
+      "Higher ν: larger KEmax and larger stopping potential."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Matter waves",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Matter waves",
+     "items": [
+      "λ = h/√(2mK) for a particle of kinetic energy K.",
+      "For the same KE, the heavier particle has the shorter wavelength.",
+      "Davisson and Germer showed electron diffraction — proof of matter waves."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Formula sheet",
+   "goal": "every formula of the lesson with its symbols",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulas",
+     "head": [
+      "Quantity",
+      "Formula",
+      "Symbols / unit"
+     ],
+     "rows": [
+      [
+       "Photon",
+       "E = hν = hc/λ",
+       "J"
+      ],
+      [
+       "Einstein",
+       "hν = φ₀ + KEmax",
+       "J"
+      ],
+      [
+       "Stopping potential",
+       "eV₀ = KEmax",
+       "V"
+      ],
+      [
+       "de Broglie",
+       "λ = h/mv = h/√(2mK)",
+       "m"
+      ],
+      [
+       "Electron through V",
+       "λ = 1.227/√V",
+       "nm"
+      ],
+      [
+       "Useful",
+       "hc ≈ 1240 eV nm",
+       ""
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "KE or stopping potential",
+       "wavelength and work function",
+       "hc/λ − φ₀"
+      ],
+      [
+       "Threshold wavelength",
+       "work function given",
+       "λ₀ = hc/φ₀"
+      ],
+      [
+       "de Broglie wavelength",
+       "electron through V volts",
+       "1.227/√V nm"
+      ],
+      [
+       "Effect of intensity",
+       "brighter light",
+       "more current, same KE"
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "Light of 248 nm on a metal of φ₀ = 3 eV. KEmax?",
+       "E = 1240/248 = 5 eV → KE = 2 eV, V₀ = 2 V."
+      ],
+      [
+       "Threshold wavelength for φ₀ = 2.48 eV?",
+       "λ₀ = 1240/2.48 = 500 nm."
+      ],
+      [
+       "Electron through 100 V. λ?",
+       "1.227/10 ≈ 0.123 nm."
+      ]
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "5 questions — answers in brackets",
+     "items": [
+      "Intensity doubled at the same ν: KEmax? [same]",
+      "Slope of the V₀–ν graph? [h/e]",
+      "Voltage made 4 times; electron λ? [halves]",
+      "Photon of 1240 nm has energy? [1 eV]",
+      "Proton and electron with equal KE: shorter λ? [proton]"
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Last look",
+     "items": [
+      "hν = φ₀ + KEmax; eV₀ = KEmax.",
+      "Intensity → number; frequency → energy.",
+      "λ = h/p; electron 1.227/√V nm."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "1240 rule",
+       "E(eV) = 1240/λ(nm)."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 10
+  },
+  {
+   "t": "trap",
+   "title": "Traps — where students lose marks",
+   "items": [
+    "Saying brighter light gives faster electrons.",
+    "Forgetting to change nm to m when not using 1240.",
+    "Using the frequency in place of the threshold frequency."
+   ]
+  }
+ ]
+}

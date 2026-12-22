@@ -1,0 +1,356 @@
+{
+ "id": "cp12_cur",
+ "lesson": "Current Electricity",
+ "title": "Current Electricity",
+ "sub": "Kirchhoff laws, Wheatstone bridge, metre bridge, potentiometer, galvanometer as ammeter / voltmeter",
+ "read_min": 20,
+ "paper_q": "",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Wheatstone and metre bridge",
+     "form": "",
+     "keys": [
+      "cp_cur_bridge"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Potentiometer",
+     "form": "",
+     "keys": [
+      "cp_cur_potm"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Shunt and series resistance",
+     "form": "",
+     "keys": [
+      "cp_cur_shunt"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Current Electricity",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Kirchhoff's current and voltage laws"
+      },
+      {
+       "h": "Wheatstone bridge and its balance"
+      },
+      {
+       "h": "Metre bridge: unknown resistance"
+      },
+      {
+       "h": "Potentiometer: emf comparison, internal resistance"
+      },
+      {
+       "h": "Galvanometer → ammeter (shunt) and voltmeter (series R)"
+      },
+      {
+       "h": "Cells in series and parallel"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**Kirchhoff current law**: the currents entering a junction = the currents leaving it (charge is conserved).",
+      "**Kirchhoff voltage law**: around any closed loop Σ IR = Σ emf (energy is conserved).",
+      "**Balanced Wheatstone bridge**: no current in the galvanometer when P/Q = R/S.",
+      "**Potential gradient** k = V/L of the potentiometer wire.",
+      "**Shunt**: a small resistance in parallel with a galvanometer.",
+      "**Internal resistance** r: the resistance of the cell itself."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Wheatstone bridge",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 260 200\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><path d=\"M130 20 L40 100 L130 180 L220 100 Z\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"130\" cy=\"100\" r=\"14\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"124\" y=\"105\" fill=\"#222\">G</text><line x1=\"40\" y1=\"100\" x2=\"116\" y2=\"100\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"144\" y1=\"100\" x2=\"220\" y2=\"100\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"70\" y=\"55\" fill=\"#222\">P</text><text x=\"180\" y=\"55\" fill=\"#222\">Q</text><text x=\"70\" y=\"155\" fill=\"#222\">R</text><text x=\"180\" y=\"155\" fill=\"#222\">S</text><line x1=\"130\" y1=\"20\" x2=\"130\" y2=\"8\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"130\" y1=\"180\" x2=\"130\" y2=\"195\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"140\" y=\"15\" fill=\"#222\">cell</text></svg>",
+       "say": "When P over Q equals R over S, no current flows through the galvanometer."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Wheatstone bridge",
+     "items": [
+      "Balance: P/Q = R/S.",
+      "Metre bridge: X/R = l/(100 − l), l measured in cm from the end next to X."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Potentiometer",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Potentiometer",
+     "items": [
+      "V = k l: the balancing length is proportional to the voltage.",
+      "Comparing two cells: E₁/E₂ = l₁/l₂.",
+      "Internal resistance: r = R (l₁ − l₂)/l₂.",
+      "It draws no current at balance, so it measures true emf (better than a voltmeter)."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Galvanometer conversions",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Galvanometer conversions",
+     "items": [
+      "Into an ammeter: shunt S = Ig G / (I − Ig) in parallel.",
+      "Into a voltmeter: series R = V/Ig − G.",
+      "An ideal ammeter has zero resistance; an ideal voltmeter infinite."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Formula sheet",
+   "goal": "every formula of the lesson with its symbols",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulas",
+     "head": [
+      "Quantity",
+      "Formula",
+      "Symbols / unit"
+     ],
+     "rows": [
+      [
+       "Ohm",
+       "V = IR",
+       "V"
+      ],
+      [
+       "Bridge balance",
+       "P/Q = R/S",
+       ""
+      ],
+      [
+       "Metre bridge",
+       "X = R l /(100 − l)",
+       "Ω"
+      ],
+      [
+       "Potentiometer",
+       "E₁/E₂ = l₁/l₂",
+       ""
+      ],
+      [
+       "Internal resistance",
+       "r = R(l₁ − l₂)/l₂",
+       "Ω"
+      ],
+      [
+       "Shunt",
+       "S = IgG/(I − Ig)",
+       "Ω"
+      ],
+      [
+       "Voltmeter series R",
+       "R = V/Ig − G",
+       "Ω"
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Unknown resistance",
+       "balance point at l cm",
+       "X/R = l/(100 − l)"
+      ],
+      [
+       "Ratio of emfs",
+       "balancing lengths",
+       "E₁/E₂ = l₁/l₂"
+      ],
+      [
+       "Shunt for an ammeter",
+       "galvanometer resistance, full-scale current",
+       "S = IgG/(I − Ig)"
+      ],
+      [
+       "Resistance for a voltmeter",
+       "range V",
+       "R = V/Ig − G"
+      ]
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "Metre bridge balances at 40 cm with R = 6 Ω in the right gap. X?",
+       "X = 6 × 40/60 = 4 Ω."
+      ],
+      [
+       "Cells balance at 300 cm and 200 cm. E₁/E₂?",
+       "3 : 2."
+      ],
+      [
+       "G = 99 Ω, Ig = 10 mA, needed range 1 A. Shunt?",
+       "S = 0.01 × 99/0.99 = 1 Ω."
+      ]
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "5 questions — answers in brackets",
+     "items": [
+      "Bridge P = 2, Q = 4, R = 3 Ω. S for balance? [6 Ω]",
+      "Balance length 60 cm with R = 10 Ω on the right. X? [15 Ω]",
+      "Ideal voltmeter resistance? [infinite]",
+      "G = 50 Ω, Ig = 2 mA, voltmeter of 10 V. Series R? [4950 Ω]",
+      "Why is a potentiometer better than a voltmeter for emf? [no current at balance]"
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Last look",
+     "items": [
+      "Junction law (charge), loop law (energy).",
+      "Bridge P/Q = R/S; metre bridge X/R = l/(100 − l).",
+      "Potentiometer V ∝ l.",
+      "Ammeter: small shunt in parallel; voltmeter: big R in series."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Metre bridge",
+       "measure l from the side of the unknown resistance."
+      ],
+      [
+       "Shunt",
+       "most of the current goes through the small shunt."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 11
+  },
+  {
+   "t": "trap",
+   "title": "Traps — where students lose marks",
+   "items": [
+    "Measuring l from the wrong end of the metre bridge.",
+    "Putting the shunt in series.",
+    "Using a voltmeter reading as the emf."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,326 @@
+{
+ "id": "cp12_sow",
+ "lesson": "Superposition of Waves",
+ "title": "Superposition of Waves",
+ "sub": "progressive and stationary waves, strings, air columns, beats, end correction",
+ "read_min": 20,
+ "paper_q": "",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Pipes and strings: harmonics",
+     "form": "",
+     "keys": [
+      "cp_sow_pipe"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Beats",
+     "form": "",
+     "keys": [
+      "cp_sow_beats"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Superposition of Waves",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Progressive wave: y = A sin 2π(nt − x/λ)"
+      },
+      {
+       "h": "Superposition and interference"
+      },
+      {
+       "h": "Stationary waves: nodes and antinodes"
+      },
+      {
+       "h": "Strings: harmonics and the laws of vibrating strings"
+      },
+      {
+       "h": "Air columns: closed and open pipes, end correction"
+      },
+      {
+       "h": "Beats"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**Wave speed** v = n λ.",
+      "**Node**: point of zero amplitude in a stationary wave; **antinode**: largest amplitude.",
+      "Node to next node = λ/2; node to antinode = λ/4.",
+      "**Fundamental**: the lowest frequency of a string or pipe.",
+      "**Overtones**: the higher frequencies; harmonics are their multiples of the fundamental.",
+      "**Beats**: rise and fall of loudness from two close frequencies; beat frequency = n₁ − n₂."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Air columns",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 280 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"20\" y=\"20\" width=\"110\" height=\"40\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"20\" y1=\"20\" x2=\"20\" y2=\"60\" stroke=\"#222\" stroke-width=\"5\"/><path d=\"M20 40 Q90 38 130 22 M20 40 Q90 42 130 58\" fill=\"none\" stroke=\"#2e86de\" stroke-width=\"2\"/><text x=\"20\" y=\"80\" fill=\"#222\">closed: λ/4 = L</text><rect x=\"150\" y=\"20\" width=\"110\" height=\"40\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M150 22 Q180 30 205 40 Q230 30 260 22 M150 58 Q180 50 205 40 Q230 50 260 58\" fill=\"none\" stroke=\"#2e86de\" stroke-width=\"2\"/><text x=\"150\" y=\"80\" fill=\"#222\">open: λ/2 = L</text><text x=\"20\" y=\"115\" fill=\"#222\">closed pipe: n, 3n, 5n … (odd only)</text><text x=\"20\" y=\"135\" fill=\"#222\">open pipe: n, 2n, 3n … (all)</text></svg>",
+       "say": "A closed end is a node and an open end an antinode — so a closed pipe holds only odd harmonics."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Air columns",
+     "items": [
+      "Closed pipe: n = v/4L, then 3n, 5n …",
+      "Open pipe: n = v/2L, then 2n, 3n …",
+      "End correction e ≈ 0.3 d: closed pipe uses L + e, open pipe L + 2e."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Strings and beats",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Strings and beats",
+     "items": [
+      "String fixed at both ends: n = (1/2L)√(T/m), with all harmonics.",
+      "Laws: n ∝ 1/L, n ∝ √T, n ∝ 1/√m.",
+      "Beats: waxing and waning of loudness; beats per second = difference of the two frequencies.",
+      "Loading a fork (wax) lowers its frequency; filing raises it."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Formula sheet",
+   "goal": "every formula of the lesson with its symbols",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulas",
+     "head": [
+      "Quantity",
+      "Formula",
+      "Symbols / unit"
+     ],
+     "rows": [
+      [
+       "Wave speed",
+       "v = nλ",
+       "m/s"
+      ],
+      [
+       "Closed pipe",
+       "n = (2p − 1) v / 4L",
+       "Hz"
+      ],
+      [
+       "Open pipe",
+       "n = p v / 2L",
+       "Hz"
+      ],
+      [
+       "String",
+       "n = (p/2L)√(T/m)",
+       "Hz"
+      ],
+      [
+       "Beats",
+       "beats/s = n₁ − n₂",
+       "Hz"
+      ],
+      [
+       "End correction",
+       "e = 0.3 d",
+       "m"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Fundamental of a pipe",
+       "open / closed, length, speed of sound",
+       "v/2L or v/4L"
+      ],
+      [
+       "Which harmonics are present",
+       "closed pipe, odd",
+       "closed: odd only"
+      ],
+      [
+       "Unknown frequency from beats",
+       "fork loaded / filed, beats change",
+       "n = n₀ ± beats, then test with loading"
+      ],
+      [
+       "String frequency",
+       "tension made 4 times",
+       "n ∝ √T"
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "Closed pipe 0.25 m long, v = 340 m/s. Fundamental?",
+       "n = v/4L = 340/1 = 340 Hz."
+      ],
+      [
+       "Open pipe of 0.5 m, v = 340 m/s. Second harmonic?",
+       "n₁ = 340/1 = 340 Hz → 680 Hz."
+      ],
+      [
+       "Forks of 256 Hz and 260 Hz. Beats?",
+       "4 per second."
+      ]
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "5 questions — answers in brackets",
+     "items": [
+      "Ratio of fundamentals of open and closed pipes of the same length? [2 : 1]",
+      "Distance between two nodes? [λ/2]",
+      "Tension made 4 times; string frequency? [doubles]",
+      "Third harmonic of a closed pipe of fundamental 200 Hz? [600 Hz]",
+      "A fork gives 4 beats with 256 Hz; loading it gives 6 beats. Its frequency? [260 Hz]"
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Last look",
+     "items": [
+      "Closed pipe odd harmonics, v/4L; open pipe all, v/2L.",
+      "String n = (1/2L)√(T/m).",
+      "Beats = difference of frequencies.",
+      "Node–node λ/2, node–antinode λ/4."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Loading test",
+       "loading lowers n: if beats increase, the fork was below the other one."
+      ],
+      [
+       "Same length",
+       "open pipe fundamental = 2 × closed pipe fundamental."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 10
+  },
+  {
+   "t": "trap",
+   "title": "Traps — where students lose marks",
+   "items": [
+    "Giving even harmonics to a closed pipe.",
+    "Forgetting the end correction when the diameter is given.",
+    "Thinking loading a fork raises its frequency."
+   ]
+  }
+ ]
+}

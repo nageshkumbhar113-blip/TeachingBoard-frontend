@@ -1,0 +1,320 @@
+{
+ "id": "cp12_atom",
+ "lesson": "Structure of Atoms and Nuclei",
+ "title": "Structure of Atoms and Nuclei",
+ "sub": "Bohr model, hydrogen spectrum, nuclear size, mass defect, binding energy, radioactive decay",
+ "read_min": 20,
+ "paper_q": "",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Bohr model and spectral lines",
+     "form": "",
+     "keys": [
+      "cp_atom_bohr"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Radioactive decay and half-life",
+     "form": "",
+     "keys": [
+      "cp_atom_decay"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Structure of Atoms and Nuclei",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Rutherford model and its limits"
+      },
+      {
+       "h": "Bohr's postulates; radius, speed, energy"
+      },
+      {
+       "h": "Hydrogen spectrum: Lyman, Balmer, Paschen"
+      },
+      {
+       "h": "Nucleus: size R = R₀A^(1/3), mass defect, binding energy"
+      },
+      {
+       "h": "Radioactivity: α, β, γ and the decay law"
+      },
+      {
+       "h": "Fission and fusion"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**Bohr energy** Eₙ = −13.6/n² eV (hydrogen); radius rₙ = 0.53 n² Å.",
+      "**Angular momentum** is quantised: m v r = n h/2π.",
+      "**Rydberg**: 1/λ = R (1/n₁² − 1/n₂²), R = 1.097 × 10⁷ m⁻¹.",
+      "**Mass defect** Δm = (mass of separate nucleons) − (mass of nucleus).",
+      "**Binding energy** = Δm c²; 1 u = 931.5 MeV.",
+      "**Half-life** T½ = 0.693/λ; mean life τ = 1/λ."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Energy levels of hydrogen",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 330 190\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"40\" y1=\"170\" x2=\"220\" y2=\"170\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"225\" y=\"174\" fill=\"#222\">n=1  −13.6 eV</text><line x1=\"40\" y1=\"90\" x2=\"220\" y2=\"90\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"225\" y=\"94\" fill=\"#222\">n=2  −3.4</text><line x1=\"40\" y1=\"55\" x2=\"220\" y2=\"55\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"225\" y=\"59\" fill=\"#222\">n=3  −1.51</text><line x1=\"40\" y1=\"38\" x2=\"220\" y2=\"38\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"225\" y=\"42\" fill=\"#222\">n=4  −0.85</text><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"70\" y1=\"90\" x2=\"70\" y2=\"168\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"50\" y=\"130\" fill=\"#222\">Lyman</text><line x1=\"140\" y1=\"55\" x2=\"140\" y2=\"88\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"148\" y=\"78\" fill=\"#222\">Balmer</text></svg>",
+       "say": "Jumps down to n equal 1 give the Lyman series (ultraviolet); to n equal 2 the Balmer series (visible)."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Energy levels of hydrogen",
+     "items": [
+      "Lyman → n = 1 (UV); Balmer → n = 2 (visible); Paschen → n = 3 (infrared).",
+      "Ionisation energy of hydrogen = 13.6 eV."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Decay",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Decay",
+     "items": [
+      "N = N₀ e^(−λt); after n half-lives N = N₀/2ⁿ.",
+      "α decay: A − 4, Z − 2. β⁻ decay: A same, Z + 1. γ: no change in A or Z.",
+      "Fission splits a heavy nucleus; fusion joins light nuclei — both release energy because binding energy per nucleon rises."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Formula sheet",
+   "goal": "every formula of the lesson with its symbols",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulas",
+     "head": [
+      "Quantity",
+      "Formula",
+      "Symbols / unit"
+     ],
+     "rows": [
+      [
+       "Energy",
+       "Eₙ = −13.6/n² eV",
+       "eV"
+      ],
+      [
+       "Radius",
+       "rₙ = 0.53 n² Å",
+       "Å"
+      ],
+      [
+       "Rydberg",
+       "1/λ = R(1/n₁² − 1/n₂²)",
+       "m⁻¹"
+      ],
+      [
+       "Nuclear radius",
+       "R = R₀A^(1/3)",
+       "fm"
+      ],
+      [
+       "Binding energy",
+       "BE = Δm × 931.5 MeV",
+       "MeV"
+      ],
+      [
+       "Decay",
+       "N = N₀/2ⁿ, T½ = 0.693/λ",
+       ""
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Energy / radius of an orbit",
+       "n given",
+       "−13.6/n², 0.53n²"
+      ],
+      [
+       "Wavelength of a line",
+       "transition n₂ → n₁",
+       "Rydberg"
+      ],
+      [
+       "Amount left after time t",
+       "half-life given",
+       "N₀/2ⁿ"
+      ],
+      [
+       "Daughter nucleus",
+       "α and β emissions",
+       "A − 4, Z − 2 per α; Z + 1 per β"
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "Energy of hydrogen in n = 3?",
+       "−13.6/9 = −1.51 eV."
+      ],
+      [
+       "T½ = 5 days. Fraction left after 20 days?",
+       "4 half-lives → 1/16."
+      ],
+      [
+       "²³⁸U emits one α. New A and Z?",
+       "234 and 90."
+      ]
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "5 questions — answers in brackets",
+     "items": [
+      "Radius of n = 2 orbit in terms of n = 1? [4 times]",
+      "Series in the visible region? [Balmer]",
+      "Mean life when λ = 0.1 per s? [10 s]",
+      "Mass number change in β decay? [none]",
+      "Ionisation energy of H? [13.6 eV]"
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Last look",
+     "items": [
+      "Eₙ = −13.6/n² eV; rₙ ∝ n².",
+      "Lyman n=1, Balmer n=2, Paschen n=3.",
+      "N = N₀/2ⁿ; T½ = 0.693/λ.",
+      "α: A−4, Z−2; β⁻: Z+1."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Half-lives",
+       "count them: t/T½, then divide by 2 that many times."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 10
+  },
+  {
+   "t": "trap",
+   "title": "Traps — where students lose marks",
+   "items": [
+    "Writing the energy as positive.",
+    "Changing A in β decay.",
+    "Mixing mean life (1/λ) with half-life (0.693/λ)."
+   ]
+  }
+ ]
+}

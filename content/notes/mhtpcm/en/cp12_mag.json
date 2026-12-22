@@ -1,0 +1,319 @@
+{
+ "id": "cp12_mag",
+ "lesson": "Magnetic Materials",
+ "title": "Magnetic Materials",
+ "sub": "bar magnet, magnetisation, susceptibility, dia-, para- and ferromagnetism, Curie law, hysteresis",
+ "read_min": 20,
+ "paper_q": "",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Kinds of magnetic materials and their properties",
+     "form": "",
+     "keys": [
+      "cp_mag_mat"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Magnetic Materials",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Bar magnet as a dipole; torque in a field"
+      },
+      {
+       "h": "Magnetisation M, intensity H, B = μ₀(H + M)"
+      },
+      {
+       "h": "Susceptibility χ and permeability μr = 1 + χ"
+      },
+      {
+       "h": "Diamagnetic, paramagnetic, ferromagnetic materials"
+      },
+      {
+       "h": "Curie law and Curie temperature"
+      },
+      {
+       "h": "Hysteresis; soft and hard magnetic materials"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**Magnetisation** M = magnetic moment per unit volume.",
+      "**Susceptibility** χ = M/H.",
+      "**Relative permeability** μr = 1 + χ.",
+      "**Diamagnetic**: χ small and negative; weakly pushed away (Bi, Cu, water).",
+      "**Paramagnetic**: χ small and positive; weakly pulled (Al, Na, O₂); χ = C/T (Curie law).",
+      "**Ferromagnetic**: χ very large and positive (Fe, Co, Ni); above the Curie temperature it becomes paramagnetic."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Compare the three kinds",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Magnetic materials",
+     "head": [
+      "Property",
+      "Dia",
+      "Para",
+      "Ferro"
+     ],
+     "rows": [
+      [
+       "χ",
+       "small, negative",
+       "small, positive",
+       "very large, positive"
+      ],
+      [
+       "μr",
+       "slightly less than 1",
+       "slightly more than 1",
+       "much more than 1"
+      ],
+      [
+       "In a non-uniform field",
+       "moves to the weaker part",
+       "moves to the stronger part",
+       "strongly pulled"
+      ],
+      [
+       "Effect of temperature",
+       "none",
+       "χ ∝ 1/T",
+       "becomes para above Curie T"
+      ]
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Hysteresis",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Hysteresis",
+     "items": [
+      "B lags behind H in a ferromagnet; the B–H loop area = energy lost per cycle.",
+      "Soft iron: narrow loop, small retentivity and coercivity — for transformer cores and electromagnets.",
+      "Steel: wide loop, large coercivity — for permanent magnets."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Formula sheet",
+   "goal": "every formula of the lesson with its symbols",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulas",
+     "head": [
+      "Quantity",
+      "Formula",
+      "Symbols / unit"
+     ],
+     "rows": [
+      [
+       "Field relation",
+       "B = μ₀(H + M)",
+       "T"
+      ],
+      [
+       "Susceptibility",
+       "χ = M/H",
+       ""
+      ],
+      [
+       "Permeability",
+       "μr = 1 + χ",
+       ""
+      ],
+      [
+       "Curie law",
+       "χ = C/T",
+       ""
+      ],
+      [
+       "Torque on a magnet",
+       "τ = mB sin θ",
+       "N m"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Name the material",
+       "χ negative / small positive / huge",
+       "dia / para / ferro"
+      ],
+      [
+       "Curie law change",
+       "temperature doubled",
+       "χ halves"
+      ],
+      [
+       "Soft or hard magnet",
+       "transformer core, permanent magnet",
+       "soft iron / steel"
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "χ of a paramagnet is 2 × 10⁻⁴ at 300 K. At 600 K?",
+       "χ ∝ 1/T → 10⁻⁴."
+      ],
+      [
+       "χ = −10⁻⁵. Kind?",
+       "Negative → diamagnetic."
+      ],
+      [
+       "Material for a transformer core?",
+       "soft iron (narrow hysteresis loop)."
+      ]
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "5 questions — answers in brackets",
+     "items": [
+      "μr of a diamagnet is? [slightly less than 1]",
+      "Example of a ferromagnet? [iron, cobalt, nickel]",
+      "Above the Curie temperature a ferromagnet becomes? [paramagnetic]",
+      "Area of the hysteresis loop gives? [energy lost per cycle]",
+      "Superconductors show which kind of magnetism? [perfect diamagnetism]"
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Last look",
+     "items": [
+      "Dia χ < 0; para χ > 0 small, χ = C/T; ferro χ huge.",
+      "μr = 1 + χ.",
+      "Soft iron for cores, steel for permanent magnets."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Sign of χ",
+       "negative = dia; positive small = para; huge = ferro."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 10
+  },
+  {
+   "t": "trap",
+   "title": "Traps — where students lose marks",
+   "items": [
+    "Giving diamagnets a positive χ.",
+    "Using steel for a transformer core.",
+    "Thinking temperature affects diamagnets."
+   ]
+  }
+ ]
+}

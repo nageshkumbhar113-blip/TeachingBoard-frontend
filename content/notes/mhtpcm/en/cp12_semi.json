@@ -1,0 +1,355 @@
+{
+ "id": "cp12_semi",
+ "lesson": "Semiconductor Devices",
+ "title": "Semiconductor Devices",
+ "sub": "p-n junction, rectifiers, Zener, LED, photodiode, solar cell, transistor, logic gates",
+ "read_min": 20,
+ "paper_q": "",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Logic gates and truth tables",
+     "form": "",
+     "keys": [
+      "cp_semi_gate"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Transistor: α, β, gain",
+     "form": "",
+     "keys": [
+      "cp_semi_trans"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Semiconductor Devices",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "p-n junction: depletion layer and barrier"
+      },
+      {
+       "h": "Forward and reverse bias"
+      },
+      {
+       "h": "Half-wave and full-wave rectifiers"
+      },
+      {
+       "h": "Zener diode as a voltage regulator"
+      },
+      {
+       "h": "LED, photodiode, solar cell"
+      },
+      {
+       "h": "Transistor (CE) and logic gates"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**Forward bias**: p to +, n to −; the barrier falls and current flows.",
+      "**Reverse bias**: the barrier rises; only a tiny current.",
+      "**Rectifier**: changes AC to DC.",
+      "**Zener diode**: used in reverse breakdown to keep the voltage steady.",
+      "**Transistor gains**: α = IC/IE (< 1), β = IC/IB; β = α/(1 − α).",
+      "**IE = IB + IC**."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Logic gates",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Logic gates",
+     "items": [
+      "NOT gives the opposite of the input.",
+      "NAND and NOR are universal gates — any gate can be built from them."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Truth tables (A, B → Y)",
+     "head": [
+      "A B",
+      "AND",
+      "OR",
+      "NAND",
+      "NOR",
+      "XOR"
+     ],
+     "rows": [
+      [
+       "0 0",
+       "0",
+       "0",
+       "1",
+       "1",
+       "0"
+      ],
+      [
+       "0 1",
+       "0",
+       "1",
+       "1",
+       "0",
+       "1"
+      ],
+      [
+       "1 0",
+       "0",
+       "1",
+       "1",
+       "0",
+       "1"
+      ],
+      [
+       "1 1",
+       "1",
+       "1",
+       "0",
+       "0",
+       "0"
+      ]
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Rectifiers and the transistor",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Rectifiers and the transistor",
+     "items": [
+      "Half-wave: output frequency = input frequency; full-wave: twice the input frequency.",
+      "In a CE amplifier the output is 180° out of phase with the input.",
+      "Voltage gain Av = β × (RL/Rin)."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Formula sheet",
+   "goal": "every formula of the lesson with its symbols",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulas",
+     "head": [
+      "Quantity",
+      "Formula",
+      "Symbols / unit"
+     ],
+     "rows": [
+      [
+       "Transistor currents",
+       "IE = IB + IC",
+       "A"
+      ],
+      [
+       "α",
+       "α = IC/IE",
+       ""
+      ],
+      [
+       "β",
+       "β = IC/IB = α/(1 − α)",
+       ""
+      ],
+      [
+       "Voltage gain",
+       "Av = β RL/Rin",
+       ""
+      ],
+      [
+       "Full-wave ripple",
+       "f(out) = 2 f(in)",
+       "Hz"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Output of a gate combination",
+       "inputs and gates drawn",
+       "go gate by gate with a truth table"
+      ],
+      [
+       "β from α (or back)",
+       "α = 0.98",
+       "β = α/(1 − α)"
+      ],
+      [
+       "Base / collector current",
+       "IE and β given",
+       "IE = IB + IC"
+      ],
+      [
+       "Rectifier output frequency",
+       "50 Hz input, full wave",
+       "100 Hz"
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "α = 0.98. β?",
+       "β = 0.98/0.02 = 49."
+      ],
+      [
+       "IB = 20 μA, β = 100. IC?",
+       "IC = 2 mA."
+      ],
+      [
+       "Inputs A = 1, B = 1 to NAND?",
+       "AND gives 1 → NAND gives 0."
+      ]
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "5 questions — answers in brackets",
+     "items": [
+      "Universal gates? [NAND and NOR]",
+      "Output frequency of a half-wave rectifier on 50 Hz? [50 Hz]",
+      "Bias for an LED to glow? [forward]",
+      "Zener diode works in? [reverse breakdown]",
+      "Phase of CE output? [180°]"
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Last look",
+     "items": [
+      "Forward bias conducts; reverse blocks.",
+      "Full-wave output at 2f.",
+      "β = α/(1 − α); IE = IB + IC.",
+      "NAND, NOR universal."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "NAND",
+       "output 0 only when all inputs are 1."
+      ],
+      [
+       "NOR",
+       "output 1 only when all inputs are 0."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 10
+  },
+  {
+   "t": "trap",
+   "title": "Traps — where students lose marks",
+   "items": [
+    "Giving the full-wave output the input frequency.",
+    "Mixing IB and IE in β.",
+    "Forgetting a photodiode works in reverse bias."
+   ]
+  }
+ ]
+}
