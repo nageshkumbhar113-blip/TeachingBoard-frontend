@@ -3,3 +3,4 @@ cache/
 state.json
 night.json
 live-log.txt
+restart.flag
