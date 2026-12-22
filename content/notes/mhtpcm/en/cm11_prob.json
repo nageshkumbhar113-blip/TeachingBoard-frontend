@@ -1,0 +1,272 @@
+{
+ "id": "cm11_prob",
+ "lesson": "Probability (Std XI)",
+ "title": "Probability (Std XI)",
+ "sub": "sample space, events, addition theorem, conditional probability, Bayes theorem",
+ "read_min": 20,
+ "paper_q": "",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Addition, conditional probability, Bayes",
+     "form": "",
+     "keys": [
+      "cm_p11"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Probability (Std XI)",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Random experiment and sample space"
+      },
+      {
+       "h": "Kinds of events"
+      },
+      {
+       "h": "Classical probability"
+      },
+      {
+       "h": "Addition theorem"
+      },
+      {
+       "h": "Conditional probability and independence"
+      },
+      {
+       "h": "Bayes' theorem"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "P(A) = favourable outcomes / total outcomes.",
+      "P(A ∪ B) = P(A) + P(B) − P(A ∩ B).",
+      "P(A′) = 1 − P(A).",
+      "P(A | B) = P(A ∩ B)/P(B).",
+      "Independent: P(A ∩ B) = P(A) P(B).",
+      "Bayes: P(Eᵢ | A) = P(Eᵢ)P(A | Eᵢ)/Σ P(Eⱼ)P(A | Eⱼ)."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Counting outcomes",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Counting outcomes",
+     "items": [
+      "Two dice: 36 outcomes; sum 7 comes 6 times.",
+      "Pack of cards: 52 cards, 4 suits, 12 face cards.",
+      "Mutually exclusive: P(A ∩ B) = 0."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Formula sheet",
+   "goal": "every formula of the lesson with its symbols",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulas",
+     "head": [
+      "Quantity",
+      "Formula",
+      "Symbols / unit"
+     ],
+     "rows": [
+      [
+       "Addition",
+       "P(A ∪ B) = P(A) + P(B) − P(A ∩ B)",
+       ""
+      ],
+      [
+       "Complement",
+       "P(A′) = 1 − P(A)",
+       ""
+      ],
+      [
+       "Conditional",
+       "P(A|B) = P(A ∩ B)/P(B)",
+       ""
+      ],
+      [
+       "Independent",
+       "P(A ∩ B) = P(A)P(B)",
+       ""
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Dice / cards / coins",
+       "count outcomes",
+       "favourable ÷ total"
+      ],
+      [
+       "Union",
+       "either A or B",
+       "addition theorem"
+      ],
+      [
+       "Conditional",
+       "given that",
+       "divide by P(B)"
+      ],
+      [
+       "Bayes",
+       "from which bag / machine",
+       "Bayes formula"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "P(sum 7 with two dice)?",
+       "6/36 = 1/6."
+      ],
+      [
+       "P(A) = 0.5, P(B) = 0.4, P(A ∩ B) = 0.2. P(A ∪ B)?",
+       "0.7."
+      ],
+      [
+       "P(king from a pack)?",
+       "4/52 = 1/13."
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4 questions — answers in brackets",
+     "items": [
+      "P(at least one head in 2 tosses)? [¾]",
+      "P(A) = 0.3; P(A′)? [0.7]",
+      "Independent with P(A) = ½, P(B) = ⅓: P(A ∩ B)? [1/6]",
+      "Outcomes of two dice? [36]"
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Last look",
+     "items": [
+      "P(A ∪ B) = P(A) + P(B) − P(A ∩ B).",
+      "P(A|B) = P(A ∩ B)/P(B).",
+      "Independent: product."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "At least one",
+       "1 − P(none)."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 9
+  },
+  {
+   "t": "trap",
+   "title": "Traps — where students lose marks",
+   "items": [
+    "Adding without subtracting P(A ∩ B).",
+    "Confusing independent with mutually exclusive."
+   ]
+  }
+ ]
+}

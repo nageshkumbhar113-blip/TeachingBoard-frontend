@@ -1,0 +1,272 @@
+{
+ "id": "cm11_lim",
+ "lesson": "Limits (Std XI)",
+ "title": "Limits (Std XI)",
+ "sub": "algebra of limits, standard limits, factorisation, rationalisation, limits at infinity",
+ "read_min": 20,
+ "paper_q": "",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Evaluating limits",
+     "form": "",
+     "keys": [
+      "cm_lim"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Limits (Std XI)",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Meaning of a limit; left and right limits"
+      },
+      {
+       "h": "Algebra of limits"
+      },
+      {
+       "h": "Factorisation and rationalisation"
+      },
+      {
+       "h": "Standard limits"
+      },
+      {
+       "h": "Limits at infinity"
+      },
+      {
+       "h": "Exponential and logarithmic limits"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "The limit exists when the left and right limits are equal.",
+      "lim x→a (xⁿ − aⁿ)/(x − a) = n aⁿ⁻¹.",
+      "lim x→0 (sin x)/x = 1; lim x→0 (tan x)/x = 1.",
+      "lim x→0 (eˣ − 1)/x = 1; lim x→0 (aˣ − 1)/x = log a.",
+      "lim x→0 log(1 + x)/x = 1; lim x→0 (1 + x)^(1/x) = e.",
+      "At infinity: divide by the highest power of x."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Order of attack",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Order of attack",
+     "items": [
+      "Put the value first — if the answer is a number, done.",
+      "If you get 0/0, factorise or rationalise or use a standard limit.",
+      "For x → ∞, divide top and bottom by the highest power."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Formula sheet",
+   "goal": "every formula of the lesson with its symbols",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulas",
+     "head": [
+      "Quantity",
+      "Formula",
+      "Symbols / unit"
+     ],
+     "rows": [
+      [
+       "Power rule",
+       "(xⁿ − aⁿ)/(x − a) → naⁿ⁻¹",
+       ""
+      ],
+      [
+       "Trig",
+       "sin x/x → 1",
+       ""
+      ],
+      [
+       "Exponential",
+       "(eˣ − 1)/x → 1",
+       ""
+      ],
+      [
+       "e",
+       "(1 + x)^(1/x) → e",
+       ""
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "0/0 polynomial",
+       "x → a",
+       "factorise or power rule"
+      ],
+      [
+       "Roots",
+       "√ in the expression",
+       "rationalise"
+      ],
+      [
+       "Trig limit",
+       "sin kx / x",
+       "make it sin kx/kx"
+      ],
+      [
+       "At infinity",
+       "ratio of polynomials",
+       "divide by the highest power"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "lim x→2 (x² − 4)/(x − 2)?",
+       "4."
+      ],
+      [
+       "lim x→0 sin 3x / x?",
+       "3."
+      ],
+      [
+       "lim x→∞ (2x + 1)/(x − 3)?",
+       "2."
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4 questions — answers in brackets",
+     "items": [
+      "lim x→1 (x³ − 1)/(x − 1)? [3]",
+      "lim x→0 tan 2x / x? [2]",
+      "lim x→0 (eˣ − 1)/x? [1]",
+      "lim x→∞ 1/x? [0]"
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Last look",
+     "items": [
+      "Put the value first.",
+      "sin x/x → 1, (eˣ − 1)/x → 1.",
+      "(xⁿ − aⁿ)/(x − a) → naⁿ⁻¹."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "sin kx/x",
+       "→ k."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 9
+  },
+  {
+   "t": "trap",
+   "title": "Traps — where students lose marks",
+   "items": [
+    "Cancelling before checking 0/0.",
+    "Using degrees in sin x/x (x must be in radians)."
+   ]
+  }
+ ]
+}

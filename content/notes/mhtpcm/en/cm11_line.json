@@ -1,0 +1,289 @@
+{
+ "id": "cm11_line",
+ "lesson": "Straight Line (Std XI)",
+ "title": "Straight Line (Std XI)",
+ "sub": "slope, forms of the equation of a line, angle between lines, distance formulas",
+ "read_min": 20,
+ "paper_q": "",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Slope, equations, distances",
+     "form": "",
+     "keys": [
+      "cm_l11"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Straight Line (Std XI)",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Slope and inclination"
+      },
+      {
+       "h": "Forms: slope-point, two-point, slope-intercept, intercept, normal"
+      },
+      {
+       "h": "General form ax + by + c = 0"
+      },
+      {
+       "h": "Angle between two lines; parallel and perpendicular"
+      },
+      {
+       "h": "Distance of a point from a line; between parallel lines"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "Slope m = tan θ = (y₂ − y₁)/(x₂ − x₁).",
+      "Line ax + by + c = 0 has slope −a/b.",
+      "Parallel: m₁ = m₂; perpendicular: m₁m₂ = −1.",
+      "tan θ = |(m₁ − m₂)/(1 + m₁m₂)|.",
+      "Distance of (x₁, y₁) from ax + by + c = 0: |ax₁ + by₁ + c|/√(a² + b²).",
+      "Distance between parallel lines: |c₁ − c₂|/√(a² + b²)."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Forms of the line",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Equations of a line",
+     "head": [
+      "Form",
+      "Equation"
+     ],
+     "rows": [
+      [
+       "Slope-point",
+       "y − y₁ = m(x − x₁)"
+      ],
+      [
+       "Two-point",
+       "(y − y₁)/(y₂ − y₁) = (x − x₁)/(x₂ − x₁)"
+      ],
+      [
+       "Slope-intercept",
+       "y = mx + c"
+      ],
+      [
+       "Intercept",
+       "x/a + y/b = 1"
+      ],
+      [
+       "Normal",
+       "x cos α + y sin α = p"
+      ]
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Formula sheet",
+   "goal": "every formula of the lesson with its symbols",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulas",
+     "head": [
+      "Quantity",
+      "Formula",
+      "Symbols / unit"
+     ],
+     "rows": [
+      [
+       "Slope",
+       "m = (y₂ − y₁)/(x₂ − x₁)",
+       ""
+      ],
+      [
+       "Angle",
+       "tan θ = |(m₁ − m₂)/(1 + m₁m₂)|",
+       ""
+      ],
+      [
+       "Point–line distance",
+       "|ax₁ + by₁ + c|/√(a² + b²)",
+       ""
+      ],
+      [
+       "Parallel lines",
+       "|c₁ − c₂|/√(a² + b²)",
+       ""
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Equation through points",
+       "two points",
+       "two-point form"
+      ],
+      [
+       "Perpendicular / parallel",
+       "slopes",
+       "m₁m₂ = −1 / equal"
+      ],
+      [
+       "Distance",
+       "point and line",
+       "formula"
+      ],
+      [
+       "Angle between lines",
+       "two slopes",
+       "tan formula"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "Slope of 3x − 4y + 5 = 0?",
+       "3/4."
+      ],
+      [
+       "Distance of (0, 0) from 3x + 4y − 10 = 0?",
+       "10/5 = 2."
+      ],
+      [
+       "Line with intercepts 2 and 3?",
+       "x/2 + y/3 = 1."
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4 questions — answers in brackets",
+     "items": [
+      "Slope perpendicular to slope 2? [−½]",
+      "Distance between 3x + 4y = 5 and 3x + 4y = 15? [2]",
+      "Slope of the x-axis? [0]",
+      "Line through (1, 2) with slope 3? [y − 2 = 3(x − 1)]"
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Last look",
+     "items": [
+      "m = −a/b; parallel equal, perpendicular product −1.",
+      "Distance |ax₁ + by₁ + c|/√(a² + b²)."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Perpendicular line",
+       "swap a and b, change one sign: bx − ay + k = 0."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 9
+  },
+  {
+   "t": "trap",
+   "title": "Traps — where students lose marks",
+   "items": [
+    "Forgetting the absolute value in distances.",
+    "Slope as b/a."
+   ]
+  }
+ ]
+}

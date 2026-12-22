@@ -39,7 +39,8 @@
     const limW = s => [...s].map(c => (SUBC.includes(c) ? SUBC.indexOf(c) : SUPC.includes(c) ? SUPC.indexOf(c) : LETC[c] || c)).join('');
     t = t.replace(/∫([₀₁₂₃₄₅₆₇₈₉₋ₐₑₒₓ]+)([⁰¹²³⁴⁵⁶⁷⁸⁹⁻ᵃᵇᶜᵉˣⁿᵗ]+)/g, (m, a, b) => (lang === 'mr' ? ` ${limW(a)} ते ${limW(b)} इंटिग्रल ` : ` integral from ${limW(a)} to ${limW(b)} of `))
       .replace(/∫([₀₁₂₃₄₅₆₇₈₉₋ₐₑₒₓ]+)\^/g, (m, a) => (lang === 'mr' ? ` ${limW(a)} ते ` : ` integral from ${limW(a)} to `))
-      .replace(/([⁰¹²³⁴⁵⁶⁷⁸⁹ⁿ]+)([CP])([ᵣ₀₁₂₃₄₅₆₇₈₉]+)/g, (m, a, c, b) => ` ${limW(a)} ${c} ${limW(b)} `)
+      .replace(/([⁰¹²³⁴⁵⁶⁷⁸⁹ⁿ⁺⁻]+)([CP])([ᵣₙ₋₊₀₁₂₃₄₅₆₇₈₉]+)/g, (m, a, c, b) => ` ${limW(a.replace(/⁺/g, ' plus '))} ${c} ${limW(b.replace(/ₙ/g, 'n').replace(/₊/g, ' plus '))} `)
+      .replace(/(?<=(?:^|[\s(])[a-z0-9]{1,2}|\))!/g, lang === 'mr' ? ' फॅक्टोरियल ' : ' factorial ').replace(/(?<=[a-z0-9])\s+!(?=[\s,.]|$)/g, lang === 'mr' ? ' फॅक्टोरियल ' : ' factorial ').replace(/∘/g, M0 => (lang === 'mr' ? ' चे ' : ' of ')).replace(/̄/g, ' bar ').replace(/ⱼ/g, ' j ').replace(/₋/g, ' minus ').replace(/ᵢ(?=\s|$)/g, ' i ')
       .replace(/(?<=[A-Za-z)]\s?)‴/g, ' triple dash ').replace(/(?<=[A-Za-z)]\s?)″/g, ' double dash ').replace(/(?<=[A-Za-z)]\s?)′/g, ' dash ');
     t = t.replace(/(\d+)\s*\/\s*(\d+)/g, (m, a, b) => (SCORE ? (lang === 'mr' ? ` ${mrNum(b)} पैकी ${mrNum(a)} ` : ` ${a} out of ${b} `) : lang === 'mr' ? ` ${mrNum(a)} छेद ${mrNum(b)} ` : ` ${a} over ${b} `));
     t = t.replace(/(\d)([½¼¾⅓⅔⅕⅛])/g, (m, d, f) => d + (lang === 'mr' ? ' पूर्णांक ' : ' and ') + f).replace(/[½¼¾⅓⅔⅕⅛]/g, f => ' ' + FRAC[lang][f] + ' ');

@@ -1,0 +1,273 @@
+{
+ "id": "cm11_cplx",
+ "lesson": "Complex Numbers (Std XI)",
+ "title": "Complex Numbers (Std XI)",
+ "sub": "algebra of complex numbers, modulus, argument, conjugate, square root, cube roots of unity",
+ "read_min": 20,
+ "paper_q": "",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Modulus, argument, powers of i, roots of unity",
+     "form": "",
+     "keys": [
+      "cm_cx"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Complex Numbers (Std XI)",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "i = √(−1); powers of i"
+      },
+      {
+       "h": "Algebra: add, multiply, divide"
+      },
+      {
+       "h": "Conjugate and modulus"
+      },
+      {
+       "h": "Argand diagram; argument; polar form"
+      },
+      {
+       "h": "Square root of a complex number"
+      },
+      {
+       "h": "Cube roots of unity"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "i² = −1, i³ = −i, i⁴ = 1; iⁿ repeats every 4.",
+      "z = a + ib: conjugate a − ib; |z| = √(a² + b²).",
+      "z z̄ = |z|².",
+      "Polar form z = r(cos θ + i sin θ), r = |z|, θ = arg z.",
+      "Cube roots of unity: 1, ω, ω² with 1 + ω + ω² = 0 and ω³ = 1.",
+      "|z₁z₂| = |z₁||z₂|; arg(z₁z₂) = arg z₁ + arg z₂."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "The Argand diagram",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 220 160\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"20\" y1=\"120\" x2=\"210\" y2=\"120\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"40\" y1=\"150\" x2=\"40\" y2=\"10\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"40\" y1=\"120\" x2=\"150\" y2=\"50\" stroke=\"#c0392b\" stroke-width=\"3\"/><circle cx=\"150\" cy=\"50\" r=\"4\" fill=\"#c0392b\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"155\" y=\"45\" fill=\"#222\">z = a + ib</text><text x=\"85\" y=\"80\" fill=\"#222\">r</text><text x=\"58\" y=\"115\" fill=\"#222\">θ</text><text x=\"195\" y=\"137\" fill=\"#222\">Re</text><text x=\"46\" y=\"18\" fill=\"#222\">Im</text></svg>",
+       "say": "A complex number is a point; its distance from the origin is the modulus and its angle is the argument."
+      }
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Formula sheet",
+   "goal": "every formula of the lesson with its symbols",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulas",
+     "head": [
+      "Quantity",
+      "Formula",
+      "Symbols / unit"
+     ],
+     "rows": [
+      [
+       "Modulus",
+       "|a + ib| = √(a² + b²)",
+       ""
+      ],
+      [
+       "Division",
+       "multiply by the conjugate of the denominator",
+       ""
+      ],
+      [
+       "Polar",
+       "z = r(cos θ + i sin θ)",
+       ""
+      ],
+      [
+       "Unity roots",
+       "1 + ω + ω² = 0, ω³ = 1",
+       ""
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Power of i",
+       "i^(large n)",
+       "divide n by 4, use the remainder"
+      ],
+      [
+       "Modulus / argument",
+       "z given",
+       "r and θ"
+      ],
+      [
+       "Division",
+       "(a + ib)/(c + id)",
+       "conjugate"
+      ],
+      [
+       "ω expressions",
+       "1 + ω + ω²",
+       "use the two rules"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "i¹⁰³?",
+       "103 = 4 × 25 + 3 → i³ = −i."
+      ],
+      [
+       "|3 + 4i|?",
+       "5."
+      ],
+      [
+       "(1 + ω)(1 + ω²)?",
+       "(−ω²)(−ω) = ω³ = 1."
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4 questions — answers in brackets",
+     "items": [
+      "i⁴ⁿ? [1]",
+      "Conjugate of 2 − 5i? [2 + 5i]",
+      "arg(1 + i)? [π/4]",
+      "ω³? [1]"
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Last look",
+     "items": [
+      "i⁴ = 1.",
+      "|z| = √(a² + b²).",
+      "1 + ω + ω² = 0."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "1/i",
+       "= −i."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 9
+  },
+  {
+   "t": "trap",
+   "title": "Traps — where students lose marks",
+   "items": [
+    "Writing i² = 1.",
+    "Forgetting the quadrant when finding the argument."
+   ]
+  }
+ ]
+}

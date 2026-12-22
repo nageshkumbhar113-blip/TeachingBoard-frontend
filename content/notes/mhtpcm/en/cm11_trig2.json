@@ -1,0 +1,290 @@
+{
+ "id": "cm11_trig2",
+ "lesson": "Trigonometry II (Std XI)",
+ "title": "Trigonometry II (Std XI)",
+ "sub": "compound angles, multiple angles, sum–product formulas",
+ "read_min": 20,
+ "paper_q": "",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Compound and multiple angle formulas",
+     "form": "",
+     "keys": [
+      "cm_t11"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Trigonometry II (Std XI)",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Compound angles: sin(A ± B), cos(A ± B), tan(A ± B)"
+      },
+      {
+       "h": "Allied angles"
+      },
+      {
+       "h": "Multiple angles: 2A, 3A"
+      },
+      {
+       "h": "Half angles"
+      },
+      {
+       "h": "Sum to product and product to sum"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "sin(A + B) = sin A cos B + cos A sin B.",
+      "cos(A + B) = cos A cos B − sin A sin B.",
+      "tan(A + B) = (tan A + tan B)/(1 − tan A tan B).",
+      "sin 2A = 2 sin A cos A; cos 2A = cos²A − sin²A = 1 − 2 sin²A = 2cos²A − 1.",
+      "sin 3A = 3 sin A − 4 sin³A; cos 3A = 4cos³A − 3 cos A.",
+      "sin C + sin D = 2 sin((C + D)/2) cos((C − D)/2)."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Useful values",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Exact values",
+     "head": [
+      "Angle",
+      "sin",
+      "cos",
+      "tan"
+     ],
+     "rows": [
+      [
+       "15°",
+       "(√3 − 1)/(2√2)",
+       "(√3 + 1)/(2√2)",
+       "2 − √3"
+      ],
+      [
+       "75°",
+       "(√3 + 1)/(2√2)",
+       "(√3 − 1)/(2√2)",
+       "2 + √3"
+      ],
+      [
+       "18°",
+       "(√5 − 1)/4",
+       "—",
+       "—"
+      ]
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Formula sheet",
+   "goal": "every formula of the lesson with its symbols",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulas",
+     "head": [
+      "Quantity",
+      "Formula",
+      "Symbols / unit"
+     ],
+     "rows": [
+      [
+       "sin sum",
+       "sin(A + B) = sinA cosB + cosA sinB",
+       ""
+      ],
+      [
+       "cos sum",
+       "cos(A + B) = cosA cosB − sinA sinB",
+       ""
+      ],
+      [
+       "tan sum",
+       "(tanA + tanB)/(1 − tanA tanB)",
+       ""
+      ],
+      [
+       "Double",
+       "sin2A = 2sinA cosA",
+       ""
+      ],
+      [
+       "Triple",
+       "sin3A = 3sinA − 4sin³A",
+       ""
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Exact value",
+       "sin 75°, tan 15°",
+       "split into known angles"
+      ],
+      [
+       "Simplify",
+       "expression in 2A or 3A",
+       "multiple angle formulas"
+      ],
+      [
+       "Sum to product",
+       "sin 5x + sin 3x",
+       "C + D formulas"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "tan 15°?",
+       "tan(45° − 30°) = 2 − √3."
+      ],
+      [
+       "sin 2A when sin A = 3/5 (A acute)?",
+       "2 × 3/5 × 4/5 = 24/25."
+      ],
+      [
+       "cos 3A at A = 60°?",
+       "4/8 − 3/2 = −1."
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4 questions — answers in brackets",
+     "items": [
+      "cos 2A in terms of sin A? [1 − 2sin²A]",
+      "sin 75°? [(√3 + 1)/(2√2)]",
+      "tan(A + B) when tanA = ½, tanB = ⅓? [1]",
+      "sin 3A formula? [3sinA − 4sin³A]"
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Last look",
+     "items": [
+      "Sum formulas for sin, cos, tan.",
+      "sin2A, cos2A (three forms).",
+      "sin3A, cos3A."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "tan(45° + A)",
+       "= (1 + tanA)/(1 − tanA)."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 9
+  },
+  {
+   "t": "trap",
+   "title": "Traps — where students lose marks",
+   "items": [
+    "cos(A + B) with a plus sign.",
+    "Writing sin 2A = 2 sin A."
+   ]
+  }
+ ]
+}

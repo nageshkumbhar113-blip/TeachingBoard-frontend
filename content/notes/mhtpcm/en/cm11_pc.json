@@ -1,0 +1,272 @@
+{
+ "id": "cm11_pc",
+ "lesson": "Permutations and Combinations (Std XI)",
+ "title": "Permutations and Combinations (Std XI)",
+ "sub": "counting principle, factorial, permutations, combinations, arrangements with repetition",
+ "read_min": 20,
+ "paper_q": "",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "nPr, nCr and arrangements",
+     "form": "",
+     "keys": [
+      "cm_pc"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Permutations and Combinations (Std XI)",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Fundamental principle of counting"
+      },
+      {
+       "h": "Factorial notation"
+      },
+      {
+       "h": "Permutations ⁿPᵣ"
+      },
+      {
+       "h": "Permutations with repeated objects; circular arrangements"
+      },
+      {
+       "h": "Combinations ⁿCᵣ"
+      },
+      {
+       "h": "Properties of ⁿCᵣ"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "n! = n × (n − 1) × … × 1; 0! = 1.",
+      "ⁿPᵣ = n!/(n − r)! — order matters.",
+      "ⁿCᵣ = n!/(r!(n − r)!) — order does not matter.",
+      "ⁿCᵣ = ⁿCₙ₋ᵣ; ⁿCᵣ + ⁿCᵣ₋₁ = ⁿ⁺¹Cᵣ.",
+      "Arrangements of n things with p alike: n!/p!.",
+      "Circular arrangements of n different things: (n − 1)!."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Order or not?",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Order or not?",
+     "items": [
+      "Arranging, forming numbers, ranks → permutations.",
+      "Choosing a team, a committee, a selection → combinations.",
+      "Word arrangements: count letters, divide by the factorial of each repeat (MISSISSIPPI = 11!/(4! 4! 2!))."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Formula sheet",
+   "goal": "every formula of the lesson with its symbols",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulas",
+     "head": [
+      "Quantity",
+      "Formula",
+      "Symbols / unit"
+     ],
+     "rows": [
+      [
+       "Permutation",
+       "ⁿPᵣ = n!/(n − r)!",
+       ""
+      ],
+      [
+       "Combination",
+       "ⁿCᵣ = n!/(r!(n − r)!)",
+       ""
+      ],
+      [
+       "Repeats",
+       "n!/(p! q! …)",
+       ""
+      ],
+      [
+       "Circular",
+       "(n − 1)!",
+       ""
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Arrangements of letters",
+       "word with repeats",
+       "n!/(p! q!)"
+      ],
+      [
+       "Selections",
+       "choose r from n",
+       "ⁿCᵣ"
+      ],
+      [
+       "Numbers formed",
+       "digits, no repetition",
+       "ⁿPᵣ or counting principle"
+      ],
+      [
+       "Value of n",
+       "ⁿCᵣ = ⁿCₛ",
+       "r + s = n"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "⁵P₂?",
+       "20."
+      ],
+      [
+       "⁶C₂?",
+       "15."
+      ],
+      [
+       "Arrangements of LEVEL?",
+       "5!/(2! 2!) = 30."
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4 questions — answers in brackets",
+     "items": [
+      "0!? [1]",
+      "¹⁰C₈? [45]",
+      "Ways to seat 5 people round a table? [24]",
+      "ⁿC₃ = ⁿC₅ ⇒ n? [8]"
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Last look",
+     "items": [
+      "P: order; C: choice.",
+      "ⁿCᵣ = ⁿCₙ₋ᵣ.",
+      "Repeats divide; circle (n − 1)!."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "ⁿCᵣ",
+       "pick the smaller of r and n − r to calculate."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 9
+  },
+  {
+   "t": "trap",
+   "title": "Traps — where students lose marks",
+   "items": [
+    "Using P for a committee.",
+    "Forgetting to divide by repeated letters."
+   ]
+  }
+ ]
+}

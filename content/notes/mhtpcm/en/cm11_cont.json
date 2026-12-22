@@ -1,0 +1,254 @@
+{
+ "id": "cm11_cont",
+ "lesson": "Continuity (Std XI)",
+ "title": "Continuity (Std XI)",
+ "sub": "continuity at a point and on an interval, kinds of discontinuity, finding unknown constants",
+ "read_min": 20,
+ "paper_q": "",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Continuity and the missing constant",
+     "form": "",
+     "keys": [
+      "cm_cont"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Continuity (Std XI)",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Meaning of continuity"
+      },
+      {
+       "h": "Continuity at a point: three conditions"
+      },
+      {
+       "h": "Continuity on an interval"
+      },
+      {
+       "h": "Removable and jump discontinuities"
+      },
+      {
+       "h": "Continuity of sums, products and composite functions"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "f is continuous at x = a if lim x→a f(x) = f(a).",
+      "That needs: f(a) defined, the limit exists, and they are equal.",
+      "Removable discontinuity: the limit exists but ≠ f(a) (or f(a) is missing).",
+      "Jump discontinuity: left and right limits differ.",
+      "Polynomials, sin x, cos x, eˣ are continuous everywhere.",
+      "Sum, product and composite of continuous functions are continuous."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Finding k",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Finding k",
+     "items": [
+      "Find the limit of the formula part as x → a.",
+      "Set it equal to the given value f(a) = k.",
+      "For two formulas meeting at a, equate the left and right values."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Formula sheet",
+   "goal": "every formula of the lesson with its symbols",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulas",
+     "head": [
+      "Quantity",
+      "Formula",
+      "Symbols / unit"
+     ],
+     "rows": [
+      [
+       "Condition",
+       "lim x→a f(x) = f(a)",
+       ""
+      ],
+      [
+       "Piecewise",
+       "left limit = right limit = f(a)",
+       ""
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Find the constant",
+       "f(x) = … for x ≠ a, k at x = a",
+       "k = limit"
+      ],
+      [
+       "Point of discontinuity",
+       "piecewise function",
+       "compare left and right"
+      ],
+      [
+       "Kind of discontinuity",
+       "limit exists or not",
+       "removable / jump"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "f(x) = (x² − 9)/(x − 3), x ≠ 3; f(3) = k. k?",
+       "6."
+      ],
+      [
+       "f(x) = sin 2x / x, x ≠ 0; f(0) = k. k?",
+       "2."
+      ],
+      [
+       "Is |x| continuous at 0?",
+       "yes."
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4 questions — answers in brackets",
+     "items": [
+      "Continuity condition? [limit = value]",
+      "f(x) = (x² − 1)/(x − 1), f(1) = 2: continuous? [yes]",
+      "Kind when left ≠ right limit? [jump]",
+      "Is eˣ continuous everywhere? [yes]"
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Last look",
+     "items": [
+      "Limit = value.",
+      "Find k by equating to the limit.",
+      "Removable vs jump."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Missing k",
+       "it is just the limit at that point."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 9
+  },
+  {
+   "t": "trap",
+   "title": "Traps — where students lose marks",
+   "items": [
+    "Taking k = 0 because the formula gives 0/0.",
+    "Checking only one side of a piecewise function."
+   ]
+  }
+ ]
+}

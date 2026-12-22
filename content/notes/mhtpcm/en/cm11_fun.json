@@ -1,0 +1,268 @@
+{
+ "id": "cm11_fun",
+ "lesson": "Functions (Std XI)",
+ "title": "Functions (Std XI)",
+ "sub": "relations and functions, domain and range, kinds of functions, composition, inverse",
+ "read_min": 20,
+ "paper_q": "",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Domain, range, composition, kinds of functions",
+     "form": "",
+     "keys": [
+      "cm_fn"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Functions (Std XI)",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Relation and function"
+      },
+      {
+       "h": "Domain, co-domain, range"
+      },
+      {
+       "h": "One-one, onto, bijective functions"
+      },
+      {
+       "h": "Composite functions"
+      },
+      {
+       "h": "Inverse functions"
+      },
+      {
+       "h": "Special functions: modulus, greatest integer, signum"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "A function gives each input exactly one output.",
+      "One-one: different inputs give different outputs.",
+      "Onto: every element of the co-domain is an output.",
+      "Bijective = one-one and onto; only these have inverses.",
+      "(f ∘ g)(x) = f(g(x)).",
+      "Domain of √(f(x)): f(x) ≥ 0; of 1/f(x): f(x) ≠ 0."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Finding the inverse",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Finding the inverse",
+     "items": [
+      "Write y = f(x).",
+      "Solve for x in terms of y.",
+      "Swap the letters: f⁻¹(x).",
+      "Check: f(f⁻¹(x)) = x."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Formula sheet",
+   "goal": "every formula of the lesson with its symbols",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulas",
+     "head": [
+      "Quantity",
+      "Formula",
+      "Symbols / unit"
+     ],
+     "rows": [
+      [
+       "Composition",
+       "(f ∘ g)(x) = f(g(x))",
+       ""
+      ],
+      [
+       "Inverse check",
+       "f(f⁻¹(x)) = x",
+       ""
+      ],
+      [
+       "Number of functions A → B",
+       "|B|^|A|",
+       ""
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Domain",
+       "roots, fractions, logs",
+       "inside root ≥ 0, denominator ≠ 0, log input > 0"
+      ],
+      [
+       "Composition",
+       "f(g(x))",
+       "put g inside f"
+      ],
+      [
+       "Inverse",
+       "f(x) linear",
+       "solve and swap"
+      ],
+      [
+       "Kind of function",
+       "one-one / onto",
+       "test outputs"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "f(x) = 2x + 3. f⁻¹(x)?",
+       "(x − 3)/2."
+      ],
+      [
+       "f(x) = x², g(x) = x + 1. f(g(2))?",
+       "9."
+      ],
+      [
+       "Domain of √(x − 2)?",
+       "x ≥ 2."
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4 questions — answers in brackets",
+     "items": [
+      "Domain of 1/(x − 1)? [x ≠ 1]",
+      "f(x) = x³ one-one? [yes]",
+      "(f ∘ g)(x) for f = 2x, g = x + 3? [2x + 6]",
+      "Greatest integer [2.7]? [2]"
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Last look",
+     "items": [
+      "One input → one output.",
+      "Bijective → inverse exists.",
+      "f ∘ g: g first."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Domain",
+       "check roots, denominators and logs."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 9
+  },
+  {
+   "t": "trap",
+   "title": "Traps — where students lose marks",
+   "items": [
+    "Doing f first in f ∘ g.",
+    "Inverting a function that is not one-one."
+   ]
+  }
+ ]
+}

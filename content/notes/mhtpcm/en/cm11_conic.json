@@ -1,0 +1,268 @@
+{
+ "id": "cm11_conic",
+ "lesson": "Conic Sections (Std XI)",
+ "title": "Conic Sections (Std XI)",
+ "sub": "parabola, ellipse, hyperbola: standard forms, focus, directrix, eccentricity, latus rectum",
+ "read_min": 20,
+ "paper_q": "",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Parabola, ellipse, hyperbola facts",
+     "form": "",
+     "keys": [
+      "cm_con"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Conic Sections (Std XI)",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Conic as a section of a cone; eccentricity e"
+      },
+      {
+       "h": "Parabola y² = 4ax"
+      },
+      {
+       "h": "Ellipse x²/a² + y²/b² = 1"
+      },
+      {
+       "h": "Hyperbola x²/a² − y²/b² = 1"
+      },
+      {
+       "h": "Latus rectum, foci, directrices"
+      },
+      {
+       "h": "Tangents (standard results)"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "Parabola: e = 1; ellipse: e < 1; hyperbola: e > 1.",
+      "y² = 4ax: focus (a, 0), directrix x = −a, latus rectum 4a.",
+      "Ellipse (a > b): b² = a²(1 − e²), foci (±ae, 0), latus rectum 2b²/a.",
+      "Hyperbola: b² = a²(e² − 1), foci (±ae, 0), latus rectum 2b²/a.",
+      "Rectangular hyperbola (a = b): e = √2.",
+      "Sum of focal distances on an ellipse = 2a; difference on a hyperbola = 2a."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "The parabola y² = 4ax",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 240 160\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"10\" y1=\"80\" x2=\"230\" y2=\"80\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"60\" y1=\"150\" x2=\"60\" y2=\"10\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><path d=\"M200 15 Q60 30 60 80 Q60 130 200 145\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"100\" cy=\"80\" r=\"4\" fill=\"#2e86de\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"95\" y=\"98\" fill=\"#222\">S(a, 0)</text><line x1=\"20\" y1=\"10\" x2=\"20\" y2=\"150\" stroke=\"#222\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"2\" y=\"20\" fill=\"#222\">x = −a</text><line x1=\"100\" y1=\"40\" x2=\"100\" y2=\"120\" stroke=\"#27ae60\" stroke-width=\"2\"/><text x=\"105\" y=\"48\" fill=\"#222\">LR = 4a</text></svg>",
+       "say": "Every point of a parabola is as far from the focus as from the directrix."
+      }
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Formula sheet",
+   "goal": "every formula of the lesson with its symbols",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulas",
+     "head": [
+      "Quantity",
+      "Formula",
+      "Symbols / unit"
+     ],
+     "rows": [
+      [
+       "Parabola",
+       "y² = 4ax: S(a, 0), LR 4a",
+       ""
+      ],
+      [
+       "Ellipse",
+       "b² = a²(1 − e²)",
+       ""
+      ],
+      [
+       "Hyperbola",
+       "b² = a²(e² − 1)",
+       ""
+      ],
+      [
+       "Latus rectum (ellipse / hyperbola)",
+       "2b²/a",
+       ""
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Focus / directrix / LR of a parabola",
+       "y² = 12x",
+       "4a = 12"
+      ],
+      [
+       "Eccentricity",
+       "a and b given",
+       "use b² relation"
+      ],
+      [
+       "Identify the conic",
+       "equation given",
+       "signs of x² and y² terms"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "Focus of y² = 8x?",
+       "a = 2 → (2, 0)."
+      ],
+      [
+       "e of x²/25 + y²/16 = 1?",
+       "16 = 25(1 − e²) → e = 3/5."
+      ],
+      [
+       "LR of x²/9 − y²/16 = 1?",
+       "2 × 16/3 = 32/3."
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4 questions — answers in brackets",
+     "items": [
+      "Directrix of y² = 4x? [x = −1]",
+      "e of a rectangular hyperbola? [√2]",
+      "LR of y² = 20x? [20]",
+      "Is x²/4 + y²/9 = 1 an ellipse? [yes]"
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Last look",
+     "items": [
+      "e: 1 parabola, < 1 ellipse, > 1 hyperbola.",
+      "y² = 4ax: focus (a, 0), LR 4a.",
+      "Ellipse b² = a²(1 − e²); hyperbola b² = a²(e² − 1)."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Ellipse vs hyperbola",
+       "plus sign → ellipse; minus sign → hyperbola."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 9
+  },
+  {
+   "t": "trap",
+   "title": "Traps — where students lose marks",
+   "items": [
+    "Using 1 − e² for a hyperbola.",
+    "Taking the LR of y² = 4ax as 2a."
+   ]
+  }
+ ]
+}

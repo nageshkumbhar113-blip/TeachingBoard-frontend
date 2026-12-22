@@ -1,0 +1,270 @@
+{
+ "id": "cm11_circ",
+ "lesson": "Circle (Std XI)",
+ "title": "Circle (Std XI)",
+ "sub": "standard and general equation, centre and radius, tangents",
+ "read_min": 20,
+ "paper_q": "",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Centre, radius, tangents",
+     "form": "",
+     "keys": [
+      "cm_c11"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Circle (Std XI)",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Centre-radius form"
+      },
+      {
+       "h": "General form x² + y² + 2gx + 2fy + c = 0"
+      },
+      {
+       "h": "Diameter form"
+      },
+      {
+       "h": "Parametric form"
+      },
+      {
+       "h": "Tangent at a point; condition of tangency"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "(x − h)² + (y − k)² = r²: centre (h, k), radius r.",
+      "General form: centre (−g, −f), radius √(g² + f² − c).",
+      "Diameter form: (x − x₁)(x − x₂) + (y − y₁)(y − y₂) = 0.",
+      "Parametric: x = r cos θ, y = r sin θ.",
+      "Tangent to x² + y² = r² at (x₁, y₁): xx₁ + yy₁ = r².",
+      "y = mx + c touches x² + y² = r² if c² = r²(1 + m²)."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Reading a circle",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 220 160\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><circle cx=\"110\" cy=\"80\" r=\"55\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"110\" cy=\"80\" r=\"3\" fill=\"#222\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"110\" y1=\"80\" x2=\"160\" y2=\"57\" stroke=\"#222\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"115\" y=\"95\" fill=\"#222\">(h, k)</text><text x=\"135\" y=\"62\" fill=\"#222\">r</text><line x1=\"140\" y1=\"10\" x2=\"200\" y2=\"110\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"165\" y=\"25\" fill=\"#222\">tangent</text></svg>",
+       "say": "Find the centre and radius first; a tangent touches the circle at one point and is perpendicular to the radius there."
+      }
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Formula sheet",
+   "goal": "every formula of the lesson with its symbols",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulas",
+     "head": [
+      "Quantity",
+      "Formula",
+      "Symbols / unit"
+     ],
+     "rows": [
+      [
+       "Standard",
+       "(x − h)² + (y − k)² = r²",
+       ""
+      ],
+      [
+       "General centre",
+       "(−g, −f)",
+       ""
+      ],
+      [
+       "General radius",
+       "√(g² + f² − c)",
+       ""
+      ],
+      [
+       "Tangent at a point",
+       "xx₁ + yy₁ = r²",
+       ""
+      ],
+      [
+       "Tangency",
+       "c² = r²(1 + m²)",
+       ""
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Centre and radius",
+       "general equation",
+       "(−g, −f), √(g² + f² − c)"
+      ],
+      [
+       "Circle on a diameter",
+       "end points",
+       "diameter form"
+      ],
+      [
+       "Tangent",
+       "point on circle",
+       "xx₁ + yy₁ = r²"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "x² + y² − 4x + 6y − 3 = 0: centre, radius?",
+       "(2, −3), √(4 + 9 + 3) = 4."
+      ],
+      [
+       "Circle with ends (0, 0) and (4, 0) of a diameter?",
+       "x(x − 4) + y² = 0."
+      ],
+      [
+       "Tangent to x² + y² = 25 at (3, 4)?",
+       "3x + 4y = 25."
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4 questions — answers in brackets",
+     "items": [
+      "Radius of x² + y² = 49? [7]",
+      "Centre of x² + y² + 2x − 4y = 0? [(−1, 2)]",
+      "Is y = x + 2 a tangent to x² + y² = 2? [yes: 4 = 2 × 2]",
+      "Parametric point of x² + y² = 9? [(3cos θ, 3sin θ)]"
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Last look",
+     "items": [
+      "Centre (−g, −f), radius √(g² + f² − c).",
+      "Tangent xx₁ + yy₁ = r².",
+      "c² = r²(1 + m²)."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "General form",
+       "halve the x and y coefficients and change the sign for the centre."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 9
+  },
+  {
+   "t": "trap",
+   "title": "Traps — where students lose marks",
+   "items": [
+    "Taking the centre as (g, f).",
+    "Forgetting −c inside the root."
+   ]
+  }
+ ]
+}
