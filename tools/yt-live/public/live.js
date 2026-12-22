@@ -430,17 +430,45 @@
     const items = [T(`📝 ${J.title} — हीच टेस्ट मोफत, लिंक description मध्ये`, `📝 ${J.title} — take this test free, link in the description`), T('🔔 Subscribe करा — प्रत्येक धड्याच्या 4 टेस्ट सोडवून', '🔔 Subscribe — 4 solved tests for every lesson'), T('📱 NKs EduOrbit ॲप — डिजिटल टीचर रोज सोबत', '📱 NKs EduOrbit app — your Digital Teacher every day'), T('👍 Like · ↗ मित्रांना Share करा', '👍 Like · ↗ Share with friends')];
     $('tick').innerHTML = items.map(x => `<span>${esc(x)}</span>`).join(''); $('tick').style.animationDuration = '60s';
   }
+  // 🖼 thumbnail (owner 2026-12-23: "लोक attract होतील, उत्सुकता यायला हवी" — like the top videos parents click):
+  // a yellow ribbon with the year, the exam in huge outlined letters, the paper + subject box, the lesson box, a round
+  // "टेस्ट N" badge, our own drawn child asking "सगळे येतात का?" and a strip "20 प्रश्न + उत्तरे + सोपी युक्ती"
+  const KID = `<svg viewBox="0 0 300 400" class="th-kid" aria-hidden="true">
+    <path d="M60 400 Q60 270 150 262 Q240 270 240 400Z" fill="#f2f6ff"/><path d="M150 262 L128 300 L150 318 L172 300Z" fill="#1e4fd8"/>
+    <rect x="128" y="236" width="44" height="34" rx="12" fill="#f1c19a"/>
+    <path d="M40 300 Q20 250 46 214" stroke="#f1c19a" stroke-width="30" stroke-linecap="round" fill="none"/><circle cx="48" cy="204" r="22" fill="#f1c19a"/>
+    <path d="M60 300 Q40 285 30 300" stroke="#f2f6ff" stroke-width="34" stroke-linecap="round" fill="none"/>
+    <rect x="182" y="300" width="96" height="74" rx="8" fill="#e5262f" transform="rotate(-8 230 337)"/><rect x="190" y="306" width="80" height="62" rx="6" fill="#ffd54a" transform="rotate(-8 230 337)"/>
+    <text x="230" y="346" font-size="26" font-weight="800" text-anchor="middle" fill="#1d2233" transform="rotate(-8 230 337)">A B C</text>
+    <circle cx="150" cy="150" r="96" fill="#f6cfa8"/><circle cx="56" cy="156" r="20" fill="#f1c19a"/><circle cx="244" cy="156" r="20" fill="#f1c19a"/>
+    <path d="M54 140 Q52 52 150 50 Q250 52 246 140 Q230 92 196 96 Q160 70 120 96 Q80 90 54 140Z" fill="#2b2b38"/>
+    <ellipse cx="116" cy="156" rx="13" ry="16" fill="#2b2b38"/><ellipse cx="184" cy="156" rx="13" ry="16" fill="#2b2b38"/>
+    <circle cx="120" cy="150" r="5" fill="#fff"/><circle cx="188" cy="150" r="5" fill="#fff"/>
+    <path d="M98 126 Q116 116 132 124" stroke="#2b2b38" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M168 118 Q186 110 202 122" stroke="#2b2b38" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <circle cx="96" cy="190" r="14" fill="#f59b8b" opacity=".55"/><circle cx="204" cy="190" r="14" fill="#f59b8b" opacity=".55"/>
+    <ellipse cx="150" cy="206" rx="20" ry="16" fill="#9b2c2c"/><ellipse cx="150" cy="214" rx="11" ry="6" fill="#f59b8b"/></svg>`;
   function thumbnail() {
-    const ex = J.ex, len = [...J.les].length, fsz = len <= 9 ? 200 : len <= 14 ? 160 : len <= 20 ? 124 : 100;
-    const face = document.getElementById('tface').outerHTML.replace('id="tface"', 'class="th-face"');
-    const exam = J.en ? (ex.kwEn || ex.en) : (ex.thumb || ex.mr.replace(/^\S+\s+/, ''));   // the words people search (2026-12-22)
-    const el = document.createElement('div'); el.id = 'thumb'; el.style.background = `linear-gradient(135deg, ${ex.color[0]}, ${ex.color[1]})`;
-    el.innerHTML = `<div class="th-top"><span class="th-cls">${esc(ex.short)}</span><span class="th-exam">${esc(exam)}</span></div>
-      <div class="th-les" style="font-size:${fsz}px">${esc(J.en ? J.title.replace(/ Test \d$/, '') : J.les)}</div>
-      <div class="th-test">${T('टेस्ट', 'Test')} ${J.no}<small>${esc(J.level)}</small></div>
-      <div class="th-foot">✔ ${T('सराव प्रश्न + उत्तरे + सोपी युक्ती', 'Practice questions + answers + tricks')}</div>
-      ${face}<div class="th-brand"><span class="logo">NKs</span> EduOrbit</div>`;
+    const ex = J.ex, lesT = J.en ? J.title.replace(/ Test \d$/, '') : J.les, len = [...lesT].length, fsz = len <= 10 ? 118 : len <= 16 ? 100 : len <= 24 ? 84 : len <= 34 ? 68 : 58;
+    const sch = /^[47]$/.test(String(J.exam)), tet = /^tet/.test(String(J.exam));
+    const paper = sch ? (['मराठी', 'गणित'].includes(J.subject) ? 1 : 2) : tet ? (/2/.test(String(J.exam)) ? 2 : 1) : 0;
+    const big = J.en ? (sch ? `${String(J.exam)}th Scholarship Exam` : ex.en) : sch ? `${ex.short} शिष्यवृत्ती परीक्षा` : tet ? 'MAHA TET' : ex.mr;
+    const sub = J.en ? (sch ? '(Maharashtra) 2027' : '2026') : sch ? '(स्कॉलरशिप) 2027' : tet ? 'शिक्षक पात्रता परीक्षा 2026' : '';
+    const subj = J.en ? ({ 'गणित': 'Maths', 'बुद्धिमत्ता': 'Intelligence', 'मराठी': 'Marathi', 'बालमानसशास्त्र': 'Child Development' }[J.subject] || window.ENGINE?.nameEn?.(J.subject) || J.subject) : J.subject;
+    const both = tet && ['मराठी', 'English', 'बालमानसशास्त्र'].includes(J.subject);   // the same lessons in both papers
+    const el = document.createElement('div'); el.id = 'thumb';
+    el.style.background = `radial-gradient(900px 700px at 78% 60%, rgba(255,255,255,.28), transparent 60%), linear-gradient(135deg, ${ex.color[0]}, ${ex.color[1]})`;
+    el.innerHTML = `<div class="th-rays"></div>
+      <div class="th-rib">${T(sch ? '2027 च्या परीक्षेसाठी ★ सराव प्रश्न' : '2026 च्या परीक्षेसाठी ★ सराव प्रश्न', sch ? 'For the 2027 exam ★ Practice' : 'For the exam ★ Practice')}</div>
+      <div class="th-big">${esc(big)}</div>${sub ? `<div class="th-sub">${esc(sub)}</div>` : ''}
+      <div class="th-paper">${paper ? `${T('पेपर', 'Paper')} ${both ? T('1 व 2', '1 & 2') : paper} : ` : ''}${esc(subj || '')}</div>
+      <div class="th-les2" style="font-size:${fsz}px">${esc(lesT)}</div>
+      <div class="th-badge"><b>${T('टेस्ट', 'Test')}</b><i>${J.no}</i><small>${esc(J.level)}</small></div>
+      <div class="th-bub">${T('सगळे प्रश्न<br>येतात का? 🤔', 'Can you<br>solve all? 🤔')}</div>${KID}
+      <div class="th-strip">✔ ${T('20 प्रश्न + उत्तरे + सोपी युक्ती', '20 Qs + answers + tricks')}</div>
+      <div class="th-brand"><span class="logo">NKs</span> EduOrbit</div>`;
     $('stage').appendChild(el);
+    // the long words never run under the child: smaller until they fit
+    for (const c of ['.th-big', '.th-les2', '.th-paper']) { const x = el.querySelector(c); let f = parseFloat(getComputedStyle(x).fontSize); while (x.scrollWidth > x.clientWidth + 2 && f > 40) { f -= 4; x.style.fontSize = f + 'px'; } }
   }
   async function recPlay(qs, token, T0) {
     const n = qs.length, mid = Math.floor(n / 2), CH = [], ex = J.ex;
