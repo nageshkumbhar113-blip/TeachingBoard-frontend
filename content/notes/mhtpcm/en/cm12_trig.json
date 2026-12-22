@@ -247,6 +247,50 @@
   },
   {
    "t": "step",
+   "title": "Previous year questions",
+   "goal": "asked in the real paper — solved by us",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "pyqlist",
+     "items": [
+      {
+       "src": "MHT-CET 2025 (19 April, shift 1)",
+       "q": "If 4 sin⁻¹x + cos⁻¹x = π, then x is",
+       "o": [
+        "2",
+        "0",
+        "½",
+        "1"
+       ],
+       "k": 2,
+       "steps": [
+        "cos⁻¹x = π/2 − sin⁻¹x ⇒ 3 sin⁻¹x = π/2.",
+        "sin⁻¹x = π/6 ⇒ x = ½."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (19 April, shift 1)",
+       "q": "In triangle ABC, (b + c)/11 = (c + a)/12 = (a + b)/13. Then cos A : cos B : cos C is",
+       "o": [
+        "7 : 19 : 25",
+        "19 : 7 : 25",
+        "12 : 14 : 20",
+        "19 : 25 : 20"
+       ],
+       "k": 0,
+       "steps": [
+        "Let each = k: a + b + c = 18k ⇒ a = 7k, b = 6k, c = 5k.",
+        "cos A = 1/5, cos B = 19/35, cos C = 5/7 ⇒ 7 : 19 : 25."
+       ]
+      }
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
    "title": "Solve yourself",
    "goal": "cover the answers and solve",
    "min": 3,
@@ -262,7 +306,7 @@
      ]
     }
    ],
-   "n": 7
+   "n": 8
   },
   {
    "t": "step",
@@ -280,7 +324,7 @@
      ]
     }
    ],
-   "n": 8
+   "n": 9
   },
   {
    "t": "step",
@@ -299,7 +343,7 @@
     }
    ],
    "quick": 1,
-   "n": 9
+   "n": 10
   },
   {
    "t": "trap",

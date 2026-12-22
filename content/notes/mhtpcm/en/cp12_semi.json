@@ -282,6 +282,35 @@
   },
   {
    "t": "step",
+   "title": "Previous year questions",
+   "goal": "asked in the real paper — solved by us",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "pyqlist",
+     "items": [
+      {
+       "src": "MHT-CET 2025 (19 April, shift 1)",
+       "q": "For a transistor, the current gains α (= IC/IE) and β (= IC/IB) satisfy",
+       "o": [
+        "α < 1, β > 1",
+        "α > 1, β < 1",
+        "α = β",
+        "α = β²"
+       ],
+       "k": 0,
+       "steps": [
+        "IC is a little less than IE ⇒ α < 1.",
+        "IC is much larger than IB ⇒ β > 1 (β = α/(1 − α))."
+       ]
+      }
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
    "title": "Solve yourself",
    "goal": "cover the answers and solve",
    "min": 3,
@@ -298,7 +327,7 @@
      ]
     }
    ],
-   "n": 8
+   "n": 9
   },
   {
    "t": "step",
@@ -317,7 +346,7 @@
      ]
     }
    ],
-   "n": 9
+   "n": 10
   },
   {
    "t": "step",
@@ -340,7 +369,7 @@
     }
    ],
    "quick": 1,
-   "n": 10
+   "n": 11
   },
   {
    "t": "trap",

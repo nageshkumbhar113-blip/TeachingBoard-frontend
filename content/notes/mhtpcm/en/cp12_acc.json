@@ -252,6 +252,35 @@
   },
   {
    "t": "step",
+   "title": "Previous year questions",
+   "goal": "asked in the real paper — solved by us",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "pyqlist",
+     "items": [
+      {
+       "src": "MHT-CET 2025 (19 April, shift 1)",
+       "q": "E = 100√2 sin(50t) V is applied to a 2 μF capacitor through an a.c. ammeter. The ammeter reads",
+       "o": [
+        "10 mA",
+        "5 mA",
+        "20 mA",
+        "30 mA"
+       ],
+       "k": 0,
+       "steps": [
+        "Erms = 100 V, XC = 1/(ωC) = 1/(50 × 2 × 10⁻⁶) = 10⁴ Ω.",
+        "Irms = 100/10⁴ = 0.01 A = 10 mA."
+       ]
+      }
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
    "title": "Solve yourself",
    "goal": "cover the answers and solve",
    "min": 3,
@@ -268,7 +297,7 @@
      ]
     }
    ],
-   "n": 8
+   "n": 9
   },
   {
    "t": "step",
@@ -287,7 +316,7 @@
      ]
     }
    ],
-   "n": 9
+   "n": 10
   },
   {
    "t": "step",
@@ -310,7 +339,7 @@
     }
    ],
    "quick": 1,
-   "n": 10
+   "n": 11
   },
   {
    "t": "trap",

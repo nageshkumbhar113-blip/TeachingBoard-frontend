@@ -249,6 +249,35 @@
   },
   {
    "t": "step",
+   "title": "Previous year questions",
+   "goal": "asked in the real paper — solved by us",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "pyqlist",
+     "items": [
+      {
+       "src": "MHT-CET 2025 (19 April, shift 1)",
+       "q": "Three inductors, each L, are joined in series and carry current I. The energy stored is",
+       "o": [
+        "½ LI²",
+        "3/2 LI²",
+        "5/2 LI²",
+        "7/2 LI²"
+       ],
+       "k": 1,
+       "steps": [
+        "Series: L(total) = 3L.",
+        "U = ½ (3L) I² = 3/2 LI²."
+       ]
+      }
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
    "title": "Solve yourself",
    "goal": "cover the answers and solve",
    "min": 3,
@@ -265,7 +294,7 @@
      ]
     }
    ],
-   "n": 8
+   "n": 9
   },
   {
    "t": "step",
@@ -284,7 +313,7 @@
      ]
     }
    ],
-   "n": 9
+   "n": 10
   },
   {
    "t": "step",
@@ -307,7 +336,7 @@
     }
    ],
    "quick": 1,
-   "n": 10
+   "n": 11
   },
   {
    "t": "trap",

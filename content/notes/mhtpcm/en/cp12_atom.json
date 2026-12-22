@@ -251,6 +251,36 @@
   },
   {
    "t": "step",
+   "title": "Previous year questions",
+   "goal": "asked in the real paper — solved by us",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "pyqlist",
+     "items": [
+      {
+       "src": "MHT-CET 2025 (19 April, shift 1)",
+       "q": "λ₁ and λ₂ are the wavelengths of the first lines of the Balmer and Paschen series of hydrogen. The ratio of their frequencies f₁/f₂ is",
+       "o": [
+        "20 : 7",
+        "27 : 5",
+        "50 : 9",
+        "108 : 7"
+       ],
+       "k": 0,
+       "steps": [
+        "Balmer first line: 1/λ₁ = R(1/4 − 1/9) = 5R/36.",
+        "Paschen first line: 1/λ₂ = R(1/9 − 1/16) = 7R/144.",
+        "f₁/f₂ = (5/36)/(7/144) = 20/7."
+       ]
+      }
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
    "title": "Solve yourself",
    "goal": "cover the answers and solve",
    "min": 3,
@@ -267,7 +297,7 @@
      ]
     }
    ],
-   "n": 8
+   "n": 9
   },
   {
    "t": "step",
@@ -286,7 +316,7 @@
      ]
     }
    ],
-   "n": 9
+   "n": 10
   },
   {
    "t": "step",
@@ -305,7 +335,7 @@
     }
    ],
    "quick": 1,
-   "n": 10
+   "n": 11
   },
   {
    "t": "trap",

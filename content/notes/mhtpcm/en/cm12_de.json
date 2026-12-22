@@ -209,6 +209,35 @@
   },
   {
    "t": "step",
+   "title": "Previous year questions",
+   "goal": "asked in the real paper — solved by us",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "pyqlist",
+     "items": [
+      {
+       "src": "MHT-CET 2025 (19 April, shift 1)",
+       "q": "Money grows continuously at x% per year and doubles in 10 years (log 2 = 0.6931). Then x is",
+       "o": [
+        "6.93%",
+        "9.63%",
+        "6.09%",
+        "3.69%"
+       ],
+       "k": 0,
+       "steps": [
+        "dP/dt = (x/100)P ⇒ P = P₀e^(xt/100).",
+        "e^(x/10) = 2 ⇒ x = 10 × 0.6931 = 6.93%."
+       ]
+      }
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
    "title": "Solve yourself",
    "goal": "cover the answers and solve",
    "min": 3,
@@ -224,7 +253,7 @@
      ]
     }
    ],
-   "n": 7
+   "n": 8
   },
   {
    "t": "step",
@@ -242,7 +271,7 @@
      ]
     }
    ],
-   "n": 8
+   "n": 9
   },
   {
    "t": "step",
@@ -261,7 +290,7 @@
     }
    ],
    "quick": 1,
-   "n": 9
+   "n": 10
   },
   {
    "t": "trap",

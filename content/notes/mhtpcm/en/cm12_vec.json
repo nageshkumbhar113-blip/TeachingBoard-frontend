@@ -221,6 +221,35 @@
   },
   {
    "t": "step",
+   "title": "Previous year questions",
+   "goal": "asked in the real paper — solved by us",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "pyqlist",
+     "items": [
+      {
+       "src": "MHT-CET 2025 (19 April, shift 1)",
+       "q": "A directed line makes 45° and 60° with the X- and Y-axes. The obtuse angle it makes with the Z-axis is",
+       "o": [
+        "135°",
+        "120°",
+        "160°",
+        "150°"
+       ],
+       "k": 1,
+       "steps": [
+        "cos²45° + cos²60° + cos²γ = 1 ⇒ ½ + ¼ + cos²γ = 1.",
+        "cos γ = −½ (obtuse) ⇒ γ = 120°."
+       ]
+      }
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
    "title": "Solve yourself",
    "goal": "cover the answers and solve",
    "min": 3,
@@ -236,7 +265,7 @@
      ]
     }
    ],
-   "n": 7
+   "n": 8
   },
   {
    "t": "step",
@@ -254,7 +283,7 @@
      ]
     }
    ],
-   "n": 8
+   "n": 9
   },
   {
    "t": "step",
@@ -273,7 +302,7 @@
     }
    ],
    "quick": 1,
-   "n": 9
+   "n": 10
   },
   {
    "t": "trap",

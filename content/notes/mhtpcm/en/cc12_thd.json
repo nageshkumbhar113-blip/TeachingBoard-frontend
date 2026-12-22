@@ -264,6 +264,35 @@
   },
   {
    "t": "step",
+   "title": "Previous year questions",
+   "goal": "asked in the real paper — solved by us",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "pyqlist",
+     "items": [
+      {
+       "src": "MHT-CET 2025 (19 April, shift 1)",
+       "q": "Which reaction does zero work of expansion (at constant P and T)?",
+       "o": [
+        "CH₄(g) + Cl₂(g) → CH₃Cl(g) + HCl(g)",
+        "3H₂(g) + N₂(g) → 2NH₃(g)",
+        "C₂H₂(g) + 5/2 O₂(g) → 2CO₂(g) + H₂O(l)",
+        "2C₂H₆(g) + 7O₂(g) → 4CO₂(g) + 6H₂O(l)"
+       ],
+       "k": 0,
+       "steps": [
+        "W = −Δn(g)RT; it is zero when Δn(g) = 0.",
+        "2 mol gas → 2 mol gas in the first reaction."
+       ]
+      }
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
    "title": "Solve yourself",
    "goal": "cover the answers and solve",
    "min": 3,
@@ -280,7 +309,7 @@
      ]
     }
    ],
-   "n": 8
+   "n": 9
   },
   {
    "t": "step",
@@ -298,7 +327,7 @@
      ]
     }
    ],
-   "n": 9
+   "n": 10
   },
   {
    "t": "step",
@@ -317,7 +346,7 @@
     }
    ],
    "quick": 1,
-   "n": 10
+   "n": 11
   },
   {
    "t": "trap",

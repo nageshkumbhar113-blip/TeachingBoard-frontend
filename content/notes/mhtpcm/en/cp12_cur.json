@@ -283,6 +283,35 @@
   },
   {
    "t": "step",
+   "title": "Previous year questions",
+   "goal": "asked in the real paper — solved by us",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "pyqlist",
+     "items": [
+      {
+       "src": "MHT-CET 2025 (19 April, shift 1)",
+       "q": "A galvanometer has 160 divisions, full-scale current 16 mA and full-scale voltage 80 mV. To read up to 160 V, the resistance needed is",
+       "o": [
+        "9995 Ω in series",
+        "4995 Ω in series",
+        "9.5 × 10⁻³ Ω in parallel",
+        "4.95 × 10⁻³ Ω in parallel"
+       ],
+       "k": 0,
+       "steps": [
+        "G = 80 mV / 16 mA = 5 Ω.",
+        "R = V/Ig − G = 160/0.016 − 5 = 9995 Ω, in series."
+       ]
+      }
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
    "title": "Solve yourself",
    "goal": "cover the answers and solve",
    "min": 3,
@@ -299,7 +328,7 @@
      ]
     }
    ],
-   "n": 9
+   "n": 10
   },
   {
    "t": "step",
@@ -318,7 +347,7 @@
      ]
     }
    ],
-   "n": 10
+   "n": 11
   },
   {
    "t": "step",
@@ -341,7 +370,7 @@
     }
    ],
    "quick": 1,
-   "n": 11
+   "n": 12
   },
   {
    "t": "trap",

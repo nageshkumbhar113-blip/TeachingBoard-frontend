@@ -198,6 +198,35 @@
   },
   {
    "t": "step",
+   "title": "Previous year questions",
+   "goal": "asked in the real paper — solved by us",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "pyqlist",
+     "items": [
+      {
+       "src": "MHT-CET 2025 (19 April, shift 1)",
+       "q": "X follows B(33, p) with 3P(X = 0) = P(X = 1). The variance of X is",
+       "o": [
+        "11/144",
+        "35/48",
+        "121/48",
+        "33/144"
+       ],
+       "k": 2,
+       "steps": [
+        "3q³³ = 33 p q³² ⇒ q = 11p ⇒ p = 1/12, q = 11/12.",
+        "Var = npq = 33 × (1/12) × (11/12) = 121/48."
+       ]
+      }
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
    "title": "Solve yourself",
    "goal": "cover the answers and solve",
    "min": 3,
@@ -213,7 +242,7 @@
      ]
     }
    ],
-   "n": 7
+   "n": 8
   },
   {
    "t": "step",
@@ -231,7 +260,7 @@
      ]
     }
    ],
-   "n": 8
+   "n": 9
   },
   {
    "t": "step",
@@ -250,7 +279,7 @@
     }
    ],
    "quick": 1,
-   "n": 9
+   "n": 10
   },
   {
    "t": "trap",

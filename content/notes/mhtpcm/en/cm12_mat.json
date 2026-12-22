@@ -211,6 +211,35 @@
   },
   {
    "t": "step",
+   "title": "Previous year questions",
+   "goal": "asked in the real paper — solved by us",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "pyqlist",
+     "items": [
+      {
+       "src": "MHT-CET 2025 (19 April, shift 1)",
+       "q": "A = [cos θ, sin θ, 0; −sin θ, cos θ, 0; 0, 0, 1]. With Aᵢⱼ the cofactors, a₂₁A₂₁ + a₂₂A₂₂ + a₂₃A₂₃ equals",
+       "o": [
+        "1",
+        "−1",
+        "0",
+        "2"
+       ],
+       "k": 0,
+       "steps": [
+        "Elements of a row times their own cofactors give |A|.",
+        "|A| = cos²θ + sin²θ = 1."
+       ]
+      }
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
    "title": "Solve yourself",
    "goal": "cover the answers and solve",
    "min": 3,
@@ -226,7 +255,7 @@
      ]
     }
    ],
-   "n": 7
+   "n": 8
   },
   {
    "t": "step",
@@ -244,7 +273,7 @@
      ]
     }
    ],
-   "n": 8
+   "n": 9
   },
   {
    "t": "step",
@@ -263,7 +292,7 @@
     }
    ],
    "quick": 1,
-   "n": 9
+   "n": 10
   },
   {
    "t": "trap",

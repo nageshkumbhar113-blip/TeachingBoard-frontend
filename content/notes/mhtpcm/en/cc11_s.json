@@ -223,6 +223,34 @@
   },
   {
    "t": "step",
+   "title": "Previous year questions",
+   "goal": "asked in the real paper — solved by us",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "pyqlist",
+     "items": [
+      {
+       "src": "MHT-CET 2025 (19 April, shift 1)",
+       "q": "On heating, Li₂CO₃ gives",
+       "o": [
+        "Li₂O + CO₂",
+        "LiO + CO₂",
+        "LiC + CO₂",
+        "Li₂O₂ + CO"
+       ],
+       "k": 0,
+       "steps": [
+        "Like MgCO₃ (diagonal relationship), Li₂CO₃ decomposes: Li₂CO₃ → Li₂O + CO₂."
+       ]
+      }
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
    "title": "Solve yourself",
    "goal": "cover the answers and solve",
    "min": 3,
@@ -238,7 +266,7 @@
      ]
     }
    ],
-   "n": 7
+   "n": 8
   },
   {
    "t": "step",
@@ -256,7 +284,7 @@
      ]
     }
    ],
-   "n": 8
+   "n": 9
   },
   {
    "t": "step",
@@ -275,7 +303,7 @@
     }
    ],
    "quick": 1,
-   "n": 9
+   "n": 10
   },
   {
    "t": "trap",

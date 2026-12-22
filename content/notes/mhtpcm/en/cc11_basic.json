@@ -207,6 +207,34 @@
   },
   {
    "t": "step",
+   "title": "Previous year questions",
+   "goal": "asked in the real paper — solved by us",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "pyqlist",
+     "items": [
+      {
+       "src": "MHT-CET 2025 (19 April, shift 1)",
+       "q": "The volume of 0.5 mol of CO₂ at STP is",
+       "o": [
+        "5.6 dm³",
+        "11.2 dm³",
+        "16.8 dm³",
+        "22.4 dm³"
+       ],
+       "k": 1,
+       "steps": [
+        "1 mol = 22.4 dm³ at STP ⇒ 0.5 mol = 11.2 dm³."
+       ]
+      }
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
    "title": "Solve yourself",
    "goal": "cover the answers and solve",
    "min": 3,
@@ -222,7 +250,7 @@
      ]
     }
    ],
-   "n": 7
+   "n": 8
   },
   {
    "t": "step",
@@ -240,7 +268,7 @@
      ]
     }
    ],
-   "n": 8
+   "n": 9
   },
   {
    "t": "step",
@@ -259,7 +287,7 @@
     }
    ],
    "quick": 1,
-   "n": 9
+   "n": 10
   },
   {
    "t": "trap",

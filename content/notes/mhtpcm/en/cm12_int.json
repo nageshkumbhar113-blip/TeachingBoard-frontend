@@ -235,6 +235,36 @@
   },
   {
    "t": "step",
+   "title": "Previous year questions",
+   "goal": "asked in the real paper — solved by us",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "pyqlist",
+     "items": [
+      {
+       "src": "MHT-CET 2025 (19 April, shift 1)",
+       "q": "∫ (e^(2030 log x) − e^(2029 log x)) / (e^(2028 log x) − e^(2027 log x)) dx equals",
+       "o": [
+        "x²/2 + c",
+        "x + c",
+        "x³/3 + c",
+        "x/3 + c"
+       ],
+       "k": 2,
+       "steps": [
+        "e^(k log x) = xᵏ.",
+        "The fraction = x²⁰²⁷·x²(x − 1)/(x²⁰²⁷(x − 1)) = x².",
+        "∫x² dx = x³/3 + c."
+       ]
+      }
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
    "title": "Solve yourself",
    "goal": "cover the answers and solve",
    "min": 3,
@@ -250,7 +280,7 @@
      ]
     }
    ],
-   "n": 7
+   "n": 8
   },
   {
    "t": "step",
@@ -269,7 +299,7 @@
      ]
     }
    ],
-   "n": 8
+   "n": 9
   },
   {
    "t": "step",
@@ -288,7 +318,7 @@
     }
    ],
    "quick": 1,
-   "n": 9
+   "n": 10
   },
   {
    "t": "trap",

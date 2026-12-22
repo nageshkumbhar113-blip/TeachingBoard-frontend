@@ -231,6 +231,35 @@
   },
   {
    "t": "step",
+   "title": "Previous year questions",
+   "goal": "asked in the real paper — solved by us",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "pyqlist",
+     "items": [
+      {
+       "src": "MHT-CET 2025 (19 April, shift 1)",
+       "q": "Which has the lowest pKb (strongest base) in water?",
+       "o": [
+        "N-ethylethanamine",
+        "propan-2-amine",
+        "NH₃",
+        "benzenamine"
+       ],
+       "k": 0,
+       "steps": [
+        "Secondary alkylamines are the strongest bases here.",
+        "Aniline is the weakest (lone pair in resonance)."
+       ]
+      }
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
    "title": "Solve yourself",
    "goal": "cover the answers and solve",
    "min": 3,
@@ -246,7 +275,7 @@
      ]
     }
    ],
-   "n": 8
+   "n": 9
   },
   {
    "t": "step",
@@ -265,7 +294,7 @@
      ]
     }
    ],
-   "n": 9
+   "n": 10
   },
   {
    "t": "step",
@@ -284,7 +313,7 @@
     }
    ],
    "quick": 1,
-   "n": 10
+   "n": 11
   },
   {
    "t": "trap",

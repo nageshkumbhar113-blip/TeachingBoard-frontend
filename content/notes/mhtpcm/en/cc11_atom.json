@@ -246,6 +246,35 @@
   },
   {
    "t": "step",
+   "title": "Previous year questions",
+   "goal": "asked in the real paper — solved by us",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "pyqlist",
+     "items": [
+      {
+       "src": "MHT-CET 2025 (19 April, shift 1)",
+       "q": "The longest wavelength of the Lyman series of hydrogen is (R = 109677 cm⁻¹)",
+       "o": [
+        "1.331 × 10⁻⁵ cm",
+        "1.216 × 10⁻⁵ cm",
+        "1.445 × 10⁻⁵ cm",
+        "1.556 × 10⁻⁵ cm"
+       ],
+       "k": 1,
+       "steps": [
+        "Longest λ = smallest jump: n = 2 → 1.",
+        "1/λ = R(1 − 1/4) = 3R/4 ⇒ λ = 4/(3 × 109677) ≈ 1.216 × 10⁻⁵ cm."
+       ]
+      }
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
    "title": "Solve yourself",
    "goal": "cover the answers and solve",
    "min": 3,
@@ -261,7 +290,7 @@
      ]
     }
    ],
-   "n": 7
+   "n": 8
   },
   {
    "t": "step",
@@ -279,7 +308,7 @@
      ]
     }
    ],
-   "n": 8
+   "n": 9
   },
   {
    "t": "step",
@@ -298,7 +327,7 @@
     }
    ],
    "quick": 1,
-   "n": 9
+   "n": 10
   },
   {
    "t": "trap",

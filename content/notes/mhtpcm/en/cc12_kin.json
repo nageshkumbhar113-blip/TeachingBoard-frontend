@@ -268,6 +268,63 @@
   },
   {
    "t": "step",
+   "title": "Previous year questions",
+   "goal": "asked in the real paper — solved by us",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "pyqlist",
+     "items": [
+      {
+       "src": "MHT-CET 2025 (19 April, shift 1)",
+       "q": "For NO₂(g) + CO(g) → NO(g) + CO₂(g), NO forms at Y mol dm⁻³ s⁻¹. CO disappears at",
+       "o": [
+        "Y",
+        "2Y",
+        "Y/2",
+        "3Y/2"
+       ],
+       "k": 0,
+       "steps": [
+        "All coefficients are 1, so every species changes at the same rate."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (19 April, shift 1)",
+       "q": "In a first-order reaction the concentration falls from 20 to 8 mmol dm⁻³ in 40 min. k is",
+       "o": [
+        "0.011 min⁻¹",
+        "0.023 min⁻¹",
+        "0.032 min⁻¹",
+        "0.041 min⁻¹"
+       ],
+       "k": 1,
+       "steps": [
+        "k = (2.303/40) log₁₀(20/8).",
+        "= 0.0576 × 0.398 ≈ 0.023 min⁻¹."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (19 April, shift 1)",
+       "q": "If the initial concentration of a first-order reactant is doubled, its half-life",
+       "o": [
+        "doubles",
+        "falls to one-fourth",
+        "stays the same",
+        "halves"
+       ],
+       "k": 2,
+       "steps": [
+        "t½ = 0.693/k does not depend on concentration."
+       ]
+      }
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
    "title": "Solve yourself",
    "goal": "cover the answers and solve",
    "min": 3,
@@ -284,7 +341,7 @@
      ]
     }
    ],
-   "n": 8
+   "n": 9
   },
   {
    "t": "step",
@@ -303,7 +360,7 @@
      ]
     }
    ],
-   "n": 9
+   "n": 10
   },
   {
    "t": "step",
@@ -322,7 +379,7 @@
     }
    ],
    "quick": 1,
-   "n": 10
+   "n": 11
   },
   {
    "t": "trap",

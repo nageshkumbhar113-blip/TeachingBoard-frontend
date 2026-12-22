@@ -224,6 +224,35 @@
   },
   {
    "t": "step",
+   "title": "Previous year questions",
+   "goal": "asked in the real paper — solved by us",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "pyqlist",
+     "items": [
+      {
+       "src": "MHT-CET 2025 (19 April, shift 1)",
+       "q": "If 3 sin θ = 5 sin φ, then tan((θ + φ)/2) ÷ tan((θ − φ)/2) equals",
+       "o": [
+        "1",
+        "2",
+        "3",
+        "4"
+       ],
+       "k": 3,
+       "steps": [
+        "The ratio = (sin θ + sin φ)/(sin θ − sin φ) (componendo–dividendo with sum-to-product).",
+        "= (5 + 3)/(5 − 3) = 4."
+       ]
+      }
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
    "title": "Solve yourself",
    "goal": "cover the answers and solve",
    "min": 3,
@@ -239,7 +268,7 @@
      ]
     }
    ],
-   "n": 7
+   "n": 8
   },
   {
    "t": "step",
@@ -257,7 +286,7 @@
      ]
     }
    ],
-   "n": 8
+   "n": 9
   },
   {
    "t": "step",
@@ -276,7 +305,7 @@
     }
    ],
    "quick": 1,
-   "n": 9
+   "n": 10
   },
   {
    "t": "trap",

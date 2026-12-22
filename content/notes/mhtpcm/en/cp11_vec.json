@@ -216,6 +216,35 @@
   },
   {
    "t": "step",
+   "title": "Previous year questions",
+   "goal": "asked in the real paper — solved by us",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "pyqlist",
+     "items": [
+      {
+       "src": "MHT-CET 2025 (19 April, shift 1)",
+       "q": "F = (5î − 10ĵ) N acts at r = (4î − 3ĵ) m. The torque τ = r × F is",
+       "o": [
+        "î − 2ĵ",
+        "2î − ĵ",
+        "25k̂",
+        "−25k̂"
+       ],
+       "k": 3,
+       "steps": [
+        "τ = (xFy − yFx) k̂ = (4 × (−10) − (−3) × 5) k̂.",
+        "= (−40 + 15) k̂ = −25k̂ N m."
+       ]
+      }
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
    "title": "Solve yourself",
    "goal": "cover the answers and solve",
    "min": 3,
@@ -232,7 +261,7 @@
      ]
     }
    ],
-   "n": 7
+   "n": 8
   },
   {
    "t": "step",
@@ -250,7 +279,7 @@
      ]
     }
    ],
-   "n": 8
+   "n": 9
   },
   {
    "t": "step",
@@ -269,7 +298,7 @@
     }
    ],
    "quick": 1,
-   "n": 9
+   "n": 10
   },
   {
    "t": "trap",

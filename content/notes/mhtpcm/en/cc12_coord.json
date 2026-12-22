@@ -248,6 +248,34 @@
   },
   {
    "t": "step",
+   "title": "Previous year questions",
+   "goal": "asked in the real paper — solved by us",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "pyqlist",
+     "items": [
+      {
+       "src": "MHT-CET 2025 (19 April, shift 1)",
+       "q": "Which complex contains the ligand en?",
+       "o": [
+        "tetraamminecopper(II) ion",
+        "bis(ethylenediamine)dithiocyanatoplatinum(IV)",
+        "pentacarbonyliron(0)",
+        "tetracyanonickelate(II)"
+       ],
+       "k": 1,
+       "steps": [
+        "en = ethylenediamine; it appears in the name."
+       ]
+      }
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
    "title": "Solve yourself",
    "goal": "cover the answers and solve",
    "min": 3,
@@ -263,7 +291,7 @@
      ]
     }
    ],
-   "n": 9
+   "n": 10
   },
   {
    "t": "step",
@@ -282,7 +310,7 @@
      ]
     }
    ],
-   "n": 10
+   "n": 11
   },
   {
    "t": "step",
@@ -301,7 +329,7 @@
     }
    ],
    "quick": 1,
-   "n": 11
+   "n": 12
   },
   {
    "t": "trap",

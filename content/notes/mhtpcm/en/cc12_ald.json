@@ -236,6 +236,34 @@
   },
   {
    "t": "step",
+   "title": "Previous year questions",
+   "goal": "asked in the real paper — solved by us",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "pyqlist",
+     "items": [
+      {
+       "src": "MHT-CET 2025 (19 April, shift 1)",
+       "q": "A ketone gives a semicarbazone with reagent R. R is",
+       "o": [
+        "NH₂OH",
+        "NH₂NHCONH₂",
+        "NH₂NHC₆H₅",
+        "NH₂NH₂"
+       ],
+       "k": 1,
+       "steps": [
+        "Semicarbazide (NH₂NHCONH₂) condenses with C=O to form a semicarbazone."
+       ]
+      }
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
    "title": "Solve yourself",
    "goal": "cover the answers and solve",
    "min": 3,
@@ -251,7 +279,7 @@
      ]
     }
    ],
-   "n": 8
+   "n": 9
   },
   {
    "t": "step",
@@ -270,7 +298,7 @@
      ]
     }
    ],
-   "n": 9
+   "n": 10
   },
   {
    "t": "step",
@@ -289,7 +317,7 @@
     }
    ],
    "quick": 1,
-   "n": 10
+   "n": 11
   },
   {
    "t": "trap",

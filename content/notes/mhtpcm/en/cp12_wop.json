@@ -253,6 +253,35 @@
   },
   {
    "t": "step",
+   "title": "Previous year questions",
+   "goal": "asked in the real paper — solved by us",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "pyqlist",
+     "items": [
+      {
+       "src": "MHT-CET 2025 (19 April, shift 1)",
+       "q": "In single-slit (Fraunhofer) diffraction, light of wavelength λ falls on a slit of width d; the screen is at distance D. If the width of the central maximum is twice the slit width, D equals",
+       "o": [
+        "d²/λ",
+        "d²/2λ",
+        "d²/3λ",
+        "d²/4λ"
+       ],
+       "k": 0,
+       "steps": [
+        "Width of the central maximum = 2λD/d.",
+        "2λD/d = 2d ⇒ D = d²/λ."
+       ]
+      }
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
    "title": "Solve yourself",
    "goal": "cover the answers and solve",
    "min": 3,
@@ -269,7 +298,7 @@
      ]
     }
    ],
-   "n": 8
+   "n": 9
   },
   {
    "t": "step",
@@ -287,7 +316,7 @@
      ]
     }
    ],
-   "n": 9
+   "n": 10
   },
   {
    "t": "step",
@@ -310,7 +339,7 @@
     }
    ],
    "quick": 1,
-   "n": 10
+   "n": 11
   },
   {
    "t": "trap",

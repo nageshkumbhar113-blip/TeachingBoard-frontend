@@ -295,6 +295,50 @@
   },
   {
    "t": "step",
+   "title": "Previous year questions",
+   "goal": "asked in the real paper — solved by us",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "pyqlist",
+     "items": [
+      {
+       "src": "MHT-CET 2025 (19 April, shift 1)",
+       "q": "A liquid rises 2.4 cm in capillary P. Capillary Q has a diameter 80% of P. The rise in Q is",
+       "o": [
+        "2.4 cm",
+        "3.4 cm",
+        "3 cm",
+        "2.5 cm"
+       ],
+       "k": 2,
+       "steps": [
+        "h ∝ 1/r.",
+        "h(Q) = 2.4/0.8 = 3 cm."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (19 April, shift 1)",
+       "q": "n small drops merge into one big drop of radius R; the energy released is 3E, where E is the surface energy of the big drop. If r is the radius of a small drop, n equals",
+       "o": [
+        "2R²/r",
+        "4R²/r²",
+        "4R/r",
+        "4R/r²"
+       ],
+       "k": 1,
+       "steps": [
+        "Surface energy of the small drops = E + 3E = 4E.",
+        "n × 4πr²T = 4 × 4πR²T ⇒ n = 4R²/r²."
+       ]
+      }
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
    "title": "Solve yourself",
    "goal": "cover the answers and solve",
    "min": 3,
@@ -311,7 +355,7 @@
      ]
     }
    ],
-   "n": 9
+   "n": 10
   },
   {
    "t": "step",
@@ -330,7 +374,7 @@
      ]
     }
    ],
-   "n": 10
+   "n": 11
   },
   {
    "t": "step",
@@ -353,7 +397,7 @@
     }
    ],
    "quick": 1,
-   "n": 11
+   "n": 12
   },
   {
    "t": "trap",

@@ -270,6 +270,35 @@
   },
   {
    "t": "step",
+   "title": "Previous year questions",
+   "goal": "asked in the real paper — solved by us",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "pyqlist",
+     "items": [
+      {
+       "src": "MHT-CET 2025 (19 April, shift 1)",
+       "q": "A simple pendulum has period 3 s in a lift at rest. When the lift moves up with acceleration g/3, the period becomes",
+       "o": [
+        "3√3/2 s",
+        "2 s",
+        "3 s",
+        "2√3 s"
+       ],
+       "k": 0,
+       "steps": [
+        "Effective g′ = g + g/3 = 4g/3.",
+        "T′ = T √(g/g′) = 3 × √(3/4) = 3√3/2 ≈ 2.6 s."
+       ]
+      }
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
    "title": "Solve yourself",
    "goal": "cover the answers and solve",
    "min": 3,
@@ -286,7 +315,7 @@
      ]
     }
    ],
-   "n": 9
+   "n": 10
   },
   {
    "t": "step",
@@ -305,7 +334,7 @@
      ]
     }
    ],
-   "n": 10
+   "n": 11
   },
   {
    "t": "step",
@@ -328,7 +357,7 @@
     }
    ],
    "quick": 1,
-   "n": 11
+   "n": 12
   },
   {
    "t": "trap",

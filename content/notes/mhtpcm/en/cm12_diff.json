@@ -216,6 +216,35 @@
   },
   {
    "t": "step",
+   "title": "Previous year questions",
+   "goal": "asked in the real paper — solved by us",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "pyqlist",
+     "items": [
+      {
+       "src": "MHT-CET 2025 (19 April, shift 1)",
+       "q": "If y = axⁿ⁺¹ + bx⁻ⁿ, then x² d²y/dx² equals",
+       "o": [
+        "n(n − 1)y",
+        "(n − 1)y",
+        "n(n + 1)y",
+        "(n + 1)y"
+       ],
+       "k": 2,
+       "steps": [
+        "y″ = a(n + 1)n xⁿ⁻¹ + b n(n + 1) x⁻ⁿ⁻².",
+        "x²y″ = n(n + 1)(axⁿ⁺¹ + bx⁻ⁿ) = n(n + 1)y."
+       ]
+      }
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
    "title": "Solve yourself",
    "goal": "cover the answers and solve",
    "min": 3,
@@ -231,7 +260,7 @@
      ]
     }
    ],
-   "n": 7
+   "n": 8
   },
   {
    "t": "step",
@@ -249,7 +278,7 @@
      ]
     }
    ],
-   "n": 8
+   "n": 9
   },
   {
    "t": "step",
@@ -268,7 +297,7 @@
     }
    ],
    "quick": 1,
-   "n": 9
+   "n": 10
   },
   {
    "t": "trap",

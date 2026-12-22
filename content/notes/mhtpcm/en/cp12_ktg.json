@@ -306,6 +306,50 @@
   },
   {
    "t": "step",
+   "title": "Previous year questions",
+   "goal": "asked in the real paper — solved by us",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "pyqlist",
+     "items": [
+      {
+       "src": "MHT-CET 2025 (19 April, shift 1)",
+       "q": "A black sphere of radius R radiates power P at temperature T. If both the temperature and the radius are doubled, the power becomes",
+       "o": [
+        "4P",
+        "8P",
+        "16P",
+        "64P"
+       ],
+       "k": 3,
+       "steps": [
+        "P ∝ (surface area) × T⁴ ∝ R² T⁴.",
+        "P′ = P × 2² × 2⁴ = 64P."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (19 April, shift 1)",
+       "q": "For an ideal diatomic gas with Cp/Cv = 9/7, the value of R/Cv is nearly",
+       "o": [
+        "0.4",
+        "0.66",
+        "0.28",
+        "1.28"
+       ],
+       "k": 2,
+       "steps": [
+        "Cp − Cv = R ⇒ R/Cv = γ − 1.",
+        "= 9/7 − 1 = 2/7 ≈ 0.28."
+       ]
+      }
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
    "title": "Solve yourself",
    "goal": "cover the answers and solve",
    "min": 3,
@@ -322,7 +366,7 @@
      ]
     }
    ],
-   "n": 9
+   "n": 10
   },
   {
    "t": "step",
@@ -341,7 +385,7 @@
      ]
     }
    ],
-   "n": 10
+   "n": 11
   },
   {
    "t": "step",
@@ -364,7 +408,7 @@
     }
    ],
    "quick": 1,
-   "n": 11
+   "n": 12
   },
   {
    "t": "trap",

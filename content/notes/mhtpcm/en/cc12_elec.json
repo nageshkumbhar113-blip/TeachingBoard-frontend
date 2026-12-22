@@ -243,6 +243,49 @@
   },
   {
    "t": "step",
+   "title": "Previous year questions",
+   "goal": "asked in the real paper — solved by us",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "pyqlist",
+     "items": [
+      {
+       "src": "MHT-CET 2025 (19 April, shift 1)",
+       "q": "For Zn(s) + 2Ag⁺(aq) → Zn²⁺(aq) + 2Ag(s), the cell potential is 0.0592 V less than E° at 298 K when",
+       "o": [
+        "[Zn²⁺] = 1 M, [Ag⁺] = 0.1 M",
+        "[Zn²⁺] = 1 M, [Ag⁺] = 0.01 M",
+        "[Zn²⁺] = 0.1 M, [Ag⁺] = 1 M",
+        "[Zn²⁺] = 0.01 M, [Ag⁺] = 1 M"
+       ],
+       "k": 0,
+       "steps": [
+        "E = E° − (0.0592/2) log([Zn²⁺]/[Ag⁺]²).",
+        "A drop of 0.0592 V needs log Q = 2: 1/(0.1)² = 100."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (19 April, shift 1)",
+       "q": "The relation between conductivity κ, molar conductivity Λ and concentration C (mol L⁻¹) is",
+       "o": [
+        "κ = ΛC/1000",
+        "Λ = 100κ/C",
+        "Λ = κC/1000",
+        "κ = 1000ΛC"
+       ],
+       "k": 0,
+       "steps": [
+        "Λ = 1000κ/C ⇒ κ = ΛC/1000."
+       ]
+      }
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
    "title": "Solve yourself",
    "goal": "cover the answers and solve",
    "min": 3,
@@ -259,7 +302,7 @@
      ]
     }
    ],
-   "n": 8
+   "n": 9
   },
   {
    "t": "step",
@@ -277,7 +320,7 @@
      ]
     }
    ],
-   "n": 9
+   "n": 10
   },
   {
    "t": "step",
@@ -296,7 +339,7 @@
     }
    ],
    "quick": 1,
-   "n": 10
+   "n": 11
   },
   {
    "t": "trap",

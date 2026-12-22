@@ -226,6 +226,34 @@
   },
   {
    "t": "step",
+   "title": "Previous year questions",
+   "goal": "asked in the real paper — solved by us",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "pyqlist",
+     "items": [
+      {
+       "src": "MHT-CET 2025 (19 April, shift 1)",
+       "q": "Match: (i) dialysis (ii) peptisation (iii) emulsification (iv) electrophoresis with (a) cleansing action of soap (b) coagulation (c) preparing a colloid (d) purifying a colloid.",
+       "o": [
+        "i-d, ii-a, iii-c, iv-b",
+        "i-d, ii-c, iii-a, iv-b",
+        "i-c, ii-b, iii-d, iv-a",
+        "i-b, ii-c, iii-a, iv-d"
+       ],
+       "k": 1,
+       "steps": [
+        "Dialysis purifies; peptisation prepares; soap works by emulsifying; electrophoresis brings particles together (coagulation)."
+       ]
+      }
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
    "title": "Solve yourself",
    "goal": "cover the answers and solve",
    "min": 3,
@@ -241,7 +269,7 @@
      ]
     }
    ],
-   "n": 7
+   "n": 8
   },
   {
    "t": "step",
@@ -259,7 +287,7 @@
      ]
     }
    ],
-   "n": 8
+   "n": 9
   },
   {
    "t": "step",
@@ -278,7 +306,7 @@
     }
    ],
    "quick": 1,
-   "n": 9
+   "n": 10
   },
   {
    "t": "trap",

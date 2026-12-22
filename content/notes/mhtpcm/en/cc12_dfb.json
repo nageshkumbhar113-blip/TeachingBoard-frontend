@@ -248,6 +248,35 @@
   },
   {
    "t": "step",
+   "title": "Previous year questions",
+   "goal": "asked in the real paper — solved by us",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "pyqlist",
+     "items": [
+      {
+       "src": "MHT-CET 2025 (19 April, shift 1)",
+       "q": "Which ion has the lowest spin-only magnetic moment?",
+       "o": [
+        "V³⁺",
+        "Cr³⁺",
+        "Mn²⁺",
+        "Fe²⁺"
+       ],
+       "k": 0,
+       "steps": [
+        "Unpaired electrons: V³⁺ 2, Cr³⁺ 3, Mn²⁺ 5, Fe²⁺ 4.",
+        "Fewest unpaired ⇒ lowest μ: V³⁺."
+       ]
+      }
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
    "title": "Solve yourself",
    "goal": "cover the answers and solve",
    "min": 3,
@@ -263,7 +292,7 @@
      ]
     }
    ],
-   "n": 8
+   "n": 9
   },
   {
    "t": "step",
@@ -282,7 +311,7 @@
      ]
     }
    ],
-   "n": 9
+   "n": 10
   },
   {
    "t": "step",
@@ -301,7 +330,7 @@
     }
    ],
    "quick": 1,
-   "n": 10
+   "n": 11
   },
   {
    "t": "trap",

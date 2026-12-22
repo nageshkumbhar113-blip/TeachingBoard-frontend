@@ -211,6 +211,50 @@
   },
   {
    "t": "step",
+   "title": "Previous year questions",
+   "goal": "asked in the real paper — solved by us",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "pyqlist",
+     "items": [
+      {
+       "src": "MHT-CET 2025 (19 April, shift 1)",
+       "q": "The equation of the plane through A(7, 8, 6) parallel to the XY-plane is",
+       "o": [
+        "z = 7",
+        "z = 8",
+        "z = 6",
+        "z = 4"
+       ],
+       "k": 2,
+       "steps": [
+        "A plane parallel to the XY-plane is z = constant; it passes through z = 6."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (19 April, shift 1)",
+       "q": "The distance of (−3, 2, 3) from the line through (4, 6, −2) with direction ratios −1, 2, 3 is",
+       "o": [
+        "2√17",
+        "4√17",
+        "2√19",
+        "4√19"
+       ],
+       "k": 2,
+       "steps": [
+        "AP = (−7, −4, 5), |AP|² = 90.",
+        "Projection on the line = (7 − 8 + 15)/√14 = √14.",
+        "d² = 90 − 14 = 76 ⇒ d = 2√19."
+       ]
+      }
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
    "title": "Solve yourself",
    "goal": "cover the answers and solve",
    "min": 3,
@@ -226,7 +270,7 @@
      ]
     }
    ],
-   "n": 7
+   "n": 8
   },
   {
    "t": "step",
@@ -244,7 +288,7 @@
      ]
     }
    ],
-   "n": 8
+   "n": 9
   },
   {
    "t": "step",
@@ -263,7 +307,7 @@
     }
    ],
    "quick": 1,
-   "n": 9
+   "n": 10
   },
   {
    "t": "trap",

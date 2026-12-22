@@ -279,6 +279,51 @@
   },
   {
    "t": "step",
+   "title": "Previous year questions",
+   "goal": "asked in the real paper — solved by us",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "pyqlist",
+     "items": [
+      {
+       "src": "MHT-CET 2025 (19 April, shift 1)",
+       "q": "Two long parallel wires 5 cm apart carry 4 A and 3 A in opposite directions. Point P is equidistant from them and the lines from P to the wires are perpendicular. B at P is (μ₀ = 4π × 10⁻⁷ SI)",
+       "o": [
+        "4 × 10⁻⁵ T",
+        "2 × 10⁻⁵ T",
+        "√2 × 10⁻⁵ T",
+        "2√2 × 10⁻⁵ T"
+       ],
+       "k": 3,
+       "steps": [
+        "Each distance r = 5/√2 cm ≈ 0.0354 m.",
+        "B₁ = 2 × 10⁻⁷ × 4/r, B₂ = 2 × 10⁻⁷ × 3/r, and they are perpendicular.",
+        "B = (2 × 10⁻⁷/r) × √(16 + 9) = 2√2 × 10⁻⁵ T."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (19 April, shift 1)",
+       "q": "Two parallel wires carry equal currents I at distance d; the force on length L is F. If d is halved and both currents are doubled, the force becomes",
+       "o": [
+        "2F",
+        "F",
+        "8F",
+        "4F"
+       ],
+       "k": 2,
+       "steps": [
+        "F ∝ I₁I₂/d.",
+        "New F = F × (2 × 2)/(½) = 8F."
+       ]
+      }
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
    "title": "Solve yourself",
    "goal": "cover the answers and solve",
    "min": 3,
@@ -295,7 +340,7 @@
      ]
     }
    ],
-   "n": 8
+   "n": 9
   },
   {
    "t": "step",
@@ -313,7 +358,7 @@
      ]
     }
    ],
-   "n": 9
+   "n": 10
   },
   {
    "t": "step",
@@ -336,7 +381,7 @@
     }
    ],
    "quick": 1,
-   "n": 10
+   "n": 11
   },
   {
    "t": "trap",

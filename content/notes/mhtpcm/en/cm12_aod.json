@@ -220,6 +220,35 @@
   },
   {
    "t": "step",
+   "title": "Previous year questions",
+   "goal": "asked in the real paper — solved by us",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "pyqlist",
+     "items": [
+      {
+       "src": "MHT-CET 2025 (19 April, shift 1)",
+       "q": "The radius of a circular ripple grows at 2.1 cm/s. The area grows, when r = 10 cm, at (π = 22/7)",
+       "o": [
+        "66 cm²/s",
+        "122 cm²/s",
+        "132 cm²/s",
+        "110 cm²/s"
+       ],
+       "k": 2,
+       "steps": [
+        "dA/dt = 2πr dr/dt.",
+        "= 2 × 22/7 × 10 × 2.1 = 132 cm²/s."
+       ]
+      }
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
    "title": "Solve yourself",
    "goal": "cover the answers and solve",
    "min": 3,
@@ -235,7 +264,7 @@
      ]
     }
    ],
-   "n": 7
+   "n": 8
   },
   {
    "t": "step",
@@ -253,7 +282,7 @@
      ]
     }
    ],
-   "n": 8
+   "n": 9
   },
   {
    "t": "step",
@@ -272,7 +301,7 @@
     }
    ],
    "quick": 1,
-   "n": 9
+   "n": 10
   },
   {
    "t": "trap",

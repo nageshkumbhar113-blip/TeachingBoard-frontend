@@ -336,6 +336,35 @@
   },
   {
    "t": "step",
+   "title": "Previous year questions",
+   "goal": "asked in the real paper — solved by us",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "pyqlist",
+     "items": [
+      {
+       "src": "MHT-CET 2025 (19 April, shift 1)",
+       "q": "After a ceiling fan is switched off, its angular speed falls to one-third while it makes 24 rotations. How many more rotations does it make before stopping? (uniform deceleration)",
+       "o": [
+        "3",
+        "6",
+        "9",
+        "12"
+       ],
+       "k": 0,
+       "steps": [
+        "ω² = ω₀² − 2αθ: (ω₀/3)² = ω₀² − 2α(24) ⇒ 2α = ω₀²/27 per rotation.",
+        "Then 0 = ω₀²/9 − 2αθ′ ⇒ θ′ = (ω₀²/9)/(ω₀²/27) = 3."
+       ]
+      }
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
    "title": "Solve yourself",
    "goal": "cover the answers and solve",
    "min": 3,
@@ -352,7 +381,7 @@
      ]
     }
    ],
-   "n": 9
+   "n": 10
   },
   {
    "t": "step",
@@ -372,7 +401,7 @@
      ]
     }
    ],
-   "n": 10
+   "n": 11
   },
   {
    "t": "step",
@@ -395,7 +424,7 @@
     }
    ],
    "quick": 1,
-   "n": 11
+   "n": 12
   },
   {
    "t": "trap",

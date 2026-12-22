@@ -210,6 +210,77 @@
   },
   {
    "t": "step",
+   "title": "Previous year questions",
+   "goal": "asked in the real paper — solved by us",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "pyqlist",
+     "items": [
+      {
+       "src": "MHT-CET 2025 (19 April, shift 1)",
+       "q": "Which is a benzylic halide?",
+       "o": [
+        "bromophenylmethane",
+        "4-bromotoluene",
+        "1-bromo-2-phenylethane",
+        "bromobenzene"
+       ],
+       "k": 0,
+       "steps": [
+        "In a benzylic halide the halogen is on the carbon next to the ring: C₆H₅CH₂Br."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (19 April, shift 1)",
+       "q": "Chlorobenzene heated with conc. HNO₃ and conc. H₂SO₄ gives",
+       "o": [
+        "only 1-chloro-4-nitrobenzene",
+        "only 1-chloro-2-nitrobenzene",
+        "a mixture of 1-chloro-4-nitro- and 1-chloro-2-nitrobenzene",
+        "2,4,6-trinitrochlorobenzene"
+       ],
+       "k": 2,
+       "steps": [
+        "Cl directs to the ortho and para positions."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (19 April, shift 1)",
+       "q": "Alkyl halide + Mg (dry ether) → A; A + NH₃ → B. B is",
+       "o": [
+        "an alkylmagnesium halide",
+        "an alkylamine",
+        "a hydrocarbon (alkane)",
+        "an alkyl nitrile"
+       ],
+       "k": 2,
+       "steps": [
+        "A is the Grignard reagent RMgX.",
+        "NH₃ gives it a proton ⇒ R–H, an alkane."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (19 April, shift 1)",
+       "q": "Which alkene is formed most easily by dehydrohalogenation?",
+       "o": [
+        "R₂C=CH₂",
+        "RCH=CHR",
+        "R₂C=CHR",
+        "R₂C=CR₂"
+       ],
+       "k": 3,
+       "steps": [
+        "Saytzeff: the most substituted alkene is the most stable and forms most easily."
+       ]
+      }
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
    "title": "Solve yourself",
    "goal": "cover the answers and solve",
    "min": 3,
@@ -225,7 +296,7 @@
      ]
     }
    ],
-   "n": 7
+   "n": 8
   },
   {
    "t": "step",
@@ -244,7 +315,7 @@
      ]
     }
    ],
-   "n": 8
+   "n": 9
   },
   {
    "t": "step",
@@ -263,7 +334,7 @@
     }
    ],
    "quick": 1,
-   "n": 9
+   "n": 10
   },
   {
    "t": "trap",

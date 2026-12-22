@@ -252,6 +252,49 @@
   },
   {
    "t": "step",
+   "title": "Previous year questions",
+   "goal": "asked in the real paper — solved by us",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "pyqlist",
+     "items": [
+      {
+       "src": "MHT-CET 2025 (19 April, shift 1)",
+       "q": "A 0.02 m solution of an electrolyte AB (2 ions) shows ΔTf = 0.046 K (Kf = 1.86 K kg mol⁻¹). Its percent dissociation is",
+       "o": [
+        "12.3%",
+        "23.6%",
+        "35.0%",
+        "48.1%"
+       ],
+       "k": 1,
+       "steps": [
+        "i = ΔTf/(Kf m) = 0.046/(1.86 × 0.02) ≈ 1.236.",
+        "α = (i − 1)/(n − 1) = 0.236 ⇒ 23.6%."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (19 April, shift 1)",
+       "q": "Which mixture obeys Raoult's law (nearly ideal)?",
+       "o": [
+        "chloroform + acetone",
+        "carbon disulfide + acetone",
+        "benzene + toluene",
+        "ethanol + acetone"
+       ],
+       "k": 2,
+       "steps": [
+        "Benzene and toluene have very similar molecules and attractions."
+       ]
+      }
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
    "title": "Solve yourself",
    "goal": "cover the answers and solve",
    "min": 3,
@@ -268,7 +311,7 @@
      ]
     }
    ],
-   "n": 8
+   "n": 9
   },
   {
    "t": "step",
@@ -286,7 +329,7 @@
      ]
     }
    ],
-   "n": 9
+   "n": 10
   },
   {
    "t": "step",
@@ -305,7 +348,7 @@
     }
    ],
    "quick": 1,
-   "n": 10
+   "n": 11
   },
   {
    "t": "trap",
