@@ -46,13 +46,13 @@
     ['cc11_life', 'Chemistry in Everyday Life (Std XI)', 11, 1, ''],
   ];
   const MAT = [
-    ['cm12_logic', 'Mathematical Logic', 12, 3, ''], ['cm12_mat', 'Matrices', 12, 2.5, ''], ['cm12_trig', 'Trigonometric Functions', 12, 3, ''], ['cm12_pair', 'Pair of Straight Lines', 12, 2.5, ''],
-    ['cm12_vec', 'Vectors', 12, 3, ''], ['cm12_3d', 'Line and Plane', 12, 3, ''], ['cm12_lpp', 'Linear Programming', 12, 2, ''],
-    ['cm12_diff', 'Differentiation', 12, 3, ''], ['cm12_aod', 'Applications of Derivatives', 12, 3, ''], ['cm12_int', 'Indefinite Integration', 12, 3, ''], ['cm12_dint', 'Definite Integration', 12, 3, ''],
-    ['cm12_area', 'Application of Definite Integration', 12, 2, ''], ['cm12_de', 'Differential Equations', 12, 2.5, ''], ['cm12_pd', 'Probability Distributions', 12, 2, ''], ['cm12_bin', 'Binomial Distribution', 12, 2, ''],
-    ['cm11_trig2', 'Trigonometry II (Std XI)', 11, 1, ''], ['cm11_line', 'Straight Line (Std XI)', 11, 1, ''], ['cm11_circ', 'Circle (Std XI)', 11, 1, ''], ['cm11_prob', 'Probability (Std XI)', 11, 1, ''],
-    ['cm11_cplx', 'Complex Numbers (Std XI)', 11, 1, ''], ['cm11_pc', 'Permutations and Combinations (Std XI)', 11, 1, ''], ['cm11_fun', 'Functions (Std XI)', 11, 1, ''],
-    ['cm11_lim', 'Limits (Std XI)', 11, 1, ''], ['cm11_cont', 'Continuity (Std XI)', 11, 1, ''], ['cm11_conic', 'Conic Sections (Std XI)', 11, 1, ''],
+    ['cm12_logic', 'Mathematical Logic', 12, 3, 'cm_log_truth cm_log_neg cm_log_taut'], ['cm12_mat', 'Matrices', 12, 2.5, 'cm_mat_inv'], ['cm12_trig', 'Trigonometric Functions', 12, 3, 'cm_trig_pv cm_trig_gen'], ['cm12_pair', 'Pair of Straight Lines', 12, 2.5, 'cm_pair'],
+    ['cm12_vec', 'Vectors', 12, 3, 'cm_vec'], ['cm12_3d', 'Line and Plane', 12, 3, 'cm_3d'], ['cm12_lpp', 'Linear Programming', 12, 2, 'cm_lpp'],
+    ['cm12_diff', 'Differentiation', 12, 3, 'cm_diff'], ['cm12_aod', 'Applications of Derivatives', 12, 3, 'cm_aod'], ['cm12_int', 'Indefinite Integration', 12, 3, 'cm_int cm_int_sub'], ['cm12_dint', 'Definite Integration', 12, 3, 'cm_dint'],
+    ['cm12_area', 'Application of Definite Integration', 12, 2, 'cm_area'], ['cm12_de', 'Differential Equations', 12, 2.5, 'cm_de cm_de_sol'], ['cm12_pd', 'Probability Distributions', 12, 2, 'cm_pd cm_pd2'], ['cm12_bin', 'Binomial Distribution', 12, 2, 'cm_bin'],
+    ['cm11_trig2', 'Trigonometry II (Std XI)', 11, 1, 'cm_t11'], ['cm11_line', 'Straight Line (Std XI)', 11, 1, 'cm_l11'], ['cm11_circ', 'Circle (Std XI)', 11, 1, 'cm_c11'], ['cm11_prob', 'Probability (Std XI)', 11, 1, 'cm_p11'],
+    ['cm11_cplx', 'Complex Numbers (Std XI)', 11, 1, 'cm_cx'], ['cm11_pc', 'Permutations and Combinations (Std XI)', 11, 1, 'cm_pc'], ['cm11_fun', 'Functions (Std XI)', 11, 1, 'cm_fn'],
+    ['cm11_lim', 'Limits (Std XI)', 11, 1, 'cm_lim'], ['cm11_cont', 'Continuity (Std XI)', 11, 1, 'cm_cont'], ['cm11_conic', 'Conic Sections (Std XI)', 11, 1, 'cm_con'],
   ];
 
   for (const [k, { name, gen, w }] of Object.entries(K)) { S.T[k] = { name, gen: (R, L) => gen(R, L || 2) }; S.EN_TYPES && S.EN_TYPES.add(k); S.WEIGHT[k] = w; }
