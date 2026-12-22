@@ -239,7 +239,7 @@ function uploadSheet(j, chapters, n, asParts) {
   if (title.length > 100) title = `${kw} | ${lesName} | ${tail}${both12}`;
   if (title.length > 100) title = `${kw} | ${lesName} | ${E ? "Test" : "सराव टेस्ट"} ${j.no}${both12}`;
   const tags = [...new Set([`${kw} ${lesName}`, `${lesName} ${E ? "practice questions" : "सराव प्रश्न"}`, lesName, ...(j.subject ? [`${ex.short} ${j.subject}`] : []), kw, ...(ex.more || []), ...ex.tags, E ? "solved questions" : "प्रश्नोत्तरे", "NKs EduOrbit"])].map(t => String(t).replace(/[,<>"]/g, " ").replace(/\s+/g, " ").trim()).filter(t => t && t.length <= 60).reduce((a, t) => (a.reduce((n, x) => n + x.length + (/\s/.test(x) ? 3 : 1), 0) + t.length + 3 < 450 ? [...a, t] : a), []);   // YouTube: tags ≤ 500 (a tag with a space counts its quotes)
-  const hash = (String(j.exam).startsWith("tet") ? ["#TET2026", "#MahaTET", "#टीईटी"] : E ? ["#ScholarshipExam", "#" + String(ex.short).replace(/\s/g, "") + "Scholarship", "#Scholarship2027"] : ["#" + String(ex.short).replace(/\s/g, "") + "स्कॉलरशिप", "#स्कॉलरशिप2027", "#शिष्यवृत्तीपरीक्षा"]);
+  const hash = (String(j.exam).startsWith("tet") ? ["#TET2026", "#MahaTET", "#टीईटी"] : E ? ["#ScholarshipExam", "#" + String(ex.kwEn || ex.en).split(" ")[0] + "Scholarship", "#Scholarship2027"] : ["#" + String(ex.short).replace(/\s/g, "") + "स्कॉलरशिप", "#स्कॉलरशिप2027", "#शिष्यवृत्तीपरीक्षा"]);
   const lead = E ? `${kw} – ${subj}${lesName}: practice questions test ${j.no} (${j.level}) with full solutions. ${ex.en} practice paper questions, explained step by step.`
     : `${kw} – ${subj}${lesName}: सराव प्रश्न टेस्ट ${j.no} (${j.level}) उत्तरे व स्पष्टीकरणासह. ${both ? "MAHA TET पेपर 1 व पेपर 2 दोन्हीसाठी. " : ""}${ex.mr} सराव प्रश्नपत्रिका — प्रत्येक प्रश्न टप्प्याटप्प्याने.`;
   const desc = E ? [
@@ -479,6 +479,24 @@ async function nightLive(j, test = false, win = null) {
 // 📱 a YouTube Short of the live (owner 2026-12-23: "जो video live झाला त्याचा लगेच एक short, मग पुढचा video"):
 // one question of the same test, standing 1080×1920 — the question, 7 s, the answer, the easy way, the full video.
 // OBS records it (the page turns to ?short=1), then it goes up with the live's own public time. A failed Short never stops the lives.
+function shortMeta(j, sh, vid) {
+    // SEO for Shorts (owner 2026-12-23): the question itself leads the title (people search the question), then the
+    // exam words; 3 hashtags first in the description (YouTube shows them above the title); tags = exam + lesson + "प्रश्न"
+    const P = uploadSheet(j, [], 20, true), E = j.en;
+    const qline = String(sh.q || '').split('\n').map(x => x.trim()).filter(Boolean).pop() || '';
+    const qs = qline.replace(/^प्रश्न\s*[:：]\s*/, '').replace(/\s+/g, ' ').replace(/[<>]/g, '');
+    const tail = ` | ${P.kw} #shorts`, room = 100 - tail.length;
+    let title = qs && qs.length <= room ? qs + tail : `${P.lesName} ${E ? 'question' : 'प्रश्न'} – ${E ? 'can you solve it?' : 'सोडवता येतो का?'}${tail}`;
+    if (title.length > 100) title = `${P.lesName} ${E ? 'question' : 'प्रश्न'}${tail}`.slice(0, 100);
+    const tag3 = ['#shorts', P.hash[0], E ? '#PracticeQuestions' : '#सरावप्रश्न'];
+    const description = [tag3.join(' '), '', E ? `${P.kw} – ${P.lesName}: ${qs || 'one question'} — solve it in 7 seconds, then the answer and the easy way.` : `${P.kw} – ${P.lesName}: ${qs || 'एक प्रश्न'} — 7 सेकंदात सोडवा, मग उत्तर आणि सोपी पद्धत.`, '',
+      E ? `▶ The full test (${sh.n || 20} questions, solved): https://youtu.be/${vid}` : `▶ पूर्ण टेस्ट (${sh.n || 20} प्रश्न, स्पष्टीकरणासह): https://youtu.be/${vid}`,
+      E ? `📝 Take this test free: ${j.testLink}` : `📝 हीच टेस्ट मोफत: ${j.testLink}`, `💬 WhatsApp: ${j.wa}`, '', P.hash.slice(1).join(' ')].join('\n');
+    const stags = [`${P.kw} shorts`, `${P.lesName} ${E ? 'questions' : 'प्रश्न'}`, String(j.exam).startsWith('tet') ? (E ? 'TET questions' : 'TET प्रश्न') : E ? 'scholarship questions' : 'स्कॉलरशिप प्रश्न', 'shorts', ...P.tags]
+      .map(t => String(t).replace(/[,<>"]/g, ' ').replace(/\s+/g, ' ').trim()).filter((t, i, a) => t && t.length <= 60 && a.indexOf(t) === i)
+      .reduce((a, t) => (a.reduce((n, x) => n + x.length + (/\s/.test(x) ? 3 : 1), 0) + t.length + 3 < 450 ? [...a, t] : a), []);
+    return { title, description, stags };
+}
 async function makeShort(j, vid, publishAt, tdir) {
   const mp4 = path.join(tdir, j.base + ' short.mp4');
   try {
@@ -498,14 +516,12 @@ async function makeShort(j, vid, publishAt, tdir) {
     const out = (await obsRequest('StopRecord')).responseData?.outputPath;
     await until(() => { try { fs.renameSync(out, mp4); return true; } catch { return false; } }, 60000, 'move short');
     const sh = j.end; j.end = null;
-    const P = uploadSheet(j, [], 20, true), E = j.en, ask = E ? 'Can you solve it?' : 'हा प्रश्न सोडवा';
-    let title = `${P.kw} | ${P.lesName} | ${ask} #shorts`;
-    if (title.length > 100) title = `${P.lesName} | ${ask} #shorts`;
-    const description = [E ? `${P.kw} – ${P.lesName}: one question in 7 seconds, the answer and the easy way.` : `${P.kw} – ${P.lesName}: एक प्रश्न 7 सेकंदात, उत्तर आणि सोपी पद्धत.`, '',
-      E ? `▶ The full test (${sh.n || 20} questions, solved): https://youtu.be/${vid}` : `▶ पूर्ण टेस्ट (${sh.n || 20} प्रश्न, स्पष्टीकरणासह): https://youtu.be/${vid}`,
-      E ? `📝 Take this test free: ${j.testLink}` : `📝 हीच टेस्ट मोफत: ${j.testLink}`, `💬 WhatsApp: ${j.wa}`, '', ['#shorts', ...P.hash].join(' ')].join('\n');
-    const pub = !publishAt || Date.parse(publishAt) <= Date.now() + 60e3;
-    const svid = await YT.upload(mp4, { title, description, tags: P.tags, publishAt: pub ? null : publishAt, privacy: pub ? 'public' : 'private', lang: vlangOf(j) === 'en' ? 'en' : 'mr' });
+    const { title, description, stags } = shortMeta(j, sh, vid);
+    // Shorts go public 30 min apart (a row of Shorts at one minute is weak), never before their full video
+    const at = Math.max(publishAt ? Date.parse(publishAt) : Date.now(), (NS.shortAt || 0) + 30 * 60e3, Date.now() + 20 * 60e3);
+    NS.shortAt = at; publishAt = new Date(at).toISOString();
+    const pub = false;
+    const svid = await YT.upload(mp4, { title, description, tags: stags, publishAt: pub ? null : publishAt, privacy: pub ? 'public' : 'private', lang: vlangOf(j) === 'en' ? 'en' : 'mr' });
     (NS.shorts = NS.shorts || {})[j.code] = { vid: svid, of: vid, at: new Date().toISOString(), publishAt };
     if ((sh.captions || []).length) (NS.caps = NS.caps || []).push({ vid: svid, lang: vlangOf(j) === 'en' ? 'en' : 'mr', srt: srtOf(sh.captions, 1200, sh.ms), tries: 0 });
     saveNS(); log('short: up', j.code, svid, publishAt || 'public');
@@ -548,13 +564,34 @@ setInterval(() => sendVideos().catch(() => {}), 15 * 60e3);
 async function nightRestore() {
   try { await pageUrl(''); await obsRequest('SetProfileParameter', { parameterCategory: 'SimpleOutput', parameterName: 'VBitrate', parameterValue: '2500' }); await obsRequest('SetVideoSettings', { baseWidth: 1920, baseHeight: 1080, outputWidth: 1280, outputHeight: 720 }); } catch { /* OBS closed */ }
 }
+// 📱 Shorts of the lives made before Shorts existed (owner 2026-12-23: "ज्यांचे short झाले नाहीत त्यांचे आधी"): one per tick,
+// only outside the live windows (05–09, 14–15, 21–22), so the lives keep their time
+async function shortBacklog() {
+  const shorts = NS.shorts || {}, sf = NS.shortFails = NS.shortFails || {};
+  const code = Object.keys(NS.done).find(k => NS.done[k].ok && NS.done[k].vid && !shorts[k] && (sf[k] || 0) < 2);
+  if (!code) return false;
+  const course = code.replace(/-\d+-\d+$/, ''); let j = null;
+  try { const x = lessonsOf(course).find(l => recJob(l).code === code); if (x) j = recJob(x); } catch { /* */ }
+  if (!j) { sf[code] = 9; saveNS(); return true; }
+  NIGHT.busy = true; REC.cur = j;
+  try {
+    await obsUp();
+    if ((await obsRequest('GetStreamStatus')).responseData?.outputActive) return false;
+    const tdir = path.join(REC_DIR, '_live', fileSafe(path.basename(path.dirname(j.folder)))); fs.mkdirSync(tdir, { recursive: true });
+    log('short (old live):', code, NS.done[code].vid);
+    await makeShort(j, NS.done[code].vid, NS.done[code].publishAt, tdir);
+    if (!(NS.shorts || {})[code]) { sf[code] = (sf[code] || 0) + 1; saveNS(); }
+  } catch (e) { log('short backlog', e.message); sf[code] = (sf[code] || 0) + 1; saveNS(); }
+  finally { REC.cur = null; NIGHT.busy = false; }
+  return true;
+}
 async function nightTick() {
   if (NIGHT.busy || REC.busy) return;
   // safe restart for code updates (2026-12-23): put a file restart.flag here; the tool stops only between lives and START-LIVE.cmd starts it again
   if (fs.existsSync(path.join(__dirname, 'restart.flag'))) { try { fs.unlinkSync(path.join(__dirname, 'restart.flag')); } catch { /* */ } log('restart (flag) between lives'); process.exit(0); }
   if (Date.now() - (NIGHT.lastEnd || 0) < (+settings().restMin || 0) * 60e3) { NIGHT.msg = 'rest between lives'; return; }   // the PC rests a little after each live
   const ws = windows().filter(w => w.on), c = ws.find(w => windowLeft(w) >= w.liveMin);
-  if (!c) { if (NIGHT.active) { NIGHT.active = false; NIGHT.msg = 'window over'; await nightRestore(); } else NIGHT.msg = ws.length ? 'waiting: ' + ws.map(w => w.name + ' ' + w.start).join(', ') : 'off'; return; }
+  if (!c) { if (NIGHT.active) { NIGHT.active = false; NIGHT.msg = 'window over'; await nightRestore(); } else if (settings().shorts !== false && YT.ready() && await shortBacklog()) return; else NIGHT.msg = ws.length ? 'waiting: ' + ws.map(w => w.name + ' ' + w.start).join(', ') : 'off'; return; }
   let j; try { j = nightNext(c.courses); } catch (e) { NIGHT.msg = 'list error: ' + e.message; return; }
   if (!j) { NIGHT.msg = c.name + ': all tests done 🎉'; return; }
   NIGHT.active = true; await nightLive(j, false, c);

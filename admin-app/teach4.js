@@ -127,7 +127,12 @@
       trap: tx(en, '"तिसरी" मोजताना चढता की उतरता ते विसरणे.', 'Forgetting whether it is ascending or descending when counting "the third".'),
       tip: tx(en, 'क्रम लिहून त्यावर 1, 2, 3 असे क्रमांक टाका.', 'Write the order and number them 1, 2, 3.'),
     }),
-    digitCmp: (q, en) => ({
+    digitCmp: (q, en) => (/मूळ संख्या|prime/i.test(String(q.question || '')) ? {   // the prime-number questions of this kind (owner 2026-12-23: the digit trick was said for them)
+      idea: tx(en, 'मूळ संख्येला फक्त दोन विभाजक असतात: 1 आणि ती संख्या स्वतः. 1 ते 20 मधील मूळ संख्या: 2, 3, 5, 7, 11, 13, 17, 19.', 'A prime has only two factors: 1 and itself. The primes from 1 to 20: 2, 3, 5, 7, 11, 13, 17, 19.'),
+      easy: tx(en, '20 पर्यंतच्या 8 मूळ संख्या एकदा पाठ करा — सर्वांत लहान 2, सर्वांत मोठी 19; मग फक्त बेरीज किंवा फरक.', 'Learn the 8 primes up to 20 once — the smallest is 2, the biggest 19; then just add or subtract.'),
+      trap: tx(en, '1 ही मूळ संख्या नाही — सर्वांत लहान मूळ संख्या 2.', '1 is not a prime — the smallest prime is 2.'),
+      tip: tx(en, 'विषम म्हणजे मूळ नव्हे: 9 आणि 15 विषम आहेत, पण मूळ नाहीत.', 'Odd does not mean prime: 9 and 15 are odd but not prime.'),
+    } : {
       idea: tx(en, '1 ते 99 मध्ये प्रत्येक अंक (1–9) 20 वेळा येतो: 10 वेळा दशक स्थानी, 10 वेळा एकक स्थानी. 100 मध्ये 1 आणि दोन 0 वाढतात.', 'From 1 to 99 each digit (1–9) appears 20 times: 10 in the tens, 10 in the ones. 100 adds one 1 and two 0s.'),
       easy: tx(en, 'तुलना करताना 1 ते 99 सारखे सोडा; फरक फक्त 100 मुळे येतो.', 'In a comparison, 1 to 99 is equal for both; the difference comes only from 100.'),
       trap: tx(en, '1 ही मूळ संख्या नाही — सर्वांत लहान मूळ संख्या 2.', '1 is not a prime — the smallest prime is 2.'),

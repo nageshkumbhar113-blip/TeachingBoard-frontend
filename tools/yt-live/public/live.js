@@ -545,7 +545,7 @@
     const token = { id }; run = token; const T0 = Date.now(); window.__T0 = T0; window.__CAP = [];
     await shortPlay(q, token, qs.length);
     const captions = window.__CAP; window.__CAP = null;
-    await post('/api/rec/end', { captions, n: qs.length, ms: Date.now() - T0 + 1500 });
+    await post('/api/rec/end', { captions, n: qs.length, ms: Date.now() - T0 + 1500, q: String(q.question) });
   }
   async function recMain() {
     const id = P.get('rec'), post = (p, b) => fetch(p, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, ...b }) });
