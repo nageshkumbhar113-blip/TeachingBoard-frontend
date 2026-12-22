@@ -1,0 +1,302 @@
+{
+ "id": "cm12_int",
+ "lesson": "Indefinite Integration",
+ "title": "Indefinite Integration",
+ "sub": "standard integrals, substitution, by parts, partial fractions, special forms",
+ "read_min": 20,
+ "paper_q": "",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Standard integrals",
+     "form": "",
+     "keys": [
+      "cm_int"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Substitution and by parts",
+     "form": "",
+     "keys": [
+      "cm_int_sub"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Indefinite Integration",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Integration as the reverse of differentiation"
+      },
+      {
+       "h": "Standard formulas"
+      },
+      {
+       "h": "Substitution"
+      },
+      {
+       "h": "Integration by parts"
+      },
+      {
+       "h": "Partial fractions"
+      },
+      {
+       "h": "Special forms 1/(x² ± a²), 1/√(a² − x²)"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "∫xⁿ dx = xⁿ⁺¹/(n + 1) + c (n ≠ −1); ∫1/x dx = log|x| + c.",
+      "∫eˣ dx = eˣ + c; ∫sin x dx = −cos x + c; ∫cos x dx = sin x + c.",
+      "∫sec²x dx = tan x + c.",
+      "**By parts**: ∫u v dx = u∫v dx − ∫(u′∫v dx) dx (choose u by LIATE).",
+      "∫f′(x)/f(x) dx = log|f(x)| + c.",
+      "∫eˣ[f(x) + f′(x)] dx = eˣ f(x) + c."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Special forms",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Standard results",
+     "head": [
+      "Integrand",
+      "Result"
+     ],
+     "rows": [
+      [
+       "1/(x² + a²)",
+       "(1/a) tan⁻¹(x/a)"
+      ],
+      [
+       "1/(x² − a²)",
+       "(1/2a) log|(x − a)/(x + a)|"
+      ],
+      [
+       "1/(a² − x²)",
+       "(1/2a) log|(a + x)/(a − x)|"
+      ],
+      [
+       "1/√(a² − x²)",
+       "sin⁻¹(x/a)"
+      ],
+      [
+       "1/√(x² + a²)",
+       "log|x + √(x² + a²)|"
+      ]
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Formula sheet",
+   "goal": "every formula of the lesson with its symbols",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulas",
+     "head": [
+      "Quantity",
+      "Formula",
+      "Symbols / unit"
+     ],
+     "rows": [
+      [
+       "Power",
+       "∫xⁿdx = xⁿ⁺¹/(n + 1)",
+       ""
+      ],
+      [
+       "Log",
+       "∫f′/f dx = log|f|",
+       ""
+      ],
+      [
+       "By parts",
+       "∫uv = u∫v − ∫(u′∫v)",
+       ""
+      ],
+      [
+       "eˣ rule",
+       "∫eˣ(f + f′) = eˣf",
+       ""
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Direct formula",
+       "polynomial, trig, exponential",
+       "standard table"
+      ],
+      [
+       "Numerator = derivative of denominator",
+       "f′/f form",
+       "log"
+      ],
+      [
+       "Product of two kinds",
+       "x eˣ, x sin x",
+       "by parts"
+      ],
+      [
+       "Rational function",
+       "factorable denominator",
+       "partial fractions"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "∫ 2x/(x² + 1) dx?",
+       "log(x² + 1) + c."
+      ],
+      [
+       "∫ x eˣ dx?",
+       "eˣ(x − 1) + c."
+      ],
+      [
+       "∫ 1/(x² + 4) dx?",
+       "½ tan⁻¹(x/2) + c."
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4 questions — answers in brackets",
+     "items": [
+      "∫ cos 3x dx? [sin 3x /3 + c]",
+      "∫ eˣ(sin x + cos x) dx? [eˣ sin x + c]",
+      "∫ 1/√(9 − x²) dx? [sin⁻¹(x/3) + c]",
+      "∫ tan x dx? [log|sec x| + c]"
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Last look",
+     "items": [
+      "Reverse of differentiation; add c.",
+      "f′/f → log.",
+      "By parts with LIATE.",
+      "eˣ(f + f′) → eˣ f."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "LIATE",
+       "Log, Inverse trig, Algebraic, Trig, Exponential — choose u from the left."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 9
+  },
+  {
+   "t": "trap",
+   "title": "Traps — where students lose marks",
+   "items": [
+    "Forgetting + c.",
+    "Using n + 1 when n = −1."
+   ]
+  }
+ ]
+}

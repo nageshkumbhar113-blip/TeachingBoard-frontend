@@ -1,0 +1,264 @@
+{
+ "id": "cm12_bin",
+ "lesson": "Binomial Distribution",
+ "title": "Binomial Distribution",
+ "sub": "Bernoulli trials, binomial probability, mean and variance",
+ "read_min": 20,
+ "paper_q": "",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Binomial probabilities, mean and variance",
+     "form": "",
+     "keys": [
+      "cm_bin"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Binomial Distribution",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Bernoulli trial: success p, failure q = 1 − p"
+      },
+      {
+       "h": "Binomial distribution B(n, p)"
+      },
+      {
+       "h": "P(X = r) = ⁿCᵣ pʳ qⁿ⁻ʳ"
+      },
+      {
+       "h": "Mean np and variance npq"
+      },
+      {
+       "h": "At least / at most problems"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "n independent trials, each with the same p.",
+      "P(X = r) = ⁿCᵣ pʳ qⁿ⁻ʳ, r = 0, 1, …, n.",
+      "Mean = np; variance = npq; SD = √(npq).",
+      "Variance is always less than the mean (q < 1).",
+      "P(at least one) = 1 − qⁿ.",
+      "Symmetric when p = q = ½."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "\"At least\" questions",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "\"At least\" questions",
+     "items": [
+      "P(X ≥ 1) = 1 − P(X = 0) = 1 − qⁿ.",
+      "P(X ≤ 1) = qⁿ + n p qⁿ⁻¹.",
+      "From mean and variance: q = variance/mean, then p = 1 − q, n = mean/p."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Formula sheet",
+   "goal": "every formula of the lesson with its symbols",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulas",
+     "head": [
+      "Quantity",
+      "Formula",
+      "Symbols / unit"
+     ],
+     "rows": [
+      [
+       "Probability",
+       "P(X = r) = ⁿCᵣ pʳ qⁿ⁻ʳ",
+       ""
+      ],
+      [
+       "Mean",
+       "np",
+       ""
+      ],
+      [
+       "Variance",
+       "npq",
+       ""
+      ],
+      [
+       "At least one",
+       "1 − qⁿ",
+       ""
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Exact r successes",
+       "n, p, r given",
+       "ⁿCᵣ pʳ qⁿ⁻ʳ"
+      ],
+      [
+       "At least / at most",
+       "at least one",
+       "1 − qⁿ"
+      ],
+      [
+       "n and p from mean, variance",
+       "mean 4, variance 3",
+       "q = 3/4"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "A coin tossed 4 times. P(exactly 2 heads)?",
+       "⁴C₂/16 = 6/16 = 3/8."
+      ],
+      [
+       "Mean 4, variance 3. n, p?",
+       "q = ¾, p = ¼, n = 16."
+      ],
+      [
+       "P(at least one six in 2 throws)?",
+       "1 − 25/36 = 11/36."
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4 questions — answers in brackets",
+     "items": [
+      "Mean of B(10, 0.5)? [5]",
+      "Variance of B(10, 0.5)? [2.5]",
+      "Can variance exceed the mean? [no]",
+      "P(no head in 3 tosses)? [1/8]"
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Last look",
+     "items": [
+      "ⁿCᵣ pʳ qⁿ⁻ʳ.",
+      "Mean np, variance npq.",
+      "At least one = 1 − qⁿ."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "From mean and variance",
+       "q = variance ÷ mean."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 9
+  },
+  {
+   "t": "trap",
+   "title": "Traps — where students lose marks",
+   "items": [
+    "Using p in place of q in qⁿ⁻ʳ.",
+    "Taking variance = np."
+   ]
+  }
+ ]
+}

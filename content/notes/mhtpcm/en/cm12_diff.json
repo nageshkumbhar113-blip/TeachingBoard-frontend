@@ -1,0 +1,282 @@
+{
+ "id": "cm12_diff",
+ "lesson": "Differentiation",
+ "title": "Differentiation",
+ "sub": "chain rule, inverse functions, implicit, parametric, logarithmic differentiation, higher derivatives",
+ "read_min": 20,
+ "paper_q": "",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Derivatives by the rules",
+     "form": "",
+     "keys": [
+      "cm_diff"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Differentiation",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Standard derivatives"
+      },
+      {
+       "h": "Chain rule (composite functions)"
+      },
+      {
+       "h": "Derivatives of inverse trigonometric functions"
+      },
+      {
+       "h": "Implicit and parametric functions"
+      },
+      {
+       "h": "Logarithmic differentiation"
+      },
+      {
+       "h": "Second-order derivatives"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "d/dx (xⁿ) = n xⁿ⁻¹; d/dx (eˣ) = eˣ; d/dx (log x) = 1/x.",
+      "d/dx (sin x) = cos x; d/dx (cos x) = −sin x; d/dx (tan x) = sec²x.",
+      "d/dx (sin⁻¹x) = 1/√(1 − x²); d/dx (tan⁻¹x) = 1/(1 + x²).",
+      "**Chain rule**: dy/dx = dy/du × du/dx.",
+      "**Parametric**: dy/dx = (dy/dt)/(dx/dt).",
+      "**Logarithmic**: for y = uᵛ take log on both sides first."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Product and quotient",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Product and quotient",
+     "items": [
+      "(uv)′ = u′v + uv′.",
+      "(u/v)′ = (u′v − uv′)/v².",
+      "Implicit: differentiate every term, treat y as a function of x, then collect dy/dx."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Formula sheet",
+   "goal": "every formula of the lesson with its symbols",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulas",
+     "head": [
+      "Quantity",
+      "Formula",
+      "Symbols / unit"
+     ],
+     "rows": [
+      [
+       "Power",
+       "d(xⁿ)/dx = nxⁿ⁻¹",
+       ""
+      ],
+      [
+       "Exponential",
+       "d(aˣ)/dx = aˣ log a",
+       ""
+      ],
+      [
+       "Chain",
+       "dy/dx = (dy/du)(du/dx)",
+       ""
+      ],
+      [
+       "Parametric",
+       "dy/dx = (dy/dt)/(dx/dt)",
+       ""
+      ],
+      [
+       "Inverse sine",
+       "1/√(1 − x²)",
+       ""
+      ],
+      [
+       "Inverse tangent",
+       "1/(1 + x²)",
+       ""
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Composite function",
+       "sin(x²), e^(3x)",
+       "chain rule"
+      ],
+      [
+       "Parametric",
+       "x = f(t), y = g(t)",
+       "divide the t-derivatives"
+      ],
+      [
+       "Implicit",
+       "x² + y² = r²",
+       "differentiate both sides"
+      ],
+      [
+       "Variable power",
+       "xˣ",
+       "take log first"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "d/dx sin(x²)?",
+       "cos(x²) × 2x."
+      ],
+      [
+       "x = t², y = 2t. dy/dx?",
+       "2/(2t) = 1/t."
+      ],
+      [
+       "y = xˣ. dy/dx?",
+       "xˣ(1 + log x)."
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4 questions — answers in brackets",
+     "items": [
+      "d/dx (e^(2x))? [2e^(2x)]",
+      "d/dx (tan⁻¹ x)? [1/(1 + x²)]",
+      "d/dx (log sin x)? [cot x]",
+      "If x² + y² = 25, dy/dx? [−x/y]"
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Last look",
+     "items": [
+      "Chain: outer derivative × inner derivative.",
+      "Parametric: (dy/dt)/(dx/dt).",
+      "Variable power: logs first."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Check",
+       "differentiate the outer function first, then multiply by the inner one."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 9
+  },
+  {
+   "t": "trap",
+   "title": "Traps — where students lose marks",
+   "items": [
+    "Forgetting the inner derivative.",
+    "Writing d/dx (cos x) = sin x."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,270 @@
+{
+ "id": "cm12_area",
+ "lesson": "Application of Definite Integration",
+ "title": "Application of Definite Integration",
+ "sub": "area under a curve, area between curves, areas of standard shapes",
+ "read_min": 20,
+ "paper_q": "",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Area under curves and between curves",
+     "form": "",
+     "keys": [
+      "cm_area"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Application of Definite Integration",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Area between a curve and the x-axis"
+      },
+      {
+       "h": "Area between a curve and the y-axis"
+      },
+      {
+       "h": "Area between two curves"
+      },
+      {
+       "h": "Areas of a circle, ellipse, parabola regions"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "Area between y = f(x), the x-axis, x = a, x = b: ∫ₐᵇ |f(x)| dx.",
+      "Area with the y-axis: ∫ x dy.",
+      "Between two curves: ∫ (upper − lower) dx.",
+      "Area of the circle x² + y² = a²: πa².",
+      "Area of the ellipse x²/a² + y²/b² = 1: πab.",
+      "Area between y² = 4ax and its latus rectum: 8a²/3."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Upper minus lower",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 240 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"20\" y1=\"130\" x2=\"230\" y2=\"130\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"30\" y1=\"140\" x2=\"30\" y2=\"10\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><path d=\"M30 130 L190 30\" fill=\"none\" stroke=\"#2e86de\" stroke-width=\"2\"/><path d=\"M30 130 Q150 120 190 30\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2\"/><path d=\"M30 130 L190 30 Q150 120 30 130 Z\" fill=\"#fadbd8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"70\" y=\"70\" fill=\"#222\">y = x</text><text x=\"150\" y=\"115\" fill=\"#222\">y = x²</text></svg>",
+       "say": "Between two curves, integrate the upper one minus the lower one between their meeting points."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Upper minus lower",
+     "items": [
+      "Find the meeting points first: they are the limits.",
+      "Area below the x-axis is counted as positive (take the absolute value)."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Formula sheet",
+   "goal": "every formula of the lesson with its symbols",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulas",
+     "head": [
+      "Quantity",
+      "Formula",
+      "Symbols / unit"
+     ],
+     "rows": [
+      [
+       "Under a curve",
+       "∫ₐᵇ y dx",
+       ""
+      ],
+      [
+       "Between curves",
+       "∫(upper − lower)dx",
+       ""
+      ],
+      [
+       "Circle",
+       "πa²",
+       ""
+      ],
+      [
+       "Ellipse",
+       "πab",
+       ""
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Area under one curve",
+       "limits given",
+       "∫ y dx"
+      ],
+      [
+       "Area between two curves",
+       "two equations",
+       "meet points, then upper − lower"
+      ],
+      [
+       "Standard shapes",
+       "circle, ellipse",
+       "πa², πab"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "Area between y = x² and y = x?",
+       "∫₀¹ (x − x²) dx = 1/6."
+      ],
+      [
+       "Area of x²/9 + y²/4 = 1?",
+       "π × 3 × 2 = 6π."
+      ],
+      [
+       "Area under y = x from 0 to 2?",
+       "2."
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4 questions — answers in brackets",
+     "items": [
+      "Area of x² + y² = 16? [16π]",
+      "Area under y = sin x from 0 to π? [2]",
+      "Area under y = x³ from 0 to 1? [¼]",
+      "Limits for y = x and y = x²? [0 and 1]"
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Last look",
+     "items": [
+      "∫(upper − lower).",
+      "Circle πa²; ellipse πab.",
+      "Area is always positive."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Below the axis",
+       "take the absolute value of that part."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 9
+  },
+  {
+   "t": "trap",
+   "title": "Traps — where students lose marks",
+   "items": [
+    "Subtracting lower − upper.",
+    "Letting areas below the axis cancel."
+   ]
+  }
+ ]
+}

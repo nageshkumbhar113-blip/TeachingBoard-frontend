@@ -1,0 +1,272 @@
+{
+ "id": "cm12_dint",
+ "lesson": "Definite Integration",
+ "title": "Definite Integration",
+ "sub": "fundamental theorem, properties of definite integrals, even and odd functions",
+ "read_min": 20,
+ "paper_q": "",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Values and properties of definite integrals",
+     "form": "",
+     "keys": [
+      "cm_dint"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Definite Integration",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Definite integral as a limit of a sum"
+      },
+      {
+       "h": "Fundamental theorem of calculus"
+      },
+      {
+       "h": "Substitution with changed limits"
+      },
+      {
+       "h": "Properties: ∫ₐᵇ f(x)dx = ∫ₐᵇ f(a + b − x)dx"
+      },
+      {
+       "h": "Even and odd functions on [−a, a]"
+      },
+      {
+       "h": "Standard results"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "∫ₐᵇ f(x) dx = F(b) − F(a) where F′ = f.",
+      "Changing the variable changes the limits too.",
+      "∫₀ᵃ f(x) dx = ∫₀ᵃ f(a − x) dx.",
+      "Even f on [−a, a]: 2∫₀ᵃ f dx; odd f: 0.",
+      "Swapping limits changes the sign.",
+      "The interval can be split at any point c between a and b, and the two parts added."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "The king property",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "The king property",
+     "items": [
+      "Take I = ∫₀^(π/2) sin x/(sin x + cos x) dx. Its king form has cos x on top.",
+      "Adding the two forms: 2I = π/2, so I = π/4.",
+      "Odd functions (x³, sin x, x cos x) over a symmetric interval give 0 at once."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Formula sheet",
+   "goal": "every formula of the lesson with its symbols",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulas",
+     "head": [
+      "Quantity",
+      "Formula",
+      "Symbols / unit"
+     ],
+     "rows": [
+      [
+       "Fundamental theorem",
+       "∫ₐᵇ f dx = F(b) − F(a)",
+       ""
+      ],
+      [
+       "King",
+       "∫ₐᵇ f(x)dx = ∫ₐᵇ f(a + b − x)dx",
+       ""
+      ],
+      [
+       "Even",
+       "2∫₀ᵃ f dx",
+       ""
+      ],
+      [
+       "Odd",
+       "0",
+       ""
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Direct evaluation",
+       "simple integrand",
+       "F(b) − F(a)"
+      ],
+      [
+       "Symmetric interval",
+       "−a to a",
+       "even / odd"
+      ],
+      [
+       "King property",
+       "f(x) and f(a + b − x) add nicely",
+       "add the two forms"
+      ],
+      [
+       "Substitution",
+       "change of variable",
+       "change the limits"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "∫₀¹ x² dx?",
+       "1/3."
+      ],
+      [
+       "∫₋₁¹ x³ dx?",
+       "0 (odd)."
+      ],
+      [
+       "∫₀^(π/2) sin²x dx?",
+       "π/4."
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4 questions — answers in brackets",
+     "items": [
+      "∫₀^π sin x dx? [2]",
+      "∫₋₂² x² dx? [16/3]",
+      "∫₁^e (1/x) dx? [1]",
+      "∫ₐᵃ f dx? [0]"
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Last look",
+     "items": [
+      "F(b) − F(a).",
+      "Odd on symmetric interval → 0; even → double.",
+      "King property for f(x) + f(a + b − x)."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "sin² and cos² on [0, π/2]",
+       "each gives π/4."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 9
+  },
+  {
+   "t": "trap",
+   "title": "Traps — where students lose marks",
+   "items": [
+    "Forgetting to change limits after substitution.",
+    "Adding + c in a definite integral."
+   ]
+  }
+ ]
+}

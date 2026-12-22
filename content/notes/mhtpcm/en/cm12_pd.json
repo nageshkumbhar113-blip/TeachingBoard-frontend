@@ -1,0 +1,302 @@
+{
+ "id": "cm12_pd",
+ "lesson": "Probability Distributions",
+ "title": "Probability Distributions",
+ "sub": "random variables, probability mass function, expectation, variance, distribution function",
+ "read_min": 20,
+ "paper_q": "",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Mean and variance of a random variable",
+     "form": "",
+     "keys": [
+      "cm_pd",
+      "cm_pd2"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Probability Distributions",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Random variable: discrete and continuous"
+      },
+      {
+       "h": "Probability mass function; ΣP = 1"
+      },
+      {
+       "h": "Cumulative distribution function"
+      },
+      {
+       "h": "Expected value E(X)"
+      },
+      {
+       "h": "Variance and standard deviation"
+      },
+      {
+       "h": "Probability density function (continuous)"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**p.m.f.**: P(X = xᵢ) = pᵢ with every pᵢ ≥ 0 and Σpᵢ = 1.",
+      "**Mean** E(X) = Σ xᵢ pᵢ.",
+      "**Variance** Var(X) = Σ xᵢ² pᵢ − [E(X)]².",
+      "**c.d.f.** F(x) = P(X ≤ x).",
+      "Continuous: ∫ f(x) dx over the range = 1.",
+      "Standard deviation = √Var(X)."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "A table method",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "A table method",
+     "items": [
+      "Var = 1.5 − 1² = 0.5."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Example: X = number of heads in 2 tosses",
+     "head": [
+      "x",
+      "P(x)",
+      "x P(x)",
+      "x² P(x)"
+     ],
+     "rows": [
+      [
+       "0",
+       "¼",
+       "0",
+       "0"
+      ],
+      [
+       "1",
+       "½",
+       "½",
+       "½"
+      ],
+      [
+       "2",
+       "¼",
+       "½",
+       "1"
+      ],
+      [
+       "Total",
+       "1",
+       "E = 1",
+       "1.5"
+      ]
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Formula sheet",
+   "goal": "every formula of the lesson with its symbols",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulas",
+     "head": [
+      "Quantity",
+      "Formula",
+      "Symbols / unit"
+     ],
+     "rows": [
+      [
+       "Total probability",
+       "Σpᵢ = 1",
+       ""
+      ],
+      [
+       "Mean",
+       "E(X) = Σxp",
+       ""
+      ],
+      [
+       "Variance",
+       "Σx²p − (Σxp)²",
+       ""
+      ],
+      [
+       "Continuous",
+       "∫f(x)dx = 1",
+       ""
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Unknown k in a p.m.f.",
+       "probabilities with k",
+       "sum = 1"
+      ],
+      [
+       "Mean / variance",
+       "table given",
+       "table method"
+      ],
+      [
+       "c.d.f. value",
+       "P(X ≤ a)",
+       "add up to a"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "P(X) = k, 2k, 3k, 4k. k?",
+       "10k = 1 → k = 0.1."
+      ],
+      [
+       "Mean of the table above?",
+       "1."
+      ],
+      [
+       "Variance of the table above?",
+       "0.5."
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4 questions — answers in brackets",
+     "items": [
+      "Σ pᵢ equals? [1]",
+      "Mean of a fair die? [3.5]",
+      "f(x) = kx on [0, 2]: k? [½]",
+      "SD when Var = 4? [2]"
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Last look",
+     "items": [
+      "Σp = 1; E = Σxp.",
+      "Var = Σx²p − E².",
+      "Continuous: area = 1."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Variance",
+       "mean of squares minus square of the mean."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 9
+  },
+  {
+   "t": "trap",
+   "title": "Traps — where students lose marks",
+   "items": [
+    "Forgetting to subtract E² in the variance.",
+    "Probabilities that add to more than 1."
+   ]
+  }
+ ]
+}

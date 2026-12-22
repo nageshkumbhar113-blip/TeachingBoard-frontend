@@ -1,0 +1,275 @@
+{
+ "id": "cm12_de",
+ "lesson": "Differential Equations",
+ "title": "Differential Equations",
+ "sub": "order and degree, formation, variables separable, homogeneous, linear equations, applications",
+ "read_min": 20,
+ "paper_q": "",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Order and degree; formation",
+     "form": "",
+     "keys": [
+      "cm_de"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Solving: separable, homogeneous, linear",
+     "form": "",
+     "keys": [
+      "cm_de_sol"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Differential Equations",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Order and degree"
+      },
+      {
+       "h": "Formation by eliminating constants"
+      },
+      {
+       "h": "Variables separable"
+      },
+      {
+       "h": "Homogeneous equations (y = vx)"
+      },
+      {
+       "h": "Linear equations: integrating factor"
+      },
+      {
+       "h": "Applications: growth and decay"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**Order**: highest derivative present.",
+      "**Degree**: power of the highest derivative (after removing radicals and fractions).",
+      "An equation with n arbitrary constants gives a DE of order n.",
+      "Separable: dy/dx = f(x)g(y) → ∫dy/g(y) = ∫f(x)dx.",
+      "Linear: dy/dx + Py = Q → IF = e^(∫P dx), y·IF = ∫Q·IF dx + c.",
+      "Growth / decay: dN/dt = kN → N = N₀ e^(kt)."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Choose the method",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Choose the method",
+     "items": [
+      "Can you split x and y? → separable.",
+      "Every term the same degree in x and y? → homogeneous (put y = vx).",
+      "Of the form dy/dx + Py = Q? → linear (integrating factor)."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Formula sheet",
+   "goal": "every formula of the lesson with its symbols",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulas",
+     "head": [
+      "Quantity",
+      "Formula",
+      "Symbols / unit"
+     ],
+     "rows": [
+      [
+       "Integrating factor",
+       "IF = e^(∫P dx)",
+       ""
+      ],
+      [
+       "Linear solution",
+       "y·IF = ∫Q·IF dx + c",
+       ""
+      ],
+      [
+       "Growth / decay",
+       "N = N₀e^(kt)",
+       ""
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Order and degree",
+       "DE given",
+       "highest derivative and its power"
+      ],
+      [
+       "Formation",
+       "family of curves",
+       "differentiate, eliminate constants"
+      ],
+      [
+       "Solve",
+       "separable / homogeneous / linear",
+       "choose the method"
+      ],
+      [
+       "Population / cooling",
+       "rate ∝ amount",
+       "N₀e^(kt)"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "Order and degree of (y″)² + y′ = 0?",
+       "order 2, degree 2."
+      ],
+      [
+       "dy/dx = y. Solution?",
+       "y = ce^x."
+      ],
+      [
+       "IF of dy/dx + y/x = x?",
+       "e^(log x) = x."
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4 questions — answers in brackets",
+     "items": [
+      "Order of y‴ + y = 0? [3]",
+      "Degree of √(1 + y′) = y″? [2]",
+      "Solve dy/dx = x? [y = x²/2 + c]",
+      "IF of dy/dx + 2y = e^x? [e^(2x)]"
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Last look",
+     "items": [
+      "Order = highest derivative; degree = its power.",
+      "Separable, homogeneous (y = vx), linear (IF).",
+      "N = N₀e^(kt)."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "IF",
+       "e^(∫P dx) — P is the coefficient of y."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 9
+  },
+  {
+   "t": "trap",
+   "title": "Traps — where students lose marks",
+   "items": [
+    "Finding degree before removing radicals.",
+    "Forgetting + c."
+   ]
+  }
+ ]
+}
