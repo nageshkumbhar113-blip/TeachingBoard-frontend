@@ -505,6 +505,8 @@ async function nightRestore() {
 }
 async function nightTick() {
   if (NIGHT.busy || REC.busy) return;
+  // safe restart for code updates (2026-12-23): put a file restart.flag here; the tool stops only between lives and START-LIVE.cmd starts it again
+  if (fs.existsSync(path.join(__dirname, 'restart.flag'))) { try { fs.unlinkSync(path.join(__dirname, 'restart.flag')); } catch { /* */ } log('restart (flag) between lives'); process.exit(0); }
   if (Date.now() - (NIGHT.lastEnd || 0) < (+settings().restMin || 0) * 60e3) { NIGHT.msg = 'rest between lives'; return; }   // the PC rests a little after each live
   const ws = windows().filter(w => w.on), c = ws.find(w => windowLeft(w) >= w.liveMin);
   if (!c) { if (NIGHT.active) { NIGHT.active = false; NIGHT.msg = 'window over'; await nightRestore(); } else NIGHT.msg = ws.length ? 'waiting: ' + ws.map(w => w.name + ' ' + w.start).join(', ') : 'off'; return; }
