@@ -1,0 +1,38 @@
+{
+ "kind": "n8q_cube3",
+ "items": [
+  {
+   "title": "तीन रंगांनी रंगवलेला घन",
+   "goal": "n × n × n घन: 3 पृष्ठे = 8, 2 पृष्ठे = 12(n−2), 1 पृष्ठ = 6(n−2)², 0 = (n−2)³",
+   "demo": {
+    "title": "रंगलेले लहान घन",
+    "q": "4 × 4 × 4 घन सर्व बाजूंनी रंगवून 1 × 1 × 1 चे घन केले. फक्त दोन पृष्ठे रंगलेले घन किती?",
+    "opts": {
+     "A": "8",
+     "B": "24",
+     "C": "12",
+     "D": "36"
+    },
+    "steps": [
+     {
+      "h": "पायरी 1: कडा",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 260\" width=\"300\" height=\"260\"><polygon points=\"150,20 173,33 150,46 127,33\" fill=\"#fde047\" stroke=\"currentColor\" stroke-width=\"1\"/><polygon points=\"127,33 150,46 127,59 105,46\" fill=\"#fde047\" stroke=\"currentColor\" stroke-width=\"1\"/><polygon points=\"105,46 127,59 105,72 82,59\" fill=\"#fde047\" stroke=\"currentColor\" stroke-width=\"1\"/><polygon points=\"82,59 105,72 82,85 60,72\" fill=\"#fde047\" stroke=\"currentColor\" stroke-width=\"1\"/><polygon points=\"173,33 195,46 173,59 150,46\" fill=\"#fde047\" stroke=\"currentColor\" stroke-width=\"1\"/><polygon points=\"150,46 173,59 150,72 127,59\" fill=\"#fde047\" stroke=\"currentColor\" stroke-width=\"1\"/><polygon points=\"127,59 150,72 127,85 105,72\" fill=\"#fde047\" stroke=\"currentColor\" stroke-width=\"1\"/><polygon points=\"105,72 127,85 105,98 82,85\" fill=\"#fde047\" stroke=\"currentColor\" stroke-width=\"1\"/><polygon points=\"195,46 218,59 195,72 173,59\" fill=\"#fde047\" stroke=\"currentColor\" stroke-width=\"1\"/><polygon points=\"173,59 195,72 173,85 150,72\" fill=\"#fde047\" stroke=\"currentColor\" stroke-width=\"1\"/><polygon points=\"150,72 173,85 150,98 127,85\" fill=\"#fde047\" stroke=\"currentColor\" stroke-width=\"1\"/><polygon points=\"127,85 150,98 127,111 105,98\" fill=\"#fde047\" stroke=\"currentColor\" stroke-width=\"1\"/><polygon points=\"218,59 240,72 218,85 195,72\" fill=\"#fde047\" stroke=\"currentColor\" stroke-width=\"1\"/><polygon points=\"195,72 218,85 195,98 173,85\" fill=\"#fde047\" stroke=\"currentColor\" stroke-width=\"1\"/><polygon points=\"173,85 195,98 173,111 150,98\" fill=\"#fde047\" stroke=\"currentColor\" stroke-width=\"1\"/><polygon points=\"150,98 173,111 150,124 127,111\" fill=\"#fde047\" stroke=\"currentColor\" stroke-width=\"1\"/><polygon points=\"60,72 82,85 82,111 60,98\" fill=\"#fca5a5\" stroke=\"currentColor\" stroke-width=\"1\"/><polygon points=\"60,98 82,111 82,137 60,124\" fill=\"#fca5a5\" stroke=\"currentColor\" stroke-width=\"1\"/><polygon points=\"60,124 82,137 82,163 60,150\" fill=\"#fca5a5\" stroke=\"currentColor\" stroke-width=\"1\"/><polygon points=\"60,150 82,163 82,189 60,176\" fill=\"#fca5a5\" stroke=\"currentColor\" stroke-width=\"1\"/><polygon points=\"82,85 105,98 105,124 82,111\" fill=\"#fca5a5\" stroke=\"currentColor\" stroke-width=\"1\"/><polygon points=\"82,111 105,124 105,150 82,137\" fill=\"#fca5a5\" stroke=\"currentColor\" stroke-width=\"1\"/><polygon points=\"82,137 105,150 105,176 82,163\" fill=\"#fca5a5\" stroke=\"currentColor\" stroke-width=\"1\"/><polygon points=\"82,163 105,176 105,202 82,189\" fill=\"#fca5a5\" stroke=\"currentColor\" stroke-width=\"1\"/><polygon points=\"105,98 127,111 127,137 105,124\" fill=\"#fca5a5\" stroke=\"currentColor\" stroke-width=\"1\"/><polygon points=\"105,124 127,137 127,163 105,150\" fill=\"#fca5a5\" stroke=\"currentColor\" stroke-width=\"1\"/><polygon points=\"105,150 127,163 127,189 105,176\" fill=\"#fca5a5\" stroke=\"currentColor\" stroke-width=\"1\"/><polygon points=\"105,176 127,189 127,215 105,202\" fill=\"#fca5a5\" stroke=\"currentColor\" stroke-width=\"1\"/><polygon points=\"127,111 150,124 150,150 127,137\" fill=\"#fca5a5\" stroke=\"currentColor\" stroke-width=\"1\"/><polygon points=\"127,137 150,150 150,176 127,163\" fill=\"#fca5a5\" stroke=\"currentColor\" stroke-width=\"1\"/><polygon points=\"127,163 150,176 150,202 127,189\" fill=\"#fca5a5\" stroke=\"currentColor\" stroke-width=\"1\"/><polygon points=\"127,189 150,202 150,228 127,215\" fill=\"#fca5a5\" stroke=\"currentColor\" stroke-width=\"1\"/><polygon points=\"240,72 218,85 218,111 240,98\" fill=\"#93c5fd\" stroke=\"currentColor\" stroke-width=\"1\"/><polygon points=\"240,98 218,111 218,137 240,124\" fill=\"#93c5fd\" stroke=\"currentColor\" stroke-width=\"1\"/><polygon points=\"240,124 218,137 218,163 240,150\" fill=\"#93c5fd\" stroke=\"currentColor\" stroke-width=\"1\"/><polygon points=\"240,150 218,163 218,189 240,176\" fill=\"#93c5fd\" stroke=\"currentColor\" stroke-width=\"1\"/><polygon points=\"218,85 195,98 195,124 218,111\" fill=\"#93c5fd\" stroke=\"currentColor\" stroke-width=\"1\"/><polygon points=\"218,111 195,124 195,150 218,137\" fill=\"#93c5fd\" stroke=\"currentColor\" stroke-width=\"1\"/><polygon points=\"218,137 195,150 195,176 218,163\" fill=\"#93c5fd\" stroke=\"currentColor\" stroke-width=\"1\"/><polygon points=\"218,163 195,176 195,202 218,189\" fill=\"#93c5fd\" stroke=\"currentColor\" stroke-width=\"1\"/><polygon points=\"195,98 173,111 173,137 195,124\" fill=\"#93c5fd\" stroke=\"currentColor\" stroke-width=\"1\"/><polygon points=\"195,124 173,137 173,163 195,150\" fill=\"#93c5fd\" stroke=\"currentColor\" stroke-width=\"1\"/><polygon points=\"195,150 173,163 173,189 195,176\" fill=\"#93c5fd\" stroke=\"currentColor\" stroke-width=\"1\"/><polygon points=\"195,176 173,189 173,215 195,202\" fill=\"#93c5fd\" stroke=\"currentColor\" stroke-width=\"1\"/><polygon points=\"173,111 150,124 150,150 173,137\" fill=\"#93c5fd\" stroke=\"currentColor\" stroke-width=\"1\"/><polygon points=\"173,137 150,150 150,176 173,163\" fill=\"#93c5fd\" stroke=\"currentColor\" stroke-width=\"1\"/><polygon points=\"173,163 150,176 150,202 173,189\" fill=\"#93c5fd\" stroke=\"currentColor\" stroke-width=\"1\"/><polygon points=\"173,189 150,202 150,228 173,215\" fill=\"#93c5fd\" stroke=\"currentColor\" stroke-width=\"1\"/></svg>",
+      "board": [
+       "दोन पृष्ठे रंगलेले घन कडांवर (कोपरे सोडून)",
+       "एका कडेवर 4 − 2 = 2"
+      ]
+     },
+     {
+      "h": "पायरी 2: 12 कडा",
+      "board": [
+       "12 × 2 = 24"
+      ]
+     }
+    ],
+    "answer": "म्हणून बरोबर उत्तर B, 24.",
+    "trap": "8 हे कोपरे, त्यांना तीन पृष्ठे रंगतात.",
+    "tip": "समोरासमोरची पृष्ठे एकाच रंगाची असतील तर कोणत्याही लहान घनाची दोन रंगीत पृष्ठे समान रंगाची नसतात."
+   }
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "kind": "n8q_hex",
+ "items": [
+  {
+   "title": "षट्कोनी टेबलाभोवती बैठक",
+   "goal": "आधी पक्की माहिती ठेवा, मग उरलेले भरा",
+   "demo": {
+    "title": "समोर कोण",
+    "q": "A, B, C, D, E, F षट्कोनी टेबलाभोवती केंद्राकडे तोंड करून बसले. A च्या उजवीकडे B, B च्या उजवीकडे C, D हा A च्या समोर, E हा D च्या उजवीकडे. F च्या समोर कोण?",
+    "opts": {
+     "A": "B",
+     "B": "C",
+     "C": "E",
+     "D": "D"
+    },
+    "steps": [
+     {
+      "h": "पायरी 1: A, B, C",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 215\" width=\"300\" height=\"215\"><polygon points=\"150,20 76,62 76,147 150,190 224,148 224,63\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><circle cx=\"150\" cy=\"20\" r=\"5\" fill=\"#1c7ed6\"/><text x=\"150\" y=\"10\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"13\">A</text><circle cx=\"76\" cy=\"62\" r=\"5\" fill=\"#1c7ed6\"/><text x=\"76\" y=\"52\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"13\">B</text><circle cx=\"76\" cy=\"147\" r=\"5\" fill=\"#1c7ed6\"/><text x=\"76\" y=\"169\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"13\">C</text><circle cx=\"150\" cy=\"190\" r=\"5\" fill=\"#1c7ed6\"/><text x=\"150\" y=\"212\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"13\">D</text><circle cx=\"224\" cy=\"148\" r=\"5\" fill=\"#1c7ed6\"/><text x=\"224\" y=\"170\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"13\">E</text><circle cx=\"224\" cy=\"63\" r=\"5\" fill=\"#1c7ed6\"/><text x=\"224\" y=\"53\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"13\">F</text><text x=\"150\" y=\"110\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"12\">टेबल</text></svg>",
+      "board": [
+       "केंद्राकडे तोंड: उजवा म्हणजे घड्याळाच्या उलट दिशेने पुढचा",
+       "A नंतर B, C, D (A च्या समोर), E, F"
+      ]
+     },
+     {
+      "h": "पायरी 2: समोरासमोर",
+      "board": [
+       "षट्कोनात 3 जागा पुढे = समोर",
+       "F पासून 3 पुढे: A, B, C → C"
+      ]
+     }
+    ],
+    "answer": "म्हणून बरोबर उत्तर B, C.",
+    "trap": "केंद्राकडे तोंड असताना उजवी-डावी उलटी वाटते; आकृती काढूनच ठरवा."
+   }
+  }
+ ]
+}

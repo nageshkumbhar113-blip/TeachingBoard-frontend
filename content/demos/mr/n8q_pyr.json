@@ -1,0 +1,37 @@
+{
+ "kind": "n8q_pyr",
+ "items": [
+  {
+   "title": "अंक मनोरा",
+   "goal": "आकृतीतील आकार जसाच्या तसा दुसरीकडे हलवा",
+   "demo": {
+    "title": "तोच आकार",
+    "q": "मनोऱ्यात 9 वर; दुसऱ्या ओळीत 8 7; तिसऱ्या 6 5 4; चौथ्या 3 2 1 0. 87 : 65 असेल तर 65 : ?",
+    "opts": {
+     "A": "32",
+     "B": "21",
+     "C": "54",
+     "D": "43"
+    },
+    "steps": [
+     {
+      "h": "पायरी 1: आकार ओळखा",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 130\" width=\"300\" height=\"130\"><text x=\"150\" y=\"24\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" >9</text><text x=\"128\" y=\"54\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" fill=\"#e8590c\" font-weight=\"700\">8</text><text x=\"172\" y=\"54\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" fill=\"#e8590c\" font-weight=\"700\">7</text><text x=\"106\" y=\"84\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" fill=\"#e8590c\" font-weight=\"700\">6</text><text x=\"150\" y=\"84\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" fill=\"#e8590c\" font-weight=\"700\">5</text><text x=\"194\" y=\"84\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" >4</text><text x=\"84\" y=\"114\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" >3</text><text x=\"128\" y=\"114\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" >2</text><text x=\"172\" y=\"114\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" >1</text><text x=\"216\" y=\"114\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" >0</text></svg>",
+      "board": [
+       "87 ही दुसरी ओळ, 65 ही खालच्या ओळीची पहिली दोन",
+       "म्हणजे एक ओळ खाली, डावीकडून"
+      ]
+     },
+     {
+      "h": "पायरी 2: पुन्हा तसेच",
+      "board": [
+       "65 पासून एक ओळ खाली, डावीकडून दोन: 3 2"
+      ]
+     }
+    ],
+    "answer": "म्हणून बरोबर उत्तर A, 32.",
+    "trap": "54 हे त्याच ओळीत पुढे जाणे; आकार एक ओळ खाली जातो."
+   }
+  }
+ ]
+}
