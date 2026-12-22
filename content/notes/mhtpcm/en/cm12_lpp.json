@@ -198,6 +198,52 @@
   },
   {
    "t": "step",
+   "title": "Previous year questions",
+   "goal": "asked in the real paper — solved by us",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "pyqlist",
+     "items": [
+      {
+       "src": "MHT-CET 2025 (21 April, shift 2)",
+       "q": "Minimise z = x + y subject to x + y ≥ 2, x + 2y ≤ 8, y ≤ 3, x ≥ 0, y ≥ 0. The set of optimal points",
+       "o": [
+        "is only (0, 3)",
+        "is only (8, 0)",
+        "has infinitely many points",
+        "is only (2, 3)"
+       ],
+       "k": 2,
+       "steps": [
+        "Corner points: (2, 0), (8, 0), (2, 3), (0, 3), (0, 2).",
+        "z = 2, 8, 5, 3, 2 — the least value 2 comes at two corners, (2, 0) and (0, 2).",
+        "Both lie on the edge x + y = 2, which is parallel to z = x + y ⇒ every point of that edge is optimal."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (22 April, shift 1)",
+       "q": "For z = 7x − 8y with x + y ≤ 20, y ≥ 5, x ≥ 0, (greatest z) − (least z) = 5k + 200. Then k is",
+       "o": [
+        "3",
+        "4",
+        "5",
+        "6"
+       ],
+       "k": 2,
+       "steps": [
+        "Corner points: (0, 5), (15, 5), (0, 20).",
+        "z = −40, 65, −160 ⇒ greatest 65, least −160.",
+        "65 − (−160) = 225 = 5k + 200 ⇒ k = 5."
+       ]
+      }
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
    "title": "Solve yourself",
    "goal": "cover the answers and solve",
    "min": 3,
@@ -213,7 +259,7 @@
      ]
     }
    ],
-   "n": 7
+   "n": 8
   },
   {
    "t": "step",
@@ -231,7 +277,7 @@
      ]
     }
    ],
-   "n": 8
+   "n": 9
   },
   {
    "t": "step",
@@ -250,7 +296,7 @@
     }
    ],
    "quick": 1,
-   "n": 9
+   "n": 10
   },
   {
    "t": "trap",

@@ -213,6 +213,36 @@
   },
   {
    "t": "step",
+   "title": "Previous year questions",
+   "goal": "asked in the real paper — solved by us",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "pyqlist",
+     "items": [
+      {
+       "src": "MHT-CET 2025 (22 April, shift 1)",
+       "q": "Which carbocation is the most stable, so that its iodide reacts fastest by SN1: from n-butyl, sec-butyl, isobutyl or tert-butyl iodide?",
+       "o": [
+        "n-butyl iodide",
+        "sec-butyl iodide",
+        "isobutyl iodide",
+        "tert-butyl iodide"
+       ],
+       "k": 3,
+       "steps": [
+        "n-butyl and isobutyl give 1° cations, sec-butyl a 2° cation, tert-butyl a 3° cation (CH₃)₃C⁺.",
+        "More alkyl groups ⇒ more +I effect and hyperconjugation (9 C–H in the 3° cation) ⇒ more stable.",
+        "Order 3° > 2° > 1° ⇒ tert-butyl iodide."
+       ]
+      }
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
    "title": "Solve yourself",
    "goal": "cover the answers and solve",
    "min": 3,
@@ -228,7 +258,7 @@
      ]
     }
    ],
-   "n": 7
+   "n": 8
   },
   {
    "t": "step",
@@ -246,7 +276,7 @@
      ]
     }
    ],
-   "n": 8
+   "n": 9
   },
   {
    "t": "step",
@@ -265,7 +295,7 @@
     }
    ],
    "quick": 1,
-   "n": 9
+   "n": 10
   },
   {
    "t": "trap",

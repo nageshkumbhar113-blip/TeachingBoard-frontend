@@ -279,6 +279,36 @@
   },
   {
    "t": "step",
+   "title": "Previous year questions",
+   "goal": "asked in the real paper — solved by us",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "pyqlist",
+     "items": [
+      {
+       "src": "MHT-CET 2025 (20 April, shift 1)",
+       "q": "(~p ∧ q) ∨ (~p ∧ ~q) ∨ (p ∧ ~q) is logically equivalent to",
+       "o": [
+        "~p ∧ q",
+        "~p ∨ ~q",
+        "~p ∧ ~q",
+        "p ∧ q"
+       ],
+       "k": 1,
+       "steps": [
+        "First two terms: ~p ∧ (q ∨ ~q) = ~p ∧ T = ~p.",
+        "Now ~p ∨ (p ∧ ~q) = (~p ∨ p) ∧ (~p ∨ ~q) = T ∧ (~p ∨ ~q) = ~p ∨ ~q.",
+        "Check: the statement is false only when p and q are both true — that is exactly ~(p ∧ q) = ~p ∨ ~q."
+       ]
+      }
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
    "title": "Solve yourself",
    "goal": "cover the answers and solve",
    "min": 3,
@@ -295,7 +325,7 @@
      ]
     }
    ],
-   "n": 8
+   "n": 9
   },
   {
    "t": "step",
@@ -313,7 +343,7 @@
      ]
     }
    ],
-   "n": 9
+   "n": 10
   },
   {
    "t": "step",
@@ -332,7 +362,7 @@
     }
    ],
    "quick": 1,
-   "n": 10
+   "n": 11
   },
   {
    "t": "trap",
