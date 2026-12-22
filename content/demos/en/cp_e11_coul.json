@@ -1,0 +1,44 @@
+{
+ "kind": "cp_e11_coul",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Coulomb’s law and electric field of a point charge",
+   "goal": "F ∝ q₁q₂/r²; in a medium divide by K.",
+   "demo": {
+    "title": "Solved example",
+    "q": "The electric field at 10 cm from a point charge of 2 μC placed in a medium of dielectric constant 4 is (1/4πε₀ = 9 × 10⁹ SI)",
+    "opts": {
+     "A": "7.2 × 10⁶ N/C",
+     "B": "1.8 × 10⁶ N/C",
+     "C": "4.5 × 10⁶ N/C",
+     "D": "4.5 × 10⁵ N/C"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "Like charges push, unlike pull; the force falls with the square of the distance."
+      ],
+      "again": "F ∝ q₁q₂/r²; in a medium divide by K."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "E = k q / (K r²) (the medium weakens the field K times)."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "E = 9 × 10⁹ × 2 × 10⁻⁶ / (4 × 0.1²) = 4.5 × 10⁵ N/C."
+      ]
+     }
+    ],
+    "answer": "So the right answer is D, 4.5 × 10⁵ N/C.",
+    "trap": "Forgetting μC = 10⁻⁶ C.",
+    "tip": "Powers of ten first."
+   }
+  }
+ ]
+}

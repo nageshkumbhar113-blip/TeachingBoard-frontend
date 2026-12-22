@@ -1,0 +1,44 @@
+{
+ "kind": "cp_wop_ydse",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Young’s double slit: fringe width",
+   "goal": "β = λD/d — \"Lambda D over d\".",
+   "demo": {
+    "title": "Solved example",
+    "q": "In Young’s double slit experiment, λ = 500 nm, slit separation 2 mm and screen distance 1 m. The fringe width is",
+    "opts": {
+     "A": "1 mm",
+     "B": "0.125 mm",
+     "C": "0.5 mm",
+     "D": "0.25 mm"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "Bright and dark bands come from two coherent waves adding in step or out of step; the band width grows with λ and D, shrinks with d."
+      ],
+      "again": "β = λD/d — \"Lambda D over d\"."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "β = λD/d."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "β = 5 × 10⁻⁷ × 1 / 2 × 10⁻³ = 2.5 × 10⁻⁴ m = 0.25 mm."
+      ]
+     }
+    ],
+    "answer": "So the right answer is D, 0.25 mm.",
+    "trap": "Not changing nm and mm to metres.",
+    "tip": "Powers of ten: 10⁻⁹ × 1 / 10⁻³ = 10⁻⁶ m = 10⁻³ mm."
+   }
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "kind": "cm_de",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Differential equations: order and degree; growth and decay",
+   "goal": "Clear the root first, then read the power of the highest derivative.",
+   "demo": {
+    "title": "Solved example",
+    "q": "The number of bacteria in a culture doubles in 20 hours (rate of growth ∝ number present). It becomes 8 times in",
+    "opts": {
+     "A": "160 hours",
+     "B": "60 hours",
+     "C": "80 hours",
+     "D": "30 hours"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "Order is how many times y was differentiated; degree is the power of that derivative."
+      ],
+      "again": "Clear the root first, then read the power of the highest derivative."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "dN/dt = kN ⇒ N = N₀ e^{kt}: equal times multiply N by the same factor."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "8 = 2^3 ⇒ 3 doubling times = 60 hours."
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, 60 hours.",
+    "trap": "Reading the degree before removing the square root.",
+    "tip": "Square both sides when there is a √."
+   }
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "kind": "cp_mfc_charge",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Charged particle in a magnetic field",
+   "goal": "r = mv/qB; period T = 2πm/qB does not depend on speed (cyclotron).",
+   "demo": {
+    "title": "Solved example",
+    "q": "A proton (m = 1.67 × 10⁻²⁷ kg) moves at 10⁵ m/s at right angles to a magnetic field of 0.1 T. The radius of its path is (e = 1.6 × 10⁻¹⁹ C)",
+    "opts": {
+     "A": "95.8 m",
+     "B": "1040 m",
+     "C": "0.0104 m",
+     "D": "0.0209 m"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "The magnetic force is always at right angles to the motion, so it bends the path into a circle without changing the speed."
+      ],
+      "again": "r = mv/qB; period T = 2πm/qB does not depend on speed (cyclotron)."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "The magnetic force gives the centripetal force: qvB = mv²/r ⇒ r = mv/(qB)."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "r = 0 × 10⁵ / (1.6 × 10⁻¹⁹ × 0.1) = 0.0104 m."
+      ]
+     }
+    ],
+    "answer": "So the right answer is C, 0.0104 m.",
+    "trap": "Thinking the magnetic force changes the speed or kinetic energy.",
+    "tip": "Equate qvB to mv²/r."
+   }
+  }
+ ]
+}

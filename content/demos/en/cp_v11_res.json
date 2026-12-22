@@ -1,0 +1,44 @@
+{
+ "kind": "cp_v11_res",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Vectors: resultant, dot and cross product",
+   "goal": "Same direction: A + B; opposite: A − B; at 90°: √(A² + B²). Dot uses cos, cross uses sin.",
+   "demo": {
+    "title": "Solved example",
+    "q": "Two vectors of magnitudes 5 and 4 make an angle of 150°. The magnitude of their cross product is",
+    "opts": {
+     "A": "17.3",
+     "B": "20",
+     "C": "10",
+     "D": "9"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "Vectors add head to tail; the angle between them decides how much they help each other."
+      ],
+      "again": "Same direction: A + B; opposite: A − B; at 90°: √(A² + B²). Dot uses cos, cross uses sin."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "|A × B| = AB sin θ."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "= 5 × 4 × sin 150° = 20 × 0.5 = 10."
+      ]
+     }
+    ],
+    "answer": "So the right answer is C, 10.",
+    "trap": "Using sin in the dot product or cos in the cross product.",
+    "tip": "Write the formula with the angle first."
+   }
+  }
+ ]
+}

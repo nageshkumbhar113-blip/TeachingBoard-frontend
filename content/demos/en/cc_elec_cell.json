@@ -1,0 +1,50 @@
+{
+ "kind": "cc_elec_cell",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Cell emf, Nernst equation, ΔG° = −nFE°, Faraday's law, molar conductivity",
+   "goal": "E°cell = E°(right, cathode) − E°(left, anode); Nernst at 25 °C: E = E° − (0.0592/n) log Q; ΔG° = −nFE°.",
+   "demo": {
+    "title": "Solved example",
+    "q": "A current of 10 A is passed for 1930 s through a solution of Ni²⁺. The mass of nickel deposited is (F = 96500 C)",
+    "opts": {
+     "A": "11.7 g",
+     "B": "0.2 g",
+     "C": "5.87 g",
+     "D": "23.5 g"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "A cell turns a redox reaction into a current: oxidation at the anode, reduction at the cathode."
+      ],
+      "again": "E°cell = E°(right, cathode) − E°(left, anode); Nernst at 25 °C: E = E° − (0.0592/n) log Q; ΔG° = −nFE°."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "Moles of e⁻ = It / F = 19300 / 96500 = 0.2."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "Ni²⁺ needs 2 e⁻ per atom ⇒ moles of metal = 0.1."
+      ]
+     },
+     {
+      "h": "Step 3",
+      "board": [
+       "Mass = 0.1 × 58.7 = 5.87 g."
+      ]
+     }
+    ],
+    "answer": "So the right answer is C, 5.87 g.",
+    "trap": "Taking n = 1 for Cu²⁺ / Zn²⁺, or forgetting the 1000 in Λm.",
+    "tip": "Higher reduction potential = cathode; the emf of a working cell is positive."
+   }
+  }
+ ]
+}

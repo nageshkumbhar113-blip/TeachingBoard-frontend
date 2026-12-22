@@ -1,0 +1,44 @@
+{
+ "kind": "cm_cx",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Complex numbers: modulus, powers of i, cube roots of unity",
+   "goal": "iⁿ: divide n by 4, use the remainder. 1 + ω + ω² = 0, ω³ = 1.",
+   "demo": {
+    "title": "Solved example",
+    "q": "If ω is a complex cube root of unity, then 1 + ω^23 + ω^46 is",
+    "opts": {
+     "A": "3",
+     "B": "0",
+     "C": "−1",
+     "D": "1"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "i turns a number by 90°; after four turns it is back."
+      ],
+      "again": "iⁿ: divide n by 4, use the remainder. 1 + ω + ω² = 0, ω³ = 1."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "ω³ = 1 and 1 + ω + ω² = 0."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "23 is not a multiple of 3 ⇒ the terms are 1, ω, ω² in some order ⇒ sum 0."
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, 0.",
+    "trap": "Taking |a + ib| = a + b.",
+    "tip": "Square, add, root."
+   }
+  }
+ ]
+}

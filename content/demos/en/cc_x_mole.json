@@ -1,0 +1,44 @@
+{
+ "kind": "cc_x_mole",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Mole concept: moles, particles, molarity, empirical formula",
+   "goal": "n = m/M; particles = n × Nₐ; molarity = n / V(L).",
+   "demo": {
+    "title": "Solved example",
+    "q": "The number of moles in 3.2 g of O₂ (molar mass 32 g mol⁻¹) is",
+    "opts": {
+     "A": "102 mol",
+     "B": "10 mol",
+     "C": "0.2 mol",
+     "D": "0.1 mol"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "A mole is a counting unit: 6.022 × 10²³ particles; its mass in grams equals the molar mass."
+      ],
+      "again": "n = m/M; particles = n × Nₐ; molarity = n / V(L)."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "n = mass / molar mass."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "n = 3.2 / 32 = 0.1 mol."
+      ]
+     }
+    ],
+    "answer": "So the right answer is D, 0.1 mol.",
+    "trap": "Using mL in place of L for molarity.",
+    "tip": "Always write n first — every other quantity follows from it."
+   }
+  }
+ ]
+}

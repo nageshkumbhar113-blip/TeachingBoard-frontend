@@ -1,0 +1,44 @@
+{
+ "kind": "cc_dblock",
+ "auto": 1,
+ "items": [
+  {
+   "title": "d- and f-block: spin-only magnetic moment, oxidation states, lanthanoid contraction",
+   "goal": "μ = √(n(n + 2)) BM: n = 1 → 1.73, 2 → 2.83, 3 → 3.87, 4 → 4.90, 5 → 5.92.",
+   "demo": {
+    "title": "Solved example",
+    "q": "The spin-only magnetic moment of Co³⁺ (free ion) is",
+    "opts": {
+     "A": "4.47 BM",
+     "B": "4.9 BM",
+     "C": "5.92 BM",
+     "D": "4 BM"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "In the d-block the inner d orbitals fill; unpaired d electrons make the ions coloured and magnetic."
+      ],
+      "again": "μ = √(n(n + 2)) BM: n = 1 → 1.73, 2 → 2.83, 3 → 3.87, 4 → 4.90, 5 → 5.92."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "Count the unpaired d electrons of Co³⁺: n = 4."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "μ = √(n(n + 2)) = √(4 × 6) = 4.9 BM."
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, 4.9 BM.",
+    "trap": "Counting the 4s electrons — a transition-metal ion loses its 4s electrons first.",
+    "tip": "Write the ion as [Ar] 3dˣ, then fill 5 boxes one by one (Hund) and count single arrows."
+   }
+  }
+ ]
+}

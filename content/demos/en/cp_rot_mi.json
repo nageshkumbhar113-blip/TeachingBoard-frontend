@@ -1,0 +1,50 @@
+{
+ "kind": "cp_rot_mi",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Moment of inertia of standard bodies",
+   "goal": "Order for the same M and R: ring (1) > hollow sphere (2/3) > disc (1/2) > solid sphere (2/5).",
+   "demo": {
+    "title": "Solved example",
+    "q": "A thin ring has mass 2 kg and radius 30 cm. Its moment of inertia about its own axis (through the centre, perpendicular to its plane) is",
+    "opts": {
+     "A": "0.18 kg m²",
+     "B": "0.072 kg m²",
+     "C": "0.12 kg m²",
+     "D": "0.09 kg m²"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "Moment of inertia is how the mass is spread from the axis: the farther the mass, the larger I. A ring keeps all mass at R, so it has the largest."
+      ],
+      "again": "Order for the same M and R: ring (1) > hollow sphere (2/3) > disc (1/2) > solid sphere (2/5)."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "For a thin ring about its own axis: I = MR²."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "Radius 30 cm = 0.3 m (always change to metres)."
+      ]
+     },
+     {
+      "h": "Step 3",
+      "board": [
+       "I = 1 × 2 × 0.3² = 0.18 kg m²."
+      ]
+     }
+    ],
+    "answer": "So the right answer is A, 0.18 kg m².",
+    "trap": "Using the radius in cm, or the diameter in place of the radius.",
+    "tip": "First write the body’s formula, then the units in metres."
+   }
+  }
+ ]
+}

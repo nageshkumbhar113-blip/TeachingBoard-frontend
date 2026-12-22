@@ -1,0 +1,44 @@
+{
+ "kind": "cp_l11_newton",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Laws of motion: lift, connected masses, recoil, friction",
+   "goal": "Lift up: m(g + a); down: m(g − a); free fall: 0.",
+   "demo": {
+    "title": "Solved example",
+    "q": "A block of 2 kg lies on a horizontal floor. The coefficient of static friction is 0.4. The least horizontal force that just moves it is (g = 10 m/s²)",
+    "opts": {
+     "A": "20 N",
+     "B": "4 N",
+     "C": "8 N",
+     "D": "0.8 N"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "Net force = mass × acceleration; inside a lift the floor must push harder when accelerating up."
+      ],
+      "again": "Lift up: m(g + a); down: m(g − a); free fall: 0."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "Limiting friction f = μ N = μ m g."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "f = 0.4 × 2 × 10 = 8 N."
+      ]
+     }
+    ],
+    "answer": "So the right answer is C, 8 N.",
+    "trap": "Using grams for the bullet.",
+    "tip": "Draw the forces on one body at a time."
+   }
+  }
+ ]
+}

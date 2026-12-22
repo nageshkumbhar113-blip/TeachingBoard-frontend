@@ -1,0 +1,44 @@
+{
+ "kind": "cp_rot_gyr",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Radius of gyration",
+   "goal": "K is the square root of the number in front of MR².",
+   "demo": {
+    "title": "Solved example",
+    "q": "A solid sphere has radius 40 cm. Its radius of gyration about a diameter is",
+    "opts": {
+     "A": "40 cm",
+     "B": "32.7 cm",
+     "C": "28.3 cm",
+     "D": "25.3 cm"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "Radius of gyration K is the distance at which all the mass could sit and give the same I: I = MK²."
+      ],
+      "again": "K is the square root of the number in front of MR²."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "K = √(I/M). For a solid sphere about a diameter: K² = 0.4 R²."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "K = √0.4 × 40 = 25.3 cm."
+      ]
+     }
+    ],
+    "answer": "So the right answer is D, 25.3 cm.",
+    "trap": "Writing K = I/M (forgetting the square root), e.g. R/2 for a disc.",
+    "tip": "Take √ of the factor: disc ½ → 1/√2."
+   }
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "kind": "cp_t11_heat",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Thermal properties: expansion, calorimetry, conduction",
+   "goal": "ΔL = αLΔT; β = 2α, γ = 3α; mixing same liquid: weighted average.",
+   "demo": {
+    "title": "Solved example",
+    "q": "A metal rod of length 2 m (α = 1.7 × 10⁻⁵ /°C) is heated through 50 °C. Its increase in length is",
+    "opts": {
+     "A": "1.7 mm",
+     "B": "5.1 mm",
+     "C": "0.85 mm",
+     "D": "0.17 mm"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "Heated solids grow a little in every direction; in mixing, heat flows from hot to cold until they meet."
+      ],
+      "again": "ΔL = αLΔT; β = 2α, γ = 3α; mixing same liquid: weighted average."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "ΔL = α L ΔT."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "ΔL = 1.7 × 10⁻⁵ × 2 × 50 = 1.7 × 10⁻³ m = 1.7 mm."
+      ]
+     }
+    ],
+    "answer": "So the right answer is A, 1.7 mm.",
+    "trap": "Taking the plain average when the masses differ.",
+    "tip": "Heat lost = heat gained."
+   }
+  }
+ ]
+}

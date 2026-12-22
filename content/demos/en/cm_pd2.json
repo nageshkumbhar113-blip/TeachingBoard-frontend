@@ -1,0 +1,44 @@
+{
+ "kind": "cm_pd2",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Probability distribution: k from a table, variance, P(X ≤ a)",
+   "goal": "Add the coefficients of k and invert.",
+   "demo": {
+    "title": "Solved example",
+    "q": "X takes the values 0, 1, …, 3 with probabilities k, 4k, 3k, 8k. Then P(X < 1) =",
+    "opts": {
+     "A": "1/16",
+     "B": "1/4",
+     "C": "1/17",
+     "D": "5/16"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "Every probability table adds up to 1 — that fixes the unknown k."
+      ],
+      "again": "Add the coefficients of k and invert."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "k = 1/16."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "P(X < 1) = (1)k = 1/16 = 1/16."
+      ]
+     }
+    ],
+    "answer": "So the right answer is A, 1/16.",
+    "trap": "Including X = a in \"X < a\".",
+    "tip": "Read < and ≤ carefully."
+   }
+  }
+ ]
+}

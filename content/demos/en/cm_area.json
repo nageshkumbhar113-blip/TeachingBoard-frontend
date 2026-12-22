@@ -1,0 +1,44 @@
+{
+ "kind": "cm_area",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Area under curves",
+   "goal": "Ellipse πab; parabola and latus rectum (8/3)a²; y = x and y = x²: 1/6.",
+   "demo": {
+    "title": "Solved example",
+    "q": "The area bounded by the parabola y² = 4x and its latus rectum is (sq. units)",
+    "opts": {
+     "A": "4/3",
+     "B": "16/3",
+     "C": "8",
+     "D": "8/3"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "Area between two curves = ∫ (upper − lower) dx between the meeting points."
+      ],
+      "again": "Ellipse πab; parabola and latus rectum (8/3)a²; y = x and y = x²: 1/6."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "y² = 4ax with a = 1; latus rectum x = 1."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "Area = 2 ∫₀^1 √(4x) dx = (8/3)a² = 8/3."
+      ]
+     }
+    ],
+    "answer": "So the right answer is D, 8/3.",
+    "trap": "Subtracting the curves the wrong way (negative area).",
+    "tip": "Find where the curves meet first."
+   }
+  }
+ ]
+}

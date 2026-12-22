@@ -1,0 +1,44 @@
+{
+ "kind": "cp_semi_trans",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Transistor: α and β; rectifier",
+   "goal": "β = α/(1 − α), α = β/(1 + β); Ie = Ib + Ic.",
+   "demo": {
+    "title": "Solved example",
+    "q": "The base current of a transistor with β = 19 is 50 μA. Its collector current is",
+    "opts": {
+     "A": "1 mA",
+     "B": "2.63 mA",
+     "C": "0.95 mA",
+     "D": "9.5 mA"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "In a transistor a small base current controls a large collector current."
+      ],
+      "again": "β = α/(1 − α), α = β/(1 + β); Ie = Ib + Ic."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "Ic = β Ib."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "Ic = 19 × 50 μA = 950 μA = 0.95 mA."
+      ]
+     }
+    ],
+    "answer": "So the right answer is C, 0.95 mA.",
+    "trap": "Thinking α can be more than 1 (it is always a little less).",
+    "tip": "α ≈ 0.95–0.99, β ≈ 20–200."
+   }
+  }
+ ]
+}

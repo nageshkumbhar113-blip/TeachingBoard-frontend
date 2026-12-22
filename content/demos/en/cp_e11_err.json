@@ -1,0 +1,44 @@
+{
+ "kind": "cp_e11_err",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Errors: percentage error of a product / power; significant figures",
+   "goal": "%error of aᵖbᵠ/cʳ = p·%a + q·%b + r·%c (always add, even for division).",
+   "demo": {
+    "title": "Solved example",
+    "q": "A quantity is found from X = a²b / c³. The percentage errors in a, b and c are 2%, 2% and 1%. The maximum percentage error in X is",
+    "opts": {
+     "A": "24.1 %",
+     "B": "9 %",
+     "C": "5 %",
+     "D": "3 %"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "Errors pile up: when quantities are multiplied or divided, their percentage errors add."
+      ],
+      "again": "%error of aᵖbᵠ/cʳ = p·%a + q·%b + r·%c (always add, even for division)."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "In a product or a quotient the percentage errors ADD; a power multiplies its error."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "%X = 2×2 + 1×2 + 3×1 = 9%."
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, 9 %.",
+    "trap": "Subtracting the error of the quantity in the denominator.",
+    "tip": "Multiply each error by its power, then add."
+   }
+  }
+ ]
+}

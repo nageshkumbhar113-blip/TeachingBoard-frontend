@@ -1,0 +1,44 @@
+{
+ "kind": "cp_osc_period",
+ "auto": 1,
+ "items": [
+  {
+   "title": "SHM: period of a spring and of a pendulum",
+   "goal": "T ∝ √m, T ∝ 1/√k, T ∝ √L. Springs: series like resistors in parallel; parallel adds.",
+   "demo": {
+    "title": "Solved example",
+    "q": "A mass of 0.1 kg hangs from a spring of force constant 80 N/m. The period of its oscillation is (π = 3.14)",
+    "opts": {
+     "A": "0.111 s",
+     "B": "7.85 × 10⁻³ s",
+     "C": "178 s",
+     "D": "0.222 s"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "A stiffer spring or a lighter mass oscillates faster; a pendulum’s period depends only on its length and g, not on the mass."
+      ],
+      "again": "T ∝ √m, T ∝ 1/√k, T ∝ √L. Springs: series like resistors in parallel; parallel adds."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "T = 2π √(m/k)."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "T = 2 × 3.14 × √(0.1/80) = 0.222 s."
+      ]
+     }
+    ],
+    "answer": "So the right answer is D, 0.222 s.",
+    "trap": "Forgetting the square root (writing T ∝ L).",
+    "tip": "Write the formula, then see which quantity changes."
+   }
+  }
+ ]
+}

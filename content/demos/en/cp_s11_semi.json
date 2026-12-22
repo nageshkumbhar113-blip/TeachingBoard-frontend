@@ -1,0 +1,44 @@
+{
+ "kind": "cp_s11_semi",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Semiconductors: doping, carriers, n·p = nᵢ²",
+   "goal": "Group 13 (B, Al, In) → p-type; group 15 (P, As, Sb) → n-type. nₑn_h = nᵢ².",
+   "demo": {
+    "title": "Solved example",
+    "q": "In silicon nᵢ = 1.5 × 10¹⁶ m⁻³. It is doped so that the electron density is 10²⁰ m⁻³. The hole density is",
+    "opts": {
+     "A": "6670 m⁻³",
+     "B": "4.5 × 10¹² m⁻³",
+     "C": "2.25 × 10¹² m⁻³",
+     "D": "1.5 × 10¹⁶ m⁻³"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "Adding a few atoms with one electron more (or less) than silicon gives free electrons (or holes)."
+      ],
+      "again": "Group 13 (B, Al, In) → p-type; group 15 (P, As, Sb) → n-type. nₑn_h = nᵢ²."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "Mass action law: nₑ n_h = nᵢ²."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "n_h = (1.5 × 10¹⁶)² / 10²⁰ = 2.25 × 10¹² m⁻³."
+      ]
+     }
+    ],
+    "answer": "So the right answer is C, 2.25 × 10¹² m⁻³.",
+    "trap": "Thinking a p-type crystal has a net positive charge (it is neutral).",
+    "tip": "Valency 3 → holes, 5 → electrons."
+   }
+  }
+ ]
+}

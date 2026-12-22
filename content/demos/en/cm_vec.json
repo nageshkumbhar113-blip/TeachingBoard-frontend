@@ -1,0 +1,44 @@
+{
+ "kind": "cm_vec",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Vectors: area, volume (scalar triple product), angle",
+   "goal": "Triangle = ½|a × b|; volume = |determinant|; coplanar if it is 0.",
+   "demo": {
+    "title": "Solved example",
+    "q": "The volume of the parallelepiped with coterminous edges î + ĵ + 3k̂, −2î + k̂ and 2ĵ − 3k̂ is (cubic units)",
+    "opts": {
+     "A": "40",
+     "B": "21",
+     "C": "20",
+     "D": "10/3"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "The cross product’s size is the area of the parallelogram the two vectors make; the triple product is the box’s volume."
+      ],
+      "again": "Triangle = ½|a × b|; volume = |determinant|; coplanar if it is 0."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "Volume = |[a b c]| = |a · (b × c)| (the 3 × 3 determinant of the components)."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "(a × b) · c = -20 ⇒ volume = 20."
+      ]
+     }
+    ],
+    "answer": "So the right answer is C, 20.",
+    "trap": "Forgetting the ½ for the triangle.",
+    "tip": "Work the determinant row by row."
+   }
+  }
+ ]
+}

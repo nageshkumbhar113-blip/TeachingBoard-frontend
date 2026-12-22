@@ -1,0 +1,38 @@
+{
+ "kind": "cc_x_surf",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Adsorption and colloids: kinds, isotherm, properties",
+   "goal": "Tyndall = light scattering; Brownian = zig-zag motion; Hardy–Schulze: higher charge coagulates more (Al³⁺ > Mg²⁺ > Na⁺).",
+   "demo": {
+    "title": "Solved example",
+    "q": "The Freundlich adsorption isotherm is",
+    "opts": {
+     "A": "x/m = k P²",
+     "B": "x/m = k / P",
+     "C": "x/m = k P^(1/n)",
+     "D": "PV = nRT"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "Adsorption collects molecules on a surface; colloids are particles of 1–1000 nm spread in a medium."
+      ],
+      "again": "Tyndall = light scattering; Brownian = zig-zag motion; Hardy–Schulze: higher charge coagulates more (Al³⁺ > Mg²⁺ > Na⁺)."
+     },
+     {
+      "h": "Solve",
+      "board": [
+       "n > 1; adsorption rises with pressure but more and more slowly."
+      ]
+     }
+    ],
+    "answer": "So the right answer is C, x/m = k P^(1/n).",
+    "trap": "Mixing adsorption (surface) with absorption (whole body).",
+    "tip": "For coagulation look at the charge OPPOSITE to the sol."
+   }
+  }
+ ]
+}

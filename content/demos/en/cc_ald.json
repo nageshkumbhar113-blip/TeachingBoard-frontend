@@ -1,0 +1,38 @@
+{
+ "kind": "cc_ald",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Carbonyl compounds and acids: named reactions and tests",
+   "goal": "With α-H → aldol; without α-H + conc. NaOH → Cannizzaro. Aldehydes reduce Tollens and Fehling; ketones do not.",
+   "demo": {
+    "title": "Solved example",
+    "q": "Toluene with chromyl chloride (CrO₂Cl₂) gives benzaldehyde. This is the",
+    "opts": {
+     "A": "Gattermann reaction",
+     "B": "Etard reaction",
+     "C": "Kolbe reaction",
+     "D": "Stephen reaction"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "The C=O group is polar: nucleophiles add at C; an α-H next to C=O is slightly acidic."
+      ],
+      "again": "With α-H → aldol; without α-H + conc. NaOH → Cannizzaro. Aldehydes reduce Tollens and Fehling; ketones do not."
+     },
+     {
+      "h": "Solve",
+      "board": [
+       "The methyl group is oxidised only up to –CHO."
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, Etard reaction.",
+    "trap": "Giving Cannizzaro to acetaldehyde (it has α-H — it gives aldol).",
+    "tip": "Count the H atoms on the carbon next to C=O first."
+   }
+  }
+ ]
+}

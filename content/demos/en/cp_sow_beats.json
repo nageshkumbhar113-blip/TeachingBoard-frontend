@@ -1,0 +1,44 @@
+{
+ "kind": "cp_sow_beats",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Beats and stationary waves on a string",
+   "goal": "Beats = difference of frequencies; string: f = (1/2L)√(T/m).",
+   "demo": {
+    "title": "Solved example",
+    "q": "A string of length 0.5 m and mass per unit length 0.04 kg/m is stretched by a tension of 64 N. Its fundamental frequency is",
+    "opts": {
+     "A": "40 Hz",
+     "B": "20 Hz",
+     "C": "1.6 Hz",
+     "D": "80 Hz"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "Two close notes add and cancel in turn, giving beats; a string fixed at both ends fits half a wave in its fundamental."
+      ],
+      "again": "Beats = difference of frequencies; string: f = (1/2L)√(T/m)."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "Wave speed v = √(T/m) = √(64/0.04) = 40 m/s."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "Fundamental: f = v / (2L) = 40 / 1 = 40 Hz."
+      ]
+     }
+    ],
+    "answer": "So the right answer is A, 40 Hz.",
+    "trap": "Adding the frequencies for beats.",
+    "tip": "Find v first, then f."
+   }
+  }
+ ]
+}

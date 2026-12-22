@@ -1,0 +1,38 @@
+{
+ "kind": "cc_poly",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Polymers: monomers, kinds, examples",
+   "goal": "Nylon 6,6 = diamine + adipic acid; Nylon 6 = caprolactam; Terylene = glycol + terephthalic acid; Buna-S = butadiene + styrene.",
+   "demo": {
+    "title": "Solved example",
+    "q": "Polymers that become hard on heating and cannot be softened again are called",
+    "opts": {
+     "A": "elastomers",
+     "B": "thermosetting polymers",
+     "C": "fibres",
+     "D": "thermoplastics"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "A polymer is a chain of many repeating units (monomers); addition polymers join C=C units, condensation polymers lose a small molecule like H₂O."
+      ],
+      "again": "Nylon 6,6 = diamine + adipic acid; Nylon 6 = caprolactam; Terylene = glycol + terephthalic acid; Buna-S = butadiene + styrene."
+     },
+     {
+      "h": "Solve",
+      "board": [
+       "Cross-links form on heating (bakelite, melamine)."
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, thermosetting polymers.",
+    "trap": "Mixing up nylon 6 (one monomer) and nylon 6,6 (two monomers).",
+    "tip": "Read the name: it often tells the monomer (poly-vinyl chloride = vinyl chloride)."
+   }
+  }
+ ]
+}

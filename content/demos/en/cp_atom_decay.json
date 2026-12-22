@@ -1,0 +1,44 @@
+{
+ "kind": "cp_atom_decay",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Radioactive decay and binding energy",
+   "goal": "Count half-lives: 1 → ½, 2 → ¼, 3 → ⅛.",
+   "demo": {
+    "title": "Solved example",
+    "q": "A radioactive sample has a half-life of 20 days. Of 800 nuclei, the number left after 60 days is",
+    "opts": {
+     "A": "700",
+     "B": "133",
+     "C": "100",
+     "D": "267"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "Each half-life removes half of what is left — never all of it."
+      ],
+      "again": "Count half-lives: 1 → ½, 2 → ¼, 3 → ⅛."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "After each half-life half the nuclei are left: N = N₀ (½)^(t/T)."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "t/T = 3 ⇒ N = 800 / 8 = 100."
+      ]
+     }
+    ],
+    "answer": "So the right answer is C, 100.",
+    "trap": "Thinking two half-lives finish the sample.",
+    "tip": "Find t/T first."
+   }
+  }
+ ]
+}

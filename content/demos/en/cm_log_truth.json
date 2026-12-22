@@ -1,0 +1,44 @@
+{
+ "kind": "cm_log_truth",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Logic: truth value of compound statements",
+   "goal": "p → q is false only when p is T and q is F; p ↔ q is true when both are alike.",
+   "demo": {
+    "title": "Solved example",
+    "q": "If p is false and q is false, which of the following statements is TRUE?",
+    "opts": {
+     "A": "p ∧ q",
+     "B": "~p ∧ q",
+     "C": "~q ∧ ~p",
+     "D": "p ∨ q"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "A compound statement’s truth comes only from the truth of its parts and the connective."
+      ],
+      "again": "p → q is false only when p is T and q is F; p ↔ q is true when both are alike."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "Put p = F, q = F in each: ~q ∧ ~p = T; p ∨ q = F; ~p ∧ q = F; p ∧ q = F."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "Only ~q ∧ ~p is T."
+      ]
+     }
+    ],
+    "answer": "So the right answer is C, ~q ∧ ~p.",
+    "trap": "Treating p → q as false when p is false (it is then true).",
+    "tip": "Write T/F under each part, then combine."
+   }
+  }
+ ]
+}

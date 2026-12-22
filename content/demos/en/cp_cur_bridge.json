@@ -1,0 +1,44 @@
+{
+ "kind": "cp_cur_bridge",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Metre bridge and Wheatstone bridge",
+   "goal": "Each side resistance ∝ its length of wire.",
+   "demo": {
+    "title": "Solved example",
+    "q": "In a metre bridge the null point is at 20 cm from the end of the unknown resistance X, with a 6 Ω resistance in the other gap. X is",
+    "opts": {
+     "A": "1.5 Ω",
+     "B": "30 Ω",
+     "C": "1.2 Ω",
+     "D": "24 Ω"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "At balance no current flows through the galvanometer, so the ratios of the two arms are equal."
+      ],
+      "again": "Each side resistance ∝ its length of wire."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "Balance: X / R = l / (100 − l)."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "X = 6 × 20 / 80 = 1.5 Ω."
+      ]
+     }
+    ],
+    "answer": "So the right answer is A, 1.5 Ω.",
+    "trap": "Putting the lengths the wrong way round.",
+    "tip": "Check: the bigger resistance faces the longer wire."
+   }
+  }
+ ]
+}

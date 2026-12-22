@@ -1,0 +1,44 @@
+{
+ "kind": "cp_flu_excess",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Excess pressure in drops and bubbles; work to blow a bubble",
+   "goal": "Drop: 2T/r (one surface). Bubble in air: 4T/r (two surfaces).",
+   "demo": {
+    "title": "Solved example",
+    "q": "The excess pressure inside a liquid drop of radius 1 mm (surface tension 0.04 N/m) is",
+    "opts": {
+     "A": "0.08 N/m²",
+     "B": "160 N/m²",
+     "C": "80 N/m²",
+     "D": "40 N/m²"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "A curved surface pulls inward, so the pressure inside is higher. Each surface adds 2T/r."
+      ],
+      "again": "Drop: 2T/r (one surface). Bubble in air: 4T/r (two surfaces)."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "A drop has one surface: P = 2T/r."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "P = 2 × 0.04 / 10⁻³ = 80 N/m²."
+      ]
+     }
+    ],
+    "answer": "So the right answer is C, 80 N/m².",
+    "trap": "Forgetting that a soap bubble has two surfaces.",
+    "tip": "Count the surfaces first."
+   }
+  }
+ ]
+}

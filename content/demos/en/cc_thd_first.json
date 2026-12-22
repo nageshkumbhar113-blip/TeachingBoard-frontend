@@ -1,0 +1,44 @@
+{
+ "kind": "cc_thd_first",
+ "auto": 1,
+ "items": [
+  {
+   "title": "First law, work of expansion, ΔH and ΔU, Gibbs energy, spontaneity",
+   "goal": "W = −Pext ΔV; ΔH = ΔU + Δn(g)RT; ΔG = ΔH − TΔS, and T(switch) = ΔH/ΔS.",
+   "demo": {
+    "title": "Solved example",
+    "q": "A gas expands from 10 L to 20 L against a constant external pressure of 1 atm. The work done is (1 L atm = 101.3 J)",
+    "opts": {
+     "A": "1010 J",
+     "B": "−10 J",
+     "C": "−1010 J",
+     "D": "−83.1 J"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "Energy is conserved: ΔU = q + W, where W is the work done ON the system (expansion makes W negative)."
+      ],
+      "again": "W = −Pext ΔV; ΔH = ΔU + Δn(g)RT; ΔG = ΔH − TΔS, and T(switch) = ΔH/ΔS."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "W = −Pext ΔV (expansion: the system does work, W is negative)."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "W = −1 × 10 L atm = −10 × 101.3 J = −1010 J."
+      ]
+     }
+    ],
+    "answer": "So the right answer is C, −1010 J.",
+    "trap": "Mixing kJ and J (ΔH in kJ, ΔS in J), or counting solids and liquids in Δn.",
+    "tip": "Δn counts only the gas moles."
+   }
+  }
+ ]
+}

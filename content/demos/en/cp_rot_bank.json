@@ -1,0 +1,44 @@
+{
+ "kind": "cp_rot_bank",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Banking of roads: safe speed / angle",
+   "goal": "Remember the triangle: tan θ = v²/(rg). Safe speed rises with √(r tan θ) — it does not depend on the mass.",
+   "demo": {
+    "title": "Solved example",
+    "q": "A curved road of radius 100 m is banked so that tan θ = 0.676. Neglecting friction, the speed at which a car can take the turn safely is (g = 10 m/s²)",
+    "opts": {
+     "A": "8.22 m/s",
+     "B": "26 m/s",
+     "C": "38.5 m/s",
+     "D": "676 m/s"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "On a banked road the normal force tilts inward; its horizontal part supplies the centripetal force mv²/r."
+      ],
+      "again": "Remember the triangle: tan θ = v²/(rg). Safe speed rises with √(r tan θ) — it does not depend on the mass."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "On a banked road without friction, the horizontal part of the normal force gives the centripetal force: tan θ = v²/(rg)."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "So v = √(r g tan θ) = √(100 × 10 × 0.676) = √676 = 26 m/s."
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, 26 m/s.",
+    "trap": "Forgetting the square root (writing v = r g tan θ) or dropping g.",
+    "tip": "Check units: r g tan θ is in m²/s², so its square root is a speed."
+   }
+  }
+ ]
+}

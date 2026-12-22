@@ -1,0 +1,44 @@
+{
+ "kind": "cm_fn",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Functions: composition, inverse, domain",
+   "goal": "f ∘ g: work from the inside out. Inverse: swap x and y, solve.",
+   "demo": {
+    "title": "Solved example",
+    "q": "If f(x) = x + 3 and g(x) = x², then (f ∘ g)(2) is",
+    "opts": {
+     "A": "25",
+     "B": "9",
+     "C": "7",
+     "D": "8"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "A function is a rule; composition applies one rule after another, and the inverse undoes the rule."
+      ],
+      "again": "f ∘ g: work from the inside out. Inverse: swap x and y, solve."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "(f ∘ g)(x) = f(g(x)): first g, then f."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "g(2) = 4; f(4) = 1 × 4 + 3 = 7."
+      ]
+     }
+    ],
+    "answer": "So the right answer is C, 7.",
+    "trap": "Computing g(f(x)) for (f ∘ g)(x).",
+    "tip": "Inner function first."
+   }
+  }
+ ]
+}

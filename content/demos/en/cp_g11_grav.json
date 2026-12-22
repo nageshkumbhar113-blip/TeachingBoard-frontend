@@ -1,0 +1,44 @@
+{
+ "kind": "cp_g11_grav",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Gravitation: g with height/depth, escape and orbital speed, Kepler",
+   "goal": "At h = R: g/4. vₑ = √2 × orbital speed near the surface. T² ∝ r³.",
+   "demo": {
+    "title": "Solved example",
+    "q": "The radius of a planet’s orbit is 4 times that of the earth’s orbit. Its period of revolution is (earth: 1 year)",
+    "opts": {
+     "A": "2 years",
+     "B": "16 years",
+     "C": "8 years",
+     "D": "4 years"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "Gravity weakens with the square of the distance from the earth’s centre."
+      ],
+      "again": "At h = R: g/4. vₑ = √2 × orbital speed near the surface. T² ∝ r³."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "Kepler’s third law: T² ∝ r³ ⇒ T ∝ r^(3/2)."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "T = 4^(3/2) = 8 years."
+      ]
+     }
+    ],
+    "answer": "So the right answer is C, 8 years.",
+    "trap": "Using h from the surface where the distance from the centre is needed.",
+    "tip": "Distance from the centre = R + h."
+   }
+  }
+ ]
+}

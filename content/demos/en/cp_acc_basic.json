@@ -1,0 +1,44 @@
+{
+ "kind": "cp_acc_basic",
+ "auto": 1,
+ "items": [
+  {
+   "title": "AC: rms values, reactance, resonance",
+   "goal": "rms = peak × 0.707. XL = 2πfL, XC = 1/2πfC. Resonance: ω = 1/√LC.",
+   "demo": {
+    "title": "Solved example",
+    "q": "An AC voltage has a peak value of 311 V. Its rms value is",
+    "opts": {
+     "A": "198 V",
+     "B": "220 V",
+     "C": "440 V",
+     "D": "156 V"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "The rms value is the steady DC that heats a resistor equally; a coil opposes AC more at high frequency, a capacitor less."
+      ],
+      "again": "rms = peak × 0.707. XL = 2πfL, XC = 1/2πfC. Resonance: ω = 1/√LC."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "V(rms) = V₀/√2."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "311/1.414 = 220 V."
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, 220 V.",
+    "trap": "Multiplying by √2 in place of dividing.",
+    "tip": "rms is always smaller than the peak."
+   }
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "kind": "cm_p11",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Probability: dice, coins, cards",
+   "goal": "\"At least one\" = 1 − \"none\".",
+   "demo": {
+    "title": "Solved example",
+    "q": "Two fair dice are thrown. The probability that the sum of the numbers is 9 is",
+    "opts": {
+     "A": "5/36",
+     "B": "1/4",
+     "C": "1/9",
+     "D": "1/3"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "Probability = favourable outcomes ÷ all equally likely outcomes."
+      ],
+      "again": "\"At least one\" = 1 − \"none\"."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "There are 36 equally likely outcomes."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "Sum 9 occurs in 4 ways ⇒ P = 4/36 = 1/9."
+      ]
+     }
+    ],
+    "answer": "So the right answer is C, 1/9.",
+    "trap": "Counting (1, 2) and (2, 1) as the same outcome with two dice.",
+    "tip": "List the pairs for small sums."
+   }
+  }
+ ]
+}

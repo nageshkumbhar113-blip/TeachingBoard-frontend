@@ -1,0 +1,44 @@
+{
+ "kind": "cc_coord",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Complexes: oxidation state, coordination number, EAN, ligands",
+   "goal": "Oxidation state: total charge − ligand charges. Coordination number = number of donor ATOMS (en counts 2). EAN = Z − ox + 2·CN; 36 (Kr) means EAN rule obeyed.",
+   "demo": {
+    "title": "Solved example",
+    "q": "The effective atomic number (EAN) of Fe in K₄[Fe(CN)₆] is (Z of Fe = 26)",
+    "opts": {
+     "A": "38",
+     "B": "30",
+     "C": "40",
+     "D": "36"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "A complex is a metal ion holding ligands by coordinate bonds; the ligands donate the electron pairs."
+      ],
+      "again": "Oxidation state: total charge − ligand charges. Coordination number = number of donor ATOMS (en counts 2). EAN = Z − ox + 2·CN; 36 (Kr) means EAN rule obeyed."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "EAN = Z − oxidation state + 2 × coordination number."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "EAN = 26 − 2 + 2 × 6 = 36."
+      ]
+     }
+    ],
+    "answer": "So the right answer is D, 36.",
+    "trap": "Counting en as 1, or forgetting the charge of the counter-ions outside the bracket.",
+    "tip": "Split the formula: ions outside [ ] first, then the charge left on [ ]."
+   }
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "kind": "cm_dint",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Definite integrals: value, properties",
+   "goal": "Odd function on (−a, a) → 0; ∫₀^{π/2} f(sin)/(f(sin) + f(cos)) → π/4.",
+   "demo": {
+    "title": "Solved example",
+    "q": "∫ from 0 to 3 of (6x² − 6x + 3) dx =",
+    "opts": {
+     "A": "36",
+     "B": "30",
+     "C": "37",
+     "D": "117"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "A definite integral is the area under the curve; symmetry often makes it 0 or halves the work."
+      ],
+      "again": "Odd function on (−a, a) → 0; ∫₀^{π/2} f(sin)/(f(sin) + f(cos)) → π/4."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "∫(6x² − 6x + 3) dx = 2x³ − 3x² + 3x."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "From 0 to 3: 36."
+      ]
+     }
+    ],
+    "answer": "So the right answer is A, 36.",
+    "trap": "Not raising the power by one before dividing.",
+    "tip": "Look for symmetry before integrating."
+   }
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "kind": "cp_s11_sound",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Sound: wave speed, Doppler effect, speed and temperature",
+   "goal": "λ = v/f. Approaching source → higher pitch.",
+   "demo": {
+    "title": "Solved example",
+    "q": "A sound of frequency 340 Hz travels at 330 m/s in air. Its wavelength is",
+    "opts": {
+     "A": "0.971 m",
+     "B": "0.485 m",
+     "C": "112 m",
+     "D": "1.03 m"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "Sound is a pressure wave; a moving source crowds its waves in front, so the pitch heard rises."
+      ],
+      "again": "λ = v/f. Approaching source → higher pitch."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "v = f λ ⇒ λ = v/f."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "λ = 330/340 = 0.971 m."
+      ]
+     }
+    ],
+    "answer": "So the right answer is A, 0.971 m.",
+    "trap": "Using the °C value in v ∝ √T.",
+    "tip": "Kelvin, then square."
+   }
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "kind": "cc_green",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Green chemistry (atom economy) and nanochemistry",
+   "goal": "% atom economy = (FW of desired product / Σ FW of all reactants) × 100; additions give 100%.",
+   "demo": {
+    "title": "Solved example",
+    "q": "For C₂H₅OH → C₂H₄ + H₂O, with ethene as the desired product (formula weights: product 28, all reactants 46), the % atom economy is",
+    "opts": {
+     "A": "30.4 %",
+     "B": "100 %",
+     "C": "39.1 %",
+     "D": "60.9 %"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "Green chemistry designs reactions that waste less and harm less; atom economy measures how many reactant atoms reach the product."
+      ],
+      "again": "% atom economy = (FW of desired product / Σ FW of all reactants) × 100; additions give 100%."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "% atom economy = formula weight of the desired product / sum of formula weights of all reactants × 100."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "= 28 / 46 × 100 = 60.9%."
+      ]
+     }
+    ],
+    "answer": "So the right answer is D, 60.9 %.",
+    "trap": "Dividing by the product weights instead of the reactant weights.",
+    "tip": "Add ALL reactants, including reagents like NaBr and H₂SO₄."
+   }
+  }
+ ]
+}

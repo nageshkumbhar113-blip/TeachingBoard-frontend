@@ -1,0 +1,44 @@
+{
+ "kind": "cm_int_sub",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Indefinite integrals: substitution and linear forms",
+   "goal": "Check by differentiating: the chain rule must give back the integrand.",
+   "demo": {
+    "title": "Solved example",
+    "q": "∫ (3x − 4)³ dx is equal to",
+    "opts": {
+     "A": "3(3x − 4)² + c",
+     "B": "(3x − 4)⁴/12 + c",
+     "C": "(3x − 4)⁴/3 + c",
+     "D": "(3x − 4)⁴/4 + c"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "When the inside is ax + b, integrate as usual and divide by a."
+      ],
+      "again": "Check by differentiating: the chain rule must give back the integrand."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "∫ (ax + b)ⁿ dx = (ax + b)ⁿ⁺¹ / (a(n + 1)) + c."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "a = 3, n = 3 ⇒ divide by 3 × 4 = 12."
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, (3x − 4)⁴/12 + c.",
+    "trap": "Forgetting to divide by a.",
+    "tip": "Differentiate your answer once."
+   }
+  }
+ ]
+}

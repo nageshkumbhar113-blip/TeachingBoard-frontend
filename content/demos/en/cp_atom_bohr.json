@@ -1,0 +1,44 @@
+{
+ "kind": "cp_atom_bohr",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Bohr model: radius, energy, spectral lines",
+   "goal": "r ∝ n², E ∝ −1/n², lines = n(n − 1)/2.",
+   "demo": {
+    "title": "Solved example",
+    "q": "The energy of the electron of a hydrogen atom in the n = 3 orbit is (ground state −13.6 eV)",
+    "opts": {
+     "A": "−4.53 eV",
+     "B": "−1.51 eV",
+     "C": "−122 eV",
+     "D": "1.51 eV"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "The electron can stay only in fixed orbits; it gives out light when it jumps down."
+      ],
+      "again": "r ∝ n², E ∝ −1/n², lines = n(n − 1)/2."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "Eₙ = −13.6/n² eV."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "E = −13.6/9 = −1.51 eV."
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, −1.51 eV.",
+    "trap": "Using r ∝ n.",
+    "tip": "Square n."
+   }
+  }
+ ]
+}

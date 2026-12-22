@@ -1,0 +1,44 @@
+{
+ "kind": "cm_pd",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Probability distribution: find k, mean",
+   "goal": "Σ x = n(n + 1)/2, Σ x² = n(n + 1)(2n + 1)/6.",
+   "demo": {
+    "title": "Solved example",
+    "q": "A random variable X takes the values 1, 2, …, 4 with P(X = x) = kx. The mean of X is",
+    "opts": {
+     "A": "30/11",
+     "B": "5/2",
+     "C": "3",
+     "D": "9/2"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "All the probabilities of a distribution add up to 1; the mean is the weighted average Σ x p(x)."
+      ],
+      "again": "Σ x = n(n + 1)/2, Σ x² = n(n + 1)(2n + 1)/6."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "k = 1/10."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "E(X) = Σ x·kx = k Σx² = 30/10 = 3."
+      ]
+     }
+    ],
+    "answer": "So the right answer is C, 3.",
+    "trap": "Using the plain average (n + 1)/2 as the mean.",
+    "tip": "Find k first."
+   }
+  }
+ ]
+}

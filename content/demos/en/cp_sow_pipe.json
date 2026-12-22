@@ -1,0 +1,44 @@
+{
+ "kind": "cp_sow_pipe",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Air columns: open and closed pipes",
+   "goal": "Open: v/2L, all harmonics. Closed: v/4L, only odd ones (1, 3, 5).",
+   "demo": {
+    "title": "Solved example",
+    "q": "The speed of sound is 340 m/s. A pipe of length 40 cm is closed at one end. Its first overtone is",
+    "opts": {
+     "A": "1280 Hz",
+     "B": "638 Hz",
+     "C": "425 Hz",
+     "D": "850 Hz"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "An open end is a free end (antinode), a closed end is a node. The fundamental fits ½λ in an open pipe and ¼λ in a closed pipe."
+      ],
+      "again": "Open: v/2L, all harmonics. Closed: v/4L, only odd ones (1, 3, 5)."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "Closed pipe: only odd harmonics, f = (2n − 1) v / (4L)."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "First overtone = 3rd harmonic: f = 3 × 340 / (4 × 0.4) = 638 Hz."
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, 638 Hz.",
+    "trap": "Calling the first overtone of a closed pipe the 2nd harmonic (it is the 3rd).",
+    "tip": "Draw the node and antinode positions."
+   }
+  }
+ ]
+}

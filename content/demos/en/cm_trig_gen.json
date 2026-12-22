@@ -1,0 +1,44 @@
+{
+ "kind": "cm_trig_gen",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Trigonometric equations: general solution",
+   "goal": "sin: nπ + (−1)ⁿα. cos: 2nπ ± α. tan: nπ + α.",
+   "demo": {
+    "title": "Solved example",
+    "q": "The general solution of sin² θ = 1/4 is (n ∈ Z)",
+    "opts": {
+     "A": "θ = nπ ± π/3",
+     "B": "θ = nπ ± π/6",
+     "C": "θ = nπ + (−1)ⁿ π/6",
+     "D": "θ = 2nπ ± π/6"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "A trig equation has infinitely many solutions because the functions repeat."
+      ],
+      "again": "sin: nπ + (−1)ⁿα. cos: 2nπ ± α. tan: nπ + α."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "sin θ = sin α ⇒ θ = nπ + (−1)ⁿ α; cos θ = cos α ⇒ θ = 2nπ ± α; tan θ = tan α ⇒ θ = nπ + α; sin²θ = sin²α ⇒ θ = nπ ± α."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "Here sin² θ = 1/4 ⇒ θ = nπ ± π/6."
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, θ = nπ ± π/6.",
+    "trap": "Using the cos form for a sin equation.",
+    "tip": "Find the one principal angle α first."
+   }
+  }
+ ]
+}

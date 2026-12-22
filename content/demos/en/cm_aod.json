@@ -1,0 +1,50 @@
+{
+ "kind": "cm_aod",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Applications of derivatives: maxima / minima, rate of change, tangent",
+   "goal": "f′ = 0, then the sign of f″: negative → maximum, positive → minimum.",
+   "demo": {
+    "title": "Solved example",
+    "q": "The local maximum value of f(x) = 2x³ − 12x² + 18x is",
+    "opts": {
+     "A": "0",
+     "B": "1",
+     "C": "8",
+     "D": "3"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "Where the slope changes from + to −, the curve has a peak (local maximum)."
+      ],
+      "again": "f′ = 0, then the sign of f″: negative → maximum, positive → minimum."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "f′(x) = 6x² − 24x + 18 = 6(x − 1)(x − 3) ⇒ x = 1, 3."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "f″(x) = 12x − 24: negative at x = 1 ⇒ maximum there."
+      ]
+     },
+     {
+      "h": "Step 3",
+      "board": [
+       "f(1) = 8."
+      ]
+     }
+    ],
+    "answer": "So the right answer is C, 8.",
+    "trap": "Giving the x-value in place of the function value.",
+    "tip": "Read: \"value\" means f(x), \"point\" means x."
+   }
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "kind": "cp_cur_shunt",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Galvanometer into ammeter / voltmeter",
+   "goal": "Ammeter: small shunt in parallel. Voltmeter: large resistance in series.",
+   "demo": {
+    "title": "Solved example",
+    "q": "A galvanometer of resistance 20 Ω gives full deflection for 1 mA. The shunt needed to make it an ammeter of range 2 A is",
+    "opts": {
+     "A": "0.1 Ω",
+     "B": "0.02 Ω",
+     "C": "0.01 Ω",
+     "D": "40000 Ω"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "An ammeter must pass large current, so most of it is sent round a small parallel resistance; a voltmeter must take little current, so a big series resistance is added."
+      ],
+      "again": "Ammeter: small shunt in parallel. Voltmeter: large resistance in series."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "Shunt in parallel: Ig G = (I − Ig) S ⇒ S = Ig G / (I − Ig)."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "S = 10⁻³ × 20 / (2 − 10⁻³) = 0.01 Ω."
+      ]
+     }
+    ],
+    "answer": "So the right answer is C, 0.01 Ω.",
+    "trap": "Forgetting to subtract G for the voltmeter.",
+    "tip": "Write the current through the galvanometer = Ig in both cases."
+   }
+  }
+ ]
+}

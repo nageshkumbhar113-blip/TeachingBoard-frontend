@@ -1,0 +1,44 @@
+{
+ "kind": "cc_x_gas",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Gases: ideal gas equation, gas laws, partial pressures, diffusion",
+   "goal": "Boyle P₁V₁ = P₂V₂ (T fixed); Charles V₁/T₁ = V₂/T₂ (P fixed); partial pressure = mole fraction × total.",
+   "demo": {
+    "title": "Solved example",
+    "q": "A mixture contains 2 mol of N₂ and 2 mol of O₂ at a total pressure of 2 atm. The partial pressure of N₂ is",
+    "opts": {
+     "A": "4 atm",
+     "B": "2 atm",
+     "C": "0.5 atm",
+     "D": "1 atm"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "Gas molecules move freely; P, V, T and n are tied together by PV = nRT."
+      ],
+      "again": "Boyle P₁V₁ = P₂V₂ (T fixed); Charles V₁/T₁ = V₂/T₂ (P fixed); partial pressure = mole fraction × total."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "Dalton's law: p(N₂) = x(N₂) × P(total)."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "x(N₂) = 2/4 ⇒ p = 0.5 × 2 = 1 atm."
+      ]
+     }
+    ],
+    "answer": "So the right answer is D, 1 atm.",
+    "trap": "Using °C in Charles' law — always kelvin.",
+    "tip": "Choose R by the units: 0.0821 with L and atm, 8.314 with SI units."
+   }
+  }
+ ]
+}

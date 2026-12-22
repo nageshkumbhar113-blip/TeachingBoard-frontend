@@ -1,0 +1,44 @@
+{
+ "kind": "cp_ktg_rad",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Radiation: Stefan’s law and Wien’s law",
+   "goal": "Double T → 16 times power; peak wavelength halves.",
+   "demo": {
+    "title": "Solved example",
+    "q": "The absolute temperature of a black body is made 2 times. The energy it radiates per second becomes",
+    "opts": {
+     "A": "4 times",
+     "B": "8 times",
+     "C": "16 times",
+     "D": "2 times"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "A hotter body radiates much more (T⁴) and its peak colour shifts to shorter wavelength (λₘ ∝ 1/T)."
+      ],
+      "again": "Double T → 16 times power; peak wavelength halves."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "Stefan–Boltzmann law: E = σT⁴."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "2⁴ = 16 times."
+      ]
+     }
+    ],
+    "answer": "So the right answer is C, 16 times.",
+    "trap": "Using °C in Stefan’s law, or T² in place of T⁴.",
+    "tip": "Kelvin only."
+   }
+  }
+ ]
+}

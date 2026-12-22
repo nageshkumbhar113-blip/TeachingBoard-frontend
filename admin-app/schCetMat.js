@@ -59,7 +59,7 @@
       return q4(R, 'The value of sin⁻¹(3/5) + cos⁻¹(3/5) is', 'π/2', ['π/4', 'π', '0', 'π/3'], [`sin⁻¹x + cos⁻¹x = π/2 for every x in [−1, 1].`]); }
     const [e, v] = pick(R, PV), w = R.shuffle(ANG.filter(x => x !== v));
     const near = v.startsWith('−') ? [v.slice(1)] : [];
-    return q4(R, `The principal value of ${e} is`, v, [...near, ...w], [`Principal ranges: sin⁻¹ [−π/2, π/2], cos⁻¹ [0, π], tan⁻¹ (−π/2, π/2), cot⁻¹ (0, π), sec⁻¹ [0, π] − {π/2}, cosec⁻¹ [−π/2, π/2] − {0}.`, `${e} = ${v} (it lies in the principal range).`]);
+    return q4(R, `The principal value of ${e} is`, v, [...near, ...w], [`Principal ranges: sin⁻¹ [−π/2, π/2]; cos⁻¹ [0, π]; tan⁻¹ (−π/2, π/2).`, `Also: cot⁻¹ (0, π); sec⁻¹ [0, π] without π/2; cosec⁻¹ [−π/2, π/2] without 0.`, `${e} = ${v} (it lies in the principal range).`]);
   }, { idea: 'Each inverse function gives back only one angle — the one in its principal range.', easy: 'cos⁻¹(−x) = π − cos⁻¹x; sin⁻¹(−x) = −sin⁻¹x; tan⁻¹(−x) = −tan⁻¹x.', trap: 'Giving −π/3 for cos⁻¹(−1/2) (cos⁻¹ is never negative).', tip: 'Check that your angle is inside the range.' });
   const GS = [['sin θ = 1/2', 'θ = nπ + (−1)ⁿ π/6', ['θ = 2nπ ± π/6', 'θ = nπ + π/6', 'θ = nπ ± π/3']], ['cos θ = 1/2', 'θ = 2nπ ± π/3', ['θ = nπ + (−1)ⁿ π/3', 'θ = nπ ± π/3', 'θ = 2nπ ± π/6']], ['tan θ = √3', 'θ = nπ + π/3', ['θ = 2nπ + π/3', 'θ = nπ ± π/6', 'θ = nπ + (−1)ⁿ π/3']],
     ['tan θ = 1', 'θ = nπ + π/4', ['θ = 2nπ ± π/4', 'θ = nπ + (−1)ⁿ π/4', 'θ = nπ/4']], ['sin θ = 0', 'θ = nπ', ['θ = 2nπ', 'θ = (2n + 1)π/2', 'θ = nπ/2']], ['cos θ = 0', 'θ = (2n + 1)π/2', ['θ = nπ', 'θ = 2nπ', 'θ = nπ + π/4']], ['cos θ = −1/2', 'θ = 2nπ ± 2π/3', ['θ = 2nπ ± π/3', 'θ = nπ ± 2π/3', 'θ = nπ + (−1)ⁿ 2π/3']], ['sin² θ = 1/4', 'θ = nπ ± π/6', ['θ = nπ + (−1)ⁿ π/6', 'θ = 2nπ ± π/6', 'θ = nπ ± π/3']]];
@@ -229,7 +229,7 @@
     ['cos 15°', '(√6 + √2)/4', ['(√6 − √2)/4', '(√3 + 1)/4', '(√2 − 1)/2']], ['sin 15°', '(√6 − √2)/4', ['(√6 + √2)/4', '(√3 − 1)/2', '(2 − √3)/2']], ['sin 18°', '(√5 − 1)/4', ['(√5 + 1)/4', '(√5 − 1)/2', '√5/4']], ['cos 36°', '(√5 + 1)/4', ['(√5 − 1)/4', '(√5 + 1)/2', '√5/4']]];
   kind('cm_t11', 'Trigonometry II: compound and multiple angles', (R, L) => {
     if (R.r() < 0.25) { const [e, v, w] = pick(R, [['sin 105° + cos 105°', '1/√2', ['−1/√2', '√2', '0']], ['cos² 15° − sin² 15°', '√3/2', ['1/2', '1', '1/√2']], ['2 sin 15° cos 15°', '1/2', ['√3/2', '1', '1/4']], ['tan 22½°', '√2 − 1', ['√2 + 1', '1/√2', '2 − √2']], ['sin 75° cos 15° + cos 75° sin 15°', '1', ['0', '1/2', '√3/2']], ['(1 − tan² 15°)/(1 + tan² 15°)', '√3/2', ['1/2', '1/√3', '√3']]]);
-      return q4(R, `The value of ${e} is`, v, w, [`Use the compound / double angle identity it hides (sin(A + B), cos 2A = cos²A − sin²A, sin 2A = 2 sin A cos A, cos 2A = (1 − tan²A)/(1 + tan²A)).`, `${e} = ${v}.`]); }
+      return q4(R, `The value of ${e} is`, v, w, [`Spot the compound or double angle identity it hides.`, `Useful: sin(A + B); cos 2A = cos²A − sin²A; sin 2A = 2 sin A cos A; cos 2A = (1 − tan²A)/(1 + tan²A).`, `${e} = ${v}.`]); }
     if (R.r() < 0.5) { const [e, v, w] = pick(R, TV); return q4(R, `The value of ${e} is`, v, w, [`Write the angle as a sum or difference of standard angles (e.g. 75° = 45° + 30°) and use sin(A ± B), cos(A ± B), tan(A ± B).`, `${e} = ${v}.`]); }
     const [s, c] = pick(R, [[3, 5], [4, 5], [5, 13], [12, 13], [8, 17]]), cs = Math.round(Math.sqrt(c * c - s * s)), s2 = fr(2 * s * cs, c * c), c2 = fr(cs * cs - s * s, c * c);
     const want = R.r() < 0.5;

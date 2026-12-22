@@ -1,0 +1,44 @@
+{
+ "kind": "cp_ktg_rms",
+ "auto": 1,
+ "items": [
+  {
+   "title": "RMS speed and temperature",
+   "goal": "v ∝ √(T/M). Twice the speed needs four times the kelvin temperature.",
+   "demo": {
+    "title": "Solved example",
+    "q": "The temperature of a gas is 227 °C. To make the rms speed of its molecules 2 times, the temperature must be raised to",
+    "opts": {
+     "A": "2000 °C",
+     "B": "908 °C",
+     "C": "1727 °C",
+     "D": "727 °C"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "Temperature measures the average kinetic energy of molecules; ½mv² ∝ T."
+      ],
+      "again": "v ∝ √(T/M). Twice the speed needs four times the kelvin temperature."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "v(rms) = √(3RT/M) ⇒ v ∝ √T (T in kelvin)."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "2 times speed ⇒ 4 times T: 500 K × 4 = 2000 K = 1727 °C."
+      ]
+     }
+    ],
+    "answer": "So the right answer is C, 1727 °C.",
+    "trap": "Multiplying the °C value — always change to kelvin first.",
+    "tip": "Convert °C → K, square the speed factor, convert back."
+   }
+  }
+ ]
+}

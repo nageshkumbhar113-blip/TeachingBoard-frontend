@@ -1,0 +1,44 @@
+{
+ "kind": "cm_c11",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Circle: centre and radius",
+   "goal": "Centre = (−½ coefficient of x, −½ coefficient of y).",
+   "demo": {
+    "title": "Solved example",
+    "q": "The radius of the circle x² + y² + 4x − 6y − 23 = 0 is",
+    "opts": {
+     "A": "36",
+     "B": "7",
+     "C": "6",
+     "D": "√23"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "Completing the square turns the general equation into (x − h)² + (y − k)² = r²."
+      ],
+      "again": "Centre = (−½ coefficient of x, −½ coefficient of y)."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "x² + y² + 2gx + 2fy + c = 0 has centre (−g, −f) and radius √(g² + f² − c)."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "g = 2, f = -3, c = -23: r = √(4 + 9 − (-23)) = 6."
+      ]
+     }
+    ],
+    "answer": "So the right answer is C, 6.",
+    "trap": "Forgetting to change the sign (taking the centre as (g, f)).",
+    "tip": "Halve, then change the sign."
+   }
+  }
+ ]
+}

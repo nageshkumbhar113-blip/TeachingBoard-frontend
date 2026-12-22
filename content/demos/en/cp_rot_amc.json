@@ -1,0 +1,44 @@
+{
+ "kind": "cp_rot_amc",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Conservation of angular momentum",
+   "goal": "I down by k ⇒ ω up by k ⇒ kinetic energy up by k (use K = L²/2I).",
+   "demo": {
+    "title": "Solved example",
+    "q": "When a spinning body pulls in its mass, its moment of inertia becomes 1/2 of the first value. Its rotational kinetic energy becomes",
+    "opts": {
+     "A": "unchanged",
+     "B": "1/2 times",
+     "C": "4 times",
+     "D": "2 times"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "With no outside torque, Iω stays the same: smaller I means faster spin."
+      ],
+      "again": "I down by k ⇒ ω up by k ⇒ kinetic energy up by k (use K = L²/2I)."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "L = Iω is conserved ⇒ ω becomes 2 times."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "K = L²/(2I): L is fixed and I is 1/2 ⇒ K becomes 2 times (the work done by the muscles adds energy)."
+      ]
+     }
+    ],
+    "answer": "So the right answer is D, 2 times.",
+    "trap": "Thinking kinetic energy stays the same — only angular momentum is conserved.",
+    "tip": "Write I₁ω₁ = I₂ω₂ first."
+   }
+  }
+ ]
+}

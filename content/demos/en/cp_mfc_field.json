@@ -1,0 +1,44 @@
+{
+ "kind": "cp_mfc_field",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Magnetic field of a wire, loop, solenoid",
+   "goal": "Wire: μ₀I/2πr. Loop centre: μ₀NI/2R. Solenoid: μ₀nI.",
+   "demo": {
+    "title": "Solved example",
+    "q": "The magnetic field at 2 cm from a long straight wire carrying 5 A is (μ₀ = 4π × 10⁻⁷ T m/A)",
+    "opts": {
+     "A": "2.5 × 10⁻³ T",
+     "B": "2.5 × 10⁻⁵ T",
+     "C": "3.14 × 10⁻⁴ T",
+     "D": "5 × 10⁻⁵ T"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "A current makes circles of magnetic field round it; a coil adds the fields of all its turns."
+      ],
+      "again": "Wire: μ₀I/2πr. Loop centre: μ₀NI/2R. Solenoid: μ₀nI."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "B = μ₀ I / (2π r) = 2 × 10⁻⁷ I / r."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "B = 2 × 10⁻⁷ × 5 / 0.02 = 5 × 10⁻⁵ T."
+      ]
+     }
+    ],
+    "answer": "So the right answer is D, 5 × 10⁻⁵ T.",
+    "trap": "Mixing 2πr (wire) and 2R (loop).",
+    "tip": "Which shape? Then which formula."
+   }
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "kind": "cp_wop_polar",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Polarisation: Brewster’s law and Malus’ law",
+   "goal": "Brewster: tan θ = n (then reflected and refracted rays are at 90°). Malus: cos², not cos.",
+   "demo": {
+    "title": "Solved example",
+    "q": "Light is reflected from a surface of refractive index √3. The polarising (Brewster) angle is",
+    "opts": {
+     "A": "30°",
+     "B": "45°",
+     "C": "60°",
+     "D": "90°"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "Light waves vibrate across the direction of travel; a polaroid passes only one direction."
+      ],
+      "again": "Brewster: tan θ = n (then reflected and refracted rays are at 90°). Malus: cos², not cos."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "Brewster’s law: tan θp = n."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "tan θp = √3 ⇒ θp = 60°."
+      ]
+     }
+    ],
+    "answer": "So the right answer is C, 60°.",
+    "trap": "Using cos θ in Malus’ law.",
+    "tip": "Square the cosine."
+   }
+  }
+ ]
+}

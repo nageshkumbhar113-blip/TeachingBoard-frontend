@@ -1,0 +1,44 @@
+{
+ "kind": "cp_rot_roll",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Rolling motion: energy share and acceleration on an incline",
+   "goal": "Race down an incline: solid sphere wins, then disc, then hollow sphere, ring last.",
+   "demo": {
+    "title": "Solved example",
+    "q": "A disc rolls down an incline of 53° without slipping. Its acceleration is (g = 10 m/s², sin 53° = 0.8)",
+    "opts": {
+     "A": "5.71 m/s²",
+     "B": "5.33 m/s²",
+     "C": "4.8 m/s²",
+     "D": "4 m/s²"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "A rolling body shares its energy between moving forward and spinning; the more it must spin (larger K²/R²), the slower it rolls down."
+      ],
+      "again": "Race down an incline: solid sphere wins, then disc, then hollow sphere, ring last."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "a = g sin θ / (1 + K²/R²)."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "For a disc, K²/R² = 0.5: a = 10 × 0.8 / 1.5 = 5.33 m/s²."
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, 5.33 m/s².",
+    "trap": "Using g sin θ (that is sliding with no friction, no rolling).",
+    "tip": "Find K²/R² of the body first: ring 1, hollow sphere 2/3, disc 1/2, solid sphere 2/5."
+   }
+  }
+ ]
+}

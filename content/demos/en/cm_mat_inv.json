@@ -1,0 +1,50 @@
+{
+ "kind": "cm_mat_inv",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Matrices: inverse of a 2 × 2 matrix, determinant",
+   "goal": "adj [a b ; c d] = [d −b ; −c a]; then divide by ad − bc.",
+   "demo": {
+    "title": "Solved example",
+    "q": "If A = [2 4 ; 2 5], then A⁻¹ is",
+    "opts": {
+     "A": "(1/2) [5 4 ; 2 2]",
+     "B": "(1/2) [5 −4 ; −2 2]",
+     "C": "(1/2) [2 −4 ; −2 5]",
+     "D": "−(1/2) [5 −4 ; −2 2]"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "A matrix has an inverse only when its determinant is not zero; for 2 × 2, swap the diagonal and change the signs of the others."
+      ],
+      "again": "adj [a b ; c d] = [d −b ; −c a]; then divide by ad − bc."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "|A| = 2×5 − (4)(2) = 2."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "A⁻¹ = (1/|A|) adj A, and adj [a b ; c d] = [d −b ; −c a]."
+      ]
+     },
+     {
+      "h": "Step 3",
+      "board": [
+       "A⁻¹ = (1/2) [5 −4 ; −2 2]."
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, (1/2) [5 −4 ; −2 2].",
+    "trap": "Swapping b and c in place of changing their signs.",
+    "tip": "Check A × A⁻¹ = I on one entry."
+   }
+  }
+ ]
+}

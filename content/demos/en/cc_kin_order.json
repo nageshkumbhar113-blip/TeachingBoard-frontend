@@ -1,0 +1,44 @@
+{
+ "kind": "cc_kin_order",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Rate laws: first-order half-life and decay, zero order, order from data, temperature",
+   "goal": "First order: t½ = 0.693/k (does not depend on concentration); after n half-lives (1/2)ⁿ is left. Zero order: t½ = [A]₀/2k.",
+   "demo": {
+    "title": "Solved example",
+    "q": "The rate constant of a first-order reaction is 0.01 s⁻¹. The time for 99% completion is",
+    "opts": {
+     "A": "461 s",
+     "B": "69.3 s",
+     "C": "921 s",
+     "D": "230 s"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "The order tells how strongly the rate follows the concentration; first-order reactions lose the same FRACTION in equal times."
+      ],
+      "again": "First order: t½ = 0.693/k (does not depend on concentration); after n half-lives (1/2)ⁿ is left. Zero order: t½ = [A]₀/2k."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "t = (2.303 / k) log₁₀([A]₀/[A]); [A]₀/[A] = 100/1 = 100."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "t = (2.303 / 0.01) × 2 = 461 s."
+      ]
+     }
+    ],
+    "answer": "So the right answer is A, 461 s.",
+    "trap": "Using log of the fraction reacted instead of [A]₀/[A] (the fraction LEFT).",
+    "tip": "99% needs twice the time of 90%; 99.9% three times."
+   }
+  }
+ ]
+}

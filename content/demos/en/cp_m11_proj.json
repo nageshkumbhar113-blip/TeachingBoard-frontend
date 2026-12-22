@@ -1,0 +1,44 @@
+{
+ "kind": "cp_m11_proj",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Projectile: range, height, time of flight",
+   "goal": "Range is greatest at 45°; θ and 90° − θ give the same range.",
+   "demo": {
+    "title": "Solved example",
+    "q": "A ball is thrown at 50 m/s at 30° to the horizontal. Its horizontal range is (g = 10 m/s²)",
+    "opts": {
+     "A": "217 m",
+     "B": "250 m",
+     "C": "31.2 m",
+     "D": "5 m"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "Sideways the ball keeps a steady speed; up and down it slows, stops and falls — the two parts are separate."
+      ],
+      "again": "Range is greatest at 45°; θ and 90° − θ give the same range."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "R = u² sin 2θ / g."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "sin 60° = 0.866 ⇒ R = 2500 × 0.866 / 10 = 217 m."
+      ]
+     }
+    ],
+    "answer": "So the right answer is A, 217 m.",
+    "trap": "Using sin θ in place of sin 2θ for the range.",
+    "tip": "Split u into u cos θ and u sin θ."
+   }
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "kind": "cc_halo",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Halogen derivatives: named reactions, SN1 / SN2, tests",
+   "goal": "SN2: 1° fastest, one step, inversion. SN1: 3° fastest, carbocation, racemisation. Aqueous KOH → alcohol; alcoholic KOH → alkene.",
+   "demo": {
+    "title": "Solved example",
+    "q": "Alkyl halides with alcoholic KOH mainly give",
+    "opts": {
+     "A": "ethers",
+     "B": "alcohols",
+     "C": "alkenes (dehydrohalogenation)",
+     "D": "alkanes"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "The C–X bond is polar: nucleophiles attack the carbon (substitution) or bases pull off H and X (elimination)."
+      ],
+      "again": "SN2: 1° fastest, one step, inversion. SN1: 3° fastest, carbocation, racemisation. Aqueous KOH → alcohol; alcoholic KOH → alkene."
+     },
+     {
+      "h": "Solve",
+      "board": [
+       "Alcoholic KOH removes HX (β-elimination)."
+      ]
+     }
+    ],
+    "answer": "So the right answer is C, alkenes (dehydrohalogenation).",
+    "trap": "Swapping the products of aqueous and alcoholic KOH.",
+    "tip": "Ask: is the carbon crowded (SN1) or open (SN2)?"
+   }
+  }
+ ]
+}

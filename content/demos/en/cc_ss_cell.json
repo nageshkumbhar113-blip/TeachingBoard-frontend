@@ -1,0 +1,50 @@
+{
+ "kind": "cc_ss_cell",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Cubic cells: particles per cell, density, radius and edge, packing",
+   "goal": "Atoms per cell: sc 1, bcc 2, fcc 4. Touching line: sc edge (a = 2r), bcc body diagonal (√3a = 4r), fcc face diagonal (√2a = 4r).",
+   "demo": {
+    "title": "Solved example",
+    "q": "A metal (molar mass 108 g mol⁻¹) forms a face-centred cubic (fcc) lattice with edge length 300 pm. Its density is (Nₐ = 6.022 × 10²³ mol⁻¹)",
+    "opts": {
+     "A": "13.3 g cm⁻³",
+     "B": "6.64 g cm⁻³",
+     "C": "2.66 × 10⁻⁵ g cm⁻³",
+     "D": "26.6 g cm⁻³"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "A unit cell is the smallest box that repeats; corner atoms are shared by 8 boxes, face atoms by 2."
+      ],
+      "again": "Atoms per cell: sc 1, bcc 2, fcc 4. Touching line: sc edge (a = 2r), bcc body diagonal (√3a = 4r), fcc face diagonal (√2a = 4r)."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "ρ = n M / (a³ Nₐ), n = 4 for fcc."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "a = 300 pm = 300 × 10⁻¹⁰ cm ⇒ a³ = 0 cm³."
+      ]
+     },
+     {
+      "h": "Step 3",
+      "board": [
+       "ρ = 4 × 108 / (0 × 6.022 × 10²³) = 26.6 g cm⁻³."
+      ]
+     }
+    ],
+    "answer": "So the right answer is D, 26.6 g cm⁻³.",
+    "trap": "Leaving pm in the density formula: change a to cm (1 pm = 10⁻¹⁰ cm).",
+    "tip": "Write n, M, a in cm first; then one line ρ = nM/(a³Nₐ)."
+   }
+  }
+ ]
+}

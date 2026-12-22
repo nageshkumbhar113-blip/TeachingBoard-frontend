@@ -1,0 +1,38 @@
+{
+ "kind": "cc_ss_defect",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Crystal defects and kinds of solids",
+   "goal": "Schottky = pair Missing (density down); Frenkel = ion Moved inside (density same).",
+   "demo": {
+    "title": "Solved example",
+    "q": "Which is an amorphous solid?",
+    "opts": {
+     "A": "Diamond",
+     "B": "Sodium chloride",
+     "C": "Quartz",
+     "D": "Glass"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "A defect is a fault in the regular order: a missing particle (vacancy) or a particle in the wrong place (interstitial)."
+      ],
+      "again": "Schottky = pair Missing (density down); Frenkel = ion Moved inside (density same)."
+     },
+     {
+      "h": "Solve",
+      "board": [
+       "Glass has no long-range order (a supercooled liquid)."
+      ]
+     }
+    ],
+    "answer": "So the right answer is D, Glass.",
+    "trap": "Saying Frenkel lowers the density.",
+    "tip": "Ask: did the particle leave the crystal or only move?"
+   }
+  }
+ ]
+}

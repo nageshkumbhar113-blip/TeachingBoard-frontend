@@ -1,0 +1,44 @@
+{
+ "kind": "cp_dual_debroglie",
+ "auto": 1,
+ "items": [
+  {
+   "title": "de Broglie wavelength",
+   "goal": "Electron: λ = 1.227/√V nm.",
+   "demo": {
+    "title": "Solved example",
+    "q": "An electron is accelerated from rest through 2500 V. Its de Broglie wavelength is (use λ = 1.227/√V nm)",
+    "opts": {
+     "A": "4.91 × 10⁻⁴ nm",
+     "B": "0.614 nm",
+     "C": "0.0245 nm",
+     "D": "0.0491 nm"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "Moving particles behave like waves; the larger the momentum, the shorter the wave."
+      ],
+      "again": "Electron: λ = 1.227/√V nm."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "λ = h/p = h/√(2meV) = 1.227/√V nm."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "λ = 1.227/√2500 = 1.227/50 = 0.0245 nm."
+      ]
+     }
+    ],
+    "answer": "So the right answer is C, 0.0245 nm.",
+    "trap": "Using 1/V in place of 1/√V.",
+    "tip": "Take the square root of V."
+   }
+  }
+ ]
+}

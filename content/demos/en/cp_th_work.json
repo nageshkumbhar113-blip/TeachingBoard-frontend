@@ -1,0 +1,50 @@
+{
+ "kind": "cp_th_work",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Work done by a gas (isobaric, isothermal)",
+   "goal": "Constant P: rectangle P × ΔV. Isothermal: nRT ln(V₂/V₁).",
+   "demo": {
+    "title": "Solved example",
+    "q": "A gas expands at a constant pressure of 10⁵ Pa from 1 litre to 3 litres. The work done by the gas is",
+    "opts": {
+     "A": "400 J",
+     "B": "200 J",
+     "C": "300 J",
+     "D": "2 × 10⁵ J"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "Work by a gas is the area under its P–V graph."
+      ],
+      "again": "Constant P: rectangle P × ΔV. Isothermal: nRT ln(V₂/V₁)."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "At constant pressure: W = P ΔV."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "ΔV = 2 litres = 2 × 10⁻³ m³."
+      ]
+     },
+     {
+      "h": "Step 3",
+      "board": [
+       "W = 10⁵ × 2 × 10⁻³ = 200 J."
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, 200 J.",
+    "trap": "Not changing litre to m³ (1 L = 10⁻³ m³).",
+    "tip": "Units first: Pa × m³ = J."
+   }
+  }
+ ]
+}

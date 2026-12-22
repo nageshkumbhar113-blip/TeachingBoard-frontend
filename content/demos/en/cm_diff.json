@@ -1,0 +1,44 @@
+{
+ "kind": "cm_diff",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Differentiation: chain rule, parametric, logarithmic",
+   "goal": "Parametric: dy/dx = (dy/dt)/(dx/dt). Power with x in the exponent: take log first.",
+   "demo": {
+    "title": "Solved example",
+    "q": "If y = (3x − 1)⁴, then dy/dx at x = 2 is",
+    "opts": {
+     "A": "7500",
+     "B": "1500",
+     "C": "500",
+     "D": "375"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "Differentiate the outside, keep the inside, then multiply by the inside’s derivative."
+      ],
+      "again": "Parametric: dy/dx = (dy/dt)/(dx/dt). Power with x in the exponent: take log first."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "Chain rule: dy/dx = n(ax + b)ⁿ⁻¹ × a."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "At x = 2: 4 × (5)³ × 3 = 1500."
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, 1500.",
+    "trap": "Forgetting to multiply by the inside’s derivative (a).",
+    "tip": "Name the inside u first."
+   }
+  }
+ ]
+}

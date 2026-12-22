@@ -1,0 +1,44 @@
+{
+ "kind": "cm_cont",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Continuity: value of k",
+   "goal": "Factor and cancel, then put the value.",
+   "demo": {
+    "title": "Solved example",
+    "q": "f(x) = 5x − 1 for x ≤ 4 and f(x) = x² + k for x > 4. If f is continuous at x = 4, then k =",
+    "opts": {
+     "A": "35",
+     "B": "3",
+     "C": "19",
+     "D": "−3"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "Continuous means no jump: the value at the point equals the limit there."
+      ],
+      "again": "Factor and cancel, then put the value."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "Left limit = 5 × 4 − 1 = 19; right limit = 16 + k."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "Equal ⇒ k = 19 − 16 = 3."
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, 3.",
+    "trap": "Taking k = 0 because the formula gives 0/0.",
+    "tip": "Find the limit first."
+   }
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "kind": "cm_con",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Conic sections: parabola, ellipse, hyperbola",
+   "goal": "Ellipse e = √(1 − b²/a²); hyperbola e = √(1 + b²/a²).",
+   "demo": {
+    "title": "Solved example",
+    "q": "For the parabola y² = 20x, the length of the latus rectum is",
+    "opts": {
+     "A": "20",
+     "B": "40",
+     "C": "10",
+     "D": "5"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "Eccentricity tells the shape: ellipse e < 1, parabola e = 1, hyperbola e > 1."
+      ],
+      "again": "Ellipse e = √(1 − b²/a²); hyperbola e = √(1 + b²/a²)."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "y² = 4ax with 4a = 20 ⇒ a = 5."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "Latus rectum = 4a = 20."
+      ]
+     }
+    ],
+    "answer": "So the right answer is A, 20.",
+    "trap": "Using + for the ellipse (gives e > 1).",
+    "tip": "Check that the ellipse’s e is less than 1."
+   }
+  }
+ ]
+}

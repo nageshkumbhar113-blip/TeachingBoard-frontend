@@ -1,0 +1,44 @@
+{
+ "kind": "cm_3d",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Line and plane: distance of a point from a plane, between parallel planes",
+   "goal": "Put the point in the plane’s left side, take the absolute value, divide by the normal’s length.",
+   "demo": {
+    "title": "Solved example",
+    "q": "The distance of the point (2, 2, 2) from the plane 2x − 3y + 6z − 5 = 0 is",
+    "opts": {
+     "A": "15/7",
+     "B": "5/7",
+     "C": "5",
+     "D": "5/49"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "The distance from a plane is measured along its normal (a, b, c)."
+      ],
+      "again": "Put the point in the plane’s left side, take the absolute value, divide by the normal’s length."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "Distance = |ax₁ + by₁ + cz₁ + d| / √(a² + b² + c²)."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "= |5| / √49 = 5/7."
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, 5/7.",
+    "trap": "Dividing by a² + b² + c² without the square root.",
+    "tip": "Normal length: (1, 2, 2) → 3, (2, 3, 6) → 7."
+   }
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "kind": "cc_x_sblock",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Groups 1 and 2: trends, compounds, diagonal relationship",
+   "goal": "Diagonal pairs: Li–Mg, Be–Al. NaHCO₃ heated → Na₂CO₃ + H₂O + CO₂.",
+   "demo": {
+    "title": "Solved example",
+    "q": "Be resembles Al; for example, both form",
+    "opts": {
+     "A": "strongly basic oxides",
+     "B": "amphoteric oxides",
+     "C": "ionic hydrides only",
+     "D": "coloured salts"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "Group 1 and 2 metals lose their outer s electrons easily — they are strong reducing agents that form ionic compounds."
+      ],
+      "again": "Diagonal pairs: Li–Mg, Be–Al. NaHCO₃ heated → Na₂CO₃ + H₂O + CO₂."
+     },
+     {
+      "h": "Solve",
+      "board": [
+       "BeO and Al₂O₃ react with acids and with bases."
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, amphoteric oxides.",
+    "trap": "Choosing Li–Na as the diagonal pair (they are in the same group).",
+    "tip": "Diagonal = one step down and one step right in the table."
+   }
+  }
+ ]
+}

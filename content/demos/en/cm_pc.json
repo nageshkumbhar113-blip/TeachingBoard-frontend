@@ -1,0 +1,44 @@
+{
+ "kind": "cm_pc",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Permutations and combinations",
+   "goal": "Handshakes ⁿC₂; diagonals n(n − 3)/2; repeated letters: divide by p!q!.",
+   "demo": {
+    "title": "Solved example",
+    "q": "At a meeting each of 10 persons shakes hands once with every other. The number of handshakes is",
+    "opts": {
+     "A": "45",
+     "B": "90",
+     "C": "100",
+     "D": "35"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "Order matters → permutation; only the group matters → combination."
+      ],
+      "again": "Handshakes ⁿC₂; diagonals n(n − 3)/2; repeated letters: divide by p!q!."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "A handshake is a choice of 2 persons: ⁿC₂."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "10C2 = 10 × 9/2 = 45."
+      ]
+     }
+    ],
+    "answer": "So the right answer is A, 45.",
+    "trap": "Using ⁿP₂ for handshakes (counts each twice).",
+    "tip": "Ask: does the order change the outcome?"
+   }
+  }
+ ]
+}

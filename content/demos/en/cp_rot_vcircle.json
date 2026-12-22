@@ -1,0 +1,44 @@
+{
+ "kind": "cp_rot_vcircle",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Vertical circle: critical speeds and tension",
+   "goal": "Top: √(gr). Bottom: √(5gr). Tension difference: 6 mg — learn the three numbers 1, 5, 6.",
+   "demo": {
+    "title": "Solved example",
+    "q": "A body is revolved in a vertical circle of radius 0.32 m. The minimum speed it must have at the lowest point to complete the circle is (g = 10 m/s²)",
+    "opts": {
+     "A": "4 m/s",
+     "B": "2.53 m/s",
+     "C": "3.58 m/s",
+     "D": "1.79 m/s"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "At the top gravity helps the tension; at the bottom tension must beat gravity. Energy links the two points (height 2r)."
+      ],
+      "again": "Top: √(gr). Bottom: √(5gr). Tension difference: 6 mg — learn the three numbers 1, 5, 6."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "Minimum speed at the top is √(gr). Energy from bottom to top: ½mv₁² = ½m(gr) + mg(2r) ⇒ v₁² = 5gr."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "v₁ = √(5 × 10 × 0.32) = √16 = 4 m/s."
+      ]
+     }
+    ],
+    "answer": "So the right answer is A, 4 m/s.",
+    "trap": "Using √(2gr) or √(4gr) at the bottom (forgetting the speed needed at the top).",
+    "tip": "Read whether the question asks the top or the bottom."
+   }
+  }
+ ]
+}

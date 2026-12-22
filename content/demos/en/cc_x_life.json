@@ -1,0 +1,38 @@
+{
+ "kind": "cc_x_life",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Chemistry in everyday life: drugs, antiseptics, antioxidants",
+   "goal": "Analgesic = pain; antipyretic = fever; antiseptic = on living tissue; antibiotic = from microbes against microbes; antioxidant = stops food going rancid.",
+   "demo": {
+    "title": "Solved example",
+    "q": "A weak antiseptic used for the eyes is",
+    "opts": {
+     "A": "iodoform",
+     "B": "boric acid",
+     "C": "tincture of iodine",
+     "D": "phenol (1%)"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "Chemistry builds the medicines and food additives we use daily; each class is named by what it does."
+      ],
+      "again": "Analgesic = pain; antipyretic = fever; antiseptic = on living tissue; antibiotic = from microbes against microbes; antioxidant = stops food going rancid."
+     },
+     {
+      "h": "Solve",
+      "board": [
+       "It is mild enough for the eyes."
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, boric acid.",
+    "trap": "Mixing antiseptic (on skin) and antibiotic (inside the body).",
+    "tip": "Break the word: anti-pyre (fire/fever), an-algesic (no pain)."
+   }
+  }
+ ]
+}

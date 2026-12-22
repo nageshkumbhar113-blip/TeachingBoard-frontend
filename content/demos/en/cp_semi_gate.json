@@ -1,0 +1,44 @@
+{
+ "kind": "cp_semi_gate",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Logic gates: output for given inputs",
+   "goal": "AND: all 1. OR: any 1. NAND/NOR: the opposite of AND/OR. XOR: different inputs.",
+   "demo": {
+    "title": "Solved example",
+    "q": "The output of a two-input AND gate is 1 only when",
+    "opts": {
+     "A": "at least one input is 1",
+     "B": "both inputs are 0",
+     "C": "at least one input is 0",
+     "D": "both inputs are 1"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "A gate is a rule turning input 0s and 1s into an output."
+      ],
+      "again": "AND: all 1. OR: any 1. NAND/NOR: the opposite of AND/OR. XOR: different inputs."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "AND: Y = A·B."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "So Y = 1 only when both inputs are 1."
+      ]
+     }
+    ],
+    "answer": "So the right answer is D, both inputs are 1.",
+    "trap": "Mixing NAND with NOR.",
+    "tip": "Test the (1, 1) row first."
+   }
+  }
+ ]
+}

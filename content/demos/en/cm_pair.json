@@ -1,0 +1,44 @@
+{
+ "kind": "cm_pair",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Pair of straight lines through the origin",
+   "goal": "m₁ + m₂ = −2h/b, m₁m₂ = a/b; perpendicular if a + b = 0; coincident if h² = ab.",
+   "demo": {
+    "title": "Solved example",
+    "q": "The angle between the lines represented by 2x² + 8xy − 2y² = 0 is",
+    "opts": {
+     "A": "60°",
+     "B": "45°",
+     "C": "0°",
+     "D": "90°"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "A second-degree equation with no constant and no x, y terms is two lines through the origin multiplied together."
+      ],
+      "again": "m₁ + m₂ = −2h/b, m₁m₂ = a/b; perpendicular if a + b = 0; coincident if h² = ab."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "The lines ax² + 2hxy + by² = 0 are perpendicular when a + b = 0."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "2 + (-2) = 0 ⇒ 90°."
+      ]
+     }
+    ],
+    "answer": "So the right answer is D, 90°.",
+    "trap": "Forgetting the minus sign in −2h/b.",
+    "tip": "Write a, 2h, b from the equation first."
+   }
+  }
+ ]
+}

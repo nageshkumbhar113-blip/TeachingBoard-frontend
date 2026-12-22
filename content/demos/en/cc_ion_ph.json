@@ -1,0 +1,44 @@
+{
+ "kind": "cc_ion_ph",
+ "auto": 1,
+ "items": [
+  {
+   "title": "pH: strong and weak acids/bases, degree of dissociation, buffer",
+   "goal": "Strong acid 10⁻ⁿ M → pH n; strong base 10⁻ⁿ M → pH 14 − n; weak acid [H⁺] = √(Ka c).",
+   "demo": {
+    "title": "Solved example",
+    "q": "The pH of a 0.1 M solution of a weak monobasic acid (Ka = 10⁻⁵) is",
+    "opts": {
+     "A": "1",
+     "B": "3",
+     "C": "2",
+     "D": "6"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "pH counts the H₃O⁺ ions on a log scale: each step of 1 is ten times more or less acid."
+      ],
+      "again": "Strong acid 10⁻ⁿ M → pH n; strong base 10⁻ⁿ M → pH 14 − n; weak acid [H⁺] = √(Ka c)."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "[H₃O⁺] = √(Ka c) = √(10⁻⁵ × 0.1) = 10⁻³ M."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "pH = −log₁₀(10⁻³) = 3."
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, 3.",
+    "trap": "Using pOH as the pH for a base, or log(acid/salt) in the buffer equation.",
+    "tip": "Buffer with equal acid and salt: pH = pKa at once."
+   }
+  }
+ ]
+}

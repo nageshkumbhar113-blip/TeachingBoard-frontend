@@ -1,0 +1,44 @@
+{
+ "kind": "cc_x_bond",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Bonding: hybridisation and shape, bond angle, bond order, magnetism",
+   "goal": "2 pairs sp linear 180°; 3 pairs sp² planar 120°; 4 pairs sp³ 109.5° (NH₃ 107°, H₂O 104.5°). Bond order = ½(Nb − Na).",
+   "demo": {
+    "title": "Solved example",
+    "q": "The bond order of N₂ is",
+    "opts": {
+     "A": "3",
+     "B": "0",
+     "C": "1",
+     "D": "1.5"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "Atoms mix their orbitals (hybridise) to point bonds in the best directions; lone pairs push the bonds closer."
+      ],
+      "again": "2 pairs sp linear 180°; 3 pairs sp² planar 120°; 4 pairs sp³ 109.5° (NH₃ 107°, H₂O 104.5°). Bond order = ½(Nb − Na)."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "Bond order = ½ (bonding electrons − antibonding electrons)."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "N₂: 3."
+      ]
+     }
+    ],
+    "answer": "So the right answer is A, 3.",
+    "trap": "Forgetting the lone pairs while counting for hybridisation.",
+    "tip": "Count σ bonds + lone pairs on the central atom only."
+   }
+  }
+ ]
+}

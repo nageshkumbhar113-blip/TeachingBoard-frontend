@@ -1,0 +1,44 @@
+{
+ "kind": "cm_log_neg",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Logic: negation (De Morgan, implication, quantifiers)",
+   "goal": "~(p → q) ≡ p ∧ ~q.",
+   "demo": {
+    "title": "Solved example",
+    "q": "The negation of p → q is",
+    "opts": {
+     "A": "p ∧ ~q",
+     "B": "q → p",
+     "C": "~p ∨ q",
+     "D": "~p → ~q"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "Negating swaps ∧ and ∨ and negates each part; \"if p then q\" is broken only by \"p and not q\"."
+      ],
+      "again": "~(p → q) ≡ p ∧ ~q."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "De Morgan: ~(p ∧ q) ≡ ~p ∨ ~q, ~(p ∨ q) ≡ ~p ∧ ~q; and ~(p → q) ≡ p ∧ ~q; ~(∀) ≡ ∃ … not."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "So ~(p → q) ≡ p ∧ ~q."
+      ]
+     }
+    ],
+    "answer": "So the right answer is A, p ∧ ~q.",
+    "trap": "Writing ~p → ~q for the negation of p → q (that is the inverse, not the negation).",
+    "tip": "Check with p = T, q = F."
+   }
+  }
+ ]
+}

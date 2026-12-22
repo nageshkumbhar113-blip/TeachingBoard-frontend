@@ -1,0 +1,44 @@
+{
+ "kind": "cm_de_sol",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Differential equations: solving (variables separable, linear)",
+   "goal": "dy/dx = ky ⇒ y = ce^(kx). Linear: I.F. = e^(∫P dx).",
+   "demo": {
+    "title": "Solved example",
+    "q": "The integrating factor of dy/dx + 4y/x = x² (x > 0) is",
+    "opts": {
+     "A": "e^(4x)",
+     "B": "x⁻⁴",
+     "C": "4x",
+     "D": "x⁴"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "Separate the variables (y with dy, x with dx) and integrate both sides."
+      ],
+      "again": "dy/dx = ky ⇒ y = ce^(kx). Linear: I.F. = e^(∫P dx)."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "For dy/dx + P y = Q, I.F. = e^(∫P dx)."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "P = 4/x ⇒ ∫P dx = 4 log x ⇒ I.F. = x⁴."
+      ]
+     }
+    ],
+    "answer": "So the right answer is D, x⁴.",
+    "trap": "Forgetting the constant of integration.",
+    "tip": "Write the form first: separable or linear."
+   }
+  }
+ ]
+}

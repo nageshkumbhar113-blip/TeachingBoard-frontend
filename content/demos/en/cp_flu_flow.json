@@ -1,0 +1,44 @@
+{
+ "kind": "cp_flu_flow",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Equation of continuity and Torricelli",
+   "goal": "Speed ∝ 1/d²: half the diameter → four times the speed.",
+   "demo": {
+    "title": "Solved example",
+    "q": "Water comes out of a small hole 1.25 m below the water surface in a wide tank. Its speed is (g = 10 m/s²)",
+    "opts": {
+     "A": "3.54 m/s",
+     "B": "5 m/s",
+     "C": "25 m/s",
+     "D": "7.07 m/s"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "Liquid cannot pile up in a pipe: where the pipe is narrow it must move faster."
+      ],
+      "again": "Speed ∝ 1/d²: half the diameter → four times the speed."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "Torricelli: v = √(2gh) (same as a free fall through h)."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "v = √(2 × 10 × 1.25) = 5 m/s."
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, 5 m/s.",
+    "trap": "Using v ∝ 1/d (forgetting the area goes as d²).",
+    "tip": "Area, not diameter, goes into A₁v₁ = A₂v₂."
+   }
+  }
+ ]
+}

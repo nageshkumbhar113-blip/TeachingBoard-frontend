@@ -1,0 +1,44 @@
+{
+ "kind": "cp_est_gauss",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Gauss’s law: flux and field",
+   "goal": "Closed surface: q/ε₀. One face of a cube with q at the centre: q/6ε₀.",
+   "demo": {
+    "title": "Solved example",
+    "q": "A charge of 2 μC is placed at the centre of a cube. The total electric flux through the cube is (ε₀ = 8.85 × 10⁻¹² SI units)",
+    "opts": {
+     "A": "1770 N m²/C",
+     "B": "2.26 × 10⁵ N m²/C",
+     "C": "37700 N m²/C",
+     "D": "1.36 × 10⁶ N m²/C"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "Field lines start on charges; the number crossing any closed surface depends only on the charge inside."
+      ],
+      "again": "Closed surface: q/ε₀. One face of a cube with q at the centre: q/6ε₀."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "Gauss: total flux = q/ε₀ (shape and size do not matter)."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "Φ = 2 × 10⁻⁶ / 8.85 × 10⁻¹² = 2.26 × 10⁵ N m²/C."
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, 2.26 × 10⁵ N m²/C.",
+    "trap": "Thinking the cube’s size changes the flux.",
+    "tip": "Ask: what charge is inside?"
+   }
+  }
+ ]
+}

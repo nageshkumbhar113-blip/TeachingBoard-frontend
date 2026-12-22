@@ -1,0 +1,44 @@
+{
+ "kind": "cc_ion_ksp",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Solubility product: Ksp from S, S from Ksp, common ion",
+   "goal": "AB: Ksp = S²; AB₂ or A₂B: 4S³; A₂B₃: 108S⁵.",
+   "demo": {
+    "title": "Solved example",
+    "q": "The solubility product of AgCl is 4 × 10⁻¹². Its molar solubility is",
+    "opts": {
+     "A": "1.59 × 10⁻⁴ mol L⁻¹",
+     "B": "4 × 10⁻⁶ mol L⁻¹",
+     "C": "2 × 10⁻⁶ mol L⁻¹",
+     "D": "1.41 × 10⁻⁶ mol L⁻¹"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "Ksp is the product of the ion concentrations in a saturated solution, each raised to its number in the formula."
+      ],
+      "again": "AB: Ksp = S²; AB₂ or A₂B: 4S³; A₂B₃: 108S⁵."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "Ksp = S² ⇒ S = (Ksp / 1)^(1/2)."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "S = 2 × 10⁻⁶ mol L⁻¹."
+      ]
+     }
+    ],
+    "answer": "So the right answer is C, 2 × 10⁻⁶ mol L⁻¹.",
+    "trap": "Using S² for every salt.",
+    "tip": "Write the ions with S, 2S … first, then multiply."
+   }
+  }
+ ]
+}

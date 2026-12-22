@@ -1,0 +1,44 @@
+{
+ "kind": "cp_dual_photo",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Photoelectric effect",
+   "goal": "E (eV) = 1240 / λ (nm). Kmax = E − φ; stopping potential in volts = Kmax in eV.",
+   "demo": {
+    "title": "Solved example",
+    "q": "The work function of a metal is 2.5 eV. Its threshold wavelength is (hc = 1240 eV nm)",
+    "opts": {
+     "A": "3100 nm",
+     "B": "248 nm",
+     "C": "3.1 nm",
+     "D": "496 nm"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "Light comes in packets (photons); one photon frees one electron only if its energy beats the work function."
+      ],
+      "again": "E (eV) = 1240 / λ (nm). Kmax = E − φ; stopping potential in volts = Kmax in eV."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "At threshold the photon energy equals φ: λ₀ = hc/φ."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "λ₀ = 1240/2.5 = 496 nm."
+      ]
+     }
+    ],
+    "answer": "So the right answer is D, 496 nm.",
+    "trap": "Thinking brighter light gives faster electrons (it gives more electrons).",
+    "tip": "Work in eV and nm."
+   }
+  }
+ ]
+}

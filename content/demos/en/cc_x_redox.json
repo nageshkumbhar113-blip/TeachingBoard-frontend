@@ -1,0 +1,44 @@
+{
+ "kind": "cc_x_redox",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Redox: oxidation number, oxidising and reducing agents",
+   "goal": "Sum of oxidation numbers = charge; H +1, O −2, alkali metals +1, F −1.",
+   "demo": {
+    "title": "Solved example",
+    "q": "The oxidation number of Cl in HClO₄ is",
+    "opts": {
+     "A": "+2",
+     "B": "+3",
+     "C": "+1",
+     "D": "+7"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "Redox = electron transfer: one substance loses electrons (oxidised), another gains them (reduced)."
+      ],
+      "again": "Sum of oxidation numbers = charge; H +1, O −2, alkali metals +1, F −1."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "H = +1, O = −2 (−1 in peroxides); the sum equals the charge of the species."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "Cl = +7."
+      ]
+     }
+    ],
+    "answer": "So the right answer is D, +7.",
+    "trap": "Calling the oxidising agent the substance that is oxidised.",
+    "tip": "Write the unknown as x and solve one small equation."
+   }
+  }
+ ]
+}

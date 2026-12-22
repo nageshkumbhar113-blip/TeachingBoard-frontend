@@ -1,0 +1,44 @@
+{
+ "kind": "cp_cur_potm",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Potentiometer: emfs, internal resistance",
+   "goal": "E ∝ l. Internal resistance: r = R(l₁ − l₂)/l₂.",
+   "demo": {
+    "title": "Solved example",
+    "q": "A cell balances at 400 cm on a potentiometer. When a 4 Ω resistance is joined across the cell, it balances at 300 cm. The internal resistance of the cell is",
+    "opts": {
+     "A": "12 Ω",
+     "B": "5.33 Ω",
+     "C": "1 Ω",
+     "D": "1.33 Ω"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "A potentiometer measures voltage without taking current: the voltage is proportional to the balancing length."
+      ],
+      "again": "E ∝ l. Internal resistance: r = R(l₁ − l₂)/l₂."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "r = R (l₁ − l₂) / l₂."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "r = 4 × (400 − 300) / 300 = 1.33 Ω."
+      ]
+     }
+    ],
+    "answer": "So the right answer is D, 1.33 Ω.",
+    "trap": "Dividing by l₁ in place of l₂.",
+    "tip": "l₁ is the open-circuit length (larger)."
+   }
+  }
+ ]
+}

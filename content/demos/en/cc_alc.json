@@ -1,0 +1,38 @@
+{
+ "kind": "cc_alc",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Alcohols, phenols, ethers: reactions and tests",
+   "goal": "Phenol + CHCl₃/NaOH → salicylaldehyde (Reimer–Tiemann); phenoxide + CO₂ → salicylic acid (Kolbe); RX + RONa → ether (Williamson).",
+   "demo": {
+    "title": "Solved example",
+    "q": "Phenol is more acidic than ethanol because",
+    "opts": {
+     "A": "phenol has more H atoms",
+     "B": "the phenoxide ion is stabilised by resonance",
+     "C": "phenol is a gas",
+     "D": "ethanol is an ionic compound"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "The –OH group decides the chemistry: alcohols lose H₂O or H; phenols are acidic because their anion is spread over the ring."
+      ],
+      "again": "Phenol + CHCl₃/NaOH → salicylaldehyde (Reimer–Tiemann); phenoxide + CO₂ → salicylic acid (Kolbe); RX + RONa → ether (Williamson)."
+     },
+     {
+      "h": "Solve",
+      "board": [
+       "The negative charge spreads into the ring."
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, the phenoxide ion is stabilised by resonance.",
+    "trap": "Mixing the products of Reimer–Tiemann (–CHO) and Kolbe (–COOH).",
+    "tip": "Lucas: 3° at once, 2° in a few minutes, 1° no turbidity at room temperature."
+   }
+  }
+ ]
+}

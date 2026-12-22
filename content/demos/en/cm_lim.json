@@ -1,0 +1,44 @@
+{
+ "kind": "cm_lim",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Limits: standard limits",
+   "goal": "(xⁿ − aⁿ)/(x − a) → naⁿ⁻¹; sin ax/bx → a/b; (1 + ax)^(1/x) → eᵃ.",
+   "demo": {
+    "title": "Solved example",
+    "q": "lim (x → 4) (xⁿ − 4ⁿ)/(x − 4) with n = 5 is",
+    "opts": {
+     "A": "1280",
+     "B": "5120",
+     "C": "5",
+     "D": "1024"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "A limit is the value a function approaches, even where it is not defined."
+      ],
+      "again": "(xⁿ − aⁿ)/(x − a) → naⁿ⁻¹; sin ax/bx → a/b; (1 + ax)^(1/x) → eᵃ."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "lim (x → a) (xⁿ − aⁿ)/(x − a) = n aⁿ⁻¹."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "= 5 × 4^4 = 1280."
+      ]
+     }
+    ],
+    "answer": "So the right answer is A, 1280.",
+    "trap": "Putting x = a directly and getting 0/0, then stopping.",
+    "tip": "Match the standard form."
+   }
+  }
+ ]
+}

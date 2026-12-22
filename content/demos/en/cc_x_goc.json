@@ -1,0 +1,38 @@
+{
+ "kind": "cc_x_goc",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Organic basics: hybridisation of carbon, effects, intermediates, fission",
+   "goal": "Carbocations: 3° > 2° > 1° > CH₃⁺. sp (triple), sp² (double), sp³ (single).",
+   "demo": {
+    "title": "Solved example",
+    "q": "The hybridisation of the carbon atoms in ethyne is",
+    "opts": {
+     "A": "sp",
+     "B": "sp³d",
+     "C": "sp³",
+     "D": "sp²"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "Reactions happen where electrons are rich or poor; groups that push or pull electrons decide which intermediate is stable."
+      ],
+      "again": "Carbocations: 3° > 2° > 1° > CH₃⁺. sp (triple), sp² (double), sp³ (single)."
+     },
+     {
+      "h": "Solve",
+      "board": [
+       "A triple bond: 2 σ directions ⇒ sp."
+      ]
+     }
+    ],
+    "answer": "So the right answer is A, sp.",
+    "trap": "Calling NH₃ an electrophile — it has a lone pair (nucleophile).",
+    "tip": "Ask: does it bring an electron pair or want one?"
+   }
+  }
+ ]
+}

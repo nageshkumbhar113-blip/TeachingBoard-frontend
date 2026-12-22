@@ -1,0 +1,44 @@
+{
+ "kind": "cc_soln_coll",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Colligative properties: ΔTb, ΔTf, osmotic pressure, molar mass, van't Hoff i",
+   "goal": "One line each: ΔTb = iKbm, ΔTf = iKfm, π = iMRT. For an electrolyte first count the ions (i).",
+   "demo": {
+    "title": "Solved example",
+    "q": "0.1 mol of a non-electrolyte is dissolved to make 0.5 L of solution at 300 K. Its osmotic pressure is (R = 0.08205 L atm K⁻¹ mol⁻¹)",
+    "opts": {
+     "A": "0.443 atm",
+     "B": "499 atm",
+     "C": "4.92 atm",
+     "D": "1.23 atm"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "Colligative properties depend only on the NUMBER of solute particles, not on what they are."
+      ],
+      "again": "One line each: ΔTb = iKbm, ΔTf = iKfm, π = iMRT. For an electrolyte first count the ions (i)."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "π = MRT, M = n/V = 0.2 mol L⁻¹."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "π = 0.2 × 0.08205 × 300 = 4.92 atm."
+      ]
+     }
+    ],
+    "answer": "So the right answer is C, 4.92 atm.",
+    "trap": "Forgetting i for a salt, or using grams of solution in place of kg of solvent.",
+    "tip": "Molality uses kg of SOLVENT: m = W₂ × 1000 / (M₂ W₁)."
+   }
+  }
+ ]
+}

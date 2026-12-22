@@ -1,0 +1,44 @@
+{
+ "kind": "cp_emi_emf",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Induced emf: moving rod, changing flux, self inductance",
+   "goal": "e = Blv; e = N ΔΦ/Δt; e = L ΔI/Δt.",
+   "demo": {
+    "title": "Solved example",
+    "q": "The magnetic flux through each turn of a coil of 50 turns changes by 0.02 Wb in 0.1 s. The average induced emf is",
+    "opts": {
+     "A": "10 V",
+     "B": "0.2 V",
+     "C": "0.1 V",
+     "D": "250 V"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "A changing magnetic flux through a circuit pushes charges round it; the faster the change, the larger the emf."
+      ],
+      "again": "e = Blv; e = N ΔΦ/Δt; e = L ΔI/Δt."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "Faraday: e = N ΔΦ/Δt."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "e = 50 × 0.02 / 0.1 = 10 V."
+      ]
+     }
+    ],
+    "answer": "So the right answer is A, 10 V.",
+    "trap": "Forgetting N, the number of turns.",
+    "tip": "Find the change, divide by the time."
+   }
+  }
+ ]
+}

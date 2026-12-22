@@ -1,0 +1,44 @@
+{
+ "kind": "cp_osc_vmax",
+ "auto": 1,
+ "items": [
+  {
+   "title": "SHM: maximum speed, acceleration, energy",
+   "goal": "vmax = Aω, amax = Aω², E = ½mω²A².",
+   "demo": {
+    "title": "Solved example",
+    "q": "A particle performs SHM of amplitude 10 cm and angular frequency 20 rad/s. Its maximum speed is",
+    "opts": {
+     "A": "5 × 10⁻³ m/s",
+     "B": "4 m/s",
+     "C": "40 m/s",
+     "D": "2 m/s"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "Speed is greatest at the centre, acceleration greatest at the ends; the total energy stays the same."
+      ],
+      "again": "vmax = Aω, amax = Aω², E = ½mω²A²."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "v(max) = Aω (at the mean position)."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "v = 0.1 × 20 = 2 m/s."
+      ]
+     }
+    ],
+    "answer": "So the right answer is D, 2 m/s.",
+    "trap": "Using cm in place of m.",
+    "tip": "Change cm to m first."
+   }
+  }
+ ]
+}

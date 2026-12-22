@@ -1,0 +1,44 @@
+{
+ "kind": "cc_soln_raoult",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Raoult's law, relative lowering of vapour pressure, Henry's law",
+   "goal": "Relative lowering = mole fraction of the solute: ΔP / P⁰ = x₂.",
+   "demo": {
+    "title": "Solved example",
+    "q": "The vapour pressure of a pure solvent is 20 mm Hg. A non-volatile solute is added so that its mole fraction is 0.2. The vapour pressure of the solution is",
+    "opts": {
+     "A": "19.8 mm Hg",
+     "B": "24 mm Hg",
+     "C": "4 mm Hg",
+     "D": "16 mm Hg"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "A non-volatile solute takes some places at the surface, so fewer solvent molecules escape — vapour pressure falls."
+      ],
+      "again": "Relative lowering = mole fraction of the solute: ΔP / P⁰ = x₂."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "(P₁⁰ − P) / P₁⁰ = x₂ ⇒ P = P₁⁰ (1 − x₂)."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "P = 20 × 0.8 = 16 mm Hg."
+      ]
+     }
+    ],
+    "answer": "So the right answer is D, 16 mm Hg.",
+    "trap": "Writing P = P⁰ x₂ (that is the lowering, not the new pressure).",
+    "tip": "If x₂ is small, P ≈ P⁰ − P⁰x₂."
+   }
+  }
+ ]
+}

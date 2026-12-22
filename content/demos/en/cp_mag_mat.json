@@ -1,0 +1,44 @@
+{
+ "kind": "cp_mag_mat",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Magnetic materials: susceptibility, permeability, Curie law",
+   "goal": "μr = 1 + χ. Para: χ ∝ 1/T (Curie). Ferro becomes para above the Curie temperature.",
+   "demo": {
+    "title": "Solved example",
+    "q": "A paramagnetic salt has susceptibility 0.003 at 200 K. Its susceptibility at 600 K is",
+    "opts": {
+     "A": "3.33 × 10⁻⁴",
+     "B": "3 × 10⁻³",
+     "C": "9 × 10⁻³",
+     "D": "10⁻³"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "Materials respond to a magnet in three ways: weakly pushed away (dia), weakly pulled (para), strongly pulled (ferro)."
+      ],
+      "again": "μr = 1 + χ. Para: χ ∝ 1/T (Curie). Ferro becomes para above the Curie temperature."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "Curie law: χ = C/T ⇒ χ ∝ 1/T."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "χ₂ = 0.003 × 200/600 = 10⁻³."
+      ]
+     }
+    ],
+    "answer": "So the right answer is D, 10⁻³.",
+    "trap": "Giving diamagnetic materials a positive χ.",
+    "tip": "Sign of χ tells the class."
+   }
+  }
+ ]
+}

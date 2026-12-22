@@ -1,0 +1,44 @@
+{
+ "kind": "cm_int",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Indefinite integrals: standard forms, by parts",
+   "goal": "Learn the four forms with a² and check by differentiating your answer.",
+   "demo": {
+    "title": "Solved example",
+    "q": "∫ dx/(x² + 16) is equal to",
+    "opts": {
+     "A": "log |x + √(x² + 16)| + c",
+     "B": "(1/8) log |(x − 4)/(x + 4)| + c",
+     "C": "sin⁻¹(x/4) + c",
+     "D": "(1/4) tan⁻¹(x/4) + c"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "Each standard integral is a derivative read backwards."
+      ],
+      "again": "Learn the four forms with a² and check by differentiating your answer."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "Standard forms: ∫dx/(x² + a²) = (1/a) tan⁻¹(x/a); ∫dx/√(a² − x²) = sin⁻¹(x/a); ∫dx/(x² − a²) = (1/2a) log|(x − a)/(x + a)|; ∫dx/√(x² + a²) = log|x + √(x² + a²)|."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "Here a = 4: (1/4) tan⁻¹(x/4) + c."
+      ]
+     }
+    ],
+    "answer": "So the right answer is D, (1/4) tan⁻¹(x/4) + c.",
+    "trap": "Forgetting the 1/a in front of tan⁻¹.",
+    "tip": "Spot the form, then find a."
+   }
+  }
+ ]
+}

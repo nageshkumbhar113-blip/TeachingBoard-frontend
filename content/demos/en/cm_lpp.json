@@ -1,0 +1,50 @@
+{
+ "kind": "cm_lpp",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Linear programming: optimum at a corner point",
+   "goal": "List the corners, put each in Z, take the largest.",
+   "demo": {
+    "title": "Solved example",
+    "q": "Maximise Z = 4x + 5y subject to x + y ≤ 7, x ≤ 2, y ≤ 6, x ≥ 0, y ≥ 0. The maximum value of Z is",
+    "opts": {
+     "A": "34",
+     "B": "33",
+     "C": "8",
+     "D": "30"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "For a bounded feasible region the best value of a linear Z is always at a corner point."
+      ],
+      "again": "List the corners, put each in Z, take the largest."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "The feasible region is bounded; its corner points are (0, 0), (2, 0), (2, 5), (1, 6), (0, 6)."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "Z at these points: 0, 8, 33, 34, 30."
+      ]
+     },
+     {
+      "h": "Step 3",
+      "board": [
+       "Maximum Z = 34 at (1, 6). (38 at (2, 6) is not allowed: 2 + 6 > 7.)"
+      ]
+     }
+    ],
+    "answer": "So the right answer is A, 34.",
+    "trap": "Using (p, q) where both limits meet — it may break x + y ≤ s.",
+    "tip": "Check every corner against all the constraints."
+   }
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "kind": "cp_th_engine",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Carnot engine efficiency and refrigerator",
+   "goal": "η = 1 − Tc/Th; refrigerator COP = Tc/(Th − Tc).",
+   "demo": {
+    "title": "Solved example",
+    "q": "A Carnot engine works between 1000 K and 400 K. Its efficiency is",
+    "opts": {
+     "A": "150%",
+     "B": "40%",
+     "C": "60%",
+     "D": "70%"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "No engine can turn all heat into work; the colder the sink compared with the source, the better the engine."
+      ],
+      "again": "η = 1 − Tc/Th; refrigerator COP = Tc/(Th − Tc)."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "η = 1 − T(cold)/T(hot)."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "η = 1 − 400/1000 = 0.6 = 60%."
+      ]
+     }
+    ],
+    "answer": "So the right answer is C, 60%.",
+    "trap": "Using °C temperatures.",
+    "tip": "Kelvin only; check η < 1."
+   }
+  }
+ ]
+}

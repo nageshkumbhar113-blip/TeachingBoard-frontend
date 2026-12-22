@@ -1,0 +1,50 @@
+{
+ "kind": "cc_bio",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Biomolecules: carbohydrates, proteins, nucleic acids",
+   "goal": "Glucose aldo, fructose keto; sucrose = glucose + fructose; DNA has T and deoxyribose, RNA has U and ribose.",
+   "demo": {
+    "title": "Solved example",
+    "q": "Which of these statements is / are correct?\n(I) The base present in RNA but not in DNA is thymine.\n(II) The sugar present in DNA is 2-deoxyribose.\n(III) Sucrose on hydrolysis gives glucose and fructose.",
+    "opts": {
+     "A": "II and III",
+     "B": "I and II",
+     "C": "III only",
+     "D": "I only"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "Big molecules of life are built from small units: sugars (carbohydrates), amino acids (proteins), nucleotides (nucleic acids)."
+      ],
+      "again": "Glucose aldo, fructose keto; sucrose = glucose + fructose; DNA has T and deoxyribose, RNA has U and ribose."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "(I) Wrong — The base present in RNA but not in DNA is uracil."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "(II) Correct — DNA = deoxyribonucleic acid."
+      ]
+     },
+     {
+      "h": "Step 3",
+      "board": [
+       "(III) Correct — Sucrose = glucose + fructose joined by a glycosidic link."
+      ]
+     }
+    ],
+    "answer": "So the right answer is A, II and III.",
+    "trap": "Saying RNA has thymine.",
+    "tip": "Name the unit first, then the link: glycosidic (sugars), peptide (proteins)."
+   }
+  }
+ ]
+}

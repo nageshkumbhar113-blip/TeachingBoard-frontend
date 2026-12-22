@@ -1,0 +1,50 @@
+{
+ "kind": "cm_t11",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Trigonometry II: compound and multiple angles",
+   "goal": "sin 2A = 2 sin A cos A; cos 2A = 1 − 2 sin²A.",
+   "demo": {
+    "title": "Solved example",
+    "q": "The value of sin 105° + cos 105° is",
+    "opts": {
+     "A": "0",
+     "B": "−1/√2",
+     "C": "√2",
+     "D": "1/√2"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "Odd angles like 15° and 75° are sums or differences of 30°, 45°, 60°."
+      ],
+      "again": "sin 2A = 2 sin A cos A; cos 2A = 1 − 2 sin²A."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "Spot the compound or double angle identity it hides."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "Useful: sin(A + B); cos 2A = cos²A − sin²A; sin 2A = 2 sin A cos A; cos 2A = (1 − tan²A)/(1 + tan²A)."
+      ]
+     },
+     {
+      "h": "Step 3",
+      "board": [
+       "sin 105° + cos 105° = 1/√2."
+      ]
+     }
+    ],
+    "answer": "So the right answer is D, 1/√2.",
+    "trap": "Writing sin 2A = 2 sin A.",
+    "tip": "Find cos A from a right triangle first."
+   }
+  }
+ ]
+}

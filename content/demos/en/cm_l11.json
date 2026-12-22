@@ -1,0 +1,44 @@
+{
+ "kind": "cm_l11",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Straight line: slope, distance from a line",
+   "goal": "Choose (3, 4, 5)-type lines: √(a² + b²) is then a whole number.",
+   "demo": {
+    "title": "Solved example",
+    "q": "The perpendicular distance of the point (2, −1) from the line 8x + 15y + 10 = 0 is",
+    "opts": {
+     "A": "9/17",
+     "B": "11",
+     "C": "11/289",
+     "D": "11/17"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "The slope is the rise over the run; the distance from a line is along its perpendicular."
+      ],
+      "again": "Choose (3, 4, 5)-type lines: √(a² + b²) is then a whole number."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "d = |ax₁ + by₁ + c| / √(a² + b²)."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "= |11| / 17 = 11/17."
+      ]
+     }
+    ],
+    "answer": "So the right answer is D, 11/17.",
+    "trap": "Swapping rise and run.",
+    "tip": "Keep the order of the points the same in both differences."
+   }
+  }
+ ]
+}

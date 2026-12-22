@@ -1,0 +1,44 @@
+{
+ "kind": "cp_est_cap",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Capacitors: capacitance, dielectric, energy, combination",
+   "goal": "Capacitors: series like resistors in parallel, parallel simply add. U = ½CV² = Q²/2C.",
+   "demo": {
+    "title": "Solved example",
+    "q": "A 4 μF capacitor is charged to 20 V. The energy stored in it is",
+    "opts": {
+     "A": "1.6 × 10⁻³ J",
+     "B": "800 J",
+     "C": "8 × 10⁻⁴ J",
+     "D": "4 × 10⁻⁵ J"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "A capacitor stores charge on two plates; a dielectric weakens the field inside so more charge fits for the same voltage."
+      ],
+      "again": "Capacitors: series like resistors in parallel, parallel simply add. U = ½CV² = Q²/2C."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "U = ½CV²."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "U = ½ × 4 × 10⁻⁶ × 20² = 8 × 10⁻⁴ J."
+      ]
+     }
+    ],
+    "answer": "So the right answer is C, 8 × 10⁻⁴ J.",
+    "trap": "Adding capacitances in series.",
+    "tip": "Keep μF and pF as powers of ten."
+   }
+  }
+ ]
+}

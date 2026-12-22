@@ -1,0 +1,44 @@
+{
+ "kind": "cm_bin",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Binomial distribution: probability, mean, variance",
+   "goal": "Mean np, variance npq, so q = variance/mean.",
+   "demo": {
+    "title": "Solved example",
+    "q": "A fair coin is tossed 6 times. The probability of getting exactly 4 heads is",
+    "opts": {
+     "A": "1/64",
+     "B": "2/3",
+     "C": "5/16",
+     "D": "15/64"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "In n independent trials with the same success chance p, the count of successes is binomial."
+      ],
+      "again": "Mean np, variance npq, so q = variance/mean."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "P(X = r) = ⁿCᵣ pʳ qⁿ⁻ʳ, p = q = 1/2."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "= 6C4 / 2^6 = 15/64 = 15/64."
+      ]
+     }
+    ],
+    "answer": "So the right answer is D, 15/64.",
+    "trap": "A variance bigger than the mean is impossible (q < 1).",
+    "tip": "Divide variance by mean to get q."
+   }
+  }
+ ]
+}

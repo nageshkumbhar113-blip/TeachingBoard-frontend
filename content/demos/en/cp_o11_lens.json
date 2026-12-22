@@ -1,0 +1,44 @@
+{
+ "kind": "cp_o11_lens",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Lens and mirror formula, power, refraction",
+   "goal": "P (D) = 100/f (cm). Lenses in contact: powers add. sin C = 1/n.",
+   "demo": {
+    "title": "Solved example",
+    "q": "A coin lies at the bottom of a tank of water (refractive index 4/3) 20 cm deep. Seen from above, it appears raised by",
+    "opts": {
+     "A": "15 cm",
+     "B": "11.3 cm",
+     "C": "5 cm",
+     "D": "6.67 cm"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "A lens bends light to a point; sign rules keep track of which side the object and image are on."
+      ],
+      "again": "P (D) = 100/f (cm). Lenses in contact: powers add. sin C = 1/n."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "Apparent depth = real depth / n = 20/1.33 = 15 cm."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "Shift = 20 − 15 = 5 cm."
+      ]
+     }
+    ],
+    "answer": "So the right answer is C, 5 cm.",
+    "trap": "Forgetting the sign of u (object distance is negative).",
+    "tip": "Write u with its sign before putting it in."
+   }
+  }
+ ]
+}

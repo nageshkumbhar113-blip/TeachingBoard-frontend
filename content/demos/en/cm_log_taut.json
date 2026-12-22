@@ -1,0 +1,44 @@
+{
+ "kind": "cm_log_taut",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Logic: tautology / contradiction; converse, inverse, contrapositive",
+   "goal": "p → q ≡ ~q → ~p (contrapositive).",
+   "demo": {
+    "title": "Solved example",
+    "q": "The statement pattern p → (p ∨ q) is",
+    "opts": {
+     "A": "a contradiction",
+     "B": "none of these",
+     "C": "a contingency",
+     "D": "a tautology"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "A tautology is true in every case; a contradiction is false in every case."
+      ],
+      "again": "p → q ≡ ~q → ~p (contrapositive)."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "Make its truth table for the four cases of p, q."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "All T → tautology; all F → contradiction; mixed → contingency. p → (p ∨ q) is a tautology."
+      ]
+     }
+    ],
+    "answer": "So the right answer is D, a tautology.",
+    "trap": "Thinking the converse is equivalent to the statement.",
+    "tip": "Try p = T, q = F."
+   }
+  }
+ ]
+}

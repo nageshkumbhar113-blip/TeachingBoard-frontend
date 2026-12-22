@@ -1,0 +1,44 @@
+{
+ "kind": "cc_x_atom",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Atom: Bohr energy and radius, quantum numbers, orbitals, de Broglie",
+   "goal": "H atom: Eₙ = −2.18 × 10⁻¹⁸/n² J, rₙ = 52.9 n² pm; shell: n² orbitals, 2n² electrons; l = 0 … n − 1.",
+   "demo": {
+    "title": "Solved example",
+    "q": "The number of orbitals in the shell with n = 2 is",
+    "opts": {
+     "A": "8",
+     "B": "4",
+     "C": "40",
+     "D": "2"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "Electrons sit in energy levels; an electron jumps between levels by taking in or giving out exactly the energy difference."
+      ],
+      "again": "H atom: Eₙ = −2.18 × 10⁻¹⁸/n² J, rₙ = 52.9 n² pm; shell: n² orbitals, 2n² electrons; l = 0 … n − 1."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "A shell has n² orbitals."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "2² = 4."
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, 4.",
+    "trap": "Using n in place of n² for the radius or the energy.",
+    "tip": "Energy is negative and rises towards 0 as n grows."
+   }
+  }
+ ]
+}

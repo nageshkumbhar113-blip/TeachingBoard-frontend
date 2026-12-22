@@ -1,0 +1,44 @@
+{
+ "kind": "cp_ktg_gamma",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Degrees of freedom, Cp, Cv and γ",
+   "goal": "γ = 1 + 2/f: 3 → 5/3, 5 → 7/5, 6 → 4/3.",
+   "demo": {
+    "title": "Solved example",
+    "q": "The molar specific heat at constant volume of a diatomic (e.g. O₂, rigid) ideal gas is",
+    "opts": {
+     "A": "7R/2",
+     "B": "3R/2",
+     "C": "5R/2",
+     "D": "3R"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "Each way a molecule can store energy (degree of freedom) gets ½kT; more ways → larger heat capacity, smaller γ."
+      ],
+      "again": "γ = 1 + 2/f: 3 → 5/3, 5 → 7/5, 6 → 4/3."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "f = 5; each degree of freedom has ½RT per mole (equipartition)."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "Cv = (f/2)R = 5R/2."
+      ]
+     }
+    ],
+    "answer": "So the right answer is C, 5R/2.",
+    "trap": "Mixing Cp and Cv (Cp is the bigger one, Cp − Cv = R).",
+    "tip": "Find f first."
+   }
+  }
+ ]
+}

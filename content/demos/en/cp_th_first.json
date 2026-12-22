@@ -1,0 +1,44 @@
+{
+ "kind": "cp_th_first",
+ "auto": 1,
+ "items": [
+  {
+   "title": "First law of thermodynamics",
+   "goal": "Q = ΔU + W. Signs: heat in +, work by the gas +.",
+   "demo": {
+    "title": "Solved example",
+    "q": "A gas does 200 J of work while its internal energy rises by 600 J. The heat supplied is",
+    "opts": {
+     "A": "200 J",
+     "B": "400 J",
+     "C": "600 J",
+     "D": "800 J"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "Heat given to a gas does two things: raises its internal energy and does work outside."
+      ],
+      "again": "Q = ΔU + W. Signs: heat in +, work by the gas +."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "Q = ΔU + W."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "Q = 600 + 200 = 800 J."
+      ]
+     }
+    ],
+    "answer": "So the right answer is D, 800 J.",
+    "trap": "Adding W in place of subtracting it.",
+    "tip": "Write the sign of every term first."
+   }
+  }
+ ]
+}

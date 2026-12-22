@@ -1,0 +1,50 @@
+{
+ "kind": "cm_trig_pv",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Inverse trigonometric functions: principal values",
+   "goal": "cos⁻¹(−x) = π − cos⁻¹x; sin⁻¹(−x) = −sin⁻¹x; tan⁻¹(−x) = −tan⁻¹x.",
+   "demo": {
+    "title": "Solved example",
+    "q": "The principal value of cot⁻¹(√3) is",
+    "opts": {
+     "A": "π/6",
+     "B": "π/4",
+     "C": "7π/6",
+     "D": "π"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "Each inverse function gives back only one angle — the one in its principal range."
+      ],
+      "again": "cos⁻¹(−x) = π − cos⁻¹x; sin⁻¹(−x) = −sin⁻¹x; tan⁻¹(−x) = −tan⁻¹x."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "Principal ranges: sin⁻¹ [−π/2, π/2]; cos⁻¹ [0, π]; tan⁻¹ (−π/2, π/2)."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "Also: cot⁻¹ (0, π); sec⁻¹ [0, π] without π/2; cosec⁻¹ [−π/2, π/2] without 0."
+      ]
+     },
+     {
+      "h": "Step 3",
+      "board": [
+       "cot⁻¹(√3) = π/6 (it lies in the principal range)."
+      ]
+     }
+    ],
+    "answer": "So the right answer is A, π/6.",
+    "trap": "Giving −π/3 for cos⁻¹(−1/2) (cos⁻¹ is never negative).",
+    "tip": "Check that your angle is inside the range."
+   }
+  }
+ ]
+}

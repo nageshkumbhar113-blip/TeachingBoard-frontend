@@ -1,0 +1,50 @@
+{
+ "kind": "cp_flu_cap",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Capillary rise",
+   "goal": "h ∝ 1/r: thinner tube, higher rise.",
+   "demo": {
+    "title": "Solved example",
+    "q": "Water (surface tension 0.075 N/m, density 1000 kg/m³, angle of contact 0°) rises in a capillary tube of radius 0.1 mm. The height of rise is (g = 10 m/s²)",
+    "opts": {
+     "A": "7.5 cm",
+     "B": "30 cm",
+     "C": "150 cm",
+     "D": "15 cm"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "Surface tension pulls the liquid up along the wall; the column stops when its weight balances that pull."
+      ],
+      "again": "h ∝ 1/r: thinner tube, higher rise."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "h = 2T cos θ / (r ρ g), and cos 0° = 1."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "r = 0.1 mm = 10⁻⁴ m."
+      ]
+     },
+     {
+      "h": "Step 3",
+      "board": [
+       "h = 2 × 0.075 / (10⁻⁴ × 1000 × 10) = 0.15 m = 15 cm."
+      ]
+     }
+    ],
+    "answer": "So the right answer is D, 15 cm.",
+    "trap": "Using the diameter in place of the radius (gives half the height).",
+    "tip": "Change mm to m before putting the numbers in."
+   }
+  }
+ ]
+}

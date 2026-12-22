@@ -1,0 +1,38 @@
+{
+ "kind": "cc_x_hc",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Hydrocarbons: addition rules, ozonolysis, conformations, aromaticity",
+   "goal": "HX to an alkene: H to the C with more H (Markovnikov); HBr + peroxide: the opposite. Ozonolysis cuts C=C into two C=O.",
+   "demo": {
+    "title": "Solved example",
+    "q": "Ozonolysis of ethene (then Zn / H₂O) gives",
+    "opts": {
+     "A": "two molecules of methanal (formaldehyde)",
+     "B": "ethanol",
+     "C": "ethanal",
+     "D": "ethanoic acid"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "C=C and C≡C bonds add reagents; the benzene ring prefers to keep its ring and substitute."
+      ],
+      "again": "HX to an alkene: H to the C with more H (Markovnikov); HBr + peroxide: the opposite. Ozonolysis cuts C=C into two C=O."
+     },
+     {
+      "h": "Solve",
+      "board": [
+       "The C=C breaks and each carbon becomes C=O."
+      ]
+     }
+    ],
+    "answer": "So the right answer is A, two molecules of methanal (formaldehyde).",
+    "trap": "Using the peroxide effect for HCl or HI (it is only for HBr).",
+    "tip": "For ozonolysis, cut the double bond and put =O on each side."
+   }
+  }
+ ]
+}

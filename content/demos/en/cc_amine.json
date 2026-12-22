@@ -1,0 +1,38 @@
+{
+ "kind": "cc_amine",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Amines: preparation, basicity, tests",
+   "goal": "Hofmann: one C less; Gabriel: 1° only; carbylamine: 1° only (bad smell); Hinsberg: 2° gives the insoluble sulfonamide.",
+   "demo": {
+    "title": "Solved example",
+    "q": "Aniline with NaNO₂ / HCl at 273–278 K gives",
+    "opts": {
+     "A": "phenol",
+     "B": "benzamide",
+     "C": "benzenediazonium chloride",
+     "D": "nitrobenzene"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "Amines are bases because of the lone pair on N; anything that pulls the lone pair away makes them weaker bases."
+      ],
+      "again": "Hofmann: one C less; Gabriel: 1° only; carbylamine: 1° only (bad smell); Hinsberg: 2° gives the insoluble sulfonamide."
+     },
+     {
+      "h": "Solve",
+      "board": [
+       "Diazotisation needs cold conditions; the salt decomposes when warm."
+      ]
+     }
+    ],
+    "answer": "So the right answer is C, benzenediazonium chloride.",
+    "trap": "Thinking Gabriel can make aniline (aryl halides do not react).",
+    "tip": "For a test, ask how many H atoms are on N."
+   }
+  }
+ ]
+}

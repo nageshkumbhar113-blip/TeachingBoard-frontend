@@ -1,0 +1,38 @@
+{
+ "kind": "cc_p_block",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Groups 16–18: trends, oxoacids, interhalogens, xenon compounds",
+   "goal": "Acid strength of HX: HF < HCl < HBr < HI; stability the other way. Xenon fluorides: XeF₂ line, XeF₄ square, XeF₆ distorted octahedron.",
+   "demo": {
+    "title": "Solved example",
+    "q": "The noble gases do not react with hydrogen because",
+    "opts": {
+     "A": "they are liquids",
+     "B": "they are metals",
+     "C": "they have a stable (completely filled) electronic configuration",
+     "D": "their atoms are very small"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "Down a group the atoms get bigger: bonds to H get weaker (more acidic, less stable) and metallic character grows."
+      ],
+      "again": "Acid strength of HX: HF < HCl < HBr < HI; stability the other way. Xenon fluorides: XeF₂ line, XeF₄ square, XeF₆ distorted octahedron."
+     },
+     {
+      "h": "Solve",
+      "board": [
+       "ns² np⁶ outer shells make them chemically inert."
+      ]
+     }
+    ],
+    "answer": "So the right answer is C, they have a stable (completely filled) electronic configuration.",
+    "trap": "Thinking HF is the strongest acid because F is most electronegative.",
+    "tip": "Ask which bond breaks — the weaker bond gives the stronger acid."
+   }
+  }
+ ]
+}
