@@ -3,7 +3,7 @@
 // Files (never in git): ~/.nks-youtube/client.json (downloaded from Cloud Console › Credentials) and token.json.
 const fs = require('fs'), path = require('path'), os = require('os');
 const DIR = path.join(os.homedir(), '.nks-youtube'), CLIENT = path.join(DIR, 'client.json'), TOKEN = path.join(DIR, 'token.json');
-const SCOPE = 'https://www.googleapis.com/auth/youtube https://www.googleapis.com/auth/yt-analytics.readonly';   // + Analytics (views, CTR, watch time) — needs a new login once
+const SCOPE = 'https://www.googleapis.com/auth/youtube https://www.googleapis.com/auth/youtube.force-ssl https://www.googleapis.com/auth/yt-analytics.readonly';   // force-ssl: captions   // + Analytics (views, CTR, watch time) — needs a new login once
 const API = 'https://www.googleapis.com/youtube/v3';
 fs.mkdirSync(DIR, { recursive: true });
 const readJ = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return d; } };
@@ -91,4 +91,13 @@ async function finish(id, { title, description, tags, publishAt, privacy = 'priv
     status: { privacyStatus: privacy, ...(privacy === 'private' ? { publishAt } : {}), selfDeclaredMadeForKids: false, embeddable: true, publicStatsViewable: true },
   });
 }
-module.exports = { DIR, ready, loginUrl, loginDone, stream, broadcast, status, complete, clearStream, drop, thumbnail, playlist, addToPlaylist, finish, call };
+// captions (SRT) for a video: the teacher's own words, so YouTube search can read them (owner 2026-12-23)
+async function captions(videoId, srt, language = 'mr') {
+  const old = await call('GET', `/captions?part=snippet&videoId=${videoId}`);
+  if ((old.items || []).some(c => c.snippet.language === language && c.snippet.trackKind !== 'asr')) return 'exists';
+  const b = 'nksCaptionPart';
+  const body = `--${b}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n` + JSON.stringify({ snippet: { videoId, language, name: language === 'mr' ? 'मराठी' : 'English', isDraft: false } }) +
+    `\r\n--${b}\r\nContent-Type: application/octet-stream\r\n\r\n${srt}\r\n--${b}--`;
+  return call('POST', 'https://www.googleapis.com/upload/youtube/v3/captions?part=snippet&uploadType=multipart', Buffer.from(body, 'utf8'), `multipart/related; boundary=${b}`);
+}
+module.exports = { captions, DIR, ready, loginUrl, loginDone, stream, broadcast, status, complete, clearStream, drop, thumbnail, playlist, addToPlaylist, finish, call };

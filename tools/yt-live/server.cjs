@@ -218,7 +218,7 @@ function recJob(j) {   // everything the page and the upload sheet need, made on
   // short English words: a Marathi text makes a 600-letter link in the description
   const waText = `Free test - ${ex.en.replace(/ \d{4}/, '')} (YT ${code})`;
   const folder = path.join(REC_DIR, fileSafe(`${ex.short} ${MED[c.lang] || c.lang}`), fileSafe(en ? shortLesson(j.lesson_en || j.lesson) : les));
-  return { ...j, sec: { 4: 72, 7: 72, aissee6: 72 }[c.exam] || 60, id: j.id || crypto.randomBytes(5).toString('hex'), key: c.key, exam: c.exam, lang: c.lang, courseName: c.name, en, ex, les, code, title, nextTitle,
+  return { ...j, sec: 25,   // owner 2026-12-23: 25 s per question in the video (the paper time made viewers leave); the voice says to pause for the full time id: j.id || crypto.randomBytes(5).toString('hex'), key: c.key, exam: c.exam, lang: c.lang, courseName: c.name, en, ex, les, code, title, nextTitle,
     level: LEVEL[en ? 'en' : 'mr'][j.no - 1], testLink, play, wa: `https://wa.me/${BOT_WA}?text=${encodeURIComponent(waText)}`, tg: TG[c.key] ? `https://t.me/${TG[c.key]}` : '', folder, base: fileSafe(title) };
 }
 const hms = ms => { const s = Math.max(0, Math.round(ms / 1000)), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60); return (h ? h + ':' + pad(m) : m) + ':' + pad(s % 60); };
@@ -256,7 +256,7 @@ function uploadSheet(j, chapters, n, asParts) {
     ...(j.nextTitle ? [`▶ पुढचा व्हिडिओ: ${j.nextTitle}`, ``] : []),
     ...ch.map(c => `${hms(c.t)} ${c.label}`), ``, hash.join(' ')];
   const pin = E ? `📝 Free test: ${j.testLink}\n💬 WhatsApp: ${j.wa}` : `📝 ही टेस्ट मोफत 👉 ${j.testLink}\n💬 WhatsApp 👉 ${j.wa}`;
-  const P = { title, description: desc.join('\n'), pin, tags, playlist: `${ex.mr} – ${MED[j.lang] || j.lang}` };
+  const P = { title, description: desc.join('\n'), pin, tags, playlist: `${ex.mr} – ${MED[j.lang] || j.lang}`, playlist2: `${kw} | ${lesName} – ${E ? "Practice Questions (Test 1–4)" : "सराव प्रश्न (टेस्ट 1–4)"}` };   // + one playlist per lesson: a series viewers watch on
   if (asParts) return P;
   return [
     '===== शीर्षक (Title) =====', P.title, '',
@@ -425,6 +425,7 @@ async function nightLive(j, test = false, win = null) {
     vid = j.vid = await YT.broadcast({ title: p0.title, description: p0.description, streamId: s.id, privacy: pub ? 'public' : 'private' });
     await YT.thumbnail(vid, png).catch(e => log('thumbnail', e.message));
     await YT.addToPlaylist(await YT.playlist(p0.playlist, NS.playlists), vid).then(saveNS).catch(e => log('playlist', e.message));
+    if (p0.playlist2) await YT.addToPlaylist(await YT.playlist(p0.playlist2, NS.playlists), vid).then(saveNS).catch(e => log('playlist2', e.message));
     // 3. the page makes the test and its voice, then OBS goes live; the video starts when YouTube says "live"
     NIGHT.msg = `${j.title}: voice`;
     j.thumb = false; j.ready = false; await pageUrl(`?rec=${j.id}&t=${Date.now()}`); await until(() => j.ready, 60 * 60e3, 'page ready');
@@ -450,6 +451,7 @@ async function nightLive(j, test = false, win = null) {
     await wait(5000); await YT.complete(vid).catch(e => log('complete', e.message));
     // 4. after the live: chapters (the page counts from its start, the video from YouTube's "live"), public time
     const shift = goAt - live + 8000 - 1500, ch = (j.end.chapters || []).map(c => ({ ...c, t: c.t + shift }));
+    if (!test && (j.end.captions || []).length) { (NS.caps = NS.caps || []).push({ vid, lang: vlangOf(j) === 'en' ? 'en' : 'mr', srt: srtOf(j.end.captions, shift, j.end.ms + shift), tries: 0 }); saveNS(); }
     const parts = uploadSheet(j, ch, j.end.n || 20, true), publishAt = test ? null : pub ? new Date().toISOString() : publishSlot(j.key);   // a day live is already public
     await wait(60000);
     let done = false;
@@ -471,6 +473,20 @@ async function nightLive(j, test = false, win = null) {
     return { error: e.message, vid };
   } finally { REC.cur = null; NIGHT.busy = false; NIGHT.lastEnd = Date.now(); }
 }
+// captions (owner 2026-12-23: YouTube search reads the words of a video; it cannot write Marathi well itself)
+const srtT = ms => { ms = Math.max(0, Math.round(ms)); const h = Math.floor(ms / 3600e3), m = Math.floor(ms % 3600e3 / 60e3), s = Math.floor(ms % 60e3 / 1000); return `${pad(h)}:${pad(m)}:${pad(s)},${String(ms % 1000).padStart(3, '0')}`; };
+function srtOf(caps, shift, endMs) {
+  const c = caps.map(x => ({ t: x.t + shift, text: String(x.text).replace(/\s+/g, ' ').trim() })).filter(x => x.text);
+  return c.map((x, i) => [i + 1, srtT(x.t) + ' --> ' + srtT(Math.min((c[i + 1] ? c[i + 1].t : endMs) - 100, x.t + 15000)), x.text, ''].join('\n')).join('\n');
+}
+async function sendCaptions() {
+  for (const c of [...(NS.caps || [])]) {
+    try { await YT.captions(c.vid, c.srt, c.lang); NS.caps = NS.caps.filter(x => x !== c); log('captions sent', c.vid); }
+    catch (e) { c.tries++; if (c.tries > 20) NS.caps = NS.caps.filter(x => x !== c); log('captions wait', c.vid, e.message.slice(0, 120)); }
+  }
+  saveNS();
+}
+setInterval(() => sendCaptions().catch(() => {}), 20 * 60e3);
 // the language the app makes this test in (student-app/dtEngine.js langFor): English medium → en (मराठी stays mr)
 const vlangOf = j => j.lang === 'en' ? (j.subject === 'मराठी' ? 'mr' : 'en') : j.lang === 'semi' ? 'semi' : 'mr';
 // ~/.nks-youtube/backend.json = { url, key } (key = Render env ENGINE_VIDEO_KEY); unsent videos wait in night.json

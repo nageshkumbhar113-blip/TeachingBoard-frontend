@@ -70,6 +70,7 @@
   async function say(t, show = true) {
     const l = langOf(t); t = speakable(t, l === 'en'); if (!t) return;
     if (DRY) { LINES.push([l, t]); return; }
+    if (window.__CAP) window.__CAP.push({ t: Date.now() - window.__T0 + 1500, text: t });   // captions for YouTube (the words of the video)
     if (show) $('t-say').textContent = t.length > 120 ? t.slice(0, 118) + '…' : t;
     const a = new Audio(sayUrl(t, l) + '&now=1');
     $('teacher').classList.add('talk');
@@ -446,25 +447,28 @@
     const chap = l => CH.push({ t: Date.now() - T0 + 1500, label: l });
     header(null); chap(T('सुरुवात', 'Start'));
     ovl(`<div class="rec-badge">${esc(ex.short)} · ${esc(J.en ? ex.en : ex.mr)}</div><h1>${esc(J.title)}</h1><p>${esc(J.level)} · ${n} ${T('प्रश्न', 'questions')} · ${T('सोडवून, सोपी पद्धत, युक्ती', 'solved, easy way, tricks')}</p><div class="bell">🔔 SUBSCRIBE</div>`);
-    await say(T('या टेस्टमधले काही प्रश्न परीक्षेत बहुतेक मुलं चुकतात. शेवटपर्यंत पाहा, प्रत्येक प्रश्नाची सोपी युक्ती मिळेल.', 'Most students get some of these questions wrong in the exam. Watch till the end, you will get an easy trick for every question.'));
-    await say(EXAM ? T(`नमस्कार! आज ${ex.mr}, ${J.les}, टेस्ट ${J.no}, ${J.level}. यात ${n} प्रश्न आहेत. प्रत्येक प्रश्न आधी स्वतः सोडवा, मग उत्तर आणि सोपी पद्धत पाहू.`, `Hello! Today, ${ex.en}, ${J.title}, ${J.level}. There are ${n} questions. Solve each one yourself first, then we see the answer and the easy way.`)
-      : T(`नमस्कार मुलांनो! आज ${ex.mr} साठी, ${J.les}, टेस्ट ${J.no}, ${J.level}. यात ${n} प्रश्न आहेत. प्रत्येक प्रश्न आधी स्वतः सोडवा, मग उत्तर आणि सोपी पद्धत पाहू.`, `Hello children! Today, for the ${ex.en}, ${J.title}, ${J.level}. There are ${n} questions. Solve each one yourself first, then we see the answer and the easy way.`));
+    await say(EXAM ? T(`${ex.mr}, ${J.les}, टेस्ट ${J.no}. यातले काही प्रश्न बहुतेक जण चुकतात. पहिला प्रश्न लगेच — आधी स्वतः सोडवा!`, `${ex.en}, ${J.title}. Most people get some of these wrong. First question right now — solve it yourself first!`)
+      : T(`${ex.mr}, ${J.les}, टेस्ट ${J.no}. यातले काही प्रश्न बहुतेक मुलं चुकतात. पहिला प्रश्न लगेच — आधी स्वतः सोडवा!`, `${ex.en}, ${J.title}. Most children get some of these wrong. First question right now — solve it yourself first!`));
+    ovlOff();
     if (run !== token) return CH;
-    chap(T('ही टेस्ट मोफत कुठे सोडवायची', 'Take this test free'));
-    ovl(`<div class="big"><img src="${qrOf(J.testLink)}" alt=""><div style="text-align:left"><h1>📝 ${T('ही टेस्ट मोफत', 'This test is free')}</h1><p>${T('QR scan करा किंवा खाली description मधली लिंक', 'Scan the QR or open the link in the description')}</p><p class="list">${T('✅ login नाही<br>✅ लगेच निकाल<br>✅ प्रत्येक चुकीवर सोपं समजावणं', '✅ No login<br>✅ Result at once<br>✅ Every mistake explained simply')}</p></div></div>`);
-    await say(T('आधी एक गोष्ट. हीच टेस्ट तुम्ही मोफत सोडवू शकता. स्क्रीनवरचा QR कोड स्कॅन करा, किंवा खाली description मधली लिंक उघडा. login लागत नाही.', 'First, one thing. You can take this same test free. Scan the QR code on the screen, or open the link in the description. No login needed.'));
-    await sleep(800); ovlOff();
     for (let i = 0; i < n; i++) {
       if (run !== token) return CH;
       const q = qs[i]; chap(T(`प्रश्न ${i + 1}`, `Question ${i + 1}`)); header(i, n);
       showQuestion(q);
       await say(readOf(q));
+      if (i === 0) await say(T(`${+J.sec || 25} सेकंद. परीक्षेसारखा पूर्ण वेळ हवा असेल तर व्हिडिओ थांबवा.`, `${+J.sec || 25} seconds. Pause the video if you want the full exam time.`));
       const sec = +J.sec || 60, mus = MUSIC.start(sec + 1); mus.up();   // the paper's own time per question (4थी / 7वी: 90 min ÷ 75 = 72 s)
       try { await timer(sec, token); } finally { mus.stop(); }
       if (run !== token) return CH;
       reveal(q); await say(T('वेळ संपली. उत्तर पाहूया.', "Time is up. Let's see the answer."));
       await explain(q, token); if (run !== token) return CH;
       await teachType(q, token); if (run !== token) return CH;
+      if (i + 1 === 3) {   // owner 2026-12-23: viewers stay when the questions start at once; the free test after question 3
+      chap(T('ही टेस्ट मोफत कुठे सोडवायची', 'Take this test free'));
+      ovl(`<div class="big"><img src="${qrOf(J.testLink)}" alt=""><div style="text-align:left"><h1>📝 ${T('ही टेस्ट मोफत', 'This test is free')}</h1><p>${T('QR scan करा किंवा खाली description मधली लिंक', 'Scan the QR or open the link in the description')}</p><p class="list">${T('✅ login नाही<br>✅ लगेच निकाल<br>✅ प्रत्येक चुकीवर सोपं समजावणं', '✅ No login<br>✅ Result at once<br>✅ Every mistake explained simply')}</p></div></div>`);
+      await say(T('आधी एक गोष्ट. हीच टेस्ट तुम्ही मोफत सोडवू शकता. स्क्रीनवरचा QR कोड स्कॅन करा, किंवा खाली description मधली लिंक उघडा. login लागत नाही.', 'First, one thing. You can take this same test free. Scan the QR code on the screen, or open the link in the description. No login needed.'));
+      await sleep(800); ovlOff();
+      }
       if (i + 1 === mid) {
         chap(T('NKs EduOrbit ॲप', 'NKs EduOrbit app'));
         ovl(`<div class="big"><img src="${qrOf(J.play)}" alt=""><div style="text-align:left"><h1>📱 NKs EduOrbit App</h1><p class="list">${T(`✅ प्रत्येक धड्याच्या 4 टेस्ट<br>✅ चूक झाली की डिजिटल टीचर तो प्रकार शिकवतो<br>✅ रोज प्रगतीचा रिपोर्ट`, `✅ 4 tests for every lesson<br>✅ A mistake? The Digital Teacher teaches that type<br>✅ Your progress every day`)}</p></div></div>`);
@@ -500,8 +504,10 @@
     await post('/api/rec/ready');
     while (!(await api('/api/rec/go?id=' + encodeURIComponent(id))).go) await sleep(300);
     const token = { id }; run = token; const T0 = Date.now();
+    window.__T0 = T0; window.__CAP = [];
     const chapters = await recPlay(qs, token, T0);
-    await post('/api/rec/end', { chapters, n: qs.length, ms: Date.now() - T0 + 1500 });
+    const captions = window.__CAP; window.__CAP = null;
+    await post('/api/rec/end', { chapters, captions, n: qs.length, ms: Date.now() - T0 + 1500 });
   }
 
   (async () => {
