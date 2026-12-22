@@ -3,7 +3,7 @@
  "lesson": "सहसंबंध",
  "title": "Analogy",
  "sub": "",
- "read_min": 8,
+ "read_min": 20,
  "paper_q": "1–3 questions every year",
  "blocks": [
   {
@@ -28,6 +28,52 @@
      ]
     }
    ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Analogy",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Word analogy"
+      },
+      {
+       "h": "Number analogy"
+      },
+      {
+       "h": "Letter analogy"
+      },
+      {
+       "h": "Figure analogy"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**Analogy:** the relation of the first pair is used in the second.",
+      "**Number relations:** square, cube, n² + 1, n³ − 1, digit sum.",
+      "**Letter relations:** gaps, opposite letters (A ↔ Z: positions add to 27)."
+     ]
+    }
+   ],
+   "n": 2
   },
   {
    "t": "step",
@@ -65,7 +111,138 @@
       ]
      ]
     }
-   ]
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types in the exam and the method",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Word",
+       "worker : tool",
+       "say it"
+      ],
+      [
+       "Number",
+       "5 : 26 :: 7 : ?",
+       "n² + 1"
+      ],
+      [
+       "Letter",
+       "AZ : BY :: CX : ?",
+       "opposite pairs"
+      ],
+      [
+       "Figure",
+       "turn, fill",
+       "change"
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "5 : 26 :: 7 : ?",
+       "50"
+      ],
+      [
+       "3 : 27 :: 4 : ?",
+       "64"
+      ],
+      [
+       "AZ : BY :: CX : ?",
+       "DW"
+      ],
+      [
+       "Carpenter : saw :: tailor : ?",
+       "needle"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "6 questions — answers in brackets",
+     "items": [
+      "6 : 35 :: 8 : ? (63)",
+      "2 : 9 :: 3 : ? (28)",
+      "BD : EG :: HJ : ? (KM)",
+      "Doctor : hospital :: teacher : ? (school)",
+      "121 : 11 :: 169 : ? (13)",
+      "C : X :: F : ? (U)"
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is yours",
+     "items": [
+      "Check squares, cubes, ±1.",
+      "Opposite letters add to 27."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "For parents and teachers",
+   "goal": "how to teach at home and in class",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Teach like this",
+     "items": [
+      "Ask the child to say the rule in words before answering.",
+      "A short timed practice of 10 questions daily helps."
+     ]
+    }
+   ],
+   "n": 8
   },
   {
    "t": "step",
@@ -86,13 +263,15 @@
       ]
      ]
     }
-   ]
+   ],
+   "n": 9
   },
   {
    "t": "trap",
    "title": "Traps",
    "items": [
-    "Do not reverse the order of the pair."
+    "Do not reverse the order of the pair.",
+    "The same rule must fit both pairs."
    ]
   }
  ]

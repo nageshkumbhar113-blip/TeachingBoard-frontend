@@ -3,7 +3,7 @@
  "lesson": "वर्तुळ — परिघ, क्षेत्रफळ व भाग",
  "title": "Circles",
  "sub": "",
- "read_min": 8,
+ "read_min": 20,
  "paper_q": "1–3 questions every year",
  "blocks": [
   {
@@ -28,6 +28,71 @@
      ]
     }
    ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Circles",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Radius, diameter, circumference"
+      },
+      {
+       "h": "Area"
+      },
+      {
+       "h": "Semicircle"
+      },
+      {
+       "h": "Circle in a square"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**d = 2r; circumference = 2πr = πd; area = πr²** (π = 22/7 or 3.14).",
+      "**Perimeter of a semicircle = πr + 2r.**",
+      "**Largest circle in a square:** diameter = side.",
+      "Distance in one turn of a wheel = circumference."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Formulas in one picture",
+   "goal": "everything from r",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "frames": [
+      {
+       "svg": "<svg class=\"qfig\" viewBox=\"0 0 300 160\" width=\"300\" height=\"160\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"100\" cy=\"80\" r=\"60\" fill=\"#fef9c3\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"100\" y1=\"80\" x2=\"160\" y2=\"80\" stroke=\"#b91c1c\" stroke-width=\"2\"/><text x=\"130\" y=\"74\" font-family=\"Nirmala UI, Noto Sans Devanagari, Mangal, Arial, sans-serif\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\">r</text><text x=\"100\" y=\"96\" font-family=\"Nirmala UI, Noto Sans Devanagari, Mangal, Arial, sans-serif\" text-anchor=\"middle\" font-size=\"11\">centre</text><text x=\"235\" y=\"50\" font-family=\"Nirmala UI, Noto Sans Devanagari, Mangal, Arial, sans-serif\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\">C = 2πr</text><text x=\"235\" y=\"80\" font-family=\"Nirmala UI, Noto Sans Devanagari, Mangal, Arial, sans-serif\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\">A = πr²</text><text x=\"235\" y=\"110\" font-family=\"Nirmala UI, Noto Sans Devanagari, Mangal, Arial, sans-serif\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\">d = 2r</text></svg>",
+       "say": "From the centre to the edge is the radius r. Diameter two r, circumference two pi r, area pi r squared."
+      }
+     ]
+    }
+   ],
+   "n": 3
   },
   {
    "t": "step",
@@ -65,7 +130,137 @@
       ]
      ]
     }
-   ]
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types in the exam and the method",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Circumference",
+       "r / d",
+       "2πr"
+      ],
+      [
+       "Area",
+       "r",
+       "πr²"
+      ],
+      [
+       "Reverse",
+       "circumference given",
+       "r = C ÷ 2π"
+      ],
+      [
+       "Wheel turns",
+       "distance",
+       "distance ÷ circumference"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "r = 7 cm",
+       "C 44, A 154"
+      ],
+      [
+       "C = 88",
+       "r = 14"
+      ],
+      [
+       "Wheel diameter 70 cm, 1.1 km",
+       "500 turns"
+      ],
+      [
+       "Largest circle in a square of side 14",
+       "area 154"
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "6 questions — answers in brackets",
+     "items": [
+      "r = 21 → C? (132)",
+      "r = 14 → A? (616)",
+      "d = 28 → r? (14)",
+      "r doubled → area? (4 times)",
+      "Semicircle r = 7 perimeter? (36)",
+      "C = 44 → area? (154)"
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is yours",
+     "items": [
+      "2πr, πr²; semicircle πr + 2r; turns = distance ÷ C."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "For parents and teachers",
+   "goal": "how to teach at home and in class",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Teach like this",
+     "items": [
+      "Ask the child to say the rule in words before answering.",
+      "A short timed practice of 10 questions daily helps."
+     ]
+    }
+   ],
+   "n": 9
   },
   {
    "t": "step",
@@ -86,13 +281,15 @@
       ]
      ]
     }
-   ]
+   ],
+   "n": 10
   },
   {
    "t": "trap",
    "title": "Traps",
    "items": [
-    "If the diameter is given, find the radius first."
+    "If the diameter is given, find the radius first.",
+    "If the diameter is given, find r first."
    ]
   }
  ]

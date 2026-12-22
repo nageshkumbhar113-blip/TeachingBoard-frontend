@@ -3,7 +3,7 @@
  "lesson": "शेकडेवारी, नफा-तोटा, सूट",
  "title": "Percentage, profit-loss and discount",
  "sub": "",
- "read_min": 8,
+ "read_min": 20,
  "paper_q": "1–3 questions every year",
  "blocks": [
   {
@@ -43,6 +43,53 @@
   },
   {
    "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Percentage, profit-loss and discount",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Percentage"
+      },
+      {
+       "h": "Profit and loss per cent"
+      },
+      {
+       "h": "Marked price and discount"
+      },
+      {
+       "h": "Votes, commission, mixtures"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**Profit % = profit ÷ CP × 100**; loss % also on CP.",
+      "**Discount** is on the marked price; SP = MP − discount.",
+      "**Commission:** a fixed per cent on sales.",
+      "**Percentage change** = change ÷ original × 100."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
    "title": "Percentage, profit-loss and discount",
    "goal": "Rule and method",
    "min": 3,
@@ -73,7 +120,137 @@
       ]
      ]
     }
-   ]
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types in the exam and the method",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Profit / loss %",
+       "CP, SP",
+       "on CP"
+      ],
+      [
+       "Discount",
+       "MP",
+       "on MP"
+      ],
+      [
+       "Votes",
+       "\"won by 300 votes\"",
+       "difference % × total"
+      ],
+      [
+       "Mixture",
+       "milk-water",
+       "ratio / %"
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "CP 400, SP 460",
+       "15 %"
+      ],
+      [
+       "MP 1,200, 15 % off",
+       "1,020"
+      ],
+      [
+       "Winner 55 %, won by 300",
+       "total 3,000"
+      ],
+      [
+       "5 % commission on 800",
+       "40"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "6 questions — answers in brackets",
+     "items": [
+      "CP 250, SP 300 → %? (20 %)",
+      "CP 500, loss 10 % → SP? (450)",
+      "MP 900, 20 % off? (720)",
+      "35 % of 600? (210)",
+      "80 to 100 → % rise? (25 %)",
+      "2 % commission on 1,000? (20)"
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is yours",
+     "items": [
+      "Profit/loss % on CP; discount % on MP."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "For parents and teachers",
+   "goal": "how to teach at home and in class",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Teach like this",
+     "items": [
+      "Ask the child to say the rule in words before answering.",
+      "A short timed practice of 10 questions daily helps."
+     ]
+    }
+   ],
+   "n": 8
   },
   {
    "t": "step",
@@ -98,13 +275,15 @@
       ]
      ]
     }
-   ]
+   ],
+   "n": 9
   },
   {
    "t": "trap",
    "title": "Traps",
    "items": [
-    "Do not take profit percent on the selling price."
+    "Do not take profit percent on the selling price.",
+    "Rise % is on the original value."
    ]
   }
  ]

@@ -3,7 +3,7 @@
  "lesson": "सरासरी, काम-वेळ, वेग",
  "title": "Average, work-time and speed",
  "sub": "",
- "read_min": 8,
+ "read_min": 20,
  "paper_q": "1–3 questions every year",
  "blocks": [
   {
@@ -42,6 +42,53 @@
   },
   {
    "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Average, work-time and speed",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Average"
+      },
+      {
+       "h": "Time and work"
+      },
+      {
+       "h": "Speed, distance, time"
+      },
+      {
+       "h": "Trains"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**Average = sum ÷ number.**",
+      "**Work:** done in n days → 1/n per day; together, add.",
+      "**Speed = distance ÷ time**; km/h to m/s: × 5/18.",
+      "**Train:** crossing a pole — its own length; a platform — train + platform."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
    "title": "Average, work-time and speed",
    "goal": "Rule and method",
    "min": 3,
@@ -76,7 +123,137 @@
       ]
      ]
     }
-   ]
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types in the exam and the method",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Average change",
+       "\"one more added\"",
+       "new sum − old"
+      ],
+      [
+       "Work together",
+       "A, B days",
+       "1/a + 1/b"
+      ],
+      [
+       "Speed units",
+       "km/h",
+       "× 5/18"
+      ],
+      [
+       "Train",
+       "length, speed",
+       "length ÷ speed"
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "5 numbers average 20; with one more 22",
+       "32"
+      ],
+      [
+       "A 10 days, B 15 days",
+       "6 days"
+      ],
+      [
+       "72 km/h",
+       "20 m/s"
+      ],
+      [
+       "150 m train at 54 km/h, pole",
+       "10 s"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "6 questions — answers in brackets",
+     "items": [
+      "Average of 10, 20, 30, 40? (25)",
+      "A 12, B 6 → together? (4)",
+      "36 km/h = ? m/s (10)",
+      "60 km/h for 2.5 h? (150 km)",
+      "200 m train at 20 m/s, 100 m platform? (15 s)",
+      "Average of first 20 natural numbers? (10.5)"
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is yours",
+     "items": [
+      "Average = sum ÷ number; work: add 1/n; × 5/18."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "For parents and teachers",
+   "goal": "how to teach at home and in class",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Teach like this",
+     "items": [
+      "Ask the child to say the rule in words before answering.",
+      "A short timed practice of 10 questions daily helps."
+     ]
+    }
+   ],
+   "n": 8
   },
   {
    "t": "step",
@@ -97,13 +274,15 @@
       ]
      ]
     }
-   ]
+   ],
+   "n": 9
   },
   {
    "t": "trap",
    "title": "Traps",
    "items": [
-    "Do not add the days of the two workers."
+    "Do not add the days of the two workers.",
+    "Do not add the days in work problems."
    ]
   }
  ]

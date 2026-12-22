@@ -3,7 +3,7 @@
  "lesson": "घन रंगवणे व अक्षरमाला",
  "title": "Painted cubes and the alphabet",
  "sub": "",
- "read_min": 8,
+ "read_min": 20,
  "paper_q": "1–3 questions every year",
  "blocks": [
   {
@@ -27,6 +27,66 @@
      ]
     }
    ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Painted cubes and the alphabet",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Painted cube cut into small cubes"
+      },
+      {
+       "h": "Faces painted"
+      },
+      {
+       "h": "Position of letters"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**n × n × n painted cube:** 3 faces — 8 (corners); 2 — 12(n − 2); 1 — 6(n − 2)²; none — (n − 2)³.",
+      "**Letter position:** from the right = 27 − position from the left."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "One face",
+   "goal": "3 × 3 × 3",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "frames": [
+      {
+       "svg": "<svg class=\"qfig\" viewBox=\"0 0 320 180\" width=\"320\" height=\"180\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"40\" y=\"40\" width=\"30\" height=\"30\" fill=\"#fde68a\" stroke=\"#333\"/><rect x=\"70\" y=\"40\" width=\"30\" height=\"30\" fill=\"#bbf7d0\" stroke=\"#333\"/><rect x=\"100\" y=\"40\" width=\"30\" height=\"30\" fill=\"#fde68a\" stroke=\"#333\"/><rect x=\"40\" y=\"70\" width=\"30\" height=\"30\" fill=\"#bbf7d0\" stroke=\"#333\"/><rect x=\"70\" y=\"70\" width=\"30\" height=\"30\" fill=\"#fff\" stroke=\"#333\"/><rect x=\"100\" y=\"70\" width=\"30\" height=\"30\" fill=\"#bbf7d0\" stroke=\"#333\"/><rect x=\"40\" y=\"100\" width=\"30\" height=\"30\" fill=\"#fde68a\" stroke=\"#333\"/><rect x=\"70\" y=\"100\" width=\"30\" height=\"30\" fill=\"#bbf7d0\" stroke=\"#333\"/><rect x=\"100\" y=\"100\" width=\"30\" height=\"30\" fill=\"#fde68a\" stroke=\"#333\"/><text x=\"85\" y=\"150\" font-family=\"Nirmala UI, Noto Sans Devanagari, Mangal, Arial, sans-serif\" text-anchor=\"middle\" font-size=\"11\">one face (3 × 3)</text><text x=\"235\" y=\"55\" font-family=\"Nirmala UI, Noto Sans Devanagari, Mangal, Arial, sans-serif\" text-anchor=\"middle\" font-size=\"11\">yellow: corners — 3 colours</text><text x=\"235\" y=\"85\" font-family=\"Nirmala UI, Noto Sans Devanagari, Mangal, Arial, sans-serif\" text-anchor=\"middle\" font-size=\"11\">green: edge-middle — 2</text><text x=\"235\" y=\"115\" font-family=\"Nirmala UI, Noto Sans Devanagari, Mangal, Arial, sans-serif\" text-anchor=\"middle\" font-size=\"11\">white: face centre — 1</text><text x=\"235\" y=\"145\" font-family=\"Nirmala UI, Noto Sans Devanagari, Mangal, Arial, sans-serif\" text-anchor=\"middle\" font-size=\"11\">inner 1 — none</text></svg>",
+       "say": "A three by three face. Corner cubes have three colours, edge-middle ones two, the centre one. The one inside has none."
+      }
+     ]
+    }
+   ],
+   "n": 3
   },
   {
    "t": "step",
@@ -63,7 +123,143 @@
       ]
      ]
     }
-   ]
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types in the exam and the method",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "3 faces",
+       "corners",
+       "8"
+      ],
+      [
+       "2 faces",
+       "edges",
+       "12(n − 2)"
+      ],
+      [
+       "1 face",
+       "face centres",
+       "6(n − 2)²"
+      ],
+      [
+       "None",
+       "inside",
+       "(n − 2)³"
+      ],
+      [
+       "Letter position",
+       "\"8th from right\"",
+       "27 − 8 = 19 → S"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "4 × 4 × 4: two faces",
+       "24"
+      ],
+      [
+       "4 × 4 × 4: none",
+       "8"
+      ],
+      [
+       "3 × 3 × 3: one face",
+       "6"
+      ],
+      [
+       "10th letter from the right",
+       "Q"
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "6 questions — answers in brackets",
+     "items": [
+      "3 × 3 × 3 three faces? (8)",
+      "5 × 5 × 5 none? (27)",
+      "4 × 4 × 4 one face? (24)",
+      "Small cubes in 4 × 4 × 4? (64)",
+      "5th from right? (V)",
+      "13th from left? (M)"
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is yours",
+     "items": [
+      "8; 12(n − 2); 6(n − 2)²; (n − 2)³.",
+      "From right = 27 − position."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "For parents and teachers",
+   "goal": "how to teach at home and in class",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Teach like this",
+     "items": [
+      "Ask the child to say the rule in words before answering.",
+      "A short timed practice of 10 questions daily helps."
+     ]
+    }
+   ],
+   "n": 9
   },
   {
    "t": "step",
@@ -84,13 +280,15 @@
       ]
      ]
     }
-   ]
+   ],
+   "n": 10
   },
   {
    "t": "trap",
    "title": "Traps",
    "items": [
-    "The corner cubes are always 8, whatever n is."
+    "The corner cubes are always 8, whatever n is.",
+    "Use (n − 2), not n."
    ]
   }
  ]

@@ -3,7 +3,7 @@
  "lesson": "अपूर्ण व लपलेली आकृती",
  "title": "Incomplete and hidden figures",
  "sub": "",
- "read_min": 8,
+ "read_min": 20,
  "paper_q": "1–3 questions every year",
  "blocks": [
   {
@@ -25,6 +25,49 @@
      "keys": []
     }
    ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Incomplete and hidden figures",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Completing figures"
+      },
+      {
+       "h": "Hidden figures"
+      },
+      {
+       "h": "Joining pieces"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**Missing part:** check rows, columns, diagonals and symmetry.",
+      "**Hidden figure:** same shape, same direction.",
+      "**Joining pieces:** total area and edges must match."
+     ]
+    }
+   ],
+   "n": 2
   },
   {
    "t": "step",
@@ -57,7 +100,120 @@
       ]
      ]
     }
-   ]
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types in the exam and the method",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Missing part",
+       "box",
+       "pattern"
+      ],
+      [
+       "Hidden",
+       "big figure",
+       "match lines"
+      ],
+      [
+       "Pieces",
+       "which pieces",
+       "match shapes"
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "4 parts, figure turns 90°",
+       "the next turn"
+      ],
+      [
+       "Hidden figure",
+       "the unturned one"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "2 questions — answers in brackets",
+     "items": [
+      "Can a hidden figure be bigger? (no)",
+      "Directions to check for a missing part? (row, column, diagonal)"
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is yours",
+     "items": [
+      "Pattern, symmetry; same shape and direction."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "For parents and teachers",
+   "goal": "how to teach at home and in class",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Teach like this",
+     "items": [
+      "Ask the child to say the rule in words before answering.",
+      "A short timed practice of 10 questions daily helps."
+     ]
+    }
+   ],
+   "n": 8
   },
   {
    "t": "step",
@@ -78,13 +234,15 @@
       ]
      ]
     }
-   ]
+   ],
+   "n": 9
   },
   {
    "t": "trap",
    "title": "Traps",
    "items": [
-    "A turned figure is not the answer unless the question allows it."
+    "A turned figure is not the answer unless the question allows it.",
+    "A turned figure is not the same."
    ]
   }
  ]

@@ -3,7 +3,7 @@
  "lesson": "समीकरणे व गुणोत्तर",
  "title": "Equations and ratio",
  "sub": "",
- "read_min": 8,
+ "read_min": 20,
  "paper_q": "1–3 questions every year",
  "blocks": [
   {
@@ -30,6 +30,53 @@
      ]
     }
    ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Equations and ratio",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Linear equations"
+      },
+      {
+       "h": "Solving"
+      },
+      {
+       "h": "Ratio and proportion"
+      },
+      {
+       "h": "Ages and coins"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**Equation:** two sides equal (2x + 3 = 11).",
+      "**Solving:** do the same to both sides; a term moved across changes sign.",
+      "**Ratio a : b** compares quantities of one unit; **proportion:** two equal ratios.",
+      "**Check** by putting the answer back."
+     ]
+    }
+   ],
+   "n": 2
   },
   {
    "t": "step",
@@ -63,7 +110,138 @@
       ]
      ]
     }
-   ]
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types in the exam and the method",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Equation",
+       "ax + b = c",
+       "transpose"
+      ],
+      [
+       "Sharing in a ratio",
+       "\"in 2 : 3\"",
+       "total ÷ sum of parts"
+      ],
+      [
+       "Ages",
+       "\"twice after 5 years\"",
+       "take x"
+      ],
+      [
+       "Coins",
+       "number of coins",
+       "value equation"
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "3x − 7 = 14",
+       "x = 7"
+      ],
+      [
+       "720 in 4 : 5",
+       "320 and 400"
+      ],
+      [
+       "Father 3 times son; after 10 years twice",
+       "son 10, father 30"
+      ],
+      [
+       "x/4 + 3 = 8",
+       "x = 20"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "6 questions — answers in brackets",
+     "items": [
+      "2x + 5 = 17? (6)",
+      "5x = 3x + 12? (6)",
+      "450 in 2 : 3? (180, 270)",
+      "15 : 25 simplest? (3 : 5)",
+      "x − 9 = −4? (5)",
+      "Twice a number plus 7 is 31? (12)"
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is yours",
+     "items": [
+      "Move across → change sign.",
+      "Share = total × part ÷ sum of parts."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "For parents and teachers",
+   "goal": "how to teach at home and in class",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Teach like this",
+     "items": [
+      "Ask the child to say the rule in words before answering.",
+      "A short timed practice of 10 questions daily helps."
+     ]
+    }
+   ],
+   "n": 8
   },
   {
    "t": "step",
@@ -84,13 +262,15 @@
       ]
      ]
     }
-   ]
+   ],
+   "n": 9
   },
   {
    "t": "trap",
    "title": "Traps",
    "items": [
-    "When a term changes side, change its sign."
+    "When a term changes side, change its sign.",
+    "Do not forget to change the sign."
    ]
   }
  ]

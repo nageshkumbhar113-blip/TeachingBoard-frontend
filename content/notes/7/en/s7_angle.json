@@ -3,7 +3,7 @@
  "lesson": "भूमिती — कोन व रेषा",
  "title": "Angles and lines",
  "sub": "",
- "read_min": 8,
+ "read_min": 20,
  "paper_q": "1–3 questions every year",
  "blocks": [
   {
@@ -30,6 +30,71 @@
      ]
     }
    ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Angles and lines",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Kinds of angles"
+      },
+      {
+       "h": "Pairs of angles"
+      },
+      {
+       "h": "Parallel lines and a transversal"
+      },
+      {
+       "h": "Angles of triangles and polygons"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**Complementary:** sum 90°; **supplementary:** sum 180°; **vertically opposite** angles are equal.",
+      "**Parallel lines and a transversal:** corresponding equal, alternate equal, co-interior (same side) add to 180°.",
+      "**Triangle:** angle sum 180°; exterior angle = sum of the two remote interior angles.",
+      "**Polygon of n sides:** interior sum (n − 2) × 180°."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Angles with parallel lines",
+   "goal": "from the figure",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "frames": [
+      {
+       "svg": "<svg class=\"qfig\" viewBox=\"0 0 330 190\" width=\"330\" height=\"190\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"20\" y1=\"50\" x2=\"310\" y2=\"50\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"20\" y1=\"120\" x2=\"310\" y2=\"120\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"100\" y1=\"10\" x2=\"222\" y2=\"150\" stroke=\"#b91c1c\" stroke-width=\"2\"/><text x=\"118\" y=\"42\" font-family=\"Nirmala UI, Noto Sans Devanagari, Mangal, Arial, sans-serif\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\">1</text><text x=\"150\" y=\"66\" font-family=\"Nirmala UI, Noto Sans Devanagari, Mangal, Arial, sans-serif\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\">2</text><text x=\"178\" y=\"112\" font-family=\"Nirmala UI, Noto Sans Devanagari, Mangal, Arial, sans-serif\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\">3</text><text x=\"208\" y=\"138\" font-family=\"Nirmala UI, Noto Sans Devanagari, Mangal, Arial, sans-serif\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\">4</text><text x=\"165\" y=\"180\" font-family=\"Nirmala UI, Noto Sans Devanagari, Mangal, Arial, sans-serif\" text-anchor=\"middle\" font-size=\"11\">corresponding: 1 = 3, 2 = 4 · alternate: 2 = 3</text></svg>",
+       "say": "Two parallel lines and a transversal. Angles 1 and 3 are corresponding — equal. Angles 2 and 3 are alternate — equal. Co-interior angles add to 180 degrees."
+      }
+     ]
+    }
+   ],
+   "n": 3
   },
   {
    "t": "step",
@@ -67,7 +132,139 @@
       ]
      ]
     }
-   ]
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types in the exam and the method",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Complement / supplement",
+       "\"supplement of\"",
+       "from 90 / 180"
+      ],
+      [
+       "Parallel lines",
+       "transversal",
+       "corresponding, alternate equal"
+      ],
+      [
+       "Triangle",
+       "two angles",
+       "180 − sum"
+      ],
+      [
+       "Polygon",
+       "sides",
+       "(n − 2) × 180"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "Complement of 35°",
+       "55°"
+      ],
+      [
+       "Triangle with 50° and 70°",
+       "60°"
+      ],
+      [
+       "Alternate angle 65°",
+       "65°"
+      ],
+      [
+       "Hexagon interior sum",
+       "720°"
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "6 questions — answers in brackets",
+     "items": [
+      "Supplement of 110°? (70°)",
+      "Vertically opposite to 40°? (40°)",
+      "Exterior 120°, one remote 50° → other? (70°)",
+      "Pentagon sum? (540°)",
+      "Co-interior 105° → other? (75°)",
+      "Each angle of an equilateral triangle? (60°)"
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is yours",
+     "items": [
+      "90, 180, opposite equal.",
+      "Corresponding and alternate equal; co-interior 180.",
+      "Triangle 180; polygon (n − 2) × 180."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "For parents and teachers",
+   "goal": "how to teach at home and in class",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Teach like this",
+     "items": [
+      "Ask the child to say the rule in words before answering.",
+      "A short timed practice of 10 questions daily helps."
+     ]
+    }
+   ],
+   "n": 9
   },
   {
    "t": "step",
@@ -88,13 +285,15 @@
       ]
      ]
     }
-   ]
+   ],
+   "n": 10
   },
   {
    "t": "trap",
    "title": "Traps",
    "items": [
-    "Do not mix up the 90 and 180 pairs."
+    "Do not mix up the 90 and 180 pairs.",
+    "Do not swap complementary and supplementary."
    ]
   }
  ]

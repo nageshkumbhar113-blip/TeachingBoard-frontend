@@ -3,7 +3,7 @@
  "lesson": "English medium (first language): grammar",
  "title": "English medium — grammar",
  "sub": "",
- "read_min": 8,
+ "read_min": 20,
  "paper_q": "1–3 questions every year",
  "blocks": [
   {
@@ -31,6 +31,50 @@
      ]
     }
    ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "English medium — grammar",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Questions and clauses"
+      },
+      {
+       "h": "Kinds of sentences"
+      },
+      {
+       "h": "Figures of speech"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**Wh-questions:** who, what, where, when, why, how.",
+      "**Clause:** subject + verb; main and subordinate.",
+      "**Kinds:** assertive, interrogative, imperative, exclamatory.",
+      "**Figures:** simile, metaphor, personification, alliteration."
+     ]
+    }
+   ],
+   "n": 2
   },
   {
    "t": "step",
@@ -67,7 +111,133 @@
       ]
      ]
     }
-   ]
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types in the exam and the method",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Wh-word",
+       "answer given",
+       "question word"
+      ],
+      [
+       "Clause",
+       "sentence",
+       "main / subordinate"
+      ],
+      [
+       "Kind",
+       "mark + sense",
+       "four kinds"
+      ],
+      [
+       "Figure",
+       "line",
+       "clue words"
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "\"at 6 o'clock\" → question word",
+       "When"
+      ],
+      [
+       "\"When it rained, we stayed in.\" — subordinate",
+       "When it rained"
+      ],
+      [
+       "\"The wind whispered.\"",
+       "personification"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "6 questions — answers in brackets",
+     "items": [
+      "\"because he was ill\"? (subordinate clause)",
+      "\"Close the door.\"? (imperative)",
+      "\"as brave as a lion\"? (simile)",
+      "\"in Pune\" → ? (Where)",
+      "\"Life is a journey.\"? (metaphor)",
+      "\"Peter Piper picked…\"? (alliteration)"
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is yours",
+     "items": [
+      "Wh-words; clauses; kinds; figures."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "For parents and teachers",
+   "goal": "how to teach at home and in class",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Teach like this",
+     "items": [
+      "Ask the child to say the rule in words before answering.",
+      "A short timed practice of 10 questions daily helps."
+     ]
+    }
+   ],
+   "n": 8
   },
   {
    "t": "step",
@@ -88,13 +258,15 @@
       ]
      ]
     }
-   ]
+   ],
+   "n": 9
   },
   {
    "t": "trap",
    "title": "Traps",
    "items": [
-    "I am takes the tag aren't I."
+    "I am takes the tag aren't I.",
+    "A simile uses like / as; a metaphor does not."
    ]
   }
  ]

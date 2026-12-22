@@ -3,7 +3,7 @@
  "lesson": "Words and phrases",
  "title": "Words and phrases",
  "sub": "",
- "read_min": 8,
+ "read_min": 20,
  "paper_q": "1–3 questions every year",
  "blocks": [
   {
@@ -30,6 +30,53 @@
      ]
     }
    ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Words and phrases",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Opposites and spelling"
+      },
+      {
+       "h": "Idioms"
+      },
+      {
+       "h": "Similes"
+      },
+      {
+       "h": "Homophones"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**Opposites:** un-, dis-, im- (happy — unhappy).",
+      "**Idioms:** a piece of cake (very easy), once in a blue moon (rarely).",
+      "**Similes:** as brave as a lion, as busy as a bee.",
+      "**Homophones:** their / there, hear / here."
+     ]
+    }
+   ],
+   "n": 2
   },
   {
    "t": "step",
@@ -62,7 +109,137 @@
       ]
      ]
     }
-   ]
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types in the exam and the method",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Opposite",
+       "word",
+       "prefix / word"
+      ],
+      [
+       "Idiom",
+       "phrase",
+       "not literal"
+      ],
+      [
+       "Simile",
+       "\"as … as\"",
+       "fixed pairs"
+      ],
+      [
+       "Spelling",
+       "four options",
+       "letter by letter"
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "Opposite of agree",
+       "disagree"
+      ],
+      [
+       "\"a piece of cake\"",
+       "very easy"
+      ],
+      [
+       "as white as __",
+       "snow"
+      ],
+      [
+       "\"I can __ you\"",
+       "hear"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "6 questions — answers in brackets",
+     "items": [
+      "Opposite of possible? (impossible)",
+      "as cool as a __? (cucumber)",
+      "\"break the ice\"? (start talking)",
+      "recieve / receive? (receive)",
+      "\"Put it __.\" (there)",
+      "Opposite of honest? (dishonest)"
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is yours",
+     "items": [
+      "Prefix opposites; idioms; similes; homophones."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "For parents and teachers",
+   "goal": "how to teach at home and in class",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Teach like this",
+     "items": [
+      "Ask the child to say the rule in words before answering.",
+      "A short timed practice of 10 questions daily helps."
+     ]
+    }
+   ],
+   "n": 8
   },
   {
    "t": "step",
@@ -83,13 +260,15 @@
       ]
      ]
     }
-   ]
+   ],
+   "n": 9
   },
   {
    "t": "trap",
    "title": "Traps",
    "items": [
-    "Do not take a phrase word for word."
+    "Do not take a phrase word for word.",
+    "Idioms are not literal."
    ]
   }
  ]

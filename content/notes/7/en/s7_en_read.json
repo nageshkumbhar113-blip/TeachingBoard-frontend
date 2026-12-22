@@ -3,7 +3,7 @@
  "lesson": "Passage, notice, conversation",
  "title": "Passage, notice, conversation",
  "sub": "",
- "read_min": 8,
+ "read_min": 20,
  "paper_q": "1–3 questions every year",
  "blocks": [
   {
@@ -28,6 +28,91 @@
      ]
     }
    ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Passage, notice, conversation",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Passage"
+      },
+      {
+       "h": "Notice"
+      },
+      {
+       "h": "Conversation"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**Questions first, then the passage.**",
+      "**Notice:** what, when, where, who.",
+      "**Conversation:** the reply must fit the question."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Practice passage (own)",
+   "goal": "try it",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Passage",
+     "items": [
+      "Every Saturday, Anil helps his grandfather in the vegetable garden. They grow tomatoes, brinjals and spinach. Anil waters the plants, and his grandfather teaches him the names of birds that visit the garden."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Questions",
+     "head": [
+      "Question",
+      "Answer"
+     ],
+     "rows": [
+      [
+       "When does Anil help?",
+       "every Saturday"
+      ],
+      [
+       "Two vegetables?",
+       "tomatoes, brinjals"
+      ],
+      [
+       "What does Anil do?",
+       "waters the plants"
+      ],
+      [
+       "What does grandfather teach?",
+       "names of birds"
+      ]
+     ]
+    }
+   ],
+   "n": 3
   },
   {
    "t": "step",
@@ -60,7 +145,122 @@
       ]
      ]
     }
-   ]
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types in the exam and the method",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Fact",
+       "who / what / when",
+       "find it"
+      ],
+      [
+       "Inference",
+       "\"we can say\"",
+       "main idea"
+      ],
+      [
+       "Notice",
+       "details",
+       "read carefully"
+      ],
+      [
+       "Reply",
+       "dialogue",
+       "fits"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "\"Can I borrow your pen?\"",
+       "\"Sure, here it is.\""
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "3 questions — answers in brackets",
+     "items": [
+      "Who teaches bird names? (grandfather)",
+      "How many vegetables? (3)",
+      "Questions or passage first? (questions)"
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is yours",
+     "items": [
+      "Questions first; answers from the text."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "For parents and teachers",
+   "goal": "how to teach at home and in class",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Teach like this",
+     "items": [
+      "Ask the child to say the rule in words before answering.",
+      "A short timed practice of 10 questions daily helps."
+     ]
+    }
+   ],
+   "n": 9
   },
   {
    "t": "step",
@@ -81,13 +281,15 @@
       ]
      ]
     }
-   ]
+   ],
+   "n": 10
   },
   {
    "t": "trap",
    "title": "Traps",
    "items": [
-    "Do not choose a title from one line."
+    "Do not choose a title from one line.",
+    "Do not answer from outside knowledge."
    ]
   }
  ]

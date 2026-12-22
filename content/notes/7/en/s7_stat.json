@@ -3,7 +3,7 @@
  "lesson": "सांख्यिकी: स्तंभालेख, वृत्तालेख",
  "title": "Bar graphs and pie charts",
  "sub": "",
- "read_min": 8,
+ "read_min": 20,
  "paper_q": "1–3 questions every year",
  "blocks": [
   {
@@ -28,6 +28,52 @@
      ]
     }
    ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Bar graphs and pie charts",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Data and frequency"
+      },
+      {
+       "h": "Bar graphs"
+      },
+      {
+       "h": "Pie charts"
+      },
+      {
+       "h": "Mean, median, mode"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**Bar graph:** equal widths; height = value; read the scale.",
+      "**Pie chart:** whole circle = 360° = total; angle of a part = (part ÷ total) × 360°.",
+      "**Mode:** most frequent; **median:** middle of ordered data."
+     ]
+    }
+   ],
+   "n": 2
   },
   {
    "t": "step",
@@ -57,7 +103,138 @@
       ]
      ]
     }
-   ]
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types in the exam and the method",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Bar graph",
+       "bars",
+       "scale"
+      ],
+      [
+       "Pie angle",
+       "part and total",
+       "× 360"
+      ],
+      [
+       "Number from angle",
+       "angle given",
+       "angle ÷ 360 × total"
+      ],
+      [
+       "Mean / mode",
+       "data",
+       "definitions"
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "120 children, 30 like cricket — angle",
+       "90°"
+      ],
+      [
+       "Angle 72°, total 500",
+       "100"
+      ],
+      [
+       "3, 5, 5, 7, 9",
+       "mode 5, median 5"
+      ],
+      [
+       "Scale 1 cm = 10; bar 4.5 cm",
+       "45"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "6 questions — answers in brackets",
+     "items": [
+      "Total 60, part 15 → angle? (90°)",
+      "Angle 120°, total 300? (100)",
+      "Mode of 2, 4, 4, 6? (4)",
+      "Degrees in a pie chart? (360)",
+      "Median of 7, 1, 5? (5)",
+      "Scale 1 cm = 5; 6 cm? (30)"
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is yours",
+     "items": [
+      "Pie: part/total × 360.",
+      "Mode — most; median — middle."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "For parents and teachers",
+   "goal": "how to teach at home and in class",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Teach like this",
+     "items": [
+      "Ask the child to say the rule in words before answering.",
+      "A short timed practice of 10 questions daily helps."
+     ]
+    }
+   ],
+   "n": 8
   },
   {
    "t": "step",
@@ -78,13 +255,15 @@
       ]
      ]
     }
-   ]
+   ],
+   "n": 9
   },
   {
    "t": "trap",
    "title": "Traps",
    "items": [
-    "The scale need not be 1; it may be 5 or 10."
+    "The scale need not be 1; it may be 5 or 10.",
+    "Multiply by 360, not 100, for angles."
    ]
   }
  ]

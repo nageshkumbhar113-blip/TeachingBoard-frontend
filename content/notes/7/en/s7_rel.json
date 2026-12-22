@@ -3,7 +3,7 @@
  "lesson": "नातेसंबंध",
  "title": "Relations",
  "sub": "",
- "read_min": 8,
+ "read_min": 20,
  "paper_q": "1–3 questions every year",
  "blocks": [
   {
@@ -19,6 +19,52 @@
      ]
     }
    ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Relations",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Relation words"
+      },
+      {
+       "h": "Chains"
+      },
+      {
+       "h": "Coded relations (A + B)"
+      },
+      {
+       "h": "Family tree"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**Coded relations:** \"A + B means A is B's brother\" — translate one by one.",
+      "**Family tree:** generations up-down, couples side by side.",
+      "Do not decide a relation without knowing male / female."
+     ]
+    }
+   ],
+   "n": 2
   },
   {
    "t": "step",
@@ -56,7 +102,126 @@
       ]
      ]
     }
-   ]
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types in the exam and the method",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Chain",
+       "\"mother's brother's son\"",
+       "from the end"
+      ],
+      [
+       "Code",
+       "A × B",
+       "meaning"
+      ],
+      [
+       "Photo",
+       "\"only son of her mother…\"",
+       "backwards"
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "A is B's brother, B is C's mother — A to C",
+       "maternal uncle"
+      ],
+      [
+       "My grandfather's only son",
+       "my father"
+      ],
+      [
+       "P + Q (P is Q's father), Q − R (Q is R's sister) — P to R",
+       "father"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4 questions — answers in brackets",
+     "items": [
+      "Mother's brother's daughter? (cousin)",
+      "Father's only son's son (speaker male)? (my son)",
+      "Grandfather's grandson (I am the only one)? (me)",
+      "If sex is unknown? (cannot be decided)"
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is yours",
+     "items": [
+      "Solve from the end; draw a tree."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "For parents and teachers",
+   "goal": "how to teach at home and in class",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Teach like this",
+     "items": [
+      "Ask the child to say the rule in words before answering.",
+      "A short timed practice of 10 questions daily helps."
+     ]
+    }
+   ],
+   "n": 8
   },
   {
    "t": "step",
@@ -77,13 +242,15 @@
       ]
      ]
     }
-   ]
+   ],
+   "n": 9
   },
   {
    "t": "trap",
    "title": "Traps",
    "items": [
-    "Read carefully whose relation to whom is asked."
+    "Read carefully whose relation to whom is asked.",
+    "\"Cannot be determined\" can be right when sex is unknown."
    ]
   }
  ]

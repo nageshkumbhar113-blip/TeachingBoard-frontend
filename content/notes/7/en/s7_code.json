@@ -3,7 +3,7 @@
  "lesson": "सांकेतिक भाषा",
  "title": "Coding-decoding",
  "sub": "",
- "read_min": 8,
+ "read_min": 20,
  "paper_q": "1–3 questions every year",
  "blocks": [
   {
@@ -30,6 +30,52 @@
      ]
     }
    ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Coding-decoding",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Shifting letters"
+      },
+      {
+       "h": "Reverse and position change"
+      },
+      {
+       "h": "Letters ↔ numbers"
+      },
+      {
+       "h": "Symbols and operations"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**Check the rule on every letter:** +1, −1, +n, alternate.",
+      "**Position change:** letters swap places (PLAY → LPYA).",
+      "**Number codes:** positions, their sum, opposite positions (A = 26)."
+     ]
+    }
+   ],
+   "n": 2
   },
   {
    "t": "step",
@@ -63,7 +109,137 @@
       ]
      ]
     }
-   ]
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types in the exam and the method",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Shift",
+       "TABLE → UBCMF",
+       "+1"
+      ],
+      [
+       "Opposite",
+       "A ↔ Z",
+       "sum 27"
+      ],
+      [
+       "Sum code",
+       "CAT = 24",
+       "3 + 1 + 20"
+      ],
+      [
+       "Symbol swap",
+       "\"× means −\"",
+       "new meaning, then BODMAS"
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "CAT = 24, DOG = ?",
+       "26"
+      ],
+      [
+       "GOLD = TLOW, SILK = ?",
+       "HROP"
+      ],
+      [
+       "+ ÷, ÷ ×, × −, − +: 20 + 4 ÷ 3 × 2 − 1",
+       "20 ÷ 4 × 3 − 2 + 1 = 14"
+      ],
+      [
+       "PEN = QFO, INK = ?",
+       "JOL"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "6 questions — answers in brackets",
+     "items": [
+      "ABC = 6, BED = ? (11)",
+      "MAN = NBO, BOY = ? (CPZ)",
+      "A = Z, B = Y, D = ? (W)",
+      "BAT = 23, CAT = ? (24)",
+      "× means +: 6 × 3? (9)",
+      "COLD = DPME, WARM = ? (XBSN)"
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is yours",
+     "items": [
+      "Check every letter; opposite positions add to 27; swap symbols then BODMAS."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "For parents and teachers",
+   "goal": "how to teach at home and in class",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Teach like this",
+     "items": [
+      "Ask the child to say the rule in words before answering.",
+      "A short timed practice of 10 questions daily helps."
+     ]
+    }
+   ],
+   "n": 8
   },
   {
    "t": "step",
@@ -84,13 +260,15 @@
       ]
      ]
     }
-   ]
+   ],
+   "n": 9
   },
   {
    "t": "trap",
    "title": "Traps",
    "items": [
-    "For decoding, apply the rule backwards."
+    "For decoding, apply the rule backwards.",
+    "Follow BODMAS after swapping symbols."
    ]
   }
  ]

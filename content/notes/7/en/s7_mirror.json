@@ -3,7 +3,7 @@
  "lesson": "आरशातील व पाण्यातील प्रतिमा",
  "title": "Mirror and water images",
  "sub": "",
- "read_min": 8,
+ "read_min": 20,
  "paper_q": "1–3 questions every year",
  "blocks": [
   {
@@ -23,6 +23,49 @@
      "keys": []
     }
    ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Mirror and water images",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Mirror image"
+      },
+      {
+       "h": "Water image"
+      },
+      {
+       "h": "Clock"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**Mirror:** left-right swap; **water:** top-bottom swap.",
+      "**Clock in a mirror:** real time = 11:60 − shown time (12 stays 12).",
+      "Letters same in both mirror and water: H, I, O, X."
+     ]
+    }
+   ],
+   "n": 2
   },
   {
    "t": "step",
@@ -51,7 +94,122 @@
       ]
      ]
     }
-   ]
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types in the exam and the method",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Word",
+       "mirror on the right",
+       "reverse order and letters"
+      ],
+      [
+       "Water",
+       "below",
+       "top-bottom"
+      ],
+      [
+       "Clock",
+       "time",
+       "11:60 −"
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "Mirror shows 7:25",
+       "4:35"
+      ],
+      [
+       "Same in both: B, H, D, K",
+       "H"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4 questions — answers in brackets",
+     "items": [
+      "Mirror 9:50 → real? (2:10)",
+      "Mirror 1:05 → ? (10:55)",
+      "Same in water: B / E? (both — horizontal symmetry)",
+      "Same in mirror and water? (H, I, O, X)"
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is yours",
+     "items": [
+      "Mirror left-right; water top-bottom; 11:60 − time."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "For parents and teachers",
+   "goal": "how to teach at home and in class",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Teach like this",
+     "items": [
+      "Ask the child to say the rule in words before answering.",
+      "A short timed practice of 10 questions daily helps."
+     ]
+    }
+   ],
+   "n": 8
   },
   {
    "t": "step",
@@ -72,13 +230,15 @@
       ]
      ]
     }
-   ]
+   ],
+   "n": 9
   },
   {
    "t": "trap",
    "title": "Traps",
    "items": [
-    "Do not turn the figure upside down for a mirror image."
+    "Do not turn the figure upside down for a mirror image.",
+    "In a water image the order of letters does not change."
    ]
   }
  ]

@@ -3,7 +3,7 @@
  "lesson": "घनफळ व पृष्ठफळ",
  "title": "Volume and surface area",
  "sub": "",
- "read_min": 8,
+ "read_min": 20,
  "paper_q": "1–3 questions every year",
  "blocks": [
   {
@@ -30,6 +30,56 @@
      ]
     }
    ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Volume and surface area",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Cube and cuboid"
+      },
+      {
+       "h": "Volume"
+      },
+      {
+       "h": "Surface area"
+      },
+      {
+       "h": "Tanks and pits"
+      },
+      {
+       "h": "Euler's formula"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**Cuboid:** V = l × b × h; total surface = 2(lb + bh + hl).",
+      "**Cube:** V = a³; surface = 6a².",
+      "**1 cubic metre = 1000 litres**; 1000 cubic cm = 1 litre.",
+      "**Euler's formula:** faces + vertices − edges = 2."
+     ]
+    }
+   ],
+   "n": 2
   },
   {
    "t": "step",
@@ -63,7 +113,137 @@
       ]
      ]
     }
-   ]
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types in the exam and the method",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Volume",
+       "tank, box",
+       "l × b × h"
+      ],
+      [
+       "Surface area",
+       "painting, paper",
+       "formula"
+      ],
+      [
+       "Litres",
+       "capacity",
+       "× 1000"
+      ],
+      [
+       "Small cubes",
+       "from a big one",
+       "big ÷ small volume"
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "Tank 2 × 1.5 × 1 m",
+       "3,000 litres"
+      ],
+      [
+       "Cube side 5",
+       "V 125, surface 150"
+      ],
+      [
+       "2 cm cubes from a 10 cm cube",
+       "125"
+      ],
+      [
+       "Faces 6, vertices 8 → edges",
+       "12"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "6 questions — answers in brackets",
+     "items": [
+      "5 × 4 × 3? (60)",
+      "Cube side 4 surface? (96)",
+      "Volume 27 → side? (3)",
+      "1 cubic m = ? l (1000)",
+      "Side × 3 → volume? (27 times)",
+      "Faces 5, vertices 5 → edges? (8)"
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is yours",
+     "items": [
+      "lbh; a³; 6a²; 2(lb + bh + hl); F + V − E = 2."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "For parents and teachers",
+   "goal": "how to teach at home and in class",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Teach like this",
+     "items": [
+      "Ask the child to say the rule in words before answering.",
+      "A short timed practice of 10 questions daily helps."
+     ]
+    }
+   ],
+   "n": 8
   },
   {
    "t": "step",
@@ -84,13 +264,15 @@
       ]
      ]
     }
-   ]
+   ],
+   "n": 9
   },
   {
    "t": "trap",
    "title": "Traps",
    "items": [
-    "Cubic cm and square cm are different."
+    "Cubic cm and square cm are different.",
+    "Surface area (square units) and volume (cubic units) differ."
    ]
   }
  ]

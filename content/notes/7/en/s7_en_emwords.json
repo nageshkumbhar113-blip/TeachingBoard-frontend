@@ -3,7 +3,7 @@
  "lesson": "English medium (first language): words and reading",
  "title": "English medium — words and reading",
  "sub": "",
- "read_min": 8,
+ "read_min": 20,
  "paper_q": "1–3 questions every year",
  "blocks": [
   {
@@ -34,6 +34,49 @@
   },
   {
    "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "English medium — words and reading",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Meaning from context"
+      },
+      {
+       "h": "Tables and messages"
+      },
+      {
+       "h": "Suffixes and word forms"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**Context clues:** nearby words tell the meaning.",
+      "**Tables:** read rows and columns.",
+      "**Word forms:** happy → happiness → happily."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
    "title": "English medium — words and reading",
    "goal": "Rule",
    "min": 3,
@@ -59,7 +102,126 @@
       ]
      ]
     }
-   ]
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types in the exam and the method",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Meaning",
+       "word in a sentence",
+       "context"
+      ],
+      [
+       "Table",
+       "timetable",
+       "row × column"
+      ],
+      [
+       "Word form",
+       "noun / adverb",
+       "suffix"
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "\"The ancient fort, built 800 years ago…\"",
+       "ancient = very old"
+      ],
+      [
+       "help → adjective",
+       "helpful"
+      ],
+      [
+       "quick → adverb",
+       "quickly"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4 questions — answers in brackets",
+     "items": [
+      "care → adjective? (careful)",
+      "kind → noun? (kindness)",
+      "\"the arid desert had no water\" — arid? (dry)",
+      "slow → adverb? (slowly)"
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is yours",
+     "items": [
+      "Context clues; tables; suffixes."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "For parents and teachers",
+   "goal": "how to teach at home and in class",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Teach like this",
+     "items": [
+      "Ask the child to say the rule in words before answering.",
+      "A short timed practice of 10 questions daily helps."
+     ]
+    }
+   ],
+   "n": 8
   },
   {
    "t": "step",
@@ -80,13 +242,15 @@
       ]
      ]
     }
-   ]
+   ],
+   "n": 9
   },
   {
    "t": "trap",
    "title": "Traps",
    "items": [
-    "Do not take a proverb word for word."
+    "Do not take a proverb word for word.",
+    "Read every column title first."
    ]
   }
  ]

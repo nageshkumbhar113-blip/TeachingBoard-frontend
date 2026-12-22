@@ -3,7 +3,7 @@
  "lesson": "वेन आकृती",
  "title": "Venn diagrams",
  "sub": "",
- "read_min": 8,
+ "read_min": 20,
  "paper_q": "1–3 questions every year",
  "blocks": [
   {
@@ -19,6 +19,70 @@
      ]
     }
    ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Venn diagrams",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Two circles"
+      },
+      {
+       "h": "Three circles"
+      },
+      {
+       "h": "Choosing the diagram"
+      },
+      {
+       "h": "Finding numbers"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**Two groups:** total = A + B − both (+ neither).",
+      "**Three circles:** seven parts — only A, only B, only C, three two-group parts, the centre.",
+      "**Relations:** inside, overlap, separate."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Three circles",
+   "goal": "name the parts",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "frames": [
+      {
+       "svg": "<svg class=\"qfig\" viewBox=\"0 0 320 200\" width=\"320\" height=\"200\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"125\" cy=\"80\" r=\"58\" fill=\"#bfdbfe\" fill-opacity=\"0.55\" stroke=\"#1d4ed8\"/><circle cx=\"195\" cy=\"80\" r=\"58\" fill=\"#fde68a\" fill-opacity=\"0.55\" stroke=\"#b45309\"/><circle cx=\"160\" cy=\"135\" r=\"58\" fill=\"#bbf7d0\" fill-opacity=\"0.55\" stroke=\"#166534\"/><text x=\"160\" y=\"105\" font-family=\"Nirmala UI, Noto Sans Devanagari, Mangal, Arial, sans-serif\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\">all three</text><text x=\"90\" y=\"60\" font-family=\"Nirmala UI, Noto Sans Devanagari, Mangal, Arial, sans-serif\" text-anchor=\"middle\" font-size=\"11\">only A</text><text x=\"230\" y=\"60\" font-family=\"Nirmala UI, Noto Sans Devanagari, Mangal, Arial, sans-serif\" text-anchor=\"middle\" font-size=\"11\">only B</text><text x=\"160\" y=\"180\" font-family=\"Nirmala UI, Noto Sans Devanagari, Mangal, Arial, sans-serif\" text-anchor=\"middle\" font-size=\"11\">only C</text><text x=\"160\" y=\"60\" font-family=\"Nirmala UI, Noto Sans Devanagari, Mangal, Arial, sans-serif\" text-anchor=\"middle\" font-size=\"10\">A and B</text></svg>",
+       "say": "Three circles make seven parts. The centre is in all three groups; a two-circle overlap is in only those two."
+      }
+     ]
+    }
+   ],
+   "n": 3
   },
   {
    "t": "step",
@@ -52,7 +116,127 @@
       ]
      ]
     }
-   ]
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types in the exam and the method",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Two circles",
+       "both / only",
+       "A + B − total"
+      ],
+      [
+       "Three circles",
+       "numbers in a figure",
+       "read parts"
+      ],
+      [
+       "Relation",
+       "teacher, woman, mother",
+       "inside / overlap"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "50: 30 tea, 25 coffee, 10 both — neither",
+       "5"
+      ],
+      [
+       "India, Maharashtra, Pune",
+       "one inside another"
+      ],
+      [
+       "Animal, mammal, bird",
+       "mammal and bird inside animal, separate"
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4 questions — answers in brackets",
+     "items": [
+      "A 40, B 35, both 15 → at least one? (60)",
+      "Only A (above)? (25)",
+      "Doctor, man, father? (father inside man; doctor overlaps both)",
+      "Parts in three circles? (7)"
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is yours",
+     "items": [
+      "At least one = sum − both.",
+      "Three circles — 7 parts."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "For parents and teachers",
+   "goal": "how to teach at home and in class",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Teach like this",
+     "items": [
+      "Ask the child to say the rule in words before answering.",
+      "A short timed practice of 10 questions daily helps."
+     ]
+    }
+   ],
+   "n": 9
   },
   {
    "t": "step",
@@ -73,13 +257,15 @@
       ]
      ]
     }
-   ]
+   ],
+   "n": 10
   },
   {
    "t": "trap",
    "title": "Traps",
    "items": [
-    "Doctors and women: some doctors are women, so the circles overlap."
+    "Doctors and women: some doctors are women, so the circles overlap.",
+    "For \"only\", subtract the common part."
    ]
   }
  ]

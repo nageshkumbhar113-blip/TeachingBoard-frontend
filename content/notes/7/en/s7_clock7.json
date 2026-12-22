@@ -3,7 +3,7 @@
  "lesson": "घड्याळ, गुण, डोकी-पाय",
  "title": "Clocks, marks, heads and legs",
  "sub": "",
- "read_min": 8,
+ "read_min": 20,
  "paper_q": "1–3 questions every year",
  "blocks": [
   {
@@ -29,6 +29,52 @@
      ]
     }
    ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Clocks, marks, heads and legs",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Angle between the hands"
+      },
+      {
+       "h": "Hands together / opposite"
+      },
+      {
+       "h": "Heads and legs"
+      },
+      {
+       "h": "Marks (right-wrong)"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**Angle = |30 × hour − 5.5 × minutes|** (if over 180, take 360 minus it).",
+      "**Heads and legs:** take all as 2-legged; extra legs ÷ 2 = four-legged.",
+      "**Marks:** right × marks − wrong × penalty."
+     ]
+    }
+   ],
+   "n": 2
   },
   {
    "t": "step",
@@ -58,7 +104,128 @@
       ]
      ]
     }
-   ]
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types in the exam and the method",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Angle",
+       "time",
+       "formula"
+      ],
+      [
+       "Heads-legs",
+       "heads, legs",
+       "extra ÷ 2"
+      ],
+      [
+       "Marks",
+       "+ right, − wrong",
+       "equation"
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "3:30",
+       "75°"
+      ],
+      [
+       "30 heads, 80 legs (hens, cows)",
+       "10 cows, 20 hens"
+      ],
+      [
+       "50 questions, +2 / −1, all tried, 70 marks",
+       "40 right"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "6 questions — answers in brackets",
+     "items": [
+      "9:00? (90°)",
+      "6:00? (180°)",
+      "2:20? (50°)",
+      "20 heads, 56 legs → four-legged? (8)",
+      "20 Qs, +4 / −1, 15 right (all tried)? (55)",
+      "12:30? (165°)"
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is yours",
+     "items": [
+      "|30H − 5.5M|; extra legs ÷ 2."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "For parents and teachers",
+   "goal": "how to teach at home and in class",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Teach like this",
+     "items": [
+      "Ask the child to say the rule in words before answering.",
+      "A short timed practice of 10 questions daily helps."
+     ]
+    }
+   ],
+   "n": 8
   },
   {
    "t": "step",
@@ -79,13 +246,15 @@
       ]
      ]
     }
-   ]
+   ],
+   "n": 9
   },
   {
    "t": "trap",
    "title": "Traps",
    "items": [
-    "Do not mix up heads and legs."
+    "Do not mix up heads and legs.",
+    "The hour hand also moves with the minutes (5.5)."
    ]
   }
  ]
