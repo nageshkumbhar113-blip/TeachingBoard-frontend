@@ -2,9 +2,9 @@
  "id": "cb12_water",
  "lesson": "Plant Water Relation",
  "title": "Plant Water Relation",
- "sub": "properties of water, absorption by roots, water potential, ascent of sap, transpiration, stomata, transport of food",
- "read_min": 20,
- "paper_q": "",
+ "sub": "properties of water, root hair, soil water, imbibition, diffusion, osmosis, DPD, water potential, plasmolysis, path of water across the root, active and passive absorption, ascent of sap theories, mineral transport, phloem transport and pressure flow, transpiration, stomata and their opening",
+ "read_min": 35,
+ "paper_q": "about 3–5 questions in the paper",
  "blocks": [
   {
    "t": "focus",
@@ -12,15 +12,15 @@
    "items": [
     {
      "stars": 3,
-     "topic": "Water potential calculations",
+     "topic": "DPD / water potential numericals, direction of water flow",
      "form": "",
      "keys": [
       "cb_water_num"
      ]
     },
     {
-     "stars": 3,
-     "topic": "Absorption, ascent of sap, transpiration, phloem transport",
+     "stars": 2,
+     "topic": "Soil water kinds, absorption, ascent-of-sap theories and scientists, transpiration %, stomatal opening",
      "form": "",
      "keys": [
       "cb_water_facts"
@@ -40,25 +40,43 @@
      "root": "This lesson",
      "kids": [
       {
-       "h": "Properties of water; water in soil (capillary, hygroscopic, gravitational)"
+       "h": "6.1 Properties of water"
       },
       {
-       "h": "Root hair zone; imbibition, diffusion, osmosis"
+       "h": "6.2 Root hair — the absorbing organ"
       },
       {
-       "h": "Water potential ψw = ψs + ψp; plasmolysis"
+       "h": "6.3 Kinds of soil water"
       },
       {
-       "h": "Path across the root: apoplast and symplast; Casparian strip"
+       "h": "6.4 Imbibition, diffusion, osmosis; solutions; TP, WP, OP, DPD; facilitated diffusion"
       },
       {
-       "h": "Ascent of sap: root pressure, cohesion-tension theory"
+       "h": "6.5 Water potential"
       },
       {
-       "h": "Transpiration; stomatal opening (K⁺ ions); guttation"
+       "h": "6.6 Plasmolysis and deplasmolysis"
       },
       {
-       "h": "Transport of food in the phloem (mass flow)"
+       "h": "6.7 Path of water across the root: apoplast and symplast; root pressure"
+      },
+      {
+       "h": "6.8 Passive and active absorption"
+      },
+      {
+       "h": "6.9 Ascent of sap: root pressure, capillarity, cohesion–tension"
+      },
+      {
+       "h": "6.10 Transport of mineral ions"
+      },
+      {
+       "h": "6.11 Transport of food: source, sink, Munch’s pressure flow"
+      },
+      {
+       "h": "6.12 Transpiration: cuticular, lenticular, stomatal; guttation"
+      },
+      {
+       "h": "6.13 Stomatal apparatus and opening–closing theories; transpiration as a necessary evil"
       }
      ]
     }
@@ -75,13 +93,18 @@
      "t": "imp",
      "title": "Remember",
      "items": [
-      "Water forms about 90–95% of most plant cells and tissues.",
-      "**Capillary water** is the water available to plants.",
-      "**Water potential** of pure water = 0; solutes make it negative; ψw = ψs + ψp.",
-      "Water moves from higher (less negative) to lower (more negative) water potential.",
-      "**Plasmolysis**: protoplast shrinks in a hypertonic solution.",
-      "**Cohesion-tension theory** (Dixon and Jolly): transpiration pull lifts the water column.",
-      "**Guttation**: loss of liquid water through hydathodes."
+      "**Imbibition**: swelling of hydrophilic colloids by adsorbing water, without forming a solution. Imbibant = what swells; imbibate = the liquid.",
+      "**Diffusion**: movement of particles from higher to lower concentration by their kinetic energy.",
+      "**Osmosis**: diffusion of the solvent through a **semipermeable membrane** from a weaker to a stronger solution.",
+      "**Osmotic pressure (OP)**: the pressure needed on a solution to stop solvent entering it across a semipermeable membrane.",
+      "**Turgor pressure (TP)**: pressure of the cell sap on the membrane and wall. **Wall pressure (WP)**: equal and opposite push of the wall.",
+      "**DPD (suction pressure)**: diffusion pressure of pure water minus that of water in the solution — the cell’s “thirst” (B. S. Meyer, 1938).",
+      "**Water potential (ψ)**: chemical potential (free energy) of water; pure water = 0; solutions are negative.",
+      "**Plasmolysis**: shrinking of the protoplast away from the wall in a hypertonic solution.",
+      "**Root pressure**: hydrostatic pressure built up in living root cells (term by S. Hales).",
+      "**Ascent of sap**: upward movement of water with minerals from root to leaves.",
+      "**Transpiration**: loss of water as vapour from aerial parts. **Guttation**: loss as liquid through **hydathodes**.",
+      "**Source**: where food is made; **sink**: where it is used or stored."
      ]
     }
    ],
@@ -89,17 +112,21 @@
   },
   {
    "t": "step",
-   "title": "Using ψw = ψs + ψp",
+   "title": "6.1 Properties of water",
    "goal": "understand, then use",
    "min": 3,
    "blocks": [
     {
      "t": "points",
-     "title": "Using ψw = ψs + ψp",
+     "title": "6.1 Properties of water",
      "items": [
-      "Cell A: ψs −0.8, ψp +0.3 → ψw −0.5 MPa.",
-      "Cell B: ψs −0.9, ψp +0.2 → ψw −0.7 MPa.",
-      "Water flows A → B (−0.5 is higher than −0.7)."
+      "Water = **90–95%** of most plant cells; keeps cells turgid and shaped; called the **elixir of life**.",
+      "Liquid at room temperature; **best solvent**; inert; neutral pH when pure → best transport medium and medium for reactions.",
+      "Raw material of **photosynthesis**.",
+      "High **specific heat**, high **heat of vaporization**, high **heat of fusion** → acts as a **thermal buffer**.",
+      "Strong **cohesion** and **adhesion** and high **surface tension** → rises in capillaries.",
+      "All these come from **hydrogen bonds** between water molecules.",
+      "Productivity of plants is limited mainly by lack of water."
      ]
     }
    ],
@@ -107,21 +134,619 @@
   },
   {
    "t": "step",
-   "title": "Path of water in the root",
+   "title": "6.2 Root hair",
    "goal": "understand, then use",
    "min": 3,
    "blocks": [
     {
      "t": "points",
-     "title": "Path of water in the root",
+     "title": "6.2 Root hair",
      "items": [
-      "Apoplast: through walls and spaces — stopped at the endodermis by the suberin Casparian strip.",
-      "Symplast: from cell to cell through plasmodesmata.",
-      "Then into the xylem and up the stem."
+      "Root = main organ absorbing water and minerals. Epiphytes like **orchids** absorb water vapour from air by **velamen** tissue.",
+      "Root hairs grow in the **zone of absorption**; each is an extension of one **epiblema** cell.",
+      "Root hair: **1–10 mm**, tube-like, colourless, **unbranched**, **short-lived (ephemeral)**, delicate.",
+      "Large central vacuole + thin cytoplasm + plasma membrane + two-layered wall: **outer pectin**, **inner cellulose**.",
+      "Wall = **freely permeable**; plasma membrane = **selectively permeable**."
      ]
     }
    ],
    "n": 4
+  },
+  {
+   "t": "step",
+   "title": "6.3 Kinds of soil water",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "6.3 Kinds of soil water",
+     "items": [
+      "Roots take water from the **rhizosphere** (the micro-environment round the root)."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Soil water",
+     "head": [
+      "Kind",
+      "What it is",
+      "Available to roots?"
+     ],
+     "rows": [
+      [
+       "Gravitational (free)",
+       "drains deep under gravity",
+       "no"
+      ],
+      [
+       "Hygroscopic",
+       "held tightly on fine soil particles",
+       "no"
+      ],
+      [
+       "Combined",
+       "in hydrated oxides of silicon, aluminium",
+       "no"
+      ],
+      [
+       "**Capillary**",
+       "held in pores between soil particles",
+       "**yes — the only usable kind**"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "6.4 Imbibition and diffusion",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "6.4 Imbibition and diffusion",
+     "items": [
+      "Root hair absorbs water by **imbibition → diffusion → osmosis**, in that order.",
+      "Imbibition: the pectin–cellulose wall (hydrophilic colloids) adsorbs water tightly; goes on till equilibrium.",
+      "Examples of imbibition: soaking seeds, swelling of raisins, kneading flour, wooden doors jamming in the rainy season.",
+      "Diffusion carries water through the **freely permeable wall** to the wall–membrane surface.",
+      "Diffusion pressure is proportional to the number of diffusing particles; **pure water has the highest DP**.",
+      "Diffusion also helps gas exchange and the spread of minerals and food."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "6.4 Osmosis and kinds of solutions",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "6.4 Osmosis and kinds of solutions",
+     "items": [
+      "Root-hair sap (minerals, sugars) is stronger than soil water → water enters by osmosis across the plasma membrane.",
+      "Uses of osmosis: water absorption, turgidity, cell-to-cell water movement, resistance to drought and frost, drooping of leaflets of the “touch-me-not” plant.",
+      "Uses of TP: keeps cells stretched, supports soft tissues, needed for cell enlargement, keeps shape, opens and closes stomata."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Solutions (compared with the cell)",
+     "head": [
+      "Solution",
+      "Concentration",
+      "Effect on a cell"
+     ],
+     "rows": [
+      [
+       "Hypotonic",
+       "low (strong solvent)",
+       "water enters — **endosmosis**, cell turgid"
+      ],
+      [
+       "Hypertonic",
+       "high (weak solvent)",
+       "water leaves — **exosmosis**, cell flaccid / plasmolysed"
+      ],
+      [
+       "Isotonic",
+       "same as the cell",
+       "no net gain or loss"
+      ]
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "6.4 The pressures — DPD formula",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "6.4 The pressures — DPD formula",
+     "items": [
+      "In a fully turgid cell **TP = WP**, in opposite directions.",
+      "Water moves from the cell with **lower DPD** to the cell with **higher DPD**.",
+      "**Facilitated diffusion**: passive movement of hydrophilic solutes through membrane proteins (**aquaporins**, ion channels) — no energy, needs a concentration gradient."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "DPD in three states",
+     "head": [
+      "Cell state",
+      "TP",
+      "DPD"
+     ],
+     "rows": [
+      [
+       "Normal",
+       "some",
+       "**DPD = OP − TP** (= OP − WP)"
+      ],
+      [
+       "Flaccid (or plasmolysed)",
+       "**0**",
+       "**DPD = OP** (maximum thirst)"
+      ],
+      [
+       "Fully turgid",
+       "**TP = OP**",
+       "**DPD = 0**"
+      ]
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "6.5 Water potential (ψ)",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "6.5 Water potential (ψ)",
+     "items": [
+      "Free energy per molecule = **chemical potential**; for water it is **water potential, ψ (psi)**.",
+      "Units: **bars, pascals, atmospheres**. **Pure water ψ = 0**; adding solute makes it **negative**.",
+      "Working relation (same as DPD = OP − TP written with signs): **ψw = ψs + ψp**.",
+      "Water flows from **less negative ψ to more negative ψ** (high to low water potential), cell to cell through **plasmodesmata**.",
+      "Factors for absorption: capillary water present; soil temperature **20–30 °C** best; salty soil water lowers absorption; poor aeration lowers it; more transpiration speeds it."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Old term → new term",
+     "head": [
+      "Old term",
+      "New term",
+      "Sign"
+     ],
+     "rows": [
+      [
+       "DPD",
+       "water potential (ψw)",
+       "negative; equal in size but opposite in sign to DPD"
+      ],
+      [
+       "OP",
+       "osmotic (solute) potential (ψs)",
+       "negative"
+      ],
+      [
+       "TP",
+       "pressure potential (ψp)",
+       "**positive**"
+      ]
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "6.6 Plasmolysis",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "6.6 Plasmolysis",
+     "items": [
+      "Placed in a **hypertonic** solution, a living cell loses water (exosmosis); the protoplast shrinks from the wall = **plasmolysis**.",
+      "The gap between wall and protoplast fills with the **outside solution** (the wall is freely permeable).",
+      "In a plasmolysed cell **TP = 0**.",
+      "Put back in a **hypotonic** solution → endosmosis → turgid again = **deplasmolysis**.",
+      "Home test in the book: raisins swell in water (endosmosis), then shrink in strong sugar or salt solution (exosmosis)."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "6.7 Path of water across the root",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — apoplast and symplast routes",
+     "frames": [
+      "<svg viewBox=\"0 0 380 200\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"10\" y=\"40\" width=\"55\" height=\"70\" fill=\"#f3e2c7\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"37.5\" y=\"128\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">soil</text><rect x=\"65\" y=\"40\" width=\"45\" height=\"70\" fill=\"#fff3a8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"87.5\" y=\"128\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">root hair</text><rect x=\"110\" y=\"40\" width=\"90\" height=\"70\" fill=\"#c8f0c0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"155\" y=\"128\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">cortex</text><rect x=\"200\" y=\"40\" width=\"40\" height=\"70\" fill=\"#ffd9a8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"220\" y=\"128\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">endo-</text><text x=\"220\" y=\"142\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">dermis</text><rect x=\"240\" y=\"40\" width=\"50\" height=\"70\" fill=\"#e6e6ff\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"265\" y=\"128\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">pericycle</text><rect x=\"290\" y=\"40\" width=\"80\" height=\"70\" fill=\"#b7e3ff\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"330\" y=\"128\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">xylem</text>\n<rect x=\"214\" y=\"40\" width=\"12\" height=\"70\" fill=\"#8b4513\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"220\" y=\"30\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#8b4513\" font-size=\"11\">Casparian strip</text>\n<line x1=\"20\" y1=\"70\" x2=\"205\" y2=\"70\" stroke=\"#1e6bd6\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"22\" y=\"58\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"10\">apoplast (walls, spaces)</text>\n<path d=\"M20 98 L360 98\" fill=\"none\" stroke=\"#1e7d32\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"330\" y1=\"98\" x2=\"362\" y2=\"98\" stroke=\"#1e7d32\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"22\" y=\"90\" fill=\"#1e7d32\" font-size=\"10\">symplast (via plasmodesmata)</text>\n<text x=\"10\" y=\"170\" fill=\"#222\" font-size=\"11\">Apoplast is stopped at the endodermis; water must</text><text x=\"10\" y=\"186\" fill=\"#222\" font-size=\"11\">cross into living cells (symplast) to reach the xylem.</text><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs></svg>"
+     ]
+    },
+    {
+     "t": "points",
+     "title": "6.7 Path of water across the root",
+     "items": [
+      "The turgid root hair has a low DPD; the cortex cell inside has a higher DPD (higher OP) → it sucks water. The root hair, now flaccid, takes more from the soil.",
+      "So a **DPD gradient** runs from epiblema → cortex → **passage cells of endodermis** (monocot roots) → **pericycle** → protoxylem.",
+      "**Apoplast**: through cell walls and intercellular spaces — non-living; goes only up to the **endodermis**.",
+      "The endodermis has the **Casparian strip** (suberized) → water must enter the **symplast** (living cells).",
+      "Water can bypass the strip where **secondary roots** (from the pericycle) break through the endodermis.",
+      "**Symplast (transmembrane)**: from living cell to living cell through **plasmodesmata**.",
+      "Continuous absorption builds **root pressure**, forcing water into the xylem and upward."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "6.8 Passive and active absorption",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "6.8 Passive and active absorption",
+     "items": [
+      "Active absorption — **osmotic**: Atkins and Priestley (1922), along an osmotic gradient made using energy. **Non-osmotic**: **Kramer and Thimann (1959)**, against the gradient using respiratory energy directly.",
+      "Low oxygen, low temperature and metabolic inhibitors slow respiration and so slow active uptake."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Compare",
+     "head": [
+      "",
+      "Passive",
+      "Active"
+     ],
+     "rows": [
+      [
+       "Driving force",
+       "**transpiration pull** (tension in xylem)",
+       "**root pressure** of living root cells"
+      ],
+      [
+       "Energy",
+       "no ATP",
+       "ATP from respiration"
+      ],
+      [
+       "Gradient",
+       "along the DPD gradient",
+       "against it"
+      ],
+      [
+       "When",
+       "day (stomata open)",
+       "night (stomata closed)"
+      ],
+      [
+       "Share",
+       "**about 98%**",
+       "small"
+      ],
+      [
+       "Roots act as",
+       "pipes — water goes **through** them",
+       "active absorbers — water taken **by** them"
+      ]
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "6.9 Ascent of sap — root pressure theory",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "6.9 Ascent of sap — root pressure theory",
+     "items": [
+      "Ascent of sap happens through the lumen of **tracheids and vessels** of xylem. The **ringing experiment** proves xylem is the path.",
+      "Theories: vital force, relay pump, physical force, root pressure, cohesion–tension.",
+      "Root pressure (vital) theory by **J. Priestley**; term “root pressure” by **S. Hales**.",
+      "Proof: a cut stem of a potted plant **oozes sap** (exudation); measured with a **manometer**.",
+      "Value **+1 to +2 bars** → can lift water only **10–20 m**.",
+      "Objections: fails for trees **taller than 20 m**; sap rises even **without roots**; nearly zero in tall **gymnosperms**; **absent in actively transpiring plants**; xylem sap is normally under **tension** (negative pressure)."
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "6.9 Ascent of sap — capillarity theory",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "6.9 Ascent of sap — capillarity theory",
+     "items": [
+      "By **Boehm (1863)**: physical forces in **dead** xylem cells, like oil rising in a lamp wick or water in a straw.",
+      "Capillarity comes from surface tension + **cohesion** (like molecules) + **adhesion** (unlike molecules).",
+      "Lifts water only a **few centimetres**.",
+      "Objections: tracheids have **closed end walls** (not open tubes); xylem is not in direct contact with soil water (cortex in between); **tall trees have wide vessels**, while capillarity needs narrow ones."
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "6.9 Cohesion–tension (transpiration pull) theory",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "6.9 Cohesion–tension (transpiration pull) theory",
+     "items": [
+      "By **Dixon and Jolly (1894)** — the **most accepted** theory.",
+      "Cohesion (water–water) + adhesion (water–lignified xylem wall) → a **continuous water column** from root to the top leaf.",
+      "Transpiration from stomata raises the DPD of mesophyll → they draw water from leaf xylem → **tension (negative pull)** in the xylem → the whole column is pulled up passively.",
+      "Objections: air bubbles from day–night temperature changes can break the column; it implies tracheids are better than vessels, yet vessels are more advanced; sap still rises when leaves are coated with **vaseline**; it rises in **leafless deciduous** plants.",
+      "So, besides physical forces, living cells also seem to help."
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "6.10 Transport of mineral ions",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "6.10 Transport of mineral ions",
+     "items": [
+      "Minerals are absorbed as **ions**, mainly by roots; absorption is **independent of water absorption**. Plant ash shows them.",
+      "About **36–40 elements** are found in plant life. **Macro-elements**: C, H, O, P, N, S, Mg (large amounts). **Micro-elements**: Cu, Co, Mn, B, Zn (small amounts).",
+      "Ions are carried up in the xylem sap by **transpiration pull**, unloaded by fine veins by diffusion and taken up by cells **actively**.",
+      "Sinks: apices, young leaves, flowers, fruits, seeds, storage organs.",
+      "**Remobilization**: older leaves export ions before falling — **P, S, N, K** move easily; **calcium** (structural) does not.",
+      "Much nitrogen moves as **amino acids**, not just as ions; xylem and phloem exchange material, so “xylem = inorganic, phloem = organic” is not fully right."
+     ]
+    }
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "6.11 Transport of food",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "6.11 Transport of food",
+     "items": [
+      "Food moves from **source** (leaf) to **sink** (root, stem, fruit…) = **translocation of food**, always as **sucrose**, along the concentration gradient.",
+      "Path = **phloem** (sieve tubes) — shown by the ringing experiment, phloem structure, phloem-sap analysis and **¹⁴C** tracers.",
+      "**Vertical**: mainly down (leaf → root); **up** to buds, flowers, fruits and during germination of seeds, bulbils, corms.",
+      "**Lateral** through medullary rays: phloem → pith = **radial**; phloem → cortex = **tangential**.",
+      "Phloem transport is **bidirectional**; phloem sap = water + sucrose + amino acids + hormones."
+     ]
+    }
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "6.11 Munch’s pressure-flow (mass-flow) hypothesis",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "6.11 Munch’s pressure-flow (mass-flow) hypothesis",
+     "items": [
+      "**Ernst Munch**: the most convincing theory.",
+      "At the **source**, photosynthesis raises sugar concentration → endosmosis from xylem → high turgor pushes sugar into the sieve tube = **vein loading**.",
+      "At the **sink**, sugar is used or turned into **starch** → concentration and turgor fall; water returns to the xylem = **vein unloading**.",
+      "Food flows passively down the **turgor-pressure gradient**.",
+      "Objections: it is purely physical and does **not explain bidirectional** flow."
+     ]
+    }
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "6.12 Transpiration — the numbers",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "6.12 Transpiration — the numbers",
+     "items": [
+      "Most transpiration is from leaves = **foliar transpiration**."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Where the absorbed water goes",
+     "head": [
+      "Fate",
+      "Share"
+     ],
+     "rows": [
+      [
+       "Used for growth, cell expansion",
+       "hardly **5%**"
+      ],
+      [
+       "Lost (surplus)",
+       "**95%**"
+      ],
+      [
+       "…of the surplus as liquid (guttation)",
+       "**about 1%**"
+      ],
+      [
+       "…of the surplus as vapour (transpiration)",
+       "**about 99%**"
+      ]
+     ]
+    }
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "6.12 Three kinds of transpiration",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "6.12 Three kinds of transpiration",
+     "items": [
+      "Lenticels: raised pores of loose **complementary cells** in the periderm.",
+      "Leaves by stomata position: **epistomatic** (upper only — hydrophytes, **lotus**), **hypostomatic** (lower only — xerophytes, **Nerium**), **amphistomatic** (both — mesophytes, **grass**).",
+      "**Stomatal frequency**: stomata per unit leaf area. **Stomatal index (I)**: relation of stomata to epidermal cells per unit area."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Kinds",
+     "head": [
+      "Kind",
+      "Share of total",
+      "Notes"
+     ],
+     "rows": [
+      [
+       "Stomatal",
+       "**90–93%**",
+       "only by day (except desert plants)"
+      ],
+      [
+       "Cuticular",
+       "**8–10%**",
+       "through the waxy **cutin**; all day; slower with a thicker cuticle"
+      ],
+      [
+       "Lenticular",
+       "**0.1–1%**",
+       "lenticels in bark of old stems and woody fruits; **absent in leaves**; very slow"
+      ]
+     ]
+    }
+   ],
+   "n": 20
+  },
+  {
+   "t": "step",
+   "title": "6.13 Stomatal apparatus",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — open and closed stoma",
+     "frames": [
+      "<svg viewBox=\"0 0 380 200\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><path d=\"M81 40 C41 40 41 140 81 140 C66 110 66 70 81 40 Z\" fill=\"#c8f0c0\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M109 40 C149 40 149 140 109 140 C124 110 124 70 109 40 Z\" fill=\"#c8f0c0\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M283 40 C243 40 243 140 283 140 C283 110 283 70 283 40 Z\" fill=\"#e8f5e0\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M287 40 C327 40 327 140 287 140 C287 110 287 70 287 40 Z\" fill=\"#e8f5e0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"95\" y=\"165\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"11\">OPEN: guard cells turgid</text><text x=\"95\" y=\"180\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">(K⁺ in, endosmosis)</text>\n<text x=\"285\" y=\"165\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#d6461e\" font-size=\"11\">CLOSED: guard cells flaccid</text><text x=\"285\" y=\"180\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">(K⁺ out, exosmosis)</text><text x=\"95\" y=\"92\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">pore</text><text x=\"190\" y=\"25\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">thick inner wall, thin outer wall → bends outward when turgid</text></svg>"
+     ]
+    },
+    {
+     "t": "points",
+     "title": "6.13 Stomatal apparatus",
+     "items": [
+      "Stomatal apparatus = **two guard cells + stoma (pore) + accessory (subsidiary) cells**.",
+      "Guard cells: **kidney-shaped** in dicots, **dumb-bell-shaped** in grasses; **Cyperus** has both.",
+      "Living, nucleated, with a few chloroplasts (weak photosynthesis); **inner wall thick and inelastic**, **outer wall thin and elastic**.",
+      "Subsidiary cells are **reservoirs of K⁺** ions.",
+      "Turgid guard cells: the thin outer walls stretch and pull the thick inner walls apart → **stoma opens** (day). Flaccid → closes (night)."
+     ]
+    }
+   ],
+   "n": 21
+  },
+  {
+   "t": "step",
+   "title": "6.13 Why guard cells change — theories",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "6.13 Why guard cells change — theories",
+     "items": []
+    },
+    {
+     "t": "table",
+     "title": "Theories",
+     "head": [
+      "Theory",
+      "Day (open)",
+      "Night (closed)"
+     ],
+     "rows": [
+      [
+       "Starch–sugar interconversion (**Steward, 1964**)",
+       "phosphorylase: starch → sugar → osmotic concentration up → water in",
+       "sugar → starch → water out"
+      ],
+      [
+       "Proton transport / K⁺ pump (**Levitt, 1974**)",
+       "starch → **malic acid** → malate + H⁺; H⁺ out to subsidiary cells, **K⁺ in** (with **Cl⁻**) → potassium malate → endosmosis",
+       "**abscisic acid** stops K⁺ and Cl⁻ uptake → guard cells flaccid"
+      ]
+     ]
+    }
+   ],
+   "n": 22
+  },
+  {
+   "t": "step",
+   "title": "6.13 Transpiration — a necessary evil",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "6.13 Transpiration — a necessary evil",
+     "items": [
+      "Advantages: removes extra water; drives passive absorption of water and minerals; helps ascent of sap; open stomata allow gas exchange; keeps cells turgid; **cools the leaf**.",
+      "Disadvantage: too much causes **wilting**, injury, even death.",
+      "Stomata must stay open for photosynthesis and respiration, so water loss cannot be avoided — **Curtis (1926)** called transpiration **“a necessary evil”**."
+     ]
+    }
+   ],
+   "n": 23
   },
   {
    "t": "step",
@@ -133,40 +758,60 @@
      "t": "table",
      "title": "Key facts",
      "head": [
-      "Topic",
-      "Fact",
+      "Quantity",
+      "Relation",
       "Remember it as"
      ],
      "rows": [
       [
+       "DPD",
+       "DPD = OP − TP",
+       "TP = WP"
+      ],
+      [
+       "Flaccid cell",
+       "TP = 0 → DPD = OP",
+       "most thirsty"
+      ],
+      [
+       "Turgid cell",
+       "TP = OP → DPD = 0",
+       "not thirsty"
+      ],
+      [
        "Water potential",
        "ψw = ψs + ψp",
-       "MPa, pure water 0"
+       "ψs negative, ψp positive"
       ],
       [
-       "Useful soil water",
-       "capillary water",
-       ""
+       "Pure water",
+       "ψ = 0",
+       "highest possible"
       ],
       [
-       "Ascent of sap",
-       "cohesion-tension",
-       "Dixon and Jolly"
+       "Flow of water",
+       "high ψ → low ψ (low DPD → high DPD)",
+       "towards the more negative"
       ],
       [
-       "Stomata open",
-       "K⁺ enters guard cells",
-       "turgid"
+       "Root pressure",
+       "+1 to +2 bar → 10–20 m",
+       "too small for tall trees"
       ],
       [
-       "Food transport",
-       "mass flow in phloem",
-       "source → sink"
+       "Transpiration share",
+       "stomatal 90–93, cuticular 8–10, lenticular 0.1–1 %",
+       "—"
+      ],
+      [
+       "Water use",
+       "5% used, 95% lost (99% vapour, 1% liquid)",
+       "—"
       ]
      ]
     }
    ],
-   "n": 5
+   "n": 24
   },
   {
    "t": "step",
@@ -184,24 +829,34 @@
      ],
      "rows": [
       [
-       "ψw of a cell",
-       "ψs and ψp given",
-       "add them"
+       "DPD / ψ numericals",
+       "find DPD, ψw, direction of flow",
+       "formula table"
       ],
       [
-       "Direction of water",
-       "two cells",
-       "towards the more negative"
+       "Theory ↔ scientist",
+       "Dixon–Jolly, Boehm, Priestley, Munch, Steward, Levitt, Curtis",
+       "steps 6.8–6.13"
       ],
       [
-       "Name the term",
-       "guttation, imbibition",
-       "one-word answers"
+       "Objection ↔ theory",
+       "vaseline, leafless plants, 20 m limit",
+       "objection lists"
+      ],
+      [
+       "Soil water",
+       "which is available",
+       "capillary only"
+      ],
+      [
+       "Percentages",
+       "transpiration kinds, passive 98%",
+       "numbers table"
       ]
      ]
     }
    ],
-   "n": 6
+   "n": 25
   },
   {
    "t": "step",
@@ -218,21 +873,45 @@
      ],
      "rows": [
       [
-       "ψs −1.2, ψp +0.4 — ψw?",
-       "−0.8 MPa."
+       "A cell has OP = 12 atm and TP = 5 atm. Find DPD.",
+       "DPD = 12 − 5 = **7 atm**."
       ],
       [
-       "Which water do roots use?",
-       "capillary water."
+       "Cell A: OP 10, TP 6. Cell B: OP 9, TP 3. Which way does water move?",
+       "DPD A = 4, DPD B = 6 → water goes **A → B** (to the higher DPD)."
       ],
       [
-       "Liquid drops at leaf tips?",
-       "guttation."
+       "ψs = −8 bar, ψp = +3 bar. Find ψw.",
+       "ψw = −8 + 3 = **−5 bar**."
+      ],
+      [
+       "Cell X ψw = −4 bar, cell Y ψw = −7 bar. Direction of flow?",
+       "From the less negative to the more negative: **X → Y**."
+      ],
+      [
+       "A fully turgid cell has OP 15 atm. What are TP and DPD?",
+       "TP = **15 atm**; DPD = **0**."
+      ],
+      [
+       "A plasmolysed cell has OP 20 atm. What is its DPD?",
+       "TP = 0 → DPD = OP = **20 atm**."
+      ],
+      [
+       "A plant absorbs 1000 ml. How much is lost as vapour?",
+       "Lost 95% = 950 ml; vapour 99% of that ≈ **940 ml**; liquid ≈ 10 ml."
+      ],
+      [
+       "Root pressure of 1.5 bar can lift water to about what height?",
+       "About **15 m** (1 bar ≈ 10 m, book range 10–20 m for 1–2 bar)."
+      ],
+      [
+       "Sap rises in a plant whose leaves are coated with vaseline. Which theory does this object to?",
+       "**Cohesion–tension (transpiration pull)**."
       ]
      ]
     }
    ],
-   "n": 7
+   "n": 26
   },
   {
    "t": "step",
@@ -242,17 +921,24 @@
    "blocks": [
     {
      "t": "points",
-     "title": "5 questions — answers in brackets",
+     "title": "12 questions — answers in brackets",
      "items": [
-      "Material of Casparian strip? [suberin]",
-      "ψw of pure water? [0]",
-      "Seeds swell in water by? [imbibition]",
-      "Theory of ascent of sap? [cohesion-tension]",
-      "Solution causing plasmolysis? [hypertonic]"
+      "Water usable by roots? [capillary water]",
+      "Outer layer of root-hair wall? [pectin]",
+      "Who coined DPD? [B. S. Meyer, 1938]",
+      "ψ of pure water? [zero]",
+      "Pressure potential sign? [positive]",
+      "Barrier forcing water into the symplast? [Casparian strip]",
+      "Share of passive absorption? [about 98%]",
+      "Who gave non-osmotic active absorption? [Kramer and Thimann, 1959]",
+      "Most accepted ascent-of-sap theory? [cohesion–tension, Dixon and Jolly]",
+      "Form in which food moves in phloem? [sucrose]",
+      "Water loss as liquid? [guttation, by hydathodes]",
+      "Hormone closing stomata at night? [abscisic acid]"
      ]
     }
    ],
-   "n": 8
+   "n": 27
   },
   {
    "t": "step",
@@ -264,14 +950,19 @@
      "t": "imp",
      "title": "Last look",
      "items": [
-      "ψw = ψs + ψp; water to the more negative.",
-      "Capillary water useful.",
-      "Cohesion-tension lifts sap.",
-      "Guttation (hydathodes) ≠ transpiration (stomata)."
+      "Water 90–95% of cells; H-bonds; cohesion, adhesion, thermal buffer.",
+      "Root hair 1–10 mm; pectin outside, cellulose inside; capillary water only.",
+      "Imbibition → diffusion → osmosis; hypo / hyper / isotonic.",
+      "DPD = OP − TP; flaccid DPD = OP; turgid DPD = 0; ψw = ψs + ψp.",
+      "Apoplast stops at the Casparian strip; symplast via plasmodesmata.",
+      "Passive 98% by transpiration pull; active by root pressure (Atkins–Priestley, Kramer–Thimann).",
+      "Ascent: root pressure (≤ 20 m), capillarity (Boehm), cohesion–tension (Dixon–Jolly).",
+      "Food as sucrose in phloem; Munch pressure flow.",
+      "Transpiration 90–93 / 8–10 / 0.1–1 %; Steward and Levitt theories; Curtis — necessary evil."
      ]
     }
    ],
-   "n": 9
+   "n": 28
   },
   {
    "t": "step",
@@ -283,21 +974,37 @@
      "t": "trick",
      "items": [
       [
-       "Direction",
-       "less negative → more negative."
+       "DPD vs ψ",
+       "same size, opposite sign: DPD 5 atm ↔ ψ = −5 atm."
+      ],
+      [
+       "Water direction",
+       "water runs “downhill” in ψ: from −2 to −6, never the other way."
+      ],
+      [
+       "Leaf types",
+       "EPI = up (lotus floats); HYPO = below (Nerium hides them); AMPHI = both (grass)."
+      ],
+      [
+       "Soil water",
+       "only Capillary is Captured."
       ]
      ]
     }
    ],
    "quick": 1,
-   "n": 10
+   "n": 29
   },
   {
    "t": "trap",
    "title": "Traps — where students lose marks",
    "items": [
-    "Thinking −0.8 is higher than −0.5.",
-    "Calling guttation transpiration."
+    "Saying water flows to the cell with lower DPD — it flows to the higher DPD.",
+    "Giving pressure potential a negative sign.",
+    "Saying lenticels occur on leaves — they do not.",
+    "Crediting Dixon and Jolly with root pressure — they gave cohesion–tension.",
+    "Thinking capillarity can lift water to the top of a tall tree — only a few centimetres.",
+    "Saying minerals move only with water uptake — absorption is independent of water."
    ]
   }
  ]
