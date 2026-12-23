@@ -355,6 +355,23 @@ async function hideBad() {   // videos.update (50 units each) — waits for the 
   }
 }
 setInterval(() => hideBad().catch(() => {}), 20 * 60e3); setTimeout(() => hideBad().catch(() => {}), 30e3);
+// 2026-12-23 03:16 the quota ran out during U__e2IpgJyc (7वी, lesson 6 test 1): no thumbnail, no playlists
+if (!NS.fix1223) { NS.fix = [...(NS.fix || []), ...['thumb', 'pl', 'pl2'].map(what => ({ vid: 'U__e2IpgJyc', code: 'sch7-mr-06-1', what }))]; NS.fix1223 = 1; saveNS(); }
+async function fixLater() {
+  for (const f of [...(NS.fix || [])]) {
+    const course = f.code.replace(/-\d+-\d+$/, ''); let j = null;
+    try { const x = lessonsOf(course).find(l => recJob(l).code === f.code); if (x) j = recJob(x); } catch { /* */ }
+    const drop = () => { NS.fix = NS.fix.filter(x => x !== f); saveNS(); };
+    if (!j) { drop(); continue; }
+    try {
+      const p0 = uploadSheet(j, [], 20, true);
+      if (f.what === 'thumb') { const png = path.join(REC_DIR, '_live', fileSafe(path.basename(path.dirname(j.folder))), j.base + '.png'); if (!fs.existsSync(png)) { drop(); continue; } await YT.thumbnail(f.vid, png); }
+      else { const name = f.what === 'pl' ? p0.playlist : p0.playlist2; if (name) await YT.addToPlaylist(await YT.playlist(name, NS.playlists), f.vid); }
+      drop(); log('fixed later:', f.what, f.vid);
+    } catch (e) { log('fix wait', f.what, f.vid, e.message.slice(0, 100)); return; }
+  }
+}
+setInterval(() => fixLater().catch(() => {}), 20 * 60e3); setTimeout(() => fixLater().catch(() => {}), 45e3);
 // YouTube gives 10,000 units a day; one upload costs 1,600 — so only a few Shorts a day, the lives come first
 const pacDay = () => new Date(Date.now() - 8 * 3600e3).toISOString().slice(0, 10);   // the quota day starts at midnight Pacific
 const shortsLeft = () => { const d = NS.shortDay || {}; return (+settings().shortsPerDay || 2) - (d.d === pacDay() ? d.n : 0); };
@@ -459,9 +476,11 @@ async function nightLive(j, test = false, win = null) {
     const pub = !test && win?.publish === 'now';
     await YT.clearStream(s.id).catch(e => log('clear stream', e.message));
     vid = j.vid = await YT.broadcast({ title: p0.title, description: p0.description, streamId: s.id, privacy: pub ? 'public' : 'private' });
-    await YT.thumbnail(vid, png).catch(e => log('thumbnail', e.message));
-    await YT.addToPlaylist(await YT.playlist(p0.playlist, NS.playlists), vid).then(saveNS).catch(e => log('playlist', e.message));
-    if (p0.playlist2) await YT.addToPlaylist(await YT.playlist(p0.playlist2, NS.playlists), vid).then(saveNS).catch(e => log('playlist2', e.message));
+    // a thumbnail / playlist that fails (quota) is tried again later by fixLater()
+    const later = what => { (NS.fix = NS.fix || []).push({ vid, code: j.code, what }); saveNS(); };
+    await YT.thumbnail(vid, png).catch(e => { log('thumbnail', e.message); later('thumb'); });
+    await YT.addToPlaylist(await YT.playlist(p0.playlist, NS.playlists), vid).then(saveNS).catch(e => { log('playlist', e.message); later('pl'); });
+    if (p0.playlist2) await YT.addToPlaylist(await YT.playlist(p0.playlist2, NS.playlists), vid).then(saveNS).catch(e => { log('playlist2', e.message); later('pl2'); });
     // 3. the page makes the test and its voice, then OBS goes live; the video starts when YouTube says "live"
     NIGHT.msg = `${j.title}: voice`;
     j.thumb = false; j.ready = false; await pageUrl(`?rec=${j.id}&t=${Date.now()}`); await until(() => j.ready, 60 * 60e3, 'page ready');
