@@ -323,6 +323,8 @@ const EXAM_SECTION = (() => {
     applyRegLang();
     // the register chooser (student / teacher): an adult registers as a student straight away
     const ch = $('reg-choose-teacher'); if (ch) ch.classList.toggle('hidden', exam);
+    // (owner 2026-12-23) Register opens the student form at once; the teacher way is a small link, only for 🎒 school
+    $('reg-as-teacher')?.classList.toggle('hidden', exam);
     // (owner 2026-12-14) the login card has no section bar any more: the section is chosen with the course (Register)
     $('xs-sec-bar')?.remove();
   }
@@ -369,6 +371,7 @@ const EXAM_SECTION = (() => {
     }
     tx($('reg-submit'), R('नोंदणी करा →', 'Register →'));
     tx($('reg-back'), R('← Login कडे परत', '← Back to login'));
+    tx($('reg-as-teacher'), R('👩‍🏫 शिक्षक आहात? शिक्षक नोंदणी', '👩‍🏫 A teacher? Teacher registration'));
   }
   // the screen after registering (Code + PIN): the course's language, its free days
   function applyRegDone(batch, teacherName) {

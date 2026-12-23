@@ -1295,11 +1295,14 @@ const APP = (() => {
       _populateRegBatches();
     };
     // "Register" is the 4th tab next to Student / Teacher / Parent: first ask who is registering.
-    const _openRegisterChooser = () => {
-      if (window.EXAM_SECTION?.isExam?.()) return _openStudentRegistration();   // 🎯 an adult registers as a student
-      if (loginCard) loginCard.classList.add('hidden');
-      chooseCard?.classList.remove('hidden');
-    };
+    // (owner 2026-12-23) no "I'm a Student / I'm a Teacher" question: Register opens the student form (its 🎒 / 🎯
+    // picker inside); a teacher taps "👩‍🏫 शिक्षक आहात?" on that form (shown only for 🎒 school)
+    const _openRegisterChooser = () => { window.EXAM_SECTION?.applyOnboarding?.(); _openStudentRegistration(); };
+    $('reg-as-teacher')?.addEventListener('click', () => {
+      regCard?.classList.add('hidden');
+      tregCard?.classList.remove('hidden');
+      document.getElementById('treg-name')?.focus();
+    });
     $('ob-goto-register')?.addEventListener('click', _openRegisterChooser);
     $('ob-tab-register')?.addEventListener('click', _openRegisterChooser);
     $('reg-choose-student')?.addEventListener('click', _openStudentRegistration);
@@ -1314,7 +1317,7 @@ const APP = (() => {
     });
     $('treg-back')?.addEventListener('click', () => {
       tregCard?.classList.add('hidden');
-      chooseCard?.classList.remove('hidden');
+      regCard?.classList.remove('hidden');
     });
     $('treg-done-login')?.addEventListener('click', () => {
       tregDoneCard?.classList.add('hidden');
