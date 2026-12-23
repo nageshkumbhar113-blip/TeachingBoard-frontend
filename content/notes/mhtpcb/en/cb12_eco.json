@@ -2,9 +2,9 @@
  "id": "cb12_eco",
  "lesson": "Ecosystems and Energy Flow",
  "title": "Ecosystems and Energy Flow",
- "sub": "structure of ecosystem, productivity, energy flow and the 10% law, food chains and webs, ecological pyramids, nutrient cycles, succession",
- "read_min": 20,
- "paper_q": "",
+ "sub": "ecosystem and its kinds, stratification and zonation, four functions (productivity, decomposition, energy flow, nutrient cycling), pond ecosystem, GPP/NPP, decomposition steps, energy flow and the 10% law, food chains and webs, trophic levels, ecological pyramids, carbon and phosphorus cycles, ecological succession, ecosystem services",
+ "read_min": 30,
+ "paper_q": "about 2–4 questions in the paper",
  "blocks": [
   {
    "t": "focus",
@@ -12,7 +12,7 @@
    "items": [
     {
      "stars": 3,
-     "topic": "10% law, pyramids, productivity, nutrient cycles, succession",
+     "topic": "10% law energy sums, GPP–NPP, pyramids, succession stages, cycles, decomposition steps",
      "form": "",
      "keys": [
       "cb_eco"
@@ -32,22 +32,31 @@
      "root": "This lesson",
      "kids": [
       {
-       "h": "Ecosystem: biotic and abiotic parts (Tansley coined the word)"
+       "h": "Ecosystem: definition (Tansley, 1935), kinds — terrestrial and aquatic, natural and artificial"
       },
       {
-       "h": "Productivity: GPP, NPP, secondary productivity"
+       "h": "14.1 Structure: species composition, stratification, zonation; four functions; pond ecosystem"
       },
       {
-       "h": "Energy flow: food chains, food webs, 10% law (Lindermann, 1942)"
+       "h": "14.1 Productivity: GPP, NPP, secondary productivity"
       },
       {
-       "h": "Ecological pyramids: numbers, biomass, energy; their limits"
+       "h": "14.1 Decomposition: fragmentation, leaching, catabolism, humification, mineralization"
       },
       {
-       "h": "Nutrient cycles: carbon (gaseous), phosphorus (sedimentary)"
+       "h": "14.2 Energy flow; producers and consumers; food chains and webs; trophic levels; 10% law"
       },
       {
-       "h": "Ecological succession: pioneer, seral stages, climax; xerarch, hydrarch"
+       "h": "14.3 Ecological pyramids: number, biomass, energy; limitations"
+      },
+      {
+       "h": "14.4 Nutrient cycles: carbon, phosphorus; eutrophication"
+      },
+      {
+       "h": "14.5 Ecological succession: primary and secondary; hydrarch and xerarch"
+      },
+      {
+       "h": "14.6 Ecosystem services"
       }
      ]
     }
@@ -64,11 +73,18 @@
      "t": "imp",
      "title": "Remember",
      "items": [
-      "**10% law**: only about 10% of energy passes to the next trophic level.",
-      "**NPP** = GPP − respiration losses.",
-      "**Pyramid of energy** is always upright; **biomass in a pond** is inverted; **numbers in a tree** spindle-shaped.",
-      "**Pioneer species** on bare rock: lichens; the last stable stage: **climax community**.",
-      "The amount of moisture decides the pattern of succession."
+      "**Ecosystem**: a self-regulating, self-sustaining structural and functional unit of nature with biotic and abiotic parts (word by **Tansley, 1935**).",
+      "**Stratification**: vertical layering of species. **Zonation**: horizontal distribution.",
+      "**Productivity**: rate of biomass production per unit area (or volume) per unit time, e.g. g/m²/day.",
+      "**GPP**: rate of making organic matter in photosynthesis. **NPP = GPP − R** (respiration loss).",
+      "**Secondary productivity**: rate of forming new organic matter by consumers.",
+      "**Detritus**: dead plant and animal remains, including faeces — raw material for decomposition.",
+      "**Humus**: dark, amorphous, colloidal, slowly decomposing organic matter.",
+      "**Trophic level**: an organism’s feeding position in a food chain.",
+      "**Ecological pyramid**: graph of number, biomass or energy at successive trophic levels (concept by **C. Elton, 1927**).",
+      "**Biogeochemical (nutrient) cycle**: movement of elements from the abiotic to the biotic world and back.",
+      "**Ecological succession**: gradual, predictable change in species composition of an area. **Sere**: the whole series of communities from pioneer to climax.",
+      "**Ecosystem services**: benefits people get from ecosystems."
      ]
     }
    ],
@@ -76,26 +92,431 @@
   },
   {
    "t": "step",
-   "title": "The 10% law",
+   "title": "Ecosystem — meaning and kinds",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Ecosystem — meaning and kinds",
+     "items": [
+      "Sizes vary from a pond to the ocean; the **biosphere** = one global ecosystem.",
+      "**Terrestrial**: forest, grassland, desert. **Aquatic**: lakes, wetlands, rivers, seas, oceans, estuaries.",
+      "**Natural** ecosystems sustain themselves; **artificial** ones (farm, fish tank, fish-rearing pond) need constant inputs of energy or materials."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "14.1 Structure — stratification and zonation",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "14.1 Structure — stratification and zonation",
+     "items": [
+      "Interaction of biotic and abiotic parts gives each ecosystem its physical structure; the list of species = **species composition**.",
+      "**Stratification (vertical)**: forest — trees on top, shrubs next, herbs and grasses at the bottom; open sea — **epipelagic, mesopelagic, bathypelagic, benthic** zones.",
+      "**Zonation (horizontal)**: clearest at the junction of land and water — **inter-tidal, littoral, sub-littoral** zones on lake edges and beaches; wetlands (channels, mudflats, pickleweed and cordgrass zones)."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "14.1 Functions and the pond ecosystem",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "14.1 Functions and the pond ecosystem",
+     "items": [
+      "Four functions every ecosystem needs: **productivity, decomposition, nutrient cycling, energy flow**.",
+      "Productivity: autotrophs make organic matter from inorganic chemicals using sunlight; heterotrophs eat them.",
+      "Energy flow is **one-way** — producers → consumers → lost as heat.",
+      "**Pond**: abiotic — water with dissolved substances, bottom soil; sun, temperature, day length set the pace. Producers — **phytoplankton, algae, aquatic plants**; consumers — **zooplankton, aquatic insects, fish**; decomposers — **fungi and bacteria** at the bottom."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "14.1 Productivity",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "14.1 Productivity",
+     "items": [
+      "Unit: **g/m²/day** (dry mass or carbon).",
+      "**NPP = GPP − R**; NPP is what herbivores, carnivores and decomposers can use.",
+      "Annual NPP of the whole biosphere ≈ **170 billion tons** (dry weight); oceans only ≈ **55 billion tons** — the rest is from land.",
+      "GPP depends on the plant species, environment, nutrients and photosynthetic capacity, so it differs between ecosystems.",
+      "**Secondary productivity**: rate of new organic matter (assimilated food energy) at the consumer level."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "14.1 Decomposition",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "14.1 Decomposition",
+     "items": [
+      "Decomposition needs **oxygen**; **warm and moist** conditions speed it; **cold and anaerobic** conditions slow it.",
+      "Temperature and soil moisture are the main controls (acting through soil microbes)."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Steps (they run together)",
+     "head": [
+      "Step",
+      "What happens"
+     ],
+     "rows": [
+      [
+       "Fragmentation",
+       "**detritivores** (earthworm) break detritus into small pieces"
+      ],
+      [
+       "Leaching",
+       "soluble nutrients sink into the soil and settle as unavailable salts"
+      ],
+      [
+       "Catabolism",
+       "bacterial and fungal **enzymes** break detritus into simple inorganic substances"
+      ],
+      [
+       "Humification",
+       "forms **humus** — dark, colloidal, resists microbes; raises water-holding; stores nutrients"
+      ],
+      [
+       "Mineralization",
+       "humus slowly broken further, releasing inorganic nutrients"
+      ]
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "14.2 Energy flow",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "14.2 Energy flow",
+     "items": [
+      "The sun is the only energy source for all ecosystems **except deep-sea** (hydrothermal) ones.",
+      "Of incoming sunlight **< 50%** is **photosynthetically active radiation (PAR)**; plants capture only **2–10% of PAR** — enough to run the living world.",
+      "Energy flows **one way** (sun → producers → consumers); it cannot be reversed and is used only once.",
+      "Producers: herbs and trees on land; **phytoplankton and algae** in water.",
+      "Herbivores (primary consumers): grasshopper, aphids, parrot, sheep, cattle, goat, donkey; molluscs in water. Carnivores: secondary consumers; secondary carnivores eat primary carnivores."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "14.2 Food chains and food webs",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "14.2 Food chains and food webs",
+     "items": [
+      "Food chains are straight and usually have **4–5 trophic levels**.",
+      "Death of an organism begins the detritus chain.",
+      "**Omnivores** (cockroach, crow, bear, man) link chains into a **food web**, which keeps the ecosystem stable.",
+      "A species can be at more than one level: a **sparrow** is a primary consumer eating seeds and a secondary consumer eating insects."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Three kinds of food chain",
+     "head": [
+      "Kind",
+      "Starts with",
+      "Example / note"
+     ],
+     "rows": [
+      [
+       "Grazing (GFC)",
+       "living producers",
+       "grass → deer → leopard"
+      ],
+      [
+       "Detritus (DFC)",
+       "dead organic matter",
+       "decomposers (fungi, bacteria) = **saprotrophs**; may join the GFC"
+      ],
+      [
+       "Parasitic",
+       "host",
+       "—"
+      ]
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "14.2 Trophic levels and the 10% law",
    "goal": "understand, then use",
    "min": 3,
    "blocks": [
     {
      "t": "show",
-     "title": "Own drawing — pyramid of energy",
+     "title": "Own drawing — energy pyramid and the 10% law",
      "frames": [
-      "<svg viewBox=\"0 0 320 170\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"40\" y=\"130\" width=\"240\" height=\"28\" fill=\"#c8f0c0\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"80\" y=\"98\" width=\"160\" height=\"28\" fill=\"#ffe3b0\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"115\" y=\"66\" width=\"90\" height=\"28\" fill=\"#ffd0d0\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"140\" y=\"34\" width=\"40\" height=\"28\" fill=\"#e2d4ff\" stroke=\"#222\" stroke-width=\"2\"/>\n<text x=\"160\" y=\"149\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Producers 10000 J</text><text x=\"160\" y=\"117\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">Primary consumers 1000 J</text><text x=\"160\" y=\"85\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">100 J</text><text x=\"160\" y=\"53\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">10 J</text><text x=\"160\" y=\"22\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">10% law: energy pyramid is always upright</text></svg>"
+      "<svg viewBox=\"0 0 380 175\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"20\" y=\"130\" width=\"340\" height=\"32\" fill=\"#c8f0c0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"190\" y=\"144\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">Producers (T1)</text><text x=\"190\" y=\"157\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">10 000 J</text><rect x=\"60\" y=\"96\" width=\"260\" height=\"32\" fill=\"#fff3a8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"190\" y=\"110\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">Herbivores (T2)</text><text x=\"190\" y=\"123\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">1000 J</text><rect x=\"95\" y=\"62\" width=\"190\" height=\"32\" fill=\"#ffd9a8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"190\" y=\"76\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">Carnivores (T3)</text><text x=\"190\" y=\"89\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">100 J</text><rect x=\"125\" y=\"28\" width=\"130\" height=\"32\" fill=\"#ff9a8a\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"190\" y=\"42\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">Top carnivores (T4)</text><text x=\"190\" y=\"55\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">10 J</text>\n<text x=\"190\" y=\"18\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">10% law (Lindeman, 1942): ~10% passes up; the rest is lost as heat</text></svg>"
      ]
     },
     {
      "t": "points",
-     "title": "The 10% law",
+     "title": "14.2 Trophic levels and the 10% law",
      "items": [
-      "Energy at a level = producers × (0.1)ⁿ, n = steps from the producers."
+      "Producers = T1, herbivores = T2, carnivores = T3, and so on (tertiary, ultimate carnivores).",
+      "**10% law (R. Lindeman, 1942)**: only about **10%** of the energy of one level passes to the next as net energy; the rest is lost, mostly as **heat**.",
+      "So energy falls fast and the number of levels is limited; a **shorter chain** leaves more energy at the top.",
+      "Beyond secondary carnivores so little energy is left that no tertiary carnivore feeds only on them.",
+      "Energy at level n (from producers, E₁) = **E₁ × (0.1)ⁿ⁻¹**."
      ]
     }
    ],
-   "n": 3
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "14.3 Ecological pyramids",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "14.3 Ecological pyramids",
+     "items": [
+      "Concept: **Charles Elton (1927)**. Base = producers; apex = top consumers; each level includes **all** organisms at that level.",
+      "Units: numbers per area; biomass per area; energy per area.",
+      "Limitations: assume a simple chain (nature has webs); no place for **saprophytes / decomposers**; one species may sit at two levels."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Three pyramids",
+     "head": [
+      "Pyramid",
+      "Usually",
+      "Inverted example"
+     ],
+     "rows": [
+      [
+       "Number",
+       "upright",
+       "**one tree** → many insects → fewer birds → many parasites on birds"
+      ],
+      [
+       "Biomass",
+       "upright",
+       "**ocean** (small, fast-renewing phytoplankton biomass under larger consumer biomass)"
+      ],
+      [
+       "Energy",
+       "**always upright**",
+       "**never inverted** — 10% passes up, much lost as heat"
+      ]
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "14.4 Nutrient cycles — kinds and carbon",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "14.4 Nutrient cycles — kinds and carbon",
+     "items": [
+      "Nutrients are never lost from the ecosystem; they recycle = **biogeochemical cycles**.",
+      "**Gaseous** cycles (carbon, nitrogen) — reservoir **atmosphere**; **sedimentary** cycles (phosphorus) — reservoir **earth’s crust**. Reservoirs make up deficits.",
+      "Carbon = **49%** of the dry weight of organisms; **71%** of global carbon is **dissolved in oceans**, which regulate atmospheric CO₂.",
+      "Long-term **sinks**: rocks (limestone), fossil fuels (coal, oil, gas).",
+      "Flow: air CO₂ → plants (photosynthesis) → animals (food chains) → back by respiration and decomposers; oceans absorb CO₂; some carbon goes into sediments and shells (Ca/Mg carbonates).",
+      "Fossil fuels release about **5.5 billion tons** of carbon a year; **3.3 billion tons stays in the air**. Wood burning, forest fires, volcanoes add CO₂; deforestation and fuel burning have speeded release.",
+      "Processes running the cycle: **photosynthesis, respiration, decomposition, sedimentation, combustion**."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "14.4 Phosphorus cycle and eutrophication",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "14.4 Phosphorus cycle and eutrophication",
+     "items": [
+      "P is in **membranes, nucleic acids, ATP**; animals need it for shells, bones, hooves, teeth.",
+      "Reservoir: **phosphate rocks**; weathering → soil solution → roots → animals → wastes and dead bodies → **phosphate-solubilizing bacteria** release P.",
+      "**No respiratory release** of P to the air (unlike carbon); rain adds very little P; organism–environment exchange is small.",
+      "P is usually in **short supply** → a **limiting factor** for plants.",
+      "Phosphate-rich farm run-off or effluents → algal overgrowth = **eutrophication** → harms or kills aquatic life."
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "14.5 Ecological succession",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "14.5 Ecological succession",
+     "items": [
+      "A spatial pattern over **time**: pioneers → seral communities → **climax** (does not change further while the environment is stable).",
+      "Through the seral stages: more species, more organisms, more **biomass**.",
+      "**Primary succession**: where no life existed — new volcanic island, cooled lava, bare rock, new pond; **very slow** (soil takes hundreds to thousands of years).",
+      "**Secondary succession**: where communities were destroyed — abandoned farms, burnt or cut forests, flooded land; **faster** (soil present).",
+      "Disturbances (fire, deforestation) can push a sere back to an earlier stage."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Steps of succession",
+     "head": [
+      "Step",
+      "Meaning"
+     ],
+     "rows": [
+      [
+       "Nudation",
+       "a bare area forms"
+      ],
+      [
+       "Invasion",
+       "pioneer species arrive"
+      ],
+      [
+       "Ecesis",
+       "they establish"
+      ],
+      [
+       "Aggregation",
+       "they multiply and gather"
+      ],
+      [
+       "Competition and co-action",
+       "species compete and interact"
+      ],
+      [
+       "Reaction",
+       "they change the habitat"
+      ],
+      [
+       "Stabilization",
+       "**climax** community"
+      ]
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "14.5 Hydrarch and xerarch",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — stages of hydrarch succession",
+     "frames": [
+      "<svg viewBox=\"0 0 380 140\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"8\" y=\"40\" width=\"42\" height=\"50\" fill=\"#b7e3ff\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"29\" y=\"60\" text-anchor=\"middle\" fill=\"#222\" font-size=\"8\">phyto-</text><text x=\"29\" y=\"74\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"8\">plankton</text><rect x=\"54\" y=\"40\" width=\"42\" height=\"50\" fill=\"#a8d8f0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"75\" y=\"60\" text-anchor=\"middle\" fill=\"#222\" font-size=\"8\">submerged</text><text x=\"75\" y=\"74\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"8\">Hydrilla</text><rect x=\"100\" y=\"40\" width=\"42\" height=\"50\" fill=\"#b8e8d0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"121\" y=\"60\" text-anchor=\"middle\" fill=\"#222\" font-size=\"8\">floating</text><text x=\"121\" y=\"74\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"8\">Lotus</text><rect x=\"146\" y=\"40\" width=\"42\" height=\"50\" fill=\"#c8f0c0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"167\" y=\"60\" text-anchor=\"middle\" fill=\"#222\" font-size=\"8\">free-float</text><text x=\"167\" y=\"74\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"8\">Pistia</text><rect x=\"192\" y=\"40\" width=\"42\" height=\"50\" fill=\"#d6f0b0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"213\" y=\"60\" text-anchor=\"middle\" fill=\"#222\" font-size=\"8\">reed swamp</text><text x=\"213\" y=\"74\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"8\">Typha</text><rect x=\"238\" y=\"40\" width=\"42\" height=\"50\" fill=\"#e8f0a0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"259\" y=\"60\" text-anchor=\"middle\" fill=\"#222\" font-size=\"8\">marsh</text><text x=\"259\" y=\"74\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"8\">Cyperus</text><rect x=\"284\" y=\"40\" width=\"42\" height=\"50\" fill=\"#f0e0a0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"305\" y=\"60\" text-anchor=\"middle\" fill=\"#222\" font-size=\"8\">scrub</text><text x=\"305\" y=\"74\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"8\">Alnus</text><rect x=\"330\" y=\"40\" width=\"42\" height=\"50\" fill=\"#c8e6a0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"351\" y=\"60\" text-anchor=\"middle\" fill=\"#222\" font-size=\"8\">forest</text><text x=\"351\" y=\"74\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"8\">Quercus</text>\n<line x1=\"10\" y1=\"105\" x2=\"370\" y2=\"105\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"190\" y=\"122\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">hydrarch: water body slowly becomes land → mesic climax forest</text><text x=\"10\" y=\"30\" fill=\"#222\" font-size=\"10\">pioneer</text><text x=\"330\" y=\"30\" fill=\"#222\" font-size=\"10\">climax</text><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs></svg>"
+     ]
+    },
+    {
+     "t": "points",
+     "title": "14.5 Hydrarch and xerarch",
+     "items": [
+      "**Hydrarch (hydrosere)**: in water, from hydric to **mesic**. **Xerarch (xerosere)**: on dry land, from xeric to **mesic**. Both end in medium-water (**mesic**) climax.",
+      "Xerarch pioneers on rock: **crustose lichens** (secrete acids, weather rock) → **bryophytes / mosses** → herbs → shrubs → **climax forest**.",
+      "Hydrarch order: **phytoplankton** → rooted submerged (**Hydrilla**) → rooted floating (**lotus**) → free-floating (**Pistia**) → reed swamp (**Typha**) → marsh-meadow (**Cyperus**) → scrub (**Alnus**) → forest (**Quercus**).",
+      "Secondary succession after a forest fire (book figure): total nudation → grasses and herbs → shrubs → woodland → forest."
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "14.6 Ecosystem services",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "14.6 Ecosystem services",
+     "items": [
+      "Healthy forests purify air and water and reduce droughts and floods.",
+      "Most important services: **CO₂ fixation and O₂ release**; **pollination** (no pollination → no crops, no fruits).",
+      "The value of these services is hard to measure but very large."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Millennium Ecosystem Assessment (2005)",
+     "head": [
+      "Category",
+      "Examples"
+     ],
+     "rows": [
+      [
+       "Supporting",
+       "nutrient cycling, primary production, soil formation, habitat, pollination"
+      ],
+      [
+       "Provisioning",
+       "food, timber, skins, fuel wood, genetic resources, water, medicines, ornamental resources"
+      ],
+      [
+       "Regulating",
+       "**carbon sequestration**, predation control, waste decomposition and detoxification, water and air purification, pest control"
+      ],
+      [
+       "Cultural",
+       "spiritual, historical, recreational, science and education, therapy"
+      ]
+     ]
+    }
+   ],
+   "n": 16
   },
   {
    "t": "step",
@@ -107,40 +528,50 @@
      "t": "table",
      "title": "Key facts",
      "head": [
-      "Topic",
-      "Fact",
+      "Quantity",
+      "Rule / value",
       "Remember it as"
      ],
      "rows": [
       [
-       "Energy at next level",
-       "× 0.1",
-       "10% law"
+       "Net primary productivity",
+       "NPP = GPP − R",
+       "what consumers get"
       ],
       [
-       "NPP",
-       "GPP − R",
-       ""
+       "10% law",
+       "next level ≈ 10% of previous",
+       "E(n) = E₁ × 0.1ⁿ⁻¹"
       ],
       [
-       "Energy pyramid",
+       "PAR",
+       "< 50% of sunlight; plants fix 2–10% of PAR",
+       "—"
+      ],
+      [
+       "Biosphere NPP",
+       "≈ 170 billion t/yr (ocean ≈ 55)",
+       "land > ocean"
+      ],
+      [
+       "Carbon",
+       "49% of dry weight; 71% of global C in oceans",
+       "—"
+      ],
+      [
+       "Fossil-fuel carbon",
+       "5.5 billion t/yr released, 3.3 stays in air",
+       "—"
+      ],
+      [
+       "Pyramid of energy",
        "always upright",
-       ""
-      ],
-      [
-       "Pond biomass",
-       "inverted",
-       ""
-      ],
-      [
-       "Phosphorus cycle",
-       "sedimentary",
-       "no big air pool"
+       "number / biomass can invert"
       ]
      ]
     }
    ],
-   "n": 4
+   "n": 17
   },
   {
    "t": "step",
@@ -158,24 +589,39 @@
      ],
      "rows": [
       [
-       "Energy at a level",
-       "producers given",
-       "× 0.1 per step"
+       "10% law sums",
+       "energy at T3, T4",
+       "formula table"
       ],
       [
-       "Shape of a pyramid",
-       "pond, tree",
-       "learn the three cases"
+       "GPP / NPP",
+       "NPP from GPP and R",
+       "productivity step"
       ],
       [
-       "Succession term",
-       "first colonizer",
-       "lichens"
+       "Pyramid shape",
+       "tree ecosystem, ocean",
+       "pyramid table"
+      ],
+      [
+       "Succession order",
+       "hydrarch / xerarch stages",
+       "succession steps"
+      ],
+      [
+       "Cycle facts",
+       "gaseous vs sedimentary, eutrophication",
+       "cycle steps"
+      ],
+      [
+       "Decomposition order",
+       "fragmentation → mineralization",
+       "decomposition table"
       ]
      ]
     }
    ],
-   "n": 5
+   "n": 18
   },
   {
    "t": "step",
@@ -192,21 +638,41 @@
      ],
      "rows": [
       [
-       "Producers 20000 J — secondary consumers get?",
-       "200 J."
+       "Producers fix 20 000 J. Energy available to secondary consumers (T3)?",
+       "20 000 × 0.1 × 0.1 = **200 J**."
       ],
       [
-       "Pyramid always upright?",
-       "energy."
+       "A lion (T4) gets 5 J. How much energy did the producers fix?",
+       "5 ÷ (0.1)³ = **5000 J**."
       ],
       [
-       "Pioneers on bare rock?",
-       "lichens."
+       "GPP = 8 kcal/m²/day, plant respiration = 3. NPP?",
+       "8 − 3 = **5 kcal/m²/day**."
+      ],
+      [
+       "Grass 1000 J → grasshopper → frog → snake → eagle. Energy for the eagle?",
+       "Eagle = T5: 1000 × (0.1)⁴ = **0.1 J**."
+      ],
+      [
+       "Why can a pyramid of energy never be inverted?",
+       "Each level gets only about **10%** of the one below; the rest is lost as heat."
+      ],
+      [
+       "First plants on bare rock?",
+       "**Crustose lichens**."
+      ],
+      [
+       "Which nutrient cycle has its reservoir in rocks?",
+       "**Phosphorus** (sedimentary)."
+      ],
+      [
+       "Order: catabolism, fragmentation, humification, leaching, mineralization.",
+       "Fragmentation → leaching → catabolism → humification → mineralization."
       ]
      ]
     }
    ],
-   "n": 6
+   "n": 19
   },
   {
    "t": "step",
@@ -216,17 +682,24 @@
    "blocks": [
     {
      "t": "points",
-     "title": "5 questions — answers in brackets",
+     "title": "12 questions — answers in brackets",
      "items": [
-      "Who coined \"ecosystem\"? [Tansley]",
-      "NPP = ? [GPP − respiration]",
-      "Pond biomass pyramid? [inverted]",
-      "Cycle without a big air pool? [phosphorus]",
-      "Final stable community? [climax]"
+      "Who coined ecosystem? [Tansley, 1935]",
+      "Vertical layering? [stratification]",
+      "Unit of productivity? [g/m²/day]",
+      "Animal doing fragmentation? [earthworm (detritivore)]",
+      "Share of PAR captured by plants? [2–10%]",
+      "Who gave the 10% law? [R. Lindeman, 1942]",
+      "Who developed ecological pyramids? [Charles Elton, 1927]",
+      "Pyramid of biomass inverted in? [ocean]",
+      "Reservoir of carbon cycle? [atmosphere (gaseous cycle)]",
+      "Cause of eutrophication? [excess phosphate → algal bloom]",
+      "Climax type of all successions? [mesic]",
+      "Pioneer of hydrarch? [phytoplankton]"
      ]
     }
    ],
-   "n": 7
+   "n": 20
   },
   {
    "t": "step",
@@ -238,13 +711,19 @@
      "t": "imp",
      "title": "Last look",
      "items": [
-      "10% law (Lindermann).",
-      "Energy pyramid always upright.",
-      "Lichens pioneer; climax last."
+      "Ecosystem (Tansley 1935); natural vs artificial; stratification vs zonation.",
+      "Four functions; pond components.",
+      "GPP, NPP = GPP − R; 170 vs 55 billion t; secondary productivity.",
+      "Decomposition 5 steps; humus; warm moist fast.",
+      "PAR < 50%, plants 2–10%; GFC, DFC, parasitic; food web; 10% law.",
+      "Pyramids: number, biomass, energy (always upright); Elton; limitations.",
+      "Carbon cycle numbers; phosphorus cycle; eutrophication.",
+      "Succession steps; primary vs secondary; hydrarch and xerarch stages; mesic climax.",
+      "Four kinds of ecosystem services."
      ]
     }
    ],
-   "n": 8
+   "n": 21
   },
   {
    "t": "step",
@@ -256,21 +735,37 @@
      "t": "trick",
      "items": [
       [
-       "Energy",
-       "one zero less per step."
+       "10% law",
+       "drop one zero per level: 10 000 → 1000 → 100 → 10."
+      ],
+      [
+       "Decomposition order",
+       "“Friends Like Cats, Hate Mice” — Fragmentation, Leaching, Catabolism, Humification, Mineralization."
+      ],
+      [
+       "Hydrarch order",
+       "“Phyto → Hydrilla → Lotus → Pistia → Typha → Cyperus → Alnus → Quercus.”"
+      ],
+      [
+       "Inverted pyramids",
+       "Number: one tree; Biomass: ocean; Energy: never."
       ]
      ]
     }
    ],
    "quick": 1,
-   "n": 9
+   "n": 22
   },
   {
    "t": "trap",
    "title": "Traps — where students lose marks",
    "items": [
-    "Counting producers as a step.",
-    "Saying the energy pyramid can be inverted."
+    "Saying the pyramid of energy can be inverted.",
+    "Writing NPP = GPP + R.",
+    "Calling phosphorus a gaseous cycle.",
+    "Thinking primary succession is faster than secondary.",
+    "Saying the sun powers deep-sea vent ecosystems.",
+    "Forgetting that a species (sparrow, man) can occupy two trophic levels."
    ]
   }
  ]
