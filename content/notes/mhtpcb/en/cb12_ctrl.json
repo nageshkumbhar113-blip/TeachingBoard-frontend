@@ -2,9 +2,9 @@
  "id": "cb12_ctrl",
  "lesson": "Control and Co-ordination",
  "title": "Control and Co-ordination",
- "sub": "neuron, nerve impulse, synapse, central and peripheral nervous system, reflex, sense organs, disorders, endocrine glands and hormones",
- "read_min": 20,
- "paper_q": "",
+ "sub": "nervous system of Hydra and Planaria; neuron, neuroglia; properties of nerve fibres; synapse; nerve impulse; CNS (meninges, CSF, brain, spinal cord); PNS (cranial and spinal nerves, reflexes); ANS; receptors, eye and ear; nervous disorders; chemical signals; hormones and their action; hypothalamus, pituitary, pineal, thyroid, parathyroid, thymus, adrenal, pancreas, gonads, diffuse glands; pheromones",
+ "read_min": 50,
+ "paper_q": "about 6–8 questions in the paper",
  "blocks": [
   {
    "t": "focus",
@@ -12,7 +12,7 @@
    "items": [
     {
      "stars": 3,
-     "topic": "Impulse, synapse, brain parts, sense organs, hormones and their disorders",
+     "topic": "Impulse and synapse numbers, brain parts and functions, cranial nerves, receptors, eye and ear, hormones with their glands and disorders",
      "form": "",
      "keys": [
       "cb_nerve"
@@ -32,31 +32,37 @@
      "root": "This lesson",
      "kids": [
       {
-       "h": "Nervous system in lower animals (Hydra, Planaria)"
+       "h": "Need for control; sponges"
       },
       {
-       "h": "Neuron: structure and types; neuroglia"
+       "h": "9.1 Hydra — nerve net  ·  9.2 Planaria — ladder system"
       },
       {
-       "h": "Nerve impulse: resting potential, action potential; saltatory conduction"
+       "h": "9.3 Neural tissue: neuron, nerve coverings, neuroglia"
       },
       {
-       "h": "Synapse and neurotransmitters"
+       "h": "9.4 Synapse; properties of nerve fibres; electrical and chemical synapses"
       },
       {
-       "h": "Human brain and spinal cord; meninges, CSF"
+       "h": "9.5 Nerve impulse: resting potential, depolarization, repolarization, saltatory conduction"
       },
       {
-       "h": "Reflex action; autonomic nervous system"
+       "h": "9.6 CNS: meninges, CSF, forebrain, midbrain, hindbrain, spinal cord"
       },
       {
-       "h": "Sense organs: eye, ear"
+       "h": "9.6 PNS: cranial nerves, spinal nerves, reflex action; ANS"
       },
       {
-       "h": "Disorders: Alzheimer's, Parkinson's, epilepsy …"
+       "h": "9.7 Receptors; eye; ear (hearing and balance)"
       },
       {
-       "h": "Endocrine glands, hormones and their disorders"
+       "h": "9.8 Nervous disorders"
+      },
+      {
+       "h": "Chemical coordination: kinds of chemical signals; hormones and how they act"
+      },
+      {
+       "h": "9.10 Hypothalamus, pituitary, pineal, thyroid, parathyroid, thymus, adrenal, pancreas, gonads, diffuse glands; pheromones; hormone therapy"
       }
      ]
     }
@@ -73,13 +79,18 @@
      "t": "imp",
      "title": "Remember",
      "items": [
-      "**Resting potential** about −70 mV: inside negative (more K⁺ inside, Na⁺ outside).",
-      "**Depolarization**: Na⁺ rushes in; **repolarization**: K⁺ goes out.",
-      "**Saltatory conduction**: the impulse jumps between nodes of Ranvier in myelinated fibres.",
-      "**Acetylcholine** is released at the neuromuscular junction.",
-      "**Cerebellum** — balance; **hypothalamus** — temperature, hunger, thirst; **medulla** — breathing, heart rate.",
-      "**Pineal gland** secretes melatonin.",
-      "Adrenaline and thyroxine come from the amino acid tyrosine."
+      "**Nerve**: a bundle of axons outside the CNS; inside the CNS it is a **tract**.",
+      "**Synapse**: junction between two neurons (or neuron and effector) with a gap (synaptic cleft) bridged by a neurotransmitter.",
+      "**Threshold stimulus**: the least strength of stimulus that produces an impulse.",
+      "**All-or-none law**: a nerve conducts a full impulse or none at all.",
+      "**Refractory period**: a short time (about a millisecond) when the nerve cannot respond to another stimulus.",
+      "**Resting potential**: −70 mV across a resting neuron membrane (outside positive).",
+      "**Action potential**: the reversal to about +30 mV when Na⁺ rushes in.",
+      "**Saltatory conduction**: impulse jumping from one node of Ranvier to the next in medullated fibres.",
+      "**Reflex action**: a sudden, automatic, involuntary response to a stimulus; its path = **reflex arc**.",
+      "**Hormone**: a chemical messenger released into blood that acts on target organs in tiny amounts.",
+      "**Neurohormone**: a hormone made by nerve (neurosecretory) cells — e.g. of the hypothalamus.",
+      "**Pheromone**: a volatile chemical from one organism that changes the behaviour of another of the same species."
      ]
     }
    ],
@@ -87,22 +98,17 @@
   },
   {
    "t": "step",
-   "title": "A myelinated neuron",
+   "title": "Why control and coordination",
    "goal": "understand, then use",
    "min": 3,
    "blocks": [
     {
-     "t": "show",
-     "title": "Own drawing — dendrites, cell body, axon, nodes",
-     "frames": [
-      "<svg viewBox=\"0 0 360 120\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><circle cx=\"50\" cy=\"60\" r=\"22\" fill=\"#ffe3b0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"50\" y=\"64\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">cell body</text><line x1=\"72\" y1=\"60\" x2=\"300\" y2=\"60\" stroke=\"#222\" stroke-width=\"4\"/>\n<rect x=\"95\" y=\"52\" width=\"30\" height=\"16\" fill=\"#cfe8ff\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"145\" y=\"52\" width=\"30\" height=\"16\" fill=\"#cfe8ff\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"195\" y=\"52\" width=\"30\" height=\"16\" fill=\"#cfe8ff\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"245\" y=\"52\" width=\"30\" height=\"16\" fill=\"#cfe8ff\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"135\" y=\"45\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">node</text><text x=\"185\" y=\"45\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">node</text><text x=\"235\" y=\"45\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">node</text>\n<line x1=\"300\" y1=\"60\" x2=\"330\" y2=\"40\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"300\" y1=\"60\" x2=\"330\" y2=\"80\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"180\" y=\"105\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">myelin sheath → impulse jumps node to node (saltatory)</text></svg>"
-     ]
-    },
-    {
      "t": "points",
-     "title": "A myelinated neuron",
+     "title": "Why control and coordination",
      "items": [
-      "Impulses go one way at a synapse: from the presynaptic knob to the next neuron."
+      "Many organs must work together to keep **homeostasis** and to respond to the outside world.",
+      "Plants use **chemical signals** and movements (phototropic, chemotactic, thigmotactic…). Animals use **electrical (nervous)** and **chemical (endocrine)** signals.",
+      "**Sponges** (most primitive phylum) have division of labour among cells but **no nervous system**."
      ]
     }
    ],
@@ -110,48 +116,1344 @@
   },
   {
    "t": "step",
-   "title": "Hormones and disorders",
+   "title": "9.1–9.2 Nervous systems of Hydra and Planaria",
    "goal": "understand, then use",
    "min": 3,
    "blocks": [
     {
+     "t": "points",
+     "title": "9.1–9.2 Nervous systems of Hydra and Planaria",
+     "items": [
+      "A diffuse nerve net is also found in ctenophores and in the **gut wall (enteric system)** of higher animals, including man.",
+      "Evolution: diffuse → centralized; brain enlarges; sense organs gather at the head."
+     ]
+    },
+    {
      "t": "table",
-     "title": "Too little / too much",
+     "title": "Compare",
      "head": [
-      "Hormone (gland)",
-      "Too little",
-      "Too much"
+      "",
+      "Hydra (Cnidaria)",
+      "Planaria (Platyhelminthes)"
      ],
      "rows": [
       [
-       "Growth hormone (pituitary)",
-       "dwarfism",
-       "gigantism, acromegaly"
+       "Type",
+       "**diffused nerve net** — the most primitive true nervous system",
+       "first **central nervous system** (ventral); **ladder type**"
       ],
       [
-       "ADH (posterior pituitary)",
-       "diabetes insipidus",
-       "—"
+       "Parts",
+       "two nerve nets in the mesoglea (towards epidermis and gastrodermis); sensory cells, no sense organs",
+       "inverted-U **cerebral ganglia** (9 branches each side) + pair of **ventral nerve cords** joined by **transverse commissures**"
       ],
       [
-       "Thyroxine (thyroid)",
-       "cretinism, myxoedema",
-       "exophthalmic goitre"
+       "Impulse",
+       "**no polarity** — spreads in any direction",
+       "directed"
       ],
       [
-       "Insulin (pancreas)",
-       "diabetes mellitus",
-       "hypoglycaemia"
-      ],
-      [
-       "Cortex hormones (adrenal)",
-       "Addison's disease",
-       "Cushing's syndrome"
+       "Senses",
+       "scattered sensory cells",
+       "a pair of dorsal **eyes** (photosensory) + sensory cells"
       ]
      ]
     }
    ],
    "n": 4
+  },
+  {
+   "t": "step",
+   "title": "9.3 The neuron",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "9.3 The neuron",
+     "items": [
+      "Neuron = **cyton (cell body)** + **dendrons** + **axon**.",
+      "Cyton: nucleus, neuroplasm, **neurofibrils** (impulse conduction) and **Nissl’s granules** (riboprotein; make enzymes for neurotransmitters).",
+      "Dendrons: many short branched processes carrying messages **towards** the cyton; contain Nissl’s granules at the base.",
+      "Axon: one long process from the **axon hillock**; **no Nissl’s granules**; ends in **telodendrons**; may have **collaterals**; carries messages **away** from the cyton.",
+      "Synapse kinds: axo-dendritic (usual), axo-axonic, axo-somatic, dendro-dendritic.",
+      "Cytons lie in brain, spinal cord and **ganglia**; groups of cell bodies inside cerebral white matter = **basal nuclei**.",
+      "**Medullated** nerves (myelin + neurilemma) conduct **50 times faster** than non-medullated (only neurilemma).",
+      "Coverings: **endoneurium** (round a fascicle) → **perineurium** (round several) → **epineurium** (whole nerve)."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "9.3 Neuroglia",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "9.3 Neuroglia",
+     "items": [
+      "Glial cells far outnumber neurons; like neurons they come from **ectoderm**."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Neuroglial cells",
+     "head": [
+      "Cell",
+      "Where",
+      "Job"
+     ],
+     "rows": [
+      [
+       "Oligodendrocytes",
+       "CNS",
+       "form the **myelin** of central axons (white matter)"
+      ],
+      [
+       "Microglia",
+       "CNS",
+       "from **monocytes**; **macrophages** of the CNS; immune response"
+      ],
+      [
+       "Astrocytes",
+       "CNS",
+       "star-shaped, **most abundant** in CNS; handle neurotransmitters; **blood–brain barrier**"
+      ],
+      [
+       "Ependymal cells",
+       "CNS",
+       "line brain ventricles and central canal; make and circulate **CSF**"
+      ],
+      [
+       "Schwann cells",
+       "PNS",
+       "most abundant in PNS; **myelin** of peripheral nerves"
+      ],
+      [
+       "Satellite cells",
+       "PNS",
+       "support neurons in ganglia"
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "9.4 Properties of nerve fibres",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "9.4 Properties of nerve fibres",
+     "items": [
+      "**Excitability** (a polarised membrane) and **conductivity**.",
+      "A stimulus must reach the **threshold**; **subliminal** = no effect; **supraliminal** gives the same impulse as threshold.",
+      "**Summation**: many weak stimuli in quick succession can add up to an impulse.",
+      "**All-or-none law**.",
+      "**Refractory period** ≈ a millisecond.",
+      "**Synaptic delay**: **0.3–0.5 ms** to cross a synapse.",
+      "**Synaptic fatigue**: transmission stops when the neurotransmitter runs out.",
+      "**Velocity**: higher in long, thick, medullated nerves and in warm-blooded animals; voluntary fibres **100–120 m/s**, autonomic **10–20 m/s**."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "9.4 Synapse — electrical and chemical",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "9.4 Synapse — electrical and chemical",
+     "items": [
+      "Chemical synapse: impulse reaches the **synaptic knob** → voltage-gated **Ca²⁺ channels** open → Ca²⁺ enters → **synaptic vesicles** release neurotransmitter by **exocytosis**.",
+      "Transmitter binds receptors on the post-synaptic cell → **excitatory** or **inhibitory** effect.",
+      "Enzyme such as **cholinesterase** then destroys the transmitter so the synapse is ready again."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Two kinds",
+     "head": [
+      "",
+      "Electrical",
+      "Chemical"
+     ],
+     "rows": [
+      [
+       "Gap",
+       "**about 3.8 nm** (gap junction)",
+       "**20–40 nm** (cleft)"
+      ],
+      [
+       "Speed",
+       "faster",
+       "slower (synaptic delay)"
+      ],
+      [
+       "Direction",
+       "often both ways",
+       "one way"
+      ],
+      [
+       "Where",
+       "fast defence reflexes",
+       "most synapses; neuron → muscle = **neuromuscular junction**"
+      ]
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "9.5 Resting potential",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "9.5 Resting potential",
+     "items": [
+      "Outside: more **Na⁺ and Cl⁻**; inside: more **K⁺** + large negative proteins and nucleic acids.",
+      "The resting membrane is much more permeable to **K⁺** than Na⁺; some ions leak.",
+      "**Na⁺–K⁺ pump** (ATP): **3 Na⁺ out for 2 K⁺ in** — **electrogenic**, works against the gradient.",
+      "Potential difference **−50 to −100 mV**, average **−70 mV** (inside negative) = **polarised** state.",
+      "Separate **voltage-gated** Na⁺ and K⁺ channels stay closed at rest."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "9.5 Action potential and its travel",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — one action potential",
+     "frames": [
+      "<svg viewBox=\"0 0 380 210\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"40\" y1=\"20\" x2=\"40\" y2=\"180\" stroke=\"#222\" stroke-width=\"1.5\"/><line x1=\"40\" y1=\"180\" x2=\"370\" y2=\"180\" stroke=\"#222\" stroke-width=\"1.5\"/><line x1=\"40\" y1=\"130\" x2=\"370\" y2=\"130\" stroke=\"#999\" stroke-width=\"1\" stroke-dasharray=\"5 4\"/><text x=\"5\" y=\"134\" fill=\"#222\" font-size=\"10\">−70</text><line x1=\"40\" y1=\"60\" x2=\"370\" y2=\"60\" stroke=\"#999\" stroke-width=\"1\" stroke-dasharray=\"5 4\"/><text x=\"5\" y=\"64\" fill=\"#222\" font-size=\"10\">+30</text><text x=\"15\" y=\"100\" fill=\"#222\" font-size=\"10\">0</text><line x1=\"40\" y1=\"96\" x2=\"370\" y2=\"96\" stroke=\"#ccc\" stroke-width=\"0.5\"/>\n<path d=\"M40 130 L120 130 L130 118 C138 90 142 62 150 60 C158 62 162 100 172 134 C178 146 190 140 205 132 L370 130\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"3\"/>\n<text x=\"70\" y=\"124\" fill=\"#222\" font-size=\"10\">resting</text><text x=\"150\" y=\"50\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">action potential</text><text x=\"50\" y=\"82\" fill=\"#d6461e\" font-size=\"10\">Na⁺ in</text><text x=\"50\" y=\"94\" fill=\"#d6461e\" font-size=\"10\">(depolarization)</text>\n<text x=\"200\" y=\"82\" fill=\"#1e7d32\" font-size=\"10\">K⁺ out</text><text x=\"200\" y=\"94\" fill=\"#1e7d32\" font-size=\"10\">(repolarization)</text><text x=\"190\" y=\"158\" fill=\"#222\" font-size=\"10\">refractory period</text><text x=\"205\" y=\"200\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">time (ms)</text><text x=\"42\" y=\"16\" fill=\"#222\" font-size=\"10\">mV</text></svg>"
+     ]
+    },
+    {
+     "t": "points",
+     "title": "9.5 Action potential and its travel",
+     "items": [
+      "Stimulus → **Na⁺ gates open** → Na⁺ rushes in → inside becomes positive, about **+30 mV** (book range +30 to +60 mV) = **depolarization / action potential**.",
+      "At the peak Na⁺ gates close, **K⁺ gates open** → K⁺ rushes out → inside negative again = **repolarization**; Na⁺–K⁺ pump restores the ions.",
+      "Each depolarized patch excites the next → a self-propagating wave to the axon end.",
+      "In **medullated** fibres ion exchange happens only at the **nodes of Ranvier** → **saltatory conduction**, up to **120 m/s** (about 50 : 1 faster).",
+      "Local anaesthetics stop pain by blocking impulse generation in sensory nerves."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "9.6 Meninges and CSF",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "9.6 Meninges and CSF",
+     "items": [
+      "**CSF**: lymph-like, slightly alkaline, specific gravity **1.005**, **100–120 cc**; made by **choroid plexuses** of the pia mater and **ependymal cells**; drains through three openings in the roof of the medulla into the blood.",
+      "Uses: **shock absorber**, constant pressure inside the cranium, exchange of food and wastes, O₂ supply, prevents drying.",
+      "**Blood–brain barrier**: capillary endothelium + **astrocytes** control passage of ions and big molecules. Nervous tissue has no lymph vessels."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Meninges (outside → inside)",
+     "head": [
+      "Layer",
+      "Nature"
+     ],
+     "rows": [
+      [
+       "Dura mater",
+       "tough, fibrous, **non-vascular**; on the skull; **subdural space** below"
+      ],
+      [
+       "Arachnoid mater",
+       "thin, web-like, non-vascular; **subarachnoid space** with **CSF** below"
+      ],
+      [
+       "Pia mater",
+       "delicate, **highly vascular**, in contact with brain and cord"
+      ]
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "9.6 Forebrain — cerebrum",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "9.6 Forebrain — cerebrum",
+     "items": [
+      "Study of the brain = **encephalology**. Forebrain = olfactory lobes + cerebrum + diencephalon.",
+      "**Olfactory lobes**: reduced in man (bulb + peduncle).",
+      "**Cerebrum ≈ 85%** of the brain; two hemispheres joined by the **corpus callosum** (largest commissure; only in mammals; genu in front, splenium behind).",
+      "Outer **cortex = grey matter** (cell bodies); inner **medulla = white matter** (myelinated axons); folds = **gyri**, grooves = **sulci**.",
+      "Lobes: **frontal, parietal, temporal, occipital** separated by the **central**, **parieto-occipital** and **lateral (Sylvian)** sulci; a fifth hidden lobe = **insula**.",
+      "Each hemisphere controls the **opposite side** of the body.",
+      "**Basal nuclei**: grey masses in the white matter helping sub-conscious skilled acts (typing); largest = **corpus striatum**."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "9.6 Functional areas of the cerebrum",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "9.6 Functional areas of the cerebrum",
+     "items": [
+      "The cerebrum has sensory, motor and association areas."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Lobe ↔ function",
+     "head": [
+      "Lobe / area",
+      "Function"
+     ],
+     "rows": [
+      [
+       "Frontal",
+       "voluntary **motor** area; premotor; association; **Broca’s area** (motor speech); emotions, intelligence, will-power, memory, personality"
+      ],
+      [
+       "Parietal",
+       "**somaesthetic** sensations — pain, pressure, temperature, taste"
+      ],
+      [
+       "Temporal",
+       "**smell, hearing**, speech, emotions"
+      ],
+      [
+       "Occipital",
+       "**vision**"
+      ],
+      [
+       "Wernicke’s area (temporal–parietal–occipital meeting point)",
+       "**sensory speech** — understanding spoken and written words"
+      ]
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "9.6 Diencephalon",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "9.6 Diencephalon",
+     "items": [
+      "Lies below the corpus callosum; encloses the **third ventricle (diocoel)**, joined to the lateral ventricles by the **foramen of Monro** and to the fourth ventricle by the **iter (aqueduct of Sylvius)**.",
+      "**Epithalamus**: thin roof; anterior choroid plexus; stalk to the **pineal gland** (melatonin).",
+      "**Thalamus**: grey-matter side walls joined by the habenular commissure; **relay centre** for all sensations **except smell**.",
+      "**Hypothalamus** (floor): homeostasis; centres for **hunger, thirst, satiety, sleep, fatigue, body temperature**, heart rate, BP, water–salt balance; neurosecretory cells make **oxytocin and vasopressin**; link of nervous and endocrine systems.",
+      "Below it: **infundibulum** to the pituitary, **optic chiasma**, **mammillary bodies** (recollective memory).",
+      "**Limbic system** (hypothalamus, amygdala, hippocampus, parts of thalamus): emotions, motivation, memory."
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "9.6 Midbrain and hindbrain",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "9.6 Midbrain and hindbrain",
+     "items": [
+      "**Brain stem** = midbrain + pons + medulla.",
+      "Injury to the medulla can cause sudden death because vital centres stop."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Parts",
+     "head": [
+      "Part",
+      "Key facts"
+     ],
+     "rows": [
+      [
+       "Corpora quadrigemina (midbrain)",
+       "2 **superior colliculi** — visual reflexes; 2 **inferior colliculi** — auditory reflexes"
+      ],
+      [
+       "Cerebral peduncles (crura cerebri)",
+       "fibre tracts joining cerebrum and hindbrain"
+      ],
+      [
+       "Red nucleus",
+       "posture, muscle tone, motor coordination"
+      ],
+      [
+       "Pons varolii",
+       "fibre bridge joining cerebrum, cerebellum, medulla, cord"
+      ],
+      [
+       "Cerebellum",
+       "**second largest**; 2 hemispheres + **vermis**; white matter in a tree pattern = **arbor vitae**; >30 million cortical neurons; **balance, posture, muscle tone**, smooth fast movements"
+      ],
+      [
+       "Medulla oblongata",
+       "vital centres — **heartbeat, breathing, vasomotor**, peristalsis; reflexes — cough, sneeze, swallow, vomit, yawn; **fourth ventricle (metacoel)** with foramina of **Luschka** (2) and **Magendie** (1)"
+      ]
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "9.6 Spinal cord",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "9.6 Spinal cord",
+     "items": [
+      "In the neural canal; same three meninges and CSF.",
+      "**42–45 cm long, 2.0–2.5 cm broad**; **cervical and lumbar swellings**; tapers to the **conus medullaris** (L1–L2), then the **filum terminale**; lower nerve bunch = **cauda equina**.",
+      "T.S.: deep narrow **posterior fissure**, shallow broad **anterior fissure**; **central canal**.",
+      "**Grey matter inside (H / butterfly-shaped)**, white matter outside — opposite of the cerebrum.",
+      "Grey horns: **dorsal** (sensory input), **lateral** (ANS neurons), **ventral** (motor); white **funiculi**: dorsal (ascending sensory tracts), lateral and ventral (descending motor).",
+      "**Dorsal root ganglion**: cell bodies of **unipolar sensory neurons**.",
+      "Functions: centre of most **reflexes**; path for impulses to and from the brain."
+     ]
+    }
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "9.6 Cranial nerves",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "9.6 Cranial nerves",
+     "items": [
+      "Found in all **amniotes**. **Sensory**: I, II, VIII. **Motor**: III, IV, VI, XI, XII. **Mixed**: V, VII, IX, X.",
+      "Only the **vagus** goes into the body to internal organs; it has the most branches and the longest course."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "12 pairs (book table)",
+     "head": [
+      "No. – name",
+      "Type",
+      "Supplies / function"
+     ],
+     "rows": [
+      [
+       "I Olfactory",
+       "sensory",
+       "nose — smell"
+      ],
+      [
+       "II Optic",
+       "sensory",
+       "retina — vision"
+      ],
+      [
+       "III Oculomotor",
+       "motor",
+       "4 of 6 eye muscles — eyeball movement"
+      ],
+      [
+       "IV Pathetic (trochlear)",
+       "motor",
+       "1 eye muscle — eyeball rotation"
+      ],
+      [
+       "V Trigeminal (dentist’s nerve)",
+       "mixed",
+       "ophthalmic, maxillary, mandibular branches — skin touch, taste, jaw movement; **largest**"
+      ],
+      [
+       "VI Abducens",
+       "motor",
+       "lateral rectus — eyeball movement; **smallest**"
+      ],
+      [
+       "VII Facial",
+       "mixed",
+       "face muscles, tear and salivary glands — expression, taste"
+      ],
+      [
+       "VIII Auditory (vestibulo-cochlear)",
+       "sensory",
+       "inner ear — hearing and balance"
+      ],
+      [
+       "IX Glossopharyngeal",
+       "mixed",
+       "pharynx, tongue — taste, salivation, swallowing"
+      ],
+      [
+       "X Vagus (pneumogastric)",
+       "mixed",
+       "larynx, heart, lungs, gut — visceral sensation and movement"
+      ],
+      [
+       "XI Spinal accessory",
+       "motor",
+       "neck and shoulder muscles, larynx, pharynx"
+      ],
+      [
+       "XII Hypoglossal",
+       "motor",
+       "tongue muscles"
+      ]
+     ]
+    }
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "9.6 Spinal nerves",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "9.6 Spinal nerves",
+     "items": [
+      "All spinal nerves are **mixed**: **dorsal (sensory) root** with its ganglion + **ventral (motor) root** join inside the neural canal and leave by the intervertebral foramen.",
+      "Branches: **ramus dorsalis** (back skin and muscles), **ramus ventralis** (largest; sides and front), **ramus communicans** (smallest; T1–L3; joins sympathetic ganglia).",
+      "Afferent fibres carry impulses **to** the CNS; efferent fibres carry them **from** it."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "31 pairs",
+     "head": [
+      "Group",
+      "Pairs",
+      "Region"
+     ],
+     "rows": [
+      [
+       "Cervical",
+       "8 (C1–C8)",
+       "neck"
+      ],
+      [
+       "Thoracic",
+       "12 (T1–T12)",
+       "thorax"
+      ],
+      [
+       "Lumbar",
+       "5 (L1–L5)",
+       "abdomen"
+      ],
+      [
+       "Sacral",
+       "5 (S1–S5)",
+       "pelvis"
+      ],
+      [
+       "Coccygeal",
+       "1",
+       "coccyx"
+      ]
+     ]
+    }
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "9.6 Reflex actions",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — a spinal reflex arc",
+     "frames": [
+      "<svg viewBox=\"0 0 380 170\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"250\" y=\"30\" width=\"110\" height=\"110\" fill=\"#f3f3f3\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M285 60 C275 85 275 85 285 110 L325 110 C335 85 335 85 325 60 Z\" fill=\"#ddd\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"305\" y=\"152\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">spinal cord</text>\n<circle cx=\"30\" cy=\"60\" r=\"12\" fill=\"#ffd9a8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"30\" y=\"90\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">receptor</text><line x1=\"42\" y1=\"60\" x2=\"205\" y2=\"50\" stroke=\"#1e6bd6\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><circle cx=\"215\" cy=\"48\" r=\"8\" fill=\"#b7e3ff\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"170\" y=\"36\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">dorsal root ganglion</text><line x1=\"223\" y1=\"48\" x2=\"292\" y2=\"70\" stroke=\"#1e6bd6\" stroke-width=\"2\" marker-end=\"url(#ar)\"/>\n<circle cx=\"305\" cy=\"85\" r=\"6\" fill=\"#fff3a8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"305\" y=\"24\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">interneuron</text><line x1=\"305\" y1=\"30\" x2=\"305\" y2=\"78\" stroke=\"#222\" stroke-width=\"1\" stroke-dasharray=\"5 4\"/><line x1=\"310\" y1=\"92\" x2=\"225\" y2=\"125\" stroke=\"#d6461e\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"225\" y1=\"125\" x2=\"60\" y2=\"125\" stroke=\"#d6461e\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><rect x=\"20\" y=\"112\" width=\"40\" height=\"26\" fill=\"#c8f0c0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"40\" y=\"154\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">effector (muscle)</text>\n<text x=\"60\" y=\"80\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"10\">sensory (afferent)</text><text x=\"80\" y=\"145\" fill=\"#d6461e\" font-size=\"10\">motor (efferent), ventral root</text><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs></svg>"
+     ]
+    },
+    {
+     "t": "points",
+     "title": "9.6 Reflex actions",
+     "items": [
+      "A stroke on one side of the brain can paralyse the body yet leave the **knee jerk** normal — it is a spinal reflex."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Kinds of reflexes",
+     "head": [
+      "Basis",
+      "Kinds and examples"
+     ],
+     "rows": [
+      [
+       "Control centre",
+       "**cranial** (brain; slower — mouth watering at food) / **spinal** (cord; quick — pulling the foot off a hot object)"
+      ],
+      [
+       "Experience",
+       "**unconditioned** (inborn — sneeze, cough, yawn, hiccup) / **conditioned** (learnt — swimming, cycling; **Pavlov**’s dog and bell)"
+      ],
+      [
+       "Synapses",
+       "**monosynaptic** (sensory + motor only — **knee jerk**) / **polysynaptic** (with interneurons — cycling, swimming)"
+      ]
+     ]
+    }
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "9.6 Autonomic nervous system",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "9.6 Autonomic nervous system",
+     "items": [
+      "ANS = involuntary nerves to heart, smooth muscle, glands: **preganglionic** neuron → autonomic ganglion → **postganglionic** neuron → organ.",
+      "Somatic nervous system → skeletal (voluntary) muscles."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Sympathetic vs parasympathetic",
+     "head": [
+      "",
+      "Sympathetic",
+      "Parasympathetic"
+     ],
+     "rows": [
+      [
+       "Outflow",
+       "**thoraco-lumbar** (T1–L3); **22 pairs** of ganglia in chains beside the cord",
+       "**cranio-sacral** (cranial III, VII, IX, X + sacral nerves); ganglia near or in the organ"
+      ],
+      [
+       "Fibres",
+       "short pre-, **long post-ganglionic**",
+       "long pre-, **short post-ganglionic**"
+      ],
+      [
+       "Transmitter",
+       "**adrenaline / noradrenaline** — adrenergic",
+       "**acetylcholine** — cholinergic"
+      ],
+      [
+       "Role",
+       "**fight or flight**, emergencies",
+       "**housekeeping**, rest"
+      ],
+      [
+       "Heart, BP",
+       "faster, BP up; vessels constrict",
+       "slower, BP down; vessels dilate"
+      ],
+      [
+       "Pupil",
+       "dilates",
+       "constricts"
+      ],
+      [
+       "Gut",
+       "peristalsis slowed",
+       "peristalsis speeded"
+      ],
+      [
+       "Bladder",
+       "relaxes",
+       "contracts"
+      ]
+     ]
+    }
+   ],
+   "n": 20
+  },
+  {
+   "t": "step",
+   "title": "9.7 Sensory receptors",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "9.7 Sensory receptors",
+     "items": [
+      "**Exteroceptors** take outside stimuli; **interoceptors** take inside ones."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Kinds",
+     "head": [
+      "Receptor",
+      "Where",
+      "Senses"
+     ],
+     "rows": [
+      [
+       "Phonoreceptors",
+       "organ of Corti",
+       "sound"
+      ],
+      [
+       "Statoreceptors",
+       "semicircular canals",
+       "balance"
+      ],
+      [
+       "Photoreceptors",
+       "retina",
+       "light"
+      ],
+      [
+       "Thermoreceptors",
+       "skin",
+       "heat (caloriceptors), cold (frigidoceptors)"
+      ],
+      [
+       "Mechanoreceptors",
+       "skin",
+       "touch, pain, pressure"
+      ],
+      [
+       "Chemoreceptors",
+       "taste buds, olfactory epithelium",
+       "sweet, salt, sour, bitter, **umami**; smell"
+      ],
+      [
+       "Enteroceptors (interoceptor)",
+       "internal organs",
+       "hunger, thirst, pain, osmotic change"
+      ],
+      [
+       "Proprioceptors",
+       "joints, muscles, tendons",
+       "movement, position, tension"
+      ],
+      [
+       "Baroreceptors",
+       "atria, venae cavae, **aortic arch, carotid sinus**",
+       "blood pressure"
+      ]
+     ]
+    }
+   ],
+   "n": 21
+  },
+  {
+   "t": "step",
+   "title": "9.7 The eye",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "9.7 The eye",
+     "items": [
+      "Eye moved by **6 muscles**; protected by brows, lids, lashes, tears.",
+      "**Lens**: transparent, elastic, biconvex; splits the eye into the **aqueous** chamber (watery) and **vitreous** chamber (jelly, keeps shape and pressure).",
+      "**Blind spot**: where the optic nerve leaves — no rods or cones. **Macula lutea (yellow spot)** with the **fovea centralis** — most cones, **sharpest vision**.",
+      "**Rods**: dim light (scotopic), pigment **rhodopsin** (vitamin A). **Cones**: daylight (photopic) and **colour**; three kinds (red, green, blue); white = all three equally.",
+      "**Accommodation**: the lens changes focus for near and far objects.",
+      "Cats’ and dogs’ eyes glow because of the **tapetum lucidum** behind the retina."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Three coats",
+     "head": [
+      "Coat",
+      "Parts and facts"
+     ],
+     "rows": [
+      [
+       "Sclera (outer)",
+       "dense fibrous; front transparent bulging **cornea** (no blood vessels; fed by aqueous humour and tears); covered by **conjunctiva**"
+      ],
+      [
+       "Choroid / uvea (middle)",
+       "vascular, pigmented (stops internal reflection); **ciliary body** (secretes aqueous humour; holds the lens by **suspensory ligaments**); **iris** with the **pupil** (eye colour)"
+      ],
+      [
+       "Retina (inner)",
+       "rods and cones → bipolar cells → ganglion cells → **optic nerve**; light passes the ganglion and bipolar layers first"
+      ]
+     ]
+    }
+   ],
+   "n": 22
+  },
+  {
+   "t": "step",
+   "title": "9.7 The ear — hearing",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "9.7 The ear — hearing",
+     "items": [
+      "Ear = **stato-acoustic organ** (hearing + balance).",
+      "**External ear**: immovable **pinna** (elastic cartilage), auditory canal (hairs, wax glands), **tympanic membrane**.",
+      "**Middle ear**: ossicles **malleus (hammer), incus (anvil), stapes (stirrup — smallest bone)** amplify vibrations; **Eustachian tube** to the pharynx equalises pressure.",
+      "**Inner ear**: bony labyrinth (**perilymph**) + membranous labyrinth (**endolymph**) = vestibule, semicircular ducts, cochlea.",
+      "**Cochlea**: scala vestibuli and scala tympani (**perilymph**) + **scala media (endolymph)**, separated by **Reissner’s** and **basilar** membranes.",
+      "**Organ of Corti** on the basilar membrane: **hair cells** with stereocilia under the **tectorial membrane** — the transducer.",
+      "Path: pinna → ear drum → ossicles → cochlear fluid waves → basilar membrane ripples → hair cells pressed on the tectorial membrane → impulse → **auditory nerve** → auditory cortex."
+     ]
+    }
+   ],
+   "n": 23
+  },
+  {
+   "t": "step",
+   "title": "9.7 The ear — balance",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "9.7 The ear — balance",
+     "items": [
+      "**Vestibular apparatus** = three **semicircular canals** (at right angles, endolymph) + **utricle and saccule**.",
+      "Each canal’s **ampulla** has a **crista** → **dynamic (rotational) balance**.",
+      "Utricle and saccule have a **macula** with hair cells in an otolithic membrane carrying **otoliths (otoconia)** of **CaCO₃** and protein → **static / linear balance**, position of the head."
+     ]
+    }
+   ],
+   "n": 24
+  },
+  {
+   "t": "step",
+   "title": "9.8 Disorders of the nervous system",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "9.8 Disorders of the nervous system",
+     "items": [
+      "**Psychological (mental) disorders**: intellectual disability, autism spectrum disorder, bipolar disorder, depression, anxiety, **ADHD**, stress disorders.",
+      "**Parkinson’s disease**: loss of **dopamine**-producing neurons → tremors, stiffness, poor walking and balance.",
+      "**Alzheimer’s disease**: commonest **dementia**; loss of cholinergic neurons + **amyloid** protein build-up → memory, thinking loss; no cure."
+     ]
+    }
+   ],
+   "n": 25
+  },
+  {
+   "t": "step",
+   "title": "Chemical signals and hormones",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Chemical signals and hormones",
+     "items": [
+      "Chemical nature: **amines** (adrenaline, noradrenaline, melatonin; thyroxine from an amino acid); **peptides** (oxytocin, ADH, GnRH); **proteins** (insulin, glucagon, TSH, FSH, LTH, GH, relaxin); **fatty-acid derivative** (prostaglandin); **steroids** (estrogen, testosterone, aldosterone); **gas** (nitric oxide).",
+      "Hormones work in tiny amounts, are used up (not reused), and are controlled by **feedback**; too much or too little causes disorders."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Kinds of chemical signals",
+     "head": [
+      "Kind",
+      "Acts on"
+     ],
+     "rows": [
+      [
+       "Autocrine",
+       "the same cell"
+      ],
+      [
+       "Paracrine",
+       "neighbouring cells"
+      ],
+      [
+       "Endocrine",
+       "distant cells via blood"
+      ],
+      [
+       "Pheromone",
+       "another organism of the species"
+      ]
+     ]
+    }
+   ],
+   "n": 26
+  },
+  {
+   "t": "step",
+   "title": "How hormones act",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "How hormones act",
+     "items": [
+      "Other second messengers: **Ca²⁺, cGMP, IP₃**."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Two routes",
+     "head": [
+      "",
+      "Membrane receptor",
+      "Intracellular receptor"
+     ],
+     "rows": [
+      [
+       "Hormones",
+       "water-soluble: peptides, proteins, catecholamines",
+       "lipid-soluble: **steroids, thyroid** hormones"
+      ],
+      [
+       "Steps",
+       "hormone (1st messenger) binds the surface receptor → **adenylate cyclase** → **cAMP** (2nd messenger) → enzymes activated",
+       "passes the membrane → receptor in cytoplasm → complex enters the **nucleus** → binds DNA → mRNA → new proteins"
+      ],
+      [
+       "Speed",
+       "fast",
+       "slower but long-lasting"
+      ]
+     ]
+    }
+   ],
+   "n": 27
+  },
+  {
+   "t": "step",
+   "title": "9.10 Hypothalamus",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "9.10 Hypothalamus",
+     "items": [
+      "Ectodermal, in the floor of the diencephalon; keeps **homeostasis**; controls the pituitary by **releasing (RH)** and **inhibiting (IH)** hormones — all **peptide neurohormones**.",
+      "Hormones: **ACTH-releasing**, **TSH-releasing (TRH)**, **GnRH**, **prolactin-inhibiting (prolactostatin)**, **somatostatin** (stops GH release), GH-releasing, **GRP**, **GIP**; and **ADH, oxytocin** (stored in the posterior pituitary)."
+     ]
+    }
+   ],
+   "n": 28
+  },
+  {
+   "t": "step",
+   "title": "9.10 Pituitary gland",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "9.10 Pituitary gland",
+     "items": [
+      "Smallest, pea-sized; once called the **master gland**; in the **sella turcica** of the sphenoid; joined by the **infundibulum**.",
+      "**Dual origin**: **adenohypophysis** from **Rathke’s pouch** (roof of the mouth); **neurohypophysis** as a downgrowth of the hypothalamus.",
+      "Hypothalamic hormones reach the anterior lobe through the **hypophyseal portal system**; the posterior lobe is joined by axons.",
+      "Adenohypophysis = pars distalis, pars intermedia, pars tuberalis; neurohypophysis = pars nervosa, infundibulum, median eminence."
+     ]
+    }
+   ],
+   "n": 29
+  },
+  {
+   "t": "step",
+   "title": "9.10 Pituitary hormones",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "9.10 Pituitary hormones",
+     "items": []
+    },
+    {
+     "t": "table",
+     "title": "Hormones",
+     "head": [
+      "Hormone",
+      "Action",
+      "Disorder"
+     ],
+     "rows": [
+      [
+       "GH (somatotropin, STH)",
+       "growth of all tissues; protein synthesis, cell division",
+       "less in childhood → **pituitary dwarfism**; more in childhood → **gigantism**; more in adults → **acromegaly**"
+      ],
+      [
+       "TSH",
+       "thyroid → thyroxine",
+       "—"
+      ],
+      [
+       "ACTH",
+       "adrenal cortex hormones",
+       "—"
+      ],
+      [
+       "Prolactin (LTH, mammotropin)",
+       "breast growth in pregnancy, **milk production**; mostly under **inhibitory** hypothalamic control",
+       "—"
+      ],
+      [
+       "FSH",
+       "ovarian follicles; seminiferous tubules",
+       "—"
+      ],
+      [
+       "LH",
+       "ovulation, **corpus luteum** (progesterone); with FSH → estrogen",
+       "—"
+      ],
+      [
+       "ICSH (= LH in males)",
+       "Leydig cells → **testosterone**",
+       "—"
+      ],
+      [
+       "Oxytocin (stored in pars nervosa)",
+       "uterine contraction in birth, **milk ejection**",
+       "—"
+      ],
+      [
+       "ADH / vasopressin",
+       "water reabsorption in DCT and collecting duct; vasoconstriction → BP up",
+       "lack → **diabetes insipidus** (much dilute urine, thirst — **polydipsia**, no sugar in urine)"
+      ],
+      [
+       "MSH (pars intermedia)",
+       "melanin spread in skin of fish, amphibians",
+       "poorly developed in man"
+      ]
+     ]
+    }
+   ],
+   "n": 30
+  },
+  {
+   "t": "step",
+   "title": "9.10 Pineal and thyroid",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "9.10 Pineal and thyroid",
+     "items": [
+      "**Pineal**: from the roof of the diencephalon; senses light; **melatonin** (from **tryptophan**) — **sleep hormone**, sets the **24-hour biological clock**, body temperature, metabolism, reproductive cycles.",
+      "**Thyroid**: **largest** endocrine gland (~**25 g**), bilobed, below the larynx; lobes joined by the **isthmus**; follicles of cuboidal cells filled with **colloid**; **parafollicular (C) cells** in the stroma.",
+      "Iodine + **tyrosine** → T₁, T₂ → **T₃** (more active, less made) and **T₄ (thyroxine)**. The only gland that **stores** its hormones; TSH regulates by negative feedback.",
+      "Thyroxine: **BMR**, protein synthesis, growth, heat production, RBC formation, water–salt balance, female cycles; boosts adrenaline action.",
+      "**Calcitonin** (C cells): **lowers blood Ca²⁺ and phosphate** when Ca²⁺ rises."
+     ]
+    }
+   ],
+   "n": 31
+  },
+  {
+   "t": "step",
+   "title": "9.10 Thyroid disorders",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "9.10 Thyroid disorders",
+     "items": [
+      "In hypothyroidism TSH is high because low thyroxine removes the negative feedback."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Disorders",
+     "head": [
+      "Disorder",
+      "Cause",
+      "Signs"
+     ],
+     "rows": [
+      [
+       "Graves’ disease (exophthalmic goitre)",
+       "hyperthyroidism in adults",
+       "**bulging eyes**, high BMR, weight loss, fast heart, high BP, tremors"
+      ],
+      [
+       "Cretinism",
+       "hypothyroidism in **infants**",
+       "short, mentally retarded, thick tongue, dry skin, delayed puberty; treat early with hormone"
+      ],
+      [
+       "Myxoedema",
+       "hypothyroidism in **adults**",
+       "puffy thick skin of face and limbs, slow heart, low BP and temperature, dullness"
+      ],
+      [
+       "Simple goitre",
+       "**iodine deficiency**",
+       "enlarged gland but less thyroxine; hilly areas; prevented by **iodised salt**"
+      ]
+     ]
+    }
+   ],
+   "n": 32
+  },
+  {
+   "t": "step",
+   "title": "9.10 Parathyroid and thymus",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "9.10 Parathyroid and thymus",
+     "items": [
+      "**Parathyroids**: **four**, on the back of the thyroid lobes; hormone **parathormone (PTH)**, also called **Collip’s hormone** (peptide).",
+      "PTH **raises blood Ca²⁺**: takes Ca²⁺ from bone, more absorption from gut, less loss in urine. **PTH and calcitonin** form an antagonistic pair (like insulin–glucagon).",
+      "Low PTH → low Ca²⁺ → twitching, spasm = **parathyroid (hypocalcaemic) tetany**. High PTH → bones demineralise → **osteoporosis** (common after menopause).",
+      "**Thymus**: bilobed lymphoid gland above the heart; large at birth, shrinks in adults (**temporary gland**); **thymosin** → maturation of **T-lymphocytes**; also helps antibody production."
+     ]
+    }
+   ],
+   "n": 33
+  },
+  {
+   "t": "step",
+   "title": "9.10 Adrenal gland",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "9.10 Adrenal gland",
+     "items": [
+      "Adrenals sit on the kidneys; **dual origin** — cortex from **mesoderm**, medulla from **ectoderm**.",
+      "**Addison’s disease**: low mineralo- and glucocorticoids → low blood sugar, low Na⁺, high K⁺, weight loss, weakness.",
+      "**Cushing’s disease**: excess glucocorticoids → high sugar, glucose in urine, high BP, obesity, wasting of limb muscles.",
+      "**Adrenal medulla**: **adrenaline (epinephrine)** — emergency or **3F hormone** (fight, flight, fright); **noradrenaline** keeps normal BP, vasoconstrictor."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Adrenal cortex (mesoderm) zones",
+     "head": [
+      "Zone",
+      "Hormones",
+      "Job"
+     ],
+     "rows": [
+      [
+       "Zona glomerulosa (outer)",
+       "**mineralocorticoids — aldosterone**",
+       "Na⁺–K⁺, salt–water balance, blood volume and BP"
+      ],
+      [
+       "Zona fasciculata (middle, thick)",
+       "**glucocorticoids — cortisol**",
+       "raises blood glucose; **immunosuppressive** (used for allergy); emergencies"
+      ],
+      [
+       "Zona reticularis (inner)",
+       "**sex corticoids**",
+       "excess in women → virilism, **hirsutism**; in men → gynaecomastia"
+      ]
+     ]
+    }
+   ],
+   "n": 34
+  },
+  {
+   "t": "step",
+   "title": "9.10 Pancreas",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "9.10 Pancreas",
+     "items": [
+      "Pancreas is **endodermal**; both exocrine and endocrine.",
+      "**Diabetes mellitus**: high blood glucose; **Type I (IDDM)** — too little insulin (β cells); **Type II (NIDDM)** — **insulin resistance**.",
+      "Signs: glucose in urine, much urination, dehydration, fat breakdown → **ketone bodies (ketosis)**. Insulin lowers sugar."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Islets of Langerhans",
+     "head": [
+      "Cell",
+      "Share",
+      "Hormone and job"
+     ],
+     "rows": [
+      [
+       "α",
+       "20%",
+       "**glucagon** — liver glycogenolysis → blood glucose **up**"
+      ],
+      [
+       "β",
+       "70%",
+       "**insulin** — glycogenesis in liver and muscle → blood glucose **down**"
+      ],
+      [
+       "δ",
+       "5%",
+       "**somatostatin** — stops insulin and glucagon; slows gut"
+      ],
+      [
+       "PP (F)",
+       "5%",
+       "**pancreatic polypeptide** — stops pancreatic juice"
+      ]
+     ]
+    }
+   ],
+   "n": 35
+  },
+  {
+   "t": "step",
+   "title": "9.10 Gonads and diffuse endocrine tissues",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "9.10 Gonads and diffuse endocrine tissues",
+     "items": []
+    },
+    {
+     "t": "table",
+     "title": "Other hormones",
+     "head": [
+      "Source",
+      "Hormone",
+      "Job"
+     ],
+     "rows": [
+      [
+       "Ovary — follicle",
+       "estrogen (**estradiol**)",
+       "female secondary sexual characters"
+      ],
+      [
+       "Ovary — corpus luteum",
+       "progesterone",
+       "thick endometrium, implantation, breast growth, stops uterine contractions"
+      ],
+      [
+       "Corpus luteum (end of pregnancy)",
+       "relaxin",
+       "relaxes cervix and pelvic ligaments"
+      ],
+      [
+       "Corpus luteum",
+       "inhibin",
+       "stops FSH and GnRH"
+      ],
+      [
+       "Testis — Leydig cells (by LH)",
+       "testosterone",
+       "male secondary characters; high level inhibits LH"
+      ],
+      [
+       "Placenta",
+       "estrogen, progesterone, **hCG**, placental hormones",
+       "maintain pregnancy; hCG in urine = pregnancy"
+      ],
+      [
+       "Stomach and intestine",
+       "**gastrin**, **secretin**, **CCK–PZ**, **GIP (enterogastrone)**",
+       "gastric juice; pancreatic juice and bile; enzymes and bile release; slows the stomach"
+      ],
+      [
+       "Kidney",
+       "**renin, erythropoietin, calcitriol** (active vitamin D₃)",
+       "BP, RBC formation, calcium"
+      ],
+      [
+       "Heart (atria)",
+       "**atrial natriuretic hormone (ANH)**",
+       "more Na⁺ excreted, **BP down**"
+      ]
+     ]
+    }
+   ],
+   "n": 36
+  },
+  {
+   "t": "step",
+   "title": "Pheromones and hormone therapy",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Pheromones and hormone therapy",
+     "items": [
+      "**Pheromones (social or external hormones, sex attractants)**: volatile chemicals acting on others of the same species; ants use signalling pheromones for food and danger.",
+      "The queen bee’s **anti-queen factor** keeps workers sterile; in a very large colony it gets diluted and a second queen may develop.",
+      "**Hormone therapy**: in pregnancy, menopause, osteoporosis, GH deficiency, insulin resistance, cancer."
+     ]
+    }
+   ],
+   "n": 37
   },
   {
    "t": "step",
@@ -163,45 +1465,65 @@
      "t": "table",
      "title": "Key facts",
      "head": [
-      "Topic",
-      "Fact",
+      "Item",
+      "Value / fact",
       "Remember it as"
      ],
      "rows": [
       [
        "Resting potential",
-       "−70 mV",
+       "−70 mV (range −50 to −100)",
        "inside negative"
       ],
       [
-       "Na⁺ in",
-       "depolarization",
-       ""
+       "Action potential",
+       "+30 mV (book: +30 to +60)",
+       "Na⁺ in"
       ],
       [
-       "Balance",
-       "cerebellum",
-       ""
+       "Na⁺–K⁺ pump",
+       "3 Na⁺ out : 2 K⁺ in",
+       "uses ATP"
       ],
       [
-       "Temperature, hunger",
-       "hypothalamus",
-       ""
+       "Synaptic delay",
+       "0.3–0.5 ms",
+       "chemical synapse"
       ],
       [
-       "Melatonin",
-       "pineal",
-       "day–night rhythm"
+       "Synaptic gap",
+       "electrical 3.8 nm; chemical 20–40 nm",
+       "—"
       ],
       [
-       "Hearing receptor",
-       "organ of Corti (cochlea)",
-       "balance: semicircular canals"
+       "Conduction speed",
+       "voluntary 100–120 m/s; autonomic 10–20 m/s",
+       "saltatory fastest"
+      ],
+      [
+       "CSF",
+       "100–120 cc, sp. gr. 1.005",
+       "—"
+      ],
+      [
+       "Spinal cord",
+       "42–45 cm; 31 pairs of nerves (8, 12, 5, 5, 1)",
+       "—"
+      ],
+      [
+       "Cranial nerves",
+       "12 pairs: S I II VIII; M III IV VI XI XII; mixed V VII IX X",
+       "—"
+      ],
+      [
+       "Islet cells",
+       "α 20, β 70, δ 5, PP 5 %",
+       "glucagon, insulin, somatostatin, PP"
       ]
      ]
     }
    ],
-   "n": 5
+   "n": 38
   },
   {
    "t": "step",
@@ -219,24 +1541,39 @@
      ],
      "rows": [
       [
-       "Part of brain → job",
-       "balance",
-       "cerebellum"
+       "Gland ↔ hormone ↔ disorder",
+       "acromegaly, cretinism, tetany, Addison",
+       "hormone tables"
       ],
       [
-       "Hormone → disease",
-       "ADH lack",
-       "diabetes insipidus"
+       "Brain part ↔ function",
+       "balance, relay, hunger, vital centres",
+       "brain tables"
       ],
       [
-       "Ion movement",
-       "depolarization",
-       "Na⁺ in"
+       "Cranial nerve facts",
+       "largest, smallest, only one to viscera",
+       "cranial table"
+      ],
+      [
+       "Impulse numbers",
+       "mV, ms, m/s",
+       "formula table"
+      ],
+      [
+       "Sympathetic vs parasympathetic",
+       "effect on organs",
+       "ANS table"
+      ],
+      [
+       "Eye and ear parts",
+       "fovea, rods, organ of Corti, otoliths",
+       "eye and ear steps"
       ]
      ]
     }
    ],
-   "n": 6
+   "n": 39
   },
   {
    "t": "step",
@@ -253,21 +1590,45 @@
      ],
      "rows": [
       [
-       "Gland once called vestigial, makes melatonin?",
-       "pineal."
+       "A medullated fibre conducts at 120 m/s. How long does an impulse take along a 0.6 m nerve?",
+       "0.6 ÷ 120 = **0.005 s = 5 ms**."
       ],
       [
-       "Lack of thyroxine in children?",
-       "cretinism."
+       "An autonomic fibre at 15 m/s carries an impulse 0.3 m. Time?",
+       "0.3 ÷ 15 = **0.02 s = 20 ms**."
       ],
       [
-       "Joins the two hemispheres?",
-       "corpus callosum."
+       "How many Na⁺ ions are pumped out when 400 K⁺ ions are pumped in?",
+       "3 : 2 → **600 Na⁺**."
+      ],
+      [
+       "A patient has much dilute urine but no sugar in it. Which hormone is lacking?",
+       "**ADH (vasopressin)** — diabetes insipidus."
+      ],
+      [
+       "Blood calcium falls. Which hormone rises?",
+       "**Parathormone**."
+      ],
+      [
+       "A child is short but mentally normal and well-proportioned. Likely cause?",
+       "**Pituitary dwarfism** (low GH). (Cretinism also gives mental retardation.)"
+      ],
+      [
+       "Which cranial nerves are mixed?",
+       "**V, VII, IX, X**."
+      ],
+      [
+       "Total spinal nerves (single nerves, not pairs)?",
+       "31 × 2 = **62**."
+      ],
+      [
+       "Which part of the brain keeps balance while cycling?",
+       "**Cerebellum**."
       ]
      ]
     }
    ],
-   "n": 7
+   "n": 40
   },
   {
    "t": "step",
@@ -277,17 +1638,28 @@
    "blocks": [
     {
      "t": "points",
-     "title": "5 questions — answers in brackets",
+     "title": "16 questions — answers in brackets",
      "items": [
-      "Fluid around the brain? [CSF]",
-      "Colour vision cells? [cones]",
-      "Neurotransmitter at muscle? [acetylcholine]",
-      "Amyloid build-up disease? [Alzheimer's]",
-      "Hormone that is a modified amino acid? [adrenaline]"
+      "First true nervous system? [Hydra — nerve net]",
+      "Granules absent in the axon? [Nissl’s granules]",
+      "Myelin in CNS is made by? [oligodendrocytes]",
+      "Most abundant CNS glia? [astrocytes]",
+      "Average resting potential? [−70 mV]",
+      "Ion entering in depolarization? [Na⁺]",
+      "Relay centre except for smell? [thalamus]",
+      "Tree-like white matter? [arbor vitae, cerebellum]",
+      "Largest cranial nerve? [trigeminal (V)]",
+      "Knee jerk is which reflex? [monosynaptic spinal]",
+      "Neurotransmitter of parasympathetic fibres? [acetylcholine]",
+      "Pigment of rods? [rhodopsin]",
+      "Smallest bone? [stapes]",
+      "Sleep hormone? [melatonin]",
+      "Collip’s hormone? [parathormone]",
+      "Cells making insulin? [β cells]"
      ]
     }
    ],
-   "n": 8
+   "n": 41
   },
   {
    "t": "step",
@@ -299,13 +1671,18 @@
      "t": "imp",
      "title": "Last look",
      "items": [
-      "−70 mV; Na⁺ in = depolarization.",
-      "Cerebellum balance; hypothalamus temperature; medulla breathing.",
-      "ADH ↓ → diabetes insipidus; insulin ↓ → diabetes mellitus."
+      "Hydra nerve net → Planaria ladder → CNS.",
+      "Neuron parts; Nissl’s granules; 6 glial cells.",
+      "Threshold, summation, all-or-none, refractory, delay 0.3–0.5 ms.",
+      "Resting −70 mV; Na⁺ in → +30 mV; K⁺ out; 3 Na⁺ : 2 K⁺; saltatory.",
+      "Meninges; CSF 100–120 cc; cerebrum lobes and areas; thalamus, hypothalamus; midbrain; cerebellum; medulla.",
+      "Spinal cord grey H inside; 31 pairs; 12 cranial nerves; reflex types; ANS table.",
+      "Receptors; eye coats, rods and cones; ear parts, organ of Corti, cristae and maculae.",
+      "Hormone action (cAMP vs nuclear); pituitary, thyroid, parathyroid, adrenal, pancreas, gonads, gut, kidney, heart hormones; disorders."
      ]
     }
    ],
-   "n": 9
+   "n": 42
   },
   {
    "t": "step",
@@ -317,21 +1694,37 @@
      "t": "trick",
      "items": [
       [
-       "Diabetes",
-       "insipidus = ADH; mellitus = insulin."
+       "Cranial nerve types",
+       "“Some Say Marry Money, But My Brother Says Big Brains Matter More” — S S M M B M B S B B M M for I–XII."
+      ],
+      [
+       "Grey matter place",
+       "Brain: grey Outside; cord: grey Inside (“cord keeps its grey in the core”)."
+      ],
+      [
+       "Ion order",
+       "“Na⁺ comes in to switch ON, K⁺ goes out to switch OFF.”"
+      ],
+      [
+       "GH disorders",
+       "child: little → dwarf, much → giant; adult: much → acromegaly."
       ]
      ]
     }
    ],
    "quick": 1,
-   "n": 10
+   "n": 43
   },
   {
    "t": "trap",
    "title": "Traps — where students lose marks",
    "items": [
-    "Mixing the two kinds of diabetes.",
-    "Saying rods see colour."
+    "Saying the thalamus relays smell — it relays every sensation except smell.",
+    "Calling the abducens the largest cranial nerve — trigeminal is largest, abducens smallest.",
+    "Mixing diabetes insipidus (ADH, no sugar in urine) with diabetes mellitus (insulin).",
+    "Saying sympathetic fibres release acetylcholine at the organ — they release noradrenaline (adrenergic).",
+    "Placing the organ of Corti on the Reissner’s membrane — it sits on the basilar membrane.",
+    "Thinking T₄ is more active than T₃ — T₃ is more active."
    ]
   }
  ]
