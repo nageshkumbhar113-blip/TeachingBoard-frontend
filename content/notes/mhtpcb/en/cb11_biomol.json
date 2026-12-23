@@ -2,9 +2,9 @@
  "id": "cb11_biomol",
  "lesson": "Biomolecules (Std XI)",
  "title": "Biomolecules (Std XI)",
- "sub": "carbohydrates, proteins, lipids, nucleic acids and enzymes (classes, kinetics, inhibition)",
- "read_min": 20,
- "paper_q": "",
+ "sub": "elements of life; carbohydrates (mono-, di-, polysaccharides); lipids (fatty acids, simple, compound, derived); proteins (structure levels, classes); nucleic acids (DNA, RNA types); enzymes (nature, properties, naming, classes, mechanism, kinetics, factors); metabolism and metabolic pool; secondary metabolites",
+ "read_min": 35,
+ "paper_q": "about 2–3 questions in the paper",
  "blocks": [
   {
    "t": "focus",
@@ -12,7 +12,7 @@
    "items": [
     {
      "stars": 3,
-     "topic": "Bonds, sugars, lipids, enzyme kinetics and inhibition",
+     "topic": "Sugars and bonds, lipids, protein structure, DNA/RNA facts, enzyme classes, Km and enzyme factors",
      "form": "",
      "keys": [
       "cb_x_biomol"
@@ -32,22 +32,28 @@
      "root": "This lesson",
      "kids": [
       {
-       "h": "Biomolecules of the cell; primary and secondary metabolites"
+       "h": "Biomolecules: macromolecules and micromolecules; elements"
       },
       {
-       "h": "Carbohydrates: mono-, di-, polysaccharides"
+       "h": "A Carbohydrates: monosaccharides, disaccharides, polysaccharides"
       },
       {
-       "h": "Proteins: amino acids, peptide bond, structure"
+       "h": "B Lipids: fatty acids; simple, compound, derived (sterols)"
       },
       {
-       "h": "Lipids: fatty acids, triglycerides, phospholipids, steroids"
+       "h": "C Proteins: peptide bond, four levels of structure, classes"
       },
       {
-       "h": "Nucleic acids: nucleosides, nucleotides"
+       "h": "D Nucleic acids: DNA structure and model; RNA and its three types"
       },
       {
-       "h": "Enzymes: nature, cofactors, classes, mechanism, kinetics (Km), inhibition"
+       "h": "E Enzymes: nature, properties, naming, six classes, mechanism, kinetics (Km), factors"
+      },
+      {
+       "h": "Metabolism: catabolism, anabolism, metabolic pool"
+      },
+      {
+       "h": "Secondary metabolites and their uses"
       }
      ]
     }
@@ -64,11 +70,19 @@
      "t": "imp",
      "title": "Remember",
      "items": [
-      "Bonds: **glycosidic** (sugars), **peptide** (amino acids), **ester** (lipids), **phosphodiester** (nucleotides), **N-glycosidic** (base–sugar).",
-      "**Glycogen** stores sugar in animals; **starch** in plants; **chitin** forms insect exoskeleton.",
-      "**Holoenzyme** = apoenzyme (protein) + cofactor.",
-      "**Km** = substrate concentration at half Vmax; low Km = high affinity.",
-      "**Competitive inhibitor** looks like the substrate and binds the active site."
+      "**Biomolecules**: chemical molecules of protoplasm. **Biochemistry**: the chemistry of living organisms.",
+      "**Monomer / polymer**: polysaccharides, polypeptides and polynucleotides are polymers of monosaccharides, amino acids and nucleotides.",
+      "**Carbohydrates**: “hydrates of carbon”, Cx(H₂O)y, H : O = 2 : 1.",
+      "**Reducing sugar**: has a free aldehyde or ketone group and reduces Benedict’s reagent (Cu²⁺ → Cu⁺).",
+      "**Glycosidic bond**: links two monosaccharides (made by condensation, releasing water).",
+      "**Lipids**: greasy, water-insoluble compounds of C, H, O with H : O more than 2 : 1; soluble in non-polar solvents.",
+      "**Peptide bond**: joins the carboxyl group of one amino acid to the amino group of the next.",
+      "**Isoelectric point**: pH at which a protein’s net charge is zero.",
+      "**Nucleoside** = base + sugar; **nucleotide** = base + sugar + phosphate.",
+      "**Enzyme** (Buchner; “in yeast”): a biological catalyst, mostly protein.",
+      "**Km (Michaelis–Menten constant)**: substrate concentration giving **half the maximum velocity**.",
+      "**Metabolism**: all chemical reactions of a cell — catabolism (breakdown) + anabolism (synthesis).",
+      "**Secondary metabolites**: small organic molecules not essential for growth, development or reproduction."
      ]
     }
    ],
@@ -76,17 +90,18 @@
   },
   {
    "t": "step",
-   "title": "Enzyme graph",
+   "title": "Biomolecules and the elements of life",
    "goal": "understand, then use",
    "min": 3,
    "blocks": [
     {
      "t": "points",
-     "title": "Enzyme graph",
+     "title": "Biomolecules and the elements of life",
      "items": [
-      "Rate rises with substrate, then levels off at Vmax (all active sites busy).",
-      "y-axis: velocity of the reaction; x-axis: substrate concentration.",
-      "Km is read at Vmax/2."
+      "Life is classed as unicellular (bacteria, yeast) or multicellular; the cell is the basic unit and its protoplasm holds biomolecules.",
+      "**Macromolecules**: polysaccharides, proteins, nucleic acids. **Micromolecules**: sugars, amino acids, nucleotides, lipids (lipids are small and water-insoluble).",
+      "Common elements: **C, H, N, O, S, Ca, P, Mg** and others (micro: B, Cl, Zn, Cu, Fe, Na, Mo, Ni, Si, Co).",
+      "Secondary metabolites: alkaloids, phenolics, terpenoids, essential oils."
      ]
     }
    ],
@@ -94,46 +109,617 @@
   },
   {
    "t": "step",
-   "title": "Six classes of enzymes",
+   "title": "A Carbohydrates — monosaccharides",
    "goal": "understand, then use",
    "min": 3,
    "blocks": [
     {
+     "t": "points",
+     "title": "A Carbohydrates — monosaccharides",
+     "items": [
+      "Simplest sugars: crystalline, sweet, water-soluble, cannot be hydrolysed further; formula **(CH₂O)ₙ**, n = 3–7.",
+      "**Aldoses** have –CHO (glucose, xylose); **ketoses** have C=O (ribulose, fructose).",
+      "**All monosaccharides are reducing sugars.**",
+      "**Glucose**: main fuel; about **90 mg per 100 ml** of blood; small and soluble, so it crosses membranes.",
+      "**Galactose**: like glucose (α and β forms); with glucose forms lactose; not easily interconverted with glucose.",
+      "**Fructose**: a **ketohexose** with a **five-atom ring**; with glucose forms sucrose."
+     ]
+    },
+    {
      "t": "table",
-     "title": "Enzyme classes",
+     "title": "Classes by carbon number",
      "head": [
-      "Class",
-      "Job"
+      "Kind",
+      "Carbons",
+      "Example"
      ],
      "rows": [
       [
-       "Oxidoreductases",
-       "oxidation–reduction"
+       "Triose",
+       "3",
+       "glyceraldehyde"
       ],
       [
-       "Transferases",
-       "move a group"
+       "Tetrose",
+       "4",
+       "erythrose"
       ],
       [
-       "Hydrolases",
-       "break with water"
+       "Pentose",
+       "5",
+       "ribose (RNA), deoxyribose (DNA)"
       ],
       [
-       "Lyases",
-       "remove a group without water"
+       "Hexose",
+       "6",
+       "**glucose** (blood sugar), **fructose** (fruit sugar), galactose"
       ],
       [
-       "Isomerases",
-       "rearrange"
-      ],
-      [
-       "Ligases",
-       "join using ATP"
+       "Heptose",
+       "7",
+       "sedoheptulose"
       ]
      ]
     }
    ],
    "n": 4
+  },
+  {
+   "t": "step",
+   "title": "A Carbohydrates — disaccharides",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "A Carbohydrates — disaccharides",
+     "items": [
+      "Formed by **condensation** (water released, energy used); the link = **glycosidic bond**.",
+      "C₁₂H₂₂O₁₁ + H₂O → C₆H₁₂O₆ + C₆H₁₂O₆ (hydrolysis).",
+      "Soluble but too big to cross membranes → digested in the small intestine to monosaccharides.",
+      "Lactose also has a β-form (β-galactose + β-glucose); lactose in milk feeds babies."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Disaccharides",
+     "head": [
+      "Disaccharide",
+      "Hydrolysis gives",
+      "Reducing?"
+     ],
+     "rows": [
+      [
+       "Sucrose (cane sugar)",
+       "glucose + fructose",
+       "**non-reducing** (no free aldehyde/ketone)"
+      ],
+      [
+       "Lactose (milk sugar)",
+       "glucose + galactose",
+       "reducing"
+      ],
+      [
+       "Maltose (malt sugar)",
+       "glucose + glucose",
+       "reducing"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "A Carbohydrates — polysaccharides",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "A Carbohydrates — polysaccharides",
+     "items": [
+      "Many condensations = **polymerization**; properties depend on length, branching, folding, coiling.",
+      "**Homopolysaccharides** (one kind of sugar: starch, cellulose, glycogen) vs **heteropolysaccharides** (different sugars: hyaluronic acid, heparin, blood-group substances, chondroitin sulphate).",
+      "Insect exoskeleton **chitin** is a polysaccharide.",
+      "Roles: energy (glucose → ATP), lactose for babies, structure (membranes, walls), food reserve (starch, glycogen)."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Main polysaccharides",
+     "head": [
+      "Polysaccharide",
+      "Made of",
+      "Role"
+     ],
+     "rows": [
+      [
+       "Starch — amylose",
+       "α-glucose, **unbranched**, helical",
+       "plant store; colloid in hot water"
+      ],
+      [
+       "Starch — amylopectin",
+       "α-glucose, **branched**",
+       "insoluble in water"
+      ],
+      [
+       "Glycogen",
+       "α-glucose, like amylopectin with **very short gaps between branches**",
+       "animal store — **liver and muscles**"
+      ],
+      [
+       "Cellulose",
+       "**β-glucose**, straight chains with H-bonds between them",
+       "tough **plant cell walls**"
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "B Lipids — fatty acids",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "B Lipids — fatty acids",
+     "items": [
+      "Fatty acid = hydrocarbon chain ending in **–COOH**.",
+      "Essential fatty acids (not made by the body): **linoleic, linolenic, arachidonic**. Omega-3 fatty acids: e.g. **flax seeds**.",
+      "Unsaturated fats are usually liquid = **oils**; hydrogenating them gives solid fat (**vanaspati ghee**)."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Fatty acids",
+     "head": [
+      "Kind",
+      "Feature",
+      "Examples"
+     ],
+     "rows": [
+      [
+       "Saturated",
+       "no C=C double bonds",
+       "**palmitic, stearic** acids"
+      ],
+      [
+       "Unsaturated",
+       "one or more C=C double bonds",
+       "**oleic** (most fats), **linoleic** (seed oils)"
+      ]
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "B Lipids — simple, compound, derived",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "B Lipids — simple, compound, derived",
+     "items": [
+      "From cholesterol: **adrenocorticoids, sex hormones (progesterone, testosterone), vitamin D**. **No cholesterol in plants.**",
+      "Yam (*Dioscorea*) makes **diosgenin** → **birth-control pills**."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Classes",
+     "head": [
+      "Class",
+      "What",
+      "Examples / roles"
+     ],
+     "rows": [
+      [
+       "Simple — fats",
+       "fatty acids + **glycerol**; **triglyceride** = 3 fatty acids + 1 glycerol",
+       "high-calorie reserve (seeds, **adipocytes**); insulation under the skin; cushions organs"
+      ],
+      [
+       "Simple — waxes",
+       "long-chain fatty acids + long-chain alcohols",
+       "solid; water-proof coats on hair, skin, leaves, fruits; beehive wax"
+      ],
+      [
+       "Compound — phospholipids",
+       "glycerol + 2 fatty acids + phosphate (± N base, e.g. **lecithin**)",
+       "**hydrophilic head + hydrophobic tails** → **lipid bilayer** of membranes"
+      ],
+      [
+       "Compound — glycolipids (cerebrosides)",
+       "glycerol + fatty acids + sugar (galactose)",
+       "brain white matter, **myelin sheath**"
+      ],
+      [
+       "Derived — sterols",
+       "fused rings (steroid nucleus) + side chain",
+       "**cholesterol** (animal cells, nervous tissue); phytosterols in plants"
+      ]
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "C Proteins — basics",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "C Proteins — basics",
+     "items": [
+      "Word “protein” (first importance) suggested by **Berzelius (1830)**; used by **Mulder**.",
+      "**100–3000** amino acids per protein; high molecular weight; any of the **20** amino acids; linked by **peptide bonds**.",
+      "Proteins are **amphoteric** (act as acids and bases); behaviour depends on pH; at the **isoelectric point** they are dipolar ions with zero net charge.",
+      "**Basic proteins** (rich in lysine, arginine) are cations at pH 7.4 — e.g. **histones**. **Acidic proteins** are anions — most **blood proteins**."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "C Proteins — four levels of structure",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "C Proteins — four levels of structure",
+     "items": [
+      "The amino-acid sequence decides where bends, folds and H-bonds form.",
+      "Disulphide bonds form between **cysteine** residues."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Structure levels",
+     "head": [
+      "Level",
+      "Held by",
+      "Example"
+     ],
+     "rows": [
+      [
+       "Primary",
+       "peptide bonds — linear amino-acid sequence",
+       "every protein"
+      ],
+      [
+       "Secondary",
+       "**hydrogen bonds** — α-helix (right-handed; book: β-helix left-handed) or **pleated sheet** between chains",
+       "keratin of hair (helix); **silk fibroin (pleated sheet)**"
+      ],
+      [
+       "Tertiary",
+       "folds and loops held by **disulphide bonds** (and others)",
+       "**myoglobin**, enzymes"
+      ],
+      [
+       "Quaternary",
+       "several subunits together",
+       "**haemoglobin**"
+      ]
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "C Proteins — classes",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "C Proteins — classes",
+     "items": [
+      "Proteins differ between species because the **sequence** and number of the same 20 amino acids differ.",
+      "Book chart roles: collagen — strength of connective tissue; actin and myosin — muscle contraction; immunoglobulin IgG — antibody; haemoglobin — respiration; fibrinogen — clotting."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Classes by structure",
+     "head": [
+      "Class",
+      "Meaning",
+      "Examples"
+     ],
+     "rows": [
+      [
+       "Simple",
+       "give only amino acids on hydrolysis",
+       "**histones** (water-soluble, not heat-coagulated); **albumins** (soluble, heat-coagulated) — egg albumin, serum albumin, legumelin; **globulins**"
+      ],
+      [
+       "Conjugated",
+       "protein + non-protein **prosthetic group**",
+       "**haemoglobin** (globin + haem); nucleoproteins; glycoproteins; **mucoproteins** (mucin, heparin); **lipoproteins** (brain, membranes, milk)"
+      ],
+      [
+       "Derived",
+       "from hydrolysis of natural proteins",
+       "**metaproteins, peptones**"
+      ]
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "D Nucleic acids — DNA",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "D Nucleic acids — DNA",
+     "items": [
+      "**Miescher (1869)** isolated nucleic acids from pus cells; by **1938** two kinds known — DNA and RNA. DNA also occurs in **chloroplasts and mitochondria**.",
+      "**Feulgen (1924)**: chromosomes contain DNA; bases — pyrimidines **cytosine, thymine** (and **uracil** in RNA), purines **adenine, guanine**.",
+      "Purines are **double-ring**; pyrimidines **single-ring**.",
+      "**Wilkins**: bases are **3.4 Å** apart. **Chargaff (1950)**: purines = pyrimidines; (A+T)/(G+C) is **constant for a species** but varies between groups.",
+      "Nucleoside: base on **C-1** of the sugar; nucleotide: phosphate on **C-5**. Phosphodiester bonds join the **C-5 phosphate** of one nucleotide to **C-3** of the next → 3′ and 5′ ends.",
+      "**Watson–Crick model**: two **antiparallel** helical strands; **A = T (2 H-bonds)**, **G ≡ C (3 H-bonds)**; one turn **34 Å**; diameter **20 Å**.",
+      "Single-stranded DNA: **bacteriophage φX174**. Watson and Crick did no experiments — they interpreted Franklin and Wilkins’ data."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "D Nucleic acids — RNA",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "D Nucleic acids — RNA",
+     "items": [
+      "RNA: **ribose**, **uracil** instead of thymine, usually **single-stranded** (no purine–pyrimidine equality), folds on itself.",
+      "RNA is the genetic material in **tobacco mosaic virus**; double-stranded RNA in **reovirus** and **wound tumour virus**.",
+      "tRNA parts: **DHU arm** (amino-acid-recognition), amino-acid binding site, **anticodon loop**, ribosome-recognition site.",
+      "Most RNA chains start with A or G; mRNA is made from the 5′ end of the DNA strand to the 3′ end (book wording)."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Three cellular RNAs",
+     "head": [
+      "RNA",
+      "Share / size",
+      "Role"
+     ],
+     "rows": [
+      [
+       "mRNA (template)",
+       "**3%** of cellular RNA; MW several million",
+       "carries the message; one polypeptide’s message = **cistron**"
+      ],
+      [
+       "rRNA",
+       "**80–90%** of cellular RNA; **50–60% of ribosomes**; found by **Kurland (1960)**",
+       "ribosome structure"
+      ],
+      [
+       "tRNA (soluble RNA)",
+       "**70–80 nucleotides**; **clover leaf** (Holley, 1965)",
+       "carries a specific amino acid (at the **3′ end**); **anticodon loop** pairs with the codon"
+      ]
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "E Enzymes — nature",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "E Enzymes — nature",
+     "items": [
+      "**Eduard Buchner**: yeast extract (no living cells) causes fermentation; coined **enzyme** (Gk. en = in, zyme = yeast).",
+      "**Substrate**: what an enzyme acts on. **Endo-enzymes** act inside the cell (chloroplast, mitochondria); **exo-enzymes** outside (many fungi). Extracted enzymes still work.",
+      "**Rennet** tablets (cheese) contain **renin** from calf stomach.",
+      "Kinds: purely protein (proteases) or **conjugated** (protein + non-protein group).",
+      "**Apoenzyme** (protein part) + **prosthetic group** (firmly bound) = **holoenzyme**.",
+      "**Co-enzymes**: organic (**NAD, FMN**), often vitamins. **Co-factors**: metal ions — Mg, Cu, Zn, Fe, Mn (**Fe²⁺ for catalase**, **Mn for peptidases**) = enzyme activators.",
+      "All enzymes are proteins **except ribozymes** (RNA)."
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "E Enzymes — properties and naming",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "E Enzymes — properties and naming",
+     "items": [
+      "3-D shape with **active sites** (substrate-binding sites).",
+      "Catalytic: speed reactions, stay unchanged, reused; tiny amounts act on huge substrate — **sucrase** hydrolyses **100 000 times** its own weight of sucrose.",
+      "**Specificity**: one reaction or substrate group.",
+      "**pH**: each has an **optimum pH** — **pepsin pH 2** (stomach), **trypsin pH 9.5** (duodenum).",
+      "**Temperature**: most work best at **20–35 °C** (book; human enzymes about **37 °C**); destroyed at **60–70 °C**; below **4 °C** inactive but not destroyed (reversible).",
+      "Heat test (book activity): boiled MnO₂ still frees O₂ from H₂O₂; boiled potato or liver (catalase/peroxidase) does not — heat destroys enzymes, not inorganic catalysts.",
+      "Naming: substrate + “ase” (protease, sucrase, nuclease); by function (dehydrogenase, carboxylase, decarboxylase, oxidase); by source (**papain** — papaya, **bromelain** — pineapple); international double name (**pyruvic decarboxylase**, **glutamate pyruvate transaminase**)."
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "E Enzymes — six classes",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "E Enzymes — six classes",
+     "items": [
+      "Memory: **O-T-H-L-I-L** = “Oh The Hydrolase Likes Isomer Links”."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "International classes",
+     "head": [
+      "Class",
+      "Reaction",
+      "Example"
+     ],
+     "rows": [
+      [
+       "1 Oxidoreductases",
+       "oxidation–reduction (H or O transfer)",
+       "**alcohol dehydrogenase**"
+      ],
+      [
+       "2 Transferases",
+       "move a group between molecules",
+       "**glucokinase**"
+      ],
+      [
+       "3 Hydrolases",
+       "hydrolysis",
+       "amylase, protease, lipase, **sucrase**"
+      ],
+      [
+       "4 Lyases",
+       "remove a group, leaving a double bond",
+       "aldolase, decarboxylase, **fumarate hydratase**"
+      ],
+      [
+       "5 Isomerases",
+       "rearrange within a molecule",
+       "**xylose isomerase** (racemases, epimerases, mutases)"
+      ],
+      [
+       "6 Ligases (synthetases)",
+       "join molecules using ATP/GTP energy",
+       "**glutathione synthetase**, **pyruvate carboxylase**"
+      ]
+     ]
+    }
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "E Enzymes — mechanism",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — two models of enzyme action",
+     "frames": [
+      "<svg viewBox=\"0 0 380 160\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><path d=\"M20 60 L60 60 L60 80 L80 80 L80 60 L120 60 L120 120 L20 120 Z\" fill=\"#b7e3ff\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M60 30 L80 30 L80 79 L60 79 Z\" fill=\"#ffd9a8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"70\" y=\"142\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">Lock and key</text><text x=\"70\" y=\"156\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">Emil Fischer, 1894</text>\n<path d=\"M220 60 L262 60 C262 72 268 82 280 82 C292 82 298 72 298 60 L340 60 L340 120 L220 120 Z\" fill=\"#c8f0c0\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"280\" cy=\"50\" r=\"14\" fill=\"#ffd9a8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"280\" y=\"142\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">Induced fit</text><text x=\"280\" y=\"156\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">Koshland, 1959 (more accepted)</text>\n<text x=\"70\" y=\"22\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">rigid active site</text><text x=\"280\" y=\"22\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">active site reshapes round substrate</text></svg>"
+     ]
+    },
+    {
+     "t": "points",
+     "title": "E Enzymes — mechanism",
+     "items": [
+      "Substrate binds the **active site** → electron shifts in its bonds → reaction → products leave → enzyme free again.",
+      "**Lock and key** (**Emil Fischer, 1894**): rigid active site; only the right “key” fits.",
+      "**Induced fit / flexible model** (**Koshland, 1959**): the approaching substrate makes the active site change shape until fully bound — the **more accepted** model."
+     ]
+    }
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "E Enzymes — kinetics and factors",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — velocity against substrate concentration",
+     "frames": [
+      "<svg viewBox=\"0 0 380 200\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"40\" y1=\"170\" x2=\"360\" y2=\"170\" stroke=\"#222\" stroke-width=\"1.5\"/><line x1=\"40\" y1=\"170\" x2=\"40\" y2=\"20\" stroke=\"#222\" stroke-width=\"1.5\"/><line x1=\"40\" y1=\"45\" x2=\"360\" y2=\"45\" stroke=\"#1e7d32\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/><line x1=\"40\" y1=\"108\" x2=\"360\" y2=\"108\" stroke=\"#999\" stroke-width=\"1\" stroke-dasharray=\"5 4\"/>\n<path d=\"M40 168 C70 120 100 80 160 62 C220 50 300 47 355 46\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><line x1=\"88\" y1=\"108\" x2=\"88\" y2=\"170\" stroke=\"#d6461e\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/>\n<text x=\"300\" y=\"40\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"11\">Vmax</text><text x=\"300\" y=\"103\" fill=\"#555\" font-size=\"11\">Vmax / 2</text><text x=\"88\" y=\"186\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#d6461e\" font-size=\"11\">Km</text><text x=\"250\" y=\"186\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">substrate concentration [S]</text><text x=\"5\" y=\"18\" fill=\"#222\" font-size=\"10\">velocity V</text>\n<text x=\"150\" y=\"130\" fill=\"#d6461e\" font-size=\"10\">low Km = strong affinity</text><text x=\"150\" y=\"143\" fill=\"#d6461e\" font-size=\"10\">high Km = weak affinity</text></svg>"
+     ]
+    },
+    {
+     "t": "points",
+     "title": "E Enzymes — kinetics and factors",
+     "items": [
+      "Velocity rises with **[S]** and levels off at **Vmax** — a **rectangular hyperbola** (phases A, B, C).",
+      "**Km** = [S] giving **Vmax/2**; then half the enzyme molecules are bound. It is a constant for each enzyme; units moles/litre; usually **10⁻⁵ to 10⁻² M**.",
+      "**Low Km = strong enzyme–substrate affinity**; high Km = weak.",
+      "Rate also rises with **enzyme concentration** (book: proportional to the square root of enzyme concentration).",
+      "**Temperature**: rate rises up to the **optimum**, then falls as the enzyme denatures.",
+      "**pH**: each enzyme works only near its optimum pH.",
+      "Other substances: **activators** (inorganic, raise activity), co-enzymes, **inhibitors** (lower activity)."
+     ]
+    }
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "Metabolism and metabolic pool",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Metabolism and metabolic pool",
+     "items": [
+      "**Catabolism**: complex → simple, releases energy (starch of chapati → glucose → ATP).",
+      "**Anabolism (biosynthesis)**: simple → complex, uses energy (glucose → glycogen; amino acids → protein).",
+      "Reactions are linked, not isolated; cells are “work centres”.",
+      "**Metabolic pool**: the cell’s reservoir of biomolecules that can change into one another (carbohydrate ⇄ fat); glycolysis and the Krebs cycle feed it.",
+      "Balance of catabolism and anabolism keeps **homeostasis**."
+     ]
+    }
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "Secondary metabolites",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Secondary metabolites",
+     "items": [
+      "Made by bacteria, fungi, plants; not needed for growth or reproduction.",
+      "Three groups: **terpenes** (from **mevalonic acid**, mostly C and H), **phenolics** (benzene rings, from sugars), **nitrogen compounds** (alkaloids; may contain S).",
+      "Uses: medicines (infections, cancer, hypertension, inflammation); **morphine** — first alkaloid isolated, from ***Papaver somniferum*** (pain relief, cough suppression); nicotine, cocaine, cannabinol (stimulants); flavours; cabbage **glucosinolates** (N and S; protect against pests); **tannins** in wine and chocolate (astringency); antibiotic action → food preservatives."
+     ]
+    }
+   ],
+   "n": 20
   },
   {
    "t": "step",
@@ -145,35 +731,60 @@
      "t": "table",
      "title": "Key facts",
      "head": [
-      "Topic",
+      "Item",
       "Fact",
       "Remember it as"
      ],
      "rows": [
       [
+       "Carbohydrate formula",
+       "Cx(H₂O)y; monosaccharide (CH₂O)ₙ, n = 3–7",
+       "H : O = 2 : 1"
+      ],
+      [
+       "Blood glucose",
+       "~90 mg / 100 ml",
+       "—"
+      ],
+      [
+       "Non-reducing sugar",
+       "sucrose",
+       "no free –CHO / C=O"
+      ],
+      [
+       "DNA",
+       "3.4 Å per bp, 34 Å per turn, 20 Å wide",
+       "A=T 2 H-bonds, G≡C 3"
+      ],
+      [
+       "RNA shares",
+       "mRNA 3%, rRNA 80–90%, tRNA 70–80 nucleotides",
+       "—"
+      ],
+      [
        "Km",
-       "substrate at ½ Vmax",
-       ""
+       "[S] at Vmax/2; 10⁻⁵–10⁻² M",
+       "low Km = high affinity"
       ],
       [
-       "Holoenzyme",
-       "apoenzyme + cofactor",
-       ""
+       "Optimum pH",
+       "pepsin 2, trypsin 9.5",
+       "—"
       ],
       [
-       "Sucrose",
-       "glucose + fructose",
-       ""
+       "Enzyme temperature",
+       "best 20–35 °C (~37 °C in man); destroyed 60–70 °C; inactive < 4 °C",
+       "—"
       ],
       [
-       "Phospholipid",
-       "lecithin",
-       "membranes"
+       "Sucrase power",
+       "100 000 × own weight",
+       "—"
       ]
      ]
     }
    ],
-   "n": 5
+   "n": 21
   },
   {
    "t": "step",
@@ -191,24 +802,34 @@
      ],
      "rows": [
       [
-       "Name the bond",
-       "between amino acids",
-       "peptide"
+       "Sugar facts",
+       "reducing / non-reducing, hydrolysis products",
+       "carbohydrate tables"
       ],
       [
-       "Enzyme class",
-       "joins with ATP",
-       "ligase"
+       "Lipid class",
+       "lecithin, cerebroside, wax, cholesterol",
+       "lipid table"
       ],
       [
-       "Kinetics",
-       "Km meaning",
-       "half Vmax"
+       "Protein level / class",
+       "silk pleated sheet, haemoglobin quaternary, peptone derived",
+       "protein tables"
+      ],
+      [
+       "Chargaff sums",
+       "C given → A, T, G",
+       "DNA step"
+      ],
+      [
+       "Enzyme class / model / Km",
+       "glucokinase, Koshland, affinity",
+       "enzyme steps"
       ]
      ]
     }
    ],
-   "n": 6
+   "n": 22
   },
   {
    "t": "step",
@@ -225,21 +846,41 @@
      ],
      "rows": [
       [
-       "Storage sugar of animals?",
-       "glycogen."
+       "Double-stranded DNA has 14% cytosine. Find A, T, G.",
+       "G = 14%; A + T = 72% → **A = T = 36%**."
       ],
       [
-       "Bond in proteins?",
-       "peptide bond."
+       "Which sugar is non-reducing: maltose, lactose, sucrose, glucose?",
+       "**Sucrose**."
       ],
       [
-       "Inhibitor at the active site?",
-       "competitive."
+       "Enzyme X has Km = 2 × 10⁻⁵ M, Y has 5 × 10⁻³ M for the same substrate. Which binds more strongly?",
+       "**X** — lower Km = higher affinity."
+      ],
+      [
+       "If Vmax = 80 units, at [S] = Km the velocity is?",
+       "Vmax/2 = **40 units**."
+      ],
+      [
+       "Hydrolysis of one lactose gives?",
+       "**Glucose + galactose**."
+      ],
+      [
+       "Haemoglobin: which protein class and which structure level?",
+       "**Conjugated** protein; **quaternary** structure."
+      ],
+      [
+       "A DNA segment has 50 A–T pairs and 30 G–C pairs. Hydrogen bonds?",
+       "50 × 2 + 30 × 3 = **190**."
+      ],
+      [
+       "Enzyme that moves a phosphate from ATP to glucose belongs to which class?",
+       "**Transferase** (glucokinase)."
       ]
      ]
     }
    ],
-   "n": 7
+   "n": 23
   },
   {
    "t": "step",
@@ -249,16 +890,25 @@
    "blocks": [
     {
      "t": "points",
-     "title": "4 questions — answers in brackets",
+     "title": "13 questions — answers in brackets",
      "items": [
-      "Insect exoskeleton? [chitin]",
-      "Protein part of an enzyme? [apoenzyme]",
-      "Lecithin is? [phospholipid]",
-      "Unsaturated fatty acid has? [C=C]"
+      "Fruit sugar? [fructose]",
+      "Polysaccharide of plant cell wall? [cellulose — β-glucose]",
+      "Animal storage polysaccharide? [glycogen]",
+      "Two saturated fatty acids? [palmitic, stearic]",
+      "Lipid in birth-control pills from yam? [diosgenin]",
+      "Lipids of myelin sheath? [glycolipids / cerebrosides]",
+      "Who suggested the word protein? [Berzelius, 1830]",
+      "Silk has which structure? [pleated sheet]",
+      "Discoverer of rRNA? [Kurland, 1960]",
+      "Clover-leaf model of tRNA? [Holley, 1965]",
+      "Who coined enzyme? [Eduard Buchner]",
+      "Induced-fit model? [Koshland, 1959]",
+      "First alkaloid isolated? [morphine]"
      ]
     }
    ],
-   "n": 8
+   "n": 24
   },
   {
    "t": "step",
@@ -270,13 +920,16 @@
      "t": "imp",
      "title": "Last look",
      "items": [
-      "Bond names.",
-      "Holoenzyme = apo + cofactor.",
-      "Km at ½ Vmax."
+      "Mono (tri–hepta-ose), di (sucrose non-reducing), poly (starch, glycogen, cellulose; homo/hetero).",
+      "Fatty acids saturated/unsaturated; fats, waxes, phospholipids, glycolipids, sterols.",
+      "Proteins: peptide bond, 4 levels, simple/conjugated/derived, amphoteric, isoelectric point.",
+      "DNA: Feulgen, Chargaff, Wilkins, Watson–Crick numbers; RNA types and shares.",
+      "Enzymes: Buchner, apo/holo, co-enzyme/co-factor, properties, 6 classes, lock-key vs induced fit, Km, factors.",
+      "Metabolism, metabolic pool, secondary metabolites."
      ]
     }
    ],
-   "n": 9
+   "n": 25
   },
   {
    "t": "step",
@@ -288,20 +941,37 @@
      "t": "trick",
      "items": [
       [
-       "Bonds",
-       "sugar glycosidic, protein peptide, fat ester, DNA phosphodiester."
+       "Reducing test",
+       "Benedict’s reagent: reducing sugars turn Cu²⁺ into Cu⁺."
+      ],
+      [
+       "Enzyme classes",
+       "O-T-H-L-I-L (Oxido, Trans, Hydro, Lyase, Isomer, Ligase)."
+      ],
+      [
+       "Km",
+       "K-m is “Kind of Match”: small Km = good match."
+      ],
+      [
+       "Glucose links",
+       "α-glucose → starch, glycogen (food); β-glucose → cellulose (wall)."
       ]
      ]
     }
    ],
    "quick": 1,
-   "n": 10
+   "n": 26
   },
   {
    "t": "trap",
    "title": "Traps — where students lose marks",
    "items": [
-    "Competitive vs non-competitive inhibition."
+    "Calling sucrose a reducing sugar.",
+    "Saying cellulose is made of α-glucose.",
+    "Thinking high Km means high affinity.",
+    "Saying all enzymes are proteins — ribozymes are RNA.",
+    "Saying cholesterol occurs in plants.",
+    "Mixing co-enzyme (organic, e.g. NAD) with co-factor (metal ion)."
    ]
   }
  ]
