@@ -2,9 +2,9 @@
  "id": "cb12_gen",
  "lesson": "Inheritance and Variation",
  "title": "Inheritance and Variation",
- "sub": "Mendel's laws, crosses, deviations (incomplete dominance, codominance, multiple alleles, polygenes), linkage, sex determination, disorders",
- "read_min": 20,
- "paper_q": "",
+ "sub": "Mendel and his seven pea traits, genetic terms, monohybrid and dihybrid crosses, the three laws, back and test cross, incomplete dominance, codominance, multiple alleles, pleiotropy, chromosomal theory, chromosome structure and ploidy, X and Y, linkage and crossing over, autosomal and sex-linked inheritance, sex determination, genetic disorders",
+ "read_min": 40,
+ "paper_q": "about 5–7 questions in the paper",
  "blocks": [
   {
    "t": "focus",
@@ -12,15 +12,15 @@
    "items": [
     {
      "stars": 3,
-     "topic": "Monohybrid / dihybrid / test cross ratios, blood groups, X-linked crosses",
+     "topic": "Cross ratios (mono, di, test, incomplete, codominance, lethal), X-linked crosses, probabilities",
      "form": "",
      "keys": [
       "cb_gen_cross"
      ]
     },
     {
-     "stars": 3,
-     "topic": "Terms, linkage, sex determination, chromosomal disorders",
+     "stars": 2,
+     "topic": "Terms, chromosome types, ploidy names, linkage and recombination, sex determination, syndromes",
      "form": "",
      "keys": [
       "cb_gen_facts"
@@ -40,28 +40,40 @@
      "root": "This lesson",
      "kids": [
       {
-       "h": "Genetic terms: gene, allele, homozygous, heterozygous, genotype, phenotype"
+       "h": "3.1 Heredity; Mendel; the seven pea traits; reasons for success"
       },
       {
-       "h": "Mendel's laws: dominance, segregation, independent assortment"
+       "h": "3.2 Genetic terms and symbols; monohybrid and dihybrid crosses"
       },
       {
-       "h": "Monohybrid and dihybrid crosses; back cross and test cross"
+       "h": "3.3 Laws: dominance, segregation, independent assortment"
       },
       {
-       "h": "Deviations: incomplete dominance, codominance, multiple alleles, polygenic inheritance, pleiotropy"
+       "h": "3.4 Back cross and test cross"
       },
       {
-       "h": "Chromosomal theory of inheritance (Sutton and Boveri)"
+       "h": "3.5 Deviations: incomplete dominance, codominance, multiple alleles, pleiotropy"
       },
       {
-       "h": "Linkage and crossing over; chromosome maps"
+       "h": "3.6 Chromosomal theory of inheritance"
       },
       {
-       "h": "Sex determination: XX–XY, XX–XO, ZW–ZZ, haplo-diploidy"
+       "h": "3.7 Chromosomes: ploidy, structure, types, X and Y"
       },
       {
-       "h": "Sex-linked inheritance; genetic disorders"
+       "h": "3.8 Linkage and crossing over; Morgan’s fruit-fly crosses"
+      },
+      {
+       "h": "3.9 Autosomal inheritance: widow’s peak, PKU"
+      },
+      {
+       "h": "3.10 Sex-linked inheritance: colour blindness, haemophilia, holandric genes"
+      },
+      {
+       "h": "3.11 Sex determination: humans, birds, honey bees, Bonellia"
+      },
+      {
+       "h": "3.12 Genetic disorders: thalassemia, Down’s, Turner’s, Klinefelter’s"
       }
      ]
     }
@@ -78,14 +90,17 @@
      "t": "imp",
      "title": "Remember",
      "items": [
-      "**Monohybrid F₂**: phenotype 3 : 1, genotype 1 : 2 : 1.",
-      "**Dihybrid F₂**: 9 : 3 : 3 : 1 — the genes assort independently.",
-      "**Test cross**: cross with the homozygous recessive; 1 : 1 means the parent was heterozygous.",
-      "**Incomplete dominance** (Mirabilis jalapa): red × white → pink; F₂ 1 : 2 : 1.",
-      "**Codominance**: both alleles show — blood group AB.",
-      "**Multiple alleles**: more than two alleles of a gene in the population — Iᴬ, Iᴮ, Iᵒ.",
-      "**Polygenic inheritance**: several genes add up for one trait — skin colour.",
-      "Down syndrome 44 + 21 trisomy (47); Turner 44 + XO (45); Klinefelter 44 + XXY (47)."
+      "**Heredity (inheritance)**: passing genetic information from one generation to the next.",
+      "**Gene**: a segment of DNA responsible for the inheritance and expression of a character. Mendel called it a **factor**.",
+      "**Alleles (allelomorphs)**: alternative forms of one gene, at the same locus on homologous chromosomes.",
+      "**Dominant**: the allele that shows in the heterozygote (in F1). **Recessive**: shows only when both alleles are the same.",
+      "**Phenotype**: the visible form of a trait. **Genotype**: the genetic make-up (TT, Tt, tt).",
+      "**Homozygous (pure)**: identical alleles; breeds true; one kind of gamete. **Heterozygous (hybrid)**: different alleles; two kinds of gametes.",
+      "**Pure line**: a homozygous true-breeding line from one homozygous parent by selfing.",
+      "**Back cross**: F1 × either parent. **Test cross**: F1 × the homozygous **recessive** parent.",
+      "**Linkage**: genes on the same chromosome tend to be inherited together. **Crossing over**: exchange of segments between **non-sister chromatids** of homologous chromosomes.",
+      "**Sex-linked genes**: genes on the non-homologous region of X or Y.",
+      "**Euploidy**: exact multiples of the basic set (n, 2n, 3n…). **Aneuploidy**: one or a few chromosomes added or lost."
      ]
     }
    ],
@@ -93,36 +108,63 @@
   },
   {
    "t": "step",
-   "title": "The checker board",
+   "title": "3.1 Mendel and the garden pea",
    "goal": "understand, then use",
    "min": 3,
    "blocks": [
     {
      "t": "points",
-     "title": "The checker board",
+     "title": "3.1 Mendel and the garden pea",
      "items": [
-      "Phenotype 3 tall : 1 dwarf; genotype 1 TT : 2 Tt : 1 tt.",
-      "For a dihybrid, use a 16-box board: 9 : 3 : 3 : 1."
+      "**Gregor Mendel**, son of a peasant farmer, born in **Moravia, 1822**; used **hybridization**; studied one, two or three characters at a time and used maths and statistics.",
+      "He said traits pass through particulate **“factors”** in the gametes — now called **genes**; they occur in pairs and separate without blending.",
+      "His principles were called the fundamental laws of heredity by **Correns (1900)**.",
+      "Trap: **pod colour green is dominant** but **seed colour yellow is dominant**."
      ]
     },
     {
      "t": "table",
-     "title": "Tt × Tt",
+     "title": "The seven contrasting traits of Pisum sativum",
      "head": [
-      "",
-      "T",
-      "t"
+      "Character",
+      "Dominant",
+      "Recessive"
      ],
      "rows": [
       [
-       "T",
-       "TT (tall)",
-       "Tt (tall)"
+       "Seed shape",
+       "round",
+       "wrinkled"
       ],
       [
-       "t",
-       "Tt (tall)",
-       "tt (dwarf)"
+       "Seed colour",
+       "yellow",
+       "green"
+      ],
+      [
+       "Pod shape",
+       "inflated",
+       "constricted"
+      ],
+      [
+       "Pod colour",
+       "green",
+       "yellow"
+      ],
+      [
+       "Flower colour",
+       "purple",
+       "white"
+      ],
+      [
+       "Flower position",
+       "axial",
+       "terminal"
+      ],
+      [
+       "Plant height",
+       "tall",
+       "dwarf (short)"
       ]
      ]
     }
@@ -131,47 +173,19 @@
   },
   {
    "t": "step",
-   "title": "Blood groups",
+   "title": "3.1 Why Mendel succeeded",
    "goal": "understand, then use",
    "min": 3,
    "blocks": [
     {
      "t": "points",
-     "title": "Blood groups",
+     "title": "3.1 Why Mendel succeeded",
      "items": [
-      "A (IᴬIᵒ) × B (IᴮIᵒ) can give all four groups.",
-      "AB × O gives only A and B."
-     ]
-    },
-    {
-     "t": "table",
-     "title": "ABO",
-     "head": [
-      "Group",
-      "Genotype(s)",
-      "Gametes"
-     ],
-     "rows": [
-      [
-       "A",
-       "IᴬIᴬ or IᴬIᵒ",
-       "Iᴬ (and Iᵒ)"
-      ],
-      [
-       "B",
-       "IᴮIᴮ or IᴮIᵒ",
-       "Iᴮ (and Iᵒ)"
-      ],
-      [
-       "AB",
-       "IᴬIᴮ",
-       "Iᴬ, Iᴮ"
-      ],
-      [
-       "O",
-       "IᵒIᵒ",
-       "Iᵒ"
-      ]
+      "Carefully planned experiments with **large samples**.",
+      "He counted plants of each type and wrote results as **ratios**.",
+      "Pea traits are easy to tell apart (contrasting).",
+      "Each of the seven characters is controlled by a single factor; the factors lie on separate chromosomes.",
+      "He introduced the ideas of **dominance and recessiveness**."
      ]
     }
    ],
@@ -179,22 +193,812 @@
   },
   {
    "t": "step",
-   "title": "Sex determination and sex-linked genes",
+   "title": "3.2 Genetic terms — more",
    "goal": "understand, then use",
    "min": 3,
    "blocks": [
     {
      "t": "points",
-     "title": "Sex determination and sex-linked genes",
+     "title": "3.2 Genetic terms — more",
      "items": [
-      "Humans XX–XY (male heterogametic); grasshopper XX–XO; birds ZW female, ZZ male; honey bee haplo-diploid (drones from unfertilized eggs).",
-      "X-linked recessive (colour blindness, haemophilia): a son gets his X from the mother.",
-      "Carrier mother × normal father → half the sons affected, half the daughters carriers.",
-      "Y-linked (holandric) genes pass from father to all sons."
+      "**Character**: a feature, e.g. stem height. **Trait**: its inherited variant, e.g. tall or dwarf.",
+      "**Monohybrid**: heterozygous for one trait (Tt), from two pure parents differing in one pair.",
+      "**F1**: first filial generation (from the parental cross). **F2**: from selfing F1 (Tt × Tt).",
+      "**Punnett square (checker board)**: a probability table of all gamete combinations.",
+      "**Homologous chromosomes**: identical in shape and genes; they synapse in meiosis.",
+      "**Phenotypic ratio**: by appearance (3 tall : 1 dwarf). **Genotypic ratio**: by genes (1 TT : 2 Tt : 1 tt)."
      ]
     }
    ],
    "n": 5
+  },
+  {
+   "t": "step",
+   "title": "3.2 Monohybrid cross",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "3.2 Monohybrid cross",
+     "items": [
+      "The recessive dwarf, hidden in F1, comes back in F2 unchanged — proof that alleles do not blend.",
+      "Farmers buy new F1 hybrid seed every year because F1 plants, if selfed, **segregate** in F2 and lose uniformity."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Tall (TT) × dwarf (tt)",
+     "head": [
+      "Step",
+      "Result"
+     ],
+     "rows": [
+      [
+       "Gametes",
+       "T and t"
+      ],
+      [
+       "F1",
+       "all Tt — tall"
+      ],
+      [
+       "F1 selfed (Tt × Tt) gametes",
+       "T, t from each parent"
+      ],
+      [
+       "F2 Punnett",
+       "TT, Tt, Tt, tt"
+      ],
+      [
+       "F2 phenotypic ratio",
+       "**3 tall : 1 dwarf**"
+      ],
+      [
+       "F2 genotypic ratio",
+       "**1 TT : 2 Tt : 1 tt**"
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "3.2 Dihybrid cross",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "3.2 Dihybrid cross",
+     "items": [
+      "Parents: round yellow **RRYY** × wrinkled green **rryy** → F1 **RrYy** (round yellow).",
+      "F1 makes **4 kinds** of gametes: RY, Ry, rY, ry (each 1/4) → 16 boxes.",
+      "Phenotypes **9 round yellow : 3 round green : 3 wrinkled yellow : 1 wrinkled green**.",
+      "**9 genotypes** in the ratio 1 : 2 : 1 : 2 : 4 : 2 : 1 : 2 : 1 (RrYy is the commonest, 4/16).",
+      "New combinations (round green, wrinkled yellow) = **recombinants** — 6/16."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "F2 of RrYy × RrYy (rows = female gametes, columns RY, Ry, rY, ry)",
+     "head": [
+      "♀ \\ ♂",
+      "RY",
+      "Ry",
+      "rY",
+      "ry"
+     ],
+     "rows": [
+      [
+       "RY",
+       "RRYY",
+       "RRYy",
+       "RrYY",
+       "RrYy"
+      ],
+      [
+       "Ry",
+       "RRYy",
+       "RRyy",
+       "RrYy",
+       "Rryy"
+      ],
+      [
+       "rY",
+       "RrYY",
+       "RrYy",
+       "rrYY",
+       "rrYy"
+      ],
+      [
+       "ry",
+       "RrYy",
+       "Rryy",
+       "rrYy",
+       "rryy"
+      ]
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "3.3 Mendel’s three laws",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "3.3 Mendel’s three laws",
+     "items": [
+      "Segregation is called the **law of purity of gametes** — a gamete is never “hybrid”.",
+      "Independent assortment holds only for genes on **different chromosomes** (or far apart).",
+      "Law of dominance is **not universal** — see incomplete dominance and codominance."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Laws",
+     "head": [
+      "Law",
+      "Statement in short",
+      "Based on"
+     ],
+     "rows": [
+      [
+       "Dominance",
+       "in a cross of pure contrasting parents, the trait seen in F1 is dominant, the hidden one recessive",
+       "mono- and dihybrid crosses"
+      ],
+      [
+       "Segregation (purity of gametes)",
+       "the hybrid’s two alleles separate into different gametes; each gamete carries only one",
+       "monohybrid cross — recessive returns in F2"
+      ],
+      [
+       "Independent assortment",
+       "alleles of one pair separate independently of another pair",
+       "dihybrid 9 : 3 : 3 : 1"
+      ]
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "3.4 Back cross and test cross",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "3.4 Back cross and test cross",
+     "items": [
+      "**Back cross**: F1 × any parent (TT or tt). **Test cross**: F1 × recessive parent only — so every test cross is a back cross, but not every back cross is a test cross.",
+      "Monohybrid test cross ratio **1 : 1**; dihybrid test cross (RrYy × rryy) **1 : 1 : 1 : 1**.",
+      "Test cross is easy, repeatable, predictable; also used to bring useful recessive traits into hybrids of self-pollinated crops."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Test cross of a purple-flowered pea (genotype unknown) × white (rr)",
+     "head": [
+      "Unknown is",
+      "Offspring",
+      "Ratio"
+     ],
+     "rows": [
+      [
+       "RR (homozygous)",
+       "all purple (Rr)",
+       "all dominant"
+      ],
+      [
+       "Rr (heterozygous)",
+       "purple Rr + white rr",
+       "**1 : 1**"
+      ]
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "3.5 Deviations — the list",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "3.5 Deviations — the list",
+     "items": [
+      "Mendel assumed: one trait, one gene, two alleles; one allele fully dominant; genes on different chromosomes assort independently.",
+      "Post-Mendelian findings = **Neo-Mendelism**.",
+      "One gene, two alleles but **incomplete dominance** or **codominance**.",
+      "One gene, **more than two alleles** = **multiple alleles**.",
+      "One trait, many genes = **polygenic inheritance** (epistasis, additive effect, e.g. human skin colour).",
+      "One gene, many traits = **pleiotropy**.",
+      "**Intragenic** (allelic) interactions: between alleles of one gene — incomplete dominance, codominance, multiple alleles.",
+      "**Intergenic** (non-allelic): between different genes — pleiotropy, polygenes, epistasis, supplementary and complementary genes."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "3.5 Incomplete dominance and codominance",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "3.5 Incomplete dominance and codominance",
+     "items": [
+      "In both, **phenotypic ratio = genotypic ratio = 1 : 2 : 1**.",
+      "Alleles still do not blend: pink F1 still gives pure red and white in F2."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Compare",
+     "head": [
+      "",
+      "Incomplete dominance",
+      "Codominance"
+     ],
+     "rows": [
+      [
+       "Example",
+       "*Mirabilis jalapa* flower colour",
+       "coat colour in cattle"
+      ],
+      [
+       "Cross",
+       "red RR × white rr",
+       "red RR × white WW"
+      ],
+      [
+       "F1",
+       "**pink** Rr (intermediate, a blend-like middle)",
+       "**roan** RW (red and white hairs both seen)"
+      ],
+      [
+       "F2 phenotype",
+       "1 red : 2 pink : 1 white",
+       "1 red : 2 roan : 1 white"
+      ],
+      [
+       "F2 genotype",
+       "1 RR : 2 Rr : 1 rr",
+       "1 RR : 2 RW : 1 WW"
+      ],
+      [
+       "Idea",
+       "both alleles partly expressed",
+       "both alleles fully, equally expressed"
+      ]
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "3.5 Multiple alleles",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "3.5 Multiple alleles",
+     "items": [
+      "More than two alleles of a gene **in a population**, all at the same locus; one individual still carries only **two**.",
+      "They arise by repeated **mutation** of the wild-type gene; wild type is dominant over the mutants.",
+      "Among themselves they may show dominance, codominance or incomplete dominance.",
+      "Human example: **ABO blood groups**. Usual symbols: Iᴬ and Iᴮ are codominant, both dominant over i. Groups: A = IᴬIᴬ or Iᴬi; B = IᴮIᴮ or Iᴮi; AB = IᴬIᴮ; O = ii."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Wing alleles in Drosophila",
+     "head": [
+      "Phenotype",
+      "Allele"
+     ],
+     "rows": [
+      [
+       "Normal (wild type)",
+       "vg⁺"
+      ],
+      [
+       "Nicked",
+       "vgⁿⁱ"
+      ],
+      [
+       "Notched",
+       "vgⁿᵒ"
+      ],
+      [
+       "Strap",
+       "vgˢᵗ"
+      ],
+      [
+       "Vestigial (stumps)",
+       "vg"
+      ]
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "3.5 Pleiotropy — sickle-cell gene",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "3.5 Pleiotropy — sickle-cell gene",
+     "items": [
+      "**Pleiotropy**: one gene controls two or more unrelated traits.",
+      "Normal allele **Hbᴬ** dominant; mutant **Hbˢ**.",
+      "Carrier **HbᴬHbˢ**: mild anaemia; RBCs become sickle (half-moon) only at **low O₂** — **sickle-cell trait**. Detected by examining blood under a microscope.",
+      "Homozygote **HbˢHbˢ**: severe anaemia — **dies** (lethal).",
+      "Carrier × carrier → 1 normal : 2 carriers : 1 anaemic; after the anaemics die, survivors are **2 carriers : 1 normal** — ratio **1 : 2 instead of 3 : 1**."
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "3.6 Chromosomal theory of inheritance",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "3.6 Chromosomal theory of inheritance",
+     "items": [
+      "Mendel published in **1866**; ignored till **1900** — maths in biology was new, people saw continuous variation, and the place of the factors was unknown.",
+      "**1900 rediscovery**: **Hugo de Vries, Correns, von Tschermak** (independently).",
+      "**Sutton and Boveri (1903)** saw that chromosomes behave in meiosis exactly as Mendel’s factors do → chromosomes carry genes.",
+      "Theory: chromosomes are in pairs in somatic cells; homologues pair, segregate and assort independently in meiosis; a gamete gets one of each pair; fertilization restores 2n.",
+      "Homologues segregate in **anaphase I**; genes ride on the chromosomes, so they segregate with them."
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "3.7 Chromosomes — number and ploidy",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "3.7 Chromosomes — number and ploidy",
+     "items": [
+      "Word “chromosome” (colour body) by **W. Waldeyer (1888)**.",
+      "Metaphase size: **0.1–33 µm long, 0.2–2 µm thick**; best seen at **metaphase** (most condensed).",
+      "Made of **DNA, histone and non-histone proteins**; carriers of heredity.",
+      "Number is fixed for a species — useful in **taxonomy and phylogeny**."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Ploidy",
+     "head": [
+      "Name",
+      "Formula",
+      "Kind"
+     ],
+     "rows": [
+      [
+       "Monoploid / haploid",
+       "n (x)",
+       "euploid"
+      ],
+      [
+       "Diploid",
+       "2n",
+       "euploid"
+      ],
+      [
+       "Triploid, tetraploid…",
+       "3n, 4n…",
+       "euploid (polyploidy)"
+      ],
+      [
+       "Nullisomy",
+       "2n − 2",
+       "aneuploid (hypoploidy)"
+      ],
+      [
+       "Monosomy",
+       "2n − 1",
+       "aneuploid (hypoploidy)"
+      ],
+      [
+       "Trisomy",
+       "2n + 1",
+       "aneuploid (hyperploidy)"
+      ],
+      [
+       "Tetrasomy",
+       "2n + 2",
+       "aneuploid (hyperploidy)"
+      ]
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "3.7 Structure and types of chromosomes",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — four shapes by centromere position",
+     "frames": [
+      "<svg viewBox=\"0 0 380 200\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"43\" y=\"30\" width=\"14\" height=\"56\" fill=\"#b7e3ff\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"50\" cy=\"90\" r=\"5\" fill=\"#d6461e\" stroke=\"#d6461e\" stroke-width=\"2\"/><rect x=\"43\" y=\"94\" width=\"14\" height=\"56\" fill=\"#b7e3ff\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"133\" y=\"30\" width=\"14\" height=\"36\" fill=\"#b7e3ff\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"140\" cy=\"70\" r=\"5\" fill=\"#d6461e\" stroke=\"#d6461e\" stroke-width=\"2\"/><rect x=\"133\" y=\"74\" width=\"14\" height=\"76\" fill=\"#b7e3ff\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"223\" y=\"30\" width=\"14\" height=\"14\" fill=\"#b7e3ff\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"230\" cy=\"48\" r=\"5\" fill=\"#d6461e\" stroke=\"#d6461e\" stroke-width=\"2\"/><rect x=\"223\" y=\"52\" width=\"14\" height=\"98\" fill=\"#b7e3ff\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"313\" y=\"34\" width=\"14\" height=\"-4\" fill=\"#b7e3ff\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"320\" cy=\"34\" r=\"5\" fill=\"#d6461e\" stroke=\"#d6461e\" stroke-width=\"2\"/><rect x=\"313\" y=\"38\" width=\"14\" height=\"112\" fill=\"#b7e3ff\" stroke=\"#222\" stroke-width=\"2\"/>\n<text x=\"50\" y=\"172\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">Metacentric</text><text x=\"50\" y=\"188\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">middle · V</text><text x=\"140\" y=\"172\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">Submetacentric</text><text x=\"140\" y=\"188\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">off-centre · L</text>\n<text x=\"230\" y=\"172\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">Acrocentric</text><text x=\"230\" y=\"188\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">near end · J</text><text x=\"320\" y=\"172\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">Telocentric</text><text x=\"320\" y=\"188\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">at end · I</text><text x=\"190\" y=\"16\" text-anchor=\"middle\" fill=\"#d6461e\" font-size=\"11\">red dot = centromere</text></svg>"
+     ]
+    },
+    {
+     "t": "points",
+     "title": "3.7 Structure and types of chromosomes",
+     "items": [
+      "Two **chromatids** joined at the **centromere (primary constriction)**; its disc-like **kinetochore** holds spindle fibres.",
+      "**Secondary constriction I** = **nucleolar organizer**; **secondary constriction II** carries a **satellite (SAT body)** in a few chromosomes.",
+      "Each chromatid has a coiled DNA thread = **chromonema**; ends = **telomeres**.",
+      "Shapes: **metacentric (V)**, **submetacentric (L)**, **acrocentric (J)**, **telocentric (I)**."
+     ]
+    }
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "3.7 X and Y chromosomes",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "3.7 X and Y chromosomes",
+     "items": [
+      "Sex chromosomes = **allosomes**; others = autosomes.",
+      "Both have homologous regions (same genes) and non-homologous regions (different genes).",
+      "**Crossing over between X and Y happens only in the homologous regions.**"
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Compare",
+     "head": [
+      "",
+      "X",
+      "Y"
+     ],
+     "rows": [
+      [
+       "Shape",
+       "straight rod, longer, **metacentric**",
+       "shorter, **acrocentric**"
+      ],
+      [
+       "Chromatin",
+       "more **euchromatin** — active",
+       "more **heterochromatin** — nearly inert"
+      ],
+      [
+       "Non-homologous part",
+       "longer, more genes (X-linked genes)",
+       "shorter (Y-linked genes)"
+      ]
+     ]
+    }
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "3.8 Linkage",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "3.8 Linkage",
+     "items": [
+      "Discovered in plants by **Bateson and Punnett**, in animals by **T. H. Morgan**.",
+      "**Linkage group** = all genes on one chromosome; number of groups = **haploid number** (Drosophila 4, garden pea 7, humans 23, maize 10).",
+      "**Sex linkage**: complete (non-homologous regions — haemophilia, red-green colour blindness, myopia, ichthyosis; Y: hypertrichosis, H-Y antigen gene) and incomplete (homologous X–Y regions — total colour blindness, nephritis, retinitis pigmentosa)."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Kinds of linkage",
+     "head": [
+      "Kind",
+      "Genes are",
+      "Result",
+      "Example"
+     ],
+     "rows": [
+      [
+       "Complete",
+       "very close, no crossing over",
+       "only parental types",
+       "X chromosome of Drosophila males"
+      ],
+      [
+       "Incomplete",
+       "farther apart, crossing over possible",
+       "some new types",
+       "grain colour and shape in *Zea mays*"
+      ]
+     ]
+    }
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "3.8 Crossing over and Morgan’s crosses",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "3.8 Crossing over and Morgan’s crosses",
+     "items": [
+      "Crossing over: exchange between **non-sister chromatids** of homologous chromosomes at **pachytene of prophase I**; word by **Morgan**.",
+      "Steps: synapsis → tetrad formation → crossing over → terminalization.",
+      "Almost universal (not in Drosophila males) — gives **variation** for natural selection.",
+      "Fruit fly chosen: easy to culture, life about **two weeks**, many offspring.",
+      "Rule: **parental types are more** (linkage); **new types are fewer** (crossing over). Farther genes → more recombination.",
+      "Morgan (1866–1945) — **Nobel Prize 1933**."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Morgan’s Drosophila results",
+     "head": [
+      "Genes",
+      "Linkage",
+      "Parental",
+      "Recombinant"
+     ],
+     "rows": [
+      [
+       "y (yellow body) – w (white eye)",
+       "strong — close",
+       "98.7%",
+       "**1.3%**"
+      ],
+      [
+       "w (white eye) – m (miniature wing)",
+       "loose — farther apart",
+       "62.8%",
+       "**37.2%**"
+      ]
+     ]
+    }
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "3.9 Autosomal inheritance",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "3.9 Autosomal inheritance",
+     "items": [
+      "Humans: 23 pairs = **22 pairs of autosomes + 1 pair of sex chromosomes**.",
+      "Autosomal **dominant**: **widow’s peak** (V-shaped hairline; WW or Ww; ww = straight line), **Huntington’s disease**.",
+      "Autosomal **recessive**: **phenylketonuria (PKU)**, cystic fibrosis, sickle-cell anaemia.",
+      "**PKU**: no **phenylalanine hydroxylase** → phenylalanine not changed to **tyrosine** → builds up in blood and CSF → brain damage (mental retardation); excess in urine.",
+      "Autosomal traits come equally in both sexes; recessive ones tend to **skip generations**."
+     ]
+    }
+   ],
+   "n": 20
+  },
+  {
+   "t": "step",
+   "title": "3.10 X-linked inheritance — colour blindness",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — criss-cross inheritance",
+     "frames": [
+      "<svg viewBox=\"0 0 380 210\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"30\" y=\"20\" width=\"120\" height=\"40\" fill=\"#ffd9a8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"90\" y=\"38\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Father</text><text x=\"90\" y=\"53\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">colour blind XᶜY</text>\n<rect x=\"220\" y=\"20\" width=\"130\" height=\"40\" fill=\"#c8f0c0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"285\" y=\"38\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Mother</text><text x=\"285\" y=\"53\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">normal XX</text>\n<line x1=\"90\" y1=\"60\" x2=\"150\" y2=\"95\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"285\" y1=\"60\" x2=\"200\" y2=\"95\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><rect x=\"110\" y=\"95\" width=\"140\" height=\"40\" fill=\"#fff3a8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"180\" y=\"113\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Daughter</text><text x=\"180\" y=\"128\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">carrier XXᶜ (normal)</text>\n<line x1=\"180\" y1=\"135\" x2=\"180\" y2=\"160\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><rect x=\"110\" y=\"160\" width=\"140\" height=\"40\" fill=\"#ffd9a8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"180\" y=\"178\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Grandson (50%)</text><text x=\"180\" y=\"193\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">colour blind XᶜY</text><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs></svg>"
+     ]
+    },
+    {
+     "t": "points",
+     "title": "3.10 X-linked inheritance — colour blindness",
+     "items": [
+      "Symbols here: X = X with the normal (dominant) allele; Xᶜ = X with the colour-blind (recessive) allele.",
+      "Red and green look **grey**; the recessive gene stops formation of the **cones**.",
+      "Male has one X — **hemizygous**; one recessive allele shows. Female needs two → carrier females look normal. So more men are colour blind.",
+      "Colour-blind man × normal woman → **all daughters carriers, all sons normal**.",
+      "Carrier woman × normal man → daughters: 50% normal, 50% carriers; **sons: 50% normal, 50% colour blind**.",
+      "Grandfather → daughter → grandson = **criss-cross inheritance**."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Genotypes",
+     "head": [
+      "Sex",
+      "Normal",
+      "Colour blind",
+      "Carrier"
+     ],
+     "rows": [
+      [
+       "Male",
+       "XY",
+       "XᶜY",
+       "— (never)"
+      ],
+      [
+       "Female",
+       "XX",
+       "XᶜXᶜ",
+       "XXᶜ"
+      ]
+     ]
+    }
+   ],
+   "n": 21
+  },
+  {
+   "t": "step",
+   "title": "3.10 Haemophilia and Y-linked genes",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "3.10 Haemophilia and Y-linked genes",
+     "items": [
+      "**Haemophilia (bleeder’s disease)**: X-linked recessive; lack of clotting **factor VIII or IX**; slow or no clotting.",
+      "Genotypes: male XᴴY normal, XʰY haemophilic; female XᴴXᴴ normal, XᴴXʰ carrier, XʰXʰ haemophilic.",
+      "Same crosses and ratios as colour blindness; also criss-cross.",
+      "“**Royal disease**”: **Queen Victoria** (ruled 1837–1901) was believed to be a carrier; she passed it to 3 of her 9 children.",
+      "**Y-linked (holandric) genes**: father to **son only**; e.g. **hypertrichosis** (hair on the ear pinna)."
+     ]
+    }
+   ],
+   "n": 22
+  },
+  {
+   "t": "step",
+   "title": "3.11 Sex determination",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "3.11 Sex determination",
+     "items": [
+      "**Henking (1891)** saw an “x-body” in half the sperms of the squash bug *Anasa tristis*; later named the **X chromosome**.",
+      "Human female 44 + XX (homogametic); male 44 + XY (heterogametic). Gives a **1 : 1 sex ratio**.",
+      "Bee drones make sperms by **mitosis**; queen (fertile) vs worker (sterile) depends on **royal jelly**.",
+      "Bisexual = hermaphrodite = monoecious; humans are **dioecious**."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Mechanisms",
+     "head": [
+      "Organism",
+      "Type",
+      "Heterogametic sex",
+      "Who decides"
+     ],
+     "rows": [
+      [
+       "Humans",
+       "XX–XY",
+       "male (X or Y sperms, 50 : 50)",
+       "**father’s sperm**"
+      ],
+      [
+       "Birds",
+       "ZW–ZZ",
+       "**female** (Z or W eggs)",
+       "mother’s egg"
+      ],
+      [
+       "Honey bee",
+       "haplo-diploid",
+       "—",
+       "fertilized (2n = 32) → female; unfertilized (n = 16) → **male (drone)** by parthenogenesis"
+      ],
+      [
+       "Bonellia viridis",
+       "environment",
+       "—",
+       "larva on the sea floor → female; larva in a female’s proboscis → male (parasite in her uterus)"
+      ]
+     ]
+    }
+   ],
+   "n": 23
+  },
+  {
+   "t": "step",
+   "title": "3.12 Genetic disorders",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "3.12 Genetic disorders",
+     "items": [
+      "**Mendelian disorders**: gene mutation — thalassemia, sickle-cell anaemia, colour blindness, haemophilia, PKU.",
+      "**Chromosomal disorders**: missing, extra or rearranged chromosomes — Down’s, Turner’s, Klinefelter’s.",
+      "Haemoglobin = 2 α + 2 β chains."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Disorders",
+     "head": [
+      "Disorder",
+      "Cause",
+      "Key features"
+     ],
+     "rows": [
+      [
+       "Thalassemia",
+       "autosomal recessive; deletion or mutation of α genes (HBA1, HBA2 on chr 16) or β gene (HBB on chr 11)",
+       "too few globin chains (quantitative); anaemia, pale yellow skin, dark urine, slow growth; repeated transfusion"
+      ],
+      [
+       "Sickle-cell anaemia",
+       "Hbˢ",
+       "wrong globin (qualitative)"
+      ],
+      [
+       "Down’s syndrome",
+       "**trisomy 21** (47 chromosomes) by non-disjunction; more with mothers over 45; described by **John Langdon Down, 1866**",
+       "mental retardation, flat round face, protruding tongue, slanting eyes with epicanthal folds, single palm crease"
+      ],
+      [
+       "Turner’s syndrome",
+       "**44 + XO** (45)",
+       "female, short, webbed neck, shield chest, poor ovaries and breasts"
+      ],
+      [
+       "Klinefelter’s syndrome",
+       "**44 + XXY** (47)",
+       "tall male, gynaecomastia, small testes, no sperms — sterile"
+      ]
+     ]
+    }
+   ],
+   "n": 24
   },
   {
    "t": "step",
@@ -206,45 +1010,65 @@
      "t": "table",
      "title": "Key facts",
      "head": [
-      "Topic",
-      "Fact",
+      "Cross / fact",
+      "Ratio or value",
       "Remember it as"
      ],
      "rows": [
       [
-       "Monohybrid F₂",
-       "3 : 1 (1 : 2 : 1)",
-       "dominant appears in 3 of 4"
+       "Monohybrid F2",
+       "3 : 1 (genotype 1 : 2 : 1)",
+       "4 boxes"
       ],
       [
-       "Dihybrid F₂",
-       "9 : 3 : 3 : 1",
+       "Dihybrid F2",
+       "9 : 3 : 3 : 1; 9 genotypes",
        "16 boxes"
       ],
       [
-       "Test cross",
-       "1 : 1 → heterozygous",
-       "all dominant → homozygous"
+       "Monohybrid test cross",
+       "1 : 1",
+       "Tt × tt"
       ],
       [
-       "Incomplete dominance",
-       "1 : 2 : 1 in both",
-       "pink in the middle"
+       "Dihybrid test cross",
+       "1 : 1 : 1 : 1",
+       "RrYy × rryy"
       ],
       [
-       "Down",
-       "47, trisomy 21",
-       ""
+       "Incomplete / codominance F2",
+       "1 : 2 : 1 (both ratios)",
+       "pink / roan"
       ],
       [
-       "Turner / Klinefelter",
-       "45 XO / 47 XXY",
-       "Turner female, Klinefelter male"
+       "Lethal (sickle cell) survivors",
+       "2 : 1",
+       "1 : 2 instead of 3 : 1"
+      ],
+      [
+       "Gamete kinds",
+       "2ⁿ",
+       "n = number of heterozygous pairs"
+      ],
+      [
+       "F2 boxes",
+       "4ⁿ",
+       "n = gene pairs"
+      ],
+      [
+       "Linkage groups",
+       "= haploid number",
+       "humans 23"
+      ],
+      [
+       "Down / Turner / Klinefelter",
+       "47 / 45 / 47",
+       "+21 / XO / XXY"
       ]
      ]
     }
    ],
-   "n": 6
+   "n": 25
   },
   {
    "t": "step",
@@ -262,29 +1086,39 @@
      ],
      "rows": [
       [
-       "Ratio / number from a cross",
-       "out of 1600 seeds…",
-       "fraction × total"
+       "F2 ratio",
+       "mono, di, incomplete, codominance, lethal",
+       "formula table"
       ],
       [
-       "Parent genotype from offspring",
-       "test cross results",
-       "1 : 1 → Tt"
+       "Probability",
+       "chance of a colour-blind son, an O child",
+       "draw the Punnett square"
       ],
       [
-       "Blood groups of children",
-       "A × B",
-       "write the gametes"
+       "Test cross reading",
+       "1 : 1 or all dominant",
+       "hetero vs homo"
       ],
       [
-       "X-linked cross",
-       "carrier mother",
-       "sons from mother's X"
+       "Linkage order",
+       "p-q-r-s-t: farthest pair least linked",
+       "distance ↑ recombination ↑"
+      ],
+      [
+       "Syndrome ↔ karyotype",
+       "44 + XXY, 45 XO",
+       "disorder table"
+      ],
+      [
+       "Who said what",
+       "Waldeyer, Sutton–Boveri, Morgan, Henking, Correns",
+       "names in the steps"
       ]
      ]
     }
    ],
-   "n": 7
+   "n": 26
   },
   {
    "t": "step",
@@ -301,21 +1135,49 @@
      ],
      "rows": [
       [
-       "RrYy × RrYy, 1600 seeds — how many round green?",
-       "3/16 × 1600 = 300."
+       "How many kinds of gametes does AaBbCc make?",
+       "2³ = **8**."
       ],
       [
-       "Tall × dwarf gives 1 : 1. Tall parent?",
-       "Tt."
+       "In a dihybrid F2 of 1600 plants, how many are wrinkled green?",
+       "1/16 × 1600 = **100**. Round yellow = 9/16 × 1600 = 900."
       ],
       [
-       "Colour-blind man × normal woman — colour-blind sons?",
-       "None (sons get the mother's X)."
+       "RrYy × rryy — what fraction are wrinkled yellow?",
+       "Test cross 1 : 1 : 1 : 1 → **1/4**."
+      ],
+      [
+       "Pink Mirabilis selfed gives 240 plants. How many pink?",
+       "2/4 × 240 = **120**."
+      ],
+      [
+       "Two sickle-cell carriers have children. Among the surviving children, what fraction are carriers?",
+       "Born 1 : 2 : 1; HbˢHbˢ die → survivors 1 normal : 2 carriers → **2/3**."
+      ],
+      [
+       "A colour-blind man marries a homozygous normal woman. Chance their son is colour blind?",
+       "Sons get the mother’s X → **0%**."
+      ],
+      [
+       "Aarya clots normally but her mother is haemophilic; Ramesh is normal though his father is haemophilic. Their children?",
+       "Aarya is a carrier XᴴXʰ (got Xʰ from mother); Ramesh XᴴY (a son gets Y from father). Daughters all normal (half carriers); **sons 50% haemophilic**."
+      ],
+      [
+       "Mother group A (Iᴬi), father group B (Iᴮi). Possible groups?",
+       "IᴬIᴮ, Iᴬi, Iᴮi, ii → **AB, A, B, O**, each 1/4."
+      ],
+      [
+       "Genes on a chromosome in order p-q-r-s-t. Which pair is least likely to stay together: p-q, r-s, s-t, p-s?",
+       "**p and s** — farthest apart."
+      ],
+      [
+       "A drone honey bee has how many chromosomes, and does it have a father?",
+       "**n = 16**; no father (unfertilized egg)."
       ]
      ]
     }
    ],
-   "n": 8
+   "n": 27
   },
   {
    "t": "step",
@@ -325,17 +1187,22 @@
    "blocks": [
     {
      "t": "points",
-     "title": "5 questions — answers in brackets",
+     "title": "10 questions — answers in brackets",
      "items": [
-      "F₂ genotypic ratio of a monohybrid? [1 : 2 : 1]",
-      "Blood group showing codominance? [AB]",
-      "Chromosomes in Turner syndrome? [45]",
-      "Sex of a bird that is ZW? [female]",
-      "Theory of chromosomes carrying genes? [Sutton and Boveri]"
+      "Who coined “chromosome”? [W. Waldeyer, 1888]",
+      "Chromosomal theory? [Sutton and Boveri, 1903]",
+      "F2 ratio same for phenotype and genotype? [incomplete dominance / codominance]",
+      "Shape of the Y chromosome? [acrocentric]",
+      "Recombination between y and w in Morgan’s cross? [1.3%]",
+      "Hairy ear pinna inheritance? [holandric — Y-linked]",
+      "Heterogametic sex in birds? [female, ZW]",
+      "Karyotype of Turner’s syndrome? [44 + XO]",
+      "Enzyme missing in PKU? [phenylalanine hydroxylase]",
+      "Linkage groups in garden pea? [7]"
      ]
     }
    ],
-   "n": 9
+   "n": 28
   },
   {
    "t": "step",
@@ -347,14 +1214,19 @@
      "t": "imp",
      "title": "Last look",
      "items": [
-      "3 : 1, 1 : 2 : 1, 9 : 3 : 3 : 1, test cross 1 : 1.",
-      "Incomplete dominance ≠ codominance.",
-      "Down 47, Turner 45, Klinefelter 47.",
-      "X-linked: son ← mother's X."
+      "Seven traits; green pod and yellow seed dominant.",
+      "Laws: dominance, segregation (purity of gametes), independent assortment.",
+      "Ratios 3 : 1, 9 : 3 : 3 : 1, 1 : 1, 1 : 1 : 1 : 1, 1 : 2 : 1, 2 : 1.",
+      "Multiple alleles (vg series, ABO), pleiotropy (sickle cell).",
+      "Chromosome shapes V L J I; X metacentric, Y acrocentric.",
+      "Linkage groups = n; recombination grows with distance.",
+      "X-linked: criss-cross; Y-linked: father → son.",
+      "XX–XY, ZW–ZZ, haplo-diploid, Bonellia.",
+      "Down 47 (+21), Turner 45 (XO), Klinefelter 47 (XXY)."
      ]
     }
    ],
-   "n": 10
+   "n": 29
   },
   {
    "t": "step",
@@ -366,26 +1238,37 @@
      "t": "trick",
      "items": [
       [
-       "Dihybrid numbers",
-       "n/16 × 9, 3, 3, 1."
+       "Gametes and boxes",
+       "kinds of gametes = 2ⁿ; Punnett boxes = 4ⁿ; F2 phenotypes (complete dominance) = 2ⁿ; genotypes = 3ⁿ."
       ],
       [
-       "X-linked",
-       "draw X and Y for each parent; sons take the mother's X."
+       "X-linked sons",
+       "a son’s X always comes from the mother — so check only the mother for a son."
+      ],
+      [
+       "Shapes",
+       "Middle → V, off-centre → L, near end → J, at the end → I."
+      ],
+      [
+       "Syndromes",
+       "Turner = Tiny (short, XO); Klinefelter = tall male with an eXtra X."
       ]
      ]
     }
    ],
    "quick": 1,
-   "n": 11
+   "n": 30
   },
   {
    "t": "trap",
    "title": "Traps — where students lose marks",
    "items": [
-    "Giving the genotypic ratio when the phenotypic is asked.",
-    "Calling AB incomplete dominance.",
-    "Saying the father passes colour blindness to his son."
+    "Saying yellow pod is dominant — green pod is dominant.",
+    "Thinking a person can carry three ABO alleles — only two at a time.",
+    "Writing Down’s syndrome as 44 + XY in a karyotype question — it is 45 + XY or 45 + XX (47 total).",
+    "Saying the mother decides the sex of a human child.",
+    "Thinking crossing over happens between sister chromatids.",
+    "Saying codominance F1 is a blend — roan shows both colours fully."
    ]
   }
  ]
