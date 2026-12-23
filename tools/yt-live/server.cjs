@@ -524,8 +524,9 @@ function shortMeta(j, sh, vid) {
     if (title.length > 100) title = `${P.lesName} ${E ? 'question' : 'प्रश्न'}${tail}`.slice(0, 100);
     const tag3 = ['#shorts', P.hash[0], E ? '#PracticeQuestions' : '#सरावप्रश्न'];
     const description = [tag3.join(' '), '', E ? `${P.kw} – ${P.lesName}: ${qs || 'one question'} — solve it in 7 seconds, then the answer and the easy way.` : `${P.kw} – ${P.lesName}: ${qs || 'एक प्रश्न'} — 7 सेकंदात सोडवा, मग उत्तर आणि सोपी पद्धत.`, '',
-      E ? `▶ The full test (${sh.n || 20} questions, solved): https://youtu.be/${vid}` : `▶ पूर्ण टेस्ट (${sh.n || 20} प्रश्न, स्पष्टीकरणासह): https://youtu.be/${vid}`,
-      E ? `📝 Take this test free: ${j.testLink}` : `📝 हीच टेस्ट मोफत: ${j.testLink}`, `💬 WhatsApp: ${j.wa}`, '', P.hash.slice(1).join(' ')].join('\n');
+      // owner 2026-12-23: a blank line around every link, the link alone on its line (easy to tap / copy)
+      E ? `▶ The full test (${sh.n || 20} questions, solved):` : `▶ पूर्ण टेस्ट (${sh.n || 20} प्रश्न, स्पष्टीकरणासह):`, `https://youtu.be/${vid}`, '',
+      E ? '📝 Take this test free:' : '📝 हीच टेस्ट मोफत:', j.testLink, '', '💬 WhatsApp:', j.wa, '', P.hash.slice(1).join(' ')].join('\n');
     const stags = [`${P.kw} shorts`, `${P.lesName} ${E ? 'questions' : 'प्रश्न'}`, String(j.exam).startsWith('tet') ? (E ? 'TET questions' : 'TET प्रश्न') : E ? 'scholarship questions' : 'स्कॉलरशिप प्रश्न', 'shorts', ...P.tags]
       .map(t => String(t).replace(/[,<>"]/g, ' ').replace(/\s+/g, ' ').trim()).filter((t, i, a) => t && t.length <= 60 && a.indexOf(t) === i)
       .reduce((a, t) => (a.reduce((n, x) => n + x.length + (/\s/.test(x) ? 3 : 1), 0) + t.length + 3 < 450 ? [...a, t] : a), []);
