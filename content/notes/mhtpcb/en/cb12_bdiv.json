@@ -2,9 +2,9 @@
  "id": "cb12_bdiv",
  "lesson": "Biodiversity, Conservation and Environmental Issues",
  "title": "Biodiversity, Conservation and Environmental Issues",
- "sub": "levels of biodiversity, loss and its causes, hotspots, conservation (in situ, ex situ), Biological Diversity Act, pollution, global warming, ozone depletion, deforestation",
- "read_min": 20,
- "paper_q": "",
+ "sub": "meaning and levels of biodiversity, latitudinal and altitudinal gradients, species–area relation, importance (Tilman, Ehrlich), current numbers, loss and the evil quartet, IUCN categories, conservation reasons and methods (in situ, ex situ), BD Act 2002, pollution (air, noise, water, solid, e-waste), eutrophication, biomagnification, greenhouse effect, ozone depletion, deforestation and people’s movements, Mission Harit Maharashtra",
+ "read_min": 40,
+ "paper_q": "about 3–5 questions in the paper",
  "blocks": [
   {
    "t": "focus",
@@ -12,7 +12,7 @@
    "items": [
     {
      "stars": 3,
-     "topic": "Loss, conservation, laws, pollution, greenhouse effect, ozone",
+     "topic": "Biodiversity levels and numbers, species–area equation, IUCN categories, conservation, pollutants and devices, BOD, biomagnification, greenhouse gases, ozone, laws and people",
      "form": "",
      "keys": [
       "cb_biodiv"
@@ -32,28 +32,37 @@
      "root": "This lesson",
      "kids": [
       {
-       "h": "Biodiversity: genetic, species, ecosystem"
+       "h": "Meaning of biodiversity (Rosen, Wilson)"
       },
       {
-       "h": "Current scenario and loss; the \"evil quartet\""
+       "h": "15.1 Levels: genetic, species, ecosystem"
       },
       {
-       "h": "Hotspots of India"
+       "h": "15.2 Patterns: latitudinal and altitudinal gradients; species–area relationship"
       },
       {
-       "h": "Conservation: in situ (parks, sanctuaries, biosphere reserves, sacred groves) and ex situ (zoos, seed banks, cryopreservation)"
+       "h": "Importance: productivity–stability (Tilman); rivet popper (Ehrlich)"
       },
       {
-       "h": "Biological Diversity Act 2002; IUCN Red Data Book"
+       "h": "15.3 Current scenario: world and India"
       },
       {
-       "h": "Pollution: air, water (eutrophication, biomagnification), noise"
+       "h": "15.4 Loss: extinctions, evil quartet, IUCN Red List categories, man–animal conflict"
       },
       {
-       "h": "Greenhouse effect and global warming; ozone depletion"
+       "h": "15.5 Conservation: reasons; in situ (hotspots, reserves, sacred groves, Miyawaki); ex situ"
       },
       {
-       "h": "Deforestation; Mission Harit Maharashtra"
+       "h": "15.6 Biological Diversity Act 2002"
+      },
+      {
+       "h": "15.7 Pollution: air (devices, Delhi case, BS norms), noise, water (BOD, eutrophication, biomagnification, thermal), ecosan, solid and e-waste"
+      },
+      {
+       "h": "15.8 Greenhouse effect and global warming  ·  15.9 Ozone depletion"
+      },
+      {
+       "h": "15.10 Deforestation, reforestation, people’s movements  ·  15.11 Mission Harit Maharashtra"
       }
      ]
     }
@@ -70,12 +79,17 @@
      "t": "imp",
      "title": "Remember",
      "items": [
-      "Species are being lost 100 to 1000 times faster than the natural rate.",
-      "**Evil quartet**: habitat loss, over-exploitation, alien species, co-extinction.",
-      "**In situ**: protect in the natural home; **ex situ**: outside it.",
-      "**Biomagnification**: a toxin (DDT) rises up the food chain.",
-      "**Eutrophication**: nutrient-rich water → algal bloom → less oxygen.",
-      "CO₂ is the main greenhouse gas; CFCs destroy ozone; ozone is measured in Dobson units."
+      "**Biodiversity**: the totality of genes, species and ecosystems in a region (IUCN, UNEP, WRI). Word by **Walter Rosen (1982)**, popularised by **Edward Wilson**.",
+      "**Genetic diversity**: variation of genes within a species (intraspecific). **Species diversity**: variety and numbers of species in a region (interspecific). **Ecosystem diversity**: variety of ecosystems in a region.",
+      "**Endangered**: a species whose numbers are falling fast. **Extinct**: totally eliminated (e.g. dinosaurs).",
+      "**Invasive (alien) species**: an introduced species that harms local species.",
+      "**Bioprospecting**: systematic search in nature for useful compounds, genes and organisms.",
+      "**In situ conservation**: protection in the natural home. **Ex situ**: protection away from it.",
+      "**Pollutant**: any substance or energy that harms living things.",
+      "**BOD**: dissolved oxygen (mg/L) needed by microbes to break down organic matter in water.",
+      "**Biomagnification**: rising concentration of a non-degradable pollutant up the food chain.",
+      "**Eutrophication**: nutrient enrichment and ageing of a water body.",
+      "**Deforestation**: changing forest land into non-forest land."
      ]
     }
    ],
@@ -83,30 +97,561 @@
   },
   {
    "t": "step",
-   "title": "Conservation",
+   "title": "Biodiversity — meaning",
    "goal": "understand, then use",
    "min": 3,
    "blocks": [
     {
-     "t": "table",
-     "title": "Ways to conserve",
-     "head": [
-      "Type",
-      "Examples"
-     ],
-     "rows": [
-      [
-       "In situ",
-       "national parks, wildlife sanctuaries, biosphere reserves, sacred groves"
-      ],
-      [
-       "Ex situ",
-       "zoos, botanical gardens, seed banks, cryopreservation at −196 °C"
-      ]
+     "t": "points",
+     "title": "Biodiversity — meaning",
+     "items": [
+      "Variety of life in size, shape, colour, nutrition, habitat, reproduction, life span — arising as organisms adapt to climate, soil, topography and geography.",
+      "Today’s biodiversity is the result of about **3.5 billion years** of evolution, now shaped by humans.",
+      "Levels range from molecular to ecosystem; the three main levels are **genetic, species and ecosystem diversity**."
      ]
     }
    ],
    "n": 3
+  },
+  {
+   "t": "step",
+   "title": "15.1 Levels of biodiversity",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "15.1 Levels of biodiversity",
+     "items": [
+      "Genetic diversity helps survival in changing conditions and is the raw material of evolution; greater diversity = better sustenance."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Three levels",
+     "head": [
+      "Level",
+      "Meaning",
+      "Examples"
+     ],
+     "rows": [
+      [
+       "Genetic (intraspecific)",
+       "variation in genes and alleles within a species; subspecies, races",
+       "India: ~**1000 mango varieties**, **50 000 varieties of rice / wheat**; ***Rauwolfia serpentina*** — **reserpine** content differs across the Himalayas"
+      ],
+      [
+       "Species (interspecific)",
+       "**richness** (number of species) + **evenness** (numbers of each)",
+       "more amphibian species in the **Western Ghats** than the Eastern Ghats; natural tropical forests have far more species than a timber monoculture; India is among **15** species-rich nations"
+      ],
+      [
+       "Ecosystem (ecological)",
+       "variety of ecosystems in a region",
+       "India high (deserts, rain forests, deciduous forests, estuaries, wetlands, grasslands); **Norway low**; Western Ghats high vs Ladakh, Rann of Kutch low"
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "15.2 Latitudinal and altitudinal gradients",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "15.2 Latitudinal and altitudinal gradients",
+     "items": [
+      "Species richness is **highest at low latitudes (tropics)** and falls steadily towards the **poles** (except arid, semi-arid and aquatic habitats).",
+      "Reasons: tropics stable for millions of years, few seasonal changes, no glaciations; plenty of sunlight, warmth and rain; less migration (less gene flow → more speciation); year-round food (more fruit-eaters).",
+      "Amazon rain forest (book): **40 000 plants, 1300 birds, 427 mammals**, 3000 (fish) species.",
+      "**Altitude**: diversity is higher at **lower altitudes**; harsher, more variable climate higher up reduces it."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "15.2 Species–area relationship",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — species–area curve and its log form",
+     "frames": [
+      "<svg viewBox=\"0 0 380 190\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"30\" y1=\"160\" x2=\"180\" y2=\"160\" stroke=\"#222\" stroke-width=\"1.5\"/><line x1=\"30\" y1=\"160\" x2=\"30\" y2=\"30\" stroke=\"#222\" stroke-width=\"1.5\"/><path d=\"M30 158 C50 100 80 70 175 55\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><text x=\"105\" y=\"180\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">area A</text><text x=\"5\" y=\"25\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">S</text><text x=\"70\" y=\"40\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"10\">rectangular hyperbola</text>\n<line x1=\"220\" y1=\"160\" x2=\"370\" y2=\"160\" stroke=\"#222\" stroke-width=\"1.5\"/><line x1=\"220\" y1=\"160\" x2=\"220\" y2=\"30\" stroke=\"#222\" stroke-width=\"1.5\"/><line x1=\"222\" y1=\"140\" x2=\"365\" y2=\"85\" stroke=\"#d6461e\" stroke-width=\"3\"/><line x1=\"222\" y1=\"140\" x2=\"330\" y2=\"40\" stroke=\"#1e7d32\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"295\" y=\"180\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">log A</text><text x=\"226\" y=\"34\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">log S</text>\n<text x=\"270\" y=\"140\" fill=\"#d6461e\" font-size=\"10\">slope Z = 0.1–0.2</text><text x=\"240\" y=\"50\" fill=\"#1e7d32\" font-size=\"10\">continents: steeper</text><text x=\"200\" y=\"12\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">log S = log C + Z log A</text></svg>"
+     ]
+    },
+    {
+     "t": "points",
+     "title": "15.2 Species–area relationship",
+     "items": [
+      "**Alexander von Humboldt**: species richness rises with area, but only up to a limit — a **rectangular hyperbola**.",
+      "On log scales it becomes a straight line: **log S = log C + Z log A** (S = species richness, A = area, C = Y-intercept, Z = slope).",
+      "For small areas **Z = 0.1–0.2**, whatever the region or group.",
+      "For very large areas (whole continents) the line is **steeper** — species rise faster than area."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Why diversity matters",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Why diversity matters",
+     "items": [
+      "A stable community keeps biomass production steady, resists disturbance and invasive species.",
+      "**David Tilman**: more species → less year-to-year variation in biomass = **productivity–stability hypothesis**.",
+      "**Paul Ehrlich (Stanford)** — **rivet popper hypothesis**: the ecosystem is an aeroplane, species are rivets; losing a few seems harmless, but losses add up, and losing **key rivets (key species)** — like those holding the wings — is dangerous at once.",
+      "Species loss affects food chains, webs, energy flow and cycles."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "15.3 Biodiversity today",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "15.3 Biodiversity today",
+     "items": [
+      "About **1.5 million** species documented (IUCN, 2004); estimates up to 20–50 million; **Robert May** — about **7 million** species.",
+      "Known organisms ≈ **1.8 million**; known animals ≈ **1.3 million**, of which invertebrates ≈ 1.26 million (insects the largest group).",
+      "Prokaryotes are missing from such counts (many cannot be cultured; normal taxonomy fails).",
+      "**India**: **2.4%** of world land but **8.1%** of its biodiversity; one of **12 megadiversity** countries; about **45 000 plant species** and nearly double that of animals — only about **22%** of the total if May’s estimate is right.",
+      "Amboli (Maharashtra) gecko re-identified by DNA, glands and scales: ***Hemidactylus varadgirii*** (after herpetologist Dr Varad Giri), not *H. brookii*."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "15.4 Loss of biodiversity",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "15.4 Loss of biodiversity",
+     "items": [
+      "Extinction types: **natural**, **mass**, **anthropogenic** (man-made).",
+      "Natural causes: fires, earthquakes, volcanoes. Human causes: habitat destruction, hunting, settlement, over-exploitation, reclamation of mangroves.",
+      "Six past mass extinctions (e.g. Cretaceous–Tertiary, Permian–Triassic, Ordovician–Silurian); the present is the **7th**, running **100–1000 times faster** than before humans; we may lose about **50%** of diversity.",
+      "Loss lowers plant production, reduces resilience to floods, alters disease cycles."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "15.4 The evil quartet",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "15.4 The evil quartet",
+     "items": [
+      "Alien species often harm because they lack local predators; ships’ **ballast water** can carry them.",
+      "**Man–animal conflict**: leopards in towns, elephants from Karnataka raiding farms in Sindhudurg; remedies — compensation, community training, trained elephants, awareness."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Four main causes",
+     "head": [
+      "Cause",
+      "Examples"
+     ],
+     "rows": [
+      [
+       "Habitat loss and fragmentation (main cause)",
+       "rain-forest cover fell from **14% to 6%**; **Great Indian Bustard (Maldhok)** — last one in Maharashtra lost in **2018**, now in Rajasthan and Gujarat"
+      ],
+      [
+       "Over-exploitation",
+       "**dodo, Steller’s sea cow, passenger pigeon**; falling fish catches"
+      ],
+      [
+       "Alien (invasive) species",
+       "**Parthenium (carrot grass), Lantana, water hyacinth (Eichhornia)**; **Nile perch** in Lake Victoria wiped out ~**200 cichlid** species; **African catfish *Clarias gariepinus*** harms Indian catfish"
+      ],
+      [
+       "Co-extinction",
+       "a host’s extinction kills its unique parasites; co-evolved plant–pollinator pairs"
+      ]
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "15.4 IUCN Red List",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "15.4 IUCN Red List",
+     "items": [
+      "IUCN = International Union for Conservation of Nature and Natural Resources; its **Red Data Book / Red List** records status.",
+      "Five criteria: rate of decline; geographic range; small population; very small or restricted range; quantitative probability of extinction."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Categories",
+     "head": [
+      "Category",
+      "Meaning"
+     ],
+     "rows": [
+      [
+       "Extinct (EX)",
+       "last individual dead / not recorded"
+      ],
+      [
+       "Extinct in the Wild (EW)",
+       "survives only in captivity"
+      ],
+      [
+       "Critically Endangered (CR)",
+       "extremely high risk; very few left (≈ 50)"
+      ],
+      [
+       "Endangered (EN)",
+       "very high risk; fall of **50 to > 70%** in 10 years or 3 generations"
+      ],
+      [
+       "Vulnerable (VU)",
+       "high risk; fall of **30 to > 50%** in 10 years or 3 generations"
+      ],
+      [
+       "Near Threatened (NT)",
+       "close to threatened"
+      ],
+      [
+       "Least Concern (LC)",
+       "widespread and abundant"
+      ],
+      [
+       "Data Deficient (DD)",
+       "not enough data"
+      ],
+      [
+       "Not Evaluated (NE)",
+       "not assessed (most of ~1.9 million described species)"
+      ]
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "15.5 Why conserve",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "15.5 Why conserve",
+     "items": [
+      "**Narrowly utilitarian**: food, clothes, shelter, resins, tannins, perfumes; medicines (biodiversity supplies **25%** of the global medicine market; ~**25 000** species used by tribals); **bioprospecting**.",
+      "**Broadly utilitarian**: free oxygen (the **Amazon** gives about **20%** of the atmosphere’s O₂), pollination, seed dispersal, recreation. Amazon fires of **August 2019** (mostly man-made slash-and-burn) destroyed **906 000 hectares**.",
+      "**Ethical**: every species has an equal right to exist."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "15.5 In situ conservation",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "15.5 In situ conservation",
+     "items": [
+      "Protecting the natural habitat protects the species — the **most appropriate** method (e.g. **Kanha** tiger reserve).",
+      "**34 biodiversity hotspots** worldwide; **India has 4**: **Western Ghats, Indo-Burma, Sundaland, Eastern Himalayas**; protecting hotspots could cut extinctions by ~**30%**.",
+      "India: **14 biosphere reserves, 90 national parks, 448 wildlife sanctuaries**; Maharashtra: **5 national parks, 11 sanctuaries** (book figures).",
+      "Traditional crop varieties kept by farmers — **Pawra tribals** of Satpuda keep coloured-kernel corn.",
+      "**Sacred groves**: Khasi and Jaintia hills (Meghalaya), Western Ghats (Maharashtra, Karnataka), Aravalli (Rajasthan), Bastar, Chanda, Sarguja (MP).",
+      "**Miyawaki method** (Akira Miyawaki, Japan): dense, layered planting of native saplings in enriched soil — forest grows ~**10 times faster**; 3 years of care; used in Chandrapur, Mumbai, Bengaluru."
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "15.5 Ex situ conservation and the BD Act",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "15.5 Ex situ conservation and the BD Act",
+     "items": [
+      "Protection outside the natural home for critically endangered species: **zoos, safari parks, botanical gardens**, captive breeding (e.g. **crocodile bank, Chennai**).",
+      "**Seed banks**; modern tools — tissue culture, IVF, **cryopreservation at −196 °C**; **LaCONES**, Hyderabad.",
+      "**Rahibai Popere** — “seed mother” of Maharashtra (Ahmednagar): seed bank of 54 crops, 116 varieties; BBC 100 Women 2018; **Padma Shri 2020**.",
+      "India is party to the **Convention on Biological Diversity (CBD, 1992, Rio Earth Summit)**.",
+      "**Biological Diversity Act 2002**: covers plants, animals, microbes, their parts, genes and by-products (not value-added products or human genetic material); regulates access and catalogues traditional knowledge.",
+      "Three tiers: **National Biodiversity Authority (NBA)**, **State Biodiversity Boards (SBBs)**, **Biodiversity Management Committees (BMCs)**. NBA permission is needed by foreigners, NRIs and Indians; NBA has civil-court powers; penalty — jail and fine up to **₹10 lakh**."
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "15.7 Air pollution — pollutants",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "15.7 Air pollution — pollutants",
+     "items": [
+      "Environment Protection Act **1986**; Air (Prevention and Control of Pollution) Act **1981**, amended **1987** to include **noise**.",
+      "**Particulate** pollutants: solids and aerosols; 10 µm particles settle, ≤ 1 µm stay suspended; **PM2.5** (≤ 2.5 µm) is the most harmful (CPCB) — reaches deep in lungs. Examples: smoke, smog, pesticides, heavy metals, dust, radioactive particles.",
+      "**Gaseous**: CO₂, CO, SO₂, NO, NO₂. CO₂ — greenhouse gas from fuels and deforestation (a jet crossing the Atlantic uses **35 t O₂** and gives **70 t CO₂**). **CO** — from incomplete burning; vehicles are the biggest source. NO₂ + water → **nitric acid**; harms eyes, lungs, liver, kidneys.",
+      "Lead in petrol poisons the **catalytic converter**, so such vehicles need **unleaded petrol**."
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "15.7 Air-pollution control",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "15.7 Air-pollution control",
+     "items": [
+      "**Delhi case**: 4th most polluted of 41 cities (1990) → Supreme Court orders → all buses on **CNG by 2002** (cheap, clean, adulteration-proof); lower sulphur and aromatics in fuels; **Bharat Stage** norms — BS II (all metros), BS III and BS IV (13 mega cities, April 2010); India went from **BS IV straight to BS VI (2018)**, skipping BS V.",
+      "Fuel targets: sulphur **50 ppm** in petrol and diesel; aromatic hydrocarbons down to **35%**.",
+      "Delhi smog **1–9 November 2016** (cold, still air; crackers, stubble burning, garbage, dust) — schools closed, construction stopped, **Badarpur** power plant shut.",
+      "**Pradhan Mantri Ujjwala Yojana** (1 May 2016): 50 million LPG connections to BPL women — less indoor CO."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Devices",
+     "head": [
+      "Device",
+      "How it works"
+     ],
+     "rows": [
+      [
+       "Electrostatic precipitator",
+       "high voltage ionises air; particles get negative charge and stick to the **positive electrode**; removes ~**99%** particulates (thermal power plants)"
+      ],
+      [
+       "Scrubber",
+       "exhaust passed through a spray of **water or lime** (dry or wet packing) — removes gases like **SO₂**"
+      ],
+      [
+       "Catalytic converter",
+       "reduction then oxidation blocks turn NOx to nitrogen and burn hydrocarbons and CO; needs **unleaded petrol**"
+      ]
+     ]
+    }
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "15.7 Noise pollution",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "15.7 Noise pollution",
+     "items": [
+      "Noise = unwanted high-level sound; counted as an air pollutant (1987 amendment).",
+      "**150 dB or more** (jet or rocket take-off) can rupture ear drums and cause permanent deafness.",
+      "Effects: sleeplessness, faster heartbeat, changed breathing, stress; harms children’s learning.",
+      "Control: sound-absorbing materials, mufflers, no-horn zones near schools and hospitals; Supreme Court ban on loudspeakers at public gatherings **after 10 pm**."
+     ]
+    }
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "15.7 Water pollution",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "15.7 Water pollution",
+     "items": [
+      "Water (Prevention and Control of Pollution) Act **1974**.",
+      "Even **0.1%** impurity can make water unfit; dissolved nitrates, phosphates, toxic metals and organics are hard to remove.",
+      "**Domestic sewage** is biodegradable; measured by **BOD** (mg O₂ per litre) — **high BOD = heavy pollution**; microbes use up dissolved O₂ → fish die.",
+      "Excess nutrients → **algal bloom** (blue-green algae; toxins, coloured water).",
+      "**Water hyacinth (*Eichhornia crassipes*)**, from the Amazon, brought for its flowers — now the **“Terror of Bengal”**.",
+      "**Natural eutrophication** = slow ageing of a lake (thousands of years); human nutrients speed it = **cultural / accelerated eutrophication** → algae, then their decay → O₂ falls → fish and plants die → the lake chokes.",
+      "**Thermal pollution**: hot cooling water from thermal and nuclear power plants kills sensitive organisms."
+     ]
+    }
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "15.7 Biomagnification",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — DDT values from the book figure",
+     "frames": [
+      "<svg viewBox=\"0 0 380 190\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"10\" y=\"150\" width=\"68\" height=\"34\" fill=\"#b7e3ff\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"44\" y=\"163\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"9\">water</text><text x=\"44\" y=\"177\" text-anchor=\"middle\" fill=\"#222\" font-size=\"9\">0.000003 ppm</text><rect x=\"83\" y=\"122\" width=\"68\" height=\"34\" fill=\"#c8f0c0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"117\" y=\"135\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"9\">zooplankton</text><text x=\"117\" y=\"149\" text-anchor=\"middle\" fill=\"#222\" font-size=\"9\">0.04 ppm</text><rect x=\"156\" y=\"94\" width=\"68\" height=\"34\" fill=\"#fff3a8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"190\" y=\"107\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"9\">small fish</text><text x=\"190\" y=\"121\" text-anchor=\"middle\" fill=\"#222\" font-size=\"9\">0.5 ppm</text><rect x=\"229\" y=\"66\" width=\"68\" height=\"34\" fill=\"#ffd9a8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"263\" y=\"79\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"9\">large fish</text><text x=\"263\" y=\"93\" text-anchor=\"middle\" fill=\"#222\" font-size=\"9\">2 ppm</text><rect x=\"302\" y=\"38\" width=\"68\" height=\"34\" fill=\"#ff9a8a\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"336\" y=\"51\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"9\">birds of prey</text><text x=\"336\" y=\"65\" text-anchor=\"middle\" fill=\"#222\" font-size=\"9\">25 ppm</text>\n<text x=\"190\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">DDT builds up along the food chain (biomagnification)</text></svg>"
+     ]
+    },
+    {
+     "t": "points",
+     "title": "15.7 Biomagnification",
+     "items": [
+      "Non-degradable pesticides (**DDT**, **mercury**) are neither broken down nor excreted, so they pile up at each trophic level.",
+      "DDT (book): water **0.000003 ppm** → zooplankton **0.04** → small fish **0.5** → large fish **2** → fish-eating birds **25 ppm**.",
+      "Birds at the top of the chain carry the highest load."
+     ]
+    }
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "15.7 Ecosan, solid waste, e-waste",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "15.7 Ecosan, solid waste, e-waste",
+     "items": [
+      "**Ecosan (ecological sanitation)**: dry composting toilets — no water; excreta become manure in about **8–9 months**; cut fertilizer need (Gujarat, Kerala, Tamil Nadu, Sri Lanka).",
+      "Recycling sewage by **reverse osmosis** (every building at **Tirumala**; Mumbai townships); rain-water harvesting made compulsory for new buildings.",
+      "Solid waste: open burning dumps breed rats and flies; **sanitary landfills** fill fast and may leak chemicals to ground water.",
+      "Wastes: biodegradable, recyclable, non-biodegradable; rag-pickers help separate; first aim — **reduce** waste.",
+      "Maharashtra **plastic ban: 23 June 2018** (Mission Plastic-Free Maharashtra); 2016 rules on hazardous waste include a **thermocol** ban.",
+      "Hospital waste needs colour-coded disposal. **E-waste** from rich countries goes to China, India, Pakistan; manual recycling exposes workers to toxins; Cu, Fe, Si, Ni, Au are recovered."
+     ]
+    }
+   ],
+   "n": 20
+  },
+  {
+   "t": "step",
+   "title": "15.8 Greenhouse effect and global warming",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "15.8 Greenhouse effect and global warming",
+     "items": [
+      "Without the greenhouse effect Earth would average **−18 °C** instead of **15 °C**.",
+      "About ¼ of sunlight is reflected by clouds and gases; about half reaches and heats the surface, which re-emits **infrared**; greenhouse gases absorb it and send much back.",
+      "Greenhouse gases: **CO₂, CH₄, CFCs, N₂O, water vapour**. Sources — fossil fuels, crop burning (CO₂); biogas plants, paddy fields, cattle sheds (**methane**); fire extinguishers, air conditioners (**CFCs**).",
+      "Earth warmed by **0.6 °C** in the last century, mostly in the last three decades → odd climate, melting ice caps and Himalayan snow, coastal flooding.",
+      "**El Nino**: warm Pacific water shifts east towards America (normally near Indonesia–Philippines). **La Nina**: cooling of surface waters off the west coast of South America.",
+      "**Chewang Norphel (Ice Man of India, Ladakh)**: built **13 artificial glaciers** by slowing streams so they freeze.",
+      "Control: less fossil fuel, efficient energy use, less deforestation, more trees, slower population growth."
+     ]
+    }
+   ],
+   "n": 21
+  },
+  {
+   "t": "step",
+   "title": "15.9 Ozone depletion",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "15.9 Ozone depletion",
+     "items": [
+      "Stratospheric ozone forms from O₂ + O under **UV** and breaks down in balance; layer about **12–15 km** up (book); thicker over the poles; thickness in **Dobson units (DU)**.",
+      "Ozone absorbs harmful **UV**; UV breaks bonds in DNA and proteins.",
+      "**CFCs** rise to the stratosphere; UV frees **chlorine atoms**, which destroy ozone and act as **catalysts** (stay and repeat) → thinning, marked over **Antarctica** = **ozone hole**.",
+      "UV shorter than UV-B (**100–280 nm**) is absorbed if ozone is intact; **UV-B (280–322 nm)** damages DNA → mutations, skin ageing, **skin cancer**; in eyes — **snow blindness** (inflamed cornea), cataract.",
+      "**Montreal Protocol (Canada), 1987**: to control ozone-depleting substances."
+     ]
+    }
+   ],
+   "n": 22
+  },
+  {
+   "t": "step",
+   "title": "15.10 Deforestation and people’s action",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "15.10 Deforestation and people’s action",
+     "items": [
+      "About **40%** of tropical and only **1%** of temperate forests lost. India’s forest cover: ~**30%** (early 1900s) → **19.4%** (end of century). **National Forest Policy 1988**: **33% for plains, 67% for hills**.",
+      "Causes: farming for a growing population, timber, firewood, cattle; **slash-and-burn = jhum cultivation** in the north-east.",
+      "Effects: more CO₂, biodiversity loss, disturbed water cycle, **soil erosion**, desertification.",
+      "**Reforestation**: natural or helped by planting with the old diversity in mind. **Saalumarada Thimmakka** (Karnataka) — 385 banyans along 4 km, ~8000 other trees, **Padma Shri 2019**. **Moirangthem Loiya** (Manipur) — 17 years restoring 300-acre **Punshilok** forest (250 plant kinds, 25 bamboos).",
+      "**Bishnoi** movement, **1731**, Jodhpur: **Amrita Devi** and her three daughters and hundreds of Bishnois gave their lives hugging trees; the **Amrita Devi Bishnoi Wildlife Protection Award** honours such courage.",
+      "**Joint Forest Management (JFM)**, 1980s: communities protect forests and share forest produce."
+     ]
+    }
+   ],
+   "n": 23
+  },
+  {
+   "t": "step",
+   "title": "15.11 Mission Harit Maharashtra",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "15.11 Mission Harit Maharashtra",
+     "items": [
+      "**50 crore trees in four years**, launched **2016**, in line with the 33% forest-cover target.",
+      "Helpline **1926 “Hello Forest”**; app **“My Plants”** records number, species, location.",
+      "Plantings: **2.87 crore (2016)**, **5.17 crore (2017)**, **15.17 crore (2018)**; target **33 crore (2019)**, launched at **Anandwan, Warora**.",
+      "**Miyawaki** pilots in Beed, Hingoli, Pune, Jalgaon, Aurangabad."
+     ]
+    }
+   ],
+   "n": 24
   },
   {
    "t": "step",
@@ -118,40 +663,65 @@
      "t": "table",
      "title": "Key facts",
      "head": [
-      "Topic",
-      "Fact",
+      "Item",
+      "Value / rule",
       "Remember it as"
      ],
      "rows": [
       [
-       "Loss rate",
-       "100–1000 × natural",
-       ""
+       "Species–area",
+       "log S = log C + Z log A",
+       "Z 0.1–0.2 small areas"
       ],
       [
-       "Act",
-       "Biological Diversity Act 2002",
-       ""
+       "India’s share",
+       "2.4% land, 8.1% biodiversity",
+       "12 megadiversity nations"
       ],
       [
-       "Ozone",
-       "Dobson unit",
-       "CFCs destroy"
+       "Global species",
+       "~1.5 million recorded; May ~7 million",
+       "India ~22% recorded"
+      ],
+      [
+       "Hotspots",
+       "34 world; 4 in India",
+       "WG, Indo-Burma, Sundaland, E Himalaya"
+      ],
+      [
+       "Protected areas (book)",
+       "14 BR, 90 NP, 448 WLS; Maharashtra 5 NP, 11 WLS",
+       "—"
+      ],
+      [
+       "IUCN decline",
+       "EN 50 to > 70%; VU 30 to > 50% (10 yr / 3 gen)",
+       "CR ~50 left"
       ],
       [
        "DDT",
-       "biomagnification",
-       "thin eggshells"
+       "0.000003 → 0.04 → 0.5 → 2 → 25 ppm",
+       "birds highest"
       ],
       [
-       "Algal bloom",
-       "eutrophication",
-       ""
+       "Earth temperature",
+       "15 °C with, −18 °C without greenhouse effect; +0.6 °C last century",
+       "—"
+      ],
+      [
+       "UV-B",
+       "280–322 nm",
+       "skin cancer, snow blindness"
+      ],
+      [
+       "Forest cover",
+       "policy 33% plains, 67% hills; India 19.4%",
+       "NFP 1988"
       ]
      ]
     }
    ],
-   "n": 4
+   "n": 25
   },
   {
    "t": "step",
@@ -169,24 +739,44 @@
      ],
      "rows": [
       [
-       "In situ or ex situ",
-       "seed bank",
-       "ex situ"
+       "Species–area sums",
+       "S from C, Z, A",
+       "formula table"
       ],
       [
-       "Pollution term",
-       "DDT in birds",
-       "biomagnification"
+       "Level of diversity",
+       "mango varieties, Western Ghats amphibians",
+       "levels table"
       ],
       [
-       "Year / unit / body",
-       "2002, Dobson, IUCN",
-       "learn them"
+       "IUCN category",
+       "from decline %",
+       "Red List table"
+      ],
+      [
+       "Cause ↔ example",
+       "evil quartet",
+       "quartet table"
+      ],
+      [
+       "Pollutant / device / law",
+       "ESP, scrubber, 1974, 1981, 1986",
+       "pollution steps"
+      ],
+      [
+       "Global issues",
+       "greenhouse gases, CFC, Montreal",
+       "last steps"
+      ],
+      [
+       "People and programmes",
+       "Bishnoi, Thimmakka, Norphel, Rahibai, Harit Maharashtra",
+       "conservation steps"
       ]
      ]
     }
    ],
-   "n": 5
+   "n": 26
   },
   {
    "t": "step",
@@ -203,21 +793,41 @@
      ],
      "rows": [
       [
-       "Seed bank is?",
-       "ex situ conservation."
+       "With C = 10 and Z = 0.2, how many species in an area of 10 000 km²?",
+       "log S = log 10 + 0.2 × log 10 000 = 1 + 0.2 × 4 = 1.8 → S = 10¹·⁸ ≈ **63 species**."
       ],
       [
-       "DDT rising in food chain?",
-       "biomagnification."
+       "If area rises 10 times and Z = 0.2, by what factor do species rise?",
+       "10 to the power 0.2 ≈ **1.58 times**."
       ],
       [
-       "Unit of ozone thickness?",
-       "Dobson unit."
+       "How many times is DDT magnified from water to fish-eating birds?",
+       "25 ÷ 0.000003 ≈ **8.3 million times**."
+      ],
+      [
+       "A species fell by 60% in 10 years. IUCN category?",
+       "**Endangered** (50 to > 70%)."
+      ],
+      [
+       "A species survives only in zoos. Category?",
+       "**Extinct in the Wild (EW)**."
+      ],
+      [
+       "Water sample A has BOD 5 mg/L, B 60 mg/L. Which is more polluted?",
+       "**B** (higher BOD)."
+      ],
+      [
+       "Which device removes SO₂ from a chimney?",
+       "**Scrubber** (water or lime spray)."
+      ],
+      [
+       "India: 2.4% of land but what % of biodiversity?",
+       "**8.1%**."
       ]
      ]
     }
    ],
-   "n": 6
+   "n": 27
   },
   {
    "t": "step",
@@ -227,17 +837,26 @@
    "blocks": [
     {
      "t": "points",
-     "title": "5 questions — answers in brackets",
+     "title": "14 questions — answers in brackets",
      "items": [
-      "Red Data Book by? [IUCN]",
-      "Main greenhouse gas? [CO₂]",
-      "Ozone destroyers? [CFCs]",
-      "Hotspots in India? [Western Ghats, Himalaya …]",
-      "Cryopreservation temperature? [−196 °C]"
+      "Who coined biodiversity? [Walter Rosen, 1982]",
+      "Rivet popper hypothesis? [Paul Ehrlich]",
+      "Productivity–stability? [David Tilman]",
+      "Who described the species–area relation? [Alexander von Humboldt]",
+      "Global species estimate by? [Robert May — about 7 million]",
+      "Main cause of biodiversity loss? [habitat loss and fragmentation]",
+      "Fish that wiped out cichlids? [Nile perch]",
+      "India’s four hotspots? [Western Ghats, Indo-Burma, Sundaland, Eastern Himalayas]",
+      "Cryopreservation temperature? [−196 °C]",
+      "BD Act year? [2002]",
+      "Most harmful particulate size? [PM2.5]",
+      "Terror of Bengal? [water hyacinth]",
+      "Ozone treaty? [Montreal Protocol, 1987]",
+      "Ice Man of India? [Chewang Norphel]"
      ]
     }
    ],
-   "n": 7
+   "n": 28
   },
   {
    "t": "step",
@@ -249,14 +868,19 @@
      "t": "imp",
      "title": "Last look",
      "items": [
-      "Evil quartet.",
-      "In situ vs ex situ.",
-      "Biomagnification vs eutrophication.",
-      "CO₂ greenhouse; CFC ozone; Dobson."
+      "Rosen 1982, Wilson; genetic, species, ecosystem diversity.",
+      "Tropics richest; lower altitude richer; log S = log C + Z log A.",
+      "Tilman, Ehrlich; May 7 million; India 2.4% land / 8.1% diversity.",
+      "Evil quartet; 7th extinction; IUCN categories.",
+      "In situ (hotspots, reserves, sacred groves, Miyawaki) vs ex situ (zoos, seed banks, −196 °C).",
+      "BD Act 2002: NBA, SBB, BMC.",
+      "Air: PM2.5, ESP, scrubber, catalytic converter, CNG, BS norms; noise 150 dB, 10 pm rule.",
+      "Water: BOD, algal bloom, eutrophication, DDT 25 ppm, thermal; ecosan; solid and e-waste.",
+      "Greenhouse gases, 0.6 °C, El Nino; ozone, CFC, UV-B, Montreal 1987; deforestation, Bishnoi, JFM, Harit Maharashtra."
      ]
     }
    ],
-   "n": 8
+   "n": 29
   },
   {
    "t": "step",
@@ -268,21 +892,37 @@
      "t": "trick",
      "items": [
       [
-       "Ex situ",
-       "\"outside\" — zoo, seed bank."
+       "Evil quartet",
+       "“HOAC” — Habitat loss, Over-exploitation, Alien species, Co-extinction."
+      ],
+      [
+       "Pollution laws",
+       "Water 1974 → Air 1981 (noise 1987) → Environment 1986 → BD Act 2002."
+      ],
+      [
+       "IUCN steps",
+       "VU 30–50 %, EN 50–70 %, CR very few — the bigger the fall, the worse the label."
+      ],
+      [
+       "Hotspots in India",
+       "“West, Indo-Burma, Sunda, East Himalaya” — WISE."
       ]
      ]
     }
    ],
    "quick": 1,
-   "n": 9
+   "n": 30
   },
   {
    "t": "trap",
    "title": "Traps — where students lose marks",
    "items": [
-    "Calling a national park ex situ.",
-    "Mixing biomagnification and eutrophication."
+    "Saying species richness rises towards the poles.",
+    "Giving Z = 0.6–1.2 for small areas — it is 0.1–0.2 (steeper only for continents).",
+    "Calling zoos in situ conservation.",
+    "Saying low BOD means polluted water — high BOD does.",
+    "Thinking CFC chlorine is used up — it acts as a catalyst and keeps destroying ozone.",
+    "Saying India skipped BS IV — it skipped BS V."
    ]
   }
  ]
