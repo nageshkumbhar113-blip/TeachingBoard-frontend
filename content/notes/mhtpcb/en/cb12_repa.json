@@ -2,9 +2,9 @@
  "id": "cb12_repa",
  "lesson": "Reproduction in Lower and Higher Animals",
  "title": "Reproduction in Lower and Higher Animals",
- "sub": "asexual reproduction, human reproductive systems, gametogenesis, menstrual cycle, fertilization, embryo, pregnancy, birth control, infertility",
- "read_min": 20,
- "paper_q": "",
+ "sub": "gemmules, budding, regeneration; male and female reproductive systems; menstrual cycle; spermatogenesis and oogenesis; sperm and egg; fertilization; cleavage, blastocyst, implantation, gastrulation; pregnancy, placenta, parturition, lactation; reproductive health, birth control, MTP, STDs, infertility and ART",
+ "read_min": 40,
+ "paper_q": "about 5–7 questions in the paper",
  "blocks": [
   {
    "t": "focus",
@@ -12,7 +12,7 @@
    "items": [
     {
      "stars": 3,
-     "topic": "Gametogenesis, hormones of the cycle, fertilization, implantation, contraception, ART",
+     "topic": "Testis and ovary parts, semen glands, menstrual phases and hormones, gametogenesis counts, fertilization steps, cleavage timeline, germ-layer fate, placenta hormones, contraceptives, ART",
      "form": "",
      "keys": [
       "cb_rep_an"
@@ -32,28 +32,49 @@
      "root": "This lesson",
      "kids": [
       {
-       "h": "Asexual reproduction in animals (budding, gemmules, regeneration)"
+       "h": "2.1 Asexual reproduction: gemmules (Spongilla), budding (Hydra), regeneration (Planaria)"
       },
       {
-       "h": "Male reproductive system: testis, ducts, glands"
+       "h": "2.2 Sexual reproduction; breeders; secondary sexual characters"
       },
       {
-       "h": "Female reproductive system: ovary, fallopian tube, uterus"
+       "h": "2.2 A Male system: testis, ducts, accessory glands, semen, penis, scrotum"
       },
       {
-       "h": "Spermatogenesis and oogenesis"
+       "h": "2.2 B Female system: ovary, follicles, oviduct, uterus, vagina, vulva, glands, mammary glands"
       },
       {
-       "h": "Menstrual cycle and its hormones"
+       "h": "2.2 Puberty in males and females"
       },
       {
-       "h": "Fertilization, cleavage, morula, blastocyst, implantation"
+       "h": "2.3 Menstrual cycle: four phases"
       },
       {
-       "h": "Pregnancy, placenta hormones, parturition, lactation"
+       "h": "2.4 Gametogenesis: spermatogenesis, sperm, oogenesis, the egg"
       },
       {
-       "h": "Birth control, STDs, infertility and ART (IVF, ZIFT, GIFT)"
+       "h": "2.5 Fertilization: capacitation, acrosome reaction, cortical reaction, karyogamy"
+      },
+      {
+       "h": "2.6 Cleavage, morula, blastocyst, implantation, gastrulation, germ layers, stem cells"
+      },
+      {
+       "h": "2.7 Pregnancy and the three trimesters"
+      },
+      {
+       "h": "2.8 Placenta and cord blood"
+      },
+      {
+       "h": "2.9 Parturition  ·  2.10 Lactation"
+      },
+      {
+       "h": "2.11 Reproductive health and RCH"
+      },
+      {
+       "h": "2.12 Birth control, MTP, amniocentesis"
+      },
+      {
+       "h": "2.13 STDs  ·  2.14 Infertility and ART"
       }
      ]
     }
@@ -70,13 +91,21 @@
      "t": "imp",
      "title": "Remember",
      "items": [
-      "**Leydig cells** make testosterone; **Sertoli cells** nourish the developing sperms.",
-      "**Seminal vesicles** give an alkaline fluid with fructose — energy for sperms.",
-      "One primary spermatocyte → 4 sperms; one primary oocyte → 1 ovum + polar bodies.",
-      "**LH surge** → ovulation (about day 14); the empty follicle becomes the **corpus luteum** (progesterone).",
-      "Fertilization: ampullary region of the fallopian tube. Morula by the end of day 4; blastocyst about day 5; implantation about day 7.",
-      "**hCG** from the chorion keeps the corpus luteum active — the pregnancy test hormone.",
-      "**Oxytocin**: labour and milk ejection; **prolactin**: milk production; **colostrum**: first milk with antibodies."
+      "**Asexual reproduction**: one parent, no meiosis, no gametes; the offspring are **clones**.",
+      "**Gemmule**: an internal bud of sponges — dormant **archaeocytes** coated by a hard layer secreted by **amoebocytes**.",
+      "**Amphimixis**: sexual reproduction — formation and fusion of gametes.",
+      "**Primary sex organs**: testis and ovary (they make gametes). All other sex organs are **secondary sex organs**.",
+      "**Spermatogenesis**: forming sperms from the germinal epithelium of the testis. **Spermiogenesis**: changing a spermatid into a sperm.",
+      "**Oogenesis**: forming the ovum from the germinal epithelium of the ovary.",
+      "**Ovulation**: release of the secondary oocyte from the Graafian follicle, about day 14.",
+      "**Capacitation**: activation of sperms inside the female tract (5–6 hours).",
+      "**Fertilization (syngamy)**: fusion of a haploid sperm and ovum → diploid zygote, in the **ampulla** of the oviduct.",
+      "**Cleavage**: fast mitotic divisions of the zygote without growth; the cells are **blastomeres**.",
+      "**Implantation**: the blastocyst sinks into the endometrium (day 7 to day 10).",
+      "**Gastrulation**: forming the three germ layers — ectoderm, mesoderm, endoderm.",
+      "**Parturition**: giving birth; the physical events together are **labour**.",
+      "**Contraceptives**: methods that deliberately prevent fertilization.",
+      "**Infertility**: inability to conceive naturally after one year of regular unprotected intercourse."
      ]
     }
    ],
@@ -84,43 +113,47 @@
   },
   {
    "t": "step",
-   "title": "Spermatogenesis and oogenesis",
+   "title": "2.1 Asexual reproduction in animals",
    "goal": "understand, then use",
    "min": 3,
    "blocks": [
     {
+     "t": "points",
+     "title": "2.1 Asexual reproduction in animals",
+     "items": [
+      "Asexual reproduction: no meiosis, no gamete formation, one parent; offspring genetically identical = **clones**.",
+      "Gemmules are formed to overcome **unfavourable** conditions; budding happens in **favourable** conditions.",
+      "Regeneration is seen from bacteria to humans; it uses asexual processes but is **not** the same as reproduction."
+     ]
+    },
+    {
      "t": "table",
-     "title": "Gametogenesis",
+     "title": "Asexual methods",
      "head": [
-      "Step",
-      "Male",
-      "Female"
+      "Method",
+      "How",
+      "Example"
      ],
      "rows": [
       [
-       "Mother cell",
-       "spermatogonium (2n)",
-       "oogonium (2n)"
+       "Gemmule formation",
+       "internal bud of dormant archaeocytes with a resistant coat from amoebocytes; survives bad conditions, hatches when water and temperature are good",
+       "Spongilla (sponges only)"
       ],
       [
-       "After growth",
-       "primary spermatocyte (2n)",
-       "primary oocyte (2n)"
+       "Budding",
+       "a small outgrowth near the basal end grows tentacles and detaches",
+       "Hydra, corals, some colonial ascidians"
       ],
       [
-       "After meiosis I",
-       "2 secondary spermatocytes (n)",
-       "1 secondary oocyte + 1st polar body"
+       "Regeneration",
+       "repair or regrowth of a lost or damaged part",
+       "Hydra, Planaria"
       ],
       [
-       "After meiosis II",
-       "4 spermatids → 4 sperms",
-       "1 ovum + 2nd polar body"
-      ],
-      [
-       "Hormone control",
-       "FSH, LH (ICSH), testosterone",
-       "FSH, LH, estrogen, progesterone"
+       "Fragmentation",
+       "the anterior end pulls the posterior; the body constricts and splits; each piece grows",
+       "Planaria — two clones"
       ]
      ]
     }
@@ -129,39 +162,19 @@
   },
   {
    "t": "step",
-   "title": "The menstrual cycle (28 days)",
+   "title": "2.2 Sexual reproduction — phases and breeders",
    "goal": "understand, then use",
    "min": 3,
    "blocks": [
     {
-     "t": "table",
-     "title": "Phases",
-     "head": [
-      "Phase",
-      "Days",
-      "What happens"
-     ],
-     "rows": [
-      [
-       "Menstrual",
-       "1–5",
-       "endometrium sheds (progesterone falls)"
-      ],
-      [
-       "Follicular (proliferative)",
-       "6–13",
-       "FSH grows the follicle; estrogen rebuilds the endometrium"
-      ],
-      [
-       "Ovulation",
-       "14",
-       "LH surge releases the ovum"
-      ],
-      [
-       "Luteal (secretory)",
-       "15–28",
-       "corpus luteum makes progesterone"
-      ]
+     "t": "points",
+     "title": "2.2 Sexual reproduction — phases and breeders",
+     "items": [
+      "Two phases in life: **juvenile phase** (physical growth from birth; cannot reproduce) and **reproductive maturity phase** (sex organs grow and work).",
+      "Events: **pre-fertilization** (gametogenesis, gamete transfer), **fertilization**, **post-fertilization** (zygote, embryogenesis).",
+      "**Seasonal breeders**: goat, sheep, donkey. **Continuous breeders**: humans, apes (breed all through the year).",
+      "Human sequence: gametogenesis → insemination → internal fertilization → zygote → embryogenesis → gestation → parturition.",
+      "**Secondary sexual characters** (sexual dimorphic characters) — male: beard, moustache, chest hair, muscular body, Adam’s apple (enlarged larynx); female: developed breasts, broader pelvis, high-pitched voice."
      ]
     }
    ],
@@ -169,21 +182,1147 @@
   },
   {
    "t": "step",
-   "title": "Birth control and ART",
+   "title": "2.2 A Testis — position and structure",
    "goal": "understand, then use",
    "min": 3,
    "blocks": [
     {
      "t": "points",
-     "title": "Birth control and ART",
+     "title": "2.2 A Testis — position and structure",
      "items": [
-      "Natural: periodic abstinence; barrier: condom, diaphragm; IUD: Copper-T; hormonal: pills; surgical: vasectomy (vas deferens), tubectomy (fallopian tube).",
-      "IVF: fertilization outside the body; ZIFT: the zygote is put into the fallopian tube.",
-      "Sperm banks keep semen by cryopreservation."
+      "A pair of testes, **mesodermal** in origin, made in the lower abdomen; they descend into the **scrotum** through the **inguinal canal** during foetal life.",
+      "Size: **4–5 cm long, 2–3 cm wide, about 3 cm thick**, oval.",
+      "Coverings: **tunica vaginalis** (outer, incomplete peritoneal — shows its abdominal origin), **tunica albuginea** (collagenous), **tunica vasculosa** (inner, vascular).",
+      "Fibres of the tunica albuginea divide each testis into **200–300 lobules**, each with **1–4** coiled **seminiferous tubules**.",
+      "Tubule lining: cuboidal germinal cells (**spermatogonia**) + large pyramidal **Sertoli (sustentacular) cells** that nourish developing sperms.",
+      "Between the tubules: **Leydig (interstitial) cells** — secrete **testosterone** (androgen).",
+      "Stages seen from outside to lumen: spermatogonium (2n) → primary spermatocyte (2n) → secondary spermatocyte (n) → spermatid (n) → sperm (n).",
+      "Testis hangs by the **spermatic cord**. Testosterone helps the descent and the **gubernaculum** (fibro-muscular band) guides it.",
+      "**Inguinal hernia**: a loop of intestine passes through the inguinal canal into the scrotum."
      ]
     }
    ],
    "n": 5
+  },
+  {
+   "t": "step",
+   "title": "2.2 A Male ducts — the path of a sperm",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "2.2 A Male ducts — the path of a sperm",
+     "items": [
+      "Memory line: **R**ete → **V**asa efferentia → **E**pididymis → **V**as deferens → **E**jaculatory duct → **U**rethra.",
+      "All accessory ducts are **paired except the urethra**."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Male accessory ducts in order",
+     "head": [
+      "Duct",
+      "Key fact"
+     ],
+     "rows": [
+      [
+       "Rete testis",
+       "network of tubules on the posterior surface of the testis"
+      ],
+      [
+       "Vasa efferentia",
+       "12–20 fine tubules; carry sperms from the testis to the epididymis"
+      ],
+      [
+       "Epididymis",
+       "long coiled tube: caput (upper), corpus (middle), cauda (lower); sperms **mature** here"
+      ],
+      [
+       "Vas deferens",
+       "goes up into the abdomen, loops over the ureter"
+      ],
+      [
+       "Ejaculatory duct",
+       "vas deferens + duct of seminal vesicle; passes through the prostate"
+      ],
+      [
+       "Urethra",
+       "common urine + semen passage (urinogenital duct); opens at the urethral meatus"
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "2.2 A Male accessory glands and semen",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "2.2 A Male accessory glands and semen",
+     "items": [
+      "**Semen**: viscous, alkaline, milky; **pH 7.2–7.7**; **2.5–4.0 ml** per ejaculation; about **400 million sperms** (200–400 million).",
+      "Semen contents: nourishment (fructose), neutralizing acidity (calcium ions, bicarbonates), activation (prostaglandins).",
+      "Prostate cancer risk: men over 50 with a high-fat diet."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Glands and their fluid",
+     "head": [
+      "Gland",
+      "Number",
+      "Fluid and its job",
+      "Share of semen"
+     ],
+     "rows": [
+      [
+       "Seminal vesicles",
+       "pair, behind the bladder",
+       "alkaline; **fructose** (energy for movement), **fibrinogen** (clots semen into a bolus), **prostaglandins** (reverse peristalsis in vagina and uterus)",
+       "about **60%**"
+      ],
+      [
+       "Prostate gland",
+       "single, 20–30 lobes, below the bladder, around the urethra",
+       "milky, **slightly acidic**; citric acid, **acid phosphatase** (protects sperms from vaginal acidity), enzymes",
+       "about **30%**"
+      ],
+      [
+       "Cowper’s (bulbourethral)",
+       "pair, pea-sized, beside the urethra",
+       "alkaline, viscous, mucus-like **lubricant**",
+       "small"
+      ]
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "2.2 A External male genitalia",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "2.2 A External male genitalia",
+     "items": [
+      "**Penis**: copulatory organ with 3 bundles of erectile tissue — a pair of **corpora cavernosa** (postero-lateral) + a median **corpus spongiosum**.",
+      "Tip = **glans penis**, covered by the **foreskin (prepuce)**.",
+      "**Scrotum**: pigmented pouch divided into right and left sacs by a septum of **tunica dartos** (smooth muscle).",
+      "**Cremaster and dartos muscles** pull the testes closer or away — keeping them **2–3 °C below body temperature**, needed for spermatogenesis.",
+      "**Cryptorchidism**: testes fail to descend into the scrotum → **sterility**."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "2.2 B Ovary and its follicles",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — layers of a Graafian follicle (antrum holds liquor folliculi)",
+     "frames": [
+      "<svg viewBox=\"0 0 360 230\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><circle cx=\"150\" cy=\"115\" r=\"100\" fill=\"#f3e6ff\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"150\" cy=\"115\" r=\"88\" fill=\"#fff3d6\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"150\" cy=\"115\" r=\"74\" fill=\"#ffffff\" stroke=\"#888\" stroke-width=\"2\"/>\n<circle cx=\"105\" cy=\"115\" r=\"30\" fill=\"#ffd9a8\" stroke=\"#d6461e\" stroke-width=\"2\"/><circle cx=\"105\" cy=\"115\" r=\"22\" fill=\"#ffe9a8\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"105\" cy=\"115\" r=\"8\" fill=\"#ff9a8a\" stroke=\"#222\" stroke-width=\"2\"/>\n<text x=\"160\" y=\"112\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">antrum</text><text x=\"160\" y=\"128\" fill=\"#222\" font-size=\"11\">(fluid)</text>\n<text x=\"262\" y=\"30\" fill=\"#222\" font-size=\"11\">theca externa</text><text x=\"262\" y=\"48\" fill=\"#d6461e\" font-size=\"11\">theca interna</text><text x=\"262\" y=\"62\" fill=\"#d6461e\" font-size=\"11\">(estrogen)</text><text x=\"262\" y=\"82\" fill=\"#222\" font-size=\"11\">membrana</text><text x=\"262\" y=\"96\" fill=\"#222\" font-size=\"11\">granulosa</text>\n<text x=\"262\" y=\"140\" fill=\"#222\" font-size=\"11\">corona radiata +</text><text x=\"262\" y=\"154\" fill=\"#222\" font-size=\"11\">zona pellucida</text><text x=\"262\" y=\"170\" fill=\"#222\" font-size=\"11\">around the</text><text x=\"262\" y=\"184\" fill=\"#222\" font-size=\"11\">secondary oocyte</text><text x=\"20\" y=\"226\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Graafian follicle (own simplified drawing)</text></svg>"
+     ]
+    },
+    {
+     "t": "points",
+     "title": "2.2 B Ovary and its follicles",
+     "items": [
+      "Ovary: primary female sex organ; solid, almond-shaped, **3 × 1.5 × 1 cm**; upper lateral pelvis near the kidneys.",
+      "Held by ligaments: **broad ligament** (largest, peritoneal fold — holds ovary, oviduct and uterus to the dorsal wall); **ovarian ligament** (ovary to uterus).",
+      "Five ovarian hormones: **estrogen, progesterone, relaxin, activin, inhibin**.",
+      "Outer **cortex** (follicles; covered by germinal epithelium) and inner **medulla** (stroma with vessels and nerves).",
+      "Germ cells come from the dorsal **endoderm of the yolk sac**, migrate to the gonadal ridge and become **oogonia**.",
+      "Oogonia form cords = **egg tubes of Pfluger**; their ends are **egg nests** → primordial follicles.",
+      "Primordial follicle: a **primary oocyte (2n)** + one layer of flat follicular cells; the oocyte is **arrested in meiosis I**.",
+      "Ovary fully formed by the end of **12 weeks** of foetal life.",
+      "**Graafian follicle** (outside → in): theca externa (fibrous) → **theca interna (estrogen)** → membrana granulosa → antrum with **liquor folliculi** → corona radiata → zona pellucida → eccentric secondary oocyte.",
+      "**Cumulus oophorus** = the oocyte with its surrounding granulosa cells. **Discus proligerus** and corona radiata cells come from the membrana granulosa."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "2.2 B Follicle numbers — atresia",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "2.2 B Follicle numbers — atresia",
+     "items": [
+      "Large-scale destruction of follicles = **atresia**.",
+      "Primordial → primary (multilayered cuboidal cells) → secondary (theca added; granulosa makes estrogen) → Graafian follicle, moving to the surface; the ovary looks **blistered**.",
+      "In each cycle only one follicle matures; the two ovaries work **alternately**.",
+      "After ovulation the follicle becomes the **corpus luteum** (temporary endocrine gland); without fertilization it becomes the white scar **corpus albicans**."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "How many follicles",
+     "head": [
+      "Time",
+      "Primordial follicles"
+     ],
+     "rows": [
+      [
+       "Foetal ovary",
+       "more than 2 million"
+      ],
+      [
+       "At birth",
+       "about 1 million"
+      ],
+      [
+       "At puberty",
+       "60 000 – 80 000"
+      ],
+      [
+       "Eggs released in life",
+       "about 416"
+      ]
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "2.2 B Oviduct, uterus, vagina",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "2.2 B Oviduct, uterus, vagina",
+     "items": [
+      "Uterine cancer usually starts in the endometrium; tests — **Pap smear**, biopsy, ultrasound; surgical removal of the uterus = **hysterectomy**."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Female tract",
+     "head": [
+      "Part",
+      "Key facts"
+     ],
+     "rows": [
+      [
+       "Oviduct (Fallopian tube)",
+       "10–12 cm, ciliated lining; **infundibulum** (funnel, ostium, fimbriae — one long fimbria joins the ovary), **ampulla** (middle, long — **fertilization site**), **isthmus / cornua** (narrow, opens into uterus)"
+      ],
+      [
+       "Uterus (womb)",
+       "hollow, pear-shaped, **7.5 × 5 × 2.5 cm**; **fundus** (dome — normal **implantation** site), body, **cervix** (2.5 cm; internal os and external os)"
+      ],
+      [
+       "Uterine wall",
+       "**perimetrium** (outer), **myometrium** (thick smooth muscle — labour contractions), **endometrium** (inner; changes in each cycle; glands and vessels nourish the foetus)"
+      ],
+      [
+       "Vagina",
+       "7–9 cm copulatory organ; stratified non-keratinised epithelium with **glycogen**; **no glands**; opening partly covered by the **hymen**; menstrual passage and birth canal"
+      ]
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "2.2 B Vulva, glands, mammary glands",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "2.2 B Vulva, glands, mammary glands",
+     "items": [
+      "Vulva is also called the **pudendum**.",
+      "**Mammary glands**: modified **sweat glands**, in the pectoral region from the **2nd to 6th rib**; each has **15–20 lobes**.",
+      "Milk path: alveoli → mammary tubules → mammary duct → mammary ampulla → lactiferous duct → nipple (surrounded by the **areola**).",
+      "Development at puberty by estrogen and progesterone; **prolactin (LTH)** develops the lactiferous tubules in pregnancy.",
+      "Breast cancer — first sign a painless lump; detected by **mammogram**, ultrasound, MRI, biopsy. Replacing mother’s milk slowly by solid food = **weaning**."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "External parts and homologues",
+     "head": [
+      "Female part",
+      "Fact",
+      "Male homologue"
+     ],
+     "rows": [
+      [
+       "Labia majora",
+       "fleshy folds forming the boundary of the vulva",
+       "scrotum"
+      ],
+      [
+       "Labia minora",
+       "thin inner folds; meet behind as the fourchette, in front form a hood over the clitoris",
+       "—"
+      ],
+      [
+       "Clitoris",
+       "small sensitive projection with corpora cavernosa",
+       "penis"
+      ],
+      [
+       "Bartholin’s (vestibular) glands",
+       "pair; lubricating fluid into the vestibule",
+       "Cowper’s glands"
+      ],
+      [
+       "Vestibule",
+       "median depression holding urethral and vaginal openings",
+       "—"
+      ],
+      [
+       "Mons pubis",
+       "fleshy elevation above the labia majora",
+       "—"
+      ]
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "2.2 Puberty",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "2.2 Puberty",
+     "items": [
+      "Reproductive age of a woman ≈ **32 years** (menarche to menopause); eggs ≈ 32 × 13 = **416**.",
+      "After menopause a woman cannot bear children by the natural method."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Puberty",
+     "head": [
+      "",
+      "Male",
+      "Female"
+     ],
+     "rows": [
+      [
+       "Age",
+       "12–15 years",
+       "menarche at 10–14 years (about 13)"
+      ],
+      [
+       "Hormone",
+       "testosterone",
+       "gonadotropins and ovarian hormones"
+      ],
+      [
+       "Pattern",
+       "stays functional throughout life",
+       "cyclic, until **menopause** (45–55 years)"
+      ]
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "2.3 Menstrual cycle — the four phases",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — the 28-day cycle with hormones and endometrium thickness",
+     "frames": [
+      "<svg viewBox=\"0 0 380 210\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"20\" y=\"40\" width=\"65\" height=\"30\" fill=\"#ff9a8a\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"85\" y=\"40\" width=\"110\" height=\"30\" fill=\"#b7e3ff\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"195\" y=\"40\" width=\"14\" height=\"30\" fill=\"#ffc04d\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"209\" y=\"40\" width=\"151\" height=\"30\" fill=\"#c8f0c0\" stroke=\"#222\" stroke-width=\"2\"/>\n<text x=\"52\" y=\"60\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">menses</text><text x=\"140\" y=\"60\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">proliferative</text><text x=\"284\" y=\"60\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">secretory (luteal)</text>\n<text x=\"20\" y=\"30\" fill=\"#222\" font-size=\"11\">day 1</text><text x=\"78\" y=\"30\" fill=\"#222\" font-size=\"11\">5</text><text x=\"190\" y=\"30\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">14</text><text x=\"345\" y=\"30\" fill=\"#222\" font-size=\"11\">28</text>\n<text x=\"202\" y=\"88\" text-anchor=\"middle\" fill=\"#d6461e\" font-size=\"11\">ovulation</text><text x=\"140\" y=\"108\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">FSH → follicle grows</text><text x=\"140\" y=\"123\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">estrogen rises</text>\n<text x=\"202\" y=\"143\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#d6461e\" font-size=\"11\">LH surge</text><text x=\"284\" y=\"108\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">corpus luteum</text><text x=\"284\" y=\"123\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">progesterone + inhibin</text>\n<path d=\"M20 195 L85 195 C130 190 170 180 209 176 C250 170 330 166 360 168\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"20\" y=\"185\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"11\">endometrium: 1 mm</text><text x=\"150\" y=\"172\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"11\">3–5 mm</text><text x=\"300\" y=\"160\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"11\">8–10 mm</text></svg>"
+     ]
+    },
+    {
+     "t": "points",
+     "title": "2.3 Menstrual cycle — the four phases",
+     "items": [
+      "Found in **primates** (including humans); period about **28 days**; the egg comes alternately from each ovary.",
+      "Menstrual blood does not clot because of **fibrinolysin**; menses is called the “funeral of the unfertilized egg”.",
+      "If an embryo implants, **hCG** keeps the corpus luteum alive; hCG in blood or urine = pregnancy test.",
+      "Hygiene: keep clean, change the napkin every **4–5 hours**, dispose of it properly."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Phases",
+     "head": [
+      "Phase",
+      "Days",
+      "Ovary",
+      "Uterus",
+      "Hormone"
+     ],
+     "rows": [
+      [
+       "Menstrual",
+       "1–5 (3–7)",
+       "primordial → primary and a few secondary follicles (FSH)",
+       "endometrium breaks; 45–100 ml loss; lining ≈ 1 mm",
+       "low progesterone + estrogen → prostaglandins"
+      ],
+      [
+       "Proliferative / follicular",
+       "5–13 (most variable)",
+       "6–12 secondary follicles start; one becomes Graafian, rest show atresia",
+       "endometrium regrows to **3–5 mm**",
+       "GnRH → FSH; estrogen rises"
+      ],
+      [
+       "Ovulatory",
+       "14 (shortest)",
+       "Graafian follicle ruptures; secondary oocyte released",
+       "—",
+       "**LH surge** by **positive feedback**"
+      ],
+      [
+       "Secretory / luteal",
+       "15–28 (longest, 14 days)",
+       "corpus luteum → corpus albicans if no fertilization",
+       "glands coil and secrete; **8–10 mm**",
+       "progesterone, little estrogen, **inhibin** (stops FSH)"
+      ]
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "2.4 Spermatogenesis",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "2.4 Spermatogenesis",
+     "items": [
+      "Starts at puberty: hypothalamus → **GnRH** → pituitary **FSH** → spermatogenesis.",
+      "**Multiplication phase**: primordial germ cells (2n) divide by mitosis → many **spermatogonia** (2n, 46 chromosomes).",
+      "**Growth phase**: some spermatogonia store food and grow → **primary spermatocytes** (2n).",
+      "**Maturation phase**: meiosis I → **2 secondary spermatocytes** (n, 23 chromosomes); meiosis II → **4 spermatids** (n).",
+      "**Spermiogenesis**: non-motile spermatid → motile sperm. Length increases; centrioles become proximal and distal; mitochondria coil spirally; **acrosome from the Golgi complex**.",
+      "During this, spermatids stay joined by cytoplasmic bridges; heads attached to Sertoli cells, tails in the lumen."
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "2.4 The sperm",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — parts of a sperm",
+     "frames": [
+      "<svg viewBox=\"0 0 380 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><path d=\"M30 70 C30 45 95 45 100 70 C95 95 30 95 30 70 Z\" fill=\"#ffe9a8\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M30 70 C30 48 60 44 75 48 C55 52 45 60 44 70 C45 80 55 88 75 92 C60 96 30 92 30 70 Z\" fill=\"#ff9a8a\" stroke=\"#222\" stroke-width=\"2\"/>\n<circle cx=\"108\" cy=\"70\" r=\"4\" fill=\"#555\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"118\" cy=\"70\" r=\"4\" fill=\"#555\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"124\" y=\"62\" width=\"70\" height=\"16\" fill=\"#c8f0c0\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M124 62 L134 78 L144 62 L154 78 L164 62 L174 78 L184 62 L194 78\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"1.5\"/>\n<path d=\"M194 70 C230 55 260 85 300 70 C330 60 350 78 372 70\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\"/>\n<text x=\"20\" y=\"30\" fill=\"#d6461e\" font-size=\"11\">acrosome</text><text x=\"15\" y=\"112\" fill=\"#222\" font-size=\"11\">head: nucleus (n)</text><text x=\"100\" y=\"30\" fill=\"#222\" font-size=\"11\">neck: 2 centrioles</text>\n<text x=\"135\" y=\"100\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"11\">middle piece:</text><text x=\"135\" y=\"114\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"11\">10–14 mitochondrial turns</text><text x=\"285\" y=\"100\" fill=\"#222\" font-size=\"11\">tail</text><text x=\"20\" y=\"145\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Human sperm (simplified own drawing)</text></svg>"
+     ]
+    },
+    {
+     "t": "points",
+     "title": "2.4 The sperm",
+     "items": []
+    },
+    {
+     "t": "table",
+     "title": "Parts of a sperm",
+     "head": [
+      "Part",
+      "Contents",
+      "Job"
+     ],
+     "rows": [
+      [
+       "Head",
+       "haploid nucleus + **acrosome** (from Golgi)",
+       "acrosome enzymes: **hyaluronidase**, zona lysins, corona penetrating enzymes"
+      ],
+      [
+       "Neck",
+       "proximal and distal centrioles",
+       "proximal centriole forms the zygote’s spindle"
+      ],
+      [
+       "Middle piece",
+       "axial filament + **10–14 spiral turns of mitochondria (nebenkern)**",
+       "energy for swimming"
+      ],
+      [
+       "Tail",
+       "axial filament from the distal centriole; main piece (with membrane) + end piece (without)",
+       "movement"
+      ]
+     ]
+    }
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "2.4 Oogenesis",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "2.4 Oogenesis",
+     "items": [
+      "**Multiplication**: primordial germ cells (2n) → millions of **oogonia** (2n) by mitosis — completed **before birth**.",
+      "**Growth**: oogonia → **primary oocytes** (2n); ER, Golgi, mitochondria increase.",
+      "**Meiosis I** is unequal: a large **secondary oocyte (n)** + a small **first polar body (n)**. The first polar body usually does not divide again.",
+      "The secondary oocyte goes on to **metaphase II and stops (arrested)**; it is ovulated in this state.",
+      "**Meiosis II** finishes only when a sperm enters (in the ampulla) → **ovum (n) + second polar body (n)**.",
+      "If no sperm comes, the secondary oocyte is shed with the menstrual flow."
+     ]
+    }
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "2.4 Spermatogenesis vs oogenesis",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "2.4 Spermatogenesis vs oogenesis",
+     "items": []
+    },
+    {
+     "t": "table",
+     "title": "Compare",
+     "head": [
+      "Point",
+      "Spermatogenesis",
+      "Oogenesis"
+     ],
+     "rows": [
+      [
+       "Place",
+       "seminiferous tubules of testis",
+       "ovary"
+      ],
+      [
+       "Starts",
+       "at puberty, goes on for life",
+       "before birth; finishes at fertilization; stops at menopause"
+      ],
+      [
+       "From one mother cell",
+       "4 functional sperms",
+       "1 ovum + polar bodies"
+      ],
+      [
+       "Cytoplasm division",
+       "equal",
+       "unequal"
+      ],
+      [
+       "Arrest",
+       "none",
+       "meiosis I (before birth) and metaphase II (till sperm entry)"
+      ],
+      [
+       "Extra step",
+       "spermiogenesis",
+       "—"
+      ]
+     ]
+    }
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "2.4 The human egg (secondary oocyte)",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "2.4 The human egg (secondary oocyte)",
+     "items": [
+      "Ovulated egg = **secondary oocyte**: **non-cleidoic** (no shell), **microlecithal** (very little yolk), about **0.1 mm (100 µm)**, round, non-motile, haploid.",
+      "Large nucleus = **germinal vesicle**; cytoplasm = **ooplasm**; **no centrioles**.",
+      "Coverings (inside → out): **vitelline membrane** → perivitelline space (holds the first polar body) → **zona pellucida** (non-cellular glycoprotein, secreted by the vitelline membrane) → **corona radiata** (radial cells held by **hyaluronic acid**).",
+      "**Animal pole**: side with the germinal vesicle and polar body; **vegetal pole**: the opposite side."
+     ]
+    }
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "2.5 Fertilization — movement and entry of the sperm",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "2.5 Fertilization — movement and entry of the sperm",
+     "items": [
+      "Internal, in the **ampulla**. Semen clots first, then liquefies and sperms become active.",
+      "About **50%** of sperms are destroyed in the vagina; the rest undergo **capacitation (5–6 hours)**: acrosome membrane thins, calcium ions enter, tails whip fast.",
+      "Help: prostaglandins activate sperms; vestibular secretions; **oxytocin**-driven contractions of uterus and tubes.",
+      "Speed **1.5–3.0 mm/min**; may reach the ampulla in **5 minutes** after capacitation.",
+      "Life: sperm **24–48 hours**; ovum about **24 hours**. Egg reaches the ampulla 12–24 hours after ovulation.",
+      "Of 200–400 million sperms only a **few hundred** reach the ampulla; only **one** fertilizes.",
+      "Hyaluronidase and corona penetrating enzymes loosen the corona radiata.",
+      "**Fertilizin** (receptor proteins **ZP3, ZP2** of the zona pellucida) binds **antifertilizin** of the sperm — species-specific = **compatibility reaction**."
+     ]
+    }
+   ],
+   "n": 20
+  },
+  {
+   "t": "step",
+   "title": "2.5 Fertilization — reactions and fusion",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "2.5 Fertilization — reactions and fusion",
+     "items": [
+      "Significance: oogenesis completes; **diploid number restored**; **centrioles come from the sperm**; variation for evolution; **sex of the child is decided** (by the sperm).",
+      "Deposit of semen in the vagina = **insemination**.",
+      "Legal marriage age (Hindu Marriage Act): boy **21**, girl **18**."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Order of events",
+     "head": [
+      "Step",
+      "What happens"
+     ],
+     "rows": [
+      [
+       "Acrosome reaction",
+       "acrosome bursts at the animal pole, releasing **acrosin / zona lysin** onto the zona pellucida"
+      ],
+      [
+       "Egg reaction",
+       "a **fertilization cone (cone of reception)** forms; weak depolarisation; membranes fuse; sperm nucleus + centrioles enter"
+      ],
+      [
+       "Cortical reaction",
+       "vitelline membrane → **fertilization membrane**; zona receptors deactivated → **blocks polyspermy**"
+      ],
+      [
+       "Activation of ovum",
+       "meiosis II completes; second polar body given out; female pronucleus forms"
+      ],
+      [
+       "Karyogamy",
+       "pronuclear coverings dissolve; chromosomes pair → **synkaryon** = zygote; proximal centriole forms the spindle"
+      ]
+     ]
+    }
+   ],
+   "n": 21
+  },
+  {
+   "t": "step",
+   "title": "2.6 Cleavage, morula and blastocyst",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "2.6 Cleavage, morula and blastocyst",
+     "items": [
+      "Human cleavage: **holoblastic** (whole zygote divides), **radial**, **indeterminate** (fate not fixed).",
+      "No growth between divisions → blastomeres get smaller, metabolism faster, DNA copying rapid, oxygen use high.",
+      "Till morula the **zona pellucida** stays, so size does not change.",
+      "Blastocyst: outer flat **trophoblast** (absorbs food; never forms the embryo proper; forms chorion ectoderm and helps make the placenta) + **inner cell mass (embryoblast)** — forms the embryo.",
+      "Trophoblast cells touching the inner cell mass = **cells of Rauber**. Embryonal end vs abembryonal end.",
+      "Zona pellucida prevents implantation at a wrong site; it ruptures in the uterus."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Timeline after fertilization",
+     "head": [
+      "Time",
+      "Stage"
+     ],
+     "rows": [
+      [
+       "~30 hours",
+       "1st cleavage: meridional → 2 unequal blastomeres"
+      ],
+      [
+       "~30 hours later",
+       "2nd cleavage: meridional, at right angles → 4 cells"
+      ],
+      [
+       "next",
+       "3rd cleavage: horizontal (equatorial) → 8 cells"
+      ],
+      [
+       "end of day 4",
+       "**morula** (16–32 cells, mulberry-like) enters the uterus"
+      ],
+      [
+       "days 4–7",
+       "floats 2–4 days, absorbs glycogen-rich **uterine milk**; becomes the **blastocyst** (0.15 → 0.30 mm)"
+      ],
+      [
+       "day 7 → 10",
+       "implantation in the **fundus**"
+      ]
+     ]
+    }
+   ],
+   "n": 22
+  },
+  {
+   "t": "step",
+   "title": "2.6 Implantation and gastrulation",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "2.6 Implantation and gastrulation",
+     "items": [
+      "Begins **day 7**, complete by **day 10** — the embryo is buried in the endometrium.",
+      "Trophoblast near the embryonal knob divides into **syncytiotrophoblast** (outer, many nuclei, no cell walls, invades with lytic enzymes) and **cytotrophoblast** (inner, cells keep boundaries).",
+      "Gastrulation: cleavage slows; **differentiation** into germ layers + **morphogenetic movements**.",
+      "**Day 8**: hypoblast (primitive endoderm) forms first → **yolk sac**; epiblast (primary ectoderm) → encloses the **amniotic cavity**; = **bilaminar** embryonic disc.",
+      "Amniogenic cells form the **amnion** (protective extra-embryonic membrane).",
+      "**About day 15**: **primitive streak** and primitive groove (posterior → anterior); **mesoderm** spreads between the layers → **trilaminar** disc.",
+      "Primitive groove opens to the yolk sac by the **blastopore** (future **anus**).",
+      "Then **histogenesis** and **organogenesis**."
+     ]
+    }
+   ],
+   "n": 23
+  },
+  {
+   "t": "step",
+   "title": "2.6 Fate of germ layers and stem cells",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "2.6 Fate of germ layers and stem cells",
+     "items": [
+      "**Stem cells**: undifferentiated cells that make more of themselves or other cell types — bone marrow, blood stem cells, umbilical cord cells.",
+      "Possible uses: Parkinson’s, Alzheimer’s, diabetes, leukemia, arthritis."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "What each layer forms",
+     "head": [
+      "Layer",
+      "Forms"
+     ],
+     "rows": [
+      [
+       "Ectoderm",
+       "epidermis, hair, nails; sweat, sebaceous, salivary, mammary, lacrimal glands; cornea, lens, retina, conjunctiva; nasal epithelium; **tooth enamel**; internal and external ear; adrenal **medulla**; pituitary; pineal; **whole nervous system**; **iris and ciliary muscles**"
+      ],
+      [
+       "Mesoderm",
+       "all other **muscles**, connective tissue, **dermis**, adrenal **cortex**, heart, blood and vessels, lymph vessels, **middle ear**, **dentine**, kidneys, gonads, urinary and reproductive ducts, sclera and choroid"
+      ],
+      [
+       "Endoderm",
+       "mid-gut epithelium, gastric and intestinal glands, liver, pancreas, lungs, trachea, bronchi, larynx, tongue, tonsils, thyroid, parathyroid, thymus, urinary bladder, vagina, urethra epithelium, **Eustachian tube**, lining of middle ear"
+      ]
+     ]
+    }
+   ],
+   "n": 24
+  },
+  {
+   "t": "step",
+   "title": "2.7 Pregnancy — three trimesters",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "2.7 Pregnancy — three trimesters",
+     "items": [
+      "Gestation = **266 days** from fertilization = **280 days** (266 + 14) from the last menstrual cycle.",
+      "In the first 2–4 weeks the embryo feeds directly from the endometrium."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Trimesters",
+     "head": [
+      "Trimester",
+      "Weeks",
+      "Main events"
+     ],
+     "rows": [
+      [
+       "First",
+       "0–12",
+       "organogenesis; by 8 weeks = **foetus** (~3 cm); heartbeat from **6th week**; CNS formed; ends at 7–10 cm; **morning sickness**; cycle stops (high progesterone)"
+      ],
+      [
+       "Second",
+       "13–26",
+       "rapid growth to ~30 cm; brain develops; hCG falls, corpus luteum regresses, **placenta makes progesterone**; **ultrasound at 18–20 weeks**; mother feels movements; hair, eyebrows, pinnae"
+      ],
+      [
+       "Third",
+       "27 to birth",
+       "foetus **3–4 kg, ~50 cm**; eyes open; mother has frequent urination, back strain"
+      ]
+     ]
+    }
+   ],
+   "n": 25
+  },
+  {
+   "t": "step",
+   "title": "2.8 Placenta",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "2.8 Placenta",
+     "items": [
+      "Flat **discoidal** organ: the temporary structural and functional link of foetal and maternal blood.",
+      "The only organ made by **two individuals**: foetal part = **chorionic villi**; maternal part = uterine wall → human placenta is **haemochorial**.",
+      "Supplies O₂, food, hormones, **antibodies**; removes CO₂ and wastes.",
+      "**Umbilical cord**: **2 arteries** (blood to the placenta) + **1 vein** (blood back to the foetus).",
+      "Placental hormones: **hCG, HPL, progesterone, estrogen**. **Relaxin** in late pregnancy is from the **ovary**. hCG rises till the end of the first trimester, then falls.",
+      "Made **only in pregnancy**: hCG, HPL, relaxin.",
+      "**Cord blood bank**: India’s first government one at **Kolkata, 2001** (AABB accredited). Cord-blood stem cells can treat leukemia, sickle-cell anaemia, some cancers."
+     ]
+    }
+   ],
+   "n": 26
+  },
+  {
+   "t": "step",
+   "title": "2.9 Parturition and 2.10 Lactation",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "2.9 Parturition and 2.10 Lactation",
+     "items": [
+      "Humans are **viviparous**. Labour pains come with contractions.",
+      "Trigger: the foetus secretes **ACTH** (pituitary) and **corticosteroids** (adrenal) → mother’s pituitary releases **oxytocin** → strong myometrium contractions; estrogen–progesterone ratio rises; oxytocin receptors increase.",
+      "Contractions get stronger by a **stimulatory (positive) reflex**.",
+      "**Lactation**: milk production by **prolactin**.",
+      "**Colostrum**: sticky yellow first milk; proteins, lactose, antibodies (**IgA**); **low fat**; gives the baby passive immunity."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Stages of labour",
+     "head": [
+      "Stage",
+      "Fact",
+      "Time"
+     ],
+     "rows": [
+      [
+       "1 Dilation",
+       "contractions from the top push the head to the cervix; cervix and vagina dilate; ends with rupture of the amnion",
+       "a few hours"
+      ],
+      [
+       "2 Expulsion",
+       "baby passes head first; cord tied and cut near the navel",
+       "20–60 minutes"
+      ],
+      [
+       "3 After-birth",
+       "placenta separates and is expelled",
+       "10–45 minutes after delivery"
+      ]
+     ]
+    }
+   ],
+   "n": 27
+  },
+  {
+   "t": "step",
+   "title": "2.11 Reproductive health",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "2.11 Reproductive health",
+     "items": [
+      "WHO: total well-being in all aspects of reproduction — physical, emotional, behavioural, social.",
+      "India was among the first countries with national programmes, now **RCH (Reproductive and Child Health Care)**.",
+      "Goals: awareness, facilities, support for a healthy society; lower **total infertility rate, infant mortality rate, maternal mortality rate**.",
+      "Ways: sex education in schools, media campaigns, teaching birth control and pre- and post-natal care, breast feeding, ban on **amniocentesis for sex determination**, immunization, awareness of population problems.",
+      "India’s population: ~350 million at independence → 1.2 billion (May 2011) → over 1.35 billion (2020)."
+     ]
+    }
+   ],
+   "n": 28
+  },
+  {
+   "t": "step",
+   "title": "2.12 Temporary birth control",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "2.12 Temporary birth control",
+     "items": [
+      "An ideal contraceptive: easy to get, user-friendly, effective, few side effects.",
+      "IUD drawbacks: spontaneous expulsion, bleeding, infection."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Temporary methods",
+     "head": [
+      "Method",
+      "How it works",
+      "Note"
+     ],
+     "rows": [
+      [
+       "Natural / rhythm / safe period",
+       "avoid a week before and after menses (ovulation ~day 14)",
+       "high failure"
+      ],
+      [
+       "Coitus interruptus",
+       "withdrawal before ejaculation",
+       "pre-ejaculate may have sperms"
+      ],
+      [
+       "Lactational amenorrhea",
+       "no ovulation during intense breast feeding",
+       "high failure"
+      ],
+      [
+       "Spermicides",
+       "foam, tablets, jellies, creams kill sperms in the vagina",
+       "may cause allergy"
+      ],
+      [
+       "Condom (Nirodh)",
+       "rubber sheath stops semen entry",
+       "no side effects; also protects from **STDs and AIDS**"
+      ],
+      [
+       "Diaphragm, cervical cap, vault",
+       "rubber cover over the cervix (female)",
+       "barrier"
+      ],
+      [
+       "Lippes loop (IUD)",
+       "plastic double-S; attracts **macrophages** that eat sperms",
+       "non-medicated"
+      ],
+      [
+       "Copper IUDs: Cu-T, Cu7, Multiload 375",
+       "copper lowers sperm **motility and fertilizing capacity**",
+       "by doctor/nurse"
+      ],
+      [
+       "Hormonal IUDs: LNG-20, Progestasert",
+       "uterus unfit for implantation; cervix hostile to sperms",
+       "longer effect"
+      ],
+      [
+       "Pills",
+       "progesterone + estrogen stop **ovulation**, thicken cervical mucus",
+       "nausea, weight gain"
+      ],
+      [
+       "Saheli",
+       "**non-steroidal**, **once a week**",
+       "National Family Programme"
+      ],
+      [
+       "Implant",
+       "matchstick rod under upper-arm skin; progesterone + estrogen",
+       "**3–4 years**"
+      ]
+     ]
+    }
+   ],
+   "n": 29
+  },
+  {
+   "t": "step",
+   "title": "2.12 Permanent methods, MTP and amniocentesis",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "2.12 Permanent methods, MTP and amniocentesis",
+     "items": [
+      "**Sterilization** (surgical): **vasectomy** (male — part of the **vas deferens** tied and cut); **tubectomy** (female — part of the **fallopian tube** tied and cut).",
+      "**MTP** (induced abortion): safe in the **first trimester**. **MTP Act 1971**; **Amendment Act 2017**.",
+      "Allowed: within **12 weeks**; or **12–20 weeks** with a registered doctor’s opinion of risk to the mother’s life or health, or of serious abnormality in the child. Only the **woman’s consent** is needed.",
+      "**Amniocentesis**: amniotic fluid with foetal cells taken by a needle under ultrasound → centrifuged → **karyotype** checks chromosomes.",
+      "Risks: miscarriage, needle injury, fluid leak, infection. Misuse for sex determination is illegal under the **PC-PNDT Act**."
+     ]
+    }
+   ],
+   "n": 30
+  },
+  {
+   "t": "step",
+   "title": "2.13 Sexually transmitted diseases",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "2.13 Sexually transmitted diseases",
+     "items": [
+      "Prevention: sex education and hygiene, no unknown or multiple partners, condoms."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "STDs (VD / RTI)",
+     "head": [
+      "",
+      "Syphilis",
+      "Gonorrhoea"
+     ],
+     "rows": [
+      [
+       "Cause",
+       "*Treponema pallidum* (bacterium)",
+       "*Neisseria gonorrhoeae* (bacterium)"
+      ],
+      [
+       "Incubation",
+       "3–4 weeks",
+       "male 2–14 days; female 7–21 days"
+      ],
+      [
+       "Sites",
+       "mucous membranes of genital, rectal, oral regions",
+       "urinogenital tract, rectum, throat, eye"
+      ],
+      [
+       "Signs",
+       "painless sore **chancre**, rashes, fever, joint swelling, hair loss; later paralysis, heart and brain damage",
+       "blocked ducts, pus, burning urination, arthritis; female pelvic inflammation, sterility; babies — gonococcal ophthalmia"
+      ],
+      [
+       "Drug",
+       "**penicillin**",
+       "**cefixime**"
+      ]
+     ]
+    }
+   ],
+   "n": 31
+  },
+  {
+   "t": "step",
+   "title": "2.14 Infertility and ART",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "2.14 Infertility and ART",
+     "items": [
+      "Causes — female: **PCOS**, hormonal imbalance, endometriosis; male: low sperm count. Before 1978 the only options were adoption or staying childless.",
+      "Tobacco, alcohol, marijuana, cocaine lower fertility: nicotine blocks sperm production and shrinks testes; alcohol lowers testosterone and sperm count.",
+      "Key difference: **AI → cervix, IUI → uterus**; **ZIFT → zygote, GIFT → gametes**."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Assisted Reproductive Technologies",
+     "head": [
+      "Technique",
+      "What is done"
+     ],
+     "rows": [
+      [
+       "IVF (test-tube baby)",
+       "egg + sperm joined outside the body; zygote or embryo **up to 8 blastomeres** transferred to the fallopian tube"
+      ],
+      [
+       "ZIFT",
+       "IVF zygote placed in the **fallopian tube** — used when tubes are blocked"
+      ],
+      [
+       "GIFT",
+       "ova and sperms (gametes) put directly into the oviduct; fertilization inside; ~**30%** success; for blocked oviduct entrance or upper part"
+      ],
+      [
+       "ICSI",
+       "a **single sperm injected** into the ovum’s cytoplasm in the lab"
+      ],
+      [
+       "AI",
+       "collected sperms put into the **cervix** — low sperm count"
+      ],
+      [
+       "IUI",
+       "sperms put into the **uterine cavity**"
+      ],
+      [
+       "Sperm bank",
+       "donor semen stored by **cryopreservation**"
+      ],
+      [
+       "Surrogacy",
+       "embryo implanted in a **surrogate mother** (not the biological mother)"
+      ],
+      [
+       "Adoption",
+       "legal process; adopter at least **21 years**, no upper limit"
+      ]
+     ]
+    }
+   ],
+   "n": 32
   },
   {
    "t": "step",
@@ -201,39 +1340,69 @@
      ],
      "rows": [
       [
-       "Testosterone",
-       "Leydig cells",
-       "L for Leydig, L for libido"
+       "Semen",
+       "pH 7.2–7.7, 2.5–4 ml, ~400 million",
+       "SV 60% + prostate 30%"
       ],
       [
-       "Fructose",
-       "seminal vesicles",
-       "fuel for sperm"
+       "Testis",
+       "4–5 × 2–3 × 3 cm",
+       "200–300 lobules, 1–4 tubules each"
       ],
       [
-       "Ovulation",
-       "LH surge, day 14",
-       "L for Let go"
+       "Ovary",
+       "3 × 1.5 × 1 cm",
+       "5 hormones"
       ],
       [
-       "Progesterone",
-       "corpus luteum",
-       "pro-gestation"
+       "Uterus",
+       "7.5 × 5 × 2.5 cm",
+       "cervix 2.5 cm"
       ],
       [
-       "Pregnancy test",
-       "hCG",
-       "from the chorion"
+       "Oviduct / vagina",
+       "10–12 cm / 7–9 cm",
+       "ampulla = fertilization"
       ],
       [
-       "Milk",
-       "prolactin makes, oxytocin ejects",
-       "P = produce, O = out"
+       "Follicles",
+       "2 million → 1 million → 60–80 thousand",
+       "atresia"
+      ],
+      [
+       "Eggs in life",
+       "32 × 13 = 416",
+       "13 cycles a year × 32 years"
+      ],
+      [
+       "Endometrium",
+       "1 → 3–5 → 8–10 mm",
+       "menses → proliferative → luteal"
+      ],
+      [
+       "Cleavage",
+       "day 4 morula, day 7 blastocyst, days 7–10 implantation",
+       "day 8 bilaminar, day 15 primitive streak"
+      ],
+      [
+       "Gestation",
+       "266 days (280 from LMP)",
+       "266 + 14"
+      ],
+      [
+       "Cord",
+       "2 arteries + 1 vein",
+       "arteries → placenta"
+      ],
+      [
+       "Labour",
+       "expulsion 20–60 min, after-birth 10–45 min",
+       "oxytocin"
       ]
      ]
     }
    ],
-   "n": 6
+   "n": 33
   },
   {
    "t": "step",
@@ -251,24 +1420,39 @@
      ],
      "rows": [
       [
-       "Which cell / gland makes what",
-       "Leydig, Sertoli, seminal vesicle",
-       "learn the pairs"
+       "Path / order",
+       "sperm duct path, fertilization steps, cleavage timeline",
+       "R-V-E-V-E-U; acrosome → cortical → karyogamy"
       ],
       [
-       "Hormone of a phase",
-       "ovulation, luteal phase",
-       "use the cycle table"
+       "Cell count / ploidy",
+       "n or 2n of spermatid, polar body, oocyte",
+       "before meiosis I = 2n, after = n"
       ],
       [
-       "Counting gametes",
-       "from n primary spermatocytes",
-       "× 4 for sperms, × 1 for ova"
+       "Hormone ↔ event",
+       "LH surge, inhibin, hCG, oxytocin, prolactin",
+       "phase table"
+      ],
+      [
+       "Germ-layer fate",
+       "enamel vs dentine, adrenal cortex vs medulla",
+       "ecto / meso / endo table"
+      ],
+      [
+       "Contraceptive / ART match",
+       "Saheli, Cu-T, ZIFT, GIFT, IUI",
+       "method tables"
+      ],
+      [
+       "Numeric facts",
+       "days, ml, cm, numbers of follicles",
+       "key facts table"
       ]
      ]
     }
    ],
-   "n": 7
+   "n": 34
   },
   {
    "t": "step",
@@ -285,21 +1469,49 @@
      ],
      "rows": [
       [
-       "100 primary spermatocytes give how many sperms?",
-       "400."
+       "From 25 primary spermatocytes and 25 primary oocytes, how many sperms and ova form?",
+       "Sperms = 25 × 4 = **100**; ova = 25 × 1 = **25** (each oocyte also gives polar bodies)."
       ],
       [
-       "100 primary oocytes give how many ova?",
-       "100."
+       "How many secondary spermatocytes give 64 sperms?",
+       "Each secondary spermatocyte → 2 spermatids → 2 sperms. 64 ÷ 2 = **32**."
       ],
       [
-       "Which hormone causes ovulation?",
-       "LH."
+       "Human somatic cells have 46 chromosomes. How many are in a spermatogonium, primary spermatocyte, secondary oocyte and second polar body?",
+       "46, 46, **23**, **23** — meiosis I halves the number."
+      ],
+      [
+       "A woman’s cycle is regular at 28 days; her period started on 1 March. When is ovulation likely?",
+       "Day 14 → **14 March**; LH surge just before it."
+      ],
+      [
+       "A woman starts menstruating at 13 and stops at 45. How many eggs at most?",
+       "(45 − 13) = 32 years × 13 cycles = **416**."
+      ],
+      [
+       "Last menstrual cycle began on day 0. On which day from the LMP is the baby due?",
+       "266 + 14 = **280 days**."
+      ],
+      [
+       "Which part of the sperm gives energy, and which part carries the centriole for the zygote’s spindle?",
+       "Middle piece (mitochondria); neck — **proximal centriole**."
+      ],
+      [
+       "Tooth enamel and dentine — which germ layers?",
+       "Enamel **ectoderm**; dentine **mesoderm**."
+      ],
+      [
+       "Couple: oviduct entrance blocked; eggs and sperms are normal. Which ART uses gametes placed in the oviduct?",
+       "**GIFT** (about 30% success)."
+      ],
+      [
+       "Which reaction stops a second sperm from entering?",
+       "**Cortical reaction** — fertilization membrane forms."
       ]
      ]
     }
    ],
-   "n": 8
+   "n": 35
   },
   {
    "t": "step",
@@ -309,17 +1521,26 @@
    "blocks": [
     {
      "t": "points",
-     "title": "5 questions — answers in brackets",
+     "title": "14 questions — answers in brackets",
      "items": [
-      "Where are sperms stored and matured? [epididymis]",
-      "Hormone in pregnancy test? [hCG]",
-      "First milk? [colostrum]",
-      "Day of ovulation in a 28-day cycle? [14]",
-      "Surgical method for males? [vasectomy]"
+      "Gemmules are found in? [sponges — Spongilla]",
+      "Cells that make testosterone? [Leydig cells]",
+      "Sugar in semen for energy? [fructose]",
+      "Site of sperm maturation? [epididymis]",
+      "Hormone that causes ovulation? [LH surge]",
+      "Scar left by a degenerated corpus luteum? [corpus albicans]",
+      "Egg is arrested at? [metaphase II]",
+      "Receptor proteins of zona pellucida? [ZP3, ZP2]",
+      "Number of cells in a morula? [16–32]",
+      "Normal implantation site? [fundus]",
+      "Blastopore becomes? [anus]",
+      "Weekly non-steroidal pill? [Saheli]",
+      "Drug for gonorrhoea? [cefixime]",
+      "Sperms placed into the uterus? [IUI]"
      ]
     }
    ],
-   "n": 9
+   "n": 36
   },
   {
    "t": "step",
@@ -331,14 +1552,19 @@
      "t": "imp",
      "title": "Last look",
      "items": [
-      "Leydig → testosterone; Sertoli → nourish.",
-      "Spermatocyte → 4 sperms; oocyte → 1 ovum.",
-      "LH surge → ovulation → corpus luteum → progesterone.",
-      "Fertilization in ampulla; blastocyst day 5; implantation day 7."
+      "Testis: 3 tunicae, Sertoli nourish, Leydig testosterone, 2–3 °C cooler.",
+      "Ducts R-V-E-V-E-U; SV 60% fructose, prostate 30% acid phosphatase.",
+      "Ovary 5 hormones; Graafian layers; 2 million → 416 eggs.",
+      "Cycle: menses 1–5, proliferative 5–13, LH day 14, luteal 15–28.",
+      "Sperm 1 → 4, oocyte 1 → 1 + polar bodies; arrest at metaphase II.",
+      "Capacitation → acrosome → cortical → karyogamy in the ampulla.",
+      "Morula day 4, blastocyst day 7, implantation 7–10, primitive streak day 15.",
+      "Placenta haemochorial; cord 2A + 1V; oxytocin labour; prolactin milk.",
+      "Contraceptives, MTP 12/20 weeks, syphilis penicillin, gonorrhoea cefixime, ART table."
      ]
     }
    ],
-   "n": 10
+   "n": 37
   },
   {
    "t": "step",
@@ -350,26 +1576,42 @@
      "t": "trick",
      "items": [
       [
-       "Counting",
-       "sperms = 4 × primary spermatocytes; ova = primary oocytes."
+       "Ploidy rule",
+       "everything up to the primary spermatocyte / oocyte = 2n; after meiosis I = n."
       ],
       [
-       "Milk pair",
-       "prolactin makes, oxytocin ejects."
+       "Longest / shortest phase",
+       "luteal (14 days) longest; ovulatory shortest; proliferative most variable."
+      ],
+      [
+       "Homologues",
+       "labia majora = scrotum; clitoris = penis; Bartholin = Cowper."
+      ],
+      [
+       "Enamel vs dentine",
+       "Enamel = Ectoderm (both E); dentine = mesoderm."
+      ],
+      [
+       "AI vs IUI",
+       "AI → cervix; IUI → In the Uterus."
       ]
      ]
     }
    ],
    "quick": 1,
-   "n": 11
+   "n": 38
   },
   {
    "t": "trap",
    "title": "Traps — where students lose marks",
    "items": [
-    "Saying the uterus is the site of fertilization.",
-    "Swapping prolactin and oxytocin.",
-    "Thinking one oocyte gives four ova."
+    "Saying fertilization happens in the uterus (it is the ampulla).",
+    "Calling the ovulated cell an ovum — it is the **secondary oocyte**.",
+    "Mixing Sertoli (nourish) and Leydig (testosterone).",
+    "Thinking the prostate fluid is alkaline — it is slightly acidic.",
+    "Saying relaxin comes from the placenta — the book says the ovary, late in pregnancy.",
+    "Thinking iris muscles are mesodermal — they are ectodermal.",
+    "Mixing ZIFT (zygote) with GIFT (gametes)."
    ]
   }
  ]
