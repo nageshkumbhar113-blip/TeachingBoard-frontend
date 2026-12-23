@@ -2,9 +2,9 @@
  "id": "cb12_pop",
  "lesson": "Organisms and Populations",
  "title": "Organisms and Populations",
- "sub": "organism and environment, habitat and niche, adaptations, population attributes, growth, population interactions",
- "read_min": 20,
- "paper_q": "",
+ "sub": "levels of ecological organisation, terms (ethology, ecology, bionomics), habitat and niche, abiotic factors (temperature, water, light, soil), responses to stress (regulate, conform, migrate, suspend), adaptations, population attributes (natality, mortality, sex ratio, age pyramids, density), growth equation and models, population interactions",
+ "read_min": 30,
+ "paper_q": "about 2–4 questions in the paper",
  "blocks": [
   {
    "t": "focus",
@@ -12,7 +12,7 @@
    "items": [
     {
      "stars": 3,
-     "topic": "Density, birth rate, population change, interactions",
+     "topic": "Population size and density sums (B, D, I, E), birth and death rates, growth models, interaction signs and examples",
      "form": "",
      "keys": [
       "cb_pop"
@@ -32,22 +32,22 @@
      "root": "This lesson",
      "kids": [
       {
-       "h": "Organisms and the environment: abiotic factors"
+       "h": "Ecological hierarchy; ecology terms"
       },
       {
-       "h": "Habitat and niche"
+       "h": "13.1 Habitat and niche; kinds of niche"
       },
       {
-       "h": "Adaptations: morphological, physiological, behavioural"
+       "h": "13.2 Abiotic factors: temperature, water, light, soil; regulate, conform, migrate, suspend"
       },
       {
-       "h": "Population attributes: density, natality, mortality, age pyramids"
+       "h": "13.3 Adaptations: desert plants, Allen’s rule, behaviour"
       },
       {
-       "h": "Population growth: exponential and logistic"
+       "h": "13.4 Population: natality, mortality, sex ratio, age pyramids, density, growth equation, exponential and logistic growth, life-history strategies"
       },
       {
-       "h": "Population interactions: mutualism, commensalism, parasitism, predation, competition, amensalism"
+       "h": "13.5 Population interactions: mutualism, competition, parasitism, predation, commensalism, amensalism"
       }
      ]
     }
@@ -64,10 +64,15 @@
      "t": "imp",
      "title": "Remember",
      "items": [
-      "**Population density** = number ÷ area.",
-      "**Natality** = births ÷ population; **mortality** = deaths ÷ population.",
-      "Next year’s population = present population + births + immigrants − deaths − emigrants (N + B + I − D − E).",
-      "**Mutualism** (+,+): lichen; **commensalism** (+,0): orchid on a mango branch; **parasitism** (+,−): Cuscuta; **amensalism** (−,0): Penicillium and bacteria."
+      "**Ecology**: study of interactions of organisms with each other and with the abiotic environment (term used first by Reiter; given substance by **E. Haeckel, 1865**).",
+      "**Population**: individuals of one species in an area that share resources and can interbreed.",
+      "**Community**: populations of different species in an area. **Biome**: a large climatic region with its major vegetation and fauna (six major terrestrial groups).",
+      "**Habitat**: the place where an organism lives (its “postal address”). **Niche**: its functional role — what it eats, how it lives (its “profession”; **J. Grinnell, 1917**).",
+      "**Eurythermal / stenothermal**: tolerating a wide / narrow temperature range. **Euryhaline / stenohaline**: same for salinity.",
+      "**Adaptation**: any feature (form, physiology, behaviour) that helps an organism survive and reproduce in its habitat.",
+      "**Natality**: birth rate. **Mortality**: death rate.",
+      "**Carrying capacity (K)**: the largest population a habitat can support.",
+      "**Competitive exclusion (Gause)**: two closely related species competing for the same resources cannot coexist indefinitely."
      ]
     }
    ],
@@ -75,13 +80,339 @@
   },
   {
    "t": "step",
-   "title": "Interactions by signs",
+   "title": "Levels and terms",
    "goal": "understand, then use",
    "min": 3,
    "blocks": [
     {
+     "t": "points",
+     "title": "Levels and terms",
+     "items": [
+      "Levels of organisation: molecules → cells → tissues → organs → **organism → population → community → biome**.",
+      "Ecological hierarchy (book): organism, population, community, biome — the organism is the basic unit.",
+      "Earth’s rotation and tilt cause seasons and rainfall patterns → biomes such as desert, rain forest, grassland, tundra."
+     ]
+    },
+    {
      "t": "table",
-     "title": "Population interactions",
+     "title": "Ecology terms",
+     "head": [
+      "Term",
+      "Who / meaning"
+     ],
+     "rows": [
+      [
+       "Ethology",
+       "coined by **Hilaire (1854)**, popularised by **W. M. Wheeler (1902)** — behaviour of animals in their environment"
+      ],
+      [
+       "Ecology",
+       "**E. Haeckel (1865)** — relation of animals and plants with surroundings"
+      ],
+      [
+       "Bionomics",
+       "**Lankester (1890)** — relation of organisms to environment"
+      ],
+      [
+       "Environmental biology (modern ecology)",
+       "**G. L. Clarke (1964), Odum (1969)** — functional relations"
+      ],
+      [
+       "Biosphere",
+       "all ecosystems on earth together"
+      ]
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "13.1 Habitat and niche",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "13.1 Habitat and niche",
+     "items": [
+      "Habitat includes abiotic factors and biotic ones (plants, pathogens, parasites, predators). Examples: pond, river, ocean; arboreal, terrestrial, aerial, aquatic. Immediate surroundings = **microhabitat**.",
+      "Niche = position in the energy flow — food, shelter, interactions; a vacant niche gets filled; **no two species share the same niche** (birds in one habitat with different diets have different niches).",
+      "Kinds of niche: **spatial (habitat)**, **trophic** (food-chain level), **multidimensional (hypervolume)** — many factors at once.",
+      "**Fundamental niche**: without competitors (rare). **Realized niche**: with competition — the real one."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Habitat vs niche (book table)",
+     "head": [
+      "Habitat",
+      "Niche"
+     ],
+     "rows": [
+      [
+       "an **area** where a species lives",
+       "a **concept** — how it lives"
+      ],
+      [
+       "has many niches",
+       "has no such parts"
+      ],
+      [
+       "shows effect of temperature, rainfall etc. on populations",
+       "shows the organism’s impact on the habitat"
+      ],
+      [
+       "supports many species at a time",
+       "supports **one species** at a time"
+      ],
+      [
+       "not species-specific",
+       "species-specific — an activity or role"
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "13.2 Abiotic factors — temperature and water",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "13.2 Abiotic factors — temperature and water",
+     "items": [
+      "**Temperature** — the most ecologically relevant factor: from sub-zero (poles, high mountains) to ~**50 °C** (tropical deserts); falls from equator to poles and plains to peaks. Hot springs **80–100 °C**; deep-sea hydrothermal vents ~**400 °C**. It controls enzyme kinetics and metabolism.",
+      "Most organisms are **stenothermal**; few are **eurythermal**.",
+      "**Water** — limits life in deserts; decides plant productivity and distribution. For aquatic life, chemistry and **pH** matter.",
+      "**Salinity** (parts per thousand): fresh water **< 5 ppt**, sea **30–35 ppt**, hypersaline lagoons up to **100 ppt**.",
+      "**Euryhaline** vs **stenohaline** animals; fresh-water animals cannot live long in sea water (osmotic problems) and vice versa."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "13.2 Light and soil",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "13.2 Light and soil",
+     "items": [
+      "**Light**: only energy source for ecosystems via photosynthesis; forest-floor herbs and shrubs are adapted to **dim light**.",
+      "For animals, daily and seasonal light (photoperiod) times **foraging, breeding and migration**. Light and temperature are linked (same source, the sun).",
+      "**Soil**: depends on climate and weathering; composition and grain size decide **percolation and water-holding**; with pH, minerals and topography they decide **vegetation**, which decides the animals."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "13.2 Responding to stress",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "13.2 Responding to stress",
+     "items": [
+      "Homeostasis lets biochemical reactions run at an optimum rate.",
+      "Some species regulate within limits and conform beyond them; short local stress can be escaped by migration or suspension."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Four responses",
+     "head": [
+      "Response",
+      "Meaning",
+      "Example"
+     ],
+     "rows": [
+      [
+       "Regulate",
+       "keep internal conditions constant by physiology and behaviour (thermo- and osmoregulation)",
+       "**all birds and mammals**"
+      ],
+      [
+       "Conform",
+       "body temperature or osmotic level follows the surroundings",
+       "**most animals and plants**"
+      ],
+      [
+       "Migrate",
+       "move to a better area for a while, then return",
+       "birds flying long distances in winter"
+      ],
+      [
+       "Suspend",
+       "lower metabolism — dormancy",
+       "seeds; **hibernation** in winter (polar bear); **aestivation** in summer (some snails, fish)"
+      ]
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "13.3 Adaptations",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "13.3 Adaptations",
+     "items": [
+      "Adaptation = morphological, physiological or behavioural attribute that helps survival and reproduction.",
+      "**Desert plants**: **thick cuticle**, **sunken stomata** (in pits), **CAM** photosynthesis (stomata shut by day), leaves as **spines** and green flat stems (**Opuntia**).",
+      "**Allen’s rule**: mammals of cold climates have **shorter snout, ears, tail and limbs** (less heat loss).",
+      "Polar seals: thick **blubber** (fat) under the skin.",
+      "Behaviour: **desert lizards** bask in the sun when cold, move to shade or burrow when hot."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "13.4 Population — natality and mortality",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "13.4 Population — natality and mortality",
+     "items": [
+      "Natural selection acts at the **population** level; population ecology links ecology with genetics and evolution.",
+      "Attributes: size, **density**, natality, mortality, immigration, emigration, age pyramid, growth form, biotic potential. An individual has a birth; a population has a **birth rate**.",
+      "**Natality**: crude (births per 1000 per year) or specific (e.g. by age). Book example: 200 carp + 800 new → birth rate = 800 ÷ 200 = **4 offspring per carp per year**.",
+      "**Absolute natality** (ideal conditions) is always **more** than **realized natality**.",
+      "**Mortality**: deaths per 1000 per year. 9.5 per 1000 = **0.95%**.",
+      "**Absolute mortality** (ideal conditions) is always **less** than **realized mortality**.",
+      "**Sex ratio**: 1 : 1 is the usual **evolutionarily stable strategy (ESS)**."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "13.4 Age pyramids",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — three kinds of age pyramid",
+     "frames": [
+      "<svg viewBox=\"0 0 380 190\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"10\" y=\"130\" width=\"100\" height=\"22\" fill=\"#c8f0c0\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"30\" y=\"106\" width=\"60\" height=\"22\" fill=\"#c8f0c0\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"48\" y=\"82\" width=\"24\" height=\"22\" fill=\"#c8f0c0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"60\" y=\"172\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">expanding</text><rect x=\"150\" y=\"130\" width=\"80\" height=\"22\" fill=\"#fff3a8\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"152\" y=\"106\" width=\"76\" height=\"22\" fill=\"#fff3a8\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"165\" y=\"82\" width=\"50\" height=\"22\" fill=\"#fff3a8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"190\" y=\"172\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">stable</text><rect x=\"287\" y=\"130\" width=\"56\" height=\"22\" fill=\"#ffd9a8\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"275\" y=\"106\" width=\"80\" height=\"22\" fill=\"#ffd9a8\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"280\" y=\"82\" width=\"70\" height=\"22\" fill=\"#ffd9a8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"315\" y=\"172\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">declining</text>\n<text x=\"60\" y=\"186\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">Kenya, Nigeria</text><text x=\"190\" y=\"186\" text-anchor=\"middle\" fill=\"#222\" font-size=\"9\">USA, Australia / Denmark, Italy</text><text x=\"315\" y=\"186\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">Germany, Hungary</text>\n<text x=\"190\" y=\"30\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">bars bottom → top: pre-reproductive (0–14),</text><text x=\"190\" y=\"44\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">reproductive (15–44), post-reproductive (45–85+)</text></svg>"
+     ]
+    },
+    {
+     "t": "points",
+     "title": "13.4 Age pyramids",
+     "items": [
+      "Age groups: **pre-reproductive 0–14**, **reproductive 15–44**, **post-reproductive 45–85+**.",
+      "Broad base (many young) = **expanding / rapid growth** — **Kenya, Nigeria**.",
+      "Even bars = **stable** — slow growth (**USA, Australia**) or zero growth (**Denmark, Italy**).",
+      "Narrow base = **declining / negative growth** — **Germany, Hungary**."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "13.4 Population size and density",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "13.4 Population size and density",
+     "items": [
+      "Size can be < 10 (Siberian cranes in a sanctuary) or millions (*Chlamydomonas* in a pond).",
+      "Density (N) need not be a head count: **biomass** is better when individuals differ greatly (a few anteaters vs millions of ants).",
+      "**Relative density** is often enough — e.g. **birds or insects per trap**.",
+      "Indirect counts: **tiger census** from **pug marks and faecal pellets**.",
+      "Density changes with food, predation, weather."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "13.4 The population equation",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "13.4 The population equation",
+     "items": [
+      "Increase: births (**B**) and immigration (**I**). Decrease: deaths (**D**) and emigration (**E**).",
+      "**N(t+1) = N(t) + [(B + I) − (D + E)]**.",
+      "If B + I > D + E the population grows; if equal it is stable; if less it falls.",
+      "Rates are per head per unit time: birth rate = births ÷ initial population."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "13.4 Growth models",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — J-shaped and S-shaped growth",
+     "frames": [
+      "<svg viewBox=\"0 0 380 200\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"40\" y1=\"170\" x2=\"360\" y2=\"170\" stroke=\"#222\" stroke-width=\"1.5\"/><line x1=\"40\" y1=\"170\" x2=\"40\" y2=\"20\" stroke=\"#222\" stroke-width=\"1.5\"/><line x1=\"40\" y1=\"60\" x2=\"360\" y2=\"60\" stroke=\"#1e7d32\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/><text x=\"262\" y=\"54\" fill=\"#1e7d32\" font-size=\"10\">K (carrying capacity)</text>\n<path d=\"M40 165 C120 163 170 140 200 25\" fill=\"none\" stroke=\"#d6461e\" stroke-width=\"3\"/><path d=\"M40 166 C110 165 130 150 160 115 C185 85 205 68 250 62 L355 61\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"3\"/>\n<text x=\"205\" y=\"30\" font-weight=\"bold\" fill=\"#d6461e\" font-size=\"11\">J: exponential</text><text x=\"205\" y=\"44\" fill=\"#d6461e\" font-size=\"10\">(unlimited resources)</text><text x=\"230\" y=\"100\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"11\">S: logistic (Verhulst–Pearl)</text><text x=\"230\" y=\"114\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"10\">lag → accelerate → decelerate</text><text x=\"230\" y=\"127\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"10\">→ asymptote at K</text>\n<text x=\"200\" y=\"190\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">time (t)</text><text x=\"5\" y=\"30\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">N</text></svg>"
+     ]
+    },
+    {
+     "t": "points",
+     "title": "13.4 Growth models",
+     "items": [
+      "**Exponential (geometric)** growth: unlimited food and space → full innate potential → **J-shaped** curve. Darwin showed even slow-breeding elephants would reach huge numbers.",
+      "Real resources are limited → competition → slower growth → **logistic (sigmoid)** curve.",
+      "Logistic phases: **lag → acceleration → deceleration → asymptote** at the **carrying capacity K** — **Verhulst–Pearl logistic growth**.",
+      "Logistic growth is the **more realistic** model.",
+      "**Life-history strategies**: many small offspring (**oysters, pelagic fishes**) or few large offspring (**birds, mammals**)."
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "13.5 Interactions — the sign table",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "13.5 Interactions — the sign table",
+     "items": [
+      "+ = benefited, − = harmed, 0 = not affected.",
+      "Even a green plant needs soil microbes to release nutrients — no species lives alone.",
+      "Intraspecific = within a population; interspecific = between species."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Interspecific interactions (book table)",
      "head": [
       "Interaction",
       "Species A",
@@ -89,7 +420,22 @@
      ],
      "rows": [
       [
-       "Mutualism",
+       "Neutralism",
+       "0",
+       "0"
+      ],
+      [
+       "Competition (interference or resource-use)",
+       "−",
+       "−"
+      ],
+      [
+       "Amensalism",
+       "−",
+       "0"
+      ],
+      [
+       "Mutualism (symbiosis)",
        "+",
        "+"
       ],
@@ -99,24 +445,105 @@
        "0"
       ],
       [
-       "Parasitism / predation",
+       "Protocooperation",
        "+",
-       "−"
+       "+"
       ],
       [
-       "Competition",
-       "−",
-       "−"
+       "Parasitism",
+       "+ (parasite)",
+       "− (host)"
       ],
       [
-       "Amensalism",
-       "−",
-       "0"
+       "Predation",
+       "+ (predator)",
+       "− (prey)"
       ]
      ]
     }
    ],
-   "n": 3
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "13.5 Mutualism and competition",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "13.5 Mutualism and competition",
+     "items": [
+      "**Mutualism** (obligatory, both gain): **lichens** = fungus + alga or cyanobacterium; plants and their **pollinators** and **seed dispersers** (rewarded by nectar, pollen, fruits).",
+      "Mutualists often **co-evolve**; plants guard against **cheaters** that steal nectar without pollinating.",
+      "**Competition** (both lose): unrelated species can compete — **flamingos and resident fish** for zooplankton in Mumbai’s shallow creeks.",
+      "Competition can occur even with plenty of resources (interference) — **leopards avoid hunting near a lion pride**. Best definition: fitness of one species is much lower in the presence of another.",
+      "**Gause’s competitive exclusion principle**: the weaker of two closely related competitors is eliminated — if resources are limiting.",
+      "**Resource partitioning**: e.g. feeding at different times → coexistence. Removing a superior competitor lets the restricted species spread."
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "13.5 Parasitism",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "13.5 Parasitism",
+     "items": [
+      "Many parasites are **host-specific** and co-evolve with the host.",
+      "Endoparasite adaptations: lost sense organs, **suckers / adhesive organs**, lost digestive system, **high reproductive capacity**; complex life cycles with intermediate hosts or vectors (*Plasmodium vivax* needs a mosquito).",
+      "Parasites lower host survival, growth and reproduction and make hosts easier prey.",
+      "**Ectoparasites**: lice on humans, ticks on dogs, copepods on marine fish; **Cuscuta** — leafless, chlorophyll-less plant parasite on hedges.",
+      "**Brood parasitism**: **Asian koel** lays eggs in the nest of the **house crow**; eggs mimic the host’s; koel eggs hatch first."
+     ]
+    }
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "13.5 Predation",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "13.5 Predation",
+     "items": [
+      "A predator need not be big — a **sparrow eating seeds** is a predator; herbivores are much like predators.",
+      "Roles: keep prey numbers down (no frogs → locust outbreaks); basis of **biological control**; maintain **species diversity** by easing competition among prey.",
+      "**Invasive species**: introduced species without natural predators spread fast — **zebra mussels** in North America.",
+      "Predators are **prudent** — over-exploiting prey would wipe out both.",
+      "Prey defences (an **evolutionary arms race**): camouflage (cryptic insects, frogs); **Monarch butterfly** is distasteful — it stores a chemical from a poisonous weed eaten as a caterpillar.",
+      "Plant defences: **thorns** (Acacia, cactus); chemicals — **Calotropis** makes **cardiac glycosides**; nicotine, caffeine, quinine, strychnine, opium are defence chemicals."
+     ]
+    }
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "13.5 Commensalism and amensalism",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "13.5 Commensalism and amensalism",
+     "items": [
+      "**Commensalism** (+, 0): **orchid** epiphyte on a **mango** branch; **cattle egret** catching insects flushed by grazing cattle; **clown fish** among the stinging tentacles of a **sea anemone**.",
+      "**Amensalism** (−, 0): one harmed, the other unaffected.",
+      "**Protocooperation** (+, +) — both gain but the link is not obligatory (unlike mutualism).",
+      "Useful facts: **hypsometer** measures tree height; World Environment Day **5 June**; World Population Day **11 July**; World Ozone Day **16 September**."
+     ]
+    }
+   ],
+   "n": 18
   },
   {
    "t": "step",
@@ -128,40 +555,50 @@
      "t": "table",
      "title": "Key facts",
      "head": [
-      "Topic",
-      "Fact",
+      "Quantity",
+      "Formula / value",
       "Remember it as"
      ],
      "rows": [
       [
-       "Density",
-       "N ÷ area",
-       ""
+       "Population change",
+       "N(t+1) = N(t) + (B + I) − (D + E)",
+       "in: births, immigrants; out: deaths, emigrants"
       ],
       [
        "Birth rate",
-       "births ÷ N",
-       ""
+       "new births ÷ initial population",
+       "800 ÷ 200 = 4"
       ],
       [
-       "Population change",
-       "N + B + I − D − E",
-       ""
+       "Death rate",
+       "deaths per 1000 per year",
+       "9.5 per 1000 = 0.95%"
       ],
       [
-       "Exponential growth",
-       "J-shaped",
-       ""
+       "Density",
+       "number (or biomass) per unit area",
+       "per trap = relative"
       ],
       [
-       "Logistic growth",
-       "S-shaped",
-       "carrying capacity K"
+       "Absolute vs realized",
+       "natality: absolute > realized; mortality: absolute < realized",
+       "—"
+      ],
+      [
+       "Salinity",
+       "fresh < 5, sea 30–35, lagoons ≤ 100 ppt",
+       "—"
+      ],
+      [
+       "Age groups",
+       "0–14, 15–44, 45–85+",
+       "pyramid bars"
       ]
      ]
     }
    ],
-   "n": 4
+   "n": 19
   },
   {
    "t": "step",
@@ -179,24 +616,34 @@
      ],
      "rows": [
       [
-       "Calculate density / rate",
-       "numbers given",
-       "divide"
+       "Population sums",
+       "N after a year, birth and death rates",
+       "equation step"
       ],
       [
-       "Population next year",
-       "B, D, I, E",
-       "add B + I, take D + E"
+       "Interaction signs",
+       "+/−, +/0, −/0",
+       "sign table"
       ],
       [
-       "Name the interaction",
-       "orchid on mango",
-       "commensalism"
+       "Example ↔ interaction",
+       "koel–crow, egret–cattle, lichen",
+       "interaction steps"
+      ],
+      [
+       "Growth curve",
+       "J vs S, K",
+       "growth step"
+      ],
+      [
+       "Term ↔ scientist",
+       "Grinnell, Haeckel, Gause, Allen",
+       "terms table"
       ]
      ]
     }
    ],
-   "n": 5
+   "n": 20
   },
   {
    "t": "step",
@@ -213,21 +660,41 @@
      ],
      "rows": [
       [
-       "40 frogs, 8 born in a year — birth rate?",
-       "0.2 per frog per year."
+       "A pond has 500 frogs. In a year 120 are born, 40 die, 20 come in and 10 leave. Population next year?",
+       "N = 500 + (120 + 20) − (40 + 10) = **590**."
       ],
       [
-       "500 + 80 births − 20 deaths + 10 immigrants − 5 emigrants?",
-       "565."
+       "20 lotus plants last year; 8 new ones added by reproduction. Birth rate?",
+       "8 ÷ 20 = **0.4 per plant per year**."
       ],
       [
-       "Orchid on mango branch?",
-       "commensalism."
+       "A population of 40 fruit flies loses 4 in a week. Death rate?",
+       "4 ÷ 40 = **0.1 per fly per week**."
+      ],
+      [
+       "A city of 2 lakh people has a death rate of 8 per 1000 per year. Deaths in a year?",
+       "200 000 × 8/1000 = **1600**."
+      ],
+      [
+       "Population 1000; B = 60, D = 50, I = 5, E = 15. Growing, stable or falling?",
+       "(60 + 5) − (50 + 15) = 0 → **stable**."
+      ],
+      [
+       "Cattle egret feeding with grazing cattle — sign of the interaction?",
+       "**+ / 0** (commensalism)."
+      ],
+      [
+       "Two barnacle species compete and one disappears. Which principle?",
+       "**Gause’s competitive exclusion**."
+      ],
+      [
+       "A population levels off at 800 despite plenty of time. What is 800?",
+       "The **carrying capacity (K)**."
       ]
      ]
     }
    ],
-   "n": 6
+   "n": 21
   },
   {
    "t": "step",
@@ -237,16 +704,24 @@
    "blocks": [
     {
      "t": "points",
-     "title": "4 questions — answers in brackets",
+     "title": "12 questions — answers in brackets",
      "items": [
-      "Lichen is an example of? [mutualism]",
-      "S-shaped growth has? [carrying capacity]",
-      "Cuscuta on a host? [parasitism]",
-      "Penicillium killing bacteria? [amensalism]"
+      "Who coined niche? [J. Grinnell, 1917]",
+      "Who introduced the word ecology? [E. Haeckel, 1865]",
+      "Sea salinity? [30–35 ppt]",
+      "Animals that regulate body temperature? [birds and mammals]",
+      "Summer sleep? [aestivation]",
+      "Rule of short limbs in cold climates? [Allen’s rule]",
+      "Logistic growth is named after? [Verhulst–Pearl]",
+      "Tiger census uses? [pug marks and faecal pellets]",
+      "Fungus + alga partnership? [lichen — mutualism]",
+      "Bird laying eggs in crow’s nest? [Asian koel]",
+      "Poison of Calotropis? [cardiac glycosides]",
+      "Instrument for tree height? [hypsometer]"
      ]
     }
    ],
-   "n": 7
+   "n": 22
   },
   {
    "t": "step",
@@ -258,13 +733,17 @@
      "t": "imp",
      "title": "Last look",
      "items": [
-      "Signs decide the interaction.",
-      "N + B + I − D − E.",
-      "J = exponential, S = logistic."
+      "Organism → population → community → biome; ethology, ecology, bionomics terms.",
+      "Habitat (address) vs niche (profession); spatial, trophic, hypervolume; fundamental vs realized.",
+      "Temperature, water (salinity ppt), light, soil; eury- vs steno-.",
+      "Regulate, conform, migrate, suspend; adaptations (CAM, Opuntia, Allen’s rule, blubber, lizards).",
+      "Natality, mortality, sex ratio, age pyramids, density; N(t+1) equation.",
+      "J (exponential) vs S (logistic, K); life-history strategies.",
+      "Interaction sign table; lichen, flamingo–fish, Gause, koel, Cuscuta, Monarch, Calotropis, egret, clown fish."
      ]
     }
    ],
-   "n": 8
+   "n": 23
   },
   {
    "t": "step",
@@ -276,21 +755,37 @@
      "t": "trick",
      "items": [
       [
-       "Interaction",
-       "write the two signs first."
+       "Population equation",
+       "“BI in, DE out” — Births + Immigration minus Deaths + Emigration."
+      ],
+      [
+       "Signs",
+       "Mutual ++, Commensal +0, Amensal −0, Compete −−, Parasite/Predator +−, Neutral 00."
+      ],
+      [
+       "Absolute vs realized",
+       "Ideal world: more births (absolute natality bigger), fewer deaths (absolute mortality smaller)."
+      ],
+      [
+       "Pyramid shape",
+       "Broad base = boom (Kenya); straight = steady (Italy); narrow base = bust (Germany)."
       ]
      ]
     }
    ],
    "quick": 1,
-   "n": 9
+   "n": 24
   },
   {
    "t": "trap",
    "title": "Traps — where students lose marks",
    "items": [
-    "Adding emigrants.",
-    "Commensalism vs mutualism."
+    "Forgetting immigrants and emigrants in population sums.",
+    "Saying realized natality is greater than absolute natality.",
+    "Calling the cattle egret–cattle link mutualism — it is commensalism.",
+    "Thinking competition needs scarce resources — interference competition happens even with plenty.",
+    "Saying a habitat supports only one species — a niche does; a habitat supports many.",
+    "Mixing hibernation (winter) with aestivation (summer)."
    ]
   }
  ]
