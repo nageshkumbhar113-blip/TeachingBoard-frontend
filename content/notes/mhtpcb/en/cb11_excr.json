@@ -2,9 +2,9 @@
  "id": "cb11_excr",
  "lesson": "Excretion and Osmoregulation (Std XI)",
  "title": "Excretion and Osmoregulation (Std XI)",
- "sub": "nitrogenous wastes, human excretory system, nephron, urine formation, counter-current mechanism, hormonal control, disorders, dialysis",
- "read_min": 20,
- "paper_q": "",
+ "sub": "excretory products; ammonotelism, ureotelism, uricotelism, guanotelism; creatinine; osmoconformers and osmoregulators; excretory organs in animals; human urinary system; kidney structure; nephron and JGA; urine formation; filtration pressure; countercurrent mechanism; ADH and RAAS; ANP; urine composition; skin and lungs; disorders, dialysis and transplant",
+ "read_min": 35,
+ "paper_q": "about 1–3 questions in the paper",
  "blocks": [
   {
    "t": "focus",
@@ -12,7 +12,7 @@
    "items": [
     {
      "stars": 3,
-     "topic": "Nitrogen wastes, nephron parts, GFR, hormones, disorders",
+     "topic": "Nitrogen wastes and animals, nephron parts and jobs, filtration pressures and GFR, ADH and RAAS, disorders",
      "form": "",
      "keys": [
       "cb_x_excr"
@@ -32,22 +32,28 @@
      "root": "This lesson",
      "kids": [
       {
-       "h": "Ammonotelic, ureotelic, uricotelic animals"
+       "h": "15.1 Excretion and excretory products; deamination; ammonotelic, ureotelic, uricotelic, guanotelic animals; creatinine"
       },
       {
-       "h": "Urea formation (ornithine cycle) in the liver"
+       "h": "Osmoregulation: conformers and regulators; steno- and euryhaline; excretory organs in animals"
       },
       {
-       "h": "Human excretory system; the nephron"
+       "h": "15.2 Human urinary system: kidneys, ureters, bladder, urethra; micturition; kidney L.S."
       },
       {
-       "h": "Urine formation: filtration, reabsorption, secretion"
+       "h": "Nephron: Malpighian body, PCT, loop of Henle, DCT, collecting tubule; cortical and juxtamedullary nephrons; JGA"
       },
       {
-       "h": "Counter-current mechanism; ADH, aldosterone"
+       "h": "15.3 Urine formation: ultrafiltration, selective reabsorption, tubular secretion"
       },
       {
-       "h": "Disorders: oliguria, kidney stones …; haemodialysis, transplant"
+       "h": "15.4 Concentration of urine: countercurrent multiplier and exchanger; urea recycling"
+      },
+      {
+       "h": "15.5 Urine composition; regulation by ADH, RAAS, ANP; calcitriol"
+      },
+      {
+       "h": "15.6 Skin and lungs  ·  15.7 Disorders, dialysis, transplant"
       }
      ]
     }
@@ -64,16 +70,243 @@
      "t": "imp",
      "title": "Remember",
      "items": [
-      "Ammonia: bony fishes; **urea**: mammals; **uric acid**: birds, reptiles.",
-      "**GFR** about 125 ml/min = 180 L a day.",
-      "Most reabsorption happens in the **PCT** (all glucose, amino acids).",
-      "**Counter-current** in the loop of Henle and vasa recta concentrates urine.",
-      "**ADH** → water reabsorption in DCT and collecting duct; **aldosterone** → Na⁺ reabsorption.",
-      "**Oliguria**: urine output below 400 ml/day."
+      "**Excretion**: removal of metabolic wastes made inside body cells (unlike undigested food).",
+      "**Deamination**: removing the amino group of excess amino acids → **ammonia**.",
+      "**Ammonotelic / ureotelic / uricotelic / guanotelic**: excreting mainly ammonia / urea / uric acid / guanine.",
+      "**Osmoregulation**: control of solute concentration and water balance.",
+      "**Osmoconformer**: body fluids isosmotic with surroundings. **Osmoregulator**: controls its internal fluids independently.",
+      "**Nephron**: structural and functional unit of the kidney (~1 million per kidney).",
+      "**Effective filtration pressure (EFP)** = glomerular hydrostatic pressure − (blood osmotic pressure + capsular pressure).",
+      "**GFR**: volume of filtrate formed per minute (≈ 125 ml/min).",
+      "**Countercurrent mechanism**: opposite flows in the two limbs of Henle’s loop (and vasa recta) that build a salty medulla for concentrating urine.",
+      "**Micturition**: expelling urine."
      ]
     }
    ],
    "n": 2
+  },
+  {
+   "t": "step",
+   "title": "15.1 Excretory products",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "15.1 Excretory products",
+     "items": [
+      "Wastes: water, **CO₂**, nitrogenous wastes (**ammonia, urea, uric acid**), **creatinine**, salts of Na, K, Ca.",
+      "Pigments: **bilirubin** (faeces) and **urochrome** (urine) from haemoglobin breakdown; also food pigments (beetroot), extra vitamins, hormones, drugs.",
+      "Volatile spice substances (onion, garlic) leave through the **lungs** — bad breath.",
+      "Carbohydrates and fats can be stored, **amino acids cannot** → excess is **deaminated** to toxic ammonia, excreted or turned into urea or uric acid.",
+      "The kind of waste depends on **habitat (water supply)**, not on relationship: frog **tadpole → ammonia**, adult frog → urea; turtles vary."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Nitrogenous wastes compared",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Nitrogenous wastes compared",
+     "items": [
+      "Ammonia leaves through skin, **gills** and kidneys; its high pH would upset enzymes and membranes.",
+      "Urea is made in the **liver** by the **ornithine (urea) cycle** (**Krebs and Henseleit, 1932**).",
+      "**Sharks** keep urea in the blood to stay isotonic with sea water (no water loss by exosmosis).",
+      "Uric acid is made in birds’ liver by the **inosinic acid pathway**.",
+      "**Guanotelism** (guanine): **spiders, scorpions, penguins**.",
+      "In humans uric acid comes from **nucleic acid** breakdown; build-up in joints → **gout (gouty arthritis)**."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Three main modes",
+     "head": [
+      "",
+      "Ammonotelism",
+      "Ureotelism",
+      "Uricotelism"
+     ],
+     "rows": [
+      [
+       "Waste",
+       "ammonia (basic)",
+       "urea (H₂N–CO–NH₂)",
+       "uric acid (C₅H₄O₃N₄)"
+      ],
+      [
+       "Toxicity",
+       "**most**",
+       "less",
+       "**least**"
+      ],
+      [
+       "Water per g",
+       "**300–500 ml**",
+       "**about 50 ml**",
+       "**5–10 ml or none**"
+      ],
+      [
+       "Energy",
+       "saves energy",
+       "3 ATP per urea",
+       "costs most energy"
+      ],
+      [
+       "Animals",
+       "aquatic invertebrates, **bony fishes**, tadpoles, protozoa",
+       "**mammals**, sharks and rays, adult amphibians, many aquatic reptiles",
+       "**birds**, land snails, many reptiles, some insects"
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Creatinine and osmoregulation",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Creatinine and osmoregulation",
+     "items": [
+      "**Creatinine** comes from **creatine phosphate** of contracting muscles; blood level stays steady (production = excretion), so a **raised level means poor kidney function** — an index of kidney health.",
+      "Normal blood creatinine (book report): **males 0.6–1.4 mg/dl**, females 0.6–1.2 mg/dl.",
+      "“Blood composition is set not by what the mouth takes in but by what the kidneys keep.”",
+      "**Salt glands** near the nostrils of the **albatross** (and in sea turtles, marine iguanas) secrete extra salt actively.",
+      "Marine animals are mostly **osmoconformers**; fresh-water and land animals are **osmoregulators**.",
+      "**Stenohaline** (narrow salinity range) vs **euryhaline** (wide — **barnacles, clams**)."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Excretory organs in animals",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Excretory organs in animals",
+     "items": [
+      "True excretory organs appear in **bilaterally symmetrical** animals."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Organs",
+     "head": [
+      "Group",
+      "Organ"
+     ],
+     "rows": [
+      [
+       "Protozoa",
+       "**contractile vacuole** (and diffusion)"
+      ],
+      [
+       "Sponges",
+       "diffusion; water leaves through the **osculum**"
+      ],
+      [
+       "Flatworms (Platyhelminthes), rotifers, some annelids, Amphioxus",
+       "**protonephridia — flame cells** (dead-end tubes)"
+      ],
+      [
+       "Earthworm",
+       "**metanephridia** — open into the body cavity by **nephrostomes**, out by **nephridiopores**"
+      ],
+      [
+       "Insects",
+       "**Malpighian tubules**"
+      ],
+      [
+       "Crustaceans",
+       "**green glands**"
+      ],
+      [
+       "Echinoderms",
+       "no special organ — diffusion, tube feet"
+      ],
+      [
+       "Mammals",
+       "kidneys made of **nephrons**"
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "15.2 Human urinary system",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "15.2 Human urinary system",
+     "items": [
+      "**Kidneys**: bean-shaped, on either side of the spine from **T12 to L3**, behind the peritoneum = **retroperitoneal**; standard size about 10 × 5 × 2.5 cm, about 150 g in men and **135 g in women**; ~**1 million nephrons** each.",
+      "Inner concave notch = **hilus**: renal artery in; renal vein and ureter out.",
+      "**Ureters**: **25–30 cm**; enter the bladder **obliquely** without valves — this stops backflow when the bladder fills.",
+      "**Bladder**: in the pelvic cavity behind the pubic symphysis; **trigone** at the base (ureter openings at the base corners, urethra at the apex); **detrusor** muscle (longitudinal–circular–longitudinal) + **transitional epithelium** (stretches).",
+      "**Urethra** with **internal sphincter** (smooth, involuntary) and **external sphincter** (skeletal, voluntary); urinogenital in males.",
+      "Kidney jobs: remove nitrogenous waste, extra water and toxins; osmoregulation; **pH control**; make **calcitriol, renin, erythropoietin**."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Micturition",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Micturition",
+     "items": [
+      "Bladder capacity about **700 ml**.",
+      "When about **half full**, stretch receptors → spinal cord → conscious urge.",
+      "**Micturition reflex**: bladder muscle contracts, **internal sphincter relaxes**; then the brain relaxes the **external sphincter** → urine leaves.",
+      "Babies up to **2 years** lack voluntary control (nerves to the external sphincter not developed)."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Kidney — coverings and L.S.",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Kidney — coverings and L.S.",
+     "items": [
+      "Three coverings: **renal fascia** (outer; anchors), **adipose capsule** (fat; shock absorber), **renal capsule** (inner; barrier to infection).",
+      "**Cortex**: outer, red, granular — **Malpighian bodies**, convoluted tubules, vessels.",
+      "**Medulla**: inner, pale, striated — **loops of Henle**, collecting ducts — in conical **renal pyramids**.",
+      "Cortex dips between pyramids as **columns of Bertini**; pyramid tip = **renal papilla**.",
+      "Papillae → **minor calyces** → **major calyces** → **renal pelvis** → ureter at the hilus.",
+      "Study of kidneys and urinary system = **nephrology**."
+     ]
+    }
+   ],
+   "n": 9
   },
   {
    "t": "step",
@@ -83,21 +316,287 @@
    "blocks": [
     {
      "t": "show",
-     "title": "Own drawing — the parts of a nephron",
+     "title": "Own drawing — parts of a nephron and the job of each",
      "frames": [
-      "<svg viewBox=\"0 0 340 190\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><circle cx=\"50\" cy=\"50\" r=\"24\" fill=\"#ffe3b0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"50\" y=\"92\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">Bowman's capsule</text><path d=\"M74 50 C110 30 120 70 150 50 C170 40 170 120 190 160 C200 180 220 180 230 160 C250 120 250 50 280 50 C300 50 300 80 310 170\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"4\"/>\n<text x=\"140\" y=\"30\" fill=\"#222\" font-size=\"12\">PCT</text><text x=\"205\" y=\"185\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">loop of Henle</text><text x=\"270\" y=\"38\" fill=\"#222\" font-size=\"12\">DCT</text><text x=\"318\" y=\"150\" fill=\"#222\" font-size=\"11\">collecting duct</text></svg>"
+      "<svg viewBox=\"0 0 380 230\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><circle cx=\"55\" cy=\"60\" r=\"30\" fill=\"#ffd9a8\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"55\" cy=\"60\" r=\"18\" fill=\"#ff9a8a\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"55\" y=\"104\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">Malpighian body</text><text x=\"55\" y=\"116\" text-anchor=\"middle\" fill=\"#d6461e\" font-size=\"10\">(ultrafiltration)</text>\n<path d=\"M85 60 C120 30 130 90 160 60 C190 30 200 90 220 60\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"4\"/><text x=\"150\" y=\"30\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"10\">PCT: selective reabsorption</text>\n<path d=\"M220 60 L220 190 C220 205 250 205 250 190 L250 80\" fill=\"none\" stroke=\"#1e7d32\" stroke-width=\"4\"/><text x=\"160\" y=\"150\" fill=\"#222\" font-size=\"9\">descending:</text><text x=\"160\" y=\"161\" fill=\"#222\" font-size=\"9\">water out</text><text x=\"255\" y=\"150\" fill=\"#222\" font-size=\"9\">ascending:</text><text x=\"255\" y=\"161\" fill=\"#222\" font-size=\"9\">Na⁺ Cl⁻ out</text><text x=\"235\" y=\"222\" text-anchor=\"middle\" fill=\"#1e7d32\" font-size=\"10\">loop of Henle</text>\n<path d=\"M250 80 C270 50 285 100 300 70 C315 45 325 90 335 70\" fill=\"none\" stroke=\"#7b3fa0\" stroke-width=\"4\"/><text x=\"318\" y=\"38\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#7b3fa0\" font-size=\"10\">DCT: secretion</text><text x=\"318\" y=\"50\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#7b3fa0\" font-size=\"9\">(K⁺, H⁺, creatinine)</text>\n<line x1=\"345\" y1=\"70\" x2=\"345\" y2=\"200\" stroke=\"#555\" stroke-width=\"5\"/><text x=\"352\" y=\"140\" fill=\"#222\" font-size=\"10\">CD</text><text x=\"320\" y=\"215\" text-anchor=\"middle\" fill=\"#222\" font-size=\"9\">ADH → water out</text></svg>"
      ]
     },
     {
      "t": "points",
      "title": "The nephron",
      "items": [
-      "Glomerulus filters; PCT takes back most; loop of Henle concentrates; DCT and collecting duct fine-tune with hormones.",
-      "Primary urine has glucose, urea and salts but no proteins or blood cells."
+      "Renal tubule ≈ **4–6 cm**; Malpighian body (glomerulus + capsule) ≈ **200 µm**.",
+      "**Cortical nephrons** (most) — short loops; **juxtamedullary nephrons** — long loops deep in the medulla.",
+      "Kidneys receive about **one-fourth of the cardiac output**."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Parts",
+     "head": [
+      "Part",
+      "Structure",
+      "Job"
+     ],
+     "rows": [
+      [
+       "Glomerulus",
+       "capillary tuft between **afferent (wider)** and **efferent (narrower)** arterioles; **fenestrated**",
+       "high pressure → **ultrafiltration**"
+      ],
+      [
+       "Bowman’s capsule",
+       "double-walled cup: **parietal** wall (squamous), **visceral** wall of **podocytes** with **filtration slits**; neck with **ciliated** cells",
+       "receives filtrate"
+      ],
+      [
+       "PCT",
+       "coiled; cuboidal cells with **brush border**; peritubular capillaries",
+       "**selective reabsorption** (most of it)"
+      ],
+      [
+       "Loop of Henle",
+       "thin **descending** limb (squamous, **permeable to water**); thick **ascending** limb (cuboidal, **impermeable to water**); **vasa recta** around",
+       "**countercurrent** concentration"
+      ],
+      [
+       "DCT",
+       "coiled; cuboidal",
+       "**tubular secretion**; water reabsorption; pH control"
+      ],
+      [
+       "Collecting tubule / duct",
+       "short straight part",
+       "water reabsorption (ADH); secretes H⁺"
+      ]
      ]
     }
    ],
-   "n": 3
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Juxtaglomerular apparatus",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Juxtaglomerular apparatus",
+     "items": [
+      "**JG cells**: granular smooth-muscle cells in the wall of the **afferent arteriole**.",
+      "**Macula densa**: densely packed cells of the early **DCT** touching that arteriole.",
+      "JG cells + macula densa = **JGA** — controls **blood pressure** within the kidney by releasing **renin**."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "15.3 Urine formation — ultrafiltration",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "15.3 Urine formation — ultrafiltration",
+     "items": [
+      "Wide afferent + narrow efferent + still narrower capillaries → high pressure.",
+      "Everything in plasma passes **except blood cells and proteins** → **glomerular filtrate (deproteinised plasma, primary urine)** — alkaline, with urea, amino acids, glucose, pigments, ions.",
+      "About **600 ml blood per minute** through each kidney; **GFR ≈ 125 ml/min (≈ 180 L/day)**."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Pressures (book text)",
+     "head": [
+      "Pressure",
+      "Value"
+     ],
+     "rows": [
+      [
+       "Glomerular hydrostatic pressure (GHP)",
+       "**≈ 55 mm Hg**"
+      ],
+      [
+       "Blood colloidal osmotic pressure (opposes)",
+       "**≈ 30 mm Hg**"
+      ],
+      [
+       "Capsular hydrostatic pressure (opposes)",
+       "**≈ 15 mm Hg**"
+      ],
+      [
+       "Effective filtration pressure",
+       "**55 − (30 + 15) = 10 mm Hg**"
+      ]
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "15.3 Selective reabsorption and secretion",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "15.3 Selective reabsorption and secretion",
+     "items": [
+      "**PCT**: coiled (slow flow) with microvilli (large area).",
+      "**Active** reabsorption (against the gradient) of **high-threshold** substances — **glucose, amino acids, vitamin C, Ca²⁺, K⁺, Na⁺, Cl⁻**.",
+      "**Passive** reabsorption of **low-threshold** substances — **water, sulphates, nitrates**.",
+      "About **99%** of the filtrate is reabsorbed (PCT and DCT).",
+      "**Tubular secretion (augmentation)**: DCT and collecting-tubule cells take **creatinine, K⁺, H⁺** from peritubular capillaries into the urine → urine becomes **acidic** and more concentrated; key for blood **pH**.",
+      "Tubular secretion is the **only** mode of excretion in **marine bony fishes** and **desert amphibians**."
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "15.4 Concentrating urine",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "15.4 Concentrating urine",
+     "items": [
+      "Humans can make urine up to **4 times** as concentrated as blood: **1200 mOsm/L** vs **300 mOsm/L**.",
+      "**Countercurrent multiplier** (loop of Henle, juxtamedullary nephrons): descending limb loses **water** → fluid concentrates; ascending limb pumps out **Na⁺ and Cl⁻** (no water) → fluid dilutes and the medulla gets salty.",
+      "**ADH** makes collecting-duct walls permeable to water → water leaves → concentrated urine.",
+      "**Urea recycling**: deep collecting ducts let urea out; it re-enters the thin ascending limb; adds to medullary saltiness.",
+      "**Countercurrent exchanger** (vasa recta): blood flows down and up, swapping salts, urea and water so the gradient is **kept, not washed away**.",
+      "**Camels** and other desert mammals have **longer loops** → very concentrated urine."
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "15.5 Urine and its regulation",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "15.5 Urine and its regulation",
+     "items": [
+      "Normal urine: **pale yellow** (**urochrome**), clear, **acidic**, specific gravity about **1.02**; no albumin, sugar, ketones or bile.",
+      "**ADH route**: **osmoreceptors** of the hypothalamus sense high blood osmolarity (salty food, sweating) → **posterior pituitary** releases ADH → water reabsorbed in late DCT and collecting duct → less urine; normal osmolarity switches it off (**negative feedback**). Bleeding or dehydration also raise ADH.",
+      "No ADH → much dilute urine = **diabetes insipidus**.",
+      "**RAAS**: low blood flow / pressure at the afferent arteriole → JG cells release **renin** → **angiotensinogen** (liver) → **angiotensin I** → (ACE) → **angiotensin II**.",
+      "Angiotensin II: **constricts** kidney arterioles (BP up); more **Na⁺, Cl⁻, water** reabsorbed in PCT; triggers **aldosterone** (adrenal cortex) → more Na⁺ and water reabsorbed in DCT and collecting duct.",
+      "Both ADH (water) and RAAS (Na⁺) are needed to keep osmolarity right.",
+      "Too much volume/pressure → atria release **ANP** → stops Na⁺/Cl⁻ reabsorption, renin, aldosterone and ADH → **natriuresis** and **diuresis**. (Many BP medicines are diuretics.)",
+      "Kidneys make **calcitriol** (active vitamin D) for calcium absorption — lack → brittle bones.",
+      "**Vampire bat**: dilute urine while feeding (up to 24% of body mass), concentrated urine during the day."
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "15.6 Skin and lungs",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "15.6 Skin and lungs",
+     "items": [
+      "**Sweat glands** (all over; many on palms and face): simple coiled tubes opening at **sweat pores**; sweat mainly for **cooling** but removes water, **NaCl, lactic acid, urea**.",
+      "**Sebaceous glands** at hair-follicle necks: **sebum** — oils and protects the skin.",
+      "**Lungs**: remove **CO₂, water vapour** and volatile food substances."
+     ]
+    }
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "15.7 Disorders",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "15.7 Disorders",
+     "items": [
+      "Urinary infections are commoner in women (shorter urethra)."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Kidney disorders",
+     "head": [
+      "Disorder",
+      "Key facts"
+     ],
+     "rows": [
+      [
+       "Albuminuria",
+       "protein in urine — damaged filtration membrane (high BP, toxins, heavy metals)"
+      ],
+      [
+       "Ketonuria",
+       "ketone bodies — diabetes mellitus, starvation, low-carbohydrate diet"
+      ],
+      [
+       "Pus cells",
+       "infection of the urinary tract"
+      ],
+      [
+       "Kidney stones (renal calculi)",
+       "**calcium** (oxalate or phosphate), **struvite** (urea-splitting bacteria), **uric acid** (little water, high protein), **cystine** (genetic); pain below ribs, coloured urine; tests — blood uric acid, X-ray, sonography; avoid tomatoes (**oxalic acid**)"
+      ],
+      [
+       "Uraemia",
+       "blood urea above **0.05%** (normal **0.01–0.03%**) → kidney failure"
+      ],
+      [
+       "Nephritis",
+       "inflamed kidneys, **proteinuria** → low colloidal pressure → **oedema**"
+      ],
+      [
+       "Acute renal failure",
+       "sudden; after heavy bleeding, blocked ureters, toxic drugs; **oliguria** (< 400 ml/day)"
+      ],
+      [
+       "Chronic kidney disease",
+       "slow, irreversible fall in GFR; small kidneys, anaemia"
+      ]
+     ]
+    }
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Dialysis and transplant",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Dialysis and transplant",
+     "items": [
+      "Below **5–7%** kidney function, wastes build up → **dialysis**.",
+      "**Haemodialysis**: blood (usually from the **radial artery**) through a **cellophane** tube in **dialysate** isosmotic with normal plasma (wastes absent) → wastes and extra salts move out; **heparin** added before, **anti-heparin** after; returned to a vein; slow.",
+      "**Peritoneal dialysis**: fluid put into the abdominal cavity; the **peritoneum** is the membrane; can be done at home or while travelling; less efficient.",
+      "Dialysis cannot replace **erythropoietin, renin, calcitriol**; it is a **holding measure** until transplant.",
+      "**Kidney transplant**: cadaveric or living donor (related or unrelated); lifelong **immunosuppressants** to prevent rejection. **Lithotripsy** breaks stones by shock waves."
+     ]
+    }
+   ],
+   "n": 18
   },
   {
    "t": "step",
@@ -109,35 +608,55 @@
      "t": "table",
      "title": "Key facts",
      "head": [
-      "Topic",
-      "Fact",
+      "Quantity",
+      "Value / rule",
       "Remember it as"
      ],
      "rows": [
       [
+       "EFP",
+       "GHP − (BOP + CHP) = 55 − (30 + 15) = 10 mm Hg",
+       "push minus pull"
+      ],
+      [
        "GFR",
-       "125 ml/min",
-       "180 L/day"
+       "≈ 125 ml/min ≈ 180 L/day",
+       "99% reabsorbed"
       ],
       [
-       "Filtrate in t min",
-       "GFR × t",
-       ""
+       "Water to remove 1 g N waste",
+       "ammonia 300–500 ml; urea ~50 ml; uric acid 5–10 ml",
+       "—"
       ],
       [
-       "Urea made in",
-       "liver (ornithine cycle)",
-       ""
+       "Urine vs blood",
+       "1200 vs 300 mOsm/L",
+       "4 times"
       ],
       [
-       "Water reabsorption",
-       "ADH",
-       "DCT, collecting duct"
+       "Blood urea",
+       "normal 0.01–0.03%; uraemia > 0.05%",
+       "—"
+      ],
+      [
+       "Bladder",
+       "≈ 700 ml; urge at half full",
+       "—"
+      ],
+      [
+       "Kidney blood",
+       "≈ ¼ of cardiac output; 600 ml/min per kidney",
+       "—"
+      ],
+      [
+       "Creatinine (blood)",
+       "male 0.6–1.4, female 0.6–1.2 mg/dl",
+       "kidney index"
       ]
      ]
     }
    ],
-   "n": 4
+   "n": 19
   },
   {
    "t": "step",
@@ -155,24 +674,39 @@
      ],
      "rows": [
       [
-       "Filtrate volume",
-       "GFR and time",
-       "multiply"
+       "Waste ↔ animal",
+       "shark, bird, bony fish, spider",
+       "waste table"
       ],
       [
-       "Animal → waste",
-       "bird",
-       "uric acid"
+       "Organ ↔ animal",
+       "flame cells, nephridia, Malpighian tubules, green glands",
+       "organ table"
       ],
       [
-       "Part of nephron → job",
-       "PCT",
-       "most reabsorption"
+       "Filtration sums",
+       "EFP, missing pressure, GFR per day",
+       "formula table"
+      ],
+      [
+       "Nephron part ↔ job",
+       "PCT, loop, DCT, CD, JGA",
+       "nephron table"
+      ],
+      [
+       "Hormones",
+       "ADH, renin–angiotensin–aldosterone, ANP",
+       "regulation step"
+      ],
+      [
+       "Disorder ↔ sign",
+       "stones, uraemia, nephritis, renal failure",
+       "disorder table"
       ]
      ]
     }
    ],
-   "n": 5
+   "n": 20
   },
   {
    "t": "step",
@@ -189,21 +723,41 @@
      ],
      "rows": [
       [
-       "GFR 125 ml/min — filtrate in 2 h?",
-       "125 × 120 = 15000 ml = 15 L."
+       "GHP = 70 mm Hg and EFP = 20 mm Hg. What do the opposing pressures add up to?",
+       "70 − 20 = **50 mm Hg** (blood osmotic + capsular pressure)."
       ],
       [
-       "Waste of mammals?",
-       "urea."
+       "GHP 60, blood osmotic pressure 32, capsular 18 mm Hg. EFP?",
+       "60 − (32 + 18) = **10 mm Hg**."
       ],
       [
-       "Missing in primary urine?",
-       "plasma proteins and blood cells."
+       "GFR 125 ml/min. Filtrate per day? Urine if 99% is reabsorbed?",
+       "125 × 1440 = **180 L/day**; 1% → **≈ 1.8 L** urine."
+      ],
+      [
+       "How much water is needed to remove 2 g of nitrogenous waste as ammonia vs uric acid?",
+       "Ammonia 600–1000 ml; uric acid **10–20 ml**."
+      ],
+      [
+       "A patient’s blood urea is 0.08%. Condition?",
+       "Above 0.05% → **uraemia**."
+      ],
+      [
+       "Anitaji urinates very often and is always thirsty; urine has no sugar. Which part and hormone?",
+       "**Collecting duct / late DCT** not responding — lack of **ADH** (diabetes insipidus)."
+      ],
+      [
+       "Why does a shark keep urea in its blood?",
+       "To stay **isotonic** with sea water and avoid losing water by exosmosis."
+      ],
+      [
+       "Which part of the nephron makes the filtrate hypotonic?",
+       "The **ascending limb of Henle’s loop** (salt out, water stays)."
       ]
      ]
     }
    ],
-   "n": 6
+   "n": 21
   },
   {
    "t": "step",
@@ -213,16 +767,25 @@
    "blocks": [
     {
      "t": "points",
-     "title": "4 questions — answers in brackets",
+     "title": "13 questions — answers in brackets",
      "items": [
-      "Urea cycle? [ornithine cycle]",
-      "Hormone for Na⁺ reabsorption? [aldosterone]",
-      "Machine cleaning blood? [haemodialysis]",
-      "Birds excrete? [uric acid]"
+      "Process making ammonia from amino acids? [deamination]",
+      "Urea cycle discoverers? [Krebs and Henseleit, 1932]",
+      "Guanotelic animals? [spiders, scorpions, penguins]",
+      "Flame cells occur in? [flatworms (protonephridia)]",
+      "Insect excretory organs? [Malpighian tubules]",
+      "Why are kidneys retroperitoneal? [they lie behind the peritoneum]",
+      "Cells with filtration slits? [podocytes]",
+      "Part of nephron with brush border? [PCT]",
+      "Limb impermeable to water? [ascending limb]",
+      "JGA releases? [renin]",
+      "Pigment of urine? [urochrome]",
+      "Hormone causing natriuresis? [ANP]",
+      "Anticoagulant in dialysis? [heparin]"
      ]
     }
    ],
-   "n": 7
+   "n": 22
   },
   {
    "t": "step",
@@ -234,13 +797,18 @@
      "t": "imp",
      "title": "Last look",
      "items": [
-      "Ammonia / urea / uric acid groups.",
-      "GFR 125 ml/min, 180 L/day.",
-      "PCT most reabsorption; ADH water."
+      "Wastes; deamination; ammonotelic, ureotelic, uricotelic, guanotelic + examples and water needs.",
+      "Creatinine index; salt glands; conformers vs regulators; steno- vs euryhaline.",
+      "Organs: contractile vacuole, flame cells, nephridia, Malpighian tubules, green glands, nephrons.",
+      "Kidney position, coverings, cortex, medulla, pyramids, calyces; bladder, trigone, sphincters; micturition.",
+      "Nephron parts and JGA.",
+      "Ultrafiltration (55 − 45 = 10), GFR 125; reabsorption 99%; secretion.",
+      "Countercurrent multiplier and exchanger; urea recycling; ADH, RAAS, ANP.",
+      "Skin, lungs; disorders; haemo- and peritoneal dialysis; transplant."
      ]
     }
    ],
-   "n": 8
+   "n": 23
   },
   {
    "t": "step",
@@ -252,21 +820,37 @@
      "t": "trick",
      "items": [
       [
-       "Filtrate",
-       "ml/min × minutes ÷ 1000 = litres."
+       "Water need",
+       "Ammonia drinks a lake (300–500 ml), urea a glass (50 ml), uric acid a spoon (5–10 ml)."
+      ],
+      [
+       "Loop limbs",
+       "Descending = water Departs; Ascending = salt Away, water stays."
+      ],
+      [
+       "RAAS",
+       "Renin → Angiotensin I → (ACE) → Angiotensin II → Aldosterone: “R-A-A-S”."
+      ],
+      [
+       "EFP",
+       "55 push, 45 pull → 10 net."
       ]
      ]
     }
    ],
    "quick": 1,
-   "n": 9
+   "n": 24
   },
   {
    "t": "trap",
    "title": "Traps — where students lose marks",
    "items": [
-    "Forgetting × 60 for hours.",
-    "Thinking glucose in the filtrate is a disease."
+    "Saying the ascending limb is permeable to water.",
+    "Calling birds ureotelic — they are uricotelic.",
+    "Saying proteins pass into the glomerular filtrate.",
+    "Mixing diabetes insipidus (ADH) with diabetes mellitus (insulin).",
+    "Thinking dialysis replaces kidney hormones — it cannot.",
+    "Saying ureters have valves at the bladder — they enter obliquely without valves."
    ]
   }
  ]
