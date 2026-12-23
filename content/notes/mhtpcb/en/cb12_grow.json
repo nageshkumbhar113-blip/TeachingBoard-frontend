@@ -2,9 +2,9 @@
  "id": "cb12_grow",
  "lesson": "Plant Growth and Mineral Nutrition",
  "title": "Plant Growth and Mineral Nutrition",
- "sub": "growth, phases and curve, differentiation, plant hormones, photoperiodism, vernalization, mineral nutrition, nitrogen cycle",
- "read_min": 20,
- "paper_q": "",
+ "sub": "growth and meristems, phases, measurement, conditions, growth rate (AGR, RGR), arithmetic and geometric growth, growth curves, differentiation, development, plasticity, the five plant hormones and their bioassays, photoperiodism and phytochrome, vernalization, mineral nutrition and deficiency symptoms, mineral absorption, nitrogen cycle and nitrogen assimilation",
+ "read_min": 40,
+ "paper_q": "about 4–6 questions in the paper",
  "blocks": [
   {
    "t": "focus",
@@ -12,7 +12,7 @@
    "items": [
     {
      "stars": 3,
-     "topic": "Hormones, growth curve, photoperiodism, vernalization, nitrogen cycle",
+     "topic": "Hormone ↔ effect and discovery, growth equations and AGR/RGR, SDP/LDP/DNP, phytochrome, minerals and deficiency, nitrogen cycle bacteria",
      "form": "",
      "keys": [
       "cb_growth"
@@ -32,25 +32,40 @@
      "root": "This lesson",
      "kids": [
       {
-       "h": "Growth: quantitative and qualitative; meristems"
+       "h": "7.1 Plant growth; meristems"
       },
       {
-       "h": "Phases of growth; sigmoid growth curve"
+       "h": "7.2 Phases of growth; measuring growth"
       },
       {
-       "h": "Differentiation, dedifferentiation, redifferentiation; plasticity"
+       "h": "7.3 Conditions for growth"
       },
       {
-       "h": "Growth hormones: auxin, gibberellin, cytokinin, ethylene, abscisic acid"
+       "h": "7.4 Growth rate: AGR, RGR; arithmetic and geometric growth"
       },
       {
-       "h": "Photoperiodism (phytochrome) and vernalization"
+       "h": "7.5 Growth curves; grand period"
       },
       {
-       "h": "Mineral nutrition: macro- and micronutrients"
+       "h": "7.6 Differentiation, dedifferentiation, redifferentiation"
       },
       {
-       "h": "Nitrogen cycle: fixation, ammonification, nitrification, denitrification"
+       "h": "7.7 Development  ·  7.8 Plasticity"
+      },
+      {
+       "h": "7.9 Growth hormones: auxin, gibberellin, cytokinin, ethylene, ABA; bioassays"
+      },
+      {
+       "h": "7.10 Photoperiodism; phytochrome"
+      },
+      {
+       "h": "7.11 Vernalization"
+      },
+      {
+       "h": "7.12 Mineral nutrition: essentiality, roles, deficiency, toxicity, absorption"
+      },
+      {
+       "h": "7.13 Nitrogen cycle: fixation, nitrification, ammonification, assimilation, denitrification"
       }
      ]
     }
@@ -67,14 +82,18 @@
      "t": "imp",
      "title": "Remember",
      "items": [
-      "**Sigmoid curve**: lag, log (exponential) and stationary phases.",
-      "**Auxin**: cell elongation, apical dominance, rooting.",
-      "**Gibberellin**: bolting, breaks dormancy, larger fruits.",
-      "**Cytokinin**: cell division, delays senescence (Richmond and Lang).",
-      "**Ethylene**: gaseous; fruit ripening.",
-      "**Abscisic acid**: stress hormone; closes stomata; dormancy.",
-      "**Photoperiodism** (Garner and Allard): flowering by day/night length; receptor phytochrome.",
-      "**Vernalization**: cold treatment hastens flowering."
+      "**Growth**: a permanent, irreversible increase in bulk, with change of form.",
+      "**Meristem**: a region where new cells are formed all the time — apical, intercalary, lateral.",
+      "**Absolute growth rate (AGR)**: total growth per unit time (dn/dt). **Relative growth rate (RGR)**: growth per unit time per unit initial size (efficiency index).",
+      "**Grand period of growth**: total time for the lag, log and stationary phases.",
+      "**Differentiation**: permanent change into a mature, specialised cell. **Dedifferentiation**: a mature cell regains the power to divide. **Redifferentiation**: such cells mature again.",
+      "**Plasticity**: ability to form different structures in response to the environment or the life phase (e.g. heterophylly).",
+      "**Plant hormone** (Thimann and Pincus, 1948): an organic substance made naturally in a plant, acting at a distant site, in tiny amounts.",
+      "**Photoperiodism**: effect of the **duration of light** on flowering (Garner and Allard, 1920).",
+      "**Critical photoperiod**: the day length above or below which a plant flowers.",
+      "**Vernalization**: hastening of flowering by a **low-temperature** treatment (term by Lysenko, 1928).",
+      "**Critical concentration**: the level of an essential element below which growth is retarded.",
+      "**Nitrogen fixation**: conversion of free N₂ into compounds plants can use."
      ]
     }
    ],
@@ -82,43 +101,42 @@
   },
   {
    "t": "step",
-   "title": "Hormones at a glance",
+   "title": "7.1 Growth and meristems",
    "goal": "understand, then use",
    "min": 3,
    "blocks": [
     {
+     "t": "points",
+     "title": "7.1 Growth and meristems",
+     "items": [
+      "Growth is **quantitative** (length, area, volume, mass, dry weight, cell number) and **qualitative** (development, differentiation).",
+      "In vascular plants growth is **indeterminate** (root, stem) and confined to meristems; leaves, flowers and fruits show **determinate** growth.",
+      "In unicellular plants growth is uniform and determinate."
+     ]
+    },
+    {
      "t": "table",
-     "title": "Plant hormones",
+     "title": "Meristems",
      "head": [
-      "Hormone",
-      "Main job",
-      "Use"
+      "Meristem",
+      "Where",
+      "Gives"
      ],
      "rows": [
       [
-       "Auxin",
-       "elongation, apical dominance",
-       "rooting of cuttings"
+       "Apical",
+       "tips of root and shoot",
+       "length; **primary growth**; differentiation of cell types"
       ],
       [
-       "Gibberellin",
-       "bolting, dormancy break",
-       "bigger grapes"
+       "Intercalary",
+       "node or base of internode",
+       "longer internodes; leaf primordia and lateral buds"
       ],
       [
-       "Cytokinin",
-       "cell division, delays ageing",
-       "tissue culture"
-      ],
-      [
-       "Ethylene",
-       "ripening",
-       "ethephon"
-      ],
-      [
-       "Abscisic acid",
-       "stress, closes stomata",
-       "dormancy"
+       "Lateral (vascular cambium)",
+       "along the axis of dicots and gymnosperms; a strip in vascular bundles",
+       "**girth** — secondary vascular tissue"
       ]
      ]
     }
@@ -127,21 +145,714 @@
   },
   {
    "t": "step",
-   "title": "Nitrogen cycle",
+   "title": "7.2 Phases of growth",
    "goal": "understand, then use",
    "min": 3,
    "blocks": [
     {
      "t": "points",
-     "title": "Nitrogen cycle",
-     "items": [
-      "Nitrogen fixation: N₂ → NH₃ (Rhizobium, Azotobacter, Nostoc).",
-      "Nitrification: NH₃ → NO₂⁻ (Nitrosomonas) → NO₃⁻ (Nitrobacter).",
-      "Denitrification: NO₃⁻ → N₂ (Pseudomonas denitrificans, Bacillus, Paracoccus)."
+     "title": "7.2 Phases of growth",
+     "items": []
+    },
+    {
+     "t": "table",
+     "title": "Three phases",
+     "head": [
+      "Phase",
+      "Cells",
+      "Growth rate"
+     ],
+     "rows": [
+      [
+       "Cell division (formation)",
+       "thin-walled, no vacuole, big nucleus; one daughter stays meristematic",
+       "slow — **lag phase**"
+      ],
+      [
+       "Cell enlargement (elongation)",
+       "vacuolated, turgid, new wall material",
+       "fast — **log (exponential) phase**"
+      ],
+      [
+       "Cell maturation (differentiation)",
+       "specialised in form and function",
+       "slows to steady — **stationary phase**"
+      ]
      ]
     }
    ],
    "n": 4
+  },
+  {
+   "t": "step",
+   "title": "7.2 Measuring growth",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "7.2 Measuring growth",
+     "items": [
+      "Ways: number of cells (one **maize root apex** makes **> 17 500 new cells per hour**), leaf area, length (pollen tube), volume (the **watermelon** ovary grows up to **3,50,000 times**), girth, dry weight.",
+      "Instruments for linear growth: ordinary scale (direct); **horizontal microscope** (fields); **auxanometer** — arc and **Pfeffer’s**; **crescograph** by **Sir J. C. Bose** — magnifies growth **10 000 times**, gives growth per second."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "7.3 Conditions for growth",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "7.3 Conditions for growth",
+     "items": [
+      "Water (protoplasm, turgidity, reaction medium); macro- and micro-nutrients; **optimum temperature 25–35 °C**; oxygen (respiration energy); light (germination, photosynthesis); **gravity** (direction of root and shoot growth); C/N ratio; growth hormones."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "7.4 Growth rate — arithmetic and geometric",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "7.4 Growth rate — arithmetic and geometric",
+     "items": [
+      "Symbols: Lt = length at time t, L₀ = length at zero time, r = growth rate, t = time; W₁ = final size, W₀ = initial size, e = base of natural logarithm.",
+      "**AGR = dn/dt**; **RGR = AGR ÷ initial size** (n).",
+      "Book example: leaves A (5 cm²) and B (50 cm²) each grow 5 cm²/day — same **AGR**, but RGR of A = **100%**, of B = **10%**."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Two kinds of growth",
+     "head": [
+      "",
+      "Arithmetic",
+      "Geometric"
+     ],
+     "rows": [
+      [
+       "After mitosis",
+       "one daughter divides, the other differentiates",
+       "both daughters keep dividing"
+      ],
+      [
+       "Rate",
+       "constant (2, 4, 6, 8 cm…)",
+       "slow, then exponential"
+      ],
+      [
+       "Equation",
+       "**Lt = L₀ + rt**",
+       "**W₁ = W₀ eʳᵗ**"
+      ],
+      [
+       "Graph",
+       "straight line",
+       "J-shaped (exponential)"
+      ],
+      [
+       "Example",
+       "root elongation at a steady rate",
+       "cells in culture; early embryo"
+      ]
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "7.5 Growth curves",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — linear, exponential and sigmoid curves",
+     "frames": [
+      "<svg viewBox=\"0 0 380 190\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"20\" y1=\"150\" x2=\"120\" y2=\"150\" stroke=\"#222\" stroke-width=\"1.5\"/><line x1=\"20\" y1=\"150\" x2=\"20\" y2=\"40\" stroke=\"#222\" stroke-width=\"1.5\"/><path d=\"M20 145 L115 50\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2\"/>\n<line x1=\"140\" y1=\"150\" x2=\"240\" y2=\"150\" stroke=\"#222\" stroke-width=\"1.5\"/><line x1=\"140\" y1=\"150\" x2=\"140\" y2=\"40\" stroke=\"#222\" stroke-width=\"1.5\"/><path d=\"M140 147 C190 145 215 120 235 45\" fill=\"none\" stroke=\"#d6461e\" stroke-width=\"2\"/>\n<line x1=\"260\" y1=\"150\" x2=\"370\" y2=\"150\" stroke=\"#222\" stroke-width=\"1.5\"/><line x1=\"260\" y1=\"150\" x2=\"260\" y2=\"40\" stroke=\"#222\" stroke-width=\"1.5\"/><path d=\"M260 146 C290 146 295 140 305 115 C315 85 322 60 340 55 L368 54\" fill=\"none\" stroke=\"#1e7d32\" stroke-width=\"2\"/>\n<text x=\"70\" y=\"172\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">Linear</text><text x=\"70\" y=\"186\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">arithmetic: Lt = L0 + rt</text><text x=\"190\" y=\"172\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#d6461e\" font-size=\"12\">Exponential</text><text x=\"190\" y=\"186\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">geometric: W1 = W0·eʳᵗ</text>\n<text x=\"315\" y=\"172\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"12\">Sigmoid (S)</text><text x=\"315\" y=\"186\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">lag → log → stationary</text><text x=\"268\" y=\"140\" fill=\"#222\" font-size=\"10\">lag</text><text x=\"318\" y=\"100\" fill=\"#222\" font-size=\"10\">log</text><text x=\"330\" y=\"48\" fill=\"#222\" font-size=\"10\">stationary</text><text x=\"15\" y=\"30\" fill=\"#222\" font-size=\"10\">size</text></svg>"
+     ]
+    },
+    {
+     "t": "points",
+     "title": "7.5 Growth curves",
+     "items": [
+      "Arithmetic → **linear** curve; geometric → **exponential** curve.",
+      "Plotting growth against time through lag, log and stationary phases gives an **S-shaped (sigmoid)** curve.",
+      "Total time for all phases = **grand period of growth**."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "7.6–7.8 Differentiation, development, plasticity",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "7.6–7.8 Differentiation, development, plasticity",
+     "items": [
+      "**Differentiation**: e.g. parenchyma of hydrophytes forms big **schizogenous** air spaces (support, buoyancy, aeration). Cells lose the power to divide.",
+      "**Dedifferentiation** examples: **interfascicular cambium** (from parenchyma between bundles) and **cork cambium** (from the innermost cortex layer).",
+      "**Redifferentiation** example: **secondary xylem and phloem** from cambium.",
+      "**Development**: all ordered changes from germination to senescence and death = growth + morphogenesis + maturation + senescence.",
+      "**Heterophylly** (different leaf forms on one plant): **cotton, coriander, larkspur (Delphinium)** — intrinsic (cotton, coriander); environmental — **Ranunculus flabellaris** (buttercup)."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "7.9 Discovery of auxin",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "7.9 Discovery of auxin",
+     "items": [
+      "Word **hormone**: **Starling (1906)**. Hormones move through **phloem parenchyma** (Phillips, 1971)."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Coleoptile experiments",
+     "head": [
+      "Scientist",
+      "Experiment and finding"
+     ],
+     "rows": [
+      [
+       "Charles Darwin (1886)",
+       "canary-grass coleoptile in one-sided light: a stimulus formed at the **tip** travels down → bending"
+      ],
+      [
+       "Boysen-Jensen (1910)",
+       "gelatin plate between tip and stump: still bends"
+      ],
+      [
+       "Paal (1919)",
+       "tip replaced on one side: bends away from that side even in dark"
+      ],
+      [
+       "F. W. Went (1928)",
+       "tips on **agar blocks**; block placed on one side causes bending → isolated **auxin** from *Avena*; word “auxin” used by Went (1931)"
+      ],
+      [
+       "Kogl and Haagen-Smit (1931)",
+       "auxin isolated from the urine of pellagra patients"
+      ]
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "7.9 Auxin",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "7.9 Auxin",
+     "items": [
+      "Main natural auxin **IAA** (indole-3-acetic acid) from **tryptophan**; made in growing tips; **polar, basipetal** transport in the stem.",
+      "Synthetic: **IBA, NAA, 2,4-D**.",
+      "Main effect: **cell elongation (enlargement)**; **apical dominance** (tip stops lateral buds).",
+      "Callus in tissue culture; **lateral and adventitious roots**; quick rooting of cuttings; roots at low, shoots at high concentration.",
+      "**2,4-D** = weedicide: kills **dicot weeds**, spares monocot crops. **Agent Orange** = 2,4-D + 2,4,5-T (dioxin), used to strip forests in the Vietnam war.",
+      "**Parthenocarpy** (seedless orange, lemon, grapes, banana); cambium division; early xylem and phloem differentiation.",
+      "NAA and 2,4-D sprays make **litchi and pineapple** flower; **prevent fruit drop** (apple, pear, orange) and abscission layer; raise respiration; break seed dormancy.",
+      "**Bioassay**: **Avena curvature test**."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "7.9 Gibberellins",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "7.9 Gibberellins",
+     "items": [
+      "From the fungus ***Gibberella fujikuroi*** — rice **bakanae disease** (extreme stem elongation), **Kurosawa (1926)**; crystals by **Yabuta and Sumiki (1938)**.",
+      "Made in young leaves, seeds, roots, stem tips from **mevalonic acid**; **non-polar** transport; > **150** kinds; **GA₃** most common; gibbane ring (diterpene, 4 isoprene units).",
+      "Most striking: **stem (internode) elongation** — genetically dwarf → phenotypically tall (e.g. dwarf maize).",
+      "**Bolting** in rosette plants (beet, cabbage) before flowering.",
+      "Breaks bud and seed dormancy; in barley and wheat seeds makes **amylase** → sugar → germination.",
+      "Parthenocarpy in **tomato, apple, pear**; bigger grapes and longer bunches; flowering in **long-day** plants; replaces **vernalization**.",
+      "Usually inhibits root growth; delays senescence; prevents abscission; **male flowers on female plants**.",
+      "**Bioassay**: **α-amylase** bioassay."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "7.9 Cytokinins",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "7.9 Cytokinins",
+     "items": [
+      "Term by **Letham**. First cytokinin **kinetin** by **Skoog and Miller (1954)** — tobacco callus grew with **coconut milk** and degraded **herring-sperm DNA**. Kinetin = **6-furfuryl amino purine**.",
+      "First natural cytokinin **zeatin** from unripe **maize grains** (Letham). Synthetic: **6-benzyl adenine**. Seven kinds known; also in banana flowers, apple, tomato, coconut milk.",
+      "Effects: **cell division** (and enlargement); **high cytokinin : auxin → shoots**, **low ratio → roots**.",
+      "Promotes lateral buds — **reverses apical dominance**.",
+      "**Delays senescence** (Richmond and Lang, 1957); breaks dormancy; interfascicular cambium; RNA synthesis.",
+      "**Bioassay**: **chlorophyll retention test**."
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "7.9 Ethylene and abscisic acid",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "7.9 Ethylene and abscisic acid",
+     "items": [
+      "Ethylene **causes** apical dominance and retards flowering in most plants. Degreening by ethylene = **trickle degreening**.",
+      "ABA **inhibits flowering in long-day** plants and **stimulates it in short-day** plants.",
+      "Promoters: auxin, gibberellin, cytokinin. Inhibitors: ethylene, ABA. All are growth regulators."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "The two inhibitors",
+     "head": [
+      "",
+      "Ethylene",
+      "Abscisic acid (ABA)"
+     ],
+     "rows": [
+      [
+       "Nature",
+       "the **only gaseous** hormone; simple hydrocarbon",
+       "15-carbon **sesquiterpenoid** from mevalonic acid"
+      ],
+      [
+       "History",
+       "Denny (1924) ripening; Crocker (1930) ripening hormone; Gane (1934) plants make it",
+       "abscisin I, II in cotton bolls (Carns and Addicott); **dormin** from Acer buds (Wareing, 1963)"
+      ],
+      [
+       "Source",
+       "roots, shoot apex, **ripening fruits**; **ethephon (ethrel)** releases it in water",
+       "leaves, fruits, roots, seeds"
+      ],
+      [
+       "Main effects",
+       "**fruit ripening** (banana, apple, mango); abscission; senescence; epinasty; **degreening** (chlorophyllase); flowering in **pineapple** only; lateral roots; breaks dormancy",
+       "**dormancy** of buds and seeds; abscission; senescence; stops cell division and cambium; **closes stomata** (K⁺ out) → antitranspirant; **stress hormone**"
+      ],
+      [
+       "Bioassay",
+       "**triple pea test**",
+       "**inhibition of α-amylase** test"
+      ]
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "7.10 Photoperiodism",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "7.10 Photoperiodism",
+     "items": [
+      "**Garner and Allard (1920)**: soybean and **Maryland Mammoth tobacco** — only day length (not temperature, food, moisture) controlled flowering.",
+      "The **leaf** receives the stimulus (**Knoff, 1934**); defoliated plants do not flower.",
+      "The stimulus is a hormone-like chemical, **florigen**, carried in the **phloem**."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Plant groups",
+     "head": [
+      "Group",
+      "Needs",
+      "Dark break with a flash of light",
+      "Examples"
+     ],
+     "rows": [
+      [
+       "Short-day (long-night)",
+       "day **shorter** than the critical period; **long unbroken night**",
+       "**no flowering**",
+       "Dahlia, Aster, tobacco, Chrysanthemum, soybean, Xanthium"
+      ],
+      [
+       "Long-day (short-night)",
+       "day **longer** than the critical period",
+       "still flowers",
+       "pea, radish, sugar beet, cabbage, spinach, wheat, poppy"
+      ],
+      [
+       "Day-neutral",
+       "any day length",
+       "—",
+       "cucumber, tomato, cotton, sunflower, maize, balsam"
+      ]
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "7.10 Phytochrome",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "7.10 Phytochrome",
+     "items": [
+      "**Hendricks and Borthwick (1952)**: a flash of **red light (660 nm)** in the night stops SDP flowering; **far-red (730 nm)** right after it restores flowering.",
+      "The receptor = **phytochrome**, a bili-protein pigment in the cell membrane of green cells, in two forms: **Pr** and **Pfr**.",
+      "Pr absorbs red → Pfr; Pfr absorbs far-red → Pr.",
+      "By day **Pfr** builds up: it **inhibits SDP**, **promotes LDP**. In the dark Pfr → Pr, which promotes SDP and inhibits LDP.",
+      "Light control of form = **photomorphogenesis**."
+     ]
+    }
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "7.11 Vernalization",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "7.11 Vernalization",
+     "items": [
+      "Early flowering by **chilling** — first noted by **Klippart** with winter and spring wheat; term **vernalization (yarovization)** by **T. D. Lysenko (1928)**; Chouard (1960) defined it.",
+      "Winter wheat sown in spring will not flower that summer; chilled germinated seeds behave like spring wheat.",
+      "Treatment: seeds or seedlings at **1–6 °C** for **1 to 1½ months**.",
+      "Site: **shoot apical meristem**; effective at seed stage in annuals.",
+      "Stimulus: **vernalin** (Melchers), can pass across a **graft** (1939).",
+      "High temperature undoes it = **devernalization**. Gibberellin can replace the cold.",
+      "Uses: shorter juvenile phase, early flowering; crops grown where they normally would not."
+     ]
+    }
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "7.12 Mineral nutrition — essential elements",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "7.12 Mineral nutrition — essential elements",
+     "items": [
+      "About **36–40** elements are used; absorbed as ions through root zones of elongation and growth. Plant ash proves uptake.",
+      "**C** from air CO₂ (only source); **H** from water; **O** from air and water — C, H, O are **not minerals**. N comes from soil (mineral and non-mineral).",
+      "Old classes: **macro** (C, H, O, N, P, K, S, Mg, Ca, Fe — structural, nutritive) and **micro** (Zn, Cu, Mn, B, Mo, Cl… — catalytic, as co-factors). Now classed by biochemical function.",
+      "**Arnon and Stout (1939)** criteria: needed for normal growth and reproduction; a **specific function**, not replaceable; **directly involved** in nutrition.",
+      "**Liebig’s law of the minimum**: yield is set by the essential element present in the **smallest** amount.",
+      "Roles: build protoplasm and walls (C, H, O, N, P, S); set osmotic potential; act as catalysts (Fe, Cu, Zn, Mg, Mn, Cl, Mo, B); change membrane permeability; energy compounds (P in ATP, Mg in chlorophyll)."
+     ]
+    }
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "7.12 Role and deficiency of each mineral",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "7.12 Role and deficiency of each mineral",
+     "items": []
+    },
+    {
+     "t": "table",
+     "title": "Book table, column by column",
+     "head": [
+      "Element (ion)",
+      "Main role",
+      "Deficiency sign"
+     ],
+     "rows": [
+      [
+       "N (NO₃⁻, NO₂⁻, NH₄⁺)",
+       "proteins, nucleic acids, vitamins, hormones, ATP, chlorophyll",
+       "stunted growth, **chlorosis**"
+      ],
+      [
+       "P (H₂PO₄⁻, HPO₄²⁻)",
+       "membranes, nucleic acids, all phosphorylation",
+       "poor growth, dull green leaves"
+      ],
+      [
+       "K (K⁺)",
+       "anion–cation balance, protein synthesis, **stomata**, turgidity, enzymes",
+       "**yellow leaf edges**, early death"
+      ],
+      [
+       "Ca (Ca²⁺)",
+       "membrane permeability, **calcium pectate in the middle lamella**",
+       "stunted growth"
+      ],
+      [
+       "Mg (Mg²⁺)",
+       "**chlorophyll**, phosphate enzymes, ribosome structure",
+       "chlorosis"
+      ],
+      [
+       "S (SO₄²⁻)",
+       "proteins, thiamine, biotin, CoA, ferredoxin",
+       "chlorosis"
+      ],
+      [
+       "Fe (Fe³⁺)",
+       "ferredoxin, cytochromes; catalase for chlorophyll",
+       "chlorosis"
+      ],
+      [
+       "Mn (Mn²⁺)",
+       "activates carboxylases",
+       "chlorosis, **grey spots**"
+      ],
+      [
+       "Mo",
+       "nitrogen-metabolism enzymes",
+       "slight growth retardation"
+      ],
+      [
+       "B (BO₃³⁻, B₄O₇²⁻)",
+       "Ca²⁺ use, pollen germination, sugar transport",
+       "**brown heart** disease"
+      ],
+      [
+       "Cu (Cu²⁺)",
+       "activates enzymes",
+       "**die-back** of shoots"
+      ],
+      [
+       "Zn (Zn²⁺)",
+       "carboxylases, carbonic anhydrase, dehydrogenases for **auxin** synthesis",
+       "**malformed leaves**"
+      ],
+      [
+       "Cl (Cl⁻)",
+       "solute and ion balance; **oxygen evolution** in photosynthesis",
+       "poor growth"
+      ]
+     ]
+    }
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "7.12 Deficiency symptoms and toxicity",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "7.12 Deficiency symptoms and toxicity",
+     "items": [
+      "**Mobile** elements (N, Mg, K) move to young parts → signs appear first in **older leaves**.",
+      "**Immobile** elements (S, Ca) → signs first in **young tissues**.",
+      "**Toxicity**: a concentration that cuts dry weight by **10%**. Excess **Mn** competes with Fe and Mg and blocks Ca transport → it shows as Ca, Mg, Fe deficiency.",
+      "One ion cancelling another’s toxic effect = **antagonism**."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Hunger signs",
+     "head": [
+      "Sign",
+      "Meaning"
+     ],
+     "rows": [
+      [
+       "Stunting",
+       "growth retarded, stem short"
+      ],
+      [
+       "Chlorosis",
+       "loss of chlorophyll — yellow leaves"
+      ],
+      [
+       "Necrosis",
+       "local death of leaf tissue"
+      ],
+      [
+       "Mottling",
+       "green and non-green patches"
+      ],
+      [
+       "Abscission",
+       "early fall of flowers, fruits, leaves"
+      ]
+     ]
+    }
+   ],
+   "n": 20
+  },
+  {
+   "t": "step",
+   "title": "7.12 How minerals are absorbed",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "7.12 How minerals are absorbed",
+     "items": [
+      "Most soil minerals are charged, so most are absorbed **actively** (ATP from respiration); some **passively**. Mineral uptake is **independent** of water uptake.",
+      "**Passive**: diffusion, ion exchange, mass flow, **Donnan equilibrium**.",
+      "**Donnan equilibrium**: fixed anions inside the membrane attract extra mobile cations — cations gather even against their gradient.",
+      "**Active**: against the gradient; drops suddenly if roots lack **oxygen**.",
+      "**Carrier hypothesis**: **Hoagland and Davis (1923)** — membrane proteins pump ions in. **Bennet and Clarke (1956)**: a protein joined to **lecithin** is the carrier.",
+      "Minerals go up in the xylem with the transpiration stream; once built into organic molecules they are redistributed by the phloem."
+     ]
+    }
+   ],
+   "n": 21
+  },
+  {
+   "t": "step",
+   "title": "7.13 Nitrogen cycle — fixation",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — the nitrogen cycle in short",
+     "frames": [
+      "<svg viewBox=\"0 0 380 230\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"130\" y=\"10\" width=\"120\" height=\"32\" fill=\"#e6e6ff\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"190\" y=\"31\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">N₂ in the air</text>\n<rect x=\"10\" y=\"95\" width=\"110\" height=\"32\" fill=\"#fff3a8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"65\" y=\"116\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">NH₃ / NH₄⁺</text><rect x=\"260\" y=\"95\" width=\"110\" height=\"32\" fill=\"#c8f0c0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"315\" y=\"116\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">NO₃⁻ (nitrate)</text>\n<rect x=\"130\" y=\"180\" width=\"120\" height=\"32\" fill=\"#ffd9a8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"190\" y=\"201\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">plant / animal protein</text>\n<line x1=\"150\" y1=\"42\" x2=\"70\" y2=\"95\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"30\" y=\"62\" fill=\"#222\" font-size=\"10\">fixation: Rhizobium,</text><text x=\"30\" y=\"75\" fill=\"#222\" font-size=\"10\">cyanobacteria, Haber–Bosch</text>\n<line x1=\"120\" y1=\"111\" x2=\"260\" y2=\"111\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"150\" y=\"104\" fill=\"#222\" font-size=\"10\">nitrification</text><text x=\"128\" y=\"136\" fill=\"#222\" font-size=\"10\">Nitrosomonas → Nitrobacter</text>\n<line x1=\"315\" y1=\"95\" x2=\"240\" y2=\"42\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"282\" y=\"62\" fill=\"#222\" font-size=\"10\">denitrification</text><text x=\"282\" y=\"75\" fill=\"#222\" font-size=\"10\">(Pseudomonas…)</text>\n<line x1=\"300\" y1=\"127\" x2=\"235\" y2=\"180\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"282\" y=\"160\" fill=\"#222\" font-size=\"10\">assimilation</text><line x1=\"140\" y1=\"180\" x2=\"70\" y2=\"127\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"15\" y=\"165\" fill=\"#222\" font-size=\"10\">ammonification</text><text x=\"15\" y=\"178\" fill=\"#222\" font-size=\"10\">(decomposers)</text>\n<text x=\"256\" y=\"20\" fill=\"#222\" font-size=\"10\">lightning:</text><text x=\"256\" y=\"32\" fill=\"#222\" font-size=\"10\">NO → NO₂ → HNO₃</text><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs></svg>"
+     ]
+    },
+    {
+     "t": "points",
+     "title": "7.13 Nitrogen cycle — fixation",
+     "items": [
+      "N₂ has a strong **triple bond** (N≡N) and is inert; nitrogen is the **limiting nutrient** in farms. Plants need it as **nitrate**.",
+      "**Physical (lightning)**: N₂ + O₂ → 2NO; 2NO + O₂ → 2NO₂; with rain → nitrous and **nitric acid**; with soil Ca or K salts → **nitrates**.",
+      "**Industrial — Haber–Bosch**: N₂ + 3H₂ → 2NH₃ at about **450 °C, 200 atm**; ammonia → **urea** (less toxic). Nearly **80%** of nitrogen in human tissues comes from this process.",
+      "**Biological** fixation by **diazotrophs** — about **70%** of natural fixation; symbiotic or free-living; cyanobacteria fix it in **heterocysts**.",
+      "It is **endothermic**: **16 ATP** per N₂ → N₂ + 8H⁺ + 8e⁻ + 16 ATP → 2NH₃ + H₂ + 16 ADP + 16 Pi.",
+      "**Symbiotic**: **Rhizobium** in root nodules of **Fabaceae** (beans, gram, groundnut)."
+     ]
+    }
+   ],
+   "n": 22
+  },
+  {
+   "t": "step",
+   "title": "7.13 Nitrification, ammonification, denitrification",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "7.13 Nitrification, ammonification, denitrification",
+     "items": [
+      "Nitrifying bacteria are **chemoautotrophs**; nitrification is **exothermic**.",
+      "Soil N is also restored by animal wastes (ammonia, urea, uric acid)."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Steps and microbes",
+     "head": [
+      "Step",
+      "Change",
+      "Organisms"
+     ],
+     "rows": [
+      [
+       "Nitrification 1",
+       "ammonia → **nitrite**",
+       "**Nitrosomonas, Nitrosococcus**"
+      ],
+      [
+       "Nitrification 2",
+       "nitrite → **nitrate**",
+       "**Nitrobacter**"
+      ],
+      [
+       "Ammonification",
+       "dead organic N → amino acids → **ammonia**",
+       "fungi, actinomycetes, ammonifying bacteria"
+      ],
+      [
+       "Denitrification",
+       "nitrate → NO₂ → NO → **N₂** gas",
+       "anaerobic **Pseudomonas denitrificans**, Bacillus, Paracoccus"
+      ],
+      [
+       "Sedimentation",
+       "nitrates washed to the sea or leached deep",
+       "—"
+      ]
+     ]
+    }
+   ],
+   "n": 23
+  },
+  {
+   "t": "step",
+   "title": "7.13 Nitrogen assimilation",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "7.13 Nitrogen assimilation",
+     "items": [
+      "Nitrate → (plastid **nitrite reductase**) → **ammonia**, which is toxic and is used at once to make amino acids.",
+      "**Reductive amination**: α-ketoglutaric acid + NH₄⁺ + NADPH₂ → (glutamate dehydrogenase) → **glutamic acid** + H₂O + NADP.",
+      "**Transamination**: glutamic acid + oxaloacetic acid → (aminotransferase) → α-ketoglutaric acid + **aspartic acid**.",
+      "**Amidation**: glutamic acid → **glutamine**; aspartic acid → **asparagine** (extra amino group, uses ATP). Amides travel in the **xylem**.",
+      "From plants nitrogen passes along food chains to animals and decomposers."
+     ]
+    }
+   ],
+   "n": 24
   },
   {
    "t": "step",
@@ -153,35 +864,60 @@
      "t": "table",
      "title": "Key facts",
      "head": [
-      "Topic",
-      "Fact",
+      "Item",
+      "Fact / formula",
       "Remember it as"
      ],
      "rows": [
       [
-       "Growth curve",
-       "sigmoid (S)",
-       "lag–log–stationary"
+       "Arithmetic growth",
+       "Lt = L₀ + rt",
+       "straight line"
       ],
       [
-       "Short-day plant",
-       "needs a long night",
-       "critical dark period"
+       "Geometric growth",
+       "W₁ = W₀ eʳᵗ",
+       "J curve"
       ],
       [
-       "Receptor",
-       "phytochrome (Pr ⇌ Pfr)",
-       "red / far-red"
+       "AGR / RGR",
+       "dn/dt ; AGR ÷ initial size",
+       "5 on 5 = 100%, 5 on 50 = 10%"
       ],
       [
-       "Nitrification",
-       "Nitrosomonas → Nitrobacter",
-       "NH₃ → NO₂⁻ → NO₃⁻"
+       "Phytochrome",
+       "Pr ⇄ Pfr (660 / 730 nm)",
+       "red → Pfr, far-red → Pr"
+      ],
+      [
+       "Vernalization",
+       "1–6 °C for 1–1½ months",
+       "shoot apex senses"
+      ],
+      [
+       "N fixation cost",
+       "16 ATP per N₂",
+       "2NH₃ + H₂"
+      ],
+      [
+       "Haber–Bosch",
+       "450 °C, 200 atm",
+       "N₂ + 3H₂ → 2NH₃"
+      ],
+      [
+       "Optimum growth temp.",
+       "25–35 °C",
+       "—"
+      ],
+      [
+       "Bioassays",
+       "Avena curvature / α-amylase / chlorophyll retention / triple pea / α-amylase inhibition",
+       "IAA / GA / CK / ethylene / ABA"
       ]
      ]
     }
    ],
-   "n": 5
+   "n": 25
   },
   {
    "t": "step",
@@ -199,24 +935,39 @@
      ],
      "rows": [
       [
-       "Hormone from its job",
-       "bolting",
-       "gibberellin"
+       "Hormone ↔ effect",
+       "bolting, apical dominance, ripening, stomata closing",
+       "hormone steps"
       ],
       [
-       "Kind of growth",
-       "leaf size vs flowering",
-       "quantitative vs qualitative"
+       "Hormone ↔ discoverer",
+       "Went, Kurosawa, Skoog–Miller, Wareing",
+       "discovery tables"
       ],
       [
-       "Step of N cycle",
-       "NO₂⁻ → NO₃⁻",
-       "Nitrobacter"
+       "Growth maths",
+       "find Lt, RGR",
+       "formula table"
+      ],
+      [
+       "Photoperiod",
+       "SDP/LDP/DNP examples, red / far-red",
+       "group table"
+      ],
+      [
+       "Mineral ↔ deficiency",
+       "brown heart, die-back, grey spots",
+       "mineral table"
+      ],
+      [
+       "Nitrogen cycle",
+       "which bacterium does which step",
+       "cycle tables"
       ]
      ]
     }
    ],
-   "n": 6
+   "n": 26
   },
   {
    "t": "step",
@@ -233,21 +984,45 @@
      ],
      "rows": [
       [
-       "Hormone for fruit ripening?",
-       "ethylene."
+       "A root 4 cm long grows at a steady 0.5 cm/day. Length after 10 days?",
+       "Lt = L₀ + rt = 4 + 0.5 × 10 = **9 cm**."
       ],
       [
-       "Cold treatment for flowering?",
-       "vernalization."
+       "Leaf A 10 cm² → 15 cm² in a day; leaf B 40 cm² → 45 cm². Compare AGR and RGR.",
+       "AGR both **5 cm²/day**; RGR A = 50%, B = **12.5%** → A grows more efficiently."
       ],
       [
-       "Increase in leaf size?",
-       "quantitative growth."
+       "A cell culture doubles every hour from 100 cells. Cells after 5 hours?",
+       "Geometric: 100 × 2⁵ = **3200**."
+      ],
+      [
+       "A short-day plant gets a long night broken by a red flash, then a far-red flash. Does it flower?",
+       "**Yes** — far-red turns Pfr back to Pr."
+      ],
+      [
+       "Which hormone turns a dwarf maize plant tall?",
+       "**Gibberellin (GA₃)**."
+      ],
+      [
+       "Callus forms many shoots. What ratio was used?",
+       "**High cytokinin : auxin**."
+      ],
+      [
+       "Old leaves of a plant turn yellow first. Which element is likely short: N or Ca?",
+       "**Nitrogen** — mobile, so old leaves lose it first."
+      ],
+      [
+       "How many ATP are needed to fix 3 molecules of N₂?",
+       "3 × 16 = **48 ATP**."
+      ],
+      [
+       "Name the bacterium that turns nitrite into nitrate.",
+       "**Nitrobacter**."
       ]
      ]
     }
    ],
-   "n": 7
+   "n": 27
   },
   {
    "t": "step",
@@ -257,17 +1032,25 @@
    "blocks": [
     {
      "t": "points",
-     "title": "5 questions — answers in brackets",
+     "title": "13 questions — answers in brackets",
      "items": [
-      "Gaseous hormone? [ethylene]",
-      "Stress hormone? [ABA]",
-      "Pigment in photoperiodism? [phytochrome]",
-      "NH₃ → NO₂⁻ bacterium? [Nitrosomonas]",
-      "Shape of growth curve? [sigmoid]"
+      "Who built the crescograph? [Sir J. C. Bose]",
+      "First plant hormone found? [auxin]",
+      "Precursor of IAA? [tryptophan]",
+      "Bakanae disease fungus? [Gibberella fujikuroi]",
+      "First cytokinin? [kinetin — Skoog and Miller, 1954]",
+      "Only gaseous hormone? [ethylene]",
+      "Stress hormone? [abscisic acid]",
+      "Bioassay of cytokinin? [chlorophyll retention test]",
+      "Who coined photoperiodism? [Garner and Allard, 1920]",
+      "Organ sensing photoperiod? [leaf]",
+      "Term vernalization by? [T. D. Lysenko, 1928]",
+      "Brown heart disease is due to lack of? [boron]",
+      "Symbiotic N-fixer of legumes? [Rhizobium]"
      ]
     }
    ],
-   "n": 8
+   "n": 28
   },
   {
    "t": "step",
@@ -279,13 +1062,18 @@
      "t": "imp",
      "title": "Last look",
      "items": [
-      "Auxin elongation; GA bolting; CK division; ethylene ripening; ABA stress.",
-      "Short-day plant = long-night plant.",
-      "Nitrosomonas → Nitrobacter."
+      "Meristems: apical, intercalary, lateral; lag → log → stationary; sigmoid curve.",
+      "Lt = L₀ + rt; W₁ = W₀eʳᵗ; AGR vs RGR.",
+      "Differentiation, dedifferentiation, redifferentiation; heterophylly.",
+      "Auxin (Went, IAA, apical dominance, 2,4-D), GA (Kurosawa, bolting, dwarf → tall), CK (Skoog–Miller, kinetin, delays senescence), ethylene (ripening, gas), ABA (dormancy, stomata, stress).",
+      "SDP / LDP / DNP; Pr ⇄ Pfr at 660 / 730 nm.",
+      "Vernalization 1–6 °C; Lysenko; devernalization.",
+      "Arnon–Stout criteria; Liebig minimum; deficiency table; mobile vs immobile.",
+      "N cycle: fixation (16 ATP), nitrification (Nitrosomonas → Nitrobacter), denitrification (Pseudomonas), assimilation (amination, transamination, amides)."
      ]
     }
    ],
-   "n": 9
+   "n": 29
   },
   {
    "t": "step",
@@ -297,21 +1085,37 @@
      "t": "trick",
      "items": [
       [
-       "Hormones",
-       "one job each — the paper gives the job."
+       "Hormone jobs",
+       "Auxin = Apex rules; Gibberellin = Giant stem; Cytokinin = Cell division; Ethylene = Eat-ready fruit; ABA = All stop (dormancy, stomata)."
+      ],
+      [
+       "SDP = long night",
+       "interrupt the night → SDP fails, LDP flowers."
+      ],
+      [
+       "Mobile minerals",
+       "“N-Mg-K move away” → old leaves show it first."
+      ],
+      [
+       "Nitrifiers",
+       "Nitroso- makes nitrite (s), Nitro-bacter makes nitrate."
       ]
      ]
     }
    ],
    "quick": 1,
-   "n": 10
+   "n": 30
   },
   {
    "t": "trap",
    "title": "Traps — where students lose marks",
    "items": [
-    "Short-day plants need a short day (wrong — they need a long night).",
-    "Swapping Nitrosomonas and Nitrobacter."
+    "Calling ethylene a growth promoter — it is an inhibitor.",
+    "Saying SDPs need short nights — they need long, unbroken nights.",
+    "Thinking the stem tip receives the photoperiod — it is the leaf (vernalization is sensed by the shoot apex).",
+    "Saying a high auxin : cytokinin ratio gives shoots — it gives roots.",
+    "Calling C, H, O minerals.",
+    "Mixing nitrification (aerobic, to nitrate) with denitrification (anaerobic, to N₂)."
    ]
   }
  ]
