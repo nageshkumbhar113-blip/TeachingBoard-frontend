@@ -2,9 +2,9 @@
  "id": "cb12_health",
  "lesson": "Human Health and Diseases",
  "title": "Human Health and Diseases",
- "sub": "immunity (innate, acquired), antibodies, vaccines, common diseases and pathogens, cancer, adolescence and addiction",
- "read_min": 20,
- "paper_q": "",
+ "sub": "health and hygiene; innate and acquired immunity; lymphocytes and antigen-presenting cells; vaccination; antibody structure; antigen–antibody reaction; ABO and Rh blood groups; diseases — malaria, amoebiasis, ascariasis, filariasis, typhoid, pneumonia, common cold, ringworm, dengue; cancer; AIDS; adolescence; addiction and drug abuse",
+ "read_min": 40,
+ "paper_q": "about 4–6 questions in the paper",
  "blocks": [
   {
    "t": "focus",
@@ -12,7 +12,7 @@
    "items": [
     {
      "stars": 3,
-     "topic": "Immunity, antibodies, diseases with pathogens and carriers, cancer, drugs",
+     "topic": "Immunity types, antibody parts, blood groups, pathogens and vectors, cancer types and carcinogens, HIV, drugs and their plants",
      "form": "",
      "keys": [
       "cb_health"
@@ -32,28 +32,28 @@
      "root": "This lesson",
      "kids": [
       {
-       "h": "Health and immunity: innate and acquired"
+       "h": "Health (WHO) and hygiene"
       },
       {
-       "h": "Cells of immunity: B and T lymphocytes; antigen and antibody"
+       "h": "10.1 Immunity: innate (barriers, antimicrobials, cells, fever, APPs) and acquired (active, passive)"
       },
       {
-       "h": "Antibody structure (H₂L₂) and types IgG, IgA, IgM, IgD, IgE"
+       "h": "Cells of immunity: B and T lymphocytes, antigen-presenting cells; vaccination"
       },
       {
-       "h": "Active and passive immunity; vaccines"
+       "h": "10.2 Antibody structure; antigen–antibody complex; ABO and Rh blood groups"
       },
       {
-       "h": "Allergy, autoimmunity; AIDS"
+       "h": "10.3 Diseases: kinds; malaria, amoebiasis, ascariasis, filariasis, typhoid, pneumonia, common cold, ringworm, dengue"
       },
       {
-       "h": "Common diseases: bacterial, viral, protozoan, helminth, fungal"
+       "h": "Cancer: tumours, kinds, causes, carcinogens, treatment"
       },
       {
-       "h": "Cancer: causes, types, detection, treatment"
+       "h": "AIDS: HIV, spread, stages, tests, treatment, prevention"
       },
       {
-       "h": "Adolescence; drug and alcohol abuse"
+       "h": "10.4 Adolescence  ·  10.5 Addiction and drug abuse"
       }
      ]
     }
@@ -70,13 +70,17 @@
      "t": "imp",
      "title": "Remember",
      "items": [
-      "**Antigen**: a foreign substance that starts an immune response.",
-      "**Antibody**: a Y-shaped protein of 2 heavy + 2 light chains (H₂L₂).",
-      "IgG crosses the placenta; IgA is in colostrum; IgE causes allergy.",
-      "**Active immunity**: own antibodies (infection, vaccine); **passive**: ready-made antibodies.",
-      "**Interferons**: proteins from virus-infected cells that protect other cells.",
-      "HIV attacks helper T cells; ELISA detects it.",
-      "**Metastasis**: cancer cells spread to new places."
+      "**Health (WHO)**: complete physical, mental and social well-being, not merely absence of disease. **Hygiene**: the science of the rules of health.",
+      "**Immunity**: resistance of the host to pathogens and foreign antigens. **Immunology**: its study.",
+      "**Antigen**: a foreign substance that triggers an immune response. **Antibody**: a protective protein made against it.",
+      "**Innate immunity**: inborn, non-specific (or specific) resistance from genetic make-up.",
+      "**Acquired immunity**: resistance gained during life — specific, diverse, self/non-self aware, with memory.",
+      "**Vaccination**: giving a vaccine (killed/weakened pathogen or its antigen) to protect against that pathogen.",
+      "**Serology**: study of antigen–antibody reactions.",
+      "**Incubation period**: time from entry of a pathogen to the first signs of disease.",
+      "**Metastasis**: spread of cancer cells by blood or lymph to form secondary tumours.",
+      "**Adolescence**: 10–19 years — from appearance of secondary sexual characters to the end of body growth.",
+      "**Addiction**: compulsive use of a substance (or behaviour) despite harm. **Dependence**: withdrawal symptoms when the regular dose is stopped."
      ]
     }
    ],
@@ -84,53 +88,865 @@
   },
   {
    "t": "step",
-   "title": "Disease → pathogen → carrier",
+   "title": "Health and hygiene",
    "goal": "understand, then use",
    "min": 3,
    "blocks": [
     {
-     "t": "table",
-     "title": "Common diseases",
-     "head": [
-      "Disease",
-      "Pathogen",
-      "Spread / test"
-     ],
-     "rows": [
-      [
-       "Typhoid",
-       "Salmonella typhi",
-       "Widal test"
-      ],
-      [
-       "Malaria",
-       "Plasmodium",
-       "female Anopheles"
-      ],
-      [
-       "Dengue, chikungunya",
-       "virus",
-       "Aedes"
-      ],
-      [
-       "Filariasis",
-       "Wuchereria bancrofti",
-       "Culex"
-      ],
-      [
-       "Ringworm",
-       "Microsporum, Trichophyton",
-       "contact"
-      ],
-      [
-       "AIDS",
-       "HIV",
-       "ELISA"
-      ]
+     "t": "points",
+     "title": "Health and hygiene",
+     "items": [
+      "Health also reflects metabolic and functional efficiency; it is a birth right.",
+      "Good health needs hygienic balanced diet, clean water, personal and community hygiene, exercise, knowledge of diseases, waste disposal and **vector control**.",
+      "The immune system resists the many foreign agents met daily; **resistance** = ability to prevent damage or disease."
      ]
     }
    ],
    "n": 3
+  },
+  {
+   "t": "step",
+   "title": "10.1 Immunity — the two kinds",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — kinds of immunity",
+     "frames": [
+      "<svg viewBox=\"0 0 380 200\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"140\" y=\"8\" width=\"100\" height=\"28\" fill=\"#e6e6ff\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"190\" y=\"27\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Immunity</text>\n<line x1=\"165\" y1=\"36\" x2=\"80\" y2=\"62\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"215\" y1=\"36\" x2=\"300\" y2=\"62\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"20\" y=\"62\" width=\"120\" height=\"28\" fill=\"#fff3a8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"80\" y=\"81\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">Innate (inborn)</text><rect x=\"240\" y=\"62\" width=\"120\" height=\"28\" fill=\"#c8f0c0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"300\" y=\"81\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">Acquired</text>\n<text x=\"20\" y=\"110\" fill=\"#222\" font-size=\"10\">barriers, complement,</text><text x=\"20\" y=\"123\" fill=\"#222\" font-size=\"10\">interferons, phagocytes,</text><text x=\"20\" y=\"136\" fill=\"#222\" font-size=\"10\">NK cells, fever, APPs</text>\n<line x1=\"275\" y1=\"90\" x2=\"230\" y2=\"112\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"325\" y1=\"90\" x2=\"350\" y2=\"112\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"180\" y=\"112\" width=\"90\" height=\"24\" fill=\"#d6f5d0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"225\" y=\"129\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">Active</text><rect x=\"290\" y=\"112\" width=\"80\" height=\"24\" fill=\"#d6f5d0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"330\" y=\"129\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">Passive</text>\n<text x=\"180\" y=\"155\" fill=\"#222\" font-size=\"10\">natural: infection</text><text x=\"180\" y=\"168\" fill=\"#222\" font-size=\"10\">artificial: vaccine</text><text x=\"180\" y=\"181\" fill=\"#222\" font-size=\"10\">long-lasting</text><text x=\"290\" y=\"155\" fill=\"#222\" font-size=\"10\">natural: placenta,</text><text x=\"290\" y=\"168\" fill=\"#222\" font-size=\"10\">colostrum; artificial:</text><text x=\"290\" y=\"181\" fill=\"#222\" font-size=\"10\">serum — short</text></svg>"
+     ]
+    },
+    {
+     "t": "points",
+     "title": "10.1 Immunity — the two kinds",
+     "items": [
+      "Concept started by **Edward Jenner** (England) with the **cowpox** vaccine against **smallpox**.",
+      "The immune system tells **self** from **non-self**."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "10.1 Innate immunity",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "10.1 Innate immunity",
+     "items": [
+      "Innate immunity is **not** changed by earlier contact with microbes or by immunization."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Parts of innate defence",
+     "head": [
+      "Defence",
+      "Examples"
+     ],
+     "rows": [
+      [
+       "Barriers",
+       "intact skin (salt of dried sweat, sebaceous fatty acids kill microbes); nose hairs and mucus; **cough reflex**; saliva; **stomach acid**; urine flushing; **spermine and zinc** in semen"
+      ],
+      [
+       "Tears",
+       "**lysozyme** (described by **A. Fleming**) — heat-labile basic protein, a **muramidase**, acts on some Gram-positive bacteria"
+      ],
+      [
+       "Antimicrobials in blood",
+       "**complement** (> 30 serum proteins; complement cascade); **interferons** (cytokines from virus-infected cells and some WBCs)"
+      ],
+      [
+       "Cells",
+       "**phagocytes** (Metchnikoff, 1882): microphages, macrophages; **natural killer (NK) cells** against viruses and tumours"
+      ],
+      [
+       "Fever",
+       "speeds defence, boosts interferon"
+      ],
+      [
+       "Acute-phase proteins",
+       "**C-reactive protein**, mannose-binding protein, α-1-acid glycoprotein, serum amyloid P — rise suddenly after infection or injury"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "10.1 Acquired immunity",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "10.1 Acquired immunity",
+     "items": [
+      "Features: **specificity**, **diversity**, **self/non-self discrimination**, **memory** (second meeting gives a quicker, stronger response).",
+      "Active = the body makes antibodies; passive = antibodies are received ready-made."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Four kinds",
+     "head": [
+      "Kind",
+      "How",
+      "Example",
+      "Lasts"
+     ],
+     "rows": [
+      [
+       "Natural active",
+       "after infection",
+       "lifelong immunity after **measles**",
+       "long"
+      ],
+      [
+       "Artificial active",
+       "**vaccine**",
+       "polio vaccine, **BCG**",
+       "temporary or permanent"
+      ],
+      [
+       "Natural passive",
+       "mother’s antibodies via **placenta** and **colostrum**/breast milk",
+       "newborn",
+       "short"
+      ],
+      [
+       "Artificial passive",
+       "ready-made antibodies (serum)",
+       "antibodies from **hyper-immunised horses** against **rabies**",
+       "short"
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Cells of the immune system",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Cells of the immune system",
+     "items": [
+      "Lymphocytes come from **haemocytoblasts** (foetal liver, adult bone marrow).",
+      "**B-lymphocytes**: mature in gut-associated bursal lymphoid tissue (tonsils, **Peyer’s patches**) → **humoral / antibody-mediated immunity (AMIS)**.",
+      "**T-lymphocytes**: mature in the **thymus** → **cell-mediated immunity (CMIS)**.",
+      "T-cell clone: **helper** (lymphokines; activate B cells, macrophages), **killer / cytotoxic** (punch holes with **perforins**; kill infected and cancer cells), **suppressor** (stop attack on own cells), **memory**.",
+      "Activated B cell → **plasma cells** (antibodies) + **memory B cells**.",
+      "Free antibodies: **agglutination**, **opsonisation** (coating for phagocytosis), **neutralisation** of toxins.",
+      "**Antigen-presenting cells**: engulf and process antigens and show them on their surface to activate helper T cells."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Vaccination",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Vaccination",
+     "items": [
+      "Vaccines “teach” the immune system to recognise a pathogen and remember it.",
+      "Vaccine forms: a protein or sugar of the pathogen; dead/inactivated pathogen; **toxoid**; weakened (**attenuated**) pathogen.",
+      "Primary prevention; controlled measles, polio, tetanus, whooping cough; **smallpox eradicated**; herd protection when many are vaccinated.",
+      "Vaccination gives **artificial active** immunity. Vaccines are tested thoroughly; side effects are rare and mild."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "10.2 Antibody structure",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — a Y-shaped antibody",
+     "frames": [
+      "<svg viewBox=\"0 0 360 210\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><path d=\"M180 200 L180 110 L110 30\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"8\"/><path d=\"M190 200 L190 110 L260 30\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"8\"/>\n<path d=\"M165 112 L100 45\" fill=\"none\" stroke=\"#d6461e\" stroke-width=\"6\"/><path d=\"M205 112 L270 45\" fill=\"none\" stroke=\"#d6461e\" stroke-width=\"6\"/>\n<rect x=\"88\" y=\"22\" width=\"40\" height=\"34\" fill=\"none\" stroke=\"#1e7d32\" stroke-width=\"2\"/><rect x=\"242\" y=\"22\" width=\"40\" height=\"34\" fill=\"none\" stroke=\"#1e7d32\" stroke-width=\"2\"/><text x=\"60\" y=\"16\" fill=\"#1e7d32\" font-size=\"11\">variable region = paratope</text>\n<line x1=\"175\" y1=\"125\" x2=\"195\" y2=\"125\" stroke=\"#555\" stroke-width=\"2\"/><text x=\"205\" y=\"130\" fill=\"#222\" font-size=\"11\">hinge (S–S bonds)</text><text x=\"198\" y=\"185\" fill=\"#222\" font-size=\"11\">constant region</text>\n<text x=\"20\" y=\"110\" fill=\"#d6461e\" font-size=\"11\">light chain</text><text x=\"280\" y=\"110\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"11\">heavy chain</text></svg>"
+     ]
+    },
+    {
+     "t": "points",
+     "title": "10.2 Antibody structure",
+     "items": [
+      "Antibodies = **immunoglobulins (Ig)**, glycoproteins made by **plasma cells** at about **2000 molecules per second**.",
+      "**Y-shaped**: **2 heavy (H) + 2 light (L) chains** joined by **disulfide (–S–S–) bonds**; joint of arms and stem = **hinge**.",
+      "Each chain has a **variable** and a **constant** region; the variable tips form the **antigen-binding site (paratope)**.",
+      "Two binding sites → **bivalent**.",
+      "Classes: IgG, IgA, IgM, IgD, IgE."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "10.2 Antigen–antibody complex",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "10.2 Antigen–antibody complex",
+     "items": [
+      "Antigen’s binding parts = **antigenic determinants (epitopes)**; antibody’s = **paratopes**.",
+      "They fit in a **lock-and-key** way; small changes in the variable region make each antibody specific.",
+      "Many RBC antigen systems: ABO, Rh, Duffy, Kidd, Lewis, P, MNS, **Bombay** group."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "10.2 ABO blood groups",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "10.2 ABO blood groups",
+     "items": [
+      "**Karl Landsteiner (1900)** found A, B, O; **AB** found by his students **Decastello and Sturli (1902)**; Nobel Prize to Landsteiner.",
+      "Antigens = **agglutinogens**; antibodies = **agglutinins**.",
+      "**AB** = universal recipient (no antibodies); **O** = universal donor (no antigens).",
+      "The book writes the O allele as a capital I with a raised O; here it is written **i** — same allele, recessive to Iᴬ and Iᴮ."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "ABO system",
+     "head": [
+      "Group",
+      "Antigen on RBC",
+      "Antibody in plasma",
+      "Genotype"
+     ],
+     "rows": [
+      [
+       "A",
+       "A",
+       "b (anti-B)",
+       "IᴬIᴬ or Iᴬi"
+      ],
+      [
+       "B",
+       "B",
+       "a (anti-A)",
+       "IᴮIᴮ or Iᴮi"
+      ],
+      [
+       "AB",
+       "A and B",
+       "**none**",
+       "IᴬIᴮ"
+      ],
+      [
+       "O",
+       "**none**",
+       "a and b",
+       "ii"
+      ]
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "10.2 Rh factor and HDN",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "10.2 Rh factor and HDN",
+     "items": [
+      "**Rh (D) antigen**: found by **Landsteiner and Wiener (1940)** on RBCs of the **rhesus monkey**.",
+      "D present = **Rh+**; absent = **Rh−**. D is strongly immunogenic in Rh− people.",
+      "**Erythroblastosis foetalis (HDN)**: an **Rh− mother** with an **Rh+ foetus** — foetal cells enter her blood at birth → she makes anti-Rh antibodies → they destroy the RBCs of the **next** Rh+ foetus.",
+      "Prevention: give the Rh− mother **anti-Rh antibody** in every pregnancy with an Rh+ foetus.",
+      "An O Rh+ person **cannot** donate to an O Rh− patient (the D antigen would sensitise the patient)."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "10.3 Kinds of disease",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "10.3 Kinds of disease",
+     "items": [
+      "**Disease**: disturbed functioning of organs due to infection, diet or heredity.",
+      "**Congenital** (from birth; genetic or metabolic; some now treated by gene therapy or enzyme replacement) vs **acquired**.",
+      "Acquired: **communicable / infectious** (malaria…) and **non-communicable** (cancer, deficiency diseases).",
+      "Pathogens: viruses, bacteria, fungi, protists, helminths. Many reach us through a **vector**.",
+      "Parasites: **ectoparasite** (bedbug), **endoparasite** (Plasmodium)."
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "10.3 Malaria",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "10.3 Malaria",
+     "items": [
+      "Protist **Plasmodium**; vector **female Anopheles**. Symptoms 7–15 days after the bite.",
+      "Signs: fever, headache, chills; cycles of high fever, sweating and shivering (4–6 h, every 2 or 3 days); vomiting, convulsions, joint pain, **anaemia** (RBCs burst), haemoglobinuria, enlarged liver, retinal damage, **cerebral malaria**.",
+      "In man: **sporozoites** → liver and RBCs → asexual **schizogony** → **merozoites**; some form **gametocytes** (gamogony).",
+      "In mosquito: fertilization in the **gut** → zygote → **oocyst** → **sporozoites** by meiosis (sporogony) → **salivary glands**.",
+      "Diagnosis: blood smear; rapid tests. Treatment: **artemisinin-based combination therapies (ACTs)** (5 recommended by WHO), quinine.",
+      "Prevention: nets, repellents, insecticides, draining stagnant water, larva-eating fish **Gambusia** (biocontrol)."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Species of Plasmodium (book table)",
+     "head": [
+      "Species",
+      "Incubation",
+      "Fever pattern"
+     ],
+     "rows": [
+      [
+       "P. vivax",
+       "14 days",
+       "every **48 h**"
+      ],
+      [
+       "P. malariae",
+       "28 days",
+       "every **72 h**"
+      ],
+      [
+       "P. ovale",
+       "17 days",
+       "every 48 h"
+      ],
+      [
+       "**P. falciparum**",
+       "12 days",
+       "irregular, 22–48 h — **the only one causing serious illness**"
+      ]
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "10.3 Amoebiasis and ascariasis",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "10.3 Amoebiasis and ascariasis",
+     "items": [
+      "Amoebiasis affects about **15%** of India’s population.",
+      "Prevention: hand washing, boiled or chlorinated water, clean washed food, sanitation, no open defecation."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Two gut diseases",
+     "head": [
+      "",
+      "Amoebiasis (amoebic dysentery)",
+      "Ascariasis"
+     ],
+     "rows": [
+      [
+       "Cause",
+       "protist ***Entamoeba histolytica***",
+       "roundworm ***Ascaris lumbricoides***"
+      ],
+      [
+       "Signs",
+       "diarrhoea, mucus and **blood** in stool, cramps; liver abscess",
+       "gut discomfort, vomiting, fever, worms in stool, **pneumonitis**, **eosinophilia**, weight loss"
+      ],
+      [
+       "Spread",
+       "**faeco-oral**; dirty hands, food, water",
+       "food and drink with **eggs**"
+      ],
+      [
+       "Diagnosis",
+       "stool microscopy",
+       "stool microscopy"
+      ],
+      [
+       "Drugs",
+       "**metronidazole, tinidazole**",
+       "**piperazine, mebendazole, levamisole, pyrantel**"
+      ]
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "10.3 Filariasis",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "10.3 Filariasis",
+     "items": [
+      "Caused by thread-like **nematodes**. Kinds: lymphatic, subcutaneous (**Loa loa**, Mansonella), serous-cavity (Mansonella).",
+      "**Lymphatic filariasis (elephantiasis)**: ***Wuchereria bancrofti***, *Brugia malayi*, *B. timori*.",
+      "Vector: **female Culex** mosquito; larvae enter the skin, moult twice, settle in lymph vessels; incubation **8–16 months**.",
+      "Signs: swollen limbs (**elephantiasis**), **lymphoedema**, thick skin, **hydrocele** (fluid round the testis).",
+      "Drug: **diethylcarbamazine citrate**. Prevention: nets, repellents, mosquito control."
+     ]
+    }
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "10.3 Typhoid and pneumonia",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "10.3 Typhoid and pneumonia",
+     "items": []
+    },
+    {
+     "t": "table",
+     "title": "Two bacterial / mixed infections",
+     "head": [
+      "",
+      "Typhoid",
+      "Pneumonia"
+     ],
+     "rows": [
+      [
+       "Cause",
+       "***Salmonella typhi*** (Gram-negative; O antigen = LPS, H antigen on flagella)",
+       "viruses (influenza, adeno, RSV), bacteria (***Streptococcus pneumoniae***), fungi (*Pneumocystis*), chemical or physical injury"
+      ],
+      [
+       "Signs",
+       "fever up to **104 °F**, rose rash, white-coated tongue, abdominal pain, anorexia",
+       "yellow-green sputum, breathlessness, chest pain, fatigue"
+      ],
+      [
+       "Spread",
+       "food and water; houseflies, cockroaches",
+       "person to person, droplets, shared items"
+      ],
+      [
+       "Test",
+       "**Widal test**",
+       "—"
+      ],
+      [
+       "Treatment",
+       "**chloromycetin**; gall bladder removal in severe cases",
+       "benzyl penicillin, ampicillin, chloramphenicol"
+      ],
+      [
+       "Vaccine",
+       "oral **Ty21a**; injectable polysaccharide (Typhim Vi, Typherix)",
+       "against *Haemophilus influenzae* and *S. pneumoniae* in the first year"
+      ]
+     ]
+    }
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "10.3 Common cold, ringworm, dengue",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "10.3 Common cold, ringworm, dengue",
+     "items": []
+    },
+    {
+     "t": "table",
+     "title": "Three more",
+     "head": [
+      "Disease",
+      "Cause",
+      "Key facts"
+     ],
+     "rows": [
+      [
+       "Common cold (nasopharyngitis, coryza)",
+       "**rhinoviruses**, coronaviruses",
+       "cough, sore throat, runny nose, sneezing, red eyes; prevent by hand washing, covering coughs, sanitizer"
+      ],
+      [
+       "Ringworm (dermatophytosis)",
+       "fungi ***Trichophyton***, ***Microsporum*** (feed on **keratin**)",
+       "red itchy rings; nails → **onychomycosis**; **athlete’s foot**; spread by shared clothes, combs; drugs **nystatin, fluconazole, itraconazole**"
+      ],
+      [
+       "Dengue",
+       "four related **dengue viruses**",
+       "vector **female Aedes**; not spread directly person to person; platelets fall"
+      ]
+     ]
+    }
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "Cancer — tumours and kinds",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Cancer — tumours and kinds",
+     "items": [
+      "Cancer: uncontrolled, purposeless cell division → **tumour**; malignant tumour = cancer. Cancer specialists = **oncologists**.",
+      "**Benign** tumour: slow, stays localized, can still harm (brain tumour) — e.g. **adenoma, fibroid**; may turn malignant.",
+      "**Malignant** tumour: fast, crowds out normal cells, spreads by **metastasis** to form secondary tumours."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Kinds by tissue",
+     "head": [
+      "Kind",
+      "From",
+      "Examples"
+     ],
+     "rows": [
+      [
+       "Carcinoma",
+       "epithelium",
+       "breast, lung, stomach, skin cancer"
+      ],
+      [
+       "Sarcoma",
+       "connective tissue",
+       "osteosarcoma, myosarcoma, chondrosarcoma, liposarcoma"
+      ],
+      [
+       "Lymphoma",
+       "lymphatic tissue",
+       "lymph nodes, spleen"
+      ],
+      [
+       "Leukaemia",
+       "bone marrow — too many immature WBCs",
+       "monocytic, lymphoblastic"
+      ],
+      [
+       "Adenocarcinoma",
+       "glands",
+       "thyroid, pituitary, adrenal"
+      ]
+     ]
+    }
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "Cancer — causes and carcinogens",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Cancer — causes and carcinogens",
+     "items": [
+      "Causes: **chemicals** (nicotine, caffeine, coal and oil smoke, polycyclic hydrocarbons, excess hormones); **radiation** (X, γ, cosmic, **UV** → skin cancer); **oncogenic viruses** with **v-onc genes** (Epstein–Barr virus, papilloma virus); **proto-oncogenes (c-onc)** in normal cells turning active; **addictions** (tobacco → mouth, lips, lungs; alcohol → oesophagus, stomach, liver).",
+      "Breast cancer is commoner in women who avoid breast feeding."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Carcinogen → organ (book table)",
+     "head": [
+      "Carcinogen",
+      "Organ"
+     ],
+     "rows": [
+      [
+       "Soot; coal tar (3,4-benzopyrene)",
+       "skin, lungs"
+      ],
+      [
+       "Cigarette smoke (N-nitrosodimethylene)",
+       "lungs"
+      ],
+      [
+       "Cadmium oxide",
+       "prostate"
+      ],
+      [
+       "**Aflatoxin** (from mould *Aspergillus flavus*)",
+       "**liver**"
+      ],
+      [
+       "2-naphthylamine, 4-aminobiphenyl",
+       "**urinary bladder**"
+      ],
+      [
+       "Mustard gas; nickel and chromium compounds; **asbestos**",
+       "lungs"
+      ],
+      [
+       "Diethylstilbestrol (DES)",
+       "vagina"
+      ],
+      [
+       "Vinyl chloride",
+       "liver"
+      ]
+     ]
+    }
+   ],
+   "n": 20
+  },
+  {
+   "t": "step",
+   "title": "Cancer — treatment",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Cancer — treatment",
+     "items": [
+      "**Chemotherapy**: drugs blocking DNA synthesis; hair loss and anaemia recover later.",
+      "**Radiotherapy**: radiation from **cobalt, iridium, iodine**; X-rays, γ-rays, charged particles.",
+      "**Surgery**: best for some (breast, uterine) tumours, with other therapy.",
+      "**Immunotherapy**: biological response modifiers like **α-interferon** wake the immune system.",
+      "**Supportive therapy**: eases symptoms and side effects.",
+      "**Tata Memorial Hospital**, Kharghar (Mumbai) — under the **Department of Atomic Energy** since 1962."
+     ]
+    }
+   ],
+   "n": 21
+  },
+  {
+   "t": "step",
+   "title": "AIDS — the virus and its spread",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "AIDS — the virus and its spread",
+     "items": [
+      "Caused by **HIV**, a **retrovirus** with **single-stranded RNA**; destroys **T4 (helper) lymphocytes**; opportunistic infections follow.",
+      "First noticed in the **USA, 1981**; India’s first case **April 1986, Tamil Nadu**.",
+      "HIV: spherical, **100–140 nm**; two ssRNA + **reverse transcriptase**; inner **capsid p24**, outer **matrix p17**, lipid envelope with **gp120 and gp41**.",
+      "Most concentrated in **blood, semen, CSF**; less in tears, milk, urine, saliva, vaginal fluid.",
+      "Spread: unsafe sex; blood transfusion and **shared needles**; mother to child (placenta, breast milk); rarely needle injury, infected semen or organs.",
+      "**Not** spread by hugging, mosquitoes, sports, handshakes, shared clothes or swimming pools."
+     ]
+    }
+   ],
+   "n": 22
+  },
+  {
+   "t": "step",
+   "title": "AIDS — stages, tests, control",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "AIDS — stages, tests, control",
+     "items": [
+      "Tests: **ELISA** first; **Western blot** to confirm.",
+      "Treatment: **antiretroviral therapy (ART)** — tenofovir (TDF), efavirenz (EFV), lamivudine (3TC); no cure.",
+      "**World AIDS Day 1 December** (red ribbon); India’s National AIDS Control Programme **1987**; **NACO 1992**.",
+      "Five reference centres: AIIMS New Delhi; National Institute of Virology Pune; NARI Bhosari Pune; Virology centre Vellore; National Institute of Communicable Diseases New Delhi.",
+      "Prevention: education, disposable needles, safe sex, no shared razors or brushes, screened blood, screening of donors, dialysis patients and high-risk pregnant women."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Four stages",
+     "head": [
+      "Stage",
+      "Feature"
+     ],
+     "rows": [
+      [
+       "1",
+       "infection; antibodies in **2–8 weeks**"
+      ],
+      [
+       "2",
+       "**symptom-free carrier**; incubation **6 months – 10 years**"
+      ],
+      [
+       "3",
+       "**AIDS-related complex (ARC)**: long fever, diarrhoea, night sweats, > 10% weight loss"
+      ],
+      [
+       "4",
+       "full **AIDS**: opportunistic infections — pneumonia, TB, **Kaposi’s sarcoma**"
+      ]
+     ]
+    }
+   ],
+   "n": 23
+  },
+  {
+   "t": "step",
+   "title": "10.4 Adolescence",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "10.4 Adolescence",
+     "items": [
+      "WHO age: **10–19**; India’s National Youth Policy: **13–19**.",
+      "Boys: muscles, oily skin, broad shoulders, voice cracking, body and facial hair. Girls: breasts, wide hips, body hair, larger uterus and ovaries.",
+      "Emotional: identity, day-dreaming, mood swings, peer pressure, conflicts with family.",
+      "Mental-health problems often begin now. **Psychoses** (delusions, hallucinations, e.g. depressive psychosis, amnesia, bulimia, anorexia nervosa) vs **neuroses**. WHO guidance: **mhGAP**; prefer non-drug treatment."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Three stages",
+     "head": [
+      "Stage",
+      "Age",
+      "Main changes"
+     ],
+     "rows": [
+      [
+       "Early",
+       "10–14",
+       "secondary sexual characters begin; peak, rapid growth; concrete thinking; body image; close friendships"
+      ],
+      [
+       "Middle",
+       "15–17",
+       "secondary characters almost complete; **~95% adult height**; abstract thinking; peer group; attraction"
+      ],
+      [
+       "Late",
+       "18–19",
+       "full physical maturity; stable identity and relationships"
+      ]
+     ]
+    }
+   ],
+   "n": 24
+  },
+  {
+   "t": "step",
+   "title": "10.5 Addiction and commonly abused drugs",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "10.5 Addiction and commonly abused drugs",
+     "items": [
+      "Addiction works through the brain’s **reward pathway (dopamine)**; the changes are reversible after stopping.",
+      "Causes in teens: little supervision, poor parent–child talk, permissive attitudes, expectations from drugs.",
+      "**Tolerance**: receptors need ever larger doses. **Withdrawal**: anxiety, trembling, nausea, sweating.",
+      "Medical uses: barbiturates, amphetamines, benzodiazepines for insomnia and depression."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Drugs (book)",
+     "head": [
+      "Group",
+      "Source",
+      "Effect"
+     ],
+     "rows": [
+      [
+       "Opioids — **heroin (smack)** = diacetyl morphine",
+       "latex of poppy ***Papaver somniferum***",
+       "**depressant**; binds opioid receptors in CNS and gut"
+      ],
+      [
+       "Cannabinoids — marijuana, hashish, charas, ganja",
+       "inflorescences of ***Cannabis sativa***",
+       "affect heart and blood vessels"
+      ],
+      [
+       "Coca alkaloid — **cocaine**",
+       "***Erythroxylum coca***",
+       "raises **dopamine**; euphoria, then paranoia"
+      ],
+      [
+       "Hallucinogens",
+       "lysergic acid, cannabis, ***Atropa belladonna***, ***Datura***",
+       "unreal perceptions"
+      ]
+     ]
+    }
+   ],
+   "n": 25
+  },
+  {
+   "t": "step",
+   "title": "10.5 Effects of drug and alcohol abuse",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "10.5 Effects of drug and alcohol abuse",
+     "items": [
+      "Immediate: reckless behaviour, vandalism, violence; overdose → **coma, death** (respiratory or heart failure, brain haemorrhage).",
+      "Warning signs: falling marks, absence, poor hygiene, isolation, depression, aggression, changed sleep and appetite.",
+      "Injecting drugs spreads **HIV and hepatitis B**. Alcohol → **liver cirrhosis**, pancreatitis; harms the foetus in pregnancy.",
+      "Sport doping: narcotic analgesics, **anabolic steroids**, diuretics. Females: masculinisation, facial hair, deep voice, irregular cycles. Males: acne, small testes, low sperm count, breast enlargement, baldness, prostate enlargement.",
+      "Control: “prevention is better than cure”; avoid undue pressure; education and counselling; channel energy into sport and study; parents and teachers watch for signs."
+     ]
+    }
+   ],
+   "n": 26
   },
   {
    "t": "step",
@@ -142,40 +958,55 @@
      "t": "table",
      "title": "Key facts",
      "head": [
-      "Topic",
+      "Item",
       "Fact",
       "Remember it as"
      ],
      "rows": [
       [
        "Antibody",
-       "H₂L₂",
-       "disulphide bonds"
+       "2 H + 2 L chains, S–S bonds",
+       "Y, bivalent"
       ],
       [
-       "Placenta",
-       "IgG",
-       ""
+       "Plasma-cell output",
+       "~2000 antibodies per second",
+       "—"
       ],
       [
-       "Colostrum",
-       "IgA",
-       ""
+       "Universal donor / recipient",
+       "O / AB",
+       "O = no antigen; AB = no antibody"
       ],
       [
-       "Allergy",
-       "IgE",
-       "histamine"
+       "Malaria fever",
+       "vivax, ovale 48 h; malariae 72 h; falciparum irregular",
+       "falciparum deadliest"
       ],
       [
-       "Vaccine",
-       "active acquired immunity",
-       "memory cells"
+       "Malaria incubation",
+       "14 / 28 / 17 / 12 days",
+       "vivax / malariae / ovale / falciparum"
+      ],
+      [
+       "HIV size",
+       "100–140 nm; p24 capsid, p17 matrix, gp120/gp41",
+       "retrovirus"
+      ],
+      [
+       "AIDS incubation",
+       "6 months – 10 years",
+       "antibodies in 2–8 weeks"
+      ],
+      [
+       "Adolescence",
+       "10–19 (WHO); 13–19 (India)",
+       "early 10–14, middle 15–17, late 18–19"
       ]
      ]
     }
    ],
-   "n": 4
+   "n": 27
   },
   {
    "t": "step",
@@ -193,24 +1024,39 @@
      ],
      "rows": [
       [
-       "Pathogen / carrier",
-       "malaria",
-       "Plasmodium, Anopheles"
+       "Disease ↔ pathogen ↔ vector",
+       "malaria, filariasis, dengue",
+       "disease tables"
       ],
       [
-       "Type of immunity",
-       "antiserum",
-       "passive"
+       "Immunity kind",
+       "colostrum, vaccine, serum",
+       "acquired-immunity table"
       ],
       [
-       "Antibody class",
-       "crosses placenta",
-       "IgG"
+       "Blood group logic",
+       "who can donate, child’s possible groups",
+       "ABO table"
+      ],
+      [
+       "Cancer kind / carcinogen",
+       "sarcoma, aflatoxin",
+       "cancer tables"
+      ],
+      [
+       "HIV facts",
+       "cells attacked, tests, drugs",
+       "AIDS steps"
+      ],
+      [
+       "Drug ↔ plant",
+       "heroin, cocaine, charas",
+       "drug table"
       ]
      ]
     }
    ],
-   "n": 5
+   "n": 28
   },
   {
    "t": "step",
@@ -227,21 +1073,45 @@
      ],
      "rows": [
       [
-       "Foreign substance causing immune response?",
-       "antigen."
+       "A child is group O. Parents could be A and B?",
+       "Yes, if both are carriers of i: Iᴬi × Iᴮi → 1/4 chance of **ii (O)**."
       ],
       [
-       "Mosquito for filariasis?",
-       "Culex."
+       "Krutika is O Rh+. Name possible parents’ ABO groups.",
+       "Each parent must give **i**: A (Iᴬi), B (Iᴮi) or O (ii) — any pair of these; at least one parent Rh+."
       ],
       [
-       "Cells attacked by HIV?",
-       "helper T cells."
+       "Mother Rh−, first child Rh+. Which child is at risk?",
+       "The **second (next) Rh+** child — mother is sensitized after the first birth."
+      ],
+      [
+       "Fever every third day (72 h cycle). Which Plasmodium?",
+       "***P. malariae***."
+      ],
+      [
+       "Fever returns every 48 h with 14-day incubation. Which species?",
+       "***P. vivax***."
+      ],
+      [
+       "A newborn is protected by antibodies in colostrum. Kind of immunity?",
+       "**Natural acquired passive**."
+      ],
+      [
+       "Antibodies from horse serum given after a dog bite. Kind?",
+       "**Artificial acquired passive**."
+      ],
+      [
+       "Which test confirms a positive ELISA for HIV?",
+       "**Western blot**."
+      ],
+      [
+       "Aflatoxin in stored groundnuts — which organ’s cancer?",
+       "**Liver**."
       ]
      ]
     }
    ],
-   "n": 6
+   "n": 29
   },
   {
    "t": "step",
@@ -251,17 +1121,25 @@
    "blocks": [
     {
      "t": "points",
-     "title": "5 questions — answers in brackets",
+     "title": "13 questions — answers in brackets",
      "items": [
-      "Test for typhoid? [Widal]",
-      "Immunity from antiserum? [passive]",
-      "Antibody in allergy? [IgE]",
-      "Spread of cancer? [metastasis]",
-      "Smack is made from? [morphine]"
+      "Who made the first vaccine? [Edward Jenner — cowpox against smallpox]",
+      "Enzyme in tears? [lysozyme]",
+      "Discoverer of phagocytes? [Metchnikoff, 1882]",
+      "Cells making antibodies? [plasma cells]",
+      "Antigen-binding site of antibody? [paratope]",
+      "Discoverer of Rh factor? [Landsteiner and Wiener, 1940]",
+      "Vector of malaria? [female Anopheles]",
+      "Vector of filariasis? [female Culex]",
+      "Test for typhoid? [Widal test]",
+      "Fungi of ringworm? [Trichophyton, Microsporum]",
+      "Cancer of connective tissue? [sarcoma]",
+      "HIV attacks? [T4 / helper T cells]",
+      "Plant of heroin? [Papaver somniferum]"
      ]
     }
    ],
-   "n": 7
+   "n": 30
   },
   {
    "t": "step",
@@ -273,13 +1151,19 @@
      "t": "imp",
      "title": "Last look",
      "items": [
-      "H₂L₂; IgG placenta, IgA colostrum, IgE allergy.",
-      "Vaccine = active; antiserum = passive.",
-      "Anopheles malaria, Aedes dengue, Culex filariasis."
+      "WHO health; innate barriers, lysozyme, complement, interferons, phagocytes, NK cells, fever, APPs.",
+      "Acquired: active (infection, vaccine) vs passive (placenta, colostrum, serum).",
+      "B cells → plasma cells; T cells: helper, killer, suppressor, memory.",
+      "Antibody Y: 2H + 2L, S–S, hinge, variable paratope.",
+      "ABO (Landsteiner 1900); Rh (1940); HDN.",
+      "Malaria table; Entamoeba; Ascaris; Wuchereria (Culex); Salmonella (Widal); pneumonia; cold; ringworm; dengue (Aedes).",
+      "Cancer kinds, carcinogens, therapies; Tata Memorial.",
+      "HIV structure, spread, 4 stages, ELISA + Western blot, ART, NACO.",
+      "Adolescence stages; drugs and their plants; effects; prevention."
      ]
     }
    ],
-   "n": 8
+   "n": 31
   },
   {
    "t": "step",
@@ -291,21 +1175,37 @@
      "t": "trick",
      "items": [
       [
-       "Mosquitoes",
-       "A-A-C: Anopheles malaria, Aedes dengue, Culex filaria."
+       "Vectors",
+       "mAlaria → Anopheles; filariasis → Culex; dEngue → aEdes."
+      ],
+      [
+       "Passive = ready-made",
+       "P for “Present received” — mother’s or horse’s antibodies."
+      ],
+      [
+       "Cancer names",
+       "carcin- = skin/linings (epithelium), sarc- = flesh (connective), lymph- = lymph, leuk- = white blood."
+      ],
+      [
+       "HIV proteins",
+       "p24 is inside (capsid), p17 next (matrix), gp120/41 stick out of the envelope."
       ]
      ]
     }
    ],
    "quick": 1,
-   "n": 9
+   "n": 32
   },
   {
    "t": "trap",
    "title": "Traps — where students lose marks",
    "items": [
-    "Calling vaccine immunity passive.",
-    "Mixing the three mosquitoes."
+    "Calling vaccination passive immunity — it is artificial active.",
+    "Saying group O has no antibodies — it has both a and b.",
+    "Saying the first Rh+ baby of an Rh− mother gets HDN — usually the next one.",
+    "Mixing Anopheles (malaria) and Culex (filariasis).",
+    "Thinking HIV spreads by mosquito bites or hugging.",
+    "Saying benign tumours never cause harm."
    ]
   }
  ]
