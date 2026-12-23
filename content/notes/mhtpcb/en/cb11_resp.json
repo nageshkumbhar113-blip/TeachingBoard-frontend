@@ -2,9 +2,9 @@
  "id": "cb11_resp",
  "lesson": "Respiration and Energy Transfer (Std XI)",
  "title": "Respiration and Energy Transfer (Std XI)",
- "sub": "ATP, glycolysis, link reaction, Krebs cycle, electron transport and chemiosmosis, ATP count, anaerobic respiration, RQ",
- "read_min": 20,
- "paper_q": "",
+ "sub": "ATP formation (three kinds of phosphorylation); anaerobic respiration — glycolysis (10 steps), lactic and alcoholic fermentation; aerobic respiration — link reaction, Krebs cycle, amphibolic pathway, electron transport chain, chemiosmosis, ATP balance sheet; experiments; stepwise oxidation; dehydrogenation; respiratory quotient; significance",
+ "read_min": 30,
+ "paper_q": "about 1–3 questions in the paper",
  "blocks": [
   {
    "t": "focus",
@@ -12,7 +12,7 @@
    "items": [
     {
      "stars": 3,
-     "topic": "ATP count, sites, RQ, fermentation",
+     "topic": "ATP balance, sites of each stage, RQ values, fermentation products, ETS complexes",
      "form": "",
      "keys": [
       "cb_x_resp"
@@ -32,28 +32,19 @@
      "root": "This lesson",
      "kids": [
       {
-       "h": "ATP as the energy currency"
+       "h": "13.1 Formation of ATP: photo-, substrate-level and oxidative phosphorylation"
       },
       {
-       "h": "Glycolysis (cytoplasm): glucose → 2 pyruvate"
+       "h": "13.2 Anaerobic respiration: glycolysis (preparatory and pay-off phases); lactic acid and alcoholic fermentation; red vs white muscle"
       },
       {
-       "h": "Link reaction: pyruvate → acetyl CoA"
+       "h": "13.3 Aerobic respiration: pyruvate → acetyl CoA (link); Krebs cycle; amphibolic pathway; electron transport chain; chemiosmosis; ATP balance sheet"
       },
       {
-       "h": "Krebs cycle (matrix)"
+       "h": "Experiments with yeast and germinating seeds"
       },
       {
-       "h": "Electron transport chain and oxidative phosphorylation (inner membrane)"
-      },
-      {
-       "h": "Total ATP; substrate level phosphorylation"
-      },
-      {
-       "h": "Anaerobic respiration and fermentation"
-      },
-      {
-       "h": "Respiratory quotient"
+       "h": "13.4 Why stepwise oxidation; dehydrogenation; respiratory quotient; significance"
       }
      ]
     }
@@ -70,12 +61,15 @@
      "t": "imp",
      "title": "Remember",
      "items": [
-      "Textbook total: **38 ATP** per glucose (34 through the ETS, 4 by substrate level phosphorylation).",
-      "Glycolysis in the **cytoplasm**; Krebs cycle in the **mitochondrial matrix**; ETS on the **inner membrane**.",
-      "First product of the Krebs cycle: **citric acid** (6C).",
-      "Final electron acceptor: **oxygen** → water.",
-      "**RQ** = CO₂ given out ÷ O₂ taken in: carbohydrate 1, fat about 0.7, protein about 0.9, organic acids more than 1.",
-      "Yeast fermentation: ethanol + CO₂; muscles: lactic acid."
+      "**Respiration**: catabolic oxidation of organic substrates to release biological energy (ATP).",
+      "**Phosphorylation**: formation of ATP from ADP + Pi.",
+      "**Substrate-level phosphorylation**: a phosphate moved directly from a substrate to ADP (cytoplasm, mitochondrial matrix).",
+      "**Oxidative phosphorylation**: ATP made with energy from oxidising NADH + H⁺ and FADH₂ (inner mitochondrial membrane only).",
+      "**Anaerobic respiration (fermentation)**: respiration without atmospheric O₂.",
+      "**Glycolysis**: splitting of glucose into two pyruvic acids — in the cytoplasm, common to both kinds of respiration.",
+      "**Amphibolic pathway**: one that serves both catabolism and anabolism (Krebs cycle).",
+      "**Chemiosmosis** (Peter Mitchell): ATP synthesis coupled to proton flow through F₀–F₁.",
+      "**Respiratory quotient (RQ)**: volume of CO₂ released ÷ volume of O₂ used."
      ]
     }
    ],
@@ -83,21 +77,478 @@
   },
   {
    "t": "step",
-   "title": "RQ from an equation",
+   "title": "13.1 Formation of ATP",
    "goal": "understand, then use",
    "min": 3,
    "blocks": [
     {
      "t": "points",
-     "title": "RQ from an equation",
+     "title": "13.1 Formation of ATP",
      "items": [
-      "C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O: RQ = 6/6 = 1.",
-      "Tripalmitin: 102 CO₂ / 145 O₂ ≈ 0.7.",
-      "Oxalic acid: 4 CO₂ / 1 O₂ = 4."
+      "Life needs a continuous energy supply; respiration provides it.",
+      "When energy is needed, **ATP is hydrolysed**."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Three kinds of phosphorylation",
+     "head": [
+      "Kind",
+      "Energy from",
+      "Where"
+     ],
+     "rows": [
+      [
+       "Photophosphorylation",
+       "light (photosynthesis)",
+       "chloroplast"
+      ],
+      [
+       "Substrate-level",
+       "a phosphate-rich substrate gives its phosphate to ADP",
+       "**cytoplasm and mitochondrial matrix**"
+      ],
+      [
+       "Oxidative",
+       "oxidation of **NADH + H⁺ and FADH₂**",
+       "**inner mitochondrial membrane** only"
+      ]
      ]
     }
    ],
    "n": 3
+  },
+  {
+   "t": "step",
+   "title": "13.2 Glycolysis — the ten steps",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "13.2 Glycolysis — the ten steps",
+     "items": [
+      "**Preparatory phase** (steps 1–5): glucose phosphorylated twice using **2 ATP**.",
+      "**Pay-off phase** (steps 6–10): **4 ATP** by substrate-level phosphorylation + **2 NADH**.",
+      "Overall: glucose + 2 NAD⁺ → 2 pyruvate + 2 NADH + H⁺ (+ 2 H₂O).",
+      "ATP: 2 used, 4 made → **net 2 ATP**.",
+      "Control: ATP demand, NADH regeneration, enzymes **hexokinase, PFK-1, pyruvate kinase**; hormones **glucagon, epinephrine, insulin**."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Steps (book chart)",
+     "head": [
+      "Step",
+      "Change",
+      "Enzyme / note"
+     ],
+     "rows": [
+      [
+       "1",
+       "glucose → glucose-6-phosphate",
+       "hexokinase; **ATP used**"
+      ],
+      [
+       "2",
+       "→ fructose-6-phosphate",
+       "phosphohexose isomerase"
+      ],
+      [
+       "3",
+       "→ fructose-1,6-bisphosphate",
+       "**phosphofructokinase (PFK)**, Mg²⁺; **ATP used**"
+      ],
+      [
+       "4",
+       "→ glyceraldehyde-3-P + dihydroxyacetone-P (two trioses)",
+       "aldolase"
+      ],
+      [
+       "5",
+       "DHAP → second glyceraldehyde-3-P",
+       "**triose phosphate isomerase** — end of preparatory phase"
+      ],
+      [
+       "6",
+       "2 G3P → 2 1,3-bisphosphoglycerate",
+       "triose phosphate dehydrogenase; **NAD⁺ → NADH**; phosphate from **inorganic Pi**, not ATP"
+      ],
+      [
+       "7",
+       "→ 2 3-phosphoglycerate",
+       "phosphoglycerate kinase; **2 ATP made**"
+      ],
+      [
+       "8",
+       "→ 2 2-phosphoglycerate",
+       "phosphoglycerate mutase"
+      ],
+      [
+       "9",
+       "→ 2 phosphoenolpyruvate",
+       "enolase (water removed)"
+      ],
+      [
+       "10",
+       "→ 2 pyruvate",
+       "**pyruvate kinase**; **2 ATP made**"
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "13.2 Where glycolysis is the only source",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "13.2 Where glycolysis is the only source",
+     "items": [
+      "Glycolysis is the **only** energy source of **RBCs, renal medulla, brain (book) and sperm**.",
+      "Starch-storing tissues like **potato** mainly depend on glycolysis.",
+      "**Red (dark) muscle fibres**: rich in **myoglobin** → long aerobic work — good for **marathon, long swims**.",
+      "**White (pale) fibres**: fast, intense work by glycolysis → lactic acid builds up → quick fatigue — **sprinters** have more of them.",
+      "Glycolysis is common to almost all life — a biochemical proof of evolution."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "13.2 Fermentation",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "13.2 Fermentation",
+     "items": [
+      "Both regenerate **NAD⁺** so glycolysis can go on.",
+      "C₆H₁₂O₆ → 2 CH₃COCOOH → 2 CH₃CHOHCOOH (lactic acid).",
+      "C₆H₁₂O₆ → 2 CH₃COCOOH → 2 CH₃CHO + 2 CO₂ → 2 C₂H₅OH (ethanol).",
+      "With oxygen, yeast respires aerobically."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Two kinds",
+     "head": [
+      "",
+      "Lactic acid fermentation",
+      "Alcoholic fermentation"
+     ],
+     "rows": [
+      [
+       "Where",
+       "skeletal **muscles** (and some bacteria)",
+       "**yeast**"
+      ],
+      [
+       "Pyruvate becomes",
+       "**lactic acid** (NADH gives H to pyruvate)",
+       "**acetaldehyde + CO₂** (decarboxylation) → **ethanol** (NADH reduces it)"
+      ],
+      [
+       "CO₂ released",
+       "no",
+       "**yes**"
+      ],
+      [
+       "Result",
+       "lactic acid → **muscle fatigue**; reconverted to pyruvate at rest",
+       "too much ethanol stops yeast growth and kills it"
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "13.3 Link reaction",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "13.3 Link reaction",
+     "items": [
+      "Aerobic stages: **glycolysis → acetyl CoA (link) → Krebs cycle → electron transport chain → terminal oxidation**.",
+      "Pyruvate (3C) enters the mitochondrion; **oxidative decarboxylation** by the **pyruvate dehydrogenase (PDH) complex** → **acetyl CoA (2C) + CO₂ + NADH + H⁺**.",
+      "In **prokaryotes** this happens in the **cytoplasm**; in eukaryotes in the **mitochondrion**.",
+      "PDH needs **thiamine (vitamin B₁)** as co-enzyme; its lack → **pyruvic and lactic acidosis** (life-threatening).",
+      "**β-oxidation** of fatty acids also gives acetyl CoA."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "13.3 Krebs (TCA / citric acid) cycle",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — where each stage of aerobic respiration happens",
+     "frames": [
+      "<svg viewBox=\"0 0 380 200\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"10\" y=\"20\" width=\"110\" height=\"160\" fill=\"#fff3a8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"65\" y=\"38\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">Cytoplasm</text><rect x=\"140\" y=\"20\" width=\"230\" height=\"160\" fill=\"#c8f0c0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"255\" y=\"38\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">Mitochondrion</text>\n<text x=\"65\" y=\"70\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">Glucose (6C)</text><line x1=\"65\" y1=\"76\" x2=\"65\" y2=\"100\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"65\" y=\"115\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">Glycolysis</text><text x=\"65\" y=\"130\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">2 pyruvate (3C)</text><text x=\"65\" y=\"146\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">+2 ATP, 2 NADH</text>\n<line x1=\"120\" y1=\"128\" x2=\"160\" y2=\"128\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"215\" y=\"70\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">link: 2 acetyl CoA</text><text x=\"215\" y=\"84\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">+2 CO₂, 2 NADH</text><circle cx=\"215\" cy=\"125\" r=\"28\" fill=\"#e6e6ff\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"215\" y=\"122\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">Krebs</text><text x=\"215\" y=\"136\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">(matrix)</text>\n<text x=\"215\" y=\"170\" text-anchor=\"middle\" fill=\"#222\" font-size=\"9\">4 CO₂, 6 NADH, 2 FADH₂, 2 GTP</text><rect x=\"300\" y=\"55\" width=\"60\" height=\"110\" fill=\"#b7e3ff\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"330\" y=\"80\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">ETS</text><text x=\"330\" y=\"96\" text-anchor=\"middle\" fill=\"#222\" font-size=\"9\">inner</text><text x=\"330\" y=\"108\" text-anchor=\"middle\" fill=\"#222\" font-size=\"9\">membrane</text><text x=\"330\" y=\"128\" text-anchor=\"middle\" fill=\"#222\" font-size=\"9\">O₂ → H₂O</text><text x=\"330\" y=\"145\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"10\">34 ATP</text>\n<line x1=\"245\" y1=\"125\" x2=\"298\" y2=\"115\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs></svg>"
+     ]
+    },
+    {
+     "t": "points",
+     "title": "13.3 Krebs (TCA / citric acid) cycle",
+     "items": [
+      "In the **mitochondrial matrix**; the common oxidative pathway for **carbohydrates, fats and proteins**.",
+      "Acetyl CoA (2C) + **oxaloacetic acid (4C)** → **citric acid (6C)**.",
+      "Citric acid is oxidised step by step, releasing **2 CO₂** per turn, and **oxaloacetic acid is regenerated**.",
+      "**Four oxidation (dehydrogenation) steps**: NAD⁺ → NADH (3 times) and FAD → FADH₂ (once).",
+      "**One GTP (= ATP)** per turn by substrate-level phosphorylation — the step **succinyl CoA → succinate**.",
+      "Book chart names: isocitrate (hydration), **α-ketoglutarate** (oxidative decarboxylation), succinyl CoA, succinate, fumarate, **malate → oxaloacetate (malate dehydrogenase)**.",
+      "Per glucose = **2 turns**."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "13.3 Amphibolic pathway",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "13.3 Amphibolic pathway",
+     "items": [
+      "Krebs cycle oxidises acetyl groups (catabolism) **and** supplies building blocks (anabolism):",
+      "acetyl CoA → **fatty acids**; **α-ketoglutarate → glutamic acid**; **oxaloacetate → aspartic acid**.",
+      "So the respiratory pathway is **amphibolic**, not purely catabolic."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "13.3 Electron transport chain",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "13.3 Electron transport chain",
+     "items": [
+      "Only **electrons** pass along the chain; **protons** are pushed into the **outer chamber**.",
+      "Protons return through F₀ → F₁ makes ATP = **oxidative phosphorylation**; **Peter Mitchell** called it **chemiosmosis**.",
+      "Yield: **1 NADH + H⁺ → 3 ATP**; **1 FADH₂ → 2 ATP** (varies with conditions and substrate).",
+      "Significance: **34 of 38 ATP** come from ETS; regenerates NAD⁺ and FAD; makes water; releases energy stepwise so cells are not damaged.",
+      "Carbon monoxide blocks the cytochrome chain at the oxygen end, stopping ATP production."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Complexes on the inner membrane",
+     "head": [
+      "Complex",
+      "Name / job"
+     ],
+     "rows": [
+      [
+       "I",
+       "**NADH dehydrogenase** — oxidises NADH + H⁺; electrons to **ubiquinone (CoQ)** → ubiquinol"
+      ],
+      [
+       "II",
+       "**succinate dehydrogenase** — oxidises **FADH₂**; electrons to CoQ"
+      ],
+      [
+       "III",
+       "**cytochrome bc₁** complex — ubiquinol → **cytochrome c** (small, iron protein, mobile carrier)"
+      ],
+      [
+       "IV",
+       "**cytochrome c oxidase** (cytochromes **a, a₃**) — gives electrons to **O₂ = terminal oxidation**; O₂ + protons → **water**"
+      ],
+      [
+       "V",
+       "**oxysome / ATP synthase**: **F₀** channels protons back in; **F₁** makes ATP"
+      ]
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "13.3 ATP balance sheet (one glucose)",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "13.3 ATP balance sheet (one glucose)",
+     "items": [
+      "Gross 40 ATP − 2 used = **net 38 ATP** (book).",
+      "Substrate-level total = 4 + 2 = **6**; oxidative = 30 + 4 = **34**.",
+      "Anaerobic respiration gives only **2 ATP** — glucose is not fully oxidised.",
+      "Prokaryotes get the full **38**; for eukaryotes **36** is often quoted, because moving glycolytic NADH into the mitochondrion costs energy."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Book table",
+     "head": [
+      "Stage",
+      "Substrate-level",
+      "From NADH",
+      "From FADH₂",
+      "Net"
+     ],
+     "rows": [
+      [
+       "Glycolysis",
+       "4 made − 2 used = 2",
+       "2 × 3 = 6",
+       "—",
+       "**8**"
+      ],
+      [
+       "Pyruvate → acetyl CoA",
+       "—",
+       "2 × 3 = 6",
+       "—",
+       "**6**"
+      ],
+      [
+       "Krebs cycle (2 turns)",
+       "2 (GTP)",
+       "6 × 3 = 18",
+       "2 × 2 = 4",
+       "**24**"
+      ],
+      [
+       "Total",
+       "**6** made (2 used)",
+       "30",
+       "4",
+       "**38**"
+      ]
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Experiments",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Experiments",
+     "items": [
+      "**A — Yeast**: yeast + 10% glucose under oil, tube sealed, gas led into **lime water** at **37–38 °C** → lime water turns **milky** (CO₂); the level in the delivery tube does not rise (no O₂ used); after a day or two — **smell of alcohol** → yeast ferments glucose to ethanol + CO₂.",
+      "**B — Germinating seeds in mercury**: dehulled peas/beans/gram in a mercury-filled inverted tube → gas collects; a **KOH pellet** absorbs it (forms potassium carbonate) → the gas was **CO₂**, made **without oxygen** (anaerobic respiration)."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "13.4 Why stepwise, and dehydrogenation",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "13.4 Why stepwise, and dehydrogenation",
+     "items": [
+      "Stepwise release lets a **larger share of energy be trapped as ATP** instead of heat.",
+      "Each step’s enzyme can be speeded or slowed → the cell **controls the rate** and energy output.",
+      "Intermediates can be drawn off to make **amino acids** and other molecules.",
+      "The **primary process** of respiration is **removal of hydrogen** (by **dehydrogenases**), not direct union with O₂; hydrogen passes to acceptors and finally to **O₂ → water**.",
+      "Photosynthesis (reduction of CO₂ to glucose) and respiration (oxidation of glucose) are, to some extent, **reverse** processes."
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "13.4 Respiratory quotient",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "13.4 Respiratory quotient",
+     "items": [
+      "**RQ = volume of CO₂ evolved ÷ volume of O₂ consumed**.",
+      "RQ tells which substrate is being respired."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "RQ values",
+     "head": [
+      "Substrate",
+      "RQ",
+      "Why"
+     ],
+     "rows": [
+      [
+       "Carbohydrate (glucose)",
+       "**1**",
+       "CO₂ out = O₂ in (C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O)"
+      ],
+      [
+       "Fats",
+       "**≈ 0.7**",
+       "need more O₂ than the CO₂ they give"
+      ],
+      [
+       "Proteins",
+       "**≈ 0.9**",
+       "same reason"
+      ],
+      [
+       "Anaerobic respiration",
+       "**infinity**",
+       "CO₂ given out, no O₂ taken"
+      ]
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Significance of respiration",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Significance of respiration",
+     "items": [
+      "Energy for synthesis, cell division, growth, repair, movement, locomotion.",
+      "Krebs intermediates are building blocks for other compounds.",
+      "With photosynthesis it balances **CO₂ and O₂** in air.",
+      "Fermentation is used in **dairies, bakeries, distilleries, leather and paper industries**, and for alcohol, organic acids, vitamins, antibiotics."
+     ]
+    }
+   ],
+   "n": 15
   },
   {
    "t": "step",
@@ -109,30 +560,45 @@
      "t": "table",
      "title": "Key facts",
      "head": [
-      "Topic",
-      "Fact",
+      "Item",
+      "Value / rule",
       "Remember it as"
      ],
      "rows": [
       [
+       "Glycolysis",
+       "net 2 ATP + 2 NADH; 2 pyruvate",
+       "uses 2, makes 4"
+      ],
+      [
+       "Link reaction",
+       "2 NADH + 2 CO₂ per glucose",
+       "PDH needs B₁"
+      ],
+      [
+       "Krebs per glucose",
+       "6 NADH, 2 FADH₂, 2 GTP, 4 CO₂",
+       "2 turns"
+      ],
+      [
+       "ETS yield",
+       "NADH = 3 ATP, FADH₂ = 2 ATP",
+       "34 of 38"
+      ],
+      [
+       "Total aerobic",
+       "38 ATP net (40 − 2)",
+       "SLP 6, oxidative 34"
+      ],
+      [
        "RQ",
-       "CO₂ ÷ O₂",
-       "sugar 1, fat 0.7"
-      ],
-      [
-       "ATP per glucose",
-       "38 (textbook)",
-       "34 ETS + 4 SLP"
-      ],
-      [
-       "Glycolysis net",
-       "2 ATP + 2 NADH",
-       "cytoplasm"
+       "CO₂ ÷ O₂: carb 1, fat 0.7, protein 0.9, anaerobic ∞",
+       "—"
       ]
      ]
     }
    ],
-   "n": 4
+   "n": 16
   },
   {
    "t": "step",
@@ -150,24 +616,34 @@
      ],
      "rows": [
       [
-       "RQ of a substance",
-       "equation given",
-       "divide the coefficients"
+       "ATP counting",
+       "per stage, per NADH/FADH₂",
+       "balance sheet"
+      ],
+      [
+       "RQ sums",
+       "from volumes or equations",
+       "RQ table"
       ],
       [
        "Site of a step",
-       "Krebs cycle",
-       "matrix"
+       "cytoplasm, matrix, inner membrane",
+       "overview figure"
       ],
       [
-       "ATP count",
-       "substrate level",
-       "4"
+       "Enzyme ↔ step",
+       "PFK, PDH, cytochrome oxidase",
+       "glycolysis and ETS tables"
+      ],
+      [
+       "Fermentation products",
+       "lactic acid vs ethanol + CO₂",
+       "fermentation table"
       ]
      ]
     }
    ],
-   "n": 5
+   "n": 17
   },
   {
    "t": "step",
@@ -184,21 +660,41 @@
      ],
      "rows": [
       [
-       "RQ of glucose?",
-       "1."
+       "Tripalmitin: 2 C₅₁H₉₈O₆ + 145 O₂ → 102 CO₂ + 98 H₂O. RQ?",
+       "102 ÷ 145 = **0.70** (fat)."
       ],
       [
-       "Where is ATP synthase?",
-       "inner mitochondrial membrane."
+       "A seed gives out 6 ml CO₂ and uses 6 ml O₂. Likely substrate?",
+       "RQ = 1 → **carbohydrate**."
       ],
       [
-       "ATP by substrate level per glucose?",
-       "4."
+       "A tissue gives 5 ml CO₂ and uses 7 ml O₂. RQ and substrate?",
+       "5 ÷ 7 ≈ **0.71** → **fat**."
+      ],
+      [
+       "How many ATP from 3 NADH and 1 FADH₂ in the ETS?",
+       "3 × 3 + 1 × 2 = **11 ATP**."
+      ],
+      [
+       "ATP from one turn of the Krebs cycle (with ETS)?",
+       "3 NADH (9) + 1 FADH₂ (2) + 1 GTP (1) = **12 ATP**."
+      ],
+      [
+       "Net ATP from 5 glucose molecules aerobically (book value)?",
+       "5 × 38 = **190 ATP**."
+      ],
+      [
+       "Net ATP from 5 glucose molecules by fermentation?",
+       "5 × 2 = **10 ATP**."
+      ],
+      [
+       "Which step of Krebs makes ATP (GTP) directly?",
+       "**Succinyl CoA → succinate**."
       ]
      ]
     }
    ],
-   "n": 6
+   "n": 18
   },
   {
    "t": "step",
@@ -208,16 +704,24 @@
    "blocks": [
     {
      "t": "points",
-     "title": "4 questions — answers in brackets",
+     "title": "12 questions — answers in brackets",
      "items": [
-      "First product of Krebs cycle? [citric acid]",
-      "Final electron acceptor? [O₂]",
-      "RQ of fats? [about 0.7]",
-      "Product of yeast fermentation? [ethanol + CO₂]"
+      "Site of glycolysis? [cytoplasm]",
+      "Enzyme of step 3 of glycolysis? [phosphofructokinase]",
+      "Vitamin needed by PDH? [thiamine (B₁)]",
+      "Acceptor of acetyl CoA in Krebs? [oxaloacetic acid]",
+      "Krebs is called? [amphibolic pathway]",
+      "Complex II enzyme? [succinate dehydrogenase]",
+      "Mobile carrier between complex III and IV? [cytochrome c]",
+      "Terminal electron acceptor? [oxygen]",
+      "Who proposed chemiosmosis? [Peter Mitchell]",
+      "RQ of protein? [about 0.9]",
+      "RQ in anaerobic respiration? [infinity]",
+      "Muscle fibres of marathon runners? [red (myoglobin-rich)]"
      ]
     }
    ],
-   "n": 7
+   "n": 19
   },
   {
    "t": "step",
@@ -229,13 +733,16 @@
      "t": "imp",
      "title": "Last look",
      "items": [
-      "38 ATP (34 + 4).",
-      "Cytoplasm → matrix → inner membrane.",
-      "RQ = CO₂/O₂."
+      "Photo-, substrate-level, oxidative phosphorylation.",
+      "Glycolysis 10 steps; 2 used, 4 made; NADH; control enzymes.",
+      "Lactic (muscle) vs alcoholic (yeast) fermentation; red vs white fibres.",
+      "PDH link (B₁); Krebs in matrix; OAA + acetyl CoA → citrate; amphibolic.",
+      "ETS complexes I–V; CoQ, cyt c, cyt a-a₃; chemiosmosis; 3 and 2 ATP.",
+      "Balance sheet 38; RQ 1, 0.7, 0.9, ∞; experiments with yeast and seeds."
      ]
     }
    ],
-   "n": 8
+   "n": 20
   },
   {
    "t": "step",
@@ -247,21 +754,37 @@
      "t": "trick",
      "items": [
       [
+       "ATP sum",
+       "“8 + 6 + 24 = 38” (glycolysis + link + Krebs, with ETS)."
+      ],
+      [
+       "ETS order",
+       "“I Saw Your Cat Out” — I (NADH), II (succinate), CoQ, cyt c, Oxidase (IV) → O₂."
+      ],
+      [
        "RQ",
-       "CO₂ on top."
+       "Carbs 1, Proteins 0.9, Fats 0.7 (“1-9-7” falling with more hydrogen)."
+      ],
+      [
+       "Fermentation",
+       "Muscle → Lactic (no gas); Yeast → alcohol + gas."
       ]
      ]
     }
    ],
    "quick": 1,
-   "n": 9
+   "n": 21
   },
   {
    "t": "trap",
    "title": "Traps — where students lose marks",
    "items": [
-    "Writing RQ as O₂/CO₂.",
-    "Putting glycolysis in the mitochondria."
+    "Saying glycolysis needs oxygen — it does not.",
+    "Counting 4 ATP as the net gain of glycolysis — net is 2.",
+    "Placing the Krebs cycle on the inner membrane — it is in the matrix (ETS is on the membrane).",
+    "Giving fats an RQ greater than 1.",
+    "Saying lactic acid fermentation releases CO₂.",
+    "Thinking oxygen directly joins the respiratory substrate — hydrogen removal is the primary process."
    ]
   }
  ]
