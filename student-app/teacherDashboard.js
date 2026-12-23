@@ -98,7 +98,6 @@ const TEACHER_DASHBOARD = (() => {
   // ── Tab switching ─────────────────────────────────────────────────────────────
 
   function _switchTab(tab) {
-    if (tab === 'papers') tab = 'students';   // owner 2026-12-23: the teacher Paper Builder is off (tab hidden)
     _activeTab = tab;
     document.querySelectorAll('[data-tdtab]').forEach(b => {
       const active = b.dataset.tdtab === tab;
