@@ -2,9 +2,9 @@
  "id": "cb12_mol",
  "lesson": "Molecular Basis of Inheritance",
  "title": "Molecular Basis of Inheritance",
- "sub": "DNA as genetic material, structure and packaging, replication, transcription, genetic code, translation, lac operon, HGP, DNA fingerprinting",
- "read_min": 20,
- "paper_q": "",
+ "sub": "discovery of DNA, Griffith, Avery–MacLeod–McCarty, Hershey–Chase, DNA structure numbers, packaging in prokaryotes and eukaryotes, nucleosome, euchromatin and heterochromatin, replication and Meselson–Stahl, central dogma, transcription and processing, genetic code, mutations, tRNA, translation, lac operon, genomics, Human Genome Project, DNA fingerprinting",
+ "read_min": 40,
+ "paper_q": "about 5–7 questions in the paper",
  "blocks": [
   {
    "t": "focus",
@@ -12,15 +12,15 @@
    "items": [
     {
      "stars": 3,
-     "topic": "Chargaff, DNA length / turns, mRNA from template, codons → amino acids",
+     "topic": "DNA length, base %, turns, nucleosomes, codons and amino acids, Meselson–Stahl fractions",
      "form": "",
      "keys": [
       "cb_dna_num"
      ]
     },
     {
-     "stars": 3,
-     "topic": "Experiments, enzymes, lac operon, code, fingerprinting",
+     "stars": 2,
+     "topic": "Experiments, enzymes, genetic-code properties, lac operon parts, HGP, fingerprinting steps",
      "form": "",
      "keys": [
       "cb_dna_facts"
@@ -40,28 +40,34 @@
      "root": "This lesson",
      "kids": [
       {
-       "h": "Search for the genetic material: Griffith, Avery, Hershey and Chase"
+       "h": "4.1 Discovery of DNA (Miescher)"
       },
       {
-       "h": "DNA structure (Watson and Crick): double helix, base pairing"
+       "h": "4.2 DNA is the genetic material: Griffith, Avery–MacLeod–McCarty, Hershey–Chase"
       },
       {
-       "h": "Packaging: nucleoid in prokaryotes; nucleosomes in eukaryotes"
+       "h": "DNA structure basics (Std XI): nucleotide, Chargaff, Watson–Crick numbers"
       },
       {
-       "h": "Semi-conservative replication (Meselson and Stahl); enzymes"
+       "h": "4.3 DNA packaging: prokaryotes, nucleosome, solenoid; euchromatin and heterochromatin"
       },
       {
-       "h": "Transcription; processing of hnRNA (splicing, capping, tailing)"
+       "h": "4.4 Replication: semiconservative; enzymes; leading and lagging strands; Meselson and Stahl"
       },
       {
-       "h": "Genetic code; translation; tRNA and ribosomes"
+       "h": "4.5 Protein synthesis: central dogma, transcription unit, RNA polymerases, processing"
       },
       {
-       "h": "Regulation: lac operon"
+       "h": "4.5 Genetic code: discovery and properties; mutations; tRNA"
       },
       {
-       "h": "Human Genome Project; DNA fingerprinting"
+       "h": "4.5 Translation: initiation, elongation, termination"
+      },
+      {
+       "h": "4.6 Regulation of gene expression  ·  4.7 Lac operon"
+      },
+      {
+       "h": "4.8 Genomics  ·  4.9 Human Genome Project  ·  4.10 DNA fingerprinting"
       }
      ]
     }
@@ -78,14 +84,18 @@
      "t": "imp",
      "title": "Remember",
      "items": [
-      "**Transformation** (Griffith): heat-killed S-strain changed live R-strain into virulent S.",
-      "**Hershey–Chase**: ³²P (DNA) entered the bacteria; ³⁵S (protein) did not.",
-      "**Chargaff**: A = T, G = C, so A + G = C + T = 50%.",
-      "One turn of B-DNA = 10 bp = 3.4 nm; adjacent bp 0.34 nm apart.",
-      "**Nucleosome**: about 200 bp, of which about 146 bp wrap a histone octamer (2 each of H2A, H2B, H3, H4); H1 on the linker.",
-      "**Semi-conservative** replication: each new DNA has one old and one new strand.",
-      "**Lac operon**: i (repressor), p, o, z y a; inducer lactose (allolactose).",
-      "**Genetic code**: triplet, degenerate, universal, non-overlapping; AUG start (methionine); UAA, UAG, UGA stop."
+      "**Nucleoside** = base + sugar. **Nucleotide** = base + sugar + phosphate.",
+      "**Transformation**: a bacterium taking up genetic material and changing its type (Griffith’s “transforming principle” = DNA).",
+      "**Nucleosome**: about 200 bp of DNA wrapped round a histone octamer (H2A, H2B, H3, H4 × 2) + linker; “beads on a string”.",
+      "**Replication**: DNA copying itself — **semiconservative** (each daughter keeps one parent strand).",
+      "**Replicon**: the unit of DNA in which replication occurs (prokaryote 1; eukaryote many).",
+      "**Transcription**: copying one DNA strand (template) into RNA. **Translation**: reading mRNA codons into a polypeptide on ribosomes.",
+      "**Central dogma** (Crick, 1958): DNA → mRNA → protein. Reverse transcription in retroviruses (Temin, Baltimore, 1970).",
+      "**Codon**: three consecutive bases on mRNA for one amino acid. **Anticodon**: the matching three bases on tRNA.",
+      "**Cistron**: a DNA segment coding for one polypeptide. **Exons** code; **introns** are removed by **splicing**.",
+      "**Operon**: a unit of structural genes with their operator and promoter, controlled together (Jacob and Monod, 1961).",
+      "**Genome**: one complete haploid set of genetic information (term by Winkler, 1920). **Genomics** (Roderick, 1986).",
+      "**VNTR**: variable number of tandem repeats (20–100 bp sequences) — the basis of DNA fingerprinting."
      ]
     }
    ],
@@ -93,23 +103,18 @@
   },
   {
    "t": "step",
-   "title": "The double helix",
+   "title": "4.1 Discovery of DNA",
    "goal": "understand, then use",
    "min": 3,
    "blocks": [
     {
-     "t": "show",
-     "title": "Own drawing — two antiparallel strands",
-     "frames": [
-      "<svg viewBox=\"0 0 360 160\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><path d=\"M20 40 C80 120 140 120 200 40 C260 -40 320 -40 340 40\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><path d=\"M20 120 C80 40 140 40 200 120 C260 200 320 200 340 120\" fill=\"none\" stroke=\"#d6461e\" stroke-width=\"2\"/>\n<line x1=\"50\" y1=\"62\" x2=\"50\" y2=\"98\" stroke=\"#888\" stroke-width=\"3\"/><line x1=\"80\" y1=\"62\" x2=\"80\" y2=\"98\" stroke=\"#888\" stroke-width=\"3\"/><line x1=\"110\" y1=\"62\" x2=\"110\" y2=\"98\" stroke=\"#888\" stroke-width=\"3\"/><line x1=\"230\" y1=\"62\" x2=\"230\" y2=\"98\" stroke=\"#888\" stroke-width=\"3\"/><line x1=\"260\" y1=\"62\" x2=\"260\" y2=\"98\" stroke=\"#888\" stroke-width=\"3\"/><line x1=\"290\" y1=\"62\" x2=\"290\" y2=\"98\" stroke=\"#888\" stroke-width=\"3\"/><text x=\"100\" y=\"150\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">A = T (2 H-bonds), G ≡ C (3 H-bonds); 10 bp a turn, 0.34 nm apart</text></svg>"
-     ]
-    },
-    {
      "t": "points",
-     "title": "The double helix",
+     "title": "4.1 Discovery of DNA",
      "items": [
-      "Strands run 5′→3′ and 3′→5′ (antiparallel).",
-      "Purines (A, G) pair with pyrimidines (T, C)."
+      "**Friedrich Miescher (1869)**: washed pus cells (white blood cells) from hospital bandages, lysed them with weak alkali, and isolated **nuclein** from nuclei.",
+      "Nuclein was rich in **phosphorus** and **acidic** → named **nucleic acid**.",
+      "By the early 1900s nuclein was known to be proteins + nucleic acids; two nucleic acids: **DNA and RNA**.",
+      "Feulgen (1924) showed chromosomes contain DNA (Std XI)."
      ]
     }
    ],
@@ -117,41 +122,41 @@
   },
   {
    "t": "step",
-   "title": "Replication enzymes",
+   "title": "4.2 Griffith’s experiment (1928)",
    "goal": "understand, then use",
    "min": 3,
    "blocks": [
     {
+     "t": "points",
+     "title": "4.2 Griffith’s experiment (1928)",
+     "items": [
+      "Something from dead S changed live R into S — a genetic change. Griffith called it the **“transforming principle”**.",
+      "He was looking for a cure for pneumonia; he did not identify the chemical."
+     ]
+    },
+    {
      "t": "table",
-     "title": "Who does what",
+     "title": "Four injections into mice — *Streptococcus pneumoniae*",
      "head": [
-      "Enzyme / protein",
-      "Job"
+      "Injected",
+      "Result"
      ],
      "rows": [
       [
-       "Helicase",
-       "unwinds the helix"
+       "Live R strain (rough, no capsule, non-virulent)",
+       "mouse lives"
       ],
       [
-       "SSB proteins",
-       "keep strands apart"
+       "Live S strain (smooth, capsule, virulent)",
+       "mouse dies"
       ],
       [
-       "Topoisomerase",
-       "removes the twisting strain"
+       "Heat-killed S",
+       "mouse lives"
       ],
       [
-       "Primase",
-       "makes the RNA primer"
-      ],
-      [
-       "DNA polymerase",
-       "adds nucleotides 5′→3′"
-      ],
-      [
-       "Ligase",
-       "joins Okazaki fragments"
+       "Heat-killed S + live R",
+       "**mouse dies**; live S bacteria found in its blood"
       ]
      ]
     }
@@ -160,22 +165,716 @@
   },
   {
    "t": "step",
-   "title": "From gene to protein",
+   "title": "4.2 Avery–MacLeod–McCarty and Hershey–Chase",
    "goal": "understand, then use",
    "min": 3,
    "blocks": [
     {
      "t": "points",
-     "title": "From gene to protein",
+     "title": "4.2 Avery–MacLeod–McCarty and Hershey–Chase",
      "items": [
-      "Template 3′-TAC-5′ → mRNA 5′-AUG-3′ (A→U, T→A, G→C, C→G).",
-      "Introns are spliced out; exons are joined; a cap (5′) and a poly-A tail (3′) are added.",
-      "Number of amino acids = codons − 1 (the stop codon codes none).",
-      "DNA fingerprinting (Alec Jeffreys) uses VNTRs."
+      "**Avery, MacLeod, McCarty (1944)**, Rockefeller University, after about 10 years: purified DNA, RNA and proteins from S cells; **only DNA** transformed R into S.",
+      "**Proteases** and **RNases** did not stop transformation; **DNase** did → the transforming principle is DNA. Not all biologists were convinced.",
+      "**Hershey and Chase (1952)**: bacteriophages labelled with **³²P (DNA)** or **³⁵S (protein)** infected *E. coli*; coats removed by **centrifuging**.",
+      "Radioactive **P** was found **inside** the bacteria; **S** stayed outside in the supernatant → **DNA** enters and is the genetic material.",
+      "Why it works: DNA has phosphorus but no sulphur; proteins have sulphur but no phosphorus.",
+      "The shift of opinion from protein to DNA took about 25 years (1928–1952)."
      ]
     }
    ],
    "n": 5
+  },
+  {
+   "t": "step",
+   "title": "DNA structure — numbers to know (Std XI)",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "DNA structure — numbers to know (Std XI)",
+     "items": [
+      "**Chargaff (1950)**: purines = pyrimidines (A = T, G = C); the ratio (A + T)/(G + C) varies between species but is **constant for a species**.",
+      "Single-stranded DNA: bacteriophage φX174. RNA is genetic material in tobacco mosaic virus; double-stranded RNA in reovirus.",
+      "Watson and Crick did no experiment on DNA — they interpreted data of R. Franklin and M. Wilkins (X-ray work)."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Watson–Crick double helix",
+     "head": [
+      "Feature",
+      "Value"
+     ],
+     "rows": [
+      [
+       "Strands",
+       "2, **antiparallel** (5′→3′ beside 3′→5′), helical"
+      ],
+      [
+       "Backbone",
+       "deoxyribose sugar + phosphate (phosphodiester bonds, C-3 to C-5)"
+      ],
+      [
+       "Base pairing",
+       "A = T (**2 H-bonds**), G ≡ C (**3 H-bonds**)"
+      ],
+      [
+       "Distance between base pairs",
+       "**3.4 Å = 0.34 nm**"
+      ],
+      [
+       "One turn",
+       "**34 Å**, i.e. **10 base pairs**"
+      ],
+      [
+       "Diameter",
+       "**20 Å = 2 nm**"
+      ],
+      [
+       "Purines / pyrimidines",
+       "A, G (double ring) / C, T, U (single ring)"
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "4.3 DNA packaging in prokaryotes",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4.3 DNA packaging in prokaryotes",
+     "items": [
+      "Mammalian cell DNA ≈ **2.2 m** long (number of bp × 0.34 nm) but the nucleus is about **10⁻⁶ m** → DNA must coil and supercoil.",
+      "*E. coli*: cell **2–3 µm**; **nucleoid** = naked circular DNA, **1100 µm** (about 1.1 mm) in perimeter, **4.6 million bp**.",
+      "Circle 350 µm → folded into **40–50 loops (domains)** with RNA connectors → 30 µm → coiled to about **2 µm**.",
+      "Helped by positively charged **HU proteins** (histone-like) and enzymes **DNA gyrase** and **topoisomerase I**."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "4.3 Nucleosome and chromatin in eukaryotes",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4.3 Nucleosome and chromatin in eukaryotes",
+     "items": [
+      "DNA with **histone and non-histone proteins** (Kornberg, 1974).",
+      "Histones are **basic, positively charged** — rich in **lysine and arginine**; DNA is negative, so it wraps round them.",
+      "Histone **octamer** = 2 each of **H2A, H2B, H3, H4**; **H1** sits where DNA enters and leaves.",
+      "One nucleosome ≈ **200 bp**: **146 bp** wound **1¾ turns** round the octamer + the rest as **linker DNA**.",
+      "“Beads on a string” = **10 nm** fibre → 6 nucleosomes per turn coil into a **solenoid** (telephone-wire look) = **30 nm (300 Å)** fibre → loops → metaphase chromosome.",
+      "Higher packing needs **non-histone chromosomal (NHC) proteins**."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "4.3 Euchromatin and heterochromatin",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4.3 Euchromatin and heterochromatin",
+     "items": [
+      "Term heterochromatin by **Heitz**."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Compare",
+     "head": [
+      "",
+      "Euchromatin",
+      "Heterochromatin"
+     ],
+     "rows": [
+      [
+       "State",
+       "loose, not condensed",
+       "condensed in interphase and early prophase"
+      ],
+      [
+       "Stain",
+       "light",
+       "dark"
+      ],
+      [
+       "Activity",
+       "**transcriptionally active**, fast replicating",
+       "mostly inactive"
+      ],
+      [
+       "Where",
+       "most of the chromonema",
+       "near centromere and telomeres, also scattered"
+      ],
+      [
+       "DNA",
+       "less",
+       "2–3 times richer in DNA"
+      ]
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "4.4 DNA replication — set-up",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4.4 DNA replication — set-up",
+     "items": [
+      "**Autocatalytic** function: DNA makes DNA (replication). **Heterocatalytic**: DNA directs other molecules (RNA, protein).",
+      "In eukaryotes replication happens **once per cell cycle**, in the **S phase**.",
+      "Mode: **semiconservative** — model by **Watson and Crick** from the antiparallel, complementary strands.",
+      "1 **Activation**: dAMP, dGMP, dCMP, dTMP + ATP (enzyme phosphorylase) → **dATP, dGTP, dCTP, dTTP** (phosphorylation).",
+      "2 **Origin**: starts at point **O**, ends at **T**; **endonuclease** nicks one strand (phosphodiester bond).",
+      "3 **Unwinding**: **helicase** breaks H-bonds; bidirectional **Y-shaped replication fork**; **SSB proteins** stop the strands re-joining; strain relieved by a super-helix relaxing enzyme."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "4.4 DNA replication — new strands",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — leading and lagging strands at a fork",
+     "frames": [
+      "<svg viewBox=\"0 0 380 200\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"20\" y1=\"100\" x2=\"150\" y2=\"100\" stroke=\"#222\" stroke-width=\"3\"/><line x1=\"20\" y1=\"106\" x2=\"150\" y2=\"106\" stroke=\"#222\" stroke-width=\"3\"/><path d=\"M150 100 L340 30\" fill=\"none\" stroke=\"#222\" stroke-width=\"3\"/><path d=\"M150 106 L340 176\" fill=\"none\" stroke=\"#222\" stroke-width=\"3\"/>\n<path d=\"M170 96 L330 40\" fill=\"none\" stroke=\"#1e7d32\" stroke-width=\"2\"/><line x1=\"300\" y1=\"53\" x2=\"330\" y2=\"42\" stroke=\"#1e7d32\" stroke-width=\"2\" marker-end=\"url(#ar)\"/>\n<path d=\"M175 112 L205 123\" fill=\"none\" stroke=\"#d6461e\" stroke-width=\"2\"/><path d=\"M225 130 L255 141\" fill=\"none\" stroke=\"#d6461e\" stroke-width=\"2\"/><path d=\"M275 148 L305 159\" fill=\"none\" stroke=\"#d6461e\" stroke-width=\"2\"/>\n<text x=\"20\" y=\"88\" fill=\"#222\" font-size=\"11\">parent DNA</text><text x=\"150\" y=\"82\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">fork (helicase)</text><text x=\"210\" y=\"30\" fill=\"#1e7d32\" font-size=\"11\">leading strand: continuous</text><text x=\"200\" y=\"196\" fill=\"#d6461e\" font-size=\"11\">lagging strand: Okazaki fragments</text>\n<text x=\"250\" y=\"116\" fill=\"#d6461e\" font-size=\"11\">joined by ligase</text><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs></svg>"
+     ]
+    },
+    {
+     "t": "points",
+     "title": "4.4 DNA replication — new strands",
+     "items": [
+      "An **RNA primer** starts each new strand at the 3′ end of the template.",
+      "**DNA polymerase** adds nucleotides only in the **5′ → 3′** direction.",
+      "**Leading strand**: continuous, towards the fork. **Lagging strand**: discontinuous, away from the fork, as **Okazaki fragments**.",
+      "Primers are removed and filled by **DNA polymerase I** (prokaryotes) / **DNA polymerase α** (eukaryotes); fragments joined by **DNA ligase**.",
+      "**DNA gyrase (topoisomerase)** rewinds the daughter double helices.",
+      "Each daughter: one old strand + one new strand = **semiconservative** (50% from the mother DNA)."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "4.4 Meselson and Stahl (1958)",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4.4 Meselson and Stahl (1958)",
+     "items": [
+      "*E. coli* grown in **¹⁵N** (heavy), then moved to **¹⁴N**.",
+      "Technique: **equilibrium density-gradient centrifugation** with **6 M caesium chloride**.",
+      "A hybrid band after generation 1 ruled out conservative replication; a light band appearing in generation 2 confirmed **semiconservative** replication."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Bands in CsCl density-gradient centrifugation",
+     "head": [
+      "Generation in ¹⁴N",
+      "Bands"
+     ],
+     "rows": [
+      [
+       "0 (grown long in ¹⁵N)",
+       "heavy only (¹⁵N–¹⁵N)"
+      ],
+      [
+       "1st",
+       "**hybrid only** (¹⁵N–¹⁴N)"
+      ],
+      [
+       "2nd",
+       "**hybrid + light**, 1 : 1"
+      ],
+      [
+       "3rd",
+       "hybrid 1 : light 3"
+      ],
+      [
+       "n-th",
+       "hybrid 2 of 2ⁿ molecules; light the rest"
+      ]
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "4.5 Central dogma and the transcription unit",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4.5 Central dogma and the transcription unit",
+     "items": [
+      "Flow: DNA → (transcription) → mRNA → (translation) → polypeptide.",
+      "Retroviruses: RNA → DNA by **RNA-dependent DNA polymerase** (reverse transcriptase) — **Temin and Baltimore (1970)**. HIV is a retrovirus.",
+      "Transcription unit = **promoter** (5′ side, upstream; binds RNA polymerase; bacteria recognise it by the **sigma factor**) + **structural gene** + **terminator** (3′ side, downstream).",
+      "**Template (antisense) strand**: 3′→5′ — it is read. **Coding (sense) strand**: 5′→3′ — same sequence as mRNA, with **T replaced by U**.",
+      "RNA polymerase unwinds DNA locally; the DNA–RNA hybrid separates; DNA re-forms its helix behind.",
+      "Transcription happens in the nucleus during **G₁ and G₂**; translation in the cytoplasm.",
+      "In *E. coli* the **rho (ρ) factor** helps stop transcription."
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "4.5 RNA polymerases and processing",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4.5 RNA polymerases and processing",
+     "items": [
+      "Bacteria have **one** RNA polymerase for all three RNAs; their mRNA has **no introns** → no processing.",
+      "Three RNAs: **mRNA** (message), **tRNA** (brings amino acids), **rRNA** (ribosome; binding site for mRNA).",
+      "Eukaryotic processing of hnRNA: **splicing** (introns out, exons joined in order), **capping** (methylated guanosine triphosphate at the **5′ end**), **tailing** (poly-A at the **3′ end**) → mRNA leaves through nuclear pores.",
+      "**Monocistronic** (one gene per unit, eukaryotes) vs **polycistronic** (several genes per unit, e.g. lac operon)."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Eukaryotic RNA polymerases",
+     "head": [
+      "Enzyme",
+      "Makes"
+     ],
+     "rows": [
+      [
+       "RNA polymerase I",
+       "rRNA"
+      ],
+      [
+       "RNA polymerase II",
+       "mRNA precursor = **hnRNA** (primary transcript)"
+      ],
+      [
+       "RNA polymerase III",
+       "tRNA and snRNA"
+      ]
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "4.5 Cracking the genetic code",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4.5 Cracking the genetic code",
+     "items": [
+      "Nirenberg, Matthaei and Ochoa completed all **64 codons**.",
+      "Replication and transcription use complementarity; translation (nucleotides → amino acids) does not."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Who did what",
+     "head": [
+      "Scientist",
+      "Contribution"
+     ],
+     "rows": [
+      [
+       "Yanofsky and Sarabhai (1964)",
+       "information lies in the base sequence"
+      ],
+      [
+       "George Gamow (1954)",
+       "codon must be a **triplet** (4¹ = 4, 4² = 16, **4³ = 64** ≥ 20)"
+      ],
+      [
+       "Crick (1961)",
+       "proved triplet nature by frame-shift mutations"
+      ],
+      [
+       "Nirenberg and Matthaei",
+       "poly-U → poly-phenylalanine: **UUU = phenylalanine**"
+      ],
+      [
+       "Har Gobind Khorana",
+       "synthetic repeats: CUCUCU… → leucine–serine alternate; CUA CUA… → only leucine"
+      ],
+      [
+       "Severo Ochoa",
+       "polynucleotide phosphorylase — RNA made without a template"
+      ]
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "4.5 Properties of the genetic code",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4.5 Properties of the genetic code",
+     "items": [
+      "Codon written 5′ AUG 3′; its anticodon on tRNA 3′ UAC 5′.",
+      "64 codons = 61 for amino acids + 3 stop."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Properties",
+     "head": [
+      "Property",
+      "Meaning"
+     ],
+     "rows": [
+      [
+       "Triplet",
+       "three bases = one codon"
+      ],
+      [
+       "Polarity",
+       "read **5′ → 3′**"
+      ],
+      [
+       "Non-overlapping",
+       "6 bases → 2 amino acids (overlapping would give 4)"
+      ],
+      [
+       "Commaless",
+       "no gap between codons"
+      ],
+      [
+       "Degenerate",
+       "one amino acid, several codons (cysteine 2, isoleucine 3); third base varies — **wobble hypothesis**"
+      ],
+      [
+       "Universal",
+       "AUG = methionine from bacteria to humans"
+      ],
+      [
+       "Non-ambiguous",
+       "one codon never codes two amino acids"
+      ],
+      [
+       "Start / stop",
+       "**AUG** start (methionine); **UAA, UAG, UGA** stop (no amino acid, no tRNA)"
+      ]
+     ]
+    }
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "4.5 Mutations and tRNA",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4.5 Mutations and tRNA",
+     "items": [
+      "**Mutation**: a sudden change in DNA sequence; with recombination it is the raw material of evolution.",
+      "**Point mutation**: one base pair changes — e.g. **sickle-cell anaemia**.",
+      "**Frame-shift**: insertion or deletion of **1 or 2 bases** changes every codon after it.",
+      "Insert or delete **3 (or multiples of 3)** bases → one amino acid added or lost; the frame after it stays the same.",
+      "**tRNA = adapter molecule**: reads the codon by its **anticodon loop** and carries the amino acid at its **3′ CCA end**.",
+      "Shape: **clover leaf** (2-D), **inverted L** (3-D). Each amino acid has its own tRNA; initiator tRNA for methionine; **no tRNA for stop codons**."
+     ]
+    }
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "4.5 Translation",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4.5 Translation",
+     "items": [
+      "Needs amino acids, mRNA, tRNA, ribosomes, ATP, Mg²⁺, enzymes, elongation, translocation and release factors.",
+      "Ribosome: one site for mRNA, three for tRNA — **P (peptidyl), A (aminoacyl), E (exit)**. Only the first tRNA enters the P site directly.",
+      "Eukaryotic ribosome groove protects the growing chain and mRNA.",
+      "**UTRs** at the 5′ end (before start) and 3′ end (after stop) are not translated but help efficiency.",
+      "mRNA is **short-lived** — nucleases destroy it."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Steps",
+     "head": [
+      "Stage",
+      "What happens"
+     ],
+     "rows": [
+      [
+       "Activation",
+       "amino acid + ATP → joined to its tRNA (charged tRNA)"
+      ],
+      [
+       "Initiation",
+       "small subunit binds mRNA 5′ end; initiator tRNA (anticodon UAC) pairs with **AUG**, carrying methionine (eukaryotes) / **formyl-methionine** (prokaryotes); large subunit joins (Mg²⁺); initiator tRNA sits in the **P site**, A site empty"
+      ],
+      [
+       "Elongation",
+       "charged tRNA enters **A site** (codon recognition) → **peptide bond** by **ribozyme** (rRNA) → **translocation** moves the tRNA to P; empty tRNA leaves from the **E site**. A bond forms in < 0.1 s"
+      ],
+      [
+       "Termination",
+       "stop codon at the A site; **release factor** binds; polypeptide freed; subunits separate"
+      ]
+     ]
+    }
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "4.6 Regulation of gene expression",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4.6 Regulation of gene expression",
+     "items": [
+      "Eukaryotic control levels: transcription, processing (splicing), mRNA transport, translation.",
+      "*E. coli* makes **β-galactosidase** (lactose + water → glucose + galactose) only when lactose is present.",
+      "**Inducible** enzymes: switched on by a substrate (**inducer**) — induction (positive control as stated in the book).",
+      "**Repressible** system: an end product (e.g. an amino acid) in the medium switches off its own synthesis — **feedback repression**."
+     ]
+    }
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "4.7 The lac operon",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — lac operon parts and switching",
+     "frames": [
+      "<svg viewBox=\"0 0 380 200\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"10\" y=\"40\" width=\"40\" height=\"30\" fill=\"#ffd9a8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"30\" y=\"60\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">i</text><rect x=\"70\" y=\"40\" width=\"40\" height=\"30\" fill=\"#b7e3ff\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"90\" y=\"60\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">p</text><rect x=\"110\" y=\"40\" width=\"40\" height=\"30\" fill=\"#ff9a8a\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"130\" y=\"60\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">o</text><rect x=\"150\" y=\"40\" width=\"70\" height=\"30\" fill=\"#c8f0c0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"185\" y=\"60\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">z</text><rect x=\"220\" y=\"40\" width=\"70\" height=\"30\" fill=\"#c8f0c0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"255\" y=\"60\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">y</text><rect x=\"290\" y=\"40\" width=\"70\" height=\"30\" fill=\"#c8f0c0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"325\" y=\"60\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">a</text>\n<line x1=\"50\" y1=\"55\" x2=\"70\" y2=\"55\" stroke=\"#222\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"30\" y=\"30\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">regulator</text><text x=\"90\" y=\"30\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">promoter</text><text x=\"130\" y=\"88\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">operator</text><text x=\"255\" y=\"30\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">structural genes</text>\n<text x=\"10\" y=\"118\" fill=\"#222\" font-size=\"11\">No lactose: repressor (from i) sits on o →</text><text x=\"10\" y=\"133\" font-weight=\"bold\" fill=\"#d6461e\" font-size=\"11\">RNA polymerase cannot pass → genes OFF</text>\n<text x=\"10\" y=\"160\" fill=\"#222\" font-size=\"11\">Lactose (allolactose) binds the repressor →</text><text x=\"10\" y=\"175\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"11\">o free → one polycistronic mRNA → 3 enzymes ON</text></svg>"
+     ]
+    },
+    {
+     "t": "points",
+     "title": "4.7 The lac operon",
+     "items": [
+      "Proposed by **Jacob and Monod (1961)**; a transcriptional control.",
+      "Lac operon is **inducible**: lactose induces its own breakdown.",
+      "A little permease is always present, so a few lactose molecules enter.",
+      "When lactose is used up, the repressor blocks the operator again — **negative feedback**.",
+      "If the operator is deleted, the repressor cannot bind → enzymes made all the time."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Parts",
+     "head": [
+      "Part",
+      "Job"
+     ],
+     "rows": [
+      [
+       "Regulator gene **i**",
+       "makes the **repressor protein**; not always next to the operator"
+      ],
+      [
+       "Promoter **p**",
+       "binding site of **RNA polymerase**; just before the operator"
+      ],
+      [
+       "Operator **o**",
+       "switch; repressor binds here → genes OFF"
+      ],
+      [
+       "Structural **z, y, a**",
+       "**β-galactosidase**, **β-galactoside permease** (lets lactose in), **transacetylase** (acetyl from acetyl-CoA to galactoside)"
+      ],
+      [
+       "Inducer",
+       "**allolactose** (from lactose) — not a part of the operon"
+      ]
+     ]
+    }
+   ],
+   "n": 20
+  },
+  {
+   "t": "step",
+   "title": "4.8 Genomics and 4.9 Human Genome Project",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4.8 Genomics and 4.9 Human Genome Project",
+     "items": [
+      "**Structural genomics**: mapping, sequencing, analysis. **Functional genomics**: what genes do and how they are expressed.",
+      "Uses: gene therapy, transgenic crops, forensic markers, microbes making enzymes, medicines, biofuels.",
+      "**HGP**: **1990–2003**, under **HUGO**; coordinated by the US Department of Energy and NIH; partners UK, France, Germany, Japan, **India**, China.",
+      "Aims: map all ~**3 billion bp**; store data; build analysis tools; transfer technology; handle legal, ethical, social issues.",
+      "Gave rise to **bioinformatics**; also sequenced E. coli, C. elegans, yeast, Drosophila, rice, Arabidopsis, mouse.",
+      "Our complexity lies in **how** genes are used, not just their number."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Genome sizes (book table)",
+     "head": [
+      "Organism",
+      "Chromosomes",
+      "Genes (approx.)",
+      "Base pairs"
+     ],
+     "rows": [
+      [
+       "Human",
+       "46",
+       "33 000",
+       "3 billion"
+      ],
+      [
+       "Mouse",
+       "40",
+       "25 000",
+       "2.9 billion"
+      ],
+      [
+       "Drosophila",
+       "8",
+       "13 000",
+       "165 million"
+      ],
+      [
+       "Arabidopsis",
+       "10",
+       "25 000",
+       "157 million"
+      ],
+      [
+       "C. elegans",
+       "12",
+       "19 000",
+       "97 million"
+      ],
+      [
+       "Yeast",
+       "32",
+       "6000",
+       "12 million"
+      ],
+      [
+       "E. coli",
+       "1",
+       "4400",
+       "4.6 million"
+      ]
+     ]
+    }
+   ],
+   "n": 21
+  },
+  {
+   "t": "step",
+   "title": "4.10 DNA fingerprinting",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4.10 DNA fingerprinting",
+     "items": [
+      "**Alec Jeffreys (1984)**. About **99.9%** of the sequence is the same in all people; **VNTRs** (20–100 bp repeats) differ in length.",
+      "Uses: forensic cases (rape, murder), **disputed parentage**, pedigree analysis in animals and humans.",
+      "**Dr Lalji Singh** — father of DNA fingerprinting in India; probe **BKM-DNA** from the banded krait (female XY, male YY); founded **CDFD** and **LaCONES**."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Steps",
+     "head": [
+      "Step",
+      "What is done"
+     ],
+     "rows": [
+      [
+       "1 Isolation",
+       "DNA from blood, hair roots, skin"
+      ],
+      [
+       "2 Restriction digestion",
+       "restriction enzymes cut DNA → fragments of different lengths = **RFLP**"
+      ],
+      [
+       "3 Gel electrophoresis",
+       "agarose gel; negative DNA moves to the **positive pole**, small pieces faster; alkali makes single strands"
+      ],
+      [
+       "4 Southern blotting",
+       "fragments transferred to **nitrocellulose / nylon** (E. Southern)"
+      ],
+      [
+       "5 Probe",
+       "radioactive single-stranded DNA of known sequence"
+      ],
+      [
+       "6 Hybridization",
+       "probe pairs with matching DNA; extra probe washed off"
+      ],
+      [
+       "7 Autoradiography",
+       "X-ray film shows the band pattern"
+      ]
+     ]
+    }
+   ],
+   "n": 22
   },
   {
    "t": "step",
@@ -187,40 +886,60 @@
      "t": "table",
      "title": "Key facts",
      "head": [
-      "Topic",
-      "Fact",
-      "Remember it as"
+      "Quantity",
+      "Rule",
+      "Example"
      ],
      "rows": [
       [
-       "Chargaff",
-       "A + G = 50%",
-       "A = T, G = C"
-      ],
-      [
        "DNA length",
        "bp × 0.34 nm",
-       ""
+       "10⁶ bp → 0.34 mm"
       ],
       [
-       "Turns",
+       "Turns of helix",
        "bp ÷ 10",
-       "3.4 nm per turn"
+       "5000 bp → 500 turns"
+      ],
+      [
+       "Chargaff",
+       "A = T, G = C; A + G = 50%",
+       "A 20% → G 30%"
+      ],
+      [
+       "Hydrogen bonds",
+       "2 × (A–T pairs) + 3 × (G–C pairs)",
+       "—"
+      ],
+      [
+       "Nucleosomes",
+       "bp ÷ 200",
+       "6.6 × 10⁹ bp → 3.3 × 10⁷"
+      ],
+      [
+       "Codons on mRNA",
+       "bases ÷ 3",
+       "stop codon gives no amino acid"
       ],
       [
        "Amino acids",
-       "codons − 1",
-       "stop codon"
+       "codons − 1 (stop)",
+       "AUG … UAA"
       ],
       [
-       "Human genome",
-       "about 3 billion bp",
-       "HGP"
+       "Meselson–Stahl",
+       "hybrid = 2 of 2ⁿ molecules",
+       "n = generations in ¹⁴N"
+      ],
+      [
+       "Codon possibilities",
+       "4³ = 64",
+       "61 sense + 3 stop"
       ]
      ]
     }
    ],
-   "n": 6
+   "n": 23
   },
   {
    "t": "step",
@@ -238,29 +957,39 @@
      ],
      "rows": [
       [
-       "% of a base",
-       "A given",
-       "G = 50 − A"
+       "Experiment ↔ result",
+       "Griffith, Avery, Hershey–Chase, Meselson–Stahl",
+       "step tables"
       ],
       [
-       "Length / turns",
-       "bp given",
-       "× 0.34 nm; ÷ 10"
+       "Base % / H-bonds / length",
+       "Chargaff and helix numbers",
+       "formula table"
       ],
       [
-       "mRNA from DNA",
-       "template sequence",
-       "complement, T → U"
+       "Strand questions",
+       "write mRNA from the template or coding strand",
+       "coding = mRNA with T"
       ],
       [
-       "Scientist ↔ experiment",
-       "Meselson-Stahl",
-       "semi-conservative"
+       "Code properties",
+       "degenerate, universal, non-overlapping",
+       "property table"
+      ],
+      [
+       "Enzyme ↔ job",
+       "helicase, ligase, primase-primer, gyrase, RNA pol I/II/III",
+       "replication and RNA steps"
+      ],
+      [
+       "Lac operon",
+       "gene ↔ enzyme, what if deleted",
+       "parts table"
       ]
      ]
     }
    ],
-   "n": 7
+   "n": 24
   },
   {
    "t": "step",
@@ -277,21 +1006,49 @@
      ],
      "rows": [
       [
-       "A = 30% — G?",
-       "20%."
+       "A DNA has 20% adenine. Find T, G, C.",
+       "T = 20%; G + C = 60% → **G = C = 30%**."
       ],
       [
-       "5000 bp — length?",
-       "1700 nm."
+       "A DNA segment has 120 base pairs, 30% of bases are A. How many H-bonds?",
+       "A–T pairs = 0.3 × 240 bases = 72 A = 72 pairs; G–C pairs = 120 − 72 = 48. H-bonds = 72×2 + 48×3 = **288**."
       ],
       [
-       "Coding mRNA 453 nt (with stop) — amino acids?",
-       "151 codons − 1 = 150."
+       "Length of DNA with 4.6 × 10⁶ bp (E. coli)?",
+       "4.6 × 10⁶ × 0.34 nm = 1.56 × 10⁶ nm ≈ **1.56 mm**."
+      ],
+      [
+       "How many turns in 3000 bp of B-DNA?",
+       "3000 ÷ 10 = **300**."
+      ],
+      [
+       "Coding strand 5′ ATG CAT TGA 3′. Write the mRNA.",
+       "Same as coding with U: **5′ AUG CAU UGA 3′** (template would be 3′ TAC GTA ACT 5′)."
+      ],
+      [
+       "An mRNA has 303 bases from AUG to the stop codon. How many amino acids?",
+       "303 ÷ 3 = 101 codons; minus the stop = **100**."
+      ],
+      [
+       "UCA UUU UCC GGG AGU — what does the book ask you to find?",
+       "The amino acid sequence from the code chart: **Ser – Phe – Ser – Gly – Ser** (UCA, UCC, AGU = serine; UUU = phenylalanine; GGG = glycine)."
+      ],
+      [
+       "After 3 generations in ¹⁴N, what fraction of DNA molecules is hybrid?",
+       "2 of 2³ = 8 → **1/4** hybrid, 3/4 light."
+      ],
+      [
+       "Deleting one base near the start of a gene — effect?",
+       "**Frame-shift**: every later codon changes → usually a useless protein."
+      ],
+      [
+       "In Hershey–Chase, where is ³⁵S found after centrifuging?",
+       "In the **supernatant** (phage coats), not in the bacteria."
       ]
      ]
     }
    ],
-   "n": 8
+   "n": 25
   },
   {
    "t": "step",
@@ -301,17 +1058,24 @@
    "blocks": [
     {
      "t": "points",
-     "title": "5 questions — answers in brackets",
+     "title": "12 questions — answers in brackets",
      "items": [
-      "Who proved semi-conservative replication? [Meselson and Stahl]",
-      "Inducer of lac operon? [lactose / allolactose]",
-      "Enzyme joining Okazaki fragments? [ligase]",
-      "Start codon? [AUG]",
-      "Basis of DNA fingerprinting? [VNTRs]"
+      "Who isolated nuclein? [Friedrich Miescher, 1869]",
+      "Enzyme that destroyed transforming activity? [DNase]",
+      "Histones are rich in? [lysine and arginine]",
+      "DNA in one nucleosome? [about 200 bp; 146 wrapped]",
+      "Solenoid diameter? [30 nm]",
+      "Enzyme joining Okazaki fragments? [DNA ligase]",
+      "Salt used by Meselson and Stahl? [caesium chloride, 6 M]",
+      "RNA polymerase making tRNA? [RNA polymerase III]",
+      "First codon deciphered? [UUU — phenylalanine]",
+      "Inducer of the lac operon? [allolactose]",
+      "HGP years? [1990–2003]",
+      "Father of DNA fingerprinting in India? [Dr Lalji Singh]"
      ]
     }
    ],
-   "n": 9
+   "n": 26
   },
   {
    "t": "step",
@@ -323,14 +1087,19 @@
      "t": "imp",
      "title": "Last look",
      "items": [
-      "A = T, G = C; A + G = 50%.",
-      "0.34 nm per bp; 10 bp per turn.",
-      "Griffith → transformation; Hershey-Chase → DNA; Meselson-Stahl → semi-conservative.",
-      "Lac operon z y a; inducer lactose."
+      "Miescher → Griffith 1928 → Avery 1944 → Hershey–Chase 1952.",
+      "A = T (2), G ≡ C (3); 0.34 nm/bp, 10 bp/turn, 2 nm wide.",
+      "Nucleosome 200 bp, octamer, H1; 10 nm → 30 nm solenoid.",
+      "Semiconservative; helicase, SSB, primer, polymerase 5′→3′, Okazaki, ligase, gyrase; Meselson–Stahl 1958.",
+      "Template 3′→5′; coding = mRNA; RNA pol I rRNA, II mRNA, III tRNA; cap 5′, tail 3′.",
+      "Code: triplet, non-overlapping, commaless, degenerate, universal, AUG start, 3 stops.",
+      "Translation: P, A, E sites; ribozyme; release factor.",
+      "Lac: i p o z y a; allolactose; Jacob–Monod 1961.",
+      "HGP 3 billion bp, ~33 000 genes; fingerprinting VNTR, Southern blot, Jeffreys 1984."
      ]
     }
    ],
-   "n": 10
+   "n": 27
   },
   {
    "t": "step",
@@ -342,26 +1111,37 @@
      "t": "trick",
      "items": [
       [
-       "% base",
-       "the other pair = 50 − given."
+       "Template vs coding",
+       "mRNA = coding strand with U for T; mRNA = complement of the template."
       ],
       [
-       "mRNA",
-       "complement first, then T → U."
+       "P and S",
+       "³²P labels DNA (Phosphate); ³⁵S labels protein (Sulphur in amino acids)."
+      ],
+      [
+       "Lac order",
+       "“I Paid Our Zoo Yearly Amount” = i p o z y a."
+      ],
+      [
+       "RNA pol",
+       "I → r, II → m, III → t (one, two, three = r, m, t)."
       ]
      ]
     }
    ],
    "quick": 1,
-   "n": 11
+   "n": 28
   },
   {
    "t": "trap",
    "title": "Traps — where students lose marks",
    "items": [
-    "Writing T in mRNA.",
-    "Counting the stop codon as an amino acid.",
-    "Saying the repressor binds lactose to switch the genes OFF."
+    "Saying UGA codes an amino acid — it is a stop codon.",
+    "Thinking the template strand has the same sequence as mRNA — the coding strand does.",
+    "Saying the inducer is a part of the operon.",
+    "Mixing up which label stayed outside in Hershey–Chase (sulphur).",
+    "Forgetting to subtract the stop codon when counting amino acids.",
+    "Saying DNA polymerase can build 3′→5′."
    ]
   }
  ]
