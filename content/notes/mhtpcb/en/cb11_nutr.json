@@ -2,9 +2,9 @@
  "id": "cb11_nutr",
  "lesson": "Human Nutrition (Std XI)",
  "title": "Human Nutrition (Std XI)",
- "sub": "digestive system, teeth, glands, digestion by enzymes, absorption, nutritional and digestive disorders",
- "read_min": 20,
- "paper_q": "",
+ "sub": "nutrition and digestion; alimentary canal (mouth, teeth, tongue, pharynx, oesophagus, stomach, intestines); four-layer histology; digestive glands (salivary, liver, pancreas); digestion in mouth, stomach, small and large intestine; enzymes and their activation; neuro-hormonal control; absorption, assimilation, egestion; calorific values; nutritional and digestive disorders",
+ "read_min": 30,
+ "paper_q": "about 1–3 questions in the paper",
  "blocks": [
   {
    "t": "focus",
@@ -12,7 +12,7 @@
    "items": [
     {
      "stars": 3,
-     "topic": "Enzymes and their activation, absorption, disorders",
+     "topic": "Enzymes, their substrates, products, pH and activation; gland facts; absorption; disorders",
      "form": "",
      "keys": [
       "cb_x_nutr"
@@ -32,22 +32,25 @@
      "root": "This lesson",
      "kids": [
       {
-       "h": "Alimentary canal: mouth to anus"
+       "h": "Nutrition (WHO); digestion"
       },
       {
-       "h": "Teeth and dental formula"
+       "h": "14.1 Alimentary canal: mouth, teeth (formula, structure), tongue, pharynx, oesophagus, stomach, small and large intestine, anus"
       },
       {
-       "h": "Digestive glands: salivary, gastric, liver, pancreas, intestinal"
+       "h": "14.2 Histology: serosa, muscularis, submucosa, mucosa"
       },
       {
-       "h": "Digestion in the mouth, stomach and small intestine"
+       "h": "14.3 Digestive glands: salivary, liver, pancreas"
       },
       {
-       "h": "Absorption in villi; assimilation; egestion"
+       "h": "14.4 Physiology of digestion: mouth, stomach, small intestine (bile, pancreatic and intestinal juices), large intestine; control"
       },
       {
-       "h": "Disorders: jaundice, indigestion, Kwashiorkor and Marasmus"
+       "h": "14.5 Absorption, assimilation, egestion; calorific values"
+      },
+      {
+       "h": "14.6 Disorders: PEM (kwashiorkor, marasmus), indigestion, constipation, diarrhoea, jaundice, vomiting"
       }
      ]
     }
@@ -64,12 +67,13 @@
      "t": "imp",
      "title": "Remember",
      "items": [
-      "Starch digestion starts in the mouth (**salivary amylase**).",
-      "**Pepsinogen** → pepsin by HCl; **trypsinogen** → trypsin by enterokinase.",
-      "**Bile** emulsifies fats (no enzyme).",
-      "Small intestine joins the large intestine at the **ileocaecal** junction.",
-      "Fats go into the **lacteals** (lymph) as chylomicrons; sugars and amino acids into the blood.",
-      "Kwashiorkor: protein lack; Marasmus: protein + calorie lack."
+      "**Nutrition (WHO)**: intake of food in relation to the body’s dietary needs; includes ingestion, digestion, absorption, assimilation, egestion.",
+      "**Digestion**: converting complex, non-diffusible food into simple, diffusible, absorbable substances.",
+      "**Thecodont**: each tooth in its own socket (gomphosis). **Diphyodont**: two sets of teeth. **Heterodont**: different kinds of teeth.",
+      "**Bolus**: chewed food bound by mucus. **Chyme**: acidic semi-fluid mass leaving the stomach. **Chyle**: alkaline slurry at the end of digestion.",
+      "**Proenzyme (zymogen)**: inactive enzyme activated at its site (pepsinogen, trypsinogen, chymotrypsinogen).",
+      "**Absorption**: passage of digested products through the gut lining into blood and lymph. **Assimilation**: absorbed food becoming part of protoplasm. **Egestion**: removal of faeces.",
+      "**Gross calorific value**: heat from burning 1 g of food in a bomb calorimeter. **Physiological value**: energy the body actually gets from 1 g."
      ]
     }
    ],
@@ -77,48 +81,607 @@
   },
   {
    "t": "step",
-   "title": "Enzyme table",
+   "title": "Nutrition and the alimentary canal",
    "goal": "understand, then use",
    "min": 3,
    "blocks": [
     {
-     "t": "table",
-     "title": "Digestive enzymes",
-     "head": [
-      "Enzyme",
-      "Where",
-      "Acts on → gives"
-     ],
-     "rows": [
-      [
-       "Salivary amylase",
-       "mouth",
-       "starch → maltose"
-      ],
-      [
-       "Pepsin",
-       "stomach",
-       "proteins → peptides"
-      ],
-      [
-       "Trypsin",
-       "small intestine",
-       "proteins → peptides"
-      ],
-      [
-       "Pancreatic lipase",
-       "small intestine",
-       "fats → fatty acids + glycerol"
-      ],
-      [
-       "Maltase, sucrase, lactase",
-       "small intestine",
-       "disaccharides → monosaccharides"
-      ]
+     "t": "show",
+     "title": "Own drawing — lengths of gut regions (book values)",
+     "frames": [
+      "<svg viewBox=\"0 0 380 200\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><text x=\"10\" y=\"30\" fill=\"#222\" font-size=\"11\">oesophagus</text><rect x=\"120\" y=\"18\" width=\"16.25\" height=\"16\" fill=\"#ffd9a8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"142.25\" y=\"30\" fill=\"#222\" font-size=\"10\">25 cm</text><text x=\"10\" y=\"56\" fill=\"#222\" font-size=\"11\">stomach</text><rect x=\"120\" y=\"44\" width=\"18.2\" height=\"16\" fill=\"#ff9a8a\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"144.2\" y=\"56\" fill=\"#222\" font-size=\"10\">28 cm</text><text x=\"10\" y=\"82\" fill=\"#222\" font-size=\"11\">duodenum</text><rect x=\"120\" y=\"70\" width=\"16.900000000000002\" height=\"16\" fill=\"#fff3a8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"142.9\" y=\"82\" fill=\"#222\" font-size=\"10\">26 cm</text><text x=\"10\" y=\"108\" fill=\"#222\" font-size=\"11\">jejunum</text><rect x=\"120\" y=\"96\" width=\"162.5\" height=\"16\" fill=\"#c8f0c0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"288.5\" y=\"108\" fill=\"#222\" font-size=\"10\">2.5 m</text><text x=\"10\" y=\"134\" fill=\"#222\" font-size=\"11\">ileum</text><rect x=\"120\" y=\"122\" width=\"227.5\" height=\"16\" fill=\"#b7e3ff\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"353.5\" y=\"134\" fill=\"#222\" font-size=\"10\">3.5 m</text><text x=\"10\" y=\"160\" fill=\"#222\" font-size=\"11\">large intestine</text><rect x=\"120\" y=\"148\" width=\"97.5\" height=\"16\" fill=\"#e6e6ff\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"223.5\" y=\"160\" fill=\"#222\" font-size=\"10\">1.5 m</text>\n<text x=\"190\" y=\"190\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">alimentary canal ≈ 8–10 m; small intestine ≈ 6 m × 2.5 cm</text></svg>"
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Nutrition and the alimentary canal",
+     "items": [
+      "Diet needs carbohydrates, proteins, fats, vitamins, minerals, water and fibre.",
+      "Digestive system = **alimentary canal (8–10 m)** + digestive glands.",
+      "**Mouth (buccal cavity)**: lips, cheeks (sides), **palate** (roof), **tongue** (floor); mucous lining; salivary glands open here."
      ]
     }
    ],
    "n": 3
+  },
+  {
+   "t": "step",
+   "title": "14.1 Teeth",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "14.1 Teeth",
+     "items": [
+      "Formula **I 2/2, C 1/1, PM 2/2, M 3/3** → 8 per half jaw, 16 per jaw, **32** in all. Molars are the most numerous.",
+      "Human teeth are **thecodont, diphyodont, heterodont**.",
+      "Tooth: **crown** (above gum) + **neck** + **root** (2–3 projections).",
+      "**Enamel** (crown) — hardest substance of the body (calcium phosphate + carbonate); **dentin** gives the shape; **pulp cavity** with vessels and nerves, extending as the **root canal**; **cementum** fixes the root in the socket.",
+      "Study of teeth = **dentition**."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Adult dental formula (each half jaw)",
+     "head": [
+      "Teeth",
+      "Upper / lower",
+      "Total"
+     ],
+     "rows": [
+      [
+       "Incisors (I)",
+       "2 / 2",
+       "8"
+      ],
+      [
+       "Canines (C)",
+       "1 / 1",
+       "4"
+      ],
+      [
+       "Premolars (PM)",
+       "2 / 2",
+       "8"
+      ],
+      [
+       "Molars (M)",
+       "3 / 3",
+       "12"
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "14.1 Tongue to stomach",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "14.1 Tongue to stomach",
+     "items": [
+      "**Tongue**: muscular, triangular; **papillae**, some with **taste buds**.",
+      "**Pharynx**: common passage of food and air; **glottis** guarded by the **epiglottis**, which closes during swallowing (**deglutition**).",
+      "**Oesophagus**: ≈ **25 cm**, behind the trachea, through the diaphragm; mucus cells; **peristalsis** by longitudinal and circular muscles.",
+      "**Stomach**: **J-shaped**, **25–30 cm**, upper left abdomen — **cardia** (with **cardiac sphincter**, stops backflow), **fundus**, **body** (stores food), **pylorus** (with **pyloric sphincter** into the duodenum).",
+      "Stomach stores food (gives satiety), **churns** it and mixes gastric juice."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "14.1 Intestines and anus",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "14.1 Intestines and anus",
+     "items": []
+    },
+    {
+     "t": "table",
+     "title": "Parts",
+     "head": [
+      "Part",
+      "Length / facts"
+     ],
+     "rows": [
+      [
+       "Small intestine",
+       "**≈ 6 m long, 2.5 cm wide**; coils held by **mesenteries**"
+      ],
+      [
+       "Duodenum",
+       "**≈ 26 cm**, U-shaped"
+      ],
+      [
+       "Jejunum",
+       "**≈ 2.5 m**, coiled, narrower"
+      ],
+      [
+       "Ileum",
+       "**≈ 3.5 m**, highly coiled; opens into the caecum (ileocaecal junction)"
+      ],
+      [
+       "Large intestine",
+       "**1.5 m**, wider and shorter: caecum, colon, rectum"
+      ],
+      [
+       "Caecum",
+       "**6 cm** blind sac with symbiotic microbes; bears the **vermiform appendix** (vestigial in man, functional in herbivores for cellulose)"
+      ],
+      [
+       "Colon",
+       "ascending, transverse, descending"
+      ],
+      [
+       "Rectum → anus",
+       "stores faeces; anus with sphincter — **egestion (defaecation)**"
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "14.2 Histology of the gut wall",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "14.2 Histology of the gut wall",
+     "items": [
+      "The stomach’s thick muscularis (three layers) helps churning."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Four layers (outside → inside)",
+     "head": [
+      "Layer",
+      "Facts"
+     ],
+     "rows": [
+      [
+       "Serosa",
+       "**mesothelium** (squamous) + connective tissue"
+      ],
+      [
+       "Muscularis",
+       "smooth muscle: outer **longitudinal**, middle **circular**, inner **oblique** (oblique **absent in intestine**); thickest in the **stomach**"
+      ],
+      [
+       "Submucosa",
+       "loose connective tissue with vessels and nerves; **duodenal submucosa has glands** (Brunner’s)"
+      ],
+      [
+       "Mucosa",
+       "**goblet cells** (mucus) everywhere; stomach — folds **rugae** and **gastric glands**; small intestine — **villi** with **microvilli (brush border)**, capillaries and **lacteals**; **crypts of Lieberkuhn** (intestinal glands)"
+      ]
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "14.3 Salivary glands and pancreas",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "14.3 Salivary glands and pancreas",
+     "items": [
+      "**Three pairs** of salivary glands: **parotid** (in front of the ear), **submandibular** (below the lower jaw), **sublingual** (below the tongue).",
+      "**Serous cells** → **salivary amylase**; **mucous cells** → mucus.",
+      "**Pancreas**: leaf-shaped **heterocrine** (both exo- and endocrine) gland in the bend of the duodenum.",
+      "Exocrine **acini** → alkaline **pancreatic juice** via the pancreatic duct; joins the common bile duct as the **hepato-pancreatic duct**, guarded by the **sphincter of Oddi**.",
+      "Endocrine **islets of Langerhans**: **α → glucagon**, **β → insulin**, **δ → somatostatin** (inhibits both)."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "14.3 Liver",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "14.3 Liver",
+     "items": [
+      "**Largest gland**: dark reddish-brown, below the diaphragm, upper right abdomen; **1.2–1.5 kg**.",
+      "Two lobes, each covered by **Glisson’s capsule**; units = **hepatic lobules** (polygonal); **portal area** with branches of the hepatic artery, hepatic portal vein and bile duct.",
+      "Cords of hepatic cells round a **central vein**; **sinusoids** between them with phagocytic **Kupffer cells** (destroy toxins, old blood cells, microbes).",
+      "Bile → **gall bladder** (store); cystic + hepatic ducts → **common bile duct**.",
+      "Jobs: **bile** (emulsifies fats, makes food alkaline); stores **glycogen**; **deamination** → ammonia → **urea**; makes vitamins **A, D, K, B₁₂** (book); makes **prothrombin, fibrinogen**; **blood formation in the embryo**; detoxification; destroys old RBCs."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "14.4 Digestion in the mouth",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "14.4 Digestion in the mouth",
+     "items": [
+      "Mechanical (chewing, churning, peristalsis) + chemical (hydrolysis) digestion.",
+      "Teeth crush, tongue mixes; mucus makes a **bolus**; swallowed by **deglutition** (tongue pushes it against the palate into the pharynx).",
+      "Saliva = **98% water** + 2% other substances.",
+      "These are electrolytes (sodium, potassium, calcium, chloride, bicarbonate), **salivary amylase (ptyalin)** and antibacterial **lysozyme**.",
+      "Starch → **maltose** by salivary amylase at **pH 6.8**; about **30%** of starch is digested in the mouth.",
+      "Amylase keeps working **15–30 minutes** in the stomach until gastric acid stops it.",
+      "Vomiting = reverse peristalsis; the **gastro-oesophageal sphincter** controls entry to the stomach."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "14.4 Digestion in the stomach",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "14.4 Digestion in the stomach",
+     "items": [
+      "Food stays **4–5 hours**; churning by thick muscle.",
+      "Pepsinogen —HCl→ **pepsin** (**pH 1.8**); proteins → **peptones + proteoses**.",
+      "**Rennin** (infants only): curdles milk protein **casein** with **calcium**; pepsin then digests it.",
+      "End product: acidic **chyme** → through the pyloric sphincter."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Gastric gland cells",
+     "head": [
+      "Cell",
+      "Secretes",
+      "Job"
+     ],
+     "rows": [
+      [
+       "Mucus cells",
+       "mucus",
+       "protects the stomach lining from HCl"
+      ],
+      [
+       "Peptic (chief) cells",
+       "**pepsinogen**",
+       "inactive; HCl turns it into **pepsin**"
+      ],
+      [
+       "Parietal (oxyntic) cells",
+       "**HCl** + **intrinsic factor**",
+       "acid kills germs, stops amylase, activates pepsin; intrinsic factor needed to absorb **vitamin B₁₂**"
+      ]
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "14.4 Bile and pancreatic juice",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "14.4 Bile and pancreatic juice",
+     "items": [
+      "**Pancreatic amylase**: starch and glycogen → disaccharides.",
+      "**Lipase**: fats → fatty acids + diglycerides → monoglycerides.",
+      "**Trypsinogen → trypsin** by **enterokinase** (from intestinal juice). Trypsin: proteins, proteoses, peptones → **polypeptides**; it also turns **chymotrypsinogen → chymotrypsin**.",
+      "**Chymotrypsin**: polypeptides → **dipeptides**.",
+      "**Nucleases**: nucleic acids → nucleotides."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Juices entering the duodenum",
+     "head": [
+      "Juice",
+      "Contents",
+      "Action"
+     ],
+     "rows": [
+      [
+       "Bile (dark green; no enzymes)",
+       "pigments **bilirubin, biliverdin**; salts **Na glycocholate, Na taurocholate**; cholesterol; phospholipid",
+       "neutralises chyme; **emulsifies fats**; activates lipases; colours faeces"
+      ],
+      [
+       "Pancreatic juice (alkaline)",
+       "**amylase, lipase, trypsinogen, chymotrypsinogen, nucleases**, bicarbonate",
+       "see actions below"
+      ]
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "14.4 Intestinal juice (succus entericus)",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "14.4 Intestinal juice (succus entericus)",
+     "items": [
+      "Intestinal juice = mucus (goblet cells) + enzymes; **Brunner’s glands** help; bicarbonate and mucus protect the mucosa and keep it alkaline.",
+      "End of digestion: food = **chyle**, ready for absorption.",
+      "Large intestine makes **mucus but no enzymes**; bacteria ferment leftovers → H₂, CO₂, **methane**; protein → **indole, skatole, H₂S** (faecal odour); bacteria make **B vitamins and vitamin K**."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Final steps",
+     "head": [
+      "Enzyme",
+      "Substrate",
+      "Products"
+     ],
+     "rows": [
+      [
+       "Maltase",
+       "maltose",
+       "glucose + glucose"
+      ],
+      [
+       "Sucrase",
+       "sucrose",
+       "glucose + fructose"
+      ],
+      [
+       "Lactase",
+       "lactose",
+       "glucose + galactose"
+      ],
+      [
+       "Dipeptidase",
+       "dipeptides",
+       "amino acids"
+      ],
+      [
+       "Intestinal lipase",
+       "emulsified fats",
+       "fatty acids + monoglycerides"
+      ],
+      [
+       "Nucleotidase",
+       "nucleotides",
+       "nucleosides + phosphate"
+      ],
+      [
+       "Nucleosidase",
+       "nucleosides",
+       "sugar + base"
+      ]
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "14.4 Control of secretion",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "14.4 Control of secretion",
+     "items": [
+      "Sight, smell, even thought of food → saliva.",
+      "**Vagus (X cranial nerve)** and hormone **gastrin** → gastric juice (hunger pangs at meal times).",
+      "**Secretin**: stops gastric juice; stimulates bile, pancreatic and intestinal juices.",
+      "**Cholecystokinin (CCK)**: similar, and gives **satiety**.",
+      "**GIP** (gastric inhibitory peptide): stops gastric secretion.",
+      "**Ghrelin** (“hunger hormone”, mainly stomach): raises appetite and fat storage.",
+      "**Pancreatitis**: mostly from **alcoholism (≈ 70%)**, also gallstones, high blood calcium or fats."
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "14.5 Absorption",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "14.5 Absorption",
+     "items": [
+      "Methods: **simple diffusion** (some glucose, amino acids, Cl⁻), **facilitated transport** with Na⁺ carriers (some amino acids, **fructose**), **active transport** against the gradient (Na⁺), osmosis (water).",
+      "Fats: fatty acids + monoglycerides enter bile-salt **micelles** → into villi → re-formed into **chylomicrons** (protein-coated fat droplets) → **lacteals** → lymph → blood.",
+      "**Assimilation**: absorbed food becomes protoplasm.",
+      "**Egestion**: faeces (water, salts, shed cells, bacteria, undigested food) — rectal stretch triggers a **voluntary** reflex."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Where nutrients are absorbed",
+     "head": [
+      "Region",
+      "What"
+     ],
+     "rows": [
+      [
+       "Mouth",
+       "some drugs (painkillers) through the mucosa and under the tongue"
+      ],
+      [
+       "Stomach",
+       "little water, electrolytes, **alcohol**, drugs like **aspirin**"
+      ],
+      [
+       "Small intestine (~90%)",
+       "**glucose, fructose, galactose, amino acids, minerals, water-soluble vitamins → blood capillaries**; **lipids and vitamins A, D, E, K → lacteals**"
+      ],
+      [
+       "Large intestine",
+       "**water**, Na⁺, Cl⁻, drugs, some vitamins"
+      ]
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "14.5 Calorific values",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "14.5 Calorific values",
+     "items": [
+      "Gross value: complete burning of 1 g in a **bomb calorimeter**. Physiological value: what the body actually gets."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Energy per gram",
+     "head": [
+      "Food",
+      "Gross (kcal/g)",
+      "Physiological (kcal/g)"
+     ],
+     "rows": [
+      [
+       "Fats",
+       "**9.45**",
+       "**9.0**"
+      ],
+      [
+       "Proteins",
+       "**5.65**",
+       "**4.0**"
+      ],
+      [
+       "Carbohydrates",
+       "**4.1**",
+       "**4.0**"
+      ]
+     ]
+    }
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "14.6 Nutritional disorders",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "14.6 Nutritional disorders",
+     "items": [
+      "Causes: poverty, large families, close spacing of children, early stop of breast feeding, over-diluted milk; infections worsen it; good diet reverses it.",
+      "**Kamala Sohoni**: first Indian woman with a science PhD; found **cytochrome c** in potato (with Robert Hill); worked on nutrition of legumes, milk, neera; helped Aarey dairy stop milk curdling."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Protein–energy malnutrition (PEM)",
+     "head": [
+      "",
+      "Kwashiorkor",
+      "Marasmus"
+     ],
+     "rows": [
+      [
+       "Age",
+       "**1–3 years**",
+       "**under 1 year**"
+      ],
+      [
+       "Lack",
+       "mainly **protein**",
+       "protein **and** total calories"
+      ],
+      [
+       "Signs",
+       "stunted, protruding belly, slender legs, **oedema** of legs and face, change of skin and hair colour, anaemia",
+       "subcutaneous fat lost, ribs show, thin limbs, dry wrinkled skin, digestive glands waste away, **no oedema**"
+      ]
+     ]
+    }
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "14.6 Digestive disorders",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "14.6 Digestive disorders",
+     "items": [
+      "Alcoholism → **fatty liver (steatosis)**, alcoholic hepatitis, fibrosis, **cirrhosis**."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Disorders",
+     "head": [
+      "Disorder",
+      "Key facts"
+     ],
+     "rows": [
+      [
+       "Indigestion",
+       "overeating, low enzymes, spicy food, anxiety → acidity, **heartburn**, **dyspepsia**, pain"
+      ],
+      [
+       "Constipation",
+       "defaecation **less than once a week**; causes — nerve problems, low fibre, low fluid, inactivity; remedy — roughage, fluids, exercise"
+      ],
+      [
+       "Diarrhoea",
+       "loose stools **more than three times a day** → dehydration; infection, ulcer, colitis, IBS"
+      ],
+      [
+       "Jaundice",
+       "yellow eyes and skin, whitish stool; abnormal **bilirubin** handling — too much RBC breakdown or blocked bile flow; fat-soluble bilirubin is toxic to the brain; supportive care"
+      ],
+      [
+       "Vomiting",
+       "reverse peristalsis; controlled by the **vomiting centre of the medulla**; with nausea"
+      ]
+     ]
+    }
+   ],
+   "n": 18
   },
   {
    "t": "step",
@@ -130,35 +693,50 @@
      "t": "table",
      "title": "Key facts",
      "head": [
-      "Topic",
-      "Fact",
+      "Item",
+      "Value / fact",
       "Remember it as"
      ],
      "rows": [
       [
-       "Pepsin activation",
-       "HCl",
-       ""
+       "Dental formula",
+       "I 2/2, C 1/1, PM 2/2, M 3/3 = 32",
+       "2-1-2-3"
       ],
       [
-       "Trypsin activation",
-       "enterokinase",
-       ""
+       "Gut lengths",
+       "canal 8–10 m; small intestine 6 m (D 26 cm, J 2.5 m, I 3.5 m); large 1.5 m",
+       "—"
       ],
       [
-       "Fat absorption",
-       "lacteals",
-       "chylomicrons"
+       "Liver",
+       "1.2–1.5 kg; largest gland",
+       "—"
       ],
       [
-       "Kwashiorkor / Marasmus",
-       "protein / protein + calories",
-       ""
+       "pH",
+       "salivary amylase 6.8; pepsin 1.8",
+       "trypsin works alkaline"
+      ],
+      [
+       "Mouth starch digestion",
+       "≈ 30%",
+       "—"
+      ],
+      [
+       "Absorption share",
+       "~90% in small intestine",
+       "—"
+      ],
+      [
+       "Calories (physiological)",
+       "fat 9, protein 4, carbohydrate 4 kcal/g",
+       "gross 9.45, 5.65, 4.1"
       ]
      ]
     }
    ],
-   "n": 4
+   "n": 19
   },
   {
    "t": "step",
@@ -176,24 +754,39 @@
      ],
      "rows": [
       [
-       "Enzyme → activator",
-       "trypsinogen",
-       "enterokinase"
+       "Enzyme ↔ product",
+       "trypsin, chymotrypsin, lactase",
+       "juice tables"
       ],
       [
-       "Where absorbed",
-       "fatty acids",
-       "lacteals"
+       "Activation chain",
+       "pepsinogen, trypsinogen, chymotrypsinogen",
+       "activation steps"
       ],
       [
-       "Disorder from symptoms",
-       "ribs prominent, no fat",
-       "marasmus"
+       "Gland facts",
+       "Kupffer, Oddi, acini, parietal cells",
+       "gland steps"
+      ],
+      [
+       "Absorption site / route",
+       "lacteals vs capillaries",
+       "absorption table"
+      ],
+      [
+       "Calorie sums",
+       "energy of a meal",
+       "calorie table"
+      ],
+      [
+       "Disorder ↔ sign",
+       "kwashiorkor vs marasmus",
+       "disorder tables"
       ]
      ]
     }
    ],
-   "n": 5
+   "n": 20
   },
   {
    "t": "step",
@@ -210,21 +803,41 @@
      ],
      "rows": [
       [
-       "What activates pepsinogen?",
-       "HCl."
+       "A meal has 50 g carbohydrate, 20 g protein, 10 g fat. Energy (physiological)?",
+       "50×4 + 20×4 + 10×9 = 200 + 80 + 90 = **370 kcal**."
       ],
       [
-       "Bile helps by?",
-       "emulsifying fats."
+       "Dental formula of a 3-year-old child (milk teeth)?",
+       "No premolars: **I 2/2, C 1/1, M 2/2** → 10 per jaw, **20** in all."
       ],
       [
-       "Largest gland?",
-       "liver."
+       "Shriya should take Glucon-D or fruit juice, not sugarcane juice, before a race. Why?",
+       "Glucose (and fructose) are absorbed at once; **sucrose** must first be digested by sucrase."
+      ],
+      [
+       "Why does pepsin stop working in the small intestine?",
+       "Bile and pancreatic juice make the medium **alkaline**; pepsin needs **acid (pH ≈ 1.8)**."
+      ],
+      [
+       "Which enzyme activates trypsinogen?",
+       "**Enterokinase**."
+      ],
+      [
+       "Which cells secrete intrinsic factor, and why is it needed?",
+       "**Parietal (oxyntic) cells**; for absorbing **vitamin B₁₂**."
+      ],
+      [
+       "Where are vitamins A, D, E, K absorbed?",
+       "Into the **lacteals** of the villi (with fats)."
+      ],
+      [
+       "A 9-month-old child has wasted limbs and no oedema. Disorder?",
+       "**Marasmus**."
       ]
      ]
     }
    ],
-   "n": 6
+   "n": 21
   },
   {
    "t": "step",
@@ -234,16 +847,25 @@
    "blocks": [
     {
      "t": "points",
-     "title": "4 questions — answers in brackets",
+     "title": "13 questions — answers in brackets",
      "items": [
-      "Where does starch digestion begin? [mouth]",
-      "Hormone for bicarbonate pancreatic juice? [secretin]",
-      "Junction of small and large intestine? [ileocaecal]",
-      "Yellow skin and eyes? [jaundice]"
+      "Hardest substance of the body? [enamel]",
+      "Tooth fixed in a socket = ? [thecodont]",
+      "Largest gland? [liver]",
+      "Phagocytes of the liver? [Kupffer cells]",
+      "Sphincter at the hepato-pancreatic duct? [sphincter of Oddi]",
+      "Cells making HCl? [parietal / oxyntic cells]",
+      "Enzyme curdling milk in infants? [rennin]",
+      "pH for pepsin? [about 1.8]",
+      "Bile salts? [Na glycocholate, Na taurocholate]",
+      "Intestinal glands? [crypts of Lieberkuhn]",
+      "Fat packets entering lacteals? [chylomicrons]",
+      "Hunger hormone? [ghrelin]",
+      "Protein-deficiency disease of 1–3-year-olds? [kwashiorkor]"
      ]
     }
    ],
-   "n": 7
+   "n": 22
   },
   {
    "t": "step",
@@ -255,13 +877,17 @@
      "t": "imp",
      "title": "Last look",
      "items": [
-      "Amylase → pepsin (HCl) → trypsin (enterokinase).",
-      "Bile emulsifies.",
-      "Fats → lacteals."
+      "Nutrition steps; gut 8–10 m; teeth 2-1-2-3 = 32; tooth structure.",
+      "Pharynx, epiglottis; oesophagus 25 cm; stomach parts and sphincters; intestine lengths; appendix.",
+      "Serosa, muscularis (3 layers in stomach), submucosa, mucosa (rugae, villi, crypts).",
+      "Salivary glands; liver (lobules, Kupffer, jobs); pancreas (acini, islets, Oddi).",
+      "Mouth: amylase pH 6.8, 30%; stomach: HCl, pepsin, rennin, chyme; duodenum: bile, pancreatic juice; intestine: maltase, sucrase, lactase, dipeptidase, lipase, nucleotidase.",
+      "Control: vagus, gastrin, secretin, CCK, GIP, ghrelin.",
+      "Absorption routes; micelles → chylomicrons → lacteals; calorific values; PEM and other disorders."
      ]
     }
    ],
-   "n": 8
+   "n": 23
   },
   {
    "t": "step",
@@ -273,21 +899,37 @@
      "t": "trick",
      "items": [
       [
+       "Dental formula",
+       "“2-1-2-3” per half jaw → ×4 = 32."
+      ],
+      [
+       "Protein digestion chain",
+       "Pepsin → peptones; Trypsin → polypeptides; Chymotrypsin → dipeptides; Dipeptidase → amino acids."
+      ],
+      [
        "Activators",
-       "pepsin by HCl, trypsin by enterokinase."
+       "HCl wakes pepsinogen; enterokinase wakes trypsinogen; trypsin wakes chymotrypsinogen."
+      ],
+      [
+       "Fat route",
+       "Fats go to Lacteals (both have “L”… Lipid → Lymph)."
       ]
      ]
     }
    ],
    "quick": 1,
-   "n": 9
+   "n": 24
   },
   {
    "t": "trap",
    "title": "Traps — where students lose marks",
    "items": [
-    "Saying bile has an enzyme.",
-    "Kwashiorkor vs marasmus."
+    "Saying bile contains digestive enzymes — it has none.",
+    "Saying salivary amylase works in the small intestine.",
+    "Calling rennin an adult enzyme — it is found in infants only.",
+    "Giving premolars to milk teeth.",
+    "Saying vitamin B₁₂ needs bile for absorption — it needs intrinsic factor.",
+    "Thinking fats enter blood capillaries directly from villi — they go to lacteals as chylomicrons."
    ]
   }
  ]
