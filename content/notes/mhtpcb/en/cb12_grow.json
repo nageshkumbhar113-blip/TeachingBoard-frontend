@@ -1,0 +1,318 @@
+{
+ "id": "cb12_grow",
+ "lesson": "Plant Growth and Mineral Nutrition",
+ "title": "Plant Growth and Mineral Nutrition",
+ "sub": "growth, phases and curve, differentiation, plant hormones, photoperiodism, vernalization, mineral nutrition, nitrogen cycle",
+ "read_min": 20,
+ "paper_q": "",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Hormones, growth curve, photoperiodism, vernalization, nitrogen cycle",
+     "form": "",
+     "keys": [
+      "cb_growth"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Plant Growth and Mineral Nutrition",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Growth: quantitative and qualitative; meristems"
+      },
+      {
+       "h": "Phases of growth; sigmoid growth curve"
+      },
+      {
+       "h": "Differentiation, dedifferentiation, redifferentiation; plasticity"
+      },
+      {
+       "h": "Growth hormones: auxin, gibberellin, cytokinin, ethylene, abscisic acid"
+      },
+      {
+       "h": "Photoperiodism (phytochrome) and vernalization"
+      },
+      {
+       "h": "Mineral nutrition: macro- and micronutrients"
+      },
+      {
+       "h": "Nitrogen cycle: fixation, ammonification, nitrification, denitrification"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**Sigmoid curve**: lag, log (exponential) and stationary phases.",
+      "**Auxin**: cell elongation, apical dominance, rooting.",
+      "**Gibberellin**: bolting, breaks dormancy, larger fruits.",
+      "**Cytokinin**: cell division, delays senescence (Richmond and Lang).",
+      "**Ethylene**: gaseous; fruit ripening.",
+      "**Abscisic acid**: stress hormone; closes stomata; dormancy.",
+      "**Photoperiodism** (Garner and Allard): flowering by day/night length; receptor phytochrome.",
+      "**Vernalization**: cold treatment hastens flowering."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Hormones at a glance",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Plant hormones",
+     "head": [
+      "Hormone",
+      "Main job",
+      "Use"
+     ],
+     "rows": [
+      [
+       "Auxin",
+       "elongation, apical dominance",
+       "rooting of cuttings"
+      ],
+      [
+       "Gibberellin",
+       "bolting, dormancy break",
+       "bigger grapes"
+      ],
+      [
+       "Cytokinin",
+       "cell division, delays ageing",
+       "tissue culture"
+      ],
+      [
+       "Ethylene",
+       "ripening",
+       "ethephon"
+      ],
+      [
+       "Abscisic acid",
+       "stress, closes stomata",
+       "dormancy"
+      ]
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Nitrogen cycle",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Nitrogen cycle",
+     "items": [
+      "Nitrogen fixation: N₂ → NH₃ (Rhizobium, Azotobacter, Nostoc).",
+      "Nitrification: NH₃ → NO₂⁻ (Nitrosomonas) → NO₃⁻ (Nitrobacter).",
+      "Denitrification: NO₃⁻ → N₂ (Pseudomonas denitrificans, Bacillus, Paracoccus)."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Key facts table",
+   "goal": "the facts the paper asks, side by side",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Key facts",
+     "head": [
+      "Topic",
+      "Fact",
+      "Remember it as"
+     ],
+     "rows": [
+      [
+       "Growth curve",
+       "sigmoid (S)",
+       "lag–log–stationary"
+      ],
+      [
+       "Short-day plant",
+       "needs a long night",
+       "critical dark period"
+      ],
+      [
+       "Receptor",
+       "phytochrome (Pr ⇌ Pfr)",
+       "red / far-red"
+      ],
+      [
+       "Nitrification",
+       "Nitrosomonas → Nitrobacter",
+       "NH₃ → NO₂⁻ → NO₃⁻"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Hormone from its job",
+       "bolting",
+       "gibberellin"
+      ],
+      [
+       "Kind of growth",
+       "leaf size vs flowering",
+       "quantitative vs qualitative"
+      ],
+      [
+       "Step of N cycle",
+       "NO₂⁻ → NO₃⁻",
+       "Nitrobacter"
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "Hormone for fruit ripening?",
+       "ethylene."
+      ],
+      [
+       "Cold treatment for flowering?",
+       "vernalization."
+      ],
+      [
+       "Increase in leaf size?",
+       "quantitative growth."
+      ]
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "5 questions — answers in brackets",
+     "items": [
+      "Gaseous hormone? [ethylene]",
+      "Stress hormone? [ABA]",
+      "Pigment in photoperiodism? [phytochrome]",
+      "NH₃ → NO₂⁻ bacterium? [Nitrosomonas]",
+      "Shape of growth curve? [sigmoid]"
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Last look",
+     "items": [
+      "Auxin elongation; GA bolting; CK division; ethylene ripening; ABA stress.",
+      "Short-day plant = long-night plant.",
+      "Nitrosomonas → Nitrobacter."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Hormones",
+       "one job each — the paper gives the job."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 10
+  },
+  {
+   "t": "trap",
+   "title": "Traps — where students lose marks",
+   "items": [
+    "Short-day plants need a short day (wrong — they need a long night).",
+    "Swapping Nitrosomonas and Nitrobacter."
+   ]
+  }
+ ]
+}

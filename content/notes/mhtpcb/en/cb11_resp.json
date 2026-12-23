@@ -1,0 +1,268 @@
+{
+ "id": "cb11_resp",
+ "lesson": "Respiration and Energy Transfer (Std XI)",
+ "title": "Respiration and Energy Transfer (Std XI)",
+ "sub": "ATP, glycolysis, link reaction, Krebs cycle, electron transport and chemiosmosis, ATP count, anaerobic respiration, RQ",
+ "read_min": 20,
+ "paper_q": "",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "ATP count, sites, RQ, fermentation",
+     "form": "",
+     "keys": [
+      "cb_x_resp"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Respiration and Energy Transfer (Std XI)",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "ATP as the energy currency"
+      },
+      {
+       "h": "Glycolysis (cytoplasm): glucose → 2 pyruvate"
+      },
+      {
+       "h": "Link reaction: pyruvate → acetyl CoA"
+      },
+      {
+       "h": "Krebs cycle (matrix)"
+      },
+      {
+       "h": "Electron transport chain and oxidative phosphorylation (inner membrane)"
+      },
+      {
+       "h": "Total ATP; substrate level phosphorylation"
+      },
+      {
+       "h": "Anaerobic respiration and fermentation"
+      },
+      {
+       "h": "Respiratory quotient"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "Textbook total: **38 ATP** per glucose (34 through the ETS, 4 by substrate level phosphorylation).",
+      "Glycolysis in the **cytoplasm**; Krebs cycle in the **mitochondrial matrix**; ETS on the **inner membrane**.",
+      "First product of the Krebs cycle: **citric acid** (6C).",
+      "Final electron acceptor: **oxygen** → water.",
+      "**RQ** = CO₂ given out ÷ O₂ taken in: carbohydrate 1, fat about 0.7, protein about 0.9, organic acids more than 1.",
+      "Yeast fermentation: ethanol + CO₂; muscles: lactic acid."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "RQ from an equation",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "RQ from an equation",
+     "items": [
+      "C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O: RQ = 6/6 = 1.",
+      "Tripalmitin: 102 CO₂ / 145 O₂ ≈ 0.7.",
+      "Oxalic acid: 4 CO₂ / 1 O₂ = 4."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Key facts table",
+   "goal": "the facts the paper asks, side by side",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Key facts",
+     "head": [
+      "Topic",
+      "Fact",
+      "Remember it as"
+     ],
+     "rows": [
+      [
+       "RQ",
+       "CO₂ ÷ O₂",
+       "sugar 1, fat 0.7"
+      ],
+      [
+       "ATP per glucose",
+       "38 (textbook)",
+       "34 ETS + 4 SLP"
+      ],
+      [
+       "Glycolysis net",
+       "2 ATP + 2 NADH",
+       "cytoplasm"
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "RQ of a substance",
+       "equation given",
+       "divide the coefficients"
+      ],
+      [
+       "Site of a step",
+       "Krebs cycle",
+       "matrix"
+      ],
+      [
+       "ATP count",
+       "substrate level",
+       "4"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "RQ of glucose?",
+       "1."
+      ],
+      [
+       "Where is ATP synthase?",
+       "inner mitochondrial membrane."
+      ],
+      [
+       "ATP by substrate level per glucose?",
+       "4."
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4 questions — answers in brackets",
+     "items": [
+      "First product of Krebs cycle? [citric acid]",
+      "Final electron acceptor? [O₂]",
+      "RQ of fats? [about 0.7]",
+      "Product of yeast fermentation? [ethanol + CO₂]"
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Last look",
+     "items": [
+      "38 ATP (34 + 4).",
+      "Cytoplasm → matrix → inner membrane.",
+      "RQ = CO₂/O₂."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "RQ",
+       "CO₂ on top."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 9
+  },
+  {
+   "t": "trap",
+   "title": "Traps — where students lose marks",
+   "items": [
+    "Writing RQ as O₂/CO₂.",
+    "Putting glycolysis in the mitochondria."
+   ]
+  }
+ ]
+}

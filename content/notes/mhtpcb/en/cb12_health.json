@@ -1,0 +1,312 @@
+{
+ "id": "cb12_health",
+ "lesson": "Human Health and Diseases",
+ "title": "Human Health and Diseases",
+ "sub": "immunity (innate, acquired), antibodies, vaccines, common diseases and pathogens, cancer, adolescence and addiction",
+ "read_min": 20,
+ "paper_q": "",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Immunity, antibodies, diseases with pathogens and carriers, cancer, drugs",
+     "form": "",
+     "keys": [
+      "cb_health"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Human Health and Diseases",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Health and immunity: innate and acquired"
+      },
+      {
+       "h": "Cells of immunity: B and T lymphocytes; antigen and antibody"
+      },
+      {
+       "h": "Antibody structure (H₂L₂) and types IgG, IgA, IgM, IgD, IgE"
+      },
+      {
+       "h": "Active and passive immunity; vaccines"
+      },
+      {
+       "h": "Allergy, autoimmunity; AIDS"
+      },
+      {
+       "h": "Common diseases: bacterial, viral, protozoan, helminth, fungal"
+      },
+      {
+       "h": "Cancer: causes, types, detection, treatment"
+      },
+      {
+       "h": "Adolescence; drug and alcohol abuse"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**Antigen**: a foreign substance that starts an immune response.",
+      "**Antibody**: a Y-shaped protein of 2 heavy + 2 light chains (H₂L₂).",
+      "IgG crosses the placenta; IgA is in colostrum; IgE causes allergy.",
+      "**Active immunity**: own antibodies (infection, vaccine); **passive**: ready-made antibodies.",
+      "**Interferons**: proteins from virus-infected cells that protect other cells.",
+      "HIV attacks helper T cells; ELISA detects it.",
+      "**Metastasis**: cancer cells spread to new places."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Disease → pathogen → carrier",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Common diseases",
+     "head": [
+      "Disease",
+      "Pathogen",
+      "Spread / test"
+     ],
+     "rows": [
+      [
+       "Typhoid",
+       "Salmonella typhi",
+       "Widal test"
+      ],
+      [
+       "Malaria",
+       "Plasmodium",
+       "female Anopheles"
+      ],
+      [
+       "Dengue, chikungunya",
+       "virus",
+       "Aedes"
+      ],
+      [
+       "Filariasis",
+       "Wuchereria bancrofti",
+       "Culex"
+      ],
+      [
+       "Ringworm",
+       "Microsporum, Trichophyton",
+       "contact"
+      ],
+      [
+       "AIDS",
+       "HIV",
+       "ELISA"
+      ]
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Key facts table",
+   "goal": "the facts the paper asks, side by side",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Key facts",
+     "head": [
+      "Topic",
+      "Fact",
+      "Remember it as"
+     ],
+     "rows": [
+      [
+       "Antibody",
+       "H₂L₂",
+       "disulphide bonds"
+      ],
+      [
+       "Placenta",
+       "IgG",
+       ""
+      ],
+      [
+       "Colostrum",
+       "IgA",
+       ""
+      ],
+      [
+       "Allergy",
+       "IgE",
+       "histamine"
+      ],
+      [
+       "Vaccine",
+       "active acquired immunity",
+       "memory cells"
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Pathogen / carrier",
+       "malaria",
+       "Plasmodium, Anopheles"
+      ],
+      [
+       "Type of immunity",
+       "antiserum",
+       "passive"
+      ],
+      [
+       "Antibody class",
+       "crosses placenta",
+       "IgG"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "Foreign substance causing immune response?",
+       "antigen."
+      ],
+      [
+       "Mosquito for filariasis?",
+       "Culex."
+      ],
+      [
+       "Cells attacked by HIV?",
+       "helper T cells."
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "5 questions — answers in brackets",
+     "items": [
+      "Test for typhoid? [Widal]",
+      "Immunity from antiserum? [passive]",
+      "Antibody in allergy? [IgE]",
+      "Spread of cancer? [metastasis]",
+      "Smack is made from? [morphine]"
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Last look",
+     "items": [
+      "H₂L₂; IgG placenta, IgA colostrum, IgE allergy.",
+      "Vaccine = active; antiserum = passive.",
+      "Anopheles malaria, Aedes dengue, Culex filariasis."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Mosquitoes",
+       "A-A-C: Anopheles malaria, Aedes dengue, Culex filaria."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 9
+  },
+  {
+   "t": "trap",
+   "title": "Traps — where students lose marks",
+   "items": [
+    "Calling vaccine immunity passive.",
+    "Mixing the three mosquitoes."
+   ]
+  }
+ ]
+}

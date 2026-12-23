@@ -1,0 +1,308 @@
+{
+ "id": "cb11_biomol",
+ "lesson": "Biomolecules (Std XI)",
+ "title": "Biomolecules (Std XI)",
+ "sub": "carbohydrates, proteins, lipids, nucleic acids and enzymes (classes, kinetics, inhibition)",
+ "read_min": 20,
+ "paper_q": "",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Bonds, sugars, lipids, enzyme kinetics and inhibition",
+     "form": "",
+     "keys": [
+      "cb_x_biomol"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Biomolecules (Std XI)",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Biomolecules of the cell; primary and secondary metabolites"
+      },
+      {
+       "h": "Carbohydrates: mono-, di-, polysaccharides"
+      },
+      {
+       "h": "Proteins: amino acids, peptide bond, structure"
+      },
+      {
+       "h": "Lipids: fatty acids, triglycerides, phospholipids, steroids"
+      },
+      {
+       "h": "Nucleic acids: nucleosides, nucleotides"
+      },
+      {
+       "h": "Enzymes: nature, cofactors, classes, mechanism, kinetics (Km), inhibition"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "Bonds: **glycosidic** (sugars), **peptide** (amino acids), **ester** (lipids), **phosphodiester** (nucleotides), **N-glycosidic** (base–sugar).",
+      "**Glycogen** stores sugar in animals; **starch** in plants; **chitin** forms insect exoskeleton.",
+      "**Holoenzyme** = apoenzyme (protein) + cofactor.",
+      "**Km** = substrate concentration at half Vmax; low Km = high affinity.",
+      "**Competitive inhibitor** looks like the substrate and binds the active site."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Enzyme graph",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Enzyme graph",
+     "items": [
+      "Rate rises with substrate, then levels off at Vmax (all active sites busy).",
+      "y-axis: velocity of the reaction; x-axis: substrate concentration.",
+      "Km is read at Vmax/2."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Six classes of enzymes",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Enzyme classes",
+     "head": [
+      "Class",
+      "Job"
+     ],
+     "rows": [
+      [
+       "Oxidoreductases",
+       "oxidation–reduction"
+      ],
+      [
+       "Transferases",
+       "move a group"
+      ],
+      [
+       "Hydrolases",
+       "break with water"
+      ],
+      [
+       "Lyases",
+       "remove a group without water"
+      ],
+      [
+       "Isomerases",
+       "rearrange"
+      ],
+      [
+       "Ligases",
+       "join using ATP"
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Key facts table",
+   "goal": "the facts the paper asks, side by side",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Key facts",
+     "head": [
+      "Topic",
+      "Fact",
+      "Remember it as"
+     ],
+     "rows": [
+      [
+       "Km",
+       "substrate at ½ Vmax",
+       ""
+      ],
+      [
+       "Holoenzyme",
+       "apoenzyme + cofactor",
+       ""
+      ],
+      [
+       "Sucrose",
+       "glucose + fructose",
+       ""
+      ],
+      [
+       "Phospholipid",
+       "lecithin",
+       "membranes"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Name the bond",
+       "between amino acids",
+       "peptide"
+      ],
+      [
+       "Enzyme class",
+       "joins with ATP",
+       "ligase"
+      ],
+      [
+       "Kinetics",
+       "Km meaning",
+       "half Vmax"
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "Storage sugar of animals?",
+       "glycogen."
+      ],
+      [
+       "Bond in proteins?",
+       "peptide bond."
+      ],
+      [
+       "Inhibitor at the active site?",
+       "competitive."
+      ]
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4 questions — answers in brackets",
+     "items": [
+      "Insect exoskeleton? [chitin]",
+      "Protein part of an enzyme? [apoenzyme]",
+      "Lecithin is? [phospholipid]",
+      "Unsaturated fatty acid has? [C=C]"
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Last look",
+     "items": [
+      "Bond names.",
+      "Holoenzyme = apo + cofactor.",
+      "Km at ½ Vmax."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Bonds",
+       "sugar glycosidic, protein peptide, fat ester, DNA phosphodiester."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 10
+  },
+  {
+   "t": "trap",
+   "title": "Traps — where students lose marks",
+   "items": [
+    "Competitive vs non-competitive inhibition."
+   ]
+  }
+ ]
+}

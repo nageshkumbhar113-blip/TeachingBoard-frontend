@@ -1,0 +1,338 @@
+{
+ "id": "cb12_ctrl",
+ "lesson": "Control and Co-ordination",
+ "title": "Control and Co-ordination",
+ "sub": "neuron, nerve impulse, synapse, central and peripheral nervous system, reflex, sense organs, disorders, endocrine glands and hormones",
+ "read_min": 20,
+ "paper_q": "",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Impulse, synapse, brain parts, sense organs, hormones and their disorders",
+     "form": "",
+     "keys": [
+      "cb_nerve"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Control and Co-ordination",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Nervous system in lower animals (Hydra, Planaria)"
+      },
+      {
+       "h": "Neuron: structure and types; neuroglia"
+      },
+      {
+       "h": "Nerve impulse: resting potential, action potential; saltatory conduction"
+      },
+      {
+       "h": "Synapse and neurotransmitters"
+      },
+      {
+       "h": "Human brain and spinal cord; meninges, CSF"
+      },
+      {
+       "h": "Reflex action; autonomic nervous system"
+      },
+      {
+       "h": "Sense organs: eye, ear"
+      },
+      {
+       "h": "Disorders: Alzheimer's, Parkinson's, epilepsy …"
+      },
+      {
+       "h": "Endocrine glands, hormones and their disorders"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**Resting potential** about −70 mV: inside negative (more K⁺ inside, Na⁺ outside).",
+      "**Depolarization**: Na⁺ rushes in; **repolarization**: K⁺ goes out.",
+      "**Saltatory conduction**: the impulse jumps between nodes of Ranvier in myelinated fibres.",
+      "**Acetylcholine** is released at the neuromuscular junction.",
+      "**Cerebellum** — balance; **hypothalamus** — temperature, hunger, thirst; **medulla** — breathing, heart rate.",
+      "**Pineal gland** secretes melatonin.",
+      "Adrenaline and thyroxine come from the amino acid tyrosine."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "A myelinated neuron",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — dendrites, cell body, axon, nodes",
+     "frames": [
+      "<svg viewBox=\"0 0 360 120\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><circle cx=\"50\" cy=\"60\" r=\"22\" fill=\"#ffe3b0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"50\" y=\"64\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">cell body</text><line x1=\"72\" y1=\"60\" x2=\"300\" y2=\"60\" stroke=\"#222\" stroke-width=\"4\"/>\n<rect x=\"95\" y=\"52\" width=\"30\" height=\"16\" fill=\"#cfe8ff\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"145\" y=\"52\" width=\"30\" height=\"16\" fill=\"#cfe8ff\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"195\" y=\"52\" width=\"30\" height=\"16\" fill=\"#cfe8ff\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"245\" y=\"52\" width=\"30\" height=\"16\" fill=\"#cfe8ff\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"135\" y=\"45\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">node</text><text x=\"185\" y=\"45\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">node</text><text x=\"235\" y=\"45\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">node</text>\n<line x1=\"300\" y1=\"60\" x2=\"330\" y2=\"40\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"300\" y1=\"60\" x2=\"330\" y2=\"80\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"180\" y=\"105\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">myelin sheath → impulse jumps node to node (saltatory)</text></svg>"
+     ]
+    },
+    {
+     "t": "points",
+     "title": "A myelinated neuron",
+     "items": [
+      "Impulses go one way at a synapse: from the presynaptic knob to the next neuron."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Hormones and disorders",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Too little / too much",
+     "head": [
+      "Hormone (gland)",
+      "Too little",
+      "Too much"
+     ],
+     "rows": [
+      [
+       "Growth hormone (pituitary)",
+       "dwarfism",
+       "gigantism, acromegaly"
+      ],
+      [
+       "ADH (posterior pituitary)",
+       "diabetes insipidus",
+       "—"
+      ],
+      [
+       "Thyroxine (thyroid)",
+       "cretinism, myxoedema",
+       "exophthalmic goitre"
+      ],
+      [
+       "Insulin (pancreas)",
+       "diabetes mellitus",
+       "hypoglycaemia"
+      ],
+      [
+       "Cortex hormones (adrenal)",
+       "Addison's disease",
+       "Cushing's syndrome"
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Key facts table",
+   "goal": "the facts the paper asks, side by side",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Key facts",
+     "head": [
+      "Topic",
+      "Fact",
+      "Remember it as"
+     ],
+     "rows": [
+      [
+       "Resting potential",
+       "−70 mV",
+       "inside negative"
+      ],
+      [
+       "Na⁺ in",
+       "depolarization",
+       ""
+      ],
+      [
+       "Balance",
+       "cerebellum",
+       ""
+      ],
+      [
+       "Temperature, hunger",
+       "hypothalamus",
+       ""
+      ],
+      [
+       "Melatonin",
+       "pineal",
+       "day–night rhythm"
+      ],
+      [
+       "Hearing receptor",
+       "organ of Corti (cochlea)",
+       "balance: semicircular canals"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Part of brain → job",
+       "balance",
+       "cerebellum"
+      ],
+      [
+       "Hormone → disease",
+       "ADH lack",
+       "diabetes insipidus"
+      ],
+      [
+       "Ion movement",
+       "depolarization",
+       "Na⁺ in"
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "Gland once called vestigial, makes melatonin?",
+       "pineal."
+      ],
+      [
+       "Lack of thyroxine in children?",
+       "cretinism."
+      ],
+      [
+       "Joins the two hemispheres?",
+       "corpus callosum."
+      ]
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "5 questions — answers in brackets",
+     "items": [
+      "Fluid around the brain? [CSF]",
+      "Colour vision cells? [cones]",
+      "Neurotransmitter at muscle? [acetylcholine]",
+      "Amyloid build-up disease? [Alzheimer's]",
+      "Hormone that is a modified amino acid? [adrenaline]"
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Last look",
+     "items": [
+      "−70 mV; Na⁺ in = depolarization.",
+      "Cerebellum balance; hypothalamus temperature; medulla breathing.",
+      "ADH ↓ → diabetes insipidus; insulin ↓ → diabetes mellitus."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Diabetes",
+       "insipidus = ADH; mellitus = insulin."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 10
+  },
+  {
+   "t": "trap",
+   "title": "Traps — where students lose marks",
+   "items": [
+    "Mixing the two kinds of diabetes.",
+    "Saying rods see colour."
+   ]
+  }
+ ]
+}

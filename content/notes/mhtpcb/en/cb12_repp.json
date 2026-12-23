@@ -1,0 +1,783 @@
+{
+ "id": "cb12_repp",
+ "lesson": "Reproduction in Lower and Higher Plants",
+ "title": "Reproduction in Lower and Higher Plants",
+ "sub": "asexual and vegetative reproduction, flower, anther, pollen, ovule, embryo sac, pollination and outbreeding devices, pollen–pistil interaction, double fertilization, endosperm, embryo, seed and fruit, apomixis, parthenocarpy, polyembryony",
+ "read_min": 35,
+ "paper_q": "about 5–7 questions in the paper",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Embryo sac, double fertilization, kinds of pollination, endosperm types, apomixis, parthenocarpy, polyembryony",
+     "form": "",
+     "keys": [
+      "cb_rep_pl"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Reproduction in Lower and Higher Plants",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "1.1 Asexual reproduction: fragmentation, budding, spores; vegetative propagation (natural, artificial)"
+      },
+      {
+       "h": "1.2 Sexual reproduction: flower, stamen, anther wall"
+      },
+      {
+       "h": "1.3 Microsporogenesis and the male gametophyte (pollen)"
+      },
+      {
+       "h": "1.4 Anatropous ovule"
+      },
+      {
+       "h": "1.5 Megasporogenesis and the female gametophyte (embryo sac)"
+      },
+      {
+       "h": "1.6 Pollination: autogamy, geitonogamy, xenogamy; abiotic and biotic agents"
+      },
+      {
+       "h": "1.7 Outbreeding devices"
+      },
+      {
+       "h": "1.8 Pollen–pistil interaction; artificial hybridization"
+      },
+      {
+       "h": "1.9 Double fertilization"
+      },
+      {
+       "h": "1.10 Endosperm: nuclear, cellular, helobial"
+      },
+      {
+       "h": "1.11 Embryo: dicot and monocot"
+      },
+      {
+       "h": "1.12 Seed and fruit; dormancy"
+      },
+      {
+       "h": "1.13 Apomixis  ·  1.14 Parthenocarpy  ·  1.15 Polyembryony"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**Asexual reproduction**: one parent, no gametes, genetically identical offspring called **clones**.",
+      "**Microsporogenesis**: a diploid microspore mother cell → by meiosis → a tetrad of haploid microspores (pollen).",
+      "**Megasporogenesis**: a diploid megaspore mother cell → by meiosis → four haploid megaspores; one stays functional.",
+      "**Embryo sac**: 7-celled, 8-nucleate female gametophyte.",
+      "**Pollination**: transfer of pollen from anther to stigma.",
+      "**Double fertilization**: syngamy (male gamete + egg → zygote, 2n) + triple fusion (male gamete + secondary nucleus → primary endosperm nucleus, 3n). Discovered by **Nawaschin** in Lilium and Fritillaria.",
+      "**Apomixis**: an embryo forms without meiosis and fertilization.",
+      "**Parthenocarpy** (term by Noll, 1902): fruit without fertilization — seedless.",
+      "**Polyembryony**: more than one embryo in a seed (first seen by Leeuwenhoek, 1719, in Citrus)."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "1.1 Asexual and vegetative reproduction",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "1.1 Asexual and vegetative reproduction",
+     "items": [
+      "Natural vegetative propagation — root: sweet potato, Asparagus, Dahlia; leaf: Bryophyllum, Kalanchoe, Begonia; stem: rhizome (turmeric), tuber (potato), bulb (onion).",
+      "Artificial — **cutting**: stem (rose, Bougainvillea), leaf (Sansevieria), root (blackberry).",
+      "**Grafting**: a scion (stem with buds) joined on a rooted stock; **bud grafting**: only one bud (apple, pear, rose).",
+      "**Tissue culture / micropropagation**: many plantlets from a little tissue.",
+      "Gardeners propagate asexually to keep the exact good variety."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Asexual methods",
+     "head": [
+      "Method",
+      "Example"
+     ],
+     "rows": [
+      [
+       "Fragmentation",
+       "Spirogyra"
+      ],
+      [
+       "Budding",
+       "yeast, Protosiphon"
+      ],
+      [
+       "Zoospores",
+       "Chlamydomonas"
+      ],
+      [
+       "Binary fission",
+       "Chlorella, diatoms, Chlamydomonas"
+      ],
+      [
+       "Conidia",
+       "Penicillium"
+      ],
+      [
+       "Gemmae",
+       "Marchantia"
+      ]
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "1.2 The flower and the anther",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — T.S. of one pollen sac",
+     "frames": [
+      "<svg viewBox=\"0 0 360 210\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><circle cx=\"105\" cy=\"100\" r=\"85\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"105\" cy=\"100\" r=\"70\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"105\" cy=\"100\" r=\"58\" fill=\"none\" stroke=\"#888\" stroke-width=\"2\"/><circle cx=\"105\" cy=\"100\" r=\"46\" fill=\"none\" stroke=\"#d6461e\" stroke-width=\"2\"/><circle cx=\"105\" cy=\"100\" r=\"30\" fill=\"#ffe9a8\" stroke=\"#222\" stroke-width=\"2\"/>\n<text x=\"105\" y=\"104\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">sporogenous</text><text x=\"200\" y=\"30\" fill=\"#222\" font-size=\"12\">1 epidermis</text><text x=\"200\" y=\"55\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">2 endothecium</text><text x=\"200\" y=\"80\" fill=\"#888\" font-size=\"12\">3 middle layers</text><text x=\"200\" y=\"105\" fill=\"#d6461e\" font-size=\"12\">4 tapetum (nourishes)</text><text x=\"10\" y=\"203\" fill=\"#222\" font-size=\"12\">Wall of one pollen sac: 4 layers, outside → inside</text></svg>"
+     ]
+    },
+    {
+     "t": "points",
+     "title": "1.2 The flower and the anther",
+     "items": [
+      "A flower has four whorls: calyx, corolla, androecium (stamens), gynoecium (carpels).",
+      "Stamen = filament + connective + anther. The anther is **dithecous** (2 lobes) and **tetrasporangiate** (4 pollen sacs).",
+      "Anther wall, outside → inside: epidermis, **endothecium** (fibrous thickenings), middle layers, **tapetum** (innermost, nourishes the pollen).",
+      "Archesporial cell → inner sporogenous cell (forms pollen) + outer parietal cell (forms wall layers)."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "1.3 Pollen and the male gametophyte",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "1.3 Pollen and the male gametophyte",
+     "items": [
+      "Pollen: non-motile, haploid, one-celled; wall = **sporoderm**.",
+      "**Exine**: thick, of **sporopollenin** (resists chemicals, non-biodegradable — so pollen keeps as fossils); **germ pores**: thin places where the pollen tube comes out.",
+      "**Intine**: cellulose and pectin.",
+      "Pollen viability: about 30 minutes in rice and wheat; months in some Solanaceae, Rosaceae, Leguminosae.",
+      "1st mitosis: big **vegetative cell** + small **generative cell**. 2nd mitosis (in the pollen or the tube): generative cell → **two male gametes**.",
+      "Most angiosperms shed pollen at the **2-celled stage**."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "1.4 The ovule",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — anatropous ovule (simplified)",
+     "frames": [
+      "<svg viewBox=\"0 0 340 230\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><path d=\"M150 20 C250 20 270 160 190 200 L110 200 C30 160 50 20 150 20 Z\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M150 35 C230 35 245 150 180 185 L120 185 C55 150 70 35 150 35 Z\" fill=\"none\" stroke=\"#888\" stroke-width=\"2\"/>\n<path d=\"M150 80 C190 80 200 135 150 155 C100 135 110 80 150 80 Z\" fill=\"none\" stroke=\"#d6461e\" stroke-width=\"2\"/><text x=\"150\" y=\"122\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">embryo sac</text><text x=\"150\" y=\"14\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">chalaza</text><text x=\"150\" y=\"62\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">nucellus</text>\n<text x=\"150\" y=\"222\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">micropyle</text><text x=\"258\" y=\"110\" fill=\"#222\" font-size=\"11\">two</text><text x=\"258\" y=\"124\" fill=\"#222\" font-size=\"11\">integuments</text></svg>"
+     ]
+    },
+    {
+     "t": "points",
+     "title": "1.4 The ovule",
+     "items": [
+      "Carpel = ovary + style + stigma. Apocarpous: free carpels (Michelia); syncarpous: fused (brinjal).",
+      "Uniovulate: paddy, wheat, mango; multiovulate: tomato, lady's finger.",
+      "Funiculus (stalk) joins the ovule to the placenta at the **hilum**.",
+      "**Anatropous** (most common): the micropyle points down, beside the funicle.",
+      "Nucellus surrounded by two integuments; micropyle at the apex; **chalaza** opposite the micropyle."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "1.5 Megasporogenesis and the embryo sac",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — the mature embryo sac",
+     "frames": [
+      "<svg viewBox=\"0 0 360 220\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><path d=\"M60 110 C60 30 300 30 300 110 C300 190 60 190 60 110 Z\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\"/>\n<circle cx=\"85\" cy=\"95\" r=\"10\" fill=\"#ffd9a8\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"85\" cy=\"125\" r=\"10\" fill=\"#ffd9a8\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"105\" cy=\"110\" r=\"12\" fill=\"#ff9a8a\" stroke=\"#222\" stroke-width=\"2\"/>\n<circle cx=\"180\" cy=\"100\" r=\"7\" fill=\"#b7e3ff\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"195\" cy=\"115\" r=\"7\" fill=\"#b7e3ff\" stroke=\"#222\" stroke-width=\"2\"/>\n<circle cx=\"270\" cy=\"90\" r=\"9\" fill=\"#c8f0c0\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"280\" cy=\"115\" r=\"9\" fill=\"#c8f0c0\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"265\" cy=\"135\" r=\"9\" fill=\"#c8f0c0\" stroke=\"#222\" stroke-width=\"2\"/>\n<text x=\"20\" y=\"210\" fill=\"#222\" font-size=\"12\">micropylar end: egg + 2 synergids</text><text x=\"210\" y=\"210\" fill=\"#222\" font-size=\"12\">chalazal end: 3 antipodals</text>\n<text x=\"140\" y=\"80\" fill=\"#222\" font-size=\"12\">2 polar nuclei → secondary nucleus (2n)</text><text x=\"95\" y=\"28\" font-weight=\"bold\" fill=\"#222\">Embryo sac: 7 cells, 8 nuclei</text></svg>"
+     ]
+    },
+    {
+     "t": "points",
+     "title": "1.5 Megasporogenesis and the embryo sac",
+     "items": [
+      "MMC (2n) → meiosis → linear tetrad of megaspores; the upper three abort; the one towards the centre is functional.",
+      "Three free-nuclear mitoses → 8 nuclei, 4 at each pole; one from each pole moves to the centre = **polar nuclei**.",
+      "Micropylar end: **egg apparatus** = egg + 2 synergids. Synergids have the **filiform apparatus**, which guides the pollen tube.",
+      "Chalazal end: 3 **antipodal** cells.",
+      "The two polar nuclei fuse into the diploid **secondary (definitive) nucleus** just before fertilization.",
+      "Development from one megaspore = **monosporic**; the gametophyte is **endosporic**."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "1.6 Kinds of pollination",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "1.6 Kinds of pollination",
+     "items": [
+      "**Chasmogamous** flowers open; **cleistogamous** flowers never open (Commelina benghalensis); Viola and Commelina have both.",
+      "Self-pollination is helped by bisexuality, **homogamy** (anther and stigma ripe together) and cleistogamy."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Kinds",
+     "head": [
+      "Kind",
+      "Pollen from",
+      "Note"
+     ],
+     "rows": [
+      [
+       "Autogamy",
+       "the same flower",
+       "pea, Clitoria; offspring identical"
+      ],
+      [
+       "Geitonogamy",
+       "another flower of the same plant",
+       "needs an agent, but genetically like autogamy (Cucurbita maxima)"
+      ],
+      [
+       "Xenogamy",
+       "a flower of another plant of the species",
+       "true cross pollination; gives variation"
+      ]
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "1.6 Agents of pollination",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "1.6 Agents of pollination",
+     "items": [
+      "About 80% of plants need animal pollinators.",
+      "Hypohydrophily: below water (Zostera, ribbon-like pollen without exine); epihydrophily: on the surface (Vallisneria).",
+      "Salvia has a lever (turn-pipe) mechanism for bees.",
+      "Wind pollen causes hay fever in sensitive people."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Agents",
+     "head": [
+      "Agent (name)",
+      "Examples",
+      "Flower features"
+     ],
+     "rows": [
+      [
+       "Wind (anemophily)",
+       "wheat, rice, corn, barley, oats, palms",
+       "small, no colour, nectar or smell; light dry pollen in huge numbers; feathery stigma; exserted stamens"
+      ],
+      [
+       "Water (hydrophily)",
+       "Vallisneria (on surface), Zostera (below)",
+       "unwettable parts; ~30 genera of aquatic monocots"
+      ],
+      [
+       "Insects (entomophily)",
+       "rose, jasmine, Cestrum, Salvia",
+       "large, bright, scented, nectar; sticky spiny pollen with pollenkitt"
+      ],
+      [
+       "Birds (ornithophily)",
+       "Bombax, Callistemon, Butea",
+       "bright, large, much dilute nectar, no smell"
+      ],
+      [
+       "Bats (chiropterophily)",
+       "kadamb, baobab, Kigelia",
+       "dull coloured, strong smell, much nectar and pollen"
+      ]
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "1.7 Outbreeding devices",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "1.7 Outbreeding devices",
+     "items": [
+      "Continued selfing causes **inbreeding depression**."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Devices against self-pollination",
+     "head": [
+      "Device",
+      "What it is",
+      "Example"
+     ],
+     "rows": [
+      [
+       "Unisexuality",
+       "male and female flowers separate",
+       "maize (monoecious); papaya, mulberry (dioecious)"
+      ],
+      [
+       "Dichogamy — protandry",
+       "anthers ripen first",
+       "sunflower disc florets"
+      ],
+      [
+       "Dichogamy — protogyny",
+       "stigma ripens first",
+       "Gloriosa"
+      ],
+      [
+       "Prepotency",
+       "other pollen germinates faster",
+       "apple"
+      ],
+      [
+       "Heterostyly",
+       "stigma and anthers at different levels",
+       "Primula"
+      ],
+      [
+       "Herkogamy",
+       "a physical barrier",
+       "Calotropis"
+      ],
+      [
+       "Self-incompatibility",
+       "a genetic block on own pollen",
+       "tobacco, Thea"
+      ]
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "1.8 Pollen–pistil interaction",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "1.8 Pollen–pistil interaction",
+     "items": [
+      "All events from pollen landing on the stigma to the pollen tube entering a synergid.",
+      "The pistil recognises compatible pollen by special proteins; wrong pollen is rejected.",
+      "**Artificial hybridization**: **emasculation** (removing the anthers) + **bagging**, then dusting the chosen pollen."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "1.9 Double fertilization",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "1.9 Double fertilization",
+     "items": [
+      "The pollen tube grows through stigma, style and ovary, guided by chemicals from the synergids.",
+      "Entry by the micropyle = **porogamy**; by the chalaza = **chalazogamy**; through the integuments = **mesogamy**.",
+      "The tube enters a synergid and releases the two male gametes.",
+      "Syngamy = generative fertilization; triple fusion = vegetative fertilization.",
+      "Significance: unique to angiosperms; food (endosperm) is made only when the egg is fertilized; restores the diploid state."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "1.10 Endosperm",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "1.10 Endosperm",
+     "items": [
+      "Coconut: outer cellular endosperm (kernel) + inner free-nuclear endosperm (water).",
+      "**Mosaic endosperm**: patches of two colours (corn)."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Types of endosperm",
+     "head": [
+      "Type",
+      "How it forms",
+      "Examples"
+     ],
+     "rows": [
+      [
+       "Nuclear (most common, 161 families)",
+       "free nuclei first, walls later",
+       "wheat, sunflower, coconut"
+      ],
+      [
+       "Cellular (72 dicot families)",
+       "a wall after every division",
+       "Balsam, Petunia, Adoxa"
+      ],
+      [
+       "Helobial (order Helobiales)",
+       "first division unequal, then free-nuclear",
+       "Asphodelus"
+      ]
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "1.11 The embryo",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "1.11 The embryo",
+     "items": [
+      "Zygote → 2-celled proembryo: **basal (suspensor) cell** towards the micropyle, **terminal (embryonal) cell** towards the chalaza.",
+      "Suspensor: 6–10 cells; the first (micropylar) cell swells as a haustorium; the last cell is the **hypophysis** (gives part of the radicle and root cap).",
+      "Embryonal cell → octant: the lower tier → hypocotyl and radicle; upper tier → plumule and cotyledons; heart-shaped, then horseshoe-shaped embryo.",
+      "Monocot: one cotyledon = **scutellum** (terminal), plumule lateral; **coleoptile** covers the plumule, **coleorhiza** the radicle."
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "1.12 Seed, fruit and dormancy",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "1.12 Seed, fruit and dormancy",
+     "items": [
+      "Integuments → seed coat (outer **testa**, inner **tegmen**); ovule → seed; ovary → fruit; ovary wall → **pericarp**.",
+      "**Perisperm** = persistent nucellus (black pepper, beet).",
+      "**Endospermic (albuminous)** seeds: castor, coconut, maize. **Non-endospermic (ex-albuminous)**: pea, bean.",
+      "Fruit growth is triggered by hormones from the developing seeds.",
+      "**Dormancy**: a temporary arrest that helps survival. Very old viable seeds: Lupinus arcticus 10 000 years, Phoenix dactylifera 2000 years."
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "1.13–1.15 Apomixis, parthenocarpy, polyembryony",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "1.13–1.15 Apomixis, parthenocarpy, polyembryony",
+     "items": [
+      "**Apogamy**: an embryo from a gametophyte cell without fertilization. **Apospory**: a diploid gametophyte from a sporophyte cell without meiosis (orange, mango).",
+      "Recurrent apomixis: diplospory (Taraxacum), apospory. Non-recurrent: from a haploid egg (parthenogenesis) — plants sterile (Nicotiana).",
+      "**Adventive embryony**: embryos from nucellus or integuments (mango, orange, lemon) → polyembryony.",
+      "**Parthenocarpy**: pineapple, banana, papaya — auxin (IAA) from the placenta enlarges the ovary; induced by gibberellin sprays.",
+      "**Polyembryony**: true (same embryo sac) or false (different sacs); adventive (Citrus) or cleavage polyembryony. Nucellar embryos give genetically uniform seedlings."
+     ]
+    }
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Key facts table",
+   "goal": "the facts the paper asks, side by side",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Key facts",
+     "head": [
+      "Topic",
+      "Fact",
+      "Remember it as"
+     ],
+     "rows": [
+      [
+       "Embryo sac",
+       "7 cells, 8 nuclei",
+       "egg + 2 synergids + 3 antipodals + central cell"
+      ],
+      [
+       "Secondary nucleus",
+       "2n (2 polar nuclei)",
+       "before fertilization"
+      ],
+      [
+       "Endosperm",
+       "3n",
+       "2n + n"
+      ],
+      [
+       "Zygote / embryo",
+       "2n",
+       "n + n"
+      ],
+      [
+       "Exine",
+       "sporopollenin",
+       "fossil pollen"
+      ],
+      [
+       "Tapetum",
+       "nourishes pollen",
+       "innermost wall layer"
+      ],
+      [
+       "Filiform apparatus",
+       "of synergids",
+       "guides the pollen tube"
+      ],
+      [
+       "Shed pollen",
+       "2-celled stage",
+       "vegetative + generative"
+      ]
+     ]
+    }
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Name the pollination / agent",
+       "bat, bird, snail, wind",
+       "use the agents table"
+      ],
+      [
+       "Ploidy of a part",
+       "endosperm, synergid, nucellus",
+       "gametophyte n, sporophyte 2n, endosperm 3n"
+      ],
+      [
+       "Outbreeding device",
+       "Primula, Calotropis, sunflower",
+       "device table"
+      ],
+      [
+       "Order / site",
+       "pollen tube entry",
+       "porogamy, chalazogamy, mesogamy"
+      ],
+      [
+       "Odd one out / match the pair",
+       "endosperm types",
+       "learn one example each"
+      ]
+     ]
+    }
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "Diploid number 12 — which part has 6 chromosomes: endosperm, leaf, cotyledon, synergid?",
+       "Synergid (gametophyte, n = 6). Endosperm has 18."
+      ],
+      [
+       "Pollination that needs an agent but is genetically like autogamy?",
+       "Geitonogamy."
+      ],
+      [
+       "20 ovules in a carpel — at least how many pollen grains?",
+       "20 — each pollen tube serves one embryo sac (its two gametes do one double fertilization)."
+      ],
+      [
+       "Which layer nourishes developing pollen?",
+       "Tapetum."
+      ],
+      [
+       "Embryos from nucellus in mango?",
+       "Adventive embryony → polyembryony."
+      ]
+     ]
+    }
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "8 questions — answers in brackets",
+     "items": [
+      "Who discovered double fertilization? [Nawaschin]",
+      "Kernel of tender coconut is which endosperm? [cellular]",
+      "Pollination in Vallisneria? [epihydrophily]",
+      "Flowers that never open? [cleistogamous]",
+      "Term parthenocarpy given by? [Noll]",
+      "Protandry example? [sunflower]",
+      "Ploidy of nucellus? [2n]",
+      "Seed with perisperm? [black pepper / beet]"
+     ]
+    }
+   ],
+   "n": 20
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Last look",
+     "items": [
+      "Embryo sac 7 cells / 8 nuclei; monosporic; endosporic.",
+      "Syngamy + triple fusion; endosperm 3n; Nawaschin.",
+      "Autogamy / geitonogamy / xenogamy; -phily names.",
+      "Endosperm: nuclear (common), cellular, helobial.",
+      "Apomixis, parthenocarpy (seedless), polyembryony (Citrus)."
+     ]
+    }
+   ],
+   "n": 21
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Ploidy shortcut",
+       "everything inside the embryo sac (before fusion) = n; nucellus, integuments = 2n; endosperm = 3n."
+      ],
+      [
+       "Pollination names",
+       "anemo wind, hydro water, entomo insect, ornitho bird, chiroptero bat."
+      ],
+      [
+       "Device names",
+       "protANDRY = ANDroecium first; protoGYNY = GYNoecium first."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 22
+  },
+  {
+   "t": "trap",
+   "title": "Traps — where students lose marks",
+   "items": [
+    "Calling the embryo sac 8-celled.",
+    "Saying the secondary nucleus is haploid (it is 2n).",
+    "Mixing parthenocarpy (fruit) with parthenogenesis (embryo).",
+    "Thinking geitonogamy gives variation (it does not)."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,277 @@
+{
+ "id": "cb12_eco",
+ "lesson": "Ecosystems and Energy Flow",
+ "title": "Ecosystems and Energy Flow",
+ "sub": "structure of ecosystem, productivity, energy flow and the 10% law, food chains and webs, ecological pyramids, nutrient cycles, succession",
+ "read_min": 20,
+ "paper_q": "",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "10% law, pyramids, productivity, nutrient cycles, succession",
+     "form": "",
+     "keys": [
+      "cb_eco"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Ecosystems and Energy Flow",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Ecosystem: biotic and abiotic parts (Tansley coined the word)"
+      },
+      {
+       "h": "Productivity: GPP, NPP, secondary productivity"
+      },
+      {
+       "h": "Energy flow: food chains, food webs, 10% law (Lindermann, 1942)"
+      },
+      {
+       "h": "Ecological pyramids: numbers, biomass, energy; their limits"
+      },
+      {
+       "h": "Nutrient cycles: carbon (gaseous), phosphorus (sedimentary)"
+      },
+      {
+       "h": "Ecological succession: pioneer, seral stages, climax; xerarch, hydrarch"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**10% law**: only about 10% of energy passes to the next trophic level.",
+      "**NPP** = GPP − respiration losses.",
+      "**Pyramid of energy** is always upright; **biomass in a pond** is inverted; **numbers in a tree** spindle-shaped.",
+      "**Pioneer species** on bare rock: lichens; the last stable stage: **climax community**.",
+      "The amount of moisture decides the pattern of succession."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "The 10% law",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — pyramid of energy",
+     "frames": [
+      "<svg viewBox=\"0 0 320 170\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"40\" y=\"130\" width=\"240\" height=\"28\" fill=\"#c8f0c0\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"80\" y=\"98\" width=\"160\" height=\"28\" fill=\"#ffe3b0\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"115\" y=\"66\" width=\"90\" height=\"28\" fill=\"#ffd0d0\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"140\" y=\"34\" width=\"40\" height=\"28\" fill=\"#e2d4ff\" stroke=\"#222\" stroke-width=\"2\"/>\n<text x=\"160\" y=\"149\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Producers 10000 J</text><text x=\"160\" y=\"117\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">Primary consumers 1000 J</text><text x=\"160\" y=\"85\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">100 J</text><text x=\"160\" y=\"53\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">10 J</text><text x=\"160\" y=\"22\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">10% law: energy pyramid is always upright</text></svg>"
+     ]
+    },
+    {
+     "t": "points",
+     "title": "The 10% law",
+     "items": [
+      "Energy at a level = producers × (0.1)ⁿ, n = steps from the producers."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Key facts table",
+   "goal": "the facts the paper asks, side by side",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Key facts",
+     "head": [
+      "Topic",
+      "Fact",
+      "Remember it as"
+     ],
+     "rows": [
+      [
+       "Energy at next level",
+       "× 0.1",
+       "10% law"
+      ],
+      [
+       "NPP",
+       "GPP − R",
+       ""
+      ],
+      [
+       "Energy pyramid",
+       "always upright",
+       ""
+      ],
+      [
+       "Pond biomass",
+       "inverted",
+       ""
+      ],
+      [
+       "Phosphorus cycle",
+       "sedimentary",
+       "no big air pool"
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Energy at a level",
+       "producers given",
+       "× 0.1 per step"
+      ],
+      [
+       "Shape of a pyramid",
+       "pond, tree",
+       "learn the three cases"
+      ],
+      [
+       "Succession term",
+       "first colonizer",
+       "lichens"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "Producers 20000 J — secondary consumers get?",
+       "200 J."
+      ],
+      [
+       "Pyramid always upright?",
+       "energy."
+      ],
+      [
+       "Pioneers on bare rock?",
+       "lichens."
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "5 questions — answers in brackets",
+     "items": [
+      "Who coined \"ecosystem\"? [Tansley]",
+      "NPP = ? [GPP − respiration]",
+      "Pond biomass pyramid? [inverted]",
+      "Cycle without a big air pool? [phosphorus]",
+      "Final stable community? [climax]"
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Last look",
+     "items": [
+      "10% law (Lindermann).",
+      "Energy pyramid always upright.",
+      "Lichens pioneer; climax last."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Energy",
+       "one zero less per step."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 9
+  },
+  {
+   "t": "trap",
+   "title": "Traps — where students lose marks",
+   "items": [
+    "Counting producers as a step.",
+    "Saying the energy pyramid can be inverted."
+   ]
+  }
+ ]
+}

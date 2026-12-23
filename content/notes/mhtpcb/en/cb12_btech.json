@@ -1,0 +1,318 @@
+{
+ "id": "cb12_btech",
+ "lesson": "Biotechnology",
+ "title": "Biotechnology",
+ "sub": "principles and tools (restriction enzymes, ligase, vectors), gene cloning, PCR, gel electrophoresis, applications, transgenic organisms, gene therapy, biosafety, biopatent, biopiracy",
+ "read_min": 20,
+ "paper_q": "",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Tools, PCR, cloning, transgenic organisms, gene therapy, biopatent",
+     "form": "",
+     "keys": [
+      "cb_biotech"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Biotechnology",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Biotechnology and genetic engineering"
+      },
+      {
+       "h": "Tools: restriction enzymes (EcoRI), ligase, vectors (pBR322, Ti plasmid), hosts"
+      },
+      {
+       "h": "Steps of gene cloning; gel electrophoresis"
+      },
+      {
+       "h": "PCR: denaturation, annealing, extension"
+      },
+      {
+       "h": "Applications: insulin, vaccines, Bt crops, golden rice"
+      },
+      {
+       "h": "Transgenic animals; gene therapy (ADA)"
+      },
+      {
+       "h": "Biosafety, biopatent, biopiracy"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**Restriction enzymes** = molecular scissors; **ligase** = molecular glue.",
+      "EcoRI comes from E. coli strain RY13.",
+      "**Vector**: carrier DNA (plasmid pBR322; Ti plasmid of Agrobacterium for plants).",
+      "**PCR**: 90–98 °C denaturation, 40–60 °C annealing, 70–75 °C extension (Taq polymerase); one cycle about 3–4 minutes; 2ⁿ copies after n cycles.",
+      "**Bt cotton** resists bollworms; **golden rice** has β-carotene.",
+      "The first biopatent: an engineered Pseudomonas that clears oil spills.",
+      "**Biopiracy**: using bioresources of a country without permission."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "PCR in three steps",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "PCR in three steps",
+     "items": [
+      "After n cycles: 2ⁿ copies of the gene."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "One PCR cycle",
+     "head": [
+      "Step",
+      "Temperature",
+      "What happens"
+     ],
+     "rows": [
+      [
+       "Denaturation",
+       "90–98 °C",
+       "strands separate"
+      ],
+      [
+       "Annealing",
+       "40–60 °C",
+       "primers pair"
+      ],
+      [
+       "Extension",
+       "70–75 °C",
+       "Taq polymerase adds nucleotides"
+      ]
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Gene cloning",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Gene cloning",
+     "items": [
+      "Isolate DNA → cut with a restriction enzyme → join into a vector with ligase → put into the host → select (antibiotic resistance) → grow and get the product.",
+      "Gel electrophoresis separates DNA by size; small pieces move farther."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Key facts table",
+   "goal": "the facts the paper asks, side by side",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Key facts",
+     "head": [
+      "Topic",
+      "Fact",
+      "Remember it as"
+     ],
+     "rows": [
+      [
+       "Scissors / glue",
+       "restriction enzyme / ligase",
+       ""
+      ],
+      [
+       "PCR copies",
+       "2ⁿ",
+       "n cycles"
+      ],
+      [
+       "Plant vector",
+       "Ti plasmid",
+       "Agrobacterium tumefaciens"
+      ],
+      [
+       "Bt cotton",
+       "bollworm resistant",
+       "cry genes"
+      ],
+      [
+       "Golden rice",
+       "β-carotene",
+       "vitamin A"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Tool → job",
+       "ligase",
+       "joins DNA"
+      ],
+      [
+       "PCR step / time",
+       "annealing",
+       "40–60 °C"
+      ],
+      [
+       "Copies after n cycles",
+       "2ⁿ",
+       ""
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "Copies after 5 PCR cycles (one DNA)?",
+       "2⁵ = 32."
+      ],
+      [
+       "Vector for plants?",
+       "Ti plasmid."
+      ],
+      [
+       "First disease treated by gene therapy?",
+       "ADA deficiency."
+      ]
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "5 questions — answers in brackets",
+     "items": [
+      "Source of Taq polymerase? [Thermus aquaticus]",
+      "Molecular glue? [ligase]",
+      "DNA moves to which electrode? [positive]",
+      "Foreign DNA is also called? [passenger DNA]",
+      "Bt cotton resists? [bollworms]"
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Last look",
+     "items": [
+      "Scissors = restriction enzyme; glue = ligase.",
+      "PCR: denature–anneal–extend; 2ⁿ copies; 3–4 min a cycle.",
+      "Ti plasmid; Bt cotton; golden rice."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "PCR copies",
+       "2ⁿ."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 10
+  },
+  {
+   "t": "trap",
+   "title": "Traps — where students lose marks",
+   "items": [
+    "Swapping restriction enzyme and ligase.",
+    "Wrong PCR step order."
+   ]
+  }
+ ]
+}

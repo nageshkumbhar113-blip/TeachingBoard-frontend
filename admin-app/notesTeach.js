@@ -35,7 +35,7 @@
     if (!t.trim()) return '';
     if (t.trim() === '/') return lang === 'mr' ? 'किंवा' : 'or';
     // maths (MHT-CET, 2026-12-23): ∫ with its limits, ⁿCᵣ / ⁿPᵣ, primes after a letter (f′, y″) — before the generic powers
-    const SUBC = '₀₁₂₃₄₅₆₇₈₉', SUPC = '⁰¹²³⁴⁵⁶⁷⁸⁹', LETC = { 'ₐ': 'a', 'ₑ': 'e', 'ₒ': 'o', 'ₓ': 'x', '₋': ' minus ', 'ᵃ': 'a', 'ᵇ': 'b', 'ᶜ': 'c', 'ᵉ': 'e', 'ˣ': 'x', 'ⁿ': 'n', 'ᵗ': 't', '⁻': ' minus ', 'ᵣ': 'r' };
+    const SUBC = '₀₁₂₃₄₅₆₇₈₉', SUPC = '⁰¹²³⁴⁵⁶⁷⁸⁹', LETC = { 'ₐ': 'a', 'ₑ': 'e', 'ₒ': 'o', 'ₓ': 'x', '₋': ' minus ', '₊': ' plus ', 'ᵃ': 'a', 'ᵇ': 'b', 'ᶜ': 'c', 'ᵉ': 'e', 'ˣ': 'x', 'ⁿ': 'n', 'ᵗ': 't', '⁻': ' minus ', 'ᵣ': 'r' };
     const limW = s => [...s].map(c => (SUBC.includes(c) ? SUBC.indexOf(c) : SUPC.includes(c) ? SUPC.indexOf(c) : LETC[c] || c)).join('');
     t = t.replace(/∫([₀₁₂₃₄₅₆₇₈₉₋ₐₑₒₓ]+)([⁰¹²³⁴⁵⁶⁷⁸⁹⁻ᵃᵇᶜᵉˣⁿᵗ]+)/g, (m, a, b) => (lang === 'mr' ? ` ${limW(a)} ते ${limW(b)} इंटिग्रल ` : ` integral from ${limW(a)} to ${limW(b)} of `))
       .replace(/∫([₀₁₂₃₄₅₆₇₈₉₋ₐₑₒₓ]+)\^/g, (m, a) => (lang === 'mr' ? ` ${limW(a)} ते ` : ` integral from ${limW(a)} to `))
@@ -49,6 +49,7 @@
     const M = lang === 'mr', SUP = '⁰¹²³⁴⁵⁶⁷⁸⁹';
     t = t.replace(/(?<![⁰¹²³⁴⁵⁶⁷⁸⁹ᵐⁿᵀˣᵃᵇᶜᵈᵉᶠᵍʰʲᵏˡᵒᵖʳˢᵗᵘᵛʷʸᶻ])⁻([⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g, (m, d) => (M ? ' घात वजा ' : ' to the power minus ') + [...d].map(c => SUP.indexOf(c)).join('') + ' ').replace(/⟲/g, ' ');
     // powers in algebra: aᵐ⁺ⁿ, 5⁴, (1 + R/100)ᵀ → "घात …" / "to the power …" (² and ³ alone stay "वर्ग" / "घन" below)
+    t = t.replace(/I([ᴬᴮᵒ])/g, (m, c) => ' I ' + ({ 'ᴬ': 'A', 'ᴮ': 'B', 'ᵒ': 'O' }[c]) + ' ');   // blood-group alleles Iᴬ Iᴮ Iᵒ
     const SUPL = { 'ᵐ': 'm', 'ⁿ': 'n', 'ᵀ': 'T', 'ˣ': 'x', '⁺': M ? ' अधिक ' : ' plus ', '⁻': M ? ' वजा ' : ' minus ', 'ᵃ': 'a', 'ᵇ': 'b', 'ᶜ': 'c', 'ᵈ': 'd', 'ᵉ': 'e', 'ᶠ': 'f', 'ᵍ': 'g', 'ʰ': 'h', 'ʲ': 'j', 'ᵏ': 'k', 'ˡ': 'l', 'ᵒ': 'o', 'ᵖ': 'p', 'ʳ': 'r', 'ˢ': 's', 'ᵗ': 't', 'ᵘ': 'u', 'ᵛ': 'v', 'ʷ': 'w', 'ʸ': 'y', 'ᶻ': 'z' };
     t = t.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹ᵐⁿᵀˣ⁺⁻ᵃᵇᶜᵈᵉᶠᵍʰʲᵏˡᵒᵖʳˢᵗᵘᵛʷʸᶻ]+/g, s => (s === '²' || s === '³' ? s : (M ? ' घात ' : ' to the power ') + [...s].map(c => (SUP.includes(c) ? SUP.indexOf(c) : SUPL[c])).join('') + ' '));
     t = t.replace(/(\d)\s*–\s*(\d)/g, M ? '$1 ते $2' : '$1 to $2').replace(/[₀-₉]/g, d => ' ' + '₀₁₂₃₄₅₆₇₈₉'.indexOf(d) + ' ').replace(/(\d)([A-Za-z])/g, '$1 $2');

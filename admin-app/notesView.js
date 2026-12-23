@@ -20,7 +20,10 @@
     // AISSEE (schAissee.js, aisseeData.js): the Marathi-medium notes, or the English-medium ones — never a Marathi note
     // in English medium (the a6l_* language notes are only in the Marathi course, the a6e_* only in the English one)
     if (/^aissee/.test(exam)) { const A = S.AIS; if (!A) return null; return { NOTES: (lang === 'en' ? A.NOTES_EN : A.NOTES) || {}, IDS: A.IDS || {}, REL: A.REL || [], PYQ: A.PYQ || [], CAT: A.CAT || {}, past: lang === 'en' ? 'Past AISSEE questions' : 'जुने प्रश्न (मूळ AISSEE)' }; }
-    const d = (root.NOTES_DATA || {})[exam]; if (!d) return null;
+    const ND = root.NOTES_DATA || {};
+    // MHT-CET PCB uses the PCM course's Physics / Chemistry notes (one copy in the pack) + its own Biology notes
+    const d = exam === 'mhtpcb' && ND.mhtpcm ? { ids: { ...ND.mhtpcm.ids, ...((ND.mhtpcb || {}).ids || {}) }, en: { notes: { ...((ND.mhtpcm.en || {}).notes || {}), ...(((ND.mhtpcb || {}).en || {}).notes || {}) } } } : ND[exam];
+    if (!d) return null;
     // English medium: the Marathi-language lessons (keepMr) stay Marathi, read by the Marathi voice
     const keep = lang === 'en' ? Object.fromEntries(Object.entries((d.mr || {}).notes || {}).filter(([, v]) => v.keepMr).map(([k, v]) => [k, { ...v, lang: 'mr' }])) : {};
     const l = d[lang === 'en' ? 'en' : 'mr']; if (!l && !Object.keys(keep).length) return null;

@@ -1,0 +1,306 @@
+{
+ "id": "cb12_food",
+ "lesson": "Enhancement of Food Production",
+ "title": "Enhancement of Food Production",
+ "sub": "plant breeding, biofortification, tissue culture, SCP, animal husbandry, microbes in food, industry, sewage, energy, biocontrol, biofertilizers",
+ "read_min": 20,
+ "paper_q": "",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Breeding, tissue culture, SCP, microbes and their products",
+     "form": "",
+     "keys": [
+      "cb_food"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Enhancement of Food Production",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Plant breeding: methods and steps; mutation breeding"
+      },
+      {
+       "h": "Biofortification"
+      },
+      {
+       "h": "Plant tissue culture: totipotency, callus, micropropagation"
+      },
+      {
+       "h": "Single cell protein (Spirulina)"
+      },
+      {
+       "h": "Animal husbandry: breeding, dairy, poultry, apiculture, fisheries"
+      },
+      {
+       "h": "Microbes in food, industry (acids, antibiotics, enzymes, statins)"
+      },
+      {
+       "h": "Sewage treatment (primary, secondary — activated sludge)"
+      },
+      {
+       "h": "Biogas; biocontrol agents; biofertilizers"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**Plant breeding**: purposeful change of crop heredity for better varieties.",
+      "**Biofortification**: crops with more vitamins and minerals.",
+      "**Totipotency**: a single cell can grow into a whole plant.",
+      "**Callus**: an unorganized mass of cells in culture.",
+      "**SCP**: microbial biomass used as protein food (Spirulina).",
+      "**Activated sludge**: microbial flocs of the secondary treatment.",
+      "**Biogas** is mostly methane, made by methanogens."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Microbe → product",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Useful microbes",
+     "head": [
+      "Microbe",
+      "Product / use"
+     ],
+     "rows": [
+      [
+       "Lactobacillus",
+       "curd (lactic acid)"
+      ],
+      [
+       "Aspergillus niger",
+       "citric acid"
+      ],
+      [
+       "Acetobacter aceti",
+       "acetic acid"
+      ],
+      [
+       "Monascus purpureus",
+       "statins"
+      ],
+      [
+       "Bacillus thuringiensis",
+       "Bt toxin, kills caterpillars"
+      ],
+      [
+       "Methanobacterium",
+       "biogas (methane)"
+      ]
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Key facts table",
+   "goal": "the facts the paper asks, side by side",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Key facts",
+     "head": [
+      "Topic",
+      "Fact",
+      "Remember it as"
+     ],
+     "rows": [
+      [
+       "Tissue culture basis",
+       "totipotency",
+       ""
+      ],
+      [
+       "SCP",
+       "Spirulina",
+       ""
+      ],
+      [
+       "Bees / silk / fish",
+       "apiculture / sericulture / pisciculture",
+       ""
+      ],
+      [
+       "Biogas",
+       "methane",
+       "methanogens"
+      ],
+      [
+       "Sewage",
+       "secondary = biological",
+       "activated sludge"
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Microbe → product",
+       "citric acid",
+       "Aspergillus niger"
+      ],
+      [
+       "Name the method",
+       "whole plant from a cell",
+       "totipotency, tissue culture"
+      ],
+      [
+       "NOT a biofertilizer of a group",
+       "cyanobacteria",
+       "Rhizobium is not"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "Microbe used as SCP?",
+       "Spirulina."
+      ],
+      [
+       "Spores used to kill butterfly larvae?",
+       "Bacillus thuringiensis."
+      ],
+      [
+       "Rearing honey bees?",
+       "apiculture."
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "5 questions — answers in brackets",
+     "items": [
+      "Breeding crops for more nutrients? [biofortification]",
+      "Mass of undifferentiated cells? [callus]",
+      "Statins come from? [Monascus purpureus]",
+      "Main gas of biogas? [methane]",
+      "Curd-making bacterium? [Lactobacillus]"
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Last look",
+     "items": [
+      "Totipotency → tissue culture.",
+      "Spirulina SCP.",
+      "Aspergillus citric, Acetobacter acetic, Monascus statins.",
+      "Bt spores kill caterpillars."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "-culture words",
+       "api bees, seri silk, pisci fish."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 9
+  },
+  {
+   "t": "trap",
+   "title": "Traps — where students lose marks",
+   "items": [
+    "Calling Rhizobium a cyanobacterium.",
+    "Mixing apiculture and sericulture."
+   ]
+  }
+ ]
+}

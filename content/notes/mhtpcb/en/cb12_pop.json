@@ -1,0 +1,297 @@
+{
+ "id": "cb12_pop",
+ "lesson": "Organisms and Populations",
+ "title": "Organisms and Populations",
+ "sub": "organism and environment, habitat and niche, adaptations, population attributes, growth, population interactions",
+ "read_min": 20,
+ "paper_q": "",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Density, birth rate, population change, interactions",
+     "form": "",
+     "keys": [
+      "cb_pop"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Organisms and Populations",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Organisms and the environment: abiotic factors"
+      },
+      {
+       "h": "Habitat and niche"
+      },
+      {
+       "h": "Adaptations: morphological, physiological, behavioural"
+      },
+      {
+       "h": "Population attributes: density, natality, mortality, age pyramids"
+      },
+      {
+       "h": "Population growth: exponential and logistic"
+      },
+      {
+       "h": "Population interactions: mutualism, commensalism, parasitism, predation, competition, amensalism"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**Population density** = number ÷ area.",
+      "**Natality** = births ÷ population; **mortality** = deaths ÷ population.",
+      "Next year’s population = present population + births + immigrants − deaths − emigrants (N + B + I − D − E).",
+      "**Mutualism** (+,+): lichen; **commensalism** (+,0): orchid on a mango branch; **parasitism** (+,−): Cuscuta; **amensalism** (−,0): Penicillium and bacteria."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Interactions by signs",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Population interactions",
+     "head": [
+      "Interaction",
+      "Species A",
+      "Species B"
+     ],
+     "rows": [
+      [
+       "Mutualism",
+       "+",
+       "+"
+      ],
+      [
+       "Commensalism",
+       "+",
+       "0"
+      ],
+      [
+       "Parasitism / predation",
+       "+",
+       "−"
+      ],
+      [
+       "Competition",
+       "−",
+       "−"
+      ],
+      [
+       "Amensalism",
+       "−",
+       "0"
+      ]
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Key facts table",
+   "goal": "the facts the paper asks, side by side",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Key facts",
+     "head": [
+      "Topic",
+      "Fact",
+      "Remember it as"
+     ],
+     "rows": [
+      [
+       "Density",
+       "N ÷ area",
+       ""
+      ],
+      [
+       "Birth rate",
+       "births ÷ N",
+       ""
+      ],
+      [
+       "Population change",
+       "N + B + I − D − E",
+       ""
+      ],
+      [
+       "Exponential growth",
+       "J-shaped",
+       ""
+      ],
+      [
+       "Logistic growth",
+       "S-shaped",
+       "carrying capacity K"
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Calculate density / rate",
+       "numbers given",
+       "divide"
+      ],
+      [
+       "Population next year",
+       "B, D, I, E",
+       "add B + I, take D + E"
+      ],
+      [
+       "Name the interaction",
+       "orchid on mango",
+       "commensalism"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "40 frogs, 8 born in a year — birth rate?",
+       "0.2 per frog per year."
+      ],
+      [
+       "500 + 80 births − 20 deaths + 10 immigrants − 5 emigrants?",
+       "565."
+      ],
+      [
+       "Orchid on mango branch?",
+       "commensalism."
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4 questions — answers in brackets",
+     "items": [
+      "Lichen is an example of? [mutualism]",
+      "S-shaped growth has? [carrying capacity]",
+      "Cuscuta on a host? [parasitism]",
+      "Penicillium killing bacteria? [amensalism]"
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Last look",
+     "items": [
+      "Signs decide the interaction.",
+      "N + B + I − D − E.",
+      "J = exponential, S = logistic."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Interaction",
+       "write the two signs first."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 9
+  },
+  {
+   "t": "trap",
+   "title": "Traps — where students lose marks",
+   "items": [
+    "Adding emigrants.",
+    "Commensalism vs mutualism."
+   ]
+  }
+ ]
+}

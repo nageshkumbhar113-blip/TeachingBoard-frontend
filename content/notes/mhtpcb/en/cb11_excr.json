@@ -1,0 +1,273 @@
+{
+ "id": "cb11_excr",
+ "lesson": "Excretion and Osmoregulation (Std XI)",
+ "title": "Excretion and Osmoregulation (Std XI)",
+ "sub": "nitrogenous wastes, human excretory system, nephron, urine formation, counter-current mechanism, hormonal control, disorders, dialysis",
+ "read_min": 20,
+ "paper_q": "",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Nitrogen wastes, nephron parts, GFR, hormones, disorders",
+     "form": "",
+     "keys": [
+      "cb_x_excr"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Excretion and Osmoregulation (Std XI)",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Ammonotelic, ureotelic, uricotelic animals"
+      },
+      {
+       "h": "Urea formation (ornithine cycle) in the liver"
+      },
+      {
+       "h": "Human excretory system; the nephron"
+      },
+      {
+       "h": "Urine formation: filtration, reabsorption, secretion"
+      },
+      {
+       "h": "Counter-current mechanism; ADH, aldosterone"
+      },
+      {
+       "h": "Disorders: oliguria, kidney stones …; haemodialysis, transplant"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "Ammonia: bony fishes; **urea**: mammals; **uric acid**: birds, reptiles.",
+      "**GFR** about 125 ml/min = 180 L a day.",
+      "Most reabsorption happens in the **PCT** (all glucose, amino acids).",
+      "**Counter-current** in the loop of Henle and vasa recta concentrates urine.",
+      "**ADH** → water reabsorption in DCT and collecting duct; **aldosterone** → Na⁺ reabsorption.",
+      "**Oliguria**: urine output below 400 ml/day."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "The nephron",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — the parts of a nephron",
+     "frames": [
+      "<svg viewBox=\"0 0 340 190\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><circle cx=\"50\" cy=\"50\" r=\"24\" fill=\"#ffe3b0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"50\" y=\"92\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">Bowman's capsule</text><path d=\"M74 50 C110 30 120 70 150 50 C170 40 170 120 190 160 C200 180 220 180 230 160 C250 120 250 50 280 50 C300 50 300 80 310 170\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"4\"/>\n<text x=\"140\" y=\"30\" fill=\"#222\" font-size=\"12\">PCT</text><text x=\"205\" y=\"185\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">loop of Henle</text><text x=\"270\" y=\"38\" fill=\"#222\" font-size=\"12\">DCT</text><text x=\"318\" y=\"150\" fill=\"#222\" font-size=\"11\">collecting duct</text></svg>"
+     ]
+    },
+    {
+     "t": "points",
+     "title": "The nephron",
+     "items": [
+      "Glomerulus filters; PCT takes back most; loop of Henle concentrates; DCT and collecting duct fine-tune with hormones.",
+      "Primary urine has glucose, urea and salts but no proteins or blood cells."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Key facts table",
+   "goal": "the facts the paper asks, side by side",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Key facts",
+     "head": [
+      "Topic",
+      "Fact",
+      "Remember it as"
+     ],
+     "rows": [
+      [
+       "GFR",
+       "125 ml/min",
+       "180 L/day"
+      ],
+      [
+       "Filtrate in t min",
+       "GFR × t",
+       ""
+      ],
+      [
+       "Urea made in",
+       "liver (ornithine cycle)",
+       ""
+      ],
+      [
+       "Water reabsorption",
+       "ADH",
+       "DCT, collecting duct"
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Filtrate volume",
+       "GFR and time",
+       "multiply"
+      ],
+      [
+       "Animal → waste",
+       "bird",
+       "uric acid"
+      ],
+      [
+       "Part of nephron → job",
+       "PCT",
+       "most reabsorption"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "GFR 125 ml/min — filtrate in 2 h?",
+       "125 × 120 = 15000 ml = 15 L."
+      ],
+      [
+       "Waste of mammals?",
+       "urea."
+      ],
+      [
+       "Missing in primary urine?",
+       "plasma proteins and blood cells."
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4 questions — answers in brackets",
+     "items": [
+      "Urea cycle? [ornithine cycle]",
+      "Hormone for Na⁺ reabsorption? [aldosterone]",
+      "Machine cleaning blood? [haemodialysis]",
+      "Birds excrete? [uric acid]"
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Last look",
+     "items": [
+      "Ammonia / urea / uric acid groups.",
+      "GFR 125 ml/min, 180 L/day.",
+      "PCT most reabsorption; ADH water."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Filtrate",
+       "ml/min × minutes ÷ 1000 = litres."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 9
+  },
+  {
+   "t": "trap",
+   "title": "Traps — where students lose marks",
+   "items": [
+    "Forgetting × 60 for hours.",
+    "Thinking glucose in the filtrate is a disease."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,304 @@
+{
+ "id": "cb12_water",
+ "lesson": "Plant Water Relation",
+ "title": "Plant Water Relation",
+ "sub": "properties of water, absorption by roots, water potential, ascent of sap, transpiration, stomata, transport of food",
+ "read_min": 20,
+ "paper_q": "",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Water potential calculations",
+     "form": "",
+     "keys": [
+      "cb_water_num"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Absorption, ascent of sap, transpiration, phloem transport",
+     "form": "",
+     "keys": [
+      "cb_water_facts"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Plant Water Relation",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Properties of water; water in soil (capillary, hygroscopic, gravitational)"
+      },
+      {
+       "h": "Root hair zone; imbibition, diffusion, osmosis"
+      },
+      {
+       "h": "Water potential ψw = ψs + ψp; plasmolysis"
+      },
+      {
+       "h": "Path across the root: apoplast and symplast; Casparian strip"
+      },
+      {
+       "h": "Ascent of sap: root pressure, cohesion-tension theory"
+      },
+      {
+       "h": "Transpiration; stomatal opening (K⁺ ions); guttation"
+      },
+      {
+       "h": "Transport of food in the phloem (mass flow)"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "Water forms about 90–95% of most plant cells and tissues.",
+      "**Capillary water** is the water available to plants.",
+      "**Water potential** of pure water = 0; solutes make it negative; ψw = ψs + ψp.",
+      "Water moves from higher (less negative) to lower (more negative) water potential.",
+      "**Plasmolysis**: protoplast shrinks in a hypertonic solution.",
+      "**Cohesion-tension theory** (Dixon and Jolly): transpiration pull lifts the water column.",
+      "**Guttation**: loss of liquid water through hydathodes."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Using ψw = ψs + ψp",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Using ψw = ψs + ψp",
+     "items": [
+      "Cell A: ψs −0.8, ψp +0.3 → ψw −0.5 MPa.",
+      "Cell B: ψs −0.9, ψp +0.2 → ψw −0.7 MPa.",
+      "Water flows A → B (−0.5 is higher than −0.7)."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Path of water in the root",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Path of water in the root",
+     "items": [
+      "Apoplast: through walls and spaces — stopped at the endodermis by the suberin Casparian strip.",
+      "Symplast: from cell to cell through plasmodesmata.",
+      "Then into the xylem and up the stem."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Key facts table",
+   "goal": "the facts the paper asks, side by side",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Key facts",
+     "head": [
+      "Topic",
+      "Fact",
+      "Remember it as"
+     ],
+     "rows": [
+      [
+       "Water potential",
+       "ψw = ψs + ψp",
+       "MPa, pure water 0"
+      ],
+      [
+       "Useful soil water",
+       "capillary water",
+       ""
+      ],
+      [
+       "Ascent of sap",
+       "cohesion-tension",
+       "Dixon and Jolly"
+      ],
+      [
+       "Stomata open",
+       "K⁺ enters guard cells",
+       "turgid"
+      ],
+      [
+       "Food transport",
+       "mass flow in phloem",
+       "source → sink"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "ψw of a cell",
+       "ψs and ψp given",
+       "add them"
+      ],
+      [
+       "Direction of water",
+       "two cells",
+       "towards the more negative"
+      ],
+      [
+       "Name the term",
+       "guttation, imbibition",
+       "one-word answers"
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "ψs −1.2, ψp +0.4 — ψw?",
+       "−0.8 MPa."
+      ],
+      [
+       "Which water do roots use?",
+       "capillary water."
+      ],
+      [
+       "Liquid drops at leaf tips?",
+       "guttation."
+      ]
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "5 questions — answers in brackets",
+     "items": [
+      "Material of Casparian strip? [suberin]",
+      "ψw of pure water? [0]",
+      "Seeds swell in water by? [imbibition]",
+      "Theory of ascent of sap? [cohesion-tension]",
+      "Solution causing plasmolysis? [hypertonic]"
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Last look",
+     "items": [
+      "ψw = ψs + ψp; water to the more negative.",
+      "Capillary water useful.",
+      "Cohesion-tension lifts sap.",
+      "Guttation (hydathodes) ≠ transpiration (stomata)."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Direction",
+       "less negative → more negative."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 10
+  },
+  {
+   "t": "trap",
+   "title": "Traps — where students lose marks",
+   "items": [
+    "Thinking −0.8 is higher than −0.5.",
+    "Calling guttation transpiration."
+   ]
+  }
+ ]
+}

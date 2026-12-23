@@ -1,0 +1,294 @@
+{
+ "id": "cb11_nutr",
+ "lesson": "Human Nutrition (Std XI)",
+ "title": "Human Nutrition (Std XI)",
+ "sub": "digestive system, teeth, glands, digestion by enzymes, absorption, nutritional and digestive disorders",
+ "read_min": 20,
+ "paper_q": "",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Enzymes and their activation, absorption, disorders",
+     "form": "",
+     "keys": [
+      "cb_x_nutr"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Human Nutrition (Std XI)",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Alimentary canal: mouth to anus"
+      },
+      {
+       "h": "Teeth and dental formula"
+      },
+      {
+       "h": "Digestive glands: salivary, gastric, liver, pancreas, intestinal"
+      },
+      {
+       "h": "Digestion in the mouth, stomach and small intestine"
+      },
+      {
+       "h": "Absorption in villi; assimilation; egestion"
+      },
+      {
+       "h": "Disorders: jaundice, indigestion, Kwashiorkor and Marasmus"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "Starch digestion starts in the mouth (**salivary amylase**).",
+      "**Pepsinogen** → pepsin by HCl; **trypsinogen** → trypsin by enterokinase.",
+      "**Bile** emulsifies fats (no enzyme).",
+      "Small intestine joins the large intestine at the **ileocaecal** junction.",
+      "Fats go into the **lacteals** (lymph) as chylomicrons; sugars and amino acids into the blood.",
+      "Kwashiorkor: protein lack; Marasmus: protein + calorie lack."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Enzyme table",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Digestive enzymes",
+     "head": [
+      "Enzyme",
+      "Where",
+      "Acts on → gives"
+     ],
+     "rows": [
+      [
+       "Salivary amylase",
+       "mouth",
+       "starch → maltose"
+      ],
+      [
+       "Pepsin",
+       "stomach",
+       "proteins → peptides"
+      ],
+      [
+       "Trypsin",
+       "small intestine",
+       "proteins → peptides"
+      ],
+      [
+       "Pancreatic lipase",
+       "small intestine",
+       "fats → fatty acids + glycerol"
+      ],
+      [
+       "Maltase, sucrase, lactase",
+       "small intestine",
+       "disaccharides → monosaccharides"
+      ]
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Key facts table",
+   "goal": "the facts the paper asks, side by side",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Key facts",
+     "head": [
+      "Topic",
+      "Fact",
+      "Remember it as"
+     ],
+     "rows": [
+      [
+       "Pepsin activation",
+       "HCl",
+       ""
+      ],
+      [
+       "Trypsin activation",
+       "enterokinase",
+       ""
+      ],
+      [
+       "Fat absorption",
+       "lacteals",
+       "chylomicrons"
+      ],
+      [
+       "Kwashiorkor / Marasmus",
+       "protein / protein + calories",
+       ""
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Enzyme → activator",
+       "trypsinogen",
+       "enterokinase"
+      ],
+      [
+       "Where absorbed",
+       "fatty acids",
+       "lacteals"
+      ],
+      [
+       "Disorder from symptoms",
+       "ribs prominent, no fat",
+       "marasmus"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "What activates pepsinogen?",
+       "HCl."
+      ],
+      [
+       "Bile helps by?",
+       "emulsifying fats."
+      ],
+      [
+       "Largest gland?",
+       "liver."
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4 questions — answers in brackets",
+     "items": [
+      "Where does starch digestion begin? [mouth]",
+      "Hormone for bicarbonate pancreatic juice? [secretin]",
+      "Junction of small and large intestine? [ileocaecal]",
+      "Yellow skin and eyes? [jaundice]"
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Last look",
+     "items": [
+      "Amylase → pepsin (HCl) → trypsin (enterokinase).",
+      "Bile emulsifies.",
+      "Fats → lacteals."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Activators",
+       "pepsin by HCl, trypsin by enterokinase."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 9
+  },
+  {
+   "t": "trap",
+   "title": "Traps — where students lose marks",
+   "items": [
+    "Saying bile has an enzyme.",
+    "Kwashiorkor vs marasmus."
+   ]
+  }
+ ]
+}

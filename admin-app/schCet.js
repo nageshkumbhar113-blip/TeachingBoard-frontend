@@ -55,6 +55,20 @@
     ['cm11_lim', 'Limits (Std XI)', 11, 1, 'cm_lim'], ['cm11_cont', 'Continuity (Std XI)', 11, 1, 'cm_cont'], ['cm11_conic', 'Conic Sections (Std XI)', 11, 1, 'cm_con'],
   ];
 
+  // 🧬 Biology (MHT-CET PCB, owner 2026-12-23): Paper III Biology 100 Q × 1 mark (20 Std XI + 80 Std XII), 90 min
+  const BIO = [
+    ['cb12_repp', 'Reproduction in Lower and Higher Plants', 12, 6, 'cb_rep_pl'], ['cb12_repa', 'Reproduction in Lower and Higher Animals', 12, 6, 'cb_rep_an'],
+    ['cb12_gen', 'Inheritance and Variation', 12, 6, 'cb_gen_cross cb_gen_facts'], ['cb12_mol', 'Molecular Basis of Inheritance', 12, 6, 'cb_dna_num cb_dna_facts'],
+    ['cb12_evo', 'Origin and Evolution of Life', 12, 5, 'cb_evo_hw cb_evo_facts'], ['cb12_water', 'Plant Water Relation', 12, 5, 'cb_water_num cb_water_facts'],
+    ['cb12_grow', 'Plant Growth and Mineral Nutrition', 12, 5, 'cb_growth'], ['cb12_resp', 'Respiration and Circulation', 12, 6, 'cb_circ_num cb_circ_facts'],
+    ['cb12_ctrl', 'Control and Co-ordination', 12, 6, 'cb_nerve'], ['cb12_health', 'Human Health and Diseases', 12, 5, 'cb_health'],
+    ['cb12_food', 'Enhancement of Food Production', 12, 5, 'cb_food'], ['cb12_btech', 'Biotechnology', 12, 5, 'cb_biotech'],
+    ['cb12_pop', 'Organisms and Populations', 12, 5, 'cb_pop'], ['cb12_eco', 'Ecosystems and Energy Flow', 12, 5, 'cb_eco'],
+    ['cb12_bdiv', 'Biodiversity, Conservation and Environmental Issues', 12, 4, 'cb_biodiv'],
+    ['cb11_biomol', 'Biomolecules (Std XI)', 11, 5, 'cb_x_biomol'], ['cb11_resp', 'Respiration and Energy Transfer (Std XI)', 11, 5, 'cb_x_resp'],
+    ['cb11_nutr', 'Human Nutrition (Std XI)', 11, 5, 'cb_x_nutr'], ['cb11_excr', 'Excretion and Osmoregulation (Std XI)', 11, 5, 'cb_x_excr'],
+  ];
+
   for (const [k, { name, gen, w }] of Object.entries(K)) { S.T[k] = { name, gen: (R, L) => gen(R, L || 2) }; S.EN_TYPES && S.EN_TYPES.add(k); S.WEIGHT[k] = w; }
   const SUBJECTS = [['Physics', PHY], ['Chemistry', CHE], ['Mathematics', MAT]];
   const LESSONS = [], GROUP = {};
@@ -78,5 +92,26 @@
     halves: [[50, 50, 0], [0, 0, 50]],   // Paper II (Physics + Chemistry) and Paper I (Mathematics), 90 min each
     qualify: { each: 0, total: 0 }, lateOk: true, secPer: { '*': 72, Mathematics: 108 },
   };
-  S.CET = { TEACH, LESSONS, K: Object.keys(K), fmt };
+  // 🧬 MHT-CET PCB (exam 'mhtpcb'): the same Physics and Chemistry lessons + Biology. Paper II (P + C) and Paper III (B).
+  const SUBJ_B = [['Physics', PHY], ['Chemistry', CHE], ['Biology', BIO]], LESSONS_B = [], GROUP_B = {};
+  for (const [sub, rows] of SUBJ_B) {
+    GROUP_B[sub] = [];
+    for (const [id, name, std, share, ks] of rows) {
+      const want = ks.split(/\s+/).filter(Boolean), keys = want.filter(k => S.T[k]);
+      LESSONS_B.push({ id, subject: sub, medium: 'en', name, name_en: name, std, share, keys, missing: want.filter(k => !S.T[k]), ready: keys.length > 0 });
+      if (keys.length) GROUP_B[sub].push([name, keys]);
+    }
+  }
+  S.GROUPS.mhtpcb = Object.fromEntries(Object.entries(GROUP_B).filter(([, ls]) => ls.length));
+  S.LESSON_INFO.mhtpcb = LESSONS_B;
+  S.PROFILE.mhtpcb = {
+    exam: 'mhtpcb', name: { mr: 'MHT-CET (PCB)', en: 'MHT-CET (PCB)' }, time: 180, neg: 0,
+    subjects: { mr: SUBJ_B.map(s => s[0]), en: SUBJ_B.map(s => s[0]) },
+    lang: { mr: 'English', en: 'English' },
+    marks: { '*': 1 },
+    full: [{ subject: 'Physics', count: 50 }, { subject: 'Chemistry', count: 50 }, { subject: 'Biology', count: 100 }],
+    halves: [[50, 50, 0], [0, 0, 100]],   // Paper II (Physics + Chemistry) and Paper III (Biology), 90 min each
+    qualify: { each: 0, total: 0 }, lateOk: true, secPer: { '*': 54 },
+  };
+  S.CET = { TEACH, LESSONS, LESSONS_B, K: Object.keys(K), fmt };
 })(this);

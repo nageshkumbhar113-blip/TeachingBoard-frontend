@@ -1,0 +1,337 @@
+{
+ "id": "cb12_resp",
+ "lesson": "Respiration and Circulation",
+ "title": "Respiration and Circulation",
+ "sub": "respiratory organs, human respiration, gas transport, lung volumes, blood, heart, cardiac cycle, blood pressure, ECG, lymph, disorders",
+ "read_min": 20,
+ "paper_q": "",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Cardiac output, pulse pressure, lung volumes, cardiac cycle",
+     "form": "",
+     "keys": [
+      "cb_circ_num"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Gas transport, blood cells, heart, ECG, disorders",
+     "form": "",
+     "keys": [
+      "cb_circ_facts"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Respiration and Circulation",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Respiratory organs in animals; human respiratory system"
+      },
+      {
+       "h": "Mechanism of breathing; lung volumes and capacities"
+      },
+      {
+       "h": "Exchange and transport of O₂ and CO₂; Bohr and Haldane effects; chloride shift"
+      },
+      {
+       "h": "Regulation of breathing; disorders (asthma, emphysema …)"
+      },
+      {
+       "h": "Blood: plasma, RBC, WBC, platelets; clotting; blood groups"
+      },
+      {
+       "h": "Heart: structure, SA node, cardiac cycle, heart sounds, ECG"
+      },
+      {
+       "h": "Blood pressure, cardiac output; blood vessels; lymph"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**Tidal volume** 500 ml; IRV 2000–3000 ml; ERV 1000–1100 ml; RV about 1100–1200 ml.",
+      "**Vital capacity** = TV + IRV + ERV (about 4100–4600 ml).",
+      "Most CO₂ travels as **bicarbonate** in plasma; the **chloride shift** balances it.",
+      "**Bohr effect**: more CO₂ / lower pH → Hb gives up O₂.",
+      "**SA node** = pacemaker; the heart is myogenic.",
+      "**Stroke volume** about 70 ml; **cardiac output** = SV × HR ≈ 5 L/min.",
+      "BP 120/80 mm Hg; **pulse pressure** = 120 − 80 = 40 mm Hg.",
+      "ECG: P (atria depolarize), QRS (ventricles depolarize), T (ventricles repolarize)."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "The heart",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — four chambers and the valves",
+     "frames": [
+      "<svg viewBox=\"0 0 320 200\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"60\" y=\"30\" width=\"90\" height=\"60\" fill=\"#ffd0d0\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"170\" y=\"30\" width=\"90\" height=\"60\" fill=\"#ffd0d0\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"60\" y=\"100\" width=\"90\" height=\"80\" fill=\"#ff9a9a\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"170\" y=\"100\" width=\"90\" height=\"80\" fill=\"#ff9a9a\" stroke=\"#222\" stroke-width=\"2\"/>\n<text x=\"105\" y=\"65\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Right atrium</text><text x=\"215\" y=\"65\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Left atrium</text><text x=\"105\" y=\"145\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Right ventricle</text><text x=\"215\" y=\"145\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Left ventricle</text>\n<text x=\"105\" y=\"97\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"11\">tricuspid</text><text x=\"215\" y=\"97\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"11\">bicuspid</text><circle cx=\"75\" cy=\"40\" r=\"6\" fill=\"#222\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"85\" y=\"22\" fill=\"#222\" font-size=\"11\">SA node</text></svg>"
+     ]
+    },
+    {
+     "t": "points",
+     "title": "The heart",
+     "items": [
+      "Right side: deoxygenated blood → lungs; left side: oxygenated blood → body.",
+      "\"Lub\" = AV valves close; \"dub\" = semilunar valves close.",
+      "One cardiac cycle = 0.8 s at 72 beats per minute."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Numbers to use",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulas",
+     "head": [
+      "Quantity",
+      "How",
+      "Normal"
+     ],
+     "rows": [
+      [
+       "Cardiac output",
+       "SV × HR",
+       "70 × 72 ≈ 5040 ml/min"
+      ],
+      [
+       "Pulse pressure",
+       "systolic − diastolic",
+       "40 mm Hg"
+      ],
+      [
+       "Vital capacity",
+       "TV + IRV + ERV",
+       "4100–4600 ml"
+      ],
+      [
+       "Cardiac cycle",
+       "60 ÷ HR",
+       "0.8 s"
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Key facts table",
+   "goal": "the facts the paper asks, side by side",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Key facts",
+     "head": [
+      "Topic",
+      "Fact",
+      "Remember it as"
+     ],
+     "rows": [
+      [
+       "Cardiac output",
+       "SV × HR",
+       "ml/min"
+      ],
+      [
+       "Pulse pressure",
+       "SP − DP",
+       "mm Hg"
+      ],
+      [
+       "Vital capacity",
+       "TV + IRV + ERV",
+       "not RV"
+      ],
+      [
+       "Pacemaker",
+       "SA node",
+       "myogenic heart"
+      ],
+      [
+       "CO₂ transport",
+       "mostly HCO₃⁻",
+       "chloride shift"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Calculate CO / PP / VC",
+       "numbers given",
+       "formula table"
+      ],
+      [
+       "Which effect",
+       "Bohr / Haldane",
+       "CO₂→O₂ vs O₂→CO₂"
+      ],
+      [
+       "Part of heart / ECG wave",
+       "QRS, SA node",
+       "learn the pairs"
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "SV 70 ml, HR 75 — CO?",
+       "5250 ml/min."
+      ],
+      [
+       "BP 130/90 — pulse pressure?",
+       "40 mm Hg."
+      ],
+      [
+       "TV 500, IRV 2500, ERV 1000 — VC?",
+       "4000 ml."
+      ]
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "5 questions — answers in brackets",
+     "items": [
+      "Pacemaker? [SA node]",
+      "Valve between LA and LV? [bicuspid / mitral]",
+      "Form in which most CO₂ is carried? [bicarbonate]",
+      "Life of RBC? [about 120 days]",
+      "WBCs making antibodies? [lymphocytes]"
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Last look",
+     "items": [
+      "CO = SV × HR; PP = SP − DP; VC = TV + IRV + ERV.",
+      "SA node pacemaker; lub = AV valves.",
+      "Bohr: CO₂ helps unload O₂."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "VC",
+       "never add RV."
+      ],
+      [
+       "Cycle time",
+       "60 ÷ HR."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 10
+  },
+  {
+   "t": "trap",
+   "title": "Traps — where students lose marks",
+   "items": [
+    "Adding residual volume into vital capacity.",
+    "Swapping Bohr and Haldane effects."
+   ]
+  }
+ ]
+}

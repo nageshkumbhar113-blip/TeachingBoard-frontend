@@ -1,0 +1,392 @@
+{
+ "id": "cb12_gen",
+ "lesson": "Inheritance and Variation",
+ "title": "Inheritance and Variation",
+ "sub": "Mendel's laws, crosses, deviations (incomplete dominance, codominance, multiple alleles, polygenes), linkage, sex determination, disorders",
+ "read_min": 20,
+ "paper_q": "",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Monohybrid / dihybrid / test cross ratios, blood groups, X-linked crosses",
+     "form": "",
+     "keys": [
+      "cb_gen_cross"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Terms, linkage, sex determination, chromosomal disorders",
+     "form": "",
+     "keys": [
+      "cb_gen_facts"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Inheritance and Variation",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Genetic terms: gene, allele, homozygous, heterozygous, genotype, phenotype"
+      },
+      {
+       "h": "Mendel's laws: dominance, segregation, independent assortment"
+      },
+      {
+       "h": "Monohybrid and dihybrid crosses; back cross and test cross"
+      },
+      {
+       "h": "Deviations: incomplete dominance, codominance, multiple alleles, polygenic inheritance, pleiotropy"
+      },
+      {
+       "h": "Chromosomal theory of inheritance (Sutton and Boveri)"
+      },
+      {
+       "h": "Linkage and crossing over; chromosome maps"
+      },
+      {
+       "h": "Sex determination: XX–XY, XX–XO, ZW–ZZ, haplo-diploidy"
+      },
+      {
+       "h": "Sex-linked inheritance; genetic disorders"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**Monohybrid F₂**: phenotype 3 : 1, genotype 1 : 2 : 1.",
+      "**Dihybrid F₂**: 9 : 3 : 3 : 1 — the genes assort independently.",
+      "**Test cross**: cross with the homozygous recessive; 1 : 1 means the parent was heterozygous.",
+      "**Incomplete dominance** (Mirabilis jalapa): red × white → pink; F₂ 1 : 2 : 1.",
+      "**Codominance**: both alleles show — blood group AB.",
+      "**Multiple alleles**: more than two alleles of a gene in the population — Iᴬ, Iᴮ, Iᵒ.",
+      "**Polygenic inheritance**: several genes add up for one trait — skin colour.",
+      "Down syndrome 44 + 21 trisomy (47); Turner 44 + XO (45); Klinefelter 44 + XXY (47)."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "The checker board",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "The checker board",
+     "items": [
+      "Phenotype 3 tall : 1 dwarf; genotype 1 TT : 2 Tt : 1 tt.",
+      "For a dihybrid, use a 16-box board: 9 : 3 : 3 : 1."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Tt × Tt",
+     "head": [
+      "",
+      "T",
+      "t"
+     ],
+     "rows": [
+      [
+       "T",
+       "TT (tall)",
+       "Tt (tall)"
+      ],
+      [
+       "t",
+       "Tt (tall)",
+       "tt (dwarf)"
+      ]
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Blood groups",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Blood groups",
+     "items": [
+      "A (IᴬIᵒ) × B (IᴮIᵒ) can give all four groups.",
+      "AB × O gives only A and B."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "ABO",
+     "head": [
+      "Group",
+      "Genotype(s)",
+      "Gametes"
+     ],
+     "rows": [
+      [
+       "A",
+       "IᴬIᴬ or IᴬIᵒ",
+       "Iᴬ (and Iᵒ)"
+      ],
+      [
+       "B",
+       "IᴮIᴮ or IᴮIᵒ",
+       "Iᴮ (and Iᵒ)"
+      ],
+      [
+       "AB",
+       "IᴬIᴮ",
+       "Iᴬ, Iᴮ"
+      ],
+      [
+       "O",
+       "IᵒIᵒ",
+       "Iᵒ"
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Sex determination and sex-linked genes",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Sex determination and sex-linked genes",
+     "items": [
+      "Humans XX–XY (male heterogametic); grasshopper XX–XO; birds ZW female, ZZ male; honey bee haplo-diploid (drones from unfertilized eggs).",
+      "X-linked recessive (colour blindness, haemophilia): a son gets his X from the mother.",
+      "Carrier mother × normal father → half the sons affected, half the daughters carriers.",
+      "Y-linked (holandric) genes pass from father to all sons."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Key facts table",
+   "goal": "the facts the paper asks, side by side",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Key facts",
+     "head": [
+      "Topic",
+      "Fact",
+      "Remember it as"
+     ],
+     "rows": [
+      [
+       "Monohybrid F₂",
+       "3 : 1 (1 : 2 : 1)",
+       "dominant appears in 3 of 4"
+      ],
+      [
+       "Dihybrid F₂",
+       "9 : 3 : 3 : 1",
+       "16 boxes"
+      ],
+      [
+       "Test cross",
+       "1 : 1 → heterozygous",
+       "all dominant → homozygous"
+      ],
+      [
+       "Incomplete dominance",
+       "1 : 2 : 1 in both",
+       "pink in the middle"
+      ],
+      [
+       "Down",
+       "47, trisomy 21",
+       ""
+      ],
+      [
+       "Turner / Klinefelter",
+       "45 XO / 47 XXY",
+       "Turner female, Klinefelter male"
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Ratio / number from a cross",
+       "out of 1600 seeds…",
+       "fraction × total"
+      ],
+      [
+       "Parent genotype from offspring",
+       "test cross results",
+       "1 : 1 → Tt"
+      ],
+      [
+       "Blood groups of children",
+       "A × B",
+       "write the gametes"
+      ],
+      [
+       "X-linked cross",
+       "carrier mother",
+       "sons from mother's X"
+      ]
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "RrYy × RrYy, 1600 seeds — how many round green?",
+       "3/16 × 1600 = 300."
+      ],
+      [
+       "Tall × dwarf gives 1 : 1. Tall parent?",
+       "Tt."
+      ],
+      [
+       "Colour-blind man × normal woman — colour-blind sons?",
+       "None (sons get the mother's X)."
+      ]
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "5 questions — answers in brackets",
+     "items": [
+      "F₂ genotypic ratio of a monohybrid? [1 : 2 : 1]",
+      "Blood group showing codominance? [AB]",
+      "Chromosomes in Turner syndrome? [45]",
+      "Sex of a bird that is ZW? [female]",
+      "Theory of chromosomes carrying genes? [Sutton and Boveri]"
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Last look",
+     "items": [
+      "3 : 1, 1 : 2 : 1, 9 : 3 : 3 : 1, test cross 1 : 1.",
+      "Incomplete dominance ≠ codominance.",
+      "Down 47, Turner 45, Klinefelter 47.",
+      "X-linked: son ← mother's X."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Dihybrid numbers",
+       "n/16 × 9, 3, 3, 1."
+      ],
+      [
+       "X-linked",
+       "draw X and Y for each parent; sons take the mother's X."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 11
+  },
+  {
+   "t": "trap",
+   "title": "Traps — where students lose marks",
+   "items": [
+    "Giving the genotypic ratio when the phenotypic is asked.",
+    "Calling AB incomplete dominance.",
+    "Saying the father passes colour blindness to his son."
+   ]
+  }
+ ]
+}

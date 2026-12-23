@@ -1,0 +1,368 @@
+{
+ "id": "cb12_mol",
+ "lesson": "Molecular Basis of Inheritance",
+ "title": "Molecular Basis of Inheritance",
+ "sub": "DNA as genetic material, structure and packaging, replication, transcription, genetic code, translation, lac operon, HGP, DNA fingerprinting",
+ "read_min": 20,
+ "paper_q": "",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Chargaff, DNA length / turns, mRNA from template, codons → amino acids",
+     "form": "",
+     "keys": [
+      "cb_dna_num"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Experiments, enzymes, lac operon, code, fingerprinting",
+     "form": "",
+     "keys": [
+      "cb_dna_facts"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Molecular Basis of Inheritance",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Search for the genetic material: Griffith, Avery, Hershey and Chase"
+      },
+      {
+       "h": "DNA structure (Watson and Crick): double helix, base pairing"
+      },
+      {
+       "h": "Packaging: nucleoid in prokaryotes; nucleosomes in eukaryotes"
+      },
+      {
+       "h": "Semi-conservative replication (Meselson and Stahl); enzymes"
+      },
+      {
+       "h": "Transcription; processing of hnRNA (splicing, capping, tailing)"
+      },
+      {
+       "h": "Genetic code; translation; tRNA and ribosomes"
+      },
+      {
+       "h": "Regulation: lac operon"
+      },
+      {
+       "h": "Human Genome Project; DNA fingerprinting"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**Transformation** (Griffith): heat-killed S-strain changed live R-strain into virulent S.",
+      "**Hershey–Chase**: ³²P (DNA) entered the bacteria; ³⁵S (protein) did not.",
+      "**Chargaff**: A = T, G = C, so A + G = C + T = 50%.",
+      "One turn of B-DNA = 10 bp = 3.4 nm; adjacent bp 0.34 nm apart.",
+      "**Nucleosome**: about 200 bp, of which about 146 bp wrap a histone octamer (2 each of H2A, H2B, H3, H4); H1 on the linker.",
+      "**Semi-conservative** replication: each new DNA has one old and one new strand.",
+      "**Lac operon**: i (repressor), p, o, z y a; inducer lactose (allolactose).",
+      "**Genetic code**: triplet, degenerate, universal, non-overlapping; AUG start (methionine); UAA, UAG, UGA stop."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "The double helix",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — two antiparallel strands",
+     "frames": [
+      "<svg viewBox=\"0 0 360 160\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><path d=\"M20 40 C80 120 140 120 200 40 C260 -40 320 -40 340 40\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><path d=\"M20 120 C80 40 140 40 200 120 C260 200 320 200 340 120\" fill=\"none\" stroke=\"#d6461e\" stroke-width=\"2\"/>\n<line x1=\"50\" y1=\"62\" x2=\"50\" y2=\"98\" stroke=\"#888\" stroke-width=\"3\"/><line x1=\"80\" y1=\"62\" x2=\"80\" y2=\"98\" stroke=\"#888\" stroke-width=\"3\"/><line x1=\"110\" y1=\"62\" x2=\"110\" y2=\"98\" stroke=\"#888\" stroke-width=\"3\"/><line x1=\"230\" y1=\"62\" x2=\"230\" y2=\"98\" stroke=\"#888\" stroke-width=\"3\"/><line x1=\"260\" y1=\"62\" x2=\"260\" y2=\"98\" stroke=\"#888\" stroke-width=\"3\"/><line x1=\"290\" y1=\"62\" x2=\"290\" y2=\"98\" stroke=\"#888\" stroke-width=\"3\"/><text x=\"100\" y=\"150\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">A = T (2 H-bonds), G ≡ C (3 H-bonds); 10 bp a turn, 0.34 nm apart</text></svg>"
+     ]
+    },
+    {
+     "t": "points",
+     "title": "The double helix",
+     "items": [
+      "Strands run 5′→3′ and 3′→5′ (antiparallel).",
+      "Purines (A, G) pair with pyrimidines (T, C)."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Replication enzymes",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Who does what",
+     "head": [
+      "Enzyme / protein",
+      "Job"
+     ],
+     "rows": [
+      [
+       "Helicase",
+       "unwinds the helix"
+      ],
+      [
+       "SSB proteins",
+       "keep strands apart"
+      ],
+      [
+       "Topoisomerase",
+       "removes the twisting strain"
+      ],
+      [
+       "Primase",
+       "makes the RNA primer"
+      ],
+      [
+       "DNA polymerase",
+       "adds nucleotides 5′→3′"
+      ],
+      [
+       "Ligase",
+       "joins Okazaki fragments"
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "From gene to protein",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "From gene to protein",
+     "items": [
+      "Template 3′-TAC-5′ → mRNA 5′-AUG-3′ (A→U, T→A, G→C, C→G).",
+      "Introns are spliced out; exons are joined; a cap (5′) and a poly-A tail (3′) are added.",
+      "Number of amino acids = codons − 1 (the stop codon codes none).",
+      "DNA fingerprinting (Alec Jeffreys) uses VNTRs."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Key facts table",
+   "goal": "the facts the paper asks, side by side",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Key facts",
+     "head": [
+      "Topic",
+      "Fact",
+      "Remember it as"
+     ],
+     "rows": [
+      [
+       "Chargaff",
+       "A + G = 50%",
+       "A = T, G = C"
+      ],
+      [
+       "DNA length",
+       "bp × 0.34 nm",
+       ""
+      ],
+      [
+       "Turns",
+       "bp ÷ 10",
+       "3.4 nm per turn"
+      ],
+      [
+       "Amino acids",
+       "codons − 1",
+       "stop codon"
+      ],
+      [
+       "Human genome",
+       "about 3 billion bp",
+       "HGP"
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "% of a base",
+       "A given",
+       "G = 50 − A"
+      ],
+      [
+       "Length / turns",
+       "bp given",
+       "× 0.34 nm; ÷ 10"
+      ],
+      [
+       "mRNA from DNA",
+       "template sequence",
+       "complement, T → U"
+      ],
+      [
+       "Scientist ↔ experiment",
+       "Meselson-Stahl",
+       "semi-conservative"
+      ]
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "A = 30% — G?",
+       "20%."
+      ],
+      [
+       "5000 bp — length?",
+       "1700 nm."
+      ],
+      [
+       "Coding mRNA 453 nt (with stop) — amino acids?",
+       "151 codons − 1 = 150."
+      ]
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "5 questions — answers in brackets",
+     "items": [
+      "Who proved semi-conservative replication? [Meselson and Stahl]",
+      "Inducer of lac operon? [lactose / allolactose]",
+      "Enzyme joining Okazaki fragments? [ligase]",
+      "Start codon? [AUG]",
+      "Basis of DNA fingerprinting? [VNTRs]"
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Last look",
+     "items": [
+      "A = T, G = C; A + G = 50%.",
+      "0.34 nm per bp; 10 bp per turn.",
+      "Griffith → transformation; Hershey-Chase → DNA; Meselson-Stahl → semi-conservative.",
+      "Lac operon z y a; inducer lactose."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "% base",
+       "the other pair = 50 − given."
+      ],
+      [
+       "mRNA",
+       "complement first, then T → U."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 11
+  },
+  {
+   "t": "trap",
+   "title": "Traps — where students lose marks",
+   "items": [
+    "Writing T in mRNA.",
+    "Counting the stop codon as an amino acid.",
+    "Saying the repressor binds lactose to switch the genes OFF."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,289 @@
+{
+ "id": "cb12_bdiv",
+ "lesson": "Biodiversity, Conservation and Environmental Issues",
+ "title": "Biodiversity, Conservation and Environmental Issues",
+ "sub": "levels of biodiversity, loss and its causes, hotspots, conservation (in situ, ex situ), Biological Diversity Act, pollution, global warming, ozone depletion, deforestation",
+ "read_min": 20,
+ "paper_q": "",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Loss, conservation, laws, pollution, greenhouse effect, ozone",
+     "form": "",
+     "keys": [
+      "cb_biodiv"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Biodiversity, Conservation and Environmental Issues",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Biodiversity: genetic, species, ecosystem"
+      },
+      {
+       "h": "Current scenario and loss; the \"evil quartet\""
+      },
+      {
+       "h": "Hotspots of India"
+      },
+      {
+       "h": "Conservation: in situ (parks, sanctuaries, biosphere reserves, sacred groves) and ex situ (zoos, seed banks, cryopreservation)"
+      },
+      {
+       "h": "Biological Diversity Act 2002; IUCN Red Data Book"
+      },
+      {
+       "h": "Pollution: air, water (eutrophication, biomagnification), noise"
+      },
+      {
+       "h": "Greenhouse effect and global warming; ozone depletion"
+      },
+      {
+       "h": "Deforestation; Mission Harit Maharashtra"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "Species are being lost 100 to 1000 times faster than the natural rate.",
+      "**Evil quartet**: habitat loss, over-exploitation, alien species, co-extinction.",
+      "**In situ**: protect in the natural home; **ex situ**: outside it.",
+      "**Biomagnification**: a toxin (DDT) rises up the food chain.",
+      "**Eutrophication**: nutrient-rich water → algal bloom → less oxygen.",
+      "CO₂ is the main greenhouse gas; CFCs destroy ozone; ozone is measured in Dobson units."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Conservation",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Ways to conserve",
+     "head": [
+      "Type",
+      "Examples"
+     ],
+     "rows": [
+      [
+       "In situ",
+       "national parks, wildlife sanctuaries, biosphere reserves, sacred groves"
+      ],
+      [
+       "Ex situ",
+       "zoos, botanical gardens, seed banks, cryopreservation at −196 °C"
+      ]
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Key facts table",
+   "goal": "the facts the paper asks, side by side",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Key facts",
+     "head": [
+      "Topic",
+      "Fact",
+      "Remember it as"
+     ],
+     "rows": [
+      [
+       "Loss rate",
+       "100–1000 × natural",
+       ""
+      ],
+      [
+       "Act",
+       "Biological Diversity Act 2002",
+       ""
+      ],
+      [
+       "Ozone",
+       "Dobson unit",
+       "CFCs destroy"
+      ],
+      [
+       "DDT",
+       "biomagnification",
+       "thin eggshells"
+      ],
+      [
+       "Algal bloom",
+       "eutrophication",
+       ""
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "In situ or ex situ",
+       "seed bank",
+       "ex situ"
+      ],
+      [
+       "Pollution term",
+       "DDT in birds",
+       "biomagnification"
+      ],
+      [
+       "Year / unit / body",
+       "2002, Dobson, IUCN",
+       "learn them"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "Seed bank is?",
+       "ex situ conservation."
+      ],
+      [
+       "DDT rising in food chain?",
+       "biomagnification."
+      ],
+      [
+       "Unit of ozone thickness?",
+       "Dobson unit."
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "5 questions — answers in brackets",
+     "items": [
+      "Red Data Book by? [IUCN]",
+      "Main greenhouse gas? [CO₂]",
+      "Ozone destroyers? [CFCs]",
+      "Hotspots in India? [Western Ghats, Himalaya …]",
+      "Cryopreservation temperature? [−196 °C]"
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Last look",
+     "items": [
+      "Evil quartet.",
+      "In situ vs ex situ.",
+      "Biomagnification vs eutrophication.",
+      "CO₂ greenhouse; CFC ozone; Dobson."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Ex situ",
+       "\"outside\" — zoo, seed bank."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 9
+  },
+  {
+   "t": "trap",
+   "title": "Traps — where students lose marks",
+   "items": [
+    "Calling a national park ex situ.",
+    "Mixing biomagnification and eutrophication."
+   ]
+  }
+ ]
+}

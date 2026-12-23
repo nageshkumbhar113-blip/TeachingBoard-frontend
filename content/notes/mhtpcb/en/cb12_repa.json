@@ -1,0 +1,376 @@
+{
+ "id": "cb12_repa",
+ "lesson": "Reproduction in Lower and Higher Animals",
+ "title": "Reproduction in Lower and Higher Animals",
+ "sub": "asexual reproduction, human reproductive systems, gametogenesis, menstrual cycle, fertilization, embryo, pregnancy, birth control, infertility",
+ "read_min": 20,
+ "paper_q": "",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Gametogenesis, hormones of the cycle, fertilization, implantation, contraception, ART",
+     "form": "",
+     "keys": [
+      "cb_rep_an"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Reproduction in Lower and Higher Animals",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Asexual reproduction in animals (budding, gemmules, regeneration)"
+      },
+      {
+       "h": "Male reproductive system: testis, ducts, glands"
+      },
+      {
+       "h": "Female reproductive system: ovary, fallopian tube, uterus"
+      },
+      {
+       "h": "Spermatogenesis and oogenesis"
+      },
+      {
+       "h": "Menstrual cycle and its hormones"
+      },
+      {
+       "h": "Fertilization, cleavage, morula, blastocyst, implantation"
+      },
+      {
+       "h": "Pregnancy, placenta hormones, parturition, lactation"
+      },
+      {
+       "h": "Birth control, STDs, infertility and ART (IVF, ZIFT, GIFT)"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**Leydig cells** make testosterone; **Sertoli cells** nourish the developing sperms.",
+      "**Seminal vesicles** give an alkaline fluid with fructose — energy for sperms.",
+      "One primary spermatocyte → 4 sperms; one primary oocyte → 1 ovum + polar bodies.",
+      "**LH surge** → ovulation (about day 14); the empty follicle becomes the **corpus luteum** (progesterone).",
+      "Fertilization: ampullary region of the fallopian tube. Morula by the end of day 4; blastocyst about day 5; implantation about day 7.",
+      "**hCG** from the chorion keeps the corpus luteum active — the pregnancy test hormone.",
+      "**Oxytocin**: labour and milk ejection; **prolactin**: milk production; **colostrum**: first milk with antibodies."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Spermatogenesis and oogenesis",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Gametogenesis",
+     "head": [
+      "Step",
+      "Male",
+      "Female"
+     ],
+     "rows": [
+      [
+       "Mother cell",
+       "spermatogonium (2n)",
+       "oogonium (2n)"
+      ],
+      [
+       "After growth",
+       "primary spermatocyte (2n)",
+       "primary oocyte (2n)"
+      ],
+      [
+       "After meiosis I",
+       "2 secondary spermatocytes (n)",
+       "1 secondary oocyte + 1st polar body"
+      ],
+      [
+       "After meiosis II",
+       "4 spermatids → 4 sperms",
+       "1 ovum + 2nd polar body"
+      ],
+      [
+       "Hormone control",
+       "FSH, LH (ICSH), testosterone",
+       "FSH, LH, estrogen, progesterone"
+      ]
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "The menstrual cycle (28 days)",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Phases",
+     "head": [
+      "Phase",
+      "Days",
+      "What happens"
+     ],
+     "rows": [
+      [
+       "Menstrual",
+       "1–5",
+       "endometrium sheds (progesterone falls)"
+      ],
+      [
+       "Follicular (proliferative)",
+       "6–13",
+       "FSH grows the follicle; estrogen rebuilds the endometrium"
+      ],
+      [
+       "Ovulation",
+       "14",
+       "LH surge releases the ovum"
+      ],
+      [
+       "Luteal (secretory)",
+       "15–28",
+       "corpus luteum makes progesterone"
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Birth control and ART",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Birth control and ART",
+     "items": [
+      "Natural: periodic abstinence; barrier: condom, diaphragm; IUD: Copper-T; hormonal: pills; surgical: vasectomy (vas deferens), tubectomy (fallopian tube).",
+      "IVF: fertilization outside the body; ZIFT: the zygote is put into the fallopian tube.",
+      "Sperm banks keep semen by cryopreservation."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Key facts table",
+   "goal": "the facts the paper asks, side by side",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Key facts",
+     "head": [
+      "Topic",
+      "Fact",
+      "Remember it as"
+     ],
+     "rows": [
+      [
+       "Testosterone",
+       "Leydig cells",
+       "L for Leydig, L for libido"
+      ],
+      [
+       "Fructose",
+       "seminal vesicles",
+       "fuel for sperm"
+      ],
+      [
+       "Ovulation",
+       "LH surge, day 14",
+       "L for Let go"
+      ],
+      [
+       "Progesterone",
+       "corpus luteum",
+       "pro-gestation"
+      ],
+      [
+       "Pregnancy test",
+       "hCG",
+       "from the chorion"
+      ],
+      [
+       "Milk",
+       "prolactin makes, oxytocin ejects",
+       "P = produce, O = out"
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Which cell / gland makes what",
+       "Leydig, Sertoli, seminal vesicle",
+       "learn the pairs"
+      ],
+      [
+       "Hormone of a phase",
+       "ovulation, luteal phase",
+       "use the cycle table"
+      ],
+      [
+       "Counting gametes",
+       "from n primary spermatocytes",
+       "× 4 for sperms, × 1 for ova"
+      ]
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "100 primary spermatocytes give how many sperms?",
+       "400."
+      ],
+      [
+       "100 primary oocytes give how many ova?",
+       "100."
+      ],
+      [
+       "Which hormone causes ovulation?",
+       "LH."
+      ]
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "5 questions — answers in brackets",
+     "items": [
+      "Where are sperms stored and matured? [epididymis]",
+      "Hormone in pregnancy test? [hCG]",
+      "First milk? [colostrum]",
+      "Day of ovulation in a 28-day cycle? [14]",
+      "Surgical method for males? [vasectomy]"
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Last look",
+     "items": [
+      "Leydig → testosterone; Sertoli → nourish.",
+      "Spermatocyte → 4 sperms; oocyte → 1 ovum.",
+      "LH surge → ovulation → corpus luteum → progesterone.",
+      "Fertilization in ampulla; blastocyst day 5; implantation day 7."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Counting",
+       "sperms = 4 × primary spermatocytes; ova = primary oocytes."
+      ],
+      [
+       "Milk pair",
+       "prolactin makes, oxytocin ejects."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 11
+  },
+  {
+   "t": "trap",
+   "title": "Traps — where students lose marks",
+   "items": [
+    "Saying the uterus is the site of fertilization.",
+    "Swapping prolactin and oxytocin.",
+    "Thinking one oocyte gives four ova."
+   ]
+  }
+ ]
+}

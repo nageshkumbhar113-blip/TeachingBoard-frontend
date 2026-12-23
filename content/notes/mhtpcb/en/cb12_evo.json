@@ -1,0 +1,333 @@
+{
+ "id": "cb12_evo",
+ "lesson": "Origin and Evolution of Life",
+ "title": "Origin and Evolution of Life",
+ "sub": "origin of life, chemical evolution, theories of evolution, Hardy-Weinberg, evidences, speciation, human evolution",
+ "read_min": 20,
+ "paper_q": "",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Hardy-Weinberg calculations",
+     "form": "",
+     "keys": [
+      "cb_evo_hw"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Theories, evidences, mechanisms, speciation, human evolution",
+     "form": "",
+     "keys": [
+      "cb_evo_facts"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Origin and Evolution of Life",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Theories of origin of life: special creation, spontaneous generation, biogenesis"
+      },
+      {
+       "h": "Chemical evolution: Oparin–Haldane; Miller–Urey; coacervates"
+      },
+      {
+       "h": "Lamarckism, Darwinism, mutation theory (de Vries), modern synthetic theory"
+      },
+      {
+       "h": "Mechanisms: mutation, recombination, gene flow, genetic drift, natural selection"
+      },
+      {
+       "h": "Hardy-Weinberg principle"
+      },
+      {
+       "h": "Evidences: homologous, analogous, vestigial organs; fossils; embryology"
+      },
+      {
+       "h": "Adaptive radiation; isolation; speciation"
+      },
+      {
+       "h": "Human evolution"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember",
+     "items": [
+      "**Miller–Urey**: CH₄, NH₃, H₂ and water vapour + electric spark → amino acids.",
+      "**Homologous organs**: same origin, different function (divergent evolution).",
+      "**Analogous organs**: same function, different origin (convergent evolution).",
+      "**Genetic drift**: chance change of allele frequency in a small population (founder, bottleneck).",
+      "**Hardy-Weinberg**: p + q = 1 and p² + 2pq + q² = 1 when there is no evolution.",
+      "**Allopatric speciation**: by geographical isolation; sympatric: in the same area."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Hardy-Weinberg in four steps",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Hardy-Weinberg in four steps",
+     "items": [
+      "% showing the recessive trait = q².",
+      "q = √q²; p = 1 − q.",
+      "Homozygous dominant = p²; carriers = 2pq.",
+      "e.g. q² = 0.16 → q = 0.4, p = 0.6, carriers = 0.48."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Human evolution",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Fossil humans",
+     "head": [
+      "Name",
+      "Cranial capacity",
+      "Remember"
+     ],
+     "rows": [
+      [
+       "Australopithecus",
+       "450–600 cc",
+       "Africa"
+      ],
+      [
+       "Homo habilis",
+       "650–800 cc",
+       "handy man, stone tools"
+      ],
+      [
+       "Homo erectus",
+       "about 900 cc",
+       "Java and Peking"
+      ],
+      [
+       "Neanderthal man",
+       "about 1400 cc",
+       "used hides, buried the dead"
+      ],
+      [
+       "Homo sapiens",
+       "about 1450 cc",
+       "cave art"
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Key facts table",
+   "goal": "the facts the paper asks, side by side",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Key facts",
+     "head": [
+      "Topic",
+      "Fact",
+      "Remember it as"
+     ],
+     "rows": [
+      [
+       "Allele frequencies",
+       "p + q = 1",
+       ""
+      ],
+      [
+       "Genotypes",
+       "p² + 2pq + q² = 1",
+       "carriers = 2pq"
+      ],
+      [
+       "Homologous",
+       "same origin",
+       "divergent"
+      ],
+      [
+       "Analogous",
+       "same function",
+       "convergent"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Question types in the exam and the method",
+   "goal": "spot the question → use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Question type",
+      "How to spot it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Carrier frequency",
+       "q² given",
+       "q → p → 2pq"
+      ],
+      [
+       "Scientist ↔ theory",
+       "Lamarck, Darwin, de Vries",
+       "learn pairs"
+      ],
+      [
+       "Organ type",
+       "wings of bird / butterfly",
+       "analogous"
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "see every step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "16% show a recessive trait — carriers?",
+       "q = 0.4, p = 0.6, 2pq = 0.48."
+      ],
+      [
+       "Forelimbs of whale and bat?",
+       "homologous."
+      ],
+      [
+       "Mutation theory on Oenothera?",
+       "Hugo de Vries."
+      ]
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Solve yourself",
+   "goal": "cover the answers and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "5 questions — answers in brackets",
+     "items": [
+      "Gases in Miller's experiment? [CH₄, NH₃, H₂, H₂O]",
+      "Darwin's finches show? [adaptive radiation]",
+      "Peppered moth shows? [natural selection — industrial melanism]",
+      "Speciation by a mountain range? [allopatric]",
+      "Vermiform appendix is? [vestigial]"
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Revision — the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Last look",
+     "items": [
+      "p + q = 1; carriers 2pq.",
+      "Homologous = divergent; analogous = convergent.",
+      "Lamarck → acquired; Darwin → selection; de Vries → mutation.",
+      "Drift = chance in small populations."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "HW",
+       "start at q² → square root."
+      ],
+      [
+       "Organs",
+       "\"same origin\" → homologous."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 10
+  },
+  {
+   "t": "trap",
+   "title": "Traps — where students lose marks",
+   "items": [
+    "Using q² as q.",
+    "Calling bird and butterfly wings homologous."
+   ]
+  }
+ ]
+}
