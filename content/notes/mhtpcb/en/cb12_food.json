@@ -2,9 +2,9 @@
  "id": "cb12_food",
  "lesson": "Enhancement of Food Production",
  "title": "Enhancement of Food Production",
- "sub": "plant breeding, biofortification, tissue culture, SCP, animal husbandry, microbes in food, industry, sewage, energy, biocontrol, biofertilizers",
- "read_min": 20,
- "paper_q": "",
+ "sub": "plant breeding and the green revolution, hybridization steps, Indian hybrid crops, breeding for disease and pest resistance, mutation breeding, tissue culture and micropropagation, single cell protein, biofortification, animal husbandry (breeding, dairy, poultry, apiculture, fishery, sericulture, lac), microbes in food, industry, sewage, biogas, biocontrol and biofertilizers",
+ "read_min": 40,
+ "paper_q": "about 4–6 questions in the paper",
  "blocks": [
   {
    "t": "focus",
@@ -12,7 +12,7 @@
    "items": [
     {
      "stars": 3,
-     "topic": "Breeding, tissue culture, SCP, microbes and their products",
+     "topic": "Varieties and their resistance, tissue-culture conditions, SCP microbes, breeds, microbe ↔ product, sewage steps, biogas, biocontrol agents, biofertilizers",
      "form": "",
      "keys": [
       "cb_food"
@@ -32,28 +32,34 @@
      "root": "This lesson",
      "kids": [
       {
-       "h": "Plant breeding: methods and steps; mutation breeding"
+       "h": "11.1 Need to improve food production"
       },
       {
-       "h": "Biofortification"
+       "h": "11.2 Plant breeding: green revolution, Borlaug, Swaminathan; hybridization steps; Indian hybrid crops"
       },
       {
-       "h": "Plant tissue culture: totipotency, callus, micropropagation"
+       "h": "11.2 Breeding for disease resistance; mutation breeding; pest resistance"
       },
       {
-       "h": "Single cell protein (Spirulina)"
+       "h": "11.3 Tissue culture; micropropagation"
       },
       {
-       "h": "Animal husbandry: breeding, dairy, poultry, apiculture, fisheries"
+       "h": "11.4 Single cell protein  ·  11.5 Biofortification"
       },
       {
-       "h": "Microbes in food, industry (acids, antibiotics, enzymes, statins)"
+       "h": "11.6 Animal husbandry: breeding methods, MOET, dairy, poultry, apiculture, fishery, sericulture, lac culture"
       },
       {
-       "h": "Sewage treatment (primary, secondary — activated sludge)"
+       "h": "11.7 Microbes in food: fermented foods, dairy products"
       },
       {
-       "h": "Biogas; biocontrol agents; biofertilizers"
+       "h": "11.8 Microbes in industry: beverages, acids, vitamins, antibiotics, enzymes, gibberellin, statins"
+      },
+      {
+       "h": "11.9 Sewage treatment  ·  11.10 Biogas"
+      },
+      {
+       "h": "11.11 Biocontrol  ·  11.12 Biofertilizers"
       }
      ]
     }
@@ -70,13 +76,18 @@
      "t": "imp",
      "title": "Remember",
      "items": [
-      "**Plant breeding**: purposeful change of crop heredity for better varieties.",
-      "**Biofortification**: crops with more vitamins and minerals.",
-      "**Totipotency**: a single cell can grow into a whole plant.",
-      "**Callus**: an unorganized mass of cells in culture.",
-      "**SCP**: microbial biomass used as protein food (Spirulina).",
-      "**Activated sludge**: microbial flocs of the secondary treatment.",
-      "**Biogas** is mostly methane, made by methanogens."
+      "**Plant breeding**: purposeful improvement of the heredity of crops to make superior varieties.",
+      "**Green revolution**: record crop output from high-yielding varieties, fertilizers, pesticides, irrigation and machines (India since 1961).",
+      "**Germplasm collection**: all the diverse alleles of all genes of a crop, kept in situ or ex situ.",
+      "**Emasculation**: removing the stamens of the female parent before crossing.",
+      "**Explant**: the plant part used in tissue culture. **Totipotency**: a plant cell’s ability to grow into a whole plant (idea by **Haberlandt, 1902**).",
+      "**Callus**: an undifferentiated cell mass on solid medium.",
+      "**Single cell protein (SCP)**: edible protein from microbial cells or biomass.",
+      "**Biofortification**: breeding (or supplementing) crops for more vitamins, minerals, protein or oil.",
+      "**Breed**: animals related by descent and alike in most characters.",
+      "**Biocontrol**: control of pests and diseases by their natural enemies.",
+      "**Biofertilizers**: live microbes (mostly N₂-fixers) that enrich soil.",
+      "**BOD**: biochemical oxygen demand — oxygen needed by microbes to oxidise organic matter in water."
      ]
     }
    ],
@@ -84,46 +95,772 @@
   },
   {
    "t": "step",
-   "title": "Microbe → product",
+   "title": "11.1–11.2 Food and plant breeding",
    "goal": "understand, then use",
    "min": 3,
    "blocks": [
     {
-     "t": "table",
-     "title": "Useful microbes",
-     "head": [
-      "Microbe",
-      "Product / use"
-     ],
-     "rows": [
-      [
-       "Lactobacillus",
-       "curd (lactic acid)"
-      ],
-      [
-       "Aspergillus niger",
-       "citric acid"
-      ],
-      [
-       "Acetobacter aceti",
-       "acetic acid"
-      ],
-      [
-       "Monascus purpureus",
-       "statins"
-      ],
-      [
-       "Bacillus thuringiensis",
-       "Bt toxin, kills caterpillars"
-      ],
-      [
-       "Methanobacterium",
-       "biogas (methane)"
-      ]
+     "t": "points",
+     "title": "11.1–11.2 Food and plant breeding",
+     "items": [
+      "Food: organic, energy-rich, non-poisonous, edible, nourishing; animals depend on plants for it.",
+      "Famine and fast population growth demand more and better food → plant and animal breeding.",
+      "Plant breeding uses genetics, taxonomy, physiology, pathology, rDNA technology; aims at yield, quality, stress tolerance, disease and pest resistance.",
+      "Breeding dates back about **10 000 years** (domestication).",
+      "Methods: introduction, selection, hybridization, mutation breeding, polyploidy, molecular breeding, tissue culture, rDNA technology, SCP.",
+      "**Norman Borlaug** (Nobel 1970) — Father of the Green Revolution, semi-dwarf wheat. **M. S. Swaminathan** — Father of the Green Revolution in India; pioneer of mutation breeding; wheat **Sonora, NP 165, Sharbati**."
      ]
     }
    ],
    "n": 3
+  },
+  {
+   "t": "step",
+   "title": "11.2 Hybridization — kinds and steps",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "11.2 Hybridization — kinds and steps",
+     "items": [
+      "Chief method of crop improvement; combines good characters of two or more varieties; uses **hybrid vigour**.",
+      "Kinds: intravarietal; **intervarietal** (two varieties of a species); **interspecific** (two species of a genus); **intergeneric** (two genera of a family) — the last two are **wide / distant crosses**, rare in nature.",
+      "1 **Collection of variability** — germplasm, kept **in situ** (forests, reserves) or **ex situ** (botanical gardens, seed banks).",
+      "2 **Evaluation and selection of parents** — healthy, complementary; **selfed 3–4 generations** to make pure lines.",
+      "3 **Hybridization** — best variety = **female (recurrent) parent**; the other = **male (donor)**; emasculate, bag, tag, dust pollen → F₁ seed.",
+      "4 **Selection of superior recombinants** — F₁ better than both parents, selfed to homozygosity.",
+      "5 **Testing, release, commercialization** — trials for **at least 3 generations** in different agro-climatic zones, then release."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "11.2 Indian hybrid crops",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "11.2 Indian hybrid crops",
+     "items": []
+    },
+    {
+     "t": "table",
+     "title": "Crops",
+     "head": [
+      "Crop",
+      "Varieties / facts"
+     ],
+     "rows": [
+      [
+       "Wheat",
+       "semi-dwarf (Borlaug); **Sonalika, Kalyan Sona**"
+      ],
+      [
+       "Rice",
+       "semi-dwarf from **IR-8** (IRRI) and **Taichung Native-1** (Taiwan); later **Jaya, Padma, Ratna**"
+      ],
+      [
+       "Sugarcane",
+       "*Saccharum barberi* (north, hardy) × *S. officinarum* (south, thick stem, high sugar) → **Co-419, 421, 453** at **Coimbatore**"
+      ],
+      [
+       "Millets",
+       "maize **Ganga-3**, jowar **Co-12**, bajra **Niphad** — high yield, drought tolerant"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "11.2 Breeding for disease resistance",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "11.2 Breeding for disease resistance",
+     "items": [
+      "Disease-resistant varieties: wheat **Himgiri** (leaf and stripe rust, hill bunt); Brassica **Pusa Swarnim** (white rust); cauliflower **Pusa Shubhra** (black rot, curl blight black rot); chilli **Pusa Sadabahar** (chilli mosaic, TMV, leaf curl).",
+      "Method is the same as normal hybridization."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Pathogens and diseases",
+     "head": [
+      "Pathogen",
+      "Disease"
+     ],
+     "rows": [
+      [
+       "Fungi",
+       "brown rust of wheat, red rot of sugarcane, late blight of potato"
+      ],
+      [
+       "Bacteria",
+       "black rot of crucifers"
+      ],
+      [
+       "Viruses",
+       "tobacco mosaic"
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "11.2 Mutation breeding",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "11.2 Mutation breeding",
+     "items": [
+      "Mutation: a sudden heritable change; can be induced.",
+      "Physical mutagens: high temperature, high CO₂, **X-rays, UV**; seeds irradiated with **cobalt-60**.",
+      "Chemical mutagens: **nitrous acid, EMS** (ethyl methane sulphonate), **mustard gas, colchicine**.",
+      "Products: rice **Jagannath**; wheat **NP 836** (rust resistant); cotton **Indore-2** (bollworm resistant); cabbage **Regina-II** (bacterial rot resistant)."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "11.2 Breeding for pest resistance",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "11.2 Breeding for pest resistance",
+     "items": [
+      "**Hairy leaves**: cotton → jassids; wheat → cereal leaf beetle.",
+      "**Solid stem** in wheat → stem borers.",
+      "Maize with **high aspartic acid, low nitrogen and sugar** → stem borers.",
+      "**Nectar-less, smooth-leaved** cotton → bollworms."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Pest-resistant varieties",
+     "head": [
+      "Crop",
+      "Variety",
+      "Pest"
+     ],
+     "rows": [
+      [
+       "Brassica",
+       "Pusa Gaurav",
+       "aphids"
+      ],
+      [
+       "Flat bean",
+       "Pusa Sem 2, Pusa Sem 3",
+       "jassids, aphids, fruit borer"
+      ],
+      [
+       "Okra",
+       "Pusa Sawani, Pusa A-4",
+       "shoot and fruit borer"
+      ]
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "11.3 Tissue culture",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "11.3 Tissue culture",
+     "items": [
+      "Growing cells, tissues or organs **in vitro** on a nutrient medium under aseptic, controlled light, humidity and temperature.",
+      "Based on **totipotency** (Haberlandt, 1902).",
+      "Medium: minerals, carbohydrate, protein and fat sources, water, hormones, vitamins, **agar** (for callus). Most used: **MS (Murashige and Skoog)** medium.",
+      "Kinds by explant: cell, organ, embryo culture. By growth: **callus culture (solid)**, **suspension culture (liquid, shaken)**.",
+      "Sterilization: glassware in a hot-air oven; medium in an **autoclave at 15 lb/sq inch for 20 minutes**; explant with **20% ethyl alcohol and 0.1% HgCl₂**; inoculation in a **laminar air flow** cabinet with a UV tube on for 1 hour.",
+      "Conditions: **18–20 °C**, medium **pH 5–5.8**, aeration for suspensions.",
+      "Callus → roots (**rhizogenesis**) and shoots (**caulogenesis**) → plantlet. Cultures die in time → **subculturing**.",
+      "Final step: **hardening** — plantlets in polythene bags of sterile soil, low light, high humidity."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "11.3 Micropropagation and uses",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "11.3 Micropropagation and uses",
+     "items": [
+      "**Micropropagation (clonal propagation)** — via shoots; commercial for orchids, Chrysanthemum, Eucalyptus, banana, grapes, Citrus.",
+      "Advantages: fast mass multiplication in little space, all year; **genetically identical clones** keep the good genotype and sex; rare and endangered plants saved; somatic hybrids (cybrids) give new varieties fast.",
+      "Other uses: **disease-free plants**, **haploids**, secondary metabolites, protoplast culture, somaclonal variation, stress-resistant plants.",
+      "Maharashtra banana varieties from tissue culture: **Shrimati, Basrai, G-9**."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "11.4 Single cell protein",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "11.4 Single cell protein",
+     "items": [
+      "Need: by 2050 the world needs **1,250 million tonnes** of meat and dairy a year; meat is an inefficient way to turn feed into protein; protein malnutrition is common.",
+      "Importance realised in **World War I**.",
+      "Grown cheaply on wood shavings, sawdust, corn cobs, paraffin, n-alkanes, molasses, even wastes.",
+      "Advantages: fast growth; easy genetic change; **43–85% protein**; uses wastes (less pollution); rich in vitamins (B complex), minerals, fats.",
+      "Used as food supplement and fodder (calves, pigs, fish, poultry)."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "SCP microbes",
+     "head": [
+      "Group",
+      "Examples"
+     ],
+     "rows": [
+      [
+       "Fungi",
+       "*Aspergillus niger*, *Trichoderma viride*"
+      ],
+      [
+       "Yeast",
+       "*Saccharomyces cerevisiae*, *Candida utilis*"
+      ],
+      [
+       "Algae",
+       "***Spirulina***, *Chlorella pyrenoidosa*"
+      ],
+      [
+       "Bacteria",
+       "*Methylophilus methylotrophus*, *Bacillus megasterium*"
+      ]
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "11.5 Biofortification",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "11.5 Biofortification",
+     "items": [
+      "Goals: more **protein**, **oil**, **vitamins**, **micronutrients** — fights malnutrition; by breeding or rDNA technology.",
+      "Examples: maize with **twice the lysine and tryptophan**; wheat **Atlas 66** (high protein); **iron-fortified rice** (5 times iron); carrot and spinach with more vitamin A and minerals; **vitamin C-rich bitter gourd and tomato** by **IARI**."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "11.6 Animal breeding",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "11.6 Animal breeding",
+     "items": [
+      "India and China have **70%** of the world’s livestock but only **25%** of farm produce → scientific management needed."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Breeding methods",
+     "head": [
+      "Method",
+      "What",
+      "Note / example"
+     ],
+     "rows": [
+      [
+       "Inbreeding",
+       "closely related animals for **4–6 generations**",
+       "↑ homozygosity, pure lines, removes harmful recessives; but **lowers fertility and productivity** (inbreeding depression)"
+      ],
+      [
+       "Outbreeding",
+       "unrelated animals (no common ancestor for 4–6 generations)",
+       "includes the next three"
+      ],
+      [
+       "Out-crossing",
+       "within the breed, unrelated lines",
+       "removes inbreeding depression"
+      ],
+      [
+       "Cross-breeding",
+       "superior male of one breed × superior female of another",
+       "**Hisardale** sheep = Bikaneri ewe × Merino ram (Punjab)"
+      ],
+      [
+       "Interspecific hybridization",
+       "two related species",
+       "**mule** = horse × donkey"
+      ],
+      [
+       "Artificial insemination",
+       "semen from superior males, fresh or frozen",
+       "avoids mating and transport problems"
+      ],
+      [
+       "MOET",
+       "FSH-like hormone → **super-ovulation** (6–8 eggs per cycle); mating or AI; embryos (8–32 cells) moved to **surrogate mothers**",
+       "cattle, sheep, rabbits, buffaloes"
+      ]
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "11.6 Dairy and poultry",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "11.6 Dairy and poultry",
+     "items": [
+      "Dairy cattle — Indian: **Sahiwal, Sindhi, Gir**; exotic: **Jersey, Brown Swiss, Holstein**.",
+      "Indian buffalo breeds: **Jaffarabadi, Mehsana, Murrah, Nagpuri, Nili, Surati**.",
+      "Feed: silage of legumes, grasses, maize, jowar + oil cakes, minerals, vitamins; cleanliness; regular vet visits; by-products — dung manure, fuel cakes, **gobar gas**.",
+      "Poultry breeds — American: Plymouth Rock, New Hampshire, **Rhode Island Red**; Asiatic: Brahma, Cochin, Langshan; Mediterranean: **Leghorn**, Minorca; English: Australorp; Indian: Chittagong, **Aseel**, Brahma, **Kadaknath**.",
+      "**Leghorn = best layer (eggs)**; Plymouth Rock, Rhode Island Red, Aseel, Brahma, Kadaknath = **broilers (meat)**.",
+      "Poultry diseases — viral: **Ranikhet**, bronchitis, **bird flu**; bacterial: pullorum, cholera, typhoid, TB, CRD; fungal: aspergillosis, favus, thrush; parasitic: lice, worms; protozoan: **coccidiosis**."
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "11.6 Apiculture",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "11.6 Apiculture",
+     "items": [
+      "Bee keeping gives honey, **wax**, pollen, **bee venom**, **propolis (bee glue)**, **royal jelly**, and pollination.",
+      "Indian bees: ***Apis dorsata*** (rock / wild bee), ***A. florea*** (little bee), ***A. mellifera*** (European), ***A. indica*** (Indian). Domesticated: **A. mellifera and A. indica**.",
+      "Equipment: hive boxes with comb foundation, veil, smoker, bee brush, gloves, uncapping knife, swarm net, **queen excluder**, hive tool.",
+      "Hives in sunflower, mustard, safflower, chilli, cabbage, cucumber, legumes, apple, mango, citrus raise both honey and crop yield."
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "11.6 Fishery",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "11.6 Fishery",
+     "items": [
+      "Fish **farming** is possible only in fresh water; monoculture or polyculture.",
+      "Preservation: chilling, freezing, freeze-drying, sun or smoke drying, salting, canning.",
+      "By-products: fish oil, fish meal, fertilizer, **fish guano**, fish glue, **isinglass**."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Three kinds",
+     "head": [
+      "Kind",
+      "Where",
+      "Common fish"
+     ],
+     "rows": [
+      [
+       "Inland",
+       "ponds, lakes, dams, rivers (40–50 lakh acres)",
+       "**Labeo rohita** (rohu), **Catla**, **Cirrhina mrigala**, other carps"
+      ],
+      [
+       "Marine",
+       "sea (coast ≈ **7500 km**)",
+       "**Harpadon** (Bombay duck), Sardinella (sardine), Rastrelliger (mackerel), **Stromateus** (pomfret)"
+      ],
+      [
+       "Estuarine",
+       "where river meets sea",
+       "e.g. **Sunderbans**"
+      ]
+     ]
+    }
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "11.6 Sericulture and lac culture",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "11.6 Sericulture and lac culture",
+     "items": [
+      "**Sericulture**: rearing silkworms for silk; low investment; suitable even for the elderly and disabled.",
+      "Best silk = **mulberry silk** from ***Bombyx mori***; **Tussar** and **Eri** silks are inferior. Quality depends on mulberry leaves.",
+      "Silkworms suffer from protozoan, viral, fungal diseases and predators (ants, crows).",
+      "**Lac culture**: lac insect ***Tachardia lacca*** (book: *Trachardia*); resin from **dermal glands of the female**; on ber, peepal, palas, kusum, babool.",
+      "Lac = resin + sugar, water, minerals; purified lac = **shellac**. **India produces 85%** of world lac; used in bangles, toys, woodwork, inks, mirrors."
+     ]
+    }
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "11.7 Microbes in food",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "11.7 Microbes in food",
+     "items": [
+      "Biotechnology phases: **traditional** (up to 1970, fermentation) and **modern** (after 1970).",
+      "LAB turn lactose into **lactic acid**, which coagulates and partly digests **casein**; LAB also check disease microbes.",
+      "Buttermilk = acid liquid left after churning butter from curd.",
+      "Mushrooms and truffles (higher fungi): protein, vitamins, minerals; sugar- and fat-free, low calorie."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Food microbes",
+     "head": [
+      "Product",
+      "Microbe"
+     ],
+     "rows": [
+      [
+       "Dosa, idli, dhokla",
+       "**Leuconostoc** and **Streptococcus** (CO₂ puffs the dough)"
+      ],
+      [
+       "Curd",
+       "**Lactobacillus acidophilus** (lactic acid bacteria, LAB)"
+      ],
+      [
+       "Yoghurt",
+       "**Streptococcus thermophilus + Lactobacillus bulgaricus**"
+      ],
+      [
+       "Roquefort / Camembert cheese",
+       "**Penicillium roquefortii / P. camembertii**"
+      ],
+      [
+       "Swiss cheese holes",
+       "CO₂ from **Propionibacterium shermanii**"
+      ]
+     ]
+    }
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "11.8 Microbes in industry — beverages and acids",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "11.8 Microbes in industry — beverages and acids",
+     "items": [
+      "Products are **secondary metabolites** made in the **idiophase**, not needed for the microbe’s growth; grown in large **fermenters**.",
+      "Brewer’s yeast ***Saccharomyces cerevisiae* var. *ellipsoidis*** ferments malted cereals and fruit juices to ethanol; **tubular tower fermenter** for large scale.",
+      "**Wine and beer — not distilled**; **whisky, brandy, rum — distilled**. Toddy from palm and coconut sap; Goa’s **fenny** from cashew fruit pedicels. Known since Vedic times.",
+      "Acids: **citric acid** — *Aspergillus niger* (confectionery); **gluconic acid** — *A. niger* (calcium medicines); **fumaric acid** — ***Rhizopus arrhizus*** (resins); **acetic acid (vinegar)** — ***Acetobacter aceti***."
+     ]
+    }
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "11.8 Vitamins, antibiotics, enzymes",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "11.8 Vitamins, antibiotics, enzymes",
+     "items": [
+      "Humans make no vitamin except **D**; microbes make many (thiamine, riboflavin, B₁₂, C, β-carotene, ergosterol).",
+      "Antibiotics (from bacteria, fungi, few algae) treat plague, whooping cough, diphtheria, leprosy.",
+      "Enzyme uses: textiles, paper pulping and bleaching, bread and drinks, carotenoid and olive-oil extraction, **lipases in detergents**.",
+      "**Streptokinase** (from *Streptococcus*): “**clot buster**” for heart-attack clots.",
+      "**Statins** from yeast ***Monascus purpureus***: lower blood cholesterol by competitively inhibiting the enzyme that makes it.",
+      "Gibberellins (first isolated by Yabuta and Sumiki, 1938, from *Gibberella fujikuroi*-infected rice): about 15 kinds used — parthenocarpy, dormancy breaking, LDP flowering, bigger grapes."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Microbe ↔ product (book tables)",
+     "head": [
+      "Product",
+      "Microbe"
+     ],
+     "rows": [
+      [
+       "Vitamin B₂",
+       "*Neurospora gossypii*"
+      ],
+      [
+       "Vitamin B₁₂",
+       "*Pseudomonas denitrificans*"
+      ],
+      [
+       "Vitamin C",
+       "*Aspergillus niger*"
+      ],
+      [
+       "Chloromycetin",
+       "*Streptomyces venezuelae*"
+      ],
+      [
+       "Erythromycin",
+       "*Streptomyces erythreus*"
+      ],
+      [
+       "Penicillin",
+       "*Penicillium chrysogenum*"
+      ],
+      [
+       "Streptomycin",
+       "*Streptomyces griseus*"
+      ],
+      [
+       "Griseofulvin",
+       "*Penicillium griseofulvum*"
+      ],
+      [
+       "Bacitracin",
+       "*Bacillus licheniformis*"
+      ],
+      [
+       "Invertase",
+       "*Saccharomyces cerevisiae*"
+      ],
+      [
+       "Pectinase",
+       "*Sclerotinia libertina*, *Aspergillus niger*"
+      ],
+      [
+       "Lipase",
+       "*Candida lipolytica*"
+      ],
+      [
+       "Cellulase",
+       "*Trichoderma konigii*"
+      ]
+     ]
+    }
+   ],
+   "n": 20
+  },
+  {
+   "t": "step",
+   "title": "11.9 Sewage treatment",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — stages of sewage treatment",
+     "frames": [
+      "<svg viewBox=\"0 0 380 200\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"5\" y=\"10\" width=\"110\" height=\"30\" fill=\"#f3e2c7\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"60\" y=\"29\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">Preliminary</text><rect x=\"135\" y=\"10\" width=\"110\" height=\"30\" fill=\"#fff3a8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"190\" y=\"29\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">Primary</text><rect x=\"265\" y=\"10\" width=\"110\" height=\"30\" fill=\"#c8f0c0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"320\" y=\"29\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">Secondary</text>\n<text x=\"60\" y=\"58\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">screens + grit</text><text x=\"60\" y=\"71\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">chambers</text><text x=\"190\" y=\"58\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">sedimentation:</text><text x=\"190\" y=\"71\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">primary sludge</text><text x=\"320\" y=\"58\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">aeration: flocs</text><text x=\"320\" y=\"71\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">of aerobes, BOD ↓</text>\n<line x1=\"115\" y1=\"25\" x2=\"135\" y2=\"25\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"245\" y1=\"25\" x2=\"265\" y2=\"25\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"320\" y1=\"80\" x2=\"320\" y2=\"110\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/>\n<rect x=\"200\" y=\"112\" width=\"175\" height=\"30\" fill=\"#b7e3ff\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"287.5\" y=\"131\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">Settling: activated sludge</text><line x1=\"200\" y1=\"127\" x2=\"160\" y2=\"127\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><rect x=\"5\" y=\"112\" width=\"155\" height=\"30\" fill=\"#ffd9a8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"82.5\" y=\"131\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">Anaerobic digester</text>\n<text x=\"82\" y=\"160\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">CH₄, H₂S, CO₂ (biogas)</text><text x=\"287\" y=\"160\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">part returned to aeration;</text><text x=\"287\" y=\"173\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">effluent chlorinated → river</text><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs></svg>"
+     ]
+    },
+    {
+     "t": "points",
+     "title": "11.9 Sewage treatment",
+     "items": [
+      "Sewage ≈ **99.5–99.9% water**, 0.1–0.5% matter; carries coliforms, pathogens of dysentery, cholera, typhoid, polio, hepatitis.",
+      "**Preliminary**: **screening** (floating solids) + **grit chambers** (pebbles, brick ballast — coarse particles settle).",
+      "**Primary (physical)**: sedimentation tank — **50–70%** solids settle as **primary sludge**; coliforms fall by 30–40%.",
+      "**Secondary (biological)**: aeration tanks, constant agitation, air pumped in → aerobic bacteria form **flocs** (bacteria + slime + fungal hyphae) → **BOD falls** greatly.",
+      "**Tertiary** (book’s 4th step): settling tank → **activated sludge**; a part goes back to aeration, most to **anaerobic sludge digesters** → **CH₄, H₂S, CO₂**; effluent **chlorinated** and released into rivers."
+     ]
+    }
+   ],
+   "n": 21
+  },
+  {
+   "t": "step",
+   "title": "11.10 Biogas",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "11.10 Biogas",
+     "items": [
+      "Biogas = **CH₄ 50–60%**, **CO₂ 30–40%**, **H₂S 0–3%**, traces of CO, N₂, H₂; inflammable, renewable.",
+      "Raw material: mostly **cattle dung** (rich in cellulose), plus farm, kitchen, municipal and forest wastes. Plant models: **KVIC** and **IARI**.",
+      "Plant: digester (partly buried) + floating gas holder; dung + water (**1 : 1**) slurry fed through the charge pit.",
+      "Three stages: **hydrolysis** (Clostridium, Pseudomonas — sugars, amino acids, fatty acids) → **acidogenesis** (formic, acetic acid, H₂, CO₂) → **methanogenesis** (**Methanobacterium, Methanococcus** → CH₄).",
+      "Benefits: cheap, safe, storable; blue smokeless flame; better sanitation; no pollution; leftover sludge = **manure**."
+     ]
+    }
+   ],
+   "n": 22
+  },
+  {
+   "t": "step",
+   "title": "11.11 Biocontrol",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "11.11 Biocontrol",
+     "items": [
+      "**Bt**: dried spores sprayed on Brassicas and fruit trees; eaten by larvae; the **Cry protein** toxin kills them in the gut.",
+      "***Trichoderma***: free-living rhizosphere fungi; **viridin, gliotoxin, gliovirin** stop soil-borne root-rot fungi.",
+      "Microbes kill, infect or out-compete pests — less use of toxic chemicals.",
+      "**Mycoherbicides**: *Phytophthora palmivora* → milk weed in orchards; *Alternaria crassa* → **water hyacinth**; *Fusarium* → many weeds. Bacteria: Pseudomonas, Xanthomonas, Agrobacterium.",
+      "Insects against weeds: **Tyria moth** → *Senecio jacobaeae*; ***Cactoblastis cactorum*** → cacti."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Microbial pesticides (book table)",
+     "head": [
+      "Agent",
+      "Target pests"
+     ],
+     "rows": [
+      [
+       "Bacteria: ***Bacillus thuringiensis* (Bt)**, B. popilliae, B. lentimorbus",
+       "caterpillars, cabbage worm, adult beetles"
+      ],
+      [
+       "Fungi: ***Beauveria bassiana***, *Entomophthora*, *Zoophthora*",
+       "aphids, mealy bugs, mites, white flies"
+      ],
+      [
+       "Protozoan: ***Nosema locustae***",
+       "grasshoppers, caterpillars, crickets"
+      ],
+      [
+       "Viruses: **NPV** (nucleopolyhedrovirus), **GV** (granulovirus)",
+       "caterpillars, gypsy moth, ants, wasps, beetles"
+      ]
+     ]
+    }
+   ],
+   "n": 23
+  },
+  {
+   "t": "step",
+   "title": "11.12 Biofertilizers — kinds",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "11.12 Biofertilizers — kinds",
+     "items": [
+      "Chemical NPK overuse pollutes soil, air and ground water and makes soil acidic; organic manures (FYM, compost, green manure) and **biofertilizers** are eco-friendly and cheap.",
+      "**N₂-fixing**: symbiotic — **Rhizobium, Anabaena, Frankia**; free-living — **Azotobacter, Nostoc, Clostridium, Beijerinckia, Klebsiella**.",
+      "**Phosphate-solubilizing**: *Pseudomonas striata*, *Bacillus polymyxa*, Agrobacterium, Micrococcus, Aspergillus.",
+      "**Compost-making**: bacteria, fungi, actinobacteria, protozoa, rotifers → humus.",
+      "**Cyanobacteria**: Anabaena, Nostoc, Plectonema, Oscillatoria; Anabaena with **Azolla** and **Cycas**."
+     ]
+    }
+   ],
+   "n": 24
+  },
+  {
+   "t": "step",
+   "title": "11.12 Mycorrhiza and key biofertilizer microbes",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "11.12 Mycorrhiza and key biofertilizer microbes",
+     "items": [
+      "**Mycorrhiza** (found by **Frank, 1885**): fungus + roots. **Ectomycorrhiza** — mantle outside the root + **Hartig net** in the cortex. **Endomycorrhiza (VAM / AM)** — **arbuscules** inside cells, **vesicles** between cells; good in dry lands.",
+      "Mycorrhiza benefits: absorbs P, Zn, Cu, Ca, N, Mn, Fe; more water uptake; hormones; antibiotics protect the host. Now 8 kinds are recognised.",
+      "Biofertilizer benefits: cheap, pollution-free, raise soil fertility and texture, water holding; BGA secrete growth substances."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Microbes",
+     "head": [
+      "Microbe",
+      "Facts"
+     ],
+     "rows": [
+      [
+       "Rhizobium",
+       "rod, motile, aerobic, **Gram-negative**, non-spore-forming; **nod** and **nif** genes; nodules on legumes; *R. leguminosarum* (pea), *R. phaseoli* (beans); healthy nodules are pink"
+      ],
+      [
+       "Azotobacter",
+       "free-living, aerobic, non-photosynthetic, no nodules; for non-legumes — rice, cotton, vegetables; also gives antibiotics"
+      ],
+      [
+       "Azospirillum",
+       "free-living, aerobic; roots of corn, wheat, jowar; fixes **20–40 kg N/ha**"
+      ],
+      [
+       "Anabaena",
+       "filamentous cyanobacterium; **heterocysts** fix N₂; in coralloid roots of **Cycas** and *Anthoceros*"
+      ],
+      [
+       "Azolla",
+       "floating **water fern**; *Anabaena* in the dorsal leaf lobe; biofertilizer for **rice fields**"
+      ]
+     ]
+    }
+   ],
+   "n": 25
   },
   {
    "t": "step",
@@ -135,40 +872,60 @@
      "t": "table",
      "title": "Key facts",
      "head": [
-      "Topic",
+      "Item",
       "Fact",
       "Remember it as"
      ],
      "rows": [
       [
-       "Tissue culture basis",
-       "totipotency",
-       ""
+       "Autoclave",
+       "15 lb/sq inch, 20 min",
+       "sterilize medium"
       ],
       [
-       "SCP",
-       "Spirulina",
-       ""
+       "Explant sterilant",
+       "20% ethyl alcohol + 0.1% HgCl₂",
+       "—"
       ],
       [
-       "Bees / silk / fish",
-       "apiculture / sericulture / pisciculture",
-       ""
+       "Culture conditions",
+       "18–20 °C, pH 5–5.8",
+       "MS medium"
+      ],
+      [
+       "SCP protein",
+       "43–85%",
+       "w/w"
       ],
       [
        "Biogas",
-       "methane",
+       "CH₄ 50–60%, CO₂ 30–40%, H₂S 0–3%",
        "methanogens"
       ],
       [
        "Sewage",
-       "secondary = biological",
-       "activated sludge"
+       "99.5–99.9% water",
+       "primary removes 50–70% solids"
+      ],
+      [
+       "Azospirillum",
+       "20–40 kg N/ha",
+       "cereals"
+      ],
+      [
+       "MOET",
+       "6–8 eggs per cycle; embryos at 8–32 cells",
+       "surrogate cows"
+      ],
+      [
+       "Inbreeding",
+       "4–6 generations",
+       "↑ homozygosity"
       ]
      ]
     }
    ],
-   "n": 4
+   "n": 26
   },
   {
    "t": "step",
@@ -186,24 +943,34 @@
      ],
      "rows": [
       [
-       "Microbe → product",
-       "citric acid",
-       "Aspergillus niger"
+       "Variety ↔ resistance",
+       "Himgiri, Pusa Gaurav, NP 836",
+       "breeding tables"
       ],
       [
-       "Name the method",
-       "whole plant from a cell",
-       "totipotency, tissue culture"
+       "Microbe ↔ product",
+       "citric acid, statins, Swiss cheese",
+       "industry tables"
       ],
       [
-       "NOT a biofertilizer of a group",
-       "cyanobacteria",
-       "Rhizobium is not"
+       "Breed ↔ use",
+       "Leghorn, Murrah, Hisardale",
+       "animal steps"
+      ],
+      [
+       "Process order",
+       "hybridization, tissue culture, sewage, biogas stages",
+       "step lists"
+      ],
+      [
+       "Biocontrol / biofertilizer",
+       "Bt, Trichoderma, Azolla",
+       "last steps"
       ]
      ]
     }
    ],
-   "n": 5
+   "n": 27
   },
   {
    "t": "step",
@@ -220,21 +987,41 @@
      ],
      "rows": [
       [
-       "Microbe used as SCP?",
-       "Spirulina."
+       "A cow under MOET gives 7 eggs a cycle for 4 cycles; 75% of embryos succeed. Calves expected?",
+       "7 × 4 = 28 embryos × 0.75 = **21 calves**."
       ],
       [
-       "Spores used to kill butterfly larvae?",
-       "Bacillus thuringiensis."
+       "Biogas of 100 L has about how much methane at most?",
+       "50–60% → **50–60 L**."
       ],
       [
-       "Rearing honey bees?",
-       "apiculture."
+       "Primary treatment of sewage with 200 kg solids — how much settles?",
+       "50–70% → **100–140 kg**."
+      ],
+      [
+       "Which hybrid sheep is from Bikaneri ewe × Merino ram?",
+       "**Hisardale**."
+      ],
+      [
+       "A farmer wants a quick, cheap N-source for paddy fields. Suggest one.",
+       "**Azolla** (with Anabaena) or blue-green algae."
+      ],
+      [
+       "Which method keeps the exact genotype of a superior banana?",
+       "**Micropropagation (tissue culture clones)**."
+      ],
+      [
+       "Which microbe makes holes in Swiss cheese?",
+       "***Propionibacterium shermanii*** (CO₂)."
+      ],
+      [
+       "Wheat variety resistant to leaf and stripe rust?",
+       "**Himgiri**."
       ]
      ]
     }
    ],
-   "n": 6
+   "n": 28
   },
   {
    "t": "step",
@@ -244,17 +1031,25 @@
    "blocks": [
     {
      "t": "points",
-     "title": "5 questions — answers in brackets",
+     "title": "13 questions — answers in brackets",
      "items": [
-      "Breeding crops for more nutrients? [biofortification]",
-      "Mass of undifferentiated cells? [callus]",
-      "Statins come from? [Monascus purpureus]",
-      "Main gas of biogas? [methane]",
-      "Curd-making bacterium? [Lactobacillus]"
+      "Father of the Green Revolution in India? [M. S. Swaminathan]",
+      "Rice parents of semi-dwarf Indian rice? [IR-8 and Taichung Native-1]",
+      "Sugarcane institute? [Coimbatore]",
+      "Most used tissue-culture medium? [MS — Murashige and Skoog]",
+      "Totipotency idea? [Haberlandt, 1902]",
+      "Alga used as SCP? [Spirulina]",
+      "Best egg-layer breed? [Leghorn]",
+      "Domesticated honey bees? [Apis mellifera, Apis indica]",
+      "Best silk? [mulberry silk, Bombyx mori]",
+      "Microbe for vinegar? [Acetobacter aceti]",
+      "Statin source? [Monascus purpureus]",
+      "Toxin of Bt? [Cry protein]",
+      "Fern used in rice fields? [Azolla]"
      ]
     }
    ],
-   "n": 7
+   "n": 29
   },
   {
    "t": "step",
@@ -266,14 +1061,17 @@
      "t": "imp",
      "title": "Last look",
      "items": [
-      "Totipotency → tissue culture.",
-      "Spirulina SCP.",
-      "Aspergillus citric, Acetobacter acetic, Monascus statins.",
-      "Bt spores kill caterpillars."
+      "Borlaug, Swaminathan; hybridization 5 steps; wide crosses.",
+      "Sonalika, Kalyan Sona; IR-8, Jaya, Padma; Co-419; Ganga-3, Co-12, Niphad.",
+      "Himgiri, Pusa Swarnim, Pusa Shubhra, Pusa Sadabahar; Jagannath, NP 836, Indore-2, Regina-II; Pusa Gaurav, Pusa Sem, Pusa Sawani.",
+      "Tissue culture: MS, autoclave 15 lb 20 min, 18–20 °C, pH 5–5.8; callus vs suspension; hardening.",
+      "SCP microbes; biofortification examples (Atlas 66, IARI).",
+      "Inbreeding vs outbreeding; MOET; breeds of cattle, buffalo, poultry; bees; fish; silk; lac.",
+      "Food and industrial microbes tables; sewage 4 steps; biogas 3 stages; Bt, Trichoderma; biofertilizers and mycorrhiza."
      ]
     }
    ],
-   "n": 8
+   "n": 30
   },
   {
    "t": "step",
@@ -285,21 +1083,37 @@
      "t": "trick",
      "items": [
       [
-       "-culture words",
-       "api bees, seri silk, pisci fish."
+       "Distilled or not",
+       "Wine and Beer = not distilled (“W-B without boiling”); whisky, brandy, rum = distilled."
+      ],
+      [
+       "Cheese moulds",
+       "Roquefort → P. roquefortii; Camembert → P. camembertii (name matches name)."
+      ],
+      [
+       "Biogas order",
+       "Hydrolysis → Acids → Methane (“H-A-M”)."
+      ],
+      [
+       "Parents in crossing",
+       "Female = recurrent (keeps most genes); Male = donor (gives one trait)."
       ]
      ]
     }
    ],
    "quick": 1,
-   "n": 9
+   "n": 31
   },
   {
    "t": "trap",
    "title": "Traps — where students lose marks",
    "items": [
-    "Calling Rhizobium a cyanobacterium.",
-    "Mixing apiculture and sericulture."
+    "Saying wine is a distilled drink.",
+    "Calling Azotobacter symbiotic — it is free-living.",
+    "Thinking inbreeding raises fertility — it usually lowers it.",
+    "Mixing Pusa Gaurav (aphid-resistant Brassica) with Pusa Swarnim (white-rust-resistant Brassica).",
+    "Saying fish farming is done in the sea — farming is possible only in fresh water (book).",
+    "Giving the anaerobic digester the job of BOD reduction — aeration tanks reduce BOD."
    ]
   }
  ]
