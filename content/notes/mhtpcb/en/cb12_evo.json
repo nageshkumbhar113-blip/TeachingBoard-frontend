@@ -2,9 +2,9 @@
  "id": "cb12_evo",
  "lesson": "Origin and Evolution of Life",
  "title": "Origin and Evolution of Life",
- "sub": "origin of life, chemical evolution, theories of evolution, Hardy-Weinberg, evidences, speciation, human evolution",
- "read_min": 20,
- "paper_q": "",
+ "sub": "theories of the origin of life, chemical evolution and the Miller–Urey experiment, RNA world, Lamarck, Weismann, Darwin, de Vries, modern synthetic theory, chromosomal aberrations, isolation, natural selection types, genetic drift, Hardy–Weinberg, adaptive radiation, evidences, speciation, geological time scale, human evolution",
+ "read_min": 40,
+ "paper_q": "about 4–6 questions in the paper",
  "blocks": [
   {
    "t": "focus",
@@ -12,15 +12,15 @@
    "items": [
     {
      "stars": 3,
-     "topic": "Hardy-Weinberg calculations",
+     "topic": "Hardy–Weinberg numericals (p, q, p², 2pq, q²)",
      "form": "",
      "keys": [
       "cb_evo_hw"
      ]
     },
     {
-     "stars": 3,
-     "topic": "Theories, evidences, mechanisms, speciation, human evolution",
+     "stars": 2,
+     "topic": "Theories and scientists, selection types, isolation, evidences, human ancestors",
      "form": "",
      "keys": [
       "cb_evo_facts"
@@ -40,28 +40,43 @@
      "root": "This lesson",
      "kids": [
       {
-       "h": "Theories of origin of life: special creation, spontaneous generation, biogenesis"
+       "h": "5.1 Origin of life: special creation, panspermia, spontaneous generation, biogenesis"
       },
       {
-       "h": "Chemical evolution: Oparin–Haldane; Miller–Urey; coacervates"
+       "h": "5.2 Chemical evolution (Oparin–Haldane); Urey–Miller experiment; RNA world"
       },
       {
-       "h": "Lamarckism, Darwinism, mutation theory (de Vries), modern synthetic theory"
+       "h": "5.3 Organic evolution; Lamarck and Weismann"
       },
       {
-       "h": "Mechanisms: mutation, recombination, gene flow, genetic drift, natural selection"
+       "h": "5.4 Darwinism: influences, five postulates, evidences, objections"
       },
       {
-       "h": "Hardy-Weinberg principle"
+       "h": "5.5 Mutation theory (Hugo de Vries)"
       },
       {
-       "h": "Evidences: homologous, analogous, vestigial organs; fossils; embryology"
+       "h": "5.6 Modern synthetic theory: variation, aberrations, natural selection, isolation"
       },
       {
-       "h": "Adaptive radiation; isolation; speciation"
+       "h": "5.7 Mechanism: gene flow, genetic drift, founder and bottleneck effects, three kinds of selection"
       },
       {
-       "h": "Human evolution"
+       "h": "5.8 Hardy–Weinberg principle"
+      },
+      {
+       "h": "5.9 Adaptive radiation"
+      },
+      {
+       "h": "5.10 Evidences: palaeontology, morphology, molecular"
+      },
+      {
+       "h": "5.11 Speciation"
+      },
+      {
+       "h": "5.12 Geological time scale"
+      },
+      {
+       "h": "5.13 Human evolution"
       }
      ]
     }
@@ -78,12 +93,17 @@
      "t": "imp",
      "title": "Remember",
      "items": [
-      "**Miller–Urey**: CH₄, NH₃, H₂ and water vapour + electric spark → amino acids.",
-      "**Homologous organs**: same origin, different function (divergent evolution).",
-      "**Analogous organs**: same function, different origin (convergent evolution).",
-      "**Genetic drift**: chance change of allele frequency in a small population (founder, bottleneck).",
-      "**Hardy-Weinberg**: p + q = 1 and p² + 2pq + q² = 1 when there is no evolution.",
-      "**Allopatric speciation**: by geographical isolation; sympatric: in the same area."
+      "**Abiogenesis**: life from non-living matter (spontaneous generation). **Biogenesis**: life only from pre-existing life.",
+      "**Chemical evolution**: life arose from chemicals reacting over a long time (self-assembly theory).",
+      "**Protobionts / procells**: prebiotic chemical aggregates with some properties of life — coacervates, microspheres.",
+      "**Ribozyme**: an RNA that acts as a catalyst (Altman and Cech).",
+      "**Organic evolution**: slow, gradual, continuous, irreversible change of simple forms into complex ones. Darwin: **descent with modification**.",
+      "**Natural selection**: nature preserves useful variations. **Survival of the fittest** — Herbert Spencer.",
+      "**Mutation**: a sudden, permanent, heritable change. **Saltation**: a single large-step mutation.",
+      "**Gene pool**: all genes of a Mendelian (interbreeding) population. **Gene frequency**: share of one allele among all alleles at a locus.",
+      "**Genetic drift (Sewall Wright effect)**: chance change in allele frequency, strongest in small populations.",
+      "**Adaptive radiation**: one ancestral species spreading into many forms suited to different habitats.",
+      "**Species**: organisms that interbreed in nature and give fertile offspring. **Speciation**: forming a new species."
      ]
     }
    ],
@@ -91,18 +111,51 @@
   },
   {
    "t": "step",
-   "title": "Hardy-Weinberg in four steps",
+   "title": "5.1 Theories of the origin of life",
    "goal": "understand, then use",
    "min": 3,
    "blocks": [
     {
      "t": "points",
-     "title": "Hardy-Weinberg in four steps",
+     "title": "5.1 Theories of the origin of life",
      "items": [
-      "% showing the recessive trait = q².",
-      "q = √q²; p = 1 − q.",
-      "Homozygous dominant = p²; carriers = 2pq.",
-      "e.g. q² = 0.16 → q = 0.4, p = 0.6, carriers = 0.48."
+      "Life shows responsiveness, growth, metabolism, energy change and reproduction."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Theories",
+     "head": [
+      "Theory",
+      "Idea",
+      "Status"
+     ],
+     "rows": [
+      [
+       "Special creation",
+       "a supernatural power created all life",
+       "oldest; religious, no proof"
+      ],
+      [
+       "Cosmozoic / panspermia",
+       "life came from other planets as spores (cosmozoa); NASA reported bacteria-like fossils in a Martian rock found in Antarctica",
+       "cannot explain life on other planets — not accepted"
+      ],
+      [
+       "Spontaneous generation (abiogenesis)",
+       "life from non-living matter",
+       "disproved by **Louis Pasteur**"
+      ],
+      [
+       "Biogenesis",
+       "life only from pre-existing life by reproduction",
+       "explains continuity, not the first life"
+      ],
+      [
+       "Chemical evolution",
+       "life from chemicals over a long time",
+       "accepted; Oparin–Haldane"
+      ]
      ]
     }
    ],
@@ -110,48 +163,834 @@
   },
   {
    "t": "step",
-   "title": "Human evolution",
+   "title": "5.2 Chemical evolution — the steps",
    "goal": "understand, then use",
    "min": 3,
    "blocks": [
     {
-     "t": "table",
-     "title": "Fossil humans",
-     "head": [
-      "Name",
-      "Cranial capacity",
-      "Remember"
-     ],
-     "rows": [
-      [
-       "Australopithecus",
-       "450–600 cc",
-       "Africa"
-      ],
-      [
-       "Homo habilis",
-       "650–800 cc",
-       "handy man, stone tools"
-      ],
-      [
-       "Homo erectus",
-       "about 900 cc",
-       "Java and Peking"
-      ],
-      [
-       "Neanderthal man",
-       "about 1400 cc",
-       "used hides, buried the dead"
-      ],
-      [
-       "Homo sapiens",
-       "about 1450 cc",
-       "cave art"
-      ]
+     "t": "points",
+     "title": "5.2 Chemical evolution — the steps",
+     "items": [
+      "First stated by **Haeckel**; developed by **A. I. Oparin (1924)** and **J. B. S. Haldane (1929)**.",
+      "**Big Bang** (Georges Lemaitre, 1931): universe about **20 billion years** old. **Earth ≈ 4.6 billion years**, from a hot gas-and-dust cloud (**nebula**).",
+      "Heavy Ni and Fe sank to the core; light H, He, N, O, C formed the air. Primitive atmosphere was **reducing** — **no free oxygen**.",
+      "Hydrogen reacted to give **CH₄, NH₃, H₂O, H₂S**.",
+      "Cooling → rain → oceans. With no ozone, **UV**, lightning, radiation and volcanoes drove reactions → sugars, amino acids, purines, pyrimidines, fatty acids, glycerol.",
+      "These collected in water = Haldane’s **“hot dilute soup” / primitive broth** — not broken down (no oxygen, no enzymes).",
+      "Polymerisation → polysaccharides, fats, proteins (protoproteins first), nucleotides. **Protein formation was a landmark**.",
+      "Nucleotides → nucleic acids with **self-replication**, the basic property of life."
      ]
     }
    ],
    "n": 4
+  },
+  {
+   "t": "step",
+   "title": "5.2 Protobionts and the first cell",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "5.2 Protobionts and the first cell",
+     "items": [
+      "Both were **non-living** but could grow and divide → became the first living **eobionts / protocells**.",
+      "The first cell was **anaerobic, heterotrophic** (chemoheterotroph); with RNA or DNA inside it looked like a bacterium or virus."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Two kinds of protobionts",
+     "head": [
+      "",
+      "Coacervates",
+      "Microspheres"
+     ],
+     "rows": [
+      [
+       "Named by",
+       "**Oparin**",
+       "**Sidney Fox** (protenoids)"
+      ],
+      [
+       "Made of",
+       "hydrophobic proteins + lipids (lipoid bubbles)",
+       "hydrophilic protenoid colloids with water around"
+      ],
+      [
+       "Behaviour",
+       "grew, became unstable, split like budding",
+       "possible double membrane; diffusion and osmosis; **more stable**"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "5.2 Urey–Miller experiment",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "5.2 Urey–Miller experiment",
+     "items": [
+      "**Stanley Miller** and his teacher **Harold Urey** — first experimental support for Oparin’s theory.",
+      "**Spark-discharge apparatus**, sterilized and evacuated; **CH₄ : NH₃ : H₂ = 1 : 2 : 2** + water vapour.",
+      "Electric spark (carbon arc) = lightning; heating mantle = evaporation; condenser = rain.",
+      "After several days the liquid in the U-tube turned **brown**: urea, **amino acids**, lactic acid and other simple organic compounds.",
+      "Conclusion: gases of the early atmosphere can form the building blocks of life — from non-living to living."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "5.2 The RNA world hypothesis",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "5.2 The RNA world hypothesis",
+     "items": [
+      "**Sidney Altman and Thomas Cech (1980)**: RNA can be a catalyst — **ribozymes**; **Nobel Prize in Chemistry 1989**.",
+      "Hypothesis by **Carl Woese, Francis Crick, Leslie Orgel (1960)**: early life was based only on nucleic acid, most probably **RNA**.",
+      "Support: RNA is in all cells, is related to DNA, can mutate, replicate and catalyse; acetyl-CoA contains a nucleotide; in **ribosomes, RNA catalyses** protein synthesis.",
+      "Later: RNA → proteins → membranes → stable double-stranded **DNA**."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "5.3 Organic evolution — Lamarck and Weismann",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "5.3 Organic evolution — Lamarck and Weismann",
+     "items": [
+      "Evolution (Latin e = from, volvere = to roll) = unrolling or unfolding of nature.",
+      "**Lamarck (1809)**: inheritance of **acquired characters** — internal force, environment, new needs, **use and disuse** of organs.",
+      "**August Weismann** cut the tails of rats for **21 generations**; tails stayed the same → Lamarckism rejected.",
+      "Weismann’s **continuity of germplasm**: changes in body cells (somatoplasm) are not inherited; changes in germ cells (germplasm) are."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "5.4 Darwinism — background",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "5.4 Darwinism — background",
+     "items": [
+      "**Charles Darwin (1809–1882)** sailed round the world from **27 December 1831 to October 1836**.",
+      "Book: **“On the Origin of Species by means of Natural Selection” (1859)**.",
+      "Influences: **C. Lyell** (geologist — past natural forces are the same as today’s); **R. Malthus** (economist — population grows faster than food → struggle); animal and plant **breeders** (artificial selection).",
+      "Observations: changes in the South American coast; **tortoises and finches of the Galapagos**. **Wallace** reached similar ideas."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "5.4 Darwin’s five postulates",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "5.4 Darwin’s five postulates",
+     "items": [
+      "Evidences given: long-necked **giraffe**, black **peppered moths**, **DDT-resistant mosquitoes**."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Postulates",
+     "head": [
+      "Postulate",
+      "Meaning",
+      "Example / note"
+     ],
+     "rows": [
+      [
+       "Overproduction (prodigality)",
+       "organisms produce offspring in geometric ratio",
+       "salmon ~28 lakh eggs a season; one elephant pair → 19 000 000 in 750 years"
+      ],
+      [
+       "Struggle for existence",
+       "for food, space, mates, against enemies and climate",
+       "population size stays nearly constant"
+      ],
+      [
+       "Variations",
+       "differences in form, physiology, habits, behaviour",
+       "raw material of evolution"
+      ],
+      [
+       "Natural selection",
+       "nature keeps favourable variations",
+       "“survival of the fittest” (Spencer)"
+      ],
+      [
+       "Origin of species",
+       "favourable variations pile up over generations",
+       "new species"
+      ]
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "5.4 Objections to Darwinism",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "5.4 Objections to Darwinism",
+     "items": [
+      "Could not tell **environmental** (non-heritable) from **hereditary** variations; nor somatic from germinal.",
+      "Did not explain the **arrival of the fittest** — only survival.",
+      "Did not explain the cause and inheritance of variations, **vestigial organs** or **extinction**.",
+      "Gradual change needs intermediate forms, but most were not found.",
+      "Could not explain **neutral flowers** and **sterility of hybrids**."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "5.5 Mutation theory — Hugo de Vries",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "5.5 Mutation theory — Hugo de Vries",
+     "items": [
+      "Proposed in **1901**, after Mendel’s rediscovery; based on **seven generations** of the evening primrose ***Oenothera lamarckiana***.",
+      "Some offspring showed sudden, clearly different, **heritable** changes = **mutations** (discontinuous variations).",
+      "Features: mutations are **large, sudden, random, discontinuous, not directional**; useful ones are selected; they accumulate to form new species.",
+      "Objections: his variants were really **chromosomal aberrations**; gene mutations are usually small; mutation rate is too low; aberrations are unstable.",
+      "Darwin: small, directional variations, gradual. De Vries: large, directionless, in jumps (**saltation**)."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "5.6 Modern synthetic theory",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "5.6 Modern synthetic theory",
+     "items": [
+      "A synthesis of genetics, ecology, anatomy, geography, palaeontology; gives weight to both **mutation and natural selection**.",
+      "Contributors: R. A. Fisher, **J. B. S. Haldane**, **T. Dobzhansky**, J. Huxley, **E. Mayr**, Simpson, **Stebbins**, Sewall Wright, (and the work of Mendel and Morgan).",
+      "**Stebbins**: five key factors — gene mutations, chromosomal mutations (structure, number), genetic recombination, natural selection, reproductive isolation.",
+      "Grouped as three concepts: (a) **genetic variation** (mutation, recombination, migration), (b) **natural selection**, (c) **isolation**.",
+      "A small interbreeding group = **Mendelian population**; its genes = **gene pool**; migration and new generations change it."
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "5.6 Sources of genetic variation",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "5.6 Sources of genetic variation",
+     "items": [
+      "**Gene (point) mutation**: change inside one gene.",
+      "**Recombination**: crossing over between non-sister chromatids + random fertilization.",
+      "**Gene flow**: genes moving in or out — migration, pollen dispersal, DNA segments (transformation).",
+      "**Genetic drift**: chance change — e.g. after floods, quakes, fires; bigger effect in small populations."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Chromosomal aberrations",
+     "head": [
+      "Kind",
+      "What happens"
+     ],
+     "rows": [
+      [
+       "Deletion",
+       "genes lost from a chromosome"
+      ],
+      [
+       "Duplication",
+       "genes repeated"
+      ],
+      [
+       "Inversion",
+       "a segment breaks and re-joins after a **180° turn** — no gain or loss"
+      ],
+      [
+       "Translocation",
+       "a segment moves to a **non-homologous** chromosome (helped by **transposons**)"
+      ]
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "5.6 Natural selection and industrial melanism",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "5.6 Natural selection and industrial melanism",
+     "items": [
+      "Natural selection = **differential reproduction**: better-adapted individuals leave more offspring, so gene frequencies change.",
+      "Selection against harmful recessives can give a **mutation balance** (their frequency stays steady).",
+      "Before industrialization (**1845**) in Great Britain, grey-white *Biston betularia* moths outnumbered black *Biston carbonaria*: white moths hid on **lichen-covered** trunks.",
+      "Soot killed the lichens and blackened trunks → black moths were hidden and increased; white moths were eaten by birds.",
+      "This is a **directional** selection example."
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "5.6 Isolation",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "5.6 Isolation",
+     "items": [
+      "The first four of the reproductive barriers are **pre-mating (pre-zygotic)**; the last three are **post-mating (post-zygotic)**."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Isolating mechanisms",
+     "head": [
+      "Kind",
+      "How it stops interbreeding"
+     ],
+     "rows": [
+      [
+       "Geographical (physical)",
+       "river, sea, mountain, glacier separates groups — e.g. Darwin’s finches"
+      ],
+      [
+       "Habitat (ecological)",
+       "same region, different habitats — mates never meet"
+      ],
+      [
+       "Seasonal (temporal)",
+       "mature in different seasons or years"
+      ],
+      [
+       "Ethological",
+       "different mating behaviour"
+      ],
+      [
+       "Mechanical",
+       "reproductive organs do not fit"
+      ],
+      [
+       "Gamete mortality",
+       "gametes die before they meet"
+      ],
+      [
+       "Zygote mortality",
+       "zygote forms but dies"
+      ],
+      [
+       "Hybrid sterility",
+       "hybrid grows but cannot make gametes — **mule** (intergeneric hybrid)"
+      ]
+     ]
+    }
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "5.7 Mechanism — the population evolves",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "5.7 Mechanism — the population evolves",
+     "items": [
+      "It is the **population**, not an individual, that evolves; the individual only passes on its variation.",
+      "Processes: mutation, recombination, gene flow, genetic drift, natural selection, isolation, speciation.",
+      "Recombination comes from random union of gametes, anaphase separation of chromosomes and crossing over.",
+      "Gene flow = immigration and emigration.",
+      "**Genetic drift** = **Sewall Wright effect**; random, directionless.",
+      "**Founder effect**: a few individuals start a new population elsewhere → allele frequencies suddenly different.",
+      "**Bottleneck effect**: a disaster (tsunami, flood, epidemic) leaves only a few survivors to rebuild the population."
+     ]
+    }
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "5.7 Three kinds of natural selection",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — how the curve of a trait changes",
+     "frames": [
+      "<svg viewBox=\"0 0 380 170\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><path d=\"M15 110 C40 110 47 40 65 40 C83 40 90 110 115 110\" fill=\"none\" stroke=\"#999\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><path d=\"M15 110 C45 110 50 25 65 25 C80 25 85 110 115 110\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2\"/>\n<path d=\"M140 110 C165 110 172 40 190 40 C208 40 215 110 240 110\" fill=\"none\" stroke=\"#999\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><path d=\"M150 110 C175 110 190 40 210 40 C228 40 232 110 245 110\" fill=\"none\" stroke=\"#d6461e\" stroke-width=\"2\"/>\n<path d=\"M265 110 C290 110 297 40 315 40 C333 40 340 110 365 110\" fill=\"none\" stroke=\"#999\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><path d=\"M265 110 C275 110 280 55 290 55 C300 55 305 95 315 95 C325 95 330 55 340 55 C350 55 355 110 365 110\" fill=\"none\" stroke=\"#1e7d32\" stroke-width=\"2\"/>\n<line x1=\"10\" y1=\"110\" x2=\"370\" y2=\"110\" stroke=\"#222\" stroke-width=\"1\"/><text x=\"65\" y=\"135\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">Stabilizing</text><text x=\"65\" y=\"150\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">middle kept</text>\n<text x=\"190\" y=\"135\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#d6461e\" font-size=\"12\">Directional</text><text x=\"190\" y=\"150\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">peak shifts</text><text x=\"315\" y=\"135\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"12\">Disruptive</text><text x=\"315\" y=\"150\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">two peaks</text>\n<text x=\"190\" y=\"15\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">dashed = before, coloured = after</text></svg>"
+     ]
+    },
+    {
+     "t": "points",
+     "title": "5.7 Three kinds of natural selection",
+     "items": []
+    },
+    {
+     "t": "table",
+     "title": "Kinds",
+     "head": [
+      "Kind",
+      "Favours",
+      "Example"
+     ],
+     "rows": [
+      [
+       "Stabilizing (balancing)",
+       "the **mean**; removes both extremes; no evolutionary change, keeps stability",
+       "babies of middle birth weight survive best"
+      ],
+      [
+       "Directional",
+       "one extreme; peak shifts over generations",
+       "industrial melanism, DDT-resistant mosquitoes"
+      ],
+      [
+       "Disruptive",
+       "**both extremes**; removes the middle; two peaks; **rare**",
+       "African seed-cracker finches — big and small beaks survive"
+      ]
+     ]
+    }
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "5.8 Hardy–Weinberg principle",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "5.8 Hardy–Weinberg principle",
+     "items": [
+      "At equilibrium, **allele and genotype frequencies stay constant** generation after generation.",
+      "Conditions: diploid, sexual, **large**, freely interbreeding population; **random mating**; no selection, mutation, migration or drift.",
+      "**p + q = 1**; **p² + 2pq + q² = 1** — the binomial (p + q)².",
+      "AA = p², Aa = 2pq, aa = q².",
+      "Disturbed by gene flow, drift, mutation, recombination, natural selection, non-random mating → then the population is **evolving**."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Random mating with alleles A (p) and a (q)",
+     "head": [
+      "Gametes",
+      "A (p)",
+      "a (q)"
+     ],
+     "rows": [
+      [
+       "A (p)",
+       "AA = p²",
+       "Aa = pq"
+      ],
+      [
+       "a (q)",
+       "Aa = pq",
+       "aa = q²"
+      ]
+     ]
+    }
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "5.8 Hardy–Weinberg — how to solve",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "5.8 Hardy–Weinberg — how to solve",
+     "items": [
+      "Step 1: find **q² from the recessive phenotype** (only aa shows it).",
+      "Step 2: q = √q²; p = 1 − q.",
+      "Step 3: carriers = 2pq; homozygous dominant = p².",
+      "Example: 16% are aa → q² = 0.16, q = 0.4, p = 0.6 → AA = 0.36, Aa = 0.48, aa = 0.16 (sum 1).",
+      "Never take q from the dominant-phenotype share directly — dominant phenotype = p² + 2pq."
+     ]
+    }
+   ],
+   "n": 20
+  },
+  {
+   "t": "step",
+   "title": "5.9 Adaptive radiation and 5.11 Speciation",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "5.9 Adaptive radiation and 5.11 Speciation",
+     "items": [
+      "**Darwin’s finches** (Galapagos): from a seed-eating mainland ancestor to many beak forms, including insect eaters — **14 species**.",
+      "**Australian marsupials**: many forms from one ancestor; survived for lack of competition.",
+      "**Allopatric speciation**: a group split off by distance or a barrier (glaciers, mountains, migration) — finches, marsupials.",
+      "**Sympatric speciation**: within one area, by reproductive isolation (mutations help) — **cichlid fishes of Lake Victoria**.",
+      "**Interspecific hybridisation** + chromosome doubling → new species: ***Triticum aestivum*** (hexaploid wheat), ***Gossypium herbaceum*** (tetraploid cotton)."
+     ]
+    }
+   ],
+   "n": 21
+  },
+  {
+   "t": "step",
+   "title": "5.10 Evidence — palaeontology",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "5.10 Evidence — palaeontology",
+     "items": [
+      "Fossils: remains of past life in sedimentary rock, amber, ice, peat; **older, simpler forms in lower layers**.",
+      "Most **direct** evidence of evolution; helps build phylogeny and shows **connecting links**: **Seymouria** (amphibians–reptiles), **Archaeopteryx** (reptiles–birds), **Ichthyostega** (fishes–amphibians).",
+      "**Archaeopteryx**: crow-sized toothed bird of **Jurassic** rocks, Germany (Bavaria, 1861). Reptile features: long tail, claws, scales, toothed jaws, no keel, solid bones. Bird features: feathers, wings, beak, fused skull, bird-like limbs.",
+      "Huxley called birds **glorified reptiles**. A second specimen (1877) = Archaeornis, Berlin museum."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Kinds of fossils",
+     "head": [
+      "Kind",
+      "Meaning",
+      "Example"
+     ],
+     "rows": [
+      [
+       "Actual remains",
+       "whole body kept in ice or amber",
+       "woolly mammoth in Siberia; insects in amber"
+      ],
+      [
+       "Moulds",
+       "impression left after the body decayed",
+       "footprints"
+      ],
+      [
+       "Casts",
+       "minerals filling a mould",
+       "—"
+      ],
+      [
+       "Compressions",
+       "a thin carbon film showing the outline",
+       "—"
+      ]
+     ]
+    }
+   ],
+   "n": 22
+  },
+  {
+   "t": "step",
+   "title": "5.10 Evidence — homologous, analogous, vestigial organs",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "5.10 Evidence — homologous, analogous, vestigial organs",
+     "items": [
+      "Homologous organs show **common ancestry**; analogous organs do not.",
+      "**Vestigial organs** in humans: **nictitating membrane**, **wisdom teeth**, **coccyx**, **vermiform appendix and caecum** (functional in herbivores for cellulose).",
+      "**Molecular evidence**: cells, similar proteins and genes, similar metabolism, **ATP** in all life."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Compare",
+     "head": [
+      "",
+      "Homologous",
+      "Analogous"
+     ],
+     "rows": [
+      [
+       "Structure",
+       "similar",
+       "different"
+      ],
+      [
+       "Function",
+       "different",
+       "similar"
+      ],
+      [
+       "Evolution type",
+       "**divergent** (adaptive radiation)",
+       "**convergent**"
+      ],
+      [
+       "Examples",
+       "forelimbs of lizard, bird, bat, horse, whale, man; vertebrate heart and brain; thorn of Bougainvillea and tendril of Cucurbita",
+       "wings of butterfly and bird; eye of octopus and mammal; flippers of penguin and dolphin; sweet potato and potato; tendrils of pea (leaflet) and Vitis (apical bud)"
+      ]
+     ]
+    }
+   ],
+   "n": 23
+  },
+  {
+   "t": "step",
+   "title": "5.12 Geological time scale",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "5.12 Geological time scale",
+     "items": [
+      "The time scale has six eras, split into periods and epochs; eras end with big changes and extinctions.",
+      "Life began in the sea; **plants** were the first to live on land.",
+      "**Coelacanth** (a lobe-fin “living fossil”) caught in **1938**, South Africa.",
+      "**Reptiles** = first true land vertebrates (no need to return to water to breed); some went back to water (Ichthyosaurs).",
+      "Continental drift: when South America joined North America, northern animals dominated; Australian marsupials survived by isolation."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Eras (oldest at the bottom)",
+     "head": [
+      "Era (million years ago)",
+      "Main events"
+     ],
+     "rows": [
+      [
+       "Cenozoic (0–65)",
+       "**age of mammals**; apes, origin of grasses, primitive man, modern man"
+      ],
+      [
+       "Mesozoic (65–225)",
+       "**age of reptiles**; dinosaurs; Archaeopteryx (Jurassic); first flowering plants; dinosaurs and toothed birds extinct at the end (~65)"
+      ],
+      [
+       "Palaeozoic",
+       "Cambrian: age of trilobites → Ordovician: first vertebrates (jawless fishes) → Silurian: first land animals, jawed fish → Devonian: fishes diversify, amphibians evolve → Carboniferous: **age of amphibians**, coal forests, first reptiles → Permian: mammal-like reptiles"
+      ],
+      [
+       "Proterozoic (600–1600)",
+       "primitive metazoans, sponges, flatworms"
+      ],
+      [
+       "Archaeozoic (1600–3800)",
+       "origin of life, simple unicellular forms"
+      ],
+      [
+       "Azoic (3800–4600)",
+       "no life; chemical evolution; earth formed"
+      ]
+     ]
+    }
+   ],
+   "n": 24
+  },
+  {
+   "t": "step",
+   "title": "5.13 Human evolution — trends",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "5.13 Human evolution — trends",
+     "items": [
+      "Began in the **Palaeocene** from a tree-dwelling, shrew-like animal; shrinking forests pushed primates to the ground.",
+      "Closest relatives: gibbons, chimpanzees, gorillas. DNA difference: **chimpanzee–man 2.5%**, monkey–man 10%.",
+      "Trends: bigger, more complex brain; higher **cranial capacity**; **bipedal** gait; **erect posture**; **opposable thumb**; shorter forelimbs, longer hind limbs; chin; broad pelvis; lumbar curve; speech, art, tools.",
+      "Primate groups: New World monkeys (long non-prehensile tail — squirrel, spider monkey), Old World monkeys (short tail — baboon, macaque, langur), Pongidae (gorilla, chimpanzee, orangutan), Hylobatidae (gibbons), Hominidae (humans)."
+     ]
+    }
+   ],
+   "n": 25
+  },
+  {
+   "t": "step",
+   "title": "5.13 Our ancestors — who and where",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "5.13 Our ancestors — who and where",
+     "items": []
+    },
+    {
+     "t": "table",
+     "title": "Human evolution (book table, part 1)",
+     "head": [
+      "Ancestor",
+      "Called",
+      "Fossil site"
+     ],
+     "rows": [
+      [
+       "Dryopithecus",
+       "ape-like",
+       "Lake Victoria (Africa); Haritalyangar (Himachal Pradesh)"
+      ],
+      [
+       "Ramapithecus",
+       "man-like",
+       "Shivalik Hills (India); Kenya"
+      ],
+      [
+       "Australopithecus",
+       "link between ape and man",
+       "Taung (South Africa), Ethiopia, Tanzania"
+      ],
+      [
+       "Homo habilis",
+       "**handy man**",
+       "Olduvai Gorge, Tanzania"
+      ],
+      [
+       "Homo erectus",
+       "ape man",
+       "Java and Peking"
+      ],
+      [
+       "Neanderthal man",
+       "advanced prehistoric man",
+       "Neander valley, Germany"
+      ],
+      [
+       "Homo sapiens",
+       "modern man",
+       "Africa"
+      ]
+     ]
+    }
+   ],
+   "n": 26
+  },
+  {
+   "t": "step",
+   "title": "5.13 Our ancestors — when, brain, habits",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "5.13 Our ancestors — when, brain, habits",
+     "items": [
+      "A bigger frontal lobe gave the high forehead; intelligence depends on brain structure, not only size (an elephant’s cranium is bigger).",
+      "Indian sites to know: **Wadadham fossil park** (Gadchiroli), **Bhimbetka** rock shelters (Raisen, Madhya Pradesh)."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Human evolution (book table, part 2)",
+     "head": [
+      "Ancestor",
+      "Time",
+      "Cranial capacity",
+      "Note"
+     ],
+     "rows": [
+      [
+       "Dryopithecus",
+       "Miocene, 20–25 mya",
+       "—",
+       "semi-erect; close to chimpanzee"
+      ],
+      [
+       "Ramapithecus",
+       "Miocene–early Pliocene, 14–12 mya",
+       "—",
+       "erect"
+      ],
+      [
+       "Australopithecus",
+       "about 4–1.8 mya",
+       "**450–600 cc**",
+       "≤ 4 feet, no chin; man with an ape brain"
+      ],
+      [
+       "Homo habilis",
+       "2.5–1.4 mya",
+       "**650–800 cc**",
+       "stone tools; probably no meat"
+      ],
+      [
+       "Homo erectus",
+       "1.5 mya",
+       "**900 cc**",
+       "ate meat; may have used fire"
+      ],
+      [
+       "Neanderthal man",
+       "100 000–40 000 years ago",
+       "**1400 cc**",
+       "used hides, **buried the dead**, flint tools"
+      ],
+      [
+       "Homo sapiens",
+       "—",
+       "**1450 cc**",
+       "races; cave art about 18 000 years ago"
+      ]
+     ]
+    }
+   ],
+   "n": 27
   },
   {
    "t": "step",
@@ -163,35 +1002,55 @@
      "t": "table",
      "title": "Key facts",
      "head": [
-      "Topic",
-      "Fact",
+      "Item",
+      "Value / formula",
       "Remember it as"
      ],
      "rows": [
       [
        "Allele frequencies",
        "p + q = 1",
-       ""
+       "two alleles"
       ],
       [
-       "Genotypes",
+       "Genotype frequencies",
        "p² + 2pq + q² = 1",
-       "carriers = 2pq"
+       "(p + q)²"
       ],
       [
-       "Homologous",
-       "same origin",
-       "divergent"
+       "Carriers",
+       "2pq",
+       "heterozygotes"
       ],
       [
-       "Analogous",
-       "same function",
-       "convergent"
+       "Recessive phenotype",
+       "q²",
+       "start here"
+      ],
+      [
+       "Miller–Urey gases",
+       "CH₄ : NH₃ : H₂ = 1 : 2 : 2",
+       "+ water vapour"
+      ],
+      [
+       "Earth / universe",
+       "4.6 / 20 billion years",
+       "Big Bang (Lemaitre, 1931)"
+      ],
+      [
+       "DNA difference",
+       "man–chimp 2.5%, man–monkey 10%",
+       "—"
+      ],
+      [
+       "Cranial capacity",
+       "450–600 → 650–800 → 900 → 1400 → 1450 cc",
+       "Austr. → habilis → erectus → Neanderthal → sapiens"
       ]
      ]
     }
    ],
-   "n": 5
+   "n": 28
   },
   {
    "t": "step",
@@ -209,24 +1068,39 @@
      ],
      "rows": [
       [
-       "Carrier frequency",
-       "q² given",
-       "q → p → 2pq"
+       "Hardy–Weinberg",
+       "find p, q, carriers, AA",
+       "start from q²"
       ],
       [
-       "Scientist ↔ theory",
-       "Lamarck, Darwin, de Vries",
-       "learn pairs"
+       "Scientist ↔ idea",
+       "Oparin, Haldane, Fox, Miller, Weismann, de Vries, Wright, Spencer",
+       "steps 5.1–5.7"
+      ],
+      [
+       "Selection type",
+       "graph or example",
+       "stabilizing / directional / disruptive"
       ],
       [
        "Organ type",
-       "wings of bird / butterfly",
-       "analogous"
+       "homologous / analogous / vestigial",
+       "organ table"
+      ],
+      [
+       "Isolation type",
+       "mule, temporal, mechanical",
+       "isolation table"
+      ],
+      [
+       "Ancestor facts",
+       "handy man, buried dead, cranial capacity",
+       "ancestor table"
       ]
      ]
     }
    ],
-   "n": 6
+   "n": 29
   },
   {
    "t": "step",
@@ -243,21 +1117,45 @@
      ],
      "rows": [
       [
-       "16% show a recessive trait — carriers?",
-       "q = 0.4, p = 0.6, 2pq = 0.48."
+       "In a population 9% show a recessive trait. Find p, q and carriers.",
+       "q² = 0.09 → q = 0.3, p = 0.7; carriers 2pq = 2 × 0.7 × 0.3 = **0.42 (42%)**."
       ],
       [
-       "Forelimbs of whale and bat?",
-       "homologous."
+       "Frequency of allele A is 0.8. What fraction is homozygous dominant?",
+       "p² = 0.64 → **64%**."
       ],
       [
-       "Mutation theory on Oenothera?",
-       "Hugo de Vries."
+       "1 in 10 000 babies has a recessive disorder. Carrier frequency?",
+       "q² = 10⁻⁴ → q = 0.01, p = 0.99; 2pq ≈ **0.0198 ≈ 2%** (1 in about 50)."
+      ],
+      [
+       "In 1000 people, AA = 490, Aa = 420, aa = 90. Is the frequency of a = 0.3?",
+       "Alleles a = 420 + 2 × 90 = 600 of 2000 → **q = 0.3** ✓; p = 0.7; p² = 0.49 matches 490 → in equilibrium."
+      ],
+      [
+       "Gene frequency of a recessive allele is 0.5. Percentage of heterozygotes?",
+       "2pq = 2 × 0.5 × 0.5 = **50%**."
+      ],
+      [
+       "Wings of bat and butterfly — homologous or analogous?",
+       "**Analogous** (same work, different structure) → convergent evolution."
+      ],
+      [
+       "Few birds blown to a new island start a population with odd allele frequencies. Name it.",
+       "**Founder effect** (a kind of genetic drift)."
+      ],
+      [
+       "Seed-cracker finches with medium beaks die out. Kind of selection?",
+       "**Disruptive**."
+      ],
+      [
+       "Which ancestor buried its dead and had 1400 cc?",
+       "**Neanderthal man**."
       ]
      ]
     }
    ],
-   "n": 7
+   "n": 30
   },
   {
    "t": "step",
@@ -267,17 +1165,24 @@
    "blocks": [
     {
      "t": "points",
-     "title": "5 questions — answers in brackets",
+     "title": "12 questions — answers in brackets",
      "items": [
-      "Gases in Miller's experiment? [CH₄, NH₃, H₂, H₂O]",
-      "Darwin's finches show? [adaptive radiation]",
-      "Peppered moth shows? [natural selection — industrial melanism]",
-      "Speciation by a mountain range? [allopatric]",
-      "Vermiform appendix is? [vestigial]"
+      "Who disproved spontaneous generation? [Louis Pasteur]",
+      "Haldane’s name for the early sea? [hot dilute soup]",
+      "Who named microspheres? [Sidney Fox]",
+      "Gas ratio in Miller’s experiment? [CH₄ : NH₃ : H₂ = 1 : 2 : 2]",
+      "Who discovered ribozymes? [Altman and Cech]",
+      "Rats’ tails cut for how many generations? [21 — Weismann]",
+      "Plant used by de Vries? [Oenothera lamarckiana]",
+      "Sewall Wright effect? [genetic drift]",
+      "Connecting link between reptiles and birds? [Archaeopteryx]",
+      "Speciation in cichlids of Lake Victoria? [sympatric]",
+      "Handy man? [Homo habilis]",
+      "Age of amphibians? [Carboniferous]"
      ]
     }
    ],
-   "n": 8
+   "n": 31
   },
   {
    "t": "step",
@@ -289,14 +1194,19 @@
      "t": "imp",
      "title": "Last look",
      "items": [
-      "p + q = 1; carriers 2pq.",
-      "Homologous = divergent; analogous = convergent.",
-      "Lamarck → acquired; Darwin → selection; de Vries → mutation.",
-      "Drift = chance in small populations."
+      "Special creation → panspermia → abiogenesis (Pasteur) → biogenesis → chemical evolution.",
+      "Oparin 1924, Haldane 1929; reducing air; soup; coacervates and microspheres.",
+      "Miller–Urey 1 : 2 : 2, brown liquid with amino acids; RNA world, ribozymes.",
+      "Lamarck vs Weismann (21 generations); Darwin 1859, five postulates; objections.",
+      "De Vries 1901 Oenothera; modern theory: variation + selection + isolation.",
+      "Aberrations: deletion, duplication, inversion (180°), translocation.",
+      "Drift, founder, bottleneck; stabilizing, directional, disruptive.",
+      "Hardy–Weinberg p + q = 1, p² + 2pq + q² = 1.",
+      "Fossils, connecting links, homologous vs analogous, vestigial; eras; ancestors and cranial capacity."
      ]
     }
    ],
-   "n": 9
+   "n": 32
   },
   {
    "t": "step",
@@ -308,25 +1218,37 @@
      "t": "trick",
      "items": [
       [
-       "HW",
-       "start at q² → square root."
+       "Hardy–Weinberg",
+       "always square-root the RECESSIVE phenotype first."
       ],
       [
-       "Organs",
-       "\"same origin\" → homologous."
+       "Selection",
+       "Stabilizing = Stay in the middle; Directional = one Direction; Disruptive = Divide in two."
+      ],
+      [
+       "Homologous vs analogous",
+       "HOMOlogous = same HOMe (origin); ANAlogous = same ACTION."
+      ],
+      [
+       "Cranial ladder",
+       "450 → 650 → 900 → 1400 → 1450 cc (roughly +200 each early step)."
       ]
      ]
     }
    ],
    "quick": 1,
-   "n": 10
+   "n": 33
   },
   {
    "t": "trap",
    "title": "Traps — where students lose marks",
    "items": [
-    "Using q² as q.",
-    "Calling bird and butterfly wings homologous."
+    "Taking q from 1 − (dominant %) instead of √(recessive %).",
+    "Calling the primitive atmosphere oxidising — it had no free oxygen.",
+    "Saying Darwin coined “survival of the fittest” — it was Spencer.",
+    "Calling thorn of Bougainvillea and tendril of Cucurbita analogous — they are homologous.",
+    "Mixing Homo habilis (handy man) with Homo erectus (ape man).",
+    "Thinking stabilizing selection causes evolutionary change — it keeps the mean steady."
    ]
   }
  ]

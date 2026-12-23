@@ -573,37 +573,32 @@
      "t": "table",
      "title": "Phases",
      "head": [
-      "Phase",
-      "Days",
+      "Phase (days)",
       "Ovary",
       "Uterus",
       "Hormone"
      ],
      "rows": [
       [
-       "Menstrual",
-       "1–5 (3–7)",
+       "**Menstrual** (1–5; 3–7)",
        "primordial → primary and a few secondary follicles (FSH)",
        "endometrium breaks; 45–100 ml loss; lining ≈ 1 mm",
        "low progesterone + estrogen → prostaglandins"
       ],
       [
-       "Proliferative / follicular",
-       "5–13 (most variable)",
+       "**Proliferative / follicular** (5–13; most variable)",
        "6–12 secondary follicles start; one becomes Graafian, rest show atresia",
        "endometrium regrows to **3–5 mm**",
        "GnRH → FSH; estrogen rises"
       ],
       [
-       "Ovulatory",
-       "14 (shortest)",
+       "**Ovulatory** (14; shortest)",
        "Graafian follicle ruptures; secondary oocyte released",
        "—",
        "**LH surge** by **positive feedback**"
       ],
       [
-       "Secretory / luteal",
-       "15–28 (longest, 14 days)",
+       "**Secretory / luteal** (15–28; longest)",
        "corpus luteum → corpus albicans if no fertilization",
        "glands coil and secrete; **8–10 mm**",
        "progesterone, little estrogen, **inhibin** (stops FSH)"
