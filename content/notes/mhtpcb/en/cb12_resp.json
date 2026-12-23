@@ -2,9 +2,9 @@
  "id": "cb12_resp",
  "lesson": "Respiration and Circulation",
  "title": "Respiration and Circulation",
- "sub": "respiratory organs, human respiration, gas transport, lung volumes, blood, heart, cardiac cycle, blood pressure, ECG, lymph, disorders",
- "read_min": 20,
- "paper_q": "",
+ "sub": "respiratory surfaces, human respiratory system, breathing, gas exchange, lung volumes, transport of O₂ and CO₂, cellular respiration, control of breathing, respiratory disorders, kinds of circulation, blood and its cells, clotting, heart structure, conducting system, cardiac cycle, cardiac output, regulation, blood vessels, blood pressure, heart diseases, ECG, lymphatic system",
+ "read_min": 45,
+ "paper_q": "about 5–7 questions in the paper",
  "blocks": [
   {
    "t": "focus",
@@ -12,15 +12,15 @@
    "items": [
     {
      "stars": 3,
-     "topic": "Cardiac output, pulse pressure, lung volumes, cardiac cycle",
+     "topic": "Cardiac output, stroke volume, pulse pressure, lung volumes and capacities, cardiac-cycle times",
      "form": "",
      "keys": [
       "cb_circ_num"
      ]
     },
     {
-     "stars": 3,
-     "topic": "Gas transport, blood cells, heart, ECG, disorders",
+     "stars": 2,
+     "topic": "Gas transport %, blood cells and counts, heart valves and nodes, ECG waves, disorders",
      "form": "",
      "keys": [
       "cb_circ_facts"
@@ -40,25 +40,37 @@
      "root": "This lesson",
      "kids": [
       {
-       "h": "Respiratory organs in animals; human respiratory system"
+       "h": "Respiration — definition and equation"
       },
       {
-       "h": "Mechanism of breathing; lung volumes and capacities"
+       "h": "8.1 Respiratory surfaces in plants and animals"
       },
       {
-       "h": "Exchange and transport of O₂ and CO₂; Bohr and Haldane effects; chloride shift"
+       "h": "8.2 Human respiratory system: nose, pharynx, larynx, trachea, bronchi, lungs, alveoli, diaphragm"
       },
       {
-       "h": "Regulation of breathing; disorders (asthma, emphysema …)"
+       "h": "8.3 Breathing; external respiration; lung volumes; transport of O₂ and CO₂; cellular respiration"
       },
       {
-       "h": "Blood: plasma, RBC, WBC, platelets; clotting; blood groups"
+       "h": "8.4 Regulation of breathing  ·  8.5 Modified movements  ·  8.6 Disorders; artificial ventilation"
       },
       {
-       "h": "Heart: structure, SA node, cardiac cycle, heart sounds, ECG"
+       "h": "8.7 Transport in organisms  ·  8.8 Open, closed, single, double circulation"
       },
       {
-       "h": "Blood pressure, cardiac output; blood vessels; lymph"
+       "h": "8.9 Blood and plasma  ·  8.10 RBC  ·  8.11 WBC  ·  8.12 Platelets and clotting"
+      },
+      {
+       "h": "8.13 Heart: wall, chambers, valves, conducting system"
+      },
+      {
+       "h": "8.14 Cardiac cycle, stroke volume, cardiac output, regulation"
+      },
+      {
+       "h": "8.15 Blood vessels; pulse  ·  8.16 Blood pressure; heart diseases"
+      },
+      {
+       "h": "8.17 ECG  ·  8.18 Lymphatic system"
       }
      ]
     }
@@ -75,14 +87,18 @@
      "t": "imp",
      "title": "Remember",
      "items": [
-      "**Tidal volume** 500 ml; IRV 2000–3000 ml; ERV 1000–1100 ml; RV about 1100–1200 ml.",
-      "**Vital capacity** = TV + IRV + ERV (about 4100–4600 ml).",
-      "Most CO₂ travels as **bicarbonate** in plasma; the **chloride shift** balances it.",
-      "**Bohr effect**: more CO₂ / lower pH → Hb gives up O₂.",
-      "**SA node** = pacemaker; the heart is myogenic.",
-      "**Stroke volume** about 70 ml; **cardiac output** = SV × HR ≈ 5 L/min.",
-      "BP 120/80 mm Hg; **pulse pressure** = 120 − 80 = 40 mm Hg.",
-      "ECG: P (atria depolarize), QRS (ventricles depolarize), T (ventricles repolarize)."
+      "**Respiration**: orderly oxidation of organic compounds releasing energy as **ATP** — C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + 38 ATP.",
+      "**Respiratory surface**: the site of gas exchange — large, thin, moist, very vascular, permeable.",
+      "**Tidal volume**: air breathed in or out in a normal breath (500 ml).",
+      "**Vital capacity**: most air breathed out after the deepest breath in = TV + IRV + ERV.",
+      "**Chloride shift (Hamburger’s phenomenon)**: Cl⁻ moves into RBCs as HCO₃⁻ moves out.",
+      "**Bohr effect**: shift of the O₂–Hb dissociation curve with the CO₂ level of blood.",
+      "**Hering–Breuer reflex**: lung stretch receptors stop inspiration through the vagus nerve.",
+      "**Myogenic heart**: beats by its own muscle impulse (SA node), without nerves.",
+      "**Cardiac cycle**: one systole + one diastole of all chambers — 0.8 s.",
+      "**Stroke volume**: blood pumped by a ventricle per beat (≈ 70 ml). **Cardiac output** = SV × HR.",
+      "**Blood pressure**: pressure of blood on vessel walls; **pulse pressure** = systolic − diastolic.",
+      "**ECG**: graph of the heart’s electrical changes recorded on the body surface."
      ]
     }
    ],
@@ -90,24 +106,18 @@
   },
   {
    "t": "step",
-   "title": "The heart",
+   "title": "Respiration — why and what",
    "goal": "understand, then use",
    "min": 3,
    "blocks": [
     {
-     "t": "show",
-     "title": "Own drawing — four chambers and the valves",
-     "frames": [
-      "<svg viewBox=\"0 0 320 200\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"60\" y=\"30\" width=\"90\" height=\"60\" fill=\"#ffd0d0\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"170\" y=\"30\" width=\"90\" height=\"60\" fill=\"#ffd0d0\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"60\" y=\"100\" width=\"90\" height=\"80\" fill=\"#ff9a9a\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"170\" y=\"100\" width=\"90\" height=\"80\" fill=\"#ff9a9a\" stroke=\"#222\" stroke-width=\"2\"/>\n<text x=\"105\" y=\"65\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Right atrium</text><text x=\"215\" y=\"65\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Left atrium</text><text x=\"105\" y=\"145\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Right ventricle</text><text x=\"215\" y=\"145\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Left ventricle</text>\n<text x=\"105\" y=\"97\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"11\">tricuspid</text><text x=\"215\" y=\"97\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"11\">bicuspid</text><circle cx=\"75\" cy=\"40\" r=\"6\" fill=\"#222\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"85\" y=\"22\" fill=\"#222\" font-size=\"11\">SA node</text></svg>"
-     ]
-    },
-    {
      "t": "points",
-     "title": "The heart",
+     "title": "Respiration — why and what",
      "items": [
-      "Right side: deoxygenated blood → lungs; left side: oxygenated blood → body.",
-      "\"Lub\" = AV valves close; \"dub\" = semilunar valves close.",
-      "One cardiac cycle = 0.8 s at 72 beats per minute."
+      "Food energy is **potential energy**; respiration turns it into usable **ATP**.",
+      "Equation: **C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + 38 ATP**.",
+      "Cellular respiration has two parts: **oxidation** (C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + **686 kcal**) and **phosphorylation** (ADP + Pi + **7.3 kcal** → ATP). ATP = energy currency.",
+      "Done step by step, not in one burst, so energy is trapped, not lost as heat."
      ]
     }
    ],
@@ -115,43 +125,951 @@
   },
   {
    "t": "step",
-   "title": "Numbers to use",
+   "title": "8.1 Respiratory surfaces",
    "goal": "understand, then use",
    "min": 3,
    "blocks": [
     {
+     "t": "points",
+     "title": "8.1 Respiratory surfaces",
+     "items": [
+      "Plants: continuous **air spaces**; O₂ enters by **stomata**; in woody stems by **lenticels**; roots take O₂ dissolved in the soil-water film.",
+      "Large animals need a circulatory system because diffusion alone is too slow over long distances."
+     ]
+    },
+    {
      "t": "table",
-     "title": "Formulas",
+     "title": "Book table (organisms and their organs)",
      "head": [
-      "Quantity",
-      "How",
-      "Normal"
+      "Organisms",
+      "Respiratory surface / organ"
      ],
      "rows": [
       [
-       "Cardiac output",
-       "SV × HR",
-       "70 × 72 ≈ 5040 ml/min"
+       "Protists, sponges, coelenterates",
+       "plasma membrane"
       ],
       [
-       "Pulse pressure",
-       "systolic − diastolic",
-       "40 mm Hg"
+       "Planaria, annelids (earthworm, Nereis, leech), frog",
+       "plasma membrane, general body surface (moist skin)"
       ],
       [
-       "Vital capacity",
-       "TV + IRV + ERV",
-       "4100–4600 ml"
+       "Insects",
+       "tracheal tubes and spiracles"
       ],
       [
-       "Cardiac cycle",
-       "60 ÷ HR",
-       "0.8 s"
+       "Spiders, scorpions",
+       "**book lungs**"
+      ],
+      [
+       "*Limulus*",
+       "**book gills**"
+      ],
+      [
+       "Tadpoles, salamanders, newts",
+       "**external gills**"
+      ],
+      [
+       "Fish",
+       "internal gills"
+      ],
+      [
+       "Reptiles, birds, mammals",
+       "lungs"
+      ],
+      [
+       "Turtles (under water)",
+       "**cloaca**"
       ]
      ]
     }
    ],
    "n": 4
+  },
+  {
+   "t": "step",
+   "title": "8.2 The air passage",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "8.2 The air passage",
+     "items": [
+      "**Upper** tract: external nares, nasal cavities, internal nares, nasopharynx. **Lower**: larynx, trachea, bronchi, bronchioles, lungs.",
+      "Nasal cavity split by the **mesethmoid** cartilage; each chamber: **vestibule** (hairs filter dust), **respiratory part** (warms and moistens), **olfactory part** (smell).",
+      "Pharynx: **nasopharynx** → **oropharynx** (food + air) → **laryngopharynx**; has **tonsils**.",
+      "**Larynx (voice box)**: cartilage plates; **true vocal cords**; opens by the **glottis**, guarded by the **epiglottis** (stops food entering). Laryngeal prominence = **Adam’s apple** (thyroid cartilage).",
+      "**Trachea**: **10–12 cm**, in front of the oesophagus, **16–20 C-shaped cartilage rings**, ciliated pseudostratified epithelium with mucus glands.",
+      "Trachea → right and left **primary bronchi** (C-rings) → secondary → tertiary bronchi → terminal bronchioles → alveoli."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "8.2 Lungs, alveoli, diaphragm",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "8.2 Lungs, alveoli, diaphragm",
+     "items": [
+      "Lungs: spongy, elastic, in the thorax; **double pleura** — outer **parietal**, inner **visceral**; **pleural fluid** between them lubricates.",
+      "**Right lung larger, 3 lobes**; **left lung smaller, 2 lobes**.",
+      "Each air sac has **10–12 alveoli**; about **700 million alveoli** in all.",
+      "Alveolus wall: **one layer of squamous epithelium** on a basement membrane, wrapped in capillaries.",
+      "**Diaphragm**: dome-shaped muscular sheet between thorax and abdomen; flattens when it contracts."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "8.3 Breathing",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "8.3 Breathing",
+     "items": [
+      "Four stages: **breathing**, **external respiration** (lungs), **internal respiration** (tissues), **cellular respiration**.",
+      "One inspiration + one expiration = **one breath**."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Inspiration vs expiration",
+     "head": [
+      "",
+      "Inspiration",
+      "Expiration"
+     ],
+     "rows": [
+      [
+       "Diaphragm",
+       "**contracts**, flattens, moves down",
+       "relaxes, domes up"
+      ],
+      [
+       "External intercostals",
+       "contract: ribs and sternum up and out",
+       "relax: ribs in and down"
+      ],
+      [
+       "Thoracic volume",
+       "increases",
+       "decreases"
+      ],
+      [
+       "Lung pressure",
+       "falls below air → air rushes **in**",
+       "rises above air → air rushes **out**"
+      ],
+      [
+       "Nature",
+       "**active**",
+       "passive (normal breathing)"
+      ]
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "8.3 Gas exchange in the alveoli",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "8.3 Gas exchange in the alveoli",
+     "items": [
+      "Gases diffuse from **higher to lower partial pressure** till equal.",
+      "**Respiratory membrane** = alveolar epithelium + capillary endothelium (both simple squamous on thin basement membranes) — very thin, so exchange is fast."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Partial pressures (mm Hg)",
+     "head": [
+      "Gas",
+      "Blood reaching the lungs",
+      "Alveolar air",
+      "Direction"
+     ],
+     "rows": [
+      [
+       "O₂",
+       "**40**",
+       "**104**",
+       "alveolus → blood"
+      ],
+      [
+       "CO₂",
+       "**45**",
+       "**40**",
+       "blood → alveolus"
+      ]
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "8.3 Lung volumes and capacities",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "8.3 Lung volumes and capacities",
+     "items": []
+    },
+    {
+     "t": "table",
+     "title": "Normal values",
+     "head": [
+      "Volume / capacity",
+      "Meaning",
+      "Value"
+     ],
+     "rows": [
+      [
+       "Tidal volume (TV)",
+       "normal breath",
+       "**500 ml**"
+      ],
+      [
+       "Inspiratory reserve (IRV)",
+       "extra air forced in after TV",
+       "**2000–3000 ml**"
+      ],
+      [
+       "Expiratory reserve (ERV)",
+       "extra air forced out after normal expiration",
+       "**1000–1100 ml**"
+      ],
+      [
+       "Residual volume (RV)",
+       "left after the strongest expiration",
+       "**1100–1200 ml**"
+      ],
+      [
+       "Dead space",
+       "air in nose → terminal bronchioles, no exchange",
+       "**150 ml**"
+      ],
+      [
+       "Vital capacity (VC)",
+       "TV + IRV + ERV",
+       "**4100–4600 ml**"
+      ],
+      [
+       "Total lung capacity",
+       "all the air after the deepest inspiration (VC + RV)",
+       "**5200–5800 ml**"
+      ]
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "8.3 Transport of oxygen",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — oxygen–haemoglobin dissociation curve",
+     "frames": [
+      "<svg viewBox=\"0 0 380 210\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"40\" y1=\"170\" x2=\"360\" y2=\"170\" stroke=\"#222\" stroke-width=\"1.5\"/><line x1=\"40\" y1=\"170\" x2=\"40\" y2=\"20\" stroke=\"#222\" stroke-width=\"1.5\"/>\n<path d=\"M40 168 C80 166 100 150 120 110 C140 70 165 45 220 38 C260 34 320 32 355 31\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"3\"/>\n<path d=\"M40 168 C95 166 120 152 145 115 C165 80 190 55 245 45 C285 40 330 38 355 37\" fill=\"none\" stroke=\"#d6461e\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/>\n<line x1=\"40\" y1=\"100\" x2=\"120\" y2=\"100\" stroke=\"#222\" stroke-width=\"1\" stroke-dasharray=\"5 4\"/><line x1=\"116\" y1=\"100\" x2=\"116\" y2=\"170\" stroke=\"#222\" stroke-width=\"1\" stroke-dasharray=\"5 4\"/><text x=\"70\" y=\"96\" fill=\"#222\" font-size=\"10\">50%</text><text x=\"102\" y=\"185\" fill=\"#222\" font-size=\"10\">30</text>\n<text x=\"320\" y=\"185\" fill=\"#222\" font-size=\"10\">100</text><text x=\"190\" y=\"202\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">pO₂ (mm Hg)</text><text x=\"8\" y=\"30\" fill=\"#222\" font-size=\"10\">% sat.</text><text x=\"230\" y=\"30\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"10\">95–97% in lungs</text>\n<text x=\"210\" y=\"80\" fill=\"#d6461e\" font-size=\"10\">right shift (red): more CO₂,</text><text x=\"210\" y=\"93\" fill=\"#d6461e\" font-size=\"10\">H⁺, temperature, DPG</text><text x=\"210\" y=\"106\" fill=\"#d6461e\" font-size=\"10\">→ O₂ given up more easily</text></svg>"
+     ]
+    },
+    {
+     "t": "points",
+     "title": "8.3 Transport of oxygen",
+     "items": [
+      "**97%** of O₂ goes bound to **haemoglobin**; only **3%** dissolved in plasma.",
+      "Each Hb has **4 Fe²⁺** → carries **4 O₂**: Hb + 4O₂ ⇄ Hb(4O₂) (oxyhaemoglobin).",
+      "Saturation depends on pO₂: **95–97%** at alveolar pO₂ ≈ 100 mm Hg; only **50%** at **30 mm Hg**; 100% is rare.",
+      "The curve is **sigmoid**; it shifts **right** with more **H⁺**, more **pCO₂**, higher **temperature**, more **2,3-DPG** (made in RBC glycolysis) — Hb then holds O₂ less tightly and gives it to tissues.",
+      "**Bohr effect**: shift due to CO₂. **Haldane effect**: oxyhaemoglobin acts as an acid (lowers pH), pushing CO₂ out of blood in the lungs.",
+      "**CO poisoning**: Hb binds CO about **250 times** more strongly than O₂ → stable **carboxyhaemoglobin** → tissues starve of O₂ (e.g. engine running in a closed garage)."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "8.3 Transport of carbon dioxide",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "8.3 Transport of carbon dioxide",
+     "items": [
+      "HCO₃⁻ leaves the RBC; **Cl⁻ enters** to balance charge = **chloride shift (Hamburger’s phenomenon)**.",
+      "In plasma HCO₃⁻ forms **NaHCO₃ / KHCO₃** (keeps blood pH); H⁺ is buffered by haemoglobin (reduced Hb).",
+      "In the lungs (low pCO₂) H⁺ + HCO₃⁻ → H₂CO₃ → CO₂ + H₂O, again by carbonic anhydrase."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Three forms",
+     "head": [
+      "Form",
+      "Share",
+      "How"
+     ],
+     "rows": [
+      [
+       "Dissolved in plasma (carbonic acid)",
+       "**7%**",
+       "dissolved"
+      ],
+      [
+       "Bicarbonate ions",
+       "**70%**",
+       "in RBCs: CO₂ + H₂O → H₂CO₃ → H⁺ + HCO₃⁻ by **carbonic anhydrase** (zinc enzyme, only in RBCs)"
+      ],
+      [
+       "Carbaminohaemoglobin",
+       "**23%**",
+       "CO₂ binds the **amino groups** of Hb; released where pCO₂ is low (lungs)"
+      ]
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "8.4 Regulation of breathing",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "8.4 Regulation of breathing",
+     "items": [
+      "Breathing rate: adult **about 12 per minute**, newborn **about 44 per minute**; involuntary.",
+      "Dual control — **nervous and chemical**; centres in the **pons and medulla**.",
+      "**Dorsal group** (medulla) = inspiratory centre; **ventrolateral group** (medulla) = inspiratory + expiratory; **pneumotaxic centre** (pons) mainly **limits inspiration**; **apneustic centre** (medulla) opposes the pneumotaxic centre.",
+      "Chemical stimulus: a rise in blood **CO₂** (acts directly); receptors in the **aortic arch** and carotid region.",
+      "**Hering–Breuer reflex**: stretch receptors → **vagus** → expiratory centre inhibits inspiration → protects lungs from over-inflation; sets depth and rhythm.",
+      "Links to the cerebral cortex allow voluntary control, but rising CO₂ limits breath-holding."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "8.5–8.6 Modified movements and disorders",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "8.5–8.6 Modified movements and disorders",
+     "items": [
+      "Modified movements (coughing, yawning…) express emotion or clear the airway; some voluntary.",
+      "Treatment ideas: quit smoking, avoid pollution, antibiotics if bacterial, inhalers for asthma, masks at work.",
+      "**Artificial ventilation**: open the airway + force air in and out (mouth-to-mouth or a **ventilator**) — saves people from drowning, choking, shock. A ventilator puts O₂ in, takes CO₂ out, helps breathing."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Common respiratory disorders",
+     "head": [
+      "Disorder",
+      "Main sign",
+      "Cause"
+     ],
+     "rows": [
+      [
+       "Emphysema",
+       "breakdown of **alveoli**, breathlessness",
+       "smoking, air pollution"
+      ],
+      [
+       "Chronic bronchitis",
+       "cough, breathlessness",
+       "smoking, pollution"
+      ],
+      [
+       "Acute bronchitis",
+       "inflamed bronchi, yellow mucus",
+       "viruses, bacteria"
+      ],
+      [
+       "Sinusitis",
+       "inflamed sinuses, discharge",
+       "viruses, bacteria"
+      ],
+      [
+       "Laryngitis",
+       "hoarse voice, sore throat",
+       "viruses, bacteria"
+      ],
+      [
+       "Pneumonia",
+       "inflamed lungs, fever, chest pain, blood in mucus",
+       "bacteria, viruses"
+      ],
+      [
+       "Asthma",
+       "**bronchioles constrict**, wheezing",
+       "**allergy** (pollen, foods, pet hair)"
+      ],
+      [
+       "Silicosis, asbestosis",
+       "inflammation, **fibrosis**",
+       "long exposure to silica, asbestos dust at work"
+      ]
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "8.7–8.8 Kinds of circulation",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "8.7–8.8 Kinds of circulation",
+     "items": [
+      "**Cyclosis**: cytoplasmic streaming — Paramecium, Amoeba, root hairs, WBCs (intracellular transport).",
+      "Sponges and coelenterates circulate outside water; flatworms — parenchymal circulation; roundworms — body-wall movement (no vessels)."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Circulation types",
+     "head": [
+      "Type",
+      "Feature",
+      "Examples"
+     ],
+     "rows": [
+      [
+       "Open",
+       "blood in body cavities (**haemocoel**); low pressure; usually **no respiratory pigment**",
+       "arthropods (cockroach), molluscs"
+      ],
+      [
+       "Closed",
+       "blood in vessels; exchange through **lymph**; high pressure; haemoglobin",
+       "vertebrates, higher molluscs, annelids"
+      ],
+      [
+       "Single (closed)",
+       "blood passes the heart **once** per round; heart holds only deoxygenated blood (**venous heart**)",
+       "fishes"
+      ],
+      [
+       "Double (closed)",
+       "blood passes the heart **twice**: **pulmonary** + **systemic** circulation",
+       "birds, mammals, humans"
+      ]
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "8.9 Blood and plasma",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "8.9 Blood and plasma",
+     "items": [
+      "Study of blood = **haematology**. Adult has **4–6 litres**; a **fluid connective tissue** from **mesoderm**; **pH 7.4**, salty, viscous, heavier than water.",
+      "**Plasma 55%** (straw-coloured) + **formed elements 44%**; separated by centrifuging.",
+      "Plasma: water; proteins (**albumin, globulin, properdin, prothrombin, fibrinogen**); salts (Na, K, Mg, Ca, Fe, Mn, Cl⁻, HCO₃⁻, PO₄³⁻); food (glucose, amino acids, fatty acids); wastes (urea, uric acid, creatinine); hormones, enzymes, vitamins; **heparin** (anticoagulant); cholesterol, antibodies; dissolved O₂, CO₂, N₂.",
+      "**Haematocrit**: RBC volume ÷ total blood volume (differs in men and women)."
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "8.10 Red blood corpuscles",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "8.10 Red blood corpuscles",
+     "items": [
+      "Most numerous cells; circular, **biconcave**, **no nucleus** (nucleated in **camel and llama**), no mitochondria.",
+      "Count: men **5.1–5.8 million/mm³**, women **4.3–5.2 million/mm³**; life **120 days**.",
+      "**Erythropoiesis**: foetus — **liver and spleen**; adult — **red bone marrow**; needs vitamin B₁₂, folic acid, iron; hormone **erythropoietin** from the **kidney** stimulates it.",
+      "Destroyed in liver and spleen (**graveyard of RBCs**). More RBCs = **polycythemia**; fewer = erythrocytopenia; low RBC/Hb = **anaemia**.",
+      "Each RBC ≈ **270 million Hb molecules**; Hb: men **14–17 g%**, women **13–15 g%**.",
+      "Hb = **2 α + 2 β** globin chains, each with an iron-porphyrin **haem** → 4 O₂ per Hb.",
+      "Breakdown: globin → amino acids; iron stored as **ferritin** in liver; porphyrin → **biliverdin** (green) → **bilirubin** (red-orange) → bile → faeces."
+     ]
+    }
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "8.11 White blood corpuscles",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "8.11 White blood corpuscles",
+     "items": [
+      "WBCs: colourless, nucleated, amoeboid; leave capillaries by **diapedesis**; **5000–11 000/mm³**.",
+      "< 4000 = **leucopenia** (HIV, TB, radiation); temporary rise = **leucocytosis** (infection, pregnancy, newborns); uncontrolled rise = **leukaemia**.",
+      "**Granulocytes** (72%; from myeloid stem cells; do not divide) vs **agranulocytes** (28%; from lymphoid stem cells; can divide)."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "WBC types",
+     "head": [
+      "Type",
+      "Share",
+      "Key features"
+     ],
+     "rows": [
+      [
+       "Neutrophil",
+       "**≈ 70%**",
+       "fine granules, 2–7-lobed nucleus, **phagocytic**; pus = dead neutrophils + tissue + microbes"
+      ],
+      [
+       "Eosinophil (acidophil)",
+       "1–3%",
+       "red with eosin, **bilobed** nucleus; rise in **allergy**; antihistamine, detoxify"
+      ],
+      [
+       "Basophil (cyanophil)",
+       "0.5–1%",
+       "big granules, twisted nucleus, non-phagocytic; secrete **heparin, histamine, serotonin**"
+      ],
+      [
+       "Lymphocyte",
+       "25–30%",
+       "**smallest** WBC; **B cells** (bone marrow — antibodies, humoral immunity), **T cells** (thymus — cell-mediated; helper, killer, memory, suppressor)"
+      ],
+      [
+       "Monocyte",
+       "3–5%",
+       "**largest** WBC, kidney-shaped nucleus; become **macrophages**"
+      ]
+     ]
+    }
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "8.12 Platelets and blood clotting",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "8.12 Platelets and blood clotting",
+     "items": [
+      "Platelets: cell fragments of **megakaryocytes** (bone marrow); no nucleus; **2.5–4.5 lakh/mm³**; fewer = **thrombocytopenia** → internal bleeding (falls in dengue).",
+      "They give platelet factors, form the **platelet plug**, secrete **serotonin** (vasoconstrictor).",
+      "Clotting starts by contact with a foreign surface (**intrinsic**) or damaged tissue (**extrinsic**) → a **cascade** of clotting factors **I–XIII** (VI not in use).",
+      "Thromboplastin → **prothrombinase**, which inactivates heparin and turns **prothrombin → thrombin**.",
+      "**Thrombin** turns soluble **fibrinogen → insoluble fibrin**; the fibrin mesh traps cells = **clot**."
+     ]
+    }
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "8.13 Heart — position and wall",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "8.13 Heart — position and wall",
+     "items": [
+      "Reddish-brown, hollow, fist-sized; about **300 g in men, 250 g in women**; in the **mediastinum**, apex tilted left, resting on the diaphragm. **Mesodermal**.",
+      "**Pericardium**: outer **fibrous** + inner **serous** (parietal and visceral layers) with about **50 ml pericardial fluid** (shock absorber, lubricant).",
+      "Wall: **epicardium** (outer, squamous), **myocardium** (thick cardiac muscle — contracts), **endocardium** (inner, squamous).",
+      "Outside: **coronary (atrioventricular) sulcus** between atria and ventricles; anterior and posterior **interventricular sulci** carry coronary vessels.",
+      "**Ligamentum arteriosum** joins the pulmonary trunk and aortic arch — remnant of the **ductus arteriosus**.",
+      "Aortic arch gives **brachiocephalic**, **left common carotid**, **left subclavian** arteries."
+     ]
+    }
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "8.13 Heart — chambers and valves",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "8.13 Heart — chambers and valves",
+     "items": [
+      "Atria: thin-walled receiving chambers; interatrial septum with **fossa ovalis** (remnant of the **foramen ovale**).",
+      "Ventricles: thick pumping chambers; **left wall ≈ 3 times thicker** than the right.",
+      "Inside the ventricles: **columnae carneae**; **chordae tendineae** tie the cusps to **papillary muscles**.",
+      "Faulty valves give an abnormal sound — **murmur**."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Openings and their guards",
+     "head": [
+      "Opening",
+      "Guard"
+     ],
+     "rows": [
+      [
+       "Inferior vena cava into right atrium",
+       "**Eustachian valve**"
+      ],
+      [
+       "Coronary sinus into right atrium",
+       "**Thebesian valve**"
+      ],
+      [
+       "Pulmonary veins (4) into left atrium",
+       "**no valves**"
+      ],
+      [
+       "Right atrium → right ventricle",
+       "**tricuspid valve**"
+      ],
+      [
+       "Left atrium → left ventricle",
+       "**bicuspid (mitral) valve**"
+      ],
+      [
+       "Ventricles → pulmonary trunk and aorta",
+       "**three semilunar valves** each"
+      ]
+     ]
+    }
+   ],
+   "n": 20
+  },
+  {
+   "t": "step",
+   "title": "8.13 Conducting system",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "8.13 Conducting system",
+     "items": [
+      "Heart is **myogenic** and **auto-rhythmic** — nodal tissue makes its own beat.",
+      "**SA node** (right atrium, near the superior vena cava opening) = **pacemaker** — starts each wave.",
+      "**AV node** (right atrial wall near the interatrial septum) = **pace-setter**.",
+      "**Bundle of His** (Tawara branches) through the interventricular septum → right and left branches → **Purkinje fibres** in ventricle walls → both ventricles contract together."
+     ]
+    }
+   ],
+   "n": 21
+  },
+  {
+   "t": "step",
+   "title": "8.14 Cardiac cycle",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — timing of one cardiac cycle",
+     "frames": [
+      "<svg viewBox=\"0 0 380 170\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"20\" y=\"30\" width=\"40\" height=\"26\" fill=\"#ff9a8a\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"60\" y=\"30\" width=\"280\" height=\"26\" fill=\"#ffe0d6\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"40\" y=\"48\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">AS 0.1</text><text x=\"200\" y=\"48\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">atrial diastole 0.7 s</text>\n<rect x=\"20\" y=\"70\" width=\"40\" height=\"26\" fill=\"#eee\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"60\" y=\"70\" width=\"120\" height=\"26\" fill=\"#1e6bd6\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"180\" y=\"70\" width=\"160\" height=\"26\" fill=\"#d6e8ff\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"120\" y=\"88\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#fff\" font-size=\"11\">VS 0.3 s</text><text x=\"260\" y=\"88\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">ventricular diastole 0.5 s</text>\n<rect x=\"180\" y=\"110\" width=\"160\" height=\"20\" fill=\"#c8f0c0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"260\" y=\"124\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">joint diastole 0.4 s</text>\n<line x1=\"60\" y1=\"100\" x2=\"60\" y2=\"140\" stroke=\"#d6461e\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"60\" y=\"154\" fill=\"#d6461e\" font-size=\"10\">lubb (AV valves close)</text><line x1=\"180\" y1=\"100\" x2=\"180\" y2=\"140\" stroke=\"#1e7d32\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"185\" y=\"154\" fill=\"#1e7d32\" font-size=\"10\">dub (semilunar close)</text>\n<text x=\"20\" y=\"20\" fill=\"#222\" font-size=\"10\">0 s</text><text x=\"340\" y=\"20\" fill=\"#222\" font-size=\"10\">0.8 s</text><text x=\"190\" y=\"166\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">one cardiac cycle = 0.8 s at 72 beats/min</text></svg>"
+     ]
+    },
+    {
+     "t": "points",
+     "title": "8.14 Cardiac cycle",
+     "items": [
+      "Filled atria stretch → SA node fires → **atrial systole** pushes blood into ventricles (Eustachian and Thebesian valves stop backflow).",
+      "Impulse → AV node → His → Purkinje → **ventricular systole**: right ventricle → pulmonary trunk, left → aorta.",
+      "AV (cuspid) valves close at the start of ventricular systole → **“lubb”**; semilunar valves close at the start of ventricular diastole → **“dub”**."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Times at 72 beats/min",
+     "head": [
+      "Event",
+      "Time"
+     ],
+     "rows": [
+      [
+       "Atrial systole",
+       "**0.1 s**"
+      ],
+      [
+       "Atrial diastole",
+       "0.7 s"
+      ],
+      [
+       "Ventricular systole",
+       "**0.3 s**"
+      ],
+      [
+       "Ventricular diastole",
+       "0.5 s"
+      ],
+      [
+       "Joint (complete) diastole",
+       "**0.4 s**"
+      ],
+      [
+       "Whole cycle",
+       "**0.8 s**"
+      ]
+     ]
+    }
+   ],
+   "n": 22
+  },
+  {
+   "t": "step",
+   "title": "8.14 Cardiac output and its control",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "8.14 Cardiac output and its control",
+     "items": [
+      "Heart rate **70–72 per minute**; stroke volume **≈ 70 ml**.",
+      "**Cardiac output = SV × HR = 70 × 72 = 5040 ml/min ≈ 5 litres/min**.",
+      "Nervous control: cardiovascular centre in the **medulla oblongata** gets input from **proprioceptors**, **chemoreceptors**, **baroreceptors**.",
+      "**Sympathetic** nerves (epinephrine) **speed up** the heart; **parasympathetic** (acetylcholine) **slow** it.",
+      "Chemical: hypoxia, acidosis, alkalosis lower activity; **epinephrine, norepinephrine** raise it; high blood **K⁺ and Na⁺** lower it; Ca²⁺ also matters.",
+      "A transplanted heart (no nerve supply) beats faster than normal; recipients need **immunosuppressants** for life."
+     ]
+    }
+   ],
+   "n": 23
+  },
+  {
+   "t": "step",
+   "title": "8.15 Blood vessels",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "8.15 Blood vessels",
+     "items": [
+      "Arteries lie deep, except radial, brachial, femoral. Lumen edge of artery looks **tessellated**.",
+      "**Portal vein** (e.g. **hepatic portal**): starts as capillaries in one organ and breaks into capillaries again in another (liver) before reaching the heart.",
+      "**Pulse**: pressure waves from ventricular systole; felt at the **radial** (wrist) and **carotid** (neck) arteries; pulse rate = heart rate.",
+      "**Tachycardia** > 100/min; **bradycardia** < 60/min."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Compare",
+     "head": [
+      "",
+      "Artery",
+      "Vein",
+      "Capillary"
+     ],
+     "rows": [
+      [
+       "Carries",
+       "blood away from heart (oxygenated, except **pulmonary artery**)",
+       "blood to heart (deoxygenated, except **pulmonary veins**)",
+       "exchange"
+      ],
+      [
+       "Wall",
+       "thick: tunica externa (collagen), **thick muscular-elastic media**, intima",
+       "same 3 layers, **thin media**, wide lumen",
+       "one layer of squamous cells + basement membrane, **fenestrae**"
+      ],
+      [
+       "Valves",
+       "none",
+       "**present**",
+       "none"
+      ],
+      [
+       "Flow",
+       "fast, high pressure, pulsatile",
+       "slow, low pressure",
+       "WBCs leave by diapedesis"
+      ]
+     ]
+    }
+   ],
+   "n": 24
+  },
+  {
+   "t": "step",
+   "title": "8.16 Blood pressure",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "8.16 Blood pressure",
+     "items": [
+      "Measured by a **sphygmomanometer** on the **brachial artery**, cuff at heart level.",
+      "First sound as the cuff deflates = **systolic**; sounds vanish = **diastolic**. The sounds = **Korotkoff sounds**.",
+      "Normal **120/80 mm Hg**; **pulse pressure = 120 − 80 = 40 mm Hg**.",
+      "**Hypotension** < 90/60; **hypertension** > 140/90 (threshold); **180/120 and above is dangerous** — harms heart, brain, kidneys.",
+      "BP rises with cardiac output, peripheral resistance (narrow vessels; **ADH / vasopressin**), blood volume, vessel length, viscosity, venous return, age; falls after blood loss. Women before menopause have slightly lower BP."
+     ]
+    }
+   ],
+   "n": 25
+  },
+  {
+   "t": "step",
+   "title": "8.16 Heart diseases and treatment",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "8.16 Heart diseases and treatment",
+     "items": [
+      "**Silent heart attack**: mild signs, more common in men. **Akash Manoj** (class X, Chennai) devised a non-invasive test using **FABP3** (fatty-acid-binding protein-3, the smallest blood protein) with UV light.",
+      "Hypertension can cause angina, myocardial infarction, **brain haemorrhage**, kidney failure."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Terms",
+     "head": [
+      "Term",
+      "Meaning"
+     ],
+     "rows": [
+      [
+       "Arteriosclerosis",
+       "hardening, loss of elasticity of arteries"
+      ],
+      [
+       "Atherosclerosis / CAD",
+       "fat, cholesterol, calcium, fibrous tissue narrow the coronary arteries"
+      ],
+      [
+       "Angina pectoris",
+       "chest pain (spreading to neck, jaw, left arm) from too little blood to heart muscle, often on exertion"
+      ],
+      [
+       "Myocardial infarction",
+       "heart attack — death of heart muscle"
+      ],
+      [
+       "Angiography",
+       "X-ray of heart vessels to find blocks"
+      ],
+      [
+       "Angioplasty",
+       "a **stent** placed at the block"
+      ],
+      [
+       "Bypass surgery",
+       "a piece of vein or artery from the arm or leg routes blood round the block"
+      ],
+      [
+       "Heart transplant",
+       "heart from a brain-dead or recently dead donor for end-stage failure"
+      ]
+     ]
+    }
+   ],
+   "n": 26
+  },
+  {
+   "t": "step",
+   "title": "8.17 Electrocardiogram (ECG)",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "8.17 Electrocardiogram (ECG)",
+     "items": [
+      "Recorded by an **electrocardiograph**: **4 limb electrodes** (2 arms, 2 legs) + **6 chest electrodes**.",
+      "Finds conduction defects, enlarged chambers, muscle damage, poor blood supply, cause of chest pain."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "ECG waves",
+     "head": [
+      "Wave",
+      "Shows"
+     ],
+     "rows": [
+      [
+       "P wave (small, upward)",
+       "**atrial depolarization**"
+      ],
+      [
+       "QRS complex (sharp)",
+       "**ventricular depolarization**"
+      ],
+      [
+       "T wave (small, wide)",
+       "**ventricular repolarization**"
+      ]
+     ]
+    }
+   ],
+   "n": 27
+  },
+  {
+   "t": "step",
+   "title": "8.18 Lymphatic system",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "8.18 Lymphatic system",
+     "items": [
+      "Lymph (“clear water”) = blood **without RBCs, platelets and some proteins**; tissue fluid enters lymph vessels.",
+      "Lymph returns to the veins by the **thoracic duct** and the **right lymphatic duct**.",
+      "System = lymph, vessels, lymph nodes, organs and tissues.",
+      "**Tonsils**: **five** lymphatic nodules in the pharynx; infection = **tonsillitis** (viral heals itself; bacterial needs antibiotics); removal = **tonsillectomy**."
+     ]
+    }
+   ],
+   "n": 28
   },
   {
    "t": "step",
@@ -163,40 +1081,60 @@
      "t": "table",
      "title": "Key facts",
      "head": [
-      "Topic",
-      "Fact",
+      "Quantity",
+      "Value / formula",
       "Remember it as"
      ],
      "rows": [
       [
        "Cardiac output",
-       "SV × HR",
-       "ml/min"
+       "CO = SV × HR = 70 × 72 ≈ 5 L/min",
+       "SV 70 ml, HR 72"
+      ],
+      [
+       "Cardiac cycle",
+       "60 ÷ HR (≈ 0.8 s)",
+       "AS 0.1, VS 0.3, JD 0.4"
       ],
       [
        "Pulse pressure",
-       "SP − DP",
+       "SP − DP = 120 − 80 = 40",
        "mm Hg"
       ],
       [
        "Vital capacity",
-       "TV + IRV + ERV",
-       "not RV"
+       "TV + IRV + ERV ≈ 4100–4600 ml",
+       "500 + 2500 + 1100"
       ],
       [
-       "Pacemaker",
-       "SA node",
-       "myogenic heart"
+       "Total lung capacity",
+       "VC + RV ≈ 5200–5800 ml",
+       "+ 1100–1200"
+      ],
+      [
+       "Alveolar pO₂ / pCO₂",
+       "104 / 40 mm Hg",
+       "blood in: 40 / 45"
+      ],
+      [
+       "O₂ transport",
+       "97% Hb, 3% plasma",
+       "—"
       ],
       [
        "CO₂ transport",
-       "mostly HCO₃⁻",
-       "chloride shift"
+       "70% HCO₃⁻, 23% carbamino-Hb, 7% plasma",
+       "—"
+      ],
+      [
+       "Counts",
+       "RBC ~5 million, WBC 5000–11 000, platelets 2.5–4.5 lakh per mm³",
+       "—"
       ]
      ]
     }
    ],
-   "n": 5
+   "n": 29
   },
   {
    "t": "step",
@@ -214,24 +1152,39 @@
      ],
      "rows": [
       [
-       "Calculate CO / PP / VC",
-       "numbers given",
+       "Cardiac numericals",
+       "CO, SV, HR, cycle time",
        "formula table"
       ],
       [
-       "Which effect",
-       "Bohr / Haldane",
-       "CO₂→O₂ vs O₂→CO₂"
+       "Lung volume sums",
+       "VC, TLC, IRV from the others",
+       "volume table"
       ],
       [
-       "Part of heart / ECG wave",
-       "QRS, SA node",
-       "learn the pairs"
+       "Gas transport %",
+       "O₂ and CO₂ forms",
+       "transport tables"
+      ],
+      [
+       "Cell ↔ feature",
+       "largest WBC, heparin, antibodies",
+       "WBC table"
+      ],
+      [
+       "Valve / node ↔ place",
+       "Thebesian, mitral, pacemaker",
+       "heart tables"
+      ],
+      [
+       "ECG wave ↔ event",
+       "P, QRS, T",
+       "ECG table"
       ]
      ]
     }
    ],
-   "n": 6
+   "n": 30
   },
   {
    "t": "step",
@@ -248,21 +1201,45 @@
      ],
      "rows": [
       [
-       "SV 70 ml, HR 75 — CO?",
-       "5250 ml/min."
+       "Stroke volume 80 ml, heart rate 75/min. Cardiac output?",
+       "80 × 75 = **6000 ml/min = 6 L/min**."
       ],
       [
-       "BP 130/90 — pulse pressure?",
-       "40 mm Hg."
+       "Cardiac output 5.6 L/min at 80 beats/min. Stroke volume?",
+       "5600 ÷ 80 = **70 ml**."
       ],
       [
-       "TV 500, IRV 2500, ERV 1000 — VC?",
-       "4000 ml."
+       "Heart rate 60/min. Length of one cardiac cycle?",
+       "60 ÷ 60 = **1 s**. (At 75/min it is 0.8 s.)"
+      ],
+      [
+       "BP 130/85 mm Hg. Pulse pressure?",
+       "130 − 85 = **45 mm Hg**."
+      ],
+      [
+       "TV 500 ml, IRV 2500 ml, ERV 1100 ml, RV 1200 ml. Find VC and TLC.",
+       "VC = 500 + 2500 + 1100 = **4100 ml**; TLC = 4100 + 1200 = **5300 ml**."
+      ],
+      [
+       "A person breathes 12 times a minute with TV 500 ml. Air breathed per minute? Air reaching alveoli?",
+       "12 × 500 = **6000 ml/min**; minus dead space 12 × 150 = 1800 → **4200 ml/min** reaches alveoli."
+      ],
+      [
+       "How many O₂ molecules can 100 Hb molecules carry?",
+       "100 × 4 = **400**."
+      ],
+      [
+       "Of 100 units of CO₂ from tissues, how many go as bicarbonate?",
+       "**70**."
+      ],
+      [
+       "Which part of the ECG is missing if atria do not depolarize?",
+       "The **P wave**."
       ]
      ]
     }
    ],
-   "n": 7
+   "n": 31
   },
   {
    "t": "step",
@@ -272,17 +1249,25 @@
    "blocks": [
     {
      "t": "points",
-     "title": "5 questions — answers in brackets",
+     "title": "13 questions — answers in brackets",
      "items": [
-      "Pacemaker? [SA node]",
-      "Valve between LA and LV? [bicuspid / mitral]",
-      "Form in which most CO₂ is carried? [bicarbonate]",
-      "Life of RBC? [about 120 days]",
-      "WBCs making antibodies? [lymphocytes]"
+      "Organ of gas exchange in spiders? [book lungs]",
+      "Flap closing the glottis? [epiglottis]",
+      "Lobes in the right lung? [3]",
+      "Number of alveoli? [about 700 million]",
+      "Residual volume? [1100–1200 ml]",
+      "Enzyme making carbonic acid in RBCs? [carbonic anhydrase]",
+      "Hamburger’s phenomenon? [chloride shift]",
+      "Centre limiting inspiration? [pneumotaxic centre, pons]",
+      "RBC life span? [120 days]",
+      "Largest WBC? [monocyte]",
+      "Valve at the coronary sinus? [Thebesian]",
+      "Pacemaker of the heart? [SA node]",
+      "QRS complex shows? [ventricular depolarization]"
      ]
     }
    ],
-   "n": 8
+   "n": 32
   },
   {
    "t": "step",
@@ -294,13 +1279,19 @@
      "t": "imp",
      "title": "Last look",
      "items": [
-      "CO = SV × HR; PP = SP − DP; VC = TV + IRV + ERV.",
-      "SA node pacemaker; lub = AV valves.",
-      "Bohr: CO₂ helps unload O₂."
+      "Respiratory surface table; human airway; 3 + 2 lobes; 700 million alveoli.",
+      "Inspiration active (diaphragm down); pO₂ 104 vs 40; pCO₂ 45 vs 40.",
+      "TV 500, IRV 2000–3000, ERV 1000–1100, RV 1100–1200, VC 4100–4600, TLC 5200–5800.",
+      "O₂ 97% on Hb; sigmoid curve; right shift; CO 250×.",
+      "CO₂ 70 / 23 / 7 %; chloride shift.",
+      "Open vs closed; single (fish) vs double (birds, mammals).",
+      "Plasma 55%; RBC, WBC (N 70, L 25–30, M 3–5, E 1–3, B 0.5–1 %), platelets; clotting cascade.",
+      "Heart valves, SA → AV → His → Purkinje; cycle 0.8 s; CO ≈ 5 L/min.",
+      "Vessels; BP 120/80; ECG P, QRS, T; lymph and tonsils."
      ]
     }
    ],
-   "n": 9
+   "n": 33
   },
   {
    "t": "step",
@@ -312,25 +1303,37 @@
      "t": "trick",
      "items": [
       [
-       "VC",
-       "never add RV."
+       "WBC order",
+       "“Never Let Monkeys Eat Bananas” = N > L > M > E > B (most → least)."
       ],
       [
-       "Cycle time",
-       "60 ÷ HR."
+       "Valves",
+       "Tri on the Right (“try right”); Bi / Mitral on the left."
+      ],
+      [
+       "Lung sums",
+       "VC = everything you can move; TLC = VC + what you can never move (RV)."
+      ],
+      [
+       "Lubb–dub",
+       "Lubb = AV valves shut (start of VS); Dub = semilunar shut (start of VD)."
       ]
      ]
     }
    ],
    "quick": 1,
-   "n": 10
+   "n": 34
   },
   {
    "t": "trap",
    "title": "Traps — where students lose marks",
    "items": [
-    "Adding residual volume into vital capacity.",
-    "Swapping Bohr and Haldane effects."
+    "Saying the pulmonary artery carries oxygenated blood — it carries deoxygenated blood.",
+    "Mixing pacemaker (SA node) with pace-setter (AV node).",
+    "Putting the tricuspid valve on the left side.",
+    "Saying most CO₂ travels as carbaminohaemoglobin — most goes as bicarbonate (70%).",
+    "Calling expiration active in normal breathing.",
+    "Adding RV into vital capacity."
    ]
   }
  ]
