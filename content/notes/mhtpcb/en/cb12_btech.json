@@ -2,9 +2,9 @@
  "id": "cb12_btech",
  "lesson": "Biotechnology",
  "title": "Biotechnology",
- "sub": "principles and tools (restriction enzymes, ligase, vectors), gene cloning, PCR, gel electrophoresis, applications, transgenic organisms, gene therapy, biosafety, biopatent, biopiracy",
- "read_min": 20,
- "paper_q": "",
+ "sub": "definitions and history; genetic engineering; tools — electrophoresis, PCR, restriction enzymes, vectors, hosts; steps of rDNA technology; gene libraries; applications in medicine (insulin, vaccines, gene therapy), agriculture (Bt crops, golden rice, Flavr Savr), molecular farming, transgenic animals; bioethics, environment and health effects; biopatents and biopiracy",
+ "read_min": 40,
+ "paper_q": "about 4–6 questions in the paper",
  "blocks": [
   {
    "t": "focus",
@@ -12,7 +12,7 @@
    "items": [
     {
      "stars": 3,
-     "topic": "Tools, PCR, cloning, transgenic organisms, gene therapy, biopatent",
+     "topic": "PCR steps and copy numbers, restriction enzymes and their ends, vectors and markers, rDNA steps, transgenic organisms and products, biopiracy cases",
      "form": "",
      "keys": [
       "cb_biotech"
@@ -32,25 +32,34 @@
      "root": "This lesson",
      "kids": [
       {
-       "h": "Biotechnology and genetic engineering"
+       "h": "12.1 Biotechnology: definitions; traditional and modern"
       },
       {
-       "h": "Tools: restriction enzymes (EcoRI), ligase, vectors (pBR322, Ti plasmid), hosts"
+       "h": "12.2 Genetic engineering; tools: electrophoresis, PCR"
       },
       {
-       "h": "Steps of gene cloning; gel electrophoresis"
+       "h": "12.2 Enzymes: nucleases, restriction enzymes; palindromes; sticky and blunt ends"
       },
       {
-       "h": "PCR: denaturation, annealing, extension"
+       "h": "12.2 Cloning vectors (plasmids, Ti plasmid); competent hosts"
       },
       {
-       "h": "Applications: insulin, vaccines, Bt crops, golden rice"
+       "h": "12.3 Steps of rDNA technology; genomic and cDNA libraries; selection by markers"
       },
       {
-       "h": "Transgenic animals; gene therapy (ADA)"
+       "h": "12.4 Applications: medicine (human proteins, insulin, vaccines, gene therapy)"
       },
       {
-       "h": "Biosafety, biopatent, biopiracy"
+       "h": "12.4 Agriculture: GMOs, Bt crops, golden rice, Flavr Savr; biopharmaceuticals"
+      },
+      {
+       "h": "12.4 Transgenic animals"
+      },
+      {
+       "h": "12.5 Bioethics  ·  12.6 Environmental effects  ·  12.7 Health effects; GEAC"
+      },
+      {
+       "h": "12.8 Biopatent and biopiracy"
       }
      ]
     }
@@ -67,13 +76,17 @@
      "t": "imp",
      "title": "Remember",
      "items": [
-      "**Restriction enzymes** = molecular scissors; **ligase** = molecular glue.",
-      "EcoRI comes from E. coli strain RY13.",
-      "**Vector**: carrier DNA (plasmid pBR322; Ti plasmid of Agrobacterium for plants).",
-      "**PCR**: 90–98 °C denaturation, 40–60 °C annealing, 70–75 °C extension (Taq polymerase); one cycle about 3–4 minutes; 2ⁿ copies after n cycles.",
-      "**Bt cotton** resists bollworms; **golden rice** has β-carotene.",
-      "The first biopatent: an engineered Pseudomonas that clears oil spills.",
-      "**Biopiracy**: using bioresources of a country without permission."
+      "**Biotechnology (OECD, 1981)**: applying science and engineering to process materials by biological agents for goods and services for human welfare. Word by **Karl Ereky (1919)**.",
+      "**Genetic engineering (rDNA technology, gene cloning)**: directed in-vitro manipulation of genetic material.",
+      "**PCR**: in-vitro amplification of a chosen DNA segment by repeated heating and cooling.",
+      "**Restriction enzymes (molecular scissors)**: endonucleases that cut DNA at specific recognition sequences.",
+      "**Palindrome**: a DNA sequence that reads the same 5′→3′ on both strands.",
+      "**Vector**: a DNA molecule that carries foreign DNA into a host and replicates there.",
+      "**Recombinant (chimeric) DNA**: vector DNA joined with foreign (passenger) DNA.",
+      "**Transformation**: uptake of naked DNA by a host cell.",
+      "**Gene therapy**: treating disease by replacing, altering or adding a gene.",
+      "**GMO / transgenic organism**: one whose genome was deliberately changed by genetic engineering.",
+      "**Biopatent**: a patent on a biological invention. **Biopiracy**: taking bio-resources or traditional knowledge and patenting them without benefit to the source country."
      ]
     }
    ],
@@ -81,20 +94,69 @@
   },
   {
    "t": "step",
-   "title": "PCR in three steps",
+   "title": "12.1 Biotechnology — meaning and phases",
    "goal": "understand, then use",
    "min": 3,
    "blocks": [
     {
      "t": "points",
-     "title": "PCR in three steps",
+     "title": "12.1 Biotechnology — meaning and phases",
      "items": [
-      "After n cycles: 2ⁿ copies of the gene."
+      "Word by **Karl Ereky (1919)** for large-scale production of pigs.",
+      "Uses microbiology, genetics, biochemistry, chemical engineering, maths, statistics, computers. Biological agents = cells, microbes, enzymes or their products.",
+      "**Traditional biotechnology**: fermentation (curd, ghee, soma, vinegar, cheese, wine) — more art than science.",
+      "**Modern biotechnology**: **rDNA technology** by **Stanley Cohen and Herbert Boyer (1973)**; also PCR, microarrays, cell culture and fusion, bioprocessing; ownership of technology matters.",
+      "Core techniques: **genetic engineering** (changing DNA/RNA) + **chemical engineering** (sterile production of vaccines, enzymes, acids, vitamins, drugs).",
+      "**John E. Smith (1996)** defined genetic engineering as forming new combinations of heritable material by inserting nucleic acid made outside cells into a vector so it propagates in a new host."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "12.2 Separating molecules — electrophoresis",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "12.2 Separating molecules — electrophoresis",
+     "items": [
+      "Molecules differ in size, charge, solubility, light absorption → gel permeation, ion-exchange chromatography, spectroscopy, mass spectrometry, **electrophoresis**.",
+      "**Electrophoresis**: separation of charged molecules in an electric field; **DNA is negative → moves to the anode (+)**; **small fragments move faster**.",
+      "Kinds: **agarose gel**, **PAGE**, **SDS-PAGE**."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "12.2 Polymerase chain reaction",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — temperature steps of one PCR cycle",
+     "frames": [
+      "<svg viewBox=\"0 0 380 190\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"30\" y1=\"20\" x2=\"30\" y2=\"160\" stroke=\"#222\" stroke-width=\"1.5\"/><line x1=\"30\" y1=\"160\" x2=\"370\" y2=\"160\" stroke=\"#222\" stroke-width=\"1.5\"/>\n<path d=\"M30 140 L60 40 L120 40 L140 110 L200 110 L215 70 L290 70 L305 40 L365 40\" fill=\"none\" stroke=\"#d6461e\" stroke-width=\"3\"/>\n<text x=\"90\" y=\"32\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">denaturation</text><text x=\"90\" y=\"56\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">90–98 °C</text><text x=\"170\" y=\"102\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">annealing</text><text x=\"170\" y=\"126\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">40–60 °C</text>\n<text x=\"252\" y=\"62\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">extension</text><text x=\"252\" y=\"86\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">70–75 °C (Taq)</text><text x=\"335\" y=\"32\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">next cycle</text>\n<text x=\"200\" y=\"180\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">one cycle ≈ 3–4 min; after n cycles → 2ⁿ copies</text><text x=\"5\" y=\"15\" fill=\"#222\" font-size=\"10\">°C</text></svg>"
+     ]
+    },
+    {
+     "t": "points",
+     "title": "12.2 Polymerase chain reaction",
+     "items": [
+      "By **Kary Mullis (1985)**; machine = **thermal cycler**; tubes = **Eppendorf tubes**.",
+      "Needs: template DNA, the four **dNTPs**, **two primers in excess**, **heat-stable DNA polymerase**, **Mg²⁺**.",
+      "One cycle ≈ **3–4 min**; repeated **20–30 times**; **after n cycles → 2ⁿ copies**; a billion copies in a few hours.",
+      "Product purified by gel electrophoresis, sequenced, then put into a cloning vector."
      ]
     },
     {
      "t": "table",
-     "title": "One PCR cycle",
+     "title": "PCR steps",
      "head": [
       "Step",
       "Temperature",
@@ -103,40 +165,553 @@
      "rows": [
       [
        "Denaturation",
-       "90–98 °C",
-       "strands separate"
+       "**90–98 °C**",
+       "DNA strands separate"
       ],
       [
        "Annealing",
-       "40–60 °C",
-       "primers pair"
+       "**40–60 °C**",
+       "primers pair with complementary DNA"
       ],
       [
-       "Extension",
-       "70–75 °C",
-       "Taq polymerase adds nucleotides"
+       "Primer extension",
+       "**70–75 °C**",
+       "**Taq** (heat-stable) DNA polymerase adds nucleotides — about 2 minutes"
       ]
      ]
     }
    ],
-   "n": 3
+   "n": 5
   },
   {
    "t": "step",
-   "title": "Gene cloning",
+   "title": "12.2 Enzymes — restriction endonucleases",
    "goal": "understand, then use",
    "min": 3,
    "blocks": [
     {
      "t": "points",
-     "title": "Gene cloning",
+     "title": "12.2 Enzymes — restriction endonucleases",
      "items": [
-      "Isolate DNA → cut with a restriction enzyme → join into a vector with ligase → put into the host → select (antibiotic resistance) → grow and get the product.",
-      "Gel electrophoresis separates DNA by size; small pieces move farther."
+      "Biological tools: **enzymes**, **cloning vectors**, **competent hosts**. Enzymes used: lysozyme, nucleases, restriction endonucleases, **DNA ligase**, DNA polymerase, alkaline phosphatase, reverse transcriptase.",
+      "**Exonucleases** cut from the ends; **endonucleases** cut inside.",
+      "Restriction enzymes **restrict** virus growth in bacteria; the bacterium protects its own DNA by **methylating** the sites.",
+      "Discovered by **Smith, Nathans and Arber** — **Nobel Prize 1978**.",
+      "Recognition sequences are **4–8 nucleotides** long and **palindromic**.",
+      "Types: **I** (cuts + methylates together, e.g. EcoK); **II** (separate cutting and methylation; cut inside the palindrome; **used in rDNA work**, e.g. EcoRI, BglI — thousands known); **III** (cut at non-palindromic sites, e.g. HpaI, MboII)."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Book table",
+     "head": [
+      "Enzyme",
+      "Source",
+      "Ends"
+     ],
+     "rows": [
+      [
+       "Alu I",
+       "*Arthrobacter luteus*",
+       "blunt (AG↓CT)"
+      ],
+      [
+       "Bam HI",
+       "*Bacillus amyloliquefaciens* H",
+       "sticky (G↓GATCC)"
+      ],
+      [
+       "EcoRI",
+       "*Escherichia coli* RY13",
+       "sticky (G↓AATTC)"
+      ],
+      [
+       "Hind II",
+       "*Haemophilus influenzae* Rd",
+       "blunt (GTC↓GAC)"
+      ]
      ]
     }
    ],
-   "n": 4
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "12.2 Palindromes, sticky and blunt ends",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — EcoRI makes sticky ends",
+     "frames": [
+      "<svg viewBox=\"0 0 380 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><text x=\"20\" y=\"35\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">5′ – G | A A T T C – 3′</text><text x=\"20\" y=\"60\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">3′ – C T T A A | G – 5′</text>\n\n<text x=\"20\" y=\"95\" fill=\"#222\" font-size=\"13\">5′–G</text><text x=\"20\" y=\"118\" fill=\"#222\" font-size=\"13\">3′–C T T A A</text><text x=\"200\" y=\"95\" fill=\"#222\" font-size=\"13\">A A T T C–3′</text><text x=\"250\" y=\"118\" fill=\"#222\" font-size=\"13\">G–5′</text>\n<text x=\"20\" y=\"142\" fill=\"#222\" font-size=\"10\">cut between G and A on both strands → single-stranded AATT tails = sticky ends</text><text x=\"250\" y=\"30\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"11\">palindrome:</text><text x=\"250\" y=\"45\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"10\">reads the same 5′→3′</text><text x=\"250\" y=\"58\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"10\">on both strands</text></svg>"
+     ]
+    },
+    {
+     "t": "points",
+     "title": "12.2 Palindromes, sticky and blunt ends",
+     "items": [
+      "EcoRI site: 5′-**GAATTC**-3′ / 3′-CTTAAG-5′ — cut between **G and A** on both strands.",
+      "**Sticky (cohesive, staggered) ends**: short single-stranded overhangs that pair easily with matching ends — ideal for joining.",
+      "**Blunt ends**: straight cut across both strands (e.g. Alu I, Hind II).",
+      "Using the **same enzyme** on donor DNA and vector gives matching sticky ends; **DNA ligase** seals them."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "12.2 Cloning vectors and hosts",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "12.2 Cloning vectors and hosts",
+     "items": [
+      "Vectors: **plasmids** (pBR322, pUC, **Ti plasmid**), **bacteriophages** (lambda, M13), cosmids, phagemids, **BAC**, **YAC**, transposons, baculoviruses, MACs. Plasmids and phages are most used.",
+      "A good vector: **ori** (independent replication, many copies); easily enters hosts; **marker genes** (antibiotic resistance); a **unique restriction site** inside a marker; promoter, operator, ribosome-binding site.",
+      "Natural plasmids lack all these, so vectors are built: **pBR322**, pBR320, pACYC177. pBR322 is the most common.",
+      "**Ti plasmid** (tumour-inducing) of ***Agrobacterium tumefaciens*** (crown gall disease) has **T-DNA**, a transposon that inserts into plant chromosomes — used to make **transgenic plants**.",
+      "**Competent hosts**: mostly ***E. coli*** (also *Bacillus*, *Haemophilus*, *Helicobacter pylori*); in plants E. coli and *A. tumefaciens*."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "12.3 Steps of rDNA technology",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "12.3 Steps of rDNA technology",
+     "items": [
+      "Selection example (book): cutting pBR322 with **Pst I** knocks out the **ampicillin-resistance** gene, so recombinant cells become **ampicillin-sensitive** (they still resist tetracycline).",
+      "**CCMB, Hyderabad**: premier centre for modern biology, DNA fingerprinting and molecular animal breeding."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Gene cloning",
+     "head": [
+      "Step",
+      "What is done"
+     ],
+     "rows": [
+      [
+       "a Isolate DNA",
+       "donor cells blended + detergent; DNA purified, **spooled on a glass rod**; cut with a restriction enzyme → choose the fragment with the gene (**passenger / foreign DNA**) or take it from a library"
+      ],
+      [
+       "b Insert into vector",
+       "vector (e.g. pBR322) cut with the **same** restriction enzyme; joined by **DNA ligase** → **recombinant (chimeric) DNA**"
+      ],
+      [
+       "c Transfer into host",
+       "**transformation** helped by **Ca²⁺**; or direct methods — **electroporation, microinjection, lipofection, gene gun (biolistic)**, ultrasonication; plants via **Ti plasmid**"
+      ],
+      [
+       "d Select transformed cells",
+       "by **marker genes** (pBR322 has ampicillin- and tetracycline-resistance genes)"
+      ],
+      [
+       "e Multiply",
+       "transformed cells grown in fresh medium; rDNA copies with them"
+      ],
+      [
+       "f Express and harvest",
+       "product (alcohol, enzyme, antibiotic, protein) purified by **downstream processing** in bioreactors"
+      ]
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "12.3 Gene libraries",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "12.3 Gene libraries",
+     "items": [
+      "A gene library = many DNA sequences of an organism, each cloned in a vector for easy purification, storage and study."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Two libraries",
+     "head": [
+      "",
+      "Genomic library",
+      "cDNA library"
+     ],
+     "rows": [
+      [
+       "Contains",
+       "clones of the **whole genome**",
+       "DNA copied from **mRNA** by **reverse transcriptase**"
+      ],
+      [
+       "Useful for",
+       "**prokaryotes** (no repetitive DNA)",
+       "**eukaryotes only** (skips introns, regulatory and repetitive DNA)"
+      ]
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "12.4 Applications in medicine — human proteins",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "12.4 Applications in medicine — human proteins",
+     "items": [
+      "Biotech also gives stem-cell technology, genetic counselling, forensic tools, gene probes, fingerprinting, karyotyping, personalised medicines."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Human proteins made by rDNA technology (book table)",
+     "head": [
+      "Disease",
+      "Protein"
+     ],
+     "rows": [
+      [
+       "Anaemia",
+       "**erythropoietin**"
+      ],
+      [
+       "Asthma",
+       "interleukin-1 receptor"
+      ],
+      [
+       "Atherosclerosis",
+       "platelet-derived growth factor"
+      ],
+      [
+       "Parturition",
+       "relaxin"
+      ],
+      [
+       "Blood clots",
+       "**tissue plasminogen activator (TPA)**, urokinase"
+      ],
+      [
+       "Cancer",
+       "interferons, tumour necrosis factor, interleukins, macrophage-activating factor"
+      ],
+      [
+       "Diabetes",
+       "**insulin**"
+      ],
+      [
+       "Emphysema",
+       "**α₁-antitrypsin**"
+      ],
+      [
+       "Haemophilia A / B",
+       "**factor VIII / factor IX**"
+      ],
+      [
+       "Hepatitis B",
+       "hepatitis B vaccine"
+      ]
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "12.4 Recombinant insulin and vaccines",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "12.4 Recombinant insulin and vaccines",
+     "items": [
+      "Insulin: peptide hormone of **β cells**; found by **Sharpey-Schafer (1916)**.",
+      "**Itakura et al. (1977)** chemically made DNA for chains **A and B** and put each into a separate **pBR322**, next to the **β-galactosidase** gene; rDNA insulin design by **Gilbert and Villa-Komaroff (1978)**.",
+      "Each plasmid went into a separate *E. coli*; the chains were harvested and insulin released by **trypsin** treatment.",
+      "Vaccines give **active acquired immunity**; recombinant vaccines: naked DNA, viral-vector and plant-derived vaccines.",
+      "**Edible (oral) vaccines**: an antigen gene expressed in a plant; eating the plant part vaccinates — e.g. **GM bananas against hepatitis B**; potato, tomato, soybean, alfalfa, cereals proposed.",
+      "**Melt-in-the-mouth** flu vaccine made by ***Bacillus subtilis*** — placed under the tongue; cheap and easy to store."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "12.4 Gene therapy",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "12.4 Gene therapy",
+     "items": [
+      "Over **5000** single-gene disorders known: sickle-cell anaemia, thalassaemia, Tay–Sachs, cystic fibrosis, Huntington’s chorea, haemophilia, alkaptonuria, albinism.",
+      "Uses: replace missing genes; kill or revert cancer cells; vaccinate; block viral replication; control tissue growth; heal tissue.",
+      "Delivery: **ex vivo** (cells taken out, gene added, returned — e.g. Parkinson’s); **in vivo** (gene put straight into target tissue, e.g. into a tumour); **virosomes** (liposome + inactivated HIV), bionic chips.",
+      "**Germ-line gene therapy**: in sperms, eggs, early embryos — passes to offspring; **not allowed in humans** (technical, ethical reasons).",
+      "**Somatic-cell gene therapy**: only the patient is changed (bone marrow, liver, lung cells…) — the only feasible option; trials for cancer, arthritis, **SCID**, Gaucher’s disease, familial hypercholesterolaemia, haemophilia, PKU, cystic fibrosis, sickle-cell anaemia, Duchenne dystrophy, thalassaemia."
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "12.4 GM crops — pest resistance",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "12.4 GM crops — pest resistance",
+     "items": [
+      "First transgenic plant: **tobacco**. > 60 transgenic dicots and monocots (maize, oat, rice, wheat); tomato, soybean, potato, sugar beet, grapes, brinjal, cotton.",
+      "Plants as **bioreactors** (molecular farming) for interferons, edible vaccines, antibodies, amino acids.",
+      "**Bt cotton**: carries the **cry gene** of *Bacillus thuringiensis*; its protein forms **crystals** in spores.",
+      "In the insect midgut the **high pH + proteinase** release the toxic core → midgut paralysis and cell damage within minutes. Active against **Lepidoptera, Diptera, Coleoptera**.",
+      "Bt sprays were limited because the protein is unstable in the field.",
+      "Other insect-resistance genes: **cowpea trypsin inhibitor**; **α-amylase inhibitor** from adzuki bean (*Phaseolus*) put into tobacco — works against *Zabrotes subfasciatus* and *Callosobruchus chinensis*."
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "12.4 GM crops — nutrition and shelf life",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "12.4 GM crops — nutrition and shelf life",
+     "items": [
+      "**Golden rice** and **golden mustard** (Swiss researchers): **β-carotene** (provitamin A) → fights vitamin A deficiency and **night blindness**.",
+      "Iron deficiency hits ~**30%** of people; **ferritin** genes from soybean and *Phaseolus* put into rice.",
+      "Oil crops improved with **Arabidopsis** genes; herbicide-tolerant maize, wheat; virus- and bacteria-resistant tomato, potato, tobacco; protein-rich seeds (methionine, lysine, tryptophan); stress-tolerant plants.",
+      "**Flavr Savr tomato**: **antisense** gene blocks **polygalacturonase** (pectin-breaking enzyme) → stays firm, long shelf life."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Transgenic functional foods (book table)",
+     "head": [
+      "Substance",
+      "Crop",
+      "Gene / use"
+     ],
+     "rows": [
+      [
+       "Provitamin A",
+       "rice",
+       "phytoene synthase, lycopene cyclase — antioxidant"
+      ],
+      [
+       "Vitamin E",
+       "canola",
+       "γ-tocopherol methyl transferase"
+      ],
+      [
+       "Flavonoids",
+       "tomato",
+       "chalcone isomerase"
+      ],
+      [
+       "Fructans",
+       "sugar beet",
+       "low-calorie sugar"
+      ],
+      [
+       "Iron",
+       "rice",
+       "ferritin, metallothionein, phytase"
+      ]
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "12.4 Biopharmaceuticals from plants",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "12.4 Biopharmaceuticals from plants",
+     "items": [
+      "**Human growth hormone** from the **chloroplast DNA of tobacco**.",
+      "Humanised antibodies against **HIV, RSV, herpes simplex**; patient-specific vaccines against **B-cell lymphoma**.",
+      "Tobacco making mussel **“superglue”** proteins — for surgical repairs.",
+      "Plants with marine-algal genes giving oil like **cod-liver oil**; plants making **artemisinin** (antimalarial); GM **opium poppy** for stronger painkillers.",
+      "Plants also as factories for starch, lipids, perfumes, lubricants, **biodegradable plastics**, energy crops."
+     ]
+    }
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "12.4 Transgenic animals",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "12.4 Transgenic animals",
+     "items": [
+      "A transgenic animal carries foreign DNA in **every cell, including germ cells**, so it is inherited.",
+      "Uses: medical research, toxicology tests, developmental genetics, gene-regulation studies, drug production and testing.",
+      "Breeding gains: Holstein cow **6000 L** milk a year (best 8000–10 000) vs 2000–3000 a century ago; hens **250 eggs** vs 70."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Examples",
+     "head": [
+      "Animal",
+      "Use / gene"
+     ],
+     "rows": [
+      [
+       "Mouse",
+       "model for disease; **Philip Leder** (Harvard) — breast-cancer mouse with oncogenes **myc and ras**"
+      ],
+      [
+       "Dairy cattle",
+       "extra **β- and κ-casein** genes → β-casein ↑ 8–20%, κ-casein ×2"
+      ],
+      [
+       "Cow “Tracy” (Scotland, 1990)",
+       "human protein in milk; milk can carry lactoferrin, α-lactalbumin, serum albumin, bile-salt lipase; one cow could supply the world’s **factor IX**"
+      ],
+      [
+       "Cows for antibodies",
+       "immunised to make human antibodies"
+      ],
+      [
+       "Sheep",
+       "**human growth hormone** gene → growth, meat; bacterial **cys E, cys M** genes → more and better **wool** (keratin)"
+      ],
+      [
+       "Pig",
+       "growth; heart size like man’s → **xenotransplantation**"
+      ],
+      [
+       "Fish (salmon, catfish, Tilapia, carp, trout…)",
+       "growth hormone, crystallin, hygromycin-resistance genes → growth, cold tolerance"
+      ],
+      [
+       "Fowl",
+       "disease resistance, feed efficiency, low-fat eggs, better meat"
+      ]
+     ]
+    }
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "12.5–12.7 Bioethics and risks",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "12.5–12.7 Bioethics and risks",
+     "items": [
+      "**Bioethics**: moral judgement on biological issues — IVF, sperm banks, gene therapy, cloning, euthanasia, prenatal selection.",
+      "Concerns: animal suffering, loss of species integrity, human ↔ animal gene transfer, risks to environment, health, biodiversity.",
+      "Environment: more herbicide use; weeds gaining resistance by cross-pollination — **RoundUp-ready soybean**; **Bt corn** harms **Monarch butterflies** (non-target).",
+      "Health: **allergy** — a **Brazil-nut** gene put into soybean (for more methionine) caused reactions in nut-allergic people; unknown long-term effects; new proteins; antibiotic- or vaccine-resistant pathogens.",
+      "India’s regulator: **GEAC (Genetic Engineering Approval Committee)** — approves GMO research and release."
+     ]
+    }
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "12.8 Biopatent",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "12.8 Biopatent",
+     "items": [
+      "A patent = grant + specification + claims; it is the inventor’s property and can be sold.",
+      "Biopatents for microbe strains, cell lines, GM strains, DNA sequences, processes and products.",
+      "India grants **process patents, not product patents**.",
+      "Duration (book): **5 years from grant or 7 years from filing, whichever is less**.",
+      "**First biopatent**: a genetically engineered ***Pseudomonas*** that clears **oil spills**.",
+      "“Control of plant gene expression” (seeds that will not germinate — **terminator** idea) by Delta and Pine Land + USDA was **not granted in India** — a threat to food security."
+     ]
+    }
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "12.8 Biopiracy",
+   "goal": "understand, then use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "12.8 Biopiracy",
+     "items": [
+      "**Biopiracy**: unauthorised use of biological resources or traditional knowledge, patented without benefit to the source country.",
+      "Rich nations are poor in biodiversity; developing nations have biodiversity and traditional knowledge (food crops, resource management, medicines).",
+      "Need: **genetic literacy** in schools and colleges."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Indian cases",
+     "head": [
+      "Case",
+      "What happened"
+     ],
+     "rows": [
+      [
+       "**Neem**",
+       "USDA and **W. R. Grace** sought a European patent (early 1990s) on fungicidal neem oil — biopiracy of Indian knowledge"
+      ],
+      [
+       "**Basmati**",
+       "USPTO patent to **RiceTec Inc** (Texas, 1997) on “Basmati rice lines and grains” (**Texmati**); after protests all 20 claims rejected (**March 2001**)"
+      ],
+      [
+       "**Haldi (turmeric)**",
+       "healing-property patent to two researchers of the University of Mississippi (**March 1995**); **CSIR** challenged it and it was **cancelled**"
+      ]
+     ]
+    }
+   ],
+   "n": 20
   },
   {
    "t": "step",
@@ -148,40 +723,50 @@
      "t": "table",
      "title": "Key facts",
      "head": [
-      "Topic",
-      "Fact",
+      "Item",
+      "Value / fact",
       "Remember it as"
      ],
      "rows": [
       [
-       "Scissors / glue",
-       "restriction enzyme / ligase",
-       ""
-      ],
-      [
        "PCR copies",
-       "2ⁿ",
-       "n cycles"
+       "2ⁿ after n cycles",
+       "30 cycles ≈ 10⁹"
       ],
       [
-       "Plant vector",
-       "Ti plasmid",
-       "Agrobacterium tumefaciens"
+       "PCR temperatures",
+       "90–98 / 40–60 / 70–75 °C",
+       "melt, stick, build"
       ],
       [
-       "Bt cotton",
-       "bollworm resistant",
-       "cry genes"
+       "PCR cycle time",
+       "3–4 min (extension ~2 min)",
+       "20–30 cycles"
       ],
       [
-       "Golden rice",
-       "β-carotene",
-       "vitamin A"
+       "Recognition site",
+       "4–8 bp, palindromic",
+       "type II used"
+      ],
+      [
+       "EcoRI",
+       "G↓AATTC",
+       "sticky AATT tails"
+      ],
+      [
+       "Biopatent (book)",
+       "5 yr from grant or 7 yr from filing, the lesser",
+       "India: process patents"
+      ],
+      [
+       "Bt toxin",
+       "cry gene; high gut pH + proteinase",
+       "Lepidoptera, Diptera, Coleoptera"
       ]
      ]
     }
    ],
-   "n": 5
+   "n": 21
   },
   {
    "t": "step",
@@ -199,24 +784,34 @@
      ],
      "rows": [
       [
-       "Tool → job",
-       "ligase",
-       "joins DNA"
+       "PCR numericals",
+       "copies after n cycles, time",
+       "formula table"
       ],
       [
-       "PCR step / time",
-       "annealing",
-       "40–60 °C"
+       "Enzyme ↔ job / source",
+       "ligase, EcoRI, Taq, reverse transcriptase",
+       "enzyme step"
       ],
       [
-       "Copies after n cycles",
-       "2ⁿ",
-       ""
+       "Steps in order",
+       "rDNA, PCR, selection",
+       "step tables"
+      ],
+      [
+       "Product ↔ organism",
+       "Flavr Savr, golden rice, Bt cotton, Tracy",
+       "application tables"
+      ],
+      [
+       "Ethics / law",
+       "GEAC, biopatent, neem, basmati, haldi",
+       "last steps"
       ]
      ]
     }
    ],
-   "n": 6
+   "n": 22
   },
   {
    "t": "step",
@@ -233,21 +828,41 @@
      ],
      "rows": [
       [
-       "Copies after 5 PCR cycles (one DNA)?",
-       "2⁵ = 32."
+       "How many DNA copies from one double-stranded molecule after 10 PCR cycles?",
+       "2¹⁰ = **1024**."
       ],
       [
-       "Vector for plants?",
-       "Ti plasmid."
+       "Starting with 5 molecules, how many after 6 cycles?",
+       "5 × 2⁶ = **320**."
       ],
       [
-       "First disease treated by gene therapy?",
-       "ADA deficiency."
+       "At 4 minutes per cycle, how long do 25 cycles take?",
+       "25 × 4 = **100 minutes** (≈ 1 h 40 min)."
+      ],
+      [
+       "How many cycles to get at least 1000 copies from one molecule?",
+       "2¹⁰ = 1024 → **10 cycles**."
+      ],
+      [
+       "Foreign DNA is put into the BamHI site inside the tetracycline-resistance gene of pBR322. How are recombinants picked?",
+       "They grow on **ampicillin** but **not on tetracycline** (tet gene broken)."
+      ],
+      [
+       "Which end type does Alu I give?",
+       "**Blunt** (AG↓CT)."
+      ],
+      [
+       "Why use cDNA, not genomic DNA, to make a human protein in E. coli?",
+       "Bacteria cannot remove **introns**; cDNA (from mRNA) has none."
+      ],
+      [
+       "Which enzyme is blocked in Flavr Savr tomato?",
+       "**Polygalacturonase** (by an antisense gene)."
       ]
      ]
     }
    ],
-   "n": 7
+   "n": 23
   },
   {
    "t": "step",
@@ -257,17 +872,25 @@
    "blocks": [
     {
      "t": "points",
-     "title": "5 questions — answers in brackets",
+     "title": "13 questions — answers in brackets",
      "items": [
-      "Source of Taq polymerase? [Thermus aquaticus]",
-      "Molecular glue? [ligase]",
-      "DNA moves to which electrode? [positive]",
-      "Foreign DNA is also called? [passenger DNA]",
-      "Bt cotton resists? [bollworms]"
+      "Who coined biotechnology? [Karl Ereky, 1919]",
+      "rDNA technology founders? [Cohen and Boyer, 1973]",
+      "Inventor of PCR? [Kary Mullis, 1985]",
+      "Heat-stable polymerase in PCR? [Taq polymerase]",
+      "Direction of DNA in gel? [towards the anode (+)]",
+      "Enzyme that joins DNA? [DNA ligase]",
+      "Plasmid in crown gall? [Ti plasmid of Agrobacterium tumefaciens]",
+      "Most common cloning vector? [pBR322]",
+      "Library from mRNA? [cDNA library]",
+      "Rice with β-carotene? [golden rice]",
+      "First transgenic cow? [Tracy, 1990]",
+      "Indian GMO regulator? [GEAC]",
+      "First biopatent? [oil-eating Pseudomonas]"
      ]
     }
    ],
-   "n": 8
+   "n": 24
   },
   {
    "t": "step",
@@ -279,13 +902,19 @@
      "t": "imp",
      "title": "Last look",
      "items": [
-      "Scissors = restriction enzyme; glue = ligase.",
-      "PCR: denature–anneal–extend; 2ⁿ copies; 3–4 min a cycle.",
-      "Ti plasmid; Bt cotton; golden rice."
+      "Ereky 1919; OECD 1981; Cohen–Boyer 1973.",
+      "Electrophoresis: DNA → anode, small faster; agarose, PAGE.",
+      "PCR: Mullis 1985; 90–98, 40–60, 70–75 °C; 2ⁿ.",
+      "Restriction enzymes: Smith–Nathans–Arber 1978; types I–III; palindromes; sticky vs blunt; table.",
+      "Vectors: pBR322, Ti, phages, BAC, YAC; ori, markers; hosts E. coli.",
+      "rDNA steps a–f; Pst I and amp-sensitivity; genomic vs cDNA libraries.",
+      "Medicine: protein table, insulin (Itakura 1977), edible vaccines, gene therapy (somatic only).",
+      "Agriculture: Bt cry, golden rice, Flavr Savr, biopharmaceuticals.",
+      "Transgenic animals; bioethics; Brazil-nut soybean; GEAC; biopatent; neem, basmati, haldi."
      ]
     }
    ],
-   "n": 9
+   "n": 25
   },
   {
    "t": "step",
@@ -297,21 +926,37 @@
      "t": "trick",
      "items": [
       [
-       "PCR copies",
-       "2ⁿ."
+       "PCR temperatures",
+       "“Melt at 95, stick at 50, build at 72.”"
+      ],
+      [
+       "Copy count",
+       "double each cycle: 2, 4, 8 … 2ⁿ."
+      ],
+      [
+       "Marker trick",
+       "gene inserted inside a resistance gene → that antibiotic now KILLS the recombinant."
+      ],
+      [
+       "Biopiracy trio",
+       "Neem (fungicide), Basmati (Texmati), Haldi (wound healing) — all fought back by India."
       ]
      ]
     }
    ],
    "quick": 1,
-   "n": 10
+   "n": 26
   },
   {
    "t": "trap",
    "title": "Traps — where students lose marks",
    "items": [
-    "Swapping restriction enzyme and ligase.",
-    "Wrong PCR step order."
+    "Saying DNA moves to the cathode — it moves to the anode.",
+    "Using genomic DNA of a eukaryote to express a protein in bacteria (introns stay).",
+    "Saying germ-line gene therapy is done in humans.",
+    "Thinking type I restriction enzymes are used in rDNA work — type II are.",
+    "Mixing golden rice (vitamin A) with iron-rice (ferritin).",
+    "Saying India grants product patents — only process patents (book)."
    ]
   }
  ]
