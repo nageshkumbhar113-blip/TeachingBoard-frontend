@@ -569,7 +569,7 @@
     // the first picture of the recording = the question screen (the dry pass ended on the last screen)
     for (const [sel, on] of [['.sh-end', 0], ['.sh-exp', 0], ['.sh-card', 1], ['.sh-hook', 1], ['.timer', 1]]) el.querySelector(sel)?.classList.toggle('hide', !on);
     el.querySelectorAll('.opt').forEach(o => o.classList.remove('right', 'dim'));
-    await post('/api/rec/ready');
+    await document.fonts.ready; await post('/api/rec/ready', { view: [innerWidth, innerHeight] });
     while (!(await api('/api/rec/go?id=' + encodeURIComponent(id))).go) await sleep(300);
     const token = { id }; run = token; const T0 = Date.now(); window.__T0 = T0; window.__CAP = [];
     await shortPlay(q, token, qs.length);

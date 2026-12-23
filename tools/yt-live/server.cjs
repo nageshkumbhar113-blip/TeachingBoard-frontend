@@ -342,6 +342,22 @@ const YT = require('./yt.cjs');
 const NFILE = path.join(__dirname, 'night.json');
 const NS = Object.assign({ done: {}, used: {}, playlists: {}, lists: {}, fails: {} }, readJ(NFILE, {}));
 const saveNS = () => fs.writeFileSync(NFILE, JSON.stringify(NS, null, 1));
+// 2026-12-23: the Shorts made up to now came out half black (OBS moved the page) → all go private and are made again
+if (!NS.fixShorts1223) {
+  NS.hide = [...(NS.hide || []), ...Object.values(NS.shorts || {}).map(s => s.vid)];
+  NS.shortsBad = { ...(NS.shortsBad || {}), ...(NS.shorts || {}) }; NS.shorts = {}; NS.shortFails = {};
+  NS.caps = (NS.caps || []).filter(c => !NS.hide.includes(c.vid)); NS.fixShorts1223 = 1; saveNS();
+}
+async function hideBad() {   // videos.update (50 units each) — waits for the daily quota like the captions
+  for (const vid of [...(NS.hide || [])]) {
+    try { await YT.call('PUT', '/videos?part=status', { id: vid, status: { privacyStatus: 'private' } }); NS.hide = NS.hide.filter(x => x !== vid); saveNS(); log('short made private', vid); }
+    catch (e) { if (/404|not found/i.test(e.message)) { NS.hide = NS.hide.filter(x => x !== vid); saveNS(); } else { log('short hide wait', vid, e.message.slice(0, 100)); return; } }
+  }
+}
+setInterval(() => hideBad().catch(() => {}), 20 * 60e3); setTimeout(() => hideBad().catch(() => {}), 30e3);
+// YouTube gives 10,000 units a day; one upload costs 1,600 — so only a few Shorts a day, the lives come first
+const pacDay = () => new Date(Date.now() - 8 * 3600e3).toISOString().slice(0, 10);   // the quota day starts at midnight Pacific
+const shortsLeft = () => { const d = NS.shortDay || {}; return (+settings().shortsPerDay || 2) - (d.d === pacDay() ? d.n : 0); };
 const NIGHT = { busy: false, msg: 'off' };
 const nightCfg = () => Object.assign({ on: false, start: '22:00', end: '05:00', courses: ['sch4-mr', 'sch7-mr'], publish: { 'sch4-mr': ['16:00', '16:30'], 'sch7-mr': ['19:00', '19:30'] }, liveMin: 65 }, settings().night || {});
 const hm = s => { const [h, m] = String(s).split(':').map(Number); return h * 60 + (m || 0); };
@@ -402,6 +418,23 @@ function publishSlot(course) {
   return null;
 }
 const wait = ms => new Promise(r => setTimeout(r, ms));
+// OBS moves/scales the page item when the canvas size changes (2026-12-23: every Short came out shifted left and ×1.78,
+// half the screen black). So after each size change: page item back to 0,0, scale 1 — and checked; a wrong size stops the recording.
+async function pageSize(w, h) {
+  await obsRequest('SetInputSettings', { inputName: PAGE_SRC, inputSettings: { width: w, height: h } });
+  const v = await obsRequest('SetVideoSettings', { baseWidth: w, baseHeight: h, outputWidth: w, outputHeight: h });
+  if (!v.requestStatus?.result) throw new Error('OBS size: ' + (v.requestStatus?.comment || ''));
+  const sceneName = (await obsRequest('GetCurrentProgramScene')).responseData?.currentProgramSceneName;
+  const sceneItemId = (await obsRequest('GetSceneItemId', { sceneName, sourceName: PAGE_SRC })).responseData?.sceneItemId;
+  if (!sceneName || sceneItemId == null) throw new Error('OBS: page item not found');
+  await obsRequest('SetSceneItemTransform', { sceneName, sceneItemId, sceneItemTransform: { positionX: 0, positionY: 0, scaleX: 1, scaleY: 1, rotation: 0, alignment: 5, boundsType: 'OBS_BOUNDS_NONE', cropLeft: 0, cropRight: 0, cropTop: 0, cropBottom: 0 } });
+  for (let i = 0; i < 20; i++) {   // the browser source takes a moment to take its new size
+    const t = (await obsRequest('GetSceneItemTransform', { sceneName, sceneItemId })).responseData?.sceneItemTransform || {};
+    if (t.positionX === 0 && t.positionY === 0 && t.scaleX === 1 && t.scaleY === 1 && t.sourceWidth === w && t.sourceHeight === h) return;
+    await wait(500);
+  }
+  throw new Error(`OBS page item is not ${w}×${h} at 0,0`);
+}
 async function nightLive(j, test = false, win = null) {
   REC.cur = j; NIGHT.busy = true; j.ready = false; j.go = false; j.end = null;
   let vid = '';
@@ -409,8 +442,7 @@ async function nightLive(j, test = false, win = null) {
     if (!YT.ready()) throw new Error('YouTube login needed: http://localhost:4990/yt/login');
     await obsUp();
     if ((await obsRequest('GetStreamStatus')).responseData?.outputActive) throw new Error('OBS is already live');
-    await obsRequest('SetInputSettings', { inputName: PAGE_SRC, inputSettings: { width: 1920, height: 1080 } }).catch(() => {});   // a Short left it standing
-    await obsRequest('SetVideoSettings', { baseWidth: 1920, baseHeight: 1080, outputWidth: 1920, outputHeight: 1080 }).catch(() => {});
+    await pageSize(1920, 1080);   // a Short may have left it standing
     await obsRequest('SetProfileParameter', { parameterCategory: 'SimpleOutput', parameterName: 'VBitrate', parameterValue: '4000' }).catch(() => {});
     // 1. the thumbnail (OBS takes a picture of the page)
     NIGHT.msg = `${j.title}: thumbnail`;
@@ -502,15 +534,24 @@ function shortMeta(j, sh, vid) {
 async function makeShort(j, vid, publishAt, tdir) {
   const mp4 = path.join(tdir, j.base + ' short.mp4');
   try {
+    if (shortsLeft() <= 0) { log('short: today\'s Shorts done (quota)', j.code); return; }
     NIGHT.msg = `${j.title}: Short`;
-    j.ready = false; j.go = false; j.end = null;
+    j.ready = false; j.go = false; j.end = null; j.view = null;
     await obsRequest('SetRecordDirectory', { recordDirectory: path.join(REC_DIR, '_raw') }); fs.mkdirSync(path.join(REC_DIR, '_raw'), { recursive: true });
     await obsRequest('SetProfileParameter', { parameterCategory: 'SimpleOutput', parameterName: 'RecQuality', parameterValue: 'Stream' }).catch(() => {});
-    await obsRequest('SetInputSettings', { inputName: PAGE_SRC, inputSettings: { width: 1080, height: 1920 } });
-    const v = await obsRequest('SetVideoSettings', { baseWidth: 1080, baseHeight: 1920, outputWidth: 1080, outputHeight: 1920 });
-    if (!v.requestStatus?.result) throw new Error('OBS size: ' + (v.requestStatus?.comment || ''));
+    await pageSize(1080, 1920);
     await pageUrl(`?rec=${j.id}&short=1&t=${Date.now()}`); await until(() => j.ready, 10 * 60e3, 'short ready');
     if (j.ready === 'none') throw new Error('no question fits a Short');
+    if (j.view && (j.view[0] !== 1080 || j.view[1] !== 1920)) throw new Error('Short page is ' + j.view.join('×'));
+    // a picture of what OBS really records: the right edge and the top must be the page, not black
+    const shot = (await obsRequest('GetSourceScreenshot', { sourceName: (await obsRequest('GetCurrentProgramScene')).responseData.currentProgramSceneName, imageFormat: 'png', imageWidth: 270, imageHeight: 480 })).responseData?.imageData;
+    if (!shot) throw new Error('OBS gave no picture of the Short');
+    const img = require('pngjs').PNG.sync.read(Buffer.from(shot.split(',')[1], 'base64')), dark = (x, y) => { const k = (y * img.width + x) * 4; return img.data[k] + img.data[k + 1] + img.data[k + 2] < 40; };
+    let bad = 0, all = 0;
+    for (let y = 0; y < img.height; y += 4) for (const x of [2, img.width - 3]) { all++; if (dark(x, y)) bad++; }
+    for (let x = 0; x < img.width; x += 4) for (const y of [2, img.height - 3]) { all++; if (dark(x, y)) bad++; }
+    fs.writeFileSync(path.join(REC_DIR, '_raw', 'short-check.png'), Buffer.from(shot.split(',')[1], 'base64'));
+    if (bad / all > 0.05) throw new Error(`Short screen is not full (${Math.round(bad / all * 100)}% black edge) — not recorded`);
     await obsRequest('StartRecord');
     await until(async () => (await obsRequest('GetRecordStatus')).responseData?.outputActive, 20000, 'short record start');
     await wait(1200); j.go = true;
@@ -523,6 +564,7 @@ async function makeShort(j, vid, publishAt, tdir) {
     const at = Math.max(publishAt ? Date.parse(publishAt) : Date.now(), (NS.shortAt || 0) + 30 * 60e3, Date.now() + 20 * 60e3);
     NS.shortAt = at; publishAt = new Date(at).toISOString();
     const pub = false;
+    { const d = NS.shortDay && NS.shortDay.d === pacDay() ? NS.shortDay : { d: pacDay(), n: 0 }; d.n++; NS.shortDay = d; saveNS(); }
     const svid = await YT.upload(mp4, { title, description, tags: stags, publishAt: pub ? null : publishAt, privacy: pub ? 'public' : 'private', lang: vlangOf(j) === 'en' ? 'en' : 'mr' });
     (NS.shorts = NS.shorts || {})[j.code] = { vid: svid, of: vid, at: new Date().toISOString(), publishAt };
     if ((sh.captions || []).length) (NS.caps = NS.caps || []).push({ vid: svid, lang: vlangOf(j) === 'en' ? 'en' : 'mr', srt: srtOf(sh.captions, 1200, sh.ms), tries: 0 });
@@ -532,8 +574,7 @@ async function makeShort(j, vid, publishAt, tdir) {
     try { if ((await obsRequest('GetRecordStatus')).responseData?.outputActive) await obsRequest('StopRecord'); } catch { /* */ }
   } finally {
     j.end = null;
-    await obsRequest('SetInputSettings', { inputName: PAGE_SRC, inputSettings: { width: 1920, height: 1080 } }).catch(() => {});
-    await obsRequest('SetVideoSettings', { baseWidth: 1920, baseHeight: 1080, outputWidth: 1920, outputHeight: 1080 }).catch(() => {});
+    await pageSize(1920, 1080).catch(e => log('OBS back to 1920×1080:', e.message));
   }
 }
 // captions (owner 2026-12-23: YouTube search reads the words of a video; it cannot write Marathi well itself)
@@ -569,6 +610,7 @@ async function nightRestore() {
 // 📱 Shorts of the lives made before Shorts existed (owner 2026-12-23: "ज्यांचे short झाले नाहीत त्यांचे आधी"): one per tick,
 // only outside the live windows (05–09, 14–15, 21–22), so the lives keep their time
 async function shortBacklog() {
+  if (shortsLeft() <= 0) return false;
   const shorts = NS.shorts || {}, sf = NS.shortFails = NS.shortFails || {};
   const code = Object.keys(NS.done).find(k => NS.done[k].ok && NS.done[k].vid && !shorts[k] && (sf[k] || 0) < 2);
   if (!code) return false;
@@ -640,7 +682,7 @@ http.createServer(async (req, res) => {
     if (p === '/api/rec/preview') return send(res, 200, recJob({ id: 'preview', course: u.searchParams.get('course'), subject: u.searchParams.get('subject'), lesson: u.searchParams.get('lesson'), li: +u.searchParams.get('li') || 1, no: +u.searchParams.get('no') || 1 }));
     if (p === '/api/rec/status') return send(res, 200, { msg: REC.msg, cur: REC.cur && REC.cur.title, left: REC.queue.length, done: REC.done });
     if (p === '/api/rec/job') { const j = REC.cur && REC.cur.id === u.searchParams.get('id') ? REC.cur : null; return send(res, 200, j ? { ...j, end: undefined } : { none: true }); }
-    if (p === '/api/rec/ready' && req.method === 'POST') { const j = JSON.parse(await body(req)); if (REC.cur && REC.cur.id === j.id) REC.cur.ready = j.none ? 'none' : true; return send(res, 200, { ok: true }); }
+    if (p === '/api/rec/ready' && req.method === 'POST') { const j = JSON.parse(await body(req)); if (REC.cur && REC.cur.id === j.id) { REC.cur.ready = j.none ? 'none' : true; if (j.view) REC.cur.view = j.view; } return send(res, 200, { ok: true }); }
     if (p === '/api/rec/go') return send(res, 200, { go: !!(REC.cur && REC.cur.id === u.searchParams.get('id') && REC.cur.go) });
     if (p === '/api/rec/end' && req.method === 'POST') { const j = JSON.parse(await body(req)); if (REC.cur && REC.cur.id === j.id) REC.cur.end = j; return send(res, 200, { ok: true }); }
     if (p === '/api/chat') { const since = +u.searchParams.get('since') || 0; return send(res, 200, { seq: chat.seq, msgs: chat.msgs.filter(m => m.n > since).slice(-200) }); }
