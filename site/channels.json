@@ -1,0 +1,44 @@
+{
+ "youtube": "https://www.youtube.com/@NksEducation2323",
+ "courses": [
+  {
+   "match": "(scholar|शिष्य).*(4\\s*(th|थी)|चौथी)|(4\\s*(th|थी)|चौथी).*(scholar|शिष्य)",
+   "name": "4थी शिष्यवृत्ती",
+   "wa": "https://whatsapp.com/channel/0029VbEFtV64Y9luWGmv8B3M"
+  },
+  {
+   "match": "(scholar|शिष्य).*(7\\s*(th|वी)|सातवी)|(7\\s*(th|वी)|सातवी).*(scholar|शिष्य)",
+   "name": "7वी शिष्यवृत्ती",
+   "wa": "https://whatsapp.com/channel/0029VbEmMXiGpLHOxhoa8n00"
+  },
+  {
+   "match": "AISSEE|sainik|सैनिक",
+   "name": "सैनिक स्कूल",
+   "wa": "https://whatsapp.com/channel/0029VbEI0OJF1YlWzWNmlV1Q"
+  },
+  {
+   "match": "MAHA\\s*TET.*(गणित|Math)",
+   "name": "MAHA TET पेपर 2 गणित-विज्ञान",
+   "wa": "https://whatsapp.com/channel/0029VbEE98K9mrGj3rtDFG2S",
+   "tg": "https://t.me/NKsMahaTET2MS"
+  },
+  {
+   "match": "MAHA\\s*TET.*(सामाजिक|Social)",
+   "name": "MAHA TET पेपर 2 सामाजिक शास्त्रे",
+   "wa": "https://whatsapp.com/channel/0029VbEE98K9mrGj3rtDFG2S",
+   "tg": "https://t.me/NKsTET2SS"
+  },
+  {
+   "match": "MAHA\\s*TET",
+   "name": "MAHA TET पेपर 1",
+   "wa": "https://whatsapp.com/channel/0029VbEE98K9mrGj3rtDFG2S",
+   "tg": "https://t.me/NksTETpaper1"
+  },
+  {
+   "match": "MHT[\\s-]*CET",
+   "name": "MHT-CET",
+   "wa": "https://whatsapp.com/channel/0029VbEB60LKgsNv0dMke533"
+  }
+ ],
+ "note": "owner 2026-12-24: the app's 👥 Group button reads this (student-app/groups.js); match = course-name regex"
+}
