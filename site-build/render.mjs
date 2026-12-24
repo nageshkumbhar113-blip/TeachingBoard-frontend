@@ -34,7 +34,7 @@ const mediaLinks = e => (e.media || []).length > 1
   : [];
 // one page, two courses (owner 2026-12-24): MHT-CET → PCM and PCB, each its own free test (both English medium)
 const PAGE_COURSES = {
-  'mht-cet': [['PCM · Engineering', 'MHT-CET PCM (Physics, Chemistry, Maths — English Medium)'], ['PCB · Medical / Pharmacy', 'MHT-CET PCB (Physics, Chemistry, Biology — English Medium)']],
+  'mht-cet': [['PCM · Engineering', 'MHT-CET PCM (Physics, Chemistry, Maths — English Medium)'], ['PCB · Pharmacy / Agriculture', 'MHT-CET PCB (Physics, Chemistry, Biology — English Medium)']],
 };
 const freeButtons = (e, fl, text) => {
   const pc = PAGE_COURSES[e.slug];
@@ -317,7 +317,7 @@ function grownTour(e, fl, kind) {
     end: '<p>क्लासला रोज जाणं-येणं आणि हजारो रुपये फी, त्याऐवजी घरीच, रोज थोडा वेळ, आणि प्रत्येक प्रश्नाचं स्पष्टीकरण. Notes, tests, महा-Test आणि प्रगतीचा अहवाल हे सगळं एकाच app मध्ये.</p>',
   } : {
     who: 'MHT-CET च्या तयारीत आमचा course विद्यार्थ्यांना कशी मदत करतो. शेवटी free test आहे.',
-    media: '<p>हा course <b>English medium</b> मध्ये आहे: प्रश्न, उकल आणि notes English मध्ये, बोर्डाच्या पुस्तकांतल्या शब्दांत. <b>PCM</b> (Engineering) आणि <b>PCB</b> (Medical, Pharmacy) दोन्ही आहेत.</p>',
+    media: '<p>हा course <b>English medium</b> मध्ये आहे: प्रश्न, उकल आणि notes English मध्ये, बोर्डाच्या पुस्तकांतल्या शब्दांत. <b>PCM</b> (Engineering) आणि <b>PCB</b> (Pharmacy, Agriculture) दोन्ही आहेत.</p>',
     lessons: ['<p>MHT-CET चा अभ्यासक्रम 11वी आणि 12वी दोन्हीचा आहे, आणि बहुतेक प्रश्न 12वीतून येतात. बहुतेक विद्यार्थी थेट mock tests देतात. गुण कमी आले की कोणता धडा कच्चा आहे हेच कळत नाही.</p><p>आमच्याकडे प्रत्येक धड्याच्या वेगळ्या tests आहेत, आणि प्रत्येक धड्याच्या 4 पातळ्या: सोपी, मध्यम, कठीण आणि मिक्स.</p>',
       ul([['शाळेत किंवा कॉलेजमध्ये "Rotational Dynamics" शिकवला की', 'त्याच आठवड्यात त्याच धड्याची test द्यायची.'], ['प्रत्येक धड्याच्या notes:', 'सूत्रं, व्याख्या आणि सोडवलेली उदाहरणं.'], ['Physics, Chemistry आणि Maths किंवा Biology', 'सगळे धडे, बोर्डाच्या क्रमाने.']]),
       'बोर्ड परीक्षा आणि CET दोन्हीची तयारी एकाच वेळी होते, आणि एकही धडा मागे राहत नाही.'],

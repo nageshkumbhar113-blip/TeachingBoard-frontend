@@ -19,7 +19,7 @@ const SAY_NEW = [
   [/MAHA TET/g, 'महा टीईटी'], [/MHT-CET/g, 'एम एच टी सी ई टी'], [/\bCET\b/g, 'सी ई टी'], [/\bTET\b/g, 'टीईटी'], [/\bOMR\b/g, 'ओ एम आर'],
   [/\bPCM\b/g, 'पी सी एम'], [/\bPCB\b/g, 'पी सी बी'], [/English medium/g, 'इंग्लिश मीडियम'], [/\bEnglish\b/g, 'इंग्लिश'], [/Rotational Dynamics/g, 'रोटेशनल डायनॅमिक्स'],
   [/\bPhysics\b/g, 'फिजिक्स'], [/\bChemistry\b/g, 'केमिस्ट्री'], [/\bMaths\b/g, 'मॅथ्स'], [/\bBiology\b/g, 'बायोलॉजी'], [/\bEngineering\b/g, 'इंजिनिअरिंग'],
-  [/\bMedical\b/g, 'मेडिकल'], [/\bPharmacy\b/g, 'फार्मसी'], [/\bnotes\b/g, 'नोट्स'], [/\bmock\b/g, 'मॉक'], [/\bunits\b/g, 'युनिट्स'], [/\bTuition\b/g, 'ट्युशन'],
+  [/\bMedical\b/g, 'मेडिकल'], [/\bPharmacy\b/g, 'फार्मसी'], [/\bAgriculture\b/g, 'ॲग्रिकल्चर'], [/\bnotes\b/g, 'नोट्स'], [/\bmock\b/g, 'मॉक'], [/\bunits\b/g, 'युनिट्स'], [/\bTuition\b/g, 'ट्युशन'],
   [/\bpracticals\b/g, 'प्रॅक्टिकल्स'], [/\bsheet\b/g, 'शीट'], [/(\d+)वी–(\d+)वी/g, '$1वी ते $2वी']];
 const SAY_BASE = [
   [/NKs EduOrbit/g, 'एन के एस एज्युऑर्बिट'], [/NMMS/g, 'एन एम एम एस'], [/Digital Teacher/g, 'डिजिटल टीचर'], [/(\d+)–(\d+)/g, '$1 ते $2'],
