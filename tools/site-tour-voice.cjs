@@ -14,11 +14,20 @@ const speak = async (text, rate) => { const tts = new MsEdgeTTS(); try { await t
     audioStream.on('data', d => parts.push(d)); audioStream.on('end', () => { clearTimeout(tm); res(Buffer.concat(parts)); }); audioStream.on('error', e => { clearTimeout(tm); rej(e); }); }); } finally { try { tts.close(); } catch (e) {} } };
 const hash = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return h.toString(36); };
 // how Aarohi should say what is written (the screen keeps the written form)
-const SAY = [[/NKs EduOrbit/g, 'एन के एस एज्युऑर्बिट'], [/NMMS/g, 'एन एम एम एस'], [/Digital Teacher/g, 'डिजिटल टीचर'], [/(\d+)–(\d+)/g, '$1 ते $2'],
+const SAY_NEW = [
+  // MAHA TET and MHT-CET tours (2026-12-24): every English word said the way a teacher says it
+  [/MAHA TET/g, 'महा टीईटी'], [/MHT-CET/g, 'एम एच टी सी ई टी'], [/\bCET\b/g, 'सी ई टी'], [/\bTET\b/g, 'टीईटी'], [/\bOMR\b/g, 'ओ एम आर'],
+  [/\bPCM\b/g, 'पी सी एम'], [/\bPCB\b/g, 'पी सी बी'], [/English medium/g, 'इंग्लिश मीडियम'], [/\bEnglish\b/g, 'इंग्लिश'], [/Rotational Dynamics/g, 'रोटेशनल डायनॅमिक्स'],
+  [/\bPhysics\b/g, 'फिजिक्स'], [/\bChemistry\b/g, 'केमिस्ट्री'], [/\bMaths\b/g, 'मॅथ्स'], [/\bBiology\b/g, 'बायोलॉजी'], [/\bEngineering\b/g, 'इंजिनिअरिंग'],
+  [/\bMedical\b/g, 'मेडिकल'], [/\bPharmacy\b/g, 'फार्मसी'], [/\bnotes\b/g, 'नोट्स'], [/\bmock\b/g, 'मॉक'], [/\bunits\b/g, 'युनिट्स'], [/\bTuition\b/g, 'ट्युशन'],
+  [/\bpracticals\b/g, 'प्रॅक्टिकल्स'], [/\bsheet\b/g, 'शीट'], [/(\d+)वी–(\d+)वी/g, '$1वी ते $2वी']];
+const SAY_BASE = [
+  [/NKs EduOrbit/g, 'एन के एस एज्युऑर्बिट'], [/NMMS/g, 'एन एम एम एस'], [/Digital Teacher/g, 'डिजिटल टीचर'], [/(\d+)–(\d+)/g, '$1 ते $2'],
   [/\bAnalytics\b/g, 'ॲनालिटिक्स'], [/\bInternet\b/g, 'इंटरनेट'], [/\bnet\b/g, 'नेट'], [/\bTest\b/g, 'टेस्ट'], [/\btests?\b/g, m => (m === 'tests' ? 'टेस्ट' : 'टेस्ट')],
   [/\bapp\b/gi, 'ॲप'], [/\bresult\b/g, 'रिझल्ट'], [/\blogin\b/g, 'लॉगिन'], [/\bdata\b/g, 'डेटा'], [/\bplan\b/g, 'प्लॅन'], [/\bnotification\b/g, 'नोटिफिकेशन'],
   [/\brecharge\b/g, 'रिचार्ज'], [/\bphone\b/g, 'फोन'], [/\bcourse\b/g, 'कोर्स'], [/\bGuide\b/g, 'गाईड'], [/\bfree\b/g, 'फ्री'], [/\bdownload\b/g, 'डाउनलोड'], [/"/g, '']];
-const spoken = t => SAY.reduce((s, [a, b]) => s.replace(a, b), t);
+const SAY = [...SAY_NEW, ...SAY_BASE];
+const sayWith = (R, t) => R.reduce((s, [a, b]) => s.replace(a, b), t), spoken = t => sayWith(SAY, t);
 
 (async () => {
   if (!fs.existsSync(path.join(SITE, 'exams'))) throw new Error('build the pages first: node site-build/build.mjs (writes site-out)');
@@ -39,10 +48,12 @@ const spoken = t => SAY.reduce((s, [a, b]) => s.replace(a, b), t);
   const idxF = path.join(OUT, 'index.json'), idx = fs.existsSync(idxF) ? JSON.parse(fs.readFileSync(idxF, 'utf8')) : {};
   let made = 0;
   for (const t of all) {
-    const h = hash(t); if (idx[h] && fs.existsSync(path.join(OUT, h + '.mp3'))) continue;
+    // index value = the words Aarohi said; an old file (value 1) is made again only when the new SAY rules change its words
+    const h = hash(t), said = idx[h] === 1 ? sayWith(SAY_BASE, t) : idx[h];
+    if (idx[h] && said === spoken(t) && fs.existsSync(path.join(OUT, h + '.mp3'))) continue;
     let buf = null; for (let n = 0; n < 3 && !buf; n++) buf = await speak(spoken(t), 12).catch(e => { console.log('retry', e.message); return null; });
     if (!buf) { console.log('FAILED:', t.slice(0, 60)); continue; }
-    fs.writeFileSync(path.join(OUT, h + '.mp3'), buf); idx[h] = 1; made++;
+    fs.writeFileSync(path.join(OUT, h + '.mp3'), buf); idx[h] = spoken(t); made++;
   }
   const keep = new Set([...all].map(hash));
   if (process.argv.includes('--clean')) for (const h of Object.keys(idx)) if (!keep.has(h)) { delete idx[h]; fs.rmSync(path.join(OUT, h + '.mp3'), { force: true }); }

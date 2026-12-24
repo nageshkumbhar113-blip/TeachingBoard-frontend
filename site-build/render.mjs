@@ -32,7 +32,13 @@ const MEDIUM = { mr: 'मराठी माध्यम', semi: 'सेमी �
 const mediaLinks = e => (e.media || []).length > 1
   ? e.media.map(m => ({ lang: m.lang, label: MEDIUM[m.lang] || m.lang, href: freeLink({ ...e, batch: m.batch }) }))
   : [];
+// one page, two courses (owner 2026-12-24): MHT-CET → PCM and PCB, each its own free test (both English medium)
+const PAGE_COURSES = {
+  'mht-cet': [['PCM · Engineering', 'MHT-CET PCM (Physics, Chemistry, Maths — English Medium)'], ['PCB · Medical / Pharmacy', 'MHT-CET PCB (Physics, Chemistry, Biology — English Medium)']],
+};
 const freeButtons = (e, fl, text) => {
+  const pc = PAGE_COURSES[e.slug];
+  if (pc) return `<div class="media">${pc.map(([label, batch]) => `<a class="btn" lang="en" href="${esc(freeLink({ ...e, batch }))}">▶ Free Test · ${esc(label)}</a>`).join('')}</div>`;
   const ms = mediaLinks(e);
   return ms.length ? `<div class="media">${ms.map(m => `<a class="btn" href="${esc(m.href)}"${m.lang === 'en' ? ' lang="en"' : ''}>${m.lang === 'en' ? '▶ Free Test' : text} · ${esc(m.label)}</a>`).join('')}</div>`
     : `<a class="btn" href="${esc(fl)}">${text}</a>`;
@@ -245,6 +251,95 @@ ${gain('कुठेही, कधीही अभ्यास. प्रवा�
 </div></div>`;
 }
 
+// 🎙️ the talking tour for grown-ups (owner 2026-12-24): MAHA TET (D.Ed / B.Ed candidates) and MHT-CET (11th–12th
+// students) — the same 8 parts and side-phone screens as the children's tour, but "तुम्ही" words, the real lessons of
+// the app's course, the real paper (TET: 150 प्रश्न / 150 मिनिटं; CET: 200 गुण / 3 तास) and a question of that exam.
+const TET_TOUR = {
+  'mahatet-1': { lessons: ['बाल विकास व विकासाच्या अवस्था', 'वर्णविचार व शुद्धलेखन', 'संख्याज्ञान', 'प्राचीन भारत'], subjects: ['बालमानसशास्त्र', 'मराठी', 'English', 'गणित'], sub: 'बालमानसशास्त्र, मराठी, English, गणित आणि परिसर अभ्यास' },
+  'mahatet-2-ms': { lessons: ['बाल विकास व विकासाच्या अवस्था', 'संख्या, करणी व घातांक', 'गती, बल, दाब व कार्य', 'वर्णविचार व शुद्धलेखन'], subjects: ['बालमानसशास्त्र', 'गणित', 'विज्ञान', 'भाषा'], sub: 'बालमानसशास्त्र, मराठी, English, गणित आणि विज्ञान' },
+  'mahatet-2-ss': { lessons: ['बाल विकास व विकासाच्या अवस्था', 'प्राचीन भारत: हडप्पा ते गुप्त', 'पृथ्वी, अक्षवृत्ते-रेखावृत्ते', 'भारतीय संविधान'], subjects: ['बालमानसशास्त्र', 'इतिहास', 'भूगोल', 'नागरिकशास्त्र'], sub: 'बालमानसशास्त्र, मराठी, English, इतिहास, भूगोल आणि नागरिकशास्त्र' },
+};
+function grownTour(e, fl, kind) {
+  const tet = kind === 'tet', T = TET_TOUR[e.slug] || TET_TOUR['mahatet-1'];
+  const data = tet
+    ? { name: e.name, cls: e.class_label || '', lesson: T.lessons[0], lessons: T.lessons, subjects: T.subjects, paper: { clock: '2:30:00', total: 150, score: 112 },
+        sq: { h: 'योग्य पर्याय निवडा:', q: 'मुलं सर्वात चांगलं कसं शिकतात?', o: ['पाठांतर करून', 'कृतीतून, स्वतः करून', 'शिक्षेच्या भीतीने', 'फक्त ऐकून'],
+          s: ['① रचनावाद: मूल स्वतः करून आपलं ज्ञान रचतं', '② म्हणून उत्तर: <b>कृतीतून, स्वतः करून</b>'], tip: '⚡ युक्ती: बालकेंद्रित, कृतीयुक्त पर्याय बहुधा बरोबर असतो', trap: '⚠️ सापळा: पाठांतर, शिक्षा हे पर्याय अध्यापनशास्त्रात चूक' } }
+    : { name: e.name, cls: e.class_label || '', lesson: 'Rotational Dynamics', lessons: ['Rotational Dynamics', 'Solid State', 'Matrices', 'Molecular Basis of Inheritance'], subjects: ['Physics', 'Chemistry', 'Maths', 'Biology'], paper: { clock: '3:00:00', total: 200, score: 152 },
+        sq: { h: 'Physics:', q: '20 m/s वेगाने जाणारी गाडी 5 s मध्ये थांबते. मंदन किती?', o: ['2 m/s²', '4 m/s²', '5 m/s²', '100 m/s²'],
+          s: ['① a = (v − u) / t = (0 − 20) / 5', '② a = −4 m/s² → मंदन <b>4 m/s²</b>'], tip: '⚡ युक्ती: "थांबते" म्हणजे शेवटचा वेग v = 0', trap: '⚠️ सापळा: 20 × 5 = 100 केलं तर चूक' } };
+  const go = fl ? freeButtons(e, fl, '✅ माहिती वाचली — आता Test द्या') : `<a class="btn" href="${esc(appLink(e))}" rel="noopener">📲 App डाउनलोड करा — मोफत</a>`;
+  const part = (k, h, body) => `<section class="tp" data-s="${k}"><h3>${h}</h3>${body}</section>`;
+  const ul = a => `<ul>${a.map(([b, t]) => `<li><b>${b}</b>${t ? ` ${t}` : ''}</li>`).join('')}</ul>`;
+  const gain = t => `<p class="gain">👉 <b>फायदा:</b> ${t}</p>`;
+  const P = tet ? {
+    who: `${esc(e.name)} च्या तयारीत आमचा course तुम्हाला कशी मदत करतो. शेवटी तुमची free test आहे.`,
+    media: '<p>हा course <b>मराठी आणि English</b> माध्यमात आहे. तुमच्या माध्यमात tests, उकल, notes आणि Digital Teacher मिळतात.</p>',
+    lessons: [`<p>TET मध्ये ${T.sub} असे विषय आहेत, आणि प्रत्येक विषयात अनेक घटक. बहुतेक जण थेट जुने पेपर सोडवतात. गुण कमी आले की कोणता घटक कच्चा आहे हेच कळत नाही.</p>
+<p>आमच्याकडे प्रत्येक घटकाच्या वेगळ्या tests आहेत, आणि प्रत्येक घटकाच्या 4 पातळ्या: सोपी, मध्यम, कठीण आणि मिक्स.</p>`,
+      ul([[`"${esc(T.lessons[0])}" सारखा एक घटक घ्या,`, 'आधी त्याच्या notes वाचा, मग त्याच घटकाची test द्या.'], ['प्रत्येक घटकात अनेक प्रकारचे प्रश्न आहेत,', 'मागच्या पेपरांसारखे आणि नवीन पद्धतीचे सुद्धा.'], ['एक घटक पक्का झाला की पुढचा.', 'अभ्यासक्रमाचा एकही घटक सुटत नाही.']]),
+      'परीक्षेआधी पूर्ण अभ्यासक्रम घटक-घटक करून पक्का होतो. कुठला भाग कच्चा आहे ते लगेच दिसतं.'],
+    solve: ['<p>उत्तर-सूचीत फक्त "(2)" असतं. पण बाकीचे पर्याय का चूक आहेत ते कळलं नाही तर पुढच्या वेळी तसाच प्रश्न पुन्हा चुकतो. बालमानसशास्त्रात तर हे सगळ्यात जास्त होतं.</p><p>आमच्याकडे प्रत्येक प्रश्नाखाली उकल आहे:</p>',
+      ul([['बरोबर उत्तर का,', 'आणि बाकीचे पर्याय का चूक, दोन्ही.'], ['सिद्धांत आणि नाव:', 'पियाजे, वायगॉट्स्की, कोहलबर्ग असे प्रश्नात कोणता सिद्धांत लपला आहे ते.'], ['सोपी युक्ती:', 'गणित आणि भाषेच्या प्रश्नांत वेळ वाचवणारी पद्धत.'], ['सापळा:', 'परीक्षार्थी नेहमी कुठे चुकतात, आणि ती चूक कशी टाळायची.']]),
+      'एकदा चुकलेला प्रश्न पुन्हा चुकत नाही. क्लासला न जाता घरीच प्रत्येक शंका दूर होते.'],
+    maha: ['<p>परीक्षेच्या दिवशी 150 प्रश्न, 150 मिनिटं आणि OMR sheet. सराव नसेल तर शेवटचे प्रश्न वेळेअभावी सुटतात.</p><p>दर रविवारी महा-Test होते:</p>',
+      ul([['खऱ्या पेपरसारखी:', 'तेवढेच प्रश्न, तेवढाच वेळ, तसेच विषय.'], ['लगेच result,', 'आणि सगळ्या परीक्षार्थींमध्ये तुमचा क्रमांक.'], ['विषयवार गुण,', 'म्हणजे कोणत्या विषयात किती गुण गेले ते.']]),
+      'वेळेचं नियोजन जमतं, परीक्षेचा ताण जातो, आणि दर आठवड्याला आपली तयारी किती झाली ते आकड्यांत दिसतं.'],
+    dt: ['<p>नोकरी, घर आणि अभ्यास सांभाळताना "आज काय वाचू?" हेच ठरत नाही, आणि दिवस निघून जातात.</p><p>App मधली Digital Teacher हे काम रोज करते:</p>',
+      ul([['रोजचा अभ्यास ठरवते:', 'आज कोणता घटक, कोणती test.'], ['notes वाचून शिकवते:', 'प्रत्येक घटकाच्या notes आवाजात, फळ्यावर लिहिल्यासारख्या.'], ['कमकुवत घटकावर लक्ष देते:', 'जिथे चुका होतात तो घटक पुन्हा सरावाला देते.'], ['परीक्षेपर्यंतचा plan:', 'किती दिवस उरले ते पाहून अभ्यासाचा वेग ठरवते.']]),
+      'रोज थोडा पण नियमित अभ्यास होतो, आणि शेवटच्या आठवड्यात घाई होत नाही.'],
+    analytics: ['<p>किती अभ्यास झाला आणि अजून किती बाकी आहे, याचा अंदाजच येत नाही.</p><p>App मध्ये तुम्हाला कधीही दिसतं:</p>',
+      ul([['कोणता घटक कच्चा आहे:', 'रंगाने लगेच कळतं.'], ['दर आठवड्याची प्रगती:', 'गुण वाढले की कमी झाले.'], ['विषयानुसार चित्र:', 'बालमानसशास्त्र चांगलं पण गणितात मागे, असं अचूक कळतं.']]),
+      'अंदाजाने नाही, तर आकड्यांवरून ठरवता येतं की कुठे जास्त वेळ द्यायचा.'],
+    offline: 'कुठेही, कधीही अभ्यास. प्रवासात, शाळेच्या मधल्या सुट्टीत किंवा net बंद असतानाही.',
+    end: '<p>क्लासला रोज जाणं-येणं आणि हजारो रुपये फी, त्याऐवजी घरीच, रोज थोडा वेळ, आणि प्रत्येक प्रश्नाचं स्पष्टीकरण. Notes, tests, महा-Test आणि प्रगतीचा अहवाल हे सगळं एकाच app मध्ये.</p>',
+  } : {
+    who: 'MHT-CET च्या तयारीत आमचा course विद्यार्थ्यांना कशी मदत करतो. शेवटी free test आहे.',
+    media: '<p>हा course <b>English medium</b> मध्ये आहे: प्रश्न, उकल आणि notes English मध्ये, बोर्डाच्या पुस्तकांतल्या शब्दांत. <b>PCM</b> (Engineering) आणि <b>PCB</b> (Medical, Pharmacy) दोन्ही आहेत.</p>',
+    lessons: ['<p>MHT-CET चा अभ्यासक्रम 11वी आणि 12वी दोन्हीचा आहे, आणि बहुतेक प्रश्न 12वीतून येतात. बहुतेक विद्यार्थी थेट mock tests देतात. गुण कमी आले की कोणता धडा कच्चा आहे हेच कळत नाही.</p><p>आमच्याकडे प्रत्येक धड्याच्या वेगळ्या tests आहेत, आणि प्रत्येक धड्याच्या 4 पातळ्या: सोपी, मध्यम, कठीण आणि मिक्स.</p>',
+      ul([['शाळेत किंवा कॉलेजमध्ये "Rotational Dynamics" शिकवला की', 'त्याच आठवड्यात त्याच धड्याची test द्यायची.'], ['प्रत्येक धड्याच्या notes:', 'सूत्रं, व्याख्या आणि सोडवलेली उदाहरणं.'], ['Physics, Chemistry आणि Maths किंवा Biology', 'सगळे धडे, बोर्डाच्या क्रमाने.']]),
+      'बोर्ड परीक्षा आणि CET दोन्हीची तयारी एकाच वेळी होते, आणि एकही धडा मागे राहत नाही.'],
+    solve: ['<p>फक्त उत्तर पाहिलं तर कोणतं सूत्र आणि कोणती पायरी चुकली ते कळत नाही. मग तसाच प्रश्न पुन्हा चुकतो.</p><p>आमच्याकडे प्रत्येक प्रश्नाखाली उकल आहे:</p>',
+      ul([['पायरी-पायरीने हिशोब:', 'कोणतं सूत्र, आणि त्यात कोणते आकडे.'], ['सोपी युक्ती:', 'CET मध्ये वेळ कमी असतो. पर्यायांवरून किंवा units वरून उत्तर लवकर कसं ओळखायचं.'], ['सापळा:', 'units, चिन्ह किंवा सूत्रात विद्यार्थी नेहमी कुठे चुकतात.']]),
+      'एकदा चुकलेला प्रश्न पुन्हा चुकत नाही. Tuition शिवाय घरीच शंका दूर होतात.'],
+    maha: ['<p>परीक्षेच्या दिवशी 3 तास, 200 गुण, आणि Maths किंवा Biology साठी वेगळा 90 मिनिटांचा भाग. सराव नसेल तर वेळ पुरत नाही.</p><p>दर रविवारी महा-Test होते:</p>',
+      ul([['खऱ्या पेपरसारखी:', 'तेवढेच प्रश्न, तेवढाच वेळ, तसेच विषय.'], ['लगेच result,', 'आणि सगळ्या विद्यार्थ्यांमध्ये तुमचा क्रमांक.'], ['विषयवार गुण:', 'Physics, Chemistry आणि Maths किंवा Biology मध्ये किती गुण गेले.']]),
+      'वेळेचं नियोजन जमतं, परीक्षेची भीती जाते, आणि क्रमांक बघून अभ्यासाला जोर येतो.'],
+    dt: ['<p>12वी, बोर्ड, practicals आणि CET हे सगळं एकाच वर्षी असतं. "आज कोणता धडा?" हेच ठरत नाही.</p><p>App मधली Digital Teacher हे काम रोज करते:</p>',
+      ul([['रोजचा अभ्यास ठरवते:', 'आज कोणता धडा, कोणती test.'], ['notes वाचून शिकवते:', 'प्रत्येक धड्याच्या notes आवाजात.'], ['कमकुवत धड्यावर लक्ष देते:', 'जिथे चुका होतात तो धडा पुन्हा सरावाला देते.'], ['परीक्षेपर्यंतचा plan:', 'किती दिवस उरले ते पाहून वेग ठरवते.']]),
+      'रोज थोडा पण नियमित अभ्यास होतो, आणि शेवटच्या महिन्यात घाई होत नाही.'],
+    analytics: ['<p>बोर्डाच्या गुणांवरून CET ची तयारी किती झाली ते कळत नाही.</p><p>App मध्ये कधीही दिसतं:</p>',
+      ul([['कोणता धडा कच्चा आहे:', 'रंगाने लगेच कळतं.'], ['दर आठवड्याची प्रगती:', 'गुण वाढले की कमी झाले.'], ['विषयानुसार चित्र:', 'Chemistry चांगली पण Physics मध्ये मागे, असं अचूक कळतं.']]),
+      'अंदाजाने नाही, तर आकड्यांवरून ठरवता येतं की कुठे जास्त वेळ द्यायचा. पालकांनाही प्रगती दिसते.'],
+    offline: 'कुठेही, कधीही अभ्यास. कॉलेजच्या प्रवासात किंवा net बंद असतानाही.',
+    end: '<p>हजारो रुपयांच्या क्लासऐवजी घरीच, रोज थोडा वेळ, आणि प्रत्येक प्रश्नाचं स्पष्टीकरण. Notes, धडेवार tests, महा-Test आणि प्रगतीचा अहवाल हे सगळं एकाच app मध्ये.</p>',
+  };
+  return `<h2 id="tour">📱 या course मध्ये काय मिळतं</h2>
+<div class="tour" data-tour="${esc(JSON.stringify(data))}">
+  <div class="tour-text">
+    <div class="tour-bar"><span class="tour-hint" hidden>🔊 आवाज ऐकण्यासाठी screen वर कुठेही एकदा टॅप करा</span><a class="tour-skip" href="#tour-go">थेट Test →</a></div>
+    ${part('hello', '👋 नमस्कार', `<p>नमस्कार 🙏 मी ${BRAND} ची Digital Teacher. पुढची काही मिनिटं मी सांगते की ${P.who}</p>${P.media}`)}
+    ${part('lessons', tet ? '📚 1. घटकवार tests: एक एक घटक, 4 पातळ्या' : '📚 1. धडेवार tests: 11वी–12वी, एक एक धडा', P.lessons[0] + P.lessons[1] + gain(P.lessons[2]))}
+    ${part('solve', '💡 2. प्रत्येक प्रश्नाची उकल: फक्त उत्तर नाही, तर "का"', P.solve[0] + P.solve[1] + gain(P.solve[2]))}
+    ${part('maha', '🏆 3. दर रविवारी महा-Test: खरी परीक्षा, खरा क्रमांक', P.maha[0] + P.maha[1] + gain(P.maha[2]))}
+    ${part('dt', '🧑‍🏫 4. Digital Teacher: रोज मार्गदर्शन', P.dt[0] + P.dt[1] + gain(P.dt[2]))}
+    ${part('analytics', '📊 5. Analytics: तुमची प्रगती आकड्यांत', P.analytics[0] + P.analytics[1] + gain(P.analytics[2]))}
+    ${part('offline', '✈️ 6. Internet शिवायही अभ्यास', `${ul([['एकदा उघडलेल्या tests, notes आणि उकल', 'net नसतानाही चालतात.'], ['App हलकं आहे', 'आणि कमी data वापरतं.'], ['Net आल्यावर', 'result आपोआप जतन होतो.']])}${gain(P.offline)}`)}
+    ${part('end', '🤝 थोडक्यात', `${P.end}<p>${fl ? 'आता खालची free test द्या. 10 मिनिटं लागतात, login नाही. Result आणि उकल बघा, आणि मग ठरवा.' : 'App मोफत download करा आणि सराव सुरू करा.'}</p>`)}
+    <div class="tour-go" id="tour-go">${go}</div>
+  </div>
+  <div class="tour-side" aria-hidden="true"><div class="phone"><div class="scr"></div></div></div>
+</div>
+<div class="tour-card" id="tour-card" hidden><div class="tc-in">
+  <div class="tc-face">👩‍🏫</div><p class="tc-hi">नमस्कार 🙏</p><p class="tc-name">${esc(e.name)}</p>
+  <p>या course मध्ये तुम्हाला काय मिळतं, ते 2 मिनिटांत ऐका. शेवटी free test आहे.</p>
+  <button type="button" class="tc-play">▶ माहिती ऐका (2 मिनिटं)</button>
+  <a href="#tour" class="tc-read">आवाज नको, थेट वाचतो →</a>
+</div></div>`;
+}
+// which tour a page gets: children's exams the parents' tour; MAHA TET and MHT-CET the grown-up one; others none yet
+const tourFor = (e, fl) => /^mahatet/.test(e.slug) ? grownTour(e, fl, 'tet') : e.slug === 'mht-cet' ? grownTour(e, fl, 'cet') : e.group === 'exam' || e.group === 'senior' ? '' : tourSection(e, fl);
+
 function patternTable(e) {
   const rows = lines(e.pattern).map(l => l.split('|').map(c => c.trim()));
   if (!rows.length) return '';
@@ -289,7 +384,7 @@ ${lines(e.eligibility).length ? `<h2>✅ पात्रता</h2><ul>${lines(e
 ${e.pattern ? `<h2>📝 पेपरची रचना</h2>${patternTable(e)}` : ''}
 ${lines(e.syllabus).length ? `<h2>📚 अभ्यासक्रम</h2><ul>${lines(e.syllabus).map(l => `<li>${esc(l)}</li>`).join('')}</ul>` : ''}
 
-${e.group === 'exam' ? '' : tourSection(e, fl)}
+${tourFor(e, fl)}
 
 ${faq.length ? `<h2>❓ नेहमीचे प्रश्न</h2>${faq.map(f => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('')}` : ''}
 

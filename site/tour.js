@@ -35,11 +35,12 @@
     },
     solve: function () {
       // one series question per level (4थी: doubling; 7वी and up: growing differences) — wrong option first in red, then the right one, then the board lines
-      var Q = (D.level && D.level <= 5) ? { q: '5, 10, 20, 40, ?', o: ['60', '80', '70', '100'], s: ['① 5 → 10 → 20 → 40: दर वेळी दुप्पट (× 2)', '② 40 × 2 = <b>80</b>'],
+      // a page may bring its own exam's question (D.sq: MAHA TET, MHT-CET — owner 2026-12-24)
+      var Q = D.sq ? D.sq : (D.level && D.level <= 5) ? { q: '5, 10, 20, 40, ?', o: ['60', '80', '70', '100'], s: ['① 5 → 10 → 20 → 40: दर वेळी दुप्पट (× 2)', '② 40 × 2 = <b>80</b>'],
           tip: '⚡ युक्ती: दुप्पट म्हणजे तीच संख्या पुन्हा मिळवा → 40 + 40 = 80', trap: '⚠️ सापळा: 20 मिळवून 60 घेतलं तर चूक, फरक दर वेळी वाढतो' }
         : { q: '2, 6, 12, 20, 30, ?', o: ['40', '42', '44', '36'], s: ['① फरक: 4, 6, 8, 10 → दर वेळी 2 ने वाढतो', '② पुढचा फरक 12 → 30 + 12 = <b>42</b>'],
           tip: '⚡ युक्ती: 1×2, 2×3, 3×4, 4×5, 5×6 → पुढे 6×7 = 42', trap: '⚠️ सापळा: फरक 10 पुन्हा घेतला तर 40, ते चूक' };
-      scr.innerHTML = hd('💡 प्रश्न आणि उकल') + '<div class="rw"><b>पुढची संख्या कोणती? ' + Q.q + '</b></div>' +
+      scr.innerHTML = hd('💡 प्रश्न आणि उकल') + '<div class="rw"><b>' + (Q.h || 'पुढची संख्या कोणती?') + ' ' + Q.q + '</b></div>' +
         Q.o.map(function (o, i) { return '<div class="rw" id="o' + i + '">(' + (i + 1) + ') ' + o + '</div>'; }).join('') +
         '<div class="rw fx" id="p1"><span>' + Q.s[0] + '</span></div><div class="rw fx" id="p2"><span>' + Q.s[1] + '</span></div>' +
         '<div class="tip fx" id="p3">' + Q.tip + '</div><div class="trap fx" id="p4">' + Q.trap + '</div>';
