@@ -523,7 +523,13 @@ const _ORD = { 1: '1ली', 2: '2री', 3: '3री', 4: '4थी' };
     const t = d.team || [], sp = d.speed || {}, R = d.rules || {};
     const maxLost = Math.max(1, ...(d.lost || []).map(x => x.n));
     const wait = sp.median_min == null ? '—' : sp.median_min < 120 ? sp.median_min + ' मिनिटं' : Math.round(sp.median_min / 60) + ' तास';
-    box.innerHTML = `
+    // 📊 where the families came from (owner 2026-12-24): YouTube / Instagram / Facebook / WhatsApp Channel …
+    let src = null; try { src = await _call('/crm/sources'); } catch { /* old worker */ }
+    const SRC = { YT: '▶ YouTube', IG: '📸 Instagram', FB: '👍 Facebook', WA: '💬 WhatsApp Channel', SHORT: '📱 Short ("TEST")', AD: '📣 Ad', OTHER: 'इतर / थेट', OLD: 'जुने (आधीचे)' };
+    const srcRows = rows => (rows || []).map(r => `<tr><td>${esc(SRC[r.src] || r.src)}</td><td>${r.n}</td><td>${r.tested || 0}</td><td>${r.paid || 0}</td></tr>`).join('');
+    const srcBox = src ? `<h4 style="margin:4px 0">📊 पालक / विद्यार्थी कुठून आले</h4><div style="overflow-x:auto"><table class="crm-table"><thead><tr><th>कुठून</th><th>आले</th><th>📝 test दिली</th><th>💳 पैसे भरले</th></tr></thead>
+      <tbody><tr><td colspan="4"><b>मागचे 7 दिवस</b></td></tr>${srcRows(src.week) || '<tr><td colspan="4">—</td></tr>'}<tr><td colspan="4"><b>मागचे 30 दिवस</b></td></tr>${srcRows(src.month) || '<tr><td colspan="4">—</td></tr>'}</tbody></table></div>` : '';
+    box.innerHTML = srcBox + `
       <div class="crm-acts" style="justify-content:space-between;align-items:center"><h4 style="margin:0">🛡️ Call desk — ${esc(d.day)}</h4><input type="date" id="dk-day" class="admin-input" value="${esc(d.day)}" style="max-width:170px" aria-label="दिवस"></div>
       <p class="crm-meta">⚡ नवीन पालकाला पहिला call (7 दिवस): सरासरी <b>${wait}</b> · ${R.newMin || 15} मिनिटांत: <b>${sp.within || 0}/${sp.n || 0}</b> · 24 तासांनंतर: <b>${sp.over_day || 0}</b></p>
       <div style="overflow-x:auto"><table class="crm-table"><thead><tr><th>Member</th><th>यादी</th><th>📞</th><th>✅ बोलणं</th><th>💳 करणार</th><th>📵</th><th>💬</th><th>✅ pay</th><th>❌</th></tr></thead><tbody>
