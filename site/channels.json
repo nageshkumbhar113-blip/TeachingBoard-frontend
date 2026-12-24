@@ -4,17 +4,20 @@
   {
    "match": "(scholar|शिष्य).*(4\\s*(th|थी)|चौथी)|(4\\s*(th|थी)|चौथी).*(scholar|शिष्य)",
    "name": "4थी शिष्यवृत्ती",
-   "wa": "https://whatsapp.com/channel/0029VbEFtV64Y9luWGmv8B3M"
+   "wa": "https://whatsapp.com/channel/0029VbEFtV64Y9luWGmv8B3M",
+   "tg": "https://t.me/NKs4thScholarship"
   },
   {
    "match": "(scholar|शिष्य).*(7\\s*(th|वी)|सातवी)|(7\\s*(th|वी)|सातवी).*(scholar|शिष्य)",
    "name": "7वी शिष्यवृत्ती",
-   "wa": "https://whatsapp.com/channel/0029VbEmMXiGpLHOxhoa8n00"
+   "wa": "https://whatsapp.com/channel/0029VbEmMXiGpLHOxhoa8n00",
+   "tg": "https://t.me/NKs7thScholarship"
   },
   {
    "match": "AISSEE|sainik|सैनिक",
    "name": "सैनिक स्कूल",
-   "wa": "https://whatsapp.com/channel/0029VbEI0OJF1YlWzWNmlV1Q"
+   "wa": "https://whatsapp.com/channel/0029VbEI0OJF1YlWzWNmlV1Q",
+   "tg": "https://t.me/NKsSainikSchool"
   },
   {
    "match": "MAHA\\s*TET.*(गणित|Math)",
@@ -37,7 +40,8 @@
   {
    "match": "MHT[\\s-]*CET",
    "name": "MHT-CET",
-   "wa": "https://whatsapp.com/channel/0029VbEB60LKgsNv0dMke533"
+   "wa": "https://whatsapp.com/channel/0029VbEB60LKgsNv0dMke533",
+   "tg": "https://t.me/NKsMHTCET"
   }
  ],
  "note": "owner 2026-12-24: the app's 👥 Group button reads this (student-app/groups.js); match = course-name regex"

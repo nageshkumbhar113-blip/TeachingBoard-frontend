@@ -30,7 +30,7 @@ function loadEngine() {
 }
 function examCourses(E) {
   const { COURSES } = require(path.join(BE, 'src/utils/engineCourses.js'));
-  return COURSES.filter(c => c.group === 'exam' && E.catalog(c.exam).length).map((c, i) => ({
+  return COURSES.filter(c => (c.group === 'exam' || ['sch4-mr', 'sch7-mr', 'aissee6-mr'].includes(c.key)) && E.catalog(c.exam).length).map((c, i) => ({
     key: c.key, exam: c.exam, lang: c.lang === 'en' ? 'en' : 'mr', ord: i,
     label: `${c.name.replace(/\s*\(.*$/, '')} · ${c.lang === 'en' ? 'English' : 'मराठी'}`,
   }));
@@ -73,7 +73,9 @@ function usable(q, lang) {
 // 📝 the 20-mark paper (owner 2026-12-09): the real MAHATET weights — बालमानसशास्त्र, मराठी, English 30 marks each, the
 // rest of the 150 shared by the content subjects (P1: गणित 30 + परिसर 30; P2: section 60) — scaled to 20 by largest remainder.
 // English medium: no मराठी, the same rule on what is left.
-function allocate(subjects, n = 20) {
+function allocate(subjects, n = 20, exam = '') {
+  // the school papers by their own marks (owner 2026-12-24): 4थी / 7वी गणित 50 + बुद्धिमत्ता 50 + the 2 languages 25 each; AISSEE गणित 50, the rest 25
+  if (/^(4|7|aissee6)$/.test(String(exam))) { const w = subjects.map(s => (/गणित|Math/i.test(s.subject) ? 50 : /बुद्धिमत्ता|Intelligence/i.test(s.subject) && exam != 'aissee6' ? 50 : 25)); const tot = w.reduce((a, b) => a + b, 0), raw = w.map(x => (x / tot) * n), out = raw.map(Math.floor); let left = n - out.reduce((a, b) => a + b, 0); raw.map((x, i) => [x - Math.floor(x), i]).sort((a, b) => b[0] - a[0]).forEach(([, i]) => { if (left > 0) { out[i]++; left--; } }); return out; }
   const fixed = s => ['बालमानसशास्त्र', 'मराठी', 'English'].includes(s.subject);
   const f = subjects.filter(fixed), rest = subjects.filter(s => !fixed(s));
   const w = subjects.map(s => (fixed(s) ? 30 : (150 - 30 * 3) / Math.max(1, rest.length)));
@@ -83,7 +85,7 @@ function allocate(subjects, n = 20) {
   void f; return out;
 }
 async function paperFor(E, c, subjects, day, used) {
-  const counts = allocate(subjects), out = [];
+  const counts = allocate(subjects, 20, c.exam), out = [];
   for (const [si, s] of subjects.entries()) {
     const r = rng(`tgp|${c.key}|${day}|${s.subject}`), lessons = s.lessons.slice().sort(() => r() - 0.5);
     let got = 0; const kinds = new Set(), kindOf = q => String(q.k || '').split('_').pop();
@@ -128,11 +130,11 @@ function card({ key, w = 1080, h = 1080, bg = BG.blue, tag = '', icon = '', kick
   return { key, w, h, m, html };
 }
 const FEAT = {   // the 7-card series: what the app (its Digital Teacher) does for you
-  mr: [['🎓', 'Digital Teacher शिक्षकासारखा शिकवतो', 'नियम, उदाहरण, ट्रिक आणि सापळे — धडा धडा शिकवतो, मग चाचणी घेतो.'], ['🧾', 'खरा पेपर पॅटर्न', 'जुन्या TET पेपरसारखे प्रश्न, त्याच विभागांत आणि त्याच गुणांत.'], ['♾', 'Unlimited सराव', 'Digital Teacher प्रत्येक धड्यावर नवे प्रश्न देतो, सोपी ते कठीण पातळी.'], ['🎯', 'प्रत्येक उत्तराचे कारण', 'चूक झाली की Digital Teacher लगेच समजावतो: का चुकले आणि बरोबर कसे.'], ['📉', 'कमकुवत धडा', 'Digital Teacher तुमचा कमकुवत धडा स्वतः शोधतो आणि तोच पुन्हा शिकवतो.'], ['🏆', 'रविवारचा महा-Test', '150 प्रश्न, 150 मिनिटे, सकाळी 11 वाजता. पहिला मोफत.'], ['🥇', 'नावासह Rank', 'उमेदवारांमध्ये तुमचा क्रमांक आणि टॉप 10 यादी.']],
-  en: [['🎓', 'The Digital Teacher teaches like a teacher', 'The rule, an example, a trick and the traps: lesson by lesson, then a test.'], ['🧾', 'The real paper pattern', 'Questions like the past TET papers, in the same parts and marks.'], ['♾', 'Unlimited practice', 'The Digital Teacher gives new questions on every lesson, easy to hard.'], ['🎯', 'A reason for every answer', 'When you are wrong, the Digital Teacher explains why at once, and the right way.'], ['📉', 'Your weak lesson', 'The Digital Teacher finds your weak lesson and teaches it again.'], ['🏆', 'The Sunday Maha-Test', '150 questions, 150 minutes, at 11 am. The first one is free.'], ['🥇', 'Rank with names', 'Your place among the candidates, and the top 10 list.']],
+  mr: [['🎓', 'Digital Teacher शिक्षकासारखा शिकवतो', 'नियम, उदाहरण, ट्रिक आणि सापळे — धडा धडा शिकवतो, मग चाचणी घेतो.'], ['🧾', 'खरा पेपर पॅटर्न', 'जुन्या पेपरसारखे प्रश्न, त्याच विभागांत आणि त्याच गुणांत.'], ['♾', 'Unlimited सराव', 'Digital Teacher प्रत्येक धड्यावर नवे प्रश्न देतो, सोपी ते कठीण पातळी.'], ['🎯', 'प्रत्येक उत्तराचे कारण', 'चूक झाली की Digital Teacher लगेच समजावतो: का चुकले आणि बरोबर कसे.'], ['📉', 'कमकुवत धडा', 'Digital Teacher तुमचा कमकुवत धडा स्वतः शोधतो आणि तोच पुन्हा शिकवतो.'], ['🏆', 'रविवारचा महा-Test', 'पूर्ण पेपरसारखा, सकाळी 11 वाजता. पहिला मोफत.'], ['🥇', 'नावासह Rank', 'उमेदवारांमध्ये तुमचा क्रमांक आणि टॉप 10 यादी.']],
+  en: [['🎓', 'The Digital Teacher teaches like a teacher', 'The rule, an example, a trick and the traps: lesson by lesson, then a test.'], ['🧾', 'The real paper pattern', 'Questions like the past papers, in the same parts and marks.'], ['♾', 'Unlimited practice', 'The Digital Teacher gives new questions on every lesson, easy to hard.'], ['🎯', 'A reason for every answer', 'When you are wrong, the Digital Teacher explains why at once, and the right way.'], ['📉', 'Your weak lesson', 'The Digital Teacher finds your weak lesson and teaches it again.'], ['🏆', 'The Sunday Maha-Test', 'Like the full paper, at 11 am. The first one is free.'], ['🥇', 'Rank with names', 'Your place among the candidates, and the top 10 list.']],
 };
-const W = { mr: { app: 'फक्त app मध्ये', test: 'आजची 20 गुणांची मोफत चाचणी', testP: '20 प्रश्न · 20 मिनिटे · प्रत्येक उत्तराचे कारण · नावासह rank', inTg: 'Telegram मध्येच', share: '20 गुणांची मोफत चाचणी', shareP: 'खऱ्या पेपरसारखी चाचणी रोज — गुण, कारणे आणि rank सह. मित्रांसोबत द्या!', start: '📝 चाचणी द्या', sat: 'उद्या सकाळी 11 वाजता महा-Test', satP: '150 प्रश्न · नावासह rank · पहिला मोफत', top: 'महा-Test टॉप 10', free: '20 गुणांची मोफत चाचणी', below: 'तुमचा rank खाली 👇', maha: 'महा-Test' },
-  en: { app: 'Only in the app', test: "Today's free 20-mark test", testP: '20 questions · 20 minutes · a reason for every answer · ranks with names', inTg: 'Right in Telegram', share: 'Free 20-mark test', shareP: 'A test like the real paper every day, with your score, reasons and rank. Take it with friends!', start: '📝 Take the test', sat: 'Maha-Test tomorrow at 11 am', satP: '150 questions · ranks with names · the first one free', top: 'Maha-Test top 10', free: 'Free 20-mark test', below: 'Your rank below 👇', maha: 'Maha-Test' } };
+const W = { mr: { app: 'फक्त app मध्ये', test: 'आजची 20 गुणांची मोफत चाचणी', testP: '20 प्रश्न · 20 मिनिटे · प्रत्येक उत्तराचे कारण · नावासह rank', inTg: 'Telegram मध्येच', share: '20 गुणांची मोफत चाचणी', shareP: 'खऱ्या पेपरसारखी चाचणी रोज — गुण, कारणे आणि rank सह. मित्रांसोबत द्या!', start: '📝 चाचणी द्या', sat: 'उद्या सकाळी 11 वाजता महा-Test', satP: 'पूर्ण पेपरसारखा · नावासह rank · पहिला मोफत', top: 'महा-Test टॉप 10', free: '20 गुणांची मोफत चाचणी', below: 'तुमचा rank खाली 👇', maha: 'महा-Test' },
+  en: { app: 'Only in the app', test: "Today's free 20-mark test", testP: '20 questions · 20 minutes · a reason for every answer · ranks with names', inTg: 'Right in Telegram', share: 'Free 20-mark test', shareP: 'A test like the real paper every day, with your score, reasons and rank. Take it with friends!', start: '📝 Take the test', sat: 'Maha-Test tomorrow at 11 am', satP: 'like the full paper · ranks with names · the first one free', top: 'Maha-Test top 10', free: 'Free 20-mark test', below: 'Your rank below 👇', maha: 'Maha-Test' } };
 function cardsFor(courses) {
   const list = [];
   // 📝 the daily test card per paper (groups, channels): no questions on it — the test is in the Mini App
@@ -140,7 +142,7 @@ function cardsFor(courses) {
   for (const lang of ['mr', 'en']) {
     const w = W[lang];
     FEAT[lang].forEach(([ic, h, p], i) => list.push(card({ key: `feat:${lang}:${i + 1}`, tag: `${i + 1}/7`, icon: ic, title: h, sub: p, pill: w.app })));
-    list.push(card({ key: `share:${lang}`, bg: BG.fire, tag: 'TET', icon: '📝', title: w.share, sub: w.shareP, pill: w.start }));
+    list.push(card({ key: `share:${lang}`, bg: BG.fire, tag: '📝', icon: '📝', title: w.share, sub: w.shareP, pill: w.start }));
     list.push(card({ key: `sat:${lang}`, h: 1350, bg: BG.fire, tag: '🏆', icon: '🏆', title: w.sat, sub: w.satP, pill: w.app }));
   }
   return list;
@@ -213,7 +215,7 @@ async function build() {
       if (p.length !== 20 || bad.length) { console.log(`⚠ ${c.key} ${d}: ${p.length} questions, ${bad.length} failed the check — day left out`); continue; }
       papers[c.key][d] = p;
     }
-    console.log(`${c.key}: ${Object.keys(papers[c.key]).length} papers of 20 · ${allocate(subjects).map((n, i) => subjects[i].subject + ' ' + n).join(', ')}`);
+    console.log(`${c.key}: ${Object.keys(papers[c.key]).length} papers of 20 · ${allocate(subjects, 20, c.exam).map((n, i) => subjects[i].subject + ' ' + n).join(', ')}`);
   }
   fs.mkdirSync(OUT, { recursive: true });
   const cards = A.includes('--no-cards') ? [] : [...cardsFor(courses), ...(A.includes('--no-rank') ? [] : rankCards(courses))];
