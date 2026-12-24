@@ -60,6 +60,10 @@ header.top a{color:#fff;text-decoration:none}
 .brand img{width:34px;height:34px;border-radius:9px;background:#fff}
 .nav a{font-weight:700;padding:6px 10px;border-radius:10px}
 .nav a.app{background:#fff;color:#5b21d6}
+.nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.nav a.so{width:34px;height:34px;padding:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:#fff}
+.nav a.so svg{width:20px;height:20px}
+@media (max-width:420px){.nav a{padding:6px 8px}.nav a.so{width:32px;height:32px}}
 .full{margin:-4px 0 10px;color:var(--muted)}
 .crumb{font-size:.85rem;color:var(--muted);margin:14px 0 4px}.crumb a{color:var(--muted)}
 h1{font-size:1.7rem;line-height:1.3;margin:6px 0 10px}h2{font-size:1.25rem;margin:28px 0 10px}
@@ -132,7 +136,25 @@ footer a{color:var(--muted);margin-right:12px}
 .scr .cbtn{margin-top:auto;text-align:center;font-weight:800;color:#fff;border-radius:12px;padding:11px;background:linear-gradient(90deg,#6d3cf0,#ff4d8d)}
 `;
 
-function shell({ title, description, canonical, body, jsonld = [], promo = false, tour = false }) {
+// ▶ 💬 ✈ in the header (owner 2026-12-24): YouTube, the course's WhatsApp Channel (else the bot) and Telegram channel
+// (else the bot) — an exam page passes its slug
+const YT_URL = 'https://www.youtube.com/@NksEducation2323';
+const WA_CH = { 'mh-scholarship-4': '0029VbEFtV64Y9luWGmv8B3M', 'mh-scholarship-7': '0029VbEmMXiGpLHOxhoa8n00', 'aissee-6': '0029VbEI0OJF1YlWzWNmlV1Q',
+  'mahatet-1': '0029VbEE98K9mrGj3rtDFG2S', 'mahatet-2-ms': '0029VbEE98K9mrGj3rtDFG2S', 'mahatet-2-ss': '0029VbEE98K9mrGj3rtDFG2S', 'mht-cet': '0029VbEB60LKgsNv0dMke533' };
+const TG_CH = { 'mahatet-1': 'NksTETpaper1', 'mahatet-2-ms': 'NKsMahaTET2MS', 'mahatet-2-ss': 'NKsTET2SS' };
+const ICON = {
+  yt: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="#ff0000"/><path d="M10 9l5 3-5 3z" fill="#fff"/></svg>',
+  wa: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z" fill="#25d366"/><path d="M8.6 7.4c.2-.4.5-.4.7-.4h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2 0 .4-.1.6l-.5.6c-.1.2-.2.3 0 .6.4.7 1 1.4 1.7 2 .8.6 1.4.9 1.8 1.1.2.1.4.1.5-.1l.7-.9c.2-.2.3-.2.6-.1l1.8.9c.3.1.4.2.4.4 0 .5-.2 1.2-.7 1.6-.5.4-1.3.7-2.3.4-1.1-.3-2.6-1-3.9-2.2-1.4-1.2-2.3-2.6-2.6-3.6-.4-1.1 0-2.2.6-2.8z" fill="#fff"/></svg>',
+  tg: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#229ed9"/><path d="M6.5 11.8l9.6-3.7c.4-.2.9.1.7.8l-1.6 7.6c-.1.5-.5.7-.9.4l-2.5-1.8-1.2 1.2c-.1.1-.3.2-.5.2l.2-2.6 4.6-4.2c.2-.2 0-.3-.3-.1l-5.7 3.6-2.4-.8c-.5-.2-.5-.5.1-.8z" fill="#fff"/></svg>',
+};
+const socialLinks = slug => {
+  const wa = WA_CH[slug] ? `https://whatsapp.com/channel/${WA_CH[slug]}` : `https://wa.me/919226719313?text=${encodeURIComponent('Free test')}`;
+  const tg = `https://t.me/${TG_CH[slug] || 'NKsEduOrbitBot'}`;
+  return `<a class="so" href="${YT_URL}" rel="noopener" target="_blank" title="YouTube" aria-label="YouTube">${ICON.yt}</a>` +
+    `<a class="so" href="${esc(wa)}" rel="noopener" target="_blank" title="WhatsApp" aria-label="WhatsApp">${ICON.wa}</a>` +
+    `<a class="so" href="${tg}" rel="noopener" target="_blank" title="Telegram" aria-label="Telegram">${ICON.tg}</a>`;
+};
+function shell({ title, description, canonical, body, jsonld = [], promo = false, tour = false, slug = '' }) {
   return `<!doctype html>
 <html lang="mr">
 <head>
@@ -155,7 +177,7 @@ ${jsonld.map(j => `<script type="application/ld+json">${JSON.stringify(j).replac
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="/"><img src="/icons/icon-72.png" alt="" width="34" height="34">${BRAND}</a>
-  <nav class="nav"><a href="/exams">सर्व परीक्षा</a><a class="app" href="/student-app/">App उघडा</a></nav>
+  <nav class="nav"><a href="/exams">सर्व परीक्षा</a>${socialLinks(slug)}<a class="app" href="/student-app/">App उघडा</a></nav>
 </div></header>
 <main class="wrap">
 ${body}
@@ -398,7 +420,7 @@ ${preview ? '<p class="note" style="color:#b91c3c;font-weight:700">PREVIEW — �
     ] },
   ];
   if (faq.length) jsonld.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
-  return shell({ title, description, canonical: url, body, jsonld, promo: !!pd, tour: true });
+  return shell({ title, description, canonical: url, body, jsonld, promo: !!pd, tour: true, slug: e.slug });
 }
 
 function examCard(e) {
