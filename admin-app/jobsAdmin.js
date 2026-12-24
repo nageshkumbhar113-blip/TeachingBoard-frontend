@@ -12,7 +12,7 @@ const JOBS_ADMIN = (() => {
   const _esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const ST = [['new', '🆕 नवीन'], ['talked', '📞 बोललो'], ['interview', '🗓️ Interview'], ['selected', '✅ निवड'], ['no', '❌ नाही']];
   const ROLE = { calling: '📞 Calling', field: '🏫 Marketing Executive' };
-  let _list = [], _f = { st: '', role: '', q: '' }, _ready = false;
+  let _list = [], _f = { st: '', role: '', q: '' }, _ready = false, _key = null;   // _key: the test's answer key (Admin only)
   const fmt = d => d ? new Date(d).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '';
 
   function _shell() {
@@ -34,6 +34,9 @@ const JOBS_ADMIN = (() => {
         .job dl{display:grid;grid-template-columns:minmax(110px,max-content) 1fr;gap:3px 12px;margin:8px 0;font-size:.92rem}.job dt{opacity:.7}.job dd{margin:0;min-width:0;overflow-wrap:anywhere}
         .job .row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px}.job .row .btn{padding:6px 10px;font-size:.88rem}
         .job .stb[aria-pressed=true]{outline:2px solid #6d3cf0}.job textarea{width:100%;min-height:52px;margin-top:8px}
+        .jt{border:1px dashed #6d3cf0;border-radius:12px;padding:8px 12px;margin:8px 0}.jt summary{cursor:pointer;font-weight:700}.jt .ok{color:#15803d}.jt .bad{color:#b91c1c}
+        .jt .w{border-top:1px solid var(--border,#e5e7eb);padding:8px 0}.jt .w p{margin:3px 0}.jt .model{font-size:.85rem;opacity:.75}.jt input[type=number]{width:70px}
+        .jt .tot{display:flex;gap:12px;flex-wrap:wrap;font-weight:700;margin:6px 0}
       </style>`;
     $('jobs-reload').onclick = _load; $('jobs-csv').onclick = _csv;
     $('jobs-st').onchange = e => { _f.st = e.target.value; _paint(); };
@@ -53,6 +56,7 @@ const JOBS_ADMIN = (() => {
       <article class="job${a.status === 'new' ? ' new' : ''}" data-id="${_esc(a.id)}">
         <h3>${_esc(a.name)} <span class="meta">· ${ROLE[a.role] || a.role} · ${_esc(a.mobile)} · ${fmt(a.at)}</span></h3>
         <dl>${Object.entries(a.answers).filter(([, v]) => _ans(v)).map(([k, v]) => `<dt>${_esc(k)}</dt><dd>${_esc(_ans(v))}</dd>`).join('')}</dl>
+        ${a.role === 'calling' ? _test(a) : ''}
         <div class="row">
           <button type="button" class="btn btn-primary" data-cv>📄 Resume</button>
           <a class="btn btn-secondary" href="tel:+91${_esc(a.mobile)}">📞 Call</a>
@@ -63,13 +67,44 @@ const JOBS_ADMIN = (() => {
       </article>`).join('') : '<p class="import-hint">अजून अर्ज नाहीत.</p>';
   }
 
+  // 📝 the first-round test (owner 2026-12-24): MCQ marked by the server; written answers + maturity marked here with the
+  // model answers beside them; ✅ round 1 → the candidate picks a call time on his link; role-play marks after the call;
+  // ✅ निवड → his link shows the course pages to learn from
+  const pf = (v, p) => v == null ? '' : `<span class="${v >= p ? 'ok' : 'bad'}">${v >= p ? '✅' : '❌'}</span>`;
+  function _test(a) {
+    const t = a.test;
+    if (!t) return '<div class="jt">📝 Test link नाही (जुना अर्ज) <button type="button" class="btn btn-secondary" data-mk>📝 Test link बनवा</button></div>';
+    const wa = `https://wa.me/91${a.mobile}?text=${encodeURIComponent(`नमस्कार ${a.name} 🙏 NKs EduOrbit मधून. Calling च्या कामासाठी निवडीची पहिली फेरी — 20 मिनिटांची online test (एकदाच). शांत जागी, internet चालू असताना उघडा 👇\n${t.link}`)}`;
+    const links = `<a class="btn btn-secondary" href="${_esc(wa)}" target="_blank" rel="noopener">💬 Test ची link पाठवा</a> <button type="button" class="btn btn-secondary" data-copy="${_esc(t.link)}">📋 Link copy</button>`;
+    if (!t.submitted) return `<div class="jt">📝 Test: ${t.started ? '⏳ सुरू केली ' + fmt(t.started) : 'अजून दिली नाही'} <div class="row">${links}</div></div>`;
+    const K = _key, P = (K && K.pass) || { online: 70, maturity: 28, roleplay: 18 };
+    const wr = id => { const k = K && K.written[id]; return `<div class="w"><p><b>${_esc(k ? k.q : id)}</b> (${k ? k.marks : ''} गुण)</p><p>✍️ ${_esc(t.answers[id] || '— (रिकामं)')}</p>${k ? `<p class="model">💡 आदर्श: ${_esc(k.model)}</p>` : ''}<label>गुण: <input type="number" min="0" max="${k ? k.marks : 10}" step="0.5" data-g="${id}" value="${t.grades[id] ?? ''}"></label></div>`; };
+    const wrong = K ? Object.entries(K.mcq).filter(([id, q]) => t.answers[id] !== q.a).map(([id, q]) => `<p>❌ ${_esc(q.q)}<br><span class="model">दिलं: ${_esc(t.answers[id] ? (q.o || {})[t.answers[id]] || t.answers[id] : '— (सोडवला नाही)')} · बरोबर: ${_esc(q.t)}</span></p>`).join('') : '';
+    return `<details class="jt"><summary>📝 Test जमा ${fmt(t.submitted)} · MCQ ${t.mcq}/70 · Online ${t.online}/100 ${pf(t.online, P.online)} · Maturity ${t.maturity}/40 ${pf(t.maturity, P.maturity)}${t.r1 ? ' · पहिली फेरी: ' + (t.r1 === 'pass' ? '✅' : '❌') : ''}${t.slot ? ' · 📅 ' + _esc(t.slot.day + ', ' + t.slot.time) : ''}</summary>
+      ${wrong ? `<details><summary>चुकलेले MCQ</summary>${wrong}</details>` : '<p class="ok">✅ सगळे MCQ बरोबर</p>'}
+      <h4>विभाग D (30)</h4>${['d18', 'd19', 'd20'].map(wr).join('')}
+      <h4>Maturity (40)</h4>${['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7', 'm8'].map(wr).join('')}
+      <div class="tot">Online ${t.online}/100 ${pf(t.online, P.online)} · Maturity ${t.maturity}/40 ${pf(t.maturity, P.maturity)}</div>
+      <div class="row"><button type="button" class="btn btn-primary" data-r1="pass">✅ पहिली फेरी pass (वेळ विचारा)</button><button type="button" class="btn btn-secondary" data-r1="fail">❌ नापास</button>${links}</div>
+      ${t.slot ? `<p>📅 उमेदवाराने call साठी निवडलेली वेळ: <b>${_esc(t.slot.day)}, ${_esc(t.slot.time)}</b>${t.slot.note ? ' · ' + _esc(t.slot.note) : ''}</p>` : t.r1 === 'pass' ? '<p>⏳ उमेदवाराने अजून वेळ निवडली नाही (त्याच्या test link वर विचारलं आहे)</p>' : ''}
+      <h4>📞 Phone role-play (25) — call नंतर</h4>${((K && K.roleplay) || []).map(([k, l]) => `<label style="display:inline-block;margin:3px 10px 3px 0">${_esc(l)}: <input type="number" min="0" max="5" step="0.5" data-rp="${k}" value="${t.rp[k] ?? ''}"></label>`).join('')}
+      <div class="tot">Role-play ${t.roleplay}/25 ${t.roleplay ? pf(t.roleplay, P.roleplay) : ''}</div>
+      <p class="model">सगळे pass → वर "✅ निवड" दाबा: उमेदवाराच्या link वर प्रत्येक course चं माहितीचं पान दिसेल (calls साठी शिकायला).</p></details>`;
+  }
+
   async function _click(ev) {
     const card = ev.target.closest('.job'); if (!card) return; const id = card.dataset.id, a = _list.find(x => x.id === id);
     const sb = ev.target.closest('[data-st]');
     if (ev.target.closest('[data-cv]') && a) return _cv(a);
+    const cp = ev.target.closest('[data-copy]'); if (cp) { try { await navigator.clipboard.writeText(cp.dataset.copy); cp.textContent = '✅ Copy झालं'; } catch { alertBox('Copy झालं नाही — link: ' + cp.dataset.copy); } return; }
+    const r1 = ev.target.closest('[data-r1]'), mk = ev.target.closest('[data-mk]');
+    if ((r1 || mk) && a) { try { Object.assign(a, (await API.jobsUpdate(id, mk ? { makeTest: true } : { r1: r1.dataset.r1 })).data); _paint(); } catch (e) { alertBox(e?.message || 'Save झालं नाही'); } return; }
     if (sb && a && a.status !== sb.dataset.st) { try { Object.assign(a, (await API.jobsUpdate(id, { status: sb.dataset.st })).data); _paint(); } catch (e) { alertBox(e?.message || 'Save झालं नाही'); } }
   }
   async function _change(ev) {
+    const g = ev.target.closest('[data-g],[data-rp]');
+    if (g) { const id = g.closest('.job').dataset.id, a = _list.find(x => x.id === id), body = g.dataset.g ? { grades: { [g.dataset.g]: g.value } } : { roleplay: { [g.dataset.rp]: g.value } };
+      try { const open = [...g.closest('.job').querySelectorAll('details')].map(d => d.open); Object.assign(a, (await API.jobsUpdate(id, body)).data); _paint(); const card = document.querySelector(`.job[data-id="${id}"]`); if (card) card.querySelectorAll('details').forEach((d, i) => { d.open = !!open[i]; }); } catch (e) { alertBox(e?.message || 'गुण save झाले नाहीत'); } return; }
     if (!ev.target.matches('[data-note]')) return; const id = ev.target.closest('.job').dataset.id, a = _list.find(x => x.id === id);
     try { Object.assign(a, (await API.jobsUpdate(id, { note: ev.target.value })).data); ev.target.style.borderColor = '#15803d'; } catch (e) { alertBox(e?.message || 'टीप save झाली नाही'); }
   }
@@ -101,7 +136,7 @@ const JOBS_ADMIN = (() => {
   }
 
   async function _load() {
-    try { _list = (await API.jobsList()).data || []; _paint(); }
+    try { if (!_key) _key = (await API.jobsTestKey().catch(() => ({}))).data || null; _list = (await API.jobsList()).data || []; _paint(); }
     catch (e) { $('jobs-list').innerHTML = `<p class="import-hint">⚠️ ${_esc(e?.message || 'लोड झालं नाही')}</p>`; }
   }
   function init() { if (!_ready) { _shell(); _ready = true; } _load(); }

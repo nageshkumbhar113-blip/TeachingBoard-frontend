@@ -2708,6 +2708,7 @@ const API = (() => {
   async function _jobReq(path, opts = {}) { const token = await ensureAdminSession(); return request('/jobs/admin' + path, { ...opts, headers: { Authorization: `Bearer ${token}` } }); }
   const jobsList = () => _jobReq('/list');
   const jobsUpdate = (id, body) => _jobReq('/' + encodeURIComponent(id), { method: 'PATCH', body: JSON.stringify(body) });
+  const jobsTestKey = () => _jobReq('/test-key');   // 📝 the Calling test's answer key + model answers (Admin only)
 
   // Admin › Ads › ▶️ YouTube: Google Ads numbers (the server holds the Google tokens)
   async function fetchGoogleAds(days = 30, { fresh = false } = {}) {
@@ -3613,7 +3614,7 @@ const API = (() => {
     fetchStudentMe,
     getGuestState, setGuestState, isGuest, fetchGuestBatches, startGuestSession,
     guestEvent, guestEngineTest, saveGuestContact, claimGuestOffer, fetchGuestRank, saveGuestDeviceToken,
-    fetchGuestLeads, fetchGuestFunnel, fetchAdContent, fetchMetaAds, fetchMetaStatus, botToken, crmLeadPin, crmBackfill, crmLeadsAdd, crmAppStudents, crmMtList, crmMtReminded, crmLeadPaid, teamMembers, fetchBotConfig, metaUpload, metaVideos, metaAdsets, metaCreateAd, metaAction, fetchGoogleAds, googleAction, googleTopup, googleTopupDelete, adScripts, adScriptSave, adVoice, adScriptDelete, siteExams, siteSeed, jobsList, jobsUpdate, siteSave, sitePublish,
+    fetchGuestLeads, fetchGuestFunnel, fetchAdContent, fetchMetaAds, fetchMetaStatus, botToken, crmLeadPin, crmBackfill, crmLeadsAdd, crmAppStudents, crmMtList, crmMtReminded, crmLeadPaid, teamMembers, fetchBotConfig, metaUpload, metaVideos, metaAdsets, metaCreateAd, metaAction, fetchGoogleAds, googleAction, googleTopup, googleTopupDelete, adScripts, adScriptSave, adVoice, adScriptDelete, siteExams, siteSeed, jobsList, jobsUpdate, jobsTestKey, siteSave, sitePublish,
     adminOfferConfig, adminStopOffer, adminNotifySchedule, adminTeacherDemo, fetchOfferConfig, fetchWeeklyTests, weeklyHistory, weeklyPracticeMe, fetchTeacherPractice, fetchParentPractice, weeklyRegister, weeklyPaper, weeklyKey, weeklySubmit, weeklyResult, adminWeekly, fetchNextExam, fetchExamDates, addExamDate, deleteExamDate,
     getStudentProfile, clearStudentProfile, safeNow, engineKeyOf, engineExamOf, activeBatch, setActiveBatch, rememberEngineCourses, engineGroups, engineGroupOf, rememberEngineGroups,
     getTeacherProfile, clearTeacherProfile,

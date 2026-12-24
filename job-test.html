@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Calling Test · NKs EduOrbit</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#5b21d6">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<!-- 📝 Calling Executive — first-round test (owner 2026-12-24). The link from the job page / Admin carries ?id=&k= (private).
+     Once only, 20 minutes by the SERVER's clock. Every answer is kept on this phone at once and sent to the server a moment
+     later; no internet or a closed page loses nothing — open the same link again within the time and go on. The answer key
+     never comes to this page (server marks it). Admin › 👔 भरती shows the marks. -->
+<style>
+:root{--ink:#1d1640;--muted:#625b86;--line:#e6e1f7;--bg:#f7f5ff;--card:#fff;--v:#6d3cf0;--p:#ff4d8d;--ok:#15803d;--okbg:#ecfdf3;--warn:#b45309;--warnbg:#fff7e6;--bad:#b91c1c;--badbg:#fef2f2;--sel:#efe9ff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--ink:#f1eeff;--muted:#b3acd6;--line:#332b5c;--bg:#120e24;--card:#1c1636;--okbg:#0f2a1b;--warnbg:#2b2110;--badbg:#2a1214;--sel:#2a2150;color-scheme:dark}}
+:root[data-theme=dark]{--ink:#f1eeff;--muted:#b3acd6;--line:#332b5c;--bg:#120e24;--card:#1c1636;--okbg:#0f2a1b;--warnbg:#2b2110;--badbg:#2a1214;--sel:#2a2150;color-scheme:dark}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}[hidden]{display:none!important}
+body{margin:0;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;color:var(--ink);background:var(--bg)}
+.wrap{max-width:760px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 90px max(16px,env(safe-area-inset-left,0px))}
+header{background:linear-gradient(120deg,#2a0e6b,#6d3cf0 60%,#ff4d8d);color:#fff}header .wrap{padding-top:18px;padding-bottom:20px}
+h1{font-size:1.45rem;margin:6px 0 4px;line-height:1.3}h2{font-size:1.1rem;margin:26px 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:12px 0}
+.btn{display:inline-block;font:inherit;font-weight:800;border:0;border-radius:14px;padding:13px 22px;background:linear-gradient(90deg,#6d3cf0,#ff4d8d);color:#fff;cursor:pointer;text-decoration:none}
+.btn:disabled{opacity:.5;cursor:not-allowed}.btn.alt{background:var(--card);color:var(--v);border:2px solid var(--v)}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--p);outline-offset:2px}
+ul{padding-left:22px}li{margin:5px 0}
+.bar{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 16px;font-weight:700}
+.clock{font-variant-numeric:tabular-nums;font-size:1.15rem}.clock.low{color:var(--bad)}
+.save{font-size:.85rem;font-weight:600;color:var(--muted)}.save.off{color:var(--warn)}
+.q{margin:6px 0 10px;font-weight:600}.qn{color:var(--v);font-weight:800;margin-right:4px}.mk{color:var(--muted);font-size:.85rem;font-weight:500}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:9px 12px;margin:6px 0;cursor:pointer}
+.opt input{margin-top:5px;accent-color:var(--v)}.opt:has(input:checked){background:var(--sel);border-color:var(--v)}
+textarea{width:100%;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;min-height:110px}
+.info{background:var(--warnbg);border-radius:14px;padding:12px 16px}.info b{display:block;margin-bottom:4px}
+.ok{background:var(--okbg);border-radius:14px;padding:14px 16px}.bad{background:var(--badbg);border-radius:14px;padding:12px 16px;color:var(--bad)}
+.foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.muted{color:var(--muted)}
+label.chk{display:flex;gap:10px;align-items:flex-start;margin:10px 0}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div>NKs EduOrbit · Calling Executive</div><h1>📝 निवडीची पहिली फेरी: Online Test</h1><div id="who"></div></div></header>
+<div class="bar" id="bar" hidden><span class="clock" id="clock">20:00</span><span class="save" id="save">✅ जतन झालं</span><span id="cnt"></span></div>
+<main class="wrap" id="app"><p class="muted">⏳ उघडत आहे…</p></main>
+<script>
+(function () {
+  var P = new URLSearchParams(location.search), ID = P.get('id') || '', K = P.get('k') || '';
+  var API = P.get('api') || 'https://teachingboard-backend.onrender.com/api';   // ?api= only for a local check
+  var $ = function (id) { return document.getElementById(id); }, app = $('app');
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var LS = 'nks_jt_' + ID;
+  var local = function () { try { return JSON.parse(localStorage.getItem(LS) || '{}'); } catch (e) { return {}; } };
+  var keep = function (a) { try { localStorage.setItem(LS, JSON.stringify(a)); } catch (e) { /* private mode: the server still has it */ } };
+  var call = function (path, body) {
+    return fetch(API + '/jobs/test/' + encodeURIComponent(ID) + path + (body ? '' : '?k=' + encodeURIComponent(K)), body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ k: K }, body)) } : {})
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || !j.success) throw (j.message || 'error'); return j.data; }); });
+  };
+  var fail = function (m) { app.innerHTML = '<div class="bad">' + esc(m) + '</div>'; };
+  if (!/^[a-f0-9]{24}$/.test(ID) || !/^[a-f0-9]{24}$/.test(K)) return fail('Test ची link चुकीची आहे. अर्ज केल्यावर मिळालेली link वापरा.');
+
+  function done() {
+    $('bar').hidden = true;
+    try { localStorage.removeItem(LS); } catch (e) { /* none */ }
+    app.innerHTML = '<div class="ok" style="margin-top:18px"><h2 style="margin-top:0">✅ Test जमा झाली — धन्यवाद!</h2><p>आम्ही तुमची उत्तरं तपासू. निवड झाल्यास याच नंबरवर <b>call</b> करून पुढची फेरी (phone वर बोलणं) घेऊ.</p></div>';
+  }
+  function intro(d) {
+    $('who').textContent = 'नमस्कार ' + (d.name || '') + ' 🙏';
+    app.innerHTML = '<div class="card"><h2 style="margin-top:4px">📋 Test सुरू करण्याआधी नीट वाचा</h2><ul>' +
+      '<li>⏱️ एकूण वेळ <b>' + d.minutes + ' मिनिटं</b>. "Test सुरू करा" दाबल्यावर घड्याळ सुरू होतं आणि <b>थांबत नाही</b>.</li>' +
+      '<li>1️⃣ Test <b>एकदाच</b> देता येते. वेळ संपला की उत्तरं आपोआप जमा होतात.</li>' +
+      '<li>📝 एकूण 28 प्रश्न: 17 पर्याय निवडायचे, 11 स्वतःच्या शब्दांत लिहायचे (मराठीत). कॉपी केलेली उत्तरं धरली जात नाहीत.</li>' +
+      '<li>💾 प्रत्येक उत्तर लगेच जतन होतं. <b>Internet गेलं किंवा पान चुकून बंद झालं तरी उत्तरं राहतात</b> — याच link ने पुन्हा उघडा, जिथे होतात तिथून पुढे. (घड्याळ मात्र चालूच राहतं.)</li>' +
+      '<li>🔇 शांत जागा, पूर्ण charge आणि चालू internet असताना सुरू करा.</li></ul>' +
+      '<label class="chk"><input type="checkbox" id="agree"> <span>मी सूचना वाचल्या. Test एकदाच आहे आणि ' + d.minutes + ' मिनिटांत पूर्ण करायची आहे.</span></label>' +
+      '<button class="btn" id="go" disabled>▶ Test सुरू करा</button><p class="bad" id="err" hidden></p></div>';
+    $('agree').onchange = function () { $('go').disabled = !this.checked; };
+    $('go').onclick = function () { this.disabled = true; this.textContent = '⏳…'; call('/start', {}).then(run).catch(function (e) { $('err').hidden = false; $('err').textContent = typeof e === 'string' ? e : 'Internet तपासा आणि पुन्हा दाबा'; $('go').disabled = false; $('go').textContent = '▶ Test सुरू करा'; }); };
+  }
+
+  // 🎉 round 1 passed (the Admin marked it): the candidate picks a time for the phone round
+  function slotView(d) {
+    $('who').textContent = d.name || ''; $('bar').hidden = true;
+    var days = [], wd = ['रवि', 'सोम', 'मंगळ', 'बुध', 'गुरु', 'शुक्र', 'शनि'];
+    for (var i = 0; i < 7; i++) { var x = new Date(Date.now() + i * 864e5); days.push((i === 0 ? 'आज' : i === 1 ? 'उद्या' : wd[x.getDay()] + 'वार') + ' ' + x.getDate() + '/' + (x.getMonth() + 1)); }
+    var times = ['सकाळी 10–12', 'दुपारी 12–3', 'दुपारी 3–6', 'संध्याकाळी 6–8'], s = d.slot || {};
+    app.innerHTML = '<div class="ok" style="margin-top:18px"><h2 style="margin-top:0">🎉 अभिनंदन! पहिली फेरी पूर्ण</h2><p>दुसरी फेरी: <b>phone वर 10 मिनिटं बोलणं</b> (आम्ही पालक बनून प्रश्न विचारू). तुम्हाला सोयीची वेळ निवडा.</p></div>' +
+      '<div class="card"><p class="q">📅 दिवस</p>' + days.map(function (t) { return '<label class="opt"><input type="radio" name="day" value="' + esc(t) + '"' + (s.day === t ? ' checked' : '') + '><span>' + esc(t) + '</span></label>'; }).join('') +
+      '<p class="q">⏰ वेळ</p>' + times.map(function (t) { return '<label class="opt"><input type="radio" name="time" value="' + esc(t) + '"' + (s.time === t ? ' checked' : '') + '><span>' + esc(t) + '</span></label>'; }).join('') +
+      '<p class="q">काही सांगायचं असेल तर (ऐच्छिक)</p><textarea id="note" maxlength="200" style="min-height:60px">' + esc(s.note || '') + '</textarea>' +
+      '<p><button class="btn" id="slotGo">✅ ही वेळ पक्की करा</button></p><p id="slotMsg"></p></div>';
+    if (s.day) $('slotMsg').innerHTML = '<span class="ok" style="display:inline-block;padding:6px 10px">✅ निवडलेली वेळ: ' + esc(s.day) + ', ' + esc(s.time) + ' — त्या वेळी phone जवळ ठेवा.</span>';
+    $('slotGo').onclick = function () {
+      var day = (document.querySelector('[name=day]:checked') || {}).value, time = (document.querySelector('[name=time]:checked') || {}).value;
+      if (!day || !time) { $('slotMsg').textContent = 'दिवस आणि वेळ दोन्ही निवडा'; return; }
+      this.disabled = true; call('/slot', { day: day, time: time, note: $('note').value }).then(slotView).catch(function () { $('slotGo').disabled = false; $('slotMsg').textContent = 'Internet तपासा आणि पुन्हा दाबा'; });
+    };
+  }
+  // 📚 selected (the Admin's "निवड"): the course pages parents / students see — read them, then tell the same facts on a call
+  function trainingView(d) {
+    $('who').textContent = d.name || ''; $('bar').hidden = true;
+    app.innerHTML = '<div class="ok" style="margin-top:18px"><h2 style="margin-top:0">🎉 तुमची निवड झाली — स्वागत!</h2><p>Calls सुरू करण्याआधी प्रत्येक course चं माहितीचं पान नीट वाचा / ऐका. पालक हेच पान पाहतात — call वर <b>हीच खरी माहिती</b> सांगा. माहीत नसलेलं काही सांगू नका; "खात्री करून कळवतो" म्हणा.</p></div>' +
+      '<div class="card"><p class="q">📚 Course निवडा 👇</p>' + d.courses.map(function (c) { return '<a class="opt" style="text-decoration:none;color:inherit" href="' + esc(c[1]) + '" target="_blank" rel="noopener"><span>' + esc(c[0]) + '</span><span style="margin-left:auto">↗</span></a>'; }).join('') + '</div>';
+  }
+  var A = {}, dirty = false, sending = false, endAt = 0, over = false, total = 0;
+  function run(d) {
+    if (d.state === 'slot') return slotView(d);
+    if (d.state === 'training') return trainingView(d);
+    if (d.state === 'done') return done();
+    if (d.state === 'new') return intro(d);
+    $('who').textContent = d.name || '';
+    var p = d.paper, L = local();
+    A = Object.assign({}, d.answers || {}, L.answers || {});   // the phone's own copy wins (it may not have reached the server)
+    dirty = !!(L.answers && JSON.stringify(L.answers) !== JSON.stringify(d.answers || {}));
+    endAt = Date.now() + d.left * 1000; total = p.mcq.length + p.written.length;
+    var h = '', n = 0, last = '';
+    var head = function (sec) { if (sec === last) return ''; last = sec; var x = '<h2>' + esc(p.sections[sec]) + '</h2>'; if (sec === 'C') x += '<div class="info"><b>' + esc(p.info[0]) + '</b><ul>' + p.info.slice(1).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></div>'; return x; };
+    p.mcq.forEach(function (q) {
+      n++; h += head(q.sec) + '<div class="card"><p class="q"><span class="qn">' + n + '.</span>' + esc(q.q) + ' <span class="mk">(' + q.marks + ' गुण)</span></p>' +
+        q.opts.map(function (o) { return '<label class="opt"><input type="radio" name="' + q.id + '" value="' + o.k + '"' + (A[q.id] === o.k ? ' checked' : '') + '><span>' + esc(o.t) + '</span></label>'; }).join('') + '</div>';
+    });
+    p.written.forEach(function (q) {
+      n++; h += head(q.sec) + '<div class="card"><p class="q"><span class="qn">' + n + '.</span>' + esc(q.q) + ' <span class="mk">(' + q.marks + ' गुण)</span></p><textarea data-id="' + q.id + '" maxlength="1500" placeholder="तुमच्या शब्दांत लिहा…">' + esc(A[q.id] || '') + '</textarea></div>';
+    });
+    h += '<div class="card foot"><span id="left" class="muted"></span><button class="btn" id="end">📨 Test जमा करा</button></div><div class="card" id="sure" hidden><p><b>नक्की जमा करायची?</b> नंतर बदलता येणार नाही.</p><div class="foot"><button class="btn" id="yes">हो, जमा करा</button><button class="btn alt" id="no">नाही, परत</button></div></div>';
+    app.innerHTML = h; $('bar').hidden = false;
+    app.addEventListener('change', function (e) { if (e.target.type === 'radio') { A[e.target.name] = e.target.value; touch(); } });
+    app.addEventListener('input', function (e) { if (e.target.dataset.id) { A[e.target.dataset.id] = e.target.value; touch(); } });
+    $('end').onclick = function () { $('sure').hidden = false; $('sure').scrollIntoView({ behavior: 'smooth' }); };
+    $('no').onclick = function () { $('sure').hidden = true; };
+    $('yes').onclick = function () { this.disabled = true; submit(); };
+    count(); tick(); setInterval(tick, 1000); setInterval(push, 4000);
+    window.addEventListener('online', push);
+    if (dirty) push();
+  }
+  var timer = null;
+  function touch() { keep({ answers: A, at: Date.now() }); dirty = true; count(); clearTimeout(timer); timer = setTimeout(push, 1200); }
+  function count() { var a = Object.keys(A).filter(function (k) { return String(A[k]).trim(); }).length; $('cnt').textContent = a + '/' + total + ' उत्तरं'; var l = $('left'); if (l) l.textContent = (total - a) ? (total - a) + ' प्रश्न बाकी' : 'सगळे प्रश्न सोडवले ✅'; }
+  function status(ok) { var s = $('save'); s.className = 'save' + (ok ? '' : ' off'); s.textContent = ok ? '✅ जतन झालं' : '📴 Internet नाही — phone वर जतन, परत आल्यावर पाठवतो'; }
+  function push(final) {
+    if ((!dirty && !final) || sending) return Promise.resolve();
+    sending = true; var snap = JSON.stringify(A);
+    return call('/save', { answers: A, submit: !!final }).then(function (d) {
+      sending = false; if (JSON.stringify(A) === snap) dirty = false; status(true);
+      if (d.state === 'done') { over = true; done(); }
+    }).catch(function () { sending = false; status(false); if (final) throw 'net'; });
+  }
+  function submit() { push(true).catch(function () { $('yes').disabled = false; status(false); var s = $('sure'); s.querySelector('p').innerHTML = '<b>📴 Internet नाही.</b> उत्तरं phone वर जतन आहेत — internet चालू करून पुन्हा "हो, जमा करा" दाबा.'; }); }
+  function tick() {
+    if (over) return;
+    var s = Math.max(0, Math.round((endAt - Date.now()) / 1000)), c = $('clock');
+    c.textContent = '⏱️ ' + String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); c.className = 'clock' + (s <= 120 ? ' low' : '');
+    if (s === 0) { over = true; c.textContent = '⏱️ वेळ संपला'; dirty = true; push(true).catch(function () { status(false); }); }
+  }
+  call('').then(run).catch(function (e) { fail(typeof e === 'string' && e !== 'error' ? e : 'Internet तपासा आणि पान पुन्हा उघडा.'); });
+})();
+</script>
+</body>
+</html>

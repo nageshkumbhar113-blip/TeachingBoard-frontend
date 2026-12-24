@@ -311,6 +311,7 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-si
 
 <main class="wrap" id="thanks" hidden>
   <div class="done"><h2>✅ अर्ज मिळाला, धन्यवाद!</h2><p id="thanksText">आम्ही तुमची माहिती वाचू. निवड झाल्यास 7 दिवसांत WhatsApp किंवा call वर संपर्क करू.</p>
+  <a class="btn big" id="testGo" href="#" hidden>📝 पहिली फेरी: Test सुरू करा</a>
   <p>तोपर्यंत app वापरून पाहा 👇</p><a class="btn" href="https://play.google.com/store/apps/details?id=com.nkseduorbit.student&amp;referrer=utm_source%3Djob" rel="noopener">▶ App Download करा (Free)</a></div>
 </main>
 
@@ -337,8 +338,18 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-si
   var send = function (body, btn, label, err, done) {
     btn.disabled = true; btn.textContent = '⏳ पाठवत आहे…';
     fetch(API + '/jobs/apply', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
-      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || !j.success) throw (j.message || j.error || 'अर्ज पोहोचला नाही — पुन्हा पाठवा'); }); })
-      .then(function () { $('reg').hidden = true; $('fieldReg').hidden = true; $('thanks').hidden = false; if (done) $('thanksText').textContent = done; window.scrollTo(0, 0); })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || !j.success) throw (j.message || j.error || 'अर्ज पोहोचला नाही — पुन्हा पाठवा'); return j; }); })
+      .then(function (j) {
+        $('reg').hidden = true; $('fieldReg').hidden = true; $('thanks').hidden = false; if (done) $('thanksText').textContent = done;
+        // 📝 Calling: the first-round test at once (owner 2026-12-24) — the same private link works later too
+        if (j && j.test && j.test.id) {
+          var u = '/job-test.html?id=' + encodeURIComponent(j.test.id) + '&k=' + encodeURIComponent(j.test.k);
+          $('thanksText').textContent = 'आता निवडीची पहिली फेरी: 20 मिनिटांची online test. ती पूर्ण झाल्यावर निवड झाल्यास आम्ही call करू.';
+          var a = $('testGo'); a.href = u; a.hidden = false;
+          try { localStorage.setItem('nks_job_test', u); } catch (e) { /* none */ }
+        }
+        window.scrollTo(0, 0);
+      })
       .catch(function (e) { err.textContent = typeof e === 'string' ? e : 'Internet तपासा आणि पुन्हा पाठवा'; btn.disabled = false; btn.textContent = label; });
   };
   var mob = function (id) { return $(id).value.replace(/\D/g, '').replace(/^91(?=\d{10}$)/, ''); };
