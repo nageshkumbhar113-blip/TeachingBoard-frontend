@@ -463,7 +463,8 @@ const TEACHER_PAPER_BUILDER = (() => {
   const _engKey = () => (_batch && window.API?.engineKeyOf ? API.engineKeyOf(_batch) : '');
   // the engine exam of a course key (sch4-mr → '4', aissee6-en → 'aissee6'): core/helpers.js engineExamOf
   const _engExam = key => (window.API?.engineExamOf ? API.engineExamOf(key) : String(key).slice(3, 4));
-  const _ESUB = { 'English': ['english', 'इंग्रजी', 'eng'], 'गणित': ['गणित', 'maths', 'math', 'mathematics'], 'बुद्धिमत्ता': ['बुद्धिमत्ता', 'intelligence', 'mat'], 'मराठी': ['मराठी', 'marathi'], 'सामान्य ज्ञान': ['सामान्य ज्ञान', 'general knowledge', 'gk'] };
+  const _ESUB = { 'English': ['english', 'इंग्रजी', 'eng'], 'गणित': ['गणित', 'maths', 'math', 'mathematics'], 'बुद्धिमत्ता': ['बुद्धिमत्ता', 'intelligence', 'mat'], 'मराठी': ['मराठी', 'marathi'], 'सामान्य ज्ञान': ['सामान्य ज्ञान', 'general knowledge', 'gk'],
+    'विज्ञान': ['विज्ञान', 'science'], 'इतिहास व नागरिकशास्त्र': ['इतिहास व नागरिकशास्त्र', 'history and civics'], 'भूगोल': ['भूगोल', 'geography'] };   // 8वी NMMS
   const _engSub = classSub => Object.keys(_ESUB).find(k => _ESUB[k].includes(String(classSub || '').trim().toLowerCase())) || '';
   function _engineControls() {
     const sec = $('tpb-comp-section'); if (!sec) return;

@@ -109,7 +109,7 @@ const DT_ENGINE = (() => {
   const ALIAS = { 'English': ['English', 'इंग्रजी', 'Eng'], 'गणित': ['गणित', 'Maths', 'Math', 'Mathematics'], 'बुद्धिमत्ता': ['बुद्धिमत्ता', 'Intelligence', 'MAT'], 'मराठी': ['मराठी', 'Marathi'],
     'बालमानसशास्त्र': ['बालमानसशास्त्र', 'Child Development and Pedagogy'], 'परिसर अभ्यास': ['परिसर अभ्यास', 'Environmental Studies', 'EVS'], 'विज्ञान': ['विज्ञान', 'Science'],
     'इतिहास': ['इतिहास', 'History'], 'भूगोल': ['भूगोल', 'Geography'], 'नागरिकशास्त्र व अर्थशास्त्र': ['नागरिकशास्त्र व अर्थशास्त्र', 'Civics and Economics'],
-    'सामान्य ज्ञान': ['सामान्य ज्ञान', 'General Knowledge', 'GK', 'सा. ज्ञान'] };
+    'सामान्य ज्ञान': ['सामान्य ज्ञान', 'General Knowledge', 'GK', 'सा. ज्ञान'], 'इतिहास व नागरिकशास्त्र': ['इतिहास व नागरिकशास्त्र', 'History and Civics'] };   // the last: 8वी NMMS
   let _bsubs = null;
   async function classSub(sub, batch = C?.batch) {
     if (!_bsubs || _bsubs.batch !== batch) _bsubs = { batch, list: ((await DB.getSubjectsByBatch(batch).catch(() => [])) || []).map(x => x.name || x) };

@@ -50,7 +50,7 @@
     'भूमिती — कोन व रेषा': 'Geometry — angles and lines', 'भूमिती — त्रिकोण, चौकोन व वर्तुळ': 'Geometry — triangles, quadrilaterals and circles',
     'क्षेत्रफळ व परिमिती — चौरस, आयत, त्रिकोण': 'Area and perimeter — squares, rectangles, triangles', 'वर्तुळ — परिघ, क्षेत्रफळ व भाग': 'Circles — circumference, area and parts',
   });
-  const nameEn = n => NAME_EN[n] || S.TET_NAME_EN?.[n] || S.AIS_NAME_EN?.[n] || n;
+  const nameEn = n => NAME_EN[n] || S.TET_NAME_EN?.[n] || S.AIS_NAME_EN?.[n] || S.N8_NAME_EN?.[n] || n;
 
   // ── big lessons (9+ kinds) in two parts (owner 2026-12-03): every kind stays in exactly one part ──
   const SPLITS = [
