@@ -1,0 +1,936 @@
+{
+ "id": "n8i_rank",
+ "lesson": "रांगेतील क्रमांक व बैठक व्यवस्था",
+ "full": 1,
+ "title": "Ranking and seating arrangement",
+ "sub": "Place in a row, exchange, comparison, row and round seating, information puzzle",
+ "read_min": 50,
+ "paper_q": "About 4 questions",
+ "src": "Balbharati Std 7-8 (own words); past NMMS papers 2020-2026",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Position in a row",
+     "form": "Solve the example",
+     "keys": [
+      "rank"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Comparison (tall / short)",
+     "form": "Solve the example",
+     "keys": [
+      "compare"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Comparison",
+     "form": "Solve the example",
+     "keys": [
+      "compare2"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Seating arrangement (row)",
+     "form": "Solve the example",
+     "keys": [
+      "seating"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Rows and formations",
+     "form": "Solve the example",
+     "keys": [
+      "r7rankPlus"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Information puzzle",
+     "form": "Solve the example",
+     "keys": [
+      "r7gridPuzzle"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Seating round a hexagonal / round table (figure)",
+     "form": "Solve the example",
+     "keys": [
+      "n8q_hex"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "How the paper asks it",
+   "goal": "12 past questions, 2021-22, 2023-24, 2024-25, 2025-26",
+   "min": 2,
+   "blocks": [],
+   "say": [
+    "Past NMMS papers have asked 12 questions on this lesson. All of them are given at the end with solutions."
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Ranking and seating arrangement",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Place in a row: the basic formula"
+      },
+      {
+       "h": "How many between two persons"
+      },
+      {
+       "h": "Exchange of places"
+      },
+      {
+       "h": "Middle place and new children"
+      },
+      {
+       "h": "Comparing height and weight"
+      },
+      {
+       "h": "Seating in a straight row"
+      },
+      {
+       "h": "Round and hexagonal table"
+      },
+      {
+       "h": "Square formation and circle"
+      },
+      {
+       "h": "Information puzzle: table method"
+      }
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Definitions",
+     "items": [
+      "**Rank (place):** the position counted from one end of a row.",
+      "**From the left and from the right:** ranks from the two ends. The two ranks of the same person are mostly different.",
+      "**Immediate left:** just beside, with nobody in between.",
+      "**To the left (somewhere):** on the left side, but others may be in between.",
+      "**Opposite:** half the circle away on a round table. With six people it is three places on.",
+      "**Facing the centre:** all look at the table. Then the left hand is in the clockwise direction."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Place in a row: the basic formula",
+   "goal": "One person is counted twice",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 432 142\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><circle cx=\"30\" cy=\"60\" r=\"15\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"30\" y=\"65\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\"></text><text x=\"30\" y=\"32\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"14\">1</text><text x=\"30\" y=\"96\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"14\"></text><circle cx=\"76\" cy=\"60\" r=\"15\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"76\" y=\"65\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\"></text><text x=\"76\" y=\"32\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"14\">2</text><text x=\"76\" y=\"96\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"14\"></text><circle cx=\"122\" cy=\"60\" r=\"15\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"122\" y=\"65\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\"></text><text x=\"122\" y=\"32\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"14\">3</text><text x=\"122\" y=\"96\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"14\"></text><circle cx=\"168\" cy=\"60\" r=\"15\" fill=\"#fff3bf\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"168\" y=\"65\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">S</text><text x=\"168\" y=\"32\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"14\">4</text><text x=\"168\" y=\"96\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"14\">6</text><circle cx=\"214\" cy=\"60\" r=\"15\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"214\" y=\"65\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\"></text><text x=\"214\" y=\"32\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"14\"></text><text x=\"214\" y=\"96\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"14\">5</text><circle cx=\"260\" cy=\"60\" r=\"15\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"260\" y=\"65\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\"></text><text x=\"260\" y=\"32\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"14\"></text><text x=\"260\" y=\"96\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"14\">4</text><circle cx=\"306\" cy=\"60\" r=\"15\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"306\" y=\"65\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\"></text><text x=\"306\" y=\"32\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"14\"></text><text x=\"306\" y=\"96\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"14\">3</text><circle cx=\"352\" cy=\"60\" r=\"15\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"352\" y=\"65\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\"></text><text x=\"352\" y=\"32\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"14\"></text><text x=\"352\" y=\"96\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"14\">2</text><circle cx=\"398\" cy=\"60\" r=\"15\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"398\" y=\"65\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\"></text><text x=\"398\" y=\"32\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"14\"></text><text x=\"398\" y=\"96\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"14\">1</text><text x=\"90\" y=\"14\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"13\">4th from left</text><text x=\"290\" y=\"114\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"13\">6th from right</text><text x=\"216\" y=\"137\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"14\">Total = 4 + 6 − 1 = 9</text></svg>",
+       "say": "Savita is fourth from the left and sixth from the right. She was counted twice. So there are nine in all."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Place in a row: the basic formula",
+     "items": [
+      "**Total = from left + from right − 1.** 23 from the left, 19 from the right → total 41.",
+      "**Rank from the other side = total − first rank + 1.**",
+      "Vijay is 21st from the front and 14th from the back. Total 34. Soham is 11th from the front, so 34 − 11 + 1 = 24th from the back.",
+      "**Middle place = (total + 1) ÷ 2.** Among 41 it is the 21st."
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "If you forget the formula, think of a row of 3. The middle one is 2nd from the front and 2nd from the back. 2 + 2 − 1 = 3."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "How many between two persons",
+   "goal": "See if they have crossed each other",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "How many between two persons",
+     "items": [
+      "**Counted from the same side:** larger rank − smaller rank − 1. 5th and 13th → 7 in between.",
+      "**Counted from two sides, not crossed:** in between = total − (sum of both ranks).",
+      "Example: 40 people. A is 12th from the left, B is 16th from the right. In between 40 − 28 = 12.",
+      "**If crossed** (sum more than the total): in between = sum − total − 2.",
+      "Example: 25 people. A is 17th from the left, B is 15th from the right. In between 32 − 25 − 2 = 5.",
+      "**Finding the total:** Chetan is 9th from the left, Harsh 14th from the right, 7 in between. Total 9 + 7 + 14 = 30."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Exchange of places",
+   "goal": "Same place, different person",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Exchange of places",
+     "items": [
+      "Nandini is 5th from the left, Reshma 6th from the right. After the exchange Nandini is 13th from the left.",
+      "Nandini is now in the **old place of Reshma**. That place is 13th from the left and 6th from the right.",
+      "Total = 13 + 6 − 1 = 18.",
+      "Reshma is now in the old place of Nandini, 5th from the left. From the right 18 − 5 + 1 = **14th**.",
+      "Between the two there are 13 − 5 − 1 = **7** girls."
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "Quick answer: new rank of Reshma = 6 + (13 − 5) = 14. Reshma moves by as many places as Nandini."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Other questions on rows and formations",
+   "goal": "Draw a small figure",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Kinds of formation",
+     "head": [
+      "Kind",
+      "Method",
+      "Example"
+     ],
+     "rows": [
+      [
+       "Square formation",
+       "2n − 1 in one line, total is its square",
+       "5th from all four sides → 9² = 81"
+      ],
+      [
+       "Opposite in a circle",
+       "rank ± total ÷ 2",
+       "14 people, opposite 10 → 3"
+      ],
+      [
+       "String of beads",
+       "total ÷ length of group, see the remainder",
+       "group of 4, 30th bead → 2nd"
+      ],
+      [
+       "New children on the left",
+       "rank from the left grows",
+       "3 came → 7th becomes 10th"
+      ],
+      [
+       "New children on the right",
+       "rank from the left stays",
+       "3 came → stays 7th"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "With 14 people in a circle, the opposite number is 7 ahead or 7 behind. 10 − 7 = 3.",
+      "Only the rank counted from the side where children were added changes."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Comparison: taller, shorter, older, younger",
+   "goal": "Write the names on one line",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 432 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"60\" y=\"12\" width=\"44\" height=\"110\" fill=\"#c0392b\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"82\" y=\"140\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Ajay</text><rect x=\"144\" y=\"34\" width=\"44\" height=\"88\" fill=\"#e67e22\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"166\" y=\"140\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Ramesh</text><rect x=\"228\" y=\"56\" width=\"44\" height=\"66\" fill=\"#f1c40f\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"250\" y=\"140\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Sadu</text><rect x=\"312\" y=\"78\" width=\"44\" height=\"44\" fill=\"#58d68d\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"334\" y=\"140\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Vijay</text></svg>",
+       "say": "Ajay is the tallest. Then come Ramesh, Sadu and Vijay. Vijay is the shortest."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Comparison: taller, shorter, older, younger",
+     "items": [
+      "Write each sentence with the sign >. \"Ramesh is taller than Sadu\" → Ramesh > Sadu.",
+      "Join all sentences into one chain. Ajay > Ramesh > Sadu > Vijay.",
+      "**\"Mona is taller than Tina, but not taller than Rani\"** → Rani > Mona > Tina.",
+      "The tallest is the one who is not shorter than anybody.",
+      "\"A is not as tall as B\" means B > A. Read the sentence the other way round."
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "Sometimes the chain is not complete. Then the option \"information is not enough\" may be right."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Seating in a straight row",
+   "goal": "First fill what is certain",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 432 92\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"6\" y=\"18\" width=\"57\" height=\"32\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"34.5\" y=\"39\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Imran</text><text x=\"34.5\" y=\"66\" text-anchor=\"middle\" fill=\"#222\" font-size=\"13\">1</text><rect x=\"66\" y=\"18\" width=\"57\" height=\"32\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"94.5\" y=\"39\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Rahul</text><text x=\"94.5\" y=\"66\" text-anchor=\"middle\" fill=\"#222\" font-size=\"13\">2</text><rect x=\"126\" y=\"18\" width=\"57\" height=\"32\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"154.5\" y=\"39\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Sachin</text><text x=\"154.5\" y=\"66\" text-anchor=\"middle\" fill=\"#222\" font-size=\"13\">3</text><rect x=\"186\" y=\"18\" width=\"57\" height=\"32\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"214.5\" y=\"39\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Dinesh</text><text x=\"214.5\" y=\"66\" text-anchor=\"middle\" fill=\"#222\" font-size=\"13\">4</text><rect x=\"246\" y=\"18\" width=\"57\" height=\"32\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"274.5\" y=\"39\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Robert</text><text x=\"274.5\" y=\"66\" text-anchor=\"middle\" fill=\"#222\" font-size=\"13\">5</text><rect x=\"306\" y=\"18\" width=\"57\" height=\"32\" fill=\"#fff3bf\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"334.5\" y=\"39\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Salim</text><text x=\"334.5\" y=\"66\" text-anchor=\"middle\" fill=\"#222\" font-size=\"13\">6</text><rect x=\"366\" y=\"18\" width=\"57\" height=\"32\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"394.5\" y=\"39\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Akshay</text><text x=\"394.5\" y=\"66\" text-anchor=\"middle\" fill=\"#222\" font-size=\"13\">7</text><text x=\"216\" y=\"86\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"13\">From left to right</text></svg>",
+       "say": "From the left the order is Imran, Rahul, Sachin, Dinesh, Robert, Salim, Akshay."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Seating in a straight row",
+     "items": [
+      "**Kabaddi team:** Rahul is fourth to the left of Salim. So Rahul ? ? ? Salim.",
+      "To the right of Rahul, Sachin is first and Robert is third. Rahul, Sachin, ?, Robert, Salim.",
+      "Akshay is to the right of Salim. Dinesh is third to the left of Akshay. That place is empty.",
+      "Imran is third to the left of Dinesh. So Imran is at the left end.",
+      "Now the answers are easy: between Robert and Akshay is **Salim**."
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "First draw empty boxes. Fill \"at the end\", \"in the middle\" and \"just beside\" first.",
+      "If they face north, their left side = your left side. If they face south, it is reversed."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Round and hexagonal table",
+   "goal": "Seat one, then the others around that person",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 432 210\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><circle cx=\"140\" cy=\"105\" r=\"48\" fill=\"#eafaf1\" stroke=\"#1e7d32\" stroke-width=\"2\"/><ellipse cx=\"140.0\" cy=\"25.0\" rx=\"31\" ry=\"15\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"140.0\" y=\"30.0\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Meena</text><ellipse cx=\"209.3\" cy=\"65.0\" rx=\"31\" ry=\"15\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"209.3\" y=\"70.0\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Amit</text><ellipse cx=\"209.3\" cy=\"145.0\" rx=\"31\" ry=\"15\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"209.3\" y=\"150.0\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Reena</text><ellipse cx=\"140.0\" cy=\"185.0\" rx=\"31\" ry=\"15\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"140.0\" y=\"190.0\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Mahesh</text><ellipse cx=\"70.7\" cy=\"145.0\" rx=\"31\" ry=\"15\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"70.7\" y=\"150.0\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Seema</text><ellipse cx=\"70.7\" cy=\"65.0\" rx=\"31\" ry=\"15\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"70.7\" y=\"70.0\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Ganesh</text><path d=\"M140 88 A17 17 0 1 1 123 105\" fill=\"none\" stroke=\"#1e7d32\" stroke-width=\"3\"/><path d=\"M115 107 L123 94 L131 107z\" fill=\"#1e7d32\" stroke=\"#1e7d32\" stroke-width=\"2\"/><text x=\"335\" y=\"60\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Facing the centre</text><text x=\"335\" y=\"86\" text-anchor=\"middle\" fill=\"#1e7d32\" font-size=\"14\">Left hand =</text><text x=\"335\" y=\"106\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"14\">clockwise</text><text x=\"335\" y=\"142\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"14\">Opposite = 3 places on</text></svg>",
+       "say": "Amit is to the left of Meena and Ganesh is to her right. Seema is opposite Amit. Mahesh is opposite Meena. The place left is for Reena."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Round and hexagonal table",
+     "items": [
+      "If all face the centre, the **left hand is clockwise**. The left side of the person at the top comes on your right.",
+      "Step 1: seat one person at the top. Here it is Meena.",
+      "Step 2: fill the places beside her. Amit on the left, Ganesh on the right.",
+      "Step 3: fill the opposite places. Seema is opposite Amit.",
+      "Step 4: \"no boy beside a boy\", so only girls sit beside Amit and Ganesh. Mahesh is opposite Meena.",
+      "Beside Ganesh are Meena and Seema. Opposite them are Mahesh and **Amit**."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Second puzzle: six girls",
+     "head": [
+      "Information",
+      "What it tells"
+     ],
+     "rows": [
+      [
+       "Farida and Sameera are opposite",
+       "two places are fixed"
+      ],
+      [
+       "Isha is to the left of Sameera",
+       "Isha is beside her"
+      ],
+      [
+       "Sameera and Babita are beside Deepika",
+       "Deepika is to the right of Sameera, then Babita"
+      ],
+      [
+       "Antara is left",
+       "Antara is opposite Deepika"
+      ],
+      [
+       "Opposite Babita",
+       "Isha"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "If only Farida and Sameera exchange places, Farida comes in the place of Sameera. So between Isha and Deepika is **Farida**.",
+      "If everyone exchanges with the opposite person, the whole arrangement turns by 180°. The **neighbours stay the same**."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Information puzzle: table method",
+   "goal": "Four children, four likings",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Information puzzle: table method",
+     "items": [
+      "Draw a 4 × 4 table. Children in rows, likings in columns.",
+      "Write ✓ where it is certain and ✗ where it is not possible.",
+      "When a row gets a ✓, all other boxes of that row and column get ✗.",
+      "When a row has three ✗, the fourth box is ✓.",
+      "**Example:** Firoz, Gauri, Isha, Amar. Mango, banana, guava, chikoo. Isha likes guava. Firoz does not like banana or chikoo. Amar does not like chikoo.",
+      "Firoz → mango. Amar → banana. Gauri → chikoo."
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "Use the information with \"or\" at the end.",
+      "After filling the table, check every sentence again."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Formulae",
+   "goal": "all formulae in one table",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulae",
+     "head": [
+      "What",
+      "Formula",
+      "Signs / unit"
+     ],
+     "rows": [
+      [
+       "Total",
+       "from left + from right − 1",
+       "of the same person"
+      ],
+      [
+       "Rank from the other side",
+       "total − rank + 1",
+       "41 − 23 + 1 = 19"
+      ],
+      [
+       "Middle",
+       "(total + 1) ÷ 2",
+       "total is odd"
+      ],
+      [
+       "In between (not crossed)",
+       "total − sum of both ranks",
+       "40 − 28 = 12"
+      ],
+      [
+       "In between (crossed)",
+       "sum − total − 2",
+       "32 − 25 − 2 = 5"
+      ],
+      [
+       "Opposite in a circle",
+       "rank ± total ÷ 2",
+       "14 people → 7 places"
+      ],
+      [
+       "Square formation",
+       "(2n − 1)²",
+       "nth from all four sides"
+      ]
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Position in a row",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "Check with a tiny line: in 3 children the middle one is 2nd from front and 2nd from back → 2 + 2 − 1 = 3 ✔."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "Write the formula and test it on a tiny line — 10 seconds."
+     ]
+    }
+   ],
+   "say": [
+    "In a line you are counted once from the front and once again from the back."
+   ],
+   "keys": [
+    "rank"
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Comparison (tall / short)",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "For the tallest: the one who never appears as shorter in any sentence."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "One line of names: fix each place sentence by sentence."
+     ]
+    }
+   ],
+   "say": [
+    "Each sentence compares two people. Join all the sentences and one line forms — tall to"
+   ],
+   "keys": [
+    "compare"
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Comparison",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "Tallest = the one who is never shorter than anyone; shortest = the one nobody is shorter than. Look only for that."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "Write the names on an up-down line and place them sentence by sentence."
+     ]
+    }
+   ],
+   "say": [
+    "Stand everyone on a staircase of height: tallest on top, shortest below. \"But not taller than"
+   ],
+   "keys": [
+    "compare2"
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Seating arrangement (row)",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "Draw the blanks ( blank ) and fill the sure clues (\"at an end\", \"just left of\") first; the \"somewhere\" clues last."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "Answer only after writing the full row, and check each clue once."
+     ]
+    }
+   ],
+   "say": [
+    "All face North, so their left and right are the same as yours (imagine standing behind"
+   ],
+   "keys": [
+    "seating"
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Rows and formations",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "One group has 5 beads (yellow, white, green, blue, red). 54 ÷ 5 → remainder 4 → bead 4 of the group = blue."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "A 10-second sketch saves the answer."
+     ]
+    }
+   ],
+   "say": [
+    "Row questions are solved with a sketch: draw a line, mark the children and count from"
+   ],
+   "keys": [
+    "r7rankPlus"
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Information puzzle",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "The finished table: Isha – banana, Firoz – mango, Chetan – chikoo, Gauri – guava. So the answer is guava."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "Do not answer without the 4 × 4 table."
+     ]
+    }
+   ],
+   "say": [
+    "Four children × four things, one each and each thing to one child only. Put ×"
+   ],
+   "keys": [
+    "r7gridPuzzle"
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "Seating round a hexagonal / round table (figure)",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "With six places, the opposite place is three places ahead. Put one person at the top and fix the others around."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "When every fact is in the figure, the names left over go to the empty places. At the end check all the facts again."
+     ]
+    }
+   ],
+   "say": [
+    "All sit facing the centre of the table. First put the sure facts (opposite, neighbours) in"
+   ],
+   "keys": [
+    "n8q_hex"
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "Types of questions and how to solve them",
+   "goal": "Know the type, then use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Type",
+      "How to know it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Total number",
+       "Two ranks of the same person",
+       "Sum − 1"
+      ],
+      [
+       "Exchange",
+       "\"after exchanging places\"",
+       "New place = old place of the other"
+      ],
+      [
+       "Comparison",
+       "\"taller than\"",
+       "Chain with the sign >"
+      ],
+      [
+       "Straight seating",
+       "\"third to the left\"",
+       "Draw boxes"
+      ],
+      [
+       "Round seating",
+       "\"opposite\", \"on the left side\"",
+       "Seat one at the top"
+      ],
+      [
+       "Information puzzle",
+       "Four children, four things",
+       "Table of ✓ and ✗"
+      ]
+     ]
+    }
+   ],
+   "n": 20
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "Follow every step",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "In a row Anil is 15th from the left and 18th from the right. Sunil is 9th from the left. What is his place from the right?",
+       "Total 15 + 18 − 1 = 32. 32 − 9 + 1 → **24th**."
+      ],
+      [
+       "Radha is 8th from the left and Meera 11th from the right. After an exchange Radha is 14th from the left. How many in all?",
+       "New place of Radha: 14 from the left and 11 from the right. 14 + 11 − 1 → **24**."
+      ],
+      [
+       "In the same row, what is the place of Meera from the right now?",
+       "24 − 8 + 1 → **17th**."
+      ],
+      [
+       "Among 40 children A is 12th from the left and B is 16th from the right. How many are in between?",
+       "40 − 12 − 16 → **12**."
+      ],
+      [
+       "P is taller than Q, R is taller than P, S is shorter than Q. Who is the shortest?",
+       "R > P > Q > S → **S**."
+      ],
+      [
+       "5 people: A is in the middle. B is just to the left of A. C is at the right end. D is to the left of E. What is the order?",
+       "? B A ? C. D is at the left end and E is fourth → **D B A E C**."
+      ],
+      [
+       "8 people sit in a circle in order from 1 to 8. Who is opposite 6?",
+       "6 − 4 → **2**."
+      ],
+      [
+       "A boy is 4th from all four sides. How many are there in the square formation?",
+       "In one line 2 × 4 − 1 = 7. 7² → **49**."
+      ],
+      [
+       "Red, yellow, blue, green and white beads are strung again and again. Which is the 43rd bead?",
+       "Remainder of 43 ÷ 5 is 3 → **blue**."
+      ],
+      [
+       "Rohan is 7th in a row. 4 more children came and stood in front of him. What is his place from the front now?",
+       "7 + 4 → **11th**. His place from the back does not change."
+      ],
+      [
+       "At a round table of 6, D is opposite A. B is just to the left of A. E is opposite B. C is beside B. Where is F?",
+       "Clockwise A, B, C, D, E, F → **F is to the right of A, between E and A**."
+      ]
+     ]
+    }
+   ],
+   "n": 21
+  },
+  {
+   "t": "step",
+   "title": "Try it yourself",
+   "goal": "Cover the answer and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "13 questions, answer in brackets",
+     "items": [
+      "14 from the left, 9 from the right. Total? [22]",
+      "Middle place among 35 children? [18th]",
+      "17th from the front among 50. From the back? [34th]",
+      "Among 30, A is 10th from the left and B 12th from the right. In between? [8]",
+      "Among 20, A is 14th from the left and B 13th from the right. In between? [5]",
+      "16 people in a circle. Opposite 3? [11]",
+      "6th from all four sides. Total? [121]",
+      "A > B, C > A, B > D. The greatest? [C]",
+      "25 children in a row. 5 more came on the right. Place of the child who was 8th from the left? [8th]",
+      "Group of five beads. Place of the 60th bead in its group? [5th]",
+      "Places to the opposite person at a table of 6? [3]",
+      "Facing the centre. In which direction is the right hand? [anticlockwise]",
+      "X is 6th from the left, Y 8th from the right, 5 in between. Total? [19]"
+     ]
+    }
+   ],
+   "n": 22
+  },
+  {
+   "t": "step",
+   "title": "Revision: the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is ready",
+     "items": [
+      "Total = sum of ranks from both sides − 1.",
+      "In an exchange, write both ranks of the place.",
+      "First check if they have crossed.",
+      "In a comparison make a chain with the sign >.",
+      "In seating, fill the certain information first.",
+      "Facing the centre: the left hand is clockwise.",
+      "In an information puzzle draw a table of ✓ and ✗."
+     ]
+    }
+   ],
+   "n": 23
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick for an exchange",
+       "One moves as much as the other. New rank = old rank + places moved."
+      ],
+      [
+       "Table of six",
+       "Opposite pairs are 1-4, 2-5, 3-6."
+      ],
+      [
+       "Draw only once",
+       "Two or three questions come on the same information. Draw the figure once, with care."
+      ],
+      [
+       "Use the options",
+       "If the seating does not fit, put a name from the options in that place and test the conditions."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 24
+  },
+  {
+   "t": "trap",
+   "title": "Common mistakes",
+   "items": [
+    "Do not forget to add 1 after subtracting from the total.",
+    "\"Just to the left\" and \"to the left\" are different.",
+    "At a round table see if they face the centre or outside. If outside, left and right are reversed.",
+    "Only the rank from the side where new children came changes.",
+    "The left side of a person facing the centre is not always the left side of you who look at the paper."
+   ]
+  }
+ ]
+}

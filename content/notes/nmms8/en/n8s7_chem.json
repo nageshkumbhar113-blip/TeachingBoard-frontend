@@ -1,0 +1,1611 @@
+{
+ "id": "n8s7_chem",
+ "lesson": "7वी: पदार्थ, बदल, मिश्रणे व संसाधने",
+ "full": 1,
+ "title": "Changes, Elements, Mixtures and Natural Resources (Std 7)",
+ "sub": "Air, water, soil, changes, elements, compounds, mixtures, detergents, cement, minerals, fuels, forest and ocean resources",
+ "read_min": 70,
+ "paper_q": "About 1.2 questions",
+ "src": "Balbharati Std 7-8 (own words); past NMMS papers 2020-2026",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 2,
+     "topic": "Change → Type",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_s7_chem_what",
+      "n8f_s7_chem_who",
+      "n8f_s7_chem_not",
+      "n8f_s7_chem_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Change → Physical or chemical",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_s7_chem_what",
+      "n8f_s7_chem_who",
+      "n8f_s7_chem_not",
+      "n8f_s7_chem_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Method → What for / how",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_s7_chem_what",
+      "n8f_s7_chem_who",
+      "n8f_s7_chem_not",
+      "n8f_s7_chem_match"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Mineral / fuel → Group / use",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_s7_chem_what",
+      "n8f_s7_chem_who",
+      "n8f_s7_chem_not",
+      "n8f_s7_chem_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Correct / wrong statement",
+     "form": "Statements",
+     "keys": [
+      "n8f_s7_chem_ok",
+      "n8f_s7_chem_bad",
+      "n8f_s7_chem_two",
+      "n8f_s7_chem_all"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Correct order",
+     "form": "Put in order",
+     "keys": [
+      "n8f_s7_chem_order"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Mixed questions of this topic",
+     "form": "Extra practice",
+     "keys": [
+      "tc_sc_chem_who",
+      "tc_sc_chem_what",
+      "tc_sc_chem_not",
+      "tc_sc_chem_match",
+      "tc_sc_chem_stmt",
+      "tc_sc_chem_ok",
+      "tc_sc_chem_bad",
+      "tc_sc_chem_tf",
+      "tc_sc_chem_two",
+      "tc_sc_chem_all",
+      "tc_sc_chem_split",
+      "tc_sc_matter_who",
+      "tc_sc_matter_what",
+      "tc_sc_matter_match",
+      "tc_sc_matter_stmt",
+      "tc_sc_matter_order",
+      "tc_sc_matter_ok",
+      "tc_sc_matter_bad",
+      "tc_sc_matter_tf",
+      "tc_sc_matter_two",
+      "tc_sc_matter_split"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "How the paper asks it",
+   "goal": "7 past questions, 2020-21, 2021-22, 2022-23, 2024-25, 2025-26",
+   "min": 2,
+   "blocks": [],
+   "say": [
+    "Past NMMS papers have asked 7 questions on this lesson. All of them are given at the end with solutions."
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Changes, Elements, Mixtures and Natural Resources (Std 7)",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Properties of air and air pressure"
+      },
+      {
+       "h": "Anomalous behaviour of water"
+      },
+      {
+       "h": "Types of soil and pH"
+      },
+      {
+       "h": "Types of changes and corrosion"
+      },
+      {
+       "h": "Element, compound, mixture"
+      },
+      {
+       "h": "Methods of separating mixtures"
+      },
+      {
+       "h": "Toothpaste, soap, cement"
+      },
+      {
+       "h": "Minerals and fossil fuels"
+      },
+      {
+       "h": "Forest and ocean resources"
+      }
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Definitions",
+     "items": [
+      "**Atmospheric pressure:** the pressure created when the molecules of air strike a body.",
+      "**Density:** the mass in one unit of volume. Density = mass ÷ volume.",
+      "**Anomalous behaviour of water:** below 4 °C water expands on cooling instead of contracting.",
+      "**Soil texture:** the proportion of particles of different sizes in the soil.",
+      "**Physical change:** no new substance is formed.",
+      "**Chemical change:** a new substance with new properties is formed.",
+      "**Corrosion:** the damage of metals by air, moisture and chemicals.",
+      "**Element:** a substance whose molecules are made of atoms of only one kind.",
+      "**Compound:** a substance formed by a chemical combination of two or more elements.",
+      "**Mixture:** substances mixed together without a chemical change. The proportion is not fixed.",
+      "**Detergent:** a substance that cleans or wipes away dirt.",
+      "**Ore:** a mineral from which a metal can be obtained economically.",
+      "**Fossil fuel:** a fuel formed from living things that were buried millions of years ago."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Properties of air",
+   "goal": "Air has weight and pressure",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Properties of air",
+     "items": [
+      "Air is a **mixture**. It occupies space and has mass. An inflated balloon pulls its end of the stick down.",
+      "Atmospheric pressure is **the same in all directions**. At sea level it is about **1,01,400 N/m²**.",
+      "The pressure **decreases** as we go higher. It is measured with a **barometer**.",
+      "**Bernoulli:** when the velocity of air increases, its pressure decreases. The straw fountain works on this principle.",
+      "Air flows **from higher pressure to lower pressure**. That is wind.",
+      "Warm air can hold more water vapour. Cold air holds less, so **dew** forms.",
+      "Drops outside a glass of ice = **condensation** of the vapour in the air.",
+      "Fine particles in air spread light in all directions. This is called **scattering**.",
+      "Air keeps the earth warm and is a medium for sound."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Properties of water",
+   "goal": "The wonder of 4 °C",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 210\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><path d=\"M20 40 L70 190 L250 190 L300 40\" fill=\"#aed6f1\" stroke=\"#6d4c41\" stroke-width=\"3\"/><path d=\"M20 40 L30 70 L290 70 L300 40 z\" fill=\"#eaf2f8\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"160\" y=\"60\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Ice: 0 °C, light, floats</text><text x=\"160\" y=\"96\" text-anchor=\"middle\" fill=\"#222\" font-size=\"13\">1 °C</text><text x=\"160\" y=\"122\" text-anchor=\"middle\" fill=\"#222\" font-size=\"13\">2 °C</text><text x=\"160\" y=\"148\" text-anchor=\"middle\" fill=\"#222\" font-size=\"13\">3 °C</text><text x=\"160\" y=\"178\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"15\">4 °C</text><text x=\"308\" y=\"62\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Top: less dense</text><line x1=\"355\" y1=\"78\" x2=\"355.0\" y2=\"145.0\" stroke=\"#c0392b\" stroke-width=\"3\"/><polygon points=\"355,152 351.1,143.9 358.9,143.9\" fill=\"#c0392b\"/><text x=\"296\" y=\"174\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">Bottom: denser</text><text x=\"300\" y=\"194\" fill=\"#1e7d32\" font-size=\"12\">fish stay alive</text></svg>",
+       "say": "A lake freezes from the top. Ice is light, so it floats. Water at four degrees Celsius stays at the bottom. So the fish stay alive."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Properties of water",
+     "items": [
+      "The density of water is **maximum at 4 °C**.",
+      "When water freezes its **volume increases** and its density decreases. The mass stays the same.",
+      "Dissolved salt increases the density of water. So it is **easier to swim in the sea**.",
+      "**Solute:** the substance that dissolves (salt). **Solvent:** the substance in which it dissolves (water). Together they form a **solution**.",
+      "Water is a **universal solvent**. It is also a good **coolant**, so it is used in the radiator of a car."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Soil",
+   "goal": "Bigger particles, more water drains",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 170\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><path d=\"M22 12 L122 12 L118 52 L78 74 L78 88 L66 88 L66 74 L26 52 z\" fill=\"none\" stroke=\"#555\" stroke-width=\"2\"/><circle cx=\"32\" cy=\"22\" r=\"5\" fill=\"#f5d99b\" stroke=\"#6d4c41\" stroke-width=\"2\"/><circle cx=\"32\" cy=\"33\" r=\"5\" fill=\"#f5d99b\" stroke=\"#6d4c41\" stroke-width=\"2\"/><circle cx=\"32\" cy=\"44\" r=\"5\" fill=\"#f5d99b\" stroke=\"#6d4c41\" stroke-width=\"2\"/><circle cx=\"42\" cy=\"22\" r=\"5\" fill=\"#f5d99b\" stroke=\"#6d4c41\" stroke-width=\"2\"/><circle cx=\"42\" cy=\"33\" r=\"5\" fill=\"#f5d99b\" stroke=\"#6d4c41\" stroke-width=\"2\"/><circle cx=\"42\" cy=\"44\" r=\"5\" fill=\"#f5d99b\" stroke=\"#6d4c41\" stroke-width=\"2\"/><circle cx=\"52\" cy=\"22\" r=\"5\" fill=\"#f5d99b\" stroke=\"#6d4c41\" stroke-width=\"2\"/><circle cx=\"52\" cy=\"33\" r=\"5\" fill=\"#f5d99b\" stroke=\"#6d4c41\" stroke-width=\"2\"/><circle cx=\"52\" cy=\"44\" r=\"5\" fill=\"#f5d99b\" stroke=\"#6d4c41\" stroke-width=\"2\"/><circle cx=\"62\" cy=\"22\" r=\"5\" fill=\"#f5d99b\" stroke=\"#6d4c41\" stroke-width=\"2\"/><circle cx=\"62\" cy=\"33\" r=\"5\" fill=\"#f5d99b\" stroke=\"#6d4c41\" stroke-width=\"2\"/><circle cx=\"62\" cy=\"44\" r=\"5\" fill=\"#f5d99b\" stroke=\"#6d4c41\" stroke-width=\"2\"/><circle cx=\"72\" cy=\"22\" r=\"5\" fill=\"#f5d99b\" stroke=\"#6d4c41\" stroke-width=\"2\"/><circle cx=\"72\" cy=\"33\" r=\"5\" fill=\"#f5d99b\" stroke=\"#6d4c41\" stroke-width=\"2\"/><circle cx=\"72\" cy=\"44\" r=\"5\" fill=\"#f5d99b\" stroke=\"#6d4c41\" stroke-width=\"2\"/><circle cx=\"82\" cy=\"22\" r=\"5\" fill=\"#f5d99b\" stroke=\"#6d4c41\" stroke-width=\"2\"/><circle cx=\"82\" cy=\"33\" r=\"5\" fill=\"#f5d99b\" stroke=\"#6d4c41\" stroke-width=\"2\"/><circle cx=\"82\" cy=\"44\" r=\"5\" fill=\"#f5d99b\" stroke=\"#6d4c41\" stroke-width=\"2\"/><circle cx=\"92\" cy=\"22\" r=\"5\" fill=\"#f5d99b\" stroke=\"#6d4c41\" stroke-width=\"2\"/><circle cx=\"92\" cy=\"33\" r=\"5\" fill=\"#f5d99b\" stroke=\"#6d4c41\" stroke-width=\"2\"/><circle cx=\"92\" cy=\"44\" r=\"5\" fill=\"#f5d99b\" stroke=\"#6d4c41\" stroke-width=\"2\"/><circle cx=\"102\" cy=\"22\" r=\"5\" fill=\"#f5d99b\" stroke=\"#6d4c41\" stroke-width=\"2\"/><circle cx=\"102\" cy=\"33\" r=\"5\" fill=\"#f5d99b\" stroke=\"#6d4c41\" stroke-width=\"2\"/><circle cx=\"102\" cy=\"44\" r=\"5\" fill=\"#f5d99b\" stroke=\"#6d4c41\" stroke-width=\"2\"/><circle cx=\"112\" cy=\"22\" r=\"5\" fill=\"#f5d99b\" stroke=\"#6d4c41\" stroke-width=\"2\"/><circle cx=\"112\" cy=\"33\" r=\"5\" fill=\"#f5d99b\" stroke=\"#6d4c41\" stroke-width=\"2\"/><circle cx=\"112\" cy=\"44\" r=\"5\" fill=\"#f5d99b\" stroke=\"#6d4c41\" stroke-width=\"2\"/><path d=\"M46 94 L46 132 L98 132 L98 94\" fill=\"none\" stroke=\"#555\" stroke-width=\"2\"/><rect x=\"47\" y=\"95.8\" width=\"50\" height=\"35.2\" fill=\"#85c1e9\" stroke=\"#85c1e9\" stroke-width=\"2\"/><text x=\"72\" y=\"150\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Sandy soil</text><text x=\"72\" y=\"166\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">more water drains</text><path d=\"M165 12 L265 12 L261 52 L221 74 L221 88 L209 88 L209 74 L169 52 z\" fill=\"none\" stroke=\"#555\" stroke-width=\"2\"/><circle cx=\"175\" cy=\"22\" r=\"3.4\" fill=\"#b98a5a\" stroke=\"#6d4c41\" stroke-width=\"2\"/><circle cx=\"175\" cy=\"33\" r=\"3.4\" fill=\"#b98a5a\" stroke=\"#6d4c41\" stroke-width=\"2\"/><circle cx=\"175\" cy=\"44\" r=\"3.4\" fill=\"#b98a5a\" stroke=\"#6d4c41\" stroke-width=\"2\"/><circle cx=\"185\" cy=\"22\" r=\"3.4\" fill=\"#b98a5a\" stroke=\"#6d4c41\" stroke-width=\"2\"/><circle cx=\"185\" cy=\"33\" r=\"3.4\" fill=\"#b98a5a\" stroke=\"#6d4c41\" stroke-width=\"2\"/><circle cx=\"185\" cy=\"44\" r=\"3.4\" fill=\"#b98a5a\" stroke=\"#6d4c41\" stroke-width=\"2\"/><circle cx=\"195\" cy=\"22\" r=\"3.4\" fill=\"#b98a5a\" stroke=\"#6d4c41\" stroke-width=\"2\"/><circle cx=\"195\" cy=\"33\" r=\"3.4\" fill=\"#b98a5a\" stroke=\"#6d4c41\" stroke-width=\"2\"/><circle cx=\"195\" cy=\"44\" r=\"3.4\" fill=\"#b98a5a\" stroke=\"#6d4c41\" stroke-width=\"2\"/><circle cx=\"205\" cy=\"22\" r=\"3.4\" fill=\"#b98a5a\" stroke=\"#6d4c41\" stroke-width=\"2\"/><circle cx=\"205\" cy=\"33\" r=\"3.4\" fill=\"#b98a5a\" stroke=\"#6d4c41\" stroke-width=\"2\"/><circle cx=\"205\" cy=\"44\" r=\"3.4\" fill=\"#b98a5a\" stroke=\"#6d4c41\" stroke-width=\"2\"/><circle cx=\"215\" cy=\"22\" r=\"3.4\" fill=\"#b98a5a\" stroke=\"#6d4c41\" stroke-width=\"2\"/><circle cx=\"215\" cy=\"33\" r=\"3.4\" fill=\"#b98a5a\" stroke=\"#6d4c41\" stroke-width=\"2\"/><circle cx=\"215\" cy=\"44\" r=\"3.4\" fill=\"#b98a5a\" stroke=\"#6d4c41\" stroke-width=\"2\"/><circle cx=\"225\" cy=\"22\" r=\"3.4\" fill=\"#b98a5a\" stroke=\"#6d4c41\" stroke-width=\"2\"/><circle cx=\"225\" cy=\"33\" r=\"3.4\" fill=\"#b98a5a\" stroke=\"#6d4c41\" stroke-width=\"2\"/><circle cx=\"225\" cy=\"44\" r=\"3.4\" fill=\"#b98a5a\" stroke=\"#6d4c41\" stroke-width=\"2\"/><circle cx=\"235\" cy=\"22\" r=\"3.4\" fill=\"#b98a5a\" stroke=\"#6d4c41\" stroke-width=\"2\"/><circle cx=\"235\" cy=\"33\" r=\"3.4\" fill=\"#b98a5a\" stroke=\"#6d4c41\" stroke-width=\"2\"/><circle cx=\"235\" cy=\"44\" r=\"3.4\" fill=\"#b98a5a\" stroke=\"#6d4c41\" stroke-width=\"2\"/><circle cx=\"245\" cy=\"22\" r=\"3.4\" fill=\"#b98a5a\" stroke=\"#6d4c41\" stroke-width=\"2\"/><circle cx=\"245\" cy=\"33\" r=\"3.4\" fill=\"#b98a5a\" stroke=\"#6d4c41\" stroke-width=\"2\"/><circle cx=\"245\" cy=\"44\" r=\"3.4\" fill=\"#b98a5a\" stroke=\"#6d4c41\" stroke-width=\"2\"/><circle cx=\"255\" cy=\"22\" r=\"3.4\" fill=\"#b98a5a\" stroke=\"#6d4c41\" stroke-width=\"2\"/><circle cx=\"255\" cy=\"33\" r=\"3.4\" fill=\"#b98a5a\" stroke=\"#6d4c41\" stroke-width=\"2\"/><circle cx=\"255\" cy=\"44\" r=\"3.4\" fill=\"#b98a5a\" stroke=\"#6d4c41\" stroke-width=\"2\"/><path d=\"M189 94 L189 132 L241 132 L241 94\" fill=\"none\" stroke=\"#555\" stroke-width=\"2\"/><rect x=\"190\" y=\"110.2\" width=\"50\" height=\"20.8\" fill=\"#85c1e9\" stroke=\"#85c1e9\" stroke-width=\"2\"/><text x=\"215\" y=\"150\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Silt soil</text><text x=\"215\" y=\"166\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">medium</text><path d=\"M308 12 L408 12 L404 52 L364 74 L364 88 L352 88 L352 74 L312 52 z\" fill=\"none\" stroke=\"#555\" stroke-width=\"2\"/><circle cx=\"318\" cy=\"22\" r=\"2\" fill=\"#7b4a2b\" stroke=\"#6d4c41\" stroke-width=\"2\"/><circle cx=\"318\" cy=\"33\" r=\"2\" fill=\"#7b4a2b\" stroke=\"#6d4c41\" stroke-width=\"2\"/><circle cx=\"318\" cy=\"44\" r=\"2\" fill=\"#7b4a2b\" stroke=\"#6d4c41\" stroke-width=\"2\"/><circle cx=\"328\" cy=\"22\" r=\"2\" fill=\"#7b4a2b\" stroke=\"#6d4c41\" stroke-width=\"2\"/><circle cx=\"328\" cy=\"33\" r=\"2\" fill=\"#7b4a2b\" stroke=\"#6d4c41\" stroke-width=\"2\"/><circle cx=\"328\" cy=\"44\" r=\"2\" fill=\"#7b4a2b\" stroke=\"#6d4c41\" stroke-width=\"2\"/><circle cx=\"338\" cy=\"22\" r=\"2\" fill=\"#7b4a2b\" stroke=\"#6d4c41\" stroke-width=\"2\"/><circle cx=\"338\" cy=\"33\" r=\"2\" fill=\"#7b4a2b\" stroke=\"#6d4c41\" stroke-width=\"2\"/><circle cx=\"338\" cy=\"44\" r=\"2\" fill=\"#7b4a2b\" stroke=\"#6d4c41\" stroke-width=\"2\"/><circle cx=\"348\" cy=\"22\" r=\"2\" fill=\"#7b4a2b\" stroke=\"#6d4c41\" stroke-width=\"2\"/><circle cx=\"348\" cy=\"33\" r=\"2\" fill=\"#7b4a2b\" stroke=\"#6d4c41\" stroke-width=\"2\"/><circle cx=\"348\" cy=\"44\" r=\"2\" fill=\"#7b4a2b\" stroke=\"#6d4c41\" stroke-width=\"2\"/><circle cx=\"358\" cy=\"22\" r=\"2\" fill=\"#7b4a2b\" stroke=\"#6d4c41\" stroke-width=\"2\"/><circle cx=\"358\" cy=\"33\" r=\"2\" fill=\"#7b4a2b\" stroke=\"#6d4c41\" stroke-width=\"2\"/><circle cx=\"358\" cy=\"44\" r=\"2\" fill=\"#7b4a2b\" stroke=\"#6d4c41\" stroke-width=\"2\"/><circle cx=\"368\" cy=\"22\" r=\"2\" fill=\"#7b4a2b\" stroke=\"#6d4c41\" stroke-width=\"2\"/><circle cx=\"368\" cy=\"33\" r=\"2\" fill=\"#7b4a2b\" stroke=\"#6d4c41\" stroke-width=\"2\"/><circle cx=\"368\" cy=\"44\" r=\"2\" fill=\"#7b4a2b\" stroke=\"#6d4c41\" stroke-width=\"2\"/><circle cx=\"378\" cy=\"22\" r=\"2\" fill=\"#7b4a2b\" stroke=\"#6d4c41\" stroke-width=\"2\"/><circle cx=\"378\" cy=\"33\" r=\"2\" fill=\"#7b4a2b\" stroke=\"#6d4c41\" stroke-width=\"2\"/><circle cx=\"378\" cy=\"44\" r=\"2\" fill=\"#7b4a2b\" stroke=\"#6d4c41\" stroke-width=\"2\"/><circle cx=\"388\" cy=\"22\" r=\"2\" fill=\"#7b4a2b\" stroke=\"#6d4c41\" stroke-width=\"2\"/><circle cx=\"388\" cy=\"33\" r=\"2\" fill=\"#7b4a2b\" stroke=\"#6d4c41\" stroke-width=\"2\"/><circle cx=\"388\" cy=\"44\" r=\"2\" fill=\"#7b4a2b\" stroke=\"#6d4c41\" stroke-width=\"2\"/><circle cx=\"398\" cy=\"22\" r=\"2\" fill=\"#7b4a2b\" stroke=\"#6d4c41\" stroke-width=\"2\"/><circle cx=\"398\" cy=\"33\" r=\"2\" fill=\"#7b4a2b\" stroke=\"#6d4c41\" stroke-width=\"2\"/><circle cx=\"398\" cy=\"44\" r=\"2\" fill=\"#7b4a2b\" stroke=\"#6d4c41\" stroke-width=\"2\"/><path d=\"M332 94 L332 132 L384 132 L384 94\" fill=\"none\" stroke=\"#555\" stroke-width=\"2\"/><rect x=\"333\" y=\"123\" width=\"50\" height=\"8\" fill=\"#85c1e9\" stroke=\"#85c1e9\" stroke-width=\"2\"/><text x=\"358\" y=\"150\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Clay soil</text><text x=\"358\" y=\"166\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">less water drains</text></svg>",
+       "say": "Water drains fast through sandy soil. It drains slowly through clay soil. Silt soil is between the two."
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Types of soil",
+     "head": [
+      "Point",
+      "Sandy",
+      "Silt",
+      "Clay"
+     ],
+     "rows": [
+      [
+       "Particles",
+       "Large",
+       "Medium",
+       "Very fine"
+      ],
+      [
+       "Ploughing",
+       "Easy",
+       "Medium",
+       "Difficult"
+      ],
+      [
+       "Nutrients",
+       "Very low",
+       "Very high",
+       "Holds much water"
+      ],
+      [
+       "Sign",
+       "Sand (quartz)",
+       "Soil left by rivers",
+       "Smooth to touch"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "**pH:** less than 6.5 acidic. 6.5 to 7.5 neutral. More than 7.5 alkaline.",
+      "**Sorensen** (Denmark) gave the concept of pH. For the test, the book takes water and soil in the proportion **1:2**.",
+      "**Fertility goes down due to:** the same crop again and again, saline water, no drainage, too much chemical fertilizer.",
+      "After wheat grow **groundnut, moong or tur**. They restore the fertility.",
+      "**China clay (kaolin):** crockery. **Shadu:** idols. **Terracotta:** pots. **Multani mitti:** cosmetics.",
+      "World Soil Day: **5 December**."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Types of changes",
+   "goal": "One change, many criteria",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Changes by criterion",
+     "head": [
+      "Criterion",
+      "Type 1",
+      "Type 2"
+     ],
+     "rows": [
+      [
+       "Time taken",
+       "Fast: bursting of a balloon",
+       "Slow: ripening of a fruit"
+      ],
+      [
+       "Can it go back?",
+       "Reversible: melting of wax",
+       "Irreversible: burning of wood"
+      ],
+      [
+       "Does it recur?",
+       "Periodic: day and night, seasons",
+       "Non-periodic: flood, earthquake"
+      ],
+      [
+       "New substance?",
+       "Physical: breaking of glass",
+       "Chemical: rusting of iron"
+      ],
+      [
+       "Who does it?",
+       "Natural: high tide",
+       "Man-made: making a table"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "**The question to ask:** \"Did a new substance form?\" If yes, the change is chemical.",
+      "Evaporation, dissolving, boiling, melting and **stretching a spring** are all physical changes.",
+      "Black **carbon** is left when sugar burns. This is a chemical change.",
+      "Milk into yoghurt: chemical and irreversible."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Corrosion and how to stop it",
+   "goal": "Why does iron rust?",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Corrosion and how to stop it",
+     "items": [
+      "A **reddish brown** layer forms on iron. A **greenish** layer forms on copper.",
+      "Causes: **oxygen, moisture, vapours of chemicals**."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Remedies",
+     "head": [
+      "Remedy",
+      "Coat of",
+      "On what"
+     ],
+     "rows": [
+      [
+       "Galvanization",
+       "Zinc",
+       "Iron"
+      ],
+      [
+       "Tinning",
+       "Tin",
+       "Copper and brass vessels"
+      ],
+      [
+       "Powder coating",
+       "Coloured coat",
+       "Iron, aluminium"
+      ],
+      [
+       "Painting",
+       "Paint",
+       "Iron"
+      ]
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Element, compound, mixture",
+   "goal": "Look inside the molecule",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 170\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"6\" y=\"8\" width=\"132\" height=\"104\" fill=\"#fdfefe\" stroke=\"#888\" stroke-width=\"2\"/><rect x=\"149\" y=\"8\" width=\"132\" height=\"104\" fill=\"#fdfefe\" stroke=\"#888\" stroke-width=\"2\"/><rect x=\"292\" y=\"8\" width=\"132\" height=\"104\" fill=\"#fdfefe\" stroke=\"#888\" stroke-width=\"2\"/>\n<circle cx=\"26\" cy=\"36\" r=\"9\" fill=\"#e74c3c\" stroke=\"#922b21\" stroke-width=\"2\"/><circle cx=\"42\" cy=\"36\" r=\"9\" fill=\"#e74c3c\" stroke=\"#922b21\" stroke-width=\"2\"/><circle cx=\"84\" cy=\"32\" r=\"9\" fill=\"#e74c3c\" stroke=\"#922b21\" stroke-width=\"2\"/><circle cx=\"100\" cy=\"32\" r=\"9\" fill=\"#e74c3c\" stroke=\"#922b21\" stroke-width=\"2\"/><circle cx=\"50\" cy=\"74\" r=\"9\" fill=\"#e74c3c\" stroke=\"#922b21\" stroke-width=\"2\"/><circle cx=\"66\" cy=\"74\" r=\"9\" fill=\"#e74c3c\" stroke=\"#922b21\" stroke-width=\"2\"/><circle cx=\"102\" cy=\"82\" r=\"9\" fill=\"#e74c3c\" stroke=\"#922b21\" stroke-width=\"2\"/><circle cx=\"118\" cy=\"82\" r=\"9\" fill=\"#e74c3c\" stroke=\"#922b21\" stroke-width=\"2\"/>\n<circle cx=\"184\" cy=\"40\" r=\"11\" fill=\"#e74c3c\" stroke=\"#922b21\" stroke-width=\"2\"/><circle cx=\"173\" cy=\"51\" r=\"6\" fill=\"#fdfefe\" stroke=\"#555\" stroke-width=\"2\"/><circle cx=\"195\" cy=\"51\" r=\"6\" fill=\"#fdfefe\" stroke=\"#555\" stroke-width=\"2\"/><circle cx=\"246\" cy=\"36\" r=\"11\" fill=\"#e74c3c\" stroke=\"#922b21\" stroke-width=\"2\"/><circle cx=\"235\" cy=\"47\" r=\"6\" fill=\"#fdfefe\" stroke=\"#555\" stroke-width=\"2\"/><circle cx=\"257\" cy=\"47\" r=\"6\" fill=\"#fdfefe\" stroke=\"#555\" stroke-width=\"2\"/><circle cx=\"212\" cy=\"82\" r=\"11\" fill=\"#e74c3c\" stroke=\"#922b21\" stroke-width=\"2\"/><circle cx=\"201\" cy=\"93\" r=\"6\" fill=\"#fdfefe\" stroke=\"#555\" stroke-width=\"2\"/><circle cx=\"223\" cy=\"93\" r=\"6\" fill=\"#fdfefe\" stroke=\"#555\" stroke-width=\"2\"/><circle cx=\"258\" cy=\"86\" r=\"11\" fill=\"#e74c3c\" stroke=\"#922b21\" stroke-width=\"2\"/><circle cx=\"247\" cy=\"97\" r=\"6\" fill=\"#fdfefe\" stroke=\"#555\" stroke-width=\"2\"/><circle cx=\"269\" cy=\"97\" r=\"6\" fill=\"#fdfefe\" stroke=\"#555\" stroke-width=\"2\"/>\n<circle cx=\"314\" cy=\"34\" r=\"9\" fill=\"#e74c3c\" stroke=\"#922b21\" stroke-width=\"2\"/><circle cx=\"330\" cy=\"34\" r=\"9\" fill=\"#e74c3c\" stroke=\"#922b21\" stroke-width=\"2\"/><circle cx=\"370\" cy=\"82\" r=\"9\" fill=\"#e74c3c\" stroke=\"#922b21\" stroke-width=\"2\"/><circle cx=\"386\" cy=\"82\" r=\"9\" fill=\"#e74c3c\" stroke=\"#922b21\" stroke-width=\"2\"/><circle cx=\"373\" cy=\"32\" r=\"8\" fill=\"#5dade2\" stroke=\"#1b4f72\" stroke-width=\"2\"/><circle cx=\"387\" cy=\"32\" r=\"8\" fill=\"#5dade2\" stroke=\"#1b4f72\" stroke-width=\"2\"/><circle cx=\"317\" cy=\"80\" r=\"8\" fill=\"#5dade2\" stroke=\"#1b4f72\" stroke-width=\"2\"/><circle cx=\"331\" cy=\"80\" r=\"8\" fill=\"#5dade2\" stroke=\"#1b4f72\" stroke-width=\"2\"/><circle cx=\"343\" cy=\"58\" r=\"8\" fill=\"#5dade2\" stroke=\"#1b4f72\" stroke-width=\"2\"/><circle cx=\"357\" cy=\"58\" r=\"8\" fill=\"#5dade2\" stroke=\"#1b4f72\" stroke-width=\"2\"/><circle cx=\"397\" cy=\"56\" r=\"8\" fill=\"#5dade2\" stroke=\"#1b4f72\" stroke-width=\"2\"/><circle cx=\"411\" cy=\"56\" r=\"8\" fill=\"#5dade2\" stroke=\"#1b4f72\" stroke-width=\"2\"/>\n<text x=\"72\" y=\"130\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Element</text><text x=\"72\" y=\"147\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">atoms of one kind</text><text x=\"72\" y=\"163\" text-anchor=\"middle\" fill=\"#1e7d32\" font-size=\"11\">e.g. oxygen</text><text x=\"215\" y=\"130\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Compound</text><text x=\"215\" y=\"147\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">different atoms joined</text><text x=\"215\" y=\"163\" text-anchor=\"middle\" fill=\"#1e7d32\" font-size=\"11\">e.g. water</text><text x=\"358\" y=\"130\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Mixture</text><text x=\"358\" y=\"147\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">molecules not joined</text><text x=\"358\" y=\"163\" text-anchor=\"middle\" fill=\"#1e7d32\" font-size=\"11\">e.g. air</text></svg>",
+       "say": "An element has atoms of only one kind. In a compound different atoms are joined together. In a mixture different molecules are only side by side."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Element, compound, mixture",
+     "items": [
+      "Two main properties of matter: **mass and volume**.",
+      "Total known elements: **118**. Of these, **92** occur in nature.",
+      "**Democritus:** gave the name atom (atomos = indivisible).",
+      "**John Dalton, 1803:** atoms cannot be created or destroyed.",
+      "**Berzelius:** the method of symbols for elements.",
+      "Hydrogen burns and oxygen helps burning. But water puts out a fire, because **the properties of a compound are different**."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Compound and mixture",
+     "head": [
+      "Point",
+      "Compound",
+      "Mixture"
+     ],
+     "rows": [
+      [
+       "Proportion",
+       "Fixed",
+       "Not fixed"
+      ],
+      [
+       "Chemical change",
+       "Takes place",
+       "Does not take place"
+      ],
+      [
+       "Properties",
+       "Different from the constituents",
+       "The same as the constituents"
+      ],
+      [
+       "Examples",
+       "Water, salt",
+       "Air, sherbet, soil"
+      ]
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Groups of elements",
+     "head": [
+      "Group",
+      "Properties",
+      "Examples"
+     ],
+     "rows": [
+      [
+       "Metals",
+       "Lustre, conductor, malleable",
+       "Iron, copper, gold"
+      ],
+      [
+       "Non-metals",
+       "Do not show these properties",
+       "Sulphur, chlorine, phosphorus"
+      ],
+      [
+       "Metalloids",
+       "Some properties of both",
+       "Arsenic, silicon, selenium"
+      ]
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Symbols, molecular formulae and alloys",
+   "goal": "Names to learn by heart",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Tricky symbols",
+     "head": [
+      "Element",
+      "Symbol",
+      "From the name"
+     ],
+     "rows": [
+      [
+       "Sodium",
+       "Na",
+       "Natrium"
+      ],
+      [
+       "Potassium",
+       "K",
+       "Kalium"
+      ],
+      [
+       "Iron",
+       "Fe",
+       "Ferrum"
+      ],
+      [
+       "Copper",
+       "Cu",
+       "Cuprum"
+      ],
+      [
+       "Silver",
+       "Ag",
+       "Argentum"
+      ],
+      [
+       "Gold",
+       "Au",
+       "Aurum"
+      ],
+      [
+       "Tungsten",
+       "W",
+       "Wolfram"
+      ]
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Molecular formulae",
+     "head": [
+      "Compound",
+      "Formula",
+      "Atoms"
+     ],
+     "rows": [
+      [
+       "Water",
+       "H₂O",
+       "3"
+      ],
+      [
+       "Carbon dioxide",
+       "CO₂",
+       "3"
+      ],
+      [
+       "Salt (sodium chloride)",
+       "NaCl",
+       "2"
+      ],
+      [
+       "Hydrochloric acid",
+       "HCl",
+       "2"
+      ],
+      [
+       "Sulphuric acid",
+       "H₂SO₄",
+       "7"
+      ],
+      [
+       "Methane",
+       "CH₄",
+       "5"
+      ],
+      [
+       "Glucose",
+       "C₆H₁₂O₆",
+       "24"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "**Alloy** = a mixture made by adding other elements to a metal. Examples: brass, steel, 22 carat gold.",
+      "Pure gold is soft. Pure iron rusts. So alloys are made.",
+      "The wire in a bulb is made of **tungsten**."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Distillation",
+   "goal": "Make vapour, cool it, collect it",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 235\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"20\" y1=\"146\" x2=\"124\" y2=\"146\" stroke=\"#555\" stroke-width=\"3\"/><line x1=\"34\" y1=\"146\" x2=\"24\" y2=\"212\" stroke=\"#555\" stroke-width=\"3\"/><line x1=\"110\" y1=\"146\" x2=\"120\" y2=\"212\" stroke=\"#555\" stroke-width=\"3\"/><rect x=\"62\" y=\"180\" width=\"20\" height=\"32\" fill=\"#aeb6bf\" stroke=\"#555\" stroke-width=\"2\"/><path d=\"M72 178 q-12 -14 0 -28 q12 14 0 28\" fill=\"#f39c12\" stroke=\"#d35400\" stroke-width=\"2\"/>\n<circle cx=\"72\" cy=\"108\" r=\"36\" fill=\"#eaf2f8\" stroke=\"#555\" stroke-width=\"2\"/><path d=\"M37 114 A36 36 0 0 0 107 114 z\" fill=\"#85c1e9\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><rect x=\"64\" y=\"50\" width=\"16\" height=\"26\" fill=\"#eaf2f8\" stroke=\"#555\" stroke-width=\"2\"/><path d=\"M80 58 L140 58 L330 128\" fill=\"none\" stroke=\"#e67e22\" stroke-width=\"5\"/><path d=\"M160 44 L300 96 L288 134 L148 82 z\" fill=\"#d6eaf8\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><path d=\"M150 62 L330 128\" fill=\"none\" stroke=\"#e67e22\" stroke-width=\"5\"/>\n<text x=\"218\" y=\"58\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Condenser</text><text x=\"218\" y=\"42\" fill=\"#222\" font-size=\"11\">(cold water)</text><path d=\"M322 150 L340 150 L340 164 L366 212 L296 212 L322 164 z\" fill=\"#fdfefe\" stroke=\"#555\" stroke-width=\"2\"/><path d=\"M311 186 L352 186 L366 212 L296 212 z\" fill=\"#85c1e9\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"331\" cy=\"140\" r=\"3\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/>\n<text x=\"331\" y=\"230\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"12\">Pure water</text><text x=\"72\" y=\"230\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Salt water is heated</text><text x=\"94\" y=\"46\" fill=\"#d35400\" font-size=\"12\">Vapour</text><text x=\"128\" y=\"170\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">Salt remains in the flask</text></svg>",
+       "say": "The salt water is heated. The vapour cools in the condenser and becomes water again. Pure water collects in the conical flask, and salt remains in the round flask."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Distillation",
+     "items": [
+      "Two processes: **evaporation + condensation**.",
+      "Use: purification of impure liquids.",
+      "The components of petroleum are separated by **fractional distillation**."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Other methods of separating mixtures",
+   "goal": "Which method for which mixture",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 215\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><path d=\"M40 14 L100 14 L104 60 Q100 104 76 120 L76 150 L64 150 L64 120 Q40 104 36 60 z\" fill=\"#fdfefe\" stroke=\"#555\" stroke-width=\"2\"/><path d=\"M37 44 L103 44 L104 70 L36 70 z\" fill=\"#f9e79f\" stroke=\"#b7950b\" stroke-width=\"2\"/><path d=\"M36 70 L104 70 Q98 104 76 120 L64 120 Q42 104 36 70 z\" fill=\"#85c1e9\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"70\" y=\"62\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">Kerosene</text><text x=\"70\" y=\"92\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">Water</text><rect x=\"54\" y=\"132\" width=\"32\" height=\"7\" fill=\"#555\" stroke=\"#555\" stroke-width=\"2\"/><text x=\"92\" y=\"141\" fill=\"#222\" font-size=\"11\">Stopcock</text><text x=\"70\" y=\"178\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Separating funnel</text><text x=\"70\" y=\"196\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">immiscible liquids</text>\n<ellipse cx=\"215\" cy=\"56\" rx=\"46\" ry=\"12\" fill=\"#d5d8dc\" stroke=\"#555\" stroke-width=\"2\"/><line x1=\"215\" y1=\"56\" x2=\"215\" y2=\"130\" stroke=\"#555\" stroke-width=\"6\"/><rect x=\"185\" y=\"130\" width=\"60\" height=\"20\" fill=\"#aeb6bf\" stroke=\"#555\" stroke-width=\"2\"/><path d=\"M173 62 L156 104 L166 108 L182 66 z\" fill=\"#fadbd8\" stroke=\"#555\" stroke-width=\"2\"/><path d=\"M156 104 L166 108 L170 98 L160 94 z\" fill=\"#c0392b\" stroke=\"#922b21\" stroke-width=\"2\"/><path d=\"M257 62 L274 104 L264 108 L248 66 z\" fill=\"#fadbd8\" stroke=\"#555\" stroke-width=\"2\"/><path d=\"M274 104 L264 108 L260 98 L270 94 z\" fill=\"#c0392b\" stroke=\"#922b21\" stroke-width=\"2\"/><path d=\"M190 34 Q215 18 240 34\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><line x1=\"234\" y1=\"29\" x2=\"237.1\" y2=\"32.1\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><polygon points=\"242,37 233.5,34.0 239.0,28.5\" fill=\"#1e6bd6\"/><text x=\"215\" y=\"178\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Centrifuge</text><text x=\"215\" y=\"196\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">spin very fast</text>\n<rect x=\"328\" y=\"96\" width=\"64\" height=\"54\" fill=\"#d6eaf8\" stroke=\"#555\" stroke-width=\"2\"/><rect x=\"348\" y=\"14\" width=\"24\" height=\"124\" fill=\"#fdfefe\" stroke=\"#888\" stroke-width=\"2\"/><rect x=\"349\" y=\"118\" width=\"22\" height=\"20\" fill=\"#aed6f1\" stroke=\"#aed6f1\" stroke-width=\"2\"/><ellipse cx=\"360\" cy=\"34\" rx=\"8\" ry=\"5\" fill=\"#f4d03f\"/><ellipse cx=\"360\" cy=\"54\" rx=\"8\" ry=\"5\" fill=\"#e74c3c\"/><ellipse cx=\"360\" cy=\"78\" rx=\"8\" ry=\"5\" fill=\"#1e6bd6\"/><text x=\"360\" y=\"178\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Chromatography</text><text x=\"360\" y=\"196\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">different heights</text></svg>",
+       "say": "On the left is a separating funnel. In the middle is a centrifuge. On the right are colours that have risen to different heights on paper."
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Choose the method",
+     "head": [
+      "Mixture",
+      "Method",
+      "Reason"
+     ],
+     "rows": [
+      [
+       "Kerosene + water",
+       "Separating funnel",
+       "They do not mix; the heavier liquid is below"
+      ],
+      [
+       "Milk, ink, blood",
+       "Centrifugation",
+       "Tiny particles do not settle on their own"
+      ],
+      [
+       "Colours in ink, medicines",
+       "Chromatography",
+       "Solubility and sticking are different"
+      ],
+      [
+       "Salt + water",
+       "Distillation",
+       "Water turns into vapour, salt does not"
+      ],
+      [
+       "Iron filings + sand",
+       "Magnet",
+       "Iron is attracted"
+      ],
+      [
+       "Camphor + salt",
+       "Sublimation",
+       "Camphor turns directly into vapour"
+      ]
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Toothpaste and detergents",
+   "goal": "How soap removes oil",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 190\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"6\" y=\"6\" width=\"418\" height=\"150\" fill=\"#d6eaf8\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"120\" cy=\"82\" r=\"34\" fill=\"#f5cba7\" stroke=\"#b9770e\" stroke-width=\"2\"/><text x=\"120\" y=\"87\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Oil</text><line x1=\"146.0\" y1=\"82.0\" x2=\"174.0\" y2=\"82.0\" stroke=\"#1e7d32\" stroke-width=\"3\"/><circle cx=\"178.0\" cy=\"82.0\" r=\"6\" fill=\"#e74c3c\" stroke=\"#922b21\" stroke-width=\"2\"/><line x1=\"141.0\" y1=\"97.3\" x2=\"163.7\" y2=\"113.7\" stroke=\"#1e7d32\" stroke-width=\"3\"/><circle cx=\"166.9\" cy=\"116.1\" r=\"6\" fill=\"#e74c3c\" stroke=\"#922b21\" stroke-width=\"2\"/><line x1=\"128.0\" y1=\"106.7\" x2=\"136.7\" y2=\"133.4\" stroke=\"#1e7d32\" stroke-width=\"3\"/><circle cx=\"137.9\" cy=\"137.2\" r=\"6\" fill=\"#e74c3c\" stroke=\"#922b21\" stroke-width=\"2\"/><line x1=\"112.0\" y1=\"106.7\" x2=\"103.3\" y2=\"133.4\" stroke=\"#1e7d32\" stroke-width=\"3\"/><circle cx=\"102.1\" cy=\"137.2\" r=\"6\" fill=\"#e74c3c\" stroke=\"#922b21\" stroke-width=\"2\"/><line x1=\"99.0\" y1=\"97.3\" x2=\"76.3\" y2=\"113.7\" stroke=\"#1e7d32\" stroke-width=\"3\"/><circle cx=\"73.1\" cy=\"116.1\" r=\"6\" fill=\"#e74c3c\" stroke=\"#922b21\" stroke-width=\"2\"/><line x1=\"94.0\" y1=\"82.0\" x2=\"66.0\" y2=\"82.0\" stroke=\"#1e7d32\" stroke-width=\"3\"/><circle cx=\"62.0\" cy=\"82.0\" r=\"6\" fill=\"#e74c3c\" stroke=\"#922b21\" stroke-width=\"2\"/><line x1=\"99.0\" y1=\"66.7\" x2=\"76.3\" y2=\"50.3\" stroke=\"#1e7d32\" stroke-width=\"3\"/><circle cx=\"73.1\" cy=\"47.9\" r=\"6\" fill=\"#e74c3c\" stroke=\"#922b21\" stroke-width=\"2\"/><line x1=\"112.0\" y1=\"57.3\" x2=\"103.3\" y2=\"30.6\" stroke=\"#1e7d32\" stroke-width=\"3\"/><circle cx=\"102.1\" cy=\"26.8\" r=\"6\" fill=\"#e74c3c\" stroke=\"#922b21\" stroke-width=\"2\"/><line x1=\"128.0\" y1=\"57.3\" x2=\"136.7\" y2=\"30.6\" stroke=\"#1e7d32\" stroke-width=\"3\"/><circle cx=\"137.9\" cy=\"26.8\" r=\"6\" fill=\"#e74c3c\" stroke=\"#922b21\" stroke-width=\"2\"/><line x1=\"141.0\" y1=\"66.7\" x2=\"163.7\" y2=\"50.3\" stroke=\"#1e7d32\" stroke-width=\"3\"/><circle cx=\"166.9\" cy=\"47.9\" r=\"6\" fill=\"#e74c3c\" stroke=\"#922b21\" stroke-width=\"2\"/>\n<line x1=\"236\" y1=\"46\" x2=\"290\" y2=\"46\" stroke=\"#1e7d32\" stroke-width=\"4\"/><circle cx=\"298\" cy=\"46\" r=\"9\" fill=\"#e74c3c\" stroke=\"#922b21\" stroke-width=\"2\"/><text x=\"312\" y=\"51\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Detergent</text><text x=\"236\" y=\"84\" fill=\"#1e7d32\" font-size=\"12\">Long end holds oil</text><text x=\"236\" y=\"106\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">Round end holds water</text><text x=\"236\" y=\"136\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">Water all around</text><text x=\"215\" y=\"178\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Oily dirt mixes with water and is washed off</text></svg>",
+       "say": "One end of a detergent molecule holds oil. The other end holds water. So oily dirt mixes with water."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Toothpaste and detergents",
+     "items": [
+      "**Toothpaste:** calcium carbonate and calcium hydrogen phosphate remove the dirt. **Fluoride** prevents tooth decay.",
+      "First commercial toothpaste: **Colgate, New York, 1873**.",
+      "**Natural detergents:** ritha (soap nut) and shikekai (soap pod). They contain **saponin**.",
+      "**Surface activity:** the property of spreading over a surface. Lather is its result.",
+      "**Hard water:** has **chlorides and sulphates** of calcium and magnesium. Soap gives no lather in it but forms a scum."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Soap and synthetic detergent",
+     "head": [
+      "Point",
+      "Information"
+     ],
+     "rows": [
+      [
+       "Hard soap",
+       "Sodium salt of fatty acids, for clothes"
+      ],
+      [
+       "Soft soap",
+       "Potassium salt of fatty acids, for bathing"
+      ],
+      [
+       "Making soap",
+       "Oil + sodium hydroxide, then salt"
+      ],
+      [
+       "Synthetic detergent",
+       "Works in hard water too"
+      ]
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Cement and concrete",
+   "goal": "Percentages of Portland cement",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Cement and concrete",
+     "items": [
+      "Portland cement: **60 % lime, 25 % silica, 5 % alumina**. The rest is iron oxide and gypsum.",
+      "It looks like the stone from the Isle of Portland. So it has this name.",
+      "The Romans used lime and **volcanic ash**. In **1756** **John Smeaton** developed the method of making aqueous cement again.",
+      "**Concrete = cement + water + sand + gravel**."
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Minerals and ores",
+   "goal": "Metal, non-metal and energy minerals",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Groups of minerals",
+     "head": [
+      "Group",
+      "Examples"
+     ],
+     "rows": [
+      [
+       "Non-metal minerals",
+       "Mica, sulphur, gypsum, potash, graphite, diamond, feldspar"
+      ],
+      [
+       "Metal minerals",
+       "Iron, gold, silver, tin, bauxite, manganese, platinum, tungsten"
+      ],
+      [
+       "Energy minerals",
+       "Coal, mineral oil, natural gas"
+      ],
+      [
+       "Gems",
+       "Diamond, ruby, sapphire, emerald, jade"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "Metals found in the free state: **gold, silver, copper, platinum, bismuth**.",
+      "Four iron ores: **magnetite, haematite, limonite, siderite**.",
+      "**Bauxite:** the ore of aluminium, 55 % aluminium.",
+      "**Mica** is an electrical insulator. **Manganese** gives a pink tinge to glass.",
+      "Sand and soil in an ore are called **gangue**.",
+      "Salt found in the earth: **rock salt**."
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Fossil fuels",
+   "goal": "Coal, oil and gas",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Fossil fuels",
+     "items": [
+      "**Coal:** formed from buried forests. Types: peat → lignite → bituminous → **anthracite (highest grade)**.",
+      "**Producer gas and water gas** are obtained from coal.",
+      "**Mineral oil:** formed from the remains of sea organisms. It is found at a depth of 1000 to 3000 metres. It is a mixture of hydrocarbons.",
+      "Components: aviation petrol, petrol, diesel, kerosene, naphtha, lubricating oil, tar.",
+      "**ONGC:** established on 14 August 1956. **Bombay High:** 1974, Sagar Samrat.",
+      "Alternative fuels: hydrogen, biofuels, methanol, ethanol."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "CNG and LPG",
+     "head": [
+      "Point",
+      "CNG",
+      "LPG"
+     ],
+     "rows": [
+      [
+       "Main component",
+       "Methane (CH₄)",
+       "Propane : butane = 30 : 70"
+      ],
+      [
+       "Source",
+       "Natural gas",
+       "Refining of petroleum"
+      ],
+      [
+       "Storage",
+       "Gas at high pressure",
+       "Liquid under pressure, volume 1/240"
+      ],
+      [
+       "Special point",
+       "No solid waste, less pollution",
+       "Ethyl mercaptan is added for smell"
+      ]
+     ]
+    }
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Forest and ocean resources",
+   "goal": "Medicinal plants and gifts of the sea",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Forest and ocean resources",
+     "items": [
+      "About **30 %** of the land of the world is forest.",
+      "**Protective functions:** stop soil erosion, help water to percolate, control floods, keep the balance of gases.",
+      "**Productive functions:** wood, paper, rubber, gum, honey, sealing wax, fragrant oils.",
+      "Shark and cod fish give **oil rich in vitamins A, D and E**.",
+      "**Thorium** is for atomic energy. **Magnesium** is for flash bulbs. **Potassium** is for soap, glass and fertilizer."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Medicinal plants",
+     "head": [
+      "Plant",
+      "Use"
+     ],
+     "rows": [
+      [
+       "Adulsa",
+       "Cough and cold"
+      ],
+      [
+       "Bel",
+       "Diarrhoea"
+      ],
+      [
+       "Neem",
+       "Fever and cold"
+      ],
+      [
+       "Sadaphuli (periwinkle)",
+       "Treatment of cancer"
+      ],
+      [
+       "Cinnamon",
+       "Diarrhoea, nausea"
+      ],
+      [
+       "Cinchona",
+       "Malaria"
+      ]
+     ]
+    }
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Formulae",
+   "goal": "all formulae in one table",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulae",
+     "head": [
+      "What",
+      "Formula",
+      "Signs / unit"
+     ],
+     "rows": [
+      [
+       "Density",
+       "density = mass ÷ volume",
+       "g/cm³"
+      ],
+      [
+       "Density of water",
+       "1 litre = 1 kg → 1 g/cm³",
+       "Maximum at 4 °C"
+      ],
+      [
+       "Purity of gold",
+       "carat ÷ 24 × 100",
+       "%"
+      ],
+      [
+       "Volume of LPG",
+       "liquid = gas × 1/240",
+       "Under pressure"
+      ]
+     ]
+    }
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "Change → Type",
+   "goal": "8 rows, from the book",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Change → Type",
+     "head": [
+      "Change",
+      "Type",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Day and night",
+       "Periodic change",
+       "It happens again and again after a definite interval of time"
+      ],
+      [
+       "High and low tide in the sea",
+       "Periodic change",
+       "It recurs at a fixed time"
+      ],
+      [
+       "Change of seasons: summer, rains, winter",
+       "Periodic change",
+       "Every year in the same order"
+      ],
+      [
+       "Sunrise and sunset",
+       "Periodic change",
+       "Every day at a definite time"
+      ],
+      [
+       "A flood",
+       "Non-periodic change",
+       "It is not certain when it will come again"
+      ],
+      [
+       "A meteor falling from the sky",
+       "Non-periodic change",
+       "The time interval is not fixed"
+      ],
+      [
+       "A bird on a tree flying away",
+       "Non-periodic change",
+       "There is no fixed time"
+      ],
+      [
+       "An earthquake",
+       "Non-periodic change",
+       "We cannot say when it will happen again"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "Periodic = again at a fixed time, like a clock (day and night, seasons, tides). Non-periodic = we cannot say when it will happen (flood, earthquake, meteor)."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Periodic = again at a fixed time, like a clock (day and night, seasons, tides). Non-periodic"
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "Change → Physical or chemical",
+   "goal": "8 rows, from the book",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Change → Physical or chemical",
+     "head": [
+      "Change",
+      "Physical or chemical",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Making a table from wood",
+       "Physical change",
+       "The wood stays the same, only its shape changes"
+      ],
+      [
+       "Breaking of a glass object",
+       "Physical change",
+       "It is the same glass, now in pieces"
+      ],
+      [
+       "Melting of wax",
+       "Physical change",
+       "On cooling it is wax again"
+      ],
+      [
+       "Drying of clothes (evaporation)",
+       "Physical change",
+       "The water only turns into vapour"
+      ],
+      [
+       "Burning of wood",
+       "Chemical change",
+       "Ash and gases — new substances"
+      ],
+      [
+       "Rusting of iron",
+       "Chemical change",
+       "A new reddish brown substance forms"
+      ],
+      [
+       "Ripening of a tomato",
+       "Chemical change",
+       "New substances form that change its colour and taste"
+      ],
+      [
+       "Conversion of milk into yoghurt",
+       "Chemical change",
+       "A substance with new properties"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "In a physical change the substance stays the same (only shape or state changes); in a chemical change a new substance forms (ash, rust, yoghurt)."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "In a physical change the substance stays the same (only shape or state changes); in a"
+   ],
+   "n": 20
+  },
+  {
+   "t": "step",
+   "title": "Method → What for / how",
+   "goal": "6 rows, from the book",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Method → What for / how",
+     "head": [
+      "Method",
+      "What for / how",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Distillation",
+       "Getting pure water from salt water (vapour is formed and turned into liquid again)",
+       "Salt remains in the flask; the vapour cools in the condenser"
+      ],
+      [
+       "Centrifugation",
+       "Spinning milk, ink or blood at high speed so that the tiny solid particles collect at the bottom",
+       "A force pushes the particles away from the centre"
+      ],
+      [
+       "Separation by separating funnel",
+       "Separating two immiscible liquids like kerosene and water",
+       "The heavier liquid is below, the lighter above; the lower one is taken out through the stopcock"
+      ],
+      [
+       "Chromatography",
+       "Separating many substances dissolved in small proportions in one solution",
+       "Used in pharmaceutical science and laboratories to identify components"
+      ],
+      [
+       "Sublimation",
+       "Separating a component (e.g. camphor) that turns from solid directly into vapour",
+       "On heating, camphor turns directly into vapour without becoming liquid; on a cold surface it becomes solid again"
+      ],
+      [
+       "Combing with a magnet",
+       "Separating iron filings from a mixture",
+       "Iron is attracted to the magnet"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "Method of separation = which property of the components is different? Different boiling points → distillation. Two immiscible liquids → separating funnel. Tiny particles that do not settle → centrifugation. Many components dissolved in small proportions → chromatography. Magnetic → magnet."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Method of separation = which property of the components is different? Different boiling points → distillation."
+   ],
+   "n": 21
+  },
+  {
+   "t": "step",
+   "title": "Mineral / fuel → Group / use",
+   "goal": "12 rows, from the book",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Mineral / fuel → Group / use",
+     "head": [
+      "Mineral / fuel",
+      "Group / use",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Mica",
+       "Non-metal mineral",
+       "Used in medicines, dyes and electrical equipment"
+      ],
+      [
+       "Mica",
+       "Electrical insulator; its price depends on the thickness of its layers",
+       "Used in medicines, dyes and electrical equipment"
+      ],
+      [
+       "Gypsum",
+       "Non-metal mineral",
+       "Sulphur, potash and feldspar are in the same group"
+      ],
+      [
+       "Bauxite",
+       "The main ore of aluminium",
+       "It is mainly aluminium oxide"
+      ],
+      [
+       "Bauxite",
+       "About 55% aluminium",
+       "It is mainly aluminium oxide"
+      ],
+      [
+       "Manganese",
+       "Metal mineral",
+       "Used in medicines and electrical equipment"
+      ],
+      [
+       "Manganese",
+       "Used to give a pink tinge to glass",
+       "Used in medicines and electrical equipment"
+      ],
+      [
+       "Magnetite",
+       "Iron ore",
+       "Haematite, limonite and siderite are the other iron ores"
+      ],
+      [
+       "Coal",
+       "Energy mineral",
+       "Formed from buried forests by pressure and heat"
+      ],
+      [
+       "Coal",
+       "Fossil fuel",
+       "Formed from buried forests by pressure and heat"
+      ],
+      [
+       "Anthracite",
+       "Coal of the highest grade",
+       "Better than peat, lignite and bituminous coal"
+      ],
+      [
+       "Rock salt",
+       "Deposits of salt found in the earth",
+       "Used in food and in medicines"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "Three groups of minerals. Metal minerals: iron, bauxite, manganese, gold. Non-metal minerals: mica, sulphur, gypsum, graphite, diamond. Energy minerals: coal, mineral oil, natural gas."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Three groups of minerals. Metal minerals: iron, bauxite, manganese, gold. Non-metal minerals: mica, sulphur, gypsum, graphite,"
+   ],
+   "n": 22
+  },
+  {
+   "t": "step",
+   "title": "Correct and wrong statements",
+   "goal": "One changed word makes a statement wrong",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Statements",
+     "head": [
+      "Correct ✓",
+      "Wrong ✗ (the trap)"
+     ],
+     "rows": [
+      [
+       "To date 118 elements have been discovered, and 92 of them occur in nature.",
+       "To date 92 elements have been discovered, and all of them are man-made."
+      ],
+      [
+       "Berzelius started the method of using symbols for elements.",
+       "Democritus started the method of using symbols for elements."
+      ],
+      [
+       "The wire in an electric bulb is made of tungsten, and its symbol is W.",
+       "The wire in an electric bulb is made of copper."
+      ],
+      [
+       "The proportion of the components in a mixture is not fixed.",
+       "The proportion of the components in a mixture is always fixed."
+      ],
+      [
+       "No chemical change takes place when a mixture is formed.",
+       "A new compound always forms when a mixture is made."
+      ],
+      [
+       "An adulterated foodstuff is also a kind of mixture.",
+       "An adulterated foodstuff is a compound."
+      ],
+      [
+       "Brass, steel and twenty-two carat gold are alloys.",
+       "Brass is an element."
+      ],
+      [
+       "Arsenic, silicon and selenium are metalloids.",
+       "Arsenic and silicon are metals."
+      ],
+      [
+       "The Indian institute for education in mining was founded at Dhanbad in 1926.",
+       "The Indian institute for education in mining was founded at Pune in 1926."
+      ],
+      [
+       "Wood cannot be obtained again from the ash of burnt wood — this is an irreversible change.",
+       "Burning of wood is a reversible change."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "In every statement look closely at who, what and when."
+   ],
+   "n": 23
+  },
+  {
+   "t": "step",
+   "title": "Correct order",
+   "goal": "What comes first, what comes next",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Order",
+     "items": [
+      "**Types of coal — from low grade to high grade:** Peat → Lignite → Bituminous coal → Anthracite",
+      "**Steps of distillation:** Salt water is heated in the flask → The water turns into vapour → Vapour cools in the condenser and becomes liquid → Pure water collects; salt remains behind"
+     ]
+    }
+   ],
+   "say": [
+    "Types of coal — from low grade to high grade: Peat, Lignite, Bituminous coal, Anthracite."
+   ],
+   "n": 24
+  },
+  {
+   "t": "step",
+   "title": "Assertion and reason",
+   "goal": "Is the reason right, and is it the real reason?",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Examples",
+     "head": [
+      "Assertion (A)",
+      "Reason (R)",
+      "Verdict"
+     ],
+     "rows": [
+      [
+       "Milk cannot be separated with a filter; a centrifuge machine is used for it.",
+       "The solid particles in milk are tiny and light, and remain evenly distributed.",
+       "Both correct, R explains A. The particles do not settle even when left undisturbed"
+      ],
+      [
+       "Kerosene and water can be separated with a separating funnel.",
+       "Kerosene and water dissolve completely in each other.",
+       "A correct, R wrong. They do not mix; that is why two layers form"
+      ],
+      [
+       "Hydrogen burns, but water, which is a compound of hydrogen and oxygen, puts out a fire.",
+       "The properties of a compound are different from those of its constituent elements.",
+       "Both correct, R explains A. H₂ burns, O₂ helps combustion"
+      ],
+      [
+       "Aluminium is used to make aeroplanes.",
+       "Aluminium has a low density.",
+       "Both correct, R explains A. It is light, and also a good conductor"
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "First see whether the assertion is right, then the reason, and last whether that reason explains it."
+   ],
+   "n": 25
+  },
+  {
+   "t": "step",
+   "title": "Types of questions and how to solve them",
+   "goal": "Know the type, then use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Type",
+      "How to know it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Physical or chemical",
+       "Four processes",
+       "Did a new substance form?"
+      ],
+      [
+       "Identify the method",
+       "A mixture is given",
+       "Is it dissolved? Does it mix? How tiny are the particles?"
+      ],
+      [
+       "Group of minerals",
+       "Options of four names",
+       "If you see one metal, the non-metal group is wrong"
+      ],
+      [
+       "Hard water",
+       "Soap gives no lather",
+       "Chlorides and sulphates of Ca and Mg"
+      ],
+      [
+       "Symbols",
+       "Na, K, Fe, W",
+       "Latin names; W is from German"
+      ],
+      [
+       "Percentage",
+       "Cement, bauxite",
+       "mass × % ÷ 100"
+      ]
+     ]
+    }
+   ],
+   "n": 26
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "Follow every step",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "An object of 54 g has a volume of 20 cm³. What is its density? Will it sink in water?",
+       "54 ÷ 20 = 2.7. This is more than 1 → **2.7 g/cm³, it will sink**."
+      ],
+      [
+       "About how much aluminium is there in 200 kg of bauxite?",
+       "200 × 55/100 → **110 kg**."
+      ],
+      [
+       "How much lime and silica are there in 50 kg of Portland cement?",
+       "Lime 50 × 60/100 = 30. Silica 50 × 25/100 = 12.5 → **30 kg and 12.5 kg**."
+      ],
+      [
+       "What % of 22 carat gold is pure gold?",
+       "22 ÷ 24 × 100 → **about 91.7 %**."
+      ],
+      [
+       "480 litres of LPG gas is made liquid. How many litres will it be?",
+       "480 ÷ 240 → **2 litres**."
+      ],
+      [
+       "Separate a mixture of rava, salt and iron filings.",
+       "Take out the iron with a magnet. Dissolve the salt in water and filter; rava is left. Evaporate the water to get the salt → **magnet, filtering, evaporation**."
+      ],
+      [
+       "Which is not a chemical change: milk to yoghurt, rusting of iron, stretching of a spring, burning of wood?",
+       "No new substance forms in the spring → **stretching of a spring**."
+      ],
+      [
+       "Choose the group of non-metal minerals: (A) mica, gypsum, diamond, feldspar (B) mica, bauxite, sulphur, diamond",
+       "In B, bauxite is a metal mineral → **A**."
+      ],
+      [
+       "How many atoms are there in one molecule of H₂SO₄?",
+       "2 + 1 + 4 → **7**."
+      ],
+      [
+       "The pH of a soil is 5.8. What type is it?",
+       "5.8 < 6.5 → **acidic soil**."
+      ],
+      [
+       "Why do fish stay alive even when a lake freezes?",
+       "Ice stays on top. There is liquid water at 4 °C at the bottom → **due to the anomalous behaviour of water**."
+      ],
+      [
+       "Why can we not separate the fat particles of milk by filtering?",
+       "The particles are very tiny and light → **centrifugation** is needed."
+      ]
+     ]
+    }
+   ],
+   "n": 27
+  },
+  {
+   "t": "step",
+   "title": "Try it yourself",
+   "goal": "Cover the answer and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "16 questions, answer in brackets",
+     "items": [
+      "At which temperature is the density of water maximum? [4 °C]",
+      "The velocity of air increases. What happens to its pressure? [it decreases]",
+      "Which soil has particles of medium size? [silt soil]",
+      "pH of neutral soil? [6.5 to 7.5]",
+      "What type of change is day and night? [periodic]",
+      "Giving iron a coat of zinc? [galvanization]",
+      "Which metal is used for tinning vessels? [tin]",
+      "How many elements occur in nature? [92]",
+      "Symbol of tungsten? [W]",
+      "How are kerosene and water separated? [with a separating funnel]",
+      "Chemical in ritha and shikekai? [saponin]",
+      "What prevents tooth decay? [fluoride]",
+      "Coal of the highest grade? [anthracite]",
+      "Main component of natural gas? [methane]",
+      "What gives LPG its smell? [ethyl mercaptan]",
+      "Plant that gives medicine for malaria? [cinchona]"
+     ]
+    }
+   ],
+   "n": 28
+  },
+  {
+   "t": "step",
+   "title": "Revision: the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is ready",
+     "items": [
+      "Water is densest at 4 °C. Ice floats.",
+      "Sandy soil drains, clay soil holds water, silt soil is the best.",
+      "New substance = chemical change.",
+      "118 elements, 92 natural.",
+      "Proportion is fixed in a compound, not in a mixture.",
+      "Funnel: kerosene. Centrifuge: milk. Chromatography: ink, medicine.",
+      "Hard soap sodium, soft soap potassium.",
+      "Cement 60, 25, 5.",
+      "CNG is methane. LPG is propane and butane."
+     ]
+    }
+   ],
+   "n": 29
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Identify the change",
+       "Can we easily get the original substance back? Then it is probably physical."
+      ],
+      [
+       "Floating",
+       "Density less than 1 g/cm³ means it floats on water."
+      ],
+      [
+       "Group of minerals",
+       "Look for a metal in the option: bauxite, manganese, tin. If you see one, it is not the non-metal group."
+      ],
+      [
+       "Sodium or potassium",
+       "S = sodium = scrub the clothes, hard soap. P = potassium = person, soft soap for bathing."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 30
+  },
+  {
+   "t": "trap",
+   "title": "Common mistakes",
+   "items": [
+    "Air is a mixture, not a compound.",
+    "Melting of wax is a physical change, but burning of wax is a chemical change.",
+    "An alloy is a mixture, not a compound.",
+    "The mass of water does not change on freezing. Its volume increases.",
+    "Diamond and graphite are non-metal minerals, though diamond shines and graphite conducts electricity.",
+    "A flood may seem to come every monsoon, but its time is not fixed — it is non-periodic.",
+    "Breaking glass and making a table from wood are physical — the substance has not changed.",
+    "The particles in milk, ink and blood do not settle, and a filter cannot separate them — so use centrifugation.",
+    "Graphite and diamond are \"non-metal\" minerals; bauxite is the ore of aluminium. Coal by grade: peat < lignite < bituminous < anthracite.",
+    "One change can be in many groups: ripening of a fruit = natural + slow + irreversible + chemical."
+   ]
+  }
+ ]
+}

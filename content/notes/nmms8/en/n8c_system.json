@@ -1,0 +1,788 @@
+{
+ "id": "n8c_system",
+ "lesson": "संसदीय शासन पद्धतीची ओळख",
+ "full": 1,
+ "title": "Introduction to the Parliamentary System",
+ "sub": "Three branches of government, features of the Parliamentary System, responsible government, no-confidence motion, the Presidential System and a comparison",
+ "read_min": 35,
+ "paper_q": "About 0.8 questions",
+ "src": "Balbharati Std 7-8 (own words); past NMMS papers 2020-2026",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 2,
+     "topic": "Feature / country → System of government",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_c_system_who",
+      "n8f_c_system_not"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Correct / wrong statement",
+     "form": "Statements",
+     "keys": [
+      "n8f_c_system_two"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Mixed questions of this topic",
+     "form": "Extra practice",
+     "keys": [
+      "tc_na_const_who",
+      "tc_na_const_what",
+      "tc_na_const_match",
+      "tc_na_const_stmt",
+      "tc_na_const_ok",
+      "tc_na_const_bad",
+      "tc_na_const_tf",
+      "tc_na_const_two",
+      "tc_na_const_split",
+      "tc_na_gov_who",
+      "tc_na_gov_what",
+      "tc_na_gov_match",
+      "tc_na_gov_stmt",
+      "tc_na_gov_order",
+      "tc_na_gov_ok",
+      "tc_na_gov_bad",
+      "tc_na_gov_tf",
+      "tc_na_gov_two",
+      "tc_na_gov_all"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "How the paper asks it",
+   "goal": "6 past questions, 2020-21, 2021-22, 2022-23, 2023-24, 2024-25, 2025-26",
+   "min": 2,
+   "blocks": [],
+   "say": [
+    "Past NMMS papers have asked 6 questions on this lesson. All of them are given at the end with solutions."
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Introduction to the Parliamentary System",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Three branches of government"
+      },
+      {
+       "h": "Beginning of the Parliamentary System: England"
+      },
+      {
+       "h": "Majority, coalition government and Council of Ministers"
+      },
+      {
+       "h": "Responsible government and collective responsibility"
+      },
+      {
+       "h": "No-confidence motion and supremacy of the Parliament"
+      },
+      {
+       "h": "Why India adopted this system"
+      },
+      {
+       "h": "Presidential System: America"
+      },
+      {
+       "h": "Division of subjects and making of the Constitution"
+      }
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Definitions",
+     "items": [
+      "**System of government:** the form of government, decided by how its three branches are related to each other.",
+      "**Parliamentary System:** a system in which the Executive is formed from the Legislature and is responsible to it.",
+      "**Presidential System:** a system in which the executive head is elected directly by the people, and the Executive is separate from the Legislature.",
+      "**Majority:** more than half of the seats.",
+      "**Coalition government:** a government formed by some parties together when no single party has a majority.",
+      "**Collective responsibility:** the whole Council of Ministers takes the responsibility for a decision of one department.",
+      "**No-confidence motion:** the tool of the Parliament to remove the Executive from power by saying that it has lost confidence in it.",
+      "**Conventions:** rules of running the state that are followed for generations though they are not written anywhere."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Three branches of government",
+   "goal": "Know clearly who does what",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 190\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"125\" y=\"8\" width=\"180\" height=\"28\" rx=\"6\" fill=\"#fdebd0\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"26\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Constitution</text><line x1=\"160\" y1=\"38\" x2=\"81.6\" y2=\"63.8\" stroke=\"#555\" stroke-width=\"2\"/><polygon points=\"75,66 81.5,59.7 83.9,67.2\" fill=\"#555\"/><line x1=\"215\" y1=\"38\" x2=\"215.0\" y2=\"59.0\" stroke=\"#555\" stroke-width=\"2\"/><polygon points=\"215,66 211.1,57.9 218.9,57.9\" fill=\"#555\"/><line x1=\"270\" y1=\"38\" x2=\"348.4\" y2=\"63.8\" stroke=\"#555\" stroke-width=\"2\"/><polygon points=\"355,66 346.1,67.2 348.5,59.7\" fill=\"#555\"/>\n<rect x=\"8\" y=\"68\" width=\"130\" height=\"27\" rx=\"6\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"73\" y=\"85\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Legislature</text><rect x=\"150\" y=\"68\" width=\"130\" height=\"27\" rx=\"6\" fill=\"#d5f5e3\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"85\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Executive</text><rect x=\"292\" y=\"68\" width=\"130\" height=\"27\" rx=\"6\" fill=\"#fadbd8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"357\" y=\"85\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Judiciary</text>\n<text x=\"73\" y=\"118\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">makes laws</text><text x=\"215\" y=\"118\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">implements laws</text><text x=\"357\" y=\"118\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">gives justice</text>\n<text x=\"73\" y=\"138\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">Parliament</text><text x=\"215\" y=\"138\" text-anchor=\"middle\" fill=\"#1e7d32\" font-size=\"12\">PM and ministers</text><text x=\"357\" y=\"138\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">Courts</text>\n<text x=\"215\" y=\"174\" text-anchor=\"middle\" fill=\"#555\" font-size=\"12\">The Constitution decides their work, limits and relations</text></svg>",
+       "say": "The Legislature makes laws. The Executive implements them. The Judiciary gives justice. The Constitution decides the work and the relations of these three."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Three branches of government",
+     "items": [
+      "Every country has three branches of government: the **Legislature, the Executive and the Judiciary**.",
+      "The **Constitution** decides their functions, jurisdiction, limits and relations with each other.",
+      "These relations give two main types of systems: **Parliamentary** and **Presidential**."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Beginning of the Parliamentary System",
+   "goal": "A gift of England to the world",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Beginning of the Parliamentary System",
+     "items": [
+      "The Parliamentary System developed mainly in **England**.",
+      "The Constitution of England is **unwritten**. Much of the work there runs on customs and conventions.",
+      "The Parliament there grew slowly over a long time. So this system is called the Parliamentary System.",
+      "India adopted this system, but not exactly as it was. The two are broadly similar, but the form of the institutions is different.",
+      "The Constitution of India is **written**. The Parliament here is created by the Constitution."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "How is a government formed in India?",
+   "goal": "From the voter to the Council of Ministers",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 262\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"20\" y=\"6\" width=\"210\" height=\"26\" rx=\"6\" fill=\"#fdebd0\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"125\" y=\"22\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Voters (people)</text><line x1=\"125\" y1=\"32\" x2=\"125.0\" y2=\"48.0\" stroke=\"#555\" stroke-width=\"2\"/><polygon points=\"125,55 121.1,46.9 128.9,46.9\" fill=\"#555\"/><rect x=\"20\" y=\"56\" width=\"210\" height=\"26\" rx=\"6\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"125\" y=\"72\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Members of Lok Sabha</text><line x1=\"125\" y1=\"82\" x2=\"125.0\" y2=\"98.0\" stroke=\"#555\" stroke-width=\"2\"/><polygon points=\"125,105 121.1,96.9 128.9,96.9\" fill=\"#555\"/><rect x=\"20\" y=\"106\" width=\"210\" height=\"26\" rx=\"6\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"125\" y=\"122\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Majority party or coalition</text><line x1=\"125\" y1=\"132\" x2=\"125.0\" y2=\"148.0\" stroke=\"#555\" stroke-width=\"2\"/><polygon points=\"125,155 121.1,146.9 128.9,146.9\" fill=\"#555\"/><rect x=\"20\" y=\"156\" width=\"210\" height=\"26\" rx=\"6\" fill=\"#d5f5e3\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"125\" y=\"172\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Prime Minister</text><line x1=\"125\" y1=\"182\" x2=\"125.0\" y2=\"198.0\" stroke=\"#555\" stroke-width=\"2\"/><polygon points=\"125,205 121.1,196.9 128.9,196.9\" fill=\"#555\"/><rect x=\"20\" y=\"206\" width=\"210\" height=\"26\" rx=\"6\" fill=\"#d5f5e3\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"125\" y=\"222\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Council of Ministers</text>\n<text x=\"240\" y=\"40\" fill=\"#555\" font-size=\"12\">direct voting</text><text x=\"240\" y=\"90\" fill=\"#555\" font-size=\"12\">more than half the seats</text><text x=\"240\" y=\"140\" fill=\"#555\" font-size=\"12\">leader of the party</text><text x=\"240\" y=\"190\" fill=\"#555\" font-size=\"12\">chooses colleagues</text>\n<path d=\"M230 219 H405 V69 H236\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2\"/><polygon points=\"230,69 240,64 240,74\" fill=\"#c0392b\"/><text x=\"318\" y=\"213\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">is responsible to</text></svg>",
+       "say": "People elect the members of the Lok Sabha. The leader of the majority party becomes the Prime Minister. He or she chooses the ministers. The Council of Ministers is responsible to the Lok Sabha."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "How is a government formed in India?",
+     "items": [
+      "The central Legislature is called the **Parliament**. Parliament = President + Lok Sabha + Rajya Sabha.",
+      "People elect the members of the Lok Sabha **directly**. Their number is fixed.",
+      "Elections to the Lok Sabha are held at regular intervals. All political parties contest them.",
+      "The party that wins **more than half** of the seats is the majority party. It forms the government.",
+      "If no party has a clear majority, some parties come together and prove a majority. That is a **coalition government**.",
+      "The leader of the majority party becomes the **Prime Minister**. He or she chooses colleagues as ministers.",
+      "**Prime Minister + Council of Ministers = the Executive in the Parliamentary System**."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Dual and collective responsibility",
+   "goal": "Why it is called a responsible system",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Dual and collective responsibility",
+     "items": [
+      "The Executive has a **dual responsibility**.",
+      "First: as the Executive, to implement the laws.",
+      "Second: as members of the Legislature, to do the work of the Legislature.",
+      "The Council of Ministers is responsible to the Legislature for every action and policy. So this is called a **responsible system of government**.",
+      "**Collective responsibility** is a special feature of this system. A decision of one department is taken as the decision of the whole Council of Ministers."
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "For example, if a decision of the education department goes wrong, the whole Council of Ministers answers to the Parliament, not only the Education Minister."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "No-confidence motion and supremacy of the Parliament",
+   "goal": "Who controls the government",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "No-confidence motion and supremacy of the Parliament",
+     "items": [
+      "The Executive stays in power **only as long as** it has the confidence of the Parliament.",
+      "If the Parliament feels that the work is not as it wishes, it passes a **no-confidence motion** and removes the government.",
+      "In the Parliamentary System the **Parliament (Legislature) is supreme**.",
+      "This is because the Parliament belongs to the representatives of the people. It expresses what people expect and decides what to do for their welfare."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Why did India adopt the Parliamentary System?",
+   "goal": "You should be able to give the reasons",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Why did India adopt the Parliamentary System?",
+     "items": [
+      "Parliamentary institutions had begun in India in British times. The British had also started to govern in this way.",
+      "The Parliamentary System was also **a product of the freedom movement**. So Indians were familiar with it.",
+      "The Constituent Assembly had long discussions on this system.",
+      "The framers of the Constitution **made changes** to suit the Indian situation and adopted it."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Discussion and the opposition party",
+   "goal": "How laws become free of faults",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Discussion and the opposition party",
+     "items": [
+      "This system gives much room for **discussion and exchange of ideas**.",
+      "Questions of public welfare are discussed in the Parliament. The opposition parties also take part."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Role of the opposition parties",
+     "head": [
+      "Work",
+      "Benefit"
+     ],
+     "rows": [
+      [
+       "Support the government where it is right",
+       "Work for public welfare does not stop"
+      ],
+      [
+       "Point out faults in policies and laws",
+       "Laws become better"
+      ],
+      [
+       "Present questions after good study",
+       "Problems of the people reach the Parliament"
+      ]
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Presidential System",
+   "goal": "The system of America",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 235\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><text x=\"105\" y=\"16\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"13\">Parliamentary (India)</text><text x=\"325\" y=\"16\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">Presidential (America)</text><line x1=\"215\" y1=\"4\" x2=\"215\" y2=\"200\" stroke=\"#bbb\" stroke-dasharray=\"4 4\"/>\n<rect x=\"55\" y=\"28\" width=\"100\" height=\"26\" rx=\"6\" fill=\"#fdebd0\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"105\" y=\"44\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">People</text><line x1=\"105\" y1=\"54\" x2=\"105.0\" y2=\"77.0\" stroke=\"#555\" stroke-width=\"2\"/><polygon points=\"105,84 101.1,75.9 108.9,75.9\" fill=\"#555\"/><rect x=\"30\" y=\"86\" width=\"150\" height=\"26\" rx=\"6\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"105\" y=\"102\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Legislature</text><line x1=\"105\" y1=\"112\" x2=\"105.0\" y2=\"135.0\" stroke=\"#555\" stroke-width=\"2\"/><polygon points=\"105,142 101.1,133.9 108.9,133.9\" fill=\"#555\"/><rect x=\"30\" y=\"144\" width=\"150\" height=\"26\" rx=\"6\" fill=\"#d5f5e3\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"105\" y=\"160\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Executive</text><text x=\"105\" y=\"190\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">from the Legislature</text>\n<rect x=\"275\" y=\"28\" width=\"100\" height=\"26\" rx=\"6\" fill=\"#fdebd0\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"325\" y=\"44\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">People</text><line x1=\"300\" y1=\"54\" x2=\"276.8\" y2=\"78.9\" stroke=\"#555\" stroke-width=\"2\"/><polygon points=\"272,84 274.7,75.4 280.4,80.7\" fill=\"#555\"/><line x1=\"350\" y1=\"54\" x2=\"373.2\" y2=\"78.9\" stroke=\"#555\" stroke-width=\"2\"/><polygon points=\"378,84 369.6,80.7 375.3,75.4\" fill=\"#555\"/><rect x=\"225\" y=\"86\" width=\"92\" height=\"26\" rx=\"6\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"271\" y=\"102\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Legislature</text><rect x=\"333\" y=\"86\" width=\"92\" height=\"26\" rx=\"6\" fill=\"#d5f5e3\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"379\" y=\"102\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">President</text><text x=\"325\" y=\"140\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">both elected</text><text x=\"325\" y=\"158\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">by the people</text><text x=\"325\" y=\"190\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">separate from each other</text>\n<text x=\"215\" y=\"224\" text-anchor=\"middle\" fill=\"#555\" font-size=\"12\">First question: who chose the executive head?</text></svg>",
+       "say": "In the Parliamentary System the Executive is formed from the Legislature. In the Presidential System the people elect both the President and the Legislature."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Presidential System",
+     "items": [
+      "This system is found in **America**.",
+      "**Both Houses** of the Legislature and the **President** are elected by the people.",
+      "The President is the **executive head**. He or she has many powers, including the power to implement laws.",
+      "The Legislature and the Executive are not directly dependent on each other.",
+      "Still, both **keep a check on each other**. So the government works responsibly.",
+      "The three branches are independent, but they are connected enough to work in harmony."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Comparison of the two systems",
+   "goal": "The difference in one table",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Parliamentary and Presidential",
+     "head": [
+      "Point",
+      "Parliamentary",
+      "Presidential"
+     ],
+     "rows": [
+      [
+       "Country",
+       "England, India",
+       "America"
+      ],
+      [
+       "Executive head",
+       "Prime Minister",
+       "President"
+      ],
+      [
+       "Choice of the head",
+       "Leader of the majority party",
+       "By the people"
+      ],
+      [
+       "Legislature and Executive",
+       "Executive is a part of the Legislature",
+       "Both are separate"
+      ],
+      [
+       "Control",
+       "No-confidence motion",
+       "Check on each other"
+      ],
+      [
+       "Special words",
+       "Responsible system of government",
+       "Separate branches"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "**France, Switzerland and Germany** have adopted systems that differ from both of these.",
+      "Every country chooses a system that suits its own situation."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Link: division of subjects",
+   "goal": "Centre, State or both? Asked in the paper",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Three lists",
+     "head": [
+      "List",
+      "Who makes the law",
+      "Original subjects",
+      "Examples"
+     ],
+     "rows": [
+      [
+       "Union List",
+       "Union Government",
+       "97",
+       "Defence, foreign affairs, currency"
+      ],
+      [
+       "State List",
+       "State Government",
+       "66",
+       "Agriculture, health, law and order"
+      ],
+      [
+       "Concurrent List",
+       "Both",
+       "47",
+       "**Education**, employment, environment"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "The Union Government can make laws on a new subject that is in none of the three lists. This is called **residuary power**."
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Link: how the Constitution was made",
+   "goal": "Facts asked along with this lesson",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Link: how the Constitution was made",
+     "items": [
+      "**Dr. Rajendra Prasad** was the President of the Constituent Assembly.",
+      "**Dr. Babasaheb Ambedkar** was the Chairman of the Drafting Committee. He made the changes in the draft as the Assembly suggested.",
+      "The Constituent Assembly adopted the Constitution on **26 November 1949**.",
+      "It came into force on **26 January 1950**.",
+      "The Constitution begins with the Preamble. Its first words are \"We, the people of India\"."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "What was taken from which country",
+     "head": [
+      "Country",
+      "Part"
+     ],
+     "rows": [
+      [
+       "Britain",
+       "Parliamentary System of government"
+      ],
+      [
+       "America",
+       "Fundamental rights, judicial review"
+      ],
+      [
+       "Ireland",
+       "Directive principles"
+      ],
+      [
+       "Australia",
+       "Concurrent List"
+      ],
+      [
+       "Canada",
+       "Federation with a strong centre"
+      ]
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Feature / country → System of government",
+   "goal": "7 rows, from the book",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Feature / country → System of government",
+     "head": [
+      "Feature / country",
+      "System of government",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Developed in England",
+       "Parliamentary System",
+       "Unwritten Constitution, customs and conventions"
+      ],
+      [
+       "The leader of the majority party becomes the Prime Minister",
+       "Parliamentary System",
+       "The Council of Ministers is the Executive"
+      ],
+      [
+       "Collective responsibility of the Council of Ministers",
+       "Parliamentary System",
+       "A decision of one department is the decision of all"
+      ],
+      [
+       "The government can be removed by a no-confidence motion",
+       "Parliamentary System",
+       "The Executive depends on the confidence of the Parliament"
+      ],
+      [
+       "America",
+       "Presidential System",
+       "The President is the executive head"
+      ],
+      [
+       "The executive head is elected directly by the people",
+       "Presidential System",
+       "Separate from the Legislature"
+      ],
+      [
+       "The Legislature and the Executive are not directly dependent on each other",
+       "Presidential System",
+       "But they keep a check on each other"
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Developed in England: Parliamentary System."
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Correct and wrong statements",
+   "goal": "One changed word makes a statement wrong",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Statements",
+     "head": [
+      "Correct ✓",
+      "Wrong ✗ (the trap)"
+     ],
+     "rows": [
+      [
+       "The Legislature makes laws, the Executive implements them and the Judiciary gives justice.",
+       "The Judiciary makes laws and the Legislature gives justice."
+      ],
+      [
+       "The Parliamentary System is called a responsible system of government.",
+       "The Presidential System is called a responsible system of government."
+      ],
+      [
+       "India adopted the Parliamentary System because Indians already knew it from British times.",
+       "India adopted the Presidential System of America."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "In every statement look closely at who, what and when."
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Types of questions and how to solve them",
+   "goal": "Know the type, then use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Type",
+      "How to know it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Name the system",
+       "One feature or a country is given",
+       "See who chose the executive head"
+      ],
+      [
+       "Wrong statement",
+       "Who decides the relations of the three branches",
+       "The answer is always the Constitution, not the Council of Ministers"
+      ],
+      [
+       "Branch and work",
+       "Making, implementing, justice",
+       "Fix one word for each branch"
+      ],
+      [
+       "Fill in the blank",
+       "Special feature of the Parliamentary System",
+       "Collective responsibility"
+      ],
+      [
+       "Lists",
+       "Who has education",
+       "Both, so the Concurrent List"
+      ],
+      [
+       "Majority sum",
+       "Total seats are given",
+       "Find half, then go to the next whole number"
+      ]
+     ]
+    }
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "Follow every step",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "In a country the people elect the President, who has the power to implement laws. Which system is it?",
+       "The people chose the executive head, who does not depend on the Legislature → **Presidential**."
+      ],
+      [
+       "A House has 543 seats. What is the least number of seats needed for a majority?",
+       "543 ÷ 2 = 271.5. We need more than half → **272**."
+      ],
+      [
+       "A party won 144 seats in a House of 288. Does it have a majority?",
+       "288 ÷ 2 = 144. This is exactly half, not more → **no majority**. It needs 145."
+      ],
+      [
+       "Out of 100 seats, A has 40, B has 35 and C has 25. What kind of government can be formed?",
+       "No party has 51. Two parties can join, such as A + C = 65 → **a coalition government**."
+      ],
+      [
+       "A decision of the roads department went wrong. Who is responsible?",
+       "The principle of collective responsibility applies → **the whole Council of Ministers**."
+      ],
+      [
+       "Statement 1: the Legislature makes laws. Statement 2: the Council of Ministers decides the relations of the three branches. Which is wrong?",
+       "The Constitution decides the relations → **statement 2 is wrong**."
+      ],
+      [
+       "The Council of Ministers starts to work without caring for the Parliament. What can the Parliament do?",
+       "The Executive depends on the confidence of the Parliament → it can bring a **no-confidence motion**."
+      ],
+      [
+       "Why does America have no Prime Minister?",
+       "It has the Presidential System. The President is the executive head → **so there is no post of Prime Minister**."
+      ],
+      [
+       "Who can make laws on the subject of education?",
+       "Education is in the Concurrent List → **both the Union and the State Governments**."
+      ]
+     ]
+    }
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "Try it yourself",
+   "goal": "Cover the answer and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "14 questions, answer in brackets",
+     "items": [
+      "In which country did the Parliamentary System develop? [England]",
+      "Which country has an unwritten Constitution? [England]",
+      "Who is the executive head in the Presidential System? [President]",
+      "Who implements the laws? [Executive]",
+      "What are the three parts of the Parliament? [President, Lok Sabha, Rajya Sabha]",
+      "What is the other name of the Parliamentary System? [Responsible system of government]",
+      "What do we call a government of many parties? [Coalition government]",
+      "What is the tool to remove the Council of Ministers? [No-confidence motion]",
+      "Who is supreme in the Parliamentary System? [Parliament]",
+      "Who decides the relations of the three branches? [Constitution]",
+      "How many original subjects are there in the Concurrent List? [47]",
+      "Who has the residuary power? [Union Government]",
+      "Who was the Chairman of the Drafting Committee? [Dr. Babasaheb Ambedkar]",
+      "What is the least number for a majority in 300 seats? [151]"
+     ]
+    }
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "Revision: the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is ready",
+     "items": [
+      "Three branches: Legislature, Executive, Judiciary. The Constitution decides their relations.",
+      "Parliamentary: England, India. Presidential: America.",
+      "Majority = more than half. Leader of the majority = Prime Minister.",
+      "The Council of Ministers has dual responsibility and collective responsibility.",
+      "The Parliament is supreme. The no-confidence motion is its tool.",
+      "Education is in the Concurrent List. Residuary power is with the Union Government."
+     ]
+    }
+   ],
+   "n": 20
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Name the system",
+       "Prime Minister as executive head = Parliamentary. President as executive head = Presidential."
+      ],
+      [
+       "Majority",
+       "Even number: half + 1. Odd number: the whole number just after half."
+      ],
+      [
+       "Lists",
+       "Concurrent means together: both governments share it."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 21
+  },
+  {
+   "t": "trap",
+   "title": "Common mistakes",
+   "items": [
+    "The President of India and the President of America are different. The President of India is a nominal head.",
+    "In the Presidential System the branches are independent, but they still check each other.",
+    "Exactly half of the seats is not a majority.",
+    "In the Parliamentary System the Parliament (Legislature) is supreme. The no-confidence motion is its tool of control."
+   ]
+  }
+ ]
+}

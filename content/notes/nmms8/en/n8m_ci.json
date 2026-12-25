@@ -1,0 +1,840 @@
+{
+ "id": "n8m_ci",
+ "lesson": "चक्रवाढ व्याज",
+ "full": 1,
+ "title": "Compound interest",
+ "sub": "Simple interest, formula of compound interest, half-yearly interest, difference, growth of population, depreciation",
+ "read_min": 45,
+ "paper_q": "About 1.2 questions",
+ "src": "Balbharati Std 7-8 (own words); past NMMS papers 2020-2026",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Compound interest",
+     "form": "Solve the example",
+     "keys": [
+      "m7ci"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Compound interest (2 years)",
+     "form": "Solve the example",
+     "keys": [
+      "g2_ci"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Depreciation",
+     "form": "Solve the example",
+     "keys": [
+      "m7deprec"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Simple interest (loans, difference)",
+     "form": "Solve the example",
+     "keys": [
+      "m7si"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Simple interest: amount / period",
+     "form": "Solve the example",
+     "keys": [
+      "ga_siTot"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Compound interest: amount, interest, years",
+     "form": "Solve the example",
+     "keys": [
+      "n8m_ciCalc"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Growth / fall at a compound rate (population, depreciation)",
+     "form": "Solve the example",
+     "keys": [
+      "n8m_ciPop"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "How the paper asks it",
+   "goal": "7 past questions, 2020-21, 2021-22, 2022-23, 2023-24, 2024-25, 2025-26",
+   "min": 2,
+   "blocks": [],
+   "say": [
+    "Past NMMS papers have asked 7 questions on this lesson. All of them are given at the end with solutions."
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Compound interest",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Simple interest again"
+      },
+      {
+       "h": "What is compound interest?"
+      },
+      {
+       "h": "Formula and the multiplier method"
+      },
+      {
+       "h": "Difference between simple and compound interest"
+      },
+      {
+       "h": "Half-yearly interest and half a year"
+      },
+      {
+       "h": "Finding the principal, rate and period"
+      },
+      {
+       "h": "Growth of population and depreciation"
+      }
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Definitions",
+     "items": [
+      "**Principal (P):** the money that is borrowed or deposited at first.",
+      "**Interest (I):** the payment for using the money.",
+      "**Amount (A):** principal + interest.",
+      "**p.c.p.a. (R):** per cent per annum. It is the interest on 100 rupees for one year.",
+      "**Period (N):** for how many years. **Compound interest:** the amount of one year becomes the principal for the next year, and interest is charged on it.",
+      "**Depreciation:** the fall in the price of a thing at a fixed rate because of its use."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Simple interest again",
+   "goal": "I = PNR ÷ 100",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Simple interest again",
+     "items": [
+      "In simple interest the principal stays **the same** every year. So the interest is equal every year.",
+      "I = P × N × R ÷ 100. A = P + I.",
+      "P = 100 × I ÷ (N × R). R = 100 × I ÷ (P × N). N = 100 × I ÷ (P × R).",
+      "**Example:** 10,000 rupees, 10%, 1 year. Interest 1000. Amount 11,000.",
+      "If months are given, change them to years. 9 months = 3/4 year."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "How compound interest grows",
+   "goal": "Interest on interest too",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 225\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"35\" y=\"105\" width=\"55\" height=\"80\" fill=\"#aed6f1\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"62\" y=\"98\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">10000</text><text x=\"62\" y=\"203\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Today</text><line x1=\"95\" y1=\"150\" x2=\"121.0\" y2=\"150.0\" stroke=\"#1e7d32\" stroke-width=\"2\"/><polygon points=\"128,150 119.9,153.9 119.9,146.1\" fill=\"#1e7d32\"/><rect x=\"135\" y=\"105\" width=\"55\" height=\"80\" fill=\"#aed6f1\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"135\" y=\"85\" width=\"55\" height=\"20\" fill=\"#f9e79f\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"162\" y=\"63\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">+1000</text><text x=\"162\" y=\"78\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">11000</text><text x=\"162\" y=\"203\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">1 year</text><line x1=\"195\" y1=\"150\" x2=\"221.0\" y2=\"150.0\" stroke=\"#1e7d32\" stroke-width=\"2\"/><polygon points=\"228,150 219.9,153.9 219.9,146.1\" fill=\"#1e7d32\"/><rect x=\"235\" y=\"85\" width=\"55\" height=\"100\" fill=\"#aed6f1\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"235\" y=\"63\" width=\"55\" height=\"22\" fill=\"#f9e79f\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"262\" y=\"41\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">+1100</text><text x=\"262\" y=\"56\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">12100</text><text x=\"262\" y=\"203\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">2 years</text><line x1=\"295\" y1=\"150\" x2=\"321.0\" y2=\"150.0\" stroke=\"#1e7d32\" stroke-width=\"2\"/><polygon points=\"328,150 319.9,153.9 319.9,146.1\" fill=\"#1e7d32\"/><rect x=\"335\" y=\"63\" width=\"55\" height=\"122\" fill=\"#aed6f1\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"335\" y=\"38.79999999999998\" width=\"55\" height=\"24.200000000000017\" fill=\"#f9e79f\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"362\" y=\"16.799999999999983\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">+1210</text><text x=\"362\" y=\"31.799999999999983\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">13310</text><text x=\"362\" y=\"203\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">3 years</text><text x=\"215\" y=\"221\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">Every year × 110/100. Yellow part = interest of that year</text></svg>",
+       "say": "10 thousand rupees become 11 thousand after the first year, 12 thousand 1 hundred after the second year and 13 thousand 3 hundred and 10 after the third year."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "How compound interest grows",
+     "items": [
+      "If the borrower does not pay the interest at the end of the year, the bank adds it to the principal.",
+      "**Amount of one year = principal of the next year.**",
+      "First year: 1000 on 10,000. Second year: 1100 on 11,000. Third year: 1210 on 12,100.",
+      "In the first year simple and compound interest are **equal**. The difference begins from the second year.",
+      "The ratio amount ÷ principal is the same every year. Here it is 110/100."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Formula of compound interest",
+   "goal": "Multiply by the same number every year",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Formula of compound interest",
+     "items": [
+      "**A = P × (1 + R/100)ⁿ.** Compound interest I = A − P. Here n is the number of years.",
+      "Multiplier = (100 + R)/100. Use it as many times as there are years.",
+      "**Example:** 4000 rupees, 12½%, 3 years. Multiplier 9/8.",
+      "4000 × 9/8 × 9/8 × 9/8 = 5695.31. Interest 1695.31 rupees.",
+      "**Example:** 5000 rupees, 8%, 3 years. Amount 6298.56. Interest 1298.56."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Learn the multipliers",
+     "head": [
+      "Rate",
+      "Multiplier",
+      "2 years",
+      "3 years"
+     ],
+     "rows": [
+      [
+       "5%",
+       "21/20",
+       "441/400",
+       "9261/8000"
+      ],
+      [
+       "10%",
+       "11/10",
+       "1.21",
+       "1.331"
+      ],
+      [
+       "12½%",
+       "9/8",
+       "81/64",
+       "729/512"
+      ],
+      [
+       "20%",
+       "6/5",
+       "1.44",
+       "1.728"
+      ],
+      [
+       "25%",
+       "5/4",
+       "25/16",
+       "125/64"
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Difference between the two interests",
+   "goal": "A direct formula",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 170\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"20\" y=\"15\" width=\"110\" height=\"40\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"75\" y=\"32\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Principal</text><text x=\"75\" y=\"49\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">20000</text><rect x=\"170\" y=\"15\" width=\"100\" height=\"40\" fill=\"#d5f5e3\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"220\" y=\"32\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Year 1 interest</text><text x=\"220\" y=\"49\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">1600</text><rect x=\"300\" y=\"15\" width=\"110\" height=\"40\" fill=\"#d5f5e3\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"355\" y=\"32\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Year 2 interest</text><text x=\"355\" y=\"49\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">1600</text><rect x=\"300\" y=\"80\" width=\"110\" height=\"40\" fill=\"#fadbd8\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"355\" y=\"97\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">on interest</text><text x=\"355\" y=\"114\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">128</text><line x1=\"130\" y1=\"35\" x2=\"161.0\" y2=\"35.0\" stroke=\"#222\" stroke-width=\"2\"/><polygon points=\"168,35 159.9,38.9 159.9,31.1\" fill=\"#222\"/><line x1=\"220\" y1=\"55\" x2=\"291.8\" y2=\"91.8\" stroke=\"#c0392b\" stroke-width=\"2.5\"/><polygon points=\"298,95 289.0,94.8 292.6,87.8\" fill=\"#c0392b\"/><text x=\"20\" y=\"98\" fill=\"#222\" font-size=\"12\">Simple: 1600 + 1600 = 3200</text><text x=\"20\" y=\"120\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Compound: 3200 + 128 = 3328</text><text x=\"215\" y=\"155\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">Difference = interest on the first year's interest = 128</text></svg>",
+       "say": "On 20 thousand rupees at 8 per cent, the simple interest is 1600 rupees every year. In compound interest there is also 8 per cent on the first 1600 rupees. That is 128 rupees, and it is the difference."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Difference between the two interests",
+     "items": [
+      "**Difference for 2 years = P × (R/100)².** It is one year's interest on the interest of the first year.",
+      "**Difference for 3 years = P × (R/100)² × (3 + R/100).**",
+      "**To find the rate:** on 10,000 the difference for 2 years is 81. (R/100)² = 81/10000. R/100 = 9/100. R = 9%.",
+      "**To find the principal:** difference 128, rate 8%. P = 128 × 100 × 100 ÷ 64 = 20,000.",
+      "Total compound rate for 2 years = 2R + R²/100. For 10% it is 21%. For 20% it is 44%."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Half-yearly interest and half a year",
+   "goal": "Divide the rate, increase the periods",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Half-yearly interest and half a year",
+     "items": [
+      "**Interest charged half-yearly:** take the rate R/2 and 2N periods.",
+      "**Interest charged monthly:** take the rate R/12 and 12N periods.",
+      "**Example:** 8000 rupees, 10%, 1 year, half-yearly. Rate 5%, 2 periods. 8000 × 1.05 × 1.05 = 8820. Interest 820.",
+      "Half-yearly interest is **more** than yearly interest. Here the yearly interest would be 800.",
+      "**2½ years, charged yearly:** find the compound amount of 2 years. For the half year left, find simple interest on that amount.",
+      "10,000 rupees, 10%, 2½ years. 12,100 × 1.05 = 12,705. Interest 2705."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Finding the principal, rate and period",
+   "goal": "Look at the ratio A ÷ P",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Finding the principal, rate and period",
+     "items": [
+      "**Principal:** P = A ÷ multiplier. 6655 rupees, 10%, 3 years. 6655 × 1000 ÷ 1331 = 5000.",
+      "**Rate:** find the square root (2 years) or the cube root (3 years) of A/P.",
+      "6655/5000 = 1331/1000 = (11/10)³. So the rate is 10%.",
+      "**Period:** the interest on 9000 is 1890. Amount 10,890. 10890/9000 = 121/100 = (11/10)². So 2 years.",
+      "700 amounts to 847 at 10%. 847/700 = 1.21. So 2 years.",
+      "If money becomes double in 3 years at compound interest, it becomes **4 times** in 6 years and **8 times** in 9 years."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Growth: population, trees, workers",
+   "goal": "Same formula, another story",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Growth: population, trees, workers",
+     "items": [
+      "If there is a growth every year at a fixed rate, use the formula of compound interest.",
+      "**Example:** the population in 2010 is 2,50,000. Rate 8%. In 2012 it is 250000 × 1.08 × 1.08 = 2,91,600.",
+      "**Example:** 40,000 trees, 5%, 3 years. 40000 × 9261/8000 = 46,305.",
+      "If the number of a **year before** is asked, divide by the multiplier.",
+      "**To find the rate:** 16,000 → 17,640 in two years. 17640/16000 = 441/400 = (21/20)². Rate 5%.",
+      "If the rate is different every year, use different multipliers. +10% and then +20%: × 1.1 × 1.2."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Depreciation: the price goes down",
+   "goal": "Take R as negative",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Depreciation: the price goes down",
+     "items": [
+      "**A = P × (1 − R/100)ⁿ.** Multiplier = (100 − R)/100.",
+      "Depreciation of 10% → 9/10. 20% → 4/5. 25% → 3/4.",
+      "**Example:** a scooter of 60,000, 20%, 2 years. 60000 × 4/5 × 4/5 = 38,400.",
+      "**Example:** a car of 6,00,000, 10%, 3 years. 600000 × 0.729 = 4,37,400.",
+      "**By how much did the price fall?** Old price − new price. A machine of 2,50,000, 10%, 2 years: 2,02,500. Fall 47,500.",
+      "By depreciation the price never becomes 0. Every year only a part of the price that is left goes away."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Formulae",
+   "goal": "all formulae in one table",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulae",
+     "head": [
+      "What",
+      "Formula",
+      "Signs / unit"
+     ],
+     "rows": [
+      [
+       "Simple interest",
+       "I = P × N × R ÷ 100",
+       "N in years"
+      ],
+      [
+       "Amount, compound",
+       "A = P × (1 + R/100)ⁿ",
+       "n = years"
+      ],
+      [
+       "Compound interest",
+       "I = A − P",
+       "rupees"
+      ],
+      [
+       "Difference, 2 years",
+       "P × (R/100)²",
+       "compound − simple"
+      ],
+      [
+       "Difference, 3 years",
+       "P × (R/100)² × (3 + R/100)",
+       "compound − simple"
+      ],
+      [
+       "Half-yearly",
+       "rate R/2, periods 2n",
+       "yearly rate R"
+      ],
+      [
+       "Depreciation",
+       "A = P × (1 − R/100)ⁿ",
+       "the price falls"
+      ]
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Compound interest",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "The first year's interest 8000 is the same in both. In year 2 compound interest also earns 20% on that 8000 → 8000 × 20/100 = 1600 — that is the difference."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "For 2 years, CI − SI = P × (r/100)²."
+     ]
+    }
+   ],
+   "say": [
+    "Compound interest is a snowball: each year's interest joins the principal, and next year the interest"
+   ],
+   "keys": [
+    "m7ci"
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Compound interest (2 years)",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "The rule",
+     "items": [
+      "In year two, interest on interest too"
+     ]
+    }
+   ],
+   "say": [
+    "In year two, interest on interest too"
+   ],
+   "keys": [
+    "g2_ci"
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Depreciation",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "80% remains each year: 8,00,000 → 6,40,000 → 5,12,000."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "10% depreciation → × 9/10 each year; going back to the original, × 10/9."
+     ]
+    }
+   ],
+   "say": [
+    "Depreciation is value melting: each year a fixed share of the value AT THAT TIME goes"
+   ],
+   "keys": [
+    "m7deprec"
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Simple interest (loans, difference)",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "Interest for 2 years = 25,000 − 23,000 = 2000 → 1 year 1000. Principal = 23,000 − 3 × 1000 = 20,000."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "The difference of two amounts = interest for the difference in years."
+     ]
+    }
+   ],
+   "say": [
+    "Simple interest is rent for using money: the same every year, always on the principal. Amount"
+   ],
+   "keys": [
+    "m7si"
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Simple interest: amount / period",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "The rule",
+     "items": [
+      "Interest = principal × rate × years ÷ 100"
+     ]
+    }
+   ],
+   "say": [
+    "Interest = principal × rate × years ÷ 100"
+   ],
+   "keys": [
+    "ga_siTot"
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Compound interest: amount, interest, years",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "At 10 % the multiplier is 1.1: 2 years → 1.21, 3 years → 1.331. At 5 % → 1.05, 1.1025."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "If A ÷ P = 1.21, it is 2 years at 10 %. If it is 1.331, it is 3 years. The multiplier tells you the years."
+     ]
+    }
+   ],
+   "say": [
+    "Amount A = P × (1 + R/100)ⁿ; compound interest = A − P. Every year"
+   ],
+   "keys": [
+    "n8m_ciCalc"
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "Growth / fall at a compound rate (population, depreciation)",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "In depreciation the multiplier is less than 1: 10 % → 0.9, 20 % → 0.8."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "Check by common sense: a growth gives more than the old value, a depreciation gives less."
+     ]
+    }
+   ],
+   "say": [
+    "Population and trees grow like compound interest: new value = old × (1 + R/100)ⁿ. Depreciation"
+   ],
+   "keys": [
+    "n8m_ciPop"
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "Types of questions and how to solve them",
+   "goal": "Know the type, then use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Type",
+      "How to know it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Find the compound interest",
+       "P, R, N given",
+       "Use the multiplier, then subtract the principal"
+      ],
+      [
+       "Difference given",
+       "Difference between simple and compound",
+       "P × (R/100)²"
+      ],
+      [
+       "Find the rate",
+       "Principal and amount given",
+       "Square root or cube root of A/P"
+      ],
+      [
+       "Find the years",
+       "Interest given",
+       "Find the amount, see the power of the multiplier"
+      ],
+      [
+       "Population",
+       "Two different years",
+       "Count the years, use the multiplier"
+      ],
+      [
+       "Depreciation",
+       "The price falls every year",
+       "Multiplier less than 1"
+      ],
+      [
+       "2½ years",
+       "A part of a year",
+       "Full years compound, half a year simple"
+      ]
+     ]
+    }
+   ],
+   "n": 20
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "Follow every step",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "What is the compound interest on 51,200 rupees at 12½% for 3 years?",
+       "Multiplier 9/8. 51200 × 729/512 = 72900. 72900 − 51200 → **21,700 rupees**."
+      ],
+      [
+       "On 10,000 rupees the difference between the two interests for 2 years is 81 rupees. What is the rate?",
+       "(R/100)² = 81/10000 → **9%**."
+      ],
+      [
+       "What is the difference between the two interests on 20,000 rupees at 8% for 2 years?",
+       "20000 × 8/100 × 8/100 → **128 rupees**."
+      ],
+      [
+       "What is the compound interest on 10,000 rupees at 10% for 2½ years?",
+       "Amount of 2 years 12100. For half a year 605. Amount 12705 → **2705 rupees**."
+      ],
+      [
+       "5000 rupees amount to 6655 rupees in 3 years. What is the rate?",
+       "6655/5000 = 1.331 = (1.1)³ → **10%**."
+      ],
+      [
+       "A car of 6,00,000, depreciation 10%. What is its price after 3 years?",
+       "600000 × 0.9 × 0.9 × 0.9 → **4,37,400 rupees**."
+      ],
+      [
+       "Population 1,20,000 in 2012. Rate 5%. How much in 2015?",
+       "3 years. 120000 × 9261/8000 = 15 × 9261 → **1,38,915**."
+      ],
+      [
+       "At 16% the amount after 2 years is 4036.80 rupees. What is the interest?",
+       "1.16 × 1.16 = 1.3456. 4036.80 ÷ 1.3456 = 3000. 4036.80 − 3000 → **1036.80 rupees**."
+      ],
+      [
+       "320 workers. An increase of 25% every year. How many after 2 years?",
+       "320 × 5/4 × 5/4 → **500**."
+      ],
+      [
+       "At 18% the amount after 2 years is 13,924 rupees. What is the principal?",
+       "1.18 × 1.18 = 1.3924. 13924 ÷ 1.3924 → **10,000 rupees**."
+      ],
+      [
+       "At simple interest a sum becomes double in 5 years. What is the rate?",
+       "Interest = principal. R = 100 ÷ 5 → **20%**."
+      ],
+      [
+       "At compound interest the amount after 2 years is 2420 and after 3 years 2662. What is the rate?",
+       "Interest of one year 242. 242/2420 × 100 → **10%**."
+      ],
+      [
+       "16,000 rupees, 10%, 1 year, charged half-yearly. What is the interest?",
+       "Rate 5%, 2 periods. 16000 × 441/400 = 17640 → **1640 rupees**."
+      ]
+     ]
+    }
+   ],
+   "n": 21
+  },
+  {
+   "t": "step",
+   "title": "Try it yourself",
+   "goal": "Cover the answer and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "15 questions, answer in brackets",
+     "items": [
+      "2000 rupees, 5%, 2 years. Compound interest? [205]",
+      "200 sheep, 10% growth, 2 years? [242]",
+      "Multiplier for 3 years at 10%? [1.331]",
+      "1000 rupees, 10%, difference for 2 years? [10]",
+      "700 → 847 at 10%. Years? [2]",
+      "An article of 80,000, 25% depreciation, 1 year? [60,000]",
+      "Difference between simple and compound interest for the first year? [0]",
+      "Rate of 12% when charged half-yearly? [6%]",
+      "4000 rupees, 7.5%, 2 years. Amount? [4622.50]",
+      "Double in 3 years. How many times in 9 years? [8]",
+      "5000, 4%, 3 years. Simple interest? [600]",
+      "Total compound rate for 2 years at 20%? [44%]",
+      "Difference 25, rate 5%, 2 years. Principal? [10,000]",
+      "8000 rupees, 10.5%, 2 years. Compound interest? [1768.20]",
+      "A scooter of 60,000, 20% depreciation, 2 years? [38,400]"
+     ]
+    }
+   ],
+   "n": 22
+  },
+  {
+   "t": "step",
+   "title": "Revision: the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is ready",
+     "items": [
+      "Compound: the amount becomes the principal of the next year.",
+      "A = P × nth power of the multiplier.",
+      "Growth: (100 + R)/100. Fall: (100 − R)/100.",
+      "Difference for 2 years: P × (R/100)².",
+      "1.21 → 10%, 2 years. 1.331 → 10%, 3 years. 1.44 → 20%, 2 years.",
+      "Half-yearly: half the rate, double the periods.",
+      "If the interest is asked, subtract the principal from the amount."
+     ]
+    }
+   ],
+   "n": 23
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Multiplier as a fraction",
+       "12½% → 9/8, 5% → 21/20, 25% → 5/4. Cancelling is fast."
+      ],
+      [
+       "Year by year",
+       "For 10% add a tenth every time: 10000, 11000, 12100, 13310."
+      ],
+      [
+       "Choosing the option",
+       "Compound interest is a little more than simple interest. First find the simple interest, then look for the next greater option."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 24
+  },
+  {
+   "t": "trap",
+   "title": "Common mistakes",
+   "items": [
+    "See whether the amount or the interest is asked. Most mistakes are made here.",
+    "2012 to 2015 is 3 years, not 4.",
+    "10% depreciation for 3 years is not a fall of 30%. It is 27.1%.",
+    "In 2½ years, take half the rate for the half year. Do not take the period as 3.",
+    "See whether the amount or the interest is asked. Do not use P × R × N / 100; that is simple interest.",
+    "For two years of depreciation do not take away 2 × 10 % = 20 % at once. Every year the fall is on the price that is left."
+   ]
+  }
+ ]
+}

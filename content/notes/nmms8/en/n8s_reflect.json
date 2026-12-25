@@ -1,0 +1,1022 @@
+{
+ "id": "n8s_reflect",
+ "lesson": "प्रकाशाचे परावर्तन",
+ "full": 1,
+ "title": "Reflection of Light",
+ "sub": "Reflection, terms, three laws, regular and irregular reflection, kaleidoscope, periscope, sums on angles",
+ "read_min": 40,
+ "paper_q": "About 2.2 questions",
+ "src": "Balbharati Std 7-8 (own words); past NMMS papers 2020-2026",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 2,
+     "topic": "Term → Meaning",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_s_reflect_what",
+      "n8f_s_reflect_who",
+      "n8f_s_reflect_not",
+      "n8f_s_reflect_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Surface / example → Type of reflection",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_s_reflect_what",
+      "n8f_s_reflect_who",
+      "n8f_s_reflect_not",
+      "n8f_s_reflect_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Device / situation → Structure / use",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_s_reflect_what",
+      "n8f_s_reflect_who",
+      "n8f_s_reflect_not",
+      "n8f_s_reflect_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Correct / wrong statement",
+     "form": "Statements",
+     "keys": [
+      "n8f_s_reflect_ok",
+      "n8f_s_reflect_bad",
+      "n8f_s_reflect_two",
+      "n8f_s_reflect_all"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Correct order",
+     "form": "Put in order",
+     "keys": [
+      "n8f_s_reflect_order"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Sums",
+     "form": "Solve the example",
+     "keys": [
+      "g2_reflect",
+      "n8x_reflect"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Mixed questions of this topic",
+     "form": "Extra practice",
+     "keys": [
+      "tc_sc_heat_who",
+      "tc_sc_heat_what",
+      "tc_sc_heat_match",
+      "tc_sc_heat_stmt",
+      "tc_sc_heat_ok",
+      "tc_sc_heat_bad",
+      "tc_sc_heat_tf",
+      "tc_sc_heat_two",
+      "tc_sc_heat_all"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "How the paper asks it",
+   "goal": "9 past questions, 2020-21, 2022-23, 2023-24, 2024-25, 2025-26",
+   "min": 2,
+   "blocks": [],
+   "say": [
+    "Past NMMS papers have asked 9 questions on this lesson. All of them are given at the end with solutions."
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Reflection of Light",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "How do we see an object?"
+      },
+      {
+       "h": "Terms: incident and reflected rays, normal, angles"
+      },
+      {
+       "h": "Three laws of reflection and their verification"
+      },
+      {
+       "h": "Regular and irregular reflection"
+      },
+      {
+       "h": "Reflection of reflected light"
+      },
+      {
+       "h": "Kaleidoscope and periscope"
+      },
+      {
+       "h": "Sums on angles"
+      },
+      {
+       "h": "Scattering of light: why is the sky blue?"
+      }
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Definitions",
+     "items": [
+      "**Reflection:** light rays falling on a surface change direction and turn back.",
+      "**Incident ray:** the ray falling on the surface. **Reflected ray:** the ray turning back.",
+      "**Point of incidence:** the point where the incident ray falls on the surface.",
+      "**Normal:** the perpendicular (90°) drawn to the mirror at the point of incidence.",
+      "**Angle of incidence (i):** the angle between the incident ray and the normal.",
+      "**Angle of reflection (r):** the angle between the reflected ray and the normal.",
+      "**Scattering:** light striking tiny particles and spreading in all directions."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "How do we see an object?",
+   "goal": "Only when light enters the eye",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "How do we see an object?",
+     "items": [
+      "We see an object when light coming from it enters our eyes.",
+      "This light is either **emitted** by the object itself (Sun, lamp) or **reflected** by it (book, Moon).",
+      "In a dark room no light falls on the objects. So no reflected light reaches the eye, and we cannot see them.",
+      "**Activity:** send a ray of torch light through the open part of a comb onto a mirror. The ray turns back in a different direction."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Terms of reflection",
+   "goal": "Show every part in the figure",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 235\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"40\" y1=\"190\" x2=\"390\" y2=\"190\" stroke=\"#566573\" stroke-width=\"4\"/><line x1=\"46\" y1=\"192\" x2=\"40\" y2=\"200\" stroke=\"#888\" stroke-width=\"1\"/><line x1=\"58\" y1=\"192\" x2=\"52\" y2=\"200\" stroke=\"#888\" stroke-width=\"1\"/><line x1=\"70\" y1=\"192\" x2=\"64\" y2=\"200\" stroke=\"#888\" stroke-width=\"1\"/><line x1=\"82\" y1=\"192\" x2=\"76\" y2=\"200\" stroke=\"#888\" stroke-width=\"1\"/><line x1=\"94\" y1=\"192\" x2=\"88\" y2=\"200\" stroke=\"#888\" stroke-width=\"1\"/><line x1=\"106\" y1=\"192\" x2=\"100\" y2=\"200\" stroke=\"#888\" stroke-width=\"1\"/><line x1=\"118\" y1=\"192\" x2=\"112\" y2=\"200\" stroke=\"#888\" stroke-width=\"1\"/><line x1=\"130\" y1=\"192\" x2=\"124\" y2=\"200\" stroke=\"#888\" stroke-width=\"1\"/><line x1=\"142\" y1=\"192\" x2=\"136\" y2=\"200\" stroke=\"#888\" stroke-width=\"1\"/><line x1=\"154\" y1=\"192\" x2=\"148\" y2=\"200\" stroke=\"#888\" stroke-width=\"1\"/><line x1=\"166\" y1=\"192\" x2=\"160\" y2=\"200\" stroke=\"#888\" stroke-width=\"1\"/><line x1=\"178\" y1=\"192\" x2=\"172\" y2=\"200\" stroke=\"#888\" stroke-width=\"1\"/><line x1=\"190\" y1=\"192\" x2=\"184\" y2=\"200\" stroke=\"#888\" stroke-width=\"1\"/><line x1=\"202\" y1=\"192\" x2=\"196\" y2=\"200\" stroke=\"#888\" stroke-width=\"1\"/><line x1=\"214\" y1=\"192\" x2=\"208\" y2=\"200\" stroke=\"#888\" stroke-width=\"1\"/><line x1=\"226\" y1=\"192\" x2=\"220\" y2=\"200\" stroke=\"#888\" stroke-width=\"1\"/><line x1=\"238\" y1=\"192\" x2=\"232\" y2=\"200\" stroke=\"#888\" stroke-width=\"1\"/><line x1=\"250\" y1=\"192\" x2=\"244\" y2=\"200\" stroke=\"#888\" stroke-width=\"1\"/><line x1=\"262\" y1=\"192\" x2=\"256\" y2=\"200\" stroke=\"#888\" stroke-width=\"1\"/><line x1=\"274\" y1=\"192\" x2=\"268\" y2=\"200\" stroke=\"#888\" stroke-width=\"1\"/><line x1=\"286\" y1=\"192\" x2=\"280\" y2=\"200\" stroke=\"#888\" stroke-width=\"1\"/><line x1=\"298\" y1=\"192\" x2=\"292\" y2=\"200\" stroke=\"#888\" stroke-width=\"1\"/><line x1=\"310\" y1=\"192\" x2=\"304\" y2=\"200\" stroke=\"#888\" stroke-width=\"1\"/><line x1=\"322\" y1=\"192\" x2=\"316\" y2=\"200\" stroke=\"#888\" stroke-width=\"1\"/><line x1=\"334\" y1=\"192\" x2=\"328\" y2=\"200\" stroke=\"#888\" stroke-width=\"1\"/><line x1=\"346\" y1=\"192\" x2=\"340\" y2=\"200\" stroke=\"#888\" stroke-width=\"1\"/><line x1=\"358\" y1=\"192\" x2=\"352\" y2=\"200\" stroke=\"#888\" stroke-width=\"1\"/><line x1=\"370\" y1=\"192\" x2=\"364\" y2=\"200\" stroke=\"#888\" stroke-width=\"1\"/><line x1=\"382\" y1=\"192\" x2=\"376\" y2=\"200\" stroke=\"#888\" stroke-width=\"1\"/><line x1=\"215\" y1=\"190\" x2=\"215\" y2=\"25\" stroke=\"#1e7d32\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"75\" y1=\"50\" x2=\"215\" y2=\"190\" stroke=\"#1e6bd6\" stroke-width=\"2.5\"/><line x1=\"75\" y1=\"50\" x2=\"163.4\" y2=\"138.4\" stroke=\"#1e6bd6\" stroke-width=\"2.5\"/><polygon points=\"168.33333333333334,143.33333333333334 159.8,140.4 165.4,134.8\" fill=\"#1e6bd6\"/><line x1=\"215\" y1=\"190\" x2=\"355\" y2=\"50\" stroke=\"#c0392b\" stroke-width=\"2.5\"/><line x1=\"215\" y1=\"190\" x2=\"303.4\" y2=\"101.6\" stroke=\"#c0392b\" stroke-width=\"2.5\"/><polygon points=\"308.3333333333333,96.66666666666667 305.4,105.2 299.8,99.6\" fill=\"#c0392b\"/><path d=\"M215 130 A60 60 0 0 0 172.6 147.6\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><path d=\"M215 130 A60 60 0 0 1 257.4 147.6\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"188\" y=\"122\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"17\">i</text><text x=\"242\" y=\"122\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"17\">r</text>\n<text x=\"215\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"13\">Normal</text><text x=\"70\" y=\"42\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"13\">Incident ray</text><text x=\"355\" y=\"42\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">Reflected ray</text><circle cx=\"215\" cy=\"190\" r=\"4\" fill=\"#222\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"215\" y=\"222\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Point of incidence</text><text x=\"80\" y=\"222\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Mirror</text><text x=\"130\" y=\"180\" text-anchor=\"middle\" fill=\"#555\" font-size=\"12\">90° − i</text></svg>",
+       "say": "The blue ray is the incident ray. The red ray is the reflected ray. The dashed line in the middle is the normal. i is the angle of incidence and r is the angle of reflection."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Terms of reflection",
+     "items": [
+      "Both angles are measured **from the normal**, not from the mirror.",
+      "Angle between the mirror and the incident ray = **90° − i**.",
+      "Angle between the incident ray and the reflected ray = **i + r = 2i**."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Three laws of reflection",
+   "goal": "Know all three exactly",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Three laws of reflection",
+     "items": [
+      "**Law 1:** the angle of incidence and the angle of reflection are equal (i = r).",
+      "**Law 2:** the incident ray, the reflected ray and the normal lie in the **same plane**.",
+      "**Law 3:** the incident ray and the reflected ray are on **opposite sides** of the normal.",
+      "**To verify:** draw the line of the mirror and the normal on paper. Draw an incident ray at 30° and fix two pins on it.",
+      "Stand the mirror on its line. Fix two more pins in line with the images of the first pins. Remove the mirror, join the pins and measure the angle of reflection.",
+      "Repeat for 45° and 60°. Every time we get i = r.",
+      "**Perpendicular ray:** i = 0°, so r = 0°. The ray goes **back along the same path**."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Readings of the experiment",
+     "head": [
+      "Angle of incidence",
+      "Angle of reflection",
+      "Angle with the mirror"
+     ],
+     "rows": [
+      [
+       "30°",
+       "30°",
+       "60°"
+      ],
+      [
+       "45°",
+       "45°",
+       "45°"
+      ],
+      [
+       "60°",
+       "60°",
+       "30°"
+      ],
+      [
+       "0° (perpendicular)",
+       "0°",
+       "90°"
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Regular and irregular reflection",
+   "goal": "Is the surface smooth or rough?",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 200\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"15\" y1=\"140\" x2=\"200\" y2=\"140\" stroke=\"#566573\" stroke-width=\"4\"/><line x1=\"21\" y1=\"142\" x2=\"15\" y2=\"150\" stroke=\"#888\" stroke-width=\"1\"/><line x1=\"33\" y1=\"142\" x2=\"27\" y2=\"150\" stroke=\"#888\" stroke-width=\"1\"/><line x1=\"45\" y1=\"142\" x2=\"39\" y2=\"150\" stroke=\"#888\" stroke-width=\"1\"/><line x1=\"57\" y1=\"142\" x2=\"51\" y2=\"150\" stroke=\"#888\" stroke-width=\"1\"/><line x1=\"69\" y1=\"142\" x2=\"63\" y2=\"150\" stroke=\"#888\" stroke-width=\"1\"/><line x1=\"81\" y1=\"142\" x2=\"75\" y2=\"150\" stroke=\"#888\" stroke-width=\"1\"/><line x1=\"93\" y1=\"142\" x2=\"87\" y2=\"150\" stroke=\"#888\" stroke-width=\"1\"/><line x1=\"105\" y1=\"142\" x2=\"99\" y2=\"150\" stroke=\"#888\" stroke-width=\"1\"/><line x1=\"117\" y1=\"142\" x2=\"111\" y2=\"150\" stroke=\"#888\" stroke-width=\"1\"/><line x1=\"129\" y1=\"142\" x2=\"123\" y2=\"150\" stroke=\"#888\" stroke-width=\"1\"/><line x1=\"141\" y1=\"142\" x2=\"135\" y2=\"150\" stroke=\"#888\" stroke-width=\"1\"/><line x1=\"153\" y1=\"142\" x2=\"147\" y2=\"150\" stroke=\"#888\" stroke-width=\"1\"/><line x1=\"165\" y1=\"142\" x2=\"159\" y2=\"150\" stroke=\"#888\" stroke-width=\"1\"/><line x1=\"177\" y1=\"142\" x2=\"171\" y2=\"150\" stroke=\"#888\" stroke-width=\"1\"/><line x1=\"189\" y1=\"142\" x2=\"183\" y2=\"150\" stroke=\"#888\" stroke-width=\"1\"/><line x1=\"15\" y1=\"50\" x2=\"60\" y2=\"140\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><line x1=\"15\" y1=\"50\" x2=\"41.9\" y2=\"103.7\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><polygon points=\"45,110 37.9,104.5 44.9,101.0\" fill=\"#1e6bd6\"/><line x1=\"60\" y1=\"140\" x2=\"105\" y2=\"50\" stroke=\"#c0392b\" stroke-width=\"2\"/><line x1=\"60\" y1=\"140\" x2=\"86.9\" y2=\"86.3\" stroke=\"#c0392b\" stroke-width=\"2\"/><polygon points=\"90,80 89.9,89.0 82.9,85.5\" fill=\"#c0392b\"/><line x1=\"55\" y1=\"50\" x2=\"100\" y2=\"140\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><line x1=\"55\" y1=\"50\" x2=\"81.9\" y2=\"103.7\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><polygon points=\"85,110 77.9,104.5 84.9,101.0\" fill=\"#1e6bd6\"/><line x1=\"100\" y1=\"140\" x2=\"145\" y2=\"50\" stroke=\"#c0392b\" stroke-width=\"2\"/><line x1=\"100\" y1=\"140\" x2=\"126.9\" y2=\"86.3\" stroke=\"#c0392b\" stroke-width=\"2\"/><polygon points=\"130,80 129.9,89.0 122.9,85.5\" fill=\"#c0392b\"/><line x1=\"95\" y1=\"50\" x2=\"140\" y2=\"140\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><line x1=\"95\" y1=\"50\" x2=\"121.9\" y2=\"103.7\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><polygon points=\"125,110 117.9,104.5 124.9,101.0\" fill=\"#1e6bd6\"/><line x1=\"140\" y1=\"140\" x2=\"185\" y2=\"50\" stroke=\"#c0392b\" stroke-width=\"2\"/><line x1=\"140\" y1=\"140\" x2=\"166.9\" y2=\"86.3\" stroke=\"#c0392b\" stroke-width=\"2\"/><polygon points=\"170,80 169.9,89.0 162.9,85.5\" fill=\"#c0392b\"/><text x=\"105\" y=\"172\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Smooth surface: regular</text><text x=\"105\" y=\"190\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">reflected rays parallel</text>\n<path d=\"M225 140 L250 128 L275 142 L302 126 L330 144 L360 130 L385 142 L415 132\" fill=\"none\" stroke=\"#566573\" stroke-width=\"4\"/><line x1=\"235\" y1=\"50\" x2=\"262\" y2=\"135\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><line x1=\"235\" y1=\"50\" x2=\"250.9\" y2=\"100.0\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><polygon points=\"253,106.66666666666667 246.8,100.1 254.3,97.8\" fill=\"#1e6bd6\"/><line x1=\"262\" y1=\"135\" x2=\"330\" y2=\"70\" stroke=\"#c0392b\" stroke-width=\"2\"/><line x1=\"262\" y1=\"135\" x2=\"302.3\" y2=\"96.5\" stroke=\"#c0392b\" stroke-width=\"2\"/><polygon points=\"307.3333333333333,91.66666666666667 304.2,100.1 298.8,94.4\" fill=\"#c0392b\"/><line x1=\"290\" y1=\"50\" x2=\"317\" y2=\"135\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><line x1=\"290\" y1=\"50\" x2=\"305.9\" y2=\"100.0\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><polygon points=\"308,106.66666666666667 301.8,100.1 309.3,97.8\" fill=\"#1e6bd6\"/><line x1=\"317\" y1=\"135\" x2=\"395\" y2=\"85\" stroke=\"#c0392b\" stroke-width=\"2\"/><line x1=\"317\" y1=\"135\" x2=\"363.1\" y2=\"105.4\" stroke=\"#c0392b\" stroke-width=\"2\"/><polygon points=\"369,101.66666666666667 364.3,109.3 360.1,102.7\" fill=\"#c0392b\"/><line x1=\"318\" y1=\"50\" x2=\"345\" y2=\"137\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><line x1=\"318\" y1=\"50\" x2=\"333.9\" y2=\"101.3\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><polygon points=\"336,108 329.9,101.4 337.3,99.1\" fill=\"#1e6bd6\"/><line x1=\"345\" y1=\"137\" x2=\"322\" y2=\"40\" stroke=\"#c0392b\" stroke-width=\"2\"/><line x1=\"345\" y1=\"137\" x2=\"331.3\" y2=\"79.1\" stroke=\"#c0392b\" stroke-width=\"2\"/><polygon points=\"329.6666666666667,72.33333333333333 335.3,79.3 327.7,81.1\" fill=\"#c0392b\"/><text x=\"320\" y=\"172\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Rough surface: irregular</text><text x=\"320\" y=\"190\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">reflected rays scattered</text></svg>",
+       "say": "From a smooth surface the reflected rays go parallel. From a rough surface they scatter in different directions."
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Difference",
+     "head": [
+      "Point",
+      "Regular",
+      "Irregular"
+     ],
+     "rows": [
+      [
+       "Surface",
+       "Plane and smooth",
+       "Rough"
+      ],
+      [
+       "Angles of incidence of parallel rays",
+       "Equal: i₁ = i₂ = i₃",
+       "Different: i₁ ≠ i₂ ≠ i₃"
+      ],
+      [
+       "Reflected rays",
+       "Parallel to one another",
+       "Scattered"
+      ],
+      [
+       "Normals",
+       "Parallel to one another",
+       "Not parallel"
+      ],
+      [
+       "Image",
+       "Clear",
+       "Not seen"
+      ],
+      [
+       "Examples",
+       "Mirror, still water, shiny plate",
+       "Wood, wall, paper"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "**The laws of reflection are followed in both.**",
+      "Even in irregular reflection, at each point i₁ = r₁ and i₂ = r₂.",
+      "The rays scatter because the **surface is rough**, not because the laws are broken.",
+      "**Example:** the image in still water is clear. Throw a stone and waves form. The reflection becomes irregular and the image is blurred."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Reflection of reflected light",
+   "goal": "Light turns back once, and then again",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Reflection of reflected light",
+     "items": [
+      "**Hair-cutting saloon:** the back mirror forms an image of your neck. The image of that image is seen in the front mirror.",
+      "**Moon in water:** the Moon is not self-luminous. Sunlight is reflected first by the Moon and then by water. So it is reflected **twice**.",
+      "In the image in a plane mirror, the **left and right sides** are interchanged.",
+      "Apollo astronauts have kept mirrors on the Moon. Light sent from the Earth comes back from them. The time taken gives the distance of the Moon."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Kaleidoscope",
+   "goal": "Three mirrors, innumerable designs",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 190\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><path d=\"M75 150 L145 30 L215 150z\" fill=\"#eaf6fb\" stroke=\"#566573\" stroke-width=\"6\"/><path d=\"M112 131 L120 117 L129 130z\" fill=\"#e74c3c\" stroke=\"#e74c3c\" stroke-width=\"2\"/><path d=\"M142 96 L150 82 L159 95z\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><path d=\"M157 136 L165 122 L174 135z\" fill=\"#f4d03f\" stroke=\"#f4d03f\" stroke-width=\"2\"/><path d=\"M130 116 L138 102 L147 115z\" fill=\"#27ae60\" stroke=\"#27ae60\" stroke-width=\"2\"/><text x=\"145\" y=\"175\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Three mirrors in a triangle</text><text x=\"145\" y=\"68\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">60°</text><text x=\"240\" y=\"60\" fill=\"#222\" font-size=\"12\">Reflecting sides of</text><text x=\"240\" y=\"78\" fill=\"#222\" font-size=\"12\">the mirrors face inwards</text><text x=\"240\" y=\"108\" fill=\"#222\" font-size=\"12\">Inside: 4 to 5 pieces</text><text x=\"240\" y=\"126\" fill=\"#222\" font-size=\"12\">of coloured glass</text><text x=\"240\" y=\"156\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">Innumerable images</text></svg>",
+       "say": "Three equal mirrors are joined in a triangle. Coloured glass pieces are put inside. Images of images form beautiful designs."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Kaleidoscope",
+     "items": [
+      "Three equal rectangular mirrors with the reflecting sides facing in. They form a **triangle**, so the angle between two mirrors is **60°**.",
+      "Put 4–5 coloured glass pieces inside and look through a hole.",
+      "A design seen once does not easily come again.",
+      "**Use:** designers of wallpaper and cloth find new designs with it."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Periscope",
+   "goal": "Two parallel mirrors at 45°",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 250\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><path d=\"M150 30 L240 30 L240 215 L150 215z\" fill=\"#fdf2e9\" stroke=\"#af601a\" stroke-width=\"3\"/><line x1=\"162\" y1=\"42\" x2=\"228\" y2=\"108\" stroke=\"#566573\" stroke-width=\"6\"/><line x1=\"162\" y1=\"142\" x2=\"228\" y2=\"208\" stroke=\"#566573\" stroke-width=\"6\"/><line x1=\"330\" y1=\"75\" x2=\"195\" y2=\"75\" stroke=\"#1e6bd6\" stroke-width=\"2.5\"/><line x1=\"330\" y1=\"75\" x2=\"247.0\" y2=\"75.0\" stroke=\"#1e6bd6\" stroke-width=\"2.5\"/><polygon points=\"240,75 248.1,71.1 248.1,78.9\" fill=\"#1e6bd6\"/><line x1=\"195\" y1=\"75\" x2=\"195\" y2=\"175\" stroke=\"#1e6bd6\" stroke-width=\"2.5\"/><line x1=\"195\" y1=\"75\" x2=\"195.0\" y2=\"134.7\" stroke=\"#1e6bd6\" stroke-width=\"2.5\"/><polygon points=\"195,141.66666666666666 191.1,133.6 198.9,133.6\" fill=\"#1e6bd6\"/><line x1=\"195\" y1=\"175\" x2=\"70\" y2=\"175\" stroke=\"#1e6bd6\" stroke-width=\"2.5\"/><line x1=\"195\" y1=\"175\" x2=\"118.7\" y2=\"175.0\" stroke=\"#1e6bd6\" stroke-width=\"2.5\"/><polygon points=\"111.66666666666667,175 119.8,171.1 119.8,178.9\" fill=\"#1e6bd6\"/><line x1=\"240\" y1=\"58\" x2=\"240\" y2=\"92\" stroke=\"#ffffff\" stroke-width=\"5\"/><line x1=\"150\" y1=\"158\" x2=\"150\" y2=\"192\" stroke=\"#ffffff\" stroke-width=\"5\"/>\n<text x=\"335\" y=\"72\" fill=\"#222\" font-size=\"12\">View above</text><text x=\"335\" y=\"88\" fill=\"#555\" font-size=\"11\">(on the sea)</text><text x=\"36\" y=\"170\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Eye</text><ellipse cx=\"42\" cy=\"184\" rx=\"14\" ry=\"8\" fill=\"#ffffff\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"46\" cy=\"184\" r=\"4\" fill=\"#222\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"255\" y=\"122\" fill=\"#222\" font-size=\"12\">Mirror 1, at 45°</text><text x=\"255\" y=\"205\" fill=\"#222\" font-size=\"12\">Mirror 2, parallel to</text><text x=\"255\" y=\"221\" fill=\"#222\" font-size=\"12\">the first, at 45°</text><text x=\"195\" y=\"240\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Periscope</text></svg>",
+       "say": "Light from the top window turns down at the first mirror. Then the second mirror turns it towards the eye."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Periscope",
+     "items": [
+      "There is one mirror at the top of the box and one at the bottom. They make **45°** with the sides of the box and are **parallel to each other**.",
+      "The two windows are on opposite sides.",
+      "Light turns through **90°** at each mirror.",
+      "**Uses:** seeing objects above the sea from a submarine. Keeping watch on the ground from a bunker.",
+      "A periscope forms only two images. A kaleidoscope forms many.",
+      "Both devices work on the **reflection of reflected light**."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Two mirrors at a right angle",
+   "goal": "Use the law two times",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 235\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"80\" y1=\"25\" x2=\"80\" y2=\"195\" stroke=\"#566573\" stroke-width=\"5\"/><line x1=\"80\" y1=\"195\" x2=\"330\" y2=\"195\" stroke=\"#566573\" stroke-width=\"5\"/><rect x=\"80\" y=\"181\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"#888\" stroke-width=\"2\"/><line x1=\"225\" y1=\"30.5\" x2=\"130\" y2=\"195\" stroke=\"#1e6bd6\" stroke-width=\"2.5\"/><line x1=\"225\" y1=\"30.5\" x2=\"165.2\" y2=\"134.1\" stroke=\"#1e6bd6\" stroke-width=\"2.5\"/><polygon points=\"161.66666666666666,140.16666666666666 162.3,131.2 169.1,135.1\" fill=\"#1e6bd6\"/><line x1=\"130\" y1=\"195\" x2=\"80\" y2=\"108.4\" stroke=\"#c0392b\" stroke-width=\"2.5\"/><line x1=\"130\" y1=\"195\" x2=\"100.2\" y2=\"143.3\" stroke=\"#c0392b\" stroke-width=\"2.5\"/><polygon points=\"96.66666666666667,137.26666666666668 104.1,142.3 97.3,146.2\" fill=\"#c0392b\"/><line x1=\"80\" y1=\"108.4\" x2=\"121.5\" y2=\"36.5\" stroke=\"#1e7d32\" stroke-width=\"2.5\"/><polygon points=\"125,30.4 124.3,39.4 117.6,35.5\" fill=\"#1e7d32\"/><line x1=\"130\" y1=\"195\" x2=\"130\" y2=\"110\" stroke=\"#888\" stroke-width=\"1\" stroke-dasharray=\"5 4\"/><text x=\"150\" y=\"140\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">30°</text><text x=\"114\" y=\"134\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">30°</text><line x1=\"80\" y1=\"108.4\" x2=\"160\" y2=\"108.4\" stroke=\"#888\" stroke-width=\"1\" stroke-dasharray=\"5 4\"/><text x=\"112\" y=\"101\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"12\">60°</text><text x=\"232\" y=\"34\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">Incident ray</text><text x=\"125\" y=\"22\" text-anchor=\"middle\" fill=\"#1e7d32\" font-size=\"12\">Last ray</text><text x=\"240\" y=\"220\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Mirror 1</text><text x=\"40\" y=\"120\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Mirror 2</text><text x=\"255\" y=\"90\" fill=\"#222\" font-size=\"12\">Blue and green rays:</text><text x=\"255\" y=\"108\" fill=\"#222\" font-size=\"12\">parallel, opposite ways</text></svg>",
+       "say": "On the first mirror the angle of incidence is thirty degrees. The reflected ray falls on the second mirror at sixty degrees and is reflected at sixty degrees."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Two mirrors at a right angle",
+     "items": [
+      "The mirrors make 90° with each other. On the first, i = 30°, so r = 30°.",
+      "On the second mirror the angle of incidence = 90° − 30° = **60°**. The angle of reflection is also 60°.",
+      "The last ray is **parallel** to the first incident ray, but goes in the opposite direction."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Scattering of light (asked in papers)",
+   "goal": "Blue sky, red setting Sun",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Scattering of light (asked in papers)",
+     "items": [
+      "Molecules, dust and tiny particles in the air spread sunlight around. This is **scattering**.",
+      "Molecules of nitrogen and oxygen scatter **blue** light **the most**. So the sky looks blue.",
+      "**Red** light is scattered less. At sunset the light travels a longer way through the air. The blue is scattered away and the red reaches us.",
+      "Without an atmosphere the sky would look **black** even in the daytime."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Formulae",
+   "goal": "all formulae in one table",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulae",
+     "head": [
+      "What",
+      "Formula",
+      "Signs / unit"
+     ],
+     "rows": [
+      [
+       "Law of reflection",
+       "i = r",
+       "Both from the normal"
+      ],
+      [
+       "Angle with the mirror",
+       "90° − i",
+       "Incident ray and mirror"
+      ],
+      [
+       "Angle between the two rays",
+       "i + r = 2i",
+       "Incident and reflected"
+      ],
+      [
+       "Mirrors at a right angle",
+       "i on the second = 90° − i on the first",
+       "Two mirrors at 90°"
+      ]
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Term → Meaning",
+   "goal": "6 rows, from the book",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Term → Meaning",
+     "head": [
+      "Term",
+      "Meaning",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Incident ray",
+       "The light ray that falls on a surface",
+       "It comes towards the mirror"
+      ],
+      [
+       "Point of incidence",
+       "The point where the incident ray falls on the surface",
+       "The normal is drawn here"
+      ],
+      [
+       "Reflected ray",
+       "The ray that turns back from the surface",
+       "It goes away from the mirror"
+      ],
+      [
+       "Normal",
+       "The line at 90° to the mirror at the point of incidence",
+       "All angles are measured from it"
+      ],
+      [
+       "Angle of incidence",
+       "The angle between the incident ray and the normal",
+       "∠i"
+      ],
+      [
+       "Angle of reflection",
+       "The angle between the reflected ray and the normal",
+       "∠r; always equal to the angle of incidence"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "The names tell the meaning. \"Incident\" = falling on the surface; \"reflected\" = turned back; \"normal\" = the upright (perpendicular) line; \"point of incidence\" = where the ray falls."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "The names tell the meaning. \"Incident\" = falling on the surface; \"reflected\" = turned back; \"normal\""
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Surface / example → Type of reflection",
+   "goal": "6 rows, from the book",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Surface / example → Type of reflection",
+     "head": [
+      "Surface / example",
+      "Type of reflection",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Plane mirror",
+       "regular reflection",
+       "Smooth surface — parallel rays go back parallel"
+      ],
+      [
+       "Surface of still water",
+       "regular reflection",
+       "Flat and smooth, so the image of the Moon is clear"
+      ],
+      [
+       "Shiny steel plate",
+       "regular reflection",
+       "Smooth metal — an image is seen"
+      ],
+      [
+       "Wooden surface",
+       "irregular reflection",
+       "Rough — the rays spread out"
+      ],
+      [
+       "Rough surface of a wall",
+       "irregular reflection",
+       "The angle of incidence is different at each point"
+      ],
+      [
+       "Paper",
+       "irregular reflection",
+       "Very finely rough — no image is seen"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "Smooth = regular (rays go back parallel), rough = irregular (rays scatter). The laws are followed in both; only the surface is different."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Smooth = regular (rays go back parallel), rough = irregular (rays scatter). The laws are followed"
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Device / situation → Structure / use",
+   "goal": "6 rows, from the book",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Device / situation → Structure / use",
+     "head": [
+      "Device / situation",
+      "Structure / use",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Kaleidoscope",
+       "Three mirrors joined in a triangle",
+       "A design seen once does not easily come again"
+      ],
+      [
+       "Kaleidoscope",
+       "Designers of cloth and wallpaper use it to find new designs",
+       "A design seen once does not easily come again"
+      ],
+      [
+       "Periscope",
+       "Two parallel mirrors fixed at an angle of 45°",
+       "The view in front of the top window is seen from the bottom window"
+      ],
+      [
+       "Periscope",
+       "Seeing the view above from a submarine or a bunker",
+       "The view in front of the top window is seen from the bottom window"
+      ],
+      [
+       "Mirrors in front and at the back in a hair-cutting saloon",
+       "The hair on the back of the neck can be seen",
+       "The front mirror shows the image of the image in the back mirror"
+      ],
+      [
+       "Image of the Moon in water",
+       "Sunlight is reflected by the Moon and again by water",
+       "The Moon is not self-luminous"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "Both devices have one secret: reflected light is reflected again. Kaleidoscope = three mirrors, ever new designs; periscope = two parallel mirrors at 45°, the view above is seen below."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Both devices have one secret: reflected light is reflected again. Kaleidoscope = three mirrors, ever new"
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Correct and wrong statements",
+   "goal": "One changed word makes a statement wrong",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Statements",
+     "head": [
+      "Correct ✓",
+      "Wrong ✗ (the trap)"
+     ],
+     "rows": [
+      [
+       "The angle of incidence and the angle of reflection are equal.",
+       "The angle of reflection is double the angle of incidence."
+      ],
+      [
+       "The incident ray, the reflected ray and the normal lie in the same plane.",
+       "The incident ray, the reflected ray and the normal lie in different planes."
+      ],
+      [
+       "The incident ray and the reflected ray are on opposite sides of the normal.",
+       "The incident ray and the reflected ray are on the same side of the normal."
+      ],
+      [
+       "The laws of reflection are followed in both regular and irregular reflection.",
+       "The laws of reflection are not followed in irregular reflection."
+      ],
+      [
+       "In regular reflection the reflected rays are parallel to one another.",
+       "In regular reflection the reflected rays are scattered."
+      ],
+      [
+       "The Moon is not self-luminous; it reflects the light of the Sun.",
+       "The Moon is self-luminous."
+      ],
+      [
+       "The kaleidoscope and the periscope work on the reflection of reflected light.",
+       "The kaleidoscope and the periscope work on the refraction of light."
+      ],
+      [
+       "If the angle between the incident ray and the reflected ray is 90°, the angle of incidence is 45°.",
+       "If the angle between the incident ray and the reflected ray is 90°, the angle of incidence is 90°."
+      ],
+      [
+       "If the angle between the mirror and the incident ray is 35°, the angle of reflection is 55°.",
+       "If the angle between the mirror and the incident ray is 35°, the angle of reflection is 35°."
+      ],
+      [
+       "For an angle of incidence of 40°, the reflected ray makes an angle of 50° with the mirror.",
+       "For an angle of incidence of 40°, the reflected ray makes an angle of 40° with the mirror."
+      ],
+      [
+       "A light ray falling perpendicular to a mirror goes back along the same path.",
+       "A light ray falling perpendicular to a mirror goes parallel to the mirror."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "In every statement look closely at who, what and when."
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Correct order",
+   "goal": "What comes first, what comes next",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Order",
+     "items": [
+      "**Verifying the laws of reflection:** Draw mirror line and normal → Draw 30° incident ray, fix two pins → Fix two pins in line with the images → Draw the reflected ray → Measure and compare the angles"
+     ]
+    }
+   ],
+   "say": [
+    "Verifying the laws of reflection: Draw mirror line and normal, Draw 30° incident ray, fix two"
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "Assertion and reason",
+   "goal": "Is the reason right, and is it the real reason?",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Examples",
+     "head": [
+      "Assertion (A)",
+      "Reason (R)",
+      "Verdict"
+     ],
+     "rows": [
+      [
+       "We cannot see our image in the light falling on wood.",
+       "Rays reflected from a rough surface are scattered.",
+       "Both correct, R explains A. Irregular reflection — the rays do not come together to form an image"
+      ],
+      [
+       "Objects above the sea can be seen from a submarine.",
+       "Two parallel mirrors at 45° in a periscope reflect the light twice.",
+       "Both correct, R explains A. Light from above comes down"
+      ],
+      [
+       "In irregular reflection the reflected rays are scattered.",
+       "The laws of reflection are not followed in irregular reflection.",
+       "A correct, R wrong. The laws are followed; the rays scatter because the slope of the surface is different at each point"
+      ],
+      [
+       "The image of the Moon is seen in water.",
+       "The Moon gives out its own light.",
+       "A correct, R wrong. The Moon is not self-luminous; sunlight is reflected twice"
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "First see whether the assertion is right, then the reason, and last whether that reason explains it."
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "Types of questions and how to solve them",
+   "goal": "Know the type, then use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Type",
+      "How to know it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Find the angle",
+       "With the mirror or with the normal?",
+       "If with the mirror, subtract from 90"
+      ],
+      [
+       "The mirror is turned",
+       "Ray fixed, mirror turns",
+       "Find the new angle with the mirror, then i, then 2i"
+      ],
+      [
+       "Irregular reflection",
+       "False statement",
+       "\"The laws are not followed\" is always wrong"
+      ],
+      [
+       "Devices",
+       "Number of mirrors and angle",
+       "Kaleidoscope 3, 60°; periscope 2, 45°"
+      ],
+      [
+       "Terms",
+       "Letters in a figure",
+       "Perpendicular = normal"
+      ],
+      [
+       "Scattering",
+       "Which colour the most?",
+       "Blue"
+      ]
+     ]
+    }
+   ],
+   "n": 20
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "Follow every step",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "The reflected ray makes 60° with the normal. What angle does the incident ray make with the normal?",
+       "i = r → **60°**."
+      ],
+      [
+       "The angle between the incident and reflected rays is 90°. Find i and r.",
+       "2i = 90° → **i = r = 45°**."
+      ],
+      [
+       "The angle between the mirror and the incident ray is 35°. Angle of reflection?",
+       "i = 90 − 35 = 55° → **r = 55°**."
+      ],
+      [
+       "The angle of incidence is 40°. What angle does the reflected ray make with the mirror?",
+       "90 − 40 → **50°**."
+      ],
+      [
+       "The angle between the mirror and the reflected ray is 23°. Angle of incidence?",
+       "r = 90 − 23 = 67° → **i = 67°**."
+      ],
+      [
+       "The incident ray makes 40° with the mirror. Angle between the incident and reflected rays?",
+       "i = 50°. 2 × 50 → **100°**."
+      ],
+      [
+       "A ray falls at 30° to a mirror. The ray is kept fixed and the mirror is turned 15°, so the angle with the mirror becomes 45°. Angle between the two rays now?",
+       "i = 90 − 45 = 45°. 2 × 45 → **90°**."
+      ],
+      [
+       "In a periscope, what is the angle of incidence on the first mirror, and through how many degrees does light turn?",
+       "The mirror is at 45°. i = 45°, r = 45° → **it turns through 90°**."
+      ],
+      [
+       "A ray falls perpendicular to a mirror. What is the angle of reflection?",
+       "Perpendicular means along the normal. i = 0° → **r = 0°**, not 90°."
+      ],
+      [
+       "Sunlight falls on a wall, but we do not see our face in the wall. Why?",
+       "The wall is rough → **irregular reflection**. The rays scatter and no image is formed."
+      ]
+     ]
+    }
+   ],
+   "n": 21
+  },
+  {
+   "t": "step",
+   "title": "Try it yourself",
+   "goal": "Cover the answer and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "13 questions, answer in brackets",
+     "items": [
+      "Which line is perpendicular to the mirror at the point of incidence? [Normal]",
+      "Which reflection takes place from wood? [Irregular]",
+      "The angle between the mirror and the reflected ray is 40°. i? [50°]",
+      "i = 25°. Angle between the two rays? [50°]",
+      "The angle between the two rays is 120°. r? [60°]",
+      "i = 70°. Angle with the mirror? [20°]",
+      "How many mirrors are there in a kaleidoscope? [Three]",
+      "At what angle are the mirrors in a periscope? [45°]",
+      "How are the two mirrors of a periscope to each other? [Parallel]",
+      "How many reflections give the image of the Moon in water? [Two]",
+      "Are the laws followed in irregular reflection? [Yes]",
+      "Which colour is scattered the most? [Blue]",
+      "What colour would the sky be without an atmosphere? [Black]"
+     ]
+    }
+   ],
+   "n": 22
+  },
+  {
+   "t": "step",
+   "title": "Revision: the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is ready",
+     "items": [
+      "i = r. Both angles are from the normal.",
+      "Both rays and the normal are in one plane; the rays are on opposite sides.",
+      "Angle with the mirror = 90° − i. Angle between the two rays = 2i.",
+      "Regular: smooth surface, parallel rays, clear image.",
+      "Irregular: rough surface, scattered rays; the laws are still followed.",
+      "Kaleidoscope: 3 mirrors in a triangle. Periscope: 2 parallel mirrors, 45°.",
+      "Blue light is scattered the most."
+     ]
+    }
+   ],
+   "n": 23
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Angle with the mirror given",
+       "Subtract from 90 at once. Then go on."
+      ],
+      [
+       "Mirror turned by x°",
+       "If the incident ray is fixed, the reflected ray turns by **2x°**."
+      ],
+      [
+       "Count the mirrors",
+       "Kaleidoscope = 3 mirrors. Periscope = 2 mirrors."
+      ],
+      [
+       "Perpendicular ray",
+       "i = 0°, back along the same path."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 24
+  },
+  {
+   "t": "trap",
+   "title": "Common mistakes",
+   "items": [
+    "If the question gives the \"angle with the mirror\", do not take it as the angle of incidence.",
+    "The mirrors in a kaleidoscope are not joined at 45°. The angle of 45° belongs to the periscope.",
+    "For a perpendicular ray the angle of incidence is 0°, not 90°.",
+    "Reflection and scattering are different. The blue colour of the sky is due to scattering.",
+    "The angle of incidence is between the incident ray and the normal — not between the incident ray and the mirror.",
+    "Thinking that the laws of reflection are broken in irregular reflection — no; at every point the angle of incidence = the angle of reflection.",
+    "The mirrors in a periscope are not at 90°; they are at an angle of 45° and parallel to each other.",
+    "The angle between the mirror and the ray is not the angle of incidence. If 35° is given, the angle of incidence is 90 − 35 = 55°."
+   ]
+  }
+ ]
+}

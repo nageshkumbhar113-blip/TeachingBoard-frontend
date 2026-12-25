@@ -28,7 +28,7 @@
     const keep = lang === 'en' ? Object.fromEntries(Object.entries((d.mr || {}).notes || {}).filter(([, v]) => v.keepMr).map(([k, v]) => [k, { ...v, lang: 'mr' }])) : {};
     const l = d[lang === 'en' ? 'en' : 'mr']; if (!l && !Object.keys(keep).length) return null;
     // 8वी NMMS: the papers' own questions from nmmsData.js, with our own drawn figures ([…, steps 6, fig 7, sfig 8])
-    const n8 = exam === 'nmms8' && root.SCH_N8_DATA ? (root.SCH_N8_DATA.pyq || []).map(p => [p[0], p[1], p[2], p[3], p[4], null, p[5], (p[6] || {}).fig, (p[6] || {}).sfig]) : null;
+    const n8 = exam === 'nmms8' && root.SCH_N8_DATA ? (lang === 'en' ? S.N8?.PYQ_EN?.() || [] : root.SCH_N8_DATA.pyq || []).map(p => [p[0], p[1], p[2], p[3], p[4], null, p[5], (p[6] || {}).fig, (p[6] || {}).sfig]) : null;
     return { NOTES: { ...keep, ...((l || {}).notes || {}) }, IDS: d.ids || {}, REL: [], PYQ: n8 || d.pyq || [], CAT: {}, past: lang === 'en' ? (n8 ? 'Past NMMS questions' : 'Past exam questions') : (n8 ? 'जुने प्रश्न (मूळ NMMS)' : 'जुने प्रश्न (मूळ परीक्षा)') };
   }
   const mrOf = s => String(s).split('|')[0], enOf = s => { const p = String(s).split('|'); return p[1] === undefined ? p[0] : p[1]; };

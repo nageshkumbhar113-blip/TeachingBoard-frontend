@@ -1,0 +1,37 @@
+{
+ "kind": "g2_avgRep",
+ "items": [
+  {
+   "title": "Average: a wrong entry",
+   "goal": "Correct total = old total − mistake",
+   "demo": {
+    "title": "The correct average",
+    "q": "The average of 10 numbers was found to be 40. But the number 25 was read as 52. What is the correct average?",
+    "opts": {
+     "A": "37.3",
+     "B": "42.7",
+     "C": "40",
+     "D": "39.3"
+    },
+    "steps": [
+     {
+      "h": "Step 1: the old total",
+      "board": [
+       "10 × 40 = 400"
+      ]
+     },
+     {
+      "h": "Step 2: the correction",
+      "board": [
+       "Extra taken: 52 − 25 = 27",
+       "400 − 27 = 373",
+       "373 ÷ 10 = 37.3"
+      ],
+      "again": "27 extra was added by mistake, so take 27 out of the total. The average falls by 2.7."
+     }
+    ],
+    "answer": "So the correct answer is A, 37.3."
+   }
+  }
+ ]
+}

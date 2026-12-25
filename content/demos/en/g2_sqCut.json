@@ -1,0 +1,37 @@
+{
+ "kind": "g2_sqCut",
+ "items": [
+  {
+   "title": "Area when the side is reduced",
+   "goal": "New area = (new side)²",
+   "demo": {
+    "title": "Decrease in area",
+    "q": "If the side of a square is reduced by 20%, by what per cent does its area decrease?",
+    "opts": {
+     "A": "20%",
+     "B": "40%",
+     "C": "36%",
+     "D": "44%"
+    },
+    "steps": [
+     {
+      "h": "Step 1: take the side as 10",
+      "board": [
+       "Before: 10 × 10 = 100",
+       "After: 8 × 8 = 64"
+      ]
+     },
+     {
+      "h": "Step 2: the decrease",
+      "board": [
+       "100 − 64 = 36%"
+      ],
+      "again": "The side is reduced in both directions, so the decrease works twice: 0.8 × 0.8 = 0.64."
+     }
+    ],
+    "answer": "So the correct answer is C, 36%.",
+    "trap": "Do not simply double it: 20 × 2 = 40% is wrong."
+   }
+  }
+ ]
+}

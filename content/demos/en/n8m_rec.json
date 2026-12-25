@@ -1,0 +1,36 @@
+{
+ "kind": "n8m_rec",
+ "items": [
+  {
+   "title": "Recurring decimal → p/q",
+   "goal": "If two digits recur, the denominator is 99",
+   "demo": {
+    "title": "Form of a fraction",
+    "q": "0.363636 recurring (36 again and again) = ?",
+    "opts": {
+     "A": "36/100",
+     "B": "4/11",
+     "C": "9/11",
+     "D": "3/11"
+    },
+    "steps": [
+     {
+      "h": "Step 1: the trick",
+      "board": [
+       "Recurring group 36 (two digits) → 36 ÷ 99"
+      ],
+      "again": "One digit recurs: denominator 9. Two digits recur: denominator 99."
+     },
+     {
+      "h": "Step 2: simplest form",
+      "board": [
+       "36 ÷ 99 = 4 ÷ 11 (divided by 9)"
+      ]
+     }
+    ],
+    "answer": "So the correct answer is B, 4/11.",
+    "trap": "36/100 is only 0.36; the digits that go on recurring are left out."
+   }
+  }
+ ]
+}

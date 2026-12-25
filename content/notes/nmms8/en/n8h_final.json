@@ -1,0 +1,960 @@
+{
+ "id": "n8h_final",
+ "lesson": "स्वातंत्र्यलढ्याचे अंतिम पर्व",
+ "full": 1,
+ "title": "Last Phase of Struggle for Independence",
+ "sub": "Act of 1935, Cripps Plan, Quit India, underground movement, Parallel Government, Azad Hind Sena, Navy revolt",
+ "read_min": 50,
+ "paper_q": "About 1 questions",
+ "src": "Balbharati Std 7-8 (own words); past NMMS papers 2020-2026",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 2,
+     "topic": "Event → Time",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_h_final_what",
+      "n8f_h_final_who",
+      "n8f_h_final_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Person → Role",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_h_final_what",
+      "n8f_h_final_who",
+      "n8f_h_final_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Correct / wrong statement",
+     "form": "Statements",
+     "keys": [
+      "n8f_h_final_ok",
+      "n8f_h_final_bad",
+      "n8f_h_final_two",
+      "n8f_h_final_all"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Correct order",
+     "form": "Put in order",
+     "keys": [
+      "n8f_h_final_order"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Mixed questions of this topic",
+     "form": "Extra practice",
+     "keys": [
+      "tc_hi_mod_who",
+      "tc_hi_mod_what",
+      "tc_hi_mod_match",
+      "tc_hi_mod_stmt",
+      "tc_hi_mod_order",
+      "tc_hi_mod_ok",
+      "tc_hi_mod_bad",
+      "tc_hi_mod_tf",
+      "tc_hi_mod_two"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "How the paper asks it",
+   "goal": "9 past questions, 2020-21, 2021-22, 2022-23, 2023-24, 2024-25, 2025-26",
+   "min": 2,
+   "blocks": [],
+   "say": [
+    "Past NMMS papers have asked 9 questions on this lesson. All of them are given at the end with solutions."
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Last Phase of Struggle for Independence",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Act of 1935 and provincial cabinets"
+      },
+      {
+       "h": "Second World War and Individual Satyagraha"
+      },
+      {
+       "h": "Cripps Plan"
+      },
+      {
+       "h": "Quit India resolution and people's movement"
+      },
+      {
+       "h": "Underground movement and Parallel Government"
+      },
+      {
+       "h": "Netaji and the Azad Hind Sena"
+      },
+      {
+       "h": "Revolts in the Navy and Air Force"
+      }
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Definitions",
+     "items": [
+      "**Federation:** a state formed by the centre and its member states together.",
+      "**Autonomy:** freedom to run one's own administration.",
+      "**Mixed cabinet:** a cabinet formed by more than one party.",
+      "**Basic education:** education given through hand work.",
+      "**Individual Satyagraha:** civil disobedience done by one person at a time.",
+      "**Underground movement:** a movement run secretly, hiding from the police.",
+      "**Parallel Government:** a government set up by the people after driving out British officers.",
+      "**Prisoner of war:** a soldier who falls into the hands of the enemy in a war.",
+      "**House arrest:** keeping a person under guard in his own house."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Act of 1935",
+   "goal": "The federation stayed on paper",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Act of 1935",
+     "items": [
+      "Provision: a **federation** of the British governed provinces and the princely states.",
+      "The working of the provinces was to be handed over to Indian representatives.",
+      "The princely states would lose their **autonomy** in the federation. So they refused.",
+      "Therefore the plan of a federation was **not brought into practice**."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Provincial cabinets, 1937",
+   "goal": "8 out of 11",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Provincial cabinets, 1937",
+     "items": [
+      "The Congress was not satisfied with the Act. Still it took part in the elections.",
+      "Elections in **11 provinces**. The Congress got a majority in **8 provinces**. The other **3 provinces** had mixed cabinets.",
+      "**Work done:** release of political prisoners, basic education, steps for the Dalits, prohibition of liquor, debt relief act for farmers."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Second World War and resignations",
+   "goal": "Testing the claim of democracy",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Second World War and resignations",
+     "items": [
+      "**1939:** Viceroy **Lord Linlithgow** declared, without asking Indians, that India had joined the war.",
+      "The claim of England: we are fighting for democracy.",
+      "The demand of the Congress: then give India freedom at once. England refused.",
+      "**November 1939:** the provincial cabinets resigned."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Individual Satyagraha",
+   "goal": "One satyagrahi at a time",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Individual Satyagraha",
+     "items": [
+      "Aim: **anti-war propaganda**.",
+      "Single persons broke the law, in place of a collective movement.",
+      "First satyagrahi: **Acharya Vinoba Bhave**.",
+      "After him about **25,000** satyagrahis accepted imprisonment."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Cripps Plan, March 1942",
+   "goal": "Japan at the door",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 122\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><text x=\"215\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Cripps Plan: both rejected it</text><rect x=\"6\" y=\"32\" width=\"205\" height=\"28\" rx=\"7\" fill=\"#d5f5e3\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"108.5\" y=\"50\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Congress</text><rect x=\"6\" y=\"62\" width=\"205\" height=\"52\" rx=\"7\" fill=\"#fff\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"108.5\" y=\"80\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Complete independence</text><text x=\"108.5\" y=\"98\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">not clearly mentioned</text><rect x=\"219\" y=\"32\" width=\"205\" height=\"28\" rx=\"7\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"321.5\" y=\"50\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Muslim League</text><rect x=\"219\" y=\"62\" width=\"205\" height=\"52\" rx=\"7\" fill=\"#fff\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"321.5\" y=\"80\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Pakistan</text><text x=\"321.5\" y=\"98\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">not included</text></svg>",
+       "say": "The Congress wanted a mention of complete independence. The Muslim League wanted Pakistan. So both rejected the plan."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Cripps Plan, March 1942",
+     "items": [
+      "The Japanese army came near the **eastern borders** of India. England needed the co-operation of the Indians.",
+      "Prime Minister **Winston Churchill** sent **Stafford Cripps**.",
+      "After the Cripps Plan the Congress decided to start an **intense movement**."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Quit India resolution",
+   "goal": "Do or Die",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 326\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><text x=\"215\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">1935 to 1946: the last phase</text><line x1=\"124\" y1=\"46\" x2=\"124\" y2=\"302\" stroke=\"#999\" stroke-width=\"3\"/><circle cx=\"124\" cy=\"46\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"124\" cy=\"78\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"124\" cy=\"110\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"124\" cy=\"142\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"124\" cy=\"174\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"124\" cy=\"206\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"124\" cy=\"238\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"124\" cy=\"270\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"124\" cy=\"302\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><rect x=\"8\" y=\"34\" width=\"96\" height=\"24\" rx=\"7\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"56\" y=\"50\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1935</text><text x=\"142\" y=\"50\" fill=\"#222\" font-size=\"13\">Act that planned a federation</text><rect x=\"8\" y=\"66\" width=\"96\" height=\"24\" rx=\"7\" fill=\"#fdebd0\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"56\" y=\"82\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1937</text><text x=\"142\" y=\"82\" fill=\"#222\" font-size=\"13\">Elections in 11 provinces</text><rect x=\"8\" y=\"98\" width=\"96\" height=\"24\" rx=\"7\" fill=\"#d5f5e3\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"56\" y=\"114\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1939</text><text x=\"142\" y=\"114\" fill=\"#222\" font-size=\"13\">World War II; cabinets resign</text><rect x=\"8\" y=\"130\" width=\"96\" height=\"24\" rx=\"7\" fill=\"#f4ecf7\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"56\" y=\"146\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">March 1942</text><text x=\"142\" y=\"146\" fill=\"#222\" font-size=\"13\">Cripps Plan</text><rect x=\"8\" y=\"162\" width=\"96\" height=\"24\" rx=\"7\" fill=\"#fadbd8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"56\" y=\"178\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">July 1942</text><text x=\"142\" y=\"178\" fill=\"#222\" font-size=\"13\">14th: Wardha resolution</text><rect x=\"8\" y=\"194\" width=\"96\" height=\"24\" rx=\"7\" fill=\"#fcf3cf\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"56\" y=\"210\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Aug. 1942</text><text x=\"142\" y=\"210\" fill=\"#222\" font-size=\"13\">7: session, 8: resolution passed</text><rect x=\"8\" y=\"226\" width=\"96\" height=\"24\" rx=\"7\" fill=\"#d1f2eb\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"56\" y=\"242\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1943</text><text x=\"142\" y=\"242\" fill=\"#222\" font-size=\"13\">Azad Hind Government, Singapore</text><rect x=\"8\" y=\"258\" width=\"96\" height=\"24\" rx=\"7\" fill=\"#eaecee\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"56\" y=\"274\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1945</text><text x=\"142\" y=\"274\" fill=\"#222\" font-size=\"13\">18 August: death of Netaji</text><rect x=\"8\" y=\"290\" width=\"96\" height=\"24\" rx=\"7\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"56\" y=\"306\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1946</text><text x=\"142\" y=\"306\" fill=\"#222\" font-size=\"13\">18 February: revolt on \"Talwar\"</text></svg>",
+       "say": "The resolution at Wardha was on the fourteenth of July. The Mumbai session began on the seventh of August. The Quit India resolution was passed on the eighth of August."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Quit India resolution",
+     "items": [
+      "**14 July 1942:** resolution of the Working Committee at Wardha.",
+      "**7 August:** session at **Gowalia Tank**, Mumbai. Today it is **Kranti Maidan**.",
+      "President: **Maulana Abul Kalam Azad**.",
+      "**8 August:** the resolution put forth by **Pandit Jawaharlal Nehru** was passed with a great majority.",
+      "The message of Gandhiji: consider yourself free from today. **\"Do or Die.\"**"
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "People's movement",
+   "goal": "Leaders in jail, people on the road",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "People's movement",
+     "items": [
+      "As the news of the arrest of leaders spread, processions came out. There were lathi charges and firing.",
+      "People attacked jails, police stations and railway stations. These were symbols of suppression.",
+      "Struggles in Maharashtra: **Chimur, Ashti, Yavali, Mahad, Gargoti**.",
+      "**Nandurbar:** students led by **Shirishkumar** took out a procession with the tri colour flag.",
+      "Shirishkumar, Laldas, Dhansukhlal, Shashidhar and Ghanashyam became martyrs in the firing."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Underground movement",
+   "goal": "Young socialist leaders",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Underground movement",
+     "items": [
+      "At the end of 1942 the leadership went to **young socialist** activists.",
+      "Leaders: Jayprakash Narayan, Dr. Ram Manohar Lohia, Achyutrao Patwardhan, **Aruna Asaf Ali**, Yusuf Meher Ali.",
+      "Also S. M. Joshi, N. G. Gore, Yashwantrao Chavan and Vasantdada Patil.",
+      "Ways: breaking railway routes, telephone lines and bridges to disrupt the government machinery."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Groups and persons",
+     "head": [
+      "Person",
+      "Work / group"
+     ],
+     "rows": [
+      [
+       "Bhai Kotwal, Karjat",
+       "Azad Dasta"
+      ],
+      [
+       "General Awari, Nagpur",
+       "Lal Sena"
+      ],
+      [
+       "Vitthal Zaveri, Usha Mehta, Mumbai",
+       "Azad Radio"
+      ],
+      [
+       "Hemu Kalani, Sindh",
+       "tried to stop an army train; hanged"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "Azad Radio gave songs, speeches and news of the movement. Such centres also ran at Kolkata, Delhi and Pune for some time."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Parallel Government",
+   "goal": "The people's own government",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 348\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><clipPath id=\"cp\"><rect x=\"4\" y=\"26\" width=\"422\" height=\"298\"/></clipPath></defs><text x=\"215\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Where were the Parallel Governments?</text><g clip-path=\"url(#cp)\"><path d=\"M-39.6 120.6 L-26.3 128.7 L-9.2 144.8 L11.7 142.8 L7.9 150.8 L-13 154.9 L6 179 L25 187.1 L44 179 L49.7 162.9 L53.5 154.9 L57.3 171 L57.3 191.1 L59.2 221.3 L63 251.5 L72.5 281.8 L83.9 305.9 L95.3 336.1 L106.7 366.3 L192.2 366.3 L201.7 338.1 L197.9 312 L197.9 289.8 L215 285.8 L239.7 269.7 L260.6 245.5 L291 213.3 L319.5 199.2 L329 173 L348 167 L367 167 L395.5 156.9 L420.2 152.9\" fill=\"none\" stroke=\"#5dade2\" stroke-width=\"3\"/></g><g stroke=\"#fff\" stroke-width=\"3\" style=\"paint-order:stroke\"><text x=\"275.8\" y=\"103.4\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Ballia</text><text x=\"247.8\" y=\"82.3\" text-anchor=\"end\" fill=\"#222\" font-size=\"12\">Azamgarh</text><text x=\"338.5\" y=\"75.4\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Purnia</text><text x=\"329\" y=\"115.5\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Bhagalpur</text><text x=\"325.7\" y=\"156.9\" text-anchor=\"end\" fill=\"#222\" font-size=\"12\">Midnapore</text><text x=\"98.6\" y=\"263.6\" fill=\"#222\" font-size=\"12\">Satara: Kundal</text></g><circle cx=\"275.8\" cy=\"84.4\" r=\"5\" fill=\"#c0392b\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"256.8\" cy=\"78.3\" r=\"5\" fill=\"#c0392b\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"338.5\" cy=\"84.4\" r=\"5\" fill=\"#c0392b\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"329\" cy=\"96.5\" r=\"5\" fill=\"#c0392b\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"334.7\" cy=\"152.9\" r=\"5\" fill=\"#c0392b\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"89.6\" cy=\"259.6\" r=\"5\" fill=\"#1e7d32\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"215\" y=\"340\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">UP: Ballia, Azamgarh; Bihar: Bhagalpur, Purnia; Bengal: Midnapore</text></svg>",
+       "say": "There were Parallel Governments at Ballia and Azamgarh in Uttar Pradesh, and at Bhagalpur and Purnia in Bihar. They were also at Midnapore in Bengal and Satara in Maharashtra."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Parallel Government",
+     "items": [
+      "Satara: **Krantisinh Nana Patil**, 1942. The **Toofan Sena** of **Krantiagrani G. D. (Bapu) Lad** was at Kundal.",
+      "**Administration:** collecting taxes, keeping order, punishing criminals. People accepted the verdict of the **People's Court**.",
+      "**Constructive work:** opposition to money lenders, prohibition of liquor, literacy, removal of caste distinctions."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Importance of the Quit India Movement",
+   "goal": "August Kranti",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Importance of the Quit India Movement",
+     "items": [
+      "The movement became **nationwide**. Lakhs of people made sacrifices.",
+      "There were so many agitators that the **prisons were not enough**.",
+      "The songs of **Sane Guruji** and **Rashtrasant Tukdoji Maharaj** increased the enthusiasm.",
+      "This movement is called **August Kranti**."
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Netaji Subhash Chandra Bose",
+   "goal": "The enemy's enemy is a friend",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 274\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><text x=\"215\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Journey of Netaji</text><rect x=\"55\" y=\"32\" width=\"320\" height=\"30\" rx=\"7\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"51\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Escaped from house arrest in disguise</text><line x1=\"215\" y1=\"63\" x2=\"215.0\" y2=\"75.0\" stroke=\"#444\" stroke-width=\"2.5\"/><polygon points=\"215,82 211.1,73.9 218.9,73.9\" fill=\"#444\"/><rect x=\"55\" y=\"83\" width=\"320\" height=\"30\" rx=\"7\" fill=\"#fdebd0\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"102\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">April 1941: Germany, Free India Centre</text><line x1=\"215\" y1=\"114\" x2=\"215.0\" y2=\"126.0\" stroke=\"#444\" stroke-width=\"2.5\"/><polygon points=\"215,133 211.1,124.9 218.9,124.9\" fill=\"#444\"/><rect x=\"55\" y=\"134\" width=\"320\" height=\"30\" rx=\"7\" fill=\"#d5f5e3\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"153\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Appeal from Berlin Radio</text><line x1=\"215\" y1=\"165\" x2=\"215.0\" y2=\"177.0\" stroke=\"#444\" stroke-width=\"2.5\"/><polygon points=\"215,184 211.1,175.9 218.9,175.9\" fill=\"#444\"/><rect x=\"55\" y=\"185\" width=\"320\" height=\"30\" rx=\"7\" fill=\"#f4ecf7\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"204\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Rash Behari Bose invites him to Japan</text><line x1=\"215\" y1=\"216\" x2=\"215.0\" y2=\"228.0\" stroke=\"#444\" stroke-width=\"2.5\"/><polygon points=\"215,235 211.1,226.9 218.9,226.9\" fill=\"#444\"/><rect x=\"55\" y=\"236\" width=\"320\" height=\"30\" rx=\"7\" fill=\"#fadbd8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"255\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Oct. 1943: Singapore, Azad Hind Government</text></svg>",
+       "say": "Netaji escaped in disguise. He went to Germany. Then he went through Japan to Singapore and established the Azad Hind Government."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Netaji Subhash Chandra Bose",
+     "items": [
+      "He was President of the Congress **twice**.",
+      "His opinion: England is busy in the war, so take help from the enemies of England.",
+      "Senior leaders did not agree. He resigned.",
+      "New party: **Forward Bloc**.",
+      "He fasted in prison and was then kept under house arrest. He escaped from there."
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Azad Hind Sena",
+   "goal": "From start to end",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Azad Hind Sena",
+     "items": [
+      "**Rash Behari Bose** was in Japan since 1915. His organisation: **Indian Independence League**.",
+      "With the help of **Captain Mohan Singh** he formed a battalion of Indian prisoners of war. Its name: **Azad Hind Sena** (Indian National Army).",
+      "Later Netaji led it. His associates: Shah Nawaz Khan, Jagannath Bhosale, Gurubuksh Singh Dhillon, Prem Kumar Sehgal.",
+      "**Captain Laxmi Swaminathan:** head of the **Rani of Jhansi** women's regiment.",
+      "Appeal: **\"You give me blood and I will give you independence.\"**",
+      "**November 1943:** Andaman = **Shahid**, Nicobar = **Swarajya**.",
+      "**1944:** it captured Arakan in Myanmar. Japan stopped its help, so the **Imphal** campaign remained incomplete.",
+      "Japan surrendered. Netaji died in a plane accident on **18 August 1945**."
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Trial of the Azad Hind Sena",
+   "goal": "A victory even after defeat",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Trial of the Azad Hind Sena",
+     "items": [
+      "The officers were charged with treason.",
+      "Lawyers for the defence: **Pandit Jawaharlal Nehru, Bhulabhai Desai, Tej Bahadur Sapru**.",
+      "The military court gave them life imprisonment. There was severe unrest among the people.",
+      "At last the government had to **cancel** the punishments."
+     ]
+    }
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Revolts in the Navy and Air Force",
+   "goal": "The pillars of power shook",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Revolts in the Navy and Air Force",
+     "items": [
+      "**18 February 1946:** naval soldiers unfurled the tri colour flag on the warship **\"Talwar\"** in Mumbai.",
+      "The government opened fire. The soldiers fired back. Workers and common people supported them.",
+      "They laid down their arms with the mediation of **Sardar Vallabhbhai Patel**.",
+      "The Air Force went on strike at Delhi, Lahore, Karachi, Ambala and Meerut.",
+      "The Army, Navy and Air Force were the backbone of British power. Now they too were opposing it.",
+      "The British understood that their power would not last."
+     ]
+    }
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Later plans: for the paper",
+   "goal": "Wavell Plan and Cabinet Mission",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Later plans: for the paper",
+     "items": [
+      "**Wavell Plan, 1945:** equal numbers of Hindu and Muslim members in the Viceroy's Executive Council.",
+      "**Barrister Jinnah** insisted that only the League should suggest the names of Muslim representatives.",
+      "**Cabinet Mission, 1946:** Pethick Lawrence, Stafford Cripps, A. V. Alexander. Wavell and Mountbatten were not in it."
+     ]
+    }
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "Event → Time",
+   "goal": "7 rows, from the book",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Event → Time",
+     "head": [
+      "Event",
+      "Time",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Congress cabinets in eight out of eleven provinces",
+       "1937",
+       "Elections were held according to the Act of 1935"
+      ],
+      [
+       "Resignation of the provincial cabinets",
+       "November 1939",
+       "A protest because India was dragged into the war"
+      ],
+      [
+       "Subhash Chandra Bose reached Germany",
+       "April 1941",
+       "Free India Centre; Berlin Radio"
+      ],
+      [
+       "Cripps Plan",
+       "March 1942",
+       "It did not mention complete independence, so it was rejected"
+      ],
+      [
+       "Resolution of the Working Committee at Wardha",
+       "14 July 1942",
+       "End the British rule immediately"
+      ],
+      [
+       "\"Quit India\" resolution passed",
+       "8 August 1942",
+       "Gowalia Tank, Mumbai"
+      ],
+      [
+       "Azad Hind Government at Singapore",
+       "October 1943",
+       "Netaji Subhash Chandra Bose"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "Chain of the Azad Hind Sena: Rash Behari Bose (Indian Independence League, Japan) and Captain Mohan Singh (prisoners of war) began it. Then Netaji led it. The Azad Hind Government was formed at Singapore in October 1943."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Chain of the Azad Hind Sena: Rash Behari Bose (Indian Independence League, Japan) and Captain Mohan"
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "Person → Role",
+   "goal": "10 rows, from the book",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Person → Role",
+     "head": [
+      "Person",
+      "Role",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Acharya Vinoba Bhave",
+       "first satyagrahi of Individual Satyagraha",
+       "About 25,000 people took part"
+      ],
+      [
+       "Stafford Cripps",
+       "put up a plan for India in March 1942",
+       "He was sent by Churchill"
+      ],
+      [
+       "Maulana Abul Kalam Azad",
+       "President of the Mumbai session of 1942",
+       "Quit India"
+      ],
+      [
+       "Shirishkumar",
+       "carried the tri colour flag in a procession at Nandurbar; martyr in police firing",
+       "A school student"
+      ],
+      [
+       "Usha Mehta",
+       "secret \"Azad Radio\" in Mumbai",
+       "Along with Vitthal Zaveri"
+      ],
+      [
+       "Krantisinh Nana Patil",
+       "Parallel Government in Satara district in 1942",
+       "People's Courts"
+      ],
+      [
+       "Hemu Kalani",
+       "tried to destroy the railway carrying British troops in Sindh; hanged",
+       "A young revolutionary"
+      ],
+      [
+       "Bhai Kotwal",
+       "\"Azad Dasta\" at Karjat (Raigad)",
+       "An underground group"
+      ],
+      [
+       "Rash Behari Bose",
+       "Indian Independence League in Japan; first battalion of the Azad Hind Sena",
+       "He was in Japan since 1915"
+      ],
+      [
+       "Netaji Subhash Chandra Bose",
+       "Forward Bloc; leadership of the Azad Hind Sena",
+       "He was President of the Congress twice"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "Places of the Parallel Government: Midnapore in Bengal; Ballia and Azamgarh in Uttar Pradesh; Bhagalpur and Purnia in Bihar; Satara in Maharashtra. At Satara: Krantisinh Nana Patil, and the Toofan Sena of G. D. Bapu Lad."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Places of the Parallel Government: Midnapore in Bengal; Ballia and Azamgarh in Uttar Pradesh; Bhagalpur and"
+   ],
+   "n": 20
+  },
+  {
+   "t": "step",
+   "title": "Correct and wrong statements",
+   "goal": "One changed word makes a statement wrong",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Statements",
+     "head": [
+      "Correct ✓",
+      "Wrong ✗ (the trap)"
+     ],
+     "rows": [
+      [
+       "The plan of a federation in the Act of 1935 was not brought into practice because the princely states refused.",
+       "The federation in the Act of 1935 was set up at once."
+      ],
+      [
+       "The Muslim League also rejected the Cripps Plan because it did not mention Pakistan.",
+       "The Muslim League accepted the Cripps Plan."
+      ],
+      [
+       "The movement of 1942 is also called \"August Kranti\".",
+       "The movement of 1942 is called \"March Kranti\"."
+      ],
+      [
+       "After the main leaders were arrested, young socialist activists took up the leadership of the movement.",
+       "The movement stopped at once after the arrest of the leaders."
+      ],
+      [
+       "In Maharashtra there were struggles at Chimur, Ashti, Yavali, Mahad and Gargoti.",
+       "The movement of 1942 did not take place in Maharashtra at all."
+      ],
+      [
+       "The songs of Sane Guruji and Tukdoji Maharaj increased the enthusiasm of the agitators.",
+       "Tukdoji Maharaj opposed the movement."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "In every statement look closely at who, what and when."
+   ],
+   "n": 21
+  },
+  {
+   "t": "step",
+   "title": "Correct order",
+   "goal": "What comes first, what comes next",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Order",
+     "items": [
+      "**Order of the last phase:** Provincial elections of 1937 → Resignation of the cabinets → Cripps Plan → Quit India resolution → Azad Hind Government"
+     ]
+    }
+   ],
+   "say": [
+    "Order of the last phase: Provincial elections of 1937, Resignation of the cabinets, Cripps Plan, Quit"
+   ],
+   "n": 22
+  },
+  {
+   "t": "step",
+   "title": "Assertion and reason",
+   "goal": "Is the reason right, and is it the real reason?",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Examples",
+     "head": [
+      "Assertion (A)",
+      "Reason (R)",
+      "Verdict"
+     ],
+     "rows": [
+      [
+       "The Indian National Congress rejected the Cripps Plan.",
+       "There was no clear mention of complete independence in that plan.",
+       "Both correct, R explains A. Its aim was only to get co-operation during the war"
+      ],
+      [
+       "The agitators broke railway routes and cut telephone lines.",
+       "The aim was to disrupt transport, communication and the government machinery.",
+       "Both correct, R explains A. These were the ways of the underground movement"
+      ],
+      [
+       "Subhash Chandra Bose resigned as President of the Congress.",
+       "He had a difference of opinion with senior leaders about taking help from the enemies of England.",
+       "Both correct, R explains A. Later he founded the Forward Bloc"
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "First see whether the assertion is right, then the reason, and last whether that reason explains it."
+   ],
+   "n": 23
+  },
+  {
+   "t": "step",
+   "title": "Types of questions and how to solve them",
+   "goal": "Know the type, then use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Type",
+      "How to know it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Whose statement?",
+       "Consider yourself a free citizen; give me blood",
+       "Gandhiji; Netaji"
+      ],
+      [
+       "Wrong pair of Parallel Government",
+       "State and district",
+       "Bengal 1, Uttar Pradesh 2, Bihar 2, Maharashtra Satara"
+      ],
+      [
+       "Organisation and founder",
+       "Bloc, League, Dasta, Sena",
+       "Subhash Chandra Bose, Rash Behari Bose, Kotwal, Awari"
+      ],
+      [
+       "Who sent him?",
+       "Cripps",
+       "Churchill sent him"
+      ],
+      [
+       "Cabinet Mission",
+       "Who was not in it?",
+       "Anyone other than Lawrence, Cripps and Alexander"
+      ]
+     ]
+    }
+   ],
+   "n": 24
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "Follow every step",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "Who said, \"Consider yourself a free man or woman\"?",
+       "1942, Quit India, Do or Die → **Mahatma Gandhi**."
+      ],
+      [
+       "Who sent Cripps to India?",
+       "Danger from Japan, Prime Minister of England → **Winston Churchill**."
+      ],
+      [
+       "Find the wrong pair: Bengal – Midnapore, Bihar – Bhagalpur, Uttar Pradesh – Mahimangad, Maharashtra – Satara.",
+       "Uttar Pradesh had Ballia and Azamgarh → **Uttar Pradesh – Mahimangad**."
+      ],
+      [
+       "Who was not in the Cabinet Mission: Lawrence, Cripps, Alexander, Wavell?",
+       "The three ministers are the first three → **Wavell**."
+      ],
+      [
+       "In what percentage of the provinces did the Congress get a majority in 1937?",
+       "8 ÷ 11 × 100 = 72.7 → **about 73 percent**."
+      ],
+      [
+       "Put in order: Quit India resolution, Cripps Plan, Navy revolt, provincial resignations.",
+       "August 1942, March 1942, 1946, 1939 → **resignations, Cripps, Quit India, Navy**."
+      ],
+      [
+       "Which names did Netaji give to Andaman and Nicobar?",
+       "Respectively means in the same order → **Shahid and Swarajya**."
+      ],
+      [
+       "Why did the Imphal campaign remain incomplete?",
+       "The army depended on help from Japan. It stopped → **the help of Japan stopped**."
+      ],
+      [
+       "Why did the provincial cabinets resign?",
+       "If the war is for democracy, give us freedom. This demand was rejected → **the refusal of England**."
+      ],
+      [
+       "What was the name of the battalion formed by Mohan Singh and Rash Behari Bose?",
+       "A battalion of prisoners of war → **Azad Hind Sena**."
+      ]
+     ]
+    }
+   ],
+   "n": 25
+  },
+  {
+   "t": "step",
+   "title": "Try it yourself",
+   "goal": "Cover the answer and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "15 questions, answer in brackets",
+     "items": [
+      "In how many provinces were elections held in 1937? [11]",
+      "Who declared that India had joined the war? [Lord Linlithgow]",
+      "Who was the first satyagrahi of Individual Satyagraha? [Vinoba Bhave]",
+      "When did the Cripps Plan come? [March 1942]",
+      "On which date was the Wardha resolution? [14 July 1942]",
+      "Who was the President of the Mumbai session of 1942? [Maulana Azad]",
+      "Who put forth the Quit India resolution? [Pandit Jawaharlal Nehru]",
+      "From which place was Shirishkumar? [Nandurbar]",
+      "Whose was the Lal Sena? [General Awari]",
+      "Whose was the Toofan Sena? [G. D. Lad]",
+      "Who founded the Forward Bloc? [Subhash Chandra Bose]",
+      "Who was the head of the women's regiment? [Laxmi Swaminathan]",
+      "Where was the Azad Hind Government established? [Singapore]",
+      "On which ship was the Navy revolt? [Talwar]",
+      "Who mediated with the naval soldiers? [Sardar Patel]"
+     ]
+    }
+   ],
+   "n": 26
+  },
+  {
+   "t": "step",
+   "title": "Revision: the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is ready",
+     "items": [
+      "1935 Act, 1937: 8 out of 11, 1939 resignations.",
+      "Vinoba Bhave = first individual satyagrahi.",
+      "March 1942 Cripps, 14 July Wardha, 8 August Mumbai.",
+      "Underground: Jayprakash, Lohia, Aruna Asaf Ali, Usha Mehta.",
+      "Parallel Government: Satara, Midnapore, Ballia, Azamgarh, Bhagalpur, Purnia.",
+      "Azad Hind: Rash Behari, Mohan Singh, then Netaji; October 1943.",
+      "18 February 1946: revolt on the ship Talwar."
+     ]
+    }
+   ],
+   "n": 27
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Months of 1942",
+       "March Cripps, July Wardha, August Mumbai: M-J-A."
+      ],
+      [
+       "The word Azad",
+       "Dasta Kotwal, Radio Usha Mehta, Sena Netaji, President Maulana."
+      ],
+      [
+       "Andaman and Nicobar",
+       "A then N, Sha then Swa: Shahid, Swarajya."
+      ],
+      [
+       "Two dates with 18",
+       "18 August 1945 Netaji, 18 February 1946 Navy."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 28
+  },
+  {
+   "t": "trap",
+   "title": "Common mistakes",
+   "items": [
+    "Nehru put forth the Quit India resolution. Maulana Azad was the President. The appeal was by Gandhiji.",
+    "Rash Behari Bose formed the Azad Hind Sena. Netaji led it later.",
+    "The session began on 7 August. The resolution was passed on 8 August.",
+    "The Congress rejected the Cripps Plan over complete independence, not over Pakistan.",
+    "Rash Behari Bose formed the first battalion of the Azad Hind Sena. Netaji became the leader later.",
+    "Azad Radio was in Mumbai (Vitthal Zaveri, Usha Mehta). It was a secret transmission centre, not a Parallel Government.",
+    "Nehru put forth the resolution and Maulana Azad was the President. Gandhiji only made the appeal."
+   ]
+  }
+ ]
+}

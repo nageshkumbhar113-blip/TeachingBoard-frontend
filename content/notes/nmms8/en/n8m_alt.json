@@ -1,0 +1,784 @@
+{
+ "id": "n8m_alt",
+ "lesson": "त्रिकोणाचे शिरोलंब व मध्यगा",
+ "full": 1,
+ "title": "Altitudes and Medians of a Triangle",
+ "sub": "Altitude, orthocentre, median, centroid 2 : 1, four centres, special triangles",
+ "read_min": 35,
+ "paper_q": "About 0.8 questions",
+ "src": "Balbharati Std 7-8 (own words); past NMMS papers 2020-2026",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Figure: angle bisectors and exterior angle of a triangle",
+     "form": "Solve the example",
+     "keys": [
+      "m7triAngle"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Midpoint theorem: perimeter",
+     "form": "Solve the example",
+     "keys": [
+      "g2_midTri"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Who proposed it / which term",
+     "form": "Solve the example",
+     "keys": [
+      "tc_m2_tri_who"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Concept and meaning",
+     "form": "Solve the example",
+     "keys": [
+      "tc_m2_tri_what"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Correct statements (∑)",
+     "form": "Solve the example",
+     "keys": [
+      "tc_m2_tri_stmt"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Centroid divides a median 2 : 1 (figure)",
+     "form": "Solve the example",
+     "keys": [
+      "n8m_cent"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Where the orthocentre and centroid lie",
+     "form": "Solve the example",
+     "keys": [
+      "n8m_orth"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "How the paper asks it",
+   "goal": "1 past questions, 2020-21",
+   "min": 2,
+   "blocks": [],
+   "say": [
+    "Past NMMS papers have asked 1 questions on this lesson. All of them are given at the end with solutions."
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Altitudes and Medians of a Triangle",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "What is an altitude and how to draw it"
+      },
+      {
+       "h": "Where the orthocentre O is"
+      },
+      {
+       "h": "What is a median and how to draw it"
+      },
+      {
+       "h": "Centroid G and the ratio 2 : 1"
+      },
+      {
+       "h": "Four centres of a triangle"
+      },
+      {
+       "h": "Special facts of equilateral and isosceles triangles"
+      }
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Definitions",
+     "items": [
+      "**Altitude:** the perpendicular segment drawn from a vertex to the opposite side.",
+      "**Median:** the segment joining a vertex and the midpoint of the opposite side.",
+      "**Concurrent lines:** three or more lines that pass through one point.",
+      "**Orthocentre (O):** the point where the three altitudes meet.",
+      "**Centroid (G):** the point where the three medians meet.",
+      "**Incentre (I):** the point of concurrence of the angle bisectors. **Circumcentre (C):** the point of concurrence of the perpendicular bisectors of the sides."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Difference between altitude and median",
+   "goal": "Perpendicular or midpoint?",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 160\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><path d=\"M150 20 L40 130 L210 130z\" fill=\"#f4f9fd\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"150\" y1=\"20\" x2=\"150\" y2=\"130\" stroke=\"#1e7d32\" stroke-width=\"2.5\"/><line x1=\"150\" y1=\"20\" x2=\"125\" y2=\"130\" stroke=\"#c0392b\" stroke-width=\"2.5\"/><path d=\"M150 121 l9 0 L159 130\" fill=\"none\" stroke=\"#1e7d32\" stroke-width=\"1.5\"/><line x1=\"82.5\" y1=\"136\" x2=\"82.5\" y2=\"124\" stroke=\"#1e6bd6\" stroke-width=\"1.8\"/><line x1=\"167.5\" y1=\"136\" x2=\"167.5\" y2=\"124\" stroke=\"#1e6bd6\" stroke-width=\"1.8\"/><text x=\"150\" y=\"12\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">L</text><text x=\"30\" y=\"138\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">M</text><text x=\"220\" y=\"138\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">N</text><text x=\"150\" y=\"147\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">X</text><text x=\"121\" y=\"147\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Y</text><text x=\"250\" y=\"60\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"14\">LX = altitude</text><text x=\"250\" y=\"80\" fill=\"#222\" font-size=\"12\">(angle of 90°)</text><text x=\"250\" y=\"110\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"14\">LY = median</text><text x=\"250\" y=\"130\" fill=\"#222\" font-size=\"12\">(MY = YN)</text></svg>",
+       "say": "L X is an altitude, because it makes an angle of 90 degrees with the side. L Y is a median, because it divides the opposite side into two equal parts."
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Comparison",
+     "head": [
+      "Point",
+      "Altitude",
+      "Median"
+     ],
+     "rows": [
+      [
+       "Joins",
+       "Vertex and foot of the perpendicular on the opposite side",
+       "Vertex and midpoint of the opposite side"
+      ],
+      [
+       "Mark",
+       "Angle of 90°",
+       "Two equal parts"
+      ],
+      [
+       "How many",
+       "3",
+       "3"
+      ],
+      [
+       "Point of concurrence",
+       "O (orthocentre)",
+       "G (centroid)"
+      ],
+      [
+       "Can it go outside?",
+       "Yes, in an obtuse angled triangle",
+       "Never"
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "How to draw altitudes",
+   "goal": "Draw a perpendicular with a set-square",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "How to draw altitudes",
+     "items": [
+      "Step 1: draw any triangle XYZ.",
+      "Step 2: take YZ as the base. From X draw the perpendicular XR on it with a set-square.",
+      "Step 3: take XZ as the base. From Y draw the perpendicular YQ.",
+      "Step 4: take XY as the base. From Z draw the perpendicular ZP.",
+      "All three altitudes meet in one point. That point is **O**.",
+      "In an obtuse angled triangle two sides have to be extended. Only then can the perpendiculars be drawn.",
+      "The altitude is the **height** of the triangle on that base."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Where is the orthocentre?",
+   "goal": "Asked again and again in the paper",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 180\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><path d=\"M70 25 L20 125 L150 125z\" fill=\"#f4f9fd\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"70\" y1=\"25\" x2=\"70\" y2=\"125\" stroke=\"#1e7d32\" stroke-width=\"2\"/><path d=\"M70 118 l-7 0 L63 125\" fill=\"none\" stroke=\"#1e7d32\" stroke-width=\"1.5\"/><line x1=\"20\" y1=\"125\" x2=\"99.3\" y2=\"61.6\" stroke=\"#1e7d32\" stroke-width=\"2\"/><path d=\"M93.8 66 l-4.4 -5.5 L94.9 56.1\" fill=\"none\" stroke=\"#1e7d32\" stroke-width=\"1.5\"/><line x1=\"150\" y1=\"125\" x2=\"46\" y2=\"73\" stroke=\"#1e7d32\" stroke-width=\"2\"/><path d=\"M52.3 76.1 l3.1 -6.3 L49.1 66.7\" fill=\"none\" stroke=\"#1e7d32\" stroke-width=\"1.5\"/><circle cx=\"70\" cy=\"85\" r=\"2.5\" fill=\"#222\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"83\" y=\"88\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">O</text><text x=\"70\" y=\"17\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">A</text><text x=\"12\" y=\"137\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">B</text><text x=\"154\" y=\"140\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">C</text><path d=\"M190 125 L190 35 L275 125z\" fill=\"#f4f9fd\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"190\" y1=\"125\" x2=\"234.9\" y2=\"82.6\" stroke=\"#1e7d32\" stroke-width=\"2\"/><path d=\"M229.8 87.4 l4.8 5.1 L239.7 87.7\" fill=\"none\" stroke=\"#1e7d32\" stroke-width=\"1.5\"/><path d=\"M190 116 l9 0 L199 125\" fill=\"none\" stroke=\"#1e7d32\" stroke-width=\"1.5\"/><circle cx=\"190\" cy=\"125\" r=\"2.5\" fill=\"#222\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"188\" y=\"142\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">O</text><path d=\"M350 90 L310 130 L410 130z\" fill=\"#f4f9fd\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"350\" y1=\"70\" x2=\"350\" y2=\"130\" stroke=\"#1e7d32\" stroke-width=\"2\"/><line x1=\"310\" y1=\"130\" x2=\"350\" y2=\"70\" stroke=\"#1e7d32\" stroke-width=\"2\"/><line x1=\"410\" y1=\"130\" x2=\"350\" y2=\"70\" stroke=\"#1e7d32\" stroke-width=\"2\"/><line x1=\"350\" y1=\"90\" x2=\"340.8\" y2=\"83.8\" stroke=\"#888\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/><line x1=\"350\" y1=\"90\" x2=\"360\" y2=\"80\" stroke=\"#888\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/><circle cx=\"350\" cy=\"70\" r=\"2.5\" fill=\"#222\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"350\" y=\"63\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">O</text><text x=\"85\" y=\"152\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Acute</text><text x=\"85\" y=\"170\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">O inside</text><text x=\"235\" y=\"152\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Right</text><text x=\"235\" y=\"170\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">O at right angle</text><text x=\"360\" y=\"152\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Obtuse</text><text x=\"360\" y=\"170\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">O outside</text></svg>",
+       "say": "In an acute angled triangle the orthocentre is inside. In a right angled triangle it is at the vertex of the right angle. In an obtuse angled triangle it is outside the triangle."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Where is the orthocentre?",
+     "items": [
+      "**Acute angled triangle:** O is in the interior.",
+      "**Right angled triangle:** O is the vertex of the right angle, because the two sides of the right angle are themselves altitudes.",
+      "**Obtuse angled triangle:** O is in the exterior. The altitudes meet there when they are extended.",
+      "Reverse question: if O is at a vertex, the triangle is **right angled**."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Drawing medians and the centroid",
+   "goal": "Find the midpoint, join it",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Drawing medians and the centroid",
+     "items": [
+      "Step 1: find the midpoint P of AB. Join CP.",
+      "Step 2: find the midpoint R of BC. Join AR.",
+      "Step 3: find the midpoint Q of AC. Join BQ.",
+      "All three medians meet in one point. That point is **G**.",
+      "In every triangle G is always in the **interior**.",
+      "A triangle of thick paper balances on a pencil tip kept at G. So G is also called the centre of gravity."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Property of the centroid 2 : 1",
+   "goal": "The most important rule of this lesson",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 205\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><path d=\"M165 20 L30 180 L250 180z\" fill=\"#f4f9fd\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"165\" y1=\"20\" x2=\"140\" y2=\"180\" stroke=\"#c0392b\" stroke-width=\"2.5\"/><line x1=\"30\" y1=\"180\" x2=\"207.5\" y2=\"100\" stroke=\"#1e7d32\" stroke-width=\"2\"/><line x1=\"250\" y1=\"180\" x2=\"97.5\" y2=\"100\" stroke=\"#8e44ad\" stroke-width=\"2\"/><line x1=\"85\" y1=\"186\" x2=\"85\" y2=\"174\" stroke=\"#1e6bd6\" stroke-width=\"1.8\"/><line x1=\"195\" y1=\"186\" x2=\"195\" y2=\"174\" stroke=\"#1e6bd6\" stroke-width=\"1.8\"/><line x1=\"128.3\" y1=\"54.2\" x2=\"137.4\" y2=\"62\" stroke=\"#1e6bd6\" stroke-width=\"1.8\"/><line x1=\"125.1\" y1=\"58\" x2=\"134.2\" y2=\"65.8\" stroke=\"#1e6bd6\" stroke-width=\"1.8\"/><line x1=\"60.8\" y1=\"134.2\" x2=\"69.9\" y2=\"142\" stroke=\"#1e6bd6\" stroke-width=\"1.8\"/><line x1=\"57.6\" y1=\"138\" x2=\"66.7\" y2=\"145.8\" stroke=\"#1e6bd6\" stroke-width=\"1.8\"/><line x1=\"178.6\" y1=\"58.4\" x2=\"189.2\" y2=\"52.8\" stroke=\"#1e6bd6\" stroke-width=\"1.8\"/><line x1=\"181\" y1=\"62.8\" x2=\"191.5\" y2=\"57.2\" stroke=\"#1e6bd6\" stroke-width=\"1.8\"/><line x1=\"183.3\" y1=\"67.2\" x2=\"193.9\" y2=\"61.6\" stroke=\"#1e6bd6\" stroke-width=\"1.8\"/><line x1=\"221.1\" y1=\"138.4\" x2=\"231.7\" y2=\"132.8\" stroke=\"#1e6bd6\" stroke-width=\"1.8\"/><line x1=\"223.5\" y1=\"142.8\" x2=\"234\" y2=\"137.2\" stroke=\"#1e6bd6\" stroke-width=\"1.8\"/><line x1=\"225.8\" y1=\"147.2\" x2=\"236.4\" y2=\"141.6\" stroke=\"#1e6bd6\" stroke-width=\"1.8\"/><circle cx=\"148.33333333333334\" cy=\"126.66666666666667\" r=\"2.5\" fill=\"#222\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"162.33333333333334\" y=\"122.66666666666667\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">G</text><text x=\"165\" y=\"12\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">A</text><text x=\"20\" y=\"188\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">B</text><text x=\"260\" y=\"188\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">C</text><text x=\"84.5\" y=\"102\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">P</text><text x=\"220.5\" y=\"102\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Q</text><text x=\"140\" y=\"197\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">R</text>\n<text x=\"285\" y=\"50\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"14\">AG : GR = 2 : 1</text><text x=\"285\" y=\"75\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"14\">BG : GQ = 2 : 1</text><text x=\"285\" y=\"100\" font-weight=\"bold\" fill=\"#8e44ad\" font-size=\"14\">CG : GP = 2 : 1</text><text x=\"285\" y=\"130\" fill=\"#222\" font-size=\"12\">the longer part is</text><text x=\"285\" y=\"147\" fill=\"#222\" font-size=\"12\">always at the vertex</text></svg>",
+       "say": "The point G divides each median in the ratio 2 is to 1. The longer part is towards the vertex."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Property of the centroid 2 : 1",
+     "items": [
+      "G divides each median in the ratio **2 : 1**.",
+      "Part near the vertex = 2/3 of the median. Part near the side = 1/3 of the median.",
+      "The part near the vertex is **double** the part near the side."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "One given, find two",
+     "head": [
+      "Given",
+      "To find",
+      "Method"
+     ],
+     "rows": [
+      [
+       "AR = 6",
+       "AG = 4, GR = 2",
+       "Divide by 3"
+      ],
+      [
+       "BG = 6",
+       "GQ = 3, BQ = 9",
+       "First take half"
+      ],
+      [
+       "PG = 2.5",
+       "GC = 5, PC = 7.5",
+       "First take double"
+      ]
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Four centres of a triangle",
+   "goal": "Which lines meet, which centre",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Four centres",
+     "head": [
+      "Centre",
+      "Which lines meet",
+      "Place"
+     ],
+     "rows": [
+      [
+       "Centroid G",
+       "Medians",
+       "Always inside"
+      ],
+      [
+       "Incentre I",
+       "Angle bisectors",
+       "Always inside"
+      ],
+      [
+       "Orthocentre O",
+       "Altitudes",
+       "Inside, at a vertex or outside"
+      ],
+      [
+       "Circumcentre C",
+       "Perpendicular bisectors of sides",
+       "Inside, at the midpoint of the hypotenuse or outside"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "The incentre is at the same distance from all three **sides**.",
+      "The circumcentre is at the same distance from all three **vertices**.",
+      "In a right angled triangle the circumcentre is the midpoint of the hypotenuse. So the median on the hypotenuse is half the hypotenuse.",
+      "If two angle bisectors meet at I, then ∠BIC = 90° + ∠A ÷ 2."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Equilateral and isosceles triangles",
+   "goal": "When the centres come together",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Equilateral and isosceles triangles",
+     "items": [
+      "**Equilateral triangle:** all four centres (G, O, I, C) are at **the same point**.",
+      "In an equilateral triangle every median is also an altitude, an angle bisector and a perpendicular bisector.",
+      "**Isosceles triangle:** all four centres are **collinear**. They lie on the median from the vertex angle to the base.",
+      "In an isosceles triangle the median on the base is also the altitude on the base.",
+      "If the side of an equilateral triangle is a, its height = (√3/2) × a."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Median and area",
+   "goal": "One median, two equal areas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Median and area",
+     "items": [
+      "A median makes two triangles of **equal area**. Their bases are equal and the height is the same.",
+      "Three medians make 6 small triangles. All six have equal area.",
+      "So area of triangle GBC = 1/3 of triangle ABC.",
+      "The segment joining the midpoints of two sides is parallel to the third side and half of it.",
+      "So the triangle made by joining the three midpoints has half the perimeter of the original triangle."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Formulae",
+   "goal": "all formulae in one table",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulae",
+     "head": [
+      "What",
+      "Formula",
+      "Signs / unit"
+     ],
+     "rows": [
+      [
+       "Centroid",
+       "AG : GR = 2 : 1",
+       "AR = median"
+      ],
+      [
+       "Longer part",
+       "AG = (2/3) × AR",
+       "Towards the vertex"
+      ],
+      [
+       "Shorter part",
+       "GR = (1/3) × AR",
+       "Towards the side"
+      ],
+      [
+       "Angle between angle bisectors",
+       "∠BIC = 90° + ∠A/2",
+       "I = incentre"
+      ],
+      [
+       "Median on the hypotenuse",
+       "hypotenuse ÷ 2",
+       "In a right angled triangle"
+      ],
+      [
+       "Height of an equilateral triangle",
+       "(√3/2) × side",
+       "Altitude = median"
+      ]
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Figure: angle bisectors and exterior angle of a triangle",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "∠QOR = 90 + ∠P/2 → 110 − 90 = 20 = ∠P/2 → ∠P = 40°. Check: 90 + 40/2 = 110 ✔."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "If the bisectors meet at O, ∠QOR = 90° + ∠P/2 — directly."
+     ]
+    }
+   ],
+   "say": [
+    "Tear off a triangle's three corners and lay them on a line — a straight angle,"
+   ],
+   "keys": [
+    "m7triAngle"
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Midpoint theorem: perimeter",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "The rule",
+     "items": [
+      "The segment joining the mid-points of two sides = half the third side"
+     ]
+    }
+   ],
+   "say": [
+    "The segment joining the mid-points of two sides = half the third side"
+   ],
+   "keys": [
+    "g2_midTri"
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Centroid divides a median 2 : 1 (figure)",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "Median = 3 parts. Vertex to G = 2 parts, G to the midpoint of the side = 1 part."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "First find how much one part is. Then the part asked comes at once."
+     ]
+    }
+   ],
+   "say": [
+    "The three medians of a triangle meet in one point, the centroid G. G divides each"
+   ],
+   "keys": [
+    "n8m_cent"
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Where the orthocentre and centroid lie",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "In a right angled triangle the two sides of the right angle are already perpendicular. They are themselves two altitudes, and they meet at the vertex of the right angle."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "When you see \"right angled\" in the question, the answer is \"the vertex of the right angle\"."
+     ]
+    }
+   ],
+   "say": [
+    "Orthocentre (O): inside an acute angled triangle, at the vertex of the right angle in a"
+   ],
+   "keys": [
+    "n8m_orth"
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Types of questions and how to solve them",
+   "goal": "Know the type, then use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Type",
+      "How to know it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Length of AG or GR",
+       "Length of the median given",
+       "Divide by 3; 2 parts towards the vertex"
+      ],
+      [
+       "The whole median",
+       "One part given",
+       "Longer part × 1.5 or shorter part × 3"
+      ],
+      [
+       "Where is the orthocentre?",
+       "Type of triangle",
+       "Acute inside, right at the vertex, obtuse outside"
+      ],
+      [
+       "Which triangle?",
+       "Place of O given",
+       "At a vertex means right angled"
+      ],
+      [
+       "Which lines meet?",
+       "Name of the centre",
+       "Table of the four centres"
+      ],
+      [
+       "Parts with x",
+       "AG = 3x + 1, GR = 8",
+       "Longer = 2 × shorter"
+      ]
+     ]
+    }
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "Follow every step",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "Median AP = 15 cm. AG = ?",
+       "15 ÷ 3 = 5. Two parts are towards the vertex. 2 × 5 → **10 cm**."
+      ],
+      [
+       "BG = 6 cm. What is the whole median BQ?",
+       "GQ = 6 ÷ 2 = 3. BQ = 6 + 3 → **9 cm**."
+      ],
+      [
+       "P is the midpoint of AB. If GP = 2.5 cm, then GC = ?",
+       "The part towards the vertex is double. 2 × 2.5 → **5 cm**."
+      ],
+      [
+       "AG = (3x + 1) cm and GR = 8 cm. x = ?",
+       "AG = 2 × 8 = 16. 3x + 1 = 16. 3x = 15 → **x = 5**."
+      ],
+      [
+       "The difference between the two parts of a median is 4 cm. How long is the median?",
+       "The parts are 2 and 1. Difference 1 part = 4. Total 3 parts → **12 cm**."
+      ],
+      [
+       "The angles of a triangle are 30°, 60°, 90°. Where is the orthocentre?",
+       "Right angled triangle → **at the vertex of the right angle**."
+      ],
+      [
+       "Two angles of a triangle are 35° and 45°. Where is the orthocentre?",
+       "Third angle 180 − 80 = 100°. Obtuse angled triangle → **in the exterior**."
+      ],
+      [
+       "The sides of the right angle in a triangle are 6 and 8 cm. What is the median on the hypotenuse?",
+       "Hypotenuse = √(36 + 64) = 10. Half of it → **5 cm**."
+      ],
+      [
+       "In the triangle above, how far is G from the vertex of the right angle?",
+       "Median 5. 2/3 of it → **10/3 cm** (about 3.33)."
+      ],
+      [
+       "In triangle ABC, ∠A = 70°. The angle bisectors meet at I. ∠BIC = ?",
+       "90 + 70/2 = 90 + 35 → **125°**."
+      ],
+      [
+       "The area of triangle ABC is 36 sq cm. AD is a median. What is the area of triangle ABD?",
+       "A median makes two equal parts. 36 ÷ 2 → **18 sq cm**."
+      ],
+      [
+       "The sides of a triangle are 8, 10 and 12 cm. What is the perimeter of the triangle made by joining the midpoints?",
+       "Original perimeter 30. Half of it → **15 cm**."
+      ]
+     ]
+    }
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "Try it yourself",
+   "goal": "Cover the answer and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "15 questions, answer in brackets",
+     "items": [
+      "How many altitudes does a triangle have? [3]",
+      "Which letter is used for the point where the medians meet? [G]",
+      "Median AR is 12 cm. GR = ? [4 cm]",
+      "AG = 14 cm. GR = ? [7 cm]",
+      "GR = 3.5 cm. AR = ? [10.5 cm]",
+      "Which two centres are always inside? [G and I]",
+      "The orthocentre is outside. Which triangle is it? [obtuse angled]",
+      "Where is O in an acute angled triangle? [inside]",
+      "In which triangle are all four centres at one point? [equilateral]",
+      "The hypotenuse is 26 cm. Median on the hypotenuse? [13 cm]",
+      "Where do the perpendicular bisectors of the sides meet? [circumcentre]",
+      "In which ratio does G divide a median? [2 : 1]",
+      "What does a median do to the area of a triangle? [divides it into two equal parts]",
+      "∠A = 50°. ∠BIC = ? [115°]",
+      "Which triangle can be balanced on a pencil at G? [any triangle]"
+     ]
+    }
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "Revision: the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is ready",
+     "items": [
+      "Altitude = 90°. Median = midpoint.",
+      "O: acute inside, right at the vertex, obtuse outside.",
+      "G is always inside. 2 : 1, longer part towards the vertex.",
+      "Median = longer part × 1.5 = shorter part × 3.",
+      "I = angle bisectors, C = perpendicular bisectors.",
+      "Equilateral: all four centres at one point. Isosceles: all four collinear.",
+      "A median divides the area into two equal parts."
+     ]
+    }
+   ],
+   "n": 20
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Make three parts",
+       "When you see a median, divide its length by 3. 2 parts towards the vertex, 1 part towards the side."
+      ],
+      [
+       "O from the angle",
+       "Look at the biggest angle. Less than 90: inside. Exactly 90: at the vertex. More than 90: outside."
+      ],
+      [
+       "Names",
+       "Medians → G. Altitudes → O. Angle bisectors → I. Perpendicular bisectors → C."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 21
+  },
+  {
+   "t": "trap",
+   "title": "Common mistakes",
+   "items": [
+    "AG : GR = 2 : 1. But AG : AR = 2 : 3.",
+    "A median is not always perpendicular. The median to the base is perpendicular only in an isosceles or equilateral triangle.",
+    "If AG is given, do not divide by 3 to get GR. Divide by 2.",
+    "The circumcentre and the orthocentre are outside in an obtuse angled triangle. G and I are never outside.",
+    "Do not mix up AG and GD. The part near the vertex (AG) is longer. AD = AG + GD, not only AG.",
+    "The centroid never goes outside. \"Outside\" is only for the orthocentre of an obtuse angled triangle."
+   ]
+  }
+ ]
+}

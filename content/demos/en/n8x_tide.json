@@ -1,0 +1,36 @@
+{
+ "kind": "n8x_tide",
+ "items": [
+  {
+   "title": "Time of high tide (tithi trick)",
+   "goal": "Tithi × 3/4 = time of full high tide (afternoon and before dawn)",
+   "demo": {
+    "title": "When is the high tide",
+    "q": "At about what time is the full high tide on Panchami (the 5th day)?",
+    "opts": {
+     "A": "12.00 noon",
+     "B": "3.45 pm",
+     "C": "2.00 pm",
+     "D": "6.00 pm"
+    },
+    "steps": [
+     {
+      "h": "Step 1: three-fourths of the tithi",
+      "board": [
+       "5 × 3/4 = 15/4 = 3.75 hours"
+      ]
+     },
+     {
+      "h": "Step 2: the time",
+      "board": [
+       "0.75 hour = 45 minutes",
+       "3.75 hours = 3.45 pm"
+      ]
+     }
+    ],
+    "answer": "So the correct answer is B, 3.45 pm.",
+    "trap": "High tide does not come at the same time every day; the moon rises later every day, so the high tide is later too."
+   }
+  }
+ ]
+}

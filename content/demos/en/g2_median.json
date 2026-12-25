@@ -1,0 +1,36 @@
+{
+ "kind": "g2_median",
+ "items": [
+  {
+   "title": "Mean, median and mode",
+   "goal": "Median: the middle number in ascending order",
+   "demo": {
+    "title": "Median",
+    "q": "What is the median of 3, 7, 5, 9, 5, 6, 8?",
+    "opts": {
+     "A": "5",
+     "B": "6",
+     "C": "7",
+     "D": "6.14"
+    },
+    "steps": [
+     {
+      "h": "Step 1: the order",
+      "board": [
+       "3, 5, 5, 6, 7, 8, 9"
+      ],
+      "again": "For the median you must first arrange the numbers. The middle one of the given list, 9, is wrong."
+     },
+     {
+      "h": "Step 2: the middle one",
+      "board": [
+       "7 numbers → the fourth = 6"
+      ]
+     }
+    ],
+    "answer": "So the correct answer is B, 6.",
+    "tip": "Mode = the most frequent number, 5. Mean = 43 ÷ 7 = 6.14. If the count is even, take the average of the middle two."
+   }
+  }
+ ]
+}

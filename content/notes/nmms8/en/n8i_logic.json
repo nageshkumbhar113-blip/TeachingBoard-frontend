@@ -1,0 +1,979 @@
+{
+ "id": "n8i_logic",
+ "lesson": "तर्क कोडी, नाती व विधाने",
+ "full": 1,
+ "title": "Logic, relations, statements and puzzles",
+ "sub": "Table puzzles, relations, statements and conclusions, marks, heads and legs, time and speed",
+ "read_min": 60,
+ "paper_q": "About 4 questions",
+ "src": "Balbharati Std 7-8 (own words); past NMMS papers 2020-2026",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Statements and conclusions",
+     "form": "Solve the example",
+     "keys": [
+      "r7syllog"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Statements and conclusions, more kinds",
+     "form": "Solve the example",
+     "keys": [
+      "r7syllog2"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Marks: right and wrong attempts",
+     "form": "Solve the example",
+     "keys": [
+      "r7score"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Heads and legs",
+     "form": "Solve the example",
+     "keys": [
+      "r7legs"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Arrival time (distance ÷ speed) and a train passing a pole",
+     "form": "Solve the example",
+     "keys": [
+      "r7arrive"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Relationships",
+     "form": "Solve the example",
+     "keys": [
+      "relation"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Information-table puzzle (who has which subject)",
+     "form": "Solve the example",
+     "keys": [
+      "n8q_table"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "How the paper asks it",
+   "goal": "12 past questions, 2020-21, 2021-22, 2022-23, 2023-24, 2025-26",
+   "min": 2,
+   "blocks": [],
+   "say": [
+    "Past NMMS papers have asked 12 questions on this lesson. All of them are given at the end with solutions."
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Logic, relations, statements and puzzles",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Information puzzle: table of ✓ and ✗"
+      },
+      {
+       "h": "Meaning of the word \"except\""
+      },
+      {
+       "h": "Relations: family tree"
+      },
+      {
+       "h": "Statements: all, some, no"
+      },
+      {
+       "h": "Conclusion: certain or only possible"
+      },
+      {
+       "h": "Marks for right and wrong answers"
+      },
+      {
+       "h": "Heads and legs"
+      },
+      {
+       "h": "Time of reaching and trains"
+      }
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Definitions",
+     "items": [
+      "**Statement:** a sentence given in the question. You must take it as true.",
+      "**Conclusion:** a sentence drawn from the statements.",
+      "**Conclusion that definitely follows:** one that stays true in **every** figure when the statements are true.",
+      "**Except:** leaving that one out. \"All except Ashwini\" means not Ashwini, but all the others.",
+      "**Own brother or sister (sibling):** children of the same parents.",
+      "**Cousin:** a child of your uncle or aunt."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Information puzzle: table method",
+   "goal": "One table, three answers",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 432 152\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"20\" y=\"6\" width=\"88\" height=\"28\" fill=\"#eee\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"108\" y=\"6\" width=\"76\" height=\"28\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"146\" y=\"25\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Chikoo</text><rect x=\"184\" y=\"6\" width=\"76\" height=\"28\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"222\" y=\"25\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Guava</text><rect x=\"260\" y=\"6\" width=\"76\" height=\"28\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"298\" y=\"25\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Banana</text><rect x=\"336\" y=\"6\" width=\"76\" height=\"28\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"374\" y=\"25\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Grapes</text><rect x=\"20\" y=\"34\" width=\"88\" height=\"28\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"64\" y=\"53\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Geeta</text><rect x=\"108\" y=\"34\" width=\"76\" height=\"28\" fill=\"#fff\" stroke=\"#999\" stroke-width=\"2\"/><line x1=\"138\" y1=\"49\" x2=\"144\" y2=\"55\" stroke=\"#1e7d32\" stroke-width=\"4\"/><line x1=\"143\" y1=\"55\" x2=\"155\" y2=\"41\" stroke=\"#1e7d32\" stroke-width=\"4\"/><rect x=\"184\" y=\"34\" width=\"76\" height=\"28\" fill=\"#fff\" stroke=\"#999\" stroke-width=\"2\"/><line x1=\"216\" y1=\"42\" x2=\"228\" y2=\"54\" stroke=\"#c0392b\" stroke-width=\"3\"/><line x1=\"228\" y1=\"42\" x2=\"216\" y2=\"54\" stroke=\"#c0392b\" stroke-width=\"3\"/><rect x=\"260\" y=\"34\" width=\"76\" height=\"28\" fill=\"#fff\" stroke=\"#999\" stroke-width=\"2\"/><line x1=\"292\" y1=\"42\" x2=\"304\" y2=\"54\" stroke=\"#c0392b\" stroke-width=\"3\"/><line x1=\"304\" y1=\"42\" x2=\"292\" y2=\"54\" stroke=\"#c0392b\" stroke-width=\"3\"/><rect x=\"336\" y=\"34\" width=\"76\" height=\"28\" fill=\"#fff\" stroke=\"#999\" stroke-width=\"2\"/><line x1=\"366\" y1=\"49\" x2=\"372\" y2=\"55\" stroke=\"#1e7d32\" stroke-width=\"4\"/><line x1=\"371\" y1=\"55\" x2=\"383\" y2=\"41\" stroke=\"#1e7d32\" stroke-width=\"4\"/><rect x=\"20\" y=\"62\" width=\"88\" height=\"28\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"64\" y=\"81\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Sujata</text><rect x=\"108\" y=\"62\" width=\"76\" height=\"28\" fill=\"#fff\" stroke=\"#999\" stroke-width=\"2\"/><line x1=\"138\" y1=\"77\" x2=\"144\" y2=\"83\" stroke=\"#1e7d32\" stroke-width=\"4\"/><line x1=\"143\" y1=\"83\" x2=\"155\" y2=\"69\" stroke=\"#1e7d32\" stroke-width=\"4\"/><rect x=\"184\" y=\"62\" width=\"76\" height=\"28\" fill=\"#fff\" stroke=\"#999\" stroke-width=\"2\"/><line x1=\"214\" y1=\"77\" x2=\"220\" y2=\"83\" stroke=\"#1e7d32\" stroke-width=\"4\"/><line x1=\"219\" y1=\"83\" x2=\"231\" y2=\"69\" stroke=\"#1e7d32\" stroke-width=\"4\"/><rect x=\"260\" y=\"62\" width=\"76\" height=\"28\" fill=\"#fff\" stroke=\"#999\" stroke-width=\"2\"/><line x1=\"290\" y1=\"77\" x2=\"296\" y2=\"83\" stroke=\"#1e7d32\" stroke-width=\"4\"/><line x1=\"295\" y1=\"83\" x2=\"307\" y2=\"69\" stroke=\"#1e7d32\" stroke-width=\"4\"/><rect x=\"336\" y=\"62\" width=\"76\" height=\"28\" fill=\"#fff\" stroke=\"#999\" stroke-width=\"2\"/><line x1=\"368\" y1=\"70\" x2=\"380\" y2=\"82\" stroke=\"#c0392b\" stroke-width=\"3\"/><line x1=\"380\" y1=\"70\" x2=\"368\" y2=\"82\" stroke=\"#c0392b\" stroke-width=\"3\"/><rect x=\"20\" y=\"90\" width=\"88\" height=\"28\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"64\" y=\"109\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Ashwini</text><rect x=\"108\" y=\"90\" width=\"76\" height=\"28\" fill=\"#fff\" stroke=\"#999\" stroke-width=\"2\"/><line x1=\"140\" y1=\"98\" x2=\"152\" y2=\"110\" stroke=\"#c0392b\" stroke-width=\"3\"/><line x1=\"152\" y1=\"98\" x2=\"140\" y2=\"110\" stroke=\"#c0392b\" stroke-width=\"3\"/><rect x=\"184\" y=\"90\" width=\"76\" height=\"28\" fill=\"#fff\" stroke=\"#999\" stroke-width=\"2\"/><line x1=\"214\" y1=\"105\" x2=\"220\" y2=\"111\" stroke=\"#1e7d32\" stroke-width=\"4\"/><line x1=\"219\" y1=\"111\" x2=\"231\" y2=\"97\" stroke=\"#1e7d32\" stroke-width=\"4\"/><rect x=\"260\" y=\"90\" width=\"76\" height=\"28\" fill=\"#fff\" stroke=\"#999\" stroke-width=\"2\"/><line x1=\"290\" y1=\"105\" x2=\"296\" y2=\"111\" stroke=\"#1e7d32\" stroke-width=\"4\"/><line x1=\"295\" y1=\"111\" x2=\"307\" y2=\"97\" stroke=\"#1e7d32\" stroke-width=\"4\"/><rect x=\"336\" y=\"90\" width=\"76\" height=\"28\" fill=\"#fff\" stroke=\"#999\" stroke-width=\"2\"/><line x1=\"368\" y1=\"98\" x2=\"380\" y2=\"110\" stroke=\"#c0392b\" stroke-width=\"3\"/><line x1=\"380\" y1=\"98\" x2=\"368\" y2=\"110\" stroke=\"#c0392b\" stroke-width=\"3\"/><rect x=\"20\" y=\"118\" width=\"88\" height=\"28\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"64\" y=\"137\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Vandana</text><rect x=\"108\" y=\"118\" width=\"76\" height=\"28\" fill=\"#fff\" stroke=\"#999\" stroke-width=\"2\"/><line x1=\"138\" y1=\"133\" x2=\"144\" y2=\"139\" stroke=\"#1e7d32\" stroke-width=\"4\"/><line x1=\"143\" y1=\"139\" x2=\"155\" y2=\"125\" stroke=\"#1e7d32\" stroke-width=\"4\"/><rect x=\"184\" y=\"118\" width=\"76\" height=\"28\" fill=\"#fff\" stroke=\"#999\" stroke-width=\"2\"/><line x1=\"214\" y1=\"133\" x2=\"220\" y2=\"139\" stroke=\"#1e7d32\" stroke-width=\"4\"/><line x1=\"219\" y1=\"139\" x2=\"231\" y2=\"125\" stroke=\"#1e7d32\" stroke-width=\"4\"/><rect x=\"260\" y=\"118\" width=\"76\" height=\"28\" fill=\"#fff\" stroke=\"#999\" stroke-width=\"2\"/><line x1=\"290\" y1=\"133\" x2=\"296\" y2=\"139\" stroke=\"#1e7d32\" stroke-width=\"4\"/><line x1=\"295\" y1=\"139\" x2=\"307\" y2=\"125\" stroke=\"#1e7d32\" stroke-width=\"4\"/><rect x=\"336\" y=\"118\" width=\"76\" height=\"28\" fill=\"#fff\" stroke=\"#999\" stroke-width=\"2\"/><line x1=\"366\" y1=\"133\" x2=\"372\" y2=\"139\" stroke=\"#1e7d32\" stroke-width=\"4\"/><line x1=\"371\" y1=\"139\" x2=\"383\" y2=\"125\" stroke=\"#1e7d32\" stroke-width=\"4\"/></svg>",
+       "say": "The girls are in rows and the fruits in columns. Geeta likes chikoo and grapes. Sujata likes three fruits. Vandana likes all four fruits."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Information puzzle: table method",
+     "items": [
+      "**Information:** all except Ashwini like chikoo. Geeta does not like guava and banana.",
+      "Geeta and Vandana like grapes. Sujata, Ashwini and Vandana like guava. All except Geeta like bananas.",
+      "Step 1: write the names in rows and the things in columns.",
+      "Step 2: fill ✓ or ✗ from each sentence.",
+      "Step 3: read the question and look only at that **row** or **column**.",
+      "\"How many fruits does she like?\" → count the row. \"Which fruit do all like?\" → look at the column."
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "From the table: only **Sujata** likes just three fruits. **Vandana** likes all four.",
+      "Sometimes the things are spread over different sentences. First collect the full list."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Puzzles with \"except\" and \"only\"",
+   "goal": "Read the words with care",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Puzzles with \"except\" and \"only\"",
+     "items": [
+      "**Games:** kabaddi, kho-kho, badminton, football. Mahesh and Uma do not play kabaddi. Ajay does not play football.",
+      "Uma and Reena do not play kho-kho. There is no condition about badminton. So **all** play it.",
+      "Uma has two ✗ (kabaddi, kho-kho). So she plays **only two** games.",
+      "**Sweets:** all who like ladoo, except Aarti, like gulab jamun. All except Pooja like ladoo.",
+      "Ladoo: Aarti, Shubham, Sunil, Sanjay. Take away Aarti → **3** like gulab jamun."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Meanings of words",
+     "head": [
+      "Word",
+      "Meaning"
+     ],
+     "rows": [
+      [
+       "only",
+       "just that much, nothing else"
+      ],
+      [
+       "at least two",
+       "two or more"
+      ],
+      [
+       "at most two",
+       "two or fewer"
+      ],
+      [
+       "except",
+       "not that one, but all the others"
+      ],
+      [
+       "all",
+       "each one in the list"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Relations",
+   "goal": "Draw a family tree",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 432 210\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"158\" y1=\"24\" x2=\"242\" y2=\"24\" stroke=\"#c0392b\" stroke-width=\"3\"/><line x1=\"200\" y1=\"24\" x2=\"200\" y2=\"60\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"70\" y1=\"60\" x2=\"340\" y2=\"60\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"70\" y1=\"60\" x2=\"70\" y2=\"80\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"200\" y1=\"60\" x2=\"200\" y2=\"80\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"340\" y1=\"60\" x2=\"340\" y2=\"80\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"82\" y=\"9\" width=\"76\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"120\" y=\"29\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Grandpa</text><ellipse cx=\"280\" cy=\"24\" rx=\"40\" ry=\"16\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"280\" y=\"29\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Grandma</text><rect x=\"32\" y=\"81\" width=\"76\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"70\" y=\"101\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Uncle</text><rect x=\"162\" y=\"81\" width=\"76\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"200\" y=\"101\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Father</text><ellipse cx=\"340\" cy=\"96\" rx=\"40\" ry=\"16\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"340\" y=\"101\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Aunt</text><line x1=\"200\" y1=\"111\" x2=\"200\" y2=\"150\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"340\" y1=\"112\" x2=\"340\" y2=\"150\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"70\" y1=\"111\" x2=\"70\" y2=\"150\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"32\" y=\"150\" width=\"76\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"70\" y=\"170\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Cousin</text><rect x=\"162\" y=\"150\" width=\"76\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"200\" y=\"170\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Me</text><ellipse cx=\"340\" cy=\"165\" rx=\"40\" ry=\"16\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"340\" y=\"170\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Cousin</text><text x=\"216\" y=\"204\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"13\">Box = male, oval = female</text></svg>",
+       "say": "Grandfather and grandmother have three children: uncle, father and aunt. The son of the uncle is a cousin. The daughter of the aunt is a cousin too."
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "title": "List of relations",
+     "head": [
+      "Who",
+      "Relation",
+      "Who",
+      "Relation"
+     ],
+     "rows": [
+      [
+       "father's father",
+       "grandfather",
+       "mother's brother",
+       "uncle"
+      ],
+      [
+       "father's brother",
+       "uncle",
+       "uncle's wife",
+       "aunt"
+      ],
+      [
+       "father's sister",
+       "aunt",
+       "mother's sister",
+       "aunt"
+      ],
+      [
+       "uncle's or aunt's child",
+       "cousin",
+       "husband's brother",
+       "brother-in-law"
+      ],
+      [
+       "brother's or sister's son",
+       "nephew",
+       "husband's sister",
+       "sister-in-law"
+      ],
+      [
+       "brother's or sister's daughter",
+       "niece",
+       "son's wife",
+       "daughter-in-law"
+      ],
+      [
+       "brother's wife",
+       "sister-in-law",
+       "daughter's husband",
+       "son-in-law"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "Solve the sentence step by step along the chain. \"The son of the only son of my mother's father.\"",
+      "Mother's father = grandfather. His son = uncle. The uncle's son = **cousin**.",
+      "If two mothers are sisters, their children are **cousins**.",
+      "If you do not know whether it is a boy or a girl, do not decide \"brother\". You can only say sibling."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Four kinds of statements",
+   "goal": "A figure for each one",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 432 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><ellipse cx=\"75\" cy=\"66\" rx=\"66\" ry=\"52\" fill=\"#d6eaf8\" fill-opacity=\"0.75\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"75\" y=\"32\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">B</text><ellipse cx=\"75\" cy=\"78\" rx=\"34\" ry=\"26\" fill=\"#fdebd0\" fill-opacity=\"0.75\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"75\" y=\"83\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">A</text><text x=\"75\" y=\"142\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">All A are B</text><ellipse cx=\"190\" cy=\"66\" rx=\"42\" ry=\"42\" fill=\"#fdebd0\" fill-opacity=\"0.75\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"176\" y=\"70\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">A</text><ellipse cx=\"242\" cy=\"66\" rx=\"42\" ry=\"42\" fill=\"#d6eaf8\" fill-opacity=\"0.75\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"256\" y=\"70\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">B</text><text x=\"216\" y=\"142\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Some A are B</text><ellipse cx=\"330\" cy=\"66\" rx=\"32\" ry=\"38\" fill=\"#fdebd0\" fill-opacity=\"0.75\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"330\" y=\"71\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">A</text><ellipse cx=\"398\" cy=\"66\" rx=\"30\" ry=\"38\" fill=\"#d6eaf8\" fill-opacity=\"0.75\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"398\" y=\"71\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">B</text><text x=\"362\" y=\"142\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">No A is B</text></svg>",
+       "say": "In the first, A is fully inside B. In the second, the two cross each other. In the third, the two are fully separate."
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "title": "What follows from one statement?",
+     "head": [
+      "Statement",
+      "Definitely follows",
+      "Does not follow"
+     ],
+     "rows": [
+      [
+       "All A are B",
+       "Some B are A",
+       "All B are A"
+      ],
+      [
+       "Some A are B",
+       "Some B are A",
+       "All A are B"
+      ],
+      [
+       "No A is B",
+       "No B is A",
+       "Some A are B"
+      ],
+      [
+       "Some A are not B",
+       "nothing more",
+       "Some B are not A"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "Even if a statement is wrong in real life, **take it as true**. \"All books are trees\" is allowed too.",
+      "\"Some\" means at least one. It may even be all."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Two statements and a conclusion",
+   "goal": "Certain or only possible",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Rules for pairs",
+     "head": [
+      "Statements",
+      "Sure conclusion"
+     ],
+     "rows": [
+      [
+       "All A are B, all B are C",
+       "All A are C"
+      ],
+      [
+       "Some A are B, all B are C",
+       "Some A are C"
+      ],
+      [
+       "All A are B, no B is C",
+       "No A is C"
+      ],
+      [
+       "Some A are B, no B is C",
+       "Some A are not C"
+      ],
+      [
+       "Some A are B, some B are C",
+       "nothing sure about A and C"
+      ],
+      [
+       "All A are B, some B are C",
+       "nothing sure about A and C"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "**Example:** some carpenters are masons. All masons are potters. → Some carpenters are potters. \"All carpenters are potters\" does not follow.",
+      "**Method:** try to draw even one figure that makes the conclusion **false**. If you can draw it, the conclusion is not sure.",
+      "**Example:** all mobiles are laptops. Some smartwatches are laptops.",
+      "The smartwatches can be drawn outside the mobiles. So no relation between them is sure.",
+      "No conclusion follows from two \"some\" statements."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Marks: right and wrong answers",
+   "goal": "Take all as right, then count the loss",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Marks: right and wrong answers",
+     "items": [
+      "30 questions. 2 marks for a right answer, 1 mark cut for a wrong one. Marks got: 30. How many wrong?",
+      "If all were right: 2 × 30 = 60. Short by 30.",
+      "For one wrong answer 2 marks are not got and 1 is cut. That is **3** less.",
+      "Wrong answers 30 ÷ 3 = **10**. Right 20.",
+      "Check: 20 × 2 − 10 × 1 = 30."
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "Formula: wrong = (full marks − marks got) ÷ (marks for right + marks cut).",
+      "If no marks are cut for a wrong answer, divide only by the marks for a right one."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Heads and legs",
+   "goal": "Take all as two-legged",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Heads and legs",
+     "items": [
+      "24 heads, 66 legs. How many ducks and how many deer?",
+      "If all were ducks, legs 24 × 2 = 48. Extra 66 − 48 = 18.",
+      "Each deer has 2 extra legs. Deer 18 ÷ 2 = **9**. Ducks 24 − 9 = **15**.",
+      "Check: 9 × 4 + 15 × 2 = 66.",
+      "Bicycles and rickshaws differ by 1 wheel. Then divide by 1."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Time of reaching and trains",
+   "goal": "Make the units the same",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Time of reaching and trains",
+     "items": [
+      "**Time = distance ÷ speed.** 140 km at 40 km per hour → 3.5 hours.",
+      "It left at 12:15 in the afternoon → 12:15 + 3:30 = **3:45**.",
+      "Change decimal hours into minutes: 0.5 hour = 30 minutes, 0.25 = 15, 0.75 = 45.",
+      "**km per hour → metres per second:** multiply by 5/18. 54 × 5/18 = 15.",
+      "**Crossing a pole:** distance = length of the train. For a 270 m train, 270 ÷ 15 = **18 seconds**.",
+      "**Crossing a bridge:** distance = train + bridge. 300 + 200 = 500 m, 72 km per hour = 20 m/s → 25 seconds."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Formulae",
+   "goal": "all formulae in one table",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulae",
+     "head": [
+      "What",
+      "Formula",
+      "Signs / unit"
+     ],
+     "rows": [
+      [
+       "Wrong answers",
+       "(full − got) ÷ (marks + marks cut)",
+       "(60 − 30) ÷ 3 = 10"
+      ],
+      [
+       "Four-legged animals",
+       "(legs − 2 × heads) ÷ 2",
+       "(66 − 48) ÷ 2 = 9"
+      ],
+      [
+       "Time",
+       "distance ÷ speed",
+       "140 ÷ 40 = 3.5 hours"
+      ],
+      [
+       "Change of speed unit",
+       "× 5/18",
+       "km/h to m/s"
+      ],
+      [
+       "Crossing a pole",
+       "length of train ÷ speed",
+       "270 ÷ 15"
+      ],
+      [
+       "Crossing a bridge",
+       "(train + bridge) ÷ speed",
+       "500 ÷ 20"
+      ]
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Statements and conclusions",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "(A) follows; (B) does not follow → Only A is true."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "\"All A are B\" does not give \"all B are A\" — only \"some B are A\"."
+     ]
+    }
+   ],
+   "say": [
+    "An inference \"follows\" only if it stays true whenever the statements are true. Not because it"
+   ],
+   "keys": [
+    "r7syllog"
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Statements and conclusions, more kinds",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "\"Some clocks are not bags.\" stays true in every diagram that keeps the statements true — so it is certain."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "\"All A are B\" gives \"some B are A\" for sure, but not \"all B are A\"."
+     ]
+    }
+   ],
+   "say": [
+    "A Venn diagram of three groups can be drawn in many ways that keep the statements"
+   ],
+   "keys": [
+    "r7syllog2"
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Marks: right and wrong attempts",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "All right: 3 × 25 = 75. Got 39, so 36 short. One mistake = 3 + 1 = 4 marks → mistakes 36 ÷ 4 = 9; right 25 − 9 = 16. Check: 3 × 16 − 1 × 9 = 39 ✔."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "Check back: right × marks − wrong × cut = the score."
+     ]
+    }
+   ],
+   "say": [
+    "First find the marks if everything were right. Each mistake costs twice: the marks for a"
+   ],
+   "keys": [
+    "r7score"
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Heads and legs",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "All ducks: 18 × 2 = 36 legs. Extra 52 − 36 = 16 → deer 16 ÷ 2 = 8; ducks 18 − 8 = 10. Check: 4 × 8 + 2 × 10 = 52 ✔."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "Check back: do both the heads and the legs match?"
+     ]
+    }
+   ],
+   "say": [
+    "Pretend every animal has two legs and count. The extra legs belong only to the four-legged"
+   ],
+   "keys": [
+    "r7legs"
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Arrival time (distance ÷ speed) and a train passing a pole",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "150 ÷ 60 = 2.5 hours = 2 h 30 min; 9:45 a.m. + 2:30 = 12:15 p.m.."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "At the end see whether a.m. turns into p.m. (did it pass 12?)."
+     ]
+    }
+   ],
+   "say": [
+    "Time = distance ÷ speed. Decimal hours in minutes: 0.25 = 15, 0.5 = 30, 0.75"
+   ],
+   "keys": [
+    "r7arrive"
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Relationships",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "Say the relation aloud step by step: \"father's sister = aunt, aunt's daughter = cousin\". One relation per step."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "Draw a small tree: male square , female white circle — answer in 15 seconds."
+     ]
+    }
+   ],
+   "say": [
+    "Relations are a family tree: grandparents on top, parents and uncles/aunts in the middle, you and"
+   ],
+   "keys": [
+    "relation"
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "Information-table puzzle (who has which subject)",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "When you read the question, look only at that row or that column of the table. You need not read the whole puzzle again."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "When the table is full, see that the number of ✓ in each subject agrees with the facts."
+     ]
+    }
+   ],
+   "say": [
+    "Draw a table with names in rows and subjects in columns. Put ✓ or ✗ for"
+   ],
+   "keys": [
+    "n8q_table"
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "Types of questions and how to solve them",
+   "goal": "Know the type, then use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Type",
+      "How to know it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Information puzzle",
+       "Four or five names and likings",
+       "Table of ✓ and ✗"
+      ],
+      [
+       "Relation",
+       "\"of my mother…\"",
+       "Go along the chain"
+      ],
+      [
+       "Statements",
+       "All, some, no",
+       "Venn diagrams"
+      ],
+      [
+       "Marks",
+       "Right +, wrong −",
+       "Take all as right"
+      ],
+      [
+       "Heads and legs",
+       "Two kinds of animals",
+       "Take all as 2-legged"
+      ],
+      [
+       "Time",
+       "Starting time and speed",
+       "Distance ÷ speed"
+      ],
+      [
+       "Train",
+       "Pole or bridge",
+       "Change to m/s"
+      ]
+     ]
+    }
+   ],
+   "n": 20
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "Follow every step",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "All got first class in Marathi. Raj, Alka, Prasad in Maths. Vaibhav, Alka, Prasad in History. Both boys of Maths in English too. In how many subjects did Prasad get it?",
+       "Marathi, Maths, History. The boys in Maths are Raj and Prasad, so English too → **4**."
+      ],
+      [
+       "Aparna wrote an essay and a play. Nisha and Vijay wrote all except the essay. Akhil wrote all except the story and the poem. What did all write?",
+       "Play: Aparna, Nisha, Vijay and Akhil, all four → **play**."
+      ],
+      [
+       "Looking at a photo Seema said, \"She is the daughter of the only daughter of my father.\" Who is she to Seema?",
+       "The only daughter of the father = Seema herself → **daughter**."
+      ],
+      [
+       "A is the brother of B. B is the mother of C. Who is A to C?",
+       "Mother's brother → **uncle**."
+      ],
+      [
+       "All roses are flowers. No flower is a stone. What is the conclusion?",
+       "Roses are fully inside flowers. Flowers and stones are separate → **no rose is a stone**."
+      ],
+      [
+       "Some pens are pencils. Some pencils are notebooks. Is \"some pens are notebooks\" sure?",
+       "A figure can be drawn with pens and notebooks separate → **not sure**."
+      ],
+      [
+       "40 questions, right +4, wrong −1. Marks got 110. How many wrong?",
+       "Full marks 160. Short by 50. 5 for each wrong one → **10**."
+      ],
+      [
+       "35 heads and 100 legs. How many cows and how many hens?",
+       "100 − 70 = 30, 30 ÷ 2 → **15 cows, 20 hens**."
+      ],
+      [
+       "A bus left at 6:15 in the morning. It goes 105 km at 60 km per hour. When will it reach?",
+       "105 ÷ 60 = 1.75 hours = 1 hour 45 minutes → **8:00**."
+      ],
+      [
+       "A 150 m train at 90 km per hour crosses a 250 m bridge. How many seconds?",
+       "90 × 5/18 = 25. 400 ÷ 25 → **16 seconds**."
+      ],
+      [
+       "20 vehicles, bicycles and rickshaws. 48 wheels. How many rickshaws?",
+       "All bicycles: 40 wheels. Extra 8, difference 1 → **8 rickshaws**."
+      ]
+     ]
+    }
+   ],
+   "n": 21
+  },
+  {
+   "t": "step",
+   "title": "Try it yourself",
+   "goal": "Cover the answer and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "14 questions, answer in brackets",
+     "items": [
+      "Who is your mother's sister? [aunt]",
+      "Who is the only son of your father's father? [father]",
+      "Who is a daughter's husband? [son-in-law]",
+      "All A are B. Is \"all B are A\" sure? [no]",
+      "No cat is a bird. Is \"no bird is a cat\" sure? [yes]",
+      "25 questions, +4, −1, marks 95. Wrong? [1]",
+      "25 chances, +5, −1, marks 77. Misses? [8]",
+      "30 heads, 78 legs. Four-legged ones? [9]",
+      "36 km per hour = how many m/s? [10]",
+      "180 m train at 12 m/s. Seconds to cross a pole? [15]",
+      "10:20 in the morning + 2.5 hours? [12:50]",
+      "Who is my son's mother's brother to my wife? [brother]",
+      "All A are B, all B are C. Is \"all A are C\" sure? [yes]",
+      "What does \"at most two\" mean? [0, 1 or 2]"
+     ]
+    }
+   ],
+   "n": 22
+  },
+  {
+   "t": "step",
+   "title": "Revision: the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is ready",
+     "items": [
+      "In a puzzle, first the table, then the question.",
+      "\"Except\" means leaving that one out.",
+      "Go along the chain of relations and draw a tree.",
+      "From \"all A are B\" we get \"some B are A\".",
+      "If you can draw a figure that makes a conclusion false, it is not sure.",
+      "Marks: take all as right and count the loss.",
+      "Legs: take all as two-legged and count the extra.",
+      "km/h × 5/18 = m/s."
+     ]
+    }
+   ],
+   "n": 23
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Fill ✗ first",
+       "Fill the sentences that say \"not\" first. The table is completed soon."
+      ],
+      [
+       "Multiples of 18",
+       "18, 36, 54, 72, 90 km/h = 5, 10, 15, 20, 25 m/s."
+      ],
+      [
+       "Trick of legs",
+       "Legs ÷ 2 − heads = four-legged animals. 33 − 24 = 9."
+      ],
+      [
+       "\"The only daughter of my father\"",
+       "If the speaker is a girl, it is the girl herself."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 24
+  },
+  {
+   "t": "trap",
+   "title": "Common mistakes",
+   "items": [
+    "See if the right or the wrong ones are asked. Both numbers are in the options.",
+    "Do not draw a conclusion from your own knowledge. Use only the given statements.",
+    "While crossing a bridge add the length of the train too.",
+    "After 12 noon, count the time from 1.",
+    "3.5 hours is not 3 hours 50 minutes. It is 3 hours 30 minutes.",
+    "If \"did not get\" is asked, pick the name with ✗. If two subjects are asked, there must be ✓ in both columns."
+   ]
+  }
+ ]
+}

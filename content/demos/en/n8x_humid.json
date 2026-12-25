@@ -1,0 +1,36 @@
+{
+ "kind": "n8x_humid",
+ "items": [
+  {
+   "title": "Relative humidity",
+   "goal": "Relative = absolute ÷ vapour holding capacity × 100",
+   "demo": {
+    "title": "Find the per cent",
+    "q": "One cubic metre of air has 12 grams of vapour. At that temperature it can hold 48 grams. What is the relative humidity?",
+    "opts": {
+     "A": "4%",
+     "B": "25%",
+     "C": "400%",
+     "D": "36%"
+    },
+    "steps": [
+     {
+      "h": "Step 1: divide",
+      "board": [
+       "12 ÷ 48 = 1 ÷ 4"
+      ]
+     },
+     {
+      "h": "Step 2: per cent",
+      "board": [
+       "1 ÷ 4 × 100 = 25%"
+      ],
+      "again": "How much is filled out of what the air can hold, in per cent."
+     }
+    ],
+    "answer": "So the correct answer is B, 25%.",
+    "trap": "400% means the division was done upside down; relative humidity is never more than 100%."
+   }
+  }
+ ]
+}

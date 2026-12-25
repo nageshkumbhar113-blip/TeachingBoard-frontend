@@ -1,0 +1,38 @@
+{
+ "kind": "n8q_oddNum",
+ "items": [
+  {
+   "title": "The odd number",
+   "goal": "Test the property of each number: prime, square, cube, divisible",
+   "demo": {
+    "title": "Which does not fit the group",
+    "q": "Find the odd number: 27, 64, 125, 144",
+    "opts": {
+     "A": "27",
+     "B": "64",
+     "C": "125",
+     "D": "144"
+    },
+    "steps": [
+     {
+      "h": "Step 1: know each number",
+      "board": [
+       "27 = 3³, 64 = 4³, 125 = 5³",
+       "144 = 12², but it is not a cube"
+      ]
+     },
+     {
+      "h": "Step 2: choose",
+      "board": [
+       "The other three are perfect cubes",
+       "So 144 is different"
+      ],
+      "again": "64 is also a square (8²). But the property that three numbers share is being a cube."
+     }
+    ],
+    "answer": "So the correct answer is D, 144.",
+    "trap": "Do not think 64 is different because it is a square. Find the rule that three numbers share."
+   }
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "kind": "n8m_varK",
+ "items": [
+  {
+   "title": "Variation: find k",
+   "goal": "Direct y = kx; inverse xy = k",
+   "demo": {
+    "title": "Find the value",
+    "q": "x varies inversely as y. When x = 6, y = 10. When x = 15, y = ?",
+    "opts": {
+     "A": "25",
+     "B": "4",
+     "C": "9",
+     "D": "6"
+    },
+    "steps": [
+     {
+      "h": "Step 1: k",
+      "board": [
+       "Inverse: x × y = k",
+       "6 × 10 = 60"
+      ]
+     },
+     {
+      "h": "Step 2: y",
+      "board": [
+       "15 × y = 60, y = 4"
+      ]
+     }
+    ],
+    "answer": "So the correct answer is B, 4.",
+    "trap": "25 comes from taking direct variation. In inverse variation one increases and the other decreases."
+   }
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "kind": "g2_quadRatio",
+ "items": [
+  {
+   "title": "Ratio of angles",
+   "goal": "The angles of a quadrilateral add up to 360°",
+   "demo": {
+    "title": "The biggest angle",
+    "q": "The angles of a quadrilateral are in the ratio 2 : 3 : 4 : 6. What is the biggest angle?",
+    "opts": {
+     "A": "144°",
+     "B": "96°",
+     "C": "120°",
+     "D": "72°"
+    },
+    "steps": [
+     {
+      "h": "Step 1: one part",
+      "board": [
+       "2 + 3 + 4 + 6 = 15",
+       "360° ÷ 15 = 24°"
+      ]
+     },
+     {
+      "h": "Step 2: the biggest",
+      "board": [
+       "6 × 24° = 144°"
+      ],
+      "again": "In a triangle the parts are of 180, in a quadrilateral they are of 360."
+     }
+    ],
+    "answer": "So the correct answer is A, 144°."
+   }
+  }
+ ]
+}

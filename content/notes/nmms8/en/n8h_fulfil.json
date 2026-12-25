@@ -1,0 +1,826 @@
+{
+ "id": "n8h_fulfil",
+ "lesson": "स्वातंत्र्यलढ्याची परिपूर्ती",
+ "full": 1,
+ "title": "Fulfilment of the Struggle for Independence",
+ "sub": "Merger of the princely states, Junagad, Hyderabad, Kashmir, French colonies, Dadra and Nagar Haveli, and the liberation of Goa",
+ "read_min": 40,
+ "paper_q": "About 0.8 questions",
+ "src": "Balbharati Std 7-8 (own words); past NMMS papers 2020-2026",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 2,
+     "topic": "Person → Role",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_h_fulfil_what",
+      "n8f_h_fulfil_who",
+      "n8f_h_fulfil_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Event → Time",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_h_fulfil_what",
+      "n8f_h_fulfil_who",
+      "n8f_h_fulfil_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Correct / wrong statement",
+     "form": "Statements",
+     "keys": [
+      "n8f_h_fulfil_ok",
+      "n8f_h_fulfil_bad",
+      "n8f_h_fulfil_two",
+      "n8f_h_fulfil_all"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Correct order",
+     "form": "Put in order",
+     "keys": [
+      "n8f_h_fulfil_order"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Mixed questions of this topic",
+     "form": "Extra practice",
+     "keys": [
+      "tc_hi_mod_who",
+      "tc_hi_mod_what",
+      "tc_hi_mod_match",
+      "tc_hi_mod_stmt",
+      "tc_hi_mod_order",
+      "tc_hi_mod_ok",
+      "tc_hi_mod_bad",
+      "tc_hi_mod_tf",
+      "tc_hi_mod_two"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "How the paper asks it",
+   "goal": "4 past questions, 2023-24, 2024-25, 2025-26",
+   "min": 2,
+   "blocks": [],
+   "say": [
+    "Past NMMS papers have asked 4 questions on this lesson. All of them are given at the end with solutions."
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Fulfilment of the Struggle for Independence",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Princely states and Praja Mandals"
+      },
+      {
+       "h": "Sardar Patel and the Instrument of Accession"
+      },
+      {
+       "h": "Merger of Junagad"
+      },
+      {
+       "h": "Hyderabad freedom struggle and Marathwada"
+      },
+      {
+       "h": "Problem of Kashmir"
+      },
+      {
+       "h": "Merger of the French colonies"
+      },
+      {
+       "h": "Struggle for the liberation of Goa"
+      }
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Definitions",
+     "items": [
+      "**Princely state:** a state ruled by a king or a nawab under British supremacy.",
+      "**Praja Mandal:** a people's organisation that worked for the interest and rights of the people in a princely state.",
+      "**Merger:** the joining of one territory with another country.",
+      "**Instrument of Accession:** the agreement to join India.",
+      "**Autocratic rule:** all power in the hands of one person.",
+      "**Plebiscite:** taking the vote of all the people on one question.",
+      "**Razakar:** the organisation formed by Kasim Rizvi. It used atrocities to suppress the demand for merger.",
+      "**Gomantak:** another name of Goa."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Which problems were left?",
+   "goal": "Free, but the map was not complete",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 161\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><text x=\"215\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Problems left after Independence</text><rect x=\"105\" y=\"32\" width=\"220\" height=\"30\" rx=\"7\" fill=\"#f9e79f\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"51\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">After 15 August 1947</text><line x1=\"215\" y1=\"62\" x2=\"215\" y2=\"74\" stroke=\"#666\" stroke-width=\"2\"/><rect x=\"6\" y=\"88\" width=\"134\" height=\"62\" rx=\"7\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"73\" y=\"107\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Princely states</text><text x=\"73\" y=\"123\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Junagad, Hyderabad,</text><text x=\"73\" y=\"139\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Kashmir</text><line x1=\"215\" y1=\"74\" x2=\"73\" y2=\"74\" stroke=\"#666\" stroke-width=\"2\"/><line x1=\"73\" y1=\"74\" x2=\"73.0\" y2=\"80.0\" stroke=\"#666\" stroke-width=\"2\"/><polygon points=\"73,87 69.1,78.9 76.9,78.9\" fill=\"#666\"/><rect x=\"148\" y=\"88\" width=\"134\" height=\"62\" rx=\"7\" fill=\"#fdebd0\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"107\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">French colonies</text><text x=\"215\" y=\"123\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Chandranagar,</text><text x=\"215\" y=\"139\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Puducherry</text><line x1=\"215\" y1=\"74\" x2=\"215\" y2=\"74\" stroke=\"#666\" stroke-width=\"2\"/><line x1=\"215\" y1=\"74\" x2=\"215.0\" y2=\"80.0\" stroke=\"#666\" stroke-width=\"2\"/><polygon points=\"215,87 211.1,78.9 218.9,78.9\" fill=\"#666\"/><rect x=\"290\" y=\"88\" width=\"134\" height=\"62\" rx=\"7\" fill=\"#d5f5e3\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"357\" y=\"107\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Portuguese colonies</text><text x=\"357\" y=\"123\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Goa, Dadra and</text><text x=\"357\" y=\"139\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Nagar Haveli</text><line x1=\"215\" y1=\"74\" x2=\"357\" y2=\"74\" stroke=\"#666\" stroke-width=\"2\"/><line x1=\"357\" y1=\"74\" x2=\"357.0\" y2=\"80.0\" stroke=\"#666\" stroke-width=\"2\"/><polygon points=\"357,87 353.1,78.9 360.9,78.9\" fill=\"#666\"/></svg>",
+       "say": "Three problems were left after Independence: the princely states, the French colonies and the Portuguese colonies."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Which problems were left?",
+     "items": [
+      "The princely states had the right to join India or Pakistan, or to stay independent.",
+      "If all of them had stayed independent, India would have broken into many parts.",
+      "The Portuguese and the French had not given up their territories."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Princely states and Praja Mandals",
+   "goal": "More than 600 states",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Princely states and Praja Mandals",
+     "items": [
+      "There were **more than 600** small and big princely states in India.",
+      "The **Non-Cooperation Movement** brought political awakening there. **Praja Mandals** were formed.",
+      "**1927:** all the Praja Mandals together formed the **All India States People's Conference**."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Sardar Patel and the Instrument of Accession",
+   "goal": "Trust and firmness",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Sardar Patel and the Instrument of Accession",
+     "items": [
+      "Home Minister at that time: **Sardar Vallabhbhai Patel**.",
+      "He took the rulers into confidence. He prepared an **Instrument of Accession** that all could accept.",
+      "He convinced them that joining India was good for them.",
+      "**Three exceptions:** Junagad, Hyderabad, Kashmir. All the other states merged."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Merger of Junagad",
+   "goal": "The people wanted India",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Merger of Junagad",
+     "items": [
+      "Junagad was a princely state in **Saurashtra**.",
+      "The people wanted India. The **Nawab** wanted Pakistan.",
+      "The people opposed him strongly. The Nawab left for Pakistan.",
+      "**February 1948:** Junagad merged into India."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Hyderabad: the situation",
+   "goal": "Largest princely state of India",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Hyderabad: the situation",
+     "items": [
+      "Languages: **Telugu, Kannada, Marathi**. Rule: autocratic, by the **Nizam**. The people had no civil or political rights.",
+      "**1938:** **Swami Ramananda Tirth** formed the Hyderabad State Congress. The Nizam banned it.",
+      "Associates: Narayan Reddy, Siraj-ul-Hasan Tirmiji, **P. V. Narasimha Rao**, **Govindbhai Shroff**."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Three Parishads of three regions",
+     "head": [
+      "Region",
+      "Organisation"
+     ],
+     "rows": [
+      [
+       "Telangana",
+       "Andhra Parishad"
+      ],
+      [
+       "Marathwada",
+       "Maharashtra Parishad"
+      ],
+      [
+       "Karnataka",
+       "Karnataka Parishad"
+      ]
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Hyderabad: police action",
+   "goal": "Operation Polo",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 274\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><text x=\"215\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">How did Hyderabad merge?</text><rect x=\"40\" y=\"32\" width=\"350\" height=\"30\" rx=\"7\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"51\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">1938: State Congress, banned by Nizam</text><line x1=\"215\" y1=\"63\" x2=\"215.0\" y2=\"75.0\" stroke=\"#444\" stroke-width=\"2.5\"/><polygon points=\"215,82 211.1,73.9 218.9,73.9\" fill=\"#444\"/><rect x=\"40\" y=\"83\" width=\"350\" height=\"30\" rx=\"7\" fill=\"#fdebd0\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"102\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">July 1947: resolution to join India</text><line x1=\"215\" y1=\"114\" x2=\"215.0\" y2=\"126.0\" stroke=\"#444\" stroke-width=\"2.5\"/><polygon points=\"215,133 211.1,124.9 218.9,124.9\" fill=\"#444\"/><rect x=\"40\" y=\"134\" width=\"350\" height=\"30\" rx=\"7\" fill=\"#d5f5e3\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"153\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Nizam opposes, Razakar atrocities</text><line x1=\"215\" y1=\"165\" x2=\"215.0\" y2=\"177.0\" stroke=\"#444\" stroke-width=\"2.5\"/><polygon points=\"215,184 211.1,175.9 218.9,175.9\" fill=\"#444\"/><rect x=\"40\" y=\"185\" width=\"350\" height=\"30\" rx=\"7\" fill=\"#f4ecf7\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"204\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">13 Sept 1948: Operation Polo begins</text><line x1=\"215\" y1=\"216\" x2=\"215.0\" y2=\"228.0\" stroke=\"#444\" stroke-width=\"2.5\"/><polygon points=\"215,235 211.1,226.9 218.9,226.9\" fill=\"#444\"/><rect x=\"40\" y=\"236\" width=\"350\" height=\"30\" rx=\"7\" fill=\"#fadbd8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"255\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">17 Sept 1948: Nizam surrenders</text></svg>",
+       "say": "The Nizam opposed the merger and the Razakars committed atrocities. Operation Polo began on 13 September 1948. The Nizam surrendered on 17 September."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Hyderabad: police action",
+     "items": [
+      "**Kasim Rizvi** formed the **Razakar** organisation.",
+      "It did not oppress only the Hindus. It also oppressed the **Muslims** who supported the democratic movement.",
+      "The Government of India first **negotiated patiently**. The Nizam did not respond.",
+      "The **Arya Samaj** made a special contribution to this struggle."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Contribution of Marathwada",
+   "goal": "Marathwada Mukti Din",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Contribution of Marathwada",
+     "items": [
+      "Leaders: Swami Ramananda Tirth, Babasaheb Paranjape, Govindbhai Shroff, Anant Bhalerao, **Ashatai Waghmare**, Manikchand Pahade.",
+      "Students joined through the **\"Vande Mataram\"** movement.",
+      "Martyrs: Ved Prakash, Shyamlal, Govind Pansare, Bahirji Shinde, Shridhar Vartak, Janardan Mama, **Shoaib Ullah Khan**.",
+      "**17 September** is **Marathwada Mukti Din**. Marathwada joined free India in **1948**."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Problem of Kashmir",
+   "goal": "Agreement signed by Raja Hari Singh",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Problem of Kashmir",
+     "items": [
+      "Raja **Hari Singh** wanted to stay independent. Pakistan wanted Kashmir.",
+      "**October 1947:** armed intruders attacked at the instigation of Pakistan.",
+      "Hari Singh **signed the Instrument of Accession** with India.",
+      "**After that** the Indian Army was sent. It won back a major part. Some part stayed with Pakistan."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "French colonies",
+   "goal": "A plebiscite showed the way",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 534.5\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><clipPath id=\"cp\"><rect x=\"4\" y=\"26\" width=\"422\" height=\"484.5\"/></clipPath></defs><text x=\"215\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Territories that merged</text><g clip-path=\"url(#cp)\"><path d=\"M16 225 L27.7 232 L42.8 246.2 L61.2 244.5 L57.8 251.5 L39.4 255.1 L56.2 276.4 L72.9 283.4 L89.6 276.4 L94.6 262.2 L98 255.1 L101.3 269.3 L101.3 287 L103 313.6 L106.3 340.2 L114.7 366.7 L124.7 388 L134.7 414.6 L144.8 441.2 L159.8 473.1 L166.5 494.3 L181.6 506.8 L191.6 501.4 L193.3 490.8 L206.6 485.5 L211.7 467.8 L220.9 467.8 L220 441.2 L228.4 416.4 L225 393.3 L225 373.8 L240.1 370.3 L261.8 356.1 L280.2 334.8 L307 306.5 L332 294.1 L340.4 271 L357.1 265.7 L373.8 265.7 L398.9 256.9 L420.7 253.3\" fill=\"none\" stroke=\"#5dade2\" stroke-width=\"3\"/></g><g stroke=\"#fff\" stroke-width=\"3\" style=\"paint-order:stroke\"><text x=\"145.4\" y=\"50\" fill=\"#222\" font-size=\"12\">Kashmir</text><text x=\"73.5\" y=\"273.3\" fill=\"#222\" font-size=\"12\">Junagad</text><text x=\"207.3\" y=\"345.9\" fill=\"#222\" font-size=\"12\">Hyderabad</text><text x=\"354.8\" y=\"248.5\" text-anchor=\"end\" fill=\"#222\" font-size=\"12\">Chandranagar</text><text x=\"269.1\" y=\"358.3\" fill=\"#222\" font-size=\"12\">Yanam</text><text x=\"229\" y=\"443.4\" fill=\"#222\" font-size=\"12\">Puducherry</text><text x=\"229\" y=\"461.1\" fill=\"#222\" font-size=\"12\">Karaikal</text><text x=\"139.1\" y=\"447\" text-anchor=\"end\" fill=\"#222\" font-size=\"12\">Mahe</text><text x=\"115.3\" y=\"296.3\" fill=\"#222\" font-size=\"12\">Dadra, Nagar Haveli</text><text x=\"114\" y=\"381.4\" text-anchor=\"end\" fill=\"#222\" font-size=\"12\">Goa</text></g><circle cx=\"136.4\" cy=\"46\" r=\"5\" fill=\"#c0392b\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"64.5\" cy=\"269.3\" r=\"5\" fill=\"#c0392b\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"198.3\" cy=\"341.9\" r=\"5\" fill=\"#c0392b\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"363.8\" cy=\"244.5\" r=\"5\" fill=\"#2e86c1\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"260.1\" cy=\"354.3\" r=\"5\" fill=\"#2e86c1\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"220\" cy=\"439.4\" r=\"5\" fill=\"#2e86c1\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"220\" cy=\"457.1\" r=\"5\" fill=\"#2e86c1\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"148.1\" cy=\"443\" r=\"5\" fill=\"#2e86c1\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"106.3\" cy=\"292.3\" r=\"5\" fill=\"#1e7d32\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"123\" cy=\"377.4\" r=\"5\" fill=\"#1e7d32\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"215\" y=\"526.5\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">Red = states, blue = French, green = Portuguese; line = coast</text></svg>",
+       "say": "Red dots show princely states, blue dots French colonies and green dots Portuguese colonies."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "French colonies",
+     "items": [
+      "Five colonies: **Chandranagar, Puducherry, Karaikal, Mahe, Yanam**.",
+      "**1949:** France held a **plebiscite** in Chandranagar. The people voted for India.",
+      "Chandranagar came to India. Later the other territories also came."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Liberation of Goa: the beginning",
+   "goal": "Kunha and Lohia",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Liberation of Goa: the beginning",
+     "items": [
+      "**Portugal** refused to give up its territories. So the people had to struggle.",
+      "**Dr. T. B. Kunha:** Goa Congress Committee. **Goa Youth League** in Mumbai in **1945**.",
+      "In 1946 Kunha broke the ban on speeches. He was sentenced to **eight years**.",
+      "**Dr. Ram Manohar Lohia:** broke the ban and gave a speech at **Madgaon** in 1946. The Portuguese **deported** him."
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "From Dadra and Nagar Haveli to Goa",
+   "goal": "The end of imperialism",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 262\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><text x=\"215\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Timeline of the fulfilment</text><line x1=\"146\" y1=\"46\" x2=\"146\" y2=\"238\" stroke=\"#999\" stroke-width=\"3\"/><circle cx=\"146\" cy=\"46\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"146\" cy=\"78\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"146\" cy=\"110\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"146\" cy=\"142\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"146\" cy=\"174\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"146\" cy=\"206\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"146\" cy=\"238\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><rect x=\"8\" y=\"34\" width=\"118\" height=\"24\" rx=\"7\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"67\" y=\"50\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1927</text><text x=\"164\" y=\"50\" fill=\"#222\" font-size=\"13\">All India States People's Conference</text><rect x=\"8\" y=\"66\" width=\"118\" height=\"24\" rx=\"7\" fill=\"#fdebd0\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"67\" y=\"82\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">October 1947</text><text x=\"164\" y=\"82\" fill=\"#222\" font-size=\"13\">Kashmir signs the agreement</text><rect x=\"8\" y=\"98\" width=\"118\" height=\"24\" rx=\"7\" fill=\"#d5f5e3\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"67\" y=\"114\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">February 1948</text><text x=\"164\" y=\"114\" fill=\"#222\" font-size=\"13\">Junagad merges</text><rect x=\"8\" y=\"130\" width=\"118\" height=\"24\" rx=\"7\" fill=\"#f4ecf7\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"67\" y=\"146\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Sept 1948</text><text x=\"164\" y=\"146\" fill=\"#222\" font-size=\"13\">Hyderabad merges</text><rect x=\"8\" y=\"162\" width=\"118\" height=\"24\" rx=\"7\" fill=\"#fadbd8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"67\" y=\"178\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1949</text><text x=\"164\" y=\"178\" fill=\"#222\" font-size=\"13\">Chandranagar: plebiscite</text><rect x=\"8\" y=\"194\" width=\"118\" height=\"24\" rx=\"7\" fill=\"#fcf3cf\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"67\" y=\"210\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">2 August 1954</text><text x=\"164\" y=\"210\" fill=\"#222\" font-size=\"13\">Dadra and Nagar Haveli freed</text><rect x=\"8\" y=\"226\" width=\"118\" height=\"24\" rx=\"7\" fill=\"#d1f2eb\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"67\" y=\"242\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">19 Dec 1961</text><text x=\"164\" y=\"242\" fill=\"#222\" font-size=\"13\">Goa liberated</text></svg>",
+       "say": "From October 1947 to December 1961 the territories came to India one by one. Goa was the last."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "From Dadra and Nagar Haveli to Goa",
+     "items": [
+      "The **Azad Gomantak Dal** was formed. It liberated Dadra and Nagar Haveli on **2 August 1954**.",
+      "They took part: Vishwanath Lavande, Rajabhau Wakankar, **Sudhir Phadke**, Nanasaheb Kajrekar.",
+      "**1954:** Goa Mukti Samiti. It sent satyagrahis from Maharashtra.",
+      "Satyagrahis: N. G. Gore, **Senapati Bapat**, Peter Alvares, Mahadevshastri Joshi and Sudhatai. Daring leader: **Mohan Ranade**.",
+      "Negotiations got no response. The army entered Goa in **December 1961**.",
+      "**19 December 1961:** Goa was liberated. The freedom struggle was truly **fulfilled**."
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Person → Role",
+   "goal": "7 rows, from the book",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Person → Role",
+     "head": [
+      "Person",
+      "Role",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Sardar Vallabhbhai Patel",
+       "Prepared the Instrument of Accession and merged the princely states",
+       "Home Minister at that time"
+      ],
+      [
+       "Swami Ramananda Tirth",
+       "Hyderabad State Congress in 1938; led the freedom struggle there",
+       "The Nizam banned it"
+      ],
+      [
+       "Kasim Rizvi",
+       "Associate of the Nizam; \"Razakar\" organisation",
+       "Atrocities on the people"
+      ],
+      [
+       "Raja Hari Singh",
+       "Signed the agreement to join India after the attack of the intruders",
+       "Kashmir"
+      ],
+      [
+       "Dr. T. B. Kunha",
+       "Goa Congress Committee; Goa Youth League in 1945",
+       "Imprisonment of eight years"
+      ],
+      [
+       "Dr. Ram Manohar Lohia",
+       "Broke the ban and gave a speech at Madgaon in 1946",
+       "The Portuguese deported him"
+      ],
+      [
+       "Mohan Ranade",
+       "Daring leader of the struggle to free Goa",
+       "Goa"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "Person → struggle: Swami Ramananda Tirth = Hyderabad State Congress (1938); Kasim Rizvi = Razakar (on the Nizam's side); Dr. T. B. Kunha = Goa Congress Committee, Goa Youth League; Lohia = Madgaon speech (1946); Mohan Ranade = freedom of Goa."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Person → struggle: Swami Ramananda Tirth = Hyderabad State Congress (1938); Kasim Rizvi = Razakar (on"
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Event → Time",
+   "goal": "7 rows, from the book",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Event → Time",
+     "head": [
+      "Event",
+      "Time",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "All India States People's Conference",
+       "1927",
+       "Union of the Praja Mandals of the princely states"
+      ],
+      [
+       "Attack of intruders on Kashmir at the instigation of Pakistan",
+       "October 1947",
+       "The Instrument of Accession came after it"
+      ],
+      [
+       "Junagad merged into India",
+       "February 1948",
+       "The Nawab went to Pakistan"
+      ],
+      [
+       "The Nizam surrendered (Hyderabad merged)",
+       "17 September 1948",
+       "Operation Polo from 13 September"
+      ],
+      [
+       "Plebiscite in Chandranagar",
+       "1949",
+       "French colony"
+      ],
+      [
+       "Dadra and Nagar Haveli liberated",
+       "2 August 1954",
+       "Azad Gomantak Dal"
+      ],
+      [
+       "Goa liberated",
+       "19 December 1961",
+       "The Indian Army entered Goa"
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "All India States People's Conference: 1927."
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Correct and wrong statements",
+   "goal": "One changed word makes a statement wrong",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Statements",
+     "head": [
+      "Correct ✓",
+      "Wrong ✗ (the trap)"
+     ],
+     "rows": [
+      [
+       "There were more than six hundred princely states in India.",
+       "There were only sixty princely states in India."
+      ],
+      [
+       "The Arya Samaj made a special contribution to the Hyderabad freedom struggle.",
+       "No institution took part in the Hyderabad freedom struggle."
+      ],
+      [
+       "Chandranagar, Puducherry, Karaikal, Mahe and Yanam were French colonies.",
+       "Goa was a French colony."
+      ],
+      [
+       "The state of Hyderabad had Telugu, Kannada and Marathi speaking regions.",
+       "The state of Hyderabad had only a Telugu region."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "In every statement look closely at who, what and when."
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Correct order",
+   "goal": "What comes first, what comes next",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Order",
+     "items": [
+      "**Fulfilment of the freedom struggle:** Junagad merged → Hyderabad merged → Chandranagar comes to India → Dadra and Nagar Haveli freed → Goa liberated"
+     ]
+    }
+   ],
+   "say": [
+    "Fulfilment of the freedom struggle: Junagad merged, Hyderabad merged, Chandranagar comes to India, Dadra and Nagar"
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "Assertion and reason",
+   "goal": "Is the reason right, and is it the real reason?",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Examples",
+     "head": [
+      "Assertion (A)",
+      "Reason (R)",
+      "Verdict"
+     ],
+     "rows": [
+      [
+       "The Government of India took police action against Hyderabad.",
+       "The Nizam did not respond to negotiations and the atrocities of the Razakars had increased.",
+       "Both correct, R explains A. Operation Polo"
+      ],
+      [
+       "The army had to be sent to liberate Goa.",
+       "Portugal did not respond to negotiations.",
+       "Both correct, R explains A. December 1961"
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "First see whether the assertion is right, then the reason, and last whether that reason explains it."
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "Types of questions and how to solve them",
+   "goal": "Know the type, then use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Type",
+      "How to know it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Princely state and ruler",
+       "Nawab, Nizam, Raja",
+       "Junagad, Hyderabad, Kashmir"
+      ],
+      [
+       "Group or action",
+       "Polo, Azad Gomantak",
+       "Hyderabad; Dadra and Nagar Haveli"
+      ],
+      [
+       "Date",
+       "17 September, 19 December, 2 August",
+       "Marathwada, Goa, Dadra"
+      ],
+      [
+       "Whose colony?",
+       "Mahe, Daman, Yanam",
+       "Recall the five French ones; the rest are Portuguese"
+      ],
+      [
+       "Order in time",
+       "Order in which the territories merged",
+       "1947, 48, 48, 49, 54, 61"
+      ]
+     ]
+    }
+   ],
+   "n": 20
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "Follow every step",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "Which was the largest princely state in India?",
+       "Ruled by the Nizam, three languages → **Hyderabad**."
+      ],
+      [
+       "In which year did Marathwada join free India?",
+       "It was part of Hyderabad state. 17 September → **1948**."
+      ],
+      [
+       "Which leader broke the ban at Madgaon and was deported?",
+       "Kunha was sent to jail. The one deported was → **Dr. Ram Manohar Lohia**."
+      ],
+      [
+       "Which group was formed to free Dadra and Nagar Haveli?",
+       "1954, armed attack → **Azad Gomantak Dal**."
+      ],
+      [
+       "For how many days did Operation Polo last?",
+       "13 to 17 September, counting both days → **5 days**."
+      ],
+      [
+       "How many years after Independence was Goa liberated?",
+       "1961 − 1947 → **14 years**."
+      ],
+      [
+       "Find the odd one out: Chandranagar, Mahe, Goa, Karaikal.",
+       "Three were French colonies. Goa was Portuguese → **Goa**."
+      ],
+      [
+       "Did the Indian Army go to Kashmir before or after the agreement?",
+       "Attack → signature → then the army → **after the agreement**."
+      ],
+      [
+       "Put in order: Goa, Junagad, Chandranagar, Hyderabad.",
+       "December 1961, February 1948, 1949, September 1948 → **Junagad, Hyderabad, Chandranagar, Goa**."
+      ],
+      [
+       "What is the main difference between the merger of Chandranagar and of Goa?",
+       "France took the vote of the people. Portugal refused → **one by plebiscite, the other by military action**."
+      ]
+     ]
+    }
+   ],
+   "n": 21
+  },
+  {
+   "t": "step",
+   "title": "Try it yourself",
+   "goal": "Cover the answer and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "14 questions, answer in brackets",
+     "items": [
+      "About how many princely states were there in India? [More than 600]",
+      "When was the All India States People's Conference formed? [1927]",
+      "Who prepared the Instrument of Accession? [Sardar Patel]",
+      "Where is Junagad? [Saurashtra]",
+      "Who formed the Hyderabad State Congress? [Swami Ramananda Tirth]",
+      "Who formed the Razakar organisation? [Kasim Rizvi]",
+      "What was the code name of the police action? [Operation Polo]",
+      "When did the Nizam surrender? [17 September 1948]",
+      "Who was the ruler of Kashmir? [Hari Singh]",
+      "Whose colony was Puducherry? [France]",
+      "Where was the plebiscite held? [Chandranagar]",
+      "Who founded the Goa Youth League? [Dr. T. B. Kunha]",
+      "When were Dadra and Nagar Haveli liberated? [2 August 1954]",
+      "When was Goa liberated? [19 December 1961]"
+     ]
+    }
+   ],
+   "n": 22
+  },
+  {
+   "t": "step",
+   "title": "Revision: the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is ready",
+     "items": [
+      "More than 600 princely states. Exceptions: Junagad, Hyderabad, Kashmir.",
+      "Sardar Patel: Instrument of Accession.",
+      "Hyderabad: Ramananda Tirth, Razakar, Operation Polo, 17 September 1948.",
+      "Kashmir: Hari Singh, October 1947.",
+      "French: Chandranagar, Puducherry, Karaikal, Mahe, Yanam.",
+      "Goa: Kunha, Lohia, Mohan Ranade.",
+      "2 August 1954 Dadra, 19 December 1961 Goa."
+     ]
+    }
+   ],
+   "n": 23
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "French colonies",
+       "Remember five: Chandranagar, Puducherry, Karaikal, Mahe, Yanam."
+      ],
+      [
+       "Three exceptions",
+       "JHK: Junagad, Hyderabad, Kashmir."
+      ],
+      [
+       "Ramananda and Rizvi",
+       "Both begin with R: one for freedom, one to suppress it."
+      ],
+      [
+       "Goa",
+       "19-12-61: the last to be liberated."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 24
+  },
+  {
+   "t": "trap",
+   "title": "Common mistakes",
+   "items": [
+    "Kunha got eight years in jail. Lohia was deported.",
+    "Marathwada was not in free India on 15 August 1947.",
+    "Operation Polo was in Hyderabad, not in Goa.",
+    "Mahe and Yanam were French, not Portuguese.",
+    "The Razakars were on the side of the Nizam and committed atrocities. They were not part of the freedom struggle.",
+    "Hyderabad was the largest princely state; 17 September = Marathwada Mukti Din. Marathwada was not in free India on 15 August 1947."
+   ]
+  }
+ ]
+}

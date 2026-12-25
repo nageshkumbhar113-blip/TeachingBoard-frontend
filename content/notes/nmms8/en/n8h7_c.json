@@ -1,0 +1,875 @@
+{
+ "id": "n8h7_c",
+ "lesson": "7वी: मराठ्यांचा स्वातंत्र्यसंग्राम ते समाजजीवन",
+ "full": 1,
+ "title": "Std 7: War of Independence, the Peshwas and life of the people",
+ "sub": "Sambhaji Maharaj, Rajaram Maharaj, Tarabai, Shahu Maharaj, the Peshwas, Panipat, the Sardar families, the end of the power and life in those days",
+ "read_min": 80,
+ "paper_q": "About 0.6 questions",
+ "src": "Balbharati Std 7-8 (own words); past NMMS papers 2020-2026",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 2,
+     "topic": "Event → Time",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_h7_c_what",
+      "n8f_h7_c_who",
+      "n8f_h7_c_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Correct / wrong statement",
+     "form": "Statements",
+     "keys": [
+      "n8f_h7_c_ok",
+      "n8f_h7_c_bad",
+      "n8f_h7_c_two",
+      "n8f_h7_c_all"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Correct order",
+     "form": "Put in order",
+     "keys": [
+      "n8f_h7_c_order"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Mixed questions of this topic",
+     "form": "Extra practice",
+     "keys": [
+      "tc_hi_mar_who",
+      "tc_hi_mar_what",
+      "tc_hi_mar_match",
+      "tc_hi_mar_stmt",
+      "tc_hi_mar_order",
+      "tc_hi_mar_ok",
+      "tc_hi_mar_bad",
+      "tc_hi_mar_tf",
+      "tc_hi_mar_two"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "How the paper asks it",
+   "goal": "4 past questions, 2020-21, 2021-22, 2023-24, 2024-25",
+   "min": 2,
+   "blocks": [],
+   "say": [
+    "Past NMMS papers have asked 4 questions on this lesson. All of them are given at the end with solutions."
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Std 7: War of Independence, the Peshwas and life of the people",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Valour of Sambhaji Maharaj"
+      },
+      {
+       "h": "Rajaram Maharaj and Maharani Tarabai"
+      },
+      {
+       "h": "Shahu Maharaj and Balaji Vishwanath"
+      },
+      {
+       "h": "Bajirao I"
+      },
+      {
+       "h": "Attock, Panipat and Madhavrao"
+      },
+      {
+       "h": "Holkar, Bhosale, Shinde and other families"
+      },
+      {
+       "h": "Social life, art and architecture"
+      }
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Definitions",
+     "items": [
+      "**Maratha War of Independence:** the fight of 27 years after Shivaji Maharaj, up to the death of Aurangzeb.",
+      "**Chauthai:** one fourth part of the revenue.",
+      "**Sardeshmukhi:** one tenth part of the revenue.",
+      "**Sanad:** an official grant that gives a right.",
+      "**Peshwa:** the chief minister of the Chhatrapati.",
+      "**Rohillas:** Pathans who settled in Rohilkhand, at the foothills of the Himalayas.",
+      "**Vakil-i-Mutlak:** the post with full civil and military authority.",
+      "**Drilled army:** soldiers trained in discipline.",
+      "**Kali and pandhari:** kali means those who worked in the fields. Pandhari means those who did other work in the village."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Chhatrapati Sambhaji Maharaj",
+   "goal": "Many enemies at one time",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 140\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><text x=\"215\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Three phases of the War of Independence</text><rect x=\"6\" y=\"32\" width=\"134\" height=\"28\" rx=\"7\" fill=\"#fadbd8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"73\" y=\"50\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Sambhaji Maharaj</text><rect x=\"6\" y=\"62\" width=\"134\" height=\"70\" rx=\"7\" fill=\"#fff\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"73\" y=\"80\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Up to 1689</text><text x=\"73\" y=\"98\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Ramsej, Goa,</text><text x=\"73\" y=\"116\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Janjira</text><rect x=\"148\" y=\"32\" width=\"134\" height=\"28\" rx=\"7\" fill=\"#fcf3cf\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"50\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Rajaram Maharaj</text><rect x=\"148\" y=\"62\" width=\"134\" height=\"70\" rx=\"7\" fill=\"#fff\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"80\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">1689 to 1700</text><text x=\"215\" y=\"98\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Jinji, Santaji,</text><text x=\"215\" y=\"116\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Dhanaji</text><rect x=\"290\" y=\"32\" width=\"134\" height=\"28\" rx=\"7\" fill=\"#d5f5e3\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"357\" y=\"50\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Maharani Tarabai</text><rect x=\"290\" y=\"62\" width=\"134\" height=\"70\" rx=\"7\" fill=\"#fff\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"357\" y=\"80\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">1700 to 1707</text><text x=\"357\" y=\"98\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Up to Malwa</text><text x=\"357\" y=\"116\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">and Gujarat</text></svg>",
+       "say": "The War of Independence had three phases: Sambhaji Maharaj, Rajaram Maharaj and Maharani Tarabai."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Chhatrapati Sambhaji Maharaj",
+     "items": [
+      "**Prince Akbar**, son of Aurangzeb, rebelled and came to Maharaj. So the Emperor came to the South.",
+      "**Ramsej:** a fort near Nashik. A handful of Marathas defended it for **five years**.",
+      "**Siddi, 1682:** siege of Dandarajpuri, artillery on Janjira. The Mughals invaded, so he had to leave the campaign.",
+      "**Portuguese, 1683:** attack on Revdanda, march on Goa. Hero: **Yesaji Kank**.",
+      "Aurangzeb did not succeed. So he conquered the **Adilshahi and the Qutubshahi**. General **Hambirrao Mohite** fell in battle."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Rule and sacrifice of Sambhaji Maharaj",
+   "goal": "A learned and proud king",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Rule and sacrifice of Sambhaji Maharaj",
+     "items": [
+      "He continued the system of justice and revenue. He gave **Yesubai** powers of administration and her own seal.",
+      "He wrote **\"Budhabhushan\"**, a **Sanskrit** book on polity.",
+      "The French traveller **Abbe Carrey** praised his bravery.",
+      "**Mukarrabkhan** captured him at **Sangameshwar**. He faced death without giving up his self-respect.",
+      "His sacrifice made the fight of the Marathas **stronger**."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Rajaram Maharaj and Jinji",
+   "goal": "Santaji and Dhanaji",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Rajaram Maharaj and Jinji",
+     "items": [
+      "Birth: 24 February 1670, Raigad. Zulfikarkhan laid siege to Raigad.",
+      "**Sacrifice of Yesubai:** she made Rajaram Maharaj the Chhatrapati, not her own son. She went on defending Raigad.",
+      "**5 April 1689:** Rajaram Maharaj escaped from the siege and went to **Jinji**. Raigad fell in November. Yesubai and Shahu were arrested.",
+      "Responsibility: **Ramchandrapant Amatya, Shankaraji Narayan, Santaji Ghorpade, Dhanaji Jadhav**.",
+      "**Santaji Ghorpade and Vithoji Chavan** cut away the golden pinnacles of the Emperor's tent.",
+      "Jinji was defended for nearly **eight years**. **2 March 1700:** he died at Sinhagad."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Maharani Tarabai",
+   "goal": "A struggle of seven years",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Maharani Tarabai",
+     "items": [
+      "Wife of Rajaram Maharaj. She led the fight for **seven years**.",
+      "The Marathas went up to Sironj, Mandsaur, Malwa and Gujarat.",
+      "**Tactics:** take a bribe and hand over the fort. When the Emperor had filled it with grain and ammunition, capture it again.",
+      "Praised by: the historian **Khafikhan** and the poet **Devdatta**.",
+      "**1707:** Aurangzeb died at **Ahmednagar**. The war ended. The Marathas were victorious."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Shahu Maharaj",
+   "goal": "Satara and Kolhapur",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 161\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><text x=\"215\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">The Bhosale family</text><rect x=\"105\" y=\"32\" width=\"220\" height=\"30\" rx=\"7\" fill=\"#f9e79f\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"51\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Chhatrapati Shivaji Maharaj</text><line x1=\"215\" y1=\"62\" x2=\"215\" y2=\"74\" stroke=\"#666\" stroke-width=\"2\"/><rect x=\"6\" y=\"88\" width=\"205\" height=\"62\" rx=\"7\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"108.5\" y=\"107\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Sambhaji Maharaj</text><text x=\"108.5\" y=\"123\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">→ son Shahu Maharaj</text><text x=\"108.5\" y=\"139\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">(Satara)</text><line x1=\"215\" y1=\"74\" x2=\"108.5\" y2=\"74\" stroke=\"#666\" stroke-width=\"2\"/><line x1=\"108.5\" y1=\"74\" x2=\"108.5\" y2=\"80.0\" stroke=\"#666\" stroke-width=\"2\"/><polygon points=\"108.5,87 104.6,78.9 112.4,78.9\" fill=\"#666\"/><rect x=\"219\" y=\"88\" width=\"205\" height=\"62\" rx=\"7\" fill=\"#fdebd0\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"321.5\" y=\"107\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Rajaram Maharaj</text><text x=\"321.5\" y=\"123\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">→ son Shivaji II</text><text x=\"321.5\" y=\"139\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">(Kolhapur)</text><line x1=\"215\" y1=\"74\" x2=\"321.5\" y2=\"74\" stroke=\"#666\" stroke-width=\"2\"/><line x1=\"321.5\" y1=\"74\" x2=\"321.5\" y2=\"80.0\" stroke=\"#666\" stroke-width=\"2\"/><polygon points=\"321.5,87 317.6,78.9 325.4,78.9\" fill=\"#666\"/></svg>",
+       "say": "Shahu Maharaj, son of Sambhaji Maharaj, ruled at Satara. Shivaji the Second, son of Rajaram Maharaj, ruled at Kolhapur."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Shahu Maharaj",
+     "items": [
+      "Plan of Azamshah: a conflict between Tarabai and Shahu Maharaj. So he **released** him.",
+      "Battle at **Khed** on the Bheema. Shahu Maharaj won. Capital: **Satara**.",
+      "**1710:** a separate kingdom at Kolhapur.",
+      "**New policy:** not to fight the Mughals, but to become their **protectors** and expand the power."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Balaji Vishwanath",
+   "goal": "The Peshwa of the sanads",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Balaji Vishwanath",
+     "items": [
+      "Village: **Shrivardhan** in Konkan. Surname: Bhat.",
+      "He won over **Kanhoji Angre**, chief of the navy, to the side of Shahu Maharaj without a war.",
+      "**1719:** with the help of the **Sayyid brothers** he got the sanads of **chauthai and sardeshmukhi** of the Deccan."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Bajirao I",
+   "goal": "North India in twenty years",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 390\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><text x=\"215\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Timeline of the Peshwa period</text><line x1=\"102\" y1=\"46\" x2=\"102\" y2=\"366\" stroke=\"#999\" stroke-width=\"3\"/><circle cx=\"102\" cy=\"46\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"102\" cy=\"78\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"102\" cy=\"110\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"102\" cy=\"142\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"102\" cy=\"174\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"102\" cy=\"206\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"102\" cy=\"238\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"102\" cy=\"270\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"102\" cy=\"302\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"102\" cy=\"334\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"102\" cy=\"366\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><rect x=\"8\" y=\"34\" width=\"74\" height=\"24\" rx=\"7\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"45\" y=\"50\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1719</text><text x=\"120\" y=\"50\" fill=\"#222\" font-size=\"13\">Sanads of chauthai, sardeshmukhi</text><rect x=\"8\" y=\"66\" width=\"74\" height=\"24\" rx=\"7\" fill=\"#fdebd0\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"45\" y=\"82\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1720</text><text x=\"120\" y=\"82\" fill=\"#222\" font-size=\"13\">Bajirao I becomes Peshwa</text><rect x=\"8\" y=\"98\" width=\"74\" height=\"24\" rx=\"7\" fill=\"#d5f5e3\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"45\" y=\"114\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1737</text><text x=\"120\" y=\"114\" fill=\"#222\" font-size=\"13\">March on Delhi</text><rect x=\"8\" y=\"130\" width=\"74\" height=\"24\" rx=\"7\" fill=\"#f4ecf7\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"45\" y=\"146\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1739</text><text x=\"120\" y=\"146\" fill=\"#222\" font-size=\"13\">Siege of Vasai</text><rect x=\"8\" y=\"162\" width=\"74\" height=\"24\" rx=\"7\" fill=\"#fadbd8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"45\" y=\"178\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1752</text><text x=\"120\" y=\"178\" fill=\"#222\" font-size=\"13\">Treaty with the Mughal Emperor</text><rect x=\"8\" y=\"194\" width=\"74\" height=\"24\" rx=\"7\" fill=\"#fcf3cf\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"45\" y=\"210\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1758</text><text x=\"120\" y=\"210\" fill=\"#222\" font-size=\"13\">Maratha flag at Attock</text><rect x=\"8\" y=\"226\" width=\"74\" height=\"24\" rx=\"7\" fill=\"#d1f2eb\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"45\" y=\"242\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1760</text><text x=\"120\" y=\"242\" fill=\"#222\" font-size=\"13\">Battle of Udgir</text><rect x=\"8\" y=\"258\" width=\"74\" height=\"24\" rx=\"7\" fill=\"#eaecee\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"45\" y=\"274\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1761</text><text x=\"120\" y=\"274\" fill=\"#222\" font-size=\"13\">14 January: Panipat</text><rect x=\"8\" y=\"290\" width=\"74\" height=\"24\" rx=\"7\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"45\" y=\"306\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1772</text><text x=\"120\" y=\"306\" fill=\"#222\" font-size=\"13\">Madhavrao dies</text><rect x=\"8\" y=\"322\" width=\"74\" height=\"24\" rx=\"7\" fill=\"#fdebd0\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"45\" y=\"338\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1784</text><text x=\"120\" y=\"338\" fill=\"#222\" font-size=\"13\">Mahadji looks after Delhi</text><rect x=\"8\" y=\"354\" width=\"74\" height=\"24\" rx=\"7\" fill=\"#d5f5e3\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"45\" y=\"370\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1818</text><text x=\"120\" y=\"370\" fill=\"#222\" font-size=\"13\">Battle of Ashti, end of the power</text></svg>",
+       "say": "The line of the Peshwa period runs from the sanads of 1719 to the end in 1818."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Bajirao I",
+     "items": [
+      "**1720:** he became the Peshwa. Term: twenty years.",
+      "**Palkhed:** near Aurangabad. Defeat of the **Nizam**. He accepted the right to chauthai and sardeshmukhi.",
+      "**Malwa:** Chimajiappa with Malharrao Holkar, Ranoji Shinde and Udaji Pawar.",
+      "**Bundelkhand:** **Chhatrasal** asked for help. Bajirao defeated **Bangush**.",
+      "**Bhopal:** the Nizam was defeated again. The Marathas got the Subhedari of Malwa.",
+      "**Vasai:** his brother **Chimajiappa** forced the Portuguese to surrender."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Protection of Delhi, and Attock",
+   "goal": "Nanasaheb Peshwa",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 552.2\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><clipPath id=\"cp\"><rect x=\"4\" y=\"26\" width=\"422\" height=\"502.20000000000005\"/></clipPath></defs><text x=\"215\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Expansion of the Marathas</text><g clip-path=\"url(#cp)\"><path d=\"M16 242.7 L27.7 249.8 L42.8 263.9 L61.2 262.2 L57.8 269.3 L39.4 272.8 L56.2 294.1 L72.9 301.2 L89.6 294.1 L94.6 279.9 L98 272.8 L101.3 287 L101.3 304.7 L103 331.3 L106.3 357.9 L114.7 384.5 L124.7 405.7 L134.7 432.3 L144.8 458.9 L159.8 490.8 L166.5 512.1 L181.6 524.5 L191.6 519.2 L193.3 508.5 L206.6 503.2 L211.7 485.5 L220.9 485.5 L220 458.9 L228.4 434.1 L225 411 L225 391.6 L240.1 388 L261.8 373.8 L280.2 352.6 L307 324.2 L332 311.8 L340.4 288.8 L357.1 283.4 L373.8 283.4 L398.9 274.6 L420.7 271\" fill=\"none\" stroke=\"#5dade2\" stroke-width=\"3\"/></g><g stroke=\"#fff\" stroke-width=\"3\" style=\"paint-order:stroke\"><text x=\"101.9\" y=\"73\" fill=\"#222\" font-size=\"12\">Attock</text><text x=\"185.5\" y=\"165.2\" fill=\"#222\" font-size=\"12\">Delhi</text><text x=\"164.2\" y=\"151\" text-anchor=\"end\" fill=\"#222\" font-size=\"12\">Panipat</text><text x=\"202.3\" y=\"207.7\" fill=\"#222\" font-size=\"12\">Gwalior: Shinde</text><text x=\"163.8\" y=\"269.7\" fill=\"#222\" font-size=\"12\">Indore: Holkar</text><text x=\"109.7\" y=\"291.8\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Vadodara: Gaikwad</text><text x=\"217.3\" y=\"298.1\" fill=\"#222\" font-size=\"12\">Nagpur: Bhosale</text><text x=\"130.4\" y=\"344.2\" fill=\"#222\" font-size=\"12\">Pune: Peshwa</text><text x=\"204.3\" y=\"454.9\" text-anchor=\"end\" fill=\"#222\" font-size=\"12\">Jinji</text></g><circle cx=\"92.9\" cy=\"69\" r=\"5\" fill=\"#c0392b\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"176.5\" cy=\"161.2\" r=\"5\" fill=\"#c0392b\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"173.2\" cy=\"147\" r=\"5\" fill=\"#7d3c98\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"193.3\" cy=\"203.7\" r=\"5\" fill=\"#1e7d32\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"154.8\" cy=\"265.7\" r=\"5\" fill=\"#1e7d32\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"109.7\" cy=\"272.8\" r=\"5\" fill=\"#1e7d32\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"208.3\" cy=\"294.1\" r=\"5\" fill=\"#1e7d32\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"121.4\" cy=\"340.2\" r=\"5\" fill=\"#2e86c1\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"213.3\" cy=\"450.9\" r=\"5\" fill=\"#c0392b\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"215\" y=\"544.2\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">Green = centres of the Sardar families; line = coast</text></svg>",
+       "say": "The Marathas went up to Attock. The green dots are the centres of the Sardar families."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Protection of Delhi, and Attock",
+     "items": [
+      "Peshwa: Balaji Bajirao, that is, **Nanasaheb**.",
+      "**Treaty of April 1752:** the Marathas will protect the Mughal power.",
+      "In return: cash, the chauthai of Punjab, Sindh and other regions, and the Subhedari of Ajmer and Agra.",
+      "**1758:** **Raghunathrao and Malharrao Holkar** captured Punjab. The Maratha flag was raised at **Attock**.",
+      "Attock is in **Pakistan** today."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Third Battle of Panipat",
+   "goal": "14 January 1761",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 274\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><text x=\"215\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Why did Panipat happen?</text><rect x=\"50\" y=\"32\" width=\"330\" height=\"30\" rx=\"7\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"51\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">1752: treaty to protect Delhi</text><line x1=\"215\" y1=\"63\" x2=\"215.0\" y2=\"75.0\" stroke=\"#444\" stroke-width=\"2.5\"/><polygon points=\"215,82 211.1,73.9 218.9,73.9\" fill=\"#444\"/><rect x=\"50\" y=\"83\" width=\"330\" height=\"30\" rx=\"7\" fill=\"#fdebd0\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"102\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">1758: up to Attock</text><line x1=\"215\" y1=\"114\" x2=\"215.0\" y2=\"126.0\" stroke=\"#444\" stroke-width=\"2.5\"/><polygon points=\"215,133 211.1,124.9 218.9,124.9\" fill=\"#444\"/><rect x=\"50\" y=\"134\" width=\"330\" height=\"30\" rx=\"7\" fill=\"#d5f5e3\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"153\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Najibkhan invites Abdali</text><line x1=\"215\" y1=\"165\" x2=\"215.0\" y2=\"177.0\" stroke=\"#444\" stroke-width=\"2.5\"/><polygon points=\"215,184 211.1,175.9 218.9,175.9\" fill=\"#444\"/><rect x=\"50\" y=\"185\" width=\"330\" height=\"30\" rx=\"7\" fill=\"#f4ecf7\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"204\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Buradi Ghat: Dattaji falls</text><line x1=\"215\" y1=\"216\" x2=\"215.0\" y2=\"228.0\" stroke=\"#444\" stroke-width=\"2.5\"/><polygon points=\"215,235 211.1,226.9 218.9,226.9\" fill=\"#444\"/><rect x=\"50\" y=\"236\" width=\"330\" height=\"30\" rx=\"7\" fill=\"#fadbd8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"255\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">14 January 1761: Panipat, defeat</text></svg>",
+       "say": "The treaty to protect Delhi, the march up to Attock, the invitation of Najibkhan and in the end Panipat."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Third Battle of Panipat",
+     "items": [
+      "**Buradi Ghat:** Dattaji Shinde. Though badly wounded, he said, \"If I live, I will fight again.\"",
+      "**Sadashivraobhau:** son of Chimajiappa. Chief of the artillery: **Ibrahimkhan Gardi**. Defeated the Nizam at Udgir in 1760.",
+      "**The battle:** **Vishwasrao**, son of Nanasaheb, fell. Bhau disappeared in the fight. The soldiers lost courage.",
+      "About **one and a half lakh** people were killed.",
+      "The rulers of the North stayed **neutral**. **Surajmal Jat and Rani Kishori** helped the wounded.",
+      "Abdali too had heavy losses. He did not invade again."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Peshwa Madhavrao",
+   "goal": "Rising after the defeat",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Peshwa Madhavrao",
+     "items": [
+      "**Rakshasbhuvan:** near Paithan. Defeat of the Nizam.",
+      "**Moti Talav:** near Srirangapattan. Defeat of **Hyder Ali**.",
+      "The Emperor **Shah Alam** was put on the throne of Delhi.",
+      "For the people: wells, water supply of Pune, a mint, reform of justice. Judge: **Ramshastri Prabhune**.",
+      "**1772:** his death. A great loss to the state.",
+      "**Tipu**, son of Hyder Ali, was killed in **1799** while fighting the British."
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Holkar, Bhosale and Shinde",
+   "goal": "Pillars of the power",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Holkar, Bhosale and Shinde",
+     "items": [
+      "**Malharrao Holkar:** founder of the rule at Indore. Expert in guerilla warfare.",
+      "**Ahilyabai Holkar:** ruled ably for **28 years**. Wells, lakes, ghats, dharamshalas. Temples all over India.",
+      "**Raghuji Bhosale:** the most capable of the Bhosales of Nagpur. Chauthai of Bengal, Bihar and Odisha.",
+      "In fear of him the British dug the **Maratha ditch** around Kolkata.",
+      "**Mahadji Shinde:** army drilled by the French expert **de Boigne**. Post: **Vakil-i-Mutlak**. Defeated **Ghulam Kadir**.",
+      "**Battle of Wadgaon:** the British were defeated. They had to hand over Raghunathrao.",
+      "Mahadji died at **Wanawadi** near Pune. The **Shinde Chhatri** is there."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Other able persons",
+     "head": [
+      "Person",
+      "Work"
+     ],
+     "rows": [
+      [
+       "Umabai Dabhade",
+       "Conquered the fort of Ahmadabad"
+      ],
+      [
+       "Gaikwad",
+       "Vadodara as the seat of power"
+      ],
+      [
+       "Pawar",
+       "Dhar and Dewas"
+      ],
+      [
+       "Kanhoji and Tulaji Angre",
+       "Strong navy, defence of the coast"
+      ],
+      [
+       "Nana Phadnavis",
+       "Managed the affairs of the South"
+      ]
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "End of the Maratha power",
+   "goal": "1817 and 1818",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "End of the Maratha power",
+     "items": [
+      "After Mahadji and Nana Phadnavis the power began to decline.",
+      "**Bajirao II:** he had no leadership qualities. The Sardars were not united.",
+      "Union Jack at Pune in 1817. Defeat at Ashti in **1818**.",
+      "**The medieval period ended** and the modern period began."
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Life of the people",
+   "goal": "Self-sufficient villages",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Life of the people",
+     "items": [
+      "**Twelve balutedars** did the work of the village. They were paid **in kind**.",
+      "Only **salt** had to be brought from outside. People used the **barter system**.",
+      "**Food:** bhakari, onion, chutney and a side dish. **Houses:** of mud and bricks.",
+      "**Festivals:** Gudhi Padwa, Bail-pola, Dasara, Diwali, Holi, Eid. The Marathas began their campaigns **after Dasara**.",
+      "**Education:** pathshala and madarasa. Script: **Modi**. **Letters:** by camel riders and messengers.",
+      "**Games:** wrestling, mallakhamb, hututu, kho-kho, dice, ganjifa, chess.",
+      "**Bad customs:** child marriage, unequal marriage, keshwapan, sati, polygamy. The life of women was hard."
+     ]
+    }
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Art and architecture",
+   "goal": "Wadas, temples, ghats",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Art and architecture",
+     "items": [
+      "**Times of Shivaji Maharaj:** architect **Hiroji Indulkar**. Temples in the **Hemadpanti** style. Bhavani temple at Pratapgad, Saptkoteshwar in Goa.",
+      "**Peshwa period:** Shaniwarwada, Vishrambagwada, **Kalaram** temple at Nashik, Trimbakeshwar.",
+      "**Water:** underground pipes, tanks, fountains. **Mastani Talav** at Diveghat.",
+      "**Ghats:** the ghat at Toke, Pravara Sangam, is the most remarkable.",
+      "**Painters:** Ragho, Tanaji, Anuprao, Shivram, Mankoji, **Gangaram Tambat**.",
+      "**Drama:** Marathi plays at Tanjavur. Encouraged by **Sarfoji Raje**."
+     ]
+    }
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Event → Time",
+   "goal": "10 rows, from the book",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Event → Time",
+     "head": [
+      "Event",
+      "Time",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Birth of Sambhaji Maharaj (Purandar)",
+       "14 May 1657",
+       "Purandar fort"
+      ],
+      [
+       "Aurangzeb himself came to the South",
+       "1682",
+       "Maratha War of Independence"
+      ],
+      [
+       "Sambhaji Maharaj was put to death",
+       "11 March 1689",
+       "By the orders of Aurangzeb"
+      ],
+      [
+       "Tarabai made her minor son Shivaji the Chhatrapati at Panhalgad",
+       "1710",
+       "Kolhapur gadi"
+      ],
+      [
+       "Bajirao marched on Delhi",
+       "March 1737",
+       "Because his demand was refused"
+      ],
+      [
+       "Siege of the Vasai fort",
+       "1739",
+       "Against the Portuguese"
+      ],
+      [
+       "Death of Bajirao at Raverkhedi (on the Narmada)",
+       "April 1740",
+       "Bajirao I"
+      ],
+      [
+       "Third Battle of Panipat begins",
+       "14 January 1761",
+       "Against Abdali"
+      ],
+      [
+       "The British hoisted the Union Jack at Pune",
+       "1817",
+       "End of the Maratha power"
+      ],
+      [
+       "Defeat of the Marathas in the battle of Ashti (Solapur)",
+       "1818",
+       "The last conflict"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "After Panipat, power in the North was won back by Mahadji Shinde and Tukoji Holkar, sent by Peshwa Madhavrao. Ahilyabai Holkar and Malharrao Holkar also had a lion's share."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "After Panipat, power in the North was won back by Mahadji Shinde and Tukoji Holkar, sent"
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "Correct and wrong statements",
+   "goal": "One changed word makes a statement wrong",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Statements",
+     "head": [
+      "Correct ✓",
+      "Wrong ✗ (the trap)"
+     ],
+     "rows": [
+      [
+       "After the death of Aurangzeb, Azamshah released Shahu Maharaj from captivity.",
+       "Shahu Maharaj was released by Shivaji Maharaj."
+      ],
+      [
+       "Rajaram Maharaj escaped from the siege of Raigad and took shelter at Jinji.",
+       "Rajaram Maharaj took shelter at Delhi."
+      ],
+      [
+       "Sadashivraobhau captured Delhi in the Panipat campaign.",
+       "The Panipat campaign was led by Mahadji Shinde."
+      ],
+      [
+       "Mahadji Shinde looked after the Delhi affairs from 1784 to 1794.",
+       "Mahadji Shinde won a victory at Panipat."
+      ],
+      [
+       "The Marathas dominated Odisha till 1803.",
+       "The Marathas never conquered Odisha."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "In every statement look closely at who, what and when."
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "Correct order",
+   "goal": "What comes first, what comes next",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Order",
+     "items": [
+      "**Journey of the Maratha power:** Death of Sambhaji Maharaj → Release of Shahu Maharaj → Bajirao marches on Delhi → Battle of Panipat → Battle of Ashti"
+     ]
+    }
+   ],
+   "say": [
+    "Journey of the Maratha power: Death of Sambhaji Maharaj, Release of Shahu Maharaj, Bajirao marches on"
+   ],
+   "n": 20
+  },
+  {
+   "t": "step",
+   "title": "Assertion and reason",
+   "goal": "Is the reason right, and is it the real reason?",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Examples",
+     "head": [
+      "Assertion (A)",
+      "Reason (R)",
+      "Verdict"
+     ],
+     "rows": [
+      [
+       "Even after the defeat at Panipat the Marathas rose again in the North.",
+       "Madhavrao sent Mahadji Shinde and Tukoji Holkar to the North.",
+       "Both correct, R explains A. Power was established in the North again"
+      ],
+      [
+       "The Marathas fought against Abdali at Panipat.",
+       "They had taken the responsibility of protecting India from foreign invasion.",
+       "Both correct, R explains A. The Mughals could not resist him"
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "First see whether the assertion is right, then the reason, and last whether that reason explains it."
+   ],
+   "n": 21
+  },
+  {
+   "t": "step",
+   "title": "Types of questions and how to solve them",
+   "goal": "Know the type, then use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Type",
+      "How to know it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Battle and the defeated",
+       "Palkhed, Rakshasbhuvan, Moti Talav",
+       "Nizam, Nizam, Hyder Ali"
+      ],
+      [
+       "Family and place",
+       "Shinde, Holkar, Gaikwad",
+       "Gwalior, Indore, Vadodara"
+      ],
+      [
+       "Order in time",
+       "1689 to 1818",
+       "Use the timeline"
+      ],
+      [
+       "Chauthai and sardeshmukhi",
+       "Find the amount",
+       "1/4 = 25 percent, 1/10 = 10 percent"
+      ],
+      [
+       "Write the name",
+       "Works in the kali; holds a vatan",
+       "Farmer, watandar"
+      ]
+     ]
+    }
+   ],
+   "n": 22
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "Follow every step",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "Which fort did Maharaj rename Vishalgad?",
+       "It was captured along with Panhala → **Khelna**."
+      ],
+      [
+       "The revenue of a region is Rs 40,000. What is the chauthai?",
+       "40,000 ÷ 4 → **Rs 10,000**."
+      ],
+      [
+       "What is the sardeshmukhi of the same region?",
+       "40,000 ÷ 10 → **Rs 4,000**."
+      ],
+      [
+       "How many years old was Sambhaji Maharaj when he died?",
+       "May 1657 to March 1689. This is before his 32nd birthday → **31 years**."
+      ],
+      [
+       "For how many years did the War of Independence last?",
+       "1680 to 1707. 1707 − 1680 → **27 years**."
+      ],
+      [
+       "Match: Palkhed, Vasai, Buradi Ghat with Dattaji, Bajirao, Chimajiappa.",
+       "Palkhed = **Bajirao**, Vasai = **Chimajiappa**, Buradi Ghat = **Dattaji**."
+      ],
+      [
+       "Put in order: death of Tipu, Rakshasbhuvan, Panipat, Buradi Ghat, death of Madhavrao.",
+       "Buradi is before Panipat, then Rakshasbhuvan, 1772, 1799 → **Buradi Ghat, Panipat, Rakshasbhuvan, Madhavrao, Tipu**."
+      ],
+      [
+       "Why did Azamshah release Shahu Maharaj?",
+       "A conflict for the gadi → the Maratha strength goes down → **to divide the Marathas**."
+      ],
+      [
+       "Why can we say the Marathas did not fail even after losing Panipat?",
+       "Abdali did not come again. Under Madhavrao power in the North came back → **they rose again**."
+      ],
+      [
+       "Why is the decision of Yesubai an example of selflessness?",
+       "She made Rajaram Maharaj the Chhatrapati, not her son → **Swaraj first, family later**."
+      ]
+     ]
+    }
+   ],
+   "n": 23
+  },
+  {
+   "t": "step",
+   "title": "Try it yourself",
+   "goal": "Cover the answer and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "15 questions, answer in brackets",
+     "items": [
+      "Which fort near Nashik did the Marathas defend for five years? [Ramsej]",
+      "Where was Sambhaji Maharaj captured? [Sangameshwar]",
+      "Who cut the pinnacles of the Emperor's tent? [Santaji Ghorpade and Vithoji Chavan]",
+      "Where did Rajaram Maharaj die? [Sinhagad]",
+      "Where did Aurangzeb die? [Ahmednagar]",
+      "What was the capital of Shahu Maharaj? [Satara]",
+      "From which town was Balaji Vishwanath? [Shrivardhan]",
+      "What part is the chauthai? [One fourth]",
+      "When was the flag raised at Attock? [1758]",
+      "Who was the chief of the artillery at Panipat? [Ibrahimkhan Gardi]",
+      "Who was the great judge in the time of Madhavrao? [Ramshastri Prabhune]",
+      "Where was the Maratha ditch dug? [Kolkata]",
+      "Where is the Chhatri of Mahadji? [Wanawadi, Pune]",
+      "Which script was used in transactions? [Modi]",
+      "What did a village have to bring from outside? [Salt]"
+     ]
+    }
+   ],
+   "n": 24
+  },
+  {
+   "t": "step",
+   "title": "Revision: the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is ready",
+     "items": [
+      "1689 sacrifice of Sambhaji Maharaj, 1700 death of Rajaram Maharaj, 1707 end of the war.",
+      "Shahu Maharaj at Satara, son of Tarabai at Kolhapur.",
+      "Peshwas in order: Balaji, Bajirao, Nanasaheb, Madhavrao, Narayanrao, Sawai Madhavrao, Bajirao II.",
+      "1758 Attock, 1761 Panipat.",
+      "Shinde Gwalior, Holkar Indore, Bhosale Nagpur, Gaikwad Vadodara.",
+      "1817 Pune, 1818 Ashti, end of the medieval period.",
+      "Self-sufficient villages, twelve balutedars, Modi script."
+     ]
+    }
+   ],
+   "n": 25
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Order of the Peshwas",
+       "B-B-N-M-N-S-B: Balaji, Bajirao, Nanasaheb, Madhavrao, Narayanrao, Sawai, Bajirao II."
+      ],
+      [
+       "Families",
+       "Shinde Gwalior, Holkar Indore, Bhosale Nagpur, Gaikwad Vadodara."
+      ],
+      [
+       "Chauthai and sardeshmukhi",
+       "Together 25 + 10 = 35 percent."
+      ],
+      [
+       "Defeats of the Nizam",
+       "Palkhed, Bhopal, Udgir, Rakshasbhuvan."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 26
+  },
+  {
+   "t": "trap",
+   "title": "Common mistakes",
+   "items": [
+    "Three Battles of Panipat: 1526, 1556, 1761. The Marathas were in the third.",
+    "Two Shivajis: Chhatrapati Shivaji Maharaj, and Shivaji II, the son of Tarabai.",
+    "Sadashivraobhau was the cousin of Nanasaheb. Vishwasrao was his son.",
+    "Raghunathrao went up to Attock. Sadashivraobhau was at Panipat.",
+    "Mahadji Shinde looked after Delhi from 1784 to 1794. The Marathas were defeated at Panipat, but they rose again.",
+    "The Battle of Panipat of 1761 is the \"Third\". The Maratha General was Sadashivraobhau. Nanasaheb Peshwa himself did not fight there."
+   ]
+  }
+ ]
+}

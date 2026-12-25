@@ -1,0 +1,1530 @@
+{
+ "id": "n8s_heat",
+ "lesson": "उष्णतेचे मापन व परिणाम",
+ "full": 1,
+ "title": "Measurement and Effects of Heat",
+ "sub": "Sources of heat, heat and temperature, three temperature scales, thermometer, specific heat, calorimeter, expansion of solids, liquids and gases",
+ "read_min": 50,
+ "paper_q": "About 2.2 questions",
+ "src": "Balbharati Std 7-8 (own words); past NMMS papers 2020-2026",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 2,
+     "topic": "Point of temperature → Value",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_s_heat_what",
+      "n8f_s_heat_who",
+      "n8f_s_heat_match"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Example → Source of heat",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_s_heat_what",
+      "n8f_s_heat_who",
+      "n8f_s_heat_match"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Instrument → Use",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_s_heat_what",
+      "n8f_s_heat_who",
+      "n8f_s_heat_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Substance → Specific heat cal/(g °C)",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_s_heat_what",
+      "n8f_s_heat_who",
+      "n8f_s_heat_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Type of expansion → What increases / coefficient",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_s_heat_what",
+      "n8f_s_heat_who",
+      "n8f_s_heat_match"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Quantity → Unit",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_s_heat_what",
+      "n8f_s_heat_who",
+      "n8f_s_heat_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Correct / wrong statement",
+     "form": "Statements",
+     "keys": [
+      "n8f_s_heat_ok",
+      "n8f_s_heat_bad",
+      "n8f_s_heat_two",
+      "n8f_s_heat_all"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Correct order",
+     "form": "Put in order",
+     "keys": [
+      "n8f_s_heat_order"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Sums",
+     "form": "Solve the example",
+     "keys": [
+      "g2_temp",
+      "n8x_temp",
+      "n8x_heat",
+      "n8x_expand"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Mixed questions of this topic",
+     "form": "Extra practice",
+     "keys": [
+      "tc_sc_heat_who",
+      "tc_sc_heat_what",
+      "tc_sc_heat_match",
+      "tc_sc_heat_stmt",
+      "tc_sc_heat_ok",
+      "tc_sc_heat_bad",
+      "tc_sc_heat_tf",
+      "tc_sc_heat_two",
+      "tc_sc_heat_all"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "How the paper asks it",
+   "goal": "8 past questions, 2020-21, 2021-22, 2022-23, 2023-24, 2024-25, 2025-26",
+   "min": 2,
+   "blocks": [],
+   "say": [
+    "Past NMMS papers have asked 8 questions on this lesson. All of them are given at the end with solutions."
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Measurement and Effects of Heat",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Heat: units and sources"
+      },
+      {
+       "h": "Difference between heat and temperature"
+      },
+      {
+       "h": "Changing between °C, °F and K"
+      },
+      {
+       "h": "Types of thermometer"
+      },
+      {
+       "h": "Specific heat and Q = m c ΔT"
+      },
+      {
+       "h": "Calorimeter and exchange of heat"
+      },
+      {
+       "h": "Linear, areal and volumetric expansion of solids"
+      },
+      {
+       "h": "Expansion of liquids and gases"
+      }
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Definitions",
+     "items": [
+      "**Heat:** energy that flows from an object at higher temperature to an object at lower temperature.",
+      "**Temperature:** the quantity that tells how hot or cold an object is. It depends on the average kinetic energy of the atoms.",
+      "**1 calorie:** the heat needed to raise the temperature of 1 gram of water by 1 °C.",
+      "**Specific heat (c):** the heat needed to raise the temperature of unit mass of a substance by 1 degree.",
+      "**Calorimeter:** the apparatus that measures heat. **Thermometer:** the device that measures temperature.",
+      "**Expansion:** increase in the length, area or volume of a substance due to heat.",
+      "**Coefficient of linear expansion (λ):** the change in length of a rod of unit length when its temperature rises by 1 degree."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Heat and its units",
+   "goal": "Relation of calorie and joule",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Heat and its units",
+     "items": [
+      "Heat is a form of **energy**.",
+      "SI unit: **joule (J)**. CGS unit: **calorie (cal)**.",
+      "**1 cal = 4.18 J**.",
+      "Effects of heat: rise in temperature, expansion and contraction, change of state.",
+      "Easy formula for water: **heat (cal) = mass (g) × rise in temperature (°C)**.",
+      "**Example:** 1.5 kg of water from 15 °C to 45 °C. 1500 × 30 = 45,000 cal = 45,000 × 4.18 = 1,88,100 J."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Sources of heat",
+   "goal": "Six sources and their examples",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Sources of heat",
+     "items": [
+      "**Sun:** the biggest source. **Nuclear fusion** takes place at its centre. Hydrogen nuclei fuse to form **helium**.",
+      "**Earth:** **geothermal energy** from the high temperature at its centre.",
+      "**Chemical energy:** burning of wood, coal and petrol.",
+      "**Electrical energy:** electric press, electric heater.",
+      "**Atomic energy:** **fission** of the nuclei of uranium and thorium. Huge energy in a short time.",
+      "**Air:** the air around us also has a large amount of heat."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Why can touch not tell the temperature?",
+   "goal": "The sensation is relative",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><path d=\"M15 40 L22 100 L98 100 L105 40\" fill=\"none\" stroke=\"#566573\" stroke-width=\"3\"/><path d=\"M18 60 L23 98 L97 98 L102 60z\" fill=\"#f5b7b1\" stroke=\"#f5b7b1\" stroke-width=\"2\"/><text x=\"60\" y=\"84\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">A: Hot</text><path d=\"M170 40 L177 100 L253 100 L260 40\" fill=\"none\" stroke=\"#566573\" stroke-width=\"3\"/><path d=\"M173 60 L178 98 L252 98 L257 60z\" fill=\"#f9e79f\" stroke=\"#f9e79f\" stroke-width=\"2\"/><text x=\"215\" y=\"84\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">C: Warm</text><path d=\"M325 40 L332 100 L408 100 L415 40\" fill=\"none\" stroke=\"#566573\" stroke-width=\"3\"/><path d=\"M328 60 L333 98 L407 98 L412 60z\" fill=\"#aed6f1\" stroke=\"#aed6f1\" stroke-width=\"2\"/><text x=\"370\" y=\"84\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">B: Cold</text><line x1=\"110\" y1=\"75\" x2=\"158.0\" y2=\"75.0\" stroke=\"#c0392b\" stroke-width=\"3\"/><polygon points=\"165,75 156.9,78.9 156.9,71.1\" fill=\"#c0392b\"/><line x1=\"320\" y1=\"75\" x2=\"272.0\" y2=\"75.0\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><polygon points=\"265,75 273.1,71.1 273.1,78.9\" fill=\"#1e6bd6\"/><text x=\"60\" y=\"25\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">Right hand</text><text x=\"370\" y=\"25\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">Left hand</text><text x=\"215\" y=\"122\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Feels cold to the right hand, hot to the left</text><text x=\"215\" y=\"142\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">Same water, different feeling</text></svg>",
+       "say": "The hand from hot water feels warm water as cold. The hand from cold water feels the same water as hot."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Why can touch not tell the temperature?",
+     "items": [
+      "Keep one hand in hot water and one in cold water for 2–3 minutes. Then dip both in warm water.",
+      "Both hands feel the same water differently. So we need a **thermometer** for correct measurement.",
+      "Touching a very hot or very cold object can also hurt you."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Difference between heat and temperature",
+   "goal": "Total or average?",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Difference between heat and temperature",
+     "items": [
+      "Atoms are always in motion. Atoms of a gas move freely. Atoms of a solid **oscillate** at their own places.",
+      "Higher temperature means higher speed of the atoms.",
+      "**Example:** A and B are made of the same substance and have the same temperature. The mass of A is double. So A has **double** the heat.",
+      "**Activity:** double the water takes more time to warm by 10 °C. It needs more heat."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Difference",
+     "head": [
+      "Point",
+      "Heat",
+      "Temperature"
+     ],
+     "rows": [
+      [
+       "What it shows",
+       "**Total** kinetic energy of atoms",
+       "**Average** kinetic energy of atoms"
+      ],
+      [
+       "Depends on mass",
+       "Yes",
+       "No"
+      ],
+      [
+       "Unit",
+       "Joule, calorie",
+       "°C, °F, K"
+      ],
+      [
+       "Instrument",
+       "Calorimeter",
+       "Thermometer"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "When a hot and a cold object are kept together, the hot one gives heat and the cold one takes it.",
+      "The exchange stops when both have **equal temperature**."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Three scales of temperature",
+   "goal": "Changing between °C, °F and K",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 245\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"48\" y=\"25\" width=\"14\" height=\"165\" fill=\"#ffffff\" stroke=\"#566573\" stroke-width=\"2\"/><rect x=\"51\" y=\"115\" width=\"8\" height=\"75\" fill=\"#e74c3c\" stroke=\"#e74c3c\" stroke-width=\"2\"/><circle cx=\"55\" cy=\"202\" r=\"13\" fill=\"#e74c3c\" stroke=\"#c0392b\" stroke-width=\"2\"/><line x1=\"41\" y1=\"50\" x2=\"69\" y2=\"50\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"41\" y1=\"170\" x2=\"69\" y2=\"170\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"75\" y=\"54\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"14\">100</text><text x=\"75\" y=\"174\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"14\">0</text><text x=\"75\" y=\"114\" fill=\"#555\" font-size=\"11\">100 parts</text><text x=\"55\" y=\"236\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Celsius °C</text><rect x=\"188\" y=\"25\" width=\"14\" height=\"165\" fill=\"#ffffff\" stroke=\"#566573\" stroke-width=\"2\"/><rect x=\"191\" y=\"115\" width=\"8\" height=\"75\" fill=\"#e74c3c\" stroke=\"#e74c3c\" stroke-width=\"2\"/><circle cx=\"195\" cy=\"202\" r=\"13\" fill=\"#e74c3c\" stroke=\"#c0392b\" stroke-width=\"2\"/><line x1=\"181\" y1=\"50\" x2=\"209\" y2=\"50\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"181\" y1=\"170\" x2=\"209\" y2=\"170\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"215\" y=\"54\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"14\">212</text><text x=\"215\" y=\"174\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"14\">32</text><text x=\"215\" y=\"114\" fill=\"#555\" font-size=\"11\">180 parts</text><text x=\"195\" y=\"236\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Fahrenheit °F</text><rect x=\"328\" y=\"25\" width=\"14\" height=\"165\" fill=\"#ffffff\" stroke=\"#566573\" stroke-width=\"2\"/><rect x=\"331\" y=\"115\" width=\"8\" height=\"75\" fill=\"#e74c3c\" stroke=\"#e74c3c\" stroke-width=\"2\"/><circle cx=\"335\" cy=\"202\" r=\"13\" fill=\"#e74c3c\" stroke=\"#c0392b\" stroke-width=\"2\"/><line x1=\"321\" y1=\"50\" x2=\"349\" y2=\"50\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"321\" y1=\"170\" x2=\"349\" y2=\"170\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"355\" y=\"54\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"14\">373</text><text x=\"355\" y=\"174\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"14\">273</text><text x=\"355\" y=\"114\" fill=\"#555\" font-size=\"11\">100 parts</text><text x=\"335\" y=\"236\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Kelvin K</text><text x=\"300\" y=\"16\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">Top: boiling point of water</text><text x=\"110\" y=\"16\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"11\">Bottom: freezing point</text></svg>",
+       "say": "Water freezes at 0 degrees Celsius, 32 degrees Fahrenheit or 273 kelvin. It boils at 100 degrees Celsius, 212 degrees Fahrenheit or 373 kelvin."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Three scales of temperature",
+     "items": [
+      "Formula 1: **(F − 32)/9 = C/5**.",
+      "Formula 2: **K = C + 273.15**.",
+      "Kelvin is used in scientific experiments. °C and °F are used in daily life."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Specific temperatures",
+     "head": [
+      "Description",
+      "°F",
+      "°C",
+      "K"
+     ],
+     "rows": [
+      [
+       "Boiling point of water",
+       "212",
+       "100",
+       "373"
+      ],
+      [
+       "Freezing point of water",
+       "32",
+       "0",
+       "273"
+      ],
+      [
+       "Healthy body",
+       "98.6",
+       "37",
+       "310"
+      ],
+      [
+       "Room temperature (about)",
+       "72",
+       "23",
+       "296"
+      ],
+      [
+       "Boiling point of mercury",
+       "674",
+       "356.7",
+       "630"
+      ],
+      [
+       "Freezing point of mercury",
+       "−37.8",
+       "−38.8",
+       "234"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "At **−40°** the Celsius and Fahrenheit numbers are the same.",
+      "Do not add 32 when you change a **difference** in temperature. Difference of 1 °C = 1.8 °F = 1 K."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Thermometer: construction and types",
+   "goal": "Which one for which work",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Thermometer: construction and types",
+     "items": [
+      "A **narrow glass tube** with a **bulb** at one end. The rest of the tube has **vacuum** and the other end is closed.",
+      "Earlier the tube had mercury. Mercury is harmful, so **alcohol** is used now.",
+      "When the bulb touches an object, the alcohol expands. Its level in the tube rises."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Types of thermometer",
+     "head": [
+      "Type",
+      "Use",
+      "Special point"
+     ],
+     "rows": [
+      [
+       "Clinical",
+       "Body temperature",
+       "35 °C to 42 °C"
+      ],
+      [
+       "Digital",
+       "Body temperature",
+       "Has a sensor, no liquid"
+      ],
+      [
+       "Laboratory",
+       "Experiments",
+       "Large range: 40 °C to 110 °C and beyond"
+      ],
+      [
+       "Maximum-minimum",
+       "Highest and lowest temperature of the day",
+       "Weather records"
+      ]
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Specific heat",
+   "goal": "Q = m × c × ΔT",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Specific heat",
+     "items": [
+      "Symbol **c**. SI unit **J/(kg °C)**. CGS unit **cal/(g °C)**.",
+      "**Q = m × c × (Tf − Ti)**. Here Tf is the final and Ti is the initial temperature.",
+      "Heat depends on three things: **mass, specific heat and rise in temperature**.",
+      "A substance with high c heats up slowly. Water heats up more slowly than copper."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Specific heat, cal/(g °C)",
+     "head": [
+      "Substance",
+      "c",
+      "Substance",
+      "c"
+     ],
+     "rows": [
+      [
+       "Hydrogen",
+       "3.42",
+       "Iron",
+       "0.11"
+      ],
+      [
+       "Water",
+       "1.0",
+       "Copper",
+       "0.09"
+      ],
+      [
+       "Alcohol",
+       "0.58",
+       "Gold",
+       "0.03"
+      ],
+      [
+       "Aluminium",
+       "0.21",
+       "Mercury",
+       "0.03"
+      ]
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Calorimeter",
+   "goal": "Heat given = heat taken",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 235\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"90\" y=\"60\" width=\"160\" height=\"150\" fill=\"#d5d8dc\" stroke=\"#566573\" stroke-width=\"2\"/><rect x=\"108\" y=\"60\" width=\"124\" height=\"132\" fill=\"#fdfefe\" stroke=\"#888\" stroke-width=\"2\"/><rect x=\"122\" y=\"60\" width=\"96\" height=\"118\" fill=\"#aed6f1\" stroke=\"#b9770e\" stroke-width=\"2\"/><rect x=\"122\" y=\"60\" width=\"96\" height=\"28\" fill=\"#fdfefe\" stroke=\"#b9770e\" stroke-width=\"2\"/><rect x=\"84\" y=\"48\" width=\"172\" height=\"14\" fill=\"#af601a\" stroke=\"#6e2c00\" stroke-width=\"2\"/><rect x=\"142\" y=\"10\" width=\"8\" height=\"130\" fill=\"#ffffff\" stroke=\"#566573\" stroke-width=\"2\"/><circle cx=\"146\" cy=\"146\" r=\"7\" fill=\"#e74c3c\" stroke=\"#c0392b\" stroke-width=\"2\"/><path d=\"M190 12 L190 160 M178 160 L202 160\" fill=\"none\" stroke=\"#566573\" stroke-width=\"3\"/>\n<line x1=\"150\" y1=\"22\" x2=\"285\" y2=\"24\" stroke=\"#888\" stroke-width=\"1\"/><text x=\"290\" y=\"28\" fill=\"#222\" font-size=\"12\">Thermometer</text><line x1=\"192\" y1=\"40\" x2=\"285\" y2=\"46\" stroke=\"#888\" stroke-width=\"1\"/><text x=\"290\" y=\"50\" fill=\"#222\" font-size=\"12\">Stirrer</text><line x1=\"250\" y1=\"55\" x2=\"285\" y2=\"70\" stroke=\"#888\" stroke-width=\"1\"/><text x=\"290\" y=\"74\" fill=\"#222\" font-size=\"12\">Heat resistant lid</text><line x1=\"218\" y1=\"120\" x2=\"285\" y2=\"100\" stroke=\"#888\" stroke-width=\"1\"/><text x=\"290\" y=\"104\" fill=\"#222\" font-size=\"12\">Inner vessel (Cu)</text><line x1=\"226\" y1=\"150\" x2=\"285\" y2=\"130\" stroke=\"#888\" stroke-width=\"1\"/><text x=\"290\" y=\"134\" fill=\"#222\" font-size=\"12\">Air cavity</text><line x1=\"250\" y1=\"185\" x2=\"285\" y2=\"170\" stroke=\"#888\" stroke-width=\"1\"/><text x=\"290\" y=\"174\" fill=\"#222\" font-size=\"12\">Outer vessel</text></svg>",
+       "say": "A calorimeter has an inner and an outer vessel with an air cavity between them. The inner vessel is made of copper. A thermometer and a stirrer go in through the lid."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Calorimeter",
+     "items": [
+      "It has two vessels like a thermos flask. So heat does not go out and does not come in.",
+      "The inner vessel is made of **copper**. Copper is a good conductor of heat and its specific heat is low.",
+      "A hot object put in the water gives heat to the water and the vessel. In the end all three have the same temperature.",
+      "**Principle:** heat given by the object = heat taken by the water + heat taken by the calorimeter.",
+      "A cold object takes heat instead, and the water becomes cooler.",
+      "**In fever** a cold wet strip is kept on the forehead. Body heat goes into the strip."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Expansion of solids",
+   "goal": "Length, area, volume",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 180\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"15\" y=\"60\" width=\"90\" height=\"10\" fill=\"#85929e\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"105\" y=\"60\" width=\"22\" height=\"10\" fill=\"#e74c3c\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"70\" y=\"100\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Length grows</text><text x=\"70\" y=\"125\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Linear (λ)</text>\n<rect x=\"165\" y=\"25\" width=\"78\" height=\"62\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2\"/><rect x=\"165\" y=\"35\" width=\"66\" height=\"52\" fill=\"#85929e\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"205\" y=\"107\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Area grows</text><text x=\"205\" y=\"127\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Areal (σ)</text>\n<path d=\"M305 45 L325 25 L390 25 L390 72 L370 92 L305 92z M305 45 L370 45 L370 92 M370 45 L390 25\" fill=\"#d5d8dc\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M299 41 L322 18 L397 18 L397 75 L374 98 L299 98z\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"348\" y=\"114\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Volume grows</text><text x=\"348\" y=\"132\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Volumetric (β)</text><text x=\"215\" y=\"165\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">Red = increase on heating</text></svg>",
+       "say": "The length of a rod increases, the area of a sheet increases, and the volume of a block increases."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Expansion of solids",
+     "items": [
+      "**Linear:** l₂ − l₁ = λ × l₁ × ΔT. So **l₂ = l₁(1 + λΔT)**.",
+      "**Areal:** A₂ = A₁(1 + σΔT).",
+      "**Volumetric:** V₂ = V₁(1 + βΔT).",
+      "The increase in length is **proportional** to the original length and the rise in temperature.",
+      "Unit of the coefficient of expansion: **1/°C**.",
+      "For equal length and equal rise in temperature, the rod with the higher coefficient expands more."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Coefficient of linear expansion (× 10⁻⁶ per °C)",
+     "head": [
+      "Substance",
+      "λ"
+     ],
+     "rows": [
+      [
+       "Aluminium",
+       "23.1"
+      ],
+      [
+       "Silver",
+       "18"
+      ],
+      [
+       "Copper",
+       "17"
+      ],
+      [
+       "Iron",
+       "11.5"
+      ]
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Expansion in daily life",
+   "goal": "Rails, bridges, thermometer",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 140\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"15\" y=\"30\" width=\"180\" height=\"16\" fill=\"#85929e\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"215\" y=\"30\" width=\"200\" height=\"16\" fill=\"#85929e\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"205\" y=\"22\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"12\">Gap</text><text x=\"110\" y=\"64\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Winter: bigger gap</text><path d=\"M15 100 Q110 75 205 108 Q320 76 415 100\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"9\"/><text x=\"215\" y=\"130\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Without a gap, rails bend in summer</text></svg>",
+       "say": "Gaps are kept between pieces of rail. Without a gap the rails bend in summer."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Expansion in daily life",
+     "items": [
+      "**Railway lines:** gaps are kept at regular distances. Otherwise the rails will bend and cause an accident.",
+      "**Bridges:** an 18 km long bridge in Denmark becomes 4.7 m longer in summer. So bridges also have a provision for expansion.",
+      "**Thermometer:** a daily use of the expansion of a liquid.",
+      "**Bimetallic strip:** two metals with different expansion joined together. It bends on heating and is used in a fire alarm."
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Expansion of liquids and gases",
+   "goal": "A liquid has a fixed volume, a gas does not",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 190\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><path d=\"M45 20 L45 145 L135 145 L135 20\" fill=\"none\" stroke=\"#566573\" stroke-width=\"3\"/><rect x=\"47\" y=\"85\" width=\"86\" height=\"9\" fill=\"#af601a\" stroke=\"#6e2c00\" stroke-width=\"2\"/><line x1=\"90\" y1=\"85\" x2=\"90\" y2=\"12\" stroke=\"#6e2c00\" stroke-width=\"4\"/><circle cx=\"65\" cy=\"108\" r=\"4\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"102\" cy=\"105\" r=\"4\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"82\" cy=\"122\" r=\"4\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"118\" cy=\"122\" r=\"4\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"62\" cy=\"135\" r=\"4\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"98\" cy=\"136\" r=\"4\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><path d=\"M82 172 q8 -28 16 0z\" fill=\"#e67e22\" stroke=\"#c0392b\" stroke-width=\"2\"/><path d=\"M275 20 L275 145 L365 145 L365 20\" fill=\"none\" stroke=\"#566573\" stroke-width=\"3\"/><rect x=\"277\" y=\"45\" width=\"86\" height=\"9\" fill=\"#af601a\" stroke=\"#6e2c00\" stroke-width=\"2\"/><line x1=\"320\" y1=\"45\" x2=\"320\" y2=\"12\" stroke=\"#6e2c00\" stroke-width=\"4\"/><circle cx=\"295\" cy=\"75\" r=\"4\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"335\" cy=\"70\" r=\"4\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"315\" cy=\"100\" r=\"4\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"348\" cy=\"105\" r=\"4\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"292\" cy=\"125\" r=\"4\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"328\" cy=\"130\" r=\"4\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><path d=\"M312 172 q8 -28 16 0z\" fill=\"#e67e22\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"150\" y=\"60\" fill=\"#222\" font-size=\"12\">Fixed piston:</text><text x=\"150\" y=\"78\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">pressure rises</text><text x=\"215\" y=\"125\" fill=\"#222\" font-size=\"11\"></text><text x=\"262\" y=\"20\" text-anchor=\"end\" fill=\"#222\" font-size=\"12\">Movable</text><text x=\"262\" y=\"38\" text-anchor=\"end\" fill=\"#222\" font-size=\"12\">piston:</text><text x=\"262\" y=\"120\" text-anchor=\"end\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"13\">volume</text><text x=\"262\" y=\"138\" text-anchor=\"end\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"13\">rises</text></svg>",
+       "say": "When a gas is heated in a closed bottle, its pressure increases. If the piston can move, the volume of the gas increases."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Expansion of liquids and gases",
+     "items": [
+      "A liquid has no definite shape but it has a definite volume. So it has only a **volumetric** coefficient.",
+      "Near 4 °C water behaves differently. This is called the **anomalous behaviour of water**.",
+      "Expansion of a gas is measured at constant pressure. This gives the **constant pressure expansion coefficient**.",
+      "**Closed bottle:** the volume is the same, so the density is the same; the pressure increases.",
+      "**Movable piston:** the volume increases, so the density decreases.",
+      "A hot air balloon goes up, because hot air has lower density."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Coefficient of volumetric expansion (× 10⁻³ per °C)",
+     "head": [
+      "Liquid",
+      "β",
+      "Gas",
+      "β"
+     ],
+     "rows": [
+      [
+       "Chloroform",
+       "1.3",
+       "Sulphur dioxide",
+       "3.90"
+      ],
+      [
+       "Alcohol",
+       "1.0",
+       "Nitrogen",
+       "3.67"
+      ],
+      [
+       "Water",
+       "0.2",
+       "Hydrogen",
+       "3.66"
+      ],
+      [
+       "Mercury",
+       "0.2",
+       "Helium",
+       "3.66"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "Order of expansion: **gas > liquid > solid**."
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Formulae",
+   "goal": "all formulae in one table",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulae",
+     "head": [
+      "What",
+      "Formula",
+      "Signs / unit"
+     ],
+     "rows": [
+      [
+       "Changing the unit",
+       "1 cal = 4.18 J",
+       "cal → J: multiply by 4.18"
+      ],
+      [
+       "Heat",
+       "Q = m × c × ΔT",
+       "m mass, c specific heat"
+      ],
+      [
+       "Finding Celsius",
+       "C = 5(F − 32)/9",
+       "°C"
+      ],
+      [
+       "Finding Fahrenheit",
+       "F = 9C/5 + 32",
+       "°F"
+      ],
+      [
+       "Kelvin",
+       "K = C + 273.15",
+       "K"
+      ],
+      [
+       "Difference in temperature",
+       "ΔF = 1.8 × ΔC",
+       "Do not add 32"
+      ],
+      [
+       "Exchange of heat",
+       "Q given = Q taken",
+       "Principle of the calorimeter"
+      ],
+      [
+       "Linear expansion",
+       "Δl = λ × l₁ × ΔT",
+       "λ lambda, 1/°C"
+      ],
+      [
+       "Areal expansion",
+       "A₂ = A₁(1 + σΔT)",
+       "σ sigma"
+      ],
+      [
+       "Volumetric expansion",
+       "V₂ = V₁(1 + βΔT)",
+       "β beta"
+      ]
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Point of temperature → Value",
+   "goal": "11 rows, from the book",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Point of temperature → Value",
+     "head": [
+      "Point of temperature",
+      "Value",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Freezing point of water",
+       "0 °C",
+       "0 in °C, the scale starts from 32 in °F, K = 0 + 273"
+      ],
+      [
+       "Freezing point of water",
+       "32 °F",
+       "0 in °C, the scale starts from 32 in °F, K = 0 + 273"
+      ],
+      [
+       "Freezing point of water",
+       "273 K",
+       "0 in °C, the scale starts from 32 in °F, K = 0 + 273"
+      ],
+      [
+       "Boiling point of water",
+       "100 °C",
+       "100 °C = (100 × 9 ÷ 5) + 32 = 212 °F"
+      ],
+      [
+       "Boiling point of water",
+       "212 °F",
+       "100 °C = (100 × 9 ÷ 5) + 32 = 212 °F"
+      ],
+      [
+       "Boiling point of water",
+       "373 K",
+       "100 °C = (100 × 9 ÷ 5) + 32 = 212 °F"
+      ],
+      [
+       "Temperature of a healthy human body",
+       "37 °C",
+       "A clinical thermometer measures around this (35–42 °C)"
+      ],
+      [
+       "Temperature of a healthy human body",
+       "98.6 °F",
+       "A clinical thermometer measures around this (35–42 °C)"
+      ],
+      [
+       "Room temperature (about)",
+       "23 °C",
+       "23 + 273 = 296"
+      ],
+      [
+       "Room temperature (about)",
+       "296 K",
+       "23 + 273 = 296"
+      ],
+      [
+       "Temperature with the same number in °C and °F",
+       "−40°",
+       "Put F = C in (F − 32)/9 = C/5 and we get C = −40"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "Learn three main points: freezing 0 °C = 32 °F = 273 K, boiling 100 °C = 212 °F = 373 K, body 37 °C = 98.6 °F. K = °C + 273 (add!)."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Learn three main points: freezing 0 °C = 32 °F = 273 K, boiling 100 °C"
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Example → Source of heat",
+   "goal": "5 rows, from the book",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Example → Source of heat",
+     "head": [
+      "Example",
+      "Source of heat",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Hydrogen nuclei in the Sun fuse to form helium",
+       "nuclear fusion (Sun)",
+       "The Sun is the biggest source of heat for the earth"
+      ],
+      [
+       "Heat of the high temperature at the earth's centre",
+       "geothermal energy",
+       "The centre of the earth is very hot"
+      ],
+      [
+       "Burning wood, coal and petrol",
+       "chemical energy",
+       "The fuel reacts with oxygen and gives heat"
+      ],
+      [
+       "Electric press, electric heater",
+       "electrical energy",
+       "Electricity is changed into heat"
+      ],
+      [
+       "Fission of the nuclei of uranium and thorium",
+       "atomic energy",
+       "Huge heat in a very short time — atomic energy projects"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "Catch the word in the example: \"burning\" = chemical, \"electric\" = electrical, \"uranium\" = atomic, \"heat under the ground\" = geothermal, \"Sun\" = nuclear fusion."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Catch the word in the example: \"burning\" = chemical, \"electric\" = electrical, \"uranium\" = atomic, \"heat"
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Instrument → Use",
+   "goal": "5 rows, from the book",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Instrument → Use",
+     "head": [
+      "Instrument",
+      "Use",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "clinical thermometer",
+       "Measuring body temperature (about 35 to 42 °C)",
+       "A healthy body is at 37 °C, so this range is enough"
+      ],
+      [
+       "digital thermometer",
+       "Measuring temperature with a sensor, not by expansion of a liquid",
+       "It reads directly from the heat coming out of the body"
+      ],
+      [
+       "maximum-minimum thermometer",
+       "Measuring the highest and lowest temperature of the day",
+       "For weather records"
+      ],
+      [
+       "calorimeter",
+       "Measuring the heat given out or absorbed in a process",
+       "The inner vessel is thermally isolated from the outer one"
+      ],
+      [
+       "laboratory thermometer",
+       "Measuring a large range of temperatures in experiments",
+       "Like an ordinary thermometer, but with a large range"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "Each instrument has one job: thermometer = temperature, calorimeter = heat, maximum-minimum = highest and lowest temperature of the day."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Each instrument has one job: thermometer = temperature, calorimeter = heat, maximum-minimum = highest and lowest"
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "Substance → Specific heat cal/(g °C)",
+   "goal": "7 rows, from the book",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Substance → Specific heat cal/(g °C)",
+     "head": [
+      "Substance",
+      "Specific heat cal/(g °C)",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Water",
+       "1.0",
+       "The calorie itself is defined with water — 1 g, 1 °C, 1 cal"
+      ],
+      [
+       "Hydrogen",
+       "3.42",
+       "The highest among the given substances"
+      ],
+      [
+       "Alcohol",
+       "0.58",
+       "A little more than half of water"
+      ],
+      [
+       "Aluminium",
+       "0.21",
+       "High compared with other metals"
+      ],
+      [
+       "Iron",
+       "0.11",
+       "A metal — low specific heat"
+      ],
+      [
+       "Copper",
+       "0.09",
+       "Low specific heat and a good conductor — so the calorimeter is made of copper"
+      ],
+      [
+       "Mercury",
+       "0.03",
+       "The lowest among the given ones (same as gold)"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "High specific heat = more heat is needed to warm it. Remember water 1 as the \"standard\"; metals are far below 1 (copper 0.09), hydrogen is the highest (3.42)."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "High specific heat = more heat is needed to warm it. Remember water 1 as the"
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "Type of expansion → What increases / coefficient",
+   "goal": "6 rows, from the book",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Type of expansion → What increases / coefficient",
+     "head": [
+      "Type of expansion",
+      "What increases / coefficient",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "linear expansion",
+       "Increase in the length of a wire or rod",
+       "l₂ = l₁(1 + λΔT)"
+      ],
+      [
+       "linear expansion",
+       "λ (lambda)",
+       "l₂ = l₁(1 + λΔT)"
+      ],
+      [
+       "areal expansion",
+       "Increase in the area of a sheet",
+       "A₂ = A₁(1 + σΔT)"
+      ],
+      [
+       "areal expansion",
+       "σ (sigma)",
+       "A₂ = A₁(1 + σΔT)"
+      ],
+      [
+       "volumetric expansion",
+       "Increase in volume",
+       "V₂ = V₁(1 + βΔT); liquids and gases have this expansion"
+      ],
+      [
+       "volumetric expansion",
+       "β (beta)",
+       "V₂ = V₁(1 + βΔT); liquids and gases have this expansion"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "One-two-three: length (linear, λ), area (areal, σ), volume (volumetric, β). Liquids and gases have no fixed shape, so they have only volumetric expansion."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "One-two-three: length (linear, λ), area (areal, σ), volume (volumetric, β). Liquids and gases have no fixed"
+   ],
+   "n": 20
+  },
+  {
+   "t": "step",
+   "title": "Quantity → Unit",
+   "goal": "5 rows, from the book",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Quantity → Unit",
+     "head": [
+      "Quantity",
+      "Unit",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "heat (SI)",
+       "joule (J)",
+       "1 cal = 4.18 J"
+      ],
+      [
+       "heat (CGS)",
+       "calorie (cal)",
+       "Heat needed to raise the temperature of 1 g of water by 1 °C"
+      ],
+      [
+       "temperature in scientific experiments",
+       "kelvin (K)",
+       "K = °C + 273.15"
+      ],
+      [
+       "specific heat (SI)",
+       "J/(kg °C)",
+       "Unit mass, rise of one degree"
+      ],
+      [
+       "coefficient of linear expansion",
+       "1/°C",
+       "λ = Δl ÷ (l₁ × ΔT) — length cancels, °C remains below"
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "heat (SI): joule (J)."
+   ],
+   "n": 21
+  },
+  {
+   "t": "step",
+   "title": "Correct and wrong statements",
+   "goal": "One changed word makes a statement wrong",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Statements",
+     "head": [
+      "Correct ✓",
+      "Wrong ✗ (the trap)"
+     ],
+     "rows": [
+      [
+       "1 calorie is equal to 4.18 joule.",
+       "1 joule is equal to 4.18 calorie."
+      ],
+      [
+       "1 calorie of heat is needed to raise the temperature of 1 gram of water by 1 °C.",
+       "1 calorie of heat is needed to raise the temperature of 1 kilogram of water by 1 °C."
+      ],
+      [
+       "Temperature depends on the average kinetic energy of the atoms.",
+       "Temperature depends on the total kinetic energy of the atoms."
+      ],
+      [
+       "Of two objects of the same substance at the same temperature, the one with double mass has double heat.",
+       "If two objects have the same temperature, they always have the same heat."
+      ],
+      [
+       "We cannot tell the exact temperature of an object only by touch.",
+       "We can tell the exact temperature of an object only by touch."
+      ],
+      [
+       "Alcohol is now used in thermometers in place of mercury.",
+       "Mercury is now used in thermometers in place of alcohol."
+      ],
+      [
+       "Temperature in kelvin = temperature in Celsius + 273.15",
+       "Temperature in kelvin = temperature in Celsius − 273.15"
+      ],
+      [
+       "At −40 the Celsius and Fahrenheit numbers are the same.",
+       "At 0 the Celsius and Fahrenheit numbers are the same."
+      ],
+      [
+       "Heat flows from a hot object to a cold object.",
+       "Heat flows from a cold object to a hot object."
+      ],
+      [
+       "On heating a gas in a closed bottle, its pressure increases.",
+       "On heating a gas in a closed bottle, its pressure decreases."
+      ],
+      [
+       "In the Sun hydrogen nuclei fuse to form helium.",
+       "In the Sun helium nuclei break up to form hydrogen."
+      ],
+      [
+       "In atomic energy projects nuclei like those of uranium undergo fission.",
+       "In atomic energy projects hydrogen nuclei undergo fusion."
+      ],
+      [
+       "On heating, solids, liquids and gases all expand.",
+       "On heating, only solids expand."
+      ],
+      [
+       "For equal length and equal rise in temperature, the rod with the higher coefficient of expansion expands more.",
+       "For equal length and equal rise in temperature, all rods expand equally."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "In every statement look closely at who, what and when."
+   ],
+   "n": 22
+  },
+  {
+   "t": "step",
+   "title": "Correct order",
+   "goal": "What comes first, what comes next",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Order",
+     "items": [
+      "**How a thermometer shows the temperature:** The bulb touches the object → The bulb becomes as hot as the object → The alcohol expands → The alcohol level rises → The temperature is read",
+      "**Specific heat from low to high:** Copper (0.09) → Iron (0.11) → Aluminium (0.21) → Alcohol (0.58) → Water (1.0)",
+      "**Temperature from low to high:** Freezing point of water (0 °C) → Room temperature (about 23 °C) → Healthy body temperature (37 °C) → Boiling point of water (100 °C)"
+     ]
+    }
+   ],
+   "say": [
+    "How a thermometer shows the temperature: The bulb touches the object, The bulb becomes as hot"
+   ],
+   "n": 23
+  },
+  {
+   "t": "step",
+   "title": "Assertion and reason",
+   "goal": "Is the reason right, and is it the real reason?",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Examples",
+     "head": [
+      "Assertion (A)",
+      "Reason (R)",
+      "Verdict"
+     ],
+     "rows": [
+      [
+       "A small gap is kept between two pieces of a railway line.",
+       "Rails expand due to heat in summer.",
+       "Both correct, R explains A. Without the gap the rails bend on expansion and there may be an accident"
+      ],
+      [
+       "One hand from hot water and one from cold water, dipped in the same water, feel it differently.",
+       "The sense of hot and cold is relative.",
+       "Both correct, R explains A. So we need a thermometer to measure temperature"
+      ],
+      [
+       "A strip soaked in cold water is kept on the forehead during fever.",
+       "Heat flows from a hot object to a cold object.",
+       "Both correct, R explains A. Body heat goes into the strip and the fever comes down"
+      ],
+      [
+       "On heating a gas in a closed bottle, its pressure increases.",
+       "The volume of a gas cannot increase in a closed bottle.",
+       "Both correct, R explains A. There is no room to expand, so the push of the molecules (pressure) increases"
+      ],
+      [
+       "Alcohol is used in thermometers in place of mercury.",
+       "Alcohol is heavier than mercury.",
+       "A correct, R wrong. The real reason: mercury is harmful; alcohol is lighter than mercury"
+      ],
+      [
+       "A calorimeter has two vessels, an inner and an outer one.",
+       "Heat of the inner vessel should not go out and outside heat should not come in.",
+       "Both correct, R explains A. Thermal isolation — heat given = heat taken"
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "First see whether the assertion is right, then the reason, and last whether that reason explains it."
+   ],
+   "n": 24
+  },
+  {
+   "t": "step",
+   "title": "Types of questions and how to solve them",
+   "goal": "Know the type, then use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Type",
+      "How to know it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Changing temperature",
+       "°F, °C or K is given",
+       "Find C, then K = C + 273.15"
+      ],
+      [
+       "Difference in temperature",
+       "The word \"difference\"",
+       "Multiply by 1.8, no 32"
+      ],
+      [
+       "Finding heat",
+       "Mass, c, rise in temperature",
+       "Q = mcΔT; c of water = 1"
+      ],
+      [
+       "Ratio",
+       "Two substances, ratios of m and c",
+       "Write ΔT = Q/(mc) for both"
+      ],
+      [
+       "Expansion",
+       "Rod, rail, tower",
+       "Δl = λ l ΔT, length in metres"
+      ],
+      [
+       "Pairs",
+       "Quantity and unit, temperature and point",
+       "Table of the scales"
+      ]
+     ]
+    }
+   ],
+   "n": 25
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "Follow every step",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "On giving 300 cal of heat, the temperature of water rose by 10 °C. What is the mass of the water?",
+       "300 = m × 10 → **m = 30 g**."
+      ],
+      [
+       "How many °C and how many K is 68 °F?",
+       "C = 5(68 − 32)/9 = 5 × 4 = **20 °C**. K = 20 + 273.15 = **293.15 K**."
+      ],
+      [
+       "How many °C and K is 104 °F?",
+       "104 − 32 = 72. 72 ÷ 9 × 5 = **40 °C**. K = **313.15 K**."
+      ],
+      [
+       "The temperature changed by 3 °C. What is this difference in Fahrenheit?",
+       "3 × 1.8 → **5.4 °F**. Do not add 32 here."
+      ],
+      [
+       "At which temperature are °C and °F the same?",
+       "Put F = C. 5(C − 32) = 9C. 4C = −160 → **−40°**."
+      ],
+      [
+       "When is the Fahrenheit number double the Celsius number?",
+       "2C = 9C/5 + 32. C/5 = 32, C = 160 → **F = 320 °F**."
+      ],
+      [
+       "Specific heats of A and B are C and 3C. Masses are 3x and 7x. Equal heat is given. Ratio of the rise in temperature?",
+       "ΔT = Q/(mc). A: Q/(3xC). B: Q/(21xC). Ratio 21 : 3 → **7 : 1**."
+      ],
+      [
+       "600 cal is given to an object of 3 kg. Its temperature rises from 10 °C to 70 °C. Specific heat?",
+       "m = 3000 g, ΔT = 60. c = 600 ÷ (3000 × 60) → **0.0033 cal/(g °C)**."
+      ],
+      [
+       "Specific heats of A and B are c and 2c. A gets Q and B gets 4Q. The rise in temperature is equal. Mass of A is m. Mass of B?",
+       "A: ΔT = Q/(mc). B: ΔT = 4Q/(M × 2c) = 2Q/(Mc). Both are equal → **M = 2m**."
+      ],
+      [
+       "A steel rod of 0.5 m is heated by 60 °C. λ = 0.000013. How much will its length increase?",
+       "0.000013 × 0.5 × 60 = 0.00039 m → **0.039 cm**."
+      ],
+      [
+       "The Eiffel Tower is 324 m high at 15 °C. How much will the iron tower grow at 30 °C? λ = 11.5 × 10⁻⁶.",
+       "324 × 11.5 × 10⁻⁶ × 15 = 0.0559 m → **about 5.6 cm**."
+      ],
+      [
+       "Iron rods 20 m long have a gap of 4 mm at 18 °C. Up to what temperature is the bridge safe?",
+       "ΔT = 0.004 ÷ (11.5 × 10⁻⁶ × 20) = 17.4. 18 + 17.4 → **35.4 °C**."
+      ],
+      [
+       "A hot copper object (60 °C), water (30 °C) and a copper calorimeter have equal masses. Final temperature?",
+       "(60 − T) × 0.09 = (T − 30) × 1.09. 5.4 + 32.7 = 1.18T → **T = 32.29 °C**."
+      ]
+     ]
+    }
+   ],
+   "n": 26
+  },
+  {
+   "t": "step",
+   "title": "Try it yourself",
+   "goal": "Cover the answer and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "15 questions, answer in brackets",
+     "items": [
+      "SI unit of heat? [Joule]",
+      "1 cal = how many J? [4.18]",
+      "How many cal to heat 100 g of water by 20 °C? [2000]",
+      "How many °F is 25 °C? [77]",
+      "How many °C is 300.15 K? [27]",
+      "How much is a difference of 10 °C in Fahrenheit? [18 °F]",
+      "What is formed from hydrogen in the Sun? [Helium]",
+      "What happens to nuclei in an atomic energy project? [Fission]",
+      "Range of a clinical thermometer? [35 to 42 °C]",
+      "Higher specific heat: water or hydrogen? [Hydrogen]",
+      "Unit of the coefficient of expansion? [1/°C]",
+      "A gas in a closed bottle is heated. Its density? [Remains the same]",
+      "What increases in areal expansion? [Area]",
+      "How many cal to heat 50 g of copper (c = 0.09) by 10 °C? [45]",
+      "Of which metal is the inner vessel made? [Copper]"
+     ]
+    }
+   ],
+   "n": 27
+  },
+  {
+   "t": "step",
+   "title": "Revision: the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is ready",
+     "items": [
+      "Heat = total kinetic energy. Temperature = average kinetic energy.",
+      "1 cal = 4.18 J. Q = mcΔT.",
+      "C = 5(F − 32)/9. K = C + 273.15.",
+      "0 °C = 32 °F = 273 K. 100 °C = 212 °F = 373 K. 37 °C = 98.6 °F.",
+      "°C and °F are the same at −40°.",
+      "c of water = 1, copper 0.09, hydrogen 3.42.",
+      "Heat given = heat taken.",
+      "Linear λ, areal σ, volumetric β.",
+      "Heating a closed gas raises its pressure."
+     ]
+    }
+   ],
+   "n": 28
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "°F → °C",
+       "Subtract 32, divide by 9, multiply by 5. 104: 72, 8, 40."
+      ],
+      [
+       "°C → °F",
+       "Double it, subtract one-tenth of that, add 32. 40: 80, 72, 104."
+      ],
+      [
+       "Difference or temperature?",
+       "For a \"difference\" only multiply by 1.8."
+      ],
+      [
+       "Ratio",
+       "For equal heat, ΔT is inversely proportional to m × c."
+      ],
+      [
+       "Mass",
+       "For cal change kg to g: multiply by 1000."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 29
+  },
+  {
+   "t": "trap",
+   "title": "Common mistakes",
+   "items": [
+    "Higher temperature does not always mean more heat. A bucket of warm water can have more heat than a cup of hot water.",
+    "Kelvin has no degree sign (°): 273 K.",
+    "Fusion takes place in the Sun, fission in an atomic energy project.",
+    "The λ table is in × 10⁻⁶, but the liquid and gas table is in × 10⁻³.",
+    "The °C and °F numbers are the same only at −40, not at 0.",
+    "In the Sun nuclei join (fusion); in an atomic energy project a nucleus breaks (fission). Do not exchange them.",
+    "A calorimeter measures heat, not temperature (the thermometer inside it only helps).",
+    "Thinking that metals heat up fast because their specific heat is high. It is the opposite: it is low, so they heat up fast.",
+    "An option like \"linear expansion of a liquid\" is wrong, as a liquid has no fixed length.",
+    "Taking heat and temperature as the same — two objects at the same temperature can have different heat."
+   ]
+  }
+ ]
+}

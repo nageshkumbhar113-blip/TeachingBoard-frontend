@@ -1,0 +1,37 @@
+{
+ "kind": "g2_reflect",
+ "items": [
+  {
+   "title": "Angles of reflection",
+   "goal": "Measure the angles from the normal; i = r",
+   "demo": {
+    "title": "Angle given with the surface",
+    "q": "An incident ray makes an angle of 30° with the surface of a mirror. What is the angle of reflection?",
+    "opts": {
+     "A": "30°",
+     "B": "60°",
+     "C": "90°",
+     "D": "120°"
+    },
+    "steps": [
+     {
+      "h": "Step 1: angle from the normal",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 150\" width=\"320\" height=\"150\"><line x1=\"40\" y1=\"120\" x2=\"280\" y2=\"120\" stroke=\"currentColor\" stroke-width=\"4\"/><line x1=\"160\" y1=\"120\" x2=\"160\" y2=\"20\" stroke=\"#868e96\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/><line x1=\"82.05771365940052\" y1=\"75\" x2=\"160\" y2=\"120\" stroke=\"#1c7ed6\" stroke-width=\"2.5\"/><line x1=\"160\" y1=\"120\" x2=\"237.94228634059948\" y2=\"75\" stroke=\"#e8590c\" stroke-width=\"2.5\"/><text x=\"140\" y=\"70\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"13\" fill=\"#1c7ed6\">i = 60°</text><text x=\"182\" y=\"70\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"13\" fill=\"#e8590c\">r = 60°</text><text x=\"160\" y=\"16\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"12\">Normal</text><text x=\"160\" y=\"142\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"12\">Mirror</text></svg>",
+      "board": [
+       "The normal is perpendicular to the mirror: 90°",
+       "Angle of incidence i = 90 − 30 = 60°"
+      ]
+     },
+     {
+      "h": "Step 2: the law",
+      "board": [
+       "r = i = 60°"
+      ]
+     }
+    ],
+    "answer": "So the correct answer is B, 60°.",
+    "trap": "30° is the angle with the surface. It is not the angle of incidence."
+   }
+  }
+ ]
+}

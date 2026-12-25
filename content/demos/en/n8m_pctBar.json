@@ -1,0 +1,35 @@
+{
+ "kind": "n8m_pctBar",
+ "items": [
+  {
+   "title": "Percentage bar graph",
+   "goal": "Part ÷ total × 100",
+   "demo": {
+    "title": "Per cent of a part",
+    "q": "A class has 24 boys and 16 girls. What per cent is the part of the girls in a percentage bar graph?",
+    "opts": {
+     "A": "16%",
+     "B": "40%",
+     "C": "60%",
+     "D": "66%"
+    },
+    "steps": [
+     {
+      "h": "Step 1: total",
+      "board": [
+       "24 + 16 = 40"
+      ]
+     },
+     {
+      "h": "Step 2: per cent",
+      "board": [
+       "16 ÷ 40 × 100 = 40%"
+      ]
+     }
+    ],
+    "answer": "So the correct answer is B, 40%.",
+    "trap": "16 ÷ 24 gives 66%; divide the part by the total."
+   }
+  }
+ ]
+}

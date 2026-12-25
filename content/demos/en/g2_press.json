@@ -1,0 +1,39 @@
+{
+ "kind": "g2_press",
+ "items": [
+  {
+   "title": "Pressure = force ÷ area",
+   "goal": "Same force on a smaller area gives more pressure",
+   "demo": {
+    "title": "Pressure on the surface",
+    "q": "An object of mass 2 kilograms rests on an area of 4 square centimetres. Take g = 10. What is the pressure?",
+    "opts": {
+     "A": "5 N per sq cm",
+     "B": "0.5 N per sq cm",
+     "C": "80 N per sq cm",
+     "D": "20 N per sq cm"
+    },
+    "steps": [
+     {
+      "h": "Step 1: find the force",
+      "board": [
+       "Force = weight = m × g",
+       "2 × 10 = 20 N"
+      ],
+      "again": "Mass is in kilograms and force is in newtons. So first multiply by g."
+     },
+     {
+      "h": "Step 2: the pressure",
+      "board": [
+       "Pressure = force ÷ area",
+       "20 ÷ 4 = 5 N per sq cm"
+      ]
+     }
+    ],
+    "answer": "So the correct answer is A, 5 N per square centimetre.",
+    "trap": "2 ÷ 4 = 0.5 divides the mass directly. The force was not found at all.",
+    "tip": "Needles, nails and knives have small tips or edges, so their pressure is more."
+   }
+  }
+ ]
+}

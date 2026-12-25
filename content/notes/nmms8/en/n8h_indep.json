@@ -1,0 +1,671 @@
+{
+ "id": "n8h_indep",
+ "lesson": "स्वातंत्र्यप्राप्ती",
+ "full": 1,
+ "title": "India gains Independence",
+ "sub": "Two-nation theory, Wavell Plan, Cabinet Mission, Interim Government, Mountbatten Plan, Independence Act and Partition",
+ "read_min": 40,
+ "paper_q": "About 0.8 questions",
+ "src": "Balbharati Std 7-8 (own words); past NMMS papers 2020-2026",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 2,
+     "topic": "Event → Time",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_h_indep_what",
+      "n8f_h_indep_who",
+      "n8f_h_indep_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Correct / wrong statement",
+     "form": "Statements",
+     "keys": [
+      "n8f_h_indep_ok",
+      "n8f_h_indep_bad",
+      "n8f_h_indep_two",
+      "n8f_h_indep_all"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Correct order",
+     "form": "Put in order",
+     "keys": [
+      "n8f_h_indep_order"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Mixed questions of this topic",
+     "form": "Extra practice",
+     "keys": [
+      "tc_hi_mod_who",
+      "tc_hi_mod_what",
+      "tc_hi_mod_match",
+      "tc_hi_mod_stmt",
+      "tc_hi_mod_order",
+      "tc_hi_mod_ok",
+      "tc_hi_mod_bad",
+      "tc_hi_mod_tf",
+      "tc_hi_mod_two"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "India gains Independence",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Demand for Pakistan"
+      },
+      {
+       "h": "Wavell Plan"
+      },
+      {
+       "h": "Cabinet Mission"
+      },
+      {
+       "h": "Direct Action Day and Interim Government"
+      },
+      {
+       "h": "Mountbatten Plan"
+      },
+      {
+       "h": "Indian Independence Act"
+      },
+      {
+       "h": "15 August 1947 and the sacrifice of Gandhiji"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Definitions",
+     "items": [
+      "**Two-nation theory:** the claim that Hindus and Muslims are two separate nations.",
+      "**Cabinet Mission:** the plan put forth by a group of three British ministers.",
+      "**Interim Government:** a government for the time being, until a permanent one is formed.",
+      "**Transfer of power:** authority passing from one ruler to another.",
+      "**Constituent Assembly:** the body that prepares the Constitution of a country.",
+      "**Partition:** dividing a country or a province into two parts.",
+      "**Union Jack:** the national flag of Britain."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Demand for Pakistan",
+   "goal": "Where the split began",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 325\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><text x=\"215\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">How the demand for Pakistan grew</text><rect x=\"45\" y=\"32\" width=\"340\" height=\"30\" rx=\"7\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"51\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Divide and rule → Muslim League</text><line x1=\"215\" y1=\"63\" x2=\"215.0\" y2=\"75.0\" stroke=\"#444\" stroke-width=\"2.5\"/><polygon points=\"215,82 211.1,73.9 218.9,73.9\" fill=\"#444\"/><rect x=\"45\" y=\"83\" width=\"340\" height=\"30\" rx=\"7\" fill=\"#fdebd0\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"102\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">1930, Iqbal: thought of a separate state</text><line x1=\"215\" y1=\"114\" x2=\"215.0\" y2=\"126.0\" stroke=\"#444\" stroke-width=\"2.5\"/><polygon points=\"215,133 211.1,124.9 218.9,124.9\" fill=\"#444\"/><rect x=\"45\" y=\"134\" width=\"340\" height=\"30\" rx=\"7\" fill=\"#d5f5e3\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"153\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Chaudhary Rahmat Ali: idea of Pakistan</text><line x1=\"215\" y1=\"165\" x2=\"215.0\" y2=\"177.0\" stroke=\"#444\" stroke-width=\"2.5\"/><polygon points=\"215,184 211.1,175.9 218.9,175.9\" fill=\"#444\"/><rect x=\"45\" y=\"185\" width=\"340\" height=\"30\" rx=\"7\" fill=\"#f4ecf7\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"204\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Jinnah: two-nation theory and demand</text><line x1=\"215\" y1=\"216\" x2=\"215.0\" y2=\"228.0\" stroke=\"#444\" stroke-width=\"2.5\"/><polygon points=\"215,235 211.1,226.9 218.9,226.9\" fill=\"#444\"/><rect x=\"45\" y=\"236\" width=\"340\" height=\"30\" rx=\"7\" fill=\"#fadbd8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"255\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">1946: Direct Action Day</text><line x1=\"215\" y1=\"267\" x2=\"215.0\" y2=\"279.0\" stroke=\"#444\" stroke-width=\"2.5\"/><polygon points=\"215,286 211.1,277.9 218.9,277.9\" fill=\"#444\"/><rect x=\"45\" y=\"287\" width=\"340\" height=\"30\" rx=\"7\" fill=\"#fcf3cf\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"306\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">1947: Partition</text></svg>",
+       "say": "Iqbal put forth the thought. Rahmat Ali gave the idea. Jinnah made the demand. In the end came Partition."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Demand for Pakistan",
+     "items": [
+      "The Indian National Congress stood on **secular** principles. People of all religions joined its movement.",
+      "To weaken it the British used the policy of **divide and rule**.",
+      "**1930:** the poet **Dr. Muhammad Iqbal**. **Idea:** **Chaudhary Rahmat Ali**. **Demand:** **Barrister Muhammad Ali Jinnah**.",
+      "Propaganda: the Congress is only for Hindus. This was against the facts."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Wavell Plan, June 1945",
+   "goal": "The Simla meeting",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Wavell Plan, June 1945",
+     "items": [
+      "Put forth by: Viceroy **Lord Wavell**. Meeting at: **Simla**.",
+      "**Provision 1:** proper representation for Muslims, Dalits and minorities in the central and provincial legislatures.",
+      "**Provision 2:** an **equal** number of Hindu and Muslim members in the Viceroy's Executive Council.",
+      "**Why it failed:** Jinnah insisted that only the League should suggest the Muslim members. The Congress opposed this."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Cabinet Mission, March 1946",
+   "goal": "Three ministers in India",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 158\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><text x=\"215\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">The three plans compared</text><rect x=\"6\" y=\"32\" width=\"134\" height=\"28\" rx=\"7\" fill=\"#fadbd8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"73\" y=\"50\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Wavell</text><rect x=\"6\" y=\"62\" width=\"134\" height=\"88\" rx=\"7\" fill=\"#fff\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"73\" y=\"80\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Viceroy</text><text x=\"73\" y=\"98\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Wavell</text><text x=\"73\" y=\"116\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">June 1945</text><text x=\"73\" y=\"134\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">failed</text><rect x=\"148\" y=\"32\" width=\"134\" height=\"28\" rx=\"7\" fill=\"#fcf3cf\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"50\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Cabinet Mission</text><rect x=\"148\" y=\"62\" width=\"134\" height=\"88\" rx=\"7\" fill=\"#fff\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"80\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Lawrence, Cripps,</text><text x=\"215\" y=\"98\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Alexander</text><text x=\"215\" y=\"116\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">March 1946</text><text x=\"215\" y=\"134\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">not fully accepted</text><rect x=\"290\" y=\"32\" width=\"134\" height=\"28\" rx=\"7\" fill=\"#d5f5e3\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"357\" y=\"50\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Mountbatten</text><rect x=\"290\" y=\"62\" width=\"134\" height=\"88\" rx=\"7\" fill=\"#fff\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"357\" y=\"80\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Viceroy</text><text x=\"357\" y=\"98\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Mountbatten</text><text x=\"357\" y=\"116\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">1947</text><text x=\"357\" y=\"134\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">accepted</text></svg>",
+       "say": "The Wavell Plan failed. The Cabinet Mission was not fully accepted. The Mountbatten Plan was accepted in the end."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Cabinet Mission, March 1946",
+     "items": [
+      "After the Second World War the British rulers were in favour of freedom. Prime Minister **Attlee** made the policy clear.",
+      "The right of Indians to **draft their own Constitution** was recognised.",
+      "Ministers: **Pethick Lawrence, Stafford Cripps, A. V. Alexander**.",
+      "The Congress did not accept some provisions. The League was unsatisfied because there was **no provision for a separate Muslim state**."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Direct Action Day",
+   "goal": "16 August 1946",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Direct Action Day",
+     "items": [
+      "The League declared this day because its demand for Pakistan was not being met.",
+      "Followers of the League took to **violent ways**. Riots broke out in the country.",
+      "There were terrible massacres at **Noakhali** in Bengal.",
+      "**Gandhiji** went there without caring for his own life. He worked for peace."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Interim Government",
+   "goal": "Pandit Nehru at the head",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Interim Government",
+     "items": [
+      "Established by: Viceroy **Wavell**.",
+      "Head: **Pandit Jawaharlal Nehru**.",
+      "The League first stayed out. Later it joined, but took up a policy of **obstruction**.",
+      "So the government could not work smoothly."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Mountbatten Plan",
+   "goal": "Two nations are created",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Mountbatten Plan",
+     "items": [
+      "**Attlee's announcement:** England would give up power before **June 1948**.",
+      "New Viceroy: **Lord Mountbatten**. He held talks with the leaders and prepared a plan.",
+      "The plan: **India and Pakistan** as two independent nations.",
+      "Unity of the nation was the basic stand of the Congress. It **opposed** Partition.",
+      "The League stayed adamant and no other way was left. The Congress accepted it **with reluctance**."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Indian Independence Act",
+   "goal": "18 July 1947",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Indian Independence Act",
+     "items": [
+      "Passed by: the British Parliament. Basis: the **Mountbatten Plan**.",
+      "**Provision 1:** India and Pakistan will be independent nations on 15 August 1947.",
+      "**Provision 2:** the British Parliament will have no control over them.",
+      "**Provision 3:** British supremacy over the princely states will end.",
+      "**Provision 4:** the princely states may join India or Pakistan, or stay independent."
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "The fourth provision later raised the question of the **merger of the princely states**."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Independence",
+   "goal": "Sunrise at midnight",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 294\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><text x=\"215\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">1945 to 1948: steps to Independence</text><line x1=\"150\" y1=\"46\" x2=\"150\" y2=\"270\" stroke=\"#999\" stroke-width=\"3\"/><circle cx=\"150\" cy=\"46\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"150\" cy=\"78\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"150\" cy=\"110\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"150\" cy=\"142\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"150\" cy=\"174\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"150\" cy=\"206\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"150\" cy=\"238\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"150\" cy=\"270\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><rect x=\"8\" y=\"34\" width=\"122\" height=\"24\" rx=\"7\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"69\" y=\"50\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">June 1945</text><text x=\"168\" y=\"50\" fill=\"#222\" font-size=\"13\">Wavell Plan, Simla</text><rect x=\"8\" y=\"66\" width=\"122\" height=\"24\" rx=\"7\" fill=\"#fdebd0\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"69\" y=\"82\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">March 1946</text><text x=\"168\" y=\"82\" fill=\"#222\" font-size=\"13\">Cabinet Mission</text><rect x=\"8\" y=\"98\" width=\"122\" height=\"24\" rx=\"7\" fill=\"#d5f5e3\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"69\" y=\"114\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">16 Aug 1946</text><text x=\"168\" y=\"114\" fill=\"#222\" font-size=\"13\">Direct Action Day</text><rect x=\"8\" y=\"130\" width=\"122\" height=\"24\" rx=\"7\" fill=\"#f4ecf7\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"69\" y=\"146\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1946</text><text x=\"168\" y=\"146\" fill=\"#222\" font-size=\"13\">Interim Government: Pt. Nehru</text><rect x=\"8\" y=\"162\" width=\"122\" height=\"24\" rx=\"7\" fill=\"#fadbd8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"69\" y=\"178\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1947</text><text x=\"168\" y=\"178\" fill=\"#222\" font-size=\"13\">Mountbatten Plan</text><rect x=\"8\" y=\"194\" width=\"122\" height=\"24\" rx=\"7\" fill=\"#fcf3cf\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"69\" y=\"210\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">18 July 1947</text><text x=\"168\" y=\"210\" fill=\"#222\" font-size=\"13\">Independence Act</text><rect x=\"8\" y=\"226\" width=\"122\" height=\"24\" rx=\"7\" fill=\"#d1f2eb\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"69\" y=\"242\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">15 Aug 1947</text><text x=\"168\" y=\"242\" fill=\"#222\" font-size=\"13\">India independent</text><rect x=\"8\" y=\"258\" width=\"122\" height=\"24\" rx=\"7\" fill=\"#eaecee\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"69\" y=\"274\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">30 Jan 1948</text><text x=\"168\" y=\"274\" fill=\"#222\" font-size=\"13\">Gandhiji assassinated</text></svg>",
+       "say": "Follow the order from the Wavell Plan of June 1945 up to January 1948."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Independence",
+     "items": [
+      "On the **midnight of 14 August 1947** the **Constituent Assembly** was meeting in the Parliament House in Delhi.",
+      "At the stroke of twelve foreign rule ended. The **Union Jack** came down and the **Tricolour** went up.",
+      "India became free after a slavery of **150 years**.",
+      "The joy was not complete. People were in grief because of the violence of Partition."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Sacrifice of Gandhiji",
+   "goal": "30 January 1948",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Sacrifice of Gandhiji",
+     "items": [
+      "Gandhiji did not join the celebrations. He was working for peace in **Bengal**.",
+      "Within six months of Independence, on **30 January 1948**, **Nathuram Godse** assassinated him.",
+      "He gave his life for Hindu-Muslim unity."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Event → Time",
+   "goal": "7 rows, from the book",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Event → Time",
+     "head": [
+      "Event",
+      "Time",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Dr. Muhammad Iqbal put forth the thought of an independent Muslim state",
+       "1930",
+       "A well-known poet"
+      ],
+      [
+       "Wavell Plan",
+       "June 1945",
+       "It failed at the Simla meeting"
+      ],
+      [
+       "Cabinet Mission",
+       "March 1946",
+       "Lawrence, Cripps, Alexander"
+      ],
+      [
+       "Direct Action Day of the Muslim League",
+       "16 August 1946",
+       "Riots across the country; Noakhali"
+      ],
+      [
+       "Indian Independence Act (British Parliament)",
+       "18 July 1947",
+       "Based on the Mountbatten Plan"
+      ],
+      [
+       "India became independent",
+       "15 August 1947",
+       "At midnight, in the Constituent Assembly"
+      ],
+      [
+       "Assassination of Gandhiji",
+       "30 January 1948",
+       "Within six months of Independence"
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Dr. Muhammad Iqbal put forth the thought of an independent Muslim state: 1930."
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Correct and wrong statements",
+   "goal": "One changed word makes a statement wrong",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Statements",
+     "head": [
+      "Correct ✓",
+      "Wrong ✗ (the trap)"
+     ],
+     "rows": [
+      [
+       "Pandit Jawaharlal Nehru was the head of the Interim Government.",
+       "Barrister Jinnah was the head of the Interim Government."
+      ],
+      [
+       "Attlee announced that Britain would give up power before June 1948.",
+       "Attlee refused to give India independence."
+      ],
+      [
+       "The Indian National Congress accepted Partition with great reluctance.",
+       "The Indian National Congress demanded Partition."
+      ],
+      [
+       "Gandhiji was working for peace in Bengal instead of joining the Independence celebrations.",
+       "Gandhiji was the chief of the celebrations in Delhi on 15 August."
+      ],
+      [
+       "The Wavell Plan did not succeed because of Jinnah's insistence.",
+       "The Wavell Plan was a complete success."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "In every statement look closely at who, what and when."
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Correct order",
+   "goal": "What comes first, what comes next",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Order",
+     "items": [
+      "**Steps to Independence:** Wavell Plan → Cabinet Mission → Direct Action Day → Indian Independence Act → Independence Day"
+     ]
+    }
+   ],
+   "say": [
+    "Steps to Independence: Wavell Plan, Cabinet Mission, Direct Action Day, Indian Independence Act, Independence Day."
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Assertion and reason",
+   "goal": "Is the reason right, and is it the real reason?",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Examples",
+     "head": [
+      "Assertion (A)",
+      "Reason (R)",
+      "Verdict"
+     ],
+     "rows": [
+      [
+       "The Muslim League was not satisfied with the Cabinet Mission plan.",
+       "It had no provision for a separate state for the Muslims.",
+       "Both correct, R explains A. The Congress too did not accept some of its provisions"
+      ],
+      [
+       "The British used the policy of \"divide and rule\".",
+       "The Congress stood on secular principles and the British wanted to weaken its movement.",
+       "Both correct, R explains A. The Muslim League came out of this policy"
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "First see whether the assertion is right, then the reason, and last whether that reason explains it."
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Types of questions and how to solve them",
+   "goal": "Know the type, then use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Type",
+      "How to know it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Ministers of a plan",
+       "Who was not a member?",
+       "Anyone other than Lawrence, Cripps, Alexander"
+      ],
+      [
+       "Whose provision is it?",
+       "Equal members; two nations",
+       "Wavell; Mountbatten"
+      ],
+      [
+       "Order in time",
+       "Plans and the Act",
+       "1945, March 46, August 46, July 47, August 47"
+      ],
+      [
+       "Whose thought?",
+       "Iqbal, Rahmat Ali, Jinnah",
+       "Thought, idea, demand"
+      ],
+      [
+       "Reason of failure",
+       "Why did the plan fail?",
+       "Demand of the League and opposition of the Congress"
+      ]
+     ]
+    }
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "Follow every step",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "Which plan had an equal number of Hindu and Muslim members?",
+       "Viceroy's Executive Council, 1945 → **Wavell Plan**."
+      ],
+      [
+       "Who was not in the Cabinet Mission: Cripps, Lawrence, Mountbatten, Alexander?",
+       "Mountbatten came later as Viceroy → **Lord Mountbatten**."
+      ],
+      [
+       "Who insisted that only the League should suggest the Muslim members?",
+       "Simla meeting, leader of the Muslim League → **Barrister Jinnah**."
+      ],
+      [
+       "How many days from the passing of the Act to Independence?",
+       "18 to 31 July is 13 days. Add 15 days of August → **28 days**."
+      ],
+      [
+       "How much earlier than Attlee's limit did freedom come?",
+       "Limit June 1948. Freedom August 1947 → **about 10 months earlier**."
+      ],
+      [
+       "Put in order: Interim Government, Cabinet Mission, Mountbatten Plan, Wavell Plan.",
+       "Late 1946, March 1946, 1947, 1945 → **Wavell, Cabinet Mission, Interim Government, Mountbatten**."
+      ],
+      [
+       "Why did the Congress accept Partition?",
+       "The League was adamant and there was violence. No other way was left → **out of helplessness**."
+      ],
+      [
+       "Why did the Interim Government not work smoothly?",
+       "The League came late and obstructed the work → **its policy of obstruction**."
+      ],
+      [
+       "Why was the League unhappy with the Cabinet Mission?",
+       "Its main demand was Pakistan. The plan did not have it → **no provision for a separate state**."
+      ]
+     ]
+    }
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Try it yourself",
+   "goal": "Cover the answer and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "13 questions, answer in brackets",
+     "items": [
+      "Who put forth the thought of an independent Muslim state in 1930? [Dr. Muhammad Iqbal]",
+      "Who gave the idea of Pakistan? [Chaudhary Rahmat Ali]",
+      "Where was the meeting on the Wavell Plan held? [Simla]",
+      "Who was the British Prime Minister then? [Attlee]",
+      "When was the Cabinet Mission plan put forth? [March 1946]",
+      "Which day was Direct Action Day? [16 August 1946]",
+      "In which province is Noakhali? [Bengal]",
+      "Who was the head of the Interim Government? [Pandit Jawaharlal Nehru]",
+      "Who prepared the plan of two nations? [Lord Mountbatten]",
+      "When was the Independence Act passed? [18 July 1947]",
+      "Which flag came down at midnight? [Union Jack]",
+      "Where was Gandhiji working for peace? [Bengal]",
+      "When was Gandhiji assassinated? [30 January 1948]"
+     ]
+    }
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "Revision: the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is ready",
+     "items": [
+      "Iqbal the thought, Rahmat Ali the idea, Jinnah the demand.",
+      "June 1945: Wavell, Simla, equal members.",
+      "March 1946: Cabinet Mission of Lawrence, Cripps, Alexander.",
+      "16 August 1946: Direct Action Day, Noakhali.",
+      "Interim Government: head Pandit Nehru.",
+      "18 July 1947 the Act, 15 August 1947 Independence.",
+      "30 January 1948: Gandhiji assassinated."
+     ]
+    }
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Three ministers",
+       "LCA: Lawrence, Cripps, Alexander."
+      ],
+      [
+       "Order of plans",
+       "42 Cripps, 45 Wavell, 46 Cabinet Mission, 47 Mountbatten."
+      ],
+      [
+       "Two Augusts",
+       "16 August 1946 riots, 15 August 1947 Independence."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 20
+  },
+  {
+   "t": "trap",
+   "title": "Common mistakes",
+   "items": [
+    "Cripps comes in two plans: the Cripps plan of 1942 and the Cabinet Mission of 1946.",
+    "Wavell was the Viceroy, not one of the three ministers.",
+    "The Act was passed on 18 July; Independence came on 15 August.",
+    "The Congress did not want Partition. It accepted it with reluctance.",
+    "The idea of Pakistan came from Chaudhary Rahmat Ali; the thought of an independent Muslim state from Iqbal (1930); the two-nation theory from Jinnah: three different names."
+   ]
+  }
+ ]
+}

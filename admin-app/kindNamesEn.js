@@ -824,4 +824,6 @@
   "वर्तुळ, त्रिकोण, चौरस यांची वेन आकृती — दोन्हींत पण तिसऱ्यात नाही, फक्त एका आकृतीत, बेरीज":"Venn figure of a circle, triangle and square — in two but not the third, in one only, sums",
   "हरवलेला तुकडा — चौरस पूर्ण करणारा तुकडा (तुकडा फिरवलेला)":"Missing piece — the piece that completes the square (piece turned)",
   "लपलेली आकृती (उलटे) — मोठ्या आकृतीत लपलेली लहान आकृती कोणती":"Hidden figure (reverse) — which small figure is hidden in the big figure",
-  "पारदर्शक कागदाची घडी — ठिपकेदार रेषेवर घडी घातल्यावर दिसणारी आकृती":"Folding a transparent sheet — the figure seen after folding on the dotted line"}; })(typeof window !== 'undefined' ? window : globalThis);
+  "पारदर्शक कागदाची घडी — ठिपकेदार रेषेवर घडी घातल्यावर दिसणारी आकृती":"Folding a transparent sheet — the figure seen after folding on the dotted line"};
+  const N8 = root.SCH && root.SCH.N8_KN; if (N8) for (const k in N8) if (!root.KIND_NAMES_EN[k]) root.KIND_NAMES_EN[k] = N8[k];   // 8वी NMMS own kinds (schNmms.js)
+})(typeof window !== 'undefined' ? window : globalThis);

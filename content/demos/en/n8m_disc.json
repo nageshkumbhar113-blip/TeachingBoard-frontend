@@ -1,0 +1,36 @@
+{
+ "kind": "n8m_disc",
+ "items": [
+  {
+   "title": "Discount",
+   "goal": "Selling price = marked price × (100 − discount %) ÷ 100",
+   "demo": {
+    "title": "Marked price",
+    "q": "After a discount of 10%, an article was sold for 900 rupees. What is its marked price?",
+    "opts": {
+     "A": "990 rupees",
+     "B": "1000 rupees",
+     "C": "810 rupees",
+     "D": "1090 rupees"
+    },
+    "steps": [
+     {
+      "h": "Step 1: 90% = 900",
+      "board": [
+       "Discount 10% → sold for 90%",
+       "90% = 900"
+      ]
+     },
+     {
+      "h": "Step 2: 100%",
+      "board": [
+       "1% = 10, 100% = 1000"
+      ]
+     }
+    ],
+    "answer": "So the correct answer is B, 1000 rupees.",
+    "trap": "990 means 10% of 900 was added; the discount is on the marked price."
+   }
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "kind": "n8q_code4",
+ "items": [
+  {
+   "title": "Four codes of one word",
+   "goal": "Find the rule of each code from the first two or three letters",
+   "demo": {
+    "title": "Which code",
+    "q": "The word PEN in four codes: (1) QFO (2) NEP (3) KVM (4) RGP. In which code is BAT = CBU?",
+    "opts": {
+     "A": "(1)",
+     "B": "(2)",
+     "C": "(3)",
+     "D": "(4)"
+    },
+    "steps": [
+     {
+      "h": "Step 1: find the rules",
+      "board": [
+       "(1) P→Q, E→F, N→O : each letter +1",
+       "(2) reverse order",
+       "(3) opposite letters (A↔Z)",
+       "(4) each letter +2"
+      ]
+     },
+     {
+      "h": "Step 2: check",
+      "board": [
+       "B→C, A→B, T→U : +1",
+       "So it is code (1)"
+      ]
+     }
+    ],
+    "answer": "So the correct answer is A, code (1).",
+    "trap": "Do not stop when only the first letter matches. Check all the letters."
+   }
+  }
+ ]
+}

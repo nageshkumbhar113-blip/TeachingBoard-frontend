@@ -1,0 +1,35 @@
+{
+ "kind": "n8m_vol",
+ "items": [
+  {
+   "title": "Volume",
+   "goal": "Cuboid = l × b × h; cylinder = πr²h; 1 litre = 1000 cubic cm",
+   "demo": {
+    "title": "How many small cubes",
+    "q": "How many small cubes of side 4 cm can be made from a cube of side 12 cm?",
+    "opts": {
+     "A": "3",
+     "B": "9",
+     "C": "27",
+     "D": "64"
+    },
+    "steps": [
+     {
+      "h": "Step 1: along one side",
+      "board": [
+       "12 ÷ 4 = 3"
+      ]
+     },
+     {
+      "h": "Step 2: three directions",
+      "board": [
+       "3 × 3 × 3 = 27"
+      ]
+     }
+    ],
+    "answer": "So the correct answer is C, 27.",
+    "trap": "3 is only one row; a cube has three directions."
+   }
+  }
+ ]
+}

@@ -1,0 +1,743 @@
+{
+ "id": "n8c_exec",
+ "lesson": "केंद्रीय कार्यकारी मंडळ",
+ "full": 1,
+ "title": "The Union Executive",
+ "sub": "President, election, impeachment, powers and emergencies, Vice President, Prime Minister, Council of Ministers and control by the Parliament",
+ "read_min": 40,
+ "paper_q": "About 0.8 questions",
+ "src": "Balbharati Std 7-8 (own words); past NMMS papers 2020-2026",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 2,
+     "topic": "Power / function → Whose",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_c_exec_who",
+      "n8f_c_exec_not"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Correct / wrong statement",
+     "form": "Statements",
+     "keys": [
+      "n8f_c_exec_ok",
+      "n8f_c_exec_bad",
+      "n8f_c_exec_two",
+      "n8f_c_exec_all"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Mixed questions of this topic",
+     "form": "Extra practice",
+     "keys": [
+      "tc_na_gov_who",
+      "tc_na_gov_what",
+      "tc_na_gov_match",
+      "tc_na_gov_stmt",
+      "tc_na_gov_order",
+      "tc_na_gov_ok",
+      "tc_na_gov_bad",
+      "tc_na_gov_tf",
+      "tc_na_gov_two",
+      "tc_na_gov_all"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "How the paper asks it",
+   "goal": "3 past questions, 2020-21, 2022-23, 2025-26",
+   "min": 2,
+   "blocks": [],
+   "say": [
+    "Past NMMS papers have asked 3 questions on this lesson. All of them are given at the end with solutions."
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "The Union Executive",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Who is in the Union Executive"
+      },
+      {
+       "h": "President: election, eligibility, oath, tenure"
+      },
+      {
+       "h": "Process of impeachment"
+      },
+      {
+       "h": "Functions of the President and three emergencies"
+      },
+      {
+       "h": "Vice President"
+      },
+      {
+       "h": "Functions of the Prime Minister and the Council of Ministers"
+      },
+      {
+       "h": "Control by the Parliament: four ways"
+      }
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Definitions",
+     "items": [
+      "**Executive:** the body that implements laws and policies. At the centre it is the President, the Prime Minister and the Council of Ministers.",
+      "**Nominal head:** a head in whose name the work is done, while the real power is with someone else. Here it is the President.",
+      "**Electoral College:** the group of members of the Parliament and the Legislative Assemblies that elects the President.",
+      "**Impeachment:** the process by which the Parliament removes the President for violating the Constitution.",
+      "**Emergency:** a special situation that the President declares in a time of crisis.",
+      "**Zero Hour:** the period around 12 noon during a session. Any question of public importance can be discussed in it.",
+      "**Jumbo ministry:** a very large Council of Ministers.",
+      "**Walk-out:** members leave the House as a protest."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Structure of the Union Government",
+   "goal": "Who is in which body",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 190\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"140\" y=\"6\" width=\"150\" height=\"28\" rx=\"6\" fill=\"#fdebd0\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"24\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Union Government</text><line x1=\"180\" y1=\"36\" x2=\"106.7\" y2=\"59.8\" stroke=\"#555\" stroke-width=\"2\"/><polygon points=\"100,62 106.5,55.8 108.9,63.2\" fill=\"#555\"/><line x1=\"250\" y1=\"36\" x2=\"323.3\" y2=\"59.8\" stroke=\"#555\" stroke-width=\"2\"/><polygon points=\"330,62 321.1,63.2 323.5,55.8\" fill=\"#555\"/><rect x=\"25\" y=\"64\" width=\"150\" height=\"26\" rx=\"6\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"100\" y=\"80\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Legislature (Parliament)</text><rect x=\"240\" y=\"64\" width=\"170\" height=\"26\" rx=\"6\" fill=\"#d5f5e3\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"325\" y=\"80\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Executive</text>\n<line x1=\"70\" y1=\"90\" x2=\"54.1\" y2=\"112.3\" stroke=\"#555\" stroke-width=\"2\"/><polygon points=\"50,118 51.5,109.1 57.9,113.7\" fill=\"#555\"/><line x1=\"130\" y1=\"90\" x2=\"145.9\" y2=\"112.3\" stroke=\"#555\" stroke-width=\"2\"/><polygon points=\"150,118 142.1,113.7 148.5,109.1\" fill=\"#555\"/><rect x=\"8\" y=\"120\" width=\"88\" height=\"26\" rx=\"6\" fill=\"#eaf2f8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"52\" y=\"136\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Lok Sabha</text><rect x=\"108\" y=\"120\" width=\"88\" height=\"26\" rx=\"6\" fill=\"#eaf2f8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"152\" y=\"136\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Rajya Sabha</text>\n<line x1=\"290\" y1=\"90\" x2=\"265.1\" y2=\"113.2\" stroke=\"#555\" stroke-width=\"2\"/><polygon points=\"260,118 263.3,109.6 268.6,115.3\" fill=\"#555\"/><line x1=\"350\" y1=\"90\" x2=\"367.7\" y2=\"112.5\" stroke=\"#555\" stroke-width=\"2\"/><polygon points=\"372,118 363.9,114.0 370.1,109.2\" fill=\"#555\"/><rect x=\"212\" y=\"120\" width=\"88\" height=\"26\" rx=\"6\" fill=\"#f9e79f\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"256\" y=\"136\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">President</text><rect x=\"310\" y=\"120\" width=\"114\" height=\"42\" rx=\"6\" fill=\"#abebc6\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"367\" y=\"136\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">PM and</text><text x=\"367\" y=\"152\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">ministers</text>\n<text x=\"256\" y=\"166\" text-anchor=\"middle\" fill=\"#8a6d00\" font-size=\"12\">nominal head</text><text x=\"367\" y=\"182\" text-anchor=\"middle\" fill=\"#1e7d32\" font-size=\"12\">real work</text></svg>",
+       "say": "The Union Government has the Legislature and the Executive. The Executive has the President, the Prime Minister and the Council of Ministers."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Structure of the Union Government",
+     "items": [
+      "The Union Government means the **Central Government**.",
+      "Union Executive = **President + Prime Minister + Council of Ministers**.",
+      "In the Parliamentary System the Executive is a part of the Legislature and is responsible to it.",
+      "The President is a part of the Parliament and also of the Executive."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "President: the nominal head",
+   "goal": "The name of one, the work of another",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "President: the nominal head",
+     "items": [
+      "The President is the **supreme head of the State** and represents the Republic of India.",
+      "The Constitution gives all the executive power of the country to the President. The government works in the name of the President.",
+      "In reality the **Prime Minister and the Council of Ministers** do the work. The President acts on their advice.",
+      "The President has the right to get information from the Prime Minister about administration, laws and policies."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "The two heads",
+     "head": [
+      "Point",
+      "President",
+      "Prime Minister"
+     ],
+     "rows": [
+      [
+       "Type",
+       "Nominal, constitutional",
+       "Executive"
+      ],
+      [
+       "Power",
+       "Only in name",
+       "Real"
+      ],
+      [
+       "Choice",
+       "By the Electoral College",
+       "Leader of the majority party"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Election and eligibility of the President",
+   "goal": "An indirect election",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Election and eligibility of the President",
+     "items": [
+      "Common voters do not elect the President directly. The election is **indirect**.",
+      "The **members of the Parliament and of the Legislative Assemblies**, elected by the voters, elect the President. This group is the **Electoral College**.",
+      "Eligibility: an **Indian citizen** who has completed **35 years**.",
+      "Tenure: **5 years**.",
+      "The President takes an oath before accepting the post. It is the President's responsibility to protect the Constitution."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Impeachment",
+   "goal": "Removing the President from the post",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 224\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"20\" y=\"6\" width=\"220\" height=\"26\" rx=\"6\" fill=\"#fadbd8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"130\" y=\"22\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Charge: Constitution violated</text><line x1=\"130\" y1=\"32\" x2=\"130.0\" y2=\"44.0\" stroke=\"#555\" stroke-width=\"2\"/><polygon points=\"130,51 126.1,42.9 133.9,42.9\" fill=\"#555\"/><rect x=\"20\" y=\"52\" width=\"220\" height=\"26\" rx=\"6\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"130\" y=\"68\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">One House makes the charge</text><line x1=\"130\" y1=\"78\" x2=\"130.0\" y2=\"90.0\" stroke=\"#555\" stroke-width=\"2\"/><polygon points=\"130,97 126.1,88.9 133.9,88.9\" fill=\"#555\"/><rect x=\"20\" y=\"98\" width=\"220\" height=\"26\" rx=\"6\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"130\" y=\"114\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Other House investigates</text><line x1=\"130\" y1=\"124\" x2=\"130.0\" y2=\"136.0\" stroke=\"#555\" stroke-width=\"2\"/><polygon points=\"130,143 126.1,134.9 133.9,134.9\" fill=\"#555\"/><rect x=\"20\" y=\"144\" width=\"220\" height=\"26\" rx=\"6\" fill=\"#fdebd0\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"130\" y=\"160\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Both pass it by 2/3 majority</text><line x1=\"130\" y1=\"170\" x2=\"130.0\" y2=\"182.0\" stroke=\"#555\" stroke-width=\"2\"/><polygon points=\"130,189 126.1,180.9 133.9,180.9\" fill=\"#555\"/><rect x=\"20\" y=\"190\" width=\"220\" height=\"26\" rx=\"6\" fill=\"#f5b7b1\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"130\" y=\"206\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">President is removed</text><text x=\"252\" y=\"72\" fill=\"#555\" font-size=\"12\">Lok Sabha or Rajya Sabha</text><text x=\"252\" y=\"118\" fill=\"#555\" font-size=\"12\">the remaining House</text><text x=\"252\" y=\"164\" fill=\"#555\" font-size=\"12\">special majority</text></svg>",
+       "say": "One House makes the charge. The other House investigates it. If both the Houses pass the resolution by a two thirds majority, the President is removed."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Impeachment",
+     "items": [
+      "There is only one reason: **violation of the Constitution**.",
+      "**Any one** House can make the charge. The **other** House investigates it.",
+      "A **special majority of 2/3** is needed in both the Houses.",
+      "This power belongs to the **Parliament**, not to the Prime Minister or the Court."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Functions and powers of the President",
+   "goal": "Seven groups",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Powers",
+     "head": [
+      "Area",
+      "What the President does"
+     ],
+     "rows": [
+      [
+       "Parliament",
+       "Calls and adjourns sessions, sends messages, dissolves the Lok Sabha"
+      ],
+      [
+       "Law",
+       "Signs bills"
+      ],
+      [
+       "Council of Ministers",
+       "Appoints the Prime Minister and the ministers suggested by the Prime Minister"
+      ],
+      [
+       "Other appointments",
+       "Judges, Governors, Chief Election Commissioner"
+      ],
+      [
+       "Defence",
+       "Supreme commander of the three forces; decides on war and peace"
+      ],
+      [
+       "Justice",
+       "Reduces or cancels a punishment"
+      ],
+      [
+       "Crisis",
+       "Declares an emergency"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "The President can dissolve the Lok Sabha after its tenure or even **before the tenure is over**.",
+      "Pardon is given in special cases on **humanitarian** grounds.",
+      "Even the President cannot dissolve the Rajya Sabha, because it is permanent."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Three kinds of emergency",
+   "goal": "Which crisis, which emergency",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Three kinds",
+     "head": [
+      "Kind",
+      "When",
+      "Article of the Constitution"
+     ],
+     "rows": [
+      [
+       "National emergency",
+       "War, foreign attack, armed revolt",
+       "352"
+      ],
+      [
+       "State emergency (President's Rule)",
+       "When the government of a State cannot run according to the Constitution",
+       "356"
+      ],
+      [
+       "Financial emergency",
+       "When the financial stability of the country is in danger",
+       "360"
+      ]
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Vice President",
+   "goal": "Two roles",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Vice President",
+     "items": [
+      "The Vice President carries out the work of the President in the President's **absence**.",
+      "The Vice President is the **ex-officio Chairman** of the Rajya Sabha.",
+      "The **members of both the Houses of the Parliament** elect the Vice President. Members of the Legislative Assemblies do not vote in it."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "How does one become the Prime Minister?",
+   "goal": "Remember the condition of six months",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "How does one become the Prime Minister?",
+     "items": [
+      "The party that wins a majority decides its leader. The President appoints this leader as the **Prime Minister**.",
+      "The Prime Minister and all ministers must be **members of the Parliament**.",
+      "If they are not members, they must become members **within six months**.",
+      "The **real power** of administration is with the Prime Minister and the Council of Ministers."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Functions of the Prime Minister",
+   "goal": "Leads, allocates and coordinates",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Functions of the Prime Minister",
+     "items": [
+      "**Forming the Council of Ministers:** the Prime Minister looks at trust, administrative experience, skill, efficiency and knowledge of a subject.",
+      "**Allocating portfolios:** decides which minister gets which department.",
+      "**Leadership:** chairs all the meetings of the Council of Ministers.",
+      "**Coordination:** keeps cooperation among the departments and sees that the work is efficient.",
+      "**Image of the country:** raises the image of India in the world. Gives support to people in a disaster."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Functions and size of the Council of Ministers",
+   "goal": "Decide the policy, get it approved, implement it",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Functions and size of the Council of Ministers",
+     "items": [
+      "**Taking the lead in law-making:** it prepares the draft and introduces it in the Parliament.",
+      "**Deciding policy:** it gives direction on education, agriculture, industry, health and foreign relations. It takes the Parliament into confidence.",
+      "**Implementation:** this is its main responsibility. It implements policies after the Parliament approves them."
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "Earlier the Councils of Ministers were very large. Such a Council was called a **jumbo ministry**.",
+      "A constitutional amendment put a limit. The number of ministers should not be more than **15 percent of the total members of the Lok Sabha**."
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "How does the Parliament control the Council of Ministers?",
+   "goal": "Four ways",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 170\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"140\" y=\"66\" width=\"150\" height=\"28\" rx=\"6\" fill=\"#d5f5e3\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"84\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Ministers</text><rect x=\"6\" y=\"6\" width=\"175\" height=\"26\" rx=\"6\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"93.5\" y=\"22\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">1 Discussions and debates</text><rect x=\"250\" y=\"6\" width=\"174\" height=\"26\" rx=\"6\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"337\" y=\"22\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">2 Question Hour</text><rect x=\"6\" y=\"126\" width=\"175\" height=\"26\" rx=\"6\" fill=\"#fdebd0\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"93.5\" y=\"142\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">3 Zero Hour (12 noon)</text><rect x=\"250\" y=\"126\" width=\"174\" height=\"26\" rx=\"6\" fill=\"#f5b7b1\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"337\" y=\"142\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">4 No-confidence motion</text>\n<line x1=\"120\" y1=\"32\" x2=\"159.3\" y2=\"59.9\" stroke=\"#555\" stroke-width=\"2\"/><polygon points=\"165,64 156.1,62.5 160.7,56.1\" fill=\"#555\"/><line x1=\"310\" y1=\"32\" x2=\"270.7\" y2=\"59.9\" stroke=\"#555\" stroke-width=\"2\"/><polygon points=\"265,64 269.3,56.1 273.9,62.5\" fill=\"#555\"/><line x1=\"120\" y1=\"126\" x2=\"159.1\" y2=\"101.7\" stroke=\"#555\" stroke-width=\"2\"/><polygon points=\"165,98 160.2,105.6 156.1,99.0\" fill=\"#555\"/><line x1=\"310\" y1=\"126\" x2=\"270.9\" y2=\"101.7\" stroke=\"#c0392b\" stroke-width=\"2\"/><polygon points=\"265,98 273.9,99.0 269.8,105.6\" fill=\"#c0392b\"/></svg>",
+       "say": "The Parliament keeps control in four ways: discussions, Question Hour, Zero Hour and the no-confidence motion."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "How does the Parliament control the Council of Ministers?",
+     "items": [
+      "**Discussions and debates:** members point out faults in policies and laws.",
+      "**Question Hour:** the work of a session **begins with questions**. The minister concerned must give a satisfactory answer.",
+      "If members are not satisfied, they walk out or shout slogans.",
+      "**Zero Hour:** the period around 12 noon. Important public questions are discussed.",
+      "**No-confidence motion:** the most effective way. If the **Lok Sabha** passes it by a majority, the Council of Ministers has to **resign**."
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Power / function → Whose",
+   "goal": "7 rows, from the book",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Power / function → Whose",
+     "head": [
+      "Power / function",
+      "Whose",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Calling the session of the Parliament and dissolving the Lok Sabha",
+       "President",
+       "A constitutional power"
+      ],
+      [
+       "Signing a bill and turning it into a law",
+       "President",
+       "No law without the signature"
+      ],
+      [
+       "Appointing the judges of the Supreme Court and the High Courts",
+       "President",
+       "Also the Governors and the Chief Election Commissioner"
+      ],
+      [
+       "Supreme commander of the defence forces",
+       "President",
+       "Decisions about war and peace"
+      ],
+      [
+       "Declaring an emergency",
+       "President",
+       "National, State (President's Rule), financial"
+      ],
+      [
+       "Doing the work of the President in the President's absence",
+       "Vice President",
+       "Elected by both the Houses of the Parliament"
+      ],
+      [
+       "Suggesting the names of ministers and leading the Council of Ministers",
+       "Prime Minister",
+       "The real executive head"
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Calling the session of the Parliament and dissolving the Lok Sabha: President."
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Correct and wrong statements",
+   "goal": "One changed word makes a statement wrong",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Statements",
+     "head": [
+      "Correct ✓",
+      "Wrong ✗ (the trap)"
+     ],
+     "rows": [
+      [
+       "If the Prime Minister or a minister is not a member of the Parliament, he or she must become a member within six months.",
+       "A minister never needs to be a member of the Parliament."
+      ],
+      [
+       "There are three kinds of emergency in the Constitution.",
+       "There is only one kind of emergency in the Constitution."
+      ],
+      [
+       "The President has the power to reduce or cancel a punishment.",
+       "The President has no judicial powers at all."
+      ],
+      [
+       "The tenure of the President is five years.",
+       "The tenure of the President is six years."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "In every statement look closely at who, what and when."
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Types of questions and how to solve them",
+   "goal": "Know the type, then use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Type",
+      "How to know it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Whose power",
+       "One function is given",
+       "Appointment, signature, emergency = President; portfolios = Prime Minister"
+      ],
+      [
+       "Number",
+       "35, 5, 15 percent, 6 months, 2/3",
+       "Learn each number with its fact"
+      ],
+      [
+       "Name the idea",
+       "Period around 12 noon, removal from the post",
+       "Zero Hour, impeachment"
+      ],
+      [
+       "Appointment",
+       "Chief Election Commissioner, Governor, judge",
+       "The President appoints all three"
+      ],
+      [
+       "Wrong statement",
+       "Nominal and executive are exchanged",
+       "President nominal, Prime Minister executive"
+      ],
+      [
+       "Percentage",
+       "The number of Lok Sabha members is given",
+       "Find 15 percent and drop the fraction"
+      ]
+     ]
+    }
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "Follow every step",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "The Lok Sabha has 543 members. How many ministers can there be at the most?",
+       "543 × 15 ÷ 100 = 81.45. It must not be more than this → **81**."
+      ],
+      [
+       "What is the limit if the Lok Sabha has 540 members?",
+       "540 × 15 ÷ 100 → **81**."
+      ],
+      [
+       "A person became a minister on 10 January but is not a member of the Parliament. What is the last date to become one?",
+       "It must be within six months. 10 January + 6 months → **before 10 July**."
+      ],
+      [
+       "A bill passed by both the Houses is still not signed. Has it become a law?",
+       "The signature of the President is necessary → **not a law yet**."
+      ],
+      [
+       "The Rajya Sabha made a charge against the President. Who will investigate?",
+       "One House makes the charge and the other investigates → **Lok Sabha**."
+      ],
+      [
+       "It became impossible to run the government of a State according to the Constitution. Which emergency is it?",
+       "The crisis is in one State only → **State emergency (President's Rule)**."
+      ],
+      [
+       "Who gives portfolios to the ministers: the President or the Prime Minister?",
+       "The President appoints them, but portfolios are given by → **the Prime Minister**."
+      ],
+      [
+       "540 members were present and 275 voted for a no-confidence motion. What will happen?",
+       "540 ÷ 2 = 270. 275 is more, so the motion is passed → **the Council of Ministers will resign**."
+      ],
+      [
+       "Can an MP of 32 years contest for the post of President?",
+       "The minimum age is 35. 35 − 32 = 3 years short → **no**."
+      ]
+     ]
+    }
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "Try it yourself",
+   "goal": "Cover the answer and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "14 questions, answer in brackets",
+     "items": [
+      "What is the tenure of the President? [5 years]",
+      "Which group elects the President? [Electoral College]",
+      "Who is the executive head of India? [Prime Minister]",
+      "What is the process of removing the President? [Impeachment]",
+      "Who appoints the Governors? [President]",
+      "Who is the supreme commander of the defence forces? [President]",
+      "How many kinds of emergency are there in the Constitution? [3]",
+      "Who chairs the meetings of the Council of Ministers? [Prime Minister]",
+      "Ministers can be at most what percent of the Lok Sabha? [15]",
+      "When is the Zero Hour? [Around 12 noon]",
+      "What is a very large Council of Ministers called? [Jumbo ministry]",
+      "Who elects the Vice President? [Members of both the Houses of the Parliament]",
+      "Which is the most effective control? [No-confidence motion]",
+      "How much time does a minister get to become a member? [6 months]"
+     ]
+    }
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "Revision: the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is ready",
+     "items": [
+      "Executive = President + Prime Minister + Council of Ministers.",
+      "The President is nominal. The Prime Minister is executive.",
+      "President: age 35, tenure 5 years, elected by the Electoral College.",
+      "Impeachment: one House charges, the other investigates, 2/3 majority in both.",
+      "Three emergencies: national, State, financial.",
+      "Council of Ministers: not more than 15 percent of the Lok Sabha.",
+      "Control: discussion, Question Hour, Zero Hour, no-confidence motion."
+     ]
+    }
+   ],
+   "n": 20
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Asked about an appointment",
+       "Judges, Governors, Election Commissioner: the answer is the President."
+      ],
+      [
+       "15 percent",
+       "Find 10 percent and 5 percent and add. For 540: 54 + 27 = 81."
+      ],
+      [
+       "Who elects whom",
+       "President: members of the Parliament + Assemblies. Vice President: only members of the Parliament."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 21
+  },
+  {
+   "t": "trap",
+   "title": "Common mistakes",
+   "items": [
+    "The Constitution gives executive power to the President. But the Prime Minister and the Council of Ministers really use it.",
+    "The President appoints the ministers. The Prime Minister suggests their names.",
+    "The 15 percent is of the Lok Sabha, not of the whole Parliament.",
+    "President's Rule is an emergency in a State. It is not a national emergency.",
+    "The process of removing the President is impeachment. One House makes the charge and the other House investigates it. Both need a special majority."
+   ]
+  }
+ ]
+}

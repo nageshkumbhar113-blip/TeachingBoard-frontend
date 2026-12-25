@@ -1,0 +1,919 @@
+{
+ "id": "n8i_num",
+ "lesson": "संख्यांची कोडी (चौकट, आकृती)",
+ "full": 1,
+ "title": "Number puzzles (boxes, figures)",
+ "sub": "Boxes, figures, numbers in brackets, letters for digits and famous puzzles",
+ "read_min": 50,
+ "paper_q": "About 7 questions",
+ "src": "Balbharati Std 7-8 (own words); past NMMS papers 2020-2026",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Number puzzle (table)",
+     "form": "Solve the example",
+     "keys": [
+      "matrix"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Maths puzzles",
+     "form": "Solve the example",
+     "keys": [
+      "r7mathPuzzle"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Triangular numbers for letters",
+     "form": "Solve the example",
+     "keys": [
+      "r7triNum"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Number in the bracket",
+     "form": "Solve the example",
+     "keys": [
+      "n8q_bracket"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Letter arithmetic (AP × DP = BBB)",
+     "form": "Solve the example",
+     "keys": [
+      "n8q_letArith"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "How the paper asks it",
+   "goal": "18 past questions, 2020-21, 2021-22, 2022-23, 2023-24, 2024-25, 2025-26",
+   "min": 2,
+   "blocks": [],
+   "say": [
+    "Past NMMS papers have asked 18 questions on this lesson. All of them are given at the end with solutions."
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Number puzzles (boxes, figures)",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "How to solve a number puzzle"
+      },
+      {
+       "h": "Table: rule of the row or the column"
+      },
+      {
+       "h": "The middle number of a figure"
+      },
+      {
+       "h": "Number in brackets"
+      },
+      {
+       "h": "Are the terms in brackets correct?"
+      },
+      {
+       "h": "Letters for digits: a product"
+      },
+      {
+       "h": "Triangular numbers"
+      },
+      {
+       "h": "Famous number puzzles"
+      }
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Definitions",
+     "items": [
+      "**Number box (matrix):** numbers set in rows and columns.",
+      "**Row and column:** a row goes across. A column goes down.",
+      "**Diagonal:** the slanting line from one corner to the opposite corner.",
+      "**Letter-digit puzzle:** each letter stands for a digit. Different letters mean different digits.",
+      "**Triangular numbers:** 1, 1 + 2, 1 + 2 + 3 and so on: 1, 3, 6, 10, 15, 21.",
+      "**Reversed number:** the digits in the opposite order. The reverse of 89 is 98."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "How to solve a puzzle",
+   "goal": "The work is to find the rule",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "How to solve a puzzle",
+     "items": [
+      "Find the rule from **two** complete examples. Do not find it from one and use it on the third.",
+      "Order of trying: sum → difference → product → square or cube → sum of digits → reversed number.",
+      "If the numbers are small and the answer is big, think of a **product** or a **square**.",
+      "If all the numbers are squares, write their **square roots**. Then the rule shows itself.",
+      "If no rule fits, see whether all the numbers are of one kind. For example, all may be prime."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Numbers in a table",
+   "goal": "First the row, then the column",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 432 156\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><text x=\"166\" y=\"16\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"14\">n</text><text x=\"236\" y=\"16\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"14\">n² + 1</text><text x=\"306\" y=\"16\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"14\">n³ + 2</text><rect x=\"131\" y=\"24\" width=\"70\" height=\"34\" fill=\"#ffffff\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"166\" y=\"46\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"15\">5</text><rect x=\"201\" y=\"24\" width=\"70\" height=\"34\" fill=\"#ffffff\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"236\" y=\"46\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"15\">26</text><rect x=\"271\" y=\"24\" width=\"70\" height=\"34\" fill=\"#ffffff\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"306\" y=\"46\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"15\">127</text><rect x=\"131\" y=\"58\" width=\"70\" height=\"34\" fill=\"#ffffff\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"166\" y=\"80\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"15\">7</text><rect x=\"201\" y=\"58\" width=\"70\" height=\"34\" fill=\"#ffffff\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"236\" y=\"80\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"15\">50</text><rect x=\"271\" y=\"58\" width=\"70\" height=\"34\" fill=\"#ffffff\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"306\" y=\"80\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"15\">345</text><rect x=\"131\" y=\"92\" width=\"70\" height=\"34\" fill=\"#ffffff\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"166\" y=\"114\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"15\">9</text><rect x=\"201\" y=\"92\" width=\"70\" height=\"34\" fill=\"#ffffff\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"236\" y=\"114\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"15\">82</text><rect x=\"271\" y=\"92\" width=\"70\" height=\"34\" fill=\"#fff3bf\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"306\" y=\"114\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"15\">?</text><text x=\"216\" y=\"148\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"14\">? = 9 × 9 × 9 + 2 = 731</text></svg>",
+       "say": "The first number is five. The second is its square plus one. The third is its cube plus two. So the last number is seven hundred thirty-one."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Numbers in a table",
+     "items": [
+      "**Rule of the row:** 5, 26, 127 is 5² + 1 and 5³ + 2. The same rule fits 7, 50, 345. So 9, 82, 731.",
+      "**Rule of three numbers:** in 121, 52, 225 we have 11² and 15². The middle one is 2 × (11 + 15) = 52.",
+      "In the same way 256, 60, 196 gives 2 × (16 + 14) = 60. So 289, ?, 144 gives 2 × (17 + 12) = 58.",
+      "**Numbers of one kind:** 200, 128, 512, 288, 72, 32, 648, 8 are all 2 × the square of an even number.",
+      "200 = 2 × 10², 128 = 2 × 8². The even number left is 14. So ? = 2 × 196 = 392.",
+      "**All prime:** 11, 13, 17, 19, 23, 29, 31, 37 are given. In that chain 7 is left. So ? = 7."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Common rules of a row",
+     "head": [
+      "Row",
+      "Rule",
+      "Check"
+     ],
+     "rows": [
+      [
+       "4, 7, 28",
+       "first × second",
+       "4 × 7"
+      ],
+      [
+       "6, 5, 41",
+       "square of the first + second",
+       "36 + 5"
+      ],
+      [
+       "3, 8, 22",
+       "double the sum of the two",
+       "11 × 2"
+      ],
+      [
+       "9, 4, 65",
+       "difference of the squares",
+       "81 − 16"
+      ],
+      [
+       "5, 6, 61",
+       "sum of the squares",
+       "25 + 36"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "The middle number of a figure",
+   "goal": "Relation of the outer numbers",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 432 146\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"72\" y1=\"20\" x2=\"72\" y2=\"104\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"26\" y1=\"62\" x2=\"118\" y2=\"62\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"72\" cy=\"62\" r=\"20\" fill=\"#d5f5e3\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"72\" y=\"68\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">14</text><circle cx=\"72\" cy=\"16\" r=\"15\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"72\" y=\"22\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"15\">3</text><circle cx=\"122\" cy=\"62\" r=\"15\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"122\" y=\"68\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"15\">5</text><circle cx=\"72\" cy=\"108\" r=\"15\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"72\" y=\"114\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"15\">4</text><circle cx=\"22\" cy=\"62\" r=\"15\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"22\" y=\"68\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"15\">2</text><line x1=\"216\" y1=\"20\" x2=\"216\" y2=\"104\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"170\" y1=\"62\" x2=\"262\" y2=\"62\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"216\" cy=\"62\" r=\"20\" fill=\"#d5f5e3\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"216\" y=\"68\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">17</text><circle cx=\"216\" cy=\"16\" r=\"15\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"216\" y=\"22\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"15\">6</text><circle cx=\"266\" cy=\"62\" r=\"15\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"266\" y=\"68\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"15\">1</text><circle cx=\"216\" cy=\"108\" r=\"15\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"216\" y=\"114\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"15\">7</text><circle cx=\"166\" cy=\"62\" r=\"15\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"166\" y=\"68\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"15\">3</text><line x1=\"360\" y1=\"20\" x2=\"360\" y2=\"104\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"314\" y1=\"62\" x2=\"406\" y2=\"62\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"360\" cy=\"62\" r=\"20\" fill=\"#fff3bf\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"360\" y=\"68\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">?</text><circle cx=\"360\" cy=\"16\" r=\"15\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"360\" y=\"22\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"15\">8</text><circle cx=\"410\" cy=\"62\" r=\"15\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"410\" y=\"68\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"15\">2</text><circle cx=\"360\" cy=\"108\" r=\"15\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"360\" y=\"114\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"15\">5</text><circle cx=\"310\" cy=\"62\" r=\"15\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"310\" y=\"68\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"15\">4</text><text x=\"216\" y=\"141\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"14\">Middle = sum of the four numbers</text></svg>",
+       "say": "In the first figure three, five, four and two add up to fourteen. In the second the sum is seventeen. So the third has nineteen."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "The middle number of a figure",
+     "items": [
+      "Order of checking: **sum** of the four numbers → sum or product of opposite numbers → the **difference** of those two.",
+      "Example: top 6, bottom 4, left 5, right 3, middle 9. Here 6 × 4 − 5 × 3 = 24 − 15 = 9.",
+      "A triangle has three numbers at its corners. Middle = sum, product, or product of two ± the third.",
+      "Use the rule on the third figure only when it fits **two** figures."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Relation of the two outer numbers",
+   "goal": "What makes the number in brackets",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 432 130\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"90\" y=\"6\" width=\"60\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"120\" y=\"26\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"15\">23</text><rect x=\"186\" y=\"6\" width=\"60\" height=\"30\" fill=\"#d5f5e3\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"216\" y=\"26\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"15\">(37)</text><rect x=\"282\" y=\"6\" width=\"60\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"312\" y=\"26\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"15\">51</text><rect x=\"90\" y=\"42\" width=\"60\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"120\" y=\"62\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"15\">65</text><rect x=\"186\" y=\"42\" width=\"60\" height=\"30\" fill=\"#d5f5e3\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"216\" y=\"62\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"15\">(46)</text><rect x=\"282\" y=\"42\" width=\"60\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"312\" y=\"62\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"15\">27</text><rect x=\"90\" y=\"78\" width=\"60\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"120\" y=\"98\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"15\">29</text><rect x=\"186\" y=\"78\" width=\"60\" height=\"30\" fill=\"#fff3bf\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"216\" y=\"98\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"15\">(?)</text><rect x=\"282\" y=\"78\" width=\"60\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"312\" y=\"98\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"15\">53</text><text x=\"216\" y=\"126\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"14\">In brackets = (left + right) ÷ 2</text></svg>",
+       "say": "The average of twenty-three and fifty-one is thirty-seven. The average of sixty-five and twenty-seven is forty-six. So the average of twenty-nine and fifty-three is forty-one."
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Rules from past papers",
+     "head": [
+      "Given",
+      "Rule",
+      "Answer"
+     ],
+     "rows": [
+      [
+       "23 (37) 51, 29 (?) 53",
+       "sum ÷ 2",
+       "41"
+      ],
+      [
+       "91 (27) 37, 79 (?) 41",
+       "difference ÷ 2",
+       "19"
+      ],
+      [
+       "87 (31) 25, 67 (?) 29",
+       "difference ÷ 2",
+       "19"
+      ],
+      [
+       "52 (98) 37, 47 (?) 32",
+       "sum 89, digits reversed 98",
+       "97"
+      ],
+      [
+       "27 (34) 64, 8 (?) 512",
+       "cube roots side by side: 3 and 4 → 34",
+       "28"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "If the number in brackets lies **between** the two, test the average.",
+      "If it is smaller than both, test the difference or half of the difference.",
+      "If it is bigger than both, test the sum, and the sum with its digits reversed.",
+      "When you see 8, 27, 64, 125, 216, 343, 512, write the **cube roots**."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Are the terms in brackets correct?",
+   "goal": "Check each bracket separately",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Are the terms in brackets correct?",
+     "items": [
+      "Two terms of a series are in brackets. You must say whether each fits the rule of the series.",
+      "**10, 17, 13, (23), 19, 35, 31, (59):** the first series is 10, 13, 19, 31, that is +3, +6, +12.",
+      "The second is 17, 23, 35, 59, that is +6, +12, +24. **Both brackets are correct.**",
+      "**17, 25, 32, (35), 47, (59), 71, 79:** add the sum of the digits. 32 + 5 = 37 and 47 + 11 = 58. **Both are wrong.**",
+      "**ADG, EHK, (ILO), MPS, (RTW):** each moves +4. ILO is correct. The last must be QTW. **The second is wrong.**",
+      "**XD, SJ, (MP), IV, DB, (YH):** first letter −5, second letter +6. NP is needed; YH is correct. **The first is wrong.**"
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "A term in brackets may be wrong. So find the rule from the terms **outside** the brackets."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Letters for digits: a product",
+   "goal": "BBB = B × 111",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Letters for digits: a product",
+     "items": [
+      "AP × DP = BBB. Each letter is one digit.",
+      "**Important:** 111 = 3 × 37. So BBB = B × 3 × 37.",
+      "So one of the two numbers is **37** (or 74). Take DP = 37, then P = 7.",
+      "P × P = 49 and its units digit is 9. So B = 9 and BBB = 999.",
+      "999 ÷ 37 = 27. So AP = 27, A = 2, D = 3.",
+      "AP + DP = 27 + 37 = 64."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Useful table of 37",
+     "head": [
+      "Product",
+      "Answer",
+      "Product",
+      "Answer"
+     ],
+     "rows": [
+      [
+       "3 × 37",
+       "111",
+       "18 × 37",
+       "666"
+      ],
+      [
+       "6 × 37",
+       "222",
+       "21 × 37",
+       "777"
+      ],
+      [
+       "9 × 37",
+       "333",
+       "24 × 37",
+       "888"
+      ],
+      [
+       "12 × 37",
+       "444",
+       "27 × 37",
+       "999"
+      ],
+      [
+       "15 × 37",
+       "555",
+       "7 × 11 × 13",
+       "1001"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "Only 27 × 37 = 999 has two numbers with the same units digit. So the pair is always 27 and 37.",
+      "A and D can change places. Look which of 2 and 3 is in the options."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Triangular numbers and letters",
+   "goal": "Formula n(n + 1) ÷ 2",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Triangular numbers and letters",
+     "items": [
+      "Letters may get triangular numbers: A = 1, B = 3, C = 6, D = 10. Then the n-th letter has the value n(n + 1) ÷ 2.",
+      "Example: L is letter 12. Its value is 12 × 13 ÷ 2 = 78.",
+      "O − C = 120 − 6 = 114.",
+      "If the values are given **from the right**, first find the place 27 − number. Then Z = 1, Y = 3.",
+      "From the right, L is at place 15. Its value is 15 × 16 ÷ 2 = 120."
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "Keep the order of subtraction. If the first value is smaller, the answer is **negative**."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Famous number puzzles",
+   "goal": "Formula and reasoning",
+   "min": 7,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 432 176\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"150\" y=\"8\" width=\"14\" height=\"150\" fill=\"#d7ccc8\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"300\" y=\"8\" width=\"14\" height=\"150\" fill=\"#d7ccc8\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"180\" y1=\"152\" x2=\"180.0\" y2=\"103.0\" stroke=\"#1e7d32\" stroke-width=\"3\"/><polygon points=\"180,96 183.9,104.1 176.1,104.1\" fill=\"#1e7d32\"/><line x1=\"194\" y1=\"96\" x2=\"194.0\" y2=\"117.0\" stroke=\"#c0392b\" stroke-width=\"3\"/><polygon points=\"194,124 190.1,115.9 197.9,115.9\" fill=\"#c0392b\"/><line x1=\"210\" y1=\"124\" x2=\"210.0\" y2=\"75.0\" stroke=\"#1e7d32\" stroke-width=\"3\"/><polygon points=\"210,68 213.9,76.1 206.1,76.1\" fill=\"#1e7d32\"/><line x1=\"224\" y1=\"68\" x2=\"224.0\" y2=\"89.0\" stroke=\"#c0392b\" stroke-width=\"3\"/><polygon points=\"224,96 220.1,87.9 227.9,87.9\" fill=\"#c0392b\"/><line x1=\"240\" y1=\"96\" x2=\"240.0\" y2=\"47.0\" stroke=\"#1e7d32\" stroke-width=\"3\"/><polygon points=\"240,40 243.9,48.1 236.1,48.1\" fill=\"#1e7d32\"/><line x1=\"254\" y1=\"40\" x2=\"254.0\" y2=\"61.0\" stroke=\"#c0392b\" stroke-width=\"3\"/><polygon points=\"254,68 250.1,59.9 257.9,59.9\" fill=\"#c0392b\"/><line x1=\"270\" y1=\"68\" x2=\"270.0\" y2=\"19.0\" stroke=\"#1e7d32\" stroke-width=\"3\"/><polygon points=\"270,12 273.9,20.1 266.1,20.1\" fill=\"#1e7d32\"/><text x=\"80\" y=\"24\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Depth 10 m</text><text x=\"370\" y=\"40\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"14\">Day +4</text><text x=\"370\" y=\"64\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"14\">Night −2</text><text x=\"370\" y=\"100\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Out on the</text><text x=\"370\" y=\"120\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">4th day</text></svg>",
+       "say": "The snail climbs four metres by day and slips two metres at night. After three days it is at six metres. On the fourth day it climbs four metres and comes out."
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Puzzles and methods",
+     "head": [
+      "Puzzle",
+      "Method",
+      "Example"
+     ],
+     "rows": [
+      [
+       "Handshakes",
+       "n(n − 1) ÷ 2",
+       "16 people → 120"
+      ],
+      [
+       "Snail",
+       "(depth − climb) ÷ gain of a day, + 1 day",
+       "10 m, +4, −2 → 4th day"
+      ],
+      [
+       "Saving 1 to n",
+       "n(n + 1) ÷ 2",
+       "18 days → 171 rupees"
+      ],
+      [
+       "\"All but 10 went away\"",
+       "10 are left",
+       "23, all but 10 → 10"
+      ],
+      [
+       "Three consecutive even numbers",
+       "middle = sum ÷ 3",
+       "sum 78 → 24, 26, 28"
+      ],
+      [
+       "Passed in two subjects",
+       "A + B − both",
+       "63 + 48 − 35 = 76"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "**Handshakes backwards:** 78 handshakes → n(n − 1) = 156 = 13 × 12. So 13 people.",
+      "**Snail:** there is no slip on the last day. So take away the last climb first.",
+      "If each one gives a **greeting card** to every other, do not divide by 2. It is n(n − 1)."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Formulae",
+   "goal": "all formulae in one table",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulae",
+     "head": [
+      "What",
+      "Formula",
+      "Signs / unit"
+     ],
+     "rows": [
+      [
+       "Handshakes",
+       "n(n − 1) ÷ 2",
+       "n = people"
+      ],
+      [
+       "Sum of 1 to n",
+       "n(n + 1) ÷ 2",
+       "triangular number"
+      ],
+      [
+       "Sum of the first n odd numbers",
+       "n²",
+       "1 + 3 + 5 + 7 = 16"
+      ],
+      [
+       "Sum of the first n even numbers",
+       "n(n + 1)",
+       "2 + 4 + 6 = 12"
+      ],
+      [
+       "Snail",
+       "(depth − climb) ÷ (climb − slip) + 1",
+       "if the division is not exact, take the next whole number"
+      ],
+      [
+       "Three equal digits",
+       "BBB = B × 3 × 37",
+       "999 = 27 × 37"
+      ]
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Number puzzle (table)",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "Try in order: sum → product → square + ; the rule that fits both rows is the one."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "Never use a rule on the third row before checking it on two."
+     ]
+    }
+   ],
+   "say": [
+    "Every row of the table is tied by one rule: do something to the first two"
+   ],
+   "keys": [
+    "matrix"
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Maths puzzles",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "Each shakes hands with 9: 10 × 9 = 90; but one handshake belongs to two → ÷ 2 = 45."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "Put your answer back into the story and see if it fits."
+     ]
+    }
+   ],
+   "say": [
+    "Puzzles are solved by reading carefully: one handshake belongs to two people, the snail does not"
+   ],
+   "keys": [
+    "r7mathPuzzle"
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Triangular numbers for letters",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "E is 22nd → 22 × 23 ÷ 2 = 253; J is 17th → 153. 253 − 153 = 100."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "n(n + 1)/2 in your head: 20 → 210, 25 → 325."
+     ]
+    }
+   ],
+   "say": [
+    "Triangular numbers: 1, 3, 6, 10, 15 the n-th = 1 + 2 + + n"
+   ],
+   "keys": [
+    "r7triNum"
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Number in the bracket",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "First find the sum and the difference. If they do not fit, look at the digits (sum of digits, reversed digits) and at cubes and squares."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "If the numbers are 8, 27, 64, 125 and so on, think of cube roots."
+     ]
+    }
+   ],
+   "say": [
+    "In groups like a (b) c, find the rule of the number in brackets from the"
+   ],
+   "keys": [
+    "n8q_bracket"
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Letter arithmetic (AP × DP = BBB)",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "Units digit trick: the units digit of P × P is B. Take 37, then P = 7 and 7 × 7 = 49, so B = 9 and 999 ÷ 37 = 27. Remember 27 × 37 = 999."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "When you get the answer, do the full multiplication and see that it gives BBB."
+     ]
+    }
+   ],
+   "say": [
+    "BBB = B × 111 = B × 3 × 37. So one of the two"
+   ],
+   "keys": [
+    "n8q_letArith"
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Types of questions and how to solve them",
+   "goal": "Know the type, then use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Type",
+      "How to know it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "3 × 3 table",
+       "Nine boxes",
+       "Row → column → kind of all the numbers"
+      ],
+      [
+       "Three figures",
+       "One number in the middle",
+       "Sum → product → difference"
+      ],
+      [
+       "Number in brackets",
+       "23 (37) 51",
+       "Average → difference ÷ 2 → reversed digits"
+      ],
+      [
+       "Two brackets",
+       "Correct or wrong",
+       "Find the rule outside the brackets"
+      ],
+      [
+       "Letters for digits",
+       "AP × DP = BBB",
+       "Table of 37"
+      ],
+      [
+       "Triangular numbers",
+       "1, 3, 6, 10",
+       "n(n + 1) ÷ 2"
+      ],
+      [
+       "Number puzzle",
+       "A question told as a story",
+       "Right formula, then check"
+      ]
+     ]
+    }
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "Follow every step",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "46 (17) 25, 38 (26) 24, 53 (?) 34",
+       "46 + 25 = 71, reversed 17. 38 + 24 = 62, reversed 26. 53 + 34 = 87 → **78**."
+      ],
+      [
+       "Rows: 6, 5, 41; 8, 3, 67; 7, 9, ?",
+       "6² + 5 = 41 and 8² + 3 = 67. 7² + 9 → **58**."
+      ],
+      [
+       "125 (56) 216, 64 (47) 343, 729 (?) 8",
+       "Write the cube roots side by side. 9 and 2 → **92**."
+      ],
+      [
+       "A well is 12 m deep. A snail climbs 3 m by day and slips 1 m at night. On which day is it out?",
+       "(12 − 3) ÷ 2 = 4.5, so 5 days. Then + 1 → **6th day**."
+      ],
+      [
+       "20 children shake hands with one another once. How many handshakes?",
+       "20 × 19 ÷ 2 → **190**."
+      ],
+      [
+       "Of 17 sheep all but 9 ran away. How many are left?",
+       "\"All but 9\" means 9 stayed → **9**."
+      ],
+      [
+       "The sum of three consecutive odd numbers is 87. Which is the largest?",
+       "Middle 87 ÷ 3 = 29. Numbers 27, 29, 31 → **31**."
+      ],
+      [
+       "Of 80 children 55 passed in Mathematics, 48 in Science and 30 in both. How many failed in both?",
+       "At least one: 55 + 48 − 30 = 73. 80 − 73 → **7**."
+      ],
+      [
+       "Letters have triangular values (A = 1, B = 3). T − E = ?",
+       "T = 20 × 21 ÷ 2 = 210. E = 15. 210 − 15 → **195**."
+      ],
+      [
+       "Check the brackets: 12, 15, 18, (21), 24, (28)",
+       "Rule +3. 21 is correct. 27 is needed, so 28 is wrong → **first correct, second wrong**."
+      ]
+     ]
+    }
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "Try it yourself",
+   "goal": "Cover the answer and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "14 questions, answer in brackets",
+     "items": [
+      "35 (50) 65, 42 (?) 58 [50]",
+      "93 (36) 21, 74 (?) 32 [21]",
+      "27 (35) 125, 512 (?) 1 [81]",
+      "Rows: 9, 4, 65; 7, 2, 45; 8, 3, ? [55]",
+      "10 teams, each plays each other once. Total matches? [45]",
+      "66 handshakes took place. How many people? [12]",
+      "Sum of 1 to 30? [465]",
+      "In AP × DP = BBB, A + D + P + B = ? [21]",
+      "777 = 37 × ? [21]",
+      "Pole 9 m, up 3 m by day, down 2 m at night. Which day? [7th]",
+      "Of 15 eggs all but 6 broke. How many are left? [6]",
+      "Sum of three consecutive even numbers is 54. Smallest number? [16]",
+      "5, 9, (13), 17, (22). Which bracket is wrong? [the second]",
+      "8 friends gave greeting cards to one another. Total cards? [56]"
+     ]
+    }
+   ],
+   "n": 20
+  },
+  {
+   "t": "step",
+   "title": "Revision: the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is ready",
+     "items": [
+      "Test the rule on two examples.",
+      "Order: sum → difference → product → square, cube → reversed digits.",
+      "Number in brackets lies between the two: average.",
+      "See whether all the numbers are squares or primes.",
+      "27 × 37 = 999, 3 × 37 = 111.",
+      "Handshakes n(n − 1) ÷ 2.",
+      "The snail does not slip on the last day."
+     ]
+    }
+   ],
+   "n": 21
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Look at the units digit",
+       "In a product puzzle, test only the units digit and strike out options."
+      ],
+      [
+       "Average in the mind",
+       "29 and 53 are like 30 and 52: the average is 41. Raise one by one, lower the other by one."
+      ],
+      [
+       "The words \"all but\"",
+       "\"All but 9\" means 9 are left. No subtraction is needed."
+      ],
+      [
+       "Write the square roots above",
+       "On seeing 121, 225, 256, 196, 289, 144 write 11, 15, 16, 14, 17, 12 at once."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 22
+  },
+  {
+   "t": "trap",
+   "title": "Common mistakes",
+   "items": [
+    "Do not use a rule that fits only one row.",
+    "Snail: depth ÷ daily gain alone gives too many days.",
+    "Do not forget to divide by 2 for handshakes. Do not divide for greeting cards.",
+    "Terms in brackets may be wrong. Do not find the rule from them.",
+    "A rule that fits only one group is not enough. It must be right in both examples.",
+    "Different letters mean different digits. Do not give the same digit to two letters."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1277 @@
+{
+ "id": "n8s_cell",
+ "lesson": "पेशी व पेशीअंगके",
+ "full": 1,
+ "title": "Cell and Cell Organelles",
+ "sub": "Cell wall, plasma membrane, diffusion and osmosis, nucleus, endoplasmic reticulum, Golgi complex, lysosomes, mitochondria, vacuoles, plastids, prokaryotic and eukaryotic cells",
+ "read_min": 55,
+ "paper_q": "About 2.2 questions",
+ "src": "Balbharati Std 7-8 (own words); past NMMS papers 2020-2026",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Cell organelle → Main function",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_s_cell_what",
+      "n8f_s_cell_who",
+      "n8f_s_cell_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Structure / organelle → Where it is found",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_s_cell_what",
+      "n8f_s_cell_who",
+      "n8f_s_cell_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Colour in plants → Pigment",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_s_cell_what",
+      "n8f_s_cell_who",
+      "n8f_s_cell_match"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Solution around the cell → What happens to the water",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_s_cell_what",
+      "n8f_s_cell_who",
+      "n8f_s_cell_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Correct / wrong statement",
+     "form": "Statements",
+     "keys": [
+      "n8f_s_cell_ok",
+      "n8f_s_cell_bad",
+      "n8f_s_cell_two",
+      "n8f_s_cell_all"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Correct order",
+     "form": "Put in order",
+     "keys": [
+      "n8f_s_cell_order"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Mixed questions of this topic",
+     "form": "Extra practice",
+     "keys": [
+      "tc_sc_cell_who",
+      "tc_sc_cell_what",
+      "tc_sc_cell_match",
+      "tc_sc_cell_stmt",
+      "tc_sc_cell_ok",
+      "tc_sc_cell_bad",
+      "tc_sc_cell_tf",
+      "tc_sc_cell_two",
+      "tc_sc_cell_split"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "How the paper asks it",
+   "goal": "12 past questions, 2020-21, 2021-22, 2022-23, 2023-24, 2024-25, 2025-26",
+   "min": 2,
+   "blocks": [],
+   "say": [
+    "Past NMMS papers have asked 12 questions on this lesson. All of them are given at the end with solutions."
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Cell and Cell Organelles",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Animal cell and plant cell"
+      },
+      {
+       "h": "Cell wall and plasma membrane"
+      },
+      {
+       "h": "Diffusion, osmosis, endocytosis, exocytosis"
+      },
+      {
+       "h": "Isotonic, hypotonic and hypertonic solutions"
+      },
+      {
+       "h": "Nucleus, endoplasmic reticulum, Golgi complex"
+      },
+      {
+       "h": "Lysosomes, mitochondria, vacuoles"
+      },
+      {
+       "h": "Plastids and pigments"
+      },
+      {
+       "h": "Prokaryotic and eukaryotic cells"
+      }
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Definitions",
+     "items": [
+      "**Cell:** the structural and functional unit of living organisms.",
+      "**Cell organelle:** a small part of the cell with a specific function, like an organ of the cell.",
+      "**Selectively permeable membrane:** a membrane that allows only some substances to pass.",
+      "**Homeostasis:** keeping the environment inside the cell the same even if there are changes outside.",
+      "**Diffusion:** entry or exit of small molecules like O₂ and CO₂.",
+      "**Osmosis:** travelling of water from a part with more water to a part with less water, through a selectively permeable membrane.",
+      "**Plasmolysis:** contraction of the cytoplasm when water comes out in a hypertonic solution.",
+      "**Cytoplasm:** the sticky fluid between the plasma membrane and the nucleus.",
+      "**Gene:** a functional segment on a chromosome. It passes hereditary characters to the next generation.",
+      "**ATP:** the energy-rich compound that stores energy in the cell."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Animal cell and plant cell",
+   "goal": "Difference between the two",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 285\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><text x=\"100\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Animal cell</text><ellipse cx=\"100\" cy=\"120\" rx=\"86\" ry=\"78\" fill=\"#fdebd0\" stroke=\"#c0392b\" stroke-width=\"2.5\"/><circle cx=\"100\" cy=\"115\" r=\"25\" fill=\"#d2b4de\" stroke=\"#6c3483\" stroke-width=\"2\"/><circle cx=\"106\" cy=\"110\" r=\"7\" fill=\"#6c3483\" stroke=\"#6c3483\" stroke-width=\"2\"/><ellipse cx=\"50\" cy=\"95\" rx=\"15\" ry=\"8\" fill=\"#f5b041\" stroke=\"#a04000\" stroke-width=\"1.5\"/><path d=\"M40 95 l4 -4 l4 8 l4 -8 l4 8 l4 -5\" fill=\"none\" stroke=\"#a04000\" stroke-width=\"1\"/><ellipse cx=\"145\" cy=\"160\" rx=\"15\" ry=\"8\" fill=\"#f5b041\" stroke=\"#a04000\" stroke-width=\"1.5\"/><path d=\"M135 160 l4 -4 l4 8 l4 -8 l4 8 l4 -5\" fill=\"none\" stroke=\"#a04000\" stroke-width=\"1\"/><circle cx=\"62\" cy=\"150\" r=\"8\" fill=\"#aed6f1\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"145\" cy=\"85\" r=\"6\" fill=\"#ec7063\" stroke=\"#222\" stroke-width=\"2\"/>\n<text x=\"320\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Plant cell</text><rect x=\"228\" y=\"36\" width=\"186\" height=\"168\" fill=\"#d5f5e3\" stroke=\"#1e8449\" stroke-width=\"2\"/><rect x=\"234\" y=\"42\" width=\"174\" height=\"156\" fill=\"#eafaf1\" stroke=\"#c0392b\" stroke-width=\"2\"/><rect x=\"280\" y=\"66\" width=\"96\" height=\"108\" fill=\"#aed6f1\" stroke=\"#2874a6\" stroke-width=\"2\"/><circle cx=\"256\" cy=\"104\" r=\"17\" fill=\"#d2b4de\" stroke=\"#6c3483\" stroke-width=\"2\"/><circle cx=\"259\" cy=\"101\" r=\"5\" fill=\"#6c3483\" stroke=\"#6c3483\" stroke-width=\"2\"/><ellipse cx=\"392\" cy=\"88\" rx=\"9\" ry=\"16\" fill=\"#58d68d\" stroke=\"#1e8449\" stroke-width=\"1.5\"/><ellipse cx=\"392\" cy=\"138\" rx=\"9\" ry=\"16\" fill=\"#58d68d\" stroke=\"#1e8449\" stroke-width=\"1.5\"/><ellipse cx=\"310\" cy=\"186\" rx=\"18\" ry=\"8\" fill=\"#58d68d\" stroke=\"#1e8449\" stroke-width=\"1.5\"/><ellipse cx=\"255\" cy=\"160\" rx=\"15\" ry=\"8\" fill=\"#f5b041\" stroke=\"#a04000\" stroke-width=\"1.5\"/><path d=\"M245 160 l4 -4 l4 8 l4 -8 l4 8 l4 -5\" fill=\"none\" stroke=\"#a04000\" stroke-width=\"1\"/><text x=\"328\" y=\"124\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Big vacuole</text>\n<line x1=\"100\" y1=\"138\" x2=\"100\" y2=\"218\" stroke=\"#666\" stroke-width=\"1\"/><text x=\"103\" y=\"222\" fill=\"#222\" font-size=\"11\"></text><text x=\"100\" y=\"232\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Nucleus</text><line x1=\"50\" y1=\"103\" x2=\"30\" y2=\"218\" stroke=\"#666\" stroke-width=\"1\"/><text x=\"33\" y=\"222\" fill=\"#222\" font-size=\"11\"></text><text x=\"38\" y=\"232\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">Mitochondrion</text><line x1=\"62\" y1=\"158\" x2=\"160\" y2=\"218\" stroke=\"#666\" stroke-width=\"1\"/><text x=\"163\" y=\"222\" fill=\"#222\" font-size=\"11\"></text><text x=\"168\" y=\"232\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Small vacuole</text><text x=\"100\" y=\"262\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">Only plasma membrane outside</text><line x1=\"312\" y1=\"194\" x2=\"312\" y2=\"218\" stroke=\"#666\" stroke-width=\"1\"/><text x=\"312\" y=\"232\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Chloroplast</text><text x=\"320\" y=\"262\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e8449\" font-size=\"12\">Cell wall + plasma membrane</text></svg>",
+       "say": "An animal cell has only a plasma membrane around it. A plant cell also has a cell wall. A plant cell has a big vacuole and chloroplasts."
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Comparison",
+     "head": [
+      "Component",
+      "Animal cell",
+      "Plant cell"
+     ],
+     "rows": [
+      [
+       "Plasma membrane",
+       "Present",
+       "Present"
+      ],
+      [
+       "Cell wall",
+       "Absent",
+       "Present"
+      ],
+      [
+       "Plastids",
+       "Absent",
+       "Present"
+      ],
+      [
+       "Vacuole",
+       "Small",
+       "Big, in the centre"
+      ],
+      [
+       "Mitochondria",
+       "More",
+       "Fewer"
+      ],
+      [
+       "Cytoplasm",
+       "Dense and granular",
+       "Pushed to the periphery"
+      ],
+      [
+       "Nucleus, Golgi complex",
+       "Present",
+       "Present"
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Cell wall and plasma membrane",
+   "goal": "The wall and the door",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Difference",
+     "head": [
+      "Point",
+      "Cell wall",
+      "Plasma membrane"
+     ],
+     "rows": [
+      [
+       "Where",
+       "Plants, algae, fungi",
+       "All cells"
+      ],
+      [
+       "Nature",
+       "Strong and elastic",
+       "Thin, fragile and elastic"
+      ],
+      [
+       "Made of",
+       "Cellulose and pectin",
+       "Two layers of phospholipids, and proteins"
+      ],
+      [
+       "Work",
+       "Support and protection from excess water",
+       "Lets some substances pass, homeostasis"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "Later, polymers like **lignin, suberin and cutin** are added to the cell wall.",
+      "Water, salts and oxygen enter. Waste like CO₂ exits."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "How substances travel in the cell",
+   "goal": "Is energy needed or not?",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Four processes",
+     "head": [
+      "Process",
+      "Energy of the cell",
+      "What happens"
+     ],
+     "rows": [
+      [
+       "Endocytosis",
+       "Needed",
+       "Engulfing food and other substances"
+      ],
+      [
+       "Exocytosis",
+       "Needed",
+       "Throwing waste out of the cell"
+      ],
+      [
+       "Diffusion",
+       "Not needed",
+       "Entry or exit of small molecules like O₂ and CO₂"
+      ],
+      [
+       "Osmosis",
+       "Not needed",
+       "Water travels through the membrane"
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Three possibilities in osmosis",
+   "goal": "Look at the water outside",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 195\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"13\" y=\"30\" width=\"124\" height=\"112\" fill=\"#d6eaf8\" stroke=\"#5dade2\" stroke-width=\"2\"/><circle cx=\"75\" cy=\"86\" r=\"34\" fill=\"#f5b7b1\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"75\" cy=\"86\" r=\"8\" fill=\"#7d3c98\" stroke=\"#7d3c98\" stroke-width=\"2\"/><text x=\"75\" y=\"20\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Isotonic</text><text x=\"75\" y=\"162\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">inside = outside</text><text x=\"75\" y=\"182\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">no change</text><rect x=\"153\" y=\"30\" width=\"124\" height=\"112\" fill=\"#d6eaf8\" stroke=\"#5dade2\" stroke-width=\"2\"/><circle cx=\"215\" cy=\"86\" r=\"44\" fill=\"#f5b7b1\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"215\" cy=\"86\" r=\"8\" fill=\"#7d3c98\" stroke=\"#7d3c98\" stroke-width=\"2\"/><text x=\"215\" y=\"20\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Hypotonic</text><line x1=\"155\" y1=\"86\" x2=\"184.0\" y2=\"86.0\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><polygon points=\"191,86 182.9,89.9 182.9,82.1\" fill=\"#1e6bd6\"/><line x1=\"275\" y1=\"86\" x2=\"246.0\" y2=\"86.0\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><polygon points=\"239,86 247.1,82.1 247.1,89.9\" fill=\"#1e6bd6\"/><text x=\"215\" y=\"162\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">water goes in</text><text x=\"215\" y=\"182\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">cell swells</text><rect x=\"293\" y=\"30\" width=\"124\" height=\"112\" fill=\"#d6eaf8\" stroke=\"#5dade2\" stroke-width=\"2\"/><circle cx=\"355\" cy=\"86\" r=\"23\" fill=\"#f5b7b1\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"355\" cy=\"86\" r=\"8\" fill=\"#7d3c98\" stroke=\"#7d3c98\" stroke-width=\"2\"/><text x=\"355\" y=\"20\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Hypertonic</text><line x1=\"337\" y1=\"86\" x2=\"308.0\" y2=\"86.0\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><polygon points=\"301,86 309.1,82.1 309.1,89.9\" fill=\"#1e6bd6\"/><line x1=\"373\" y1=\"86\" x2=\"402.0\" y2=\"86.0\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><polygon points=\"409,86 400.9,89.9 400.9,82.1\" fill=\"#1e6bd6\"/><text x=\"355\" y=\"162\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">water comes out</text><text x=\"355\" y=\"182\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">cell shrinks</text></svg>",
+       "say": "In an isotonic solution water does not go in or out. In a hypotonic solution water goes in and the cell swells. In a hypertonic solution water comes out and the cell shrinks."
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Solution and effect",
+     "head": [
+      "Solution",
+      "Water outside",
+      "Effect",
+      "Example"
+     ],
+     "rows": [
+      [
+       "Isotonic",
+       "Same as in the cell",
+       "No change",
+       "—"
+      ],
+      [
+       "Hypotonic",
+       "More",
+       "Endosmosis, cell swells",
+       "Raisins in water"
+      ],
+      [
+       "Hypertonic",
+       "Less",
+       "Exosmosis, cell shrinks",
+       "Fruit pieces in sugar syrup"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "In the rainy season the cells of wood absorb water and swell. So doors fit **tightly**.",
+      "Put swollen raisins in thick sugar solution and they shrink again."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Cytoplasm and nucleus",
+   "goal": "The control centre of the cell",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Cytoplasm and nucleus",
+     "items": [
+      "The **cytoplasm** keeps moving. It is the medium for the chemical reactions of the cell.",
+      "The part of cytoplasm other than organelles is the **cytosol**. It stores amino acids, glucose and vitamins.",
+      "The **nucleus** has a double membrane with pores. Inside are a nucleolus and a network of chromatin fibres.",
+      "At the time of cell division the chromatin fibres become **chromosomes**. There are **genes** on the chromosomes.",
+      "**Functions:** control of metabolic activities and cell division, transmission of hereditary characters."
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Cells without a nucleus, and stains",
+     "items": [
+      "An RBC has no nucleus. So there is more space for **haemoglobin**.",
+      "Sieve tubes of plants have no nucleus either. So transport of food becomes easy.",
+      "**Methylene blue** is used to see cheek cells and **iodine** to see an onion peel."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Endoplasmic reticulum and Golgi complex",
+   "goal": "Transport and packing",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"5\" y=\"30\" width=\"110\" height=\"54\" fill=\"#d2b4de\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"60\" y=\"52\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">ER</text><text x=\"60\" y=\"72\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">brings proteins</text><rect x=\"160\" y=\"30\" width=\"110\" height=\"54\" fill=\"#f9e79f\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"215\" y=\"52\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Golgi complex</text><text x=\"215\" y=\"72\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">modifies, packs</text><rect x=\"315\" y=\"30\" width=\"110\" height=\"54\" fill=\"#abebc6\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"370\" y=\"52\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Right place</text><text x=\"370\" y=\"72\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">in or out of cell</text><line x1=\"117\" y1=\"57\" x2=\"151.0\" y2=\"57.0\" stroke=\"#222\" stroke-width=\"2\"/><polygon points=\"158,57 149.9,60.9 149.9,53.1\" fill=\"#222\"/><line x1=\"272\" y1=\"57\" x2=\"306.0\" y2=\"57.0\" stroke=\"#222\" stroke-width=\"2\"/><polygon points=\"313,57 304.9,60.9 304.9,53.1\" fill=\"#222\"/><circle cx=\"137\" cy=\"44\" r=\"5\" fill=\"#ec7063\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"292\" cy=\"44\" r=\"5\" fill=\"#ec7063\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"137\" y=\"104\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">vesicle</text><text x=\"292\" y=\"104\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">secretory vesicle</text><text x=\"215\" y=\"135\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"13\">Like the packing department of a factory</text></svg>",
+       "say": "Proteins from the endoplasmic reticulum are enclosed in vesicles and come to the Golgi complex. There they are modified and sent to the right place."
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Comparison",
+     "head": [
+      "Point",
+      "Endoplasmic reticulum (ER)",
+      "Golgi complex"
+     ],
+     "rows": [
+      [
+       "Structure",
+       "Net of tubes and sheets",
+       "5–8 flat, hollow cisternae"
+      ],
+      [
+       "Connection",
+       "To the nucleus and the plasma membrane",
+       "Through vesicles"
+      ],
+      [
+       "Main work",
+       "Conduction of proteins, support",
+       "Modifies, sorts and dispatches"
+      ],
+      [
+       "Other work",
+       "Makes toxins water soluble and flushes them out",
+       "Produces vacuoles and secretory vesicles"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "ER with ribosomes on its surface is **rough** ER.",
+      "In a figure: the flat sac is a **cisterna** and the hollow space inside it is the **lumen**.",
+      "The Golgi complex is the **secretory organ** of the cell. **Camillo Golgi** described it first.",
+      "Golgi and **Santiago Cajal** won the Nobel prize of 1906 for the structure of the nervous system."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Lysosomes",
+   "goal": "The demolition squad of the cell",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Lysosomes",
+     "items": [
+      "A sac with a single membrane. It is filled with **digestive enzymes**.",
+      "**Protection:** destroys bacteria and viruses that attack the cell.",
+      "**Cleaning:** throws out worn out organelles and organic waste.",
+      "**Suicide bag:** when a cell becomes old, it bursts and digests its own cell.",
+      "**In starvation:** digests stored proteins and fats."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Mitochondria and chloroplasts",
+   "goal": "Energy and food",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 180\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><text x=\"107\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Mitochondrion</text><ellipse cx=\"107\" cy=\"82\" rx=\"88\" ry=\"46\" fill=\"#f8c471\" stroke=\"#a04000\" stroke-width=\"2.5\"/><path d=\"M32 82 Q36 46 60 48 L64 96 L72 48 L84 46 L88 106 L96 44 L110 44 L114 112 L122 44 L136 46 L140 106 L148 50 Q182 58 182 82 Q178 116 150 118 L60 118 Q36 112 32 82 Z\" fill=\"#fdebd0\" stroke=\"#a04000\" stroke-width=\"1.6\"/><text x=\"107\" y=\"152\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Cristae give more surface</text><text x=\"107\" y=\"171\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">Energy: ATP</text>\n<text x=\"322\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Chloroplast</text><ellipse cx=\"322\" cy=\"82\" rx=\"92\" ry=\"46\" fill=\"#abebc6\" stroke=\"#1e8449\" stroke-width=\"2.5\"/><ellipse cx=\"322\" cy=\"82\" rx=\"84\" ry=\"39\" fill=\"#d5f5e3\" stroke=\"#1e8449\" stroke-width=\"1.3\"/><rect x=\"255\" y=\"64\" width=\"30\" height=\"7\" fill=\"#27ae60\" stroke=\"#145a32\" stroke-width=\"2\"/><rect x=\"255\" y=\"73\" width=\"30\" height=\"7\" fill=\"#27ae60\" stroke=\"#145a32\" stroke-width=\"2\"/><rect x=\"255\" y=\"82\" width=\"30\" height=\"7\" fill=\"#27ae60\" stroke=\"#145a32\" stroke-width=\"2\"/><rect x=\"255\" y=\"91\" width=\"30\" height=\"7\" fill=\"#27ae60\" stroke=\"#145a32\" stroke-width=\"2\"/><rect x=\"307\" y=\"64\" width=\"30\" height=\"7\" fill=\"#27ae60\" stroke=\"#145a32\" stroke-width=\"2\"/><rect x=\"307\" y=\"73\" width=\"30\" height=\"7\" fill=\"#27ae60\" stroke=\"#145a32\" stroke-width=\"2\"/><rect x=\"307\" y=\"82\" width=\"30\" height=\"7\" fill=\"#27ae60\" stroke=\"#145a32\" stroke-width=\"2\"/><rect x=\"307\" y=\"91\" width=\"30\" height=\"7\" fill=\"#27ae60\" stroke=\"#145a32\" stroke-width=\"2\"/><rect x=\"359\" y=\"64\" width=\"30\" height=\"7\" fill=\"#27ae60\" stroke=\"#145a32\" stroke-width=\"2\"/><rect x=\"359\" y=\"73\" width=\"30\" height=\"7\" fill=\"#27ae60\" stroke=\"#145a32\" stroke-width=\"2\"/><rect x=\"359\" y=\"82\" width=\"30\" height=\"7\" fill=\"#27ae60\" stroke=\"#145a32\" stroke-width=\"2\"/><rect x=\"359\" y=\"91\" width=\"30\" height=\"7\" fill=\"#27ae60\" stroke=\"#145a32\" stroke-width=\"2\"/><line x1=\"285\" y1=\"85\" x2=\"307\" y2=\"85\" stroke=\"#145a32\" stroke-width=\"2\"/><line x1=\"337\" y1=\"85\" x2=\"359\" y2=\"85\" stroke=\"#145a32\" stroke-width=\"2\"/><text x=\"322\" y=\"152\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Grana (green discs) and stroma</text><text x=\"322\" y=\"171\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e8449\" font-size=\"13\">Solar energy → food</text></svg>",
+       "say": "The inner membrane of a mitochondrion is folded into cristae, and ATP is produced there. A chloroplast has grana and converts solar energy into food."
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Comparison",
+     "head": [
+      "Point",
+      "Mitochondria",
+      "Chloroplasts"
+     ],
+     "rows": [
+      [
+       "Where",
+       "Animals and plants",
+       "Only plants"
+      ],
+      [
+       "Membrane",
+       "Double; the inner one is folded",
+       "Double; grana inside"
+      ],
+      [
+       "Work",
+       "Oxidation of food, production of ATP",
+       "Photosynthesis, making food"
+      ],
+      [
+       "DNA and ribosomes",
+       "Present",
+       "Present"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "Both have their own DNA and ribosomes. So both make **their own proteins**.",
+      "The folds of the inner membrane give **more surface** for reactions.",
+      "An RBC has no mitochondria. So it does not use the oxygen that it carries."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Vacuoles",
+   "goal": "Storage sacs",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Vacuoles",
+     "items": [
+      "A single membrane. No fixed shape or size.",
+      "A vacuole maintains the **osmotic pressure** of the cell.",
+      "It stores glycogen, proteins and water.",
+      "In an animal cell it stores waste. In amoeba it stores **food** before digestion.",
+      "It makes a plant cell **turgid and rigid**."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Plastids and pigments",
+   "goal": "Green leaf, orange carrot",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Plastids and pigments",
+     "items": [
+      "**Leucoplasts:** colourless. They make and store starch, oils and proteins.",
+      "**Chromoplasts:** coloured. They give colour to flowers and fruits. A **chloroplast** is also a coloured plastid.",
+      "As a raw tomato ripens, chlorophyll breaks down and **lycopene** is formed. So it turns red."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Colour and pigment",
+     "head": [
+      "Colour",
+      "Example",
+      "Pigment"
+     ],
+     "rows": [
+      [
+       "Green",
+       "Leaves",
+       "Chlorophyll"
+      ],
+      [
+       "Orange-red",
+       "Carrot",
+       "Carotene"
+      ],
+      [
+       "Red",
+       "Ripe tomato",
+       "Lycopene"
+      ],
+      [
+       "Yellow",
+       "Yellow flowers",
+       "Xanthophyll"
+      ],
+      [
+       "Purple, blue",
+       "Jamun",
+       "Anthocyanin"
+      ],
+      [
+       "Dark pink",
+       "Beet",
+       "Betalain"
+      ]
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Prokaryotic and eukaryotic cells",
+   "goal": "Simple or developed",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Comparison",
+     "head": [
+      "Point",
+      "Prokaryotic",
+      "Eukaryotic"
+     ],
+     "rows": [
+      [
+       "Size",
+       "1–10 micrometre",
+       "5–100 micrometre"
+      ],
+      [
+       "Number of chromosomes",
+       "Only one",
+       "More than one"
+      ],
+      [
+       "Nucleus",
+       "Nucleoid, resembling a nucleus",
+       "Clear, with a membrane"
+      ],
+      [
+       "Mitochondria, plastids",
+       "Absent",
+       "Present"
+      ],
+      [
+       "Example",
+       "Bacteria",
+       "Plants and animals"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "Except the nucleus and chloroplast, an **electron microscope** is needed to see the organelles.",
+      "The **National Centre for Cell Science (NCCS)** is in Pune. It also does research on cancer."
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Cell organelle → Main function",
+   "goal": "15 rows, from the book",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Cell organelle → Main function",
+     "head": [
+      "Cell organelle",
+      "Main function",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Nucleus",
+       "Control of all the activities of the cell and of cell division",
+       "The nucleus has chromosomes with genes on them, so it is the \"office\" of the cell"
+      ],
+      [
+       "Nucleus",
+       "Passing hereditary characters to the next generation through genes",
+       "The nucleus has chromosomes with genes on them, so it is the \"office\" of the cell"
+      ],
+      [
+       "Mitochondria",
+       "Producing the energy-rich compound ATP",
+       "Energy from the oxidation of carbohydrates and fats is stored in ATP, so they are called the \"power house\" of the cell"
+      ],
+      [
+       "Mitochondria",
+       "Releasing energy by oxidation of food",
+       "Energy from the oxidation of carbohydrates and fats is stored in ATP, so they are called the \"power house\" of the cell"
+      ],
+      [
+       "Golgi complex",
+       "Modifying proteins and enzymes and sending them to the right place",
+       "Like the packing department of a factory, it modifies, packs and sends the material, so it is the \"secretory organ\""
+      ],
+      [
+       "Golgi complex",
+       "Producing secretory vesicles and vacuoles",
+       "Like the packing department of a factory, it modifies, packs and sends the material, so it is the \"secretory organ\""
+      ],
+      [
+       "Lysosome",
+       "Disposal of waste and worn out organelles",
+       "It has digestive enzymes, so it is the \"demolition squad\"; when a cell is damaged it is a \"suicide bag\""
+      ],
+      [
+       "Lysosome",
+       "Destroying bacteria and viruses that attack the cell",
+       "It has digestive enzymes, so it is the \"demolition squad\"; when a cell is damaged it is a \"suicide bag\""
+      ],
+      [
+       "Endoplasmic reticulum",
+       "Conduction of proteins in the cell",
+       "A net of tiny tubes from the nucleus to the plasma membrane, like the pipelines of a building"
+      ],
+      [
+       "Endoplasmic reticulum",
+       "Making toxins water soluble and flushing them out",
+       "A net of tiny tubes from the nucleus to the plasma membrane, like the pipelines of a building"
+      ],
+      [
+       "Vacuole",
+       "Maintaining the osmotic pressure of the cell",
+       "The \"store room\" of the cell; the big vacuole of a plant cell makes the cell turgid"
+      ],
+      [
+       "Vacuole",
+       "Storage of water, glycogen and proteins",
+       "The \"store room\" of the cell; the big vacuole of a plant cell makes the cell turgid"
+      ],
+      [
+       "Chloroplast",
+       "Converting solar energy into chemical energy (food)",
+       "Chlorophyll absorbs light and photosynthesis takes place in the stroma, so it is the \"kitchen\" of the cell"
+      ],
+      [
+       "Cell wall",
+       "Supporting the cell and protecting it from excess water",
+       "A strong and elastic coat of cellulose and pectin; animal cells do not have it"
+      ],
+      [
+       "Plasma membrane",
+       "Allowing only some substances to enter or leave",
+       "It is selectively permeable: water and oxygen enter, carbon dioxide exits"
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Nucleus: Control of all the activities of the cell and of cell division."
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Structure / organelle → Where it is found",
+   "goal": "6 rows, from the book",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Structure / organelle → Where it is found",
+     "head": [
+      "Structure / organelle",
+      "Where it is found",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Cell wall",
+       "Only in cells of plants, algae and fungi",
+       "An animal cell has to stay flexible; it has only a plasma membrane"
+      ],
+      [
+       "Plastids",
+       "Only in plant cells",
+       "Giving colour and making food are the work of plants only"
+      ],
+      [
+       "Nucleolus",
+       "Inside the nucleus",
+       "The nucleus has one round nucleolus and a network of chromatin fibres"
+      ],
+      [
+       "Genes",
+       "On chromosomes",
+       "The functional segments on chromosomes are called genes"
+      ],
+      [
+       "ATP",
+       "Formed in mitochondria",
+       "Energy from the oxidation of food is stored as ATP"
+      ],
+      [
+       "Enzymes of photosynthesis",
+       "In the stroma of the chloroplast",
+       "The stroma has enzymes, DNA and ribosomes"
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Cell wall: Only in cells of plants, algae and fungi."
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Colour in plants → Pigment",
+   "goal": "6 rows, from the book",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Colour in plants → Pigment",
+     "head": [
+      "Colour in plants",
+      "Pigment",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Green colour of leaves",
+       "Chlorophyll",
+       "Chlorophyll in the chloroplasts"
+      ],
+      [
+       "Orange-red colour of carrot",
+       "Carotene",
+       "Carotene in the chromoplasts"
+      ],
+      [
+       "Yellow colour",
+       "Xanthophyll",
+       "Xanthophyll in the chromoplasts"
+      ],
+      [
+       "Purple-blue colour (jamun)",
+       "Anthocyanin",
+       "Anthocyanin in the cell sap"
+      ],
+      [
+       "Dark pink colour of beet",
+       "Betalain",
+       "Betalain in the beet"
+      ],
+      [
+       "Red colour of a ripe tomato",
+       "Lycopene",
+       "As a tomato ripens, chlorophyll breaks down and lycopene is formed"
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Green colour of leaves: Chlorophyll."
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Solution around the cell → What happens to the water",
+   "goal": "3 rows, from the book",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solution around the cell → What happens to the water",
+     "head": [
+      "Solution around the cell",
+      "What happens to the water",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Isotonic",
+       "Water does not go in or out",
+       "The cell and the solution have the same proportion of water"
+      ],
+      [
+       "Hypotonic",
+       "Water enters the cell and the cell swells (endosmosis)",
+       "There is more water outside, e.g. raisins swell in water"
+      ],
+      [
+       "Hypertonic",
+       "Water comes out of the cell and the cell shrinks (plasmolysis)",
+       "There is less water outside (thick solution), e.g. fruit pieces shrink in sugar syrup"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "The name gives the answer: \"iso\" = same (water does not move); \"hypo\" = less solute outside (water goes in, the cell swells); \"hyper\" = more solute outside (water comes out, the cell shrinks). Water always goes where there is more solute."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "The name gives the answer: \"iso\" = same (water does not move); \"hypo\" = less solute"
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "Correct and wrong statements",
+   "goal": "One changed word makes a statement wrong",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Statements",
+     "head": [
+      "Correct ✓",
+      "Wrong ✗ (the trap)"
+     ],
+     "rows": [
+      [
+       "An animal cell does not have a cell wall.",
+       "An animal cell has a cell wall."
+      ],
+      [
+       "The plasma membrane is selectively permeable.",
+       "The plasma membrane allows all substances to pass equally."
+      ],
+      [
+       "Osmosis is a physical process and does not need the energy of the cell.",
+       "Osmosis needs the ATP energy of the cell."
+      ],
+      [
+       "In osmosis, water travels from a part with more water to a part with less water.",
+       "In osmosis, water travels from a part with less water to a part with more water."
+      ],
+      [
+       "As an RBC has no nucleus, there is more space for haemoglobin.",
+       "An RBC has a big nucleus."
+      ],
+      [
+       "An RBC does not have mitochondria.",
+       "An RBC has plenty of mitochondria."
+      ],
+      [
+       "Camillo Golgi described the Golgi complex for the first time.",
+       "Robert Hooke described the Golgi complex for the first time."
+      ],
+      [
+       "Plant cells have fewer mitochondria than animal cells.",
+       "Plant cells have more mitochondria than animal cells."
+      ],
+      [
+       "Mitochondria and plastids can make their own proteins.",
+       "Mitochondria and plastids cannot make proteins."
+      ],
+      [
+       "Except the nucleus and chloroplast, organelles can be seen only with an electron microscope.",
+       "All cell organelles are seen clearly with a simple microscope."
+      ],
+      [
+       "A prokaryotic cell does not have membrane bound organelles.",
+       "A prokaryotic cell has mitochondria and plastids."
+      ],
+      [
+       "The size of a eukaryotic cell is 5–100 micrometre.",
+       "The size of a eukaryotic cell is 1–10 micrometre."
+      ],
+      [
+       "In a plant cell, the big vacuole pushes the cytoplasm to the periphery.",
+       "In a plant cell, the cytoplasm is in the centre and there is no vacuole."
+      ],
+      [
+       "In amoeba, the vacuole stores food before digestion.",
+       "In amoeba, the vacuole stores only air."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "In every statement look closely at who, what and when."
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "Correct order",
+   "goal": "What comes first, what comes next",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Order",
+     "items": [
+      "**Journey of proteins through the Golgi complex:** Proteins come from the endoplasmic reticulum → Proteins are enclosed in vesicles → Enzymes modify them in the cisternae → Modified proteins exit from the maturation face"
+     ]
+    }
+   ],
+   "say": [
+    "Journey of proteins through the Golgi complex: Proteins come from the endoplasmic reticulum, Proteins are enclosed"
+   ],
+   "n": 20
+  },
+  {
+   "t": "step",
+   "title": "Assertion and reason",
+   "goal": "Is the reason right, and is it the real reason?",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Examples",
+     "head": [
+      "Assertion (A)",
+      "Reason (R)",
+      "Verdict"
+     ],
+     "rows": [
+      [
+       "An RBC can carry more oxygen.",
+       "As an RBC has no nucleus, it has more space for haemoglobin.",
+       "Both correct, R explains A. Absence of the nucleus is the reason for more haemoglobin, so R explains A"
+      ],
+      [
+       "Fruit pieces shrink in thick sugar syrup.",
+       "The syrup is a hypotonic solution for the cells of the fruit pieces.",
+       "A correct, R wrong. A is correct; but thick syrup is hypertonic (less water outside), so R is wrong"
+      ],
+      [
+       "A lysosome is called a \"suicide bag\".",
+       "When a cell becomes old, the lysosome bursts and its enzymes digest the same cell.",
+       "Both correct, R explains A. It digests its own cell, hence the name"
+      ],
+      [
+       "Wooden doors fit tightly in the rainy season.",
+       "The cells of wood absorb water by osmosis and swell.",
+       "Both correct, R explains A. The cells take in water from the moist air and the wood swells"
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "First see whether the assertion is right, then the reason, and last whether that reason explains it."
+   ],
+   "n": 21
+  },
+  {
+   "t": "step",
+   "title": "Types of questions and how to solve them",
+   "goal": "Know the type, then use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Type",
+      "How to know it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Identify the organelle",
+       "Two or three functions are given",
+       "Energy mitochondria; cleaning lysosome; packing Golgi"
+      ],
+      [
+       "Only in a plant cell",
+       "Four organelles",
+       "Plastids and cell wall"
+      ],
+      [
+       "Type of solution",
+       "Did it swell or shrink?",
+       "Swells hypotonic; shrinks hypertonic"
+      ],
+      [
+       "Colour and pigment",
+       "A fruit or vegetable",
+       "Carrot carotene, tomato lycopene"
+      ],
+      [
+       "Part in a figure",
+       "Golgi complex or chloroplast",
+       "Cisternae, vesicles, grana, stroma"
+      ],
+      [
+       "Wrong statement",
+       "Functions of plastids",
+       "Chromoplasts give colour, leucoplasts do not"
+      ]
+     ]
+    }
+   ],
+   "n": 22
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "Follow every step",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "I produce ATP. Who am I?",
+       "Production of energy → **mitochondria**."
+      ],
+      [
+       "I have a single membrane and maintain the osmotic pressure. Who am I?",
+       "Single membrane and storage → **vacuole**."
+      ],
+      [
+       "I support the cell but I am not the cell wall. My body is like a net.",
+       "Net-like structure → **endoplasmic reticulum**."
+      ],
+      [
+       "Raisins were kept in water. What will happen after an hour? Which solution is it?",
+       "More water outside. Water enters → **they swell; hypotonic**."
+      ],
+      [
+       "Why does water come out when salt is put on cucumber pieces?",
+       "Less water outside, so it is hypertonic → **exosmosis**."
+      ],
+      [
+       "Odd one out: nucleolus, mitochondria, plastids, endoplasmic reticulum.",
+       "The nucleolus is inside the nucleus. The others are in the cytoplasm → **nucleolus**."
+      ],
+      [
+       "What would have happened if RBCs had mitochondria?",
+       "They would have used the oxygen they carry → **less oxygen for the body**."
+      ],
+      [
+       "What if the plasma membrane were not selectively permeable?",
+       "Any substance could enter or leave → **no homeostasis; the cell would die**."
+      ],
+      [
+       "Correct the statement: \"Leucoplasts give colour to flowers.\"",
+       "Leucoplasts are colourless → **chromoplasts** give colour."
+      ],
+      [
+       "A cell is 50 micrometre in size with a clear nucleus. Which type is it?",
+       "Outside 1–10 and within 5–100 → **eukaryotic**."
+      ]
+     ]
+    }
+   ],
+   "n": 23
+  },
+  {
+   "t": "step",
+   "title": "Try it yourself",
+   "goal": "Cover the answer and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "16 questions, answer in brackets",
+     "items": [
+      "What is a cell wall made of? [Cellulose and pectin]",
+      "Which membrane is selectively permeable? [Plasma membrane]",
+      "Does osmosis need energy? [No]",
+      "What happens to a cell in a hypertonic solution? [It shrinks]",
+      "Functional segments on chromosomes? [Genes]",
+      "Which is the suicide bag? [Lysosome]",
+      "Which is the secretory organ? [Golgi complex]",
+      "ER with ribosomes? [Rough ER]",
+      "Pigment of carrot? [Carotene]",
+      "Colour of xanthophyll? [Yellow]",
+      "Pigment of beet? [Betalain]",
+      "Human cell without a nucleus? [RBC]",
+      "Of which type is a bacterial cell? [Prokaryotic]",
+      "In which year did Golgi win the Nobel prize? [1906]",
+      "Which organism stores food in a vacuole before digestion? [Amoeba]",
+      "What makes a green tomato red? [Lycopene]"
+     ]
+    }
+   ],
+   "n": 24
+  },
+  {
+   "t": "step",
+   "title": "Revision: the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is ready",
+     "items": [
+      "Extra in a plant cell: cell wall, plastids, big vacuole.",
+      "Endocytosis and exocytosis need energy. Diffusion and osmosis do not.",
+      "Hypo = swells, hyper = shrinks, iso = no change.",
+      "Nucleus controls, ER conducts, Golgi packs.",
+      "Lysosome cleans, mitochondria make ATP, vacuole stores.",
+      "A chloroplast makes food from solar energy.",
+      "Chlorophyll green, carotene orange, xanthophyll yellow, anthocyanin purple.",
+      "Prokaryotic: nucleoid, one chromosome, no membrane bound organelles."
+     ]
+    }
+   ],
+   "n": 25
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Which solution?",
+       "Water goes where there is less water."
+      ],
+      [
+       "Count the membranes",
+       "Single: vacuole, lysosome. Double: nucleus, mitochondria, plastids."
+      ],
+      [
+       "Own DNA",
+       "Outside the nucleus, only mitochondria and plastids have it."
+      ],
+      [
+       "Hypo or hyper",
+       "Hyper means too much solute outside, so the cell shrinks."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 26
+  },
+  {
+   "t": "trap",
+   "title": "Common mistakes",
+   "items": [
+    "An animal cell has a plasma membrane, but no cell wall.",
+    "Carrot gets its colour from carotene, tomato from lycopene.",
+    "Both cells have vacuoles. It is big only in a plant cell.",
+    "Mitochondria do not make food. They release energy from food.",
+    "Chromatin fibres become chromosomes. Genes are on the chromosomes.",
+    "A fruit shrinks in pickle or salt water. That is a hypertonic solution, not hypotonic.",
+    "The cell wall and chloroplasts are in plant cells, not in animal cells. In a hypertonic solution water goes out of the cell, not in."
+   ]
+  }
+ ]
+}

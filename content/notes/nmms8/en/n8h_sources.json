@@ -1,0 +1,789 @@
+{
+ "id": "n8h_sources",
+ "lesson": "इतिहासाची साधने",
+ "full": 1,
+ "title": "Sources of History",
+ "sub": "Material, written, oral and audio-visual sources, newspapers, museums, memorials, powadas, films and the care of sources",
+ "read_min": 35,
+ "paper_q": "About 0.8 questions",
+ "src": "Balbharati Std 7-8 (own words); past NMMS papers 2020-2026",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 2,
+     "topic": "Source → Type",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_h_sources_what",
+      "n8f_h_sources_who",
+      "n8f_h_sources_not",
+      "n8f_h_sources_match"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Newspaper or writing → Editor or writer",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_h_sources_what",
+      "n8f_h_sources_who",
+      "n8f_h_sources_not",
+      "n8f_h_sources_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Correct / wrong statement",
+     "form": "Statements",
+     "keys": [
+      "n8f_h_sources_ok",
+      "n8f_h_sources_bad",
+      "n8f_h_sources_two",
+      "n8f_h_sources_all"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Mixed questions of this topic",
+     "form": "Extra practice",
+     "keys": [
+      "tc_hi_mod_who",
+      "tc_hi_mod_what",
+      "tc_hi_mod_match",
+      "tc_hi_mod_stmt",
+      "tc_hi_mod_order",
+      "tc_hi_mod_ok",
+      "tc_hi_mod_bad",
+      "tc_hi_mod_tf",
+      "tc_hi_mod_two"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "How the paper asks it",
+   "goal": "3 past questions, 2021-22, 2022-23, 2023-24",
+   "min": 2,
+   "blocks": [],
+   "say": [
+    "Past NMMS papers have asked 3 questions on this lesson. All of them are given at the end with solutions."
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Sources of History",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Four groups of sources"
+      },
+      {
+       "h": "Material sources: buildings, museums, statues"
+      },
+      {
+       "h": "Written sources: newspapers, periodicals, maps"
+      },
+      {
+       "h": "Newspapers of Dr. Ambedkar"
+      },
+      {
+       "h": "Oral sources: inspirational songs and powadas"
+      },
+      {
+       "h": "Visual, audio and audio-visual sources"
+      },
+      {
+       "h": "Testing and preserving the sources"
+      }
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Definitions",
+     "items": [
+      "**Sources of history:** objects, writings, songs and pictures that give us trustworthy information about the past.",
+      "**Material sources:** objects and buildings that we can touch. Example: forts, coins, statues.",
+      "**Written sources:** information that is written or printed. Example: newspapers, correspondence.",
+      "**Oral sources:** information told by mouth and kept in memory. Example: ovees, folk tales.",
+      "**Visual sources** can be seen. **Audio sources** can be heard.",
+      "**Periodical:** a publication that comes out after a fixed time. A weekly comes every week, a fortnightly every fifteen days, a monthly every month.",
+      "**Museum:** a place where old objects, paintings and photographs are preserved and shown.",
+      "**Archives:** a place where old papers and documents are kept safe."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Four groups of sources",
+   "goal": "See the source, name its group",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 177\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><text x=\"215\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Four groups of sources</text><rect x=\"105\" y=\"32\" width=\"220\" height=\"46\" rx=\"7\" fill=\"#f9e79f\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"51\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Sources of</text><text x=\"215\" y=\"67\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">modern history</text><line x1=\"215\" y1=\"78\" x2=\"215\" y2=\"90\" stroke=\"#666\" stroke-width=\"2\"/><rect x=\"6\" y=\"104\" width=\"98.5\" height=\"62\" rx=\"7\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"55.25\" y=\"123\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Material</text><text x=\"55.25\" y=\"139\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">buildings, coins,</text><text x=\"55.25\" y=\"155\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">statues, medals</text><line x1=\"215\" y1=\"90\" x2=\"55.25\" y2=\"90\" stroke=\"#666\" stroke-width=\"2\"/><line x1=\"55.25\" y1=\"90\" x2=\"55.3\" y2=\"96.0\" stroke=\"#666\" stroke-width=\"2\"/><polygon points=\"55.25,103 51.3,94.9 59.2,94.9\" fill=\"#666\"/><rect x=\"112.5\" y=\"104\" width=\"98.5\" height=\"62\" rx=\"7\" fill=\"#fdebd0\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"161.75\" y=\"123\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Written</text><text x=\"161.75\" y=\"139\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">papers, letters,</text><text x=\"161.75\" y=\"155\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">maps</text><line x1=\"215\" y1=\"90\" x2=\"161.75\" y2=\"90\" stroke=\"#666\" stroke-width=\"2\"/><line x1=\"161.75\" y1=\"90\" x2=\"161.8\" y2=\"96.0\" stroke=\"#666\" stroke-width=\"2\"/><polygon points=\"161.75,103 157.8,94.9 165.7,94.9\" fill=\"#666\"/><rect x=\"219\" y=\"104\" width=\"98.5\" height=\"62\" rx=\"7\" fill=\"#d5f5e3\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"268.25\" y=\"123\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Oral</text><text x=\"268.25\" y=\"139\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">powadas, ovees,</text><text x=\"268.25\" y=\"155\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">folk songs</text><line x1=\"215\" y1=\"90\" x2=\"268.25\" y2=\"90\" stroke=\"#666\" stroke-width=\"2\"/><line x1=\"268.25\" y1=\"90\" x2=\"268.3\" y2=\"96.0\" stroke=\"#666\" stroke-width=\"2\"/><polygon points=\"268.25,103 264.3,94.9 272.2,94.9\" fill=\"#666\"/><rect x=\"325.5\" y=\"104\" width=\"98.5\" height=\"62\" rx=\"7\" fill=\"#f4ecf7\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"374.75\" y=\"123\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Audio-visual</text><text x=\"374.75\" y=\"139\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">photos, songs,</text><text x=\"374.75\" y=\"155\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">films</text><line x1=\"215\" y1=\"90\" x2=\"374.75\" y2=\"90\" stroke=\"#666\" stroke-width=\"2\"/><line x1=\"374.75\" y1=\"90\" x2=\"374.8\" y2=\"96.0\" stroke=\"#666\" stroke-width=\"2\"/><polygon points=\"374.75,103 370.8,94.9 378.7,94.9\" fill=\"#666\"/></svg>",
+       "say": "The sources of modern Indian history come in four groups. Material, written, oral and audio-visual."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Four groups of sources",
+     "items": [
+      "History is not written by guessing. Every statement needs a source behind it.",
+      "For the ancient and mediaeval periods we use material, written and oral sources.",
+      "For the modern period we also have visual, audio and audio-visual sources. These are **based on modern technology**.",
+      "Sources of the modern period are found in plenty. Many of them are still in a good state."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Material sources: buildings and places",
+   "goal": "What a building tells us",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Material sources: buildings and places",
+     "items": [
+      "The modern period is the time of the European rulers, mainly the British, and of the princely states.",
+      "Buildings, bridges, roads, water supply systems and fountains were built in this period.",
+      "The buildings include government offices, palaces, forts and prisons. They also include homes of officers, leaders and revolutionaries.",
+      "Some were declared **national monuments**. Some were turned into museums.",
+      "A building tells us about the history, the architecture and the economic condition of its time."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Building → the history it tells",
+     "head": [
+      "Building",
+      "Place",
+      "Information"
+     ],
+     "rows": [
+      [
+       "Cellular Jail",
+       "Andaman",
+       "Revolutionary work of V. D. Savarkar"
+      ],
+      [
+       "Mani Bhavan",
+       "Mumbai",
+       "History of the Gandhian era"
+      ],
+      [
+       "Sevagram Ashram",
+       "Wardha",
+       "History of the Gandhian era"
+      ],
+      [
+       "Aga Khan Palace",
+       "Pune",
+       "Objects and documents from the life of Gandhiji"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Museums, statues and memorials",
+   "goal": "Learn to read the plaque",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Museums, statues and memorials",
+     "items": [
+      "A museum **preserves** objects, paintings and photographs.",
+      "The Aga Khan Palace in Pune is a **museum on Mahatma Gandhi**.",
+      "The plaque on a statue gives the full name, the dates of birth and death, the work and a short sketch of the life.",
+      "Statues of Mahatma Phule, Lokmanya Tilak and Dr. Ambedkar stand in many places.",
+      "Memorials are built to remember an event. Example: the **Hutatma Smaraks** at various places. They tell us the event, its time and the people in it."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Which are the written sources?",
+   "goal": "Remember the types",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Which are the written sources?",
+     "items": [
+      "Newspapers and periodicals",
+      "Correspondence",
+      "Biographies and autobiographies",
+      "Books",
+      "Accounts of foreigners",
+      "Factory records, that is, the records of the trading posts",
+      "Maps and plans"
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "Another person writes a **biography**. A person writes his or her own **autobiography**."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Newspapers and periodicals",
+   "goal": "More than just news",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Newspapers and periodicals",
+     "items": [
+      "Newspapers tell us about **contemporary** events. Contemporary means belonging to the same time.",
+      "They carry a detailed analysis of an event, the views of eminent people and editorials.",
+      "We learn the political, social, economic and cultural happenings of that time.",
+      "Newspapers that awakened the people: **Dnyanoday, Dnyanprakash, Kesari, Deenbandhu, Amrit Bazaar Patrika**.",
+      "They help us to study the policies of the British and the effects on India.",
+      "Newspapers were not only political. They were also a **source of social reformation**.",
+      "Lokahitawadi wrote the **Shatapatre** in the weekly **Prabhakar**. They comment on social and cultural issues.",
+      "Vishnushastri Chiplunkar wrote in the monthly **Nibandhmala**."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Dr. Ambedkar and newspapers",
+   "goal": "Four papers in order",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "The four papers",
+     "head": [
+      "Paper",
+      "When",
+      "Special point"
+     ],
+     "rows": [
+      [
+       "Mooknayak",
+       "January 1920",
+       "Fortnightly; handed over to a colleague when he left to study in England"
+      ],
+      [
+       "Bahishkrut Bharat",
+       "April 1927",
+       "To awaken and unite the common people"
+      ],
+      [
+       "Janata",
+       "after that",
+       "The next paper for the same work"
+      ],
+      [
+       "Prabuddha Bharat",
+       "after that",
+       "The fourth paper"
+      ]
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Maps and plans",
+   "goal": "See how a place changed",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Maps and plans",
+     "items": [
+      "A map helps us to study the **changing nature** of a city or a place.",
+      "The **Survey of India** was a separate department set up in the British period. It used scientific methods. It made maps of the country, the provinces and the cities.",
+      "Plans drawn by architects show the architecture of a building and the stages in which an area developed.",
+      "The **Mumbai Port Trust** has the original plans of the Bombay Port. They tell us how the city of Mumbai developed."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Oral sources",
+   "goal": "History kept in memory",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Oral sources",
+     "items": [
+      "Types: folk songs, ovees, powadas, inspirational songs, folk tales, narrations, interviews, fairs, jalsas and art groups.",
+      "**Inspirational songs:** composed during the freedom movement. Some were printed. Many are unpublished, and freedom fighters know them by heart.",
+      "They tell us the conditions before Independence and the spirit behind the movement.",
+      "**Powadas:** tell of historical events and the deeds of brave persons. The struggle of 1857 and the valour of the revolutionaries are among their subjects.",
+      "The **Satyashodhak Samaj** used powadas to awaken the oppressed classes. There were powadas on the **Samyukta Maharashtra movement** too.",
+      "Mahatma Phule wrote a powada on Chhatrapati Shivaji Maharaj in 1869. This question has come in the paper."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Visual, audio and audio-visual sources",
+   "goal": "Gifts of technology",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 158\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><text x=\"215\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Eyes or ears? That decides the type</text><rect x=\"6\" y=\"32\" width=\"134\" height=\"28\" rx=\"7\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"73\" y=\"50\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Visual (see)</text><rect x=\"6\" y=\"62\" width=\"134\" height=\"88\" rx=\"7\" fill=\"#fff\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"73\" y=\"80\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">👁</text><text x=\"73\" y=\"98\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">photographs</text><text x=\"73\" y=\"116\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">how a person looked</text><text x=\"73\" y=\"134\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">and dressed</text><rect x=\"148\" y=\"32\" width=\"134\" height=\"28\" rx=\"7\" fill=\"#fdebd0\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"50\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Audio (hear)</text><rect x=\"148\" y=\"62\" width=\"134\" height=\"88\" rx=\"7\" fill=\"#fff\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"80\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">👂</text><text x=\"215\" y=\"98\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">recordings</text><text x=\"215\" y=\"116\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">speeches, songs</text><text x=\"215\" y=\"134\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Jana Gana Mana</text><rect x=\"290\" y=\"32\" width=\"134\" height=\"28\" rx=\"7\" fill=\"#d5f5e3\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"357\" y=\"50\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Audio-visual</text><rect x=\"290\" y=\"62\" width=\"134\" height=\"88\" rx=\"7\" fill=\"#fff\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"357\" y=\"80\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">👁 + 👂</text><text x=\"357\" y=\"98\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">films, videos</text><text x=\"357\" y=\"116\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Dandi Yatra,</text><text x=\"357\" y=\"134\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Quit India</text></svg>",
+       "say": "We see a photograph, so it is a visual source. We hear a recording, so it is an audio source. We see and hear a film, so it is audio-visual."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Visual, audio and audio-visual sources",
+     "items": [
+      "**Photographs:** show a person or an event just as it was. They are thought to be more **reliable** than the paintings of the mediaeval period.",
+      "**Recordings:** examples are \"Jana Gana Mana\" sung by Rabindranath Tagore himself and the speeches of Subhash Chandra Bose.",
+      "**Films:** a unique discovery of modern technology in the twentieth century.",
+      "**Dadasaheb Phalke** laid the foundation of the Indian film industry in **1913**.",
+      "There are recordings of the Dandi Yatra, the Salt Satyagraha and the Quit India Movement. In them we can see the events as they took place."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Test the sources and preserve them",
+   "goal": "Do not trust a source blindly",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 274\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><text x=\"215\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">How to use a source</text><rect x=\"65\" y=\"32\" width=\"300\" height=\"30\" rx=\"7\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"51\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">A source is found</text><line x1=\"215\" y1=\"63\" x2=\"215.0\" y2=\"75.0\" stroke=\"#444\" stroke-width=\"2.5\"/><polygon points=\"215,82 211.1,73.9 218.9,73.9\" fill=\"#444\"/><rect x=\"65\" y=\"83\" width=\"300\" height=\"30\" rx=\"7\" fill=\"#fdebd0\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"102\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Who made it, and when?</text><line x1=\"215\" y1=\"114\" x2=\"215.0\" y2=\"126.0\" stroke=\"#444\" stroke-width=\"2.5\"/><polygon points=\"215,133 211.1,124.9 218.9,124.9\" fill=\"#444\"/><rect x=\"65\" y=\"134\" width=\"300\" height=\"30\" rx=\"7\" fill=\"#d5f5e3\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"153\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">What was the maker's opinion?</text><line x1=\"215\" y1=\"165\" x2=\"215.0\" y2=\"177.0\" stroke=\"#444\" stroke-width=\"2.5\"/><polygon points=\"215,184 211.1,175.9 218.9,175.9\" fill=\"#444\"/><rect x=\"65\" y=\"185\" width=\"300\" height=\"30\" rx=\"7\" fill=\"#f4ecf7\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"204\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Compare it with another source</text><line x1=\"215\" y1=\"216\" x2=\"215.0\" y2=\"228.0\" stroke=\"#444\" stroke-width=\"2.5\"/><polygon points=\"215,235 211.1,226.9 218.9,226.9\" fill=\"#444\"/><rect x=\"65\" y=\"236\" width=\"300\" height=\"30\" rx=\"7\" fill=\"#fadbd8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"255\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Write history, preserve the source</text></svg>",
+       "say": "When you find a source, ask who made it and when. Check the opinion behind it. Compare it with another source, and only then write history."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Test the sources and preserve them",
+     "items": [
+      "See which **ideology** stands behind a written source.",
+      "Check the **opinion** of the writer about the event.",
+      "Example: a government report and Kesari may write differently about the same satyagraha.",
+      "We must **preserve** the sources. Only then can we hand over this heritage to the next generation."
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Source → Type",
+   "goal": "11 rows, from the book",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Source → Type",
+     "head": [
+      "Source",
+      "Type",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Cellular Jail in Andaman",
+       "material source",
+       "A building; it tells us about the revolutionary work of Savarkar"
+      ],
+      [
+       "Aga Khan Palace, Pune",
+       "material source",
+       "A museum on Mahatma Gandhi"
+      ],
+      [
+       "Statues of leaders and Hutatma Smaraks",
+       "material source",
+       "The display plaque gives a sketch of the life"
+      ],
+      [
+       "Coins and medals",
+       "material source",
+       "Objects that can be handled"
+      ],
+      [
+       "Newspapers and periodicals",
+       "written source",
+       "Contemporary events and editorials"
+      ],
+      [
+       "Autobiographies and correspondence",
+       "written source",
+       "Records in writing"
+      ],
+      [
+       "Maps of the Survey of India",
+       "written source",
+       "The changing nature of cities and provinces"
+      ],
+      [
+       "Powadas",
+       "oral source",
+       "Passed on by word of mouth; some are on the Samyukta Maharashtra movement"
+      ],
+      [
+       "Ovees and folk songs",
+       "oral source",
+       "Passed on by mouth from generation to generation"
+      ],
+      [
+       "Photographs",
+       "visual or audio-visual source",
+       "Persons and events just as they were"
+      ],
+      [
+       "Films and recordings",
+       "visual or audio-visual source",
+       "Based on modern technology"
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Cellular Jail in Andaman: material source."
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Newspaper or writing → Editor or writer",
+   "goal": "5 rows, from the book",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Newspaper or writing → Editor or writer",
+     "head": [
+      "Newspaper or writing",
+      "Editor or writer",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Mooknayak (fortnightly, 1920)",
+       "Dr. Babasaheb Ambedkar",
+       "He handed it over to a colleague when he left for England for higher studies"
+      ],
+      [
+       "Bahishkrut Bharat (1927)",
+       "Dr. Babasaheb Ambedkar",
+       "To awaken and unite the common people"
+      ],
+      [
+       "Janata",
+       "Dr. Babasaheb Ambedkar",
+       "One more newspaper of Dr. Ambedkar"
+      ],
+      [
+       "Nibandhmala (monthly)",
+       "Vishnushastri Chiplunkar",
+       "Comments on social and cultural issues"
+      ],
+      [
+       "Shatapatre in Prabhakar",
+       "Lokahitawadi (Gopal Hari Deshmukh)",
+       "A hundred letters written in a weekly"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "Newspaper → editor pairs: Mooknayak, Bahishkrut Bharat, Janata, Prabuddha Bharat = Dr. Ambedkar; Nibandhmala = Vishnushastri Chiplunkar; Shatapatre in Prabhakar = Lokahitawadi."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Newspaper → editor pairs: Mooknayak, Bahishkrut Bharat, Janata, Prabuddha Bharat = Dr. Ambedkar; Nibandhmala = Vishnushastri"
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Correct and wrong statements",
+   "goal": "One changed word makes a statement wrong",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Statements",
+     "head": [
+      "Correct ✓",
+      "Wrong ✗ (the trap)"
+     ],
+     "rows": [
+      [
+       "Mani Bhavan and Sevagram Ashram give us information about the Gandhian era.",
+       "Mani Bhavan gives us information about the period of Shivaji Maharaj."
+      ],
+      [
+       "The Survey of India prepared scientific maps of India.",
+       "The Survey of India ran newspapers."
+      ],
+      [
+       "The plans kept by the Mumbai Port Trust tell us about the development of Mumbai city.",
+       "Plans of buildings cannot be a source of history."
+      ],
+      [
+       "Dnyanoday, Dnyanprakash, Kesari and Deenbandhu were newspapers that awakened the people.",
+       "In the British period newspapers were only for advertisements."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "In every statement look closely at who, what and when."
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Types of questions and how to solve them",
+   "goal": "Know the type, then use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Type",
+      "How to know it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Type of source",
+       "Name of an object or a song",
+       "Touch = material, read = written, by mouth = oral, technology = audio-visual"
+      ],
+      [
+       "Paper and editor",
+       "Mooknayak, Nibandhmala, Prabhakar",
+       "Learn the paper and the person as a pair"
+      ],
+      [
+       "Building and place",
+       "Mani Bhavan, Sevagram, Aga Khan",
+       "In order: Mumbai, Wardha, Pune"
+      ],
+      [
+       "Odd one out",
+       "Four sources are given",
+       "Write the group of each one, then find the different one"
+      ],
+      [
+       "Year",
+       "1869, 1913, 1920, 1927",
+       "Powada, film, Mooknayak, Bahishkrut Bharat"
+      ]
+     ]
+    }
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "Follow every step",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "Find the odd one out: coins, statues, ovees, medals.",
+       "Coins, statues, medals = material. Ovees = oral → **ovees**."
+      ],
+      [
+       "What type of source are the maps of the Survey of India?",
+       "A map gives information recorded on paper → **written source**."
+      ],
+      [
+       "In which weekly did Gopal Hari Deshmukh write the Shatapatre?",
+       "Lokahitawadi is Gopal Hari Deshmukh. Shatapatre → **Prabhakar**."
+      ],
+      [
+       "Who wrote a powada on Chhatrapati Shivaji Maharaj in 1869?",
+       "The leader of the Satyashodhak thought, who used powadas to awaken people → **Mahatma Jyotirao Phule**."
+      ],
+      [
+       "What type of source is a recording of a speech of Subhash Chandra Bose?",
+       "We can only hear it, not see it → **audio source**."
+      ],
+      [
+       "How many years are there between Mooknayak and Bahishkrut Bharat?",
+       "1927 − 1920 → **7 years**."
+      ],
+      [
+       "Newspapers of the British period were also a source of social reformation. Why?",
+       "The Shatapatre and Nibandhmala wrote on social issues. Deenbandhu and Bahishkrut Bharat awakened the people → **so the statement is correct**."
+      ],
+      [
+       "Why is a photograph thought more reliable than an old painting?",
+       "A painting has the imagination of the painter in it. A photograph shows the event just as it was → **it gives direct visual proof**."
+      ],
+      [
+       "Match: Mani Bhavan, Sevagram, Cellular Jail with Andaman, Mumbai, Wardha.",
+       "Mani Bhavan = **Mumbai**, Sevagram = **Wardha**, Cellular Jail = **Andaman**."
+      ]
+     ]
+    }
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "Try it yourself",
+   "goal": "Cover the answer and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "13 questions, answer in brackets",
+     "items": [
+      "Which are the four main groups of sources? [Material, written, oral, audio-visual]",
+      "Where is the museum on Mahatma Gandhi in Pune? [Aga Khan Palace]",
+      "Whose revolutionary work is linked with the Cellular Jail? [V. D. Savarkar]",
+      "When was Mooknayak started? [January 1920]",
+      "Whose monthly was Nibandhmala? [Vishnushastri Chiplunkar]",
+      "Who was Lokahitawadi? [Gopal Hari Deshmukh]",
+      "Who laid the foundation of the Indian film industry? [Dadasaheb Phalke]",
+      "In which year was that? [1913]",
+      "Who has the original plans of the Bombay Port? [Mumbai Port Trust]",
+      "What type of source is an interview? [Oral]",
+      "What type of source are factory records? [Written]",
+      "What do we call a paper that comes out every fifteen days? [Fortnightly]",
+      "Where are old documents kept safe? [Archives]"
+     ]
+    }
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "Revision: the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is ready",
+     "items": [
+      "Sources: material, written, oral, audio-visual.",
+      "Mani Bhavan Mumbai, Sevagram Wardha, Aga Khan Palace Pune.",
+      "Mooknayak 1920, Bahishkrut Bharat 1927, then Janata and Prabuddha Bharat.",
+      "Prabhakar = Shatapatre = Lokahitawadi. Nibandhmala = Chiplunkar.",
+      "Maps = Survey of India. Bombay Port = Port Trust.",
+      "Powadas and inspirational songs = oral.",
+      "Dadasaheb Phalke, 1913 = beginning of the Indian film industry."
+     ]
+    }
+   ],
+   "n": 20
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Finding the type",
+       "Ask four questions: do I touch it, read it, hear it from a person, or did a machine record it?"
+      ],
+      [
+       "Papers of Dr. Ambedkar",
+       "M-B-J-P: Mooknayak, Bahishkrut Bharat, Janata, Prabuddha Bharat."
+      ],
+      [
+       "Cutting options",
+       "If you see the words modern technology, choose audio-visual."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 21
+  },
+  {
+   "t": "trap",
+   "title": "Common mistakes",
+   "items": [
+    "The Shatapatre came in Prabhakar, not in Nibandhmala.",
+    "Mani Bhavan is in Mumbai. The Aga Khan Palace is in Pune.",
+    "Mooknayak was a fortnightly (1920), not a weekly; Bahishkrut Bharat was started in 1927.",
+    "A powada stays an oral source even if it is written down and printed. A photograph is a visual source, not a written one."
+   ]
+  }
+ ]
+}

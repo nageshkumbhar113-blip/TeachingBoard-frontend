@@ -1,0 +1,41 @@
+{
+ "kind": "n8m_ciCalc",
+ "items": [
+  {
+   "title": "Compound interest",
+   "goal": "Amount = principal × (1 + rate/100)^years",
+   "demo": {
+    "title": "Interest",
+    "q": "What is the compound interest on 10,000 rupees at 10 per cent per year for 2 years?",
+    "opts": {
+     "A": "2,000",
+     "B": "2,100",
+     "C": "12,100",
+     "D": "1,000"
+    },
+    "steps": [
+     {
+      "h": "Step 1: first year",
+      "board": [
+       "10% of 10,000 = 1,000 → 11,000"
+      ]
+     },
+     {
+      "h": "Step 2: second year",
+      "board": [
+       "10% of 11,000 = 1,100 → 12,100"
+      ]
+     },
+     {
+      "h": "Step 3: interest",
+      "board": [
+       "12,100 − 10,000 = 2,100"
+      ]
+     }
+    ],
+    "answer": "So the correct answer is B, 2,100 rupees.",
+    "trap": "2,000 is the simple interest; 12,100 is the amount."
+   }
+  }
+ ]
+}

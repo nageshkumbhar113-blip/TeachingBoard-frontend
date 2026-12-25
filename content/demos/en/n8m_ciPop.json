@@ -1,0 +1,35 @@
+{
+ "kind": "n8m_ciPop",
+ "items": [
+  {
+   "title": "Depreciation (fall in price)",
+   "goal": "Price = old price × (1 − rate/100)^years",
+   "demo": {
+    "title": "Price after depreciation",
+    "q": "The price of a machine is 50,000 rupees. It depreciates by 10% every year. What is its price after 2 years?",
+    "opts": {
+     "A": "40,000",
+     "B": "40,500",
+     "C": "45,000",
+     "D": "60,500"
+    },
+    "steps": [
+     {
+      "h": "Step 1: first year",
+      "board": [
+       "50,000 − 5,000 = 45,000"
+      ]
+     },
+     {
+      "h": "Step 2: second year",
+      "board": [
+       "45,000 − 4,500 = 40,500"
+      ]
+     }
+    ],
+    "answer": "So the correct answer is B, 40,500 rupees.",
+    "trap": "40,000 means 5,000 was taken away in both years; in the second year take 10% of the new price."
+   }
+  }
+ ]
+}

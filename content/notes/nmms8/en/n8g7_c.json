@@ -1,0 +1,1016 @@
+{
+ "id": "n8g7_c",
+ "lesson": "7वी: कृषी, मानवी वसती व समोच्च रेषा",
+ "full": 1,
+ "title": "Std 7: Agriculture, Human Settlements and Contour Maps",
+ "sub": "Agriculture and allied occupations, subsistence and commercial farming, organic farming, marketing, types of settlements, contour lines and slope",
+ "read_min": 45,
+ "paper_q": "About 0.6 questions",
+ "src": "Balbharati Std 7-8 (own words); past NMMS papers 2020-2026",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 2,
+     "topic": "Type of farming / allied occupation → How to know it",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_g7_c_what",
+      "n8f_g7_c_who",
+      "n8f_g7_c_match"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Type of settlement → Where / why",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_g7_c_what",
+      "n8f_g7_c_who",
+      "n8f_g7_c_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Correct / wrong statement",
+     "form": "Statements",
+     "keys": [
+      "n8f_g7_c_ok",
+      "n8f_g7_c_bad",
+      "n8f_g7_c_two",
+      "n8f_g7_c_all"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Mixed questions of this topic",
+     "form": "Extra practice",
+     "keys": [
+      "tc_bh_econ_who",
+      "tc_bh_econ_what",
+      "tc_bh_econ_not",
+      "tc_bh_econ_match",
+      "tc_bh_econ_stmt",
+      "tc_bh_econ_ok",
+      "tc_bh_econ_bad",
+      "tc_bh_econ_tf",
+      "tc_bh_econ_two",
+      "tc_bh_econ_all",
+      "tc_bh_econ_split",
+      "tc_bh_map_who",
+      "tc_bh_map_what",
+      "tc_bh_map_match",
+      "tc_bh_map_stmt",
+      "tc_bh_map_ok",
+      "tc_bh_map_bad",
+      "tc_bh_map_tf",
+      "tc_bh_map_two"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "How the paper asks it",
+   "goal": "2 past questions, 2023-24, 2024-25",
+   "min": 2,
+   "blocks": [],
+   "say": [
+    "Past NMMS papers have asked 2 questions on this lesson. All of them are given at the end with solutions."
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Std 7: Agriculture, Human Settlements and Contour Maps",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Agriculture and allied occupations"
+      },
+      {
+       "h": "Types of farming"
+      },
+      {
+       "h": "Extensive and plantation farming"
+      },
+      {
+       "h": "Market gardening, greenhouse, organic farming"
+      },
+      {
+       "h": "Marketing and agrotourism"
+      },
+      {
+       "h": "Human settlements: scattered, nucleated, linear"
+      },
+      {
+       "h": "Contour lines and slope"
+      }
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Definitions",
+     "items": [
+      "**Agriculture:** growing crops, animal husbandry, fish farming, beekeeping and sericulture, all together.",
+      "**Intensive farming:** subsistence farming which gets the maximum production from a small area.",
+      "**Shifting cultivation:** clearing a forest to farm, and changing the place after two or three years.",
+      "**Monocrop cultivation:** growing a single crop on a large area.",
+      "**Organic farming:** farming without chemical fertilizers and pesticides.",
+      "**Marketing system:** the system that brings farm produce to the consumer in time and at a fair price.",
+      "**Human settlement:** a group of houses where people live.",
+      "**Contour line:** a line on a map that joins places of equal height above sea level."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Agriculture is not only farming",
+   "goal": "Allied occupations",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Allied occupations",
+     "head": [
+      "Occupation",
+      "Products",
+      "Remember"
+     ],
+     "rows": [
+      [
+       "Dairy farming",
+       "Milk, farm work",
+       "Commercial: milk and meat"
+      ],
+      [
+       "Sheep and goat rearing",
+       "Meat, wool",
+       "Hilly, semi-arid areas"
+      ],
+      [
+       "Poultry",
+       "Eggs, meat",
+       "Large market near cities"
+      ],
+      [
+       "Beekeeping",
+       "Honey, wax",
+       "Pollination increases the crop"
+      ],
+      [
+       "Pisciculture",
+       "Wam, rohu, rawas, prawns",
+       "Farm ponds, fish seeds"
+      ],
+      [
+       "Sericulture",
+       "Silk cocoons",
+       "**Mulberry leaves** are the food"
+      ],
+      [
+       "Nursery",
+       "Seedlings, cuttings, bulbs",
+       "Grew because of floriculture"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "A mulberry tree lives for at least **15 years**. The cost of planting every year is saved.",
+      "Making **thread and cloth** from cocoons is not a part of agriculture."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Types of farming",
+   "goal": "For the family or for the market",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 236\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"135\" y=\"4\" width=\"160\" height=\"26\" rx=\"6\" fill=\"#fdebd0\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"20\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Types of farming</text><line x1=\"180\" y1=\"32\" x2=\"106.7\" y2=\"54.0\" stroke=\"#222\" stroke-width=\"2\"/><polygon points=\"100,56 106.6,49.9 108.9,57.4\" fill=\"#222\"/><line x1=\"250\" y1=\"32\" x2=\"313.4\" y2=\"53.7\" stroke=\"#222\" stroke-width=\"2\"/><polygon points=\"320,56 311.1,57.1 313.6,49.7\" fill=\"#222\"/><rect x=\"24\" y=\"58\" width=\"150\" height=\"26\" rx=\"6\" fill=\"#d5f5e3\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"99\" y=\"74\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Subsistence</text><rect x=\"244\" y=\"58\" width=\"150\" height=\"26\" rx=\"6\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"319\" y=\"74\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Commercial</text><line x1=\"70\" y1=\"86\" x2=\"52.5\" y2=\"106.7\" stroke=\"#222\" stroke-width=\"2\"/><polygon points=\"48,112 50.2,103.3 56.2,108.3\" fill=\"#222\"/><line x1=\"120\" y1=\"86\" x2=\"137.5\" y2=\"106.7\" stroke=\"#222\" stroke-width=\"2\"/><polygon points=\"142,112 133.8,108.3 139.8,103.3\" fill=\"#222\"/><rect x=\"2\" y=\"114\" width=\"92\" height=\"26\" rx=\"6\" fill=\"#eafaf1\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"48\" y=\"130\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Shifting</text><rect x=\"100\" y=\"114\" width=\"84\" height=\"26\" rx=\"6\" fill=\"#eafaf1\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"142\" y=\"130\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Intensive</text><line x1=\"290\" y1=\"86\" x2=\"257.8\" y2=\"108.0\" stroke=\"#222\" stroke-width=\"2\"/><polygon points=\"252,112 256.5,104.2 260.9,110.7\" fill=\"#222\"/><line x1=\"345\" y1=\"86\" x2=\"372.5\" y2=\"107.7\" stroke=\"#222\" stroke-width=\"2\"/><polygon points=\"378,112 369.2,110.1 374.1,103.9\" fill=\"#222\"/><rect x=\"200\" y=\"114\" width=\"104\" height=\"26\" rx=\"6\" fill=\"#ebf5fb\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"252\" y=\"130\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Extensive</text><rect x=\"320\" y=\"114\" width=\"104\" height=\"26\" rx=\"6\" fill=\"#ebf5fb\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"372\" y=\"130\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Plantation</text><line x1=\"312\" y1=\"86\" x2=\"312\" y2=\"150\" stroke=\"#222\" stroke-width=\"1.6\"/><line x1=\"312\" y1=\"150\" x2=\"277.9\" y2=\"172.2\" stroke=\"#222\" stroke-width=\"2\"/><polygon points=\"272,176 276.7,168.3 280.9,174.9\" fill=\"#222\"/><line x1=\"312\" y1=\"150\" x2=\"350.0\" y2=\"172.4\" stroke=\"#222\" stroke-width=\"2\"/><polygon points=\"356,176 347.0,175.2 351.0,168.5\" fill=\"#222\"/><rect x=\"196\" y=\"178\" width=\"112\" height=\"26\" rx=\"6\" fill=\"#ebf5fb\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"252\" y=\"194\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Market garden</text><rect x=\"318\" y=\"178\" width=\"106\" height=\"26\" rx=\"6\" fill=\"#ebf5fb\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"371\" y=\"194\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Horticulture</text><text x=\"94\" y=\"176\" text-anchor=\"middle\" fill=\"#1e8449\" font-size=\"12\">For the family</text><text x=\"310\" y=\"228\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">For the market</text></svg>",
+       "say": "There are two main types of farming. Subsistence farming has shifting cultivation and intensive farming. Commercial farming has extensive farming, plantation farming, market gardening and horticulture."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Types of farming",
+     "items": [
+      "**Intensive farming** does **not come** under commercial farming. It is subsistence farming. This is a past-paper question.",
+      "Intensive farming is done on the same land for many years. In shifting cultivation the place changes."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Subsistence farming",
+   "goal": "Intensive and shifting",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Comparison",
+     "head": [
+      "Point",
+      "Intensive",
+      "Shifting"
+     ],
+     "rows": [
+      [
+       "Region",
+       "Developing, dense population",
+       "Dense forests and hills of the tropics"
+      ],
+      [
+       "Method",
+       "More animal energy",
+       "Trees are cut and burnt; ash is manure"
+      ],
+      [
+       "Place",
+       "The same",
+       "New after 2–3 years"
+      ],
+      [
+       "Production",
+       "Enough only for the family",
+       "Not enough for the need"
+      ],
+      [
+       "Support",
+       "Vegetables",
+       "Hunting, fishing, roots and bulbs"
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Extensive and plantation farming",
+   "goal": "200 and 40 hectares",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Comparison",
+     "head": [
+      "Point",
+      "Extensive farming",
+      "Plantation farming"
+     ],
+     "rows": [
+      [
+       "Area",
+       "**200 hectares** or more",
+       "**40 hectares** or more"
+      ],
+      [
+       "Land",
+       "Flat, grassland regions",
+       "Hill slopes, tropics"
+      ],
+      [
+       "Work",
+       "Machines (tractor, plane)",
+       "Local manpower"
+      ],
+      [
+       "Crops",
+       "Wheat, corn",
+       "Tea, rubber, coffee, coconut, cocoa"
+      ],
+      [
+       "Method",
+       "Single crop",
+       "Single crop, export"
+      ],
+      [
+       "Problems",
+       "Drought, locusts, market prices",
+       "Climate, labour, damage to the environment"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "Both need **large capital**.",
+      "Plantation farming does **not produce foodgrains**. It spread during the **colonial period**."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Market gardening and horticulture",
+   "goal": "Farming near cities",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Market gardening and horticulture",
+     "items": [
+      "Vegetables are grown because of the demand in cities. Reasons: **urbanisation and ready markets**.",
+      "Fast transport is important. So it is called **truck farming**.",
+      "The farm is small, the investment is low, and irrigation and fertilizers are used.",
+      "**Horticulture / floriculture:** lily, gerbera, tuberose; mango, grapes, bananas. Places: Mahabaleshwar, Nashik, Nagpur, Jalgaon.",
+      "The Mediterranean region, France and Italy are famous for fruits and flowers."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Greenhouse and organic farming",
+   "goal": "Two modern types",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Greenhouse and organic farming",
+     "items": [
+      "**Greenhouse:** iron frame and plastic sheets. Water, light, temperature and humidity are controlled. Cash crops in a small space: gerbera, lily.",
+      "**Organic manures:** cowdung, compost, vermicompost, **jute and sesbania** (green manure).",
+      "**Neem** is used to control pests.",
+      "Organic grain is of **high** quality."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Marketing and agrotourism",
+   "goal": "The produce must be sold",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Marketing and agrotourism",
+     "items": [
+      "Farms are scattered, farmers are not organised and the produce is **perishable**. So a marketing system is needed.",
+      "There are **Agricultural Produce Market Committees** at the taluka level.",
+      "Farmers' organisations, consumer societies and co-operatives protect farmers from exploitation by **agents**.",
+      "**Agrotourism:** city people come to see village life. The farmer gets extra income.",
+      "**Israel:** it has little water and much desert, yet it is ahead in modern farming."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Growth of human settlements",
+   "goal": "Hamlet to metropolis",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Growth of human settlements",
+     "items": [
+      "Settlements grew where there was water, fertile land and a good climate.",
+      "Order: **hamlet (pada, wadi) → rural settlement → city → metropolis**.",
+      "**Koliwada:** fishing. **Adivasi pada:** forest produce.",
+      "**Rural:** primary occupations. **Urban:** secondary and tertiary occupations."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Factors affecting the location",
+     "head": [
+      "Physical",
+      "Cultural",
+      "Economic"
+     ],
+     "rows": [
+      [
+       "Relief, soil",
+       "Defence",
+       "Irrigation, occupation"
+      ],
+      [
+       "Climate",
+       "Health, education",
+       "Transport, industry"
+      ],
+      [
+       "Water supply, river",
+       "Tourism, history",
+       "Trade, government offices"
+      ]
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Three types of settlements",
+   "goal": "Identify them on a map",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 190\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"2\" y=\"4\" width=\"134\" height=\"140\" fill=\"#eafaf1\" stroke=\"#7f8c8d\" stroke-width=\"1.5\"/><rect x=\"148\" y=\"4\" width=\"134\" height=\"140\" fill=\"#eafaf1\" stroke=\"#7f8c8d\" stroke-width=\"1.5\"/><rect x=\"294\" y=\"4\" width=\"134\" height=\"140\" fill=\"#eafaf1\" stroke=\"#7f8c8d\" stroke-width=\"1.5\"/><rect x=\"17\" y=\"25\" width=\"14\" height=\"11\" fill=\"#e59866\" stroke=\"#6e2c00\" stroke-width=\"1\"/><polygon points=\"15,25 24,17 33,25\" fill=\"#a04000\" stroke=\"#6e2c00\" stroke-width=\"1\"/><rect x=\"95\" y=\"35\" width=\"14\" height=\"11\" fill=\"#e59866\" stroke=\"#6e2c00\" stroke-width=\"1\"/><polygon points=\"93,35 102,27 111,35\" fill=\"#a04000\" stroke=\"#6e2c00\" stroke-width=\"1\"/><rect x=\"53\" y=\"79\" width=\"14\" height=\"11\" fill=\"#e59866\" stroke=\"#6e2c00\" stroke-width=\"1\"/><polygon points=\"51,79 60,71 69,79\" fill=\"#a04000\" stroke=\"#6e2c00\" stroke-width=\"1\"/><rect x=\"15\" y=\"119\" width=\"14\" height=\"11\" fill=\"#e59866\" stroke=\"#6e2c00\" stroke-width=\"1\"/><polygon points=\"13,119 22,111 31,119\" fill=\"#a04000\" stroke=\"#6e2c00\" stroke-width=\"1\"/><rect x=\"103\" y=\"113\" width=\"14\" height=\"11\" fill=\"#e59866\" stroke=\"#6e2c00\" stroke-width=\"1\"/><polygon points=\"101,113 110,105 119,113\" fill=\"#a04000\" stroke=\"#6e2c00\" stroke-width=\"1\"/><ellipse cx=\"215\" cy=\"78\" rx=\"18\" ry=\"12\" fill=\"#5dade2\" stroke=\"#1e6bd6\" stroke-width=\"1.5\"/><rect x=\"181\" y=\"53\" width=\"14\" height=\"11\" fill=\"#e59866\" stroke=\"#6e2c00\" stroke-width=\"1\"/><polygon points=\"179,53 188,45 197,53\" fill=\"#a04000\" stroke=\"#6e2c00\" stroke-width=\"1\"/><rect x=\"203\" y=\"43\" width=\"14\" height=\"11\" fill=\"#e59866\" stroke=\"#6e2c00\" stroke-width=\"1\"/><polygon points=\"201,43 210,35 219,43\" fill=\"#a04000\" stroke=\"#6e2c00\" stroke-width=\"1\"/><rect x=\"227\" y=\"47\" width=\"14\" height=\"11\" fill=\"#e59866\" stroke=\"#6e2c00\" stroke-width=\"1\"/><polygon points=\"225,47 234,39 243,47\" fill=\"#a04000\" stroke=\"#6e2c00\" stroke-width=\"1\"/><rect x=\"243\" y=\"65\" width=\"14\" height=\"11\" fill=\"#e59866\" stroke=\"#6e2c00\" stroke-width=\"1\"/><polygon points=\"241,65 250,57 259,65\" fill=\"#a04000\" stroke=\"#6e2c00\" stroke-width=\"1\"/><rect x=\"245\" y=\"87\" width=\"14\" height=\"11\" fill=\"#e59866\" stroke=\"#6e2c00\" stroke-width=\"1\"/><polygon points=\"243,87 252,79 261,87\" fill=\"#a04000\" stroke=\"#6e2c00\" stroke-width=\"1\"/><rect x=\"227\" y=\"103\" width=\"14\" height=\"11\" fill=\"#e59866\" stroke=\"#6e2c00\" stroke-width=\"1\"/><polygon points=\"225,103 234,95 243,103\" fill=\"#a04000\" stroke=\"#6e2c00\" stroke-width=\"1\"/><rect x=\"203\" y=\"107\" width=\"14\" height=\"11\" fill=\"#e59866\" stroke=\"#6e2c00\" stroke-width=\"1\"/><polygon points=\"201,107 210,99 219,107\" fill=\"#a04000\" stroke=\"#6e2c00\" stroke-width=\"1\"/><rect x=\"181\" y=\"95\" width=\"14\" height=\"11\" fill=\"#e59866\" stroke=\"#6e2c00\" stroke-width=\"1\"/><polygon points=\"179,95 188,87 197,95\" fill=\"#a04000\" stroke=\"#6e2c00\" stroke-width=\"1\"/><rect x=\"171\" y=\"75\" width=\"14\" height=\"11\" fill=\"#e59866\" stroke=\"#6e2c00\" stroke-width=\"1\"/><polygon points=\"169,75 178,67 187,75\" fill=\"#a04000\" stroke=\"#6e2c00\" stroke-width=\"1\"/><rect x=\"165\" y=\"35\" width=\"14\" height=\"11\" fill=\"#e59866\" stroke=\"#6e2c00\" stroke-width=\"1\"/><polygon points=\"163,35 172,27 181,35\" fill=\"#a04000\" stroke=\"#6e2c00\" stroke-width=\"1\"/><rect x=\"255\" y=\"31\" width=\"14\" height=\"11\" fill=\"#e59866\" stroke=\"#6e2c00\" stroke-width=\"1\"/><polygon points=\"253,31 262,23 271,31\" fill=\"#a04000\" stroke=\"#6e2c00\" stroke-width=\"1\"/><rect x=\"257\" y=\"117\" width=\"14\" height=\"11\" fill=\"#e59866\" stroke=\"#6e2c00\" stroke-width=\"1\"/><polygon points=\"255,117 264,109 273,117\" fill=\"#a04000\" stroke=\"#6e2c00\" stroke-width=\"1\"/><line x1=\"296\" y1=\"132\" x2=\"424\" y2=\"20\" stroke=\"#555\" stroke-width=\"7\"/><rect x=\"305\" y=\"93\" width=\"14\" height=\"11\" fill=\"#e59866\" stroke=\"#6e2c00\" stroke-width=\"1\"/><polygon points=\"303,93 312,85 321,93\" fill=\"#a04000\" stroke=\"#6e2c00\" stroke-width=\"1\"/><rect x=\"329\" y=\"71\" width=\"14\" height=\"11\" fill=\"#e59866\" stroke=\"#6e2c00\" stroke-width=\"1\"/><polygon points=\"327,71 336,63 345,71\" fill=\"#a04000\" stroke=\"#6e2c00\" stroke-width=\"1\"/><rect x=\"353\" y=\"51\" width=\"14\" height=\"11\" fill=\"#e59866\" stroke=\"#6e2c00\" stroke-width=\"1\"/><polygon points=\"351,51 360,43 369,51\" fill=\"#a04000\" stroke=\"#6e2c00\" stroke-width=\"1\"/><rect x=\"377\" y=\"31\" width=\"14\" height=\"11\" fill=\"#e59866\" stroke=\"#6e2c00\" stroke-width=\"1\"/><polygon points=\"375,31 384,23 393,31\" fill=\"#a04000\" stroke=\"#6e2c00\" stroke-width=\"1\"/><rect x=\"327\" y=\"119\" width=\"14\" height=\"11\" fill=\"#e59866\" stroke=\"#6e2c00\" stroke-width=\"1\"/><polygon points=\"325,119 334,111 343,119\" fill=\"#a04000\" stroke=\"#6e2c00\" stroke-width=\"1\"/><rect x=\"351\" y=\"99\" width=\"14\" height=\"11\" fill=\"#e59866\" stroke=\"#6e2c00\" stroke-width=\"1\"/><polygon points=\"349,99 358,91 367,99\" fill=\"#a04000\" stroke=\"#6e2c00\" stroke-width=\"1\"/><rect x=\"375\" y=\"77\" width=\"14\" height=\"11\" fill=\"#e59866\" stroke=\"#6e2c00\" stroke-width=\"1\"/><polygon points=\"373,77 382,69 391,77\" fill=\"#a04000\" stroke=\"#6e2c00\" stroke-width=\"1\"/><rect x=\"399\" y=\"57\" width=\"14\" height=\"11\" fill=\"#e59866\" stroke=\"#6e2c00\" stroke-width=\"1\"/><polygon points=\"397,57 406,49 415,57\" fill=\"#a04000\" stroke=\"#6e2c00\" stroke-width=\"1\"/><text x=\"69\" y=\"164\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Scattered</text><text x=\"69\" y=\"182\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Hills, forest</text><text x=\"215\" y=\"164\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Nucleated</text><text x=\"215\" y=\"182\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Water source</text><text x=\"361\" y=\"164\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Linear</text><text x=\"361\" y=\"182\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Road, coast</text></svg>",
+       "say": "In a scattered settlement the houses are far apart. In a nucleated settlement the houses are close together around a water source. In a linear settlement the houses are in a line along a road."
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Comparison",
+     "head": [
+      "Type",
+      "Where",
+      "Features"
+     ],
+     "rows": [
+      [
+       "Scattered",
+       "Hills, forests, deserts, large farms",
+       "Few houses, few facilities, free from pollution"
+      ],
+      [
+       "Nucleated",
+       "Water source, flat fertile land, mine",
+       "Houses close, narrow roads, services available, safe"
+      ],
+      [
+       "Linear",
+       "Road, railway, river, coast, foothills",
+       "In one line, grows in the direction of the road"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "Settlements near water sources in Rajasthan are **nucleated**, because water is scarce."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Contour lines",
+   "goal": "The potato hill",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 336\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"20\" y=\"176\" width=\"390\" height=\"150\" fill=\"#fdf6e3\" stroke=\"#bbb\" stroke-width=\"1.5\"/><ellipse cx=\"210\" cy=\"250\" rx=\"172\" ry=\"66\" fill=\"#e9f7dc\" stroke=\"#8a5a2b\" stroke-width=\"2\"/><ellipse cx=\"190\" cy=\"250\" rx=\"122\" ry=\"48\" fill=\"#d7efb8\" stroke=\"#8a5a2b\" stroke-width=\"2\"/><ellipse cx=\"172\" cy=\"250\" rx=\"76\" ry=\"30\" fill=\"#f7dc6f\" stroke=\"#8a5a2b\" stroke-width=\"2\"/><ellipse cx=\"158\" cy=\"250\" rx=\"36\" ry=\"14\" fill=\"#e59866\" stroke=\"#8a5a2b\" stroke-width=\"2\"/><text x=\"158\" y=\"254\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">400</text><text x=\"222\" y=\"254\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">300</text><text x=\"282\" y=\"254\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">200</text><text x=\"352\" y=\"254\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">100</text><path d=\"M20 146 H38 L68 116 L96 86 L122 56 Q158 24 194 56 L248 86 L312 116 L382 146 H410\" fill=\"#d7b377\" stroke=\"#6e4b1f\" stroke-width=\"2\"/><line x1=\"20\" y1=\"116\" x2=\"410\" y2=\"116\" stroke=\"#999\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"408\" y=\"112\" text-anchor=\"end\" fill=\"#222\" font-size=\"11\">200 m</text><line x1=\"20\" y1=\"86\" x2=\"410\" y2=\"86\" stroke=\"#999\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"408\" y=\"82\" text-anchor=\"end\" fill=\"#222\" font-size=\"11\">300 m</text><line x1=\"20\" y1=\"56\" x2=\"410\" y2=\"56\" stroke=\"#999\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"408\" y=\"52\" text-anchor=\"end\" fill=\"#222\" font-size=\"11\">400 m</text><text x=\"408\" y=\"162\" text-anchor=\"end\" fill=\"#222\" font-size=\"11\">100 m</text><text x=\"26\" y=\"72\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">Steep slope</text><text x=\"300\" y=\"76\" font-weight=\"bold\" fill=\"#1e8449\" font-size=\"12\">Gentle slope</text><text x=\"26\" y=\"320\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">Lines close</text><text x=\"404\" y=\"320\" text-anchor=\"end\" fill=\"#1e8449\" font-size=\"12\">Lines far</text><text x=\"20\" y=\"16\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Hill seen from the side</text><text x=\"20\" y=\"170\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">From above: contour map</text></svg>",
+       "say": "Above is the side view of a hill. Below is its contour map. If the lines are close, the slope is steep; if they are far apart, the slope is gentle."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Contour lines",
+     "items": [
+      "Cut a potato into flat slices and draw the edge of each slice on paper. You get **lines one inside the other**. The same idea works for a hill.",
+      "A contour map shows a **three-dimensional** landform on **two-dimensional** paper. We look at it **from above**.",
+      "**Lines close = steep slope. Lines far apart = gentle slope.**",
+      "The lines **generally do not cut each other**. One place cannot have two heights."
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "**Hill:** the inner line has the higher value. **Depression:** the inner line has the lower value.",
+      "**Uses:** mountaineers, tourists, soldiers, planners, farmers (bunds and trenches).",
+      "For an easy climb, a mountaineer should choose the side where the **lines are far apart**."
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Extra: lines of equal value",
+   "goal": "Do not mix up the names",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Names of lines",
+     "head": [
+      "Line",
+      "What is equal"
+     ],
+     "rows": [
+      [
+       "Contour line",
+       "Height"
+      ],
+      [
+       "Isobar",
+       "Air pressure"
+      ],
+      [
+       "Isotherm",
+       "Temperature"
+      ],
+      [
+       "Isohyet",
+       "Rainfall"
+      ]
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Formulae",
+   "goal": "all formulae in one table",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulae",
+     "head": [
+      "What",
+      "Formula",
+      "Signs / unit"
+     ],
+     "rows": [
+      [
+       "Difference in height",
+       "Greater value − smaller value",
+       "Metres"
+      ],
+      [
+       "Height between two lines",
+       "Value of the next line − value of the earlier line",
+       "Contour interval, metres"
+      ],
+      [
+       "Number of lines",
+       "Height ÷ contour interval",
+       "Take the whole number"
+      ],
+      [
+       "Slope",
+       "Difference in height ÷ horizontal distance",
+       "Both in metres"
+      ],
+      [
+       "1 hectare",
+       "10,000 sq m",
+       "100 hectares = 1 sq km"
+      ]
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Type of farming / allied occupation → How to know it",
+   "goal": "7 rows, from the book",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Type of farming / allied occupation → How to know it",
+     "head": [
+      "Type of farming / allied occupation",
+      "How to know it",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Extensive grain farming",
+       "Area of 200 hectares or more; sparse population; use of machines",
+       "Commercial farming"
+      ],
+      [
+       "Plantation farming",
+       "40 hectares or more; on hill slopes; local manpower is important",
+       "Commercial farming"
+      ],
+      [
+       "Market gardening",
+       "Modern farming done for the ready markets of cities",
+       "Urbanisation"
+      ],
+      [
+       "Greenhouse farming",
+       "Cash crops grown by controlling temperature and humidity",
+       "Small area, more production"
+      ],
+      [
+       "Organic farming",
+       "Crops grown by decomposing vegetal matter, without chemical fertilizers",
+       "Grain of high quality"
+      ],
+      [
+       "Sericulture",
+       "Rearing silk worms on mulberry leaves and getting thread from cocoons",
+       "Allied to agriculture"
+      ],
+      [
+       "Pisciculture",
+       "Releasing fish seeds in farm ponds to produce wam, rohu and prawns",
+       "Allied to agriculture"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "Figures of farming: extensive grain farming 200 hectares or more (machines, sparse population); plantation farming 40 hectares or more (hill slopes, manpower). For the market near a city = market gardening."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Figures of farming: extensive grain farming 200 hectares or more (machines, sparse population); plantation farming 40"
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Type of settlement → Where / why",
+   "goal": "3 rows, from the book",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Type of settlement → Where / why",
+     "head": [
+      "Type of settlement",
+      "Where / why",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Nucleated settlement",
+       "Near water sources like streams, rivers and lakes; houses close together for defence",
+       "Around water sources in Rajasthan"
+      ],
+      [
+       "Scattered settlement",
+       "Areas of high relief, dense forests, deserts, extensive farmlands; houses far from each other",
+       "Few houses"
+      ],
+      [
+       "Linear settlement",
+       "In a line along a road, railway, river, canal or sea coast",
+       "Along the route"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "Shape of a settlement from its reason: water source/defence = nucleated; road-railway-river-coast = linear; hills-forest-desert-large farms = scattered. Contour lines close = steep slope, far apart = gentle slope."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Shape of a settlement from its reason: water source/defence = nucleated; road-railway-river-coast = linear; hills-forest-desert-large farms"
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Correct and wrong statements",
+   "goal": "One changed word makes a statement wrong",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Statements",
+     "head": [
+      "Correct ✓",
+      "Wrong ✗ (the trap)"
+     ],
+     "rows": [
+      [
+       "A contour line is a line on a map that joins places of equal height.",
+       "A contour line is a line that joins places of equal pressure."
+      ],
+      [
+       "If contour lines are close to each other, the slope there is steep.",
+       "If contour lines are close to each other, the slope there is gentle."
+      ],
+      [
+       "Animal husbandry, pisciculture, sericulture and nurseries are also included in agriculture.",
+       "Agriculture means only growing crops in fields."
+      ],
+      [
+       "Leaves of the mulberry tree are the main food of silk worms.",
+       "Leaves of the mango tree are the main food of silk worms."
+      ],
+      [
+       "Commercial animal husbandry is mainly done for milk and meat.",
+       "Commercial animal husbandry is done only for farm work."
+      ],
+      [
+       "Machines cannot be used much in plantation farming.",
+       "The most machines are used in plantation farming."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "In every statement look closely at who, what and when."
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "Assertion and reason",
+   "goal": "Is the reason right, and is it the real reason?",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Examples",
+     "head": [
+      "Assertion (A)",
+      "Reason (R)",
+      "Verdict"
+     ],
+     "rows": [
+      [
+       "Nucleated settlements are found near water sources.",
+       "Water is a basic need of man.",
+       "Both correct, R explains A. Streams, rivers, lakes"
+      ],
+      [
+       "Extensive grain farming is done with the help of machines.",
+       "The farm size is large and the population is sparse.",
+       "Both correct, R explains A. Less manpower"
+      ],
+      [
+       "Contour lines generally do not cut each other.",
+       "Each contour line joins places of only one height.",
+       "Both correct, R explains A. One place cannot have two heights"
+      ],
+      [
+       "Machines are used a lot in plantation farming.",
+       "Plantation farming is on hill slopes.",
+       "A wrong, R correct. Machines cannot be used much because of the slope"
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "First see whether the assertion is right, then the reason, and last whether that reason explains it."
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "Types of questions and how to solve them",
+   "goal": "Know the type, then use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Type",
+      "How to know it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Farming that does not fit",
+       "Types of commercial farming",
+       "Intensive or shifting"
+      ],
+      [
+       "Farming from the description",
+       "40 hectares, hill slope, tea",
+       "Plantation farming"
+      ],
+      [
+       "Identify the settlement",
+       "A line along the road",
+       "Linear"
+      ],
+      [
+       "Slope",
+       "Distance between the lines",
+       "Close steep, far gentle"
+      ],
+      [
+       "Name of the line",
+       "Equal height, equal pressure",
+       "Contour line, isobar"
+      ],
+      [
+       "Sea level",
+       "Surveys in India",
+       "Chennai"
+      ]
+     ]
+    }
+   ],
+   "n": 20
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "Follow every step",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "Contour lines are 100, 120, 140, 160 m. What is the height between two lines?",
+       "120 − 100 → **20 m**."
+      ],
+      [
+       "A village is at a height of 560 m. There is a line every 50 metres. How many lines are there above sea level?",
+       "560 ÷ 50 = 11.2 → **11 lines** (50 to 550)."
+      ],
+      [
+       "A hill rises 100 m in a distance of 200 m on the east, and in 1000 m on the west. Which slope is steep?",
+       "100 ÷ 200 = 0.5; 100 ÷ 1000 = 0.1 → **the eastern one**."
+      ],
+      [
+       "Which is not commercial farming: plantation, intensive, market gardening, extensive?",
+       "Intensive farming is subsistence farming → **intensive farming**."
+      ],
+      [
+       "250 hectares, sparse population, wheat, tractors. Type of farming?",
+       "More than 200 hectares and machines → **extensive farming**."
+      ],
+      [
+       "Tea on 60 hectares of hill slope. Type?",
+       "More than 40 hectares, tea → **plantation farming**."
+      ],
+      [
+       "How many sq km are 200 hectares?",
+       "100 hectares = 1 sq km → **2 sq km**."
+      ],
+      [
+       "Planting mulberry costs 15,000 rupees. The tree lasts 15 years. What is the average cost per year?",
+       "15,000 ÷ 15 → **1,000 rupees**."
+      ],
+      [
+       "Houses are on both sides of a highway, with a row of shops. Which settlement?",
+       "In a line → **linear settlement**."
+      ],
+      [
+       "Contour lines from outside to inside are 300, 280, 260 m. Is it a hill or a depression?",
+       "The value falls inside → **depression**."
+      ]
+     ]
+    }
+   ],
+   "n": 21
+  },
+  {
+   "t": "step",
+   "title": "Try it yourself",
+   "goal": "Cover the answer and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "16 questions, answer in brackets",
+     "items": [
+      "Minimum area of extensive farming? [200 hectares]",
+      "Minimum area of plantation farming? [40 hectares]",
+      "In which group is intensive farming? [Subsistence farming]",
+      "What is truck farming? [Market gardening]",
+      "Food of silk worms? [Mulberry leaves]",
+      "From what is green manure made? [Jute, sesbania]",
+      "When does the place change in shifting cultivation? [After 2–3 years]",
+      "Why are there few machines in plantation farming? [Hill slopes]",
+      "Which settlement is around a water source? [Nucleated]",
+      "Which settlement is in a forest? [Scattered]",
+      "Which settlement is along the sea coast? [Linear]",
+      "What do close lines mean? [Steep slope]",
+      "Line joining equal height? [Contour line]",
+      "Line joining equal pressure? [Isobar]",
+      "Where is sea level taken in India? [Chennai]",
+      "Settlement of fishermen? [Koliwada]"
+     ]
+    }
+   ],
+   "n": 22
+  },
+  {
+   "t": "step",
+   "title": "Revision: the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is ready",
+     "items": [
+      "Subsistence: intensive, shifting. Commercial: extensive, plantation, market gardening, horticulture.",
+      "Extensive 200 hectares, machines, wheat. Plantation 40 hectares, labour, tea.",
+      "Organic farming: no chemical fertilizers.",
+      "Nucleated water source, linear road, scattered hills.",
+      "Contour = equal height. Close = steep, far = gentle.",
+      "The lines do not cut each other."
+     ]
+    }
+   ],
+   "n": 23
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "200 and 40",
+       "Bigger number = flat land and machines. Smaller number = hills and labour."
+      ],
+      [
+       "Settlement in a picture",
+       "Line, cluster or dots: linear, nucleated, scattered."
+      ],
+      [
+       "Crowd = climb",
+       "A crowd of lines means a steep climb."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 24
+  },
+  {
+   "t": "trap",
+   "title": "Common mistakes",
+   "items": [
+    "Intensive does not mean large farming. It is subsistence farming on a small area.",
+    "Foodgrains are not grown in plantation farming.",
+    "Producing silk cocoons is agriculture; making thread and cloth is industry.",
+    "A contour line shows height, not distance.",
+    "Machines cannot be used much in plantation farming because of the slope; machines are for extensive farming.",
+    "Contour lines join places of equal height, so they generally do not cut each other; the line that joins equal pressure is an isobar."
+   ]
+  }
+ ]
+}

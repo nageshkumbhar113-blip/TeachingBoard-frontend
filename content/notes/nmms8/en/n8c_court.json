@@ -1,0 +1,766 @@
+{
+ "id": "n8c_court",
+ "lesson": "भारतीय न्यायव्यवस्था",
+ "full": 1,
+ "title": "The Indian Judicial System",
+ "sub": "Need for the Judiciary, its structure, Supreme Court and High Court, independence of the Judiciary, Public Interest Litigation, judicial review, writs, civil and criminal law",
+ "read_min": 40,
+ "paper_q": "About 0.9 questions",
+ "src": "Balbharati Std 7-8 (own words); past NMMS papers 2020-2026",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 2,
+     "topic": "Correct / wrong statement",
+     "form": "Statements",
+     "keys": [
+      "n8f_c_court_ok",
+      "n8f_c_court_bad",
+      "n8f_c_court_two",
+      "n8f_c_court_all"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Correct order",
+     "form": "Put in order",
+     "keys": [
+      "n8f_c_court_order"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Mixed questions of this topic",
+     "form": "Extra practice",
+     "keys": [
+      "tc_na_gov_who",
+      "tc_na_gov_what",
+      "tc_na_gov_match",
+      "tc_na_gov_stmt",
+      "tc_na_gov_order",
+      "tc_na_gov_ok",
+      "tc_na_gov_bad",
+      "tc_na_gov_tf",
+      "tc_na_gov_two",
+      "tc_na_gov_all"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "How the paper asks it",
+   "goal": "7 past questions, 2020-21, 2021-22, 2022-23, 2024-25, 2025-26",
+   "min": 2,
+   "blocks": [],
+   "say": [
+    "Past NMMS papers have asked 7 questions on this lesson. All of them are given at the end with solutions."
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "The Indian Judicial System",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Need for justice"
+      },
+      {
+       "h": "Structure of the Judiciary: an integrated system"
+      },
+      {
+       "h": "Supreme Court and its functions"
+      },
+      {
+       "h": "Provisions that keep the Judiciary independent"
+      },
+      {
+       "h": "Public Interest Litigation and judicial review"
+      },
+      {
+       "h": "High, District and Lower Courts"
+      },
+      {
+       "h": "Five writs"
+      },
+      {
+       "h": "Civil and criminal law"
+      }
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Definitions",
+     "items": [
+      "**Judiciary:** the branch of government that gives justice without bias, on the basis of law.",
+      "**Integrated judicial system:** one judicial system for the whole country, with no division between the Centre and the States.",
+      "**Chief Justice of India:** the head of the Supreme Court.",
+      "**Rule of Law:** the law is equal for all: poor, rich, women and men.",
+      "**Public Interest Litigation (PIL):** a petition filed on behalf of all the people to solve a public problem.",
+      "**Judicial review:** the power of the court to cancel a law or an act that violates the Constitution.",
+      "**Contempt of court:** showing disrespect to the court. It is an offence.",
+      "**FIR:** the First Information Report filed with the police."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Why do we need justice?",
+   "goal": "Settling conflicts by law",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Why do we need justice?",
+     "items": [
+      "People have different opinions, thoughts, faiths and cultures. If they are tolerant, there is no conflict.",
+      "When differences become very sharp, there is a conflict. An **unbiased** system has to settle it by law.",
+      "There can also be a conflict between a person and the **government**. If a government decision seems unfair, a person can go to court.",
+      "The Judiciary helps weaker sections, women, children, differently-abled and transgender persons to join the mainstream."
+     ]
+    },
+    {
+     "t": "points",
+     "title": "What the Judiciary achieves",
+     "items": [
+      "The **rights** of citizens are protected.",
+      "The **Rule of Law** remains safe.",
+      "Oppression and dictatorship are prevented.",
+      "Democracy becomes stronger."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Structure of the Judiciary",
+   "goal": "Four levels from top to bottom",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 236\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><polygon points=\"160,10 270,10 300,54 130,54\" fill=\"#f5b7b1\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"37\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Supreme Court</text><polygon points=\"130,58 300,58 330,102 100,102\" fill=\"#fdebd0\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"85\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">High Courts</text><polygon points=\"100,106 330,106 360,150 70,150\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"133\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">District Courts</text><polygon points=\"70,154 360,154 390,198 40,198\" fill=\"#d5f5e3\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"181\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Lower Courts</text>\n<text x=\"20\" y=\"36\" fill=\"#555\" font-size=\"12\">New Delhi</text><text x=\"425\" y=\"36\" text-anchor=\"end\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">Chief Justice of India</text><text x=\"425\" y=\"84\" text-anchor=\"end\" fill=\"#8a6d00\" font-size=\"12\">Chief Justice</text><text x=\"215\" y=\"222\" text-anchor=\"middle\" fill=\"#555\" font-size=\"12\">One judiciary for the whole country: integrated system</text></svg>",
+       "say": "The Supreme Court is at the top. Below it are the High Courts, the District Courts and the Lower Courts."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Structure of the Judiciary",
+     "items": [
+      "India is a federation. The Centre and the States have separate Legislatures and Executives.",
+      "But there is **only one Judiciary for the whole country**. So the judicial system is **integrated**.",
+      "Order: **Supreme → High → District → Lower** Courts."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Supreme Court",
+   "goal": "The highest court of the country",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Supreme Court",
+     "items": [
+      "It is in **New Delhi**. Its head is the **Chief Justice of India**.",
+      "The **President** appoints the Chief Justice and the other judges.",
+      "By convention, the **senior most** judge becomes the Chief Justice.",
+      "Judges retire at the age of **65**."
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Functions of the Supreme Court",
+     "items": [
+      "**Court of the federation:** settles disputes between the Centre and States, or between States.",
+      "**Protects fundamental rights** and gives orders for it.",
+      "**Reviews decisions:** of the lower courts and its own decisions too.",
+      "**Gives advice:** explains the legal side of an important question when the President asks.",
+      "**Appointing judges is not its function.** The President does it."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "How does the Judiciary remain independent?",
+   "goal": "No pressure on the judges",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Provisions in the Constitution",
+     "head": [
+      "Provision",
+      "Benefit"
+     ],
+     "rows": [
+      [
+       "The Constitution fixes the eligibility: a legal expert, a High Court judge or an experienced advocate",
+       "Only a suitable person is chosen"
+      ],
+      [
+       "The President appoints the judges",
+       "Political pressure is kept away"
+      ],
+      [
+       "Security of tenure",
+       "They cannot be removed for trivial or political reasons"
+      ],
+      [
+       "Fixed retirement age: 65 and 62",
+       "The post does not depend on anyone's wish"
+      ],
+      [
+       "Salary from the **Consolidated Fund of India**",
+       "There is no discussion on it in the Parliament"
+      ],
+      [
+       "No personal criticism; contempt is an offence",
+       "Protection from wrongful criticism"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "The Parliament cannot discuss the conduct of the judges.",
+      "But the **Parliament** has the right to remove judges by **impeachment**."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Judicial activism and Public Interest Litigation",
+   "goal": "The court itself takes the lead",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Judicial activism and Public Interest Litigation",
+     "items": [
+      "Traditional picture: the court settles a dispute when it comes before the court.",
+      "In the last few decades the courts have become **active**. They take the lead to fulfil the goals of justice and equality.",
+      "They tried to give legal protection to women, tribals, workers, farmers and children.",
+      "**Public Interest Litigations** were important in this.",
+      "Such a petition can be filed by **citizens, social organisations or Non-Governmental Organisations**."
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "**Example:** the court ordered candidates to declare their property, income and education in an **affidavit**. So the voter gets correct information."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Judicial review",
+   "goal": "Protection of the Constitution",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 196\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"10\" y=\"8\" width=\"195\" height=\"26\" rx=\"6\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"107.5\" y=\"24\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Law made by Parliament</text><rect x=\"225\" y=\"8\" width=\"195\" height=\"26\" rx=\"6\" fill=\"#d5f5e3\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"322.5\" y=\"24\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Act of the Executive</text><line x1=\"107\" y1=\"34\" x2=\"173.5\" y2=\"59.5\" stroke=\"#555\" stroke-width=\"2\"/><polygon points=\"180,62 171.0,62.8 173.8,55.4\" fill=\"#555\"/><line x1=\"322\" y1=\"34\" x2=\"256.5\" y2=\"59.5\" stroke=\"#555\" stroke-width=\"2\"/><polygon points=\"250,62 256.1,55.4 259.0,62.7\" fill=\"#555\"/><rect x=\"95\" y=\"64\" width=\"240\" height=\"26\" rx=\"6\" fill=\"#fdebd0\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"80\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Court: is it constitutional?</text><line x1=\"150\" y1=\"90\" x2=\"105.6\" y2=\"123.8\" stroke=\"#1e7d32\" stroke-width=\"2\"/><polygon points=\"100,128 104.1,120.0 108.8,126.2\" fill=\"#1e7d32\"/><line x1=\"280\" y1=\"90\" x2=\"324.4\" y2=\"123.8\" stroke=\"#c0392b\" stroke-width=\"2\"/><polygon points=\"330,128 321.2,126.2 325.9,120.0\" fill=\"#c0392b\"/><text x=\"95\" y=\"112\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"12\">Yes</text><text x=\"335\" y=\"112\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">No</text><rect x=\"20\" y=\"130\" width=\"170\" height=\"26\" rx=\"6\" fill=\"#d5f5e3\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"105\" y=\"146\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">It stays</text><rect x=\"240\" y=\"130\" width=\"170\" height=\"26\" rx=\"6\" fill=\"#f5b7b1\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"325\" y=\"146\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Illegal, cancelled</text><text x=\"215\" y=\"186\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Judicial review</text></svg>",
+       "say": "The court sees whether a law or an act agrees with the Constitution. If it does not, the court cancels it."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Judicial review",
+     "items": [
+      "The Constitution is the **fundamental law** of the country. Even the Parliament cannot make a law against it.",
+      "The policies and acts of the Executive must also agree with the Constitution.",
+      "If there is a violation, the court **declares the law or act illegal and cancels it**."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "High Court",
+   "goal": "The highest court of a State",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "High Court",
+     "items": [
+      "The **Parliament** has the power to establish a High Court for each constituent State.",
+      "Today India has **25** High Courts. The textbook says 24; the number became 25 in 2019.",
+      "There is one **Chief Justice** and other judges. The **President** appoints all of them.",
+      "The judges retire at the age of **62**."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "High Courts for more than one region",
+     "head": [
+      "High Court",
+      "Jurisdiction"
+     ],
+     "rows": [
+      [
+       "**Bombay**",
+       "Maharashtra, Goa, Dadra and Nagar Haveli and Daman and Diu"
+      ],
+      [
+       "Punjab and Haryana",
+       "Punjab, Haryana, Chandigarh"
+      ],
+      [
+       "Guwahati",
+       "Assam, Nagaland, Mizoram, Arunachal Pradesh"
+      ],
+      [
+       "Kolkata",
+       "West Bengal, **Andaman and Nicobar**"
+      ],
+      [
+       "Madras",
+       "Tamil Nadu, Puducherry"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Functions of the High Court",
+     "items": [
+      "It **supervises and controls** the lower courts.",
+      "It gives orders to protect fundamental rights.",
+      "The **Governor** takes its advice while appointing District Judges."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "District and Lower Courts",
+   "goal": "The courts that people visit most",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "District and Lower Courts",
+     "items": [
+      "Common people often come in contact with the courts at the district and taluka level.",
+      "Every District Court has one **District Judge**.",
+      "These courts work under the control of the High Court."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Five writs",
+   "goal": "Asked twice in the papers",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Five writs",
+     "items": [
+      "The Supreme Court and the High Courts give special orders to protect fundamental rights. These orders are called **writs**."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Writs",
+     "head": [
+      "Name",
+      "Meaning of the order",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Habeas corpus",
+       "Bring the arrested person before the court",
+       "Protection from illegal arrest"
+      ],
+      [
+       "Mandamus",
+       "The government should do its duty for the good of the people",
+       "Do this work"
+      ],
+      [
+       "Prohibition",
+       "A lower court should not go beyond its jurisdiction",
+       "Do not go further"
+      ],
+      [
+       "Quo warranto",
+       "By what right do you hold this post?",
+       "Question about a post"
+      ],
+      [
+       "Certiorari",
+       "Cancel the decision of a lower court and send the case to a higher court",
+       "Send the case up"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "Habeas corpus has two names in Marathi, but it is one and the same writ."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Civil and criminal law",
+   "goal": "A dispute or a crime?",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 236\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><text x=\"107\" y=\"16\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"14\">Civil</text><text x=\"322\" y=\"16\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"14\">Criminal</text><rect x=\"12\" y=\"26\" width=\"190\" height=\"26\" rx=\"6\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"107\" y=\"42\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Dispute about rights</text><line x1=\"107\" y1=\"52\" x2=\"107.0\" y2=\"68.0\" stroke=\"#555\" stroke-width=\"2\"/><polygon points=\"107,75 103.1,66.9 110.9,66.9\" fill=\"#555\"/><rect x=\"12\" y=\"76\" width=\"190\" height=\"26\" rx=\"6\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"107\" y=\"92\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Petition in court</text><line x1=\"107\" y1=\"102\" x2=\"107.0\" y2=\"118.0\" stroke=\"#555\" stroke-width=\"2\"/><polygon points=\"107,125 103.1,116.9 110.9,116.9\" fill=\"#555\"/><rect x=\"12\" y=\"126\" width=\"190\" height=\"26\" rx=\"6\" fill=\"#abebc6\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"107\" y=\"142\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Decision of the court</text><rect x=\"227\" y=\"26\" width=\"190\" height=\"26\" rx=\"6\" fill=\"#fadbd8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"322\" y=\"42\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Serious crime</text><line x1=\"322\" y1=\"52\" x2=\"322.0\" y2=\"62.0\" stroke=\"#555\" stroke-width=\"2\"/><polygon points=\"322,69 318.1,60.9 325.9,60.9\" fill=\"#555\"/><rect x=\"227\" y=\"70\" width=\"190\" height=\"26\" rx=\"6\" fill=\"#fadbd8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"322\" y=\"86\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">FIR with the police</text><line x1=\"322\" y1=\"96\" x2=\"322.0\" y2=\"106.0\" stroke=\"#555\" stroke-width=\"2\"/><polygon points=\"322,113 318.1,104.9 325.9,104.9\" fill=\"#555\"/><rect x=\"227\" y=\"114\" width=\"190\" height=\"26\" rx=\"6\" fill=\"#fadbd8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"322\" y=\"130\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Police investigation</text><line x1=\"322\" y1=\"140\" x2=\"322.0\" y2=\"150.0\" stroke=\"#555\" stroke-width=\"2\"/><polygon points=\"322,157 318.1,148.9 325.9,148.9\" fill=\"#555\"/><rect x=\"227\" y=\"158\" width=\"190\" height=\"26\" rx=\"6\" fill=\"#fadbd8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"322\" y=\"174\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Case in court</text><line x1=\"322\" y1=\"184\" x2=\"322.0\" y2=\"194.0\" stroke=\"#555\" stroke-width=\"2\"/><polygon points=\"322,201 318.1,192.9 325.9,192.9\" fill=\"#555\"/><rect x=\"227\" y=\"202\" width=\"190\" height=\"26\" rx=\"6\" fill=\"#f5b7b1\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"322\" y=\"218\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Punishment if proved</text></svg>",
+       "say": "In a civil dispute, a petition is filed directly in the court. In a crime, first an FIR is filed with the police, then there is investigation and a case."
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Two branches",
+     "head": [
+      "Point",
+      "Civil",
+      "Criminal"
+     ],
+     "rows": [
+      [
+       "Subject",
+       "Disputes that affect rights",
+       "Serious crimes"
+      ],
+      [
+       "Examples",
+       "Land disputes, rent agreement, divorce",
+       "Theft, house-breaking, harassment for dowry, murder"
+      ],
+      [
+       "Beginning",
+       "Petition in the court",
+       "FIR with the police"
+      ],
+      [
+       "End",
+       "Decision of the court",
+       "Severe punishment if the crime is proved"
+      ]
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Correct and wrong statements",
+   "goal": "One changed word makes a statement wrong",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Statements",
+     "head": [
+      "Correct ✓",
+      "Wrong ✗ (the trap)"
+     ],
+     "rows": [
+      [
+       "Though India is a federation, there is only one judiciary for the whole country.",
+       "Every State has its own separate Supreme Court."
+      ],
+      [
+       "The President appoints the Chief Justice of India and the other judges.",
+       "The Lok Sabha elects the Chief Justice of India by voting."
+      ],
+      [
+       "Judges of the Supreme Court retire at the age of 65.",
+       "Judges of the Supreme Court retire at the age of 58."
+      ],
+      [
+       "Judges have security of tenure.",
+       "The government can remove judges at any time for political reasons."
+      ],
+      [
+       "The Rule of Law is safe because of the Judiciary.",
+       "The Judiciary is only for rich people."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "In every statement look closely at who, what and when."
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Correct order",
+   "goal": "What comes first, what comes next",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Order",
+     "items": [
+      "**Courts from top to bottom:** Supreme Court → High Court → District Court → Lower Courts"
+     ]
+    }
+   ],
+   "say": [
+    "Courts from top to bottom: Supreme Court, High Court, District Court, Lower Courts."
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Types of questions and how to solve them",
+   "goal": "Know the type, then use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Type",
+      "How to know it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Civil or criminal",
+       "An event is given",
+       "Police needed: criminal. Dispute about rights: civil"
+      ],
+      [
+       "Name the writ",
+       "The order is described",
+       "Do it = mandamus; stop = prohibition"
+      ],
+      [
+       "Which is not a function",
+       "Four functions of the Supreme Court",
+       "Appointing judges is the work of the President"
+      ],
+      [
+       "Jurisdiction",
+       "Regions of the Bombay High Court",
+       "Andaman and Nicobar is under Kolkata"
+      ],
+      [
+       "Number",
+       "Retirement age, number of courts",
+       "65, 62, 25"
+      ],
+      [
+       "Who has the power",
+       "Establishing a High Court",
+       "The Parliament"
+      ]
+     ]
+    }
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "Follow every step",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "There was a house-breaking. Which law applies and what is the first step?",
+       "Serious crime → criminal law. First go to the police → **FIR**."
+      ],
+      [
+       "A tenant does not leave the house. What should the owner do?",
+       "A rent agreement is a dispute about rights → civil → **petition in the court**."
+      ],
+      [
+       "Two States have a dispute over the water of a river. Which court will settle it?",
+       "A dispute between States is a dispute of the federation → **Supreme Court**."
+      ],
+      [
+       "A person was arrested without being told the reason. Which writ is useful?",
+       "The arrested person must be brought before the court → **habeas corpus**."
+      ],
+      [
+       "A municipality does not do its duty of water supply. Which order is needed?",
+       "It must be told to do its duty → **mandamus**."
+      ],
+      [
+       "A District Court is hearing a case beyond its power. Which order is needed?",
+       "Do not go beyond the jurisdiction → **prohibition**."
+      ],
+      [
+       "The Parliament made a law that violates a fundamental right. What will the court do?",
+       "Violation of the Constitution → power of judicial review → **cancel the law**."
+      ],
+      [
+       "A High Court judge is 58 years old. How many years are left? What if the judge goes to the Supreme Court?",
+       "High Court: 62 − 58 = **4 years**. Supreme Court: 65 − 58 = **7 years**."
+      ],
+      [
+       "The river of a village was polluted. An organisation went to court on behalf of all. What is this petition called?",
+       "A public problem, on behalf of all the people → **Public Interest Litigation**."
+      ],
+      [
+       "Choose the region that is not under the Bombay High Court: Goa, Daman and Diu, Andaman and Nicobar.",
+       "Andaman and Nicobar is under the Kolkata High Court → **Andaman and Nicobar**."
+      ]
+     ]
+    }
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Try it yourself",
+   "goal": "Cover the answer and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "14 questions, answer in brackets",
+     "items": [
+      "Who is the head of the Supreme Court? [Chief Justice of India]",
+      "Where is the Supreme Court? [New Delhi]",
+      "Who appoints the judges? [President]",
+      "What is the retirement age of High Court judges? [62]",
+      "How many High Courts are there in India? [25]",
+      "From where do judges get their salary? [Consolidated Fund of India]",
+      "Harassment for dowry: which law? [Criminal]",
+      "Divorce: which law? [Civil]",
+      "Which writ orders someone to do a duty? [Mandamus]",
+      "Which writ asks about the right to a post? [Quo warranto]",
+      "Who takes the advice of the High Court while appointing District Judges? [Governor]",
+      "What is the process of removing judges? [Impeachment]",
+      "Who gives legal advice to the President? [Supreme Court]",
+      "What is the nature of the Indian judicial system? [Integrated]"
+     ]
+    }
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "Revision: the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is ready",
+     "items": [
+      "Supreme → High → District → Lower. An integrated judicial system.",
+      "Appointed by the President. Retirement at 65 and 62. Salary from the Consolidated Fund.",
+      "Supreme Court: disputes of the federation, protection of rights, review of decisions, advice.",
+      "Judicial review: a law against the Constitution is cancelled.",
+      "Public Interest Litigation: on behalf of all the people.",
+      "25 High Courts. The Parliament has the power to establish them.",
+      "Five writs: habeas corpus, mandamus, prohibition, quo warranto, certiorari.",
+      "Civil = dispute, petition. Criminal = crime, FIR."
+     ]
+    }
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Retirement",
+       "Higher court, higher age: Supreme 65, High 62."
+      ],
+      [
+       "Writ",
+       "Mandamus = do your duty. Prohibition = prohibited, stop."
+      ],
+      [
+       "Civil or criminal",
+       "If you think of the police, it is criminal."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 20
+  },
+  {
+   "t": "trap",
+   "title": "Common mistakes",
+   "items": [
+    "The Governor takes advice while appointing District Judges. The President appoints High Court judges.",
+    "The Court can review its own decision, and it can review a law. Only the second is called judicial review.",
+    "The judicial system is integrated, though India is a federation.",
+    "The Chief Justice of India is in the Supreme Court. Each High Court has its own Chief Justice.",
+    "Judges of the Supreme Court retire at 65 and judges of the High Court at 62. Do not exchange the numbers."
+   ]
+  }
+ ]
+}

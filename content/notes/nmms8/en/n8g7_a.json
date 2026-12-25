@@ -1,0 +1,1130 @@
+{
+ "id": "n8g7_a",
+ "lesson": "7वी: ऋतुनिर्मिती, सूर्य-चंद्र-पृथ्वी व भरती-ओहोटी",
+ "full": 1,
+ "title": "Std 7: Seasons, the Sun-Moon-Earth and Tides",
+ "sub": "Apparent movement of the sun, solstice, equinox, perihelion and aphelion, phases of the moon, eclipses, spring and neap tides, waves, tsunami",
+ "read_min": 55,
+ "paper_q": "About 0.8 questions",
+ "src": "Balbharati Std 7-8 (own words); past NMMS papers 2020-2026",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 1,
+     "topic": "Date → On that day",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_g7_a_what",
+      "n8f_g7_a_who",
+      "n8f_g7_a_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Term → Meaning",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_g7_a_what",
+      "n8f_g7_a_who",
+      "n8f_g7_a_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Correct / wrong statement",
+     "form": "Statements",
+     "keys": [
+      "n8f_g7_a_ok",
+      "n8f_g7_a_bad",
+      "n8f_g7_a_two",
+      "n8f_g7_a_all"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Correct order",
+     "form": "Put in order",
+     "keys": [
+      "n8f_g7_a_order"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Sums",
+     "form": "Solve the example",
+     "keys": [
+      "n8x_tide"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Mixed questions of this topic",
+     "form": "Extra practice",
+     "keys": [
+      "tc_bh_earth_who",
+      "tc_bh_earth_what",
+      "tc_bh_earth_match",
+      "tc_bh_earth_stmt",
+      "tc_bh_earth_ok",
+      "tc_bh_earth_bad",
+      "tc_bh_earth_tf",
+      "tc_bh_earth_two",
+      "tc_bh_ocean_who",
+      "tc_bh_ocean_what",
+      "tc_bh_ocean_match",
+      "tc_bh_ocean_stmt",
+      "tc_bh_ocean_ok",
+      "tc_bh_ocean_bad",
+      "tc_bh_ocean_tf",
+      "tc_bh_ocean_two"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "How the paper asks it",
+   "goal": "3 past questions, 2020-21, 2021-22, 2022-23",
+   "min": 2,
+   "blocks": [],
+   "say": [
+    "Past NMMS papers have asked 3 questions on this lesson. All of them are given at the end with solutions."
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Std 7: Seasons, the Sun-Moon-Earth and Tides",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Apparent movement of the sun"
+      },
+      {
+       "h": "Solstice, equinox and the cycle of seasons"
+      },
+      {
+       "h": "Perihelion and aphelion"
+      },
+      {
+       "h": "Motions of the moon, perigee, apogee, phases"
+      },
+      {
+       "h": "Solar and lunar eclipse"
+      },
+      {
+       "h": "Tides: causes and timings"
+      },
+      {
+       "h": "Spring tide and neap tide"
+      },
+      {
+       "h": "Waves and tsunami"
+      }
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Definitions",
+     "items": [
+      "**Apparent movement of the sun:** the sun does not move, but it seems to us that it does.",
+      "**Solstice days:** 21st June and 22nd December. The sunrays fall perpendicular on the Tropic of Cancer or the Tropic of Capricorn.",
+      "**Equinox days:** 21st March and 23rd September. Day and night are of equal duration.",
+      "**Perihelion:** the earth is the closest to the sun. **Aphelion:** the earth is the farthest from the sun.",
+      "**Perigee:** the moon is the closest to the earth. **Apogee:** the moon is the farthest from the earth.",
+      "**Centrifugal force:** the force that pushes a spinning object away from the centre.",
+      "**Tidal range:** the difference between the water levels of high tide and low tide.",
+      "**Tsunami:** a destructive wave caused by an earthquake or a volcano on the ocean floor."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Apparent movement of the sun",
+   "goal": "The sun does not move, it only seems so",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Apparent movement of the sun",
+     "items": [
+      "The **daily** movement (east to west) is due to the **rotation** of the earth.",
+      "The **yearly** movement (north-south) is due to the **revolution of the earth and its tilted axis**.",
+      "**Dakshinayan:** 21st June to 22nd December; the position of sunrise shifts towards the south.",
+      "**Uttarayan:** 22nd December to 21st June; the position shifts towards the north.",
+      "If the shadow of a stick moves towards the north, the position of sunrise is moving towards the **south**."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Solstice, equinox and seasons",
+   "goal": "Four dates",
+   "min": 7,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 290\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><ellipse cx=\"215\" cy=\"142\" rx=\"160\" ry=\"84\" fill=\"none\" stroke=\"#7f8c8d\" stroke-width=\"1.5\"/><circle cx=\"215\" cy=\"142\" r=\"26\" fill=\"#f9d71c\" stroke=\"#d4a017\" stroke-width=\"2\"/><text x=\"215\" y=\"147\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Sun</text><circle cx=\"55\" cy=\"142\" r=\"22\" fill=\"#aed6f1\" stroke=\"#2c3e50\" stroke-width=\"2\"/><path d=\"M55 120 A22 22 0 0 0 55 164 z\" fill=\"#34495e\" opacity=\"0.65\"/><line x1=\"67.1\" y1=\"113.4\" x2=\"42.9\" y2=\"170.6\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"375\" cy=\"142\" r=\"22\" fill=\"#aed6f1\" stroke=\"#2c3e50\" stroke-width=\"2\"/><path d=\"M375 120 A22 22 0 0 1 375 164 z\" fill=\"#34495e\" opacity=\"0.65\"/><line x1=\"387.1\" y1=\"113.4\" x2=\"362.9\" y2=\"170.6\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"215\" cy=\"58\" r=\"17\" fill=\"#aed6f1\" stroke=\"#2c3e50\" stroke-width=\"2\"/><line x1=\"224.35\" y1=\"35.9\" x2=\"205.65\" y2=\"80.1\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"215\" cy=\"226\" r=\"17\" fill=\"#aed6f1\" stroke=\"#2c3e50\" stroke-width=\"2\"/><line x1=\"224.35\" y1=\"203.9\" x2=\"205.65\" y2=\"248.1\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"6\" y=\"190\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">21st June</text><text x=\"6\" y=\"207\" fill=\"#222\" font-size=\"12\">North: summer</text><text x=\"424\" y=\"190\" text-anchor=\"end\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">22nd December</text><text x=\"424\" y=\"207\" text-anchor=\"end\" fill=\"#222\" font-size=\"12\">North: winter</text><text x=\"215\" y=\"16\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">21st March: spring equinox</text><text x=\"215\" y=\"270\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">23rd September: autumnal equinox</text><text x=\"215\" y=\"286\" text-anchor=\"middle\" fill=\"#a04000\" font-size=\"12\">On equinox, day = night</text><line x1=\"118\" y1=\"76\" x2=\"98.0\" y2=\"88.3\" stroke=\"#7f8c8d\" stroke-width=\"2\"/><polygon points=\"92,92 96.9,84.4 101.0,91.1\" fill=\"#7f8c8d\"/><line x1=\"330\" y1=\"82\" x2=\"312.5\" y2=\"74.7\" stroke=\"#7f8c8d\" stroke-width=\"2\"/><polygon points=\"306,72 315.0,71.5 312.0,78.7\" fill=\"#7f8c8d\"/><line x1=\"312\" y1=\"210\" x2=\"332.0\" y2=\"197.7\" stroke=\"#7f8c8d\" stroke-width=\"2\"/><polygon points=\"338,194 333.1,201.6 329.0,194.9\" fill=\"#7f8c8d\"/><line x1=\"98\" y1=\"196\" x2=\"118.0\" y2=\"208.3\" stroke=\"#7f8c8d\" stroke-width=\"2\"/><polygon points=\"124,212 115.0,211.1 119.1,204.4\" fill=\"#7f8c8d\"/><text x=\"215\" y=\"190\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">Red line = tilted axis</text></svg>",
+       "say": "On twenty-first June the North Pole is tilted towards the sun and it is summer in the north. On twenty-second December it is winter in the north. On twenty-first March and twenty-third September, day and night are equal."
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Position in the northern hemisphere",
+     "head": [
+      "Date",
+      "Perpendicular rays",
+      "Day",
+      "Beginning of"
+     ],
+     "rows": [
+      [
+       "21st March",
+       "Equator",
+       "12 hours",
+       "Spring"
+      ],
+      [
+       "21st June",
+       "Tropic of Cancer (23°30′ N)",
+       "Longest",
+       "Summer"
+      ],
+      [
+       "23rd September",
+       "Equator",
+       "12 hours",
+       "Autumn"
+      ],
+      [
+       "22nd December",
+       "Tropic of Capricorn (23°30′ S)",
+       "Shortest",
+       "Winter"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "Everything is **opposite** in the southern hemisphere. So Australia has summer in December.",
+      "Summer in the northern hemisphere is roughly from **March to September**.",
+      "To the north of the Tropic of Cancer and to the south of the Tropic of Capricorn, the rays are **never perpendicular**.",
+      "At the North Pole the sun is seen for **six months**, from 22nd March to 23rd September.",
+      "On the **equator**, day and night are of 12 hours each all through the year. So no seasons are felt there."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Why do seasons occur?",
+   "goal": "Not because of distance, but because of the tilted axis",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Why do seasons occur?",
+     "items": [
+      "Reason: the **revolution** of the earth **+ its tilted axis**.",
+      "If the axis were not tilted, every place would have had the **same** climate all through the year."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Perihelion and aphelion",
+     "head": [
+      "Point",
+      "Perihelion",
+      "Aphelion"
+     ],
+     "rows": [
+      [
+       "When",
+       "First week of January",
+       "First week of July"
+      ],
+      [
+       "Distance",
+       "147 million km",
+       "152 million km"
+      ],
+      [
+       "Speed of the earth",
+       "More",
+       "Less"
+      ],
+      [
+       "Northern hemisphere",
+       "Winter",
+       "Summer"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "It is winter in the north even when the earth is closest to the sun. This proves that seasons **do not occur because of distance**.",
+      "**India** has four seasons: summer, rainy season, retreating monsoon, winter. **Europe:** summer, autumn, winter, spring."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Seasons and living things",
+   "goal": "Birds that migrate",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Seasons and living things",
+     "items": [
+      "The **Arctic tern** goes from the North Pole to the South Pole and back. It travels about **70,000 km** a year. It experiences two summers in a year.",
+      "**Siberian cranes** travel 8 to 10 thousand km in winter to come to India.",
+      "**Penguins** live in the south; **polar bears and reindeer** in the north."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Motions of the moon",
+   "goal": "Why do we see only one side?",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Motions of the moon",
+     "items": [
+      "The moon takes the **same time for rotation and revolution**. So from the earth we see only **one side** of it.",
+      "The orbit of the moon is **elliptical**. So its distance changes."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Perigee and apogee",
+     "head": [
+      "Position",
+      "Distance",
+      "Sign"
+     ],
+     "rows": [
+      [
+       "Perigee",
+       "About 3,56,000 km",
+       "Closest"
+      ],
+      [
+       "Apogee",
+       "About 4,07,000 km",
+       "Farthest"
+      ]
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Phases of the moon",
+   "goal": "Angles 0°, 90°, 180°",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 250\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"424\" y1=\"40\" x2=\"399.0\" y2=\"40.0\" stroke=\"#e67e22\" stroke-width=\"1.5\"/><polygon points=\"392,40 400.1,36.1 400.1,43.9\" fill=\"#e67e22\"/><line x1=\"424\" y1=\"80\" x2=\"399.0\" y2=\"80.0\" stroke=\"#e67e22\" stroke-width=\"1.5\"/><polygon points=\"392,80 400.1,76.1 400.1,83.9\" fill=\"#e67e22\"/><line x1=\"424\" y1=\"120\" x2=\"399.0\" y2=\"120.0\" stroke=\"#e67e22\" stroke-width=\"1.5\"/><polygon points=\"392,120 400.1,116.1 400.1,123.9\" fill=\"#e67e22\"/><line x1=\"424\" y1=\"160\" x2=\"399.0\" y2=\"160.0\" stroke=\"#e67e22\" stroke-width=\"1.5\"/><polygon points=\"392,160 400.1,156.1 400.1,163.9\" fill=\"#e67e22\"/><line x1=\"424\" y1=\"200\" x2=\"399.0\" y2=\"200.0\" stroke=\"#e67e22\" stroke-width=\"1.5\"/><polygon points=\"392,200 400.1,196.1 400.1,203.9\" fill=\"#e67e22\"/><text x=\"424\" y=\"226\" text-anchor=\"end\" fill=\"#a04000\" font-size=\"12\">Sunrays</text><circle cx=\"200\" cy=\"122\" r=\"84\" fill=\"none\" stroke=\"#7f8c8d\" stroke-width=\"2\"/><circle cx=\"200\" cy=\"122\" r=\"22\" fill=\"#aed6f1\" stroke=\"#2c3e50\" stroke-width=\"2\"/><text x=\"200\" y=\"127\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Earth</text><circle cx=\"284\" cy=\"122\" r=\"13\" fill=\"#fff\" stroke=\"#2c3e50\" stroke-width=\"2\"/><path d=\"M284 109 A13 13 0 0 0 284 135 z\" fill=\"#34495e\"/><circle cx=\"200\" cy=\"38\" r=\"13\" fill=\"#fff\" stroke=\"#2c3e50\" stroke-width=\"2\"/><path d=\"M200 25 A13 13 0 0 0 200 51 z\" fill=\"#34495e\"/><circle cx=\"116\" cy=\"122\" r=\"13\" fill=\"#fff\" stroke=\"#2c3e50\" stroke-width=\"2\"/><path d=\"M116 109 A13 13 0 0 0 116 135 z\" fill=\"#34495e\"/><circle cx=\"200\" cy=\"206\" r=\"13\" fill=\"#fff\" stroke=\"#2c3e50\" stroke-width=\"2\"/><path d=\"M200 193 A13 13 0 0 0 200 219 z\" fill=\"#34495e\"/><text x=\"302\" y=\"118\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">New moon</text><text x=\"302\" y=\"134\" fill=\"#222\" font-size=\"12\">0°</text><text x=\"98\" y=\"118\" text-anchor=\"end\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Full moon</text><text x=\"98\" y=\"134\" text-anchor=\"end\" fill=\"#222\" font-size=\"12\">180°</text><text x=\"222\" y=\"24\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">First quarter: 90°</text><text x=\"222\" y=\"236\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Third quarter: 90°</text></svg>",
+       "say": "On the new moon day the moon is between the sun and the earth. On the full moon day it is on the opposite side of the earth. On the quarter days there is an angle of ninety degrees."
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Day and angle",
+     "head": [
+      "Day",
+      "Angle",
+      "The moon we see"
+     ],
+     "rows": [
+      [
+       "New moon (Amavasya)",
+       "0°",
+       "Not seen"
+      ],
+      [
+       "First and third quarter (Ashtami)",
+       "90°",
+       "Half"
+      ],
+      [
+       "Full moon (Pournima)",
+       "180°",
+       "Full"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "**Waxing moon (Shukla paksha):** from new moon to full moon, the moon grows. **Waning moon (Krishna paksha):** the moon becomes smaller."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Solar and lunar eclipse",
+   "goal": "Order and day",
+   "min": 7,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 270\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><text x=\"6\" y=\"18\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Solar eclipse (new moon): sun – moon – earth</text><circle cx=\"50\" cy=\"76\" r=\"36\" fill=\"#f9d71c\" stroke=\"#d4a017\" stroke-width=\"2\"/><text x=\"50\" y=\"81\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Sun</text><polygon points=\"250,66 352,75 352,77 250,86\" fill=\"#2c3e50\" stroke=\"none\" stroke-width=\"1.5\"/><polygon points=\"250,66 352,48 352,104 250,86\" fill=\"rgba(52,73,94,0.22)\" stroke=\"none\" stroke-width=\"1.5\"/><circle cx=\"250\" cy=\"76\" r=\"10\" fill=\"#bdc3c7\" stroke=\"#2c3e50\" stroke-width=\"2\"/><text x=\"250\" y=\"110\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Moon</text><circle cx=\"380\" cy=\"76\" r=\"28\" fill=\"#aed6f1\" stroke=\"#2c3e50\" stroke-width=\"2\"/><text x=\"382\" y=\"80\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Earth</text>\n<text x=\"6\" y=\"150\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Lunar eclipse (full moon): sun – earth – moon</text><circle cx=\"50\" cy=\"208\" r=\"36\" fill=\"#f9d71c\" stroke=\"#d4a017\" stroke-width=\"2\"/><text x=\"50\" y=\"213\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Sun</text><polygon points=\"250,180 420,196 420,220 250,236\" fill=\"#5d6d7e\" stroke=\"none\" stroke-width=\"1.5\"/><circle cx=\"250\" cy=\"208\" r=\"28\" fill=\"#aed6f1\" stroke=\"#2c3e50\" stroke-width=\"2\"/><text x=\"250\" y=\"212\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Earth</text><circle cx=\"380\" cy=\"208\" r=\"10\" fill=\"#a04000\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"380\" y=\"250\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Moon in shadow</text></svg>",
+       "say": "In a solar eclipse the moon is in the middle and its shadow falls on the earth. In a lunar eclipse the earth is in the middle and the moon enters its shadow."
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Comparison",
+     "head": [
+      "Point",
+      "Solar eclipse",
+      "Lunar eclipse"
+     ],
+     "rows": [
+      [
+       "Day",
+       "New moon",
+       "Full moon"
+      ],
+      [
+       "Order",
+       "Sun, moon, earth",
+       "Sun, earth, moon"
+      ],
+      [
+       "Types",
+       "Total, partial, annular",
+       "Total, partial"
+      ],
+      [
+       "Longest time",
+       "7 minutes 20 seconds (440 seconds)",
+       "107 minutes"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "**Why is there no eclipse every month?** The orbit of the moon makes an **angle of about 5°** with the orbit of the earth. The three do not always come in one plane.",
+      "**Annular eclipse:** the moon is in **apogee**. Its dark shadow does not reach the earth, and the edge of the sun looks like a ring.",
+      "From the dark shadow we see a **total** eclipse, and from the light shadow a **partial** one.",
+      "Never look at a solar eclipse with the naked eye. Use special goggles."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Occultation and transit",
+   "goal": "Two events like eclipses",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Occultation and transit",
+     "items": [
+      "**Occultation:** a star or a planet hides behind the moon. A total solar eclipse is also an occultation.",
+      "**Transit:** when **Mercury or Venus** moves across the disc of the sun, we see a black dot. Only these two planets do so, because they are **inner planets**."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Why do tides occur?",
+   "goal": "The moon has more effect",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Why do tides occur?",
+     "items": [
+      "Causes: the **gravitational pull** of the moon and the sun, and the **centrifugal force** of the earth.",
+      "The sun is bigger, but the **moon is closer**. So the moon has more effect.",
+      "If there is high tide on a meridian, there is high tide on the **opposite (180°)** meridian too. On the two meridians at right angles there is low tide.",
+      "The time between two high tides is **12 hours 25 minutes**. High tide and low tide come about twice a day each.",
+      "**Why 25 minutes more?** In 12 hours the moon moves ahead by about 6°15′. The earth takes 4 minutes for 1°. 6.25 × 4 = 25."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Spring tide and neap tide",
+   "goal": "Straight line or right angle",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 270\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><text x=\"6\" y=\"18\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Spring tide: new moon, full moon</text><circle cx=\"34\" cy=\"72\" r=\"26\" fill=\"#f9d71c\" stroke=\"#d4a017\" stroke-width=\"2\"/><text x=\"34\" y=\"76\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Sun</text><circle cx=\"140\" cy=\"72\" r=\"11\" fill=\"#bdc3c7\" stroke=\"#2c3e50\" stroke-width=\"2\"/><text x=\"140\" y=\"100\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Moon</text><ellipse cx=\"270\" cy=\"72\" rx=\"66\" ry=\"30\" fill=\"#5dade2\" stroke=\"#1e6bd6\" stroke-width=\"1.5\"/><circle cx=\"270\" cy=\"72\" r=\"26\" fill=\"#d5f5e3\" stroke=\"#2c3e50\" stroke-width=\"2\"/><text x=\"270\" y=\"77\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Earth</text><text x=\"346\" y=\"68\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Very high tide</text><text x=\"346\" y=\"84\" fill=\"#222\" font-size=\"12\">In one line</text>\n<line x1=\"0\" y1=\"122\" x2=\"430\" y2=\"122\" stroke=\"#bbb\" stroke-width=\"2\"/><text x=\"6\" y=\"144\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Neap tide: quarter days</text><circle cx=\"34\" cy=\"212\" r=\"26\" fill=\"#f9d71c\" stroke=\"#d4a017\" stroke-width=\"2\"/><text x=\"34\" y=\"216\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Sun</text><circle cx=\"270\" cy=\"146\" r=\"11\" fill=\"#bdc3c7\" stroke=\"#2c3e50\" stroke-width=\"2\"/><text x=\"288\" y=\"150\" fill=\"#222\" font-size=\"12\">Moon</text><ellipse cx=\"270\" cy=\"212\" rx=\"36\" ry=\"42\" fill=\"#5dade2\" stroke=\"#1e6bd6\" stroke-width=\"1.5\"/><circle cx=\"270\" cy=\"212\" r=\"26\" fill=\"#d5f5e3\" stroke=\"#2c3e50\" stroke-width=\"2\"/><text x=\"270\" y=\"217\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Earth</text><text x=\"346\" y=\"208\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Smaller tide</text><text x=\"346\" y=\"224\" fill=\"#222\" font-size=\"12\">At right angles</text><line x1=\"70\" y1=\"212\" x2=\"213.0\" y2=\"212.0\" stroke=\"#e67e22\" stroke-width=\"1.5\"/><polygon points=\"220,212 211.9,215.9 211.9,208.1\" fill=\"#e67e22\"/></svg>",
+       "say": "On new moon and full moon days the sun, the moon and the earth come in one line and the spring tide is very high. On quarter days they are at right angles and the neap tide is lower."
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Comparison",
+     "head": [
+      "Point",
+      "Spring tide",
+      "Neap tide"
+     ],
+     "rows": [
+      [
+       "Day",
+       "New moon, full moon",
+       "Both quarter days (Ashtami)"
+      ],
+      [
+       "Forces",
+       "In the same direction",
+       "At right angles"
+      ],
+      [
+       "High tide",
+       "Much higher than average",
+       "Lower than average"
+      ],
+      [
+       "Low tide",
+       "Water recedes more",
+       "Water recedes less"
+      ],
+      [
+       "In a month",
+       "Twice",
+       "Twice"
+      ]
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Time and range of tides",
+   "goal": "Three-fourths of the tithi",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Time and range of tides",
+     "items": [
+      "**Time of full high tide = tithi × 3/4**. E.g. Chaturthi (4th day): 4 × 3/4 = **3 o'clock**, in the afternoon and early morning.",
+      "Full low tide comes about **6 hours** later. There is a small difference from place to place."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Tidal range",
+     "head": [
+      "Place",
+      "Range"
+     ],
+     "rows": [
+      [
+       "Open sea",
+       "30 cm"
+      ],
+      [
+       "Coast of Peninsular India",
+       "100 to 150 cm"
+      ],
+      [
+       "Gulf of Khambhat: highest in India",
+       "1100 cm"
+      ],
+      [
+       "Bay of Fundy: highest in the world",
+       "1600 cm"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "**Benefits:** fish come into the creeks, ships can be brought into ports, sediments do not collect, we get salt and electricity, and mangroves grow.",
+      "**Harm:** swimmers may meet with accidents if they do not know the timings."
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Waves and tsunami",
+   "goal": "Energy moves ahead, not water",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 160\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><path d=\"M0 90 Q50 10 100 90 T200 90 T300 90 T400 90 T430 60 V160 H0z\" fill=\"#aed6f1\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"50\" y=\"40\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Crest</text><text x=\"250\" y=\"40\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Crest</text><text x=\"150\" y=\"148\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Trough</text><text x=\"350\" y=\"148\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Trough</text><line x1=\"54\" y1=\"20\" x2=\"239.0\" y2=\"20.0\" stroke=\"#c0392b\" stroke-width=\"2\"/><polygon points=\"246,20 237.9,23.9 237.9,16.1\" fill=\"#c0392b\"/><line x1=\"246\" y1=\"20\" x2=\"61.0\" y2=\"20.0\" stroke=\"#c0392b\" stroke-width=\"2\"/><polygon points=\"54,20 62.1,16.1 62.1,23.9\" fill=\"#c0392b\"/><text x=\"150\" y=\"14\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">Wave length</text><line x1=\"150\" y1=\"50\" x2=\"260\" y2=\"50\" stroke=\"#555\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"150\" y1=\"54\" x2=\"150.0\" y2=\"119.0\" stroke=\"#1e8449\" stroke-width=\"2\"/><polygon points=\"150,126 146.1,117.9 153.9,117.9\" fill=\"#1e8449\"/><line x1=\"150\" y1=\"126\" x2=\"150.0\" y2=\"61.0\" stroke=\"#1e8449\" stroke-width=\"2\"/><polygon points=\"150,54 153.9,62.1 146.1,62.1\" fill=\"#1e8449\"/><text x=\"158\" y=\"78\" font-weight=\"bold\" fill=\"#1e8449\" font-size=\"12\">Height</text></svg>",
+       "say": "The raised part of a wave is the crest and the low part is the trough. The distance between two crests is the wave length. The vertical distance between a crest and a trough is the height."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Waves and tsunami",
+     "items": [
+      "The main cause of waves is **wind**. Their length, height and velocity depend on the velocity of the wind.",
+      "The water in a wave moves **up and down** at the same place. It is the **energy** that moves ahead.",
+      "A **tsunami** is caused by an earthquake or a volcano. In **2004** an earthquake near Sumatra hit the east coast of India and Sri Lanka.",
+      "In sheltered bays sand collects and a **beach** is formed."
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Formulae",
+   "goal": "all formulae in one table",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulae",
+     "head": [
+      "What",
+      "Formula",
+      "Signs / unit"
+     ],
+     "rows": [
+      [
+       "Time of full high tide",
+       "Tithi × 3 ÷ 4",
+       "o'clock"
+      ],
+      [
+       "Next high tide",
+       "Earlier time + 12 hours 25 minutes",
+       "Time"
+      ],
+      [
+       "Next low tide",
+       "Time of high tide + about 6 hours 12 minutes",
+       "Time"
+      ],
+      [
+       "Opposite meridian",
+       "180° − given meridian, opposite direction",
+       "Degrees"
+      ],
+      [
+       "Duration of night",
+       "24 − duration of day",
+       "Hours"
+      ]
+     ]
+    }
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Date → On that day",
+   "goal": "4 rows, from the book",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Date → On that day",
+     "head": [
+      "Date",
+      "On that day",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "21st June",
+       "Sunrays are perpendicular on the Tropic of Cancer; longest day in the northern hemisphere",
+       "Summer solstice"
+      ],
+      [
+       "22nd December",
+       "Sunrays are perpendicular on the Tropic of Capricorn; longest day in the southern hemisphere",
+       "Winter solstice"
+      ],
+      [
+       "21st March",
+       "Spring equinox: rays perpendicular on the equator, daytime = nighttime",
+       "Equinox day"
+      ],
+      [
+       "23rd September",
+       "Autumnal equinox: rays perpendicular on the equator, daytime = nighttime",
+       "Equinox day"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "Four dates = four positions: 21st March spring equinox and 23rd September autumnal equinox (perpendicular on the equator, day = night); 21st June perpendicular on the Tropic of Cancer (longest day in the north); 22nd December perpendicular on the Tropic of Capricorn (longest day in the south)."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Four dates = four positions: 21st March spring equinox and 23rd September autumnal equinox (perpendicular on"
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Term → Meaning",
+   "goal": "8 rows, from the book",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Term → Meaning",
+     "head": [
+      "Term",
+      "Meaning",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Equinox",
+       "The condition when sunrays fall perpendicular on the equator",
+       "21st March, 23rd September"
+      ],
+      [
+       "Dakshinayan",
+       "The shift of the position of sunrise towards the south from 21st June to 22nd December",
+       "The opposite period is Uttarayan"
+      ],
+      [
+       "Perigee position",
+       "The position when the moon is the closest to the earth (about 3,56,000 km)",
+       "When it is the farthest, it is apogee"
+      ],
+      [
+       "Solar eclipse",
+       "When the sun, the moon and the earth come in one straight line in this order on a new moon day",
+       "Total eclipse: at the most 7 minutes 20 seconds"
+      ],
+      [
+       "Lunar eclipse",
+       "When the sun, the earth and the moon come in one straight line in this order on a full moon day",
+       "Total eclipse: at the most 107 minutes"
+      ],
+      [
+       "Spring tide",
+       "The tide on new moon and full moon days, much higher than the average high tide",
+       "The pulls of the sun and the moon are in the same direction"
+      ],
+      [
+       "Neap tide",
+       "The tide on quarter days (Ashtami), lower than the average high tide",
+       "The pulls of the sun and the moon are at right angles"
+      ],
+      [
+       "Tidal range",
+       "The difference between the water levels of high tide and low tide",
+       "It changes every day"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "Trick for the tide: tithi × 3/4 = time of full high tide; low tide comes about 6 hours later; 12 hours 25 minutes between two high tides. New moon and full moon = spring tide, Ashtami = neap tide."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Trick for the tide: tithi × 3/4 = time of full high tide; low tide comes"
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "Correct and wrong statements",
+   "goal": "One changed word makes a statement wrong",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Statements",
+     "head": [
+      "Correct ✓",
+      "Wrong ✗ (the trap)"
+     ],
+     "rows": [
+      [
+       "Seasons occur on the earth because of its tilted axis.",
+       "Seasons would have changed in the same way even if the earth's axis were not tilted."
+      ],
+      [
+       "We see only one side of the moon because it takes the same time for rotation and revolution.",
+       "We see only one side of the moon because it does not rotate around itself."
+      ],
+      [
+       "A lunar eclipse occurs on a full moon day, but not on every full moon day.",
+       "A lunar eclipse occurs on every full moon day."
+      ],
+      [
+       "The time difference between two high tides is about 12 hours 25 minutes.",
+       "The time difference between two high tides is exactly 24 hours."
+      ],
+      [
+       "When there is high tide on a meridian, there is high tide on the opposite side (180° away) at the same time.",
+       "When there is high tide at a place, there is low tide on the opposite side at the same time."
+      ],
+      [
+       "Electricity can be generated from tides.",
+       "Tides are of no use to man."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "In every statement look closely at who, what and when."
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "Correct order",
+   "goal": "What comes first, what comes next",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Order",
+     "items": [
+      "**Positions in the northern hemisphere through the year (from March):** Spring equinox → Summer solstice (longest day) → Autumnal equinox → Winter solstice (shortest day)"
+     ]
+    }
+   ],
+   "say": [
+    "Positions in the northern hemisphere through the year (from March): Spring equinox, Summer solstice (longest day),"
+   ],
+   "n": 20
+  },
+  {
+   "t": "step",
+   "title": "Assertion and reason",
+   "goal": "Is the reason right, and is it the real reason?",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Examples",
+     "head": [
+      "Assertion (A)",
+      "Reason (R)",
+      "Verdict"
+     ],
+     "rows": [
+      [
+       "A solar eclipse occurs only on a new moon day.",
+       "On a new moon day the moon is between the sun and the earth.",
+       "Both correct, R explains A. The shadow of the moon falls on the earth"
+      ],
+      [
+       "Spring tides come on new moon and full moon days.",
+       "On those days the tide-producing forces of the sun and the moon act in the same direction.",
+       "Both correct, R explains A. The gravitational pull increases"
+      ],
+      [
+       "Neap tides come on quarter days (Ashtami).",
+       "On that day the pulls of the sun and the moon are at right angles to each other.",
+       "Both correct, R explains A. They do not support each other"
+      ],
+      [
+       "On 21st June the northern hemisphere has its longest day.",
+       "On that day the sunrays fall perpendicular on the Tropic of Capricorn.",
+       "A correct, R wrong. They are perpendicular on the Tropic of Cancer"
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "First see whether the assertion is right, then the reason, and last whether that reason explains it."
+   ],
+   "n": 21
+  },
+  {
+   "t": "step",
+   "title": "Types of questions and how to solve them",
+   "goal": "Know the type, then use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Type",
+      "How to know it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Date",
+       "21st June, 23rd September",
+       "June Cancer, December Capricorn, the others equator"
+      ],
+      [
+       "Perigee or apogee",
+       "Distance of the moon",
+       "Perigee = near, apogee = far"
+      ],
+      [
+       "Order in an eclipse",
+       "Who is in the middle?",
+       "Moon in a solar eclipse, earth in a lunar eclipse"
+      ],
+      [
+       "Time of high tide",
+       "The tithi is given",
+       "Take three-fourths"
+      ],
+      [
+       "Next high tide",
+       "One time is given",
+       "Add 12 hours 25 minutes"
+      ],
+      [
+       "Season",
+       "Country and month",
+       "Opposite in the southern hemisphere"
+      ]
+     ]
+    }
+   ],
+   "n": 22
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "Follow every step",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "At what time is the full high tide on Ashtami (8th day)?",
+       "8 × 3/4 → **6 o'clock**, morning and evening. Low tide at about 12 o'clock."
+      ],
+      [
+       "When are the full high tide and low tide on Dwadashi (12th day)?",
+       "12 × 3/4 = 9 → **high tide at 9 o'clock**, low tide at about **3 o'clock**."
+      ],
+      [
+       "High tide is at 7:00 am. When are the next low tide and high tide?",
+       "Low tide: 7:00 + 6 h 12 min = **about 1:12 pm**. High tide: 7:00 + 12 h 25 min = **7:25 pm**."
+      ],
+      [
+       "There is high tide at Mumbai (73° E). Where else is there high tide at the same time?",
+       "180 − 73 = 107, opposite direction → **107° W**."
+      ],
+      [
+       "There is high tide at 0° and 180°. Where is the low tide?",
+       "At right angles → **90° E and 90° W**."
+      ],
+      [
+       "What is the difference between the distances of perigee and apogee?",
+       "4,07,000 − 3,56,000 → **51,000 km**."
+      ],
+      [
+       "On 21st June the day at a place is 13 hours 20 minutes long. How long is the night?",
+       "24:00 − 13:20 → **10 hours 40 minutes**."
+      ],
+      [
+       "How much longer can a total lunar eclipse last than a total solar eclipse?",
+       "107 min − 7 min 20 s → **99 minutes 40 seconds**."
+      ],
+      [
+       "Why is cricket played in December in Australia?",
+       "On 22nd December the southern hemisphere has its longest day → **it is summer there**."
+      ],
+      [
+       "What is the difference between the distances of perihelion and aphelion?",
+       "152 − 147 → **5 million km (50 lakh km)**."
+      ],
+      [
+       "The crest is 2 m above sea level and the trough is 2 m below it. What is the height of the wave?",
+       "Crest to trough: 2 + 2 → **4 m**."
+      ]
+     ]
+    }
+   ],
+   "n": 23
+  },
+  {
+   "t": "step",
+   "title": "Try it yourself",
+   "goal": "Cover the answer and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "16 questions, answer in brackets",
+     "items": [
+      "Longest day in the northern hemisphere? [21st June]",
+      "What is on 23rd September? [Autumnal equinox]",
+      "When is Dakshinayan? [21st June to 22nd December]",
+      "Position when the moon is closest to the earth? [Perigee]",
+      "Position when the moon is farthest? [Apogee]",
+      "When is summer in the northern hemisphere? [March to September]",
+      "On which day is a solar eclipse? [New moon day]",
+      "Longest time of a total lunar eclipse? [107 minutes]",
+      "When is the neap tide? [On quarter days (Ashtami)]",
+      "Time between two high tides? [12 hours 25 minutes]",
+      "Highest tidal range in the world? [Bay of Fundy]",
+      "Highest in India? [Gulf of Khambhat]",
+      "Main cause of waves? [Wind]",
+      "When is the earth closest to the sun? [In January]",
+      "Planets that move across the sun? [Mercury, Venus]",
+      "Angle of the orbit of the moon? [About 5°]"
+     ]
+    }
+   ],
+   "n": 24
+  },
+  {
+   "t": "step",
+   "title": "Revision: the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is ready",
+     "items": [
+      "Seasons = revolution + tilted axis. Distance is not the reason.",
+      "21st June Cancer, 22nd December Capricorn, 21st March and 23rd September equator.",
+      "Perigee = near, apogee = far.",
+      "Solar eclipse: new moon, moon in the middle. Lunar eclipse: full moon, earth in the middle.",
+      "Spring tide = straight line. Neap tide = right angle.",
+      "Time of high tide = tithi × 3/4. The next one is after 12 hours 25 minutes.",
+      "In a wave energy moves ahead, not water."
+     ]
+    }
+   ],
+   "n": 25
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "New and full",
+       "Solar eclipse = new moon. Lunar eclipse = full moon (the moon is full)."
+      ],
+      [
+       "Apogee = away",
+       "Remember apogee and the annular eclipse together."
+      ],
+      [
+       "Three-fourths",
+       "Take one-fourth of the tithi and multiply by 3: 8 → 2 × 3 = 6."
+      ],
+      [
+       "South = opposite",
+       "The season in the southern hemisphere is opposite to that in the north."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 26
+  },
+  {
+   "t": "trap",
+   "title": "Common mistakes",
+   "items": [
+    "At perihelion (January) it is winter in the northern hemisphere, not summer.",
+    "Only the sun has an annular eclipse; the moon does not.",
+    "There is no eclipse on every new moon or full moon day; but there is a spring tide.",
+    "The water does not go down as much as usual at the low tide of a neap tide; its level stays higher.",
+    "Seasons occur because of the tilted axis and revolution of the earth, not because of its distance from the sun.",
+    "In a neap tide the high tide is low, and the water level at low tide stays higher than usual; the spring tide is much higher than the average high tide."
+   ]
+  }
+ ]
+}

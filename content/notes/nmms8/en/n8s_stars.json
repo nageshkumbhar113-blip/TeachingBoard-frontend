@@ -1,0 +1,1086 @@
+{
+ "id": "n8s_stars",
+ "lesson": "ताऱ्यांची जीवनयात्रा",
+ "full": 1,
+ "title": "Life Cycle of Stars",
+ "sub": "Galaxy, Milky Way, properties of the Sun, light year, birth, stability and evolution of stars, three end stages",
+ "read_min": 40,
+ "paper_q": "About 1.8 questions",
+ "src": "Balbharati Std 7-8 (own words); past NMMS papers 2020-2026",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 1,
+     "topic": "Initial mass (compared with the Sun) → End stage",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_s_stars_what",
+      "n8f_s_stars_who",
+      "n8f_s_stars_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Term → Meaning",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_s_stars_what",
+      "n8f_s_stars_who",
+      "n8f_s_stars_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "About the Sun / light → Value",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_s_stars_what",
+      "n8f_s_stars_who",
+      "n8f_s_stars_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Correct / wrong statement",
+     "form": "Statements",
+     "keys": [
+      "n8f_s_stars_ok",
+      "n8f_s_stars_bad",
+      "n8f_s_stars_two",
+      "n8f_s_stars_all"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Correct order",
+     "form": "Put in order",
+     "keys": [
+      "n8f_s_stars_order"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Mixed questions of this topic",
+     "form": "Extra practice",
+     "keys": [
+      "tc_sc_eco_who",
+      "tc_sc_eco_what",
+      "tc_sc_eco_match",
+      "tc_sc_eco_stmt",
+      "tc_sc_eco_split"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "How the paper asks it",
+   "goal": "5 past questions, 2020-21, 2022-23, 2023-24, 2024-25, 2025-26",
+   "min": 2,
+   "blocks": [],
+   "say": [
+    "Past NMMS papers have asked 5 questions on this lesson. All of them are given at the end with solutions."
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Life Cycle of Stars",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Universe, galaxies and the Milky Way"
+      },
+      {
+       "h": "Telescopes: on the ground and in space"
+      },
+      {
+       "h": "Properties of the Sun and other stars"
+      },
+      {
+       "h": "Light year"
+      },
+      {
+       "h": "From an interstellar cloud to a star"
+      },
+      {
+       "h": "Stability of a star: gravitation and pressure"
+      },
+      {
+       "h": "Evolution of a star and its fuels"
+      },
+      {
+       "h": "White dwarf, neutron star, black hole"
+      }
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Definitions",
+     "items": [
+      "**Galaxy:** a collection of billions of stars, their planetary systems and interstellar clouds.",
+      "**Interstellar cloud:** huge clouds of gas and dust in the empty spaces between stars.",
+      "**Light year:** the distance travelled by light in one year.",
+      "**Solar mass (M sun):** the mass of the Sun. It is the unit for the mass of stars.",
+      "**Evolution of a star:** change in its properties with time, taking it through different stages.",
+      "**White dwarf:** a very dense, white end stage of a star, pressed to the size of the Earth.",
+      "**Neutron star:** a star about 10 km in size, made completely of neutrons.",
+      "**Black hole:** a stage with such huge gravitation that not even light can come out."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Galaxies and the Milky Way",
+   "goal": "Where are we in the universe?",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 190\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><ellipse cx=\"200\" cy=\"90\" rx=\"170\" ry=\"14\" fill=\"#d6eaf8\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><ellipse cx=\"200\" cy=\"90\" rx=\"42\" ry=\"30\" fill=\"#f9e79f\" stroke=\"#b7950b\" stroke-width=\"2\"/><circle cx=\"292\" cy=\"90\" r=\"5\" fill=\"#e74c3c\" stroke=\"#c0392b\" stroke-width=\"2\"/><line x1=\"292\" y1=\"82\" x2=\"320\" y2=\"40\" stroke=\"#888\" stroke-width=\"1\"/><text x=\"300\" y=\"34\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">Our solar system</text><line x1=\"200\" y1=\"25\" x2=\"200\" y2=\"155\" stroke=\"#888\" stroke-width=\"1\" stroke-dasharray=\"5 4\"/><text x=\"200\" y=\"18\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">Axis of rotation</text><text x=\"110\" y=\"40\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Bulge in the centre</text><line x1=\"130\" y1=\"46\" x2=\"172\" y2=\"70\" stroke=\"#888\" stroke-width=\"1\"/>\n<line x1=\"180\" y1=\"128\" x2=\"39.0\" y2=\"128.0\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><polygon points=\"32,128 40.1,124.1 40.1,131.9\" fill=\"#1e6bd6\"/><line x1=\"220\" y1=\"128\" x2=\"361.0\" y2=\"128.0\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><polygon points=\"368,128 359.9,131.9 359.9,124.1\" fill=\"#1e6bd6\"/><text x=\"200\" y=\"146\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">Diameter about 10¹⁸ km</text><text x=\"200\" y=\"176\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Milky Way from the side: like a disc</text></svg>",
+       "say": "Our Milky Way is like a disc with a bulge in the centre. Our solar system is on one side, far from the centre."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Galaxies and the Milky Way",
+     "items": [
+      "The universe is made up of innumerable galaxies.",
+      "Three types of galaxies: **spiral, elliptical, irregular**.",
+      "Our galaxy is the **Milky Way (Mandakini)**. It is a **spiral** galaxy."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Numbers of the Milky Way",
+     "head": [
+      "Information",
+      "Number"
+     ],
+     "rows": [
+      [
+       "Stars",
+       "About 10¹¹"
+      ],
+      [
+       "Diameter",
+       "About 10¹⁸ km"
+      ],
+      [
+       "Solar system from the centre",
+       "About 2.7 × 10¹⁷ km"
+      ],
+      [
+       "Time for one rotation",
+       "2 × 10⁸ years"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "**Telescopes:** some are on the ground and some are on man-made satellites. Telescopes above the atmosphere are not disturbed by the air. So they are more effective. Example: the **Hubble telescope**."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "The Sun: an ordinary star",
+   "goal": "Numbers of the Sun",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "The Sun: an ordinary star",
+     "items": [
+      "Stars are **gigantic spheres of hot gas**.",
+      "At night we can see about **4000** stars with the naked eye.",
+      "The Sun looks big because it is near. But there are billions of smaller and bigger stars."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Properties of the Sun",
+     "head": [
+      "Property",
+      "Value"
+     ],
+     "rows": [
+      [
+       "Mass",
+       "2 × 10³⁰ kg"
+      ],
+      [
+       "Radius",
+       "6,95,700 km"
+      ],
+      [
+       "Surface temperature",
+       "5800 K"
+      ],
+      [
+       "Temperature at the centre",
+       "1.5 × 10⁷ K"
+      ],
+      [
+       "Age",
+       "4.5 billion years"
+      ],
+      [
+       "Constituents (by mass)",
+       "Hydrogen 72 %, helium 26 %, others 2 %"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "The mass of the Sun is about **3.3 lakh times** that of the Earth. Its radius is about **100 times**.",
+      "Other stars have masses from **1/10 to 100 times** that of the Sun. Their radii are from **1/10 to 1000 times**.",
+      "The properties of the Sun have not changed for 4.5 billion years. They will slowly change after 4.5 billion years more."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Light year",
+   "goal": "A unit of distance, not of time",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Light year",
+     "items": [
+      "Speed of light: **3,00,000 km/s**.",
+      "1 light year = **9.5 × 10¹² km**.",
+      "The size of interstellar clouds is a few light years.",
+      "We see a distant star **as it was in the past**. Its light started long ago."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Time light takes to reach the Earth",
+     "head": [
+      "From",
+      "Time"
+     ],
+     "rows": [
+      [
+       "Moon",
+       "About 1 second"
+      ],
+      [
+       "Sun",
+       "About 8 minutes"
+      ],
+      [
+       "Alpha Centauri (nearest star after the Sun)",
+       "4.2 years"
+      ],
+      [
+       "The star of the supernova of 1054",
+       "6500 years"
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Birth of stars",
+   "goal": "Cloud to star, five steps",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><path d=\"M18 66 q-6 -20 14 -22 q8 -20 28 -10 q24 -6 26 14 q16 10 0 24 q-10 18 -30 8 q-24 10 -38 -14z\" fill=\"#d5d8dc\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"54\" y=\"122\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">1 Cloud</text><text x=\"54\" y=\"140\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">disturbance</text><line x1=\"96\" y1=\"58\" x2=\"107.0\" y2=\"58.0\" stroke=\"#222\" stroke-width=\"2\"/><polygon points=\"114,58 105.9,61.9 105.9,54.1\" fill=\"#222\"/><circle cx=\"161\" cy=\"58\" r=\"30\" fill=\"#d7bde2\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"161\" y=\"122\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">2 Contracts</text><text x=\"161\" y=\"140\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">denser</text><line x1=\"203\" y1=\"58\" x2=\"214.0\" y2=\"58.0\" stroke=\"#222\" stroke-width=\"2\"/><polygon points=\"221,58 212.9,61.9 212.9,54.1\" fill=\"#222\"/><circle cx=\"268\" cy=\"58\" r=\"22\" fill=\"#f5b041\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"268\" y=\"122\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">3 Hot sphere</text><text x=\"268\" y=\"140\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">hotter</text><line x1=\"310\" y1=\"58\" x2=\"321.0\" y2=\"58.0\" stroke=\"#222\" stroke-width=\"2\"/><polygon points=\"328,58 319.9,61.9 319.9,54.1\" fill=\"#222\"/><circle cx=\"375\" cy=\"58\" r=\"26\" fill=\"#f4d03f\" stroke=\"#888\" stroke-width=\"2\"/><line x1=\"405.0\" y1=\"58.0\" x2=\"413.0\" y2=\"58.0\" stroke=\"#e67e22\" stroke-width=\"3\"/><line x1=\"399.3\" y1=\"75.6\" x2=\"405.7\" y2=\"80.3\" stroke=\"#e67e22\" stroke-width=\"3\"/><line x1=\"384.3\" y1=\"86.5\" x2=\"386.7\" y2=\"94.1\" stroke=\"#e67e22\" stroke-width=\"3\"/><line x1=\"365.7\" y1=\"86.5\" x2=\"363.3\" y2=\"94.1\" stroke=\"#e67e22\" stroke-width=\"3\"/><line x1=\"350.7\" y1=\"75.6\" x2=\"344.3\" y2=\"80.3\" stroke=\"#e67e22\" stroke-width=\"3\"/><line x1=\"345.0\" y1=\"58.0\" x2=\"337.0\" y2=\"58.0\" stroke=\"#e67e22\" stroke-width=\"3\"/><line x1=\"350.7\" y1=\"40.4\" x2=\"344.3\" y2=\"35.7\" stroke=\"#e67e22\" stroke-width=\"3\"/><line x1=\"365.7\" y1=\"29.5\" x2=\"363.3\" y2=\"21.9\" stroke=\"#e67e22\" stroke-width=\"3\"/><line x1=\"384.3\" y1=\"29.5\" x2=\"386.7\" y2=\"21.9\" stroke=\"#e67e22\" stroke-width=\"3\"/><line x1=\"399.3\" y1=\"40.4\" x2=\"405.7\" y2=\"35.7\" stroke=\"#e67e22\" stroke-width=\"3\"/><text x=\"375\" y=\"122\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">4 Star</text><text x=\"375\" y=\"140\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">fusion starts</text></svg>",
+       "say": "A disturbance makes the cloud contract. Its density and temperature increase. A sphere of hot gas forms. When fusion starts at the centre, a star is born."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Birth of stars",
+     "items": [
+      "**1** Due to a disturbance an interstellar cloud starts contracting.",
+      "**2** Its density and temperature increase.",
+      "**3** A sphere of hot gas is formed.",
+      "**4** Energy is generated at the centre by the **fusion** of nuclei.",
+      "**5** The sphere becomes **self-luminous**. A star is born.",
+      "When a gas sphere contracts, its temperature increases. **Gravitational potential energy changes into heat**.",
+      "In the Sun, nuclei of **hydrogen** join to form **helium**. Hydrogen is the fuel of the Sun.",
+      "Thousands of stars can be born from one huge cloud."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Stability of stars",
+   "goal": "One pulls in, one pushes out",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 210\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><circle cx=\"130\" cy=\"105\" r=\"62\" fill=\"#f9e79f\" stroke=\"#b7950b\" stroke-width=\"2\"/><text x=\"130\" y=\"110\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"15\">Star</text><line x1=\"200.71067811865476\" y1=\"175.71067811865476\" x2=\"183.0\" y2=\"158.0\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><polygon points=\"178.08326112068522,153.08326112068522 186.6,156.0 181.0,161.6\" fill=\"#1e6bd6\"/><line x1=\"59.28932188134526\" y1=\"175.71067811865476\" x2=\"77.0\" y2=\"158.0\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><polygon points=\"81.91673887931478,153.08326112068522 79.0,161.6 73.4,156.0\" fill=\"#1e6bd6\"/><line x1=\"59.28932188134523\" y1=\"34.28932188134526\" x2=\"77.0\" y2=\"52.0\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><polygon points=\"81.91673887931475,56.91673887931477 73.4,54.0 79.0,48.4\" fill=\"#1e6bd6\"/><line x1=\"200.71067811865476\" y1=\"34.28932188134523\" x2=\"183.0\" y2=\"52.0\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><polygon points=\"178.08326112068522,56.91673887931476 181.0,48.4 186.6,54.0\" fill=\"#1e6bd6\"/><line x1=\"160\" y1=\"105\" x2=\"215.0\" y2=\"105.0\" stroke=\"#c0392b\" stroke-width=\"3\"/><polygon points=\"222,105 213.9,108.9 213.9,101.1\" fill=\"#c0392b\"/><line x1=\"130\" y1=\"131\" x2=\"130.0\" y2=\"190.0\" stroke=\"#c0392b\" stroke-width=\"3\"/><polygon points=\"130,197 126.1,188.9 133.9,188.9\" fill=\"#c0392b\"/><line x1=\"100\" y1=\"105\" x2=\"45.0\" y2=\"105.0\" stroke=\"#c0392b\" stroke-width=\"3\"/><polygon points=\"38,105.00000000000001 46.1,101.1 46.1,108.9\" fill=\"#c0392b\"/><line x1=\"130\" y1=\"79\" x2=\"130.0\" y2=\"20.0\" stroke=\"#c0392b\" stroke-width=\"3\"/><polygon points=\"129.99999999999997,13 133.9,21.1 126.1,21.1\" fill=\"#c0392b\"/>\n<line x1=\"262\" y1=\"66\" x2=\"245.0\" y2=\"66.0\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><polygon points=\"238,66 246.1,62.1 246.1,69.9\" fill=\"#1e6bd6\"/><text x=\"270\" y=\"64\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"13\">Gravitational force:</text><text x=\"270\" y=\"82\" fill=\"#222\" font-size=\"12\">inwards, to the centre</text><line x1=\"238\" y1=\"122\" x2=\"255.0\" y2=\"122.0\" stroke=\"#c0392b\" stroke-width=\"3\"/><polygon points=\"262,122 253.9,125.9 253.9,118.1\" fill=\"#c0392b\"/><text x=\"270\" y=\"120\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">Pressure of hot gas:</text><text x=\"270\" y=\"138\" fill=\"#222\" font-size=\"12\">outwards</text><text x=\"270\" y=\"176\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"12\">Both equal = star is stable</text></svg>",
+       "say": "The gravitational force pulls the star towards its centre. The pressure of the hot gas pushes outwards. If both are equal, the star remains stable."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Stability of stars",
+     "items": [
+      "The fragrance of an incense stick spreads all over a room. Why does the hot gas in a star not spread? Because the **gravitational force** holds it.",
+      "**Gravitational force:** towards the centre. **Gas pressure:** outwards.",
+      "It is like a tug of war: if the forces are equal, the centre stays still.",
+      "If gravitation is more, the star **contracts**. If the pressure is more, it **expands**.",
+      "Gas pressure depends on **density and temperature**. If both increase, the pressure increases.",
+      "Without gas pressure the Sun would collapse to a point in **1 to 2 hours**."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Evolution of stars",
+   "goal": "Fuel ends, change begins",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Evolution of stars",
+     "items": [
+      "A star gives out energy all the time. So the **fuel at its centre** decreases. This is the reason for evolution.",
+      "Order: fuel ends → temperature falls → pressure falls → gravitation wins → the star contracts.",
+      "Contraction raises the temperature and **another fuel** starts burning. After hydrogen, **helium** undergoes fusion.",
+      "The number of fuels used depends on the **mass** of the star. Higher mass, more fuels.",
+      "The higher the mass, the **faster** the evolution.",
+      "When all fuels are finished, energy generation stops. Then the star goes to its **end stage**."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Three end stages",
+   "goal": "Know the end from the mass",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 330\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"140\" y=\"6\" width=\"150\" height=\"28\" fill=\"#d5d8dc\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"215\" y=\"25\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Interstellar cloud</text><line x1=\"175\" y1=\"34\" x2=\"106.6\" y2=\"59.6\" stroke=\"#222\" stroke-width=\"2\"/><polygon points=\"100,62 106.2,55.5 109.0,62.8\" fill=\"#222\"/><line x1=\"255\" y1=\"34\" x2=\"318.5\" y2=\"59.4\" stroke=\"#222\" stroke-width=\"2\"/><polygon points=\"325,62 316.0,62.6 318.9,55.4\" fill=\"#222\"/><rect x=\"20\" y=\"64\" width=\"150\" height=\"28\" fill=\"#f9e79f\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"95\" y=\"83\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Star: less than 8 times</text><rect x=\"255\" y=\"64\" width=\"160\" height=\"28\" fill=\"#aed6f1\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"335\" y=\"83\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Star: more than 8 times</text>\n<line x1=\"95\" y1=\"92\" x2=\"95.0\" y2=\"107.0\" stroke=\"#222\" stroke-width=\"2\"/><polygon points=\"95,114 91.1,105.9 98.9,105.9\" fill=\"#222\"/><line x1=\"335\" y1=\"92\" x2=\"335.0\" y2=\"107.0\" stroke=\"#222\" stroke-width=\"2\"/><polygon points=\"335,114 331.1,105.9 338.9,105.9\" fill=\"#222\"/><rect x=\"20\" y=\"116\" width=\"150\" height=\"28\" fill=\"#f5b7b1\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"95\" y=\"135\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Red giant</text><rect x=\"260\" y=\"116\" width=\"150\" height=\"28\" fill=\"#f5b7b1\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"335\" y=\"135\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Red giant</text><line x1=\"335\" y1=\"144\" x2=\"335.0\" y2=\"157.0\" stroke=\"#222\" stroke-width=\"2\"/><polygon points=\"335,164 331.1,155.9 338.9,155.9\" fill=\"#222\"/><rect x=\"260\" y=\"166\" width=\"150\" height=\"28\" fill=\"#ec7063\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"335\" y=\"185\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Supergiant</text>\n<line x1=\"95\" y1=\"144\" x2=\"95.0\" y2=\"207.0\" stroke=\"#222\" stroke-width=\"2\"/><polygon points=\"95,214 91.1,205.9 98.9,205.9\" fill=\"#222\"/><text x=\"103\" y=\"186\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">Explosion</text><rect x=\"35\" y=\"216\" width=\"120\" height=\"28\" fill=\"#fdfefe\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"95\" y=\"235\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">White dwarf</text><line x1=\"335\" y1=\"194\" x2=\"335.0\" y2=\"207.0\" stroke=\"#222\" stroke-width=\"2\"/><polygon points=\"335,214 331.1,205.9 338.9,205.9\" fill=\"#222\"/><rect x=\"260\" y=\"216\" width=\"150\" height=\"28\" fill=\"#f39c12\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"335\" y=\"235\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Supernova</text>\n<line x1=\"310\" y1=\"244\" x2=\"268.0\" y2=\"268.5\" stroke=\"#222\" stroke-width=\"2\"/><polygon points=\"262,272 267.0,264.5 271.0,271.3\" fill=\"#222\"/><line x1=\"365\" y1=\"244\" x2=\"380.9\" y2=\"266.3\" stroke=\"#222\" stroke-width=\"2\"/><polygon points=\"385,272 377.1,267.7 383.5,263.1\" fill=\"#222\"/><rect x=\"190\" y=\"274\" width=\"110\" height=\"28\" fill=\"#d7bde2\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"245\" y=\"293\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Neutron star</text><rect x=\"325\" y=\"274\" width=\"98\" height=\"28\" fill=\"#17202a\" stroke=\"#17202a\" stroke-width=\"2\"/><text x=\"374\" y=\"293\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#ffffff\" font-size=\"12\">Black hole</text><text x=\"245\" y=\"320\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">8 to 25 times</text><text x=\"374\" y=\"320\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">over 25 times</text><text x=\"95\" y=\"262\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"12\">End stage of the Sun</text></svg>",
+       "say": "A star with less than eight times the mass of the Sun becomes a white dwarf. From eight to twenty-five times it becomes a neutron star. Above twenty-five times it becomes a black hole."
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Comparison",
+     "head": [
+      "Point",
+      "White dwarf",
+      "Neutron star",
+      "Black hole"
+     ],
+     "rows": [
+      [
+       "Initial mass",
+       "< 8 M sun",
+       "8 to 25 M sun",
+       "> 25 M sun"
+      ],
+      [
+       "At the end",
+       "Explosion",
+       "Supernova explosion",
+       "Supernova explosion"
+      ],
+      [
+       "Size",
+       "Like the Earth",
+       "About 10 km",
+       "Keeps getting smaller"
+      ],
+      [
+       "What balances gravitation?",
+       "Pressure of electrons",
+       "Pressure of neutrons",
+       "Nothing"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "**Red giant:** the size increases **100 to 200 times**. It looks reddish as its temperature is lower.",
+      "**Supergiant:** the size increases up to **1000 times**. Only heavy stars reach this stage.",
+      "**White dwarf:** one spoonful weighs a few **tons**. Its size and mass stay the same, but its temperature keeps falling.",
+      "**Neutron star:** one spoonful weighs as much as all living beings on the Earth.",
+      "**Black hole:** no light comes out, and light falling on it is absorbed. So only a minute black hole can be made out."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Future of the Sun and the supernova of 1054",
+   "goal": "Two stories, exact numbers",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Future of the Sun and the supernova of 1054",
+     "items": [
+      "The Sun will take **4 to 5 billion years** more to become a red giant.",
+      "It will then swallow **Mercury and Venus**. The Earth may also be absorbed.",
+      "The Sun **will not become a supergiant**. Its end stage is a **white dwarf**.",
+      "About **7500 years ago** a star exploded as a supernova. It was **6500 light years** away.",
+      "Its light reached the Earth in **1054**. The **Chinese** saw it first.",
+      "It was seen even in the daytime for **two years**. Its gases are still spreading at more than 1000 km/s."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Terms for watching the sky (asked in papers)",
+   "goal": "Which point is above the head?",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Terms for watching the sky (asked in papers)",
+     "items": [
+      "**Zenith:** the point on the celestial sphere exactly above the head of a person standing on the ground.",
+      "**Nadir:** the point on the celestial sphere exactly below the feet.",
+      "These terms are from the Std 7 lesson \"In the World of Stars\"."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Formulae",
+   "goal": "all formulae in one table",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulae",
+     "head": [
+      "What",
+      "Formula",
+      "Signs / unit"
+     ],
+     "rows": [
+      [
+       "Distance",
+       "distance = speed × time",
+       "Speed of light 3,00,000 km/s"
+      ],
+      [
+       "Light year",
+       "1 light year = 9.5 × 10¹² km",
+       "Unit of distance"
+      ],
+      [
+       "Solar mass",
+       "1 M sun = 2 × 10³⁰ kg",
+       "Mass of the Sun"
+      ],
+      [
+       "Year of an explosion",
+       "year seen − travel time of light",
+       "Years = distance in light years"
+      ]
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Initial mass (compared with the Sun) → End stage",
+   "goal": "3 rows, from the book",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Initial mass (compared with the Sun) → End stage",
+     "head": [
+      "Initial mass (compared with the Sun)",
+      "End stage",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Less than 8 times the Sun",
+       "White dwarf",
+       "Red giant → explosion → size of the Earth; the pressure of electrons balances gravitation"
+      ],
+      [
+       "8 to 25 times the Sun",
+       "Neutron star",
+       "Supergiant → supernova explosion → size about 10 km; pressure of neutrons"
+      ],
+      [
+       "More than 25 times the Sun",
+       "Black hole",
+       "No pressure can balance gravitation; not even light comes out"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "Remember \"8 and 25\". Less than 8 (like the Sun) = white dwarf; 8 to 25 = neutron star; more than 25 = black hole. The heavier the star, the more extreme its end."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Remember \"8 and 25\". Less than 8 (like the Sun) = white dwarf; 8 to 25"
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Term → Meaning",
+   "goal": "8 rows, from the book",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Term → Meaning",
+     "head": [
+      "Term",
+      "Meaning",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Galaxy",
+       "A collection of billions of stars, their planetary systems and interstellar clouds",
+       "The universe is made up of innumerable such galaxies"
+      ],
+      [
+       "Milky Way (Mandakini)",
+       "Our spiral galaxy",
+       "Our solar system is in it"
+      ],
+      [
+       "Interstellar cloud",
+       "Huge clouds of gas and dust in the empty spaces between stars",
+       "Stars are born from these"
+      ],
+      [
+       "Light year",
+       "The distance travelled by light in one year",
+       "About 9.5 × 10¹² km"
+      ],
+      [
+       "Red giant star",
+       "A star swollen 100–200 times that looks reddish because it has cooled",
+       "Large size + low temperature"
+      ],
+      [
+       "Supergiant star",
+       "A heavy star whose size has increased up to about 1000 times",
+       "Stars with a mass more than 8 times"
+      ],
+      [
+       "Supernova explosion",
+       "The last, very powerful explosion of a heavy star",
+       "It can be seen even in the daytime"
+      ],
+      [
+       "M sun (solar mass)",
+       "The unit for measuring the mass of stars — the mass of the Sun",
+       "Other stars are measured in comparison with the Sun"
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Galaxy: A collection of billions of stars, their planetary systems and interstellar clouds."
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "About the Sun / light → Value",
+   "goal": "11 rows, from the book",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "About the Sun / light → Value",
+     "head": [
+      "About the Sun / light",
+      "Value",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Hydrogen in the Sun (by mass)",
+       "72%",
+       "The main fuel of the Sun"
+      ],
+      [
+       "Helium in the Sun (by mass)",
+       "26%",
+       "The remaining 2% is other elements"
+      ],
+      [
+       "Surface temperature of the Sun",
+       "5800 K",
+       "Very low compared with the centre"
+      ],
+      [
+       "Temperature at the centre of the Sun",
+       "1.5 × 10⁷ K",
+       "Fusion of hydrogen nuclei takes place here"
+      ],
+      [
+       "Age of the Sun",
+       "4.5 billion years",
+       "Its properties have not changed in this time"
+      ],
+      [
+       "Time taken by light to come from the Moon to the Earth",
+       "About 1 second",
+       "The Moon is the nearest"
+      ],
+      [
+       "Time taken by light to come from the Sun to the Earth",
+       "About 8 minutes",
+       "The Sun is much farther than the Moon"
+      ],
+      [
+       "Time taken by light to come from Alpha Centauri",
+       "About 4.2 years",
+       "The star nearest to the Sun"
+      ],
+      [
+       "Speed of light",
+       "3,00,000 km/s",
+       "So one light year ≈ 9.5 × 10¹² km"
+      ],
+      [
+       "Stars seen with the naked eye at night",
+       "About 4000",
+       "The Sun is an ordinary star among them"
+      ],
+      [
+       "Stars in our galaxy",
+       "About 10¹¹",
+       "One hundred billion"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "Remember the numbers of the Sun in pairs: 72% hydrogen + 26% helium; surface 5800 K, centre 1.5 crore K; age 4.5 billion years, no change for 4.5 billion years more."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Remember the numbers of the Sun in pairs: 72% hydrogen + 26% helium; surface 5800 K,"
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Correct and wrong statements",
+   "goal": "One changed word makes a statement wrong",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Statements",
+     "head": [
+      "Correct ✓",
+      "Wrong ✗ (the trap)"
+     ],
+     "rows": [
+      [
+       "Stars are gigantic spheres of hot gas.",
+       "Stars are gigantic spheres of cold rock."
+      ],
+      [
+       "The light year is a unit of distance.",
+       "The light year is a unit of time."
+      ],
+      [
+       "The end stage of a star depends on its initial mass.",
+       "The end stage of a star depends on its colour."
+      ],
+      [
+       "The end stage of the Sun will be a white dwarf.",
+       "The end stage of the Sun will be a black hole."
+      ],
+      [
+       "Not even light can come out of a black hole.",
+       "Only light can come out of a black hole."
+      ],
+      [
+       "Gravitational force acts towards the centre of a star, while gas pressure acts outwards.",
+       "Gravitational force and gas pressure both act towards the centre."
+      ],
+      [
+       "The higher the mass of a star, the faster is its evolution.",
+       "The higher the mass of a star, the slower is its evolution."
+      ],
+      [
+       "When a gas sphere contracts, its temperature increases.",
+       "When a gas sphere contracts, its temperature decreases."
+      ],
+      [
+       "The mass of the Sun is about 3.3 lakh times that of the Earth.",
+       "The mass of the Sun is about 100 times that of the Earth."
+      ],
+      [
+       "The supernova explosion seen in 1054 was first seen by the Chinese.",
+       "The supernova explosion seen in 1054 was first seen by Galileo."
+      ],
+      [
+       "On becoming a red giant, the Sun will swallow Mercury and Venus.",
+       "On becoming a red giant, the Sun will contract and become small."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "In every statement look closely at who, what and when."
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Correct order",
+   "goal": "What comes first, what comes next",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Order",
+     "items": [
+      "**Birth of a star:** A disturbance in an interstellar cloud → The cloud starts contracting → A sphere of hot gas forms → Fusion of nuclei starts at the centre → The sphere becomes self-luminous: a star",
+      "**Life of a star like the Sun:** Interstellar cloud → Star like the Sun → Red giant star → Explosion throws out the outer envelope → White dwarf",
+      "**Life of a heavy star (8–25 solar masses):** Interstellar cloud → Star → Red giant star → Supergiant star → Supernova → Neutron star",
+      "**Time light takes to reach the Earth, less to more:** Moon (about 1 second) → Sun (about 8 minutes) → Alpha Centauri (about 4.2 years) → Supernova of 1054 (about 6500 years)"
+     ]
+    }
+   ],
+   "say": [
+    "Birth of a star: A disturbance in an interstellar cloud, The cloud starts contracting, A sphere"
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "Assertion and reason",
+   "goal": "Is the reason right, and is it the real reason?",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Examples",
+     "head": [
+      "Assertion (A)",
+      "Reason (R)",
+      "Verdict"
+     ],
+     "rows": [
+      [
+       "The hot gas in stars does not spread out into space.",
+       "The gravitational force between the gas particles keeps them together.",
+       "Both correct, R explains A. Gravitation pulls in, pressure pushes out — balance"
+      ],
+      [
+       "We cannot see a black hole.",
+       "Light does not come out of it, and light falling on it is not reflected.",
+       "Both correct, R explains A. So it is called a \"black\" hole"
+      ],
+      [
+       "Telescopes on satellites observe more effectively than telescopes on the ground.",
+       "They are above the Earth's atmosphere.",
+       "Both correct, R explains A. The air does not come in the way"
+      ],
+      [
+       "A red giant star looks reddish.",
+       "Its temperature has increased a lot.",
+       "A correct, R wrong. On the contrary, it looks reddish because its temperature has decreased"
+      ],
+      [
+       "The density of a white dwarf is very high.",
+       "The huge mass of the star is pressed into the size of the Earth.",
+       "Both correct, R explains A. One spoonful of its material weighs a few tons"
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "First see whether the assertion is right, then the reason, and last whether that reason explains it."
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "Types of questions and how to solve them",
+   "goal": "Know the type, then use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Type",
+      "How to know it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "End stage",
+       "Mass in times of the Sun",
+       "Two limits: 8 and 25"
+      ],
+      [
+       "Order of formation",
+       "Sentences A, B, C, D",
+       "Cloud → contraction → hot sphere → fusion → star"
+      ],
+      [
+       "Numbers of the Sun",
+       "%, K, years",
+       "The table"
+      ],
+      [
+       "Time of light",
+       "Moon, Sun, star",
+       "1 second, 8 minutes, 4.2 years"
+      ],
+      [
+       "Change of energy",
+       "A gas sphere contracts",
+       "Gravitational potential → heat"
+      ],
+      [
+       "Term",
+       "Point above the head",
+       "Zenith"
+      ]
+     ]
+    }
+   ],
+   "n": 20
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "Follow every step",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "The mass of a star is 6 M sun. What is its end?",
+       "6 < 8 → **white dwarf**."
+      ],
+      [
+       "Give the end stages of stars of 20 M sun and 30 M sun.",
+       "20 is between 8 and 25 → **neutron star**. 30 > 25 → **black hole**."
+      ],
+      [
+       "Light comes from the Sun in 8 minutes. How many km away is the Sun?",
+       "8 minutes = 480 seconds. 480 × 3,00,000 → **14.4 crore km** (about 15 crore)."
+      ],
+      [
+       "A star is 5 light years away. How many km is that?",
+       "5 × 9.5 × 10¹² → **4.75 × 10¹³ km**."
+      ],
+      [
+       "The explosion of a star 100 light years away was seen in 2020. When did it really happen?",
+       "Light took 100 years. 2020 − 100 → **1920**."
+      ],
+      [
+       "The fuel at the centre of a star is finished. What falls first?",
+       "Energy generation stops → **temperature**. Then the pressure falls and the star contracts."
+      ],
+      [
+       "Put in order: (A) the sphere becomes self-luminous (B) energy by fusion of nuclei (C) the cloud contracts (D) sphere of hot gas",
+       "Cloud → sphere → fusion → light → **C, D, B, A**."
+      ],
+      [
+       "In the mass of the Sun, by how many percent is hydrogen more than helium?",
+       "72 − 26 → **46 %**."
+      ],
+      [
+       "\"The light year is a unit of time.\" Right or wrong?",
+       "It is the **distance** light travels in one year → **wrong**."
+      ],
+      [
+       "Will the Sun pass through the supergiant stage?",
+       "That stage is for stars heavier than 8 M sun. The Sun is 1 M sun → **no**."
+      ]
+     ]
+    }
+   ],
+   "n": 21
+  },
+  {
+   "t": "step",
+   "title": "Try it yourself",
+   "goal": "Cover the answer and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "14 questions, answer in brackets",
+     "items": [
+      "What is the name of our galaxy? [Milky Way, Mandakini]",
+      "How many stars are there in our galaxy? [About 10¹¹]",
+      "Which unit measures huge distances? [Light year]",
+      "Speed of light? [3,00,000 km/s]",
+      "From what are stars born? [Interstellar clouds]",
+      "Age of the Sun? [4.5 billion years]",
+      "Surface temperature of the Sun? [5800 K]",
+      "Fuel of the Sun? [Hydrogen]",
+      "Direction of the gravitational force? [Towards the centre]",
+      "How big is a white dwarf? [Like the Earth]",
+      "Size of a neutron star? [About 10 km]",
+      "Who first saw the supernova of 1054? [The Chinese]",
+      "Which planets will the Sun swallow as a red giant? [Mercury and Venus]",
+      "Point of the sky above the head? [Zenith]"
+     ]
+    }
+   ],
+   "n": 22
+  },
+  {
+   "t": "step",
+   "title": "Revision: the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is ready",
+     "items": [
+      "Milky Way: spiral, 10¹¹ stars.",
+      "Sun: H 72 %, He 26 %, 5800 K, 1.5 × 10⁷ K, 4.5 billion years.",
+      "Moon 1 second, Sun 8 minutes, Alpha Centauri 4.2 years.",
+      "Cloud → contraction → hot sphere → fusion → star.",
+      "Gravitation inwards, pressure outwards.",
+      "< 8 white dwarf, 8–25 neutron star, > 25 black hole.",
+      "Sun: red giant → white dwarf."
+     ]
+    }
+   ],
+   "n": 23
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "8 and 25",
+       "Only two limits: below 8 dwarf, above 25 black hole, between them neutron star."
+      ],
+      [
+       "Percentages",
+       "72 + 26 + 2 = 100."
+      ],
+      [
+       "Colour and temperature",
+       "Reddish = cooler star."
+      ],
+      [
+       "Explosion or supernova?",
+       "Light star = explosion. Heavy star = supernova explosion."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 24
+  },
+  {
+   "t": "trap",
+   "title": "Common mistakes",
+   "items": [
+    "The light year is a unit of distance, not of time.",
+    "The end of the Sun is a white dwarf, not a neutron star or a black hole.",
+    "The surface temperature is 5800 K, but the centre is at 1.5 × 10⁷ K. Do not mix them.",
+    "The supernova exploded 7500 years ago, but it was seen in 1054.",
+    "The pressure of electrons holds a white dwarf, and that of neutrons holds a neutron star. No pressure can hold a black hole.",
+    "The Sun will not become a supergiant. It will become a red giant and in the end a white dwarf."
+   ]
+  }
+ ]
+}

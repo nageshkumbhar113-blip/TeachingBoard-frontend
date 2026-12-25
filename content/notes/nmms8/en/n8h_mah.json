@@ -1,0 +1,811 @@
+{
+ "id": "n8h_mah",
+ "lesson": "महाराष्ट्र राज्याची निर्मिती",
+ "full": 1,
+ "title": "Formation of the State of Maharashtra",
+ "sub": "Samyukta Maharashtra Movement, Dar Commission, JVP Committee, Fazal Ali Commission, Nagpur Pact, the Samiti and 1 May 1960",
+ "read_min": 45,
+ "paper_q": "About 1 questions",
+ "src": "Balbharati Std 7-8 (own words); past NMMS papers 2020-2026",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 2,
+     "topic": "Person → Role",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_h_mah_what",
+      "n8f_h_mah_who",
+      "n8f_h_mah_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Event → Time",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_h_mah_what",
+      "n8f_h_mah_who",
+      "n8f_h_mah_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Correct / wrong statement",
+     "form": "Statements",
+     "keys": [
+      "n8f_h_mah_ok",
+      "n8f_h_mah_bad",
+      "n8f_h_mah_two",
+      "n8f_h_mah_all"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Correct order",
+     "form": "Put in order",
+     "keys": [
+      "n8f_h_mah_order"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Mixed questions of this topic",
+     "form": "Extra practice",
+     "keys": [
+      "tc_hi_mah_who",
+      "tc_hi_mah_what",
+      "tc_hi_mah_match",
+      "tc_hi_mah_stmt",
+      "tc_hi_mah_order",
+      "tc_hi_mah_ok",
+      "tc_hi_mah_bad",
+      "tc_hi_mah_tf",
+      "tc_hi_mah_two",
+      "tc_hi_mod_who",
+      "tc_hi_mod_what",
+      "tc_hi_mod_match",
+      "tc_hi_mod_stmt",
+      "tc_hi_mod_order",
+      "tc_hi_mod_ok",
+      "tc_hi_mod_bad",
+      "tc_hi_mod_tf",
+      "tc_hi_mod_two"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "How the paper asks it",
+   "goal": "6 past questions, 2020-21, 2021-22, 2022-23, 2023-24, 2025-26",
+   "min": 2,
+   "blocks": [],
+   "say": [
+    "Past NMMS papers have asked 6 questions on this lesson. All of them are given at the end with solutions."
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Formation of the State of Maharashtra",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Background: Kelkar, Tilak, Belgaon"
+      },
+      {
+       "h": "Maharashtra Ekikaran Parishad"
+      },
+      {
+       "h": "Dar Commission and JVP Committee"
+      },
+      {
+       "h": "States Reorganisation Commission and Nagpur Pact"
+      },
+      {
+       "h": "The actual conflict and the part of women"
+      },
+      {
+       "h": "Samyukta Maharashtra Samiti and 106 martyrs"
+      },
+      {
+       "h": "1 May 1960: State of Maharashtra"
+      }
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Definitions",
+     "items": [
+      "**Linguistic states:** one state for the people who speak one language.",
+      "**Samyukta Maharashtra:** one state of all Marathi speaking people, with Mumbai, Vidarbha and Marathwada.",
+      "**Bilingual state:** one state of the people of two languages. Here Marathi and Gujarati.",
+      "**Commission:** a group that studies a problem and gives a report.",
+      "**Token strike:** a short strike to draw attention to a demand.",
+      "**Equitable funds:** money divided fairly among all regions.",
+      "**Lokshahir:** a poet who writes songs and powadas on the problems of the people."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Background",
+   "goal": "One state for Marathi people",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 374\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><text x=\"215\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">From the demand to the state</text><line x1=\"128\" y1=\"46\" x2=\"128\" y2=\"350\" stroke=\"#999\" stroke-width=\"3\"/><circle cx=\"128\" cy=\"46\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"128\" cy=\"78\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"128\" cy=\"110\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"128\" cy=\"142\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"128\" cy=\"190\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"128\" cy=\"222\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"128\" cy=\"270\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"128\" cy=\"318\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"128\" cy=\"350\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><rect x=\"8\" y=\"34\" width=\"100\" height=\"24\" rx=\"7\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"58\" y=\"50\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1911</text><text x=\"146\" y=\"50\" fill=\"#222\" font-size=\"13\">Thought of Kelkar</text><rect x=\"8\" y=\"66\" width=\"100\" height=\"24\" rx=\"7\" fill=\"#fdebd0\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"58\" y=\"82\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1915</text><text x=\"146\" y=\"82\" fill=\"#222\" font-size=\"13\">Tilak demands linguistic states</text><rect x=\"8\" y=\"98\" width=\"100\" height=\"24\" rx=\"7\" fill=\"#d5f5e3\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"58\" y=\"114\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">12 May 1946</text><text x=\"146\" y=\"114\" fill=\"#222\" font-size=\"13\">Belgaon Sahitya Sammelan</text><rect x=\"8\" y=\"130\" width=\"100\" height=\"24\" rx=\"7\" fill=\"#f4ecf7\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"58\" y=\"146\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1948</text><text x=\"146\" y=\"146\" fill=\"#222\" font-size=\"13\">17 June: Dar Commission</text><text x=\"146\" y=\"162\" fill=\"#222\" font-size=\"13\">29 December: JVP Committee</text><rect x=\"8\" y=\"178\" width=\"100\" height=\"24\" rx=\"7\" fill=\"#fadbd8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"58\" y=\"194\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1953</text><text x=\"146\" y=\"194\" fill=\"#222\" font-size=\"13\">Nagpur Pact; States Commission</text><rect x=\"8\" y=\"210\" width=\"100\" height=\"24\" rx=\"7\" fill=\"#fcf3cf\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"58\" y=\"226\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1955</text><text x=\"146\" y=\"226\" fill=\"#222\" font-size=\"13\">10 October: report</text><text x=\"146\" y=\"242\" fill=\"#222\" font-size=\"13\">21 November: one-day token strike</text><rect x=\"8\" y=\"258\" width=\"100\" height=\"24\" rx=\"7\" fill=\"#d1f2eb\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"58\" y=\"274\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1956</text><text x=\"146\" y=\"274\" fill=\"#222\" font-size=\"13\">6 Feb: Samyukta Maharashtra Samiti</text><text x=\"146\" y=\"290\" fill=\"#222\" font-size=\"13\">1 Nov: bilingual Mumbai State</text><rect x=\"8\" y=\"306\" width=\"100\" height=\"24\" rx=\"7\" fill=\"#eaecee\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"58\" y=\"322\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1957</text><text x=\"146\" y=\"322\" fill=\"#222\" font-size=\"13\">Elections; Pratapgad march</text><rect x=\"8\" y=\"338\" width=\"100\" height=\"24\" rx=\"7\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"58\" y=\"354\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1 May 1960</text><text x=\"146\" y=\"354\" fill=\"#222\" font-size=\"13\">State of Maharashtra</text></svg>",
+       "say": "This line shows the journey from 1911 up to 1 May 1960."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Background",
+     "items": [
+      "The Partition of Bengal was cancelled in 1911. Then **N. C. Kelkar** wrote that all Marathi speaking people should be under one dominion.",
+      "**1915:** Lokmanya Tilak demanded linguistic states.",
+      "At that time the question of independence was more important. So this demand was kept aside.",
+      "**12 May 1946, Belgaon:** resolution of Samyukta Maharashtra in the Sahitya Sammelan. The movement began."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Maharashtra Ekikaran Parishad",
+   "goal": "28 July, Mumbai",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Maharashtra Ekikaran Parishad",
+     "items": [
+      "President: **Shankarrao Deo**.",
+      "Resolution: all Marathi speaking regions should be in **one state**.",
+      "It should include Mumbai, the Marathi part of the Central Provinces, Marathwada and **Gomantak**."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Dar Commission and JVP Committee",
+   "goal": "A study, but no decision",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 158\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><text x=\"215\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Three committees: do not mix them up</text><rect x=\"6\" y=\"32\" width=\"134\" height=\"28\" rx=\"7\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"73\" y=\"50\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Dar Commission</text><rect x=\"6\" y=\"62\" width=\"134\" height=\"88\" rx=\"7\" fill=\"#fff\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"73\" y=\"80\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">1948</text><text x=\"73\" y=\"98\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">S. K. Dar</text><text x=\"73\" y=\"116\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Issue not</text><text x=\"73\" y=\"134\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">solved</text><rect x=\"148\" y=\"32\" width=\"134\" height=\"28\" rx=\"7\" fill=\"#fdebd0\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"50\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">JVP</text><rect x=\"148\" y=\"62\" width=\"134\" height=\"88\" rx=\"7\" fill=\"#fff\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"80\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">1948</text><text x=\"215\" y=\"98\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Nehru, Patel,</text><text x=\"215\" y=\"116\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Sitaramayya</text><text x=\"215\" y=\"134\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">\"Not the time\"</text><rect x=\"290\" y=\"32\" width=\"134\" height=\"28\" rx=\"7\" fill=\"#d5f5e3\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"357\" y=\"50\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">States Comm.</text><rect x=\"290\" y=\"62\" width=\"134\" height=\"88\" rx=\"7\" fill=\"#fff\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"357\" y=\"80\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">1953</text><text x=\"357\" y=\"98\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Fazal Ali</text><text x=\"357\" y=\"116\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Bilingual</text><text x=\"357\" y=\"134\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Mumbai State</text></svg>",
+       "say": "The Dar Commission and the JVP Committee are of 1948. The Fazal Ali Commission is of 1953."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Dar Commission and JVP Committee",
+     "items": [
+      "**17 June 1948:** **Dr. Rajendra Prasad**, President of the Constituent Assembly, set up the Dar Commission. Chairman: Justice **S. K. Dar**. Report: 10 December 1948.",
+      "**29 December 1948:** a committee of three from the Congress. J = Jawaharlal, V = Vallabhbhai, P = Pattabhi Sitaramayya.",
+      "It said: linguistic states are **accepted in principle**, but **this is not the proper time**.",
+      "There was a severe response all over Maharashtra. **Senapati Bapat** took out morning rallies.",
+      "**Acharya Atre** put forth the resolution of Samyukta Maharashtra with Mumbai in the Municipal Corporation. It was passed by **50 votes against 35**."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "States Reorganisation Commission",
+   "goal": "The Fazal Ali Commission",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "States Reorganisation Commission",
+     "items": [
+      "**29 December 1953:** set up. Chairman: Justice **S. Fazal Ali**.",
+      "**10 October 1955:** report presented.",
+      "It recommended a **bilingual state** of Mumbai. The Marathi people were unhappy."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Nagpur Pact, 1953",
+   "goal": "Assurance to Vidarbha and Marathwada",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 200\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><text x=\"215\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Assurances in the Nagpur Pact, 1953</text><rect x=\"105\" y=\"32\" width=\"220\" height=\"30\" rx=\"7\" fill=\"#f9e79f\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"51\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">For Vidarbha and Marathwada</text><line x1=\"215\" y1=\"62\" x2=\"215\" y2=\"74\" stroke=\"#666\" stroke-width=\"2\"/><rect x=\"6\" y=\"88\" width=\"205\" height=\"46\" rx=\"7\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"108.5\" y=\"107\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Fair share of</text><text x=\"108.5\" y=\"123\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">development funds</text><line x1=\"215\" y1=\"74\" x2=\"108.5\" y2=\"74\" stroke=\"#666\" stroke-width=\"2\"/><line x1=\"108.5\" y1=\"74\" x2=\"108.5\" y2=\"80.0\" stroke=\"#666\" stroke-width=\"2\"/><polygon points=\"108.5,87 104.6,78.9 112.4,78.9\" fill=\"#666\"/><rect x=\"219\" y=\"88\" width=\"205\" height=\"46\" rx=\"7\" fill=\"#fdebd0\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"321.5\" y=\"107\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Ample funds for</text><text x=\"321.5\" y=\"123\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">technical education</text><line x1=\"215\" y1=\"74\" x2=\"321.5\" y2=\"74\" stroke=\"#666\" stroke-width=\"2\"/><line x1=\"321.5\" y1=\"74\" x2=\"321.5\" y2=\"80.0\" stroke=\"#666\" stroke-width=\"2\"/><polygon points=\"321.5,87 317.6,78.9 325.4,78.9\" fill=\"#666\"/><rect x=\"6\" y=\"143\" width=\"205\" height=\"46\" rx=\"7\" fill=\"#d5f5e3\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"108.5\" y=\"162\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Jobs by</text><text x=\"108.5\" y=\"178\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">population</text><rect x=\"219\" y=\"143\" width=\"205\" height=\"46\" rx=\"7\" fill=\"#f4ecf7\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"321.5\" y=\"162\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">One session</text><text x=\"321.5\" y=\"178\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">at Nagpur</text></svg>",
+       "say": "The pact promised fair funds, money for technical education, jobs according to population and one session at Nagpur."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Nagpur Pact, 1953",
+     "items": [
+      "Purpose: one state of Western Maharashtra, Vidarbha and Marathwada.",
+      "The amendment of 1956 brought Article **371 (2)** into the Constitution.",
+      "Even today one session of the Assembly is held at **Nagpur** every year."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "The actual conflict, 1955",
+   "goal": "Struggle on the ground",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "The actual conflict, 1955",
+     "items": [
+      "In a meeting on Kamgar Maidan in Mumbai **Shankarrao Deo** said they would oppose the separation of Mumbai to the last breath.",
+      "**7 November 1955:** meeting of the workers. Chairman: **Dange**. Resolution by **S. M. Joshi**: Samyukta Maharashtra with Mumbai and Vidarbha.",
+      "**Senapati Bapat** led a march to the Assembly. Chief Minister: **Morarji Desai**. The police used lathis and tear gas.",
+      "That evening about **50 thousand** people met. A token strike was fixed for **21 November 1955**.",
+      "**Women:** Sumatibai Gore, Ismat Chughtai, Durga Bhagwat, Tara Reddy, Charusheela Gupte, Kamalatai More, Sultana Johari."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Samyukta Maharashtra Samiti",
+   "goal": "6 February 1956, Pune",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 161\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><text x=\"215\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Samyukta Maharashtra Samiti, 1956</text><rect x=\"105\" y=\"32\" width=\"220\" height=\"30\" rx=\"7\" fill=\"#f9e79f\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"51\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Office bearers</text><line x1=\"215\" y1=\"62\" x2=\"215\" y2=\"74\" stroke=\"#666\" stroke-width=\"2\"/><rect x=\"6\" y=\"88\" width=\"134\" height=\"62\" rx=\"7\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"73\" y=\"107\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">President</text><text x=\"73\" y=\"123\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Shripad Amrut</text><text x=\"73\" y=\"139\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Dange</text><line x1=\"215\" y1=\"74\" x2=\"73\" y2=\"74\" stroke=\"#666\" stroke-width=\"2\"/><line x1=\"73\" y1=\"74\" x2=\"73.0\" y2=\"80.0\" stroke=\"#666\" stroke-width=\"2\"/><polygon points=\"73,87 69.1,78.9 76.9,78.9\" fill=\"#666\"/><rect x=\"148\" y=\"88\" width=\"134\" height=\"62\" rx=\"7\" fill=\"#fdebd0\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"107\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Vice President</text><text x=\"215\" y=\"123\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Dr. T. R.</text><text x=\"215\" y=\"139\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Naravane</text><line x1=\"215\" y1=\"74\" x2=\"215\" y2=\"74\" stroke=\"#666\" stroke-width=\"2\"/><line x1=\"215\" y1=\"74\" x2=\"215.0\" y2=\"80.0\" stroke=\"#666\" stroke-width=\"2\"/><polygon points=\"215,87 211.1,78.9 218.9,78.9\" fill=\"#666\"/><rect x=\"290\" y=\"88\" width=\"134\" height=\"62\" rx=\"7\" fill=\"#d5f5e3\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"357\" y=\"107\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">General Secretary</text><text x=\"357\" y=\"123\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">S. M.</text><text x=\"357\" y=\"139\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Joshi</text><line x1=\"215\" y1=\"74\" x2=\"357\" y2=\"74\" stroke=\"#666\" stroke-width=\"2\"/><line x1=\"357\" y1=\"74\" x2=\"357.0\" y2=\"80.0\" stroke=\"#666\" stroke-width=\"2\"/><polygon points=\"357,87 353.1,78.9 360.9,78.9\" fill=\"#666\"/></svg>",
+       "say": "The President was Dange, the Vice President Naravane and the General Secretary S. M. Joshi."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Samyukta Maharashtra Samiti",
+     "items": [
+      "Meeting at: **Tilak Smarak Mandir**, Pune. Chairman of the meeting: **Keshavrao Jedhe**.",
+      "Role in setting it up: G. T. Madkholkar, **Acharya Atre**, Madhu Dandavate, **Prabodhankar Thackeray**, Y. K. Souni.",
+      "Contribution: Senapati Bapat, Krantisinh Nana Patil, Lalji Pendse, Ahilyabai Rangnekar.",
+      "**106 people** became martyrs in the firing. The Hutatma Smarak is near **Flora Fountain** in Mumbai."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "From the bilingual state to Pratapgad",
+   "goal": "The voters gave their verdict",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "From the bilingual state to Pratapgad",
+     "items": [
+      "**1 November 1956:** the bilingual Mumbai State came into existence.",
+      "**1957:** the Samiti got grand success in the elections to the Lok Sabha, Vidhan Sabha and Mumbai Corporation.",
+      "**30 November 1957:** Pandit Nehru unveiled the statue of Shivaji Maharaj on horseback at Pratapgad.",
+      "**Bhai Madhavrao Bagal** led a march at that time. There were protests at Pasarni Ghat and Poladpur.",
+      "Pandit Nehru came to know the feelings of the people."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Formation of the state",
+   "goal": "1 May 1960",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Formation of the state",
+     "items": [
+      "Congress President **Indira Gandhi** supported Samyukta Maharashtra.",
+      "The Centre agreed to two states, **Maharashtra and Gujarat**.",
+      "**April 1960:** Parliament passed the **Mumbai Reorganisation Act**.",
+      "**1 May 1960:** Pandit Nehru announced the state at Raj Bhavan. This day is also **Labour Day**.",
+      "First Chief Minister: **Yashwantrao Chavan**."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Newspapers and Shahirs",
+   "goal": "The pen and the song",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Newspapers and Shahirs",
+     "items": [
+      "Newspapers: Prabodhan, Kesari, Sakal, Navakal, Navyug, Prabhat.",
+      "**\"Maratha\"**, the newspaper of Acharya Atre, played an important role.",
+      "**Balasaheb Thackeray** drew caricatures under the pen name **\"Mavla\"**.",
+      "Shahirs: Lokshahir **Annabhau Sathe**, **Amar Sheikh**, **D. N. Gavankar**."
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Person → Role",
+   "goal": "9 rows, from the book",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Person → Role",
+     "head": [
+      "Person",
+      "Role",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "N. C. Kelkar",
+       "Wrote that the entire Marathi speaking population should be under one dominion",
+       "After 1911"
+      ],
+      [
+       "Lokmanya Tilak",
+       "Demanded linguistic states in 1915",
+       "The question of independence was more important"
+      ],
+      [
+       "Shankarrao Deo",
+       "President of the Maharashtra Ekikaran Parishad at Mumbai",
+       "\"We will oppose the separation of Mumbai to our last breath\""
+      ],
+      [
+       "Justice S. K. Dar",
+       "Chairman of the commission appointed in 1948 on linguistic provinces",
+       "1948"
+      ],
+      [
+       "Justice Fazal Ali",
+       "Chairman of the States Reorganisation Commission",
+       "Report on 10 October 1955"
+      ],
+      [
+       "Acharya P. K. Atre",
+       "Resolution of Samyukta Maharashtra with Mumbai in the Municipal Corporation; newspaper \"Maratha\"",
+       "Passed by 50 votes against 35"
+      ],
+      [
+       "Shripad Amrut Dange",
+       "President of the Samyukta Maharashtra Samiti",
+       "Leader of the workers"
+      ],
+      [
+       "Yashwantrao Chavan",
+       "First Chief Minister of Maharashtra",
+       "1 May 1960"
+      ],
+      [
+       "Annabhau Sathe",
+       "Lokshahir: awakened the people through his writing",
+       "Also Amar Sheikh and D. N. Gavankar"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "Samyukta Maharashtra Samiti (6 February 1956, Pune, meeting chaired by Keshavrao Jedhe): President Dange, Vice President Naravane, General Secretary S. M. Joshi. 106 martyrs: Hutatma Smarak near Flora Fountain. First Chief Minister: Yashwantrao Chavan."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Samyukta Maharashtra Samiti (6 February 1956, Pune, meeting chaired by Keshavrao Jedhe): President Dange, Vice President"
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Event → Time",
+   "goal": "7 rows, from the book",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Event → Time",
+     "head": [
+      "Event",
+      "Time",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Resolution of Samyukta Maharashtra at the Belgaon Sahitya Sammelan",
+       "12 May 1946",
+       "Beginning of the movement"
+      ],
+      [
+       "Dar Commission set up",
+       "17 June 1948",
+       "Dr. Rajendra Prasad"
+      ],
+      [
+       "Nagpur Pact",
+       "1953",
+       "Samyukta Maharashtra with Vidarbha and Marathwada"
+      ],
+      [
+       "Samyukta Maharashtra Samiti set up",
+       "6 February 1956",
+       "Tilak Smarak Mandir, Pune"
+      ],
+      [
+       "Bilingual Mumbai State came into existence",
+       "1 November 1956",
+       "Recommended by the Fazal Ali Commission"
+      ],
+      [
+       "Nehru unveils the statue of Shivaji Maharaj at Pratapgad; protest march",
+       "30 November 1957",
+       "Bhai Madhavrao Bagal"
+      ],
+      [
+       "Formation of the State of Maharashtra",
+       "1 May 1960",
+       "Announced on Labour Day"
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Resolution of Samyukta Maharashtra at the Belgaon Sahitya Sammelan: 12 May 1946."
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Correct and wrong statements",
+   "goal": "One changed word makes a statement wrong",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Statements",
+     "head": [
+      "Correct ✓",
+      "Wrong ✗ (the trap)"
+     ],
+     "rows": [
+      [
+       "106 people became martyrs in the Samyukta Maharashtra Movement.",
+       "16 people became martyrs in the Samyukta Maharashtra Movement."
+      ],
+      [
+       "By the Nagpur Pact one session of the Assembly is held at Nagpur every year.",
+       "By the Nagpur Pact the capital was moved to Nagpur."
+      ],
+      [
+       "Balasaheb Thackeray drew caricatures under the pen name \"Mavla\".",
+       "Balasaheb Thackeray ran the newspaper \"Maratha\"."
+      ],
+      [
+       "Parliament passed the Mumbai Reorganisation Act in April 1960.",
+       "The Mumbai Reorganisation Act was passed in 1956."
+      ],
+      [
+       "Congress President Indira Gandhi supported Samyukta Maharashtra.",
+       "Indira Gandhi opposed Samyukta Maharashtra."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "In every statement look closely at who, what and when."
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Correct order",
+   "goal": "What comes first, what comes next",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Order",
+     "items": [
+      "**Order of the formation of Maharashtra:** Resolution at the Belgaon Sahitya Sammelan → Dar Commission → States Reorganisation Commission → Samyukta Maharashtra Samiti → State of Maharashtra"
+     ]
+    }
+   ],
+   "say": [
+    "Order of the formation of Maharashtra: Resolution at the Belgaon Sahitya Sammelan, Dar Commission, States Reorganisation"
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Assertion and reason",
+   "goal": "Is the reason right, and is it the real reason?",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Examples",
+     "head": [
+      "Assertion (A)",
+      "Reason (R)",
+      "Verdict"
+     ],
+     "rows": [
+      [
+       "The Samyukta Maharashtra Samiti got grand success in the elections of 1957.",
+       "The voters were against the bilingual state.",
+       "Both correct, R explains A. The results made public opinion clear"
+      ],
+      [
+       "There was a severe response all over Maharashtra against the JVP Committee.",
+       "The Committee said that \"this is not the proper time\" for linguistic states.",
+       "Both correct, R explains A. Accepted in principle, but put off"
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "First see whether the assertion is right, then the reason, and last whether that reason explains it."
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "Types of questions and how to solve them",
+   "goal": "Know the type, then use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Type",
+      "How to know it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Committee and chairman",
+       "Dar, Fazal Ali, Dange",
+       "Join the years 1948, 1953, 1956"
+      ],
+      [
+       "Who put forth the resolution?",
+       "Corporation or workers' meeting",
+       "Atre; S. M. Joshi"
+      ],
+      [
+       "Whose statement?",
+       "Against the separation of Mumbai",
+       "Shankarrao Deo"
+      ],
+      [
+       "Order in time",
+       "1911 to 1960",
+       "Partition cancelled, Tilak, Belgaon, Dar, Commission, state"
+      ],
+      [
+       "The first",
+       "Chief Minister, President",
+       "Yashwantrao Chavan; Dange"
+      ]
+     ]
+    }
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "Follow every step",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "Who put forth the resolution of Samyukta Maharashtra with Mumbai in the Corporation?",
+       "Passed by 50 against 35 → **Acharya Atre**."
+      ],
+      [
+       "Who is the P in the JVP Committee?",
+       "J = Jawaharlal, V = Vallabhbhai, P → **Pattabhi Sitaramayya**."
+      ],
+      [
+       "By how many votes did the resolution win in the Corporation?",
+       "50 − 35 → **15 votes**."
+      ],
+      [
+       "What percent of the votes did the resolution get?",
+       "50 + 35 = 85. 50 ÷ 85 × 100 = 58.8 → **about 59 percent**."
+      ],
+      [
+       "Put in order: States Commission, Tilak's demand, Partition of Bengal cancelled, Belgaon.",
+       "1953, 1915, 1911, 1946 → **Partition cancelled, Tilak, Belgaon, Commission**."
+      ],
+      [
+       "How many years did it take from the Belgaon resolution to the state?",
+       "1960 − 1946 → **14 years**."
+      ],
+      [
+       "\"We will oppose the separation of Mumbai to our last breath.\" Who said it?",
+       "Meeting on Kamgar Maidan → **Shankarrao Deo**."
+      ],
+      [
+       "What did the elections of 1957 make clear?",
+       "The Samiti won. The voters were against the bilingual state → **people wanted Samyukta Maharashtra**."
+      ],
+      [
+       "Why were the Marathi people unhappy with the Fazal Ali Commission?",
+       "In place of a separate Marathi state → **it suggested a bilingual Mumbai State**."
+      ],
+      [
+       "Who was the President of the Constituent Assembly?",
+       "He set up the Dar Commission → **Dr. Rajendra Prasad**."
+      ]
+     ]
+    }
+   ],
+   "n": 20
+  },
+  {
+   "t": "step",
+   "title": "Try it yourself",
+   "goal": "Cover the answer and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "15 questions, answer in brackets",
+     "items": [
+      "When was the Belgaon Sahitya Sammelan held? [12 May 1946]",
+      "Who was the President of the Maharashtra Ekikaran Parishad? [Shankarrao Deo]",
+      "When was the Dar Commission set up? [17 June 1948]",
+      "Who was the chairman of the States Reorganisation Commission? [Justice Fazal Ali]",
+      "When was the Nagpur Pact made? [1953]",
+      "Who was the Chief Minister of Mumbai in 1955? [Morarji Desai]",
+      "Who was the General Secretary of the Samiti? [S. M. Joshi]",
+      "Where in Pune did the Samiti meet? [Tilak Smarak Mandir]",
+      "How many people became martyrs? [106]",
+      "Where is the Hutatma Smarak? [Flora Fountain, Mumbai]",
+      "When did the bilingual state begin? [1 November 1956]",
+      "Who led the Pratapgad march? [Bhai Madhavrao Bagal]",
+      "Whose newspaper was \"Maratha\"? [Acharya Atre]",
+      "Whose pen name was \"Mavla\"? [Balasaheb Thackeray]",
+      "Who was the first Chief Minister? [Yashwantrao Chavan]"
+     ]
+    }
+   ],
+   "n": 21
+  },
+  {
+   "t": "step",
+   "title": "Revision: the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is ready",
+     "items": [
+      "1911 Kelkar, 1915 Tilak, 1946 Belgaon.",
+      "1948 Dar and JVP. 1953 Fazal Ali and Nagpur Pact.",
+      "Atre: resolution by 50 against 35, newspaper \"Maratha\".",
+      "6 February 1956: Dange, Naravane, S. M. Joshi.",
+      "106 martyrs, Flora Fountain.",
+      "1 November 1956 bilingual state, 30 November 1957 Pratapgad.",
+      "1 May 1960: Maharashtra, Yashwantrao Chavan."
+     ]
+    }
+   ],
+   "n": 22
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "JVP",
+       "Jawaharlal, Vallabhbhai, Pattabhi: the answer is in the letters."
+      ],
+      [
+       "29 December",
+       "It comes twice: 1948 JVP, 1953 States Commission."
+      ],
+      [
+       "Posts",
+       "D-N-J: President Dange, Vice President Naravane, General Secretary Joshi."
+      ],
+      [
+       "One date, two days",
+       "1 May = Maharashtra Day and Labour Day."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 23
+  },
+  {
+   "t": "trap",
+   "title": "Common mistakes",
+   "items": [
+    "Shankarrao Deo was the President of the Ekikaran Parishad. Dange was the President of the Samiti.",
+    "Keshavrao Jedhe was the chairman of the Pune meeting. Dange was the President of the Samiti.",
+    "Yashwantrao Chavan was the first Chief Minister of Maharashtra. Morarji Desai was the Chief Minister of Mumbai State in 1955.",
+    "There were 106 martyrs. Some options give 105.",
+    "Keshavrao Jedhe was the chairman of the meeting; Dange was the President of the Samiti. These are two different posts.",
+    "JVP = the initials of Jawaharlal, Vallabhbhai and Pattabhi Sitaramayya. It was a committee of the Congress, not a government commission."
+   ]
+  }
+ ]
+}

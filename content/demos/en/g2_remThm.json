@@ -1,0 +1,30 @@
+{
+ "kind": "g2_remThm",
+ "items": [
+  {
+   "title": "Remainder theorem",
+   "goal": "When divided by (x − a), the remainder = p(a)",
+   "demo": {
+    "title": "Find the remainder",
+    "q": "What is the remainder when x³ − 2x² + 4x − 5 is divided by (x − 2)?",
+    "opts": {
+     "A": "3",
+     "B": "−5",
+     "C": "13",
+     "D": "0"
+    },
+    "steps": [
+     {
+      "h": "Step 1: put x = 2",
+      "board": [
+       "8 − 8 + 8 − 5 = 3"
+      ],
+      "again": "x − 2 = 0 when x = 2. Put that value in the polynomial and you get the remainder at once. No division is needed."
+     }
+    ],
+    "answer": "So the correct answer is A, 3.",
+    "tip": "For division by (x + 3), put x = −3."
+   }
+  }
+ ]
+}

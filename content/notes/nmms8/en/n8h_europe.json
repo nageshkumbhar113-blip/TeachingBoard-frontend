@@ -1,0 +1,958 @@
+{
+ "id": "n8h_europe",
+ "lesson": "युरोप आणि भारत",
+ "full": 1,
+ "title": "Europe and India",
+ "sub": "Renaissance, geographical discoveries, political and industrial revolutions, colonialism, Plassey, Buxar, Mysore, Sindh and Punjab",
+ "read_min": 45,
+ "paper_q": "About 1 questions",
+ "src": "Balbharati Std 7-8 (own words); past NMMS papers 2020-2026",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Event → Year",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_h_europe_what",
+      "n8f_h_europe_who",
+      "n8f_h_europe_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Person → Known for / work",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_h_europe_what",
+      "n8f_h_europe_who",
+      "n8f_h_europe_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Correct / wrong statement",
+     "form": "Statements",
+     "keys": [
+      "n8f_h_europe_ok",
+      "n8f_h_europe_bad",
+      "n8f_h_europe_two",
+      "n8f_h_europe_all"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Correct order",
+     "form": "Put in order",
+     "keys": [
+      "n8f_h_europe_order"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Mixed questions of this topic",
+     "form": "Extra practice",
+     "keys": [
+      "tc_hi_world_who",
+      "tc_hi_world_what",
+      "tc_hi_world_match",
+      "tc_hi_world_stmt",
+      "tc_hi_world_order",
+      "tc_hi_world_ok",
+      "tc_hi_world_bad",
+      "tc_hi_world_tf",
+      "tc_hi_world_two",
+      "tc_hi_mod_who",
+      "tc_hi_mod_what",
+      "tc_hi_mod_match",
+      "tc_hi_mod_stmt",
+      "tc_hi_mod_order",
+      "tc_hi_mod_ok",
+      "tc_hi_mod_bad",
+      "tc_hi_mod_tf",
+      "tc_hi_mod_two"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "How the paper asks it",
+   "goal": "7 past questions, 2021-22, 2022-23, 2023-24, 2024-25, 2025-26",
+   "min": 2,
+   "blocks": [],
+   "say": [
+    "Past NMMS papers have asked 7 questions on this lesson. All of them are given at the end with solutions."
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Europe and India",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Renaissance and religious reform"
+      },
+      {
+       "h": "Geographical discoveries: Dias, Columbus, Vasco-da-Gama"
+      },
+      {
+       "h": "Intellectual and political revolution"
+      },
+      {
+       "h": "American War of Independence and French Revolution"
+      },
+      {
+       "h": "Industrial Revolution and capitalism"
+      },
+      {
+       "h": "Colonialism and imperialism"
+      },
+      {
+       "h": "British control over Bengal, Mysore, Sindh and Punjab"
+      }
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Definitions",
+     "items": [
+      "**Age of Renaissance:** the 13th to the 16th century in Europe. The foundation of the modern era was laid in this period.",
+      "**Humanism:** man, instead of religion, is the centre of all thought.",
+      "**Rationalism:** accepting a thing only when our reason agrees with it.",
+      "**Overland route:** a route that goes over land.",
+      "**Industrial Revolution:** the great change that came when machines running on steam began production in factories.",
+      "**Capitalism:** an economic system in which private capital is put into trade and industry to earn profit.",
+      "**Colonialism:** a powerful country occupies a region and establishes its political supremacy there.",
+      "**Imperialism:** a powerful country gets overall domination over other countries and establishes many colonies.",
+      "**Diwani rights:** the right to collect the revenue."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Age of Renaissance",
+   "goal": "Foundation of the modern age",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 177\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><text x=\"215\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">From the mediaeval to the modern age</text><rect x=\"105\" y=\"32\" width=\"220\" height=\"46\" rx=\"7\" fill=\"#f9e79f\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"51\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Age of Renaissance</text><text x=\"215\" y=\"67\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">13th to 16th century</text><line x1=\"215\" y1=\"78\" x2=\"215\" y2=\"90\" stroke=\"#666\" stroke-width=\"2\"/><rect x=\"6\" y=\"104\" width=\"134\" height=\"62\" rx=\"7\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"73\" y=\"123\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Renaissance</text><text x=\"73\" y=\"139\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">art, literature,</text><text x=\"73\" y=\"155\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">humanism</text><line x1=\"215\" y1=\"90\" x2=\"73\" y2=\"90\" stroke=\"#666\" stroke-width=\"2\"/><line x1=\"73\" y1=\"90\" x2=\"73.0\" y2=\"96.0\" stroke=\"#666\" stroke-width=\"2\"/><polygon points=\"73,103 69.1,94.9 76.9,94.9\" fill=\"#666\"/><rect x=\"148\" y=\"104\" width=\"134\" height=\"62\" rx=\"7\" fill=\"#fdebd0\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"123\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Religious reform</text><text x=\"215\" y=\"139\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">against</text><text x=\"215\" y=\"155\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">rituals</text><line x1=\"215\" y1=\"90\" x2=\"215\" y2=\"90\" stroke=\"#666\" stroke-width=\"2\"/><line x1=\"215\" y1=\"90\" x2=\"215.0\" y2=\"96.0\" stroke=\"#666\" stroke-width=\"2\"/><polygon points=\"215,103 211.1,94.9 218.9,94.9\" fill=\"#666\"/><rect x=\"290\" y=\"104\" width=\"134\" height=\"62\" rx=\"7\" fill=\"#d5f5e3\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"357\" y=\"123\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Discoveries</text><text x=\"357\" y=\"139\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">new sea</text><text x=\"357\" y=\"155\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">routes</text><line x1=\"215\" y1=\"90\" x2=\"357\" y2=\"90\" stroke=\"#666\" stroke-width=\"2\"/><line x1=\"357\" y1=\"90\" x2=\"357.0\" y2=\"96.0\" stroke=\"#666\" stroke-width=\"2\"/><polygon points=\"357,103 353.1,94.9 360.9,94.9\" fill=\"#666\"/></svg>",
+       "say": "Three great things happened in this age. The Renaissance, the religious reform movement and the geographical discoveries. They laid the foundation of the modern era."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Age of Renaissance",
+     "items": [
+      "The Renaissance is the **last phase** of the mediaeval period.",
+      "In art, architecture and philosophy there was a **revival of Greek and Roman traditions**.",
+      "Art and literature began to show human feelings. Books were written in **local languages** that people could understand.",
+      "**Johannes Gutenberg** of Germany discovered the printing press in about 1450. So new ideas reached everyone.",
+      "**Leonardo da Vinci** was an all-round personality. He knew sculpture, architecture, mathematics, engineering, music and astronomy. But he became world famous as a painter."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Religious Reform Movement",
+   "goal": "Old ideas of the Church are challenged",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Religious Reform Movement",
+     "items": [
+      "The priests took **advantage of the ignorance** of the people. They looted them in the name of rituals.",
+      "Thinkers attacked the old religious ideas of the **Roman Catholic Church**.",
+      "The movement against these practices is called the Religious Reform Movement.",
+      "Result: human **freedom and rationalism** became important in the field of religion."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Geographical discoveries",
+   "goal": "The Turks blocked the road. What next?",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 274\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><text x=\"215\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Why was a new sea route needed?</text><rect x=\"50\" y=\"32\" width=\"330\" height=\"30\" rx=\"7\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"51\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">1453: Ottoman Turks took Constantinople</text><line x1=\"215\" y1=\"63\" x2=\"215.0\" y2=\"75.0\" stroke=\"#444\" stroke-width=\"2.5\"/><polygon points=\"215,82 211.1,73.9 218.9,73.9\" fill=\"#444\"/><rect x=\"50\" y=\"83\" width=\"330\" height=\"30\" rx=\"7\" fill=\"#fdebd0\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"102\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Overland routes to Asia blocked</text><line x1=\"215\" y1=\"114\" x2=\"215.0\" y2=\"126.0\" stroke=\"#444\" stroke-width=\"2.5\"/><polygon points=\"215,133 211.1,124.9 218.9,124.9\" fill=\"#444\"/><rect x=\"50\" y=\"134\" width=\"330\" height=\"30\" rx=\"7\" fill=\"#d5f5e3\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"153\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Europe could not get spices and cloth</text><line x1=\"215\" y1=\"165\" x2=\"215.0\" y2=\"177.0\" stroke=\"#444\" stroke-width=\"2.5\"/><polygon points=\"215,184 211.1,175.9 218.9,175.9\" fill=\"#444\"/><rect x=\"50\" y=\"185\" width=\"330\" height=\"30\" rx=\"7\" fill=\"#f4ecf7\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"204\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">A sea route to India was necessary</text><line x1=\"215\" y1=\"216\" x2=\"215.0\" y2=\"228.0\" stroke=\"#444\" stroke-width=\"2.5\"/><polygon points=\"215,235 211.1,226.9 218.9,226.9\" fill=\"#444\"/><rect x=\"50\" y=\"236\" width=\"330\" height=\"30\" rx=\"7\" fill=\"#fadbd8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"255\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">1487 Dias, 1492 Columbus, 1498 Gama</text></svg>",
+       "say": "In fourteen fifty-three the Turks conquered Constantinople. The overland routes were blocked. So European sailors set out to find a sea route."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Geographical discoveries",
+     "items": [
+      "Constantinople is the **Istanbul** of today. It was the capital of the **Byzantine Empire**.",
+      "The expeditions to find a sea route began in the **15th century**."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Three sailors",
+     "head": [
+      "Sailor",
+      "Year",
+      "Where he reached"
+     ],
+     "rows": [
+      [
+       "Bartolomeu Dias (Portuguese)",
+       "1487",
+       "Southern tip of Africa, the Cape of Good Hope"
+      ],
+      [
+       "Christopher Columbus",
+       "1492",
+       "East coast of America, while searching for India"
+      ],
+      [
+       "Vasco-da-Gama (Portuguese)",
+       "1498",
+       "Calicut port on the west coast of India"
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Intellectual and political revolution",
+   "goal": "A society that asks questions",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Intellectual and political revolution",
+     "items": [
+      "People began to look at customs and events in a **critical** way. Ignorance and blind faith became less. This is the Intellectual Revolution.",
+      "It gave momentum to scientific research.",
+      "The 18th and 19th centuries are known as the **Age of Revolutions**.",
+      "**Parliamentary democracy** developed in England and the cabinet system changed.",
+      "The **Bill of Rights of 1689** put limits on the power of the King. Parliament became sovereign."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "American War of Independence",
+   "goal": "The fight of thirteen colonies",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "American War of Independence",
+     "items": [
+      "England established **13 colonies on the east coast** of North America.",
+      "At first its control was only nominal. Later Parliament put **oppressive restrictions and taxes** on them.",
+      "The colonies opposed this. England declared war.",
+      "The colonies won under the leadership of **George Washington**.",
+      "A new country was born, the **United States of America**. It has a federal government, a written constitution and democracy."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "French Revolution",
+   "goal": "Liberty, Equality, Fraternity",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "French Revolution",
+     "items": [
+      "In **1789** the people of France revolted.",
+      "Against what: **uncontrolled monarchy and feudalism**.",
+      "Result: a **republic** was established.",
+      "Its gift to the world: **Liberty, Equality, Fraternity**. The Constitution of India has these values too."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Industrial Revolution",
+   "goal": "From handloom to power loom",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Industrial Revolution",
+     "items": [
+      "It began in the **latter part** of the 18th century. It started in **England** and then spread in the West.",
+      "England came to be called the **\"World Factory\"**."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Before and after",
+     "head": [
+      "Point",
+      "Before",
+      "After"
+     ],
+     "rows": [
+      [
+       "Production",
+       "Cottage industry",
+       "Big factories"
+      ],
+      [
+       "Weaving",
+       "Handloom",
+       "Power loom"
+      ],
+      [
+       "Power",
+       "Humans and animals",
+       "Steam power"
+      ],
+      [
+       "Transport",
+       "Carts and sailing ships",
+       "Railway and steamer"
+      ]
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "From capitalism to imperialism",
+   "goal": "How one led to the other",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 274\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><text x=\"215\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">From trade to empire</text><rect x=\"50\" y=\"32\" width=\"330\" height=\"30\" rx=\"7\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"51\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Sea routes found → trading companies</text><line x1=\"215\" y1=\"63\" x2=\"215.0\" y2=\"75.0\" stroke=\"#444\" stroke-width=\"2.5\"/><polygon points=\"215,82 211.1,73.9 218.9,73.9\" fill=\"#444\"/><rect x=\"50\" y=\"83\" width=\"330\" height=\"30\" rx=\"7\" fill=\"#fdebd0\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"102\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Profit → wealth collected</text><line x1=\"215\" y1=\"114\" x2=\"215.0\" y2=\"126.0\" stroke=\"#444\" stroke-width=\"2.5\"/><polygon points=\"215,133 211.1,124.9 218.9,124.9\" fill=\"#444\"/><rect x=\"50\" y=\"134\" width=\"330\" height=\"30\" rx=\"7\" fill=\"#d5f5e3\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"153\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Wealth put in factories → capitalism</text><line x1=\"215\" y1=\"165\" x2=\"215.0\" y2=\"177.0\" stroke=\"#444\" stroke-width=\"2.5\"/><polygon points=\"215,184 211.1,175.9 218.9,175.9\" fill=\"#444\"/><rect x=\"50\" y=\"185\" width=\"330\" height=\"30\" rx=\"7\" fill=\"#f4ecf7\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"204\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Raw material, markets → colonialism</text><line x1=\"215\" y1=\"216\" x2=\"215.0\" y2=\"228.0\" stroke=\"#444\" stroke-width=\"2.5\"/><polygon points=\"215,235 211.1,226.9 218.9,226.9\" fill=\"#444\"/><rect x=\"50\" y=\"236\" width=\"330\" height=\"30\" rx=\"7\" fill=\"#fadbd8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"255\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Overall domination → imperialism</text></svg>",
+       "say": "Sea trade created companies. Profit created wealth. The wealth was put into factories. Then came colonies for raw material, and from them came imperialism."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "From capitalism to imperialism",
+     "items": [
+      "One trader alone could not send goods by ship. So many traders came together and formed companies with **shared capital**.",
+      "Trade with the East was profitable. It made a country prosperous.",
+      "So the rulers gave the companies **military protection and trade concessions**.",
+      "Many countries of Asia and Africa fell prey to European imperialism."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "East India Company and the French",
+   "goal": "From trade rivals to war",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "East India Company and the French",
+     "items": [
+      "**1600:** the British East India Company was established to trade with India.",
+      "It took permission from **Emperor Jahangir** and set up a factory at **Surat**.",
+      "The Portuguese, Dutch, French and British competed hard. **Daman** was a place held by the Portuguese.",
+      "The British and the French fought three **Carnatic Wars**. In the **third** war the French were finally defeated.",
+      "So the British had no strong European competitor left in India."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Battle of Plassey, 1757",
+   "goal": "A victory by treachery",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Battle of Plassey, 1757",
+     "items": [
+      "**1756:** Siraj-ud-Daulah became the Nawab of Bengal.",
+      "Officers of the Company **misused** the trade concessions. They built a **fortification** around the factory at Kolkata without permission.",
+      "The Nawab attacked and captured the factory at Kolkata.",
+      "**Robert Clive** tempted **Mir Jafar**, the commander of the Nawab. He promised to make him the Nawab.",
+      "At Plassey the army under Mir Jafar did not fight at all. Siraj-ud-Daulah was defeated.",
+      "The British made Mir Jafar the Nawab."
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Battle of Buxar, 1764",
+   "goal": "Foundation of British power",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Battle of Buxar, 1764",
+     "items": [
+      "When Mir Jafar began to protest, his son-in-law **Mir Kasim** was made the Nawab.",
+      "Mir Kasim tried to stop the illegal trade. So Mir Jafar was made the Nawab once again.",
+      "**Three came together:** Mir Kasim, **Shuja-ud-Daulah** the Nawab of Ayodhya, and the Mughal Emperor **Shah Alam**.",
+      "The British won at Buxar in Bihar.",
+      "By the **Treaty of Allahabad** the Company got the **Diwani** of the Bengal province.",
+      "In 1765 Robert Clive introduced the **Dual Government** in Bengal. The Company collected the revenue and the Nawab had to keep peace."
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Mysore, Sindh and Punjab",
+   "goal": "From the south to the north-west",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 482\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><clipPath id=\"cp\"><rect x=\"4\" y=\"26\" width=\"422\" height=\"432\"/></clipPath></defs><text x=\"215\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Growth of British power in India</text><g clip-path=\"url(#cp)\"><path d=\"M31.7 183.4 L43 190.2 L57.4 203.8 L75.1 202.1 L71.9 208.9 L54.2 212.3 L70.3 232.8 L86.4 239.6 L102.5 232.8 L107.3 219.2 L110.5 212.3 L113.7 226 L113.7 243 L115.3 268.6 L118.5 294.1 L126.6 319.7 L136.2 340.2 L145.9 365.7 L155.5 391.3 L170 422 L176.4 442.4 L190.9 454.3 L200.5 449.2 L202.1 439 L215 433.9 L219.8 416.8 L228.7 416.8 L227.9 391.3 L235.9 367.4 L232.7 345.3 L232.7 326.5 L247.2 323.1 L268.1 309.5 L285.7 289 L311.5 261.8 L335.6 249.8 L343.6 227.7 L359.7 222.6 L375.8 222.6 L399.9 214 L420.8 210.6\" fill=\"none\" stroke=\"#5dade2\" stroke-width=\"3\"/></g><text x=\"70.3\" y=\"353.8\" text-anchor=\"middle\" fill=\"#2874a6\" font-size=\"12\">Arabian Sea</text><text x=\"351.7\" y=\"353.8\" text-anchor=\"middle\" fill=\"#2874a6\" font-size=\"12\">Bay of Bengal</text><g stroke=\"#fff\" stroke-width=\"3\" style=\"paint-order:stroke\"><text x=\"124.3\" y=\"235.1\" fill=\"#222\" font-size=\"12\">Surat: first factory</text><text x=\"355.5\" y=\"190.8\" text-anchor=\"end\" fill=\"#222\" font-size=\"12\">Plassey 1757</text><text x=\"366.1\" y=\"227.9\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Kolkata</text><text x=\"286.4\" y=\"160.1\" text-anchor=\"end\" fill=\"#222\" font-size=\"12\">Buxar 1764</text><text x=\"178\" y=\"372.1\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Srirangapatna 1799</text><text x=\"53.6\" y=\"163.5\" fill=\"#222\" font-size=\"12\">Sindh 1843</text><text x=\"140.4\" y=\"59.6\" fill=\"#222\" font-size=\"12\">Punjab 1849</text></g><circle cx=\"115.3\" cy=\"231.1\" r=\"5\" fill=\"#2e86c1\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"364.5\" cy=\"186.8\" r=\"5\" fill=\"#c0392b\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"366.1\" cy=\"208.9\" r=\"5\" fill=\"#2e86c1\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"295.4\" cy=\"156.1\" r=\"5\" fill=\"#c0392b\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"178\" cy=\"381.1\" r=\"5\" fill=\"#c0392b\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"44.6\" cy=\"159.5\" r=\"5\" fill=\"#c0392b\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"131.4\" cy=\"55.6\" r=\"5\" fill=\"#c0392b\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"215\" y=\"474\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">Places in their true directions; blue line = coast</text></svg>",
+       "say": "British power began in Bengal. Then Mysore, Sindh and at last Punjab came under their control."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Mysore, Sindh and Punjab",
+     "items": [
+      "**Mysore:** Hyder Ali took power. His son Tipu Sultan died fighting at **Srirangapatna** in 1799.",
+      "**Sindh:** the British feared an attack by Russia through Afghanistan. The routes to Afghanistan went through Sindh. So they captured Sindh in 1843.",
+      "**First Anglo-Sikh war:** after Ranjit Singh the minor **Duleep Singh** came to the throne. Queen Jindan looked after the state. The British bribed some Sardars. The Sikhs lost, but Duleep Singh stayed on the throne.",
+      "**Second Anglo-Sikh war:** Mulraj, the officer of Multan, revolted. The Sikhs lost again. In 1849 Punjab was joined to the British territory."
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "What came next: the Acts",
+   "goal": "For order questions in the paper",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "What came next: the Acts",
+     "items": [
+      "**1773:** Regulating Act. The Governor of Bengal became the Governor General. The first was **Warren Hastings**.",
+      "**1782:** Treaty of Salbai. The first Anglo-Maratha war ended.",
+      "**1784:** Pitt's India Act. Parliament got control over the Company."
+     ]
+    }
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Event → Year",
+   "goal": "13 rows, from the book",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Event → Year",
+     "head": [
+      "Event",
+      "Year",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Discovery of the printing press by Gutenberg",
+       "1450 (about)",
+       "New ideas reached everyone"
+      ],
+      [
+       "The Ottoman Turks conquered Constantinople",
+       "1453",
+       "Overland trade routes were blocked, so sea routes were searched"
+      ],
+      [
+       "Bartolomeu Dias reached the Cape of Good Hope",
+       "1487",
+       "The southern tip of Africa"
+      ],
+      [
+       "Columbus reached the coast of the continent of America",
+       "1492",
+       "He had set out to find India by sailing west"
+      ],
+      [
+       "Vasco-da-Gama reached Calicut",
+       "1498",
+       "He sailed around Africa"
+      ],
+      [
+       "The British East India Company was established",
+       "1600",
+       "Its factory at Surat was set up with the permission of Jahangir"
+      ],
+      [
+       "Bill of Rights in England",
+       "1689",
+       "It put limits on the power of the King"
+      ],
+      [
+       "Battle of Plassey",
+       "1757",
+       "Siraj-ud-Daulah was defeated; Mir Jafar became the Nawab"
+      ],
+      [
+       "Battle of Buxar",
+       "1764",
+       "The Treaty of Allahabad gave the Company the Diwani of Bengal"
+      ],
+      [
+       "French Revolution",
+       "1789",
+       "Liberty, Equality, Fraternity"
+      ],
+      [
+       "Death of Tipu Sultan at Srirangapatna",
+       "1799",
+       "The British took control of Mysore"
+      ],
+      [
+       "The British captured Sindh",
+       "1843",
+       "For the route to Afghanistan"
+      ],
+      [
+       "The British annexed Punjab",
+       "1849",
+       "After the second Anglo-Sikh war"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "The steps of British power with years: 1600 Company → 1757 Plassey → 1764 Buxar (Diwani rights) → 1799 death of Tipu → 1843 Sindh → 1849 Punjab."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "The steps of British power with years: 1600 Company → 1757 Plassey → 1764 Buxar (Diwani"
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Person → Known for / work",
+   "goal": "7 rows, from the book",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Person → Known for / work",
+     "head": [
+      "Person",
+      "Known for / work",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Leonardo da Vinci",
+       "All-round personality of the Renaissance; the paintings 'Mona Lisa' and 'The Last Supper'",
+       "World famous as a painter"
+      ],
+      [
+       "George Washington",
+       "Leader of the army of the American colonies",
+       "American War of Independence"
+      ],
+      [
+       "Robert Clive",
+       "Won Plassey by promising Mir Jafar the post of Nawab",
+       "Diplomacy"
+      ],
+      [
+       "Mir Kasim",
+       "The Nawab of Bengal who tried to stop the illegal trade of the British",
+       "He fought against the British at Buxar"
+      ],
+      [
+       "Tipu Sultan",
+       "Son of Hyder Ali; fought hard against the British",
+       "1799, Srirangapatna"
+      ],
+      [
+       "Mulraj",
+       "Officer of Multan; revolted against the British",
+       "Second Anglo-Sikh war"
+      ],
+      [
+       "Queen Jindan",
+       "Looked after Punjab on behalf of the minor Duleep Singh",
+       "After Ranjit Singh"
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Leonardo da Vinci: All-round personality of the Renaissance; the paintings 'Mona Lisa' and 'The Last Supper'."
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "Correct and wrong statements",
+   "goal": "One changed word makes a statement wrong",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Statements",
+     "head": [
+      "Correct ✓",
+      "Wrong ✗ (the trap)"
+     ],
+     "rows": [
+      [
+       "The three wars between the British and the French are known as the \"Carnatic Wars\".",
+       "The wars between the British and the French are known as the \"Plassey Wars\"."
+      ],
+      [
+       "The Battle of Buxar was fought in Bihar.",
+       "The Battle of Buxar was fought in Punjab."
+      ],
+      [
+       "The Industrial Revolution began in England.",
+       "The Industrial Revolution began in France."
+      ],
+      [
+       "In the Renaissance man, instead of religion, became the centre of all thought.",
+       "In the Renaissance rituals, instead of man, became the centre of all thought."
+      ],
+      [
+       "England established thirteen colonies on the east coast of North America.",
+       "England established three colonies in North America."
+      ],
+      [
+       "Capitalism rose from the wealth collected by the trading companies.",
+       "Capitalism rose from farming."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "In every statement look closely at who, what and when."
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "Correct order",
+   "goal": "What comes first, what comes next",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Order",
+     "items": [
+      "**Order of the geographical discoveries:** Fall of Constantinople → Dias at the Cape of Good Hope → Columbus in America → Vasco-da-Gama at Calicut",
+      "**Growth of British power in India:** Battle of Plassey → Battle of Buxar → Defeat of Tipu Sultan → Sindh captured → Punjab annexed"
+     ]
+    }
+   ],
+   "say": [
+    "Order of the geographical discoveries: Fall of Constantinople, Dias at the Cape of Good Hope, Columbus"
+   ],
+   "n": 20
+  },
+  {
+   "t": "step",
+   "title": "Assertion and reason",
+   "goal": "Is the reason right, and is it the real reason?",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Examples",
+     "head": [
+      "Assertion (A)",
+      "Reason (R)",
+      "Verdict"
+     ],
+     "rows": [
+      [
+       "European countries searched for a new sea route to India.",
+       "The Turks conquered Constantinople and blocked the overland routes.",
+       "Both correct, R explains A. A new route was needed to carry on the trade"
+      ],
+      [
+       "Siraj-ud-Daulah was defeated in the Battle of Plassey.",
+       "The army of the Nawab under Mir Jafar did not fight at all.",
+       "Both correct, R explains A. He lost because of treachery"
+      ],
+      [
+       "After Buxar the Company got the Diwani of Bengal.",
+       "The British were defeated in the Battle of Buxar.",
+       "A correct, R wrong. The British won; the Treaty of Allahabad gave them the Diwani"
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "First see whether the assertion is right, then the reason, and last whether that reason explains it."
+   ],
+   "n": 21
+  },
+  {
+   "t": "step",
+   "title": "Types of questions and how to solve them",
+   "goal": "Know the type, then use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Type",
+      "How to know it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Order in time",
+       "Four events, order asked",
+       "Write the year next to each, then go from small to big"
+      ],
+      [
+       "Sailors",
+       "A name or a place",
+       "Dias = Cape, Columbus = America, Gama = Calicut"
+      ],
+      [
+       "Who was who",
+       "Siraj, Jafar, Kasim",
+       "Jafar the commander, Kasim his son-in-law"
+      ],
+      [
+       "Concept",
+       "Colonialism or imperialism",
+       "One region = colonialism; overall domination and many colonies = imperialism"
+      ],
+      [
+       "Find the reason",
+       "Words like why, because",
+       "Choose what happened before the event"
+      ]
+     ]
+    }
+   ],
+   "n": 22
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "Follow every step",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "Put in order: French Revolution, Plassey, East India Company established, Bill of Rights.",
+       "1789, 1757, 1600, 1689 → **Company, Bill of Rights, Plassey, French Revolution**."
+      ],
+      [
+       "Put in order: Treaty of Salbai, Dual Government, Pitt's Act, Regulating Act.",
+       "1782, 1765, 1784, 1773 → **Dual Government, Regulating Act, Salbai, Pitt**."
+      ],
+      [
+       "Who was the first Governor General under the Regulating Act?",
+       "Act of 1773 → **Warren Hastings**."
+      ],
+      [
+       "In which century did the sailors set out to find the sea route to India?",
+       "1487, 1492, 1498. The first two digits are 14. Add 1 → **15th century**."
+      ],
+      [
+       "How many years are there between Dias and Vasco-da-Gama?",
+       "1498 − 1487 → **11 years**."
+      ],
+      [
+       "How many years are there between Plassey and Buxar?",
+       "1764 − 1757 → **7 years**."
+      ],
+      [
+       "Who was not against the British at Buxar: Mir Kasim, Shuja-ud-Daulah, Mir Jafar, Shah Alam?",
+       "Jafar was the Nawab on the side of the British → **Mir Jafar**."
+      ],
+      [
+       "Parliament put taxes on the American colonies. What was the result?",
+       "People opposed → war → the colonies won → **United States of America**."
+      ],
+      [
+       "Why did the British capture Sindh?",
+       "Fear of Russia → influence over Afghanistan needed → the route went through Sindh → **the place of Sindh was important**."
+      ],
+      [
+       "The Nawab had an army at Plassey. Why did he lose?",
+       "The commander Mir Jafar was a traitor. His army did not fight → **treachery was the reason**."
+      ]
+     ]
+    }
+   ],
+   "n": 23
+  },
+  {
+   "t": "step",
+   "title": "Try it yourself",
+   "goal": "Cover the answer and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "14 questions, answer in brackets",
+     "items": [
+      "From which century to which century was the Age of Renaissance? [13th to 16th]",
+      "Who discovered the printing press? [Johannes Gutenberg]",
+      "What is Constantinople called today? [Istanbul]",
+      "Who reached the Cape of Good Hope? [Bartolomeu Dias]",
+      "At which port did Vasco-da-Gama arrive? [Calicut]",
+      "What are the three values of the French Revolution? [Liberty, Equality, Fraternity]",
+      "Which country was called the \"World Factory\"? [England]",
+      "Where was the first factory of the British? [Surat]",
+      "Between whom were the Carnatic Wars? [British and French]",
+      "Who became the Nawab of Bengal in 1756? [Siraj-ud-Daulah]",
+      "Which treaty gave the Diwani of Bengal? [Treaty of Allahabad]",
+      "Who was the father of Tipu Sultan? [Hyder Ali]",
+      "When was Punjab annexed? [1849]",
+      "Who introduced the Dual Government? [Robert Clive]"
+     ]
+    }
+   ],
+   "n": 24
+  },
+  {
+   "t": "step",
+   "title": "Revision: the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is ready",
+     "items": [
+      "Renaissance + religious reform + geographical discoveries = Age of Renaissance.",
+      "1453 Turks, 1487 Dias, 1492 Columbus, 1498 Gama.",
+      "1600 Company, 1689 Bill of Rights, 1789 French Revolution.",
+      "Industrial Revolution → capitalism → colonialism → imperialism.",
+      "1757 Plassey: Clive, Mir Jafar, Siraj-ud-Daulah.",
+      "1764 Buxar: Mir Kasim, Shuja-ud-Daulah, Shah Alam. Then the Diwani.",
+      "1799 Tipu, 1843 Sindh, 1849 Punjab."
+     ]
+    }
+   ],
+   "n": 25
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Plassey and Buxar",
+       "Add 7 to 57: 64. Plassey 1757, Buxar 1764."
+      ],
+      [
+       "Order of the Nawabs",
+       "Siraj, Jafar, Kasim, Jafar again."
+      ],
+      [
+       "Sailors",
+       "D-C-V: Dias, Columbus, Vasco. Years 87, 92, 98."
+      ],
+      [
+       "Direction of growth",
+       "East (Bengal), south (Mysore), north-west (Sindh, Punjab)."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 26
+  },
+  {
+   "t": "trap",
+   "title": "Common mistakes",
+   "items": [
+    "Columbus did not come to India. He reached America.",
+    "Dias did not reach India. He came only up to the southern tip of Africa.",
+    "Diwani is the right to collect revenue. It came after Buxar, not after Plassey.",
+    "Mir Kasim, not Mir Jafar, tried to stop the illegal trade.",
+    "At Plassey there was hardly any battle, because the army of Mir Jafar did not fight. The really decisive battle was Buxar.",
+    "Dias reached only the Cape of Good Hope; it was Vasco-da-Gama who reached India (Calicut). Columbus reached America."
+   ]
+  }
+ ]
+}

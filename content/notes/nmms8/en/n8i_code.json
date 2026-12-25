@@ -1,0 +1,1294 @@
+{
+ "id": "n8i_code",
+ "lesson": "सांकेतिक भाषा",
+ "full": 1,
+ "title": "Coding and decoding",
+ "sub": "Shifting letters, opposite letters, change of place, sum of numbers, columns, sentences, signs",
+ "read_min": 60,
+ "paper_q": "About 7 questions",
+ "src": "Balbharati Std 7-8 (own words); past NMMS papers 2020-2026",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Code for parts of words",
+     "form": "Solve the example",
+     "keys": [
+      "partCode"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Number code",
+     "form": "Solve the example",
+     "keys": [
+      "digitCode"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Symbol-table code",
+     "form": "Solve the example",
+     "keys": [
+      "symTable"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Code: shifting letters",
+     "form": "Solve the example",
+     "keys": [
+      "code"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Code: letter positions",
+     "form": "Solve the example",
+     "keys": [
+      "numCode"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "If the names are changed",
+     "form": "Solve the example",
+     "keys": [
+      "naming"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Chain selling and selling in parts",
+     "form": "Solve the example",
+     "keys": [
+      "r7setCode"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Number ↔ symbol table: operations with symbols (BODMAS)",
+     "form": "Solve the example",
+     "keys": [
+      "r7symCalc"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Sentence code",
+     "form": "Solve the example",
+     "keys": [
+      "r7sentCode"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Four codes of one word",
+     "form": "Solve the example",
+     "keys": [
+      "n8q_code4"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Column I words, Column II numbers (order changed)",
+     "form": "Solve the example",
+     "keys": [
+      "n8q_codeTab"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "How the paper asks it",
+   "goal": "40 past questions, 2020-21, 2021-22, 2022-23, 2023-24, 2024-25, 2025-26",
+   "min": 2,
+   "blocks": [],
+   "say": [
+    "Past NMMS papers have asked 40 questions on this lesson. All of them are given at the end with solutions."
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Coding and decoding",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "What a code language is, and the method"
+      },
+      {
+       "h": "Shifting letters"
+      },
+      {
+       "h": "Opposite letters and reversed word"
+      },
+      {
+       "h": "Changing the places of letters"
+      },
+      {
+       "h": "One number for a word: sum, times, average"
+      },
+      {
+       "h": "Four codes of one word"
+      },
+      {
+       "h": "Column I and II: common letter method"
+      },
+      {
+       "h": "Parts of words and sentences"
+      },
+      {
+       "h": "Codes of digits and signs"
+      },
+      {
+       "h": "When names are changed"
+      }
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Definitions",
+     "items": [
+      "**Code language:** writing a word, number or sentence in another form by a fixed rule.",
+      "**Code:** the changed form. In CAT → DBU, DBU is the code.",
+      "**Decoding:** finding the original word from the code. Here the rule is used **backwards**.",
+      "**Number of a letter:** A = 1, B = 2, up to Z = 26.",
+      "**Reverse number:** Z = 1, Y = 2, up to A = 26. Reverse number = 27 − number.",
+      "**Common letter method:** matching the letter common to two words with the digit common to their codes."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Method for any code",
+   "goal": "First see the kind of code",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Look at the code and guess the rule",
+     "head": [
+      "How the code looks",
+      "Likely rule"
+     ],
+     "rows": [
+      [
+       "new letters, same length",
+       "shifting, or opposite letters"
+      ],
+      [
+       "the same letters in a new order",
+       "change of places"
+      ],
+      [
+       "a single number",
+       "sum, times or average of the numbers"
+      ],
+      [
+       "one digit for each letter",
+       "common letter method"
+      ],
+      [
+       "signs",
+       "a table, or common signs"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "Step 1: write the word and the code **one below the other**.",
+      "Step 2: write the change of each letter.",
+      "Step 3: test the rule on the whole word.",
+      "Step 4: use the same rule on the word asked."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Shifting letters",
+   "goal": "The same jump or changing jumps",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 432 134\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"94\" y=\"8\" width=\"34\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"111\" y=\"29\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">A</text><line x1=\"111\" y1=\"40\" x2=\"111.0\" y2=\"65.0\" stroke=\"#1e7d32\" stroke-width=\"2\"/><polygon points=\"111,72 107.1,63.9 114.9,63.9\" fill=\"#1e7d32\"/><text x=\"116\" y=\"60\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"12\">+4</text><rect x=\"94\" y=\"74\" width=\"34\" height=\"30\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"111\" y=\"95\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">E</text><rect x=\"164\" y=\"8\" width=\"34\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"181\" y=\"29\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">R</text><line x1=\"181\" y1=\"40\" x2=\"181.0\" y2=\"65.0\" stroke=\"#1e7d32\" stroke-width=\"2\"/><polygon points=\"181,72 177.1,63.9 184.9,63.9\" fill=\"#1e7d32\"/><text x=\"186\" y=\"60\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"12\">+3</text><rect x=\"164\" y=\"74\" width=\"34\" height=\"30\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"181\" y=\"95\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">U</text><rect x=\"234\" y=\"8\" width=\"34\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"251\" y=\"29\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">M</text><line x1=\"251\" y1=\"40\" x2=\"251.0\" y2=\"65.0\" stroke=\"#1e7d32\" stroke-width=\"2\"/><polygon points=\"251,72 247.1,63.9 254.9,63.9\" fill=\"#1e7d32\"/><text x=\"256\" y=\"60\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"12\">+2</text><rect x=\"234\" y=\"74\" width=\"34\" height=\"30\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"251\" y=\"95\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">O</text><rect x=\"304\" y=\"8\" width=\"34\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"321\" y=\"29\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">Y</text><line x1=\"321\" y1=\"40\" x2=\"321.0\" y2=\"65.0\" stroke=\"#1e7d32\" stroke-width=\"2\"/><polygon points=\"321,72 317.1,63.9 324.9,63.9\" fill=\"#1e7d32\"/><text x=\"326\" y=\"60\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"12\">+1</text><rect x=\"304\" y=\"74\" width=\"34\" height=\"30\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"321\" y=\"95\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">Z</text><text x=\"216\" y=\"126\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"13\">The same jumps on FUND: JXPE</text></svg>",
+       "say": "The first letter goes four ahead, then three, two and one. The same jumps on F U N D give J X P E."
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Kinds of shifting",
+     "head": [
+      "Word → code",
+      "Rule",
+      "Second word"
+     ],
+     "rows": [
+      [
+       "GO AHEAD → HPBIFBE",
+       "+1 for all",
+       "STOP NOW → TUPQOPX"
+      ],
+      [
+       "NITESH → KFQBPE",
+       "−3 for all",
+       "ARCHERY → XOZEBOV"
+      ],
+      [
+       "ARMY → EUOZ",
+       "+4, +3, +2, +1",
+       "FUND → JXPE"
+      ],
+      [
+       "BOAT → FTEY",
+       "+4, +5, +4, +5",
+       "RAIN → VFMS"
+      ],
+      [
+       "MILK → TNSP",
+       "+7, +5, +7, +5",
+       "CURD → JZYI"
+      ],
+      [
+       "CAT → UBD",
+       "+1 and word reversed",
+       "DOG → HPE"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "**Backward question:** the code of NITESH is KFQBPE. Whose code is XOZEBOV? Now do **+3**. The answer is ARCHERY.",
+      "If the first letter does not match the first letter of the code, compare it with the **last** letter."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Opposite letters",
+   "goal": "Sum 27 or 26",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 432 132\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"8\" y=\"24\" width=\"32\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"24\" y=\"45\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">A</text><text x=\"24\" y=\"17\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">1</text><rect x=\"8\" y=\"62\" width=\"32\" height=\"30\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"24\" y=\"83\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">Z</text><text x=\"24\" y=\"108\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">26</text><rect x=\"40\" y=\"24\" width=\"32\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"56\" y=\"45\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">B</text><text x=\"56\" y=\"17\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">2</text><rect x=\"40\" y=\"62\" width=\"32\" height=\"30\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"56\" y=\"83\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">Y</text><text x=\"56\" y=\"108\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">25</text><rect x=\"72\" y=\"24\" width=\"32\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"88\" y=\"45\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">C</text><text x=\"88\" y=\"17\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">3</text><rect x=\"72\" y=\"62\" width=\"32\" height=\"30\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"88\" y=\"83\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">X</text><text x=\"88\" y=\"108\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">24</text><rect x=\"104\" y=\"24\" width=\"32\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"120\" y=\"45\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">D</text><text x=\"120\" y=\"17\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">4</text><rect x=\"104\" y=\"62\" width=\"32\" height=\"30\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"120\" y=\"83\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">W</text><text x=\"120\" y=\"108\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">23</text><rect x=\"136\" y=\"24\" width=\"32\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"152\" y=\"45\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">E</text><text x=\"152\" y=\"17\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">5</text><rect x=\"136\" y=\"62\" width=\"32\" height=\"30\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"152\" y=\"83\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">V</text><text x=\"152\" y=\"108\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">22</text><rect x=\"168\" y=\"24\" width=\"32\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"184\" y=\"45\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">F</text><text x=\"184\" y=\"17\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">6</text><rect x=\"168\" y=\"62\" width=\"32\" height=\"30\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"184\" y=\"83\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">U</text><text x=\"184\" y=\"108\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">21</text><rect x=\"200\" y=\"24\" width=\"32\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"216\" y=\"45\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">G</text><text x=\"216\" y=\"17\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">7</text><rect x=\"200\" y=\"62\" width=\"32\" height=\"30\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"216\" y=\"83\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">T</text><text x=\"216\" y=\"108\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">20</text><rect x=\"232\" y=\"24\" width=\"32\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"248\" y=\"45\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">H</text><text x=\"248\" y=\"17\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">8</text><rect x=\"232\" y=\"62\" width=\"32\" height=\"30\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"248\" y=\"83\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">S</text><text x=\"248\" y=\"108\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">19</text><rect x=\"264\" y=\"24\" width=\"32\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"280\" y=\"45\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">I</text><text x=\"280\" y=\"17\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">9</text><rect x=\"264\" y=\"62\" width=\"32\" height=\"30\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"280\" y=\"83\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">R</text><text x=\"280\" y=\"108\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">18</text><rect x=\"296\" y=\"24\" width=\"32\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"312\" y=\"45\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">J</text><text x=\"312\" y=\"17\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">10</text><rect x=\"296\" y=\"62\" width=\"32\" height=\"30\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"312\" y=\"83\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">Q</text><text x=\"312\" y=\"108\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">17</text><rect x=\"328\" y=\"24\" width=\"32\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"344\" y=\"45\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">K</text><text x=\"344\" y=\"17\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">11</text><rect x=\"328\" y=\"62\" width=\"32\" height=\"30\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"344\" y=\"83\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">P</text><text x=\"344\" y=\"108\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">16</text><rect x=\"360\" y=\"24\" width=\"32\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"376\" y=\"45\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">L</text><text x=\"376\" y=\"17\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">12</text><rect x=\"360\" y=\"62\" width=\"32\" height=\"30\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"376\" y=\"83\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">O</text><text x=\"376\" y=\"108\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">15</text><rect x=\"392\" y=\"24\" width=\"32\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"408\" y=\"45\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">M</text><text x=\"408\" y=\"17\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">13</text><rect x=\"392\" y=\"62\" width=\"32\" height=\"30\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"408\" y=\"83\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">N</text><text x=\"408\" y=\"108\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">14</text><text x=\"216\" y=\"127\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"13\">Up and down = opposite letters, total 27</text></svg>",
+       "say": "Letters one above the other are written in place of each other."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Opposite letters",
+     "items": [
+      "ABOVE → ZYLEV. A-Z, B-Y, O-L, V-E, E-V. So RIGHT → IRTSG.",
+      "**Opposite and reversed word:** WINDOW → DLWMRD. Read the word backwards: WODNIW. Then write the opposite letters.",
+      "SERIAL reversed is LAIRES. Its opposite letters are OZRIVH.",
+      "**Rule of sum 26:** INDIA → QLVQY. I = 9 and Q = 17, sum 26. N = 14 and L = 12, sum 26.",
+      "So AMERICA → YMUHQWY. In this rule M stays M."
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "Decide 27 or 26 from the first letter. If A becomes Z, it is 27. If A becomes Y, it is 26."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Changing the places of letters",
+   "goal": "The same letters in a new order",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Changing the places of letters",
+     "items": [
+      "In REMOTE → ROTEME the letters are the same. The places are taken as 1, 4, 5, 2, 3, 6.",
+      "So the two middle pairs change places. PICNIC → PNIICC.",
+      "**Odd places, then even places:** KRISHNA → KIHARSN. First 1, 3, 5, 7 and then 2, 4, 6.",
+      "By the same rule RESCUE → RSUECE.",
+      "**Swapping in pairs:** MARKET → AMKRTE. Places 2, 1, 4, 3, 6, 5."
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "Write 1, 2, 3 under the letters. See in which order those numbers come in the code.",
+      "If a letter comes twice in the word, test both possibilities."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "One number for a word",
+   "goal": "Rules on the sum",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Kinds of sum",
+     "head": [
+      "Word = code",
+      "Rule",
+      "Second word"
+     ],
+     "rows": [
+      [
+       "BRONZE = 80",
+       "sum of the numbers",
+       "SILVER = 85"
+      ],
+      [
+       "TANVI = 69",
+       "sum of the reverse numbers",
+       "PATRI = 71"
+      ],
+      [
+       "SPOT = 210",
+       "sum 70 × 3",
+       "PLAY = 162"
+      ],
+      [
+       "SMART = 142",
+       "sum 71 × 2",
+       "CHARM = 86"
+      ],
+      [
+       "DEAR = 7",
+       "average: 28 ÷ 4",
+       "HOTEL = 12"
+      ],
+      [
+       "EAST = 9",
+       "sum 45, then 4 + 5",
+       "NORTH = 12"
+      ],
+      [
+       "TEAM = 93",
+       "sum 39, digits reversed",
+       "VALUE = 16"
+      ],
+      [
+       "WED = 7826",
+       "word reversed, each number + 3",
+       "FRI = 12219"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "First find the plain sum. Then compare it with the code: equal, double, three times, or divided by the number of letters?",
+      "If the code is smaller than the sum, it is an **average** or a **sum of digits**.",
+      "If the plain sum does not fit, take **reverse numbers**. Reverse sum = 27 × letters − plain sum."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Four codes of one word",
+   "goal": "First write down all four rules",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Four codes of KRISHNA",
+     "head": [
+      "Code",
+      "Rule",
+      "Example"
+     ],
+     "rows": [
+      [
+       "MTKUJPC",
+       "+2",
+       "WATER → YCVGT"
+      ],
+      [
+       "KIHARSN",
+       "odd places, then even",
+       "RESCUE → RSUECE"
+      ],
+      [
+       "JQHRGMZ",
+       "−1",
+       "KHIDRA → JGHCQZ"
+      ],
+      [
+       "PIRHSMZ",
+       "opposite letters",
+       "RIVER → IREVI"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "Look at **only the first letter** of the word and its code. W → Y is +2. So it is code 1 at once.",
+      "If the first letter stays the same, it is the code of changed places.",
+      "Make sure once with the second letter. R → I is the opposite letter."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Column I and column II",
+   "goal": "The digits are in a changed order",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 432 148\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"20\" y=\"8\" width=\"34\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"37\" y=\"29\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">R</text><rect x=\"58\" y=\"8\" width=\"34\" height=\"30\" fill=\"#fff3bf\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"75\" y=\"29\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">A</text><rect x=\"96\" y=\"8\" width=\"34\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"113\" y=\"29\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">Y</text><line x1=\"150\" y1=\"23\" x2=\"183.0\" y2=\"23.0\" stroke=\"#888\" stroke-width=\"2\"/><polygon points=\"190,23 181.9,26.9 181.9,19.1\" fill=\"#888\"/><rect x=\"205\" y=\"8\" width=\"34\" height=\"30\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"222\" y=\"29\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">4</text><rect x=\"243\" y=\"8\" width=\"34\" height=\"30\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"260\" y=\"29\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">2</text><rect x=\"281\" y=\"8\" width=\"34\" height=\"30\" fill=\"#fff3bf\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"298\" y=\"29\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">3</text><rect x=\"20\" y=\"46\" width=\"34\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"37\" y=\"67\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">W</text><rect x=\"58\" y=\"46\" width=\"34\" height=\"30\" fill=\"#fff3bf\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"75\" y=\"67\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">A</text><rect x=\"96\" y=\"46\" width=\"34\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"113\" y=\"67\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">P</text><line x1=\"150\" y1=\"61\" x2=\"183.0\" y2=\"61.0\" stroke=\"#888\" stroke-width=\"2\"/><polygon points=\"190,61 181.9,64.9 181.9,57.1\" fill=\"#888\"/><rect x=\"205\" y=\"46\" width=\"34\" height=\"30\" fill=\"#fff3bf\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"222\" y=\"67\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">3</text><rect x=\"243\" y=\"46\" width=\"34\" height=\"30\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"260\" y=\"67\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">1</text><rect x=\"281\" y=\"46\" width=\"34\" height=\"30\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"298\" y=\"67\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">5</text><rect x=\"20\" y=\"84\" width=\"34\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"37\" y=\"105\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">M</text><rect x=\"58\" y=\"84\" width=\"34\" height=\"30\" fill=\"#fff3bf\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"75\" y=\"105\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">A</text><rect x=\"96\" y=\"84\" width=\"34\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"113\" y=\"105\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">S</text><line x1=\"150\" y1=\"99\" x2=\"183.0\" y2=\"99.0\" stroke=\"#888\" stroke-width=\"2\"/><polygon points=\"190,99 181.9,102.9 181.9,95.1\" fill=\"#888\"/><rect x=\"205\" y=\"84\" width=\"34\" height=\"30\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"222\" y=\"105\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">6</text><rect x=\"243\" y=\"84\" width=\"34\" height=\"30\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"260\" y=\"105\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">7</text><rect x=\"281\" y=\"84\" width=\"34\" height=\"30\" fill=\"#fff3bf\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"298\" y=\"105\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">3</text><text x=\"380\" y=\"64\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"20\">A = 3</text><text x=\"216\" y=\"142\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"14\">Common letter A, common digit 3</text></svg>",
+       "say": "All three words have the letter A. All three codes have the digit three. So A is three."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Column I and column II",
+     "items": [
+      "Given: RAY – 423, SOME – 6789, SPRE – 1286, WAP – 315, MAS – 673.",
+      "RAY, WAP, MAS share the letter A and the digit 3. So **A = 3**.",
+      "WAP and SPRE share P and the digit 1. So **P = 1**, and from WAP **W = 5**.",
+      "RAY and SPRE share R and the digit 2. So **R = 2**, and from RAY **Y = 4**.",
+      "MAS, SOME, SPRE share S and the digit 6. So **S = 6**, and from MAS **M = 7**.",
+      "From SPRE **E = 8**, and from SOME **O = 9**. Now YES = 486 and PARAM = 13237."
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "Take **first** the letter that comes in the most words.",
+      "Second set: RULE – 4568, AREA – 8411, TOUR – 5298, TALK – 3612. AREA has A twice and 1 twice. So A = 1.",
+      "There R = 8, E = 4, U = 5, L = 6, T = 2, K = 3, O = 9. So ULTRA = 56281.",
+      "A digit that fits nowhere belongs to a new letter. Fix it from the options."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Parts of words and sentences",
+   "goal": "Common word ↔ common digit",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 432 142\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"10\" y=\"6\" width=\"230\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"125\" y=\"27\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"16\">peacock dances today</text><rect x=\"262\" y=\"6\" width=\"150\" height=\"30\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"337\" y=\"27\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">9 2 4</text><rect x=\"10\" y=\"42\" width=\"230\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"125\" y=\"63\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"16\">peacock rain dances</text><rect x=\"262\" y=\"42\" width=\"150\" height=\"30\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"337\" y=\"63\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">4 9 8</text><rect x=\"10\" y=\"78\" width=\"230\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"125\" y=\"99\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"16\">peacock today bird</text><rect x=\"262\" y=\"78\" width=\"150\" height=\"30\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"337\" y=\"99\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">1 2 9</text><text x=\"216\" y=\"134\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"14\">peacock = 9, dances = 4, today = 2, rain = 8, bird = 1</text></svg>",
+       "say": "Peacock is in all three sentences and nine is in all three codes. So peacock is nine."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Parts of words and sentences",
+     "items": [
+      "The first two sentences share peacock and dances. The digits 9 and 4 are common. Peacock = 9, so **dances = 4**.",
+      "The first and third share peacock and today. The digits 9 and 2 are common. So **today = 2**.",
+      "The rest: rain = 8 and bird = 1.",
+      "**Parts of words:** rainfall = 84, waterfall = 38, nightfall = 28. \"fall\" is common and 8 is common. So fall = 8.",
+      "Then rain = 4, water = 3, night = 2. So rainwater has the digits 4 and 3."
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "The digits of a code need not be in the order of the words. In rainfall = 84 rain comes first, but its digit 4 is last."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Code language of digits",
+   "goal": "Rules like 625 = 32",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Common rules",
+     "head": [
+      "Example",
+      "Rule",
+      "Check"
+     ],
+     "rows": [
+      [
+       "483 = 30",
+       "sum of digits × 2",
+       "15 × 2 = 30"
+      ],
+      [
+       "379 = 30",
+       "first × middle + last",
+       "21 + 9 = 30"
+      ],
+      [
+       "625 = 32",
+       "first × last + middle",
+       "30 + 2 = 32"
+      ],
+      [
+       "752 = 14",
+       "sum of digits",
+       "7 + 5 + 2 = 14"
+      ],
+      [
+       "364 = 72",
+       "product of digits",
+       "3 × 6 × 4 = 72"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "Two rules can fit one example. So always test on the **second example**.",
+      "If the code is very big, think of a product. If it is small, think of a sum."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Codes with signs",
+   "goal": "Read the table and change",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Codes with signs",
+     "items": [
+      "**Table of letters and signs:** first find the word of the riddle. Example: \"a beautiful flower that grows in water\" is LOTUS. Then write the sign of each letter.",
+      "**Sums with signs:** first write the number under each sign. Then do the sum.",
+      "In an expression do × and ÷ first, then + and −. If there is a bracket, do it before all.",
+      "Example: ☆ × ■ − △ + ◆ = 5 × 2 − 6 + 3 = 7."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Table for the example",
+     "head": [
+      "Sign",
+      "Number",
+      "Sign",
+      "Number"
+     ],
+     "rows": [
+      [
+       "●",
+       "1",
+       "▲",
+       "4"
+      ],
+      [
+       "■",
+       "2",
+       "☆",
+       "5"
+      ],
+      [
+       "◆",
+       "3",
+       "△",
+       "6"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "See in the question whether the answer is a number or a **sign**. If you get 4, the option may show ▲."
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "When names are changed",
+   "goal": "Find the real name, then go one step ahead",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 432 84\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"6\" y=\"22\" width=\"62\" height=\"34\" fill=\"#fff3bf\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"37\" y=\"45\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"16\">Camel</text><line x1=\"69\" y1=\"39\" x2=\"83.0\" y2=\"39.0\" stroke=\"#1e7d32\" stroke-width=\"3\"/><polygon points=\"90,39 81.9,42.9 81.9,35.1\" fill=\"#1e7d32\"/><rect x=\"92\" y=\"22\" width=\"62\" height=\"34\" fill=\"#d5f5e3\" stroke=\"#1e7d32\" stroke-width=\"2\"/><text x=\"123\" y=\"45\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"16\">Horse</text><line x1=\"155\" y1=\"39\" x2=\"169.0\" y2=\"39.0\" stroke=\"#1e7d32\" stroke-width=\"3\"/><polygon points=\"176,39 167.9,42.9 167.9,35.1\" fill=\"#1e7d32\"/><rect x=\"178\" y=\"22\" width=\"62\" height=\"34\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"209\" y=\"45\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"16\">Lion</text><line x1=\"241\" y1=\"39\" x2=\"255.0\" y2=\"39.0\" stroke=\"#1e7d32\" stroke-width=\"3\"/><polygon points=\"262,39 253.9,42.9 253.9,35.1\" fill=\"#1e7d32\"/><rect x=\"264\" y=\"22\" width=\"62\" height=\"34\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"295\" y=\"45\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"16\">Ox</text><line x1=\"327\" y1=\"39\" x2=\"341.0\" y2=\"39.0\" stroke=\"#1e7d32\" stroke-width=\"3\"/><polygon points=\"348,39 339.9,42.9 339.9,35.1\" fill=\"#1e7d32\"/><rect x=\"350\" y=\"22\" width=\"62\" height=\"34\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"381\" y=\"45\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"16\">Cow</text><text x=\"37\" y=\"15\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">real animal</text><text x=\"123\" y=\"15\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"12\">new name</text><text x=\"216\" y=\"78\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"13\">Name after the arrow = answer</text></svg>",
+       "say": "The ship of the desert is the camel. The camel is called horse. So the answer is horse."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "When names are changed",
+     "items": [
+      "A camel is called horse, a horse lion, a lion ox, an ox cow. Then what is the ship of the desert called?",
+      "Step 1: what is the real answer? The ship of the desert = **camel**.",
+      "Step 2: what is a camel called? **Horse**. This is the answer.",
+      "If the real name is the last in the chain and nothing is given after it, look at the options again."
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Formulae",
+   "goal": "all formulae in one table",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulae",
+     "head": [
+      "What",
+      "Formula",
+      "Signs / unit"
+     ],
+     "rows": [
+      [
+       "Opposite letter",
+       "27 − number",
+       "A ↔ Z"
+      ],
+      [
+       "Rule of sum 26",
+       "26 − number",
+       "A ↔ Y, M ↔ M"
+      ],
+      [
+       "Sum of reverse numbers",
+       "27 × letters − plain sum",
+       "TANVI: 135 − 66 = 69"
+      ],
+      [
+       "Average code",
+       "sum ÷ number of letters",
+       "DEAR: 28 ÷ 4 = 7"
+      ],
+      [
+       "Decoding",
+       "change the sign of the jump",
+       "code of −3 → +3"
+      ],
+      [
+       "Numbers quickly",
+       "E 5, J 10, O 15, T 20, Y 25",
+       "EJOTY"
+      ]
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Code for parts of words",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "Once the common piece's digit (6) is found, the other digit of each code belongs to the other piece. Join the two digits of the asked word in the same order."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "First common piece ↔ common digit, then the rest."
+     ]
+    }
+   ],
+   "say": [
+    "The words are made of pieces, and the codes of digits. The piece in every word"
+   ],
+   "keys": [
+    "partCode"
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Number code",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "Do not guess in a hurry: try the sum, the sum × 2, first × middle + last, first × last + middle on the first example; when one fits, check it on the second."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "Only the rule that fits all three; then apply it to the asked number."
+     ]
+    }
+   ],
+   "say": [
+    "Each 3-digit number goes into a machine and one number comes out. Find the machine's rule"
+   ],
+   "keys": [
+    "digitCode"
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Symbol-table code",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "The rule",
+     "items": [
+      "Each letter's code from the table"
+     ]
+    }
+   ],
+   "say": [
+    "Each letter's code from the table"
+   ],
+   "keys": [
+    "symTable"
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "Code: shifting letters",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "The last letter of NOTE, E, became the first letter of the code, F (+1), because the word is reversed. So the last letter of GOLD, D +1 = E — the answer starts with E."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "Measure one letter's change in the first pair, use it for all."
+     ]
+    }
+   ],
+   "say": [
+    "Shifting letters means every letter climbs or goes down the same number of steps on the"
+   ],
+   "keys": [
+    "code"
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "Code: letter positions",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "Use EJOTY (5, 10, 15, 20, 25) for quick numbers: e.g. H = J − 2 = 8. For the reverse number, 27 − number."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "Decide from the first example whether A=1 or Z=1, then write."
+     ]
+    }
+   ],
+   "say": [
+    "Here every letter gets its number in the alphabet — like each child's roll number in"
+   ],
+   "keys": [
+    "numCode"
+   ],
+   "n": 20
+  },
+  {
+   "t": "step",
+   "title": "If the names are changed",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "Two steps: (1) which is the real animal? (2) what is that animal called? — the name from step 2 is the answer."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "Put your finger on the real animal in the chain; the name right after it is the answer."
+     ]
+    }
+   ],
+   "say": [
+    "This is a game of names: the animals stay the same, only what we call them"
+   ],
+   "keys": [
+    "naming"
+   ],
+   "n": 21
+  },
+  {
+   "t": "step",
+   "title": "Chain selling and selling in parts",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "The code list: p = 6, q = 5, r = 7, s = 4, t = 3. stq → 435."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "First write the code of every letter, then write the asked word."
+     ]
+    }
+   ],
+   "say": [
+    "Here the codes are not in order. So do not use positions — use \"which letter"
+   ],
+   "keys": [
+    "r7setCode"
+   ],
+   "n": 22
+  },
+  {
+   "t": "step",
+   "title": "Number ↔ symbol table: operations with symbols (BODMAS)",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "7 × 1 − 5 + 6 → × and ÷ first: 7 × 1 − 5 + 6 = 8; in the table 8 is Ψ."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "Write each symbol's number under it in pencil — no mix-ups."
+     ]
+    }
+   ],
+   "say": [
+    "A sum of symbols is an ordinary sum in disguise: put the number of each symbol"
+   ],
+   "keys": [
+    "r7symCalc"
+   ],
+   "n": 23
+  },
+  {
+   "t": "step",
+   "title": "Sentence code",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "'falls' is in sentence 1, 2 → common digits 7, 9; sentence 3 has no 'falls' → strike out its digits → 9."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "Three sentences, five words — fix every word's digit; the next question is then quick too."
+     ]
+    }
+   ],
+   "say": [
+    "In a sentence code the words and digits are not in the same order. But a"
+   ],
+   "keys": [
+    "r7sentCode"
+   ],
+   "n": 24
+  },
+  {
+   "t": "step",
+   "title": "Four codes of one word",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "Opposite pairs: A-Z, B-Y, C-X, D-W, E-V, F-U, G-T, H-S, I-R, J-Q, K-P, L-O, M-N (total 27)."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "Compare the letters of the word and its code. If they are the same letters in new places, the rule is a \"change of places\"."
+     ]
+    }
+   ],
+   "say": [
+    "First find the rule of each of the four codes of the given word. The first"
+   ],
+   "keys": [
+    "n8q_code4"
+   ],
+   "n": 25
+  },
+  {
+   "t": "step",
+   "title": "Column I words, Column II numbers (order changed)",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "Count in how many words a letter comes. The digit that comes in the same codes is most likely its digit."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "When all the letters are fixed, write the digits in the order of the letters of the word asked."
+     ]
+    }
+   ],
+   "say": [
+    "The letters of a word and the digits of its code are not in the same"
+   ],
+   "keys": [
+    "n8q_codeTab"
+   ],
+   "n": 26
+  },
+  {
+   "t": "step",
+   "title": "Types of questions and how to solve them",
+   "goal": "Know the type, then use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Type",
+      "How to know it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Word → letter code",
+       "New letters",
+       "Jump of each letter"
+      ],
+      [
+       "Change of places",
+       "The same letters",
+       "Number them and see the order"
+      ],
+      [
+       "Word → number",
+       "SPOT = 210",
+       "Sum, then times or average"
+      ],
+      [
+       "Four codes",
+       "Like which code?",
+       "Test the first letter"
+      ],
+      [
+       "Column I, II",
+       "Digits in a changed order",
+       "Common letter ↔ common digit"
+      ],
+      [
+       "Codes of sentences",
+       "Three sentences",
+       "Common word ↔ common digit"
+      ],
+      [
+       "Changed names",
+       "\"If a camel is called horse\"",
+       "Real name, then one step ahead"
+      ]
+     ]
+    }
+   ],
+   "n": 27
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "Follow every step",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "MANGO → NBOHP, then GRAPE → ?",
+       "+1 for all. G-H, R-S, A-B, P-Q, E-F → **HSBQF**."
+      ],
+      [
+       "RIVER → SKYIW, then WATER → ?",
+       "Jumps +1, +2, +3, +4, +5. W-X, A-C, T-W, E-I, R-W → **XCWIW**."
+      ],
+      [
+       "MARKET → AMKRTE, then GARDEN → ?",
+       "Two letters change places each time. GA-AG, RD-DR, EN-NE → **AGDRNE**."
+      ],
+      [
+       "CAB = 75, then FAN = ?",
+       "The plain sum is 6 but the code is 75. Reverse numbers 24 + 26 + 25 = 75. F, A, N: 21 + 26 + 13 → **60**."
+      ],
+      [
+       "MOON = 114, then STAR = ?",
+       "13 + 15 + 15 + 14 = 57 and 57 × 2 = 114. The sum of STAR is 58 → **116**."
+      ],
+      [
+       "NET = 13, then TREE = ?",
+       "14 + 5 + 20 = 39 and 39 ÷ 3 = 13, an average. The sum of TREE is 48 and 48 ÷ 4 → **12**."
+      ],
+      [
+       "DELHI → BCJFG. Which word has the code RYZJC?",
+       "Rule −2. To decode, +2. R-T, Y-A, Z-B, J-L, C-E → **TABLE**."
+      ],
+      [
+       "CAT = 385, TAP = 653, PAN = 165 (order changed). ANT = ?",
+       "All three share A and 5. CAT and TAP share T and 3. TAP and PAN share P and 6. N = 1 is left → **513**."
+      ],
+      [
+       "\"red flower beautiful\" = 5 7 2, \"beautiful garden\" = 9 7, \"red garden\" = 9 5. flower = ?",
+       "beautiful = 7, garden = 9, red = 5. The digit left → **2**."
+      ],
+      [
+       "Air is called water, water is called land, land is called sky. Where do fish live?",
+       "Fish live in water. Water is called land → **land**."
+      ],
+      [
+       "437 = 28, 526 = 26, then 819 = ?",
+       "4 × 7 = 28 fits, but 5 × 6 = 30 does not. Sum × 2: 14 × 2 = 28 and 13 × 2 = 26. So 18 × 2 → **36**."
+      ]
+     ]
+    }
+   ],
+   "n": 28
+  },
+  {
+   "t": "step",
+   "title": "Try it yourself",
+   "goal": "Cover the answer and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "13 questions, answer in brackets",
+     "items": [
+      "TABLE → WDEOH. What is the rule? [+3]",
+      "Code of SCHOOL in opposite letters? [HXSLLO]",
+      "BOOK = 43, then PEN = ? [35]",
+      "GOLD = 11, then RIVER = ? Sum of the digits of the sum. [9]",
+      "In the code KRISHNA → JQHRGMZ, INDIA? [HMCHZ]",
+      "In the code KRISHNA → PIRHSMZ, BHARAT? [YSZIZG]",
+      "273 = 24, 418 = 26, then 536 = ? Sum of digits × 2. [28]",
+      "Red is called yellow, yellow green, green blue. Colour of grass? [blue]",
+      "In the set RAY – 423, SAW = ? S 6, A 3, W 5. [635]",
+      "In the set RAY – 423, MAP = ? M 7, A 3, P 1. [731]",
+      "SUN = 54, then MOON = ? [57]",
+      "birthday = 27, daylight = 71, then day = ? [7]",
+      "Code EPH, rule +1. Original word? [DOG]"
+     ]
+    }
+   ],
+   "n": 29
+  },
+  {
+   "t": "step",
+   "title": "Revision: the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is ready",
+     "items": [
+      "Write the word and the code one below the other.",
+      "If the letters are the same, it is a change of places.",
+      "If the letters are new, test jumps, then opposite letters.",
+      "If it is a single number, test sum, times, average and sum of digits.",
+      "Common letter ↔ common digit.",
+      "To find the word from a code, use the rule backwards.",
+      "Changed names: find the real name and go one step ahead."
+     ]
+    }
+   ],
+   "n": 30
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "First and last letter",
+       "Find the code of only the first and the last letter. Mostly one option is left."
+      ],
+      [
+       "Question of four codes",
+       "While reading, write all four rules on the paper: +2, places, −1, opposite."
+      ],
+      [
+       "Keep the list of codes",
+       "Three questions come on one set of columns. Make the list A = 3, P = 1 only once."
+      ],
+      [
+       "See the set of digits",
+       "If the options have different digits, you get the answer without looking at the order."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 31
+  },
+  {
+   "t": "trap",
+   "title": "Common mistakes",
+   "items": [
+    "If the coding is +3, do −3 for decoding.",
+    "If you forget to reverse the word, the letters are right but the answer is wrong.",
+    "In columns do not think that the digits follow the order of the letters.",
+    "For reverse numbers subtract from 27, not from 26.",
+    "Do not give the real name as the answer. The answer is its new name.",
+    "Do not decide because the first letter matches. Check at least three letters; two rules can give the same first letter.",
+    "Do not give the first digit of the code to the first letter of the word. The digits are in a changed order."
+   ]
+  }
+ ]
+}

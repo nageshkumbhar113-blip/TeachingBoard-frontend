@@ -1,0 +1,1313 @@
+{
+ "id": "n8s_metal",
+ "lesson": "धातू-अधातू",
+ "full": 1,
+ "title": "Metals and Nonmetals",
+ "sub": "Physical and chemical properties of metals and nonmetals, exceptions, metalloids, formation of ions, oxides, noble metals, purity of gold, corrosion, alloys",
+ "read_min": 50,
+ "paper_q": "About 2.2 questions",
+ "src": "Balbharati Std 7-8 (own words); past NMMS papers 2020-2026",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 2,
+     "topic": "Element → Exception / special property",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_s_metal_what",
+      "n8f_s_metal_who",
+      "n8f_s_metal_match"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Property → Meaning",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_s_metal_what",
+      "n8f_s_metal_who",
+      "n8f_s_metal_match"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Metal → Deposit formed by corrosion",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_s_metal_what",
+      "n8f_s_metal_who",
+      "n8f_s_metal_match"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Alloy → Constituents",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_s_metal_what",
+      "n8f_s_metal_who",
+      "n8f_s_metal_match"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Carat of gold → Purity",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_s_metal_what",
+      "n8f_s_metal_who",
+      "n8f_s_metal_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Correct / wrong statement",
+     "form": "Statements",
+     "keys": [
+      "n8f_s_metal_ok",
+      "n8f_s_metal_bad",
+      "n8f_s_metal_two",
+      "n8f_s_metal_all"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Correct order",
+     "form": "Put in order",
+     "keys": [
+      "n8f_s_metal_order"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Sums",
+     "form": "Solve the example",
+     "keys": [
+      "n8x_gold"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Mixed questions of this topic",
+     "form": "Extra practice",
+     "keys": [
+      "tc_sc_matter_who",
+      "tc_sc_matter_what",
+      "tc_sc_matter_match",
+      "tc_sc_matter_stmt",
+      "tc_sc_matter_order",
+      "tc_sc_matter_ok",
+      "tc_sc_matter_bad",
+      "tc_sc_matter_tf",
+      "tc_sc_matter_two",
+      "tc_sc_matter_split",
+      "tc_sc_chem_who",
+      "tc_sc_chem_what",
+      "tc_sc_chem_not",
+      "tc_sc_chem_match",
+      "tc_sc_chem_stmt",
+      "tc_sc_chem_ok",
+      "tc_sc_chem_bad",
+      "tc_sc_chem_tf",
+      "tc_sc_chem_two",
+      "tc_sc_chem_all",
+      "tc_sc_chem_split"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "How the paper asks it",
+   "goal": "10 past questions, 2020-21, 2021-22, 2022-23, 2023-24, 2024-25, 2025-26",
+   "min": 2,
+   "blocks": [],
+   "say": [
+    "Past NMMS papers have asked 10 questions on this lesson. All of them are given at the end with solutions."
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Metals and Nonmetals",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Physical properties of metals and exceptions"
+      },
+      {
+       "h": "Physical properties of nonmetals and exceptions"
+      },
+      {
+       "h": "Metalloids"
+      },
+      {
+       "h": "Cations and anions"
+      },
+      {
+       "h": "Oxides, reactions with acid and water"
+      },
+      {
+       "h": "Noble metals and carats of gold"
+      },
+      {
+       "h": "Corrosion and ways to prevent it"
+      },
+      {
+       "h": "Alloys"
+      }
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Definitions",
+     "items": [
+      "**Ductility:** the property by which a metal forms a wire when pulled through a hole.",
+      "**Malleability:** the property by which a metal forms a thin sheet when hammered.",
+      "**Sonority:** the property of producing sound on striking.",
+      "**Metalloids:** elements whose properties are intermediate between metals and nonmetals.",
+      "**Cation:** an atom that has become positively charged by losing electrons.",
+      "**Anion:** an atom that has become negatively charged by accepting electrons.",
+      "**Noble metals:** metals that are not easily affected by air, water and heat.",
+      "**Corrosion:** the wearing away of a metal as moisture and gases in the air turn it into compounds.",
+      "**Alloy:** a homogeneous mixture of two or more metals, or of metals and nonmetals."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Physical properties of metals",
+   "goal": "The rule and its exceptions",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><text x=\"107\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Ductility: wire</text><rect x=\"92\" y=\"34\" width=\"16\" height=\"26\" fill=\"#566573\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"92\" y=\"76\" width=\"16\" height=\"26\" fill=\"#566573\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M20 52 H92 L108 65 H20 Z\" fill=\"#f4d03f\" stroke=\"#b7950b\" stroke-width=\"2\"/><path d=\"M20 65 H108 L92 84 H20 Z\" fill=\"#f4d03f\" stroke=\"#b7950b\" stroke-width=\"2\"/><line x1=\"106\" y1=\"67\" x2=\"172\" y2=\"67\" stroke=\"#d4ac0d\" stroke-width=\"4\"/><line x1=\"176\" y1=\"67\" x2=\"197.0\" y2=\"67.0\" stroke=\"#222\" stroke-width=\"2\"/><polygon points=\"204,67 195.9,70.9 195.9,63.1\" fill=\"#222\"/><text x=\"100\" y=\"128\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">pulled through a hole</text><line x1=\"215\" y1=\"8\" x2=\"215\" y2=\"140\" stroke=\"#ccc\" stroke-width=\"1\"/>\n<text x=\"322\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Malleability: sheet</text><rect x=\"296\" y=\"30\" width=\"46\" height=\"22\" fill=\"#7f8c8d\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"342\" y=\"37\" width=\"50\" height=\"8\" fill=\"#a04000\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"318\" y1=\"54\" x2=\"318.0\" y2=\"71.0\" stroke=\"#c0392b\" stroke-width=\"2\"/><polygon points=\"318,78 314.1,69.9 321.9,69.9\" fill=\"#c0392b\"/><rect x=\"262\" y=\"80\" width=\"120\" height=\"7\" fill=\"#f4d03f\" stroke=\"#b7950b\" stroke-width=\"2\"/><rect x=\"248\" y=\"88\" width=\"148\" height=\"16\" fill=\"#566573\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"322\" y=\"128\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">hammered into a thin sheet</text></svg>",
+       "say": "A metal pulled through a hole forms a wire. This is called ductility. A metal that is hammered forms a thin sheet. This is called malleability."
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Rule and exception",
+     "head": [
+      "Property",
+      "Most metals",
+      "Exception"
+     ],
+     "rows": [
+      [
+       "State",
+       "Solid",
+       "Mercury (Hg) and gallium (Ga) are liquid"
+      ],
+      [
+       "Lustre",
+       "They shine",
+       "—"
+      ],
+      [
+       "Hardness",
+       "Hard",
+       "Sodium, potassium are soft"
+      ],
+      [
+       "Heat and electricity",
+       "Good conductors",
+       "Lead"
+      ],
+      [
+       "Density",
+       "High",
+       "Na, K, Li are lighter than water"
+      ],
+      [
+       "Melting and boiling points",
+       "High",
+       "Hg, Ga, Na, K"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "The density of lithium is only **0.53 g/cc**.",
+      "Silver, copper and aluminium are the best conductors of heat.",
+      "Gold can be made into a sheet 1/10,000 mm thick and a wire 1/5000 mm in diameter.",
+      "Metals are **sonorous**. So bells are made of metal.",
+      "The grey liquid in a blood pressure gauge is **mercury**."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Physical properties of nonmetals",
+   "goal": "Diamond and graphite are different",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Rule and exception",
+     "head": [
+      "Property",
+      "Most nonmetals",
+      "Exception"
+     ],
+     "rows": [
+      [
+       "Lustre",
+       "Absent",
+       "Diamond, crystals of iodine"
+      ],
+      [
+       "Hardness",
+       "Brittle, some are soft",
+       "Diamond is the hardest natural substance"
+      ],
+      [
+       "Wire and sheet",
+       "Cannot be made",
+       "—"
+      ],
+      [
+       "Heat and electricity",
+       "Bad conductors",
+       "Graphite conducts electricity"
+      ],
+      [
+       "Density",
+       "Low",
+       "—"
+      ],
+      [
+       "Melting and boiling points",
+       "Low",
+       "Carbon and boron have high ones"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "**Solids:** carbon (C), sulphur (S), phosphorus (P). **Liquid:** bromine (Br₂). **Gases:** H₂, N₂, O₂.",
+      "Diamond and graphite are both **allotropes of carbon**."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Metalloids",
+   "goal": "Properties in between",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Metalloids",
+     "items": [
+      "Arsenic (As), silicon (Si), germanium (Ge), antimony (Sb).",
+      "Their properties are **intermediate** between metals and nonmetals."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "How are ions formed?",
+   "goal": "Losing and accepting",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 280\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><text x=\"215\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">Metal: loses electrons</text><circle cx=\"85\" cy=\"76\" r=\"7\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"85\" cy=\"76\" r=\"18\" fill=\"none\" stroke=\"#888\" stroke-width=\"2\"/><circle cx=\"85\" cy=\"58\" r=\"3.6\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"85\" cy=\"94\" r=\"3.6\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"85\" cy=\"76\" r=\"32\" fill=\"none\" stroke=\"#888\" stroke-width=\"2\"/><circle cx=\"85\" cy=\"44\" r=\"3.6\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"107.6\" cy=\"53.4\" r=\"3.6\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"117\" cy=\"76\" r=\"3.6\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"107.6\" cy=\"98.6\" r=\"3.6\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"85\" cy=\"108\" r=\"3.6\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"62.4\" cy=\"98.6\" r=\"3.6\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"53\" cy=\"76\" r=\"3.6\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"62.4\" cy=\"53.4\" r=\"3.6\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"85\" cy=\"76\" r=\"46\" fill=\"none\" stroke=\"#888\" stroke-width=\"2\"/><circle cx=\"85\" cy=\"30\" r=\"3.6\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"85\" y=\"138\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Na (2, 8, 1)</text><line x1=\"150\" y1=\"76\" x2=\"208.0\" y2=\"76.0\" stroke=\"#222\" stroke-width=\"2\"/><polygon points=\"215,76 206.9,79.9 206.9,72.1\" fill=\"#222\"/><text x=\"182\" y=\"66\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">− 1e⁻</text><circle cx=\"275\" cy=\"76\" r=\"7\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"275\" cy=\"76\" r=\"18\" fill=\"none\" stroke=\"#888\" stroke-width=\"2\"/><circle cx=\"275\" cy=\"58\" r=\"3.6\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"275\" cy=\"94\" r=\"3.6\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"275\" cy=\"76\" r=\"32\" fill=\"none\" stroke=\"#888\" stroke-width=\"2\"/><circle cx=\"275\" cy=\"44\" r=\"3.6\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"297.6\" cy=\"53.4\" r=\"3.6\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"307\" cy=\"76\" r=\"3.6\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"297.6\" cy=\"98.6\" r=\"3.6\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"275\" cy=\"108\" r=\"3.6\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"252.4\" cy=\"98.6\" r=\"3.6\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"243\" cy=\"76\" r=\"3.6\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"252.4\" cy=\"53.4\" r=\"3.6\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"275\" y=\"138\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Na⁺ (2, 8)</text><text x=\"325\" y=\"72\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">positive ion</text><text x=\"325\" y=\"90\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">cation</text>\n<line x1=\"10\" y1=\"148\" x2=\"420\" y2=\"148\" stroke=\"#ccc\" stroke-width=\"1\"/><text x=\"215\" y=\"166\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"13\">Nonmetal: accepts electrons</text><circle cx=\"85\" cy=\"216\" r=\"7\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"85\" cy=\"216\" r=\"18\" fill=\"none\" stroke=\"#888\" stroke-width=\"2\"/><circle cx=\"85\" cy=\"198\" r=\"3.6\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"85\" cy=\"234\" r=\"3.6\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"85\" cy=\"216\" r=\"32\" fill=\"none\" stroke=\"#888\" stroke-width=\"2\"/><circle cx=\"85\" cy=\"184\" r=\"3.6\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"112.7\" cy=\"200\" r=\"3.6\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"112.7\" cy=\"232\" r=\"3.6\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"85\" cy=\"248\" r=\"3.6\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"57.3\" cy=\"232\" r=\"3.6\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"57.3\" cy=\"200\" r=\"3.6\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"85\" y=\"270\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">O (2, 6)</text><line x1=\"150\" y1=\"216\" x2=\"208.0\" y2=\"216.0\" stroke=\"#222\" stroke-width=\"2\"/><polygon points=\"215,216 206.9,219.9 206.9,212.1\" fill=\"#222\"/><text x=\"182\" y=\"206\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">+ 2e⁻</text><circle cx=\"275\" cy=\"216\" r=\"7\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"275\" cy=\"216\" r=\"18\" fill=\"none\" stroke=\"#888\" stroke-width=\"2\"/><circle cx=\"275\" cy=\"198\" r=\"3.6\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"275\" cy=\"234\" r=\"3.6\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"275\" cy=\"216\" r=\"32\" fill=\"none\" stroke=\"#888\" stroke-width=\"2\"/><circle cx=\"275\" cy=\"184\" r=\"3.6\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"297.6\" cy=\"193.4\" r=\"3.6\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"307\" cy=\"216\" r=\"3.6\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"297.6\" cy=\"238.6\" r=\"3.6\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"275\" cy=\"248\" r=\"3.6\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"252.4\" cy=\"238.6\" r=\"3.6\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"243\" cy=\"216\" r=\"3.6\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"252.4\" cy=\"193.4\" r=\"3.6\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"275\" y=\"270\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">O²⁻ (2, 8)</text><text x=\"325\" y=\"212\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">negative ion</text><text x=\"325\" y=\"230\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"13\">anion</text></svg>",
+       "say": "Sodium loses one electron and becomes a positive ion. Oxygen accepts two electrons and becomes a negative ion. The outermost shell of both is then complete with eight."
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Electronic configuration and ion",
+     "head": [
+      "Element",
+      "Configuration",
+      "What it does",
+      "Ion"
+     ],
+     "rows": [
+      [
+       "Na (11)",
+       "2, 8, 1",
+       "Loses 1",
+       "Na⁺"
+      ],
+      [
+       "Mg (12)",
+       "2, 8, 2",
+       "Loses 2",
+       "Mg²⁺"
+      ],
+      [
+       "Al (13)",
+       "2, 8, 3",
+       "Loses 3",
+       "Al³⁺"
+      ],
+      [
+       "N (7)",
+       "2, 5",
+       "Accepts 3",
+       "N³⁻ (nitride)"
+      ],
+      [
+       "O (8)",
+       "2, 6",
+       "Accepts 2",
+       "O²⁻ (oxide)"
+      ],
+      [
+       "Cl (17)",
+       "2, 8, 7",
+       "Accepts 1",
+       "Cl⁻ (chloride)"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "The majority of **metals** have **up to 3** electrons in the outermost shell.",
+      "Most **nonmetals** have **4 to 7** electrons in the valence shell."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Chemical reactions",
+   "goal": "Oxygen, acid and water",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Metals and nonmetals compared",
+     "head": [
+      "With what",
+      "Metal",
+      "Nonmetal"
+     ],
+     "rows": [
+      [
+       "Oxygen",
+       "Basic oxide",
+       "Acidic oxide"
+      ],
+      [
+       "Dilute acid",
+       "Salt + hydrogen gas",
+       "No reaction"
+      ],
+      [
+       "Next reaction of the oxide",
+       "With acid: salt + water",
+       "With base: salt + water"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Important reactions",
+     "items": [
+      "CO₂ + 2NaOH → Na₂CO₃ + H₂O.",
+      "CO₂ + H₂O → **H₂CO₃** (carbonic acid).",
+      "SO₂ + H₂O → **H₂SO₃** (sulphurous acid).",
+      "SO₃ + H₂O → **H₂SO₄** (sulphuric acid).",
+      "Zinc dust in dilute HCl gives out hydrogen. A sound is heard when a burning splinter is brought near.",
+      "Some metals react with cold water, some with hot water and some with steam. Hydrogen is released.",
+      "Sodium reacts vigorously with air and water. So it is kept in **kerosene**."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Noble metals and purity of gold",
+   "goal": "From carat to percentage",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Noble metals and purity of gold",
+     "items": [
+      "**Noble metals:** gold, silver, platinum, palladium, rhodium.",
+      "They occur in nature in the elemental state. They do not corrode easily at room temperature.",
+      "**Uses:** ornaments, medals, medicines (silver), electronic devices, catalysts (platinum, palladium).",
+      "Pure gold is **24 carat**. It is soft, so copper or silver is mixed in it for ornaments.",
+      "Gold of 22 carat or of a smaller carat value is used for ornaments."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Carat and purity",
+     "head": [
+      "Carat",
+      "Fraction",
+      "Percentage"
+     ],
+     "rows": [
+      [
+       "24",
+       "24/24",
+       "100"
+      ],
+      [
+       "22",
+       "22/24",
+       "91.66"
+      ],
+      [
+       "18",
+       "18/24",
+       "75"
+      ],
+      [
+       "14",
+       "14/24",
+       "58.33"
+      ],
+      [
+       "12",
+       "12/24",
+       "50"
+      ],
+      [
+       "10",
+       "10/24",
+       "41.66"
+      ]
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Corrosion",
+   "goal": "Which deposit on which metal",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 195\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><path d=\"M45 30 V128 Q70 150 95 128 V30\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M46 98 V128 Q70 149 94 128 V98 Z\" fill=\"#aed6f1\" stroke=\"#aed6f1\" stroke-width=\"2\"/><rect x=\"66\" y=\"72\" width=\"8\" height=\"58\" fill=\"#ba4a00\" stroke=\"#444\" stroke-width=\"2\"/><rect x=\"61\" y=\"68\" width=\"18\" height=\"5\" fill=\"#ba4a00\" stroke=\"#444\" stroke-width=\"2\"/><text x=\"70\" y=\"20\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Tube 1</text><text x=\"70\" y=\"168\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">water + air</text><text x=\"70\" y=\"186\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">rusts</text><path d=\"M190 30 V128 Q215 150 240 128 V30\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M191 58 V128 Q215 149 239 128 V58 Z\" fill=\"#aed6f1\" stroke=\"#aed6f1\" stroke-width=\"2\"/><rect x=\"191\" y=\"50\" width=\"48\" height=\"9\" fill=\"#f7dc6f\" stroke=\"#f7dc6f\" stroke-width=\"2\"/><rect x=\"211\" y=\"72\" width=\"8\" height=\"58\" fill=\"#99a3a4\" stroke=\"#444\" stroke-width=\"2\"/><rect x=\"206\" y=\"68\" width=\"18\" height=\"5\" fill=\"#99a3a4\" stroke=\"#444\" stroke-width=\"2\"/><text x=\"215\" y=\"20\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Tube 2</text><text x=\"215\" y=\"168\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">boiled water + oil</text><text x=\"215\" y=\"186\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"12\">no rust</text><path d=\"M335 30 V128 Q360 150 385 128 V30\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"342\" cy=\"130\" r=\"4\" fill=\"#fff\" stroke=\"#888\" stroke-width=\"2\"/><circle cx=\"351\" cy=\"130\" r=\"4\" fill=\"#fff\" stroke=\"#888\" stroke-width=\"2\"/><circle cx=\"360\" cy=\"130\" r=\"4\" fill=\"#fff\" stroke=\"#888\" stroke-width=\"2\"/><circle cx=\"369\" cy=\"130\" r=\"4\" fill=\"#fff\" stroke=\"#888\" stroke-width=\"2\"/><circle cx=\"378\" cy=\"130\" r=\"4\" fill=\"#fff\" stroke=\"#888\" stroke-width=\"2\"/><rect x=\"356\" y=\"72\" width=\"8\" height=\"58\" fill=\"#99a3a4\" stroke=\"#444\" stroke-width=\"2\"/><rect x=\"351\" y=\"68\" width=\"18\" height=\"5\" fill=\"#99a3a4\" stroke=\"#444\" stroke-width=\"2\"/><text x=\"360\" y=\"20\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Tube 3</text><text x=\"360\" y=\"168\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">dry air + CaCl₂</text><text x=\"360\" y=\"186\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"12\">no rust</text></svg>",
+       "say": "The first tube has both water and air, so the nail rusts. The second tube has no air and the third has no moisture, so there is no rust."
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Metal, gas and colour of the deposit",
+     "head": [
+      "Metal",
+      "Which gas",
+      "Deposit"
+     ],
+     "rows": [
+      [
+       "Iron",
+       "Oxygen + moisture",
+       "Reddish (rust)"
+      ],
+      [
+       "Copper",
+       "Carbon dioxide + moisture",
+       "Greenish (copper carbonate)"
+      ],
+      [
+       "Silver",
+       "Hydrogen sulphide",
+       "Blackish"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Reasons and remedies",
+     "items": [
+      "**Both air and water** are needed for rusting.",
+      "Calcium chloride absorbs moisture. A layer of oil does not let air enter the water.",
+      "A layer of oil, grease, varnish or paint cuts off the contact with air.",
+      "**Zinc plating** on iron stops rusting.",
+      "That is why the copper Statue of Liberty in New York looks green."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Alloys",
+   "goal": "Which is made from what",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Alloy and constituents",
+     "head": [
+      "Alloy",
+      "Constituents"
+     ],
+     "rows": [
+      [
+       "Brass",
+       "Copper + zinc"
+      ],
+      [
+       "Bronze",
+       "Copper + tin"
+      ],
+      [
+       "Stainless steel",
+       "Iron + carbon + chromium + nickel"
+      ],
+      [
+       "22 carat gold",
+       "Gold + silver or copper"
+      ],
+      [
+       "Iron pillar of Delhi",
+       "Iron + very little carbon, silicon, phosphorus"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "The iron pillar is in the **premises of Qutub Minar**. It is about 1500 years old and still lustrous.",
+      "Cheap steel has copper in place of nickel. So vertical cracks appear in the vessels."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Uses and scientific reasons",
+   "goal": "Answers to \"why?\"",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question and reason",
+     "head": [
+      "Question",
+      "Reason"
+     ],
+     "rows": [
+      [
+       "Why is the bottom of a steel vessel coated with copper?",
+       "Copper is a very good conductor of heat. Food cooks evenly"
+      ],
+      [
+       "Why are copper and brass vessels rubbed with lemon?",
+       "The acid in lemon dissolves the green layer. The vessel shines"
+      ],
+      [
+       "Why are electric wires made of copper and aluminium?",
+       "These metals conduct electricity well and are ductile"
+      ],
+      [
+       "Why is magnesium used in the flash bulb of a camera?",
+       "Magnesium burns with a bright white light"
+      ],
+      [
+       "What is done so that ornaments do not break?",
+       "Copper or silver is mixed in gold"
+      ]
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Formulae",
+   "goal": "all formulae in one table",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulae",
+     "head": [
+      "What",
+      "Formula",
+      "Signs / unit"
+     ],
+     "rows": [
+      [
+       "Purity of gold %",
+       "carat ÷ 24 × 100",
+       "%"
+      ],
+      [
+       "Carat",
+       "percentage × 24 ÷ 100",
+       "carat"
+      ],
+      [
+       "Weight of pure gold",
+       "weight of ornament × carat ÷ 24",
+       "g"
+      ]
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Element → Exception / special property",
+   "goal": "8 rows, from the book",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Element → Exception / special property",
+     "head": [
+      "Element",
+      "Exception / special property",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Mercury",
+       "A metal that is liquid at room temperature",
+       "The grey liquid in a blood pressure gauge"
+      ],
+      [
+       "Sodium",
+       "A soft metal that can be cut with a knife",
+       "Density lower than water"
+      ],
+      [
+       "Lithium",
+       "Density only 0.53 g/cc: a metal lighter than water",
+       "Metals generally have high density; this is an exception"
+      ],
+      [
+       "Lead",
+       "A metal that is not a good conductor of heat and electricity",
+       "An exception among metals"
+      ],
+      [
+       "Graphite",
+       "A nonmetal that is a very good conductor of electricity",
+       "An allotrope of carbon"
+      ],
+      [
+       "Diamond",
+       "The hardest natural substance and a lustrous nonmetal",
+       "An allotrope of carbon"
+      ],
+      [
+       "Bromine",
+       "A nonmetal that is liquid at room temperature",
+       "Nonmetals occur in all three states"
+      ],
+      [
+       "Silicon",
+       "Metalloid: properties between metals and nonmetals",
+       "So are arsenic, germanium, antimony"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "A metal gives electrons = positive ion (cation). A nonmetal takes electrons = negative ion (anion). Oxide of a metal is basic, oxide of a nonmetal is acidic."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "A metal gives electrons = positive ion (cation). A nonmetal takes electrons = negative ion (anion)."
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Property → Meaning",
+   "goal": "5 rows, from the book",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Property → Meaning",
+     "head": [
+      "Property",
+      "Meaning",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "ductility",
+       "Forming a wire when a metal is pulled through a hole",
+       "A goldsmith makes wires of gold and silver"
+      ],
+      [
+       "malleability",
+       "Forming a thin sheet when a metal is hammered",
+       "Gold, silver, aluminium are highly malleable"
+      ],
+      [
+       "sonority",
+       "Producing sound when a metal is struck",
+       "School bell"
+      ],
+      [
+       "lustre",
+       "Shining because light is reflected from the rubbed surface",
+       "A copper vessel scrubbed with lemon"
+      ],
+      [
+       "corrosion",
+       "Wearing away of a metal by reaction with gases in moist air",
+       "Rust is one example"
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "ductility: Forming a wire when a metal is pulled through a hole."
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Metal → Deposit formed by corrosion",
+   "goal": "3 rows, from the book",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Metal → Deposit formed by corrosion",
+     "head": [
+      "Metal",
+      "Deposit formed by corrosion",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Iron",
+       "Reddish deposit due to oxygen",
+       "Rust"
+      ],
+      [
+       "Copper",
+       "Greenish deposit due to carbon dioxide (copper carbonate)",
+       "Statue of Liberty"
+      ],
+      [
+       "Silver",
+       "Blackish deposit due to hydrogen sulphide",
+       "Silver ornaments turn black"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "Colour of corrosion: iron + oxygen = reddish, copper + CO₂ = greenish, silver + H₂S = blackish. Remedy: oil, grease, paint or zinc plating."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Colour of corrosion: iron + oxygen = reddish, copper + CO₂ = greenish, silver + H₂S"
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Alloy → Constituents",
+   "goal": "4 rows, from the book",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Alloy → Constituents",
+     "head": [
+      "Alloy",
+      "Constituents",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Brass",
+       "Copper and zinc",
+       "An alloy of two metals"
+      ],
+      [
+       "Bronze",
+       "Copper and tin",
+       "An alloy of two metals"
+      ],
+      [
+       "Stainless steel",
+       "Iron, carbon, chromium and nickel",
+       "It does not rust"
+      ],
+      [
+       "Iron pillar of Delhi",
+       "Very little carbon, silicon, phosphorus in iron",
+       "Lustrous even after about 1500 years"
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Brass: Copper and zinc."
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Carat of gold → Purity",
+   "goal": "5 rows, from the book",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Carat of gold → Purity",
+     "head": [
+      "Carat of gold",
+      "Purity",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "24 carat",
+       "100%",
+       "Fully pure: soft"
+      ],
+      [
+       "22 carat",
+       "91.66%",
+       "22 ÷ 24 × 100"
+      ],
+      [
+       "18 carat",
+       "75%",
+       "18 ÷ 24 × 100"
+      ],
+      [
+       "14 carat",
+       "58.33%",
+       "14 ÷ 24 × 100"
+      ],
+      [
+       "12 carat",
+       "50%",
+       "Half of it is gold"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "Carat ÷ 24 × 100 = purity %: 24 = 100%, 22 = 91.66%, 18 = 75%, 12 = 50%."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Carat ÷ 24 × 100 = purity %: 24 = 100%, 22 = 91.66%, 18 ="
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "Correct and wrong statements",
+   "goal": "One changed word makes a statement wrong",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Statements",
+     "head": [
+      "Correct ✓",
+      "Wrong ✗ (the trap)"
+     ],
+     "rows": [
+      [
+       "Metals lose valence electrons and form positively charged ions (cations).",
+       "Metals accept electrons and form negatively charged ions."
+      ],
+      [
+       "The majority of metals have up to three electrons in their outermost shell.",
+       "The majority of metals have 5 to 7 electrons in their outermost shell."
+      ],
+      [
+       "Most of the nonmetals have 4 to 7 electrons in their valence shell.",
+       "Most of the nonmetals have 1 or 2 electrons in their valence shell."
+      ],
+      [
+       "The oxides of metals are basic.",
+       "The oxides of metals are acidic."
+      ],
+      [
+       "The oxides of nonmetals react with water to form an acid.",
+       "The oxides of nonmetals react with water to form a base."
+      ],
+      [
+       "Metals react with dilute acids to give hydrogen gas.",
+       "Metals react with dilute acids to give oxygen gas."
+      ],
+      [
+       "The noble metals gold, silver and platinum occur in nature in the elemental state.",
+       "Noble metals occur in nature only as compounds."
+      ],
+      [
+       "Platinum and palladium are used as catalysts.",
+       "Platinum and palladium are used for electric wires."
+      ],
+      [
+       "Zinc plating on iron stops corrosion.",
+       "Sprinkling water on iron stops corrosion."
+      ],
+      [
+       "An alloy is a homogeneous mixture of metals, or of metals and nonmetals.",
+       "An alloy is a pure element."
+      ],
+      [
+       "Sheets of gold 1/10,000 mm thick can be made.",
+       "Sheets of gold cannot be made at all."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "In every statement look closely at who, what and when."
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "Correct order",
+   "goal": "What comes first, what comes next",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Order",
+     "items": [
+      "**Purity of gold: high to low:** 24 carat → 22 carat → 18 carat → 14 carat → 10 carat"
+     ]
+    }
+   ],
+   "say": [
+    "Purity of gold: high to low: 24 carat, 22 carat, 18 carat, 14 carat, 10 carat."
+   ],
+   "n": 20
+  },
+  {
+   "t": "step",
+   "title": "Assertion and reason",
+   "goal": "Is the reason right, and is it the real reason?",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Examples",
+     "head": [
+      "Assertion (A)",
+      "Reason (R)",
+      "Verdict"
+     ],
+     "rows": [
+      [
+       "24 carat gold is not used for ornaments.",
+       "Pure gold is soft, so the ornaments bend or break.",
+       "Both correct, R explains A. So copper or silver is mixed in it"
+      ],
+      [
+       "Gold ornaments stay lustrous for years.",
+       "Gold is a noble metal and is not oxidised at room temperature.",
+       "Both correct, R explains A. Air and water have no effect"
+      ],
+      [
+       "Electric wires are made of copper and have a plastic covering.",
+       "Copper is a good conductor of electricity.",
+       "Both correct, R explains A. Metals are good conductors"
+      ],
+      [
+       "The Statue of Liberty looks green.",
+       "CO₂ and moisture in the air formed a layer of copper carbonate on the copper.",
+       "Both correct, R explains A. An example of corrosion"
+      ],
+      [
+       "Graphite conducts electricity.",
+       "Graphite is a metal.",
+       "A correct, R wrong. Graphite is a nonmetal (an allotrope of carbon), yet a good conductor: an exception"
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "First see whether the assertion is right, then the reason, and last whether that reason explains it."
+   ],
+   "n": 21
+  },
+  {
+   "t": "step",
+   "title": "Types of questions and how to solve them",
+   "goal": "Know the type, then use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Type",
+      "How to know it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Identify the exception",
+       "Liquid metal, nonmetal that conducts",
+       "Mercury, gallium, graphite, diamond, lead"
+      ],
+      [
+       "False statement",
+       "Reaction with acid",
+       "Only metals react with dilute acids"
+      ],
+      [
+       "Corrosion",
+       "Green, black, reddish deposit",
+       "Copper CO₂, silver H₂S, iron O₂"
+      ],
+      [
+       "Carat",
+       "Percentage or weight",
+       "Divide by 24"
+      ],
+      [
+       "Constituents of an alloy",
+       "Brass, bronze",
+       "Copper is in both; look for zinc or tin"
+      ],
+      [
+       "Odd one out",
+       "Gold, silver, iron, diamond",
+       "Group as metal, nonmetal, alloy"
+      ]
+     ]
+    }
+   ],
+   "n": 22
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "Follow every step",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "What is the percentage purity of 18 carat gold?",
+       "18 ÷ 24 × 100 → **75%**."
+      ],
+      [
+       "How much pure gold is there in a 12 g ornament of 22 carat?",
+       "12 × 22 ÷ 24 → **11 g**."
+      ],
+      [
+       "How much of other metals is there in a 20 g ornament of 18 carat?",
+       "Pure = 20 × 18 ÷ 24 = 15. 20 − 15 → **5 g**."
+      ],
+      [
+       "The configuration of an element is 2, 8, 2. Is it a metal or a nonmetal? Which ion does it form?",
+       "Outermost shell has 2 (up to 3) → **metal**. It loses 2 electrons → **positive ion, +2**."
+      ],
+      [
+       "The configuration of an element is 2, 8, 6. How many electrons will it accept?",
+       "8 − 6 → **2**. So it is a nonmetal and the charge on the ion is −2."
+      ],
+      [
+       "Odd one out: gold, silver, iron, diamond.",
+       "The first three are metals. Diamond is an allotrope of carbon → **diamond**."
+      ],
+      [
+       "Odd one out: C, Br, S, P.",
+       "C, S, P are solids. Bromine is a liquid → **Br**."
+      ],
+      [
+       "Odd one out: brass, bronze, iron, steel.",
+       "The other three are alloys. Iron is an element → **iron**."
+      ],
+      [
+       "A nail does not rust in boiled water with a layer of oil on it. Why?",
+       "Boiling drives out the air in the water. Oil does not let new air in → **no oxygen is available**."
+      ],
+      [
+       "Which is not a way to prevent corrosion: paint, oil, zinc plating, dipping in water?",
+       "Water increases corrosion → **dipping in water**."
+      ]
+     ]
+    }
+   ],
+   "n": 23
+  },
+  {
+   "t": "step",
+   "title": "Try it yourself",
+   "goal": "Cover the answer and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "15 questions, answer in brackets",
+     "items": [
+      "Metals that are liquid at room temperature? [Mercury, gallium]",
+      "Liquid nonmetal? [Bromine]",
+      "Nonmetal that conducts electricity? [Graphite]",
+      "Metal that is not a good conductor of heat and electricity? [Lead]",
+      "Hardest natural substance? [Diamond]",
+      "In which group is silicon? [Metalloids]",
+      "Ion of Al? [Al³⁺]",
+      "What is the nature of metal oxides? [Basic]",
+      "SO₃ + H₂O → ? [H₂SO₄]",
+      "In what is sodium kept? [Kerosene]",
+      "What percentage is 12 carat? [50%]",
+      "What turns silver black? [Hydrogen sulphide]",
+      "Constituents of bronze? [Copper and tin]",
+      "Forming a sheet on hammering is called? [Malleability]",
+      "8 g, 18 carat: how much pure gold? [6 g]"
+     ]
+    }
+   ],
+   "n": 24
+  },
+  {
+   "t": "step",
+   "title": "Revision: the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is ready",
+     "items": [
+      "Metals: lustre, wire, sheet, good conductors, sound.",
+      "Exceptions: mercury and gallium are liquid, Na and K are soft, lead is not a good conductor.",
+      "Graphite conducts, diamond is the hardest, bromine is liquid.",
+      "A metal loses: cation. A nonmetal accepts: anion.",
+      "Oxide of a metal is basic, that of a nonmetal is acidic.",
+      "Purity = carat ÷ 24 × 100.",
+      "Iron reddish, copper green, silver black.",
+      "Brass = copper + zinc, bronze = copper + tin."
+     ]
+    }
+   ],
+   "n": 25
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Carat",
+       "24 = 100, 18 = 75, 12 = 50. Estimate the numbers in between."
+      ],
+      [
+       "Metal or nonmetal",
+       "Last number 1, 2, 3 means metal. 4 to 7 means nonmetal."
+      ],
+      [
+       "Wire or sheet",
+       "Ductility = wire (think of a duct, a narrow hole). Malleability = sheet (think of a mallet, a hammer)."
+      ],
+      [
+       "Rust",
+       "No air or no water means no rust."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 26
+  },
+  {
+   "t": "trap",
+   "title": "Common mistakes",
+   "items": [
+    "Ductility means wire, malleability means sheet. Do not interchange them.",
+    "Qutub Minar is not made of an alloy. The iron pillar in its premises is. In the paper the answer was given as \"Qutub Minar\".",
+    "The green deposit on copper is due to CO₂, not oxygen.",
+    "Nonmetals do not react with dilute acids.",
+    "A cation is positively charged, even though it has \"lost\" electrons.",
+    "Nonmetals do not react with dilute acids. Metal + dilute acid = salt + hydrogen (a \"pop\" with a burning splinter).",
+    "The Statue of Liberty is made of copper, so it turned green (copper carbonate). That is not rust.",
+    "Pure (24 carat) gold is soft, so gold of 22 carat or less is used for ornaments.",
+    "Most questions in the exam ask the \"exception\", not the rule. Recall the exceptions first."
+   ]
+  }
+ ]
+}

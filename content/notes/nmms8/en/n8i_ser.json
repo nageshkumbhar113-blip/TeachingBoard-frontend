@@ -1,0 +1,1150 @@
+{
+ "id": "n8i_ser",
+ "lesson": "संख्या व अक्षर मालिका, चुकीचे पद",
+ "full": 1,
+ "title": "Number and letter series, wrong term",
+ "sub": "Difference, times, squares and cubes, double series, wrong term, series of letters and signs",
+ "read_min": 55,
+ "paper_q": "About 9 questions",
+ "src": "Balbharati Std 7-8 (own words); past NMMS papers 2020-2026",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Wrong term in an alternating series",
+     "form": "Solve the example",
+     "keys": [
+      "wrongAlt"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Descending series",
+     "form": "Solve the example",
+     "keys": [
+      "seriesDown"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Number series",
+     "form": "Solve the example",
+     "keys": [
+      "series"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Wrong term in the series",
+     "form": "Solve the example",
+     "keys": [
+      "wrongTerm"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Letter series",
+     "form": "Solve the example",
+     "keys": [
+      "letters"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Number series, more kinds",
+     "form": "Solve the example",
+     "keys": [
+      "r7series2"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Symbol series",
+     "form": "Solve the example",
+     "keys": [
+      "symSeries"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "How the paper asks it",
+   "goal": "48 past questions, 2020-21, 2021-22, 2022-23, 2023-24, 2024-25, 2025-26",
+   "min": 2,
+   "blocks": [],
+   "say": [
+    "Past NMMS papers have asked 48 questions on this lesson. All of them are given at the end with solutions."
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Number and letter series, wrong term",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "What a series is, and four tests"
+      },
+      {
+       "h": "Series of differences: going up and coming down"
+      },
+      {
+       "h": "Series of squares, cubes and primes"
+      },
+      {
+       "h": "Multiplying and adding together"
+      },
+      {
+       "h": "Two series in one"
+      },
+      {
+       "h": "Series of the sum of digits"
+      },
+      {
+       "h": "Finding the wrong term"
+      },
+      {
+       "h": "Letter series"
+      },
+      {
+       "h": "Letters with numbers, and signs"
+      }
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Definitions",
+     "items": [
+      "**Series:** terms set one after another by a fixed rule.",
+      "**Term:** each number, letter group or sign of the series.",
+      "**Difference:** the next term minus the term before it.",
+      "**Difference of differences:** the difference in the row of differences. If it is the same, you have the rule.",
+      "**Double series:** two separate series written together, one term of each by turns.",
+      "**Wrong term:** the only term that breaks the rule of the series."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Order of solving a series",
+   "goal": "Four tests for every series",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 432 128\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"8.64\" y=\"8\" width=\"69.12\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"43.2\" y=\"29\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"16\">6</text><rect x=\"95.04000000000002\" y=\"8\" width=\"69.12\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"129.60000000000002\" y=\"29\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"16\">22</text><rect x=\"181.44\" y=\"8\" width=\"69.12\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"216\" y=\"29\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"16\">46</text><rect x=\"267.84000000000003\" y=\"8\" width=\"69.12\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"302.40000000000003\" y=\"29\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"16\">78</text><rect x=\"354.24\" y=\"8\" width=\"69.12\" height=\"30\" fill=\"#fff3bf\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"388.8\" y=\"29\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"16\">?</text><line x1=\"55.29600000000001\" y1=\"44\" x2=\"80.4\" y2=\"54\" stroke=\"#888\" stroke-width=\"1\"/><line x1=\"117.504\" y1=\"44\" x2=\"92.4\" y2=\"54\" stroke=\"#888\" stroke-width=\"1\"/><text x=\"86.4\" y=\"66\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"14\">+16</text><line x1=\"141.69600000000003\" y1=\"44\" x2=\"166.8\" y2=\"54\" stroke=\"#888\" stroke-width=\"1\"/><line x1=\"203.904\" y1=\"44\" x2=\"178.8\" y2=\"54\" stroke=\"#888\" stroke-width=\"1\"/><text x=\"172.8\" y=\"66\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"14\">+24</text><line x1=\"228.09600000000006\" y1=\"44\" x2=\"253.20000000000005\" y2=\"54\" stroke=\"#888\" stroke-width=\"1\"/><line x1=\"290.30400000000003\" y1=\"44\" x2=\"265.20000000000005\" y2=\"54\" stroke=\"#888\" stroke-width=\"1\"/><text x=\"259.20000000000005\" y=\"66\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"14\">+32</text><line x1=\"314.49600000000004\" y1=\"44\" x2=\"339.6\" y2=\"54\" stroke=\"#888\" stroke-width=\"1\"/><line x1=\"376.704\" y1=\"44\" x2=\"351.6\" y2=\"54\" stroke=\"#888\" stroke-width=\"1\"/><text x=\"345.6\" y=\"66\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"14\">+40</text><line x1=\"98.49600000000002\" y1=\"74\" x2=\"123.60000000000002\" y2=\"84\" stroke=\"#888\" stroke-width=\"1\"/><line x1=\"160.704\" y1=\"74\" x2=\"135.60000000000002\" y2=\"84\" stroke=\"#888\" stroke-width=\"1\"/><text x=\"129.60000000000002\" y=\"96\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"14\">+8</text><line x1=\"184.89600000000002\" y1=\"74\" x2=\"210\" y2=\"84\" stroke=\"#888\" stroke-width=\"1\"/><line x1=\"247.10399999999998\" y1=\"74\" x2=\"222\" y2=\"84\" stroke=\"#888\" stroke-width=\"1\"/><text x=\"216\" y=\"96\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"14\">+8</text><line x1=\"271.29600000000005\" y1=\"74\" x2=\"296.40000000000003\" y2=\"84\" stroke=\"#888\" stroke-width=\"1\"/><line x1=\"333.504\" y1=\"74\" x2=\"308.40000000000003\" y2=\"84\" stroke=\"#888\" stroke-width=\"1\"/><text x=\"302.40000000000003\" y=\"96\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"14\">+8</text><text x=\"216\" y=\"116\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"13\">? = 78 + 40 = 118</text></svg>",
+       "say": "The differences are sixteen, twenty-four, thirty-two. They grow by eight each time. So the next difference is forty and the next term is one hundred eighteen."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Order of solving a series",
+     "items": [
+      "Test 1: write the **differences**. Are they the same? Do they grow by a rule?",
+      "Test 2: look for **times**. Is the next term near double, three times or half?",
+      "Test 3: recall **squares and cubes**. Are the numbers near 1, 4, 9 or 1, 8, 27?",
+      "Test 4: do the numbers go up and down? Then there are **two series** together."
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "Test a rule on at least **three pairs**. Many rules fit one pair.",
+      "Put the answer in the series and read it once fully."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Series of differences",
+   "goal": "Write the row of differences",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Kinds of differences",
+     "head": [
+      "Series",
+      "Differences",
+      "Next term"
+     ],
+     "rows": [
+      [
+       "7, 12, 17, 22",
+       "same, +5",
+       "27"
+      ],
+      [
+       "1, 5, 13, 25, 41",
+       "+4, +8, +12, +16",
+       "61"
+      ],
+      [
+       "7, 11, 20, 36, 61",
+       "squares: +4, +9, +16, +25",
+       "97"
+      ],
+      [
+       "2, 4, 7, 12, 19",
+       "primes: +2, +3, +5, +7",
+       "30"
+      ],
+      [
+       "34, 23, 14, 7, 2",
+       "coming down: −11, −9, −7, −5",
+       "−1"
+      ],
+      [
+       "28, 33, 31, 36, 34",
+       "+5, −2 by turns",
+       "39"
+      ],
+      [
+       "100, 97, 91, 82, 70",
+       "−3, −6, −9, −12",
+       "55"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "**Series coming down:** the difference also changes. After −11, −9, −7, −5 comes −3. Do not use the last difference again.",
+      "**Difference taken twice:** in 0.5, 2, 4.5, 9, 16.5 the differences are 1.5, 2.5, 4.5, 7.5. Their differences are 1, 2, 3.",
+      "So the next difference is 11.5 and the next term is 28.",
+      "In a series coming down the answer can be **negative**. 2 − 3 = −1."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Squares, cubes and prime numbers",
+   "goal": "Look near the numbers you know",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Series made by a formula",
+     "head": [
+      "Series",
+      "Rule",
+      "Next term"
+     ],
+     "rows": [
+      [
+       "4, 9, 25, 49",
+       "squares of primes",
+       "121"
+      ],
+      [
+       "2, 9, 28, 65",
+       "n³ + 1",
+       "126"
+      ],
+      [
+       "2, 3, 10, 29, 66",
+       "n³ + 2, from n = 0",
+       "127"
+      ],
+      [
+       "5, 24, 61, 122, 213",
+       "n³ − 3, from n = 2",
+       "340"
+      ],
+      [
+       "2, 16, 54, 128",
+       "2 × n³",
+       "250"
+      ],
+      [
+       "2, 3, 10, 15, 26",
+       "n² + 1 and n² − 1 by turns",
+       "35"
+      ],
+      [
+       "0, 3, 8, 15, 24",
+       "n² − 1",
+       "35"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "4, 9, 25, 49 does not have 16 and 36. So these are squares of **prime** numbers, not of all numbers.",
+      "If the terms are near 1, 8, 27, 64, 125, 216, 343, test cubes.",
+      "The rule can change by turns: + 1 once, − 1 the next time."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Multiplying and adding together",
+   "goal": "Next term near double or three times",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Rules of two operations",
+     "head": [
+      "Series",
+      "Rule",
+      "Next term"
+     ],
+     "rows": [
+      [
+       "3, 7, 15, 31",
+       "× 2 + 1",
+       "63"
+      ],
+      [
+       "8, 14, 26, 50",
+       "× 2 − 2",
+       "98"
+      ],
+      [
+       "7, 10, 17, 32, 63",
+       "× 2 − 4, − 3, − 2, − 1, − 0",
+       "126"
+      ],
+      [
+       "2, 5, 13, 36, 104",
+       "× 3 − 1, − 2, − 3, − 4, − 5",
+       "307"
+      ],
+      [
+       "231, 118, 61, 32, 17",
+       "add 5, 4, 3, 2, 1, then ÷ 2",
+       "9"
+      ],
+      [
+       "7, 23, 49, 149",
+       "× 3 + 2, × 2 + 3 by turns",
+       "301"
+      ],
+      [
+       "2, 5, 10, 13, 26, 29",
+       "+ 3, × 2 by turns",
+       "58"
+      ],
+      [
+       "1, 2, 5, 16, 65",
+       "× 1 + 1, × 2 + 1, × 3 + 1",
+       "326"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "**How to know it:** divide two big neighbours. 104 ÷ 36 is about 3. So 36 × 3 = 108 and 108 − 4 = 104.",
+      "In small terms the division cheats you. Always take the **last** two terms."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Two series in one",
+   "goal": "Separate the terms by turns",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 432 162\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"7\" y=\"62\" width=\"42\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"28\" y=\"83\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">2</text><path d=\"M28 60 Q82 24 136 60\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"82\" y=\"34\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"14\">+3</text><rect x=\"61\" y=\"62\" width=\"42\" height=\"30\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"82\" y=\"83\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">17</text><path d=\"M82 94 Q136 130 190 94\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"136\" y=\"132\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"14\">−5</text><rect x=\"115\" y=\"62\" width=\"42\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"136\" y=\"83\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">5</text><path d=\"M136 60 Q190 24 244 60\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"190\" y=\"34\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"14\">+4</text><rect x=\"169\" y=\"62\" width=\"42\" height=\"30\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"190\" y=\"83\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">12</text><path d=\"M190 94 Q244 130 298 94\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"244\" y=\"132\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"14\">−4</text><rect x=\"223\" y=\"62\" width=\"42\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"244\" y=\"83\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">9</text><path d=\"M244 60 Q298 24 352 60\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"298\" y=\"34\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"14\">+5</text><rect x=\"277\" y=\"62\" width=\"42\" height=\"30\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"298\" y=\"83\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">8</text><path d=\"M298 94 Q352 130 406 94\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"352\" y=\"132\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"14\">−3</text><rect x=\"331\" y=\"62\" width=\"42\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"352\" y=\"83\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">14</text><rect x=\"385\" y=\"62\" width=\"42\" height=\"30\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"406\" y=\"83\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">?</text><text x=\"216\" y=\"14\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"13\">First series: 2, 5, 9, 14</text><text x=\"216\" y=\"156\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">Second series: 17, 12, 8, ? → 5</text></svg>",
+       "say": "The blue terms two, five, nine, fourteen go up. The orange terms seventeen, twelve, eight come down. So the next term is five."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Two series in one",
+     "items": [
+      "**How to know it:** the number is big once and small once. Or the series is long, with seven or eight terms.",
+      "In 13, 14, 27, 27, 55, ?, 111, 105 the first series is 13, 27, 55, 111, that is × 2 + 1.",
+      "The second is 14, 27, ?, 105, that is × 2 − 1. So ? = 53.",
+      "In 89, 78, 86, 80, 85, 82, 83 one series is 78, 80, 82. The other must be 89, 87, 85, 83. So **86 is wrong**."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Series of the sum of digits",
+   "goal": "When the differences show no rule",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Series of the sum of digits",
+     "items": [
+      "In 13, 17, 25, 32, 37, 47, 58 the **sum of its digits** is added to each term.",
+      "13 + 4 = 17, 17 + 8 = 25, 25 + 7 = 32, 32 + 5 = 37. At the end 58 + 13 = 71.",
+      "In 35, 99, 423, 504 the **square** of the sum of digits is added. 35 + 8² = 99, 99 + 18² = 423.",
+      "Then 423 + 9² = 504 and 504 + 9² = 585."
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "Remember this trick when you see strange differences like 4, 8, 7, 5, 10, 11."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "The wrong term of a series",
+   "goal": "Stop where the rule breaks",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 432 100\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"6.171428571428571\" y=\"8\" width=\"49.371428571428574\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"30.857142857142858\" y=\"29\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"16\">8</text><rect x=\"67.88571428571429\" y=\"8\" width=\"49.371428571428574\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"92.57142857142857\" y=\"29\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"16\">13</text><rect x=\"129.6\" y=\"8\" width=\"49.371428571428574\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"154.28571428571428\" y=\"29\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"16\">21</text><rect x=\"191.31428571428572\" y=\"8\" width=\"49.371428571428574\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"216\" y=\"29\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"16\">32</text><rect x=\"253.02857142857144\" y=\"8\" width=\"49.371428571428574\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"277.7142857142857\" y=\"29\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"16\">47</text><rect x=\"314.7428571428571\" y=\"8\" width=\"49.371428571428574\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"339.4285714285714\" y=\"29\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"16\">63</text><rect x=\"376.4571428571428\" y=\"8\" width=\"49.371428571428574\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"401.1428571428571\" y=\"29\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"16\">83</text><line x1=\"39.49714285714286\" y1=\"44\" x2=\"55.714285714285715\" y2=\"54\" stroke=\"#888\" stroke-width=\"1\"/><line x1=\"83.93142857142857\" y1=\"44\" x2=\"67.71428571428572\" y2=\"54\" stroke=\"#888\" stroke-width=\"1\"/><text x=\"61.714285714285715\" y=\"66\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"14\">+5</text><line x1=\"101.21142857142857\" y1=\"44\" x2=\"117.42857142857143\" y2=\"54\" stroke=\"#888\" stroke-width=\"1\"/><line x1=\"145.6457142857143\" y1=\"44\" x2=\"129.42857142857144\" y2=\"54\" stroke=\"#888\" stroke-width=\"1\"/><text x=\"123.42857142857143\" y=\"66\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"14\">+8</text><line x1=\"162.9257142857143\" y1=\"44\" x2=\"179.14285714285714\" y2=\"54\" stroke=\"#888\" stroke-width=\"1\"/><line x1=\"207.35999999999999\" y1=\"44\" x2=\"191.14285714285714\" y2=\"54\" stroke=\"#888\" stroke-width=\"1\"/><text x=\"185.14285714285714\" y=\"66\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"14\">+11</text><line x1=\"224.64000000000001\" y1=\"44\" x2=\"240.85714285714286\" y2=\"54\" stroke=\"#888\" stroke-width=\"1\"/><line x1=\"269.07428571428574\" y1=\"44\" x2=\"252.85714285714286\" y2=\"54\" stroke=\"#888\" stroke-width=\"1\"/><text x=\"246.85714285714286\" y=\"66\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"14\">+15</text><line x1=\"286.3542857142857\" y1=\"44\" x2=\"302.57142857142856\" y2=\"54\" stroke=\"#888\" stroke-width=\"1\"/><line x1=\"330.7885714285714\" y1=\"44\" x2=\"314.57142857142856\" y2=\"54\" stroke=\"#888\" stroke-width=\"1\"/><text x=\"308.57142857142856\" y=\"66\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"14\">+16</text><line x1=\"348.06857142857143\" y1=\"44\" x2=\"364.2857142857143\" y2=\"54\" stroke=\"#888\" stroke-width=\"1\"/><line x1=\"392.5028571428571\" y1=\"44\" x2=\"376.2857142857143\" y2=\"54\" stroke=\"#888\" stroke-width=\"1\"/><text x=\"370.2857142857143\" y=\"66\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"14\">+20</text><text x=\"216\" y=\"88\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"13\">Differences grow by 3: +14, +17 needed. So 47 is wrong, 46 is right</text></svg>",
+       "say": "The differences five, eight, eleven grow by three. Next we need fourteen and seventeen. For this, forty-six must come in place of forty-seven."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "The wrong term of a series",
+     "items": [
+      "A wrong term spoils **two differences**: the one before it and the one after it.",
+      "So the term **between** the two spoiled differences is wrong.",
+      "Put the right number in its place and check all the differences again.",
+      "**Series by turns:** first separate the two series. Then see the differences in each."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Wrong terms from past papers",
+     "head": [
+      "Series",
+      "Rule",
+      "Wrong → right"
+     ],
+     "rows": [
+      [
+       "5, 27, 61, 122, 213",
+       "n³ − 3",
+       "27 → 24"
+      ],
+      [
+       "8, 14, 26, 48, 98",
+       "× 2 − 2",
+       "48 → 50"
+      ],
+      [
+       "10, 14, 28, 32, 64, 68, 132",
+       "+ 4, × 2",
+       "132 → 136"
+      ],
+      [
+       "7, 11, 20, 34, 61, 97",
+       "adding squares",
+       "34 → 36"
+      ],
+      [
+       "2, 3, 10, 15, 24, 35",
+       "n² + 1, n² − 1",
+       "24 → 26"
+      ]
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Letter series",
+   "goal": "A separate series for each place",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 432 148\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"37\" y=\"8\" width=\"36\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"55\" y=\"29\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">B</text><rect x=\"37\" y=\"48\" width=\"36\" height=\"30\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"55\" y=\"69\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">X</text><rect x=\"37\" y=\"88\" width=\"36\" height=\"30\" fill=\"#d5f5e3\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"55\" y=\"109\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">D</text><rect x=\"144\" y=\"8\" width=\"36\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"162\" y=\"29\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">E</text><text x=\"109\" y=\"29\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"14\">+3</text><rect x=\"144\" y=\"48\" width=\"36\" height=\"30\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"162\" y=\"69\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">U</text><text x=\"109\" y=\"69\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"14\">−3</text><rect x=\"144\" y=\"88\" width=\"36\" height=\"30\" fill=\"#d5f5e3\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"162\" y=\"109\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">G</text><text x=\"109\" y=\"109\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"14\">+3</text><rect x=\"251\" y=\"8\" width=\"36\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"269\" y=\"29\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">H</text><text x=\"216\" y=\"29\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"14\">+3</text><rect x=\"251\" y=\"48\" width=\"36\" height=\"30\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"269\" y=\"69\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">R</text><text x=\"216\" y=\"69\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"14\">−3</text><rect x=\"251\" y=\"88\" width=\"36\" height=\"30\" fill=\"#d5f5e3\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"269\" y=\"109\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">J</text><text x=\"216\" y=\"109\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"14\">+3</text><rect x=\"358\" y=\"8\" width=\"36\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"376\" y=\"29\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">K</text><text x=\"323\" y=\"29\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"14\">+3</text><rect x=\"358\" y=\"48\" width=\"36\" height=\"30\" fill=\"#fdebd0\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"376\" y=\"69\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">O</text><text x=\"323\" y=\"69\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"14\">−3</text><rect x=\"358\" y=\"88\" width=\"36\" height=\"30\" fill=\"#d5f5e3\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"376\" y=\"109\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">M</text><text x=\"323\" y=\"109\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"14\">+3</text><text x=\"216\" y=\"143\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"13\">Each row = one separate series</text></svg>",
+       "say": "The first letter of each group goes three ahead. The middle letter comes three back. The third letter goes three ahead. So the next group is K O M."
+      },
+      {
+       "svg": "<svg viewBox=\"0 0 432 88\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"10\" y1=\"45\" x2=\"425\" y2=\"45\" stroke=\"#888\" stroke-width=\"2\"/><circle cx=\"17.95\" cy=\"45\" r=\"2\" fill=\"#888\" stroke=\"#888\" stroke-width=\"2\"/><circle cx=\"33.85\" cy=\"45\" r=\"2\" fill=\"#888\" stroke=\"#888\" stroke-width=\"2\"/><circle cx=\"49.75\" cy=\"45\" r=\"2\" fill=\"#888\" stroke=\"#888\" stroke-width=\"2\"/><circle cx=\"65.65\" cy=\"45\" r=\"2\" fill=\"#888\" stroke=\"#888\" stroke-width=\"2\"/><circle cx=\"81.55\" cy=\"45\" r=\"12\" fill=\"#fdebd0\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"81.55\" y=\"50\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"15\">E</text><text x=\"81.55\" y=\"76\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"14\">5</text><circle cx=\"97.45\" cy=\"45\" r=\"2\" fill=\"#888\" stroke=\"#888\" stroke-width=\"2\"/><circle cx=\"113.35000000000001\" cy=\"45\" r=\"2\" fill=\"#888\" stroke=\"#888\" stroke-width=\"2\"/><circle cx=\"129.25\" cy=\"45\" r=\"2\" fill=\"#888\" stroke=\"#888\" stroke-width=\"2\"/><circle cx=\"145.15\" cy=\"45\" r=\"2\" fill=\"#888\" stroke=\"#888\" stroke-width=\"2\"/><circle cx=\"161.05\" cy=\"45\" r=\"12\" fill=\"#fdebd0\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"161.05\" y=\"50\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"15\">J</text><text x=\"161.05\" y=\"76\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"14\">10</text><circle cx=\"176.95000000000002\" cy=\"45\" r=\"2\" fill=\"#888\" stroke=\"#888\" stroke-width=\"2\"/><circle cx=\"192.85\" cy=\"45\" r=\"2\" fill=\"#888\" stroke=\"#888\" stroke-width=\"2\"/><circle cx=\"208.75\" cy=\"45\" r=\"2\" fill=\"#888\" stroke=\"#888\" stroke-width=\"2\"/><circle cx=\"224.65\" cy=\"45\" r=\"2\" fill=\"#888\" stroke=\"#888\" stroke-width=\"2\"/><circle cx=\"240.55\" cy=\"45\" r=\"12\" fill=\"#fdebd0\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"240.55\" y=\"50\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"15\">O</text><text x=\"240.55\" y=\"76\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"14\">15</text><circle cx=\"256.45000000000005\" cy=\"45\" r=\"2\" fill=\"#888\" stroke=\"#888\" stroke-width=\"2\"/><circle cx=\"272.35\" cy=\"45\" r=\"2\" fill=\"#888\" stroke=\"#888\" stroke-width=\"2\"/><circle cx=\"288.25\" cy=\"45\" r=\"2\" fill=\"#888\" stroke=\"#888\" stroke-width=\"2\"/><circle cx=\"304.15000000000003\" cy=\"45\" r=\"2\" fill=\"#888\" stroke=\"#888\" stroke-width=\"2\"/><circle cx=\"320.05\" cy=\"45\" r=\"12\" fill=\"#fdebd0\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"320.05\" y=\"50\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"15\">T</text><text x=\"320.05\" y=\"76\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"14\">20</text><circle cx=\"335.95\" cy=\"45\" r=\"2\" fill=\"#888\" stroke=\"#888\" stroke-width=\"2\"/><circle cx=\"351.85\" cy=\"45\" r=\"2\" fill=\"#888\" stroke=\"#888\" stroke-width=\"2\"/><circle cx=\"367.75\" cy=\"45\" r=\"2\" fill=\"#888\" stroke=\"#888\" stroke-width=\"2\"/><circle cx=\"383.65000000000003\" cy=\"45\" r=\"2\" fill=\"#888\" stroke=\"#888\" stroke-width=\"2\"/><circle cx=\"399.55\" cy=\"45\" r=\"12\" fill=\"#fdebd0\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"399.55\" y=\"50\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"15\">Y</text><text x=\"399.55\" y=\"76\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"14\">25</text><circle cx=\"415.45\" cy=\"45\" r=\"2\" fill=\"#888\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"216\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"14\">EJOTY: letters of the table of five</text></svg>",
+       "say": "Find the numbers of letters at once from the letters of the table of five."
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Rules of letter series",
+     "head": [
+      "Series",
+      "Rule",
+      "Next term"
+     ],
+     "rows": [
+      [
+       "BEH, KNQ, TWZ",
+       "all +9",
+       "CFI"
+      ],
+      [
+       "ZWU, TQO, NKI",
+       "all −6",
+       "HEC"
+      ],
+      [
+       "DGM, GKR, JOW, MSB",
+       "+3, +4, +5",
+       "PWG"
+      ],
+      [
+       "NMS, QKP, TIM, WGJ",
+       "+3, −2, −3",
+       "ZEG"
+      ],
+      [
+       "RE, PG, MJ, IN",
+       "−2, −3, −4, −5 and +2, +3, +4, +5",
+       "DS"
+      ],
+      [
+       "YBT, WDM, TGG, PKB",
+       "−2 to −5; +2 to +5; −7, −6, −5, −4",
+       "KPX"
+      ],
+      [
+       "CGX, FKS, ION, LSI",
+       "+3, +4, −5",
+       "OWD"
+      ],
+      [
+       "PDW, KIR, FNM",
+       "−5, +5, −5",
+       "ASH"
+      ],
+      [
+       "RLA, PNB, NPC",
+       "−2, +2, +1",
+       "LRD"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "**Double letter series:** in AZ, MN, BY, LO, CX, ? one series is AZ, BY, CX and the other is MN, LO, KP.",
+      "When you cross Z, count from A again. W + 5 = B.",
+      "In C E G ? X V T ? the first series goes +2 and the second −2. The answer is I and R."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Letters with numbers",
+   "goal": "Both series are separate",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Mixed series",
+     "head": [
+      "Series",
+      "Rule of the letter and of the number",
+      "Missing term"
+     ],
+     "rows": [
+      [
+       "W23, Y25, B28, ?, K37",
+       "both +2, +3, +4, +5",
+       "F32"
+      ],
+      [
+       "S1, U8, ?, Y64, A125",
+       "letter +2, number is a cube",
+       "W27"
+      ],
+      [
+       "D1S, G4V, J9Y, M16B",
+       "letters +3, number is a square",
+       "P25E"
+      ],
+      [
+       "1 to 6 again and again, 14th digit?",
+       "14 ÷ 6 leaves 2",
+       "2"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "**Repeating series:** divide by the length of the group. The remainder tells the place in the group. If it is 0, take the last term of the group."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Following a sign",
+   "goal": "See how one sign travels",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 432 72\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"8\" y=\"10\" width=\"98\" height=\"34\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"22\" cy=\"27\" r=\"9\" fill=\"#222\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"45.5\" cy=\"27\" r=\"9\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M69 17 l10 19 h-20z\" fill=\"#1e7d32\" stroke=\"#1e7d32\" stroke-width=\"2\"/><rect x=\"83.5\" y=\"18\" width=\"18\" height=\"18\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><rect x=\"114\" y=\"10\" width=\"98\" height=\"34\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"128\" cy=\"27\" r=\"9\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M151.5 17 l10 19 h-20z\" fill=\"#1e7d32\" stroke=\"#1e7d32\" stroke-width=\"2\"/><rect x=\"166\" y=\"18\" width=\"18\" height=\"18\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"198.5\" cy=\"27\" r=\"9\" fill=\"#222\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"220\" y=\"10\" width=\"98\" height=\"34\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M234 17 l10 19 h-20z\" fill=\"#1e7d32\" stroke=\"#1e7d32\" stroke-width=\"2\"/><rect x=\"248.5\" y=\"18\" width=\"18\" height=\"18\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"281\" cy=\"27\" r=\"9\" fill=\"#222\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"304.5\" cy=\"27\" r=\"9\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"326\" y=\"10\" width=\"98\" height=\"34\" fill=\"#fff3bf\" stroke=\"#c0392b\" stroke-width=\"2\"/><rect x=\"331\" y=\"18\" width=\"18\" height=\"18\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"363.5\" cy=\"27\" r=\"9\" fill=\"#222\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"387\" cy=\"27\" r=\"9\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M410.5 17 l10 19 h-20z\" fill=\"#1e7d32\" stroke=\"#1e7d32\" stroke-width=\"2\"/><text x=\"216\" y=\"64\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"13\">Each time the first sign goes to the end</text></svg>",
+       "say": "Each time the first sign goes to the end. The other signs move one place ahead."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Following a sign",
+     "items": [
+      "Pick one clear sign. Write at which place it is in each term.",
+      "If the places are 1, 4, 3, 2, the signs are turning to the **left**.",
+      "In αβθπ, βθπα, ?, παβθ the first sign goes to the end each time. So ? = θπαβ.",
+      "After you fix the next term, check it with one more sign."
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Formulae",
+   "goal": "all formulae in one table",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulae",
+     "head": [
+      "What",
+      "Formula",
+      "Signs / unit"
+     ],
+     "rows": [
+      [
+       "Same difference",
+       "last term + difference",
+       "7, 12, 17 → 22"
+      ],
+      [
+       "n-th term",
+       "first term + (n − 1) × difference",
+       "if the difference is the same"
+      ],
+      [
+       "Series of squares",
+       "n², n² + 1, n² − 1",
+       "1, 4, 9, 16, 25"
+      ],
+      [
+       "Series of cubes",
+       "n³, n³ + 1, n³ − 1",
+       "1, 8, 27, 64, 125"
+      ],
+      [
+       "Consecutive product",
+       "n × (n + 1)",
+       "2, 6, 12, 20, 30"
+      ],
+      [
+       "Prime numbers",
+       "2, 3, 5, 7, 11, 13, 17, 19, 23, 29",
+       "learn by heart"
+      ],
+      [
+       "Repeating group",
+       "place ÷ length of the group, see the remainder",
+       "remainder 0 = last term"
+      ]
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Wrong term in an alternating series",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "Write every other term separately: 74, 76, 72, 71 and 68, 67, 66, 65. Now both are easy series — where the difference breaks once, that is the wrong term (76)."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "Take every other term, make two small series — 20 seconds."
+     ]
+    }
+   ],
+   "say": [
+    "This series walks in two kinds of steps: one back, one forward — again and again."
+   ],
+   "keys": [
+    "wrongAlt"
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Descending series",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "Write the row of differences: −19, −18, −17, −16, −15. The next difference is now easy, and putting it on 106 gives 92."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "Write the differences under the series; the rule shows in two lines."
+     ]
+    }
+   ],
+   "say": [
+    "Going down stairs whose steps get smaller and smaller: the number goes down, but the amount"
+   ],
+   "keys": [
+    "seriesDown"
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Number series",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "First write the differences: +19, +37, +61, +91. If they are not equal, try multiplying or squares (8, 27, 64 ). Last, put the answer into the series — right only if the rule fits."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "Check in this order: differences → multiplying → squares/cubes."
+     ]
+    }
+   ],
+   "say": [
+    "A number series hides a rule: equal steps (+5), growing steps (+3, +5, +7), multiplying (×2),"
+   ],
+   "keys": [
+    "series"
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Wrong term in the series",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "The row of differences: +4, +8, +9, +11, +13, +15. The term touching the broken differences is the wrong one (9)."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "After choosing, put the right number in its place and check all the differences."
+     ]
+    }
+   ],
+   "say": [
+    "Everyone in a line stands at the same distance, but one child is in the wrong"
+   ],
+   "keys": [
+    "wrongTerm"
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "Letter series",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "Remember EJOTY: E = 5, J = 10, O = 15, T = 20, Y = 25. Any letter's number in 2 seconds from these."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "Write numbers under the letters, then the differences."
+     ]
+    }
+   ],
+   "say": [
+    "Letters are numbered houses: A = 1, B = 2 Z = 26. Give the letters"
+   ],
+   "keys": [
+    "letters"
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "Number series, more kinds",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "Write the differences: 9, 11, 13, 15, 17. So ? = 66."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "Once you have a rule, test it on every term, not only on one pair."
+     ]
+    }
+   ],
+   "say": [
+    "A number series hides its rule in the differences (primes, odd numbers), in multiplying (× 2"
+   ],
+   "keys": [
+    "r7series2"
+   ],
+   "n": 20
+  },
+  {
+   "t": "step",
+   "title": "Symbol series",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "Follow only ♡: place 1 → 2 → 3 → next 4. Any option without ♡ in place 4 is out; check one more sign the same way in the rest."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "Find the rule on the first two terms, check it on the third, then write the fourth."
+     ]
+    }
+   ],
+   "say": [
+    "This series is like children on a bench: every period one child gets up and sits"
+   ],
+   "keys": [
+    "symSeries"
+   ],
+   "n": 21
+  },
+  {
+   "t": "step",
+   "title": "Types of questions and how to solve them",
+   "goal": "Know the type, then use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Type",
+      "How to know it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Next term",
+       "Numbers going up",
+       "Difference → times → square, cube"
+      ],
+      [
+       "Series coming down",
+       "Numbers get smaller",
+       "See that the difference also changes"
+      ],
+      [
+       "Double series",
+       "Up and down, long series",
+       "Separate the terms by turns"
+      ],
+      [
+       "Wrong term",
+       "\"One term is wrong\"",
+       "The term between two spoiled differences"
+      ],
+      [
+       "Letter groups",
+       "Groups of three letters",
+       "Three series, one for each place"
+      ],
+      [
+       "Letters and numbers",
+       "W23, Y25",
+       "Solve both separately"
+      ],
+      [
+       "Signs",
+       "The same signs in a new order",
+       "Follow the place of one sign"
+      ]
+     ]
+    }
+   ],
+   "n": 22
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "Follow every step",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "4, 7, 12, 19, 28, ?",
+       "Differences +3, +5, +7, +9. Next +11 → **39**."
+      ],
+      [
+       "5, 9, 17, 33, 65, ?",
+       "Each term × 2 − 1. 65 × 2 − 1 → **129**."
+      ],
+      [
+       "3, 7, 19, 55, ?",
+       "× 3 − 2. 55 × 3 − 2 → **163**."
+      ],
+      [
+       "11, 13, 17, 25, 32, ?",
+       "Term + sum of its digits. 32 + 5 → **37**."
+      ],
+      [
+       "3, 20, 6, 17, 9, 14, 12, ?",
+       "First series 3, 6, 9, 12. Second 20, 17, 14, that is −3 → **11**."
+      ],
+      [
+       "Find the wrong term: 6, 12, 20, 30, 41, 56",
+       "2 × 3, 3 × 4, 4 × 5, 5 × 6, 6 × 7 = 42. So the wrong term → **41**."
+      ],
+      [
+       "CFI, GJM, KNQ, ?",
+       "Each place +4. K + 4 = O, N + 4 = R, Q + 4 = U → **ORU**."
+      ],
+      [
+       "AZ, CX, FU, JQ, ?",
+       "First letter +2, +3, +4, +5 → O. The second is its opposite letter L → **OL**."
+      ],
+      [
+       "B4, D16, F36, H64, ?",
+       "Letter +2 → J. Number = square of its place. 10² = 100 → **J100**."
+      ],
+      [
+       "The digits 1, 2, 3, 4, 5 are written again and again. Which digit is at the 48th place?",
+       "48 ÷ 5 leaves 3 → **3**."
+      ],
+      [
+       "Find the wrong term: 2, 8, 26, 80, 242, 726",
+       "Rule × 3 + 2. 242 × 3 + 2 = 728 → **726**."
+      ]
+     ]
+    }
+   ],
+   "n": 23
+  },
+  {
+   "t": "step",
+   "title": "Try it yourself",
+   "goal": "Cover the answer and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "15 questions, answer in brackets",
+     "items": [
+      "9, 16, 25, 36, ? [49]",
+      "120, 60, 30, 15, ? [7.5]",
+      "1, 3, 7, 13, 21, ? [31]",
+      "81, 27, 9, 3, ? [1]",
+      "1, 1, 2, 3, 5, 8, ? Sum of the last two terms. [13]",
+      "6, 11, 21, 41, ? Rule × 2 − 1. [81]",
+      "50, 45, 39, 32, 24, ? [15]",
+      "4, 30, 8, 25, 12, 20, ? [16]",
+      "Wrong term in 1, 8, 27, 65, 125? [65]",
+      "Wrong term in 3, 6, 12, 24, 46, 96? [46]",
+      "ACE, GIK, MOQ, ? [SUW]",
+      "ZA, YB, XC, ? [WD]",
+      "A1, C9, E25, G49, ? [I81]",
+      "M, P, T, Y, ? [E]",
+      "7, 26, 63, 124, ? [215]"
+     ]
+    }
+   ],
+   "n": 24
+  },
+  {
+   "t": "step",
+   "title": "Revision: the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is ready",
+     "items": [
+      "Order: difference → times → square, cube → two series → sum of digits.",
+      "Dividing the big terms tells you the times.",
+      "A series going up and down is a double series.",
+      "A wrong term spoils two differences.",
+      "In letter groups each place has its own series.",
+      "After Z count again from A.",
+      "In a repeating group find the remainder."
+     ]
+    }
+   ],
+   "n": 25
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Use the first letter",
+       "Find only the first letter of the group. Mostly two options go at once."
+      ],
+      [
+       "Last two terms",
+       "Decide × 2 or × 3 from the last two terms."
+      ],
+      [
+       "Odd or even",
+       "If all the terms are odd, first keep the even options aside."
+      ],
+      [
+       "Long series",
+       "On seeing seven or more terms, first test a double series."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 26
+  },
+  {
+   "t": "trap",
+   "title": "Common mistakes",
+   "items": [
+    "When the difference is changing, do not use the last difference again.",
+    "Do not mark the right value in place of the wrong term. The question asks which term is wrong.",
+    "After 4, 9, 25, 49 comes 121, not 81, because 9 is not a prime number.",
+    "In a double series, count and see in which series the question mark lies."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "kind": "n8x_sound",
+ "items": [
+  {
+   "title": "Frequency = vibrations ÷ time",
+   "goal": "Hz means vibrations in every second",
+   "demo": {
+    "title": "Frequency",
+    "q": "A tuning fork vibrates 2048 times in 4 seconds. What is its frequency?",
+    "opts": {
+     "A": "8192 Hz",
+     "B": "512 Hz",
+     "C": "2048 Hz",
+     "D": "256 Hz"
+    },
+    "steps": [
+     {
+      "h": "Step 1: in one second",
+      "board": [
+       "2048 ÷ 4 = 512 Hz"
+      ]
+     }
+    ],
+    "answer": "So the correct answer is B, 512 Hz.",
+    "trap": "2048 is the total number of vibrations, for 4 seconds.",
+    "tip": "Speed = frequency × wavelength. Given any two, you can find the third."
+   }
+  }
+ ]
+}

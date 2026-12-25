@@ -1,0 +1,987 @@
+{
+ "id": "n8i_odd",
+ "lesson": "वर्गीकरण — विसंगत पद",
+ "full": 1,
+ "title": "Classification: the odd one",
+ "sub": "Words, numbers and letter groups: find the rule of three, then the one that breaks it",
+ "read_min": 45,
+ "paper_q": "About 8 questions",
+ "src": "Balbharati Std 7-8 (own words); past NMMS papers 2020-2026",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Odd word out",
+     "form": "Solve the example",
+     "keys": [
+      "wordOdd"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Odd number out",
+     "form": "Solve the example",
+     "keys": [
+      "odd"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Odd letter group out",
+     "form": "Solve the example",
+     "keys": [
+      "letterOdd"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Odd number / pair out",
+     "form": "Solve the example",
+     "keys": [
+      "r7numOdd2"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Odd letter group out, more kinds",
+     "form": "Solve the example",
+     "keys": [
+      "r7letterOdd2"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Odd word out, more kinds",
+     "form": "Solve the example",
+     "keys": [
+      "r7wordOdd2"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Odd number out, more kinds",
+     "form": "Solve the example",
+     "keys": [
+      "n8q_oddNum"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "How the paper asks it",
+   "goal": "33 past questions, 2020-21, 2021-22, 2022-23, 2023-24, 2024-25, 2025-26",
+   "min": 2,
+   "blocks": [],
+   "say": [
+    "Past NMMS papers have asked 33 questions on this lesson. All of them are given at the end with solutions."
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Classification: the odd one",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "What the odd term is, and the method"
+      },
+      {
+       "h": "Groups of words and common subjects"
+      },
+      {
+       "h": "Fine differences of words"
+      },
+      {
+       "h": "Numbers: divisible, prime, square, cube"
+      },
+      {
+       "h": "Numbers: relation of digits, and pairs"
+      },
+      {
+       "h": "Letter groups: jumps"
+      },
+      {
+       "h": "Letter groups: rules on numbers"
+      },
+      {
+       "h": "Table of rules from past papers"
+      }
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Definitions",
+     "items": [
+      "**Classification:** keeping things with the same property in one group.",
+      "**Odd term:** the only term that does not follow the rule of the group. Three of the four follow it.",
+      "**Rule of the group:** the common property that joins three terms. You must be able to tell it in one sentence.",
+      "**Prime number:** a number with only two divisors, 1 and itself: 2, 3, 5, 7, 11. The number 1 is not prime.",
+      "**Perfect square:** the square of a whole number. Example: 361 = 19².",
+      "**Perfect cube:** the cube of a whole number. Example: 343 = 7³."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "How to find the odd term",
+   "goal": "Three against one",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 170\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><ellipse cx=\"160\" cy=\"80\" rx=\"140\" ry=\"68\" fill=\"#eafaf1\" stroke=\"#1e7d32\" stroke-width=\"3\"/><text x=\"160\" y=\"34\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"15\">Prime numbers</text><circle cx=\"80\" cy=\"80\" r=\"26\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"80\" y=\"86\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">113</text><circle cx=\"160\" cy=\"100\" r=\"26\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"160\" y=\"106\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">181</text><circle cx=\"235\" cy=\"80\" r=\"26\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"235\" y=\"86\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">149</text><circle cx=\"370\" cy=\"80\" r=\"28\" fill=\"#fdebd0\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"370\" y=\"86\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">133</text><text x=\"370\" y=\"128\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"15\">7 × 19</text><text x=\"160\" y=\"166\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Group of three</text><text x=\"370\" y=\"166\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"14\">Odd one</text></svg>",
+       "say": "One hundred thirteen, one hundred eighty-one and one hundred forty-nine are prime numbers. One hundred thirty-three is divisible by seven, so it is the odd one."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "How to find the odd term",
+     "items": [
+      "Step 1: read all four terms and find the **name of the group**.",
+      "Step 2: ask the same question of each term. Mark it right or wrong.",
+      "Step 3: the rule is sure only when three are right and one is wrong.",
+      "Step 4: if they split two and two, leave that rule and find another."
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "The question looks like \"Which is different?\" But the real question is \"**What is common to three?**\""
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Groups of words: common subjects",
+   "goal": "Name the group in one word",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Groups that come often",
+     "head": [
+      "Group",
+      "Members",
+      "Odd term and reason"
+     ],
+     "rows": [
+      [
+       "Fruit vegetables",
+       "brinjal, okra, cucumber",
+       "spinach: a leafy vegetable"
+      ],
+      [
+       "Roots and tubers",
+       "potato, sweet potato, carrot",
+       "cabbage: grows above the ground"
+      ],
+      [
+       "Birds",
+       "peacock, parrot, sparrow",
+       "bat: a mammal"
+      ],
+      [
+       "Rivers",
+       "Godavari, Krishna, Bhima",
+       "Sahyadri: a mountain range"
+      ],
+      [
+       "String instruments",
+       "sitar, veena, sarangi",
+       "tabla: a drum"
+      ],
+      [
+       "Metals",
+       "iron, copper, gold",
+       "sulphur: a nonmetal"
+      ],
+      [
+       "Rabi crops",
+       "wheat, gram, safflower",
+       "rice: a kharif crop"
+      ],
+      [
+       "Saints",
+       "Tukaram, Namdev, Eknath",
+       "P. L. Deshpande: a writer"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "Do not look at outer things like colour, shape or first letter. The group is decided by **meaning**.",
+      "If you see two groups, the true one is the group that has three terms."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Fine differences of words",
+   "goal": "When all four words look alike",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Kinds of fine difference",
+     "head": [
+      "Kind",
+      "Three terms",
+      "Odd term"
+     ],
+     "rows": [
+      [
+       "Months of 31 days",
+       "January, March, July",
+       "April: 30 days"
+      ],
+      [
+       "Capital and state",
+       "Jaipur, Bhopal, Lucknow",
+       "Pune: not a state capital"
+      ],
+      [
+       "Natural fibres",
+       "cotton, wool, silk",
+       "nylon: man-made"
+      ],
+      [
+       "Parts of speech",
+       "noun, pronoun, adjective",
+       "comma: a punctuation mark"
+      ],
+      [
+       "Planets",
+       "Mercury, Mars, Saturn",
+       "Moon: a satellite"
+      ],
+      [
+       "Same meaning",
+       "big, large, huge",
+       "tiny: small"
+      ],
+      [
+       "Parallelograms",
+       "square, rectangle, rhombus",
+       "trapezium"
+      ],
+      [
+       "Units of length",
+       "metre, kilometre, centimetre",
+       "litre: capacity"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "**Months:** use the knuckles of your fist. Months of 30 days are April, June, September and November.",
+      "**Same meaning:** big = large, huge. Begin = start. Quick = fast, rapid.",
+      "After you answer, give the reason in one sentence. If you cannot, think again."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Numbers: divisible, prime, square, cube",
+   "goal": "Four main tests",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Tests of divisibility",
+     "head": [
+      "Divisor",
+      "Test",
+      "Example"
+     ],
+     "rows": [
+      [
+       "3",
+       "the sum of digits is divisible by 3",
+       "369: sum 18"
+      ],
+      [
+       "4",
+       "the last two digits are divisible by 4",
+       "516: 16"
+      ],
+      [
+       "7",
+       "double the last digit and subtract it from the rest",
+       "392: 39 − 4 = 35"
+      ],
+      [
+       "9",
+       "the sum of digits is divisible by 9",
+       "576: sum 18"
+      ],
+      [
+       "11",
+       "the sums of alternate digits differ by 0 or 11",
+       "187: 1 + 7 − 8 = 0"
+      ],
+      [
+       "17",
+       "5 times the last digit, subtracted from the rest",
+       "561: 56 − 5 = 51"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "**Testing a prime:** divide by the primes up to the square root. For 149, the primes 2, 3, 5, 7, 11 are enough.",
+      "Numbers that cheat: 91 = 7 × 13, 119 = 7 × 17, 133 = 7 × 19. Also 143 = 11 × 13, 187 = 11 × 17. These are not prime.",
+      "**Square and one:** 962 = 31² + 1, 730 = 27² + 1, 362 = 19² + 1. But 528 = 23² − 1, so it is the odd one.",
+      "**Cube:** 9261 = 21³, 19683 = 27³, 24389 = 29³. But 1729 = 12³ + 1, so it is the odd one.",
+      "**Mixed fractions:** first make them improper. 1 11/25 = 36/25 is the square of 6/5. 5 3/16 = 83/16 is not a perfect square."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Numbers: relation of digits, and pairs",
+   "goal": "Break the number into parts",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Numbers: relation of digits, and pairs",
+     "items": [
+      "**Pairs:** in 18 - 27, 16 - 24, 12 - 18 the second number is one and a half times the first. 14 needs 21, so 14 - 22 is odd.",
+      "**Pair of two steps:** in 15 - 40, 24 - 76, 12 - 28 the rule is (first − 5) × 4. 18 needs 52, so 18 - 56 is odd.",
+      "**Middle digit:** in 473, 572, 264 the middle digit is the sum of the outer ones. 276 is odd because 2 + 6 = 8."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Rules on digits",
+     "head": [
+      "Terms",
+      "Rule of three terms",
+      "Odd term"
+     ],
+     "rows": [
+      [
+       "133, 326, 515, 429",
+       "sum of digits is prime: 7, 11, 11",
+       "429: sum 15"
+      ],
+      [
+       "7289, 6379, 2874, 5696",
+       "the product of the last two digits comes first: 8 × 9 = 72",
+       "5696: 9 × 6 = 54"
+      ],
+      [
+       "101, 208, 327, 416",
+       "first digit, then its cube: 3, 27",
+       "416: 4³ = 64"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "In 7289 the digits 7 and 2 make 72, and 8 × 9 = 72. Break a 4-digit number into **two parts**.",
+      "If pairs are given, try division first, then subtraction."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Letter groups: write the jumps",
+   "goal": "The distance under each group",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><text x=\"20\" y=\"27\" font-weight=\"bold\" fill=\"#222\" font-size=\"18\">JLOS</text><rect x=\"110\" y=\"6\" width=\"36\" height=\"28\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"128\" y=\"26\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"15\">10</text><rect x=\"200\" y=\"6\" width=\"36\" height=\"28\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"218\" y=\"26\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"15\">12</text><text x=\"173\" y=\"26\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"15\">+2</text><rect x=\"290\" y=\"6\" width=\"36\" height=\"28\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"308\" y=\"26\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"15\">15</text><text x=\"263\" y=\"26\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"15\">+3</text><rect x=\"380\" y=\"6\" width=\"36\" height=\"28\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"398\" y=\"26\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"15\">19</text><text x=\"353\" y=\"26\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"15\">+4</text><text x=\"20\" y=\"63\" font-weight=\"bold\" fill=\"#222\" font-size=\"18\">MORV</text><rect x=\"110\" y=\"42\" width=\"36\" height=\"28\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"128\" y=\"62\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"15\">13</text><rect x=\"200\" y=\"42\" width=\"36\" height=\"28\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"218\" y=\"62\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"15\">15</text><text x=\"173\" y=\"62\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"15\">+2</text><rect x=\"290\" y=\"42\" width=\"36\" height=\"28\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"308\" y=\"62\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"15\">18</text><text x=\"263\" y=\"62\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"15\">+3</text><rect x=\"380\" y=\"42\" width=\"36\" height=\"28\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"398\" y=\"62\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"15\">22</text><text x=\"353\" y=\"62\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"15\">+4</text><text x=\"20\" y=\"99\" font-weight=\"bold\" fill=\"#222\" font-size=\"18\">CEHL</text><rect x=\"110\" y=\"78\" width=\"36\" height=\"28\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"128\" y=\"98\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"15\">3</text><rect x=\"200\" y=\"78\" width=\"36\" height=\"28\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"218\" y=\"98\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"15\">5</text><text x=\"173\" y=\"98\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"15\">+2</text><rect x=\"290\" y=\"78\" width=\"36\" height=\"28\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"308\" y=\"98\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"15\">8</text><text x=\"263\" y=\"98\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"15\">+3</text><rect x=\"380\" y=\"78\" width=\"36\" height=\"28\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"398\" y=\"98\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"15\">12</text><text x=\"353\" y=\"98\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"15\">+4</text><text x=\"20\" y=\"135\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"18\">GILQ</text><rect x=\"110\" y=\"114\" width=\"36\" height=\"28\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"128\" y=\"134\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"15\">7</text><rect x=\"200\" y=\"114\" width=\"36\" height=\"28\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"218\" y=\"134\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"15\">9</text><text x=\"173\" y=\"134\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"15\">+2</text><rect x=\"290\" y=\"114\" width=\"36\" height=\"28\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"308\" y=\"134\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"15\">12</text><text x=\"263\" y=\"134\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"15\">+3</text><rect x=\"380\" y=\"114\" width=\"36\" height=\"28\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"398\" y=\"134\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"15\">17</text><text x=\"353\" y=\"134\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"15\">+5</text></svg>",
+       "say": "In the first three groups the jumps are two, three, four. In G I L Q the last jump is five. So it is the odd one."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Letter groups: write the jumps",
+     "items": [
+      "In TVX, BDF, MOQ the jumps are +2, +2. In RPN they are −2, −2. So RPN is odd.",
+      "In WEU, VFT, QKO first − 2 = last, and first + middle = 28. In TGR it is 27, so TGR is odd.",
+      "The change is mostly hidden in the **last** letter. Answer only after writing all the jumps."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Letter groups: opposites, vowels and order",
+   "goal": "When the jumps show no rule",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 432 132\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"8\" y=\"24\" width=\"32\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"24\" y=\"45\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">A</text><text x=\"24\" y=\"17\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">1</text><rect x=\"8\" y=\"62\" width=\"32\" height=\"30\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"24\" y=\"83\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">Z</text><text x=\"24\" y=\"108\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">26</text><rect x=\"40\" y=\"24\" width=\"32\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"56\" y=\"45\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">B</text><text x=\"56\" y=\"17\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">2</text><rect x=\"40\" y=\"62\" width=\"32\" height=\"30\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"56\" y=\"83\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">Y</text><text x=\"56\" y=\"108\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">25</text><rect x=\"72\" y=\"24\" width=\"32\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"88\" y=\"45\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">C</text><text x=\"88\" y=\"17\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">3</text><rect x=\"72\" y=\"62\" width=\"32\" height=\"30\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"88\" y=\"83\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">X</text><text x=\"88\" y=\"108\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">24</text><rect x=\"104\" y=\"24\" width=\"32\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"120\" y=\"45\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">D</text><text x=\"120\" y=\"17\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">4</text><rect x=\"104\" y=\"62\" width=\"32\" height=\"30\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"120\" y=\"83\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">W</text><text x=\"120\" y=\"108\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">23</text><rect x=\"136\" y=\"24\" width=\"32\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"152\" y=\"45\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">E</text><text x=\"152\" y=\"17\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">5</text><rect x=\"136\" y=\"62\" width=\"32\" height=\"30\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"152\" y=\"83\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">V</text><text x=\"152\" y=\"108\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">22</text><rect x=\"168\" y=\"24\" width=\"32\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"184\" y=\"45\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">F</text><text x=\"184\" y=\"17\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">6</text><rect x=\"168\" y=\"62\" width=\"32\" height=\"30\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"184\" y=\"83\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">U</text><text x=\"184\" y=\"108\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">21</text><rect x=\"200\" y=\"24\" width=\"32\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"216\" y=\"45\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">G</text><text x=\"216\" y=\"17\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">7</text><rect x=\"200\" y=\"62\" width=\"32\" height=\"30\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"216\" y=\"83\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">T</text><text x=\"216\" y=\"108\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">20</text><rect x=\"232\" y=\"24\" width=\"32\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"248\" y=\"45\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">H</text><text x=\"248\" y=\"17\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">8</text><rect x=\"232\" y=\"62\" width=\"32\" height=\"30\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"248\" y=\"83\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">S</text><text x=\"248\" y=\"108\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">19</text><rect x=\"264\" y=\"24\" width=\"32\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"280\" y=\"45\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">I</text><text x=\"280\" y=\"17\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">9</text><rect x=\"264\" y=\"62\" width=\"32\" height=\"30\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"280\" y=\"83\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">R</text><text x=\"280\" y=\"108\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">18</text><rect x=\"296\" y=\"24\" width=\"32\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"312\" y=\"45\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">J</text><text x=\"312\" y=\"17\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">10</text><rect x=\"296\" y=\"62\" width=\"32\" height=\"30\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"312\" y=\"83\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">Q</text><text x=\"312\" y=\"108\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">17</text><rect x=\"328\" y=\"24\" width=\"32\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"344\" y=\"45\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">K</text><text x=\"344\" y=\"17\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">11</text><rect x=\"328\" y=\"62\" width=\"32\" height=\"30\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"344\" y=\"83\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">P</text><text x=\"344\" y=\"108\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">16</text><rect x=\"360\" y=\"24\" width=\"32\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"376\" y=\"45\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">L</text><text x=\"376\" y=\"17\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">12</text><rect x=\"360\" y=\"62\" width=\"32\" height=\"30\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"376\" y=\"83\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">O</text><text x=\"376\" y=\"108\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">15</text><rect x=\"392\" y=\"24\" width=\"32\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"408\" y=\"45\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">M</text><text x=\"408\" y=\"17\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">13</text><rect x=\"392\" y=\"62\" width=\"32\" height=\"30\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"408\" y=\"83\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">N</text><text x=\"408\" y=\"108\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">14</text><text x=\"216\" y=\"127\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"13\">Up and down = opposite letters, total 27</text></svg>",
+       "say": "The letters one above the other are opposite letters. Their total is twenty-seven."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Letter groups: opposites, vowels and order",
+     "items": [
+      "**Opposite pair:** AZ, CX, FU total 27. HR totals 26, so it is odd.",
+      "**Order in the pair:** in MNZA, KPXC, IRVE one pair goes up and the other goes down. In FUHS both go up, so it is odd.",
+      "**Vowel:** POCG, KLIZ, BUDX have one vowel. FQMV has no vowel, so it is odd.",
+      "**Backward jump:** the others go ahead and one goes back. Only the sign is changed."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Letter groups: rules on numbers",
+   "goal": "Write the numbers under the letters",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Rules from past papers",
+     "head": [
+      "Terms",
+      "Rule of three terms",
+      "Odd term"
+     ],
+     "rows": [
+      [
+       "CH, DF, AX, DL",
+       "product 24",
+       "DL: 4 × 12 = 48"
+      ],
+      [
+       "BQ, CP, LG, RB",
+       "sum 19",
+       "RB: sum 20"
+      ],
+      [
+       "ET, CF, BB, DT",
+       "sum is a square: 25, 9, 4",
+       "DT: sum 24"
+      ],
+      [
+       "CI, DP, EY, BH",
+       "second = square of the first",
+       "BH: 2 needs 4"
+      ],
+      [
+       "JE, FC, NG, VL",
+       "first = double the second",
+       "VL: 22 and 12"
+      ],
+      [
+       "CDE, FHJ, ILO, LPU",
+       "Pythagorean triplet: 3, 4, 5",
+       "LPU: 12, 16, 21"
+      ],
+      [
+       "SWB, KMQ, GEK, BCA",
+       "all numbers prime",
+       "BCA: A = 1"
+      ],
+      [
+       "XTV, NHJ, FND, CDH",
+       "all numbers even",
+       "CDH: C = 3"
+      ],
+      [
+       "P-4, D-2, Y-5, F-3",
+       "digit = square root of the number",
+       "F-3: 6 is not a square"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "Once the numbers are written, it becomes a question of **numbers**. Then test square, prime, even and product."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Odd word out",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "Say the group's name in one word (here: metals) and ask each word \"is it one of the metals?\""
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "If two groups seem possible, the true one is the group that holds three words."
+     ]
+    }
+   ],
+   "say": [
+    "The odd one out is like an onion in a basket of fruit. First name the"
+   ],
+   "keys": [
+    "wordOdd"
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Odd number out",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "Test rules one at a time: square? prime? multiple of 3/7/9? digit sum? Here the three are prime numbers."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "The right rule fits three and leaves exactly one out."
+     ]
+    }
+   ],
+   "say": [
+    "Three of the four numbers are tied by one rule (squares, primes, multiples of 7, digit"
+   ],
+   "keys": [
+    "odd"
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Odd letter group out",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "Write the gaps: IJK (+1, +1); PQS (+1, +2); MNO (+1, +1); DEF (+1, +1). The different gap = PQS."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "Write the gaps under each group — 15 seconds."
+     ]
+    }
+   ],
+   "say": [
+    "Each letter group is steps on a ladder. Three groups have the same steps; one has"
+   ],
+   "keys": [
+    "letterOdd"
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Odd number / pair out",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "Rule: middle digit = first digit + last digit. 571: 5 + 1 = 6 ≠ 7 → breaks the rule."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "Write ✓ / ✗ next to each item."
+     ]
+    }
+   ],
+   "say": [
+    "Three numbers or pairs share one rule (middle digit = sum of the end digits, the"
+   ],
+   "keys": [
+    "r7numOdd2"
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Odd letter group out, more kinds",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "Rule: a vowel and the letter just after it. TU: T consonant → U → breaks the rule."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "Know the opposite letters and EJOTY (5, 10, 15, 20, 25)."
+     ]
+    }
+   ],
+   "say": [
+    "Write the place numbers (A = 1 Z = 26) under the letters. Three groups share"
+   ],
+   "keys": [
+    "r7letterOdd2"
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Odd word out, more kinds",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "March, August, January — months with 31 days. June has 30 days."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "After answering, say \"why\" in one sentence."
+     ]
+    }
+   ],
+   "say": [
+    "See whether three of them fit under one name (planets, 31-day months, capital cities ). The"
+   ],
+   "keys": [
+    "r7wordOdd2"
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Odd number out, more kinds",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "For 9, see whether the sum of digits is divisible by 9. To test a prime, divide by the primes up to its square root (133 = 7 × 19)."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "Write the factors of all four numbers. The rule then shows itself quickly."
+     ]
+    }
+   ],
+   "say": [
+    "Three numbers share one property: all divisible by one number (7, 9, 17 and so on),"
+   ],
+   "keys": [
+    "n8q_oddNum"
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "Types of questions and how to solve them",
+   "goal": "Know the type, then use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Type",
+      "How to know it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Word group",
+       "Four known words",
+       "Name the group"
+      ],
+      [
+       "Fine word group",
+       "All four from one subject",
+       "Find a smaller group"
+      ],
+      [
+       "Single numbers",
+       "Three-digit numbers",
+       "Divisible → prime → square → cube"
+      ],
+      [
+       "Relation of digits",
+       "Divisor and square do not fit",
+       "Sum and product of digits"
+      ],
+      [
+       "Pairs of numbers",
+       "Written like 18 - 27",
+       "Times, then sum"
+      ],
+      [
+       "Fractions",
+       "Mixed fractions",
+       "Make improper and test squares"
+      ],
+      [
+       "Letter group",
+       "Two to four letters",
+       "Jumps, then numbers"
+      ]
+     ]
+    }
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "Follow every step",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "Find the odd term: 289, 361, 441, 420",
+       "17², 19², 21² are perfect squares. 420 is not → **420**."
+      ],
+      [
+       "Find the odd term: 143, 187, 209, 197",
+       "143 = 11 × 13, 187 = 11 × 17, 209 = 11 × 19. 197 is prime → **197**."
+      ],
+      [
+       "Find the odd term: DW, GT, KP, MO",
+       "Sums 27, 27, 27, 28. The opposite pair is MN → **MO**."
+      ],
+      [
+       "Find the odd term: BEH, KNQ, PSV, FIK",
+       "Jumps +3, +3. FIK has +3, +2 → **FIK**."
+      ],
+      [
+       "Find the odd term: 65, 122, 170, 146",
+       "65 = 8² + 1, 122 = 11² + 1, 170 = 13² + 1. 146 = 145 + 1 and 145 is not a square → **146**."
+      ],
+      [
+       "Find the odd pair: 12 - 30, 14 - 35, 18 - 45, 16 - 42",
+       "Rule 2.5 times. 16 × 2.5 = 40 → **16 - 42**."
+      ],
+      [
+       "Find the odd term: 343, 512, 729, 676",
+       "7³, 8³, 9³. 676 = 26² is not a cube → **676**."
+      ],
+      [
+       "Find the odd term: August, October, September, December",
+       "The other three months have 31 days. September has 30 → **September**."
+      ],
+      [
+       "Find the odd term: 2 7/9, 1 9/16, 3 1/5, 1 7/9",
+       "25/9, 25/16, 16/9 are perfect squares. In 16/5 the denominator 5 is not → **3 1/5**."
+      ],
+      [
+       "Find the odd term: CG, JN, RV, MR",
+       "Jumps +4, +4, +4, +5 → **MR**."
+      ]
+     ]
+    }
+   ],
+   "n": 20
+  },
+  {
+   "t": "step",
+   "title": "Try it yourself",
+   "goal": "Cover the answer and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "13 questions, answer in brackets",
+     "items": [
+      "246, 369, 482, 639 [482, not divisible by 3]",
+      "97, 89, 83, 91 [91 = 7 × 13]",
+      "AZ, CX, FU, HR [HR]",
+      "gold, silver, mercury, diamond [diamond, a nonmetal]",
+      "EO, AU, IE, OP [OP, P is not a vowel]",
+      "24 - 36, 30 - 45, 20 - 32, 16 - 24 [20 - 32]",
+      "64, 125, 216, 256 [256, not a perfect cube]",
+      "eagle, kite, vulture, bat [bat]",
+      "ACE, MOQ, SUW, GIL [GIL]",
+      "Gujarat, Kerala, Chennai, Assam [Chennai, not a state]",
+      "119, 133, 161, 173 [173 is prime, the others are multiples of 7]",
+      "B-8, C-27, D-64, E-100 [E-100, 5³ = 125]",
+      "3 : 10, 5 : 26, 6 : 37, 7 : 48 [7 : 48, n² + 1 = 50 is needed]"
+     ]
+    }
+   ],
+   "n": 21
+  },
+  {
+   "t": "step",
+   "title": "Revision: the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is ready",
+     "items": [
+      "Find what is common to three.",
+      "If they split two and two, change the rule.",
+      "Numbers: divisible → prime → square → cube → digits.",
+      "91, 119, 133, 143, 187 are not prime.",
+      "Letters: jumps → opposites → numbers.",
+      "Make mixed fractions improper first.",
+      "You must be able to tell the reason in one sentence."
+     ]
+    }
+   ],
+   "n": 22
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Test of sum 9",
+       "150, 252, 576, 450: the sums of digits are 6, 9, 18, 9. The answer is 150 at once."
+      ],
+      [
+       "Last digit",
+       "A perfect square never ends in 2, 3, 7 or 8."
+      ],
+      [
+       "Numbers under letters",
+       "With EJOTY, change all four groups into numbers in ten seconds."
+      ],
+      [
+       "Division first",
+       "In a pair divide the second number by the first. If three answers are equal, you are done."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 23
+  },
+  {
+   "t": "trap",
+   "title": "Common mistakes",
+   "items": [
+    "Do not stop at \"one is even and three are odd\". First test primes and divisors.",
+    "1 is not a prime number. So A makes the group BCA different.",
+    "A term that looks alike can still be odd. 14 - 22 looks like 18 - 27, but it is not one and a half times.",
+    "The Moon is not a planet, and a bat is not a bird.",
+    "Deciding by colour, size or first letter — the group is decided by meaning.",
+    "All four numbers are odd — so even/odd separates nothing here; look for another rule.",
+    "Looking only at the first two letters — the change usually hides in the last letter.",
+    "Do not stop at odd or even. The paper mostly uses divisors, squares, cubes or a link between the digits."
+   ]
+  }
+ ]
+}

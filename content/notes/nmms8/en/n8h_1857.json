@@ -1,0 +1,914 @@
+{
+ "id": "n8h_1857",
+ "lesson": "१८५७ चा स्वातंत्र्यलढा",
+ "full": 1,
+ "title": "The Freedom Struggle of 1857",
+ "sub": "Struggles before 1857, causes, spread, leadership, reasons of failure, consequences and the Queen's Proclamation",
+ "read_min": 45,
+ "paper_q": "About 1 questions",
+ "src": "Balbharati Std 7-8 (own words); past NMMS papers 2020-2026",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 2,
+     "topic": "Person → Role",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_h_1857_what",
+      "n8f_h_1857_who",
+      "n8f_h_1857_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Correct / wrong statement",
+     "form": "Statements",
+     "keys": [
+      "n8f_h_1857_ok",
+      "n8f_h_1857_bad",
+      "n8f_h_1857_two",
+      "n8f_h_1857_all"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Correct order",
+     "form": "Put in order",
+     "keys": [
+      "n8f_h_1857_order"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Mixed questions of this topic",
+     "form": "Extra practice",
+     "keys": [
+      "tc_hi_mod_who",
+      "tc_hi_mod_what",
+      "tc_hi_mod_match",
+      "tc_hi_mod_stmt",
+      "tc_hi_mod_order",
+      "tc_hi_mod_ok",
+      "tc_hi_mod_bad",
+      "tc_hi_mod_tf",
+      "tc_hi_mod_two"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "How the paper asks it",
+   "goal": "3 past questions, 2022-23, 2024-25, 2025-26",
+   "min": 2,
+   "blocks": [],
+   "say": [
+    "Past NMMS papers have asked 3 questions on this lesson. All of them are given at the end with solutions."
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "The Freedom Struggle of 1857",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Struggles before 1857: Paikas, Umaji Naik, tribes"
+      },
+      {
+       "h": "Economic, social, political and military causes"
+      },
+      {
+       "h": "Cartridges and Mangal Pandey"
+      },
+      {
+       "h": "Scope and leaders of the struggle"
+      },
+      {
+       "h": "Crushing of the struggle"
+      },
+      {
+       "h": "Five causes of failure"
+      },
+      {
+       "h": "Consequences: end of the Company, Queen's Proclamation"
+      }
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Definitions",
+     "items": [
+      "**Paika:** a soldier of the standing army of the independent kings of Odisha. He got rent-free land in return.",
+      "**Sepoy:** an Indian soldier in the army of the Company.",
+      "**Annexation:** ending a princely state and joining it to British territory.",
+      "**Adopted heir:** the right to the throne for an adopted son.",
+      "**Immediate cause:** the last cause, which makes the event happen at once.",
+      "**Crushing of a revolt:** putting it down completely.",
+      "**Secretary of State for India:** a post created in the British Government in 1858 to look after the affairs of India.",
+      "**Divide and rule:** keeping people divided so that it is easy to rule over them."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "The struggle was not sudden",
+   "goal": "Struggles before 1857",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 230\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><text x=\"215\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Sparks before 1857</text><line x1=\"116\" y1=\"46\" x2=\"116\" y2=\"206\" stroke=\"#999\" stroke-width=\"3\"/><circle cx=\"116\" cy=\"46\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"116\" cy=\"78\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"116\" cy=\"110\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"116\" cy=\"142\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"116\" cy=\"174\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"116\" cy=\"206\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><rect x=\"8\" y=\"34\" width=\"88\" height=\"24\" rx=\"7\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"52\" y=\"50\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1763–1857</text><text x=\"134\" y=\"50\" fill=\"#222\" font-size=\"13\">Bengal: Sanyasis, Fakirs, peasants</text><rect x=\"8\" y=\"66\" width=\"88\" height=\"24\" rx=\"7\" fill=\"#fdebd0\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"52\" y=\"82\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1770</text><text x=\"134\" y=\"82\" fill=\"#222\" font-size=\"13\">Major famine in Bengal</text><rect x=\"8\" y=\"98\" width=\"88\" height=\"24\" rx=\"7\" fill=\"#d5f5e3\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"52\" y=\"114\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1806</text><text x=\"134\" y=\"114\" fill=\"#222\" font-size=\"13\">Vellore: revolt of sepoys</text><rect x=\"8\" y=\"130\" width=\"88\" height=\"24\" rx=\"7\" fill=\"#f4ecf7\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"52\" y=\"146\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1817</text><text x=\"134\" y=\"146\" fill=\"#222\" font-size=\"13\">Odisha: Paika Rebellion</text><rect x=\"8\" y=\"162\" width=\"88\" height=\"24\" rx=\"7\" fill=\"#fadbd8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"52\" y=\"178\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1824</text><text x=\"134\" y=\"178\" fill=\"#222\" font-size=\"13\">Barrackpore: revolt of sepoys</text><rect x=\"8\" y=\"194\" width=\"88\" height=\"24\" rx=\"7\" fill=\"#fcf3cf\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"52\" y=\"210\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1832</text><text x=\"134\" y=\"210\" fill=\"#222\" font-size=\"13\">Umaji Naik hanged in Pune</text></svg>",
+       "say": "There were many struggles before eighteen fifty-seven. Vellore, the Paikas of Odisha, Barrackpore and Umaji Naik are the important names."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "The struggle was not sudden",
+     "items": [
+      "Farmers and common people became **bankrupt** under the rule of the Company. The rulers stayed indifferent even in the famine of 1770.",
+      "In Bengal the peasants fought, first under the **Sanyasis** and later under the **Fakirs**.",
+      "There were struggles in Gujarat, Rajasthan, Maharashtra and South India too.",
+      "The **Gadkaris** in the Kolhapur area and the **Fond-Sawants** in Konkan challenged the British.",
+      "Revolts of sepoys: **Vellore 1806** and **Barrackpore 1824**.",
+      "These struggles were **local and single-handed**. So the British put them down by force. But the discontent did not vanish.",
+      "**V. D. Savarkar** wrote the book \"The Indian War of Independence 1857\". It inspired many revolutionaries."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Paika Rebellion, 1817",
+   "goal": "Land was lost, swords came up",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Paika Rebellion, 1817",
+     "items": [
+      "The Paikas cultivated rent-free land. In return they had to fight for the king in a war.",
+      "**1803:** the British conquered Odisha.",
+      "They took over the **hereditary lands** of the Paikas.",
+      "Taxes raised the **price of salt**. Life became miserable for the common people.",
+      "**1817:** an armed rebellion. Leader: **Bakshi Jaganbandhu Bidyadhar**."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Umaji Naik and the tribal struggles",
+   "goal": "Fights in hills and forests",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Umaji Naik and the tribal struggles",
+     "items": [
+      "**Umaji Naik** organised the Ramoshis and the local youth.",
+      "He issued a **declaration** and appealed to people to overthrow British rule.",
+      "His area: Pune, Satara, Ahmednagar, Solapur, Nashik, Bhor. In 1832 he was arrested and hanged in Pune.",
+      "The livelihood of the tribes depended on the **forest**. British laws took away their rights."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Who fought where",
+     "head": [
+      "Tribe",
+      "Region"
+     ],
+     "rows": [
+      [
+       "Kolam",
+       "Bihar and the Chota Nagpur area"
+      ],
+      [
+       "Santhals",
+       "Bihar"
+      ],
+      [
+       "Gonds",
+       "Odisha"
+      ],
+      [
+       "Bhills, Kolis, Ramoshis",
+       "Maharashtra"
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Causes of the struggle",
+   "goal": "Four causes and one spark",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 232\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><text x=\"215\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Four causes of discontent, then a spark</text><rect x=\"105\" y=\"32\" width=\"220\" height=\"30\" rx=\"7\" fill=\"#f9e79f\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"51\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Struggle of 1857</text><line x1=\"215\" y1=\"62\" x2=\"215\" y2=\"74\" stroke=\"#666\" stroke-width=\"2\"/><rect x=\"6\" y=\"88\" width=\"134\" height=\"62\" rx=\"7\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"73\" y=\"107\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Economic</text><text x=\"73\" y=\"123\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">revenue, taxes,</text><text x=\"73\" y=\"139\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">no work</text><line x1=\"215\" y1=\"74\" x2=\"73\" y2=\"74\" stroke=\"#666\" stroke-width=\"2\"/><line x1=\"73\" y1=\"74\" x2=\"73.0\" y2=\"80.0\" stroke=\"#666\" stroke-width=\"2\"/><polygon points=\"73,87 69.1,78.9 76.9,78.9\" fill=\"#666\"/><rect x=\"148\" y=\"88\" width=\"134\" height=\"62\" rx=\"7\" fill=\"#fdebd0\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"107\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Social</text><text x=\"215\" y=\"123\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">interference</text><text x=\"215\" y=\"139\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">in customs</text><line x1=\"215\" y1=\"74\" x2=\"215\" y2=\"74\" stroke=\"#666\" stroke-width=\"2\"/><line x1=\"215\" y1=\"74\" x2=\"215.0\" y2=\"80.0\" stroke=\"#666\" stroke-width=\"2\"/><polygon points=\"215,87 211.1,78.9 218.9,78.9\" fill=\"#666\"/><rect x=\"290\" y=\"88\" width=\"134\" height=\"62\" rx=\"7\" fill=\"#d5f5e3\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"357\" y=\"107\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Political</text><text x=\"357\" y=\"123\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">states</text><text x=\"357\" y=\"139\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">annexed</text><line x1=\"215\" y1=\"74\" x2=\"357\" y2=\"74\" stroke=\"#666\" stroke-width=\"2\"/><line x1=\"357\" y1=\"74\" x2=\"357.0\" y2=\"80.0\" stroke=\"#666\" stroke-width=\"2\"/><polygon points=\"357,87 353.1,78.9 360.9,78.9\" fill=\"#666\"/><rect x=\"77\" y=\"159\" width=\"134\" height=\"62\" rx=\"7\" fill=\"#f4ecf7\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"144\" y=\"178\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Sepoys unhappy</text><text x=\"144\" y=\"194\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">ill treatment,</text><text x=\"144\" y=\"210\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">low pay</text><rect x=\"219\" y=\"159\" width=\"134\" height=\"62\" rx=\"7\" fill=\"#fadbd8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"286\" y=\"178\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Immediate cause</text><text x=\"286\" y=\"194\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">cartridges</text><text x=\"286\" y=\"210\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">with fat</text></svg>",
+       "say": "Economic, social, political and military causes had collected. The cartridges smeared with fat gave the spark."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Causes of the struggle",
+     "items": [
+      "Before the British, kingdoms changed but the **village system** stayed the same. The British changed it. People felt insecure.",
+      "**Economic:** a new revenue system, forced collection and heavy taxes on local industries. Handicrafts and textiles were ruined.",
+      "**Social:** the laws on sati and widow remarriage were right. Still people felt that the British were interfering in their way of life.",
+      "**Political:** Dalhousie annexed princely states. Ayodhya was taken on grounds of **maladministration**. Satara, Nagpur and Jhansi were taken by rejecting the **adopted heirs**.",
+      "**Military:** British officers looked down on the sepoys. A sepoy could not rise above the post of Subhedar. He was paid less than a British soldier, and the allowances were cut.",
+      "**Immediate:** long range **Enfield** rifles came in 1856. The cover of the cartridge had to be bitten off. The news spread that it was smeared with the fat of cows and pigs."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "The outburst",
+   "goal": "From Barrackpore to Delhi",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 274\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><text x=\"215\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">How did the fire spread?</text><rect x=\"50\" y=\"32\" width=\"330\" height=\"30\" rx=\"7\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"51\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">1856: Enfield rifles, new cartridges</text><line x1=\"215\" y1=\"63\" x2=\"215.0\" y2=\"75.0\" stroke=\"#444\" stroke-width=\"2.5\"/><polygon points=\"215,82 211.1,73.9 218.9,73.9\" fill=\"#444\"/><rect x=\"50\" y=\"83\" width=\"330\" height=\"30\" rx=\"7\" fill=\"#fdebd0\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"102\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Barrackpore: Mangal Pandey fired</text><line x1=\"215\" y1=\"114\" x2=\"215.0\" y2=\"126.0\" stroke=\"#444\" stroke-width=\"2.5\"/><polygon points=\"215,133 211.1,124.9 218.9,124.9\" fill=\"#444\"/><rect x=\"50\" y=\"134\" width=\"330\" height=\"30\" rx=\"7\" fill=\"#d5f5e3\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"153\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Meerut: the whole regiment revolted</text><line x1=\"215\" y1=\"165\" x2=\"215.0\" y2=\"177.0\" stroke=\"#444\" stroke-width=\"2.5\"/><polygon points=\"215,184 211.1,175.9 218.9,175.9\" fill=\"#444\"/><rect x=\"50\" y=\"185\" width=\"330\" height=\"30\" rx=\"7\" fill=\"#f4ecf7\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"204\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">12 May 1857: Delhi captured</text><line x1=\"215\" y1=\"216\" x2=\"215.0\" y2=\"228.0\" stroke=\"#444\" stroke-width=\"2.5\"/><polygon points=\"215,235 211.1,226.9 218.9,226.9\" fill=\"#444\"/><rect x=\"50\" y=\"236\" width=\"330\" height=\"30\" rx=\"7\" fill=\"#fadbd8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"255\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Bahadur Shah proclaimed Emperor</text></svg>",
+       "say": "Mangal Pandey fired at Barrackpore. The Meerut regiment revolted. On twelve May eighteen fifty-seven the sepoys captured Delhi. Bahadur Shah was proclaimed the Emperor."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "The outburst",
+     "items": [
+      "Sepoys who refused the cartridges were given severe punishment.",
+      "**Mangal Pandey** was arrested and hanged. The news spread everywhere.",
+      "The Meerut regiment marched towards Delhi. On the way **thousands of citizens** joined on their own."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Scope of the struggle",
+   "goal": "From Bihar to Rajputana",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 480.6\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><clipPath id=\"cp\"><rect x=\"4\" y=\"26\" width=\"422\" height=\"430.6\"/></clipPath></defs><text x=\"215\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Main centres of the struggle</text><g clip-path=\"url(#cp)\"><path d=\"M-1 159.2 L11.2 166.6 L26.9 181.4 L46.1 179.5 L42.6 186.9 L23.4 190.6 L40.8 212.8 L58.3 220.2 L75.7 212.8 L80.9 198 L84.4 190.6 L87.9 205.4 L87.9 223.8 L89.6 251.5 L93.1 279.2 L101.8 306.9 L112.2 329.1 L122.7 356.8 L133.1 384.5 L148.8 417.7 L155.8 439.8 L171.5 452.8 L181.9 447.2 L183.7 436.2 L197.6 430.6 L202.8 412.2 L212.4 412.2 L211.5 384.5 L220.2 358.6 L216.7 334.6 L216.7 314.3 L232.4 310.6 L255.1 295.8 L274.2 273.7 L302.1 244.2 L328.2 231.2 L336.9 207.2 L354.3 201.7 L371.8 201.7 L397.9 192.5 L420.5 188.8\" fill=\"none\" stroke=\"#5dade2\" stroke-width=\"3\"/></g><text x=\"40.8\" y=\"343.8\" text-anchor=\"middle\" fill=\"#2874a6\" font-size=\"12\">Arabian Sea</text><text x=\"345.6\" y=\"343.8\" text-anchor=\"middle\" fill=\"#2874a6\" font-size=\"12\">Bay of Bengal</text><g stroke=\"#fff\" stroke-width=\"3\" style=\"paint-order:stroke\"><text x=\"183.9\" y=\"70.9\" fill=\"#222\" font-size=\"12\">Meerut</text><text x=\"157.2\" y=\"78.3\" text-anchor=\"end\" fill=\"#222\" font-size=\"12\">Delhi</text><text x=\"213.6\" y=\"82\" fill=\"#222\" font-size=\"12\">Bareli</text><text x=\"239.7\" y=\"111.5\" fill=\"#222\" font-size=\"12\">Lucknow</text><text x=\"211.2\" y=\"118.9\" text-anchor=\"end\" fill=\"#222\" font-size=\"12\">Kanpur</text><text x=\"181.6\" y=\"137.4\" text-anchor=\"end\" fill=\"#222\" font-size=\"12\">Jhansi</text><text x=\"246.3\" y=\"152.4\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Allahabad</text><text x=\"276.3\" y=\"139.2\" fill=\"#222\" font-size=\"12\">Banaras</text><text x=\"208.3\" y=\"216.8\" fill=\"#222\" font-size=\"12\">Nagpur</text><text x=\"119.5\" y=\"279.5\" fill=\"#222\" font-size=\"12\">Satara</text><text x=\"123\" y=\"298\" fill=\"#222\" font-size=\"12\">Kolhapur</text><text x=\"143.9\" y=\"316.5\" fill=\"#222\" font-size=\"12\">Nargund</text><text x=\"361.3\" y=\"172.4\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Barrackpore</text></g><circle cx=\"174.9\" cy=\"66.9\" r=\"5\" fill=\"#c0392b\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"166.2\" cy=\"74.3\" r=\"5\" fill=\"#c0392b\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"204.6\" cy=\"78\" r=\"5\" fill=\"#c0392b\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"230.7\" cy=\"107.5\" r=\"5\" fill=\"#c0392b\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"220.2\" cy=\"114.9\" r=\"5\" fill=\"#c0392b\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"190.6\" cy=\"133.4\" r=\"5\" fill=\"#c0392b\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"246.3\" cy=\"133.4\" r=\"5\" fill=\"#c0392b\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"267.3\" cy=\"135.2\" r=\"5\" fill=\"#c0392b\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"199.3\" cy=\"212.8\" r=\"5\" fill=\"#c0392b\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"110.5\" cy=\"275.5\" r=\"5\" fill=\"#c0392b\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"114\" cy=\"294\" r=\"5\" fill=\"#c0392b\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"134.9\" cy=\"312.5\" r=\"5\" fill=\"#c0392b\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"361.3\" cy=\"181.4\" r=\"5\" fill=\"#f39c12\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"215\" y=\"472.6\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">Places in their true directions; blue line = coast</text></svg>",
+       "say": "Most centres of the struggle are in North India. In the south there were revolts at Nagpur, Satara, Kolhapur and Nargund."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Scope of the struggle",
+     "items": [
+      "North: Lucknow, Allahabad, Kanpur, Banaras, Bareli, Jhansi.",
+      "South: Nagpur, Satara, Kolhapur, Nargund.",
+      "Women also took part, such as the **queen of Peth and Surgana** in Nashik district.",
+      "**400 Bhill women** took part in the revolt at Khandesh."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Leaders in Maharashtra and the south",
+     "head": [
+      "Place",
+      "Leadership"
+     ],
+     "rows": [
+      [
+       "Satara",
+       "Shahaji Pratapsingh, Rango Bapuji"
+      ],
+      [
+       "Kolhapur",
+       "Chimasaheb"
+      ],
+      [
+       "Nargund",
+       "Babasaheb Bhave"
+      ],
+      [
+       "Near Sangamner",
+       "Bhagoji Naik"
+      ],
+      [
+       "Khandesh",
+       "Kajarsingh (Bhills)"
+      ],
+      [
+       "Satpura",
+       "Shankarshah"
+      ]
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Leadership of the struggle",
+   "goal": "Hindu-Muslim unity",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Leadership of the struggle",
+     "items": [
+      "Bahadur Shah was not able to fight himself. Still the others accepted him as the leader and took charge of the struggle.",
+      "In charge: **Nanasaheb Peshwa, Rani Laxmibai, Tatya Tope**.",
+      "Other leaders: Maulavi Ahmedullah, Kunwar Singh, commander Bakht Khan, Begum Hazrat Mahal.",
+      "The struggle was fiercest at Delhi, Kanpur, Lucknow, Jhansi and in West Bihar.",
+      "A great result of this was **Hindu-Muslim unity**."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Crushing of the struggle",
+   "goal": "What happened to the leaders",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Crushing of the struggle",
+     "items": [
+      "The struggle began **before the fixed time**. There was success in the beginning.",
+      "The British used **every means**. Within six months they took back the lost places.",
+      "**By the end of 1858** the struggle was crushed."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "The leaders and their end",
+     "head": [
+      "Leader",
+      "What happened"
+     ],
+     "rows": [
+      [
+       "Rani Laxmibai, Kunwar Singh, Ahmedullah",
+       "Died fighting"
+      ],
+      [
+       "Bahadur Shah",
+       "Imprisoned at Rangoon"
+      ],
+      [
+       "Nanasaheb, Begum Hazrat Mahal",
+       "Took shelter in Nepal"
+      ],
+      [
+       "Tatya Tope",
+       "Fought for ten months; caught by betrayal and hanged"
+      ]
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "National form of the struggle",
+   "goal": "Not only a revolt of soldiers",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "National form of the struggle",
+     "items": [
+      "The sepoys began it. Later **peasants, artisans, tribes and common people** joined.",
+      "Hindus, Muslims and people of many castes and tribes fought together.",
+      "All had one aim: to drive the British out of India.",
+      "So this struggle got a **wide national form**."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Why did the struggle fail?",
+   "goal": "Five causes",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 158\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><text x=\"215\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Strength of the two sides</text><rect x=\"6\" y=\"32\" width=\"205\" height=\"28\" rx=\"7\" fill=\"#d5f5e3\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"108.5\" y=\"50\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Indians</text><rect x=\"6\" y=\"62\" width=\"205\" height=\"88\" rx=\"7\" fill=\"#fff\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"108.5\" y=\"80\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">great bravery</text><text x=\"108.5\" y=\"98\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">few weapons</text><text x=\"108.5\" y=\"116\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">no single leader</text><text x=\"108.5\" y=\"134\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">only some regions</text><rect x=\"219\" y=\"32\" width=\"205\" height=\"28\" rx=\"7\" fill=\"#fadbd8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"321.5\" y=\"50\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">British</text><rect x=\"219\" y=\"62\" width=\"205\" height=\"88\" rx=\"7\" fill=\"#fff\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"321.5\" y=\"80\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">disciplined army</text><text x=\"321.5\" y=\"98\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">modern weapons</text><text x=\"321.5\" y=\"116\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">money and navy</text><text x=\"321.5\" y=\"134\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">held communication</text></svg>",
+       "say": "The Indians had bravery. But they had few weapons and no single leader. The British had money, modern weapons and communication."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Why did the struggle fail?",
+     "items": [
+      "**1. Not all over India:** Rajputana, Punjab, some parts of Bengal and the north-east stayed aloof.",
+      "**2. No commonly accepted leader:** there was no uniformity.",
+      "**3. No support from the princes:** most of them stayed faithful to the British.",
+      "**4. Lack of military tactics:** Delhi was captured but could not be kept. Weapons were too few.",
+      "**5. World situation in favour of the British:** they had just won the **Crimean War** against Russia. Their navy was large."
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Result 1: rule of the Company ended",
+   "goal": "Act of 1858",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Result 1: rule of the Company ended",
+     "items": [
+      "The **Queen of England** felt that power was not safe in the hands of the Company.",
+      "**1858:** Parliament passed an Act and ended the rule of the Company.",
+      "The post of Governor General went. The post of **Viceroy** came.",
+      "**Lord Canning:** the last Governor General and the first Viceroy.",
+      "The post of **Secretary of State for India** was created in the British Government."
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Result 2: the Queen's Proclamation",
+   "goal": "Promises of Queen Victoria",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Result 2: the Queen's Proclamation",
+     "items": [
+      "All Indians are our **subjects**.",
+      "**No discrimination** on the basis of race, religion, caste or place of birth.",
+      "Jobs will be given on **merit**.",
+      "**No interference in religious affairs**.",
+      "The **agreements** with the princes will be honoured. No princely state will be annexed."
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Result 3: army and policy changed",
+   "goal": "Divide and rule",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Result 3: army and policy changed",
+     "items": [
+      "The **proportion of British soldiers** in the army was increased.",
+      "The **artillery** was kept only in British hands.",
+      "The army units were **divided by caste**. Aim: Indian soldiers should not unite.",
+      "The British decided not to interfere in social and religious matters.",
+      "They saw to it that there were conflicts of caste, religion, race and region. The rule was **\"Divide and Rule\"**.",
+      "The Indians learnt a lesson: opposition must be **united**. This struggle became the **inspiration** of the later freedom movement."
+     ]
+    }
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Person → Role",
+   "goal": "10 rows, from the book",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Person → Role",
+     "head": [
+      "Person",
+      "Role",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Umaji Naik",
+       "Organised the Ramoshis and issued a declaration against the British; arrested in 1832 and hanged in Pune",
+       "A struggle before 1857"
+      ],
+      [
+       "Bakshi Jaganbandhu Bidyadhar",
+       "Led the Paika Rebellion (1817) in Odisha",
+       "Their hereditary lands were taken over"
+      ],
+      [
+       "Mangal Pandey",
+       "Shot a British officer at the Barrackpore cantonment",
+       "Arrested and hanged"
+      ],
+      [
+       "Bahadur Shah",
+       "Proclaimed the Emperor of India when the sepoys captured Delhi",
+       "Later imprisoned at Rangoon"
+      ],
+      [
+       "Tatya Tope",
+       "Fought the British for ten months; caught because of betrayal",
+       "Hanged to death"
+      ],
+      [
+       "Begum Hazrat Mahal",
+       "Led the revolt at Lucknow; later took shelter in Nepal",
+       "In Nepal, like Nanasaheb"
+      ],
+      [
+       "Kajarsingh",
+       "Led the revolt of the Bhills in Khandesh",
+       "400 Bhill women took part"
+      ],
+      [
+       "Shankarshah",
+       "Led the struggle in the Satpura region",
+       "Tribal area"
+      ],
+      [
+       "Bhagoji Naik",
+       "Revolt near Sangamner (Ahmednagar)",
+       "Part of Maharashtra in the struggle"
+      ],
+      [
+       "Swatantryaveer Savarkar",
+       "Wrote the book 'The Indian War of Independence 1857'",
+       "It inspired the revolutionaries"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "Leader → place pairs: Bahadur Shah (Delhi), Nanasaheb (Kanpur), Laxmibai (Jhansi), Begum Hazrat Mahal (Lucknow). Kunwar Singh (Bihar), Kajarsingh (Khandesh Bhills), Shankarshah (Satpura)."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Leader → place pairs: Bahadur Shah (Delhi), Nanasaheb (Kanpur), Laxmibai (Jhansi), Begum Hazrat Mahal (Lucknow). Kunwar"
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Correct and wrong statements",
+   "goal": "One changed word makes a statement wrong",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Statements",
+     "head": [
+      "Correct ✓",
+      "Wrong ✗ (the trap)"
+     ],
+     "rows": [
+      [
+       "The sepoys captured Delhi on 12 May 1857.",
+       "The sepoys captured Kolkata on 12 May 1857."
+      ],
+      [
+       "Before 1857 the sepoys revolted at Vellore in 1806 and at Barrackpore in 1824.",
+       "There was not a single revolt of sepoys before 1857."
+      ],
+      [
+       "There was a major famine in Bengal in 1770.",
+       "There was a major famine in Punjab in 1770."
+      ],
+      [
+       "In Bengal the peasants fought under the leadership of Sanyasis and Fakirs.",
+       "In Bengal only the soldiers fought."
+      ],
+      [
+       "The Santhals of Bihar and the Gonds of Odisha fought against the British.",
+       "The tribal communities never opposed the British."
+      ],
+      [
+       "Hindu-Muslim unity was seen in the struggle of 1857.",
+       "Hindus and Muslims fought against each other in the struggle of 1857."
+      ],
+      [
+       "Four hundred Bhill women took part in the revolt at Khandesh.",
+       "Women did not take part in the revolt of 1857."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "In every statement look closely at who, what and when."
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "Correct order",
+   "goal": "What comes first, what comes next",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Order",
+     "items": [
+      "**Order of the uprising of 1857:** Cartridges smeared with fat → Mangal Pandey fired the shot → Revolt of the Meerut regiment → The sepoys captured Delhi → Bahadur Shah proclaimed the Emperor"
+     ]
+    }
+   ],
+   "say": [
+    "Order of the uprising of 1857: Cartridges smeared with fat, Mangal Pandey fired the shot, Revolt"
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "Assertion and reason",
+   "goal": "Is the reason right, and is it the real reason?",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Examples",
+     "head": [
+      "Assertion (A)",
+      "Reason (R)",
+      "Verdict"
+     ],
+     "rows": [
+      [
+       "The religious sentiments of Hindu and Muslim sepoys were hurt.",
+       "The news spread that the cartridges were smeared with the fat of cows and pigs.",
+       "Both correct, R explains A. The cover had to be bitten off with the teeth"
+      ],
+      [
+       "The policy of Dalhousie made the Indians distrust the British.",
+       "He rejected adopted heirs and annexed Satara, Nagpur and Jhansi.",
+       "Both correct, R explains A. A political cause"
+      ],
+      [
+       "The British easily broke down the revolts before 1857.",
+       "All of them were united and spread over the whole country.",
+       "A correct, R wrong. They were local and single-handed"
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "First see whether the assertion is right, then the reason, and last whether that reason explains it."
+   ],
+   "n": 20
+  },
+  {
+   "t": "step",
+   "title": "Types of questions and how to solve them",
+   "goal": "Know the type, then use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Type",
+      "How to know it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Leader and place",
+       "Khandesh, Odisha, Satpura",
+       "Kajarsingh, Jaganbandhu, Shankarshah"
+      ],
+      [
+       "Type of cause",
+       "One event is given",
+       "Tax = economic, annexation = political, laws on customs = social"
+      ],
+      [
+       "Order of events",
+       "Barrackpore, Meerut, Delhi",
+       "The fire moves from east to west"
+      ],
+      [
+       "Cause of failure",
+       "Which is not a cause?",
+       "Lack of bravery is not a cause"
+      ],
+      [
+       "Result",
+       "Statements after 1858",
+       "Check the Company, Viceroy, Secretary of State, Proclamation"
+      ]
+     ]
+    }
+   ],
+   "n": 21
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "Follow every step",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "Who led the Bhills in Khandesh in 1857?",
+       "Khandesh = Kajarsingh, Satpura = Shankarshah → **Kajarsingh**."
+      ],
+      [
+       "Who led the Paika Rebellion in Odisha?",
+       "Paikas = Odisha, 1817 → **Bakshi Jaganbandhu Bidyadhar**."
+      ],
+      [
+       "Find the odd one out: Satara, Nagpur, Jhansi, Ayodhya.",
+       "The first three were annexed by rejecting adopted heirs. Ayodhya went on grounds of maladministration → **Ayodhya**."
+      ],
+      [
+       "How many years are there from the Paika Rebellion to 1857?",
+       "1857 − 1817 → **40 years**."
+      ],
+      [
+       "Put in order: first Barrackpore revolt, Vellore, Paika, Umaji Naik hanged.",
+       "1824, 1806, 1817, 1832 → **Vellore, Paika, Barrackpore, Umaji Naik**."
+      ],
+      [
+       "What type of cause is the \"Sati Prohibition Act\"?",
+       "People felt interference in their customs → **social cause**."
+      ],
+      [
+       "Why were the army units divided by caste?",
+       "In 1857 the sepoys had come together. This should not happen again → **to stop unity**."
+      ],
+      [
+       "Why could the British easily break the revolts before 1857?",
+       "Each struggle was in one area only. They did not help one another → **they were local and single-handed**."
+      ],
+      [
+       "Delhi was captured, yet the struggle could not last. Find the reason.",
+       "There was no further plan and there were not enough weapons → **lack of military tactics**."
+      ],
+      [
+       "Which promise in the Proclamation is the opposite of the policy of Dalhousie?",
+       "Dalhousie annexed the states. The Queen said → **no princely state will be annexed**."
+      ]
+     ]
+    }
+   ],
+   "n": 22
+  },
+  {
+   "t": "step",
+   "title": "Try it yourself",
+   "goal": "Cover the answer and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "14 questions, answer in brackets",
+     "items": [
+      "Who wrote \"The Indian War of Independence 1857\"? [V. D. Savarkar]",
+      "Of which region were the Paikas? [Odisha]",
+      "Where was Umaji Naik hanged? [Pune]",
+      "When was the revolt at Vellore? [1806]",
+      "What was the name of the new rifles? [Enfield]",
+      "In which cantonment was Mangal Pandey? [Barrackpore]",
+      "When was Delhi captured? [12 May 1857]",
+      "Who was the leader at Kolhapur? [Chimasaheb]",
+      "Where was Bahadur Shah imprisoned? [Rangoon]",
+      "Who took shelter in Nepal? [Nanasaheb and Begum Hazrat Mahal]",
+      "Which war had the British just won? [Crimean War]",
+      "Who was the first Viceroy? [Lord Canning]",
+      "Who issued the Proclamation? [Queen Victoria]",
+      "How many Bhill women took part in the revolt at Khandesh? [400]"
+     ]
+    }
+   ],
+   "n": 23
+  },
+  {
+   "t": "step",
+   "title": "Revision: the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is ready",
+     "items": [
+      "1806 Vellore, 1817 Paika, 1824 Barrackpore, 1832 Umaji Naik.",
+      "Causes: economic, social, political, military, immediate.",
+      "Barrackpore → Meerut → Delhi (12 May 1857) → Bahadur Shah.",
+      "Leaders: Nanasaheb, Laxmibai, Tatya Tope, Kunwar Singh, Begum Hazrat Mahal.",
+      "Maharashtra: Rango Bapuji, Chimasaheb, Bhagoji Naik, Kajarsingh.",
+      "Failure: spread, leader, princes, tactics, world situation.",
+      "1858: Company ended, Viceroy, Secretary of State, Proclamation."
+     ]
+    }
+   ],
+   "n": 24
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Years of the revolts",
+       "06, 17, 24, 32: V-P-B-U (Vellore, Paika, Barrackpore, Umaji)."
+      ],
+      [
+       "Three states with adopted heirs",
+       "S-N-J: Satara, Nagpur, Jhansi."
+      ],
+      [
+       "Causes of failure",
+       "S-L-P-T-W: spread, leader, princes, tactics, world situation."
+      ],
+      [
+       "Same first letters",
+       "Khandesh = Kajarsingh (K-K), Satpura = Shankarshah (S-S)."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 25
+  },
+  {
+   "t": "trap",
+   "title": "Common mistakes",
+   "items": [
+    "Barrackpore has two events: the revolt of 1824, and Mangal Pandey in 1857.",
+    "Mangal Pandey was not from the Meerut regiment. He was in the Barrackpore cantonment.",
+    "Ayodhya was not taken because of an adopted heir. It was taken on grounds of maladministration.",
+    "The Secretary of State for India was in England. The Viceroy was in India.",
+    "It was Tatya Tope who fought for ten months and was caught because of betrayal. Bahadur Shah was imprisoned at Rangoon.",
+    "The uprising began before the fixed time. This is one reason of its failure, though there was success in the beginning."
+   ]
+  }
+ ]
+}

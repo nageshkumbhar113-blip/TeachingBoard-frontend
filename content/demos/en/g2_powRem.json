@@ -1,0 +1,38 @@
+{
+ "kind": "g2_powRem",
+ "items": [
+  {
+   "title": "Remainder of a big power",
+   "goal": "First find a power that leaves the remainder 1",
+   "demo": {
+    "title": "2 to the power 31, divided by 5",
+    "q": "What is the remainder when 2 to the power 31 is divided by 5?",
+    "opts": {
+     "A": "1",
+     "B": "2",
+     "C": "3",
+     "D": "4"
+    },
+    "steps": [
+     {
+      "h": "Step 1: a small power",
+      "board": [
+       "2⁴ = 16 = 5 × 3 + 1 → remainder 1"
+      ],
+      "again": "The remainder of 2⁴ is 1. So however many times 2⁴ is multiplied, the remainder stays 1."
+     },
+     {
+      "h": "Step 2: the part that is left",
+      "board": [
+       "31 = 4 × 7 + 3",
+       "2³¹ = (2⁴)⁷ × 2³",
+       "Remainder = 1 × 8 → 8 ÷ 5 leaves 3"
+      ]
+     }
+    ],
+    "answer": "So the correct answer is C, 3.",
+    "tip": "The units digit also shows it: the units digit of 2³¹ is 8, so the remainder by 5 is 3."
+   }
+  }
+ ]
+}

@@ -1,0 +1,1256 @@
+{
+ "id": "n8s_acid",
+ "lesson": "आम्ल, आम्लारी ओळख",
+ "full": 1,
+ "title": "Introduction to Acid and Base",
+ "sub": "Acids, bases, indicators, natural acids, properties and uses, concentrated and dilute, neutralization",
+ "read_min": 40,
+ "paper_q": "About 2 questions",
+ "src": "Balbharati Std 7-8 (own words); past NMMS papers 2020-2026",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 2,
+     "topic": "Substance → Natural acid in it",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_s_acid_what",
+      "n8f_s_acid_who",
+      "n8f_s_acid_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Indicator and the solution → Colour seen",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_s_acid_what",
+      "n8f_s_acid_who",
+      "n8f_s_acid_match"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Base → Use",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_s_acid_what",
+      "n8f_s_acid_who",
+      "n8f_s_acid_match"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Acid → Use",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_s_acid_what",
+      "n8f_s_acid_who",
+      "n8f_s_acid_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Correct / wrong statement",
+     "form": "Statements",
+     "keys": [
+      "n8f_s_acid_ok",
+      "n8f_s_acid_bad",
+      "n8f_s_acid_two",
+      "n8f_s_acid_all"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Correct order",
+     "form": "Put in order",
+     "keys": [
+      "n8f_s_acid_order"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Mixed questions of this topic",
+     "form": "Extra practice",
+     "keys": [
+      "tc_sc_chem_who",
+      "tc_sc_chem_what",
+      "tc_sc_chem_not",
+      "tc_sc_chem_match",
+      "tc_sc_chem_stmt",
+      "tc_sc_chem_ok",
+      "tc_sc_chem_bad",
+      "tc_sc_chem_tf",
+      "tc_sc_chem_two",
+      "tc_sc_chem_all",
+      "tc_sc_chem_split"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "How the paper asks it",
+   "goal": "7 past questions, 2020-21, 2021-22, 2022-23, 2023-24, 2024-25, 2025-26",
+   "min": 2,
+   "blocks": [],
+   "say": [
+    "Past NMMS papers have asked 7 questions on this lesson. All of them are given at the end with solutions."
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Introduction to Acid and Base",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Know by taste and touch; acid, base, neutral"
+      },
+      {
+       "h": "Laboratory and domestic indicators"
+      },
+      {
+       "h": "Acid: H⁺ ion, types, properties, uses"
+      },
+      {
+       "h": "How to dilute a concentrated acid"
+      },
+      {
+       "h": "Base: OH⁻ ion, formulae, properties, uses"
+      },
+      {
+       "h": "Neutralization and its use in daily life"
+      }
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Definitions",
+     "items": [
+      "**Acid:** a substance that gives hydrogen ions (H⁺) in its water solution.",
+      "**Base:** a substance that gives hydroxide ions (OH⁻) in its water solution.",
+      "**Neutral substance:** neither acidic nor basic. E.g. distilled water, common salt.",
+      "**Indicator:** a substance that changes its colour in contact with an acid or a base.",
+      "**Concentrated solution:** less water, more substance. **Dilute solution:** more water, less substance.",
+      "**Mineral acid:** a strong acid like HCl, H₂SO₄, HNO₃. **Organic acid:** a mild acid in food.",
+      "**Salt:** a substance formed along with water when an acid and a base combine.",
+      "**Neutralization:** the reaction of an acid and a base that forms salt and water."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Acidic, basic and neutral substances",
+   "goal": "Know the three groups",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 110\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"10\" y=\"30\" width=\"135\" height=\"34\" fill=\"#f5b7b1\" stroke=\"#c0392b\" stroke-width=\"2\"/><rect x=\"148\" y=\"30\" width=\"134\" height=\"34\" fill=\"#d5f5e3\" stroke=\"#1e7d32\" stroke-width=\"2\"/><rect x=\"285\" y=\"30\" width=\"135\" height=\"34\" fill=\"#aed6f1\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"77\" y=\"52\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Acidic</text><text x=\"215\" y=\"52\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Neutral</text><text x=\"352\" y=\"52\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Basic</text><text x=\"77\" y=\"84\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">lemon, HCl, H₂SO₄</text><text x=\"215\" y=\"84\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">water, salt, KCl</text><text x=\"352\" y=\"84\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">soap, NaOH, MgO</text><text x=\"77\" y=\"20\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">blue → red</text><text x=\"215\" y=\"20\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">no change</text><text x=\"352\" y=\"20\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"11\">red → blue</text></svg>",
+       "say": "An acid turns blue litmus red. A base turns red litmus blue. A neutral substance does not change the colour of litmus."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Acidic, basic and neutral substances",
+     "items": [
+      "Lemon, tamarind, amla and vinegar are sour because they contain an **acid**.",
+      "Acids dissolve in water and are **corrosive**.",
+      "Lime water, baking soda, caustic soda and soap taste astringent or bitter. They feel slippery. They are **bases**.",
+      "Distilled water is tasteless and **neutral**.",
+      "**Safety:** do not taste, smell or touch an unknown substance. Use an indicator to identify it."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Laboratory indicators",
+   "goal": "Learn the table of colours",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 170\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><path d=\"M20 30 L20 100 Q34 122 48 100 L48 30\" fill=\"none\" stroke=\"#566573\" stroke-width=\"2\"/><path d=\"M22 58 L22 99 Q34 118 46 99 L46 58z\" fill=\"#e74c3c\" stroke=\"#e74c3c\" stroke-width=\"2\"/><text x=\"34\" y=\"22\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">Acid</text><path d=\"M64 30 L64 100 Q78 122 92 100 L92 30\" fill=\"none\" stroke=\"#566573\" stroke-width=\"2\"/><path d=\"M66 58 L66 99 Q78 118 90 99 L90 58z\" fill=\"#5dade2\" stroke=\"#5dade2\" stroke-width=\"2\"/><text x=\"78\" y=\"22\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">Base</text><text x=\"59\" y=\"138\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Blue litmus</text><path d=\"M126 30 L126 100 Q140 122 154 100 L154 30\" fill=\"none\" stroke=\"#566573\" stroke-width=\"2\"/><path d=\"M128 58 L128 99 Q140 118 152 99 L152 58z\" fill=\"#f5a3c7\" stroke=\"#f5a3c7\" stroke-width=\"2\"/><text x=\"140\" y=\"22\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">Acid</text><path d=\"M170 30 L170 100 Q184 122 198 100 L198 30\" fill=\"none\" stroke=\"#566573\" stroke-width=\"2\"/><path d=\"M172 58 L172 99 Q184 118 196 99 L196 58z\" fill=\"#f7dc6f\" stroke=\"#f7dc6f\" stroke-width=\"2\"/><text x=\"184\" y=\"22\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">Base</text><text x=\"165\" y=\"138\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Methyl orange</text><path d=\"M232 30 L232 100 Q246 122 260 100 L260 30\" fill=\"none\" stroke=\"#566573\" stroke-width=\"2\"/><path d=\"M234 58 L234 99 Q246 118 258 99 L258 58z\" fill=\"#f4f6f7\" stroke=\"#f4f6f7\" stroke-width=\"2\"/><text x=\"246\" y=\"22\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">Acid</text><path d=\"M276 30 L276 100 Q290 122 304 100 L304 30\" fill=\"none\" stroke=\"#566573\" stroke-width=\"2\"/><path d=\"M278 58 L278 99 Q290 118 302 99 L302 58z\" fill=\"#f48fb1\" stroke=\"#f48fb1\" stroke-width=\"2\"/><text x=\"290\" y=\"22\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">Base</text><text x=\"271\" y=\"138\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Phenolphthalein</text><path d=\"M338 30 L338 100 Q352 122 366 100 L366 30\" fill=\"none\" stroke=\"#566573\" stroke-width=\"2\"/><path d=\"M340 58 L340 99 Q352 118 364 99 L364 58z\" fill=\"#e74c3c\" stroke=\"#e74c3c\" stroke-width=\"2\"/><text x=\"352\" y=\"22\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">Acid</text><path d=\"M382 30 L382 100 Q396 122 410 100 L410 30\" fill=\"none\" stroke=\"#566573\" stroke-width=\"2\"/><path d=\"M384 58 L384 99 Q396 118 408 99 L408 58z\" fill=\"#f7dc6f\" stroke=\"#f7dc6f\" stroke-width=\"2\"/><text x=\"396\" y=\"22\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">Base</text><text x=\"377\" y=\"138\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Methyl red</text><text x=\"215\" y=\"160\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">Left tube acid, right tube base</text></svg>",
+       "say": "Blue litmus turns red in acid. Methyl orange is pink in acid and yellow in base. Phenolphthalein is colourless in acid and pink in base. Methyl red is red in acid and yellow in base."
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Indicators and change of colour",
+     "head": [
+      "Indicator",
+      "Original colour",
+      "In acid",
+      "In base"
+     ],
+     "rows": [
+      [
+       "Blue litmus",
+       "Blue",
+       "Red",
+       "Stays blue"
+      ],
+      [
+       "Red litmus",
+       "Red",
+       "Stays red",
+       "Blue"
+      ],
+      [
+       "Methyl orange",
+       "Orange",
+       "Pink",
+       "Yellow"
+      ],
+      [
+       "Phenolphthalein",
+       "Colourless",
+       "Colourless",
+       "Pink"
+      ],
+      [
+       "Methyl red",
+       "Red",
+       "Red",
+       "Yellow"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "Litmus paper is made from the extract of a plant called **lichen**.",
+      "**Universal indicator:** a liquid indicator that shows different colours in different acids and bases.",
+      "In a neutral substance (e.g. salt solution) the colour of the indicator does not change."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Domestic (natural) indicators",
+   "goal": "Turmeric is the easiest one",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Domestic (natural) indicators",
+     "items": [
+      "Natural indicators are made from turmeric, red cabbage, radish, tomato, hibiscus and rose.",
+      "**Turmeric turns red in base.** In acid it stays yellow.",
+      "A yellow food stain turns red when washed with soap. The turmeric in the food reacts with the base in the soap.",
+      "**Turmeric strip:** dip filter paper in turmeric water, dry it and cut strips.",
+      "**Hibiscus or rose strip:** rub the petals on white filter paper.",
+      "**Cabbage strip:** heat red cabbage leaves in water, cool the solution and dip paper in it.",
+      "**Another test:** add baking soda solution to lemon juice and bubbles come out. This shows that the juice is an acid."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Effect on a turmeric strip",
+     "head": [
+      "Substance",
+      "Turmeric strip",
+      "Type"
+     ],
+     "rows": [
+      [
+       "Lemon juice",
+       "Stays yellow",
+       "Acidic"
+      ],
+      [
+       "Lime water",
+       "Red",
+       "Basic"
+      ],
+      [
+       "Soap water",
+       "Red",
+       "Basic"
+      ],
+      [
+       "Vinegar",
+       "Stays yellow",
+       "Acidic"
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Acid: a substance that gives H⁺ ions",
+   "goal": "Mineral acid and organic acid",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Acid: a substance that gives H⁺ ions",
+     "items": [
+      "Hydrochloric acid dissociates in water: **HCl → H⁺ + Cl⁻**.",
+      "The main constituent of an acid is the **hydrogen ion (H⁺)**.",
+      "Cold drinks contain **carbonic acid (H₂CO₃)**."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Two types of acids",
+     "head": [
+      "Point",
+      "Organic (natural)",
+      "Mineral"
+     ],
+     "rows": [
+      [
+       "Where",
+       "Food, animals, plants",
+       "Factories and laboratories"
+      ],
+      [
+       "Strength",
+       "Mild",
+       "Strong, caustic"
+      ],
+      [
+       "Examples",
+       "Citric, lactic, tartaric, acetic",
+       "HCl, H₂SO₄, HNO₃"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "A concentrated mineral acid burns the skin. Its vapours are harmful too.",
+      "Our body also has acids. **DNA** is an acid that decides hereditary characters.",
+      "Proteins are made up of **amino acids** and fats of **fatty acids**."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Properties and uses of acids",
+   "goal": "Five properties, six uses",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Properties and uses of acids",
+     "items": [
+      "The taste is **sour**.",
+      "The molecule has **H⁺** as its main constituent.",
+      "**Acid + metal → salt + hydrogen gas**.",
+      "**Acid + carbonate → salt + water + CO₂ gas**. This causes effervescence.",
+      "Blue litmus turns red.",
+      "**Example:** lemon juice on shahabad stone fizzes and leaves a stain. The stone contains a carbonate.",
+      "**Example:** an iron knife shines after cutting lemon or raw mango. The acid dissolves the rust.",
+      "**Example:** greenish copper vessels shine when cleaned with tamarind or lemon."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Uses of acids",
+     "head": [
+      "Use",
+      "Acid"
+     ],
+     "rows": [
+      [
+       "Battery (electric cell)",
+       "Dilute sulphuric acid"
+      ],
+      [
+       "Preparing chloride salts",
+       "Hydrochloric acid"
+      ],
+      [
+       "Sterilization of water",
+       "Dilute hydrochloric acid"
+      ],
+      [
+       "White paper from wood pulp",
+       "Acid"
+      ],
+      [
+       "Chemical fertilizers",
+       "Acids"
+      ],
+      [
+       "Oil purification, medicines, dyes, explosives",
+       "Acids"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "Sulphuric acid is needed in many industries: fertilizers, dyes, medicines, explosives. So it has the highest importance in industry."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Diluting a concentrated acid safely",
+   "goal": "Acid into water, never water into acid",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 200\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><path d=\"M60 70 L60 150 L160 150 L160 70\" fill=\"none\" stroke=\"#566573\" stroke-width=\"3\"/><rect x=\"63\" y=\"98\" width=\"94\" height=\"50\" fill=\"#aed6f1\" stroke=\"#aed6f1\" stroke-width=\"2\"/><text x=\"110\" y=\"128\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Water</text><path d=\"M270 70 L270 150 L370 150 L370 70\" fill=\"none\" stroke=\"#566573\" stroke-width=\"3\"/><rect x=\"273\" y=\"98\" width=\"94\" height=\"50\" fill=\"#f5b7b1\" stroke=\"#f5b7b1\" stroke-width=\"2\"/><text x=\"320\" y=\"128\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Conc. acid</text><line x1=\"110\" y1=\"40\" x2=\"110.0\" y2=\"87.0\" stroke=\"#c0392b\" stroke-width=\"3\"/><polygon points=\"110,94 106.1,85.9 113.9,85.9\" fill=\"#c0392b\"/><line x1=\"320\" y1=\"40\" x2=\"320.0\" y2=\"87.0\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><polygon points=\"320,94 316.1,85.9 323.9,85.9\" fill=\"#1e6bd6\"/><text x=\"110\" y=\"30\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">Acid, drop by drop</text><text x=\"320\" y=\"30\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">Water</text>\n<line x1=\"140\" y1=\"45\" x2=\"125\" y2=\"140\" stroke=\"#888\" stroke-width=\"4\"/><text x=\"110\" y=\"178\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"16\">✓ Right</text><text x=\"320\" y=\"178\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"16\">✗ Danger: splashes</text></svg>",
+       "say": "Always add acid slowly to water and stir with a glass rod. Never pour water into acid."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Diluting a concentrated acid safely",
+     "items": [
+      "When concentrated H₂SO₄ dissolves in water, a **large amount of heat** is generated.",
+      "Add the acid drop by drop and stir. Then the heat spreads evenly in the solution.",
+      "If water is added to acid, heat collects at one place. The solution splashes and there can be an **explosion**.",
+      "Concentrated solutions of NaOH and KOH are caustic too. They **decompose the proteins** in the skin."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Bases: formulae, properties, uses",
+   "goal": "A substance that gives OH⁻ ions",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Bases: formulae, properties, uses",
+     "items": [
+      "Sodium hydroxide dissociates in water: **NaOH → Na⁺ + OH⁻**.",
+      "The taste is bitter and the touch is slippery.",
+      "The main constituent is the **hydroxide ion (OH⁻)**.",
+      "Red litmus turns blue. Turmeric turns red.",
+      "**Metal oxides are generally basic**. E.g. MgO, CaO."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Bases and formulae",
+     "head": [
+      "Base",
+      "Other name",
+      "Formula"
+     ],
+     "rows": [
+      [
+       "Sodium hydroxide",
+       "Caustic soda",
+       "NaOH"
+      ],
+      [
+       "Potassium hydroxide",
+       "Potash",
+       "KOH"
+      ],
+      [
+       "Calcium hydroxide",
+       "Lime water",
+       "Ca(OH)₂"
+      ],
+      [
+       "Magnesium hydroxide",
+       "Milk of magnesia",
+       "Mg(OH)₂"
+      ],
+      [
+       "Ammonium hydroxide",
+       "—",
+       "NH₄OH"
+      ]
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Difference between acid and base",
+   "goal": "Compare in one table",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Comparison",
+     "head": [
+      "Point",
+      "Acid",
+      "Base"
+     ],
+     "rows": [
+      [
+       "Ion",
+       "H⁺",
+       "OH⁻"
+      ],
+      [
+       "Taste",
+       "Sour",
+       "Bitter, astringent"
+      ],
+      [
+       "Touch",
+       "—",
+       "Slippery"
+      ],
+      [
+       "Litmus",
+       "Blue → red",
+       "Red → blue"
+      ],
+      [
+       "Methyl orange",
+       "Pink",
+       "Yellow"
+      ],
+      [
+       "Phenolphthalein",
+       "Colourless",
+       "Pink"
+      ],
+      [
+       "Example",
+       "Lemon, HCl",
+       "Soap, NaOH"
+      ]
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Neutralization",
+   "goal": "Acid + base → salt + water",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"8\" y=\"20\" width=\"118\" height=\"80\" fill=\"#fadbd8\" stroke=\"#c0392b\" stroke-width=\"2\"/><rect x=\"156\" y=\"20\" width=\"118\" height=\"80\" fill=\"#d6eaf8\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><rect x=\"312\" y=\"20\" width=\"110\" height=\"80\" fill=\"#d5f5e3\" stroke=\"#1e7d32\" stroke-width=\"2\"/><circle cx=\"42\" cy=\"58\" r=\"17\" fill=\"#e74c3c\" stroke=\"#7b241c\" stroke-width=\"2\"/><text x=\"42\" y=\"63\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">H⁺</text><circle cx=\"90\" cy=\"58\" r=\"20\" fill=\"#abebc6\" stroke=\"#1e7d32\" stroke-width=\"2\"/><text x=\"90\" y=\"63\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Cl⁻</text>\n<circle cx=\"190\" cy=\"58\" r=\"17\" fill=\"#d7bde2\" stroke=\"#6c3483\" stroke-width=\"2\"/><text x=\"190\" y=\"63\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Na⁺</text><circle cx=\"240\" cy=\"58\" r=\"20\" fill=\"#5dade2\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"240\" y=\"63\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">OH⁻</text><text x=\"141\" y=\"65\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"20\">+</text><line x1=\"278\" y1=\"60\" x2=\"301.0\" y2=\"60.0\" stroke=\"#222\" stroke-width=\"3\"/><polygon points=\"308,60 299.9,63.9 299.9,56.1\" fill=\"#222\"/><text x=\"367\" y=\"52\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"15\">NaCl</text><text x=\"367\" y=\"80\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"15\">+ H₂O</text>\n<text x=\"67\" y=\"122\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Acid</text><text x=\"215\" y=\"122\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Base</text><text x=\"367\" y=\"122\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Salt + water</text><text x=\"215\" y=\"143\" text-anchor=\"middle\" fill=\"#555\" font-size=\"12\">H⁺ and OH⁻ together form H₂O</text></svg>",
+       "say": "The hydrogen ion of the acid and the hydroxide ion of the base join to form water. The remaining ions form a salt."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Neutralization",
+     "items": [
+      "E.g. **HCl + NaOH → NaCl + H₂O**.",
+      "The salt formed (NaCl) is **neutral**.",
+      "**Acidity:** the stomach has HCl for digestion. Too much of it causes indigestion. Then **milk of magnesia**, a base, is given.",
+      "**Farming:** soil becomes acidic due to excessive use of fertilizers. **Limestone or lime water** is mixed in it.",
+      "**Teeth:** basic toothpaste neutralises the acid formed in the mouth."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Classification of substances (by formula)",
+   "goal": "Look at the formula and tell the group",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Classification",
+     "head": [
+      "Group",
+      "Formulae",
+      "How to know"
+     ],
+     "rows": [
+      [
+       "Acidic",
+       "HCl, H₂SO₄, HNO₃, H₂CO₃",
+       "Formula begins with H"
+      ],
+      [
+       "Basic",
+       "NaOH, KOH, Ca(OH)₂, MgO, CaO, Na₂CO₃",
+       "Ends in OH, or is a metal oxide"
+      ],
+      [
+       "Neutral",
+       "H₂O, NaCl, KCl",
+       "Water or a simple salt"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "**Lime water test:** it turns milky when CO₂ is passed. Insoluble **calcium carbonate (CaCO₃)** is formed.",
+      "Baking soda = **NaHCO₃**. Washing soda = **Na₂CO₃**."
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Formulae",
+   "goal": "all formulae in one table",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulae",
+     "head": [
+      "What",
+      "Formula",
+      "Signs / unit"
+     ],
+     "rows": [
+      [
+       "Dissociation of an acid",
+       "HCl → H⁺ + Cl⁻",
+       "In water solution"
+      ],
+      [
+       "Dissociation of a base",
+       "NaOH → Na⁺ + OH⁻",
+       "In water solution"
+      ],
+      [
+       "Acid + metal",
+       "Mg + 2HCl → MgCl₂ + H₂",
+       "H₂ = hydrogen gas"
+      ],
+      [
+       "Acid + carbonate",
+       "CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂",
+       "CO₂ causes effervescence"
+      ],
+      [
+       "Neutralization",
+       "HCl + NaOH → NaCl + H₂O",
+       "Salt + water"
+      ],
+      [
+       "Reducing acid in the stomach",
+       "Mg(OH)₂ + 2HCl → MgCl₂ + 2H₂O",
+       "Milk of magnesia"
+      ],
+      [
+       "Lime water turns milky",
+       "Ca(OH)₂ + CO₂ → CaCO₃ + H₂O",
+       "CaCO₃ is white"
+      ]
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Substance → Natural acid in it",
+   "goal": "6 rows, from the book",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Substance → Natural acid in it",
+     "head": [
+      "Substance",
+      "Natural acid in it",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Vinegar",
+       "Acetic acid",
+       "Vinegar is a dilute solution of acetic acid"
+      ],
+      [
+       "Orange",
+       "Ascorbic acid",
+       "Ascorbic acid is vitamin C"
+      ],
+      [
+       "Tamarind",
+       "Tartaric acid",
+       "Tamarind → tartaric (both begin with \"ta\")"
+      ],
+      [
+       "Tomato",
+       "Oxalic acid",
+       "Tomato contains oxalic acid"
+      ],
+      [
+       "Curd",
+       "Lactic acid",
+       "Lactic acid is formed when milk turns into curd (lacto = milk)"
+      ],
+      [
+       "Lemon",
+       "Citric acid",
+       "The acid in citrus fruits"
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Vinegar: Acetic acid."
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Indicator and the solution → Colour seen",
+   "goal": "8 rows, from the book",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Indicator and the solution → Colour seen",
+     "head": [
+      "Indicator and the solution",
+      "Colour seen",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Blue litmus in acid",
+       "Red (turns red)",
+       "An acid turns blue litmus red"
+      ],
+      [
+       "Red litmus in base",
+       "Blue",
+       "A base turns red litmus blue"
+      ],
+      [
+       "Methyl orange in acid",
+       "Pink",
+       "It is orange; it turns pink in acid"
+      ],
+      [
+       "Methyl orange in base",
+       "Yellow",
+       "It is orange; it turns yellow in base"
+      ],
+      [
+       "Phenolphthalein in acid",
+       "Colourless",
+       "It is colourless by itself; it does not change in acid"
+      ],
+      [
+       "Phenolphthalein in base",
+       "Pink",
+       "It turns pink only in base"
+      ],
+      [
+       "Methyl red in base",
+       "Yellow",
+       "It is red; it turns yellow in base"
+      ],
+      [
+       "Turmeric in base",
+       "Red",
+       "A turmeric stain turns red when soap touches it"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "Three lines for indicators: litmus: acid makes it red, base makes it blue; phenolphthalein: pink only in base (colourless in acid); methyl orange: pink in acid, yellow in base. Turmeric is red in base."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Three lines for indicators: litmus: acid makes it red, base makes it blue; phenolphthalein: pink only"
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Base → Use",
+   "goal": "5 rows, from the book",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Base → Use",
+     "head": [
+      "Base",
+      "Use",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Sodium hydroxide (caustic soda, NaOH)",
+       "Washing soap",
+       "A strong base, used in soap for clothes"
+      ],
+      [
+       "Potassium hydroxide (KOH)",
+       "Bathing soap and shampoo",
+       "Potash is used for mild soap"
+      ],
+      [
+       "Calcium hydroxide (lime water)",
+       "Lime / white washing of walls",
+       "For white washing a house"
+      ],
+      [
+       "Magnesium hydroxide (milk of magnesia)",
+       "Antacid medicine (for acidity)",
+       "It neutralises the excess acid in the stomach"
+      ],
+      [
+       "Ammonium hydroxide (NH₄OH)",
+       "Production of fertilizers",
+       "For fertilizers containing nitrogen"
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Sodium hydroxide (caustic soda, NaOH): Washing soap."
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Acid → Use",
+   "goal": "4 rows, from the book",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Acid → Use",
+     "head": [
+      "Acid",
+      "Use",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Hydrochloric acid",
+       "Preparing different chloride salts",
+       "A chloride needs HCl, which contains chlorine; HCl in the stomach also helps digestion"
+      ],
+      [
+       "Hydrochloric acid",
+       "Sterilization of water (dilute)",
+       "A chloride needs HCl, which contains chlorine; HCl in the stomach also helps digestion"
+      ],
+      [
+       "Dilute sulphuric acid",
+       "Battery (electric cell)",
+       "A lead-acid battery has dilute H₂SO₄"
+      ],
+      [
+       "Carbonic acid",
+       "Cold drinks (soda)",
+       "CO₂ dissolved in water = carbonic acid"
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Hydrochloric acid: Preparing different chloride salts."
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "Correct and wrong statements",
+   "goal": "One changed word makes a statement wrong",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Statements",
+     "head": [
+      "Correct ✓",
+      "Wrong ✗ (the trap)"
+     ],
+     "rows": [
+      [
+       "An acid gives hydrogen ions (H⁺) in its water solution.",
+       "An acid gives hydroxide ions (OH⁻) in its water solution."
+      ],
+      [
+       "An acid reacts with metals to form hydrogen gas.",
+       "An acid reacts with metals to form oxygen gas."
+      ],
+      [
+       "An acid reacts with a carbonate and liberates carbon dioxide.",
+       "An acid reacts with a carbonate and liberates hydrogen."
+      ],
+      [
+       "Metal oxides are generally basic in nature.",
+       "Metal oxides are generally acidic in nature."
+      ],
+      [
+       "The reaction acid + base → salt + water is called neutralization.",
+       "The reaction acid + base → hydrogen + oxygen is called neutralization."
+      ],
+      [
+       "Litmus paper is made from a plant called lichen.",
+       "Litmus paper is made from turmeric."
+      ],
+      [
+       "Distilled water is neutral.",
+       "Distilled water is acidic."
+      ],
+      [
+       "Natural acids in food stuffs are mild.",
+       "Natural acids in food stuffs are as caustic as mineral acids."
+      ],
+      [
+       "Bases are bitter in taste and slippery to touch.",
+       "Bases are sour in taste."
+      ],
+      [
+       "If soil becomes acidic, limestone or lime water is mixed in it.",
+       "If soil becomes acidic, more acid is mixed in it."
+      ],
+      [
+       "Our stomach contains hydrochloric acid.",
+       "Our stomach contains sulphuric acid."
+      ],
+      [
+       "DNA is an acid.",
+       "DNA is a base."
+      ],
+      [
+       "Common salt (NaCl) is neutral, so the colour of an indicator does not change.",
+       "Common salt is acidic, so blue litmus turns red."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "In every statement look closely at who, what and when."
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "Correct order",
+   "goal": "What comes first, what comes next",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Order",
+     "items": [
+      "**Diluting concentrated sulphuric acid safely:** First take water in the vessel → Add concentrated acid to the water very slowly → Stir slowly with a glass rod → Let the heat spread in the whole solution"
+     ]
+    }
+   ],
+   "say": [
+    "Diluting concentrated sulphuric acid safely: First take water in the vessel, Add concentrated acid to the"
+   ],
+   "n": 20
+  },
+  {
+   "t": "step",
+   "title": "Assertion and reason",
+   "goal": "Is the reason right, and is it the real reason?",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Examples",
+     "head": [
+      "Assertion (A)",
+      "Reason (R)",
+      "Verdict"
+     ],
+     "rows": [
+      [
+       "Water should not be added to concentrated sulphuric acid.",
+       "A large amount of heat is generated when the acid dissolves in water.",
+       "Both correct, R explains A. Heat collects at one place and the solution may splash or explode"
+      ],
+      [
+       "Milk of magnesia is given for acidity.",
+       "Milk of magnesia is acidic.",
+       "A correct, R wrong. A is correct; but it is a base (Mg(OH)₂), and that is why it neutralises the acid"
+      ],
+      [
+       "The blade of an iron knife shines after cutting a lemon.",
+       "The acid in lemon dissolves the rust and dirt on the blade.",
+       "Both correct, R explains A. An acid reacts with a metal and its compounds"
+      ],
+      [
+       "A yellow turmeric stain turns red when washed with soap.",
+       "Soap is acidic.",
+       "A correct, R wrong. Soap is basic; turmeric turns red in a base"
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "First see whether the assertion is right, then the reason, and last whether that reason explains it."
+   ],
+   "n": 21
+  },
+  {
+   "t": "step",
+   "title": "Types of questions and how to solve them",
+   "goal": "Know the type, then use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Type",
+      "How to know it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Substance and acid",
+       "Curd, tamarind, lemon",
+       "Table of natural acids"
+      ],
+      [
+       "Indicator and colour",
+       "Which option is wrong?",
+       "See if the acid and base columns are exchanged"
+      ],
+      [
+       "Identify the formula",
+       "Baking soda, lime water",
+       "Begins with H = acid, ends in OH = base"
+      ],
+      [
+       "Uses",
+       "Medicine, battery, soap",
+       "Table of uses"
+      ],
+      [
+       "False statement",
+       "Four sentences",
+       "Check the words acid/base and the name of the acid"
+      ],
+      [
+       "Give the reason",
+       "Splashing, fizzing, shining",
+       "Heat, CO₂, reaction of the acid"
+      ]
+     ]
+    }
+   ],
+   "n": 22
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "Follow every step",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "Red litmus turned blue in a solution. What will be the colour of phenolphthalein in it?",
+       "Red → blue means a base. Phenolphthalein in base → **pink**."
+      ],
+      [
+       "Phenolphthalein did not show any change. Is the solution surely an acid?",
+       "It stays colourless in acid and also in a neutral solution. So **we cannot be sure**. Use blue litmus."
+      ],
+      [
+       "The orange colour of methyl orange turned pink or reddish. What is the solution?",
+       "This change takes place in acid → **acid**."
+      ],
+      [
+       "Lemon juice was squeezed on a rock. It fizzed and the gas turned lime water white. What is in the rock?",
+       "CO₂ turns lime water white. An acid liberates CO₂ from a carbonate → **carbonate (limestone)**."
+      ],
+      [
+       "The label of a bottle is spoiled. How will you know if there is acid in it?",
+       "Do not taste or smell it. Dip blue litmus in a drop. **If it turns red, it is an acid**."
+      ],
+      [
+       "Check the pair: KCl and neutral.",
+       "KCl is a salt formed from KOH and HCl → **the pair is correct**."
+      ],
+      [
+       "Is MgO acidic or basic?",
+       "Mg is a metal. Metal oxides are → **basic**."
+      ],
+      [
+       "KOH + HCl → ? + H₂O",
+       "K⁺ and Cl⁻ remain → **KCl** (potassium chloride)."
+      ],
+      [
+       "What should be added to what while diluting concentrated H₂SO₄?",
+       "Heat must spread evenly → **acid into water**, slowly, with stirring."
+      ],
+      [
+       "The soil has become acidic. What will you mix: vinegar, limestone or salt?",
+       "A basic substance is needed to reduce acid → **limestone**."
+      ]
+     ]
+    }
+   ],
+   "n": 23
+  },
+  {
+   "t": "step",
+   "title": "Try it yourself",
+   "goal": "Cover the answer and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "14 questions, answer in brackets",
+     "items": [
+      "Main constituent of an acid? [Hydrogen ion H⁺]",
+      "Main constituent of a base? [Hydroxide ion OH⁻]",
+      "What contains tartaric acid? [Tamarind]",
+      "Which acid is in tomato? [Oxalic]",
+      "Which acid is used for chloride salts? [Hydrochloric]",
+      "Colour of turmeric in base? [Red]",
+      "Colour of methyl red in base? [Yellow]",
+      "From what is litmus made? [Lichen]",
+      "Name of Ca(OH)₂? [Calcium hydroxide]",
+      "What is formed by neutralization? [Salt and water]",
+      "Which acid is in a battery? [Dilute sulphuric]",
+      "Which base is in shampoo? [KOH]",
+      "Acid + metal → which gas? [Hydrogen]",
+      "Common salt is acidic. True or false? [False, it is neutral]"
+     ]
+    }
+   ],
+   "n": 24
+  },
+  {
+   "t": "step",
+   "title": "Revision: the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is ready",
+     "items": [
+      "Acid = H⁺, sour, turns blue litmus red.",
+      "Base = OH⁻, bitter and slippery, turns red litmus blue.",
+      "Methyl orange: pink / yellow. Phenolphthalein: colourless / pink. Methyl red: red / yellow.",
+      "Tamarind tartaric, curd lactic, lemon citric, vinegar acetic, tomato oxalic.",
+      "Acid + base → salt + water.",
+      "Add concentrated acid to water. Never the other way.",
+      "Milk of magnesia = Mg(OH)₂, an antacid."
+     ]
+    }
+   ],
+   "n": 25
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Litmus",
+       "Acid makes it red, **b**ase makes it **b**lue."
+      ],
+      [
+       "Formula",
+       "Begins with H = acid. Ends in OH = base."
+      ],
+      [
+       "Two that turn yellow",
+       "Methyl orange and methyl red are both yellow in base."
+      ],
+      [
+       "If you see fizzing",
+       "Acid + carbonate, so the gas is CO₂."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 26
+  },
+  {
+   "t": "trap",
+   "title": "Common mistakes",
+   "items": [
+    "H₂O also begins with H, but water is neutral.",
+    "Phenolphthalein does not turn pink in acid. It turns pink in base.",
+    "Orange also has citric acid like lemon. But the table in the book gives ascorbic acid for orange.",
+    "NaOH is used in washing soap and KOH in bathing soap.",
+    "Phenolphthalein and methyl orange both give \"pink\", but in opposite solutions: phenolphthalein in base, methyl orange in acid.",
+    "Never add water to concentrated sulphuric acid; add the acid slowly to water. Common salt (NaCl) is neutral, not an acid. Turmeric turns red in base, not in acid."
+   ]
+  }
+ ]
+}

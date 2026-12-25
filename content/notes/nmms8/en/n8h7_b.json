@@ -1,0 +1,994 @@
+{
+ "id": "n8h7_b",
+ "lesson": "7वी: स्वराज्यस्थापना ते आदर्श राज्यकर्ता",
+ "full": 1,
+ "title": "Std 7: Shivaji Maharaj and the Swaraj",
+ "sub": "Shahajiraje, Jijabai, royal seal, Javali, Afzalkhan, Panhala, Shaistakhan, Purandar, Agra, coronation, Ashtapradhan, navy and an ideal ruler",
+ "read_min": 75,
+ "paper_q": "About 0.8 questions",
+ "src": "Balbharati Std 7-8 (own words); past NMMS papers 2020-2026",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 2,
+     "topic": "Post (Ashtapradhan) → Function",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_h7_b_what",
+      "n8f_h7_b_who",
+      "n8f_h7_b_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Event → Time",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_h7_b_what",
+      "n8f_h7_b_who",
+      "n8f_h7_b_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Person → Role",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_h7_b_what",
+      "n8f_h7_b_who",
+      "n8f_h7_b_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Correct / wrong statement",
+     "form": "Statements",
+     "keys": [
+      "n8f_h7_b_ok",
+      "n8f_h7_b_bad",
+      "n8f_h7_b_two",
+      "n8f_h7_b_all"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Correct order",
+     "form": "Put in order",
+     "keys": [
+      "n8f_h7_b_order"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Mixed questions of this topic",
+     "form": "Extra practice",
+     "keys": [
+      "tc_hi_mar_who",
+      "tc_hi_mar_what",
+      "tc_hi_mar_match",
+      "tc_hi_mar_stmt",
+      "tc_hi_mar_order",
+      "tc_hi_mar_ok",
+      "tc_hi_mar_bad",
+      "tc_hi_mar_tf",
+      "tc_hi_mar_two"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "How the paper asks it",
+   "goal": "5 past questions, 2021-22, 2022-23, 2025-26",
+   "min": 2,
+   "blocks": [],
+   "say": [
+    "Past NMMS papers have asked 5 questions on this lesson. All of them are given at the end with solutions."
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Std 7: Shivaji Maharaj and the Swaraj",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Shahajiraje, Jijabai and the associates from Maval"
+      },
+      {
+       "h": "Conflict with the Adilshahi: Javali, Afzalkhan, Panhala"
+      },
+      {
+       "h": "Conflict with the Mughals: Shaistakhan, Surat, Purandar, Agra"
+      },
+      {
+       "h": "Coronation and the campaign of the South"
+      },
+      {
+       "h": "Ashtapradhan, agriculture, trade and intelligence"
+      },
+      {
+       "h": "Army, forts and navy"
+      },
+      {
+       "h": "An ideal ruler"
+      }
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Definitions",
+     "items": [
+      "**Swaraj:** the independent and sovereign state of one's own people.",
+      "**Jagir:** the right to take the revenue of a region in place of a cash salary.",
+      "**Maval:** the hilly region in the west and south-west of Pune district.",
+      "**Rajmudra:** the royal seal of the state.",
+      "**Rajyabhisheka shaka:** the new era that began from 1674.",
+      "**Hon and Shivrai:** hon is a gold coin, Shivrai is a copper coin.",
+      "**Shiledar and Bargir:** a Shiledar had his own horse. The state gave the horse to a Bargir.",
+      "**Sarnobat:** the highest officer of the infantry or the cavalry.",
+      "**Guerilla technique:** a sudden attack, then going away into difficult country."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Shahajiraje",
+   "goal": "Swaraj visionary",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 358\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><text x=\"215\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Life of Shivaji Maharaj</text><line x1=\"102\" y1=\"46\" x2=\"102\" y2=\"334\" stroke=\"#999\" stroke-width=\"3\"/><circle cx=\"102\" cy=\"46\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"102\" cy=\"78\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"102\" cy=\"110\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"102\" cy=\"142\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"102\" cy=\"174\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"102\" cy=\"206\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"102\" cy=\"238\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"102\" cy=\"270\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"102\" cy=\"302\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"102\" cy=\"334\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><rect x=\"8\" y=\"34\" width=\"74\" height=\"24\" rx=\"7\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"45\" y=\"50\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1630</text><text x=\"120\" y=\"50\" fill=\"#222\" font-size=\"13\">19 February: born at Shivneri</text><rect x=\"8\" y=\"66\" width=\"74\" height=\"24\" rx=\"7\" fill=\"#fdebd0\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"45\" y=\"82\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1636</text><text x=\"120\" y=\"82\" fill=\"#222\" font-size=\"13\">Nizamshahi comes to an end</text><rect x=\"8\" y=\"98\" width=\"74\" height=\"24\" rx=\"7\" fill=\"#d5f5e3\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"45\" y=\"114\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1656</text><text x=\"120\" y=\"114\" fill=\"#222\" font-size=\"13\">Javali captured</text><rect x=\"8\" y=\"130\" width=\"74\" height=\"24\" rx=\"7\" fill=\"#f4ecf7\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"45\" y=\"146\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1659</text><text x=\"120\" y=\"146\" fill=\"#222\" font-size=\"13\">10 November: meets Afzalkhan</text><rect x=\"8\" y=\"162\" width=\"74\" height=\"24\" rx=\"7\" fill=\"#fadbd8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"45\" y=\"178\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1660</text><text x=\"120\" y=\"178\" fill=\"#222\" font-size=\"13\">Siege by Siddi Jauhar</text><rect x=\"8\" y=\"194\" width=\"74\" height=\"24\" rx=\"7\" fill=\"#fcf3cf\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"45\" y=\"210\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1663</text><text x=\"120\" y=\"210\" fill=\"#222\" font-size=\"13\">5 April: raid on Lal Mahal</text><rect x=\"8\" y=\"226\" width=\"74\" height=\"24\" rx=\"7\" fill=\"#d1f2eb\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"45\" y=\"242\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1665</text><text x=\"120\" y=\"242\" fill=\"#222\" font-size=\"13\">June: Treaty of Purandar</text><rect x=\"8\" y=\"258\" width=\"74\" height=\"24\" rx=\"7\" fill=\"#eaecee\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"45\" y=\"274\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1674</text><text x=\"120\" y=\"274\" fill=\"#222\" font-size=\"13\">6 June: coronation</text><rect x=\"8\" y=\"290\" width=\"74\" height=\"24\" rx=\"7\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"45\" y=\"306\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1677</text><text x=\"120\" y=\"306\" fill=\"#222\" font-size=\"13\">October: campaign of the South</text><rect x=\"8\" y=\"322\" width=\"74\" height=\"24\" rx=\"7\" fill=\"#fdebd0\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"45\" y=\"338\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1680</text><text x=\"120\" y=\"338\" fill=\"#222\" font-size=\"13\">3 April: dies at Raigad</text></svg>",
+       "say": "Follow the events in order, from the birth in 1630 to the death in 1680."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Shahajiraje",
+     "items": [
+      "Birth of Shivaji Maharaj: 19 February 1630, at **Shivneri** near Junnar.",
+      "Shahajiraje tried to save the **Nizamshahi** from the Mughals. It came to an end in **1636**.",
+      "Then he became a Sardar of the **Adilshahi**. The parganas **Pune, Supe, Indapur, Chakan** stayed with him.",
+      "He got the jagir of **Bengaluru** in Karnataka.",
+      "He wished to remove the foreign powers and bring Swaraj. So he is called the **Swaraj visionary**."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Veermata Jijabai",
+   "goal": "Values and guidance",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Veermata Jijabai",
+     "items": [
+      "Sindkhedraja is in **Buldhana** district. She had also received military training.",
+      "She gave verdicts and solved the problems of the people.",
+      "Values she gave: modesty, truthfulness, oratory, vigilance, courage, fearlessness and the dream of Swaraj.",
+      "She looked after the administration while Maharaj was at Agra."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Maval, associates and the royal seal",
+   "goal": "The Swaraj begins",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Maval, associates and the royal seal",
+     "items": [
+      "Maval had **twelve** parts. So it is called **Bara Maval**.",
+      "Associates: Yesaji Kank, Baji Pasalkar, Tanaji Malusare, **Kanhoji Jedhe**, Bajiprabhu Deshpande, Jiva Mahala, Dadaji Narasprabhu.",
+      "The **royal seal** is in **Sanskrit**. Meaning: this seal grows like the new moon and stands for the **welfare** of the people.",
+      "First forts captured: **Torana, Murumbdev, Kondhana, Purandar**.",
+      "Murumbdev was renamed **Rajgad**. It was the **first capital** of the Swaraj."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Javali and Konkan",
+   "goal": "Strength increases",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 478\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><clipPath id=\"cp\"><rect x=\"4\" y=\"26\" width=\"422\" height=\"428\"/></clipPath></defs><text x=\"215\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Important places of the Swaraj</text><g clip-path=\"url(#cp)\"><path d=\"M-163.2 -275.9 L-272.7 -254.8 L-173.1 -128.2 L-73.6 -86 L25.9 -128.2 L55.8 -212.6 L75.7 -254.8 L95.6 -170.4 L95.6 -64.9 L105.5 93.3 L125.4 251.5 L175.2 409.8 L234.9 536.4 L294.6 694.6\" fill=\"none\" stroke=\"#5dade2\" stroke-width=\"3\"/></g><g stroke=\"#fff\" stroke-width=\"3\" style=\"paint-order:stroke\"><text x=\"220\" y=\"76.2\" fill=\"#222\" font-size=\"12\">Shivneri</text><text x=\"220\" y=\"147.9\" fill=\"#222\" font-size=\"12\">Pune</text><text x=\"202.1\" y=\"176.4\" fill=\"#222\" font-size=\"12\">Rajgad</text><text x=\"160.2\" y=\"189.1\" text-anchor=\"end\" fill=\"#222\" font-size=\"12\">Raigad</text><text x=\"192.2\" y=\"219.7\" fill=\"#222\" font-size=\"12\">Pratapgad</text><text x=\"190.1\" y=\"318.8\" text-anchor=\"end\" fill=\"#222\" font-size=\"12\">Vishalgad</text><text x=\"244.9\" y=\"338.9\" fill=\"#222\" font-size=\"12\">Panhala</text><text x=\"162.2\" y=\"409.6\" text-anchor=\"end\" fill=\"#222\" font-size=\"12\">Sindhudurg</text><text x=\"385.1\" y=\"326.2\" text-anchor=\"end\" fill=\"#222\" font-size=\"12\">Bijapur</text></g><circle cx=\"211\" cy=\"72.2\" r=\"5\" fill=\"#c0392b\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"211\" cy=\"143.9\" r=\"5\" fill=\"#c0392b\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"193.1\" cy=\"172.4\" r=\"5\" fill=\"#1e7d32\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"169.2\" cy=\"185.1\" r=\"5\" fill=\"#1e7d32\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"183.2\" cy=\"215.7\" r=\"5\" fill=\"#c0392b\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"199.1\" cy=\"314.8\" r=\"5\" fill=\"#c0392b\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"235.9\" cy=\"334.9\" r=\"5\" fill=\"#c0392b\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"171.2\" cy=\"405.6\" r=\"5\" fill=\"#2e86c1\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"394.1\" cy=\"322.2\" r=\"5\" fill=\"#7d3c98\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"215\" y=\"470\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">Green = capitals, blue = sea fort, purple = Adilshahi; line = coast</text></svg>",
+       "say": "The green dots are the capitals. Rajgad was the first, Raigad the later one. The blue dot is the sea fort Sindhudurg."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Javali and Konkan",
+     "items": [
+      "Sardars who opposed him: the **Mores** of Javali, the **Ghorpades** of Mudhol, the **Sawants** of Sawantwadi.",
+      "Javali is in Satara district. **Chandrarao More** was defeated. Then Raigad was captured.",
+      "He built **Pratapgad** in the Javali valley.",
+      "After Kalyan and Bhiwandi he came into contact with the Siddi, the Portuguese and the British. So he built a **navy**."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Defeat of Afzalkhan",
+   "goal": "10 November 1659",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Defeat of Afzalkhan",
+     "items": [
+      "The **Badi Sahiba** looked after the Adilshahi. She sent Afzalkhan. He came to **Wai**.",
+      "He attempted treachery at the meeting. Maharaj killed him.",
+      "**Jiva Mahala** killed Bada Sayyad.",
+      "Maharaj paid compensation to the wounded soldiers. He treated the captured enemy soldiers well.",
+      "Then he captured **Vasantgad, Panhala, Khelna**. Khelna is **Vishalgad**."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Siege of Panhala",
+   "goal": "Shiva Kashid and Bajiprabhu",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 325\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><text x=\"215\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">From Panhala to Vishalgad</text><rect x=\"45\" y=\"32\" width=\"340\" height=\"30\" rx=\"7\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"51\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">1660: siege for about five months</text><line x1=\"215\" y1=\"63\" x2=\"215.0\" y2=\"75.0\" stroke=\"#444\" stroke-width=\"2.5\"/><polygon points=\"215,82 211.1,73.9 218.9,73.9\" fill=\"#444\"/><rect x=\"45\" y=\"83\" width=\"340\" height=\"30\" rx=\"7\" fill=\"#fdebd0\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"102\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Talks begin, siege slackens</text><line x1=\"215\" y1=\"114\" x2=\"215.0\" y2=\"126.0\" stroke=\"#444\" stroke-width=\"2.5\"/><polygon points=\"215,133 211.1,124.9 218.9,124.9\" fill=\"#444\"/><rect x=\"45\" y=\"134\" width=\"340\" height=\"30\" rx=\"7\" fill=\"#d5f5e3\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"153\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Shiva Kashid in palanquin, sacrifice</text><line x1=\"215\" y1=\"165\" x2=\"215.0\" y2=\"177.0\" stroke=\"#444\" stroke-width=\"2.5\"/><polygon points=\"215,184 211.1,175.9 218.9,175.9\" fill=\"#444\"/><rect x=\"45\" y=\"185\" width=\"340\" height=\"30\" rx=\"7\" fill=\"#f4ecf7\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"204\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Maharaj leaves by another route</text><line x1=\"215\" y1=\"216\" x2=\"215.0\" y2=\"228.0\" stroke=\"#444\" stroke-width=\"2.5\"/><polygon points=\"215,235 211.1,226.9 218.9,226.9\" fill=\"#444\"/><rect x=\"45\" y=\"236\" width=\"340\" height=\"30\" rx=\"7\" fill=\"#fadbd8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"255\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Ghod pass: Bajiprabhu falls</text><line x1=\"215\" y1=\"267\" x2=\"215.0\" y2=\"279.0\" stroke=\"#444\" stroke-width=\"2.5\"/><polygon points=\"215,286 211.1,277.9 218.9,277.9\" fill=\"#444\"/><rect x=\"45\" y=\"287\" width=\"340\" height=\"30\" rx=\"7\" fill=\"#fcf3cf\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"306\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Maharaj safe at Vishalgad</text></svg>",
+       "say": "When the siege slackened, Shiva Kashid sat in the palanquin. Maharaj left by another route. Bajiprabhu stopped the enemy at the Ghod pass."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Siege of Panhala",
+     "items": [
+      "**Siddi Jauhar:** Sardar of the Karnul region. Title: **Salabatkhan**.",
+      "Rustum-e-Jaman, Baji Ghorpade and **Fazalkhan**, the son of Afzalkhan, helped him.",
+      "**Netoji Palkar** attacked from outside. He had few soldiers, so he did not succeed.",
+      "Maharaj did not want to fight two enemies at one time. So he made a **treaty** with the Adilshah and returned Panhala."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Shaistakhan and Surat",
+   "goal": "A blow to the Mughals",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Shaistakhan and Surat",
+     "items": [
+      "**1660:** Shaistakhan came to Pune. He camped in **Lal Mahal**. He took the fort of Chakan.",
+      "He **lost his fingers** in the raid. He went to **Aurangabad**. Aurangzeb sent him to **Bengal**.",
+      "**Surat campaign:** to make good the loss of the Swaraj. The common people were not troubled.",
+      "The British and the Dutch had factories at Surat."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Treaty of Purandar and Agra",
+   "goal": "Out of danger",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 274\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><text x=\"215\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Treaty of Purandar to escape from Agra</text><rect x=\"45\" y=\"32\" width=\"340\" height=\"30\" rx=\"7\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"51\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Invasion of Mirzaraja Jaisingh</text><line x1=\"215\" y1=\"63\" x2=\"215.0\" y2=\"75.0\" stroke=\"#444\" stroke-width=\"2.5\"/><polygon points=\"215,82 211.1,73.9 218.9,73.9\" fill=\"#444\"/><rect x=\"45\" y=\"83\" width=\"340\" height=\"30\" rx=\"7\" fill=\"#fdebd0\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"102\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">June 1665: treaty, 23 forts given</text><line x1=\"215\" y1=\"114\" x2=\"215.0\" y2=\"126.0\" stroke=\"#444\" stroke-width=\"2.5\"/><polygon points=\"215,133 211.1,124.9 218.9,124.9\" fill=\"#444\"/><rect x=\"45\" y=\"134\" width=\"340\" height=\"30\" rx=\"7\" fill=\"#d5f5e3\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"153\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Agra visit, insult at the court</text><line x1=\"215\" y1=\"165\" x2=\"215.0\" y2=\"177.0\" stroke=\"#444\" stroke-width=\"2.5\"/><polygon points=\"215,184 211.1,175.9 218.9,175.9\" fill=\"#444\"/><rect x=\"45\" y=\"185\" width=\"340\" height=\"30\" rx=\"7\" fill=\"#f4ecf7\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"204\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">House arrest and clever escape</text><line x1=\"215\" y1=\"216\" x2=\"215.0\" y2=\"228.0\" stroke=\"#444\" stroke-width=\"2.5\"/><polygon points=\"215,235 211.1,226.9 218.9,226.9\" fill=\"#444\"/><rect x=\"45\" y=\"236\" width=\"340\" height=\"30\" rx=\"7\" fill=\"#fadbd8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"255\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Campaign to win back the forts</text></svg>",
+       "say": "Twenty-three forts were given in the Treaty of Purandar. Then came the house arrest at Agra. Maharaj escaped cleverly and won back the forts."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Treaty of Purandar and Agra",
+     "items": [
+      "Siege of Purandar: **Mirzaraja Jaisingh and Dilerkhan**. Hero's death: **Murarbaji Deshpande**.",
+      "**Treaty:** **23 forts** and territory yielding **four lakh hons** a year to the Mughals.",
+      "Jaisingh suggested the Agra visit and guaranteed safety.",
+      "They risked their lives in the escape: **Hiroji Farjand** and **Madari Mehetar**."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "On the offensive against the Mughals",
+   "goal": "Forts are won back",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "On the offensive against the Mughals",
+     "items": [
+      "Forts recaptured: **Sinhagad, Purandar, Lohagad, Mahuli, Karnala, Rohida**.",
+      "**Second attack** on Surat. On the way back he defeated **Daudkhan** at **Vani-Dindori**.",
+      "**Moropant Pingle** captured **Trimbakgad**.",
+      "Sabhasad writes that **27 forts** were taken in four months. **Tanaji** gave his life for Sinhagad."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Coronation",
+   "goal": "6 June 1674, Raigad",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Coronation",
+     "items": [
+      "Purpose: to show everyone that the Swaraj was **independent and sovereign**.",
+      "First coronation: Pandit **Gagabhatt**. Second: **24 September 1674**, **Nischalpuri Gosavi**, Tantric tradition.",
+      "New era: **Rajyabhisheka shaka**. Coins: hon and Shivrai. Words on them: \"Shri Raja Shivachhatrapati\".",
+      "**Rajya-vyavahara-kosha:** Sanskrit words for Persian words. Example: farman is rajpatra.",
+      "Prince Sambhaji was **17 years** old then."
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Campaign of the South",
+   "goal": "Importance of Jinji",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Campaign of the South",
+     "items": [
+      "**October 1677:** treaty of friendship with the **Qutubshah** at Golconda.",
+      "Won: Bengaluru, Hoskote, **Jinji, Vellore**. Chief administrator: **Raghunath Narayan Hanamante**.",
+      "His half-brother **Vyankoji** ruled at Tanjavur. The library there is the **Saraswati Mahal**.",
+      "Later **Jinji** gave shelter to Rajaram Maharaj.",
+      "Shivaji Maharaj passed away at Raigad on **3 April 1680**."
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Administration, agriculture and industry",
+   "goal": "From Swaraj to Surajya",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Administration, agriculture and industry",
+     "items": [
+      "The eight ministers were chosen for **merit and achievements**. Only Maharaj could appoint or remove them.",
+      "**Agriculture:** do not collect more than the fixed revenue. Encourage the use of uncultivated land. In a calamity give bullocks, ploughs and seeds.",
+      "**Salt industry:** a **heavy duty** on Portuguese salt. The aim was to increase the sale of the salt of Konkan.",
+      "\"Merchants are the ornaments of the kingdom.\" In Marathi a merchant is called **sahukar** here.",
+      "**Intelligence:** head **Bahirji Naik**. He brought detailed information about Surat."
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Army, forts and navy",
+   "goal": "Protection of the Swaraj",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 158\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><text x=\"215\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Two parts of the army, and the navy</text><rect x=\"6\" y=\"32\" width=\"134\" height=\"28\" rx=\"7\" fill=\"#d5f5e3\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"73\" y=\"50\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Infantry</text><rect x=\"6\" y=\"62\" width=\"134\" height=\"88\" rx=\"7\" fill=\"#fff\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"73\" y=\"80\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Sarnobat</text><text x=\"73\" y=\"98\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Jumledar</text><text x=\"73\" y=\"116\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Havaldar</text><rect x=\"148\" y=\"32\" width=\"134\" height=\"28\" rx=\"7\" fill=\"#fcf3cf\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"50\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Cavalry</text><rect x=\"148\" y=\"62\" width=\"134\" height=\"88\" rx=\"7\" fill=\"#fff\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"80\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Shiledar: own</text><text x=\"215\" y=\"98\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">horse</text><text x=\"215\" y=\"116\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Bargir: state</text><text x=\"215\" y=\"134\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">horse</text><rect x=\"290\" y=\"32\" width=\"134\" height=\"28\" rx=\"7\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"357\" y=\"50\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Navy</text><rect x=\"290\" y=\"62\" width=\"134\" height=\"88\" rx=\"7\" fill=\"#fff\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"357\" y=\"80\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">400 ships</text><text x=\"357\" y=\"98\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">gurab, galbat,</text><text x=\"357\" y=\"116\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">pal</text></svg>",
+       "say": "The army had infantry and cavalry. A navy was built for the sea."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Army, forts and navy",
+     "items": [
+      "There were more **Bargirs** in the cavalry. Sarnobats: Netoji Palkar, Prataprao Gujar, Hambirrao Mohite.",
+      "Officers on a fort: **Killedar, Sabnis, Karkhanis**.",
+      "**Sindhudurg:** near Malvan. **Five khandis of lead** in the foundation. **Padmadurg:** in front of Rajapuri, to counter the Siddi.",
+      "He who has a navy controls the sea. Officers of the navy: **Maynak Bhandari, Daulatkhan**.",
+      "Ship building: creek of Kalyan-Bhiwandi, Vijaydurg, Malvan."
+     ]
+    }
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "An ideal ruler",
+   "goal": "Subjects, tolerance, ethics",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "An ideal ruler",
+     "items": [
+      "**Care for associates:** he told the ailing **Kanhoji Jedhe** not to neglect his treatment.",
+      "**Care for the people:** he told the Deshmukh of Rohida valley to take people to a safe place.",
+      "**Soldiers:** cash salary in time. Care for the families of dead soldiers. Not even a vegetable to be taken by force.",
+      "**Tolerance:** Siddi Ibrahim and Siddi Hilal were in his army. He continued the facilities of Muslim places of worship.",
+      "The historian **Khafikhan** has written about this tolerant policy.",
+      "**Inspiration:** he inspired **Chhatrasal** to create an independent kingdom in Bundelkhand."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Who praised Shivaji Maharaj?",
+     "head": [
+      "Person",
+      "Work"
+     ],
+     "rows": [
+      [
+       "Mahatma Phule",
+       "1869: powada"
+      ],
+      [
+       "Lokmanya Tilak",
+       "Awakening through Shivajayanti"
+      ],
+      [
+       "Lala Lajpat Rai",
+       "Book on Shivaji Maharaj"
+      ],
+      [
+       "Subramanyam Bharati",
+       "Tamil poem"
+      ],
+      [
+       "Rabindranath Tagore",
+       "Long poem"
+      ],
+      [
+       "Jadunath Sarkar",
+       "\"Shivaji and His Times\""
+      ]
+     ]
+    }
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Post (Ashtapradhan) → Function",
+   "goal": "8 rows, from the book",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Post (Ashtapradhan) → Function",
+     "head": [
+      "Post (Ashtapradhan)",
+      "Function",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Pradhan (Moro Trimbak Pingle)",
+       "Running the administration and arrangements for the conquered territories",
+       "The chief minister"
+      ],
+      [
+       "Amatya (Ramchandra Nilkanth Muzumdar)",
+       "Keeping the accounts of the State",
+       "Accounts"
+      ],
+      [
+       "Sachiv (Annaji Datto)",
+       "Preparing royal edicts",
+       "He also looked after the land revenue system"
+      ],
+      [
+       "Mantri (Dattaji Trimbak Waknis)",
+       "Looking after correspondence",
+       "Waknis"
+      ],
+      [
+       "Senapati (Hambirrao Mohite)",
+       "Organisation of the army and protection of the kingdom",
+       "Army"
+      ],
+      [
+       "Sumant (Ramchandra Trimbak Dabir)",
+       "Foreign relations",
+       "Other states"
+      ],
+      [
+       "Nyayadhish (Niraji Rawaji)",
+       "Dispensing justice",
+       "Justice"
+      ],
+      [
+       "Panditrao (Moreshwar Panditrao)",
+       "Looking after religious matters",
+       "Religion"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "Ashtapradhan trick, post → work: Pradhan = whole administration, Amatya = accounts, Sachiv = royal edicts, Mantri = correspondence, Senapati = army, Sumant = foreign relations, Nyayadhish = justice, Panditrao = religion."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Ashtapradhan trick, post → work: Pradhan = whole administration, Amatya = accounts, Sachiv = royal edicts,"
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "Event → Time",
+   "goal": "6 rows, from the book",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Event → Time",
+     "head": [
+      "Event",
+      "Time",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Capture of Javali",
+       "1656",
+       "Expansion of the Swaraj"
+      ],
+      [
+       "Meeting with Afzalkhan at the foot of Pratapgad",
+       "1659",
+       "Afzalkhan was killed"
+      ],
+      [
+       "Siege of Panhala by Siddi Jauhar",
+       "1660",
+       "Bajiprabhu Deshpande; Pavankhind"
+      ],
+      [
+       "Raid on Lal Mahal (Shaistakhan)",
+       "5 April 1663",
+       "Shaistakhan lost his fingers"
+      ],
+      [
+       "Treaty of Purandar",
+       "June 1665",
+       "23 forts and territory yielding 4 lakh hons to the Mughals"
+      ],
+      [
+       "Death of Shivaji Maharaj",
+       "3 April 1680",
+       "Soon after the campaign of the South"
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Capture of Javali: 1656."
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "Person → Role",
+   "goal": "7 rows, from the book",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Person → Role",
+     "head": [
+      "Person",
+      "Role",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Shahajiraje",
+       "Swaraj visionary; arranged the education of Shivaji at Bengaluru",
+       "Strong wish for Swaraj"
+      ],
+      [
+       "Jijabai",
+       "Daughter of Lakhujiraje Jadhav of Sindkhedraja; gave values and guidance to Shivaji",
+       "At times she gave verdicts"
+      ],
+      [
+       "Firangoji Narsala",
+       "Killedar of the fort of Chakan; strong resistance to Shaistakhan",
+       "1660"
+      ],
+      [
+       "Murarbaji Deshpande",
+       "Fought bravely and died a hero's death in the siege of Purandar",
+       "Siege by Jaisingh and Dilerkhan"
+      ],
+      [
+       "Mirzaraja Jaisingh",
+       "Rajput Sardar sent by Aurangzeb; Treaty of Purandar",
+       "1665"
+      ],
+      [
+       "Annaji Datto",
+       "Organised the land revenue system",
+       "Sachiv"
+      ],
+      [
+       "Inayat Khan",
+       "Subhedar of Surat; could not resist the campaign",
+       "Surat campaign"
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Shahajiraje: Swaraj visionary; arranged the education of Shivaji at Bengaluru."
+   ],
+   "n": 20
+  },
+  {
+   "t": "step",
+   "title": "Correct and wrong statements",
+   "goal": "One changed word makes a statement wrong",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Statements",
+     "head": [
+      "Correct ✓",
+      "Wrong ✗ (the trap)"
+     ],
+     "rows": [
+      [
+       "Shivaji Maharaj paid the eight ministers in cash and did not give them jagirs.",
+       "Shivaji Maharaj gave big jagirs to the eight ministers."
+      ],
+      [
+       "Sindhudurg at Malvan is an excellent sea fort.",
+       "Sindhudurg is a hill fort."
+      ],
+      [
+       "There were about 300 forts in the Swaraj.",
+       "There were only 30 forts in the Swaraj."
+      ],
+      [
+       "Maharaj ordered remission in land revenue if a famine or an enemy had ruined the village.",
+       "Maharaj ordered that the full land revenue be collected even in a famine."
+      ],
+      [
+       "While returning from Agra, Sambhaji Raje was left at Mathura.",
+       "While returning from Agra, Sambhaji Raje was left at Delhi."
+      ],
+      [
+       "Chhatrapati Sambhaji Maharaj wrote the book \"Budhabhushan\".",
+       "Shahajiraje wrote the book \"Budhabhushan\"."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "In every statement look closely at who, what and when."
+   ],
+   "n": 21
+  },
+  {
+   "t": "step",
+   "title": "Correct order",
+   "goal": "What comes first, what comes next",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Order",
+     "items": [
+      "**Order of events in the times of Shivaji Maharaj:** Capture of Javali → Afzalkhan episode → Raid on Lal Mahal → Treaty of Purandar → Coronation"
+     ]
+    }
+   ],
+   "say": [
+    "Order of events in the times of Shivaji Maharaj: Capture of Javali, Afzalkhan episode, Raid on"
+   ],
+   "n": 22
+  },
+  {
+   "t": "step",
+   "title": "Assertion and reason",
+   "goal": "Is the reason right, and is it the real reason?",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Examples",
+     "head": [
+      "Assertion (A)",
+      "Reason (R)",
+      "Verdict"
+     ],
+     "rows": [
+      [
+       "Shivaji Maharaj marched on Surat.",
+       "Surat was a rich port that gave the highest revenue to the Mughals.",
+       "Both correct, R explains A. To make good the loss caused by Shaistakhan"
+      ],
+      [
+       "Maharaj chose the Maval region for founding the Swaraj.",
+       "The Maval region was hilly and not easy to reach.",
+       "Both correct, R explains A. Skilful use of the geographical features"
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "First see whether the assertion is right, then the reason, and last whether that reason explains it."
+   ],
+   "n": 23
+  },
+  {
+   "t": "step",
+   "title": "Types of questions and how to solve them",
+   "goal": "Know the type, then use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Type",
+      "How to know it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Ashtapradhan pair",
+       "Find the wrong pair",
+       "Sumant = foreign, Sachiv = edicts, Amatya = accounts"
+      ],
+      [
+       "Event and hero",
+       "Purandar, Ghod pass, Sinhagad",
+       "Murarbaji, Bajiprabhu, Tanaji"
+      ],
+      [
+       "Order in time",
+       "1656 to 1680",
+       "Javali, Afzal, Panhala, raid, treaty, coronation"
+      ],
+      [
+       "Other name of a fort",
+       "Khelna, Murumbdev",
+       "Vishalgad, Rajgad"
+      ],
+      [
+       "Find the post",
+       "Karkhanis, Shiledar, Sarnobat",
+       "Read the work, then decide the post"
+      ]
+     ]
+    }
+   ],
+   "n": 24
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "Follow every step",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "Which pair is wrong: Moreshwar Panditrao – Nyayadhish; Niraji Rawaji – Nyayadhish?",
+       "Moreshwar looked after religious matters → **Moreshwar Panditrao – Nyayadhish** is wrong."
+      ],
+      [
+       "Which fort was not captured after Afzalkhan: Vasantgad, Panhala, Khelna, Bhudargad?",
+       "The first three were captured → **Bhudargad**."
+      ],
+      [
+       "Which was the revolutionary event of medieval India?",
+       "Announcement of an independent and sovereign state → **coronation of Shivaji Maharaj**."
+      ],
+      [
+       "To whom did Maharaj say, \"Do not neglect your treatment\"?",
+       "An associate from the beginning, ill in old age → **Kanhoji Jedhe**."
+      ],
+      [
+       "Who looked after the foodgrains and war material on a fort?",
+       "The Killedar was the chief, but the stores were with → **Karkhanis**."
+      ],
+      [
+       "How many years old was Maharaj at the time of the coronation?",
+       "February 1630 to June 1674. 1674 − 1630 → **44 years**."
+      ],
+      [
+       "How many days were there between the two coronations?",
+       "June 24, July 31, August 31, September 24 → **110 days**."
+      ],
+      [
+       "What is the difference between the 23 forts given and the 27 forts taken later?",
+       "27 − 23 → **4 forts more**."
+      ],
+      [
+       "Put in order: Treaty of Purandar, coronation, Lal Mahal, escape from Agra.",
+       "1663, 1665, then Agra, 1674 → **Lal Mahal, treaty, escape from Agra, coronation**."
+      ],
+      [
+       "Why was a duty put on Portuguese salt?",
+       "Imported salt becomes costly → local salt is sold → **protection of the local industry**."
+      ]
+     ]
+    }
+   ],
+   "n": 25
+  },
+  {
+   "t": "step",
+   "title": "Try it yourself",
+   "goal": "Cover the answer and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "15 questions, answer in brackets",
+     "items": [
+      "Near which town is Shivneri? [Junnar]",
+      "When did the Nizamshahi come to an end? [1636]",
+      "What was the first capital of the Swaraj? [Rajgad]",
+      "In which valley was Pratapgad built? [Javali]",
+      "Which title was given to Siddi Jauhar? [Salabatkhan]",
+      "Who stopped the enemy at the Ghod pass? [Bajiprabhu Deshpande]",
+      "How many forts were given in the Treaty of Purandar? [23]",
+      "Who captured Trimbakgad? [Moropant Pingle]",
+      "Who performed the first coronation? [Gagabhatt]",
+      "Of which metal was the Shivrai? [Copper]",
+      "Who was the head of the Intelligence Department? [Bahirji Naik]",
+      "Which fort was built to counter the Siddi? [Padmadurg]",
+      "How many ships were there in the navy? [400]",
+      "Who created an independent kingdom in Bundelkhand? [Chhatrasal]",
+      "Where is the Saraswati Mahal library? [Tanjavur]"
+     ]
+    }
+   ],
+   "n": 26
+  },
+  {
+   "t": "step",
+   "title": "Revision: the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is ready",
+     "items": [
+      "1630 birth, 1656 Javali, 1659 Afzal, 1660 Panhala.",
+      "1663 Lal Mahal, 1665 treaty, 1674 coronation, 1680 death.",
+      "Capitals: first Rajgad, then Raigad.",
+      "Heroes: Bajiprabhu, Shiva Kashid, Murarbaji, Tanaji.",
+      "The eight ministers got cash salaries, not jagirs.",
+      "About 300 forts, 400 ships.",
+      "Care for the people, tolerance and discipline are the qualities of an ideal ruler."
+     ]
+    }
+   ],
+   "n": 27
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Order of events",
+       "J-A-P-L-P-C: Javali, Afzal, Panhala, Lal Mahal, Purandar, Coronation."
+      ],
+      [
+       "Two Deshpandes",
+       "Bajiprabhu at the Ghod pass, Murarbaji at Purandar."
+      ],
+      [
+       "Sachiv and Mantri",
+       "The Sachiv prepares the edict. The Mantri looks after the correspondence."
+      ],
+      [
+       "Coins",
+       "Hon is gold, Shivrai is copper."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 28
+  },
+  {
+   "t": "trap",
+   "title": "Common mistakes",
+   "items": [
+    "The Panditrao was not the Nyayadhish. The Nyayadhish was Niraji Rawaji.",
+    "A Shiledar had his own horse. The horse of a Bargir belonged to the state.",
+    "There were two coronations: Gagabhatt in June, Nischalpuri in September.",
+    "Rajgad and Raigad are different. Rajgad came first; the coronation was at Raigad.",
+    "Sachiv (royal edicts) and Mantri (correspondence) are often mixed up. The Sumant looks after foreign relations, not the Mantri.",
+    "By the Treaty of Purandar 23 forts went to the Mughals. The treaty was with Jaisingh, not directly with Aurangzeb."
+   ]
+  }
+ ]
+}

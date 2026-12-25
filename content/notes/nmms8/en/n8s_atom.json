@@ -1,0 +1,1437 @@
+{
+ "id": "n8s_atom",
+ "lesson": "अणूचे अंतरंग",
+ "full": 1,
+ "title": "Inside the Atom",
+ "sub": "Atomic models of Dalton, Thomson, Rutherford and Bohr; protons, neutrons, electrons; atomic number, mass number, electronic configuration, valency, isotopes, nuclear reactor",
+ "read_min": 55,
+ "paper_q": "About 2.2 questions",
+ "src": "Balbharati Std 7-8 (own words); past NMMS papers 2020-2026",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 2,
+     "topic": "Scientist (year) → Atomic model / contribution",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_s_atom_what",
+      "n8f_s_atom_who",
+      "n8f_s_atom_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Subatomic particle → Charge / location",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_s_atom_what",
+      "n8f_s_atom_who",
+      "n8f_s_atom_match"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Isotope → Use",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_s_atom_what",
+      "n8f_s_atom_who",
+      "n8f_s_atom_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Part of a nuclear reactor → Material / function",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_s_atom_what",
+      "n8f_s_atom_who",
+      "n8f_s_atom_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Element → Electronic configuration",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_s_atom_what",
+      "n8f_s_atom_who",
+      "n8f_s_atom_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Correct / wrong statement",
+     "form": "Statements",
+     "keys": [
+      "n8f_s_atom_ok",
+      "n8f_s_atom_bad",
+      "n8f_s_atom_two",
+      "n8f_s_atom_all"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Correct order",
+     "form": "Put in order",
+     "keys": [
+      "n8f_s_atom_order"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Sums",
+     "form": "Solve the example",
+     "keys": [
+      "g2_atom",
+      "n8x_atom"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Mixed questions of this topic",
+     "form": "Extra practice",
+     "keys": [
+      "tc_sc_matter_who",
+      "tc_sc_matter_what",
+      "tc_sc_matter_match",
+      "tc_sc_matter_stmt",
+      "tc_sc_matter_order",
+      "tc_sc_matter_ok",
+      "tc_sc_matter_bad",
+      "tc_sc_matter_tf",
+      "tc_sc_matter_two",
+      "tc_sc_matter_split"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "How the paper asks it",
+   "goal": "14 past questions, 2020-21, 2021-22, 2022-23, 2023-24, 2024-25, 2025-26",
+   "min": 2,
+   "blocks": [],
+   "say": [
+    "Past NMMS papers have asked 14 questions on this lesson. All of them are given at the end with solutions."
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Inside the Atom",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "From Paramanu to Bohr's atomic model"
+      },
+      {
+       "h": "Protons, neutrons, electrons"
+      },
+      {
+       "h": "Atomic number (Z), mass number (A), neutron number (n)"
+      },
+      {
+       "h": "Shells K, L, M, N and the formula 2n²"
+      },
+      {
+       "h": "Electronic configuration and valency"
+      },
+      {
+       "h": "Isotopes and their uses"
+      },
+      {
+       "h": "Nuclear reactor and nuclear fission"
+      }
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Definitions",
+     "items": [
+      "**Atom:** the smallest particle of an element which retains its chemical identity in all physical and chemical changes.",
+      "**Subatomic particles:** the particles inside an atom: protons, neutrons and electrons.",
+      "**Nucleons:** the particles in the nucleus, that is, protons and neutrons.",
+      "**Atomic number (Z):** the number of protons in the nucleus.",
+      "**Atomic mass number (A):** the total number of protons and neutrons.",
+      "**Electronic configuration:** the shellwise distribution of electrons in an atom.",
+      "**Valence shell:** the outermost shell. The electrons in it are **valence electrons**.",
+      "**Valency:** the number of chemical bonds formed by an atom.",
+      "**Isotopes:** atoms of the same element with the same atomic number but different mass numbers.",
+      "**Nuclear reactor:** a plant that generates electricity on a large scale from atomic energy."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Old ideas about the atom",
+   "goal": "From Kanad to Dalton",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Old ideas about the atom",
+     "items": [
+      "**Kanad:** matter is made of indivisible particles. He named the particle **Paramanu**. He also said that it is indestructible.",
+      "**Democritus:** he named the smallest particle **atom**. In Greek, atomos means that which cannot be cut.",
+      "**Dalton (1803):** matter is made of atoms. Atoms are indivisible and indestructible.",
+      "All atoms of an element are alike. Atoms of different elements are different and have different masses.",
+      "Dalton's atom is like a hard, solid ball. It has no structure inside."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Thomson's plum pudding model",
+   "goal": "The atom has a structure inside",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 170\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><circle cx=\"55\" cy=\"75\" r=\"36\" fill=\"#aab7b8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"55\" y=\"135\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Dalton 1803</text><text x=\"55\" y=\"153\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">solid ball</text>\n<circle cx=\"162\" cy=\"75\" r=\"36\" fill=\"#fadbd8\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"148\" cy=\"60\" r=\"4\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"176\" cy=\"58\" r=\"4\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"162\" cy=\"78\" r=\"4\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"142\" cy=\"86\" r=\"4\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"182\" cy=\"86\" r=\"4\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"162\" cy=\"100\" r=\"4\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"162\" y=\"135\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Thomson 1904</text><text x=\"162\" y=\"153\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">plum pudding</text>\n<circle cx=\"269\" cy=\"75\" r=\"36\" fill=\"none\" stroke=\"#ccc\" stroke-width=\"2\"/><circle cx=\"269\" cy=\"75\" r=\"7\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"242\" cy=\"60\" r=\"4\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"296\" cy=\"58\" r=\"4\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"280\" cy=\"108\" r=\"4\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"246\" cy=\"98\" r=\"4\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"269\" y=\"135\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Rutherford 1911</text><text x=\"269\" y=\"153\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">nucleus at centre</text>\n<circle cx=\"376\" cy=\"75\" r=\"7\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"376\" cy=\"75\" r=\"20\" fill=\"none\" stroke=\"#888\" stroke-width=\"2\"/><circle cx=\"396\" cy=\"75\" r=\"3.6\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"356\" cy=\"75\" r=\"3.6\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"376\" cy=\"75\" r=\"36\" fill=\"none\" stroke=\"#888\" stroke-width=\"2\"/><circle cx=\"401.5\" cy=\"49.5\" r=\"3.6\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"401.5\" cy=\"100.5\" r=\"3.6\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"350.5\" cy=\"100.5\" r=\"3.6\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"350.5\" cy=\"49.5\" r=\"3.6\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"376\" y=\"135\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Bohr 1913</text><text x=\"376\" y=\"153\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">stable orbits</text><text x=\"215\" y=\"18\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Red: positive charge, blue: electrons</text></svg>",
+       "say": "Dalton's atom is a solid ball. In Thomson's atom, electrons are embedded in distributed positive charge. Rutherford showed a nucleus at the centre. Bohr placed the electrons in fixed orbits."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Thomson's plum pudding model",
+     "items": [
+      "J. J. Thomson found **negatively charged particles** inside the atom. They were later named **electrons**.",
+      "The mass of this particle is about **1800 times less** than that of a hydrogen atom.",
+      "**Model (1904):** positive charge is distributed throughout the atom. Electrons are embedded in it.",
+      "The positive and negative charges are equal. So the atom is **neutral**.",
+      "This shook Dalton's idea that an atom is indivisible."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Rutherford's scattering experiment",
+   "goal": "Gold foil and α-particles",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 215\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"8\" y=\"84\" width=\"58\" height=\"42\" fill=\"#d5d8dc\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"37\" y=\"110\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">α source</text><rect x=\"205\" y=\"30\" width=\"10\" height=\"150\" fill=\"#f4d03f\" stroke=\"#b7950b\" stroke-width=\"2\"/><text x=\"210\" y=\"200\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Thin gold foil</text>\n<line x1=\"68\" y1=\"60\" x2=\"323.0\" y2=\"60.0\" stroke=\"#1e7d32\" stroke-width=\"2\"/><polygon points=\"330,60 321.9,63.9 321.9,56.1\" fill=\"#1e7d32\"/><line x1=\"68\" y1=\"150\" x2=\"323.0\" y2=\"150.0\" stroke=\"#1e7d32\" stroke-width=\"2\"/><polygon points=\"330,150 321.9,153.9 321.9,146.1\" fill=\"#1e7d32\"/><path d=\"M68 90 L208 90\" fill=\"none\" stroke=\"#e67e22\" stroke-width=\"2\"/><line x1=\"210\" y1=\"90\" x2=\"318.1\" y2=\"110.7\" stroke=\"#e67e22\" stroke-width=\"2\"/><polygon points=\"325,112 316.3,114.3 317.8,106.6\" fill=\"#e67e22\"/><path d=\"M68 105 L206 105\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2\"/><line x1=\"206\" y1=\"105\" x2=\"98.8\" y2=\"133.2\" stroke=\"#c0392b\" stroke-width=\"2\"/><polygon points=\"92,135 98.8,129.2 100.8,136.7\" fill=\"#c0392b\"/>\n<text x=\"338\" y=\"64\" fill=\"#1e7d32\" font-size=\"12\">Most: straight</text><text x=\"334\" y=\"116\" font-weight=\"bold\" fill=\"#ba6a14\" font-size=\"12\">Few: deflected</text><text x=\"76\" y=\"172\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">1 in 20000: back</text><text x=\"300\" y=\"22\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">The path is seen on a fluorescent screen</text></svg>",
+       "say": "Positively charged alpha particles were sent to a thin gold foil. Most of them went straight. A few were deflected. One out of twenty thousand bounced back."
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Observation and meaning",
+     "head": [
+      "What was seen",
+      "What it means"
+     ],
+     "rows": [
+      [
+       "Most α-particles went straight through",
+       "There is a lot of empty space in the atom"
+      ],
+      [
+       "A few were deflected through small or large angles",
+       "A positively charged part came in their way"
+      ],
+      [
+       "1 out of 20000 bounced back",
+       "That part is heavy and right at the centre"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "α-particles are positively charged. They are nuclei of helium.",
+      "A **fluorescent screen** was placed around the foil to see the paths of the particles."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Rutherford's nuclear model",
+   "goal": "Five points and one shortcoming",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Rutherford's nuclear model",
+     "items": [
+      "There is a **positively charged nucleus** at the centre of the atom.",
+      "Almost the entire mass of the atom is concentrated in the nucleus.",
+      "Negatively charged electrons revolve around the nucleus.",
+      "The total negative charge of the electrons equals the positive charge of the nucleus. So the atom is neutral.",
+      "There is **empty space** between the nucleus and the electrons.",
+      "**Shortcoming:** a charged body moving in a circular orbit loses energy. So this atom would be unstable. In reality most atoms are stable."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Bohr's stable orbit model",
+   "goal": "The energy of an electron is fixed",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Bohr's stable orbit model",
+     "items": [
+      "Niels Bohr removed the shortcoming of Rutherford's model in 1913.",
+      "Electrons are in **concentric circular orbits** at certain distances from the nucleus.",
+      "The energy of an electron is **constant** while it is in one orbit.",
+      "**Jump from inside to outside:** it **absorbs** energy equal to the difference.",
+      "**Jump from outside to inside:** it **emits** energy equal to the difference.",
+      "**Example:** put salt in a flame and yellow light is seen. The electron of sodium gives out this energy while coming back to the inner orbit. The yellow light of sodium lamps comes in the same way."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Three subatomic particles",
+   "goal": "Charge, mass, location",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Comparison",
+     "head": [
+      "Particle",
+      "Charge",
+      "Mass",
+      "Location"
+     ],
+     "rows": [
+      [
+       "Proton (p)",
+       "+1e",
+       "About 1 u",
+       "In the nucleus"
+      ],
+      [
+       "Neutron (n)",
+       "Neutral",
+       "About 1 u",
+       "In the nucleus"
+      ],
+      [
+       "Electron (e⁻)",
+       "−1e",
+       "Negligible (1800 times less than hydrogen)",
+       "In shells outside the nucleus"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "1e = 1.6 × 10⁻¹⁹ coulomb.",
+      "1 u (Dalton) = 1.66 × 10⁻²⁷ kg. It is the unit of **atomic mass**.",
+      "The nucleus of ordinary hydrogen (mass 1 u) has **no neutron**. All other elements have neutrons.",
+      "An orbit is three-dimensional. So the word **shell** is used instead of \"orbit\"."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Atomic number and mass number",
+   "goal": "How Z, A and n are related",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Atomic number and mass number",
+     "items": [
+      "**Z** = number of protons = number of electrons in a neutral atom.",
+      "**A** = protons + neutrons = Z + n.",
+      "**n** = A − Z.",
+      "In the symbol, A is written above and Z below. ¹²₆C is carbon: Z = 6, A = 12, so neutrons = 6.",
+      "We count particles. So Z and A are always **whole numbers**."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Examples",
+     "head": [
+      "Atom",
+      "Protons",
+      "Neutrons",
+      "Electrons"
+     ],
+     "rows": [
+      [
+       "¹⁶₈O",
+       "8",
+       "8",
+       "8"
+      ],
+      [
+       "²³₁₁Na",
+       "11",
+       "12",
+       "11"
+      ],
+      [
+       "²⁴₁₂Mg",
+       "12",
+       "12",
+       "12"
+      ],
+      [
+       "³⁷₁₇Cl",
+       "17",
+       "20",
+       "17"
+      ],
+      [
+       "⁴⁰₂₀Ca",
+       "20",
+       "20",
+       "20"
+      ]
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Shells and their capacity",
+   "goal": "The formula 2n²",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Maximum capacity of a shell",
+     "head": [
+      "Shell",
+      "Number n",
+      "2n²",
+      "Maximum electrons"
+     ],
+     "rows": [
+      [
+       "K",
+       "1",
+       "2 × 1",
+       "2"
+      ],
+      [
+       "L",
+       "2",
+       "2 × 4",
+       "8"
+      ],
+      [
+       "M",
+       "3",
+       "2 × 9",
+       "18"
+      ],
+      [
+       "N",
+       "4",
+       "2 × 16",
+       "32"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "The K shell is **nearest** to the nucleus. An electron in it has the **lowest** energy.",
+      "As n increases, the energy of the electron increases.",
+      "Electrons first take a place in the shell of lower energy."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Writing the electronic configuration",
+   "goal": "Fill from inside to outside",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 175\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><circle cx=\"55\" cy=\"78\" r=\"7\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"55\" cy=\"78\" r=\"18\" fill=\"none\" stroke=\"#888\" stroke-width=\"2\"/><circle cx=\"55\" cy=\"60\" r=\"3.6\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"55\" cy=\"96\" r=\"3.6\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"55\" y=\"148\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Helium (2)</text><text x=\"55\" y=\"166\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">2</text><circle cx=\"155\" cy=\"78\" r=\"7\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"155\" cy=\"78\" r=\"18\" fill=\"none\" stroke=\"#888\" stroke-width=\"2\"/><circle cx=\"155\" cy=\"60\" r=\"3.6\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"155\" cy=\"96\" r=\"3.6\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"155\" cy=\"78\" r=\"33\" fill=\"none\" stroke=\"#888\" stroke-width=\"2\"/><circle cx=\"155\" cy=\"45\" r=\"3.6\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"188\" cy=\"78\" r=\"3.6\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"155\" cy=\"111\" r=\"3.6\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"122\" cy=\"78\" r=\"3.6\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"155\" y=\"148\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Carbon (6)</text><text x=\"155\" y=\"166\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">2, 4</text><circle cx=\"262\" cy=\"78\" r=\"7\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"262\" cy=\"78\" r=\"18\" fill=\"none\" stroke=\"#888\" stroke-width=\"2\"/><circle cx=\"262\" cy=\"60\" r=\"3.6\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"262\" cy=\"96\" r=\"3.6\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"262\" cy=\"78\" r=\"33\" fill=\"none\" stroke=\"#888\" stroke-width=\"2\"/><circle cx=\"262\" cy=\"45\" r=\"3.6\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"285.3\" cy=\"54.7\" r=\"3.6\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"295\" cy=\"78\" r=\"3.6\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"285.3\" cy=\"101.3\" r=\"3.6\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"262\" cy=\"111\" r=\"3.6\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"238.7\" cy=\"101.3\" r=\"3.6\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"229\" cy=\"78\" r=\"3.6\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"238.7\" cy=\"54.7\" r=\"3.6\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"262\" y=\"148\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Neon (10)</text><text x=\"262\" y=\"166\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">2, 8</text><circle cx=\"372\" cy=\"78\" r=\"7\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"372\" cy=\"78\" r=\"18\" fill=\"none\" stroke=\"#888\" stroke-width=\"2\"/><circle cx=\"372\" cy=\"60\" r=\"3.6\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"372\" cy=\"96\" r=\"3.6\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"372\" cy=\"78\" r=\"33\" fill=\"none\" stroke=\"#888\" stroke-width=\"2\"/><circle cx=\"372\" cy=\"45\" r=\"3.6\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"395.3\" cy=\"54.7\" r=\"3.6\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"405\" cy=\"78\" r=\"3.6\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"395.3\" cy=\"101.3\" r=\"3.6\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"372\" cy=\"111\" r=\"3.6\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"348.7\" cy=\"101.3\" r=\"3.6\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"339\" cy=\"78\" r=\"3.6\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"348.7\" cy=\"54.7\" r=\"3.6\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"372\" cy=\"78\" r=\"48\" fill=\"none\" stroke=\"#888\" stroke-width=\"2\"/><circle cx=\"372\" cy=\"30\" r=\"3.6\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"372\" y=\"148\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Sodium (11)</text><text x=\"372\" y=\"166\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">2, 8, 1</text><text x=\"215\" y=\"14\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">Red: nucleus, blue: electrons</text></svg>",
+       "say": "Helium has two electrons. Carbon has two and four. Neon has two and eight. Sodium has two, eight and one."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Writing the electronic configuration",
+     "items": [
+      "Write the first 2 electrons in K, the next 8 in L and then the rest in M.",
+      "The numbers are separated by commas. Sodium: **2, 8, 1**.",
+      "Total of all the numbers = number of electrons = Z. This is a quick check.",
+      "Bromine (35): **2, 8, 18, 7**. Here the M shell is full with 18 electrons."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "How to find the valency",
+   "goal": "Look at the outermost shell",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "How to find the valency",
+     "items": [
+      "Valence electrons **4 or less**: valency = the same number.",
+      "Valence electrons **4 or more**: valency = 8 − that number.",
+      "The K shell of helium is full with 2 electrons. This is called an **electron duplet**.",
+      "Neon and argon have 8 electrons in the outermost shell. This is called an **electron octet**.",
+      "If the duplet or octet is complete, the valency is **zero**. Such gases are inert."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Valency of some elements",
+     "head": [
+      "Element",
+      "Configuration",
+      "Valency",
+      "Compound"
+     ],
+     "rows": [
+      [
+       "H",
+       "1",
+       "1",
+       "HCl"
+      ],
+      [
+       "C",
+       "2, 4",
+       "4",
+       "CH₄"
+      ],
+      [
+       "N",
+       "2, 5",
+       "3",
+       "NH₃"
+      ],
+      [
+       "O",
+       "2, 6",
+       "2",
+       "H₂O"
+      ],
+      [
+       "F",
+       "2, 7",
+       "1",
+       "HF"
+      ],
+      [
+       "Na",
+       "2, 8, 1",
+       "1",
+       "NaH"
+      ],
+      [
+       "Mg",
+       "2, 8, 2",
+       "2",
+       "MgCl₂"
+      ],
+      [
+       "Al",
+       "2, 8, 3",
+       "3",
+       "AlCl₃"
+      ],
+      [
+       "Cl",
+       "2, 8, 7",
+       "1",
+       "HCl"
+      ]
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Isotopes",
+   "goal": "Same protons, different neutrons",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Carbon, hydrogen and chlorine",
+     "head": [
+      "Isotope",
+      "A",
+      "Protons",
+      "Neutrons"
+     ],
+     "rows": [
+      [
+       "C-12",
+       "12",
+       "6",
+       "6"
+      ],
+      [
+       "C-13",
+       "13",
+       "6",
+       "7"
+      ],
+      [
+       "C-14",
+       "14",
+       "6",
+       "8"
+      ],
+      [
+       "Hydrogen",
+       "1",
+       "1",
+       "0"
+      ],
+      [
+       "Deuterium",
+       "2",
+       "1",
+       "1"
+      ],
+      [
+       "Tritium",
+       "3",
+       "1",
+       "2"
+      ],
+      [
+       "Cl-35",
+       "35",
+       "17",
+       "18"
+      ],
+      [
+       "Cl-37",
+       "37",
+       "17",
+       "20"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "Z is the same, so the chemical identity of isotopes is the same.",
+      "Heavy water has **deuterium** in place of ordinary hydrogen.",
+      "Radioactive isotopes kill the microbes in food and preserve it."
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Nuclear reactor",
+   "goal": "Electricity from fission",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 180\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><circle cx=\"20\" cy=\"88\" r=\"6\" fill=\"#566573\" stroke=\"#566573\" stroke-width=\"2\"/><text x=\"8\" y=\"68\" fill=\"#222\" font-size=\"12\">Slow neutron</text><line x1=\"30\" y1=\"88\" x2=\"81.0\" y2=\"88.0\" stroke=\"#566573\" stroke-width=\"2\"/><polygon points=\"88,88 79.9,91.9 79.9,84.1\" fill=\"#566573\"/><circle cx=\"122\" cy=\"88\" r=\"30\" fill=\"#f5b7b1\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"122\" y=\"93\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">U-235</text><line x1=\"156\" y1=\"76\" x2=\"215.6\" y2=\"48.9\" stroke=\"#222\" stroke-width=\"2\"/><polygon points=\"222,46 216.2,52.9 213.0,45.8\" fill=\"#222\"/><line x1=\"156\" y1=\"100\" x2=\"215.7\" y2=\"128.9\" stroke=\"#222\" stroke-width=\"2\"/><polygon points=\"222,132 213.0,132.0 216.4,124.9\" fill=\"#222\"/><circle cx=\"250\" cy=\"40\" r=\"25\" fill=\"#abebc6\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"250\" y=\"45\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Kr-92</text><circle cx=\"252\" cy=\"138\" r=\"29\" fill=\"#aed6f1\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"252\" y=\"143\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Ba-141</text><line x1=\"158\" y1=\"88\" x2=\"261.1\" y2=\"73.4\" stroke=\"#566573\" stroke-width=\"1.4\"/><polygon points=\"268,72.4 260.5,77.4 259.4,69.7\" fill=\"#566573\"/><circle cx=\"276\" cy=\"72.4\" r=\"5\" fill=\"#566573\" stroke=\"#566573\" stroke-width=\"2\"/><line x1=\"158\" y1=\"88\" x2=\"261.0\" y2=\"88.0\" stroke=\"#566573\" stroke-width=\"1.4\"/><polygon points=\"268,88 259.9,91.9 259.9,84.1\" fill=\"#566573\"/><circle cx=\"276\" cy=\"88\" r=\"5\" fill=\"#566573\" stroke=\"#566573\" stroke-width=\"2\"/><line x1=\"158\" y1=\"88\" x2=\"261.1\" y2=\"102.6\" stroke=\"#566573\" stroke-width=\"1.4\"/><polygon points=\"268,103.6 259.4,106.3 260.5,98.6\" fill=\"#566573\"/><circle cx=\"276\" cy=\"103.6\" r=\"5\" fill=\"#566573\" stroke=\"#566573\" stroke-width=\"2\"/><text x=\"290\" y=\"84\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">2 to 3 new neutrons</text><text x=\"290\" y=\"102\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">+ huge energy</text></svg>",
+       "say": "A slow neutron hits the nucleus of uranium two hundred thirty-five. The nucleus splits into krypton and barium. Two to three new neutrons and energy are released."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Nuclear reactor",
+     "items": [
+      "The nucleus of U-235 is bombarded with **slow neutrons**. It splits. This is called **nuclear fission**.",
+      "It gives krypton-92, barium-141, 2 to 3 neutrons and energy.",
+      "The new neutrons split more nuclei. This **chain reaction** is kept under control in a reactor.",
+      "The **moderator** reduces the speed of neutrons. The **controller** reduces their number. The **coolant** takes the heat out.",
+      "The heat makes steam. The steam turns a turbine and electricity is generated."
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Nuclear reactors in India",
+     "items": [
+      "The first nuclear reactor in India is **Apsara**: Bhabha Atomic Research Centre, Mumbai, 4 August 1956.",
+      "India has large reserves of **thorium-232**. Reactors based on making **uranium-233** from it are planned."
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Formulae",
+   "goal": "all formulae in one table",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulae",
+     "head": [
+      "What",
+      "Formula",
+      "Signs / unit"
+     ],
+     "rows": [
+      [
+       "Atomic number",
+       "Z = protons = electrons",
+       "In a neutral atom"
+      ],
+      [
+       "Atomic mass number",
+       "A = Z + n",
+       "—"
+      ],
+      [
+       "Neutron number",
+       "n = A − Z",
+       "—"
+      ],
+      [
+       "Capacity of a shell",
+       "2n²",
+       "n = number of the shell"
+      ],
+      [
+       "Valency (4 or less)",
+       "valence electrons",
+       "—"
+      ],
+      [
+       "Valency (4 or more)",
+       "8 − valence electrons",
+       "—"
+      ]
+     ]
+    }
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Scientist (year) → Atomic model / contribution",
+   "goal": "6 rows, from the book",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Scientist (year) → Atomic model / contribution",
+     "head": [
+      "Scientist (year)",
+      "Atomic model / contribution",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Kanad (6th century B.C.)",
+       "Named the indivisible particle of matter \"Paramanu\"",
+       "He held that a Paramanu is indestructible"
+      ],
+      [
+       "Democritus (5th century B.C.)",
+       "Named the smallest particle \"atom\" (that cannot be cut)",
+       "Greek word: atomos"
+      ],
+      [
+       "John Dalton (1803)",
+       "Atomic theory: the atom is indivisible, indestructible and solid",
+       "All atoms of an element are alike"
+      ],
+      [
+       "J. J. Thomson (1904)",
+       "Plum pudding model: electrons embedded in distributed positive charge",
+       "Discovery of the electron"
+      ],
+      [
+       "Ernest Rutherford (1911)",
+       "Nuclear model: a positive, heavy nucleus at the centre",
+       "α-particles were bombarded on a gold foil"
+      ],
+      [
+       "Niels Bohr (1913)",
+       "Stable orbit model: orbits of fixed energy",
+       "It removed the instability in Rutherford's model"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "The story of models in order: Dalton (1803) solid ball → Thomson (1904) plum pudding → Rutherford (1911) nucleus → Bohr (1913) stable orbits. Each one corrected a mistake of the earlier model."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "The story of models in order: Dalton (1803) solid ball → Thomson (1904) plum pudding →"
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Subatomic particle → Charge / location",
+   "goal": "6 rows, from the book",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Subatomic particle → Charge / location",
+     "head": [
+      "Subatomic particle",
+      "Charge / location",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Proton",
+       "Positively charged (+1e), in the nucleus",
+       "Number of protons = atomic number Z"
+      ],
+      [
+       "Proton",
+       "Mass about 1 u",
+       "Number of protons = atomic number Z"
+      ],
+      [
+       "Neutron",
+       "Electrically neutral, in the nucleus",
+       "Its mass is equal to that of a proton"
+      ],
+      [
+       "Neutron",
+       "Absent in the nucleus of ordinary hydrogen",
+       "Its mass is equal to that of a proton"
+      ],
+      [
+       "Electron",
+       "Negatively charged (−1e), in the shells outside the nucleus",
+       "Its number equals that of protons, so the atom is neutral"
+      ],
+      [
+       "Electron",
+       "Mass 1800 times less than that of a hydrogen atom",
+       "Its number equals that of protons, so the atom is neutral"
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Proton: Positively charged (+1e), in the nucleus."
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "Isotope → Use",
+   "goal": "5 rows, from the book",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Isotope → Use",
+     "head": [
+      "Isotope",
+      "Use",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Uranium-235",
+       "Nuclear fission and production of electricity",
+       "Fission by slow neutrons"
+      ],
+      [
+       "Cobalt-60",
+       "Treatment of cancer",
+       "A radioactive isotope"
+      ],
+      [
+       "Iodine-131",
+       "Treatment of goitre (thyroid gland)",
+       "The thyroid absorbs iodine"
+      ],
+      [
+       "Sodium-24",
+       "Detecting cracks in underground pipes",
+       "Its radiation can be detected from outside"
+      ],
+      [
+       "Carbon-14",
+       "Finding the age of fossils",
+       "Radioactive carbon"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "Isotope → use: U-235 electricity, Co-60 cancer, I-131 goitre, Na-24 cracks in pipes, C-14 age of fossils."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Isotope → use: U-235 electricity, Co-60 cancer, I-131 goitre, Na-24 cracks in pipes, C-14 age of"
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "Part of a nuclear reactor → Material / function",
+   "goal": "6 rows, from the book",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Part of a nuclear reactor → Material / function",
+     "head": [
+      "Part of a nuclear reactor",
+      "Material / function",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Moderator",
+       "Graphite or heavy water",
+       "Slow neutrons bring about fission of U-235"
+      ],
+      [
+       "Moderator",
+       "Reducing the speed of neutrons",
+       "Slow neutrons bring about fission of U-235"
+      ],
+      [
+       "Controller",
+       "Rods of boron, cadmium, beryllium",
+       "The chain reaction is controlled and an explosion is avoided"
+      ],
+      [
+       "Controller",
+       "Reducing the number of neutrons by absorbing them",
+       "The chain reaction is controlled and an explosion is avoided"
+      ],
+      [
+       "Coolant",
+       "Water",
+       "Steam turns the turbine and electricity is generated"
+      ],
+      [
+       "Coolant",
+       "Taking out the heat produced in fission",
+       "Steam turns the turbine and electricity is generated"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "Three jobs in a reactor, three materials. Less speed = moderator (graphite, heavy water). Less number = controller (boron, cadmium rods). Heat out = coolant (water)."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Three jobs in a reactor, three materials. Less speed = moderator (graphite, heavy water). Less number"
+   ],
+   "n": 20
+  },
+  {
+   "t": "step",
+   "title": "Element → Electronic configuration",
+   "goal": "10 rows, from the book",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Element → Electronic configuration",
+     "head": [
+      "Element",
+      "Electronic configuration",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Helium (2)",
+       "2",
+       "K shell is full: duplet; valency 0"
+      ],
+      [
+       "Lithium (3)",
+       "2, 1",
+       "Valency 1"
+      ],
+      [
+       "Carbon (6)",
+       "2, 4",
+       "Valency 4"
+      ],
+      [
+       "Nitrogen (7)",
+       "2, 5",
+       "Valency 8 − 5 = 3"
+      ],
+      [
+       "Oxygen (8)",
+       "2, 6",
+       "Valency 8 − 6 = 2"
+      ],
+      [
+       "Neon (10)",
+       "2, 8",
+       "Octet complete; valency 0"
+      ],
+      [
+       "Sodium (11)",
+       "2, 8, 1",
+       "Valency 1"
+      ],
+      [
+       "Magnesium (12)",
+       "2, 8, 2",
+       "Valency 2"
+      ],
+      [
+       "Chlorine (17)",
+       "2, 8, 7",
+       "Valency 8 − 7 = 1"
+      ],
+      [
+       "Argon (18)",
+       "2, 8, 8",
+       "Octet in the valence shell; valency 0"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "Valency: if valence electrons x ≤ 4, valency = x. If x ≥ 4, valency = 8 − x. Complete octet or duplet = valency 0 (He, Ne, Ar)."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Valency: if valence electrons x ≤ 4, valency = x. If x ≥ 4, valency ="
+   ],
+   "n": 21
+  },
+  {
+   "t": "step",
+   "title": "Correct and wrong statements",
+   "goal": "One changed word makes a statement wrong",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Statements",
+     "head": [
+      "Correct ✓",
+      "Wrong ✗ (the trap)"
+     ],
+     "rows": [
+      [
+       "In Rutherford's experiment most of the α-particles went straight through the gold foil.",
+       "In Rutherford's experiment most of the α-particles bounced back from the gold foil."
+      ],
+      [
+       "Almost the entire mass of the atom is concentrated in the nucleus.",
+       "Most of the mass of the atom is in the electrons."
+      ],
+      [
+       "A shell can hold a maximum of 2n² electrons.",
+       "A shell can hold a maximum of n² electrons."
+      ],
+      [
+       "The energy of an electron in the K shell, nearest to the nucleus, is the lowest.",
+       "The energy of an electron in the K shell, nearest to the nucleus, is the highest."
+      ],
+      [
+       "An electron absorbs energy when it jumps from an inner orbit to an outer orbit.",
+       "An electron emits energy when it jumps from an inner orbit to an outer orbit."
+      ],
+      [
+       "Isotopes have the same number of protons but different numbers of neutrons.",
+       "Isotopes have different numbers of protons but the same number of neutrons."
+      ],
+      [
+       "The three isotopes of hydrogen are hydrogen, deuterium and tritium.",
+       "Hydrogen has no isotope at all."
+      ],
+      [
+       "Sodium gives yellow light in a flame.",
+       "Sodium gives blue light in a flame."
+      ],
+      [
+       "Fission of U-235 gives krypton-92, barium-141 and 2–3 neutrons.",
+       "Fission of U-235 gives only helium."
+      ],
+      [
+       "Atomic number and atomic mass number are always whole numbers.",
+       "Atomic number is always a fraction."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "In every statement look closely at who, what and when."
+   ],
+   "n": 22
+  },
+  {
+   "t": "step",
+   "title": "Correct order",
+   "goal": "What comes first, what comes next",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Order",
+     "items": [
+      "**Order of atomic models:** Dalton's atomic theory (1803) → Thomson's plum pudding model (1904) → Rutherford's nuclear model (1911) → Bohr's stable orbit model (1913)",
+      "**Order of shells from the nucleus outward:** K (maximum 2) → L (maximum 8) → M (maximum 18) → N (maximum 32)",
+      "**How a reactor makes electricity:** A slow neutron hits a U-235 nucleus → Fission gives energy and new neutrons → Water as coolant takes out the heat → Steam turns the turbine, electricity is generated"
+     ]
+    }
+   ],
+   "say": [
+    "Order of atomic models: Dalton's atomic theory (1803), Thomson's plum pudding model (1904), Rutherford's nuclear model"
+   ],
+   "n": 23
+  },
+  {
+   "t": "step",
+   "title": "Assertion and reason",
+   "goal": "Is the reason right, and is it the real reason?",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Examples",
+     "head": [
+      "Assertion (A)",
+      "Reason (R)",
+      "Verdict"
+     ],
+     "rows": [
+      [
+       "An atom is electrically neutral.",
+       "The number of electrons in an atom is equal to the number of protons.",
+       "Both correct, R explains A. Positive and negative charges are equal"
+      ],
+      [
+       "Neon does not combine with other atoms.",
+       "The valence shell of neon is completely filled with an octet.",
+       "Both correct, R explains A. Complete octet = zero valency"
+      ],
+      [
+       "Graphite is used in a nuclear reactor.",
+       "Graphite absorbs neutrons and reduces their number.",
+       "A correct, R wrong. Graphite is a moderator, so it reduces the speed; controllers (boron, cadmium) reduce the number"
+      ],
+      [
+       "In Rutherford's experiment some α-particles were deflected through large angles.",
+       "There is a positively charged heavy nucleus at the centre of the atom.",
+       "Both correct, R explains A. Like positive charges repel each other"
+      ],
+      [
+       "The mass of electrons is not counted in the atomic mass number.",
+       "The mass of an electron is about 1800 times less than that of a hydrogen atom.",
+       "Both correct, R explains A. Negligible mass"
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "First see whether the assertion is right, then the reason, and last whether that reason explains it."
+   ],
+   "n": 24
+  },
+  {
+   "t": "step",
+   "title": "Types of questions and how to solve them",
+   "goal": "Know the type, then use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Type",
+      "How to know it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Scientist and model",
+       "Year or description is given",
+       "Order 1803, 1904, 1911, 1913"
+      ],
+      [
+       "Number of particles",
+       "A and Z are given",
+       "n = A − Z"
+      ],
+      [
+       "Configuration and valency",
+       "Atomic number is given",
+       "Fill 2, 8, … and see the outermost shell"
+      ],
+      [
+       "Valency from a formula",
+       "H₂O, CO₂, Al₂O₃",
+       "Take hydrogen 1 and oxygen 2"
+      ],
+      [
+       "Isotope and use",
+       "Co-60, I-131, C-14",
+       "Cancer, goitre, age of fossils"
+      ],
+      [
+       "False postulate",
+       "Statements of Bohr",
+       "Energy in an orbit is constant"
+      ]
+     ]
+    }
+   ],
+   "n": 25
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "Follow every step",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "The nucleus of oxygen has 8 protons and 8 neutrons. Find Z and A.",
+       "Z = 8. A = 8 + 8 → **16**. Symbol ¹⁶₈O."
+      ],
+      [
+       "How many neutrons are there in ²³₁₁Na?",
+       "n = 23 − 11 → **12**."
+      ],
+      [
+       "Sulphur has 16 protons and 16 neutrons. What are its atomic number and mass number?",
+       "Z = 16. A = 16 + 16 → **32**."
+      ],
+      [
+       "How many electrons at most are in the M shell (n = 3)?",
+       "2 × 3² = 2 × 9 → **18**."
+      ],
+      [
+       "For magnesium Z = 12. Write its configuration and valency.",
+       "K 2, L 8, M 2 → 2, 8, 2. Outermost shell has 2 → **valency 2**. The valence shell is M."
+      ],
+      [
+       "For chlorine Z = 17. What is its valency?",
+       "2, 8, 7. Outermost 7. 8 − 7 → **1**."
+      ],
+      [
+       "The valency of oxygen is 2. What is the valency of iron in Fe₂O₃?",
+       "Oxygen: 3 × 2 = 6. Atoms of iron: 2. 6 ÷ 2 → **3**."
+      ],
+      [
+       "What are the valencies of carbon and oxygen in CO₂?",
+       "Oxygen 2. Two atoms = 4. One carbon → **4 and 2**."
+      ],
+      [
+       "What is the difference in neutrons between Cl-35 and Cl-37?",
+       "35 − 17 = 18. 37 − 17 = 20 → **a difference of 2**."
+      ],
+      [
+       "The configuration of an atom is 2, 8, 8. Will it combine?",
+       "Outermost shell has 8 → octet complete. Valency 0 → **no** (it is argon)."
+      ],
+      [
+       "An electron came from the L shell to the K shell. What happens to the energy?",
+       "Jump from outside to inside → **energy is emitted**."
+      ]
+     ]
+    }
+   ],
+   "n": 26
+  },
+  {
+   "t": "step",
+   "title": "Try it yourself",
+   "goal": "Cover the answer and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "16 questions, answer in brackets",
+     "items": [
+      "Whose is the plum pudding model? [Thomson]",
+      "Which experiment discovered the nucleus? [Rutherford's scattering experiment]",
+      "Charge of α-particles? [Positive]",
+      "Common name of the particles in the nucleus? [Nucleons]",
+      "Which subatomic particle is neutral? [Neutron]",
+      "Maximum capacity of the L shell? [8]",
+      "Which shell is nearest to the nucleus? [K]",
+      "Neutrons in ⁴⁰₂₀Ca? [20]",
+      "Configuration of nitrogen (7)? [2, 5]",
+      "Valency of oxygen? [2]",
+      "Valency of neon? [0]",
+      "Neutrons in C-14? [8]",
+      "Which isotope of hydrogen is in heavy water? [Deuterium]",
+      "Which isotope is used for goitre? [Iodine-131]",
+      "What are the rods that absorb neutrons called? [Controller]",
+      "First nuclear reactor in India? [Apsara]"
+     ]
+    }
+   ],
+   "n": 27
+  },
+  {
+   "t": "step",
+   "title": "Revision: the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is ready",
+     "items": [
+      "Dalton 1803, Thomson 1904, Rutherford 1911, Bohr 1913.",
+      "Most α-particles went straight: a lot of empty space. A few were deflected: positive nucleus at the centre.",
+      "Z = protons = electrons. A = Z + n.",
+      "K 2, L 8, M 18, N 32. Formula 2n².",
+      "Valency: up to 4 the same number, then subtract from 8.",
+      "Isotopes: same Z, different A.",
+      "The moderator reduces speed, the controller reduces number."
+     ]
+    }
+   ],
+   "n": 28
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Neutrons",
+       "Upper number minus lower number."
+      ],
+      [
+       "Check the configuration",
+       "The total of all numbers must be equal to the atomic number."
+      ],
+      [
+       "Valency",
+       "See the last number: 1, 2, 3, 4 stay the same; 5, 6, 7 become 3, 2, 1."
+      ],
+      [
+       "Inert gases",
+       "Atomic number 2, 10 or 18 means zero valency."
+      ],
+      [
+       "Energy",
+       "Going out absorbs, coming in emits."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 29
+  },
+  {
+   "t": "trap",
+   "title": "Common mistakes",
+   "items": [
+    "A is not the number of neutrons. A has both protons and neutrons.",
+    "In 2n², n is the number of the shell, not the number of neutrons.",
+    "In isotopes the protons do not change; the neutrons change.",
+    "The M shell of argon has 8 electrons, not 18. Still its valency is zero.",
+    "Graphite is a moderator, not a controller.",
+    "In Rutherford's experiment most α-particles went straight through. They were not reflected. Only one out of 20000 bounced back.",
+    "I-131 is for the thyroid (goitre), Co-60 is for cancer. Both are medical, but do not mix them up.",
+    "A moderator reduces the speed of neutrons, not their number. The controller reduces the number.",
+    "Chlorine has 7 valence electrons, but its valency is not 7. It is 8 − 7 = 1.",
+    "Electrons are not counted in the atomic mass number. Their mass is negligible (1/1800 of a hydrogen atom)."
+   ]
+  }
+ ]
+}

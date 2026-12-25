@@ -1,0 +1,1280 @@
+{
+ "id": "n8s_eco",
+ "lesson": "परिसंस्था",
+ "full": 1,
+ "title": "Ecosystems",
+ "sub": "Factors of an ecosystem, interactions, niche, biomes, land and aquatic ecosystems, sanctuaries, causes of loss",
+ "read_min": 40,
+ "paper_q": "About 2 questions",
+ "src": "Balbharati Std 7-8 (own words); past NMMS papers 2020-2026",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Living organism → Place in the ecosystem",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_s_eco_what",
+      "n8f_s_eco_who",
+      "n8f_s_eco_not",
+      "n8f_s_eco_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "National park / sanctuary → State",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_s_eco_what",
+      "n8f_s_eco_who",
+      "n8f_s_eco_not",
+      "n8f_s_eco_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Park / sanctuary → Famous for",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_s_eco_what",
+      "n8f_s_eco_who",
+      "n8f_s_eco_not",
+      "n8f_s_eco_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Ecosystem → Type / example",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_s_eco_what",
+      "n8f_s_eco_who",
+      "n8f_s_eco_not",
+      "n8f_s_eco_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Correct / wrong statement",
+     "form": "Statements",
+     "keys": [
+      "n8f_s_eco_ok",
+      "n8f_s_eco_bad",
+      "n8f_s_eco_two",
+      "n8f_s_eco_all"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Correct order",
+     "form": "Put in order",
+     "keys": [
+      "n8f_s_eco_order"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Mixed questions of this topic",
+     "form": "Extra practice",
+     "keys": [
+      "tc_sc_eco_who",
+      "tc_sc_eco_what",
+      "tc_sc_eco_match",
+      "tc_sc_eco_stmt",
+      "tc_sc_eco_split"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "How the paper asks it",
+   "goal": "5 past questions, 2020-21, 2022-23, 2023-24, 2024-25, 2025-26",
+   "min": 2,
+   "blocks": [],
+   "say": [
+    "Past NMMS papers have asked 5 questions on this lesson. All of them are given at the end with solutions."
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Ecosystems",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "What is an ecosystem; biotic and abiotic factors"
+      },
+      {
+       "h": "Producers, consumers, decomposers"
+      },
+      {
+       "h": "Interactions among the factors, and niche"
+      },
+      {
+       "h": "Biomes: land and aquatic"
+      },
+      {
+       "h": "Grassland and forest ecosystems"
+      },
+      {
+       "h": "National parks and sanctuaries"
+      },
+      {
+       "h": "Fresh water, marine and creek ecosystems"
+      },
+      {
+       "h": "Loss due to human interference"
+      }
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Definitions",
+     "items": [
+      "**Ecosystem:** the structure formed by biotic factors, abiotic factors and their interactions.",
+      "**Biotic factors:** living. **Abiotic factors:** non-living, such as air, water, soil and light.",
+      "**Producers:** green plants that make their own food (autotrophic).",
+      "**Consumers:** animals that depend on others for food (heterotrophic).",
+      "**Decomposers:** microbes that change the organic substances in dead bodies into inorganic nutrients.",
+      "**Niche:** the position of an organism in the ecosystem and the role it plays there.",
+      "**Biome:** an ecosystem over a very large area with the same climate and similar organisms.",
+      "**Food web:** the net formed when many food chains are joined together."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Factors of an ecosystem",
+   "goal": "The whole classification in one figure",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 250\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"150\" y=\"6\" width=\"130\" height=\"28\" fill=\"#fdebd0\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"215\" y=\"25\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Ecosystem</text><line x1=\"180\" y1=\"34\" x2=\"101.7\" y2=\"58.0\" stroke=\"#555\" stroke-width=\"2\"/><polygon points=\"95,60 101.6,53.9 103.9,61.4\" fill=\"#555\"/><line x1=\"250\" y1=\"34\" x2=\"318.4\" y2=\"57.7\" stroke=\"#555\" stroke-width=\"2\"/><polygon points=\"325,60 316.1,61.0 318.6,53.6\" fill=\"#555\"/><rect x=\"30\" y=\"62\" width=\"130\" height=\"28\" fill=\"#d5d8dc\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"95\" y=\"81\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Abiotic</text><rect x=\"260\" y=\"62\" width=\"130\" height=\"28\" fill=\"#abebc6\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"325\" y=\"81\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Biotic</text>\n<line x1=\"70\" y1=\"90\" x2=\"49.9\" y2=\"111.0\" stroke=\"#555\" stroke-width=\"2\"/><polygon points=\"45,116 47.8,107.4 53.4,112.9\" fill=\"#555\"/><line x1=\"120\" y1=\"90\" x2=\"140.1\" y2=\"111.0\" stroke=\"#555\" stroke-width=\"2\"/><polygon points=\"145,116 136.6,112.9 142.2,107.4\" fill=\"#555\"/><rect x=\"5\" y=\"118\" width=\"85\" height=\"28\" fill=\"#eaf2f8\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"47.5\" y=\"137\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Physical</text><rect x=\"100\" y=\"118\" width=\"95\" height=\"28\" fill=\"#eaf2f8\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"147.5\" y=\"137\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Chemical</text><text x=\"47\" y=\"164\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">air, water,</text><text x=\"47\" y=\"180\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">soil, light</text>\n<text x=\"148\" y=\"164\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">organic: proteins, carbs</text><text x=\"148\" y=\"180\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">inorganic: O₂, N, Ca, Fe</text>\n<line x1=\"295\" y1=\"90\" x2=\"271.5\" y2=\"199.2\" stroke=\"#1e7d32\" stroke-width=\"2\"/><polygon points=\"270,206 267.9,197.3 275.5,198.9\" fill=\"#1e7d32\"/><line x1=\"325\" y1=\"90\" x2=\"332.5\" y2=\"109.5\" stroke=\"#555\" stroke-width=\"2\"/><polygon points=\"335,116 328.4,109.8 335.7,107.0\" fill=\"#555\"/><line x1=\"360\" y1=\"90\" x2=\"386.4\" y2=\"199.2\" stroke=\"#555\" stroke-width=\"2\"/><polygon points=\"388,206 382.3,199.0 389.9,197.2\" fill=\"#555\"/><rect x=\"290\" y=\"118\" width=\"90\" height=\"28\" fill=\"#f5b7b1\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"335\" y=\"137\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Consumer</text><text x=\"335\" y=\"164\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">1st, 2nd,</text><text x=\"335\" y=\"180\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">3rd level</text><rect x=\"215\" y=\"208\" width=\"90\" height=\"28\" fill=\"#82e0aa\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"260\" y=\"227\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Producer</text><rect x=\"330\" y=\"208\" width=\"95\" height=\"28\" fill=\"#d7bde2\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"377.5\" y=\"227\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Decomposer</text></svg>",
+       "say": "An ecosystem has abiotic and biotic factors. Abiotic factors are physical and chemical. Biotic factors are producers, consumers and decomposers."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Factors of an ecosystem",
+     "items": [
+      "**Physical factors:** air, water, vapour, minerals, soil, landforms, sunlight.",
+      "**Chemical, inorganic:** hydrogen, oxygen, nitrogen, calcium, iron, sodium, potassium.",
+      "**Chemical, organic:** proteins, carbohydrates, lipids.",
+      "**Biotic factors:** producers, consumers and decomposers."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Biotic factors",
+     "head": [
+      "Group",
+      "Food",
+      "Examples"
+     ],
+     "rows": [
+      [
+       "Producers",
+       "Make their own",
+       "Grass, teak, Hydrilla"
+      ],
+      [
+       "Primary consumers",
+       "Eat plants",
+       "Rabbit, deer, grasshopper"
+      ],
+      [
+       "Secondary consumers",
+       "Eat primary consumers",
+       "Frog, snake, lizard"
+      ],
+      [
+       "Tertiary consumers",
+       "Eat secondary consumers",
+       "Tiger, lion, kite, crocodile"
+      ],
+      [
+       "Decomposers",
+       "Live on dead bodies",
+       "Bacteria, Aspergillus, Fusarium"
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Abiotic factors and living things",
+   "goal": "Each changes the other",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Abiotic factors and living things",
+     "items": [
+      "**Abiotic factors** decide which organisms will survive and how many.",
+      "Needs are different. Some microbes need oxygen, others do not.",
+      "Some plants need more sunlight. Others grow well in shade.",
+      "Organisms use these factors or give them out. So the proportion of abiotic factors keeps changing.",
+      "**Niche:** a sunflower plant gives out oxygen. It gives food and shelter to honey-bees and ants. This is its role."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Interactions among the factors",
+   "goal": "Matter goes round, energy flows",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 270\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><circle cx=\"45\" cy=\"38\" r=\"20\" fill=\"#f4d03f\" stroke=\"#b7950b\" stroke-width=\"2\"/><text x=\"45\" y=\"43\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Sun</text><line x1=\"66\" y1=\"48\" x2=\"121.7\" y2=\"75.0\" stroke=\"#e67e22\" stroke-width=\"3\"/><polygon points=\"128,78 119.0,78.0 122.4,70.9\" fill=\"#e67e22\"/><rect x=\"130\" y=\"68\" width=\"160\" height=\"28\" fill=\"#82e0aa\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"210\" y=\"87\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Producers (plants)</text><rect x=\"270\" y=\"140\" width=\"150\" height=\"28\" fill=\"#f5b7b1\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"345\" y=\"159\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Consumers (animals)</text><rect x=\"130\" y=\"215\" width=\"160\" height=\"28\" fill=\"#d7bde2\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"210\" y=\"234\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Decomposers (microbes)</text><rect x=\"8\" y=\"140\" width=\"150\" height=\"28\" fill=\"#d5d8dc\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"83\" y=\"159\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Abiotic factors</text>\n<line x1=\"270\" y1=\"98\" x2=\"324.2\" y2=\"134.1\" stroke=\"#1e7d32\" stroke-width=\"3\"/><polygon points=\"330,138 321.1,136.8 325.4,130.2\" fill=\"#1e7d32\"/><line x1=\"330\" y1=\"170\" x2=\"275.7\" y2=\"208.9\" stroke=\"#c0392b\" stroke-width=\"3\"/><polygon points=\"270,213 274.3,205.1 278.9,211.5\" fill=\"#c0392b\"/><line x1=\"150\" y1=\"213\" x2=\"95.7\" y2=\"174.1\" stroke=\"#6c3483\" stroke-width=\"3\"/><polygon points=\"90,170 98.9,171.5 94.3,177.9\" fill=\"#6c3483\"/><line x1=\"90\" y1=\"138\" x2=\"144.2\" y2=\"101.9\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><polygon points=\"150,98 145.4,105.8 141.1,99.2\" fill=\"#1e6bd6\"/><line x1=\"210\" y1=\"98\" x2=\"210.0\" y2=\"206.0\" stroke=\"#c0392b\" stroke-width=\"2\"/><polygon points=\"210,213 206.1,204.9 213.9,204.9\" fill=\"#c0392b\"/>\n<text x=\"312\" y=\"116\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"12\">food</text><text x=\"312\" y=\"200\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">dead bodies</text><text x=\"110\" y=\"200\" text-anchor=\"end\" font-weight=\"bold\" fill=\"#6c3483\" font-size=\"12\">matter freed</text><text x=\"105\" y=\"116\" text-anchor=\"end\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">nutrients</text><text x=\"300\" y=\"30\" fill=\"#222\" font-size=\"12\">Matter goes round,</text><text x=\"300\" y=\"48\" fill=\"#222\" font-size=\"12\">heat goes out</text></svg>",
+       "say": "Plants make food with the energy of the Sun and nutrients. Animals take this food. When they die, microbes decompose them. The freed matter goes back into the soil."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Interactions among the factors",
+     "items": [
+      "**1** Producers make food from abiotic factors by **photosynthesis**.",
+      "**2** Animals get food from plants or from other animals.",
+      "**3** Decomposers break down dead plants and animals.",
+      "**4** The freed substances are **recycled**.",
+      "At every step some energy goes out as **heat**.",
+      "Without decomposers dead bodies would pile up, and the soil would not get nutrients."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Food chain",
+   "goal": "Start with the producer",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 195\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><text x=\"8\" y=\"24\" font-weight=\"bold\" fill=\"#555\" font-size=\"11\">Grassland</text><rect x=\"6\" y=\"34\" width=\"88\" height=\"28\" fill=\"#82e0aa\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"50\" y=\"53\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Grass</text><line x1=\"95\" y1=\"48\" x2=\"104.0\" y2=\"48.0\" stroke=\"#222\" stroke-width=\"2\"/><polygon points=\"111,48 102.9,51.9 102.9,44.1\" fill=\"#222\"/><rect x=\"112\" y=\"34\" width=\"88\" height=\"28\" fill=\"#f9e79f\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"156\" y=\"53\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Rabbit</text><line x1=\"201\" y1=\"48\" x2=\"210.0\" y2=\"48.0\" stroke=\"#222\" stroke-width=\"2\"/><polygon points=\"217,48 208.9,51.9 208.9,44.1\" fill=\"#222\"/><rect x=\"218\" y=\"34\" width=\"88\" height=\"28\" fill=\"#f5cba7\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"262\" y=\"53\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Snake</text><line x1=\"307\" y1=\"48\" x2=\"316.0\" y2=\"48.0\" stroke=\"#222\" stroke-width=\"2\"/><polygon points=\"323,48 314.9,51.9 314.9,44.1\" fill=\"#222\"/><rect x=\"324\" y=\"34\" width=\"88\" height=\"28\" fill=\"#f5b7b1\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"368\" y=\"53\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Kite</text><text x=\"8\" y=\"89\" font-weight=\"bold\" fill=\"#555\" font-size=\"11\">Fresh water</text><rect x=\"6\" y=\"99\" width=\"88\" height=\"28\" fill=\"#82e0aa\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"50\" y=\"118\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Hydrilla</text><line x1=\"95\" y1=\"113\" x2=\"104.0\" y2=\"113.0\" stroke=\"#222\" stroke-width=\"2\"/><polygon points=\"111,113 102.9,116.9 102.9,109.1\" fill=\"#222\"/><rect x=\"112\" y=\"99\" width=\"88\" height=\"28\" fill=\"#f9e79f\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"156\" y=\"118\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Water insect</text><line x1=\"201\" y1=\"113\" x2=\"210.0\" y2=\"113.0\" stroke=\"#222\" stroke-width=\"2\"/><polygon points=\"217,113 208.9,116.9 208.9,109.1\" fill=\"#222\"/><rect x=\"218\" y=\"99\" width=\"88\" height=\"28\" fill=\"#f5cba7\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"262\" y=\"118\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Small fish</text><line x1=\"307\" y1=\"113\" x2=\"316.0\" y2=\"113.0\" stroke=\"#222\" stroke-width=\"2\"/><polygon points=\"323,113 314.9,116.9 314.9,109.1\" fill=\"#222\"/><rect x=\"324\" y=\"99\" width=\"88\" height=\"28\" fill=\"#f5b7b1\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"368\" y=\"118\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Crocodile</text><text x=\"50\" y=\"155\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Producer</text><text x=\"156\" y=\"155\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Primary</text><text x=\"262\" y=\"155\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Secondary</text><text x=\"368\" y=\"155\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Tertiary</text><text x=\"50\" y=\"172\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\"></text><text x=\"156\" y=\"172\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">consumer</text><text x=\"262\" y=\"172\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">consumer</text><text x=\"368\" y=\"172\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">consumer</text><text x=\"215\" y=\"190\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">Arrow = who gives food to whom</text></svg>",
+       "say": "A rabbit eats grass, a snake eats the rabbit and a kite eats the snake. In water the chain is Hydrilla, water insect, small fish and crocodile."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Food chain",
+     "items": [
+      "A food chain always starts with a **producer**.",
+      "The arrow goes towards the one who eats: grass → rabbit.",
+      "One animal is eaten by many animals. So many chains join and form a **food web**."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "The word ecosystem, and types of ecosystems",
+   "goal": "1930, 1935 and biomes",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "The word ecosystem, and types of ecosystems",
+     "items": [
+      "**1930:** **Roy Clapham** suggested the word ecosystem.",
+      "**1935:** his colleague **A. G. Tansley** brought it into use.",
+      "An ecosystem is also called a **biotic community**.",
+      "The Earth itself is a vast ecosystem. Small ecosystems are linked to one another.",
+      "The types depend on size, place, climate, plants and animals.",
+      "In a tropical country like India, only a few species are found in large numbers. The other species are fewer."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Two main biomes",
+     "head": [
+      "Biome",
+      "Types"
+     ],
+     "rows": [
+      [
+       "Land biome",
+       "Grassland, evergreen forest, hot desert, icy region, taiga, tropical rainforest"
+      ],
+      [
+       "Aquatic biome",
+       "Fresh water, salt water (sea), creek"
+      ]
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Grassland ecosystem",
+   "goal": "Too little rain for trees",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Grassland ecosystem",
+     "items": [
+      "Rainfall is not enough for big trees. The summer is long and rain is limited. So **grass and dwarf plants** grow.",
+      "Animals: goat, sheep, giraffe, zebra, elephant, deer, chital, tiger, lion.",
+      "**Dudhwa forest:** 150 years ago it was the home of one-horned rhinos. Unrelenting hunting made them extinct there.",
+      "On **1 April 1984** rhinos were brought back. They were bred in captivity and then released. An area of **27 sq. km** was selected.",
+      "The **Asiatic cheetah** became extinct in India in the last century."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Factors in a grassland",
+     "head": [
+      "Group",
+      "Examples"
+     ],
+     "rows": [
+      [
+       "Producers",
+       "Parthenium, kusali, Cynodon"
+      ],
+      [
+       "Primary consumers",
+       "Cow, deer, rabbit"
+      ],
+      [
+       "Secondary consumers",
+       "Snake, bird, jackal, wolf"
+      ],
+      [
+       "Tertiary consumers",
+       "Lion, hyena, vulture, kite"
+      ],
+      [
+       "Decomposers",
+       "Fusarium, Aspergillus"
+      ]
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Forest ecosystem",
+   "goal": "Natural and full of variety",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Forest ecosystem",
+     "items": [
+      "This is a **natural** ecosystem. A variety of trees and animals live together.",
+      "Climate, temperature and rainfall differ from place to place."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Factors in a forest",
+     "head": [
+      "Group",
+      "Examples"
+     ],
+     "rows": [
+      [
+       "Producers",
+       "Dipterocarpus, teak, pine, sandalwood"
+      ],
+      [
+       "Primary consumers",
+       "Ant, grasshopper, butterfly"
+      ],
+      [
+       "Secondary consumers",
+       "Snake, bird, lizard, jackal"
+      ],
+      [
+       "Tertiary consumers",
+       "Tiger, falcon, cheetah"
+      ],
+      [
+       "Decomposers",
+       "Aspergillus, Polycarpus"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "The book lists the spider among primary consumers. But a spider eats insects, so it is really a secondary consumer."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "National parks and sanctuaries",
+   "goal": "State and famous animal (asked again and again)",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Park, state and special point",
+     "head": [
+      "Park / sanctuary",
+      "State",
+      "Famous for"
+     ],
+     "rows": [
+      [
+       "Gir",
+       "Gujarat",
+       "Asiatic lion (only shelter in the world)"
+      ],
+      [
+       "Kaziranga",
+       "Assam",
+       "One-horned rhino (two thirds of the world)"
+      ],
+      [
+       "Ranthambore",
+       "Rajasthan",
+       "Striped tiger"
+      ],
+      [
+       "Bharatpur",
+       "Rajasthan",
+       "Aquatic birds"
+      ],
+      [
+       "Great Himalayan Park",
+       "Himachal Pradesh",
+       "White leopard"
+      ],
+      [
+       "Dudhwa",
+       "Uttar Pradesh",
+       "Rehabilitation of rhinos"
+      ],
+      [
+       "Dachigam",
+       "Jammu and Kashmir",
+       "—"
+      ],
+      [
+       "Sundarbans",
+       "West Bengal",
+       "—"
+      ],
+      [
+       "Dajipur, Melghat",
+       "Maharashtra",
+       "—"
+      ],
+      [
+       "Periyar",
+       "Kerala",
+       "—"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "India has about **520** sanctuaries and national parks."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Aquatic ecosystems",
+   "goal": "Fresh water, sea, creek",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 90\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"10\" y=\"20\" width=\"291\" height=\"34\" fill=\"#5dade2\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><rect x=\"301\" y=\"20\" width=\"119\" height=\"34\" fill=\"#dc9a5b\" stroke=\"#af601a\" stroke-width=\"2\"/><text x=\"155\" y=\"42\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Water 71 %</text><text x=\"360\" y=\"42\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Land 29 %</text><text x=\"215\" y=\"78\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">So aquatic ecosystems are the most widespread</text></svg>",
+       "say": "Seventy-one percent of the Earth is covered by water. Twenty-nine percent is land."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Aquatic ecosystems",
+     "items": [
+      "**Fresh water:** river, pond, lake. Energy moves along with the current. There are many decomposers at the bottom.",
+      "**Sea:** small fishes and prawns that eat algae live in **shallow** water. There are fewer animals in the middle of the sea.",
+      "The sea has plenty of nutrients. Dead bodies collect at the **bottom**, so decomposers are more there.",
+      "**Creek:** the part where a river meets the sea. Fresh and salt water mix. **Mangroves** grow here."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Factors in fresh water",
+     "head": [
+      "Group",
+      "Examples"
+     ],
+     "rows": [
+      [
+       "Producers",
+       "Ulothrix, Hydrilla, Azolla, Nitella, Typha, Pistia, Eichhornia"
+      ],
+      [
+       "Primary consumers",
+       "Aquatic insects, snails, annelids"
+      ],
+      [
+       "Secondary consumers",
+       "Small fishes, frogs"
+      ],
+      [
+       "Tertiary consumers",
+       "Large fishes, crocodiles, herons"
+      ],
+      [
+       "Decomposers",
+       "Bacteria, fungi"
+      ]
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Loss of ecosystems: human causes",
+   "goal": "Seven causes and their effects",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Cause and effect",
+     "head": [
+      "Cause",
+      "Effect"
+     ],
+     "rows": [
+      [
+       "Growth of population",
+       "Resources are overused, waste increases"
+      ],
+      [
+       "Urbanization",
+       "Farms, wetlands, forests and grasslands are destroyed"
+      ],
+      [
+       "Industrialization",
+       "Trees are cut for raw materials"
+      ],
+      [
+       "Traffic",
+       "Roads and railways through forests and wetlands"
+      ],
+      [
+       "Tourism",
+       "Building of facilities puts stress"
+      ],
+      [
+       "Large dams",
+       "Land goes under water, flow below is less"
+      ],
+      [
+       "Wars",
+       "Bombs and mines destroy ecosystems"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "**Mining and cutting of trees** change the use of land. The links between living and non-living factors are disturbed.",
+      "In an ecosystem man is a **consumer**.",
+      "Earthquakes, volcanoes, floods and droughts are **natural** causes.",
+      "Natural ecosystems keep the **balance** of the biosphere. So they must be protected.",
+      "**If honey-bees are destroyed**, pollination will become less. Then we will get fewer fruits, seeds and food."
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Living organism → Place in the ecosystem",
+   "goal": "17 rows, from the book",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Living organism → Place in the ecosystem",
+     "head": [
+      "Living organism",
+      "Place in the ecosystem",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Cynodon (grass)",
+       "Producer",
+       "It makes its own food by photosynthesis"
+      ],
+      [
+       "Teak",
+       "Producer",
+       "A green plant of the forest"
+      ],
+      [
+       "Hydrilla",
+       "Producer",
+       "An aquatic plant — producer in an aquatic ecosystem"
+      ],
+      [
+       "Azolla",
+       "Producer",
+       "An aquatic plant"
+      ],
+      [
+       "Rabbit",
+       "Primary consumer",
+       "It eats grass"
+      ],
+      [
+       "Deer",
+       "Primary consumer",
+       "It eats plants"
+      ],
+      [
+       "Grasshopper",
+       "Primary consumer",
+       "It eats leaves"
+      ],
+      [
+       "Snail",
+       "Primary consumer",
+       "It eats aquatic plants"
+      ],
+      [
+       "Frog",
+       "Secondary consumer",
+       "It eats insects"
+      ],
+      [
+       "Lizard",
+       "Secondary consumer",
+       "It eats insects (primary consumers)"
+      ],
+      [
+       "Snake",
+       "Secondary consumer",
+       "It eats animals like rats and frogs"
+      ],
+      [
+       "Lion",
+       "Tertiary consumer",
+       "The consumer at the top of a food chain"
+      ],
+      [
+       "Tiger",
+       "Tertiary consumer",
+       "The consumer at the top of a food chain"
+      ],
+      [
+       "Crocodile",
+       "Tertiary consumer",
+       "A large consumer in an aquatic ecosystem"
+      ],
+      [
+       "Aspergillus (fungus)",
+       "Decomposer",
+       "It decomposes dead bodies"
+      ],
+      [
+       "Fusarium (fungus)",
+       "Decomposer",
+       "It decomposes dead bodies"
+      ],
+      [
+       "Bacteria",
+       "Decomposer",
+       "They change organic substances into inorganic nutrients"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "Makes its own food = producer (green plants). Eats plants = primary consumer. Eats a primary consumer = secondary. At the top = tertiary. Breaks down dead bodies = decomposer (bacteria, fungi)."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Makes its own food = producer (green plants). Eats plants = primary consumer. Eats a primary"
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "National park / sanctuary → State",
+   "goal": "8 rows, from the book",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "National park / sanctuary → State",
+     "head": [
+      "National park / sanctuary",
+      "State",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Gir",
+       "Gujarat",
+       "The only shelter of the Asiatic lion in the world"
+      ],
+      [
+       "Dachigam",
+       "Jammu and Kashmir",
+       "A park in the Himalayas"
+      ],
+      [
+       "Ranthambore",
+       "Rajasthan",
+       "Famous for striped tigers"
+      ],
+      [
+       "Dajipur",
+       "Maharashtra",
+       "Known for the gaur (Indian bison)"
+      ],
+      [
+       "Kaziranga",
+       "Assam",
+       "Two thirds of the world's Indian one-horned rhinos"
+      ],
+      [
+       "Sundarbans",
+       "West Bengal",
+       "A forest of mangroves"
+      ],
+      [
+       "Melghat",
+       "Maharashtra",
+       "Tiger reserve in the Satpuda ranges"
+      ],
+      [
+       "Periyar",
+       "Kerala",
+       "A park in South India"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "Learn the parks like a map. West: Gir (Gujarat), Ranthambore (Rajasthan). North: Dachigam (Jammu and Kashmir). East: Kaziranga (Assam), Sundarbans (West Bengal). South: Periyar (Kerala). Our own: Dajipur, Melghat (Maharashtra)."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Learn the parks like a map. West: Gir (Gujarat), Ranthambore (Rajasthan). North: Dachigam (Jammu and Kashmir)."
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Park / sanctuary → Famous for",
+   "goal": "6 rows, from the book",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Park / sanctuary → Famous for",
+     "head": [
+      "Park / sanctuary",
+      "Famous for",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Gir (Gujarat)",
+       "Asiatic lion",
+       "Its only shelter in the world"
+      ],
+      [
+       "Kaziranga (Assam)",
+       "Indian one-horned rhino",
+       "Two thirds of the world's rhinos are here"
+      ],
+      [
+       "Bharatpur",
+       "Aquatic birds",
+       "A world-famous bird sanctuary"
+      ],
+      [
+       "Ranthambore",
+       "Striped tiger",
+       "A sanctuary of tigers"
+      ],
+      [
+       "The Great Himalayan National Park",
+       "Rare white (snow) leopard",
+       "The largest one that conserves it"
+      ],
+      [
+       "Dudhwa",
+       "Rehabilitation of one-horned rhinos (1984)",
+       "The rhinos wiped out by hunting were brought back"
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Gir (Gujarat): Asiatic lion."
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Ecosystem → Type / example",
+   "goal": "6 rows, from the book",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Ecosystem → Type / example",
+     "head": [
+      "Ecosystem",
+      "Type / example",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Grassland ecosystem",
+       "Rainfall not enough for big trees, dwarf plants",
+       "Long summer and limited rain"
+      ],
+      [
+       "Forest ecosystem",
+       "A variety of trees and animals together, natural",
+       "Dipterocarpus, teak, pine, sandalwood — producers"
+      ],
+      [
+       "Fresh water ecosystem",
+       "River, pond, lake",
+       "Energy moves along with the water currents"
+      ],
+      [
+       "Marine (salt water) ecosystem",
+       "Small fishes and prawns feeding on algae in shallow water",
+       "Few aquatic animals in mid-sea, more decomposers at the bottom"
+      ],
+      [
+       "Desert ecosystem",
+       "Cactus",
+       "A plant that survives on little water"
+      ],
+      [
+       "Creek ecosystem",
+       "Mangroves",
+       "Where river water and sea water mix"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "A large ecosystem is called a biome. The Earth has two main biomes: land and aquatic. Aquatic has three types: fresh water (river, pond), salt water (sea) and creek."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "A large ecosystem is called a biome. The Earth has two main biomes: land and aquatic."
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Correct and wrong statements",
+   "goal": "One changed word makes a statement wrong",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Statements",
+     "head": [
+      "Correct ✓",
+      "Wrong ✗ (the trap)"
+     ],
+     "rows": [
+      [
+       "Biotic factors, abiotic factors and their interactions form an ecosystem.",
+       "Only living factors form an ecosystem."
+      ],
+      [
+       "Decomposers change organic substances back into inorganic nutrients.",
+       "Decomposers make organic food from inorganic substances."
+      ],
+      [
+       "Air, water, minerals and soil are physical factors of an ecosystem.",
+       "Air, water, minerals and soil are organic factors of an ecosystem."
+      ],
+      [
+       "The position of an organism in an ecosystem and the role it plays is called its 'niche'.",
+       "The position of an organism in an ecosystem and the role it plays is called its 'biome'."
+      ],
+      [
+       "A. G. Tansley brought the word 'ecosystem' into use in 1935.",
+       "A. G. Tansley brought the word 'ecosystem' into use in 1835."
+      ],
+      [
+       "About 71% of the Earth is covered by water.",
+       "About 29% of the Earth is covered by water."
+      ],
+      [
+       "In an ecosystem, man is a consumer.",
+       "In an ecosystem, man is a producer."
+      ],
+      [
+       "India has about 520 sanctuaries and national parks.",
+       "India has only 52 sanctuaries and national parks."
+      ],
+      [
+       "Large dams put forests or grasslands under water, and aquatic ecosystems are formed.",
+       "Large dams have no effect on ecosystems."
+      ],
+      [
+       "The number of decomposers is high at the bottom of the sea.",
+       "There are no decomposers at the bottom of the sea."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "In every statement look closely at who, what and when."
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "Correct order",
+   "goal": "What comes first, what comes next",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Order",
+     "items": [
+      "**Flow of energy and matter:** Sunlight and abiotic factors → Producers (green plants) make food → Consumers get food from plants → Decomposers break down dead bodies → Freed substances return to the soil",
+      "**Food chain of a grassland:** Grass → Rabbit → Snake → Kite",
+      "**Food chain of an aquatic ecosystem:** Hydrilla → Aquatic insect → Small fish → Crocodile"
+     ]
+    }
+   ],
+   "say": [
+    "Flow of energy and matter: Sunlight and abiotic factors, Producers (green plants) make food, Consumers get"
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "Assertion and reason",
+   "goal": "Is the reason right, and is it the real reason?",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Examples",
+     "head": [
+      "Assertion (A)",
+      "Reason (R)",
+      "Verdict"
+     ],
+     "rows": [
+      [
+       "Plants in an ecosystem are called producers.",
+       "Plants make their own food by photosynthesis.",
+       "Both correct, R explains A. The food of all others starts from them"
+      ],
+      [
+       "Large dams destroy ecosystems.",
+       "A dam puts much land under water and lessens the flow of the river below it.",
+       "Both correct, R explains A. Ecosystems on land and in running water both change"
+      ],
+      [
+       "Rhinos were rehabilitated in the Dudhwa forest.",
+       "The rhinos there had become extinct due to unrelenting hunting.",
+       "Both correct, R explains A. They were brought back on 1 April 1984"
+      ],
+      [
+       "Decomposers can be called the cleaners of an ecosystem.",
+       "Decomposers make their own food by photosynthesis.",
+       "A correct, R wrong. Decomposers live on dead bodies; producers do photosynthesis"
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "First see whether the assertion is right, then the reason, and last whether that reason explains it."
+   ],
+   "n": 20
+  },
+  {
+   "t": "step",
+   "title": "Types of questions and how to solve them",
+   "goal": "Know the type, then use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Type",
+      "How to know it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Park and state",
+       "Gir, Kaziranga, Periyar",
+       "Learn the table"
+      ],
+      [
+       "Park and animal",
+       "Lion, rhino, tiger, birds",
+       "Gir-lion, Kaziranga-rhino, Ranthambore-tiger, Bharatpur-birds"
+      ],
+      [
+       "Place of an organism",
+       "Producer or which consumer?",
+       "See what it eats"
+      ],
+      [
+       "Type of factor",
+       "Air, proteins, iron",
+       "Put it in physical, organic or inorganic"
+      ],
+      [
+       "Scientist and year",
+       "The word ecosystem",
+       "1930 Clapham, 1935 Tansley"
+      ],
+      [
+       "Pairs",
+       "Cactus, mangroves, pine",
+       "Desert, creek, forest"
+      ]
+     ]
+    }
+   ],
+   "n": 21
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "Follow every step",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "A kite eats a snake, the snake eats a frog, the frog eats a grasshopper. The grasshopper eats grass. Which consumer is the kite?",
+       "Grass → grasshopper (primary) → frog (secondary) → snake (tertiary) → kite. In this chain the kite is the **top consumer**."
+      ],
+      [
+       "Odd one out: proteins, carbohydrates, iron, lipids.",
+       "The other three are organic. Iron is inorganic → **iron**."
+      ],
+      [
+       "Which factors are air, water, soil and minerals?",
+       "Among the abiotic factors they are **physical factors**."
+      ],
+      [
+       "Match: cactus, aquatic plants, mangroves, pine.",
+       "Cactus = desert, aquatic plants = aquatic, mangroves = creek, **pine = forest**."
+      ],
+      [
+       "What if all decomposers in an ecosystem are destroyed?",
+       "Dead bodies will pile up. Nutrients will not come back to the soil → **the growth of producers will stop**."
+      ],
+      [
+       "Into which ecosystem does a dam change a forest?",
+       "The land goes under water → **aquatic ecosystem**."
+      ],
+      [
+       "Take the area of the Earth as 100 parts. By how many parts is water more than land?",
+       "71 − 29 → **42 parts**."
+      ],
+      [
+       "Suppose there are 3000 one-horned rhinos in the world. By the fact in the book, how many are at Kaziranga?",
+       "Two thirds: 3000 × 2 ÷ 3 → **2000**."
+      ],
+      [
+       "If rabbits disappear, what will happen to grass and snakes?",
+       "Fewer grass eaters → **grass will increase**. Less food for snakes → **snakes will decrease**."
+      ]
+     ]
+    }
+   ],
+   "n": 22
+  },
+  {
+   "t": "step",
+   "title": "Try it yourself",
+   "goal": "Cover the answer and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "14 questions, answer in brackets",
+     "items": [
+      "Who brought the word ecosystem into use? [A. G. Tansley, 1935]",
+      "In which state is Gir? [Gujarat]",
+      "In which state is Periyar? [Kerala]",
+      "For what is Bharatpur famous? [Aquatic birds]",
+      "Which sanctuary is famous for striped tigers? [Ranthambore]",
+      "Where is the white leopard protected? [Great Himalayan National Park]",
+      "To which group does man belong? [Consumers]",
+      "What are the position and role of an organism called? [Niche]",
+      "Which ecosystem are river, pond and sea? [Aquatic]",
+      "How much of the Earth is water? [71 %]",
+      "When were rhinos brought back to Dudhwa? [1 April 1984]",
+      "What is Hydrilla? [Producer]",
+      "What is Fusarium? [Decomposer]",
+      "In which ecosystem are mangroves found? [Creek]"
+     ]
+    }
+   ],
+   "n": 23
+  },
+  {
+   "t": "step",
+   "title": "Revision: the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is ready",
+     "items": [
+      "Ecosystem = biotic + abiotic + interactions.",
+      "Producer → consumer → decomposer → soil again.",
+      "1930 Clapham, 1935 Tansley.",
+      "Land biome and aquatic biome are the two biomes.",
+      "Gir-Gujarat-lion, Kaziranga-Assam-rhino, Ranthambore-Rajasthan-tiger.",
+      "Dajipur and Melghat are in Maharashtra. Periyar is in Kerala.",
+      "71 % water, 29 % land, 520 sanctuaries.",
+      "Loss: population, cities, industry, traffic, tourism, dams, wars."
+     ]
+    }
+   ],
+   "n": 24
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Find the consumer",
+       "Eats grass = primary. Eats that one = secondary. Eats that one too = tertiary."
+      ],
+      [
+       "G-G",
+       "**G**ir = **G**ujarat."
+      ],
+      [
+       "Organic or inorganic",
+       "Food nutrient = organic. Element = inorganic."
+      ],
+      [
+       "Two of Maharashtra",
+       "Dajipur and Melghat."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 25
+  },
+  {
+   "t": "trap",
+   "title": "Common mistakes",
+   "items": [
+    "Clapham first suggested the word ecosystem. Tansley brought it into use.",
+    "Sunlight is an abiotic (physical) factor, not a producer.",
+    "Dachigam is in Jammu and Kashmir, Dajipur is in Maharashtra. The names sound alike.",
+    "A snake is not always a secondary consumer. Its place depends on what it eats.",
+    "The vulture and the kite eat flesh, so they are tertiary consumers. Fungi (Aspergillus, Fusarium) are decomposers, not consumers.",
+    "Kaziranga is for rhinos, Gir for lions, Ranthambore for tigers. Do not interchange the animal and the park.",
+    "71% of the Earth is water and 29% is land — do not write the percentages the other way.",
+    "In an ecosystem man is a consumer, not a producer."
+   ]
+  }
+ ]
+}

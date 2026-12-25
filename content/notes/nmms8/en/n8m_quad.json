@@ -1,0 +1,1089 @@
+{
+ "id": "n8m_quad",
+ "lesson": "चौकोन रचना व चौकोनाचे प्रकार",
+ "full": 1,
+ "title": "Quadrilateral: Constructions and Types",
+ "sub": "Four methods of construction; rectangle, square, rhombus, parallelogram, trapezium, kite: properties of sides, angles and diagonals",
+ "read_min": 50,
+ "paper_q": "About 1.2 questions",
+ "src": "Balbharati Std 7-8 (own words); past NMMS papers 2020-2026",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Properties of quadrilaterals",
+     "form": "Solve the example",
+     "keys": [
+      "m7quad"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Kind of quadrilateral from the ratio of its angles",
+     "form": "Solve the example",
+     "keys": [
+      "g2_quadRatio"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Angles of a polygon",
+     "form": "Solve the example",
+     "keys": [
+      "g2_polyAng"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Angles of a regular polygon",
+     "form": "Solve the example",
+     "keys": [
+      "m7polygon"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Diagonals of a rectangle / rhombus: angles",
+     "form": "Solve the example",
+     "keys": [
+      "ga_rectDiag"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Who proposed it / which term",
+     "form": "Solve the example",
+     "keys": [
+      "tc_m2_quad_who"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Concept and meaning",
+     "form": "Solve the example",
+     "keys": [
+      "tc_m2_quad_what"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Correct statements (∑)",
+     "form": "Solve the example",
+     "keys": [
+      "tc_m2_quad_stmt"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Correct statements among a, b, c, d (∑)",
+     "form": "Solve the example",
+     "keys": [
+      "tc_m2_quad_tf"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Rhombus: side, perimeter, area from diagonals (figure)",
+     "form": "Solve the example",
+     "keys": [
+      "n8m_rhomb"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Angles of a parallelogram (find x)",
+     "form": "Solve the example",
+     "keys": [
+      "n8m_quadAng"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Name the quadrilateral from its diagonals",
+     "form": "Solve the example",
+     "keys": [
+      "n8m_quadType"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "How the paper asks it",
+   "goal": "6 past questions, 2021-22, 2022-23, 2023-24, 2024-25, 2025-26",
+   "min": 2,
+   "blocks": [],
+   "say": [
+    "Past NMMS papers have asked 6 questions on this lesson. All of them are given at the end with solutions."
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Quadrilateral: Constructions and Types",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "10 elements of a quadrilateral, 5 for construction"
+      },
+      {
+       "h": "Four methods of construction"
+      },
+      {
+       "h": "Rectangle and square"
+      },
+      {
+       "h": "Rhombus"
+      },
+      {
+       "h": "Parallelogram"
+      },
+      {
+       "h": "Trapezium and kite"
+      },
+      {
+       "h": "Comparing all the quadrilaterals"
+      },
+      {
+       "h": "Sum of angles and polygons"
+      }
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Definitions",
+     "items": [
+      "**Quadrilateral:** a closed figure with four sides. The sum of its angles is 360°.",
+      "**Rectangle:** a quadrilateral with all four angles right angles.",
+      "**Square:** a quadrilateral with all sides congruent and all angles right angles.",
+      "**Rhombus:** a quadrilateral with all sides congruent.",
+      "**Parallelogram:** a quadrilateral with both pairs of opposite sides parallel.",
+      "**Trapezium:** a quadrilateral with only **one** pair of opposite sides parallel.",
+      "**Kite:** a quadrilateral in which one diagonal is the perpendicular bisector of the other.",
+      "**Diagonal:** the segment joining opposite vertices. A quadrilateral has 2 diagonals.",
+      "**Opposite:** facing each other. **Adjacent:** next to each other."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Elements of a quadrilateral",
+   "goal": "4 sides + 4 angles + 2 diagonals = 10",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Elements of a quadrilateral",
+     "items": [
+      "A quadrilateral has **10 elements** in all: 4 sides, 4 angles and 2 diagonals.",
+      "For a construction we need **5 specific elements** of them. Any five will not do.",
+      "The five given elements must have at least **two adjacent sides**.",
+      "With one side and four angles it cannot be constructed. The sum is 360°, so the fourth angle gives no new information.",
+      "The base of this construction is the **construction of a triangle**. A diagonal makes two triangles."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Four methods of construction",
+   "goal": "See what is given, choose the method",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 140\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><path d=\"M23 15 L83 20 L96 80 L8 78z\" fill=\"none\" stroke=\"#bbb\" stroke-width=\"2\"/><line x1=\"23\" y1=\"15\" x2=\"83\" y2=\"20\" stroke=\"#c0392b\" stroke-width=\"3\"/><line x1=\"83\" y1=\"20\" x2=\"96\" y2=\"80\" stroke=\"#c0392b\" stroke-width=\"3\"/><line x1=\"96\" y1=\"80\" x2=\"8\" y2=\"78\" stroke=\"#c0392b\" stroke-width=\"3\"/><line x1=\"8\" y1=\"78\" x2=\"23\" y2=\"15\" stroke=\"#c0392b\" stroke-width=\"3\"/><line x1=\"23\" y1=\"15\" x2=\"96\" y2=\"80\" stroke=\"#c0392b\" stroke-width=\"3\"/><text x=\"53\" y=\"102\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">4 sides + 1 diag.</text><path d=\"M131 15 L191 20 L204 80 L116 78z\" fill=\"none\" stroke=\"#bbb\" stroke-width=\"2\"/><line x1=\"191\" y1=\"20\" x2=\"204\" y2=\"80\" stroke=\"#c0392b\" stroke-width=\"3\"/><line x1=\"204\" y1=\"80\" x2=\"116\" y2=\"78\" stroke=\"#c0392b\" stroke-width=\"3\"/><line x1=\"116\" y1=\"78\" x2=\"131\" y2=\"15\" stroke=\"#c0392b\" stroke-width=\"3\"/><line x1=\"131\" y1=\"15\" x2=\"204\" y2=\"80\" stroke=\"#c0392b\" stroke-width=\"3\"/><line x1=\"191\" y1=\"20\" x2=\"116\" y2=\"78\" stroke=\"#c0392b\" stroke-width=\"3\"/><text x=\"161\" y=\"102\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">3 sides + 2 diag.</text><path d=\"M239 15 L299 20 L312 80 L224 78z\" fill=\"none\" stroke=\"#bbb\" stroke-width=\"2\"/><line x1=\"224\" y1=\"78\" x2=\"239\" y2=\"15\" stroke=\"#c0392b\" stroke-width=\"3\"/><line x1=\"224\" y1=\"78\" x2=\"312\" y2=\"80\" stroke=\"#c0392b\" stroke-width=\"3\"/><path d=\"M252 16.1 A13 13 0 0 1 236 27.6\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><path d=\"M227 65.4 A13 13 0 0 1 237 78.3\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><path d=\"M299 79.7 A13 13 0 0 1 309.2 67.3\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"269\" y=\"102\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">2 sides + 3 angles</text><path d=\"M347 15 L407 20 L420 80 L332 78z\" fill=\"none\" stroke=\"#bbb\" stroke-width=\"2\"/><line x1=\"347\" y1=\"15\" x2=\"332\" y2=\"78\" stroke=\"#c0392b\" stroke-width=\"3\"/><line x1=\"332\" y1=\"78\" x2=\"420\" y2=\"80\" stroke=\"#c0392b\" stroke-width=\"3\"/><line x1=\"420\" y1=\"80\" x2=\"407\" y2=\"20\" stroke=\"#c0392b\" stroke-width=\"3\"/><path d=\"M335 65.4 A13 13 0 0 1 345 78.3\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><path d=\"M407 79.7 A13 13 0 0 1 417.2 67.3\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"377\" y=\"102\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">3 sides + 2 angles</text><text x=\"215\" y=\"128\" text-anchor=\"middle\" fill=\"#555\" font-size=\"12\">red = given lengths, blue = given angles</text></svg>",
+       "say": "First, four sides and a diagonal. Second, three sides and two diagonals. Third, two adjacent sides and three angles. Fourth, three sides and the two angles included by them."
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Method and order",
+     "head": [
+      "Given",
+      "What to do"
+     ],
+     "rows": [
+      [
+       "4 sides and 1 diagonal",
+       "Draw the diagonal. On both its sides draw a triangle from three sides (SSS)."
+      ],
+      [
+       "3 sides and 2 diagonals",
+       "Draw two triangles with a common side. Join the last side."
+      ],
+      [
+       "2 adjacent sides and 3 angles",
+       "Draw the two sides and the angle between them. The arms of the other two angles meet at the fourth point."
+      ],
+      [
+       "3 sides and 2 included angles",
+       "Draw the middle side. Make the angles at both its ends. Mark the sides on the arms."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "Before every construction draw a **rough figure** and write the measures.",
+      "For a rectangle **2 adjacent sides** are enough. For a square **1 side** is enough.",
+      "For a rhombus 1 side and 1 angle are enough.",
+      "For a parallelogram 2 adjacent sides and 1 angle are enough."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Six types at a glance",
+   "goal": "Learn to read the marks",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 245\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><path d=\"M15 20 L125 20 L125 85 L15 85z\" fill=\"#eaf2f8\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"15\" y1=\"20\" x2=\"125\" y2=\"85\" stroke=\"#888\" stroke-width=\"1.2\"/><line x1=\"125\" y1=\"20\" x2=\"15\" y2=\"85\" stroke=\"#888\" stroke-width=\"1.2\"/><path d=\"M23 20 l0 8 L15 28\" fill=\"none\" stroke=\"#1e7d32\" stroke-width=\"1.5\"/><path d=\"M117 20 l0 8 L125 28\" fill=\"none\" stroke=\"#1e7d32\" stroke-width=\"1.5\"/><path d=\"M125 77 l-8 0 L117 85\" fill=\"none\" stroke=\"#1e7d32\" stroke-width=\"1.5\"/><path d=\"M23 85 l0 -8 L15 77\" fill=\"none\" stroke=\"#1e7d32\" stroke-width=\"1.5\"/><line x1=\"70\" y1=\"26\" x2=\"70\" y2=\"14\" stroke=\"#1e6bd6\" stroke-width=\"1.8\"/><line x1=\"70\" y1=\"79\" x2=\"70\" y2=\"91\" stroke=\"#1e6bd6\" stroke-width=\"1.8\"/><line x1=\"119\" y1=\"50\" x2=\"131\" y2=\"50\" stroke=\"#1e6bd6\" stroke-width=\"1.8\"/><line x1=\"119\" y1=\"55\" x2=\"131\" y2=\"55\" stroke=\"#1e6bd6\" stroke-width=\"1.8\"/><line x1=\"21\" y1=\"55\" x2=\"9\" y2=\"55\" stroke=\"#1e6bd6\" stroke-width=\"1.8\"/><line x1=\"21\" y1=\"50\" x2=\"9\" y2=\"50\" stroke=\"#1e6bd6\" stroke-width=\"1.8\"/><text x=\"70\" y=\"108\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Rectangle</text><path d=\"M177 10 L253 10 L253 86 L177 86z\" fill=\"#eafaf1\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"177\" y1=\"10\" x2=\"253\" y2=\"86\" stroke=\"#888\" stroke-width=\"1.2\"/><line x1=\"253\" y1=\"10\" x2=\"177\" y2=\"86\" stroke=\"#888\" stroke-width=\"1.2\"/><path d=\"M185 10 l0 8 L177 18\" fill=\"none\" stroke=\"#1e7d32\" stroke-width=\"1.5\"/><path d=\"M245 10 l0 8 L253 18\" fill=\"none\" stroke=\"#1e7d32\" stroke-width=\"1.5\"/><path d=\"M253 78 l-8 0 L245 86\" fill=\"none\" stroke=\"#1e7d32\" stroke-width=\"1.5\"/><path d=\"M185 86 l0 -8 L177 78\" fill=\"none\" stroke=\"#1e7d32\" stroke-width=\"1.5\"/><line x1=\"215\" y1=\"16\" x2=\"215\" y2=\"4\" stroke=\"#1e6bd6\" stroke-width=\"1.8\"/><line x1=\"247\" y1=\"48\" x2=\"259\" y2=\"48\" stroke=\"#1e6bd6\" stroke-width=\"1.8\"/><line x1=\"215\" y1=\"80\" x2=\"215\" y2=\"92\" stroke=\"#1e6bd6\" stroke-width=\"1.8\"/><line x1=\"183\" y1=\"48\" x2=\"171\" y2=\"48\" stroke=\"#1e6bd6\" stroke-width=\"1.8\"/><path d=\"M210.1 43.1 l4.9 -4.9 L219.9 43.1\" fill=\"none\" stroke=\"#1e7d32\" stroke-width=\"1.5\"/><text x=\"215\" y=\"108\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Square</text><path d=\"M360 8 L410 49 L360 90 L310 49z\" fill=\"#fef5e7\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"360\" y1=\"8\" x2=\"360\" y2=\"90\" stroke=\"#888\" stroke-width=\"1.2\"/><line x1=\"410\" y1=\"49\" x2=\"310\" y2=\"49\" stroke=\"#888\" stroke-width=\"1.2\"/><line x1=\"381.2\" y1=\"33.1\" x2=\"388.8\" y2=\"23.9\" stroke=\"#1e6bd6\" stroke-width=\"1.8\"/><line x1=\"381.2\" y1=\"64.9\" x2=\"388.8\" y2=\"74.1\" stroke=\"#1e6bd6\" stroke-width=\"1.8\"/><line x1=\"338.8\" y1=\"64.9\" x2=\"331.2\" y2=\"74.1\" stroke=\"#1e6bd6\" stroke-width=\"1.8\"/><line x1=\"338.8\" y1=\"33.1\" x2=\"331.2\" y2=\"23.9\" stroke=\"#1e6bd6\" stroke-width=\"1.8\"/><path d=\"M360 42 l7 0 L367 49\" fill=\"none\" stroke=\"#1e7d32\" stroke-width=\"1.5\"/><text x=\"360\" y=\"108\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Rhombus</text>\n<path d=\"M40 142 L130 142 L105 207 L15 207z\" fill=\"#f4ecf7\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"40\" y1=\"142\" x2=\"105\" y2=\"207\" stroke=\"#888\" stroke-width=\"1.2\"/><line x1=\"130\" y1=\"142\" x2=\"15\" y2=\"207\" stroke=\"#888\" stroke-width=\"1.2\"/><line x1=\"85\" y1=\"148\" x2=\"85\" y2=\"136\" stroke=\"#1e6bd6\" stroke-width=\"1.8\"/><line x1=\"60\" y1=\"201\" x2=\"60\" y2=\"213\" stroke=\"#1e6bd6\" stroke-width=\"1.8\"/><line x1=\"112.8\" y1=\"170\" x2=\"124\" y2=\"174.3\" stroke=\"#1e6bd6\" stroke-width=\"1.8\"/><line x1=\"111\" y1=\"174.7\" x2=\"122.2\" y2=\"179\" stroke=\"#1e6bd6\" stroke-width=\"1.8\"/><line x1=\"32.2\" y1=\"179\" x2=\"21\" y2=\"174.7\" stroke=\"#1e6bd6\" stroke-width=\"1.8\"/><line x1=\"34\" y1=\"174.3\" x2=\"22.8\" y2=\"170\" stroke=\"#1e6bd6\" stroke-width=\"1.8\"/><text x=\"70\" y=\"230\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Parallelogram</text><path d=\"M190 142 L240 142 L272 207 L160 207z\" fill=\"#fdedec\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"190\" y1=\"142\" x2=\"272\" y2=\"207\" stroke=\"#888\" stroke-width=\"1.2\"/><line x1=\"240\" y1=\"142\" x2=\"160\" y2=\"207\" stroke=\"#888\" stroke-width=\"1.2\"/><line x1=\"190\" y1=\"142\" x2=\"215.0\" y2=\"142.0\" stroke=\"#c0392b\" stroke-width=\"2\"/><polygon points=\"222,142 213.9,145.9 213.9,138.1\" fill=\"#c0392b\"/><line x1=\"160\" y1=\"207\" x2=\"215.0\" y2=\"207.0\" stroke=\"#c0392b\" stroke-width=\"2\"/><polygon points=\"222,207 213.9,210.9 213.9,203.1\" fill=\"#c0392b\"/><text x=\"215\" y=\"230\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Trapezium</text><path d=\"M360 126 L397 156 L360 212 L323 156z\" fill=\"#e8f8f5\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"360\" y1=\"126\" x2=\"360\" y2=\"212\" stroke=\"#888\" stroke-width=\"1.2\"/><line x1=\"397\" y1=\"156\" x2=\"323\" y2=\"156\" stroke=\"#888\" stroke-width=\"1.2\"/><line x1=\"374.7\" y1=\"145.7\" x2=\"382.3\" y2=\"136.3\" stroke=\"#1e6bd6\" stroke-width=\"1.8\"/><line x1=\"345.3\" y1=\"145.7\" x2=\"337.7\" y2=\"136.3\" stroke=\"#1e6bd6\" stroke-width=\"1.8\"/><line x1=\"374.9\" y1=\"178.6\" x2=\"384.9\" y2=\"185.2\" stroke=\"#1e6bd6\" stroke-width=\"1.8\"/><line x1=\"372.1\" y1=\"182.8\" x2=\"382.1\" y2=\"189.4\" stroke=\"#1e6bd6\" stroke-width=\"1.8\"/><line x1=\"347.9\" y1=\"182.8\" x2=\"337.9\" y2=\"189.4\" stroke=\"#1e6bd6\" stroke-width=\"1.8\"/><line x1=\"345.1\" y1=\"178.6\" x2=\"335.1\" y2=\"185.2\" stroke=\"#1e6bd6\" stroke-width=\"1.8\"/><path d=\"M360 149 l7 0 L367 156\" fill=\"none\" stroke=\"#1e7d32\" stroke-width=\"1.5\"/><text x=\"360\" y=\"230\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Kite</text></svg>",
+       "say": "Rectangle, square, rhombus, parallelogram, trapezium and kite. The same marks mean equal sides. A small box means a right angle."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Six types at a glance",
+     "items": [
+      "The same blue marks = equal sides. A green box = 90°. Arrows = parallel sides.",
+      "The diagonals of a square, a rhombus and a kite are perpendicular to each other.",
+      "The diagonals of a rectangle and a square are equal in length."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Rectangle and square",
+   "goal": "Equal diagonals",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Rectangle and square",
+     "items": [
+      "**Rectangle:** opposite sides are congruent. The diagonals are congruent. The diagonals bisect each other.",
+      "**Square:** all of these, and the diagonals are **perpendicular** to each other. They bisect the opposite angles (45° + 45°).",
+      "A diagonal makes a right angled triangle. So use the theorem of Pythagoras.",
+      "Rectangle: diagonal² = length² + breadth². Square: diagonal = side × √2.",
+      "**Example:** rectangle ABCD, AB = 8 cm, BP = 8.5 cm (P = where the diagonals meet). BD = 17. BC² = 289 − 64 = 225. BC = 15 cm.",
+      "**Example:** the side of a square is 6 cm. Diagonal = √72 = 6√2 cm.",
+      "**Example:** a rectangle has diagonal 26 and one side 24. The other side = √(676 − 576) = 10 cm."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Rhombus",
+   "goal": "Diagonals bisect at right angles",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 175\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><path d=\"M140 15 L255 85 L140 155 L25 85z\" fill=\"#f4f9fd\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M140 15 L255 85 L140 85z\" fill=\"#d5f5e3\" stroke=\"#1e7d32\" stroke-width=\"2\"/><line x1=\"140\" y1=\"15\" x2=\"140\" y2=\"155\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"25\" y1=\"85\" x2=\"255\" y2=\"85\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M140 75 l10 0 L150 85\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"1.5\"/><text x=\"132\" y=\"55\" text-anchor=\"end\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"14\">8</text><text x=\"190\" y=\"102\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"14\">15</text><text x=\"212\" y=\"43\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"14\">17</text><text x=\"285\" y=\"40\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">diagonals 16, 30</text><text x=\"285\" y=\"63\" fill=\"#222\" font-size=\"13\">halves 8, 15</text><text x=\"285\" y=\"86\" fill=\"#222\" font-size=\"13\">8² + 15² = 289</text><text x=\"285\" y=\"109\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"13\">side = √289 = 17</text><text x=\"285\" y=\"132\" fill=\"#222\" font-size=\"13\">perimeter = 68</text></svg>",
+       "say": "The diagonals of a rhombus bisect each other at right angles. So the half diagonals give the side by the theorem of Pythagoras."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Rhombus",
+     "items": [
+      "Opposite angles are congruent. Adjacent angles are supplementary.",
+      "The diagonals **bisect** the opposite angles.",
+      "The diagonals **bisect each other at right angles**.",
+      "side² = (first diagonal ÷ 2)² + (second diagonal ÷ 2)².",
+      "Area = 1/2 × product of the diagonals. Perimeter = 4 × side.",
+      "**Example:** in rhombus BEST, ∠BTS = 110°. The opposite angle is 110°. The other two angles are 70° each.",
+      "The diagonal bisects 70°. So ∠TBS = 35°.",
+      "**Example:** diagonals 24 and 70. Halves 12 and 35. Side = √(144 + 1225) = √1369 = 37."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Parallelogram",
+   "goal": "Opposite equal, adjacent supplementary",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Parallelogram",
+     "items": [
+      "Opposite **sides** are congruent. Opposite **angles** are congruent.",
+      "Adjacent angles are supplementary (sum 180°), because they are interior angles.",
+      "The diagonals **bisect** each other. But they need not be equal or perpendicular.",
+      "**Adjacent angles given:** (5x − 7) + (4x + 25) = 180. 9x = 162, x = 18. The angles are 83° and 97°.",
+      "**Opposite angles given:** 3x − 2 = 50 − x. 4x = 52, x = 13. The angles are 37°, 143°, 37°, 143°.",
+      "**Diagonal given:** the diagonals of PQRS meet at T. If TS = 3.5 cm, the whole diagonal QS = 7 cm.",
+      "A diagonal makes alternate angles with the opposite sides. In PQRS, ∠SRP = 72° gives ∠RPQ = 72°."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Trapezium and kite",
+   "goal": "One parallel pair; one perpendicular bisector",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Trapezium and kite",
+     "items": [
+      "**Trapezium:** only one pair of opposite sides is parallel. The adjacent angles along each slanting side are supplementary.",
+      "So out of four pairs of adjacent angles, **two** pairs are supplementary.",
+      "**Kite:** two pairs of adjacent sides are congruent. Only **one** pair of opposite angles is congruent.",
+      "In a kite the longer diagonal bisects the shorter one at right angles. But the shorter does not bisect the longer.",
+      "**Type from the ratio of angles:** 7 : 9 : 3 : 5. Total 24 parts = 360°. One part is 15°.",
+      "The angles are 105°, 135°, 45°, 75°. 105 + 75 = 180, but 105 + 135 = 240. So only one pair is parallel → trapezium.",
+      "1 : 2 : 3 : 4 → 36°, 72°, 108°, 144°. 36 + 144 = 180 → trapezium."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Comparing all the quadrilaterals",
+   "goal": "Learn this table by heart",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Properties of the diagonals",
+     "head": [
+      "Quadrilateral",
+      "Equal",
+      "Bisect",
+      "Perpendicular"
+     ],
+     "rows": [
+      [
+       "Square",
+       "Yes",
+       "Yes",
+       "Yes"
+      ],
+      [
+       "Rectangle",
+       "Yes",
+       "Yes",
+       "No"
+      ],
+      [
+       "Rhombus",
+       "No",
+       "Yes",
+       "Yes"
+      ],
+      [
+       "Parallelogram",
+       "No",
+       "Yes",
+       "No"
+      ],
+      [
+       "Kite",
+       "No",
+       "Only one",
+       "Yes"
+      ],
+      [
+       "Trapezium",
+       "No",
+       "No",
+       "No"
+      ]
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Properties of the sides and angles",
+     "head": [
+      "Quadrilateral",
+      "Sides",
+      "Angles"
+     ],
+     "rows": [
+      [
+       "Square",
+       "All equal",
+       "All 90°"
+      ],
+      [
+       "Rectangle",
+       "Opposite equal",
+       "All 90°"
+      ],
+      [
+       "Rhombus",
+       "All equal",
+       "Opposite equal"
+      ],
+      [
+       "Parallelogram",
+       "Opposite equal",
+       "Opposite equal"
+      ],
+      [
+       "Kite",
+       "Two adjacent pairs equal",
+       "One opposite pair equal"
+      ],
+      [
+       "Trapezium",
+       "One pair parallel",
+       "Two adjacent pairs supplementary"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "\"No\" in the table means not **in general**. It can be so in a special case.",
+      "For example, if the non-parallel sides of a trapezium are equal, its diagonals are equal."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "The family of quadrilaterals",
+   "goal": "Which one is inside which",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 235\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"165\" y=\"6\" width=\"100\" height=\"28\" fill=\"#fdebd0\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"215\" y=\"25\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Quadrilateral</text><line x1=\"175\" y1=\"34\" x2=\"86.7\" y2=\"61.9\" stroke=\"#222\" stroke-width=\"2\"/><polygon points=\"80,64 86.5,57.8 88.9,65.3\" fill=\"#222\"/><line x1=\"215\" y1=\"34\" x2=\"215.0\" y2=\"57.0\" stroke=\"#222\" stroke-width=\"2\"/><polygon points=\"215,64 211.1,55.9 218.9,55.9\" fill=\"#222\"/><line x1=\"255\" y1=\"34\" x2=\"343.3\" y2=\"61.9\" stroke=\"#222\" stroke-width=\"2\"/><polygon points=\"350,64 341.1,65.3 343.5,57.8\" fill=\"#222\"/><rect x=\"25\" y=\"66\" width=\"100\" height=\"28\" fill=\"#fadbd8\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"75\" y=\"85\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Trapezium</text><rect x=\"165\" y=\"66\" width=\"100\" height=\"28\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"215\" y=\"85\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Parallelogram</text><rect x=\"305\" y=\"66\" width=\"100\" height=\"28\" fill=\"#d1f2eb\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"355\" y=\"85\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Kite</text><line x1=\"190\" y1=\"94\" x2=\"145.6\" y2=\"127.8\" stroke=\"#222\" stroke-width=\"2\"/><polygon points=\"140,132 144.1,124.0 148.8,130.2\" fill=\"#222\"/><line x1=\"240\" y1=\"94\" x2=\"284.4\" y2=\"127.8\" stroke=\"#222\" stroke-width=\"2\"/><polygon points=\"290,132 281.2,130.2 285.9,124.0\" fill=\"#222\"/><line x1=\"355\" y1=\"94\" x2=\"329.3\" y2=\"126.5\" stroke=\"#222\" stroke-width=\"2\"/><polygon points=\"325,132 326.9,123.2 333.1,128.1\" fill=\"#222\"/><rect x=\"80\" y=\"134\" width=\"100\" height=\"28\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"130\" y=\"153\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Rectangle</text><rect x=\"255\" y=\"134\" width=\"100\" height=\"28\" fill=\"#fdebd0\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"305\" y=\"153\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Rhombus</text><line x1=\"140\" y1=\"162\" x2=\"188.9\" y2=\"190.5\" stroke=\"#222\" stroke-width=\"2\"/><polygon points=\"195,194 186.0,193.3 190.0,186.5\" fill=\"#222\"/><line x1=\"295\" y1=\"162\" x2=\"244.1\" y2=\"190.6\" stroke=\"#222\" stroke-width=\"2\"/><polygon points=\"238,194 243.2,186.6 247.0,193.4\" fill=\"#222\"/><rect x=\"165\" y=\"196\" width=\"100\" height=\"28\" fill=\"#d5f5e3\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"215\" y=\"215\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Square</text>\n<text x=\"150\" y=\"118\" text-anchor=\"end\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"11\">all angles 90°</text><text x=\"350\" y=\"120\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"11\">all sides equal</text></svg>",
+       "say": "A rectangle and a rhombus are special types of a parallelogram. A square is both a rectangle and a rhombus."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "The family of quadrilaterals",
+     "items": [
+      "Every square is a rectangle. But every rectangle is not a square.",
+      "Every square is a rhombus. But every rhombus is not a square.",
+      "A rectangle, a rhombus and a square are all parallelograms.",
+      "Each diagonal of a rhombus is the perpendicular bisector of the other. So it also fits the definition of a kite.",
+      "But a trapezium is not a parallelogram, because it has only one pair of parallel sides."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Sum of angles and regular polygons",
+   "goal": "Asked under this lesson in the paper",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Sum of angles and regular polygons",
+     "items": [
+      "Sum of the interior angles of a polygon with n sides = (n − 2) × 180°.",
+      "Each interior angle of a regular polygon = (n − 2) × 180° ÷ n.",
+      "The sum of the exterior angles is always **360°**. Each exterior angle = 360° ÷ n.",
+      "Number of diagonals = n(n − 3) ÷ 2."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Regular polygons",
+     "head": [
+      "n",
+      "Sum",
+      "Each angle",
+      "Diagonals"
+     ],
+     "rows": [
+      [
+       "4",
+       "360°",
+       "90°",
+       "2"
+      ],
+      [
+       "5",
+       "540°",
+       "108°",
+       "5"
+      ],
+      [
+       "6",
+       "720°",
+       "120°",
+       "9"
+      ],
+      [
+       "8",
+       "1080°",
+       "135°",
+       "20"
+      ],
+      [
+       "10",
+       "1440°",
+       "144°",
+       "35"
+      ]
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Formulae",
+   "goal": "all formulae in one table",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulae",
+     "head": [
+      "What",
+      "Formula",
+      "Signs / unit"
+     ],
+     "rows": [
+      [
+       "Diagonal of a rectangle",
+       "√(length² + breadth²)",
+       "cm"
+      ],
+      [
+       "Diagonal of a square",
+       "side × √2",
+       "cm"
+      ],
+      [
+       "Rhombus: side",
+       "√[(d₁/2)² + (d₂/2)²]",
+       "d₁, d₂ = diagonals"
+      ],
+      [
+       "Rhombus: area",
+       "(d₁ × d₂)/2",
+       "sq cm"
+      ],
+      [
+       "Parallelogram: adjacent angles",
+       "Sum 180°",
+       "Opposite angles equal"
+      ],
+      [
+       "Angles of a quadrilateral",
+       "Sum 360°",
+       "Any quadrilateral"
+      ],
+      [
+       "Angles of a polygon",
+       "(n − 2) × 180°",
+       "n = sides"
+      ],
+      [
+       "Number of diagonals",
+       "n(n − 3)/2",
+       "n = sides"
+      ]
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Properties of quadrilaterals",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "Test each word of the property (equal, bisect, at right angles, \"only one\") separately and strike out options that fail."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "\"Most correct\" means it has all the given properties, and the property says nothing more."
+     ]
+    }
+   ],
+   "say": [
+    "The quadrilateral family: parallelogram → (right angles) rectangle, (all sides equal) rhombus → both together: square."
+   ],
+   "keys": [
+    "m7quad"
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Kind of quadrilateral from the ratio of its angles",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "The rule",
+     "items": [
+      "The angles of a quadrilateral add up to 360°"
+     ]
+    }
+   ],
+   "say": [
+    "The angles of a quadrilateral add up to 360°"
+   ],
+   "keys": [
+    "g2_quadRatio"
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Angles of a polygon",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "The rule",
+     "items": [
+      "Sum of interior angles = (n − 2) × 180°"
+     ]
+    }
+   ],
+   "say": [
+    "Sum of interior angles = (n − 2) × 180°"
+   ],
+   "keys": [
+    "g2_polyAng"
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Angles of a regular polygon",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "Exterior = 360 ÷ 12 = 30° → interior = 180 − 30 = 150°."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "In a regular polygon all angles are equal — sum ÷ n."
+     ]
+    }
+   ],
+   "say": [
+    "Walk once round a polygon and you turn a full 360° — so the exterior angles"
+   ],
+   "keys": [
+    "m7polygon"
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "Diagonals of a rectangle / rhombus: angles",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "The rule",
+     "items": [
+      "Equal diagonals that bisect → isosceles triangles"
+     ]
+    }
+   ],
+   "say": [
+    "Equal diagonals that bisect → isosceles triangles"
+   ],
+   "keys": [
+    "ga_rectDiag"
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "Rhombus: side, perimeter, area from diagonals (figure)",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "If the half diagonals are 3 and 4, the side is 5 (triplet 3-4-5). Remember 5-12-13, 8-15-17 and 7-24-25 too."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "Perimeter = 4 × side. From a given area, second diagonal = 2 × area ÷ first diagonal."
+     ]
+    }
+   ],
+   "say": [
+    "The diagonals of a rhombus are perpendicular bisectors of each other. So half diagonals and the"
+   ],
+   "keys": [
+    "n8m_rhomb"
+   ],
+   "n": 20
+  },
+  {
+   "t": "step",
+   "title": "Angles of a parallelogram (find x)",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "Adjacent angles = the two angles on one side (∠A and ∠B). Opposite angles = the ones facing each other (∠A and ∠C)."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "After finding x, find the angles and check that two adjacent angles add up to 180°."
+     ]
+    }
+   ],
+   "say": [
+    "Opposite angles of a parallelogram are equal and adjacent angles are supplementary (sum 180°). The sum"
+   ],
+   "keys": [
+    "n8m_quadAng"
+   ],
+   "n": 21
+  },
+  {
+   "t": "step",
+   "title": "Name the quadrilateral from its diagonals",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "Square = rectangle + rhombus. It has the properties of both."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "Tick each property in the question and choose the most exact type that fits all of them."
+     ]
+    }
+   ],
+   "say": [
+    "Diagonals bisect each other → parallelogram. Also congruent → rectangle. Also perpendicular → rhombus. Congruent +"
+   ],
+   "keys": [
+    "n8m_quadType"
+   ],
+   "n": 22
+  },
+  {
+   "t": "step",
+   "title": "Types of questions and how to solve them",
+   "goal": "Know the type, then use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Type",
+      "How to know it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "x in opposite angles",
+       "(4x − 20)° and (100 − x)°",
+       "Take them equal"
+      ],
+      [
+       "x in adjacent angles",
+       "Two angles next to each other",
+       "Sum 180°"
+      ],
+      [
+       "Rhombus: side or perimeter",
+       "Diagonals or area given",
+       "Half diagonals + Pythagoras"
+      ],
+      [
+       "Type from the diagonals",
+       "AC = BD, or perpendicular diagonals",
+       "Use the table of diagonals"
+      ],
+      [
+       "Can it be constructed?",
+       "Five elements given",
+       "See if there are two adjacent sides"
+      ],
+      [
+       "Type from a ratio",
+       "1 : 2 : 3 : 4",
+       "Find the angles, check the sums of adjacent ones"
+      ],
+      [
+       "True or false",
+       "Statements of properties",
+       "Look at the words \"all\" and \"every\""
+      ]
+     ]
+    }
+   ],
+   "n": 23
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "Follow every step",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "The opposite angles of a parallelogram are (4x − 20)° and (100 − x)°. x = ?",
+       "4x − 20 = 100 − x. 5x = 120 → **x = 24**. The angle is 76°."
+      ],
+      [
+       "One diagonal of a rhombus is 30 cm and its area is 240 sq cm. What is its perimeter?",
+       "Other diagonal = 480 ÷ 30 = 16. Halves 15 and 8. Side 17. 4 × 17 → **68 cm**."
+      ],
+      [
+       "The area of a rhombus is 180 sq cm and one diagonal is 24 cm. What is the other diagonal?",
+       "2 × 180 ÷ 24 = 360 ÷ 24 → **15 cm**."
+      ],
+      [
+       "In parallelogram ABCD, AC = 3√2 and BD² = 18. What type of quadrilateral is it?",
+       "BD = √18 = 3√2. The diagonals are equal → **rectangle**."
+      ],
+      [
+       "The diagonals of a rhombus are 16 and 12 cm. Find its side and perimeter.",
+       "Halves 8 and 6. Side √100 = 10 → **10 cm, 40 cm**."
+      ],
+      [
+       "One angle of a rhombus is 50°. Find the other angles.",
+       "Opposite angle 50°. Adjacent 180 − 50 = 130 → **130°, 50°, 130°**."
+      ],
+      [
+       "The diagonal of a square is 10 cm. What is its area?",
+       "A square is also a rhombus. (10 × 10)/2 → **50 sq cm**."
+      ],
+      [
+       "The angles of a quadrilateral are in the ratio 2 : 3 : 5 : 8. What is the greatest angle?",
+       "18 parts = 360°. 1 part 20°. 8 × 20 → **160°**."
+      ],
+      [
+       "The diagonals of rectangle ABCD meet at O. ∠AOB = 60° and AB = 5 cm. What is the diagonal?",
+       "OA = OB and the angle is 60°, so the triangle is equilateral. OA = 5. Diagonal → **10 cm**."
+      ],
+      [
+       "The exterior angle of a regular polygon is 45°. How many sides does it have?",
+       "360 ÷ 45 → **8**."
+      ],
+      [
+       "The interior angle of a regular polygon is 150°. How many sides does it have?",
+       "Exterior angle 30°. 360 ÷ 30 → **12**."
+      ],
+      [
+       "The diagonal of a rectangle is 13 cm and one side is 5 cm. What is its area?",
+       "Other side √(169 − 25) = 12. 12 × 5 → **60 sq cm**."
+      ]
+     ]
+    }
+   ],
+   "n": 24
+  },
+  {
+   "t": "step",
+   "title": "Try it yourself",
+   "goal": "Cover the answer and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "15 questions, answer in brackets",
+     "items": [
+      "How many elements does a quadrilateral have in all? [10]",
+      "How many elements are needed for a construction? [5]",
+      "Which quadrilateral has diagonals both equal and perpendicular? [square]",
+      "Are the diagonals of a rectangle perpendicular? [no]",
+      "One angle of a parallelogram is 65°. The adjacent angle? [115°]",
+      "The side of a square is 8 cm. Its diagonal? [8√2 cm]",
+      "The diagonals of a rhombus are 10 and 24. Its side? [13]",
+      "Which quadrilateral has only one pair of parallel sides? [trapezium]",
+      "How many pairs of opposite angles are congruent in a kite? [1]",
+      "The diagonals of parallelogram WXYZ meet at O. If OX = 2.5, then XZ = ? [5]",
+      "Each angle of a regular pentagon? [108°]",
+      "How many diagonals does a hexagon have? [9]",
+      "The angles are in the ratio 1 : 1 : 1 : 1. Each angle? [90°]",
+      "The diagonal of a rectangle is 25 and one side is 7. The other side? [24]",
+      "The perimeter of a rhombus is 52. Its side? [13]"
+     ]
+    }
+   ],
+   "n": 25
+  },
+  {
+   "t": "step",
+   "title": "Revision: the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is ready",
+     "items": [
+      "10 elements, 5 specific ones for a construction.",
+      "Diagonals bisect each other: square, rectangle, rhombus, parallelogram.",
+      "Equal diagonals: rectangle, square. Perpendicular diagonals: square, rhombus, kite.",
+      "Opposite angles equal, adjacent angles supplementary: the parallelogram family.",
+      "Rhombus: right angled triangle of the half diagonals and the side.",
+      "Trapezium: only one parallel pair. Kite: one diagonal is the perpendicular bisector of the other.",
+      "Square = rectangle + rhombus.",
+      "Polygon: (n − 2) × 180°. Exterior angle 360° ÷ n."
+     ]
+    }
+   ],
+   "n": 26
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Pythagorean triplets",
+       "Learn 3-4-5, 5-12-13, 8-15-17, 7-24-25, 12-35-37. Questions on diagonals are solved at once."
+      ],
+      [
+       "The other diagonal",
+       "2 × area ÷ first diagonal."
+      ],
+      [
+       "Name from the diagonals",
+       "Equal + perpendicular = square. Only equal = rectangle. Only perpendicular = rhombus. (In all three the diagonals bisect each other.)"
+      ],
+      [
+       "Interior angle given",
+       "First exterior angle = 180 − interior angle. Then sides = 360 ÷ exterior angle."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 27
+  },
+  {
+   "t": "trap",
+   "title": "Common mistakes",
+   "items": [
+    "Equal diagonals alone do not make a rectangle. The diagonals must also bisect each other.",
+    "For Pythagoras take the half diagonals, not the full ones.",
+    "A rhombus is not always a square. Its angles need not be 90°.",
+    "In the area do (diagonal × diagonal) ÷ 2. Do not forget to divide by 2.",
+    "The close option is the trap: it is also true for rectangles, rhombuses and squares, but they are special parallelograms; with only this property, the answer is the family itself — the parallelogram.",
+    "Do not use Pythagoras on the full diagonals; take the half diagonals. Do not forget ½ in the area.",
+    "Do not take adjacent angles as equal. They are equal (90°) only in a rectangle or a square.",
+    "The diagonals of a rhombus are perpendicular bisectors but not congruent. Those of a rectangle are congruent but not perpendicular."
+   ]
+  }
+ ]
+}

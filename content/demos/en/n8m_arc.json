@@ -1,0 +1,35 @@
+{
+ "kind": "n8m_arc",
+ "items": [
+  {
+   "title": "Minor arc and major arc",
+   "goal": "Major arc = 360 − minor arc",
+   "demo": {
+    "title": "Major arc",
+    "q": "∠AOB = 110° (central angle). What is the measure of the major arc AXB?",
+    "opts": {
+     "A": "110°",
+     "B": "70°",
+     "C": "250°",
+     "D": "220°"
+    },
+    "steps": [
+     {
+      "h": "Step 1: minor arc",
+      "board": [
+       "Minor arc = central angle = 110°"
+      ]
+     },
+     {
+      "h": "Step 2: major arc",
+      "board": [
+       "360 − 110 = 250°"
+      ]
+     }
+    ],
+    "answer": "So the correct answer is C, 250°.",
+    "trap": "70° means it was subtracted from 180; a circle is 360 degrees."
+   }
+  }
+ ]
+}

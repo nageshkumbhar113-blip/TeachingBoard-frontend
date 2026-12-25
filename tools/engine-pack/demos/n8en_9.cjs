@@ -1,0 +1,28 @@
+// 8वी NMMS in English, group 9: teaching demos of the own kinds (English of the demos in n8_sci_geo.cjs)
+const { step, saveAll } = require('./lib.cjs'), S = (h, x) => ({ h, ...x });
+saveAll('en', [
+step('n8x_humid', 'Relative humidity', 'Relative = absolute ÷ vapour holding capacity × 100', { title: 'Find the per cent',
+  q: 'One cubic metre of air has 12 grams of vapour. At that temperature it can hold 48 grams. What is the relative humidity?', opts: { A: '4%', B: '25%', C: '400%', D: '36%' },
+  steps: [S('Step 1: divide', { board: ['12 ÷ 48 = 1 ÷ 4'] }), S('Step 2: per cent', { board: ['1 ÷ 4 × 100 = 25%'], again: 'How much is filled out of what the air can hold, in per cent.' })],
+  answer: 'So the correct answer is B, 25%.', trap: '400% means the division was done upside down; relative humidity is never more than 100%.' }),
+step('n8x_pie', 'Angle in a pie chart', 'Angle = per cent × 360 ÷ 100', { title: 'The angle in degrees',
+  q: 'Forests are 25% of the land use. What is the angle of this part in the pie chart?', opts: { A: '25°', B: '45°', C: '90°', D: '100°' },
+  steps: [S('Step 1: the full circle', { board: ['100% = 360°', '1% = 3.6°'] }), S('Step 2: multiply', { board: ['25 × 3.6 = 90°'] })],
+  answer: 'So the correct answer is C, 90°.', trap: '25° means the per cent was taken as degrees.' }),
+step('n8x_density', 'Density of population', 'Density = population ÷ area', { title: 'In every sq km',
+  q: 'The population of a district is 30,00,000 and its area is 6,000 sq km. What is the density?', opts: { A: '500', B: '5000', C: '50', D: '180' },
+  steps: [S('Step 1: divide', { board: ['30,00,000 ÷ 6,000', 'Cancel the zeros: 3000 ÷ 6 = 500'] })],
+  answer: 'So the correct answer is A, 500 persons per square kilometre.', trap: 'A mistake in counting zeros gives 5000 or 50. Cancel three zeros from both numbers.' }),
+step('n8x_sexratio', 'Sex ratio', 'Females for every 1000 males', { title: 'Sex ratio',
+  q: 'A town has 4,000 males and 3,800 females. What is the sex ratio?', opts: { A: '950', B: '1053', C: '3800', D: '200' },
+  steps: [S('Step 1: formula', { board: ['Females ÷ males × 1000'] }), S('Step 2: put the numbers', { board: ['3800 ÷ 4000 × 1000 = 950'] })],
+  answer: 'So the correct answer is A, 950.', trap: '1053 means males ÷ females was taken; females always go on top.' }),
+step('n8x_scale', 'Map scale', 'In a numerical scale both sides are in the same unit', { title: 'Distance on the ground',
+  q: 'The scale of a map is 1 cm = 5 km. The distance on the map is 4.5 cm. What is the distance on the ground?', opts: { A: '9 km', B: '22.5 km', C: '45 km', D: '4.5 km' },
+  steps: [S('Step 1: multiply', { board: ['4.5 × 5 = 22.5 km'] }), S('Step 2: numerical scale', { board: ['1 cm = 5 km = 5,00,000 cm', 'Numerical scale 1 : 5,00,000'], again: '1 km = 1,00,000 cm.' })],
+  answer: 'So the correct answer is B, 22.5 km.', trap: '9 km means 4.5 was multiplied by 2; the scale is 5 km.' }),
+step('n8x_tide', 'Time of high tide (tithi trick)', 'Tithi × 3/4 = time of full high tide (afternoon and before dawn)', { title: 'When is the high tide',
+  q: 'At about what time is the full high tide on Panchami (the 5th day)?', opts: { A: '12.00 noon', B: '3.45 pm', C: '2.00 pm', D: '6.00 pm' },
+  steps: [S('Step 1: three-fourths of the tithi', { board: ['5 × 3/4 = 15/4 = 3.75 hours'] }), S('Step 2: the time', { board: ['0.75 hour = 45 minutes', '3.75 hours = 3.45 pm'] })],
+  answer: 'So the correct answer is B, 3.45 pm.', trap: 'High tide does not come at the same time every day; the moon rises later every day, so the high tide is later too.' }),
+]);

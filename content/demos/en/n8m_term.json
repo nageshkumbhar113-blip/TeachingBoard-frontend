@@ -1,0 +1,38 @@
+{
+ "kind": "n8m_term",
+ "items": [
+  {
+   "title": "Terminating or recurring",
+   "goal": "Only 2 and 5 as factors of the denominator means terminating",
+   "demo": {
+    "title": "Terminating decimal",
+    "q": "Which rational number has a terminating decimal form?",
+    "opts": {
+     "A": "7/12",
+     "B": "5/16",
+     "C": "2/9",
+     "D": "4/15"
+    },
+    "steps": [
+     {
+      "h": "Step 1: factors of the denominators",
+      "board": [
+       "12 = 2 × 2 × 3",
+       "16 = 2 × 2 × 2 × 2",
+       "9 = 3 × 3",
+       "15 = 3 × 5"
+      ]
+     },
+     {
+      "h": "Step 2: choose",
+      "board": [
+       "Only 16 has no factor other than 2 → 5/16 is terminating"
+      ]
+     }
+    ],
+    "answer": "So the correct answer is B, 5/16.",
+    "trap": "First reduce the fraction, then look at the denominator."
+   }
+  }
+ ]
+}

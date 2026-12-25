@@ -1,0 +1,1147 @@
+{
+ "id": "n8s_force",
+ "lesson": "बल व दाब",
+ "full": 1,
+ "title": "Force and Pressure",
+ "sub": "Contact and non-contact forces, friction, balanced and net force, inertia, pressure of solids, liquids and gases, atmospheric pressure, buoyant force, Archimedes' principle, density",
+ "read_min": 50,
+ "paper_q": "About 2.2 questions",
+ "src": "Balbharati Std 7-8 (own words); past NMMS papers 2020-2026",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 1,
+     "topic": "Example → Type of force",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_s_force_what",
+      "n8f_s_force_who",
+      "n8f_s_force_not",
+      "n8f_s_force_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Event → Type of inertia",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_s_force_what",
+      "n8f_s_force_who",
+      "n8f_s_force_not",
+      "n8f_s_force_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Quantity / unit → Relation / value",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_s_force_what",
+      "n8f_s_force_who",
+      "n8f_s_force_not",
+      "n8f_s_force_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Example → Is the pressure high or low?",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_s_force_what",
+      "n8f_s_force_who",
+      "n8f_s_force_not",
+      "n8f_s_force_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Correct / wrong statement",
+     "form": "Statements",
+     "keys": [
+      "n8f_s_force_ok",
+      "n8f_s_force_bad",
+      "n8f_s_force_two",
+      "n8f_s_force_all"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Correct order",
+     "form": "Put in order",
+     "keys": [
+      "n8f_s_force_order"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Sums",
+     "form": "Solve the example",
+     "keys": [
+      "g2_press",
+      "n8x_press"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Mixed questions of this topic",
+     "form": "Extra practice",
+     "keys": [
+      "tc_sc_force_who",
+      "tc_sc_force_what",
+      "tc_sc_force_not",
+      "tc_sc_force_match",
+      "tc_sc_force_stmt",
+      "tc_sc_force_ok",
+      "tc_sc_force_bad",
+      "tc_sc_force_tf",
+      "tc_sc_force_two",
+      "tc_sc_force_all",
+      "tc_sc_force_split"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "How the paper asks it",
+   "goal": "9 past questions, 2020-21, 2021-22, 2022-23, 2023-24, 2024-25, 2025-26",
+   "min": 2,
+   "blocks": [],
+   "say": [
+    "Past NMMS papers have asked 9 questions on this lesson. All of them are given at the end with solutions."
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Force and Pressure",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Force: contact and non-contact"
+      },
+      {
+       "h": "Frictional force"
+      },
+      {
+       "h": "Balanced, unbalanced and net force"
+      },
+      {
+       "h": "Three types of inertia"
+      },
+      {
+       "h": "Pressure = force ÷ area"
+      },
+      {
+       "h": "Pressure of fluids and atmospheric pressure"
+      },
+      {
+       "h": "Buoyant force and Archimedes' principle"
+      },
+      {
+       "h": "Density, relative density; floating and sinking"
+      }
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Definitions",
+     "items": [
+      "**Force:** a push or a pull that comes from the interaction of two objects. Unit: **newton (N)**. It is a vector quantity.",
+      "**Net force:** the combined effect of all the forces on an object.",
+      "**Inertia:** the tendency of an object to remain in its existing state.",
+      "**Pressure:** the force exerted perpendicularly on unit area. Unit: **pascal (Pa)**. It is a scalar quantity.",
+      "**Fluid:** the common name for liquids and gases.",
+      "**Buoyant force:** the upward force on an object in a fluid.",
+      "**Density:** the mass in unit volume.",
+      "**Relative density (specific gravity):** how many times the density of a substance is that of water."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Contact and non-contact forces",
+   "goal": "Is there a touch or not?",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Two types",
+     "head": [
+      "Contact force",
+      "Non-contact force"
+     ],
+     "rows": [
+      [
+       "Acts by touch, directly or through another object",
+       "Acts without touch"
+      ],
+      [
+       "Muscular force: lifting, pushing, pulling",
+       "Magnetic force: pins move to a magnet"
+      ],
+      [
+       "Frictional force: a ball slowly stops",
+       "Gravitational force: a coconut falls"
+      ],
+      [
+       "",
+       "Electrostatic force: paper bits move to a comb"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "A force moves an object at rest. It changes the speed or direction of a moving object, or stops it.",
+      "A force also changes the **shape**. E.g. kneading dough, stretching a rubber band, shaping a pot."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Frictional force",
+   "goal": "The force that opposes motion",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Frictional force",
+     "items": [
+      "It acts **opposite** to the direction of motion.",
+      "A car with its engine off stops due to friction. Without friction it would keep going.",
+      "Friction is useful. We can walk because of it.",
+      "Friction is less on a banana peel or on mud, so our foot slips."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Balanced, unbalanced and net force",
+   "goal": "Add or subtract?",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 165\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><text x=\"107\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Same direction: add</text><rect x=\"100\" y=\"50\" width=\"50\" height=\"40\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"45\" y1=\"60\" x2=\"98\" y2=\"60\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"60\" y1=\"80\" x2=\"98\" y2=\"80\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"40\" y=\"64\" text-anchor=\"end\" fill=\"#222\" font-size=\"12\">5 N</text><text x=\"55\" y=\"84\" text-anchor=\"end\" fill=\"#222\" font-size=\"12\">3 N</text><line x1=\"150\" y1=\"70\" x2=\"193.0\" y2=\"70.0\" stroke=\"#1e7d32\" stroke-width=\"4\"/><polygon points=\"200,70 191.9,73.9 191.9,66.1\" fill=\"#1e7d32\"/><text x=\"178\" y=\"58\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"13\">8 N</text>\n<line x1=\"215\" y1=\"8\" x2=\"215\" y2=\"150\" stroke=\"#ccc\" stroke-width=\"1\"/><text x=\"322\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Opposite: subtract</text><rect x=\"298\" y=\"50\" width=\"50\" height=\"40\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"248\" y1=\"70\" x2=\"296\" y2=\"70\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"385\" y1=\"70\" x2=\"350\" y2=\"70\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"262\" y=\"60\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">5 N</text><text x=\"372\" y=\"60\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">3 N</text><line x1=\"302\" y1=\"105\" x2=\"339.0\" y2=\"105.0\" stroke=\"#1e7d32\" stroke-width=\"4\"/><polygon points=\"346,105 337.9,108.9 337.9,101.1\" fill=\"#1e7d32\"/><text x=\"324\" y=\"127\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"13\">2 N</text><text x=\"107\" y=\"128\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Net force = 5 + 3</text><text x=\"322\" y=\"150\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Net force = 5 − 3</text></svg>",
+       "say": "Five and three newton in the same direction give a net force of eight newton. In opposite directions they give two newton, towards the larger force."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Balanced, unbalanced and net force",
+     "items": [
+      "Forces in the same direction: **add**.",
+      "Forces in opposite directions: **subtract**. The object moves in the direction of the larger force.",
+      "**Balanced forces:** equal and opposite. The net force is zero, so the state of the object does not change.",
+      "**Unbalanced forces:** unequal. The object starts moving.",
+      "E.g. in a tug of war the rope does not move if both pulls are equal."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Newton's first law and inertia",
+   "goal": "Three types of inertia",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Newton's first law and inertia",
+     "items": [
+      "**First law:** if no force acts, an object at rest stays at rest. A moving object goes on with the same speed in the same direction."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Types of inertia",
+     "head": [
+      "Type",
+      "What is kept",
+      "Example"
+     ],
+     "rows": [
+      [
+       "Of the state of rest",
+       "Rest",
+       "Bus suddenly starts: passengers go back"
+      ],
+      [
+       "Of motion",
+       "Motion",
+       "Bus suddenly stops: passengers go forward"
+      ],
+      [
+       "Directional",
+       "Direction of motion",
+       "Bus turns: passengers go to the opposite side"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Two experiments",
+     "items": [
+      "**Coin and postcard:** flick the card and it flies away. The coin falls straight into the glass due to inertia of rest.",
+      "**String below a mass:** with a jerk the lower string breaks. Pulled slowly, the upper string breaks, as it also bears the weight of the mass."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "What is pressure?",
+   "goal": "Same force, different area",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 170\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"5\" y1=\"120\" x2=\"425\" y2=\"120\" stroke=\"#7e5109\" stroke-width=\"3\"/><rect x=\"15\" y=\"94\" width=\"130\" height=\"26\" fill=\"#d5f5e3\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"80\" y=\"142\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">0.1 m²</text><text x=\"80\" y=\"160\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">980 Pa</text><rect x=\"175\" y=\"68\" width=\"110\" height=\"52\" fill=\"#f9e79f\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"230\" y=\"142\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">0.05 m²</text><text x=\"230\" y=\"160\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">1960 Pa</text><rect x=\"340\" y=\"20\" width=\"50\" height=\"100\" fill=\"#f5b7b1\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"365\" y=\"142\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">0.02 m²</text><text x=\"365\" y=\"160\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">4900 Pa</text><text x=\"150\" y=\"22\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Same block, weight 98 N</text><text x=\"150\" y=\"42\" text-anchor=\"middle\" fill=\"#555\" font-size=\"12\">Less area, more pressure</text></svg>",
+       "say": "The same block has a weight of ninety-eight newton. On its large surface the pressure is low. On its smallest surface the pressure is the highest."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "What is pressure?",
+     "items": [
+      "**Pressure = force ÷ area**.",
+      "When area decreases, pressure increases: point of a nail, sharp knife, needle.",
+      "When area increases, pressure decreases: broad feet of a camel, many wheels of a truck, cloth ring under a basket.",
+      "Pressure on a solid depends on the **weight and the contact area**.",
+      "1 Pa = 1 N/m². In atmospheric science the unit is **bar**. 1 bar = 10⁵ Pa."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Pressure of liquids and gases",
+   "goal": "Pressure increases with depth",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 175\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"40\" y=\"20\" width=\"70\" height=\"140\" fill=\"#d6eaf8\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><path d=\"M110 50 Q150 60 160 160\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><path d=\"M110 90 Q190 100 215 160\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><path d=\"M110 130 Q230 132 275 160\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><line x1=\"5\" y1=\"162\" x2=\"425\" y2=\"162\" stroke=\"#7e5109\" stroke-width=\"3\"/><text x=\"75\" y=\"55\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">1</text><text x=\"75\" y=\"95\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">2</text><text x=\"75\" y=\"135\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">3</text><text x=\"290\" y=\"60\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">More depth</text><text x=\"290\" y=\"80\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">so more pressure</text><text x=\"290\" y=\"100\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">so the jet goes far</text></svg>",
+       "say": "The jet from the lowest hole falls farthest, because the pressure of a liquid increases with depth."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Pressure of liquids and gases",
+     "items": [
+      "Fluids exert pressure from within on the **bottom and all the walls** of the container.",
+      "**At one level** the pressure of a liquid is the same.",
+      "When **depth increases**, pressure increases. So the wall of a dam is broad at its base.",
+      "The pressure in an enclosed fluid acts equally in all directions. So a balloon inflates on all sides."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Atmospheric pressure",
+   "goal": "Pressure due to the weight of air",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Atmospheric pressure",
+     "items": [
+      "Atmospheric pressure = **weight of air ÷ area of the surface**.",
+      "The atmosphere exists up to a height of about **16 km**. Beyond it, it is very dilute up to about 400 km.",
+      "Pressure at sea level = **1 atmosphere** = about 101 × 10³ Pa, which is nearly 1 bar.",
+      "1 bar = 1000 millibar. 1 millibar = 100 Pa = 1 hectopascal (hPa).",
+      "The pressure **decreases as we go up** from sea level.",
+      "The pressure of air and blood inside our body equals the pressure outside. So we do not feel the air pressure."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Buoyant force",
+   "goal": "The force that pushes up",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Buoyant force",
+     "items": [
+      "A bucket under water feels light, because the buoyant force pushes it up.",
+      "**It depends on two things:** the volume of the dipped object and the density of the liquid. When these increase, the buoyant force increases.",
+      "An iron nail sinks but a steel ship floats. The hollow shape of the ship displaces much more water.",
+      "Sea water is denser due to salts. So it is easier to swim in it. A ship **dips deeper in fresh water**.",
+      "A lemon sinks in plain water and floats in salty water."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Archimedes' principle",
+   "goal": "Weight of the displaced water",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Archimedes' principle",
+     "items": [
+      "**Principle:** an object partly or fully dipped in a fluid gets an upward force. This force equals the **weight of the fluid displaced** by the object.",
+      "So weight in water = weight in air − weight of displaced water.",
+      "**Experiment:** hang a stone from a rubber band. When the stone dips in water, the rubber band becomes shorter.",
+      "**Uses:** ships, submarines, lactometer, hygrometer.",
+      "Archimedes (287 to 212 B.C.) was a Greek scientist. He also found the value of π. \"Eureka\" means \"I found it\"."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Density and floating",
+   "goal": "Sink or float?",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 190\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"5\" y=\"48\" width=\"420\" height=\"118\" fill=\"#d6eaf8\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><rect x=\"55\" y=\"90\" width=\"40\" height=\"34\" fill=\"#abebc6\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"75\" y1=\"90\" x2=\"75.0\" y2=\"59.0\" stroke=\"#1e7d32\" stroke-width=\"3\"/><polygon points=\"75,52 78.9,60.1 71.1,60.1\" fill=\"#1e7d32\"/><line x1=\"75\" y1=\"124\" x2=\"75.0\" y2=\"135.0\" stroke=\"#c0392b\" stroke-width=\"3\"/><polygon points=\"75,142 71.1,133.9 78.9,133.9\" fill=\"#c0392b\"/><text x=\"75\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Rises and floats</text><text x=\"75\" y=\"38\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">more buoyant force</text><rect x=\"195\" y=\"90\" width=\"40\" height=\"34\" fill=\"#f9e79f\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"215\" y1=\"90\" x2=\"215.0\" y2=\"69.0\" stroke=\"#1e7d32\" stroke-width=\"3\"/><polygon points=\"215,62 218.9,70.1 211.1,70.1\" fill=\"#1e7d32\"/><line x1=\"215\" y1=\"124\" x2=\"215.0\" y2=\"145.0\" stroke=\"#c0392b\" stroke-width=\"3\"/><polygon points=\"215,152 211.1,143.9 218.9,143.9\" fill=\"#c0392b\"/><text x=\"215\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Floats inside</text><text x=\"215\" y=\"38\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">both equal</text><rect x=\"335\" y=\"90\" width=\"40\" height=\"34\" fill=\"#f5b7b1\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"355\" y1=\"90\" x2=\"355.0\" y2=\"79.0\" stroke=\"#1e7d32\" stroke-width=\"3\"/><polygon points=\"355,72 358.9,80.1 351.1,80.1\" fill=\"#1e7d32\"/><line x1=\"355\" y1=\"124\" x2=\"355.0\" y2=\"155.0\" stroke=\"#c0392b\" stroke-width=\"3\"/><polygon points=\"355,162 351.1,153.9 358.9,153.9\" fill=\"#c0392b\"/><text x=\"355\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Sinks</text><text x=\"355\" y=\"38\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">more weight</text><text x=\"215\" y=\"183\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">Green arrow: buoyant force; red arrow: weight</text></svg>",
+       "say": "If the buoyant force is greater than the weight, the object rises and floats. If both are equal, it floats inside the liquid. If the weight is greater, it sinks."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Density and floating",
+     "items": [
+      "**Density = mass ÷ volume**. Unit: kg/m³ or g/cm³.",
+      "**Relative density = density of substance ÷ density of water**. It has no unit.",
+      "Density of water is 1 g/cm³ or 1000 kg/m³.",
+      "If the density is **more** than 1 g/cm³, the object sinks in water. If it is less, the object floats.",
+      "Density tells us the purity of a substance."
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Formulae",
+   "goal": "all formulae in one table",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulae",
+     "head": [
+      "What",
+      "Formula",
+      "Signs / unit"
+     ],
+     "rows": [
+      [
+       "Net force, same direction",
+       "F = F₁ + F₂",
+       "N"
+      ],
+      [
+       "Net force, opposite directions",
+       "F = F₁ − F₂",
+       "Along the larger force"
+      ],
+      [
+       "Weight",
+       "W = m × g",
+       "g = 9.8 m/s²"
+      ],
+      [
+       "Pressure",
+       "P = F ÷ A",
+       "Pa = N/m²"
+      ],
+      [
+       "Force",
+       "F = P × A",
+       "N"
+      ],
+      [
+       "Density",
+       "mass ÷ volume",
+       "kg/m³ or g/cm³"
+      ],
+      [
+       "Relative density",
+       "density of substance ÷ density of water",
+       "No unit"
+      ],
+      [
+       "Weight in water",
+       "weight in air − displaced water",
+       "Archimedes"
+      ],
+      [
+       "1 cm²",
+       "10⁻⁴ m²",
+       "First change to m²"
+      ]
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Example → Type of force",
+   "goal": "5 rows, from the book",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Example → Type of force",
+     "head": [
+      "Example",
+      "Type of force",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Pushing a stalled car from behind",
+       "Muscular force (contact force)",
+       "Force applied directly by our muscles"
+      ],
+      [
+       "Iron pins getting pulled towards a magnet",
+       "Magnetic force (non-contact force)",
+       "Attraction without touch"
+      ],
+      [
+       "A coconut falling from the tree",
+       "Gravitational force (non-contact force)",
+       "The earth pulls objects towards itself"
+      ],
+      [
+       "Bits of paper moving to a comb rubbed on hair",
+       "Electrostatic force (non-contact force)",
+       "Static charge on the comb, opposite induced charge on the paper bits"
+      ],
+      [
+       "A pushed ball slowly stopping on a table",
+       "Frictional force (contact force)",
+       "Friction between the surface and the object opposes motion"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "See if the one who applies force touches the object. Touch = contact force (muscular, friction). No touch = non-contact force (gravitational, magnetic, electrostatic)."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "See if the one who applies force touches the object. Touch = contact force (muscular, friction)."
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Event → Type of inertia",
+   "goal": "7 rows, from the book",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Event → Type of inertia",
+     "head": [
+      "Event",
+      "Type of inertia",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Passengers thrown backward when a bus suddenly starts",
+       "Inertia of the state of rest",
+       "The body tends to stay in the state of rest"
+      ],
+      [
+       "A coin falling straight into the glass when the postcard is flicked",
+       "Inertia of the state of rest",
+       "The coin stays in its place, the card moves away"
+      ],
+      [
+       "The lower string breaking when pulled with a jerk, while the mass stays in place",
+       "Inertia of the state of rest",
+       "The heavy mass does not leave its state of rest"
+      ],
+      [
+       "A fan going on for some time after it is switched off",
+       "Inertia of motion",
+       "A moving object tends to continue its motion"
+      ],
+      [
+       "Passengers thrown forward when a bus suddenly stops",
+       "Inertia of motion",
+       "The body tends to keep moving forward"
+      ],
+      [
+       "A runner not being able to stop at once after the finishing line",
+       "Inertia of motion",
+       "Inertia of motion"
+      ],
+      [
+       "Passengers thrown to the opposite side when a vehicle suddenly turns",
+       "Directional inertia",
+       "The body tends to go in a straight line"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "Find the type of inertia. Stays behind when it starts = inertia of rest. Goes ahead when it stops = inertia of motion. Thrown outward on a turn = directional inertia."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Find the type of inertia. Stays behind when it starts = inertia of rest. Goes ahead"
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Quantity / unit → Relation / value",
+   "goal": "7 rows, from the book",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Quantity / unit → Relation / value",
+     "head": [
+      "Quantity / unit",
+      "Relation / value",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "SI unit of force",
+       "newton (N)",
+       "A vector quantity"
+      ],
+      [
+       "SI unit of pressure",
+       "pascal (Pa) = N/m²",
+       "Perpendicular force on unit area"
+      ],
+      [
+       "1 bar",
+       "10⁵ Pa",
+       "The unit used in atmospheric science"
+      ],
+      [
+       "1 atmosphere",
+       "About 101 × 10³ Pa",
+       "Air pressure at sea level"
+      ],
+      [
+       "1 milibar",
+       "About 10² Pa (1 hPa)",
+       "Atmospheric pressure is given in mbar / hPa"
+      ],
+      [
+       "SI unit of density",
+       "kg/m³",
+       "Density = mass ÷ volume"
+      ],
+      [
+       "Relative density (specific gravity)",
+       "No unit",
+       "Density of substance ÷ density of water"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "Ladder of units: 1 Pa = 1 N/m². 1 bar = 10⁵ Pa. 1 atm ≈ 101 × 10³ Pa ≈ 1 bar. 1 mbar ≈ 10² Pa = 1 hPa."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Ladder of units: 1 Pa = 1 N/m². 1 bar = 10⁵ Pa. 1 atm ≈"
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Example → Is the pressure high or low?",
+   "goal": "7 rows, from the book",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Example → Is the pressure high or low?",
+     "head": [
+      "Example",
+      "Is the pressure high or low?",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "A nail having a pointed end",
+       "High pressure due to small area",
+       "The area of the point is small, so it easily goes into wood"
+      ],
+      [
+       "Cutting vegetables with a sharp knife",
+       "High pressure due to small area",
+       "The area of the edge is small"
+      ],
+      [
+       "The pointed end of a drawing pin",
+       "High pressure due to small area",
+       "Flat head on the side of the thumb, point on the side of the board"
+      ],
+      [
+       "Broad feet of a camel",
+       "Low pressure due to large area",
+       "The weight acts on a large surface, so the feet do not sink into sand"
+      ],
+      [
+       "More wheels on a goods truck",
+       "Low pressure due to large area",
+       "The weight is divided over a larger area"
+      ],
+      [
+       "A twisted cloth ring under a basket on the head",
+       "Low pressure due to large area",
+       "The contact area increases and the pressure on the head falls"
+      ],
+      [
+       "Long flat skis for sliding on ice",
+       "Low pressure due to large area",
+       "They do not sink into the snow"
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "A nail having a pointed end: High pressure due to small area."
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "Correct and wrong statements",
+   "goal": "One changed word makes a statement wrong",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Statements",
+     "head": [
+      "Correct ✓",
+      "Wrong ✗ (the trap)"
+     ],
+     "rows": [
+      [
+       "If no force acts on a moving object, it goes on with the same speed and direction.",
+       "If no force acts on a moving object, it stops at once."
+      ],
+      [
+       "Force is a vector quantity.",
+       "Force is a scalar quantity."
+      ],
+      [
+       "Pressure is a scalar quantity.",
+       "Pressure is a vector quantity."
+      ],
+      [
+       "If two forces act opposite to each other, a force equal to their difference acts on the object.",
+       "If two forces act opposite to each other, a force equal to their sum acts on the object."
+      ],
+      [
+       "The pressure of a liquid increases with depth.",
+       "The pressure of a liquid decreases with depth."
+      ],
+      [
+       "At the same level the pressure of a liquid is the same.",
+       "At the same level the pressure of a liquid is different."
+      ],
+      [
+       "Air pressure decreases as we go up from sea level.",
+       "Air pressure increases as we go up from sea level."
+      ],
+      [
+       "The earth's atmosphere is dense up to a height of about 16 km.",
+       "The earth's atmosphere exists only up to a height of 1.6 km."
+      ],
+      [
+       "We are not crushed as the pressure of air and blood in our body equals the atmospheric pressure.",
+       "There is no air pressure at all on our body."
+      ],
+      [
+       "All liquids and gases are called fluids.",
+       "Only gases are called fluids."
+      ],
+      [
+       "A lemon floats in salty water.",
+       "In salty water a lemon sinks faster than before."
+      ],
+      [
+       "The lactometer and the hygrometer are based on Archimedes' principle.",
+       "The lactometer is based on Newton's first law."
+      ],
+      [
+       "The wall of a dam is broad at its base.",
+       "The wall of a dam is broadest at the top."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "In every statement look closely at who, what and when."
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "Correct order",
+   "goal": "What comes first, what comes next",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Order",
+     "items": [
+      "**Air pressure from high to low:** Sea level → Height of 2000 m → Height of 6000 m → Height of 10000 m"
+     ]
+    }
+   ],
+   "say": [
+    "Air pressure from high to low: Sea level, Height of 2000 m, Height of 6000 m,"
+   ],
+   "n": 20
+  },
+  {
+   "t": "step",
+   "title": "Assertion and reason",
+   "goal": "Is the reason right, and is it the real reason?",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Examples",
+     "head": [
+      "Assertion (A)",
+      "Reason (R)",
+      "Verdict"
+     ],
+     "rows": [
+      [
+       "A camel's feet do not sink into the sand.",
+       "The broad feet of a camel spread its weight on a large area, so the pressure is less.",
+       "Both correct, R explains A. Pressure = force ÷ area"
+      ],
+      [
+       "Passengers are thrown forward when a bus stops suddenly.",
+       "Due to inertia of motion the body tends to keep moving forward.",
+       "Both correct, R explains A. The feet stop with the bus, the upper body goes ahead"
+      ],
+      [
+       "A plastic block released under water comes up.",
+       "The buoyant force on it is greater than its weight.",
+       "Both correct, R explains A. An unbalanced force acts upward"
+      ],
+      [
+       "It is easier to swim in the sea than in fresh water.",
+       "The density of sea water is less than that of fresh water.",
+       "A correct, R wrong. Sea water is denser due to salts, so the buoyant force is more"
+      ],
+      [
+       "A bucket feels heavy when it is taken out of the well water.",
+       "Outside the water there is no buoyant force of water on the bucket.",
+       "Both correct, R explains A. In water it feels lighter due to the buoyant force"
+      ],
+      [
+       "We tend to slip on a banana peel.",
+       "The peel reduces the friction between the foot and the ground.",
+       "Both correct, R explains A. Without friction we cannot walk"
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "First see whether the assertion is right, then the reason, and last whether that reason explains it."
+   ],
+   "n": 21
+  },
+  {
+   "t": "step",
+   "title": "Types of questions and how to solve them",
+   "goal": "Know the type, then use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Type",
+      "How to know it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Type of inertia",
+       "Bus, fan, coin",
+       "Starts: rest; stops: motion; turns: direction"
+      ],
+      [
+       "Sum on pressure",
+       "Weight and area",
+       "Change the area to m², then divide"
+      ],
+      [
+       "Sides of a block",
+       "Length, breadth, height",
+       "Pressure is highest on the smallest surface"
+      ],
+      [
+       "Sink or float",
+       "Mass and volume",
+       "Find the density, compare it with 1 g/cm³"
+      ],
+      [
+       "Weight in water",
+       "Weight in air and density",
+       "Find the volume, subtract that many grams"
+      ],
+      [
+       "True statement",
+       "Fluid, buoyant force",
+       "Check the word: increases or decreases"
+      ]
+     ]
+    }
+   ],
+   "n": 22
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "Follow every step",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "A box weighs 50 N and its bottom has an area of 0.25 m². Pressure?",
+       "50 ÷ 0.25 → **200 N/m²**."
+      ],
+      [
+       "A screw weighs 0.5 N and its tip has an area of 0.5 × 10⁻⁶ m². Pressure?",
+       "0.5 ÷ (0.5 × 10⁻⁶) → **10⁶ Pa**."
+      ],
+      [
+       "A 10 kg block is 50 cm × 10 cm × 20 cm. What is the highest pressure?",
+       "Weight 10 × 9.8 = 98 N. Smallest surface 20 × 10 = 200 cm² = 0.02 m². 98 ÷ 0.02 → **4900 Pa**."
+      ],
+      [
+       "Area 0.04 m², pressure 20000 N/m². Weight?",
+       "Force = pressure × area = 20000 × 0.04 → **800 N**."
+      ],
+      [
+       "Weight 1500 N, area 500 m². Pressure?",
+       "1500 ÷ 500 → **3 N/m²**."
+      ],
+      [
+       "Density of iron is 7.85 × 10³ kg/m³. Relative density?",
+       "(7.85 × 10³) ÷ 10³ → **7.85**. No unit."
+      ],
+      [
+       "A marble tile weighs 100 g in air. Its density is 2.5 g/cm³. Weight in water?",
+       "Volume 100 ÷ 2.5 = 40 cm³. Displaced water 40 g. 100 − 40 → **60 g**."
+      ],
+      [
+       "Volume 20 cm³, mass 50 g. Will it sink in water?",
+       "Density 50 ÷ 20 = 2.5 g/cm³. It is more than 1 → **it will sink**."
+      ],
+      [
+       "A sealed box of 500 g has a volume of 350 cm³. What will happen? How much water will it displace?",
+       "Density 500 ÷ 350 is more than 1 → **it sinks**. Water displaced when fully dipped → **350 g**."
+      ],
+      [
+       "12 N to the right and 7 N to the left. Net force?",
+       "12 − 7 → **5 N to the right**."
+      ],
+      [
+       "Mass 350 kg, volume 175 m³. Density?",
+       "350 ÷ 175 → **2 kg/m³**."
+      ],
+      [
+       "Density 4 kg/m³, volume 190 m³. Mass?",
+       "4 × 190 → **760 kg**."
+      ]
+     ]
+    }
+   ],
+   "n": 23
+  },
+  {
+   "t": "step",
+   "title": "Try it yourself",
+   "goal": "Cover the answer and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "14 questions, answer in brackets",
+     "items": [
+      "SI unit of force? [Newton]",
+      "In which direction does friction act? [Opposite to motion]",
+      "A fan turns even after it is switched off. Which inertia? [Of motion]",
+      "8 N and 8 N in opposite directions. Net force? [0]",
+      "1 bar is how many Pa? [10⁵]",
+      "Weight 100 N, area 0.5 m². Pressure? [200 Pa]",
+      "Pressure 300 Pa, area 2 m². Force? [600 N]",
+      "Mass 60 g, volume 30 cm³. Density? [2 g/cm³]",
+      "Density 10.8 × 10³ kg/m³. Relative density? [10.8]",
+      "80 g in air, density 4 g/cm³. Weight in water? [60 g]",
+      "Air pressure on a high mountain? [Less]",
+      "1 hPa is how many Pa? [100]",
+      "Where does a ship dip more, in a river or in the sea? [In a river]",
+      "On which principle is the lactometer based? [Archimedes' principle]"
+     ]
+    }
+   ],
+   "n": 24
+  },
+  {
+   "t": "step",
+   "title": "Revision: the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is ready",
+     "items": [
+      "Force is a vector, pressure is a scalar.",
+      "Same direction: add. Opposite directions: subtract.",
+      "Starts: backward. Stops: forward. Turns: opposite side.",
+      "Pressure = force ÷ area. Less area, more pressure.",
+      "Liquid pressure increases with depth. Air pressure decreases with height.",
+      "Buoyant force = weight of the displaced fluid.",
+      "Density more than 1 g/cm³: sinks. Less: floats."
+     ]
+    }
+   ],
+   "n": 25
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "cm² to m²",
+       "Divide by 10000. 200 cm² = 0.02 m²."
+      ],
+      [
+       "Weight in water",
+       "In grams: weight minus volume (cm³)."
+      ],
+      [
+       "Relative density",
+       "Divide the density in kg/m³ by 1000."
+      ],
+      [
+       "Block",
+       "Longest side upright, smallest surface below: the highest pressure."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 26
+  },
+  {
+   "t": "trap",
+   "title": "Common mistakes",
+   "items": [
+    "If the area stays in cm², the answer of the division is not in Pa.",
+    "Do not write a unit for relative density.",
+    "Buoyant force does not depend on the weight of the object. It depends on the dipped volume and the density of the liquid.",
+    "Balanced force does not mean no force. Forces are there, but their total is zero.",
+    "Friction always acts opposite to the direction of motion, not along it.",
+    "Bus suddenly starts = thrown backward (rest). Bus suddenly stops = thrown forward (motion). Do not get confused by the direction.",
+    "Relative density has no unit. It is a ratio of two densities.",
+    "Pressure is a scalar and force is a vector. Do not write them the other way."
+   ]
+  }
+ ]
+}

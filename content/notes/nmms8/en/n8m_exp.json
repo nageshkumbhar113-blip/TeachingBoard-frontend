@@ -1,0 +1,959 @@
+{
+ "id": "n8m_exp",
+ "lesson": "विस्तार सूत्रे",
+ "full": 1,
+ "title": "Expansion Formulae",
+ "sub": "(x + a)(x + b), (a ± b)², (a ± b)³, (a + b + c)², simplification and fast working",
+ "read_min": 45,
+ "paper_q": "About 1.2 questions",
+ "src": "Balbharati Std 7-8 (own words); past NMMS papers 2020-2026",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Identities: expansion",
+     "form": "Solve the example",
+     "keys": [
+      "m7identity"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Simplification: (a + b)(a − b) and common factors",
+     "form": "Solve the example",
+     "keys": [
+      "ga_idSimp"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "x + 1/x formula",
+     "form": "Solve the example",
+     "keys": [
+      "g2_xinv"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Fall in area when sides are reduced",
+     "form": "Solve the example",
+     "keys": [
+      "g2_sqCut"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Cube of a number by (a ± b)³",
+     "form": "Solve the example",
+     "keys": [
+      "n8m_cubeNum"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "a² + b², a³ + b³ from a + b and ab",
+     "form": "Solve the example",
+     "keys": [
+      "n8m_idVal"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Simplify (a + b)³ ± (a − b)³",
+     "form": "Solve the example",
+     "keys": [
+      "n8m_cubeDiff"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "How the paper asks it",
+   "goal": "3 past questions, 2020-21, 2021-22, 2025-26",
+   "min": 2,
+   "blocks": [],
+   "say": [
+    "Past NMMS papers have asked 3 questions on this lesson. All of them are given at the end with solutions."
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Expansion Formulae",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Three earlier formulae: (a ± b)² and a² − b²"
+      },
+      {
+       "h": "Expansion of (x + a)(x + b)"
+      },
+      {
+       "h": "Expansion of (a + b)³"
+      },
+      {
+       "h": "Expansion of (a − b)³"
+      },
+      {
+       "h": "Expansion of (a + b + c)²"
+      },
+      {
+       "h": "Simplify"
+      },
+      {
+       "h": "Questions on a + b, ab and x + 1/x"
+      },
+      {
+       "h": "Fast working with formulae"
+      }
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Definitions",
+     "items": [
+      "**Expansion:** multiplying the brackets and writing all the terms separately.",
+      "**Expansion formula:** an equation that is true for every value of the variables. It is also called an identity.",
+      "**Binomial:** an expression with two terms, for example x + 3. **Trinomial:** an expression with three terms.",
+      "**Coefficient:** the number that multiplies the variable. In 5x² it is 5.",
+      "**Like terms:** terms with the same variables and the same indices. Only they can be added or subtracted."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Three earlier formulae",
+   "goal": "You must know these by heart",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Three earlier formulae",
+     "items": [
+      "(a + b)² = a² + 2ab + b².",
+      "(a − b)² = a² − 2ab + b².",
+      "(a + b)(a − b) = a² − b².",
+      "Example: (x + 2y)² = x² + 4xy + 4y².",
+      "Example: (2x − 5y)² = 4x² − 20xy + 25y².",
+      "Example: (5p + 3q)(5p − 3q) = 25p² − 9q².",
+      "Example: 101² = (100 + 1)² = 10000 + 200 + 1 = 10201. And 98² = 10000 − 400 + 4 = 9604."
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "**Formulae that come from these:** (a + b)² + (a − b)² = 2(a² + b²).",
+      "(a + b)² − (a − b)² = 4ab.",
+      "a² + b² = (a + b)² − 2ab = (a − b)² + 2ab."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Expansion of (x + a)(x + b)",
+   "goal": "Sum in the middle, product at the end",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 185\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"40\" y=\"35\" width=\"95\" height=\"95\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"87.5\" y=\"87.5\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">x²</text><rect x=\"135\" y=\"35\" width=\"40\" height=\"95\" fill=\"#d5f5e3\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"155\" y=\"87.5\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">bx</text><rect x=\"40\" y=\"130\" width=\"95\" height=\"32\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"87.5\" y=\"151\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">ax</text><rect x=\"135\" y=\"130\" width=\"40\" height=\"32\" fill=\"#fadbd8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"155\" y=\"151\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">ab</text><text x=\"87\" y=\"27\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">x</text><text x=\"155\" y=\"27\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">b</text><text x=\"26\" y=\"88\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">x</text><text x=\"26\" y=\"151\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">a</text>\n<text x=\"200\" y=\"60\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"15\">(x + a)(x + b)</text><text x=\"200\" y=\"86\" fill=\"#222\" font-size=\"14\">= x² + bx + ax + ab</text><text x=\"200\" y=\"112\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"14\">= x² + (a + b)x + ab</text><text x=\"200\" y=\"145\" fill=\"#222\" font-size=\"12\">middle term: sum</text><text x=\"200\" y=\"162\" fill=\"#222\" font-size=\"12\">last term: product</text></svg>",
+       "say": "The big rectangle has four parts: x square, b x, a x and a b. Their sum is the expansion."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Expansion of (x + a)(x + b)",
+     "items": [
+      "Both the binomials have one common term, x.",
+      "**(x + a)(x + b) = x² + (a + b)x + ab.**",
+      "Take a and b with their signs. If there is a minus, use it as a negative number."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Examples",
+     "head": [
+      "Multiplication",
+      "Sum",
+      "Product ab",
+      "Answer"
+     ],
+     "rows": [
+      [
+       "(x + 2)(x + 3)",
+       "5",
+       "6",
+       "x² + 5x + 6"
+      ],
+      [
+       "(y + 4)(y − 3)",
+       "1",
+       "−12",
+       "y² + y − 12"
+      ],
+      [
+       "(x − 3)(x − 7)",
+       "−10",
+       "21",
+       "x² − 10x + 21"
+      ],
+      [
+       "(m − 4)(m + 6)",
+       "2",
+       "−24",
+       "m² + 2m − 24"
+      ],
+      [
+       "(m + 3/2)(m + 1/2)",
+       "2",
+       "3/4",
+       "m² + 2m + 3/4"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "If the common term is 3x, put 3x in place of x.",
+      "(3x + 4y)(3x + 5y) = 9x² + 9y × 3x + 20y² = 9x² + 27xy + 20y².",
+      "(9x − 5t)(9x + 3t) = 81x² − 18xt − 15t²."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Expansion of (a + b)³",
+   "goal": "Four terms: 1, 3, 3, 1",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"20\" y=\"45\" width=\"60\" height=\"60\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M20 45 l22 -22 h60 l-22 22z\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M80 45 l22 -22 v60 l-22 22z\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"130\" y=\"85\" width=\"60\" height=\"20\" fill=\"#d5f5e3\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M130 85 l22 -22 h60 l-22 22z\" fill=\"#d5f5e3\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M190 85 l22 -22 v20 l-22 22z\" fill=\"#d5f5e3\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"250\" y=\"45\" width=\"20\" height=\"60\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M250 45 l8 -8 h20 l-8 8z\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M270 45 l8 -8 v60 l-8 8z\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"350\" y=\"85\" width=\"20\" height=\"20\" fill=\"#fadbd8\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M350 85 l8 -8 h20 l-8 8z\" fill=\"#fadbd8\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M370 85 l8 -8 v20 l-8 8z\" fill=\"#fadbd8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"58\" y=\"135\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">1 × a³</text><text x=\"170\" y=\"135\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">3 × a²b</text><text x=\"265\" y=\"135\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">3 × ab²</text><text x=\"365\" y=\"135\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">1 × b³</text><text x=\"215\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"13\">8 pieces of the big cube of side (a + b)</text></svg>",
+       "say": "The cube of side a plus b has eight pieces: one a cube, three a square b, three a b square and one b cube."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Expansion of (a + b)³",
+     "items": [
+      "**(a + b)³ = a³ + 3a²b + 3ab² + b³.**",
+      "Second form: (a + b)³ = a³ + b³ + 3ab(a + b).",
+      "The coefficients are 1, 3, 3, 1. The index of a goes down 3, 2, 1, 0. The index of b goes up 0, 1, 2, 3.",
+      "(x + 3)³ = x³ + 9x² + 27x + 27.",
+      "(3x + 4y)³ = 27x³ + 108x²y + 144xy² + 64y³.",
+      "(x + 1/x)³ = x³ + 3x + 3/x + 1/x³.",
+      "41³ = (40 + 1)³ = 64000 + 4800 + 120 + 1 = 68921."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Expansion of (a − b)³",
+   "goal": "Signs one after the other: +, −, +, −",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Expansion of (a − b)³",
+     "items": [
+      "**(a − b)³ = a³ − 3a²b + 3ab² − b³.**",
+      "Second form: (a − b)³ = a³ − b³ − 3ab(a − b).",
+      "(x − 2)³ = x³ − 6x² + 12x − 8.",
+      "(4p − 5q)³ = 64p³ − 240p²q + 300pq² − 125q³.",
+      "(2y − 5)³ = 8y³ − 60y² + 150y − 125.",
+      "99³ = (100 − 1)³ = 1000000 − 30000 + 300 − 1 = 970299.",
+      "Check with an easy value. In (x − 2)³ put x = 1 → −1. The expansion gives 1 − 6 + 12 − 8 = −1 ✓."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Expansion of (a + b + c)²",
+   "goal": "Three squares + three doubled products",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 190\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"40\" y=\"32\" width=\"62\" height=\"62\" fill=\"#f9e79f\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"71\" y=\"68\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">a²</text><rect x=\"102\" y=\"32\" width=\"46\" height=\"62\" fill=\"#d5f5e3\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"125\" y=\"68\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">ab</text><rect x=\"148\" y=\"32\" width=\"32\" height=\"62\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"164\" y=\"68\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">ac</text><rect x=\"40\" y=\"94\" width=\"62\" height=\"46\" fill=\"#d5f5e3\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"71\" y=\"122\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">ab</text><rect x=\"102\" y=\"94\" width=\"46\" height=\"46\" fill=\"#f9e79f\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"125\" y=\"122\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">b²</text><rect x=\"148\" y=\"94\" width=\"32\" height=\"46\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"164\" y=\"122\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">bc</text><rect x=\"40\" y=\"140\" width=\"62\" height=\"32\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"71\" y=\"161\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">ac</text><rect x=\"102\" y=\"140\" width=\"46\" height=\"32\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"125\" y=\"161\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">bc</text><rect x=\"148\" y=\"140\" width=\"32\" height=\"32\" fill=\"#f9e79f\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"164\" y=\"161\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">c²</text><text x=\"71\" y=\"25\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">a</text><text x=\"28\" y=\"68\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">a</text><text x=\"125\" y=\"25\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">b</text><text x=\"28\" y=\"122\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">b</text><text x=\"164\" y=\"25\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">c</text><text x=\"28\" y=\"161\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">c</text>\n<text x=\"205\" y=\"65\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"15\">(a + b + c)²</text><text x=\"205\" y=\"92\" fill=\"#222\" font-size=\"14\">= a² + b² + c²</text><text x=\"205\" y=\"118\" fill=\"#222\" font-size=\"14\">+ 2ab + 2bc + 2ac</text><text x=\"205\" y=\"150\" fill=\"#555\" font-size=\"12\">3 squares + 6 rectangles</text></svg>",
+       "say": "The square of side a plus b plus c has three small squares and six rectangles. Equal rectangles come in pairs, so we get two a b, two b c and two a c."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Expansion of (a + b + c)²",
+     "items": [
+      "**(a + b + c)² = a² + b² + c² + 2ab + 2bc + 2ac.**",
+      "(p + q + 3)² = p² + q² + 9 + 2pq + 6q + 6p.",
+      "(2p + 3q + 4r)² = 4p² + 9q² + 16r² + 12pq + 24qr + 16pr.",
+      "**Rule of signs:** all three squares are always positive. A product of two different signs is negative.",
+      "(3x + 4y − 5p)² = 9x² + 16y² + 25p² + 24xy − 40py − 30px.",
+      "(7x − 3y − 4z)² = 49x² + 9y² + 16z² − 42xy + 24yz − 56xz. Here y and z are both negative, so 24yz is positive."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Simplify",
+   "goal": "See which terms are cancelled",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Simplify",
+     "items": [
+      "When two expansions are added or subtracted, some terms are cancelled. So the full expansion need not be written."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Direct formulae",
+     "head": [
+      "Expression",
+      "Simplified form",
+      "What is left"
+     ],
+     "rows": [
+      [
+       "(a + b)² + (a − b)²",
+       "2a² + 2b²",
+       "Squares"
+      ],
+      [
+       "(a + b)² − (a − b)²",
+       "4ab",
+       "Middle term"
+      ],
+      [
+       "(a + b)³ + (a − b)³",
+       "2a³ + 6ab²",
+       "1st and 3rd terms"
+      ],
+      [
+       "(a + b)³ − (a − b)³",
+       "6a²b + 2b³",
+       "2nd and 4th terms"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "In (2x + 3y)³ − (2x − 3y)³, a = 2x and b = 3y. Formula 6a²b + 2b³. Answer 72x²y + 54y³.",
+      "In (3r − 2k)³ + (3r + 2k)³, a = 3r and b = 2k. Formula 2a³ + 6ab². Answer 54r³ + 72rk².",
+      "In (4a − 3)³ − (4a + 3)³ the order is reversed. So the answer is negative: −288a² − 54.",
+      "(a + 2b + c)² + (a − 2b + c)² = 2a² + 8b² + 2c² + 4ac."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Other values from a + b and ab",
+   "goal": "Do not find a and b separately",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Other values from a + b and ab",
+     "items": [
+      "a² + b² = (a + b)² − 2ab.",
+      "a³ + b³ = (a + b)³ − 3ab(a + b).",
+      "a³ − b³ = (a − b)³ + 3ab(a − b).",
+      "(a − b)² = (a + b)² − 4ab.",
+      "**Example:** a + b = 7 and ab = 12. a² + b² = 49 − 24 = 25. a³ + b³ = 343 − 252 = 91."
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "**Questions on x + 1/x:** here x × 1/x = 1. So the formula becomes easy.",
+      "Let x + 1/x = k. Then x² + 1/x² = k² − 2. Also x³ + 1/x³ = k³ − 3k.",
+      "Let x − 1/x = k. Then x² + 1/x² = k² + 2. Also x³ − 1/x³ = k³ + 3k.",
+      "**Example:** x + 1/x = 3. x² + 1/x² = 7. x³ + 1/x³ = 27 − 9 = 18."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Fast working with formulae",
+   "goal": "Go near 100 or 50",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Examples",
+     "head": [
+      "Sum",
+      "Form",
+      "Answer"
+     ],
+     "rows": [
+      [
+       "52³",
+       "(50 + 2)³",
+       "140608"
+      ],
+      [
+       "101³",
+       "(100 + 1)³",
+       "1030301"
+      ],
+      [
+       "58³",
+       "(60 − 2)³",
+       "195112"
+      ],
+      [
+       "198³",
+       "(200 − 2)³",
+       "7762392"
+      ],
+      [
+       "103 × 97",
+       "100² − 3²",
+       "9991"
+      ],
+      [
+       "104 × 106",
+       "100² + 10 × 100 + 24",
+       "11024"
+      ],
+      [
+       "65² − 35²",
+       "100 × 30",
+       "3000"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "In 101³ you can see the coefficients 1, 3, 3, 1: 1 03 03 01.",
+      "Take a square of side x. Increase one side by a and decrease the other by a. The area becomes **less by a²**."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Formulae",
+   "goal": "all formulae in one table",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulae",
+     "head": [
+      "What",
+      "Formula",
+      "Signs / unit"
+     ],
+     "rows": [
+      [
+       "Square of a sum",
+       "(a + b)² = a² + 2ab + b²",
+       "3 terms"
+      ],
+      [
+       "Square of a difference",
+       "(a − b)² = a² − 2ab + b²",
+       "3 terms"
+      ],
+      [
+       "Sum × difference",
+       "(a + b)(a − b) = a² − b²",
+       "2 terms"
+      ],
+      [
+       "Binomials with a common term",
+       "(x + a)(x + b) = x² + (a + b)x + ab",
+       "Take the signs too"
+      ],
+      [
+       "Cube of a sum",
+       "(a + b)³ = a³ + 3a²b + 3ab² + b³",
+       "4 terms"
+      ],
+      [
+       "Cube of a difference",
+       "(a − b)³ = a³ − 3a²b + 3ab² − b³",
+       "4 terms"
+      ],
+      [
+       "Square of a trinomial",
+       "(a + b + c)² = a² + b² + c² + 2ab + 2bc + 2ac",
+       "6 terms"
+      ],
+      [
+       "Sum of squares",
+       "a² + b² = (a + b)² − 2ab",
+       "When ab is given"
+      ],
+      [
+       "Sum of cubes",
+       "a³ + b³ = (a + b)³ − 3ab(a + b)",
+       "When ab is given"
+      ]
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Identities: expansion",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "x = y = 1: (6)² + (-2)² = 36 + 4 = 40; the answer 8 + 32 = 40 ✔."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "(a + b)² + (a − b)² = 2(a² + b²); (a + b)² − (a − b)² = 4ab — answer without expanding."
+     ]
+    }
+   ],
+   "say": [
+    "(a + b)² is a square of side a + b: inside it an a² square,"
+   ],
+   "keys": [
+    "m7identity"
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Simplification: (a + b)(a − b) and common factors",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "The rule",
+     "items": [
+      "a² − b² = (a + b)(a − b)"
+     ]
+    }
+   ],
+   "say": [
+    "a² − b² = (a + b)(a − b)"
+   ],
+   "keys": [
+    "ga_idSimp"
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "x + 1/x formula",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "The rule",
+     "items": [
+      "x² + 1/x² = (x + 1/x)² − 2"
+     ]
+    }
+   ],
+   "say": [
+    "x² + 1/x² = (x + 1/x)² − 2"
+   ],
+   "keys": [
+    "g2_xinv"
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Fall in area when sides are reduced",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "The rule",
+     "items": [
+      "New area = (new side)²"
+     ]
+    }
+   ],
+   "say": [
+    "New area = (new side)²"
+   ],
+   "keys": [
+    "g2_sqCut"
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Cube of a number by (a ± b)³",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "(100 + b)³ = 10,00,000 + 30,000b + 300b² + b³. Only b has to be worked out."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "Check the last digit: the units digit of 102³ is the units digit of 2³ = 8."
+     ]
+    }
+   ],
+   "say": [
+    "(a + b)³ = a³ + 3a²b + 3ab² + b³ and (a − b)³ ="
+   ],
+   "keys": [
+    "n8m_cubeNum"
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "a² + b², a³ + b³ from a + b and ab",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "Do not look for a and b separately. Use the formula straight on the given sum and product."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "Check with small numbers: a = 2, b = 1 → a + b = 3, ab = 2 → a² + b² = 9 − 4 = 5 ✓."
+     ]
+    }
+   ],
+   "say": [
+    "a² + b² = (a + b)² − 2ab; a³ + b³ = (a + b)³"
+   ],
+   "keys": [
+    "n8m_idVal"
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "Simplify (a + b)³ ± (a − b)³",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "Write both expansions one below the other and look only at the terms whose sign changes."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "Check with a = 1, b = 1: (2)³ − 0³ = 8 and 6 + 2 = 8 ✓."
+     ]
+    }
+   ],
+   "say": [
+    "In (a + b)³ and (a − b)³ the terms a³ and 3ab² are the same;"
+   ],
+   "keys": [
+    "n8m_cubeDiff"
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "Types of questions and how to solve them",
+   "goal": "Know the type, then use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Type",
+      "How to know it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "(x + a)(x + b) = ?",
+       "Same first term in both brackets",
+       "Sum and product with signs"
+      ],
+      [
+       "Square of a trinomial",
+       "(3a + 4b − 5c)²",
+       "First 3 squares, then the signs of the pairs"
+      ],
+      [
+       "Simplify cubes",
+       "(a + b)³ − (a − b)³",
+       "See which terms are left"
+      ],
+      [
+       "x + 1/x is given",
+       "x² + 1/x² is asked",
+       "Square it and subtract 2"
+      ],
+      [
+       "a + b and ab are given",
+       "a² + b² or a³ + b³",
+       "Put the values straight into the formula"
+      ],
+      [
+       "Cube of a big number",
+       "102³, 99³",
+       "100 ± a small number"
+      ]
+     ]
+    }
+   ],
+   "n": 20
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "Follow every step",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "(x + 9)(x − 7) = ?",
+       "Sum 9 − 7 = 2. Product −63 → **x² + 2x − 63**."
+      ],
+      [
+       "(3a + 4b − 5c)² = ?",
+       "Squares 9a², 16b², 25c². Pairs 24ab, −40bc, −30ac → **9a² + 16b² + 25c² + 24ab − 40bc − 30ac**."
+      ],
+      [
+       "(a + b)³ − (a − b)³ = ?",
+       "The 1st and 3rd terms are cancelled. The 2nd and 4th are doubled → **6a²b + 2b³**."
+      ],
+      [
+       "What is the coefficient of x²y in (7x + 8y)³?",
+       "3 × 7² × 8 = 3 × 49 × 8 → **1176**."
+      ],
+      [
+       "102³ = ?",
+       "1000000 + 3 × 10000 × 2 + 3 × 100 × 4 + 8 → **1061208**."
+      ],
+      [
+       "x + 1/x = 4. Then x² + 1/x² = ?",
+       "4² − 2 → **14**."
+      ],
+      [
+       "x − 1/x = 5. Then x² + 1/x² = ?",
+       "5² + 2 → **27**."
+      ],
+      [
+       "x + 1/x = 5. Then x³ + 1/x³ = ?",
+       "125 − 3 × 5 → **110**."
+      ],
+      [
+       "a + b = 9 and ab = 20. a² + b² = ?",
+       "81 − 40 → **41**."
+      ],
+      [
+       "a − b = 3 and ab = 10. a³ − b³ = ?",
+       "3³ + 3 × 10 × 3 = 27 + 90 → **117**. Check: a = 5, b = 2 → 125 − 8 = 117."
+      ],
+      [
+       "a + b + c = 10 and ab + bc + ac = 31. a² + b² + c² = ?",
+       "10² − 2 × 31 = 100 − 62 → **38**."
+      ],
+      [
+       "(5x − 7y)³ + (5x + 7y)³ = ?",
+       "2a³ + 6ab². 2 × 125x³ + 6 × 5x × 49y² → **250x³ + 1470xy²**."
+      ],
+      [
+       "What is the coefficient of p in (p + 8)(p − 3)?",
+       "8 − 3 → **5**."
+      ]
+     ]
+    }
+   ],
+   "n": 21
+  },
+  {
+   "t": "step",
+   "title": "Try it yourself",
+   "goal": "Cover the answer and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "15 questions, answer in brackets",
+     "items": [
+      "(a + 2)(a − 1)? [a² + a − 2]",
+      "(13 + x)(13 − x)? [169 − x²]",
+      "(k + 4)³? [k³ + 12k² + 48k + 64]",
+      "(4 − p)³? [64 − 48p + 12p² − p³]",
+      "Coefficient of m in (7 + m)³? [147]",
+      "How many terms are there in (m + 2n + 3r)²? [6]",
+      "Constant term in (2p + q + 5)²? [25]",
+      "(2a + b)³ − (2a − b)³? [24a²b + 2b³]",
+      "x + 1/x = 6. x² + 1/x²? [34]",
+      "a + b = 5, ab = 6. a³ + b³? [35]",
+      "(x + y)² − (x − y)²? [4xy]",
+      "105 × 95? [9975]",
+      "(a + b)² = 64 and ab = 15. a² + b²? [34]",
+      "97²? [9409]",
+      "Middle term of (x − 4)(x − 6)? [−10x]"
+     ]
+    }
+   ],
+   "n": 22
+  },
+  {
+   "t": "step",
+   "title": "Revision: the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is ready",
+     "items": [
+      "(x + a)(x + b): sum in the middle, product at the end.",
+      "Coefficients of a cube: 1, 3, 3, 1.",
+      "Signs in (a − b)³: +, −, +, −.",
+      "(a + b + c)² has 6 terms: 3 squares, 3 doubled products.",
+      "Sum of the two cubes: 2a³ + 6ab². Difference of the two cubes: 6a²b + 2b³.",
+      "x + 1/x = k → k² − 2 and k³ − 3k.",
+      "x − 1/x = k → k² + 2 and k³ + 3k.",
+      "To check an answer put 1 for all the variables."
+     ]
+    }
+   ],
+   "n": 23
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Check with 1",
+       "Give the value 1 to all the variables. The given expression and the option must have the same value."
+      ],
+      [
+       "Look at the last term",
+       "In (x + 9)(x − 7) the last term is −63. Some options go out at once."
+      ],
+      [
+       "Reverse order",
+       "(a − b)³ − (a + b)³ = −(6a²b + 2b³). Only change the sign."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 24
+  },
+  {
+   "t": "trap",
+   "title": "Common mistakes",
+   "items": [
+    "(a + b)² is not a² + b². Do not forget 2ab in the middle.",
+    "(3x)² = 9x² and (3x)³ = 27x³. Take the square or cube of the coefficient too.",
+    "The last term of (a − b)³ is −b³, but the last term of (a − b)² is +b².",
+    "With x + 1/x subtract 2. With x − 1/x add 2.",
+    "(a + b)³ is not a³ + b³. Do not forget the two middle terms (3a²b, 3ab²). In (a − b)³ the signs go +, −, +, −.",
+    "(a + b)² is not a² + b²; subtract 2ab. In a³ + b³ subtract 3ab(a + b), in a³ − b³ add 3ab(a − b).",
+    "In the difference a³ is cancelled, not b³. The b³ term is doubled (2b³)."
+   ]
+  }
+ ]
+}

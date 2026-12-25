@@ -1,0 +1,1017 @@
+{
+ "id": "n8m_area",
+ "lesson": "क्षेत्रफळ",
+ "full": 1,
+ "title": "Area",
+ "sub": "Quadrilaterals, triangle, Heron's formula, irregular fields, circle, road and shaded part",
+ "read_min": 55,
+ "paper_q": "About 1.4 questions",
+ "src": "Balbharati Std 7-8 (own words); past NMMS papers 2020-2026",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Square, rectangle: area and perimeter",
+     "form": "Solve the example",
+     "keys": [
+      "m7sqArea"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Figure: combined shape (perimeter, area, missing side) — 2 questions",
+     "form": "Solve the example",
+     "keys": [
+      "figRect2"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Figure: path around a rectangular garden",
+     "form": "Solve the example",
+     "keys": [
+      "m7road"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Area of a trapezium",
+     "form": "Solve the example",
+     "keys": [
+      "g2_trap"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Heron's formula and medians",
+     "form": "Solve the example",
+     "keys": [
+      "g2_heronMed"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Circle: circumference, fencing, area",
+     "form": "Solve the example",
+     "keys": [
+      "m7circle"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Who proposed it / which term",
+     "form": "Solve the example",
+     "keys": [
+      "tc_m2_mens_who"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Circular ring / circle minus square (figure)",
+     "form": "Solve the example",
+     "keys": [
+      "n8m_ring"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Area of a trapezium",
+     "form": "Solve the example",
+     "keys": [
+      "n8m_trap"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "How the paper asks it",
+   "goal": "6 past questions, 2020-21, 2021-22, 2022-23, 2023-24, 2024-25",
+   "min": 2,
+   "blocks": [],
+   "say": [
+    "Past NMMS papers have asked 6 questions on this lesson. All of them are given at the end with solutions."
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Area",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Rectangle, square and units"
+      },
+      {
+       "h": "Parallelogram"
+      },
+      {
+       "h": "Rhombus"
+      },
+      {
+       "h": "Trapezium"
+      },
+      {
+       "h": "Triangle and Heron's formula"
+      },
+      {
+       "h": "Irregular fields"
+      },
+      {
+       "h": "Circle, road and shaded part"
+      },
+      {
+       "h": "Estimate on graph paper"
+      }
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Definitions",
+     "items": [
+      "**Area:** the part of a surface covered by a closed figure. Its unit is sq cm or sq m.",
+      "**Perimeter:** the sum of the lengths of all the sides of a figure. For a circle it is called the **circumference**.",
+      "**Height:** the length of the perpendicular drawn to the base. A slanting side is not the height.",
+      "**Semiperimeter (s):** half the sum of the three sides of a triangle.",
+      "**Diagonal:** the segment that joins opposite vertices of a quadrilateral.",
+      "**Hectare:** 10,000 sq m. **Are:** 100 sq m."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Rectangle, square and units",
+   "goal": "Make the base strong",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Rectangle, square and units",
+     "items": [
+      "Rectangle: area = length × breadth. Perimeter = 2 × (length + breadth).",
+      "Square: area = side². Perimeter = 4 × side. Diagonal = √2 × side.",
+      "If the diagonal of a square is given, area = diagonal² ÷ 2.",
+      "**Example:** the perimeter of a square is 48. Side 12. Diagonal 12√2.",
+      "If the side is doubled, the area becomes **4 times**. If it is made 3 times, the area is 9 times."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Units",
+     "head": [
+      "Unit",
+      "Equal to"
+     ],
+     "rows": [
+      [
+       "1 sq m",
+       "10,000 sq cm"
+      ],
+      [
+       "1 sq cm",
+       "100 sq mm"
+      ],
+      [
+       "1 are",
+       "100 sq m"
+      ],
+      [
+       "1 hectare",
+       "100 are = 10,000 sq m"
+      ],
+      [
+       "1 guntha",
+       "about 1 are"
+      ],
+      [
+       "1 acre",
+       "about 0.4 hectare"
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Parallelogram",
+   "goal": "Base × height",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 160\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><path d=\"M50 20 L180 20 L140 110 L10 110z\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M50 20 L50 110 L10 110z\" fill=\"#f9e79f\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M50 101 l9 0 L59 110\" fill=\"none\" stroke=\"#1e7d32\" stroke-width=\"1.5\"/><text x=\"62\" y=\"72\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">h</text><text x=\"75\" y=\"130\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">base</text><line x1=\"195\" y1=\"65\" x2=\"228.0\" y2=\"65.0\" stroke=\"#1e7d32\" stroke-width=\"2.5\"/><polygon points=\"235,65 226.9,68.9 226.9,61.1\" fill=\"#1e7d32\"/><path d=\"M260 20 L390 20 L390 110 L260 110z\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M390 20 L390 110 L350 110z\" fill=\"#f9e79f\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"325\" y=\"130\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">length = base</text><text x=\"396\" y=\"70\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">h</text><text x=\"215\" y=\"153\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">Move the yellow triangle to the right: a rectangle</text></svg>",
+       "say": "Cut the triangle on the left of the parallelogram and put it on the right. It becomes a rectangle. So the area is base into height."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Parallelogram",
+     "items": [
+      "Area = **base × height**.",
+      "Base 8, height 5 → 40 sq cm.",
+      "Area 112, base 10 → height 11.2 cm.",
+      "Any side can be the base. But the height must be **on that same side**.",
+      "**Two heights:** if the height on side 12 is 5, the area is 60. The height on side 10 is 6.",
+      "A triangle on the same base and with the same height is **half** of the parallelogram."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Rhombus",
+   "goal": "½ × product of the diagonals",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 175\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><path d=\"M120 15 L30 85 L120 155 L210 85z\" fill=\"#f4f9fd\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M120 15 L120 85 L210 85z\" fill=\"#f9e79f\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"120\" y1=\"15\" x2=\"120\" y2=\"155\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><line x1=\"30\" y1=\"85\" x2=\"210\" y2=\"85\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><path d=\"M120 76 l9 0 L129 85\" fill=\"none\" stroke=\"#1e7d32\" stroke-width=\"1.5\"/><text x=\"112\" y=\"58\" text-anchor=\"end\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">6</text><text x=\"158\" y=\"102\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">8</text><text x=\"176\" y=\"42\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"14\">10</text><text x=\"245\" y=\"45\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Diagonals 12 and 16</text><text x=\"245\" y=\"70\" fill=\"#222\" font-size=\"13\">Halves: 6 and 8</text><text x=\"245\" y=\"95\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">Side = √(36 + 64) = 10</text><text x=\"245\" y=\"120\" fill=\"#222\" font-size=\"13\">Area = ½ × 12 × 16</text><text x=\"245\" y=\"143\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"13\">= 96</text></svg>",
+       "say": "The diagonals of the rhombus are 12 and 16. They bisect each other at right angles. So we get four congruent right angled triangles. The side is 10 and the area is 96."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Rhombus",
+     "items": [
+      "The diagonals are **perpendicular bisectors** of each other. So they make four congruent right angled triangles.",
+      "Area = **½ × first diagonal × second diagonal**.",
+      "Side² = (first diagonal ÷ 2)² + (second diagonal ÷ 2)².",
+      "**If the perimeter is given:** perimeter 100, one diagonal 48. Side 25, half the diagonal 24.",
+      "Half of the other diagonal = √(625 − 576) = 7. Other diagonal 14. Area = ½ × 48 × 14 = 336.",
+      "A rhombus is also a parallelogram. So base × height works too."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Trapezium",
+   "goal": "½ × sum of the parallel sides × height",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 165\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><path d=\"M70 25 L180 25 L230 115 L20 115z\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"70\" y1=\"25\" x2=\"70\" y2=\"115\" stroke=\"#c0392b\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"180\" y1=\"25\" x2=\"180\" y2=\"115\" stroke=\"#c0392b\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"125\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">shorter parallel side</text><text x=\"125\" y=\"134\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">longer parallel side</text><text x=\"78\" y=\"74\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">height</text><text x=\"125\" y=\"98\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">rectangle</text><text x=\"125\" y=\"156\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">triangle + rectangle + triangle</text><text x=\"260\" y=\"45\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Sides 7, 8, height 6</text><text x=\"260\" y=\"72\" fill=\"#222\" font-size=\"13\">½ × (7 + 8) × 6</text><text x=\"260\" y=\"97\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"13\">= 45 sq cm</text></svg>",
+       "say": "A trapezium has three parts: two triangles and a rectangle. If the parallel sides are 7 and 8 and the height is 6, the area is 45."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Trapezium",
+     "items": [
+      "The height is the **perpendicular distance** between the two parallel sides.",
+      "Area = ½ × (sum of the parallel sides) × height.",
+      "**Example:** 8.5 and 11.5, height 4.2. ½ × 20 × 4.2 = 42 sq cm.",
+      "**To find a side:** area 115, height 10, one side 9. Sum = 230 ÷ 10 = 23. Other side 14.",
+      "**Isosceles trapezium:** upper side 7, and 3 more on both ends below. Lower side 13. Height 4. Area = ½ × 20 × 4 = 40."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Triangle and Heron's formula",
+   "goal": "No height? Use the three sides",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Triangle and Heron's formula",
+     "items": [
+      "If the height is given: area = **½ × base × height**.",
+      "Right angled triangle: ½ × product of the sides that make the right angle.",
+      "Equilateral triangle: **(√3/4) × side²**. Side 10 → 25√3.",
+      "**Heron's formula:** first s = (a + b + c) ÷ 2.",
+      "Then area = √[s(s − a)(s − b)(s − c)].",
+      "**Example:** 17, 25, 26. s = 34. The three differences are 17, 9, 8.",
+      "Square root of 34 × 17 × 9 × 8 = 204 sq cm.",
+      "**Check:** the three differences must add up to s. 17 + 9 + 8 = 34. Right.",
+      "**To find a height:** the area of 13, 14, 15 is 84. Height on side 14 = 2 × 84 ÷ 14 = 12."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Triangles to remember",
+     "head": [
+      "Sides",
+      "s",
+      "Area"
+     ],
+     "rows": [
+      [
+       "13, 14, 15",
+       "21",
+       "84"
+      ],
+      [
+       "17, 25, 26",
+       "34",
+       "204"
+      ],
+      [
+       "39, 42, 45",
+       "63",
+       "756"
+      ],
+      [
+       "60, 60, 96",
+       "108",
+       "1728"
+      ]
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Fields of irregular shape",
+   "goal": "Break into triangles and trapeziums",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 215\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><path d=\"M40 125 L106 125 L106 56.4z\" fill=\"#f9e79f\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M106 56.4 L106 125 L284.2 125 L284.2 35.2z\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M284.2 35.2 L284.2 125 L389.8 125z\" fill=\"#d5f5e3\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M40 125 L185.2 177.8 L389.8 125z\" fill=\"#fadbd8\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"185.2\" y1=\"125\" x2=\"185.2\" y2=\"177.8\" stroke=\"#c0392b\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"106\" y=\"49.36\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">A</text><text x=\"28\" y=\"130\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">B</text><text x=\"185.2\" y=\"194.8\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">C</text><text x=\"401.79999999999995\" y=\"130\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">D</text><text x=\"284.2\" y=\"28.24000000000001\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">E</text><text x=\"84.88\" y=\"118\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">65</text><text x=\"191.79999999999998\" y=\"95\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">405</text><text x=\"320.5\" y=\"112\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">136</text><text x=\"238\" y=\"145\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">265</text><text x=\"215\" y=\"208\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"13\">65 + 405 + 136 + 265 = 871 sq m</text></svg>",
+       "say": "Perpendiculars are drawn to the diagonal BD of the field. It has two right angled triangles, one trapezium and the triangle below. The sum is 871 square metres."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Fields of irregular shape",
+     "items": [
+      "Step 1: draw one long diagonal. Step 2: draw **perpendiculars** to it from the vertices.",
+      "Step 3: find the area of each part and add.",
+      "The field above: BQ = 10, AQ = 13, QR = 27, ER = 17, RD = 16. The perpendicular from C is 10.",
+      "Triangles: ½ × 10 × 13 = 65 and ½ × 16 × 17 = 136.",
+      "Trapezium: ½ × (13 + 17) × 27 = 405.",
+      "Triangle below: BD = 10 + 27 + 16 = 53. ½ × 53 × 10 = 265.",
+      "**If four sides and a diagonal are given**, make two triangles and use Heron's formula for both."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Area of a circle",
+   "goal": "Where πr² comes from",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 195\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><path d=\"M75 85L133.0 85.0A58 58 0 0 1 128.6 107.2Z\" fill=\"#d6eaf8\" stroke=\"#333\" stroke-width=\"2\"/><path d=\"M75 85L128.6 107.2A58 58 0 0 1 116.0 126.0Z\" fill=\"#f9e79f\" stroke=\"#333\" stroke-width=\"2\"/><path d=\"M75 85L116.0 126.0A58 58 0 0 1 97.2 138.6Z\" fill=\"#d6eaf8\" stroke=\"#333\" stroke-width=\"2\"/><path d=\"M75 85L97.2 138.6A58 58 0 0 1 75.0 143.0Z\" fill=\"#f9e79f\" stroke=\"#333\" stroke-width=\"2\"/><path d=\"M75 85L75.0 143.0A58 58 0 0 1 52.8 138.6Z\" fill=\"#d6eaf8\" stroke=\"#333\" stroke-width=\"2\"/><path d=\"M75 85L52.8 138.6A58 58 0 0 1 34.0 126.0Z\" fill=\"#f9e79f\" stroke=\"#333\" stroke-width=\"2\"/><path d=\"M75 85L34.0 126.0A58 58 0 0 1 21.4 107.2Z\" fill=\"#d6eaf8\" stroke=\"#333\" stroke-width=\"2\"/><path d=\"M75 85L21.4 107.2A58 58 0 0 1 17.0 85.0Z\" fill=\"#f9e79f\" stroke=\"#333\" stroke-width=\"2\"/><path d=\"M75 85L17.0 85.0A58 58 0 0 1 21.4 62.8Z\" fill=\"#d6eaf8\" stroke=\"#333\" stroke-width=\"2\"/><path d=\"M75 85L21.4 62.8A58 58 0 0 1 34.0 44.0Z\" fill=\"#f9e79f\" stroke=\"#333\" stroke-width=\"2\"/><path d=\"M75 85L34.0 44.0A58 58 0 0 1 52.8 31.4Z\" fill=\"#d6eaf8\" stroke=\"#333\" stroke-width=\"2\"/><path d=\"M75 85L52.8 31.4A58 58 0 0 1 75.0 27.0Z\" fill=\"#f9e79f\" stroke=\"#333\" stroke-width=\"2\"/><path d=\"M75 85L75.0 27.0A58 58 0 0 1 97.2 31.4Z\" fill=\"#d6eaf8\" stroke=\"#333\" stroke-width=\"2\"/><path d=\"M75 85L97.2 31.4A58 58 0 0 1 116.0 44.0Z\" fill=\"#f9e79f\" stroke=\"#333\" stroke-width=\"2\"/><path d=\"M75 85L116.0 44.0A58 58 0 0 1 128.6 62.8Z\" fill=\"#d6eaf8\" stroke=\"#333\" stroke-width=\"2\"/><path d=\"M75 85L128.6 62.8A58 58 0 0 1 133.0 85.0Z\" fill=\"#f9e79f\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"145\" y1=\"85\" x2=\"165.0\" y2=\"85.0\" stroke=\"#1e7d32\" stroke-width=\"2.5\"/><polygon points=\"172,85 163.9,88.9 163.9,81.1\" fill=\"#1e7d32\"/><path d=\"M195 130L182 68Q195 63 208 68Z\" fill=\"#d6eaf8\" stroke=\"#333\" stroke-width=\"2\"/><path d=\"M208 68L195 130Q208 135 221 130Z\" fill=\"#f9e79f\" stroke=\"#333\" stroke-width=\"2\"/><path d=\"M221 130L208 68Q221 63 234 68Z\" fill=\"#d6eaf8\" stroke=\"#333\" stroke-width=\"2\"/><path d=\"M234 68L221 130Q234 135 247 130Z\" fill=\"#f9e79f\" stroke=\"#333\" stroke-width=\"2\"/><path d=\"M247 130L234 68Q247 63 260 68Z\" fill=\"#d6eaf8\" stroke=\"#333\" stroke-width=\"2\"/><path d=\"M260 68L247 130Q260 135 273 130Z\" fill=\"#f9e79f\" stroke=\"#333\" stroke-width=\"2\"/><path d=\"M273 130L260 68Q273 63 286 68Z\" fill=\"#d6eaf8\" stroke=\"#333\" stroke-width=\"2\"/><path d=\"M286 68L273 130Q286 135 299 130Z\" fill=\"#f9e79f\" stroke=\"#333\" stroke-width=\"2\"/><path d=\"M299 130L286 68Q299 63 312 68Z\" fill=\"#d6eaf8\" stroke=\"#333\" stroke-width=\"2\"/><path d=\"M312 68L299 130Q312 135 325 130Z\" fill=\"#f9e79f\" stroke=\"#333\" stroke-width=\"2\"/><path d=\"M325 130L312 68Q325 63 338 68Z\" fill=\"#d6eaf8\" stroke=\"#333\" stroke-width=\"2\"/><path d=\"M338 68L325 130Q338 135 351 130Z\" fill=\"#f9e79f\" stroke=\"#333\" stroke-width=\"2\"/><path d=\"M351 130L338 68Q351 63 364 68Z\" fill=\"#d6eaf8\" stroke=\"#333\" stroke-width=\"2\"/><path d=\"M364 68L351 130Q364 135 377 130Z\" fill=\"#f9e79f\" stroke=\"#333\" stroke-width=\"2\"/><path d=\"M377 130L364 68Q377 63 390 68Z\" fill=\"#d6eaf8\" stroke=\"#333\" stroke-width=\"2\"/><path d=\"M390 68L377 130Q390 135 403 130Z\" fill=\"#f9e79f\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"292\" y=\"53\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">length = half circumference = πr</text><text x=\"292\" y=\"155\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">breadth = r</text><text x=\"215\" y=\"185\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"14\">Area = πr × r = πr²</text></svg>",
+       "say": "Cut a circle into 16 equal parts and join them up and down. It is nearly a rectangle. Its length is half the circumference and its breadth is the radius. So the area is pi r square."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Area of a circle",
+     "items": [
+      "Circumference = 2πr = πd. Area = **πr²**. π = 22/7 or 3.14.",
+      "Radius 21 → 22/7 × 441 = 1386 sq cm.",
+      "**To find the radius:** area 3850. r² = 3850 × 7 ÷ 22 = 1225. r = 35.",
+      "**From the circumference:** circumference 88 → r = 14 → area 616.",
+      "Semicircle: ½πr². Quarter circle: ¼πr².",
+      "If the radius is doubled, the circumference is doubled, but the area becomes 4 times."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Learn by heart (π = 22/7)",
+     "head": [
+      "Radius",
+      "Circumference",
+      "Area"
+     ],
+     "rows": [
+      [
+       "7",
+       "44",
+       "154"
+      ],
+      [
+       "10.5",
+       "66",
+       "346.5"
+      ],
+      [
+       "14",
+       "88",
+       "616"
+      ],
+      [
+       "17.5",
+       "110",
+       "962.5"
+      ],
+      [
+       "21",
+       "132",
+       "1386"
+      ],
+      [
+       "28",
+       "176",
+       "2464"
+      ],
+      [
+       "35",
+       "220",
+       "3850"
+      ]
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Road and shaded part",
+   "goal": "Big − small",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 180\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><circle cx=\"95\" cy=\"88\" r=\"76\" fill=\"#f5cba7\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"95\" cy=\"88\" r=\"58\" fill=\"#d5f5e3\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"95\" y1=\"88\" x2=\"153\" y2=\"88\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><line x1=\"95\" y1=\"88\" x2=\"136.06297524597863\" y2=\"151.95179484540014\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"118\" y=\"82\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">21</text><text x=\"84\" y=\"128\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">24.5</text><text x=\"195\" y=\"48\" fill=\"#222\" font-size=\"13\">Garden: inner radius 21</text><text x=\"195\" y=\"72\" fill=\"#222\" font-size=\"13\">With road: 21 + 3.5 = 24.5</text><text x=\"195\" y=\"100\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Road = π × (R − r) × (R + r)</text><text x=\"195\" y=\"126\" fill=\"#222\" font-size=\"13\">= 22/7 × 3.5 × 45.5</text><text x=\"195\" y=\"150\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"13\">= 500.5 sq m</text></svg>",
+       "say": "The radius of the garden is 21 metres. With the road it is 24.5 metres. The area of the road is the difference of the two circles, 500.5 square metres."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Road and shaded part",
+     "items": [
+      "**Circular road = πR² − πr² = π(R − r)(R + r).**",
+      "If the road is outside, R = r + width. If it is inside, inner radius = R − width.",
+      "**Road around a rectangle:** outer length = length + 2 × width. The width is added **on both sides**.",
+      "**Square in a circle:** diagonal of the square = diameter of the circle. Side 7 → diagonal 7√2, r² = 24.5.",
+      "Circle = 22/7 × 24.5 = 77. Square = 49. Shaded part 28.",
+      "**Circle in a square:** diameter = side of the square. Side 14 → 196 − 154 = 42."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Estimate on graph paper",
+   "goal": "Count the squares",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Estimate on graph paper",
+     "items": [
+      "We can find the approximate area of any closed figure on graph paper.",
+      "A full square: count 1. More than half: count 1.",
+      "Exactly half: count ½. Less than half: **leave it**.",
+      "**Example:** full 13, more than half 11, half 0. About 24 sq cm.",
+      "The smaller the squares, the more exact the estimate."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Formulae",
+   "goal": "all formulae in one table",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulae",
+     "head": [
+      "What",
+      "Formula",
+      "Signs / unit"
+     ],
+     "rows": [
+      [
+       "Parallelogram",
+       "base × height",
+       "sq cm"
+      ],
+      [
+       "Rhombus",
+       "½ × product of the diagonals",
+       "sq cm"
+      ],
+      [
+       "Trapezium",
+       "½ × sum of the parallel sides × height",
+       "sq cm"
+      ],
+      [
+       "Triangle",
+       "½ × base × height",
+       "sq cm"
+      ],
+      [
+       "Heron",
+       "√[s(s − a)(s − b)(s − c)]",
+       "s = semiperimeter"
+      ],
+      [
+       "Equilateral triangle",
+       "(√3/4) × side²",
+       "sq cm"
+      ],
+      [
+       "Circle",
+       "πr²",
+       "circumference 2πr"
+      ],
+      [
+       "Circular road",
+       "π(R − r)(R + r)",
+       "sq m"
+      ]
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Square, rectangle: area and perimeter",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "Diagonal = side × √2 → side = 16 ÷ √2 = 16√2 ÷ 2 = 8√2 cm."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "Look at the unit: cm (perimeter) or sq.cm (area)."
+     ]
+    }
+   ],
+   "say": [
+    "Perimeter is the fence round the edge (a length), area is the land inside (square units)."
+   ],
+   "keys": [
+    "m7sqArea"
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Figure: combined shape (perimeter, area, missing side) — 2 questions",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "The rule",
+     "items": [
+      "Full rectangle − the cut part"
+     ]
+    }
+   ],
+   "say": [
+    "Full rectangle − the cut part"
+   ],
+   "keys": [
+    "figRect2"
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Figure: path around a rectangular garden",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "Strips: 2 × 80 × 1.5 = 240, and the short sides 2 × 27 × 1.5 = 81 → 321 sq.m."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "Outside road: add 2w to length and breadth; inside road: subtract 2w."
+     ]
+    }
+   ],
+   "say": [
+    "A road round a garden is like a photo frame: (outer rectangle) − (inner rectangle). The"
+   ],
+   "keys": [
+    "m7road"
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Area of a trapezium",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "The rule",
+     "items": [
+      "(sum of parallel sides) × height ÷ 2"
+     ]
+    }
+   ],
+   "say": [
+    "(sum of parallel sides) × height ÷ 2"
+   ],
+   "keys": [
+    "g2_trap"
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Heron's formula and medians",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "The rule",
+     "items": [
+      "Area = √(s(s − a)(s − b)(s − c))"
+     ]
+    }
+   ],
+   "say": [
+    "Area = √(s(s − a)(s − b)(s − c))"
+   ],
+   "keys": [
+    "g2_heronMed"
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "Circle: circumference, fencing, area",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "Semicircumference − diameter = 22/7 r − 2r = 8r/7 = 8 → r = 8 × 7/8 = 7; area = 22/7 × 7² = 154."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "Circle the word \"diameter\" or \"radius\" in the question first."
+     ]
+    }
+   ],
+   "say": [
+    "Circumference = 22/7 × diameter — a wheel turning once goes a bit over 3 diameters."
+   ],
+   "keys": [
+    "m7circle"
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "Circular ring / circle minus square (figure)",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "With π = 22/7, remember the radii that are multiples of 7: r = 7 → πr² = 154, r = 14 → 616."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "R² − r² = (R + r)(R − r). It makes big numbers small."
+     ]
+    }
+   ],
+   "say": [
+    "Area of a circle = πr². The ring between two circles with the same centre ="
+   ],
+   "keys": [
+    "n8m_ring"
+   ],
+   "n": 20
+  },
+  {
+   "t": "step",
+   "title": "Area of a trapezium",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "Average of the parallel sides × height. It is the same as a rectangle of that length."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "If the area is given, height = 2 × area ÷ (sum of the parallel sides)."
+     ]
+    }
+   ],
+   "say": [
+    "Area of a trapezium = ½ × (sum of the parallel sides) × the perpendicular distance"
+   ],
+   "keys": [
+    "n8m_trap"
+   ],
+   "n": 21
+  },
+  {
+   "t": "step",
+   "title": "Types of questions and how to solve them",
+   "goal": "Know the type, then use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Type",
+      "How to know it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Find the height or base",
+       "Area given",
+       "Turn the formula around"
+      ],
+      [
+       "Rhombus",
+       "Diagonal, side or perimeter",
+       "Half diagonals + Pythagoras"
+      ],
+      [
+       "Three sides",
+       "No height given",
+       "Heron's formula"
+      ],
+      [
+       "Road",
+       "Around or inside",
+       "Big − small"
+      ],
+      [
+       "Shaded part",
+       "One figure inside another",
+       "Big − small"
+      ],
+      [
+       "Circumference ↔ area",
+       "One is given",
+       "First find the radius"
+      ],
+      [
+       "How many times",
+       "Side or radius changes",
+       "Square of the times"
+      ]
+     ]
+    }
+   ],
+   "n": 22
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "Follow every step",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "The side of an equilateral triangle is 10 cm. What is its area?",
+       "(√3/4) × 100 → **25√3 sq cm**."
+      ],
+      [
+       "Sides 13, 14, 15 cm. What is the area of the triangle?",
+       "s = 21. 21 × 8 × 7 × 6 = 7056. Square root → **84 sq cm**."
+      ],
+      [
+       "A road 3.5 m wide goes around a garden of diameter 84 m. What is the area of the road?",
+       "r = 42, R = 45.5. 22/7 × 3.5 × 87.5 → **962.5 sq m**."
+      ],
+      [
+       "The perimeter of a square is 48 cm. What is its diagonal?",
+       "Side 12 → **12√2 cm**."
+      ],
+      [
+       "A square of side 7 cm is inscribed in a circle. What is the part of the circle outside the square?",
+       "77 − 49 → **28 sq cm**."
+      ],
+      [
+       "One diagonal of a rhombus is 30 and its area is 240. What is its perimeter?",
+       "Other diagonal 480 ÷ 30 = 16. Side √(225 + 64) = 17 → **68 cm**."
+      ],
+      [
+       "The area of a trapezium is 115, height 10, one parallel side 9. What is the other?",
+       "230 ÷ 10 = 23. 23 − 9 → **14 cm**."
+      ],
+      [
+       "The area of a circle is 1386 sq cm. What is its circumference?",
+       "r² = 441, r = 21 → **132 cm**."
+      ],
+      [
+       "A field PQRS has sides 170, 250, 100, 240 m and diagonal PR 260 m. What is its area in hectares?",
+       "PQR: s = 340, area 20,400. PRS (100, 240, 260) is right angled: 12,000. Sum 32,400 sq m → **3.24 hectares**."
+      ],
+      [
+       "A road 2 m wide goes around the outside of a garden 20 m × 15 m. What is the area of the road?",
+       "Outer 24 × 19 = 456. Inner 300 → **156 sq m**."
+      ],
+      [
+       "The length of a rectangle is increased by 20% and the breadth is reduced by 20%. What is the change in area?",
+       "1.2 × 0.8 = 0.96 → **4% less**."
+      ],
+      [
+       "The radius of a circle is increased by 10%. By what per cent does the area increase?",
+       "1.1 × 1.1 = 1.21 → **21%**."
+      ]
+     ]
+    }
+   ],
+   "n": 23
+  },
+  {
+   "t": "step",
+   "title": "Try it yourself",
+   "goal": "Cover the answer and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "15 questions, answer in brackets",
+     "items": [
+      "Parallelogram: base 18, height 11? [198 sq cm]",
+      "Parallelogram: area 29.6, base 8. Height? [3.7 cm]",
+      "Diagonals of a rhombus 15 and 24? [180 sq cm]",
+      "Parallel sides 13 and 9, height 8? [88 sq cm]",
+      "Triangle 39, 42, 45? [756 sq cm]",
+      "Circle, radius 28? [2464 sq cm]",
+      "The area of a circle is 176 sq cm. Square of the radius? [56]",
+      "Diameter 42 m, road 3.5 m? [500.5 sq m]",
+      "1 hectare = how many sq m? [10,000]",
+      "The diagonal of a square is 10. Area? [50]",
+      "Right angled triangle 5, 12, 13? [30]",
+      "Radius 3 times. How many times is the area? [9]",
+      "Largest circle in a square of side 14 cm? [154 sq cm]",
+      "Semicircle of radius 14 cm? [308 sq cm]",
+      "Graph: full 10, more than half 6, half 4? [18]"
+     ]
+    }
+   ],
+   "n": 24
+  },
+  {
+   "t": "step",
+   "title": "Revision: the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is ready",
+     "items": [
+      "Parallelogram: base × height. Triangle: half of it.",
+      "Rhombus: ½ × diagonal × diagonal.",
+      "Trapezium: ½ × sum × height.",
+      "Three sides → Heron. s is half the perimeter.",
+      "Circle πr², circumference 2πr.",
+      "Road and shaded part: big − small.",
+      "1 hectare = 10,000 sq m."
+     ]
+    }
+   ],
+   "n": 25
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Pairs in Heron's formula",
+       "Do not finish the product. Make pairs of factors: 34 × 17 × 9 × 8 = 17² × 2 × 9 × 8 = 17² × 12²."
+      ],
+      [
+       "Spot the right angle",
+       "If you see 5-12-13 or 10-24-26, you do not need Heron. ½ × the two smaller sides."
+      ],
+      [
+       "Multiples of 7",
+       "If the radius is a multiple of 7, multiply 154 by the square of the times. 21 → 154 × 9 = 1386."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 26
+  },
+  {
+   "t": "trap",
+   "title": "Common mistakes",
+   "items": [
+    "If the diameter is given, do not use it as the radius.",
+    "In a trapezium or parallelogram the slanting side is not the height.",
+    "In Heron's formula take half the perimeter, not the full one.",
+    "In a road around a rectangle, children add the width only once. Add it twice.",
+    "Do not subtract the radii first and then square: (R − r)² ≠ R² − r².",
+    "Do not take the length of the slanting side as the height, and do not forget the ½."
+   ]
+  }
+ ]
+}

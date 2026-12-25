@@ -1,0 +1,1364 @@
+{
+ "id": "n8s_comp",
+ "lesson": "द्रव्याचे संघटन",
+ "full": 1,
+ "title": "Composition of Matter",
+ "sub": "Solid, liquid, gas, intermolecular force, element, compound, mixture, organic, inorganic and complex compounds, solution, colloid, suspension, molecular formula, valency, cross multiplication",
+ "read_min": 50,
+ "paper_q": "About 2 questions",
+ "src": "Balbharati Std 7-8 (own words); past NMMS papers 2020-2026",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 2,
+     "topic": "Matter → Type",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_s_comp_what",
+      "n8f_s_comp_who",
+      "n8f_s_comp_not",
+      "n8f_s_comp_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Mixture → Type",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_s_comp_what",
+      "n8f_s_comp_who",
+      "n8f_s_comp_not",
+      "n8f_s_comp_match"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Solution → Type",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_s_comp_what",
+      "n8f_s_comp_who",
+      "n8f_s_comp_not",
+      "n8f_s_comp_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Compound → Type / special point",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_s_comp_what",
+      "n8f_s_comp_who",
+      "n8f_s_comp_not",
+      "n8f_s_comp_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Correct / wrong statement",
+     "form": "Statements",
+     "keys": [
+      "n8f_s_comp_ok",
+      "n8f_s_comp_bad",
+      "n8f_s_comp_two",
+      "n8f_s_comp_all"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Sums",
+     "form": "Solve the example",
+     "keys": [
+      "g2_mole"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Mixed questions of this topic",
+     "form": "Extra practice",
+     "keys": [
+      "tc_sc_matter_who",
+      "tc_sc_matter_what",
+      "tc_sc_matter_match",
+      "tc_sc_matter_stmt",
+      "tc_sc_matter_order",
+      "tc_sc_matter_ok",
+      "tc_sc_matter_bad",
+      "tc_sc_matter_tf",
+      "tc_sc_matter_two",
+      "tc_sc_matter_split"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "How the paper asks it",
+   "goal": "10 past questions, 2020-21, 2021-22, 2022-23, 2023-24, 2024-25, 2025-26",
+   "min": 2,
+   "blocks": [],
+   "say": [
+    "Past NMMS papers have asked 10 questions on this lesson. All of them are given at the end with solutions."
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Composition of Matter",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Three states of matter and the intermolecular force"
+      },
+      {
+       "h": "Element, compound, mixture"
+      },
+      {
+       "h": "Types of compounds: organic, inorganic, complex"
+      },
+      {
+       "h": "Phase: homogeneous and heterogeneous mixtures"
+      },
+      {
+       "h": "Solution, suspension, colloid"
+      },
+      {
+       "h": "Iron and sulphur: mixture or compound"
+      },
+      {
+       "h": "Molecular formula, valency, cross multiplication"
+      }
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Definitions",
+     "items": [
+      "**Intermolecular force:** the force of attraction between the particles of matter.",
+      "**Incompressibility:** the property of keeping the same volume even when pressure is applied.",
+      "**Phase:** a part of matter having uniform composition.",
+      "**Homogeneous mixture:** a mixture in which all the components form one phase.",
+      "**Heterogeneous mixture:** a mixture whose components are distributed into two or more phases.",
+      "**Solution:** a homogeneous mixture of two or more substances.",
+      "**Solvent and solute:** the component in the largest proportion in a solution is the solvent. The components in less proportion are solutes.",
+      "**Suspension:** a heterogeneous mixture of a liquid and a solid. The diameter of its particles is more than 10⁻⁴ m.",
+      "**Colloid:** a heterogeneous mixture in which tiny particles of about 10⁻⁵ m diameter are dispersed.",
+      "**Molecular formula:** a formula that shows how many atoms of each element are present in one molecule.",
+      "**Valency:** a number that shows the ability of an atom to join another atom by chemical bonds."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Three states of matter",
+   "goal": "The force between particles decides",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 170\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"8\" y=\"30\" width=\"120\" height=\"90\" fill=\"#fdfefe\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"68\" y=\"20\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Solid</text><text x=\"68\" y=\"140\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">very close, in place</text><circle cx=\"20\" cy=\"64\" r=\"7\" fill=\"#5dade2\" stroke=\"#444\" stroke-width=\"2\"/><circle cx=\"36\" cy=\"64\" r=\"7\" fill=\"#5dade2\" stroke=\"#444\" stroke-width=\"2\"/><circle cx=\"52\" cy=\"64\" r=\"7\" fill=\"#5dade2\" stroke=\"#444\" stroke-width=\"2\"/><circle cx=\"68\" cy=\"64\" r=\"7\" fill=\"#5dade2\" stroke=\"#444\" stroke-width=\"2\"/><circle cx=\"84\" cy=\"64\" r=\"7\" fill=\"#5dade2\" stroke=\"#444\" stroke-width=\"2\"/><circle cx=\"100\" cy=\"64\" r=\"7\" fill=\"#5dade2\" stroke=\"#444\" stroke-width=\"2\"/><circle cx=\"116\" cy=\"64\" r=\"7\" fill=\"#5dade2\" stroke=\"#444\" stroke-width=\"2\"/><circle cx=\"20\" cy=\"80\" r=\"7\" fill=\"#5dade2\" stroke=\"#444\" stroke-width=\"2\"/><circle cx=\"36\" cy=\"80\" r=\"7\" fill=\"#5dade2\" stroke=\"#444\" stroke-width=\"2\"/><circle cx=\"52\" cy=\"80\" r=\"7\" fill=\"#5dade2\" stroke=\"#444\" stroke-width=\"2\"/><circle cx=\"68\" cy=\"80\" r=\"7\" fill=\"#5dade2\" stroke=\"#444\" stroke-width=\"2\"/><circle cx=\"84\" cy=\"80\" r=\"7\" fill=\"#5dade2\" stroke=\"#444\" stroke-width=\"2\"/><circle cx=\"100\" cy=\"80\" r=\"7\" fill=\"#5dade2\" stroke=\"#444\" stroke-width=\"2\"/><circle cx=\"116\" cy=\"80\" r=\"7\" fill=\"#5dade2\" stroke=\"#444\" stroke-width=\"2\"/><circle cx=\"20\" cy=\"96\" r=\"7\" fill=\"#5dade2\" stroke=\"#444\" stroke-width=\"2\"/><circle cx=\"36\" cy=\"96\" r=\"7\" fill=\"#5dade2\" stroke=\"#444\" stroke-width=\"2\"/><circle cx=\"52\" cy=\"96\" r=\"7\" fill=\"#5dade2\" stroke=\"#444\" stroke-width=\"2\"/><circle cx=\"68\" cy=\"96\" r=\"7\" fill=\"#5dade2\" stroke=\"#444\" stroke-width=\"2\"/><circle cx=\"84\" cy=\"96\" r=\"7\" fill=\"#5dade2\" stroke=\"#444\" stroke-width=\"2\"/><circle cx=\"100\" cy=\"96\" r=\"7\" fill=\"#5dade2\" stroke=\"#444\" stroke-width=\"2\"/><circle cx=\"116\" cy=\"96\" r=\"7\" fill=\"#5dade2\" stroke=\"#444\" stroke-width=\"2\"/><circle cx=\"20\" cy=\"112\" r=\"7\" fill=\"#5dade2\" stroke=\"#444\" stroke-width=\"2\"/><circle cx=\"36\" cy=\"112\" r=\"7\" fill=\"#5dade2\" stroke=\"#444\" stroke-width=\"2\"/><circle cx=\"52\" cy=\"112\" r=\"7\" fill=\"#5dade2\" stroke=\"#444\" stroke-width=\"2\"/><circle cx=\"68\" cy=\"112\" r=\"7\" fill=\"#5dade2\" stroke=\"#444\" stroke-width=\"2\"/><circle cx=\"84\" cy=\"112\" r=\"7\" fill=\"#5dade2\" stroke=\"#444\" stroke-width=\"2\"/><circle cx=\"100\" cy=\"112\" r=\"7\" fill=\"#5dade2\" stroke=\"#444\" stroke-width=\"2\"/><circle cx=\"116\" cy=\"112\" r=\"7\" fill=\"#5dade2\" stroke=\"#444\" stroke-width=\"2\"/><rect x=\"155\" y=\"30\" width=\"120\" height=\"90\" fill=\"#fdfefe\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"215\" y=\"20\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Liquid</text><text x=\"215\" y=\"140\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">medium gap, flow</text><circle cx=\"168\" cy=\"108\" r=\"7\" fill=\"#5dade2\" stroke=\"#444\" stroke-width=\"2\"/><circle cx=\"188\" cy=\"111\" r=\"7\" fill=\"#5dade2\" stroke=\"#444\" stroke-width=\"2\"/><circle cx=\"209\" cy=\"106\" r=\"7\" fill=\"#5dade2\" stroke=\"#444\" stroke-width=\"2\"/><circle cx=\"230\" cy=\"110\" r=\"7\" fill=\"#5dade2\" stroke=\"#444\" stroke-width=\"2\"/><circle cx=\"252\" cy=\"107\" r=\"7\" fill=\"#5dade2\" stroke=\"#444\" stroke-width=\"2\"/><circle cx=\"176\" cy=\"88\" r=\"7\" fill=\"#5dade2\" stroke=\"#444\" stroke-width=\"2\"/><circle cx=\"199\" cy=\"90\" r=\"7\" fill=\"#5dade2\" stroke=\"#444\" stroke-width=\"2\"/><circle cx=\"221\" cy=\"86\" r=\"7\" fill=\"#5dade2\" stroke=\"#444\" stroke-width=\"2\"/><circle cx=\"243\" cy=\"89\" r=\"7\" fill=\"#5dade2\" stroke=\"#444\" stroke-width=\"2\"/><circle cx=\"262\" cy=\"92\" r=\"7\" fill=\"#5dade2\" stroke=\"#444\" stroke-width=\"2\"/><circle cx=\"186\" cy=\"72\" r=\"7\" fill=\"#5dade2\" stroke=\"#444\" stroke-width=\"2\"/><circle cx=\"212\" cy=\"69\" r=\"7\" fill=\"#5dade2\" stroke=\"#444\" stroke-width=\"2\"/><circle cx=\"236\" cy=\"71\" r=\"7\" fill=\"#5dade2\" stroke=\"#444\" stroke-width=\"2\"/><circle cx=\"258\" cy=\"74\" r=\"7\" fill=\"#5dade2\" stroke=\"#444\" stroke-width=\"2\"/><rect x=\"302\" y=\"30\" width=\"120\" height=\"90\" fill=\"#fdfefe\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"362\" y=\"20\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Gas</text><text x=\"362\" y=\"140\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">far apart, free</text><circle cx=\"318\" cy=\"45\" r=\"7\" fill=\"#5dade2\" stroke=\"#444\" stroke-width=\"2\"/><circle cx=\"360\" cy=\"60\" r=\"7\" fill=\"#5dade2\" stroke=\"#444\" stroke-width=\"2\"/><circle cx=\"402\" cy=\"44\" r=\"7\" fill=\"#5dade2\" stroke=\"#444\" stroke-width=\"2\"/><circle cx=\"332\" cy=\"88\" r=\"7\" fill=\"#5dade2\" stroke=\"#444\" stroke-width=\"2\"/><circle cx=\"385\" cy=\"95\" r=\"7\" fill=\"#5dade2\" stroke=\"#444\" stroke-width=\"2\"/><circle cx=\"410\" cy=\"72\" r=\"7\" fill=\"#5dade2\" stroke=\"#444\" stroke-width=\"2\"/><circle cx=\"350\" cy=\"110\" r=\"7\" fill=\"#5dade2\" stroke=\"#444\" stroke-width=\"2\"/><text x=\"215\" y=\"162\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"12\">Intermolecular force: strong → moderate → very weak</text></svg>",
+       "say": "In a solid the particles are very close and stay in place. In a liquid they are at a medium distance and flow. In a gas they are far apart and free."
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Shape and volume",
+     "head": [
+      "State",
+      "Volume",
+      "Shape",
+      "Compressibility"
+     ],
+     "rows": [
+      [
+       "Solid",
+       "Definite",
+       "Definite",
+       "Negligible"
+      ],
+      [
+       "Liquid",
+       "Definite",
+       "Indefinite",
+       "Very small"
+      ],
+      [
+       "Gas",
+       "Indefinite",
+       "Indefinite",
+       "Very high"
+      ]
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Particles and force",
+     "head": [
+      "State",
+      "Intermolecular force",
+      "Distance between particles",
+      "Special property"
+     ],
+     "rows": [
+      [
+       "Solid",
+       "Strong",
+       "Minimum",
+       "Rigid, plastic or elastic"
+      ],
+      [
+       "Liquid",
+       "Moderate",
+       "Moderate",
+       "Fluid"
+      ],
+      [
+       "Gas",
+       "Very weak",
+       "Very large",
+       "Fluid"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "The particles of a solid **vibrate** at their own places. So the shape does not change.",
+      "A liquid takes the shape of the vessel in which it is kept.",
+      "A gas occupies all the space available."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Element, compound and mixture",
+   "goal": "Classification by chemical composition",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"8\" y=\"30\" width=\"120\" height=\"90\" fill=\"#fdfefe\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"68\" y=\"20\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Element</text><text x=\"68\" y=\"140\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">only one type of atoms</text><circle cx=\"25\" cy=\"50\" r=\"7\" fill=\"#5dade2\" stroke=\"#444\" stroke-width=\"2\"/><circle cx=\"37\" cy=\"50\" r=\"7\" fill=\"#5dade2\" stroke=\"#444\" stroke-width=\"2\"/><circle cx=\"75\" cy=\"62\" r=\"7\" fill=\"#5dade2\" stroke=\"#444\" stroke-width=\"2\"/><circle cx=\"87\" cy=\"62\" r=\"7\" fill=\"#5dade2\" stroke=\"#444\" stroke-width=\"2\"/><circle cx=\"35\" cy=\"85\" r=\"7\" fill=\"#5dade2\" stroke=\"#444\" stroke-width=\"2\"/><circle cx=\"47\" cy=\"85\" r=\"7\" fill=\"#5dade2\" stroke=\"#444\" stroke-width=\"2\"/><circle cx=\"90\" cy=\"100\" r=\"7\" fill=\"#5dade2\" stroke=\"#444\" stroke-width=\"2\"/><circle cx=\"102\" cy=\"100\" r=\"7\" fill=\"#5dade2\" stroke=\"#444\" stroke-width=\"2\"/><circle cx=\"48\" cy=\"108\" r=\"7\" fill=\"#5dade2\" stroke=\"#444\" stroke-width=\"2\"/><circle cx=\"60\" cy=\"108\" r=\"7\" fill=\"#5dade2\" stroke=\"#444\" stroke-width=\"2\"/><rect x=\"155\" y=\"30\" width=\"120\" height=\"90\" fill=\"#fdfefe\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"215\" y=\"20\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Compound</text><text x=\"215\" y=\"140\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">different atoms, joined</text><circle cx=\"172\" cy=\"50\" r=\"7\" fill=\"#5dade2\" stroke=\"#444\" stroke-width=\"2\"/><circle cx=\"184\" cy=\"50\" r=\"7\" fill=\"#ec7063\" stroke=\"#444\" stroke-width=\"2\"/><circle cx=\"222\" cy=\"62\" r=\"7\" fill=\"#5dade2\" stroke=\"#444\" stroke-width=\"2\"/><circle cx=\"234\" cy=\"62\" r=\"7\" fill=\"#ec7063\" stroke=\"#444\" stroke-width=\"2\"/><circle cx=\"182\" cy=\"85\" r=\"7\" fill=\"#5dade2\" stroke=\"#444\" stroke-width=\"2\"/><circle cx=\"194\" cy=\"85\" r=\"7\" fill=\"#ec7063\" stroke=\"#444\" stroke-width=\"2\"/><circle cx=\"237\" cy=\"100\" r=\"7\" fill=\"#5dade2\" stroke=\"#444\" stroke-width=\"2\"/><circle cx=\"249\" cy=\"100\" r=\"7\" fill=\"#ec7063\" stroke=\"#444\" stroke-width=\"2\"/><circle cx=\"195\" cy=\"108\" r=\"7\" fill=\"#5dade2\" stroke=\"#444\" stroke-width=\"2\"/><circle cx=\"207\" cy=\"108\" r=\"7\" fill=\"#ec7063\" stroke=\"#444\" stroke-width=\"2\"/><rect x=\"302\" y=\"30\" width=\"120\" height=\"90\" fill=\"#fdfefe\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"362\" y=\"20\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Mixture</text><text x=\"362\" y=\"140\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">different, not joined</text><circle cx=\"319\" cy=\"50\" r=\"7\" fill=\"#5dade2\" stroke=\"#444\" stroke-width=\"2\"/><circle cx=\"331\" cy=\"50\" r=\"7\" fill=\"#5dade2\" stroke=\"#444\" stroke-width=\"2\"/><circle cx=\"369\" cy=\"62\" r=\"7\" fill=\"#ec7063\" stroke=\"#444\" stroke-width=\"2\"/><circle cx=\"381\" cy=\"62\" r=\"7\" fill=\"#ec7063\" stroke=\"#444\" stroke-width=\"2\"/><circle cx=\"329\" cy=\"85\" r=\"7\" fill=\"#ec7063\" stroke=\"#444\" stroke-width=\"2\"/><circle cx=\"341\" cy=\"85\" r=\"7\" fill=\"#ec7063\" stroke=\"#444\" stroke-width=\"2\"/><circle cx=\"384\" cy=\"100\" r=\"7\" fill=\"#5dade2\" stroke=\"#444\" stroke-width=\"2\"/><circle cx=\"396\" cy=\"100\" r=\"7\" fill=\"#5dade2\" stroke=\"#444\" stroke-width=\"2\"/><circle cx=\"342\" cy=\"108\" r=\"7\" fill=\"#5dade2\" stroke=\"#444\" stroke-width=\"2\"/><circle cx=\"354\" cy=\"108\" r=\"7\" fill=\"#5dade2\" stroke=\"#444\" stroke-width=\"2\"/></svg>",
+       "say": "A molecule of an element has only one type of atoms. A molecule of a compound has different atoms joined together. In a mixture, different molecules stay together without being joined."
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Difference",
+     "head": [
+      "Point",
+      "Element",
+      "Compound",
+      "Mixture"
+     ],
+     "rows": [
+      [
+       "Constituent substance",
+       "Only one",
+       "Only one (the compound itself)",
+       "Two or more"
+      ],
+      [
+       "Particles",
+       "Alike",
+       "Alike",
+       "Two or more types"
+      ],
+      [
+       "Bonds",
+       "Identical atoms joined",
+       "Different atoms joined",
+       "Constituents not joined"
+      ],
+      [
+       "Proportion",
+       "—",
+       "Fixed",
+       "Can change"
+      ],
+      [
+       "Properties",
+       "—",
+       "Different from the constituents",
+       "Properties of constituents are retained"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "**Water (compound):** the proportion of oxygen and hydrogen by weight is always **8 : 1**.",
+      "**Milk (mixture):** water, lactose, fats and proteins. Cow milk has 3–5% fats, while buffalo milk has 6–9%.",
+      "**Air (mixture):** N₂, O₂, Ar, H₂O, CO₂.",
+      "**Alloys:** brass = copper + zinc. Bronze = copper + tin."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Types of elements",
+   "goal": "Lustre and malleability",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Types of elements",
+     "items": [
+      "Iron, copper and aluminium **shine** when rubbed. They flatten when hammered. These are **metals**.",
+      "Coal (carbon) is **dull**. It breaks into pieces when hammered. It is a **nonmetal**.",
+      "Some elements show properties of both. They are called **metalloids**."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Types of compounds",
+   "goal": "What remains after heating",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Three types",
+     "head": [
+      "Type",
+      "How to recognise",
+      "Examples"
+     ],
+     "rows": [
+      [
+       "Organic (carbon compounds)",
+       "Burn to form gases; black carbon may remain",
+       "Sugar, glucose, urea, camphor, proteins, petrol"
+      ],
+      [
+       "Inorganic",
+       "Decompose and leave a residue",
+       "Common salt, soda, rust, blue vitriol, limestone"
+      ],
+      [
+       "Complex",
+       "A metal atom at the centre",
+       "Chlorophyll, hemoglobin, vitamin B-12"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "Chlorophyll: **magnesium**. Hemoglobin: **iron**. Vitamin B-12 (cyanocobalamine): **cobalt**.",
+      "If combustion is not complete, black carbon of the organic compound remains behind."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Counting phases",
+   "goal": "Homogeneous or heterogeneous",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Examples",
+     "head": [
+      "Matter",
+      "Phases",
+      "Type"
+     ],
+     "rows": [
+      [
+       "Sea water",
+       "1",
+       "Homogeneous"
+      ],
+      [
+       "Blue vitriol + water",
+       "1",
+       "Homogeneous"
+      ],
+      [
+       "Air",
+       "1",
+       "Homogeneous"
+      ],
+      [
+       "Sand + water",
+       "2",
+       "Heterogeneous"
+      ],
+      [
+       "Oil + water",
+       "2",
+       "Heterogeneous"
+      ],
+      [
+       "Blue vitriol + sand",
+       "2",
+       "Heterogeneous"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "All the raindrops in one container together form a **single** phase. The same is true for a heap of stones.",
+      "Liquids that do not mix with each other are separate phases."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Solution, colloid and suspension",
+   "goal": "Size of particles and light",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 180\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><path d=\"M25 40 V135 H115 V40\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"26\" y=\"58\" width=\"88\" height=\"76\" fill=\"#d6eaf8\" stroke=\"#d6eaf8\" stroke-width=\"2\"/><text x=\"70\" y=\"26\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Solution</text><text x=\"70\" y=\"153\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">salt + water</text><text x=\"70\" y=\"170\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">transparent</text><path d=\"M170 40 V135 H260 V40\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"171\" y=\"58\" width=\"88\" height=\"76\" fill=\"#f4f6f6\" stroke=\"#f4f6f6\" stroke-width=\"2\"/><circle cx=\"180\" cy=\"66\" r=\"1.6\" fill=\"#b9770e\" stroke=\"#b9770e\" stroke-width=\"2\"/><circle cx=\"217\" cy=\"89\" r=\"1.6\" fill=\"#b9770e\" stroke=\"#b9770e\" stroke-width=\"2\"/><circle cx=\"182\" cy=\"112\" r=\"1.6\" fill=\"#b9770e\" stroke=\"#b9770e\" stroke-width=\"2\"/><circle cx=\"219\" cy=\"73\" r=\"1.6\" fill=\"#b9770e\" stroke=\"#b9770e\" stroke-width=\"2\"/><circle cx=\"184\" cy=\"96\" r=\"1.6\" fill=\"#b9770e\" stroke=\"#b9770e\" stroke-width=\"2\"/><circle cx=\"221\" cy=\"119\" r=\"1.6\" fill=\"#b9770e\" stroke=\"#b9770e\" stroke-width=\"2\"/><circle cx=\"186\" cy=\"80\" r=\"1.6\" fill=\"#b9770e\" stroke=\"#b9770e\" stroke-width=\"2\"/><circle cx=\"223\" cy=\"103\" r=\"1.6\" fill=\"#b9770e\" stroke=\"#b9770e\" stroke-width=\"2\"/><circle cx=\"188\" cy=\"126\" r=\"1.6\" fill=\"#b9770e\" stroke=\"#b9770e\" stroke-width=\"2\"/><circle cx=\"225\" cy=\"87\" r=\"1.6\" fill=\"#b9770e\" stroke=\"#b9770e\" stroke-width=\"2\"/><circle cx=\"190\" cy=\"110\" r=\"1.6\" fill=\"#b9770e\" stroke=\"#b9770e\" stroke-width=\"2\"/><circle cx=\"227\" cy=\"71\" r=\"1.6\" fill=\"#b9770e\" stroke=\"#b9770e\" stroke-width=\"2\"/><circle cx=\"192\" cy=\"94\" r=\"1.6\" fill=\"#b9770e\" stroke=\"#b9770e\" stroke-width=\"2\"/><circle cx=\"229\" cy=\"117\" r=\"1.6\" fill=\"#b9770e\" stroke=\"#b9770e\" stroke-width=\"2\"/><circle cx=\"194\" cy=\"78\" r=\"1.6\" fill=\"#b9770e\" stroke=\"#b9770e\" stroke-width=\"2\"/><circle cx=\"231\" cy=\"101\" r=\"1.6\" fill=\"#b9770e\" stroke=\"#b9770e\" stroke-width=\"2\"/><circle cx=\"196\" cy=\"124\" r=\"1.6\" fill=\"#b9770e\" stroke=\"#b9770e\" stroke-width=\"2\"/><circle cx=\"233\" cy=\"85\" r=\"1.6\" fill=\"#b9770e\" stroke=\"#b9770e\" stroke-width=\"2\"/><circle cx=\"198\" cy=\"108\" r=\"1.6\" fill=\"#b9770e\" stroke=\"#b9770e\" stroke-width=\"2\"/><circle cx=\"235\" cy=\"69\" r=\"1.6\" fill=\"#b9770e\" stroke=\"#b9770e\" stroke-width=\"2\"/><circle cx=\"200\" cy=\"92\" r=\"1.6\" fill=\"#b9770e\" stroke=\"#b9770e\" stroke-width=\"2\"/><circle cx=\"237\" cy=\"115\" r=\"1.6\" fill=\"#b9770e\" stroke=\"#b9770e\" stroke-width=\"2\"/><circle cx=\"202\" cy=\"76\" r=\"1.6\" fill=\"#b9770e\" stroke=\"#b9770e\" stroke-width=\"2\"/><circle cx=\"239\" cy=\"99\" r=\"1.6\" fill=\"#b9770e\" stroke=\"#b9770e\" stroke-width=\"2\"/><text x=\"215\" y=\"26\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Colloid</text><text x=\"215\" y=\"153\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">milk + water</text><text x=\"215\" y=\"170\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">translucent</text><path d=\"M315 40 V135 H405 V40\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"316\" y=\"58\" width=\"88\" height=\"76\" fill=\"#d6eaf8\" stroke=\"#d6eaf8\" stroke-width=\"2\"/><circle cx=\"326\" cy=\"70\" r=\"4\" fill=\"#a04000\" stroke=\"#6e2c00\" stroke-width=\"2\"/><circle cx=\"355\" cy=\"101\" r=\"4\" fill=\"#a04000\" stroke=\"#6e2c00\" stroke-width=\"2\"/><circle cx=\"384\" cy=\"76\" r=\"4\" fill=\"#a04000\" stroke=\"#6e2c00\" stroke-width=\"2\"/><circle cx=\"343\" cy=\"107\" r=\"4\" fill=\"#a04000\" stroke=\"#6e2c00\" stroke-width=\"2\"/><circle cx=\"372\" cy=\"82\" r=\"4\" fill=\"#a04000\" stroke=\"#6e2c00\" stroke-width=\"2\"/><circle cx=\"331\" cy=\"113\" r=\"4\" fill=\"#a04000\" stroke=\"#6e2c00\" stroke-width=\"2\"/><circle cx=\"360\" cy=\"88\" r=\"4\" fill=\"#a04000\" stroke=\"#6e2c00\" stroke-width=\"2\"/><circle cx=\"389\" cy=\"119\" r=\"4\" fill=\"#a04000\" stroke=\"#6e2c00\" stroke-width=\"2\"/><circle cx=\"348\" cy=\"94\" r=\"4\" fill=\"#a04000\" stroke=\"#6e2c00\" stroke-width=\"2\"/><circle cx=\"377\" cy=\"125\" r=\"4\" fill=\"#a04000\" stroke=\"#6e2c00\" stroke-width=\"2\"/><circle cx=\"336\" cy=\"100\" r=\"4\" fill=\"#a04000\" stroke=\"#6e2c00\" stroke-width=\"2\"/><circle cx=\"365\" cy=\"75\" r=\"4\" fill=\"#a04000\" stroke=\"#6e2c00\" stroke-width=\"2\"/><circle cx=\"394\" cy=\"106\" r=\"4\" fill=\"#a04000\" stroke=\"#6e2c00\" stroke-width=\"2\"/><text x=\"360\" y=\"26\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Suspension</text><text x=\"360\" y=\"153\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">sawdust + water</text><text x=\"360\" y=\"170\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">can be filtered</text></svg>",
+       "say": "A salt solution is transparent. A colloid of milk is translucent. A suspension of sawdust can be separated by filtration."
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Comparison",
+     "head": [
+      "Point",
+      "Solution",
+      "Colloid",
+      "Suspension"
+     ],
+     "rows": [
+      [
+       "Type",
+       "Homogeneous",
+       "Heterogeneous",
+       "Heterogeneous"
+      ],
+      [
+       "Diameter of particles",
+       "Extremely small",
+       "About 10⁻⁵ m",
+       "More than 10⁻⁴ m"
+      ],
+      [
+       "Light",
+       "Passes through",
+       "Part passes, part scatters",
+       "Does not pass through"
+      ],
+      [
+       "Separated by filtration",
+       "No",
+       "No",
+       "Yes"
+      ],
+      [
+       "Example",
+       "Salt water",
+       "Milk, smoke, fog, clouds",
+       "Sawdust + water"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "The pores of filter paper are **larger** than colloid particles. So milk cannot be filtered.",
+      "Smoke is solid in gas. Fog and clouds are liquid in gas."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Types of solutions",
+   "goal": "What is dissolved in what",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Five types of solutions",
+     "head": [
+      "Type",
+      "Examples"
+     ],
+     "rows": [
+      [
+       "Solid in liquid",
+       "Sea water, sugar syrup, solution of blue vitriol"
+      ],
+      [
+       "Liquid in liquid",
+       "Vinegar, dilute sulphuric acid"
+      ],
+      [
+       "Gas in liquid",
+       "Chlorinated water, hydrochloric acid"
+      ],
+      [
+       "Gas in gas",
+       "Air"
+      ],
+      [
+       "Solid in solid",
+       "Brass, steel, stainless steel"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "The composition of a solution is **uniform** everywhere."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "The iron and sulphur activity",
+   "goal": "Mixture versus compound",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "7 g iron filings + 4 g sulphur",
+     "head": [
+      "Action",
+      "Colour",
+      "Magnet"
+     ],
+     "rows": [
+      [
+       "Only mixed",
+       "Black and yellow particles are seen separately",
+       "Iron particles are attracted"
+      ],
+      [
+       "Heated together",
+       "The yellow colour disappears",
+       "No effect"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "Mixing gave a **mixture**. The properties of both components were retained.",
+      "Heating caused a chemical combination. A new **compound**, **iron sulphide (FeS)**, was formed."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Molecular formula and valency",
+   "goal": "Reading a formula",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Molecular formula and valency",
+     "items": [
+      "H₂O means 2 atoms of hydrogen and 1 atom of oxygen. The small number belongs to the symbol before it.",
+      "The valency of hydrogen is taken as **1**. The number of hydrogens joined to an atom is its valency.",
+      "In a compound each atom forms as many bonds as its valency."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Valency from hydrogen compounds",
+     "head": [
+      "Molecular formula",
+      "Element",
+      "Valency"
+     ],
+     "rows": [
+      [
+       "HCl, HBr, HI",
+       "Cl, Br, I",
+       "1"
+      ],
+      [
+       "NaH",
+       "Na",
+       "1"
+      ],
+      [
+       "H₂O, H₂S",
+       "O, S",
+       "2"
+      ],
+      [
+       "NH₃",
+       "N",
+       "3"
+      ],
+      [
+       "CH₄",
+       "C",
+       "4"
+      ]
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Names and formulae for the paper",
+     "head": [
+      "Compound",
+      "Molecular formula"
+     ],
+     "rows": [
+      [
+       "Ammonium chloride (sal ammoniac)",
+       "NH₄Cl"
+      ],
+      [
+       "Sodium carbonate (washing soda)",
+       "Na₂CO₃"
+      ],
+      [
+       "Sodium bicarbonate (baking soda)",
+       "NaHCO₃"
+      ],
+      [
+       "Magnesium chloride",
+       "MgCl₂"
+      ],
+      [
+       "Hydrogen chloride",
+       "HCl"
+      ],
+      [
+       "Methane",
+       "CH₄"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "The symbol of xenon is **Xe**, not Ze.",
+      "Ammonium chloride has nitrogen, hydrogen and chlorine. It has no sodium."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Formula by cross multiplication",
+   "goal": "Valency is known, formula is needed",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 130\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><text x=\"60\" y=\"40\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"26\">C</text><text x=\"150\" y=\"40\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"26\">O</text><text x=\"60\" y=\"105\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"22\">4</text><text x=\"150\" y=\"105\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"22\">2</text><line x1=\"70\" y1=\"88\" x2=\"132.0\" y2=\"51.5\" stroke=\"#c0392b\" stroke-width=\"2\"/><polygon points=\"138,48 133.0,55.5 129.0,48.7\" fill=\"#c0392b\"/><line x1=\"140\" y1=\"88\" x2=\"78.0\" y2=\"51.5\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><polygon points=\"72,48 81.0,48.7 77.0,55.5\" fill=\"#1e6bd6\"/><line x1=\"180\" y1=\"65\" x2=\"205.0\" y2=\"65.0\" stroke=\"#222\" stroke-width=\"2\"/><polygon points=\"212,65 203.9,68.9 203.9,61.1\" fill=\"#222\"/><text x=\"250\" y=\"72\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"22\">C₂O₄</text><line x1=\"290\" y1=\"65\" x2=\"331.0\" y2=\"65.0\" stroke=\"#222\" stroke-width=\"2\"/><polygon points=\"338,65 329.9,68.9 329.9,61.1\" fill=\"#222\"/><text x=\"313\" y=\"52\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"13\">÷ 2</text><text x=\"380\" y=\"72\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"24\">CO₂</text></svg>",
+       "say": "The valency of carbon, four, goes below oxygen. The valency of oxygen, two, goes below carbon. Dividing the formula by two gives the formula of carbon dioxide."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Formula by cross multiplication",
+     "items": [
+      "**1.** Write both symbols side by side.",
+      "**2.** Write the valency below each symbol.",
+      "**3.** Exchange the valencies crosswise.",
+      "**4.** Write the numbers obtained at the foot of the symbols.",
+      "**5.** Divide by the common factor to get the smallest whole numbers. The number 1 is not written."
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Examples",
+     "items": [
+      "H (1) and O (2) → H₂O.",
+      "N (3) and H (1) → NH₃.",
+      "Fe (2) and S (2) → Fe₂S₂ → FeS.",
+      "Al (3) and Cl (1) → AlCl₃."
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Formulae",
+   "goal": "all formulae in one table",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulae",
+     "head": [
+      "What",
+      "Formula",
+      "Signs / unit"
+     ],
+     "rows": [
+      [
+       "Proportion by weight in water",
+       "oxygen : hydrogen = 8 : 1",
+       "—"
+      ],
+      [
+       "Weight of oxygen",
+       "water × 8 ÷ 9",
+       "g"
+      ],
+      [
+       "Weight of hydrogen",
+       "water × 1 ÷ 9",
+       "g"
+      ],
+      [
+       "Molecular formula",
+       "cross the valencies, then divide",
+       "—"
+      ]
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Matter → Type",
+   "goal": "10 rows, from the book",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Matter → Type",
+     "head": [
+      "Matter",
+      "Type",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Oxygen (O₂)",
+       "Element",
+       "Two atoms of the same type joined together"
+      ],
+      [
+       "Nitrogen (N₂)",
+       "Element",
+       "Atoms of only one type"
+      ],
+      [
+       "Aluminium",
+       "Element",
+       "Atoms of only one type: a metal"
+      ],
+      [
+       "Water (H₂O)",
+       "Compound",
+       "H and O joined by bonds, fixed proportion"
+      ],
+      [
+       "Carbon dioxide",
+       "Compound",
+       "C and O joined by bonds"
+      ],
+      [
+       "Nitric oxide (NO)",
+       "Compound",
+       "Two types of atoms joined by bonds"
+      ],
+      [
+       "Air",
+       "Mixture",
+       "N₂, O₂, Ar, H₂O, CO₂ molecules are separate"
+      ],
+      [
+       "Brass",
+       "Mixture",
+       "An alloy of copper and zinc"
+      ],
+      [
+       "Bronze",
+       "Mixture",
+       "Copper and tin"
+      ],
+      [
+       "Milk",
+       "Mixture",
+       "Water, lactose, fats, proteins: the proportion changes"
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Oxygen (O₂): Element."
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Mixture → Type",
+   "goal": "8 rows, from the book",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Mixture → Type",
+     "head": [
+      "Mixture",
+      "Type",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Salt water",
+       "Solution (homogeneous)",
+       "Only one phase, transparent"
+      ],
+      [
+       "Sugar syrup",
+       "Solution (homogeneous)",
+       "A solid dissolved in a liquid"
+      ],
+      [
+       "Solution of blue vitriol in water",
+       "Solution (homogeneous)",
+       "Completely dissolved"
+      ],
+      [
+       "Water and milk",
+       "Colloid",
+       "Particles of about 10⁻⁵ m: translucent"
+      ],
+      [
+       "Smoke",
+       "Colloid",
+       "Solid particles in a gas"
+      ],
+      [
+       "Fog / clouds",
+       "Colloid",
+       "Liquid droplets in a gas"
+      ],
+      [
+       "Water and sawdust",
+       "Suspension",
+       "Particles larger than 10⁻⁴ m: can be filtered"
+      ],
+      [
+       "Water and sand",
+       "Suspension",
+       "Solid particles settle at the bottom"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "Look at the diameter of the particles. Solution: smallest, transparent, cannot be filtered. Colloid: about 10⁻⁵ m, translucent, cannot be filtered. Suspension: larger than 10⁻⁴ m, opaque, can be filtered."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Look at the diameter of the particles. Solution: smallest, transparent, cannot be filtered. Colloid: about 10⁻⁵"
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Solution → Type",
+   "goal": "5 rows, from the book",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solution → Type",
+     "head": [
+      "Solution",
+      "Type",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Sea water",
+       "Solid in liquid",
+       "Salts dissolved in water"
+      ],
+      [
+       "Vinegar",
+       "Liquid in liquid",
+       "Acid in water"
+      ],
+      [
+       "Air",
+       "Gas in gas",
+       "A homogeneous mixture of many gases"
+      ],
+      [
+       "Steel / stainless steel",
+       "Solid in solid",
+       "Alloys"
+      ],
+      [
+       "Chlorinated water",
+       "Gas in liquid",
+       "Hydrochloric acid is also of this type"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "Type of solution = which state of solute is \"in what\". Salt in water = solid in liquid. Air = gas in gas. Brass = solid in solid. Chlorinated water = gas in liquid."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Type of solution = which state of solute is \"in what\". Salt in water = solid"
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Compound → Type / special point",
+   "goal": "7 rows, from the book",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Compound → Type / special point",
+     "head": [
+      "Compound",
+      "Type / special point",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Chlorophyll",
+       "Complex compound: magnesium at the centre",
+       "Large complex structure + metal"
+      ],
+      [
+       "Hemoglobin",
+       "Complex compound: iron at the centre",
+       "Pigment in blood"
+      ],
+      [
+       "Cyanocobalamine (vitamin B-12)",
+       "Complex compound: cobalt at the centre",
+       "A vitamin"
+      ],
+      [
+       "Sugar",
+       "Organic compound: black carbon remains on heating",
+       "A carbon compound"
+      ],
+      [
+       "Urea",
+       "Organic compound: contains carbon",
+       "No residue remains on heating"
+      ],
+      [
+       "Limestone",
+       "Inorganic compound: a residue remains on heating",
+       "Not an organic compound"
+      ],
+      [
+       "Blue vitriol",
+       "Inorganic compound: a copper salt",
+       "Residue on heating"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "Give heat. Black carbon left or burnt fully = organic (sugar, urea, camphor). A residue left = inorganic (salt, limestone, blue vitriol). A large structure with a metal at the centre = complex."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Give heat. Black carbon left or burnt fully = organic (sugar, urea, camphor). A residue left"
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "Correct and wrong statements",
+   "goal": "One changed word makes a statement wrong",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Statements",
+     "head": [
+      "Correct ✓",
+      "Wrong ✗ (the trap)"
+     ],
+     "rows": [
+      [
+       "The intermolecular force is very strong in solids.",
+       "The intermolecular force is very weak in solids."
+      ],
+      [
+       "Gases have neither definite shape nor definite volume.",
+       "Gases have a definite volume."
+      ],
+      [
+       "Liquids have a definite volume but no definite shape.",
+       "Liquids have a definite shape."
+      ],
+      [
+       "The proportion by weight of oxygen and hydrogen in water is 8 : 1.",
+       "The proportion by weight of oxygen and hydrogen in water is 1 : 8."
+      ],
+      [
+       "The properties of a compound are different from those of its constituent elements.",
+       "The properties of the constituent elements stay unchanged in a compound."
+      ],
+      [
+       "The properties of the constituent substances are retained in a mixture.",
+       "The properties of the constituent substances are destroyed in a mixture."
+      ],
+      [
+       "If iron filings and sulphur are only mixed, a magnet attracts the iron particles.",
+       "If iron filings and sulphur are only mixed, a magnet has no effect at all."
+      ],
+      [
+       "After iron filings and sulphur are heated together, a magnet has no effect.",
+       "Even after iron filings and sulphur are heated, a magnet separates the iron."
+      ],
+      [
+       "A suspension can be separated by filtration.",
+       "A colloid can be separated easily by filtration."
+      ],
+      [
+       "The component present in the largest proportion in a solution is called the solvent.",
+       "The component present in the smallest proportion in a solution is called the solvent."
+      ],
+      [
+       "Even in the same container, oil and water are separate phases.",
+       "Oil and water together form only one phase."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "In every statement look closely at who, what and when."
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "Assertion and reason",
+   "goal": "Is the reason right, and is it the real reason?",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Examples",
+     "head": [
+      "Assertion (A)",
+      "Reason (R)",
+      "Verdict"
+     ],
+     "rows": [
+      [
+       "Water helps to extinguish fire.",
+       "The properties of a compound are different from those of its constituent elements.",
+       "Both correct, R explains A. H₂ is inflammable and O₂ supports combustion, yet water does neither"
+      ],
+      [
+       "Milk cannot be separated by filtering it through filter paper.",
+       "The diameter of the particles in milk is smaller than the pores of filter paper.",
+       "Both correct, R explains A. A colloid: particles of about 10⁻⁵ m"
+      ],
+      [
+       "Air is a compound.",
+       "The constituent molecules of air are not joined to each other by chemical bonds.",
+       "A wrong, R correct. Air is a mixture; its components are free"
+      ],
+      [
+       "Salt water is transparent.",
+       "Salt dissolves completely in water and forms a homogeneous solution.",
+       "Both correct, R explains A. Only one phase"
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "First see whether the assertion is right, then the reason, and last whether that reason explains it."
+   ],
+   "n": 20
+  },
+  {
+   "t": "step",
+   "title": "Types of questions and how to solve them",
+   "goal": "Know the type, then use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Type",
+      "How to know it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Identify the state",
+       "Shape, volume, compressibility",
+       "Both definite = solid; only volume = liquid; nothing = gas"
+      ],
+      [
+       "Element, compound or mixture",
+       "Air, water, brass",
+       "One symbol, a fixed formula, no formula"
+      ],
+      [
+       "Solution, colloid or suspension",
+       "Milk, smoke, sawdust",
+       "Transparent, translucent, can be filtered"
+      ],
+      [
+       "Proportion by weight",
+       "Weight of water is given",
+       "9 parts: 8 oxygen, 1 hydrogen"
+      ],
+      [
+       "Wrong pair",
+       "Symbol or molecular formula",
+       "Check the valency; remember Xe, Na₂CO₃"
+      ],
+      [
+       "Make the formula",
+       "Two valencies are given",
+       "Cross multiply, then divide"
+      ]
+     ]
+    }
+   ],
+   "n": 21
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "Follow every step",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "How much oxygen and hydrogen are there in 36 g of water?",
+       "Total parts 8 + 1 = 9. One part = 36 ÷ 9 = 4. Oxygen 8 × 4 → **32 g**. Hydrogen → **4 g**."
+      ],
+      [
+       "How much oxygen combines with 5 g of hydrogen to form water?",
+       "8 for every 1, so 5 × 8 → **40 g**."
+      ],
+      [
+       "Write the molecular formula from Al (valency 3) and O (valency 2).",
+       "Cross: 2 below Al, 3 below O. No common factor → **Al₂O₃**."
+      ],
+      [
+       "Write the molecular formula from Mg (2) and O (2).",
+       "Mg₂O₂. Divide by 2 → **MgO**."
+      ],
+      [
+       "What is the valency of sulphur in H₂S?",
+       "Two hydrogens are joined → **2**."
+      ],
+      [
+       "Why is C₂O₄ not the final formula of carbon and oxygen here?",
+       "Both numbers can be divided by 2 → final formula **CO₂**."
+      ],
+      [
+       "A substance has a definite volume but no definite shape. Which state is it?",
+       "It takes the shape of the vessel → **liquid**."
+      ],
+      [
+       "10 g of salt is dissolved in 100 ml of water. Which is the solvent and which is the solute?",
+       "Water in the larger proportion → **solvent**. Salt in the smaller proportion → **solute**."
+      ],
+      [
+       "A mixture of sand, salt and water is filtered. What remains on the paper?",
+       "Salt is dissolved and passes through → **sand** remains."
+      ],
+      [
+       "How many atoms in all are there in NH₄Cl?",
+       "1 nitrogen + 4 hydrogen + 1 chlorine → **6 atoms**."
+      ]
+     ]
+    }
+   ],
+   "n": 22
+  },
+  {
+   "t": "step",
+   "title": "Try it yourself",
+   "goal": "Cover the answer and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "15 questions, answer in brackets",
+     "items": [
+      "Where is the force between particles the strongest? [Solid]",
+      "Which state is the most compressible? [Gas]",
+      "What type of matter is air? [Mixture]",
+      "Components of brass? [Copper and zinc]",
+      "H : O by weight in water? [1 : 8]",
+      "Metal in hemoglobin? [Iron]",
+      "Metal in chlorophyll? [Magnesium]",
+      "Is milk a solution, colloid or suspension? [Colloid]",
+      "How many phases in oil and water? [2]",
+      "What type of solution is vinegar? [Liquid in liquid]",
+      "Valency of nitrogen in NH₃? [3]",
+      "Formula from C (4) and H (1)? [CH₄]",
+      "Formula of baking soda? [NaHCO₃]",
+      "Hydrogen in 27 g of water? [3 g]",
+      "Symbol of xenon? [Xe]"
+     ]
+    }
+   ],
+   "n": 23
+  },
+  {
+   "t": "step",
+   "title": "Revision: the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is ready",
+     "items": [
+      "Solid: strong force. Liquid: moderate. Gas: very weak.",
+      "Compound: fixed proportion, new properties. Mixture: proportion changes, old properties stay.",
+      "In water, oxygen : hydrogen = 8 : 1.",
+      "Chlorophyll Mg, hemoglobin Fe, B-12 Co.",
+      "Solution is transparent, colloid is translucent, suspension can be filtered.",
+      "Iron and sulphur: only mixed = mixture, heated = compound.",
+      "For a formula, cross the valencies and divide."
+     ]
+    }
+   ],
+   "n": 24
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "8 : 1 or 1 : 8",
+       "If the question says oxygen first, 8 : 1. If hydrogen is first, 1 : 8."
+      ],
+      [
+       "Weight of water",
+       "Divide by 9. That is hydrogen. The rest is oxygen."
+      ],
+      [
+       "Equal valencies",
+       "If both valencies are equal, the formula is 1 : 1, like MgO, FeS."
+      ],
+      [
+       "Filtering",
+       "If it can be filtered, it is a suspension."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 25
+  },
+  {
+   "t": "trap",
+   "title": "Common mistakes",
+   "items": [
+    "Brass and air are not compounds. They are mixtures.",
+    "Milk looks uniform, but it is not homogeneous. It is a colloid.",
+    "The names of Na₂CO₃ and NaHCO₃ are interchanged in questions.",
+    "The proportion by weight in water is 8 : 1, but by atoms it is 1 oxygen : 2 hydrogen.",
+    "A liquid has a definite volume, not a definite shape.",
+    "Milk is a colloid, not a solution. It is translucent.",
+    "Vinegar is liquid in liquid, not gas in liquid.",
+    "Magnesium in chlorophyll, iron in hemoglobin, cobalt in B-12. Do not interchange the metals.",
+    "In a compound the proportion of constituents is fixed (water: O : H is 8 : 1 by weight). In a mixture it changes (fats in cow milk 3–5%, in buffalo milk 6–9%)."
+   ]
+  }
+ ]
+}

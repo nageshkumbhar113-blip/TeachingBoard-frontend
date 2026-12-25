@@ -1,0 +1,31 @@
+{
+ "kind": "g2_midTri",
+ "items": [
+  {
+   "title": "Mid-point theorem",
+   "goal": "The segment joining the mid-points of two sides = half the third side",
+   "demo": {
+    "title": "Find DE",
+    "q": "In △ABC, D and E are the mid-points of AB and AC. BC = 14 cm. DE = ?",
+    "opts": {
+     "A": "7 cm",
+     "B": "14 cm",
+     "C": "28 cm",
+     "D": "3.5 cm"
+    },
+    "steps": [
+     {
+      "h": "Step 1: the figure",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 170\" width=\"240\" height=\"170\"><polygon points=\"120,10 15,160 225,160\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\"/><line x1=\"67.5\" y1=\"85\" x2=\"172.5\" y2=\"85\" stroke=\"#e8590c\" stroke-width=\"3\"/><text x=\"114\" y=\"8\" font-size=\"16\" font-weight=\"700\" fill=\"currentColor\">A</text><text x=\"0\" y=\"168\" font-size=\"16\" font-weight=\"700\" fill=\"currentColor\">B</text><text x=\"226\" y=\"168\" font-size=\"16\" font-weight=\"700\" fill=\"currentColor\">C</text><text x=\"48\" y=\"86\" font-size=\"16\" font-weight=\"700\" fill=\"#e8590c\">D</text><text x=\"178\" y=\"86\" font-size=\"16\" font-weight=\"700\" fill=\"#e8590c\">E</text><text x=\"108\" y=\"156\" font-size=\"16\" font-weight=\"700\" fill=\"currentColor\">14</text></svg>",
+      "board": [
+       "DE ∥ BC",
+       "DE = BC ÷ 2 = 7"
+      ],
+      "again": "The small triangle at the top is half the size of the big one, so its base is also half."
+     }
+    ],
+    "answer": "So the correct answer is A, 7 cm."
+   }
+  }
+ ]
+}

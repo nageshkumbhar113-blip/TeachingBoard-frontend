@@ -6,11 +6,13 @@
 //    are made on them) unless the owner accepts it by name (--accept=<key> or --accept=all)
 // Nothing goes live here: release.cjs signs the manifest; the website push makes it public.
 const { fs, path, ROOT, PACKS, HISTORY, FILES, API_VERSION, API_VERSION2, CHUNKS, NEED, sha256, readJson, lock, unlock } = require('./common.cjs');
-const { execFileSync } = require('child_process');
+const { execFile, execFileSync } = require('child_process');
 const arg = n => (process.argv.find(a => a.startsWith(`--${n}=`)) || '').split('=').slice(1).join('=');
 const has = n => process.argv.includes(`--${n}`);
 const minApp = arg('minApp') || '9.2.0', accept = new Set((arg('accept') || '').split(',').filter(Boolean));
 const FPDIR = path.join(__dirname, 'fp');
+const pool = async (items, n, fn) => { const q = [...items]; await Promise.all(Array.from({ length: n }, async () => { while (q.length) await fn(q.shift()); })); };
+const accepted = k => accept.has('all') || accept.has(k) || accept.has(k.split('|')[0] + '|*');   // --accept=nmms8|* = every test of one course
 
 (async () => {
   // 1) gates
@@ -20,10 +22,16 @@ const FPDIR = path.join(__dirname, 'fp');
   console.log(execFileSync(process.execPath, [path.join(__dirname, 'demos-compile.cjs')], { encoding: 'utf8' }).trim());   // teaching demos, one per question type
   console.log(execFileSync(process.execPath, [path.join(__dirname, 'aissee-compile.cjs')], { encoding: 'utf8' }).trim());   // AISSEE (E:\AISSEE PAPERS) → admin-app/aisseeData.js
   console.log(execFileSync(process.execPath, [path.join(__dirname, 'nmms-compile.cjs')], { encoding: 'utf8' }).trim());   // 8वी NMMS (E:/NMMS PAPERS) → admin-app/nmmsData.js
-  if (!has('no-audit')) for (const [f, a] of [['audit.cjs', ['30']], ['sameval.cjs', []], ['tet-gate.cjs', ['--quick']], ['aissee-gate.cjs', ['--quick']], ['nmms-gate.cjs', ['--quick']], ['notes-gate.cjs', []]]) {
-    process.stdout.write(`gate ${f} … `);
-    try { const out = execFileSync(process.execPath, [path.join(__dirname, f), ...a], { encoding: 'utf8', maxBuffer: 64e6 }); console.log((out.match(/GATE: \w+/) || ['?'])[0]); }
-    catch (e) { console.log('FAIL'); console.log(String(e.stdout || '').split('\n').filter(l => /CRASH|SAME AS|GATE|FAIL|not defined|empty|missing|undefined/.test(l)).slice(0, 20).join('\n')); process.exit(1); }
+  // the gates only read the compiled files, so 3 run side by side; any FAIL still stops the build
+  if (!has('no-audit')) {
+    const gates = [['audit.cjs', ['30']], ['sameval.cjs', []], ['tet-gate.cjs', ['--quick']], ['aissee-gate.cjs', ['--quick']], ['nmms-gate.cjs', ['--quick']], ['notes-gate.cjs', []]];
+    let failed = 0;
+    await pool(gates, 3, ([f, a]) => new Promise(done => execFile(process.execPath, [path.join(__dirname, f), ...a], { encoding: 'utf8', maxBuffer: 64e6 }, (e, out) => {
+      if (!e) console.log(`gate ${f} … ${(String(out).match(/GATE: \w+|gate PASS/) || ['?'])[0]}`);
+      else { failed++; console.log(`gate ${f} … FAIL\n` + (String(out || '').split('\n').filter(l => /CRASH|SAME AS|GATE|FAIL|not defined|empty|missing|undefined/.test(l)).slice(0, 20).join('\n') || e.message)); }
+      done();
+    })));
+    if (failed) process.exit(1);
   }
   // 2) bundle
   const d = new Date(), day = `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
@@ -73,15 +81,15 @@ const FPDIR = path.join(__dirname, 'fp');
   const sets = {}; for (const [ex, ids] of Object.entries(NEED)) { const k = CHUNKS.map(([id]) => id).filter(id => ids.includes(id)).join(','); (sets[k] = sets[k] || []).push(ex); }
   const known = Object.keys(r.fp).map(k => k.split('|')[0]).filter((v, i, a) => a.indexOf(v) === i), noNeed = known.filter(ex => !NEED[ex]);
   if (noNeed.length) r.fails.push(`exam ${noNeed.join(', ')} has no pieces in common.cjs NEED`);
-  for (const [k, exams] of Object.entries(sets)) {
-    const p2 = await br.newPage(), e2 = []; p2.on('pageerror', e => e2.push(e.message));
+  await pool(Object.entries(sets), 3, async ([k, exams]) => {
+    const b2 = await chromium.launch(), p2 = await b2.newPage(), e2 = []; p2.on('pageerror', e => e2.push(e.message));
     await p2.setContent('<!doctype html><meta charset="utf-8"><body></body>');
     for (const id of k.split(',')) await p2.addScriptTag({ content: chunk[id] });
-    const r2 = await p2.evaluate(`(${TESTS})(${JSON.stringify(exams)})`); await p2.close();
+    const r2 = await p2.evaluate(`(${TESTS})(${JSON.stringify(exams)})`); await b2.close();
     const want = Object.keys(r.h).filter(x => exams.includes(x.split('|')[0])), bad = want.filter(x => r2.h[x] !== r.h[x] || r2.fp[x] !== r.fp[x]);
     if (e2.length || r2.fails.length || bad.length || !want.length) r.fails.push(`pieces ${k} (${exams.join(' ')}): ${[...e2, ...r2.fails, ...bad.map(x => 'differs ' + x)].slice(0, 5).join(' | ') || 'no tests'}`);
     else console.log(`pieces for ${exams.join(' ')}: ${want.length} tests same as the full pack (${k.split(',').length} of ${CHUNKS.length} pieces, ${(k.split(',').reduce((a, id) => a + chunk[id].length, 0) / 1024).toFixed(0)} KB)`);
-  }
+  });
   await br.close(); fs.unlinkSync(tmp);
   if (errs.length) r.fails.push(...errs.map(e => 'page: ' + e));
   if (r.api !== API_VERSION) r.fails.push(`apiVersion ${r.api} ≠ ${API_VERSION}`);
@@ -94,8 +102,8 @@ const FPDIR = path.join(__dirname, 'fp');
   const base = cur ? readJson(path.join(FPDIR, `${cur.version}.json`), null) : null;
   if (base) {
     const changed = Object.keys(base.fingerprints).filter(k => r.fp[k] !== base.fingerprints[k]);
-    const bad = changed.filter(k => !accept.has('all') && !accept.has(k));
-    console.log(`Test 1–4 vs released ${cur.version}: ${changed.length} changed${changed.length ? ', accepted ' + (changed.length - bad.length) : ''}`);
+    const bad = changed.filter(k => !accepted(k));
+    { const by = {}; changed.forEach(k => { const e = k.split('|')[0]; by[e] = (by[e] || 0) + 1; }); console.log(`Test 1–4 vs released ${cur.version}: ${changed.length} changed ${JSON.stringify(by)}${changed.length ? ', accepted ' + (changed.length - bad.length) : ''}`); }
     if (bad.length) { console.log('BUILD STOPPED — these Test 1–4 changed (videos may not match):\n' + bad.slice(0, 40).map(k => '  ' + k + (r.fp[k] ? '' : '  (gone: lesson renamed / removed?)')).join('\n') + (bad.length > 40 ? `\n  … ${bad.length - 40} more` : '') + '\nIf this is on purpose: --accept=<key>,<key> (or --accept=all)'); process.exit(1); }
   } else console.log('no released pack yet — fingerprints become the first baseline at release');
 

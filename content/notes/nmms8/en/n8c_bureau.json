@@ -1,0 +1,693 @@
+{
+ "id": "n8c_bureau",
+ "lesson": "नोकरशाही",
+ "full": 1,
+ "title": "Bureaucracy",
+ "sub": "Civil services, nature and importance of the bureaucracy, three types of services, Public Service Commissions, minister and civil servants",
+ "read_min": 35,
+ "paper_q": "About 0.8 questions",
+ "src": "Balbharati Std 7-8 (own words); past NMMS papers 2020-2026",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 1,
+     "topic": "Service → Type",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_c_bureau_who",
+      "n8f_c_bureau_not"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Correct / wrong statement",
+     "form": "Statements",
+     "keys": [
+      "n8f_c_bureau_two"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Mixed questions of this topic",
+     "form": "Extra practice",
+     "keys": [
+      "tc_na_gov_who",
+      "tc_na_gov_what",
+      "tc_na_gov_match",
+      "tc_na_gov_stmt",
+      "tc_na_gov_order",
+      "tc_na_gov_ok",
+      "tc_na_gov_bad",
+      "tc_na_gov_tf",
+      "tc_na_gov_two",
+      "tc_na_gov_all"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "How the paper asks it",
+   "goal": "2 past questions, 2023-24, 2024-25",
+   "min": 2,
+   "blocks": [],
+   "say": [
+    "Past NMMS papers have asked 2 questions on this lesson. All of them are given at the end with solutions."
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Bureaucracy",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Two functions of government: defence and civil services"
+      },
+      {
+       "h": "Minister and the secretary of the department"
+      },
+      {
+       "h": "Nature: permanent, neutral, anonymous"
+      },
+      {
+       "h": "Importance of the bureaucracy"
+      },
+      {
+       "h": "Three types of civil services"
+      },
+      {
+       "h": "Public Service Commissions and reservation"
+      },
+      {
+       "h": "Relation between the minister and civil servants"
+      }
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Definitions",
+     "items": [
+      "**Bureaucracy:** the administrative system under the control of the Executive that puts the policies of the government into practice.",
+      "**Civil services:** the administrative system set up to provide services to citizens.",
+      "**Defence forces:** the service that protects the country.",
+      "**Political neutrality:** implementing the policies of any ruling party with the same loyalty.",
+      "**Anonymity:** an officer is not held directly responsible for the success or failure of a policy.",
+      "**Public Service Commission:** an independent body that selects civil servants through competitive examinations.",
+      "**Secretary:** the highest civil servant in the department of a minister. The secretary gives expert advice."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Two basic functions",
+   "goal": "Tell defence forces and civil services apart",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 170\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"125\" y=\"6\" width=\"180\" height=\"26\" rx=\"6\" fill=\"#fdebd0\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"22\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Two basic functions</text><line x1=\"170\" y1=\"32\" x2=\"111.5\" y2=\"55.4\" stroke=\"#555\" stroke-width=\"2\"/><polygon points=\"105,58 111.1,51.4 114.0,58.6\" fill=\"#555\"/><line x1=\"260\" y1=\"32\" x2=\"318.5\" y2=\"55.4\" stroke=\"#555\" stroke-width=\"2\"/><polygon points=\"325,58 316.0,58.6 318.9,51.4\" fill=\"#555\"/><rect x=\"10\" y=\"60\" width=\"190\" height=\"42\" rx=\"6\" fill=\"#fadbd8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"105\" y=\"76\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Defence from attack</text><text x=\"105\" y=\"92\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">and danger</text><rect x=\"230\" y=\"60\" width=\"190\" height=\"42\" rx=\"6\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"325\" y=\"84\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Services to citizens</text><line x1=\"105\" y1=\"102\" x2=\"105.0\" y2=\"119.0\" stroke=\"#555\" stroke-width=\"2\"/><polygon points=\"105,126 101.1,117.9 108.9,117.9\" fill=\"#555\"/><line x1=\"325\" y1=\"102\" x2=\"325.0\" y2=\"119.0\" stroke=\"#555\" stroke-width=\"2\"/><polygon points=\"325,126 321.1,117.9 328.9,117.9\" fill=\"#555\"/><rect x=\"30\" y=\"128\" width=\"150\" height=\"27\" rx=\"6\" fill=\"#f5b7b1\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"105\" y=\"145\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Defence forces</text><rect x=\"250\" y=\"128\" width=\"150\" height=\"27\" rx=\"6\" fill=\"#aed6f1\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"325\" y=\"145\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Civil services</text></svg>",
+       "say": "Protecting the country is the work of the defence forces. Providing services to citizens is the work of the civil services."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Two basic functions",
+     "items": [
+      "**First function:** keeping citizens safe from foreign attack and internal danger. The **defence forces** do this.",
+      "**Second function:** providing services so that the daily life of people runs smoothly. The **civil services** do this.",
+      "This large system of civil servants is called the **bureaucracy**.",
+      "If needed, the defence forces help the civil services in internal security."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Who is a civil servant?",
+   "goal": "Know the post, find the odd one",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Civil servant or representative of the people",
+     "head": [
+      "Civil servant (appointed)",
+      "Representative (elected)"
+     ],
+     "rows": [
+      [
+       "District Collector",
+       "MLA, MP"
+      ],
+      [
+       "Municipal Commissioner",
+       "**Mayor**"
+      ],
+      [
+       "Divisional Commissioner",
+       "Minister"
+      ],
+      [
+       "Finance Secretary",
+       "President of a Municipal Council"
+      ],
+      [
+       "Tehsildar",
+       "Sarpanch"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "Examples from the news: the District Collector ordered a curfew. The Municipal Commissioner presented the budget. The Divisional Commissioner reviewed the revenue."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Minister and secretary",
+   "goal": "Wish of the people + expert knowledge",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 140\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"10\" y=\"20\" width=\"160\" height=\"42\" rx=\"6\" fill=\"#d5f5e3\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"90\" y=\"36\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Minister</text><text x=\"90\" y=\"52\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">political head</text><rect x=\"260\" y=\"20\" width=\"160\" height=\"42\" rx=\"6\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"340\" y=\"36\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Secretary (civil servant)</text><text x=\"340\" y=\"52\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">expert</text><line x1=\"258\" y1=\"32\" x2=\"179.0\" y2=\"32.0\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><polygon points=\"172,32 180.1,28.1 180.1,35.9\" fill=\"#1e6bd6\"/><line x1=\"172\" y1=\"50\" x2=\"251.0\" y2=\"50.0\" stroke=\"#1e7d32\" stroke-width=\"2\"/><polygon points=\"258,50 249.9,53.9 249.9,46.1\" fill=\"#1e7d32\"/><text x=\"215\" y=\"26\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">information</text><text x=\"215\" y=\"68\" text-anchor=\"middle\" fill=\"#1e7d32\" font-size=\"12\">decision</text><text x=\"90\" y=\"84\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">wish of the people</text><text x=\"340\" y=\"84\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">expert advice</text><text x=\"215\" y=\"122\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Both work together = an efficient department</text></svg>",
+       "say": "The minister is the political head of the department and takes decisions. The secretary comes from the civil service and gives information and advice."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Minister and secretary",
+     "items": [
+      "Every department has a minister, who is its **political head**.",
+      "A minister may not be an expert in that subject, but knows what is good for the people.",
+      "The **secretary** of the department gives expert knowledge and advice. Secretaries are appointed **from the civil service**.",
+      "The **final responsibility** of administration is with the representatives of the people and the ministers."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Nature of the bureaucracy",
+   "goal": "Three features",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Three features",
+     "head": [
+      "Feature",
+      "Meaning",
+      "Benefit"
+     ],
+     "rows": [
+      [
+       "**Permanent**",
+       "The government changes after an election, the bureaucracy does not",
+       "Work goes on without a break"
+      ],
+      [
+       "**Politically neutral**",
+       "Implements the policy of any party with the same loyalty",
+       "Officers do not campaign for a party"
+      ],
+      [
+       "**Anonymity**",
+       "The minister is responsible for success or failure, not the officer",
+       "Officers work without fear"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "Tax collection, protection of the environment, law and order, and social security go on without a break.",
+      "A new government can change old policies. Even then a civil servant must remain neutral.",
+      "The Parliament holds the **minister** responsible for wrong practices in a department. The minister protects the bureaucracy.",
+      "A civil servant must not **help a candidate** in an election."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Importance of the bureaucracy",
+   "goal": "Stability and social change",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Importance of the bureaucracy",
+     "items": [
+      "The structure of the bureaucracy in India is large and complex.",
+      "**Stability:** water supply, cleanliness, transport, health, farm reforms and pollution control are provided without a break.",
+      "**Instrument of social change:** it carries out the plans for empowerment of women, protection of children and weaker sections.",
+      "**Democratisation:** the reservation policy brought neglected groups into the mainstream. Their share in decision making increased.",
+      "Good laws are necessary, and so is the efficient participation of the bureaucracy."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Three types of civil services",
+   "goal": "Which service is in which group",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 224\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"140\" y=\"6\" width=\"150\" height=\"27\" rx=\"6\" fill=\"#fdebd0\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"23\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Civil services</text><line x1=\"165\" y1=\"35\" x2=\"84.7\" y2=\"58.1\" stroke=\"#555\" stroke-width=\"2\"/><polygon points=\"78,60 84.7,54.0 86.9,61.5\" fill=\"#555\"/><line x1=\"215\" y1=\"35\" x2=\"215.0\" y2=\"53.0\" stroke=\"#555\" stroke-width=\"2\"/><polygon points=\"215,60 211.1,51.9 218.9,51.9\" fill=\"#555\"/><line x1=\"265\" y1=\"35\" x2=\"345.3\" y2=\"58.1\" stroke=\"#555\" stroke-width=\"2\"/><polygon points=\"352,60 343.1,61.5 345.3,54.0\" fill=\"#555\"/><rect x=\"8\" y=\"62\" width=\"134\" height=\"26\" rx=\"6\" fill=\"#d5f5e3\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"75\" y=\"78\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">All-India</text><rect x=\"148\" y=\"62\" width=\"134\" height=\"26\" rx=\"6\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"78\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Central</text><rect x=\"288\" y=\"62\" width=\"134\" height=\"26\" rx=\"6\" fill=\"#f4ecf7\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"355\" y=\"78\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">State</text>\n<text x=\"75\" y=\"110\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Administrative</text><text x=\"75\" y=\"129\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Police</text><text x=\"75\" y=\"148\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Forest</text><text x=\"215\" y=\"110\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Foreign</text><text x=\"215\" y=\"129\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Revenue</text><text x=\"355\" y=\"110\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Deputy Collector</text><text x=\"355\" y=\"129\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Block Dev. Officer</text><text x=\"355\" y=\"148\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Tehsildar</text>\n<rect x=\"8\" y=\"176\" width=\"274\" height=\"26\" rx=\"6\" fill=\"#aed6f1\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"145\" y=\"192\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Union Commission (UPSC)</text><rect x=\"288\" y=\"176\" width=\"134\" height=\"26\" rx=\"6\" fill=\"#d7bde2\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"355\" y=\"192\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">MPSC</text><text x=\"215\" y=\"218\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">Independent bodies that select</text></svg>",
+       "say": "The Administrative, Police and Forest Services are All-India Services. The Foreign and Revenue Services are Central Services. The State Services have posts like the Tehsildar."
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Short forms",
+     "head": [
+      "Short form",
+      "Service",
+      "Type"
+     ],
+     "rows": [
+      [
+       "IAS",
+       "Indian Administrative Service",
+       "All-India"
+      ],
+      [
+       "IPS",
+       "Indian Police Service",
+       "All-India"
+      ],
+      [
+       "IFS (Forest)",
+       "Indian Forest Service",
+       "All-India"
+      ],
+      [
+       "IFS (Foreign)",
+       "Indian Foreign Service",
+       "Central"
+      ],
+      [
+       "IRS",
+       "Indian Revenue Service",
+       "Central"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "Central Services are under the **Union Government**. State Services are under the **State Government**.",
+      "Posts of the State Service: **Deputy District Collector, Block Development Officer, Tehsildar**."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Public Service Commissions and reservation",
+   "goal": "Who selects and who appoints",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Public Service Commissions and reservation",
+     "items": [
+      "Selection should be based on **merit and efficiency**. For this the Constitution created independent Public Service Commissions."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Two commissions",
+     "head": [
+      "Point",
+      "Union (UPSC)",
+      "Maharashtra (MPSC)"
+     ],
+     "rows": [
+      [
+       "Which services",
+       "All-India and Central",
+       "Civil services in Maharashtra"
+      ],
+      [
+       "How",
+       "Competitive examination",
+       "Competitive examination"
+      ],
+      [
+       "What next",
+       "The government appoints",
+       "It recommends names to the government"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "**Reservation:** seats are reserved for the Scheduled Castes and Tribes, women, Other Backward Classes and specially-abled persons.",
+      "The aim is that nobody should be **left out** of the chance because of social inequality."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Relation between the minister and civil servants",
+   "goal": "When does a department become efficient",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Relation between the minister and civil servants",
+     "items": [
+      "The **minister** takes the decisions. The **civil servants** give the information needed for them.",
+      "Civil servants have **full control over information**. Only they can tell how much money there is for a scheme.",
+      "They know the history of the success and failure of old policies. So ministers depend on them to a great extent.",
+      "A department works efficiently when there is **dialogue, trust and transparency**."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Service → Type",
+   "goal": "5 rows, from the book",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Service → Type",
+     "head": [
+      "Service",
+      "Type",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Indian Administrative Service (IAS)",
+       "All-India Service",
+       "District Collector and others"
+      ],
+      [
+       "Indian Police Service (IPS)",
+       "All-India Service",
+       "It serves the whole of India"
+      ],
+      [
+       "Indian Forest Service",
+       "All-India Service",
+       "It serves the whole of India"
+      ],
+      [
+       "Indian Foreign Service",
+       "Central Service",
+       "Under the Union Government"
+      ],
+      [
+       "Indian Revenue Service",
+       "Central Service",
+       "Under the Union Government"
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Indian Administrative Service (IAS): All-India Service."
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Correct and wrong statements",
+   "goal": "One changed word makes a statement wrong",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Statements",
+     "head": [
+      "Correct ✓",
+      "Wrong ✗ (the trap)"
+     ],
+     "rows": [
+      [
+       "The bureaucracy is politically neutral.",
+       "The bureaucracy does publicity for the ruling party."
+      ],
+      [
+       "The bureaucracy is permanent.",
+       "The whole bureaucracy changes after every election."
+      ],
+      [
+       "The secretary of a minister's department is appointed from the civil service.",
+       "The secretary of a department is elected directly by the people."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "In every statement look closely at who, what and when."
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Types of questions and how to solve them",
+   "goal": "Know the type, then use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Type",
+      "How to know it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Find the odd post",
+       "Four posts are given",
+       "The elected post is different: Mayor, MLA"
+      ],
+      [
+       "Find the odd work",
+       "Functions of the bureaucracy",
+       "Political work is the odd one"
+      ],
+      [
+       "Service and type",
+       "Name of a service",
+       "Administrative, Police, Forest = All-India"
+      ],
+      [
+       "Commission",
+       "Who holds which examination",
+       "Services of Maharashtra = MPSC"
+      ],
+      [
+       "Name the feature",
+       "A description",
+       "Stays when the government changes = permanent; the minister answers = anonymity"
+      ],
+      [
+       "Right or wrong",
+       "The commissions are exchanged",
+       "Look for the word Union or Maharashtra"
+      ]
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "Follow every step",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "Find the odd post: District Collector, Tehsildar, Mayor, Finance Secretary.",
+       "Three are appointed civil servants. The Mayor is elected → **Mayor**."
+      ],
+      [
+       "Find the odd work: collecting taxes, water supply, helping a candidate, pollution control.",
+       "The bureaucracy is politically neutral → **helping a candidate**."
+      ],
+      [
+       "A new government came, but the Tehsildar remained the same. Which feature is this?",
+       "The government changed, the system did not → **permanent system**."
+      ],
+      [
+       "A scheme failed. The Parliament questioned the minister, not the secretary. Which feature is this?",
+       "The name of the officer did not come forward → **anonymity**."
+      ],
+      [
+       "Correct the statement: the Union Public Service Commission holds examinations for civil services in Maharashtra.",
+       "A State has its own commission for its services → the **Maharashtra Public Service Commission** holds them."
+      ],
+      [
+       "Name the types of the Indian Forest Service and the Indian Foreign Service.",
+       "The Forest Service is **All-India** and the Foreign Service is **Central**. Their short forms are the same."
+      ],
+      [
+       "You want to become a Block Development Officer. Which commission is it?",
+       "Block Development Officer is a post of the State Service → **MPSC**."
+      ],
+      [
+       "Is guarding the border a civil service?",
+       "Protecting the country is the first basic function → **no, it is a defence service**."
+      ]
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Try it yourself",
+   "goal": "Cover the answer and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "13 questions, answer in brackets",
+     "items": [
+      "Who puts the policies of the government into practice? [Bureaucracy]",
+      "Who is the political head of a department? [Minister]",
+      "From which service is the secretary of a department appointed? [Civil service]",
+      "What type of service is the Indian Police Service? [All-India]",
+      "What type of service is the Indian Revenue Service? [Central]",
+      "In which service is a Tehsildar? [State Service]",
+      "Who holds the examination for the IAS? [UPSC]",
+      "What are the two criteria of selection? [Merit and efficiency]",
+      "How many types of civil services are there? [3]",
+      "Who is responsible for the failure of a department? [Minister]",
+      "Who has full control over information? [Civil servants]",
+      "Under whose control is the bureaucracy? [Executive]",
+      "What does the political system get from the bureaucracy? [Stability]"
+     ]
+    }
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Revision: the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is ready",
+     "items": [
+      "Defence forces = protection. Civil services = services to citizens.",
+      "Nature: permanent, politically neutral, anonymous.",
+      "The minister is the political head. The secretary is from the civil service.",
+      "All-India: Administrative, Police, Forest. Central: Foreign, Revenue. State: Tehsildar and others.",
+      "UPSC for the Union, MPSC for Maharashtra.",
+      "Importance: stability, social change, democratisation."
+     ]
+    }
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Three All-India Services",
+       "A-P-F: Administrative, Police, Forest."
+      ],
+      [
+       "Odd post",
+       "Was the person elected by voting? If yes, it is not a civil service post."
+      ],
+      [
+       "Commission",
+       "M is for Maharashtra: MPSC is for the State."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 18
+  },
+  {
+   "t": "trap",
+   "title": "Common mistakes",
+   "items": [
+    "A Municipal Commissioner is a civil servant. A Mayor is a representative of the people.",
+    "A District Collector is from an All-India Service. A Deputy District Collector is from the State Service.",
+    "The commission selects candidates. The government appoints them.",
+    "Neutral does not mean inactive. A policy must be implemented with full loyalty.",
+    "The Indian Forest Service is an All-India Service, while the Indian Foreign Service is a Central Service. Their short forms look the same, but the groups are different."
+   ]
+  }
+ ]
+}

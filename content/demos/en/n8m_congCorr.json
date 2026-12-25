@@ -1,0 +1,30 @@
+{
+ "kind": "n8m_congCorr",
+ "items": [
+  {
+   "title": "Corresponding parts",
+   "goal": "The order of the letters in the names shows the matching",
+   "demo": {
+    "title": "Corresponding side",
+    "q": "Triangle PQR and triangle XYZ are congruent (P ↔ X, Q ↔ Y, R ↔ Z). Which side corresponds to side QR?",
+    "opts": {
+     "A": "XY",
+     "B": "YZ",
+     "C": "XZ",
+     "D": "ZY"
+    },
+    "steps": [
+     {
+      "h": "Step 1: pairs",
+      "board": [
+       "Q ↔ Y, R ↔ Z",
+       "QR ↔ YZ"
+      ]
+     }
+    ],
+    "answer": "So the correct answer is B, YZ.",
+    "trap": "Do not go by the place in the figure; go by the order in the names."
+   }
+  }
+ ]
+}

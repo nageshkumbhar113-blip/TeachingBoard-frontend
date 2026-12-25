@@ -1,0 +1,35 @@
+{
+ "kind": "g2_cyl",
+ "items": [
+  {
+   "title": "Cylindrical tank",
+   "goal": "Volume = πr²h; 1 cubic metre = 1000 litres",
+   "demo": {
+    "title": "Capacity of a tank",
+    "q": "How many litres of water will a cylindrical tank of radius 0.7 m and height 2 m hold?",
+    "opts": {
+     "A": "3080",
+     "B": "308",
+     "C": "30800",
+     "D": "1540"
+    },
+    "steps": [
+     {
+      "h": "Step 1: the volume",
+      "board": [
+       "22/7 × 0.7 × 0.7 × 2 = 3.08 cubic metres"
+      ],
+      "again": "22/7 × 0.7 = 2.2, then 2.2 × 0.7 = 1.54, then multiply by 2."
+     },
+     {
+      "h": "Step 2: litres",
+      "board": [
+       "3.08 × 1000 = 3080"
+      ]
+     }
+    ],
+    "answer": "So the correct answer is A, 3080."
+   }
+  }
+ ]
+}

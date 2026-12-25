@@ -1,0 +1,1270 @@
+{
+ "id": "n8m_rat",
+ "lesson": "परिमेय व अपरिमेय संख्या",
+ "full": 1,
+ "title": "Rational and Irrational Numbers",
+ "sub": "Groups of numbers, number line, comparison, decimal form, recurring decimals, irrational and real numbers",
+ "read_min": 45,
+ "paper_q": "About 1.4 questions",
+ "src": "Balbharati Std 7-8 (own words); past NMMS papers 2020-2026",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Natural, whole numbers and integers — smallest / greatest",
+     "form": "Solve the example",
+     "keys": [
+      "m7intDiff"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Recurring decimals",
+     "form": "Solve the example",
+     "keys": [
+      "m7recur"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "A rational number between which integers",
+     "form": "Solve the example",
+     "keys": [
+      "m7between"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Figure: points on the number line",
+     "form": "Solve the example",
+     "keys": [
+      "m7numLine"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Comparing rational numbers",
+     "form": "Solve the example",
+     "keys": [
+      "m7greatest"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Additive and multiplicative inverse",
+     "form": "Solve the example",
+     "keys": [
+      "m7inverse"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Multiplying surds",
+     "form": "Solve the example",
+     "keys": [
+      "g2_surd"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Fractions in ascending-descending order",
+     "form": "Solve the example",
+     "keys": [
+      "g2_fracMid"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "A number between two fractions",
+     "form": "Solve the example",
+     "keys": [
+      "ga_fracBetween"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Rational or irrational?",
+     "form": "Solve the example",
+     "keys": [
+      "n8m_irr"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Recurring decimal → p/q",
+     "form": "Solve the example",
+     "keys": [
+      "n8m_rec"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Comparing negative rational numbers",
+     "form": "Solve the example",
+     "keys": [
+      "n8m_cmp"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Terminating or recurring decimal",
+     "form": "Solve the example",
+     "keys": [
+      "n8m_term"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "How the paper asks it",
+   "goal": "7 past questions, 2020-21, 2021-22, 2022-23, 2023-24, 2024-25, 2025-26",
+   "min": 2,
+   "blocks": [],
+   "say": [
+    "Past NMMS papers have asked 7 questions on this lesson. All of them are given at the end with solutions."
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Rational and Irrational Numbers",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Groups of numbers: natural, whole, integers, rational"
+      },
+      {
+       "h": "Showing rational numbers on the number line"
+      },
+      {
+       "h": "Comparing and ordering rational numbers"
+      },
+      {
+       "h": "Finding a number between two numbers"
+      },
+      {
+       "h": "Decimal form: terminating and non-terminating recurring"
+      },
+      {
+       "h": "Irrational numbers: √2, √3, π"
+      },
+      {
+       "h": "Real numbers"
+      }
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Definitions",
+     "items": [
+      "**Natural numbers:** the counting numbers 1, 2, 3, 4 …",
+      "**Whole numbers:** 0 and all the natural numbers.",
+      "**Integers:** the numbers …, −3, −2, −1, 0, 1, 2, 3, …",
+      "**Rational number:** a number that can be written as m/n. Here m and n are integers and n is not zero.",
+      "**Irrational number:** a number that cannot be written as m/n. For example √2, √5, π.",
+      "**Real number:** every number that can be shown by a point on the number line. Rational and irrational numbers together make the real numbers.",
+      "**Opposite number (additive inverse):** the number that gives the sum 0. The opposite of 3/4 is −3/4.",
+      "**Multiplicative inverse:** the number that gives the product 1. For 3/4 it is 4/3. Zero has no multiplicative inverse."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Groups of numbers, one inside another",
+   "goal": "Every group sits inside the next one",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 215\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"6\" y=\"6\" width=\"418\" height=\"200\" fill=\"#f4f6f7\" stroke=\"#555\" stroke-width=\"2\"/><text x=\"415\" y=\"26\" text-anchor=\"end\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Real numbers</text>\n<ellipse cx=\"150\" cy=\"118\" rx=\"135\" ry=\"80\" fill=\"#d6eaf8\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><ellipse cx=\"135\" cy=\"128\" rx=\"100\" ry=\"60\" fill=\"#d5f5e3\" stroke=\"#1e7d32\" stroke-width=\"2\"/><ellipse cx=\"120\" cy=\"138\" rx=\"70\" ry=\"42\" fill=\"#fdebd0\" stroke=\"#d68910\" stroke-width=\"2\"/><ellipse cx=\"108\" cy=\"146\" rx=\"44\" ry=\"24\" fill=\"#fadbd8\" stroke=\"#c0392b\" stroke-width=\"2\"/>\n<text x=\"150\" y=\"58\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Rational: 3/4</text><text x=\"135\" y=\"86\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Integers: −1</text><text x=\"120\" y=\"112\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Whole: 0</text><text x=\"108\" y=\"143\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Natural</text><text x=\"108\" y=\"159\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">1, 2, 3</text>\n<ellipse cx=\"357\" cy=\"118\" rx=\"62\" ry=\"60\" fill=\"#e8daef\" stroke=\"#8e44ad\" stroke-width=\"2\"/><text x=\"357\" y=\"98\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Irrational</text><text x=\"357\" y=\"120\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">√2, √3, √5</text><text x=\"357\" y=\"140\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">π, 3√2</text></svg>",
+       "say": "Natural numbers are inside whole numbers. Whole numbers are inside integers. Integers are inside rational numbers. Irrational numbers are separate. Both together make the real numbers."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Groups of numbers, one inside another",
+     "items": [
+      "Every integer is rational, because its denominator can be taken as 1. For example −4 = −4/1.",
+      "0 is a rational number, because 0 = 0/1. But zero is never allowed in the **denominator**.",
+      "Every rational number is not an integer. For example 3/4.",
+      "A mixed number like 3½ is also rational, because it is 7/2."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Numbers at the ends",
+     "head": [
+      "Description",
+      "Number"
+     ],
+     "rows": [
+      [
+       "Smallest natural number",
+       "1"
+      ],
+      [
+       "Smallest whole number",
+       "0"
+      ],
+      [
+       "Greatest negative integer",
+       "−1"
+      ],
+      [
+       "Smallest positive integer",
+       "1"
+      ],
+      [
+       "Greatest natural number",
+       "Cannot be told"
+      ],
+      [
+       "Smallest integer",
+       "Cannot be told"
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Rational numbers on the number line",
+   "goal": "Denominator = parts, numerator = steps",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 130\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"26\" y1=\"65\" x2=\"404\" y2=\"65\" stroke=\"#222\" stroke-width=\"2\"/><polygon points=\"410,65 401,61 401,69\" fill=\"#222\"/><polygon points=\"20,65 29,61 29,69\" fill=\"#222\"/><line x1=\"40\" y1=\"57\" x2=\"40\" y2=\"73\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"40\" y=\"88\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">−3</text><line x1=\"56.7\" y1=\"60\" x2=\"56.7\" y2=\"70\" stroke=\"#777\" stroke-width=\"1.2\"/><line x1=\"73.3\" y1=\"60\" x2=\"73.3\" y2=\"70\" stroke=\"#777\" stroke-width=\"1.2\"/><line x1=\"90\" y1=\"57\" x2=\"90\" y2=\"73\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"90\" y=\"88\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">−2</text><line x1=\"106.7\" y1=\"60\" x2=\"106.7\" y2=\"70\" stroke=\"#777\" stroke-width=\"1.2\"/><line x1=\"123.3\" y1=\"60\" x2=\"123.3\" y2=\"70\" stroke=\"#777\" stroke-width=\"1.2\"/><line x1=\"140\" y1=\"57\" x2=\"140\" y2=\"73\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"140\" y=\"88\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">−1</text><line x1=\"156.7\" y1=\"60\" x2=\"156.7\" y2=\"70\" stroke=\"#777\" stroke-width=\"1.2\"/><line x1=\"173.3\" y1=\"60\" x2=\"173.3\" y2=\"70\" stroke=\"#777\" stroke-width=\"1.2\"/><line x1=\"190\" y1=\"57\" x2=\"190\" y2=\"73\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"190\" y=\"88\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">0</text><line x1=\"206.7\" y1=\"60\" x2=\"206.7\" y2=\"70\" stroke=\"#777\" stroke-width=\"1.2\"/><line x1=\"223.3\" y1=\"60\" x2=\"223.3\" y2=\"70\" stroke=\"#777\" stroke-width=\"1.2\"/><line x1=\"240\" y1=\"57\" x2=\"240\" y2=\"73\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"240\" y=\"88\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">1</text><line x1=\"256.7\" y1=\"60\" x2=\"256.7\" y2=\"70\" stroke=\"#777\" stroke-width=\"1.2\"/><line x1=\"273.3\" y1=\"60\" x2=\"273.3\" y2=\"70\" stroke=\"#777\" stroke-width=\"1.2\"/><line x1=\"290\" y1=\"57\" x2=\"290\" y2=\"73\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"290\" y=\"88\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">2</text><line x1=\"306.7\" y1=\"60\" x2=\"306.7\" y2=\"70\" stroke=\"#777\" stroke-width=\"1.2\"/><line x1=\"323.3\" y1=\"60\" x2=\"323.3\" y2=\"70\" stroke=\"#777\" stroke-width=\"1.2\"/><line x1=\"340\" y1=\"57\" x2=\"340\" y2=\"73\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"340\" y=\"88\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">3</text><line x1=\"356.7\" y1=\"60\" x2=\"356.7\" y2=\"70\" stroke=\"#777\" stroke-width=\"1.2\"/><line x1=\"373.3\" y1=\"60\" x2=\"373.3\" y2=\"70\" stroke=\"#777\" stroke-width=\"1.2\"/><line x1=\"390\" y1=\"57\" x2=\"390\" y2=\"73\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"390\" y=\"88\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">4</text><circle cx=\"306.7\" cy=\"65\" r=\"4\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"306.7\" y=\"51\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">7/3</text><circle cx=\"73.3\" cy=\"65\" r=\"4\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"73.3\" y=\"51\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">−7/3</text><circle cx=\"290\" cy=\"65\" r=\"4\" fill=\"#1e7d32\" stroke=\"#1e7d32\" stroke-width=\"2\"/><text x=\"290\" y=\"51\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"12\">2</text><text x=\"215\" y=\"118\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">3 equal parts in every unit. Seventh point to the right of 0 = 7/3</text></svg>",
+       "say": "To show 7 upon 3, make three equal parts of every unit. The seventh point to the right of zero is 7 upon 3. At the same distance on the left is minus 7 upon 3."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Rational numbers on the number line",
+     "items": [
+      "Step 1: look at the denominator. Make that many equal parts of every unit.",
+      "Step 2: look at the numerator. Count that many parts from zero.",
+      "Step 3: count to the right for a positive number and to the left for a negative number.",
+      "Another way: make a mixed number. 7/3 = 2 + 1/3. So go 1/3 unit beyond 2.",
+      "−7/3 means 1/3 unit to the **left** of −2. It lies between −3 and −2."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Reading a point in a figure",
+   "goal": "First count the parts between two integers",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 110\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"26\" y1=\"55\" x2=\"404\" y2=\"55\" stroke=\"#222\" stroke-width=\"2\"/><polygon points=\"410,55 401,51 401,59\" fill=\"#222\"/><polygon points=\"20,55 29,51 29,59\" fill=\"#222\"/><line x1=\"40\" y1=\"47\" x2=\"40\" y2=\"63\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"40\" y=\"78\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">−3</text><line x1=\"54.6\" y1=\"50\" x2=\"54.6\" y2=\"60\" stroke=\"#777\" stroke-width=\"1.2\"/><line x1=\"69.2\" y1=\"50\" x2=\"69.2\" y2=\"60\" stroke=\"#777\" stroke-width=\"1.2\"/><line x1=\"83.8\" y1=\"50\" x2=\"83.8\" y2=\"60\" stroke=\"#777\" stroke-width=\"1.2\"/><line x1=\"98.3\" y1=\"47\" x2=\"98.3\" y2=\"63\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"98.3\" y=\"78\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">−2</text><line x1=\"112.9\" y1=\"50\" x2=\"112.9\" y2=\"60\" stroke=\"#777\" stroke-width=\"1.2\"/><line x1=\"127.5\" y1=\"50\" x2=\"127.5\" y2=\"60\" stroke=\"#777\" stroke-width=\"1.2\"/><line x1=\"142.1\" y1=\"50\" x2=\"142.1\" y2=\"60\" stroke=\"#777\" stroke-width=\"1.2\"/><line x1=\"156.7\" y1=\"47\" x2=\"156.7\" y2=\"63\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"156.7\" y=\"78\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">−1</text><line x1=\"171.3\" y1=\"50\" x2=\"171.3\" y2=\"60\" stroke=\"#777\" stroke-width=\"1.2\"/><line x1=\"185.8\" y1=\"50\" x2=\"185.8\" y2=\"60\" stroke=\"#777\" stroke-width=\"1.2\"/><line x1=\"200.4\" y1=\"50\" x2=\"200.4\" y2=\"60\" stroke=\"#777\" stroke-width=\"1.2\"/><line x1=\"215\" y1=\"47\" x2=\"215\" y2=\"63\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"215\" y=\"78\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">0</text><line x1=\"229.6\" y1=\"50\" x2=\"229.6\" y2=\"60\" stroke=\"#777\" stroke-width=\"1.2\"/><line x1=\"244.2\" y1=\"50\" x2=\"244.2\" y2=\"60\" stroke=\"#777\" stroke-width=\"1.2\"/><line x1=\"258.8\" y1=\"50\" x2=\"258.8\" y2=\"60\" stroke=\"#777\" stroke-width=\"1.2\"/><line x1=\"273.3\" y1=\"47\" x2=\"273.3\" y2=\"63\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"273.3\" y=\"78\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">1</text><line x1=\"287.9\" y1=\"50\" x2=\"287.9\" y2=\"60\" stroke=\"#777\" stroke-width=\"1.2\"/><line x1=\"302.5\" y1=\"50\" x2=\"302.5\" y2=\"60\" stroke=\"#777\" stroke-width=\"1.2\"/><line x1=\"317.1\" y1=\"50\" x2=\"317.1\" y2=\"60\" stroke=\"#777\" stroke-width=\"1.2\"/><line x1=\"331.7\" y1=\"47\" x2=\"331.7\" y2=\"63\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"331.7\" y=\"78\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">2</text><line x1=\"346.3\" y1=\"50\" x2=\"346.3\" y2=\"60\" stroke=\"#777\" stroke-width=\"1.2\"/><line x1=\"360.8\" y1=\"50\" x2=\"360.8\" y2=\"60\" stroke=\"#777\" stroke-width=\"1.2\"/><line x1=\"375.4\" y1=\"50\" x2=\"375.4\" y2=\"60\" stroke=\"#777\" stroke-width=\"1.2\"/><line x1=\"390\" y1=\"47\" x2=\"390\" y2=\"63\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"390\" y=\"78\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">3</text><circle cx=\"69.2\" cy=\"55\" r=\"4\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"69.2\" y=\"41\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">B</text><circle cx=\"317.1\" cy=\"55\" r=\"4\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"317.1\" y=\"41\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">C</text><circle cx=\"360.8\" cy=\"55\" r=\"4\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"360.8\" y=\"41\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">D</text><text x=\"215\" y=\"102\" text-anchor=\"middle\" fill=\"#555\" font-size=\"12\">each part = 1/4</text></svg>",
+       "say": "There are four parts between two integers. So each part is 1 upon 4."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Reading a point in a figure",
+     "items": [
+      "In the figure one unit has 4 parts. So each part is 1/4.",
+      "**B:** 10 parts to the left of 0. So B = −10/4 = −5/2.",
+      "**C:** 7 parts to the right of 0. So C = 7/4 = 1¾.",
+      "**D:** 10 parts to the right of 0. So D = 10/4 = 5/2.",
+      "Distance between two points = number on the right − number on the left. BD = 5/2 − (−5/2) = 5."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Comparison: smaller or greater",
+   "goal": "Same denominator or cross multiplication",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Comparison: smaller or greater",
+     "items": [
+      "On the number line **the number on the left is smaller than the number on the right**.",
+      "Negative number < 0 < positive number. So −7/9 < 4/5 can be told at once.",
+      "**Method 1, same denominator:** 5/4 and 2/3. Take the LCM 12. They become 15/12 and 8/12. So 5/4 > 2/3.",
+      "**Method 2, cross multiplication:** 7/9 and 9/11. 7 × 11 = 77 and 9 × 9 = 81. 77 < 81, so 7/9 < 9/11.",
+      "**Method 3, decimals:** 3/5 = 0.6 and 5/8 = 0.625. So 3/5 < 5/8."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Rule of cross multiplication (b and d positive)",
+     "head": [
+      "Product",
+      "Conclusion"
+     ],
+     "rows": [
+      [
+       "a × d < b × c",
+       "a/b < c/d"
+      ],
+      [
+       "a × d = b × c",
+       "a/b = c/d"
+      ],
+      [
+       "a × d > b × c",
+       "a/b > c/d"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "**For negative numbers the order is reversed:** 2 < 3 but −2 > −3.",
+      "For example 7/3 = 14/6 and 5/2 = 15/6. So 7/3 < 5/2. Then −7/3 > −5/2.",
+      "If the denominator is negative, multiply both numerator and denominator by −1 to make it positive first."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Putting many fractions in order",
+   "goal": "A favourite question of the paper",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Putting many fractions in order",
+     "items": [
+      "Find the decimal form of each fraction up to two or three places.",
+      "For example 3/5 = 0.6, 7/9 = 0.777…, 1/3 = 0.333…, 9/11 = 0.818…",
+      "Ascending order: 1/3 < 3/5 < 7/9 < 9/11.",
+      "**Same numerator:** the fraction with the bigger denominator is smaller. 5/7 > 5/8.",
+      "**Same difference** between numerator and denominator, and both fractions less than 1: the one with bigger numbers is greater. 7/9 < 9/11."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Numbers between two rational numbers",
+   "goal": "There are infinitely many of them",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Numbers between two rational numbers",
+     "items": [
+      "Between any two rational numbers there are **infinitely many** rational numbers.",
+      "**Method 1, average:** add the two and divide by 2. Average of 1/2 and 3/4 = (5/4) ÷ 2 = 5/8.",
+      "**Method 2, bigger denominator:** 1/2 = 4/8 and 3/4 = 6/8. Between them is 5/8. For more numbers take the denominator 80.",
+      "But the **integers** between two numbers can be counted. Between −10/3 and 17/4 there are 8 integers, from −3 to 4.",
+      "Rule for counting integers: last − first + 1."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Decimal form: terminating and recurring",
+   "goal": "Divide the numerator by the denominator",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Decimal form: terminating and recurring",
+     "items": [
+      "**Terminating:** the remainder becomes 0. 7/4 = 1.75.",
+      "**Non-terminating recurring:** the remainder never becomes 0. One digit or a group of digits comes again and again. 5/6 = 0.8333…",
+      "A dot is put on a single digit that recurs. A line is drawn over a group of digits that recurs.",
+      "With zeros a terminating form can also be written as non-terminating recurring. 1.75 = 1.75000…",
+      "The decimal form of **every rational number** is either terminating or non-terminating recurring."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Decimal forms worth remembering",
+     "head": [
+      "Fraction",
+      "Decimal form",
+      "Type"
+     ],
+     "rows": [
+      [
+       "7/6",
+       "1.1666… (6 recurring)",
+       "Recurring"
+      ],
+      [
+       "−5/3",
+       "−1.666… (6 recurring)",
+       "Recurring"
+      ],
+      [
+       "22/7",
+       "3.142857… (142857 recurring)",
+       "Recurring"
+      ],
+      [
+       "23/99",
+       "0.2323… (23 recurring)",
+       "Recurring"
+      ],
+      [
+       "9/37",
+       "0.243243… (243 recurring)",
+       "Recurring"
+      ],
+      [
+       "18/42 = 3/7",
+       "0.428571… (428571 recurring)",
+       "Recurring"
+      ],
+      [
+       "−103/5",
+       "−20.6",
+       "Terminating"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "**Test of the denominator:** first reduce the fraction to its simplest form. Then find the prime factors of the denominator.",
+      "If the only factors are 2 and 5, the form is terminating. For example 7/40, because 40 = 2 × 2 × 2 × 5.",
+      "If there is a factor other than 2 and 5, the form is recurring. For example 7/12, because 12 has the factor 3.",
+      "6/15 is a trap. It becomes 2/5, so its form 0.4 is terminating."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "From a recurring decimal to p/q",
+   "goal": "Divide by 9, 99, 999",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "From a recurring decimal to p/q",
+     "items": [
+      "One digit recurs: the denominator is 9. For example 0.777… = 7/9.",
+      "Two digits recur: the denominator is 99. For example 0.4545… = 45/99 = 5/11.",
+      "Three digits recur: the denominator is 999. For example 0.243243… = 243/999 = 9/37.",
+      "**Reason:** if x = 0.4545…, then 100x = 45.4545…. On subtracting, 99x = 45.",
+      "**If some digits do not recur:** the numerator is (all the digits − the digits that do not recur).",
+      "In the denominator write 9 for every recurring digit. After them write 0 for every digit that does not recur.",
+      "For example 0.8333… = (83 − 8)/90 = 75/90 = 5/6.",
+      "Keep the integer part separate. 1.513513… = 1 + 513/999 = 1 + 19/37 = 56/37."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Irrational numbers",
+   "goal": "Numbers that have no form m/n",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Irrational numbers",
+     "items": [
+      "The decimal form of an irrational number is **non-terminating and non-recurring**. √2 = 1.41421356…",
+      "The square root of a natural number that is not a perfect square is irrational. √2, √3, √5, √7.",
+      "√49 = 7 and √0.25 = 0.5 are rational. A root sign alone does not make a number irrational.",
+      "The cube root of a number that is not a perfect cube is also irrational. ∛8 = 2 is rational, but ∛9 is irrational.",
+      "The product of a non-zero rational number and an irrational number is irrational. For example 3√2.",
+      "The sum or difference of a rational and an irrational number is irrational. For example 7 + √2, 3 − √2.",
+      "**But the product of two irrational numbers can be rational.** √2 × √8 = √16 = 4."
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "**π is irrational.** For calculation we take a value close to it, 22/7 or 3.14.",
+      "22/7 and 3.14 themselves are **rational** numbers.",
+      "In 0.101001000100001… the number of zeros keeps growing. No fixed group recurs, so it is irrational."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "√2 on the number line",
+   "goal": "Use the theorem of Pythagoras",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 215\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"10\" y1=\"165\" x2=\"420\" y2=\"165\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"255\" y1=\"185\" x2=\"255\" y2=\"35\" stroke=\"#1e7d32\" stroke-width=\"2\"/><line x1=\"150\" y1=\"165\" x2=\"255\" y2=\"60\" stroke=\"#1e6bd6\" stroke-width=\"2.5\"/><path d=\"M245 165 l0 -10 L255 155\" fill=\"none\" stroke=\"#1e7d32\" stroke-width=\"1.5\"/><path d=\"M255 60 A148.49242404917499 148.49242404917499 0 0 1 298.5 165\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/>\n<circle cx=\"150\" cy=\"165\" r=\"2.5\" fill=\"#222\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"142\" y=\"185\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">O (0)</text><circle cx=\"255\" cy=\"165\" r=\"2.5\" fill=\"#222\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"239\" y=\"185\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">A (1)</text><circle cx=\"255\" cy=\"60\" r=\"2.5\" fill=\"#222\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"267\" y=\"56\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">P</text><circle cx=\"298.492424049175\" cy=\"165\" r=\"2.5\" fill=\"#222\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"314.492424049175\" y=\"185\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">Q (√2)</text><circle cx=\"11.507575950825014\" cy=\"165\" r=\"2.5\" fill=\"#222\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"11.507575950825014\" y=\"165\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\"></text><text x=\"28\" y=\"185\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">R (−√2)</text><text x=\"190\" y=\"105\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"14\">√2</text><text x=\"203\" y=\"158\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">1</text><text x=\"266\" y=\"115\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">1</text></svg>",
+       "say": "On the number line take O A equal to one. At A draw a perpendicular of one unit. The hypotenuse O P is root 2. An arc with centre O brings root 2 on the number line."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "√2 on the number line",
+     "items": [
+      "Point A shows the number 1 on the number line. Draw a perpendicular to the number line through A.",
+      "On the perpendicular take AP = 1 unit. Triangle OAP is a right angled triangle.",
+      "OP² = OA² + AP² = 1 + 1 = 2. So **OP = √2**.",
+      "Draw an arc with centre O and radius OP. It cuts the number line at Q. Q = √2.",
+      "Take the same distance to the left of O to get R = −√2."
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "√3, √5 and √7 on the number line",
+   "goal": "From one root to the next root",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 215\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"20\" y1=\"170\" x2=\"410\" y2=\"170\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"194.4\" y1=\"190\" x2=\"194.4\" y2=\"50\" stroke=\"#1e7d32\" stroke-width=\"2\"/><line x1=\"60\" y1=\"170\" x2=\"194.4\" y2=\"75\" stroke=\"#1e6bd6\" stroke-width=\"2.5\"/><path d=\"M184.4 170 l0 -10 L194.4 160\" fill=\"none\" stroke=\"#1e7d32\" stroke-width=\"1.5\"/><path d=\"M194.4 75 A164.54482671904333 164.54482671904333 0 0 1 224.5 170\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/>\n<circle cx=\"60\" cy=\"170\" r=\"2.5\" fill=\"#222\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"60\" y=\"190\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">O (0)</text><circle cx=\"194.35028842544403\" cy=\"170\" r=\"2.5\" fill=\"#222\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"168.35028842544403\" y=\"190\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Q (√2)</text><circle cx=\"194.35028842544403\" cy=\"75\" r=\"2.5\" fill=\"#222\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"207.35028842544403\" y=\"71\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">R</text><circle cx=\"224.54482671904333\" cy=\"170\" r=\"2.5\" fill=\"#222\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"248.54482671904333\" y=\"190\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">C (√3)</text><text x=\"112\" y=\"110\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"14\">√3</text><text x=\"130\" y=\"162\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">√2</text><text x=\"202\" y=\"125\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">1</text>\n<text x=\"268\" y=\"60\" fill=\"#222\" font-size=\"13\">(√2)² + 1²</text><text x=\"268\" y=\"82\" fill=\"#222\" font-size=\"13\">= 2 + 1 = 3</text><text x=\"268\" y=\"104\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">so OR = √3</text></svg>",
+       "say": "Q is root 2. Draw a perpendicular of one unit there, and the new hypotenuse is root 3."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "√3, √5 and √7 on the number line",
+     "items": [
+      "Draw a perpendicular of 1 unit at √2: (√2)² + 1² = 3. Hypotenuse = **√3**.",
+      "Draw a perpendicular of 1 unit at 2: 2² + 1² = 5. Hypotenuse = **√5**.",
+      "Draw a perpendicular of 1 unit at √6: 6 + 1 = 7. Hypotenuse = **√7**.",
+      "Another way: 4² − 3² = 7. With hypotenuse 4 and one side 3, the other side is √7.",
+      "Remember these values for comparing: √2 ≈ 1.41, √3 ≈ 1.73, √5 ≈ 2.24, √7 ≈ 2.65."
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Formulae",
+   "goal": "all formulae in one table",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulae",
+     "head": [
+      "What",
+      "Formula",
+      "Signs / unit"
+     ],
+     "rows": [
+      [
+       "Rational number",
+       "m/n",
+       "m, n integers; n not zero"
+      ],
+      [
+       "Equal value",
+       "a/b = ka/kb",
+       "k is not zero"
+      ],
+      [
+       "Addition",
+       "a/b + c/d = (ad + bc)/bd",
+       "Reduce at the end"
+      ],
+      [
+       "Multiplication",
+       "a/b × c/d = ac/bd",
+       "Cancel first"
+      ],
+      [
+       "Division",
+       "a/b ÷ c/d = a/b × d/c",
+       "Second fraction turned over"
+      ],
+      [
+       "Opposite number",
+       "a/b → −a/b",
+       "Sum 0"
+      ],
+      [
+       "Multiplicative inverse",
+       "a/b → b/a",
+       "Product 1; the sign stays the same"
+      ],
+      [
+       "Number in the middle",
+       "(a + b)/2",
+       "Average"
+      ],
+      [
+       "Recurring → p/q",
+       "recurring group ÷ 9, 99, 999",
+       "One 9 for each recurring digit"
+      ],
+      [
+       "Product of roots",
+       "√a × √b = √(ab)",
+       "a, b not negative"
+      ]
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Natural, whole numbers and integers — smallest / greatest",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "The greatest negative integer = −1, the smallest two-digit natural number = 10. Sum: −1 + (10) = 9."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "Write the number under each description in the question — only then add, subtract or multiply."
+     ]
+    }
+   ],
+   "say": [
+    "Think of a building: ground floor 0, floors 1, 2, 3 above and basements −1, −2"
+   ],
+   "keys": [
+    "m7intDiff"
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Recurring decimals",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "40 ÷ 99: 99 × 0.40 = 39.60, leaving 0.40 → again 40 so 0.404040, a bar on 40."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "Count how many digits repeat — that many 9s in the denominator."
+     ]
+    }
+   ],
+   "say": [
+    "A denominator of 9 or 99 makes digits repeat — like a song on repeat: 1/9"
+   ],
+   "keys": [
+    "m7recur"
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "A rational number between which integers",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "-69/7 ≈ −9.86, 26/4 ≈ 6.5. The integers between: −9 6 → 16 (biggest − smallest + 1 = 6 − (−9) + 1)."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "Zero is an integer — do not forget it when going from negative to positive."
+     ]
+    }
+   ],
+   "say": [
+    "The integers between two numbers are stepping stones across a river: count every stone from bank"
+   ],
+   "keys": [
+    "m7between"
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "Figure: points on the number line",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "Count the gaps, not the tick marks; count on from the nearest whole number on the left."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "On the negative side the whole numbers grow to the left: −2 is left of −1."
+     ]
+    }
+   ],
+   "say": [
+    "A number line is a ruler: the gap between two whole numbers is cut into equal"
+   ],
+   "keys": [
+    "m7numLine"
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "Comparing rational numbers",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "The closest rival is 7/12. Cross-multiply 9/14 and 7/12: 9 × 12 = 108, 7 × 14 = 98 → 9/14 is bigger ✔."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "Two decimal places are enough; if two are close, cross-multiply to be sure."
+     ]
+    }
+   ],
+   "say": [
+    "A fraction's value is not the size of its digits but the share: 125/243 has big"
+   ],
+   "keys": [
+    "m7greatest"
+   ],
+   "n": 20
+  },
+  {
+   "t": "step",
+   "title": "Additive and multiplicative inverse",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "Check: (−9/4) + 9/4 = 0 ✔."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "\"Additive\" → sign, \"multiplicative\" → flip. Write each step of the question separately."
+     ]
+    }
+   ],
+   "say": [
+    "The additive inverse brings you back to 0 (3 steps forward, 3 back): change the sign."
+   ],
+   "keys": [
+    "m7inverse"
+   ],
+   "n": 21
+  },
+  {
+   "t": "step",
+   "title": "Multiplying surds",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "The rule",
+     "items": [
+      "√a × √b = √(a × b)"
+     ]
+    }
+   ],
+   "say": [
+    "√a × √b = √(a × b)"
+   ],
+   "keys": [
+    "g2_surd"
+   ],
+   "n": 22
+  },
+  {
+   "t": "step",
+   "title": "Fractions in ascending-descending order",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "The rule",
+     "items": [
+      "Same numerator: look at the denominator"
+     ]
+    }
+   ],
+   "say": [
+    "Same numerator: look at the denominator"
+   ],
+   "keys": [
+    "g2_fracMid"
+   ],
+   "n": 23
+  },
+  {
+   "t": "step",
+   "title": "A number between two fractions",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "The rule",
+     "items": [
+      "Change all to decimals"
+     ]
+    }
+   ],
+   "say": [
+    "Change all to decimals"
+   ],
+   "keys": [
+    "ga_fracBetween"
+   ],
+   "n": 24
+  },
+  {
+   "t": "step",
+   "title": "Rational or irrational?",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "First see whether the number under the root is a perfect square or a perfect cube: √49 = 7, ∛8 = 2. Then it is rational."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "Work out every option (√49 = 7, 2∛8 = 4). The one that does not come out is irrational."
+     ]
+    }
+   ],
+   "say": [
+    "A number that can be written as p/q (q ≠ 0) is rational. The square root"
+   ],
+   "keys": [
+    "n8m_irr"
+   ],
+   "n": 25
+  },
+  {
+   "t": "step",
+   "title": "Recurring decimal → p/q",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "Quick: 0.ab ab = ab/99 and 0.aaa = a/9. Then reduce it to the simplest form."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "Check the answer by dividing: 5 ÷ 11 = 0.4545 ."
+     ]
+    }
+   ],
+   "say": [
+    "Call the recurring decimal x. Multiply it by 10 if one digit recurs, by 100 if"
+   ],
+   "keys": [
+    "n8m_rec"
+   ],
+   "n": 26
+  },
+  {
+   "t": "step",
+   "title": "Comparing negative rational numbers",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "Change all the numbers to decimals (or to the same denominator). Compare them without the \"−\" sign, then reverse the order."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "If the greatest is asked, choose the one nearest to 0."
+     ]
+    }
+   ],
+   "say": [
+    "On the number line the number on the right is greater. Among negative numbers the one"
+   ],
+   "keys": [
+    "n8m_cmp"
+   ],
+   "n": 27
+  },
+  {
+   "t": "step",
+   "title": "Terminating or recurring decimal",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "See whether the denominator divides 10, 100 or 1000: 3/8 = 375/1000, terminating."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "Find the factors of the denominator. This one rule is enough."
+     ]
+    }
+   ],
+   "say": [
+    "Take p/q in its simplest form. If the prime factors of the denominator are only 2"
+   ],
+   "keys": [
+    "n8m_term"
+   ],
+   "n": 28
+  },
+  {
+   "t": "step",
+   "title": "Types of questions and how to solve them",
+   "goal": "Know the type, then use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Type",
+      "How to know it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Sum or difference of end numbers",
+       "\"smallest\", \"greatest\"",
+       "Write the number under each description, then calculate"
+      ],
+      [
+       "Find the irrational number",
+       "√, ∛, π, recurring decimals in the options",
+       "Work out each root; the one that does not come out is irrational"
+      ],
+      [
+       "Decimal form",
+       "A fraction is given",
+       "Numerator ÷ denominator; stop when a remainder repeats"
+      ],
+      [
+       "Greatest and smallest",
+       "Four fractions",
+       "Find the decimals, then subtract the original fractions"
+      ],
+      [
+       "Correct sign <, >, =",
+       "Two negative numbers",
+       "Compare without the sign, then reverse the order"
+      ],
+      [
+       "Point on the number line",
+       "Figure",
+       "Count the parts of one unit = denominator"
+      ],
+      [
+       "Terminating or recurring",
+       "Tell without dividing",
+       "Reduce, then look for the factors 2 and 5"
+      ]
+     ]
+    }
+   ],
+   "n": 29
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "Follow every step",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "What is the sum of the smallest whole number and the greatest negative integer?",
+       "Smallest whole number 0. Greatest negative integer −1. 0 + (−1) → **−1**."
+      ],
+      [
+       "Which is greater, −5/4 or −7/4?",
+       "5/4 < 7/4. For negative numbers the order is reversed → **−5/4 is greater**."
+      ],
+      [
+       "Compare −25/8 and −9/4.",
+       "9/4 = 18/8. 25/8 > 18/8. The sign reverses the order → **−25/8 < −9/4**."
+      ],
+      [
+       "Compare −7/11 and −3/4.",
+       "7 × 4 = 28 and 11 × 3 = 33. So 7/11 < 3/4. Reverse the order → **−7/11 > −3/4**."
+      ],
+      [
+       "What is the difference between the greatest and the smallest of 3/5, 7/9, 1/3, 9/11?",
+       "Greatest 9/11, smallest 1/3. 9/11 − 1/3 = (27 − 11)/33 → **16/33**."
+      ],
+      [
+       "Find the decimal form of −11/13.",
+       "11 ÷ 13 = 0.846153846153… → **−0.846153…** (846153 recurring)."
+      ],
+      [
+       "Write 0.2727… in the form p/q.",
+       "Two digits recur. 27/99, divide both by 9 → **3/11**."
+      ],
+      [
+       "Write 0.41666… in the form p/q.",
+       "41 does not recur, 6 recurs. (416 − 41)/900 = 375/900 → **5/12**."
+      ],
+      [
+       "Is the decimal form of 13/80 terminating?",
+       "80 = 2 × 2 × 2 × 2 × 5. Only 2 and 5 → **terminating** (0.1625)."
+      ],
+      [
+       "Is √12 × √3 a rational number?",
+       "√12 × √3 = √36 = 6 → **rational**."
+      ],
+      [
+       "What is the sum of the multiplicative inverse of −2/3 and the opposite number of 1/2?",
+       "Multiplicative inverse −3/2. Opposite number −1/2. −3/2 + (−1/2) = −4/2 → **−2**."
+      ],
+      [
+       "How many integers are there between −2.4 and 3.7?",
+       "First −2, last 3. 3 − (−2) + 1 → **6**."
+      ],
+      [
+       "Which number is exactly in the middle of 1/3 and 1/2?",
+       "1/3 + 1/2 = 5/6. 5/6 ÷ 2 → **5/12**."
+      ]
+     ]
+    }
+   ],
+   "n": 30
+  },
+  {
+   "t": "step",
+   "title": "Try it yourself",
+   "goal": "Cover the answer and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "16 questions, answer in brackets",
+     "items": [
+      "Difference between the smallest natural number and the smallest whole number? [1]",
+      "Between which two integers is 7/3? [2 and 3]",
+      "Which is smaller, −17/20 or −13/20? [−17/20]",
+      "Which is greater, 12/15 or 3/5? [12/15]",
+      "Decimal form of 5/6? [0.8333…]",
+      "Is the decimal form of 9/14 terminating or recurring? [non-terminating recurring]",
+      "0.555… in the form p/q? [5/9]",
+      "0.1818… in the form p/q? [2/11]",
+      "Is √81 rational or irrational? [rational, 9]",
+      "Is 22/7 rational or irrational? [rational]",
+      "√5 × √5 = ? [5]",
+      "Multiplicative inverse of −4/7? [−7/4]",
+      "Number exactly in the middle of 3/8 and 5/8? [1/2]",
+      "How many integers are there between −3.5 and 2.5? [6]",
+      "Which two sides are taken to get √3 on the number line? [√2 and 1]",
+      "Is 7/125 terminating? [yes, 0.056]"
+     ]
+    }
+   ],
+   "n": 31
+  },
+  {
+   "t": "step",
+   "title": "Revision: the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is ready",
+     "items": [
+      "Rational number = m/n, n not zero.",
+      "On the number line the number on the right is greater.",
+      "For negative numbers the comparison is reversed.",
+      "There are infinitely many rational numbers between two rational numbers.",
+      "Rational: terminating or recurring. Irrational: non-terminating and non-recurring.",
+      "Only 2 and 5 in the denominator of the simplest form means terminating.",
+      "π is irrational; 22/7 and 3.14 are rational.",
+      "√2: sides 1, 1. √3: sides √2, 1. √5: sides 2, 1.",
+      "Rational and irrational numbers together make the real numbers."
+     ]
+    }
+   ],
+   "n": 32
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Close fractions",
+       "Cross multiply. The fraction whose numerator gives the bigger product is greater."
+      ],
+      [
+       "Recurring to fraction",
+       "1 digit recurs: 9. 2 digits recur: 99. 3 digits recur: 999."
+      ],
+      [
+       "The secret cycle of 7",
+       "1/7 = 0.142857… The same six digits go round in 2/7 to 6/7. 3/7 = 0.428571…"
+      ],
+      [
+       "Find the irrational",
+       "Learn the perfect squares 1, 4, 9, 16, 25, 36, 49, 64, 81, 100. The square root of any other number up to 100 is irrational."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 33
+  },
+  {
+   "t": "trap",
+   "title": "Common mistakes",
+   "items": [
+    "−7/3 is not between −2 and −1. It is between −3 and −2.",
+    "The sign does not change in the multiplicative inverse. For −3/4 it is −4/3.",
+    "22/7 is not π. It is only a rational value close to it.",
+    "Reduce the fraction before you test the denominator. 21/35 = 3/5, so it is terminating.",
+    "Counting tick marks instead of gaps — the denominator comes out one too big.",
+    "Do not say \"irrational\" just because you see a √ sign. A recurring decimal like 0.2323 is always rational.",
+    "0.4545 is not 45/100 (that is 0.45). For a recurring decimal the denominator is 99 or 9.",
+    "The 7 in −7/2 looks big, but −7/2 is not greater. It is farther from 0, so it is smaller.",
+    "First reduce the fraction: 6/15 = 2/5. The 3 in the denominator goes away, so it is terminating."
+   ]
+  }
+ ]
+}

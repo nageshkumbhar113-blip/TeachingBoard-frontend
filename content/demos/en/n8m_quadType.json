@@ -1,0 +1,31 @@
+{
+ "kind": "n8m_quadType",
+ "items": [
+  {
+   "title": "Type of quadrilateral from the diagonals",
+   "goal": "Congruent and bisecting → rectangle; perpendicular bisectors → rhombus",
+   "demo": {
+    "title": "The type",
+    "q": "The diagonals of a quadrilateral are of equal length and are perpendicular bisectors of each other. Which quadrilateral is it?",
+    "opts": {
+     "A": "Rectangle",
+     "B": "Rhombus",
+     "C": "Square",
+     "D": "Trapezium"
+    },
+    "steps": [
+     {
+      "h": "Step 1: two conditions",
+      "board": [
+       "Equal diagonals → rectangle or square",
+       "Perpendicular bisectors → rhombus or square",
+       "Both → square"
+      ]
+     }
+    ],
+    "answer": "So the correct answer is C, square.",
+    "trap": "Do not choose rectangle or rhombus after seeing only one condition."
+   }
+  }
+ ]
+}

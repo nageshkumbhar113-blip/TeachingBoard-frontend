@@ -1,0 +1,926 @@
+{
+ "id": "n8h_noncoop",
+ "lesson": "असहकार चळवळ",
+ "full": 1,
+ "title": "Non-co-operation Movement",
+ "sub": "Gandhian era, Satyagraha, Champaran, Kheda, Rowlatt Act, Jallianwala Baug, Khilafat, Non-co-operation, Swaraj Party, Simon Commission, Poorna Swaraj",
+ "read_min": 50,
+ "paper_q": "About 1 questions",
+ "src": "Balbharati Std 7-8 (own words); past NMMS papers 2020-2026",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 2,
+     "topic": "Event → Time",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_h_noncoop_what",
+      "n8f_h_noncoop_who",
+      "n8f_h_noncoop_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Person → Role",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_h_noncoop_what",
+      "n8f_h_noncoop_who",
+      "n8f_h_noncoop_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Correct / wrong statement",
+     "form": "Statements",
+     "keys": [
+      "n8f_h_noncoop_ok",
+      "n8f_h_noncoop_bad",
+      "n8f_h_noncoop_two",
+      "n8f_h_noncoop_all"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Correct order",
+     "form": "Put in order",
+     "keys": [
+      "n8f_h_noncoop_order"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Mixed questions of this topic",
+     "form": "Extra practice",
+     "keys": [
+      "tc_hi_mod_who",
+      "tc_hi_mod_what",
+      "tc_hi_mod_match",
+      "tc_hi_mod_stmt",
+      "tc_hi_mod_order",
+      "tc_hi_mod_ok",
+      "tc_hi_mod_bad",
+      "tc_hi_mod_tf",
+      "tc_hi_mod_two"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "How the paper asks it",
+   "goal": "8 past questions, 2020-21, 2021-22, 2022-23, 2024-25, 2025-26",
+   "min": 2,
+   "blocks": [],
+   "say": [
+    "Past NMMS papers have asked 8 questions on this lesson. All of them are given at the end with solutions."
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Non-co-operation Movement",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "From South Africa to the Sabarmati Ashram"
+      },
+      {
+       "h": "Philosophy of Satyagraha"
+      },
+      {
+       "h": "Champaran, Kheda and Ahmedabad"
+      },
+      {
+       "h": "Rowlatt Act and Jallianwala Baug"
+      },
+      {
+       "h": "Khilafat and Non-co-operation Movement"
+      },
+      {
+       "h": "Chauri Chaura, Swaraj Party"
+      },
+      {
+       "h": "Simon Commission, Nehru Report, Poorna Swaraj"
+      }
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Definitions",
+     "items": [
+      "**Gandhian era:** the period of the Indian national movement from 1920 to 1947.",
+      "**Satyagraha:** insisting on truth and justice by non-violent means.",
+      "**No-tax movement:** a movement in which farmers refuse to pay the land tax.",
+      "**Non-co-operation:** giving no co-operation at all to the government.",
+      "**Hartal:** keeping shops and work closed as a protest.",
+      "**Khalifa:** the religious leader of the Muslims. At that time the Sultan of Turkey was the Khalifa.",
+      "**Constructive programme:** work that builds society. Example: Khadi, removal of untouchability.",
+      "**Dominion status:** self government inside the empire. **Poorna Swaraj** means complete independence."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "From South Africa to India",
+   "goal": "The making of Gandhiji",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "From South Africa to India",
+     "items": [
+      "**Lokmanya Tilak died** in 1920. The leadership of the movement came to Gandhiji.",
+      "**1893:** Gandhiji went to South Africa for legal work. Indians there were treated like criminals.",
+      "**1906:** the blacks were forced to carry an **identity card**. Gandhiji got justice by Satyagraha.",
+      "**9 January 1915:** Gandhiji returned to India.",
+      "He toured the country as **Gopal Krishna Gokhale** suggested.",
+      "He began to live in an ashram on the bank of the **Sabarmati** river near Ahmedabad."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Philosophy of Satyagraha",
+   "goal": "Not to defeat, but to change the mind",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 158\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><text x=\"215\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">What is Satyagraha?</text><rect x=\"6\" y=\"32\" width=\"205\" height=\"28\" rx=\"7\" fill=\"#d5f5e3\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"108.5\" y=\"50\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Do this</text><rect x=\"6\" y=\"62\" width=\"205\" height=\"88\" rx=\"7\" fill=\"#fff\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"108.5\" y=\"80\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">insist on truth</text><text x=\"108.5\" y=\"98\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">patience, non-violence</text><text x=\"108.5\" y=\"116\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">change the other's views</text><text x=\"108.5\" y=\"134\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">bear the punishment</text><rect x=\"219\" y=\"32\" width=\"205\" height=\"28\" rx=\"7\" fill=\"#fadbd8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"321.5\" y=\"50\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Not this</text><rect x=\"219\" y=\"62\" width=\"205\" height=\"88\" rx=\"7\" fill=\"#fff\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"321.5\" y=\"80\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">untruth</text><text x=\"321.5\" y=\"98\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">violence</text><text x=\"321.5\" y=\"116\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">revenge</text><text x=\"321.5\" y=\"134\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">force</text></svg>",
+       "say": "Satyagraha has truth, patience and non-violence. Violence, untruth and revenge have no place in it."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Philosophy of Satyagraha",
+     "items": [
+      "Objective: make the unjust person **aware** of truth and justice, and **change his views**.",
+      "**Martin Luther King** (America) and **Nelson Mandela** (South Africa) were influenced by this path."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "First three struggles",
+   "goal": "Champaran, Kheda, Ahmedabad",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "The three struggles compared",
+     "head": [
+      "Struggle",
+      "Problem",
+      "Success"
+     ],
+     "rows": [
+      [
+       "Champaran (Bihar), 1917",
+       "Planters forced farmers to cultivate indigo and to sell it at a fixed rate",
+       "First successful struggle in India"
+      ],
+      [
+       "Kheda (Gujarat), 1918",
+       "Land tax was forced even in famine; no-tax movement",
+       "The tax was suspended"
+      ],
+      [
+       "Ahmedabad",
+       "Inflation; mill owners refused a rise in salary; strike and hunger strike",
+       "The salary was increased"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "At Ahmedabad Gandhiji himself sat on a **hunger strike** with the workers.",
+      "All three struggles were of common people: farmers, farmers, workers."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Rowlatt Act, 1919",
+   "goal": "The Black Act",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Rowlatt Act, 1919",
+     "items": [
+      "The Indians had helped in the world war. They hoped for a responsible government.",
+      "The committee of **Sir Sydney Rowlatt** was appointed to suppress the discontent.",
+      "**17 March 1919:** the Act was passed. The opposition of the Indian members was ignored.",
+      "**Provisions:** arrest without a warrant, prison without a trial, no appeal.",
+      "The Indians called it the **\"Black Act\"**.",
+      "**6 April 1919:** a hartal all over the country on the appeal of Gandhiji."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Jallianwala Baug massacre",
+   "goal": "13 April 1919, Amritsar",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Jallianwala Baug massacre",
+     "items": [
+      "**Dr. Satyapal** and **Saifuddin Kitchlew** were arrested in the hartal case.",
+      "A meeting was held on **Baisakhi** day to protest. General Dyer had already banned meetings.",
+      "The ground had only one narrow way out. Dyer closed it.",
+      "He gave no warning. **1600 rounds** were fired on unarmed people. About **400 people** died.",
+      "A curfew was declared at once. The wounded could not get treatment.",
+      "The Governor responsible: **Michael O'Dwyer**.",
+      "**Rabindranath Tagore** returned the title of **\"Sir\"**.",
+      "The **Hunter Commission** was appointed for the enquiry."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Khilafat Movement",
+   "goal": "A chance of Hindu-Muslim unity",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Khilafat Movement",
+     "items": [
+      "Turkey fought against England in the world war.",
+      "The Prime Minister of England promised that the empire of the Khalifa would not be harmed. He **did not keep** the promise.",
+      "The movement of Indian Muslims to support the Khalifa is the **Khilafat Movement**.",
+      "Gandhiji supported it. His thought: a national movement will stand on Hindu-Muslim unity.",
+      "The Khilafat Committee accepted the proposal of non-co-operation."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Non-co-operation Movement, 1920",
+   "goal": "No co-operation, no British rule",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 200\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><text x=\"215\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Non-co-operation: what was boycotted?</text><rect x=\"105\" y=\"32\" width=\"220\" height=\"30\" rx=\"7\" fill=\"#f9e79f\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"51\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">No co-operation</text><line x1=\"215\" y1=\"62\" x2=\"215\" y2=\"74\" stroke=\"#666\" stroke-width=\"2\"/><rect x=\"6\" y=\"88\" width=\"134\" height=\"46\" rx=\"7\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"73\" y=\"107\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Government</text><text x=\"73\" y=\"123\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">offices</text><line x1=\"215\" y1=\"74\" x2=\"73\" y2=\"74\" stroke=\"#666\" stroke-width=\"2\"/><line x1=\"73\" y1=\"74\" x2=\"73.0\" y2=\"80.0\" stroke=\"#666\" stroke-width=\"2\"/><polygon points=\"73,87 69.1,78.9 76.9,78.9\" fill=\"#666\"/><rect x=\"148\" y=\"88\" width=\"134\" height=\"46\" rx=\"7\" fill=\"#fdebd0\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"115\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Courts</text><line x1=\"215\" y1=\"74\" x2=\"215\" y2=\"74\" stroke=\"#666\" stroke-width=\"2\"/><line x1=\"215\" y1=\"74\" x2=\"215.0\" y2=\"80.0\" stroke=\"#666\" stroke-width=\"2\"/><polygon points=\"215,87 211.1,78.9 218.9,78.9\" fill=\"#666\"/><rect x=\"290\" y=\"88\" width=\"134\" height=\"46\" rx=\"7\" fill=\"#d5f5e3\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"357\" y=\"107\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Foreign</text><text x=\"357\" y=\"123\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">goods</text><line x1=\"215\" y1=\"74\" x2=\"357\" y2=\"74\" stroke=\"#666\" stroke-width=\"2\"/><line x1=\"357\" y1=\"74\" x2=\"357.0\" y2=\"80.0\" stroke=\"#666\" stroke-width=\"2\"/><polygon points=\"357,87 353.1,78.9 360.9,78.9\" fill=\"#666\"/><rect x=\"77\" y=\"143\" width=\"134\" height=\"46\" rx=\"7\" fill=\"#f4ecf7\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"144\" y=\"162\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Govt. schools</text><text x=\"144\" y=\"178\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">and colleges</text><rect x=\"219\" y=\"143\" width=\"134\" height=\"46\" rx=\"7\" fill=\"#fadbd8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"286\" y=\"170\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Elections</text></svg>",
+       "say": "Government offices, courts, foreign goods, government schools and elections were boycotted."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Non-co-operation Movement, 1920",
+     "items": [
+      "The thought of Gandhiji: British rule stands on the **co-operation of the Indians**.",
+      "**1920, Nagpur session:** the resolution put forth by **Chittaranjan Das** was accepted. Gandhiji was made the leader.",
+      "The lawyers Motilal Nehru and Chittaranjan Das gave up their work in the courts.",
+      "**National schools**, colleges and universities were established.",
+      "There were **bonfires** of foreign cloth. Its import decreased.",
+      "**1921:** the Prince of Wales was welcomed in Mumbai by lonely roads and closed shops.",
+      "The movement spread from the tea gardens of Assam to the railway workers of Bengal."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Chauri Chaura and suspension",
+   "goal": "Non-violence comes first",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 274\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><text x=\"215\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Why was the movement stopped?</text><rect x=\"50\" y=\"32\" width=\"330\" height=\"30\" rx=\"7\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"51\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">February 1922: Chauri Chaura</text><line x1=\"215\" y1=\"63\" x2=\"215.0\" y2=\"75.0\" stroke=\"#444\" stroke-width=\"2.5\"/><polygon points=\"215,82 211.1,73.9 218.9,73.9\" fill=\"#444\"/><rect x=\"50\" y=\"83\" width=\"330\" height=\"30\" rx=\"7\" fill=\"#fdebd0\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"102\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Police fired on a peaceful procession</text><line x1=\"215\" y1=\"114\" x2=\"215.0\" y2=\"126.0\" stroke=\"#444\" stroke-width=\"2.5\"/><polygon points=\"215,133 211.1,124.9 218.9,124.9\" fill=\"#444\"/><rect x=\"50\" y=\"134\" width=\"330\" height=\"30\" rx=\"7\" fill=\"#d5f5e3\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"153\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Angry mob burnt the police station</text><line x1=\"215\" y1=\"165\" x2=\"215.0\" y2=\"177.0\" stroke=\"#444\" stroke-width=\"2.5\"/><polygon points=\"215,184 211.1,175.9 218.9,175.9\" fill=\"#444\"/><rect x=\"50\" y=\"185\" width=\"330\" height=\"30\" rx=\"7\" fill=\"#f4ecf7\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"204\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">22 policemen killed with an officer</text><line x1=\"215\" y1=\"216\" x2=\"215.0\" y2=\"228.0\" stroke=\"#444\" stroke-width=\"2.5\"/><polygon points=\"215,235 211.1,226.9 218.9,226.9\" fill=\"#444\"/><rect x=\"50\" y=\"236\" width=\"330\" height=\"30\" rx=\"7\" fill=\"#fadbd8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"255\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">12 February 1922: movement suspended</text></svg>",
+       "say": "At Chauri Chaura the police fired, and the mob burnt the police station. Twenty-two policemen were killed. So Gandhiji stopped the movement."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Chauri Chaura and suspension",
+     "items": [
+      "Chauri Chaura is in **Gorakhpur** district of **Uttar Pradesh**.",
+      "**March 1922:** Gandhiji was arrested. He was tried for sedition for three articles in **\"Young India\"**. The sentence was six years.",
+      "He was later released because of ill health.",
+      "**Mulshi Satyagraha** (Pune district): leader **Senapati Pandurang Mahadev Bapat**. He was sentenced to seven years."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Constructive programme",
+   "goal": "The movement reaches the villages",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Constructive programme",
+     "items": [
+      "Spread of Swadeshi and Khadi",
+      "Hindu-Muslim unity",
+      "Prohibition of alcohol",
+      "Removal of untouchability",
+      "National education"
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "Because of this the national movement reached the **rural areas**."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Swaraj Party, 1922",
+   "goal": "Go inside and obstruct",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Swaraj Party, 1922",
+     "items": [
+      "Founders: **Chittaranjan Das and Motilal Nehru**. The party was within the Congress.",
+      "Aim: enter the legislature and **obstruct** the work of the government.",
+      "Success in the **elections of 1923**. Elected: Motilal Nehru, Madan Mohan Malviya, Lala Lajpat Rai, N. C. Kelkar.",
+      "**Demands:** responsible government, a Round Table Conference, release of political prisoners.",
+      "The government rejected most of the resolutions."
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Simon Commission",
+   "goal": "Seven members, not one Indian",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Simon Commission",
+     "items": [
+      "**1927:** a commission of **seven members** under Sir John Simon.",
+      "There was not a single Indian. So all parties boycotted it.",
+      "**1928:** the commission came to India. Slogan: **\"Simon Go Back\"**.",
+      "At Lahore **Lala Lajpat Rai** led the people. **Saunders** hit him on the chest with a lathi. He died within a few days.",
+      "Words of Lalaji: every blow of the lathi is a nail in the coffin of the British Empire."
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Nehru Report",
+   "goal": "Indians made the plan themselves",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Nehru Report",
+     "items": [
+      "**Birkenhead**, the Secretary of State for India, said that Indian leaders could not draft a constitution accepted by all.",
+      "The answer was an all-party committee. Chairman: **Motilal Nehru**.",
+      "**Proposal 1:** dominion status.",
+      "**Proposal 2:** adult franchise system.",
+      "**Proposal 3:** fundamental civil rights.",
+      "**Proposal 4:** linguistic division of provinces."
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "\"Responsible government\" was a demand of the Swaraj Party. The paper gives it as the wrong option for this report."
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Demand for Poorna Swaraj",
+   "goal": "Lahore session, 1929",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 422\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><text x=\"215\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Gandhian era begins: line of years</text><line x1=\"102\" y1=\"46\" x2=\"102\" y2=\"398\" stroke=\"#999\" stroke-width=\"3\"/><circle cx=\"102\" cy=\"46\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"102\" cy=\"78\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"102\" cy=\"110\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"102\" cy=\"142\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"102\" cy=\"174\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"102\" cy=\"222\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"102\" cy=\"254\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"102\" cy=\"286\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"102\" cy=\"334\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"102\" cy=\"366\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"102\" cy=\"398\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><rect x=\"8\" y=\"34\" width=\"74\" height=\"24\" rx=\"7\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"45\" y=\"50\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1893</text><text x=\"120\" y=\"50\" fill=\"#222\" font-size=\"13\">Gandhiji in South Africa</text><rect x=\"8\" y=\"66\" width=\"74\" height=\"24\" rx=\"7\" fill=\"#fdebd0\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"45\" y=\"82\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1915</text><text x=\"120\" y=\"82\" fill=\"#222\" font-size=\"13\">9 January: back in India</text><rect x=\"8\" y=\"98\" width=\"74\" height=\"24\" rx=\"7\" fill=\"#d5f5e3\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"45\" y=\"114\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1917</text><text x=\"120\" y=\"114\" fill=\"#222\" font-size=\"13\">Champaran Satyagraha</text><rect x=\"8\" y=\"130\" width=\"74\" height=\"24\" rx=\"7\" fill=\"#f4ecf7\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"45\" y=\"146\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1918</text><text x=\"120\" y=\"146\" fill=\"#222\" font-size=\"13\">Kheda no-tax movement</text><rect x=\"8\" y=\"162\" width=\"74\" height=\"24\" rx=\"7\" fill=\"#fadbd8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"45\" y=\"178\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1919</text><text x=\"120\" y=\"178\" fill=\"#222\" font-size=\"13\">17 March: Rowlatt Act</text><text x=\"120\" y=\"194\" fill=\"#222\" font-size=\"13\">13 April: Jallianwala Baug</text><rect x=\"8\" y=\"210\" width=\"74\" height=\"24\" rx=\"7\" fill=\"#fcf3cf\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"45\" y=\"226\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1920</text><text x=\"120\" y=\"226\" fill=\"#222\" font-size=\"13\">Nagpur: Non-co-operation</text><rect x=\"8\" y=\"242\" width=\"74\" height=\"24\" rx=\"7\" fill=\"#d1f2eb\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"45\" y=\"258\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1921</text><text x=\"120\" y=\"258\" fill=\"#222\" font-size=\"13\">Hartal against Prince of Wales</text><rect x=\"8\" y=\"274\" width=\"74\" height=\"24\" rx=\"7\" fill=\"#eaecee\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"45\" y=\"290\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1922</text><text x=\"120\" y=\"290\" fill=\"#222\" font-size=\"13\">12 February: suspended</text><text x=\"120\" y=\"306\" fill=\"#222\" font-size=\"13\">Swaraj Party established</text><rect x=\"8\" y=\"322\" width=\"74\" height=\"24\" rx=\"7\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"45\" y=\"338\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1927</text><text x=\"120\" y=\"338\" fill=\"#222\" font-size=\"13\">Simon Commission appointed</text><rect x=\"8\" y=\"354\" width=\"74\" height=\"24\" rx=\"7\" fill=\"#fdebd0\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"45\" y=\"370\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1928</text><text x=\"120\" y=\"370\" fill=\"#222\" font-size=\"13\">Simon Go Back</text><rect x=\"8\" y=\"386\" width=\"74\" height=\"24\" rx=\"7\" fill=\"#d5f5e3\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"45\" y=\"402\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1929</text><text x=\"120\" y=\"402\" fill=\"#222\" font-size=\"13\">Lahore: Poorna Swaraj</text></svg>",
+       "say": "See the journey from eighteen ninety-three to nineteen twenty-nine in order."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Demand for Poorna Swaraj",
+     "items": [
+      "Leaders of the youth: **Pandit Jawaharlal Nehru and Subhash Chandra Bose**.",
+      "President: Pandit Jawaharlal Nehru. The resolution of **complete independence** was passed.",
+      "**31 December 1929:** the tricolour was unfurled on the bank of the river **Ravi**.",
+      "**26 January 1930:** people all over the country took the pledge of independence. It was decided to observe this day as Independence Day."
+     ]
+    }
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Event → Time",
+   "goal": "9 rows, from the book",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Event → Time",
+     "head": [
+      "Event",
+      "Time",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Gandhiji went to South Africa",
+       "1893",
+       "For some legal work"
+      ],
+      [
+       "Gandhiji returned to India",
+       "9 January 1915",
+       "He toured the country as Gokhale suggested"
+      ],
+      [
+       "Champaran Satyagraha",
+       "1917",
+       "Farmers were forced to cultivate indigo"
+      ],
+      [
+       "No-tax movement at Kheda",
+       "1918",
+       "Land tax was forcibly collected even in famine"
+      ],
+      [
+       "Rowlatt Act",
+       "17 March 1919",
+       "Arrest without a warrant: the \"Black Act\""
+      ],
+      [
+       "Jallianwala Baug massacre",
+       "13 April 1919",
+       "Meeting on Baisakhi day"
+      ],
+      [
+       "Resolution of Non-co-operation at the Nagpur session",
+       "1920",
+       "Chittaranjan Das put forth the resolution"
+      ],
+      [
+       "Chauri Chaura incident; Non-co-operation suspended",
+       "February 1922",
+       "22 policemen killed; suspended on 12 February"
+      ],
+      [
+       "Simon Commission appointed",
+       "1927",
+       "Not a single Indian member"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "Jallianwala Baug: 13 April 1919, Baisakhi, Amritsar, General Dyer, 1600 rounds, about 400 deaths. Governor responsible: Michael O'Dwyer. Enquiry: Hunter Commission. Tagore returned the title of \"Sir\"."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Jallianwala Baug: 13 April 1919, Baisakhi, Amritsar, General Dyer, 1600 rounds, about 400 deaths. Governor responsible:"
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Person → Role",
+   "goal": "8 rows, from the book",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Person → Role",
+     "head": [
+      "Person",
+      "Role",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Sir Sydney Rowlatt",
+       "Head of the committee appointed to suppress the discontent",
+       "The Rowlatt Act came from it"
+      ],
+      [
+       "General Dyer",
+       "Ordered the firing on unarmed people in Jallianwala Baug",
+       "He closed the only narrow way out"
+      ],
+      [
+       "Michael O'Dwyer",
+       "Governor of Punjab, responsible for the massacre",
+       "Military law"
+      ],
+      [
+       "Rabindranath Tagore",
+       "Gave up the title of \"Sir\" as a protest",
+       "Jallianwala Baug"
+      ],
+      [
+       "Senapati Bapat",
+       "Led the Mulshi Satyagraha; sentenced to seven years",
+       "Pune district"
+      ],
+      [
+       "Chittaranjan Das and Motilal Nehru",
+       "Established the Swaraj Party in 1922",
+       "Entry into the Legislative Assembly"
+      ],
+      [
+       "Lala Lajpat Rai",
+       "Led the demonstration against the Simon Commission at Lahore; died after a lathi attack",
+       "\"A nail in the coffin\""
+      ],
+      [
+       "Satyapal and Saifuddin Kitchlew",
+       "Leaders arrested in the Amritsar hartal case",
+       "The meeting was a protest against it"
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Sir Sydney Rowlatt: Head of the committee appointed to suppress the discontent."
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "Correct and wrong statements",
+   "goal": "One changed word makes a statement wrong",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Statements",
+     "head": [
+      "Correct ✓",
+      "Wrong ✗ (the trap)"
+     ],
+     "rows": [
+      [
+       "The period from 1920 to 1947 is known as the Gandhian era.",
+       "The period from 1905 to 1920 is known as the Gandhian era."
+      ],
+      [
+       "The Satyagraha of Gandhiji had an impact on Martin Luther King and Nelson Mandela.",
+       "Nelson Mandela opposed Satyagraha."
+      ],
+      [
+       "The Khilafat Movement was to support the Sultan of Turkey.",
+       "The Khilafat Movement was to support the King of England."
+      ],
+      [
+       "The Prince of Wales was welcomed in Mumbai with a hartal.",
+       "The Prince of Wales was welcomed in Mumbai with great joy."
+      ],
+      [
+       "Gandhiji was sentenced to six years for his articles in \"Young India\".",
+       "Gandhiji was sentenced for his articles in \"Kesari\"."
+      ],
+      [
+       "The Simon Commission had no Indian member, so it was boycotted.",
+       "All members of the Simon Commission were Indians."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "In every statement look closely at who, what and when."
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "Correct order",
+   "goal": "What comes first, what comes next",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Order",
+     "items": [
+      "**Events up to the Non-co-operation Movement:** Champaran Satyagraha → Rowlatt Act → Jallianwala Baug massacre → Resolution of Non-co-operation at the Nagpur session → Chauri Chaura; movement suspended"
+     ]
+    }
+   ],
+   "say": [
+    "Events up to the Non-co-operation Movement: Champaran Satyagraha, Rowlatt Act, Jallianwala Baug massacre, Resolution of Non-co-operation"
+   ],
+   "n": 20
+  },
+  {
+   "t": "step",
+   "title": "Assertion and reason",
+   "goal": "Is the reason right, and is it the real reason?",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Examples",
+     "head": [
+      "Assertion (A)",
+      "Reason (R)",
+      "Verdict"
+     ],
+     "rows": [
+      [
+       "Gandhiji suspended the Non-co-operation Movement on 12 February 1922.",
+       "At Chauri Chaura a mob set fire to the police station and 22 policemen were killed.",
+       "Both correct, R explains A. He insisted that the movement must stay non-violent"
+      ],
+      [
+       "The Indians called the Rowlatt Act the \"Black Act\".",
+       "It gave the government the right to arrest anybody without any warrant.",
+       "Both correct, R explains A. Even an appeal was not allowed"
+      ],
+      [
+       "Gandhiji supported the Khilafat Movement.",
+       "He wanted to build a national movement based on Hindu-Muslim unity.",
+       "Both correct, R explains A. He hoped that this would bring the government to its senses"
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "First see whether the assertion is right, then the reason, and last whether that reason explains it."
+   ],
+   "n": 21
+  },
+  {
+   "t": "step",
+   "title": "Types of questions and how to solve them",
+   "goal": "Know the type, then use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Type",
+      "How to know it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Order of struggles",
+       "Champaran, Kheda, Non-co-operation, Dandi",
+       "1917, 1918, 1920, 1930"
+      ],
+      [
+       "Wrong option",
+       "List of the boycott",
+       "Swadeshi goods were never boycotted"
+      ],
+      [
+       "Who put it forth?",
+       "Resolution at Nagpur",
+       "Resolution Chittaranjan Das, leadership Gandhiji"
+      ],
+      [
+       "Objective of Satyagraha",
+       "Which is not an objective?",
+       "Pick the option with violence and untruth"
+      ],
+      [
+       "President",
+       "Commission, report, session",
+       "Simon, Motilal, Jawaharlal"
+      ]
+     ]
+    }
+   ],
+   "n": 22
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "Follow every step",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "Put in order: hartal against the Prince of Wales, Jallianwala Baug, Non-co-operation suspended, Lahore session.",
+       "1921, 1919, 1922, 1929 → **Jallianwala, hartal, suspension, Lahore**."
+      ],
+      [
+       "Put in order: Kheda, Non-co-operation, Dandi Yatra, Champaran.",
+       "1918, 1920, 1930, 1917 → **Champaran, Kheda, Non-co-operation, Dandi**."
+      ],
+      [
+       "Find the wrong name in the boycott: courts, Swadeshi goods, government schools, government offices.",
+       "Swadeshi had to be spread → **Swadeshi goods**."
+      ],
+      [
+       "Which first struggle in India did Gandhiji win in 1917?",
+       "Farmers growing indigo, Bihar → **Champaran Satyagraha**."
+      ],
+      [
+       "About how many days passed from the Rowlatt Act to Jallianwala Baug?",
+       "17 to 31 March is 14 days. Add 13 days of April → **27 days**."
+      ],
+      [
+       "Find the wrong proposal of the Nehru Report: adult franchise, linguistic provinces, responsible government, fundamental rights.",
+       "Responsible government was a demand of the Swaraj Party → **responsible government**."
+      ],
+      [
+       "Why did so many people die in Jallianwala Baug?",
+       "There was only one narrow way out. It was closed. No warning was given → **there was no way to run**."
+      ],
+      [
+       "For about how long did the Non-co-operation Movement run before it was suspended?",
+       "1920 to February 1922 → **about two years**."
+      ],
+      [
+       "Why did all parties boycott the Simon Commission?",
+       "It was to decide the future of India. Not one of its seven members was Indian → **Indians had no place in it**."
+      ],
+      [
+       "Find the odd one out: Champaran, Kheda, Mulshi, Chauri Chaura.",
+       "The first three are Satyagrahas of farmers. Chauri Chaura was a violent incident → **Chauri Chaura**."
+      ]
+     ]
+    }
+   ],
+   "n": 23
+  },
+  {
+   "t": "step",
+   "title": "Try it yourself",
+   "goal": "Cover the answer and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "15 questions, answer in brackets",
+     "items": [
+      "From which year to which year is the Gandhian era? [1920 to 1947]",
+      "When did Gandhiji return to India? [9 January 1915]",
+      "Near which city is the Sabarmati Ashram? [Ahmedabad]",
+      "Which crop was forced on the farmers at Champaran? [Indigo]",
+      "In which state is Kheda? [Gujarat]",
+      "What did people call the Rowlatt Act? [Black Act]",
+      "Who gave the order of firing? [General Dyer]",
+      "Which title did Tagore give up? [Sir]",
+      "Which commission made the enquiry? [Hunter Commission]",
+      "Who put forth the resolution of Non-co-operation at Nagpur? [Chittaranjan Das]",
+      "Who led the Mulshi Satyagraha? [Senapati Bapat]",
+      "When was the Swaraj Party established? [1922]",
+      "How many members did the Simon Commission have? [7]",
+      "Who was the President of the Lahore session? [Pandit Jawaharlal Nehru]",
+      "On the bank of which river was the tricolour unfurled? [Ravi]"
+     ]
+    }
+   ],
+   "n": 24
+  },
+  {
+   "t": "step",
+   "title": "Revision: the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is ready",
+     "items": [
+      "1893 Africa, 1915 India, 1917 Champaran, 1918 Kheda.",
+      "1919: 17 March Rowlatt, 6 April hartal, 13 April Jallianwala Baug.",
+      "Dyer = firing, O'Dwyer = Governor, Hunter = enquiry, Tagore = returned \"Sir\".",
+      "1920 Nagpur: resolution of Chittaranjan Das.",
+      "1922: Chauri Chaura, suspension, arrest of Gandhiji, Swaraj Party.",
+      "1927 and 1928 Simon, Lala Lajpat Rai.",
+      "Lahore 1929: Poorna Swaraj. 26 January 1930: the pledge."
+     ]
+    }
+   ],
+   "n": 25
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "First three struggles",
+       "C-K-A: indigo, tax, salary."
+      ],
+      [
+       "Dyer and O'Dwyer",
+       "Dyer was of the army. O'Dwyer was the Governor of the province."
+      ],
+      [
+       "Two Nehrus",
+       "The report is of the father (Motilal). The session is of the son (Jawaharlal)."
+      ],
+      [
+       "1922",
+       "Four events in one year: Chauri Chaura, suspension, arrest, Swaraj Party."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 26
+  },
+  {
+   "t": "trap",
+   "title": "Common mistakes",
+   "items": [
+    "The resolution of Non-co-operation was put forth by Chittaranjan Das, not by Gandhiji.",
+    "The Nehru Report asked for dominion status. Complete independence came in the Lahore resolution.",
+    "The Simon Commission was appointed in 1927 and came to India in 1928.",
+    "The Lal of Lal-Bal-Pal is Lala Lajpat Rai. He also led the people against the Simon Commission.",
+    "Dyer ordered the firing, but O'Dwyer, the Governor of Punjab, was responsible. Remember the two names separately.",
+    "Champaran, not Kheda, was the first struggle in India. Champaran was about indigo and Kheda was about land tax."
+   ]
+  }
+ ]
+}

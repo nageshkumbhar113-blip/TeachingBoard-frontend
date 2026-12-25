@@ -1,0 +1,38 @@
+{
+ "kind": "n8m_parAng",
+ "items": [
+  {
+   "title": "Parallel lines: corresponding, alternate, interior angles",
+   "goal": "Corresponding and alternate angles are equal; interior angles are supplementary",
+   "demo": {
+    "title": "Find x",
+    "q": "l ∥ m, t is a transversal. The alternate angles are (2x + 10)° and 70°. x = ?",
+    "opts": {
+     "A": "30",
+     "B": "40",
+     "C": "50",
+     "D": "25"
+    },
+    "steps": [
+     {
+      "h": "Step 1: the relation",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 170\" width=\"320\" height=\"170\"><line x1=\"20\" y1=\"50\" x2=\"300\" y2=\"50\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"20\" y1=\"130\" x2=\"300\" y2=\"130\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"110\" y1=\"10\" x2=\"220\" y2=\"165\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"310\" y=\"54\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" >l</text><text x=\"310\" y=\"134\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" >m</text><text x=\"118\" y=\"44\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" fill=\"#e8590c\" font-weight=\"700\">(2x+10)°</text><text x=\"200\" y=\"124\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" fill=\"#e8590c\" font-weight=\"700\">70°</text></svg>",
+      "board": [
+       "Alternate angles are equal"
+      ]
+     },
+     {
+      "h": "Step 2: solve",
+      "board": [
+       "2x + 10 = 70",
+       "2x = 60, x = 30"
+      ],
+      "again": "Put x back: 2 × 30 + 10 = 70 ✓"
+     }
+    ],
+    "answer": "So the correct answer is A, 30.",
+    "trap": "For interior angles the sum would be 180. Here they are alternate angles, so they are equal."
+   }
+  }
+ ]
+}

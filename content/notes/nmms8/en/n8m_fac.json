@@ -1,0 +1,844 @@
+{
+ "id": "n8m_fac",
+ "lesson": "बैजिक राशींचे अवयव",
+ "full": 1,
+ "title": "Factorisation of Algebraic Expressions",
+ "sub": "Common factor, a² − b², quadratic trinomial, a³ ± b³, rational algebraic expressions",
+ "read_min": 45,
+ "paper_q": "About 1.2 questions",
+ "src": "Balbharati Std 7-8 (own words); past NMMS papers 2020-2026",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Factorisation",
+     "form": "Solve the example",
+     "keys": [
+      "m7factor"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "k from a common factor",
+     "form": "Solve the example",
+     "keys": [
+      "g2_factorK"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Middle term to make a perfect square",
+     "form": "Solve the example",
+     "keys": [
+      "m7perfect"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Factors of x² + px + q",
+     "form": "Solve the example",
+     "keys": [
+      "n8m_facQuad"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Factors of a³ − b³ and a³ + b³",
+     "form": "Solve the example",
+     "keys": [
+      "n8m_facCube"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Simplify an algebraic fraction",
+     "form": "Solve the example",
+     "keys": [
+      "n8m_algFrac"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "How the paper asks it",
+   "goal": "6 past questions, 2020-21, 2021-22, 2022-23, 2023-24, 2024-25, 2025-26",
+   "min": 2,
+   "blocks": [],
+   "say": [
+    "Past NMMS papers have asked 6 questions on this lesson. All of them are given at the end with solutions."
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Factorisation of Algebraic Expressions",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Common factor and grouping"
+      },
+      {
+       "h": "Difference of two squares"
+      },
+      {
+       "h": "Quadratic trinomial x² + bx + c"
+      },
+      {
+       "h": "Quadratic trinomial ax² + bx + c"
+      },
+      {
+       "h": "Perfect square trinomial"
+      },
+      {
+       "h": "Factors of a³ + b³"
+      },
+      {
+       "h": "Factors of a³ − b³"
+      },
+      {
+       "h": "Simplifying rational algebraic expressions"
+      }
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Definitions",
+     "items": [
+      "**Factorisation:** writing an expression as a product of two or more expressions. It is the opposite of expansion.",
+      "**Common factor:** a factor that is in all the terms. It is taken out of the bracket.",
+      "**Quadratic trinomial:** an expression of the form ax² + bx + c.",
+      "**Coefficient of the square term:** a. **Coefficient of the middle term:** b. **Constant term:** c.",
+      "**Rational algebraic expression:** an expression of the form A/B. Here A and B are algebraic expressions and B is not zero."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Always the first step: common factor",
+   "goal": "Look for it before anything else",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Always the first step: common factor",
+     "items": [
+      "4xy + 8xy² = 4xy(1 + 2y).",
+      "2y² − 4y − 30 = 2(y² − 2y − 15) = 2(y − 5)(y + 3).",
+      "54p³ − 250q³ = 2(27p³ − 125q³).",
+      "Take the HCF of the coefficients. Take the smallest index of the variable.",
+      "**Grouping:** if there are four terms, make groups of two.",
+      "ax + ay + bx + by = a(x + y) + b(x + y) = (x + y)(a + b)."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Difference of two squares",
+   "goal": "a² − b² = (a + b)(a − b)",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 170\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><path d=\"M20 20 h110 v55 h-55 v55 h-55z\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"75\" y=\"75\" width=\"55\" height=\"55\" fill=\"#fff\" stroke=\"#888\" stroke-width=\"2\"/><line x1=\"20\" y1=\"75\" x2=\"75\" y2=\"75\" stroke=\"#c0392b\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"75\" y=\"14\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">a</text><text x=\"10\" y=\"80\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">a</text><text x=\"102\" y=\"107\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#888\" font-size=\"13\">b²</text><text x=\"75\" y=\"52\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">I</text><text x=\"47\" y=\"108\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">II</text><text x=\"170\" y=\"80\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"22\">→</text>\n<rect x=\"200\" y=\"45\" width=\"110\" height=\"55\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"310\" y=\"45\" width=\"55\" height=\"55\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"255\" y=\"78\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">I</text><text x=\"337\" y=\"78\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">II</text><text x=\"282\" y=\"38\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">a + b</text><text x=\"372\" y=\"78\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">a − b</text><text x=\"215\" y=\"160\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"15\">a² − b² = (a + b)(a − b)</text></svg>",
+       "say": "A small square is cut from a big square. Cut the part that is left into two pieces and place them side by side. We get a rectangle with sides a plus b and a minus b."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Difference of two squares",
+     "items": [
+      "p² − 9q² = p² − (3q)² = (p + 3q)(p − 3q).",
+      "4x² − 25 = (2x + 5)(2x − 5).",
+      "2x² − 32 = 2(x² − 16) = 2(x + 4)(x − 4).",
+      "x⁴ − 16 = (x² + 4)(x² − 4) = (x² + 4)(x + 2)(x − 2).",
+      "The **sum** a² + b² has no such factors."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Quadratic trinomial x² + bx + c",
+   "goal": "Product c, sum b",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 195\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"30\" y1=\"40\" x2=\"130\" y2=\"130\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"130\" y1=\"40\" x2=\"30\" y2=\"130\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"80\" y=\"50\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"16\">6</text><text x=\"80\" y=\"134\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"16\">5</text><text x=\"36\" y=\"91\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"17\">3</text><text x=\"124\" y=\"91\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"17\">2</text><text x=\"80\" y=\"162\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">x² + 5x + 6</text><line x1=\"165\" y1=\"40\" x2=\"265\" y2=\"130\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"265\" y1=\"40\" x2=\"165\" y2=\"130\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"215\" y=\"50\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"16\">18</text><text x=\"215\" y=\"134\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"16\">−9</text><text x=\"171\" y=\"91\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"17\">−6</text><text x=\"259\" y=\"91\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"17\">−3</text><text x=\"215\" y=\"162\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">2x² − 9x + 9</text><line x1=\"300\" y1=\"40\" x2=\"400\" y2=\"130\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"400\" y1=\"40\" x2=\"300\" y2=\"130\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"350\" y=\"50\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"16\">−36</text><text x=\"350\" y=\"134\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"16\">5</text><text x=\"306\" y=\"91\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"17\">9</text><text x=\"394\" y=\"91\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"17\">−4</text><text x=\"350\" y=\"162\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">2x² + 5x − 18</text><text x=\"215\" y=\"20\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">top = product, bottom = sum</text><text x=\"215\" y=\"187\" text-anchor=\"middle\" fill=\"#1e7d32\" font-size=\"12\">find the two green numbers at the sides</text></svg>",
+       "say": "Write the product at the top and the sum at the bottom. At the sides write the two numbers that fit both."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Quadratic trinomial x² + bx + c",
+     "items": [
+      "Use the formula (x + a)(x + b) = x² + (a + b)x + ab backwards.",
+      "Find two numbers: **product = constant term, sum = middle coefficient**.",
+      "x² + 5x + 6: 3 × 2 = 6 and 3 + 2 = 5. So (x + 3)(x + 2).",
+      "x² − 10x + 21: −7 and −3. So (x − 7)(x − 3).",
+      "p² − 2p − 35: −7 and 5. So (p − 7)(p + 5)."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "What the signs tell",
+     "head": [
+      "Constant term",
+      "Middle term",
+      "The two numbers"
+     ],
+     "rows": [
+      [
+       "Positive",
+       "Positive",
+       "Both positive"
+      ],
+      [
+       "Positive",
+       "Negative",
+       "Both negative"
+      ],
+      [
+       "Negative",
+       "Positive",
+       "Bigger positive, smaller negative"
+      ],
+      [
+       "Negative",
+       "Negative",
+       "Bigger negative, smaller positive"
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Quadratic trinomial ax² + bx + c",
+   "goal": "Split the middle term",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Quadratic trinomial ax² + bx + c",
+     "items": [
+      "Step 1: find coefficient of the square term × constant term.",
+      "Step 2: find two factors of that product whose sum is the middle coefficient.",
+      "Step 3: split the middle term into those two numbers.",
+      "Step 4: make groups of two terms and take out the common factor.",
+      "**Example:** 2x² − 9x + 9. Product 18, sum −9. Numbers −6 and −3.",
+      "2x² − 6x − 3x + 9 = 2x(x − 3) − 3(x − 3) = **(x − 3)(2x − 3)**.",
+      "**Example:** 2x² + 5x − 18. Product −36, sum 5. Numbers 9 and −4.",
+      "x(2x + 9) − 2(2x + 9) = **(2x + 9)(x − 2)**.",
+      "If the two brackets are not the same, the splitting or a sign is wrong."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Answers for practice",
+     "head": [
+      "Trinomial",
+      "Factors"
+     ],
+     "rows": [
+      [
+       "3x² + 14x + 15",
+       "(x + 3)(3x + 5)"
+      ],
+      [
+       "2x² + x − 45",
+       "(x + 5)(2x − 9)"
+      ],
+      [
+       "20x² − 26x + 8",
+       "2(5x − 4)(2x − 1)"
+      ],
+      [
+       "44x² − x − 3",
+       "(11x − 3)(4x + 1)"
+      ],
+      [
+       "5y² + 5y − 10",
+       "5(y + 2)(y − 1)"
+      ]
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Perfect square trinomial",
+   "goal": "Middle term = 2 × product of the roots",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Perfect square trinomial",
+     "items": [
+      "a² + 2ab + b² = (a + b)². a² − 2ab + b² = (a − b)².",
+      "y² + 24y + 144 = (y + 12)², because 2 × y × 12 = 24y.",
+      "9x² − 30x + 25 = (3x − 5)², because 2 × 3x × 5 = 30x.",
+      "**Middle term for a perfect square:** 4x² + ? + 49. The roots are 2x and 7. The middle term is 2 × 2x × 7 = 28x or −28x.",
+      "What should be added to x² + 10x? The square of half the middle coefficient: 5² = 25."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Factors of a³ + b³",
+   "goal": "First bracket plus, middle term of the second minus",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Factors of a³ + b³",
+     "items": [
+      "**a³ + b³ = (a + b)(a² − ab + b²).**",
+      "Reason: (a + b)³ = a³ + b³ + 3ab(a + b). Subtract 3ab(a + b) and take out the common factor.",
+      "x³ + 27y³ = (x + 3y)(x² − 3xy + 9y²).",
+      "8p³ + 125q³ = (2p + 5q)(4p² − 10pq + 25q²).",
+      "y³ + 1/(64y³) = (y + 1/(4y))(y² − 1/4 + 1/(16y²)).",
+      "In 250p³ + 432q³ first take out 2. Then 125p³ + 216q³ is left. Answer 2(5p + 6q)(25p² − 30pq + 36q²)."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Factors of a³ − b³",
+   "goal": "First bracket minus, all plus in the second",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Factors of a³ − b³",
+     "items": [
+      "**a³ − b³ = (a − b)(a² + ab + b²).**",
+      "x³ − 8y³ = (x − 2y)(x² + 2xy + 4y²).",
+      "27p³ − 125q³ = (3p − 5q)(9p² + 15pq + 25q²).",
+      "125y³ − 1 = (5y − 1)(25y² + 5y + 1).",
+      "a³ − 1/a³ = (a − 1/a)(a² + 1 + 1/a²).",
+      "**Trick for the signs:** the first bracket has the same sign. The middle term has the opposite sign. The last term is always positive.",
+      "The middle term of the second bracket is **ab**, not 2ab. So it is not a perfect square."
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "Simplify: (a − b)³ − (a³ − b³) = −3a²b + 3ab².",
+      "(a + b)³ − a³ − b³ = 3a²b + 3ab² = 3ab(a + b).",
+      "p³ − (p + 1)³ = −3p² − 3p − 1."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Rational algebraic expressions: × and ÷",
+   "goal": "First factorise, then cancel",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Rational algebraic expressions: × and ÷",
+     "items": [
+      "Step 1: factorise all the numerators and denominators.",
+      "Step 2: for a division, turn the second fraction over and multiply.",
+      "Step 3: cancel the common **factors** of the numerator and the denominator.",
+      "**Example:** (x² − 9y²)/(x³ − 27y³). Numerator = (x + 3y)(x − 3y). Denominator = (x − 3y)(x² + 3xy + 9y²).",
+      "Cancel the common factor. Answer = (x + 3y)/(x² + 3xy + 9y²).",
+      "**Example:** (a² + 5a + 6)/(a² − a − 12) × (a − 4)/(a² − 4). Answer 1/(a − 2).",
+      "Check: (a + 2)(a + 3)/[(a − 4)(a + 3)] × (a − 4)/[(a + 2)(a − 2)]. Only a − 2 is left below.",
+      "A denominator cannot be zero. So here a cannot be 4, −3, 2 or −2."
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "**Cancel factors, not terms.** In (x + 6)/(x + 2) the x cannot be cancelled.",
+      "a − b divided by b − a is −1.",
+      "Check the answer: give x an easy value. The expression and the answer must have the same value."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Formulae",
+   "goal": "all formulae in one table",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulae",
+     "head": [
+      "What",
+      "Formula",
+      "Signs / unit"
+     ],
+     "rows": [
+      [
+       "Difference of squares",
+       "a² − b² = (a + b)(a − b)",
+       "No formula for a sum"
+      ],
+      [
+       "Trinomial",
+       "x² + (a + b)x + ab = (x + a)(x + b)",
+       "Sum and product"
+      ],
+      [
+       "Perfect square",
+       "a² ± 2ab + b² = (a ± b)²",
+       "Check the middle term"
+      ],
+      [
+       "Sum of cubes",
+       "a³ + b³ = (a + b)(a² − ab + b²)",
+       "Middle term negative"
+      ],
+      [
+       "Difference of cubes",
+       "a³ − b³ = (a − b)(a² + ab + b²)",
+       "Middle term positive"
+      ],
+      [
+       "Division",
+       "A/B ÷ C/D = A/B × D/C",
+       "Turn the second over"
+      ]
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Factorisation",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "Pattern: a³ − b³ = (a − b)(a² + ab + b²) — the first bracket keeps the sign (−), the second has + in the middle and + at the end."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "For a trinomial: product = last term, sum = coefficient of the middle term."
+     ]
+    }
+   ],
+   "say": [
+    "Factorising is multiplication backwards: the area is given, find the length and breadth of the rectangle."
+   ],
+   "keys": [
+    "m7factor"
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "k from a common factor",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "The rule",
+     "items": [
+      "If it is a factor, the remainder is 0"
+     ]
+    }
+   ],
+   "say": [
+    "If it is a factor, the remainder is 0"
+   ],
+   "keys": [
+    "g2_factorK"
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Middle term to make a perfect square",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "√169x² = 13x, √16y² = 4y → 2 × 13x × 4y = 104xy. Check: (13x + 4y)² = 169x² + 104xy + 16y² ✔."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "Write the square roots of the first and last terms first."
+     ]
+    }
+   ],
+   "say": [
+    "A perfect square is tiles laid out as a full square: put an a² square and"
+   ],
+   "keys": [
+    "m7perfect"
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Factors of x² + px + q",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "If q is positive, both factors have the sign of p. If q is negative, one is positive and one negative, and the bigger one has the sign of p."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "Multiply the answer back and see whether the middle term p x comes."
+     ]
+    }
+   ],
+   "say": [
+    "x² + px + q = (x + r)(x + s) when r + s ="
+   ],
+   "keys": [
+    "n8m_facQuad"
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Factors of a³ − b³ and a³ + b³",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "The sign of the first bracket is the sign of the expression. The middle sign of the second bracket is the opposite. The last sign is always +."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "a³ − b³ ÷ (a − b) = a² + ab + b². Questions on division of polynomials are also solved by this formula."
+     ]
+    }
+   ],
+   "say": [
+    "a³ − b³ = (a − b)(a² + ab + b²) and a³ + b³ ="
+   ],
+   "keys": [
+    "n8m_facCube"
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Simplify an algebraic fraction",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "a² − b² = (a + b)(a − b), a² + 2ab + b² = (a + b)². When you see these two forms, write the factors at once."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "Give x a value (for example x = 1) and see whether the fraction and the answer have the same value."
+     ]
+    }
+   ],
+   "say": [
+    "First find the factors of the numerator and of the denominator. Only a common factor can"
+   ],
+   "keys": [
+    "n8m_algFrac"
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "Types of questions and how to solve them",
+   "goal": "Know the type, then use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Type",
+      "How to know it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Factors of cubes",
+       "m³ + 27, 375x³ − 81y³",
+       "Take out the common factor, write the cube roots, use the formula"
+      ],
+      [
+       "Factors of a trinomial",
+       "x² + 10x + 24",
+       "Product and sum cross"
+      ],
+      [
+       "Simplify fractions",
+       "Two or three fractions, × or ÷",
+       "Factorise all, then cancel"
+      ],
+      [
+       "Term for a perfect square",
+       "\"to be a perfect square\"",
+       "2 × product of the roots"
+      ],
+      [
+       "One factor given, find k",
+       "(x + 3) is a factor",
+       "Put x = −3 and make the expression 0"
+      ],
+      [
+       "Simplest form",
+       "(a + b)³ − a³ − b³",
+       "Use the second form of the formula"
+      ]
+     ]
+    }
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "Follow every step",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "Factorise m³ + 27.",
+       "27 = 3³. (m + 3)(m² − m × 3 + 3²) → **(m + 3)(m² − 3m + 9)**."
+      ],
+      [
+       "Factorise 375x³ − 81y³.",
+       "3(125x³ − 27y³). Cube roots 5x, 3y → **3(5x − 3y)(25x² + 15xy + 9y²)**."
+      ],
+      [
+       "Factorise p² − 7p − 44.",
+       "Product −44, sum −7. Numbers −11, 4 → **(p − 11)(p + 4)**."
+      ],
+      [
+       "Factorise m² − 23m + 120.",
+       "Product 120, sum −23. Numbers −15, −8 → **(m − 15)(m − 8)**."
+      ],
+      [
+       "Simplify (m² − n²)/(m + n)².",
+       "(m + n)(m − n) ÷ [(m + n)(m + n)] → **(m − n)/(m + n)**."
+      ],
+      [
+       "[(x² + 10x + 24)/(x² − 16)] ÷ [(2x + 12)/(x − 4)] = ?",
+       "(x + 6)(x + 4)/[(x + 4)(x − 4)] × (x − 4)/[2(x + 6)]. All the brackets are cancelled → **1/2**."
+      ],
+      [
+       "[(2x² − 32)/(x² + x − 20)] × [(x² + 2x − 15)/(x² + x − 12)] = ?",
+       "2(x + 4)(x − 4)/[(x + 5)(x − 4)] × (x + 5)(x − 3)/[(x + 4)(x − 3)] → **2**."
+      ],
+      [
+       "[(x³ + x² − x − 1)/(x² − 1)] × [(x² − x + 1)/(x³ + 1)] = ?",
+       "First numerator x²(x + 1) − (x + 1) = (x + 1)(x² − 1). First part x + 1. Second part 1/(x + 1) → **1**."
+      ],
+      [
+       "For which positive value of k is 9x² + kx + 16 a perfect square?",
+       "Roots 3x and 4. 2 × 3x × 4 = 24x → **k = 24**."
+      ],
+      [
+       "x + 2 is a factor of x² + kx + 10. k = ?",
+       "Put x = −2. 4 − 2k + 10 = 0 → **k = 7**."
+      ],
+      [
+       "Simplify (8x³ − 27y³)/(4x² − 9y²).",
+       "Numerator (2x − 3y)(4x² + 6xy + 9y²). Denominator (2x + 3y)(2x − 3y). Cancel 2x − 3y → **(4x² + 6xy + 9y²)/(2x + 3y)**."
+      ],
+      [
+       "a³ + b³ = 35 and a + b = 5. a² − ab + b² = ?",
+       "a³ + b³ = (a + b)(a² − ab + b²). 35 ÷ 5 → **7**."
+      ]
+     ]
+    }
+   ],
+   "n": 20
+  },
+  {
+   "t": "step",
+   "title": "Try it yourself",
+   "goal": "Cover the answer and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "15 questions, answer in brackets",
+     "items": [
+      "x² + 9x + 18? [(x + 6)(x + 3)]",
+      "x² − 10x + 9? [(x − 9)(x − 1)]",
+      "m² − 25m + 100? [(m − 20)(m − 5)]",
+      "x² − 81? [(x + 9)(x − 9)]",
+      "y³ − 27? [(y − 3)(y² + 3y + 9)]",
+      "x³ + 64y³? [(x + 4y)(x² − 4xy + 16y²)]",
+      "Common factor in 24a³ + 81b³? [3]",
+      "First factor of 343a³ − 512b³? [7a − 8b]",
+      "What makes x² + 6x + ? a perfect square? [9]",
+      "(x² − 25)/(x − 5)? [x + 5]",
+      "(a − b)/(b − a)? [−1]",
+      "(x + y)³ − (x − y)³? [6x²y + 2y³]",
+      "(a³ − b³)/(a − b)? [a² + ab + b²]",
+      "3x² + 5x − 2? [(3x − 1)(x + 2)]",
+      "Common factor in 16a³ − 128/b³? [16]"
+     ]
+    }
+   ],
+   "n": 21
+  },
+  {
+   "t": "step",
+   "title": "Revision: the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is ready",
+     "items": [
+      "Order: common factor → formula of squares or cubes → trinomial.",
+      "Trinomial: product a × c, sum b.",
+      "a² − b² has factors, a² + b² has not.",
+      "a³ + b³: (+), then (−, +). a³ − b³: (−), then (+, +).",
+      "In fractions cancel factors, not terms.",
+      "When you see ÷, turn the second fraction over.",
+      "Check the answer by multiplying back or by putting x = 1."
+     ]
+    }
+   ],
+   "n": 22
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Test with x = 1",
+       "Put x = 1 in the expression and in the options. If the values differ, that option is out."
+      ],
+      [
+       "See the cubes",
+       "When you see 1, 8, 27, 64, 125, 216, 343, 512, 729, think of the formulae of cubes."
+      ],
+      [
+       "If the answer is a number",
+       "If the options have only numbers, give x an easy value and find the answer directly."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 23
+  },
+  {
+   "t": "trap",
+   "title": "Common mistakes",
+   "items": [
+    "The second bracket of m³ + 27 has −3m, not −6m.",
+    "Do not forget to write the 2 outside in 2(y − 5)(y + 3).",
+    "(m² − n²) and (m − n)² are different.",
+    "If x = 1 makes a denominator 0, take another value.",
+    "For a³ − b³ the middle term of the second bracket is +ab. A minus sign there is wrong. For example m³ − 64y³ = (m − 4y)(m² + 4my + 16y²).",
+    "Do not reverse the signs: x² − 5x + 6 = (x − 2)(x − 3), not (x + 2)(x + 3).",
+    "The middle term of the second bracket is ab, not 2ab (it is not (a ± b)²).",
+    "In (x² − 9)/(x² + 5x + 6) do not cancel x². Only after factorising can (x + 3) be cancelled."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1378 @@
+{
+ "id": "n8s_body",
+ "lesson": "मानवी शरीर व इंद्रिय संस्था",
+ "full": 1,
+ "title": "Human Body and Organ System",
+ "sub": "Three steps of respiration, respiratory system, heart, blood vessels, components and functions of blood, blood groups, blood donation, blood pressure",
+ "read_min": 45,
+ "paper_q": "About 2.2 questions",
+ "src": "Balbharati Std 7-8 (own words); past NMMS papers 2020-2026",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 2,
+     "topic": "Part / component → Function",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_s_body_what",
+      "n8f_s_body_who",
+      "n8f_s_body_match"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Information → Figure",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_s_body_what",
+      "n8f_s_body_who",
+      "n8f_s_body_match"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Type of blood pressure → Systolic pressure",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_s_body_what",
+      "n8f_s_body_who",
+      "n8f_s_body_match"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Scientist → Discovery",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_s_body_what",
+      "n8f_s_body_who",
+      "n8f_s_body_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Correct / wrong statement",
+     "form": "Statements",
+     "keys": [
+      "n8f_s_body_ok",
+      "n8f_s_body_bad",
+      "n8f_s_body_two",
+      "n8f_s_body_all"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Correct order",
+     "form": "Put in order",
+     "keys": [
+      "n8f_s_body_order"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Mixed questions of this topic",
+     "form": "Extra practice",
+     "keys": [
+      "tc_sc_body_who",
+      "tc_sc_body_what",
+      "tc_sc_body_not",
+      "tc_sc_body_match",
+      "tc_sc_body_stmt",
+      "tc_sc_body_ok",
+      "tc_sc_body_bad",
+      "tc_sc_body_tf",
+      "tc_sc_body_two",
+      "tc_sc_body_all"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "How the paper asks it",
+   "goal": "15 past questions, 2020-21, 2021-22, 2022-23, 2023-24, 2024-25, 2025-26",
+   "min": 2,
+   "blocks": [],
+   "say": [
+    "Past NMMS papers have asked 15 questions on this lesson. All of them are given at the end with solutions."
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Human Body and Organ System",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Organ systems and life processes"
+      },
+      {
+       "h": "Three steps of respiration and organs of the respiratory system"
+      },
+      {
+       "h": "Exchange in the alveoli and movement of the diaphragm"
+      },
+      {
+       "h": "Structure of the heart and blood circulation"
+      },
+      {
+       "h": "Arteries, veins and capillaries"
+      },
+      {
+       "h": "Blood: plasma, three types of cells and eight functions"
+      },
+      {
+       "h": "Blood groups, transfusion and donation"
+      },
+      {
+       "h": "Blood pressure and hypertension"
+      }
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Definitions",
+     "items": [
+      "**Life processes:** the essential processes that go on all the time to keep the body alive.",
+      "**Organ system:** a group of organs working together to perform a specific function.",
+      "**External respiration:** inhalation and exhalation with the help of the lungs.",
+      "**Internal respiration:** exchange of gases between blood and the cells of the body.",
+      "**Cellular respiration:** slow burning of glucose in the cell, which releases energy as ATP.",
+      "**Artery:** a vessel that carries blood away from the heart. **Vein:** a vessel that carries blood towards the heart.",
+      "**Blood circulation:** pumping of blood to all organs and bringing it back to the heart.",
+      "**Blood transfusion:** giving blood to a person to make up for the shortage in the body.",
+      "**Blood pressure:** the pressure of blood on the walls of arteries due to contraction of the heart."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Organ systems",
+   "goal": "Many organs, one function",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Organ systems",
+     "items": [
+      "Respiration, circulation, digestion and heart beats go on even when we sleep.",
+      "The body is built like this: cell → tissue → organ → organ system.",
+      "Main systems: digestive, respiratory, circulatory, nervous, excretory, reproductive, skeletal and muscular.",
+      "Energy is produced in the cells. For this a cell needs **soluble nutrients** and **oxygen**. The respiratory and circulatory systems supply them."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Three steps of respiration",
+   "goal": "From the nose to the energy in the cell",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Three steps",
+     "head": [
+      "Step",
+      "Where",
+      "What happens"
+     ],
+     "rows": [
+      [
+       "External respiration",
+       "Lungs",
+       "Air is taken in. O₂ goes into blood. CO₂ is given out."
+      ],
+      [
+       "Internal respiration",
+       "Between blood and cells",
+       "O₂ from blood into cells, CO₂ from cells into blood"
+      ],
+      [
+       "Cellular respiration",
+       "Inside the cell",
+       "Slow burning of glucose, energy as ATP; CO₂ and water vapour formed"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "Inhalation and exhalation together make external respiration.",
+      "Cellular respiration in short: **glucose + oxygen → CO₂ + water vapour + energy (ATP)**."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Respiratory system: structure and function",
+   "goal": "See the path of air in the figure",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 270\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><path d=\"M118 22 q22 -14 42 0 l0 34 l-34 0 l-10 -12z\" fill=\"#fdebd0\" stroke=\"#af601a\" stroke-width=\"2\"/><rect x=\"140\" y=\"56\" width=\"18\" height=\"22\" fill=\"#fdebd0\" stroke=\"#af601a\" stroke-width=\"2\"/><rect x=\"135\" y=\"78\" width=\"28\" height=\"18\" fill=\"#f5cba7\" stroke=\"#af601a\" stroke-width=\"2\"/><rect x=\"142\" y=\"96\" width=\"14\" height=\"40\" fill=\"#d6eaf8\" stroke=\"#1e6bd6\" stroke-width=\"2\"/>\n<line x1=\"142\" y1=\"102\" x2=\"156\" y2=\"102\" stroke=\"#1e6bd6\" stroke-width=\"1.5\"/><line x1=\"142\" y1=\"110\" x2=\"156\" y2=\"110\" stroke=\"#1e6bd6\" stroke-width=\"1.5\"/><line x1=\"142\" y1=\"118\" x2=\"156\" y2=\"118\" stroke=\"#1e6bd6\" stroke-width=\"1.5\"/><line x1=\"142\" y1=\"126\" x2=\"156\" y2=\"126\" stroke=\"#1e6bd6\" stroke-width=\"1.5\"/>\n<path d=\"M112 110 C70 112 45 165 42 222 C70 236 112 232 124 212 C130 170 130 125 112 110z\" fill=\"#fadbd8\" stroke=\"#c0392b\" stroke-width=\"2\"/><path d=\"M186 110 C228 112 253 165 256 222 C228 236 186 232 174 212 C168 170 168 125 186 110z\" fill=\"#fadbd8\" stroke=\"#c0392b\" stroke-width=\"2\"/>\n<path d=\"M149 134 L98 162 L76 190 M98 162 L104 196 M149 134 L200 162 L222 190 M200 162 L194 196\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"4\"/><circle cx=\"74\" cy=\"196\" r=\"4\" fill=\"#f9e79f\" stroke=\"#b7950b\" stroke-width=\"2\"/><circle cx=\"82\" cy=\"201\" r=\"4\" fill=\"#f9e79f\" stroke=\"#b7950b\" stroke-width=\"2\"/><circle cx=\"67\" cy=\"202\" r=\"4\" fill=\"#f9e79f\" stroke=\"#b7950b\" stroke-width=\"2\"/><circle cx=\"75\" cy=\"207\" r=\"4\" fill=\"#f9e79f\" stroke=\"#b7950b\" stroke-width=\"2\"/><circle cx=\"104\" cy=\"202\" r=\"4\" fill=\"#f9e79f\" stroke=\"#b7950b\" stroke-width=\"2\"/><circle cx=\"112\" cy=\"207\" r=\"4\" fill=\"#f9e79f\" stroke=\"#b7950b\" stroke-width=\"2\"/><circle cx=\"97\" cy=\"208\" r=\"4\" fill=\"#f9e79f\" stroke=\"#b7950b\" stroke-width=\"2\"/><circle cx=\"105\" cy=\"213\" r=\"4\" fill=\"#f9e79f\" stroke=\"#b7950b\" stroke-width=\"2\"/><circle cx=\"224\" cy=\"196\" r=\"4\" fill=\"#f9e79f\" stroke=\"#b7950b\" stroke-width=\"2\"/><circle cx=\"232\" cy=\"201\" r=\"4\" fill=\"#f9e79f\" stroke=\"#b7950b\" stroke-width=\"2\"/><circle cx=\"217\" cy=\"202\" r=\"4\" fill=\"#f9e79f\" stroke=\"#b7950b\" stroke-width=\"2\"/><circle cx=\"225\" cy=\"207\" r=\"4\" fill=\"#f9e79f\" stroke=\"#b7950b\" stroke-width=\"2\"/><circle cx=\"194\" cy=\"202\" r=\"4\" fill=\"#f9e79f\" stroke=\"#b7950b\" stroke-width=\"2\"/><circle cx=\"202\" cy=\"207\" r=\"4\" fill=\"#f9e79f\" stroke=\"#b7950b\" stroke-width=\"2\"/><circle cx=\"187\" cy=\"208\" r=\"4\" fill=\"#f9e79f\" stroke=\"#b7950b\" stroke-width=\"2\"/><circle cx=\"195\" cy=\"213\" r=\"4\" fill=\"#f9e79f\" stroke=\"#b7950b\" stroke-width=\"2\"/>\n<path d=\"M30 252 Q149 212 268 252\" fill=\"none\" stroke=\"#8e44ad\" stroke-width=\"5\"/>\n<line x1=\"150\" y1=\"34\" x2=\"268\" y2=\"30\" stroke=\"#888\" stroke-width=\"1\"/><text x=\"273\" y=\"34\" fill=\"#222\" font-size=\"12\">Nose (nasal cavity)</text><line x1=\"156\" y1=\"66\" x2=\"268\" y2=\"58\" stroke=\"#888\" stroke-width=\"1\"/><text x=\"273\" y=\"62\" fill=\"#222\" font-size=\"12\">Pharynx</text><line x1=\"162\" y1=\"86\" x2=\"268\" y2=\"86\" stroke=\"#888\" stroke-width=\"1\"/><text x=\"273\" y=\"90\" fill=\"#222\" font-size=\"12\">Larynx</text><line x1=\"156\" y1=\"112\" x2=\"268\" y2=\"114\" stroke=\"#888\" stroke-width=\"1\"/><text x=\"273\" y=\"118\" fill=\"#222\" font-size=\"12\">Wind pipe</text><line x1=\"204\" y1=\"162\" x2=\"268\" y2=\"144\" stroke=\"#888\" stroke-width=\"1\"/><text x=\"273\" y=\"148\" fill=\"#222\" font-size=\"12\">Bronchiole</text><line x1=\"244\" y1=\"180\" x2=\"268\" y2=\"172\" stroke=\"#888\" stroke-width=\"1\"/><text x=\"273\" y=\"176\" fill=\"#222\" font-size=\"12\">Lung</text><line x1=\"230\" y1=\"205\" x2=\"268\" y2=\"200\" stroke=\"#888\" stroke-width=\"1\"/><text x=\"273\" y=\"204\" fill=\"#222\" font-size=\"12\">Alveoli</text><line x1=\"240\" y1=\"245\" x2=\"268\" y2=\"236\" stroke=\"#888\" stroke-width=\"1\"/><text x=\"273\" y=\"240\" fill=\"#222\" font-size=\"12\">Diaphragm</text></svg>",
+       "say": "Air goes from the nose to the pharynx, then through the larynx into the wind pipe. The wind pipe has two branches for the two lungs. At the end are the alveoli. The diaphragm is below the lungs."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Respiratory system: structure and function",
+     "items": [
+      "**Nose:** hair and mucus filter the air. Respiration begins here.",
+      "**Pharynx:** the food pipe and wind pipe begin here. The wind pipe is **in front of** the food pipe.",
+      "**Lid:** it closes the wind pipe while food is swallowed. At other times it is open.",
+      "**Wind pipe:** it is swollen at the beginning due to the sound box. It has two branches in the chest.",
+      "**Lungs:** one on either side of the heart. They are elastic like a sponge. A double layered covering called **pleura** is around them.",
+      "**Alveoli:** small compartments of the lungs. A rich network of capillaries is around them.",
+      "**Do not talk while eating:** the wind pipe stays open while we talk. Food particles may enter it and cause choking."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Exchange of gases in the alveoli",
+   "goal": "O₂ in, CO₂ out",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 190\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><circle cx=\"130\" cy=\"80\" r=\"58\" fill=\"#eaf2f8\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"130\" y=\"62\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Alveolus</text><text x=\"130\" y=\"80\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">full of air</text>\n<path d=\"M20 172 C70 172 90 150 130 150 C170 150 190 172 240 172\" fill=\"none\" stroke=\"#fadbd8\" stroke-width=\"24\"/><circle cx=\"48\" cy=\"171\" r=\"7\" fill=\"#7f8fd0\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"84\" cy=\"162\" r=\"7\" fill=\"#7f8fd0\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"178\" cy=\"162\" r=\"7\" fill=\"#e74c3c\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"214\" cy=\"171\" r=\"7\" fill=\"#e74c3c\" stroke=\"#c0392b\" stroke-width=\"2\"/>\n<line x1=\"150\" y1=\"98\" x2=\"150.0\" y2=\"137.0\" stroke=\"#c0392b\" stroke-width=\"3\"/><polygon points=\"150,144 146.1,135.9 153.9,135.9\" fill=\"#c0392b\"/><line x1=\"108\" y1=\"144\" x2=\"108.0\" y2=\"105.0\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><polygon points=\"108,98 111.9,106.1 104.1,106.1\" fill=\"#1e6bd6\"/><text x=\"158\" y=\"118\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">O₂</text><text x=\"76\" y=\"118\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"13\">CO₂</text>\n<text x=\"255\" y=\"40\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">Alveolus → blood: oxygen</text><text x=\"255\" y=\"64\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">Blood → alveolus:</text><text x=\"255\" y=\"82\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">CO₂ and water vapour</text><text x=\"255\" y=\"120\" fill=\"#222\" font-size=\"12\">Both walls are thin,</text><text x=\"255\" y=\"138\" fill=\"#222\" font-size=\"12\">so exchange is easy</text><text x=\"255\" y=\"176\" fill=\"#555\" font-size=\"11\">Below: capillary with red cells</text></svg>",
+       "say": "Oxygen from the alveolus goes into the blood. Carbon dioxide and water vapour from the blood come into the alveolus and are given out by exhalation."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Exchange of gases in the alveoli",
+     "items": [
+      "Red blood cells have **haemoglobin**, a **protein containing iron**. It absorbs oxygen.",
+      "At the same time CO₂ and water vapour move from blood into the alveoli.",
+      "As there are a large number of alveoli, the surface for exchange is very large."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Diaphragm: how air moves in and out",
+   "goal": "Less pressure, air comes in",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 205\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><path d=\"M23 170 L23 80 Q95 28 167 80 L167 170\" fill=\"none\" stroke=\"#566573\" stroke-width=\"3\"/><ellipse cx=\"59\" cy=\"118\" rx=\"28\" ry=\"44\" fill=\"#fadbd8\" stroke=\"#c0392b\" stroke-width=\"2\"/><ellipse cx=\"131\" cy=\"118\" rx=\"28\" ry=\"44\" fill=\"#fadbd8\" stroke=\"#c0392b\" stroke-width=\"2\"/><path d=\"M23 170 Q95 162 167 170\" fill=\"none\" stroke=\"#8e44ad\" stroke-width=\"5\"/><text x=\"95\" y=\"20\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Inhalation</text><line x1=\"95\" y1=\"32\" x2=\"95.0\" y2=\"85.0\" stroke=\"#c0392b\" stroke-width=\"3\"/><polygon points=\"95,92 91.1,83.9 98.9,83.9\" fill=\"#c0392b\"/><text x=\"95\" y=\"190\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#6c3483\" font-size=\"12\">Diaphragm down, less pressure</text><path d=\"M254 170 L254 80 Q310 28 366 80 L366 170\" fill=\"none\" stroke=\"#566573\" stroke-width=\"3\"/><ellipse cx=\"282\" cy=\"112\" rx=\"19\" ry=\"34\" fill=\"#fadbd8\" stroke=\"#c0392b\" stroke-width=\"2\"/><ellipse cx=\"338\" cy=\"112\" rx=\"19\" ry=\"34\" fill=\"#fadbd8\" stroke=\"#c0392b\" stroke-width=\"2\"/><path d=\"M254 170 Q310 128 366 170\" fill=\"none\" stroke=\"#8e44ad\" stroke-width=\"5\"/><text x=\"310\" y=\"20\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Exhalation</text><line x1=\"310\" y1=\"92\" x2=\"310.0\" y2=\"39.0\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><polygon points=\"310,32 313.9,40.1 306.1,40.1\" fill=\"#1e6bd6\"/><text x=\"310\" y=\"190\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#6c3483\" font-size=\"12\">Diaphragm up, more pressure</text></svg>",
+       "say": "In inhalation the diaphragm goes down and the pressure on the lungs decreases, so air comes in. In exhalation the diaphragm rises, the pressure increases and air goes out."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Diaphragm: how air moves in and out",
+     "items": [
+      "The diaphragm is a **muscular partition** at the base of the thoracic cage.",
+      "It is between the **thoracic cavity and the abdominal cavity**."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Inhalation and exhalation",
+     "head": [
+      "Point",
+      "Inhalation",
+      "Exhalation"
+     ],
+     "rows": [
+      [
+       "Ribs",
+       "Rise a little",
+       "Return to their place"
+      ],
+      [
+       "Diaphragm",
+       "Goes down",
+       "Rises up"
+      ],
+      [
+       "Pressure on lungs",
+       "Decreases",
+       "Increases"
+      ],
+      [
+       "Air",
+       "Comes in",
+       "Goes out"
+      ]
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Structure of the heart",
+   "goal": "Four chambers and their valves",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Structure of the heart",
+     "items": [
+      "The heart is almost at the centre of the chest, behind the ribs, slightly inclined to the **left**.",
+      "Its size is equal to our **fist**. Its weight is about **360 gram**.",
+      "It has a double layered covering. The fluid between the two layers protects it from friction and shocks.",
+      "It is made of **cardiac muscles**. They are **involuntary**. They contract and relax with a definite rhythm. This is the **beating of the heart**.",
+      "A vertical partition makes a left and a right part. Each part has two chambers. In all there are **four chambers**.",
+      "The upper two chambers are **atria**. The lower two are **ventricles**.",
+      "The **tricuspid valve** is between the right atrium and ventricle. The **bicuspid valve** is on the left side."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Blood circulation through the heart",
+   "goal": "One full round of blood",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 300\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"150\" y=\"4\" width=\"130\" height=\"26\" fill=\"#fdebd0\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"215\" y=\"21\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Lungs</text><rect x=\"150\" y=\"268\" width=\"130\" height=\"26\" fill=\"#fdebd0\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"215\" y=\"285\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">All parts of the body</text>\n<rect x=\"130\" y=\"80\" width=\"82\" height=\"55\" fill=\"#d6eaf8\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><rect x=\"130\" y=\"150\" width=\"82\" height=\"70\" fill=\"#aed6f1\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><rect x=\"218\" y=\"80\" width=\"82\" height=\"55\" fill=\"#fadbd8\" stroke=\"#c0392b\" stroke-width=\"2\"/><rect x=\"218\" y=\"150\" width=\"82\" height=\"70\" fill=\"#f5b7b1\" stroke=\"#c0392b\" stroke-width=\"2\"/>\n<text x=\"171\" y=\"112\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Right atrium</text><text x=\"171\" y=\"190\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">R. ventricle</text><text x=\"259\" y=\"112\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Left atrium</text><text x=\"259\" y=\"190\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">L. ventricle</text>\n<line x1=\"171\" y1=\"122\" x2=\"171.0\" y2=\"159.0\" stroke=\"#1e6bd6\" stroke-width=\"4\"/><polygon points=\"171,166 167.1,157.9 174.9,157.9\" fill=\"#1e6bd6\"/><line x1=\"259\" y1=\"122\" x2=\"259.0\" y2=\"159.0\" stroke=\"#c0392b\" stroke-width=\"4\"/><polygon points=\"259,166 255.1,157.9 262.9,157.9\" fill=\"#c0392b\"/>\n<path d=\"M130 200 L70 200 L70 17 L140 17\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"4\"/><line x1=\"136\" y1=\"17\" x2=\"142.0\" y2=\"17.0\" stroke=\"#1e6bd6\" stroke-width=\"4\"/><polygon points=\"149,17 140.9,20.9 140.9,13.1\" fill=\"#1e6bd6\"/><text x=\"64\" y=\"60\" text-anchor=\"end\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">Pulmonary</text><text x=\"64\" y=\"76\" text-anchor=\"end\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">artery</text>\n<path d=\"M280 17 L360 17 L360 105 L310 105\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"4\"/><line x1=\"314\" y1=\"105\" x2=\"308.0\" y2=\"105.0\" stroke=\"#c0392b\" stroke-width=\"4\"/><polygon points=\"301,105 309.1,101.1 309.1,108.9\" fill=\"#c0392b\"/><text x=\"366\" y=\"60\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">Pulmonary</text><text x=\"366\" y=\"76\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">vein</text>\n<path d=\"M300 200 L360 200 L360 281 L290 281\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"4\"/><line x1=\"294\" y1=\"281\" x2=\"288.0\" y2=\"281.0\" stroke=\"#c0392b\" stroke-width=\"4\"/><polygon points=\"281,281 289.1,277.1 289.1,284.9\" fill=\"#c0392b\"/><text x=\"366\" y=\"240\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">Aorta</text>\n<path d=\"M150 281 L25 281 L25 105 L120 105\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"4\"/><line x1=\"116\" y1=\"105\" x2=\"122.0\" y2=\"105.0\" stroke=\"#1e6bd6\" stroke-width=\"4\"/><polygon points=\"129,105 120.9,108.9 120.9,101.1\" fill=\"#1e6bd6\"/><text x=\"32\" y=\"240\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">Vena cava</text>\n<text x=\"215\" y=\"246\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">Blue: blood with CO₂   Red: blood with O₂</text></svg>",
+       "say": "Blood from the body comes to the right atrium, then the right ventricle, and then goes to the lungs. There it takes oxygen and comes to the left atrium and the left ventricle. The left ventricle sends it to the whole body through the aorta."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Blood circulation through the heart",
+     "items": [
+      "Order: body → vena cava → **right atrium → right ventricle** → pulmonary artery → lungs.",
+      "Then: lungs → pulmonary vein → **left atrium → left ventricle** → aorta → body.",
+      "The right side of the heart handles blood with CO₂. The left side handles blood with O₂.",
+      "One contraction and one relaxation make **one heart beat**.",
+      "A healthy person has **72 beats** per minute. They increase with exercise and emotions and decrease during sleep. Infants have more.",
+      "Two sounds of a beat: **lubb** and **dub**. About **75 ml** of blood is pumped in each beat.",
+      "**William Harvey** (1628) said that the heart is a muscular pump. He also discovered the working of the valves.",
+      "**Activity:** fit a funnel to a rubber tube and keep it on the left side of the chest. You can hear the beats at the other end.",
+      "The number of pulse beats is the same as the number of heart beats."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Blood vessels",
+   "goal": "Difference between artery, vein and capillary",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 170\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><circle cx=\"75\" cy=\"65\" r=\"46\" fill=\"#f5b7b1\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"75\" cy=\"65\" r=\"24\" fill=\"#fff5f5\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"215\" cy=\"65\" r=\"46\" fill=\"#d6eaf8\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"215\" cy=\"65\" r=\"37\" fill=\"#f5faff\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><path d=\"M182 50 Q208 54 214 76 M248 50 Q222 54 216 76\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><circle cx=\"355\" cy=\"65\" r=\"14\" fill=\"#f4ecf7\" stroke=\"#8e44ad\" stroke-width=\"2\"/>\n<text x=\"75\" y=\"132\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Artery</text><text x=\"75\" y=\"150\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">thick wall</text><text x=\"215\" y=\"132\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Vein</text><text x=\"215\" y=\"150\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">thin wall, valves</text><text x=\"355\" y=\"132\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Capillary</text><text x=\"355\" y=\"150\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">one layer, very thin</text></svg>",
+       "say": "An artery has a thick wall. A vein has a thin wall and valves inside. Capillaries are as fine as hair."
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Arteries and veins",
+     "head": [
+      "Point",
+      "Arteries",
+      "Veins"
+     ],
+     "rows": [
+      [
+       "Direction",
+       "From the heart to the body",
+       "From the body to the heart"
+      ],
+      [
+       "Blood",
+       "With O₂ (except the pulmonary artery)",
+       "With CO₂ (except the pulmonary vein)"
+      ],
+      [
+       "Place",
+       "Deep in the body",
+       "Most are near the skin"
+      ],
+      [
+       "Wall",
+       "Thick",
+       "Thin"
+      ],
+      [
+       "Valves",
+       "Absent",
+       "Present"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "**Capillaries:** arteries branch out into vessels as fine as hair. Their wall is thin and has a **single layer** of cells.",
+      "Cells get O₂, nutrients, hormones and vitamins through capillaries. Waste comes into the blood.",
+      "Capillaries unite to form veins.",
+      "Without valves in the veins, blood would flow backwards, mostly in the legs."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Blood and plasma",
+   "goal": "A red fluid connective tissue",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Blood and plasma",
+     "items": [
+      "Blood is a **fluid connective tissue**. Oxygenated blood is bright red and salty in taste. Its pH is **7.4**.",
+      "Blood = **plasma + blood cells**.",
+      "Plasma is pale yellow, clear and slightly **alkaline**."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Contents of plasma",
+     "head": [
+      "Content",
+      "Proportion"
+     ],
+     "rows": [
+      [
+       "Water",
+       "90 to 92 %"
+      ],
+      [
+       "Proteins",
+       "6 to 8 %"
+      ],
+      [
+       "Inorganic salts and others",
+       "1 to 2 %"
+      ]
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Work of the contents of plasma",
+     "head": [
+      "Content",
+      "Work"
+     ],
+     "rows": [
+      [
+       "Albumin",
+       "Distributes water all over the body"
+      ],
+      [
+       "Globulins",
+       "Protection"
+      ],
+      [
+       "Fibrinogen, prothrombin",
+       "Help in blood clotting"
+      ],
+      [
+       "Calcium, sodium, potassium ions",
+       "Control the function of nerves and muscles"
+      ]
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Three types of blood cells",
+   "goal": "Learn the numbers and the work",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><ellipse cx=\"75\" cy=\"55\" rx=\"36\" ry=\"34\" fill=\"#e74c3c\" stroke=\"#7b241c\" stroke-width=\"2\"/><ellipse cx=\"75\" cy=\"55\" rx=\"16\" ry=\"14\" fill=\"#f1948a\"/><circle cx=\"215\" cy=\"55\" r=\"44\" fill=\"#f4ecf7\" stroke=\"#8e44ad\" stroke-width=\"2\"/><path d=\"M196 46 C196 24 226 28 224 46 C246 42 246 72 226 70 C220 86 196 80 202 64 C188 62 188 50 196 46z\" fill=\"#8e44ad\" stroke=\"#5b2c6f\" stroke-width=\"2\"/>\n<ellipse cx=\"335\" cy=\"40\" rx=\"10\" ry=\"5\" fill=\"#f9e79f\" stroke=\"#b7950b\" stroke-width=\"2\"/><ellipse cx=\"362\" cy=\"55\" rx=\"10\" ry=\"5\" fill=\"#f9e79f\" stroke=\"#b7950b\" stroke-width=\"2\"/><ellipse cx=\"342\" cy=\"72\" rx=\"10\" ry=\"5\" fill=\"#f9e79f\" stroke=\"#b7950b\" stroke-width=\"2\"/><ellipse cx=\"376\" cy=\"34\" rx=\"10\" ry=\"5\" fill=\"#f9e79f\" stroke=\"#b7950b\" stroke-width=\"2\"/><ellipse cx=\"380\" cy=\"76\" rx=\"10\" ry=\"5\" fill=\"#f9e79f\" stroke=\"#b7950b\" stroke-width=\"2\"/>\n<text x=\"75\" y=\"118\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Red cell (RBC)</text><text x=\"75\" y=\"136\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">no nucleus</text><text x=\"215\" y=\"118\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">White cell (WBC)</text><text x=\"215\" y=\"136\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">large, has nucleus</text><text x=\"355\" y=\"118\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Platelets</text><text x=\"355\" y=\"136\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">small, disc-shaped</text></svg>",
+       "say": "Red blood cells are circular and have no nucleus. White blood cells are large and have a nucleus. Platelets are extremely small and disc-shaped."
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Comparison of the three",
+     "head": [
+      "Point",
+      "Red (RBC)",
+      "White (WBC)",
+      "Platelets"
+     ],
+     "rows": [
+      [
+       "Per cubic mm",
+       "50–60 lakh",
+       "5,000–10,000",
+       "2.5–4 lakh"
+      ],
+      [
+       "Nucleus",
+       "Absent",
+       "Present",
+       "—"
+      ],
+      [
+       "Colour",
+       "Red (haemoglobin)",
+       "Colourless",
+       "—"
+      ],
+      [
+       "Work",
+       "Carry O₂",
+       "Attack pathogens",
+       "Blood clotting"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "Red and white blood cells are produced in the **bone marrow**.",
+      "Red blood cells live for about **100 to 127 days**.",
+      "Five types of white blood cells: **basophils, eosinophils, neutrophils, monocytes, lymphocytes**.",
+      "White blood cells are called the **soldiers** of the body."
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Eight functions of blood",
+   "goal": "Transport, protection and regulation",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Eight functions of blood",
+     "items": [
+      "**1 Transport of gases:** O₂ from lungs to cells, CO₂ from tissues to lungs.",
+      "**2 Transport of nutrients:** glucose, amino acids and fatty acids to the cells.",
+      "**3 Transport of waste:** urea, ammonia and creatinine to the kidneys.",
+      "**4 Protection:** antibodies in the blood protect us from microbes and harmful particles.",
+      "**5 Transport of enzymes and hormones.**",
+      "**6 Thermoregulation:** vasodilation and vasoconstriction keep the temperature at **37°C**.",
+      "**7 Balance of minerals:** keeps the proportion of sodium and potassium.",
+      "**8 Clotting:** platelets and fibrinogen form a clot and seal the injury."
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Human blood groups",
+   "goal": "O gives to all, AB receives from all",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 190\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"165\" y=\"8\" width=\"100\" height=\"26\" fill=\"#abebc6\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"215\" y=\"25\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">O (donor)</text><rect x=\"35\" y=\"82\" width=\"80\" height=\"26\" fill=\"#fadbd8\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"75\" y=\"99\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">A</text><rect x=\"315\" y=\"82\" width=\"80\" height=\"26\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"355\" y=\"99\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">B</text><rect x=\"155\" y=\"156\" width=\"120\" height=\"26\" fill=\"#f9e79f\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"215\" y=\"173\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">AB (recipient)</text>\n<line x1=\"175\" y1=\"36\" x2=\"101.1\" y2=\"76.6\" stroke=\"#1e7d32\" stroke-width=\"3\"/><polygon points=\"95,80 100.2,72.7 104.0,79.5\" fill=\"#1e7d32\"/><line x1=\"255\" y1=\"36\" x2=\"328.9\" y2=\"76.6\" stroke=\"#1e7d32\" stroke-width=\"3\"/><polygon points=\"335,80 326.0,79.5 329.8,72.7\" fill=\"#1e7d32\"/><line x1=\"215\" y1=\"36\" x2=\"215.0\" y2=\"147.0\" stroke=\"#1e7d32\" stroke-width=\"3\"/><polygon points=\"215,154 211.1,145.9 218.9,145.9\" fill=\"#1e7d32\"/><line x1=\"95\" y1=\"110\" x2=\"168.9\" y2=\"150.6\" stroke=\"#1e7d32\" stroke-width=\"3\"/><polygon points=\"175,154 166.0,153.5 169.8,146.7\" fill=\"#1e7d32\"/><line x1=\"335\" y1=\"110\" x2=\"261.1\" y2=\"150.6\" stroke=\"#1e7d32\" stroke-width=\"3\"/><polygon points=\"255,154 260.2,146.7 264.0,153.5\" fill=\"#1e7d32\"/><text x=\"10\" y=\"24\" fill=\"#555\" font-size=\"11\">Arrow = can give blood</text></svg>",
+       "say": "Blood of group O can be given to all groups. A person of group AB can receive blood from all groups."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Human blood groups",
+     "items": [
+      "Groups depend on proteins in the blood: **antigens** and **antibodies**.",
+      "Four main groups: **A, B, AB, O**. Each has two types, **Rh positive** and **Rh negative**. So there are **eight** in all.",
+      "Blood groups are **hereditary**. They depend on the genes of the parents.",
+      "**Karl Landsteiner:** discovered A, B, O in 1900. Nobel Prize in 1930.",
+      "**Decastello and Sturli:** discovered AB in 1902."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Who can give blood to whom (ABO groups)",
+     "head": [
+      "Group",
+      "Can give to",
+      "Can receive from"
+     ],
+     "rows": [
+      [
+       "A",
+       "A, AB",
+       "A, O"
+      ],
+      [
+       "B",
+       "B, AB",
+       "B, O"
+      ],
+      [
+       "AB",
+       "AB",
+       "A, B, AB, O"
+      ],
+      [
+       "O",
+       "A, B, AB, O",
+       "O"
+      ]
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Blood donation and blood banks",
+   "goal": "Blood donation is the best donation",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Blood donation and blood banks",
+     "items": [
+      "Blood is needed in accidents, bleeding, childbirth, operations, anaemia, thalassaemia and cancer.",
+      "The person who gives blood is the **donor**. The person who receives it is the **recipient**.",
+      "A blood bank collects blood from healthy persons. It can be stored in a **refrigerator** for some days.",
+      "About **350 ml** is collected at a time. The body restores the fluid part within **24 hours**.",
+      "A healthy person **above 18 years** can donate blood **3–4 times** a year.",
+      "Pregnant and breast feeding women do not donate blood.",
+      "Blood of a group that does not match can even be fatal for the patient.",
+      "Blood cannot be made artificially. So blood donation saves lives."
+     ]
+    }
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Blood pressure",
+   "goal": "Upper figure of contraction, lower of relaxation",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Blood pressure",
+     "items": [
+      "**Systolic pressure:** the pressure during **contraction** of the heart. It is the upper, bigger figure.",
+      "**Diastolic pressure:** the pressure during **relaxation** of the heart. It is the lower, smaller figure.",
+      "Instrument: **sphygmomanometer**. Unit: mm of Hg (mercury).",
+      "The book gives the blood pressure of a healthy person as about **120/80 to 139/89** mm of Hg."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Types of blood pressure (mm of Hg)",
+     "head": [
+      "Type",
+      "Systolic",
+      "Diastolic"
+     ],
+     "rows": [
+      [
+       "Normal",
+       "90–119",
+       "60–79"
+      ],
+      [
+       "Pre-hypertension",
+       "120–139",
+       "80–89"
+      ],
+      [
+       "Hypertension, stage 1",
+       "140–159",
+       "90–99"
+      ],
+      [
+       "Hypertension, stage 2",
+       "160 or more",
+       "100 or more"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "**Hypertension:** unnecessary tension develops in the arteries. The heart has to work more. Both pressures are high.",
+      "Care: less salt, regular exercise, less stress, and the medicines given by the doctor on time.",
+      "**Haematology:** the study of blood, the organs that produce it and its diseases."
+     ]
+    }
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Part / component → Function",
+   "goal": "11 rows, from the book",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Part / component → Function",
+     "head": [
+      "Part / component",
+      "Function",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Nose",
+       "Filtering the air with hair and mucus while taking it in",
+       "Respiration begins with the nose; hair stops the dust"
+      ],
+      [
+       "Lid of the wind pipe",
+       "Closing the wind pipe while food is swallowed",
+       "So food particles do not enter the wind pipe; do not talk while eating"
+      ],
+      [
+       "Alveoli",
+       "Exchange of gases between blood and air",
+       "Thin walls with a rich network of capillaries around; a large number of alveoli gives a large surface"
+      ],
+      [
+       "Diaphragm",
+       "Moving up and down to bring about breathing",
+       "When it goes down, the pressure on the lungs decreases and air comes in"
+      ],
+      [
+       "Haemoglobin",
+       "Absorbing and carrying oxygen",
+       "A protein containing iron in the RBCs; it makes the blood look red"
+      ],
+      [
+       "White blood cells",
+       "Protecting the body by attacking pathogens",
+       "They act as soldiers in the body"
+      ],
+      [
+       "Platelets",
+       "Helping in the clotting of blood",
+       "They form a clot at the injury and stop the bleeding"
+      ],
+      [
+       "Albumin",
+       "Distributing water all over the body",
+       "A protein in the plasma"
+      ],
+      [
+       "Fibrinogen",
+       "Helping in the clotting of blood",
+       "A protein in the plasma; it forms a clot along with platelets"
+      ],
+      [
+       "Capillaries",
+       "Exchange of materials between blood and cells",
+       "The wall has a single layer of cells and is extremely thin"
+      ],
+      [
+       "Valves in the veins",
+       "Not letting blood flow backwards",
+       "The pressure in veins is low; valves let blood go only towards the heart"
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Nose: Filtering the air with hair and mucus while taking it in."
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "Information → Figure",
+   "goal": "12 rows, from the book",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Information → Figure",
+     "head": [
+      "Information",
+      "Figure",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Heart beats of a healthy person (per minute)",
+       "72",
+       "They increase with exercise and emotions; they decrease during sleep"
+      ],
+      [
+       "Blood pumped by the heart in one beat",
+       "About 75 ml",
+       "The heart is a muscular pump"
+      ],
+      [
+       "Weight of the heart",
+       "About 360 gram",
+       "Its size is equal to our own fist"
+      ],
+      [
+       "pH of oxygenated blood",
+       "7.4",
+       "Blood is slightly alkaline"
+      ],
+      [
+       "Temperature of the body",
+       "37°C",
+       "Vasodilation and vasoconstriction maintain the temperature"
+      ],
+      [
+       "Blood collected in one blood donation",
+       "350 ml",
+       "The body restores the fluid part within 24 hours"
+      ],
+      [
+       "Red blood cells (per cubic mm)",
+       "50–60 lakh",
+       "The cells with the largest number"
+      ],
+      [
+       "White blood cells (per cubic mm)",
+       "5,000–10,000",
+       "Large, nucleated and few in number"
+      ],
+      [
+       "Platelets (per cubic mm)",
+       "2.5 to 4 lakh",
+       "Extremely small and disc-shaped"
+      ],
+      [
+       "Life of red blood cells",
+       "100 to 127 days",
+       "New ones are always being produced in the bone marrow"
+      ],
+      [
+       "Water in the plasma",
+       "90 to 92 %",
+       "Plasma is pale yellow"
+      ],
+      [
+       "Blood pressure of a healthy person",
+       "120/80 to 139/89 mm of Hg",
+       "Measured with a sphygmomanometer"
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Heart beats of a healthy person (per minute): 72."
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "Type of blood pressure → Systolic pressure",
+   "goal": "4 rows, from the book",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Type of blood pressure → Systolic pressure",
+     "head": [
+      "Type of blood pressure",
+      "Systolic pressure",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Normal blood pressure",
+       "90–119 mm",
+       "Diastolic 60–79"
+      ],
+      [
+       "Pre-hypertension",
+       "120–139 mm",
+       "Diastolic 80–89"
+      ],
+      [
+       "Hypertension stage 1",
+       "140–159 mm",
+       "Diastolic 90–99"
+      ],
+      [
+       "Hypertension stage 2",
+       "160 mm or more",
+       "Diastolic 100 or more"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "Look at the upper figure (systolic): less than 120 = normal; 120–139 = pre-hypertension; 140–159 = stage 1; 160 or more = stage 2. Each step is about 20."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Look at the upper figure (systolic): less than 120 = normal; 120–139 = pre-hypertension; 140–159 ="
+   ],
+   "n": 20
+  },
+  {
+   "t": "step",
+   "title": "Scientist → Discovery",
+   "goal": "3 rows, from the book",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Scientist → Discovery",
+     "head": [
+      "Scientist",
+      "Discovery",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Karl Landsteiner",
+       "Discovery of the blood groups A, B and O (1900)",
+       "Nobel Prize of 1930 for this discovery"
+      ],
+      [
+       "Decastello and Sturli",
+       "Discovery of the blood group AB (1902)",
+       "Two years after Landsteiner"
+      ],
+      [
+       "William Harvey",
+       "Description of blood circulation; the heart is a pump (1628)",
+       "He also discovered the working of the valves"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "Ladder of years: Harvey 1628 (blood circulation) → Landsteiner 1900 (A, B, O) → Decastello and Sturli 1902 (AB)."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Ladder of years: Harvey 1628 (blood circulation) → Landsteiner 1900 (A, B, O) → Decastello and"
+   ],
+   "n": 21
+  },
+  {
+   "t": "step",
+   "title": "Correct and wrong statements",
+   "goal": "One changed word makes a statement wrong",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Statements",
+     "head": [
+      "Correct ✓",
+      "Wrong ✗ (the trap)"
+     ],
+     "rows": [
+      [
+       "Cardiac muscles are involuntary.",
+       "Cardiac muscles are voluntary."
+      ],
+      [
+       "The heart has four chambers: two atria above and two ventricles below.",
+       "The heart has four chambers: two ventricles above and two atria below."
+      ],
+      [
+       "Arteries carry blood from the heart to the body.",
+       "Arteries bring blood from the body to the heart."
+      ],
+      [
+       "Arteries do not have valves.",
+       "Arteries have valves."
+      ],
+      [
+       "The pulmonary artery carries blood containing carbon dioxide.",
+       "The pulmonary artery carries oxygenated blood."
+      ],
+      [
+       "Red blood cells do not have a nucleus.",
+       "Red blood cells are large and nucleated."
+      ],
+      [
+       "Red and white blood cells are produced in the bone marrow.",
+       "Red blood cells are produced in the liver."
+      ],
+      [
+       "A person of blood group O is a universal donor.",
+       "A person of blood group AB is a universal donor."
+      ],
+      [
+       "Human blood has eight blood groups when Rh is considered.",
+       "Human blood has only four blood groups and Rh has no relation with them."
+      ],
+      [
+       "Blood groups are hereditary.",
+       "Blood groups depend upon the diet."
+      ],
+      [
+       "A healthy person above 18 years can donate blood 3–4 times a year.",
+       "Any person above 12 years can donate blood every month."
+      ],
+      [
+       "In cellular respiration glucose is slowly burnt and energy is released as ATP.",
+       "Cellular respiration uses energy but does not release energy."
+      ],
+      [
+       "Plasma is slightly alkaline.",
+       "Plasma is strongly acidic."
+      ],
+      [
+       "In hypertension both systolic and diastolic pressures are high.",
+       "In hypertension only the diastolic pressure becomes low."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "In every statement look closely at who, what and when."
+   ],
+   "n": 22
+  },
+  {
+   "t": "step",
+   "title": "Correct order",
+   "goal": "What comes first, what comes next",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Order",
+     "items": [
+      "**Steps of respiration:** Inhalation (air into the lungs) → O₂ goes into blood in the alveoli (external respiration) → O₂ goes from blood into cells (internal respiration) → Glucose burns in the cell and gives energy (cellular respiration)",
+      "**Path of air:** Nose → Pharynx → Wind pipe → Alveoli in the lungs"
+     ]
+    }
+   ],
+   "say": [
+    "Steps of respiration: Inhalation (air into the lungs), O₂ goes into blood in the alveoli (external"
+   ],
+   "n": 23
+  },
+  {
+   "t": "step",
+   "title": "Assertion and reason",
+   "goal": "Is the reason right, and is it the real reason?",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Examples",
+     "head": [
+      "Assertion (A)",
+      "Reason (R)",
+      "Verdict"
+     ],
+     "rows": [
+      [
+       "Human blood is red in colour.",
+       "Red blood cells contain haemoglobin, a protein containing iron.",
+       "Both correct, R explains A. Blood is red because of haemoglobin, so R is the reason of A"
+      ],
+      [
+       "Blood group O is called the universal donor.",
+       "A person of blood group O can receive blood from all groups.",
+       "A correct, R wrong. A is correct; but AB is the one that receives from all (universal recipient), so R is wrong"
+      ],
+      [
+       "We should not talk while eating.",
+       "While food is swallowed, the lid of the wind pipe closes the wind pipe.",
+       "Both correct, R explains A. The wind pipe stays open while we talk and food particles can enter it"
+      ],
+      [
+       "Veins have valves.",
+       "The walls of veins are thick.",
+       "A correct, R wrong. The walls of veins are thin; the valves stop blood from flowing backwards"
+      ],
+      [
+       "Food should have a limited amount of salt.",
+       "Too much salt increases the blood pressure.",
+       "Both correct, R explains A. Hypertension puts stress on the heart"
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "First see whether the assertion is right, then the reason, and last whether that reason explains it."
+   ],
+   "n": 24
+  },
+  {
+   "t": "step",
+   "title": "Types of questions and how to solve them",
+   "goal": "Know the type, then use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Type",
+      "How to know it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Organ and function",
+       "Match the pair, or the wrong function",
+       "Recall the table of parts and functions"
+      ],
+      [
+       "Blood group",
+       "Donor or recipient",
+       "O = donor, AB = recipient"
+      ],
+      [
+       "Figures",
+       "72, 75, 7.4, 350",
+       "Look at the unit with the figure"
+      ],
+      [
+       "Identify the blood vessel",
+       "With O₂ or with CO₂",
+       "First the direction, then the exception of the lungs"
+      ],
+      [
+       "Blood pressure",
+       "Two figures are given",
+       "Bigger = systolic, fit it in the table"
+      ],
+      [
+       "Scientist",
+       "Discovery or year",
+       "1628 Harvey, 1900 Landsteiner, 1902 Decastello"
+      ]
+     ]
+    }
+   ],
+   "n": 25
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "Follow every step",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "A heart beats 72 times per minute and pumps 75 ml in each beat. How much blood does it pump in a minute?",
+       "72 × 75 = 5400 ml → **5.4 litre**."
+      ],
+      [
+       "How many times does the heart of a healthy person beat in one hour?",
+       "72 × 60 → **4320 beats**."
+      ],
+      [
+       "The blood pressure is 150/95. Which type is it?",
+       "150 is within 140–159 and 95 is within 90–99 → **hypertension, stage 1**."
+      ],
+      [
+       "Blood of which groups can be given to a patient of group AB?",
+       "AB is the universal recipient → **A, B, AB and O**. The Rh type must match too."
+      ],
+      [
+       "Can a patient of group O be given blood of group A?",
+       "O gives to all but receives only from O → **no**."
+      ],
+      [
+       "Which vein carries oxygenated blood?",
+       "Veins usually carry blood with CO₂. Blood coming from the lungs to the heart has O₂ → **pulmonary vein**."
+      ],
+      [
+       "Odd one out: neutrophils, globulins, albumins, prothrombin.",
+       "Three are proteins of plasma. A neutrophil is a white blood cell → **neutrophils**."
+      ],
+      [
+       "Odd one out: trachea, alveoli, diaphragm, capillaries.",
+       "Capillaries are blood vessels. The others are parts of the respiratory system → **capillaries**."
+      ],
+      [
+       "A person donates blood 4 times in a year. How much blood is that?",
+       "4 × 350 = 1400 ml → **1.4 litre**."
+      ],
+      [
+       "Where does air go when the diaphragm goes down?",
+       "The pressure on the lungs decreases. Air moves towards lower pressure → **into the lungs**."
+      ]
+     ]
+    }
+   ],
+   "n": 26
+  },
+  {
+   "t": "step",
+   "title": "Try it yourself",
+   "goal": "Cover the answer and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "14 questions, answer in brackets",
+     "items": [
+      "Which metal is in haemoglobin? [Iron]",
+      "What is between the thoracic and abdominal cavities? [Diaphragm]",
+      "What are the lower chambers of the heart called? [Ventricles]",
+      "Valve between the left atrium and ventricle? [Bicuspid]",
+      "Of which type are cardiac muscles? [Involuntary]",
+      "Which vessels have valves? [Veins]",
+      "Where are red blood cells produced? [Bone marrow]",
+      "How many types of white blood cells are there? [Five]",
+      "What per cent of plasma is water? [90–92]",
+      "To which organ does blood carry urea? [Kidney]",
+      "How many blood groups are there with Rh? [Eight]",
+      "During which action of the heart is the systolic pressure recorded? [Contraction]",
+      "Which stage is a blood pressure of 165/105? [Hypertension, stage 2]",
+      "In which year did Landsteiner win the Nobel Prize? [1930]"
+     ]
+    }
+   ],
+   "n": 27
+  },
+  {
+   "t": "step",
+   "title": "Revision: the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is ready",
+     "items": [
+      "Respiration: external, internal, cellular.",
+      "Nose → pharynx → wind pipe → lungs → alveoli.",
+      "Body → right atrium → right ventricle → lungs → left atrium → left ventricle → body.",
+      "Artery: thick, no valves. Vein: thin, with valves.",
+      "RBC 50–60 lakh, WBC 5,000–10,000, platelets 2.5–4 lakh.",
+      "O universal donor, AB universal recipient.",
+      "72 beats, 75 ml, pH 7.4, 37°C, 350 ml.",
+      "Blood pressure: contraction = systolic, relaxation = diastolic."
+     ]
+    }
+   ],
+   "n": 28
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Artery or vein",
+       "A for artery, A for **away** from the heart. Remember the one exception of the lungs on both sides."
+      ],
+      [
+       "Place of the valves",
+       "Tricuspid on the right, bicuspid on the left."
+      ],
+      [
+       "Donor and recipient",
+       "O = open to give to all. AB = accepts from all."
+      ],
+      [
+       "Order of blood cells",
+       "By number: red the most, then platelets, then white."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 29
+  },
+  {
+   "t": "trap",
+   "title": "Common mistakes",
+   "items": [
+    "The pulmonary artery has blood with CO₂; the pulmonary vein has blood with O₂.",
+    "The diaphragm goes down in inhalation, not up.",
+    "Globulins protect the body. Balance of salts is not their work.",
+    "In the table 120–139 is pre-hypertension. But \"healthy\" is given as 120/80 to 139/89. See the words of the question.",
+    "Do not exchange the diastolic (lower) and systolic (upper) figures. The question asks for the systolic one.",
+    "Group AB was not discovered by Landsteiner. Decastello and Sturli discovered it two years later.",
+    "Artery = away from the heart (thick, no valves); vein = towards the heart (thin, with valves). Remember the exceptions: the pulmonary artery has blood with CO₂, the pulmonary vein has blood with O₂. O is the universal donor and AB the universal recipient; do not reverse them."
+   ]
+  }
+ ]
+}

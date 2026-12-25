@@ -1,0 +1,1546 @@
+{
+ "id": "n8h7_a",
+ "lesson": "7वी: इतिहासाची साधने ते शिवपूर्वकालीन महाराष्ट्र",
+ "full": 1,
+ "title": "Std 7: Sources, India and Maharashtra before Shivaji Maharaj",
+ "sub": "Material, written and oral sources; Sultanate, Vijaynagar, Bahamani and Mughal power; Bhakti movement, Sikhism, Sufi sect; village, kasba, pargana and the Varkari Sants",
+ "read_min": 75,
+ "paper_q": "About 0.6 questions",
+ "src": "Balbharati Std 7-8 (own words); past NMMS papers 2020-2026",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Source of history → Type",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_h7_a_what",
+      "n8f_h7_a_who",
+      "n8f_h7_a_not",
+      "n8f_h7_a_match"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "King / person → Work",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_h7_a_what",
+      "n8f_h7_a_who",
+      "n8f_h7_a_not",
+      "n8f_h7_a_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Event → Year (CE)",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_h7_a_what",
+      "n8f_h7_a_who",
+      "n8f_h7_a_not",
+      "n8f_h7_a_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Sant → Region",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_h7_a_what",
+      "n8f_h7_a_who",
+      "n8f_h7_a_not",
+      "n8f_h7_a_match"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Sant / person → Book / work",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_h7_a_what",
+      "n8f_h7_a_who",
+      "n8f_h7_a_not",
+      "n8f_h7_a_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Officer / watandar → Function",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_h7_a_what",
+      "n8f_h7_a_who",
+      "n8f_h7_a_not",
+      "n8f_h7_a_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Correct / wrong statement",
+     "form": "Statements",
+     "keys": [
+      "n8f_h7_a_ok",
+      "n8f_h7_a_bad",
+      "n8f_h7_a_two",
+      "n8f_h7_a_all"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Correct order",
+     "form": "Put in order",
+     "keys": [
+      "n8f_h7_a_order"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Mixed questions of this topic",
+     "form": "Extra practice",
+     "keys": [
+      "tc_hi_med_who",
+      "tc_hi_med_what",
+      "tc_hi_med_match",
+      "tc_hi_med_stmt",
+      "tc_hi_med_order",
+      "tc_hi_med_ok",
+      "tc_hi_med_bad",
+      "tc_hi_med_tf",
+      "tc_hi_med_two"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "How the paper asks it",
+   "goal": "3 past questions, 2023-24, 2024-25",
+   "min": 2,
+   "blocks": [],
+   "say": [
+    "Past NMMS papers have asked 3 questions on this lesson. All of them are given at the end with solutions."
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Std 7: Sources, India and Maharashtra before Shivaji Maharaj",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Sources of history and how to examine them"
+      },
+      {
+       "h": "Regional dynasties and invasions from the north-west"
+      },
+      {
+       "h": "Sultanate, Vijaynagar and Bahamani kingdom"
+      },
+      {
+       "h": "Mughal power and the opposition to it"
+      },
+      {
+       "h": "Bhakti movement, Mahanubhav, Sikh and Sufi"
+      },
+      {
+       "h": "Village, kasba, pargana and famine"
+      },
+      {
+       "h": "Varkari Sants and Ramdas Swami"
+      }
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Definitions",
+     "items": [
+      "**History:** a chronological, scientific and systematic account of past events.",
+      "**Tavarikh:** the sequence of events. It is also called Tarikh.",
+      "**Bakhar:** a type of chronicle that began in Maharashtra. The word comes from khabar, which means news.",
+      "**Copper plate:** writing carved on a sheet of copper.",
+      "**Veergala:** a stone set up in memory of a hero who died in battle.",
+      "**Harihar:** an idol which is half Vishnu and half Shiva. It shows synthesis.",
+      "**Baluta:** the share of the crop given to the artisans for their service.",
+      "**Kasba:** a big village, the headquarters of a pargana.",
+      "**Vatan:** hereditary land on which no revenue is paid."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Material sources",
+   "goal": "Things and buildings speak",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 158\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><text x=\"215\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Three sources of history</text><rect x=\"6\" y=\"32\" width=\"134\" height=\"28\" rx=\"7\" fill=\"#fdebd0\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"73\" y=\"50\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Material</text><rect x=\"6\" y=\"62\" width=\"134\" height=\"88\" rx=\"7\" fill=\"#fff\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"73\" y=\"80\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Forts, coins,</text><text x=\"73\" y=\"98\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">caves,</text><text x=\"73\" y=\"116\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">memorials,</text><text x=\"73\" y=\"134\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">inscriptions</text><rect x=\"148\" y=\"32\" width=\"134\" height=\"28\" rx=\"7\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"50\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Written</text><rect x=\"148\" y=\"62\" width=\"134\" height=\"88\" rx=\"7\" fill=\"#fff\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"80\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Bakhars,</text><text x=\"215\" y=\"98\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">tavarikh,</text><text x=\"215\" y=\"116\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">decrees, letters,</text><text x=\"215\" y=\"134\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">travelogues</text><rect x=\"290\" y=\"32\" width=\"134\" height=\"28\" rx=\"7\" fill=\"#d5f5e3\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"357\" y=\"50\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Oral</text><rect x=\"290\" y=\"62\" width=\"134\" height=\"88\" rx=\"7\" fill=\"#fff\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"357\" y=\"80\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Owis, powadas,</text><text x=\"357\" y=\"98\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">legends, myths,</text><text x=\"357\" y=\"116\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">folk songs,</text><text x=\"357\" y=\"134\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">proverbs</text></svg>",
+       "say": "There are three sources of history. Material means things, written means writing, and oral means passed on by word of mouth."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Material sources",
+     "items": [
+      "Four factors of history: **individuals, society, place and time**.",
+      "**Types of forts:** hill forts, forest forts, sea forts, forts on the plains.",
+      "**Memorials:** samadhi, grave, veergala.",
+      "**Coins** tell us of the king, the period, religious ideas, the economy and metallurgy.",
+      "The coins of Hyder Ali have **Shiva and Parvati**. This shows religious harmony.",
+      "**Inscriptions** are carved on a stone or a wall. Example: the **Brihadishwara** temple at Tanjavur."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Written sources",
+   "goal": "History on paper",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Written sources",
+     "items": [
+      "Documents, genealogies, dispatches, judicial verdicts and orders.",
+      "**Foreign travellers:** Al Biruni, Ibn Batuta, Niccolao Manucci.",
+      "**Poet Paramanand:** \"Shri Shivabharat\", a Sanskrit biography of Shivaji Maharaj.",
+      "**Writers of Tavarikh:** Al Biruni, Ziauddin Barani, Mirza Hyder, Bhimsen Saxena.",
+      "**Bakhars:** Mahikavatichi, Sabhasad, Ekyannav Kalami, Chitnisachi, Bhausahebachi, Khardyachya Ladhaichi.",
+      "Many bakhars were written many years after the event. So they have **hearsay**.",
+      "**Western historians:** Robert Arm, M. C. Sprengel, Grant Duff."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Oral sources and evaluation",
+   "goal": "Test what is true",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Oral sources and evaluation",
+     "items": [
+      "**Oral sources** are passed on from generation to generation by word of mouth. They tell us about **folk life**.",
+      "**Powada of Tanaji:** composed by **Tulashidas Shahir**. Subject: Sinhagad.",
+      "Check: is the source genuine? What were the interests of the writer, the period and the political pressures?",
+      "See: is it **hearsay or an eyewitness account**? Is anything exaggerated?",
+      "Compare it with other sources of the same time. The writer must be **impartial and neutral**."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Regional dynasties",
+   "goal": "From Pal to Yadava",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Regional dynasties",
+     "items": [
+      "**Pal:** eighth century, Bengal. **Gurjar-Pratihar:** Central India.",
+      "**Rajput dynasties:** Gahadwal, Parmar, Chauhan.",
+      "**Rashtrakuta:** Govind III, from Kanauj to Rameshwar. **Krishna III**, up to Allahabad.",
+      "Three **Shilahar** dynasties: North Konkan, South Konkan and the Kolhapur region.",
+      "**Yadava:** the last prosperous power before Shivaji Maharaj. The **Mahanubhav and Varkari** movements arose in this period."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Invasions from the north-west",
+   "goal": "Arabs, Turks, Afghans",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Invasions from the north-west",
+     "items": [
+      "**Eighth century:** Muhammad-bin-Qasim. **First political contact** of the Arabs with India.",
+      "**Eleventh century:** invasions of the Turks. Mahmud of Ghazni.",
+      "**1175 and 1178:** Muhammad **Ghuri**. Prithviraj won the first war at Tarai. **Ghuri won the second**.",
+      "Ghuri appointed **Qutubuddin Aibak** to look after the governance."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Sultanate of Delhi",
+   "goal": "1206 to 1526",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 326\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><text x=\"215\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Power at Delhi: Sultans to Mughals</text><line x1=\"102\" y1=\"46\" x2=\"102\" y2=\"302\" stroke=\"#999\" stroke-width=\"3\"/><circle cx=\"102\" cy=\"46\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"102\" cy=\"78\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"102\" cy=\"110\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"102\" cy=\"142\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"102\" cy=\"174\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"102\" cy=\"206\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"102\" cy=\"238\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"102\" cy=\"270\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"102\" cy=\"302\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><rect x=\"8\" y=\"34\" width=\"74\" height=\"24\" rx=\"7\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"45\" y=\"50\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1206</text><text x=\"120\" y=\"50\" fill=\"#222\" font-size=\"13\">Aibak rules independently</text><rect x=\"8\" y=\"66\" width=\"74\" height=\"24\" rx=\"7\" fill=\"#fdebd0\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"45\" y=\"82\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1336</text><text x=\"120\" y=\"82\" fill=\"#222\" font-size=\"13\">Vijaynagar kingdom</text><rect x=\"8\" y=\"98\" width=\"74\" height=\"24\" rx=\"7\" fill=\"#d5f5e3\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"45\" y=\"114\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1347</text><text x=\"120\" y=\"114\" fill=\"#222\" font-size=\"13\">Bahamani kingdom</text><rect x=\"8\" y=\"130\" width=\"74\" height=\"24\" rx=\"7\" fill=\"#f4ecf7\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"45\" y=\"146\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1526</text><text x=\"120\" y=\"146\" fill=\"#222\" font-size=\"13\">First Battle of Panipat, Mughal power</text><rect x=\"8\" y=\"162\" width=\"74\" height=\"24\" rx=\"7\" fill=\"#fadbd8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"45\" y=\"178\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1556</text><text x=\"120\" y=\"178\" fill=\"#222\" font-size=\"13\">Second Battle of Panipat</text><rect x=\"8\" y=\"194\" width=\"74\" height=\"24\" rx=\"7\" fill=\"#fcf3cf\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"45\" y=\"210\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1565</text><text x=\"120\" y=\"210\" fill=\"#222\" font-size=\"13\">Battle of Talikot</text><rect x=\"8\" y=\"226\" width=\"74\" height=\"24\" rx=\"7\" fill=\"#d1f2eb\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"45\" y=\"242\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1658</text><text x=\"120\" y=\"242\" fill=\"#222\" font-size=\"13\">Aurangzeb becomes Emperor</text><rect x=\"8\" y=\"258\" width=\"74\" height=\"24\" rx=\"7\" fill=\"#eaecee\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"45\" y=\"274\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1675</text><text x=\"120\" y=\"274\" fill=\"#222\" font-size=\"13\">Guru Teghbahaddar beheaded</text><rect x=\"8\" y=\"290\" width=\"74\" height=\"24\" rx=\"7\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"45\" y=\"306\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1707</text><text x=\"120\" y=\"306\" fill=\"#222\" font-size=\"13\">Aurangzeb dies</text></svg>",
+       "say": "This line has the important events from 1206 up to 1707."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Sultanate of Delhi",
+     "items": [
+      "**1206:** after the death of Ghuri, Aibak began to rule independently. He was once a **slave**. He died in 1210.",
+      "Later Sultans: Iltutmish, **Razia**, Balban, Alauddin Khalji, Muhammad Tughluque, Firuz Tughluque.",
+      "**Last Sultan:** **Ibrahim Lodi**. Daulatkhan Lodi, Governor of Punjab, invited Babur."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Kingdom of Vijaynagar",
+   "goal": "Harihar, Bukka, Krishnadevaraya",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Kingdom of Vijaynagar",
+     "items": [
+      "There were revolts in the South against Muhammad Tughluque. From them arose **Vijaynagar and Bahamani**.",
+      "Founded by the brothers **Harihar and Bukka**. Capital: **Hampi**. First king: Harihar.",
+      "**Bukka** conquered the region up to Rameshwar.",
+      "**Krishnadevaraya:** came to the throne in 1509, died in 1530. He wrote **\"Amuktamalyada\"** in Telugu, on polity.",
+      "The Hazar Ram and Vitthal temples were built in his reign.",
+      "**1565, Talikot:** Adilshahi, Nizamshahi, Qutubshahi and Baridshahi against **Ramraya**. Ramraya was defeated. The kingdom came to an end."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Bahamani kingdom",
+   "goal": "From Hasan Gangu to five parts",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 200\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><text x=\"215\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Five parts of the Bahamani kingdom</text><rect x=\"105\" y=\"32\" width=\"220\" height=\"30\" rx=\"7\" fill=\"#f9e79f\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"51\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Bahamani kingdom</text><line x1=\"215\" y1=\"62\" x2=\"215\" y2=\"74\" stroke=\"#666\" stroke-width=\"2\"/><rect x=\"6\" y=\"88\" width=\"134\" height=\"46\" rx=\"7\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"73\" y=\"107\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Imadshahi</text><text x=\"73\" y=\"123\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Varhad</text><line x1=\"215\" y1=\"74\" x2=\"73\" y2=\"74\" stroke=\"#666\" stroke-width=\"2\"/><line x1=\"73\" y1=\"74\" x2=\"73.0\" y2=\"80.0\" stroke=\"#666\" stroke-width=\"2\"/><polygon points=\"73,87 69.1,78.9 76.9,78.9\" fill=\"#666\"/><rect x=\"148\" y=\"88\" width=\"134\" height=\"46\" rx=\"7\" fill=\"#fdebd0\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"107\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Baridshahi</text><text x=\"215\" y=\"123\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Bidar</text><line x1=\"215\" y1=\"74\" x2=\"215\" y2=\"74\" stroke=\"#666\" stroke-width=\"2\"/><line x1=\"215\" y1=\"74\" x2=\"215.0\" y2=\"80.0\" stroke=\"#666\" stroke-width=\"2\"/><polygon points=\"215,87 211.1,78.9 218.9,78.9\" fill=\"#666\"/><rect x=\"290\" y=\"88\" width=\"134\" height=\"46\" rx=\"7\" fill=\"#d5f5e3\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"357\" y=\"107\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Adilshahi</text><text x=\"357\" y=\"123\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Bijapur</text><line x1=\"215\" y1=\"74\" x2=\"357\" y2=\"74\" stroke=\"#666\" stroke-width=\"2\"/><line x1=\"357\" y1=\"74\" x2=\"357.0\" y2=\"80.0\" stroke=\"#666\" stroke-width=\"2\"/><polygon points=\"357,87 353.1,78.9 360.9,78.9\" fill=\"#666\"/><rect x=\"77\" y=\"143\" width=\"134\" height=\"46\" rx=\"7\" fill=\"#f4ecf7\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"144\" y=\"162\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Nizamshahi</text><text x=\"144\" y=\"178\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Ahmadnagar</text><rect x=\"219\" y=\"143\" width=\"134\" height=\"46\" rx=\"7\" fill=\"#fadbd8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"286\" y=\"162\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Qutubshahi</text><text x=\"286\" y=\"178\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Golconda</text></svg>",
+       "say": "The Bahamani kingdom broke into five: Imadshahi, Baridshahi, Adilshahi, Nizamshahi and Qutubshahi."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Bahamani kingdom",
+     "items": [
+      "**1347:** **Hasan Gangu** was the first Sultan. Capital: **Gulburga**.",
+      "**Mahmud Gawan:** Chief Wazir and a good administrator.",
+      "His reforms: **salary in cash** in place of land grants, discipline in the army, land revenue reforms, a **madarsa at Bidar**.",
+      "After Gawan factionism grew among the Sardars. The conflict with Vijaynagar also had a bad effect."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Mughal power is established",
+   "goal": "From Babur to Aurangzeb",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Mughal power is established",
+     "items": [
+      "**Babur:** king of **Farghana**, in today's Uzbekistan.",
+      "**21 April 1526, First Battle of Panipat:** Babur against Ibrahim Lodi. First effective use of **artillery** in India.",
+      "**Khanua:** Babur against **Rana Sanga** of Mewad. Babur won."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Mughal Emperors",
+     "head": [
+      "Emperor",
+      "Period",
+      "More"
+     ],
+     "rows": [
+      [
+       "Babur",
+       "1526 to 1530",
+       "The founder"
+      ],
+      [
+       "Humayun",
+       "1530 to 1539, 1555 to 1556",
+       "Defeated by Shershah; the Sur dynasty came"
+      ],
+      [
+       "Akbar",
+       "1556 to 1605",
+       "1556: Second Battle of Panipat, with Hemu"
+      ],
+      [
+       "Jahangir",
+       "1605 to 1628",
+       "His wife Nurjahan was influential"
+      ],
+      [
+       "Shahjahan",
+       "1628 to 1658",
+       "Detained by Aurangzeb"
+      ],
+      [
+       "Aurangzeb",
+       "1658 to 1707",
+       "After him the empire became weak"
+      ]
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Opposition to Akbar",
+   "goal": "Pratap, Chandbibi, Durgavati",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Opposition to Akbar",
+     "items": [
+      "**Maharana Pratap:** son of Udaysingh. **Chandbibi:** daughter of Husain Nizamshah. She was killed in the strife among the Sardars.",
+      "**Rani Durgavati:** born in the **Chandel** Rajput dynasty. She fought on after the death of her husband.",
+      "**Policy of Akbar:** liberal and tolerant. He **did not force** Din-i-Ilahi on anyone."
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Opposition to Aurangzeb",
+   "goal": "Ahoms, Sikhs, Rajputs, Marathas",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Opposition to Aurangzeb",
+     "items": [
+      "**Ahoms:** people of the Shaan community. They came to the Brahmaputra valley in the thirteenth century. Leader: **Gadadharsinha**.",
+      "**Sikhs:** ninth Guru Teghbahaddar, tenth Guru Gobindsingh. Headquarters: **Anandpur**.",
+      "**Rajputs:** Rana Jaswantsingh of Marwad. After his death Aurangzeb annexed the state.",
+      "**Prince Akbar** joined the Rajputs. He rebelled against his father.",
+      "**Marathas:** Aurangzeb came to the Deccan, but the Marathas kept their independence."
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Bhakti movement",
+   "goal": "From the South to the North",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 467.4\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><clipPath id=\"cp\"><rect x=\"4\" y=\"26\" width=\"422\" height=\"417.4\"/></clipPath></defs><text x=\"215\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Sants and their regions</text><g clip-path=\"url(#cp)\"><path d=\"M15 188.2 L25.4 194.6 L38.8 207.2 L55.3 205.6 L52.3 212 L35.9 215.1 L50.8 234.1 L65.7 240.5 L80.6 234.1 L85.1 221.5 L88.1 215.1 L91.1 227.8 L91.1 243.6 L92.6 267.4 L95.6 291.1 L103 314.8 L112 333.8 L121 357.6 L129.9 381.3 L143.3 409.8 L149.3 428.8 L162.8 439.8 L171.7 435.1 L173.2 425.6 L185.1 420.9 L189.6 405 L197.8 405 L197.1 381.3 L204.5 359.1 L201.6 338.6 L201.6 321.2 L215 318 L234.4 305.3 L250.8 286.4 L274.7 261 L297.1 250 L304.6 229.4 L319.5 224.6 L334.4 224.6 L356.8 216.7 L376.2 213.6\" fill=\"none\" stroke=\"#5dade2\" stroke-width=\"3\"/></g><g stroke=\"#fff\" stroke-width=\"3\" style=\"paint-order:stroke\"><text x=\"115\" y=\"182.7\" fill=\"#222\" font-size=\"12\">Mirabai: Mewad</text><text x=\"67.3\" y=\"219.1\" fill=\"#222\" font-size=\"12\">Narsi Mehta: Gujarat</text><text x=\"316.5\" y=\"201.7\" text-anchor=\"end\" fill=\"#222\" font-size=\"12\">Chaitanya: Bengal</text><text x=\"380.7\" y=\"155.8\" text-anchor=\"end\" fill=\"#222\" font-size=\"12\">Shankaradeva</text><text x=\"244.9\" y=\"158.7\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Ramanand, Kabir</text><text x=\"119.5\" y=\"73.6\" fill=\"#222\" font-size=\"12\">Guru Nanak</text><text x=\"138.9\" y=\"291.9\" fill=\"#222\" font-size=\"12\">Pandharpur: Varkari</text><text x=\"176.2\" y=\"236.6\" fill=\"#222\" font-size=\"12\">Riddhipur: Mahanubhav</text><text x=\"149.4\" y=\"322\" fill=\"#222\" font-size=\"12\">Basaveshwar: Karnataka</text></g><circle cx=\"106\" cy=\"178.7\" r=\"5\" fill=\"#c0392b\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"58.3\" cy=\"215.1\" r=\"5\" fill=\"#c0392b\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"325.5\" cy=\"197.7\" r=\"5\" fill=\"#c0392b\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"389.7\" cy=\"151.8\" r=\"5\" fill=\"#c0392b\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"244.9\" cy=\"167.7\" r=\"5\" fill=\"#c0392b\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"110.5\" cy=\"69.6\" r=\"5\" fill=\"#c0392b\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"129.9\" cy=\"287.9\" r=\"5\" fill=\"#1e7d32\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"167.2\" cy=\"232.6\" r=\"5\" fill=\"#1e7d32\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"140.4\" cy=\"318\" r=\"5\" fill=\"#c0392b\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"215\" y=\"459.4\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">Green = centres in Maharashtra; line = coast</text></svg>",
+       "say": "Different parts of India had different Sants. Remember the region from the dots."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Bhakti movement",
+     "items": [
+      "Earlier the stress was on **rituals and brahmadnyan**. In the medieval period the **path of devotion** came forward.",
+      "Origin: **South India**. **Ramanuja** made its base strong.",
+      "**Kabir:** no importance to pilgrimage, vratas or idol worship. Truth is God. Hindu-Muslim unity.",
+      "**Chaitanya Mahaprabhu:** devotion to Krishna. Under his influence **Shankaradeva** spread it in Assam.",
+      "**Narsi Mehta:** **first poet** of the Gujarati language.",
+      "**Mirabai:** verses in Rajasthani and Gujarati. **Raskhan:** a Muslim Sant with songs on Krishna.",
+      "**Basaveshwar:** Vachana literature in Kannada. Men and women of all castes came to the Anubhava Mantapa. He opposed the caste system."
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Mahanubhav Panth",
+   "goal": "Growth of the Marathi language",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Mahanubhav Panth",
+     "items": [
+      "Founder: **Chakradhar Swami**. His Guru: **Shri Govind Prabhu**. Devotion to Krishna.",
+      "It spread in Vidarbha and Marathwada. Important place: **Riddhipur**. It reached up to Punjab and Afghanistan."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Mahanubhav books",
+     "head": [
+      "Writer",
+      "Book"
+     ],
+     "rows": [
+      [
+       "Keshobas",
+       "Sutrapath, Drishtantapath"
+      ],
+      [
+       "Damodar Pandit",
+       "Vacchaharan"
+      ],
+      [
+       "Bhaskarbhat Borikar",
+       "Shishupalvadha"
+      ],
+      [
+       "Narendra",
+       "Rukmini Swayamvara"
+      ]
+     ]
+    }
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Sikhism and the Sufi sect",
+   "goal": "The message of unity",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Sikhism and the Sufi sect",
+     "items": [
+      "**Guru Nanak:** he visited Mecca too. The feeling of devotion is common everywhere. He stressed pure conduct.",
+      "**Sikh** means disciple. There were ten Gurus. After them the **Guru Granth Sahib** is the Guru.",
+      "**Sufi:** a sect in Islam. God is full of love. Simple living and love for all living beings.",
+      "Sufi saints: Khwaja Moinuddin Chisti, **Shaikh Nijamuddin Avaliya**."
+     ]
+    }
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Maharashtra before Shivaji Maharaj",
+   "goal": "Beginning of the seventeenth century",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Maharashtra before Shivaji Maharaj",
+     "items": [
+      "Powers: **Nizamshah of Ahmadnagar** and **Adilshah of Bijapur**. The Mughals were in Khandesh.",
+      "On the Konkan coast: the **Siddis, who had come from Africa**.",
+      "Goa and Vasai: the **Portuguese**. The British, the Dutch and the French had **factories**, that is, trading centres.",
+      "The conflict of these powers created instability and insecurity."
+     ]
+    }
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "Village, kasba, pargana and famine",
+   "goal": "How village life was run",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 140\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><text x=\"215\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Village, kasba, pargana</text><rect x=\"6\" y=\"32\" width=\"134\" height=\"28\" rx=\"7\" fill=\"#d5f5e3\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"73\" y=\"50\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Mauja (village)</text><rect x=\"6\" y=\"62\" width=\"134\" height=\"70\" rx=\"7\" fill=\"#fff\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"73\" y=\"80\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Patil: chief</text><text x=\"73\" y=\"98\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Kulkarni: records</text><text x=\"73\" y=\"116\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Balutedar: service</text><rect x=\"148\" y=\"32\" width=\"134\" height=\"28\" rx=\"7\" fill=\"#fcf3cf\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"50\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Kasba</text><rect x=\"148\" y=\"62\" width=\"134\" height=\"70\" rx=\"7\" fill=\"#fff\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"80\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Big village</text><text x=\"215\" y=\"98\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Headquarters</text><text x=\"215\" y=\"116\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">of a pargana</text><rect x=\"290\" y=\"32\" width=\"134\" height=\"28\" rx=\"7\" fill=\"#fadbd8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"357\" y=\"50\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Pargana</text><rect x=\"290\" y=\"62\" width=\"134\" height=\"70\" rx=\"7\" fill=\"#fff\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"357\" y=\"80\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Many villages</text><text x=\"357\" y=\"98\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Deshmukh and</text><text x=\"357\" y=\"116\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Deshpande</text></svg>",
+       "say": "A village was called mauja. The headquarters of a pargana was the kasba. Many villages together made a pargana."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Village, kasba, pargana and famine",
+     "items": [
+      "**Shete and Mahajan:** watandars of the peth. Their job was to set up a new peth.",
+      "Number of villages: Pune pargana 290, Chakan 64, Shirwal 40.",
+      "The Deshmukh and the Deshpande were the **link** between the people and the government. Some collected extra money and the people suffered.",
+      "**Famine:** costly grain, no fodder, no water. People left the village. The famine of **1630** was the worst."
+     ]
+    }
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "Varkari Sants",
+   "goal": "Pandharpur, Vitthal, equality",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Varkari Sants",
+     "items": [
+      "Centre: **Pandharpur**. River: Chandrabhaga. God: **Vitthal**. Bhajan, keertan and unity meal (kala).",
+      "**Women Sants:** Soyrabai, Nirmalabai, Muktabai, Janabai, Kanhopatra, Bahinabai Siurkar.",
+      "**Namdeo:** skilled organiser and keertankar. He went up to Punjab. He built the memorial of Sant Chokhamela.",
+      "**Dnyaneshwar:** meaning of the Bhagavad Geeta in Marathi. **Pasayadaan**. Brothers and sister: Nivruttinath, Sopandev, Muktabai.",
+      "**Eknath:** no need to give up family life for the highest truth. Marathi is not inferior to any language.",
+      "**Tukaram:** village **Dehu**. He threw the loan papers of the people into the Indrayani. Scribes: Gangarampant Maval, **Santaji Jagnade**.",
+      "**Sawata:** he saw Vitthal in his farm work, in the onions, radishes and vegetables."
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "**Result:** the Sants brought equality, awakening and self-confidence among the people."
+     ]
+    }
+   ],
+   "n": 20
+  },
+  {
+   "t": "step",
+   "title": "Ramdas Swami and the dream of freedom",
+   "goal": "Worship of strength",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Ramdas Swami and the dream of freedom",
+     "items": [
+      "Village: **Jamb** in Marathwada. Sampradaya: **Samarth**. Centre: **Chaphal**.",
+      "Works: **Dasbodh**, Karunashtaka, Manache Shlok.",
+      "Message: strength of the body and organisation of the people. Bring all Marathas together and spread the Maharashtra Dharma.",
+      "Among those who dreamt of freedom, **Shahajiraje** was at the forefront."
+     ]
+    }
+   ],
+   "n": 21
+  },
+  {
+   "t": "step",
+   "title": "Source of history → Type",
+   "goal": "16 rows, from the book",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Source of history → Type",
+     "head": [
+      "Source of history",
+      "Type",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Forts",
+       "material",
+       "Buildings: hill forts, forest forts, sea forts, forts on the plains"
+      ],
+      [
+       "Coins",
+       "material",
+       "Tell us of the king, period, economy and metallurgy"
+      ],
+      [
+       "Stone inscription",
+       "material",
+       "Writing carved on stone: a reliable proof"
+      ],
+      [
+       "Copper plate",
+       "material",
+       "Royal edicts and verdicts carved on sheets of copper"
+      ],
+      [
+       "Caves",
+       "material",
+       "A building"
+      ],
+      [
+       "Veergala",
+       "material",
+       "A memorial"
+      ],
+      [
+       "Bakhars",
+       "written",
+       "Written history"
+      ],
+      [
+       "Bhurjapatras",
+       "written",
+       "Material used for writing"
+      ],
+      [
+       "Royal decrees",
+       "written",
+       "Orders of the royal court"
+      ],
+      [
+       "Shakavali",
+       "written",
+       "Record of events by date"
+      ],
+      [
+       "Travelogues of foreign travellers",
+       "written",
+       "Experiences written down"
+      ],
+      [
+       "Tavarikh books",
+       "written",
+       "History books in Persian"
+      ],
+      [
+       "Owis",
+       "oral",
+       "Passed on by word of mouth"
+      ],
+      [
+       "Folk tales",
+       "oral",
+       "Passed on by word of mouth"
+      ],
+      [
+       "Myths",
+       "oral",
+       "Passed on by word of mouth"
+      ],
+      [
+       "Powadas",
+       "oral",
+       "Passed on by word of mouth"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "Is it a thing or a writing? Forts, coins, caves, veergala, stone inscriptions, copper plates = material; bakhars, decrees, shakavali, bhurjapatras, travelogues = written; owis, folk tales, myths, powadas = oral."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Is it a thing or a writing? Forts, coins, caves, veergala, stone inscriptions, copper plates ="
+   ],
+   "n": 22
+  },
+  {
+   "t": "step",
+   "title": "King / person → Work",
+   "goal": "18 rows, from the book",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "King / person → Work",
+     "head": [
+      "King / person",
+      "Work",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Muhammad-bin-Qasim",
+       "Defeated King Dahir and conquered Sindh in the eighth century",
+       "First political contact of the Arabs with India"
+      ],
+      [
+       "Sultan Mahmud of Ghazni",
+       "Plundered the temples at Mathura, Kanauj and Somnath",
+       "Invasions of the eleventh century"
+      ],
+      [
+       "Bakhtyar Khalji",
+       "Burnt the library of Nalanda University",
+       "A great loss of knowledge"
+      ],
+      [
+       "Prithviraj Chauhan",
+       "Defeated Muhammad Ghuri in the first war at Tarai",
+       "Defeated in the second war"
+      ],
+      [
+       "Rajaraj I and Rajendra I (Chola)",
+       "Conquered Sri Lanka and the Maldives with naval strength",
+       "Tamil Nadu"
+      ],
+      [
+       "Vishnuvardhan (Hoysal)",
+       "Conquered the whole of Karnataka",
+       "Karnataka"
+      ],
+      [
+       "Govind III (Rashtrakuta)",
+       "Spread his power from Kanauj up to Rameshwar",
+       "A dynasty of Maharashtra"
+      ],
+      [
+       "Bhillam V (Yadava)",
+       "Capital at Deogiri",
+       "Last prosperous power before the times of Shivaji Maharaj"
+      ],
+      [
+       "Hasan Gangu",
+       "First Sultan of the Bahamani kingdom",
+       "Later the Bahamani kingdom broke into five"
+      ],
+      [
+       "Babur",
+       "Founder of Mughal power in India",
+       "Mughal power"
+      ],
+      [
+       "Maharana Pratap",
+       "Struggled with Akbar till the end for the independence of Mewad",
+       "Son of Udaysingh"
+      ],
+      [
+       "Chandbibi",
+       "Bravely defended the fort of Ahmadnagar against the Mughals",
+       "Daughter of Husain Nizamshah"
+      ],
+      [
+       "Rani Durgavati",
+       "Queen of Gondvana; laid down her life fighting against Akbar",
+       "She did not surrender"
+      ],
+      [
+       "Akbar",
+       "Founded Din-i-Ilahi by joining the principles of all religions",
+       "No one was forced"
+      ],
+      [
+       "Dara Shukoh",
+       "Translated more than fifty Upanishads into Persian",
+       "Elder son of Shahjahan"
+      ],
+      [
+       "Lachit Borphukan",
+       "Commander of the Ahoms; intense battle against the Mughals",
+       "Assam"
+      ],
+      [
+       "Guru Gobindsingh",
+       "Formed the Khalsa Dal of fighting Sikh youths",
+       "Tenth Guru of the Sikhs"
+      ],
+      [
+       "Durgadas Rathod",
+       "Put Ajitsingh on the throne of Marwad and fought the Mughals",
+       "Marwad"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "Know an invader by one act: Qasim = Sindh, Mahmud of Ghazni = plunder of temples (Somnath), Bakhtyar Khalji = burnt Nalanda, Ghuri = second war at Tarai."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Know an invader by one act: Qasim = Sindh, Mahmud of Ghazni = plunder of temples"
+   ],
+   "n": 23
+  },
+  {
+   "t": "step",
+   "title": "Event → Year (CE)",
+   "goal": "6 rows, from the book",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Event → Year (CE)",
+     "head": [
+      "Event",
+      "Year (CE)",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Kingdom of Vijaynagar founded",
+       "1336",
+       "From the timeline of the lesson"
+      ],
+      [
+       "Chandbibi defended the fort of Ahmadnagar",
+       "1595",
+       "Siege by the Mughals"
+      ],
+      [
+       "Great famine in Maharashtra",
+       "1630",
+       "People had to leave their homes"
+      ],
+      [
+       "Aurangzeb became the Emperor",
+       "1658",
+       "He detained his father"
+      ],
+      [
+       "Guru Teghbahaddar beheaded",
+       "1675",
+       "He opposed the policy of Aurangzeb"
+      ],
+      [
+       "Attack on Guru Gobindsingh at Nanded",
+       "1708",
+       "He died of his wounds"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "Years of the Mughal period: 1595 Chandbibi (Ahmadnagar) → 1658 Aurangzeb Emperor → 1675 Guru Teghbahaddar → 1708 Guru Gobindsingh (Nanded)."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Years of the Mughal period: 1595 Chandbibi (Ahmadnagar) → 1658 Aurangzeb Emperor → 1675 Guru Teghbahaddar"
+   ],
+   "n": 24
+  },
+  {
+   "t": "step",
+   "title": "Sant → Region",
+   "goal": "10 rows, from the book",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Sant → Region",
+     "head": [
+      "Sant",
+      "Region",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Sant Ramanand",
+       "North India",
+       "Influence of Ramanuja"
+      ],
+      [
+       "Sant Kabir",
+       "North India",
+       "Hindu-Muslim unity"
+      ],
+      [
+       "Chaitanya Mahaprabhu",
+       "Bengal",
+       "Devotion to Krishna"
+      ],
+      [
+       "Shankaradeva",
+       "Assam",
+       "Devotion to Krishna under the influence of Chaitanya"
+      ],
+      [
+       "Sant Narsi Mehta",
+       "Gujarat",
+       "First poet of the Gujarati language"
+      ],
+      [
+       "Sant Mirabai",
+       "Mewad (Rajasthan)",
+       "From the royal family of Mewad"
+      ],
+      [
+       "Mahatma Basaveshwar",
+       "Karnataka",
+       "Lingayat stream of thought"
+      ],
+      [
+       "Purandardasa",
+       "Karnataka",
+       "Devotional verses in Kannada"
+      ],
+      [
+       "Chakradhar Swami",
+       "Maharashtra",
+       "Mahanubhav Panth"
+      ],
+      [
+       "Sant Namdeo",
+       "Maharashtra",
+       "Varkari; carried the message up to Punjab"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "Sant → region: Basaveshwar = Karnataka, Narsi Mehta = Gujarat, Mirabai = Mewad (Rajasthan), Chaitanya = Bengal, Shankaradeva = Assam, Ramanand and Kabir = North India, Chakradhar and Namdeo = Maharashtra."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Sant → region: Basaveshwar = Karnataka, Narsi Mehta = Gujarat, Mirabai = Mewad (Rajasthan), Chaitanya ="
+   ],
+   "n": 25
+  },
+  {
+   "t": "step",
+   "title": "Sant / person → Book / work",
+   "goal": "12 rows, from the book",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Sant / person → Book / work",
+     "head": [
+      "Sant / person",
+      "Book / work",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Sant Dnyaneshwar",
+       "Bhavarthadeepika (Dnyaneshwari) and Amrutanubhav",
+       "Meaning of the Geeta in Marathi"
+      ],
+      [
+       "Sant Tukaram",
+       "Gatha",
+       "From the village of Dehu"
+      ],
+      [
+       "Sant Eknath",
+       "Bhavarth Ramayana; bharuds and gavalanas",
+       "Teacher of the people"
+      ],
+      [
+       "Mhaimbhat",
+       "Leelacharitra (compiled)",
+       "Describes the deeds of Chakradhar Swami"
+      ],
+      [
+       "Mahadamba",
+       "Dhavale; first Marathi poetess",
+       "Mahanubhav Panth"
+      ],
+      [
+       "Surdas",
+       "Sursagar",
+       "Devotion to Krishna, in Hindi"
+      ],
+      [
+       "Sant Tulsidas",
+       "Ramcharitmanas",
+       "Devotion to Rama"
+      ],
+      [
+       "Manmath Swami",
+       "Paramarahasya",
+       "Follower of Basaveshwar; wrote in Marathi"
+      ],
+      [
+       "Mahatma Basaveshwar",
+       "\"Kayakave Kailas\": work is Kailas; Anubhava Mantapa",
+       "Lingayat"
+      ],
+      [
+       "Guru Nanak",
+       "Founder of Sikhism and the first Guru",
+       "Guru Granth Sahib"
+      ],
+      [
+       "Chakradhar Swami",
+       "Founded the Mahanubhav Panth in the thirteenth century",
+       "His Guru was Shri Govind Prabhu"
+      ],
+      [
+       "Khwaja Moinuddin Chisti",
+       "Great saint of the Sufi sect",
+       "Love and devotion"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "Hear the book, name the Sant: Dnyaneshwari and Amrutanubhav = Dnyaneshwar, Gatha = Tukaram, Bhavarth Ramayana = Eknath, Leelacharitra = Mhaimbhat, Dhavale = Mahadamba, Sursagar = Surdas, Ramcharitmanas = Tulsidas."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Hear the book, name the Sant: Dnyaneshwari and Amrutanubhav = Dnyaneshwar, Gatha = Tukaram, Bhavarth Ramayana"
+   ],
+   "n": 26
+  },
+  {
+   "t": "step",
+   "title": "Officer / watandar → Function",
+   "goal": "6 rows, from the book",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Officer / watandar → Function",
+     "head": [
+      "Officer / watandar",
+      "Function",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Patil",
+       "Chief of the village: settled disputes, brought land under cultivation",
+       "Village level"
+      ],
+      [
+       "Kulkarni",
+       "Kept the record of the revenue collected in the village",
+       "Helper of the Patil"
+      ],
+      [
+       "Deshmukh",
+       "Chief of the Patils in the pargana",
+       "Did the work of a Patil at the pargana level"
+      ],
+      [
+       "Deshpande",
+       "Chief of the Kulkarnis in the pargana",
+       "Did the work of a Kulkarni at the pargana level"
+      ],
+      [
+       "Mahajan",
+       "Kept the accounts of the peth",
+       "The Shete and the Mahajan set up a peth"
+      ],
+      [
+       "Village artisans (Balutedars)",
+       "Got a share of the crop for their service, called baluta",
+       "A hereditary right"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "Village → pargana pairs: Patil → Deshmukh, Kulkarni → Deshpande. The work of the Patil and the Kulkarni in a village is done by the Deshmukh and the Deshpande in a pargana."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Village → pargana pairs: Patil → Deshmukh, Kulkarni → Deshpande. The work of the Patil and"
+   ],
+   "n": 27
+  },
+  {
+   "t": "step",
+   "title": "Correct and wrong statements",
+   "goal": "One changed word makes a statement wrong",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Statements",
+     "head": [
+      "Correct ✓",
+      "Wrong ✗ (the trap)"
+     ],
+     "rows": [
+      [
+       "The word \"Itihas\" means \"it happened like this\".",
+       "The word \"Itihas\" means \"it will happen like this\"."
+      ],
+      [
+       "The medieval period of India is broadly from the ninth to the eighteenth century.",
+       "The medieval period of India is from the first to the fifth century."
+      ],
+      [
+       "The coins of Akbar had the image of Ram and Sita.",
+       "The coins of Akbar had the image of Shiva and Parvati."
+      ],
+      [
+       "The Peshwas used the Arabic or Persian language on their coins.",
+       "The coins of the Peshwas had only the Sanskrit language."
+      ],
+      [
+       "The Naynars were devotees of Shiva and the Alawars of Vishnu.",
+       "The Naynars were devotees of Vishnu and the Alawars of Shiva."
+      ],
+      [
+       "The Guru Granth Sahib also has compositions of Sant Namdeo and Sant Kabir.",
+       "The Guru Granth Sahib has only the compositions of Guru Nanak."
+      ],
+      [
+       "The Yadava period is called the golden period of Marathi language and literature.",
+       "The Yadava period is called the golden period of Persian literature."
+      ],
+      [
+       "The original village is called \"Budruk\" and the new one \"Khurd\".",
+       "The original village is called \"Khurd\" and the new one \"Budruk\"."
+      ],
+      [
+       "There were 290 villages in the Pune pargana.",
+       "The Shirwal pargana was the biggest of all."
+      ],
+      [
+       "\"Vatan\" is an Arabic word for hereditary land on which no revenue is paid.",
+       "\"Vatan\" means land given on rent for one year."
+      ],
+      [
+       "The peth \"Jijapur\" was set up at Pashan by the order of Jijabai.",
+       "The peth \"Shivapur\" was set up at Pashan by the order of Jijabai."
+      ],
+      [
+       "The Europeans were called \"Topkar\" because of their headgear.",
+       "The Europeans were called \"Topkar\" because of their ships."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "In every statement look closely at who, what and when."
+   ],
+   "n": 28
+  },
+  {
+   "t": "step",
+   "title": "Correct order",
+   "goal": "What comes first, what comes next",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Order",
+     "items": [
+      "**Order of medieval events:** Kingdom of Vijaynagar founded → Chandbibi fights for Ahmadnagar → Great famine in Maharashtra → Aurangzeb became the Emperor → Guru Teghbahaddar beheaded → Attack on Guru Gobindsingh at Nanded"
+     ]
+    }
+   ],
+   "say": [
+    "Order of medieval events: Kingdom of Vijaynagar founded, Chandbibi fights for Ahmadnagar, Great famine in Maharashtra,"
+   ],
+   "n": 29
+  },
+  {
+   "t": "step",
+   "title": "Assertion and reason",
+   "goal": "Is the reason right, and is it the real reason?",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Examples",
+     "head": [
+      "Assertion (A)",
+      "Reason (R)",
+      "Verdict"
+     ],
+     "rows": [
+      [
+       "The Marathi language developed because of the Mahanubhav Panth.",
+       "Chakradhar Swami preached in Marathi in place of Sanskrit.",
+       "Both correct, R explains A. Many works were composed in Marathi"
+      ],
+      [
+       "Regional languages developed because of the Bhakti movement.",
+       "The Sants used the languages of the people in place of Sanskrit.",
+       "Both correct, R explains A. The common people felt close to it"
+      ],
+      [
+       "The Mughals could not make a strong base in Assam.",
+       "The Ahoms used the guerilla technique.",
+       "Both correct, R explains A. The struggle of Lachit Borphukan"
+      ],
+      [
+       "Aurangzeb imprisoned Guru Teghbahaddar.",
+       "He opposed Aurangzeb's policy of religious intolerance.",
+       "Both correct, R explains A. He was beheaded in 1675"
+      ],
+      [
+       "The sources of history have to be examined before they are used.",
+       "A stone inscription is considered to be an unreliable proof.",
+       "A correct, R wrong. A stone inscription is considered to be a reliable proof"
+      ],
+      [
+       "A famine was the greatest calamity for the people.",
+       "Agriculture depended on rainwater.",
+       "Both correct, R explains A. No rain means no crops"
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "First see whether the assertion is right, then the reason, and last whether that reason explains it."
+   ],
+   "n": 30
+  },
+  {
+   "t": "step",
+   "title": "Types of questions and how to solve them",
+   "goal": "Know the type, then use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Type",
+      "How to know it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Type of source",
+       "Inscription, bakhar, owi",
+       "Stone = material, paper = written, word of mouth = oral"
+      ],
+      [
+       "Battles of Panipat",
+       "1526, 1556",
+       "Babur and Lodi; Akbar and Hemu"
+      ],
+      [
+       "Kingdom and founder",
+       "Vijaynagar, Bahamani, Mughal",
+       "Harihar, Hasan Gangu, Babur"
+      ],
+      [
+       "Sant, region, book",
+       "Match the pairs",
+       "Use the map and the table"
+      ],
+      [
+       "Post and work",
+       "Deshmukh, Deshpande",
+       "Deshmukh = chief of Patils, Deshpande = chief of Kulkarnis"
+      ]
+     ]
+    }
+   ],
+   "n": 31
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "Follow every step",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "Who wrote the Sanskrit biography \"Shri Shivabharat\"?",
+       "It is a poem, not a bakhar → **Poet Paramanand**."
+      ],
+      [
+       "In which state did Basaveshwar spread his thought?",
+       "His language was Kannada → **Karnataka**."
+      ],
+      [
+       "Who was the most powerful king of the Mughal dynasty?",
+       "Tolerant policy, tried to bring India under one authority → **Akbar**."
+      ],
+      [
+       "Odd one out: memorials, coins, caves, stories.",
+       "The first three are material. Stories are oral → **stories**."
+      ],
+      [
+       "Odd one out: Akbar, Humayun, Shershah, Aurangzeb.",
+       "Shershah was of the Sur dynasty, not a Mughal → **Shershah**."
+      ],
+      [
+       "Odd one out: Adilshahi, Nizamshahi, Sultanate, Baridshahi.",
+       "Three are parts of the Bahamani kingdom. The fourth was at Delhi → **Sultanate**."
+      ],
+      [
+       "How many years are there between the first and the second Battle of Panipat?",
+       "1556 − 1526 → **30 years**."
+      ],
+      [
+       "How many more villages did the Pune pargana have than Chakan?",
+       "290 − 64 → **226 villages**."
+      ],
+      [
+       "For how many years did the Sultanate of Delhi last?",
+       "1206 to 1526. 1526 − 1206 → **320 years**."
+      ],
+      [
+       "Why did the Bahamani kingdom break up?",
+       "Factions after Gawan, conflict with Vijaynagar, Governors acting on their own → **the central power became weak**."
+      ]
+     ]
+    }
+   ],
+   "n": 32
+  },
+  {
+   "t": "step",
+   "title": "Try it yourself",
+   "goal": "Cover the answer and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "15 questions, answer in brackets",
+     "items": [
+      "What are the four factors of history? [Individuals, society, place, time]",
+      "From which word does bakhar come? [Khabar]",
+      "Who composed the powada of Tanaji? [Tulashidas Shahir]",
+      "Who was the last Sultan of Delhi? [Ibrahim Lodi]",
+      "What was the capital of Vijaynagar? [Hampi]",
+      "Who wrote \"Amuktamalyada\"? [Krishnadevaraya]",
+      "What was the first capital of the Bahamani kingdom? [Gulburga]",
+      "Between whom was the battle of Khanua? [Babur and Rana Sanga]",
+      "Who was the leader of the Ahoms? [Gadadharsinha]",
+      "Who is the first poet of the Gujarati language? [Sant Narsi Mehta]",
+      "Who was the Guru of Chakradhar Swami? [Shri Govind Prabhu]",
+      "What was the headquarters of a pargana called? [Kasba]",
+      "What was the village of Sant Tukaram? [Dehu]",
+      "What was the centre of the Samarth Sampradaya? [Chaphal]",
+      "Who was the tenth Guru of the Sikhs? [Guru Gobindsingh]"
+     ]
+    }
+   ],
+   "n": 33
+  },
+  {
+   "t": "step",
+   "title": "Revision: the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is ready",
+     "items": [
+      "Three sources: material, written, oral. Examine them before use.",
+      "1206 Sultanate, 1336 Vijaynagar, 1347 Bahamani, 1526 Mughal.",
+      "Panipat: 1526 Babur, 1556 Akbar.",
+      "Parts of the Bahamani: Imad, Barid, Adil, Nizam, Qutub.",
+      "Opponents of Aurangzeb: Ahoms, Sikhs, Rajputs, Marathas.",
+      "The Bhakti movement began in the South. The Sants used the language of the people.",
+      "Mauja, kasba, pargana; Patil, Kulkarni, Deshmukh, Deshpande."
+     ]
+    }
+   ],
+   "n": 34
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Five parts",
+       "Adil Bijapur, Nizam Ahmadnagar, Qutub Golconda, Barid Bidar, Imad Varhad."
+      ],
+      [
+       "Order of the Mughals",
+       "B-H-A-J-S-A: Babur, Humayun, Akbar, Jahangir, Shahjahan, Aurangzeb."
+      ],
+      [
+       "Deshmukh and Deshpande",
+       "Mukh means chief: of the Patils. Pande goes with writing: of the Kulkarnis."
+      ],
+      [
+       "Budruk and Khurd",
+       "Budruk = original village, Khurd = new village."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 35
+  },
+  {
+   "t": "trap",
+   "title": "Common mistakes",
+   "items": [
+    "An inscription has writing on it, but in the book it is a material source.",
+    "There are two Akbars: Emperor Akbar, and Prince Akbar, the son of Aurangzeb.",
+    "Prithviraj won the first war at Tarai. Ghuri won the second.",
+    "Guru Nanak was the first Guru, Teghbahaddar the ninth and Gobindsingh the tenth.",
+    "Letters are carved on stone inscriptions and copper plates, but the book counts them as material sources, not written.",
+    "Prithviraj Chauhan won the first war at Tarai; Ghuri won the second.",
+    "1630 is the great famine of Maharashtra, not the year of a war.",
+    "Shankaradeva is from Assam. He was influenced by Chaitanya Mahaprabhu, but Chaitanya is from Bengal.",
+    "The Leelacharitra has the deeds of Chakradhar Swami, but Mhaimbhat compiled it.",
+    "The Deshpande was the chief of the Kulkarnis, not of the Patils (their chief was the Deshmukh).",
+    "Do not believe a source at once. Check if it is genuine or fake, if the writer is impartial and if it matches other sources."
+   ]
+  }
+ ]
+}

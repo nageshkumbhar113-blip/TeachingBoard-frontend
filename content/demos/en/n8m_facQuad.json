@@ -1,0 +1,30 @@
+{
+ "kind": "n8m_facQuad",
+ "items": [
+  {
+   "title": "Factors of x² + px + q",
+   "goal": "Find two numbers with product q and sum p",
+   "demo": {
+    "title": "Factors",
+    "q": "What are the factors of x² + 11x + 24?",
+    "opts": {
+     "A": "(x + 3)(x + 8)",
+     "B": "(x + 4)(x + 6)",
+     "C": "(x + 2)(x + 12)",
+     "D": "(x − 3)(x − 8)"
+    },
+    "steps": [
+     {
+      "h": "Step 1: pairs",
+      "board": [
+       "24 = 1 × 24, 2 × 12, 3 × 8, 4 × 6",
+       "Sum 11 → 3 and 8"
+      ]
+     }
+    ],
+    "answer": "So the correct answer is A, (x + 3)(x + 8).",
+    "trap": "The product 4 × 6 is 24, but the sum is 10."
+   }
+  }
+ ]
+}

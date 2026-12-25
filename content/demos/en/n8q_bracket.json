@@ -1,0 +1,36 @@
+{
+ "kind": "n8q_bracket",
+ "items": [
+  {
+   "title": "The number in brackets",
+   "goal": "One rule on the two outer numbers gives the number in brackets",
+   "demo": {
+    "title": "What is in the brackets",
+    "q": "30 (8) 14   25 (6) 13   40 (?) 18",
+    "opts": {
+     "A": "9",
+     "B": "11",
+     "C": "22",
+     "D": "29"
+    },
+    "steps": [
+     {
+      "h": "Step 1: the first two groups",
+      "board": [
+       "(30 − 14) ÷ 2 = 8 ✓",
+       "(25 − 13) ÷ 2 = 6 ✓"
+      ]
+     },
+     {
+      "h": "Step 2: the third",
+      "board": [
+       "(40 − 18) ÷ 2 = 11"
+      ]
+     }
+    ],
+    "answer": "So the correct answer is B, 11.",
+    "trap": "Do not test the rule on the first group only. It must fit the second group too."
+   }
+  }
+ ]
+}

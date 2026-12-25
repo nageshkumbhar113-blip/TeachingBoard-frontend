@@ -1,0 +1,720 @@
+{
+ "id": "n8i_rhythm",
+ "lesson": "अक्षर लय (रिकाम्या जागा)",
+ "full": 1,
+ "title": "Letter rhythm (fill the gaps)",
+ "sub": "Repeating group, turning group, mirror group, growing group, rhythm of digits",
+ "read_min": 35,
+ "paper_q": "About 4 questions",
+ "src": "Balbharati Std 7-8 (own words); past NMMS papers 2020-2026",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Find the rhythm: a series with many ?",
+     "form": "Solve the example",
+     "keys": [
+      "r7rhythm"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Find the rhythm",
+     "form": "Solve the example",
+     "keys": [
+      "r7rhythm2"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Letter-group series",
+     "form": "Solve the example",
+     "keys": [
+      "r7wordSeries"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "How the paper asks it",
+   "goal": "13 past questions, 2020-21, 2021-22, 2022-23, 2023-24, 2024-25, 2025-26",
+   "min": 2,
+   "blocks": [],
+   "say": [
+    "Past NMMS papers have asked 13 questions on this lesson. All of them are given at the end with solutions."
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Letter rhythm (fill the gaps)",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "What rhythm is"
+      },
+      {
+       "h": "Total places and length of the group"
+      },
+      {
+       "h": "The same group again and again"
+      },
+      {
+       "h": "Turning group"
+      },
+      {
+       "h": "Mirror group"
+      },
+      {
+       "h": "Growing group"
+      },
+      {
+       "h": "Rhythm of digits"
+      },
+      {
+       "h": "Series of letter groups"
+      },
+      {
+       "h": "Checking by filling the options"
+      }
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Definitions",
+     "items": [
+      "**Rhythm:** letters or digits come again and again in a fixed order.",
+      "**Group (cycle):** the smallest part that repeats. The group of abcabc is abc.",
+      "**Length of the group:** the number of terms in it.",
+      "**Blank:** a missing term of the series. The answer is the missing terms **in order from the left**.",
+      "**Turning group:** each time the first letter goes to the end. abc, bca, cab.",
+      "**Mirror group:** first a group and then the same group reversed. abc cba."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Four steps to find the rhythm",
+   "goal": "First count, then fill",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 432 96\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"12\" y=\"12\" width=\"25\" height=\"28\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"24.5\" y=\"32\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"16\">b</text><rect x=\"39\" y=\"12\" width=\"25\" height=\"28\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"51.5\" y=\"32\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"16\">a</text><rect x=\"66\" y=\"12\" width=\"25\" height=\"28\" fill=\"#fff3bf\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"78.5\" y=\"32\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"16\">b</text><rect x=\"93\" y=\"12\" width=\"25\" height=\"28\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"105.5\" y=\"32\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"16\">c</text><rect x=\"120\" y=\"12\" width=\"25\" height=\"28\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"132.5\" y=\"32\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"16\">b</text><rect x=\"147\" y=\"12\" width=\"25\" height=\"28\" fill=\"#fff3bf\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"159.5\" y=\"32\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"16\">a</text><rect x=\"174\" y=\"12\" width=\"25\" height=\"28\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"186.5\" y=\"32\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"16\">b</text><rect x=\"201\" y=\"12\" width=\"25\" height=\"28\" fill=\"#fff3bf\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"213.5\" y=\"32\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"16\">c</text><rect x=\"228\" y=\"12\" width=\"25\" height=\"28\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"240.5\" y=\"32\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"16\">b</text><rect x=\"255\" y=\"12\" width=\"25\" height=\"28\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"267.5\" y=\"32\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"16\">a</text><rect x=\"282\" y=\"12\" width=\"25\" height=\"28\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"294.5\" y=\"32\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"16\">b</text><rect x=\"309\" y=\"12\" width=\"25\" height=\"28\" fill=\"#fff3bf\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"321.5\" y=\"32\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"16\">c</text><line x1=\"12\" y1=\"50\" x2=\"118\" y2=\"50\" stroke=\"#1e7d32\" stroke-width=\"4\"/><line x1=\"120\" y1=\"50\" x2=\"226\" y2=\"50\" stroke=\"#c0392b\" stroke-width=\"4\"/><line x1=\"228\" y1=\"50\" x2=\"334\" y2=\"50\" stroke=\"#1e7d32\" stroke-width=\"4\"/><text x=\"174\" y=\"78\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"14\">Group babc three times</text></svg>",
+       "say": "There are twelve places in all. They make three groups of four. Each group is B A B C."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Four steps to find the rhythm",
+     "items": [
+      "Step 1: **count all the places**, both the filled ones and the blanks.",
+      "Step 2: find the divisors of the total. For 12 the group can have 3, 4 or 6 letters.",
+      "Step 3: cut the series into such parts and write the parts **one below the other**.",
+      "Step 4: fill a blank of one part from the same place in another part."
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "b a ? c b ? b ? b a b ? has 12 places. Parts of four: b a ? c, b ? b ?, b a b ?.",
+      "First column b. Second a. Third b. Fourth c. So the group is **babc** and the answer is b, a, c, c.",
+      "If the total is not a multiple of the group, the last group is **incomplete**. That is allowed."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Writing the parts one below the other",
+   "goal": "The surest method",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "1 ? 1 0 0 1 ? ? 0 0 ? 0 1 0 ? : 15 places, parts of five",
+     "head": [
+      "Part",
+      "Given",
+      "After filling"
+     ],
+     "rows": [
+      [
+       "First",
+       "1 ? 1 0 0",
+       "1 **0** 1 0 0"
+      ],
+      [
+       "Second",
+       "1 ? ? 0 0",
+       "1 **0 1** 0 0"
+      ],
+      [
+       "Third",
+       "? 0 1 0 ?",
+       "**1** 0 1 0 **0**"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "In the third part the second place is 0. So the second place is 0 in the other parts too.",
+      "Read from the left: 0, 0, 1, 1, 0. The answer is **00110**.",
+      "If one column has two different letters, the length of the group is wrong. Take another length."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Groups from past papers",
+   "goal": "Practice in seeing the group",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Series and its group",
+     "head": [
+      "Series",
+      "Group",
+      "Answer"
+     ],
+     "rows": [
+      [
+       "? w x ? p ? x x p ? x x ? w ? x",
+       "pwxx",
+       "p x w w p x"
+      ],
+      [
+       "m p x y m ? x ? m ? x y",
+       "mpxy",
+       "p y p"
+      ],
+      [
+       "p m ? o p ? m m ? p p m ? o",
+       "pmmop",
+       "m p o m"
+      ],
+      [
+       "d e ? f f ? e d f ? d e d ? f",
+       "dedff",
+       "d d f f"
+      ],
+      [
+       "g h ? i g ? h g ? g g ? g i g",
+       "ghgig",
+       "g g i h"
+      ],
+      [
+       "? c a ? a c c ? b a c ? a",
+       "ccaba",
+       "c b a c"
+      ],
+      [
+       "? a a ? b a ? b b ? a b ? a a b",
+       "baab",
+       "b b a a b"
+      ],
+      [
+       "? o p ? m o ? n m ? p n m o p ?",
+       "mopn",
+       "m n p o n"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "In all these examples the group has **4 or 5** letters. So begin with 4.",
+      "First look for a stretch without a blank. If \"b a a b\" stands together, it may be the group."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Turning, mirror and growing groups",
+   "goal": "When the groups are not the same",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 432 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"12\" y=\"8\" width=\"25\" height=\"28\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"24.5\" y=\"28\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"16\">c</text><rect x=\"39\" y=\"8\" width=\"25\" height=\"28\" fill=\"#fff3bf\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"51.5\" y=\"28\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"16\">b</text><rect x=\"66\" y=\"8\" width=\"25\" height=\"28\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"78.5\" y=\"28\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"16\">a</text><rect x=\"93\" y=\"8\" width=\"25\" height=\"28\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"105.5\" y=\"28\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"16\">c</text><rect x=\"120\" y=\"8\" width=\"25\" height=\"28\" fill=\"#fff3bf\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"132.5\" y=\"28\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"16\">c</text><rect x=\"147\" y=\"8\" width=\"25\" height=\"28\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"159.5\" y=\"28\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"16\">b</text><rect x=\"174\" y=\"8\" width=\"25\" height=\"28\" fill=\"#fff3bf\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"186.5\" y=\"28\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"16\">b</text><rect x=\"201\" y=\"8\" width=\"25\" height=\"28\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"213.5\" y=\"28\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"16\">a</text><rect x=\"228\" y=\"8\" width=\"25\" height=\"28\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"240.5\" y=\"28\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"16\">a</text><rect x=\"255\" y=\"8\" width=\"25\" height=\"28\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"267.5\" y=\"28\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"16\">c</text><rect x=\"282\" y=\"8\" width=\"25\" height=\"28\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"294.5\" y=\"28\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"16\">c</text><rect x=\"309\" y=\"8\" width=\"25\" height=\"28\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"321.5\" y=\"28\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"16\">c</text><line x1=\"12\" y1=\"46\" x2=\"91\" y2=\"46\" stroke=\"#1e7d32\" stroke-width=\"4\"/><text x=\"52.5\" y=\"66\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">1-1</text><line x1=\"93\" y1=\"46\" x2=\"253\" y2=\"46\" stroke=\"#c0392b\" stroke-width=\"4\"/><text x=\"174\" y=\"66\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">2-2</text><line x1=\"255\" y1=\"46\" x2=\"334\" y2=\"46\" stroke=\"#1e7d32\" stroke-width=\"4\"/><text x=\"295.5\" y=\"66\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">3</text><text x=\"174\" y=\"92\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"14\">Growing group: cba, ccbbaa, ccc</text><text x=\"174\" y=\"124\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">If the groups differ, test growing or turning</text></svg>",
+       "say": "The first group is C B A. The next group is C C B B A A. The number of each letter grows by one."
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Three special kinds",
+     "head": [
+      "Kind",
+      "Example",
+      "How to know it"
+     ],
+     "rows": [
+      [
+       "Turning",
+       "abc bca cab",
+       "the first letter of a group was second in the group before"
+      ],
+      [
+       "Mirror",
+       "abc cba abc",
+       "the same letter comes twice in the middle: cc, aa"
+      ],
+      [
+       "Growing",
+       "a bb ccc dddd",
+       "number of letters 1, 2, 3, 4"
+      ],
+      [
+       "Growing group",
+       "cba ccbbaa ccc",
+       "same order, each letter one more"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "a b ? b c ? c ? b: parts abc, bca, cab. Answer c, a, a.",
+      "a b ? c b ? a b ? c b a: parts abc cba abc cba. Answer c, a, c.",
+      "a ? b c c ? d d ? d: a, bb, ccc, dddd. Answer b, c, d.",
+      "c ? a c ? b ? a a c c c: parts cba, ccbbaa, ccc. Answer b, c, b."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Rhythm of digits",
+   "goal": "The same method, with digits",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Rhythm of digits",
+     "items": [
+      "0 1 ? 1 1 0 1 ? ? 1 0 ? 0 1 ? has 15 places. Make three parts of five.",
+      "Parts: 0 1 ? 1 1, 0 1 ? ? 1, 0 ? 0 1 ?. The third part tells that the third place is 0.",
+      "The group is **01011**. The answer is 0, 0, 1, 1, 1.",
+      "With only the digits 0 and 1 the eyes are easily cheated. So always **write** the parts."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Series of letter groups",
+   "goal": "How the group changes",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 432 132\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"8\" y=\"24\" width=\"32\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"24\" y=\"45\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">A</text><text x=\"24\" y=\"17\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">1</text><rect x=\"8\" y=\"62\" width=\"32\" height=\"30\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"24\" y=\"83\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">Z</text><text x=\"24\" y=\"108\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">26</text><rect x=\"40\" y=\"24\" width=\"32\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"56\" y=\"45\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">B</text><text x=\"56\" y=\"17\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">2</text><rect x=\"40\" y=\"62\" width=\"32\" height=\"30\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"56\" y=\"83\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">Y</text><text x=\"56\" y=\"108\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">25</text><rect x=\"72\" y=\"24\" width=\"32\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"88\" y=\"45\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">C</text><text x=\"88\" y=\"17\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">3</text><rect x=\"72\" y=\"62\" width=\"32\" height=\"30\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"88\" y=\"83\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">X</text><text x=\"88\" y=\"108\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">24</text><rect x=\"104\" y=\"24\" width=\"32\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"120\" y=\"45\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">D</text><text x=\"120\" y=\"17\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">4</text><rect x=\"104\" y=\"62\" width=\"32\" height=\"30\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"120\" y=\"83\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">W</text><text x=\"120\" y=\"108\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">23</text><rect x=\"136\" y=\"24\" width=\"32\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"152\" y=\"45\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">E</text><text x=\"152\" y=\"17\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">5</text><rect x=\"136\" y=\"62\" width=\"32\" height=\"30\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"152\" y=\"83\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">V</text><text x=\"152\" y=\"108\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">22</text><rect x=\"168\" y=\"24\" width=\"32\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"184\" y=\"45\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">F</text><text x=\"184\" y=\"17\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">6</text><rect x=\"168\" y=\"62\" width=\"32\" height=\"30\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"184\" y=\"83\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">U</text><text x=\"184\" y=\"108\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">21</text><rect x=\"200\" y=\"24\" width=\"32\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"216\" y=\"45\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">G</text><text x=\"216\" y=\"17\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">7</text><rect x=\"200\" y=\"62\" width=\"32\" height=\"30\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"216\" y=\"83\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">T</text><text x=\"216\" y=\"108\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">20</text><rect x=\"232\" y=\"24\" width=\"32\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"248\" y=\"45\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">H</text><text x=\"248\" y=\"17\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">8</text><rect x=\"232\" y=\"62\" width=\"32\" height=\"30\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"248\" y=\"83\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">S</text><text x=\"248\" y=\"108\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">19</text><rect x=\"264\" y=\"24\" width=\"32\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"280\" y=\"45\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">I</text><text x=\"280\" y=\"17\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">9</text><rect x=\"264\" y=\"62\" width=\"32\" height=\"30\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"280\" y=\"83\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">R</text><text x=\"280\" y=\"108\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">18</text><rect x=\"296\" y=\"24\" width=\"32\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"312\" y=\"45\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">J</text><text x=\"312\" y=\"17\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">10</text><rect x=\"296\" y=\"62\" width=\"32\" height=\"30\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"312\" y=\"83\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">Q</text><text x=\"312\" y=\"108\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">17</text><rect x=\"328\" y=\"24\" width=\"32\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"344\" y=\"45\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">K</text><text x=\"344\" y=\"17\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">11</text><rect x=\"328\" y=\"62\" width=\"32\" height=\"30\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"344\" y=\"83\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">P</text><text x=\"344\" y=\"108\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">16</text><rect x=\"360\" y=\"24\" width=\"32\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"376\" y=\"45\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">L</text><text x=\"376\" y=\"17\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">12</text><rect x=\"360\" y=\"62\" width=\"32\" height=\"30\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"376\" y=\"83\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">O</text><text x=\"376\" y=\"108\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">15</text><rect x=\"392\" y=\"24\" width=\"32\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"408\" y=\"45\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">M</text><text x=\"408\" y=\"17\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">13</text><rect x=\"392\" y=\"62\" width=\"32\" height=\"30\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"408\" y=\"83\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">N</text><text x=\"408\" y=\"108\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">14</text><text x=\"216\" y=\"127\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"13\">Up and down = opposite letters, total 27</text></svg>",
+       "say": "Such series are also made with pairs of opposite letters."
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Kinds of letter groups",
+     "head": [
+      "Kind",
+      "Series",
+      "Next term"
+     ],
+     "rows": [
+      [
+       "Growing groups",
+       "N, OO, PPP, QQQQ",
+       "RRRRR"
+      ],
+      [
+       "Turning word",
+       "CLOUD, LOUDC, OUDCL, UDCLO",
+       "DCLOU"
+      ],
+      [
+       "Letter and number",
+       "C3, G7, K11, O15",
+       "S19"
+      ],
+      [
+       "Opposite pairs",
+       "EV, FU, GT, HS",
+       "IR"
+      ],
+      [
+       "Shrinking word",
+       "MARKET, ARKET, RKET",
+       "KET"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "See both the next letter and the **number** of letters. After Q comes R, and after four comes five.",
+      "In a turning word the first letter goes to the end. After as many steps as its letters, the first word comes back."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Checking by filling the options",
+   "goal": "If you cannot find the group",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Checking by filling the options",
+     "items": [
+      "Put the letters of an option in the blanks and read the series aloud.",
+      "When the rhythm breaks, leave that option. Mostly you know it by the third or fourth letter.",
+      "First test the blank where two options **differ**.",
+      "See that the number of blanks and the number of letters in the option are equal."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Find the rhythm: a series with many ?",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "The group (5 terms): ☆ white circle ♡ white circle ◇. Each ? equals the term 5 places before or after it — because the group starts again every 5 terms."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "After choosing, read the whole series once — check that no group breaks."
+     ]
+    }
+   ],
+   "say": [
+    "In a rhythm series a group of terms comes again and again — like the chorus"
+   ],
+   "keys": [
+    "r7rhythm"
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Find the rhythm",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "Write the full series: white circle triangle triangle square square square white circle triangle triangle square square square . Each sign 1, 2, 3 times, then the block again: white circle triangle triangle square square square — now read only the blanks from the left: triangle , square , triangle , square ."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "Put your answer into the blanks and read the whole series once."
+     ]
+    }
+   ],
+   "say": [
+    "Here the block does not just repeat, it changes: it turns (abc → bca), flips like"
+   ],
+   "keys": [
+    "r7rhythm2"
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Letter-group series",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "Letters: H, J, L, N → 2 on each time → P; times: 1, 2, 3, 4 → 5. So PPPPP."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "Know A = 1 Z = 26 and the opposite letters (places add up to 27) by heart."
+     ]
+    }
+   ],
+   "say": [
+    "In a letter-group series two things change at once — which letter and how many times"
+   ],
+   "keys": [
+    "r7wordSeries"
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Types of questions and how to solve them",
+   "goal": "Know the type, then use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Type",
+      "How to know it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Same group",
+       "Total places 12, 15, 16",
+       "Try parts of 4 and 5"
+      ],
+      [
+       "Turning group",
+       "Three letters, nine places",
+       "abc, bca, cab"
+      ],
+      [
+       "Mirror",
+       "Middle letters come double",
+       "Read the second part reversed"
+      ],
+      [
+       "Growing",
+       "One letter many times at the end",
+       "Count the letters"
+      ],
+      [
+       "Rhythm of digits",
+       "0 and 1",
+       "Write the parts one below the other"
+      ],
+      [
+       "Next group",
+       "N, OO, PPP",
+       "See both the letter and the number"
+      ]
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "Follow every step",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "Fill the blanks: a b ? a ? c ? b c",
+       "9 places, parts of three: ab?, a?c, ?bc. Group abc → **c, b, a**."
+      ],
+      [
+       "Fill the blanks: x ? y z x ? y ? x y y ?",
+       "12 places, parts of four: x?yz, x?y?, xyy?. Group xyyz → **y, y, z, z**."
+      ],
+      [
+       "Fill the blanks: 1 2 ? 0 ? 2 2 ? 1 ? 2 0",
+       "Parts: 12?0, ?22?, 1?20. Group 1220 → **2, 1, 0, 2**."
+      ],
+      [
+       "Fill the blanks: a ? b b a ? b ? a a b ?",
+       "Parts: a?bb, a?b?, aab?. Group aabb → **a, a, b, b**."
+      ],
+      [
+       "Fill the blanks: m ? n m ? n n ? m n n ?",
+       "Parts: m?nm, ?nn?, mnn?. Group mnnm → **n, m, m, m**."
+      ],
+      [
+       "Fill the blanks: a b ? a a ? b a ? b ? a",
+       "Parts: ab?a, a?ba, ?b?a. Group abba → **b, b, a, b**."
+      ],
+      [
+       "Fill the blanks: a ? c c b ? a ? c c",
+       "Read it as a mirror: abc cba abc c → **b, a, b**."
+      ],
+      [
+       "BOOKS, OOKSB, OKSBO, ?",
+       "The first letter goes to the end. O goes to the end → **KSBOO**."
+      ],
+      [
+       "AZ, CX, EV, GT, ?",
+       "First letter +2 → I. Its opposite letter is R → **IR**."
+      ],
+      [
+       "Which letter is at the 30th place in abcab abcab and so on?",
+       "The group has five letters. 30 ÷ 5 leaves 0, so it is the last letter of the group → **b**."
+      ]
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Try it yourself",
+   "goal": "Cover the answer and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "12 questions, answer in brackets",
+     "items": [
+      "a ? b a ? b ? a b [a, a, a]",
+      "? q r p ? r p q ? [p, q, r]",
+      "x y ? x ? z ? y z [z, y, x]",
+      "1 1 ? 1 ? 0 ? 1 0 [0, 1, 1]",
+      "a b b ? b b a ? b [a, b]",
+      "P, QQ, RRR, ? [SSSS]",
+      "TIGER, IGERT, GERTI, ? [ERTIG]",
+      "D4, H8, L12, ? [P16]",
+      "BY, DW, FU, ? [HS]",
+      "p q q p ? q q ? p q ? p [p, p, q]",
+      "Group mnop. The 27th letter? [o]",
+      "Group xyz. The 40th letter? [x]"
+     ]
+    }
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Revision: the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is ready",
+     "items": [
+      "Count all the places.",
+      "A group mostly has 3, 4 or 5 letters.",
+      "Write the parts one below the other. Each column must be the same.",
+      "A complete part without a blank shows the group.",
+      "If the groups differ, test turning, mirror and growing.",
+      "Write the answer in order from the left.",
+      "At the end read the full series once."
+     ]
+    }
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "12 or 16 places",
+       "First make parts of four."
+      ],
+      [
+       "15 places",
+       "Make parts of five. If they do not fit, parts of three."
+      ],
+      [
+       "Trick for the first place",
+       "If the first letter is blank, the same letter comes again after one length of the group."
+      ],
+      [
+       "The n-th term",
+       "Divide n by the length of the group. The remainder gives the letter. Remainder 0 means the last letter."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 18
+  },
+  {
+   "t": "trap",
+   "title": "Common mistakes",
+   "items": [
+    "An option may have the same letters in another order. Fill each place in order.",
+    "Do not forget to count the blanks. They are part of the total.",
+    "The last group can be incomplete. So do not think at once that the length is wrong.",
+    "Do not solve a series of only two letters in your mind."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,900 @@
+{
+ "id": "n8g_seabed",
+ "lesson": "सागरतळरचना",
+ "full": 1,
+ "title": "Structure of Ocean Floor",
+ "sub": "Continental shelf, continental slope, abyssal plains, submerged mountains, marine deeps and trenches, marine deposition, sea level and age of the ocean floor",
+ "read_min": 40,
+ "paper_q": "About 1.2 questions",
+ "src": "Balbharati Std 7-8 (own words); past NMMS papers 2020-2026",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 2,
+     "topic": "Landform of the ocean floor / example → Description",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_g_seabed_what",
+      "n8f_g_seabed_who",
+      "n8f_g_seabed_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Correct / wrong statement",
+     "form": "Statements",
+     "keys": [
+      "n8f_g_seabed_ok",
+      "n8f_g_seabed_bad",
+      "n8f_g_seabed_two",
+      "n8f_g_seabed_all"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Correct order",
+     "form": "Put in order",
+     "keys": [
+      "n8f_g_seabed_order"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Mixed questions of this topic",
+     "form": "Extra practice",
+     "keys": [
+      "tc_bh_ocean_who",
+      "tc_bh_ocean_what",
+      "tc_bh_ocean_match",
+      "tc_bh_ocean_stmt",
+      "tc_bh_ocean_ok",
+      "tc_bh_ocean_bad",
+      "tc_bh_ocean_tf",
+      "tc_bh_ocean_two"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "How the paper asks it",
+   "goal": "7 past questions, 2020-21, 2021-22, 2022-23, 2023-24, 2025-26",
+   "min": 2,
+   "blocks": [],
+   "say": [
+    "Past NMMS papers have asked 7 questions on this lesson. All of them are given at the end with solutions."
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Structure of Ocean Floor",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "The ocean floor is not flat"
+      },
+      {
+       "h": "Continental shelf: fish and mineral oil"
+      },
+      {
+       "h": "Continental slope: boundary of continents"
+      },
+      {
+       "h": "Abyssal plains, mountain ranges, islands, plateaus"
+      },
+      {
+       "h": "Marine deeps and trenches"
+      },
+      {
+       "h": "Marine deposition: sediments and oozes"
+      },
+      {
+       "h": "Sea level, height and depth"
+      },
+      {
+       "h": "Age of the ocean floor"
+      }
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Definitions",
+     "items": [
+      "**Relief of the ocean floor:** the structure of the land under the water. It is decided by depth and shape.",
+      "**Continental shelf:** the shallow, gently sloping part near the coast, submerged under the sea. It is also called submerged coastland.",
+      "**Continental slope:** the steep slope that begins where the continental shelf ends.",
+      "**Abyssal plain:** the nearly flat and wide part of the ocean floor.",
+      "**Marine trench:** a very deep, narrow landform that extends for a long distance. **Marine deep:** a similar landform with less depth.",
+      "**Marine sediments:** pebbles, sand and soil brought by rivers and glaciers.",
+      "**Marine oozes:** soft clay of very fine soil and remains of living things on the deep ocean floor.",
+      "**Sea level:** the average of the levels of high tide and low tide. It is taken as 0."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "How is the ocean floor?",
+   "goal": "The water is level, the land is not",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "How is the ocean floor?",
+     "items": [
+      "Water covers about **71%** of the surface of the earth. There is land below that water too.",
+      "The water has the same level, but the land at the bottom is **uneven**.",
+      "Landforms on land are known by their **height**. Landforms of the ocean floor are known by their **depth and shape**.",
+      "The average depth of the oceans is about **3700 metres**.",
+      "Continents are a part of the **lithosphere** and oceans of the **hydrosphere**."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Cross-section of the ocean floor",
+   "goal": "Going away from the coast",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 250\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"44\" y=\"50\" width=\"386\" height=\"190\" fill=\"#aed6f1\" stroke=\"none\" stroke-width=\"1.5\"/><path d=\"M0 36 L40 40 L58 56 L112 66 L150 152 L176 156 L184 176 L194 156 L236 156 L254 118 L268 152 L284 150 L306 40 L322 148 L352 152 L366 228 L382 154 L430 156 L430 250 L0 250z\" fill=\"#d7b377\" stroke=\"#6e4b1f\" stroke-width=\"2\"/><line x1=\"44\" y1=\"50\" x2=\"430\" y2=\"50\" stroke=\"#1e6bd6\" stroke-width=\"2\"/>\n<text x=\"4\" y=\"28\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Continent</text><text x=\"66\" y=\"44\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"11\">Sea level 0 m</text><text x=\"84\" y=\"88\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"15\">1</text><text x=\"120\" y=\"122\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"15\">2</text><text x=\"212\" y=\"148\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"15\">3</text><text x=\"184\" y=\"194\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"15\">4</text><text x=\"254\" y=\"112\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"15\">5</text><text x=\"306\" y=\"32\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"15\">6</text><text x=\"386\" y=\"206\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"15\">7</text><text x=\"74\" y=\"210\" fill=\"#222\" font-size=\"11\">200 m</text><text x=\"74\" y=\"226\" fill=\"#222\" font-size=\"11\">3600 m</text><line x1=\"82\" y1=\"198\" x2=\"106.6\" y2=\"76.9\" stroke=\"#555\" stroke-width=\"1.2\"/><polygon points=\"108,70 110.2,78.7 102.6,77.2\" fill=\"#555\"/><line x1=\"118\" y1=\"222\" x2=\"146.9\" y2=\"164.3\" stroke=\"#555\" stroke-width=\"1.2\"/><polygon points=\"150,158 149.9,167.0 142.9,163.5\" fill=\"#555\"/></svg>",
+       "say": "Go away from the coast. One is the continental shelf, two is the slope and three is the abyssal plain. Four is a deep and five a submerged mountain. Six is an island and seven is a trench."
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Numbers in the figure",
+     "head": [
+      "No.",
+      "Landform",
+      "Depth / sign"
+     ],
+     "rows": [
+      [
+       "1",
+       "Continental shelf",
+       "Up to 200 m, shallow"
+      ],
+      [
+       "2",
+       "Continental slope",
+       "200 to 3600 m, steep"
+      ],
+      [
+       "3",
+       "Abyssal plain",
+       "Nearly flat"
+      ],
+      [
+       "4",
+       "Marine deep",
+       "Less deep than a trench"
+      ],
+      [
+       "5",
+       "Submerged mountain",
+       "Stays under the water"
+      ],
+      [
+       "6",
+       "Marine island",
+       "Its peak is above the water"
+      ],
+      [
+       "7",
+       "Marine trench",
+       "Deepest, narrow"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "Order: **continental shelf → continental slope → abyssal plain → marine deep → marine trench**."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Continental shelf",
+   "goal": "The most useful part for man",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Continental shelf",
+     "items": [
+      "It is the **shallowest** part of the ocean floor. Its depth is up to about **200 m** and its slope is **gentle**.",
+      "It is not equally wide everywhere: narrow at some coasts, hundreds of km wide at others.",
+      "**Fishing:** as it is shallow, **the rays of the sun reach the bed**. **Algae and plankton** grow there. They are the food of fish. So the large fishing grounds are here.",
+      "**Minerals:** mineral oil and natural gas are obtained by mining.",
+      "Example: **Mumbai High** in the Arabian Sea."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Continental slope and abyssal plain",
+   "goal": "A flat floor after a steep slope",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Comparison",
+     "head": [
+      "Point",
+      "Continental slope",
+      "Abyssal plain"
+     ],
+     "rows": [
+      [
+       "Slope",
+       "Steep",
+       "Nearly flat"
+      ],
+      [
+       "Extent",
+       "Small",
+       "Very wide"
+      ],
+      [
+       "Depth",
+       "200 to 3600 m, more in some places",
+       "Beyond the slope"
+      ],
+      [
+       "Special",
+       "Its lower boundary = boundary of continents",
+       "It has hills, mountains and plateaus"
+      ]
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Submerged mountains, islands and plateaus",
+   "goal": "Hills under the water",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Submerged mountains, islands and plateaus",
+     "items": [
+      "**Submerged mountain ranges** are hundreds of km wide and thousands of km long.",
+      "When their peaks come above the water, they become **marine islands**.",
+      "A raised part with a flat and wide top is called a **submarine plateau**."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Examples",
+     "head": [
+      "Landform",
+      "Example",
+      "Ocean"
+     ],
+     "rows": [
+      [
+       "Marine island",
+       "Iceland",
+       "Atlantic Ocean"
+      ],
+      [
+       "Marine island",
+       "Andaman and Nicobar",
+       "Bay of Bengal"
+      ],
+      [
+       "Submarine plateau",
+       "**Chagos Plateau**",
+       "Indian Ocean"
+      ]
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Marine deeps and trenches",
+   "goal": "The deepest places",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Marine deeps and trenches",
+     "items": [
+      "Both are deep, narrow, steep and pit-like landforms.",
+      "A **deep** has less depth. A **trench** is deeper and extends for a long distance.",
+      "The deepest in the world: **Mariana Trench, 11034 m, Pacific Ocean**."
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "The mid-oceanic submerged mountains and the trenches are the **most active** parts of the ocean floor.",
+      "They have many active volcanoes and earthquakes. So a **tsunami** can strike the nearby coast."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Marine deposition",
+   "goal": "What collects at the bottom",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Types of deposits",
+     "head": [
+      "Type",
+      "What it has",
+      "Where"
+     ],
+     "rows": [
+      [
+       "Marine sediments",
+       "Pebbles, sand, soil (from rivers and glaciers)",
+       "Mainly on the **continental shelf**"
+      ],
+      [
+       "Volcanic",
+       "Ash and lava",
+       "Near volcanoes"
+      ],
+      [
+       "Marine oozes",
+       "Very fine soil + remains of living things (about 30%)",
+       "On the **abyssal plains**"
+      ],
+      [
+       "Man-made",
+       "Sewage, plastics, chemicals, radio-active material",
+       "Coasts and seas"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "Pressure on the layers of sediments forms **sedimentary rocks**.",
+      "Sediments tell us about marine life and minerals.",
+      "Man-made waste is less in amount, but its **nuisance value is more**.",
+      "More species live in the sea than on land. So it is important to keep the sea clean."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Sea level",
+   "goal": "From where are height and depth measured?",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 170\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"0\" y=\"82\" width=\"430\" height=\"88\" fill=\"#aed6f1\" stroke=\"none\" stroke-width=\"1.5\"/><path d=\"M20 82 L90 14 L160 82z\" fill=\"#c8a165\" stroke=\"#6e4b1f\" stroke-width=\"2\"/><line x1=\"0\" y1=\"82\" x2=\"430\" y2=\"82\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><path d=\"M270 82 L330 150 L390 82\" fill=\"#5dade2\" stroke=\"#6e4b1f\" stroke-width=\"2\"/><text x=\"100\" y=\"60\" fill=\"#222\" font-size=\"12\"></text><text x=\"165\" y=\"30\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Mount Everest +8848 m</text><text x=\"330\" y=\"166\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Mariana Trench −11034 m</text><text x=\"215\" y=\"76\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">Sea level = 0</text><text x=\"20\" y=\"104\" fill=\"#222\" font-size=\"12\">Average of high and low tide levels</text></svg>",
+       "say": "Sea level is taken as zero. The height of Everest is plus 8848 metres. The depth of the Mariana Trench is minus 11034 metres."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Sea level",
+     "items": [
+      "Sea level is the **average** of the levels of high tide and low tide. It is taken as **0**.",
+      "High places have a **positive (+)** value and deep places a **negative (−)** value.",
+      "For surveys in India the mean sea level at **Chennai** is taken as zero."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Age of the ocean floor",
+   "goal": "Why is the floor younger than the land?",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 190\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"0\" y=\"20\" width=\"430\" height=\"60\" fill=\"#aed6f1\" stroke=\"none\" stroke-width=\"1.5\"/><polygon points=\"0,86 170,80 215,48 260,80 430,86 430,120 0,120\" fill=\"#7f8c8d\" stroke=\"#555\" stroke-width=\"1.5\"/><polygon points=\"205,120 215,54 225,120\" fill=\"#e74c3c\" stroke=\"#c0392b\" stroke-width=\"1.5\"/><rect x=\"0\" y=\"120\" width=\"430\" height=\"50\" fill=\"#f5b041\" stroke=\"none\" stroke-width=\"1.5\"/><line x1=\"215\" y1=\"164\" x2=\"215.0\" y2=\"133.0\" stroke=\"#c0392b\" stroke-width=\"4\"/><polygon points=\"215,126 218.9,134.1 211.1,134.1\" fill=\"#c0392b\"/><line x1=\"180\" y1=\"104\" x2=\"67.0\" y2=\"104.0\" stroke=\"#fff\" stroke-width=\"3\"/><polygon points=\"60,104 68.1,100.1 68.1,107.9\" fill=\"#fff\"/><line x1=\"250\" y1=\"104\" x2=\"363.0\" y2=\"104.0\" stroke=\"#fff\" stroke-width=\"3\"/><polygon points=\"370,104 361.9,107.9 361.9,100.1\" fill=\"#fff\"/><text x=\"215\" y=\"40\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Mid-oceanic ridge</text><text x=\"215\" y=\"184\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">Rising magma</text><text x=\"20\" y=\"74\" fill=\"#222\" font-size=\"12\">Older rocks</text><text x=\"410\" y=\"74\" text-anchor=\"end\" fill=\"#222\" font-size=\"12\">Older rocks</text><text x=\"150\" y=\"74\" text-anchor=\"end\" fill=\"#222\" font-size=\"12\">New</text><text x=\"280\" y=\"74\" fill=\"#222\" font-size=\"12\">New</text></svg>",
+       "say": "Magma rises at the mid-oceanic ridge and forms a new floor. The older rocks move away on both sides."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Age of the ocean floor",
+     "items": [
+      "The sediments and rocks of the ocean floor are not older than **200 million (20 crore) years**.",
+      "But rocks on the continents are up to **3200 million (320 crore) years** old.",
+      "A new floor forms at the mid-oceanic ridge. The rocks are older as we go away from it. Near a trench the old floor goes down and melts.",
+      "This discovery was used in the concept of **plate tectonics**."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Link: seas and straits",
+   "goal": "For mixed questions in practice",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Canals and straits",
+     "head": [
+      "Name",
+      "What it joins / separates"
+     ],
+     "rows": [
+      [
+       "Panama Canal",
+       "Joins the Atlantic and Pacific Oceans"
+      ],
+      [
+       "Suez Canal",
+       "Joins the Mediterranean and Red Seas"
+      ],
+      [
+       "Palk Strait",
+       "Between India and Sri Lanka"
+      ],
+      [
+       "Bering Strait",
+       "Between Asia and North America"
+      ]
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Salinity (per thousand)",
+     "head": [
+      "Water body",
+      "Salinity"
+     ],
+     "rows": [
+      [
+       "Average of the oceans",
+       "35"
+      ],
+      [
+       "Baltic Sea",
+       "7"
+      ],
+      [
+       "Red Sea",
+       "41"
+      ],
+      [
+       "Dead Sea",
+       "332"
+      ]
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Landform of the ocean floor / example → Description",
+   "goal": "9 rows, from the book",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Landform of the ocean floor / example → Description",
+     "head": [
+      "Landform of the ocean floor / example",
+      "Description",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Continental shelf",
+       "The shallow part near the coast submerged under the sea; depth up to about 200 m",
+       "A paradise for fishing"
+      ],
+      [
+       "Continental slope",
+       "The steep slope after the continental shelf; depth about 200 to 3600 m",
+       "The boundary of continents"
+      ],
+      [
+       "Abyssal plain",
+       "The nearly flat, wide ocean floor beyond the continental slope",
+       "Very fine particles of soil settle here"
+      ],
+      [
+       "Marine deep",
+       "A deep, pit-like landform of the ocean floor, but with less depth",
+       "Smaller than a trench"
+      ],
+      [
+       "Marine trench",
+       "A very deep and narrow landform that extends for a long distance",
+       "Thousands of metres deep"
+      ],
+      [
+       "Submerged mountain ranges",
+       "Mountains on the ocean floor, hundreds of km wide and thousands of km long",
+       "Geologically active"
+      ],
+      [
+       "Marine islands",
+       "Peaks of submerged mountain ranges that have come above the water",
+       "Some islands"
+      ],
+      [
+       "Mariana Trench",
+       "The deepest trench in the world: about 11034 m (Pacific)",
+       "Everest is 8848 m"
+      ],
+      [
+       "Mumbai High",
+       "The mineral oil and natural gas area on the continental shelf of the Arabian Sea",
+       "Mining is done on the shelf"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "From the coast to the deep sea: continental shelf (shallow, up to 200 m) → continental slope (steep, 200–3600 m) → abyssal plain (flat) → deep/trench (deepest). Shelf = fish + mineral oil."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "From the coast to the deep sea: continental shelf (shallow, up to 200 m) → continental"
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Correct and wrong statements",
+   "goal": "One changed word makes a statement wrong",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Statements",
+     "head": [
+      "Correct ✓",
+      "Wrong ✗ (the trap)"
+     ],
+     "rows": [
+      [
+       "The extensive fishing grounds of the world are found on the continental shelf.",
+       "The extensive fishing grounds of the world are found in marine trenches."
+      ],
+      [
+       "The rays of the sun reach the bed on the continental shelf.",
+       "The rays of the sun do not reach the bed on the continental shelf."
+      ],
+      [
+       "The average depth of the oceans is about 3700 metres.",
+       "The average depth of the oceans is about 11034 metres."
+      ],
+      [
+       "Marine sediments are deposited mainly on the continental shelf.",
+       "Marine sediments are deposited mainly in marine trenches."
+      ],
+      [
+       "The mid-oceanic submerged mountains and trenches are the most active parts of the ocean floor.",
+       "The abyssal plains are the most active parts of the ocean floor."
+      ],
+      [
+       "The extent of the continental slope is small.",
+       "The continental slope is the widest part of the ocean floor."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "In every statement look closely at who, what and when."
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Correct order",
+   "goal": "What comes first, what comes next",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Order",
+     "items": [
+      "**Ocean floor from the coast to the deep sea:** Continental shelf → Continental slope → Abyssal plain → Marine trench"
+     ]
+    }
+   ],
+   "say": [
+    "Ocean floor from the coast to the deep sea: Continental shelf, Continental slope, Abyssal plain, Marine"
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Assertion and reason",
+   "goal": "Is the reason right, and is it the real reason?",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Examples",
+     "head": [
+      "Assertion (A)",
+      "Reason (R)",
+      "Verdict"
+     ],
+     "rows": [
+      [
+       "The continental shelf is a paradise for fishing.",
+       "In the shallow part the rays of the sun reach the bed, so there is plenty of food for fish.",
+       "Both correct, R explains A. It is a shallow part"
+      ],
+      [
+       "We get mineral oil from Mumbai High.",
+       "Mineral oil and natural gas can be obtained by mining the continental shelf.",
+       "Both correct, R explains A. Mumbai High is on the shelf"
+      ],
+      [
+       "The Mariana Trench is in the Pacific Ocean.",
+       "The Mariana Trench is the highest submerged mountain in the world.",
+       "A correct, R wrong. It is the deepest trench"
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "First see whether the assertion is right, then the reason, and last whether that reason explains it."
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Types of questions and how to solve them",
+   "goal": "Know the type, then use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Type",
+      "How to know it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Put in order",
+       "Four or five landforms",
+       "Shelf, slope, plain, deep, trench"
+      ],
+      [
+       "Letter in the figure",
+       "Which is the fishing area?",
+       "The shallow shelf near the coast"
+      ],
+      [
+       "Number",
+       "Average depth, depth of the trench",
+       "3700 m and 11034 m"
+      ],
+      [
+       "In which ocean?",
+       "Chagos, Mariana, Iceland",
+       "Indian, Pacific, Atlantic"
+      ],
+      [
+       "Wrong reason",
+       "Reasons for fishing",
+       "\"The shelf is deep\" is wrong"
+      ],
+      [
+       "Difference",
+       "Height and depth",
+       "Note the minus sign and add"
+      ]
+     ]
+    }
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "Follow every step",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "What is the difference in height from the top of Everest to the bottom of the Mariana Trench?",
+       "8848 − (−11034) = 8848 + 11034 → **19882 m**."
+      ],
+      [
+       "If Everest is placed in the Mariana Trench, how much water will be above its peak?",
+       "11034 − 8848 → **2186 m**."
+      ],
+      [
+       "About how many times the average depth is the Mariana Trench?",
+       "11034 ÷ 3700 → **nearly 3 times**."
+      ],
+      [
+       "At a place the depth is 150 m and the slope is gentle. Which landform is it?",
+       "Less than 200 m and a gentle slope → **continental shelf**."
+      ],
+      [
+       "The continental slope is from 200 m to 3600 m. What is the difference in depth?",
+       "3600 − 200 → **3400 m**."
+      ],
+      [
+       "Put in order: trench, shelf, plain, slope.",
+       "Going away from the coast → **shelf, slope, plain, trench**."
+      ],
+      [
+       "Why will there be fewer fish if the rays of the sun do not reach the bed?",
+       "No light → no algae and plankton → no food → **fewer fish**."
+      ],
+      [
+       "About how many remains of living things are in 100 kg of marine ooze?",
+       "The proportion is 30%. 100 × 30 ÷ 100 → **30 kg**."
+      ],
+      [
+       "An old rock on a continent is 3200 million years old, the ocean floor 200 million. How many times older is it?",
+       "3200 ÷ 200 → **16 times**."
+      ]
+     ]
+    }
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "Try it yourself",
+   "goal": "Cover the answer and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "14 questions, answer in brackets",
+     "items": [
+      "What part of the earth is covered by water? [71%]",
+      "Average depth of the oceans? [3700 m]",
+      "Shallowest part? [Continental shelf]",
+      "What is the boundary of continents? [Lower boundary of the continental slope]",
+      "Deepest trench? [Mariana]",
+      "In which ocean is it? [Pacific]",
+      "In which sea is Mumbai High? [Arabian Sea]",
+      "Where is the Chagos Plateau? [Indian Ocean]",
+      "Where do sediments mainly collect? [On the continental shelf]",
+      "Proportion of remains in oozes? [About 30%]",
+      "Which city gives the sea level for India? [Chennai]",
+      "What can an earthquake on the ocean floor cause? [Tsunami]",
+      "Than how many years is the ocean floor not older? [200 million, that is 20 crore]",
+      "Food of fish? [Algae and plankton]"
+     ]
+    }
+   ],
+   "n": 20
+  },
+  {
+   "t": "step",
+   "title": "Revision: the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is ready",
+     "items": [
+      "Shelf (200 m) → slope (3600 m) → plain → deep → trench.",
+      "Continental shelf: fishing, mineral oil, Mumbai High.",
+      "Mariana Trench: Pacific, 11034 m. Average depth 3700 m.",
+      "Islands = peaks of submerged mountains: Iceland, Andaman.",
+      "Sediments on the shelf; oozes on the plains.",
+      "Sea level 0; in India, Chennai.",
+      "The ocean floor is not older than 200 million years."
+     ]
+    }
+   ],
+   "n": 21
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Order",
+       "Say it as you walk into the sea: shelf, slope, plain, deep, trench."
+      ],
+      [
+       "Difference in height",
+       "One above, one below: add the numbers."
+      ],
+      [
+       "Sediment or ooze?",
+       "Sediments are coarse and near the coast. Oozes are soft clay in the deep."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 22
+  },
+  {
+   "t": "trap",
+   "title": "Common mistakes",
+   "items": [
+    "\"The continental shelf is very deep\" is a wrong statement. It is the shallowest part.",
+    "The average depth is 3700 m; 3600 m is the depth of the continental slope.",
+    "Deeps and trenches look alike; the deeper and longer one is a trench.",
+    "Marine islands do not float. They are the peaks of submerged mountains.",
+    "The boundary of continents is not the coast; the lower boundary of the continental slope is considered the boundary of continents."
+   ]
+  }
+ ]
+}

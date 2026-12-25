@@ -1,0 +1,37 @@
+{
+ "kind": "n8m_euler",
+ "items": [
+  {
+   "title": "Euler's formula",
+   "goal": "F + V = E + 2",
+   "demo": {
+    "title": "Vertices",
+    "q": "A solid has 8 faces and 18 edges. How many vertices does it have?",
+    "opts": {
+     "A": "10",
+     "B": "12",
+     "C": "26",
+     "D": "8"
+    },
+    "steps": [
+     {
+      "h": "Step 1: formula",
+      "board": [
+       "F + V = E + 2",
+       "8 + V = 20"
+      ]
+     },
+     {
+      "h": "Step 2: V",
+      "board": [
+       "V = 12"
+      ]
+     }
+    ],
+    "answer": "So the correct answer is B, 12.",
+    "trap": "If you forget the + 2, you get 10.",
+    "tip": "Check with a cube: 6 + 8 = 12 + 2 ✓"
+   }
+  }
+ ]
+}

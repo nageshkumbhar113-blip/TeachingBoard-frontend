@@ -1,0 +1,1098 @@
+{
+ "id": "n8g_pop",
+ "lesson": "लोकसंख्या",
+ "full": 1,
+ "title": "Population",
+ "sub": "Birth rate, death rate, migration, distribution, density, sex ratio, age groups, literacy, Human Development Index, census",
+ "read_min": 50,
+ "paper_q": "About 1.4 questions",
+ "src": "Balbharati Std 7-8 (own words); past NMMS papers 2020-2026",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 2,
+     "topic": "Term → Meaning",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_g_pop_what",
+      "n8f_g_pop_who",
+      "n8f_g_pop_not",
+      "n8f_g_pop_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "District → Density of population (Maharashtra)",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_g_pop_what",
+      "n8f_g_pop_who",
+      "n8f_g_pop_not",
+      "n8f_g_pop_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Correct / wrong statement",
+     "form": "Statements",
+     "keys": [
+      "n8f_g_pop_ok",
+      "n8f_g_pop_bad",
+      "n8f_g_pop_two",
+      "n8f_g_pop_all"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Sums",
+     "form": "Solve the example",
+     "keys": [
+      "n8x_density",
+      "n8x_sexratio"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Mixed questions of this topic",
+     "form": "Extra practice",
+     "keys": [
+      "tc_bh_econ_who",
+      "tc_bh_econ_what",
+      "tc_bh_econ_not",
+      "tc_bh_econ_match",
+      "tc_bh_econ_stmt",
+      "tc_bh_econ_ok",
+      "tc_bh_econ_bad",
+      "tc_bh_econ_tf",
+      "tc_bh_econ_two",
+      "tc_bh_econ_all",
+      "tc_bh_econ_split"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "How the paper asks it",
+   "goal": "11 past questions, 2020-21, 2021-22, 2022-23, 2023-24, 2024-25, 2025-26",
+   "min": 2,
+   "blocks": [],
+   "say": [
+    "Past NMMS papers have asked 11 questions on this lesson. All of them are given at the end with solutions."
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Population",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Growth of population: birth, death, migration"
+      },
+      {
+       "h": "Distribution and its factors"
+      },
+      {
+       "h": "Density: formula and states"
+      },
+      {
+       "h": "Structure: sex, age, work, residence, literacy"
+      },
+      {
+       "h": "Migration and its effects"
+      },
+      {
+       "h": "Population as a resource"
+      },
+      {
+       "h": "Human Development Index"
+      },
+      {
+       "h": "Density in Maharashtra and the census"
+      }
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Definitions",
+     "items": [
+      "**Birth rate:** the number of live births per thousand population in a year.",
+      "**Death rate:** the number of deaths per thousand population in a year.",
+      "**Life expectancy:** the average length of life expected at the time of birth.",
+      "**In-migration:** coming from outside to live. **Out-migration:** going outside to live.",
+      "**Density of population:** the number of people living in one square kilometre.",
+      "**Sex ratio:** the number of females per thousand males.",
+      "**Productive group:** persons aged 15 to 59. **Dependent group:** persons below 15 and those aged 60 or more.",
+      "**Literate:** a person above 7 years of age who can read and write.",
+      "**Census:** the survey of population taken every ten years."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Growth of population",
+   "goal": "Two add, two reduce",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 188\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"120\" y=\"70\" width=\"190\" height=\"40\" rx=\"6\" fill=\"#fdebd0\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"93\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Population of a region</text><rect x=\"4\" y=\"12\" width=\"130\" height=\"26\" rx=\"6\" fill=\"#d5f5e3\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"69\" y=\"28\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">+ Births</text><rect x=\"4\" y=\"148\" width=\"130\" height=\"26\" rx=\"6\" fill=\"#d5f5e3\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"69\" y=\"164\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">+ In-migration</text><rect x=\"296\" y=\"12\" width=\"130\" height=\"26\" rx=\"6\" fill=\"#fadbd8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"361\" y=\"28\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">− Deaths</text><rect x=\"296\" y=\"148\" width=\"130\" height=\"26\" rx=\"6\" fill=\"#fadbd8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"361\" y=\"164\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">− Out-migration</text><line x1=\"90\" y1=\"40\" x2=\"143.7\" y2=\"65.0\" stroke=\"#1e8449\" stroke-width=\"2.5\"/><polygon points=\"150,68 141.0,68.1 144.3,61.0\" fill=\"#1e8449\"/><line x1=\"90\" y1=\"146\" x2=\"143.8\" y2=\"117.3\" stroke=\"#1e8449\" stroke-width=\"2.5\"/><polygon points=\"150,114 144.7,121.3 141.0,114.4\" fill=\"#1e8449\"/><line x1=\"280\" y1=\"68\" x2=\"333.7\" y2=\"43.0\" stroke=\"#c0392b\" stroke-width=\"2.5\"/><polygon points=\"340,40 334.3,47.0 331.0,39.9\" fill=\"#c0392b\"/><line x1=\"280\" y1=\"114\" x2=\"333.8\" y2=\"142.7\" stroke=\"#c0392b\" stroke-width=\"2.5\"/><polygon points=\"340,146 331.0,145.6 334.7,138.7\" fill=\"#c0392b\"/></svg>",
+       "say": "Births and in-migration make the population increase. Deaths and out-migration make it decrease."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Growth of population",
+     "items": [
+      "Growth or fall is related to four factors: **birth rate, death rate, life expectancy and migration**.",
+      "Birth rate higher than death rate = population **increases**. This is a **natural** change.",
+      "**Language** and **capital** are not factors of growth.",
+      "Unlimited growth puts stress on resources. If growth is under control, people get resources in proper measure."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Distribution of population",
+   "goal": "Where dense, where sparse",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Distribution of population",
+     "items": [
+      "Distribution tells us how people are spread over a region.",
+      "**Dense:** resources, flat plains, good climate. **Sparse:** mountains, harsh climate, few resources."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Factors affecting distribution",
+     "head": [
+      "Group",
+      "Factors"
+     ],
+     "rows": [
+      [
+       "Physical",
+       "Location, relief, climate, soil, minerals"
+      ],
+      [
+       "Economic",
+       "Farming, factories, urbanisation, transport, markets"
+      ],
+      [
+       "Political",
+       "War, political instability, policy"
+      ],
+      [
+       "Social",
+       "Race, religion, language, customs and traditions"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "The wrong pair in the past paper: **political – religion, customs and traditions**. These are social factors."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Density of population",
+   "goal": "People ÷ area",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Density of population",
+     "items": [
+      "**Density = population of the region ÷ area of the region**.",
+      "Area alone does not tell us the density. We need the population too.",
+      "**Goa** is small, yet its density is high. **Rajasthan** is large in area, yet its density is low, because of the desert."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Density of states, Census 2011",
+     "head": [
+      "State",
+      "Population",
+      "Area (sq km)",
+      "Density"
+     ],
+     "rows": [
+      [
+       "Uttar Pradesh",
+       "19,98,12,341",
+       "2,40,926",
+       "829"
+      ],
+      [
+       "Tamil Nadu",
+       "7,26,26,809",
+       "1,30,058",
+       "558"
+      ],
+      [
+       "Goa",
+       "14,58,545",
+       "3,702",
+       "394"
+      ],
+      [
+       "Maharashtra",
+       "11,23,74,333",
+       "3,07,713",
+       "365"
+      ],
+      [
+       "Rajasthan",
+       "About 6,85,48,000",
+       "3,42,239",
+       "200"
+      ],
+      [
+       "Manipur",
+       "27,21,756",
+       "22,327",
+       "122"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "The textbook prints the population of Rajasthan as 68,54,837. One digit is missing there. The true number is about 6 crore 85 lakh."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Sex ratio",
+   "goal": "Females per thousand males",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 200\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"40\" y1=\"165\" x2=\"420\" y2=\"165\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"40\" y1=\"165\" x2=\"40\" y2=\"20\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"40\" y1=\"45\" x2=\"420\" y2=\"45\" stroke=\"#c0392b\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"44\" y=\"40\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">1000 = equal numbers</text><rect x=\"60\" y=\"59.52000000000001\" width=\"42\" height=\"105.47999999999999\" fill=\"#85c1e9\" stroke=\"#555\" stroke-width=\"1.5\"/><text x=\"81\" y=\"77.52000000000001\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">879</text><text x=\"81\" y=\"183\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Haryana</text><rect x=\"132\" y=\"54.84\" width=\"42\" height=\"110.16\" fill=\"#85c1e9\" stroke=\"#555\" stroke-width=\"1.5\"/><text x=\"153\" y=\"72.84\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">918</text><text x=\"153\" y=\"183\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Bihar</text><rect x=\"204\" y=\"53.52000000000001\" width=\"42\" height=\"111.47999999999999\" fill=\"#85c1e9\" stroke=\"#555\" stroke-width=\"1.5\"/><text x=\"225\" y=\"71.52000000000001\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">929</text><text x=\"225\" y=\"183\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Maharashtra</text><rect x=\"276\" y=\"46.08\" width=\"42\" height=\"118.92\" fill=\"#85c1e9\" stroke=\"#555\" stroke-width=\"1.5\"/><text x=\"297\" y=\"64.08\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">991</text><text x=\"297\" y=\"183\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Chhattisgarh</text><rect x=\"348\" y=\"34.920000000000016\" width=\"42\" height=\"130.07999999999998\" fill=\"#e59866\" stroke=\"#555\" stroke-width=\"1.5\"/><text x=\"369\" y=\"52.920000000000016\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">1084</text><text x=\"369\" y=\"183\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Kerala</text><text x=\"230\" y=\"198\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">Females per thousand males, 2011</text></svg>",
+       "say": "Kerala has the highest sex ratio, one thousand and eighty-four. Haryana has the lowest, eight hundred and seventy-nine. Maharashtra has nine hundred and twenty-nine."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Sex ratio",
+     "items": [
+      "**Sex ratio = number of females ÷ number of males × 1000**.",
+      "Less than 1000 = fewer females. More than 1000 = more females.",
+      "**Why is it high in Kerala?** Men go outside for employment (out-migration).",
+      "Where it is low, the main reason is a **low birth rate of females**.",
+      "Maharashtra needs a rise of **71** per thousand for a balance."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Age groups and working population",
+   "goal": "15 to 59 is important",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 130\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"10\" y=\"40\" width=\"100\" height=\"44\" fill=\"#fadbd8\" stroke=\"#c0392b\" stroke-width=\"1.5\"/><rect x=\"110\" y=\"40\" width=\"210\" height=\"44\" fill=\"#d5f5e3\" stroke=\"#1e8449\" stroke-width=\"1.5\"/><rect x=\"320\" y=\"40\" width=\"100\" height=\"44\" fill=\"#fadbd8\" stroke=\"#c0392b\" stroke-width=\"1.5\"/><text x=\"60\" y=\"60\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">0 to 14</text><text x=\"60\" y=\"77\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Dependent</text><text x=\"215\" y=\"60\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">15 to 59</text><text x=\"215\" y=\"77\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Productive group</text><text x=\"370\" y=\"60\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">60 and above</text><text x=\"370\" y=\"77\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Dependent</text><path d=\"M120 96 Q 90 116 64 92\" fill=\"none\" stroke=\"#1e8449\" stroke-width=\"2\"/><path d=\"M310 96 Q 340 116 366 92\" fill=\"none\" stroke=\"#1e8449\" stroke-width=\"2\"/><text x=\"215\" y=\"112\" text-anchor=\"middle\" fill=\"#1e8449\" font-size=\"12\">The productive group supports both the other groups</text><text x=\"215\" y=\"26\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Age (years)</text></svg>",
+       "say": "Fifteen to fifty-nine years is the productive group. Zero to fourteen, and sixty years and above, are the dependent groups."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Age groups and working population",
+     "items": [
+      "The productive group is in jobs and business. If there are more young people, development is **rapid**.",
+      "Elderly persons are dependent, but their **knowledge and experience** are a priceless treasure.",
+      "Those who do not work despite being in the productive age = **non-working**.",
+      "A population with more working people is called **industrious**."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Residence and literacy",
+   "goal": "Rural, urban, literate",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Residence and literacy",
+     "items": [
+      "**Rural** people are mainly in **primary** occupations; they produce foodgrains.",
+      "**Urban** people are mainly in **secondary and tertiary** occupations; they depend on rural areas for food.",
+      "**Literacy** is an indicator of social and economic progress. The spread of modern technology depends on literacy."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Literacy % (table in the textbook)",
+     "head": [
+      "Country",
+      "%",
+      "Country",
+      "%"
+     ],
+     "rows": [
+      [
+       "Argentina",
+       "98.1",
+       "India",
+       "72.1"
+      ],
+      [
+       "China",
+       "96.4",
+       "Bangladesh",
+       "61.5"
+      ],
+      [
+       "Brazil",
+       "92.6",
+       "Pakistan",
+       "56.4"
+      ],
+      [
+       "Iran",
+       "86.8",
+       "Afghanistan",
+       "38.1"
+      ]
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Migration",
+   "goal": "Causes and effects",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Migration",
+     "items": [
+      "Migration may be **short-term, long-term or permanent**.",
+      "Causes: marriage, education, business, transfer, tourism, natural calamities, war.",
+      "**Where people go**, the population rises and services come under stress. **Where people leave**, there is less manpower.",
+      "In the whole country there is a **redistribution** of population."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Population that came from outside (%)",
+     "head": [
+      "More than 20",
+      "10 to 20",
+      "Less than 10"
+     ],
+     "rows": [
+      [
+       "Kuwait 62.11",
+       "U.S.A. 12.81",
+       "Great Britain 8.98"
+      ],
+      [
+       "Hong Kong 42.59",
+       "Germany 12.31",
+       "Bangladesh 0.73"
+      ],
+      [
+       "Israel 37.87",
+       "—",
+       "India 0.52"
+      ],
+      [
+       "Saudi Arabia 25.25",
+       "—",
+       "Brazil 0.34"
+      ],
+      [
+       "Oman 24.46",
+       "—",
+       "Afghanistan 0.14"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "Reasons for a high percentage: job opportunities, resources, economic development."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Population: a resource",
+   "goal": "Quality before number",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Population: a resource",
+     "items": [
+      "Population is an important **resource** for the development of a country.",
+      "**Quality matters more than number**: education, health, age group, skill.",
+      "**Growth is not development.** If people increase but there are no houses, water or schools, it is not development."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Human Development Index",
+   "goal": "0 to 1",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Human Development Index",
+     "items": [
+      "The idea was put forth by **Mahbub ul Haq and Amartya Sen** (decades of 1980 and 1990).",
+      "It is published every year by the **United Nations Development Programme** (UNDP).",
+      "Three parameters: **economic** (standard of living), **health** (life expectancy), **education** (years of schooling).",
+      "Its value is from **0 to 1**. Developed regions are close to 1; less developed ones are close to 0."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Position in 2016",
+     "head": [
+      "Rank",
+      "Country",
+      "Index",
+      "Level"
+     ],
+     "rows": [
+      [
+       "1",
+       "Norway",
+       "0.949",
+       "Very high"
+      ],
+      [
+       "17",
+       "Japan",
+       "0.903",
+       "Very high"
+      ],
+      [
+       "73",
+       "Sri Lanka",
+       "0.766",
+       "High"
+      ],
+      [
+       "90",
+       "China",
+       "0.738",
+       "High"
+      ],
+      [
+       "131",
+       "India",
+       "0.624",
+       "Medium"
+      ],
+      [
+       "147",
+       "Pakistan",
+       "0.550",
+       "Medium"
+      ],
+      [
+       "187",
+       "Niger",
+       "0.353",
+       "Low"
+      ]
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Density in Maharashtra and the census",
+   "goal": "West high, east low",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Districts and density (2011)",
+     "head": [
+      "Density",
+      "Districts"
+     ],
+     "rows": [
+      [
+       "More than 1000",
+       "Mumbai city, Mumbai suburban, Thane"
+      ],
+      [
+       "500 to 1000",
+       "Pune, Kolhapur"
+      ],
+      [
+       "250 to 500",
+       "Nagpur, Nashik, Ahmadnagar"
+      ],
+      [
+       "100 to 250",
+       "Beed, Ratnagiri, Sindhudurg, Yavatmal"
+      ],
+      [
+       "Less than 100",
+       "**Gadchiroli**"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "Reason for high density: **industrialisation and urbanisation**.",
+      "Gadchiroli has dense forests and hills. The density is low in the rain shadow area too.",
+      "In India the **census** is taken every **ten years**, at the start of the decade. The figures in this book are of **2011**: India **121 crore**."
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Formulae",
+   "goal": "all formulae in one table",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulae",
+     "head": [
+      "What",
+      "Formula",
+      "Signs / unit"
+     ],
+     "rows": [
+      [
+       "Density of population",
+       "Population ÷ area",
+       "Persons per sq km"
+      ],
+      [
+       "Sex ratio",
+       "Females ÷ males × 1000",
+       "Per thousand males"
+      ],
+      [
+       "Birth rate",
+       "Births ÷ population × 1000",
+       "Per thousand"
+      ],
+      [
+       "Death rate",
+       "Deaths ÷ population × 1000",
+       "Per thousand"
+      ],
+      [
+       "New population",
+       "Old + births − deaths + came in − went out",
+       "Persons"
+      ]
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Term → Meaning",
+   "goal": "10 rows, from the book",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Term → Meaning",
+     "head": [
+      "Term",
+      "Meaning",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Density of population",
+       "The number of people living in one square kilometre",
+       "Population ÷ area"
+      ],
+      [
+       "Sex ratio",
+       "The number of females per thousand males",
+       "Females ÷ males × 1000"
+      ],
+      [
+       "Birth rate",
+       "The number of live births per thousand population in a year",
+       "Per thousand"
+      ],
+      [
+       "Death rate",
+       "The number of deaths per thousand population in a year",
+       "Per thousand"
+      ],
+      [
+       "Literate person",
+       "A person (above 7 years of age) who can read and write",
+       "An indicator of quality"
+      ],
+      [
+       "Working-age (productive) population group",
+       "Persons aged 15 to 59 years",
+       "In India"
+      ],
+      [
+       "Dependent group",
+       "Children aged 0 to 14 years and persons above 60 years",
+       "Dependent on those who work"
+      ],
+      [
+       "Non-working person",
+       "One who has no job or business despite being in the productive age group",
+       "Dependent"
+      ],
+      [
+       "Migration",
+       "Going from one place to another to live there",
+       "Coming and going"
+      ],
+      [
+       "Census",
+       "The survey which officially counts the population and collects information about it",
+       "India had 121 crore people as per 2011"
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Density of population: The number of people living in one square kilometre."
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "District → Density of population (Maharashtra)",
+   "goal": "8 rows, from the book",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "District → Density of population (Maharashtra)",
+     "head": [
+      "District",
+      "Density of population (Maharashtra)",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Mumbai city",
+       "High",
+       "Industry and trade"
+      ],
+      [
+       "Mumbai suburban",
+       "High",
+       "Industry and trade"
+      ],
+      [
+       "Thane",
+       "High",
+       "Urbanisation"
+      ],
+      [
+       "Pune",
+       "High",
+       "Urbanisation"
+      ],
+      [
+       "Kolhapur",
+       "High",
+       "Fertile region"
+      ],
+      [
+       "Nagpur",
+       "Moderate",
+       "Eastern Maharashtra"
+      ],
+      [
+       "Nashik",
+       "Moderate",
+       "Northern Maharashtra"
+      ],
+      [
+       "Ahmadnagar",
+       "Moderate",
+       "Large area"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "Density in Maharashtra: west (Mumbai, Thane, Pune, Kolhapur) high; middle (Nagpur, Nashik, Ahmadnagar) moderate; the rain shadow districts and the forest districts of the east low."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Density in Maharashtra: west (Mumbai, Thane, Pune, Kolhapur) high; middle (Nagpur, Nashik, Ahmadnagar) moderate; the rain"
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Correct and wrong statements",
+   "goal": "One changed word makes a statement wrong",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Statements",
+     "head": [
+      "Correct ✓",
+      "Wrong ✗ (the trap)"
+     ],
+     "rows": [
+      [
+       "As per Census 2011, the population of India is 121 crore.",
+       "As per Census 2011, the population of India is 102 crore."
+      ],
+      [
+       "The density of population is low in the eastern part of Maharashtra and high in the western part.",
+       "The density of population is the highest in the eastern part of Maharashtra."
+      ],
+      [
+       "Literacy is considered an indicator of social and economic progress.",
+       "Literacy has nothing to do with development."
+      ],
+      [
+       "Persons above 60 years come in the dependent group.",
+       "Persons above 60 years come in the productive group."
+      ],
+      [
+       "A sex ratio below 1000 means that the proportion of females is low.",
+       "A sex ratio below 1000 means that the proportion of males is low."
+      ],
+      [
+       "A population with a high proportion of working people is considered industrious.",
+       "A population with a high proportion of dependent people is considered industrious."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "In every statement look closely at who, what and when."
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Assertion and reason",
+   "goal": "Is the reason right, and is it the real reason?",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Examples",
+     "head": [
+      "Assertion (A)",
+      "Reason (R)",
+      "Verdict"
+     ],
+     "rows": [
+      [
+       "In some countries the percentage of migrant population is high.",
+       "Those countries have more job and business opportunities and more economic development.",
+       "Both correct, R explains A. People go where there are opportunities"
+      ],
+      [
+       "The density of population is low in the rain shadow districts.",
+       "It rains heavily in the rain shadow region.",
+       "A correct, R wrong. There is little rain there"
+      ],
+      [
+       "A country with high literacy makes progress.",
+       "Literacy improves the quality of the population.",
+       "Both correct, R explains A. A cultured, progressive society"
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "First see whether the assertion is right, then the reason, and last whether that reason explains it."
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "Types of questions and how to solve them",
+   "goal": "Know the type, then use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Type",
+      "How to know it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Find the density",
+       "Population and area",
+       "Divide the population by the area"
+      ],
+      [
+       "Sex ratio",
+       "Females and males",
+       "Females above, males below, multiply by 1000"
+      ],
+      [
+       "Factor that does not fit",
+       "Growth of population",
+       "The one left after birth, death and migration"
+      ],
+      [
+       "Wrong pair",
+       "Group of factors",
+       "Religion and customs = social; war = political"
+      ],
+      [
+       "Read the graph",
+       "Sex ratio of states",
+       "Kerala high, Haryana low"
+      ],
+      [
+       "Age group",
+       "15 to 59",
+       "60 is in the dependent group"
+      ]
+     ]
+    }
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "Follow every step",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "Manipur: population 27,21,756, area 22,327 sq km. Density?",
+       "27,21,756 ÷ 22,327 = 121.9 → **122 persons per sq km**."
+      ],
+      [
+       "Population 15,000, area 3,000 sq km. Density?",
+       "15,000 ÷ 3,000 → **5**."
+      ],
+      [
+       "Town A: 1,00,000 people, births 2,000, deaths 1,500, came in 23,000, went out 2,000. New population?",
+       "1,00,000 + 2,000 − 1,500 + 23,000 − 2,000 → **1,21,500**."
+      ],
+      [
+       "Town B: 1,10,000 people, births 2,750, deaths 2,200, came in 15,000, went out 5,000. New population?",
+       "1,10,000 + 2,750 − 2,200 + 15,000 − 5,000 → **1,20,550**. Town A grew more (21,500 against 10,550)."
+      ],
+      [
+       "What is the birth rate of both these towns?",
+       "A: 2,000 ÷ 1,00,000 × 1000 = 20. B: 2,750 ÷ 1,10,000 × 1000 = 25 → **A 20, B 25**."
+      ],
+      [
+       "What is the death rate of town B?",
+       "2,200 ÷ 1,10,000 × 1000 → **20 per thousand**."
+      ],
+      [
+       "A village has 460 females and 500 males. Sex ratio?",
+       "460 ÷ 500 × 1000 → **920**."
+      ],
+      [
+       "Sex ratio 950, males 4,000. How many females?",
+       "950 × 4,000 ÷ 1000 → **3,800**."
+      ],
+      [
+       "121 crore people use 50 litres of water each per day. Total?",
+       "121 × 50 → **6,050 crore litres**."
+      ],
+      [
+       "0.52% of the people in India are migrants. The total is 121 crore. How many people?",
+       "121 × 0.52 ÷ 100 = 0.6292 crore → **about 63 lakh**."
+      ],
+      [
+       "Density 400, area 250 sq km. Population?",
+       "400 × 250 → **1,00,000**."
+      ]
+     ]
+    }
+   ],
+   "n": 20
+  },
+  {
+   "t": "step",
+   "title": "Try it yourself",
+   "goal": "Cover the answer and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "15 questions, answer in brackets",
+     "items": [
+      "Productive age group? [15 to 59]",
+      "Where is the sex ratio highest? [Kerala, 1084]",
+      "Where is it lowest? [Haryana, 879]",
+      "Sex ratio of Maharashtra? [929]",
+      "Largest state by area? [Rajasthan]",
+      "Population of India in 2011? [121 crore]",
+      "Census after how many years? [Ten]",
+      "Literacy rate of India (textbook)? [72.1%]",
+      "Parameters of the Human Development Index? [Standard of living, health, education]",
+      "Who publishes the index? [UNDP]",
+      "Rank of India in 2016? [131]",
+      "Why is the density of Gadchiroli low? [Dense forests]",
+      "What type of factor is war? [Political]",
+      "800 people, 4 sq km. Density? [200]",
+      "Coming from outside to live is called? [In-migration]"
+     ]
+    }
+   ],
+   "n": 21
+  },
+  {
+   "t": "step",
+   "title": "Revision: the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is ready",
+     "items": [
+      "Growth = births + came in. Fall = deaths + went out.",
+      "Density = population ÷ area.",
+      "Sex ratio = females ÷ males × 1000. Kerala 1084, Haryana 879, Maharashtra 929.",
+      "15 to 59 productive; the rest dependent.",
+      "Human Development Index 0 to 1; India 0.624 (2016).",
+      "Maharashtra: density high in the west, lowest in Gadchiroli.",
+      "Census every ten years; 121 crore in 2011."
+     ]
+    }
+   ],
+   "n": 22
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Per thousand",
+       "Birth rate, death rate and sex ratio: all three × 1000. There is no 1000 in density."
+      ],
+      [
+       "Estimate",
+       "27 lakh ÷ 22 thousand = about 122. Cancel the zeros and divide."
+      ],
+      [
+       "Females above",
+       "In the sex ratio, females are in the numerator and males in the denominator."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 23
+  },
+  {
+   "t": "trap",
+   "title": "Common mistakes",
+   "items": [
+    "The past-paper key calls 72.1% the \"Census of 2010\". The real census was in 2011; if 72.1% is an option, choose it.",
+    "Age 60 is not in the productive group. The group ends at 59.",
+    "Literacy is counted for ages above 7 years.",
+    "The index of developing countries is not 1; 1 means the highest development.",
+    "Economic prosperity alone is not full development.",
+    "Nagpur is a big city, but the density of the district is in the moderate group.",
+    "In India the productive group is 15 to 59 years; those aged 0–14 and above 60 are in the dependent group."
+   ]
+  }
+ ]
+}

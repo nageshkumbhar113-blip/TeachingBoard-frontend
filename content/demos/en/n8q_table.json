@@ -1,0 +1,38 @@
+{
+ "kind": "n8q_table",
+ "items": [
+  {
+   "title": "Puzzle with a table of facts",
+   "goal": "Make a table of names × subjects and fill ✓ or ✗",
+   "demo": {
+    "title": "Table",
+    "q": "Among Ravi, Seema and Ajay: Ravi and Seema passed in Mathematics. Ajay passed only in Science. Ravi passed in Science too, but Seema failed in Science. Who passed in both subjects?",
+    "opts": {
+     "A": "Ravi",
+     "B": "Seema",
+     "C": "Ajay",
+     "D": "No one"
+    },
+    "steps": [
+     {
+      "h": "Step 1: table",
+      "board": [
+       "Ravi: Mathematics ✓, Science ✓",
+       "Seema: Mathematics ✓, Science ✗",
+       "Ajay: Mathematics ✗, Science ✓"
+      ]
+     },
+     {
+      "h": "Step 2: read the rows",
+      "board": [
+       "Only the row of Ravi has ✓ in both columns",
+       "So it is Ravi"
+      ]
+     }
+    ],
+    "answer": "So the correct answer is A, Ravi.",
+    "trap": "The word \"only\" is important in the sentence: Ajay did not pass in Mathematics."
+   }
+  }
+ ]
+}

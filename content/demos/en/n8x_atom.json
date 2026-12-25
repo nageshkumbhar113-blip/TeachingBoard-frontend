@@ -1,0 +1,37 @@
+{
+ "kind": "n8x_atom",
+ "items": [
+  {
+   "title": "Neutrons and valency",
+   "goal": "Neutrons = atomic mass number − atomic number",
+   "demo": {
+    "title": "Find the neutrons",
+    "q": "The atomic number of sodium is 11 and its atomic mass number is 23. How many neutrons are in the nucleus?",
+    "opts": {
+     "A": "11",
+     "B": "23",
+     "C": "12",
+     "D": "34"
+    },
+    "steps": [
+     {
+      "h": "Step 1: remember",
+      "board": [
+       "Atomic number = protons = 11",
+       "Mass number = protons + neutrons = 23"
+      ]
+     },
+     {
+      "h": "Step 2: subtract",
+      "board": [
+       "Neutrons = 23 − 11 = 12"
+      ]
+     }
+    ],
+    "answer": "So the correct answer is C, 12.",
+    "trap": "11 is the number of protons (and electrons), not of neutrons.",
+    "tip": "Valency: with 1, 2 or 3 electrons in the last shell, the valency is the same number. With 5, 6 or 7, subtract from 8."
+   }
+  }
+ ]
+}

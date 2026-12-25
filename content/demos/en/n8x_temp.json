@@ -1,0 +1,39 @@
+{
+ "kind": "n8x_temp",
+ "items": [
+  {
+   "title": "Difference in temperature",
+   "goal": "A difference of 5 degrees in C = 9 degrees in F",
+   "demo": {
+    "title": "Changing a difference",
+    "q": "A difference of 10 degrees in the Celsius scale is how much in the Fahrenheit scale?",
+    "opts": {
+     "A": "50°",
+     "B": "18°",
+     "C": "42°",
+     "D": "10°"
+    },
+    "steps": [
+     {
+      "h": "Step 1: only the difference",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 330 110\" width=\"330\" height=\"110\"><rect x=\"50\" y=\"14\" width=\"20\" height=\"72\" rx=\"9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"60\" y=\"104\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" >°C</text><text x=\"96\" y=\"22\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"12\">100</text><text x=\"96\" y=\"86\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"12\">0</text><rect x=\"155\" y=\"14\" width=\"20\" height=\"72\" rx=\"9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"165\" y=\"104\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" >°F</text><text x=\"201\" y=\"22\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"12\">212</text><text x=\"201\" y=\"86\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"12\">32</text><rect x=\"260\" y=\"14\" width=\"20\" height=\"72\" rx=\"9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"270\" y=\"104\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" >K</text><text x=\"306\" y=\"22\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"12\">373</text><text x=\"306\" y=\"86\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"12\">273</text><text x=\"165\" y=\"54\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"12\" fill=\"#e8590c\">0 to 100 = 32 to 212 = 273 to 373</text></svg>",
+      "board": [
+       "Difference of 100 degrees C = 180 degrees F",
+       "So 1 degree C = 1.8 degrees F"
+      ]
+     },
+     {
+      "h": "Step 2: multiply",
+      "board": [
+       "10 × 1.8 = 18°"
+      ],
+      "again": "Do not add 32 to a difference; add 32 only when you change a temperature reading."
+     }
+    ],
+    "answer": "So the correct answer is B, 18°.",
+    "trap": "50° means 32 was added; do not use 32 for a difference.",
+    "tip": "At −40 the C and F numbers are the same."
+   }
+  }
+ ]
+}

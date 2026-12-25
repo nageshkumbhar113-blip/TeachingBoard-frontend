@@ -1,0 +1,36 @@
+{
+ "kind": "g2_trap",
+ "items": [
+  {
+   "title": "Area of a trapezium",
+   "goal": "(sum of parallel sides) × height ÷ 2",
+   "demo": {
+    "title": "Area",
+    "q": "The parallel sides of a trapezium are 10 cm and 16 cm. The height is 6 cm. What is its area?",
+    "opts": {
+     "A": "78 sq cm",
+     "B": "156 sq cm",
+     "C": "96 sq cm",
+     "D": "60 sq cm"
+    },
+    "steps": [
+     {
+      "h": "Step 1: the average side",
+      "board": [
+       "(10 + 16) ÷ 2 = 13"
+      ],
+      "again": "Think of the trapezium as a rectangle of length 13: the top is shorter, the bottom is longer, the average is 13."
+     },
+     {
+      "h": "Step 2: the area",
+      "board": [
+       "13 × 6 = 78"
+      ]
+     }
+    ],
+    "answer": "So the correct answer is A, 78 sq cm.",
+    "trap": "If you forget to divide by 2, you get 156."
+   }
+  }
+ ]
+}

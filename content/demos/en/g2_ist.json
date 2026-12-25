@@ -1,0 +1,36 @@
+{
+ "kind": "g2_ist",
+ "items": [
+  {
+   "title": "Indian Standard Time",
+   "goal": "India is at 82°30′ E: 5 hours 30 minutes ahead of Greenwich",
+   "demo": {
+    "title": "Greenwich to India",
+    "q": "When it is 4.00 am at Greenwich, what is the Indian Standard Time?",
+    "opts": {
+     "A": "9.30 am",
+     "B": "9.00 am",
+     "C": "10.30 pm",
+     "D": "10.30 am"
+    },
+    "steps": [
+     {
+      "h": "Step 1: the difference",
+      "board": [
+       "82.5 × 4 = 330 minutes",
+       "= 5 hours 30 minutes"
+      ]
+     },
+     {
+      "h": "Step 2: go ahead",
+      "board": [
+       "4.00 + 5.30 = 9.30 am"
+      ]
+     }
+    ],
+    "answer": "So the correct answer is A, 9.30 am.",
+    "trap": "10.30 pm comes from going back in time."
+   }
+  }
+ ]
+}

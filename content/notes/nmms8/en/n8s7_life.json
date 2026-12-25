@@ -1,0 +1,1763 @@
+{
+ "id": "n8s7_life",
+ "lesson": "7वी: सजीव, वनस्पती, पोषण व पेशी",
+ "full": 1,
+ "title": "Living World, Nutrition, Cell and Digestion (Std 7)",
+ "sub": "Adaptation, classification, parts of plants, nutrition, food safety, cell, micro-organisms, muscles and the digestive system",
+ "read_min": 75,
+ "paper_q": "About 1.4 questions",
+ "src": "Balbharati Std 7-8 (own words); past NMMS papers 2020-2026",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 2,
+     "topic": "Nutrient (plants) → Function / effect of deficiency",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_s7_life_what",
+      "n8f_s7_life_who",
+      "n8f_s7_life_not",
+      "n8f_s7_life_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Plant → Type of nutrition",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_s7_life_what",
+      "n8f_s7_life_who",
+      "n8f_s7_life_not",
+      "n8f_s7_life_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Digestive juice / component → Function",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_s7_life_what",
+      "n8f_s7_life_who",
+      "n8f_s7_life_not",
+      "n8f_s7_life_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Living organism / organ → Adaptation and its use",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_s7_life_what",
+      "n8f_s7_life_who",
+      "n8f_s7_life_not",
+      "n8f_s7_life_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Correct / wrong statement",
+     "form": "Statements",
+     "keys": [
+      "n8f_s7_life_ok",
+      "n8f_s7_life_bad",
+      "n8f_s7_life_two",
+      "n8f_s7_life_all"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Correct order",
+     "form": "Put in order",
+     "keys": [
+      "n8f_s7_life_order"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Mixed questions of this topic",
+     "form": "Extra practice",
+     "keys": [
+      "tc_sc_life_who",
+      "tc_sc_life_what",
+      "tc_sc_life_not",
+      "tc_sc_life_match",
+      "tc_sc_life_stmt",
+      "tc_sc_life_ok",
+      "tc_sc_life_bad",
+      "tc_sc_life_tf",
+      "tc_sc_life_two",
+      "tc_sc_life_all",
+      "tc_sc_life_split",
+      "tc_sc_cell_who",
+      "tc_sc_cell_what",
+      "tc_sc_cell_match",
+      "tc_sc_cell_stmt",
+      "tc_sc_cell_ok",
+      "tc_sc_cell_bad",
+      "tc_sc_cell_tf",
+      "tc_sc_cell_two",
+      "tc_sc_cell_split"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "How the paper asks it",
+   "goal": "9 past questions, 2020-21, 2021-22, 2023-24, 2024-25, 2025-26",
+   "min": 2,
+   "blocks": [],
+   "say": [
+    "Past NMMS papers have asked 9 questions on this lesson. All of them are given at the end with solutions."
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Living World, Nutrition, Cell and Digestion (Std 7)",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Adaptation: water, desert, snow, forest"
+      },
+      {
+       "h": "Darwin's principles and binomial nomenclature"
+      },
+      {
+       "h": "Root, stem, leaf, flower, fruit"
+      },
+      {
+       "h": "Photosynthesis and transport"
+      },
+      {
+       "h": "Fixation of nitrogen"
+      },
+      {
+       "h": "Types of nutrition in plants and animals"
+      },
+      {
+       "h": "Food spoilage, food protection, adulteration"
+      },
+      {
+       "h": "Cell, organelles and micro-organisms"
+      },
+      {
+       "h": "Muscles and the digestive system"
+      }
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Definitions",
+     "items": [
+      "**Adaptation:** a gradual change in body parts and behaviour that helps an organism to adjust to its surroundings.",
+      "**Binomial nomenclature:** a scientific name of two parts for each organism. The first is the genus, the second is the species.",
+      "**Pollination:** the falling of pollen grains from the anther on the stigma.",
+      "**Photosynthesis:** making food from CO₂ and water with the help of chlorophyll and sunlight.",
+      "**Parasite:** an organism that lives on or inside another organism and takes its food from it.",
+      "**Saprophyte:** an organism that gets its food from dead and decaying bodies.",
+      "**Food spoilage:** a change in the colour, odour, texture or taste of food, with loss of its nutrients.",
+      "**Micro-organisms:** organisms that our eyes cannot see and that must be observed under a microscope.",
+      "**Fermentation:** conversion of one carbon compound into another by the action of micro-organisms.",
+      "**Muscle:** a bundle of fibres that can contract and relax as required.",
+      "**Enzyme:** a protein that brings about chemical reactions in the body and acts as a catalyst."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Adaptation in plants",
+   "goal": "Surroundings → change → benefit",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Plants and their surroundings",
+     "head": [
+      "Region",
+      "Examples",
+      "Change",
+      "Benefit"
+     ],
+     "rows": [
+      [
+       "Water",
+       "Lotus, water hyacinth",
+       "Broad waxy leaves, hollow flexible stalk",
+       "Leaves float and do not rot"
+      ],
+      [
+       "Desert",
+       "Cactus, acacia (babhul)",
+       "Leaves become thorns, fleshy green stem",
+       "Little water evaporates"
+      ],
+      [
+       "Snowy region",
+       "Deodar, pine",
+       "Conical shape, sloping branches, thick bark",
+       "Snow does not collect; stands the cold"
+      ],
+      [
+       "Forest",
+       "Tall trees, climbers",
+       "Tall growth, tendrils on the stem",
+       "They get sunlight"
+      ],
+      [
+       "Grassland",
+       "Grass, bushes",
+       "Fibrous roots",
+       "Soil erosion is prevented"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "The **green fleshy stem** of a cactus makes food. It is not a leaf.",
+      "**Adaptation for food:** Cuscuta has sucking roots. The pitcher plant, Venus flytrap and Drosera catch insects.",
+      "Adaptation is not sudden. It is a **gradual and continuous** process."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Adaptation in animals",
+   "goal": "See the organ, name the habitat",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Animals and their changes",
+     "head": [
+      "Animal",
+      "Change",
+      "Use"
+     ],
+     "rows": [
+      [
+       "Fish",
+       "Tapering body, scales, fins, gills, air bladders",
+       "Swimming and breathing in water"
+      ],
+      [
+       "Frog",
+       "Webbed toes, slippery skin",
+       "Breathes through the skin in water, with lungs on land"
+      ],
+      [
+       "Duck",
+       "Oily feathers, webbed toes",
+       "Does not get wet; legs work like oars"
+      ],
+      [
+       "Camel",
+       "Thick skin, long legs, cushioned soles, long eyelashes",
+       "Walks on sand and saves water"
+      ],
+      [
+       "Polar bear, yak",
+       "Long thick hair; white colour of the polar bear",
+       "Protection from cold; hiding"
+      ],
+      [
+       "Bird",
+       "Wings, hollow bones, tapering body",
+       "Light body, easy flying"
+      ],
+      [
+       "Bat",
+       "Thin fold of skin joined to the fingers",
+       "Flying"
+      ],
+      [
+       "Snake",
+       "Scaly skin, use of muscles",
+       "Creeping"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "**Carnivores:** eyes in front, sharp canine teeth, claws. A tiger has padded paws, so its prey does not hear it.",
+      "**Herbivores:** eyes on the sides, so they see a wide area. They have strong hooves and long moving ears.",
+      "**Camouflage:** garden lizards and grasshoppers blend with the colour of their surroundings and hide."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Darwin and classification",
+   "goal": "Principles and the hierarchy",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Darwin and classification",
+     "items": [
+      "**Survival of the fittest:** the organisms that adapt best to their environment survive. This is Darwin's first principle.",
+      "**Natural selection:** a beneficial characteristic is passed on to the next generation. This is the second principle.",
+      "**Binomial nomenclature** was given by Carl Linnaeus.",
+      "Hierarchy: **Kingdom → Phylum → Class → Order → Family → Genus → Species**."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Scientific names",
+     "head": [
+      "Organism",
+      "Scientific name"
+     ],
+     "rows": [
+      [
+       "Human",
+       "Homo sapiens"
+      ],
+      [
+       "Mango",
+       "Mangifera indica"
+      ],
+      [
+       "Dog",
+       "Canis familiaris (also Canis lupus familiaris)"
+      ],
+      [
+       "Cow",
+       "Bos taurus"
+      ],
+      [
+       "Hibiscus",
+       "Hibiscus rosa-sinensis"
+      ],
+      [
+       "Jowar",
+       "Sorghum vulgare (new name Sorghum bicolor)"
+      ]
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Place of mango and human",
+     "head": [
+      "Level",
+      "Mango",
+      "Human"
+     ],
+     "rows": [
+      [
+       "Kingdom",
+       "Plantae",
+       "Animalia"
+      ],
+      [
+       "Phylum",
+       "Anthophyta",
+       "Chordata"
+      ],
+      [
+       "Class",
+       "Dicotyledonae",
+       "Mammalia"
+      ],
+      [
+       "Order",
+       "Sapindales",
+       "Primates"
+      ],
+      [
+       "Family",
+       "Anacardiaceae",
+       "Hominidae"
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Root and stem",
+   "goal": "Tap root or fibrous roots",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 220\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"10\" y1=\"50\" x2=\"420\" y2=\"50\" stroke=\"#8d6e63\" stroke-width=\"3\"/><path d=\"M100 50 L100 14\" fill=\"none\" stroke=\"#1e7d32\" stroke-width=\"5\"/><ellipse cx=\"80\" cy=\"18\" rx=\"20\" ry=\"8\" fill=\"#82e0aa\" stroke=\"#1e7d32\"/><ellipse cx=\"120\" cy=\"22\" rx=\"20\" ry=\"8\" fill=\"#82e0aa\" stroke=\"#1e7d32\"/><path d=\"M320 50 L320 14\" fill=\"none\" stroke=\"#1e7d32\" stroke-width=\"5\"/><ellipse cx=\"300\" cy=\"18\" rx=\"20\" ry=\"8\" fill=\"#82e0aa\" stroke=\"#1e7d32\"/><ellipse cx=\"340\" cy=\"22\" rx=\"20\" ry=\"8\" fill=\"#82e0aa\" stroke=\"#1e7d32\"/>\n<path d=\"M94 50 L100 168 L106 50 z\" fill=\"#d7ccc8\" stroke=\"#6d4c41\" stroke-width=\"2\"/><path d=\"M100 70 Q80 74 60 86\" fill=\"none\" stroke=\"#6d4c41\" stroke-width=\"2\"/><path d=\"M100 90 Q77.5 94 55 112\" fill=\"none\" stroke=\"#6d4c41\" stroke-width=\"2\"/><path d=\"M100 112 Q82 116 64 130\" fill=\"none\" stroke=\"#6d4c41\" stroke-width=\"2\"/><path d=\"M100 84 Q120 88 140 104\" fill=\"none\" stroke=\"#6d4c41\" stroke-width=\"2\"/><path d=\"M100 104 Q119 108 138 124\" fill=\"none\" stroke=\"#6d4c41\" stroke-width=\"2\"/>\n<path d=\"M320 50 Q299.2 90 268 138\" fill=\"none\" stroke=\"#6d4c41\" stroke-width=\"2\"/><path d=\"M320 50 Q305.6 90 284 147\" fill=\"none\" stroke=\"#6d4c41\" stroke-width=\"2\"/><path d=\"M320 50 Q312 90 300 156\" fill=\"none\" stroke=\"#6d4c41\" stroke-width=\"2\"/><path d=\"M320 50 Q317.6 90 314 138\" fill=\"none\" stroke=\"#6d4c41\" stroke-width=\"2\"/><path d=\"M320 50 Q323.2 90 328 147\" fill=\"none\" stroke=\"#6d4c41\" stroke-width=\"2\"/><path d=\"M320 50 Q328.8 90 342 156\" fill=\"none\" stroke=\"#6d4c41\" stroke-width=\"2\"/><path d=\"M320 50 Q335.2 90 358 138\" fill=\"none\" stroke=\"#6d4c41\" stroke-width=\"2\"/><path d=\"M320 50 Q341.6 90 374 147\" fill=\"none\" stroke=\"#6d4c41\" stroke-width=\"2\"/>\n<text x=\"100\" y=\"191\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Tap root</text><text x=\"100\" y=\"208\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Dicot: mango, mustard</text><text x=\"320\" y=\"188\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Fibrous roots</text><text x=\"320\" y=\"208\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Monocot: maize, jowar</text><text x=\"114\" y=\"164\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">Root cap</text><text x=\"150\" y=\"96\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">Secondary root</text><line x1=\"148\" y1=\"92\" x2=\"118\" y2=\"82\" stroke=\"#c0392b\" stroke-width=\"1\"/></svg>",
+       "say": "A tap root has one main root with secondary roots. Fibrous roots are like threads that arise from the stem. There is a root cap at the tip."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Root and stem",
+     "items": [
+      "The part that grows down from the seed is the **radicle**. The part that grows up is the **plumule**.",
+      "**Root hairs** absorb water and minerals. The **root cap** protects the tip.",
+      "**Modified roots:** aerial roots, stilt roots, runners, breathing roots. The **prop roots** of a banyan support its branches.",
+      "Maize, sugarcane and jowar have **adventitious roots** that grow from the stem above the soil.",
+      "Radish, carrot and beet store food. So they are thick and fleshy.",
+      "**Stem:** leaves come out at the **node**. The part between two nodes is the **internode**. The tip is the **bud**."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Leaf, flower and fruit",
+   "goal": "Parts and their work",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 200\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><path d=\"M215 170 L215 140 Q120 120 130 80 Q160 40 215 18 Q270 40 300 80 Q310 120 215 140\" fill=\"#abebc6\" stroke=\"#1e7d32\" stroke-width=\"2\"/><line x1=\"215\" y1=\"140\" x2=\"215\" y2=\"18\" stroke=\"#1e7d32\" stroke-width=\"3\"/><line x1=\"215\" y1=\"118\" x2=\"160\" y2=\"96\" stroke=\"#1e7d32\" stroke-width=\"1\"/><line x1=\"215\" y1=\"118\" x2=\"270\" y2=\"96\" stroke=\"#1e7d32\" stroke-width=\"1\"/><line x1=\"215\" y1=\"94\" x2=\"148\" y2=\"72\" stroke=\"#1e7d32\" stroke-width=\"1\"/><line x1=\"215\" y1=\"94\" x2=\"282\" y2=\"72\" stroke=\"#1e7d32\" stroke-width=\"1\"/><line x1=\"215\" y1=\"70\" x2=\"164\" y2=\"50\" stroke=\"#1e7d32\" stroke-width=\"1\"/><line x1=\"215\" y1=\"70\" x2=\"266\" y2=\"50\" stroke=\"#1e7d32\" stroke-width=\"1\"/><line x1=\"215\" y1=\"140\" x2=\"215\" y2=\"176\" stroke=\"#1e7d32\" stroke-width=\"5\"/>\n<text x=\"330\" y=\"24\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Leaf apex</text><line x1=\"324\" y1=\"20\" x2=\"220\" y2=\"20\" stroke=\"#888\" stroke-width=\"1\"/><text x=\"344\" y=\"76\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Leaf margin</text><line x1=\"340\" y1=\"72\" x2=\"302\" y2=\"82\" stroke=\"#888\" stroke-width=\"1\"/><text x=\"330\" y=\"166\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Petiole</text><line x1=\"326\" y1=\"162\" x2=\"220\" y2=\"162\" stroke=\"#888\" stroke-width=\"1\"/><text x=\"60\" y=\"40\" text-anchor=\"end\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Mid-vein</text><line x1=\"64\" y1=\"36\" x2=\"213\" y2=\"40\" stroke=\"#888\" stroke-width=\"1\"/><text x=\"60\" y=\"96\" text-anchor=\"end\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Blade</text><line x1=\"64\" y1=\"92\" x2=\"150\" y2=\"92\" stroke=\"#888\" stroke-width=\"1\"/><text x=\"60\" y=\"144\" text-anchor=\"end\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Base</text><line x1=\"64\" y1=\"140\" x2=\"212\" y2=\"140\" stroke=\"#888\" stroke-width=\"1\"/><text x=\"215\" y=\"194\" text-anchor=\"middle\" fill=\"#555\" font-size=\"12\">Parts of a leaf</text></svg>",
+       "say": "The broad part of the leaf is the leaf blade. Its edge is the leaf margin. Its tip is the leaf apex. The thick vein in the middle is the mid-vein."
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Monocots and dicots",
+     "head": [
+      "Point",
+      "Monocotyledonous",
+      "Dicotyledonous"
+     ],
+     "rows": [
+      [
+       "Seed",
+       "Does not divide into two equal parts",
+       "Divides into two equal parts"
+      ],
+      [
+       "Root",
+       "Fibrous roots",
+       "Tap root"
+      ],
+      [
+       "Venation",
+       "Parallel (maize)",
+       "Reticulate, like a net (peepal)"
+      ],
+      [
+       "Examples",
+       "Wheat, jowar, maize",
+       "Groundnut, pea"
+      ]
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Parts of a flower",
+     "head": [
+      "Part",
+      "Made of",
+      "Work"
+     ],
+     "rows": [
+      [
+       "Calyx",
+       "Sepals: green, leaf-like",
+       "Covers the bud"
+      ],
+      [
+       "Corolla",
+       "Petals",
+       "Colour and smell"
+      ],
+      [
+       "Androecium",
+       "Stamens (anther + filament)",
+       "Male part"
+      ],
+      [
+       "Gynoecium",
+       "Carpels (stigma + style + ovary)",
+       "Female part"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "**Simple leaf:** a single undivided leaf blade. **Compound leaf:** many leaflets.",
+      "Arrangement of leaves: alternate, spiral, opposite, whorled.",
+      "Pollination → fertilization → **ovules form seeds**, and the **ovary becomes the fruit**."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Photosynthesis and transport",
+   "goal": "The kitchen of the plant",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 200\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><circle cx=\"44\" cy=\"40\" r=\"22\" fill=\"#f4d03f\" stroke=\"#b7950b\" stroke-width=\"2\"/><text x=\"44\" y=\"45\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Sun</text><line x1=\"70\" y1=\"48\" x2=\"133.4\" y2=\"71.6\" stroke=\"#e67e22\" stroke-width=\"3\"/><polygon points=\"140,74 131.0,74.8 133.8,67.5\" fill=\"#e67e22\"/><ellipse cx=\"215\" cy=\"92\" rx=\"78\" ry=\"34\" fill=\"#82e0aa\" stroke=\"#1e7d32\" stroke-width=\"2\"/><text x=\"215\" y=\"88\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Green leaf</text><text x=\"215\" y=\"106\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">chlorophyll</text><line x1=\"60\" y1=\"112\" x2=\"127.1\" y2=\"99.3\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><polygon points=\"134,98 126.8,103.4 125.3,95.7\" fill=\"#1e6bd6\"/><text x=\"8\" y=\"118\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"13\">CO₂</text><text x=\"8\" y=\"136\" fill=\"#222\" font-size=\"11\">through stomata</text><line x1=\"215\" y1=\"180\" x2=\"215.0\" y2=\"137.0\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><polygon points=\"215,130 218.9,138.1 211.1,138.1\" fill=\"#1e6bd6\"/><text x=\"225\" y=\"172\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">Water (from roots)</text><line x1=\"292\" y1=\"76\" x2=\"349.5\" y2=\"52.6\" stroke=\"#c0392b\" stroke-width=\"3\"/><polygon points=\"356,50 350.0,56.7 347.0,49.4\" fill=\"#c0392b\"/><text x=\"362\" y=\"48\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">O₂ out</text><line x1=\"292\" y1=\"104\" x2=\"343.3\" y2=\"119.9\" stroke=\"#1e7d32\" stroke-width=\"3\"/><polygon points=\"350,122 341.1,123.3 343.4,115.9\" fill=\"#1e7d32\"/><text x=\"354\" y=\"130\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"13\">Food</text><text x=\"354\" y=\"147\" fill=\"#222\" font-size=\"11\">(sugar)</text></svg>",
+       "say": "The leaf makes food with carbon dioxide, water and sunlight. Oxygen is given out."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Photosynthesis and transport",
+     "items": [
+      "Light energy → **chemical energy** (stored as food).",
+      "**Stomata:** microscopic openings on the leaf. CO₂ enters through them.",
+      "**Chloroplasts** contain chlorophyll. Green stems also carry out this process.",
+      "**Xylem:** carries water and minerals up from the roots.",
+      "**Phloem:** carries food from the leaves to all other parts.",
+      "Plants do not have a separate digestive or excretory system."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Fixation of nitrogen",
+   "goal": "Nitrogen from the air to the plant",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Fixation of nitrogen",
+     "items": [
+      "Plants cannot use gaseous nitrogen directly. Its **conversion into compounds** is called fixation.",
+      "**Biological:** **Rhizobium** lives in the root nodules of leguminous plants. **Azotobacter** lives in the soil.",
+      "**Atmospheric:** lightning → nitric oxide → nitrogen dioxide → nitric acid in rain → salts in the soil.",
+      "Proteins need nitrogen. Carbohydrates do not."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Nutrition in plants",
+   "goal": "From whom does it take food?",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Types of nutrition in plants",
+     "head": [
+      "Type",
+      "Source of food",
+      "Examples"
+     ],
+     "rows": [
+      [
+       "Autotrophic",
+       "Makes its own",
+       "Mango, wheat"
+      ],
+      [
+       "Completely parasitic",
+       "The host plant; no chlorophyll",
+       "Cuscuta (dodder)"
+      ],
+      [
+       "Partially parasitic",
+       "Water and minerals from the host; makes its own food",
+       "Loranthus"
+      ],
+      [
+       "Insectivorous",
+       "Nitrogen from insects",
+       "Drosera burmanii, pitcher plant"
+      ],
+      [
+       "Saprophytic",
+       "Dead, decaying matter",
+       "Mushroom, fungi"
+      ],
+      [
+       "Symbiotic",
+       "Both help each other",
+       "Lichen (alga + fungus)"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "**Lichen:** the fungus gives shelter, water and minerals. The alga gives food.",
+      "**Drosera burmanii:** Johannes Burman identified it in Sri Lanka in 1737.",
+      "Iron and magnesium are for chlorophyll. Zinc and manganese are for hormones.",
+      "**Yeast** is used to make bread. Some mushrooms are rich in vitamins and iron."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Nutrition in animals",
+   "goal": "Five steps and the groups",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Nutrition in animals",
+     "items": [
+      "Steps: **ingestion → digestion → absorption → assimilation → egestion**.",
+      "**Assimilation:** cells use the absorbed food for energy, growth and repair.",
+      "**Amoeba:** surrounds the food particle from all sides and takes it in. It moves with pseudopodia.",
+      "A cockroach nibbles. A butterfly has a tube-like proboscis. Mosquitoes and bed-bugs suck with needle-like mouth parts."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Groups of animals",
+     "head": [
+      "Group",
+      "Food",
+      "Examples"
+     ],
+     "rows": [
+      [
+       "Herbivores",
+       "Plants",
+       "Cow, deer"
+      ],
+      [
+       "Carnivores",
+       "Other animals",
+       "Tiger, lion"
+      ],
+      [
+       "Omnivores",
+       "Both",
+       "Human, monkey, chimpanzee"
+      ],
+      [
+       "Scavengers",
+       "Dead animals",
+       "Hyena, vulture, crow"
+      ],
+      [
+       "Decomposers",
+       "Decompose dead remains",
+       "Some microbes"
+      ],
+      [
+       "Ectoparasites",
+       "Suck blood from the body surface",
+       "Louse, tick, bed-bug"
+      ],
+      [
+       "Endoparasites",
+       "Live inside the body",
+       "Tapeworm, roundworm"
+      ]
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Food spoilage, wastage and protection",
+   "goal": "Why food spoils and how to keep it",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Food spoilage, wastage and protection",
+     "items": [
+      "Spoilage due to **internal factors:** fruit turns black, peanuts become rancid, meat turns sour.",
+      "**Quantitative wastage:** sowing by hand, poor threshing and storage, serving too much at feasts.",
+      "**Qualitative wastage:** over-cooking, **washing vegetables after cutting**, too much preservative.",
+      "**Food protection:** prevents spoilage by microbes and pests. **Food preservation:** prevents spoilage due to internal factors for a long time."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Methods of food protection",
+     "head": [
+      "Method",
+      "How",
+      "Used for"
+     ],
+     "rows": [
+      [
+       "Pasteurisation",
+       "80 °C for 15 minutes, then quick cooling",
+       "Milk"
+      ],
+      [
+       "Freezing",
+       "Low temperature (refrigerator)",
+       "Slows down reactions"
+      ],
+      [
+       "Irradiation",
+       "X-rays, gamma rays",
+       "Onions, potatoes, spices"
+      ],
+      [
+       "Smoking",
+       "Aluminium phosphide",
+       "Food grains"
+      ],
+      [
+       "Insecticide",
+       "Malathion sprayed on gunny bags",
+       "Food grains"
+      ],
+      [
+       "Nitrogen gas",
+       "In air-tight packets",
+       "Wafers"
+      ],
+      [
+       "Natural preservatives",
+       "Salt, sugar, oil",
+       "Pickles, murabba"
+      ],
+      [
+       "Chemical preservatives",
+       "Acetic acid, citric acid, sodium benzoate",
+       "Sauces, jams"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "Irradiation plants: **Lasalgaon** (onions, potatoes) and **Navi Mumbai** (spices).",
+      "**Louis Pasteur** developed pasteurisation.",
+      "World Food Day: **16 October**."
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Food adulteration",
+   "goal": "Tests you can do at home",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Find the adulterant",
+     "head": [
+      "Food",
+      "Adulterant",
+      "Test"
+     ],
+     "rows": [
+      [
+       "Milk",
+       "Water",
+       "Let a drop run on a slanting glass; no milky white mark is left"
+      ],
+      [
+       "Chilli powder",
+       "Brick dust",
+       "Stir in water and keep; a red layer settles at the bottom"
+      ],
+      [
+       "Turmeric",
+       "Metanyl yellow",
+       "Add conc. HCl; the red colour does not disappear"
+      ],
+      [
+       "Rava",
+       "Iron filings",
+       "Pass a magnet; the filings stick to it"
+      ],
+      [
+       "Black pepper",
+       "Papaya seeds",
+       "Papaya seeds look oval and wrinkled"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "Removing a good component is also adulteration. Example: taking the fat out of milk.",
+      "Prevention of Food Adulteration Act: **1954**. Provision of life imprisonment: **1976**.",
+      "Food Safety and Standards Act: **2006** (FSSAI).",
+      "Using **calcium carbide** to ripen fruit is harmful."
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Cell and organelles",
+   "goal": "Which organelle does what",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 235\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"12\" y=\"14\" width=\"190\" height=\"170\" fill=\"#d5f5e3\" stroke=\"#1e7d32\" stroke-width=\"2\"/><rect x=\"19\" y=\"21\" width=\"176\" height=\"156\" fill=\"#eafaf1\" stroke=\"#e67e22\" stroke-width=\"2\"/><rect x=\"72\" y=\"58\" width=\"78\" height=\"84\" fill=\"#aed6f1\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"111\" y=\"104\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">Large vacuole</text><circle cx=\"46\" cy=\"144\" r=\"18\" fill=\"#d7bde2\" stroke=\"#8e44ad\" stroke-width=\"2\"/><text x=\"46\" y=\"148\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">Nucleus</text><ellipse cx=\"44\" cy=\"44\" rx=\"14\" ry=\"7\" fill=\"#27ae60\" stroke=\"#145a32\"/><ellipse cx=\"170\" cy=\"48\" rx=\"14\" ry=\"7\" fill=\"#27ae60\" stroke=\"#145a32\"/><ellipse cx=\"172\" cy=\"120\" rx=\"14\" ry=\"7\" fill=\"#27ae60\" stroke=\"#145a32\"/><ellipse cx=\"120\" cy=\"160\" rx=\"14\" ry=\"7\" fill=\"#27ae60\" stroke=\"#145a32\"/>\n<text x=\"107\" y=\"204\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Plant cell</text><text x=\"107\" y=\"224\" text-anchor=\"middle\" fill=\"#1e7d32\" font-size=\"12\">Cell wall + chloroplasts</text>\n<ellipse cx=\"322\" cy=\"98\" rx=\"92\" ry=\"76\" fill=\"#fdebd0\" stroke=\"#e67e22\" stroke-width=\"3\"/><circle cx=\"322\" cy=\"98\" r=\"26\" fill=\"#d7bde2\" stroke=\"#8e44ad\" stroke-width=\"2\"/><text x=\"322\" y=\"102\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Nucleus</text><circle cx=\"268\" cy=\"70\" r=\"7\" fill=\"#aed6f1\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"372\" cy=\"64\" r=\"7\" fill=\"#aed6f1\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"380\" cy=\"118\" r=\"7\" fill=\"#aed6f1\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><ellipse cx=\"270\" cy=\"124\" rx=\"15\" ry=\"7\" fill=\"#f5b7b1\" stroke=\"#c0392b\"/><ellipse cx=\"330\" cy=\"150\" rx=\"15\" ry=\"7\" fill=\"#f5b7b1\" stroke=\"#c0392b\"/><ellipse cx=\"320\" cy=\"44\" rx=\"15\" ry=\"7\" fill=\"#f5b7b1\" stroke=\"#c0392b\"/>\n<text x=\"322\" y=\"204\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Animal cell</text><text x=\"322\" y=\"224\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">Small vacuoles, no cell wall</text></svg>",
+       "say": "A plant cell has a cell wall outside. It has chloroplasts and one large vacuole. An animal cell has no cell wall, and its vacuoles are small."
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Cell organelles",
+     "head": [
+      "Organelle",
+      "Work"
+     ],
+     "rows": [
+      [
+       "Nucleus",
+       "Controls all functions of the cell"
+      ],
+      [
+       "Endoplasmic reticulum",
+       "Changes proteins and sends them to the Golgi bodies"
+      ],
+      [
+       "Golgi bodies",
+       "Distribution of proteins"
+      ],
+      [
+       "Mitochondria",
+       "Produce energy: powerhouse of the cell"
+      ],
+      [
+       "Chloroplasts",
+       "Photosynthesis (only in plants)"
+      ],
+      [
+       "Vacuoles",
+       "Throw out waste substances"
+      ],
+      [
+       "Cell wall",
+       "Shape and protection (only in plants, not in animals)"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "**Robert Hooke, 1665:** saw compartments in a thin section of cork and named them cells.",
+      "**Schleiden and Schwann, 1838:** all living organisms are made up of cells.",
+      "**Virchow:** cells are formed only from pre-existing cells.",
+      "Organization: **cell → tissue → organ → organ system**.",
+      "**1 mm = 1000 micrometres. 1 micrometre = 1000 nanometres.**",
+      "**1673:** Anton van Leeuwenhoek was the first to see live cells under a microscope.",
+      "An electron microscope magnifies an image up to **2 billion times** (2 × 10⁹).",
+      "**Eukaryotic cell:** the nucleus has a membrane. Plant and animal cells.",
+      "**Prokaryotic cell:** has no membrane-bound organelles. Example: bacteria."
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Micro-organisms",
+   "goal": "Friends and enemies",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Micro-organisms",
+     "items": [
+      "Groups: **algae, fungi, protozoa, bacteria, viruses**.",
+      "Size: less than **100 micrometres**. Typhoid bacteria: 1 to 3 micrometres. Polio virus: 28 nanometres.",
+      "They grow in moist, humid, warm places. About **25 to 37 °C**.",
+      "In adverse conditions some micro-organisms form a **thick covering** around themselves.",
+      "**Uses in food:** yoghurt, bread, idli, alcohol.",
+      "**Other uses:** antibiotics, vaccines, biogas, tanning of skin, manure, clearing an oil slick.",
+      "Heat and CO₂ are produced in fermentation. So the **dough rises**.",
+      "**Antibiotics** (example: penicillin) destroy pathogens. Take them only as the doctor says and complete the course.",
+      "Some microbes release toxic materials into food. This causes **food poisoning**."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "How diseases spread",
+     "head": [
+      "Through",
+      "Diseases"
+     ],
+     "rows": [
+      [
+       "Contaminated food and water",
+       "Amoebiasis, typhoid, cholera, hepatitis, gastro"
+      ],
+      [
+       "Air (cough, sneeze)",
+       "Common cold, diphtheria, pneumonia, tuberculosis"
+      ],
+      [
+       "Female mosquito",
+       "Malaria, dengue, elephantiasis, yellow fever, chikungunya, Zika fever"
+      ]
+     ]
+    }
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Human muscles",
+   "goal": "Three types, and how they work in pairs",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 180\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"60\" y1=\"40\" x2=\"60\" y2=\"130\" stroke=\"#bfb8a5\" stroke-width=\"14\"/><line x1=\"60\" y1=\"130\" x2=\"150\" y2=\"130\" stroke=\"#bfb8a5\" stroke-width=\"12\"/><path d=\"M66 44 Q96 84 78 122\" fill=\"none\" stroke=\"#e57373\" stroke-width=\"10\"/><path d=\"M50 44 Q34 86 52 124\" fill=\"none\" stroke=\"#e57373\" stroke-width=\"10\"/><text x=\"104\" y=\"78\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Biceps</text><text x=\"8\" y=\"28\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Triceps</text><text x=\"105\" y=\"160\" text-anchor=\"middle\" fill=\"#555\" font-size=\"12\">Upper arm</text>\n<rect x=\"222\" y=\"24\" width=\"196\" height=\"56\" fill=\"#fadbd8\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"320\" y=\"46\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Arm bent</text><text x=\"320\" y=\"68\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Biceps contracts</text><rect x=\"222\" y=\"96\" width=\"196\" height=\"56\" fill=\"#d6eaf8\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"320\" y=\"118\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Arm straight</text><text x=\"320\" y=\"140\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Triceps contracts</text></svg>",
+       "say": "Muscles work in groups. When the arm bends, the biceps contracts and the triceps relaxes. When the arm is made straight, the opposite happens."
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Types of muscles",
+     "head": [
+      "Type",
+      "Where",
+      "Movement"
+     ],
+     "rows": [
+      [
+       "Skeletal muscles",
+       "Arms, legs (attached to bones)",
+       "Voluntary"
+      ],
+      [
+       "Cardiac muscles",
+       "Heart",
+       "Involuntary, about 70 times per minute"
+      ],
+      [
+       "Smooth muscles",
+       "Stomach, intestine, blood vessels, uterus",
+       "Involuntary, slow"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "The body has **more than 600** muscles. They are about **40 %** of the weight. The face has about 30.",
+      "Muscles are attached to bones by **tendons**.",
+      "The largest muscle is in the **thigh**. The smallest is attached to the **stapes, a bone in the ear**.",
+      "The study of muscles is called **myology**.",
+      "Muscles need proteins, carbohydrates and exercise."
+     ]
+    }
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Digestive system",
+   "goal": "The journey of a morsel",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 320\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"8\" y=\"8\" width=\"148\" height=\"32\" fill=\"#f5b7b1\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"82\" y=\"29\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Mouth</text><text x=\"168\" y=\"21\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">Saliva: ptyalin</text><text x=\"168\" y=\"38\" fill=\"#222\" font-size=\"12\">Starch → maltose</text><line x1=\"82\" y1=\"40\" x2=\"82.0\" y2=\"51.0\" stroke=\"#222\" stroke-width=\"2\"/><polygon points=\"82,58 78.1,49.9 85.9,49.9\" fill=\"#222\"/><rect x=\"8\" y=\"60\" width=\"148\" height=\"32\" fill=\"#fdebd0\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"82\" y=\"81\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Pharynx, oesophagus</text><text x=\"168\" y=\"73\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">No digestive juice</text><text x=\"168\" y=\"90\" fill=\"#222\" font-size=\"12\">Pushes food forward</text><line x1=\"82\" y1=\"92\" x2=\"82.0\" y2=\"103.0\" stroke=\"#222\" stroke-width=\"2\"/><polygon points=\"82,110 78.1,101.9 85.9,101.9\" fill=\"#222\"/><rect x=\"8\" y=\"112\" width=\"148\" height=\"32\" fill=\"#f9e79f\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"82\" y=\"133\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Stomach</text><text x=\"168\" y=\"125\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">HCl, pepsin, mucus</text><text x=\"168\" y=\"142\" fill=\"#222\" font-size=\"12\">Breaks down proteins</text><line x1=\"82\" y1=\"144\" x2=\"82.0\" y2=\"155.0\" stroke=\"#222\" stroke-width=\"2\"/><polygon points=\"82,162 78.1,153.9 85.9,153.9\" fill=\"#222\"/><rect x=\"8\" y=\"164\" width=\"148\" height=\"32\" fill=\"#abebc6\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"82\" y=\"185\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Small intestine (6 m)</text><text x=\"168\" y=\"177\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">Bile, pancreatic, intestinal juice</text><text x=\"168\" y=\"194\" fill=\"#222\" font-size=\"12\">Digestion ends; absorption</text><line x1=\"82\" y1=\"196\" x2=\"82.0\" y2=\"207.0\" stroke=\"#222\" stroke-width=\"2\"/><polygon points=\"82,214 78.1,205.9 85.9,205.9\" fill=\"#222\"/><rect x=\"8\" y=\"216\" width=\"148\" height=\"32\" fill=\"#aed6f1\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"82\" y=\"237\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Large intestine (1.5 m)</text><text x=\"168\" y=\"229\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">No digestive juice</text><text x=\"168\" y=\"246\" fill=\"#222\" font-size=\"12\">Absorbs only water</text><line x1=\"82\" y1=\"248\" x2=\"82.0\" y2=\"259.0\" stroke=\"#222\" stroke-width=\"2\"/><polygon points=\"82,266 78.1,257.9 85.9,257.9\" fill=\"#222\"/><rect x=\"8\" y=\"268\" width=\"148\" height=\"32\" fill=\"#d5d8dc\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"82\" y=\"289\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Anus</text><text x=\"168\" y=\"289\" fill=\"#222\" font-size=\"12\">Undigested food out</text></svg>",
+       "say": "Food goes through the mouth, oesophagus, stomach, small intestine and large intestine. Different work is done at each place."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Digestive system",
+     "items": [
+      "Total length of the alimentary canal: about **9 metres**.",
+      "Teeth: **incisors, canines, premolars, molars**. They have a hard covering called **enamel**.",
+      "**Liver:** the largest gland. It stores glucose and secretes bile. Bile is stored in the gall bladder.",
+      "**Bile has no enzyme.** It makes food alkaline and breaks fat into small particles (emulsification).",
+      "**Intestinal juice:** completes the digestion of proteins, carbohydrates and fats.",
+      "The **appendix** is a small part attached to the start of the large intestine.",
+      "Enzymes are most active at normal body temperature.",
+      "Tobacco and smoking can cause cancer of the mouth, throat and intestine."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "What changes into what",
+     "head": [
+      "Food component",
+      "Final product",
+      "Enzymes"
+     ],
+     "rows": [
+      [
+       "Carbohydrates (starch)",
+       "Sugar (glucose)",
+       "Ptyalin, amylase"
+      ],
+      [
+       "Proteins",
+       "Amino acids",
+       "Pepsin, trypsin"
+      ],
+      [
+       "Fats",
+       "Fatty acids and glycerol",
+       "Lipase"
+      ]
+     ]
+    }
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "More points asked in papers",
+   "goal": "Two facts from outside the lesson",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "More points asked in papers",
+     "items": [
+      "**Sadaphuli** (periwinkle) is a medicinal plant used in the treatment of cancer.",
+      "**Cyanocobalamin** is **vitamin B-12**.",
+      "These two facts are not in the lessons above, but NMMS papers have asked them."
+     ]
+    }
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "Formulae",
+   "goal": "all formulae in one table",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulae",
+     "head": [
+      "What",
+      "Formula",
+      "Signs / unit"
+     ],
+     "rows": [
+      [
+       "Conversion of length",
+       "1 mm = 1000 micrometres",
+       "1 micrometre = 1000 nanometres"
+      ],
+      [
+       "Magnification",
+       "Length of image ÷ actual length",
+       "Both in the same unit"
+      ],
+      [
+       "Weight of muscles",
+       "Body weight × 40/100",
+       "A healthy adult"
+      ]
+     ]
+    }
+   ],
+   "n": 20
+  },
+  {
+   "t": "step",
+   "title": "Nutrient (plants) → Function / effect of deficiency",
+   "goal": "10 rows, from the book",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Nutrient (plants) → Function / effect of deficiency",
+     "head": [
+      "Nutrient (plants)",
+      "Function / effect of deficiency",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Nitrogen",
+       "Important component of proteins, chlorophyll and cytoplasm",
+       "Proteins contain N along with C, H and O"
+      ],
+      [
+       "Nitrogen",
+       "Deficiency: stunted growth and yellowing of leaves",
+       "Proteins contain N along with C, H and O"
+      ],
+      [
+       "Phosphorus",
+       "Conversion of light energy into chemical energy",
+       "It takes part in energy conversion"
+      ],
+      [
+       "Phosphorus",
+       "Deficiency: early leaf-fall, late flowering, slow growth of roots",
+       "It takes part in energy conversion"
+      ],
+      [
+       "Potassium",
+       "Necessary for metabolic activities",
+       "Metabolism"
+      ],
+      [
+       "Potassium",
+       "Deficiency: weak stem, wilting of leaves, no carbohydrates produced",
+       "Metabolism"
+      ],
+      [
+       "Magnesium",
+       "Production of chlorophyll",
+       "Mg is at the centre of chlorophyll"
+      ],
+      [
+       "Magnesium",
+       "Deficiency: slow growth",
+       "Mg is at the centre of chlorophyll"
+      ],
+      [
+       "Manganese",
+       "Production of the main plant hormones",
+       "Needed for hormones"
+      ],
+      [
+       "Manganese",
+       "Deficiency: spotted leaves",
+       "Needed for hormones"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "Nutrient → sign of deficiency. Nitrogen = stunted growth, yellow leaves. Phosphorus = early leaf-fall, late flowers. Potassium = weak stem, wilting leaves. Magnesium and iron = no chlorophyll, yellow leaves."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Nutrient → sign of deficiency. Nitrogen = stunted growth, yellow leaves. Phosphorus = early leaf-fall, late"
+   ],
+   "n": 21
+  },
+  {
+   "t": "step",
+   "title": "Plant → Type of nutrition",
+   "goal": "8 rows, from the book",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Plant → Type of nutrition",
+     "head": [
+      "Plant",
+      "Type of nutrition",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Cuscuta (dodder)",
+       "Parasitic plant",
+       "It has no chlorophyll; its sucking roots take food and water from the host — completely parasitic"
+      ],
+      [
+       "Loranthus",
+       "Parasitic plant",
+       "It makes its own food; it takes water and minerals from the host — partially parasitic"
+      ],
+      [
+       "Drosera burmanii",
+       "Insectivorous plant",
+       "It grows in soil poor in nitrogen; its sticky hairs catch insects"
+      ],
+      [
+       "Pitcher plant",
+       "Insectivorous plant",
+       "It carries out photosynthesis, but eats insects for nitrogen"
+      ],
+      [
+       "Venus flytrap",
+       "Insectivorous plant",
+       "It catches insects in the trap of its leaves"
+      ],
+      [
+       "Mushroom",
+       "Saprophytic plant",
+       "It secretes digestive juices on dead, decaying matter and absorbs the food"
+      ],
+      [
+       "Fungus on bread",
+       "Saprophytic plant",
+       "It has no chlorophyll; it gets food from starchy foodstuff"
+      ],
+      [
+       "Lichen",
+       "Symbiotic plant",
+       "The alga gives food; the fungus gives shelter, water and minerals"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "Plant nutrition in five words. Autotrophic: photosynthesis. Parasitic: Cuscuta (completely), Loranthus (partially). Insectivorous: Drosera, pitcher plant. Saprophytic: mushroom, fungi. Symbiotic: lichen."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Plant nutrition in five words. Autotrophic: photosynthesis. Parasitic: Cuscuta (completely), Loranthus (partially). Insectivorous: Drosera, pitcher plant."
+   ],
+   "n": 22
+  },
+  {
+   "t": "step",
+   "title": "Digestive juice / component → Function",
+   "goal": "8 rows, from the book",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Digestive juice / component → Function",
+     "head": [
+      "Digestive juice / component",
+      "Function",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Ptyalin in saliva",
+       "Conversion of starch into the sugar maltose",
+       "Digestion begins in the mouth itself"
+      ],
+      [
+       "Hydrochloric acid in gastric juice",
+       "To make the food acidic",
+       "In the stomach"
+      ],
+      [
+       "Pepsin",
+       "Breakdown of proteins in the stomach",
+       "A component of gastric juice"
+      ],
+      [
+       "Mucus",
+       "To protect the inner lining of the stomach from the acid",
+       "A component of gastric juice"
+      ],
+      [
+       "Bile",
+       "To make the food alkaline and to convert large fat particles into small ones",
+       "It is made in the liver and stored in the gall bladder"
+      ],
+      [
+       "Trypsin in pancreatic juice",
+       "Conversion of proteins into amino acids",
+       "It comes from the pancreas"
+      ],
+      [
+       "Lipase in pancreatic juice",
+       "Conversion of fats into fatty acids and glycerol",
+       "It comes from the pancreas"
+      ],
+      [
+       "Amylase in pancreatic juice",
+       "Conversion of carbohydrates into sugars",
+       "It comes from the pancreas"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "Remember the path of food. Mouth: saliva turns starch into maltose. Stomach: HCl and pepsin; proteins break down, food is acidic. Small intestine: bile makes food alkaline and fat particles small; pancreatic juice; absorption. Large intestine: only water is absorbed."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Remember the path of food. Mouth: saliva turns starch into maltose. Stomach: HCl and pepsin; proteins"
+   ],
+   "n": 23
+  },
+  {
+   "t": "step",
+   "title": "Living organism / organ → Adaptation and its use",
+   "goal": "8 rows, from the book",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Living organism / organ → Adaptation and its use",
+     "head": [
+      "Living organism / organ",
+      "Adaptation and its use",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Cactus",
+       "Leaves modified into thorns; fleshy green stem — little water evaporates",
+       "Adaptation to the desert"
+      ],
+      [
+       "Lotus",
+       "Hollow, flexible stalk and waxy leaves — it floats on water and does not rot",
+       "Adaptation to water"
+      ],
+      [
+       "Deodar and pine",
+       "Conical shape and sloping branches — snow does not accumulate",
+       "Adaptation to snowy regions"
+      ],
+      [
+       "Duck",
+       "Oily feathers and webbed toes — it does not get wet and uses its legs like oars",
+       "Water bird"
+      ],
+      [
+       "Frog",
+       "Breathes through the skin in water and with lungs on land",
+       "Amphibian"
+      ],
+      [
+       "Tiger",
+       "Padded paws — the prey does not hear it coming",
+       "Carnivore"
+      ],
+      [
+       "Camel",
+       "Long legs, flat cushioned soles, long and thick eyelashes",
+       "Desert animal"
+      ],
+      [
+       "Bat",
+       "A thin fold of skin joined to the fingers of its forelegs — it can fly",
+       "A flying mammal"
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Cactus: Leaves modified into thorns; fleshy green stem — little water evaporates."
+   ],
+   "n": 24
+  },
+  {
+   "t": "step",
+   "title": "Correct and wrong statements",
+   "goal": "One changed word makes a statement wrong",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Statements",
+     "head": [
+      "Correct ✓",
+      "Wrong ✗ (the trap)"
+     ],
+     "rows": [
+      [
+       "Survival of the fittest is Darwin's principle.",
+       "Survival of the fittest is Carl Linnaeus's principle."
+      ],
+      [
+       "In binomial nomenclature the first term shows the genus and the second shows the species.",
+       "In binomial nomenclature the first term shows the species and the second shows the genus."
+      ],
+      [
+       "The eyes of carnivorous animals are at the front of the head.",
+       "The eyes of carnivorous animals are on the sides of the head."
+      ],
+      [
+       "Rhizobium fixes nitrogen in the root nodules of leguminous plants.",
+       "Rhizobium fixes nitrogen in the openings on leaves."
+      ],
+      [
+       "During lightning, nitrogen and oxygen of the air react with each other.",
+       "During lightning, the nitrogen of the air is destroyed."
+      ],
+      [
+       "The small intestine is about 6 metres long, and most digestion and absorption takes place there.",
+       "The small intestine is about 1.5 metres long."
+      ],
+      [
+       "The liver is the largest gland in the body.",
+       "The pancreas is the largest gland in the body."
+      ],
+      [
+       "The enamel on teeth is made of a calcium salt.",
+       "The enamel on teeth is made of an iron salt."
+      ],
+      [
+       "Enzymes are a type of proteins and act as catalysts.",
+       "Enzymes are a type of carbohydrates."
+      ],
+      [
+       "Lice, ticks and bed-bugs are ectoparasites.",
+       "Lice and ticks are endoparasites."
+      ],
+      [
+       "Hyenas, vultures and crows are scavengers.",
+       "Hyenas and vultures are producers."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "In every statement look closely at who, what and when."
+   ],
+   "n": 25
+  },
+  {
+   "t": "step",
+   "title": "Correct order",
+   "goal": "What comes first, what comes next",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Order",
+     "items": [
+      "**Steps of nutrition in animals:** Ingestion → Digestion → Absorption → Assimilation → Egestion",
+      "**Alimentary canal:** Mouth → Pharynx → Oesophagus → Stomach → Small intestine → Large intestine → Anus"
+     ]
+    }
+   ],
+   "say": [
+    "Steps of nutrition in animals: Ingestion, Digestion, Absorption, Assimilation, Egestion."
+   ],
+   "n": 26
+  },
+  {
+   "t": "step",
+   "title": "Assertion and reason",
+   "goal": "Is the reason right, and is it the real reason?",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Examples",
+     "head": [
+      "Assertion (A)",
+      "Reason (R)",
+      "Verdict"
+     ],
+     "rows": [
+      [
+       "Insectivorous plants catch insects.",
+       "They grow in soil that is poor in nitrogen.",
+       "Both correct, R explains A. They fulfil their need for nitrogen from insects"
+      ],
+      [
+       "Cuscuta is a completely parasitic plant.",
+       "Cuscuta does not have chlorophyll.",
+       "Both correct, R explains A. It cannot make its own food"
+      ],
+      [
+       "Food becomes acidic in the stomach.",
+       "Gastric juice contains hydrochloric acid.",
+       "Both correct, R explains A. Because of HCl"
+      ],
+      [
+       "Bile makes the food in the small intestine acidic.",
+       "Bile contains salts.",
+       "A wrong, R correct. Bile makes the food alkaline; the reason statement is correct"
+      ],
+      [
+       "A duck does not get wet even in water.",
+       "The feathers of a duck are oily.",
+       "Both correct, R explains A. Water flows off them"
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "First see whether the assertion is right, then the reason, and last whether that reason explains it."
+   ],
+   "n": 27
+  },
+  {
+   "t": "step",
+   "title": "Types of questions and how to solve them",
+   "goal": "Know the type, then use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Type",
+      "How to know it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Identify the nutrient",
+       "A sign of deficiency is given",
+       "Late flowers = phosphorus; yellow leaves + stunted growth = nitrogen"
+      ],
+      [
+       "Type of nutrition",
+       "Name of a plant",
+       "Cuscuta parasitic, Drosera insectivorous, mushroom saprophytic"
+      ],
+      [
+       "Digestive juice",
+       "The function is given",
+       "Alkaline = bile; acidic = HCl"
+      ],
+      [
+       "Organelle",
+       "The function is given",
+       "Energy = mitochondria; control = nucleus"
+      ],
+      [
+       "Adaptation",
+       "A change in an organ",
+       "Name the region, then the benefit"
+      ],
+      [
+       "Incorrect statement",
+       "Four statements",
+       "Check the pair in each one"
+      ]
+     ]
+    }
+   ],
+   "n": 28
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "Follow every step",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "A plant flowers late and its leaves fall early. Which nutrient is lacking?",
+       "Both are signs of one nutrient → **phosphorus**."
+      ],
+      [
+       "\"Potassium is an important component of proteins and chlorophyll.\" Right or wrong?",
+       "That component is nitrogen. Potassium is for metabolic activities → **wrong**."
+      ],
+      [
+       "What is the difference between Cuscuta and Loranthus?",
+       "Cuscuta has no chlorophyll, so it is **completely parasitic**. Loranthus is green, so it is **partially parasitic**."
+      ],
+      [
+       "The pitcher plant carries out photosynthesis. Then why does it eat insects?",
+       "The soil has little nitrogen → **to get nitrogen**."
+      ],
+      [
+       "A groundnut divides into two equal parts. What are its root and venation?",
+       "It is a dicot → **tap root** and **reticulate venation**."
+      ],
+      [
+       "If the gall bladder does not work, the digestion of which component becomes difficult?",
+       "Bile breaks fat into small particles → **fats**."
+      ],
+      [
+       "A healthy adult weighs 60 kg. What is the approximate weight of the muscles?",
+       "60 × 40/100 → **24 kg**."
+      ],
+      [
+       "Polio virus: 28 nanometres. Typhoid bacterium: 2 micrometres. Which is bigger?",
+       "2 micrometres = 2000 nanometres → **the typhoid bacterium**."
+      ],
+      [
+       "How many nanometres are there in 1 mm?",
+       "1000 × 1000 → **10,00,000 nanometres**."
+      ],
+      [
+       "Put in order: absorption, ingestion, egestion, digestion, assimilation",
+       "**Ingestion → digestion → absorption → assimilation → egestion**."
+      ],
+      [
+       "Why does dough rise when bread is made?",
+       "Yeast causes fermentation → **CO₂** forms and the dough rises."
+      ],
+      [
+       "How will you check whether rava has iron filings in it?",
+       "Iron sticks to a magnet → **pass a magnet through it**."
+      ]
+     ]
+    }
+   ],
+   "n": 29
+  },
+  {
+   "t": "step",
+   "title": "Try it yourself",
+   "goal": "Cover the answer and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "16 questions, answer in brackets",
+     "items": [
+      "How does a frog breathe in water? [through the skin]",
+      "What does the first term of a scientific name show? [genus]",
+      "Who gave binomial nomenclature? [Carl Linnaeus]",
+      "Microscopic openings on a leaf? [stomata]",
+      "Which vessels carry food? [phloem]",
+      "What does the ovary become? [fruit]",
+      "Which two organisms live in a lichen? [alga and fungus]",
+      "Enzyme in saliva? [ptyalin]",
+      "What is mainly broken down in the stomach? [proteins]",
+      "Largest gland? [liver]",
+      "Powerhouse of the cell? [mitochondria]",
+      "Two parts found in plant cells but not in animal cells? [cell wall, chloroplasts]",
+      "How is milk pasteurised? [80 °C for 15 minutes, then quick cooling]",
+      "Are cardiac muscles voluntary or involuntary? [involuntary]",
+      "Who spreads malaria? [the female mosquito]",
+      "Name of vitamin B-12? [cyanocobalamin]"
+     ]
+    }
+   ],
+   "n": 30
+  },
+  {
+   "t": "step",
+   "title": "Revision: the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is ready",
+     "items": [
+      "Monocot: fibrous roots, parallel veins. Dicot: tap root, reticulate veins.",
+      "Kingdom, Phylum, Class, Order, Family, Genus, Species.",
+      "Rhizobium in nodules, Azotobacter in soil.",
+      "Late flowers = phosphorus. Weak stem = potassium.",
+      "Ectoparasites: louse, tick. Endoparasite: tapeworm.",
+      "Nucleus control, mitochondria energy, Golgi distribution.",
+      "Ptyalin starch, pepsin proteins, lipase fats.",
+      "Small intestine 6 m, large 1.5 m.",
+      "600 muscles, 40 % of weight, heart 70 per minute."
+     ]
+    }
+   ],
+   "n": 31
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Eyes in front or on the sides",
+       "Front = hunter. Sides = hunted."
+      ],
+      [
+       "Name of the enzyme",
+       "Lipase = lipid (fat). Amylase = starch. Trypsin and pepsin = proteins."
+      ],
+      [
+       "Acidic or alkaline",
+       "Stomach acidic, bile alkaline."
+      ],
+      [
+       "Xylem or phloem",
+       "Xylem = water up. Phloem = food everywhere. Ph sounds like F: phloem, food."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 32
+  },
+  {
+   "t": "trap",
+   "title": "Common mistakes",
+   "items": [
+    "The green fleshy part of a cactus is the stem, not a leaf.",
+    "Bile has no enzyme. It only makes fat particles small.",
+    "Water is absorbed mainly in the large intestine, nutrients in the small intestine.",
+    "The androecium is the male part, the gynoecium is the female part.",
+    "The first term is the Genus, the second is the species. Do not write it the other way round.",
+    "The main component of proteins and chlorophyll is nitrogen — not potassium. Potassium is for metabolic activities.",
+    "Loranthus is green and makes its own food. It takes only water and minerals from the host — so it is \"partially\" parasitic.",
+    "Bile is not an enzyme; it makes food alkaline and makes fat particles small. It is made in the liver and only stored in the gall bladder.",
+    "Adaptation does not happen suddenly — it is a gradual, continuous process over thousands of years."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,800 @@
+{
+ "id": "n8i_cube",
+ "lesson": "घन, फासा व रंगवलेला घन",
+ "full": 1,
+ "title": "Cube, dice and painted cube",
+ "sub": "Cutting a painted cube, three colours, cuboid, opposite sides of a die, net, pile of cubes",
+ "read_min": 50,
+ "paper_q": "About 6 questions",
+ "src": "Balbharati Std 7-8 (own words); past NMMS papers 2020-2026",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Cutting a painted cube",
+     "form": "Solve the example",
+     "keys": [
+      "r7cubePaint"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Cube with 3 colours on opposite faces, cut",
+     "form": "Solve the example",
+     "keys": [
+      "r7cubePaint2"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Cube",
+     "form": "Solve the example",
+     "keys": [
+      "cubePair"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Cube painted in three colours (opposite faces alike)",
+     "form": "Solve the example",
+     "keys": [
+      "n8q_cube3"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "How the paper asks it",
+   "goal": "13 past questions, 2020-21, 2022-23, 2023-24, 2024-25, 2025-26",
+   "min": 2,
+   "blocks": [],
+   "say": [
+    "Past NMMS papers have asked 13 questions on this lesson. All of them are given at the end with solutions."
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Cube, dice and painted cube",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Parts of a cube"
+      },
+      {
+       "h": "Cutting a painted cube: four kinds"
+      },
+      {
+       "h": "Opposite faces of one colour"
+      },
+      {
+       "h": "Adjacent faces of one colour"
+      },
+      {
+       "h": "Unequal cuts and cuboid"
+      },
+      {
+       "h": "Dice: the opposite side"
+      },
+      {
+       "h": "Folding a net into a cube"
+      },
+      {
+       "h": "Counting a pile of cubes"
+      }
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Definitions",
+     "items": [
+      "**Cube:** a solid with all sides equal. It has 6 faces, 12 edges and 8 corners (vertices).",
+      "**Edge:** the line where two faces meet.",
+      "**Adjacent faces:** faces with a common edge. Each face has 4 adjacent faces.",
+      "**Opposite faces:** faces that never meet. There are 3 such pairs.",
+      "**Net:** the flat figure you get when a cube is opened out.",
+      "**n:** the number of small cubes along one edge of the big cube."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Cutting a painted cube",
+   "goal": "First n, then n − 2",
+   "min": 7,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 432 200\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"30\" y=\"66\" width=\"30\" height=\"30\" fill=\"#f1948a\" stroke=\"#222\"/><polygon points=\"84,12 114,12 100.5,25.5 70.5,25.5\" fill=\"#f1948a\" stroke=\"#222\"/><polygon points=\"150,66 163.5,52.5 163.5,82.5 150,96\" fill=\"#f1948a\" stroke=\"#222\"/><rect x=\"30\" y=\"96\" width=\"30\" height=\"30\" fill=\"#f9e79f\" stroke=\"#222\"/><polygon points=\"70.5,25.5 100.5,25.5 87,39 57,39\" fill=\"#f9e79f\" stroke=\"#222\"/><polygon points=\"150,96 163.5,82.5 163.5,112.5 150,126\" fill=\"#f9e79f\" stroke=\"#222\"/><rect x=\"30\" y=\"126\" width=\"30\" height=\"30\" fill=\"#f9e79f\" stroke=\"#222\"/><polygon points=\"57,39 87,39 73.5,52.5 43.5,52.5\" fill=\"#f9e79f\" stroke=\"#222\"/><polygon points=\"150,126 163.5,112.5 163.5,142.5 150,156\" fill=\"#f9e79f\" stroke=\"#222\"/><rect x=\"30\" y=\"156\" width=\"30\" height=\"30\" fill=\"#f1948a\" stroke=\"#222\"/><polygon points=\"43.5,52.5 73.5,52.5 60,66 30,66\" fill=\"#f1948a\" stroke=\"#222\"/><polygon points=\"150,156 163.5,142.5 163.5,172.5 150,186\" fill=\"#f1948a\" stroke=\"#222\"/><rect x=\"60\" y=\"66\" width=\"30\" height=\"30\" fill=\"#f9e79f\" stroke=\"#222\"/><polygon points=\"114,12 144,12 130.5,25.5 100.5,25.5\" fill=\"#f9e79f\" stroke=\"#222\"/><polygon points=\"163.5,52.5 177,39 177,69 163.5,82.5\" fill=\"#f9e79f\" stroke=\"#222\"/><rect x=\"60\" y=\"96\" width=\"30\" height=\"30\" fill=\"#aed6f1\" stroke=\"#222\"/><polygon points=\"100.5,25.5 130.5,25.5 117,39 87,39\" fill=\"#aed6f1\" stroke=\"#222\"/><polygon points=\"163.5,82.5 177,69 177,99 163.5,112.5\" fill=\"#aed6f1\" stroke=\"#222\"/><rect x=\"60\" y=\"126\" width=\"30\" height=\"30\" fill=\"#aed6f1\" stroke=\"#222\"/><polygon points=\"87,39 117,39 103.5,52.5 73.5,52.5\" fill=\"#aed6f1\" stroke=\"#222\"/><polygon points=\"163.5,112.5 177,99 177,129 163.5,142.5\" fill=\"#aed6f1\" stroke=\"#222\"/><rect x=\"60\" y=\"156\" width=\"30\" height=\"30\" fill=\"#f9e79f\" stroke=\"#222\"/><polygon points=\"73.5,52.5 103.5,52.5 90,66 60,66\" fill=\"#f9e79f\" stroke=\"#222\"/><polygon points=\"163.5,142.5 177,129 177,159 163.5,172.5\" fill=\"#f9e79f\" stroke=\"#222\"/><rect x=\"90\" y=\"66\" width=\"30\" height=\"30\" fill=\"#f9e79f\" stroke=\"#222\"/><polygon points=\"144,12 174,12 160.5,25.5 130.5,25.5\" fill=\"#f9e79f\" stroke=\"#222\"/><polygon points=\"177,39 190.5,25.5 190.5,55.5 177,69\" fill=\"#f9e79f\" stroke=\"#222\"/><rect x=\"90\" y=\"96\" width=\"30\" height=\"30\" fill=\"#aed6f1\" stroke=\"#222\"/><polygon points=\"130.5,25.5 160.5,25.5 147,39 117,39\" fill=\"#aed6f1\" stroke=\"#222\"/><polygon points=\"177,69 190.5,55.5 190.5,85.5 177,99\" fill=\"#aed6f1\" stroke=\"#222\"/><rect x=\"90\" y=\"126\" width=\"30\" height=\"30\" fill=\"#aed6f1\" stroke=\"#222\"/><polygon points=\"117,39 147,39 133.5,52.5 103.5,52.5\" fill=\"#aed6f1\" stroke=\"#222\"/><polygon points=\"177,99 190.5,85.5 190.5,115.5 177,129\" fill=\"#aed6f1\" stroke=\"#222\"/><rect x=\"90\" y=\"156\" width=\"30\" height=\"30\" fill=\"#f9e79f\" stroke=\"#222\"/><polygon points=\"103.5,52.5 133.5,52.5 120,66 90,66\" fill=\"#f9e79f\" stroke=\"#222\"/><polygon points=\"177,129 190.5,115.5 190.5,145.5 177,159\" fill=\"#f9e79f\" stroke=\"#222\"/><rect x=\"120\" y=\"66\" width=\"30\" height=\"30\" fill=\"#f1948a\" stroke=\"#222\"/><polygon points=\"174,12 204,12 190.5,25.5 160.5,25.5\" fill=\"#f1948a\" stroke=\"#222\"/><polygon points=\"190.5,25.5 204,12 204,42 190.5,55.5\" fill=\"#f1948a\" stroke=\"#222\"/><rect x=\"120\" y=\"96\" width=\"30\" height=\"30\" fill=\"#f9e79f\" stroke=\"#222\"/><polygon points=\"160.5,25.5 190.5,25.5 177,39 147,39\" fill=\"#f9e79f\" stroke=\"#222\"/><polygon points=\"190.5,55.5 204,42 204,72 190.5,85.5\" fill=\"#f9e79f\" stroke=\"#222\"/><rect x=\"120\" y=\"126\" width=\"30\" height=\"30\" fill=\"#f9e79f\" stroke=\"#222\"/><polygon points=\"147,39 177,39 163.5,52.5 133.5,52.5\" fill=\"#f9e79f\" stroke=\"#222\"/><polygon points=\"190.5,85.5 204,72 204,102 190.5,115.5\" fill=\"#f9e79f\" stroke=\"#222\"/><rect x=\"120\" y=\"156\" width=\"30\" height=\"30\" fill=\"#f1948a\" stroke=\"#222\"/><polygon points=\"133.5,52.5 163.5,52.5 150,66 120,66\" fill=\"#f1948a\" stroke=\"#222\"/><polygon points=\"190.5,115.5 204,102 204,132 190.5,145.5\" fill=\"#f1948a\" stroke=\"#222\"/><rect x=\"222\" y=\"40\" width=\"20\" height=\"20\" fill=\"#f1948a\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"250\" y=\"55\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Corner: 3 faces → 8</text><rect x=\"222\" y=\"74\" width=\"20\" height=\"20\" fill=\"#f9e79f\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"250\" y=\"89\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Edge: 2 faces → 12 × 2 = 24</text><rect x=\"222\" y=\"108\" width=\"20\" height=\"20\" fill=\"#aed6f1\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"250\" y=\"123\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Middle: 1 face → 6 × 4 = 24</text><rect x=\"222\" y=\"142\" width=\"20\" height=\"20\" fill=\"#ffffff\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"250\" y=\"157\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Inside: none → 2³ = 8</text></svg>",
+       "say": "A small cube at a corner has three painted faces. One on an edge has two. One in the middle of a face has one. The inside cubes have no colour."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Cutting a painted cube",
+     "items": [
+      "A 4 × 4 × 4 cube is painted on all sides and cut into unit cubes. n = 4, n − 2 = 2.",
+      "**3 painted faces (corners):** always 8.",
+      "**2 painted faces (edges):** 12 × (n − 2) = 24.",
+      "**1 painted face (middle of a face):** 6 × (n − 2)² = 24.",
+      "**No colour (inside):** (n − 2)³ = 8.",
+      "**Check:** 8 + 24 + 24 + 8 = 64 = 4³."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Table to learn by heart",
+     "head": [
+      "n",
+      "3 faces, 2 faces",
+      "1 face",
+      "No colour"
+     ],
+     "rows": [
+      [
+       "3",
+       "8, 12",
+       "6",
+       "1"
+      ],
+      [
+       "4",
+       "8, 24",
+       "24",
+       "8"
+      ],
+      [
+       "5",
+       "8, 36",
+       "54",
+       "27"
+      ],
+      [
+       "6",
+       "8, 48",
+       "96",
+       "64"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "**If cuts are given:** k cuts in each direction → n = k + 1. 3 cuts mean n = 4.",
+      "**If the number of small cubes is given:** find the cube root. 125 → n = 5.",
+      "**At least one painted face** = total − inside. 64 − 8 = 56.",
+      "**At least two painted faces** = edges + corners = 24 + 8 = 32.",
+      "**At most 3 painted faces** = all 64, because no cube has more than 3 painted faces."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Opposite faces of one colour",
+   "goal": "Three colours, two faces each",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Opposite faces of one colour",
+     "items": [
+      "A 4 × 4 × 4 cube. Red, blue, yellow. Opposite faces have the same colour.",
+      "A small cube with **red on two faces**: **0**. The red faces are never next to each other.",
+      "**At least one blue face:** two blue layers of 16 each → 32.",
+      "**Only blue and red:** the 4 edges of these two colours. 4 × (n − 2) = 8.",
+      "**Both blue and red (the third may be there):** 4 × n = 16. This takes in the corners too.",
+      "**Only one colour, blue:** 2 × (n − 2)² = 8.",
+      "**All three colours:** the 8 corners."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Formulas for n",
+     "head": [
+      "Question",
+      "Formula",
+      "n = 5"
+     ],
+     "rows": [
+      [
+       "at least one face of one colour",
+       "2 × n²",
+       "50"
+      ],
+      [
+       "only two given colours",
+       "4 × (n − 2)",
+       "12"
+      ],
+      [
+       "both given colours",
+       "4 × n",
+       "20"
+      ],
+      [
+       "only one given colour",
+       "2 × (n − 2)²",
+       "18"
+      ],
+      [
+       "no colour",
+       "(n − 2)³",
+       "27"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Adjacent faces of one colour",
+   "goal": "Now an edge can have one colour",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Adjacent faces of one colour",
+     "items": [
+      "A 4 × 4 × 4 cube. Blue, green, yellow. Each colour is on two **adjacent** faces.",
+      "Now **3 edges** out of 12 have the same colour on both sides.",
+      "Such an edge has 4 small cubes. So cubes with one colour on two faces are 3 × 4 = **12**.",
+      "Six of them are in the middle of the edges. The other 6 are corners, which also have a third face of another colour.",
+      "**At least two painted faces, but of different colours:** 32 − 12 = **20**.",
+      "Cubes without colour are the same: (4 − 2)³ = 8."
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "First underline \"opposite\" or \"adjacent\" in the question. The answer changes completely."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Unequal cuts and cuboid",
+   "goal": "Different numbers in three directions",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Unequal cuts and cuboid",
+     "items": [
+      "A 4 cm cube. Vertical cuts at 1 cm, and one horizontal cut in the middle.",
+      "Vertical cuts in both directions → 4 × 4 from above. One horizontal cut → 2 layers. Total 32 blocks.",
+      "**3 painted faces:** the 8 corners.",
+      "**2 painted faces:** each layer has 2 on each of four sides, that is 8. Two layers → **16**.",
+      "**1 painted face:** the middle 4 of each layer → **8**. Without colour 0.",
+      "**At least two painted faces:** 16 + 8 = 24."
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "For any block a × b × c, without colour: (a − 2)(b − 2)(c − 2).",
+      "Two painted faces: 4 × [(a − 2) + (b − 2) + (c − 2)].",
+      "If one side is 2, there is nothing inside in that direction."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Dice: the opposite side",
+   "goal": "Compare two positions",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 432 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"40\" y=\"50\" width=\"62\" height=\"62\" fill=\"#fff\" stroke=\"#222\"/><polygon points=\"67.9,22.099999999999998 129.9,22.099999999999998 102,50 40,50\" fill=\"#fdebd0\" stroke=\"#222\"/><polygon points=\"102,50 129.9,22.099999999999998 129.9,84.1 102,112\" fill=\"#d6eaf8\" stroke=\"#222\"/><text x=\"71\" y=\"90\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"24\">1</text><text x=\"85\" y=\"42\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"20\">2</text><text x=\"116\" y=\"74\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"20\">3</text><rect x=\"180\" y=\"50\" width=\"62\" height=\"62\" fill=\"#fff\" stroke=\"#222\"/><polygon points=\"207.9,22.099999999999998 269.9,22.099999999999998 241.99999999999997,50 180,50\" fill=\"#fdebd0\" stroke=\"#222\"/><polygon points=\"242,50 269.9,22.099999999999998 269.9,84.1 242,112\" fill=\"#d6eaf8\" stroke=\"#222\"/><text x=\"211\" y=\"90\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"24\">1</text><text x=\"225\" y=\"42\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"20\">4</text><text x=\"256\" y=\"74\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"20\">5</text><text x=\"75\" y=\"136\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Position 1</text><text x=\"215\" y=\"136\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Position 2</text><text x=\"350\" y=\"56\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"14\">Common: 1</text><text x=\"350\" y=\"82\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Beside it 2, 3, 4, 5</text><text x=\"350\" y=\"110\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"16\">6 opposite 1</text></svg>",
+       "say": "One is seen in both positions. Beside it are two, three, four and five. So six is opposite one."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Dice: the opposite side",
+     "items": [
+      "**Rule 1:** if one number is common to two positions, you get all four numbers beside it. The number left is **opposite** to it.",
+      "**Rule 2:** if two numbers are common, the other two are **opposite each other**.",
+      "Example: position 1: 2, 3, 5. Position 2: 2, 3, 6. So 6 is opposite 5.",
+      "**Rule 3:** three sides seen at one time are never opposite each other.",
+      "**Standard die:** opposite sides add up to 7. 1-6, 2-5, 3-4."
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "If the question does not say \"standard die\", do not take the sum as 7.",
+      "If an option shows two opposite sides together, strike it out at once."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Folding a net into a cube",
+   "goal": "Skip one = opposite",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 432 142\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"80\" y=\"8\" width=\"40\" height=\"40\" fill=\"#f9e79f\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"100\" y=\"34\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"18\">A</text><rect x=\"40\" y=\"48\" width=\"40\" height=\"40\" fill=\"#aed6f1\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"60\" y=\"74\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"18\">B</text><rect x=\"80\" y=\"48\" width=\"40\" height=\"40\" fill=\"#a9dfbf\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"100\" y=\"74\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"18\">C</text><rect x=\"120\" y=\"48\" width=\"40\" height=\"40\" fill=\"#aed6f1\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"140\" y=\"74\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"18\">D</text><rect x=\"160\" y=\"48\" width=\"40\" height=\"40\" fill=\"#a9dfbf\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"180\" y=\"74\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"18\">E</text><rect x=\"80\" y=\"88\" width=\"40\" height=\"40\" fill=\"#f9e79f\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"100\" y=\"114\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"18\">F</text><text x=\"320\" y=\"44\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"16\">A opp. F</text><text x=\"320\" y=\"70\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"16\">B opp. D</text><text x=\"320\" y=\"96\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"16\">C opp. E</text><text x=\"320\" y=\"124\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">Skip one = opposite</text></svg>",
+       "say": "In a straight row, skip one square and the next one comes opposite. B is opposite D, C is opposite E, and A is opposite F."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Folding a net into a cube",
+     "items": [
+      "In a straight row, **skip one square**; the next one is the opposite side.",
+      "If there is one square above the row and one below it, those two are opposite each other.",
+      "A net needs 6 squares. A cube has **11** different nets in all.",
+      "If there is a 2 × 2 block of squares, no cube is formed. With 5 squares in one row also no cube.",
+      "**\"If 5 is at the bottom, what is on top?\"** means the side opposite 5."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Counting a pile of cubes",
+   "goal": "Count by layers",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 432 164\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"84\" y=\"96\" width=\"26\" height=\"26\" fill=\"#d6eaf8\" stroke=\"#222\"/><polygon points=\"84,96 96,84 122,84 110,96\" fill=\"#fdebd0\" stroke=\"#222\"/><polygon points=\"110,96 122,84 122,110 110,122\" fill=\"#aed6f1\" stroke=\"#222\"/><rect x=\"72\" y=\"108\" width=\"26\" height=\"26\" fill=\"#d6eaf8\" stroke=\"#222\"/><polygon points=\"72,108 84,96 110,96 98,108\" fill=\"#fdebd0\" stroke=\"#222\"/><polygon points=\"98,108 110,96 110,122 98,134\" fill=\"#aed6f1\" stroke=\"#222\"/><rect x=\"98\" y=\"108\" width=\"26\" height=\"26\" fill=\"#d6eaf8\" stroke=\"#222\"/><polygon points=\"98,108 110,96 136,96 124,108\" fill=\"#fdebd0\" stroke=\"#222\"/><polygon points=\"124,108 136,96 136,122 124,134\" fill=\"#aed6f1\" stroke=\"#222\"/><rect x=\"60\" y=\"120\" width=\"26\" height=\"26\" fill=\"#d6eaf8\" stroke=\"#222\"/><polygon points=\"60,120 72,108 98,108 86,120\" fill=\"#fdebd0\" stroke=\"#222\"/><polygon points=\"86,120 98,108 98,134 86,146\" fill=\"#aed6f1\" stroke=\"#222\"/><rect x=\"86\" y=\"120\" width=\"26\" height=\"26\" fill=\"#d6eaf8\" stroke=\"#222\"/><polygon points=\"86,120 98,108 124,108 112,120\" fill=\"#fdebd0\" stroke=\"#222\"/><polygon points=\"112,120 124,108 124,134 112,146\" fill=\"#aed6f1\" stroke=\"#222\"/><rect x=\"112\" y=\"120\" width=\"26\" height=\"26\" fill=\"#d6eaf8\" stroke=\"#222\"/><polygon points=\"112,120 124,108 150,108 138,120\" fill=\"#fdebd0\" stroke=\"#222\"/><polygon points=\"138,120 150,108 150,134 138,146\" fill=\"#aed6f1\" stroke=\"#222\"/><rect x=\"72\" y=\"82\" width=\"26\" height=\"26\" fill=\"#d6eaf8\" stroke=\"#222\"/><polygon points=\"72,82 84,70 110,70 98,82\" fill=\"#fdebd0\" stroke=\"#222\"/><polygon points=\"98,82 110,70 110,96 98,108\" fill=\"#aed6f1\" stroke=\"#222\"/><rect x=\"60\" y=\"94\" width=\"26\" height=\"26\" fill=\"#d6eaf8\" stroke=\"#222\"/><polygon points=\"60,94 72,82 98,82 86,94\" fill=\"#fdebd0\" stroke=\"#222\"/><polygon points=\"86,94 98,82 98,108 86,120\" fill=\"#aed6f1\" stroke=\"#222\"/><rect x=\"86\" y=\"94\" width=\"26\" height=\"26\" fill=\"#d6eaf8\" stroke=\"#222\"/><polygon points=\"86,94 98,82 124,82 112,94\" fill=\"#fdebd0\" stroke=\"#222\"/><polygon points=\"112,94 124,82 124,108 112,120\" fill=\"#aed6f1\" stroke=\"#222\"/><rect x=\"60\" y=\"68\" width=\"26\" height=\"26\" fill=\"#d6eaf8\" stroke=\"#222\"/><polygon points=\"60,68 72,56 98,56 86,68\" fill=\"#fdebd0\" stroke=\"#222\"/><polygon points=\"86,68 98,56 98,82 86,94\" fill=\"#aed6f1\" stroke=\"#222\"/><text x=\"300\" y=\"60\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Top layer: 1</text><text x=\"300\" y=\"86\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Middle layer: 3</text><text x=\"300\" y=\"112\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Bottom layer: 6</text><text x=\"300\" y=\"142\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"16\">Total 10</text></svg>",
+       "say": "One cube is on top, three in the middle layer and six in the bottom layer. Ten in all."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Counting a pile of cubes",
+     "items": [
+      "**Layer method:** count the cubes of each layer separately. Below an upper cube there is always a cube, even if it is hidden.",
+      "**Column method:** write the height of each upright column and add.",
+      "Faces seen from above = number of columns. In the pile above there are 6.",
+      "A corner pile of 4 layers has 1 + 3 + 6 + 10 = 20.",
+      "A square pyramid of 3 layers has 1 + 4 + 9 = 14."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Formulae",
+   "goal": "all formulae in one table",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulae",
+     "head": [
+      "What",
+      "Formula",
+      "Signs / unit"
+     ],
+     "rows": [
+      [
+       "Total small cubes",
+       "n³",
+       "n = cuts + 1"
+      ],
+      [
+       "3 painted faces",
+       "8",
+       "corners"
+      ],
+      [
+       "2 painted faces",
+       "12(n − 2)",
+       "edges"
+      ],
+      [
+       "1 painted face",
+       "6(n − 2)²",
+       "middle of a face"
+      ],
+      [
+       "No colour",
+       "(n − 2)³",
+       "inside"
+      ],
+      [
+       "At least one face",
+       "n³ − (n − 2)³",
+       "64 − 8 = 56"
+      ],
+      [
+       "One colour on two opposite faces",
+       "2n²",
+       "small cubes with that colour"
+      ],
+      [
+       "Total cuts",
+       "3(n − 1)",
+       "9 cuts for 64 cubes"
+      ]
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Cutting a painted cube",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "n = 3 + 1 = 4: corners 8, edges 12 × 2 = 24, face middles 6 × 2² = 24, inside 2³ = 8; total 64 = 4³ ✔."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "With k cuts each way, n = k + 1."
+     ]
+    }
+   ],
+   "say": [
+    "Cut a painted cube into n × n × n: the 8 corner cubes have 3"
+   ],
+   "keys": [
+    "r7cubePaint"
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Cube with 3 colours on opposite faces, cut",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "n = 4, n − 2 = 2. all the cubes on both faces of that colour (2 × 4²) = 32."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "Write n − 2 first — every answer is built on it."
+     ]
+    }
+   ],
+   "say": [
+    "When opposite faces share a colour, the two faces of one colour never meet. So two"
+   ],
+   "keys": [
+    "r7cubePaint2"
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Cube",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "The rule",
+     "items": [
+      "Corners, edges, faces, inside"
+     ]
+    }
+   ],
+   "say": [
+    "Corners, edges, faces, inside"
+   ],
+   "keys": [
+    "cubePair"
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Cube painted in three colours (opposite faces alike)",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "Two different colours meet on an edge. Each pair of colours meets on 4 edges, so \"only these two colours\" = 4 × (n − 2)."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "Check: 8 + 12(n − 2) + 6(n − 2)² + (n − 2)³ = n³."
+     ]
+    }
+   ],
+   "say": [
+    "Opposite faces of an n × n × n cube have the same colour, so each"
+   ],
+   "keys": [
+    "n8q_cube3"
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Types of questions and how to solve them",
+   "goal": "Know the type, then use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Type",
+      "How to know it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Painted cube",
+       "\"only two faces painted\"",
+       "First write n − 2"
+      ],
+      [
+       "Three colours",
+       "\"same colour on opposite faces\"",
+       "4 edges for a pair of colours"
+      ],
+      [
+       "Adjacent same colour",
+       "\"on adjacent faces\"",
+       "3 edges of one colour"
+      ],
+      [
+       "Unequal cuts",
+       "\"one horizontal cut in the middle\"",
+       "Count by layers"
+      ],
+      [
+       "Dice",
+       "Two or three positions",
+       "Find the common number"
+      ],
+      [
+       "Net",
+       "Six squares",
+       "Skip one"
+      ],
+      [
+       "Pile",
+       "Cubes set together",
+       "Layers or columns"
+      ]
+     ]
+    }
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "Follow every step",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "A cube painted on all sides is cut into 125 equal cubes. How many have only one painted face?",
+       "n = 5, n − 2 = 3. 6 × 9 → **54**."
+      ],
+      [
+       "In the same cube, how many have no painted face?",
+       "3 × 3 × 3 → **27**."
+      ],
+      [
+       "2 cuts in each direction. How many have at least two painted faces?",
+       "n = 3. Edges 12 × 1 = 12, corners 8 → **20**."
+      ],
+      [
+       "64 small cubes have no colour. How many small cubes in all?",
+       "(n − 2)³ = 64, n − 2 = 4, n = 6. 6³ → **216**."
+      ],
+      [
+       "A 5 × 5 × 5 cube has the same colour on opposite faces. How many have only red and yellow?",
+       "4 × (5 − 2) → **12**."
+      ],
+      [
+       "A 4 × 3 × 2 block is painted on all sides. How many unit cubes have two painted faces?",
+       "4 × (2 + 1 + 0) → **12**."
+      ],
+      [
+       "Two positions of a die: 4, 1, 5 and 4, 2, 6. What is opposite 4?",
+       "Beside 4 are 1, 5, 2, 6. The number left → **3**."
+      ],
+      [
+       "Two positions: 3, 5, 1 and 3, 5, 6. What is opposite 1?",
+       "Two numbers are common, so the others are opposite → **6**."
+      ],
+      [
+       "A net has the row 1, 2, 3, 4, with 5 above and 6 below. What is opposite 2?",
+       "Skip one → **4**."
+      ],
+      [
+       "How many cuts at least are needed for 1000 small cubes?",
+       "n = 10. 3 × 9 → **27**."
+      ],
+      [
+       "The heights of the columns are 3, 2, 2, 1, 1. How many cubes?",
+       "Add → **9**."
+      ]
+     ]
+    }
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Try it yourself",
+   "goal": "Cover the answer and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "13 questions, answer in brackets",
+     "items": [
+      "How many edges has a cube? [12]",
+      "27 small cubes. Only one painted face? [6]",
+      "216 small cubes. Two painted faces? [48]",
+      "64 small cubes. At least one painted face? [56]",
+      "n = 4, same colour on opposite faces. How many have red? [32]",
+      "n = 6. Three painted faces? [8]",
+      "4 cuts in each direction. Total cubes? [125]",
+      "Opposite 2 on a standard die? [5]",
+      "Two positions: 1, 2, 3 and 1, 4, 5. Opposite 1? [6]",
+      "How many squares in a net? [6]",
+      "Corner pile of 5 layers. Total cubes? [35]",
+      "Only 1 cube has no colour. What is n? [3]",
+      "Same colour on opposite faces. The same colour twice on one small cube? [0]"
+     ]
+    }
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "Revision: the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is ready",
+     "items": [
+      "Find n, then write n − 2.",
+      "Corners 8, edges 12(n − 2), face middle 6(n − 2)², inside (n − 2)³.",
+      "Check: all together make n³.",
+      "Same colour on opposite faces: a small cube never has that colour twice.",
+      "In dice find the common number.",
+      "In a net, skip one = opposite.",
+      "Count a pile by layers and do not forget the hidden cubes."
+     ]
+    }
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "8, 24, 24, 8",
+       "Learn these four numbers of n = 4. The paper mostly has 4 × 4 × 4."
+      ],
+      [
+       "For n = 5",
+       "8, 36, 54, 27."
+      ],
+      [
+       "\"At most 3\"",
+       "No small cube has more than 3 painted faces. So the answer is all the cubes."
+      ],
+      [
+       "Options of dice",
+       "First strike out options that show an opposite pair together."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 20
+  },
+  {
+   "t": "trap",
+   "title": "Common mistakes",
+   "items": [
+    "3 cuts do not mean n = 3. They mean n = 4.",
+    "\"Only two faces\" and \"at least two faces\" differ by the 8 corners.",
+    "If \"two given colours\" are asked, do not take all 12 edges. Take only 4.",
+    "Read the words \"opposite\" and \"adjacent\" with care.",
+    "In a pile do not count only the cubes you see. Count the hidden ones below too.",
+    "The two faces of one colour are opposite, so they never touch: \"two red faces\" gives 0 cubes. If \"both colours\" is asked, count the 8 corners too."
+   ]
+  }
+ ]
+}

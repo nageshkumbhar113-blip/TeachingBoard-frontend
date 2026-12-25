@@ -1,0 +1,37 @@
+{
+ "kind": "n8m_irr",
+ "items": [
+  {
+   "title": "Rational or irrational",
+   "goal": "The root of a perfect square / perfect cube is rational",
+   "demo": {
+    "title": "Find the rational number",
+    "q": "Which of the following is a rational number?",
+    "opts": {
+     "A": "√5",
+     "B": "3 + √2",
+     "C": "2∛27",
+     "D": "√8"
+    },
+    "steps": [
+     {
+      "h": "Step 1: does the root come out?",
+      "board": [
+       "∛27 = 3, because 3 × 3 × 3 = 27",
+       "2 × 3 = 6, this is rational"
+      ]
+     },
+     {
+      "h": "Step 2: the others",
+      "board": [
+       "5 and 8 are not perfect squares → √5, √8 are irrational",
+       "rational + irrational = irrational"
+      ]
+     }
+    ],
+    "answer": "So the correct answer is C, 2∛27.",
+    "trap": "√8 becomes 2√2, but √2 still remains, so it is irrational."
+   }
+  }
+ ]
+}

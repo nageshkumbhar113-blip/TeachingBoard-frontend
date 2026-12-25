@@ -1,0 +1,682 @@
+{
+ "id": "n8i_venn",
+ "lesson": "वेन आकृती",
+ "full": 1,
+ "title": "Venn diagrams",
+ "sub": "Reading the parts, only and at least, two and three groups, shapes, relation of three words",
+ "read_min": 40,
+ "paper_q": "About 3 questions",
+ "src": "Balbharati Std 7-8 (own words); past NMMS papers 2020-2026",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 2,
+     "topic": "Venn diagram",
+     "form": "Solve the example",
+     "keys": [
+      "venn"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Venn figure of a circle, triangle and square",
+     "form": "Solve the example",
+     "keys": [
+      "r7shapeVenn"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Venn diagrams",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "What a Venn diagram is"
+      },
+      {
+       "h": "Two circles: four parts"
+      },
+      {
+       "h": "Three circles: eight parts"
+      },
+      {
+       "h": "\"Only\", \"at least\", \"none\""
+      },
+      {
+       "h": "Counting by formula"
+      },
+      {
+       "h": "Circle, triangle and rectangle"
+      },
+      {
+       "h": "Diagram for the relation of three words"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Definitions",
+     "items": [
+      "**Venn diagram:** a picture that shows groups and their common members with closed figures.",
+      "**Common part:** the part where two figures cover each other. Its members are in both groups.",
+      "**Only A:** in A, but not in any other group.",
+      "**At least one:** in one, two or all three groups.",
+      "**Outer part:** those in no group. They are written in the box but outside the circles.",
+      "**Fully inside:** if one group is a part of another, the small circle is inside the big one."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Two circles: four parts",
+   "goal": "Fill the middle part first",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 432 160\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"8\" y=\"6\" width=\"416\" height=\"146\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"165\" cy=\"78\" r=\"62\" fill=\"#d6eaf8\" fill-opacity=\"0.6\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"255\" cy=\"78\" r=\"62\" fill=\"#fdebd0\" fill-opacity=\"0.6\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"135\" y=\"84\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"20\">25</text><text x=\"210\" y=\"84\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"20\">20</text><text x=\"285\" y=\"84\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"20\">15</text><text x=\"395\" y=\"140\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"20\">10</text><text x=\"56\" y=\"40\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"15\">Tea 45</text><text x=\"370\" y=\"40\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"15\">Coffee 35</text></svg>",
+       "say": "Of seventy people forty-five take tea and thirty-five take coffee. Twenty take both. Only tea is twenty-five, only coffee is fifteen, and ten take nothing."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Two circles: four parts",
+     "items": [
+      "70 people. Tea 45, coffee 35, both 20.",
+      "Step 1: write 20 in the middle part.",
+      "Step 2: only tea 45 − 20 = 25. Only coffee 35 − 20 = 15.",
+      "Step 3: at least one 25 + 20 + 15 = 60. None 70 − 60 = 10."
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "45 + 35 = 80 is more than 70, because the 20 who take both were counted **twice**.",
+      "\"Take tea\" means 45. \"Take **only** tea\" means 25."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Three circles: eight parts",
+   "goal": "Meaning of every part",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 432 268\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"8\" y=\"6\" width=\"416\" height=\"256\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"160\" cy=\"100\" r=\"78\" fill=\"#d6eaf8\" fill-opacity=\"0.6\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"256\" cy=\"100\" r=\"78\" fill=\"#fdebd0\" fill-opacity=\"0.6\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"208\" cy=\"176\" r=\"78\" fill=\"#d5f5e3\" fill-opacity=\"0.6\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"62\" y=\"38\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"15\">Cricket</text><text x=\"358\" y=\"38\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"15\">Kabaddi</text><text x=\"326\" y=\"226\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"15\">Kho-kho</text><text x=\"122\" y=\"94\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"20\">12</text><text x=\"294\" y=\"94\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"20\">9</text><text x=\"208\" y=\"232\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"20\">7</text><text x=\"208\" y=\"72\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"20\">6</text><text x=\"264\" y=\"158\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"20\">4</text><text x=\"152\" y=\"158\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"20\">5</text><text x=\"208\" y=\"134\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"20\">3</text><text x=\"40\" y=\"246\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"20\">4</text></svg>",
+       "say": "Three in the middle means those who play all three games. Six in the common part of cricket and kabaddi means those who do not play kho-kho."
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Read the diagram of 50 children",
+     "head": [
+      "Question",
+      "Which parts",
+      "Answer"
+     ],
+     "rows": [
+      [
+       "Cricket in all",
+       "12 + 6 + 5 + 3",
+       "26"
+      ],
+      [
+       "Only cricket",
+       "12",
+       "12"
+      ],
+      [
+       "All three games",
+       "middle",
+       "3"
+      ],
+      [
+       "Cricket and kabaddi, but not kho-kho",
+       "part of these two",
+       "6"
+      ],
+      [
+       "Both cricket and kabaddi",
+       "6 + 3",
+       "9"
+      ],
+      [
+       "Exactly two games",
+       "6 + 4 + 5",
+       "15"
+      ],
+      [
+       "At least two games",
+       "6 + 4 + 5 + 3",
+       "18"
+      ],
+      [
+       "Only one game",
+       "12 + 9 + 7",
+       "28"
+      ],
+      [
+       "No game",
+       "outer part",
+       "4"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "**Exactly two** and **at least two** differ only by the middle part.",
+      "If \"both\" is asked, take the middle part too. Leave it only when \"but not the third\" is said."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Counting by formula",
+   "goal": "When no diagram is given",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Counting by formula",
+     "items": [
+      "**Two groups:** at least one = A + B − both.",
+      "**Three groups:** at least one = A + B + C − (AB + BC + CA) + all three.",
+      "In the diagram above 26 + 22 + 19 − 9 − 7 − 8 + 3 = 46. Outside 4. Total 50.",
+      "**Per cent:** 60% passed in Mathematics and 50% in Science. 15% failed in both. So 85% passed in at least one.",
+      "Passed in both = 60 + 50 − 85 = 25%."
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "With per cents take the total as 100. Change to the real number at the end."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Circle, triangle and rectangle",
+   "goal": "In which shapes is each number?",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 432 200\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><circle cx=\"160\" cy=\"90\" r=\"72\" fill=\"#d6eaf8\" fill-opacity=\"0.6\" stroke=\"#222\" stroke-width=\"2\"/><polygon points=\"225,22 320,170 130,170\" fill=\"#fdebd0\" fill-opacity=\"0.6\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"190\" y=\"84\" width=\"150\" height=\"66\" fill=\"#d5f5e3\" fill-opacity=\"0.6\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"116\" y=\"86\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"18\">9</text><text x=\"227\" y=\"54\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"18\">4</text><text x=\"180\" y=\"138\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"18\">6</text><text x=\"325\" y=\"128\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"18\">19</text><text x=\"218\" y=\"120\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"18\">3</text><text x=\"258\" y=\"134\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"18\">10</text><text x=\"60\" y=\"30\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"14\">Circle</text><text x=\"280\" y=\"30\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"14\">Triangle</text><text x=\"382\" y=\"112\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"14\">Rectangle</text></svg>",
+       "say": "The number three is in the circle, the triangle and the rectangle. Ten is in the triangle and the rectangle. Nineteen is only in the rectangle."
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Where is each number?",
+     "head": [
+      "Number",
+      "In which shapes"
+     ],
+     "rows": [
+      [
+       "9",
+       "only the circle"
+      ],
+      [
+       "4",
+       "only the triangle"
+      ],
+      [
+       "19",
+       "only the rectangle"
+      ],
+      [
+       "6",
+       "circle and triangle"
+      ],
+      [
+       "10",
+       "triangle and rectangle"
+      ],
+      [
+       "3",
+       "all three shapes"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "**Method:** put your finger on the number. See whether the line of each shape goes around it.",
+      "\"In the triangle and the rectangle, but not in the circle\" → 10.",
+      "Sum of the numbers in only one shape: 9 + 4 + 19 = 32."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Relation of three words",
+   "goal": "Choose the right diagram",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 432 270\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><circle cx=\"72\" cy=\"62\" r=\"50\" fill=\"#d6eaf8\" fill-opacity=\"0.6\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"72\" cy=\"62\" r=\"33\" fill=\"#fdebd0\" fill-opacity=\"0.6\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"72\" cy=\"62\" r=\"16\" fill=\"#d5f5e3\" fill-opacity=\"0.6\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"72\" y=\"130\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">(1) one inside one</text><circle cx=\"216\" cy=\"62\" r=\"52\" fill=\"#d6eaf8\" fill-opacity=\"0.6\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"193\" cy=\"62\" r=\"19\" fill=\"#fdebd0\" fill-opacity=\"0.6\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"239\" cy=\"62\" r=\"19\" fill=\"#d5f5e3\" fill-opacity=\"0.6\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"216\" y=\"130\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">(2) two apart inside</text><circle cx=\"360\" cy=\"62\" r=\"52\" fill=\"#d6eaf8\" fill-opacity=\"0.6\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"348\" cy=\"62\" r=\"24\" fill=\"#fdebd0\" fill-opacity=\"0.6\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"374\" cy=\"62\" r=\"24\" fill=\"#d5f5e3\" fill-opacity=\"0.6\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"360\" y=\"130\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">(3) two cross inside</text><circle cx=\"28\" cy=\"196\" r=\"20\" fill=\"#d6eaf8\" fill-opacity=\"0.6\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"72\" cy=\"196\" r=\"20\" fill=\"#fdebd0\" fill-opacity=\"0.6\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"116\" cy=\"196\" r=\"20\" fill=\"#d5f5e3\" fill-opacity=\"0.6\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"72\" y=\"264\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">(4) all three apart</text><circle cx=\"194\" cy=\"184\" r=\"30\" fill=\"#d6eaf8\" fill-opacity=\"0.6\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"238\" cy=\"184\" r=\"30\" fill=\"#fdebd0\" fill-opacity=\"0.6\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"216\" cy=\"216\" r=\"30\" fill=\"#d5f5e3\" fill-opacity=\"0.6\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"216\" y=\"264\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">(5) all three cross</text><circle cx=\"336\" cy=\"196\" r=\"34\" fill=\"#d6eaf8\" fill-opacity=\"0.6\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"332\" cy=\"196\" r=\"15\" fill=\"#fdebd0\" fill-opacity=\"0.6\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"400\" cy=\"196\" r=\"22\" fill=\"#d5f5e3\" fill-opacity=\"0.6\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"360\" y=\"264\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">(6) one in, one out</text></svg>",
+       "say": "Six common diagrams. One inside one, two apart inside, two crossing inside, all three apart, all three crossing, and one inside with one outside."
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Words and diagrams",
+     "head": [
+      "Three words",
+      "Reason",
+      "Diagram"
+     ],
+     "rows": [
+      [
+       "India, Maharashtra, Pune",
+       "Pune is in Maharashtra, Maharashtra is in India",
+       "(1)"
+      ],
+      [
+       "Animals, cow, cat",
+       "both are animals, but different",
+       "(2)"
+      ],
+      [
+       "Persons, doctors, singers",
+       "a doctor can be a singer",
+       "(3)"
+      ],
+      [
+       "Table, river, mango",
+       "no relation",
+       "(4)"
+      ],
+      [
+       "Women, doctors, players",
+       "every pair is possible",
+       "(5)"
+      ],
+      [
+       "Fruit, mango, stone",
+       "a mango is a fruit, a stone is not",
+       "(6)"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "Ask three questions for every **pair**: all? some? none?",
+      "All → inside. Some → crossing. None → apart.",
+      "Men, women, doctors: men and women are apart. Doctors cross both."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Formulae",
+   "goal": "all formulae in one table",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulae",
+     "head": [
+      "What",
+      "Formula",
+      "Signs / unit"
+     ],
+     "rows": [
+      [
+       "At least one (two groups)",
+       "A + B − both",
+       "45 + 35 − 20 = 60"
+      ],
+      [
+       "Only A",
+       "A − both",
+       "45 − 20 = 25"
+      ],
+      [
+       "None",
+       "total − at least one",
+       "70 − 60 = 10"
+      ],
+      [
+       "At least one (three groups)",
+       "A + B + C − (AB + BC + CA) + ABC",
+       "46"
+      ],
+      [
+       "Only A (three groups)",
+       "A − AB − AC + ABC",
+       "26 − 9 − 8 + 3 = 12"
+      ],
+      [
+       "Both",
+       "A + B − at least one",
+       "60 + 50 − 85 = 25"
+      ]
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Venn diagram",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "\"Only\" = the part of one circle alone; \"at least two\" = the shared parts + the middle; \"in all in one circle\" = all four parts of that circle."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "Tick the parts you need with a pencil, then add."
+     ]
+    }
+   ],
+   "say": [
+    "A Venn diagram is three rings: each child stands in the ring of the game they"
+   ],
+   "keys": [
+    "venn"
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Venn figure of a circle, triangle and square",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "Where each number is: 18 (circle), 16 (triangle), 9 (circle + triangle), 10 (square), 12 (circle + square), 2 (triangle + square), 8 (circle + triangle + square)."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "Put a finger on the number and see which lines it is inside."
+     ]
+    }
+   ],
+   "say": [
+    "See which figures each number is inside. \"In both but not in the third\" means in"
+   ],
+   "keys": [
+    "r7shapeVenn"
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Types of questions and how to solve them",
+   "goal": "Know the type, then use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Type",
+      "How to know it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Read the diagram",
+       "Diagram with numbers",
+       "Mark the parts you need"
+      ],
+      [
+       "Two groups",
+       "Tea and coffee",
+       "Middle part first"
+      ],
+      [
+       "Three groups",
+       "Three games or languages",
+       "Fill from inside to outside"
+      ],
+      [
+       "Per cent",
+       "Passed and failed",
+       "Total 100"
+      ],
+      [
+       "Diagram of shapes",
+       "Circle, triangle, rectangle",
+       "Check with your finger"
+      ],
+      [
+       "Find the relation",
+       "Three words",
+       "Questions pair by pair"
+      ]
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "Follow every step",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "Of 80 children 55 play cricket and 48 play football. 5 play nothing. How many play both?",
+       "At least one is 75. 55 + 48 − 75 → **28**."
+      ],
+      [
+       "In the diagram of three games, how many do not play kabaddi?",
+       "50 − 22, or 12 + 5 + 7 + 4 → **28**."
+      ],
+      [
+       "In the same diagram, how many play kho-kho or kabaddi, but not cricket?",
+       "9 + 4 + 7 → **20**."
+      ],
+      [
+       "40 read Marathi, 30 Hindi, 25 English. Marathi-Hindi 12, Hindi-English 10, Marathi-English 8, all three 5. How many read at least one?",
+       "95 − 30 + 5 → **70**."
+      ],
+      [
+       "In the same group how many read only Marathi?",
+       "40 − 12 − 8 + 5 → **25**."
+      ],
+      [
+       "Of 45 children 32 passed in Mathematics and 27 in Science. 4 failed in both. How many passed in both?",
+       "At least one is 41. 32 + 27 − 41 → **18**."
+      ],
+      [
+       "Diagram for birds, peacock, crow?",
+       "Peacock and crow are birds, but different → **two apart inside one**."
+      ],
+      [
+       "Diagram for mothers, doctors, women?",
+       "All mothers are women. Doctors cross both women and mothers → **mothers inside women, doctors crossing both**."
+      ],
+      [
+       "In the diagram of shapes, what is the sum of the numbers in exactly two shapes?",
+       "6 (circle, triangle) + 10 (triangle, rectangle) → **16**."
+      ],
+      [
+       "Of 100 people 70 have a TV and 60 a radio. Each has at least one. How many have only a TV?",
+       "Both 70 + 60 − 100 = 30. 70 − 30 → **40**."
+      ]
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Try it yourself",
+   "goal": "Cover the answer and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "13 questions, answer in brackets",
+     "items": [
+      "A 30, B 25, both 10. At least one? [45]",
+      "A 30, B 25, both 10. Only B? [15]",
+      "Total 60, at least one 52. None? [8]",
+      "Only A 14, only B 11, both 6. A in all? [20]",
+      "Parts 8, 7, 5 (only one), 4, 3, 2 (two), 1 (all three). At least two? [10]",
+      "In the same diagram, exactly two? [9]",
+      "In the same diagram, the total? [30]",
+      "Grain, wheat, rice. Diagram? [two apart inside one]",
+      "Earth, Asia, India. Diagram? [one inside one]",
+      "Teachers, men, players. Diagram? [all three cross]",
+      "Gold, metal, wood. Diagram? [one in, one out]",
+      "70% passed in English, 65% in Hindi, 40% in both. Failed in both? [5%]",
+      "Square, rectangle, quadrilateral. Diagram? [one inside one]"
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Revision: the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is ready",
+     "items": [
+      "Fill the middle part first, then go outward.",
+      "\"Only\" = just one part.",
+      "\"Both\" also takes in the part of all three.",
+      "\"Exactly two\" does not take the middle part.",
+      "\"At least two\" = exactly two + all three.",
+      "At least one = A + B − both.",
+      "Relation: all → inside, some → crossing, none → apart."
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Mark and add",
+       "Put a dot on the parts you need. Then add only the numbers with dots."
+      ],
+      [
+       "Count backwards",
+       "\"Do not play kabaddi\" = total − kabaddi. It is easier than adding four parts."
+      ],
+      [
+       "Check the total",
+       "The sum of all the parts must be the total number."
+      ],
+      [
+       "Decide by pairs",
+       "Of three words, first find the biggest group. Then see the relation of the other two."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 15
+  },
+  {
+   "t": "trap",
+   "title": "Common mistakes",
+   "items": [
+    "\"Take tea\" and \"take only tea\" are not the same.",
+    "Do not forget the members outside when you find the total.",
+    "With \"women and mothers\", mothers are fully inside, not crossing.",
+    "If the sum of two groups is more than the total, some people must be in both."
+   ]
+  }
+ ]
+}

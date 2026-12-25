@@ -1,0 +1,951 @@
+{
+ "id": "n8g_industry",
+ "lesson": "उद्योग",
+ "full": 1,
+ "title": "Industries",
+ "sub": "Raw material and finished product, factors of location, types of industries, MIDC, information technology, social responsibility, pollution",
+ "read_min": 35,
+ "paper_q": "About 1.2 questions",
+ "src": "Balbharati Std 7-8 (own words); past NMMS papers 2020-2026",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 2,
+     "topic": "Industry → Type as per nature",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_g_industry_what",
+      "n8f_g_industry_who",
+      "n8f_g_industry_not",
+      "n8f_g_industry_match"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Item → Information",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_g_industry_what",
+      "n8f_g_industry_who",
+      "n8f_g_industry_not",
+      "n8f_g_industry_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Correct / wrong statement",
+     "form": "Statements",
+     "keys": [
+      "n8f_g_industry_ok",
+      "n8f_g_industry_bad",
+      "n8f_g_industry_two",
+      "n8f_g_industry_all"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Mixed questions of this topic",
+     "form": "Extra practice",
+     "keys": [
+      "tc_bh_econ_who",
+      "tc_bh_econ_what",
+      "tc_bh_econ_not",
+      "tc_bh_econ_match",
+      "tc_bh_econ_stmt",
+      "tc_bh_econ_ok",
+      "tc_bh_econ_bad",
+      "tc_bh_econ_tf",
+      "tc_bh_econ_two",
+      "tc_bh_econ_all",
+      "tc_bh_econ_split"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "How the paper asks it",
+   "goal": "7 past questions, 2020-21, 2021-22, 2022-23, 2023-24, 2024-25, 2025-26",
+   "min": 2,
+   "blocks": [],
+   "say": [
+    "Past NMMS papers have asked 7 questions on this lesson. All of them are given at the end with solutions."
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Industries",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Raw material to finished product"
+      },
+      {
+       "h": "Factors of the location of industries"
+      },
+      {
+       "h": "Jamshedpur: iron and steel"
+      },
+      {
+       "h": "Small, medium, heavy"
+      },
+      {
+       "h": "Agro-based industries"
+      },
+      {
+       "h": "Industrial development and MIDC"
+      },
+      {
+       "h": "Information technology"
+      },
+      {
+       "h": "Social responsibility and environment"
+      }
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Definitions",
+     "items": [
+      "**Industry:** the activity of converting raw material into finished products. It is a **secondary** occupation.",
+      "**Raw material:** the substances that are to be processed.",
+      "**Finished product:** the goods after processing. They are durable, more useful and have more value.",
+      "**Localisation:** the setting up of industries at a particular place because of favourable factors.",
+      "**Agro-based industries:** industries which process farm products.",
+      "**IT hub:** a main centre of information technology.",
+      "**Corporate Social Responsibility (CSR):** work done by an industry for the good of society and the environment.",
+      "**Industrial pollution:** pollution of air, water, noise and land caused by the harmful substances of factories."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Raw material to finished product",
+   "goal": "Finished for one, raw for another",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"4\" y=\"10\" width=\"100\" height=\"42\" rx=\"6\" fill=\"#d5f5e3\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"54\" y=\"26\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Sugarcane</text><text x=\"54\" y=\"42\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Raw material</text><line x1=\"106\" y1=\"31\" x2=\"143.0\" y2=\"31.0\" stroke=\"#222\" stroke-width=\"2\"/><polygon points=\"150,31 141.9,34.9 141.9,27.1\" fill=\"#222\"/><rect x=\"152\" y=\"10\" width=\"116\" height=\"42\" rx=\"6\" fill=\"#fdebd0\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"210\" y=\"34\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Sugar factory</text><line x1=\"270\" y1=\"31\" x2=\"307.0\" y2=\"31.0\" stroke=\"#222\" stroke-width=\"2\"/><polygon points=\"314,31 305.9,34.9 305.9,27.1\" fill=\"#222\"/><rect x=\"316\" y=\"10\" width=\"110\" height=\"42\" rx=\"6\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"371\" y=\"26\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Sugar</text><text x=\"371\" y=\"42\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Finished product</text><path d=\"M371 54 V76 H54 V94\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2\"/><line x1=\"54\" y1=\"84\" x2=\"54.0\" y2=\"91.0\" stroke=\"#c0392b\" stroke-width=\"2\"/><polygon points=\"54,98 50.1,89.9 57.9,89.9\" fill=\"#c0392b\"/><text x=\"215\" y=\"72\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">Raw material again</text><rect x=\"4\" y=\"100\" width=\"100\" height=\"42\" rx=\"6\" fill=\"#d5f5e3\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"54\" y=\"116\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Sugar</text><text x=\"54\" y=\"132\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Raw material</text><line x1=\"106\" y1=\"121\" x2=\"143.0\" y2=\"121.0\" stroke=\"#222\" stroke-width=\"2\"/><polygon points=\"150,121 141.9,124.9 141.9,117.1\" fill=\"#222\"/><rect x=\"152\" y=\"100\" width=\"116\" height=\"42\" rx=\"6\" fill=\"#fdebd0\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"210\" y=\"124\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Biscuit factory</text><line x1=\"270\" y1=\"121\" x2=\"307.0\" y2=\"121.0\" stroke=\"#222\" stroke-width=\"2\"/><polygon points=\"314,121 305.9,124.9 305.9,117.1\" fill=\"#222\"/><rect x=\"316\" y=\"100\" width=\"110\" height=\"42\" rx=\"6\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"371\" y=\"116\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Biscuits</text><text x=\"371\" y=\"132\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Finished product</text></svg>",
+       "say": "Sugar is made from sugarcane. Sugar is the finished product of a sugar factory. The same sugar becomes the raw material of a biscuit factory."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Raw material to finished product",
+     "items": [
+      "This conversion takes place in a **factory**.",
+      "Iron rods and sheets are the finished product of the iron and steel industry. They are the raw material of the engineering and furniture industries."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Industry and raw material",
+     "head": [
+      "Industry",
+      "Raw material"
+     ],
+     "rows": [
+      [
+       "Candles",
+       "Wax, thread"
+      ],
+      [
+       "Paper",
+       "Bamboo, wood, grass"
+      ],
+      [
+       "Cotton clothes",
+       "Cotton"
+      ],
+      [
+       "Sugar, jaggery",
+       "Sugarcane"
+      ],
+      [
+       "Papad",
+       "Urad and moong dal"
+      ],
+      [
+       "Cement",
+       "Limestone"
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Factors of location",
+   "goal": "Where should the factory be?",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Factors of location",
+     "items": [
+      "Main factors: **raw material, manpower, water, electricity, transport, capital, market**.",
+      "These factors are not equal everywhere. So industrial development is also unequal.",
+      "**Unfavourable:** dense forests, mountainous regions, deserts.",
+      "**Air** is not considered a factor with a direct effect."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Industry from the description",
+     "head": [
+      "What is available",
+      "Suitable industry"
+     ],
+     "rows": [
+      [
+       "Skilled labour, transport, uninterrupted electricity",
+       "Information technology, engineering"
+      ],
+      [
+       "Limestone mines, electricity, water",
+       "Cement"
+      ],
+      [
+       "Fruit orchards, water, market",
+       "Fruit processing"
+      ],
+      [
+       "Sugarcane, water, labour",
+       "Sugar"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Jamshedpur: iron and steel industry",
+   "goal": "Questions on the map",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 250\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"430\" height=\"250\" fill=\"#fdf6dc\" stroke=\"none\" stroke-width=\"1.5\"/><path d=\"M150 0 Q190 70 226 112 Q300 170 420 214\" fill=\"none\" stroke=\"#3aa0e0\" stroke-width=\"4\"/><line x1=\"214\" y1=\"0\" x2=\"262\" y2=\"250\" stroke=\"#555\" stroke-width=\"3\" stroke-dasharray=\"5 4\"/><line x1=\"296\" y1=\"40\" x2=\"250.5\" y2=\"94.6\" stroke=\"#c0392b\" stroke-width=\"2.5\"/><polygon points=\"246,100 248.2,91.3 254.2,96.3\" fill=\"#c0392b\"/><line x1=\"70\" y1=\"168\" x2=\"205.3\" y2=\"126.1\" stroke=\"#c0392b\" stroke-width=\"2.5\"/><polygon points=\"212,124 205.4,130.1 203.1,122.7\" fill=\"#c0392b\"/><line x1=\"150\" y1=\"212\" x2=\"217.3\" y2=\"139.1\" stroke=\"#c0392b\" stroke-width=\"2.5\"/><polygon points=\"222,134 219.4,142.6 213.6,137.3\" fill=\"#c0392b\"/><line x1=\"258\" y1=\"186\" x2=\"244.2\" y2=\"144.6\" stroke=\"#c0392b\" stroke-width=\"2.5\"/><polygon points=\"242,138 248.3,144.5 240.8,146.9\" fill=\"#c0392b\"/><line x1=\"254\" y1=\"124\" x2=\"401.2\" y2=\"156.5\" stroke=\"#1e8449\" stroke-width=\"2.5\"/><polygon points=\"408,158 399.2,160.1 400.9,152.4\" fill=\"#1e8449\"/><circle cx=\"236\" cy=\"118\" r=\"11\" fill=\"#e91e63\" stroke=\"#880e4f\" stroke-width=\"2\"/><text x=\"116\" y=\"108\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Jamshedpur</text><text x=\"302\" y=\"38\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Coal: Jharia</text><text x=\"8\" y=\"188\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Iron ore, limestone</text><text x=\"98\" y=\"230\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Iron ore</text><text x=\"262\" y=\"200\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Manganese, iron ore</text><text x=\"424\" y=\"114\" text-anchor=\"end\" font-weight=\"bold\" fill=\"#1e8449\" font-size=\"12\">To Kolkata port</text><text x=\"424\" y=\"236\" text-anchor=\"end\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">Subarnarekha river: water</text><text x=\"224\" y=\"20\" fill=\"#222\" font-size=\"12\">Railway</text></svg>",
+       "say": "Jamshedpur gets coal from Jharia, and iron ore, manganese and limestone from nearby. The water of the Subarnarekha river and Kolkata port are also near."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Jamshedpur: iron and steel industry",
+     "items": [
+      "The raw material of iron and steel is **heavy**. It costs too much to carry it far.",
+      "So this industry is set up **in the region of its raw material**.",
+      "On the map, first find the **sign** in the index. Then look for the letter near that sign."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "What Jamshedpur gets from where",
+     "head": [
+      "Need",
+      "Place"
+     ],
+     "rows": [
+      [
+       "Coal",
+       "Jharia"
+      ],
+      [
+       "Manganese, iron ore",
+       "Gurumahisani and Kulaisila area"
+      ],
+      [
+       "Water",
+       "Subarnarekha river"
+      ],
+      [
+       "Export",
+       "Kolkata port"
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Types of industries",
+   "goal": "Small, medium, heavy",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Classification by nature",
+     "head": [
+      "Type",
+      "Examples",
+      "How to know it"
+     ],
+     "rows": [
+      [
+       "Small",
+       "Earthen pots, bakery, book binding",
+       "Less capital, few workers"
+      ],
+      [
+       "Medium",
+       "Fruit processing, jaggery making",
+       "Medium capital"
+      ],
+      [
+       "Heavy / large",
+       "Cement, sugar, iron and steel",
+       "Big machines, more capital"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "Small, medium and heavy industries **support** each other; they do not harm each other."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Agro-based industries",
+   "goal": "India is an agrarian country",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Agro-based industries",
+     "items": [
+      "Examples: dairy, fruit processing, food processing, jaggery making, dal mill, oil press.",
+      "**Textiles and sugar** are agro-based, yet they are **heavy** industries.",
+      "Such industries develop both farming and the country. People get work in the village itself, so fewer people rush to cities."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Industrial development",
+   "goal": "Advantages and problems",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Effects of industrialisation",
+     "head": [
+      "Advantages",
+      "Problems"
+     ],
+     "rows": [
+      [
+       "Employment increases",
+       "Pollution"
+      ],
+      [
+       "Per capita income increases",
+       "Slums"
+      ],
+      [
+       "Standard of living rises",
+       "Loss of forests"
+      ],
+      [
+       "Transport and markets grow",
+       "Land prices rise"
+      ],
+      [
+       "Exports and foreign exchange increase",
+       "Crowds of migrants"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "The wrong statement in the past paper: \"the standard of living of people falls\". In fact it **rises**."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Maharashtra Industrial Development Corporation",
+   "goal": "MIDC: 1 August 1962",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Maharashtra Industrial Development Corporation",
+     "items": [
+      "Established on **1 August 1962** by the state government of Maharashtra.",
+      "Aim: industrial areas in every district and **decentralisation** of industries.",
+      "Industries get **concessions** in electricity, water and taxes.",
+      "Industries which **support** each other come close together. Local people get employment.",
+      "Other states also have such corporations."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Information Technology industry",
+   "goal": "An industry that runs on computers",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Information Technology industry",
+     "items": [
+      "Work: searching for information, obtaining it, **analysing** it, storing it, showing it in graphs and providing it as per demand.",
+      "Making special **software** is an important part of the work.",
+      "Reason for India's progress: **skilled manpower**.",
+      "Centres: Bengaluru, Noida, New Delhi, Pune, Hyderabad. **Old Delhi** is not a centre."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Corporate Social Responsibility",
+   "goal": "5 crores and 2%",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Corporate Social Responsibility",
+     "items": [
+      "An industry with a **profit of more than 5 crores** should spend **at least 2%** of the profit for society.",
+      "Work: education, health, village development, centres for needy people, environment.",
+      "It is not a tax. On the contrary, there is a **tax rebate** on this amount."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Industry, environment and water",
+   "goal": "Pollution and water literacy",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Industry, environment and water",
+     "items": [
+      "Factories pollute **air, water and land** and make **noise**.",
+      "Measures: treating waste water, fuel-saving machines, proper disposal of waste.",
+      "In India the **Central Pollution Control Board** looks after this work.",
+      "**Water management:** small check dams, farm ponds, recharging of groundwater, reuse of water."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Names of public sector industries",
+     "head": [
+      "Short form",
+      "Full name"
+     ],
+     "rows": [
+      [
+       "BHEL",
+       "Bharat Heavy Electricals Limited"
+      ],
+      [
+       "SAIL",
+       "Steel Authority of India Limited"
+      ],
+      [
+       "ONGC",
+       "Oil and Natural Gas Corporation"
+      ],
+      [
+       "NTPC",
+       "National Thermal Power Corporation"
+      ],
+      [
+       "HAL",
+       "Hindustan Aeronautics Limited"
+      ],
+      [
+       "GAIL",
+       "Gas Authority of India Limited"
+      ]
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Check the statements",
+   "goal": "Right or wrong",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Common statements",
+     "head": [
+      "Statement",
+      "Answer"
+     ],
+     "rows": [
+      [
+       "The finished product of one industry can be the raw material of another",
+       "Right"
+      ],
+      [
+       "Small industries are harmful to heavy industries",
+       "Wrong; they support them"
+      ],
+      [
+       "Industrialisation is an indicator of economic development",
+       "Right"
+      ],
+      [
+       "The aim of the industrial development corporation is decentralisation",
+       "Right"
+      ],
+      [
+       "Social responsibility is a tax",
+       "Wrong; it is money spent on social work"
+      ],
+      [
+       "The environment is also considered while deciding the location of an industry",
+       "Right"
+      ]
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Industry → Type as per nature",
+   "goal": "8 rows, from the book",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Industry → Type as per nature",
+     "head": [
+      "Industry",
+      "Type as per nature",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Making of earthen pots",
+       "Small industry",
+       "Less capital"
+      ],
+      [
+       "Bakery",
+       "Small industry",
+       "Less capital"
+      ],
+      [
+       "Book binding",
+       "Small industry",
+       "Less capital"
+      ],
+      [
+       "Fruit processing industry",
+       "Medium industry",
+       "Medium capital"
+      ],
+      [
+       "Jaggery making",
+       "Medium industry",
+       "Medium capital"
+      ],
+      [
+       "Cement industry",
+       "Heavy industry",
+       "Heavy raw material"
+      ],
+      [
+       "Sugar industry",
+       "Heavy industry",
+       "Agro-based and heavy"
+      ],
+      [
+       "Iron and steel industry",
+       "Heavy industry",
+       "Heavy raw material"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "Three groups of industries by size: small (earthen pots, bakery, book binding), medium (fruit processing, jaggery making), heavy (cement, sugar, iron and steel)."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Three groups of industries by size: small (earthen pots, bakery, book binding), medium (fruit processing, jaggery"
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Item → Information",
+   "goal": "5 rows, from the book",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Item → Information",
+     "head": [
+      "Item",
+      "Information",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Corporate Social Responsibility",
+       "If the profit is more than 5 crores, at least 2% of it is spent for the good of society",
+       "Compulsory"
+      ],
+      [
+       "Jamshedpur",
+       "Iron and steel industry; raw material and energy sources are nearby",
+       "Localisation"
+      ],
+      [
+       "IT hub",
+       "Main centres of information technology",
+       "Bengaluru, Noida etc."
+      ],
+      [
+       "Information Technology industry",
+       "Searching for information, analysing it, storing it and providing it as per demand",
+       "A modern branch of engineering"
+      ],
+      [
+       "Agro-based industries",
+       "Textiles, sugar, food processing, jaggery making",
+       "Necessary for an agrarian country"
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Corporate Social Responsibility: If the profit is more than 5 crores, at least 2% of it"
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Correct and wrong statements",
+   "goal": "One changed word makes a statement wrong",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Statements",
+     "head": [
+      "Correct ✓",
+      "Wrong ✗ (the trap)"
+     ],
+     "rows": [
+      [
+       "The finished product of one industry can be the raw material of another industry.",
+       "A finished product can never be used again as a raw material."
+      ],
+      [
+       "Industries which make a profit of more than five crores should spend at least 2% of the profit for the good of society.",
+       "Every small industry too should spend at least 10% of its profit for the good of society."
+      ],
+      [
+       "Environmental factors are also considered while deciding the location of an industry.",
+       "The environment is not considered while deciding the location of an industry."
+      ],
+      [
+       "There are information technology centres at New Delhi, Noida and Bengaluru.",
+       "Old Delhi is a major centre of information technology."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "In every statement look closely at who, what and when."
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Assertion and reason",
+   "goal": "Is the reason right, and is it the real reason?",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Examples",
+     "head": [
+      "Assertion (A)",
+      "Reason (R)",
+      "Verdict"
+     ],
+     "rows": [
+      [
+       "The iron and steel industry got localised at Jamshedpur.",
+       "The necessary raw material and energy sources are obtained from nearby regions.",
+       "Both correct, R explains A. Less transport cost"
+      ],
+      [
+       "It is profitable to set up the iron and steel industry in the region of its raw material.",
+       "The raw material of this industry is heavy.",
+       "Both correct, R explains A. Transport is costly"
+      ],
+      [
+       "Agro-based industries are necessary in an agrarian country.",
+       "They lead to the economic development of farming and of the country.",
+       "Both correct, R explains A. Farm produce gets a good price"
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "First see whether the assertion is right, then the reason, and last whether that reason explains it."
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "Types of questions and how to solve them",
+   "goal": "Know the type, then use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Type",
+      "How to know it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Date",
+       "Establishment of MIDC",
+       "1 August 1962"
+      ],
+      [
+       "Per cent",
+       "Social responsibility",
+       "At least 2% of the profit"
+      ],
+      [
+       "Identify the type",
+       "Small, medium, heavy",
+       "Jaggery making medium; sugar factory heavy"
+      ],
+      [
+       "Map",
+       "Which letter is the coal field?",
+       "Match the sign in the index"
+      ],
+      [
+       "Wrong statement",
+       "Industrialisation",
+       "Standard of living falls = wrong"
+      ],
+      [
+       "No direct effect",
+       "Water, electricity, labour, air",
+       "Air"
+      ]
+     ]
+    }
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "Follow every step",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "A company has a profit of 8 crores. At least how much must it spend on social responsibility?",
+       "8,00,00,000 × 2 ÷ 100 → **16 lakh rupees**."
+      ],
+      [
+       "A company spent 30 lakh rupees as 2%. What was its profit?",
+       "30 lakh × 100 ÷ 2 → **15 crore rupees**."
+      ],
+      [
+       "A company has a profit of 3 crores. Does this rule apply?",
+       "3 crores is less than 5 crores → **No**. It can still help if it wishes."
+      ],
+      [
+       "Odd one out: cement, sugar, iron and steel, bakery.",
+       "Three are heavy; a bakery is a small industry → **bakery**."
+      ],
+      [
+       "There are limestone mines, electricity and water nearby. Which industry?",
+       "Limestone is the raw material of cement → **cement industry**."
+      ],
+      [
+       "One ton of steel needs 3 tons of raw material. How much for 200 tons of steel? What does it mean?",
+       "200 × 3 → **600 tons**. It is costly to carry so much, so the factory is near the mine."
+      ],
+      [
+       "Railway, river, coal and iron ore are nearby. Which industry?",
+       "Heavy raw material is nearby → **iron and steel**, for example Jamshedpur."
+      ],
+      [
+       "100 kg of sugarcane gives 11 kg of sugar. How much from 2,000 kg?",
+       "2,000 × 11 ÷ 100 → **220 kg**."
+      ],
+      [
+       "MIDC was established in 1962. How many years were completed in 2022?",
+       "2022 − 1962 → **60 years**."
+      ]
+     ]
+    }
+   ],
+   "n": 20
+  },
+  {
+   "t": "step",
+   "title": "Try it yourself",
+   "goal": "Cover the answer and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "14 questions, answer in brackets",
+     "items": [
+      "Which type of occupation is industry? [Secondary]",
+      "When was MIDC established? [1 August 1962]",
+      "What per cent for social responsibility? [At least 2%]",
+      "Above what profit? [5 crores]",
+      "For what is Jamshedpur famous? [Iron and steel]",
+      "From where does Jamshedpur get coal? [Jharia]",
+      "What type of industry is jaggery making? [Medium]",
+      "What type of industry is book binding? [Small]",
+      "What type is the sugar industry? [Heavy, agro-based]",
+      "Raw material of cement? [Limestone]",
+      "Which is not an IT centre: Old Delhi or Noida? [Old Delhi]",
+      "Aim of MIDC? [Decentralisation]",
+      "Which board looks into pollution? [Central Pollution Control Board]",
+      "Reason for India's progress in IT? [Skilled manpower]"
+     ]
+    }
+   ],
+   "n": 21
+  },
+  {
+   "t": "step",
+   "title": "Revision: the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is ready",
+     "items": [
+      "Raw material → factory → finished product.",
+      "Location: raw material, labour, water, electricity, transport, capital, market.",
+      "Small: bakery. Medium: jaggery making, fruit processing. Heavy: cement, sugar, steel.",
+      "MIDC: 1 August 1962, decentralisation.",
+      "Social responsibility: profit above 5 crores, at least 2%.",
+      "Jamshedpur: near the mines, because the raw material is heavy."
+     ]
+    }
+   ],
+   "n": 22
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "2% quickly",
+       "2% of 1 crore = 2 lakh. Multiply the crores by 2; the answer is in lakhs."
+      ],
+      [
+       "Heavy raw material",
+       "Iron and steel, cement, sugar: the factory is near the raw material."
+      ],
+      [
+       "Map",
+       "First the index, then the sign, last the letter."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 23
+  },
+  {
+   "t": "trap",
+   "title": "Common mistakes",
+   "items": [
+    "In the textbook the sugar industry is **heavy**. The key of one past paper gives the sugar factory as \"medium\". If the options have jaggery making or fruit processing, choose that as the medium industry.",
+    "Social responsibility is not compulsory for every small industry. There is a condition of a profit above 5 crores.",
+    "Jaggery making is medium; a sugar factory is heavy.",
+    "Sugar is agro-based, yet it is a heavy industry; silk and machinery are not small industries.",
+    "Corporate Social Responsibility is not a tax (not Income Tax or GST); it is money spent on social work."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "kind": "g2_ohm",
+ "items": [
+  {
+   "title": "Connecting resistances",
+   "goal": "Series: add; parallel, n equal ones: R ÷ n",
+   "demo": {
+    "title": "Effective resistance",
+    "q": "Three resistances of 12 ohm each are connected in parallel. What is the effective resistance?",
+    "opts": {
+     "A": "36 ohm",
+     "B": "4 ohm",
+     "C": "12 ohm",
+     "D": "3 ohm"
+    },
+    "steps": [
+     {
+      "h": "Step 1: know the connection",
+      "board": [
+       "Parallel: 1 ÷ R = 1 ÷ 12 + 1 ÷ 12 + 1 ÷ 12",
+       "= 3 ÷ 12 = 1 ÷ 4"
+      ]
+     },
+     {
+      "h": "Step 2: R",
+      "board": [
+       "R = 4 ohm",
+       "Trick: equal ones in parallel, 12 ÷ 3 = 4"
+      ],
+      "again": "In parallel the current gets more paths, so the resistance becomes less."
+     }
+    ],
+    "answer": "So the correct answer is B, 4 ohm.",
+    "trap": "36 ohm is the sum for a series connection."
+   }
+  }
+ ]
+}

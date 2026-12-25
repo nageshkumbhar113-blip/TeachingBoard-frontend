@@ -1,0 +1,36 @@
+{
+ "kind": "n8m_cbrtDec",
+ "items": [
+  {
+   "title": "Cube root of a decimal",
+   "goal": "Divide the number of decimal places by 3",
+   "demo": {
+    "title": "Cube root",
+    "q": "∛0.343 = ?",
+    "opts": {
+     "A": "0.07",
+     "B": "0.7",
+     "C": "7",
+     "D": "0.49"
+    },
+    "steps": [
+     {
+      "h": "Step 1: a fraction",
+      "board": [
+       "0.343 = 343 ÷ 1000"
+      ]
+     },
+     {
+      "h": "Step 2: cube root",
+      "board": [
+       "Cube root of 343 is 7, of 1000 is 10",
+       "7 ÷ 10 = 0.7"
+      ]
+     }
+    ],
+    "answer": "So the correct answer is B, 0.7.",
+    "trap": "The cube of 0.07 is 0.000343; count the decimal places."
+   }
+  }
+ ]
+}

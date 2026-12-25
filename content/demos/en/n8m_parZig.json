@@ -1,0 +1,38 @@
+{
+ "kind": "n8m_parZig",
+ "items": [
+  {
+   "title": "Angle at a point between two parallel lines",
+   "goal": "Middle angle = sum of the alternate angles on both sides",
+   "demo": {
+    "title": "The Z figure",
+    "q": "l ∥ m. A line at 40° to the upper line and a line at 30° to the lower line meet at E. ∠AEC = ?",
+    "opts": {
+     "A": "70°",
+     "B": "110°",
+     "C": "10°",
+     "D": "140°"
+    },
+    "steps": [
+     {
+      "h": "Step 1: a parallel line through E",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 170\" width=\"320\" height=\"170\"><line x1=\"20\" y1=\"30\" x2=\"300\" y2=\"30\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"20\" y1=\"150\" x2=\"300\" y2=\"150\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"80\" y1=\"30\" x2=\"190\" y2=\"90\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"190\" y1=\"90\" x2=\"100\" y2=\"150\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"190\" y1=\"90\" x2=\"300\" y2=\"90\" stroke=\"#868e96\" stroke-dasharray=\"5 4\"/><text x=\"70\" y=\"22\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" >A</text><text x=\"205\" y=\"94\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" >E</text><text x=\"90\" y=\"165\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" >C</text><text x=\"112\" y=\"48\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" fill=\"#e8590c\" font-weight=\"700\">40°</text><text x=\"120\" y=\"140\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" fill=\"#e8590c\" font-weight=\"700\">30°</text><text x=\"160\" y=\"92\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" fill=\"#e8590c\" font-weight=\"700\">?</text></svg>",
+      "board": [
+       "Through E draw a line parallel to l"
+      ]
+     },
+     {
+      "h": "Step 2: add",
+      "board": [
+       "Upper part 40° (alternate angle)",
+       "Lower part 30° (alternate angle)",
+       "40 + 30 = 70°"
+      ]
+     }
+    ],
+    "answer": "So the correct answer is A, 70°.",
+    "trap": "110° is the supplementary angle; see which angle is asked in the figure."
+   }
+  }
+ ]
+}

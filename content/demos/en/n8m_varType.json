@@ -1,0 +1,30 @@
+{
+ "kind": "n8m_varType",
+ "items": [
+  {
+   "title": "Type of variation",
+   "goal": "One doubled, the other doubled → direct; the other half → inverse",
+   "demo": {
+    "title": "Find the type",
+    "q": "Which pair is in inverse variation?",
+    "opts": {
+     "A": "Number of articles and total cost",
+     "B": "Number of workers and days to finish the work",
+     "C": "Time and distance at uniform speed",
+     "D": "Radius and circumference of a circle"
+    },
+    "steps": [
+     {
+      "h": "Step 1: double it and see",
+      "board": [
+       "Workers doubled → days become half",
+       "So it is inverse variation"
+      ]
+     }
+    ],
+    "answer": "So the correct answer is B.",
+    "trap": "In the other pairs both quantities increase together, so they are in direct variation."
+   }
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "kind": "n8q_letArith",
+ "items": [
+  {
+   "title": "Letters for digits: a product",
+   "goal": "BBB = B × 111 = B × 3 × 37",
+   "demo": {
+    "title": "Find D",
+    "q": "Each letter is a different digit. If AP × DP = BBB, then D = ?",
+    "opts": {
+     "A": "1",
+     "B": "2",
+     "C": "4",
+     "D": "9"
+    },
+    "steps": [
+     {
+      "h": "Step 1: factors of BBB",
+      "board": [
+       "BBB = B × 111 = B × 3 × 37",
+       "So one number is 37, and P = 7"
+      ]
+     },
+     {
+      "h": "Step 2: the other number",
+      "board": [
+       "It also ends in 7: 17, 27, 47 and so on",
+       "37 × 27 = 999 → B = 9 ✓",
+       "37 × 17 = 629 (not three equal digits)"
+      ]
+     },
+     {
+      "h": "Step 3: answer",
+      "board": [
+       "The numbers are 27 and 37, so D is 2 or 3",
+       "Only 2 is in the options: D = 2, A = 3, B = 9"
+      ]
+     }
+    ],
+    "answer": "So the correct answer is B, 2.",
+    "trap": "A and D cannot both be 3. The digit of each letter is different."
+   }
+  }
+ ]
+}

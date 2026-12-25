@@ -1,0 +1,37 @@
+{
+ "kind": "n8x_scale",
+ "items": [
+  {
+   "title": "Map scale",
+   "goal": "In a numerical scale both sides are in the same unit",
+   "demo": {
+    "title": "Distance on the ground",
+    "q": "The scale of a map is 1 cm = 5 km. The distance on the map is 4.5 cm. What is the distance on the ground?",
+    "opts": {
+     "A": "9 km",
+     "B": "22.5 km",
+     "C": "45 km",
+     "D": "4.5 km"
+    },
+    "steps": [
+     {
+      "h": "Step 1: multiply",
+      "board": [
+       "4.5 × 5 = 22.5 km"
+      ]
+     },
+     {
+      "h": "Step 2: numerical scale",
+      "board": [
+       "1 cm = 5 km = 5,00,000 cm",
+       "Numerical scale 1 : 5,00,000"
+      ],
+      "again": "1 km = 1,00,000 cm."
+     }
+    ],
+    "answer": "So the correct answer is B, 22.5 km.",
+    "trap": "9 km means 4.5 was multiplied by 2; the scale is 5 km."
+   }
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "kind": "g2_chainSale",
+ "items": [
+  {
+   "title": "Chain of sales",
+   "goal": "Going back, divide by each multiplier",
+   "demo": {
+    "title": "Cost price of A",
+    "q": "A sold an article to B at 20% profit. B sold it to C at 10% profit. C paid 1320 rupees. What was the cost price of A?",
+    "opts": {
+     "A": "1000",
+     "B": "1100",
+     "C": "1056",
+     "D": "900"
+    },
+    "steps": [
+     {
+      "h": "Step 1: cost price of B",
+      "board": [
+       "1320 ÷ 1.1 = 1200"
+      ]
+     },
+     {
+      "h": "Step 2: cost price of A",
+      "board": [
+       "1200 ÷ 1.2 = 1000"
+      ],
+      "again": "In every sale the price grew by a multiplier. So going back, divide by the same multiplier. Do not subtract 30%."
+     }
+    ],
+    "answer": "So the correct answer is A, 1000.",
+    "trap": "Do not take 30% off 1320 and get 924."
+   }
+  }
+ ]
+}

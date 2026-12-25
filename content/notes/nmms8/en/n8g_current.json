@@ -1,0 +1,855 @@
+{
+ "id": "n8g_current",
+ "lesson": "सागरी प्रवाह",
+ "full": 1,
+ "title": "Ocean Currents",
+ "sub": "Surface and deep currents, warm and cold currents, factors that decide direction, currents of each ocean, effects, Sargasso Sea",
+ "read_min": 40,
+ "paper_q": "About 1.2 questions",
+ "src": "Balbharati Std 7-8 (own words); past NMMS papers 2020-2026",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 2,
+     "topic": "Ocean current → Type",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_g_current_what",
+      "n8f_g_current_who",
+      "n8f_g_current_not",
+      "n8f_g_current_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Topic → Information",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_g_current_what",
+      "n8f_g_current_who",
+      "n8f_g_current_not",
+      "n8f_g_current_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Correct / wrong statement",
+     "form": "Statements",
+     "keys": [
+      "n8f_g_current_ok",
+      "n8f_g_current_bad",
+      "n8f_g_current_two",
+      "n8f_g_current_all"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Mixed questions of this topic",
+     "form": "Extra practice",
+     "keys": [
+      "tc_bh_ocean_who",
+      "tc_bh_ocean_what",
+      "tc_bh_ocean_match",
+      "tc_bh_ocean_stmt",
+      "tc_bh_ocean_ok",
+      "tc_bh_ocean_bad",
+      "tc_bh_ocean_tf",
+      "tc_bh_ocean_two"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "How the paper asks it",
+   "goal": "9 past questions, 2020-21, 2021-22, 2022-23, 2023-24, 2024-25, 2025-26",
+   "min": 2,
+   "blocks": [],
+   "say": [
+    "Past NMMS papers have asked 9 questions on this lesson. All of them are given at the end with solutions."
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Ocean Currents",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Why water flows: temperature, salinity, density"
+      },
+      {
+       "h": "Surface currents: up to 500 metres"
+      },
+      {
+       "h": "Warm and cold currents"
+      },
+      {
+       "h": "Factors of direction: winds, rotation, continents"
+      },
+      {
+       "h": "Currents of each ocean"
+      },
+      {
+       "h": "Why the Indian Ocean is different"
+      },
+      {
+       "h": "Effects on human life"
+      },
+      {
+       "h": "Deep ocean currents"
+      }
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Definitions",
+     "items": [
+      "**Ocean current:** the continuous movement of ocean water in a certain direction.",
+      "**Surface current:** a current from the surface of the sea up to a depth of 500 metres.",
+      "**Deep ocean current:** a current in water deeper than 500 metres.",
+      "**Warm current:** it flows from the equator to the poles. **Cold current:** it flows from the poles to the equator.",
+      "**Sverdrup:** the unit for measuring the discharge of a current. 1 Sverdrup = 10⁶ cubic metres per second.",
+      "**Gyres:** the areas formed by the circular pattern of currents.",
+      "**Thermohaline circulation:** the movement of deep water caused by differences in temperature and density.",
+      "**Iceberg:** a huge piece of ice that floats away from the polar region."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Why does ocean water flow?",
+   "goal": "The experiment of the heated tray",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Why does ocean water flow?",
+     "items": [
+      "**Experiment:** one corner of a tray of water was heated. The sequins floating on it began to move.",
+      "The **density** of warm water becomes **less**. Cold, heavy water takes its place. So a current is formed.",
+      "In nature this heat comes from the **sun**.",
+      "Main causes: **temperature, salinity and density** of ocean water, and the **planetary winds**."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "The journey of 28,000 toys",
+   "goal": "Currents are joined all over the world",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "The journey of 28,000 toys",
+     "items": [
+      "On 10 January **1992** a container on a ship from Hong Kong to America broke near the **Hawaii Islands**. About 28,000 rubber toys fell into the water.",
+      "In about 10 months some toys reached **Alaska**.",
+      "By 2000 some went through the Bering Strait to the **Arctic**.",
+      "In 2003 some reached the east coast of America. By 2007 some reached the west coast of **Europe**.",
+      "They made this journey only because of ocean currents."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Surface ocean currents",
+   "goal": "The upper layer of 500 metres",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Surface ocean currents",
+     "items": [
+      "The heat of the sun reaches a depth of up to **500 metres**. This is the upper layer.",
+      "About **10%** of the water of the oceans flows in surface currents.",
+      "The unit of discharge is the **Sverdrup**. 1 Sverdrup = **10⁶ (ten lakh) cubic metres per second**.",
+      "The general velocity is **2 to 10 km per hour**. The velocity is low, but the water carried is immense.",
+      "They do not flow very close to the coast. They flow near the lower limit of the continental shelf."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Warm and cold currents",
+   "goal": "Know them from their direction",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 330\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"70\" y=\"0\" width=\"290\" height=\"330\" fill=\"#eaf6fd\" stroke=\"none\" stroke-width=\"1.5\"/><path d=\"M0 0 H90 Q60 80 74 165 Q96 230 70 330 H0z\" fill=\"#e3cfa4\" stroke=\"#8a6d3b\" stroke-width=\"2\"/><path d=\"M430 0 H340 Q366 90 350 165 Q336 240 362 330 H430z\" fill=\"#e3cfa4\" stroke=\"#8a6d3b\" stroke-width=\"2\"/><line x1=\"74\" y1=\"165\" x2=\"350\" y2=\"165\" stroke=\"#555\" stroke-width=\"1.5\"/><text x=\"215\" y=\"160\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">Equator</text>\n<line x1=\"300\" y1=\"142\" x2=\"137.0\" y2=\"142.0\" stroke=\"#c0392b\" stroke-width=\"4\"/><polygon points=\"130,142 138.1,138.1 138.1,145.9\" fill=\"#c0392b\"/><line x1=\"112\" y1=\"132\" x2=\"112.0\" y2=\"53.0\" stroke=\"#c0392b\" stroke-width=\"4\"/><polygon points=\"112,46 115.9,54.1 108.1,54.1\" fill=\"#c0392b\"/><line x1=\"126\" y1=\"34\" x2=\"283.0\" y2=\"34.0\" stroke=\"#c0392b\" stroke-width=\"4\"/><polygon points=\"290,34 281.9,37.9 281.9,30.1\" fill=\"#c0392b\"/><line x1=\"316\" y1=\"46\" x2=\"316.0\" y2=\"123.0\" stroke=\"#1e6bd6\" stroke-width=\"4\"/><polygon points=\"316,130 312.1,121.9 319.9,121.9\" fill=\"#1e6bd6\"/>\n<line x1=\"300\" y1=\"186\" x2=\"137.0\" y2=\"186.0\" stroke=\"#c0392b\" stroke-width=\"4\"/><polygon points=\"130,186 138.1,182.1 138.1,189.9\" fill=\"#c0392b\"/><line x1=\"112\" y1=\"198\" x2=\"112.0\" y2=\"277.0\" stroke=\"#c0392b\" stroke-width=\"4\"/><polygon points=\"112,284 108.1,275.9 115.9,275.9\" fill=\"#c0392b\"/><line x1=\"126\" y1=\"298\" x2=\"283.0\" y2=\"298.0\" stroke=\"#1e6bd6\" stroke-width=\"4\"/><polygon points=\"290,298 281.9,301.9 281.9,294.1\" fill=\"#1e6bd6\"/><line x1=\"316\" y1=\"284\" x2=\"316.0\" y2=\"205.0\" stroke=\"#1e6bd6\" stroke-width=\"4\"/><polygon points=\"316,198 319.9,206.1 312.1,206.1\" fill=\"#1e6bd6\"/>\n<text x=\"215\" y=\"78\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">N. Hemisphere</text><text x=\"215\" y=\"96\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">clockwise</text><text x=\"215\" y=\"236\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">S. Hemisphere</text><text x=\"215\" y=\"254\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">anti-clockwise</text><text x=\"34\" y=\"90\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Land</text><text x=\"392\" y=\"90\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Land</text><text x=\"215\" y=\"18\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">East, due to Westerlies</text>\n<line x1=\"8\" y1=\"312\" x2=\"28\" y2=\"312\" stroke=\"#c0392b\" stroke-width=\"4\"/><text x=\"32\" y=\"316\" fill=\"#222\" font-size=\"11\">Warm</text><line x1=\"372\" y1=\"312\" x2=\"392\" y2=\"312\" stroke=\"#1e6bd6\" stroke-width=\"4\"/><text x=\"396\" y=\"316\" fill=\"#222\" font-size=\"11\">Cold</text></svg>",
+       "say": "Equatorial currents flow from east to west. Currents move clockwise in the Northern Hemisphere and anti-clockwise in the Southern Hemisphere."
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Comparison",
+     "head": [
+      "Point",
+      "Warm current",
+      "Cold current"
+     ],
+     "rows": [
+      [
+       "Direction",
+       "From the equator to the poles",
+       "From the poles to the equator"
+      ],
+      [
+       "Coast",
+       "Generally the east coast of continents",
+       "Generally the west coast of continents"
+      ],
+      [
+       "Climate",
+       "Warm; rainfall increases",
+       "Low rainfall; deserts"
+      ],
+      [
+       "Danger",
+       "—",
+       "Brings icebergs"
+      ]
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Factors that decide direction and velocity",
+   "goal": "Three factors",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Factors that decide direction and velocity",
+     "items": [
+      "**Planetary winds:** because of the Westerlies, currents in the mid-latitudes flow **from west to east**. Equatorial currents flow **from east to west**.",
+      "**Rotation of the earth:** currents move **clockwise** in the Northern Hemisphere and **anti-clockwise** in the Southern Hemisphere.",
+      "**Continental structure:** the shape of the coastline changes the direction of a current.",
+      "All these together form **circular patterns** of currents."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Currents of each ocean",
+   "goal": "Name, type, ocean",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Main currents",
+     "head": [
+      "Ocean",
+      "Warm",
+      "Cold"
+     ],
+     "rows": [
+      [
+       "Atlantic",
+       "Gulf Stream, Brazil",
+       "Labrador, Canary, Benguela, Falkland"
+      ],
+      [
+       "Pacific",
+       "Kuroshio, East Australian, Alaska",
+       "**Oyashio**, California, Peru (Humboldt)"
+      ],
+      [
+       "Indian",
+       "**Somali**, Agulhas",
+       "West Australian"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "The **Labrador** current is in the North Atlantic Ocean.",
+      "**Somali** and Agulhas flow on the **east** side of Africa. Benguela flows on the **west** (south-west) side.",
+      "Kuroshio is warm, Oyashio is cold. The two meet near Japan."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Why is the Indian Ocean different?",
+   "goal": "Influence of the monsoon winds",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Why is the Indian Ocean different?",
+     "items": [
+      "The circular flow is similar in the Pacific and the Atlantic. In the Indian Ocean it is different.",
+      "Reason 1: it is **surrounded by land in the north**.",
+      "Reason 2: the **monsoon winds** influence it greatly. They change their direction with the season.",
+      "In the northern Indian Ocean currents flow **clockwise in summer** and in the **opposite direction in winter**."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Effects on human life",
+   "goal": "Climate, fishing, transport",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 180\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"430\" height=\"180\" fill=\"#eaf6fd\" stroke=\"none\" stroke-width=\"1.5\"/><path d=\"M0 0 H120 Q80 50 110 90 Q60 110 40 180 H0z\" fill=\"#e3cfa4\" stroke=\"#8a6d3b\" stroke-width=\"2\"/><text x=\"34\" y=\"60\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">North</text><text x=\"36\" y=\"76\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">America</text><line x1=\"190\" y1=\"10\" x2=\"173.9\" y2=\"67.3\" stroke=\"#1e6bd6\" stroke-width=\"5\"/><polygon points=\"172,74 170.4,65.1 178.0,67.3\" fill=\"#1e6bd6\"/><text x=\"204\" y=\"30\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">Labrador: cold</text><line x1=\"80\" y1=\"168\" x2=\"160.5\" y2=\"104.3\" stroke=\"#c0392b\" stroke-width=\"5\"/><polygon points=\"166,100 162.1,108.1 157.2,102.0\" fill=\"#c0392b\"/><text x=\"112\" y=\"172\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">Gulf: warm</text><ellipse cx=\"190\" cy=\"88\" rx=\"40\" ry=\"20\" fill=\"#bdc3c7\" opacity=\"0.85\"/><text x=\"190\" y=\"92\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Dense fog</text><text x=\"252\" y=\"80\" fill=\"#222\" font-size=\"12\">Near Newfoundland</text><text x=\"252\" y=\"100\" fill=\"#222\" font-size=\"12\">• Large fishing area</text><text x=\"252\" y=\"118\" fill=\"#222\" font-size=\"12\">• Grand Bank</text><text x=\"252\" y=\"136\" fill=\"#222\" font-size=\"12\">• Danger to ships</text></svg>",
+       "say": "The warm Gulf Stream and the cold Labrador current meet near Newfoundland island. There is dense fog and a large fishing ground."
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Effects",
+     "head": [
+      "Cause",
+      "Effect",
+      "Example"
+     ],
+     "rows": [
+      [
+       "Warm current in a cold region",
+       "Warmer climate; ports do not freeze",
+       "Western Europe, southern Alaska, Japan"
+      ],
+      [
+       "Cold current near a coast",
+       "Low rainfall, desert",
+       "Peru, Chile, south-west Africa"
+      ],
+      [
+       "Warm + cold meet",
+       "Dense fog and a fishing ground",
+       "Grand Bank, Dogger Bank"
+      ],
+      [
+       "Ship goes with the current",
+       "Saves time and fuel",
+       "Water transport"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "Plankton and algae grow where the currents meet. They are the food of fish.",
+      "**Dogger Bank** is near Europe, **Grand Bank** near North America.",
+      "Ports on the east coast of Canada freeze in winter because the **cold Labrador current** flows there."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Sargasso Sea",
+   "goal": "A sea without a coast",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Sargasso Sea",
+     "items": [
+      "It is a part of the **Atlantic Ocean**. There is **no land** on its boundaries; only currents surround it.",
+      "The water here is **still**.",
+      "It gets its name from a seaweed called **Sargassum**.",
+      "Width **1100 km**, length **3200 km**."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Deep ocean currents",
+   "goal": "The conveyor belt of the oceans",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 190\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"20\" y=\"30\" width=\"390\" height=\"130\" fill=\"#aed6f1\" stroke=\"#5dade2\" stroke-width=\"1.5\"/><rect x=\"20\" y=\"30\" width=\"390\" height=\"34\" fill=\"#d6eaf8\" stroke=\"#5dade2\" stroke-width=\"1.5\"/><text x=\"26\" y=\"22\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Near Greenland</text><text x=\"404\" y=\"22\" text-anchor=\"end\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Antarctica</text><line x1=\"370\" y1=\"50\" x2=\"87.0\" y2=\"50.0\" stroke=\"#c0392b\" stroke-width=\"4\"/><polygon points=\"80,50 88.1,46.1 88.1,53.9\" fill=\"#c0392b\"/><text x=\"225\" y=\"44\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Surface: up to 500 m</text><line x1=\"48\" y1=\"56\" x2=\"48.0\" y2=\"127.0\" stroke=\"#1e6bd6\" stroke-width=\"4\"/><polygon points=\"48,134 44.1,125.9 51.9,125.9\" fill=\"#1e6bd6\"/><line x1=\"66\" y1=\"142\" x2=\"363.0\" y2=\"142.0\" stroke=\"#1e6bd6\" stroke-width=\"4\"/><polygon points=\"370,142 361.9,145.9 361.9,138.1\" fill=\"#1e6bd6\"/><line x1=\"388\" y1=\"134\" x2=\"388.0\" y2=\"63.0\" stroke=\"#1e6bd6\" stroke-width=\"4\"/><polygon points=\"388,56 391.9,64.1 384.1,64.1\" fill=\"#1e6bd6\"/><text x=\"60\" y=\"98\" fill=\"#222\" font-size=\"12\">Cold, heavy</text><text x=\"60\" y=\"114\" fill=\"#222\" font-size=\"12\">water sinks</text><text x=\"378\" y=\"98\" text-anchor=\"end\" fill=\"#222\" font-size=\"12\">Nutrient-rich</text><text x=\"378\" y=\"114\" text-anchor=\"end\" fill=\"#222\" font-size=\"12\">water rises</text><text x=\"215\" y=\"132\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Deep ocean current</text><text x=\"215\" y=\"180\" text-anchor=\"middle\" fill=\"#555\" font-size=\"12\">One round takes about 500 years</text></svg>",
+       "say": "Cold and heavy water sinks near Greenland. It travels in the deep up to Antarctica and rises again. This takes about 500 years."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Deep ocean currents",
+     "items": [
+      "Cause: **differences in the temperature and density** of water. This is called **thermohaline circulation**.",
+      "Surface water sinks between Greenland and Europe. It travels in the deep up to **Antarctica** and rises further on.",
+      "The complete **redistribution** of ocean water takes about **500 years**.",
+      "Warm water goes to the bottom and cold water **rich in nutrients** comes to the surface."
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Ocean current → Type",
+   "goal": "9 rows, from the book",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Ocean current → Type",
+     "head": [
+      "Ocean current",
+      "Type",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Gulf Stream",
+       "Warm",
+       "Atlantic; meets the Labrador current near Newfoundland"
+      ],
+      [
+       "Labrador current",
+       "Cold",
+       "North Atlantic; brings icebergs"
+      ],
+      [
+       "Kuroshio current",
+       "Warm",
+       "The coast of Japan is warm"
+      ],
+      [
+       "Brazil current",
+       "Warm",
+       "East coast of South America"
+      ],
+      [
+       "East Australian current",
+       "Warm",
+       "East coast of Australia"
+      ],
+      [
+       "Agulhas current",
+       "Warm",
+       "South-east coast of Africa"
+      ],
+      [
+       "California current",
+       "Cold",
+       "West coast of North America"
+      ],
+      [
+       "Peru current",
+       "Cold",
+       "West coast of South America"
+      ],
+      [
+       "Benguela current",
+       "Cold",
+       "South-west coast of Africa"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "Warm or cold? Currents going from the equator to the poles are generally warm; those coming from the poles to the equator are cold. Remember the pair: Gulf Stream (warm) + Labrador (cold) = dense fog near Newfoundland."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Warm or cold? Currents going from the equator to the poles are generally warm; those coming"
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Topic → Information",
+   "goal": "6 rows, from the book",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Topic → Information",
+     "head": [
+      "Topic",
+      "Information",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "General velocity of ocean currents",
+       "2 to 10 km per hour",
+       "The velocity is low, but the water carried is immense"
+      ],
+      [
+       "Depth of surface ocean currents",
+       "Up to 500 metres from the surface of the sea",
+       "Deep currents are below that"
+      ],
+      [
+       "Water that flows in surface currents",
+       "About 10 % of the water of the oceans",
+       "Horizontal movement"
+      ],
+      [
+       "Unit for measuring the discharge of a current",
+       "Sverdrup: 1 Sverdrup = 10 lakh cubic metres per second",
+       "10⁶ m³/sec"
+      ],
+      [
+       "Sargasso Sea",
+       "A part of the Atlantic with no land boundaries, surrounded by currents",
+       "Circular pattern"
+      ],
+      [
+       "The area near Newfoundland island",
+       "The warm Gulf Stream and the cold Labrador current meet; dense fog",
+       "A problem for transport"
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "General velocity of ocean currents: 2 to 10 km per hour."
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Correct and wrong statements",
+   "goal": "One changed word makes a statement wrong",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Statements",
+     "head": [
+      "Correct ✓",
+      "Wrong ✗ (the trap)"
+     ],
+     "rows": [
+      [
+       "Because of the rotation of the earth, currents move in the clockwise direction in the Northern Hemisphere.",
+       "Currents move in the anti-clockwise direction in the Northern Hemisphere."
+      ],
+      [
+       "In the northern Indian Ocean currents flow clockwise in summer and in the opposite direction in winter.",
+       "In the northern Indian Ocean currents flow in the same direction all the year."
+      ],
+      [
+       "Equatorial currents flow from east to west.",
+       "Equatorial currents flow from west to east."
+      ],
+      [
+       "Precipitation is low on the coasts near cold currents.",
+       "It rains heavily on the coasts near cold currents."
+      ],
+      [
+       "Dense fog is formed where warm and cold currents meet.",
+       "The air stays clear where warm and cold currents meet."
+      ],
+      [
+       "Water transport along the direction of the current saves time and fuel.",
+       "Water transport along the direction of the current needs more fuel."
+      ],
+      [
+       "Surface ocean currents are generally formed in the equatorial region.",
+       "Surface ocean currents are formed in the polar region."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "In every statement look closely at who, what and when."
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Assertion and reason",
+   "goal": "Is the reason right, and is it the real reason?",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Examples",
+     "head": [
+      "Assertion (A)",
+      "Reason (R)",
+      "Verdict"
+     ],
+     "rows": [
+      [
+       "There is dense fog near Newfoundland.",
+       "The warm Gulf Stream and the cold Labrador current meet there.",
+       "Both correct, R explains A. Meeting of warm and cold"
+      ],
+      [
+       "Icebergs come along with cold ocean currents.",
+       "Cold currents come from the polar regions.",
+       "Both correct, R explains A. A danger to ships"
+      ],
+      [
+       "The coasts of Western Europe, southern Alaska and Japan are comparatively warm.",
+       "Warm ocean currents flow there.",
+       "Both correct, R explains A. The cold is less severe"
+      ],
+      [
+       "Ocean currents move in the clockwise direction in the Northern Hemisphere.",
+       "The velocity of ocean currents is 2 to 10 km per hour.",
+       "Both correct, R does not explain A. The reason for the direction is the rotation of the earth"
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "First see whether the assertion is right, then the reason, and last whether that reason explains it."
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Types of questions and how to solve them",
+   "goal": "Know the type, then use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Type",
+      "How to know it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Warm or cold?",
+       "Name of the current",
+       "Comes from the pole = cold"
+      ],
+      [
+       "Which ocean?",
+       "Labrador, Somali, Peru",
+       "North Atlantic, Indian, Pacific"
+      ],
+      [
+       "Odd one out",
+       "Three warm, one cold",
+       "Oyashio, California, Peru are cold"
+      ],
+      [
+       "Number",
+       "Sverdrup, 500, 10%",
+       "10⁶ cubic metres; 500 metres and 500 years are different"
+      ],
+      [
+       "Effect",
+       "Region where currents meet",
+       "Dense fog and fish"
+      ],
+      [
+       "No effect",
+       "Effects on the coast",
+       "Land breezes or a rise in speed are not effects"
+      ]
+     ]
+    }
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "Follow every step",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "The discharge of a current is 30 Sverdrup. How many cubic metres of water is that in one second?",
+       "30 × 10⁶ → **3 crore cubic metres**."
+      ],
+      [
+       "A current flows at 5 km per hour. How far will a floating thing go in one day?",
+       "5 × 24 → **120 km**."
+      ],
+      [
+       "How many days will a bottle take to go 480 km at 2 km per hour?",
+       "480 ÷ 2 = 240 hours. 240 ÷ 24 → **10 days**."
+      ],
+      [
+       "Odd one out: Gulf Stream, Kuroshio, Oyashio, Brazil.",
+       "Three are warm; Oyashio comes from the pole → **Oyashio**."
+      ],
+      [
+       "There is a desert on the coast near a current. Which current can it be?",
+       "Low rainfall means a **cold current**. For example, the Peru current."
+      ],
+      [
+       "Why do the ports of Norway not freeze even in winter?",
+       "A warm current flows near Western Europe → **the climate stays warm**."
+      ],
+      [
+       "In which direction do currents move in the Southern Hemisphere?",
+       "Clockwise in the north, the opposite in the south → **anti-clockwise**."
+      ],
+      [
+       "A ship goes at 20 km/h and the current is 5 km/h. How long does it take for 100 km with the current? Against it?",
+       "With it: 100 ÷ 25 = **4 hours**. Against it: 100 ÷ 15 = **6 hours 40 minutes**."
+      ],
+      [
+       "What is the approximate area of the Sargasso Sea? (Take it as a rectangle)",
+       "1100 × 3200 → **35,20,000 sq km**."
+      ]
+     ]
+    }
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "Try it yourself",
+   "goal": "Cover the answer and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "14 questions, answer in brackets",
+     "items": [
+      "Up to what depth are surface currents? [500 metres]",
+      "Unit of discharge? [Sverdrup]",
+      "1 Sverdrup = ? [10⁶ cubic metres per second]",
+      "General velocity of currents? [2 to 10 km per hour]",
+      "What type of current is Labrador? [Cold]",
+      "A warm current of the Indian Ocean? [Somali]",
+      "Warm current of Japan? [Kuroshio]",
+      "Where is the Grand Bank? [Near North America, Atlantic]",
+      "In which ocean is the Sargasso Sea? [Atlantic]",
+      "Time for redistribution of ocean water? [500 years]",
+      "Direction of equatorial currents? [From east to west]",
+      "With which currents do icebergs come? [Cold]",
+      "What per cent of the water flows in surface currents? [10%]",
+      "Another name of the Humboldt current? [Peru current]"
+     ]
+    }
+   ],
+   "n": 20
+  },
+  {
+   "t": "step",
+   "title": "Revision: the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is ready",
+     "items": [
+      "Causes: temperature, salinity, density, planetary winds, rotation, continental structure.",
+      "Warm = equator → pole. Cold = pole → equator.",
+      "Northern Hemisphere clockwise; Southern the opposite.",
+      "Surface: 500 m, 10% of the water, 2–10 km per hour.",
+      "Gulf Stream + Labrador = fog and fish near Newfoundland.",
+      "Indian Ocean: direction changes because of the monsoon.",
+      "Deep currents: Greenland → Antarctica, 500 years."
+     ]
+    }
+   ],
+   "n": 21
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Remember the cold ones",
+       "L-O-C-P-B: Labrador, Oyashio, California, Peru, Benguela are cold."
+      ],
+      [
+       "Kuro / Oya",
+       "Kuroshio is warm, Oyashio is cold. Both are near Japan."
+      ],
+      [
+       "Two 500s",
+       "500 metres of depth, 500 years for a round. Look at the unit before you answer."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 22
+  },
+  {
+   "t": "trap",
+   "title": "Common mistakes",
+   "items": [
+    "Deep ocean currents are not fast; they are extremely slow.",
+    "If the winds are Westerlies, the current goes to the east. A wind is named after the direction from which it comes.",
+    "10⁶ does not mean 106; it means ten lakh.",
+    "The Somali current is to the east of Africa, Benguela to the west.",
+    "There are cold currents on the west coasts of continents (California, Peru, Benguela), so rainfall is low there and deserts are formed."
+   ]
+  }
+ ]
+}

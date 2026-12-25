@@ -1,0 +1,962 @@
+{
+ "id": "n8i_cal",
+ "lesson": "दिनदर्शिका व वय",
+ "full": 1,
+ "title": "Calendar and age",
+ "sub": "Odd days, leap year, weekdays of festivals, logic of days, age and average",
+ "read_min": 50,
+ "paper_q": "About 3 questions",
+ "src": "Balbharati Std 7-8 (own words); past NMMS papers 2020-2026",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Day from festival dates",
+     "form": "Solve the example",
+     "keys": [
+      "festDay"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Calendar",
+     "form": "Solve the example",
+     "keys": [
+      "calendar"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Age",
+     "form": "Solve the example",
+     "keys": [
+      "age"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Sum of ages",
+     "form": "Solve the example",
+     "keys": [
+      "ageSum"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Calendar across years",
+     "form": "Solve the example",
+     "keys": [
+      "r7calYears"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Day reasoning",
+     "form": "Solve the example",
+     "keys": [
+      "r7dayLogic"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Ages",
+     "form": "Solve the example",
+     "keys": [
+      "r7age2"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "How the paper asks it",
+   "goal": "8 past questions, 2020-21, 2021-22, 2022-23, 2023-24, 2024-25, 2025-26",
+   "min": 2,
+   "blocks": [],
+   "say": [
+    "Past NMMS papers have asked 8 questions on this lesson. All of them are given at the end with solutions."
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Calendar and age",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Cycle of weekdays and the remainder method"
+      },
+      {
+       "h": "Days of the months and remainders"
+      },
+      {
+       "h": "Two dates in one year"
+      },
+      {
+       "h": "Leap year and crossing years"
+      },
+      {
+       "h": "Days to learn by heart"
+      },
+      {
+       "h": "Weekdays that come five times"
+      },
+      {
+       "h": "Logic of yesterday and tomorrow"
+      },
+      {
+       "h": "Age: line and equation"
+      },
+      {
+       "h": "Sum and average of ages"
+      }
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Definitions",
+     "items": [
+      "**Odd days (extra days):** the remainder when the total days are divided by 7.",
+      "**Leap year:** a year of 366 days. February has 29 days.",
+      "**Ordinary year:** 365 days = 52 weeks and 1 day.",
+      "**Day after tomorrow:** two days after today. **Day before yesterday:** two days before today.",
+      "**Average age:** sum of all the ages ÷ number of persons."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Cycle of weekdays",
+   "goal": "The same weekday after 7 days",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Cycle of weekdays",
+     "items": [
+      "After 7, 14, 21, 28 days the **same weekday** comes. So divide by 7 and count only the remainder.",
+      "5 September is a Tuesday. After 69 days? Remainder of 69 ÷ 7 is 6. Tuesday + 6 = Monday.",
+      "+6 is the same as −1. The day before Tuesday is Monday.",
+      "When you go back, **subtract** the days."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Remainders of the months",
+     "head": [
+      "Month",
+      "Days",
+      "Remainder"
+     ],
+     "rows": [
+      [
+       "January, March, May, July, August, October, December",
+       "31",
+       "3"
+      ],
+      [
+       "April, June, September, November",
+       "30",
+       "2"
+      ],
+      [
+       "February, ordinary year",
+       "28",
+       "0"
+      ],
+      [
+       "February, leap year",
+       "29",
+       "1"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "**Counting the days:** days left in the first month + full months in between + the last date.",
+      "5 September to 13 November: 25 + 31 + 13 = 69."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Leap year and crossing years",
+   "goal": "Ordinary +1, leap +2",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Leap year and crossing years",
+     "items": [
+      "A year divisible by 4 is a leap year. **A century year must be divisible by 400.** 2000 is a leap year, 1900 is ordinary.",
+      "One ordinary year moves the weekday ahead by **1**. If a 29 February comes in between, it moves by **2**.",
+      "**2022 → 2024:** 2 October 2022 is a Sunday. In 2023 it is Monday. By 2024 a 29 February comes in between, so Wednesday.",
+      "Then 2 October to 26 November: 29 + 26 = 55 days. Remainder 6. Wednesday + 6 = **Tuesday**.",
+      "**31 December 2019 is a Tuesday → 15 August 2022?** Up to 31 December 2021 it moves 2 + 1 = 3 days: Friday.",
+      "Then 15 August is the 227th day of 2022. Remainder 3. Friday + 3 = **Monday**."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Examples",
+     "head": [
+      "Question",
+      "Working",
+      "Answer"
+     ],
+     "rows": [
+      [
+       "5 June 2015 is Friday. 1 December 2016?",
+       "2016 is leap: +2 = Sunday. 179 days, remainder 4",
+       "Thursday"
+      ],
+      [
+       "28 Feb 2024 is Wednesday. 28 Feb 2029?",
+       "5 years + two times 29 February = 7",
+       "Wednesday"
+      ],
+      [
+       "2 Oct 1992 is Friday. 28 Feb 1992?",
+       "217 days in between, remainder 0",
+       "Friday"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "For leap years, see only **if a 29 February comes in between**. Do not add 2 just because the year is a leap year.",
+      "**1 January and 31 December:** in an ordinary year both have the same weekday. In a leap year it is one day ahead.",
+      "**Same calendar:** go ahead year by year until the sum of the extra days can be divided by 7. Both years must be ordinary or both leap."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Days to learn by heart",
+   "goal": "The date is not given in the question",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Important days",
+     "head": [
+      "Day",
+      "Date",
+      "Day",
+      "Date"
+     ],
+     "rows": [
+      [
+       "Republic Day",
+       "26 January",
+       "Independence Day",
+       "15 August"
+      ],
+      [
+       "Marathi Language Day",
+       "27 February",
+       "Teachers' Day",
+       "5 September"
+      ],
+      [
+       "National Science Day",
+       "28 February",
+       "Gandhi Jayanti",
+       "2 October"
+      ],
+      [
+       "International Women's Day",
+       "8 March",
+       "Shastri Jayanti",
+       "2 October"
+      ],
+      [
+       "Ambedkar Jayanti",
+       "14 April",
+       "Children's Day",
+       "14 November"
+      ],
+      [
+       "Maharashtra Day",
+       "1 May",
+       "Constitution Day",
+       "26 November"
+      ],
+      [
+       "World Environment Day",
+       "5 June",
+       "World AIDS Day",
+       "1 December"
+      ],
+      [
+       "International Yoga Day",
+       "21 June",
+       "Christmas",
+       "25 December"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "26 January to 15 August: 201 days in an ordinary year, remainder 5. In a leap year the remainder is 6.",
+      "5 September to 14 November: 70 days. So Teachers' Day and Children's Day come on the **same weekday**.",
+      "Do not miss words like \"the day before Children's Day\"."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Weekdays that come five times",
+   "goal": "Find the weekday of the 1st",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 432 176\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"20\" y=\"6\" width=\"56\" height=\"24\" fill=\"#fff3bf\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"48\" y=\"23\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Su</text><rect x=\"76\" y=\"6\" width=\"56\" height=\"24\" fill=\"#fff3bf\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"104\" y=\"23\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Mo</text><rect x=\"132\" y=\"6\" width=\"56\" height=\"24\" fill=\"#fff3bf\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"160\" y=\"23\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Tu</text><rect x=\"188\" y=\"6\" width=\"56\" height=\"24\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"216\" y=\"23\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">We</text><rect x=\"244\" y=\"6\" width=\"56\" height=\"24\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"272\" y=\"23\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Th</text><rect x=\"300\" y=\"6\" width=\"56\" height=\"24\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"328\" y=\"23\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Fr</text><rect x=\"356\" y=\"6\" width=\"56\" height=\"24\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"384\" y=\"23\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Sa</text><rect x=\"20\" y=\"30\" width=\"56\" height=\"24\" fill=\"#fff\" stroke=\"#bbb\" stroke-width=\"2\"/><text x=\"48\" y=\"47\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">1</text><rect x=\"76\" y=\"30\" width=\"56\" height=\"24\" fill=\"#fff\" stroke=\"#bbb\" stroke-width=\"2\"/><text x=\"104\" y=\"47\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">2</text><rect x=\"132\" y=\"30\" width=\"56\" height=\"24\" fill=\"#fff\" stroke=\"#bbb\" stroke-width=\"2\"/><text x=\"160\" y=\"47\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">3</text><rect x=\"188\" y=\"30\" width=\"56\" height=\"24\" fill=\"#fff\" stroke=\"#bbb\" stroke-width=\"2\"/><text x=\"216\" y=\"47\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">4</text><rect x=\"244\" y=\"30\" width=\"56\" height=\"24\" fill=\"#fff\" stroke=\"#bbb\" stroke-width=\"2\"/><text x=\"272\" y=\"47\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">5</text><rect x=\"300\" y=\"30\" width=\"56\" height=\"24\" fill=\"#fff\" stroke=\"#bbb\" stroke-width=\"2\"/><text x=\"328\" y=\"47\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">6</text><rect x=\"356\" y=\"30\" width=\"56\" height=\"24\" fill=\"#fff\" stroke=\"#bbb\" stroke-width=\"2\"/><text x=\"384\" y=\"47\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">7</text><rect x=\"20\" y=\"54\" width=\"56\" height=\"24\" fill=\"#fff\" stroke=\"#bbb\" stroke-width=\"2\"/><text x=\"48\" y=\"71\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">8</text><rect x=\"76\" y=\"54\" width=\"56\" height=\"24\" fill=\"#fff\" stroke=\"#bbb\" stroke-width=\"2\"/><text x=\"104\" y=\"71\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">9</text><rect x=\"132\" y=\"54\" width=\"56\" height=\"24\" fill=\"#fff\" stroke=\"#bbb\" stroke-width=\"2\"/><text x=\"160\" y=\"71\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">10</text><rect x=\"188\" y=\"54\" width=\"56\" height=\"24\" fill=\"#fff\" stroke=\"#bbb\" stroke-width=\"2\"/><text x=\"216\" y=\"71\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">11</text><rect x=\"244\" y=\"54\" width=\"56\" height=\"24\" fill=\"#fff\" stroke=\"#bbb\" stroke-width=\"2\"/><text x=\"272\" y=\"71\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">12</text><rect x=\"300\" y=\"54\" width=\"56\" height=\"24\" fill=\"#fff\" stroke=\"#bbb\" stroke-width=\"2\"/><text x=\"328\" y=\"71\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">13</text><rect x=\"356\" y=\"54\" width=\"56\" height=\"24\" fill=\"#fff\" stroke=\"#bbb\" stroke-width=\"2\"/><text x=\"384\" y=\"71\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">14</text><rect x=\"20\" y=\"78\" width=\"56\" height=\"24\" fill=\"#fff\" stroke=\"#bbb\" stroke-width=\"2\"/><text x=\"48\" y=\"95\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">15</text><rect x=\"76\" y=\"78\" width=\"56\" height=\"24\" fill=\"#fff\" stroke=\"#bbb\" stroke-width=\"2\"/><text x=\"104\" y=\"95\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">16</text><rect x=\"132\" y=\"78\" width=\"56\" height=\"24\" fill=\"#fff\" stroke=\"#bbb\" stroke-width=\"2\"/><text x=\"160\" y=\"95\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">17</text><rect x=\"188\" y=\"78\" width=\"56\" height=\"24\" fill=\"#fff\" stroke=\"#bbb\" stroke-width=\"2\"/><text x=\"216\" y=\"95\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">18</text><rect x=\"244\" y=\"78\" width=\"56\" height=\"24\" fill=\"#fff\" stroke=\"#bbb\" stroke-width=\"2\"/><text x=\"272\" y=\"95\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">19</text><rect x=\"300\" y=\"78\" width=\"56\" height=\"24\" fill=\"#fff\" stroke=\"#bbb\" stroke-width=\"2\"/><text x=\"328\" y=\"95\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">20</text><rect x=\"356\" y=\"78\" width=\"56\" height=\"24\" fill=\"#fff\" stroke=\"#bbb\" stroke-width=\"2\"/><text x=\"384\" y=\"95\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">21</text><rect x=\"20\" y=\"102\" width=\"56\" height=\"24\" fill=\"#fff\" stroke=\"#bbb\" stroke-width=\"2\"/><text x=\"48\" y=\"119\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">22</text><rect x=\"76\" y=\"102\" width=\"56\" height=\"24\" fill=\"#fff\" stroke=\"#bbb\" stroke-width=\"2\"/><text x=\"104\" y=\"119\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">23</text><rect x=\"132\" y=\"102\" width=\"56\" height=\"24\" fill=\"#fff\" stroke=\"#bbb\" stroke-width=\"2\"/><text x=\"160\" y=\"119\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">24</text><rect x=\"188\" y=\"102\" width=\"56\" height=\"24\" fill=\"#fff\" stroke=\"#bbb\" stroke-width=\"2\"/><text x=\"216\" y=\"119\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">25</text><rect x=\"244\" y=\"102\" width=\"56\" height=\"24\" fill=\"#fff\" stroke=\"#bbb\" stroke-width=\"2\"/><text x=\"272\" y=\"119\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">26</text><rect x=\"300\" y=\"102\" width=\"56\" height=\"24\" fill=\"#fff\" stroke=\"#bbb\" stroke-width=\"2\"/><text x=\"328\" y=\"119\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">27</text><rect x=\"356\" y=\"102\" width=\"56\" height=\"24\" fill=\"#fff\" stroke=\"#bbb\" stroke-width=\"2\"/><text x=\"384\" y=\"119\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">28</text><rect x=\"20\" y=\"126\" width=\"56\" height=\"24\" fill=\"#fff3bf\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"48\" y=\"143\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">29</text><rect x=\"76\" y=\"126\" width=\"56\" height=\"24\" fill=\"#fff3bf\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"104\" y=\"143\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">30</text><rect x=\"132\" y=\"126\" width=\"56\" height=\"24\" fill=\"#fff3bf\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"160\" y=\"143\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">31</text><text x=\"216\" y=\"169\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"14\">31 days: first three weekdays come five times</text></svg>",
+       "say": "In a month of thirty one days that starts on a Sunday, Sunday, Monday and Tuesday come five times."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Weekdays that come five times",
+     "items": [
+      "**31 days:** the three weekdays of the 1st, 2nd and 3rd come five times.",
+      "**30 days:** the two weekdays of the 1st and 2nd come five times.",
+      "**29 days:** only the weekday of the 1st. **28 days:** none.",
+      "1 May is a Thursday → in May, Thursday, Friday and Saturday come five times.",
+      "2 October is a Friday → 1 October is a Thursday → Thursday, Friday, Saturday."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Yesterday, today, day after tomorrow",
+   "goal": "First find \"today\"",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Yesterday, today, day after tomorrow",
+     "items": [
+      "Yesterday was Friday → today is Saturday → the day after tomorrow is Monday.",
+      "**Going and coming back:** she went 5 days ago and will come after 4 days, on a Tuesday. In all 9 days.",
+      "Tuesday − 9 = Tuesday − 2 = she went on **Sunday**.",
+      "**Work repeated after fixed days:** a check-up every 5 days. Up to the 7th check-up there are 6 gaps = 30 days, remainder 2.",
+      "The first was on a Tuesday, so the 7th is on a **Thursday**.",
+      "**Two works on the same day:** one every 4 days and one every 6 days. LCM 12. So they come together again after 12 days."
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "For the \"nth work\" the gaps are **n − 1**. It is the same rule as for poles."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Questions on date of birth",
+   "goal": "The older one is born first",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Questions on date of birth",
+     "items": [
+      "Seeta is 8 days **younger** than Geeta. So Geeta was born 8 days **earlier**.",
+      "Seeta was born on 7 March 2000. 7 days back = 29 February (2000 is leap). One more = **28 February**.",
+      "**5 years completed on 15 August 1980:** born on 15 August 1975. A 29 February comes twice in between (1976, 1980).",
+      "Extra days 5 + 2 = 7. So the weekday of birth is **the same**.",
+      "For a person born on 29 February, the date comes only in a leap year."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Age: line and equation",
+   "goal": "Before, today, after",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Age: line and equation",
+     "items": [
+      "7 years ago Ram was 3 times as old as Shyam. Today the sum is 38. How old is Ram today?",
+      "Take away 7 years from **both**. The sum then was 38 − 14 = 24.",
+      "3 times means 3 + 1 = 4 parts. 24 ÷ 4 = 6. Ram was 18 then.",
+      "Today Ram is 18 + 7 = **25**.",
+      "**Ratio:** ages 3 : 5 with a difference of 12. The difference is 2 parts = 12, so 1 part = 6. Ages 18 and 30.",
+      "**Chain of fractions:** grandfather 36. Meera 36 × 5/6 = 30. Anu 30 × 2/3 = 20."
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "The **difference** between two ages **never changes**. But the ratio changes.",
+      "Put the age you get into the sentence of the question and check."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Sum and average of ages",
+   "goal": "The age of each one grows",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 432 110\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"30\" y1=\"56\" x2=\"410\" y2=\"56\" stroke=\"#222\" stroke-width=\"3\"/><circle cx=\"70\" cy=\"56\" r=\"9\" fill=\"#c0392b\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"70\" y=\"34\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">4 years ago</text><text x=\"70\" y=\"90\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"18\">29</text><circle cx=\"210\" cy=\"56\" r=\"9\" fill=\"#1e7d32\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"210\" y=\"34\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Today</text><text x=\"210\" y=\"90\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"18\">41</text><circle cx=\"360\" cy=\"56\" r=\"9\" fill=\"#c0392b\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"360\" y=\"34\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">After 7 years</text><text x=\"360\" y=\"90\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"18\">62</text><text x=\"140\" y=\"50\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"13\">+ 3 × 4</text><text x=\"285\" y=\"50\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"13\">+ 3 × 7</text><text x=\"216\" y=\"106\" text-anchor=\"middle\" fill=\"#222\" font-size=\"13\">Sum of the ages of three</text></svg>",
+       "say": "Four years ago the sum for three persons was twenty nine. Today it is forty one. After seven years it will be sixty two."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Sum and average of ages",
+     "items": [
+      "**Sum:** change = persons × years. 3 persons, 4 + 7 = 11 years → 33 more. 29 + 33 = 62.",
+      "**Average with the teacher:** the average of 28 children is 12. With the teacher it is 13.",
+      "New total 29 × 13 = 377. Old total 28 × 12 = 336. Teacher 377 − 336 = **41**.",
+      "**Trick:** age of the teacher = new average + number of children × rise = 13 + 28 × 1 = 41.",
+      "**The average age** too grows by 1 each year, if the persons are the same."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Formulae",
+   "goal": "all formulae in one table",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulae",
+     "head": [
+      "What",
+      "Formula",
+      "Signs / unit"
+     ],
+     "rows": [
+      [
+       "Extra days",
+       "remainder of total days ÷ 7",
+       "weekday moves ahead by that"
+      ],
+      [
+       "Ordinary year",
+       "365 days → 1 weekday ahead",
+       "52 weeks + 1"
+      ],
+      [
+       "Leap year",
+       "366 days → 2 weekdays ahead",
+       "only if 29 February comes in between"
+      ],
+      [
+       "Leap years in 100 years",
+       "24, or 25 if the century year is divisible by 400",
+       "25 from 1901 to 2000"
+      ],
+      [
+       "Sum of ages",
+       "old sum + persons × years",
+       "29 + 3 × 11"
+      ],
+      [
+       "Age of the new person",
+       "new average + old number × rise",
+       "13 + 28 × 1"
+      ],
+      [
+       "Day of the nth work",
+       "(n − 1) × gap",
+       "then the remainder by 7"
+      ]
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Day from festival dates",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "First find the weekday of the 1st. In a 31-day month the first 3 weekdays come 5 times; in 30 days the first 2."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "Drop the multiples of 7; count only the remainder."
+     ]
+    }
+   ],
+   "say": [
+    "The same weekday comes back every 7 days. So divide the days by 7 — the"
+   ],
+   "keys": [
+    "festDay"
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Calendar",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "Divide each month's days by 7 and keep only the remainder: 31 → 3, 30 → 2, 28 → 0, 29 → 1. Then add the remainders."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "Count: the rest of the first month + the months between + the last date."
+     ]
+    }
+   ],
+   "say": [
+    "The same weekday comes back every 7 days. So divide the days by 7 — the"
+   ],
+   "keys": [
+    "calendar"
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Age",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "Check the options backwards: take one as the answer and test every condition of the question — the one that passes all is right."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "Draw a time line: before — today — after, and write each age on it."
+     ]
+    }
+   ],
+   "say": [
+    "Birthdays come for everyone together: mother and son both grow 1 year older every year, so"
+   ],
+   "keys": [
+    "age"
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Sum of ages",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "Total years 8 + 8 = 16; 3 people → 3 × 16 = 48 more. 53 + 48 = 101."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "People × total years — in one line."
+     ]
+    }
+   ],
+   "say": [
+    "Every year each person gets 1 year older. So the sum of 4 people's ages grows"
+   ],
+   "keys": [
+    "ageSum"
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Calendar across years",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "155 days = 22 weeks + 1 → Saturday + 1 = Sunday."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "Leap year: divisible by 4 (a century by 400)."
+     ]
+    }
+   ],
+   "say": [
+    "Each day the weekday moves one on; after 7 days it is the same. So divide"
+   ],
+   "keys": [
+    "r7calYears"
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Day reasoning",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "The 1st check is day 0; up to the 6th there are 5 gaps × 3 = 15 days; 15 ÷ 7 → remainder 1 → Tuesday."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "Turn the week wheel (Sun Mon Tue ) on your fingers."
+     ]
+    }
+   ],
+   "say": [
+    "Take today as 0: yesterday −1, the day before yesterday −2, tomorrow +1. Add all the"
+   ],
+   "keys": [
+    "r7dayLogic"
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "Ages",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "The teacher has the new average (13) plus enough to lift every child by 1: 25 × 1 = 25. 13 + 25 = 38."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "Check back: new total ÷ new number = new average?"
+     ]
+    }
+   ],
+   "say": [
+    "Average = total ÷ number. When someone joins or years pass, work with the total age"
+   ],
+   "keys": [
+    "r7age2"
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "Types of questions and how to solve them",
+   "goal": "Know the type, then use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Type",
+      "How to know it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Weekday in the same year",
+       "Two festivals",
+       "Count the days, remainder by 7"
+      ],
+      [
+       "Crossing years",
+       "2022 → 2024",
+       "+1, +2 and then months"
+      ],
+      [
+       "Weekday that comes 5 times",
+       "\"which days come 5 times\"",
+       "Weekday of the 1st"
+      ],
+      [
+       "Logic of days",
+       "Yesterday, tomorrow",
+       "First find today"
+      ],
+      [
+       "Date of birth",
+       "\"younger by 8 days\"",
+       "Younger = born later"
+      ],
+      [
+       "Age",
+       "Before or after",
+       "Change the years of both"
+      ],
+      [
+       "Average",
+       "With the teacher",
+       "New total − old total"
+      ]
+     ]
+    }
+   ],
+   "n": 20
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "Follow every step",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "26 January 2026 is a Monday. What weekday is 15 August of that year?",
+       "5 + 28 + 31 + 30 + 31 + 30 + 31 + 15 = 201. Remainder 5. Monday + 5 → **Saturday**."
+      ],
+      [
+       "21 June 2026 is a Sunday. What is 21 June 2028?",
+       "+1 in 2027, +2 in 2028 because of 29 February. In all +3 → **Wednesday**."
+      ],
+      [
+       "1 March is a Sunday. Which weekdays come 5 times in March?",
+       "31 days, the first three weekdays → **Sunday, Monday, Tuesday**."
+      ],
+      [
+       "The day before yesterday was Wednesday. What day is tomorrow?",
+       "Wednesday + 2 = today Friday → **Saturday**."
+      ],
+      [
+       "Today is Monday. What day is it after 100 days?",
+       "Remainder of 100 ÷ 7 is 2 → **Wednesday**."
+      ],
+      [
+       "A mother is 4 times as old as her son. After 5 years she will be 3 times as old. How old is the son today?",
+       "4x + 5 = 3(x + 5). x = 10 → **10 years**."
+      ],
+      [
+       "The average age of three brothers is 14. With their sister it is 15. How old is the sister?",
+       "4 × 15 − 3 × 14 = 60 − 42 → **18 years**."
+      ],
+      [
+       "The average age of a family of 5 is 24 today. What was the sum 4 years ago?",
+       "Today 5 × 24 = 120. 120 − 5 × 4 → **100**."
+      ],
+      [
+       "Two works are done every 3 days and every 5 days. Both were done today, Monday. On which weekday will they come together again?",
+       "LCM 15. Remainder 1 → **Tuesday**."
+      ],
+      [
+       "Is 2100 a leap year?",
+       "It is divisible by 100 but not by 400 → **no**."
+      ],
+      [
+       "Rama is older than Uma by 10 days. Uma was born on 5 March 2023. When was Rama born?",
+       "Older means earlier. 5 days back is 28 February. 5 more → **23 February**."
+      ]
+     ]
+    }
+   ],
+   "n": 21
+  },
+  {
+   "t": "step",
+   "title": "Try it yourself",
+   "goal": "Cover the answer and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "14 questions, answer in brackets",
+     "items": [
+      "Today is Saturday. After 45 days? [Tuesday]",
+      "1 January 2023 is a Sunday. 1 January 2024? [Monday]",
+      "1 January 2024 is a Monday. 1 January 2025? [Wednesday]",
+      "15 August 2023 is a Tuesday. 15 August 2024? [Thursday]",
+      "Was 1900 a leap year? [no]",
+      "In a month of 30 days the 1st is a Friday. Weekdays that come 5 times? [Friday, Saturday]",
+      "Teachers' Day is on a Friday. Children's Day of that year? [Friday]",
+      "The average of 30 children is 12. With the teacher it is 13. Age of the teacher? [43]",
+      "Ages are 2 : 3, sum 45. The smaller age? [18]",
+      "6 years ago the sum for 4 persons was 50. Today? [74]",
+      "Today is Tuesday. 10 days ago? [Saturday]",
+      "Medicine every 6 days. The first on a Monday. The 5th? [Thursday]",
+      "In an ordinary year 1 January is a Wednesday. 31 December? [Wednesday]",
+      "Grandfather is 60. Father is 2/3 of that, the son is 1/4 of the father. The son? [10]"
+     ]
+    }
+   ],
+   "n": 22
+  },
+  {
+   "t": "step",
+   "title": "Revision: the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is ready",
+     "items": [
+      "Divide by 7 and count the remainder.",
+      "Remainders of the months are 3, 2, 0 or 1.",
+      "Ordinary year +1. If a 29 February comes in between, +2.",
+      "A century year must be divisible by 400.",
+      "In 31 days the first three weekdays come five times.",
+      "Younger means born later.",
+      "The difference of ages stays the same.",
+      "In a sum add persons × years."
+     ]
+    }
+   ],
+   "n": 23
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "+6 means −1",
+       "If the remainder is 6, just take the day before. Remainder 5 means −2."
+      ],
+      [
+       "Dates with the same weekday",
+       "4 April, 6 June, 8 August, 10 October and 12 December always have the same weekday in a year."
+      ],
+      [
+       "Trick for the average",
+       "Age of the new person = new average + old number × rise."
+      ],
+      [
+       "Try the options",
+       "In a question on age put the options into the condition. The one that fits is right."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 24
+  },
+  {
+   "t": "trap",
+   "title": "Common mistakes",
+   "items": [
+    "When you go back, do not count the weekdays forward.",
+    "Do not count the first day. From the 5th to the 13th there are 8 days, not 9.",
+    "Do not forget to read the words \"the day before\".",
+    "While finding an age, take away the years from both persons, not from one.",
+    "Going back, count the weekdays backwards — counting forward gives the wrong answer.",
+    "In a leap year February has 29 days — taking 28 makes the weekday one off."
+   ]
+  }
+ ]
+}

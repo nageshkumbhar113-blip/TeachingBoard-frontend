@@ -1,0 +1,1211 @@
+{
+ "id": "n8s_manmade",
+ "lesson": "मानवनिर्मित पदार्थ",
+ "full": 1,
+ "title": "Man-made Materials",
+ "sub": "Natural and man-made materials, types of plastic, 4R, thermocol, glass: production, properties, types, environment",
+ "read_min": 40,
+ "paper_q": "About 2 questions",
+ "src": "Balbharati Std 7-8 (own words); past NMMS papers 2020-2026",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Plastic → Type / use",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_s_manmade_what",
+      "n8f_s_manmade_who",
+      "n8f_s_manmade_not",
+      "n8f_s_manmade_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Type of glass → Ingredients / use",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_s_manmade_what",
+      "n8f_s_manmade_who",
+      "n8f_s_manmade_not",
+      "n8f_s_manmade_match"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Substance mixed → Colour of glass / effect",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_s_manmade_what",
+      "n8f_s_manmade_who",
+      "n8f_s_manmade_not",
+      "n8f_s_manmade_match"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Material → Degradation period",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_s_manmade_what",
+      "n8f_s_manmade_who",
+      "n8f_s_manmade_not",
+      "n8f_s_manmade_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Correct / wrong statement",
+     "form": "Statements",
+     "keys": [
+      "n8f_s_manmade_ok",
+      "n8f_s_manmade_bad",
+      "n8f_s_manmade_two",
+      "n8f_s_manmade_all"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Correct order",
+     "form": "Put in order",
+     "keys": [
+      "n8f_s_manmade_order"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Mixed questions of this topic",
+     "form": "Extra practice",
+     "keys": [
+      "tc_sc_chem_who",
+      "tc_sc_chem_what",
+      "tc_sc_chem_not",
+      "tc_sc_chem_match",
+      "tc_sc_chem_stmt",
+      "tc_sc_chem_ok",
+      "tc_sc_chem_bad",
+      "tc_sc_chem_tf",
+      "tc_sc_chem_two",
+      "tc_sc_chem_all",
+      "tc_sc_chem_split"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "How the paper asks it",
+   "goal": "9 past questions, 2020-21, 2021-22, 2022-23, 2023-24, 2024-25, 2025-26",
+   "min": 2,
+   "blocks": [],
+   "say": [
+    "Past NMMS papers have asked 9 questions on this lesson. All of them are given at the end with solutions."
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Man-made Materials",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Natural and man-made materials"
+      },
+      {
+       "h": "Plastic: structure and properties"
+      },
+      {
+       "h": "Thermoplastic and thermosetting plastic"
+      },
+      {
+       "h": "Plastic and environment; the 4R principle"
+      },
+      {
+       "h": "Thermocol and its harmful effects"
+      },
+      {
+       "h": "Glass: discovery, production, properties"
+      },
+      {
+       "h": "Seven types of glass and their uses"
+      },
+      {
+       "h": "Effect of glass on the environment"
+      }
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Definitions",
+     "items": [
+      "**Natural materials:** found in nature as they are. Examples: wood, rock, minerals, water.",
+      "**Man-made materials:** made in factories after research on natural materials. Examples: glass, plastic, artificial threads.",
+      "**Plastic:** a man-made material that has plasticity and is made up of organic polymers.",
+      "**Plasticity:** the property that lets us give a material any shape.",
+      "**Degradable material:** gets broken down by nature itself. **Non-degradable material:** does not.",
+      "**Thermocol:** a form of the complex material polystyrene.",
+      "**Glass:** a non-crystalline, hard but brittle solid formed from a mixture of silica and silicate."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Natural or man-made?",
+   "goal": "See the item, name the material",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Items and materials",
+     "head": [
+      "Item",
+      "Material",
+      "Type"
+     ],
+     "rows": [
+      [
+       "Wooden chair",
+       "Wood",
+       "Natural"
+      ],
+      [
+       "Gunny bag",
+       "Jute",
+       "Natural"
+      ],
+      [
+       "Coconut broom",
+       "Ribs of coconut leaves",
+       "Natural"
+      ],
+      [
+       "Comb, mat",
+       "Plastic",
+       "Man-made"
+      ],
+      [
+       "Drinking glass, bangle",
+       "Glass",
+       "Man-made"
+      ],
+      [
+       "Knife",
+       "Steel",
+       "Man-made"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "The raw material always comes from nature. But processing it gives a new material."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Plastic: structure and properties",
+   "goal": "Why is it so popular?",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Plastic: structure and properties",
+     "items": [
+      "Plastic is made up of **organic polymers**. Some plastics have a **linear** structure, some a **circular** one.",
+      "It does **not corrode** and does not decompose.",
+      "Humidity, heat and rain do not affect it easily.",
+      "Because of **plasticity** it can be given any shape.",
+      "It is a **bad conductor** of heat and electricity.",
+      "It is **light** and can be made in any colour.",
+      "Chemicals do not affect it. So chemicals are stored in plastic tanks."
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "There are more than **2000** types of plastic.",
+      "**Teflon:** a coating that protects vehicles from scratches.",
+      "**Polyacrylic:** lenses and artificial teeth.",
+      "Syringes, microwave vessels and some parts of aeroplanes also use plastic."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Two types of plastic",
+   "goal": "What happens on heating again?",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 205\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><path d=\"M20 30 L42 40 L64 30 L86 40 L108 30 L130 40 L152 30 L174 40\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><circle cx=\"20\" cy=\"30\" r=\"4\" fill=\"#aed6f1\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"42\" cy=\"40\" r=\"4\" fill=\"#aed6f1\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"64\" cy=\"30\" r=\"4\" fill=\"#aed6f1\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"86\" cy=\"40\" r=\"4\" fill=\"#aed6f1\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"108\" cy=\"30\" r=\"4\" fill=\"#aed6f1\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"130\" cy=\"40\" r=\"4\" fill=\"#aed6f1\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"152\" cy=\"30\" r=\"4\" fill=\"#aed6f1\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"174\" cy=\"40\" r=\"4\" fill=\"#aed6f1\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><path d=\"M20 60 L42 70 L64 60 L86 70 L108 60 L130 70 L152 60 L174 70\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><circle cx=\"20\" cy=\"60\" r=\"4\" fill=\"#aed6f1\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"42\" cy=\"70\" r=\"4\" fill=\"#aed6f1\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"64\" cy=\"60\" r=\"4\" fill=\"#aed6f1\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"86\" cy=\"70\" r=\"4\" fill=\"#aed6f1\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"108\" cy=\"60\" r=\"4\" fill=\"#aed6f1\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"130\" cy=\"70\" r=\"4\" fill=\"#aed6f1\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"152\" cy=\"60\" r=\"4\" fill=\"#aed6f1\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"174\" cy=\"70\" r=\"4\" fill=\"#aed6f1\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><path d=\"M20 90 L42 100 L64 90 L86 100 L108 90 L130 100 L152 90 L174 100\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><circle cx=\"20\" cy=\"90\" r=\"4\" fill=\"#aed6f1\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"42\" cy=\"100\" r=\"4\" fill=\"#aed6f1\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"64\" cy=\"90\" r=\"4\" fill=\"#aed6f1\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"86\" cy=\"100\" r=\"4\" fill=\"#aed6f1\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"108\" cy=\"90\" r=\"4\" fill=\"#aed6f1\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"130\" cy=\"100\" r=\"4\" fill=\"#aed6f1\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"152\" cy=\"90\" r=\"4\" fill=\"#aed6f1\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"174\" cy=\"100\" r=\"4\" fill=\"#aed6f1\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"98\" y=\"128\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Thermoplastic</text><text x=\"98\" y=\"146\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">chains are separate</text><text x=\"98\" y=\"164\" text-anchor=\"middle\" fill=\"#1e7d32\" font-size=\"12\">Heat → new shape</text><text x=\"98\" y=\"182\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">PVC, PS, PE, PP</text>\n<g transform=\"translate(225 0)\"><path d=\"M20 30 L42 40 L64 30 L86 40 L108 30 L130 40 L152 30 L174 40\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><circle cx=\"20\" cy=\"30\" r=\"4\" fill=\"#aed6f1\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"42\" cy=\"40\" r=\"4\" fill=\"#aed6f1\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"64\" cy=\"30\" r=\"4\" fill=\"#aed6f1\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"86\" cy=\"40\" r=\"4\" fill=\"#aed6f1\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"108\" cy=\"30\" r=\"4\" fill=\"#aed6f1\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"130\" cy=\"40\" r=\"4\" fill=\"#aed6f1\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"152\" cy=\"30\" r=\"4\" fill=\"#aed6f1\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"174\" cy=\"40\" r=\"4\" fill=\"#aed6f1\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><path d=\"M20 60 L42 70 L64 60 L86 70 L108 60 L130 70 L152 60 L174 70\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><circle cx=\"20\" cy=\"60\" r=\"4\" fill=\"#aed6f1\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"42\" cy=\"70\" r=\"4\" fill=\"#aed6f1\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"64\" cy=\"60\" r=\"4\" fill=\"#aed6f1\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"86\" cy=\"70\" r=\"4\" fill=\"#aed6f1\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"108\" cy=\"60\" r=\"4\" fill=\"#aed6f1\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"130\" cy=\"70\" r=\"4\" fill=\"#aed6f1\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"152\" cy=\"60\" r=\"4\" fill=\"#aed6f1\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"174\" cy=\"70\" r=\"4\" fill=\"#aed6f1\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><path d=\"M20 90 L42 100 L64 90 L86 100 L108 90 L130 100 L152 90 L174 100\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><circle cx=\"20\" cy=\"90\" r=\"4\" fill=\"#aed6f1\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"42\" cy=\"100\" r=\"4\" fill=\"#aed6f1\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"64\" cy=\"90\" r=\"4\" fill=\"#aed6f1\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"86\" cy=\"100\" r=\"4\" fill=\"#aed6f1\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"108\" cy=\"90\" r=\"4\" fill=\"#aed6f1\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"130\" cy=\"100\" r=\"4\" fill=\"#aed6f1\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"152\" cy=\"90\" r=\"4\" fill=\"#aed6f1\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"174\" cy=\"100\" r=\"4\" fill=\"#aed6f1\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><line x1=\"42\" y1=\"40\" x2=\"42\" y2=\"70\" stroke=\"#c0392b\" stroke-width=\"3\"/><line x1=\"86\" y1=\"40\" x2=\"86\" y2=\"70\" stroke=\"#c0392b\" stroke-width=\"3\"/><line x1=\"130\" y1=\"70\" x2=\"130\" y2=\"100\" stroke=\"#c0392b\" stroke-width=\"3\"/><line x1=\"64\" y1=\"60\" x2=\"64\" y2=\"90\" stroke=\"#c0392b\" stroke-width=\"3\"/><line x1=\"108\" y1=\"30\" x2=\"108\" y2=\"60\" stroke=\"#c0392b\" stroke-width=\"3\"/><line x1=\"152\" y1=\"60\" x2=\"152\" y2=\"90\" stroke=\"#c0392b\" stroke-width=\"3\"/><text x=\"98\" y=\"128\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Thermosetting</text><text x=\"98\" y=\"146\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">chains are joined</text><text x=\"98\" y=\"164\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">Heat → same shape</text><text x=\"98\" y=\"182\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">Bakelite, melamine</text></g></svg>",
+       "say": "Thermoplastic becomes soft on heating and can be shaped again. Once thermosetting plastic gets a shape, that shape never changes."
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Difference",
+     "head": [
+      "Point",
+      "Thermoplastic",
+      "Thermosetting"
+     ],
+     "rows": [
+      [
+       "On heating again",
+       "Softens, shape can change",
+       "Shape does not change"
+      ],
+      [
+       "Recycling",
+       "Easy",
+       "Difficult"
+      ],
+      [
+       "Examples",
+       "PVC, PS, PE, PP",
+       "Bakelite, melamine, polyurethane, polyester"
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Kinds of plastic and their uses",
+   "goal": "Eight names, eight uses",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Thermoplastic",
+     "head": [
+      "Name",
+      "Uses"
+     ],
+     "rows": [
+      [
+       "Polyvinyl chloride (PVC)",
+       "Raincoats, pipes, shoes, handbags, electric cable insulation, furniture"
+      ],
+      [
+       "Polystyrene (PS)",
+       "Thermo-insulating parts of refrigerators, gears of machines, CD and DVD covers"
+      ],
+      [
+       "Polyethylene (PE)",
+       "Milk bags, packing bags, soft garden pipes"
+      ],
+      [
+       "Polypropylene (PP)",
+       "Parts of loudspeakers and vehicles, ropes, mats, laboratory appliances"
+      ]
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Thermosetting plastic",
+     "head": [
+      "Name",
+      "Uses"
+     ],
+     "rows": [
+      [
+       "Bakelite",
+       "Electric switches, coverings over cooker handles, radio and TV cabinets"
+      ],
+      [
+       "Melamine",
+       "Cups and saucers, plates, trays, some parts of aeroplane engines, sound-insulating coverings"
+      ],
+      [
+       "Polyurethane",
+       "Surfing boards, small boats, furniture, seats in vehicles"
+      ],
+      [
+       "Polyester",
+       "Fibre glass, toners of laser printers, textile industry"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "Why **bakelite** for switches and cooker handles? It does not melt when hot and it is a bad conductor of electricity."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Plastic and environment: 4R",
+   "goal": "Use less, use again",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><text x=\"82\" y=\"28\" text-anchor=\"end\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Vegetable</text><rect x=\"90\" y=\"14\" width=\"18\" height=\"20\" fill=\"#82e0aa\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"114\" y=\"28\" fill=\"#222\" font-size=\"12\">1–2 weeks</text><text x=\"82\" y=\"58\" text-anchor=\"end\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Cotton cloth</text><rect x=\"90\" y=\"44\" width=\"50\" height=\"20\" fill=\"#abebc6\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"146\" y=\"58\" fill=\"#222\" font-size=\"12\">1 year</text><text x=\"82\" y=\"88\" text-anchor=\"end\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Wood</text><rect x=\"90\" y=\"74\" width=\"110\" height=\"20\" fill=\"#f9e79f\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"206\" y=\"88\" fill=\"#222\" font-size=\"12\">10–15 years</text><text x=\"82\" y=\"118\" text-anchor=\"end\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Plastic</text><rect x=\"90\" y=\"104\" width=\"220\" height=\"20\" fill=\"#f1948a\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"316\" y=\"118\" fill=\"#222\" font-size=\"12\">Thousands of years</text><text x=\"215\" y=\"142\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">Degradation period (bars are not to scale)</text></svg>",
+       "say": "A vegetable degrades in one to two weeks. Cotton cloth takes one year and wood takes ten to fifteen years. Plastic takes thousands of years."
+      },
+      {
+       "svg": "<svg viewBox=\"0 0 430 120\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"8\" y=\"18\" width=\"94\" height=\"80\" fill=\"#abebc6\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"55\" y=\"42\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Reduce</text><text x=\"55\" y=\"66\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">minimal</text><text x=\"55\" y=\"84\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">use</text><rect x=\"114\" y=\"18\" width=\"94\" height=\"80\" fill=\"#aed6f1\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"161\" y=\"42\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Reuse</text><text x=\"161\" y=\"66\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">use</text><text x=\"161\" y=\"84\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">again</text><line x1=\"103\" y1=\"58\" x2=\"106.0\" y2=\"58.0\" stroke=\"#222\" stroke-width=\"2\"/><polygon points=\"113,58 104.9,61.9 104.9,54.1\" fill=\"#222\"/><rect x=\"220\" y=\"18\" width=\"94\" height=\"80\" fill=\"#f9e79f\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"267\" y=\"42\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Recycle</text><text x=\"267\" y=\"66\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">process,</text><text x=\"267\" y=\"84\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">use again</text><line x1=\"209\" y1=\"58\" x2=\"212.0\" y2=\"58.0\" stroke=\"#222\" stroke-width=\"2\"/><polygon points=\"219,58 210.9,61.9 210.9,54.1\" fill=\"#222\"/><rect x=\"326\" y=\"18\" width=\"94\" height=\"80\" fill=\"#f5cba7\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"373\" y=\"42\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Recover</text><text x=\"373\" y=\"66\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">get it</text><text x=\"373\" y=\"84\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">back</text><line x1=\"315\" y1=\"58\" x2=\"318.0\" y2=\"58.0\" stroke=\"#222\" stroke-width=\"2\"/><polygon points=\"325,58 316.9,61.9 316.9,54.1\" fill=\"#222\"/></svg>",
+       "say": "The four Rs are Reduce, Reuse, Recycle and Recover."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Plastic and environment: 4R",
+     "items": [
+      "Plastic is **non-degradable**. So it is a **pollutant** of the environment.",
+      "**4R:** Reduce, Reuse, Recycle, Recover.",
+      "Use **jute, cloth and paper bags** instead of plastic.",
+      "Collect waste plastic separately and send it for recycling."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Thermocol",
+   "goal": "One main use, four dangers",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Thermocol",
+     "items": [
+      "Thermocol is a form of **polystyrene**.",
+      "It turns liquid above **100 °C** and becomes solid again on cooling. So it can be given any shape.",
+      "It is a good **shock absorber**. So it is used in packing delicate items."
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "**Danger 1:** styrene has **carcinogenic** ingredients. Long contact may cause blood cancer like **leukemia** and **lymphoma**.",
+      "**Danger 2:** it is non-biodegradable. Burning it releases **poisonous gases**. So burning is not a solution.",
+      "**Danger 3:** if food is reheated in thermocol, some styrene may dissolve in the food.",
+      "**Danger 4:** factory workers may get problems of the eyes, breathing, skin and digestion. Pregnant women may face a miscarriage. Liquid styrene burns the skin."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Discovery and production of glass",
+   "goal": "Sand + soda + lime",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 175\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"6\" y=\"24\" width=\"97\" height=\"84\" fill=\"#f9e79f\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"54\" y=\"46\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"16\">1</text><text x=\"54\" y=\"66\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Raw material</text><text x=\"54\" y=\"84\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">sand, soda,</text><text x=\"54\" y=\"99\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">lime</text><rect x=\"113\" y=\"24\" width=\"97\" height=\"84\" fill=\"#f5b7b1\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"161\" y=\"46\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"16\">2</text><text x=\"161\" y=\"66\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Furnace</text><text x=\"161\" y=\"84\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">up to 1500 °C</text><text x=\"161\" y=\"99\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">melting</text><line x1=\"103\" y1=\"66\" x2=\"105.0\" y2=\"66.0\" stroke=\"#222\" stroke-width=\"2\"/><polygon points=\"112,66 103.9,69.9 103.9,62.1\" fill=\"#222\"/><rect x=\"220\" y=\"24\" width=\"97\" height=\"84\" fill=\"#aed6f1\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"268\" y=\"46\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"16\">3</text><text x=\"268\" y=\"66\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Rollers</text><text x=\"268\" y=\"84\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">molten glass</text><text x=\"268\" y=\"99\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">made flat</text><line x1=\"210\" y1=\"66\" x2=\"212.0\" y2=\"66.0\" stroke=\"#222\" stroke-width=\"2\"/><polygon points=\"219,66 210.9,69.9 210.9,62.1\" fill=\"#222\"/><rect x=\"327\" y=\"24\" width=\"97\" height=\"84\" fill=\"#abebc6\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"375\" y=\"46\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"16\">4</text><text x=\"375\" y=\"66\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Cutter</text><text x=\"375\" y=\"84\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">cut to the</text><text x=\"375\" y=\"99\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">size needed</text><line x1=\"317\" y1=\"66\" x2=\"319.0\" y2=\"66.0\" stroke=\"#222\" stroke-width=\"2\"/><polygon points=\"326,66 317.9,69.9 317.9,62.1\" fill=\"#222\"/><text x=\"215\" y=\"135\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"12\">With pieces of waste glass the mixture melts at 850 °C</text><text x=\"215\" y=\"156\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">Sand alone needs 1700 °C</text></svg>",
+       "say": "A mixture of sand, soda and lime is melted in a furnace. Rollers make the molten glass flat, and a cutter cuts it."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Discovery and production of glass",
+     "items": [
+      "**Discovery:** Phoenician traders were cooking on desert sand. Limestones supported the vessel. Sand and limestone got heated together and a transparent material was formed.",
+      "**Silica = SiO₂ = sand**.",
+      "Mixture: sand, soda, lime and a little **magnesium oxide**.",
+      "Sand needs about **1700 °C** to melt. With pieces of waste glass the mixture melts at about **850 °C**.",
+      "When all is liquid, it is heated up to **1500 °C** and **cooled at once**.",
+      "Sudden cooling does not let crystals form. We get transparent, **non-crystalline** glass. This is **soda-lime glass**."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Properties of glass",
+   "goal": "Five properties and their reasons",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Properties of glass",
+     "items": [
+      "On heating it becomes **soft** and can be given any shape.",
+      "Its density depends on its ingredients.",
+      "It is a **slow conductor** of heat. On quick heating or quick cooling it **cracks**.",
+      "It is a **bad conductor** of electricity. So it is used as an **insulator** in electric appliances.",
+      "It is **transparent**. But glass with oxides of **chromium, vanadium or iron** absorbs a large amount of light."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Types of glass and their uses",
+   "goal": "Match ingredients and uses",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Types of glass",
+     "head": [
+      "Type",
+      "Ingredients",
+      "Use / special point"
+     ],
+     "rows": [
+      [
+       "Silica glass",
+       "Silica",
+       "Very little expansion; laboratory glassware"
+      ],
+      [
+       "Borosilicate glass",
+       "Sand, soda, boric oxide, aluminium oxide",
+       "Medicine bottles"
+      ],
+      [
+       "Alkali silicate glass (water glass)",
+       "Sand, soda",
+       "Dissolves in water"
+      ],
+      [
+       "Lead glass",
+       "Sand, soda, lime, lead oxide",
+       "Bright and clear; bulbs, tube lights"
+      ],
+      [
+       "Optical glass",
+       "Sand, soda, lime, barium oxide, boron",
+       "Spectacles, telescopes, microscope lenses"
+      ],
+      [
+       "Coloured glass",
+       "Soda-lime glass + oxide of a metal",
+       "Decoration, coloured items"
+      ],
+      [
+       "Processed glass",
+       "Specially processed glass",
+       "Laminated, reinforced, plain, fibre, foam, opaque"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "**Ferrous oxide** → bluish-green glass.",
+      "**Copper oxide** → red glass. A paper has also asked about a pink shade from a copper compound.",
+      "The front glass of vehicles is **laminated**. Even if it breaks, the pieces do not fly.",
+      "Medicines that light can spoil are kept in **coloured (brown)** bottles."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Glass and environment",
+   "goal": "Two effects and one solution",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Glass and environment",
+     "items": [
+      "Glass needs heating up to 1500 °C. Burning the fuel releases **sulphur dioxide, nitrogen dioxide and carbon dioxide**.",
+      "Glass is **non-degradable**. Pieces that reach a water body harm the habitat there. They also block the drains.",
+      "**Solution:** glass can be **recycled** well. Using waste glass again also saves fuel."
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "More materials asked in papers",
+   "goal": "Cement and toothpaste",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "More materials asked in papers",
+     "items": [
+      "**Cement:** in **1756** the British engineer **John Smeaton** found the method of making **hydraulic cement**.",
+      "**Toothpaste:** **calcium carbonate** and **calcium hydrogen phosphate** remove the dirt on the teeth.",
+      "**CNG:** this fuel catches fire easily, burns completely, leaves no ash and is easy to carry."
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Plastic → Type / use",
+   "goal": "18 rows, from the book",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Plastic → Type / use",
+     "head": [
+      "Plastic",
+      "Type / use",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Polyvinyl chloride (PVC)",
+       "Thermoplastic (softens on heating)",
+       "It can be heated and shaped again"
+      ],
+      [
+       "Polyvinyl chloride (PVC)",
+       "Raincoats, pipes, insulation of electric cables",
+       "It can be heated and shaped again"
+      ],
+      [
+       "Polystyrene (PS)",
+       "Thermoplastic (softens on heating)",
+       "Thermocol is also a form of it"
+      ],
+      [
+       "Polystyrene (PS)",
+       "Thermo-insulating parts of refrigerators, CD covers",
+       "Thermocol is also a form of it"
+      ],
+      [
+       "Polyethylene (PE)",
+       "Thermoplastic (softens on heating)",
+       "Soft and flexible"
+      ],
+      [
+       "Polyethylene (PE)",
+       "Milk bags and packing bags",
+       "Soft and flexible"
+      ],
+      [
+       "Polypropylene (PP)",
+       "Thermoplastic (softens on heating)",
+       "Strong and light"
+      ],
+      [
+       "Polypropylene (PP)",
+       "Parts of loudspeakers and vehicles, laboratory appliances",
+       "Strong and light"
+      ],
+      [
+       "Bakelite",
+       "Thermosetting plastic (stays hard on heating)",
+       "Once shaped it does not change; it resists heat and electricity"
+      ],
+      [
+       "Bakelite",
+       "Electric switches, coverings over cooker handles",
+       "Once shaped it does not change; it resists heat and electricity"
+      ],
+      [
+       "Melamine",
+       "Thermosetting plastic (stays hard on heating)",
+       "Household vessels that bear heat"
+      ],
+      [
+       "Melamine",
+       "Cups and saucers, plates, trays",
+       "Household vessels that bear heat"
+      ],
+      [
+       "Polyurethane",
+       "Thermosetting plastic (stays hard on heating)",
+       "Hard and light"
+      ],
+      [
+       "Polyurethane",
+       "Surfing boards, small boats, seats in vehicles",
+       "Hard and light"
+      ],
+      [
+       "Polyester",
+       "Thermosetting plastic (stays hard on heating)",
+       "Also used for making fibre glass"
+      ],
+      [
+       "Polyester",
+       "Toners of laser printers, textile industry",
+       "Also used for making fibre glass"
+      ],
+      [
+       "Polyacrylic",
+       "Lenses and artificial teeth",
+       "Transparent and durable"
+      ],
+      [
+       "Teflon",
+       "Protects vehicles from scratches (coating)",
+       "It is also a type of plastic"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "Can it be heated and shaped again? Yes = thermoplastic (PVC, polythene, polystyrene, polypropylene). No = thermosetting plastic (bakelite, melamine, polyurethane, polyester)."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Can it be heated and shaped again? Yes = thermoplastic (PVC, polythene, polystyrene, polypropylene). No ="
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Type of glass → Ingredients / use",
+   "goal": "6 rows, from the book",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Type of glass → Ingredients / use",
+     "head": [
+      "Type of glass",
+      "Ingredients / use",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Soda-lime glass",
+       "Colourless glass made by heating sand, soda and lime and cooling the mixture at once",
+       "Sudden cooling does not let crystals form"
+      ],
+      [
+       "Silica glass",
+       "Glassware of laboratories",
+       "Expands very little on heating; acids and alkalis do not affect it"
+      ],
+      [
+       "Borosilicate glass",
+       "Bottles for storing medicines",
+       "Medicines are not affected by it"
+      ],
+      [
+       "Alkali silicate glass (water glass)",
+       "Glass that dissolves in water",
+       "Made by heating only sand and soda"
+      ],
+      [
+       "Lead glass",
+       "Electric bulbs and tube lights",
+       "Lead oxide makes it bright and clear"
+      ],
+      [
+       "Optical glass",
+       "Spectacles, telescopes, lenses of microscopes",
+       "Very pure, because of barium oxide and boron"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "Clues: lead = shine (bulbs); optical = lenses; borosilicate = medicine bottles; silica = laboratory; alkali silicate = dissolves in water (water glass)."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Clues: lead = shine (bulbs); optical = lenses; borosilicate = medicine bottles; silica = laboratory; alkali"
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Substance mixed → Colour of glass / effect",
+   "goal": "5 rows, from the book",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Substance mixed → Colour of glass / effect",
+     "head": [
+      "Substance mixed",
+      "Colour of glass / effect",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Ferrous oxide",
+       "Bluish-green glass",
+       "The oxide of a metal gives the colour"
+      ],
+      [
+       "Copper oxide",
+       "Red glass",
+       "The oxide of a metal gives the colour"
+      ],
+      [
+       "Lead oxide",
+       "Bright, clear glass (lead glass)",
+       "Used for bulbs"
+      ],
+      [
+       "Oxides of chromium, vanadium or iron",
+       "Glass that absorbs a large amount of light",
+       "Plain glass lets the light pass through"
+      ],
+      [
+       "Pieces of waste glass",
+       "The mixture melts at a lower temperature (about 850 °C)",
+       "Otherwise sand needs about 1700 °C"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "For a colour, add the oxide of a metal: ferrous oxide = bluish-green, copper oxide = red."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "For a colour, add the oxide of a metal: ferrous oxide = bluish-green, copper oxide ="
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Material → Degradation period",
+   "goal": "4 rows, from the book",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Material → Degradation period",
+     "head": [
+      "Material",
+      "Degradation period",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Vegetable",
+       "1 to 2 weeks",
+       "Degradable"
+      ],
+      [
+       "Cotton cloth",
+       "About 1 year",
+       "Degradable"
+      ],
+      [
+       "Wood",
+       "10 to 15 years",
+       "Degradable, but slowly"
+      ],
+      [
+       "Plastic",
+       "Thousands of years",
+       "Non-degradable — so it is a pollutant"
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Vegetable: 1 to 2 weeks."
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "Correct and wrong statements",
+   "goal": "One changed word makes a statement wrong",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Statements",
+     "head": [
+      "Correct ✓",
+      "Wrong ✗ (the trap)"
+     ],
+     "rows": [
+      [
+       "Plastic is a man-made material made up of organic polymers.",
+       "Plastic is a material found ready-made in nature."
+      ],
+      [
+       "The property of plasticity lets us give plastic any shape.",
+       "The property of ductility lets us give plastic any shape."
+      ],
+      [
+       "Plastic is a bad conductor of heat and electricity.",
+       "Plastic is a good conductor of heat and electricity."
+      ],
+      [
+       "Plastic does not corrode and does not decompose.",
+       "Plastic rusts like iron."
+      ],
+      [
+       "Thermocol turns liquid at a temperature above 100 °C.",
+       "Thermocol turns liquid at a temperature above 1000 °C."
+      ],
+      [
+       "Thermocol is a shock absorber, so it is used to pack delicate items.",
+       "Thermocol is a good conductor of electricity, so it is used to pack delicate items."
+      ],
+      [
+       "Burning thermocol releases poisonous gases into the air.",
+       "Burning thermocol is an eco-friendly solution."
+      ],
+      [
+       "Glass is a non-crystalline, hard but brittle solid.",
+       "Glass is a crystalline and flexible material."
+      ],
+      [
+       "Glass is a slow conductor of heat; it cracks when heated quickly.",
+       "Glass is an excellent conductor of heat; it never cracks."
+      ],
+      [
+       "Glass is a bad conductor of electricity, so it is used as an electric insulator.",
+       "Glass is a good conductor of electricity, so wires are made of glass."
+      ],
+      [
+       "Glass can be recycled well.",
+       "Glass cannot be recycled at all."
+      ],
+      [
+       "Silica (SiO₂) means sand.",
+       "Silica means limestone."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "In every statement look closely at who, what and when."
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "Correct order",
+   "goal": "What comes first, what comes next",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Order",
+     "items": [
+      "**The 4R principle — order in the book:** Reduce — minimal use → Reuse — use again → Recycle — use again after processing → Recover — reclaim",
+      "**Steps in making a glass sheet:** Mix the raw material (sand, soda, lime) → Melt it in a furnace → Flatten the molten glass with rollers → Cut it to size with a cutter",
+      "**Degradation period, short to long:** Vegetable → Cotton cloth → Wood → Plastic"
+     ]
+    }
+   ],
+   "say": [
+    "The 4R principle — order in the book: Reduce — minimal use, Reuse — use again,"
+   ],
+   "n": 20
+  },
+  {
+   "t": "step",
+   "title": "Assertion and reason",
+   "goal": "Is the reason right, and is it the real reason?",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Examples",
+     "head": [
+      "Assertion (A)",
+      "Reason (R)",
+      "Verdict"
+     ],
+     "rows": [
+      [
+       "Electric switches are made of bakelite.",
+       "Bakelite is a thermosetting plastic and a bad conductor of heat and electricity.",
+       "Both correct, R explains A. It does not melt when hot and gives no shock"
+      ],
+      [
+       "Plastic is a pollutant of the environment.",
+       "Plastic does not degrade naturally for thousands of years.",
+       "Both correct, R explains A. It is non-degradable, so it keeps piling up"
+      ],
+      [
+       "Glass apparatus of a laboratory is made of silica glass.",
+       "Silica glass expands very little on heating and is not affected by acids and alkalis.",
+       "Both correct, R explains A. It does not crack on heating and stands up to chemicals"
+      ],
+      [
+       "Water glass dissolves in water.",
+       "Water glass is made from sand, soda and lead oxide.",
+       "A correct, R wrong. Water glass has only sand and soda; lead oxide is in lead glass"
+      ],
+      [
+       "Food should not be reheated in a thermocol vessel.",
+       "Some styrene may dissolve in the food.",
+       "Both correct, R explains A. Styrene is harmful to health"
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "First see whether the assertion is right, then the reason, and last whether that reason explains it."
+   ],
+   "n": 21
+  },
+  {
+   "t": "step",
+   "title": "Types of questions and how to solve them",
+   "goal": "Know the type, then use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Type",
+      "How to know it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Plastic and its use",
+       "Switch, bag, raincoat",
+       "Table of uses"
+      ],
+      [
+       "Odd one out",
+       "Names of four plastics",
+       "See: thermoplastic or thermosetting?"
+      ],
+      [
+       "Type of glass",
+       "Medicine, lens, bulb",
+       "Borosilicate = medicine, optical = lens, lead = bulb"
+      ],
+      [
+       "Colour of glass",
+       "Oxide of a metal",
+       "Ferrous = bluish-green, copper = red"
+      ],
+      [
+       "Temperature",
+       "100, 850, 1500, 1700",
+       "Thermocol 100; with waste glass 850; furnace 1500; sand 1700"
+      ],
+      [
+       "Order",
+       "4R or making of glass",
+       "Recall the steps"
+      ]
+     ]
+    }
+   ],
+   "n": 22
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "Follow every step",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "Odd one out: polypropylene, polyester, polyethylene, polystyrene.",
+       "Three are thermoplastics. Polyester is thermosetting → **polyester**."
+      ],
+      [
+       "Why are pieces of waste glass added while making glass?",
+       "Sand needs 1700 °C. With the pieces the mixture melts at 850 °C → **it melts at a lower temperature and fuel is saved**."
+      ],
+      [
+       "By how many degrees does adding the pieces lower the melting temperature?",
+       "1700 − 850 → **850 °C**."
+      ],
+      [
+       "Which can be heated and shaped again: a PVC pipe or a bakelite switch?",
+       "PVC is a thermoplastic → **the PVC pipe**."
+      ],
+      [
+       "Will a bottle of water glass do for storing water?",
+       "Water glass dissolves in water → **no**."
+      ],
+      [
+       "Why does a hot glass tumbler crack when ice water is poured into it?",
+       "Glass is a slow conductor of heat. The inner and outer parts contract unequally → **it cracks**."
+      ],
+      [
+       "Match: lead glass, bakelite, thermocol, optical glass, polypropylene.",
+       "Electric bulb, electric switch, plates, lens, **mats**."
+      ],
+      [
+       "Of what are laboratory glassware and plastic laboratory appliances made?",
+       "Glassware = **silica glass**. Plastic = **polypropylene**."
+      ],
+      [
+       "Should thermocol be burnt to destroy it?",
+       "Poisonous gases go into the air → **no**. Avoid its use and recycle it."
+      ]
+     ]
+    }
+   ],
+   "n": 23
+  },
+  {
+   "t": "step",
+   "title": "Try it yourself",
+   "goal": "Cover the answer and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "14 questions, answer in brackets",
+     "items": [
+      "Which property lets us give plastic any shape? [Plasticity]",
+      "What coating is given to vehicles? [Teflon]",
+      "At what temperature does thermocol turn liquid? [Above 100 °C]",
+      "Which glass dissolves in water? [Water glass, alkali silicate]",
+      "Of what are artificial teeth made? [Polyacrylic]",
+      "Of which plastic are milk bags made? [Polyethylene]",
+      "Two examples of thermosetting plastic? [Bakelite, melamine]",
+      "Of which glass are medicine bottles made? [Borosilicate]",
+      "Chemical formula of sand? [SiO₂]",
+      "What is added for red glass? [Copper oxide]",
+      "First R of the 4R? [Reduce]",
+      "In how much time does wood degrade? [10–15 years]",
+      "How many types of plastic are there? [More than 2000]",
+      "What is the colour of soda-lime glass? [Colourless]"
+     ]
+    }
+   ],
+   "n": 24
+  },
+  {
+   "t": "step",
+   "title": "Revision: the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is ready",
+     "items": [
+      "Plastic = polymers + plasticity, non-degradable.",
+      "Thermoplastic: PVC, PS, PE, PP. Thermosetting: bakelite, melamine, polyurethane, polyester.",
+      "4R: Reduce, Reuse, Recycle, Recover.",
+      "Thermocol = polystyrene, shock absorber; styrene is harmful.",
+      "Glass = sand + soda + lime, 1500 °C, cooled at once.",
+      "Borosilicate = medicine, lead = bulbs, optical = lenses, water glass = dissolves.",
+      "Ferrous = bluish-green, copper = red."
+     ]
+    }
+   ],
+   "n": 25
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Starts with P",
+       "PVC, PS, PE and PP are the four thermoplastics. But polyester and polyurethane are thermosetting."
+      ],
+      [
+       "Switch / cooker",
+       "An item that gets hot = bakelite."
+      ],
+      [
+       "Temperatures",
+       "100 thermocol, 850 with waste glass, 1500 furnace, 1700 sand."
+      ],
+      [
+       "Glass",
+       "B for **b**ottle of medicine = **b**orosilicate."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 26
+  },
+  {
+   "t": "trap",
+   "title": "Common mistakes",
+   "items": [
+    "The names polyester and polyurethane have \"poly\" in them, but they are thermosetting.",
+    "Glass is hard, but it is not a crystal. It is non-crystalline.",
+    "The book gives silica glass for laboratories and borosilicate glass for medicines.",
+    "Lead oxide is in lead glass, not in water glass.",
+    "Switches and cooker handles get hot but must not melt. So they are thermosetting (bakelite), not thermoplastic.",
+    "Water glass is not a glass for drinking water — it dissolves in water itself.",
+    "Plain soda-lime glass is colourless.",
+    "Thermocol is not a separate material; it is a form of polystyrene."
+   ]
+  }
+ ]
+}

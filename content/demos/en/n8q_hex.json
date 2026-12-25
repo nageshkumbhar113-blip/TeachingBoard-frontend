@@ -1,0 +1,38 @@
+{
+ "kind": "n8q_hex",
+ "items": [
+  {
+   "title": "Sitting around a hexagonal table",
+   "goal": "First place the sure facts, then fill the rest",
+   "demo": {
+    "title": "Who is opposite",
+    "q": "A, B, C, D, E, F sit around a hexagonal table facing the centre. B is to the right of A, C is to the right of B, D is opposite A, E is to the right of D. Who is opposite F?",
+    "opts": {
+     "A": "B",
+     "B": "C",
+     "C": "E",
+     "D": "D"
+    },
+    "steps": [
+     {
+      "h": "Step 1: A, B, C",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 215\" width=\"300\" height=\"215\"><polygon points=\"150,20 76,62 76,147 150,190 224,148 224,63\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><circle cx=\"150\" cy=\"20\" r=\"5\" fill=\"#1c7ed6\"/><text x=\"150\" y=\"10\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"13\">A</text><circle cx=\"76\" cy=\"62\" r=\"5\" fill=\"#1c7ed6\"/><text x=\"76\" y=\"52\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"13\">B</text><circle cx=\"76\" cy=\"147\" r=\"5\" fill=\"#1c7ed6\"/><text x=\"76\" y=\"169\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"13\">C</text><circle cx=\"150\" cy=\"190\" r=\"5\" fill=\"#1c7ed6\"/><text x=\"150\" y=\"212\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"13\">D</text><circle cx=\"224\" cy=\"148\" r=\"5\" fill=\"#1c7ed6\"/><text x=\"224\" y=\"170\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"13\">E</text><circle cx=\"224\" cy=\"63\" r=\"5\" fill=\"#1c7ed6\"/><text x=\"224\" y=\"53\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"13\">F</text><text x=\"150\" y=\"110\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"12\">table</text></svg>",
+      "board": [
+       "Facing the centre, right = the next place anticlockwise",
+       "After A come B, C, D (opposite A), E, F"
+      ]
+     },
+     {
+      "h": "Step 2: opposite places",
+      "board": [
+       "In a hexagon 3 places ahead = opposite",
+       "3 ahead of F: A, B, C → C"
+      ]
+     }
+    ],
+    "answer": "So the correct answer is B, C.",
+    "trap": "When they face the centre, right and left feel reversed. Decide only after drawing the figure."
+   }
+  }
+ ]
+}

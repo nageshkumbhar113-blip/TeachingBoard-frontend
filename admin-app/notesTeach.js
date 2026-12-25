@@ -80,9 +80,9 @@
   }
   function sayUnits(t, lang, prev) {
     // in the word / line: a number then its unit (a glued one-letter unit like "1990s" stays as it is)
-    // a glued one-letter unit only with a power or a sure pair: "1990s", "2L/g", "2h/g" (formulas) stay as they are
+    // a glued one-letter unit only in a sure pair ("20m/s"): "1990s", "2L/g", "16m²" (algebra), "4s²" (chemistry) stay as they are
     // a power before a unit only as a power of ten ("10⁻⁵ m"); "πr² h", "n² J" are formulas
-    t = t.replace(U_IN, (m, d, sp, a, pa, b, pb, off, str) => ((!sp && a.length === 1 && !(b ? PAIR1.has(a + '/' + b) : pa)) || (/[⁰-⁹¹²³]/.test(d) && !/10[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]*$/.test(str.slice(0, off + 1))) ? m : `${d} ${unitWords(a, pa, b, pb, lang, false)}`));
+    t = t.replace(U_IN, (m, d, sp, a, pa, b, pb, off, str) => ((!sp && a.length === 1 && !(b && PAIR1.has(a + '/' + b))) || (/[⁰-⁹¹²³]/.test(d) && !/10[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]*$/.test(str.slice(0, off + 1))) ? m : `${d} ${unitWords(a, pa, b, pb, lang, false)}`));
     // the word before was a number: this word is its unit ("5 cm" read word by word); "5 sq cm" → "square centimetres"
     const pv = String(prev || '').replace(/[,;:)]+$/, '');
     if (/^sq\.?$/i.test(t) && /\d$/.test(pv)) return '';

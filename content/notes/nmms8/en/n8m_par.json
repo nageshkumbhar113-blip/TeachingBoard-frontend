@@ -1,0 +1,899 @@
+{
+ "id": "n8m_par",
+ "lesson": "समांतर रेषा व छेदिका",
+ "full": 1,
+ "title": "Parallel Lines and Transversals",
+ "sub": "Transversal, eight angles, corresponding, alternate and interior angles, properties, tests for parallel lines, construction",
+ "read_min": 40,
+ "paper_q": "About 1 questions",
+ "src": "Balbharati Std 7-8 (own words); past NMMS papers 2020-2026",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Figure: parallel lines and a transversal",
+     "form": "Solve the example",
+     "keys": [
+      "m7parallel"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Parallel lines and a transversal: angles",
+     "form": "Solve the example",
+     "keys": [
+      "ga_parAngle"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Figure: complementary angles, supplementary angles and linear pair",
+     "form": "Solve the example",
+     "keys": [
+      "m7angles"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Lines, triangles: correct / wrong statement",
+     "form": "Solve the example",
+     "keys": [
+      "m7lineStmt"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Parallel lines: corresponding, alternate, interior angles (figure)",
+     "form": "Solve the example",
+     "keys": [
+      "n8m_parAng"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Angle at a point between two parallel lines (Z figure)",
+     "form": "Solve the example",
+     "keys": [
+      "n8m_parZig"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "How the paper asks it",
+   "goal": "6 past questions, 2020-21, 2023-24, 2024-25, 2025-26",
+   "min": 2,
+   "blocks": [],
+   "say": [
+    "Past NMMS papers have asked 6 questions on this lesson. All of them are given at the end with solutions."
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Parallel Lines and Transversals",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Basic pairs of angles"
+      },
+      {
+       "h": "A transversal and the eight angles it makes"
+      },
+      {
+       "h": "Pairs: corresponding, alternate and interior angles"
+      },
+      {
+       "h": "Three properties of parallel lines"
+      },
+      {
+       "h": "Are the lines parallel? Three tests"
+      },
+      {
+       "h": "Angle at a point between two parallel lines"
+      },
+      {
+       "h": "Construction of parallel lines"
+      }
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Definitions",
+     "items": [
+      "**Parallel lines:** lines in the same plane that do not intersect each other. We write: line l ∥ line m.",
+      "**Transversal:** a line that intersects two given lines in two **distinct** points.",
+      "**Corresponding angles:** angles on the same side of the transversal and in the same position on both lines.",
+      "**Alternate angles:** angles on opposite sides of the transversal. Both are inside or both are outside.",
+      "**Interior angles:** two angles inside the two lines and on the same side of the transversal.",
+      "**Angles in a linear pair:** two adjacent angles whose outer arms are in one line. Their sum is 180°.",
+      "**Opposite angles:** angles facing each other when two lines intersect. They are equal.",
+      "**Supplementary angles:** two angles with the sum 180°. **Complementary angles:** two angles with the sum 90°."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Revision: pairs of angles",
+   "goal": "The first tools for finding an angle",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Five tools",
+     "head": [
+      "Pair",
+      "Relation",
+      "Example"
+     ],
+     "rows": [
+      [
+       "Linear pair",
+       "Sum 180°",
+       "Partner of 70° is 110°"
+      ],
+      [
+       "Opposite angles",
+       "Equal",
+       "70° faces 70°"
+      ],
+      [
+       "Supplementary angles",
+       "Sum 180°",
+       "Supplement of 125° is 55°"
+      ],
+      [
+       "Complementary angles",
+       "Sum 90°",
+       "Complement of 35° is 55°"
+      ],
+      [
+       "Angles around a point",
+       "Sum 360°",
+       "4 equal angles = 90° each"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "Angles in a linear pair are supplementary. But supplementary angles need not be adjacent.",
+      "If an angle is x, its supplement is 180 − x and its complement is 90 − x."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "A transversal and eight angles",
+   "goal": "All eight angles from one angle",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 235\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"60\" y1=\"80\" x2=\"330\" y2=\"80\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"60\" y1=\"160\" x2=\"330\" y2=\"160\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"263\" y1=\"36\" x2=\"137\" y2=\"204\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"335\" y=\"84\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">m</text><text x=\"335\" y=\"164\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">n</text><text x=\"271\" y=\"42\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"13\">l</text><path d=\"M215 80 A15 15 0 0 1 239 68\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"217.9\" y=\"59.9\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">a</text><path d=\"M245 80 A15 15 0 0 0 239 68\" fill=\"none\" stroke=\"#1e7d32\" stroke-width=\"2\"/><text x=\"254.1\" y=\"71.9\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"12\">b</text><path d=\"M215 80 A15 15 0 0 0 221 92\" fill=\"none\" stroke=\"#1e7d32\" stroke-width=\"2\"/><text x=\"205.9\" y=\"96.1\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"12\">d</text><path d=\"M245 80 A15 15 0 0 1 221 92\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"242.1\" y=\"108.1\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">c</text><path d=\"M155 160 A15 15 0 0 1 179 148\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"157.9\" y=\"139.9\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">e</text><path d=\"M185 160 A15 15 0 0 0 179 148\" fill=\"none\" stroke=\"#1e7d32\" stroke-width=\"2\"/><text x=\"194.1\" y=\"151.9\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"12\">f</text><path d=\"M155 160 A15 15 0 0 0 161 172\" fill=\"none\" stroke=\"#1e7d32\" stroke-width=\"2\"/><text x=\"145.9\" y=\"176.1\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"12\">h</text><path d=\"M185 160 A15 15 0 0 1 161 172\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"182.1\" y=\"188.1\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">g</text>\n<text x=\"425\" y=\"30\" text-anchor=\"end\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">red angles are equal</text><text x=\"425\" y=\"46\" text-anchor=\"end\" fill=\"#1e7d32\" font-size=\"11\">green angles are equal</text><text x=\"425\" y=\"215\" text-anchor=\"end\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">red + green = 180°</text></svg>",
+       "say": "A transversal of two parallel lines makes eight angles. The four red angles are equal. The four green angles are equal. One red and one green angle add up to 180 degrees."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "A transversal and eight angles",
+     "items": [
+      "There are 4 angles at each point of intersection. At two points there are **8 angles** in all.",
+      "One arm of every angle is on the transversal.",
+      "If the lines are parallel, the eight angles have only **two different measures**.",
+      "So from one given angle we can find the other seven.",
+      "If the transversal is perpendicular to the lines, all eight angles are 90°."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Naming the pairs of angles",
+   "goal": "Right name, right answer",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 200\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"15\" y1=\"60\" x2=\"120\" y2=\"60\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"15\" y1=\"115\" x2=\"120\" y2=\"115\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"102.6\" y1=\"29.7\" x2=\"35.4\" y2=\"145.3\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"125\" y=\"64\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\"></text><text x=\"125\" y=\"119\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\"></text><path d=\"M99 60 A14 14 0 0 1 78 72.1\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2\"/><path d=\"M67 115 A14 14 0 0 1 46 127.1\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"67\" y=\"172\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Corresponding (F)</text><text x=\"67\" y=\"190\" text-anchor=\"middle\" fill=\"#1e7d32\" font-size=\"11\">equal</text><line x1=\"162\" y1=\"60\" x2=\"267\" y2=\"60\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"162\" y1=\"115\" x2=\"267\" y2=\"115\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"249.6\" y1=\"29.7\" x2=\"182.4\" y2=\"145.3\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"272\" y=\"64\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\"></text><text x=\"272\" y=\"119\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\"></text><path d=\"M218 60 A14 14 0 0 0 225 72.1\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2\"/><path d=\"M214 115 A14 14 0 0 0 207 102.9\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"214\" y=\"172\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Alternate (Z)</text><text x=\"214\" y=\"190\" text-anchor=\"middle\" fill=\"#1e7d32\" font-size=\"11\">equal</text><line x1=\"310\" y1=\"60\" x2=\"415\" y2=\"60\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"310\" y1=\"115\" x2=\"415\" y2=\"115\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"397.6\" y1=\"29.7\" x2=\"330.4\" y2=\"145.3\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"420\" y=\"64\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\"></text><text x=\"420\" y=\"119\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\"></text><path d=\"M394 60 A14 14 0 0 1 373 72.1\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2\"/><path d=\"M362 115 A14 14 0 0 0 355 102.9\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"362\" y=\"172\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Interior (C)</text><text x=\"362\" y=\"190\" text-anchor=\"middle\" fill=\"#1e7d32\" font-size=\"11\">sum 180°</text></svg>",
+       "say": "Corresponding angles make the shape F. Alternate angles make the shape Z. Interior angles make the shape C."
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Pairs in the figure of eight angles above",
+     "head": [
+      "Type",
+      "Pairs",
+      "How many"
+     ],
+     "rows": [
+      [
+       "Corresponding",
+       "∠a and ∠e, ∠b and ∠f, ∠c and ∠g, ∠d and ∠h",
+       "4"
+      ],
+      [
+       "Interior alternate",
+       "∠d and ∠f, ∠c and ∠e",
+       "2"
+      ],
+      [
+       "Exterior alternate",
+       "∠a and ∠g, ∠b and ∠h",
+       "2"
+      ],
+      [
+       "Interior",
+       "∠d and ∠e, ∠c and ∠f",
+       "2"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "**How to know them:** same side, same position → corresponding.",
+      "Opposite sides, both inside → interior alternate. Opposite sides, both outside → exterior alternate.",
+      "Same side, both inside → interior angles.",
+      "These names stay the same even if the two lines are not parallel. Only the measures are not equal then."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Three properties of parallel lines",
+   "goal": "Rules for finding the measures",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Three properties of parallel lines",
+     "items": [
+      "**Property of corresponding angles:** the angles in each pair are congruent.",
+      "**Property of alternate angles:** the angles in each pair are congruent, both interior alternate and exterior alternate.",
+      "**Property of interior angles:** the angles in each pair are supplementary, sum 180°."
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "**Example:** line AB ∥ line PQ. Transversal LM cuts them at O and N. ∠MNQ = 70°. Find ∠AON.",
+      "Method 1: ∠ONP = 70° (opposite angles). ∠AON + ∠ONP = 180° (interior angles). So ∠AON = 110°.",
+      "Method 2: ∠NOB = 70° (corresponding angles). ∠AON + ∠NOB = 180° (linear pair). So ∠AON = 110°.",
+      "Both methods give the same answer. Use the pair that you see first."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Examples with x",
+   "goal": "Name the pair, make the equation",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Examples with x",
+     "items": [
+      "Step 1: name the pair of the two given angles.",
+      "Step 2: corresponding or alternate angles: write them **equal**. Interior angles: write **sum 180°**.",
+      "Step 3: find x. Step 4: if an angle is asked, put in the value of x.",
+      "If there is no direct pair, first move one angle by using opposite angles or a linear pair.",
+      "**Example:** ∠b = (x + 15)° and ∠e = (2x + 15)°. ∠b = ∠f (corresponding). ∠f + ∠e = 180° (linear pair).",
+      "3x + 30 = 180. So 3x = 150 and **x = 50**.",
+      "**Example:** interior angles are in the ratio 2 : 3. Total 5 parts = 180°. One part is 36°. The angles are 72° and 108°."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Are the lines parallel? Three tests",
+   "goal": "Read the properties backwards",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Are the lines parallel? Three tests",
+     "items": [
+      "A transversal cuts two lines of one plane. If even **one** of these is true, the lines are parallel.",
+      "One pair of corresponding angles is congruent.",
+      "One pair of alternate angles is congruent.",
+      "One pair of interior angles is supplementary.",
+      "Example: interior angles 95° and 85°. The sum is 180°. So the lines are parallel.",
+      "Example: interior angles 100° and 75°. The sum is 175°. So the lines are not parallel.",
+      "Two lines parallel to the same third line are also parallel to each other."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "A point between two parallel lines",
+   "goal": "Draw a third parallel line in between",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 200\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"100\" y1=\"50\" x2=\"370\" y2=\"50\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"100\" y1=\"155\" x2=\"370\" y2=\"155\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"100\" y1=\"105\" x2=\"370\" y2=\"105\" stroke=\"#1e7d32\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"149.5\" y1=\"50\" x2=\"215\" y2=\"105\" stroke=\"#1e6bd6\" stroke-width=\"2.5\"/><line x1=\"128.4\" y1=\"155\" x2=\"215\" y2=\"105\" stroke=\"#1e6bd6\" stroke-width=\"2.5\"/><path d=\"M169.5 50 A20 20 0 0 1 164.8 62.9\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"183.3\" y=\"66.3\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">40°</text><path d=\"M152.4 155 A24 24 0 0 0 149.2 143\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"170.9\" y=\"147.6\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">30°</text><path d=\"M195.1 88.3 A26 26 0 0 0 189 105\" fill=\"none\" stroke=\"#1e7d32\" stroke-width=\"2\"/><text x=\"173.7\" y=\"94\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"12\">40°</text><path d=\"M189 120 A30 30 0 0 1 185 105\" fill=\"none\" stroke=\"#1e7d32\" stroke-width=\"2\"/><text x=\"166.7\" y=\"121.9\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"12\">30°</text>\n<text x=\"376\" y=\"54\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">p</text><text x=\"376\" y=\"109\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"13\">l</text><text x=\"376\" y=\"159\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">q</text><text x=\"300\" y=\"95\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">x = 40° + 30° = 70°</text></svg>",
+       "say": "Through the point between the parallel lines p and q draw a third parallel line. The angles 40 degrees and 30 degrees come to the middle point as alternate angles. So x is 70 degrees."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "A point between two parallel lines",
+     "items": [
+      "Through the point in between draw a third line parallel to both the lines.",
+      "It divides the middle angle into two parts. Each part is equal to one alternate angle.",
+      "So **middle angle = upper angle + lower angle**.",
+      "If the given angles open to the other side (interior angles), each part is 180 − angle.",
+      "Then the middle angle = 360 − (sum of the two angles)."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Link with triangles and polygons",
+   "goal": "Paper questions from this lesson",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Link with triangles and polygons",
+     "items": [
+      "The sum of the three angles of a triangle is **180°**.",
+      "Exterior angle of a triangle = sum of the two remote interior angles.",
+      "Draw a line through a vertex parallel to the opposite side. Alternate angles then prove both these properties.",
+      "Sum of the interior angles of a polygon with n sides = (n − 2) × 180°. For a hexagon 4 × 180° = 720°."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Place of the orthocentre",
+     "head": [
+      "Triangle",
+      "Orthocentre"
+     ],
+     "rows": [
+      [
+       "Acute angled",
+       "Inside the triangle"
+      ],
+      [
+       "Right angled",
+       "At the vertex of the right angle"
+      ],
+      [
+       "Obtuse angled",
+       "Outside the triangle"
+      ]
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Construction of parallel lines",
+   "goal": "Remember the order of the steps",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 190\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"20\" y1=\"145\" x2=\"200\" y2=\"145\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"20\" y1=\"60\" x2=\"200\" y2=\"60\" stroke=\"#1e6bd6\" stroke-width=\"2.5\"/><line x1=\"60\" y1=\"145\" x2=\"60\" y2=\"60\" stroke=\"#1e7d32\" stroke-width=\"2\"/><line x1=\"155\" y1=\"145\" x2=\"155\" y2=\"60\" stroke=\"#1e7d32\" stroke-width=\"2\"/><path d=\"M70 145 l0 -10 L60 135\" fill=\"none\" stroke=\"#1e7d32\" stroke-width=\"1.5\"/><path d=\"M145 145 l0 -10 L155 135\" fill=\"none\" stroke=\"#1e7d32\" stroke-width=\"1.5\"/><circle cx=\"60\" cy=\"60\" r=\"2.5\" fill=\"#222\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"60\" y=\"52\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">P</text><circle cx=\"155\" cy=\"60\" r=\"2.5\" fill=\"#222\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"155\" y=\"52\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Q</text><circle cx=\"60\" cy=\"145\" r=\"2.5\" fill=\"#222\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"60\" y=\"163\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">M</text><circle cx=\"155\" cy=\"145\" r=\"2.5\" fill=\"#222\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"155\" y=\"163\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">N</text><text x=\"206\" y=\"149\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">l</text><text x=\"206\" y=\"64\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"13\">m</text>\n<text x=\"235\" y=\"60\" fill=\"#222\" font-size=\"12\">1. Draw PM ⊥ l</text><text x=\"235\" y=\"82\" fill=\"#222\" font-size=\"12\">2. Another point N on l</text><text x=\"235\" y=\"104\" fill=\"#222\" font-size=\"12\">3. Perpendicular to l at N</text><text x=\"235\" y=\"126\" fill=\"#222\" font-size=\"12\">4. Take NQ = MP</text><text x=\"235\" y=\"148\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">5. Line PQ is m</text></svg>",
+       "say": "From point P outside the line draw a perpendicular. Take another point N on the line. There draw a perpendicular N Q of the same length. Join P and Q."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Construction of parallel lines",
+     "items": [
+      "**With set-squares:** keep two set-squares touching each other. Hold one and slide the other. When its edge comes to P, draw the line.",
+      "**With perpendiculars:** do the five steps in the figure. MP = NQ is the important one.",
+      "**At a given distance:** take A and B on the line. Draw perpendiculars at both points.",
+      "On the perpendiculars take P and Q at a distance of 2.5 cm. Line PQ is the parallel line at a distance of 2.5 cm.",
+      "The perpendicular distance between two parallel lines is the **same** everywhere.",
+      "At a fixed distance from a given line **two** parallel lines can be drawn: one above and one below."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Formulae",
+   "goal": "all formulae in one table",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulae",
+     "head": [
+      "What",
+      "Formula",
+      "Signs / unit"
+     ],
+     "rows": [
+      [
+       "Corresponding angles",
+       "Equal",
+       "Only if the lines are parallel"
+      ],
+      [
+       "Alternate angles",
+       "Equal",
+       "Both interior and exterior"
+      ],
+      [
+       "Interior angles",
+       "Sum 180°",
+       "On the same side of the transversal"
+      ],
+      [
+       "Linear pair",
+       "Sum 180°",
+       "Always true"
+      ],
+      [
+       "Opposite angles",
+       "Equal",
+       "Always true"
+      ],
+      [
+       "Angle at the middle point",
+       "Upper angle + lower angle",
+       "When both are alternate angles"
+      ],
+      [
+       "Sum of angles of a polygon",
+       "(n − 2) × 180°",
+       "n = number of sides"
+      ]
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Figure: parallel lines and a transversal",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "Linear pair → x = 45; angles 115° and 65° (sum 180° ✔). ∠a equals the angle it is corresponding / vertically opposite to = 115°."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "In the figure, a Z shape → alternate, an F shape → corresponding, a C/U shape → co-interior."
+     ]
+    }
+   ],
+   "say": [
+    "When a road (transversal) crosses two parallel rails, the same pattern of angles appears at both"
+   ],
+   "keys": [
+    "m7parallel"
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Parallel lines and a transversal: angles",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "The rule",
+     "items": [
+      "Interior angles on the same side add to 180°"
+     ]
+    }
+   ],
+   "say": [
+    "Interior angles on the same side add to 180°"
+   ],
+   "keys": [
+    "ga_parAngle"
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Figure: complementary angles, supplementary angles and linear pair",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "Supplement 140° → complement 40° → angle 50°; directly 140 − 90 = 50°."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "After choosing, check that the sum comes to 90 or 180."
+     ]
+    }
+   ],
+   "say": [
+    "Complementary angles make a right angle together (90°) — a set-square corner; supplementary angles make a"
+   ],
+   "keys": [
+    "m7angles"
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Lines, triangles: correct / wrong statement",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "Draw each statement in your mind: rays and lines go on for ever; two sides of a triangle beat the third."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "Concurrent: a triangle's perpendicular bisectors (circumcentre), angle bisectors (incentre), medians, altitudes — all are concurrent."
+     ]
+    }
+   ],
+   "say": [
+    "A segment has two ends (it can be measured), a ray one end, a line none."
+   ],
+   "keys": [
+    "m7lineStmt"
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Parallel lines: corresponding, alternate, interior angles (figure)",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "The figure has only two measures: one acute and one obtuse. Both acute (or both obtuse) means equal. One acute and one obtuse means the sum is 180°."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "Put x back in both angles and check: are they equal, or is the sum 180°?"
+     ]
+    }
+   ],
+   "say": [
+    "When a transversal cuts two parallel lines, corresponding angles are equal and alternate angles are equal."
+   ],
+   "keys": [
+    "n8m_parAng"
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "Angle at a point between two parallel lines (Z figure)",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "Direct rule: ∠AEC = ∠BAE + ∠DCE (both angles open to the same side, the right)."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "If in doubt, draw a dashed parallel line through E and add the two alternate angles."
+     ]
+    }
+   ],
+   "say": [
+    "Through the point between the two parallel lines draw one more line parallel to them. Alternate"
+   ],
+   "keys": [
+    "n8m_parZig"
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "Types of questions and how to solve them",
+   "goal": "Know the type, then use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Type",
+      "How to know it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Value of x",
+       "x in both the angles",
+       "Name the pair: equal or sum 180°"
+      ],
+      [
+       "Ratio of the angles",
+       "2x and 3x, or 4 : 5",
+       "Total of the parts = 180°"
+      ],
+      [
+       "Name of the pair",
+       "Names of two angles given",
+       "Check the side, and inside or outside"
+      ],
+      [
+       "Statement correct or wrong",
+       "Two statements and a figure",
+       "Mark both the angles in the figure"
+      ],
+      [
+       "Angle at the middle point",
+       "Shape Z or <",
+       "Draw a third parallel line"
+      ],
+      [
+       "Are they parallel?",
+       "Measures of two angles",
+       "Use one of the three tests"
+      ],
+      [
+       "Orthocentre",
+       "Type of triangle",
+       "Inside, at the vertex, outside"
+      ]
+     ]
+    }
+   ],
+   "n": 20
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "Follow every step",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "One angle in a pair of interior angles is 65°. What is the other?",
+       "180 − 65 → **115°**."
+      ],
+      [
+       "Alternate angles are (3x + 10)° and (5x − 30)°. Find x and the angle.",
+       "Take them equal. 3x + 10 = 5x − 30. 40 = 2x → x = 20. Angle → **70°**."
+      ],
+      [
+       "Interior angles of parallel lines are (2x + 15)° and (3x − 10)°. Find both.",
+       "Sum 5x + 5 = 180. x = 35. Angles → **85° and 95°**."
+      ],
+      [
+       "Interior angles are in the ratio 4 : 5. What is the bigger angle?",
+       "9 parts = 180°. 1 part 20°. 5 × 20 → **100°**."
+      ],
+      [
+       "One interior angle is double the other in the pair. Find both.",
+       "x + 2x = 180. x = 60 → **60° and 120°**."
+      ],
+      [
+       "One angle made by a transversal of parallel lines is 48°. How many of the eight angles are 132°?",
+       "Four angles are 48°. The others are 180 − 48 = 132° → **4 angles**."
+      ],
+      [
+       "At a point between two parallel lines the upper angle is 50° and the lower angle is 65°. Both are alternate angles. What is the middle angle?",
+       "50 + 65 → **115°**."
+      ],
+      [
+       "AB ∥ DE. ∠ABC = 130° and ∠CDE = 110°. C is between the lines and the angles open to the same side. What is ∠BCD?",
+       "Draw a parallel line through C. The parts are 180 − 130 = 50 and 180 − 110 = 70. 50 + 70 → **120°**."
+      ],
+      [
+       "Corresponding angles are 72° and 78°. Are the lines parallel?",
+       "The corresponding angles are not equal → **not parallel**."
+      ],
+      [
+       "The supplement of an angle is four times the angle. What is the angle?",
+       "x + 4x = 180. 5x = 180 → **36°**."
+      ],
+      [
+       "In triangle ABC, DE ∥ BC, with D on AB and E on AC. ∠ADE = 55° and ∠A = 60°. What is ∠C?",
+       "∠B = 55° (corresponding). ∠C = 180 − 60 − 55 → **65°**."
+      ],
+      [
+       "Line p ∥ line q and line l ∥ line m. One angle of the quadrilateral they make is 80°. What is the adjacent angle?",
+       "Adjacent angles are interior angles. 180 − 80 → **100°**."
+      ]
+     ]
+    }
+   ],
+   "n": 21
+  },
+  {
+   "t": "step",
+   "title": "Try it yourself",
+   "goal": "Cover the answer and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "15 questions, answer in brackets",
+     "items": [
+      "How many angles does a transversal make in all? [8]",
+      "How many pairs of corresponding angles? [4]",
+      "How many pairs of interior angles? [2]",
+      "One interior angle is 105°. The other? [75°]",
+      "One alternate angle is 118°. The other? [118°]",
+      "Corresponding angles are 2x° and 80°. x = ? [40]",
+      "Interior angles are x° and 3x°. x = ? [45]",
+      "Interior angles are in the ratio 7 : 11. Smaller angle? [70°]",
+      "Complement of 42°? [48°]",
+      "A transversal is perpendicular to one of two parallel lines. Its angle with the other? [90°]",
+      "Interior angles are 91° and 89°. Are the lines parallel? [yes]",
+      "Sum of the interior angles of a pentagon? [540°]",
+      "Where is the orthocentre of a right angled triangle? [at the vertex of the right angle]",
+      "A transversal cuts two parallel lines but is not perpendicular. How many different measures? [2]",
+      "Upper angle 35°, lower angle 45°. Middle angle? [80°]"
+     ]
+    }
+   ],
+   "n": 22
+  },
+  {
+   "t": "step",
+   "title": "Revision: the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is ready",
+     "items": [
+      "F = corresponding = equal. Z = alternate = equal. C = interior = 180°.",
+      "One angle known means all eight are known.",
+      "Corresponding 4 pairs, alternate 4 pairs, interior 2 pairs.",
+      "Test for parallel: corresponding equal, or alternate equal, or interior supplementary.",
+      "For a point in between draw a third parallel line.",
+      "Linear pair and opposite angles hold even when the lines are not parallel.",
+      "The perpendicular distance between parallel lines is the same everywhere."
+     ]
+    }
+   ],
+   "n": 23
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Acute or obtuse",
+       "All acute angles are equal. All obtuse angles are equal. Acute + obtuse = 180°."
+      ],
+      [
+       "Ratio",
+       "Divide 180 by the total of the parts. Then multiply by each part."
+      ],
+      [
+       "x in the figure",
+       "If both angles look acute, take them equal. If one is acute and one obtuse, take the sum 180."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 24
+  },
+  {
+   "t": "trap",
+   "title": "Common mistakes",
+   "items": [
+    "Interior angles are not equal. Their sum is 180°.",
+    "See whether x is asked or the angle. With x = 36 the angle can be 72°.",
+    "If the lines are not given as parallel, do not take corresponding angles as equal.",
+    "Supplementary means 180° and complementary means 90°. Do not mix the names.",
+    "Do not take interior angles as equal; they are supplementary. After solving, read again whether x or the angle is asked.",
+    "Do not subtract from 180. The middle angle is a sum (for example 50° + 70° = 120°)."
+   ]
+  }
+ ]
+}

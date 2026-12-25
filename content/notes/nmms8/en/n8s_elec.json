@@ -1,0 +1,906 @@
+{
+ "id": "n8s_elec",
+ "lesson": "धाराविद्युत आणि चुंबकत्व",
+ "full": 1,
+ "title": "Current Electricity and Magnetism",
+ "sub": "Charge, potential and potential difference, electric current, dry cell, lead-acid cell, Ni-Cd cell, circuit, cells in series, magnetic effect, electromagnet, electric bell",
+ "read_min": 45,
+ "paper_q": "About 2.2 questions",
+ "src": "Balbharati Std 7-8 (own words); past NMMS papers 2020-2026",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 2,
+     "topic": "Electric cell → Feature / use",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_s_elec_what",
+      "n8f_s_elec_who",
+      "n8f_s_elec_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Part / term → Meaning / function",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_s_elec_what",
+      "n8f_s_elec_who",
+      "n8f_s_elec_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Correct / wrong statement",
+     "form": "Statements",
+     "keys": [
+      "n8f_s_elec_ok",
+      "n8f_s_elec_bad",
+      "n8f_s_elec_two",
+      "n8f_s_elec_all"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Correct order",
+     "form": "Put in order",
+     "keys": [
+      "n8f_s_elec_order"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Sums",
+     "form": "Solve the example",
+     "keys": [
+      "g2_ohm",
+      "n8x_elec"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Mixed questions of this topic",
+     "form": "Extra practice",
+     "keys": [
+      "tc_sc_elec_who",
+      "tc_sc_elec_what",
+      "tc_sc_elec_match",
+      "tc_sc_elec_stmt",
+      "tc_sc_elec_ok",
+      "tc_sc_elec_bad",
+      "tc_sc_elec_tf",
+      "tc_sc_elec_two",
+      "tc_sc_elec_split"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "How the paper asks it",
+   "goal": "11 past questions, 2020-21, 2021-22, 2022-23, 2023-24, 2024-25, 2025-26",
+   "min": 2,
+   "blocks": [],
+   "say": [
+    "Past NMMS papers have asked 11 questions on this lesson. All of them are given at the end with solutions."
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Current Electricity and Magnetism",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Charge and current electricity"
+      },
+      {
+       "h": "Potential, potential difference (V) and current (A)"
+      },
+      {
+       "h": "Dry cell, lead-acid cell, Ni-Cd cell"
+      },
+      {
+       "h": "Electric circuit and cells in series"
+      },
+      {
+       "h": "Magnetic effect of current: Oersted"
+      },
+      {
+       "h": "Electromagnet and electric bell"
+      }
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Definitions",
+     "items": [
+      "**Current electricity:** electricity we get when the electrons in a conductor are made to flow.",
+      "**Electrostatic potential:** the electric level that decides in which direction a charge will flow.",
+      "**Potential difference:** the difference between the potentials of two points. Unit: **volt (V)**.",
+      "**Electric current:** the charge that flows in one second. Unit: **ampere (A)**. It is a scalar quantity.",
+      "**Electric cell:** a device that keeps a constant potential difference and gives a steady current.",
+      "**Electrolyte:** a substance with positive and negative ions that carries electricity.",
+      "**Battery:** a connection of more than one cell.",
+      "**Coil:** a wire wound round and round."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Charge and current electricity",
+   "goal": "Where electricity comes from",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Charge and current electricity",
+     "items": [
+      "In an atom **electrons** are negatively charged and **protons** are positively charged. They are equal, so the object is neutral.",
+      "By rubbing, electrons go from one object to another. Then the objects become charged.",
+      "In a wire, electrons flow. In the liquid of a cell **both** positive and negative particles flow.",
+      "When lightning strikes the ground, electricity flows through air too. The currents that carry messages to the brain are extremely small."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Potential and potential difference",
+   "goal": "Height of water and electric level",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Comparison",
+     "head": [
+      "What flows",
+      "From where to where",
+      "Because of"
+     ],
+     "rows": [
+      [
+       "Water",
+       "Higher level to lower level",
+       "Difference in height"
+      ],
+      [
+       "Heat",
+       "Hot body to cold body",
+       "Difference in temperature"
+      ],
+      [
+       "Positive charge",
+       "Higher potential to lower potential",
+       "Potential difference"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "Without a potential difference no current flows.",
+      "Electrons have negative charge. So they go **from lower potential to higher potential**."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Direction and measurement of current",
+   "goal": "Conventional current is opposite",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 190\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><rect x=\"60\" y=\"40\" width=\"220\" height=\"110\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"140\" y=\"30\" width=\"60\" height=\"20\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><line x1=\"150\" y1=\"24\" x2=\"150\" y2=\"56\" stroke=\"#222\" stroke-width=\"2.5\"/><line x1=\"162\" y1=\"32\" x2=\"162\" y2=\"48\" stroke=\"#222\" stroke-width=\"6\"/><line x1=\"140\" y1=\"40\" x2=\"150\" y2=\"40\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"162\" y1=\"40\" x2=\"200\" y2=\"40\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"143\" y=\"20\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"15\">+</text><text x=\"172\" y=\"24\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"15\">−</text><text x=\"208\" y=\"24\" fill=\"#222\" font-size=\"12\">Cell</text>\n<circle cx=\"170\" cy=\"150\" r=\"15\" fill=\"#f9e79f\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"160\" y1=\"140\" x2=\"180\" y2=\"160\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"180\" y1=\"140\" x2=\"160\" y2=\"160\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"170\" y=\"183\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Bulb</text><circle cx=\"280\" cy=\"95\" r=\"5\" fill=\"#222\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"290\" y=\"99\" fill=\"#222\" font-size=\"12\">Key</text>\n<line x1=\"108\" y1=\"30\" x2=\"79.0\" y2=\"30.0\" stroke=\"#c0392b\" stroke-width=\"3\"/><polygon points=\"72,30 80.1,26.1 80.1,33.9\" fill=\"#c0392b\"/><text x=\"40\" y=\"34\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">Current</text><line x1=\"74\" y1=\"56\" x2=\"103.0\" y2=\"56.0\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><polygon points=\"110,56 101.9,59.9 101.9,52.1\" fill=\"#1e6bd6\"/><text x=\"72\" y=\"80\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">Electrons</text>\n<text x=\"315\" y=\"60\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">Current: + to −</text><text x=\"315\" y=\"140\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">Electrons: − to +</text></svg>",
+       "say": "Conventional current is shown from the positive terminal to the negative terminal. Electrons flow from the negative terminal to the positive terminal."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Direction and measurement of current",
+     "items": [
+      "**Conventional current:** from the positive terminal of the cell to the negative terminal.",
+      "**Electrons:** from the negative terminal to the positive terminal.",
+      "1 ampere = 1 coulomb per second (C/s).",
+      "The complete connection of cell, bulb, key and wires is called a **circuit**. Current flows when the key is closed. It stops when the key is open."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Dry cell",
+   "goal": "Radio, clock, torch",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 220\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"60\" y=\"34\" width=\"110\" height=\"160\" fill=\"#bfc9ca\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"70\" y=\"44\" width=\"90\" height=\"142\" fill=\"#fdebd0\" stroke=\"#b9770e\" stroke-width=\"2\"/><rect x=\"90\" y=\"44\" width=\"50\" height=\"125\" fill=\"#566573\" stroke=\"#34495e\" stroke-width=\"2\"/><rect x=\"108\" y=\"26\" width=\"14\" height=\"140\" fill=\"#17202a\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"104\" y=\"16\" width=\"22\" height=\"12\" fill=\"#f4d03f\" stroke=\"#222\" stroke-width=\"2\"/>\n<line x1=\"126\" y1=\"22\" x2=\"215\" y2=\"26\" stroke=\"#888\" stroke-width=\"1\"/><text x=\"220\" y=\"30\" fill=\"#222\" font-size=\"12\">Metal cap: positive (+)</text><line x1=\"120\" y1=\"60\" x2=\"215\" y2=\"62\" stroke=\"#888\" stroke-width=\"1\"/><text x=\"220\" y=\"66\" fill=\"#222\" font-size=\"12\">Graphite (carbon) rod</text><line x1=\"136\" y1=\"100\" x2=\"215\" y2=\"100\" stroke=\"#888\" stroke-width=\"1\"/><text x=\"220\" y=\"104\" fill=\"#222\" font-size=\"12\">Manganese dioxide paste</text><line x1=\"154\" y1=\"140\" x2=\"215\" y2=\"138\" stroke=\"#888\" stroke-width=\"1\"/><text x=\"220\" y=\"142\" fill=\"#222\" font-size=\"12\">Electrolyte (wet pulp)</text><line x1=\"166\" y1=\"180\" x2=\"215\" y2=\"178\" stroke=\"#888\" stroke-width=\"1\"/><text x=\"220\" y=\"182\" fill=\"#222\" font-size=\"12\">Zinc cover: negative (−)</text></svg>",
+       "say": "The outer zinc cover is the negative terminal. The graphite rod in the middle is the positive terminal. Between them are the paste of manganese dioxide and the pulp of electrolyte."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Dry cell",
+     "items": [
+      "**Negative terminal:** zinc (Zn) cover. **Positive terminal:** graphite rod.",
+      "**Electrolyte:** a wet pulp of zinc chloride (ZnCl₂) and ammonium chloride (NH₄Cl).",
+      "Around the rod there is a paste of **manganese dioxide (MnO₂)**.",
+      "The pulp makes the reaction slow. So we do not get a large current.",
+      "**Merits:** it can be held in any direction, works in mobile instruments and has a longer shelf life."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Lead-acid, Ni-Cd and lithium ion cells",
+   "goal": "Cells that can be recharged",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Cells compared",
+     "head": [
+      "Cell",
+      "Potential difference",
+      "Use"
+     ],
+     "rows": [
+      [
+       "Dry cell",
+       "1.5 V",
+       "Radio, clock, torch"
+      ],
+      [
+       "Lead-acid cell",
+       "About 2 V",
+       "Car, truck, motorcycle, UPS"
+      ],
+      [
+       "Nickel-cadmium cell",
+       "1.2 V",
+       "Gadgets that are carried along"
+      ],
+      [
+       "Lithium ion cell",
+       "—",
+       "Smartphone, laptop"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "**Lead-acid cell:** Pb is the negative electrode and PbO₂ is the positive electrode. Both are dipped in **dilute sulphuric acid**.",
+      "It gives a large current. So it is used in vehicles.",
+      "A lithium ion cell stores more energy than a Ni-Cd cell.",
+      "Lead-acid, Ni-Cd and lithium ion cells can be **recharged**."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Cells in series",
+   "goal": "Adding the potential differences",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 130\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"50\" y=\"40\" width=\"62\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"112\" y=\"49\" width=\"7\" height=\"12\" fill=\"#f4d03f\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"81\" y=\"60\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">1.5 V</text><text x=\"58\" y=\"34\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"15\">−</text><text x=\"110\" y=\"34\" text-anchor=\"end\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"15\">+</text><rect x=\"145\" y=\"40\" width=\"62\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"207\" y=\"49\" width=\"7\" height=\"12\" fill=\"#f4d03f\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"176\" y=\"60\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">1.5 V</text><text x=\"153\" y=\"34\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"15\">−</text><text x=\"205\" y=\"34\" text-anchor=\"end\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"15\">+</text><line x1=\"119\" y1=\"55\" x2=\"145\" y2=\"55\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"240\" y=\"40\" width=\"62\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"302\" y=\"49\" width=\"7\" height=\"12\" fill=\"#f4d03f\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"271\" y=\"60\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">1.5 V</text><text x=\"248\" y=\"34\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"15\">−</text><text x=\"300\" y=\"34\" text-anchor=\"end\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"15\">+</text><line x1=\"214\" y1=\"55\" x2=\"240\" y2=\"55\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"20\" y1=\"55\" x2=\"50\" y2=\"55\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"309\" y1=\"55\" x2=\"340\" y2=\"55\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"180\" y=\"100\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"14\">1.5 + 1.5 + 1.5 = 4.5 V</text><text x=\"180\" y=\"120\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Positive end to negative end of next cell</text></svg>",
+       "say": "The positive end of one cell is joined to the negative end of the next cell. Three cells of one and a half volt together give four and a half volt."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Cells in series",
+     "items": [
+      "In series the **positive terminal** of one cell is joined to the **negative terminal** of the next cell.",
+      "Total potential difference = the **sum** of the potential differences of all cells.",
+      "If one cell is fitted in reverse, its potential difference is subtracted. With two equal cells and one in reverse, the bulb does not glow.",
+      "The set in a car has many cells in series. So it is called a battery."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Magnetic effect of current",
+   "goal": "The observation of Oersted",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Magnetic effect of current",
+     "items": [
+      "When the circuit is switched on, a **magnetic needle** near it changes its direction. When switched off, it comes back.",
+      "**Conclusion:** when a current passes through a wire, a magnetic field is produced around the wire.",
+      "This was first observed by **Hans Christian Oersted**."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Electromagnet",
+   "goal": "A magnet only while it is on",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"60\" y=\"50\" width=\"160\" height=\"22\" fill=\"#aab7b8\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M78 74 q-6 -14 6 -28\" fill=\"none\" stroke=\"#b9770e\" stroke-width=\"3\"/><path d=\"M90 74 q-6 -14 6 -28\" fill=\"none\" stroke=\"#b9770e\" stroke-width=\"3\"/><path d=\"M102 74 q-6 -14 6 -28\" fill=\"none\" stroke=\"#b9770e\" stroke-width=\"3\"/><path d=\"M114 74 q-6 -14 6 -28\" fill=\"none\" stroke=\"#b9770e\" stroke-width=\"3\"/><path d=\"M126 74 q-6 -14 6 -28\" fill=\"none\" stroke=\"#b9770e\" stroke-width=\"3\"/><path d=\"M138 74 q-6 -14 6 -28\" fill=\"none\" stroke=\"#b9770e\" stroke-width=\"3\"/><path d=\"M150 74 q-6 -14 6 -28\" fill=\"none\" stroke=\"#b9770e\" stroke-width=\"3\"/><path d=\"M162 74 q-6 -14 6 -28\" fill=\"none\" stroke=\"#b9770e\" stroke-width=\"3\"/><path d=\"M174 74 q-6 -14 6 -28\" fill=\"none\" stroke=\"#b9770e\" stroke-width=\"3\"/><path d=\"M186 74 q-6 -14 6 -28\" fill=\"none\" stroke=\"#b9770e\" stroke-width=\"3\"/><path d=\"M198 74 q-6 -14 6 -28\" fill=\"none\" stroke=\"#b9770e\" stroke-width=\"3\"/><path d=\"M78 74 V120 H130\" fill=\"none\" stroke=\"#b9770e\" stroke-width=\"2\"/><path d=\"M204 46 V30 H270 V120 H175\" fill=\"none\" stroke=\"#b9770e\" stroke-width=\"2\"/><line x1=\"130\" y1=\"108\" x2=\"130\" y2=\"132\" stroke=\"#222\" stroke-width=\"2.5\"/><line x1=\"140\" y1=\"114\" x2=\"140\" y2=\"126\" stroke=\"#222\" stroke-width=\"5\"/><line x1=\"140\" y1=\"120\" x2=\"175\" y2=\"120\" stroke=\"#b9770e\" stroke-width=\"2\"/><line x1=\"48\" y1=\"52\" x2=\"58\" y2=\"58\" stroke=\"#566573\" stroke-width=\"2\"/><line x1=\"39\" y1=\"60\" x2=\"58\" y2=\"63\" stroke=\"#566573\" stroke-width=\"2\"/><line x1=\"30\" y1=\"68\" x2=\"58\" y2=\"68\" stroke=\"#566573\" stroke-width=\"2\"/><text x=\"30\" y=\"98\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Pins</text><text x=\"290\" y=\"60\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"12\">Current on: magnet</text><text x=\"290\" y=\"82\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">Current off: no magnet</text></svg>",
+       "say": "Wind a wire around an iron screw and pass a current. The screw becomes a magnet and pulls the pins. Stop the current and the magnetism goes away."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Electromagnet",
+     "items": [
+      "Wind a copper wire with an insulating coat around an iron screw and pass a current.",
+      "The coil and the screw together form an **electromagnet**.",
+      "When the current stops, the magnetism vanishes. So it is a **temporary** magnet.",
+      "**Uses:** electric bell, metal detector, strong magnetic fields for research."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "How does an electric bell ring?",
+   "goal": "The cycle of making and breaking contact",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "How does an electric bell ring?",
+     "items": [
+      "**Parts:** electromagnet, iron strip with striker, contact screw, gong, key, cell.",
+      "Press the key → the circuit is complete → current flows.",
+      "The coil becomes a magnet → the strip is pulled → the striker hits the gong.",
+      "At the same time the strip leaves the screw → the current breaks → the magnetism goes.",
+      "The strip comes back and touches the screw → the current starts again. This repeats, so the bell keeps ringing."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Formulae",
+   "goal": "all formulae in one table",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulae",
+     "head": [
+      "What",
+      "Formula",
+      "Signs / unit"
+     ],
+     "rows": [
+      [
+       "Electric current",
+       "charge ÷ time",
+       "A = C/s"
+      ],
+      [
+       "Charge",
+       "current × time",
+       "C"
+      ],
+      [
+       "Cells in series",
+       "V = V₁ + V₂ + V₃",
+       "V"
+      ],
+      [
+       "n equal cells",
+       "n × potential difference of one cell",
+       "V"
+      ],
+      [
+       "A cell in reverse",
+       "Subtract its potential difference",
+       "V"
+      ]
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Electric cell → Feature / use",
+   "goal": "6 rows, from the book",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Electric cell → Feature / use",
+     "head": [
+      "Electric cell",
+      "Feature / use",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Dry cell",
+       "About 1.5 V; used in radio, clock, torch",
+       "The wet pulp makes the reaction slow; it can be held in any direction"
+      ],
+      [
+       "Dry cell",
+       "Zinc cover is the negative terminal, graphite rod is the positive terminal",
+       "The wet pulp makes the reaction slow; it can be held in any direction"
+      ],
+      [
+       "Lead-acid cell",
+       "About 2 V; used in cars, trucks, UPS",
+       "It gives a large current and can be recharged"
+      ],
+      [
+       "Lead-acid cell",
+       "Electrodes of lead and lead dioxide in dilute sulphuric acid",
+       "It gives a large current and can be recharged"
+      ],
+      [
+       "Nickel-cadmium cell",
+       "1.2 V; used in gadgets carried from place to place",
+       "It can be recharged"
+      ],
+      [
+       "Lithium ion cell",
+       "Used in smartphones and laptops",
+       "It stores more energy than a Ni-Cd cell and can be recharged"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "Remember two facts for each cell. Dry: 1.5 V, cannot be recharged. Lead-acid: about 2 V, rechargeable, large current. Ni-Cd: 1.2 V, rechargeable. Li-ion: phone, laptop."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Remember two facts for each cell. Dry: 1.5 V, cannot be recharged. Lead-acid: about 2 V,"
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Part / term → Meaning / function",
+   "goal": "7 rows, from the book",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Part / term → Meaning / function",
+     "head": [
+      "Part / term",
+      "Meaning / function",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Electrostatic potential",
+       "The electric level that decides the direction of flow of charge",
+       "Positive charge flows from higher to lower potential"
+      ],
+      [
+       "Potential difference",
+       "The difference between the potentials of two points",
+       "Its unit is volt (V); it is the cause of current"
+      ],
+      [
+       "Ampere",
+       "A charge of one coulomb flowing in one second",
+       "1 A = 1 C/s; electric current is a scalar"
+      ],
+      [
+       "Electrolyte (in a dry cell)",
+       "Wet pulp of zinc chloride and ammonium chloride",
+       "Ions carry the electricity"
+      ],
+      [
+       "Manganese dioxide (in a dry cell)",
+       "The paste filled around the graphite rod",
+       "It takes part in the chemical reaction"
+      ],
+      [
+       "Battery",
+       "A set of cells connected in series",
+       "It gives a larger potential difference"
+      ],
+      [
+       "Electromagnet",
+       "A coil with an iron core that is a magnet only while current flows",
+       "Current off: magnetism vanishes"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "Series connection = the + of one cell to the − of the next. Total potential difference = the sum of all (3 × 1.5 V = 4.5 V)."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Series connection = the + of one cell to the − of the next. Total potential"
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Correct and wrong statements",
+   "goal": "One changed word makes a statement wrong",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Statements",
+     "head": [
+      "Correct ✓",
+      "Wrong ✗ (the trap)"
+     ],
+     "rows": [
+      [
+       "When an electric current passes through a wire, a magnetic field is produced around it.",
+       "When an electric current passes through a wire, the magnetic field around it is destroyed."
+      ],
+      [
+       "The SI unit of potential difference is volt.",
+       "The SI unit of potential difference is ampere."
+      ],
+      [
+       "Electric current is a scalar quantity.",
+       "Electric current is a vector quantity."
+      ],
+      [
+       "In a dry cell the zinc cover is the negative terminal.",
+       "In a dry cell the zinc cover is the positive terminal."
+      ],
+      [
+       "In a lead-acid cell the PbO₂ electrode has positive charge and the Pb electrode has negative charge.",
+       "In a lead-acid cell the Pb electrode has positive charge and the PbO₂ electrode has negative charge."
+      ],
+      [
+       "Three cells of 1.5 V each connected in series give 4.5 V.",
+       "Three cells of 1.5 V each connected in series give only 1.5 V."
+      ],
+      [
+       "The magnetism of an electromagnet vanishes as soon as the current stops.",
+       "An electromagnet remains a permanent magnet even when the current is stopped."
+      ],
+      [
+       "Even if an object is electrically neutral, its atoms have positive and negative charges.",
+       "A neutral object has no charges in it at all."
+      ],
+      [
+       "The shelf life of dry cells is longer than that of cells with liquids.",
+       "The shelf life of dry cells is shorter than that of cells with liquids."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "In every statement look closely at who, what and when."
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Correct order",
+   "goal": "What comes first, what comes next",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Order",
+     "items": [
+      "**How an electric bell rings:** Contact screw touches the strip, current flows → Coil becomes a magnet, pulls the strip → Striker hits the gong, contact breaks → Current stops, strip goes back → Current starts again"
+     ]
+    }
+   ],
+   "say": [
+    "How an electric bell rings: Contact screw touches the strip, current flows, Coil becomes a magnet,"
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Assertion and reason",
+   "goal": "Is the reason right, and is it the real reason?",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Examples",
+     "head": [
+      "Assertion (A)",
+      "Reason (R)",
+      "Verdict"
+     ],
+     "rows": [
+      [
+       "Lead-acid cells are used in cars.",
+       "A lead-acid cell can give a large current and can be recharged.",
+       "Both correct, R explains A. A large current is needed to start the engine"
+      ],
+      [
+       "The set of cells in a car is called a \"battery\".",
+       "It has many cells connected in series.",
+       "Both correct, R explains A. A set of cells = battery"
+      ],
+      [
+       "We do not get a large current from a dry cell.",
+       "The chemical reaction in a dry cell is slow due to the wet pulp.",
+       "Both correct, R explains A. Slow reaction = charge is produced at a slow rate"
+      ],
+      [
+       "An electromagnet is a permanent magnet.",
+       "The coil has magnetism only as long as the current flows.",
+       "A wrong, R correct. An electromagnet is temporary: no current, no magnetism"
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "First see whether the assertion is right, then the reason, and last whether that reason explains it."
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "Types of questions and how to solve them",
+   "goal": "Know the type, then use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Type",
+      "How to know it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Potential difference of a battery",
+       "Number of cells is given",
+       "Number × V of one cell"
+      ],
+      [
+       "Identify the cell",
+       "Chemical or V is given",
+       "1.5 dry, 2 lead-acid, 1.2 Ni-Cd"
+      ],
+      [
+       "Identify the terminal",
+       "Zinc, graphite, lead",
+       "Zinc and lead negative; graphite and PbO₂ positive"
+      ],
+      [
+       "Wrong statement",
+       "Direction of electrons",
+       "Electrons go from negative to positive terminal"
+      ],
+      [
+       "Order of the bell",
+       "Five actions are given",
+       "Circuit, current, magnet, sound, current breaks"
+      ]
+     ]
+    }
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "Follow every step",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "3 cells of 1.5 V are joined in series. Total potential difference?",
+       "3 × 1.5 → **4.5 V**."
+      ],
+      [
+       "5 cells of 1.25 V are joined in series. Total potential difference?",
+       "5 × 1.25 → **6.25 V**."
+      ],
+      [
+       "A 12 V battery is to be made of 2 V lead-acid cells. How many cells are needed?",
+       "12 ÷ 2 → **6 cells**."
+      ],
+      [
+       "4 cells of 2 V are in series, but one is fitted in reverse. Total potential difference?",
+       "3 straight cells = 6 V. One in reverse = 2 V less. 6 − 2 → **4 V**."
+      ],
+      [
+       "A charge of 10 coulomb flows through a wire in 5 seconds. Electric current?",
+       "10 ÷ 5 → **2 A**."
+      ],
+      [
+       "A current of 3 A flows for 4 seconds. Total charge?",
+       "3 × 4 → **12 C**."
+      ],
+      [
+       "The bulb does not glow even with two equal cells. What will you check?",
+       "Is a cell in reverse, is a wire broken, is the key open, is the bulb fused → **check one by one**."
+      ],
+      [
+       "Why is a dry cell not used in a car?",
+       "A large current is needed to start a car. The reaction in a dry cell is slow → **it does not give a large current**."
+      ],
+      [
+       "\"Electrons flow from the positive to the negative terminal.\" True or false?",
+       "Negatively charged electrons are pulled to the positive terminal → **false**."
+      ]
+     ]
+    }
+   ],
+   "n": 20
+  },
+  {
+   "t": "step",
+   "title": "Try it yourself",
+   "goal": "Cover the answer and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "14 questions, answer in brackets",
+     "items": [
+      "Unit of potential difference? [Volt]",
+      "What is 1 ampere? [1 coulomb per second]",
+      "What is the negative terminal of a dry cell made of? [Zinc]",
+      "What is the positive terminal of a dry cell made of? [Graphite]",
+      "Acid in a lead-acid cell? [Dilute sulphuric acid]",
+      "Positive electrode of a lead-acid cell? [PbO₂]",
+      "Potential difference of a Ni-Cd cell? [1.2 V]",
+      "Cell in a smartphone? [Lithium ion]",
+      "5 cells of 2 V in series, total? [10 V]",
+      "3 cells of 1.2 V in series, total? [3.6 V]",
+      "20 C of charge in 4 seconds, current? [5 A]",
+      "Who first noted the magnetic effect? [Oersted]",
+      "Is an electromagnet temporary or permanent? [Temporary]",
+      "What pulls the strip in a bell? [Electromagnet]"
+     ]
+    }
+   ],
+   "n": 21
+  },
+  {
+   "t": "step",
+   "title": "Revision: the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is ready",
+     "items": [
+      "Current flows only if there is a potential difference. V = volt, A = ampere.",
+      "Conventional current: + to −. Electrons: − to +.",
+      "Dry cell: zinc negative, graphite positive, pulp of ZnCl₂ and NH₄Cl, 1.5 V.",
+      "Lead-acid: Pb negative, PbO₂ positive, about 2 V, in vehicles.",
+      "Series connection: add the potential differences.",
+      "Oersted: a magnetic field around a current.",
+      "Electromagnet: only while the current flows."
+     ]
+    }
+   ],
+   "n": 22
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Volts of cells",
+       "Ni-Cd 1.2, dry 1.5, lead-acid 2."
+      ],
+      [
+       "Cell in reverse",
+       "If one cell is in reverse, count two cells less."
+      ],
+      [
+       "Outside or inside",
+       "In a dry cell the outside is negative, the inside is positive."
+      ],
+      [
+       "1.25 × 5",
+       "1.25 × 4 = 5, then add 1.25: 6.25."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 23
+  },
+  {
+   "t": "trap",
+   "title": "Common mistakes",
+   "items": [
+    "A \"closed\" key means the circuit is complete and current flows. An \"open\" key means no current.",
+    "The zinc cover is the negative terminal, not the positive one.",
+    "We show a direction for electric current, yet it is a scalar quantity.",
+    "The magnetism of an electromagnet does not stay for ever.",
+    "A dry cell does not give a large current, because the pulp makes the reaction slow.",
+    "In a series connection the potential differences are added, not averaged.",
+    "Electrons flow from the negative to the positive terminal, but conventional current is shown from positive to negative."
+   ]
+  }
+ ]
+}

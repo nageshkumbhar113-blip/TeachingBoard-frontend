@@ -1,0 +1,1530 @@
+{
+ "id": "n8g7_b",
+ "lesson": "7वी: हवेचा दाब, वारे, नैसर्गिक प्रदेश व मृदा",
+ "full": 1,
+ "title": "Std 7: Air Pressure, Winds, Natural Regions and Soils",
+ "sub": "Pressure belts, isobars, planetary, local and seasonal winds, cyclones and anticyclones, nine natural regions, soil formation, types, erosion and conservation",
+ "read_min": 65,
+ "paper_q": "About 1 questions",
+ "src": "Balbharati Std 7-8 (own words); past NMMS papers 2020-2026",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 2,
+     "topic": "Pressure belt / winds → Location and direction",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_g7_b_what",
+      "n8f_g7_b_who",
+      "n8f_g7_b_not",
+      "n8f_g7_b_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Local wind → Nature and region",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_g7_b_what",
+      "n8f_g7_b_who",
+      "n8f_g7_b_not",
+      "n8f_g7_b_match"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Place / example → Natural region",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_g7_b_what",
+      "n8f_g7_b_who",
+      "n8f_g7_b_not",
+      "n8f_g7_b_match"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Soil → How to know it",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_g7_b_what",
+      "n8f_g7_b_who",
+      "n8f_g7_b_not",
+      "n8f_g7_b_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Correct / wrong statement",
+     "form": "Statements",
+     "keys": [
+      "n8f_g7_b_ok",
+      "n8f_g7_b_bad",
+      "n8f_g7_b_two",
+      "n8f_g7_b_all"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Correct order",
+     "form": "Put in order",
+     "keys": [
+      "n8f_g7_b_order"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Mixed questions of this topic",
+     "form": "Extra practice",
+     "keys": [
+      "tc_bh_atm_who",
+      "tc_bh_atm_what",
+      "tc_bh_atm_match",
+      "tc_bh_atm_stmt",
+      "tc_bh_atm_order",
+      "tc_bh_atm_ok",
+      "tc_bh_atm_bad",
+      "tc_bh_atm_tf",
+      "tc_bh_atm_two",
+      "tc_bh_world_who",
+      "tc_bh_world_what",
+      "tc_bh_world_not",
+      "tc_bh_world_match",
+      "tc_bh_world_stmt",
+      "tc_bh_world_ok",
+      "tc_bh_world_bad",
+      "tc_bh_world_tf",
+      "tc_bh_world_two",
+      "tc_bh_world_all",
+      "tc_bh_world_split"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "How the paper asks it",
+   "goal": "10 past questions, 2020-21, 2021-22, 2022-23, 2023-24, 2024-25",
+   "min": 2,
+   "blocks": [],
+   "say": [
+    "Past NMMS papers have asked 10 questions on this lesson. All of them are given at the end with solutions."
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Std 7: Air Pressure, Winds, Natural Regions and Soils",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Air pressure: altitude and temperature"
+      },
+      {
+       "h": "Seven pressure belts"
+      },
+      {
+       "h": "Planetary winds"
+      },
+      {
+       "h": "Local winds"
+      },
+      {
+       "h": "Monsoon winds"
+      },
+      {
+       "h": "Cyclones and anticyclones"
+      },
+      {
+       "h": "Natural regions"
+      },
+      {
+       "h": "Soil: formation, types, conservation"
+      }
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Definitions",
+     "items": [
+      "**Air pressure:** the pressure on the earth's surface due to the weight of air. Unit **millibar**, instrument **barometer**.",
+      "**Isobar:** a line that joins places of equal air pressure.",
+      "**Planetary winds:** winds that blow regularly throughout the year from high pressure belts to low pressure belts.",
+      "**Local winds:** winds that blow for a short time over a limited area.",
+      "**Cyclone:** low pressure at the centre and high pressure around it; winds come in.",
+      "**Anticyclone:** high pressure at the centre; winds go out.",
+      "**Natural region:** a region with similar climate, vegetation and animal life.",
+      "**Soil:** an ecosystem with powder of rock, decomposed organic matter and microorganisms.",
+      "**Humus:** the biotic material formed when plants and animals decompose."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Air pressure",
+   "goal": "Air has weight",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Air pressure",
+     "items": [
+      "The pressure at sea level is about **1013.2 millibars**.",
+      "**Higher altitude, lower pressure.** Air is thinner at a height.",
+      "**Higher temperature, lower pressure.** Hot air becomes light and moves up.",
+      "The **amount of water vapour** also affects the pressure.",
+      "Effects: winds, storms, convectional rain, effect on breathing."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Pressure belts of the earth",
+   "goal": "Low, high, low, high",
+   "min": 7,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 360\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"100\" y=\"18\" width=\"160\" height=\"18\" fill=\"#aed6f1\" stroke=\"none\" stroke-width=\"1.5\"/><rect x=\"100\" y=\"63\" width=\"160\" height=\"18\" fill=\"#f5b7b1\" stroke=\"none\" stroke-width=\"1.5\"/><rect x=\"100\" y=\"117\" width=\"160\" height=\"18\" fill=\"#aed6f1\" stroke=\"none\" stroke-width=\"1.5\"/><rect x=\"100\" y=\"171\" width=\"160\" height=\"18\" fill=\"#f5b7b1\" stroke=\"none\" stroke-width=\"1.5\"/><rect x=\"100\" y=\"225\" width=\"160\" height=\"18\" fill=\"#aed6f1\" stroke=\"none\" stroke-width=\"1.5\"/><rect x=\"100\" y=\"279\" width=\"160\" height=\"18\" fill=\"#f5b7b1\" stroke=\"none\" stroke-width=\"1.5\"/><rect x=\"100\" y=\"324\" width=\"160\" height=\"18\" fill=\"#aed6f1\" stroke=\"none\" stroke-width=\"1.5\"/><rect x=\"100\" y=\"18\" width=\"160\" height=\"324\" fill=\"none\" stroke=\"#555\" stroke-width=\"1.5\"/>\n<text x=\"94\" y=\"31\" text-anchor=\"end\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">80°–90°</text><text x=\"94\" y=\"76\" text-anchor=\"end\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">55°–65°</text><text x=\"94\" y=\"130\" text-anchor=\"end\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">25°–35°</text><text x=\"94\" y=\"184\" text-anchor=\"end\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">0°–5°</text><text x=\"94\" y=\"238\" text-anchor=\"end\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">25°–35°</text><text x=\"94\" y=\"292\" text-anchor=\"end\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">55°–65°</text><text x=\"94\" y=\"337\" text-anchor=\"end\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">80°–90°</text>\n<text x=\"268\" y=\"31\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Polar high</text><text x=\"268\" y=\"76\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Subpolar low</text><text x=\"268\" y=\"130\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Mid-latitudinal high</text><text x=\"268\" y=\"184\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Equatorial low</text><text x=\"268\" y=\"238\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Mid-latitudinal high</text><text x=\"268\" y=\"292\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Subpolar low</text><text x=\"268\" y=\"337\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Polar high</text>\n<line x1=\"210\" y1=\"39.599999999999994\" x2=\"156.6\" y2=\"57.2\" stroke=\"#2c3e50\" stroke-width=\"2.5\"/><polygon points=\"150,59.39999999999999 156.5,53.1 158.9,60.6\" fill=\"#2c3e50\"/><text x=\"268\" y=\"53.5\" fill=\"#6c3483\" font-size=\"12\">Polar winds</text><line x1=\"210\" y1=\"320.4\" x2=\"156.6\" y2=\"302.8\" stroke=\"#2c3e50\" stroke-width=\"2.5\"/><polygon points=\"150,300.6 158.9,299.4 156.5,306.9\" fill=\"#2c3e50\"/><text x=\"268\" y=\"314.5\" fill=\"#6c3483\" font-size=\"12\">Polar winds</text><line x1=\"140\" y1=\"113.39999999999999\" x2=\"193.7\" y2=\"87.6\" stroke=\"#2c3e50\" stroke-width=\"2.5\"/><polygon points=\"200,84.6 194.4,91.6 191.0,84.6\" fill=\"#2c3e50\"/><text x=\"268\" y=\"103\" fill=\"#6c3483\" font-size=\"12\">Westerlies</text><line x1=\"140\" y1=\"246.60000000000002\" x2=\"193.7\" y2=\"272.4\" stroke=\"#2c3e50\" stroke-width=\"2.5\"/><polygon points=\"200,275.4 191.0,275.4 194.4,268.4\" fill=\"#2c3e50\"/><text x=\"268\" y=\"265\" fill=\"#6c3483\" font-size=\"12\">Westerlies</text><line x1=\"210\" y1=\"138.6\" x2=\"156.3\" y2=\"164.4\" stroke=\"#2c3e50\" stroke-width=\"2.5\"/><polygon points=\"150,167.4 155.6,160.4 159.0,167.4\" fill=\"#2c3e50\"/><text x=\"268\" y=\"157\" fill=\"#6c3483\" font-size=\"12\">Easterlies</text><line x1=\"210\" y1=\"221.4\" x2=\"156.3\" y2=\"195.6\" stroke=\"#2c3e50\" stroke-width=\"2.5\"/><polygon points=\"150,192.6 159.0,192.6 155.6,199.6\" fill=\"#2c3e50\"/><text x=\"268\" y=\"211\" fill=\"#6c3483\" font-size=\"12\">Easterlies</text>\n<text x=\"180\" y=\"12\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">North Pole</text><text x=\"180\" y=\"356\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">South Pole</text></svg>",
+       "say": "There is low pressure near the equator, high pressure at twenty-five to thirty-five degrees, low pressure at fifty-five to sixty-five degrees and high pressure at the poles."
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Four kinds of belts",
+     "head": [
+      "Belt",
+      "Parallels",
+      "Reason"
+     ],
+     "rows": [
+      [
+       "Equatorial low",
+       "0° to 5°",
+       "Air gets heated and moves up"
+      ],
+      [
+       "Mid-latitudinal high",
+       "25° to 35°",
+       "Cold, heavy air comes down"
+      ],
+      [
+       "Subpolar low",
+       "55° to 65°",
+       "Air is thrown out because of rotation"
+      ],
+      [
+       "Polar high",
+       "80° to 90°",
+       "Extreme cold all through the year"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "The air coming down in the 25° to 35° belts is **dry**. So most of the **hot deserts** are here.",
+      "**Oscillation of pressure belts:** the belts shift 5° to 7° towards the north in Uttarayan and towards the south in Dakshinayan.",
+      "Temperature zones are continuous; **pressure belts are not continuous**."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Planetary winds",
+   "goal": "Name = where they come from",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Planetary winds",
+     "items": [
+      "Winds blow **from high pressure to low pressure**. The greater the difference in pressure, the greater the velocity.",
+      "Due to rotation, winds turn to the **right** in the northern hemisphere and to the **left** in the southern hemisphere.",
+      "Unit of velocity: **km per hour** or **knots**."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Direction of winds",
+     "head": [
+      "Winds",
+      "Northern hemisphere",
+      "Southern hemisphere"
+     ],
+     "rows": [
+      [
+       "Easterlies (25–35° → 0–5°)",
+       "North-east to south-west",
+       "South-east to north-west"
+      ],
+      [
+       "Westerlies (25–35° → 55–65°)",
+       "South-west to north-east",
+       "North-west to south-east"
+      ],
+      [
+       "Polar winds (pole → 55–65°)",
+       "Generally east to west",
+       "Generally east to west"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "**Equatorial calm belt (Doldrums):** up to 5° near the equator. **Horse Latitudes:** the calm belt near 25° to 35°.",
+      "The southern hemisphere has more water and fewer obstacles. So the winds are fast: 40° **Roaring Forties**, 50° **Furious Fifties**, 60° **Screeching Sixties**."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Sea and land, valley and mountain breezes",
+   "goal": "By day and by night",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 280\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"430\" height=\"134\" fill=\"#eaf6fd\" stroke=\"none\" stroke-width=\"1.5\"/><rect x=\"0\" y=\"96\" width=\"215\" height=\"38\" fill=\"#5dade2\" stroke=\"none\" stroke-width=\"1.5\"/><polygon points=\"215,134 215,94 260,88 430,80 430,134\" fill=\"#c8a165\" stroke=\"none\" stroke-width=\"1.5\"/><rect x=\"0\" y=\"142\" width=\"430\" height=\"134\" fill=\"#34495e\" stroke=\"none\" stroke-width=\"1.5\"/><rect x=\"0\" y=\"238\" width=\"215\" height=\"38\" fill=\"#5dade2\" stroke=\"none\" stroke-width=\"1.5\"/><polygon points=\"215,276 215,236 260,230 430,222 430,276\" fill=\"#c8a165\" stroke=\"none\" stroke-width=\"1.5\"/><text x=\"8\" y=\"18\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Day: sea breeze</text><line x1=\"140\" y1=\"84\" x2=\"293.0\" y2=\"74.4\" stroke=\"#1e6bd6\" stroke-width=\"4\"/><polygon points=\"300,74 292.2,78.4 291.7,70.6\" fill=\"#1e6bd6\"/><line x1=\"340\" y1=\"70\" x2=\"340.0\" y2=\"37.0\" stroke=\"#c0392b\" stroke-width=\"3\"/><polygon points=\"340,30 343.9,38.1 336.1,38.1\" fill=\"#c0392b\"/><line x1=\"320\" y1=\"26\" x2=\"127.0\" y2=\"26.0\" stroke=\"#c0392b\" stroke-width=\"2\"/><polygon points=\"120,26 128.1,22.1 128.1,29.9\" fill=\"#c0392b\"/><line x1=\"90\" y1=\"30\" x2=\"90.0\" y2=\"71.0\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><polygon points=\"90,78 86.1,69.9 93.9,69.9\" fill=\"#1e6bd6\"/><text x=\"70\" y=\"118\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Sea: high pressure</text><text x=\"330\" y=\"116\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Hot land: low pressure</text>\n<text x=\"8\" y=\"160\" font-weight=\"bold\" fill=\"#fff\" font-size=\"13\">Night: land breeze</text><line x1=\"300\" y1=\"216\" x2=\"147.0\" y2=\"225.6\" stroke=\"#aed6f1\" stroke-width=\"4\"/><polygon points=\"140,226 147.8,221.6 148.3,229.4\" fill=\"#aed6f1\"/><line x1=\"90\" y1=\"220\" x2=\"90.0\" y2=\"185.0\" stroke=\"#f5b7b1\" stroke-width=\"3\"/><polygon points=\"90,178 93.9,186.1 86.1,186.1\" fill=\"#f5b7b1\"/><line x1=\"120\" y1=\"174\" x2=\"313.0\" y2=\"174.0\" stroke=\"#f5b7b1\" stroke-width=\"2\"/><polygon points=\"320,174 311.9,177.9 311.9,170.1\" fill=\"#f5b7b1\"/><line x1=\"340\" y1=\"178\" x2=\"340.0\" y2=\"205.0\" stroke=\"#aed6f1\" stroke-width=\"3\"/><polygon points=\"340,212 336.1,203.9 343.9,203.9\" fill=\"#aed6f1\"/><text x=\"80\" y=\"262\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Warm sea: low pressure</text><text x=\"330\" y=\"258\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Cool land: high pressure</text></svg>",
+       "say": "During the day the land gets heated quickly, so sea breezes blow from the sea to the land. At night the land cools down quickly, so land breezes blow from the land to the sea."
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Four breezes",
+     "head": [
+      "Breeze",
+      "When",
+      "Direction"
+     ],
+     "rows": [
+      [
+       "Sea breeze",
+       "Day",
+       "Sea to land"
+      ],
+      [
+       "Land breeze",
+       "Night",
+       "Land to sea"
+      ],
+      [
+       "Valley breeze",
+       "Day",
+       "Valley to hilltop"
+      ],
+      [
+       "Mountain breeze",
+       "Night",
+       "Hilltop to valley"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "In a mountain breeze, the pressure at night is **high on the mountain**. \"Low pressure on the mountains\" is **not** its characteristic."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Local winds of the world",
+   "goal": "Hot or cold",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Name and region",
+     "head": [
+      "Wind",
+      "Nature",
+      "Region"
+     ],
+     "rows": [
+      [
+       "Loo",
+       "Hot, dry",
+       "North Indian plains"
+      ],
+      [
+       "Simoom",
+       "Hot, dry, destructive",
+       "Sahara, Arabian deserts"
+      ],
+      [
+       "Chinook",
+       "Warm, dry",
+       "Eastern slopes of the Rockies"
+      ],
+      [
+       "Fohn",
+       "Hot, dry",
+       "Northern part of the Alps"
+      ],
+      [
+       "Mistral",
+       "Cold, dry",
+       "Spain, France"
+      ],
+      [
+       "Bora",
+       "Cold, dry",
+       "Alps to Italy"
+      ],
+      [
+       "Pampero",
+       "Cold, dry",
+       "South America, Pampas"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "Odd one out: Mistral, Bora, Pampero, **Fohn**. Fohn is hot, the others are cold."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Monsoon winds",
+   "goal": "Sea and land breezes on a large scale",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Monsoon winds",
+     "items": [
+      "Reason: land and water are heated unequally in different **seasons**.",
+      "**South-west monsoon:** June to September; from sea to land; **full of moisture**, they give rain.",
+      "**North-east monsoon:** September to December; from land to sea; **dry**.",
+      "Regions: Southeast Asia, East Africa, North Australia."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Cyclone and anticyclone",
+   "goal": "In or out",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 190\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><circle cx=\"105\" cy=\"100\" r=\"66\" fill=\"#fdfefe\" stroke=\"#99a\" stroke-width=\"2\"/><circle cx=\"105\" cy=\"100\" r=\"44\" fill=\"none\" stroke=\"#99a\" stroke-width=\"2\"/><circle cx=\"105\" cy=\"100\" r=\"24\" fill=\"#f5b7b1\" stroke=\"#555\" stroke-width=\"2\"/><text x=\"105\" y=\"97\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Low</text><text x=\"105\" y=\"111\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">pressure</text><text x=\"105\" y=\"20\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Cyclone</text><line x1=\"169\" y1=\"100\" x2=\"131.3\" y2=\"81.1\" stroke=\"#c0392b\" stroke-width=\"2.5\"/><polygon points=\"125,78 134.0,78.1 130.5,85.1\" fill=\"#c0392b\"/><line x1=\"105\" y1=\"164\" x2=\"123.9\" y2=\"126.3\" stroke=\"#c0392b\" stroke-width=\"2.5\"/><polygon points=\"127,120 126.9,129.0 119.9,125.5\" fill=\"#c0392b\"/><line x1=\"41\" y1=\"100\" x2=\"78.7\" y2=\"118.9\" stroke=\"#c0392b\" stroke-width=\"2.5\"/><polygon points=\"85,122 76.0,121.9 79.5,114.9\" fill=\"#c0392b\"/><line x1=\"105\" y1=\"36\" x2=\"86.1\" y2=\"73.7\" stroke=\"#c0392b\" stroke-width=\"2.5\"/><polygon points=\"83,80 83.1,71.0 90.1,74.5\" fill=\"#c0392b\"/><circle cx=\"325\" cy=\"100\" r=\"66\" fill=\"#fdfefe\" stroke=\"#99a\" stroke-width=\"2\"/><circle cx=\"325\" cy=\"100\" r=\"44\" fill=\"none\" stroke=\"#99a\" stroke-width=\"2\"/><circle cx=\"325\" cy=\"100\" r=\"24\" fill=\"#aed6f1\" stroke=\"#555\" stroke-width=\"2\"/><text x=\"325\" y=\"97\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">High</text><text x=\"325\" y=\"111\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">pressure</text><text x=\"325\" y=\"20\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Anticyclone</text><line x1=\"353\" y1=\"100\" x2=\"368.2\" y2=\"134.6\" stroke=\"#1e6bd6\" stroke-width=\"2.5\"/><polygon points=\"371,141 364.2,135.2 371.3,132.0\" fill=\"#1e6bd6\"/><line x1=\"325\" y1=\"128\" x2=\"290.4\" y2=\"143.2\" stroke=\"#1e6bd6\" stroke-width=\"2.5\"/><polygon points=\"284,146 289.8,139.2 293.0,146.3\" fill=\"#1e6bd6\"/><line x1=\"297\" y1=\"100\" x2=\"281.8\" y2=\"65.4\" stroke=\"#1e6bd6\" stroke-width=\"2.5\"/><polygon points=\"279,59 285.8,64.8 278.7,68.0\" fill=\"#1e6bd6\"/><line x1=\"325\" y1=\"72\" x2=\"359.6\" y2=\"56.8\" stroke=\"#1e6bd6\" stroke-width=\"2.5\"/><polygon points=\"366,54 360.2,60.8 357.0,53.7\" fill=\"#1e6bd6\"/><text x=\"105\" y=\"184\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">In; anticlockwise</text><text x=\"325\" y=\"184\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Out; clockwise</text><text x=\"215\" y=\"60\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">Northern</text><text x=\"215\" y=\"74\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">hemisphere</text></svg>",
+       "say": "In the northern hemisphere, winds in a cyclone come in anticlockwise. In an anticyclone, winds go out clockwise."
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Comparison",
+     "head": [
+      "Point",
+      "Cyclone",
+      "Anticyclone"
+     ],
+     "rows": [
+      [
+       "Pressure at the centre",
+       "Low (L on the map)",
+       "High (H)"
+      ],
+      [
+       "Northern hemisphere",
+       "Anticlockwise",
+       "Clockwise"
+      ],
+      [
+       "Southern hemisphere",
+       "Clockwise",
+       "Anticlockwise"
+      ],
+      [
+       "Sky",
+       "Cloudy, rain",
+       "Clear"
+      ],
+      [
+       "Winds",
+       "Fast",
+       "Slow"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "**Cyclonic storms:** called **typhoons** near Japan, China and the Philippines, and **hurricanes** in the Caribbean Sea.",
+      "The minimum velocity in a storm is **60 km** per hour. Cyclones of the temperate zone are less powerful."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Natural regions: a ladder",
+   "goal": "From the equator to the pole",
+   "min": 7,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 300\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"96\" y=\"8\" width=\"210\" height=\"27\" fill=\"#ecf0f1\" stroke=\"#777\" stroke-width=\"1.5\"/><text x=\"201\" y=\"26\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Tundra</text><text x=\"316\" y=\"26\" fill=\"#222\" font-size=\"12\">65°–90° N</text><rect x=\"96\" y=\"39\" width=\"210\" height=\"27\" fill=\"#a9cce3\" stroke=\"#777\" stroke-width=\"1.5\"/><text x=\"201\" y=\"57\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Taiga</text><text x=\"316\" y=\"57\" fill=\"#222\" font-size=\"12\">55°–65° N</text><rect x=\"96\" y=\"70\" width=\"210\" height=\"27\" fill=\"#abebc6\" stroke=\"#777\" stroke-width=\"1.5\"/><text x=\"201\" y=\"88\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">West European</text><text x=\"316\" y=\"88\" fill=\"#222\" font-size=\"12\">45°–65°</text><rect x=\"96\" y=\"101\" width=\"210\" height=\"27\" fill=\"#f9e79f\" stroke=\"#777\" stroke-width=\"1.5\"/><text x=\"201\" y=\"119\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Steppes and Prairies</text><text x=\"316\" y=\"119\" fill=\"#222\" font-size=\"12\">30°–55°</text><rect x=\"96\" y=\"132\" width=\"210\" height=\"27\" fill=\"#d7bde2\" stroke=\"#777\" stroke-width=\"1.5\"/><text x=\"201\" y=\"150\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Mediterranean</text><text x=\"316\" y=\"150\" fill=\"#222\" font-size=\"12\">30°–40°</text><rect x=\"96\" y=\"163\" width=\"210\" height=\"27\" fill=\"#f5cba7\" stroke=\"#777\" stroke-width=\"1.5\"/><text x=\"201\" y=\"181\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Hot Desert</text><text x=\"316\" y=\"181\" fill=\"#222\" font-size=\"12\">20°–30°</text><rect x=\"96\" y=\"194\" width=\"210\" height=\"27\" fill=\"#a3e4d7\" stroke=\"#777\" stroke-width=\"1.5\"/><text x=\"201\" y=\"212\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Monsoon</text><text x=\"316\" y=\"212\" fill=\"#222\" font-size=\"12\">10°–30°</text><rect x=\"96\" y=\"225\" width=\"210\" height=\"27\" fill=\"#f7dc6f\" stroke=\"#777\" stroke-width=\"1.5\"/><text x=\"201\" y=\"243\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Sudan (Savanna)</text><text x=\"316\" y=\"243\" fill=\"#222\" font-size=\"12\">5°–20°</text><rect x=\"96\" y=\"256\" width=\"210\" height=\"27\" fill=\"#7dcea0\" stroke=\"#777\" stroke-width=\"1.5\"/><text x=\"201\" y=\"274\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Equatorial</text><text x=\"316\" y=\"274\" fill=\"#222\" font-size=\"12\">0°–5°</text><line x1=\"60\" y1=\"280\" x2=\"60.0\" y2=\"27.0\" stroke=\"#c0392b\" stroke-width=\"3\"/><polygon points=\"60,20 63.9,28.1 56.1,28.1\" fill=\"#c0392b\"/><text x=\"6\" y=\"298\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Equator</text><text x=\"8\" y=\"14\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Pole</text><text x=\"46\" y=\"150\" text-anchor=\"end\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">Cold</text><text x=\"46\" y=\"166\" text-anchor=\"end\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">rises</text></svg>",
+       "say": "From the equator to the pole we find the Equatorial, Sudan, Monsoon, Hot Desert, Mediterranean, grassland, West European, Taiga and Tundra regions."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Natural regions: a ladder",
+     "items": [
+      "Regions are decided by the availability of **sunlight and water**.",
+      "**Biodiversity becomes less** as we go from the equator to the poles."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Climate",
+     "head": [
+      "Region",
+      "Temperature (°C)",
+      "Rainfall (mm)"
+     ],
+     "rows": [
+      [
+       "Equatorial",
+       "Average 27°",
+       "2500–3000, all year"
+      ],
+      [
+       "Sudan",
+       "Summer 35°, winter 24°",
+       "250–1000"
+      ],
+      [
+       "Monsoon",
+       "27–32°, winter 15–24°",
+       "250–2500, in a fixed season"
+      ],
+      [
+       "Hot Desert",
+       "30–45°, winter 20–25°",
+       "Very little"
+      ],
+      [
+       "Mediterranean",
+       "21–27°, winter 10–14°",
+       "500–1000, **in winter**"
+      ],
+      [
+       "Steppes, Prairies",
+       "27°, winter below 0°",
+       "400–600"
+      ],
+      [
+       "West European",
+       "20°, winter 5°",
+       "500–2500, all year"
+      ],
+      [
+       "Taiga",
+       "15–20°, winter below 0°",
+       "300–500, snowfall"
+      ],
+      [
+       "Tundra",
+       "10°, winter −20° to −30°",
+       "25–300"
+      ]
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Regions: plants, animals and people",
+   "goal": "Know the region from its description",
+   "min": 8,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Signs to remember",
+     "head": [
+      "Region",
+      "Plants",
+      "Animals",
+      "Human life"
+     ],
+     "rows": [
+      [
+       "Equatorial",
+       "Evergreen, mahogany, ebony",
+       "Gorilla, anaconda, tse-tse fly",
+       "Pygmies; houses on trees"
+      ],
+      [
+       "Sudan",
+       "Elephant grass, umbrella-like trees",
+       "Lion, zebra, giraffe",
+       "Zulu, Masai; huts called kraals"
+      ],
+      [
+       "Monsoon",
+       "Banyan, teak, bamboo",
+       "Tiger, elephant, peacock",
+       "Mainly farming"
+      ],
+      [
+       "Hot Desert",
+       "Cactus, date palm",
+       "**Camel**, snake, scorpion",
+       "Bedouins, Bushmen"
+      ],
+      [
+       "Mediterranean",
+       "Olive, oak; oily leaves",
+       "Goats, sheep",
+       "Fruit and flower cultivation"
+      ],
+      [
+       "Steppes, Prairies",
+       "Short grass",
+       "Bison, kangaroo",
+       "Kirgiz; Yurt tents; wheat"
+      ],
+      [
+       "West European",
+       "Oak, maple, grass",
+       "Cows, bears",
+       "Sailors, industrious"
+      ],
+      [
+       "Taiga",
+       "Spruce, fir, pine; soft wood",
+       "Elk, mink, beaver",
+       "**Lumbering**, hunting"
+      ],
+      [
+       "Tundra",
+       "Moss, lichen",
+       "Reindeer, polar bear",
+       "Eskimo; igloo, sledge"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "**Prairies = wheat basket of the world.**",
+      "The **tse-tse fly** is in the **Equatorial** region. \"Tundra – tse-tse fly\" is a wrong pair.",
+      "Tigers and lions are not found in dense equatorial forests."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Grasslands and deserts",
+   "goal": "Name and continent",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Names in the world",
+     "head": [
+      "Name",
+      "Continent / country",
+      "Type"
+     ],
+     "rows": [
+      [
+       "Prairies",
+       "North America",
+       "Temperate grassland"
+      ],
+      [
+       "Pampas",
+       "South America",
+       "Temperate grassland"
+      ],
+      [
+       "Steppes",
+       "Eurasia",
+       "Temperate grassland"
+      ],
+      [
+       "Velds",
+       "South Africa",
+       "Temperate grassland"
+      ],
+      [
+       "Downs",
+       "Australia",
+       "Temperate grassland"
+      ],
+      [
+       "Savanna",
+       "Africa",
+       "Hot grassland"
+      ],
+      [
+       "Llanos, Campos",
+       "South America",
+       "Hot grassland"
+      ],
+      [
+       "Sahara, Kalahari",
+       "Africa",
+       "Desert"
+      ],
+      [
+       "Atacama",
+       "South America",
+       "Desert"
+      ],
+      [
+       "Thar",
+       "Asia",
+       "Desert"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "Only about **25%** of deserts are sandy. Ladakh and Arizona are rocky deserts.",
+      "Hills of sand (**dunes**) can be 200 m high, and they move with the wind."
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Soil formation",
+   "goal": "Five factors",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Soil formation",
+     "items": [
+      "Factors: **parent rock, climate, biotic material, slope of the land, time**.",
+      "First step: **weathering** of the parent rock.",
+      "It takes **thousands of years** to form a **2.5 cm** layer of top soil.",
+      "Higher temperature + high rainfall = **faster** soil formation.",
+      "**Soil and earth are different:** a farmer uses soil, a potter uses earth.",
+      "The same **basalt** rock gives **regur** soil in a dry climate, and **laterite** soil by leaching in a humid climate.",
+      "**Granite and gneiss** give **red** soil in South India."
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Soils of Maharashtra",
+   "goal": "Five types",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Types of soil",
+     "head": [
+      "Soil",
+      "Where",
+      "Sign"
+     ],
+     "rows": [
+      [
+       "Coarse",
+       "Ajanta, Balaghat, Mahadeo hills",
+       "Negligible humus"
+      ],
+      [
+       "Black / regur",
+       "Deccan Plateau, river basins",
+       "Black cotton soil; jowar, bajra"
+      ],
+      [
+       "Laterite",
+       "Konkan, east Vidarbha",
+       "Reddish because of iron"
+      ],
+      [
+       "Coastal alluvial",
+       "Dharamtar, Panvel",
+       "At the mouth of rivers; rice"
+      ],
+      [
+       "Yellow brown",
+       "Chandrapur, east Bhandara, Sahyadri",
+       "Less fertile"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "**Black soil** covers the largest area.",
+      "**Geographical Indication:** Hapus mango of Sindhudurg, custard apple of Beed, oranges of Nagpur."
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Soil erosion, degradation and conservation",
+   "goal": "Causes and measures",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Soil erosion, degradation and conservation",
+     "items": [
+      "**Erosion:** the top layer of soil is carried away by wind and water.",
+      "**Degradation:** the health of the soil is spoilt by too many chemical fertilizers and too much irrigation. Salts increase and the land becomes saline.",
+      "If the **pH** is disturbed, the soil is unhealthy."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Action and effect",
+     "head": [
+      "Action",
+      "Fertility"
+     ],
+     "rows": [
+      [
+       "Bunds, contour trenches",
+       "Increases"
+      ],
+      [
+       "Planting trees",
+       "Increases"
+      ],
+      [
+       "Keeping the land fallow for some time",
+       "Increases"
+      ],
+      [
+       "Burning dry leaves and litter",
+       "Decreases"
+      ],
+      [
+       "Too many chemical fertilizers",
+       "Decreases"
+      ],
+      [
+       "Cowdung manure, vermicompost",
+       "Increases"
+      ]
+     ]
+    }
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Pressure belt / winds → Location and direction",
+   "goal": "8 rows, from the book",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Pressure belt / winds → Location and direction",
+     "head": [
+      "Pressure belt / winds",
+      "Location and direction",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Equatorial low pressure belt",
+       "Between the parallels 0° and 5° north and south",
+       "Air gets heated and moves up"
+      ],
+      [
+       "Mid-latitudinal high pressure belt",
+       "Between the parallels 25° and 35° north and south",
+       "Air descends"
+      ],
+      [
+       "Subpolar low pressure belt",
+       "Between the parallels 55° and 65° north and south",
+       "In both the hemispheres"
+      ],
+      [
+       "Easterlies",
+       "From the mid-latitudinal high pressure to the equatorial low pressure",
+       "Planetary winds"
+      ],
+      [
+       "Westerlies",
+       "From the mid-latitudinal high pressure to the subpolar low pressure",
+       "They come from the west"
+      ],
+      [
+       "Polar winds",
+       "From the polar high pressure to the subpolar low pressure",
+       "Planetary winds"
+      ],
+      [
+       "Sea breezes",
+       "Blow from the sea to the land during the day",
+       "Land gets heated quickly"
+      ],
+      [
+       "Land breezes",
+       "Blow from the land to the sea at night",
+       "Land cools down quickly"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "Ladder of pressure belts (from the equator): 0–5° low → 25–35° high → 55–65° low → pole high. Winds always blow from high to low pressure: Easterlies (25–35 → 0–5), Westerlies (25–35 → 55–65), Polar winds (pole → 55–65)."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Ladder of pressure belts (from the equator): 0–5° low → 25–35° high → 55–65° low →"
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Local wind → Nature and region",
+   "goal": "6 rows, from the book",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Local wind → Nature and region",
+     "head": [
+      "Local wind",
+      "Nature and region",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Loo",
+       "Hot and dry; in the North Indian plains on summer afternoons",
+       "From the Thar Desert"
+      ],
+      [
+       "Simoom",
+       "Hot, dry and destructive; in the Sahara and Arabian deserts",
+       "Tremendous velocity"
+      ],
+      [
+       "Chinook",
+       "Warm and dry; down the eastern slopes of the Rocky Mountains, melts the snow",
+       "North America"
+      ],
+      [
+       "Fohn",
+       "Hot and dry; in the northern part of the Alps Mountains",
+       "Europe"
+      ],
+      [
+       "Mistral",
+       "Cold and dry; on the coasts of Spain, France and the Mediterranean Sea",
+       "Europe"
+      ],
+      [
+       "Bora",
+       "Cold and dry; from the slopes of the Alps towards the coast of Italy",
+       "Europe"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "Local winds, hot or cold: Loo (Thar, North India), Simoom (Sahara-Arabia), Chinook (Rockies), Fohn (north of the Alps) = hot/warm and dry; Mistral (Spain-France), Bora (Alps → Italy) = cold and dry."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Local winds, hot or cold: Loo (Thar, North India), Simoom (Sahara-Arabia), Chinook (Rockies), Fohn (north of"
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "Place / example → Natural region",
+   "goal": "20 rows, from the book",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Place / example → Natural region",
+     "head": [
+      "Place / example",
+      "Natural region",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Malaysia",
+       "Equatorial",
+       "0–5° parallels"
+      ],
+      [
+       "Indonesia",
+       "Equatorial",
+       "0–5° parallels"
+      ],
+      [
+       "Congo basin",
+       "Equatorial",
+       "0–5° parallels"
+      ],
+      [
+       "Savanna",
+       "Hot grassland (Sudan)",
+       "5–20° parallels"
+      ],
+      [
+       "Llanos",
+       "Hot grassland (Sudan)",
+       "5–20° parallels"
+      ],
+      [
+       "Campos",
+       "Hot grassland (Sudan)",
+       "5–20° parallels"
+      ],
+      [
+       "Sahara",
+       "Hot Desert",
+       "20–30°, western parts of continents"
+      ],
+      [
+       "Thar Desert",
+       "Hot Desert",
+       "20–30°"
+      ],
+      [
+       "Kalahari",
+       "Hot Desert",
+       "20–30°"
+      ],
+      [
+       "India",
+       "Monsoon",
+       "10–30° parallels"
+      ],
+      [
+       "Philippines",
+       "Monsoon",
+       "10–30° parallels"
+      ],
+      [
+       "Portugal",
+       "Mediterranean",
+       "30–40°, western parts of continents"
+      ],
+      [
+       "California",
+       "Mediterranean",
+       "30–40°"
+      ],
+      [
+       "Norway",
+       "West European",
+       "45–65°, western parts of continents"
+      ],
+      [
+       "Ireland",
+       "West European",
+       "45–65°"
+      ],
+      [
+       "Prairies",
+       "Temperate grassland",
+       "30–55°, interior parts of continents"
+      ],
+      [
+       "Pampas",
+       "Temperate grassland",
+       "30–55°"
+      ],
+      [
+       "Steppes",
+       "Temperate grassland",
+       "30–55°"
+      ],
+      [
+       "The belt of coniferous forests from Alaska to the Atlantic",
+       "Taiga",
+       "55–65° north"
+      ],
+      [
+       "Greenland",
+       "Tundra",
+       "65–90° north"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "Know the region from an example: Amazon-Congo-Indonesia = Equatorial; Savanna-Llanos-Campos = hot grassland; Sahara-Thar-Kalahari = Hot Desert; Steppes-Prairies-Pampas = temperate grassland; Alaska-Eurasia belt = Taiga; Greenland = Tundra."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Know the region from an example: Amazon-Congo-Indonesia = Equatorial; Savanna-Llanos-Campos = hot grassland; Sahara-Thar-Kalahari = Hot"
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "Soil → How to know it",
+   "goal": "4 rows, from the book",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Soil → How to know it",
+     "head": [
+      "Soil",
+      "How to know it",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Black (regur) soil",
+       "Black cotton soil; on the Deccan Plateau; grows jowar and bajra",
+       "Maharashtra"
+      ],
+      [
+       "Laterite soil",
+       "In the coastal belt of Konkan and in east Vidarbha; from the leaching of basalt",
+       "Heavy rainfall"
+      ],
+      [
+       "Red soil",
+       "Formed from granite and gneiss rocks in South India",
+       "South India"
+      ],
+      [
+       "Alluvial soil of the coastal strip",
+       "In the valleys and basins of the rivers in Konkan",
+       "Alluvium brought by rivers"
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Black (regur) soil: Black cotton soil; on the Deccan Plateau; grows jowar and bajra."
+   ],
+   "n": 20
+  },
+  {
+   "t": "step",
+   "title": "Correct and wrong statements",
+   "goal": "One changed word makes a statement wrong",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Statements",
+     "head": [
+      "Correct ✓",
+      "Wrong ✗ (the trap)"
+     ],
+     "rows": [
+      [
+       "The air pressure at sea level is about 1013.2 millibars.",
+       "The air pressure at sea level is about 100 millibars."
+      ],
+      [
+       "Air pressure decreases with altitude.",
+       "Air pressure increases with altitude."
+      ],
+      [
+       "The line that joins places of equal air pressure is called an isobar.",
+       "The line that joins places of equal height is called an isobar."
+      ],
+      [
+       "In the northern hemisphere, cyclonic winds move in an anticlockwise direction.",
+       "In the northern hemisphere, cyclonic winds move in a clockwise direction."
+      ],
+      [
+       "The sky is cloudy during a cyclone.",
+       "The sky is clear during a cyclone."
+      ],
+      [
+       "The Prairie region is called the wheat basket of the world.",
+       "The Prairie region is called the rice basket of the world."
+      ],
+      [
+       "It takes thousands of years to form a 2.5 cm layer of top soil.",
+       "A 2.5 cm layer of soil is formed in just a few years."
+      ],
+      [
+       "Soil formation is faster in regions of higher temperature and high rainfall.",
+       "Soil formation is faster in regions of low temperature and low rainfall."
+      ],
+      [
+       "Weathering of the parent rock is the first step in soil formation.",
+       "Growing of plants is the first step in soil formation."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "In every statement look closely at who, what and when."
+   ],
+   "n": 21
+  },
+  {
+   "t": "step",
+   "title": "Correct order",
+   "goal": "What comes first, what comes next",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Order",
+     "items": [
+      "**Pressure belts from the equator to the pole:** Equatorial low pressure belt → Mid-latitudinal high pressure belt → Subpolar low pressure belt → Polar high pressure belt",
+      "**Natural regions from the equator towards the north:** Equatorial region → Mediterranean region → Taiga region → Tundra region"
+     ]
+    }
+   ],
+   "say": [
+    "Pressure belts from the equator to the pole: Equatorial low pressure belt, Mid-latitudinal high pressure belt,"
+   ],
+   "n": 22
+  },
+  {
+   "t": "step",
+   "title": "Assertion and reason",
+   "goal": "Is the reason right, and is it the real reason?",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Examples",
+     "head": [
+      "Assertion (A)",
+      "Reason (R)",
+      "Verdict"
+     ],
+     "rows": [
+      [
+       "Sea breezes blow during the day.",
+       "During the day land gets heated faster than water, and low pressure forms on the land.",
+       "Both correct, R explains A. Cool air from the sea moves to the land"
+      ],
+      [
+       "Chinook winds melt the snow on the eastern slopes of the Rockies.",
+       "Chinook winds are warm and dry winds.",
+       "Both correct, R explains A. The temperature in the valleys increases"
+      ],
+      [
+       "Lumbering is a major occupation in the Taiga region.",
+       "Soft wood is found in the Taiga forests.",
+       "Both correct, R explains A. Coniferous forests"
+      ],
+      [
+       "Plants stop soil erosion.",
+       "The roots of plants hold the soil.",
+       "Both correct, R explains A. Soil conservation"
+      ],
+      [
+       "Air pressure decreases with altitude.",
+       "The amount of air goes on increasing with height.",
+       "A correct, R wrong. Air is thinner at a height"
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "First see whether the assertion is right, then the reason, and last whether that reason explains it."
+   ],
+   "n": 23
+  },
+  {
+   "t": "step",
+   "title": "Types of questions and how to solve them",
+   "goal": "Know the type, then use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Type",
+      "How to know it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Wrong pair",
+       "Region and animal",
+       "Camel desert, elk Taiga, reindeer Tundra"
+      ],
+      [
+       "Region from the description",
+       "Pointed leaves, lumbering",
+       "Taiga; kraal means Sudan"
+      ],
+      [
+       "Name of the wind",
+       "The region is given",
+       "Loo India, Bora Alps-Italy, Chinook Rockies"
+      ],
+      [
+       "Odd one out",
+       "Hot and cold winds",
+       "Look at the nature"
+      ],
+      [
+       "Pressure belt",
+       "The parallel is given",
+       "0 low, 30 high, 60 low, 90 high"
+      ],
+      [
+       "Soil",
+       "Name and rock",
+       "Basalt regur, granite red"
+      ]
+     ]
+    }
+   ],
+   "n": 24
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "Follow every step",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "Match: Loo, Bora, Chinook, Simoom with slopes of the Alps, North India, Sahara, Rockies.",
+       "**Loo–North India, Bora–slopes of the Alps, Chinook–Rockies, Simoom–Sahara**."
+      ],
+      [
+       "Wrong pair: desert–camel, Taiga–elk, grassland–kangaroo, Tundra–tse-tse fly.",
+       "The tse-tse fly is in the Equatorial region → **Tundra–tse-tse fly**."
+      ],
+      [
+       "Summer 35°, winter 24°, warm and dry, grass six metres high. Which region?",
+       "Tall elephant grass and a warm winter → **grassland region: Sudan**."
+      ],
+      [
+       "990 at the centre, and 994, 996, 1000 millibars outside. Which condition?",
+       "Lowest at the centre → **cyclone**."
+      ],
+      [
+       "1030 at the centre, and 1020, 1010, 1000 outside. Condition and sky?",
+       "High at the centre → **anticyclone, clear sky**."
+      ],
+      [
+       "Pressure falls by about 1 millibar for every 10 metres of height. What is the pressure at 500 m?",
+       "500 ÷ 10 = 50. 1013.2 − 50 → **about 963 millibars**."
+      ],
+      [
+       "In the northern hemisphere winds start from the south towards the north. Where will they turn?",
+       "To the right in the northern hemisphere → **towards the east** (they go to the north-east)."
+      ],
+      [
+       "Why does basalt give laterite soil in the western part of the Sahyadris?",
+       "Humid climate and heavy rain → **leaching**."
+      ],
+      [
+       "You are standing on the coast at night. From where to where is the wind?",
+       "Land is cool, its pressure is high → **from land to sea; land breeze**."
+      ],
+      [
+       "Out of 100 deserts in the world, about how many are not sandy?",
+       "25% are sandy → **75**."
+      ]
+     ]
+    }
+   ],
+   "n": 25
+  },
+  {
+   "t": "step",
+   "title": "Try it yourself",
+   "goal": "Cover the answer and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "17 questions, answer in brackets",
+     "items": [
+      "Air pressure at sea level? [1013.2 millibars]",
+      "Instrument to measure pressure? [Barometer]",
+      "What is the pressure at 25° to 35°? [High]",
+      "From where do Westerlies come? [From the west]",
+      "Wind that melts the snow of the Rockies? [Chinook]",
+      "Which are the cold winds? [Mistral, Bora, Pampero]",
+      "Cyclonic storm in the Caribbean? [Hurricane]",
+      "When do the south-west monsoon winds blow? [June to September]",
+      "Wheat basket of the world? [Prairies]",
+      "Region of winter rain? [Mediterranean]",
+      "In which continent are the Pampas? [South America]",
+      "Where do Eskimos live? [Tundra]",
+      "Black cotton soil? [Regur]",
+      "From which rocks is red soil formed? [Granite, gneiss]",
+      "Where are the huts called kraals? [Sudan region]",
+      "Where is soft wood found? [Taiga]",
+      "Which soil covers most of Maharashtra? [Black]"
+     ]
+    }
+   ],
+   "n": 26
+  },
+  {
+   "t": "step",
+   "title": "Revision: the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is ready",
+     "items": [
+      "Pressure: 0 low, 30 high, 60 low, 90 high.",
+      "Winds go from high to low pressure; they are named after where they come from.",
+      "Day: sea and valley breezes; night: land and mountain breezes.",
+      "In the northern hemisphere a cyclone moves anticlockwise.",
+      "Taiga lumbering, Prairies wheat, Mediterranean fruit and winter rain.",
+      "Basalt → regur or laterite; granite → red.",
+      "Conservation: bunds, trenches, trees, organic manure."
+     ]
+    }
+   ],
+   "n": 27
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Ladder of 30",
+       "0, 30, 60, 90: low, high, low, high."
+      ],
+      [
+       "Cold three",
+       "M-B-P: Mistral, Bora, Pampero are cold. The rest are hot."
+      ],
+      [
+       "Day and night",
+       "Day = sea and valley breezes. Opposite at night."
+      ],
+      [
+       "P and P",
+       "Pampas are in South America; Prairies are in North America."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 28
+  },
+  {
+   "t": "trap",
+   "title": "Common mistakes",
+   "items": [
+    "Easterlies come from the east; they do not go to the east.",
+    "Bora and Fohn are both near the Alps; Bora is cold, Fohn is hot.",
+    "Lava, ash and gases come out of a volcano; **sedimentary rock** does not.",
+    "Black soil looks black, but it has few organic components.",
+    "In the Mediterranean region it rains in winter, not in summer.",
+    "Westerlies are winds that come from the west, not winds that go to the west. In the northern hemisphere a cyclone moves anticlockwise.",
+    "Chinook and Fohn are warm and melt the snow; Mistral and Bora are cold.",
+    "Prairies = wheat basket of the world; soft wood in the Taiga."
+   ]
+  }
+ ]
+}

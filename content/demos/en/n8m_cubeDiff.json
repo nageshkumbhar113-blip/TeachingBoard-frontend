@@ -1,0 +1,36 @@
+{
+ "kind": "n8m_cubeDiff",
+ "items": [
+  {
+   "title": "(a + b)³ − (a − b)³",
+   "goal": "The terms with the same sign go; 6a²b + 2b³ is left",
+   "demo": {
+    "title": "Simplify",
+    "q": "(x + 2)³ − (x − 2)³ = ?",
+    "opts": {
+     "A": "12x² + 16",
+     "B": "6x² + 8",
+     "C": "16",
+     "D": "12x²"
+    },
+    "steps": [
+     {
+      "h": "Step 1: the formula",
+      "board": [
+       "(a + b)³ − (a − b)³ = 6a²b + 2b³"
+      ]
+     },
+     {
+      "h": "Step 2: put the values",
+      "board": [
+       "a = x, b = 2",
+       "6 × x² × 2 + 2 × 8 = 12x² + 16"
+      ]
+     }
+    ],
+    "answer": "So the correct answer is A, 12x² + 16.",
+    "trap": "The x³ terms are cancelled; do not keep them."
+   }
+  }
+ ]
+}

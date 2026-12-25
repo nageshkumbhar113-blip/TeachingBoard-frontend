@@ -1,0 +1,31 @@
+{
+ "kind": "n8m_orth",
+ "items": [
+  {
+   "title": "Where is the orthocentre?",
+   "goal": "Acute: inside; right: at the vertex of the right angle; obtuse: outside",
+   "demo": {
+    "title": "Orthocentre",
+    "q": "Where is the orthocentre of an obtuse angled triangle?",
+    "opts": {
+     "A": "Inside the triangle",
+     "B": "Outside the triangle",
+     "C": "On one side",
+     "D": "At one vertex"
+    },
+    "steps": [
+     {
+      "h": "Step 1: remember",
+      "board": [
+       "Acute angled → inside",
+       "Right angled → at the vertex of the right angle",
+       "Obtuse angled → outside"
+      ]
+     }
+    ],
+    "answer": "So the correct answer is B, outside the triangle.",
+    "tip": "The centroid, however, is always inside."
+   }
+  }
+ ]
+}

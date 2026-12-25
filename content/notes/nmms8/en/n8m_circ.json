@@ -1,0 +1,867 @@
+{
+ "id": "n8m_circ",
+ "lesson": "वर्तुळ - जीवा व कंस",
+ "full": 1,
+ "title": "Circle: Chord and Arc",
+ "sub": "Radius, diameter, chord, perpendicular to a chord, measure of an arc, congruent arcs, circumference and turns of a wheel",
+ "read_min": 40,
+ "paper_q": "About 1 questions",
+ "src": "Balbharati Std 7-8 (own words); past NMMS papers 2020-2026",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Cyclic quadrilateral and arcs",
+     "form": "Solve the example",
+     "keys": [
+      "m7cyclic"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Figure: inscribed angles on the same arc — the odd angle",
+     "form": "Solve the example",
+     "keys": [
+      "m7inscribed"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Circle: tangent angle, major arc, chord-radius",
+     "form": "Solve the example",
+     "keys": [
+      "ga_circ"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Cyclic quadrilateral and inscribed angles",
+     "form": "Solve the example",
+     "keys": [
+      "g2_cycAng"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Who proposed it / which term",
+     "form": "Solve the example",
+     "keys": [
+      "tc_m2_circ_who"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Concept and meaning",
+     "form": "Solve the example",
+     "keys": [
+      "tc_m2_circ_what"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Correct statements (∑)",
+     "form": "Solve the example",
+     "keys": [
+      "tc_m2_circ_stmt"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Length of a chord and its distance from the centre (figure)",
+     "form": "Solve the example",
+     "keys": [
+      "n8m_chord"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Turns of a wheel (circumference)",
+     "form": "Solve the example",
+     "keys": [
+      "n8m_wheel"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Measure of an arc: minor and major arc",
+     "form": "Solve the example",
+     "keys": [
+      "n8m_arc"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "How the paper asks it",
+   "goal": "4 past questions, 2020-21, 2022-23, 2023-24, 2024-25",
+   "min": 2,
+   "blocks": [],
+   "say": [
+    "Past NMMS papers have asked 4 questions on this lesson. All of them are given at the end with solutions."
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Circle: Chord and Arc",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Parts of a circle"
+      },
+      {
+       "h": "Perpendicular from the centre to a chord"
+      },
+      {
+       "h": "Finding the chord, distance and radius"
+      },
+      {
+       "h": "Arc and central angle"
+      },
+      {
+       "h": "Congruent arcs and chords"
+      },
+      {
+       "h": "Two parallel chords"
+      },
+      {
+       "h": "Circumference and turns of a wheel"
+      }
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Definitions",
+     "items": [
+      "**Circle:** the set of all points in a plane that are at the same distance from a fixed point (the centre).",
+      "**Radius:** the segment joining the centre and a point on the circle.",
+      "**Chord:** the segment joining two points on a circle. **Diameter:** a chord that passes through the centre.",
+      "**Arc:** the part of a circle between two points. The smaller one is the **minor arc**, the bigger one is the **major arc**.",
+      "**Central angle:** an angle with its vertex at the centre of the circle.",
+      "**Distance of a chord from the centre:** the length of the perpendicular from the centre to the chord."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Parts of a circle",
+   "goal": "Names and relations",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 195\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><circle cx=\"105\" cy=\"95\" r=\"75\" fill=\"#f4f9fd\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"34.5\" y1=\"69.3\" x2=\"175.5\" y2=\"120.7\" stroke=\"#1e7d32\" stroke-width=\"2.5\"/><line x1=\"105\" y1=\"95\" x2=\"142.5\" y2=\"30\" stroke=\"#c0392b\" stroke-width=\"2.5\"/><line x1=\"43.6\" y1=\"138\" x2=\"166.4\" y2=\"138\" stroke=\"#1e6bd6\" stroke-width=\"2.5\"/><circle cx=\"105\" cy=\"95\" r=\"2.5\" fill=\"#222\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"103\" y=\"112\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">O</text><text x=\"66\" y=\"72\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"12\">d</text><text x=\"135\" y=\"60\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">r</text><text x=\"105\" y=\"156\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">chord</text><text x=\"210\" y=\"40\" fill=\"#222\" font-size=\"13\">Diameter (d) = 2 × radius (r)</text><text x=\"210\" y=\"68\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Longest chord: diameter</text><text x=\"210\" y=\"96\" fill=\"#222\" font-size=\"13\">Circumference = 2πr</text><text x=\"210\" y=\"124\" fill=\"#222\" font-size=\"13\">A circle has countless</text><text x=\"210\" y=\"146\" fill=\"#222\" font-size=\"13\">radii and chords</text></svg>",
+       "say": "O is the centre. From the centre to the circle is the radius. A chord through the centre is the diameter. The blue line that does not pass through the centre is a simple chord."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Parts of a circle",
+     "items": [
+      "All the radii of a circle are equal.",
+      "Every diameter is a chord. But every chord is not a diameter.",
+      "A chord is never longer than the diameter.",
+      "The nearer a chord is to the centre, the **longer** it is.",
+      "Only one circle passes through three points that are not on one line."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Perpendicular from the centre to a chord",
+   "goal": "It bisects the chord",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 195\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><circle cx=\"100\" cy=\"95\" r=\"75\" fill=\"#f4f9fd\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M100 95 L100 140 L160 140z\" fill=\"#f9e79f\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"40\" y1=\"140\" x2=\"160\" y2=\"140\" stroke=\"#1e6bd6\" stroke-width=\"2.5\"/><path d=\"M100 131 l9 0 L109 140\" fill=\"none\" stroke=\"#1e7d32\" stroke-width=\"1.5\"/><line x1=\"70\" y1=\"146\" x2=\"70\" y2=\"134\" stroke=\"#1e6bd6\" stroke-width=\"1.8\"/><line x1=\"130\" y1=\"146\" x2=\"130\" y2=\"134\" stroke=\"#1e6bd6\" stroke-width=\"1.8\"/><circle cx=\"100\" cy=\"95\" r=\"2.5\" fill=\"#222\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"100\" y=\"86\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">O</text><text x=\"100\" y=\"158\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">P</text><text x=\"31\" y=\"152\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">A</text><text x=\"170\" y=\"152\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">B</text><text x=\"92\" y=\"122\" text-anchor=\"end\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">6</text><text x=\"138\" y=\"110\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"14\">10</text><text x=\"205\" y=\"45\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">OP perpendicular AB</text><text x=\"205\" y=\"70\" fill=\"#222\" font-size=\"13\">So AP = PB</text><text x=\"205\" y=\"100\" fill=\"#222\" font-size=\"13\">PB = √(100 − 36) = 8</text><text x=\"205\" y=\"128\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"13\">Chord AB = 2 × 8 = 16</text></svg>",
+       "say": "The radius is 10 and the distance of the chord from the centre is 6. In the right angled triangle half the chord is 8. So the full chord is 16."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Perpendicular from the centre to a chord",
+     "items": [
+      "**Property 1:** the perpendicular from the centre to a chord **bisects** the chord.",
+      "**Property 2:** the segment joining the centre and the midpoint of a chord is **perpendicular** to the chord.",
+      "Reason: OA = OB (radii), OP is common, right angle at P. By the Hypotenuse-side test, triangle OPA ≅ triangle OPB.",
+      "**Example:** a chord of 7 cm. The perpendicular makes two parts of 3.5 cm each.",
+      "**The other way:** the perpendicular bisector of a chord always passes through the centre. Draw them for two chords and you find the centre."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Chord, distance and radius",
+   "goal": "Just one right angled triangle",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Chord, distance and radius",
+     "items": [
+      "**Radius² = distance² + (half chord)².** The radius is the hypotenuse.",
+      "**To find the distance:** r = 25, chord 48. Half 24. √(625 − 576) = 7 cm.",
+      "**To find the radius:** chord 24, distance 9. √(81 + 144) = 15 cm.",
+      "**To find the chord:** r = 10, distance 6. Half 8. Chord 16 cm.",
+      "**Decimals:** r = 9.1, chord 16.8. Half 8.4. (9.1 − 8.4) × (9.1 + 8.4) = 0.7 × 17.5 = 12.25. Distance 3.5 cm."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Triplets that come again and again",
+     "head": [
+      "Distance",
+      "Half chord",
+      "Radius"
+     ],
+     "rows": [
+      [
+       "3",
+       "4",
+       "5"
+      ],
+      [
+       "6",
+       "8",
+       "10"
+      ],
+      [
+       "5",
+       "12",
+       "13"
+      ],
+      [
+       "9",
+       "12",
+       "15"
+      ],
+      [
+       "12",
+       "16",
+       "20"
+      ],
+      [
+       "7",
+       "24",
+       "25"
+      ],
+      [
+       "16",
+       "30",
+       "34"
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Arc and central angle",
+   "goal": "Measure of an arc in degrees",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 200\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><path d=\"M172.4 131.0L176.8 122.0L179.9 112.4L181.6 102.5L182.0 92.5L180.9 82.5L178.5 72.8L174.7 63.4L169.7 54.7L163.5 46.8L156.3 39.8L148.2 33.9L139.3 29.2L129.8 25.8L120.0 23.7L110.0 23.0L100.0 23.7L90.2 25.8L80.7 29.2L71.8 33.9L63.7 39.8L56.5 46.8L50.3 54.7L45.3 63.4L41.5 72.8L39.1 82.5L38.0 92.5L38.4 102.5L40.1 112.4L43.2 122.0L47.6 131.0\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"4\"/><path d=\"M47.6 131.0L50.3 135.3L53.3 139.3L56.5 143.2L60.0 146.8L63.7 150.2L67.7 153.2L71.8 156.1L76.2 158.6L80.7 160.8L85.4 162.7L90.2 164.2L95.0 165.4L100.0 166.3L105.0 166.8L110.0 167.0L115.0 166.8L120.0 166.3L125.0 165.4L129.8 164.2L134.6 162.7L139.3 160.8L143.8 158.6L148.2 156.1L152.3 153.2L156.3 150.2L160.0 146.8L163.5 143.2L166.7 139.3L169.7 135.3L172.4 131.0\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"4\"/><line x1=\"47.6\" y1=\"131\" x2=\"172.4\" y2=\"131\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"110\" y1=\"95\" x2=\"47.6\" y2=\"131\" stroke=\"#888\" stroke-width=\"1.5\"/><line x1=\"110\" y1=\"95\" x2=\"172.4\" y2=\"131\" stroke=\"#888\" stroke-width=\"1.5\"/><path d=\"M96.1 103 A16 16 0 0 0 123.9 103\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"110\" y=\"126\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">120°</text><text x=\"110\" y=\"87\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">O</text><text x=\"35.64617092752042\" y=\"139\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">A</text><text x=\"184.35382907247956\" y=\"139.00000000000003\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">B</text><text x=\"109.99999999999999\" y=\"185\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">X</text><text x=\"110\" y=\"15\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Y</text><text x=\"215\" y=\"50\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">Minor arc AXB = 120°</text><text x=\"215\" y=\"78\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"13\">Major arc AYB</text><text x=\"215\" y=\"100\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"13\">= 360° − 120° = 240°</text><text x=\"215\" y=\"130\" fill=\"#222\" font-size=\"13\">AB is the chord</text><text x=\"215\" y=\"152\" fill=\"#222\" font-size=\"13\">of both arcs</text></svg>",
+       "say": "Chord AB has two corresponding arcs. The central angle is 120 degrees, so the minor arc is 120 degrees and the major arc is 240 degrees."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Arc and central angle",
+     "items": [
+      "**Measure of a minor arc = measure of its central angle.**",
+      "**Measure of a major arc = 360° − measure of the minor arc.**",
+      "**Semicircular arc = 180°.** Full circle = 360°.",
+      "A major arc is named with three letters, so that we know which part it is. Example: arc AYB.",
+      "Arc AXB and arc AYB are the two **corresponding arcs** of chord AB.",
+      "If a circle is divided into 8 equal parts, each arc is 45°.",
+      "**Length of an arc** = (central angle ÷ 360) × 2πr. r = 21 and 60° → 22 cm."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Congruent arcs and chords",
+   "goal": "One equal means all equal",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 190\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><circle cx=\"110\" cy=\"92\" r=\"72\" fill=\"#f4f9fd\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M110 92 L68.7 33 L151.3 33z\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M110 92 L68.7 151 L151.3 151z\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M151.3 33.0L148.9 31.4L146.4 29.9L143.8 28.4L141.2 27.1L138.5 25.9L135.8 24.8L133.0 23.8L130.2 22.9L127.4 22.1L124.6 21.5L121.7 21.0L118.8 20.5L115.9 20.2L112.9 20.1L110.0 20.0L107.1 20.1L104.1 20.2L101.2 20.5L98.3 21.0L95.4 21.5L92.6 22.1L89.8 22.9L87.0 23.8L84.2 24.8L81.5 25.9L78.8 27.1L76.2 28.4L73.6 29.9L71.1 31.4L68.7 33.0\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"4\"/><path d=\"M68.7 151.0L71.1 152.6L73.6 154.1L76.2 155.6L78.8 156.9L81.5 158.1L84.2 159.2L87.0 160.2L89.8 161.1L92.6 161.9L95.4 162.5L98.3 163.0L101.2 163.5L104.1 163.8L107.1 163.9L110.0 164.0L112.9 163.9L115.9 163.8L118.8 163.5L121.7 163.0L124.6 162.5L127.4 161.9L130.2 161.1L133.0 160.2L135.8 159.2L138.5 158.1L141.2 156.9L143.8 155.6L146.4 154.1L148.9 152.6L151.3 151.0\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"4\"/><line x1=\"110\" y1=\"39\" x2=\"110\" y2=\"27\" stroke=\"#1e6bd6\" stroke-width=\"1.8\"/><line x1=\"110\" y1=\"157\" x2=\"110\" y2=\"145\" stroke=\"#1e6bd6\" stroke-width=\"1.8\"/><text x=\"110\" y=\"68\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">70°</text><text x=\"110\" y=\"126\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">70°</text><text x=\"122\" y=\"97\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">O</text><text x=\"58.702496582724706\" y=\"31.021052811192575\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">A</text><text x=\"161.29750341727532\" y=\"31.02105281119259\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">B</text><text x=\"58.702496582724706\" y=\"162.9789471888074\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">C</text><text x=\"161.29750341727532\" y=\"162.9789471888074\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">D</text><text x=\"215\" y=\"42\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Equal central angles</text><text x=\"215\" y=\"66\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">⇔ congruent arcs</text><text x=\"215\" y=\"90\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"13\">⇔ congruent chords</text><text x=\"215\" y=\"114\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">⇔ equal distances</text><text x=\"215\" y=\"145\" fill=\"#222\" font-size=\"12\">In one circle, or in</text><text x=\"215\" y=\"164\" fill=\"#222\" font-size=\"12\">circles of equal radii</text></svg>",
+       "say": "If the central angles are equal, the arcs are congruent, the chords are congruent, and their distances from the centre are equal too."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Congruent arcs and chords",
+     "items": [
+      "Two arcs of the same circle are congruent if their **measures are equal**.",
+      "The corresponding chords of congruent arcs are congruent.",
+      "The corresponding minor arcs and major arcs of congruent chords are congruent.",
+      "Congruent chords are **equidistant** from the centre.",
+      "**Two diameters at right angles:** they make four arcs. Each is 90°. All four are congruent.",
+      "**Angles on a diameter:** if there are 100° and 35° on one side, the angle left is 180 − 135 = 45°.",
+      "In circles with different radii, arcs of the same degrees are **not** congruent."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Two parallel chords",
+   "goal": "Same side or opposite sides?",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Two parallel chords",
+     "items": [
+      "Find the distance of each chord from the centre separately.",
+      "If the chords are on **opposite sides** of the centre, add the distances.",
+      "If they are on **the same side**, subtract the distances.",
+      "**Example:** r = 10, chords 16 and 12. Distances 6 and 8. On opposite sides 14, on the same side 2.",
+      "**Angle in a semicircle:** join the ends of a diameter to a point on the circle. The angle there is 90°.",
+      "So if the diameter is 13 and one side is 5, the other is 12."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Circumference and turns of a wheel",
+   "goal": "1 turn = 1 circumference",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Circumference and turns of a wheel",
+     "items": [
+      "Circumference = πd = 2πr. The ratio of the circumference to the diameter is always **π**.",
+      "**In 1 turn a wheel covers a distance equal to its circumference.**",
+      "Turns = total distance ÷ circumference.",
+      "**Example:** diameter 1.4 m. Circumference 4.4 m. 1.1 km = 1100 m. Turns = 250.",
+      "**Bending a wire:** a circular wire is opened and made into a square. Circumference = perimeter of the square. r = 28 → 176 → side 44.",
+      "**Perimeter of a semicircle** = πr + 2r. r = 7 → 22 + 14 = 36."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Formulae",
+   "goal": "all formulae in one table",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulae",
+     "head": [
+      "What",
+      "Formula",
+      "Signs / unit"
+     ],
+     "rows": [
+      [
+       "Diameter",
+       "2 × radius",
+       "cm"
+      ],
+      [
+       "Rule of the chord",
+       "radius² = distance² + (half chord)²",
+       "cm"
+      ],
+      [
+       "Length of a chord",
+       "2 × √(radius² − distance²)",
+       "cm"
+      ],
+      [
+       "Minor arc",
+       "measure of the central angle",
+       "degrees"
+      ],
+      [
+       "Major arc",
+       "360° − minor arc",
+       "degrees"
+      ],
+      [
+       "Circumference",
+       "2πr = πd",
+       "cm"
+      ],
+      [
+       "Turns of a wheel",
+       "distance ÷ circumference",
+       "number"
+      ]
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Cyclic quadrilateral and arcs",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "Minor arc x, major 2x + 60: 3x + 60 = 360 → x = 100 → major = 260°. Check: 100 + 260 = 360 ✔."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "After finding x, put it in the expression — x is not the angle."
+     ]
+    }
+   ],
+   "say": [
+    "A cyclic quadrilateral has all four corners on a circle. Opposite angles together look at the"
+   ],
+   "keys": [
+    "m7cyclic"
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Figure: inscribed angles on the same arc — the odd angle",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "For each angle, write the two points where its arms meet the circle; the one with a different point is the odd one."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "Inscribed angles on the same arc are equal — just look at the end points."
+     ]
+    }
+   ],
+   "say": [
+    "From any point on the circle, the angle looking at the same chord (the same two"
+   ],
+   "keys": [
+    "m7inscribed"
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Circle: tangent angle, major arc, chord-radius",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "The rule",
+     "items": [
+      "Tangent ⊥ radius"
+     ]
+    }
+   ],
+   "say": [
+    "Tangent ⊥ radius"
+   ],
+   "keys": [
+    "ga_circ"
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Cyclic quadrilateral and inscribed angles",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "The rule",
+     "items": [
+      "Opposite angles add to 180°"
+     ]
+    }
+   ],
+   "say": [
+    "Opposite angles add to 180°"
+   ],
+   "keys": [
+    "g2_cycAng"
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Length of a chord and its distance from the centre (figure)",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "Pythagorean triplets: 6-8-10, 5-12-13, 9-12-15, 8-15-17. When you get half the chord, double it."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "If the distance from the centre is asked, d = √(r² − (half chord)²)."
+     ]
+    }
+   ],
+   "say": [
+    "The perpendicular from the centre of a circle to a chord bisects the chord. The radius,"
+   ],
+   "keys": [
+    "n8m_chord"
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Turns of a wheel (circumference)",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "π = 22/7 and a radius that is a multiple of 7: r = 35 cm → circumference 220 cm = 2.2 m."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "The number of turns comes as a whole number. If you get a fraction, check the units."
+     ]
+    }
+   ],
+   "say": [
+    "In one turn a wheel goes forward by its own circumference. Circumference = 2πr = πd."
+   ],
+   "keys": [
+    "n8m_wheel"
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Measure of an arc: minor and major arc",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "A minor arc is less than 180° and a major arc is more than 180°. Check your answer at once."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "In the same circle, congruent chords have congruent arcs too."
+     ]
+    }
+   ],
+   "say": [
+    "Measure of a minor arc = measure of its central angle. Measure of a major arc"
+   ],
+   "keys": [
+    "n8m_arc"
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "Types of questions and how to solve them",
+   "goal": "Know the type, then use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Type",
+      "How to know it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Find the distance",
+       "Radius and chord",
+       "Take half the chord and use Pythagoras"
+      ],
+      [
+       "Radius or diameter",
+       "Chord and distance",
+       "Add the squares"
+      ],
+      [
+       "Find the chord",
+       "Radius and distance",
+       "Double it at the end"
+      ],
+      [
+       "Measure of an arc",
+       "Central angle",
+       "Minor = angle, major = 360 − angle"
+      ],
+      [
+       "Congruent arcs",
+       "Equal chords or angles",
+       "One equal means all equal"
+      ],
+      [
+       "Parallel chords",
+       "Two chords",
+       "Opposite sides +, same side −"
+      ],
+      [
+       "Wheel",
+       "Diameter and distance",
+       "Divide by the circumference"
+      ]
+     ]
+    }
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "Follow every step",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "A chord of 32 cm is 12 cm from the centre. What is the diameter?",
+       "√(144 + 256) = 20 → **40 cm**."
+      ],
+      [
+       "Radius 9.1 cm, chord 16.8 cm. What is the distance?",
+       "√(0.7 × 17.5) = √12.25 → **3.5 cm**."
+      ],
+      [
+       "Chord 60 cm, distance 16 cm. What is the radius?",
+       "√(256 + 900) = √1156 → **34 cm**."
+      ],
+      [
+       "The diameter of a wheel is 1.4 m. How many turns for 1.1 km?",
+       "1100 ÷ 4.4 → **250**."
+      ],
+      [
+       "Radius 10 cm, chord 12 cm. What is the distance?",
+       "√(100 − 36) → **8 cm**."
+      ],
+      [
+       "A minor arc is 110°. What is the corresponding major arc?",
+       "360 − 110 → **250°**."
+      ],
+      [
+       "MN is a diameter. On one side the central angles are 100°, x and 35°. What is x?",
+       "180 − 135 → **45°**."
+      ],
+      [
+       "Radius 13 cm. Parallel chords of 24 and 10 cm are on opposite sides of the centre. How far apart are they?",
+       "Distances 5 and 12 → **17 cm**."
+      ],
+      [
+       "A chord is as long as the radius. What is its minor arc?",
+       "Two radii and the chord make an equilateral triangle → **60°**."
+      ],
+      [
+       "What is the longest chord in a circle of radius 25 cm?",
+       "It is the diameter → **50 cm**."
+      ],
+      [
+       "A circle is divided into 12 equal arcs. What do 5 arcs next to each other measure together?",
+       "One arc is 30° → **150°**."
+      ],
+      [
+       "A circular wire of radius 28 cm is bent into a square. What is the side of the square?",
+       "Circumference 176. 176 ÷ 4 → **44 cm**."
+      ]
+     ]
+    }
+   ],
+   "n": 20
+  },
+  {
+   "t": "step",
+   "title": "Try it yourself",
+   "goal": "Cover the answer and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "15 questions, answer in brackets",
+     "items": [
+      "Chord 13 cm. Each part made by the perpendicular from the centre? [6.5 cm]",
+      "Radius 25, chord 48. Distance? [7]",
+      "Chord 24, distance 9. Radius? [15]",
+      "Radius 5, distance 3. Chord? [8]",
+      "The longest chord? [Diameter]",
+      "Measure of a semicircular arc? [180°]",
+      "Central angle 75°. Minor arc? [75°]",
+      "Central angle 75°. Major arc? [285°]",
+      "Two diameters at right angles. Each arc? [90°]",
+      "Distances of equal chords from the centre? [Equal]",
+      "Diameter 14. Circumference? [44]",
+      "Circumference 2.2 m. Turns for 220 m? [100]",
+      "Distance from the centre of a chord that passes through the centre? [0]",
+      "Perimeter of a semicircle, r = 7? [36]",
+      "Through which point does the perpendicular bisector of a chord pass? [The centre]"
+     ]
+    }
+   ],
+   "n": 21
+  },
+  {
+   "t": "step",
+   "title": "Revision: the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is ready",
+     "items": [
+      "The perpendicular from the centre bisects the chord.",
+      "The radius is the hypotenuse; the distance and half the chord are the two sides.",
+      "Minor arc = central angle. Major arc = 360° − minor arc.",
+      "Equal angles ⇔ equal arcs ⇔ equal chords ⇔ equal distances.",
+      "The nearer to the centre, the longer the chord. The diameter is the longest.",
+      "1 turn = 1 circumference."
+     ]
+    }
+   ],
+   "n": 22
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Know the triplet",
+       "Multiples of 3-4-5, 5-12-13, 7-24-25 and 8-15-17. 16, 30, 34 is twice 8-15-17."
+      ],
+      [
+       "Difference of squares",
+       "Radius² − half chord² = (difference) × (sum). It makes decimals easy."
+      ],
+      [
+       "Diameter is asked",
+       "If your answer is the radius, double it. The radius is also given in the options."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 23
+  },
+  {
+   "t": "trap",
+   "title": "Common mistakes",
+   "items": [
+    "Do not put the full chord in Pythagoras. First halve it.",
+    "When you find a chord, do not forget to double at the end.",
+    "The distance is not the hypotenuse. The hypotenuse is always the radius.",
+    "Bring km, metres and cm to the same unit, and only then find the turns.",
+    "∠b, ∠c, ∠d may look different in size, but they all stand on the same chord — so they are equal; do not pick by looks.",
+    "Do not write half the chord as the answer. Full chord = 2 × half chord.",
+    "If the distance is in km or metres and the circumference in cm, first make the units the same.",
+    "For a major arc do not subtract from 180. A full circle is 360°."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "kind": "g2_atom",
+ "items": [
+  {
+   "title": "Electronic configuration",
+   "goal": "Fill the shells K, L, M in order: 2, 8, 8",
+   "demo": {
+    "title": "Write the configuration",
+    "q": "What is the electronic configuration of magnesium (atomic number 12)?",
+    "opts": {
+     "A": "2, 10",
+     "B": "2, 8, 2",
+     "C": "8, 2, 2",
+     "D": "2, 6, 4"
+    },
+    "steps": [
+     {
+      "h": "Step 1: how many electrons",
+      "board": [
+       "Atomic number 12 means 12 electrons"
+      ]
+     },
+     {
+      "h": "Step 2: fill the shells",
+      "board": [
+       "K = 2, L = 8",
+       "Left: 12 − 10 = 2 → M = 2",
+       "Configuration 2, 8, 2"
+      ],
+      "again": "The first shell holds at most 2, the second at most 8."
+     }
+    ],
+    "answer": "So the correct answer is B, 2, 8, 2.",
+    "trap": "2, 10 is wrong, because the L shell cannot hold more than 8."
+   }
+  }
+ ]
+}

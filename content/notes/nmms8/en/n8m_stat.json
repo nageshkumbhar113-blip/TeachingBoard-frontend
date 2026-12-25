@@ -1,0 +1,974 @@
+{
+ "id": "n8m_stat",
+ "lesson": "सांख्यिकी",
+ "full": 1,
+ "title": "Statistics",
+ "sub": "Mean, frequency table, median, mode, subdivided and percentage bar graphs, pie chart",
+ "read_min": 45,
+ "paper_q": "About 1.2 questions",
+ "src": "Balbharati Std 7-8 (own words); past NMMS papers 2020-2026",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Average: missing number",
+     "form": "Solve the example",
+     "keys": [
+      "m7avg"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Average: frequency table",
+     "form": "Solve the example",
+     "keys": [
+      "m7avgTable"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Average: one number changed",
+     "form": "Solve the example",
+     "keys": [
+      "g2_avgRep"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Mean, median and mode",
+     "form": "Solve the example",
+     "keys": [
+      "g2_median"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Average: consecutive numbers and pass-fail groups",
+     "form": "Solve the example",
+     "keys": [
+      "g2_avgMix"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Figure: double bar graph",
+     "form": "Solve the example",
+     "keys": [
+      "m7graph"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Figure: pie chart",
+     "form": "Solve the example",
+     "keys": [
+      "m7pie"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Mean from a table (Σfx ÷ Σf)",
+     "form": "Solve the example",
+     "keys": [
+      "n8m_mean"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Percentage bar diagram: per cent of a part",
+     "form": "Solve the example",
+     "keys": [
+      "n8m_pctBar"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "How the paper asks it",
+   "goal": "6 past questions, 2020-21, 2021-22, 2022-23, 2023-24, 2024-25, 2025-26",
+   "min": 2,
+   "blocks": [],
+   "say": [
+    "Past NMMS papers have asked 6 questions on this lesson. All of them are given at the end with solutions."
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Statistics",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Statistics and the mean (average)"
+      },
+      {
+       "h": "Mean from a frequency table"
+      },
+      {
+       "h": "Average sums that come in the paper"
+      },
+      {
+       "h": "Median and mode"
+      },
+      {
+       "h": "Subdivided bar graph"
+      },
+      {
+       "h": "Percentage bar graph"
+      },
+      {
+       "h": "Pie chart"
+      }
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Definitions",
+     "items": [
+      "**Statistics:** the branch of knowledge that collects information, studies it and draws conclusions from it.",
+      "**Score (xᵢ):** each number in the data.",
+      "**Frequency (fᵢ):** how many times a score comes.",
+      "**N:** the sum of all the frequencies, which is the total number of scores.",
+      "**Σ (sigma):** the sign that means \"sum\".",
+      "**Mean (arithmetic mean):** sum of all the scores ÷ number of scores. It is the average.",
+      "**Median:** the middle number when the data is in ascending order. **Mode:** the number that comes most often."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Mean is the average",
+   "goal": "Sum ÷ number",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Mean is the average",
+     "items": [
+      "Ninad read 60, 50, 54, 46 and 50 pages in five days. Sum 260. Mean = 260 ÷ 5 = 52.",
+      "It means that he read about 52 pages every day.",
+      "**Sum = mean × number of scores.** This reverse formula is used the most.",
+      "The mean always lies between the smallest and the greatest score.",
+      "**Difference method:** take 50. Differences +10, 0, +4, −4, 0. Sum 10. 10 ÷ 5 = 2. Mean 50 + 2 = 52."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Mean from a frequency table",
+   "goal": "Make big data easy",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Mean from a frequency table",
+     "items": [
+      "Step 1: write the scores xᵢ in ascending order.",
+      "Step 2: make tally marks. The fifth mark goes across four upright marks.",
+      "Step 3: count the marks and write the frequency fᵢ. The sum is N.",
+      "Step 4: find each fᵢ × xᵢ. The sum is Σfᵢxᵢ.",
+      "Step 5: **mean = Σfᵢxᵢ ÷ N.**"
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Soyabean per acre of 30 farmers (quintal)",
+     "head": [
+      "xᵢ",
+      "fᵢ",
+      "fᵢ × xᵢ"
+     ],
+     "rows": [
+      [
+       "4",
+       "3",
+       "12"
+      ],
+      [
+       "5",
+       "5",
+       "25"
+      ],
+      [
+       "5.5",
+       "4",
+       "22"
+      ],
+      [
+       "6",
+       "3",
+       "18"
+      ],
+      [
+       "6.5",
+       "2",
+       "13"
+      ],
+      [
+       "7.5",
+       "4",
+       "30"
+      ],
+      [
+       "8",
+       "6",
+       "48"
+      ],
+      [
+       "9",
+       "3",
+       "27"
+      ],
+      [
+       "Total",
+       "N = 30",
+       "Σfᵢxᵢ = 195"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "Mean = 195 ÷ 30 = **6.5 quintal**.",
+      "Another example: marks of 37 students. Σfᵢxᵢ = 259. Mean = 259 ÷ 37 = 7 marks.",
+      "Electricity used: 30, 45, 60, 75, 90 units. Families: 7, 2, 8, 5, 3. Σfᵢxᵢ = 1425, N = 25. Mean 57 units."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Average sums that come in the paper",
+   "goal": "Every time, find the sum first",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Type and method",
+     "head": [
+      "Type",
+      "Method"
+     ],
+     "rows": [
+      [
+       "A missing number",
+       "mean × number of scores − sum of the given ones"
+      ],
+      [
+       "A new number comes",
+       "new mean × new number of scores − old sum"
+      ],
+      [
+       "One number was written wrong",
+       "sum − wrong + right, then divide"
+      ],
+      [
+       "Two groups together",
+       "(n₁ × m₁ + n₂ × m₂) ÷ (n₁ + n₂)"
+      ],
+      [
+       "Consecutive numbers",
+       "mean = middle number = (first + last) ÷ 2"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "If k is added to every number, the mean also goes up by k.",
+      "If every number is multiplied by k, the mean also becomes k times.",
+      "Average of the first n natural numbers = (n + 1) ÷ 2.",
+      "**Example:** 180 and 257 runs. An average of 230 is wanted in three matches. 690 − 437 = 253 runs."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Median and mode",
+   "goal": "First ascending order",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Median and mode",
+     "items": [
+      "**Median:** first put the numbers in ascending order.",
+      "If there is an odd number of scores, the middle one is the median. Its place = (n + 1) ÷ 2.",
+      "If there is an even number of scores, the median is the average of the middle two.",
+      "**Mode:** the score with the greatest frequency. There can be more than one mode.",
+      "**Example:** 4, 7, 5, 4, 9, 8, 4, 7. In order 4, 4, 4, 5, 7, 7, 8, 9. Median (5 + 7) ÷ 2 = 6. Mode 4. Mean 48 ÷ 8 = 6.",
+      "If one number is very big, the mean changes. The median does not change much."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Subdivided bar graph",
+   "goal": "Two or more parts in one bar",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 245\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"50\" y1=\"200\" x2=\"330\" y2=\"200\" stroke=\"#ddd\" stroke-width=\"1\"/><text x=\"44\" y=\"204\" text-anchor=\"end\" fill=\"#222\" font-size=\"11\">0</text><line x1=\"50\" y1=\"178\" x2=\"330\" y2=\"178\" stroke=\"#ddd\" stroke-width=\"1\"/><text x=\"44\" y=\"182\" text-anchor=\"end\" fill=\"#222\" font-size=\"11\">40</text><line x1=\"50\" y1=\"156\" x2=\"330\" y2=\"156\" stroke=\"#ddd\" stroke-width=\"1\"/><text x=\"44\" y=\"160\" text-anchor=\"end\" fill=\"#222\" font-size=\"11\">80</text><line x1=\"50\" y1=\"134\" x2=\"330\" y2=\"134\" stroke=\"#ddd\" stroke-width=\"1\"/><text x=\"44\" y=\"138\" text-anchor=\"end\" fill=\"#222\" font-size=\"11\">120</text><line x1=\"50\" y1=\"112\" x2=\"330\" y2=\"112\" stroke=\"#ddd\" stroke-width=\"1\"/><text x=\"44\" y=\"116\" text-anchor=\"end\" fill=\"#222\" font-size=\"11\">160</text><line x1=\"50\" y1=\"89.99999999999999\" x2=\"330\" y2=\"89.99999999999999\" stroke=\"#ddd\" stroke-width=\"1\"/><text x=\"44\" y=\"93.99999999999999\" text-anchor=\"end\" fill=\"#222\" font-size=\"11\">200</text><line x1=\"50\" y1=\"68\" x2=\"330\" y2=\"68\" stroke=\"#ddd\" stroke-width=\"1\"/><text x=\"44\" y=\"72\" text-anchor=\"end\" fill=\"#222\" font-size=\"11\">240</text><line x1=\"50\" y1=\"46\" x2=\"330\" y2=\"46\" stroke=\"#ddd\" stroke-width=\"1\"/><text x=\"44\" y=\"50\" text-anchor=\"end\" fill=\"#222\" font-size=\"11\">280</text><line x1=\"50\" y1=\"24\" x2=\"330\" y2=\"24\" stroke=\"#ddd\" stroke-width=\"1\"/><text x=\"44\" y=\"28\" text-anchor=\"end\" fill=\"#222\" font-size=\"11\">320</text><line x1=\"50\" y1=\"200\" x2=\"335\" y2=\"200\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"50\" y1=\"200\" x2=\"50\" y2=\"15\" stroke=\"#222\" stroke-width=\"2\"/>\n<rect x=\"75\" y=\"100.99999999999999\" width=\"45\" height=\"99.00000000000001\" fill=\"#aed6f1\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"75\" y=\"35\" width=\"45\" height=\"66\" fill=\"#f5b7b1\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"97\" y=\"154.5\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">180</text><text x=\"97\" y=\"72\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">120</text><text x=\"97\" y=\"218\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Ithalapur</text><rect x=\"160\" y=\"156\" width=\"45\" height=\"44\" fill=\"#aed6f1\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"160\" y=\"134\" width=\"45\" height=\"22\" fill=\"#f5b7b1\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"182\" y=\"182\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">80</text><text x=\"182\" y=\"149\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">40</text><text x=\"182\" y=\"218\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Dhanodi</text><rect x=\"245\" y=\"145\" width=\"45\" height=\"55.00000000000001\" fill=\"#aed6f1\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"245\" y=\"112\" width=\"45\" height=\"33\" fill=\"#f5b7b1\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"267\" y=\"176.5\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">100</text><text x=\"267\" y=\"132.5\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">60</text><text x=\"267\" y=\"218\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Karmabad</text>\n<rect x=\"345\" y=\"60\" width=\"14\" height=\"14\" fill=\"#f5b7b1\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"365\" y=\"72\" fill=\"#222\" font-size=\"12\">Female</text><rect x=\"345\" y=\"85\" width=\"14\" height=\"14\" fill=\"#aed6f1\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"365\" y=\"97\" fill=\"#222\" font-size=\"12\">Male</text><text x=\"190\" y=\"238\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"13\">Subdivided bar graph: labourers</text></svg>",
+       "say": "The full height of a bar shows all the labourers. The lower part shows the male labourers and the upper part shows the female labourers."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Subdivided bar graph",
+     "items": [
+      "The full height of a bar shows the **total**. Its parts show the constituents.",
+      "To read the upper part: upper end − lower end. In Ithalapur, 300 − 180 = 120 females.",
+      "**Steps to draw:** make a table with the totals. Draw the axes. Choose a scale. Draw the full bar and divide it.",
+      "Use the same shade or colour for a constituent in every bar. Give a key.",
+      "If the scale is 1 cm = 40 labourers, the bar for 300 labourers is 7.5 cm high."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Types of bar graphs",
+     "head": [
+      "Type",
+      "How to know it"
+     ],
+     "rows": [
+      [
+       "Simple",
+       "One bar for one piece of information"
+      ],
+      [
+       "Joint",
+       "Bars of two kinds of information side by side"
+      ],
+      [
+       "Subdivided",
+       "Parts in one bar, heights are different"
+      ],
+      [
+       "Percentage",
+       "Parts in one bar, every height is 100"
+      ]
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Percentage bar graph",
+   "goal": "All bars are 100 units high",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 240\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"50\" y1=\"195\" x2=\"330\" y2=\"195\" stroke=\"#ddd\" stroke-width=\"1\"/><text x=\"44\" y=\"199\" text-anchor=\"end\" fill=\"#222\" font-size=\"11\">0%</text><line x1=\"50\" y1=\"161\" x2=\"330\" y2=\"161\" stroke=\"#ddd\" stroke-width=\"1\"/><text x=\"44\" y=\"165\" text-anchor=\"end\" fill=\"#222\" font-size=\"11\">20%</text><line x1=\"50\" y1=\"127\" x2=\"330\" y2=\"127\" stroke=\"#ddd\" stroke-width=\"1\"/><text x=\"44\" y=\"131\" text-anchor=\"end\" fill=\"#222\" font-size=\"11\">40%</text><line x1=\"50\" y1=\"93\" x2=\"330\" y2=\"93\" stroke=\"#ddd\" stroke-width=\"1\"/><text x=\"44\" y=\"97\" text-anchor=\"end\" fill=\"#222\" font-size=\"11\">60%</text><line x1=\"50\" y1=\"59\" x2=\"330\" y2=\"59\" stroke=\"#ddd\" stroke-width=\"1\"/><text x=\"44\" y=\"63\" text-anchor=\"end\" fill=\"#222\" font-size=\"11\">80%</text><line x1=\"50\" y1=\"25\" x2=\"330\" y2=\"25\" stroke=\"#ddd\" stroke-width=\"1\"/><text x=\"44\" y=\"29\" text-anchor=\"end\" fill=\"#222\" font-size=\"11\">100%</text><line x1=\"50\" y1=\"195\" x2=\"335\" y2=\"195\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"50\" y1=\"195\" x2=\"50\" y2=\"15\" stroke=\"#222\" stroke-width=\"2\"/>\n<rect x=\"75\" y=\"76\" width=\"45\" height=\"119\" fill=\"#a9dfbf\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"75\" y=\"25\" width=\"45\" height=\"51\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"97\" y=\"139.5\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">70%</text><text x=\"97\" y=\"213\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Arvi</text><rect x=\"160\" y=\"93\" width=\"45\" height=\"102\" fill=\"#a9dfbf\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"160\" y=\"25\" width=\"45\" height=\"68\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"182\" y=\"148\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">60%</text><text x=\"182\" y=\"213\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Morshi</text><rect x=\"245\" y=\"110\" width=\"45\" height=\"85\" fill=\"#a9dfbf\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"245\" y=\"25\" width=\"45\" height=\"85\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"267\" y=\"156.5\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">50%</text><text x=\"267\" y=\"213\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Barshi</text>\n<rect x=\"345\" y=\"60\" width=\"14\" height=\"14\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"365\" y=\"72\" fill=\"#222\" font-size=\"12\">Died</text><rect x=\"345\" y=\"85\" width=\"14\" height=\"14\" fill=\"#a9dfbf\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"365\" y=\"97\" fill=\"#222\" font-size=\"12\">Survived</text><text x=\"190\" y=\"234\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"13\">Percentage bar graph: all bars 100 units</text></svg>",
+       "say": "In Arvi 42 out of 60 trees survived, which is 70 per cent. In Morshi it is 60 per cent and in Barshi 50 per cent."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Percentage bar graph",
+     "items": [
+      "If the totals are different, a direct comparison goes wrong. So we find the **percentage**.",
+      "Percentage = (part ÷ total) × 100.",
+      "Arvi 42/60 = 70%. Morshi 45/75 = 60%. Barshi 45/90 = 50%.",
+      "In Arvi the fewest trees survived (42), but the percentage is the highest. So the plantation there was more successful.",
+      "A percentage bar graph is a **special type** of subdivided bar graph.",
+      "This graph does not show the real numbers. For that we must know the total."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Pie chart",
+   "goal": "Full circle = 360° = 100%",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 190\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><path d=\"M110 95 L110 17 A78 78 0 0 1 155.8 158.1z\" fill=\"#aed6f1\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"156\" y=\"80.1\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Food</text><text x=\"156\" y=\"95.1\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">40%</text><path d=\"M110 95 L155.8 158.1 A78 78 0 0 1 46.9 140.8z\" fill=\"#a9dfbf\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"102.4\" y=\"142.8\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">School</text><text x=\"102.4\" y=\"157.8\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">25%</text><path d=\"M110 95 L46.9 140.8 A78 78 0 0 1 35.8 70.9z\" fill=\"#f9e79f\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"62.2\" y=\"102.6\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Clothes</text><text x=\"62.2\" y=\"117.6\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">15%</text><path d=\"M110 95 L35.8 70.9 A78 78 0 0 1 110 17z\" fill=\"#f5b7b1\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"81.6\" y=\"55.9\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Other</text><text x=\"81.6\" y=\"70.9\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">20%</text><text x=\"215\" y=\"45\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Total 360° = 100%</text><text x=\"215\" y=\"70\" fill=\"#222\" font-size=\"14\">1% = 3.6°</text><text x=\"215\" y=\"95\" fill=\"#222\" font-size=\"13\">Food 40% = 144°</text><text x=\"215\" y=\"118\" fill=\"#222\" font-size=\"13\">School 25% = 90°</text><text x=\"215\" y=\"141\" fill=\"#222\" font-size=\"13\">Clothes 15% = 54°</text><text x=\"215\" y=\"164\" fill=\"#222\" font-size=\"13\">Other 20% = 72°</text></svg>",
+       "say": "The full circle is 360 degrees, which is 100 per cent. So 1 per cent is 3.6 degrees."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Pie chart",
+     "items": [
+      "Central angle of a part = (part ÷ total) × 360°.",
+      "Number from the angle = (angle ÷ 360) × total.",
+      "1% = 3.6°. So 25% = 90°, 50% = 180°, 10% = 36°.",
+      "**Example:** monthly expenses 18,000 rupees. The angle for education is 90°. Education gets 18000 ÷ 4 = 4500 rupees.",
+      "All the angles must add up to 360° and all the per cents to 100."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Formulae",
+   "goal": "all formulae in one table",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulae",
+     "head": [
+      "What",
+      "Formula",
+      "Signs / unit"
+     ],
+     "rows": [
+      [
+       "Mean",
+       "sum ÷ number of scores",
+       "average"
+      ],
+      [
+       "Mean (table)",
+       "Σfᵢxᵢ ÷ N",
+       "N = Σfᵢ"
+      ],
+      [
+       "Sum",
+       "mean × number of scores",
+       "reverse formula"
+      ],
+      [
+       "Place of the median",
+       "(n + 1) ÷ 2",
+       "when n is odd"
+      ],
+      [
+       "Percentage",
+       "(part ÷ total) × 100",
+       "%"
+      ],
+      [
+       "Central angle",
+       "(part ÷ total) × 360°",
+       "pie chart"
+      ],
+      [
+       "Mean of two groups",
+       "(n₁m₁ + n₂m₂) ÷ (n₁ + n₂)",
+       "m = mean of a group"
+      ]
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Average: missing number",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "Deviations from 24: (+3) + (−3) + (+3) + (+5) + (+3) + (+1) + (−1) + (0) = +11. To make the total 0, x must be −11 → x = 24 − 11 = 13."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "With big numbers the deviation way is the fastest."
+     ]
+    }
+   ],
+   "say": [
+    "The average is what each gets when everything is shared equally: pour water between glasses until"
+   ],
+   "keys": [
+    "m7avg"
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Average: frequency table",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "Base 35: difference × frequency = 9×0 + 1×5 + 4×10 + 8×15 = 165; 165 ÷ 22 = 7.5 → mean = 35 + 7.5 = 42.5."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "The mean always lies between the smallest and the largest value — options outside are out."
+     ]
+    }
+   ],
+   "say": [
+    "Frequency is how many times a value occurs. 5 players of 40 kg means 40 is"
+   ],
+   "keys": [
+    "m7avgTable"
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Average: one number changed",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "The rule",
+     "items": [
+      "Correct total = old total − mistake"
+     ]
+    }
+   ],
+   "say": [
+    "Correct total = old total − mistake"
+   ],
+   "keys": [
+    "g2_avgRep"
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Mean, median and mode",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "The rule",
+     "items": [
+      "Median: the middle number in ascending order"
+     ]
+    }
+   ],
+   "say": [
+    "Median: the middle number in ascending order"
+   ],
+   "keys": [
+    "g2_median"
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Average: consecutive numbers and pass-fail groups",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "The rule",
+     "items": [
+      "Average = the middle number"
+     ]
+    }
+   ],
+   "say": [
+    "Average = the middle number"
+   ],
+   "keys": [
+    "g2_avgMix"
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Figure: double bar graph",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "Totals 225 : 195 → divide both by 15 → 15 : 13."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "For a ratio keep the order of the question's words (flowering : fruit)."
+     ]
+    }
+   ],
+   "say": [
+    "A joint bar graph has two bars for each class — tell them apart by colour"
+   ],
+   "keys": [
+    "m7graph"
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Figure: pie chart",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "45% = 585 → 1% = 13 → 100% = 1300."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "First check that all the percents add up to 100."
+     ]
+    }
+   ],
+   "say": [
+    "In a pie diagram the whole circle = 100% = all the trees. First find the"
+   ],
+   "keys": [
+    "m7pie"
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "Mean from a table (Σfx ÷ Σf)",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "First make the fx column. Then find two sums, Σfx and Σf, and divide once."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "The mean always lies between the smallest and the greatest score. Check the options at once."
+     ]
+    }
+   ],
+   "say": [
+    "In a frequency table, mean = (sum of each score × its frequency) ÷ (total frequency)"
+   ],
+   "keys": [
+    "n8m_mean"
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "Percentage bar diagram: per cent of a part",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "If the total is 50, do × 2. If it is 25, do × 4. If it is 20, do × 5. You get the per cent at once."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "The per cents of the two parts must add up to 100 %."
+     ]
+    }
+   ],
+   "say": [
+    "In a percentage bar graph every bar is taken as 100 %. Each part = (number"
+   ],
+   "keys": [
+    "n8m_pctBar"
+   ],
+   "n": 20
+  },
+  {
+   "t": "step",
+   "title": "Types of questions and how to solve them",
+   "goal": "Know the type, then use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Type",
+      "How to know it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Direct mean",
+       "Σfx and N given",
+       "Divide"
+      ],
+      [
+       "Missing number x",
+       "Mean given",
+       "Mean × number of scores − sum"
+      ],
+      [
+       "Mean of 20 numbers",
+       "A long list",
+       "Make a frequency table"
+      ],
+      [
+       "Changed average",
+       "A new child came or one left",
+       "Difference of the old and new sums"
+      ],
+      [
+       "Name of the graph",
+       "\"100 units high\"",
+       "Percentage bar graph"
+      ],
+      [
+       "Reading a graph",
+       "A figure is given",
+       "Read the scale first; upper end − lower end"
+      ],
+      [
+       "Pie chart",
+       "Angle or per cent",
+       "1% = 3.6°"
+      ]
+     ]
+    }
+   ],
+   "n": 21
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "Follow every step",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "Σfᵢxᵢ = 1740 and N = 25. What is the mean?",
+       "1740 ÷ 25 = 6960 ÷ 100 → **69.6**."
+      ],
+      [
+       "The mean of 21, 17, x, 100, 57, 48, 47, 20, 35, 04, 02 is 40. What is x?",
+       "Sum 40 × 11 = 440. Sum of the given ones 351. 440 − 351 → **89**."
+      ],
+      [
+       "20 families. The frequencies of 1, 2, 3, 4, 5 members are 2, 3, 6, 5, 4. What is the mean?",
+       "2 + 6 + 18 + 20 + 20 = 66. 66 ÷ 20 → **3.3**."
+      ],
+      [
+       "The average of 8 numbers is 15. A new number 24 is added. What is the new average?",
+       "120 + 24 = 144. 144 ÷ 9 → **16**."
+      ],
+      [
+       "The average height of 10 boys is 140 cm. One boy leaves and the average is 139 cm. What was the height of that boy?",
+       "1400 − 139 × 9 = 1400 − 1251 → **149 cm**."
+      ],
+      [
+       "The average of 20 numbers is 30. One number was written as 25 in place of 45. What is the true average?",
+       "Sum 600 − 25 + 45 = 620. 620 ÷ 20 → **31**."
+      ],
+      [
+       "The average of 30 boys is 40 and of 20 girls is 50. What is the average of the class?",
+       "1200 + 1000 = 2200. 2200 ÷ 50 → **44**."
+      ],
+      [
+       "The average of five consecutive even numbers is 24. Which is the greatest?",
+       "The middle one is 24. Next 26, 28 → **28**."
+      ],
+      [
+       "Find the median and the mode of 12, 5, 9, 7, 9, 3, 11.",
+       "In order 3, 5, 7, 9, 9, 11, 12. The fourth number → **median 9, mode 9**."
+      ],
+      [
+       "In division A 45 out of 60 and in B 33 out of 55 got grade A. Compare the percentages.",
+       "45/60 = 75%, 33/55 = 60% → **A is 15 more**."
+      ],
+      [
+       "In a pie chart the angle for cricket is 108°. There are 200 children. How many like cricket?",
+       "108/360 = 30%. 30% of 200 → **60**."
+      ],
+      [
+       "In a subdivided bar graph the full bar is 320 and the part of the boys is from 0 to 190. How many girls?",
+       "320 − 190 → **130**."
+      ]
+     ]
+    }
+   ],
+   "n": 22
+  },
+  {
+   "t": "step",
+   "title": "Try it yourself",
+   "goal": "Cover the answer and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "15 questions, answer in brackets",
+     "items": [
+      "Mean of 4, 8, 6, 10, 12? [8]",
+      "The average of 6 numbers is 25. Sum? [150]",
+      "Average of the first 9 natural numbers? [5]",
+      "The mean of 3, 7, x, 5 is 6. x? [9]",
+      "Median of 2, 8, 5, 3? [4]",
+      "Mode of 5, 6, 5, 7, 6, 5? [5]",
+      "If 4 is added to every number, the mean? [goes up by 4]",
+      "42 out of 60 as a percentage? [70%]",
+      "All bars 100 units high? [Percentage bar graph]",
+      "Central angle of 15%? [54°]",
+      "72° is what per cent? [20%]",
+      "1 cm = 10 students. Height for 45? [4.5 cm]",
+      "Which letter shows the sum of fᵢ? [N]",
+      "x = 1, 2, 3 and f = 2, 3, 5. Mean? [2.3]",
+      "What does the full height of a subdivided bar show? [The total]"
+     ]
+    }
+   ],
+   "n": 23
+  },
+  {
+   "t": "step",
+   "title": "Revision: the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is ready",
+     "items": [
+      "Mean = sum ÷ number. Sum = mean × number.",
+      "Table: Σfᵢxᵢ ÷ N.",
+      "Median: first ascending order. Mode: comes most often.",
+      "Subdivided: full heights differ. Percentage: all are 100.",
+      "Percentage = part ÷ total × 100.",
+      "Pie chart: 1% = 3.6°, full circle 360°.",
+      "Average of consecutive numbers = middle number.",
+      "The mean always lies between the smallest and the greatest score."
+     ]
+    }
+   ],
+   "n": 24
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Take an easy number",
+       "For 98, 102, 101, 99 take 100. Differences −2, 2, 1, −1. Sum 0. Average 100."
+      ],
+      [
+       "Dividing by 25",
+       "Multiply by 4, then divide by 100. 1740 × 4 = 6960 → 69.6."
+      ],
+      [
+       "A new member",
+       "Value of the new one = new average + old number of members × rise in the average."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 25
+  },
+  {
+   "t": "trap",
+   "title": "Common mistakes",
+   "items": [
+    "In a table do not divide Σfᵢxᵢ by the number of different scores. Divide by N.",
+    "Do not forget the order before you find the median.",
+    "The value of the upper part of a subdivided bar is not its upper end. Subtract the lower part.",
+    "A higher percentage does not mean a bigger number.",
+    "Taking the plain average of the values, ignoring the frequencies.",
+    "Do not do sum of the scores ÷ number of rows. Every score must be multiplied by its frequency.",
+    "Do not divide one part by the other part. Always divide by the total."
+   ]
+  }
+ ]
+}

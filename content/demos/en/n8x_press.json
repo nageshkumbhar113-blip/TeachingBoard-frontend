@@ -1,0 +1,38 @@
+{
+ "kind": "n8x_press",
+ "items": [
+  {
+   "title": "Float or sink, from the density",
+   "goal": "An object less dense than water floats",
+   "demo": {
+    "title": "Float or sink",
+    "q": "An object has a mass of 60 g and a volume of 80 cm³. The density of water is 1 g/cm³. Will it float or sink in water?",
+    "opts": {
+     "A": "It will sink",
+     "B": "It will float",
+     "C": "It will stand at the bottom",
+     "D": "It cannot be told"
+    },
+    "steps": [
+     {
+      "h": "Step 1: density",
+      "board": [
+       "Density = mass ÷ volume",
+       "60 ÷ 80 = 0.75 g/cm³"
+      ]
+     },
+     {
+      "h": "Step 2: compare",
+      "board": [
+       "0.75 is less than 1",
+       "So the object floats"
+      ],
+      "again": "An object of lower density than water stays up. A denser one sinks."
+     }
+    ],
+    "answer": "So the correct answer is B, it will float.",
+    "trap": "The mass 60 looks big, but do not say it will sink. Look at the density."
+   }
+  }
+ ]
+}

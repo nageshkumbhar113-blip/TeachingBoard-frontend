@@ -1,0 +1,37 @@
+{
+ "kind": "g2_lonFind",
+ "items": [
+  {
+   "title": "Longitude from the time difference",
+   "goal": "1 hour = 15°",
+   "demo": {
+    "title": "Find the longitude",
+    "q": "When it is 12.00 noon at 30° E longitude, it is 2.00 pm at another place. On which longitude is that place?",
+    "opts": {
+     "A": "60° E",
+     "B": "0°",
+     "C": "45° E",
+     "D": "60° W"
+    },
+    "steps": [
+     {
+      "h": "Step 1: the difference",
+      "board": [
+       "2 hours ahead",
+       "2 × 15 = 30°"
+      ]
+     },
+     {
+      "h": "Step 2: the direction",
+      "board": [
+       "Time ahead means the place is to the east",
+       "30 + 30 = 60° E"
+      ]
+     }
+    ],
+    "answer": "So the correct answer is A, 60° E.",
+    "trap": "When the time is ahead, going to the west gives a wrong answer."
+   }
+  }
+ ]
+}

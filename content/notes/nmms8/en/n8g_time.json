@@ -1,0 +1,993 @@
+{
+ "id": "n8g_time",
+ "lesson": "स्थानिक वेळ व प्रमाण वेळ",
+ "full": 1,
+ "title": "Local Time and Standard Time",
+ "sub": "Rotation, daytime, noon, local time, finding time from longitudes, standard time, Indian Standard Time, Greenwich time and the Date Line",
+ "read_min": 45,
+ "paper_q": "About 1.6 questions",
+ "src": "Balbharati Std 7-8 (own words); past NMMS papers 2020-2026",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 2,
+     "topic": "Item → Value",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_g_time_what",
+      "n8f_g_time_who",
+      "n8f_g_time_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Correct / wrong statement",
+     "form": "Statements",
+     "keys": [
+      "n8f_g_time_ok",
+      "n8f_g_time_bad",
+      "n8f_g_time_two",
+      "n8f_g_time_all"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Correct order",
+     "form": "Put in order",
+     "keys": [
+      "n8f_g_time_order"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Sums",
+     "form": "Solve the example",
+     "keys": [
+      "g2_lonTime",
+      "g2_lonDay",
+      "g2_lonFind",
+      "g2_ist"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Mixed questions of this topic",
+     "form": "Extra practice",
+     "keys": [
+      "tc_bh_earth_who",
+      "tc_bh_earth_what",
+      "tc_bh_earth_match",
+      "tc_bh_earth_stmt",
+      "tc_bh_earth_ok",
+      "tc_bh_earth_bad",
+      "tc_bh_earth_tf",
+      "tc_bh_earth_two"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "How the paper asks it",
+   "goal": "9 past questions, 2020-21, 2021-22, 2022-23, 2024-25, 2025-26",
+   "min": 2,
+   "blocks": [],
+   "say": [
+    "Past NMMS papers have asked 9 questions on this lesson. All of them are given at the end with solutions."
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Local Time and Standard Time",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Rotation, daytime and night"
+      },
+      {
+       "h": "Shadow and noon"
+      },
+      {
+       "h": "Local time: 1 degree = 4 minutes"
+      },
+      {
+       "h": "Time ahead in the east, behind in the west"
+      },
+      {
+       "h": "Standard time and 24 time zones"
+      },
+      {
+       "h": "Indian Standard Time and Greenwich time"
+      },
+      {
+       "h": "International Date Line"
+      },
+      {
+       "h": "Instruments for measuring time"
+      }
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Definitions",
+     "items": [
+      "**Rotation:** the spinning of the earth around itself. It takes about 24 hours.",
+      "**Daytime:** the period from sunrise to sunset. **Night:** the period from sunset to the next sunrise.",
+      "**Noon:** the time when the sun is highest in the sky. The shadow is then the shortest.",
+      "**Local time:** the time of a place decided from the position of the sun in its sky, that is, from its noon.",
+      "**Standard time:** the local time of a longitude near the middle of a country, used by the whole country.",
+      "**Prime Meridian:** the 0° longitude. It passes through Greenwich in England.",
+      "**International standard time (GMT):** the local time at Greenwich.",
+      "**International Date Line:** an imaginary line near the 180° longitude. The day and date change when we cross it."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Rotation and one full day",
+   "goal": "How day and night are formed",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 230\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><clipPath id=\"nt1\"><rect x=\"80\" y=\"0\" width=\"85\" height=\"230\"/></clipPath></defs><circle cx=\"165\" cy=\"115\" r=\"82\" fill=\"#fff3c4\" stroke=\"#555\" stroke-width=\"2\"/><circle cx=\"165\" cy=\"115\" r=\"82\" fill=\"#5d6d7e\" clip-path=\"url(#nt1)\"/><line x1=\"83.0\" y1=\"115.0\" x2=\"247.0\" y2=\"115.0\" stroke=\"#a9b7c0\" stroke-width=\"1\"/><line x1=\"85.8\" y1=\"93.8\" x2=\"244.2\" y2=\"136.2\" stroke=\"#a9b7c0\" stroke-width=\"1\"/><line x1=\"94.0\" y1=\"74.0\" x2=\"236.0\" y2=\"156.0\" stroke=\"#a9b7c0\" stroke-width=\"1\"/><line x1=\"107.0\" y1=\"57.0\" x2=\"223.0\" y2=\"173.0\" stroke=\"#a9b7c0\" stroke-width=\"1\"/><line x1=\"124.0\" y1=\"44.0\" x2=\"206.0\" y2=\"186.0\" stroke=\"#a9b7c0\" stroke-width=\"1\"/><line x1=\"143.8\" y1=\"35.8\" x2=\"186.2\" y2=\"194.2\" stroke=\"#a9b7c0\" stroke-width=\"1\"/><line x1=\"165.0\" y1=\"33.0\" x2=\"165.0\" y2=\"197.0\" stroke=\"#a9b7c0\" stroke-width=\"1\"/><line x1=\"186.2\" y1=\"35.8\" x2=\"143.8\" y2=\"194.2\" stroke=\"#a9b7c0\" stroke-width=\"1\"/><line x1=\"206.0\" y1=\"44.0\" x2=\"124.0\" y2=\"186.0\" stroke=\"#a9b7c0\" stroke-width=\"1\"/><line x1=\"223.0\" y1=\"57.0\" x2=\"107.0\" y2=\"173.0\" stroke=\"#a9b7c0\" stroke-width=\"1\"/><line x1=\"236.0\" y1=\"74.0\" x2=\"94.0\" y2=\"156.0\" stroke=\"#a9b7c0\" stroke-width=\"1\"/><line x1=\"244.2\" y1=\"93.8\" x2=\"85.8\" y2=\"136.2\" stroke=\"#a9b7c0\" stroke-width=\"1\"/><circle cx=\"165\" cy=\"115\" r=\"4\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"172\" y=\"108\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">N. Pole</text>\n<text x=\"165\" y=\"22\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Sunset</text><text x=\"165\" y=\"218\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Sunrise</text><text x=\"76\" y=\"119\" text-anchor=\"end\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Midnight</text><text x=\"254\" y=\"119\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Noon</text>\n<line x1=\"425\" y1=\"60\" x2=\"337.0\" y2=\"60.0\" stroke=\"#e09f00\" stroke-width=\"3\"/><polygon points=\"330,60 338.1,56.1 338.1,63.9\" fill=\"#e09f00\"/><line x1=\"425\" y1=\"115\" x2=\"337.0\" y2=\"115.0\" stroke=\"#e09f00\" stroke-width=\"3\"/><polygon points=\"330,115 338.1,111.1 338.1,118.9\" fill=\"#e09f00\"/><line x1=\"425\" y1=\"170\" x2=\"337.0\" y2=\"170.0\" stroke=\"#e09f00\" stroke-width=\"3\"/><polygon points=\"330,170 338.1,166.1 338.1,173.9\" fill=\"#e09f00\"/><text x=\"378\" y=\"45\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#b9770e\" font-size=\"12\">Sun's rays</text><path d=\"M218 190 A92 92 0 0 0 250 149\" fill=\"none\" stroke=\"#1e7d32\" stroke-width=\"3\"/><polygon points=\"254,138 245,148 256,152\" fill=\"#1e7d32\" stroke=\"#1e7d32\" stroke-width=\"1.5\"/><text x=\"258\" y=\"200\" fill=\"#1e7d32\" font-size=\"12\">Rotation: west to east</text></svg>",
+       "say": "Seen from above the North Pole, the earth rotates from west to east. The sun rises at the longitude which comes into light. It is noon facing the sun, sunset where darkness begins, and midnight on the opposite side."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Rotation and one full day",
+     "items": [
+      "The earth rotates **from west to east**. So the sun seems to move from east to west.",
+      "It is like the trees that seem to run backwards from a bus. The trees stand still; the bus moves ahead.",
+      "From one sunrise to the next sunrise is one full **day**.",
+      "Effects of rotation in order: **sunrise → noon → sunset → midnight**.",
+      "The longitude coming into light has sunrise. The longitude going into darkness has sunset."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Shadow and noon",
+   "goal": "The pole on the kho-kho ground",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 190\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"0\" y=\"150\" width=\"430\" height=\"4\" fill=\"#c8a165\" stroke=\"#c8a165\" stroke-width=\"1.5\"/><line x1=\"215\" y1=\"150\" x2=\"215\" y2=\"90\" stroke=\"#6e2c00\" stroke-width=\"6\"/>\n<circle cx=\"395\" cy=\"95\" r=\"11\" fill=\"#f9c74f\" stroke=\"#e09f00\" stroke-width=\"2\"/><text x=\"395\" y=\"122\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">8 am</text><circle cx=\"315\" cy=\"45\" r=\"11\" fill=\"#f9c74f\" stroke=\"#e09f00\" stroke-width=\"2\"/><text x=\"315\" y=\"72\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">10 am</text><circle cx=\"215\" cy=\"24\" r=\"11\" fill=\"#f9c74f\" stroke=\"#e09f00\" stroke-width=\"2\"/><text x=\"215\" y=\"51\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">12 noon</text><circle cx=\"115\" cy=\"45\" r=\"11\" fill=\"#f9c74f\" stroke=\"#e09f00\" stroke-width=\"2\"/><text x=\"115\" y=\"72\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">2 pm</text><circle cx=\"35\" cy=\"95\" r=\"11\" fill=\"#f9c74f\" stroke=\"#e09f00\" stroke-width=\"2\"/><text x=\"35\" y=\"122\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">4 pm</text>\n<line x1=\"215\" y1=\"158\" x2=\"60\" y2=\"158\" stroke=\"#555\" stroke-width=\"5\"/><line x1=\"215\" y1=\"158\" x2=\"370\" y2=\"158\" stroke=\"#999\" stroke-width=\"5\"/><text x=\"20\" y=\"180\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">West</text><text x=\"410\" y=\"180\" text-anchor=\"end\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">East</text><text x=\"135\" y=\"176\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Morning shadow</text><text x=\"295\" y=\"176\" text-anchor=\"middle\" fill=\"#777\" font-size=\"12\">Evening shadow</text><text x=\"228\" y=\"118\" fill=\"#222\" font-size=\"12\">Shortest at noon</text></svg>",
+       "say": "In the morning the sun is in the east, so a long shadow falls to the west. At noon the shadow is the shortest. In the evening a long shadow falls to the east."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Shadow and noon",
+     "items": [
+      "Measure the shadow of a pole in the sun through the day. It is **long** in the morning and evening, and **shortest** at noon.",
+      "A shadow always falls on the side **opposite** to the sun.",
+      "The air is cooler in the morning and evening, and hotter in the afternoon.",
+      "**a.m.** = from midnight to noon. **p.m.** = from noon to midnight."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Local time",
+   "goal": "One longitude, one time",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Local time",
+     "items": [
+      "Local time is decided from **noon**.",
+      "On one **longitude** noon comes at the same moment from the Arctic Circle to the Antarctic Circle. So the local time there is the same.",
+      "When the longitude changes, the local time changes.",
+      "Kolkata lies to the east of Mumbai. When it is noon in Mumbai, noon has already passed in Kolkata."
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "Between the polar circles and the poles, daytime can be longer than 24 hours in some seasons.",
+      "At the **poles** there are **6 months of daytime and 6 months of night**. To tell the time of sunrise there, we must tell the date."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Why is 1 degree = 4 minutes?",
+   "goal": "Build the rule; do not just learn it",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Why is 1 degree = 4 minutes?",
+     "items": [
+      "One rotation = 360° = 24 hours.",
+      "In 1 hour: 360 ÷ 24 = **15°**.",
+      "For 1°: 60 ÷ 15 = **4 minutes**.",
+      "So the local times of two consecutive longitudes (1° apart) differ by **4 minutes**.",
+      "There are **360** longitudes at 1° intervals. In every hour 15 longitudes pass in front of the sun."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Quick table",
+     "head": [
+      "Difference in degrees",
+      "Difference in time"
+     ],
+     "rows": [
+      [
+       "1°",
+       "4 minutes"
+      ],
+      [
+       "15°",
+       "1 hour"
+      ],
+      [
+       "30°",
+       "2 hours"
+      ],
+      [
+       "45°",
+       "3 hours"
+      ],
+      [
+       "90°",
+       "6 hours"
+      ],
+      [
+       "180°",
+       "12 hours"
+      ]
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "How to find local time",
+   "goal": "Three steps",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 176\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"20\" y1=\"80\" x2=\"410\" y2=\"80\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"47\" y1=\"72\" x2=\"47\" y2=\"88\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"47\" y=\"62\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"13\">60° W</text><text x=\"47\" y=\"106\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">-4 hours</text><text x=\"47\" y=\"124\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">8 am</text><line x1=\"131\" y1=\"72\" x2=\"131\" y2=\"88\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"131\" y=\"62\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"13\">30° W</text><text x=\"131\" y=\"106\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">-2 hours</text><text x=\"131\" y=\"124\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">10 am</text><line x1=\"215\" y1=\"72\" x2=\"215\" y2=\"88\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"215\" y=\"62\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"13\">0°</text><text x=\"215\" y=\"106\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Greenwich</text><text x=\"215\" y=\"124\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">12 noon</text><line x1=\"299\" y1=\"72\" x2=\"299\" y2=\"88\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"299\" y=\"62\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"13\">30° E</text><text x=\"299\" y=\"106\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">+2 hours</text><text x=\"299\" y=\"124\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">2 pm</text><line x1=\"383\" y1=\"72\" x2=\"383\" y2=\"88\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"383\" y=\"62\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"13\">60° E</text><text x=\"383\" y=\"106\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">+4 hours</text><text x=\"383\" y=\"124\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">4 pm</text>\n<line x1=\"230\" y1=\"26\" x2=\"393.0\" y2=\"26.0\" stroke=\"#1e7d32\" stroke-width=\"3\"/><polygon points=\"400,26 391.9,29.9 391.9,22.1\" fill=\"#1e7d32\"/><text x=\"315\" y=\"18\" text-anchor=\"middle\" fill=\"#1e7d32\" font-size=\"12\">East: add time</text><line x1=\"200\" y1=\"26\" x2=\"37.0\" y2=\"26.0\" stroke=\"#c0392b\" stroke-width=\"3\"/><polygon points=\"30,26 38.1,22.1 38.1,29.9\" fill=\"#c0392b\"/><text x=\"115\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">West: subtract time</text><text x=\"215\" y=\"160\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">1° = 4 minutes, 15° = 1 hour</text></svg>",
+       "say": "When it is twelve noon at Greenwich, it is two in the afternoon at 30 degrees east. At 30 degrees west it is ten in the morning."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "How to find local time",
+     "items": [
+      "**Step 1:** find the difference between the longitudes. If both are on the same side (E and E, or W and W), **subtract**. If one is east and one is west, **add**.",
+      "**Step 2:** difference × 4 = minutes. Divide by 60 to get hours.",
+      "**Step 3:** if the place you want is to the **east**, **add** the time. If it is to the **west**, **subtract** it.",
+      "If you cross 12 midnight, change the date too."
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Two examples from the book",
+     "items": [
+      "**Mashad (60° E):** 60 × 4 = 240 minutes = 4 hours. When it is 12 noon at Greenwich, it is **4 pm** at Mashad.",
+      "**Manaus, Brazil (60° W):** the difference is again 4 hours, but to the west. So it is **8 am**."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Why do we need standard time?",
+   "goal": "One clock for one country",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Why do we need standard time?",
+     "items": [
+      "If every town used its own local time, there would be confusion in railways, schools and offices.",
+      "So the local time of a longitude in the **middle of the country** is taken as the **standard time** of the whole country.",
+      "For business between countries the world is divided into **24 time zones**. They start from the Prime Meridian.",
+      "If the **east-west (longitudinal) extent** of a country is large, it needs more than one standard time."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Countries and standard times",
+     "head": [
+      "Country",
+      "Standard times",
+      "Reason"
+     ],
+     "rows": [
+      [
+       "India",
+       "1",
+       "Local times differ by only about an hour from the middle"
+      ],
+      [
+       "Canada",
+       "6",
+       "Very large longitudinal extent"
+      ],
+      [
+       "Brazil",
+       "4",
+       "Large extent"
+      ],
+      [
+       "China",
+       "1",
+       "Large extent, but the country keeps only one"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "The north-south extent does not change the time, however large it is. For example, Chile is long but not wide."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Indian Standard Time",
+   "goal": "82 degrees 30 minutes East",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"20\" y1=\"62\" x2=\"410\" y2=\"62\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"55.5\" cy=\"62\" r=\"5\" fill=\"#1e6bd6\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"55.5\" y=\"46\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Jaisalmer</text><text x=\"55.5\" y=\"30\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">71° E</text><circle cx=\"86.5\" cy=\"62\" r=\"5\" fill=\"#1e6bd6\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"86.5\" y=\"90\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Mumbai</text><text x=\"86.5\" y=\"106\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">73° E</text><circle cx=\"233.75\" cy=\"62\" r=\"5\" fill=\"#c0392b\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"233.75\" y=\"46\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">Mirzapur</text><text x=\"233.75\" y=\"30\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">82°30' E</text><circle cx=\"319\" cy=\"62\" r=\"5\" fill=\"#1e6bd6\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"319\" y=\"90\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Kolkata</text><text x=\"319\" y=\"106\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">88° E</text><circle cx=\"381\" cy=\"62\" r=\"5\" fill=\"#1e6bd6\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"381\" y=\"46\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Guwahati</text><text x=\"381\" y=\"30\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">92° E</text><text x=\"20\" y=\"134\" fill=\"#555\" font-size=\"12\">Later sunrise</text><text x=\"410\" y=\"134\" text-anchor=\"end\" fill=\"#555\" font-size=\"12\">Earlier sunrise</text><line x1=\"300\" y1=\"130\" x2=\"142.0\" y2=\"130.0\" stroke=\"#555\" stroke-width=\"2\"/><polygon points=\"135,130 143.1,126.1 143.1,133.9\" fill=\"#555\"/></svg>",
+       "say": "From west to east in India we meet Jaisalmer, Mumbai, Mirzapur, Kolkata and Guwahati. The longitude of Mirzapur decides Indian Standard Time."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Indian Standard Time",
+     "items": [
+      "Indian Standard Time is decided by the **82°30' East** longitude. It passes through **Mirzapur** in Uttar Pradesh.",
+      "This longitude lies near the **middle** of the country.",
+      "When it is noon there, it is taken as 12 noon all over India.",
+      "At any place in India, local time and standard time do not differ by **more than one hour**.",
+      "At 8 in the morning clocks in Jammu, Madurai, Jaisalmer and Guwahati all show **8**."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Greenwich time and India",
+   "goal": "Where does 5 hours 30 minutes come from?",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Greenwich time and India",
+     "items": [
+      "International standard time is the local time at **Greenwich** (0°) in England.",
+      "India is at 82.5° East. 82.5 × 4 = 330 minutes = **5 hours 30 minutes**.",
+      "So Indian time is **5 hours 30 minutes ahead** of Greenwich time.",
+      "Example: when it is 5 pm at Greenwich, it is **10:30 pm** in India."
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "To get Greenwich time from Indian time, **subtract** 5:30. When it is 8 am in India, it is **2:30 am** at Greenwich."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "International Date Line",
+   "goal": "Where the day changes",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "International Date Line",
+     "items": [
+      "The day and date change near the **180°** longitude.",
+      "When it is 12 noon at Greenwich, a new day starts at 180°.",
+      "The Date Line passes through the **Pacific Ocean**. It bends here and there to avoid land."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "On crossing the Date Line",
+     "head": [
+      "Journey",
+      "Date"
+     ],
+     "rows": [
+      [
+       "Eastward: from Japan to America",
+       "One day **less** (the same day again)"
+      ],
+      [
+       "Westward: from America to Japan",
+       "One day **more**"
+      ]
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Instruments for measuring time",
+   "goal": "From Jantar-Mantar to the atomic clock",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Instruments for measuring time",
+     "items": [
+      "In olden days people used shadows, the **water clock (ghatikapatra)** and the **sand timer**.",
+      "**Sawai Jaisingh II** built the astronomical observatories called **Jantar-Mantar** in the eighteenth century.",
+      "Five places: **Ujjain, Varanasi, Jaipur, Delhi, Mathura**. The one at Mathura does not exist today.",
+      "A Jantar-Mantar is not only a sundial. Planets and stars can also be observed there.",
+      "The **National Physical Laboratory, New Delhi** keeps accurate time for India. Such accurate time is needed for launching satellites."
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Link: important parallels of latitude",
+   "goal": "Asked along with this topic",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Parallels and dates",
+     "head": [
+      "Parallel",
+      "Degrees",
+      "Remember"
+     ],
+     "rows": [
+      [
+       "Equator",
+       "0°",
+       "21 March, 23 September: vertical rays"
+      ],
+      [
+       "Tropic of Cancer",
+       "23°30' North",
+       "21/22 June: vertical rays"
+      ],
+      [
+       "Tropic of Capricorn",
+       "23°30' South",
+       "22 December: vertical rays"
+      ],
+      [
+       "Arctic Circle",
+       "66°30' North",
+       "24-hour day in June"
+      ],
+      [
+       "Antarctic Circle",
+       "66°30' South",
+       "24-hour day in December"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "The sun's rays are vertical only in the belt **from the Tropic of Cancer to the Tropic of Capricorn**."
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Formulae",
+   "goal": "all formulae in one table",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulae",
+     "head": [
+      "What",
+      "Formula",
+      "Signs / unit"
+     ],
+     "rows": [
+      [
+       "Difference in time",
+       "Difference in degrees × 4",
+       "Answer in minutes"
+      ],
+      [
+       "Difference in hours",
+       "Difference in degrees ÷ 15",
+       "Answer in hours"
+      ],
+      [
+       "Difference in degrees",
+       "Difference in time (minutes) ÷ 4",
+       "Answer in degrees"
+      ],
+      [
+       "East-east or west-west",
+       "Bigger degrees − smaller degrees",
+       "On the same side"
+      ],
+      [
+       "East-west",
+       "Sum of both degrees",
+       "The Prime Meridian comes in between"
+      ],
+      [
+       "Time in the east",
+       "Given time + difference",
+       "In the west − difference"
+      ],
+      [
+       "Indian time",
+       "Greenwich time + 5 hours 30 minutes",
+       "82°30' East"
+      ]
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Item → Value",
+   "goal": "8 rows, from the book",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Item → Value",
+     "head": [
+      "Item",
+      "Value",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Time the earth takes to complete one rotation",
+       "About 24 hours",
+       "One day"
+      ],
+      [
+       "Angle through which the earth rotates in one hour",
+       "15 degrees",
+       "360 ÷ 24"
+      ],
+      [
+       "Time the earth takes to rotate through 1 degree",
+       "4 minutes",
+       "60 ÷ 15"
+      ],
+      [
+       "Time zones of the world made for standard time",
+       "24",
+       "With reference to the Prime Meridian"
+      ],
+      [
+       "Longitude that decides Indian Standard Time",
+       "82°30′ East (Mirzapur)",
+       "In the middle of the longitudinal extent of the country"
+      ],
+      [
+       "Indian Standard Time is ahead of Greenwich time by",
+       "5 hours 30 minutes",
+       "82.5 × 4 = 330 minutes"
+      ],
+      [
+       "Difference between the local times of Mumbai (73° E) and Kolkata (88° E)",
+       "About 1 hour",
+       "15° × 4 = 60 minutes"
+      ],
+      [
+       "Different standard times in Canada",
+       "6",
+       "Its longitudinal extent is large"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "Know the meaning as soon as you hear the number: 24 = time zones, 15° = one hour, 4 minutes = one degree, 360 = longitudes (1° apart), 82°30 minutes = Indian Standard Time."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Know the meaning as soon as you hear the number: 24 = time zones, 15° ="
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Correct and wrong statements",
+   "goal": "One changed word makes a statement wrong",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Statements",
+     "head": [
+      "Correct ✓",
+      "Wrong ✗ (the trap)"
+     ],
+     "rows": [
+      [
+       "The earth rotates around itself from west to east.",
+       "The earth rotates around itself from east to west."
+      ],
+      [
+       "Places to the east of any longitude are ahead in time.",
+       "Places to the east of any longitude are behind in time."
+      ],
+      [
+       "The shadow is the shortest at noon.",
+       "The shadow is the longest at noon."
+      ],
+      [
+       "The noon time is the same at all places on one longitude.",
+       "The noon time is the same at all places on one latitude."
+      ],
+      [
+       "At the poles there is daytime for six months and night for six months.",
+       "Even at the poles there is a daytime of 12 hours every day."
+      ],
+      [
+       "The time from midnight to noon is written with a.m.",
+       "The time from midnight to noon is written with p.m."
+      ],
+      [
+       "The local time at Greenwich is considered the international standard time.",
+       "The local time at Mirzapur is considered the international standard time."
+      ],
+      [
+       "The Jantar-Mantar observatories were built by Sawai Jaisingh.",
+       "The Jantar-Mantar observatories were built by Shah Jahan."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "In every statement look closely at who, what and when."
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Correct order",
+   "goal": "What comes first, what comes next",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Order",
+     "items": [
+      "**Places in India from west to east (local time from behind to ahead):** Jaisalmer → Mumbai → Mirzapur → Kolkata → Guwahati"
+     ]
+    }
+   ],
+   "say": [
+    "Places in India from west to east (local time from behind to ahead): Jaisalmer, Mumbai, Mirzapur,"
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "Assertion and reason",
+   "goal": "Is the reason right, and is it the real reason?",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Examples",
+     "head": [
+      "Assertion (A)",
+      "Reason (R)",
+      "Verdict"
+     ],
+     "rows": [
+      [
+       "The sun rises in Kolkata earlier than in Mumbai.",
+       "Kolkata lies to the east of Mumbai and the earth rotates from west to east.",
+       "Both correct, R explains A. The eastern longitude comes in front of the sun first"
+      ],
+      [
+       "Using local time is not convenient in a large region.",
+       "Every longitude has a different local time.",
+       "Both correct, R explains A. That is why there is a standard time"
+      ],
+      [
+       "Canada has six different standard times.",
+       "The longitudinal extent of Canada is very large.",
+       "Both correct, R explains A. One standard time is not convenient"
+      ],
+      [
+       "The local times of two consecutive longitudes differ by 4 minutes.",
+       "The earth rotates through 30 degrees in one hour.",
+       "A correct, R wrong. It is 15 degrees in one hour"
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "First see whether the assertion is right, then the reason, and last whether that reason explains it."
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "Types of questions and how to solve them",
+   "goal": "Know the type, then use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Type",
+      "How to know it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Find the time",
+       "Two longitudes and one time",
+       "Difference × 4, then + for east or − for west"
+      ],
+      [
+       "Find the longitude",
+       "Times of two places are given",
+       "Minutes ÷ 4; if the time is ahead, it is east"
+      ],
+      [
+       "How many longitudes?",
+       "How many in two hours",
+       "Hours × 15"
+      ],
+      [
+       "Order",
+       "Sunrise to midnight",
+       "Sunrise, noon, sunset, midnight"
+      ],
+      [
+       "Give the reason",
+       "Why many standard times",
+       "Longitudinal extent, not latitudinal"
+      ],
+      [
+       "Time with date",
+       "A time late at night",
+       "If it goes over 24, it is the next day"
+      ]
+     ]
+    }
+   ],
+   "n": 20
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "Follow every step",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "It is 12 noon at 60° East. What is the time at 30° West?",
+       "One east, one west, so add: 60 + 30 = 90°. 90 × 4 = 360 minutes = 6 hours. It is to the west, so 12 − 6 → **6 am**."
+      ],
+      [
+       "Local time in Mumbai (73° E) is 3 pm. What is it in Kolkata (88° E)?",
+       "88 − 73 = 15°. 15 × 4 = 60 minutes. Kolkata is to the east, so add → **4 pm**."
+      ],
+      [
+       "It is 9 am in India. What is the time at 82°30′ West?",
+       "82.5 + 82.5 = 165°. 165 × 4 = 660 minutes = 11 hours. Take 11 from 9 am → **10 pm on the previous day**."
+      ],
+      [
+       "It is 10 pm on 21 June at Greenwich. Time and date at 120° East?",
+       "120 ÷ 15 = 8 hours. 22 + 8 = 30. 30 − 24 = 6 → **22 June, 6 am**."
+      ],
+      [
+       "It is 10 pm on 21 June at Greenwich. What is it at 160° West?",
+       "160 × 4 = 640 minutes = 10 hours 40 minutes. 22:00 − 10:40 → **21 June, 11:20 am**."
+      ],
+      [
+       "Sao Paulo is 3 hours behind Greenwich. A match there starts at 6 am Indian time. What is the time there?",
+       "Greenwich: 6:00 − 5:30 = 0:30. Take away 3 hours → **9:30 pm on the previous day**."
+      ],
+      [
+       "When it is 12 noon at Greenwich, it is 6 pm at a place. Which longitude is it?",
+       "Difference 6 hours. 6 × 15 = 90°. The time is ahead, so east → **90° East**."
+      ],
+      [
+       "How many longitudes pass in front of the sun in 3 hours?",
+       "3 × 15 → **45**."
+      ],
+      [
+       "The local times of two places differ by 50 minutes. What is the difference in degrees?",
+       "50 ÷ 4 → **12.5°, that is 12°30′**."
+      ],
+      [
+       "How much before 12 noon by the clock is the sun highest at Guwahati (92° E)?",
+       "92 − 82.5 = 9.5°. 9.5 × 4 → **38 minutes before**."
+      ]
+     ]
+    }
+   ],
+   "n": 21
+  },
+  {
+   "t": "step",
+   "title": "Try it yourself",
+   "goal": "Cover the answer and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "15 questions, answer in brackets",
+     "items": [
+      "Through how many degrees does the earth rotate in one hour? [15°]",
+      "How much time for 1°? [4 minutes]",
+      "How many longitudes in 4 hours? [60]",
+      "How far ahead of Greenwich is the time at 45° E? [3 hours]",
+      "How far behind Greenwich is the time at 75° W? [5 hours]",
+      "It is 10 am at Greenwich. In India? [3:30 pm]",
+      "It is 1 pm in India. At Greenwich? [7:30 am]",
+      "It is 12 noon at 20° E. At 50° E? [2 pm]",
+      "It is 12 noon at 10° E. At 20° W? [10 am]",
+      "How many time zones has the world? [24]",
+      "How many standard times has Canada? [6]",
+      "Near which longitude does the day change? [180°]",
+      "Who built the Jantar-Mantars? [Sawai Jaisingh II]",
+      "When is the shadow the shortest? [At noon]",
+      "Which city decides Indian Standard Time? [Mirzapur]"
+     ]
+    }
+   ],
+   "n": 22
+  },
+  {
+   "t": "step",
+   "title": "Revision: the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is ready",
+     "items": [
+      "Rotation is from west to east, in 24 hours.",
+      "360° = 24 hours, 15° = 1 hour, 1° = 4 minutes.",
+      "East: time ahead (+). West: time behind (−).",
+      "Local time is the same all along one longitude.",
+      "Indian Standard Time: 82°30' E, Mirzapur, Greenwich + 5:30.",
+      "24 time zones; Canada 6, India 1.",
+      "Date Line: near 180°, Pacific Ocean.",
+      "Jantar-Mantar: five places; the one at Mathura is gone."
+     ]
+    }
+   ],
+   "n": 23
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Divide by 15",
+       "If the degrees are a multiple of 15, just divide by 15: 75° = 5 hours."
+      ],
+      [
+       "24-hour clock",
+       "Write 10 pm as 22:00. Adding and subtracting becomes easy."
+      ],
+      [
+       "East = add",
+       "East comes first to the sun, so its clock is ahead."
+      ],
+      [
+       "India to Greenwich",
+       "Subtract 5:30 from Indian time."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 24
+  },
+  {
+   "t": "trap",
+   "title": "Common mistakes",
+   "items": [
+    "If one place is in the east and one in the west, add the degrees. Do not subtract.",
+    "Many standard times come from a large longitudinal (east-west) extent. Area or north-south length is not the reason.",
+    "A longitude that comes into light has sunrise, not midnight.",
+    "The earth rotates from west to east; the sun appears to move from east to west.",
+    "The earth rotates 15° in one hour, not 30°; and 1° needs 4 minutes, not 15 minutes.",
+    "Time is ahead in the east and behind in the west: the earth rotates from west to east, so the sun is seen first at the eastern place."
+   ]
+  }
+ ]
+}

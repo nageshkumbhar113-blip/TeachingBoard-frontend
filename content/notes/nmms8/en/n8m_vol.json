@@ -1,0 +1,979 @@
+{
+ "id": "n8m_vol",
+ "lesson": "पृष्ठफळ व घनफळ",
+ "full": 1,
+ "title": "Surface area and Volume",
+ "sub": "Cuboid, cube, cylinder, litres, melting, how many things fit, Euler's formula",
+ "read_min": 50,
+ "paper_q": "About 1.4 questions",
+ "src": "Balbharati Std 7-8 (own words); past NMMS papers 2020-2026",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Cube, cuboid, cylinder, sphere, cone",
+     "form": "Solve the example",
+     "keys": [
+      "m7solid"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Filling a tank (volume and litres)",
+     "form": "Solve the example",
+     "keys": [
+      "m7tank"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Cylindrical tank: litres and people",
+     "form": "Solve the example",
+     "keys": [
+      "g2_cyl"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Prism / pyramid: faces, edges, vertices",
+     "form": "Solve the example",
+     "keys": [
+      "ga_prism"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Cost of painting a box (cm → m)",
+     "form": "Solve the example",
+     "keys": [
+      "ga_paint"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Solids: faces, vertices, edges",
+     "form": "Solve the example",
+     "keys": [
+      "m7euler"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Cube — net, stack of cubes, painted cube (2 questions)",
+     "form": "Solve the example",
+     "keys": [
+      "cubePair"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Euler's formula F + V = E + 2",
+     "form": "Solve the example",
+     "keys": [
+      "n8m_euler"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Volume: cuboid, cylinder and litres",
+     "form": "Solve the example",
+     "keys": [
+      "n8m_vol"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "How the paper asks it",
+   "goal": "11 past questions, 2020-21, 2021-22, 2022-23, 2023-24, 2024-25, 2025-26",
+   "min": 2,
+   "blocks": [],
+   "say": [
+    "Past NMMS papers have asked 11 questions on this lesson. All of them are given at the end with solutions."
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Surface area and Volume",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Units and litres"
+      },
+      {
+       "h": "Cuboid and cube: surface area"
+      },
+      {
+       "h": "Cuboid and cube: volume"
+      },
+      {
+       "h": "How many things fit"
+      },
+      {
+       "h": "Surface area of a cylinder"
+      },
+      {
+       "h": "Volume of a cylinder"
+      },
+      {
+       "h": "Melting and making a new thing"
+      },
+      {
+       "h": "Euler's formula"
+      }
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Definitions",
+     "items": [
+      "**Solid (three dimensional figure):** a thing with length, breadth and height, which takes up space.",
+      "**Volume:** the space taken up by a solid. Its unit is cubic cm (cc) or cubic m.",
+      "**Surface area:** the sum of the areas of all the faces of a solid. Its unit is sq cm.",
+      "**Capacity:** the volume of the most liquid that a vessel can hold.",
+      "**Cuboid:** a shape like a brick. **Cube:** a cuboid with all edges equal.",
+      "**Cylinder:** a shape like a round tin, with equal circular faces at the base and the top."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Units and litres",
+   "goal": "Change the units first, then use the formula",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Units and litres",
+     "items": [
+      "The volume of a cube of side 1 cm is **1 cubic cm**. It holds 1 ml of water.",
+      "A cube of side 10 cm holds 10 × 10 × 10 = 1000 cubic cm. That is **1 litre**."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Changing units",
+     "head": [
+      "Unit",
+      "Equal to"
+     ],
+     "rows": [
+      [
+       "1 cubic cm",
+       "1 ml"
+      ],
+      [
+       "1 litre",
+       "1000 cubic cm"
+      ],
+      [
+       "1 cubic m",
+       "1000 litres"
+      ],
+      [
+       "1 cubic m",
+       "10,00,000 cubic cm"
+      ],
+      [
+       "1 sq m",
+       "10,000 sq cm"
+      ],
+      [
+       "1 sq cm",
+       "100 sq mm"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "In a formula take all the measures in **the same unit**. If they are in metres, find the cubic metres and multiply by 1000. You get the litres at once."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Cuboid and cube: surface area",
+   "goal": "Six faces",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Cuboid and cube: surface area",
+     "items": [
+      "Opposite faces of a cuboid are equal. Total = **2(lb + bh + lh)**.",
+      "A cube has 6 equal square faces. Total = **6 × side²**.",
+      "Area of the upright faces (four walls) = 2 × (l + b) × h. For a cube it is 4 × side².",
+      "**Box without a lid:** subtract the top face lb from the total surface area.",
+      "**Example:** 5 × 4 × 3 cm: 2(20 + 12 + 15) = 94 sq cm.",
+      "**Example:** the surface area of a cube is 216. Side² = 36. Side 6. Volume 216 cubic cm."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Cuboid and cube: volume",
+   "goal": "Length × breadth × height",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 165\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><path d=\"M30 115 L64 115 L64 81 L30 81z\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M64 115 L98 115 L98 81 L64 81z\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M98 115 L132 115 L132 81 L98 81z\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M30 81 L64 81 L79 69 L45 69z\" fill=\"#f9e79f\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M45 69 L79 69 L94 57 L60 57z\" fill=\"#f9e79f\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M64 81 L98 81 L113 69 L79 69z\" fill=\"#f9e79f\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M79 69 L113 69 L128 57 L94 57z\" fill=\"#f9e79f\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M98 81 L132 81 L147 69 L113 69z\" fill=\"#f9e79f\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M113 69 L147 69 L162 57 L128 57z\" fill=\"#f9e79f\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M132 115 L147 103 L147 69 L132 81z\" fill=\"#aed6f1\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M147 103 L162 91 L162 57 L147 69z\" fill=\"#aed6f1\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M230 115 L264 115 L264 81 L230 81z\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M230 81 L264 81 L264 47 L230 47z\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M264 115 L298 115 L298 81 L264 81z\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M264 81 L298 81 L298 47 L264 47z\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M298 115 L332 115 L332 81 L298 81z\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M298 81 L332 81 L332 47 L298 47z\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M230 47 L264 47 L279 35 L245 35z\" fill=\"#f9e79f\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M245 35 L279 35 L294 23 L260 23z\" fill=\"#f9e79f\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M264 47 L298 47 L313 35 L279 35z\" fill=\"#f9e79f\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M279 35 L313 35 L328 23 L294 23z\" fill=\"#f9e79f\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M298 47 L332 47 L347 35 L313 35z\" fill=\"#f9e79f\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M313 35 L347 35 L362 23 L328 23z\" fill=\"#f9e79f\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M332 115 L347 103 L347 69 L332 81z\" fill=\"#aed6f1\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M332 81 L347 69 L347 35 L332 47z\" fill=\"#aed6f1\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M347 103 L362 91 L362 57 L347 69z\" fill=\"#aed6f1\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M347 69 L362 57 L362 23 L347 35z\" fill=\"#aed6f1\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"90\" y=\"140\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">3 × 2 × 1 = 6 cubic cm</text><text x=\"290\" y=\"140\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">3 × 2 × 2 = 12 cubic cm</text><text x=\"215\" y=\"160\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">Side of each small cube 1 cm</text></svg>",
+       "say": "Join six cubes of side 1 centimetre. 3 into 2 into 1 is 6 cubic centimetres. Put one more layer on it and it is 12 cubic centimetres."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Cuboid and cube: volume",
+     "items": [
+      "Cuboid: **l × b × h**. Cube: **side³**.",
+      "To find the measure that is left: 150 cubic cm, 10 and 5 → thickness = 150 ÷ 50 = 3 cm.",
+      "**Fish tank:** 1 m × 40 cm × 50 cm = 100 × 40 × 50 = 2,00,000 cubic cm = 200 litres.",
+      "**Water tank:** 4 × 3 × 1.5 m = 18 cubic m = 18,000 litres.",
+      "If the side is doubled, the volume is **8 times** and the surface area is 4 times.",
+      "**Tray:** 5 litres, breadth 40, height 2.5. Length = 5000 ÷ 100 = 50 cm."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "How many things fit?",
+   "goal": "Big volume ÷ small volume",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "How many things fit?",
+     "items": [
+      "Number = volume of the space ÷ volume of one thing.",
+      "**Warehouse:** 6 × 4 × 4 m, boxes of 40 cm. 600 × 400 × 400 ÷ (40 × 40 × 40) = 15 × 10 × 10 = 1500.",
+      "**Wall:** 6 m × 2.5 m × 0.5 m, brick 25 × 15 × 10 cm. 75,00,000 ÷ 3750 = 2000 bricks.",
+      "**Easy way:** find how many fit in each direction, and multiply.",
+      "If a direction does not divide exactly, leave the part that is left over. Cut boxes are not counted.",
+      "**Painted cube:** cut it into n × n × n small cubes. The cubes with three painted faces are always 8 (the corners)."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Surface area of a cylinder",
+   "goal": "Open out the tin",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 225\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><path d=\"M30 50L30 145A45 13.5 0 0 0 120 145L120 50\" fill=\"#d6eaf8\" stroke=\"#333\" stroke-width=\"2\"/><path d=\"M30 50A45 13.5 0 1 1 120 50A45 13.5 0 1 1 30 50Z\" fill=\"#f9e79f\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"75\" y1=\"50\" x2=\"120\" y2=\"50\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"97\" y=\"61\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"14\">r</text><text x=\"20\" y=\"105\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">h</text><line x1=\"135\" y1=\"98\" x2=\"165.0\" y2=\"98.0\" stroke=\"#1e7d32\" stroke-width=\"2.5\"/><polygon points=\"172,98 163.9,101.9 163.9,94.1\" fill=\"#1e7d32\"/><rect x=\"195\" y=\"55\" width=\"215\" height=\"85\" fill=\"#d6eaf8\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"302\" y=\"102\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Curved = 2πr × h</text><text x=\"302\" y=\"158\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">length = 2πr</text><text x=\"182\" y=\"102\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">h</text><circle cx=\"255\" cy=\"27\" r=\"22\" fill=\"#f9e79f\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"350\" cy=\"27\" r=\"22\" fill=\"#f9e79f\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"255\" y=\"32\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">πr²</text><text x=\"350\" y=\"32\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">πr²</text><text x=\"215\" y=\"190\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">Total surface = 2πrh + 2πr² = 2πr(h + r)</text><text x=\"215\" y=\"214\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"13\">Volume = base × height = πr²h</text></svg>",
+       "say": "Open the paper around a cylinder and you get a rectangle. Its length is the circumference of the base and its breadth is the height. Add the circles at the top and the base to get the total surface area."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Surface area of a cylinder",
+     "items": [
+      "Curved surface area = **2πrh**. Total surface area = **2πr(h + r)**.",
+      "**Example:** r = 7, h = 10. Curved 440. Total 2 × 22/7 × 7 × 17 = 748 sq cm.",
+      "**To find the radius:** curved surface area 660, height 21. r = 660 ÷ 132 = 5 cm.",
+      "**Tin open at one end:** 2πrh + πr². r = 14, h = 20 → 1760 + 616 = 2376 sq cm.",
+      "**Pipe:** open at both ends, so only the curved surface area.",
+      "A sheet of 3.3 m × 3 m. Pipe r = 3.5, length 30 cm. One pipe needs 660 sq cm. Pipes = 330 × 300 ÷ 660 = 150.",
+      "**Cost of painting** = surface area × rate. If it is painted inside and outside, double it."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Volume of a cylinder",
+   "goal": "Area of the base × height",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Volume of a cylinder",
+     "items": [
+      "Volume = **πr²h**. Volume of any prism = area of the base × height.",
+      "**Example:** r = 5, h = 10, π = 3.14 → 3.14 × 250 = 785 cubic cm.",
+      "**Tank:** diameter 1.75 m, height 3.2 m. Radius 0.875 m.",
+      "22/7 × 0.875 × 0.875 × 3.2 = 7.7 cubic m. That is 7700 litres.",
+      "**To find the radius:** 70.4 litres, height 56. r² = 70400 × 7 ÷ (22 × 56) = 400. r = 20 cm.",
+      "**From the circumference:** circumference 132 → r = 21. Height 25. Volume = 1386 × 25 = 34,650 cubic cm.",
+      "Radius doubled → volume 4 times. Height doubled → volume 2 times."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Melting and making a new thing",
+   "goal": "The volume stays the same",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 170\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><path d=\"M33 40L33 130A42 12.6 0 0 0 117 130L117 40\" fill=\"#f5cba7\" stroke=\"#333\" stroke-width=\"2\"/><path d=\"M33 40A42 12.6 0 1 1 117 40A42 12.6 0 1 1 33 40Z\" fill=\"#f9e79f\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"75\" y=\"163\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">r 4.2, h 16</text><line x1=\"135\" y1=\"85\" x2=\"178.0\" y2=\"85.0\" stroke=\"#c0392b\" stroke-width=\"2.5\"/><polygon points=\"185,85 176.9,88.9 176.9,81.1\" fill=\"#c0392b\"/><text x=\"160\" y=\"74\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">melt</text><path d=\"M211 60L211 65A14 4.2 0 0 0 239 65L239 60\" fill=\"#f5cba7\" stroke=\"#333\" stroke-width=\"2\"/><path d=\"M211 60A14 4.2 0 1 1 239 60A14 4.2 0 1 1 211 60Z\" fill=\"#f9e79f\" stroke=\"#333\" stroke-width=\"2\"/><path d=\"M249 60L249 65A14 4.2 0 0 0 277 65L277 60\" fill=\"#f5cba7\" stroke=\"#333\" stroke-width=\"2\"/><path d=\"M249 60A14 4.2 0 1 1 277 60A14 4.2 0 1 1 249 60Z\" fill=\"#f9e79f\" stroke=\"#333\" stroke-width=\"2\"/><path d=\"M287 60L287 65A14 4.2 0 0 0 315 65L315 60\" fill=\"#f5cba7\" stroke=\"#333\" stroke-width=\"2\"/><path d=\"M287 60A14 4.2 0 1 1 315 60A14 4.2 0 1 1 287 60Z\" fill=\"#f9e79f\" stroke=\"#333\" stroke-width=\"2\"/><path d=\"M211 94L211 99A14 4.2 0 0 0 239 99L239 94\" fill=\"#f5cba7\" stroke=\"#333\" stroke-width=\"2\"/><path d=\"M211 94A14 4.2 0 1 1 239 94A14 4.2 0 1 1 211 94Z\" fill=\"#f9e79f\" stroke=\"#333\" stroke-width=\"2\"/><path d=\"M249 94L249 99A14 4.2 0 0 0 277 99L277 94\" fill=\"#f5cba7\" stroke=\"#333\" stroke-width=\"2\"/><path d=\"M249 94A14 4.2 0 1 1 277 94A14 4.2 0 1 1 249 94Z\" fill=\"#f9e79f\" stroke=\"#333\" stroke-width=\"2\"/><path d=\"M287 94L287 99A14 4.2 0 0 0 315 99L315 94\" fill=\"#f5cba7\" stroke=\"#333\" stroke-width=\"2\"/><path d=\"M287 94A14 4.2 0 1 1 315 94A14 4.2 0 1 1 287 94Z\" fill=\"#f9e79f\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"263\" y=\"128\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">r 0.7, h 0.2</text><text x=\"330\" y=\"85\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"16\">= 2880</text><text x=\"330\" y=\"106\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"13\">discs</text><text x=\"263\" y=\"163\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">The volume does not change</text></svg>",
+       "say": "A big copper cylinder is melted and made into small discs. The volume does not change. So divide the big volume by the volume of one disc: 2880 discs."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Melting and making a new thing",
+     "items": [
+      "Melt it, pour it or give it a new shape: the **volume stays the same**.",
+      "If both are cylinders, π is cancelled. Number = R²H ÷ r²h.",
+      "4.2 × 4.2 × 16 ÷ (0.7 × 0.7 × 0.2) = 6 × 6 × 80 = 2880.",
+      "**Wire:** diameter 7, height 28 cm. The wire is 2 mm thick, so r = 0.1 cm.",
+      "Length = 3.5 × 3.5 × 28 ÷ 0.01 = 34,300 cm = 343 m.",
+      "Three cubes (3, 4, 5) are melted into one cube: 27 + 64 + 125 = 216. Side 6."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Euler's formula",
+   "goal": "F + V = E + 2",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 185\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"30\" y1=\"110\" x2=\"90\" y2=\"110\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"90\" y1=\"110\" x2=\"60\" y2=\"60\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"30\" y1=\"110\" x2=\"60\" y2=\"60\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"90\" y1=\"110\" x2=\"125\" y2=\"80\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"60\" y1=\"60\" x2=\"95\" y2=\"30\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"125\" y1=\"80\" x2=\"95\" y2=\"30\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"30\" y1=\"110\" x2=\"65\" y2=\"80\" stroke=\"#888\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/><line x1=\"65\" y1=\"80\" x2=\"125\" y2=\"80\" stroke=\"#888\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/><line x1=\"65\" y1=\"80\" x2=\"95\" y2=\"30\" stroke=\"#888\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/><line x1=\"165\" y1=\"100\" x2=\"215\" y2=\"118\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"215\" y1=\"118\" x2=\"255\" y2=\"90\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"210\" y1=\"35\" x2=\"165\" y2=\"100\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"210\" y1=\"35\" x2=\"215\" y2=\"118\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"210\" y1=\"35\" x2=\"255\" y2=\"90\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"165\" y1=\"100\" x2=\"255\" y2=\"90\" stroke=\"#888\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/><line x1=\"310\" y1=\"60\" x2=\"365\" y2=\"60\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"365\" y1=\"60\" x2=\"365\" y2=\"115\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"365\" y1=\"115\" x2=\"310\" y2=\"115\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"310\" y1=\"115\" x2=\"310\" y2=\"60\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"338\" y1=\"36\" x2=\"393\" y2=\"36\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"393\" y1=\"36\" x2=\"393\" y2=\"91\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"310\" y1=\"60\" x2=\"338\" y2=\"36\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"365\" y1=\"60\" x2=\"393\" y2=\"36\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"365\" y1=\"115\" x2=\"393\" y2=\"91\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"393\" y1=\"91\" x2=\"338\" y2=\"91\" stroke=\"#888\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/><line x1=\"338\" y1=\"91\" x2=\"338\" y2=\"36\" stroke=\"#888\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/><line x1=\"310\" y1=\"115\" x2=\"338\" y2=\"91\" stroke=\"#888\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/><text x=\"75\" y=\"138\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Tri. prism</text><text x=\"75\" y=\"156\" text-anchor=\"middle\" fill=\"#222\" font-size=\"13\">F5 V6 E9</text><text x=\"210\" y=\"138\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Tri. pyramid</text><text x=\"210\" y=\"156\" text-anchor=\"middle\" fill=\"#222\" font-size=\"13\">F4 V4 E6</text><text x=\"350\" y=\"138\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Cube</text><text x=\"350\" y=\"156\" text-anchor=\"middle\" fill=\"#222\" font-size=\"13\">F6 V8 E12</text><text x=\"215\" y=\"180\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"14\">In all: F + V = E + 2</text></svg>",
+       "say": "A triangular prism has 5 faces, 6 vertices and 9 edges. A triangular pyramid has 4, 4 and 6. A cube has 6, 8 and 12. In each, faces plus vertices is equal to edges plus 2."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Euler's formula",
+     "items": [
+      "F = faces, V = vertices, E = edges.",
+      "E = F + V − 2. F = E + 2 − V. V = E + 2 − F."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Count and see",
+     "head": [
+      "Shape",
+      "F",
+      "V",
+      "E"
+     ],
+     "rows": [
+      [
+       "Cube, cuboid",
+       "6",
+       "8",
+       "12"
+      ],
+      [
+       "Triangular prism",
+       "5",
+       "6",
+       "9"
+      ],
+      [
+       "Triangular pyramid",
+       "4",
+       "4",
+       "6"
+      ],
+      [
+       "Square pyramid",
+       "5",
+       "5",
+       "8"
+      ],
+      [
+       "Pentagonal pyramid",
+       "6",
+       "6",
+       "10"
+      ],
+      [
+       "Hexagonal prism",
+       "8",
+       "12",
+       "18"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "**Prism with n sides:** F = n + 2, V = 2n, E = 3n.",
+      "**Pyramid with n sides:** F = n + 1, V = n + 1, E = 2n.",
+      "A cylinder does not have flat faces that are polygons. So this formula is not used for it."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Formulae",
+   "goal": "all formulae in one table",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulae",
+     "head": [
+      "What",
+      "Formula",
+      "Signs / unit"
+     ],
+     "rows": [
+      [
+       "Cuboid, surface area",
+       "2(lb + bh + lh)",
+       "sq cm"
+      ],
+      [
+       "Cuboid, volume",
+       "l × b × h",
+       "cubic cm"
+      ],
+      [
+       "Cube, surface area",
+       "6 × side²",
+       "sq cm"
+      ],
+      [
+       "Cube, volume",
+       "side³",
+       "cubic cm"
+      ],
+      [
+       "Cylinder, curved surface area",
+       "2πrh",
+       "sq cm"
+      ],
+      [
+       "Cylinder, total surface area",
+       "2πr(h + r)",
+       "sq cm"
+      ],
+      [
+       "Cylinder, volume",
+       "πr²h",
+       "cubic cm"
+      ],
+      [
+       "Euler",
+       "F + V = E + 2",
+       "numbers"
+      ]
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Cube, cuboid, cylinder, sphere, cone",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "π cancels on both sides: (7² × 10) ÷ (3.5² × 0.5) = 490 ÷ 6.13 = 80."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "1 cubic metre = 1000 litres; 1 litre = 1000 c.c."
+     ]
+    }
+   ],
+   "say": [
+    "Volume is how much fits inside (cubic units), surface area is how much paper covers it"
+   ],
+   "keys": [
+    "m7solid"
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Filling a tank (volume and litres)",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "Tank 4 × 3 × 2 = 24 cu.m. = 24,000 litres; empty part 1 − 1/2 = 1/2 → 12,000 litres ÷ 25 = 480 buckets."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "Minutes to hours: ÷ 60."
+     ]
+    }
+   ],
+   "say": [
+    "Tank volume = length × breadth × height (cubic metres), and 1 cubic metre = 1000"
+   ],
+   "keys": [
+    "m7tank"
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Cylindrical tank: litres and people",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "The rule",
+     "items": [
+      "Volume = πr²h; 1 cubic metre = 1000 litres"
+     ]
+    }
+   ],
+   "say": [
+    "Volume = πr²h; 1 cubic metre = 1000 litres"
+   ],
+   "keys": [
+    "g2_cyl"
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Prism / pyramid: faces, edges, vertices",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "The rule",
+     "items": [
+      "Faces + vertices − edges = 2"
+     ]
+    }
+   ],
+   "say": [
+    "Faces + vertices − edges = 2"
+   ],
+   "keys": [
+    "ga_prism"
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Cost of painting a box (cm → m)",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "The rule",
+     "items": [
+      "Change cm to m first"
+     ]
+    }
+   ],
+   "say": [
+    "Change cm to m first"
+   ],
+   "keys": [
+    "ga_paint"
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Solids: faces, vertices, edges",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "Check: 7 + 10 − 15 = 2 ✔. (You can also picture the solid and count.)"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "Remember it as F + V = E + 2."
+     ]
+    }
+   ],
+   "say": [
+    "A solid takes up space (length, breadth, height) — a box, a ball; a flat figure"
+   ],
+   "keys": [
+    "m7euler"
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "Cube — net, stack of cubes, painted cube (2 questions)",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "The rule",
+     "items": [
+      "Corners, edges, faces, inside"
+     ]
+    }
+   ],
+   "say": [
+    "Corners, edges, faces, inside"
+   ],
+   "keys": [
+    "cubePair"
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "Euler's formula F + V = E + 2",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "Remember the check for a cube: F = 6, V = 8, E = 12 → 6 + 8 = 12 + 2 ✓."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "When you get the answer, put all three numbers in the formula and check."
+     ]
+    }
+   ],
+   "say": [
+    "For any solid with flat faces, faces (F) + vertices (V) = edges (E) + 2."
+   ],
+   "keys": [
+    "n8m_euler"
+   ],
+   "n": 20
+  },
+  {
+   "t": "step",
+   "title": "Volume: cuboid, cylinder and litres",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "How many litres in a tank? First find the volume in cubic cm, then ÷ 1000."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "If the volume is given, one measure = volume ÷ product of the other two."
+     ]
+    }
+   ],
+   "say": [
+    "Volume of a cuboid = length × breadth × height; volume of a cylinder = πr²h."
+   ],
+   "keys": [
+    "n8m_vol"
+   ],
+   "n": 21
+  },
+  {
+   "t": "step",
+   "title": "Types of questions and how to solve them",
+   "goal": "Know the type, then use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Type",
+      "How to know it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "How many litres",
+       "Tank or box",
+       "Cubic m × 1000"
+      ],
+      [
+       "How many bricks or boxes",
+       "Wall or warehouse",
+       "Big ÷ small"
+      ],
+      [
+       "Find the height",
+       "Volume given",
+       "Divide by the area of the base"
+      ],
+      [
+       "Sheet or paint",
+       "Tin, pipe, tank",
+       "See which faces are there"
+      ],
+      [
+       "Melting",
+       "Wire, discs",
+       "Same volume"
+      ],
+      [
+       "F, V, E",
+       "Two are given",
+       "Euler's formula"
+      ],
+      [
+       "How many times",
+       "The side changes",
+       "Surface area: square, volume: cube"
+      ]
+     ]
+    }
+   ],
+   "n": 22
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "Follow every step",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "How many litres of water will a tank of 4 m × 3 m × 1.5 m hold?",
+       "18 cubic m × 1000 → **18,000 litres**."
+      ],
+      [
+       "If F = 6 and E = 12, what is V?",
+       "12 + 2 − 6 → **8**."
+      ],
+      [
+       "A cylinder has diameter 14 cm and volume 2618 cubic cm. What is its height?",
+       "Base 154. 2618 ÷ 154 → **17 cm**."
+      ],
+      [
+       "A cylinder of diameter 7 cm and height 28 cm is made into a wire 2 mm thick. How long is the wire?",
+       "r = 0.1 cm. 343 ÷ 0.01 = 34,300 cm → **343 m**."
+      ],
+      [
+       "How many boxes of side 20 cm fit in a warehouse of 3 × 2 × 2 m?",
+       "15 × 10 × 10 → **1500**."
+      ],
+      [
+       "If V = 12 and E = 18, what is F?",
+       "18 + 2 − 12 → **8** (hexagonal prism)."
+      ],
+      [
+       "A round tank has diameter 1.6 m and depth 0.7 m. How much water does it hold?",
+       "22/7 × 0.64 × 0.7 = 1.408 cubic m → **1408 litres**."
+      ],
+      [
+       "The side of a cube is 4 m. It is doubled. How many times is the volume?",
+       "2 × 2 × 2 → **8 times**."
+      ],
+      [
+       "Total surface area of a closed drum of diameter 50 cm and height 45 cm? (π = 3.14)",
+       "2 × 3.14 × 25 × 70 → **10,990 sq cm**."
+      ],
+      [
+       "A tank of diameter 1 m and height 2 m is painted inside and outside at 80 rupees per sq m. What is the cost? (π = 3.14)",
+       "Total surface area 7.85. Doubled 15.70. 15.70 × 80 → **1256 rupees**."
+      ],
+      [
+       "An iron rod is 90 cm long and its diameter is 1.4 cm. What is its volume?",
+       "22/7 × 0.49 × 90 → **138.6 cubic cm**."
+      ],
+      [
+       "Cubes of sides 3, 4 and 5 cm are melted into one cube. What is its side?",
+       "27 + 64 + 125 = 216 → **6 cm**."
+      ]
+     ]
+    }
+   ],
+   "n": 23
+  },
+  {
+   "t": "step",
+   "title": "Try it yourself",
+   "goal": "Cover the answer and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "15 questions, answer in brackets",
+     "items": [
+      "Volume of a box 20 × 10.5 × 8 cm? [1680 cubic cm]",
+      "Tank 10 × 6 × 3 m. Litres? [1,80,000]",
+      "1 cubic m = how many litres? [1000]",
+      "Side of a cube 5. Total surface area? [150 sq cm]",
+      "Volume of a cube 512. Side? [8 cm]",
+      "r = 1.4, h = 2.1. Curved surface area? [18.48 sq cm]",
+      "r = 10.5, h = 8. Volume? [2772 cubic cm]",
+      "V = 6, E = 10. F? [6]",
+      "E = 12, F = 7. V? [7]",
+      "How many edges does a triangular prism have? [9]",
+      "How many vertices does a pentagonal pyramid have? [6]",
+      "The radius of a cylinder is doubled, the height is the same. How many times is the volume? [4]",
+      "How many boxes of 50 cm fit in a box of 2 × 1 × 1 m? [16]",
+      "Which surface area is needed to make a pipe? [Curved surface area]",
+      "r = 7, h = 10. Total surface area? [748 sq cm]"
+     ]
+    }
+   ],
+   "n": 24
+  },
+  {
+   "t": "step",
+   "title": "Revision: the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is ready",
+     "items": [
+      "Surface area in sq cm, volume in cubic cm.",
+      "1 litre = 1000 cubic cm. 1 cubic m = 1000 litres.",
+      "Cube: 6 × side² and side³.",
+      "Cylinder: 2πrh, 2πr(h + r), πr²h.",
+      "Number = big volume ÷ small volume.",
+      "After melting the volume is the same.",
+      "F + V = E + 2."
+     ]
+    }
+   ],
+   "n": 25
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Without π",
+       "When you compare two cylinders, π is cancelled. Look only at r²h."
+      ],
+      [
+       "Count by direction",
+       "For boxes, find how many fit along the length, breadth and height, and multiply. You avoid big products."
+      ],
+      [
+       "Know the base",
+       "r = 7 → 154, r = 14 → 616, r = 21 → 1386. Multiply by the height to get the volume."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 26
+  },
+  {
+   "t": "trap",
+   "title": "Common mistakes",
+   "items": [
+    "If the diameter is given, first halve it.",
+    "Do not multiply centimetres and metres together.",
+    "The thickness of a wire is in mm and it is the diameter. Change it to cm and halve it.",
+    "For an open tin do not add two circles, add only one.",
+    "Forgetting the ± 2 of the formula, or mixing cube with square (sphere with circle).",
+    "Take care of the signs when you turn the formula around: V = E − F + 2, F = E − V + 2, but E = F + V − 2.",
+    "Make the units the same; do not multiply metres and centimetres together. If the diameter is given, radius = diameter ÷ 2."
+   ]
+  }
+ ]
+}

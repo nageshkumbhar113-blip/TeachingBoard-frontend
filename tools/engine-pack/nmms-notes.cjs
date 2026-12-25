@@ -68,7 +68,8 @@ const OUT = path.join(ROOT, 'content', 'notes', 'nmms8', 'mr');
     return deep(out);
   });
   await br.close();
-  fs.mkdirSync(OUT, { recursive: true }); for (const f of fs.readdirSync(OUT)) fs.unlinkSync(path.join(OUT, f));
-  for (const [id, n] of Object.entries(notes)) fs.writeFileSync(path.join(OUT, id + '.json'), JSON.stringify(n, null, 1) + '\n');
+  fs.mkdirSync(OUT, { recursive: true }); const full = new Set();   // notes rewritten in full by hand (E:\NMMS PAPERS\notes_src, full: 1) are never touched
+  for (const f of fs.readdirSync(OUT)) { if (JSON.parse(fs.readFileSync(path.join(OUT, f), 'utf8')).full) full.add(f.replace('.json', '')); else fs.unlinkSync(path.join(OUT, f)); }
+  for (const [id, n] of Object.entries(notes)) if (!full.has(id)) fs.writeFileSync(path.join(OUT, id + '.json'), JSON.stringify(n, null, 1) + '\n');
   console.log(`nmms8 notes: ${Object.keys(notes).length} lessons → ${OUT}`);
 })();

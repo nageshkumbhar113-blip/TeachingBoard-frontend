@@ -1,0 +1,1170 @@
+{
+ "id": "n8s_health",
+ "lesson": "आरोग्य व रोग",
+ "full": 1,
+ "title": "Health and Diseases",
+ "sub": "Types of diseases, infectious and non-infectious diseases, mosquitoes, AIDS, rabies, cancer, diabetes, heart disease, first aid, generic medicines, blood donation",
+ "read_min": 45,
+ "paper_q": "About 2.2 questions",
+ "src": "Balbharati Std 7-8 (own words); past NMMS papers 2020-2026",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 2,
+     "topic": "Disease → Pathogen",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_s_health_what",
+      "n8f_s_health_who",
+      "n8f_s_health_not",
+      "n8f_s_health_match"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Mosquito / animal → Disease it spreads",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_s_health_what",
+      "n8f_s_health_who",
+      "n8f_s_health_not",
+      "n8f_s_health_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Disease → Special symptom",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_s_health_what",
+      "n8f_s_health_who",
+      "n8f_s_health_not",
+      "n8f_s_health_match"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Day → Date",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_s_health_what",
+      "n8f_s_health_who",
+      "n8f_s_health_not",
+      "n8f_s_health_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Disease → Type",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_s_health_what",
+      "n8f_s_health_who",
+      "n8f_s_health_not",
+      "n8f_s_health_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Correct / wrong statement",
+     "form": "Statements",
+     "keys": [
+      "n8f_s_health_ok",
+      "n8f_s_health_bad",
+      "n8f_s_health_two",
+      "n8f_s_health_all"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Correct order",
+     "form": "Put in order",
+     "keys": [
+      "n8f_s_health_order"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Mixed questions of this topic",
+     "form": "Extra practice",
+     "keys": [
+      "tc_sc_body_who",
+      "tc_sc_body_what",
+      "tc_sc_body_not",
+      "tc_sc_body_match",
+      "tc_sc_body_stmt",
+      "tc_sc_body_ok",
+      "tc_sc_body_bad",
+      "tc_sc_body_tf",
+      "tc_sc_body_two",
+      "tc_sc_body_all"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "How the paper asks it",
+   "goal": "12 past questions, 2020-21, 2021-22, 2022-23, 2023-24, 2024-25, 2025-26",
+   "min": 2,
+   "blocks": [],
+   "say": [
+    "Past NMMS papers have asked 12 questions on this lesson. All of them are given at the end with solutions."
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Health and Diseases",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Meaning of health and disease; types of diseases"
+      },
+      {
+       "h": "Infectious: tuberculosis, hepatitis, dysentery, cholera, typhoid"
+      },
+      {
+       "h": "Through mosquitoes: dengue, malaria, elephantiasis"
+      },
+      {
+       "h": "Swine flu, AIDS, rabies"
+      },
+      {
+       "h": "Non-infectious: cancer, diabetes, heart disease"
+      },
+      {
+       "h": "First aid in a heart attack"
+      },
+      {
+       "h": "Misuse of medicines, generic medicines, lifestyle"
+      },
+      {
+       "h": "Vaccination, blood donation, eye donation, health days"
+      }
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Definitions",
+     "items": [
+      "**Health:** complete physical, mental and social well-being, not merely the absence of disease.",
+      "**Disease:** a condition in which the working of the body or mind is disturbed.",
+      "**Infectious disease:** a disease spread through contaminated air, water, food or vectors.",
+      "**Non-infectious disease:** a disease that does not spread. It arises in the body itself.",
+      "**Pathogen:** the germ that causes a disease. **Vector:** the insect or animal that spreads the germ.",
+      "**Insulin:** a hormone made in the pancreas. It controls the level of glucose in blood.",
+      "**Malignant tumour:** a lump of cancerous cells.",
+      "**Platelets:** a component of blood. Their count falls in dengue."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Types of diseases",
+   "goal": "By duration and by reason",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 215\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><rect x=\"165\" y=\"6\" width=\"100\" height=\"26\" fill=\"#fdebd0\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"215\" y=\"23\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Diseases</text><line x1=\"185\" y1=\"32\" x2=\"95\" y2=\"56\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"245\" y1=\"32\" x2=\"325\" y2=\"56\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/>\n<rect x=\"25\" y=\"58\" width=\"130\" height=\"26\" fill=\"#eaf2f8\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"90\" y=\"75\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">By duration</text><rect x=\"260\" y=\"58\" width=\"130\" height=\"26\" fill=\"#eaf2f8\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"325\" y=\"75\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">By reasons</text>\n<line x1=\"65\" y1=\"84\" x2=\"55\" y2=\"108\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"115\" y1=\"84\" x2=\"130\" y2=\"108\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><rect x=\"8\" y=\"110\" width=\"82\" height=\"26\" fill=\"#d5f5e3\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"49\" y=\"127\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Chronic</text><rect x=\"100\" y=\"110\" width=\"65\" height=\"26\" fill=\"#f5b7b1\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"132.5\" y=\"127\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Acute</text>\n<line x1=\"295\" y1=\"84\" x2=\"245\" y2=\"108\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"350\" y1=\"84\" x2=\"372\" y2=\"108\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><rect x=\"195\" y=\"110\" width=\"100\" height=\"26\" fill=\"#d7bde2\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"245\" y=\"127\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Hereditary</text><rect x=\"325\" y=\"110\" width=\"95\" height=\"26\" fill=\"#f9e79f\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"372.5\" y=\"127\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Acquired</text><text x=\"245\" y=\"152\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">Down's syndrome</text>\n<line x1=\"350\" y1=\"136\" x2=\"275\" y2=\"164\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"375\" y1=\"136\" x2=\"375\" y2=\"164\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><rect x=\"195\" y=\"166\" width=\"105\" height=\"26\" fill=\"#f5b7b1\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"247.5\" y=\"183\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Infectious</text><rect x=\"315\" y=\"166\" width=\"110\" height=\"26\" fill=\"#aed6f1\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"370\" y=\"183\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Non-infectious</text><text x=\"247\" y=\"206\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">cold, dengue</text><text x=\"370\" y=\"206\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">diabetes, heart</text></svg>",
+       "say": "By duration, diseases are chronic or acute. By reasons, they are hereditary or acquired. Acquired diseases are of two types, infectious and non-infectious."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Types of diseases",
+     "items": [
+      "**Hereditary** diseases come from the parents to the child or are present from birth. E.g. Down's syndrome.",
+      "**Acquired** diseases occur after birth.",
+      "Every disease has its own symptoms. A disease is identified from them."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Infection through sputum",
+   "goal": "Why we cover the mouth while coughing",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Infection through sputum",
+     "items": [
+      "Droplets of spit come out when we cough or sneeze.",
+      "**Large droplets** settle on the ground within a few seconds.",
+      "**Small droplets** turn into a fine mist. It stays in the air for a few minutes to a few hours.",
+      "Tuberculosis, common cold and flu spread in this way. So use a handkerchief and never spit in public."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Five important infectious diseases",
+   "goal": "Pathogen, spread and symptoms",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Infectious diseases",
+     "head": [
+      "Disease and pathogen",
+      "Spread",
+      "Main symptoms"
+     ],
+     "rows": [
+      [
+       "**Tuberculosis** (Mycobacterium tuberculae, bacterium)",
+       "Spit of patient, air, things used by patient",
+       "Chronic cough, blood in spit, weight loss"
+      ],
+      [
+       "**Hepatitis** (hepatitis virus A to E)",
+       "Water, used needles, blood transfusion",
+       "Dark yellow urine, grey stool, weakness"
+      ],
+      [
+       "**Dysentery** (bacteria, virus, Shigella, Entamoeba)",
+       "Contaminated food and water",
+       "Pain in abdomen, watery stool"
+      ],
+      [
+       "**Cholera** (Vibrio cholerae, bacterium)",
+       "Contaminated food and water",
+       "Severe diarrhoea, vomiting, cramps in legs"
+      ],
+      [
+       "**Typhoid** (Salmonella typhi, bacterium)",
+       "Contaminated food and water",
+       "Fever up to 104 °F, rash on abdomen"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Prevention and treatment",
+     "items": [
+      "**Tuberculosis:** BCG vaccine, full and regular DOT treatment, isolation of the patient.",
+      "**Hepatitis:** drink boiled and filtered water, wash hands with soap.",
+      "**Dysentery:** give ORS, keep food covered.",
+      "**Cholera:** avoid food kept in the open, take the cholera vaccine.",
+      "**Typhoid:** clean water, vaccination, proper disposal of sewage."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Mosquitoes and dengue",
+   "goal": "Which mosquito, which disease",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 160\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><ellipse cx=\"80\" cy=\"50\" rx=\"26\" ry=\"7\" fill=\"#566573\" stroke=\"#222\" stroke-width=\"1.5\"/><circle cx=\"48\" cy=\"46\" r=\"7\" fill=\"#566573\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"42\" y1=\"49\" x2=\"26\" y2=\"62\" stroke=\"#222\" stroke-width=\"1.5\"/><ellipse cx=\"86\" cy=\"34\" rx=\"24\" ry=\"8\" fill=\"#eaf2f8\" stroke=\"#888\" transform=\"rotate(-18 86 34)\"/><path d=\"M68 56 l-10 14 l-5 12\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.5\"/><path d=\"M80 56 l10 14 l5 12\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.5\"/><path d=\"M92 56 l10 14 l5 12\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.5\"/><ellipse cx=\"220\" cy=\"50\" rx=\"26\" ry=\"7\" fill=\"#b9770e\" stroke=\"#222\" stroke-width=\"1.5\"/><circle cx=\"188\" cy=\"46\" r=\"7\" fill=\"#b9770e\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"182\" y1=\"49\" x2=\"166\" y2=\"62\" stroke=\"#222\" stroke-width=\"1.5\"/><ellipse cx=\"226\" cy=\"34\" rx=\"24\" ry=\"8\" fill=\"#eaf2f8\" stroke=\"#888\" transform=\"rotate(-18 226 34)\"/><path d=\"M208 56 l-10 14 l-5 12\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.5\"/><path d=\"M220 56 l10 14 l5 12\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.5\"/><path d=\"M232 56 l10 14 l5 12\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.5\"/><ellipse cx=\"360\" cy=\"50\" rx=\"26\" ry=\"7\" fill=\"#7b7d7d\" stroke=\"#222\" stroke-width=\"1.5\"/><circle cx=\"328\" cy=\"46\" r=\"7\" fill=\"#7b7d7d\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"322\" y1=\"49\" x2=\"306\" y2=\"62\" stroke=\"#222\" stroke-width=\"1.5\"/><ellipse cx=\"366\" cy=\"34\" rx=\"24\" ry=\"8\" fill=\"#eaf2f8\" stroke=\"#888\" transform=\"rotate(-18 366 34)\"/><path d=\"M348 56 l-10 14 l-5 12\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.5\"/><path d=\"M360 56 l10 14 l5 12\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.5\"/><path d=\"M372 56 l10 14 l5 12\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.5\"/><line x1=\"66\" y1=\"44\" x2=\"66\" y2=\"56\" stroke=\"#ffffff\" stroke-width=\"3\"/><line x1=\"76\" y1=\"44\" x2=\"76\" y2=\"56\" stroke=\"#ffffff\" stroke-width=\"3\"/><line x1=\"86\" y1=\"44\" x2=\"86\" y2=\"56\" stroke=\"#ffffff\" stroke-width=\"3\"/><line x1=\"96\" y1=\"44\" x2=\"96\" y2=\"56\" stroke=\"#ffffff\" stroke-width=\"3\"/>\n<text x=\"75\" y=\"102\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Aedes aegypti</text><text x=\"215\" y=\"102\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Female Anopheles</text><text x=\"355\" y=\"102\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Female Culex</text>\n<text x=\"75\" y=\"122\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">Dengue</text><text x=\"215\" y=\"122\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">Malaria</text><text x=\"355\" y=\"122\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">Elephantiasis</text>\n<text x=\"75\" y=\"142\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">clean stagnant water</text><text x=\"215\" y=\"142\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">clean water</text><text x=\"355\" y=\"142\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">dirty water, sewage</text></svg>",
+       "say": "The Aedes aegypti mosquito spreads dengue. The female Anopheles spreads malaria. The female Culex spreads elephantiasis."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Mosquitoes and dengue",
+     "items": [
+      "The pathogen of dengue is a **flavivirus** (DEN 1 to 4). The Aedes mosquito is only the vector.",
+      "**Symptoms:** acute fever, headache, vomiting. The most prominent one is pain in the eye sockets.",
+      "Platelets decrease, so there may be internal bleeding.",
+      "**Prevention:** do not let water collect in tyres, pots and coolers. Cover the water tanks."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Swine flu",
+   "goal": "Spread through pigs and humans",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Swine flu",
+     "items": [
+      "Pathogen: the **influenza A (H1N1)** virus. The first case was in **Mexico** in March 2009.",
+      "The virus spreads through secretions of the nose and throat and through the saliva of a patient.",
+      "**Symptoms:** difficulty in breathing, sore throat, body pain.",
+      "**Diagnosis:** liquid from the throat is tested. This is done at Pune (NIV) and Delhi (NICD)."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "AIDS",
+   "goal": "HIV and the ELISA test",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "AIDS",
+     "items": [
+      "It is caused by the virus **HIV**. The natural immunity becomes weak step by step.",
+      "So the patient gets many diseases. The symptoms are different in each person.",
+      "The **ELISA** blood test is used for proper diagnosis.",
+      "HIV was first found in an African species of monkeys.",
+      "**Touching, eating together or nursing** does not cause AIDS. Behave normally with an infected person."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Rabies",
+   "goal": "Fear of water",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Rabies",
+     "items": [
+      "It is a viral disease. It occurs by the bite of an infected dog, rabbit, monkey or cat.",
+      "The virus goes **through the nerves to the brain**.",
+      "**Symptoms:** fever for 2 to 12 weeks, exaggerated behaviour, fear of water (hydrophobia).",
+      "Symptoms start within **90 to 175 days** of the bite.",
+      "The disease is fatal, but a timely **vaccine** protects us. Go to a doctor at once after a bite."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Cancer",
+   "goal": "Uncontrolled growth of cells",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Cancer",
+     "items": [
+      "**Uncontrolled and abnormal growth** of cells is called cancer.",
+      "It can occur in the lungs, mouth, tongue, stomach, breast, uterus, skin, blood or any tissue.",
+      "**Reasons:** tobacco, gutkha, smoking, alcohol, lack of fibre in food, junk food. Sometimes heredity.",
+      "**Symptoms:** chronic cough, hoarse voice, difficulty in swallowing, a wound that does not heal, a lump, unexplained weight loss."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Diagnosis and treatment",
+     "head": [
+      "Diagnosis",
+      "Treatment"
+     ],
+     "rows": [
+      [
+       "Tissue diagnosis, biopsy",
+       "Chemotherapy, radiation therapy"
+      ],
+      [
+       "CT scan, MRI scan",
+       "Surgery"
+      ],
+      [
+       "Mammography",
+       "Robotic surgery, laparoscopic surgery"
+      ]
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Diabetes",
+   "goal": "Low insulin, high sugar",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 165\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><text x=\"107\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"13\">Healthy person</text><text x=\"322\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">Diabetes</text><line x1=\"215\" y1=\"8\" x2=\"215\" y2=\"155\" stroke=\"#ccc\" stroke-width=\"1\"/>\n<rect x=\"20\" y=\"34\" width=\"85\" height=\"26\" fill=\"#fdebd0\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"62.5\" y=\"51\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Pancreas</text><line x1=\"105\" y1=\"47\" x2=\"128\" y2=\"47\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><rect x=\"235\" y=\"34\" width=\"85\" height=\"26\" fill=\"#fdebd0\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"277.5\" y=\"51\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Pancreas</text><line x1=\"320\" y1=\"47\" x2=\"343\" y2=\"47\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"170\" y=\"51\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">Enough insulin</text><text x=\"385\" y=\"51\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">Low insulin</text>\n<rect x=\"40\" y=\"85\" width=\"130\" height=\"30\" fill=\"#fadbd8\" stroke=\"#c0392b\" stroke-width=\"2\"/><rect x=\"255\" y=\"85\" width=\"130\" height=\"30\" fill=\"#fadbd8\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"60\" cy=\"100\" r=\"5\" fill=\"#f4d03f\" stroke=\"#b7950b\" stroke-width=\"2\"/><circle cx=\"95\" cy=\"100\" r=\"5\" fill=\"#f4d03f\" stroke=\"#b7950b\" stroke-width=\"2\"/><circle cx=\"130\" cy=\"100\" r=\"5\" fill=\"#f4d03f\" stroke=\"#b7950b\" stroke-width=\"2\"/><circle cx=\"268\" cy=\"106\" r=\"5\" fill=\"#f4d03f\" stroke=\"#b7950b\" stroke-width=\"2\"/><circle cx=\"284\" cy=\"94\" r=\"5\" fill=\"#f4d03f\" stroke=\"#b7950b\" stroke-width=\"2\"/><circle cx=\"300\" cy=\"106\" r=\"5\" fill=\"#f4d03f\" stroke=\"#b7950b\" stroke-width=\"2\"/><circle cx=\"316\" cy=\"94\" r=\"5\" fill=\"#f4d03f\" stroke=\"#b7950b\" stroke-width=\"2\"/><circle cx=\"332\" cy=\"106\" r=\"5\" fill=\"#f4d03f\" stroke=\"#b7950b\" stroke-width=\"2\"/><circle cx=\"348\" cy=\"94\" r=\"5\" fill=\"#f4d03f\" stroke=\"#b7950b\" stroke-width=\"2\"/><circle cx=\"364\" cy=\"106\" r=\"5\" fill=\"#f4d03f\" stroke=\"#b7950b\" stroke-width=\"2\"/><circle cx=\"376\" cy=\"94\" r=\"5\" fill=\"#f4d03f\" stroke=\"#b7950b\" stroke-width=\"2\"/>\n<text x=\"105\" y=\"135\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">Blood glucose in control</text><text x=\"322\" y=\"135\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">Blood glucose high</text></svg>",
+       "say": "Insulin from the pancreas keeps blood glucose in control. When insulin is low, glucose rises. This is diabetes."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Diabetes",
+     "items": [
+      "**Symptoms:** frequent urination at night, large gain or loss of weight.",
+      "**Reasons:** heredity, obesity, lack of exercise, mental stress.",
+      "**Control:** diet, medicines and exercise on the advice of a doctor.",
+      "According to the book India has about **7 crore** patients, the largest number in the world."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Heart disease and first aid",
+   "goal": "108 and pressing the chest",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 130\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><rect x=\"8\" y=\"20\" width=\"96\" height=\"62\" fill=\"#f5b7b1\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"56\" y=\"44\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">1</text><text x=\"56\" y=\"68\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Call 108</text><rect x=\"114\" y=\"20\" width=\"96\" height=\"62\" fill=\"#f9e79f\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"162\" y=\"44\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">2</text><text x=\"162\" y=\"68\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Conscious?</text><line x1=\"105\" y1=\"51\" x2=\"113\" y2=\"51\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><rect x=\"220\" y=\"20\" width=\"96\" height=\"62\" fill=\"#aed6f1\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"268\" y=\"44\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">3</text><text x=\"268\" y=\"68\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Hard surface</text><line x1=\"211\" y1=\"51\" x2=\"219\" y2=\"51\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><rect x=\"326\" y=\"20\" width=\"96\" height=\"62\" fill=\"#abebc6\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"374\" y=\"44\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">4</text><text x=\"374\" y=\"68\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Press chest</text><line x1=\"317\" y1=\"51\" x2=\"325\" y2=\"51\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"215\" y=\"110\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">100 to 120 per minute, at least 30 times, centre of chest</text></svg>",
+       "say": "First call one zero eight. Check whether the patient is conscious. Lay the patient on a hard surface. Press the centre of the chest."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Heart disease and first aid",
+     "items": [
+      "When the heart muscles get less blood, they get less oxygen and food. This puts stress on the heart and may cause a heart attack.",
+      "**Symptoms:** severe chest pain, pain in the shoulders, neck and arms, sweating, uneasiness, tremors.",
+      "**Reasons:** smoking, alcohol, diabetes, high blood pressure, obesity, lack of exercise, heredity, stress, anger, anxiety.",
+      "**Treatment:** angioplasty, stents, bypass surgery, open heart surgery, pacemaker, heart transplant.",
+      "Pressing only the chest in this way is called **COLS** (compression only life support)."
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Misuse of medicines and generic medicines",
+   "goal": "No medicine without advice",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Effects of overdose",
+     "head": [
+      "Medicine",
+      "Effect"
+     ],
+     "rows": [
+      [
+       "Pain killers",
+       "Damage to nervous system, excretory system and liver"
+      ],
+      [
+       "Antibiotics",
+       "Nausea, stomach ache, loose motions, rash, white patches on the tongue"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "**Generic medicines** are made without a patent. Their quality is equal to branded medicines.",
+      "The formula is readily available and the cost of research is saved. So they are cheap.",
+      "The **Pradhan Mantri Jan Aushadhi Yojana** was declared on 1 July 2015.",
+      "Mantras and magic do not cure a disease. Only proper medical treatment does."
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Lifestyle, vaccination, blood and eye donation",
+   "goal": "Stop the disease before it comes",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Lifestyle, vaccination, blood and eye donation",
+     "items": [
+      "Sleeping late, meals at odd times, junk food and no exercise increase sickness.",
+      "Take enough sleep and proper food. Do yogasanas, pranayam and exercise as per your capacity.",
+      "**Vaccination** is protection taken before a disease occurs.",
+      "**One unit of blood** helps at least three patients: red cells, white cells and platelets.",
+      "A person who donates four times a year helps 4 × 3 = **12 patients**.",
+      "**Eye donation** can be done after death."
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Disease → Pathogen",
+   "goal": "8 rows, from the book",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Disease → Pathogen",
+     "head": [
+      "Disease",
+      "Pathogen",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Tuberculosis (TB)",
+       "Mycobacterium tuberculae (bacterium)",
+       "Spreads through spit and air; BCG vaccine"
+      ],
+      [
+       "Hepatitis (jaundice)",
+       "Hepatitis virus (A, B, C, D, E)",
+       "Through contaminated water, needles and blood"
+      ],
+      [
+       "Cholera",
+       "Vibrio cholerae (bacterium)",
+       "Contaminated food and water; severe diarrhoea, cramps in legs"
+      ],
+      [
+       "Typhoid",
+       "Salmonella typhi (bacterium)",
+       "Contaminated food and water; fever up to 104 °F"
+      ],
+      [
+       "Dengue",
+       "Flavivirus (DEN 1–4)",
+       "Through the Aedes aegypti mosquito"
+      ],
+      [
+       "Swine flu",
+       "Influenza A (H1N1) virus",
+       "Virus found in pigs; spreads through secretions of nose and throat"
+      ],
+      [
+       "AIDS",
+       "HIV",
+       "Natural immunity becomes weak step by step"
+      ],
+      [
+       "Rabies",
+       "Rabies virus (by the bite of an infected animal)",
+       "The virus enters the brain through the nerves"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "Pairs: tuberculosis = Mycobacterium, cholera = Vibrio, typhoid = Salmonella, all three bacteria. Hepatitis, dengue, swine flu, AIDS and rabies = virus."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Pairs: tuberculosis = Mycobacterium, cholera = Vibrio, typhoid = Salmonella, all three bacteria. Hepatitis, dengue, swine"
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Mosquito / animal → Disease it spreads",
+   "goal": "5 rows, from the book",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Mosquito / animal → Disease it spreads",
+     "head": [
+      "Mosquito / animal",
+      "Disease it spreads",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Aedes aegypti mosquito",
+       "Dengue",
+       "It lays eggs in clean stagnant water"
+      ],
+      [
+       "Female Anopheles mosquito",
+       "Malaria",
+       "It lives in clean water"
+      ],
+      [
+       "Female Culex mosquito",
+       "Elephantiasis",
+       "It lives in dirty water and sewage"
+      ],
+      [
+       "Infected dog, monkey, cat (bite)",
+       "Rabies",
+       "Symptoms appear within 90 to 175 days"
+      ],
+      [
+       "Pig",
+       "Swine flu",
+       "People who come in contact with pigs can get it"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "Mosquito → disease: Aedes aegypti = dengue, female Anopheles = malaria, female Culex = elephantiasis. Anopheles and Aedes live in clean stagnant water, Culex in sewage."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Mosquito → disease: Aedes aegypti = dengue, female Anopheles = malaria, female Culex = elephantiasis. Anopheles"
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Disease → Special symptom",
+   "goal": "6 rows, from the book",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Disease → Special symptom",
+     "head": [
+      "Disease",
+      "Special symptom",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Rabies",
+       "Fear of water (hydrophobia)",
+       "The virus affects the brain"
+      ],
+      [
+       "Dengue",
+       "Pain in the eye sockets and fall in platelet count",
+       "There may be internal bleeding"
+      ],
+      [
+       "Tuberculosis",
+       "Chronic cough and blood in the spit",
+       "Weight also falls"
+      ],
+      [
+       "Hepatitis (jaundice)",
+       "Dark yellow urine and grey stool",
+       "It affects the liver"
+      ],
+      [
+       "Diabetes",
+       "Frequent urination at night",
+       "Low insulin, so blood sugar is not controlled"
+      ],
+      [
+       "Heart disease",
+       "Severe chest pain with pain in shoulders, neck and arms",
+       "Blood supply to the heart muscles is not enough"
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Rabies: Fear of water (hydrophobia)."
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "Day → Date",
+   "goal": "4 rows, from the book",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Day → Date",
+     "head": [
+      "Day",
+      "Date",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "World Health Day",
+       "7 April",
+       "One of the health awareness days in the book"
+      ],
+      [
+       "World Blood Donation Day",
+       "14 June",
+       "One of the health awareness days in the book"
+      ],
+      [
+       "World Heart Day",
+       "29 September",
+       "One of the health awareness days in the book"
+      ],
+      [
+       "World Diabetes Day",
+       "14 November",
+       "One of the health awareness days in the book"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "Dates: 7 April health, 14 June blood donation, 29 September heart, 14 November diabetes."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Dates: 7 April health, 14 June blood donation, 29 September heart, 14 November diabetes."
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "Disease → Type",
+   "goal": "8 rows, from the book",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Disease → Type",
+     "head": [
+      "Disease",
+      "Type",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Common cold",
+       "Infectious disease",
+       "Spreads through air"
+      ],
+      [
+       "Dengue",
+       "Infectious disease",
+       "Spreads through mosquitoes"
+      ],
+      [
+       "Tuberculosis",
+       "Infectious disease",
+       "Through spit and air"
+      ],
+      [
+       "Cholera",
+       "Infectious disease",
+       "Through contaminated food and water"
+      ],
+      [
+       "Diabetes",
+       "Non-infectious disease",
+       "Arises in the body itself: lack of insulin"
+      ],
+      [
+       "Heart disease",
+       "Non-infectious disease",
+       "Lifestyle, stress, heredity"
+      ],
+      [
+       "Cancer",
+       "Non-infectious disease",
+       "Uncontrolled growth of cells"
+      ],
+      [
+       "Down's syndrome",
+       "Non-infectious disease",
+       "A hereditary disease"
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Common cold: Infectious disease."
+   ],
+   "n": 20
+  },
+  {
+   "t": "step",
+   "title": "Correct and wrong statements",
+   "goal": "One changed word makes a statement wrong",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Statements",
+     "head": [
+      "Correct ✓",
+      "Wrong ✗ (the trap)"
+     ],
+     "rows": [
+      [
+       "BCG vaccine is given to prevent tuberculosis.",
+       "Polio dose is given to prevent tuberculosis."
+      ],
+      [
+       "ORS should be given in dysentery.",
+       "Drinking water should be fully stopped in dysentery."
+      ],
+      [
+       "AIDS does not occur by touching an HIV infected person or eating with them.",
+       "AIDS occurs by eating with an HIV infected person."
+      ],
+      [
+       "The first case of swine flu was found in Mexico in March 2009.",
+       "The first case of swine flu was found in India in March 2009."
+      ],
+      [
+       "Insulin from the pancreas controls the level of glucose in blood.",
+       "Insulin from the liver increases the level of glucose in blood."
+      ],
+      [
+       "India has the largest number of diabetes patients in the world.",
+       "There are almost no diabetes patients in India."
+      ],
+      [
+       "In a heart attack call 108 for an ambulance.",
+       "In a heart attack call 100 for an ambulance."
+      ],
+      [
+       "In CPR the centre of the chest is pressed at the rate of 100 to 120 per minute.",
+       "In CPR the stomach is pressed at the rate of 10 to 12 per minute."
+      ],
+      [
+       "Generic medicines are equal in quality to branded medicines but cheaper.",
+       "Generic medicines are lower in quality than branded medicines."
+      ],
+      [
+       "The Pradhan Mantri Jan Aushadhi Yojana was declared on 1 July 2015.",
+       "The Pradhan Mantri Jan Aushadhi Yojana was declared on 1 July 2005."
+      ],
+      [
+       "One unit of donated blood meets the need of at least three patients.",
+       "One unit of donated blood meets the need of only one patient."
+      ],
+      [
+       "Overdose of pain killers harms the liver, nervous system and excretory system.",
+       "Any amount of pain killers does no harm to the body."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "In every statement look closely at who, what and when."
+   ],
+   "n": 21
+  },
+  {
+   "t": "step",
+   "title": "Correct order",
+   "goal": "What comes first, what comes next",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Order",
+     "items": [
+      "**Health days in order in the year:** World Health Day → World Blood Donation Day → World Heart Day → World Diabetes Day",
+      "**First aid in a heart attack:** Call 108 → Shake the shoulders, check if conscious → Lay the patient on a hard surface → Press the chest centre, 100–120 per minute"
+     ]
+    }
+   ],
+   "say": [
+    "Health days in order in the year: World Health Day, World Blood Donation Day, World Heart"
+   ],
+   "n": 22
+  },
+  {
+   "t": "step",
+   "title": "Assertion and reason",
+   "goal": "Is the reason right, and is it the real reason?",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Examples",
+     "head": [
+      "Assertion (A)",
+      "Reason (R)",
+      "Verdict"
+     ],
+     "rows": [
+      [
+       "In the rainy season we should drink boiled and filtered water.",
+       "Hepatitis, cholera and typhoid spread through contaminated water.",
+       "Both correct, R explains A. Boiling kills the germs"
+      ],
+      [
+       "Water should not be allowed to collect in coolers, flower pots and tyres.",
+       "The Aedes mosquito lays eggs in clean stagnant water.",
+       "Both correct, R explains A. The simplest way to prevent dengue"
+      ],
+      [
+       "Rabies is also called hydrophobia.",
+       "A patient of rabies is afraid of water.",
+       "Both correct, R explains A. Fear of water is the main symptom"
+      ],
+      [
+       "Generic medicines are cheap.",
+       "Generic medicines are of low quality.",
+       "A correct, R wrong. The quality is the same; they are cheap as there is no cost of research"
+      ],
+      [
+       "Diabetes is an infectious disease.",
+       "In diabetes insulin is low, so blood sugar is not controlled.",
+       "A wrong, R correct. Diabetes is non-infectious; the reason statement is correct"
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "First see whether the assertion is right, then the reason, and last whether that reason explains it."
+   ],
+   "n": 23
+  },
+  {
+   "t": "step",
+   "title": "Types of questions and how to solve them",
+   "goal": "Know the type, then use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Type",
+      "How to know it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Disease and pathogen",
+       "Name of a germ is given",
+       "Decide: bacterium, virus or protozoan"
+      ],
+      [
+       "Disease and mosquito",
+       "Aedes, Anopheles, Culex",
+       "Dengue, malaria, elephantiasis"
+      ],
+      [
+       "Disease from symptom",
+       "One special symptom",
+       "Fear of water = rabies; eye sockets = dengue"
+      ],
+      [
+       "Diagnosis and treatment",
+       "ELISA, biopsy, mammography",
+       "ELISA = AIDS; the other two = cancer"
+      ],
+      [
+       "Odd one out",
+       "Four diseases",
+       "Infectious or not, then vector, then pathogen"
+      ],
+      [
+       "Wrong statement",
+       "Vaccine or way of spreading",
+       "First check that BCG = tuberculosis"
+      ]
+     ]
+    }
+   ],
+   "n": 24
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "Follow every step",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "Find the odd one: malaria, hepatitis, elephantiasis, dengue.",
+       "Three diseases spread through mosquitoes. Hepatitis spreads through contaminated water → **hepatitis**."
+      ],
+      [
+       "Find the odd one: plague, AIDS, cholera, tuberculosis.",
+       "Plague, cholera and tuberculosis are caused by bacteria. AIDS is caused by a virus → **AIDS**."
+      ],
+      [
+       "\"BCG vaccine is given for typhoid.\" True or false?",
+       "BCG vaccine is for tuberculosis → **false**."
+      ],
+      [
+       "Is obesity a symptom of heart disease?",
+       "Obesity is a reason. Chest pain is a symptom → **no**."
+      ],
+      [
+       "A patient urinates often at night and is losing weight. Which disease may it be?",
+       "Low insulin, high glucose in blood → **diabetes**."
+      ],
+      [
+       "50 people donate one unit of blood each. How many patients at least are helped?",
+       "One unit helps 3 patients. 50 × 3 → **150**."
+      ],
+      [
+       "How long do 30 presses take at the rate of 120 per minute?",
+       "120 presses = 60 seconds. 30 presses = 60 ÷ 4 → **15 seconds**."
+      ],
+      [
+       "A generic medicine is cheap because its quality is low. Is the reason correct?",
+       "The quality is the same. It is cheap as there is no cost of research → **reason is wrong**."
+      ],
+      [
+       "For which disease are chemotherapy, radiation therapy and robotic surgery used?",
+       "All three act on cells that grow without control → **cancer**."
+      ]
+     ]
+    }
+   ],
+   "n": 25
+  },
+  {
+   "t": "step",
+   "title": "Try it yourself",
+   "goal": "Cover the answer and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "15 questions, answer in brackets",
+     "items": [
+      "What type of disease is Down's syndrome? [Hereditary]",
+      "Vaccine for tuberculosis? [BCG]",
+      "Which virus causes jaundice? [Hepatitis virus]",
+      "What is given in dysentery? [ORS]",
+      "Which mosquito spreads elephantiasis? [Female Culex]",
+      "Which mosquito lives in dirty water? [Culex]",
+      "What decreases in blood in dengue? [Platelets]",
+      "Virus of swine flu? [H1N1]",
+      "Test for AIDS? [ELISA]",
+      "Through what does the rabies virus reach the brain? [Nerves]",
+      "Where is insulin made? [Pancreas]",
+      "Number for an ambulance? [108]",
+      "World Diabetes Day? [14 November]",
+      "When was the Jan Aushadhi Yojana declared? [1 July 2015]",
+      "Mammography is for the diagnosis of which disease? [Cancer]"
+     ]
+    }
+   ],
+   "n": 26
+  },
+  {
+   "t": "step",
+   "title": "Revision: the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is ready",
+     "items": [
+      "Health = physical, mental and social well-being.",
+      "Bacteria: tuberculosis, cholera, typhoid. Viruses: hepatitis, dengue, swine flu, AIDS, rabies.",
+      "Aedes: dengue. Anopheles: malaria. Culex: elephantiasis.",
+      "ELISA: AIDS. Biopsy: cancer. BCG: tuberculosis.",
+      "Low insulin means diabetes.",
+      "Heart attack: call 108, then 100 to 120 presses per minute.",
+      "Generic medicine: same quality, low price.",
+      "One unit of blood, three patients."
+     ]
+    }
+   ],
+   "n": 27
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Mosquito pairs",
+       "Aedes-dengue, Anopheles-malaria, Culex-elephantiasis. Only Culex lives in dirty water."
+      ],
+      [
+       "Spread through water",
+       "Hepatitis, dysentery, cholera, typhoid: boiled water is the remedy in all four."
+      ],
+      [
+       "Reason or symptom",
+       "What is there before is the reason. What is seen after the disease is the symptom."
+      ],
+      [
+       "Health days",
+       "7 April health, 14 June blood donation, 29 September heart, 14 November diabetes."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 28
+  },
+  {
+   "t": "trap",
+   "title": "Common mistakes",
+   "items": [
+    "The pathogen of dengue is a virus. The Aedes mosquito is only the vector.",
+    "BCG vaccine is for tuberculosis, not for typhoid.",
+    "Obesity is a reason for heart disease, not a symptom.",
+    "Anopheles and Aedes live in clean water. Culex lives in dirty water.",
+    "Hepatitis is not caused by bacteria. It is caused by the hepatitis virus.",
+    "The dengue mosquito grows in clean stagnant water, not in dirty water. So empty the pots, tyres and coolers.",
+    "14 June (blood donation) and 14 November (diabetes): the same date, different months.",
+    "Health is not merely the absence of disease. It is physical, mental and social well-being."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "kind": "g2_lonDay",
+ "items": [
+  {
+   "title": "Longitude, time and day",
+   "goal": "If midnight is crossed, the day changes",
+   "demo": {
+    "title": "The day changes",
+    "q": "When it is Monday 10.00 pm at 90° W longitude, what is the day and time at 90° E longitude?",
+    "opts": {
+     "A": "Monday 10.00 am",
+     "B": "Tuesday 10.00 am",
+     "C": "Tuesday 12.00 noon",
+     "D": "Monday 12.00 noon"
+    },
+    "steps": [
+     {
+      "h": "Step 1: the difference",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 330 70\" width=\"330\" height=\"70\"><line x1=\"20\" y1=\"40\" x2=\"310\" y2=\"40\" stroke=\"currentColor\" stroke-width=\"2\"/><circle cx=\"93\" cy=\"40\" r=\"6\" fill=\"#1c7ed6\"/><text x=\"93\" y=\"24\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" fill=\"#1c7ed6\" font-size=\"12\">90° W</text><circle cx=\"237\" cy=\"40\" r=\"6\" fill=\"#e8590c\"/><text x=\"237\" y=\"24\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" fill=\"#e8590c\" font-size=\"12\">90° E</text><text x=\"165\" y=\"62\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"11\">0° Greenwich</text></svg>",
+      "board": [
+       "90 + 90 = 180°",
+       "180 × 4 = 720 minutes = 12 hours"
+      ]
+     },
+     {
+      "h": "Step 2: go ahead",
+      "board": [
+       "To the east: 12 hours ahead",
+       "10.00 pm + 12 hours = 10.00 am next day",
+       "So it is Tuesday"
+      ]
+     }
+    ],
+    "answer": "So the correct answer is B, Tuesday 10.00 am.",
+    "trap": "The time may be right, but do not forget to change the day."
+   }
+  }
+ ]
+}

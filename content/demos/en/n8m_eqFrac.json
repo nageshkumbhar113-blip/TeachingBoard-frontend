@@ -1,0 +1,35 @@
+{
+ "kind": "n8m_eqFrac",
+ "items": [
+  {
+   "title": "Equation with fractions",
+   "goal": "Multiply both sides by the LCM of the denominators",
+   "demo": {
+    "title": "Find x",
+    "q": "If x/2 + x/3 = 10, then x = ?",
+    "opts": {
+     "A": "6",
+     "B": "12",
+     "C": "10",
+     "D": "60"
+    },
+    "steps": [
+     {
+      "h": "Step 1: multiply by the LCM 6",
+      "board": [
+       "3x + 2x = 60"
+      ]
+     },
+     {
+      "h": "Step 2: solve",
+      "board": [
+       "5x = 60, x = 12"
+      ]
+     }
+    ],
+    "answer": "So the correct answer is B, 12.",
+    "trap": "If you multiply only the left side, you miss the 60; multiply both sides."
+   }
+  }
+ ]
+}

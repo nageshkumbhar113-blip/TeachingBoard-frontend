@@ -1,0 +1,41 @@
+{
+ "kind": "n8m_fracIdx",
+ "items": [
+  {
+   "title": "Rational index",
+   "goal": "a^(m/n) = (nth root of a), power m; a negative index means the inverse",
+   "demo": {
+    "title": "Find the value",
+    "q": "27^(−2/3) = ?",
+    "opts": {
+     "A": "9",
+     "B": "1/9",
+     "C": "−9",
+     "D": "1/3"
+    },
+    "steps": [
+     {
+      "h": "Step 1: the root",
+      "board": [
+       "Cube root of 27 = 3"
+      ]
+     },
+     {
+      "h": "Step 2: the power",
+      "board": [
+       "3 to the power 2 = 9"
+      ]
+     },
+     {
+      "h": "Step 3: negative index",
+      "board": [
+       "Negative index → inverse: 1/9"
+      ]
+     }
+    ],
+    "answer": "So the correct answer is B, 1/9.",
+    "trap": "A negative index does not make the answer negative; take the multiplicative inverse."
+   }
+  }
+ ]
+}

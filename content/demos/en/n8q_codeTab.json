@@ -1,0 +1,38 @@
+{
+ "kind": "n8q_codeTab",
+ "items": [
+  {
+   "title": "Words in one column, digits in the other (order changed)",
+   "goal": "Letters common to two words = digits common to two codes",
+   "demo": {
+    "title": "The digit of a letter",
+    "q": "SUN = 231, NUT = 432, SIT = 451 (the digits are not in the order of the letters). What is the digit of T?",
+    "opts": {
+     "A": "2",
+     "B": "3",
+     "C": "4",
+     "D": "5"
+    },
+    "steps": [
+     {
+      "h": "Step 1: SUN and NUT",
+      "board": [
+       "Common letters U, N",
+       "Common digits 2, 3",
+       "So the digit left in NUT is 4 = T"
+      ]
+     },
+     {
+      "h": "Step 2: check",
+      "board": [
+       "SIT has T and its code has 4 ✓"
+      ],
+      "again": "When one word gives you the digit, check it in another word."
+     }
+    ],
+    "answer": "So the correct answer is C, 4.",
+    "trap": "T is the last letter of NUT, but do not take the last digit 2. The order is changed."
+   }
+  }
+ ]
+}

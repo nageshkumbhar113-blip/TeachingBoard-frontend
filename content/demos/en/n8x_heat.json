@@ -1,0 +1,37 @@
+{
+ "kind": "n8x_heat",
+ "items": [
+  {
+   "title": "Heat = mass × specific heat × rise in temperature",
+   "goal": "For water, 1 cal per g per °C",
+   "demo": {
+    "title": "How much will the temperature rise",
+    "q": "1000 cal of heat is given to 250 g of water. By how many degrees will its temperature rise?",
+    "opts": {
+     "A": "4 °C",
+     "B": "250 °C",
+     "C": "40 °C",
+     "D": "0.25 °C"
+    },
+    "steps": [
+     {
+      "h": "Step 1: formula",
+      "board": [
+       "Q = m × c × rise in temperature",
+       "For water c = 1"
+      ]
+     },
+     {
+      "h": "Step 2: rise in temperature",
+      "board": [
+       "1000 = 250 × 1 × rise",
+       "Rise = 1000 ÷ 250 = 4 °C"
+      ]
+     }
+    ],
+    "answer": "So the correct answer is A, 4 °C.",
+    "trap": "0.25 means the division was done upside down (250 ÷ 1000)."
+   }
+  }
+ ]
+}

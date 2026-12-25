@@ -1,0 +1,37 @@
+{
+ "kind": "n8m_cent",
+ "items": [
+  {
+   "title": "Centroid 2 : 1",
+   "goal": "G divides the median in the ratio 2 : 1 (from the vertex)",
+   "demo": {
+    "title": "Length of the median",
+    "q": "AD is a median and G is the centroid. If GD = 4 cm, then AD = ?",
+    "opts": {
+     "A": "8 cm",
+     "B": "12 cm",
+     "C": "6 cm",
+     "D": "4 cm"
+    },
+    "steps": [
+     {
+      "h": "Step 1: the parts",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 190\" width=\"300\" height=\"190\"><polygon points=\"150,15 30,175 270,175\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"150\" y1=\"15\" x2=\"150\" y2=\"175\" stroke=\"#1c7ed6\" stroke-width=\"2\"/><circle cx=\"150\" cy=\"122\" r=\"4\" fill=\"#e8590c\"/><text x=\"150\" y=\"10\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" >A</text><text x=\"150\" y=\"190\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" >D</text><text x=\"166\" y=\"126\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" fill=\"#e8590c\" font-weight=\"700\">G</text><text x=\"176\" y=\"90\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" fill=\"#e8590c\" font-weight=\"700\">2 parts</text><text x=\"188\" y=\"155\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" fill=\"#e8590c\" font-weight=\"700\">1 part = 4</text></svg>",
+      "board": [
+       "AG : GD = 2 : 1",
+       "GD = 1 part = 4"
+      ]
+     },
+     {
+      "h": "Step 2: the whole",
+      "board": [
+       "AD = 3 parts = 12 cm"
+      ]
+     }
+    ],
+    "answer": "So the correct answer is B, 12 cm.",
+    "trap": "8 cm is AG, not the whole AD."
+   }
+  }
+ ]
+}

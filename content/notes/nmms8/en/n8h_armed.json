@@ -1,0 +1,914 @@
+{
+ "id": "n8h_armed",
+ "lesson": "सशस्त्र क्रांतिकारी चळवळ",
+ "full": 1,
+ "title": "Armed Revolutionary Movement",
+ "sub": "Phadke, Chafekar, Savarkar, Anushilan Samiti, India House, Gadar, Kakori, Bhagat Singh, Surya Sen and other revolutionaries",
+ "read_min": 50,
+ "paper_q": "About 1 questions",
+ "src": "Balbharati Std 7-8 (own words); past NMMS papers 2020-2026",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 2,
+     "topic": "Revolutionary → Work",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_h_armed_what",
+      "n8f_h_armed_who",
+      "n8f_h_armed_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Organisation → Founder / chief",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_h_armed_what",
+      "n8f_h_armed_who",
+      "n8f_h_armed_match"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Event → Time",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_h_armed_what",
+      "n8f_h_armed_who",
+      "n8f_h_armed_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Correct / wrong statement",
+     "form": "Statements",
+     "keys": [
+      "n8f_h_armed_ok",
+      "n8f_h_armed_bad",
+      "n8f_h_armed_two",
+      "n8f_h_armed_all"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Correct order",
+     "form": "Put in order",
+     "keys": [
+      "n8f_h_armed_order"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Mixed questions of this topic",
+     "form": "Extra practice",
+     "keys": [
+      "tc_hi_mod_who",
+      "tc_hi_mod_what",
+      "tc_hi_mod_match",
+      "tc_hi_mod_stmt",
+      "tc_hi_mod_order",
+      "tc_hi_mod_ok",
+      "tc_hi_mod_bad",
+      "tc_hi_mod_tf",
+      "tc_hi_mod_two"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "How the paper asks it",
+   "goal": "5 past questions, 2020-21, 2022-23, 2024-25, 2025-26",
+   "min": 2,
+   "blocks": [],
+   "say": [
+    "Past NMMS papers have asked 5 questions on this lesson. All of them are given at the end with solutions."
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Armed Revolutionary Movement",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Vasudev Balwant Phadke and the Chafekar brothers"
+      },
+      {
+       "h": "Savarkar and Abhinav Bharat"
+      },
+      {
+       "h": "Bengal: Anushilan Samiti"
+      },
+      {
+       "h": "India House and Madam Cama"
+      },
+      {
+       "h": "Gadar movement and the government in Kabul"
+      },
+      {
+       "h": "Kakori conspiracy and the HSRA of Bhagat Singh"
+      },
+      {
+       "h": "Chittagong and the women revolutionaries"
+      }
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Definitions",
+     "items": [
+      "**Armed revolution:** the way of overthrowing a rule by the force of arms.",
+      "**Secret organisation:** a group that works hidden from the government.",
+      "**Martyrdom:** giving up one's own life for a great aim.",
+      "**Detained:** not allowed to go out of a fixed place.",
+      "**Rigorous imprisonment:** a jail term with hard labour.",
+      "**Gadar:** the word means revolt.",
+      "**Provisional Government:** a government for the time being.",
+      "**Armoury:** a place where weapons are stored.",
+      "**Secular:** treating all religions as equal."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Journey of the movement",
+   "goal": "All events on one line",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 390\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><text x=\"215\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Timeline of the revolution</text><line x1=\"102\" y1=\"46\" x2=\"102\" y2=\"366\" stroke=\"#999\" stroke-width=\"3\"/><circle cx=\"102\" cy=\"46\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"102\" cy=\"78\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"102\" cy=\"110\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"102\" cy=\"142\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"102\" cy=\"174\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"102\" cy=\"206\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"102\" cy=\"238\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"102\" cy=\"270\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"102\" cy=\"302\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"102\" cy=\"334\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"102\" cy=\"366\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><rect x=\"8\" y=\"34\" width=\"74\" height=\"24\" rx=\"7\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"45\" y=\"50\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1883</text><text x=\"120\" y=\"50\" fill=\"#222\" font-size=\"13\">Vasudev Balwant Phadke dies</text><rect x=\"8\" y=\"66\" width=\"74\" height=\"24\" rx=\"7\" fill=\"#fdebd0\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"45\" y=\"82\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1897</text><text x=\"120\" y=\"82\" fill=\"#222\" font-size=\"13\">22 June: Rand killed</text><rect x=\"8\" y=\"98\" width=\"74\" height=\"24\" rx=\"7\" fill=\"#d5f5e3\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"45\" y=\"114\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1900</text><text x=\"120\" y=\"114\" fill=\"#222\" font-size=\"13\">Nashik: Mitramela</text><rect x=\"8\" y=\"130\" width=\"74\" height=\"24\" rx=\"7\" fill=\"#f4ecf7\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"45\" y=\"146\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1904</text><text x=\"120\" y=\"146\" fill=\"#222\" font-size=\"13\">New name Abhinav Bharat</text><rect x=\"8\" y=\"162\" width=\"74\" height=\"24\" rx=\"7\" fill=\"#fadbd8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"45\" y=\"178\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1908</text><text x=\"120\" y=\"178\" fill=\"#222\" font-size=\"13\">Khudiram Bose, Prafulla Chaki</text><rect x=\"8\" y=\"194\" width=\"74\" height=\"24\" rx=\"7\" fill=\"#fcf3cf\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"45\" y=\"210\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1915</text><text x=\"120\" y=\"210\" fill=\"#222\" font-size=\"13\">Kabul: Provisional Government</text><rect x=\"8\" y=\"226\" width=\"74\" height=\"24\" rx=\"7\" fill=\"#d1f2eb\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"45\" y=\"242\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1925</text><text x=\"120\" y=\"242\" fill=\"#222\" font-size=\"13\">9 August: Kakori conspiracy</text><rect x=\"8\" y=\"258\" width=\"74\" height=\"24\" rx=\"7\" fill=\"#eaecee\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"45\" y=\"274\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1928</text><text x=\"120\" y=\"274\" fill=\"#222\" font-size=\"13\">Delhi: new organisation, HSRA</text><rect x=\"8\" y=\"290\" width=\"74\" height=\"24\" rx=\"7\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"45\" y=\"306\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1930</text><text x=\"120\" y=\"306\" fill=\"#222\" font-size=\"13\">18 April: Chittagong</text><rect x=\"8\" y=\"322\" width=\"74\" height=\"24\" rx=\"7\" fill=\"#fdebd0\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"45\" y=\"338\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1931</text><text x=\"120\" y=\"338\" fill=\"#222\" font-size=\"13\">23 March: three are hanged</text><rect x=\"8\" y=\"354\" width=\"74\" height=\"24\" rx=\"7\" fill=\"#d5f5e3\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"45\" y=\"370\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1940</text><text x=\"120\" y=\"370\" fill=\"#222\" font-size=\"13\">Udham Singh kills O'Dwyer</text></svg>",
+       "say": "Follow the revolutionary movement in order, from Phadke up to Udham Singh."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Journey of the movement",
+     "items": [
+      "After 1857 **Ramsinh Kuka** organised a rebellion against the Government in **Punjab**.",
+      "In Bihar **Birsa Munda** led a great revolt of the Munda tribe."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Vasudev Balwant Phadke",
+   "goal": "Armed struggle in Maharashtra",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Vasudev Balwant Phadke",
+     "items": [
+      "Teacher in the use of arms: **Vastad Lahuji Salve**.",
+      "He organised the **Ramoshis** and revolted. The revolt did not succeed.",
+      "He was sent to the jail at **Aden**. He died there in **1883**."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Chafekar brothers",
+   "goal": "Three martyrs from one house",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Chafekar brothers",
+     "items": [
+      "**1897:** plague in Pune. Commissioner **Rand** used tyranny and force.",
+      "**22 June 1897:** **Damodar and Balkrishna** killed Rand.",
+      "Hanged: the three brothers Damodar, Balkrishna and **Vasudev**, and their associate **Mahadev Ranade**."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Savarkar and Abhinav Bharat",
+   "goal": "From Mitramela to the Andamans",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 274\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><text x=\"215\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">How was Savarkar punished?</text><rect x=\"50\" y=\"32\" width=\"330\" height=\"30\" rx=\"7\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"51\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Government learns of Abhinav Bharat</text><line x1=\"215\" y1=\"63\" x2=\"215.0\" y2=\"75.0\" stroke=\"#444\" stroke-width=\"2.5\"/><polygon points=\"215,82 211.1,73.9 218.9,73.9\" fill=\"#444\"/><rect x=\"50\" y=\"83\" width=\"330\" height=\"30\" rx=\"7\" fill=\"#fdebd0\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"102\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Babarao Savarkar: life imprisonment</text><line x1=\"215\" y1=\"114\" x2=\"215.0\" y2=\"126.0\" stroke=\"#444\" stroke-width=\"2.5\"/><polygon points=\"215,133 211.1,124.9 218.9,124.9\" fill=\"#444\"/><rect x=\"50\" y=\"134\" width=\"330\" height=\"30\" rx=\"7\" fill=\"#d5f5e3\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"153\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Kanhere kills Jackson</text><line x1=\"215\" y1=\"165\" x2=\"215.0\" y2=\"177.0\" stroke=\"#444\" stroke-width=\"2.5\"/><polygon points=\"215,184 211.1,175.9 218.9,175.9\" fill=\"#444\"/><rect x=\"50\" y=\"185\" width=\"330\" height=\"30\" rx=\"7\" fill=\"#f4ecf7\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"204\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Government links it to Savarkar</text><line x1=\"215\" y1=\"216\" x2=\"215.0\" y2=\"228.0\" stroke=\"#444\" stroke-width=\"2.5\"/><polygon points=\"215,235 211.1,226.9 218.9,226.9\" fill=\"#444\"/><rect x=\"50\" y=\"236\" width=\"330\" height=\"30\" rx=\"7\" fill=\"#fadbd8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"255\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">50 years of hard labour, Andaman</text></svg>",
+       "say": "Babarao Savarkar got life imprisonment. Kanhere killed Jackson in revenge. The Government linked the killing to Savarkar and he was given fifty years."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Savarkar and Abhinav Bharat",
+     "items": [
+      "**1900, Nashik:** he founded **Mitramela**, a secret organisation. In **1904** it was renamed **Abhinav Bharat**.",
+      "He went to England for higher education. From there he sent revolutionary literature and pistols to India.",
+      "Books: the biography of the Italian revolutionary **Joseph Mazzini**, and \"The 1857 War of Independence\".",
+      "**Anant Laxman Kanhere** killed **Jackson**, the Collector of Nashik.",
+      "Savarkar was in the Andamans for **ten years**. His autobiography **\"Majhi Janmathep\"** tells of those days.",
+      "Later he was detained at **Ratnagiri**. There he worked to remove untouchability, held common dining and worked for purity of language.",
+      "**1938:** President of the Marathi Sahitya Sammelan at Mumbai."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Bengal: Anushilan Samiti",
+   "goal": "More than 500 branches",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 145\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><text x=\"215\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Four aims of the revolutionaries</text><rect x=\"105\" y=\"32\" width=\"220\" height=\"30\" rx=\"7\" fill=\"#f9e79f\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"51\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Secret organisations</text><line x1=\"215\" y1=\"62\" x2=\"215\" y2=\"74\" stroke=\"#666\" stroke-width=\"2\"/><rect x=\"6\" y=\"88\" width=\"98.5\" height=\"46\" rx=\"7\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"55.25\" y=\"107\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Check on</text><text x=\"55.25\" y=\"123\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">the officers</text><line x1=\"215\" y1=\"74\" x2=\"55.25\" y2=\"74\" stroke=\"#666\" stroke-width=\"2\"/><line x1=\"55.25\" y1=\"74\" x2=\"55.3\" y2=\"80.0\" stroke=\"#666\" stroke-width=\"2\"/><polygon points=\"55.25,87 51.3,78.9 59.2,78.9\" fill=\"#666\"/><rect x=\"112.5\" y=\"88\" width=\"98.5\" height=\"46\" rx=\"7\" fill=\"#fdebd0\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"161.75\" y=\"107\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Loosen the</text><text x=\"161.75\" y=\"123\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">machinery</text><line x1=\"215\" y1=\"74\" x2=\"161.75\" y2=\"74\" stroke=\"#666\" stroke-width=\"2\"/><line x1=\"161.75\" y1=\"74\" x2=\"161.8\" y2=\"80.0\" stroke=\"#666\" stroke-width=\"2\"/><polygon points=\"161.75,87 157.8,78.9 165.7,78.9\" fill=\"#666\"/><rect x=\"219\" y=\"88\" width=\"98.5\" height=\"46\" rx=\"7\" fill=\"#d5f5e3\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"268.25\" y=\"107\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Wipe out</text><text x=\"268.25\" y=\"123\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">the fear</text><line x1=\"215\" y1=\"74\" x2=\"268.25\" y2=\"74\" stroke=\"#666\" stroke-width=\"2\"/><line x1=\"268.25\" y1=\"74\" x2=\"268.3\" y2=\"80.0\" stroke=\"#666\" stroke-width=\"2\"/><polygon points=\"268.25,87 264.3,78.9 272.2,78.9\" fill=\"#666\"/><rect x=\"325.5\" y=\"88\" width=\"98.5\" height=\"46\" rx=\"7\" fill=\"#f4ecf7\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"374.75\" y=\"107\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Overthrow</text><text x=\"374.75\" y=\"123\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">British rule</text><line x1=\"215\" y1=\"74\" x2=\"374.75\" y2=\"74\" stroke=\"#666\" stroke-width=\"2\"/><line x1=\"374.75\" y1=\"74\" x2=\"374.8\" y2=\"80.0\" stroke=\"#666\" stroke-width=\"2\"/><polygon points=\"374.75,87 370.8,78.9 378.7,78.9\" fill=\"#666\"/></svg>",
+       "say": "The aims were to keep a check on officers, loosen the machinery, wipe out the fear of the Government and overthrow British rule."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Bengal: Anushilan Samiti",
+     "items": [
+      "After the Partition of Bengal the revolutionary movement grew to the national level.",
+      "Chief: **Barindrakumar Ghosh**. Guide: his brother **Aurobindo Ghosh**.",
+      "Bomb making centre: **Maniktala** near Kolkata.",
+      "**1908:** Khudiram Bose and Prafulla Chaki planned to kill Judge **Kingsford**. The vehicle was not his. Two English women died.",
+      "**Prafulla Chaki** shot himself. **Khudiram Bose** was hanged.",
+      "It could not be proved that **Aurobindo Ghosh** was linked to the bombs. The court set him free."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Spread outside Bengal",
+   "goal": "Punjab, Delhi, Uttar Pradesh, Madras",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Spread outside Bengal",
+     "items": [
+      "**Rash Behari Bose** and **Sachindra Nath Sanyal** spread the network.",
+      "A bomb was thrown at the Viceroy, **Lord Hardinge**. He survived.",
+      "**Madras:** **Vanchhi Iyyer** killed an officer named **Ash**. Then he shot himself."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "India House and work abroad",
+   "goal": "London to Stuttgart",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 200\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><text x=\"215\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Network of the revolution</text><rect x=\"105\" y=\"32\" width=\"220\" height=\"30\" rx=\"7\" fill=\"#f9e79f\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"51\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">In India and abroad</text><line x1=\"215\" y1=\"62\" x2=\"215\" y2=\"74\" stroke=\"#666\" stroke-width=\"2\"/><rect x=\"6\" y=\"88\" width=\"134\" height=\"46\" rx=\"7\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"73\" y=\"107\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">London</text><text x=\"73\" y=\"123\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">India House</text><line x1=\"215\" y1=\"74\" x2=\"73\" y2=\"74\" stroke=\"#666\" stroke-width=\"2\"/><line x1=\"73\" y1=\"74\" x2=\"73.0\" y2=\"80.0\" stroke=\"#666\" stroke-width=\"2\"/><polygon points=\"73,87 69.1,78.9 76.9,78.9\" fill=\"#666\"/><rect x=\"148\" y=\"88\" width=\"134\" height=\"46\" rx=\"7\" fill=\"#fdebd0\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"107\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Stuttgart</text><text x=\"215\" y=\"123\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Madam Cama</text><line x1=\"215\" y1=\"74\" x2=\"215\" y2=\"74\" stroke=\"#666\" stroke-width=\"2\"/><line x1=\"215\" y1=\"74\" x2=\"215.0\" y2=\"80.0\" stroke=\"#666\" stroke-width=\"2\"/><polygon points=\"215,87 211.1,78.9 218.9,78.9\" fill=\"#666\"/><rect x=\"290\" y=\"88\" width=\"134\" height=\"46\" rx=\"7\" fill=\"#d5f5e3\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"357\" y=\"107\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">America, Canada</text><text x=\"357\" y=\"123\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Gadar</text><line x1=\"215\" y1=\"74\" x2=\"357\" y2=\"74\" stroke=\"#666\" stroke-width=\"2\"/><line x1=\"357\" y1=\"74\" x2=\"357.0\" y2=\"80.0\" stroke=\"#666\" stroke-width=\"2\"/><polygon points=\"357,87 353.1,78.9 360.9,78.9\" fill=\"#666\"/><rect x=\"6\" y=\"143\" width=\"134\" height=\"46\" rx=\"7\" fill=\"#f4ecf7\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"73\" y=\"162\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Kabul</text><text x=\"73\" y=\"178\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Provisional Govt.</text><rect x=\"148\" y=\"143\" width=\"134\" height=\"46\" rx=\"7\" fill=\"#fadbd8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"162\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Berlin</text><text x=\"215\" y=\"178\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Hardayal and others</text><rect x=\"290\" y=\"143\" width=\"134\" height=\"46\" rx=\"7\" fill=\"#fcf3cf\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"357\" y=\"162\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Japan</text><text x=\"357\" y=\"178\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Rash Behari Bose</text></svg>",
+       "say": "The centres of the work were London, Stuttgart, America, Canada, Kabul, Berlin and Japan."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "India House and work abroad",
+     "items": [
+      "**Pandit Shyamji Krishna Varma** founded India House in London. It gave **scholarships** to Indian youths. Savarkar too received one.",
+      "**Madam Cama** unfurled the flag of India at the World Socialist Conference at **Stuttgart** in Germany.",
+      "**Madanlal Dhingra** killed the officer **Curzon Wylie**. He was hanged."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Gadar movement",
+   "goal": "The chance given by the World War",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Gadar movement",
+     "items": [
+      "Founded by: Indians living in **America and Canada**.",
+      "Leaders: Lala Hardayal, Bhai Parmanand, **Dr. Pandurang Sadashiv Khankhoje**.",
+      "The journal of the organisation was also named **\"Gadar\"**.",
+      "Plan: a revolt in Punjab with the help of the Indian soldiers in the army.",
+      "To be led by: Rash Behari Bose and **Vishnu Ganesh Pingle**. Treachery gave the plan away.",
+      "Pingle was hanged. Bose escaped to Japan.",
+      "**Kabul, 1915:** Mahendra Pratap, Barkatullah and Obaidullah Sindhi set up a **Provisional Government** of free India.",
+      "**Berlin:** Veerendra Nath Chattopadhyay, Bhupen Dutta and Hardayal made plans with the help of Germany."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Kakori conspiracy, 1925",
+   "goal": "Money for the revolution",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Kakori conspiracy, 1925",
+     "items": [
+      "When the Non-Cooperation Movement stopped, many youngsters turned to revolutionary ways.",
+      "**9 August 1925:** they looted the **Government treasury** in a train near Kakori station in Uttar Pradesh.",
+      "**Hanged:** Ashfaqulla Khan, Ram Prasad Bismil, Roshan Singh, Rajendra Lahiri.",
+      "**Chandrashekhar Azad** did not fall into the hands of the police."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Bhagat Singh and the HSRA",
+   "goal": "Equality along with freedom",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Bhagat Singh and the HSRA",
+     "items": [
+      "**1928, Delhi:** the **Hindustan Socialist Republican Association** was founded at the Feroz Shah Kotla ground.",
+      "Members: Chandrashekhar Azad, Bhagat Singh, Rajguru, Sukhdev. Thoughts: **secular and socialist**.",
+      "Aim: to end British exploitation. Also to change the system that exploited farmers and workers.",
+      "Wing for arms: **Hindustan Socialist Republican Army**. Chief: **Chandrashekhar Azad**.",
+      "**Killing of Saunders:** by Bhagat Singh and Rajguru. Reason: to avenge the death of Lala Lajpat Rai.",
+      "**Bombs in the Assembly:** by Bhagat Singh and **Batukeshwar Dutta**. Reason: two bills against civil rights.",
+      "**23 March 1931:** Bhagat Singh, Rajguru and Sukhdev were hanged at Lahore.",
+      "**Chandrashekhar Azad** died in an encounter at **Alfred Park** in Allahabad."
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Attack on the Chittagong Armoury",
+   "goal": "18 April 1930",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Attack on the Chittagong Armoury",
+     "items": [
+      "Chief: **Surya Sen**, Bengal. Associates: Anant Singh, Ganesh Ghosh, Kalpana Dutta, Pritilata Waddedar.",
+      "They seized the arms from **two armouries**. They broke the telephone and telegraph lines.",
+      "**16 February 1933:** Surya Sen was caught. He and twelve associates were given the death punishment.",
+      "**Kalpana Dutta** got life imprisonment. **Pritilata** ended her own life so as not to be caught."
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Women revolutionaries and Udham Singh",
+   "goal": "Examples of courage",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Women revolutionaries and Udham Singh",
+     "items": [
+      "**Shanti Ghosh and Suniti Choudhary:** two school girls. They killed a District Judge.",
+      "**Bina Das:** fired at the Governor in the convocation ceremony of Kolkata University.",
+      "**Sardar Udham Singh:** killed **O'Dwyer** in England in 1940. Reason: Jallianwala Bagh.",
+      "**Manvendra Nath Roy:** took an active part in the international communist movement. This was asked in the paper."
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Revolutionary → Work",
+   "goal": "9 rows, from the book",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Revolutionary → Work",
+     "head": [
+      "Revolutionary",
+      "Work",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Vasudev Balwant Phadke",
+       "Organised the Ramoshis in an armed revolt; died in the Aden jail (1883)",
+       "Learnt the use of arms from Lahuji Salve"
+      ],
+      [
+       "Chafekar brothers",
+       "Killed Plague Commissioner Rand on 22 June 1897",
+       "Three brothers were hanged"
+      ],
+      [
+       "Anant Laxman Kanhere",
+       "Killed Jackson, the Collector of Nashik",
+       "Revenge for the punishment of Babarao Savarkar"
+      ],
+      [
+       "Madanlal Dhingra",
+       "Killed Curzon Wylie in London; was hanged",
+       "Linked with India House"
+      ],
+      [
+       "Vanchhi Iyyer",
+       "Killed the British officer Ash; then sacrificed his own life",
+       "Madras Province"
+      ],
+      [
+       "Madam Cama",
+       "Unfurled the flag of India at the Socialist Conference at Stuttgart (Germany)",
+       "Raised the question of India's independence"
+      ],
+      [
+       "Surya Sen",
+       "Attack on the Chittagong Armoury, 18 April 1930",
+       "Associates: Kalpana Dutta, Pritilata Waddedar"
+      ],
+      [
+       "Vishnu Ganesh Pingle",
+       "Led the Gadar revolt in Punjab; caught through treachery and hanged",
+       "Rash Behari Bose escaped"
+      ],
+      [
+       "Birsa Munda",
+       "Great revolt of the Munda tribe in Bihar",
+       "Around the year 1897"
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Vasudev Balwant Phadke: Organised the Ramoshis in an armed revolt; died in the Aden jail (1883)."
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Organisation → Founder / chief",
+   "goal": "6 rows, from the book",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Organisation → Founder / chief",
+     "head": [
+      "Organisation",
+      "Founder / chief",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Abhinav Bharat (earlier Mitramela)",
+       "Swatantryaveer Savarkar",
+       "Nashik; Mitramela in 1900, new name in 1904"
+      ],
+      [
+       "Anushilan Samiti",
+       "Barindrakumar Ghosh",
+       "Bengal; bomb centre at Maniktala"
+      ],
+      [
+       "India House (London)",
+       "Pandit Shyamji Krishna Varma",
+       "Scholarships for Indian youths"
+      ],
+      [
+       "Gadar",
+       "Lala Hardayal, Bhai Parmanand, Dr. P. S. Khankhoje",
+       "Indians in America and Canada; \"Gadar\" = revolt"
+      ],
+      [
+       "Hindustan Socialist Republican Association",
+       "Chandrashekhar Azad, Bhagat Singh, Rajguru, Sukhdev",
+       "1928, Feroz Shah Kotla, Delhi"
+      ],
+      [
+       "Provisional Government of free India in Kabul (1915)",
+       "Mahendra Pratap, Barkatullah, Obaidullah Sindhi",
+       "Efforts from abroad"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "Organisation → founder or chief: Mitramela (1900) → Abhinav Bharat (1904) = Savarkar; Anushilan Samiti = Barindrakumar Ghosh; India House (London) = Shyamji Krishna Varma; Gadar (America, Canada) = Lala Hardayal; HSRA (1928) = Azad, Bhagat Singh."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Organisation → founder or chief: Mitramela (1900) → Abhinav Bharat (1904) = Savarkar; Anushilan Samiti ="
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Event → Time",
+   "goal": "5 rows, from the book",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Event → Time",
+     "head": [
+      "Event",
+      "Time",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Killing of Rand",
+       "22 June 1897",
+       "Chafekar brothers"
+      ],
+      [
+       "Bomb attack by Khudiram Bose and Prafulla Chaki",
+       "1908",
+       "Plan to kill Kingsford"
+      ],
+      [
+       "Kakori conspiracy",
+       "9 August 1925",
+       "Government treasury in a train was looted"
+      ],
+      [
+       "Attack on the Chittagong Armoury",
+       "18 April 1930",
+       "Surya Sen"
+      ],
+      [
+       "Hanging of Bhagat Singh, Rajguru and Sukhdev",
+       "23 March 1931",
+       "Lahore jail"
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Killing of Rand: 22 June 1897."
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "Correct and wrong statements",
+   "goal": "One changed word makes a statement wrong",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Statements",
+     "head": [
+      "Correct ✓",
+      "Wrong ✗ (the trap)"
+     ],
+     "rows": [
+      [
+       "In his book \"The 1857 War of Independence\" Savarkar called 1857 the first war of independence.",
+       "Savarkar called 1857 only a mutiny of soldiers."
+      ],
+      [
+       "Savarkar was taken to the Andamans for fifty years of rigorous imprisonment.",
+       "Savarkar was kept in the Mandalay jail."
+      ],
+      [
+       "Savarkar was the President of the Marathi Sahitya Sammelan at Mumbai in 1938.",
+       "Tilak was the President of the Sahitya Sammelan of 1938."
+      ],
+      [
+       "Rash Behari Bose threw a bomb at the Viceroy, Lord Hardinge.",
+       "Rash Behari Bose threw a bomb at Curzon."
+      ],
+      [
+       "Ashfaqulla Khan and Ram Prasad Bismil were hanged in the Kakori case.",
+       "Chandrashekhar Azad was caught in the Kakori case."
+      ],
+      [
+       "Chandrashekhar Azad died in an encounter with the police at Alfred Park in Allahabad.",
+       "Chandrashekhar Azad was hanged at Lahore."
+      ],
+      [
+       "The members of the HSRA were secular and socialist in their thoughts.",
+       "The HSRA was a religious organisation."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "In every statement look closely at who, what and when."
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "Correct order",
+   "goal": "What comes first, what comes next",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Order",
+     "items": [
+      "**Events of the armed revolution:** Killing of Rand → Bomb attack by Khudiram Bose and Prafulla Chaki, aimed at Kingsford → Kakori conspiracy → Chittagong Armoury attack → Bhagat Singh, Rajguru and Sukhdev hanged"
+     ]
+    }
+   ],
+   "say": [
+    "Events of the armed revolution: Killing of Rand, Bomb attack by Khudiram Bose and Prafulla Chaki,"
+   ],
+   "n": 20
+  },
+  {
+   "t": "step",
+   "title": "Assertion and reason",
+   "goal": "Is the reason right, and is it the real reason?",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Examples",
+     "head": [
+      "Assertion (A)",
+      "Reason (R)",
+      "Verdict"
+     ],
+     "rows": [
+      [
+       "After the Non-Cooperation Movement was suspended, many youngsters turned to revolutionary ways.",
+       "The youth were disappointed because Gandhiji stopped the movement after Chauri Chaura.",
+       "Both correct, R explains A. Background of the Kakori conspiracy"
+      ],
+      [
+       "The treasury in the train was looted at Kakori.",
+       "Money had to be collected for the revolutionary work.",
+       "Both correct, R explains A. 9 August 1925"
+      ],
+      [
+       "The court set Aurobindo Ghosh free.",
+       "It could not be proved that he was linked to the making of bombs.",
+       "Both correct, R explains A. Other members got long terms of imprisonment"
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "First see whether the assertion is right, then the reason, and last whether that reason explains it."
+   ],
+   "n": 21
+  },
+  {
+   "t": "step",
+   "title": "Types of questions and how to solve them",
+   "goal": "Know the type, then use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Type",
+      "How to know it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Who killed whom?",
+       "Name of an officer or a revolutionary",
+       "Rand, Jackson, Ash, Wylie, Saunders, O'Dwyer"
+      ],
+      [
+       "Organisation and chief",
+       "Anushilan, Gadar, India House",
+       "Ghosh, Hardayal, Shyamji Varma"
+      ],
+      [
+       "Wrong statement",
+       "The Kingsford case",
+       "Kingsford survived; it was a bomb, not a bullet"
+      ],
+      [
+       "Order in time",
+       "1897, 1908, 1925, 1930, 1931",
+       "Write the year next to each and arrange"
+      ],
+      [
+       "Who was set free?",
+       "The Anushilan trial",
+       "Aurobindo Ghosh"
+      ]
+     ]
+    }
+   ],
+   "n": 22
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "Follow every step",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "Which organisation was started by the Indians in America and Canada?",
+       "Its name means revolt → **Gadar**."
+      ],
+      [
+       "Who was the chief of the Anushilan Samiti?",
+       "Aurobindo Ghosh was the guide. His brother was the chief → **Barindrakumar Ghosh**."
+      ],
+      [
+       "\"Prafulla Chaki shot a bullet at Kingsford.\" Right or wrong?",
+       "A bomb was thrown on a vehicle. That vehicle was not Kingsford's → **wrong**."
+      ],
+      [
+       "Who was set free because no link with the bombs was proved?",
+       "The Maniktala case → **Aurobindo Ghosh**."
+      ],
+      [
+       "Match: Kanhere, Dhingra, Iyyer with Ash, Jackson, Curzon Wylie.",
+       "Kanhere = **Jackson**, Dhingra = **Curzon Wylie**, Iyyer = **Ash**."
+      ],
+      [
+       "About how many years after Kakori were the three hanged?",
+       "1931 − 1925 → **about 6 years**."
+      ],
+      [
+       "How many years after Jallianwala Bagh was O'Dwyer killed?",
+       "1940 − 1919 → **21 years**."
+      ],
+      [
+       "Why did Bhagat Singh and Batukeshwar Dutta throw bombs?",
+       "Two bills that cut down civil rights were brought in → **to protest against them**."
+      ],
+      [
+       "Who was not hanged for Kakori: Bismil, Ashfaqulla, Lahiri, Azad?",
+       "Azad was never caught → **Chandrashekhar Azad**."
+      ],
+      [
+       "Put in order: Chittagong, Mitramela, Kakori, killing of Rand.",
+       "1930, 1900, 1925, 1897 → **Rand, Mitramela, Kakori, Chittagong**."
+      ]
+     ]
+    }
+   ],
+   "n": 23
+  },
+  {
+   "t": "step",
+   "title": "Try it yourself",
+   "goal": "Cover the answer and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "15 questions, answer in brackets",
+     "items": [
+      "Who organised a rebellion in Punjab after 1857? [Ramsinh Kuka]",
+      "Who taught Phadke the use of arms? [Lahuji Salve]",
+      "When was Rand killed? [22 June 1897]",
+      "Where was Mitramela founded? [Nashik]",
+      "What was its later name? [Abhinav Bharat]",
+      "Who killed Jackson? [Anant Kanhere]",
+      "What is the name of Savarkar's autobiography? [Majhi Janmathep]",
+      "Where was India House? [London]",
+      "Who unfurled the flag at Stuttgart? [Madam Cama]",
+      "What does Gadar mean? [Revolt]",
+      "Where was the Provisional Government set up? [Kabul]",
+      "In which state is Kakori? [Uttar Pradesh]",
+      "Where was Bhagat Singh hanged? [Lahore]",
+      "Who was the chief of the Chittagong attack? [Surya Sen]",
+      "Who killed O'Dwyer? [Udham Singh]"
+     ]
+    }
+   ],
+   "n": 24
+  },
+  {
+   "t": "step",
+   "title": "Revision: the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is ready",
+     "items": [
+      "Phadke: Lahuji Salve, Ramoshis, Aden, 1883.",
+      "Chafekar: 22 June 1897, Rand.",
+      "Savarkar: Mitramela 1900, Abhinav Bharat 1904, sentence of 50 years.",
+      "Anushilan: Barindrakumar Ghosh, Maniktala, 1908.",
+      "London: Shyamji Varma, Dhingra. Stuttgart: Cama. Gadar: Hardayal, Khankhoje.",
+      "Kakori: 9 August 1925. Chittagong: 18 April 1930.",
+      "23 March 1931: Bhagat Singh, Rajguru, Sukhdev."
+     ]
+    }
+   ],
+   "n": 25
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Officer and revolutionary",
+       "Ash was killed by Iyyer: both start with a vowel. Dhingra = Wylie, Kanhere = Jackson."
+      ],
+      [
+       "Two Augusts",
+       "Kakori 9 August 1925. Quit India 8 August 1942."
+      ],
+      [
+       "Bomb or bullet",
+       "Assembly = bomb. Saunders = bullet."
+      ],
+      [
+       "Two Ghoshes",
+       "Barindra was the chief. Aurobindo was the guide and was set free."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 26
+  },
+  {
+   "t": "trap",
+   "title": "Common mistakes",
+   "items": [
+    "Lord Curzon (Partition of Bengal) and Curzon Wylie (Dhingra) are two different men.",
+    "General Dyer and O'Dwyer are two different men. Udham Singh killed O'Dwyer.",
+    "Batukeshwar Dutta was with Bhagat Singh in the Assembly, not Rajguru.",
+    "Vasudev Chafekar and Vasudev Balwant Phadke are two different men.",
+    "Abhinav Bharat is only the new name of Mitramela. Do not take them as two different organisations.",
+    "The target of Khudiram Bose and Prafulla Chaki was Kingsford, but the bomb fell on another vehicle. Kingsford survived."
+   ]
+  }
+ ]
+}

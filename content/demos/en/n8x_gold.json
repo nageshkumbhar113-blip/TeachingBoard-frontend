@@ -1,0 +1,35 @@
+{
+ "kind": "n8x_gold",
+ "items": [
+  {
+   "title": "Percentage purity from the carat",
+   "goal": "Purity = carat ÷ 24 × 100",
+   "demo": {
+    "title": "How many per cent pure",
+    "q": "What is the percentage purity of 18 carat gold?",
+    "opts": {
+     "A": "18%",
+     "B": "50%",
+     "C": "90%",
+     "D": "75%"
+    },
+    "steps": [
+     {
+      "h": "Step 1: the part",
+      "board": [
+       "18 ÷ 24 = 3 ÷ 4"
+      ]
+     },
+     {
+      "h": "Step 2: per cent",
+      "board": [
+       "3 ÷ 4 × 100 = 75%"
+      ]
+     }
+    ],
+    "answer": "So the correct answer is D, 75%.",
+    "trap": "18% takes the carat itself as per cent. Carat is counted out of 24."
+   }
+  }
+ ]
+}

@@ -1,0 +1,972 @@
+{
+ "id": "n8s_disaster",
+ "lesson": "आपत्ती व्यवस्थापन",
+ "full": 1,
+ "title": "Disaster Management",
+ "sub": "Earthquake, epicentre, seismograph, Richter scale, care during an earthquake, classes of fire and methods of fire extinction, landslides, disaster plan of the school",
+ "read_min": 40,
+ "paper_q": "About 1.6 questions",
+ "src": "Balbharati Std 7-8 (own words); past NMMS papers 2020-2026",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 2,
+     "topic": "Burning substances → Class of fire",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_s_disaster_what",
+      "n8f_s_disaster_who",
+      "n8f_s_disaster_not",
+      "n8f_s_disaster_match"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Method of fire extinction → How it is done",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_s_disaster_what",
+      "n8f_s_disaster_who",
+      "n8f_s_disaster_not",
+      "n8f_s_disaster_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Term / device → Meaning",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_s_disaster_what",
+      "n8f_s_disaster_who",
+      "n8f_s_disaster_not",
+      "n8f_s_disaster_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Correct / wrong statement",
+     "form": "Statements",
+     "keys": [
+      "n8f_s_disaster_ok",
+      "n8f_s_disaster_bad",
+      "n8f_s_disaster_two",
+      "n8f_s_disaster_all"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Correct order",
+     "form": "Put in order",
+     "keys": [
+      "n8f_s_disaster_order"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Mixed questions of this topic",
+     "form": "Extra practice",
+     "keys": [
+      "tc_sc_eco_who",
+      "tc_sc_eco_what",
+      "tc_sc_eco_match",
+      "tc_sc_eco_stmt",
+      "tc_sc_eco_split"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "How the paper asks it",
+   "goal": "6 past questions, 2020-21, 2021-22, 2022-23, 2023-24, 2024-25, 2025-26",
+   "min": 2,
+   "blocks": [],
+   "say": [
+    "Past NMMS papers have asked 6 questions on this lesson. All of them are given at the end with solutions."
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Disaster Management",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Earthquake: focal point, epicentre, measurement"
+      },
+      {
+       "h": "Causes and effects of earthquakes"
+      },
+      {
+       "h": "What to do and what to avoid in an earthquake"
+      },
+      {
+       "h": "Five classes of fire"
+      },
+      {
+       "h": "Three methods of fire extinction"
+      },
+      {
+       "h": "Landslides"
+      },
+      {
+       "h": "Disaster management plan of the school"
+      }
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Definitions",
+     "items": [
+      "**Disaster:** a sudden event of danger that causes loss of life and property.",
+      "**Earthquake:** sudden vibrations and shaking of the earth's surface for a few moments.",
+      "**Focal point:** the place inside the earth where the earthquake begins.",
+      "**Epicentre:** the point on the earth's surface exactly above the focal point.",
+      "**Seismograph (seismometer):** the instrument that records earthquakes.",
+      "**Richter scale:** the mathematical unit for the intensity of an earthquake.",
+      "**Tsunami:** huge waves that reach the coast after an earthquake at the bottom of the ocean.",
+      "**Landslide:** sliding down of rocks that became heavy as water entered their cracks.",
+      "**Mock drill:** regular practice of what to do in a disaster."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "What is an earthquake?",
+   "goal": "Focal point below, epicentre above",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 210\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"5\" y=\"60\" width=\"420\" height=\"142\" fill=\"#e6cba8\" stroke=\"#a0826d\" stroke-width=\"2\"/><circle stroke-dasharray=\"4 3\" cx=\"200\" cy=\"150\" r=\"24\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle stroke-dasharray=\"4 3\" cx=\"200\" cy=\"150\" r=\"46\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle stroke-dasharray=\"4 3\" cx=\"200\" cy=\"150\" r=\"68\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle stroke-dasharray=\"4 3\" cx=\"200\" cy=\"150\" r=\"90\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2\"/><rect x=\"0\" y=\"0\" width=\"430\" height=\"59\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><line x1=\"5\" y1=\"60\" x2=\"425\" y2=\"60\" stroke=\"#6e2c00\" stroke-width=\"3\"/><rect x=\"0\" y=\"203\" width=\"430\" height=\"7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/>\n<circle cx=\"200\" cy=\"150\" r=\"8\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><line x1=\"200\" y1=\"150\" x2=\"200\" y2=\"60\" stroke=\"#222\" stroke-width=\"1.5\"/><circle cx=\"200\" cy=\"60\" r=\"6\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"200\" y=\"44\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"13\">Epicentre: exactly above the focal point</text><rect x=\"214\" y=\"158\" width=\"84\" height=\"22\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"256\" y=\"174\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">Focal point</text><text x=\"310\" y=\"100\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Seismic waves</text><text x=\"310\" y=\"118\" fill=\"#222\" font-size=\"12\">in all directions</text><text x=\"200\" y=\"20\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Loss is greatest here</text></svg>",
+       "say": "The focal point is inside the earth. The epicentre is on the surface, exactly above it. Waves spread in all directions."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "What is an earthquake?",
+     "items": [
+      "Waves spread from the interior of the earth in **all directions**. So the ground moves back and forth or up and down.",
+      "Strong shocks reach the **epicentre** first. The loss is greatest there.",
+      "About **12,400 to 14,000** earthquakes occur on the earth every year. Most of them are mild.",
+      "**Instrument that records:** seismograph. **Unit of intensity:** Richter scale."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Causes and effects of earthquakes",
+   "goal": "Natural and human causes",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Causes",
+     "head": [
+      "Cause",
+      "Type"
+     ],
+     "rows": [
+      [
+       "Volcanic eruption",
+       "Natural"
+      ],
+      [
+       "Steam of percolated water coming out through weak ground",
+       "Natural"
+      ],
+      [
+       "Stress of big dams on the ground",
+       "Human"
+      ],
+      [
+       "Mining",
+       "Human"
+      ],
+      [
+       "Underground atomic tests",
+       "Human"
+      ]
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Effects",
+     "head": [
+      "On what",
+      "What happens"
+     ],
+     "rows": [
+      [
+       "Life and property",
+       "Loss of life; houses, roads and railway tracks destroyed"
+      ],
+      [
+       "Rivers and groundwater",
+       "Direction of rivers changes; level of the water table changes"
+      ],
+      [
+       "Cities",
+       "Short circuits and fire"
+      ],
+      [
+       "Sea",
+       "Tsunami waves"
+      ],
+      [
+       "Ecosystem",
+       "Loss of biodiversity"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "What to do in an earthquake",
+   "goal": "Dos and don'ts",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Precautions",
+     "head": [
+      "Place",
+      "Do",
+      "Do not"
+     ],
+     "rows": [
+      [
+       "At home",
+       "Sit down, go under a table or bed, wait till the movement stops",
+       "Do not run here and there"
+      ],
+      [
+       "No shelter",
+       "Sit in a corner, fold your arms around your knees and cover your face",
+       "Do not sit in discomfort for long"
+      ],
+      [
+       "In a vehicle",
+       "Stop at a safe place and stay inside",
+       "Do not wait near trees, buildings or electric wires"
+      ],
+      [
+       "In a multistoried building",
+       "Use the staircase",
+       "Do not use the lift"
+      ],
+      [
+       "After the earthquake",
+       "Turn off the main switch, use a torch",
+       "Do not use a candle, lantern or matchbox"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Why so?",
+     "items": [
+      "Under a table your head is safe from falling things.",
+      "If electricity fails, you may get stuck in the lift.",
+      "If gas is leaking, a flame can cause an explosion."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Earthquake resistant buildings",
+   "goal": "IS codes",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Earthquake resistant buildings",
+     "items": [
+      "A construction that does not collapse when the ground moves up to a certain limit is called **earthquake resistant**.",
+      "**IS 456:** general construction of buildings.",
+      "**IS 1893 and IS 13920:** earthquake resistant construction.",
+      "The foundation of such a building is kept separate from the land around it. So fewer shocks reach the building.",
+      "**Devices for forecast:** laser ranging, creep meter, strain meter, tilt meter, tide gauge."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Five classes of fire",
+   "goal": "The class depends on what burns",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Classes and remedies",
+     "head": [
+      "Class",
+      "What burns",
+      "How to put it out"
+     ],
+     "rows": [
+      [
+       "A",
+       "Solids: wood, clothes, coal, paper",
+       "By cooling with water"
+      ],
+      [
+       "B",
+       "Liquids: petrol, oil, varnish, paint",
+       "With foam"
+      ],
+      [
+       "C",
+       "Gases: LPG, acetylene",
+       "It is important to shut off the gas supply"
+      ],
+      [
+       "D",
+       "Combustible metals: Na, K, Mg",
+       "Water is not used; dry sand"
+      ],
+      [
+       "E",
+       "Electrical goods and fittings",
+       "With an extinguisher like CO₂"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "Petrol is **lighter** than water. If water is poured, petrol floats on it and spreads the fire.",
+      "Sodium, potassium and calcium react with water at normal temperature. The fire flares up.",
+      "Magnesium, aluminium and zinc react with water at **high temperature**.",
+      "Do not pour water on an electrical fire. You may get an electric shock."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Three methods of fire extinction",
+   "goal": "Break the triangle of fire",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 190\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><path d=\"M215 40 L300 158 H130 Z\" fill=\"#fdebd0\" stroke=\"#c0392b\" stroke-width=\"3\"/><text x=\"215\" y=\"112\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"20\">FIRE</text><text x=\"215\" y=\"134\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">needs all three</text><text x=\"215\" y=\"28\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Heat</text><text x=\"120\" y=\"164\" text-anchor=\"end\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Fuel</text><text x=\"310\" y=\"164\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Oxygen</text><text x=\"290\" y=\"28\" fill=\"#1e7d32\" font-size=\"12\">Cool with water</text><text x=\"120\" y=\"182\" text-anchor=\"end\" fill=\"#1e7d32\" font-size=\"12\">Move things away</text><text x=\"310\" y=\"182\" fill=\"#1e7d32\" font-size=\"12\">Cover: sand, foam</text></svg>",
+       "say": "A fire needs three things: fuel, oxygen and heat. Remove any one of them and the fire goes out."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Three methods of fire extinction",
+     "items": [
+      "**Cooling:** spray water to reduce the heat.",
+      "**Suppressing the fire:** throw sand, soil or foam to cut off the air. This works well on oil fires.",
+      "**Keeping away flammable substances:** move wooden things away so that no fuel is left.",
+      "A **stirrup pump** is best for a fire that has just started."
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Safety and first aid",
+     "items": [
+      "Turn off the gas regulator at night and when you go out.",
+      "Shout \"Fire! Fire!\" to alert others. Call the fire brigade at once.",
+      "Let the injured person sit or lie down comfortably and call a doctor."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Landslides",
+   "goal": "Water, cracks and slope",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 175\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><path d=\"M5 168 L5 40 L70 24 L190 100 L280 160 L425 160 L425 168 Z\" fill=\"#c8a27a\" stroke=\"#6e2c00\" stroke-width=\"2\"/><line x1=\"60\" y1=\"28\" x2=\"78\" y2=\"62\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><line x1=\"95\" y1=\"41\" x2=\"108\" y2=\"76\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><line x1=\"28\" y1=\"10\" x2=\"25.1\" y2=\"19.3\" stroke=\"#1e6bd6\" stroke-width=\"1.5\"/><polygon points=\"23,26 21.7,17.1 29.2,19.4\" fill=\"#1e6bd6\"/><line x1=\"60\" y1=\"6\" x2=\"57.1\" y2=\"15.3\" stroke=\"#1e6bd6\" stroke-width=\"1.5\"/><polygon points=\"55,22 53.7,13.1 61.2,15.4\" fill=\"#1e6bd6\"/><line x1=\"92\" y1=\"10\" x2=\"89.1\" y2=\"19.3\" stroke=\"#1e6bd6\" stroke-width=\"1.5\"/><polygon points=\"87,26 85.7,17.1 93.2,19.4\" fill=\"#1e6bd6\"/><line x1=\"124\" y1=\"14\" x2=\"121.1\" y2=\"23.3\" stroke=\"#1e6bd6\" stroke-width=\"1.5\"/><polygon points=\"119,30 117.7,21.1 125.2,23.4\" fill=\"#1e6bd6\"/><path d=\"M178 86 l26 -8 l16 20 l-22 14 z\" fill=\"#7f8c8d\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M236 122 l18 -5 l10 13 l-16 9 z\" fill=\"#7f8c8d\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"226\" y1=\"82\" x2=\"262.6\" y2=\"111.6\" stroke=\"#c0392b\" stroke-width=\"3\"/><polygon points=\"268,116 259.2,113.9 264.2,107.9\" fill=\"#c0392b\"/><rect x=\"330\" y=\"134\" width=\"34\" height=\"26\" fill=\"#f9e79f\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M325 134 L347 114 L369 134 Z\" fill=\"#c0392b\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"170\" y=\"26\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"13\">Water enters the cracks</text><text x=\"250\" y=\"62\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">Heavy rock slides</text><text x=\"347\" y=\"104\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Foot in danger</text></svg>",
+       "say": "Rain water enters the cracks of a rock. The rock becomes heavy and slides down the slope. So it is dangerous to wait at the foot of a hill."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Landslides",
+     "items": [
+      "**Causes:** earthquake, heavy rains, storms, floods, unlimited cutting of trees, digging for roads in mountains.",
+      "**Effects:** sudden floods, rivers change their path, waterfalls shift, artificial reservoirs form, traffic stops, plants are destroyed.",
+      "Roots of trees hold the soil. Soil erosion increases when trees are cut.",
+      "The village **Malin** (Pune district) was buried in such a mishap."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Disaster plan of the school",
+   "goal": "What to note down",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Disaster plan of the school",
+     "items": [
+      "Note the information of the school, committee, building, ground, daily routine, possible hazards and the map.",
+      "**Six sub-committees:** fire extinguisher, awareness, instructions, traffic management, safety, communication. Each has 2–3 members.",
+      "The map shows buildings, grounds, dangerous and safe places and the nearest road. It is put up **at the entrance**.",
+      "A **mock drill** is held every month. The number of students, time and shortfalls are noted.",
+      "The **National Centre for Seismology** studies earthquakes in India."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Burning substances → Class of fire",
+   "goal": "11 rows, from the book",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Burning substances → Class of fire",
+     "head": [
+      "Burning substances",
+      "Class of fire",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Wood",
+       "Class A (solid substances)",
+       "Put out by cooling (with water)"
+      ],
+      [
+       "Paper",
+       "Class A (solid substances)",
+       "Solid flammable substance"
+      ],
+      [
+       "Clothes",
+       "Class A (solid substances)",
+       "Solid flammable substance"
+      ],
+      [
+       "Petrol",
+       "Class B (liquid substances)",
+       "Lighter than water, so put out with foam"
+      ],
+      [
+       "Cooking oil",
+       "Class B (liquid substances)",
+       "Liquid, so foam is used"
+      ],
+      [
+       "Varnish and paints",
+       "Class B (liquid substances)",
+       "Flammable liquid"
+      ],
+      [
+       "LPG (household gas)",
+       "Class C (gases)",
+       "Combustible gas"
+      ],
+      [
+       "Acetylene",
+       "Class C (gases)",
+       "Combustible gas"
+      ],
+      [
+       "Sodium and potassium",
+       "Class D (combustible metals)",
+       "They react with water and flare up"
+      ],
+      [
+       "Magnesium",
+       "Class D (combustible metals)",
+       "Reacts with water at high temperature"
+      ],
+      [
+       "Electrical goods and fittings",
+       "Class E (electrical)",
+       "Put out with an extinguisher like CO₂"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "Remember the classes of fire as A-B-C-D-E: A = solid (wood, paper), B = liquid (petrol, oil), C = gas (LPG, acetylene), D = metal (Na, K, Mg), E = electrical."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Remember the classes of fire as A-B-C-D-E: A = solid (wood, paper), B = liquid (petrol,"
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Method of fire extinction → How it is done",
+   "goal": "4 rows, from the book",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Method of fire extinction → How it is done",
+     "head": [
+      "Method of fire extinction",
+      "How it is done",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Cooling",
+       "Spraying water on and around the fire to cool it",
+       "Water is available everywhere"
+      ],
+      [
+       "Suppressing the fire",
+       "Covering the fire with sand, soil or foam",
+       "Effective on oil and electrical fires"
+      ],
+      [
+       "Keeping away flammable substances",
+       "Moving the things that can burn away from the fire",
+       "Nothing is left for the fire to burn"
+      ],
+      [
+       "Stirrup pump",
+       "The best device to put out a fire that has just started",
+       "Sprays water from all sides"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "The three methods of fire extinction cut off the three \"foods\" of fire: reduce heat (cooling with water), cut off air (suppress with sand or foam), remove fuel (keep away flammable substances)."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "The three methods of fire extinction cut off the three \"foods\" of fire: reduce heat (cooling"
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Term / device → Meaning",
+   "goal": "6 rows, from the book",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Term / device → Meaning",
+     "head": [
+      "Term / device",
+      "Meaning",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Epicentre of an earthquake",
+       "The point on the earth's surface exactly above the focal point",
+       "The loss is greatest there"
+      ],
+      [
+       "Seismograph",
+       "An instrument that records earthquakes",
+       "Also called a seismometer"
+      ],
+      [
+       "Richter scale",
+       "A mathematical unit for measuring the intensity of an earthquake",
+       "The measure of intensity"
+      ],
+      [
+       "Landslide",
+       "Sliding down of rocks that became heavy as water entered their cracks",
+       "More common in heavy rains"
+      ],
+      [
+       "Earthquake resistant construction",
+       "A building that does not collapse even if the ground moves up to a certain limit",
+       "Standards IS 1893 and IS 13920"
+      ],
+      [
+       "Tsunami",
+       "Huge waves caused by an earthquake at the bottom of the ocean",
+       "Great loss in the coastal region"
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Epicentre of an earthquake: The point on the earth's surface exactly above the focal point."
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Correct and wrong statements",
+   "goal": "One changed word makes a statement wrong",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Statements",
+     "head": [
+      "Correct ✓",
+      "Wrong ✗ (the trap)"
+     ],
+     "rows": [
+      [
+       "About 12,400 to 14,000 earthquakes occur on the earth every year.",
+       "Only 12 to 14 earthquakes occur on the earth every year."
+      ],
+      [
+       "During an earthquake, use the staircase and not the lift in a multistoried building.",
+       "During an earthquake, use the lift to get out quickly."
+      ],
+      [
+       "After an earthquake, use a battery or torch and not a candle or lantern.",
+       "Light a candle immediately after an earthquake."
+      ],
+      [
+       "If you are in a moving vehicle, stop it at a safe place and stay inside.",
+       "If you are in a moving vehicle, jump out of it at once."
+      ],
+      [
+       "Stress of big dams and mining can be causes of an earthquake.",
+       "Dams have no relation with earthquakes."
+      ],
+      [
+       "A fire caused by oil should be put out with sand or foam.",
+       "A fire caused by oil should always be put out with water."
+      ],
+      [
+       "Unlimited cutting of trees and digging in mountains are causes of landslides.",
+       "Landslides occur because of tree plantation."
+      ],
+      [
+       "The disaster management map of the school should be put up at the entrance.",
+       "The disaster map of the school should be locked in the Head Master's cupboard."
+      ],
+      [
+       "Turn off the gas regulator when you leave the house.",
+       "Keep the gas regulator on when you leave the house."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "In every statement look closely at who, what and when."
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Correct order",
+   "goal": "What comes first, what comes next",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Order",
+     "items": [
+      "**What to do at home when you feel an earthquake:** Do not get scared or run; stay calm where you are → Sit down on the floor → Go under a table or bed and cover yourself → Wait there until the ground stops moving",
+      "**When there is a fire:** Shout \"Fire! Fire!\" to alert others → Call the fire brigade at once → Put out the fire with the right device for its class → Make the injured person sit comfortably and call a doctor"
+     ]
+    }
+   ],
+   "say": [
+    "What to do at home when you feel an earthquake: Do not get scared or run;"
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Assertion and reason",
+   "goal": "Is the reason right, and is it the real reason?",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Examples",
+     "head": [
+      "Assertion (A)",
+      "Reason (R)",
+      "Verdict"
+     ],
+     "rows": [
+      [
+       "A petrol fire should not be put out with water.",
+       "Petrol is lighter than water, so it floats on water and the fire spreads.",
+       "Both correct, R explains A. So foam is used"
+      ],
+      [
+       "A sodium fire flares up when water is poured on it.",
+       "Sodium reacts with water at normal temperature.",
+       "Both correct, R explains A. It is a Class D fire"
+      ],
+      [
+       "The loss is greatest near the epicentre of an earthquake.",
+       "Strong waves reach the epicentre first.",
+       "Both correct, R explains A. The shocks become weaker as the distance increases"
+      ],
+      [
+       "Landslides are more common in heavy rains.",
+       "Water enters the cracks of rocks, increases their weight and wears them away.",
+       "Both correct, R explains A. The heavy rock slides down the slope"
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "First see whether the assertion is right, then the reason, and last whether that reason explains it."
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Types of questions and how to solve them",
+   "goal": "Know the type, then use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Type",
+      "How to know it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Class of fire",
+       "The name of a substance is given",
+       "Solid A, liquid B, gas C, metal D, electrical E"
+      ],
+      [
+       "False statement",
+       "An action in a fire or earthquake",
+       "No water on D and B; no lift"
+      ],
+      [
+       "Odd word",
+       "Four disasters",
+       "See whether it is natural or manmade"
+      ],
+      [
+       "Find the term",
+       "A point, instrument or unit",
+       "Epicentre above, focal point below"
+      ],
+      [
+       "Give the reason",
+       "Under a table, at the foot of a hill",
+       "Think of things falling from above"
+      ]
+     ]
+    }
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "Follow every step",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "Find the odd word: earthquake, tsunami, drought, bomb blast.",
+       "The first three are natural disasters. A bomb blast is manmade → **bomb blast**."
+      ],
+      [
+       "Oil in a pan catches fire in the kitchen. Which class of fire is it? What will you do?",
+       "A liquid burns → **Class B**. Turn off the gas and put a lid on the pan. Do not pour water."
+      ],
+      [
+       "The wiring of a computer catches fire. Name the class and the device.",
+       "Electrical goods → **Class E**. Turn off the main switch and use a CO₂ extinguisher."
+      ],
+      [
+       "Which statement is false? 1. Class A is put out with water. 2. Class B with foam. 3. Class D with water.",
+       "Combustible metals react with water and flare up → **statement 3**."
+      ],
+      [
+       "A fire was covered with a blanket. Which method was used?",
+       "The supply of air is cut off → **suppressing the fire**."
+      ],
+      [
+       "There were 12,600 earthquakes in a year. What is the average per month?",
+       "12,600 ÷ 12 → **1050**."
+      ],
+      [
+       "Why should we not take shelter at the foot of a hill in the monsoon?",
+       "Water enters the cracks; rocks become heavy and slide → **danger of a landslide**."
+      ],
+      [
+       "What is the relation between a big dam and an earthquake?",
+       "The huge weight of the stored water presses on the ground → **this stress can cause an earthquake**."
+      ]
+     ]
+    }
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "Try it yourself",
+   "goal": "Cover the answer and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "14 questions, answer in brackets",
+     "items": [
+      "Point on the surface above the focal point? [Epicentre]",
+      "Instrument that records earthquakes? [Seismograph]",
+      "Unit of the intensity of an earthquake? [Richter scale]",
+      "What does an earthquake at the bottom of the ocean cause? [Tsunami]",
+      "Staircase or lift in an earthquake? [Staircase]",
+      "Which light should be used after an earthquake? [Battery or torch]",
+      "Class of a coal fire? [A]",
+      "Class of an LPG fire? [C]",
+      "Class of a magnesium fire? [D]",
+      "What puts out a petrol fire? [Foam]",
+      "Device to put out a fire that has just started? [Stirrup pump]",
+      "IS codes of earthquake resistant construction? [IS 1893, IS 13920]",
+      "Where is the disaster map put up? [At the entrance]",
+      "Three things a fire needs? [Fuel, oxygen, heat]"
+     ]
+    }
+   ],
+   "n": 20
+  },
+  {
+   "t": "step",
+   "title": "Revision: the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is ready",
+     "items": [
+      "Focal point inside the earth, epicentre on the surface. The loss is greatest near the epicentre.",
+      "A seismograph records. The Richter scale tells the intensity.",
+      "In an earthquake: sit, cover, wait. Avoid lifts and flames.",
+      "A solid, B liquid, C gas, D metal, E electrical.",
+      "Cool it, cover it, move things away.",
+      "Water + cracks + slope = landslide.",
+      "Map at the entrance, mock drill every month."
+     ]
+    }
+   ],
+   "n": 21
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Classes of fire",
+       "Remember the order: solid, liquid, gas, metal, electrical."
+      ],
+      [
+       "When to use water?",
+       "Water is surely safe only for Class A."
+      ],
+      [
+       "Focus and epicentre",
+       "Focal point = inside. Epicentre = above."
+      ],
+      [
+       "Instrument or unit",
+       "Graph = instrument. Scale = measure."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 22
+  },
+  {
+   "t": "trap",
+   "title": "Common mistakes",
+   "items": [
+    "A seismograph is an instrument. The Richter scale is not an instrument.",
+    "The focal point and the epicentre are not the same.",
+    "Do not jump out of a moving vehicle. Stop it and stay inside.",
+    "Water does not work on every fire.",
+    "No water on B (oil) and E (electrical) fires. Oil floats on water and electricity flows through water; use foam / CO₂ / sand.",
+    "Sand and foam do not work like water. They \"cover\" the fire and cut off the air.",
+    "In an earthquake it is safer to sit under a table or bed and cover your head than to run out of the house."
+   ]
+  }
+ ]
+}

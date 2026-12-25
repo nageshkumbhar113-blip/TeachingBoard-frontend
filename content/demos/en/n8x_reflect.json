@@ -1,0 +1,36 @@
+{
+ "kind": "n8x_reflect",
+ "items": [
+  {
+   "title": "Angle between the incident and reflected rays",
+   "goal": "Angle between the two rays = i + r = 2i",
+   "demo": {
+    "title": "Angle between the rays",
+    "q": "If the angle of incidence is 35°, what is the angle between the incident ray and the reflected ray?",
+    "opts": {
+     "A": "35°",
+     "B": "55°",
+     "C": "70°",
+     "D": "110°"
+    },
+    "steps": [
+     {
+      "h": "Step 1: the figure",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 150\" width=\"320\" height=\"150\"><line x1=\"40\" y1=\"120\" x2=\"280\" y2=\"120\" stroke=\"currentColor\" stroke-width=\"4\"/><line x1=\"160\" y1=\"120\" x2=\"160\" y2=\"20\" stroke=\"#868e96\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/><line x1=\"108.37812072840586\" y1=\"46.27631601399074\" x2=\"160\" y2=\"120\" stroke=\"#1c7ed6\" stroke-width=\"2.5\"/><line x1=\"160\" y1=\"120\" x2=\"211.62187927159414\" y2=\"46.27631601399074\" stroke=\"#e8590c\" stroke-width=\"2.5\"/><text x=\"154\" y=\"58\" font-size=\"13\" text-anchor=\"end\" fill=\"#1c7ed6\">i = 35°</text><text x=\"166\" y=\"58\" font-size=\"13\" fill=\"#e8590c\">r = 35°</text><text x=\"160\" y=\"16\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"12\">normal</text><text x=\"160\" y=\"142\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"12\">mirror</text></svg>",
+      "board": [
+       "i = 35°, r = 35°"
+      ]
+     },
+     {
+      "h": "Step 2: add",
+      "board": [
+       "35 + 35 = 70°"
+      ]
+     }
+    ],
+    "answer": "So the correct answer is C, 70°.",
+    "trap": "55° is the angle with the mirror (90 − 35)."
+   }
+  }
+ ]
+}

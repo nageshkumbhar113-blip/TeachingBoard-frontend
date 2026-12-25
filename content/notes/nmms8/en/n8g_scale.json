@@ -1,0 +1,886 @@
+{
+ "id": "n8g_scale",
+ "lesson": "नकाशाप्रमाण",
+ "full": 1,
+ "title": "Map Scale",
+ "sub": "Verbal, numerical and linear scale, changing one into another, large scale and small scale maps, sums on distance and area",
+ "read_min": 40,
+ "paper_q": "About 0.8 questions",
+ "src": "Balbharati Std 7-8 (own words); past NMMS papers 2020-2026",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 1,
+     "topic": "Map scale → How to know it",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_g_scale_who",
+      "n8f_g_scale_not"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Map → Type of scale",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_g_scale_who",
+      "n8f_g_scale_not"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Correct / wrong statement",
+     "form": "Statements",
+     "keys": [
+      "n8f_g_scale_ok",
+      "n8f_g_scale_bad",
+      "n8f_g_scale_two",
+      "n8f_g_scale_all"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Sums",
+     "form": "Solve the example",
+     "keys": [
+      "n8x_scale"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Mixed questions of this topic",
+     "form": "Extra practice",
+     "keys": [
+      "tc_bh_map_who",
+      "tc_bh_map_what",
+      "tc_bh_map_match",
+      "tc_bh_map_stmt",
+      "tc_bh_map_ok",
+      "tc_bh_map_bad",
+      "tc_bh_map_tf",
+      "tc_bh_map_two"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "How the paper asks it",
+   "goal": "2 past questions, 2022-23, 2025-26",
+   "min": 2,
+   "blocks": [],
+   "say": [
+    "Past NMMS papers have asked 2 questions on this lesson. All of them are given at the end with solutions."
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Map Scale",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "What is map scale?"
+      },
+      {
+       "h": "Three types"
+      },
+      {
+       "h": "From one scale to another"
+      },
+      {
+       "h": "Actual distance and distance on the map"
+      },
+      {
+       "h": "Importance of the linear scale"
+      },
+      {
+       "h": "Large scale and small scale"
+      },
+      {
+       "h": "Area and cost of travel"
+      }
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Definitions",
+     "items": [
+      "**Map scale:** the ratio of the distance between two points on a map to the distance between the same points on the ground.",
+      "**Verbal scale:** a scale shown by writing the units, e.g. 1 cm = 60 km.",
+      "**Numerical scale:** a ratio of numbers only, e.g. 1 : 60,00,000. It is also called the **representative fraction**.",
+      "**Linear scale:** a scale shown by drawing a bar. It is also called the graphical scale.",
+      "**Large scale map:** a map which shows a small area in a large space.",
+      "**Small scale map:** a map which shows a large area in a small space."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Why does a map need a scale?",
+   "goal": "Big land, small paper",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Why does a map need a scale?",
+     "items": [
+      "We cannot show the distance on the ground at its full size on paper. So we **reduce it a fixed number of times**.",
+      "**Example of a photograph:** Gopal is 130 cm tall and 10 cm in the photograph. The ratio is **1 : 13**. The height of everyone is reduced in the same proportion.",
+      "In a scale, the **left side is the map** and the **right side is the ground**."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Three types of scale",
+   "goal": "Words, numbers, line",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 190\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"6\" y=\"8\" width=\"418\" height=\"50\" fill=\"#fdebd0\" stroke=\"#c8a165\" stroke-width=\"1.5\"/><text x=\"16\" y=\"38\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Verbal scale</text><text x=\"170\" y=\"38\" font-weight=\"bold\" fill=\"#222\" font-size=\"15\">1 cm = 60 km</text><rect x=\"6\" y=\"68\" width=\"418\" height=\"50\" fill=\"#d6eaf8\" stroke=\"#5dade2\" stroke-width=\"1.5\"/><text x=\"16\" y=\"98\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Numerical scale</text><text x=\"170\" y=\"98\" font-weight=\"bold\" fill=\"#222\" font-size=\"15\">1 : 60,00,000</text><rect x=\"6\" y=\"128\" width=\"418\" height=\"54\" fill=\"#d5f5e3\" stroke=\"#52be80\" stroke-width=\"1.5\"/><text x=\"16\" y=\"160\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Linear scale</text><rect x=\"174\" y=\"156\" width=\"56\" height=\"8\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"174\" y=\"151\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">0</text><rect x=\"230\" y=\"156\" width=\"56\" height=\"8\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"230\" y=\"151\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">60</text><rect x=\"286\" y=\"156\" width=\"56\" height=\"8\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"286\" y=\"151\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">120</text><text x=\"342\" y=\"151\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">180</text><text x=\"364\" y=\"165\" fill=\"#222\" font-size=\"12\">km</text></svg>",
+       "say": "The verbal scale is one centimetre equals sixty kilometres. The numerical scale is one to sixty lakh. The linear scale is a bar of distance. All three tell the same scale."
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Comparison",
+     "head": [
+      "Type",
+      "How to know it",
+      "Special point"
+     ],
+     "rows": [
+      [
+       "Verbal scale",
+       "It has the words cm, km",
+       "Easy to read"
+      ],
+      [
+       "Numerical scale",
+       "Only numbers, no unit",
+       "**Global**; works in all countries"
+      ],
+      [
+       "Linear scale",
+       "It has a bar",
+       "Correct even if the map is reduced or enlarged"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "There is no type called **pictorial scale**. In the past paper it is the answer that does not fit in the group.",
+      "In a numerical scale, the unit taken for the left number must also be taken for the **right** number."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Verbal scale to numerical scale",
+   "goal": "Change km into cm",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Verbal scale to numerical scale",
+     "items": [
+      "**1 km = 1000 m = 1,00,000 cm**. **1 m = 100 cm**.",
+      "**Verbal → numerical:** km × 1,00,000. E.g. 1 cm = 53 km → 1 : 53,00,000.",
+      "**Numerical → verbal:** right number ÷ 1,00,000 = km. E.g. 1 : 1,00,000 → 1 cm = 1 km.",
+      "If the right number is smaller than 1,00,000, divide by 100 to get **metres**."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Table for practice",
+     "head": [
+      "Numerical scale",
+      "Verbal scale"
+     ],
+     "rows": [
+      [
+       "1 : 1,000",
+       "1 cm = 10 m"
+      ],
+      [
+       "1 : 5,000",
+       "1 cm = 50 m"
+      ],
+      [
+       "1 : 10,000",
+       "1 cm = 100 m"
+      ],
+      [
+       "1 : 50,000",
+       "1 cm = 500 m"
+      ],
+      [
+       "1 : 1,00,000",
+       "1 cm = 1 km"
+      ],
+      [
+       "1 : 10,00,000",
+       "1 cm = 10 km"
+      ],
+      [
+       "1 : 60,00,000",
+       "1 cm = 60 km"
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Puzzle of three villages",
+   "goal": "Find the village from the distance",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 170\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><polygon points=\"60,120 262,42 330,120\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2.5\"/><circle cx=\"60\" cy=\"120\" r=\"5\" fill=\"#fff\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"262\" cy=\"42\" r=\"5\" fill=\"#fff\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"330\" cy=\"120\" r=\"5\" fill=\"#fff\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"60\" y=\"144\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Pimpalgaon</text><text x=\"262\" y=\"30\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Nandgaon</text><text x=\"334\" y=\"144\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Borgaon</text><text x=\"140\" y=\"72\" text-anchor=\"middle\" fill=\"#222\" font-size=\"13\">5 cm</text><text x=\"312\" y=\"80\" fill=\"#222\" font-size=\"13\">2 cm</text><text x=\"195\" y=\"138\" text-anchor=\"middle\" fill=\"#222\" font-size=\"13\">6 cm</text><text x=\"424\" y=\"164\" text-anchor=\"end\" fill=\"#555\" font-size=\"12\">1 cm = 10 km</text></svg>",
+       "say": "Pimpalgaon to Nandgaon is five centimetres, Nandgaon to Borgaon is two centimetres and Pimpalgaon to Borgaon is six centimetres."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Puzzle of three villages",
+     "items": [
+      "The scale is 1 cm = 10 km. Sahil–Minal 50 km, Minal–Pragnya 20 km, Sahil–Pragnya 60 km.",
+      "On the map these distances become 5, 2 and 6 cm.",
+      "So Sahil is from **Pimpalgaon**, Minal from **Nandgaon** and Pragnya from **Borgaon**."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Importance of the linear scale",
+   "goal": "If the photocopy is enlarged",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 170\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"8\" y=\"26\" width=\"150\" height=\"100\" fill=\"#fffbe6\" stroke=\"#777\" stroke-width=\"1.5\"/><text x=\"83\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Original map</text><text x=\"20\" y=\"52\" fill=\"#222\" font-size=\"12\">1 cm = 10 km</text><rect x=\"30\" y=\"100\" width=\"38\" height=\"8\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"30\" y=\"95\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">0</text><rect x=\"68\" y=\"100\" width=\"38\" height=\"8\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"68\" y=\"95\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">10</text><text x=\"106\" y=\"95\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">20</text><text x=\"128\" y=\"109\" fill=\"#222\" font-size=\"12\">km</text><line x1=\"166\" y1=\"76\" x2=\"189.0\" y2=\"76.0\" stroke=\"#c0392b\" stroke-width=\"3\"/><polygon points=\"196,76 187.9,79.9 187.9,72.1\" fill=\"#c0392b\"/><text x=\"181\" y=\"64\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">×2</text><rect x=\"204\" y=\"6\" width=\"220\" height=\"144\" fill=\"#fffbe6\" stroke=\"#777\" stroke-width=\"1.5\"/><text x=\"216\" y=\"40\" fill=\"#222\" font-size=\"15\">1 cm = 10 km</text><text x=\"396\" y=\"40\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"18\">✗</text><rect x=\"226\" y=\"110\" width=\"70\" height=\"8\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"226\" y=\"105\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">0</text><rect x=\"296\" y=\"110\" width=\"70\" height=\"8\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"296\" y=\"105\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">10</text><text x=\"366\" y=\"105\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">20</text><text x=\"388\" y=\"119\" fill=\"#222\" font-size=\"12\">km</text><text x=\"410\" y=\"100\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e8449\" font-size=\"18\">✓</text><text x=\"314\" y=\"142\" text-anchor=\"middle\" fill=\"#1e8449\" font-size=\"12\">The bar is doubled too</text></svg>",
+       "say": "If the map is enlarged to double, the verbal scale stays the same and becomes wrong. The bar of the linear scale is doubled too, so it stays correct."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Importance of the linear scale",
+     "items": [
+      "When a map is reduced or enlarged, the written **words and numbers do not change**. So they become wrong.",
+      "The bar changes with the map. So the **linear scale stays correct**.",
+      "Atlases and wall maps give a linear scale.",
+      "If there is no ruler, use a compass or a stick. For a curved road use a **thread**."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Large scale and small scale",
+   "goal": "Smaller right number = larger scale",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 190\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"8\" y=\"26\" width=\"196\" height=\"130\" fill=\"#eafaf1\" stroke=\"#52be80\" stroke-width=\"1.5\"/><text x=\"106\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Large scale 1 : 5,000</text><rect x=\"28\" y=\"48\" width=\"62\" height=\"40\" fill=\"#f5b7b1\" stroke=\"#a04000\" stroke-width=\"1.5\"/><text x=\"59\" y=\"72\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">School</text><rect x=\"120\" y=\"60\" width=\"60\" height=\"60\" fill=\"#d5f5e3\" stroke=\"#1e8449\" stroke-width=\"1.5\"/><text x=\"150\" y=\"94\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Ground</text><line x1=\"8\" y1=\"140\" x2=\"204\" y2=\"140\" stroke=\"#777\" stroke-width=\"6\"/><line x1=\"104\" y1=\"26\" x2=\"104\" y2=\"140\" stroke=\"#777\" stroke-width=\"5\"/><circle cx=\"56\" cy=\"112\" r=\"10\" fill=\"#aed6f1\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"72\" y=\"117\" fill=\"#222\" font-size=\"11\">Well</text><text x=\"106\" y=\"175\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Small area, more details</text><rect x=\"226\" y=\"26\" width=\"196\" height=\"130\" fill=\"#eaf2f8\" stroke=\"#5dade2\" stroke-width=\"1.5\"/><text x=\"324\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Small scale 1 : 50,00,000</text><polygon points=\"250,50 330,40 400,70 390,120 320,142 262,120\" fill=\"#fdebd0\" stroke=\"#a04000\" stroke-width=\"1.5\"/><circle cx=\"290\" cy=\"70\" r=\"3\" fill=\"#c0392b\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"296\" y=\"74\" fill=\"#222\" font-size=\"11\">Mumbai</text><circle cx=\"350\" cy=\"90\" r=\"3\" fill=\"#c0392b\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"356\" y=\"94\" fill=\"#222\" font-size=\"11\">Nagpur</text><circle cx=\"310\" cy=\"118\" r=\"3\" fill=\"#c0392b\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"316\" y=\"122\" fill=\"#222\" font-size=\"11\">Pune</text><text x=\"324\" y=\"175\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Large area, fewer details</text></svg>",
+       "say": "A large scale map shows a small area with more details. A small scale map shows a large area with fewer details."
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Comparison",
+     "head": [
+      "Point",
+      "Large scale",
+      "Small scale"
+     ],
+     "rows": [
+      [
+       "Area of the ground",
+       "Small",
+       "Large"
+      ],
+      [
+       "Details",
+       "More",
+       "Fewer"
+      ],
+      [
+       "Examples",
+       "School, village, farm, building",
+       "State, country, continent, world"
+      ],
+      [
+       "Numerical scale",
+       "1 : 10,000 and smaller right numbers",
+       "Big right numbers like 1 : 50,000"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "**1/10,000 is greater than 1/50,000.** So 1 : 10,000 is a large scale.",
+      "Most maps in an atlas are **small scale** maps.",
+      "List in the textbook: 1 : 1,000, 1 : 2,500, 1 : 5,000 are large; 1 : 50,000, 1 : 2,50,000, 1 : 10,00,000 are small."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Sums on area and cost",
+   "goal": "Square the scale",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Sums on area and cost",
+     "items": [
+      "For distance, multiply by the scale once. **For area, multiply by the square of the scale**.",
+      "If 1 cm = 2 km, then **1 sq cm = 4 sq km**.",
+      "If the sum says going and coming back, **double** the distance first. Then multiply by the rate."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Extra: the language of maps",
+   "goal": "For mixed questions in practice",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Colours on a topographical map",
+     "head": [
+      "Colour",
+      "What it shows"
+     ],
+     "rows": [
+      [
+       "Blue",
+       "Rivers, lakes"
+      ],
+      [
+       "Green",
+       "Forests"
+      ],
+      [
+       "Yellow",
+       "Land under cultivation"
+      ],
+      [
+       "Brown",
+       "Contour lines"
+      ],
+      [
+       "Red",
+       "Roads, settlements"
+      ],
+      [
+       "Black",
+       "Railways, boundaries"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "**Dot method:** one dot = a fixed number. **Choropleth:** shades of colour. **Isopleth:** lines joining equal values."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Formulae",
+   "goal": "all formulae in one table",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulae",
+     "head": [
+      "What",
+      "Formula",
+      "Signs / unit"
+     ],
+     "rows": [
+      [
+       "Actual distance",
+       "Distance on the map × scale",
+       "km for 1 cm"
+      ],
+      [
+       "Distance on the map",
+       "Actual distance ÷ scale",
+       "cm"
+      ],
+      [
+       "Scale",
+       "Actual distance ÷ distance on the map",
+       "1 cm = ? km"
+      ],
+      [
+       "Verbal to numerical",
+       "km × 1,00,000",
+       "cm"
+      ],
+      [
+       "Actual area",
+       "Area on the map × scale × scale",
+       "sq km"
+      ]
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Map scale → How to know it",
+   "goal": "3 rows, from the book",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Map scale → How to know it",
+     "head": [
+      "Map scale",
+      "How to know it",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Verbal scale",
+       "Distances written with words of measurement, e.g. 1 cm = 60 km",
+       "Unit in words"
+      ],
+      [
+       "Numerical scale",
+       "A ratio of numbers only, e.g. 1 : 60,00,000; no unit is written",
+       "A global scale; representative fraction"
+      ],
+      [
+       "Linear scale",
+       "Shown by a drawn scale bar; it stays correct even if the map is reduced or enlarged",
+       "It changes with the map"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "Three types of scale: verbal scale (1 cm = 60 km), numerical scale (1 : 60,00,000; no unit, works in all countries), linear scale (a bar; correct even if the map is reduced or enlarged)."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Three types of scale: verbal scale (1 cm = 60 km), numerical scale (1 : 60,00,000;"
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Map → Type of scale",
+   "goal": "6 rows, from the book",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Map → Type of scale",
+     "head": [
+      "Map",
+      "Type of scale",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Map of a village",
+       "Large scale map",
+       "More details"
+      ],
+      [
+       "Plan of a school",
+       "Large scale map",
+       "More details"
+      ],
+      [
+       "Plan of a farm",
+       "Large scale map",
+       "More details"
+      ],
+      [
+       "Map of the world",
+       "Small scale map",
+       "Fewer details"
+      ],
+      [
+       "Map of a continent",
+       "Small scale map",
+       "Fewer details"
+      ],
+      [
+       "Map of a country in an atlas",
+       "Small scale map",
+       "Fewer details"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "Large or small? A small area of the ground shown big = large scale (village, school, farm); a large area shown small = small scale (country, continent, world, atlas)."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Large or small? A small area of the ground shown big = large scale (village, school,"
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Correct and wrong statements",
+   "goal": "One changed word makes a statement wrong",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Statements",
+     "head": [
+      "Correct ✓",
+      "Wrong ✗ (the trap)"
+     ],
+     "rows": [
+      [
+       "Map scale is the ratio of the distance on the map to the actual distance on the ground.",
+       "Map scale is the ratio of the size of the map to the size of the paper."
+      ],
+      [
+       "While writing a scale, the left side shows the distance on the map.",
+       "While writing a scale, the left side shows the distance on the ground."
+      ],
+      [
+       "The numerical scale is also called the representative fraction.",
+       "The linear scale is called the representative fraction."
+      ],
+      [
+       "A large scale map has more details.",
+       "A large scale map has fewer details."
+      ],
+      [
+       "1 : 10,000 is a large scale and 1 : 50,000 is a small scale.",
+       "1 : 50,000 is a larger scale than 1 : 10,000."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "In every statement look closely at who, what and when."
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Assertion and reason",
+   "goal": "Is the reason right, and is it the real reason?",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Examples",
+     "head": [
+      "Assertion (A)",
+      "Reason (R)",
+      "Verdict"
+     ],
+     "rows": [
+      [
+       "It is always proper to give a numerical scale on a map.",
+       "Different units of measurement are used in different countries of the world.",
+       "Both correct, R explains A. A numerical scale has no unit"
+      ],
+      [
+       "A small scale map has fewer details.",
+       "A large area has to be shown in a small space.",
+       "Both correct, R explains A. World, continent"
+      ],
+      [
+       "The linear scale stays correct when a map is reduced or enlarged.",
+       "The numerical scale is a global scale.",
+       "Both correct, R does not explain A. Because the scale bar is also reduced or enlarged with the map"
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "First see whether the assertion is right, then the reason, and last whether that reason explains it."
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Types of questions and how to solve them",
+   "goal": "Know the type, then use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Type",
+      "How to know it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Find the distance",
+       "Scale and cm on the map",
+       "Multiply"
+      ],
+      [
+       "Find the scale",
+       "Both distances",
+       "Actual ÷ map"
+      ],
+      [
+       "Convert",
+       "Verbal to numerical",
+       "Add five zeros"
+      ],
+      [
+       "Odd one out",
+       "Types of scale",
+       "Pictorial scale"
+      ],
+      [
+       "Which scale is larger?",
+       "Four numerical scales",
+       "The smallest right number"
+      ],
+      [
+       "Type of map",
+       "Building, India, mall",
+       "Small place = large scale; country = small scale"
+      ]
+     ]
+    }
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "Follow every step",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "1 cm = 53 km. What is the numerical scale?",
+       "53 × 1,00,000 = 53,00,000 → **1 : 53,00,000**."
+      ],
+      [
+       "What is the verbal scale of 1 : 1,00,000?",
+       "1,00,000 cm = 1 km → **1 cm = 1 km**."
+      ],
+      [
+       "The distance between A and B is 500 m; it is 2 cm on the map. Scale?",
+       "1 cm = 250 m = 25,000 cm → **1 : 25,000**."
+      ],
+      [
+       "The statue is 0.5 km from the entrance gate. If it is 5 cm on the map, what is the scale?",
+       "500 m ÷ 5 = 100 m → **1 cm = 100 m, that is 1 : 10,000**."
+      ],
+      [
+       "Scale 1 : 60,00,000. The distance on the map is 4.5 cm. Actual distance?",
+       "1 cm = 60 km. 4.5 × 60 → **270 km**."
+      ],
+      [
+       "Actual distance 500 km, scale 1 cm = 50 km. How much on the map?",
+       "500 ÷ 50 → **10 cm**."
+      ],
+      [
+       "1 cm = 100 m and 1 cm = 100 km. Which is the large scale?",
+       "1 : 10,000 and 1 : 1,00,00,000. Smaller right number → **1 cm = 100 m**."
+      ],
+      [
+       "Scale 1 cm = 2 km. A lake is 3 cm × 4 cm. Actual area?",
+       "6 km × 8 km → **48 sq km**. (12 × 4 = 48)"
+      ],
+      [
+       "A route is 15 cm on the map, scale 1 cm = 20 km, fare 12 rupees per km. Cost?",
+       "15 × 20 = 300 km. 300 × 12 → **3,600 rupees**."
+      ],
+      [
+       "A map of 1 cm = 10 km is enlarged to double. Now 1 cm = how many km?",
+       "Now 2 cm = 10 km → **1 cm = 5 km**."
+      ],
+      [
+       "How many km is 8 cm on a map of 1 : 2,50,000?",
+       "1 cm = 2.5 km. 8 × 2.5 → **20 km**."
+      ]
+     ]
+    }
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "Try it yourself",
+   "goal": "Cover the answer and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "14 questions, answer in brackets",
+     "items": [
+      "How many types of scale? [Three]",
+      "Which scale has no unit? [Numerical scale]",
+      "What is the representative fraction? [Numerical scale]",
+      "Which stays correct when a map is enlarged? [Linear scale]",
+      "1 km = how many cm? [1,00,000]",
+      "1 cm = 5 km. Numerical scale? [1 : 5,00,000]",
+      "1 : 20,00,000. 1 cm = ? [20 km]",
+      "1 : 25,000. 4 cm = ? [1 km]",
+      "What type is the map of a village? [Large scale]",
+      "What type is the map of the world? [Small scale]",
+      "Larger scale: 1 : 5,000 or 1 : 50,000? [1 : 5,000]",
+      "What does the left side show? [Distance on the map]",
+      "With what will you measure a curved distance? [Thread]",
+      "1 cm = 3 km. 1 sq cm = ? [9 sq km]"
+     ]
+    }
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "Revision: the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is ready",
+     "items": [
+      "Scale = distance on the map : distance on the ground.",
+      "Verbal (unit), numerical (no unit), linear (bar).",
+      "1 km = 1,00,000 cm.",
+      "If a map is reduced or enlarged, only the linear scale is correct.",
+      "Smaller right number = large scale = more details.",
+      "Square the scale for area."
+     ]
+    }
+   ],
+   "n": 20
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Five zeros",
+       "km to cm: add five zeros. cm to km: remove five zeros."
+      ],
+      [
+       "Two zeros",
+       "cm to metres: remove two zeros."
+      ],
+      [
+       "Map doubled",
+       "If the map is doubled, the km for 1 cm become half."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 21
+  },
+  {
+   "t": "trap",
+   "title": "Common mistakes",
+   "items": [
+    "A bigger right number does not mean a larger scale. 1 : 50,000 is a smaller scale than 1 : 10,000.",
+    "In a numerical scale, do not take cm on the left and km on the right. Take cm on both sides.",
+    "In area, if you multiply by the scale only once, the answer is wrong.",
+    "If a map is reduced or enlarged by photocopy, the verbal and numerical scales become wrong; the linear scale changes with the map, so it stays correct.",
+    "1 : 10,000 is a large scale and 1 : 50,000 is a small scale; a bigger number on the right means a smaller scale."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,835 @@
+{
+ "id": "n8i_group",
+ "lesson": "गटाशी जुळणारे पद",
+ "full": 1,
+ "title": "The term that fits the group",
+ "sub": "Find the common rule of the given terms and choose the option that follows it",
+ "read_min": 45,
+ "paper_q": "About 4 questions",
+ "src": "Balbharati Std 7-8 (own words); past NMMS papers 2020-2026",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "New series from letter groups (positions, prime positions)",
+     "form": "Solve the example",
+     "keys": [
+      "r7groupLetters"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Term that fits the group",
+     "form": "Solve the example",
+     "keys": [
+      "groupMatch"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Shapes inside shapes: the figure that fits the group",
+     "form": "Solve the example",
+     "keys": [
+      "nestMatch"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "How the paper asks it",
+   "goal": "33 past questions, 2020-21, 2021-22, 2022-23, 2023-24, 2024-25, 2025-26",
+   "min": 2,
+   "blocks": [],
+   "say": [
+    "Past NMMS papers have asked 33 questions on this lesson. All of them are given at the end with solutions."
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "The term that fits the group",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Odd term and fitting term: the difference"
+      },
+      {
+       "h": "Groups of words"
+      },
+      {
+       "h": "Groups of numbers: the rules"
+      },
+      {
+       "h": "Groups of letters: sum, jumps, opposites"
+      },
+      {
+       "h": "Pairs and triplets of numbers"
+      },
+      {
+       "h": "A new series from letter groups"
+      },
+      {
+       "h": "Shapes one inside another"
+      }
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Definitions",
+     "items": [
+      "**Term that fits the group:** the only option that follows the common rule of all the given terms.",
+      "**Common relation:** the rule that is true for every term of the group.",
+      "**Triangular number:** 1, 3, 6, 10, 15 and so on. Formula n(n + 1) ÷ 2.",
+      "**Rectangular number:** the product of two consecutive numbers: 6, 12, 20, 30. Formula n(n + 1).",
+      "**Sixth power:** a number that is both a perfect square and a perfect cube. 64 = 2⁶ = 8² = 4³."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Method: three match, find the fourth",
+   "goal": "First the rule, then the options",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Method: three match, find the fourth",
+     "items": [
+      "In an odd-term question you take one **out**. Here you take one **in**.",
+      "Step 1: look only at the given terms. Cover the options.",
+      "Step 2: test the rule on all the given terms.",
+      "Step 3: use the same rule on each option. Only one option must fit.",
+      "Step 4: if two options fit, make the rule more **exact**."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Groups of words",
+     "head": [
+      "Given terms",
+      "Rule",
+      "Term that fits"
+     ],
+     "rows": [
+      [
+       "tabla, sitar, flute",
+       "musical instruments",
+       "harmonium"
+      ],
+      [
+       "Godavari, Krishna, Tapi",
+       "rivers of Maharashtra",
+       "Bhima"
+      ],
+      [
+       "notebook, textbook, pen",
+       "things for school",
+       "ruler"
+      ],
+      [
+       "wheat, jowar, bajra",
+       "cereals",
+       "rice"
+      ],
+      [
+       "heart, liver, kidney",
+       "organs inside the body",
+       "lung"
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Groups of numbers",
+   "goal": "Rules seen in past papers",
+   "min": 7,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Table of rules",
+     "head": [
+      "Given numbers",
+      "Common rule",
+      "Answer"
+     ],
+     "rows": [
+      [
+       "51, 119, 85",
+       "multiples of 17",
+       "221"
+      ],
+      [
+       "127, 181, 113",
+       "prime numbers",
+       "197"
+      ],
+      [
+       "73, 13, 71",
+       "prime even when reversed",
+       "97"
+      ],
+      [
+       "12, 56, 6",
+       "n(n + 1)",
+       "90"
+      ],
+      [
+       "78, 45, 91",
+       "triangular numbers",
+       "120"
+      ],
+      [
+       "120, 210, 24",
+       "n³ − n",
+       "60"
+      ],
+      [
+       "120, 80, 24",
+       "square of an odd number − 1",
+       "48"
+      ],
+      [
+       "1, 64, 729",
+       "sixth power",
+       "4096"
+      ],
+      [
+       "728, 215, 511",
+       "n³ − 1",
+       "342"
+      ],
+      [
+       "71, 155, 239, 271",
+       "n² + n − 1",
+       "109"
+      ],
+      [
+       "1607, 5243, 2417",
+       "sum of digits 14",
+       "3524"
+      ],
+      [
+       "98, 122, 74, 62",
+       "remainder 2 on dividing by 12",
+       "86"
+      ],
+      [
+       "84, 3, 399",
+       "multiples of 3",
+       "141"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "Order: **divisor → prime → near a square or cube → n(n + 1) → sum of digits**.",
+      "156 = 12 × 13, 182 = 13 × 14, 72 = 8 × 9, 90 = 9 × 10. So 110 = 10 × 11 fits.",
+      "99 = 10² − 1 comes from the square of an even number. So it does not fit the group 120, 80, 24.",
+      "Even a big number can have an easy rule. In 4-digit numbers first see the sum of digits."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Pairs and triplets of numbers",
+   "goal": "Times or order in the pair",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Pairs and triplets of numbers",
+     "items": [
+      "In 10 - 35, 12 - 42, 8 - 28 the second number is 3.5 times the first. So 24 - 84 fits.",
+      "23, 29, 37 are prime numbers. So a triplet of primes like 41, 47, 53 fits.",
+      "In a pair first **divide**. If the quotients are not the same, subtract.",
+      "In a triplet first look at each number, then at the differences between them."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Groups of letters: sum of numbers",
+   "goal": "Groups of two letters",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Rules on the sum",
+     "head": [
+      "Given terms",
+      "Rule",
+      "Answer"
+     ],
+     "rows": [
+      [
+       "IJ, CP, RA",
+       "sum 19",
+       "MF"
+      ],
+      [
+       "DM, PA, EL",
+       "sum 17",
+       "KF"
+      ],
+      [
+       "CJ, KF, GL",
+       "the sum is prime: 13, 17, 19",
+       "RK = 29"
+      ],
+      [
+       "DW27, BR20, HO23",
+       "number = sum of the letters",
+       "FS25"
+      ],
+      [
+       "BDH, FLX, EJT",
+       "double each time: 2, 4, 8",
+       "DHP"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "In a group of two letters first see the sum, then the difference, then the product."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Groups of letters: jumps and opposite letters",
+   "goal": "Groups of three and four letters",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 432 132\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"8\" y=\"24\" width=\"32\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"24\" y=\"45\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">A</text><text x=\"24\" y=\"17\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">1</text><rect x=\"8\" y=\"62\" width=\"32\" height=\"30\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"24\" y=\"83\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">Z</text><text x=\"24\" y=\"108\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">26</text><rect x=\"40\" y=\"24\" width=\"32\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"56\" y=\"45\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">B</text><text x=\"56\" y=\"17\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">2</text><rect x=\"40\" y=\"62\" width=\"32\" height=\"30\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"56\" y=\"83\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">Y</text><text x=\"56\" y=\"108\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">25</text><rect x=\"72\" y=\"24\" width=\"32\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"88\" y=\"45\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">C</text><text x=\"88\" y=\"17\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">3</text><rect x=\"72\" y=\"62\" width=\"32\" height=\"30\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"88\" y=\"83\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">X</text><text x=\"88\" y=\"108\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">24</text><rect x=\"104\" y=\"24\" width=\"32\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"120\" y=\"45\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">D</text><text x=\"120\" y=\"17\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">4</text><rect x=\"104\" y=\"62\" width=\"32\" height=\"30\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"120\" y=\"83\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">W</text><text x=\"120\" y=\"108\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">23</text><rect x=\"136\" y=\"24\" width=\"32\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"152\" y=\"45\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">E</text><text x=\"152\" y=\"17\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">5</text><rect x=\"136\" y=\"62\" width=\"32\" height=\"30\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"152\" y=\"83\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">V</text><text x=\"152\" y=\"108\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">22</text><rect x=\"168\" y=\"24\" width=\"32\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"184\" y=\"45\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">F</text><text x=\"184\" y=\"17\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">6</text><rect x=\"168\" y=\"62\" width=\"32\" height=\"30\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"184\" y=\"83\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">U</text><text x=\"184\" y=\"108\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">21</text><rect x=\"200\" y=\"24\" width=\"32\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"216\" y=\"45\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">G</text><text x=\"216\" y=\"17\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">7</text><rect x=\"200\" y=\"62\" width=\"32\" height=\"30\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"216\" y=\"83\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">T</text><text x=\"216\" y=\"108\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">20</text><rect x=\"232\" y=\"24\" width=\"32\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"248\" y=\"45\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">H</text><text x=\"248\" y=\"17\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">8</text><rect x=\"232\" y=\"62\" width=\"32\" height=\"30\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"248\" y=\"83\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">S</text><text x=\"248\" y=\"108\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">19</text><rect x=\"264\" y=\"24\" width=\"32\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"280\" y=\"45\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">I</text><text x=\"280\" y=\"17\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">9</text><rect x=\"264\" y=\"62\" width=\"32\" height=\"30\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"280\" y=\"83\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">R</text><text x=\"280\" y=\"108\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">18</text><rect x=\"296\" y=\"24\" width=\"32\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"312\" y=\"45\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">J</text><text x=\"312\" y=\"17\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">10</text><rect x=\"296\" y=\"62\" width=\"32\" height=\"30\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"312\" y=\"83\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">Q</text><text x=\"312\" y=\"108\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">17</text><rect x=\"328\" y=\"24\" width=\"32\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"344\" y=\"45\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">K</text><text x=\"344\" y=\"17\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">11</text><rect x=\"328\" y=\"62\" width=\"32\" height=\"30\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"344\" y=\"83\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">P</text><text x=\"344\" y=\"108\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">16</text><rect x=\"360\" y=\"24\" width=\"32\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"376\" y=\"45\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">L</text><text x=\"376\" y=\"17\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">12</text><rect x=\"360\" y=\"62\" width=\"32\" height=\"30\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"376\" y=\"83\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">O</text><text x=\"376\" y=\"108\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">15</text><rect x=\"392\" y=\"24\" width=\"32\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"408\" y=\"45\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">M</text><text x=\"408\" y=\"17\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">13</text><rect x=\"392\" y=\"62\" width=\"32\" height=\"30\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"408\" y=\"83\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">N</text><text x=\"408\" y=\"108\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">14</text><text x=\"216\" y=\"127\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"13\">Up and down = opposite letters, total 27</text></svg>",
+       "say": "Pairs of opposite letters. Their total is twenty-seven."
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Jumps and opposite letters",
+     "head": [
+      "Given terms",
+      "Rule",
+      "Answer"
+     ],
+     "rows": [
+      [
+       "ORU, TWZ, HKN",
+       "+3, +3",
+       "NQT"
+      ],
+      [
+       "MPJ, PSM, DGA",
+       "+3, −6",
+       "WZT"
+      ],
+      [
+       "PTL, LPH, FJB",
+       "+4, −8",
+       "TXP"
+      ],
+      [
+       "KOM, AYC, HRJ",
+       "first + second = 26, third = first + 2",
+       "FTH"
+      ],
+      [
+       "LWD, DOL, MXC",
+       "second = first + 11, first + third = 16",
+       "GRI"
+      ],
+      [
+       "BYX, GTS, DWV",
+       "opposite, then −1",
+       "JQP"
+      ],
+      [
+       "SVE, NQJ, ADW",
+       "+3, then its opposite",
+       "RUF"
+      ],
+      [
+       "BCYX, FGUT, JKQP",
+       "two consecutive letters, then their opposites",
+       "IJRQ"
+      ],
+      [
+       "AZCX, BYDW, GTIR",
+       "an opposite pair, then the pair after +2",
+       "EVGT"
+      ],
+      [
+       "HSTG, VEFU, DWXC",
+       "an opposite pair, then the pair next to it",
+       "LOPK"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "In BDG, EJP, HPY the jumps depend on the number of the first letter: B = 2 → +2, +3. So CFJ fits: +3, +4.",
+      "With four letters first make **two pairs** and test the sum 27.",
+      "Strike out two options by the first jump and the rest by the second jump."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "A new series from letter groups",
+   "goal": "Always write the new series",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 432 136\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"6\" y=\"10\" width=\"15\" height=\"26\" fill=\"#fff3bf\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"13.5\" y=\"28\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">A</text><rect x=\"22.8\" y=\"10\" width=\"15\" height=\"26\" fill=\"#fff\" stroke=\"#aaa\" stroke-width=\"2\"/><text x=\"30.3\" y=\"28\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">B</text><rect x=\"39.6\" y=\"10\" width=\"15\" height=\"26\" fill=\"#fff\" stroke=\"#aaa\" stroke-width=\"2\"/><text x=\"47.1\" y=\"28\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">C</text><rect x=\"56.400000000000006\" y=\"10\" width=\"15\" height=\"26\" fill=\"#fff\" stroke=\"#aaa\" stroke-width=\"2\"/><text x=\"63.900000000000006\" y=\"28\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">D</text><rect x=\"73.2\" y=\"10\" width=\"15\" height=\"26\" fill=\"#fff3bf\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"80.7\" y=\"28\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">E</text><rect x=\"90\" y=\"10\" width=\"15\" height=\"26\" fill=\"#fff3bf\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"97.5\" y=\"28\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">F</text><rect x=\"106.80000000000001\" y=\"10\" width=\"15\" height=\"26\" fill=\"#fff\" stroke=\"#aaa\" stroke-width=\"2\"/><text x=\"114.30000000000001\" y=\"28\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">G</text><rect x=\"123.60000000000001\" y=\"10\" width=\"15\" height=\"26\" fill=\"#fff\" stroke=\"#aaa\" stroke-width=\"2\"/><text x=\"131.10000000000002\" y=\"28\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">H</text><rect x=\"140.4\" y=\"10\" width=\"15\" height=\"26\" fill=\"#fff\" stroke=\"#aaa\" stroke-width=\"2\"/><text x=\"147.9\" y=\"28\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">I</text><rect x=\"157.20000000000002\" y=\"10\" width=\"15\" height=\"26\" fill=\"#fff3bf\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"164.70000000000002\" y=\"28\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">J</text><rect x=\"174\" y=\"10\" width=\"15\" height=\"26\" fill=\"#fff3bf\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"181.5\" y=\"28\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">K</text><rect x=\"190.8\" y=\"10\" width=\"15\" height=\"26\" fill=\"#fff\" stroke=\"#aaa\" stroke-width=\"2\"/><text x=\"198.3\" y=\"28\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">L</text><rect x=\"207.60000000000002\" y=\"10\" width=\"15\" height=\"26\" fill=\"#fff\" stroke=\"#aaa\" stroke-width=\"2\"/><text x=\"215.10000000000002\" y=\"28\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">M</text><rect x=\"224.4\" y=\"10\" width=\"15\" height=\"26\" fill=\"#fff\" stroke=\"#aaa\" stroke-width=\"2\"/><text x=\"231.9\" y=\"28\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">N</text><rect x=\"241.20000000000002\" y=\"10\" width=\"15\" height=\"26\" fill=\"#fff3bf\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"248.70000000000002\" y=\"28\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">O</text><rect x=\"258\" y=\"10\" width=\"15\" height=\"26\" fill=\"#fff3bf\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"265.5\" y=\"28\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">P</text><rect x=\"274.8\" y=\"10\" width=\"15\" height=\"26\" fill=\"#fff\" stroke=\"#aaa\" stroke-width=\"2\"/><text x=\"282.3\" y=\"28\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">Q</text><rect x=\"291.6\" y=\"10\" width=\"15\" height=\"26\" fill=\"#fff\" stroke=\"#aaa\" stroke-width=\"2\"/><text x=\"299.1\" y=\"28\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">R</text><rect x=\"308.40000000000003\" y=\"10\" width=\"15\" height=\"26\" fill=\"#fff\" stroke=\"#aaa\" stroke-width=\"2\"/><text x=\"315.90000000000003\" y=\"28\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">S</text><rect x=\"325.2\" y=\"10\" width=\"15\" height=\"26\" fill=\"#fff3bf\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"332.7\" y=\"28\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">T</text><rect x=\"342\" y=\"10\" width=\"15\" height=\"26\" fill=\"#fff3bf\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"349.5\" y=\"28\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">U</text><rect x=\"358.8\" y=\"10\" width=\"15\" height=\"26\" fill=\"#fff\" stroke=\"#aaa\" stroke-width=\"2\"/><text x=\"366.3\" y=\"28\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">V</text><rect x=\"375.6\" y=\"10\" width=\"15\" height=\"26\" fill=\"#fff\" stroke=\"#aaa\" stroke-width=\"2\"/><text x=\"383.1\" y=\"28\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">W</text><rect x=\"392.40000000000003\" y=\"10\" width=\"15\" height=\"26\" fill=\"#fff\" stroke=\"#aaa\" stroke-width=\"2\"/><text x=\"399.90000000000003\" y=\"28\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">X</text><rect x=\"409.20000000000005\" y=\"10\" width=\"15\" height=\"26\" fill=\"#fff3bf\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"416.70000000000005\" y=\"28\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">Y</text><rect x=\"26\" y=\"62\" width=\"33\" height=\"32\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"42.5\" y=\"84\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">A</text><text x=\"42.5\" y=\"110\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#666\" font-size=\"13\">1</text><rect x=\"65\" y=\"62\" width=\"33\" height=\"32\" fill=\"#d5f5e3\" stroke=\"#1e7d32\" stroke-width=\"2\"/><text x=\"81.5\" y=\"84\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">E</text><text x=\"81.5\" y=\"110\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"13\">2</text><rect x=\"104\" y=\"62\" width=\"33\" height=\"32\" fill=\"#d5f5e3\" stroke=\"#1e7d32\" stroke-width=\"2\"/><text x=\"120.5\" y=\"84\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">F</text><text x=\"120.5\" y=\"110\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"13\">3</text><rect x=\"143\" y=\"62\" width=\"33\" height=\"32\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"159.5\" y=\"84\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">J</text><text x=\"159.5\" y=\"110\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#666\" font-size=\"13\">4</text><rect x=\"182\" y=\"62\" width=\"33\" height=\"32\" fill=\"#d5f5e3\" stroke=\"#1e7d32\" stroke-width=\"2\"/><text x=\"198.5\" y=\"84\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">K</text><text x=\"198.5\" y=\"110\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"13\">5</text><rect x=\"221\" y=\"62\" width=\"33\" height=\"32\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"237.5\" y=\"84\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">O</text><text x=\"237.5\" y=\"110\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#666\" font-size=\"13\">6</text><rect x=\"260\" y=\"62\" width=\"33\" height=\"32\" fill=\"#d5f5e3\" stroke=\"#1e7d32\" stroke-width=\"2\"/><text x=\"276.5\" y=\"84\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">P</text><text x=\"276.5\" y=\"110\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"13\">7</text><rect x=\"299\" y=\"62\" width=\"33\" height=\"32\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"315.5\" y=\"84\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">T</text><text x=\"315.5\" y=\"110\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#666\" font-size=\"13\">8</text><rect x=\"338\" y=\"62\" width=\"33\" height=\"32\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"354.5\" y=\"84\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">U</text><text x=\"354.5\" y=\"110\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#666\" font-size=\"13\">9</text><rect x=\"377\" y=\"62\" width=\"33\" height=\"32\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"393.5\" y=\"84\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">Y</text><text x=\"393.5\" y=\"110\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#666\" font-size=\"13\">10</text><text x=\"216\" y=\"54\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">1st and 5th letter of each group</text><text x=\"216\" y=\"131\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"13\">Green = prime places: 2, 3, 5, 7</text></svg>",
+       "say": "The first and fifth letters of each group are taken. The new series is A, E, F, J, K, O, P, T, U, Y."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "A new series from letter groups",
+     "items": [
+      "The alphabet is given in groups of five. Z is mostly left out.",
+      "Take the letters asked and write the **new series**. Put the numbers 1, 2, 3 below it.",
+      "7th from the right = (10 + 1 − 7) = 4th from the left. In the series above it is J.",
+      "Prime places are 2, 3, 5, 7. In the series above they are E, F, K, P."
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "1 and 9 are not prime. Letters at these places are given in the options on purpose.",
+      "Two letters from each of five groups make a new series of 10 letters."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Shapes one inside another",
+   "goal": "A group of figures",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 432 140\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><polygon points=\"106.0,56.0 83.0,95.8 37.0,95.8 14.0,56.0 37.0,16.2 83.0,16.2\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"60\" cy=\"56\" r=\"30\" fill=\"#ffffff\" stroke=\"#222\" stroke-width=\"2\"/><polygon points=\"78.0,56.0 69.0,71.6 51.0,71.6 42.0,56.0 51.0,40.4 69.0,40.4\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"140\" y=\"16\" width=\"80\" height=\"80\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><polygon points=\"180,26 211.32,80 148.68,80\" fill=\"#ffffff\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"170\" y=\"54\" width=\"20\" height=\"20\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"300\" cy=\"56\" r=\"44\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"274\" y=\"30\" width=\"52\" height=\"52\" fill=\"#ffffff\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"300\" cy=\"56\" r=\"15\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"390\" y=\"62\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"34\">?</text><text x=\"216\" y=\"130\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"13\">Rule: outer and inner shape same, middle different</text></svg>",
+       "say": "In every figure the outermost and the innermost shapes are the same. The middle shape is different."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Shapes one inside another",
+     "items": [
+      "Write the shapes **from outside to inside**: hexagon, circle, hexagon.",
+      "The rule is about the **relation** of the shapes, not the shapes themselves. Outer = inner.",
+      "Other rules: the number of sides falls by one going inward. Or the shaded part is always in the middle.",
+      "So the answer can have a shape that is not in the question."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Formulae",
+   "goal": "all formulae in one table",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulae",
+     "head": [
+      "What",
+      "Formula",
+      "Signs / unit"
+     ],
+     "rows": [
+      [
+       "Rectangular numbers",
+       "n(n + 1)",
+       "2, 6, 12, 20, 30, 42, 56, 72, 90, 110"
+      ],
+      [
+       "Triangular numbers",
+       "n(n + 1) ÷ 2",
+       "1, 3, 6, 10, 15, 21, 28, 36, 45, 55"
+      ],
+      [
+       "Near a cube",
+       "n³ − 1",
+       "7, 26, 63, 124, 215, 342, 511, 728"
+      ],
+      [
+       "Cube minus the number",
+       "n³ − n",
+       "6, 24, 60, 120, 210, 336"
+      ],
+      [
+       "Sixth power",
+       "n⁶",
+       "1, 64, 729, 4096, 15625"
+      ],
+      [
+       "Place from the right",
+       "total + 1 − place",
+       "7th of 10 letters → 4th"
+      ]
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "New series from letter groups (positions, prime positions)",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "Vowels in the new series: E, O → 2."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "1 is not a prime; the primes up to 10 are 2, 3, 5, 7."
+     ]
+    }
+   ],
+   "say": [
+    "Taking fixed letters from every group makes a new series. Write it first and number it"
+   ],
+   "keys": [
+    "r7groupLetters"
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Term that fits the group",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "Say the likeness in one word (planets / multiples of 5 / +2 gap). Then ask each option only: \"is this one the same?\""
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "Make sure the rule fits all three terms first."
+     ]
+    }
+   ],
+   "say": [
+    "The three in the group share one hidden likeness — like three children of the same"
+   ],
+   "keys": [
+    "groupMatch"
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Shapes inside shapes: the figure that fits the group",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "Write each figure's shapes from outside in (hexagon → circle → hexagon). Once the rule shows, only one option follows it."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "Check the outer, middle and inner layers in order."
+     ]
+    }
+   ],
+   "say": [
+    "These figures are boxes kept one inside another. All the problem figures follow one rule for"
+   ],
+   "keys": [
+    "nestMatch"
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Types of questions and how to solve them",
+   "goal": "Know the type, then use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Type",
+      "How to know it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Word group",
+       "Three words",
+       "Name of the group"
+      ],
+      [
+       "Single numbers",
+       "Three or four numbers",
+       "Divisor → prime → square, cube"
+      ],
+      [
+       "Pairs of numbers",
+       "10 - 35",
+       "Find the times"
+      ],
+      [
+       "Two letters",
+       "CJ, KF",
+       "Sum of the numbers"
+      ],
+      [
+       "Three letters",
+       "ORU, TWZ",
+       "Write two jumps"
+      ],
+      [
+       "Four letters",
+       "BCYX",
+       "Opposite pairs"
+      ],
+      [
+       "New series",
+       "1st and 5th of each group",
+       "Write the series and number it"
+      ]
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "Follow every step",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "Which fits the group 143, 99, 55: 111, 131, 121, 101?",
+       "All three are multiples of 11. 121 = 11 × 11 → **121**."
+      ],
+      [
+       "Which fits the group 28, 126, 217: 64, 344, 215, 99?",
+       "3³ + 1, 5³ + 1, 6³ + 1. 7³ + 1 = 344 → **344**."
+      ],
+      [
+       "Which fits the group AE, BF, KO: CH, MR, PT, GJ?",
+       "Jump +4. P + 4 = T → **PT**."
+      ],
+      [
+       "Which fits the group 36, 48, 60: 66, 78, 84, 92?",
+       "All three are multiples of 12. 84 = 12 × 7 → **84**."
+      ],
+      [
+       "Which fits the group 15 - 20, 21 - 28, 9 - 12: 18 - 27, 24 - 32, 30 - 45?",
+       "Ratio 3 : 4. 24 : 32 = 3 : 4 → **24 - 32**."
+      ],
+      [
+       "Which fits the group ACE, KMO: PQS, RTV, BDG?",
+       "Jumps +2, +2. R-T-V → **RTV**."
+      ],
+      [
+       "Which fits the group AZ, DW, HS: KP, LN, MO?",
+       "Sum 27. K 11 + P 16 = 27 → **KP**."
+      ],
+      [
+       "The 2nd and 4th letters of each group of five are taken. Which is the 6th letter from the left?",
+       "New series B, D, G, I, L, N, Q, S, V, X. The sixth → **N**."
+      ],
+      [
+       "Which is the 3rd letter from the right in the same series?",
+       "10 + 1 − 3 = 8th from the left → **S**."
+      ],
+      [
+       "Which fits the group 10, 28, 55: 24, 36, 40, 50?",
+       "10, 28, 55 are triangular numbers. 36 = 8 × 9 ÷ 2 → **36**."
+      ]
+     ]
+    }
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Try it yourself",
+   "goal": "Cover the answer and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "12 questions, answer in brackets",
+     "items": [
+      "Fits 20, 42, 72: 54, 56, 64? [56]",
+      "Fits 49, 121, 169: 225, 289, 81? [289, square of a prime]",
+      "Fits BE, HK, PS: TW, AF, LM? [TW]",
+      "Fits 26, 63, 124: 215, 216, 125? [215]",
+      "Fits peacock, parrot, pigeon: bat, kite, butterfly? [kite]",
+      "Fits BDF, LNP: SUW, GHJ, CFI? [SUW]",
+      "Fits 23, 41, 50: 14, 51, 33? [14, sum of digits 5]",
+      "Fits CX, GT, LO: JQ, KQ, EU? [JQ]",
+      "Fits 39, 65, 91: 104, 96, 111? [104, multiple of 13]",
+      "New series A, E, F, J, K, O, P, T, U, Y. Pair at prime places: AK, FP, JT? [FP]",
+      "Fits 4 - 64, 3 - 27, 5 - 125: 6 - 216, 7 - 49, 8 - 64? [6 - 216]",
+      "Fits Pune, Nashik, Satara: Solapur, Surat, Hubli? [Solapur]"
+     ]
+    }
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Revision: the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is ready",
+     "items": [
+      "Cover the options and find the rule first.",
+      "Test the rule on all the given terms.",
+      "Numbers: divisor → prime → square, cube → n(n + 1) → digits.",
+      "Two letters: sum. Three letters: jumps. Four letters: opposite pairs.",
+      "Write the new series and number it.",
+      "Read a figure from outside to inside.",
+      "If two options fit, make the rule more exact."
+     ]
+    }
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Test of 11",
+       "143: 1 + 3 − 4 = 0. At once a multiple of 11."
+      ],
+      [
+       "Seeing n(n + 1)",
+       "The last digit is 0, 2 or 6."
+      ],
+      [
+       "Triangular number",
+       "Multiply by 8 and add 1. If you get a perfect square, it is triangular. 45 × 8 + 1 = 361 = 19²."
+      ],
+      [
+       "Sum of two letters",
+       "Five seconds with EJOTY. RK = 18 + 11 = 29."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 19
+  },
+  {
+   "t": "trap",
+   "title": "Common mistakes",
+   "items": [
+    "The option that looks like the given terms need not be the answer. The one that follows the rule is.",
+    "With a loose rule such as \"all are even\", two or three options fit.",
+    "1 is not a prime number.",
+    "When you count from the right, use the total of the new series, not 26.",
+    "Choosing an option that has the same shapes as a problem figure — what matters is the same rule, not the same shapes."
+   ]
+  }
+ ]
+}

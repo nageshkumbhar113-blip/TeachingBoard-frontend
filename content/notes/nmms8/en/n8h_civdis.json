@@ -1,0 +1,779 @@
+{
+ "id": "n8h_civdis",
+ "lesson": "सविनय कायदेभंग चळवळ",
+ "full": 1,
+ "title": "Civil Disobedience Movement",
+ "sub": "Dandi Yatra, Peshawar, Solapur, Dharasana, Jungle Satyagraha, Babu Genu, Round Table Conferences, Gandhi-Irwin Pact, Poona Pact",
+ "read_min": 45,
+ "paper_q": "About 1 questions",
+ "src": "Balbharati Std 7-8 (own words); past NMMS papers 2020-2026",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 2,
+     "topic": "Person / Place → Role",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_h_civdis_what",
+      "n8f_h_civdis_who",
+      "n8f_h_civdis_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Correct / wrong statement",
+     "form": "Statements",
+     "keys": [
+      "n8f_h_civdis_ok",
+      "n8f_h_civdis_bad",
+      "n8f_h_civdis_two",
+      "n8f_h_civdis_all"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Correct order",
+     "form": "Put in order",
+     "keys": [
+      "n8f_h_civdis_order"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Mixed questions of this topic",
+     "form": "Extra practice",
+     "keys": [
+      "tc_hi_mod_who",
+      "tc_hi_mod_what",
+      "tc_hi_mod_match",
+      "tc_hi_mod_stmt",
+      "tc_hi_mod_order",
+      "tc_hi_mod_ok",
+      "tc_hi_mod_bad",
+      "tc_hi_mod_tf",
+      "tc_hi_mod_two"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "How the paper asks it",
+   "goal": "6 past questions, 2020-21, 2022-23, 2023-24, 2025-26",
+   "min": 2,
+   "blocks": [],
+   "say": [
+    "Past NMMS papers have asked 6 questions on this lesson. All of them are given at the end with solutions."
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Civil Disobedience Movement",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Why the salt act was chosen"
+      },
+      {
+       "h": "Dandi Yatra"
+      },
+      {
+       "h": "Satyagrahas at Peshawar and Solapur"
+      },
+      {
+       "h": "Dharasana, Jungle Satyagraha, Babu Genu"
+      },
+      {
+       "h": "Features of the movement and the part of women"
+      },
+      {
+       "h": "Three Round Table Conferences and the Gandhi-Irwin Pact"
+      },
+      {
+       "h": "Communal Award and Poona Pact, second phase"
+      }
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Definitions",
+     "items": [
+      "**Civil disobedience:** breaking an unjust law peacefully and openly, and bearing the punishment for it.",
+      "**Symbolic:** showing a big meaning through a small act.",
+      "**Monopoly:** the right of only one to make or sell a thing.",
+      "**Martial Law:** army law. The administration goes into the hands of the army.",
+      "**Jungle Satyagraha:** breaking the unjust laws about forests.",
+      "**Round Table Conference:** a discussion in which all representatives get an equal place.",
+      "**Communal Award:** the decision of MacDonald that gave separate electorates to the Dalits.",
+      "**Reserved seats:** seats kept for candidates of a certain community. But everyone votes for them."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Why was salt chosen?",
+   "goal": "A question in every home",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Why was salt chosen?",
+     "items": [
+      "The resolution of complete independence was passed at Lahore. After that it was decided to break the law.",
+      "Gandhiji first put his demands before the government. The main demand: cancel the **salt tax** and the **government monopoly of making salt**.",
+      "The government rejected the demands.",
+      "Salt is an **essential** item for all, rich or poor. The tax on it was unjust.",
+      "This satyagraha was **symbolic**. The wider aim: to break all oppressive laws peacefully."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Dandi Yatra",
+   "goal": "12 March to 6 April 1930",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 230\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><text x=\"215\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">1930: the movement spreads like fire</text><line x1=\"112\" y1=\"46\" x2=\"112\" y2=\"206\" stroke=\"#999\" stroke-width=\"3\"/><circle cx=\"112\" cy=\"46\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"112\" cy=\"78\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"112\" cy=\"110\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"112\" cy=\"142\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"112\" cy=\"174\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"112\" cy=\"206\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><rect x=\"8\" y=\"34\" width=\"84\" height=\"24\" rx=\"7\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"50\" y=\"50\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">12 March</text><text x=\"130\" y=\"50\" fill=\"#222\" font-size=\"13\">Dandi Yatra begins: 78 companions</text><rect x=\"8\" y=\"66\" width=\"84\" height=\"24\" rx=\"7\" fill=\"#fdebd0\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"50\" y=\"82\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">5 April</text><text x=\"130\" y=\"82\" fill=\"#222\" font-size=\"13\">Reached Dandi</text><rect x=\"8\" y=\"98\" width=\"84\" height=\"24\" rx=\"7\" fill=\"#d5f5e3\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"50\" y=\"114\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">6 April</text><text x=\"130\" y=\"114\" fill=\"#222\" font-size=\"13\">Picked up salt, broke the law</text><rect x=\"8\" y=\"130\" width=\"84\" height=\"24\" rx=\"7\" fill=\"#f4ecf7\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"50\" y=\"146\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">23 April</text><text x=\"130\" y=\"146\" fill=\"#222\" font-size=\"13\">Peshawar Satyagraha</text><rect x=\"8\" y=\"162\" width=\"84\" height=\"24\" rx=\"7\" fill=\"#fadbd8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"50\" y=\"178\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">4 May</text><text x=\"130\" y=\"178\" fill=\"#222\" font-size=\"13\">Gandhiji arrested</text><rect x=\"8\" y=\"194\" width=\"84\" height=\"24\" rx=\"7\" fill=\"#fcf3cf\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"50\" y=\"210\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">6 May</text><text x=\"130\" y=\"210\" fill=\"#222\" font-size=\"13\">Solapur hartal and procession</text></svg>",
+       "say": "The march began on the twelfth of March. Gandhiji reached Dandi on the fifth of April. On the sixth of April he picked up salt and broke the law."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Dandi Yatra",
+     "items": [
+      "Start: **Sabarmati Ashram**, Gujarat.",
+      "With him were **78 companions**. The distance was about **385 km**.",
+      "He gave speeches in the villages on the way. The message: be fearless and join the movement.",
+      "**6 April:** he picked up salt lying on the seashore. The movement began all over the country."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Peshawar Satyagraha",
+   "goal": "Frontier Gandhi",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Peshawar Satyagraha",
+     "items": [
+      "Leader: **Khan Abdul Gafar Khan**. He is called **Frontier Gandhi**.",
+      "Organisation: **Khuda-i-Khidmatgar**.",
+      "**23 April 1930:** the satyagraha began. The town was in the hands of the satyagrahis for nearly a week.",
+      "The **Garhwal regiment** was ordered to fire. Its officer **Chandrasing Thakur** refused. The military court gave him a severe punishment."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Solapur Satyagraha",
+   "goal": "Mill workers on the forefront",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Solapur Satyagraha",
+     "items": [
+      "Gandhiji was arrested on 4 May. In protest there was a hartal and a huge procession on **6 May 1930**.",
+      "The Collector gave orders to fire. **Shankar Shivdare** and many other volunteers died.",
+      "People attacked police stations, the railway station and courts.",
+      "The government declared **Martial Law**.",
+      "**The four who were hanged:** Mallappa Dhanshetti, Shrikrishna Sarda, Qurban Hussain, Jagannath Shinde."
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "Shankar Shivdare became a martyr **in the firing**. He was not hanged. The paper has asked this difference."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Dharasana and other salt satyagrahas",
+   "goal": "Satyagrahis who bore the lathis",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 532.3\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><clipPath id=\"cp\"><rect x=\"4\" y=\"26\" width=\"422\" height=\"482.3\"/></clipPath></defs><text x=\"215\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">What happened at which place?</text><g clip-path=\"url(#cp)\"><path d=\"M39.4 284.8 L54.1 293.6 L72.9 311.4 L95.9 309.1 L91.7 318 L68.7 322.4 L89.6 349 L110.5 357.9 L131.4 349 L137.7 331.3 L141.8 322.4 L146 340.2 L146 362.3 L148.1 395.5 L152.3 428.8 L162.8 462 L175.3 488.6 L187.8 521.8 L200.4 555 L294.4 555 L304.9 524 L300.7 495.2 L300.7 470.9 L319.5 466.4 L346.7 448.7 L369.7 422.1 L403.1 386.7 L434.4 371.2 L444.9 342.4 L465.8 335.7 L486.7 335.7\" fill=\"none\" stroke=\"#5dade2\" stroke-width=\"3\"/></g><g stroke=\"#fff\" stroke-width=\"3\" style=\"paint-order:stroke\"><text x=\"129.9\" y=\"67.2\" fill=\"#222\" font-size=\"12\">Peshawar</text><text x=\"152.9\" y=\"310.9\" fill=\"#222\" font-size=\"12\">Sabarmati (Ahmedabad)</text><text x=\"157.1\" y=\"357.4\" fill=\"#222\" font-size=\"12\">Dandi</text><text x=\"159.2\" y=\"373\" fill=\"#222\" font-size=\"12\">Dharasana</text><text x=\"158.2\" y=\"399.5\" fill=\"#222\" font-size=\"12\">Mumbai, Wadala</text><text x=\"221.9\" y=\"428.3\" fill=\"#222\" font-size=\"12\">Solapur</text><text x=\"171.8\" y=\"468.2\" fill=\"#222\" font-size=\"12\">Malvan, Shiroda</text></g><circle cx=\"120.9\" cy=\"63.2\" r=\"5\" fill=\"#c0392b\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"143.9\" cy=\"306.9\" r=\"5\" fill=\"#c0392b\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"148.1\" cy=\"353.4\" r=\"5\" fill=\"#c0392b\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"150.2\" cy=\"369\" r=\"5\" fill=\"#c0392b\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"149.2\" cy=\"395.5\" r=\"5\" fill=\"#c0392b\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"212.9\" cy=\"424.3\" r=\"5\" fill=\"#c0392b\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"162.8\" cy=\"464.2\" r=\"5\" fill=\"#c0392b\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"215\" y=\"524.3\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">Blue line = seashore; salt satyagrahas were near it</text></svg>",
+       "say": "Dandi, Dharasana, Wadala, Malvan and Shiroda are near the seashore. Peshawar is in the north-west and Solapur is inland."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Dharasana and other salt satyagrahas",
+     "items": [
+      "**Dharasana** (Gujarat): the leader was **Sarojini Naidu**.",
+      "The police beat them with lathis. The satyagrahis bore the blows silently. When one batch was hurt, another came forward.",
+      "Salt satyagrahas in Maharashtra: **Wadala, Malvan, Shiroda**."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Jungle Satyagraha",
+   "goal": "Where there is no salt, the forest",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Jungle Satyagraha",
+     "items": [
+      "Where there were no salt pans, people broke the **forest laws**.",
+      "Places: **Bilashi, Sangamner, Kalavan, Chirner, Pusad**.",
+      "**Tribal people** took part in large numbers."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Sacrifice of Babu Genu",
+   "goal": "Against foreign goods",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Sacrifice of Babu Genu",
+     "items": [
+      "**Babu Genu Said** was a mill worker in Mumbai.",
+      "A truck of foreign goods was going under police guard. He lay down on the road to stop it.",
+      "The police threatened him, but he did not move. The truck went over him. He became a **martyr**."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Features of the movement",
+   "goal": "How was it different from earlier movements?",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Features of the movement",
+     "items": [
+      "Earlier movements were mainly in cities. This one became **nationwide**. The villages joined in.",
+      "**Women** took part in large numbers: Kasturba Gandhi, Kamladevi Chattopadhyay, Avantikabai Gokhale, Lilavati Munshi, Hansaben Mehta.",
+      "The movement was **non-violent**. People protested without weapons and became fearless."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Round Table Conferences",
+   "goal": "1930 to 1932, London",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 140\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><text x=\"215\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Three Round Table Conferences, London</text><rect x=\"6\" y=\"32\" width=\"134\" height=\"28\" rx=\"7\" fill=\"#fadbd8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"73\" y=\"50\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">First, 1930</text><rect x=\"6\" y=\"62\" width=\"134\" height=\"70\" rx=\"7\" fill=\"#fff\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"73\" y=\"80\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Congress</text><text x=\"73\" y=\"98\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">absent</text><text x=\"73\" y=\"116\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">→ no result</text><rect x=\"148\" y=\"32\" width=\"134\" height=\"28\" rx=\"7\" fill=\"#fcf3cf\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"50\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Second, 1931</text><rect x=\"148\" y=\"62\" width=\"134\" height=\"70\" rx=\"7\" fill=\"#fff\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"80\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Gandhiji</text><text x=\"215\" y=\"98\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">present</text><text x=\"215\" y=\"116\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">→ differences</text><rect x=\"290\" y=\"32\" width=\"134\" height=\"28\" rx=\"7\" fill=\"#fadbd8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"357\" y=\"50\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Third, 1932</text><rect x=\"290\" y=\"62\" width=\"134\" height=\"70\" rx=\"7\" fill=\"#fff\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"357\" y=\"80\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Congress</text><text x=\"357\" y=\"98\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">boycott</text><text x=\"357\" y=\"116\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">→ meaningless</text></svg>",
+       "say": "The Congress was not in the first conference. Gandhiji went to the second one. The Congress boycotted the third one."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Round Table Conferences",
+     "items": [
+      "Organiser and chairman of the first conference: **Ramsay MacDonald**, Prime Minister of Britain.",
+      "**First:** Dr. Ambedkar, Sir Tej Bahadur Sapru and Barrister Jinnah were present. Topics: responsible government and a federal state.",
+      "**Second:** Gandhiji represented the Congress. There were differences about minorities and the federal constitution. Gandhiji returned disappointed.",
+      "**Third:** November 1932."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Gandhi-Irwin Pact",
+   "goal": "The link between the first and second conference",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Gandhi-Irwin Pact",
+     "items": [
+      "The Viceroy released Gandhiji and other leaders, so that the Congress would come.",
+      "The pact was between Mahatma Gandhi and Viceroy **Irwin**.",
+      "**The government gave:** an assurance of responsible government in the proposed constitution.",
+      "**The Congress gave:** it withdrew civil disobedience and agreed to attend the second conference."
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Poona Pact, 1932",
+   "goal": "Separate electorates or reserved seats?",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 274\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><text x=\"215\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">How did the Poona Pact come about?</text><rect x=\"30\" y=\"32\" width=\"370\" height=\"30\" rx=\"7\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"51\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Dr. Ambedkar demands separate electorates</text><line x1=\"215\" y1=\"63\" x2=\"215.0\" y2=\"75.0\" stroke=\"#444\" stroke-width=\"2.5\"/><polygon points=\"215,82 211.1,73.9 218.9,73.9\" fill=\"#444\"/><rect x=\"30\" y=\"83\" width=\"370\" height=\"30\" rx=\"7\" fill=\"#fdebd0\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"102\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">MacDonald's Communal Award: demand accepted</text><line x1=\"215\" y1=\"114\" x2=\"215.0\" y2=\"126.0\" stroke=\"#444\" stroke-width=\"2.5\"/><polygon points=\"215,133 211.1,124.9 218.9,124.9\" fill=\"#444\"/><rect x=\"30\" y=\"134\" width=\"370\" height=\"30\" rx=\"7\" fill=\"#d5f5e3\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"153\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Gandhiji's fast unto death in Yerwada Jail</text><line x1=\"215\" y1=\"165\" x2=\"215.0\" y2=\"177.0\" stroke=\"#444\" stroke-width=\"2.5\"/><polygon points=\"215,184 211.1,175.9 218.9,175.9\" fill=\"#444\"/><rect x=\"30\" y=\"185\" width=\"370\" height=\"30\" rx=\"7\" fill=\"#f4ecf7\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"204\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Dr. Ambedkar rethinks for the nation</text><line x1=\"215\" y1=\"216\" x2=\"215.0\" y2=\"228.0\" stroke=\"#444\" stroke-width=\"2.5\"/><polygon points=\"215,235 211.1,226.9 218.9,226.9\" fill=\"#444\"/><rect x=\"30\" y=\"236\" width=\"370\" height=\"30\" rx=\"7\" fill=\"#fadbd8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"255\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">1932, Poona Pact: reserved seats</text></svg>",
+       "say": "Doctor Ambedkar demanded separate electorates. The Communal Award gave them. Gandhiji went on a fast. At last the Poona Pact fixed reserved seats."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Poona Pact, 1932",
+     "items": [
+      "Gandhiji felt that the Communal Award was dividing Hindu society.",
+      "Dr. Ambedkar accepted the request, keeping in mind the **interest of the nation**.",
+      "Result: separate electorates **no**, reserved seats **yes**."
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Second phase of the movement",
+   "goal": "1932 to 1934",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Second phase of the movement",
+     "items": [
+      "After the second conference Gandhiji restarted the movement. He was arrested at once.",
+      "The government declared the Congress **illegal**. It seized its offices and funds. Newspapers were restricted.",
+      "**April 1934:** Gandhiji withdrew the movement."
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Person / Place → Role",
+   "goal": "7 rows, from the book",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Person / Place → Role",
+     "head": [
+      "Person / Place",
+      "Role",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Khan Abdul Gafar Khan",
+       "Frontier Gandhi; \"Khudai Khidmatgar\"; Peshawar Satyagraha of 23 April 1930",
+       "North West Frontier Province"
+      ],
+      [
+       "Chandrasing Thakur",
+       "officer of the Garhwal regiment; refused to fire on the satyagrahis",
+       "A severe punishment by the military court"
+      ],
+      [
+       "Sarojini Naidu",
+       "led the Salt Satyagraha at Dharasana (Gujarat)",
+       "They bore the blows of the lathis silently"
+      ],
+      [
+       "Babu Genu Said",
+       "became a martyr by lying on the road to stop a truck of foreign goods",
+       "A mill worker from Mumbai"
+      ],
+      [
+       "Mallappa Dhanshetti",
+       "leader in the Solapur Satyagraha; hanged",
+       "Along with Sarda, Qurban Hussain and Jagannath Shinde"
+      ],
+      [
+       "Ramsay MacDonald",
+       "organised the Round Table Conferences and gave the Communal Award",
+       "The British Prime Minister"
+      ],
+      [
+       "Dr. Babasaheb Ambedkar",
+       "represented the Dalits in the Round Table Conferences; Poona Pact of 1932",
+       "Reserved seats in place of separate electorates"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "Place → leader: Peshawar = Khan Abdul Gafar Khan (Frontier Gandhi, Khudai Khidmatgar). Dharasana = Sarojini Naidu. Solapur = mill workers (four were hanged). Mumbai = Babu Genu. Refused to fire at Peshawar = Chandrasing Thakur."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Place → leader: Peshawar = Khan Abdul Gafar Khan (Frontier Gandhi, Khudai Khidmatgar). Dharasana = Sarojini"
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Correct and wrong statements",
+   "goal": "One changed word makes a statement wrong",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Statements",
+     "head": [
+      "Correct ✓",
+      "Wrong ✗ (the trap)"
+     ],
+     "rows": [
+      [
+       "The Civil Disobedience Movement began after the resolution of complete independence was passed in the Lahore session.",
+       "The Civil Disobedience Movement began after the Surat session."
+      ],
+      [
+       "In Maharashtra, salt satyagrahas took place at Wadala, Malvan and Shiroda.",
+       "Not a single salt satyagraha took place in Maharashtra."
+      ],
+      [
+       "Jungle satyagrahas took place at Bilashi, Sangamner, Kalavan, Chirner and Pusad.",
+       "Jungle satyagrahas took place only in Gujarat."
+      ],
+      [
+       "The Civil Disobedience Movement was nationwide and people from villages also took part.",
+       "The Civil Disobedience Movement was limited to cities only."
+      ],
+      [
+       "Three Round Table Conferences were held between 1930 and 1932.",
+       "Only one Round Table Conference was held between 1930 and 1932."
+      ],
+      [
+       "The Indian National Congress did not take part in the First Round Table Conference.",
+       "Gandhiji led the First Round Table Conference."
+      ],
+      [
+       "By the Poona Pact, reserved seats were fixed for the Dalits in place of separate electorates.",
+       "By the Poona Pact, separate electorates for the Dalits were kept."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "In every statement look closely at who, what and when."
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Correct order",
+   "goal": "What comes first, what comes next",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Order",
+     "items": [
+      "**Dandi Yatra:** Set out from Sabarmati Ashram with 78 companions → A walk of about 385 km → Reached Dandi → Picked up salt on the seashore and broke the law",
+      "**From the Round Table Conference to the Poona Pact:** First Round Table Conference → Gandhi-Irwin Pact → Second Round Table Conference (Gandhiji present) → Communal Award → Poona Pact"
+     ]
+    }
+   ],
+   "say": [
+    "Dandi Yatra: Set out from Sabarmati Ashram with 78 companions, A walk of about 385 km,"
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "Assertion and reason",
+   "goal": "Is the reason right, and is it the real reason?",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Examples",
+     "head": [
+      "Assertion (A)",
+      "Reason (R)",
+      "Verdict"
+     ],
+     "rows": [
+      [
+       "Gandhiji chose the Salt Satyagraha.",
+       "Salt was an essential item in the food of common people.",
+       "Both correct, R explains A. A tax on such an item was unjust"
+      ],
+      [
+       "The First Round Table Conference proved to be meaningless.",
+       "The Indian National Congress, the body that represented the country, did not take part in it.",
+       "Both correct, R explains A. The discussion was incomplete without the Congress"
+      ],
+      [
+       "Gandhiji went on a fast unto death in Yerwada Jail.",
+       "The Communal Award was dividing Hindu society.",
+       "Both correct, R explains A. The Poona Pact came out of it"
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "First see whether the assertion is right, then the reason, and last whether that reason explains it."
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "Types of questions and how to solve them",
+   "goal": "Know the type, then use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Type",
+      "How to know it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Timeline",
+       "Dates of 1930",
+       "12 March, 6 April, 23 April, 4 May, 6 May"
+      ],
+      [
+       "Wrong name",
+       "Those hanged at Solapur",
+       "Shivdare died in the firing, four were hanged"
+      ],
+      [
+       "Women satyagrahis",
+       "Who is not connected?",
+       "Aruna Asaf Ali is from the 1942 movement"
+      ],
+      [
+       "Conference",
+       "Who was present, who was not?",
+       "The Congress was only in the second conference"
+      ],
+      [
+       "Does not match the features",
+       "An option saying violent way",
+       "The movement was non-violent, so choose that option"
+      ]
+     ]
+    }
+   ],
+   "n": 20
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "Follow every step",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "Who is not connected with civil disobedience: Kasturba Gandhi, Hansaben Mehta, Avantikabai Gokhale, Aruna Asaf Ali?",
+       "The first three were in the satyagraha of 1930. The fourth was in the underground movement of 1942 → **Aruna Asaf Ali**."
+      ],
+      [
+       "Find the wrong name among those hanged at Solapur: Dhanshetti, Sarda, Qurban Hussain, Shivdare.",
+       "Shivdare became a martyr in the firing → **Shankar Shivdare**."
+      ],
+      [
+       "Put in order: Poona Pact, Peshawar Satyagraha, Second Round Table Conference, Cripps Plan.",
+       "1932, 1930, 1931, 1942 → **Peshawar, Second Conference, Poona Pact, Cripps**."
+      ],
+      [
+       "During which satyagraha was Martial Law declared?",
+       "Firing, then attacks on buildings → Martial Law → **Solapur**."
+      ],
+      [
+       "About how many days did it take to reach Dandi?",
+       "12 to 31 March is 19 days. 5 days of April → **about 24 days**."
+      ],
+      [
+       "How many km did they walk on average each day in the Dandi Yatra?",
+       "385 ÷ 24 = 16.04 → **about 16 km**."
+      ],
+      [
+       "Why did the First Round Table Conference fail?",
+       "The Congress was the body that represented the country. It was not there → **because the Congress was absent**."
+      ],
+      [
+       "Why was Chandrasing Thakur punished?",
+       "He was ordered to fire. He did not fire on unarmed satyagrahis → **because he refused the order**."
+      ],
+      [
+       "Find the one that does not match: nationwide; part of women; violent resistance.",
+       "The movement was non-violent → **violent resistance**."
+      ],
+      [
+       "What did the Dalits get by the Poona Pact?",
+       "In place of separate electorates → **reserved seats**."
+      ]
+     ]
+    }
+   ],
+   "n": 21
+  },
+  {
+   "t": "step",
+   "title": "Try it yourself",
+   "goal": "Cover the answer and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "15 questions, answer in brackets",
+     "items": [
+      "Where did the Dandi Yatra begin? [Sabarmati Ashram]",
+      "How many companions were there? [78]",
+      "When was the salt act broken? [6 April 1930]",
+      "Who is Frontier Gandhi? [Khan Abdul Gafar Khan]",
+      "Which was his organisation? [Khuda-i-Khidmatgar]",
+      "Who led the Dharasana Satyagraha? [Sarojini Naidu]",
+      "Name one place of salt satyagraha in Maharashtra. [Wadala, Malvan or Shiroda]",
+      "Which satyagraha took place at Chirner? [Jungle Satyagraha]",
+      "What work did Babu Genu do? [mill worker]",
+      "Where were the Round Table Conferences held? [London]",
+      "Which conference did Gandhiji attend? [the second]",
+      "Who declared the Communal Award? [Ramsay MacDonald]",
+      "When was the Poona Pact signed? [1932]",
+      "Where did Gandhiji fast? [Yerwada Jail]",
+      "When did the movement end? [April 1934]"
+     ]
+    }
+   ],
+   "n": 22
+  },
+  {
+   "t": "step",
+   "title": "Revision: the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is ready",
+     "items": [
+      "Left on 12 March, reached on 5 April, salt on 6 April.",
+      "78 companions, 385 km.",
+      "Peshawar 23 April, arrest 4 May, Solapur 6 May.",
+      "Four martyrs of Solapur: Dhanshetti, Sarda, Hussain, Shinde.",
+      "Dharasana: Sarojini Naidu. Jungle: Bilashi, Sangamner, Kalavan, Chirner, Pusad.",
+      "Round Table: 1930, 1931, 1932. The Congress was only in the second.",
+      "Poona Pact 1932: reserved seats. The movement ended in 1934."
+     ]
+    }
+   ],
+   "n": 23
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Three conferences",
+       "30, 31, 32: first, second, third. Only the middle one had Gandhiji."
+      ],
+      [
+       "Four of Solapur",
+       "D-S-Q-S: Dhanshetti, Sarda, Qurban, Shinde."
+      ],
+      [
+       "Salt or jungle?",
+       "Place near the sea = salt, inland place = jungle."
+      ],
+      [
+       "Order of the pacts",
+       "Irwin first (1931), Poona later (1932)."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 24
+  },
+  {
+   "t": "trap",
+   "title": "Common mistakes",
+   "items": [
+    "Gandhiji reached on 5 April. He broke the law on 6 April.",
+    "Jagannath Shinde is a martyr of Solapur. Vitthal Ramji Shinde is a social reformer.",
+    "Separate electorates were in the Communal Award, not in the Poona Pact.",
+    "Indian representatives were in the first conference. Only the Congress was not there.",
+    "The four martyrs of Solapur: Mallappa Dhanshetti, Shrikrishna Sarda, Qurban Hussain, Jagannath Shinde.",
+    "The Salt Satyagraha was symbolic. It was against the salt tax and the government monopoly. The aim was to break unjust laws peacefully."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1154 @@
+{
+ "id": "n8s_poll",
+ "lesson": "प्रदूषण",
+ "full": 1,
+ "title": "Pollution",
+ "sub": "Pollution and pollutants, air pollution, ozone, green house effect, acid rain, air quality index, water pollution, soil pollution, laws",
+ "read_min": 45,
+ "paper_q": "About 2.2 questions",
+ "src": "Balbharati Std 7-8 (own words); past NMMS papers 2020-2026",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 2,
+     "topic": "Air pollutant → Effect",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_s_poll_what",
+      "n8f_s_poll_who",
+      "n8f_s_poll_not",
+      "n8f_s_poll_match"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Act → Year",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_s_poll_what",
+      "n8f_s_poll_who",
+      "n8f_s_poll_not",
+      "n8f_s_poll_match"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Event → Details",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_s_poll_what",
+      "n8f_s_poll_who",
+      "n8f_s_poll_not",
+      "n8f_s_poll_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Water pollutant → Group",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_s_poll_what",
+      "n8f_s_poll_who",
+      "n8f_s_poll_not",
+      "n8f_s_poll_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Correct / wrong statement",
+     "form": "Statements",
+     "keys": [
+      "n8f_s_poll_ok",
+      "n8f_s_poll_bad",
+      "n8f_s_poll_two",
+      "n8f_s_poll_all"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Correct order",
+     "form": "Put in order",
+     "keys": [
+      "n8f_s_poll_order"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Mixed questions of this topic",
+     "form": "Extra practice",
+     "keys": [
+      "tc_sc_eco_who",
+      "tc_sc_eco_what",
+      "tc_sc_eco_match",
+      "tc_sc_eco_stmt",
+      "tc_sc_eco_split"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "How the paper asks it",
+   "goal": "7 past questions, 2020-21, 2021-22, 2023-24, 2024-25",
+   "min": 2,
+   "blocks": [],
+   "say": [
+    "Past NMMS papers have asked 7 questions on this lesson. All of them are given at the end with solutions."
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Pollution",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Pollution and pollutants"
+      },
+      {
+       "h": "Air pollution: reasons, pollutants, effects"
+      },
+      {
+       "h": "Ozone layer, green house effect, acid rain"
+      },
+      {
+       "h": "Air quality index and preventive measures"
+      },
+      {
+       "h": "Water pollution: pollutants, reasons, effects"
+      },
+      {
+       "h": "Soil pollution and how all three are related"
+      },
+      {
+       "h": "Laws and pollution control boards"
+      }
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Definitions",
+     "items": [
+      "**Pollution:** contamination of the natural environment that harms the ecosystem.",
+      "**Pollutant:** a factor that disturbs the working of the ecosystem and harms living things.",
+      "**Air pollution:** contamination of air by poisonous gases, smoke, dust particles and microbes.",
+      "**Smog:** a mixture of smoke and fog.",
+      "**Green house effect:** the effect on the temperature of the earth when gases like CO₂ trap the heat.",
+      "**Acid rain:** acids made from the oxides of sulphur and nitrogen falling with rain or snow.",
+      "**Water pollution:** water becoming unclean and poisonous due to unwanted material, with less oxygen in it.",
+      "**Soil pollution:** loss of fertility due to changes in the physical, biological and chemical properties of soil."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Pollution and pollutants",
+   "goal": "Natural and manmade",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"135\" y=\"8\" width=\"160\" height=\"30\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"215\" y=\"28\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Types of pollution</text><line x1=\"215\" y1=\"38\" x2=\"78.9\" y2=\"64.7\" stroke=\"#222\" stroke-width=\"2\"/><polygon points=\"72,66 79.2,60.6 80.7,68.3\" fill=\"#222\"/><rect x=\"10\" y=\"68\" width=\"124\" height=\"34\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"72\" y=\"90\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"15\">Air</text><text x=\"72\" y=\"124\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">smoke, gases, dust</text><line x1=\"215\" y1=\"38\" x2=\"215.0\" y2=\"59.0\" stroke=\"#222\" stroke-width=\"2\"/><polygon points=\"215,66 211.1,57.9 218.9,57.9\" fill=\"#222\"/><rect x=\"153\" y=\"68\" width=\"124\" height=\"34\" fill=\"#a9cce3\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"215\" y=\"90\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"15\">Water</text><text x=\"215\" y=\"124\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">sewage, oil, fertilizers</text><line x1=\"215\" y1=\"38\" x2=\"351.1\" y2=\"64.7\" stroke=\"#222\" stroke-width=\"2\"/><polygon points=\"358,66 349.3,68.3 350.8,60.6\" fill=\"#222\"/><rect x=\"296\" y=\"68\" width=\"124\" height=\"34\" fill=\"#e6cba8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"358\" y=\"90\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"15\">Soil</text><text x=\"358\" y=\"124\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">waste, chemicals</text></svg>",
+       "say": "There are three main types of pollution: air pollution, water pollution and soil pollution."
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Two types of pollutants",
+     "head": [
+      "Type",
+      "Examples",
+      "Special point"
+     ],
+     "rows": [
+      [
+       "Natural",
+       "Pollen grains, algae, waste of animals and birds, dust",
+       "Destroyed in due course of time"
+      ],
+      [
+       "Manmade",
+       "Sewage, vehicular smoke, chemical fertilizers, pesticides",
+       "Not destroyed easily"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "Industrialization, growing population, mining and transport increase pollution.",
+      "Even a natural substance becomes a pollutant when there is **too much** of it."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Reasons of air pollution",
+   "goal": "Nature and man",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Reasons",
+     "head": [
+      "Type",
+      "Reason",
+      "What mixes with air"
+     ],
+     "rows": [
+      [
+       "Natural",
+       "Volcanic eruption",
+       "SO₂, CO₂, H₂S, vapours, dust"
+      ],
+      [
+       "Natural",
+       "Earthquake",
+       "Poisonous gases and water vapour from inside the earth"
+      ],
+      [
+       "Natural",
+       "Cyclone, dust storm",
+       "Dust, pollen, microbes"
+      ],
+      [
+       "Natural",
+       "Forest fire",
+       "CO₂, SO₂, H₂S, smoke"
+      ],
+      [
+       "Manmade",
+       "Burning of fuel",
+       "CO₂, CO, NO₂, SO₂, lead compounds"
+      ],
+      [
+       "Manmade",
+       "Factories",
+       "Smoke, oxides of sulphur and nitrogen"
+      ],
+      [
+       "Manmade",
+       "Atomic energy, atomic blasts",
+       "Radioactive substances"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Air pollutants: sources and effects",
+   "goal": "Match the pairs",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Seven pollutants",
+     "head": [
+      "Pollutant",
+      "Source",
+      "Effect"
+     ],
+     "rows": [
+      [
+       "SO₂",
+       "Factories using coal and oil",
+       "Irritation of eyes and respiratory tract, cough"
+      ],
+      [
+       "CO",
+       "Smoke of vehicles and factories",
+       "Lowered oxygen carrying capacity of blood"
+      ],
+      [
+       "Oxides of nitrogen",
+       "Vehicular smoke",
+       "Irritation of lungs and respiratory tract"
+      ],
+      [
+       "Particulate matter",
+       "Industries and vehicles",
+       "Respiratory diseases"
+      ],
+      [
+       "Dust",
+       "Industries and vehicles",
+       "Silicosis"
+      ],
+      [
+       "Pesticides",
+       "Production and use",
+       "Mental weakness"
+      ],
+      [
+       "Methane (CH₄)",
+       "Gas leakage in factories",
+       "Poisoning, skin cancer, asthma"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "**Plants:** stomata get closed. Photosynthesis slows down. Leaves turn yellow and fall.",
+      "**Animals:** respiration is badly affected and the eyes are irritated.",
+      "Acid rain is an **effect** of SO₂, not a source of it."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Events in history",
+   "goal": "Year and place",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Events in history",
+     "items": [
+      "**Pittsburgh, 1948:** smoke and soot turned day into night. It was named the \"Black City\".",
+      "**London, 5 to 9 December 1952:** smoke of coal mixed with fog. The smog stayed for five days. It happened again in 1962.",
+      "**Bhopal, 2 December 1984:** about eight thousand people died due to gas leakage."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Ozone and the green house effect",
+   "goal": "Effects on the atmosphere",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 215\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><circle cx=\"385\" cy=\"30\" r=\"20\" fill=\"#f9e79f\" stroke=\"#d4ac0d\" stroke-width=\"2\"/><text x=\"385\" y=\"66\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Sun</text><rect x=\"5\" y=\"80\" width=\"420\" height=\"34\" fill=\"#d5dbdb\" stroke=\"#aab7b8\" stroke-width=\"2\"/><text x=\"215\" y=\"102\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Green house: CO₂, CH₄, N₂O, CFC</text><rect x=\"5\" y=\"180\" width=\"420\" height=\"28\" fill=\"#a9dfbf\" stroke=\"#229954\" stroke-width=\"2\"/><text x=\"215\" y=\"199\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Earth</text>\n<line x1=\"360\" y1=\"38\" x2=\"312.4\" y2=\"171.4\" stroke=\"#d4ac0d\" stroke-width=\"3\"/><polygon points=\"310,178 309.0,169.1 316.4,171.7\" fill=\"#d4ac0d\"/><text x=\"338\" y=\"148\" fill=\"#222\" font-size=\"12\">Solar energy</text><line x1=\"200\" y1=\"178\" x2=\"173.0\" y2=\"122.3\" stroke=\"#c0392b\" stroke-width=\"3\"/><polygon points=\"170,116 177.1,121.6 170.0,125.0\" fill=\"#c0392b\"/><line x1=\"158\" y1=\"116\" x2=\"131.0\" y2=\"171.7\" stroke=\"#c0392b\" stroke-width=\"3\"/><polygon points=\"128,178 128.0,169.0 135.1,172.4\" fill=\"#c0392b\"/><text x=\"20\" y=\"140\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">Heat is</text><text x=\"20\" y=\"157\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">trapped</text><line x1=\"228\" y1=\"80\" x2=\"222.8\" y2=\"37.0\" stroke=\"#e59866\" stroke-width=\"2\"/><polygon points=\"222,30 226.9,37.6 219.1,38.5\" fill=\"#e59866\"/><text x=\"215\" y=\"20\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">some heat goes out</text></svg>",
+       "say": "The earth absorbs solar energy and gives back heat. Green house gases trap much of that heat. So the temperature rises."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Ozone and the green house effect",
+     "items": [
+      "The **ozone layer** is in the lower part of the stratosphere. It protects living things from ultraviolet (UV-B) rays.",
+      "**CFC** is a danger to the ozone layer. So its production must be controlled or banned.",
+      "**Green house gases:** CO₂, nitrous oxide, methane and CFC.",
+      "A small amount of CO₂ is useful. It keeps the earth warm.",
+      "**If it increases:** global warming, change of climate, loss of crops, melting of glaciers, rise in sea level."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Acid rain",
+   "goal": "From fuel to acidic rain",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 170\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"5\" y=\"14\" width=\"110\" height=\"48\" fill=\"#f5cba7\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"60\" y=\"34\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Fuel burns</text><text x=\"60\" y=\"52\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">coal, oil, wood</text><rect x=\"160\" y=\"14\" width=\"110\" height=\"48\" fill=\"#d5d8dc\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"215\" y=\"34\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Oxides</text><text x=\"215\" y=\"52\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">sulphur, nitrogen</text><rect x=\"315\" y=\"14\" width=\"110\" height=\"48\" fill=\"#aed6f1\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"370\" y=\"34\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Acids in rain</text><text x=\"370\" y=\"52\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">sulphuric, nitric</text><line x1=\"117\" y1=\"38\" x2=\"151.0\" y2=\"38.0\" stroke=\"#222\" stroke-width=\"2\"/><polygon points=\"158,38 149.9,41.9 149.9,34.1\" fill=\"#222\"/><line x1=\"272\" y1=\"38\" x2=\"306.0\" y2=\"38.0\" stroke=\"#222\" stroke-width=\"2\"/><polygon points=\"313,38 304.9,41.9 304.9,34.1\" fill=\"#222\"/><line x1=\"335\" y1=\"66\" x2=\"328.7\" y2=\"91.2\" stroke=\"#1e6bd6\" stroke-width=\"1.6\"/><polygon points=\"327,98 325.2,89.2 332.8,91.1\" fill=\"#1e6bd6\"/><line x1=\"358\" y1=\"66\" x2=\"351.7\" y2=\"91.2\" stroke=\"#1e6bd6\" stroke-width=\"1.6\"/><polygon points=\"350,98 348.2,89.2 355.8,91.1\" fill=\"#1e6bd6\"/><line x1=\"381\" y1=\"66\" x2=\"374.7\" y2=\"91.2\" stroke=\"#1e6bd6\" stroke-width=\"1.6\"/><polygon points=\"373,98 371.2,89.2 378.8,91.1\" fill=\"#1e6bd6\"/><line x1=\"404\" y1=\"66\" x2=\"397.7\" y2=\"91.2\" stroke=\"#1e6bd6\" stroke-width=\"1.6\"/><polygon points=\"396,98 394.2,89.2 401.8,91.1\" fill=\"#1e6bd6\"/><rect x=\"5\" y=\"104\" width=\"420\" height=\"58\" fill=\"#fdedec\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"215\" y=\"127\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Soil and lakes turn acidic, aquatic animals die</text><text x=\"215\" y=\"149\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Buildings, statues and bridges wear away</text></svg>",
+       "say": "Burning of fuel gives oxides of sulphur and nitrogen. They mix with rain water and form acids. These harm soil, water and buildings."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Acid rain",
+     "items": [
+      "Acids formed: **sulphuric, nitrous and nitric acid**.",
+      "Acidity of soil and water increases. Aquatic animals, plants and forests are harmed.",
+      "Buildings, statues, bridges and wire fences are eroded.",
+      "The heavy metals **cadmium and mercury** are absorbed by plants and enter the food chain.",
+      "Traces of metal and plastic from water pipes get into drinking water."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Air quality and preventive measures",
+   "goal": "What is measured",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Air quality and preventive measures",
+     "items": [
+      "**Air quality index:** SO₂, CO, NO₂, ozone near the ground and particulate matter are measured every day. **Oxygen is not measured.**",
+      "Boards showing the index are displayed in busy squares of big cities."
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Measures to prevent air pollution",
+     "items": [
+      "Use filters and arresters in factories.",
+      "Dispose of waste properly.",
+      "Control atomic tests and chemical weapons.",
+      "Control or ban the production of CFC."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Water pollutants",
+   "goal": "Biological, inorganic, organic",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Three groups",
+     "head": [
+      "Group",
+      "Examples"
+     ],
+     "rows": [
+      [
+       "Biological",
+       "Algae, bacteria, viruses, parasites"
+      ],
+      [
+       "Inorganic",
+       "Fine sand, soil particles, salts, arsenic, cadmium, lead, mercury"
+      ],
+      [
+       "Organic",
+       "Weedicides, insecticides, fertilizers, sewage, industrial effluents"
+      ]
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Reasons and effects of water pollution",
+   "goal": "How a river gets polluted",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Reasons and effects of water pollution",
+     "items": [
+      "**Natural:** aquatic weeds, decomposing matter, mud, soil erosion, fungi, algae and nematodes.",
+      "**Manmade:** domestic sewage, industrial effluent, oil spillage, fertilizers and pesticides, washing of clothes, floral offerings, water from thermal power plants.",
+      "A **layer of oil** spreads on water. So aquatic animals get less oxygen.",
+      "When **aquatic weeds** grow, the oxygen in water decreases.",
+      "Waste water of the leather industry flows into the **Palar** river in Tamil Nadu. So it is called the gutter river."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Effects",
+     "head": [
+      "On whom",
+      "What happens"
+     ],
+     "rows": [
+      [
+       "Human beings",
+       "Diarrhoea, jaundice, typhoid, skin diseases; ailments of liver, kidneys and brain"
+      ],
+      [
+       "Ecosystem",
+       "Dissolved oxygen decreases, salts increase, aquatic animals die"
+      ],
+      [
+       "Other",
+       "Colour, smell and taste of water change"
+      ]
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Soil pollution",
+   "goal": "How the three pollutions are related",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Soil pollution",
+     "items": [
+      "Salty and acidic water from factories makes the soil **infertile**.",
+      "Radioactive substances pass through the food chain: soil, crops, water and man.",
+      "Toxic substances leach down to the **groundwater**."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "One act, three effects",
+     "head": [
+      "Act",
+      "Soil",
+      "Water",
+      "Air"
+     ],
+     "rows": [
+      [
+       "Dumping waste in the open",
+       "Pathogens grow",
+       "They flow into water",
+       "Foul smell"
+      ],
+      [
+       "Too much spraying and fertilizer",
+       "Chemicals collect",
+       "Chemicals mix with water",
+       "Spray mixes with air"
+      ],
+      [
+       "Human waste in the open",
+       "Soil polluted",
+       "Water polluted",
+       "Gases and foul smell"
+      ]
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Laws for pollution control",
+   "goal": "1974, 1981, 1986",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Act and year",
+     "head": [
+      "Act",
+      "Year"
+     ],
+     "rows": [
+      [
+       "Water Pollution (Prevention and Control) Act",
+       "1974"
+      ],
+      [
+       "Air Pollution (Prevention and Control) Act",
+       "1981"
+      ],
+      [
+       "Environmental Protection Act",
+       "1986"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "The **Maharashtra Pollution Control Board** and the **Central Pollution Control Board** supervise whether the laws are followed.",
+      "There are separate rules for biomedical waste, solid waste and sound pollution."
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Air pollutant → Effect",
+   "goal": "6 rows, from the book",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Air pollutant → Effect",
+     "head": [
+      "Air pollutant",
+      "Effect",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Sulphur dioxide (SO₂)",
+       "Irritation of eyes and respiratory tract, cough",
+       "Factories that burn coal and mineral oil"
+      ],
+      [
+       "Carbon monoxide (CO)",
+       "Lowered oxygen carrying capacity of blood",
+       "Smoke of vehicles and factories"
+      ],
+      [
+       "Oxides of nitrogen",
+       "Irritation of lungs and respiratory tract",
+       "Smoke of vehicles"
+      ],
+      [
+       "Dust",
+       "Silicosis",
+       "Industries and vehicles"
+      ],
+      [
+       "Methane (CH₄)",
+       "Poisoning, skin cancer, asthma",
+       "Gas leakage in factories"
+      ],
+      [
+       "Pesticides",
+       "Mental weakness",
+       "Production and use of pesticides"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "Pairs: SO₂ = irritation of eyes and respiratory tract, cough; CO = lowered oxygen carrying capacity of blood; NO₂ = irritation of lungs; dust = silicosis."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Pairs: SO₂ = irritation of eyes and respiratory tract, cough; CO = lowered oxygen carrying capacity"
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Act → Year",
+   "goal": "3 rows, from the book",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Act → Year",
+     "head": [
+      "Act",
+      "Year",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Water Pollution (Prevention and Control) Act",
+       "1974",
+       "The earliest of the three"
+      ],
+      [
+       "Air Pollution (Prevention and Control) Act",
+       "1981",
+       "After the water act"
+      ],
+      [
+       "Environmental Protection Act",
+       "1986",
+       "After the Bhopal accident (1984)"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "Years of the acts in order: water 1974 → air 1981 → environment 1986. \"Water first, air next, everything last.\""
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Years of the acts in order: water 1974 → air 1981 → environment 1986. \"Water first,"
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Event → Details",
+   "goal": "4 rows, from the book",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Event → Details",
+     "head": [
+      "Event",
+      "Details",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Bhopal gas accident",
+       "2 December 1984: about eight thousand people died due to gas leakage",
+       "The worst industrial accident ever"
+      ],
+      [
+       "London smog",
+       "5 to 9 December 1952: smoke of coal mixed with fog",
+       "Its shadow stayed for 5 days"
+      ],
+      [
+       "Pittsburgh, the \"Black City\"",
+       "1948: smoke made the day look like night",
+       "Smoke and soot"
+      ],
+      [
+       "Palar river (Tamil Nadu)",
+       "Called the \"gutter river\" because of waste water from tanning centres",
+       "Industrial waste water"
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Bhopal gas accident: 2 December 1984: about eight thousand people died due to gas leakage."
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Water pollutant → Group",
+   "goal": "9 rows, from the book",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Water pollutant → Group",
+     "head": [
+      "Water pollutant",
+      "Group",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Bacteria",
+       "Biological water pollutants",
+       "They spread diseases"
+      ],
+      [
+       "Viruses",
+       "Biological water pollutants",
+       "Living impurity"
+      ],
+      [
+       "Algae",
+       "Biological water pollutants",
+       "Too much growth makes the water unclean"
+      ],
+      [
+       "Arsenic",
+       "Inorganic water pollutants",
+       "Heavy poisonous compounds"
+      ],
+      [
+       "Lead",
+       "Inorganic water pollutants",
+       "Compound of a metal"
+      ],
+      [
+       "Fine particles of soil",
+       "Inorganic water pollutants",
+       "Suspended non-living particles"
+      ],
+      [
+       "Insecticides",
+       "Organic water pollutants",
+       "They flow in from farms"
+      ],
+      [
+       "Weedicides",
+       "Organic water pollutants",
+       "Chemicals used in farming"
+      ],
+      [
+       "Sewage",
+       "Organic water pollutants",
+       "Domestic and industrial"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "Know the group: biological = algae, bacteria, viruses, parasites; inorganic = sand, soil, arsenic, lead, mercury; organic = insecticides, weedicides, fertilizers, sewage."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Know the group: biological = algae, bacteria, viruses, parasites; inorganic = sand, soil, arsenic, lead, mercury;"
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "Correct and wrong statements",
+   "goal": "One changed word makes a statement wrong",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Statements",
+     "head": [
+      "Correct ✓",
+      "Wrong ✗ (the trap)"
+     ],
+     "rows": [
+      [
+       "The ozone layer protects living things from the ultraviolet rays of the Sun.",
+       "The ozone layer completely blocks the visible light of the Sun."
+      ],
+      [
+       "CO₂, nitrous oxide, methane and CFC are green house gases.",
+       "Oxygen and nitrogen are the main green house gases."
+      ],
+      [
+       "In acid rain, acids are formed from the oxides of sulphur and nitrogen.",
+       "In acid rain, the acid is formed from oxygen."
+      ],
+      [
+       "Acid rain causes erosion of buildings, statues and metal idols.",
+       "Acid rain makes buildings stronger."
+      ],
+      [
+       "Global warming melts the glaciers and raises the sea level.",
+       "Global warming lowers the sea level."
+      ],
+      [
+       "Air pollution closes the stomata of plants.",
+       "Air pollution increases photosynthesis in plants."
+      ],
+      [
+       "Volcanic eruptions, earthquakes and forest fires are natural reasons of air pollution.",
+       "A volcanic eruption is a manmade reason of air pollution."
+      ],
+      [
+       "SO₂, CO, NO₂, ozone and particulate matter are measured for the air quality index.",
+       "Only temperature is measured for the air quality index."
+      ],
+      [
+       "Polluted water causes diarrhoea, jaundice and typhoid.",
+       "Polluted water does not cause any disease."
+      ],
+      [
+       "Excessive use of chemical fertilizers pollutes both soil and water.",
+       "Chemical fertilizers have nothing to do with soil pollution."
+      ],
+      [
+       "Pollution control boards supervise whether the pollution laws are followed.",
+       "Nobody supervises whether the pollution laws are followed."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "In every statement look closely at who, what and when."
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "Correct order",
+   "goal": "What comes first, what comes next",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Order",
+     "items": [
+      "**How acid rain is formed:** Coal, wood and mineral oil burn → Oxides of sulphur and nitrogen go into the air → They mix with rain water and form acids → Acidic rain or snow falls"
+     ]
+    }
+   ],
+   "say": [
+    "How acid rain is formed: Coal, wood and mineral oil burn, Oxides of sulphur and nitrogen"
+   ],
+   "n": 20
+  },
+  {
+   "t": "step",
+   "title": "Assertion and reason",
+   "goal": "Is the reason right, and is it the real reason?",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Examples",
+     "head": [
+      "Assertion (A)",
+      "Reason (R)",
+      "Verdict"
+     ],
+     "rows": [
+      [
+       "CO causes headache and tiredness.",
+       "Carbon monoxide lowers the oxygen carrying capacity of blood.",
+       "Both correct, R explains A. The body gets less oxygen"
+      ],
+      [
+       "Depletion of the ozone layer is dangerous.",
+       "The ozone layer protects us from ultraviolet rays.",
+       "Both correct, R explains A. Ultraviolet rays increase skin diseases"
+      ],
+      [
+       "Acid rain is harmful to aquatic animals.",
+       "Acid rain increases the acidity of the water in lakes.",
+       "Both correct, R explains A. The balance of the ecosystem is disturbed"
+      ],
+      [
+       "The green house effect is completely harmful.",
+       "CO₂ absorbs solar energy and keeps the earth warm.",
+       "A wrong, R correct. A small effect is useful; global warming occurs when it increases"
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "First see whether the assertion is right, then the reason, and last whether that reason explains it."
+   ],
+   "n": 21
+  },
+  {
+   "t": "step",
+   "title": "Types of questions and how to solve them",
+   "goal": "Know the type, then use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Type",
+      "How to know it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Pollutant and effect",
+       "Pairs, or the wrong pair",
+       "CO blood, dust silicosis, NO₂ lungs"
+      ],
+      [
+       "Group of green house gases",
+       "Four groups are given",
+       "Leave out the group with O₂ or N₂"
+      ],
+      [
+       "What the index does not measure",
+       "Five things are measured",
+       "Oxygen is not measured"
+      ],
+      [
+       "Act and year",
+       "1974, 1981, 1986",
+       "Order: water, air, environment"
+      ],
+      [
+       "Type of pollution",
+       "A sentence from daily life",
+       "Breath = air; stomach = water; crop = soil"
+      ],
+      [
+       "Group of a water pollutant",
+       "Lead, algae, sewage",
+       "Living = biological; metal and soil = inorganic"
+      ]
+     ]
+    }
+   ],
+   "n": 22
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "Follow every step",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "\"Vomiting and loose motions occur after eating pani puri.\" Which pollution?",
+       "Stomach trouble comes from unclean water → **water pollution**."
+      ],
+      [
+       "\"People working in a busy square feel short of breath.\" Which pollution?",
+       "They breathe in vehicular smoke → **air pollution**."
+      ],
+      [
+       "\"Crops do not grow in this soil.\" Which pollution?",
+       "The fertility has decreased → **soil pollution**."
+      ],
+      [
+       "Which is the correct group of green house gases: (O₂, N₂, H₂) or (CO₂, CH₄, N₂O)?",
+       "O₂ and N₂ do not trap heat → **CO₂, CH₄, N₂O**."
+      ],
+      [
+       "Wrong pair: CO – blood, SO₂ – irritation of eyes, NO₂ – silicosis.",
+       "Silicosis is caused by dust → **NO₂ – silicosis**."
+      ],
+      [
+       "How many years after the water act did the Environmental Protection Act come?",
+       "1986 − 1974 → **12 years**."
+      ],
+      [
+       "\"Washing clothes in running river water does not pollute it.\" True or false?",
+       "Soap and dirt mix with the water → **false**."
+      ],
+      [
+       "\"More the use of electric appliances, more the pollution.\" True or false?",
+       "Much of our electricity is made by burning coal → **true**."
+      ],
+      [
+       "Odd one out: lead, mercury, arsenic, algae.",
+       "The first three are inorganic. Algae are living → **algae**."
+      ]
+     ]
+    }
+   ],
+   "n": 23
+  },
+  {
+   "t": "step",
+   "title": "Try it yourself",
+   "goal": "Cover the answer and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "14 questions, answer in brackets",
+     "items": [
+      "What causes silicosis? [Dust]",
+      "Which gas lowers the oxygen carrying capacity of blood? [CO]",
+      "In which layer of the atmosphere is the ozone layer? [Stratosphere]",
+      "From which rays does ozone protect us? [Ultraviolet]",
+      "Which metals enter the food chain due to acid rain? [Cadmium, mercury]",
+      "Which gas is not measured for the index? [Oxygen]",
+      "Year of the Bhopal accident? [1984]",
+      "Which was the \"Black City\"? [Pittsburgh]",
+      "Which is the gutter river? [Palar]",
+      "Year of the air pollution act? [1981]",
+      "To which group of water pollutants do insecticides belong? [Organic]",
+      "Are pollen grains natural or manmade pollutants? [Natural]",
+      "Three diseases caused by polluted water? [Diarrhoea, jaundice, typhoid]",
+      "What do smoke and fog make together? [Smog]"
+     ]
+    }
+   ],
+   "n": 24
+  },
+  {
+   "t": "step",
+   "title": "Revision: the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is ready",
+     "items": [
+      "Too much of a pollutant is harmful.",
+      "CO acts on blood, SO₂ on eyes and breathing, dust causes silicosis.",
+      "Green house gases: CO₂, CH₄, N₂O, CFC.",
+      "Acid rain: oxides of sulphur and nitrogen.",
+      "Index: SO₂, CO, NO₂, ozone, particulate matter.",
+      "Water pollutants: biological, inorganic, organic.",
+      "Acts: water 1974, air 1981, environment 1986."
+     ]
+    }
+   ],
+   "n": 25
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Order of the acts",
+       "Water, air, environment: 74, 81, 86."
+      ],
+      [
+       "Two ozones",
+       "The upper layer protects. Ozone near the ground is a pollutant."
+      ],
+      [
+       "Source or effect",
+       "Acid rain and silicosis are effects. Factories and vehicles are sources."
+      ],
+      [
+       "Know the group",
+       "Is it living? Then it is biological."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 26
+  },
+  {
+   "t": "trap",
+   "title": "Common mistakes",
+   "items": [
+    "The green house effect is not fully bad. Its increase is bad.",
+    "CO and CO₂ are different. It is CO that affects the blood.",
+    "Oxygen and nitrogen are not green house gases.",
+    "Ozone depletion and global warming are two separate problems.",
+    "CO (monoxide) affects the blood; CO₂ is a green house gas. Do not mix up the two.",
+    "The air pollution act is of 1981, not 1974. The one of 1974 is for water.",
+    "Insecticides are chemicals, but they are in the group of organic water pollutants, not inorganic.",
+    "Natural pollutants are destroyed in due course of time; manmade ones (plastic, pesticides) are not."
+   ]
+  }
+ ]
+}

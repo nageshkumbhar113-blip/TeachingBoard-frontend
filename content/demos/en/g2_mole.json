@@ -1,0 +1,36 @@
+{
+ "kind": "g2_mole",
+ "items": [
+  {
+   "title": "Pure gold from the carat",
+   "goal": "Pure gold = mass × carat ÷ 24",
+   "demo": {
+    "title": "How much pure gold",
+    "q": "How much pure gold is there in a 12 gram ornament of 22 carat gold?",
+    "opts": {
+     "A": "11 g",
+     "B": "12 g",
+     "C": "10 g",
+     "D": "22 g"
+    },
+    "steps": [
+     {
+      "h": "Step 1: 24 carat = pure",
+      "board": [
+       "22 carat means 22 parts of gold out of 24"
+      ]
+     },
+     {
+      "h": "Step 2: multiply",
+      "board": [
+       "12 × 22 ÷ 24 = 11 g"
+      ]
+     }
+    ],
+    "answer": "So the correct answer is A, 11 g.",
+    "trap": "12 g is the whole ornament. A little of another metal is mixed in it.",
+    "tip": "Molecular mass: add (atomic mass × number of atoms), for example H₂O = 2 + 16 = 18."
+   }
+  }
+ ]
+}

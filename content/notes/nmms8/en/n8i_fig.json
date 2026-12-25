@@ -1,0 +1,888 @@
+{
+ "id": "n8i_fig",
+ "lesson": "आकृती मालिका, सहसंबंध, विसंगत व मोजणी",
+ "full": 1,
+ "title": "Figures: series, relation, odd one, hidden figure and counting",
+ "sub": "Figure series, relation, odd figure, completing, hidden and same figures, counting figures",
+ "read_min": 50,
+ "paper_q": "About 8 questions",
+ "src": "Balbharati Std 7-8 (own words); past NMMS papers 2020-2026",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 2,
+     "topic": "Counting figures",
+     "form": "Solve the example",
+     "keys": [
+      "countPair"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Counting triangles and quadrilaterals in a figure",
+     "form": "Solve the example",
+     "keys": [
+      "r7triQuad"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Group of figures: the matching figure (sides and dots)",
+     "form": "Solve the example",
+     "keys": [
+      "r7figGroup"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Find the same figure",
+     "form": "Solve the example",
+     "keys": [
+      "sameFig"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Figures: series, relation, odd one, hidden figure and counting",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "What to see in a figure: seven marks"
+      },
+      {
+       "h": "Figure series"
+      },
+      {
+       "h": "Relation between figures"
+      },
+      {
+       "h": "Odd figure and group of figures"
+      },
+      {
+       "h": "Complete the figure"
+      },
+      {
+       "h": "Hidden and same figures"
+      },
+      {
+       "h": "Counting triangles"
+      },
+      {
+       "h": "Counting squares, rectangles and quadrilaterals"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Definitions",
+     "items": [
+      "**Figure series:** figures that change by a fixed rule.",
+      "**Relation:** using the change of the first pair on the second pair.",
+      "**Odd figure:** the figure that does not follow the rule of the group.",
+      "**Hidden figure:** the given small figure that lies in the lines of a big figure.",
+      "**Clockwise:** top → right → bottom → left.",
+      "**Quadrilateral:** a closed figure with four sides. Squares and rectangles are quadrilaterals too."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "What to see in a figure",
+   "goal": "A list of seven marks",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "What to see in a figure",
+     "items": [
+      "Look at only **one mark** at a time. If you look at all together, you get mixed up.",
+      "After each mark strike out the options that do not match."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Seven marks",
+     "head": [
+      "Mark",
+      "Question to ask",
+      "Usual change"
+     ],
+     "rows": [
+      [
+       "direction",
+       "Where is the arrow or tip?",
+       "45°, 90° or 180°"
+      ],
+      [
+       "place",
+       "Where did the dot or part move?",
+       "one or two corners ahead"
+      ],
+      [
+       "number",
+       "How many sides, lines, dots?",
+       "+1, −1, +2"
+      ],
+      [
+       "colour",
+       "Black, white or with lines?",
+       "exchanged"
+      ],
+      [
+       "shape",
+       "Circle, triangle, square?",
+       "changes in order"
+      ],
+      [
+       "inside and outside",
+       "Which shape is inside?",
+       "exchanged"
+      ],
+      [
+       "image",
+       "Is it reversed?",
+       "mirror or water"
+      ]
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Figure series",
+   "goal": "Each part has its own rule",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 432 132\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"8\" y=\"10\" width=\"72\" height=\"72\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"2\"/><g transform=\"translate(44 46) rotate(0)\"><path d=\"M0 22 L0 -14\" stroke=\"#1e6bd6\" stroke-width=\"4\"/><polygon points=\"0,-26 -8,-12 8,-12\" fill=\"#1e6bd6\"/></g><circle cx=\"18\" cy=\"20\" r=\"6\" fill=\"#c0392b\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"44\" y=\"102\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">1</text><rect x=\"93\" y=\"10\" width=\"72\" height=\"72\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"2\"/><g transform=\"translate(129 46) rotate(45)\"><path d=\"M0 22 L0 -14\" stroke=\"#1e6bd6\" stroke-width=\"4\"/><polygon points=\"0,-26 -8,-12 8,-12\" fill=\"#1e6bd6\"/></g><circle cx=\"155\" cy=\"20\" r=\"6\" fill=\"#c0392b\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"129\" y=\"102\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">2</text><rect x=\"178\" y=\"10\" width=\"72\" height=\"72\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"2\"/><g transform=\"translate(214 46) rotate(90)\"><path d=\"M0 22 L0 -14\" stroke=\"#1e6bd6\" stroke-width=\"4\"/><polygon points=\"0,-26 -8,-12 8,-12\" fill=\"#1e6bd6\"/></g><circle cx=\"240\" cy=\"72\" r=\"6\" fill=\"#c0392b\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"214\" y=\"102\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">3</text><rect x=\"263\" y=\"10\" width=\"72\" height=\"72\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"2\"/><g transform=\"translate(299 46) rotate(135)\"><path d=\"M0 22 L0 -14\" stroke=\"#1e6bd6\" stroke-width=\"4\"/><polygon points=\"0,-26 -8,-12 8,-12\" fill=\"#1e6bd6\"/></g><circle cx=\"273\" cy=\"72\" r=\"6\" fill=\"#c0392b\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"299\" y=\"102\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">4</text><rect x=\"348\" y=\"10\" width=\"72\" height=\"72\" fill=\"#e9f7ef\" stroke=\"#1e7d32\" stroke-width=\"2\"/><g transform=\"translate(384 46) rotate(180)\"><path d=\"M0 22 L0 -14\" stroke=\"#1e6bd6\" stroke-width=\"4\"/><polygon points=\"0,-26 -8,-12 8,-12\" fill=\"#1e6bd6\"/></g><circle cx=\"358\" cy=\"20\" r=\"6\" fill=\"#c0392b\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"384\" y=\"102\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"13\">Answer</text><text x=\"216\" y=\"124\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">Arrow 45° clockwise, dot to the next corner</text></svg>",
+       "say": "The arrow turns forty five degrees clockwise each time. The dot goes to the next corner each time. So in the fifth figure the arrow points down and the dot is again at the top left corner."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Figure series",
+     "items": [
+      "Step 1: rule of the arrow. 0°, 45°, 90°, 135° → next 180°, that is, down.",
+      "Step 2: rule of the dot. Top left, top right, bottom right, bottom left → again top left.",
+      "Step 3: choose the option in which both match.",
+      "A figure that turns by **45°** comes back after 8 steps. One that turns by **90°** comes back after 4 steps.",
+      "**Growing change:** it may also turn by 45°, 90°, 135°, 180°. Measure the differences too.",
+      "**Alternate figures:** the first, third and fifth may be a separate series."
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "**If a middle figure is missing,** check with the one before and the one after.",
+      "**If a far figure is asked,** count the steps. The 11th figure means 10 steps. For four corners divide 10 by 4, remainder 2."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Relation between figures",
+   "goal": "Say the change of the first pair in words",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 432 120\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"14\" y=\"16\" width=\"64\" height=\"64\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"46\" cy=\"48\" r=\"18\" fill=\"#f9e79f\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"98\" y=\"54\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"24\">:</text><circle cx=\"150\" cy=\"48\" r=\"33\" fill=\"#f9e79f\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"134\" y=\"32\" width=\"32\" height=\"32\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"212\" y=\"54\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"24\">::</text><path d=\"M272.0 16.0 L306.6 76.0 L237.4 76.0 Z\" fill=\"#a9dfbf\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"272\" cy=\"58\" r=\"13\" fill=\"#f9e79f\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"328\" y=\"54\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"24\">:</text><circle cx=\"384\" cy=\"48\" r=\"33\" fill=\"#f9e79f\" stroke=\"#1e7d32\" stroke-width=\"2\"/><path d=\"M384.0 31.0 L401.3 61.0 L366.7 61.0 Z\" fill=\"#a9dfbf\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"216\" y=\"110\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">Inner and outer shapes are exchanged</text></svg>",
+       "say": "There is a circle in a square, and it became a square in a circle. So a circle in a triangle becomes a triangle in a circle."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Relation between figures",
+     "items": [
+      "Say the change of the first pair in **one sentence**. Then use it on the third figure.",
+      "Usual changes: a 90° turn, inside and outside exchanged, colours exchanged, half a part lost, one side more.",
+      "Two changes may come together. For example, the shape turns **and** the colour changes.",
+      "One option mostly has one change done and the other left out. That is the trap."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Odd figure and group of figures",
+   "goal": "One rule for three figures",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 432 126\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><path d=\"M60.0 12.0 L99.8 81.0 L20.2 81.0 Z\" fill=\"#f4ecf7\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"60\" cy=\"43\" r=\"3.6\" fill=\"#c0392b\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"75\" cy=\"58\" r=\"3.6\" fill=\"#c0392b\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"60\" cy=\"73\" r=\"3.6\" fill=\"#c0392b\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"45\" cy=\"58\" r=\"3.6\" fill=\"#c0392b\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"60\" y=\"114\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">3 sides, 4 dots</text><path d=\"M166.0 8.0 L208.0 50.0 L166.0 92.0 L124.0 50.0 Z\" fill=\"#f4ecf7\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"166\" cy=\"35\" r=\"3.6\" fill=\"#c0392b\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"180.2658477444273\" cy=\"45.36474508437579\" r=\"3.6\" fill=\"#c0392b\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"174.8167787843871\" cy=\"62.135254915624216\" r=\"3.6\" fill=\"#c0392b\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"157.18322121561292\" cy=\"62.135254915624216\" r=\"3.6\" fill=\"#c0392b\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"151.7341522555727\" cy=\"45.36474508437579\" r=\"3.6\" fill=\"#c0392b\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"166\" y=\"114\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">4 sides, 5 dots</text><path d=\"M272.0 8.0 L311.9 37.0 L296.7 84.0 L247.3 84.0 L232.1 37.0 Z\" fill=\"#f4ecf7\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"272\" cy=\"35\" r=\"3.6\" fill=\"#c0392b\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"284.9903810567666\" cy=\"42.5\" r=\"3.6\" fill=\"#c0392b\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"284.9903810567666\" cy=\"57.5\" r=\"3.6\" fill=\"#c0392b\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"272\" cy=\"65\" r=\"3.6\" fill=\"#c0392b\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"259.0096189432334\" cy=\"57.50000000000001\" r=\"3.6\" fill=\"#c0392b\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"259.0096189432334\" cy=\"42.5\" r=\"3.6\" fill=\"#c0392b\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"272\" y=\"114\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">5 sides, 6 dots</text><path d=\"M378.0 8.0 L414.4 29.0 L414.4 71.0 L378.0 92.0 L341.6 71.0 L341.6 29.0 Z\" fill=\"#f4ecf7\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"378\" cy=\"35\" r=\"3.6\" fill=\"#c0392b\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"389.72747223702044\" cy=\"40.647652972119\" r=\"3.6\" fill=\"#c0392b\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"392.6239186827274\" cy=\"53.33781400934472\" r=\"3.6\" fill=\"#c0392b\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"384.50825608676337\" cy=\"63.514533018536284\" r=\"3.6\" fill=\"#c0392b\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"371.49174391323663\" cy=\"63.514533018536284\" r=\"3.6\" fill=\"#c0392b\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"363.3760813172726\" cy=\"53.33781400934472\" r=\"3.6\" fill=\"#c0392b\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"366.27252776297956\" cy=\"40.647652972119\" r=\"3.6\" fill=\"#c0392b\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"378\" y=\"114\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">6 sides, 7 dots</text></svg>",
+       "say": "Each figure has one dot more than its sides. A figure with seven sides needs eight dots."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Odd figure and group of figures",
+     "items": [
+      "Count the sides, count the dots, then find the **relation**.",
+      "Rule of the group above: dots = sides + 1. So 7 sides → **8** dots.",
+      "For the **odd** figure test the same thing. Where does the relation of sides and dots break?",
+      "A usual kind: three figures fit on each other when turned, and one is a mirror image."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "When you look for the odd one",
+     "head": [
+      "Check",
+      "Example"
+     ],
+     "rows": [
+      [
+       "straight lines or curves",
+       "a circle among triangle, square, pentagon"
+      ],
+      [
+       "number of sides even or odd",
+       "5 among 4, 6, 8"
+      ],
+      [
+       "symmetry",
+       "one shape not symmetric among symmetric ones"
+      ],
+      [
+       "equal parts",
+       "one with unequal parts among equal ones"
+      ],
+      [
+       "direction of turning",
+       "three clockwise, one the other way"
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Complete the figure",
+   "goal": "Matching lines and symmetry",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Complete the figure",
+     "items": [
+      "Step 1: look at the lines that reach the **edges** of the missing box. They must go on in the same way.",
+      "Step 2: look at the part opposite or beside it. The figure is mostly **symmetric**.",
+      "If the top left part is given, the top right part is its **mirror** image.",
+      "The bottom left part is its **water** image.",
+      "Step 3: if the design turns, each quarter is turned by 90°."
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "**3 × 3 boxes:** in each row and column the same three shapes come once each. Find the missing shape from both.",
+      "Sometimes the first and second boxes together make the third.",
+      "A line that is in both boxes may stay or go. Test the rule in the first two rows."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Hidden and same figures",
+   "goal": "Check part by part",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 432 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><path d=\"M30 100 L30 40 L70 60 L110 40 L110 100\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"4\"/><text x=\"70\" y=\"134\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Given figure</text><line x1=\"136\" y1=\"70\" x2=\"169.0\" y2=\"70.0\" stroke=\"#1e7d32\" stroke-width=\"3\"/><polygon points=\"176,70 167.9,73.9 167.9,66.1\" fill=\"#1e7d32\"/><rect x=\"210\" y=\"14\" width=\"200\" height=\"100\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"210\" y1=\"14\" x2=\"410\" y2=\"114\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"410\" y1=\"14\" x2=\"210\" y2=\"114\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"270\" y1=\"14\" x2=\"270\" y2=\"114\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"350\" y1=\"14\" x2=\"350\" y2=\"114\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M270 104 L270 44 L310 64 L350 44 L350 104\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"4\"/><text x=\"310\" y=\"134\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Hidden in the big figure</text></svg>",
+       "say": "The red figure on the left is hidden in the lines of the big figure. Its shape and direction are the same."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Hidden and same figures",
+     "items": [
+      "**Hidden figure:** choose the most special **angle** or corner of the given figure. Find it in the big figure.",
+      "From there follow the lines one by one. If a line breaks, that option is out.",
+      "Do not turn the figure. If the question does not say so, the direction must be the **same**.",
+      "**Same figure:** do not look at the whole figure at once. Start from the top left corner.",
+      "Check one part in all four options. Strike out those that do not match. Then take the next part.",
+      "The difference is mostly small: place of a dot, direction of a line, a black part or one line less."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Counting triangles",
+   "goal": "Give names or use a formula",
+   "min": 7,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 432 186\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><path d=\"M100 20 L20 150 L180 150 Z\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"60\" y1=\"85\" x2=\"140\" y2=\"85\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"100\" y1=\"20\" x2=\"100\" y2=\"150\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"100\" y=\"14\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"14\">A</text><text x=\"10\" y=\"160\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"14\">B</text><text x=\"190\" y=\"160\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"14\">C</text><text x=\"48\" y=\"86\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"14\">D</text><text x=\"152\" y=\"86\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"14\">E</text><text x=\"100\" y=\"168\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"14\">F</text><text x=\"110\" y=\"80\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"14\">G</text><text x=\"320\" y=\"40\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"16\">Triangles 6</text><text x=\"320\" y=\"62\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">ADG, AGE, ADE</text><text x=\"320\" y=\"82\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">ABF, AFC, ABC</text><text x=\"320\" y=\"116\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"16\">Quadrilaterals 3</text><text x=\"320\" y=\"138\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">DGFB, GECF, DECB</text></svg>",
+       "say": "There are three lines from the vertex A and two level lines. There are six triangles and three quadrilaterals."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Counting triangles",
+     "items": [
+      "**Method of names:** name the points A, B, C. First write the small triangles, then those of two parts, then the big ones.",
+      "**Lines from one vertex, base in n parts:** triangles = n(n + 1) ÷ 2.",
+      "**If there are level lines in it,** multiply by the number of level lines, with the base counted.",
+      "Figure above: base in 2 parts → 3. Level lines 2 → 3 × 2 = **6**."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Triangular grid (n parts on each side)",
+     "head": [
+      "n",
+      "Total triangles"
+     ],
+     "rows": [
+      [
+       "1",
+       "1"
+      ],
+      [
+       "2",
+       "5"
+      ],
+      [
+       "3",
+       "13"
+      ],
+      [
+       "4",
+       "27"
+      ],
+      [
+       "5",
+       "48"
+      ]
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Usual figures",
+     "head": [
+      "Figure",
+      "Triangles"
+     ],
+     "rows": [
+      [
+       "square with 2 diagonals",
+       "8"
+      ],
+      [
+       "square with 2 diagonals and 2 middle lines",
+       "16"
+      ],
+      [
+       "star with five points",
+       "10"
+      ],
+      [
+       "triangle with its 3 medians",
+       "16"
+      ]
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Counting squares, rectangles and quadrilaterals",
+   "goal": "Formulas for a grid",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 432 160\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"14\" y=\"14\" width=\"104\" height=\"104\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"14\" y1=\"14\" x2=\"118\" y2=\"118\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"118\" y1=\"14\" x2=\"14\" y2=\"118\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"66\" y=\"142\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">8 triangles</text><rect x=\"160\" y=\"14\" width=\"104\" height=\"104\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"160\" y1=\"14\" x2=\"264\" y2=\"118\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"264\" y1=\"14\" x2=\"160\" y2=\"118\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"212\" y1=\"14\" x2=\"212\" y2=\"118\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"160\" y1=\"66\" x2=\"264\" y2=\"66\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"212\" y=\"142\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">16 triangles</text><rect x=\"306\" y=\"14\" width=\"35\" height=\"35\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"306\" y=\"49\" width=\"35\" height=\"35\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"306\" y=\"84\" width=\"35\" height=\"35\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"341\" y=\"14\" width=\"35\" height=\"35\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"341\" y=\"49\" width=\"35\" height=\"35\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"341\" y=\"84\" width=\"35\" height=\"35\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"376\" y=\"14\" width=\"35\" height=\"35\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"376\" y=\"49\" width=\"35\" height=\"35\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"376\" y=\"84\" width=\"35\" height=\"35\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"358\" y=\"142\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">14 sq., 36 rect.</text></svg>",
+       "say": "A square with two diagonals has eight triangles. With two middle lines too it has sixteen. A three by three grid has fourteen squares and thirty six rectangles."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Counting squares, rectangles and quadrilaterals",
+     "items": [
+      "**Squares in an n × n grid:** 1² + 2² + … + n². 3 × 3 → 1 + 4 + 9 = 14.",
+      "**Rectangles in an m × n grid:** m(m + 1) ÷ 2 × n(n + 1) ÷ 2. 3 × 3 → 6 × 6 = 36.",
+      "Rectangles take in the **squares** too. Rectangles that are not squares = 36 − 14 = 22.",
+      "**Squares in a 3 × 4 grid:** 3×4 + 2×3 + 1×2 = 20.",
+      "Count **quadrilaterals** with names: of one part, of two parts, of three parts.",
+      "If there are n points on a straight line, line segments = n(n − 1) ÷ 2."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Table to learn by heart",
+     "head": [
+      "Grid",
+      "Squares",
+      "Rectangles"
+     ],
+     "rows": [
+      [
+       "2 × 2",
+       "5",
+       "9"
+      ],
+      [
+       "3 × 3",
+       "14",
+       "36"
+      ],
+      [
+       "4 × 4",
+       "30",
+       "100"
+      ],
+      [
+       "5 × 5",
+       "55",
+       "225"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "There are two questions on one figure. Use the list made for the first one for the second one too."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Formulae",
+   "goal": "all formulae in one table",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulae",
+     "head": [
+      "What",
+      "Formula",
+      "Signs / unit"
+     ],
+     "rows": [
+      [
+       "Base in n parts, one vertex",
+       "n(n + 1) ÷ 2",
+       "number of triangles"
+      ],
+      [
+       "With h level lines",
+       "h × n(n + 1) ÷ 2",
+       "h counts the base too"
+      ],
+      [
+       "Squares in an n × n grid",
+       "1² + 2² + … + n²",
+       "4 × 4 → 30"
+      ],
+      [
+       "Rectangles in an m × n grid",
+       "m(m + 1) ÷ 2 × n(n + 1) ÷ 2",
+       "squares counted too"
+      ],
+      [
+       "Line segments on a line",
+       "n(n − 1) ÷ 2",
+       "n points"
+      ],
+      [
+       "kth figure",
+       "(k − 1) steps",
+       "for 45° divide by 8, take the remainder"
+      ]
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Counting figures",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "The rule",
+     "items": [
+      "Count single, double and triple parts"
+     ]
+    }
+   ],
+   "say": [
+    "Count single, double and triple parts"
+   ],
+   "keys": [
+    "countPair"
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Counting triangles and quadrilaterals in a figure",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "Triangles 4, quadrilaterals 8 (the named list is in the steps)."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "Count with a written list — 1 minute is enough even in the paper."
+     ]
+    }
+   ],
+   "say": [
+    "Count in order: first one-part shapes, then two parts together, then three Give every point a"
+   ],
+   "keys": [
+    "r7triQuad"
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Group of figures: the matching figure (sides and dots)",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "Rule: dots = sides + 2. 8 sides → 10 dots → option C ✔."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "Touch each dot while counting."
+     ]
+    }
+   ],
+   "say": [
+    "Count each figure's sides and the dots inside. The group's figures share one link between sides"
+   ],
+   "keys": [
+    "r7figGroup"
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Find the same figure",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "Do not look at the whole figure at once: start with one part (e.g. the top-left corner) and check that part in all four options; strike out the misfits. Then the next part."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "Check part by part, and check the last option left once completely."
+     ]
+    }
+   ],
+   "say": [
+    "Like a \"spot the difference\" game: the options look almost the same, but one misses a"
+   ],
+   "keys": [
+    "sameFig"
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Types of questions and how to solve them",
+   "goal": "Know the type, then use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Type",
+      "How to know it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Figure series",
+       "Four figures, the next one?",
+       "See direction, place, number separately"
+      ],
+      [
+       "Relation",
+       "A : B :: C : ?",
+       "Say the change in one sentence"
+      ],
+      [
+       "Odd one or group",
+       "Four figures",
+       "Count sides and dots"
+      ],
+      [
+       "Complete the figure",
+       "One part is missing",
+       "Join the lines, see the symmetry"
+      ],
+      [
+       "Hidden or same",
+       "A small figure is given",
+       "Hold on to one angle"
+      ],
+      [
+       "Counting",
+       "2 questions on one figure",
+       "Formula or list of names"
+      ]
+     ]
+    }
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "Follow every step",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "An arrow points up. It turns 45° clockwise each time. What is its direction in the 7th figure?",
+       "6 steps. 6 × 45 = 270° → **left**."
+      ],
+      [
+       "A dot is at the top left corner. It moves one corner clockwise each time. Where is it in the 11th figure?",
+       "10 steps, remainder 2 after dividing by 4 → **bottom right corner**."
+      ],
+      [
+       "Figures: 3 sides 1 dot, 4 sides 2 dots, 5 sides 3 dots. What is the sixth?",
+       "Sides 3 + 5 = 8, dots 1 + 5 = 6 → **8 sides, 6 dots**."
+      ],
+      [
+       "An arrow points up. It turns clockwise by growing angles 45°, 90°, 135°, 180°. Where does it point in the 5th figure?",
+       "In all 450° = 360° + 90° → **right**."
+      ],
+      [
+       "The base of a triangle has 4 parts, with lines from the vertex. There are 3 level lines with the base. How many triangles?",
+       "4 × 5 ÷ 2 = 10. 10 × 3 → **30**."
+      ],
+      [
+       "How many squares are there in a 4 × 4 grid?",
+       "16 + 9 + 4 + 1 → **30**."
+      ],
+      [
+       "How many rectangles are there in a 3 × 4 grid?",
+       "6 × 10 → **60**."
+      ],
+      [
+       "How many rectangles in a 5 × 5 grid are not squares?",
+       "225 − 55 → **170**."
+      ],
+      [
+       "Each side of a triangular grid has 3 parts. How many triangles in all?",
+       "Small 9, with side two 3, big 1 → **13**."
+      ],
+      [
+       "There are 6 points on a line. How many line segments?",
+       "6 × 5 ÷ 2 → **15**."
+      ],
+      [
+       "Rule of a group: dots = twice the sides. How many dots in a hexagon?",
+       "6 × 2 → **12**."
+      ]
+     ]
+    }
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Try it yourself",
+   "goal": "Cover the answer and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "14 questions, answer in brackets",
+     "items": [
+      "A figure turns by 90°. After how many steps is it back? [4]",
+      "A figure turns by 45°. After how many steps is it back? [8]",
+      "Squares in a 2 × 2 grid? [5]",
+      "Rectangles in a 2 × 2 grid? [9]",
+      "Squares in a 3 × 3 grid? [14]",
+      "Square with 2 diagonals. Triangles? [8]",
+      "Base in 5 parts, one vertex. Triangles? [15]",
+      "Triangular grid with n = 4. Triangles? [27]",
+      "Total squares on a chessboard? [204]",
+      "Dots = sides + 1. In an octagon? [9]",
+      "5 points on a line. Line segments? [10]",
+      "An arrow points right. After a 180° turn? [left]",
+      "Triangles in a star with five points? [10]",
+      "Squares in a 3 × 4 grid? [20]"
+     ]
+    }
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "Revision: the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is ready",
+     "items": [
+      "Look at only one mark at a time.",
+      "Direction, place, number, colour, shape, inside-outside, image.",
+      "kth figure = k − 1 steps.",
+      "In a group count the sides and dots.",
+      "To complete a figure join the lines at the edges.",
+      "Hidden figure: hold on to one special angle.",
+      "Squares: sum of squares. Rectangles: product of two triangular numbers.",
+      "Count from small to big."
+     ]
+    }
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "5, 14, 30, 55",
+       "Squares in grids from 2 × 2 to 5 × 5."
+      ],
+      [
+       "9, 36, 100, 225",
+       "Rectangles in the same grids. They are the squares of 3, 6, 10, 15."
+      ],
+      [
+       "1, 5, 13, 27, 48",
+       "Triangles in a triangular grid."
+      ],
+      [
+       "Two options out with one mark",
+       "Check the direction of the arrow first. Mostly half the options go out."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 20
+  },
+  {
+   "t": "trap",
+   "title": "Common mistakes",
+   "items": [
+    "Do not forget the whole big figure while counting.",
+    "If \"how many quadrilaterals\" is asked, count squares and rectangles too.",
+    "The answer to \"how many rectangles\" takes in squares. Subtract only if it says \"not squares\".",
+    "The 7th figure means 6 steps, not 7.",
+    "Do not answer at once because one mark matches. Check the second mark too.",
+    "Choosing because it \"looks the same\" at first glance — the difference hides in one small mark or its place."
+   ]
+  }
+ ]
+}

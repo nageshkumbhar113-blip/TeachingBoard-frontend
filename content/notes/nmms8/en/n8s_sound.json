@@ -1,0 +1,1084 @@
+{
+ "id": "n8s_sound",
+ "lesson": "ध्वनी",
+ "full": 1,
+ "title": "Sound",
+ "sub": "Tuning fork, compression and rarefaction, need of a medium, frequency, seven notes, larynx, loudspeaker, level of sound",
+ "read_min": 40,
+ "paper_q": "About 2.2 questions",
+ "src": "Balbharati Std 7-8 (own words); past NMMS papers 2020-2026",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 2,
+     "topic": "Source of sound → What vibrates",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_s_sound_what",
+      "n8f_s_sound_who",
+      "n8f_s_sound_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Note (madhya saptak) → Frequency (Hz)",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_s_sound_what",
+      "n8f_s_sound_who",
+      "n8f_s_sound_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Term → Meaning",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_s_sound_what",
+      "n8f_s_sound_who",
+      "n8f_s_sound_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Correct / wrong statement",
+     "form": "Statements",
+     "keys": [
+      "n8f_s_sound_ok",
+      "n8f_s_sound_bad",
+      "n8f_s_sound_two",
+      "n8f_s_sound_all"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Correct order",
+     "form": "Put in order",
+     "keys": [
+      "n8f_s_sound_order"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Sums",
+     "form": "Solve the example",
+     "keys": [
+      "n8x_sound"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Mixed questions of this topic",
+     "form": "Extra practice",
+     "keys": [
+      "tc_sc_heat_who",
+      "tc_sc_heat_what",
+      "tc_sc_heat_match",
+      "tc_sc_heat_stmt",
+      "tc_sc_heat_ok",
+      "tc_sc_heat_bad",
+      "tc_sc_heat_tf",
+      "tc_sc_heat_two",
+      "tc_sc_heat_all"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "How the paper asks it",
+   "goal": "11 past questions, 2020-21, 2021-22, 2022-23, 2023-24, 2024-25, 2025-26",
+   "min": 2,
+   "blocks": [],
+   "say": [
+    "Past NMMS papers have asked 11 questions on this lesson. All of them are given at the end with solutions."
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Sound",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Production of sound: vibration, tuning fork"
+      },
+      {
+       "h": "Compression, rarefaction and cycle"
+      },
+      {
+       "h": "Medium for propagation: bell jar experiment"
+      },
+      {
+       "h": "Frequency and hertz"
+      },
+      {
+       "h": "Seven notes, string and wind instruments, jaltarang"
+      },
+      {
+       "h": "Human larynx"
+      },
+      {
+       "h": "Loudspeaker, decibel and sound pollution"
+      }
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Definitions",
+     "items": [
+      "**Vibration:** a fast periodic back and forth motion of an object.",
+      "**Compression:** the region of high pressure and high density in a sound wave.",
+      "**Rarefaction:** the region of low pressure and low density in a sound wave.",
+      "**Cycle:** one compression and one rarefaction together.",
+      "**Frequency:** the number of cycles produced in one second. Unit: **hertz (Hz)**.",
+      "**Medium:** the substance through which sound travels: air, water or a solid.",
+      "**Vocal cords:** two cords in the larynx. Sound is produced when they vibrate.",
+      "**Decibel (dB):** the unit for measuring the level of sound."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "How is sound produced?",
+   "goal": "Three stages of a tuning fork",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 185\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><path d=\"M25 20 L25 85 Q45 112 65 85 L65 20\" fill=\"none\" stroke=\"#566573\" stroke-width=\"6\"/><line x1=\"45\" y1=\"100\" x2=\"45\" y2=\"138\" stroke=\"#566573\" stroke-width=\"6\"/><line x1=\"78\" y1=\"25\" x2=\"78\" y2=\"85\" stroke=\"#1e6bd6\" stroke-width=\"1.5\"/><line x1=\"88\" y1=\"25\" x2=\"88\" y2=\"85\" stroke=\"#1e6bd6\" stroke-width=\"1.5\"/><line x1=\"98\" y1=\"25\" x2=\"98\" y2=\"85\" stroke=\"#1e6bd6\" stroke-width=\"1.5\"/><line x1=\"108\" y1=\"25\" x2=\"108\" y2=\"85\" stroke=\"#1e6bd6\" stroke-width=\"1.5\"/><line x1=\"118\" y1=\"25\" x2=\"118\" y2=\"85\" stroke=\"#1e6bd6\" stroke-width=\"1.5\"/><text x=\"62\" y=\"158\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Steady</text><text x=\"70\" y=\"176\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">equal pressure</text>\n<path d=\"M160 20 L170 85 Q190 112 210 85 L220 20\" fill=\"none\" stroke=\"#566573\" stroke-width=\"6\"/><line x1=\"190\" y1=\"100\" x2=\"190\" y2=\"138\" stroke=\"#566573\" stroke-width=\"6\"/><line x1=\"228\" y1=\"25\" x2=\"228\" y2=\"85\" stroke=\"#1e6bd6\" stroke-width=\"1.5\"/><line x1=\"232\" y1=\"25\" x2=\"232\" y2=\"85\" stroke=\"#1e6bd6\" stroke-width=\"1.5\"/><line x1=\"236\" y1=\"25\" x2=\"236\" y2=\"85\" stroke=\"#1e6bd6\" stroke-width=\"1.5\"/><line x1=\"240\" y1=\"25\" x2=\"240\" y2=\"85\" stroke=\"#1e6bd6\" stroke-width=\"1.5\"/><line x1=\"250\" y1=\"25\" x2=\"250\" y2=\"85\" stroke=\"#1e6bd6\" stroke-width=\"1.5\"/><line x1=\"262\" y1=\"25\" x2=\"262\" y2=\"85\" stroke=\"#1e6bd6\" stroke-width=\"1.5\"/><text x=\"205\" y=\"158\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Prongs apart</text><text x=\"215\" y=\"176\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">compression</text>\n<path d=\"M323 20 L315 85 Q335 112 355 85 L347 20\" fill=\"none\" stroke=\"#566573\" stroke-width=\"6\"/><line x1=\"335\" y1=\"100\" x2=\"335\" y2=\"138\" stroke=\"#566573\" stroke-width=\"6\"/><line x1=\"362\" y1=\"25\" x2=\"362\" y2=\"85\" stroke=\"#1e6bd6\" stroke-width=\"1.5\"/><line x1=\"378\" y1=\"25\" x2=\"378\" y2=\"85\" stroke=\"#1e6bd6\" stroke-width=\"1.5\"/><line x1=\"394\" y1=\"25\" x2=\"394\" y2=\"85\" stroke=\"#1e6bd6\" stroke-width=\"1.5\"/><line x1=\"402\" y1=\"25\" x2=\"402\" y2=\"85\" stroke=\"#1e6bd6\" stroke-width=\"1.5\"/><line x1=\"406\" y1=\"25\" x2=\"406\" y2=\"85\" stroke=\"#1e6bd6\" stroke-width=\"1.5\"/><line x1=\"410\" y1=\"25\" x2=\"410\" y2=\"85\" stroke=\"#1e6bd6\" stroke-width=\"1.5\"/><line x1=\"414\" y1=\"25\" x2=\"414\" y2=\"85\" stroke=\"#1e6bd6\" stroke-width=\"1.5\"/><text x=\"345\" y=\"158\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Prongs close</text><text x=\"355\" y=\"176\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"12\">rarefaction</text></svg>",
+       "say": "When the prongs move away from each other, the air outside is pressed. That is a compression. When the prongs come close, the air becomes thin. That is a rarefaction."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "How is sound produced?",
+     "items": [
+      "Sound is produced when an object **vibrates**.",
+      "A **tuning fork** is made of metal. It has a stem and two prongs. It is struck on hard rubber.",
+      "**Steady:** air molecules are at equal distances. The pressure is the same everywhere.",
+      "**Prongs apart:** the air near them is pressed. Pressure and density are high. This is a **compression**.",
+      "**Prongs close:** the air near them becomes thin. Pressure and density are low. This is a **rarefaction**.",
+      "Molecules in a compression pass their energy to the next ones. So a series of compressions and rarefactions spreads ahead. This is a **sound wave**."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Sound wave and cycle",
+   "goal": "Where is the pressure high, where low",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 235\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"20.0\" y1=\"28\" x2=\"20.0\" y2=\"68\" stroke=\"#1e6bd6\" stroke-width=\"1.3\"/><line x1=\"29.3\" y1=\"28\" x2=\"29.3\" y2=\"68\" stroke=\"#1e6bd6\" stroke-width=\"1.3\"/><line x1=\"38.4\" y1=\"28\" x2=\"38.4\" y2=\"68\" stroke=\"#1e6bd6\" stroke-width=\"1.3\"/><line x1=\"46.9\" y1=\"28\" x2=\"46.9\" y2=\"68\" stroke=\"#1e6bd6\" stroke-width=\"1.3\"/><line x1=\"54.8\" y1=\"28\" x2=\"54.8\" y2=\"68\" stroke=\"#1e6bd6\" stroke-width=\"1.3\"/><line x1=\"61.8\" y1=\"28\" x2=\"61.8\" y2=\"68\" stroke=\"#1e6bd6\" stroke-width=\"1.3\"/><line x1=\"67.9\" y1=\"28\" x2=\"67.9\" y2=\"68\" stroke=\"#1e6bd6\" stroke-width=\"1.3\"/><line x1=\"72.9\" y1=\"28\" x2=\"72.9\" y2=\"68\" stroke=\"#1e6bd6\" stroke-width=\"1.3\"/><line x1=\"76.8\" y1=\"28\" x2=\"76.8\" y2=\"68\" stroke=\"#1e6bd6\" stroke-width=\"1.3\"/><line x1=\"79.8\" y1=\"28\" x2=\"79.8\" y2=\"68\" stroke=\"#1e6bd6\" stroke-width=\"1.3\"/><line x1=\"81.9\" y1=\"28\" x2=\"81.9\" y2=\"68\" stroke=\"#1e6bd6\" stroke-width=\"1.3\"/><line x1=\"83.4\" y1=\"28\" x2=\"83.4\" y2=\"68\" stroke=\"#1e6bd6\" stroke-width=\"1.3\"/><line x1=\"84.3\" y1=\"28\" x2=\"84.3\" y2=\"68\" stroke=\"#1e6bd6\" stroke-width=\"1.3\"/><line x1=\"85.0\" y1=\"28\" x2=\"85.0\" y2=\"68\" stroke=\"#1e6bd6\" stroke-width=\"1.3\"/><line x1=\"85.7\" y1=\"28\" x2=\"85.7\" y2=\"68\" stroke=\"#1e6bd6\" stroke-width=\"1.3\"/><line x1=\"86.6\" y1=\"28\" x2=\"86.6\" y2=\"68\" stroke=\"#1e6bd6\" stroke-width=\"1.3\"/><line x1=\"88.1\" y1=\"28\" x2=\"88.1\" y2=\"68\" stroke=\"#1e6bd6\" stroke-width=\"1.3\"/><line x1=\"90.2\" y1=\"28\" x2=\"90.2\" y2=\"68\" stroke=\"#1e6bd6\" stroke-width=\"1.3\"/><line x1=\"93.2\" y1=\"28\" x2=\"93.2\" y2=\"68\" stroke=\"#1e6bd6\" stroke-width=\"1.3\"/><line x1=\"97.1\" y1=\"28\" x2=\"97.1\" y2=\"68\" stroke=\"#1e6bd6\" stroke-width=\"1.3\"/><line x1=\"102.1\" y1=\"28\" x2=\"102.1\" y2=\"68\" stroke=\"#1e6bd6\" stroke-width=\"1.3\"/><line x1=\"108.2\" y1=\"28\" x2=\"108.2\" y2=\"68\" stroke=\"#1e6bd6\" stroke-width=\"1.3\"/><line x1=\"115.2\" y1=\"28\" x2=\"115.2\" y2=\"68\" stroke=\"#1e6bd6\" stroke-width=\"1.3\"/><line x1=\"123.1\" y1=\"28\" x2=\"123.1\" y2=\"68\" stroke=\"#1e6bd6\" stroke-width=\"1.3\"/><line x1=\"131.6\" y1=\"28\" x2=\"131.6\" y2=\"68\" stroke=\"#1e6bd6\" stroke-width=\"1.3\"/><line x1=\"140.7\" y1=\"28\" x2=\"140.7\" y2=\"68\" stroke=\"#1e6bd6\" stroke-width=\"1.3\"/><line x1=\"150.0\" y1=\"28\" x2=\"150.0\" y2=\"68\" stroke=\"#1e6bd6\" stroke-width=\"1.3\"/><line x1=\"159.3\" y1=\"28\" x2=\"159.3\" y2=\"68\" stroke=\"#1e6bd6\" stroke-width=\"1.3\"/><line x1=\"168.4\" y1=\"28\" x2=\"168.4\" y2=\"68\" stroke=\"#1e6bd6\" stroke-width=\"1.3\"/><line x1=\"176.9\" y1=\"28\" x2=\"176.9\" y2=\"68\" stroke=\"#1e6bd6\" stroke-width=\"1.3\"/><line x1=\"184.8\" y1=\"28\" x2=\"184.8\" y2=\"68\" stroke=\"#1e6bd6\" stroke-width=\"1.3\"/><line x1=\"191.8\" y1=\"28\" x2=\"191.8\" y2=\"68\" stroke=\"#1e6bd6\" stroke-width=\"1.3\"/><line x1=\"197.9\" y1=\"28\" x2=\"197.9\" y2=\"68\" stroke=\"#1e6bd6\" stroke-width=\"1.3\"/><line x1=\"202.9\" y1=\"28\" x2=\"202.9\" y2=\"68\" stroke=\"#1e6bd6\" stroke-width=\"1.3\"/><line x1=\"206.8\" y1=\"28\" x2=\"206.8\" y2=\"68\" stroke=\"#1e6bd6\" stroke-width=\"1.3\"/><line x1=\"209.8\" y1=\"28\" x2=\"209.8\" y2=\"68\" stroke=\"#1e6bd6\" stroke-width=\"1.3\"/><line x1=\"211.9\" y1=\"28\" x2=\"211.9\" y2=\"68\" stroke=\"#1e6bd6\" stroke-width=\"1.3\"/><line x1=\"213.4\" y1=\"28\" x2=\"213.4\" y2=\"68\" stroke=\"#1e6bd6\" stroke-width=\"1.3\"/><line x1=\"214.3\" y1=\"28\" x2=\"214.3\" y2=\"68\" stroke=\"#1e6bd6\" stroke-width=\"1.3\"/><line x1=\"215.0\" y1=\"28\" x2=\"215.0\" y2=\"68\" stroke=\"#1e6bd6\" stroke-width=\"1.3\"/><line x1=\"215.7\" y1=\"28\" x2=\"215.7\" y2=\"68\" stroke=\"#1e6bd6\" stroke-width=\"1.3\"/><line x1=\"216.6\" y1=\"28\" x2=\"216.6\" y2=\"68\" stroke=\"#1e6bd6\" stroke-width=\"1.3\"/><line x1=\"218.1\" y1=\"28\" x2=\"218.1\" y2=\"68\" stroke=\"#1e6bd6\" stroke-width=\"1.3\"/><line x1=\"220.2\" y1=\"28\" x2=\"220.2\" y2=\"68\" stroke=\"#1e6bd6\" stroke-width=\"1.3\"/><line x1=\"223.2\" y1=\"28\" x2=\"223.2\" y2=\"68\" stroke=\"#1e6bd6\" stroke-width=\"1.3\"/><line x1=\"227.1\" y1=\"28\" x2=\"227.1\" y2=\"68\" stroke=\"#1e6bd6\" stroke-width=\"1.3\"/><line x1=\"232.1\" y1=\"28\" x2=\"232.1\" y2=\"68\" stroke=\"#1e6bd6\" stroke-width=\"1.3\"/><line x1=\"238.2\" y1=\"28\" x2=\"238.2\" y2=\"68\" stroke=\"#1e6bd6\" stroke-width=\"1.3\"/><line x1=\"245.2\" y1=\"28\" x2=\"245.2\" y2=\"68\" stroke=\"#1e6bd6\" stroke-width=\"1.3\"/><line x1=\"253.1\" y1=\"28\" x2=\"253.1\" y2=\"68\" stroke=\"#1e6bd6\" stroke-width=\"1.3\"/><line x1=\"261.6\" y1=\"28\" x2=\"261.6\" y2=\"68\" stroke=\"#1e6bd6\" stroke-width=\"1.3\"/><line x1=\"270.7\" y1=\"28\" x2=\"270.7\" y2=\"68\" stroke=\"#1e6bd6\" stroke-width=\"1.3\"/><line x1=\"280.0\" y1=\"28\" x2=\"280.0\" y2=\"68\" stroke=\"#1e6bd6\" stroke-width=\"1.3\"/><line x1=\"289.3\" y1=\"28\" x2=\"289.3\" y2=\"68\" stroke=\"#1e6bd6\" stroke-width=\"1.3\"/><line x1=\"298.4\" y1=\"28\" x2=\"298.4\" y2=\"68\" stroke=\"#1e6bd6\" stroke-width=\"1.3\"/><line x1=\"306.9\" y1=\"28\" x2=\"306.9\" y2=\"68\" stroke=\"#1e6bd6\" stroke-width=\"1.3\"/><line x1=\"314.8\" y1=\"28\" x2=\"314.8\" y2=\"68\" stroke=\"#1e6bd6\" stroke-width=\"1.3\"/><line x1=\"321.8\" y1=\"28\" x2=\"321.8\" y2=\"68\" stroke=\"#1e6bd6\" stroke-width=\"1.3\"/><line x1=\"327.9\" y1=\"28\" x2=\"327.9\" y2=\"68\" stroke=\"#1e6bd6\" stroke-width=\"1.3\"/><line x1=\"332.9\" y1=\"28\" x2=\"332.9\" y2=\"68\" stroke=\"#1e6bd6\" stroke-width=\"1.3\"/><line x1=\"336.8\" y1=\"28\" x2=\"336.8\" y2=\"68\" stroke=\"#1e6bd6\" stroke-width=\"1.3\"/><line x1=\"339.8\" y1=\"28\" x2=\"339.8\" y2=\"68\" stroke=\"#1e6bd6\" stroke-width=\"1.3\"/><line x1=\"341.9\" y1=\"28\" x2=\"341.9\" y2=\"68\" stroke=\"#1e6bd6\" stroke-width=\"1.3\"/><line x1=\"343.4\" y1=\"28\" x2=\"343.4\" y2=\"68\" stroke=\"#1e6bd6\" stroke-width=\"1.3\"/><line x1=\"344.3\" y1=\"28\" x2=\"344.3\" y2=\"68\" stroke=\"#1e6bd6\" stroke-width=\"1.3\"/><line x1=\"345.0\" y1=\"28\" x2=\"345.0\" y2=\"68\" stroke=\"#1e6bd6\" stroke-width=\"1.3\"/><line x1=\"345.7\" y1=\"28\" x2=\"345.7\" y2=\"68\" stroke=\"#1e6bd6\" stroke-width=\"1.3\"/><line x1=\"346.6\" y1=\"28\" x2=\"346.6\" y2=\"68\" stroke=\"#1e6bd6\" stroke-width=\"1.3\"/><line x1=\"348.1\" y1=\"28\" x2=\"348.1\" y2=\"68\" stroke=\"#1e6bd6\" stroke-width=\"1.3\"/><line x1=\"350.2\" y1=\"28\" x2=\"350.2\" y2=\"68\" stroke=\"#1e6bd6\" stroke-width=\"1.3\"/><line x1=\"353.2\" y1=\"28\" x2=\"353.2\" y2=\"68\" stroke=\"#1e6bd6\" stroke-width=\"1.3\"/><line x1=\"357.1\" y1=\"28\" x2=\"357.1\" y2=\"68\" stroke=\"#1e6bd6\" stroke-width=\"1.3\"/><line x1=\"362.1\" y1=\"28\" x2=\"362.1\" y2=\"68\" stroke=\"#1e6bd6\" stroke-width=\"1.3\"/><line x1=\"368.2\" y1=\"28\" x2=\"368.2\" y2=\"68\" stroke=\"#1e6bd6\" stroke-width=\"1.3\"/><line x1=\"375.2\" y1=\"28\" x2=\"375.2\" y2=\"68\" stroke=\"#1e6bd6\" stroke-width=\"1.3\"/><line x1=\"383.1\" y1=\"28\" x2=\"383.1\" y2=\"68\" stroke=\"#1e6bd6\" stroke-width=\"1.3\"/><line x1=\"391.6\" y1=\"28\" x2=\"391.6\" y2=\"68\" stroke=\"#1e6bd6\" stroke-width=\"1.3\"/><line x1=\"400.7\" y1=\"28\" x2=\"400.7\" y2=\"68\" stroke=\"#1e6bd6\" stroke-width=\"1.3\"/><text x=\"85\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"10\">compression</text><text x=\"215\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"10\">compression</text><text x=\"150\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"10\">rarefaction</text><text x=\"280\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"10\">rarefaction</text>\n<line x1=\"20\" y1=\"125\" x2=\"415\" y2=\"125\" stroke=\"#888\" stroke-width=\"1\" stroke-dasharray=\"5 4\"/><path d=\"M20 153.0L25 152.2L30 149.8L35 146.0L40 140.9L45 134.9L50 128.4L55 121.6L60 115.1L65 109.1L70 104.0L75 100.2L80 97.8L85 97.0L90 97.8L95 100.2L100 104.0L105 109.1L110 115.1L115 121.6L120 128.4L125 134.9L130 140.9L135 146.0L140 149.8L145 152.2L150 153.0L155 152.2L160 149.8L165 146.0L170 140.9L175 134.9L180 128.4L185 121.6L190 115.1L195 109.1L200 104.0L205 100.2L210 97.8L215 97.0L220 97.8L225 100.2L230 104.0L235 109.1L240 115.1L245 121.6L250 128.4L255 134.9L260 140.9L265 146.0L270 149.8L275 152.2L280 153.0L285 152.2L290 149.8L295 146.0L300 140.9L305 134.9L310 128.4L315 121.6L320 115.1L325 109.1L330 104.0L335 100.2L340 97.8L345 97.0L350 97.8L355 100.2L360 104.0L365 109.1L370 115.1L375 121.6L380 128.4L385 134.9L390 140.9L395 146.0L400 149.8L405 152.2L410 153.0\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2.5\"/><text x=\"412\" y=\"119\" text-anchor=\"end\" fill=\"#555\" font-size=\"11\">air pressure</text><line x1=\"85\" y1=\"72\" x2=\"85\" y2=\"180\" stroke=\"#bbb\" stroke-width=\"1\" stroke-dasharray=\"5 4\"/><line x1=\"215\" y1=\"72\" x2=\"215\" y2=\"180\" stroke=\"#bbb\" stroke-width=\"1\" stroke-dasharray=\"5 4\"/><line x1=\"140\" y1=\"180\" x2=\"94.0\" y2=\"180.0\" stroke=\"#6c3483\" stroke-width=\"2\"/><polygon points=\"87,180 95.1,176.1 95.1,183.9\" fill=\"#6c3483\"/><line x1=\"160\" y1=\"180\" x2=\"206.0\" y2=\"180.0\" stroke=\"#6c3483\" stroke-width=\"2\"/><polygon points=\"213,180 204.9,183.9 204.9,176.1\" fill=\"#6c3483\"/><text x=\"150\" y=\"198\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#6c3483\" font-size=\"12\">One cycle = one wavelength</text><text x=\"215\" y=\"224\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">Up = high pressure (compression), down = low (rarefaction)</text></svg>",
+       "say": "Where the lines are close, there is a compression and the pressure is high. Where the lines are far apart, there is a rarefaction and the pressure is low. One compression and one rarefaction make one cycle."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Sound wave and cycle",
+     "items": [
+      "The length covered by one cycle is the **wavelength**. It is measured from one compression to the next.",
+      "One compression (or one rarefaction) covers **half** of the wavelength.",
+      "Air molecules move back and forth **at their own places**. The air itself does not go ahead.",
+      "What goes ahead is **energy**. It goes in the direction of the sound wave.",
+      "The sound wave makes the **eardrum** vibrate. A message goes to the brain and we hear the sound."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Sound needs a medium",
+   "goal": "Bell jar and electric bell",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 205\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><path d=\"M130 165 L130 80 Q130 25 190 25 Q250 25 250 80 L250 165z\" fill=\"#eaf6fb\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><rect x=\"105\" y=\"165\" width=\"170\" height=\"12\" fill=\"#af601a\" stroke=\"#6e2c00\" stroke-width=\"2\"/><line x1=\"190\" y1=\"8\" x2=\"190\" y2=\"70\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"172\" y=\"70\" width=\"36\" height=\"18\" fill=\"#566573\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M168 112 Q190 78 212 112z\" fill=\"#f4d03f\" stroke=\"#b7950b\" stroke-width=\"2\"/><path d=\"M155 96 q-10 12 0 24 M225 96 q10 12 0 24 M146 90 q-15 18 0 36 M234 90 q15 18 0 36\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"1.5\"/><path d=\"M190 177 L190 192 L330 192\" fill=\"none\" stroke=\"#566573\" stroke-width=\"5\"/><line x1=\"300\" y1=\"192\" x2=\"338.0\" y2=\"192.0\" stroke=\"#c0392b\" stroke-width=\"3\"/><polygon points=\"345,192 336.9,195.9 336.9,188.1\" fill=\"#c0392b\"/>\n<text x=\"270\" y=\"60\" fill=\"#222\" font-size=\"12\">Bell jar</text><line x1=\"248\" y1=\"68\" x2=\"268\" y2=\"58\" stroke=\"#888\" stroke-width=\"1\"/><text x=\"270\" y=\"100\" fill=\"#222\" font-size=\"12\">Electric bell</text><line x1=\"212\" y1=\"106\" x2=\"268\" y2=\"98\" stroke=\"#888\" stroke-width=\"1\"/><text x=\"350\" y=\"188\" fill=\"#222\" font-size=\"12\">Vacuum</text><text x=\"350\" y=\"203\" fill=\"#222\" font-size=\"12\">pump</text><text x=\"12\" y=\"60\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">As the air</text><text x=\"12\" y=\"78\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">goes out, the</text><text x=\"12\" y=\"96\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">sound gets faint</text></svg>",
+       "say": "As the vacuum pump removes air from the bell jar, the sound of the bell goes on decreasing. So sound needs a medium."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Sound needs a medium",
+     "items": [
+      "**1** Pump off: the sound of the bell is heard outside.",
+      "**2** Pump on: the air decreases and the sound also decreases.",
+      "**3** Pump on for a long time: the sound is **very faint**.",
+      "**4** Conclusion: a **medium** is needed for the generation and propagation of sound.",
+      "Sound travels through air, water and solids. It **does not travel through vacuum**.",
+      "There is no air on the **moon**. So astronauts cannot hear each other directly, even when they stand close.",
+      "They use technology like that of cell-phones. Those waves do not need a medium."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Frequency",
+   "goal": "1 Hz = one vibration in one second",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Frequency",
+     "items": [
+      "**Frequency = number of cycles ÷ time (seconds)**.",
+      "A tuning fork that vibrates 512 times per second gives a sound of **512 Hz**.",
+      "The frequency of a tuning fork depends on three things: **length, thickness** and **material** of the prongs.",
+      "When the frequency changes, the **note** changes."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Notes of the madhya saptak",
+     "head": [
+      "Note",
+      "Frequency (Hz)"
+     ],
+     "rows": [
+      [
+       "Sa",
+       "256"
+      ],
+      [
+       "Re",
+       "280"
+      ],
+      [
+       "Ga",
+       "312"
+      ],
+      [
+       "Ma",
+       "346"
+      ],
+      [
+       "Pa",
+       "384"
+      ],
+      [
+       "Dha",
+       "426"
+      ],
+      [
+       "Ni",
+       "480"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "Sa of the madhya saptak = 256 Hz. Sa of the next higher saptak is double, that is 512 Hz."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Sound and music",
+   "goal": "How notes change in instruments",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 160\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"25\" y=\"105\" width=\"46\" height=\"15\" fill=\"#aed6f1\" stroke=\"#aed6f1\" stroke-width=\"2\"/><path d=\"M25 10 L25 120 L71 120 L71 10\" fill=\"none\" stroke=\"#566573\" stroke-width=\"2.5\"/><rect x=\"91\" y=\"90\" width=\"46\" height=\"30\" fill=\"#aed6f1\" stroke=\"#aed6f1\" stroke-width=\"2\"/><path d=\"M91 10 L91 120 L137 120 L137 10\" fill=\"none\" stroke=\"#566573\" stroke-width=\"2.5\"/><rect x=\"157\" y=\"75\" width=\"46\" height=\"45\" fill=\"#aed6f1\" stroke=\"#aed6f1\" stroke-width=\"2\"/><path d=\"M157 10 L157 120 L203 120 L203 10\" fill=\"none\" stroke=\"#566573\" stroke-width=\"2.5\"/><rect x=\"223\" y=\"60\" width=\"46\" height=\"60\" fill=\"#aed6f1\" stroke=\"#aed6f1\" stroke-width=\"2\"/><path d=\"M223 10 L223 120 L269 120 L269 10\" fill=\"none\" stroke=\"#566573\" stroke-width=\"2.5\"/><rect x=\"289\" y=\"45\" width=\"46\" height=\"75\" fill=\"#aed6f1\" stroke=\"#aed6f1\" stroke-width=\"2\"/><path d=\"M289 10 L289 120 L335 120 L335 10\" fill=\"none\" stroke=\"#566573\" stroke-width=\"2.5\"/><rect x=\"355\" y=\"30\" width=\"46\" height=\"90\" fill=\"#aed6f1\" stroke=\"#aed6f1\" stroke-width=\"2\"/><path d=\"M355 10 L355 120 L401 120 L401 10\" fill=\"none\" stroke=\"#566573\" stroke-width=\"2.5\"/><line x1=\"45\" y1=\"142\" x2=\"378.0\" y2=\"142.0\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><polygon points=\"385,142 376.9,145.9 376.9,138.1\" fill=\"#1e6bd6\"/><text x=\"215\" y=\"157\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">The air column gets shorter, the note changes</text><text x=\"48\" y=\"60\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">Air</text><text x=\"378\" y=\"80\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">Water</text></svg>",
+       "say": "The water level is different in each cup. So the height of the air column is different, and each cup gives a different note."
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Instruments and vibration",
+     "head": [
+      "Instrument",
+      "What vibrates",
+      "How the note changes"
+     ],
+     "rows": [
+      [
+       "String: sitar, guitar, violin, tanpura",
+       "String",
+       "By changing the tension or length of the string"
+      ],
+      [
+       "Wind: flute, shehnai",
+       "Air column",
+       "By closing holes to change the length of the column, or by changing the blowing"
+      ],
+      [
+       "Jaltarang",
+       "Air column",
+       "By changing the water level"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "When the tension of a string increases, the frequency **increases** and the note becomes higher.",
+      "In a jaltarang the height of the air column changes when we add or remove water."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Human larynx",
+   "goal": "How voice is made in the throat",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 190\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><path d=\"M80 20 L80 60 Q62 82 74 110 L82 175 M150 20 L150 60 Q168 82 156 110 L148 175\" fill=\"none\" stroke=\"#af601a\" stroke-width=\"4\"/><path d=\"M84 66 L110 82 L84 96z\" fill=\"#f1948a\" stroke=\"#c0392b\" stroke-width=\"2\"/><path d=\"M146 66 L120 82 L146 96z\" fill=\"#f1948a\" stroke=\"#c0392b\" stroke-width=\"2\"/><path d=\"M82 32 Q112 8 142 28\" fill=\"none\" stroke=\"#1e7d32\" stroke-width=\"5\"/><line x1=\"115\" y1=\"170\" x2=\"115.0\" y2=\"107.0\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><polygon points=\"115,100 118.9,108.1 111.1,108.1\" fill=\"#1e6bd6\"/>\n<line x1=\"142\" y1=\"26\" x2=\"205\" y2=\"26\" stroke=\"#888\" stroke-width=\"1\"/><text x=\"210\" y=\"30\" fill=\"#222\" font-size=\"12\">Epiglottis (lid)</text><line x1=\"135\" y1=\"80\" x2=\"205\" y2=\"78\" stroke=\"#888\" stroke-width=\"1\"/><text x=\"210\" y=\"82\" fill=\"#222\" font-size=\"12\">Vocal cords (two)</text><line x1=\"118\" y1=\"140\" x2=\"205\" y2=\"126\" stroke=\"#888\" stroke-width=\"1\"/><text x=\"210\" y=\"130\" fill=\"#222\" font-size=\"12\">Air from the lungs</text><line x1=\"148\" y1=\"168\" x2=\"205\" y2=\"168\" stroke=\"#888\" stroke-width=\"1\"/><text x=\"210\" y=\"172\" fill=\"#222\" font-size=\"12\">Windpipe</text></svg>",
+       "say": "Air from the lungs passes between the two vocal cords. The vocal cords vibrate and sound is produced. The lid on top closes the windpipe while we swallow food."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Human larynx",
+     "items": [
+      "The larynx is at the **upper end of the windpipe**. The bump that moves on the throat while swallowing is the larynx.",
+      "It has **two vocal cords**. They vibrate when air from the lungs passes between them.",
+      "Muscles increase or decrease the **tension** on the vocal cords. The voice changes with the tension.",
+      "**Activity:** blow air between two stretched rubber strips. A sound is heard. The larynx works in the same way."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Length of the vocal cords",
+     "head": [
+      "Person",
+      "Length"
+     ],
+     "rows": [
+      [
+       "Men",
+       "About 20 mm"
+      ],
+      [
+       "Women",
+       "About 15 mm"
+      ],
+      [
+       "Small children",
+       "Still shorter"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "So the voices of men, women and children have different pitch."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Loudspeaker",
+   "goal": "Electrical energy → sound energy",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 190\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"40\" y=\"60\" width=\"60\" height=\"70\" fill=\"#d5d8dc\" stroke=\"#566573\" stroke-width=\"2\"/><text x=\"70\" y=\"90\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">Permanent</text><text x=\"70\" y=\"104\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">magnet</text><rect x=\"100\" y=\"84\" width=\"42\" height=\"22\" fill=\"#d5d8dc\" stroke=\"#566573\" stroke-width=\"2\"/><ellipse cx=\"108\" cy=\"95\" rx=\"4\" ry=\"19\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2.5\"/><ellipse cx=\"115\" cy=\"95\" rx=\"4\" ry=\"19\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2.5\"/><ellipse cx=\"122\" cy=\"95\" rx=\"4\" ry=\"19\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2.5\"/><ellipse cx=\"129\" cy=\"95\" rx=\"4\" ry=\"19\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2.5\"/><ellipse cx=\"136\" cy=\"95\" rx=\"4\" ry=\"19\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2.5\"/><path d=\"M144 78 L195 28 L195 162 L144 112z\" fill=\"#fdebd0\" stroke=\"#af601a\" stroke-width=\"3\"/><path d=\"M215 60 q16 35 0 70\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><path d=\"M235 52 q16 43 0 86\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><path d=\"M255 44 q16 51 0 102\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2\"/>\n<line x1=\"152\" y1=\"172\" x2=\"175.0\" y2=\"172.0\" stroke=\"#1e7d32\" stroke-width=\"3\"/><polygon points=\"182,172 173.9,175.9 173.9,168.1\" fill=\"#1e7d32\"/><line x1=\"182\" y1=\"172\" x2=\"159.0\" y2=\"172.0\" stroke=\"#1e7d32\" stroke-width=\"3\"/><polygon points=\"152,172 160.1,168.1 160.1,175.9\" fill=\"#1e7d32\"/><line x1=\"122\" y1=\"76\" x2=\"122\" y2=\"34\" stroke=\"#888\" stroke-width=\"1\"/><text x=\"122\" y=\"28\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">Coil</text><text x=\"215\" y=\"24\" fill=\"#222\" font-size=\"12\">Screen moves back and forth</text><text x=\"290\" y=\"85\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Electrical energy</text><text x=\"320\" y=\"103\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"15\">↓</text><text x=\"290\" y=\"122\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Sound energy</text><text x=\"20\" y=\"172\" fill=\"#222\" font-size=\"11\">Current from microphone</text></svg>",
+       "say": "When a current flows through the coil, a magnetic field is produced. The coil moves back and forth and the screen attached to it also moves. So sound waves are produced."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Loudspeaker",
+     "items": [
+      "Main parts: **permanent magnet, coil, screen**.",
+      "**1** The current from the microphone flows through the coil.",
+      "**2** A magnetic field is produced around the coil.",
+      "**3** Due to the permanent magnet, the coil moves back and forth.",
+      "**4** The attached screen moves and sound waves are produced in air.",
+      "The frequency and amplitude of the motion of the coil depend on how the current changes."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Level of sound and sound pollution",
+   "goal": "Harmful above 100 dB",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Level of sound",
+     "head": [
+      "Sound",
+      "Level (dB)"
+     ],
+     "rows": [
+      [
+       "Start of hearing",
+       "0"
+      ],
+      [
+       "Normal breathing",
+       "10"
+      ],
+      [
+       "Whisper from 5 metres",
+       "30"
+      ],
+      [
+       "Talk between two persons",
+       "60"
+      ],
+      [
+       "Busy traffic",
+       "70"
+      ],
+      [
+       "Ordinary factories",
+       "80"
+      ],
+      [
+       "Start of ear-splitting sound",
+       "120"
+      ],
+      [
+       "Jet engine",
+       "130"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "Sound above about **100 dB** can be harmful.",
+      "Keep the loudness of a loudspeaker limited. The level decreases as we go away from the loudspeaker.",
+      "Sound pollution harms the environment and social health."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Formulae",
+   "goal": "all formulae in one table",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulae",
+     "head": [
+      "What",
+      "Formula",
+      "Signs / unit"
+     ],
+     "rows": [
+      [
+       "Frequency",
+       "Frequency = cycles ÷ time",
+       "Hz = cycles per second"
+      ],
+      [
+       "Total cycles",
+       "Cycles = frequency × time",
+       "Time in seconds"
+      ],
+      [
+       "Wavelength",
+       "Wavelength = distance ÷ number of cycles",
+       "Metre"
+      ],
+      [
+       "Length of a compression",
+       "Wavelength ÷ 2",
+       "Length of a rarefaction is the same"
+      ]
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Source of sound → What vibrates",
+   "goal": "6 rows, from the book",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Source of sound → What vibrates",
+     "head": [
+      "Source of sound",
+      "What vibrates",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Tuning fork",
+       "vibrations of metallic prongs",
+       "The prongs move back and forth and make compressions and rarefactions in air"
+      ],
+      [
+       "Human larynx",
+       "vibrations of vocal cords",
+       "They vibrate when air from the lungs passes between them"
+      ],
+      [
+       "Loudspeaker",
+       "vibrations of the screen",
+       "The coil moves back and forth and the screen attached to it also moves"
+      ],
+      [
+       "Jaltarang",
+       "vibrations of the air column",
+       "When the water level changes, the height of the air column changes"
+      ],
+      [
+       "Tanpura (string instrument)",
+       "vibrations of the string",
+       "The note changes with the tension and length of the string"
+      ],
+      [
+       "Flute (wind instrument)",
+       "vibrations of the air column",
+       "Closing and opening the holes changes the length of the air column"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "See the instrument → find the vibrating part: string instrument = string, wind instrument and jaltarang = air column, loudspeaker = screen, our throat = vocal cords, tuning fork = metal prongs."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "See the instrument → find the vibrating part: string instrument = string, wind instrument and jaltarang"
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Note (madhya saptak) → Frequency (Hz)",
+   "goal": "7 rows, from the book",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Note (madhya saptak) → Frequency (Hz)",
+     "head": [
+      "Note (madhya saptak)",
+      "Frequency (Hz)",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Sa",
+       "256",
+       "The saptak starts here"
+      ],
+      [
+       "Re",
+       "280",
+       "A little more than Sa"
+      ],
+      [
+       "Ga",
+       "312",
+       "The number goes on increasing from Sa to Ni"
+      ],
+      [
+       "Ma",
+       "346",
+       "The number goes on increasing from Sa to Ni"
+      ],
+      [
+       "Pa",
+       "384",
+       "The number goes on increasing from Sa to Ni"
+      ],
+      [
+       "Dha",
+       "426",
+       "The number goes on increasing from Sa to Ni"
+      ],
+      [
+       "Ni",
+       "480",
+       "The highest in the saptak"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "Easy way to remember the saptak: start from Sa 256, each next note has a higher frequency, Ni 480. As the note goes \"up\", the number goes up."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Easy way to remember the saptak: start from Sa 256, each next note has a higher"
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Term → Meaning",
+   "goal": "6 rows, from the book",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Term → Meaning",
+     "head": [
+      "Term",
+      "Meaning",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "compression",
+       "The region of high pressure and high density in air",
+       "Air is pressed when the prong moves out"
+      ],
+      [
+       "rarefaction",
+       "The region of low pressure and low density in air",
+       "Air becomes thin when the prong moves in"
+      ],
+      [
+       "a cycle",
+       "One compression and one rarefaction together",
+       "One complete part of the wave"
+      ],
+      [
+       "frequency",
+       "The number of cycles produced in one second",
+       "Its unit is hertz (Hz)"
+      ],
+      [
+       "a sound wave",
+       "A series of compressions and rarefactions that spreads through a medium",
+       "The eardrum vibrates and a message goes to the brain"
+      ],
+      [
+       "the larynx",
+       "The part at the upper end of the windpipe that has the vocal cords",
+       "The bump that moves when we swallow food"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "Pairs of words: high pressure + high density = compression; low pressure + low density = rarefaction. One compression + one rarefaction = one cycle. Cycles in one second = frequency (Hz)."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Pairs of words: high pressure + high density = compression; low pressure + low density ="
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Correct and wrong statements",
+   "goal": "One changed word makes a statement wrong",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Statements",
+     "head": [
+      "Correct ✓",
+      "Wrong ✗ (the trap)"
+     ],
+     "rows": [
+      [
+       "A medium is necessary for the propagation of sound.",
+       "Sound travels easily through vacuum too."
+      ],
+      [
+       "There is no air on the moon, so astronauts cannot hear each other directly.",
+       "Astronauts can hear each other directly on the moon."
+      ],
+      [
+       "The waves used in cell-phones do not need a medium for propagation.",
+       "The waves used in cell-phones need a medium just like sound."
+      ],
+      [
+       "1 Hz means one vibration in one second.",
+       "1 Hz means one vibration in one minute."
+      ],
+      [
+       "A tuning fork that vibrates 512 times in one second gives sound of frequency 512 Hz.",
+       "A tuning fork that vibrates 512 times in one second gives sound of frequency 256 Hz."
+      ],
+      [
+       "The frequency of a tuning fork depends on the length, thickness and material of its prongs.",
+       "All tuning forks have the same frequency."
+      ],
+      [
+       "The vocal cords of men are longer than those of women.",
+       "The vocal cords of women are longer than those of men."
+      ],
+      [
+       "A loudspeaker converts electrical energy into sound energy.",
+       "A loudspeaker converts sound energy into electrical energy."
+      ],
+      [
+       "Sound of a level above about 100 decibels can be harmful.",
+       "Sound of any high level is safe for the ears."
+      ],
+      [
+       "In a sound wave the air molecules move back and forth at their own places.",
+       "In a sound wave the air flows from the source to our ear."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "In every statement look closely at who, what and when."
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Correct order",
+   "goal": "What comes first, what comes next",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Order",
+     "items": [
+      "**Sound from a tuning fork to the ear:** The prongs start vibrating → Compressions and rarefactions form near the prongs → Their series travels through the air → The eardrum vibrates → The brain gets the message",
+      "**Notes of the madhya saptak, frequency from low to high:** Sa (256 Hz) → Re (280 Hz) → Ga (312 Hz) → Ma (346 Hz) → Pa (384 Hz) → Dha (426 Hz) → Ni (480 Hz)"
+     ]
+    }
+   ],
+   "say": [
+    "Sound from a tuning fork to the ear: The prongs start vibrating, Compressions and rarefactions form"
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Assertion and reason",
+   "goal": "Is the reason right, and is it the real reason?",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Examples",
+     "head": [
+      "Assertion (A)",
+      "Reason (R)",
+      "Verdict"
+     ],
+     "rows": [
+      [
+       "Astronauts on the moon cannot hear each other directly.",
+       "The moon has no medium like air for the propagation of sound.",
+       "Both correct, R explains A. There is no medium, so the sound does not reach"
+      ],
+      [
+       "The tension on the vocal cords has to be changed to produce different notes.",
+       "When the tension changes, the frequency of vibration of the vocal cords changes.",
+       "Both correct, R explains A. When the frequency changes, the note changes"
+      ],
+      [
+       "Different notes come from the cups of a jaltarang.",
+       "The height of the air column is different in each cup.",
+       "Both correct, R explains A. Height of the air column → frequency → note"
+      ],
+      [
+       "The voices of men, women and children have different pitch.",
+       "The vocal cords of all people are of the same length.",
+       "A correct, R wrong. The real reason: the length of vocal cords is different (about 20 mm, 15 mm, still less in children)"
+      ],
+      [
+       "As air is removed from the bell jar, the sound of the bell becomes fainter.",
+       "Sound needs a medium for its propagation.",
+       "Both correct, R explains A. Less air (medium), so less sound"
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "First see whether the assertion is right, then the reason, and last whether that reason explains it."
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "Types of questions and how to solve them",
+   "goal": "Know the type, then use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Type",
+      "How to know it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Source of sound",
+       "An instrument or machine is given",
+       "Recall what vibrates"
+      ],
+      [
+       "Frequency",
+       "A number in Hz",
+       "That many cycles in one second"
+      ],
+      [
+       "Figure: pressure and distance",
+       "A wave is drawn",
+       "Compression to compression = wavelength"
+      ],
+      [
+       "Depth and cycles",
+       "Distance and number of cycles",
+       "Division = wavelength, half = compression"
+      ],
+      [
+       "Order of the experiment",
+       "Bell jar, bell, pump",
+       "Pump on → less air → faint sound → conclusion"
+      ],
+      [
+       "Level",
+       "dB",
+       "Breathing 10, whisper 30, talk 60"
+      ]
+     ]
+    }
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "Follow every step",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "What is meant by a frequency of 1004 Hz?",
+       "**1004 cycles** in one second."
+      ],
+      [
+       "A tuning fork completes 1280 cycles in 5 seconds. What are its frequency and note?",
+       "1280 ÷ 5 = **256 Hz**. This is **Sa** of the madhya saptak."
+      ],
+      [
+       "How many vibrations will a 512 Hz tuning fork make in half a minute?",
+       "512 × 30 → **15,360 vibrations**."
+      ],
+      [
+       "There is an explosion in the sea at a depth of 352 m. The sound completes 110 cycles up to the surface. Length of a compression?",
+       "Wavelength = 352 ÷ 110 = 3.2 m. Compression = half → **1.6 m**."
+      ],
+      [
+       "The distance between the centres of two successive compressions is 60 cm. What is the distance between the centres of a compression and the next rarefaction?",
+       "Compression to compression = one wavelength. Compression to rarefaction = half → **30 cm**."
+      ],
+      [
+       "Water is added to a cup. What happens to the height of the air column and to the note?",
+       "More water makes the air column **shorter**. The frequency changes, so the **note changes**."
+      ],
+      [
+       "One person stands near an explosion and another stands far away. Who will hear it first?",
+       "Sound takes time to travel. Less distance → **the nearer person first**."
+      ],
+      [
+       "When sound goes ahead through air, does the air flow to that place?",
+       "Molecules move back and forth in place. Only energy goes ahead → **no**."
+      ],
+      [
+       "Match: larynx, loudspeaker, jaltarang, tuning fork, tanpura.",
+       "Larynx = vocal cords, loudspeaker = screen, jaltarang = air column, tuning fork = metal prongs, tanpura = **string**."
+      ]
+     ]
+    }
+   ],
+   "n": 20
+  },
+  {
+   "t": "step",
+   "title": "Try it yourself",
+   "goal": "Cover the answer and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "14 questions, answer in brackets",
+     "items": [
+      "Region of high pressure and density? [Compression]",
+      "Region of low pressure and density? [Rarefaction]",
+      "1000 cycles in one second. Frequency? [1000 Hz]",
+      "Does sound travel through vacuum? [No]",
+      "On what does the frequency of a tuning fork depend? [Length, thickness and material of prongs]",
+      "Frequency of the note Pa? [384 Hz]",
+      "Note of 426 Hz? [Dha]",
+      "Length of the vocal cords in women? [About 15 mm]",
+      "What vibrates in a flute? [Air column]",
+      "Change of energy in a loudspeaker? [Electrical → sound]",
+      "Tension of a string is increased. Its frequency? [Increases]",
+      "Level of breathing? [10 dB]",
+      "Sound is harmful above how many dB? [100]",
+      "Wavelength is 4 m. Length of a rarefaction? [2 m]"
+     ]
+    }
+   ],
+   "n": 21
+  },
+  {
+   "t": "step",
+   "title": "Revision: the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is ready",
+     "items": [
+      "Vibration → compression and rarefaction → sound wave → eardrum → brain.",
+      "One compression + one rarefaction = one cycle.",
+      "1 Hz = one cycle in one second.",
+      "Sound needs a medium. On the moon direct talk cannot be heard.",
+      "Sa 256, Re 280, Ga 312, Ma 346, Pa 384, Dha 426, Ni 480.",
+      "Vocal cords: men 20 mm, women 15 mm.",
+      "Loudspeaker: magnet, coil, screen.",
+      "Above 100 dB = harmful."
+     ]
+    }
+   ],
+   "n": 22
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Compression or rarefaction",
+       "Lines **close** = compression, lines **apart** = rarefaction."
+      ],
+      [
+       "Half the length",
+       "For the length of a compression take half of the wavelength."
+      ],
+      [
+       "Ends of the saptak",
+       "It starts with Sa 256 and ends with Ni 480."
+      ],
+      [
+       "Light or sound",
+       "Light does not need a medium, sound does."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 23
+  },
+  {
+   "t": "trap",
+   "title": "Common mistakes",
+   "items": [
+    "A wave going ahead does not mean that the air goes ahead. Molecules move back and forth in place.",
+    "When the prongs move apart, there is a compression in the air **outside** them, not a rarefaction.",
+    "The book says that in a jaltarang the air column vibrates, not the water.",
+    "Hz is the unit of frequency. dB is the unit of the level of sound.",
+    "In a jaltarang the air column in the cup vibrates, not the cup or the water. When its height changes, the note changes.",
+    "Pa 384 and Dha 426 get exchanged. The numbers rise in the same order as Sa-Re-Ga-Ma-Pa-Dha-Ni.",
+    "Rarefaction means \"rare\" (thin) air: low pressure. Compression means \"pressed\" air: high pressure. Do not exchange them.",
+    "Air does not flow ahead in a sound wave; the molecules move back and forth in place and only the compressions and rarefactions move ahead."
+   ]
+  }
+ ]
+}

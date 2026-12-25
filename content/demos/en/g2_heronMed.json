@@ -1,0 +1,37 @@
+{
+ "kind": "g2_heronMed",
+ "items": [
+  {
+   "title": "Heron's formula",
+   "goal": "Area = √(s(s − a)(s − b)(s − c))",
+   "demo": {
+    "title": "Triangle 13, 14, 15",
+    "q": "What is the area of a triangle with sides 13 cm, 14 cm and 15 cm?",
+    "opts": {
+     "A": "84 sq cm",
+     "B": "42 sq cm",
+     "C": "168 sq cm",
+     "D": "96 sq cm"
+    },
+    "steps": [
+     {
+      "h": "Step 1: s",
+      "board": [
+       "s = (13 + 14 + 15) ÷ 2 = 21"
+      ],
+      "again": "s is half of the perimeter."
+     },
+     {
+      "h": "Step 2: the formula",
+      "board": [
+       "21 × 8 × 7 × 6 = 7056",
+       "√7056 = 84"
+      ]
+     }
+    ],
+    "answer": "So the correct answer is A, 84 sq cm.",
+    "tip": "A median divides the area of a triangle into two equal parts: 42 and 42."
+   }
+  }
+ ]
+}

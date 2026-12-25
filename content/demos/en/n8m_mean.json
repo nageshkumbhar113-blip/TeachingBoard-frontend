@@ -1,0 +1,37 @@
+{
+ "kind": "n8m_mean",
+ "items": [
+  {
+   "title": "Mean from a table",
+   "goal": "Mean = Σfx ÷ Σf",
+   "demo": {
+    "title": "Mean",
+    "q": "3 students got 2 marks, 4 students got 5 marks and 3 students got 8 marks. What is the mean?",
+    "opts": {
+     "A": "5",
+     "B": "15",
+     "C": "4.5",
+     "D": "6"
+    },
+    "steps": [
+     {
+      "h": "Step 1: fx",
+      "board": [
+       "2 × 3 = 6, 5 × 4 = 20, 8 × 3 = 24",
+       "Σfx = 50"
+      ]
+     },
+     {
+      "h": "Step 2: divide",
+      "board": [
+       "Σf = 10",
+       "50 ÷ 10 = 5"
+      ]
+     }
+    ],
+    "answer": "So the correct answer is A, 5.",
+    "trap": "(2 + 5 + 8) ÷ 3 = 5 is right here only by chance; always use the frequency."
+   }
+  }
+ ]
+}

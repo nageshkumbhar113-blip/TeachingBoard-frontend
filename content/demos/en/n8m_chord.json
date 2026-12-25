@@ -1,0 +1,37 @@
+{
+ "kind": "n8m_chord",
+ "items": [
+  {
+   "title": "Chord and its distance from the centre",
+   "goal": "The perpendicular from the centre bisects the chord",
+   "demo": {
+    "title": "Length of the chord",
+    "q": "The radius is 10 cm and a chord is 8 cm away from the centre. What is the length of the chord?",
+    "opts": {
+     "A": "6 cm",
+     "B": "12 cm",
+     "C": "16 cm",
+     "D": "18 cm"
+    },
+    "steps": [
+     {
+      "h": "Step 1: right angled triangle",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 260 200\" width=\"260\" height=\"200\"><circle cx=\"130\" cy=\"100\" r=\"80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"66\" y1=\"52\" x2=\"194\" y2=\"52\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"130\" y1=\"100\" x2=\"130\" y2=\"52\" stroke=\"#1c7ed6\" stroke-width=\"2\"/><line x1=\"130\" y1=\"100\" x2=\"194\" y2=\"52\" stroke=\"#e8590c\" stroke-width=\"2\"/><circle cx=\"130\" cy=\"100\" r=\"3\" fill=\"currentColor\"/><text x=\"122\" y=\"80\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" fill=\"#e8590c\" font-weight=\"700\">8</text><text x=\"176\" y=\"86\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" fill=\"#e8590c\" font-weight=\"700\">10</text><text x=\"162\" y=\"46\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" fill=\"#e8590c\" font-weight=\"700\">?</text><text x=\"120\" y=\"112\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" >O</text></svg>",
+      "board": [
+       "Half chord² = 10² − 8² = 36",
+       "Half chord = 6"
+      ]
+     },
+     {
+      "h": "Step 2: the full chord",
+      "board": [
+       "Chord = 2 × 6 = 12 cm"
+      ]
+     }
+    ],
+    "answer": "So the correct answer is B, 12 cm.",
+    "trap": "6 cm is only half; do not forget to multiply by 2."
+   }
+  }
+ ]
+}

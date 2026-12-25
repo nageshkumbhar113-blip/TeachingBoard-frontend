@@ -1,0 +1,889 @@
+{
+ "id": "n8m_var",
+ "lesson": "चलन",
+ "full": 1,
+ "title": "Variation",
+ "sub": "Direct variation, inverse variation, constant of variation, time-work-speed, questions on proportion",
+ "read_min": 45,
+ "paper_q": "About 1 questions",
+ "src": "Balbharati Std 7-8 (own words); past NMMS papers 2020-2026",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Direct or inverse variation (numbers)",
+     "form": "Solve the example",
+     "keys": [
+      "g2_inv"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Time and work (workers)",
+     "form": "Solve the example",
+     "keys": [
+      "m7workers"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Unitary method",
+     "form": "Solve the example",
+     "keys": [
+      "unitary"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Workers k times → days 1/k times",
+     "form": "Solve the example",
+     "keys": [
+      "ga_days"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Direct and inverse variation: find k, then the value",
+     "form": "Solve the example",
+     "keys": [
+      "n8m_varK"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Name the type of variation",
+     "form": "Solve the example",
+     "keys": [
+      "n8m_varType"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "How the paper asks it",
+   "goal": "8 past questions, 2020-21, 2021-22, 2022-23, 2023-24, 2024-25, 2025-26",
+   "min": 2,
+   "blocks": [],
+   "say": [
+    "Past NMMS papers have asked 8 questions on this lesson. All of them are given at the end with solutions."
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Variation",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Direct variation: both increase together"
+      },
+      {
+       "h": "Inverse variation: one increases, the other decreases"
+      },
+      {
+       "h": "Constant of variation k and the equation"
+      },
+      {
+       "h": "Variation with a square or a square root"
+      },
+      {
+       "h": "Work and workers"
+      },
+      {
+       "h": "Speed, time and distance"
+      },
+      {
+       "h": "Questions on ratio and proportion"
+      }
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Definitions",
+     "items": [
+      "**Variable:** a quantity that changes, for example the number of notebooks or their cost.",
+      "**Direct variation:** when one quantity increases, the other increases in the same proportion. We write x ∝ y.",
+      "**Inverse variation:** when one quantity increases, the other decreases in the same proportion. We write x ∝ 1/y.",
+      "**Constant of variation (k):** the quotient that does not change in direct variation, or the product that does not change in inverse variation.",
+      "**Equation of variation:** x = ky (direct) or x × y = k (inverse).",
+      "**The sign ∝:** it shows variation. Read it as \"varies as\"."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Know the two types",
+   "goal": "Half of the answer is decided here",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"15\" y=\"20\" width=\"190\" height=\"110\" fill=\"#eaf2f8\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"110\" y=\"42\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"14\">Direct variation</text><text x=\"110\" y=\"68\" text-anchor=\"middle\" fill=\"#222\" font-size=\"13\">notebooks 1 → 2 → 3</text><text x=\"110\" y=\"90\" text-anchor=\"middle\" fill=\"#222\" font-size=\"13\">cost 20 → 40 → 60</text><text x=\"110\" y=\"116\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"15\">both ↑ ↑</text>\n<rect x=\"225\" y=\"20\" width=\"190\" height=\"110\" fill=\"#fdedec\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"320\" y=\"42\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"14\">Inverse variation</text><text x=\"320\" y=\"68\" text-anchor=\"middle\" fill=\"#222\" font-size=\"13\">workers 10 → 20 → 30</text><text x=\"320\" y=\"90\" text-anchor=\"middle\" fill=\"#222\" font-size=\"13\">days 18 → 9 → 6</text><text x=\"320\" y=\"116\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"15\">one ↑ other ↓</text></svg>",
+       "say": "More notebooks, more cost. This is direct variation. More workers, fewer days. This is inverse variation."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Know the two types",
+     "items": [
+      "Ask yourself: \"If I double one, what will happen to the other?\"",
+      "If the other also doubles, it is **direct variation**.",
+      "If the other becomes half, it is **inverse variation**."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Everyday examples",
+     "head": [
+      "Quantities",
+      "Variation"
+     ],
+     "rows": [
+      [
+       "Number of articles and cost",
+       "Direct"
+      ],
+      [
+       "Petrol and distance covered",
+       "Direct"
+      ],
+      [
+       "Number of workers and total wages",
+       "Direct"
+      ],
+      [
+       "Radius and circumference of a circle",
+       "Direct"
+      ],
+      [
+       "Number of workers and days",
+       "Inverse"
+      ],
+      [
+       "Speed and time taken",
+       "Inverse"
+      ],
+      [
+       "Number of taps and time to fill a tank",
+       "Inverse"
+      ],
+      [
+       "Children in a row and number of rows",
+       "Inverse"
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Direct variation",
+   "goal": "The quotient is constant",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Direct variation",
+     "items": [
+      "x ∝ y means x = ky. So **x ÷ y = k**.",
+      "Step 1: write x = ky. Step 2: find k from the given pair. Step 3: put in the new value.",
+      "**Example:** x ∝ y. When x = 5, y = 30. 5 = 30k, so k = 1/6. The equation is x = y/6, that is y = 6x.",
+      "**Example:** 5 kg of groundnuts cost 450 rupees. k = 90. So 1 quintal (100 kg) costs 90 × 100 = 9000 rupees.",
+      "**Direct method:** x₁/y₁ = x₂/y₂.",
+      "Example: m ∝ n. When m = 154, n = 7. Now n = 14 is double. So m = 308."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Table: n ∝ m, k = 4",
+     "head": [
+      "m",
+      "n = 4m"
+     ],
+     "rows": [
+      [
+       "3",
+       "12"
+      ],
+      [
+       "5",
+       "20"
+      ],
+      [
+       "6.5",
+       "26"
+      ],
+      [
+       "7",
+       "28"
+      ],
+      [
+       "1.25",
+       "5"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Inverse variation",
+   "goal": "The product is constant",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Inverse variation",
+     "items": [
+      "x ∝ 1/y means x = k/y. So **x × y = k**.",
+      "Step 1: multiply the given pair to find k. Step 2: divide k by the new value.",
+      "**Example:** when a = 6, b = 20. k = 120. For a = 12, b = 10. For a = 15, b = 8. For b = 4, a = 30.",
+      "**Example:** with 24 apples in each box, 27 boxes are needed. With 36 in each box, 24 × 27 ÷ 36 = 18 boxes.",
+      "**Direct method:** x₁ × y₁ = x₂ × y₂."
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "x ∝ 1/y, xy = k and x = k/y are three forms of the same inverse variation.",
+      "x doubled → y half. x three times → y one third."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Know it from the graph",
+   "goal": "Straight line or curve",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 210\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"30\" y1=\"150\" x2=\"163.0\" y2=\"150.0\" stroke=\"#222\" stroke-width=\"2\"/><polygon points=\"170,150 161.9,153.9 161.9,146.1\" fill=\"#222\"/><line x1=\"30\" y1=\"150\" x2=\"30.0\" y2=\"32.0\" stroke=\"#222\" stroke-width=\"2\"/><polygon points=\"30,25 33.9,33.1 26.1,33.1\" fill=\"#222\"/><text x=\"174\" y=\"155\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">x</text><text x=\"26\" y=\"21\" text-anchor=\"end\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">y</text><line x1=\"30\" y1=\"150\" x2=\"145\" y2=\"45\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><circle cx=\"65\" cy=\"118\" r=\"4\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"100\" cy=\"86\" r=\"4\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"134\" cy=\"55\" r=\"4\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"95\" y=\"178\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"13\">Direct: y = kx</text><text x=\"95\" y=\"197\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">quotient constant</text>\n<line x1=\"255\" y1=\"150\" x2=\"393.0\" y2=\"150.0\" stroke=\"#222\" stroke-width=\"2\"/><polygon points=\"400,150 391.9,153.9 391.9,146.1\" fill=\"#222\"/><line x1=\"255\" y1=\"150\" x2=\"255.0\" y2=\"32.0\" stroke=\"#222\" stroke-width=\"2\"/><polygon points=\"255,25 258.9,33.1 251.1,33.1\" fill=\"#222\"/><text x=\"404\" y=\"155\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">x</text><text x=\"251\" y=\"21\" text-anchor=\"end\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">y</text><path d=\"M269.0 28.6 L273.6 58.6 L278.2 76.7 L282.8 88.8 L287.4 97.5 L292.0 104.1 L296.6 109.1 L301.2 113.2 L305.8 116.5 L310.4 119.3 L315.0 121.7 L319.6 123.7 L324.2 125.4 L328.8 127.0 L333.4 128.3 L338.0 129.5 L342.6 130.6 L347.2 131.6 L351.8 132.4 L356.4 133.2 L361.0 134.0 L365.6 134.6 L370.2 135.2 L374.8 135.8 L379.4 136.3 L384.0 136.8 L388.6 137.3 L393.2 137.7 L397.8 138.1 L402.4 138.5\" fill=\"none\" stroke=\"#1e7d32\" stroke-width=\"3\"/><text x=\"325\" y=\"178\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"13\">Inverse: xy = k</text><text x=\"325\" y=\"197\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">product constant</text></svg>",
+       "say": "The graph of direct variation is a straight line through zero. The graph of inverse variation is a curve that comes down."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Know it from the graph",
+     "items": [
+      "The graph of direct variation is a **straight line** through the origin.",
+      "The graph of inverse variation is a **curve**. It never meets the axes.",
+      "y increasing with x is not enough for direct variation. Check whether the quotient is constant."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Variation with a square or a square root",
+   "goal": "Do not forget the power while finding k",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Variation with a square or a square root",
+     "items": [
+      "The area of a circle varies directly as the **square** of its radius: A ∝ r².",
+      "The pressure of a liquid varies directly as its depth: p ∝ d.",
+      "The intensity of light varies inversely as the square of the distance from the lamp: I ∝ 1/d².",
+      "The wavelength and the frequency of sound are in inverse variation: λ ∝ 1/f.",
+      "**Example:** f ∝ 1/d². When d = 5, f = 18. k = 18 × 25 = 450. For d = 10, f = 450 ÷ 100 = 4.5.",
+      "In the same variation, for f = 50, d² = 9. So d = 3 or −3.",
+      "**Example:** y ∝ √x. When x = 16, y = 24. 24 = k × 4, so k = 6. The equation is y = 6√x."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "One changes: how many times does the other become?",
+     "head": [
+      "Variation",
+      "First doubled",
+      "First three times"
+     ],
+     "rows": [
+      [
+       "y ∝ x",
+       "2 times",
+       "3 times"
+      ],
+      [
+       "y ∝ x²",
+       "4 times",
+       "9 times"
+      ],
+      [
+       "y ∝ 1/x",
+       "1/2",
+       "1/3"
+      ],
+      [
+       "y ∝ 1/x²",
+       "1/4",
+       "1/9"
+      ]
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "A chain of variations",
+   "goal": "Two variations together",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "A chain of variations",
+     "items": [
+      "x ∝ y and y ∝ z → **x ∝ z**.",
+      "x ∝ y and y ∝ 1/z → **x ∝ 1/z**.",
+      "x ∝ 1/y and y ∝ 1/z → **x ∝ z**. Inverse twice means direct.",
+      "Check: y = k/z and x = my. So x = mk/z. mk is also a constant."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Work and workers",
+   "goal": "Workers × days = total work",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Work and workers",
+     "items": [
+      "For a fixed work, the number of workers and the days are in inverse variation.",
+      "**Total work = workers × days** (worker-days).",
+      "15 women pick groundnut pods in 8 days. Total 120. To finish in 6 days, 120 ÷ 6 = 20 women are needed.",
+      "If \"how many more workers?\" is asked, take new number − old number. Here 20 − 15 = 5.",
+      "If some workers join or leave in the middle, first find the remaining work in worker-days.",
+      "**If hours per day are given:** workers × days × hours = constant.",
+      "**If the work also changes:** (workers × days) ÷ work = constant.",
+      "A does a work in a days and B does it in b days. Together they need ab ÷ (a + b) days."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Speed, time and distance",
+   "goal": "Same distance: speed × time is constant",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Speed, time and distance",
+     "items": [
+      "Distance = speed × time. For a fixed distance, speed and time are in inverse variation.",
+      "At 48 km/hr it takes 6 hours. The distance is 288 km. At 72 km/hr it takes 288 ÷ 72 = 4 hours.",
+      "At 60 km/hr it takes 8 hours. The same distance is to be covered in 7.5 hours. 480 ÷ 7.5 = 64. So the speed must be **increased by 4 km/hr**.",
+      "But if the speed is fixed, time and distance are in **direct variation**."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Ratio and proportion",
+   "goal": "Asked under this lesson in the paper",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Ratio and proportion",
+     "items": [
+      "Total parts = sum of the numbers in the ratio. One part = total ÷ total parts.",
+      "**Example:** brass has copper and zinc in the ratio 13 : 7. A vessel weighs 1.5 kg = 1500 grams.",
+      "There are 20 parts. One part is 75 grams. Zinc is 7 × 75 = 525 grams.",
+      "**Example:** two numbers are 5 : 6. When 8 is subtracted from each, the ratio is 4 : 5. (5x − 8)/(6x − 8) = 4/5.",
+      "25x − 40 = 24x − 32. So x = 8. The bigger number is 6 × 8 = 48.",
+      "If a : b = c : d, then a × d = b × c."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Formulae",
+   "goal": "all formulae in one table",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulae",
+     "head": [
+      "What",
+      "Formula",
+      "Signs / unit"
+     ],
+     "rows": [
+      [
+       "Direct variation",
+       "x/y = k",
+       "x₁/y₁ = x₂/y₂"
+      ],
+      [
+       "Inverse variation",
+       "x × y = k",
+       "x₁y₁ = x₂y₂"
+      ],
+      [
+       "Inverse variation with a square",
+       "f × d² = k",
+       "Take the square of d"
+      ],
+      [
+       "Work",
+       "workers × days = constant",
+       "When the work is the same"
+      ],
+      [
+       "Work changes",
+       "(M₁ × D₁)/W₁ = (M₂ × D₂)/W₂",
+       "M workers, D days, W work"
+      ],
+      [
+       "Journey",
+       "distance = speed × time",
+       "km, km/hr, hours"
+      ],
+      [
+       "Two together",
+       "ab/(a + b) days",
+       "a, b = days needed alone"
+      ]
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Direct or inverse variation (numbers)",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "The rule",
+     "items": [
+      "Workers × days = total work"
+     ]
+    }
+   ],
+   "say": [
+    "Workers × days = total work"
+   ],
+   "keys": [
+    "g2_inv"
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Time and work (workers)",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "Take the work as 12 units: Prakash does 1 a day, Prasad 3 → together 4 a day → 12 ÷ 4 = 3 days."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "Together = (a × b) ÷ (a + b); it is less than even the faster one's days."
+     ]
+    }
+   ],
+   "say": [
+    "Work = workers × days (total \"worker-days\"). For the same work, fewer days need more workers."
+   ],
+   "keys": [
+    "m7workers"
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Unitary method",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "All in one: price × wanted ÷ given."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "One first — never skip that step."
+     ]
+    }
+   ],
+   "say": [
+    "The unitary method: first the price of one, then of as many as you need. 17"
+   ],
+   "keys": [
+    "unitary"
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Workers k times → days 1/k times",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "The rule",
+     "items": [
+      "Workers × days = total work"
+     ]
+    }
+   ],
+   "say": [
+    "Workers × days = total work"
+   ],
+   "keys": [
+    "ga_days"
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Direct and inverse variation: find k, then the value",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "In direct variation x becomes as many times as y. In inverse variation, when y is doubled x becomes half."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "Check k again with the answer: does the new pair give the same k?"
+     ]
+    }
+   ],
+   "say": [
+    "Direct variation: x ∝ y means x = ky (x/y is constant). Inverse variation: x ∝"
+   ],
+   "keys": [
+    "n8m_varK"
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "Name the type of variation",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "Ask: \"What if I double it?\" If the other also doubles, direct variation. If it becomes half, inverse variation."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "y = k/x, xy = k and x ∝ 1/y are all forms of inverse variation."
+     ]
+    }
+   ],
+   "say": [
+    "One quantity increases and the other increases in the same proportion → direct variation (x/y constant)."
+   ],
+   "keys": [
+    "n8m_varType"
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "Types of questions and how to solve them",
+   "goal": "Know the type, then use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Type",
+      "How to know it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Workers and days",
+       "The number of workers changes",
+       "Multiply, then divide by the new number"
+      ],
+      [
+       "Increase in speed",
+       "The time is made less",
+       "Find the distance, the new speed, then the difference"
+      ],
+      [
+       "F ∝ 1/D²",
+       "Variation with a square",
+       "k = F × D²"
+      ],
+      [
+       "n ∝ m",
+       "One pair is given",
+       "Find the quotient k"
+      ],
+      [
+       "Chain of variations",
+       "x ∝ y, y ∝ 1/z",
+       "Count how many times inverse comes"
+      ],
+      [
+       "Type of variation",
+       "A table is given",
+       "Check both the quotient and the product"
+      ],
+      [
+       "Part of a mixture",
+       "13 : 7",
+       "Find one part"
+      ]
+     ]
+    }
+   ],
+   "n": 20
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "Follow every step",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "40 workers complete a work in 18 days. How many days for 36 workers?",
+       "40 × 18 = 720. 720 ÷ 36 → **20 days**."
+      ],
+      [
+       "n ∝ m. When m = 3, n = 12. What is m when n = 20?",
+       "k = 12 ÷ 3 = 4. m = 20 ÷ 4 → **5**."
+      ],
+      [
+       "F ∝ 1/D². When D = 4, F = 16. What is F when D = 1.6?",
+       "k = 16 × 16 = 256. D² = 2.56. 256 ÷ 2.56 → **100**."
+      ],
+      [
+       "At 24 km/hr a journey takes 12 hours. How many hours if the speed is made three times?",
+       "Speed three times means time 1/3. 12 ÷ 3 → **4 hours**."
+      ],
+      [
+       "At 60 km/hr a journey takes 8.5 hours. By how much must the speed increase to reach in 7.5 hours?",
+       "Distance 510. 510 ÷ 7.5 = 68. 68 − 60 → **8 km/hr**."
+      ],
+      [
+       "15 workers build a wall in 48 hours. How many workers are needed to build it in 30 hours?",
+       "15 × 48 = 720. 720 ÷ 30 → **24 workers**."
+      ],
+      [
+       "A machine fills 120 bags in 3 minutes. How long does it take for 1800 bags?",
+       "Direct variation. 40 in 1 minute. 1800 ÷ 40 → **45 minutes**."
+      ],
+      [
+       "The wages of 4 workers are 1000 rupees. What are the wages of 17 workers?",
+       "1 worker 250 rupees. 17 × 250 → **4250 rupees**."
+      ],
+      [
+       "x ∝ 1/y. When x = 40, y = 16. What is y when x = 10?",
+       "k = 640. 640 ÷ 10 → **64**."
+      ],
+      [
+       "20 workers were to finish a work in 12 days. After 4 days 4 workers left. In how many days will the remaining work be done?",
+       "Remaining work 20 × 8 = 160. Workers 16. 160 ÷ 16 → **10 days**."
+      ],
+      [
+       "8 workers finish a work in 10 days, working 6 hours a day. How many days will 12 workers take, working 5 hours a day?",
+       "8 × 6 × 10 = 480. 12 × 5 = 60. 480 ÷ 60 → **8 days**."
+      ],
+      [
+       "A does a work in 12 days and B in 6 days. How many days will they take together?",
+       "12 × 6 ÷ 18 = 72 ÷ 18 → **4 days**."
+      ],
+      [
+       "When x = 2, 3, 6, y = 9, 6, 3. Which variation is it?",
+       "The products 18, 18, 18 are constant → **inverse variation**, k = 18."
+      ]
+     ]
+    }
+   ],
+   "n": 21
+  },
+  {
+   "t": "step",
+   "title": "Try it yourself",
+   "goal": "Cover the answer and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "15 questions, answer in brackets",
+     "items": [
+      "x ∝ y. When x = 4, y = 20. y for x = 7? [35]",
+      "x ∝ 1/y. When x = 15, y = 10. y for x = 20? [7.5]",
+      "1 dozen notebooks cost 240 rupees. Cost of 9 notebooks? [180 rupees]",
+      "30 workers take 6 days. How many days for 10 workers? [18]",
+      "The speed is made half. The time? [double]",
+      "y ∝ x². x is made three times. y? [9 times]",
+      "p ∝ 1/q. p = 15, q = 4. k? [60]",
+      "s ∝ 1/t². s = 4, t = 5. k? [100]",
+      "x ∝ 1/y, y ∝ 1/z. Relation of x and z? [x ∝ z]",
+      "6 taps fill a tank in 20 minutes. 8 taps? [15 minutes]",
+      "4 hours at 45 km/hr. Speed to go in 5 hours? [36 km/hr]",
+      "Milk and water are 7 : 2. Total 27 litres. Water? [6 litres]",
+      "The radius of a circle is doubled. Its area? [4 times]",
+      "y ∝ √x. When x = 9, y = 15. k? [5]",
+      "A takes 10 days, B takes 15 days. Together? [6 days]"
+     ]
+    }
+   ],
+   "n": 22
+  },
+  {
+   "t": "step",
+   "title": "Revision: the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is ready",
+     "items": [
+      "Direct variation: quotient constant. Inverse variation: product constant.",
+      "First the type of variation, then k, then the new value.",
+      "More workers → fewer days. More speed → less time.",
+      "If there is a square, take the square while finding k too.",
+      "Inverse twice = direct variation.",
+      "Workers × days × hours = constant.",
+      "Two together = ab ÷ (a + b).",
+      "Check the answer by reasoning: fewer workers must take more days."
+     ]
+    }
+   ],
+   "n": 23
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Use \"how many times\"",
+       "Workers 2 times, days 1/2. Speed 3 times, time 1/3. There is no need to find k."
+      ],
+      [
+       "Cancel, then multiply",
+       "40 × 18 ÷ 36: first cancel 18 and 36. 40 ÷ 2 = 20."
+      ],
+      [
+       "Check by reasoning",
+       "In inverse variation, if one increases the answer must be smaller than before. Bigger options go out at once."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 24
+  },
+  {
+   "t": "trap",
+   "title": "Common mistakes",
+   "items": [
+    "\"How many workers are needed\" and \"how many more workers are needed\" have different answers.",
+    "Three times 24 km/hr is 72 km/hr.",
+    "In I ∝ 1/d², when the distance is doubled the intensity becomes 1/4, not 1/2.",
+    "First bring kilograms and grams, or hours and minutes, to the same unit.",
+    "Choosing the price of one (the middle step) as the final answer.",
+    "In inverse variation the quotient (x/y) is not constant; the product (xy) is. If a square or cube is given, use it while finding k too.",
+    "\"One goes up, the other goes down\" is not enough. It is inverse variation only if the product stays constant. Age and height is not a variation."
+   ]
+  }
+ ]
+}

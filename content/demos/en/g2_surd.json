@@ -1,0 +1,37 @@
+{
+ "kind": "g2_surd",
+ "items": [
+  {
+   "title": "Multiplication of surds",
+   "goal": "√a × √b = √(a × b)",
+   "demo": {
+    "title": "√8 × √18",
+    "q": "√8 × √18 = ?",
+    "opts": {
+     "A": "12",
+     "B": "26",
+     "C": "144",
+     "D": "6√2"
+    },
+    "steps": [
+     {
+      "h": "Step 1: under one root",
+      "board": [
+       "√8 × √18 = √144"
+      ],
+      "again": "The product of two square roots is the square root of the product. Inside, 144 is a perfect square."
+     },
+     {
+      "h": "Step 2: the square root",
+      "board": [
+       "√144 = 12"
+      ]
+     }
+    ],
+    "answer": "So the correct answer is A, 12.",
+    "trap": "For √8 + √18 the answer is 2√2 + 3√2 = 5√2. Addition and multiplication are different.",
+    "tip": "(√5 + √3)(√5 − √3) = 5 − 3 = 2."
+   }
+  }
+ ]
+}

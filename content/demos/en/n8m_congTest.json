@@ -1,0 +1,30 @@
+{
+ "kind": "n8m_congTest",
+ "items": [
+  {
+   "title": "Tests of congruence",
+   "goal": "SSS, SAS, ASA, AAS, Hypotenuse-side",
+   "demo": {
+    "title": "Name the test",
+    "q": "In two triangles, two sides and the angle between them are equal in order. Which test is it?",
+    "opts": {
+     "A": "SSS",
+     "B": "SAS",
+     "C": "ASA",
+     "D": "Hypotenuse-side"
+    },
+    "steps": [
+     {
+      "h": "Step 1: read the order",
+      "board": [
+       "Side, angle, side: the angle is in the middle",
+       "So it is SAS"
+      ]
+     }
+    ],
+    "answer": "So the correct answer is B, SAS.",
+    "trap": "If the angle is not between the two sides, SAS does not apply. AAA is not a test at all."
+   }
+  }
+ ]
+}

@@ -1,0 +1,1191 @@
+{
+ "id": "n8s_class",
+ "lesson": "सजीव सृष्टी व सूक्ष्मजीवांचे वर्गीकरण",
+ "full": 1,
+ "title": "Living World and Classification of Microbes",
+ "sub": "Need of classification, hierarchy, binomial names, five kingdoms, Monera, Protista, Fungi, five groups of microbes, viruses and diseases",
+ "read_min": 45,
+ "paper_q": "About 2.2 questions",
+ "src": "Balbharati Std 7-8 (own words); past NMMS papers 2020-2026",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 1,
+     "topic": "Scientist (year) → Classification",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_s_class_what",
+      "n8f_s_class_who",
+      "n8f_s_class_not",
+      "n8f_s_class_match"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Organism → Kingdom",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_s_class_what",
+      "n8f_s_class_who",
+      "n8f_s_class_not",
+      "n8f_s_class_match"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Group of microbes → Size",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_s_class_what",
+      "n8f_s_class_who",
+      "n8f_s_class_not",
+      "n8f_s_class_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Microbe → Disease or effect",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_s_class_what",
+      "n8f_s_class_who",
+      "n8f_s_class_not",
+      "n8f_s_class_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Correct / wrong statement",
+     "form": "Statements",
+     "keys": [
+      "n8f_s_class_ok",
+      "n8f_s_class_bad",
+      "n8f_s_class_two",
+      "n8f_s_class_all"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Correct order",
+     "form": "Put in order",
+     "keys": [
+      "n8f_s_class_order"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Mixed questions of this topic",
+     "form": "Extra practice",
+     "keys": [
+      "tc_sc_life_who",
+      "tc_sc_life_what",
+      "tc_sc_life_not",
+      "tc_sc_life_match",
+      "tc_sc_life_stmt",
+      "tc_sc_life_ok",
+      "tc_sc_life_bad",
+      "tc_sc_life_tf",
+      "tc_sc_life_two",
+      "tc_sc_life_all",
+      "tc_sc_life_split"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "How the paper asks it",
+   "goal": "13 past questions, 2020-21, 2021-22, 2022-23, 2023-24, 2024-25, 2025-26",
+   "min": 2,
+   "blocks": [],
+   "say": [
+    "Past NMMS papers have asked 13 questions on this lesson. All of them are given at the end with solutions."
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Living World and Classification of Microbes",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Need of classification, hierarchy and binomial names"
+      },
+      {
+       "h": "History: Linnaeus to Whittaker"
+      },
+      {
+       "h": "Five criteria and five kingdoms of Whittaker"
+      },
+      {
+       "h": "Characters of Monera, Protista and Fungi"
+      },
+      {
+       "h": "Microbes: bacteria, protozoa, fungi, algae"
+      },
+      {
+       "h": "Viruses: structure, growth and diseases"
+      },
+      {
+       "h": "Size and units: micrometre, nanometre"
+      }
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Definitions",
+     "items": [
+      "**Biological classification:** dividing living organisms into groups and subgroups by their similarities and differences.",
+      "**Prokaryotic cell:** a cell without a membrane-bound nucleus and cell organelles. E.g. bacteria.",
+      "**Eukaryotic cell:** a cell with a membrane-bound nucleus. E.g. Amoeba, yeast, plants, animals.",
+      "**Autotroph:** makes its own food. **Heterotroph:** depends on others for food.",
+      "**Saprotroph:** absorbs food from decaying organic matter. E.g. most fungi.",
+      "**Microbes:** organisms seen only with a microscope, not with the naked eye.",
+      "**Binary fission:** one cell divides into two and two new organisms are formed.",
+      "**Host cell:** the living cell which a virus enters and in which it multiplies."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Why classify?",
+   "goal": "To make the study of so many organisms easy",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Why classify?",
+     "items": [
+      "According to the 2011 census about **87 million** species are found on land and in the sea.",
+      "Studying each one separately is impossible. So similar organisms are put in one group.",
+      "Once we know the characters of a group, we know the main facts about all its members.",
+      "Organisms adapt to their region, food and defence. So small differences are seen even within one species."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Hierarchy and binomial names",
+   "goal": "The ladder from kingdom to species",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Hierarchy and binomial names",
+     "items": [
+      "The ladder: **Kingdom → Phylum → Class → Order → Family → Genus → Species**.",
+      "The kingdom is the largest group. The species is the smallest. Similarity increases as we go down.",
+      "A scientific name has two words: first the **genus**, then the **species**. So it is called binomial nomenclature.",
+      "This system was given by **Carl Linnaeus**."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Scientific names (asked again and again)",
+     "head": [
+      "Organism",
+      "Scientific name"
+     ],
+     "rows": [
+      [
+       "Dog",
+       "Canis familiaris"
+      ],
+      [
+       "Cow",
+       "Bos taurus"
+      ],
+      [
+       "Hibiscus",
+       "Hibiscus rosa-sinensis"
+      ],
+      [
+       "Jowar",
+       "Sorghum vulgare"
+      ],
+      [
+       "Mango",
+       "Mangifera indica"
+      ],
+      [
+       "Human",
+       "Homo sapiens"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Five criteria of Whittaker",
+   "goal": "On what basis the five groups were made",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Five criteria of Whittaker",
+     "items": [
+      "**Robert Harding Whittaker** (1920–1980) was an American ecologist. He gave the five kingdom system in 1969."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Criteria",
+     "head": [
+      "Criterion",
+      "What to look at"
+     ],
+     "rows": [
+      [
+       "Complexity of cell",
+       "Prokaryotic or eukaryotic"
+      ],
+      [
+       "Complexity of organism",
+       "Unicellular or multicellular"
+      ],
+      [
+       "Mode of nutrition",
+       "Photosynthesis, absorption or ingestion"
+      ],
+      [
+       "Life style",
+       "Producer, consumer or decomposer"
+      ],
+      [
+       "Phylogenetic relationship",
+       "Evolution from prokaryotic to eukaryotic, unicellular to multicellular"
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Five kingdoms in one figure",
+   "goal": "Ask four questions, get the kingdom",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 290\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><rect x=\"165\" y=\"6\" width=\"100\" height=\"26\" fill=\"#fdebd0\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"215\" y=\"23\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Organisms</text>\n<line x1=\"190\" y1=\"32\" x2=\"90\" y2=\"58\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"240\" y1=\"32\" x2=\"310\" y2=\"58\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><rect x=\"20\" y=\"60\" width=\"130\" height=\"26\" fill=\"#fadbd8\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"85\" y=\"77\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Prokaryotes</text><rect x=\"245\" y=\"60\" width=\"130\" height=\"26\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"310\" y=\"77\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Eukaryotes</text>\n<line x1=\"85\" y1=\"86\" x2=\"85\" y2=\"122\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"85\" y=\"116\" fill=\"#222\" font-size=\"11\"></text><rect x=\"20\" y=\"124\" width=\"130\" height=\"26\" fill=\"#f5b7b1\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"85\" y=\"141\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">1 Monera</text>\n<line x1=\"285\" y1=\"86\" x2=\"220\" y2=\"122\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"335\" y1=\"86\" x2=\"352\" y2=\"122\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><rect x=\"165\" y=\"124\" width=\"110\" height=\"26\" fill=\"#eaf2f8\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"220\" y=\"141\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Unicellular</text><rect x=\"300\" y=\"124\" width=\"115\" height=\"26\" fill=\"#eaf2f8\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"357.5\" y=\"141\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Multicellular</text>\n<line x1=\"210\" y1=\"150\" x2=\"120\" y2=\"188\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><rect x=\"20\" y=\"190\" width=\"130\" height=\"26\" fill=\"#aed6f1\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"85\" y=\"207\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">2 Protista</text>\n<line x1=\"330\" y1=\"150\" x2=\"240\" y2=\"188\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"385\" y1=\"150\" x2=\"385\" y2=\"188\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"268\" y=\"172\" text-anchor=\"end\" fill=\"#1e7d32\" font-size=\"11\">cell wall</text><text x=\"425\" y=\"172\" text-anchor=\"end\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">no</text>\n<rect x=\"165\" y=\"190\" width=\"140\" height=\"26\" fill=\"#eaf2f8\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"235\" y=\"207\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Photosynthesis?</text><rect x=\"325\" y=\"190\" width=\"95\" height=\"26\" fill=\"#f9e79f\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"372.5\" y=\"207\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">5 Animals</text>\n<line x1=\"210\" y1=\"216\" x2=\"120\" y2=\"252\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"255\" y1=\"216\" x2=\"285\" y2=\"252\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"140\" y=\"236\" text-anchor=\"end\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">no</text><text x=\"292\" y=\"238\" fill=\"#1e7d32\" font-size=\"11\">yes</text>\n<rect x=\"20\" y=\"254\" width=\"130\" height=\"26\" fill=\"#d7bde2\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"85\" y=\"271\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">3 Fungi</text><rect x=\"230\" y=\"254\" width=\"130\" height=\"26\" fill=\"#abebc6\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"295\" y=\"271\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">4 Plants</text></svg>",
+       "say": "No membrane-bound nucleus means Monera. A unicellular organism with a true nucleus is a protist. A multicellular one without a cell wall is an animal. With a cell wall but no photosynthesis it is a fungus. With photosynthesis it is a plant."
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Three kingdoms compared",
+     "head": [
+      "Point",
+      "Plants",
+      "Fungi",
+      "Animals"
+     ],
+     "rows": [
+      [
+       "Food",
+       "Photosynthesis",
+       "Absorption",
+       "Ingestion"
+      ],
+      [
+       "Nutrition",
+       "Autotrophic",
+       "Heterotrophic",
+       "Heterotrophic"
+      ],
+      [
+       "Role",
+       "Producer",
+       "Decomposer",
+       "Consumer"
+      ],
+      [
+       "Cell wall",
+       "Present",
+       "Present (chitin)",
+       "Absent"
+      ]
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Kingdom 1: Monera",
+   "goal": "Organisms without a true nucleus",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Kingdom 1: Monera",
+     "items": [
+      "All **bacteria** and **blue-green algae** are in this kingdom.",
+      "All are unicellular and prokaryotic. They have no membrane-bound nucleus or organelles.",
+      "Some are autotrophic, some are heterotrophic.",
+      "**Activity:** dilute a drop of curd with water and look at it under a microscope. Small moving rods are seen. They are **lactobacilli**.",
+      "More examples: Clostridium, Vibrio cholerae, Salmonella typhi, Staphylococcus, Treponema."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Kingdom 2: Protista",
+   "goal": "Unicellular, but with a nucleus",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 185\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><path d=\"M30 80 C20 55 45 60 48 38 C55 22 68 40 72 52 C90 35 105 45 98 65 C120 70 118 90 98 95 C100 120 78 118 72 104 C55 122 38 112 44 98 C34 98 32 90 30 80z\" fill=\"#d6eaf8\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"70\" cy=\"76\" r=\"10\" fill=\"#c0392b\" stroke=\"#7b241c\" stroke-width=\"2\"/><text x=\"72\" y=\"146\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Amoeba</text><text x=\"72\" y=\"164\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">pseudopodia</text>\n<line x1=\"236.0\" y1=\"75.0\" x2=\"243.0\" y2=\"75.0\" stroke=\"#8e44ad\" stroke-width=\"1.5\"/><line x1=\"235.2\" y1=\"86.5\" x2=\"242.0\" y2=\"88.4\" stroke=\"#8e44ad\" stroke-width=\"1.5\"/><line x1=\"233.0\" y1=\"97.3\" x2=\"239.2\" y2=\"101.0\" stroke=\"#8e44ad\" stroke-width=\"1.5\"/><line x1=\"229.5\" y1=\"106.8\" x2=\"234.7\" y2=\"112.1\" stroke=\"#8e44ad\" stroke-width=\"1.5\"/><line x1=\"224.8\" y1=\"114.5\" x2=\"228.7\" y2=\"121.1\" stroke=\"#8e44ad\" stroke-width=\"1.5\"/><line x1=\"219.2\" y1=\"119.9\" x2=\"221.7\" y2=\"127.4\" stroke=\"#8e44ad\" stroke-width=\"1.5\"/><line x1=\"213.1\" y1=\"122.7\" x2=\"214.0\" y2=\"130.6\" stroke=\"#8e44ad\" stroke-width=\"1.5\"/><line x1=\"206.9\" y1=\"122.7\" x2=\"206.0\" y2=\"130.6\" stroke=\"#8e44ad\" stroke-width=\"1.5\"/><line x1=\"200.8\" y1=\"119.9\" x2=\"198.3\" y2=\"127.4\" stroke=\"#8e44ad\" stroke-width=\"1.5\"/><line x1=\"195.2\" y1=\"114.5\" x2=\"191.3\" y2=\"121.1\" stroke=\"#8e44ad\" stroke-width=\"1.5\"/><line x1=\"190.5\" y1=\"106.8\" x2=\"185.3\" y2=\"112.1\" stroke=\"#8e44ad\" stroke-width=\"1.5\"/><line x1=\"187.0\" y1=\"97.3\" x2=\"180.8\" y2=\"101.0\" stroke=\"#8e44ad\" stroke-width=\"1.5\"/><line x1=\"184.8\" y1=\"86.5\" x2=\"178.0\" y2=\"88.4\" stroke=\"#8e44ad\" stroke-width=\"1.5\"/><line x1=\"184.0\" y1=\"75.0\" x2=\"177.0\" y2=\"75.0\" stroke=\"#8e44ad\" stroke-width=\"1.5\"/><line x1=\"184.8\" y1=\"63.5\" x2=\"178.0\" y2=\"61.6\" stroke=\"#8e44ad\" stroke-width=\"1.5\"/><line x1=\"187.0\" y1=\"52.7\" x2=\"180.8\" y2=\"49.0\" stroke=\"#8e44ad\" stroke-width=\"1.5\"/><line x1=\"190.5\" y1=\"43.2\" x2=\"185.3\" y2=\"37.9\" stroke=\"#8e44ad\" stroke-width=\"1.5\"/><line x1=\"195.2\" y1=\"35.5\" x2=\"191.3\" y2=\"28.9\" stroke=\"#8e44ad\" stroke-width=\"1.5\"/><line x1=\"200.8\" y1=\"30.1\" x2=\"198.3\" y2=\"22.6\" stroke=\"#8e44ad\" stroke-width=\"1.5\"/><line x1=\"206.9\" y1=\"27.3\" x2=\"206.0\" y2=\"19.4\" stroke=\"#8e44ad\" stroke-width=\"1.5\"/><line x1=\"213.1\" y1=\"27.3\" x2=\"214.0\" y2=\"19.4\" stroke=\"#8e44ad\" stroke-width=\"1.5\"/><line x1=\"219.2\" y1=\"30.1\" x2=\"221.7\" y2=\"22.6\" stroke=\"#8e44ad\" stroke-width=\"1.5\"/><line x1=\"224.8\" y1=\"35.5\" x2=\"228.7\" y2=\"28.9\" stroke=\"#8e44ad\" stroke-width=\"1.5\"/><line x1=\"229.5\" y1=\"43.2\" x2=\"234.7\" y2=\"37.9\" stroke=\"#8e44ad\" stroke-width=\"1.5\"/><line x1=\"233.0\" y1=\"52.7\" x2=\"239.2\" y2=\"49.0\" stroke=\"#8e44ad\" stroke-width=\"1.5\"/><line x1=\"235.2\" y1=\"63.5\" x2=\"242.0\" y2=\"61.6\" stroke=\"#8e44ad\" stroke-width=\"1.5\"/><ellipse cx=\"210\" cy=\"75\" rx=\"26\" ry=\"48\" fill=\"#f4ecf7\" stroke=\"#8e44ad\" stroke-width=\"2\"/><ellipse cx=\"210\" cy=\"78\" rx=\"9\" ry=\"14\" fill=\"#c0392b\"/><text x=\"210\" y=\"150\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Paramoecium</text><text x=\"210\" y=\"168\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">cilia</text>\n<path d=\"M350 125 C322 100 322 60 350 38 C378 60 378 100 350 125z\" fill=\"#d5f5e3\" stroke=\"#1e7d32\" stroke-width=\"2\"/><path d=\"M350 38 q-12 -14 0 -22 t4 -14\" fill=\"none\" stroke=\"#1e7d32\" stroke-width=\"2\"/><ellipse cx=\"342\" cy=\"62\" rx=\"5\" ry=\"8\" fill=\"#27ae60\"/><ellipse cx=\"358\" cy=\"70\" rx=\"5\" ry=\"8\" fill=\"#27ae60\"/><ellipse cx=\"341\" cy=\"98\" rx=\"5\" ry=\"8\" fill=\"#27ae60\"/><ellipse cx=\"357\" cy=\"104\" rx=\"5\" ry=\"8\" fill=\"#27ae60\"/><circle cx=\"350\" cy=\"84\" r=\"7\" fill=\"#c0392b\" stroke=\"#7b241c\" stroke-width=\"2\"/><text x=\"350\" y=\"150\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Euglena</text><text x=\"350\" y=\"168\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">flagellum, chloroplasts</text></svg>",
+       "say": "Amoeba moves by pseudopodia. Paramoecium moves by cilia. Euglena moves by its flagellum and has chloroplasts in its cell."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Kingdom 2: Protista",
+     "items": [
+      "They are unicellular and have a nucleus enclosed in a nuclear membrane.",
+      "They move by **pseudopodia, cilia or flagella**.",
+      "**Autotrophs:** Euglena, Volvox. They have chloroplasts.",
+      "**Heterotrophs:** Amoeba, Paramoecium, Plasmodium.",
+      "**Activity:** in a drop of pond water we see moving amoebae of irregular shape."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Kingdom 3: Fungi",
+   "goal": "Decomposers that absorb their food",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Kingdom 3: Fungi",
+     "items": [
+      "They are heterotrophic, non-green (no photosynthesis) and eukaryotic.",
+      "Most of them are **saprotrophs**.",
+      "The cell wall is made of a complex sugar called **chitin**.",
+      "Some fungi are thread-like. Their cytoplasm has many nuclei.",
+      "Examples: baker's yeast, moulds, Aspergillus (fungus on corn), Penicillium, mushroom.",
+      "**Activity:** keep moist bhakri in a closed box for two days. White threads like cotton grow on it. That is a fungus."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Microbes 1: bacteria",
+   "goal": "Size 1 to 10 µm",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><circle cx=\"40\" cy=\"45\" r=\"8\" fill=\"#d6eaf8\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"58\" cy=\"45\" r=\"8\" fill=\"#d6eaf8\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"49\" cy=\"61\" r=\"8\" fill=\"#d6eaf8\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"31\" cy=\"61\" r=\"8\" fill=\"#d6eaf8\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"67\" cy=\"61\" r=\"8\" fill=\"#d6eaf8\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"50\" y=\"105\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Coccus</text>\n<rect x=\"110\" y=\"35\" width=\"42\" height=\"14\" rx=\"7\" fill=\"#d6eaf8\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><rect x=\"130\" y=\"58\" width=\"42\" height=\"14\" rx=\"7\" fill=\"#d6eaf8\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"142\" y=\"105\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Bacillus</text>\n<path d=\"M195 55 q8 -26 16 0 t16 0 t16 0 t16 0\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"5\"/><text x=\"228\" y=\"105\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Spirillum</text>\n<path d=\"M300 38 q28 8 14 34\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"9\"/><text x=\"315\" y=\"105\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Vibrio</text>\n<ellipse cx=\"388\" cy=\"42\" rx=\"17\" ry=\"10\" fill=\"#d6eaf8\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><ellipse cx=\"392\" cy=\"68\" rx=\"17\" ry=\"10\" fill=\"#d6eaf8\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"388\" y=\"105\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Coccobacillus</text>\n<text x=\"215\" y=\"135\" text-anchor=\"middle\" fill=\"#555\" font-size=\"12\">Five types of bacteria by shape</text></svg>",
+       "say": "Bacteria may be round, rod-shaped, spiral, comma-shaped or oval like a short rod."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Microbes 1: bacteria",
+     "items": [
+      "A single cell lives as an independent organism. Many bacteria together form a **colony**.",
+      "The cell is prokaryotic, but it **has a cell wall**.",
+      "They generally reproduce by **binary fission**.",
+      "In favourable conditions the number can **double in 20 minutes**."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Microbes 2: protozoa, fungi, algae",
+   "goal": "Three eukaryotic groups",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Three groups compared",
+     "head": [
+      "Point",
+      "Protozoa",
+      "Fungi",
+      "Algae"
+     ],
+     "rows": [
+      [
+       "Size",
+       "About 200 µm",
+       "10–100 µm",
+       "10–100 µm"
+      ],
+      [
+       "Where",
+       "Soil, water, bodies of organisms",
+       "Decaying matter, bodies of plants and animals",
+       "Water"
+      ],
+      [
+       "Nutrition",
+       "Of various types",
+       "Saprotrophic",
+       "Autotrophic"
+      ],
+      [
+       "Reproduction",
+       "Cell division",
+       "Sexual; also cell division and budding",
+       "—"
+      ],
+      [
+       "Examples",
+       "Amoeba, Paramoecium, Entamoeba",
+       "Yeast, Candida, mushroom",
+       "Chlorella, Chlamydomonas"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "Some fungi, such as mushrooms, are visible to the naked eye.",
+      "Only a few species of algae are unicellular. The others are multicellular and visible to the naked eye."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Viruses: living or non-living?",
+   "goal": "Particles at the edge",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 200\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><path d=\"M75 20 L110 38 L110 75 L75 93 L40 75 L40 38z\" fill=\"#d6eaf8\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><path d=\"M58 48 q10 -14 18 0 t16 0 M60 66 q10 -14 16 0 t14 0\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2.5\"/><rect x=\"68\" y=\"93\" width=\"14\" height=\"45\" fill=\"#eaf2f8\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><path d=\"M70 138 L45 118 L28 160 M80 138 L105 118 L122 160 M72 138 L62 160 M78 138 L88 160\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"75\" y=\"186\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Bacteriophage</text>\n<line x1=\"110\" y1=\"45\" x2=\"165\" y2=\"36\" stroke=\"#888\" stroke-width=\"1\"/><text x=\"170\" y=\"40\" fill=\"#222\" font-size=\"12\">Protein coat</text><line x1=\"92\" y1=\"62\" x2=\"165\" y2=\"66\" stroke=\"#888\" stroke-width=\"1\"/><text x=\"170\" y=\"70\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">DNA or RNA inside</text>\n<text x=\"170\" y=\"110\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Enters a living cell</text><text x=\"170\" y=\"130\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">→ makes its replicas</text><text x=\"170\" y=\"150\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">→ destroys the cell, comes out</text><text x=\"170\" y=\"170\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">→ infects new cells</text></svg>",
+       "say": "Inside a virus is DNA or RNA, and outside is a coat of protein. The virus enters a living cell and makes its own replicas."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Viruses: living or non-living?",
+     "items": [
+      "Size about **10 to 100 nm**. They are 10 to 100 times smaller than bacteria.",
+      "They are seen only with an **electron microscope**.",
+      "The structure is simple: a long molecule of **DNA or RNA** covered by a **protein coat**.",
+      "They multiply only in living cells. Outside they are independent particles. So they are said to be at the **edge of living and non-living**.",
+      "The National Institute of Virology is at **Pune**. It was founded in 1952."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Whom does the virus attack?",
+     "head": [
+      "Host",
+      "Virus"
+     ],
+     "rows": [
+      [
+       "Human",
+       "Polio, influenza, HIV"
+      ],
+      [
+       "Cattle",
+       "Picorna virus"
+      ],
+      [
+       "Plants",
+       "Tomato wilt, tobacco mosaic"
+      ],
+      [
+       "Bacteria",
+       "Bacteriophage"
+      ]
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Size and units",
+   "goal": "Learn to change the unit",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"20\" y1=\"100\" x2=\"415\" y2=\"100\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><circle cx=\"50\" cy=\"92\" r=\"2\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"145\" cy=\"90\" r=\"6\" fill=\"#d6eaf8\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"255\" cy=\"80\" r=\"16\" fill=\"#d5f5e3\" stroke=\"#1e7d32\" stroke-width=\"2\"/><circle cx=\"370\" cy=\"66\" r=\"30\" fill=\"#f4ecf7\" stroke=\"#8e44ad\" stroke-width=\"2\"/>\n<text x=\"50\" y=\"118\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Viruses</text><text x=\"50\" y=\"134\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">10–100 nm</text><text x=\"145\" y=\"118\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Bacteria</text><text x=\"145\" y=\"134\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">1–10 µm</text><text x=\"255\" y=\"118\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Fungi, algae</text><text x=\"255\" y=\"134\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">10–100 µm</text><text x=\"370\" y=\"118\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Protozoa</text><text x=\"370\" y=\"134\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">about 200 µm</text><text x=\"12\" y=\"20\" fill=\"#555\" font-size=\"12\">Small to large (not to scale)</text></svg>",
+       "say": "Viruses are the smallest. Then come bacteria, then fungi and algae. Protozoa are the largest."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Size and units",
+     "items": [
+      "1 metre = 10⁶ micrometres (µm).",
+      "1 metre = 10⁹ nanometres (nm).",
+      "So **1 µm = 1000 nm**.",
+      "E.g. 100 nm is 0.1 µm. Even the largest virus of this range is smaller than the smallest bacterium."
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Scientist (year) → Classification",
+   "goal": "5 rows, from the book",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Scientist (year) → Classification",
+     "head": [
+      "Scientist (year)",
+      "Classification",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Carl Linnaeus (1735)",
+       "2 kingdoms: plants and animals",
+       "The first major classification"
+      ],
+      [
+       "Haeckel (1866)",
+       "3 kingdoms: Protista, plants, animals",
+       "A separate group for unicellular organisms"
+      ],
+      [
+       "Chatton (1925)",
+       "2 groups: prokaryotes and eukaryotes",
+       "Based on the structure of the nucleus"
+      ],
+      [
+       "Copeland (1938)",
+       "4 kingdoms: Monera, Protista, plants, animals",
+       "Monera was separated for the first time"
+      ],
+      [
+       "Robert Whittaker (1969)",
+       "5 kingdoms: the five kingdom system",
+       "Still widely accepted by scientists today"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "Ladder of years: 1735 Linnaeus (2 kingdoms) → 1866 Haeckel (3) → 1925 Chatton (2 groups: prokaryotes, eukaryotes) → 1938 Copeland (4). Then 1969 Whittaker (5). The number of kingdoms mostly went on rising."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Ladder of years: 1735 Linnaeus (2 kingdoms) → 1866 Haeckel (3) → 1925 Chatton (2 groups:"
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Organism → Kingdom",
+   "goal": "12 rows, from the book",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Organism → Kingdom",
+     "head": [
+      "Organism",
+      "Kingdom",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Lactobacilli (bacteria in curd)",
+       "Monera",
+       "Prokaryotic, unicellular"
+      ],
+      [
+       "Blue-green algae",
+       "Monera",
+       "Prokaryotic: no nucleus with a membrane"
+      ],
+      [
+       "Vibrio cholerae",
+       "Monera",
+       "A bacterium: all bacteria are in Monera"
+      ],
+      [
+       "Salmonella typhi",
+       "Monera",
+       "Bacteria"
+      ],
+      [
+       "Amoeba",
+       "Protista",
+       "Unicellular, nucleus with a membrane, moves by pseudopodia"
+      ],
+      [
+       "Paramoecium",
+       "Protista",
+       "Unicellular eukaryote with cilia"
+      ],
+      [
+       "Euglena",
+       "Protista",
+       "Unicellular autotroph with chloroplasts"
+      ],
+      [
+       "Volvox",
+       "Protista",
+       "Autotrophic protist"
+      ],
+      [
+       "Yeast (baker's yeast)",
+       "Fungi",
+       "Heterotrophic, non-green, eukaryotic"
+      ],
+      [
+       "Penicillium",
+       "Fungi",
+       "A mould: saprotrophic"
+      ],
+      [
+       "Mushroom",
+       "Fungi",
+       "A fungus: it lives on organic matter"
+      ],
+      [
+       "Aspergillus",
+       "Fungi",
+       "The fungus on corn"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "Hear the name and tell the kingdom: bacteria, blue-green algae = Monera; Amoeba, Paramoecium, Euglena = Protista; yeast, mould, mushroom = Fungi."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Hear the name and tell the kingdom: bacteria, blue-green algae = Monera; Amoeba, Paramoecium, Euglena ="
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Group of microbes → Size",
+   "goal": "4 rows, from the book",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Group of microbes → Size",
+     "head": [
+      "Group of microbes",
+      "Size",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Viruses",
+       "About 10 nm to 100 nm",
+       "10 to 100 times smaller than bacteria"
+      ],
+      [
+       "Bacteria",
+       "1 µm to 10 µm",
+       "Prokaryotic and unicellular"
+      ],
+      [
+       "Fungi",
+       "About 10 µm to 100 µm",
+       "Some species are visible to the naked eye"
+      ],
+      [
+       "Protozoa",
+       "About 200 µm",
+       "Comparatively large among microbes"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "Size from small to large: viruses (nanometres) < bacteria (1–10 µm) < fungi and algae (10–100 µm) < protozoa (about 200 µm). 1 m = 10⁶ µm = 10⁹ nm."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Size from small to large: viruses (nanometres) < bacteria (1–10 µm) < fungi and algae (10–100"
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Microbe → Disease or effect",
+   "goal": "6 rows, from the book",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Microbe → Disease or effect",
+     "head": [
+      "Microbe",
+      "Disease or effect",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Plasmodium vivax",
+       "Malaria",
+       "A protozoan: a parasite"
+      ],
+      [
+       "Entamoeba histolytica",
+       "Amoebiasis (dysentery)",
+       "A protozoan"
+      ],
+      [
+       "Picorna virus",
+       "Diseases of cattle",
+       "Viruses cause diseases in animals too"
+      ],
+      [
+       "Tobacco mosaic virus",
+       "Disease of tobacco leaves",
+       "A viral disease of plants"
+      ],
+      [
+       "Bacteriophage",
+       "Attack on bacteria",
+       "A virus that infects bacteria"
+      ],
+      [
+       "HIV",
+       "AIDS",
+       "A viral disease of humans"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "Disease → cause: malaria = Plasmodium (protozoan). Amoebiasis = Entamoeba (protozoan). Polio, influenza, AIDS, tomato wilt, tobacco mosaic = virus."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Disease → cause: malaria = Plasmodium (protozoan). Amoebiasis = Entamoeba (protozoan). Polio, influenza, AIDS, tomato wilt,"
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "Correct and wrong statements",
+   "goal": "One changed word makes a statement wrong",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Statements",
+     "head": [
+      "Correct ✓",
+      "Wrong ✗ (the trap)"
+     ],
+     "rows": [
+      [
+       "According to the 2011 census there are about 87 million species of living organisms on the earth.",
+       "According to the 2011 census there are about 87 thousand species of living organisms on the earth."
+      ],
+      [
+       "Organisms of the kingdom Monera do not have a nucleus with a membrane.",
+       "Organisms of the kingdom Monera have a nucleus with a membrane."
+      ],
+      [
+       "The cell wall of fungi is made of chitin, a complex sugar.",
+       "The cell wall of fungi is made of cellulose."
+      ],
+      [
+       "Most fungi are saprotrophs.",
+       "Most fungi perform photosynthesis."
+      ],
+      [
+       "Lactobacilli are useful bacteria.",
+       "Lactobacilli are harmful bacteria."
+      ],
+      [
+       "Amoeba moves with the help of pseudopodia.",
+       "Amoeba moves with the help of flagella."
+      ],
+      [
+       "In favourable conditions bacteria double their number in about 20 minutes.",
+       "In favourable conditions bacteria double their number in about 20 days."
+      ],
+      [
+       "Bacteria generally reproduce by binary fission.",
+       "Bacteria generally reproduce by seeds."
+      ],
+      [
+       "Viruses can multiply only in living cells.",
+       "Viruses multiply independently on any non-living matter."
+      ],
+      [
+       "A virus is a particle with a molecule of DNA or RNA covered by a protein coat.",
+       "A virus is a complete cell with a nucleus."
+      ],
+      [
+       "The National Institute of Virology was founded at Pune in 1952.",
+       "The National Institute of Virology was founded at Mumbai in 1952."
+      ],
+      [
+       "Algae perform photosynthesis with the help of chloroplasts.",
+       "Algae absorb their food from dead matter."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "In every statement look closely at who, what and when."
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "Correct order",
+   "goal": "What comes first, what comes next",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Order",
+     "items": [
+      "**History of classification into kingdoms:** Linnaeus: 2 kingdoms (1735) → Haeckel: 3 kingdoms (1866) → Chatton: prokaryotes and eukaryotes (1925) → Copeland: 4 kingdoms (1938) → Whittaker: 5 kingdoms (1969)",
+      "**Size of microbes from small to large:** Viruses → Bacteria → Algae → A protozoan"
+     ]
+    }
+   ],
+   "say": [
+    "History of classification into kingdoms: Linnaeus: 2 kingdoms (1735), Haeckel: 3 kingdoms (1866), Chatton: prokaryotes and"
+   ],
+   "n": 20
+  },
+  {
+   "t": "step",
+   "title": "Assertion and reason",
+   "goal": "Is the reason right, and is it the real reason?",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Examples",
+     "head": [
+      "Assertion (A)",
+      "Reason (R)",
+      "Verdict"
+     ],
+     "rows": [
+      [
+       "Viruses are said to be at the edge of living and non-living.",
+       "They make replicas only in living cells; outside they stay like inactive particles.",
+       "Both correct, R explains A. They show one character of living things but not the others"
+      ],
+      [
+       "Euglena can prepare its own food.",
+       "The cell of Euglena contains chloroplasts.",
+       "Both correct, R explains A. Chloroplasts → photosynthesis"
+      ],
+      [
+       "Blue-green algae are included in the kingdom Monera.",
+       "Blue-green algae have a nucleus with a membrane.",
+       "A correct, R wrong. They have no nucleus with a membrane; that is why they are in Monera"
+      ],
+      [
+       "Whittaker's classification is accepted even today.",
+       "He used many criteria: complexity of the cell, nutrition, life style and phylogenetic relationship.",
+       "Both correct, R explains A. Many criteria together gave natural groups"
+      ],
+      [
+       "Plasmodium causes amoebiasis.",
+       "Plasmodium is a protozoan.",
+       "A wrong, R correct. Plasmodium is a protozoan, but it causes malaria; amoebiasis is caused by Entamoeba"
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "First see whether the assertion is right, then the reason, and last whether that reason explains it."
+   ],
+   "n": 21
+  },
+  {
+   "t": "step",
+   "title": "Types of questions and how to solve them",
+   "goal": "Know the type, then use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Type",
+      "How to know it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Find the kingdom",
+       "Name of an organism is given",
+       "Nucleus → number of cells → cell wall → food"
+      ],
+      [
+       "Scientific name",
+       "Cow, hibiscus, jowar",
+       "Learn the table of names"
+      ],
+      [
+       "Incorrect pair",
+       "Organism with a group or disease",
+       "First check the word: bacteria or virus"
+      ],
+      [
+       "Order of size",
+       "Small to large",
+       "First look at the unit: nm or µm"
+      ],
+      [
+       "Scientist and year",
+       "Two, three, four, five kingdoms",
+       "Linnaeus 2, Haeckel 3, Chatton 2, Copeland 4, Whittaker 5"
+      ],
+      [
+       "Structure",
+       "What is the wall or coat made of?",
+       "Fungi = chitin; virus = protein"
+      ]
+     ]
+    }
+   ],
+   "n": 22
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "Follow every step",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "An organism is unicellular and has no membrane-bound nucleus. Which kingdom?",
+       "No membrane-bound nucleus means prokaryotic → **Monera**."
+      ],
+      [
+       "Multicellular, has a cell wall, no photosynthesis. Which kingdom?",
+       "It has a cell wall, so not an animal. No photosynthesis, so not a plant → **Fungi**."
+      ],
+      [
+       "How many nm is 5 µm?",
+       "1 µm = 1000 nm. 5 × 1000 → **5000 nm**."
+      ],
+      [
+       "How many µm is 50 nm?",
+       "50 ÷ 1000 → **0.05 µm**. This is the size of a virus."
+      ],
+      [
+       "How many bacteria will one bacterium form in 1 hour? The number doubles every 20 minutes.",
+       "60 ÷ 20 = 3 doublings. 1 → 2 → 4 → **8**."
+      ],
+      [
+       "How many bacteria will 10 bacteria form in 2 hours? The number doubles every 20 minutes.",
+       "120 ÷ 20 = 6 doublings. 2⁶ = 64. 10 × 64 → **640**."
+      ],
+      [
+       "Which pair is incorrect: cattle and picorna virus, or plants and tomato wilt bacteria?",
+       "Tomato wilt is caused by a virus → **the second pair is incorrect**."
+      ],
+      [
+       "Euglena has chloroplasts. Is it a plant?",
+       "It is unicellular and eukaryotic → **a protist**."
+      ],
+      [
+       "Which is larger: a bacteriophage or a bacterium?",
+       "A bacteriophage is a virus. Viruses are measured in nm and bacteria in µm → **the bacterium**."
+      ]
+     ]
+    }
+   ],
+   "n": 23
+  },
+  {
+   "t": "step",
+   "title": "Try it yourself",
+   "goal": "Cover the answer and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "14 questions, answer in brackets",
+     "items": [
+      "Which is the smallest group of classification? [Species]",
+      "What does the first word of a scientific name show? [Genus]",
+      "Scientific name of the cow? [Bos taurus]",
+      "Who gave four kingdoms? [Copeland]",
+      "How does Amoeba move? [By pseudopodia]",
+      "In which kingdom are blue-green algae? [Monera]",
+      "Which fungus grows on corn? [Aspergillus]",
+      "What is the cell wall of fungi made of? [Chitin]",
+      "Name one unicellular alga. [Chlorella]",
+      "What causes amoebiasis? [Entamoeba]",
+      "Which microscope shows viruses? [Electron microscope]",
+      "How many do 2 bacteria become in 40 minutes? [8]",
+      "How many nm is 3 µm? [3000]",
+      "Where is the National Institute of Virology? [Pune]"
+     ]
+    }
+   ],
+   "n": 24
+  },
+  {
+   "t": "step",
+   "title": "Revision: the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is ready",
+     "items": [
+      "Kingdom → Phylum → Class → Order → Family → Genus → Species.",
+      "Whittaker, 1969: Monera, Protista, Fungi, Plants, Animals.",
+      "Monera: no membrane-bound nucleus. Protista: unicellular with a nucleus.",
+      "Fungi: chitin, saprotrophs, decomposers.",
+      "Bacteria: 1–10 µm, binary fission, double in 20 minutes.",
+      "Viruses: 10–100 nm, DNA or RNA with a protein coat, multiply only in living cells.",
+      "Size: viruses, bacteria, fungi and algae, protozoa."
+     ]
+    }
+   ],
+   "n": 25
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Hierarchy",
+       "King Philip Came Over For Good Soup: Kingdom, Phylum, Class, Order, Family, Genus, Species."
+      ],
+      [
+       "Number of groups",
+       "2, 3, 2, 4, 5: Linnaeus, Haeckel, Chatton, Copeland, Whittaker."
+      ],
+      [
+       "Doubling",
+       "One hour has 3 doublings, that is 8 times."
+      ],
+      [
+       "Units",
+       "To change µm to nm, multiply by 1000."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 26
+  },
+  {
+   "t": "trap",
+   "title": "Common mistakes",
+   "items": [
+    "Blue-green algae and algae are different. Blue-green algae are in Monera and have no membrane-bound nucleus.",
+    "Bacteria have no true nucleus, but they have a cell wall.",
+    "Linnaeus made two kingdoms. Chatton made two groups, prokaryotes and eukaryotes.",
+    "Not all bacteria are harmful. Lactobacilli make curd.",
+    "The English book spells Copeland as \"Kopland\". Both mean the same scientist.",
+    "Chatton again made only two groups, so the number did not rise every time.",
+    "Euglena is an autotroph (it has chloroplasts), yet it is a protist and not a plant.",
+    "Viruses are 10 to 100 times smaller than bacteria. They are seen only with an electron microscope.",
+    "Plasmodium causes malaria, not amoebiasis. Tomato wilt is caused by a virus, not by a bacterium.",
+    "Blue-green algae are green, yet they are in Monera (prokaryotic), not in plants."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "kind": "n8m_consec",
+ "items": [
+  {
+   "title": "Consecutive even numbers",
+   "goal": "Middle value = sum ÷ how many numbers",
+   "demo": {
+    "title": "The smallest number",
+    "q": "The sum of 4 consecutive even numbers is 100. Which is the smallest?",
+    "opts": {
+     "A": "22",
+     "B": "24",
+     "C": "20",
+     "D": "26"
+    },
+    "steps": [
+     {
+      "h": "Step 1: average",
+      "board": [
+       "100 ÷ 4 = 25 (in the middle)"
+      ]
+     },
+     {
+      "h": "Step 2: the numbers",
+      "board": [
+       "On both sides of 25: 22, 24, 26, 28",
+       "Check: 22 + 24 + 26 + 28 = 100 ✓"
+      ]
+     }
+    ],
+    "answer": "So the correct answer is A, 22.",
+    "trap": "Even numbers go up by 2, not by 1."
+   }
+  }
+ ]
+}

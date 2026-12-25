@@ -1,0 +1,36 @@
+{
+ "kind": "g2_xinv",
+ "items": [
+  {
+   "title": "Formula of x + 1/x",
+   "goal": "x² + 1/x² = (x + 1/x)² − 2",
+   "demo": {
+    "title": "x² + 1/x²",
+    "q": "If x + 1/x = 5, then x² + 1/x² = ?",
+    "opts": {
+     "A": "25",
+     "B": "23",
+     "C": "27",
+     "D": "10"
+    },
+    "steps": [
+     {
+      "h": "Step 1: square it",
+      "board": [
+       "(x + 1/x)² = x² + 2 + 1/x²"
+      ],
+      "again": "The middle term is 2 × x × 1/x = 2, because x and 1/x cancel each other."
+     },
+     {
+      "h": "Step 2: subtract 2",
+      "board": [
+       "25 − 2 = 23"
+      ]
+     }
+    ],
+    "answer": "So the correct answer is B, 23.",
+    "tip": "If x − 1/x is given, add 2 after squaring."
+   }
+  }
+ ]
+}

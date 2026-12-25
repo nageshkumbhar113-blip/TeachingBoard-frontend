@@ -1,0 +1,37 @@
+{
+ "kind": "n8m_idVal",
+ "items": [
+  {
+   "title": "From a + b and ab",
+   "goal": "a² + b² = (a + b)² − 2ab",
+   "demo": {
+    "title": "a² + b²",
+    "q": "a + b = 9, ab = 20. Then a² + b² = ?",
+    "opts": {
+     "A": "81",
+     "B": "41",
+     "C": "61",
+     "D": "121"
+    },
+    "steps": [
+     {
+      "h": "Step 1: the formula",
+      "board": [
+       "(a + b)² = a² + 2ab + b²"
+      ]
+     },
+     {
+      "h": "Step 2: the values",
+      "board": [
+       "81 = a² + b² + 40",
+       "a² + b² = 41"
+      ],
+      "again": "Check: a = 4, b = 5 → 16 + 25 = 41 ✓"
+     }
+    ],
+    "answer": "So the correct answer is B, 41.",
+    "trap": "81 is (a + b)²; 2ab is still to be subtracted."
+   }
+  }
+ ]
+}

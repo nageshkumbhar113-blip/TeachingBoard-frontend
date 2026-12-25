@@ -1,0 +1,1164 @@
+{
+ "id": "n8s_chem",
+ "lesson": "रासायनिक बदल व रासायनिक बंध",
+ "full": 1,
+ "title": "Chemical Change and Chemical Bond",
+ "sub": "Physical and chemical change, word and chemical equations, reactions in daily life, ionic and covalent bonds",
+ "read_min": 40,
+ "paper_q": "About 2 questions",
+ "src": "Balbharati Std 7-8 (own words); past NMMS papers 2020-2026",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 2,
+     "topic": "Change → Type of change",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_s_chem_what",
+      "n8f_s_chem_who",
+      "n8f_s_chem_not",
+      "n8f_s_chem_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Reactants / process → Products",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_s_chem_what",
+      "n8f_s_chem_who",
+      "n8f_s_chem_not",
+      "n8f_s_chem_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Compound / molecule → Type of bond",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_s_chem_what",
+      "n8f_s_chem_who",
+      "n8f_s_chem_not",
+      "n8f_s_chem_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Correct / wrong statement",
+     "form": "Statements",
+     "keys": [
+      "n8f_s_chem_ok",
+      "n8f_s_chem_bad",
+      "n8f_s_chem_two",
+      "n8f_s_chem_all"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Correct order",
+     "form": "Put in order",
+     "keys": [
+      "n8f_s_chem_order"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Mixed questions of this topic",
+     "form": "Extra practice",
+     "keys": [
+      "tc_sc_chem_who",
+      "tc_sc_chem_what",
+      "tc_sc_chem_not",
+      "tc_sc_chem_match",
+      "tc_sc_chem_stmt",
+      "tc_sc_chem_ok",
+      "tc_sc_chem_bad",
+      "tc_sc_chem_tf",
+      "tc_sc_chem_two",
+      "tc_sc_chem_all",
+      "tc_sc_chem_split",
+      "tc_sc_matter_who",
+      "tc_sc_matter_what",
+      "tc_sc_matter_match",
+      "tc_sc_matter_stmt",
+      "tc_sc_matter_order",
+      "tc_sc_matter_ok",
+      "tc_sc_matter_bad",
+      "tc_sc_matter_tf",
+      "tc_sc_matter_two",
+      "tc_sc_matter_split"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "How the paper asks it",
+   "goal": "3 past questions, 2022-23, 2023-24",
+   "min": 2,
+   "blocks": [],
+   "say": [
+    "Past NMMS papers have asked 3 questions on this lesson. All of them are given at the end with solutions."
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Chemical Change and Chemical Bond",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Physical and chemical change: difference and signs"
+      },
+      {
+       "h": "Word equation, reactants and products"
+      },
+      {
+       "h": "Natural changes: respiration and photosynthesis"
+      },
+      {
+       "h": "Manmade changes: combustion, cleaning a tile, softening hard water"
+      },
+      {
+       "h": "Chemical bond and octet"
+      },
+      {
+       "h": "Ionic bond: NaCl, MgCl₂, KF, CaO"
+      },
+      {
+       "h": "Covalent bond: H₂, H₂O, HCl, Cl₂"
+      }
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Definitions",
+     "items": [
+      "**Chemical change:** the composition of the original substance changes and a new substance with different properties is formed.",
+      "**Physical change:** only physical properties such as state or shape change; no new substance is formed.",
+      "**Reactants:** the original substances that take part in a reaction. **Products:** the new substances formed.",
+      "**Precipitate:** an insoluble solid formed in a solution that settles at the bottom.",
+      "**Valency:** the number of chemical bonds formed by one atom.",
+      "**Octet:** 8 electrons in the outermost shell. **Duplet:** 2 electrons in the first shell.",
+      "**Ionic (electrovalent) bond:** a bond formed by the attraction between oppositely charged ions.",
+      "**Covalent bond:** a bond formed when two atoms share their valence electrons."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Is the change physical or chemical?",
+   "goal": "Just ask: was a new substance formed?",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Difference",
+     "head": [
+      "Point",
+      "Physical change",
+      "Chemical change"
+     ],
+     "rows": [
+      [
+       "New substance",
+       "Not formed",
+       "Formed"
+      ],
+      [
+       "Composition",
+       "Remains the same",
+       "Changes"
+      ],
+      [
+       "Reversing it",
+       "Mostly easy",
+       "Mostly not possible"
+      ],
+      [
+       "Examples",
+       "Melting of ice, dissolving of salt",
+       "Burning of paper, rusting of iron"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "Signs of a chemical change: **change in colour or taste, a smell, release of a gas, sound or heat**.",
+      "Even if you see a sign, check in the end: \"Was a new substance formed?\" A bursting balloon makes a sound, but it is a physical change.",
+      "**Rusting of iron** is a slow chemical change. **Burning of fuel** is a fast one.",
+      "Spoiled food has a typical **smell**. It tells us that a chemical change has taken place."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Activity: lemon juice and baking soda",
+   "goal": "Four observations, one conclusion",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Activity: lemon juice and baking soda",
+     "items": [
+      "Add a pinch of baking soda to lemon juice.",
+      "**1** Bubbles come out. **2** A low sound is heard. **3** The white particles of soda disappear. **4** The sour taste becomes mild.",
+      "Conclusion: a new substance with a different taste is formed. So it is a **chemical change**.",
+      "The bubbles are of **carbon dioxide** gas.",
+      "It is also a **neutralization** reaction of an acid and an alkali.",
+      "Never taste the substances in other experiments."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Word equation and chemical equation",
+   "goal": "Learn to write a reaction",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 130\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"8\" y=\"30\" width=\"165\" height=\"44\" fill=\"#fadbd8\" stroke=\"#c0392b\" stroke-width=\"2\"/><rect x=\"257\" y=\"30\" width=\"165\" height=\"44\" fill=\"#d5f5e3\" stroke=\"#1e7d32\" stroke-width=\"2\"/><line x1=\"180\" y1=\"52\" x2=\"243.0\" y2=\"52.0\" stroke=\"#222\" stroke-width=\"3\"/><polygon points=\"250,52 241.9,55.9 241.9,48.1\" fill=\"#222\"/><text x=\"90\" y=\"50\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Citric acid +</text><text x=\"90\" y=\"66\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Sodium bicarbonate</text><text x=\"340\" y=\"50\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">CO₂ +</text><text x=\"340\" y=\"66\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Sodium citrate</text><text x=\"90\" y=\"96\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">Reactants (left)</text><text x=\"340\" y=\"96\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"13\">Products (right)</text><text x=\"215\" y=\"120\" text-anchor=\"middle\" fill=\"#555\" font-size=\"12\">The arrow head always points to the products</text></svg>",
+       "say": "Citric acid and sodium bicarbonate are the reactants, on the left. Carbon dioxide and sodium citrate are the products, on the right."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Word equation and chemical equation",
+     "items": [
+      "**Word equation:** a reaction written with the names of substances. This is the first step.",
+      "**Chemical equation:** chemical formulae are written in place of the names.",
+      "We draw an **arrow (→)** in between, not an equality sign. It shows the direction of the reaction.",
+      "Conditions are written on the arrow. E.g. sunlight, chlorophyll."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Natural chemical changes",
+   "goal": "Respiration and photosynthesis are opposite",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><path d=\"M60 30 L60 110 Q85 140 110 110 L110 30\" fill=\"none\" stroke=\"#566573\" stroke-width=\"3\"/><path d=\"M63 62 L63 109 Q85 134 107 109 L107 62z\" fill=\"#eaf6fb\" stroke=\"#aed6f1\"/><path d=\"M250 30 L250 110 Q275 140 300 110 L300 30\" fill=\"none\" stroke=\"#566573\" stroke-width=\"3\"/><path d=\"M253 62 L253 109 Q275 134 297 109 L297 62z\" fill=\"#f7f9f9\" stroke=\"#b2babb\"/><line x1=\"292\" y1=\"8\" x2=\"275\" y2=\"108\" stroke=\"#e67e22\" stroke-width=\"4\"/><circle cx=\"262\" cy=\"100\" r=\"3\" fill=\"#ffffff\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"285\" cy=\"90\" r=\"3\" fill=\"#ffffff\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"268\" cy=\"80\" r=\"3\" fill=\"#ffffff\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><line x1=\"130\" y1=\"85\" x2=\"228.0\" y2=\"85.0\" stroke=\"#222\" stroke-width=\"2\"/><polygon points=\"235,85 226.9,88.9 226.9,81.1\" fill=\"#222\"/><text x=\"182\" y=\"75\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">Blow with a tube</text><text x=\"120\" y=\"48\" fill=\"#222\" font-size=\"12\">Clear lime water</text><text x=\"312\" y=\"60\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Milky:</text><text x=\"312\" y=\"80\" fill=\"#222\" font-size=\"12\">white</text><text x=\"312\" y=\"98\" fill=\"#222\" font-size=\"12\">CaCO₃ precipitate</text></svg>",
+       "say": "Lime water turns milky when we blow in it. The carbon dioxide in our breath forms calcium carbonate."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Natural chemical changes",
+     "items": [
+      "**Respiration:** glucose + oxygen → carbon dioxide + water.",
+      "**Photosynthesis:** carbon dioxide + water → glucose + oxygen. It needs **sunlight and chlorophyll**.",
+      "**Lime water test:** carbon dioxide + calcium hydroxide → calcium carbonate + water.",
+      "Calcium carbonate is white and insoluble. It settles at the bottom."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Manmade chemical changes",
+   "goal": "Four useful reactions",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Manmade chemical changes",
+     "items": [
+      "**1 Soda-lemon drink:** CO₂ and citric acid are both acidic. So the **acidity** of gastric juice **increases**.",
+      "**2 Combustion of fuel:** wood, coal, petrol and gas all contain **carbon**. Carbon + oxygen → carbon dioxide. It is a **fast and irreversible** change.",
+      "**3 Cleaning a Shahabad tile:** the tile is mainly calcium carbonate. Dilute HCl dissolves its upper layer.",
+      "Reaction of the tile: calcium carbonate + hydrochloric acid → calcium chloride + CO₂ + water.",
+      "Calcium chloride dissolves in water and gets washed away. CO₂ mixes with air.",
+      "**4 Softening hard water:** **washing soda (sodium carbonate)** is added to the water."
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "**Hard water:** brackish to taste, soap forms no lather. It contains **chlorides and sulphates of calcium and magnesium**.",
+      "Washing soda forms a **precipitate** of insoluble carbonates, which goes out. The water becomes soft.",
+      "Equation: calcium chloride + sodium carbonate → calcium carbonate + sodium chloride.",
+      "For magnesium: MgCl₂ + Na₂CO₃ → MgCO₃ + 2NaCl."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Why are chemical bonds formed?",
+   "goal": "To complete the octet or duplet",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Why are chemical bonds formed?",
+     "items": [
+      "In a reaction old bonds **break** and new bonds **form**.",
+      "The octet or duplet of **noble gases** is complete. So they generally do not form bonds.",
+      "Other atoms use their **valence electrons** to form bonds and complete the octet.",
+      "Two ways to complete the octet: **give and take** (ionic) or **sharing** (covalent)."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Electronic configuration and valency",
+     "head": [
+      "Element",
+      "Configuration",
+      "What it does",
+      "Valency"
+     ],
+     "rows": [
+      [
+       "₁₁Na",
+       "2, 8, 1",
+       "Gives 1",
+       "1"
+      ],
+      [
+       "₁₂Mg",
+       "2, 8, 2",
+       "Gives 2",
+       "2"
+      ],
+      [
+       "₁₉K",
+       "2, 8, 8, 1",
+       "Gives 1",
+       "1"
+      ],
+      [
+       "₂₀Ca",
+       "2, 8, 8, 2",
+       "Gives 2",
+       "2"
+      ],
+      [
+       "₉F",
+       "2, 7",
+       "Takes 1",
+       "1"
+      ],
+      [
+       "₁₇Cl",
+       "2, 8, 7",
+       "Takes or shares 1",
+       "1"
+      ],
+      [
+       "₈O",
+       "2, 6",
+       "Takes or shares 2",
+       "2"
+      ],
+      [
+       "₁H",
+       "1",
+       "Shares 1",
+       "1"
+      ]
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Ionic bond: NaCl",
+   "goal": "One gives, the other takes",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 290\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><circle cx=\"85\" cy=\"62\" r=\"12\" fill=\"#fdebd0\" stroke=\"#af601a\" stroke-width=\"2\"/><text x=\"85\" y=\"66\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Na</text><circle cx=\"85\" cy=\"62\" r=\"19\" fill=\"none\" stroke=\"#999\" stroke-width=\"1.2\"/><circle cx=\"104.0\" cy=\"62.0\" r=\"3.6\" fill=\"#566573\"/><circle cx=\"66.0\" cy=\"62.0\" r=\"3.6\" fill=\"#566573\"/><circle cx=\"85\" cy=\"62\" r=\"32\" fill=\"none\" stroke=\"#999\" stroke-width=\"1.2\"/><circle cx=\"117.0\" cy=\"62.0\" r=\"3.6\" fill=\"#566573\"/><circle cx=\"107.6\" cy=\"84.6\" r=\"3.6\" fill=\"#566573\"/><circle cx=\"85.0\" cy=\"94.0\" r=\"3.6\" fill=\"#566573\"/><circle cx=\"62.4\" cy=\"84.6\" r=\"3.6\" fill=\"#566573\"/><circle cx=\"53.0\" cy=\"62.0\" r=\"3.6\" fill=\"#566573\"/><circle cx=\"62.4\" cy=\"39.4\" r=\"3.6\" fill=\"#566573\"/><circle cx=\"85.0\" cy=\"30.0\" r=\"3.6\" fill=\"#566573\"/><circle cx=\"107.6\" cy=\"39.4\" r=\"3.6\" fill=\"#566573\"/><circle cx=\"85\" cy=\"62\" r=\"45\" fill=\"none\" stroke=\"#999\" stroke-width=\"1.2\"/><circle cx=\"130.0\" cy=\"62.0\" r=\"3.6\" fill=\"#c0392b\"/><circle cx=\"250\" cy=\"62\" r=\"12\" fill=\"#fdebd0\" stroke=\"#af601a\" stroke-width=\"2\"/><text x=\"250\" y=\"66\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Cl</text><circle cx=\"250\" cy=\"62\" r=\"19\" fill=\"none\" stroke=\"#999\" stroke-width=\"1.2\"/><circle cx=\"269.0\" cy=\"62.0\" r=\"3.6\" fill=\"#566573\"/><circle cx=\"231.0\" cy=\"62.0\" r=\"3.6\" fill=\"#566573\"/><circle cx=\"250\" cy=\"62\" r=\"32\" fill=\"none\" stroke=\"#999\" stroke-width=\"1.2\"/><circle cx=\"282.0\" cy=\"62.0\" r=\"3.6\" fill=\"#566573\"/><circle cx=\"272.6\" cy=\"84.6\" r=\"3.6\" fill=\"#566573\"/><circle cx=\"250.0\" cy=\"94.0\" r=\"3.6\" fill=\"#566573\"/><circle cx=\"227.4\" cy=\"84.6\" r=\"3.6\" fill=\"#566573\"/><circle cx=\"218.0\" cy=\"62.0\" r=\"3.6\" fill=\"#566573\"/><circle cx=\"227.4\" cy=\"39.4\" r=\"3.6\" fill=\"#566573\"/><circle cx=\"250.0\" cy=\"30.0\" r=\"3.6\" fill=\"#566573\"/><circle cx=\"272.6\" cy=\"39.4\" r=\"3.6\" fill=\"#566573\"/><circle cx=\"250\" cy=\"62\" r=\"45\" fill=\"none\" stroke=\"#999\" stroke-width=\"1.2\"/><circle cx=\"290.5\" cy=\"81.6\" r=\"3.6\" fill=\"#1e6bd6\"/><circle cx=\"260.0\" cy=\"105.9\" r=\"3.6\" fill=\"#1e6bd6\"/><circle cx=\"221.9\" cy=\"97.1\" r=\"3.6\" fill=\"#1e6bd6\"/><circle cx=\"205.0\" cy=\"61.9\" r=\"3.6\" fill=\"#1e6bd6\"/><circle cx=\"222.0\" cy=\"26.8\" r=\"3.6\" fill=\"#1e6bd6\"/><circle cx=\"260.1\" cy=\"18.1\" r=\"3.6\" fill=\"#1e6bd6\"/><circle cx=\"290.6\" cy=\"42.5\" r=\"3.6\" fill=\"#1e6bd6\"/><line x1=\"133\" y1=\"62\" x2=\"191.0\" y2=\"62.0\" stroke=\"#c0392b\" stroke-width=\"3\"/><polygon points=\"198,62 189.9,65.9 189.9,58.1\" fill=\"#c0392b\"/><text x=\"165\" y=\"50\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">1 electron</text><text x=\"85\" y=\"126\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">2, 8, 1</text><text x=\"250\" y=\"126\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">2, 8, 7</text><text x=\"312\" y=\"56\" fill=\"#222\" font-size=\"12\">Na gives,</text><text x=\"312\" y=\"74\" fill=\"#222\" font-size=\"12\">Cl takes</text>\n<circle cx=\"85\" cy=\"200\" r=\"12\" fill=\"#fdebd0\" stroke=\"#af601a\" stroke-width=\"2\"/><text x=\"85\" y=\"204\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Na⁺</text><circle cx=\"85\" cy=\"200\" r=\"19\" fill=\"none\" stroke=\"#999\" stroke-width=\"1.2\"/><circle cx=\"104.0\" cy=\"200.0\" r=\"3.6\" fill=\"#566573\"/><circle cx=\"66.0\" cy=\"200.0\" r=\"3.6\" fill=\"#566573\"/><circle cx=\"85\" cy=\"200\" r=\"32\" fill=\"none\" stroke=\"#999\" stroke-width=\"1.2\"/><circle cx=\"117.0\" cy=\"200.0\" r=\"3.6\" fill=\"#1e6bd6\"/><circle cx=\"107.6\" cy=\"222.6\" r=\"3.6\" fill=\"#1e6bd6\"/><circle cx=\"85.0\" cy=\"232.0\" r=\"3.6\" fill=\"#1e6bd6\"/><circle cx=\"62.4\" cy=\"222.6\" r=\"3.6\" fill=\"#1e6bd6\"/><circle cx=\"53.0\" cy=\"200.0\" r=\"3.6\" fill=\"#1e6bd6\"/><circle cx=\"62.4\" cy=\"177.4\" r=\"3.6\" fill=\"#1e6bd6\"/><circle cx=\"85.0\" cy=\"168.0\" r=\"3.6\" fill=\"#1e6bd6\"/><circle cx=\"107.6\" cy=\"177.4\" r=\"3.6\" fill=\"#1e6bd6\"/><circle cx=\"250\" cy=\"200\" r=\"12\" fill=\"#fdebd0\" stroke=\"#af601a\" stroke-width=\"2\"/><text x=\"250\" y=\"204\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Cl⁻</text><circle cx=\"250\" cy=\"200\" r=\"19\" fill=\"none\" stroke=\"#999\" stroke-width=\"1.2\"/><circle cx=\"269.0\" cy=\"200.0\" r=\"3.6\" fill=\"#566573\"/><circle cx=\"231.0\" cy=\"200.0\" r=\"3.6\" fill=\"#566573\"/><circle cx=\"250\" cy=\"200\" r=\"32\" fill=\"none\" stroke=\"#999\" stroke-width=\"1.2\"/><circle cx=\"282.0\" cy=\"200.0\" r=\"3.6\" fill=\"#566573\"/><circle cx=\"272.6\" cy=\"222.6\" r=\"3.6\" fill=\"#566573\"/><circle cx=\"250.0\" cy=\"232.0\" r=\"3.6\" fill=\"#566573\"/><circle cx=\"227.4\" cy=\"222.6\" r=\"3.6\" fill=\"#566573\"/><circle cx=\"218.0\" cy=\"200.0\" r=\"3.6\" fill=\"#566573\"/><circle cx=\"227.4\" cy=\"177.4\" r=\"3.6\" fill=\"#566573\"/><circle cx=\"250.0\" cy=\"168.0\" r=\"3.6\" fill=\"#566573\"/><circle cx=\"272.6\" cy=\"177.4\" r=\"3.6\" fill=\"#566573\"/><circle cx=\"250\" cy=\"200\" r=\"45\" fill=\"none\" stroke=\"#999\" stroke-width=\"1.2\"/><circle cx=\"291.4\" cy=\"217.5\" r=\"3.6\" fill=\"#1e6bd6\"/><circle cx=\"266.9\" cy=\"241.7\" r=\"3.6\" fill=\"#1e6bd6\"/><circle cx=\"232.5\" cy=\"241.4\" r=\"3.6\" fill=\"#1e6bd6\"/><circle cx=\"208.3\" cy=\"216.9\" r=\"3.6\" fill=\"#1e6bd6\"/><circle cx=\"208.6\" cy=\"182.5\" r=\"3.6\" fill=\"#1e6bd6\"/><circle cx=\"233.1\" cy=\"158.3\" r=\"3.6\" fill=\"#1e6bd6\"/><circle cx=\"267.5\" cy=\"158.6\" r=\"3.6\" fill=\"#1e6bd6\"/><circle cx=\"291.7\" cy=\"183.1\" r=\"3.6\" fill=\"#1e6bd6\"/><line x1=\"130\" y1=\"200\" x2=\"151.0\" y2=\"200.0\" stroke=\"#1e7d32\" stroke-width=\"3\"/><polygon points=\"158,200 149.9,203.9 149.9,196.1\" fill=\"#1e7d32\"/><line x1=\"196\" y1=\"200\" x2=\"175.0\" y2=\"200.0\" stroke=\"#1e7d32\" stroke-width=\"3\"/><polygon points=\"168,200 176.1,196.1 176.1,203.9\" fill=\"#1e7d32\"/><text x=\"85\" y=\"262\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">2, 8</text><text x=\"250\" y=\"262\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">2, 8, 8</text><text x=\"312\" y=\"186\" fill=\"#222\" font-size=\"12\">Opposite charges</text><text x=\"312\" y=\"204\" fill=\"#222\" font-size=\"12\">attract =</text><text x=\"312\" y=\"222\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"13\">ionic bond</text><text x=\"170\" y=\"284\" text-anchor=\"middle\" fill=\"#555\" font-size=\"12\">Outermost shell of both ions: 8 electrons (octet)</text></svg>",
+       "say": "Sodium gives its one electron to chlorine. Sodium becomes a cation and chlorine becomes an anion. Opposite charges attract and an ionic bond is formed."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Ionic bond: NaCl",
+     "items": [
+      "**Na (2, 8, 1)** loses one electron from shell M. Now L is the outermost shell with 8 electrons.",
+      "The nucleus has charge +11 but there are 10 electrons. So the net charge is **+1**. This is the cation **Na⁺**.",
+      "**Cl (2, 8, 7)** takes one electron and becomes 2, 8, 8. The net charge is **−1**. This is the anion **Cl⁻**.",
+      "The bond is formed by the **electrostatic force of attraction** between opposite charges.",
+      "Another name of the ionic bond: **electrovalent bond**."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Ionic bond: MgCl₂, KF, CaO",
+   "goal": "Charge on the ion = valency",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><circle cx=\"65\" cy=\"62\" r=\"12\" fill=\"#fdebd0\" stroke=\"#af601a\" stroke-width=\"2\"/><text x=\"65\" y=\"66\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Cl</text><circle cx=\"65\" cy=\"62\" r=\"19\" fill=\"none\" stroke=\"#999\" stroke-width=\"1.2\"/><circle cx=\"84.0\" cy=\"62.0\" r=\"3.6\" fill=\"#566573\"/><circle cx=\"46.0\" cy=\"62.0\" r=\"3.6\" fill=\"#566573\"/><circle cx=\"65\" cy=\"62\" r=\"32\" fill=\"none\" stroke=\"#999\" stroke-width=\"1.2\"/><circle cx=\"97.0\" cy=\"62.0\" r=\"3.6\" fill=\"#566573\"/><circle cx=\"87.6\" cy=\"84.6\" r=\"3.6\" fill=\"#566573\"/><circle cx=\"65.0\" cy=\"94.0\" r=\"3.6\" fill=\"#566573\"/><circle cx=\"42.4\" cy=\"84.6\" r=\"3.6\" fill=\"#566573\"/><circle cx=\"33.0\" cy=\"62.0\" r=\"3.6\" fill=\"#566573\"/><circle cx=\"42.4\" cy=\"39.4\" r=\"3.6\" fill=\"#566573\"/><circle cx=\"65.0\" cy=\"30.0\" r=\"3.6\" fill=\"#566573\"/><circle cx=\"87.6\" cy=\"39.4\" r=\"3.6\" fill=\"#566573\"/><circle cx=\"65\" cy=\"62\" r=\"45\" fill=\"none\" stroke=\"#999\" stroke-width=\"1.2\"/><circle cx=\"105.5\" cy=\"81.6\" r=\"3.6\" fill=\"#1e6bd6\"/><circle cx=\"75.0\" cy=\"105.9\" r=\"3.6\" fill=\"#1e6bd6\"/><circle cx=\"36.9\" cy=\"97.1\" r=\"3.6\" fill=\"#1e6bd6\"/><circle cx=\"20.0\" cy=\"61.9\" r=\"3.6\" fill=\"#1e6bd6\"/><circle cx=\"37.0\" cy=\"26.8\" r=\"3.6\" fill=\"#1e6bd6\"/><circle cx=\"75.1\" cy=\"18.1\" r=\"3.6\" fill=\"#1e6bd6\"/><circle cx=\"105.6\" cy=\"42.5\" r=\"3.6\" fill=\"#1e6bd6\"/><circle cx=\"215\" cy=\"62\" r=\"12\" fill=\"#fdebd0\" stroke=\"#af601a\" stroke-width=\"2\"/><text x=\"215\" y=\"66\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Mg</text><circle cx=\"215\" cy=\"62\" r=\"19\" fill=\"none\" stroke=\"#999\" stroke-width=\"1.2\"/><circle cx=\"234.0\" cy=\"62.0\" r=\"3.6\" fill=\"#566573\"/><circle cx=\"196.0\" cy=\"62.0\" r=\"3.6\" fill=\"#566573\"/><circle cx=\"215\" cy=\"62\" r=\"32\" fill=\"none\" stroke=\"#999\" stroke-width=\"1.2\"/><circle cx=\"247.0\" cy=\"62.0\" r=\"3.6\" fill=\"#566573\"/><circle cx=\"237.6\" cy=\"84.6\" r=\"3.6\" fill=\"#566573\"/><circle cx=\"215.0\" cy=\"94.0\" r=\"3.6\" fill=\"#566573\"/><circle cx=\"192.4\" cy=\"84.6\" r=\"3.6\" fill=\"#566573\"/><circle cx=\"183.0\" cy=\"62.0\" r=\"3.6\" fill=\"#566573\"/><circle cx=\"192.4\" cy=\"39.4\" r=\"3.6\" fill=\"#566573\"/><circle cx=\"215.0\" cy=\"30.0\" r=\"3.6\" fill=\"#566573\"/><circle cx=\"237.6\" cy=\"39.4\" r=\"3.6\" fill=\"#566573\"/><circle cx=\"215\" cy=\"62\" r=\"45\" fill=\"none\" stroke=\"#999\" stroke-width=\"1.2\"/><circle cx=\"260.0\" cy=\"62.0\" r=\"3.6\" fill=\"#c0392b\"/><circle cx=\"170.0\" cy=\"62.0\" r=\"3.6\" fill=\"#c0392b\"/><circle cx=\"365\" cy=\"62\" r=\"12\" fill=\"#fdebd0\" stroke=\"#af601a\" stroke-width=\"2\"/><text x=\"365\" y=\"66\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Cl</text><circle cx=\"365\" cy=\"62\" r=\"19\" fill=\"none\" stroke=\"#999\" stroke-width=\"1.2\"/><circle cx=\"384.0\" cy=\"62.0\" r=\"3.6\" fill=\"#566573\"/><circle cx=\"346.0\" cy=\"62.0\" r=\"3.6\" fill=\"#566573\"/><circle cx=\"365\" cy=\"62\" r=\"32\" fill=\"none\" stroke=\"#999\" stroke-width=\"1.2\"/><circle cx=\"397.0\" cy=\"62.0\" r=\"3.6\" fill=\"#566573\"/><circle cx=\"387.6\" cy=\"84.6\" r=\"3.6\" fill=\"#566573\"/><circle cx=\"365.0\" cy=\"94.0\" r=\"3.6\" fill=\"#566573\"/><circle cx=\"342.4\" cy=\"84.6\" r=\"3.6\" fill=\"#566573\"/><circle cx=\"333.0\" cy=\"62.0\" r=\"3.6\" fill=\"#566573\"/><circle cx=\"342.4\" cy=\"39.4\" r=\"3.6\" fill=\"#566573\"/><circle cx=\"365.0\" cy=\"30.0\" r=\"3.6\" fill=\"#566573\"/><circle cx=\"387.6\" cy=\"39.4\" r=\"3.6\" fill=\"#566573\"/><circle cx=\"365\" cy=\"62\" r=\"45\" fill=\"none\" stroke=\"#999\" stroke-width=\"1.2\"/><circle cx=\"324.6\" cy=\"42.1\" r=\"3.6\" fill=\"#1e6bd6\"/><circle cx=\"355.4\" cy=\"18.0\" r=\"3.6\" fill=\"#1e6bd6\"/><circle cx=\"393.4\" cy=\"27.1\" r=\"3.6\" fill=\"#1e6bd6\"/><circle cx=\"410.0\" cy=\"62.4\" r=\"3.6\" fill=\"#1e6bd6\"/><circle cx=\"392.7\" cy=\"97.5\" r=\"3.6\" fill=\"#1e6bd6\"/><circle cx=\"354.6\" cy=\"105.8\" r=\"3.6\" fill=\"#1e6bd6\"/><circle cx=\"324.3\" cy=\"81.1\" r=\"3.6\" fill=\"#1e6bd6\"/><line x1=\"166\" y1=\"62\" x2=\"123.0\" y2=\"62.0\" stroke=\"#c0392b\" stroke-width=\"3\"/><polygon points=\"116,62 124.1,58.1 124.1,65.9\" fill=\"#c0392b\"/><line x1=\"264\" y1=\"62\" x2=\"307.0\" y2=\"62.0\" stroke=\"#c0392b\" stroke-width=\"3\"/><polygon points=\"314,62 305.9,65.9 305.9,58.1\" fill=\"#c0392b\"/><text x=\"65\" y=\"126\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">2, 8, 7</text><text x=\"215\" y=\"126\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">2, 8, 2</text><text x=\"365\" y=\"126\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">2, 8, 7</text><text x=\"215\" y=\"145\" text-anchor=\"middle\" fill=\"#555\" font-size=\"12\">Mg gives 1 electron to each Cl → Cl⁻ Mg²⁺ Cl⁻</text></svg>",
+       "say": "Magnesium has two valence electrons. It gives one electron to each of two chlorine atoms."
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Ionic compounds",
+     "head": [
+      "Compound",
+      "Gives",
+      "Takes",
+      "Ions"
+     ],
+     "rows": [
+      [
+       "NaCl",
+       "Na (1)",
+       "Cl (1)",
+       "Na⁺ Cl⁻"
+      ],
+      [
+       "MgCl₂",
+       "Mg (2)",
+       "Two Cl (1 each)",
+       "Mg²⁺ 2Cl⁻"
+      ],
+      [
+       "KF",
+       "K (1)",
+       "F (1)",
+       "K⁺ F⁻"
+      ],
+      [
+       "CaO",
+       "Ca (2)",
+       "O (2)",
+       "Ca²⁺ O²⁻"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "The **valency** of an ion is equal to the positive or negative charge on it.",
+      "An ion forms as many ionic bonds as its valency. So Mg²⁺ needs two Cl⁻."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Covalent bond: H₂ and H₂O",
+   "goal": "Both atoms share",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 185\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><circle cx=\"75\" cy=\"70\" r=\"36\" fill=\"#eaf2f8\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"125\" cy=\"70\" r=\"36\" fill=\"#fadbd8\" fill-opacity=\"0.6\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"62\" y=\"75\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"15\">H</text><text x=\"139\" y=\"75\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"15\">H</text><circle cx=\"100\" cy=\"60\" r=\"4.2\" fill=\"#1e6bd6\"/><circle cx=\"100\" cy=\"80\" r=\"4.2\" fill=\"#c0392b\"/><text x=\"100\" y=\"130\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">H₂</text><text x=\"100\" y=\"150\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">H–H, one covalent bond</text>\n<circle cx=\"300\" cy=\"62\" r=\"46\" fill=\"#fef9e7\" stroke=\"#b7950b\" stroke-width=\"2\"/><circle cx=\"243\" cy=\"102\" r=\"32\" fill=\"#eaf2f8\" fill-opacity=\"0.6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"357\" cy=\"102\" r=\"32\" fill=\"#eaf2f8\" fill-opacity=\"0.6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"300\" y=\"64\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"16\">O</text><text x=\"233\" y=\"112\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"15\">H</text><text x=\"368\" y=\"112\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"15\">H</text><circle cx=\"262\" cy=\"84\" r=\"4.2\" fill=\"#b7950b\"/><circle cx=\"268\" cy=\"94\" r=\"4.2\" fill=\"#1e6bd6\"/><circle cx=\"338\" cy=\"84\" r=\"4.2\" fill=\"#b7950b\"/><circle cx=\"332\" cy=\"94\" r=\"4.2\" fill=\"#1e6bd6\"/><circle cx=\"290\" cy=\"24\" r=\"4.2\" fill=\"#b7950b\"/><circle cx=\"310\" cy=\"24\" r=\"4.2\" fill=\"#b7950b\"/><circle cx=\"268\" cy=\"45\" r=\"4.2\" fill=\"#b7950b\"/><circle cx=\"332\" cy=\"45\" r=\"4.2\" fill=\"#b7950b\"/><text x=\"300\" y=\"152\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">H₂O</text><text x=\"300\" y=\"172\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">8 electrons around O, 2 around each H</text></svg>",
+       "say": "Two hydrogen atoms share one electron each. In water, oxygen forms two covalent bonds with two hydrogens."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Covalent bond: H₂ and H₂O",
+     "items": [
+      "Atoms of elements with **similar properties** do not give or take electrons. They **share** them.",
+      "**One** covalent bond is formed by sharing **two valence electrons**.",
+      "**H₂:** each H has 1 electron. After sharing, the **duplet** of both is complete.",
+      "**H₂O:** O has 6 electrons in its outermost shell. It forms two bonds with two H and its octet is complete.",
+      "**HCl:** H and Cl share one electron each. One covalent bond. The duplet of H and the octet of Cl are complete.",
+      "**Cl₂:** two Cl atoms share one electron each. The bond is **Cl–Cl**.",
+      "A covalent bond is shown by a **dash** between the symbols. E.g. H–H."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Comparison of the two bonds",
+     "head": [
+      "Point",
+      "Ionic",
+      "Covalent"
+     ],
+     "rows": [
+      [
+       "Electrons are",
+       "Given and taken",
+       "Shared"
+      ],
+      [
+       "Ions",
+       "Formed",
+       "Not formed"
+      ],
+      [
+       "Between",
+       "Metal and non-metal",
+       "Mostly non-metal and non-metal"
+      ],
+      [
+       "Examples",
+       "NaCl, MgCl₂, KF, CaO",
+       "H₂, H₂O, HCl, Cl₂"
+      ]
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Formulae",
+   "goal": "all formulae in one table",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulae",
+     "head": [
+      "What",
+      "Formula",
+      "Signs / unit"
+     ],
+     "rows": [
+      [
+       "Lemon + baking soda",
+       "Citric acid + NaHCO₃ → CO₂ + sodium citrate (+ water)",
+       "Bubbles of CO₂"
+      ],
+      [
+       "Respiration",
+       "C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O",
+       "Balanced form"
+      ],
+      [
+       "Photosynthesis",
+       "6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂",
+       "Sunlight, chlorophyll"
+      ],
+      [
+       "Lime water turns milky",
+       "CO₂ + Ca(OH)₂ → CaCO₃ + H₂O",
+       "Precipitate of CaCO₃"
+      ],
+      [
+       "Combustion of fuel",
+       "C + O₂ → CO₂",
+       "Fast, irreversible"
+      ],
+      [
+       "Tile and acid",
+       "CaCO₃ + 2HCl → CaCl₂ + CO₂ + H₂O",
+       "CaCl₂ dissolves in water"
+      ],
+      [
+       "Softening water",
+       "CaCl₂ + Na₂CO₃ → CaCO₃ + 2NaCl",
+       "Precipitate of CaCO₃"
+      ]
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Change → Type of change",
+   "goal": "11 rows, from the book",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Change → Type of change",
+     "head": [
+      "Change",
+      "Type of change",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Ripening of a raw mango",
+       "chemical change",
+       "Taste, colour and smell change and new substances are formed"
+      ],
+      [
+       "A green banana turning yellow",
+       "chemical change",
+       "New substances (colour, sugar) are formed on ripening"
+      ],
+      [
+       "Darkening of a cut potato",
+       "chemical change",
+       "It reacts with oxygen in air, so the colour changes"
+      ],
+      [
+       "Foul smell from spoiled food",
+       "chemical change",
+       "Microbes form new substances, so there is a new smell"
+      ],
+      [
+       "Sound of a bursting fire cracker",
+       "chemical change",
+       "Burning gives new gases, heat and light"
+      ],
+      [
+       "Bubbles on adding baking soda to lemon juice",
+       "chemical change",
+       "CO₂ gas and a new substance with a different taste"
+      ],
+      [
+       "Combustion of fuel",
+       "chemical change",
+       "Carbon + oxygen → carbon dioxide; fast and irreversible"
+      ],
+      [
+       "Melting of ice",
+       "physical change",
+       "Only the state changes; it is still water"
+      ],
+      [
+       "Boiling of water",
+       "physical change",
+       "Steam of water is the same substance"
+      ],
+      [
+       "Dissolution of salt in water",
+       "physical change",
+       "The salt is obtained again when the water evaporates"
+      ],
+      [
+       "Bursting of an inflated balloon",
+       "physical change",
+       "The rubber and the air remain the same"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "Ask yourself: \"Can I get the original substance again?\" Yes (ice ⇄ water, salt back by evaporating water) = physical. New colour / smell / taste / gas / heat = chemical."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Ask yourself: \"Can I get the original substance again?\" Yes (ice ⇄ water, salt back by"
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Reactants / process → Products",
+   "goal": "7 rows, from the book",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Reactants / process → Products",
+     "head": [
+      "Reactants / process",
+      "Products",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Citric acid + sodium bicarbonate",
+       "Carbon dioxide + sodium citrate",
+       "Acid + alkali → CO₂ + salt (neutralization)"
+      ],
+      [
+       "Glucose + oxygen (respiration)",
+       "Carbon dioxide + water",
+       "Slow burning of glucose in the cell"
+      ],
+      [
+       "Carbon dioxide + water (sunlight, chlorophyll)",
+       "Glucose + oxygen",
+       "Photosynthesis, the opposite of respiration"
+      ],
+      [
+       "Carbon dioxide + calcium hydroxide",
+       "Calcium carbonate + water",
+       "So lime water turns milky (precipitate of CaCO₃)"
+      ],
+      [
+       "Calcium carbonate (Shahabad tile) + hydrochloric acid",
+       "Calcium chloride + carbon dioxide + water",
+       "CaCl₂ dissolves in water and gets washed away"
+      ],
+      [
+       "Calcium chloride + sodium carbonate (washing soda)",
+       "Calcium carbonate + sodium chloride",
+       "Insoluble CaCO₃ goes out, so hard water becomes soft"
+      ],
+      [
+       "Carbon + oxygen (combustion of fuel)",
+       "Carbon dioxide",
+       "Carbon is the common substance that burns in all fuels"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "On the left, what was \"taken\" (reactants); on the right, what was \"formed\" (products). Acid + carbonate/bicarbonate = CO₂ always comes out."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "On the left, what was \"taken\" (reactants); on the right, what was \"formed\" (products). Acid +"
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Compound / molecule → Type of bond",
+   "goal": "6 rows, from the book",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Compound / molecule → Type of bond",
+     "head": [
+      "Compound / molecule",
+      "Type of bond",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Sodium chloride (NaCl)",
+       "Ionic bond",
+       "Na gives an electron (Na⁺), Cl takes it (Cl⁻); opposite charges attract"
+      ],
+      [
+       "Magnesium chloride (MgCl₂)",
+       "Ionic bond",
+       "Mg gives two electrons (Mg²⁺), two Cl⁻"
+      ],
+      [
+       "Potassium fluoride (KF)",
+       "Ionic bond",
+       "The metal gives an electron, the non-metal takes it"
+      ],
+      [
+       "Calcium oxide (CaO)",
+       "Ionic bond",
+       "Ca²⁺ and O²⁻"
+      ],
+      [
+       "Hydrogen molecule (H₂)",
+       "Covalent bond",
+       "Two identical atoms share electrons"
+      ],
+      [
+       "Water (H₂O)",
+       "Covalent bond",
+       "O forms one covalent bond with each of the two H"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "Metal + non-metal = electron given and taken = ionic (NaCl, MgCl₂, CaO). Non-metal + non-metal (H₂, H₂O) = shared = covalent."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Metal + non-metal = electron given and taken = ionic (NaCl, MgCl₂, CaO). Non-metal + non-metal"
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Correct and wrong statements",
+   "goal": "One changed word makes a statement wrong",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Statements",
+     "head": [
+      "Correct ✓",
+      "Wrong ✗ (the trap)"
+     ],
+     "rows": [
+      [
+       "In a chemical change the composition of the original substance changes and a new substance is formed.",
+       "In a chemical change the composition of the substance remains the same."
+      ],
+      [
+       "Reactants are written on the left side of the arrow.",
+       "Reactants are written on the right side of the arrow."
+      ],
+      [
+       "Combustion of fuel is a fast and irreversible change.",
+       "Combustion of fuel is a slow and reversible change."
+      ],
+      [
+       "Hard water contains chloride and sulphate salts of calcium and magnesium.",
+       "Hard water contains only sodium chloride."
+      ],
+      [
+       "Washing soda softens hard water.",
+       "Common salt softens hard water."
+      ],
+      [
+       "Noble gases generally do not form chemical bonds.",
+       "Noble gases easily form ionic bonds."
+      ],
+      [
+       "The charge on an ion is equal to the valency of that ion.",
+       "The charge on an ion has no relation with its valency."
+      ],
+      [
+       "One covalent bond is formed by sharing of two valence electrons.",
+       "Two covalent bonds are formed by sharing of one electron."
+      ],
+      [
+       "A sodium atom loses an electron and becomes a cation.",
+       "A sodium atom gains an electron and becomes an anion."
+      ],
+      [
+       "The valency of oxygen is 2.",
+       "The valency of oxygen is 6."
+      ],
+      [
+       "A soda-lemon drink increases the acidity of gastric juice.",
+       "A soda-lemon drink decreases the acidity of gastric juice."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "In every statement look closely at who, what and when."
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Correct order",
+   "goal": "What comes first, what comes next",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Order",
+     "items": [
+      "**Order in which NaCl is formed:** Na is 2,8,1 and Cl is 2,8,7 → Na gives its one electron to Cl → Na⁺ and Cl⁻ ions are formed → Opposite charges attract; an ionic bond forms"
+     ]
+    }
+   ],
+   "say": [
+    "Order in which NaCl is formed: Na is 2,8,1 and Cl is 2,8,7, Na gives its"
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "Assertion and reason",
+   "goal": "Is the reason right, and is it the real reason?",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Examples",
+     "head": [
+      "Assertion (A)",
+      "Reason (R)",
+      "Verdict"
+     ],
+     "rows": [
+      [
+       "Lime water turns milky on blowing in it with a blow tube.",
+       "Carbon dioxide in the exhaled air forms calcium carbonate.",
+       "Both correct, R explains A. CaCO₃ is a white insoluble precipitate, so it looks milky"
+      ],
+      [
+       "Sodium chloride has an ionic bond.",
+       "Sodium and chlorine share electrons.",
+       "A correct, R wrong. In NaCl an electron is given and taken; sharing is in a covalent bond"
+      ],
+      [
+       "A Shahabad tile is cleaned with dilute HCl.",
+       "The calcium chloride formed dissolves in water.",
+       "Both correct, R explains A. The upper layer dissolves and gets washed away"
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "First see whether the assertion is right, then the reason, and last whether that reason explains it."
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "Types of questions and how to solve them",
+   "goal": "Know the type, then use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Type",
+      "How to know it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Type of change",
+       "An event is given",
+       "New substance formed = chemical"
+      ],
+      [
+       "A, B, C in an equation",
+       "Missing substances",
+       "Match the elements on both sides"
+      ],
+      [
+       "Type of bond",
+       "Formula of a compound",
+       "With a metal: ionic; only non-metals: covalent"
+      ],
+      [
+       "Electronic configuration",
+       "Atomic number is given",
+       "Fill the shells 2, 8, 8 and see the last figure"
+      ],
+      [
+       "Pairs",
+       "Sodium chloride, water, carbon",
+       "Look for words like bond, combustion, ion"
+      ],
+      [
+       "Assertion and reason",
+       "Milky lime water, tile",
+       "See which product dissolves and which does not"
+      ]
+     ]
+    }
+   ],
+   "n": 20
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "Follow every step",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "A + sodium bicarbonate → carbon dioxide + B. Which are A and B? (Lemon juice is used.)",
+       "Lemon has citric acid. Its sodium salt is formed → **A = citric acid, B = sodium citrate**."
+      ],
+      [
+       "Calcium carbonate + hydrochloric acid → A + B + C",
+       "Ca and Cl give calcium chloride. The carbonate and acid give CO₂ and water → **calcium chloride, carbon dioxide, water**."
+      ],
+      [
+       "Bursting of a balloon and bursting of a fire cracker: which is a chemical change?",
+       "The rubber of the balloon stays the same. In a cracker the powder burns and new substances form → **the fire cracker**."
+      ],
+      [
+       "What is the formula of the compound of Mg and Cl?",
+       "Valency of Mg is 2 and of Cl is 1. One Mg needs two Cl → **MgCl₂**."
+      ],
+      [
+       "How many electrons are there in the Na⁺ ion?",
+       "Na has 11. It lost one → **10**. Configuration 2, 8."
+      ],
+      [
+       "What is the configuration of the O²⁻ ion?",
+       "O = 2, 6. It took two electrons → **2, 8**."
+      ],
+      [
+       "How many covalent bonds and how many shared electrons are there in one H₂O molecule?",
+       "O is joined to two H → **2 bonds**. Each bond has 2 electrons → **4 shared electrons**."
+      ],
+      [
+       "Which bond forms between K (2, 8, 8, 1) and F (2, 7)?",
+       "K gives one, F takes one. K⁺ and F⁻ → **ionic bond**."
+      ],
+      [
+       "Soap does not form lather in well water. What will you add and what will happen?",
+       "The water is hard. Add **washing soda**. The carbonates of Ca and Mg go out as a precipitate."
+      ],
+      [
+       "Why does limestone powder disappear in dilute HCl?",
+       "CaCO₃ reacts with the acid and forms **soluble CaCl₂**, CO₂ and water."
+      ]
+     ]
+    }
+   ],
+   "n": 21
+  },
+  {
+   "t": "step",
+   "title": "Try it yourself",
+   "goal": "Cover the answer and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "14 questions, answer in brackets",
+     "items": [
+      "Which change is melting of ice? [Physical]",
+      "What kind of change is rusting of iron? [Slow, chemical]",
+      "What is oxygen in respiration? [Reactant]",
+      "What is drawn between reactants and products? [Arrow]",
+      "Which gas turns lime water milky? [CO₂]",
+      "Chemical name of washing soda? [Sodium carbonate]",
+      "Of what is a Shahabad tile mainly made? [Calcium carbonate]",
+      "Which type of compound is sodium chloride? [Ionic]",
+      "Which type of compound is hydrogen chloride? [Covalent]",
+      "What is complete in each hydrogen of H₂? [Duplet]",
+      "What happens to electrons in Cl₂? [They are shared]",
+      "Valency of Ca²⁺? [2]",
+      "Which tends to lose electrons: Mg or F? [Mg]",
+      "Common substance in all fuels? [Carbon]"
+     ]
+    }
+   ],
+   "n": 22
+  },
+  {
+   "t": "step",
+   "title": "Revision: the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is ready",
+     "items": [
+      "New substance formed = chemical change.",
+      "Signs: colour, taste, smell, gas, sound.",
+      "Reactants → products.",
+      "The equations of respiration and photosynthesis are opposite.",
+      "Hard water: chlorides and sulphates of Ca and Mg. Remedy: washing soda.",
+      "Ionic: give and take, ions, NaCl, MgCl₂, KF, CaO.",
+      "Covalent: sharing, H₂, H₂O, HCl, Cl₂.",
+      "Charge on the ion = valency."
+     ]
+    }
+   ],
+   "n": 23
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Identify the bond",
+       "A metal (Na, K, Mg, Ca) in the formula means ionic."
+      ],
+      [
+       "Gives or takes?",
+       "1, 2, 3 in the last shell = gives. 6, 7 = takes."
+      ],
+      [
+       "Quick formula",
+       "Cross the valencies: Mg (2), Cl (1) → MgCl₂."
+      ],
+      [
+       "Which soda?",
+       "Baking = NaHCO₃. Washing = Na₂CO₃."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 24
+  },
+  {
+   "t": "trap",
+   "title": "Common mistakes",
+   "items": [
+    "Dissolution of salt in water is a physical change. The salt comes back when the water evaporates.",
+    "In HCl both H and Cl are non-metals. So it has a covalent bond, not ionic.",
+    "Losing an electron makes a cation (positive), not a negative ion.",
+    "There is an arrow between reactants and products, not an equality sign.",
+    "In evaporation and melting the form changes, so children say \"chemical\"; but the substance is the same, so it is physical.",
+    "Respiration and photosynthesis are opposite to each other. Do not exchange their products.",
+    "In NaCl there is no \"sharing\"; there is \"give and take\".",
+    "Lime water turns milky due to carbon dioxide, not oxygen."
+   ]
+  }
+ ]
+}

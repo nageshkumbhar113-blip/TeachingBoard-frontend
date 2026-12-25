@@ -1,0 +1,35 @@
+{
+ "kind": "n8m_wheel",
+ "items": [
+  {
+   "title": "Turns of a wheel",
+   "goal": "Turns = distance ÷ circumference",
+   "demo": {
+    "title": "Number of turns",
+    "q": "How many turns will a wheel of radius 35 cm take to go 440 metres?",
+    "opts": {
+     "A": "100",
+     "B": "200",
+     "C": "400",
+     "D": "20"
+    },
+    "steps": [
+     {
+      "h": "Step 1: circumference",
+      "board": [
+       "2 × 22/7 × 35 = 220 cm = 2.2 m"
+      ]
+     },
+     {
+      "h": "Step 2: turns",
+      "board": [
+       "440 ÷ 2.2 = 200"
+      ]
+     }
+    ],
+    "answer": "So the correct answer is B, 200.",
+    "trap": "Change centimetres and metres to the same unit."
+   }
+  }
+ ]
+}

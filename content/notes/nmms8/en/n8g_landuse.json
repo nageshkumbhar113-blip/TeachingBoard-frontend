@@ -1,0 +1,989 @@
+{
+ "id": "n8g_landuse",
+ "lesson": "भूमी उपयोजन",
+ "full": 1,
+ "title": "Land Use",
+ "sub": "Rural and urban land use, transitional area, planned cities, 7/12 extract, property card, pie chart",
+ "read_min": 40,
+ "paper_q": "About 1.2 questions",
+ "src": "Balbharati Std 7-8 (own words); past NMMS papers 2020-2026",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 2,
+     "topic": "Type of land use / record → Meaning",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_g_landuse_what",
+      "n8f_g_landuse_who",
+      "n8f_g_landuse_match"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Colour (land use map) → Area",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_g_landuse_what",
+      "n8f_g_landuse_who",
+      "n8f_g_landuse_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Correct / wrong statement",
+     "form": "Statements",
+     "keys": [
+      "n8f_g_landuse_ok",
+      "n8f_g_landuse_bad",
+      "n8f_g_landuse_two",
+      "n8f_g_landuse_all"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Sums",
+     "form": "Solve the example",
+     "keys": [
+      "n8x_pie"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Mixed questions of this topic",
+     "form": "Extra practice",
+     "keys": [
+      "tc_bh_econ_who",
+      "tc_bh_econ_what",
+      "tc_bh_econ_not",
+      "tc_bh_econ_match",
+      "tc_bh_econ_stmt",
+      "tc_bh_econ_ok",
+      "tc_bh_econ_bad",
+      "tc_bh_econ_tf",
+      "tc_bh_econ_two",
+      "tc_bh_econ_all",
+      "tc_bh_econ_split"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "How the paper asks it",
+   "goal": "5 past questions, 2020-21, 2022-23, 2024-25, 2025-26",
+   "min": 2,
+   "blocks": [],
+   "say": [
+    "Past NMMS papers have asked 5 questions on this lesson. All of them are given at the end with solutions."
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Land Use",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "What is land use?"
+      },
+      {
+       "h": "Rural land use"
+      },
+      {
+       "h": "Urban land use"
+      },
+      {
+       "h": "Colours on the map"
+      },
+      {
+       "h": "Transitional area, suburbs, planned cities"
+      },
+      {
+       "h": "India, Japan and Maharashtra: percentages"
+      },
+      {
+       "h": "7/12 extract"
+      },
+      {
+       "h": "Property card"
+      }
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Definitions",
+     "items": [
+      "**Land use:** the way in which the land in a region is used.",
+      "**Fallow land:** farmland left unused for one or two seasons, to improve the fertility of the soil.",
+      "**Pastureland (gairan):** the grazing land of a village. It is owned by the Gram Panchayat or the government.",
+      "**Central Business District (CBD):** the part of a city used only for business.",
+      "**Transitional area:** the belt of mixed land use between a city and its rural surroundings.",
+      "**Planned city:** a city built after preparing a layout.",
+      "**7/12 extract:** the record of agricultural land, made up of Village Forms 7 and 12.",
+      "**Property card:** the record of non-agricultural property."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "What is land use?",
+   "goal": "For what is the land used?",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "What is land use?",
+     "items": [
+      "Land use is the result of the **interaction** between man and nature. It changes with time.",
+      "Two types: **rural** and **urban**.",
+      "**Mining** is also a type of land use."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Factors that affect land use",
+     "head": [
+      "Rural",
+      "Urban"
+     ],
+     "rows": [
+      [
+       "Climate, soil, slope",
+       "Location of the site, transport routes"
+      ],
+      [
+       "Irrigation facilities",
+       "Industrialisation, trade"
+      ],
+      [
+       "Natural resources",
+       "Housing policy, recreation"
+      ],
+      [
+       "Government policy",
+       "Natural resources, government policy"
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Rural land use",
+   "goal": "Farming is the main occupation",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Rural land use",
+     "items": [
+      "In rural areas the **residential area is small** and the area under farming is large."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Types",
+     "head": [
+      "Area",
+      "How to know it"
+     ],
+     "rows": [
+      [
+       "Arable land",
+       "Land actually under cultivation"
+      ],
+      [
+       "Fallow land",
+       "Left unused for one or two seasons"
+      ],
+      [
+       "Forest land",
+       "Gives firewood, gum, grass"
+      ],
+      [
+       "Pastureland / grassland",
+       "Common grazing land of the village"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Urban land use",
+   "goal": "More people, less land",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Urban land use",
+     "items": [
+      "Land is limited in a city. So the **maximum use** is made of it.",
+      "In an urban settlement the largest area is **residential**."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Six areas",
+     "head": [
+      "Area",
+      "What it has",
+      "Example"
+     ],
+     "rows": [
+      [
+       "Commercial",
+       "Shops, banks, offices",
+       "Mumbai: Fort, BKC"
+      ],
+      [
+       "Residential",
+       "Houses, buildings",
+       "Housing colonies"
+      ],
+      [
+       "Transport",
+       "Roads, railways, stations, parking",
+       "Bus station"
+      ],
+      [
+       "Public utility",
+       "Hospitals, schools, post, police stations",
+       "University"
+      ],
+      [
+       "Recreational",
+       "Playgrounds, gardens, theatres",
+       "Swimming pool"
+      ],
+      [
+       "Mixed",
+       "Many of these uses together",
+       "Shop below, house above"
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Colours on the map",
+   "goal": "Colour = use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Colours on the map",
+     "items": [
+      "**Red** = residential; **blue** = commercial; **yellow** = agricultural; **green** = forest."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Transitional area and suburbs",
+   "goal": "When a city grows",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 236\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"430\" height=\"236\" fill=\"#f9e79f\" stroke=\"none\" stroke-width=\"1.5\"/><ellipse cx=\"200\" cy=\"118\" rx=\"176\" ry=\"106\" fill=\"#e8d5b0\" stroke=\"#777\"/><ellipse cx=\"200\" cy=\"118\" rx=\"132\" ry=\"80\" fill=\"#f5b7b1\" stroke=\"#777\"/><ellipse cx=\"200\" cy=\"118\" rx=\"62\" ry=\"40\" fill=\"#85c1e9\" stroke=\"#777\"/><rect x=\"24\" y=\"26\" width=\"60\" height=\"34\" fill=\"#7dc383\" stroke=\"#4a8f50\" stroke-width=\"1.5\"/><text x=\"54\" y=\"48\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Forest</text><text x=\"200\" y=\"114\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Commercial</text><text x=\"200\" y=\"130\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">(centre)</text><text x=\"200\" y=\"62\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Residential</text><text x=\"200\" y=\"20\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Transitional area: mixed</text><text x=\"412\" y=\"220\" text-anchor=\"end\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Farming</text><text x=\"412\" y=\"26\" text-anchor=\"end\" fill=\"#222\" font-size=\"12\">Rural area</text><line x1=\"0\" y1=\"172\" x2=\"430\" y2=\"172\" stroke=\"#555\" stroke-width=\"4\"/><text x=\"412\" y=\"164\" text-anchor=\"end\" fill=\"#222\" font-size=\"12\">Road</text></svg>",
+       "say": "The commercial area is at the centre of a city, with the residential area around it. Next comes the transitional area of mixed use, and outside it there is farming."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Transitional area and suburbs",
+     "items": [
+      "On the border of a city and a village both kinds of use are **mixed**. This is the **transitional area**.",
+      "Slowly the farms there become fewer and houses increase. **Suburbs** develop near the main city, such as Bandra and Bhandup."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Planned cities",
+   "goal": "A question of pairs",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Planned cities",
+     "items": [
+      "After the industrial revolution cities began to grow in a **haphazard** manner. The land was limited. So people thought of planned cities."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "City and country",
+     "head": [
+      "City",
+      "Country"
+     ],
+     "rows": [
+      [
+       "Seoul",
+       "South Korea"
+      ],
+      [
+       "Zurich",
+       "Switzerland"
+      ],
+      [
+       "Washington D.C.",
+       "United States of America"
+      ],
+      [
+       "Brasilia",
+       "Brazil"
+      ],
+      [
+       "Singapore",
+       "Singapore"
+      ],
+      [
+       "Chandigarh, Bhubaneswar",
+       "India"
+      ]
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "India and Japan compared",
+   "goal": "Percentages of 2011",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "India and Japan compared",
+     "items": [
+      "A region can be classified as **developed or developing** on the basis of its land use."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Use of land (%)",
+     "head": [
+      "Use",
+      "India",
+      "Japan"
+     ],
+     "rows": [
+      [
+       "Suitable for agriculture",
+       "52.8",
+       "11.7"
+      ],
+      [
+       "Forest",
+       "23.1",
+       "68.5"
+      ],
+      [
+       "Permanent agriculture",
+       "4.2",
+       "0.8"
+      ],
+      [
+       "Permanent pastures",
+       "3.5",
+       "—"
+      ],
+      [
+       "Others",
+       "16.4",
+       "19"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "India: more farming. Japan: more forest.",
+      "In India the **non-agricultural** area increased from 1990 to 2011. Pastureland and other uncultivated land decreased.",
+      "A small fall in the area under farming does not at once mean a food shortage. Irrigation and better seeds can raise production."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Land use of Maharashtra",
+   "goal": "Pie chart 2010-11",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 210\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><path d=\"M110 105 L110.0 10.0 A95 95 0 1 1 70.6 191.5 z\" fill=\"#7fb3e0\" stroke=\"#fff\" stroke-width=\"1.5\"/><text x=\"173\" y=\"123\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">56.8</text><path d=\"M110 105 L70.6 191.5 A95 95 0 0 1 32.8 160.4 z\" fill=\"#f0a060\" stroke=\"#fff\" stroke-width=\"1.5\"/><text x=\"69\" y=\"159\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">8.3</text><path d=\"M110 105 L32.8 160.4 A95 95 0 0 1 15.7 116.9 z\" fill=\"#c8c8c8\" stroke=\"#fff\" stroke-width=\"1.5\"/><text x=\"50\" y=\"133\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">7.9</text><path d=\"M110 105 L15.7 116.9 A95 95 0 0 1 27.3 58.2 z\" fill=\"#f7d154\" stroke=\"#fff\" stroke-width=\"1.5\"/><text x=\"47\" y=\"96\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">10.2</text><path d=\"M110 105 L27.3 58.2 A95 95 0 0 1 110.6 10.0 z\" fill=\"#7dc383\" stroke=\"#fff\" stroke-width=\"1.5\"/><text x=\"78\" y=\"53\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">16.9</text><rect x=\"226\" y=\"30\" width=\"13\" height=\"13\" fill=\"#7fb3e0\" stroke=\"#777\" stroke-width=\"1.5\"/><text x=\"245\" y=\"41\" fill=\"#222\" font-size=\"12\">Under crops: 56.8%</text><rect x=\"226\" y=\"60\" width=\"13\" height=\"13\" fill=\"#7dc383\" stroke=\"#777\" stroke-width=\"1.5\"/><text x=\"245\" y=\"71\" fill=\"#222\" font-size=\"12\">Forest: 16.9%</text><rect x=\"226\" y=\"90\" width=\"13\" height=\"13\" fill=\"#f7d154\" stroke=\"#777\" stroke-width=\"1.5\"/><text x=\"245\" y=\"101\" fill=\"#222\" font-size=\"12\">Non-agricultural: 10.2%</text><rect x=\"226\" y=\"120\" width=\"13\" height=\"13\" fill=\"#f0a060\" stroke=\"#777\" stroke-width=\"1.5\"/><text x=\"245\" y=\"131\" fill=\"#222\" font-size=\"12\">Fallow: 8.3%</text><rect x=\"226\" y=\"150\" width=\"13\" height=\"13\" fill=\"#c8c8c8\" stroke=\"#777\" stroke-width=\"1.5\"/><text x=\"245\" y=\"161\" fill=\"#222\" font-size=\"12\">Grazable and</text><text x=\"245\" y=\"178\" fill=\"#222\" font-size=\"12\">cultivable fallow: 7.9%</text></svg>",
+       "say": "In Maharashtra 56.8 per cent of the land is under crops. Forests are 16.9 per cent and fallow land is 8.3 per cent."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Land use of Maharashtra",
+     "items": [
+      "Order: **crops 56.8 → forest 16.9 → non-agricultural 10.2 → fallow 8.3 → grazable and cultivable fallow 7.9**.",
+      "The wrong pair in the past paper: **fallow – 7.9%**. The correct figure is 8.3%.",
+      "Angle in a pie chart = **per cent × 3.6°**."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "7/12 extract",
+   "goal": "The mirror of farmland",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 222\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"110\" y=\"4\" width=\"210\" height=\"26\" rx=\"6\" fill=\"#fdebd0\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"20\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">7/12 extract</text><line x1=\"170\" y1=\"32\" x2=\"111.6\" y2=\"51.8\" stroke=\"#222\" stroke-width=\"2\"/><polygon points=\"105,54 111.4,47.7 113.9,55.1\" fill=\"#222\"/><line x1=\"260\" y1=\"32\" x2=\"318.4\" y2=\"51.8\" stroke=\"#222\" stroke-width=\"2\"/><polygon points=\"325,54 316.1,55.1 318.6,47.7\" fill=\"#222\"/><rect x=\"8\" y=\"56\" width=\"200\" height=\"42\" rx=\"6\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"108\" y=\"72\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Village Form 7</text><text x=\"108\" y=\"88\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Record of Rights</text><rect x=\"222\" y=\"56\" width=\"200\" height=\"42\" rx=\"6\" fill=\"#d5f5e3\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"322\" y=\"72\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Village Form 12</text><text x=\"322\" y=\"88\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Record of crops</text><text x=\"14\" y=\"122\" fill=\"#222\" font-size=\"12\">• Owner, group number</text><text x=\"14\" y=\"144\" fill=\"#222\" font-size=\"12\">• Occupant Class 1 or 2</text><text x=\"14\" y=\"166\" fill=\"#222\" font-size=\"12\">• Assessment = land tax</text><text x=\"14\" y=\"188\" fill=\"#222\" font-size=\"12\">• Other rights, loans</text><text x=\"228\" y=\"122\" fill=\"#222\" font-size=\"12\">• Area under crops</text><text x=\"228\" y=\"144\" fill=\"#222\" font-size=\"12\">• Which crop was grown</text><text x=\"228\" y=\"166\" fill=\"#222\" font-size=\"12\">• Fallow area</text><text x=\"215\" y=\"214\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#a04000\" font-size=\"12\">Both forms are with the talathi</text></svg>",
+       "say": "The 7/12 extract is made up of Village Forms 7 and 12. Form 7 is the Record of Rights. Form 12 gives the record of crops."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "7/12 extract",
+     "items": [
+      "The **revenue department** keeps the record of land ownership. The village forms are with the **talathi**.",
+      "**Occupant Class 1:** land with ownership rights that has come down through generations.",
+      "**Occupant Class 2:** land given by the government to marginal farmers or landless people. It cannot be sold, pledged or given away **without the sanction of the district collector**.",
+      "**Assessment:** the tax on the land, in rupees and paise.",
+      "**Other rights:** names of other joint holders and the record of loans.",
+      "The 7/12 extract does **not have annual income and expenditure**."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Property card",
+   "goal": "Non-agricultural property",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "7/12 extract and property card",
+     "head": [
+      "Point",
+      "7/12 extract",
+      "Property card"
+     ],
+     "rows": [
+      [
+       "Record of",
+       "Agricultural land",
+       "Non-agricultural property"
+      ],
+      [
+       "Issued by",
+       "Talathi (revenue department)",
+       "City survey department"
+      ],
+      [
+       "Number",
+       "Group number",
+       "City survey number and final plot number"
+      ],
+      [
+       "Information",
+       "Owner, tax, loans, crops",
+       "Area, tax, right of access"
+      ]
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Formulae",
+   "goal": "all formulae in one table",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulae",
+     "head": [
+      "What",
+      "Formula",
+      "Signs / unit"
+     ],
+     "rows": [
+      [
+       "Angle in a pie chart",
+       "Per cent × 3.6",
+       "Degrees"
+      ],
+      [
+       "Per cent",
+       "Angle ÷ 3.6",
+       "100% = 360°"
+      ],
+      [
+       "Area under one use",
+       "Total area × per cent ÷ 100",
+       "Hectares, sq km"
+      ]
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Type of land use / record → Meaning",
+   "goal": "10 rows, from the book",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Type of land use / record → Meaning",
+     "head": [
+      "Type of land use / record",
+      "Meaning",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Fallow land",
+       "Agricultural land which is temporarily not in use for farming",
+       "Rural"
+      ],
+      [
+       "Pastureland / grassland",
+       "Grazing land owned by the Panchayat or the government",
+       "Rural"
+      ],
+      [
+       "Forest land",
+       "The area which gives forest products like firewood, gum and grass",
+       "Rural"
+      ],
+      [
+       "Commercial land use",
+       "The part of a city used only for business",
+       "Urban"
+      ],
+      [
+       "Recreational land use",
+       "The part kept for fields, gardens, swimming pools and theatres",
+       "Urban"
+      ],
+      [
+       "Mixed land use",
+       "The area where urban and rural land uses are mixed together",
+       "Suburbs develop there later"
+      ],
+      [
+       "7/12 extract",
+       "The record of agricultural land made up of Village Form 7 and Village Form 12",
+       "With the talathi"
+      ],
+      [
+       "Village Form 7",
+       "Record of Rights",
+       "One part of the 7/12 extract"
+      ],
+      [
+       "Property card",
+       "The record of non-agricultural property (city survey number, area)",
+       "City survey department"
+      ],
+      [
+       "Occupant Class 1",
+       "Land with ownership rights that has come down through generations",
+       "An entry in the 7/12 extract"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "Ask one question to know the type: what is the land for? Grazing = pastureland, farmland not in use = fallow, only shops and business = commercial, fields and gardens = recreational, city and village mixed = mixed."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Ask one question to know the type: what is the land for? Grazing = pastureland, farmland"
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Colour (land use map) → Area",
+   "goal": "4 rows, from the book",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Colour (land use map) → Area",
+     "head": [
+      "Colour (land use map)",
+      "Area",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Red",
+       "Residential area",
+       "Houses, buildings"
+      ],
+      [
+       "Blue",
+       "Commercial land use",
+       "Shops, markets"
+      ],
+      [
+       "Yellow",
+       "Agricultural area",
+       "Farming"
+      ],
+      [
+       "Green",
+       "Forest land",
+       "Trees"
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Red: Residential area."
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Correct and wrong statements",
+   "goal": "One changed word makes a statement wrong",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Statements",
+     "head": [
+      "Correct ✓",
+      "Wrong ✗ (the trap)"
+     ],
+     "rows": [
+      [
+       "Land use means the way in which the land in a region is used.",
+       "Land use means the buying and selling of land."
+      ],
+      [
+       "In an urban settlement the largest area is used for residential purposes.",
+       "In an urban settlement the largest area is used for farming."
+      ],
+      [
+       "In urban areas the land is limited as compared to the population.",
+       "In urban areas the land is plentiful as compared to the population."
+      ],
+      [
+       "The village forms of the 7/12 extract are with the talathi.",
+       "The gram sevak issues the 7/12 extract."
+      ],
+      [
+       "Chandigarh, Bhubaneswar and Brasilia are planned cities.",
+       "Chandigarh is a city that has grown in a haphazard manner."
+      ],
+      [
+       "A region can be classified as developed or developing on the basis of land use.",
+       "Land use tells us nothing about the development of a region."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "In every statement look closely at who, what and when."
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Assertion and reason",
+   "goal": "Is the reason right, and is it the real reason?",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Examples",
+     "head": [
+      "Assertion (A)",
+      "Reason (R)",
+      "Verdict"
+     ],
+     "rows": [
+      [
+       "Land for public utilities is essential in urban areas.",
+       "The population is dense in urban areas.",
+       "Both correct, R explains A. Hospitals, schools, water, transport"
+      ],
+      [
+       "The thought of planned cities began after the industrial revolution.",
+       "Cities grew in a haphazard manner because urbanisation was not well-planned.",
+       "Both correct, R explains A. Migration for employment"
+      ],
+      [
+       "The 7/12 extract gives information about the ownership of agricultural land.",
+       "The 7/12 extract is issued by the city survey department.",
+       "A correct, R wrong. It is with the talathi; the city survey department is for the property card"
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "First see whether the assertion is right, then the reason, and last whether that reason explains it."
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "Types of questions and how to solve them",
+   "goal": "Know the type, then use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Type",
+      "How to know it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Odd one out",
+       "Public utility, transport",
+       "Buildings and houses = residential; bank = commercial"
+      ],
+      [
+       "Not in the 7/12 extract",
+       "Annual income and expenditure",
+       "It has only land, tax, loans and crops"
+      ],
+      [
+       "Wrong pair",
+       "Percentages of the pie chart",
+       "Check from the largest part downwards"
+      ],
+      [
+       "City and country",
+       "Seoul, Zurich",
+       "South Korea, Switzerland"
+      ],
+      [
+       "Find the angle",
+       "Percentage is given",
+       "Multiply by 3.6"
+      ],
+      [
+       "Check the statement",
+       "Who issues the extract?",
+       "Talathi, not the gram sevak"
+      ]
+     ]
+    }
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "Follow every step",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "In Maharashtra 56.8% of the land is under crops. What is its angle in a pie chart?",
+       "56.8 × 3.6 → **204.48°**."
+      ],
+      [
+       "What is the angle for fallow land (8.3%)?",
+       "8.3 × 3.6 → **29.88°**, that is about 30°."
+      ],
+      [
+       "The angle for forest in a pie chart is 90°. What is the per cent?",
+       "90 ÷ 3.6 → **25%**."
+      ],
+      [
+       "A village has 800 hectares of land. 60% is farms and 15% is forest. How much is left?",
+       "100 − 75 = 25%. 800 × 25 ÷ 100 → **200 hectares**."
+      ],
+      [
+       "What is the difference between the forest percentages of Japan and India?",
+       "68.5 − 23.1 → **45.4**."
+      ],
+      [
+       "What per cent are \"suitable for agriculture\" and \"permanent agriculture\" together in India?",
+       "52.8 + 4.2 → **57%**."
+      ],
+      [
+       "How much are fallow and grazable areas together in Maharashtra?",
+       "8.3 + 7.9 → **16.2%**. It is a little less than forest (16.9)."
+      ],
+      [
+       "The government gave land to Rambhau. Can he sell it without permission?",
+       "This is Occupant Class 2 land → **No; the sanction of the district collector is needed**."
+      ],
+      [
+       "Odd one out: bus station, railway station, parking place, bank.",
+       "Three belong to transport; a bank belongs to business → **bank**."
+      ],
+      [
+       "Which paper shows who owns a flat in a city?",
+       "Non-agricultural property → **property card**, city survey department."
+      ]
+     ]
+    }
+   ],
+   "n": 20
+  },
+  {
+   "t": "step",
+   "title": "Try it yourself",
+   "goal": "Cover the answer and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "14 questions, answer in brackets",
+     "items": [
+      "Who issues the 7/12 extract? [Talathi]",
+      "What is Village Form 7? [Record of Rights]",
+      "For how many seasons is land left fallow? [One to two]",
+      "Who owns pastureland? [Gram Panchayat or the government]",
+      "Colour of the residential area on a map? [Red]",
+      "What does yellow show? [Agriculture]",
+      "Largest area in a city? [Residential]",
+      "Two planned cities in India? [Chandigarh, Bhubaneswar]",
+      "In which country is Zurich? [Switzerland]",
+      "Forest area of Maharashtra? [16.9%]",
+      "Fallow land in Maharashtra? [8.3%]",
+      "What is the most in Japan? [Forest]",
+      "To which class does land given by the government belong? [Class 2]",
+      "Angle for 25%? [90°]"
+     ]
+    }
+   ],
+   "n": 21
+  },
+  {
+   "t": "step",
+   "title": "Revision: the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is ready",
+     "items": [
+      "Rural: arable, fallow, forest, pastureland.",
+      "Urban: commercial, residential, transport, public utility, recreational, mixed.",
+      "Red residential, blue commercial, yellow farming, green forest.",
+      "7/12 = Forms 7 + 12, talathi. Non-agricultural = property card.",
+      "Class 1 inherited, Class 2 given by the government.",
+      "Maharashtra: 56.8, 16.9, 10.2, 8.3, 7.9.",
+      "Angle = per cent × 3.6."
+     ]
+    }
+   ],
+   "n": 22
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Sums of 3.6",
+       "10% = 36°, 25% = 90°, 50% = 180°."
+      ],
+      [
+       "7 and 12",
+       "7 = the owner of the land, 12 = the crop on the land."
+      ],
+      [
+       "Check the percentages",
+       "All the parts must add up to 100 (or very near it)."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 23
+  },
+  {
+   "t": "trap",
+   "title": "Common mistakes",
+   "items": [
+    "The Central Business District has no factories; it has shops, banks and offices.",
+    "Fallow land (8.3%) and grazable-cultivable fallow land (7.9%) are two different parts.",
+    "Mining is a type of land use.",
+    "The residential area is not large in rural areas.",
+    "Pastureland is owned by the Panchayat or the government; it is not private.",
+    "The 7/12 extract is with the talathi (Village Form 7 + 12), not with the gram sevak. Non-agricultural property is recorded on the property card."
+   ]
+  }
+ ]
+}

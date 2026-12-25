@@ -1,0 +1,36 @@
+{
+ "kind": "n8m_facCube",
+ "items": [
+  {
+   "title": "Factors of a³ ± b³",
+   "goal": "a³ − b³ = (a − b)(a² + ab + b²)",
+   "demo": {
+    "title": "Difference of cubes",
+    "q": "What are the factors of 8x³ − 27?",
+    "opts": {
+     "A": "(2x − 3)(4x² + 6x + 9)",
+     "B": "(2x − 3)(4x² − 6x + 9)",
+     "C": "(2x + 3)(4x² − 6x + 9)",
+     "D": "(2x − 3)(4x² + 9)"
+    },
+    "steps": [
+     {
+      "h": "Step 1: see the cubes",
+      "board": [
+       "8x³ = (2x)³, 27 = 3³",
+       "a = 2x, b = 3"
+      ]
+     },
+     {
+      "h": "Step 2: the formula",
+      "board": [
+       "(2x − 3)(4x² + 6x + 9)"
+      ]
+     }
+    ],
+    "answer": "So the correct answer is A.",
+    "trap": "In the formula for a difference, the middle sign in the second bracket is plus."
+   }
+  }
+ ]
+}

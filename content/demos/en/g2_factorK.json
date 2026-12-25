@@ -1,0 +1,36 @@
+{
+ "kind": "g2_factorK",
+ "items": [
+  {
+   "title": "Find k from a factor",
+   "goal": "If it is a factor, the remainder is 0",
+   "demo": {
+    "title": "Find k",
+    "q": "(x − 1) is a factor of x² + kx + 3. k = ?",
+    "opts": {
+     "A": "−4",
+     "B": "4",
+     "C": "−3",
+     "D": "2"
+    },
+    "steps": [
+     {
+      "h": "Step 1: x = 1",
+      "board": [
+       "1 + k + 3 = 0",
+       "k = −4"
+      ],
+      "again": "A factor divides exactly, so the remainder is zero. That means p(1) = 0."
+     },
+     {
+      "h": "Step 2: check",
+      "board": [
+       "x² − 4x + 3 = (x − 1)(x − 3) ✓"
+      ]
+     }
+    ],
+    "answer": "So the correct answer is A, −4."
+   }
+  }
+ ]
+}

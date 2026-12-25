@@ -16,7 +16,7 @@
     "steps": [
      {
       "h": "पायरी 1: अर्धे कर्ण",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 260 200\" width=\"260\" height=\"200\"><polygon points=\"130,10 240,100 130,190 20,100\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"130\" y1=\"10\" x2=\"130\" y2=\"190\" stroke=\"#1c7ed6\"/><line x1=\"20\" y1=\"100\" x2=\"240\" y2=\"100\" stroke=\"#1c7ed6\"/><text x=\"118\" y=\"60\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" fill=\"#e8590c\" font-weight=\"700\">8</text><text x=\"80\" y=\"94\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" fill=\"#e8590c\" font-weight=\"700\">6</text><text x=\"196\" y=\"48\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" fill=\"#e8590c\" font-weight=\"700\">?</text></svg>",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 260 200\" width=\"260\" height=\"200\"><polygon points=\"130,10 240,100 130,190 20,100\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"130\" y1=\"10\" x2=\"130\" y2=\"190\" stroke=\"#1c7ed6\"/><line x1=\"20\" y1=\"100\" x2=\"240\" y2=\"100\" stroke=\"#1c7ed6\"/><text x=\"118\" y=\"60\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" fill=\"#e8590c\" font-weight=\"700\">6</text><text x=\"80\" y=\"94\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" fill=\"#e8590c\" font-weight=\"700\">8</text><text x=\"196\" y=\"48\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" fill=\"#e8590c\" font-weight=\"700\">?</text></svg>",
       "board": [
        "8 व 6"
       ]

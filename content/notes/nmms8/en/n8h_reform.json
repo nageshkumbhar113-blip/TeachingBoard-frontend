@@ -1,0 +1,992 @@
+{
+ "id": "n8h_reform",
+ "lesson": "सामाजिक व धार्मिक प्रबोधन",
+ "full": 1,
+ "title": "Social and Religious Reforms",
+ "sub": "Brahmo, Prarthana, Satyashodhak and Arya Samaj, Ramkrishna Mission, reforms for women, movements among Muslims, Sikhs and Hindus",
+ "read_min": 45,
+ "paper_q": "About 1.2 questions",
+ "src": "Balbharati Std 7-8 (own words); past NMMS papers 2020-2026",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 2,
+     "topic": "Organisation → Founder (year)",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_h_reform_what",
+      "n8f_h_reform_who",
+      "n8f_h_reform_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Person → Work",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_h_reform_what",
+      "n8f_h_reform_who",
+      "n8f_h_reform_match"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Book / newspaper → Writer / editor",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_h_reform_what",
+      "n8f_h_reform_who",
+      "n8f_h_reform_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Correct / wrong statement",
+     "form": "Statements",
+     "keys": [
+      "n8f_h_reform_ok",
+      "n8f_h_reform_bad",
+      "n8f_h_reform_two",
+      "n8f_h_reform_all"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Correct order",
+     "form": "Put in order",
+     "keys": [
+      "n8f_h_reform_order"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Mixed questions of this topic",
+     "form": "Extra practice",
+     "keys": [
+      "tc_hi_mod_who",
+      "tc_hi_mod_what",
+      "tc_hi_mod_match",
+      "tc_hi_mod_stmt",
+      "tc_hi_mod_order",
+      "tc_hi_mod_ok",
+      "tc_hi_mod_bad",
+      "tc_hi_mod_tf",
+      "tc_hi_mod_two",
+      "tc_hi_mah_who",
+      "tc_hi_mah_what",
+      "tc_hi_mah_match",
+      "tc_hi_mah_stmt",
+      "tc_hi_mah_order",
+      "tc_hi_mah_ok",
+      "tc_hi_mah_bad",
+      "tc_hi_mah_tf",
+      "tc_hi_mah_two"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "How the paper asks it",
+   "goal": "7 past questions, 2020-21, 2021-22, 2023-24, 2025-26",
+   "min": 2,
+   "blocks": [],
+   "say": [
+    "Past NMMS papers have asked 7 questions on this lesson. All of them are given at the end with solutions."
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Social and Religious Reforms",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "What is the Indian Renaissance"
+      },
+      {
+       "h": "Brahmo Samaj and Prarthana Samaj"
+      },
+      {
+       "h": "Satyashodhak Samaj and Arya Samaj"
+      },
+      {
+       "h": "Ramkrishna Mission and reforms among the Sikhs"
+      },
+      {
+       "h": "Emancipation of women"
+      },
+      {
+       "h": "Movements in Muslim and Hindu society"
+      },
+      {
+       "h": "Literature, art and science"
+      }
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Definitions",
+     "items": [
+      "**Indian Renaissance:** the intellectual awakening brought by educated thinkers in the 19th century.",
+      "**Monotheism:** the belief that there is only one God.",
+      "**Rituals:** religious acts done without understanding their meaning.",
+      "**Advaita:** the thought that God and the soul are not separate but one.",
+      "**Sati:** the cruel practice of a wife being burnt alive on the pyre of her husband.",
+      "**Keshavapan:** the unjust custom of shaving the head of a widow.",
+      "**Jarath-kumari marriage:** the marriage of a young girl to an old man.",
+      "**Deserted woman:** a woman who has been left by her husband.",
+      "**Common dining (Sahabhojan):** people of all castes sitting together for a meal."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Indian Renaissance",
+   "goal": "Beginning of the change",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 274\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><text x=\"215\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">How did the Indian Renaissance happen?</text><rect x=\"60\" y=\"32\" width=\"310\" height=\"30\" rx=\"7\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"51\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">New ideas from English education</text><line x1=\"215\" y1=\"63\" x2=\"215.0\" y2=\"75.0\" stroke=\"#444\" stroke-width=\"2.5\"/><polygon points=\"215,82 211.1,73.9 218.9,73.9\" fill=\"#444\"/><rect x=\"60\" y=\"83\" width=\"310\" height=\"30\" rx=\"7\" fill=\"#fdebd0\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"102\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Flaws in society were noticed</text><line x1=\"215\" y1=\"114\" x2=\"215.0\" y2=\"126.0\" stroke=\"#444\" stroke-width=\"2.5\"/><polygon points=\"215,133 211.1,124.9 218.9,124.9\" fill=\"#444\"/><rect x=\"60\" y=\"134\" width=\"310\" height=\"30\" rx=\"7\" fill=\"#d5f5e3\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"153\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Writings, newspapers, organisations</text><line x1=\"215\" y1=\"165\" x2=\"215.0\" y2=\"177.0\" stroke=\"#444\" stroke-width=\"2.5\"/><polygon points=\"215,184 211.1,175.9 218.9,175.9\" fill=\"#444\"/><rect x=\"60\" y=\"185\" width=\"310\" height=\"30\" rx=\"7\" fill=\"#f4ecf7\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"204\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Old customs opposed, education spread</text><line x1=\"215\" y1=\"216\" x2=\"215.0\" y2=\"228.0\" stroke=\"#444\" stroke-width=\"2.5\"/><polygon points=\"215,235 211.1,226.9 218.9,226.9\" fill=\"#444\"/><rect x=\"60\" y=\"236\" width=\"310\" height=\"30\" rx=\"7\" fill=\"#fadbd8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"255\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">New society: humanity, equality, fraternity</text></svg>",
+       "say": "New ideas came through English education. The flaws in society were noticed. Then reforms began through writings and organisations."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Indian Renaissance",
+     "items": [
+      "English education brought new ideas, new philosophy and an introduction to western culture.",
+      "Causes of backwardness: **superstitions, old customs, casteism, ideas of high and low, and lack of a critical outlook**.",
+      "The thinkers wanted to remove these flaws. They wanted a new society based on **Humanity, Equality and Fraternity**."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Brahmo Samaj, 1828",
+   "goal": "Raja Rammohan Roy",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Brahmo Samaj, 1828",
+     "items": [
+      "Founded in the province of **Bengal**. Roy had studied many languages and religions.",
+      "**Four principles:** monotheism, no difference of high and low, opposition to rituals, the way of prayer.",
+      "**He opposed:** sati, child marriage, the purdah system.",
+      "**He supported:** widow remarriage, education of women.",
+      "He founded the **Hindu College** in Kolkata. He awakened people through the newspaper **\"Samvad Kaumudi\"**."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Paramhansa Sabha to Prarthana Samaj",
+   "goal": "The movement in Mumbai",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Paramhansa Sabha to Prarthana Samaj",
+     "items": [
+      "**1848:** Dadoba Pandurang Tarkhadkar established the Paramhansa Sabha in Mumbai.",
+      "It was later dissolved. Some of its members founded the **Prarthana Samaj**.",
+      "First President: **Dr. Atmaram Pandurang**, brother of Dadoba.",
+      "Later leaders: Justice **Mahadev Govind Ranade** and Dr. **R. G. Bhandarkar**.",
+      "**Principles:** opposition to idol worship, monotheism, opposition to rituals. Stress: devotion and prayer.",
+      "**Work:** orphanages, institutes for women's education, night schools for workers, and institutions for Dalits.",
+      "A member, **Maharshi Vitthal Ramji Shinde**, founded the **Depressed Classes Mission**."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Satyashodhak Samaj, 1873",
+   "goal": "Mahatma Jyotirao Phule",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Satyashodhak Samaj, 1873",
+     "items": [
+      "Base: **equality**. It protested against untouchability.",
+      "It advocated education for the masses and for women.",
+      "**Books:** Brahmananche Kasab, Gulamgiri, Shetkaryacha Asud, Sarvajanik Satya Dharma.",
+      "He strongly criticised customs that made differences between human beings."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Arya Samaj, 1875",
+   "goal": "Swami Dayanand Saraswati",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Arya Samaj, 1875",
+     "items": [
+      "Book: **\"Satyarth Prakash\"**. It is a commentary on the Vedas.",
+      "Slogan: **\"Go back to the Vedas\"**.",
+      "His view: the ancient Vedic religion had no caste differences. Men and women were equal.",
+      "Branches and educational institutions were opened all over India."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Ramkrishna Mission, 1897",
+   "goal": "Swami Vivekananda",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Ramkrishna Mission, 1897",
+     "items": [
+      "Vivekananda was a disciple of **Ramkrishna Paramhansa**.",
+      "**1893:** he represented Hinduism at the Parliament of Religions at **Chicago** in America.",
+      "Work of the Mission: help in famines, care of patients, education of women, spiritual growth.",
+      "Message to the youth: **\"Arise, awake and stop not till the goal is achieved.\"**"
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Order of the reforms",
+   "goal": "For order questions",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 358\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><text x=\"215\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Reforms: line of years</text><line x1=\"102\" y1=\"46\" x2=\"102\" y2=\"334\" stroke=\"#999\" stroke-width=\"3\"/><circle cx=\"102\" cy=\"46\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"102\" cy=\"78\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"102\" cy=\"110\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"102\" cy=\"142\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"102\" cy=\"174\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"102\" cy=\"206\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"102\" cy=\"238\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"102\" cy=\"270\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"102\" cy=\"302\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"102\" cy=\"334\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><rect x=\"8\" y=\"34\" width=\"74\" height=\"24\" rx=\"7\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"45\" y=\"50\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1828</text><text x=\"120\" y=\"50\" fill=\"#222\" font-size=\"13\">Brahmo Samaj</text><rect x=\"8\" y=\"66\" width=\"74\" height=\"24\" rx=\"7\" fill=\"#fdebd0\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"45\" y=\"82\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1829</text><text x=\"120\" y=\"82\" fill=\"#222\" font-size=\"13\">Sati Prohibition Act</text><rect x=\"8\" y=\"98\" width=\"74\" height=\"24\" rx=\"7\" fill=\"#d5f5e3\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"45\" y=\"114\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1848</text><text x=\"120\" y=\"114\" fill=\"#222\" font-size=\"13\">Paramhansa Sabha; first girls' school</text><rect x=\"8\" y=\"130\" width=\"74\" height=\"24\" rx=\"7\" fill=\"#f4ecf7\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"45\" y=\"146\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1873</text><text x=\"120\" y=\"146\" fill=\"#222\" font-size=\"13\">Satyashodhak Samaj</text><rect x=\"8\" y=\"162\" width=\"74\" height=\"24\" rx=\"7\" fill=\"#fadbd8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"45\" y=\"178\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1875</text><text x=\"120\" y=\"178\" fill=\"#222\" font-size=\"13\">Arya Samaj</text><rect x=\"8\" y=\"194\" width=\"74\" height=\"24\" rx=\"7\" fill=\"#fcf3cf\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"45\" y=\"210\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1893</text><text x=\"120\" y=\"210\" fill=\"#222\" font-size=\"13\">Chicago Parliament of Religions</text><rect x=\"8\" y=\"226\" width=\"74\" height=\"24\" rx=\"7\" fill=\"#d1f2eb\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"45\" y=\"242\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1897</text><text x=\"120\" y=\"242\" fill=\"#222\" font-size=\"13\">Ramkrishna Mission</text><rect x=\"8\" y=\"258\" width=\"74\" height=\"24\" rx=\"7\" fill=\"#eaecee\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"45\" y=\"274\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1905</text><text x=\"120\" y=\"274\" fill=\"#222\" font-size=\"13\">Servants of India Society</text><rect x=\"8\" y=\"290\" width=\"74\" height=\"24\" rx=\"7\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"45\" y=\"306\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1915</text><text x=\"120\" y=\"306\" fill=\"#222\" font-size=\"13\">Hindu Mahasabha</text><rect x=\"8\" y=\"322\" width=\"74\" height=\"24\" rx=\"7\" fill=\"#fdebd0\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"45\" y=\"338\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1925</text><text x=\"120\" y=\"338\" fill=\"#222\" font-size=\"13\">Rashtriya Swayamsevak Sangh</text></svg>",
+       "say": "Look at the organisations and their years from top to bottom. Learn this order well. Brahmo, Paramhansa, Satyashodhak, Arya, Ramkrishna."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Order of the reforms",
+     "items": [
+      "See the gaps between the five organisations: 1828, 1848, 1873, 1875, 1897.",
+      "There are only **2 years** between the Satyashodhak and the Arya Samaj."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Condition of women and the laws",
+   "goal": "The fight against unjust customs",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 184\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><text x=\"215\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Unjust customs against women</text><rect x=\"105\" y=\"32\" width=\"220\" height=\"30\" rx=\"7\" fill=\"#f9e79f\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"51\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Reformers opposed them</text><line x1=\"215\" y1=\"62\" x2=\"215\" y2=\"74\" stroke=\"#666\" stroke-width=\"2\"/><rect x=\"6\" y=\"88\" width=\"134\" height=\"30\" rx=\"7\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"73\" y=\"107\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Sati</text><line x1=\"215\" y1=\"74\" x2=\"73\" y2=\"74\" stroke=\"#666\" stroke-width=\"2\"/><line x1=\"73\" y1=\"74\" x2=\"73.0\" y2=\"80.0\" stroke=\"#666\" stroke-width=\"2\"/><polygon points=\"73,87 69.1,78.9 76.9,78.9\" fill=\"#666\"/><rect x=\"148\" y=\"88\" width=\"134\" height=\"30\" rx=\"7\" fill=\"#fdebd0\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"107\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Child marriage</text><line x1=\"215\" y1=\"74\" x2=\"215\" y2=\"74\" stroke=\"#666\" stroke-width=\"2\"/><line x1=\"215\" y1=\"74\" x2=\"215.0\" y2=\"80.0\" stroke=\"#666\" stroke-width=\"2\"/><polygon points=\"215,87 211.1,78.9 218.9,78.9\" fill=\"#666\"/><rect x=\"290\" y=\"88\" width=\"134\" height=\"30\" rx=\"7\" fill=\"#d5f5e3\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"357\" y=\"107\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Shaving heads</text><line x1=\"215\" y1=\"74\" x2=\"357\" y2=\"74\" stroke=\"#666\" stroke-width=\"2\"/><line x1=\"357\" y1=\"74\" x2=\"357.0\" y2=\"80.0\" stroke=\"#666\" stroke-width=\"2\"/><polygon points=\"357,87 353.1,78.9 360.9,78.9\" fill=\"#666\"/><rect x=\"6\" y=\"127\" width=\"134\" height=\"46\" rx=\"7\" fill=\"#f4ecf7\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"73\" y=\"146\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Old man with</text><text x=\"73\" y=\"162\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">a young girl</text><rect x=\"148\" y=\"127\" width=\"134\" height=\"46\" rx=\"7\" fill=\"#fadbd8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"154\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Dowry</text><rect x=\"290\" y=\"127\" width=\"134\" height=\"46\" rx=\"7\" fill=\"#fcf3cf\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"357\" y=\"146\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">No widow</text><text x=\"357\" y=\"162\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">remarriage</text></svg>",
+       "say": "Sati, child marriage, shaving the heads of widows and dowry were some of the customs. The reformers opposed them."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Condition of women and the laws",
+     "items": [
+      "Women had no right to education. They were not treated equally.",
+      "**Sati prohibition:** Lord Bentinck passed the law. Rammohan Roy helped him.",
+      "**Shatapatre:** Lokahitawadi put forth the equality of women and men.",
+      "**Widow remarriage:** Pandit Ishwarchandra Vidyasagar, Vishnushastri Pandit and Vireshalingam Pantulu made efforts.",
+      "**Child marriage and age of consent:** Agarkar gave his staunch opinions in \"Sudharak\"."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Work of the Phule couple",
+   "goal": "The first step of education",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Work of the Phule couple",
+     "items": [
+      "**1848:** the first school for girls at **Bhide Wada** in Pune.",
+      "**Savitribai Phule** went on teaching in spite of great criticism.",
+      "Phule established the **Bal Hatya Pratibandhak Gruha** in his own house. It was a home to prevent the killing of infants.",
+      "He conducted a **strike of barbers** to stop keshavapan. If the barbers themselves refused, the custom would stop."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Institutions for women",
+   "goal": "Whose institution is it?",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 122\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><text x=\"215\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Do not mix up these four</text><rect x=\"6\" y=\"32\" width=\"98.5\" height=\"28\" rx=\"7\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"55.25\" y=\"50\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Bal Hatya</text><rect x=\"6\" y=\"62\" width=\"98.5\" height=\"52\" rx=\"7\" fill=\"#fff\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"55.25\" y=\"80\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Prat. Gruha</text><text x=\"55.25\" y=\"98\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Phule</text><rect x=\"112.5\" y=\"32\" width=\"98.5\" height=\"28\" rx=\"7\" fill=\"#fdebd0\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"161.75\" y=\"50\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Sharada Sadan</text><rect x=\"112.5\" y=\"62\" width=\"98.5\" height=\"52\" rx=\"7\" fill=\"#fff\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"161.75\" y=\"80\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Pandita</text><text x=\"161.75\" y=\"98\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Ramabai</text><rect x=\"219\" y=\"32\" width=\"98.5\" height=\"28\" rx=\"7\" fill=\"#d5f5e3\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"268.25\" y=\"50\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Seva Sadan</text><rect x=\"219\" y=\"62\" width=\"98.5\" height=\"52\" rx=\"7\" fill=\"#fff\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"268.25\" y=\"80\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Ramabai</text><text x=\"268.25\" y=\"98\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Ranade</text><rect x=\"325.5\" y=\"32\" width=\"98.5\" height=\"28\" rx=\"7\" fill=\"#f4ecf7\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"374.75\" y=\"50\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Balikashram</text><rect x=\"325.5\" y=\"62\" width=\"98.5\" height=\"52\" rx=\"7\" fill=\"#fff\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"374.75\" y=\"80\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Maharshi</text><text x=\"374.75\" y=\"98\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Karve</text></svg>",
+       "say": "The Bal Hatya Pratibandhak Gruha is of Phule. Sharada Sadan is of Pandita Ramabai. Seva Sadan is of Ramabai Ranade. The Balikashram is of Karve."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Institutions for women",
+     "items": [
+      "**Maharshi Dhondo Keshav Karve:** Anath Balikashram in Pune. His aim was to make widows and deserted women independent. The **first women's university** in India grew from it.",
+      "**Pandita Ramabai:** Sharada Sadan. It took care of disabled children, girls and women.",
+      "**Ramabai Ranade:** Seva Sadan. It had a nursing course. She demanded the **right to vote** for women.",
+      "**Maharshi Shinde:** a conference in Mumbai against the Devdasi practice.",
+      "**Tarabai Shinde:** put forth the rights of women in fierce words in the book \"Stri Purush Tulana\".",
+      "**Dr. Ambedkar** wrote about the injustice to women. **Mahatma Gandhi** advocated education of women.",
+      "Result: unjust customs became less. Women began to write their own thoughts."
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Reforms among Muslims and Sikhs",
+   "goal": "Stress on education",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Reforms among Muslims and Sikhs",
+     "items": [
+      "**Abdul Latif:** founded \"The Mohammedan Literary Society\" in Bengal.",
+      "**Sir Sayyad Ahmad Khan:** Mohammedan Anglo Oriental College. It later became the **Aligarh Muslim University**.",
+      "His view: there can be no progress without western education and science.",
+      "**Sikhs:** the **Singh Sabha** at Amritsar. It brought education and modernisation. Later the **Akali movement** continued this tradition."
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Movements in Hindu society",
+   "goal": "Organisation and equality",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Movements in Hindu society",
+     "items": [
+      "**1915:** Hindu Mahasabha.",
+      "**Pandit Madan Mohan Malviya:** laid the foundation of the Banaras Hindu University.",
+      "**Dr. Keshav Baliram Hedgewar:** Rashtriya Swayamsevak Sangh at Nagpur in 1925.",
+      "**V. D. Savarkar:** built the **Patit Pawan Temple** at Ratnagiri, open to all castes. He arranged common dining programmes."
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Literature, art and science",
+   "goal": "Other colours of the Renaissance",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Literature, art and science",
+     "items": [
+      "**Rabindranath Tagore** received the Nobel Prize for literature.",
+      "**C. V. Raman** received the Nobel Prize for science.",
+      "Stories and novels gave inspiration for independence. Women began to write.",
+      "Music reached the common people. Indian style and western technique came together in a new school of painting.",
+      "People realised the importance of experiments and a scientific attitude."
+     ]
+    }
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "One more organisation for the paper",
+   "goal": "Servants of India Society",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "One more organisation for the paper",
+     "items": [
+      "**1905:** **Gopal Krishna Gokhale** founded it.",
+      "Aims: love for the country, **giving up selfish interests**, social harmony and spread of education."
+     ]
+    }
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Organisation → Founder (year)",
+   "goal": "10 rows, from the book",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Organisation → Founder (year)",
+     "head": [
+      "Organisation",
+      "Founder (year)",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Brahmo Samaj",
+       "Raja Rammohan Roy (1828)",
+       "Monotheism; against rituals and discrimination"
+      ],
+      [
+       "Paramhansa Sabha",
+       "Dadoba Pandurang Tarkhadkar (1848)",
+       "Mumbai; the Prarthana Samaj later came out of it"
+      ],
+      [
+       "Satyashodhak Samaj",
+       "Mahatma Jyotirao Phule (1873)",
+       "A society based on equality"
+      ],
+      [
+       "Arya Samaj",
+       "Swami Dayanand Saraswati (1875)",
+       "\"Go back to the Vedas\""
+      ],
+      [
+       "Ramkrishna Mission",
+       "Swami Vivekananda (1897)",
+       "Famine-stricken people, patients, female education: service to the people"
+      ],
+      [
+       "Depressed Classes Mission",
+       "Maharshi Vitthal Ramji Shinde",
+       "A member of the Prarthana Samaj"
+      ],
+      [
+       "Mohammedan Anglo Oriental College",
+       "Sir Sayyad Ahmad Khan",
+       "It later became the Aligarh Muslim University"
+      ],
+      [
+       "Mohammedan Literary Society",
+       "Abdul Latif",
+       "Reform among the Muslims in Bengal"
+      ],
+      [
+       "Rashtriya Swayamsevak Sangh",
+       "Dr. Keshav Baliram Hedgewar (1925)",
+       "Nagpur"
+      ],
+      [
+       "Banaras Hindu University",
+       "Pandit Madan Mohan Malviya",
+       "He laid the foundation"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "Know the organisation from its principle. \"Go back to the Vedas\" = Arya Samaj. Monotheism and opposition to rituals = Brahmo and Prarthana. Equality and education of the masses = Satyashodhak. Service to the people = Ramkrishna Mission."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Know the organisation from its principle. \"Go back to the Vedas\" = Arya Samaj. Monotheism and"
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "Person → Work",
+   "goal": "10 rows, from the book",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Person → Work",
+     "head": [
+      "Person",
+      "Work",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Savitribai Phule",
+       "Taught in the school for girls in spite of great criticism",
+       "1848, Bhide Wada, Pune"
+      ],
+      [
+       "Maharshi Dhondo Keshav Karve",
+       "Anath Balikashram in Pune; the first women's university in India",
+       "To make widows and deserted women stand on their own feet"
+      ],
+      [
+       "Pandita Ramabai",
+       "'Sharada Sadan' institution",
+       "Care of disabled children, girls and women"
+      ],
+      [
+       "Ramabai Ranade",
+       "Nursing course through 'Seva Sadan'; demand for the right to vote for women",
+       "Pune"
+      ],
+      [
+       "Tarabai Shinde",
+       "The book 'Stri Purush Tulana'",
+       "Rights of women in fierce words"
+      ],
+      [
+       "Gopal Ganesh Agarkar",
+       "Staunch opinions on child marriage and the age of consent in 'Sudharak'",
+       "Newspaper"
+      ],
+      [
+       "Pandit Ishwarchandra Vidyasagar",
+       "Efforts to get permission for widow remarriage",
+       "Bengal"
+      ],
+      [
+       "Vireshalingam Pantulu",
+       "Efforts for widow remarriage",
+       "South India"
+      ],
+      [
+       "Swatantryaveer Savarkar",
+       "Patit Pawan Temple at Ratnagiri, open to all castes; common dining",
+       "Removal of untouchability"
+      ],
+      [
+       "Maharshi Vitthal Ramji Shinde",
+       "A conference in Mumbai against the Devdasi practice",
+       "Also the Depressed Classes Mission"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "Reforms for women, person and work. The Phule couple (1848, first school for girls, Bhide Wada), Karve (Anath Balikashram, women's university). Pandita Ramabai (Sharada Sadan), Ramabai Ranade (Seva Sadan, nursing), Tarabai Shinde (Stri Purush Tulana)."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Reforms for women, person and work. The Phule couple (1848, first school for girls, Bhide Wada),"
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "Book / newspaper → Writer / editor",
+   "goal": "5 rows, from the book",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Book / newspaper → Writer / editor",
+     "head": [
+      "Book / newspaper",
+      "Writer / editor",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Samvad Kaumudi",
+       "Raja Rammohan Roy",
+       "Awakening the people through a newspaper"
+      ],
+      [
+       "Gulamgiri",
+       "Mahatma Jyotirao Phule",
+       "Also Shetkaryacha Asud, Brahmananche Kasab, Sarvajanik Satya Dharma"
+      ],
+      [
+       "Satyarth Prakash",
+       "Swami Dayanand Saraswati",
+       "A commentary on the Vedas"
+      ],
+      [
+       "Sudharak",
+       "Gopal Ganesh Agarkar",
+       "Newspaper"
+      ],
+      [
+       "Stri Purush Tulana",
+       "Tarabai Shinde",
+       "Book"
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Samvad Kaumudi: Raja Rammohan Roy."
+   ],
+   "n": 20
+  },
+  {
+   "t": "step",
+   "title": "Correct and wrong statements",
+   "goal": "One changed word makes a statement wrong",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Statements",
+     "head": [
+      "Correct ✓",
+      "Wrong ✗ (the trap)"
+     ],
+     "rows": [
+      [
+       "Lord Bentinck passed the Sati Prohibition Act, and Rammohan Roy helped him.",
+       "Lord Dalhousie passed the Sati Prohibition Act."
+      ],
+      [
+       "Swami Vivekananda represented Hinduism at the Parliament of Religions at Chicago in 1893.",
+       "Swami Vivekananda took part in a conference in London in 1893."
+      ],
+      [
+       "Mahatma Phule conducted a strike of barbers to stop the shaving of the heads of widows.",
+       "Mahatma Phule supported the shaving of the heads of widows."
+      ],
+      [
+       "Mahatma Phule established the Bal Hatya Pratibandhak Gruha in his own house.",
+       "Karve established the Bal Hatya Pratibandhak Gruha."
+      ],
+      [
+       "The Singh Sabha was established at Amritsar for reforms among the Sikhs.",
+       "The Arya Samaj was established at Lahore for reforms among the Sikhs."
+      ],
+      [
+       "Rammohan Roy founded the Hindu College in Kolkata.",
+       "Rammohan Roy founded the University of Mumbai."
+      ],
+      [
+       "The Hindu Mahasabha was established in 1915.",
+       "The Arya Samaj was established in 1915."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "In every statement look closely at who, what and when."
+   ],
+   "n": 21
+  },
+  {
+   "t": "step",
+   "title": "Correct order",
+   "goal": "What comes first, what comes next",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Order",
+     "items": [
+      "**Reform organisations in order of time:** Brahmo Samaj → Paramhansa Sabha → Satyashodhak Samaj → Arya Samaj → Ramkrishna Mission"
+     ]
+    }
+   ],
+   "say": [
+    "Reform organisations in order of time: Brahmo Samaj, Paramhansa Sabha, Satyashodhak Samaj, Arya Samaj, Ramkrishna Mission."
+   ],
+   "n": 22
+  },
+  {
+   "t": "step",
+   "title": "Assertion and reason",
+   "goal": "Is the reason right, and is it the real reason?",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Examples",
+     "head": [
+      "Assertion (A)",
+      "Reason (R)",
+      "Verdict"
+     ],
+     "rows": [
+      [
+       "The Satyashodhak Samaj protested against untouchability.",
+       "It was founded to form a society based on equality.",
+       "Both correct, R explains A. It advocated education for the masses and for women"
+      ],
+      [
+       "Sir Sayyad Ahmad Khan advocated western education.",
+       "He believed that the Muslim community could not make progress without it.",
+       "Both correct, R explains A. Aligarh"
+      ],
+      [
+       "The prestige of the Prarthana Samaj increased.",
+       "Young graduates of Mumbai University joined it.",
+       "Both correct, R explains A. Ranade and Bhandarkar carried its work forward"
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "First see whether the assertion is right, then the reason, and last whether that reason explains it."
+   ],
+   "n": 23
+  },
+  {
+   "t": "step",
+   "title": "Types of questions and how to solve them",
+   "goal": "Know the type, then use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Type",
+      "How to know it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Organisation and founder",
+       "Samaj, Sabha, Mission",
+       "Learn the name and the year together"
+      ],
+      [
+       "Match the pairs",
+       "Sadan, Ashram, Gruha",
+       "Remember the figure of the four institutions"
+      ],
+      [
+       "Order in time",
+       "Four events",
+       "Write the years: 1848, 1875, 1893, 1915"
+      ],
+      [
+       "Whose words?",
+       "Arise, awake; Go back to the Vedas",
+       "Vivekananda; Arya Samaj"
+      ],
+      [
+       "Book and writer",
+       "Gulamgiri, Satyarth Prakash",
+       "Phule; Dayanand Saraswati"
+      ]
+     ]
+    }
+   ],
+   "n": 24
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "Follow every step",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "Put in order: Chicago Parliament, first school for girls, Arya Samaj, Hindu Mahasabha.",
+       "1893, 1848, 1875, 1915 → **girls' school, Arya Samaj, Chicago, Hindu Mahasabha**."
+      ],
+      [
+       "Of which Samaj was Maharshi Vitthal Ramji Shinde a member?",
+       "He founded a mission, but he was a member of → **Prarthana Samaj**."
+      ],
+      [
+       "Which organisation taught people to give up selfish interests?",
+       "Gokhale, 1905 → **Servants of India Society**."
+      ],
+      [
+       "What did the Mohammedan Anglo Oriental College become later?",
+       "The college of Sir Sayyad Ahmad Khan → **Aligarh Muslim University**."
+      ],
+      [
+       "Whom do we remember when we see the Anath Balikashram in Pune?",
+       "Balikashram, women's university → **Maharshi Dhondo Keshav Karve**."
+      ],
+      [
+       "Match: Seva Sadan, Sharada Sadan with Pandita Ramabai, Ramabai Ranade.",
+       "Seva Sadan = **Ramabai Ranade**. Sharada Sadan = **Pandita Ramabai**."
+      ],
+      [
+       "Why did Phule conduct a strike of barbers?",
+       "Barbers shaved the heads of widows. If they themselves refused → **the custom of keshavapan would stop**."
+      ],
+      [
+       "How many years are there between the Brahmo Samaj and the Ramkrishna Mission?",
+       "1897 − 1828 → **69 years**."
+      ],
+      [
+       "Which principle is common to the Brahmo and the Prarthana Samaj?",
+       "Both opposed rituals and believed in one God → **monotheism**."
+      ],
+      [
+       "Who gave the message \"Arise, awake\"?",
+       "It was for the youth → **Swami Vivekananda**."
+      ]
+     ]
+    }
+   ],
+   "n": 25
+  },
+  {
+   "t": "step",
+   "title": "Try it yourself",
+   "goal": "Cover the answer and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "14 questions, answer in brackets",
+     "items": [
+      "Who founded the Brahmo Samaj? [Raja Rammohan Roy]",
+      "What was Samvad Kaumudi? [A newspaper]",
+      "Who was the first President of the Prarthana Samaj? [Dr. Atmaram Pandurang]",
+      "When was the Satyashodhak Samaj founded? [1873]",
+      "Whose slogan was \"Go back to the Vedas\"? [Arya Samaj]",
+      "Who was the guru of Vivekananda? [Ramkrishna Paramhansa]",
+      "Where was the first school for girls? [Bhide Wada, Pune]",
+      "Who wrote \"Stri Purush Tulana\"? [Tarabai Shinde]",
+      "Who started the nursing course? [Ramabai Ranade]",
+      "Where was the Singh Sabha established? [Amritsar]",
+      "Where is the Patit Pawan Temple? [Ratnagiri]",
+      "Which Indian received the Nobel Prize for science? [C. V. Raman]",
+      "Where was the Rashtriya Swayamsevak Sangh established? [Nagpur]",
+      "Whose newspaper was \"Sudharak\"? [Gopal Ganesh Agarkar]"
+     ]
+    }
+   ],
+   "n": 26
+  },
+  {
+   "t": "step",
+   "title": "Revision: the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is ready",
+     "items": [
+      "1828 Brahmo, 1848 Paramhansa, 1873 Satyashodhak, 1875 Arya, 1897 Ramkrishna.",
+      "Brahmo: Roy, Samvad Kaumudi, Hindu College.",
+      "Prarthana: Atmaram Pandurang, Ranade, Bhandarkar, V. R. Shinde.",
+      "Phule: 1848 school, Gulamgiri, strike of barbers, Bal Hatya Pratibandhak Gruha.",
+      "Karve Balikashram, Pandita Ramabai Sharada Sadan, Ramabai Ranade Seva Sadan.",
+      "Sir Sayyad = Aligarh. Singh Sabha = Amritsar.",
+      "1915 Hindu Mahasabha, 1925 the Sangh, Patit Pawan Temple at Ratnagiri."
+     ]
+    }
+   ],
+   "n": 27
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Order of organisations",
+       "B-P-S-A-R: Brahmo, Paramhansa, Satyashodhak, Arya, Ramkrishna."
+      ],
+      [
+       "Two Ramabais",
+       "Pandita = Sharada (goddess of learning). Ranade = Seva, that is service (nursing)."
+      ],
+      [
+       "73 and 75",
+       "Satyashodhak 73, Arya 75. Remember the two odd numbers."
+      ],
+      [
+       "1848",
+       "Two things in one year: Paramhansa Sabha and the school for girls."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 28
+  },
+  {
+   "t": "trap",
+   "title": "Common mistakes",
+   "items": [
+    "The Depressed Classes Mission is of V. R. Shinde. The Ramkrishna Mission is of Vivekananda.",
+    "Vishnushastri Pandit (widow remarriage) and Vishnushastri Chiplunkar (Nibandhmala) are two different persons.",
+    "Tarabai Shinde is the writer. Vitthal Ramji Shinde is the social reformer.",
+    "The Chicago Parliament was in 1893. The Mission was founded in 1897.",
+    "Atmaram Pandurang was the first President of the Prarthana Samaj. The Paramhansa Sabha was of Dadoba.",
+    "Seva Sadan is of Ramabai Ranade and Sharada Sadan is of Pandita Ramabai. They are two different persons.",
+    "The Ramkrishna Mission was not founded by Ramkrishna Paramhansa but by his disciple Vivekananda."
+   ]
+  }
+ ]
+}

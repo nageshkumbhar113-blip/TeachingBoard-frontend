@@ -1,0 +1,909 @@
+{
+ "id": "n8m_disc",
+ "lesson": "सूट व कमिशन",
+ "full": 1,
+ "title": "Discount and Commission",
+ "sub": "Marked price, discount, selling price, raising the price before a discount, commission, brokerage and rebate",
+ "read_min": 40,
+ "paper_q": "About 1.2 questions",
+ "src": "Balbharati Std 7-8 (own words); past NMMS papers 2020-2026",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Discount (marked price)",
+     "form": "Solve the example",
+     "keys": [
+      "m7disc"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Brokerage (commission)",
+     "form": "Solve the example",
+     "keys": [
+      "m7comm"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Selling price after discount",
+     "form": "Solve the example",
+     "keys": [
+      "g2_disc"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Code from common letters (538 = abc, CAN = ○△□)",
+     "form": "Solve the example",
+     "keys": [
+      "g2_chainSale"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Price rise / fall and sales",
+     "form": "Solve the example",
+     "keys": [
+      "m7priceSale"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Discount: marked price, selling price, discount %",
+     "form": "Solve the example",
+     "keys": [
+      "n8m_disc"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Commission and rebate",
+     "form": "Solve the example",
+     "keys": [
+      "n8m_comm"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "How the paper asks it",
+   "goal": "6 past questions, 2020-21, 2021-22, 2022-23, 2023-24, 2024-25, 2025-26",
+   "min": 2,
+   "blocks": [],
+   "say": [
+    "Past NMMS papers have asked 6 questions on this lesson. All of them are given at the end with solutions."
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Discount and Commission",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Percentage again"
+      },
+      {
+       "h": "Marked price, discount and selling price"
+      },
+      {
+       "h": "Three basic questions"
+      },
+      {
+       "h": "Raise the price, then give a discount; profit even after a discount"
+      },
+      {
+       "h": "One discount after another"
+      },
+      {
+       "h": "Commission and brokerage"
+      },
+      {
+       "h": "Rebate"
+      }
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Definitions",
+     "items": [
+      "**Marked price:** the price printed on the tag of an article.",
+      "**Discount:** the amount by which the price taken is less than the marked price.",
+      "**Selling price:** the price left after the discount, which the customer really pays.",
+      "**Commission:** the payment, given as a per cent, for selling goods for an owner or a company.",
+      "**Broker (mediator, agent):** a person who brings the seller and the buyer together. The payment is called **brokerage**.",
+      "**Commission on farm produce:** the agent in the market yard gets it when the farmer's goods are sold.",
+      "**Rebate:** a discount given by an approved organisation or the Government under certain conditions."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Percentage again",
+   "goal": "Per cent means out of 100",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Percentage again",
+     "items": [
+      "12/100 = 12 per cent = 12%.",
+      "4% of 300 = 300 × 4/100 = 12. 15% of 1700 = 255.",
+      "Get 10% fast: drop the last zero, or move the decimal point one place to the left.",
+      "15% = 10% + 5%. 5% is half of 10%.",
+      "What per cent of y is x? (x ÷ y) × 100."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Learn by heart",
+     "head": [
+      "Per cent",
+      "Fraction",
+      "Per cent",
+      "Fraction"
+     ],
+     "rows": [
+      [
+       "50%",
+       "1/2",
+       "12.5%",
+       "1/8"
+      ],
+      [
+       "25%",
+       "1/4",
+       "10%",
+       "1/10"
+      ],
+      [
+       "20%",
+       "1/5",
+       "5%",
+       "1/20"
+      ],
+      [
+       "75%",
+       "3/4",
+       "4%",
+       "1/25"
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "What is a discount?",
+   "goal": "Always on the marked price",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"20\" y=\"40\" width=\"390\" height=\"34\" fill=\"#d6eaf8\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"215\" y=\"30\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Marked price 100% = 1200 rupees</text><text x=\"215\" y=\"62\" text-anchor=\"middle\" fill=\"#222\" font-size=\"13\">100 parts</text><rect x=\"20\" y=\"84\" width=\"351\" height=\"34\" fill=\"#d5f5e3\" stroke=\"#1e7d32\" stroke-width=\"2\"/><rect x=\"371\" y=\"84\" width=\"39\" height=\"34\" fill=\"#fadbd8\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"195\" y=\"106\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"14\">Selling price 90% = 1080</text><text x=\"390\" y=\"106\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">10%</text><text x=\"410\" y=\"138\" text-anchor=\"end\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">Discount 120 rupees</text></svg>",
+       "say": "Take the marked price as 100 per cent. When a discount of 10 per cent goes away, the selling price is 90 per cent."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "What is a discount?",
+     "items": [
+      "**Selling price = marked price − discount.**",
+      "\"20% discount\" means 20 rupees less on a marked price of 100 rupees. The customer pays 80 rupees.",
+      "The discount per cent is always found on the **marked price**.",
+      "Why does a shopkeeper give a discount in a sale? The profit on one article falls. But more articles are sold, so the total profit rises.",
+      "Example: in June, 40 sarees at a profit of 50 rupees each = 2000. In July, 100 sarees at a profit of 30 rupees each = 3000.",
+      "In online selling, the cost of setting up and running a shop is less. So there too we get a discount."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Three basic questions",
+   "goal": "What is given, what is asked",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Method",
+     "head": [
+      "Asked",
+      "Formula",
+      "Example"
+     ],
+     "rows": [
+      [
+       "Discount %",
+       "(discount ÷ marked price) × 100",
+       "Marked 360, sold for 306. Discount 54. 54/360 × 100 = 15%"
+      ],
+      [
+       "Selling price",
+       "marked price × (100 − discount %)/100",
+       "10% on 1200. 1200 × 90/100 = 1080"
+      ],
+      [
+       "Marked price",
+       "selling price × 100/(100 − discount %)",
+       "20% discount, sold for 1120. 1120 × 100/80 = 1400"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "If the discount and its rate are given: marked price = discount × 100 ÷ rate.",
+      "**Example:** a 10% discount is 17 rupees. The marked price is 170. The customer pays 153 rupees.",
+      "**Direct way:** discount 10% ↔ selling price 90%. 17 × 9 = 153."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Raise the price, then give a discount",
+   "goal": "Take the fixed price as 100",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 125\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"10\" y=\"40\" width=\"92\" height=\"46\" fill=\"#fdebd0\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"56\" y=\"60\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Fixed</text><text x=\"56\" y=\"79\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"15\">100</text><line x1=\"104\" y1=\"63\" x2=\"157.0\" y2=\"63.0\" stroke=\"#1e7d32\" stroke-width=\"3\"/><polygon points=\"164,63 155.9,66.9 155.9,59.1\" fill=\"#1e7d32\"/><text x=\"133\" y=\"53\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"12\">+30%</text><rect x=\"168\" y=\"40\" width=\"92\" height=\"46\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"214\" y=\"60\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Marked</text><text x=\"214\" y=\"79\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"15\">130</text><line x1=\"262\" y1=\"63\" x2=\"315.0\" y2=\"63.0\" stroke=\"#c0392b\" stroke-width=\"3\"/><polygon points=\"322,63 313.9,66.9 313.9,59.1\" fill=\"#c0392b\"/><text x=\"291\" y=\"53\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">−20%</text><rect x=\"326\" y=\"40\" width=\"92\" height=\"46\" fill=\"#d5f5e3\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"372\" y=\"60\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Selling</text><text x=\"372\" y=\"79\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"15\">104</text><text x=\"215\" y=\"112\" text-anchor=\"middle\" fill=\"#222\" font-size=\"13\">20% of 130 = 26. So 130 − 26 = 104</text></svg>",
+       "say": "Fixed price 100. Raise it by 30 per cent: marked price 130. A discount of 20 per cent on it is 26. Selling price 104, which is 4 per cent more."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Raise the price, then give a discount",
+     "items": [
+      "The increase is found on 100. But the discount is found on the **raised** price.",
+      "**Formula:** net change % = increase − discount − (increase × discount)/100.",
+      "Increase 30%, discount 20%: 30 − 20 − 6 = **4% more**.",
+      "Increase 25%, discount 20%: 25 − 20 − 5 = **0%**. The shopkeeper gets just the fixed price.",
+      "Increase 20%, discount 20%: 0 − 4 = **4% less**. An equal rise and fall always gives a loss."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Profit even after a discount: cost price",
+   "goal": "Two steps",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Profit even after a discount: cost price",
+     "items": [
+      "Step 1: find the selling price from the marked price and the discount.",
+      "Step 2: cost price = selling price × 100 ÷ (100 + profit %).",
+      "**Example:** marked price 1750, discount 8%, profit 15%. Discount 140. Selling price 1610. Cost price = 1610 × 100 ÷ 115 = 1400 rupees.",
+      "If there is a loss, divide by (100 − loss %).",
+      "**To fix the marked price:** cost price × (100 + profit %) ÷ (100 − discount %).",
+      "Example: cost price 800. A profit of 12.5% is wanted after a 10% discount. 800 × 112.5 ÷ 90 = 1000 rupees marked."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Two discounts, one after another",
+   "goal": "Do not just add them",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Two discounts, one after another",
+     "items": [
+      "20% and then 10% is **not** a discount of 30%.",
+      "100 → 80 → 72. The total discount is 28%.",
+      "**Formula:** a + b − ab/100. Here 20 + 10 − 2 = 28.",
+      "Change the order of the discounts and the answer stays the same.",
+      "\"Buy 3, get 1 free\" means 4 articles at the price of 3. Discount = 1/4 = 25%."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Commission and brokerage",
+   "goal": "Who gets how much",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 145\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"10\" y=\"30\" width=\"110\" height=\"48\" fill=\"#fdebd0\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"65\" y=\"50\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Seller</text><text x=\"65\" y=\"69\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">price − comm.</text><rect x=\"160\" y=\"30\" width=\"110\" height=\"48\" fill=\"#f9e79f\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"215\" y=\"50\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Broker</text><text x=\"215\" y=\"69\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">both comm.</text><rect x=\"310\" y=\"30\" width=\"110\" height=\"48\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"365\" y=\"50\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Buyer</text><text x=\"365\" y=\"69\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">price + comm.</text><line x1=\"120\" y1=\"54\" x2=\"151.0\" y2=\"54.0\" stroke=\"#c0392b\" stroke-width=\"3\"/><polygon points=\"158,54 149.9,57.9 149.9,50.1\" fill=\"#c0392b\"/><line x1=\"310\" y1=\"54\" x2=\"279.0\" y2=\"54.0\" stroke=\"#c0392b\" stroke-width=\"3\"/><polygon points=\"272,54 280.1,50.1 280.1,57.9\" fill=\"#c0392b\"/><path d=\"M365 80 C365 125 65 125 65 84\" fill=\"none\" stroke=\"#1e7d32\" stroke-width=\"2.5\"/><line x1=\"65\" y1=\"92\" x2=\"65.0\" y2=\"87.0\" stroke=\"#1e7d32\" stroke-width=\"2.5\"/><polygon points=\"65,80 68.9,88.1 61.1,88.1\" fill=\"#1e7d32\"/><text x=\"215\" y=\"132\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"13\">price of the goods</text><text x=\"140\" y=\"22\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">comm.</text><text x=\"292\" y=\"22\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">comm.</text></svg>",
+       "say": "The seller gets the price minus the brokerage. The buyer pays the price plus the brokerage. The broker may get it from both."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Commission and brokerage",
+     "items": [
+      "**Commission = selling price × rate ÷ 100.**",
+      "The seller, the buyer or both may pay the brokerage. Read the question well.",
+      "Net amount of the seller = price **−** brokerage. Total cost for the buyer = price **+** brokerage.",
+      "**Example:** a plot of 2,50,000 rupees, 2% from each side. Each pays 5000. The broker gets 10,000 rupees in all.",
+      "**Example:** 10 quintals of wheat at 4050 rupees. Sale 40,500. Commission 1% = 405. The farmer gets 40,095 rupees."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "A house of 7,50,000 rupees, 2% brokerage from both",
+     "head": [
+      "Person",
+      "Amount"
+     ],
+     "rows": [
+      [
+       "Brokerage of the buyer",
+       "15,000"
+      ],
+      [
+       "Brokerage of the seller",
+       "15,000"
+      ],
+      [
+       "The broker gets",
+       "30,000"
+      ],
+      [
+       "Total cost for the buyer",
+       "7,65,000"
+      ],
+      [
+       "The seller gets",
+       "7,35,000"
+      ]
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Rebate",
+   "goal": "A discount made good by the Government",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Rebate",
+     "items": [
+      "Khadi Gramodyog stores, handloom shops, handicraft centres and women's savings groups give a rebate on special occasions.",
+      "Example: a discount on Khadi on Gandhi Jayanti. The **Government** makes good this amount to the shopkeeper.",
+      "People with an income up to a certain limit get a concession in income tax. That too is called a rebate.",
+      "Do the sum just like a discount. First find the total price of all the articles.",
+      "**Example:** 2 bedsheets × 375 = 750. 2 floor mats × 525 = 1050. Total 1800. Rebate 15% = 270. Amount to pay: 1530 rupees."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Formulae",
+   "goal": "all formulae in one table",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulae",
+     "head": [
+      "What",
+      "Formula",
+      "Signs / unit"
+     ],
+     "rows": [
+      [
+       "Discount",
+       "marked price − selling price",
+       "rupees"
+      ],
+      [
+       "Discount %",
+       "(discount ÷ marked price) × 100",
+       "%"
+      ],
+      [
+       "Selling price",
+       "marked price × (100 − discount %) ÷ 100",
+       "rupees"
+      ],
+      [
+       "Marked price",
+       "selling price × 100 ÷ (100 − discount %)",
+       "rupees"
+      ],
+      [
+       "Cost price",
+       "selling price × 100 ÷ (100 + profit %)",
+       "rupees"
+      ],
+      [
+       "Increase, then discount",
+       "x − y − xy/100",
+       "x increase, y discount (%)"
+      ],
+      [
+       "Two discounts",
+       "a + b − ab/100",
+       "a, b discounts (%)"
+      ],
+      [
+       "Commission",
+       "sale × rate ÷ 100",
+       "rupees"
+      ],
+      [
+       "Sale",
+       "commission × 100 ÷ rate",
+       "rupees"
+      ]
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Discount (marked price)",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "Discount = 5,00,000 − 4,25,000 = 75,000; on the tag: 75,000 ÷ 5,00,000 × 100 = 15%. Check: 15% of 5,00,000 = 75,000 ✔."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "(100 − discount)% = selling price — write that and one division gives the answer."
+     ]
+    }
+   ],
+   "say": [
+    "The marked price is the tag on the item; the discount is taken off that tag."
+   ],
+   "keys": [
+    "m7disc"
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Brokerage (commission)",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "Commission = 7,50,000 × 2.5/100 = 18,750; Sanjay gets 7,50,000 − 18,750 = 7,31,250."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "\"Bought\" → add, \"sold\" → subtract."
+     ]
+    }
+   ],
+   "say": [
+    "An agent arranges the deal and takes a percent of the price. The buyer pays price"
+   ],
+   "keys": [
+    "m7comm"
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Selling price after discount",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "The rule",
+     "items": [
+      "Price paid = (100 − discount)% of the marked price"
+     ]
+    }
+   ],
+   "say": [
+    "Price paid = (100 − discount)% of the marked price"
+   ],
+   "keys": [
+    "g2_disc"
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Code from common letters (538 = abc, CAN = ○△□)",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "The rule",
+     "items": [
+      "Going back, divide by each multiplier"
+     ]
+    }
+   ],
+   "say": [
+    "Going back, divide by each multiplier"
+   ],
+   "keys": [
+    "g2_chainSale"
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Price rise / fall and sales",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "Price 100, sale 100 → income 10,000. New price 50, new sale 125 → 50 × 125 = 6250 → 37.5% decrease."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "Formula: change = x + y + xy/100 (rise +, fall −)."
+     ]
+    }
+   ],
+   "say": [
+    "Income = price × number sold. Both changes multiply, so the percents do not just subtract:"
+   ],
+   "keys": [
+    "m7priceSale"
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Discount: marked price, selling price, discount %",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "A discount of 7 % means an article marked 100 rupees is sold for 93 rupees. So marked price = selling price ÷ 0.93."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "Check: take the discount away from the marked price. Do you get the given selling price?"
+     ]
+    }
+   ],
+   "say": [
+    "Discount is always on the marked price. Selling price = marked price × (100 − discount"
+   ],
+   "keys": [
+    "n8m_disc"
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "Commission and rebate",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "Commission = amount of the deal × rate ÷ 100. The owner gets the amount of the deal − commission."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "If the commission and the rate are given, then sale = commission × 100 ÷ rate."
+     ]
+    }
+   ],
+   "say": [
+    "Commission: the payment an agent gets for selling (or buying) goods, at a fixed per cent"
+   ],
+   "keys": [
+    "n8m_comm"
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "Types of questions and how to solve them",
+   "goal": "Know the type, then use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Type",
+      "How to know it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Find the marked price",
+       "Discount % and selling price given",
+       "Selling price × 100 ÷ (100 − discount)"
+      ],
+      [
+       "How much discount",
+       "Both prices given",
+       "Subtract; for per cent, divide by the marked price"
+      ],
+      [
+       "Rate of brokerage",
+       "Amount taken from both together",
+       "First halve it, then divide by the price"
+      ],
+      [
+       "Net amount",
+       "How much did the seller get?",
+       "Subtract the brokerage"
+      ],
+      [
+       "Raise, then discount",
+       "Raise 25%, discount 20%",
+       "Take 100, or x − y − xy/100"
+      ],
+      [
+       "Profit after a discount",
+       "Cost price is asked",
+       "First the selling price, then the cost price"
+      ],
+      [
+       "Price up, sale down",
+       "Effect on the total income",
+       "x + y + xy/100, with signs"
+      ]
+     ]
+    }
+   ],
+   "n": 20
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "Follow every step",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "A saree was sold for 1020 rupees after a 15% discount. What is the marked price?",
+       "85% = 1020. 1020 × 100 ÷ 85 = 12 × 100 → **1200 rupees**."
+      ],
+      [
+       "After a 7% discount an article costs 3813 rupees. What is the marked price?",
+       "93% = 3813. 3813 ÷ 93 = 41 → **4100 rupees**."
+      ],
+      [
+       "A TV costs 22,250 rupees after an 11% discount. What is the marked price?",
+       "89% = 22250. 22250 ÷ 89 = 250 → **25,000 rupees**."
+      ],
+      [
+       "A mixer marked 2300 rupees was sold for 1955 rupees. What per cent is the discount?",
+       "Discount 345. 345 ÷ 2300 × 100 → **15%**."
+      ],
+      [
+       "12% discount on a fan marked 3000 rupees. What is the selling price?",
+       "Discount 360. 3000 − 360 → **2640 rupees**."
+      ],
+      [
+       "Brokerage of 3 per cent on a plot of 3,50,000 rupees. How much?",
+       "350000 × 3 ÷ 100 → **10,500 rupees**."
+      ],
+      [
+       "On a flat of 24,50,000 rupees the broker took 98,000 from both together, at the same rate. What is the rate?",
+       "From one person 49,000. 49000 ÷ 2450000 × 100 → **2%**."
+      ],
+      [
+       "Rafique sold flowers for 15,000 rupees and paid 4% commission. How much did he get?",
+       "Commission 600. 15000 − 600 → **14,400 rupees**."
+      ],
+      [
+       "3 sarees at 560 each and 6 bottles of honey at 90 each. Rebate 12%. How much must be paid?",
+       "1680 + 540 = 2220. Rebate 266.40. 2220 − 266.40 → **1953.60 rupees**."
+      ],
+      [
+       "A price is raised by 25% and then a 20% discount is given. What is the change?",
+       "100 → 125 → 125 − 25 = 100 → **0%**."
+      ],
+      [
+       "Discounts of 20% and then 15%. What single discount is it?",
+       "20 + 15 − 3 → **32%**."
+      ],
+      [
+       "An agent got 1800 rupees as commission at 12%. What was the sale?",
+       "1800 × 100 ÷ 12 → **15,000 rupees**."
+      ],
+      [
+       "The price of a ticket rises by 10% and the audience falls by 10%. What is the change in income?",
+       "10 − 10 − 1 = −1 → **1% fall**."
+      ]
+     ]
+    }
+   ],
+   "n": 21
+  },
+  {
+   "t": "step",
+   "title": "Try it yourself",
+   "goal": "Cover the answer and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "15 questions, answer in brackets",
+     "items": [
+      "Marked 1700, sold for 1540. Discount? [160 rupees]",
+      "Marked 990, discount 10%. Selling price? [891 rupees]",
+      "Sold for 900, discount 20%. Marked price? [1125 rupees]",
+      "A book costs 360 after a 10% discount. Marked price? [400 rupees]",
+      "15% discount on a TV of 50,000. Price? [42,500 rupees]",
+      "15% commission on books worth 4500 rupees? [675 rupees]",
+      "2% commission on foodgrains worth 9200 rupees? [184 rupees]",
+      "10% and then 10% discount: total? [19%]",
+      "Increase 40%, discount 25%. Net change? [5% more]",
+      "\"Buy 4, get 1 free\" is what per cent discount? [20%]",
+      "Marked 500, discount 60 rupees. Discount %? [12%]",
+      "2% from both on a flat of 88,00,000. The broker gets? [3,52,000 rupees]",
+      "What is an approved discount on Khadi called? [Rebate]",
+      "On which price is the discount found? [Marked price]",
+      "Marked 1000, discount 10%, profit 20%. Cost price? [750 rupees]"
+     ]
+    }
+   ],
+   "n": 22
+  },
+  {
+   "t": "step",
+   "title": "Revision: the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is ready",
+     "items": [
+      "Discount = marked − selling. Discount % is on the marked price.",
+      "Marked price = selling price × 100 ÷ (100 − discount).",
+      "In discount sums take the marked price as 100.",
+      "Increase x, discount y: x − y − xy/100.",
+      "Two discounts: a + b − ab/100.",
+      "Seller: price − brokerage. Buyer: price + brokerage.",
+      "Brokerage from both: double.",
+      "The Government makes good a rebate."
+     ]
+    }
+   ],
+   "n": 23
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Per cent that is left",
+       "15% discount → 85%. Divide the selling price by 85 and multiply by 100."
+      ],
+      [
+       "Equal rise and fall",
+       "A rise of x% and a fall of x% is always a fall of x²/100 %. 10% → 1%, 20% → 4%."
+      ],
+      [
+       "Check the options",
+       "Take the discount from the marked price in the option. Does the selling price match?"
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 24
+  },
+  {
+   "t": "trap",
+   "title": "Common mistakes",
+   "items": [
+    "Do not add 15% to 1020 to get the marked price. The 15% is of the marked price, not of the selling price.",
+    "If the brokerage is taken from both together, halve it before you find the rate.",
+    "Do not simply add two discounts.",
+    "Profit is found on the cost price. Discount is found on the marked price.",
+    "Counting on the selling price gives 75,000 ÷ 4,25,000 × 100 ≈ 17.65% — wrong; a discount is always on the marked price (5,00,000).",
+    "Do not take the discount % of the selling price and add it. The discount is a part of the marked price (3,813 + 7 % ≠ 4,100).",
+    "The commission goes to the agent, so do not add it to the amount of the owner. Apply the rate to the selling price."
+   ]
+  }
+ ]
+}

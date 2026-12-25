@@ -1578,7 +1578,7 @@ const SCHGEN = (() => {
   function semiMerge(en, mr) {
     const out = [];
     for (let a = en, b = mr; a || b; a = a && a.next, b = b && b.next) {
-      if (!a || !b || a.src !== 'sch' || b.src !== 'sch' || a.q.answer !== b.q.answer) return null;
+      if (!a || !b || a.src !== 'sch' || b.src !== 'sch' || a.q.answer !== b.q.answer || a.q.rid !== b.q.rid) return null;   // rid: the bank / past-paper row (8वी NMMS) — never two different questions together
       const o = {}; for (const k of OPTL) { const x = String(a.q.options[k]), y = String(b.q.options[k]); o[k] = x === y ? x : `${x} / ${y}`; }
       if (new Set(Object.values(o)).size < 4) return null;
       out.push({ ...b, q: { ...b.q, q: a.q.q === b.q.q ? b.q.q : `${a.q.q}
@@ -1589,7 +1589,7 @@ ${b.q.q}`, options: o, fig: a.q.fig || b.q.fig, lang: 'semi' } });
   }
   function makeOne(exam, sub, key, L, R) {
     if (LANG === 'semi' || LANG === 'semix') {
-      if ((LANG === 'semi' && sub !== 'गणित') || sub === 'मराठी' || sub === 'English' || isFig(key) || !S.EN_TYPES?.has(key)) return withL('mr', () => makeOne(exam, sub, key, L, R));
+      if ((LANG === 'semi' && !(S.PROFILE?.[exam]?.semiSubs || ['गणित']).includes(sub)) || sub === 'मराठी' || sub === 'English' || isFig(key) || !S.EN_TYPES?.has(key)) return withL('mr', () => makeOne(exam, sub, key, L, R));
       const seed = Math.floor(R.r() * 1e9), en = withL('en', () => makeOne(exam, sub, key, L, S.tools(seed))), mr = withL('mr', () => makeOne(exam, sub, key, L, S.tools(seed)));
       return en && mr ? semiMerge(en, mr) || mr : mr;
     }

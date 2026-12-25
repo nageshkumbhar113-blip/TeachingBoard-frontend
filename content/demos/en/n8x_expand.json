@@ -1,0 +1,37 @@
+{
+ "kind": "n8x_expand",
+ "items": [
+  {
+   "title": "Increase in length by expansion",
+   "goal": "Increase = original length × coefficient × rise in temperature",
+   "demo": {
+    "title": "How much longer",
+    "q": "The temperature of a rod 2 m long is raised by 50 °C. The coefficient of expansion is 0.00001 per °C. By how many millimetres will its length increase?",
+    "opts": {
+     "A": "1 mm",
+     "B": "0.1 mm",
+     "C": "10 mm",
+     "D": "100 mm"
+    },
+    "steps": [
+     {
+      "h": "Step 1: multiply",
+      "board": [
+       "Increase = 2 × 0.00001 × 50",
+       "= 0.001 m"
+      ]
+     },
+     {
+      "h": "Step 2: change the unit",
+      "board": [
+       "0.001 m = 1 mm"
+      ],
+      "again": "1 metre = 1000 millimetres, so multiply by 1000."
+     }
+    ],
+    "answer": "So the correct answer is A, 1 mm.",
+    "trap": "If you leave the answer in metres you see 0.001; the question asks for millimetres."
+   }
+  }
+ ]
+}

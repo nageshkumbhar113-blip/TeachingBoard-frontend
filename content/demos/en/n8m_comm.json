@@ -1,0 +1,29 @@
+{
+ "kind": "n8m_comm",
+ "items": [
+  {
+   "title": "Commission",
+   "goal": "Commission = amount of the deal × rate ÷ 100",
+   "demo": {
+    "title": "Commission of an agent",
+    "q": "The commission on the sale of a house for 5,00,000 rupees is 2%. How much will the agent get?",
+    "opts": {
+     "A": "1,000",
+     "B": "10,000",
+     "C": "20,000",
+     "D": "1,00,000"
+    },
+    "steps": [
+     {
+      "h": "Step 1: multiply",
+      "board": [
+       "5,00,000 × 2 ÷ 100 = 10,000"
+      ]
+     }
+    ],
+    "answer": "So the correct answer is B, 10,000 rupees.",
+    "trap": "If both the seller and the buyer pay commission, the question says so; only then double it."
+   }
+  }
+ ]
+}

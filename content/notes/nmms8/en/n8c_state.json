@@ -1,0 +1,719 @@
+{
+ "id": "n8c_state",
+ "lesson": "राज्यशासन",
+ "full": 1,
+ "title": "The State Government",
+ "sub": "Federation and linguistic States, Legislature of Maharashtra, Vidhan Sabha, Vidhan Parishad, Governor and Chief Minister",
+ "read_min": 35,
+ "paper_q": "About 0.8 questions",
+ "src": "Balbharati Std 7-8 (own words); past NMMS papers 2020-2026",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 2,
+     "topic": "Correct / wrong statement",
+     "form": "Statements",
+     "keys": [
+      "n8f_c_state_ok",
+      "n8f_c_state_bad",
+      "n8f_c_state_two",
+      "n8f_c_state_all"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Mixed questions of this topic",
+     "form": "Extra practice",
+     "keys": [
+      "tc_na_gov_who",
+      "tc_na_gov_what",
+      "tc_na_gov_match",
+      "tc_na_gov_stmt",
+      "tc_na_gov_order",
+      "tc_na_gov_ok",
+      "tc_na_gov_bad",
+      "tc_na_gov_tf",
+      "tc_na_gov_two",
+      "tc_na_gov_all",
+      "tc_na_local_who",
+      "tc_na_local_what",
+      "tc_na_local_match",
+      "tc_na_local_stmt",
+      "tc_na_local_ok",
+      "tc_na_local_bad",
+      "tc_na_local_tf",
+      "tc_na_local_two"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "How the paper asks it",
+   "goal": "5 past questions, 2020-21, 2021-22, 2022-23, 2023-24, 2024-25",
+   "min": 2,
+   "blocks": [],
+   "say": [
+    "Past NMMS papers have asked 5 questions on this lesson. All of them are given at the end with solutions."
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "The State Government",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Why the federal system was adopted"
+      },
+      {
+       "h": "28 constituent States, 31 Vidhan Sabhas"
+      },
+      {
+       "h": "Vidhan Sabha: 288 members"
+      },
+      {
+       "h": "Vidhan Parishad: 78 members"
+      },
+      {
+       "h": "Three sessions"
+      },
+      {
+       "h": "Governor: the nominal head"
+      },
+      {
+       "h": "Chief Minister and his or her functions"
+      },
+      {
+       "h": "Comparison of the Centre and the State"
+      }
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Definitions",
+     "items": [
+      "**Federation:** a system with government at two levels, national and regional.",
+      "**Constituent State:** one State of the federation. The State Government runs its administration.",
+      "**Linguistic reorganisation:** forming States on the basis of language.",
+      "**State Legislature:** the law-making body of a State. The **Vidhan Sabha** is the Legislative Assembly and the **Vidhan Parishad** is the Legislative Council.",
+      "**MLA and MLC:** a member of the Vidhan Sabha is an MLA. A member of the Vidhan Parishad is an MLC.",
+      "**Ordinance:** an order of the Governor, as strong as a law, issued when the Legislature is not in session.",
+      "**Allocation of portfolios:** dividing the departments among the ministers.",
+      "**Order of business:** the list of work to be done in the House on that day."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Federation and constituent States",
+   "goal": "Why not govern from one place",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Federation and constituent States",
+     "items": [
+      "A federation has two levels: the **Union Government** at the national level and the **State Government** at the regional level.",
+      "India has a large geographic area. Its population is **multicultural**.",
+      "There is variety in language, religion, customs and regions. So it was not convenient to govern from one centre.",
+      "Therefore the Constitution adopted the **federal system**.",
+      "The constituent States were formed **on the basis of language**."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "28 States, but 31 Vidhan Sabhas",
+   "goal": "Where did the extra three come from?",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "28 States, but 31 Vidhan Sabhas",
+     "items": [
+      "India has **28** constituent States.",
+      "Three Union Territories also have Vidhan Sabhas: **Delhi, Puducherry and Jammu and Kashmir**.",
+      "So the total number of Vidhan Sabhas is **28 + 3 = 31**.",
+      "The political nature of the government is the same in all States. The exception asked in papers is **Jammu and Kashmir**."
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "An old paper says 29 States. In 2019 Jammu and Kashmir became a Union Territory, so there are 28 States now. The number of Vidhan Sabhas is still 31."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Legislature of a State",
+   "goal": "One House or two?",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 214\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"130\" y=\"6\" width=\"170\" height=\"27\" rx=\"6\" fill=\"#fdebd0\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"23\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">State of Maharashtra</text><line x1=\"170\" y1=\"35\" x2=\"111.5\" y2=\"59.3\" stroke=\"#555\" stroke-width=\"2\"/><polygon points=\"105,62 111.0,55.3 114.0,62.5\" fill=\"#555\"/><line x1=\"260\" y1=\"35\" x2=\"318.5\" y2=\"59.3\" stroke=\"#555\" stroke-width=\"2\"/><polygon points=\"325,62 316.0,62.5 319.0,55.3\" fill=\"#555\"/><rect x=\"30\" y=\"64\" width=\"150\" height=\"26\" rx=\"6\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"105\" y=\"80\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Legislature</text><rect x=\"250\" y=\"64\" width=\"150\" height=\"26\" rx=\"6\" fill=\"#d5f5e3\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"325\" y=\"80\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Executive</text>\n<line x1=\"75\" y1=\"90\" x2=\"59.1\" y2=\"112.3\" stroke=\"#555\" stroke-width=\"2\"/><polygon points=\"55,118 56.5,109.1 62.9,113.7\" fill=\"#555\"/><line x1=\"135\" y1=\"90\" x2=\"150.9\" y2=\"112.3\" stroke=\"#555\" stroke-width=\"2\"/><polygon points=\"155,118 147.1,113.7 153.5,109.1\" fill=\"#555\"/><rect x=\"6\" y=\"120\" width=\"98\" height=\"26\" rx=\"6\" fill=\"#eaf2f8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"55\" y=\"136\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Vidhan Sabha</text><rect x=\"110\" y=\"120\" width=\"98\" height=\"26\" rx=\"6\" fill=\"#eaf2f8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"159\" y=\"136\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Vidhan Parishad</text><text x=\"55\" y=\"164\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">288 members</text><text x=\"159\" y=\"164\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">78 members</text><text x=\"55\" y=\"182\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">5 years</text><text x=\"159\" y=\"182\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">permanent</text>\n<line x1=\"295\" y1=\"90\" x2=\"272.9\" y2=\"113.0\" stroke=\"#555\" stroke-width=\"2\"/><polygon points=\"268,118 270.8,109.4 276.4,114.9\" fill=\"#555\"/><line x1=\"355\" y1=\"90\" x2=\"368.4\" y2=\"112.0\" stroke=\"#555\" stroke-width=\"2\"/><polygon points=\"372,118 364.4,113.1 371.1,109.0\" fill=\"#555\"/><rect x=\"222\" y=\"120\" width=\"90\" height=\"26\" rx=\"6\" fill=\"#f9e79f\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"267\" y=\"136\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Governor</text><rect x=\"318\" y=\"120\" width=\"108\" height=\"42\" rx=\"6\" fill=\"#abebc6\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"372\" y=\"136\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">CM and</text><text x=\"372\" y=\"152\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">ministers</text><text x=\"267\" y=\"166\" text-anchor=\"middle\" fill=\"#8a6d00\" font-size=\"12\">nominal</text><text x=\"372\" y=\"184\" text-anchor=\"middle\" fill=\"#1e7d32\" font-size=\"12\">real work</text><text x=\"107\" y=\"205\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#555\" font-size=\"12\">Members: MLA, MLC</text></svg>",
+       "say": "The Legislature of Maharashtra has two Houses, the Vidhan Sabha and the Vidhan Parishad. The Executive has the Governor, the Chief Minister and the Council of Ministers."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Legislature of a State",
+     "items": [
+      "Every State has its own **Legislature**.",
+      "Most States have only a **Vidhan Sabha**. Only a few States have two Houses, and **Maharashtra** is one of them.",
+      "The textbook says seven such States. At present there are six: Maharashtra, Karnataka, Uttar Pradesh, Bihar, Andhra Pradesh and Telangana.",
+      "Members of the Legislature are called **MLAs** (Vidhan Sabha) and **MLCs** (Vidhan Parishad).",
+      "The **Vidhan Bhavan** of Maharashtra is in **Mumbai**."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Vidhan Sabha",
+   "goal": "The first House of the Legislature",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Vidhan Sabha",
+     "items": [
+      "The Vidhan Sabha of Maharashtra has **288** members.",
+      "The State is divided into constituencies. The people directly elect **one** member from each constituency.",
+      "Tenure: **5 years**. In special situations, elections can be held before that.",
+      "Some seats are reserved for the Scheduled Castes and Scheduled Tribes.",
+      "Eligibility: an Indian citizen who has completed **25 years** and lives in Maharashtra."
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "Earlier the Governor could appoint one member of the Anglo-Indian community. This provision has been stopped from 2020."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Speaker of the Vidhan Sabha",
+   "goal": "Discipline of the House",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Speaker of the Vidhan Sabha",
+     "items": [
+      "After the election, the members elect a **Speaker** and a **Deputy Speaker** from among themselves.",
+      "The work of the House is under the control of the Speaker.",
+      "The Speaker prepares the order of business and can **suspend** members who misbehave.",
+      "If the Speaker is absent, the **Deputy Speaker** does the work."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Vidhan Parishad",
+   "goal": "The second, permanent House",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Vidhan Parishad",
+     "items": [
+      "The Vidhan Parishad of Maharashtra has **78** members. It is elected **indirectly**.",
+      "The **Governor appoints** some members: experts in arts, literature, science and social service.",
+      "The others are elected by the **Vidhan Sabha, local government bodies, teacher constituencies and graduate constituencies**.",
+      "It is **never fully dissolved**. Some members retire **every two years** and those seats are filled again.",
+      "The **Chairman** conducts the work. In the Chairman's absence the **Deputy Chairman** does it."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Comparison of the two Houses, and the sessions",
+   "goal": "Numbers and places",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "The two Houses of Maharashtra",
+     "head": [
+      "Point",
+      "Vidhan Sabha",
+      "Vidhan Parishad"
+     ],
+     "rows": [
+      [
+       "Members",
+       "288",
+       "78"
+      ],
+      [
+       "Election",
+       "Direct",
+       "Indirect"
+      ],
+      [
+       "Tenure",
+       "5 years",
+       "Permanent"
+      ],
+      [
+       "Head",
+       "Speaker",
+       "Chairman"
+      ]
+     ]
+    },
+    {
+     "t": "table",
+     "title": "At least three sessions in a year",
+     "head": [
+      "Session",
+      "Place"
+     ],
+     "rows": [
+      [
+       "Budget",
+       "Mumbai"
+      ],
+      [
+       "Monsoon",
+       "Mumbai"
+      ],
+      [
+       "**Winter**",
+       "**Nagpur**"
+      ]
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Governor",
+   "goal": "The nominal head of the State",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Governor",
+     "items": [
+      "Executive of Maharashtra = **Governor + Chief Minister + Council of Ministers**.",
+      "The **President** appoints the Governor. The Governor stays in the post **during the pleasure of the President**.",
+      "The State is governed in the **name** of the Governor."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Powers of the Governor",
+     "head": [
+      "Has the power",
+      "Does not have the power"
+     ],
+     "rows": [
+      [
+       "Signing a bill",
+       "Deciding the members of the Council of Ministers"
+      ],
+      [
+       "Calling the session",
+       "Allocating portfolios"
+      ],
+      [
+       "Issuing an ordinance",
+       "Leading the Council of Ministers"
+      ],
+      [
+       "Appointing experts to the Vidhan Parishad",
+       "Electing the Speaker of the Vidhan Sabha"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "An ordinance can be issued only **when the Legislature is not in session**."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Chief Minister and functions",
+   "goal": "The executive head of the State",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Chief Minister and functions",
+     "items": [
+      "The leader of the majority party in the Vidhan Sabha becomes the **Chief Minister**. The Chief Minister does the real work of administration.",
+      "**Forming the Council of Ministers:** all regions and social groups must get a place. In a coalition, all the parties must get a place too.",
+      "**Allocating portfolios:** political experience, administrative skill, awareness of public opinion and leadership are considered.",
+      "**Coordination:** the Chief Minister settles disputes between departments and sees that all work in one direction.",
+      "**Leading the State:** he or she understands the problems of people, makes new policies and comforts the people.",
+      "The Chief Minister and the Council of Ministers are collectively **responsible to the Vidhan Sabha**."
+     ]
+    },
+    {
+     "t": "points",
+     "title": "State of Maharashtra",
+     "items": [
+      "Maharashtra is a **progressive** State. It leads in education, industry, service sector, health and social security.",
+      "Two big challenges: **terror attacks** and the **Naxalite movement** in some regions."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Centre and State: pairs",
+   "goal": "Learn one and you know the other",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 190\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><text x=\"110\" y=\"16\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Centre</text><text x=\"320\" y=\"16\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">State</text><rect x=\"30\" y=\"26\" width=\"160\" height=\"26\" rx=\"6\" fill=\"#f9e79f\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"110\" y=\"42\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">President</text><line x1=\"192\" y1=\"39\" x2=\"231.0\" y2=\"39.0\" stroke=\"#555\" stroke-width=\"2\"/><polygon points=\"238,39 229.9,42.9 229.9,35.1\" fill=\"#555\"/><rect x=\"240\" y=\"26\" width=\"160\" height=\"26\" rx=\"6\" fill=\"#f9e79f\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"320\" y=\"42\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Governor</text><rect x=\"30\" y=\"66\" width=\"160\" height=\"26\" rx=\"6\" fill=\"#abebc6\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"110\" y=\"82\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Prime Minister</text><line x1=\"192\" y1=\"79\" x2=\"231.0\" y2=\"79.0\" stroke=\"#555\" stroke-width=\"2\"/><polygon points=\"238,79 229.9,82.9 229.9,75.1\" fill=\"#555\"/><rect x=\"240\" y=\"66\" width=\"160\" height=\"26\" rx=\"6\" fill=\"#abebc6\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"320\" y=\"82\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Chief Minister</text><rect x=\"30\" y=\"106\" width=\"160\" height=\"26\" rx=\"6\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"110\" y=\"122\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Lok Sabha</text><line x1=\"192\" y1=\"119\" x2=\"231.0\" y2=\"119.0\" stroke=\"#555\" stroke-width=\"2\"/><polygon points=\"238,119 229.9,122.9 229.9,115.1\" fill=\"#555\"/><rect x=\"240\" y=\"106\" width=\"160\" height=\"26\" rx=\"6\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"320\" y=\"122\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Vidhan Sabha</text><rect x=\"30\" y=\"146\" width=\"160\" height=\"26\" rx=\"6\" fill=\"#eaf2f8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"110\" y=\"162\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Rajya Sabha</text><line x1=\"192\" y1=\"159\" x2=\"231.0\" y2=\"159.0\" stroke=\"#555\" stroke-width=\"2\"/><polygon points=\"238,159 229.9,162.9 229.9,155.1\" fill=\"#555\"/><rect x=\"240\" y=\"146\" width=\"160\" height=\"26\" rx=\"6\" fill=\"#eaf2f8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"320\" y=\"162\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Vidhan Parishad</text></svg>",
+       "say": "The Centre has a President and the State has a Governor. The Prime Minister is like the Chief Minister. The Lok Sabha is like the Vidhan Sabha. The Rajya Sabha is like the Vidhan Parishad."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Centre and State: pairs",
+     "items": [
+      "Bill: the **President** signs it at the Centre and the **Governor** in the State.",
+      "Members: **MPs** at the Centre, **MLAs and MLCs** in the State.",
+      "The minimum age for the Vidhan Sabha is 25, the same as for the Lok Sabha."
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Link: local government",
+   "goal": "The third level, below the State",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Political and administrative heads",
+     "head": [
+      "Body",
+      "Political head",
+      "Administrative head"
+     ],
+     "rows": [
+      [
+       "Gram Panchayat",
+       "Sarpanch",
+       "Gram Panchayat Officer"
+      ],
+      [
+       "Panchayat Samiti",
+       "Sabhapati (Chairperson)",
+       "Block Development Officer"
+      ],
+      [
+       "Zilla Parishad",
+       "President",
+       "Chief Executive Officer"
+      ],
+      [
+       "Municipal Council",
+       "Council President",
+       "Chief Officer"
+      ],
+      [
+       "Municipal Corporation",
+       "Mayor",
+       "Municipal Commissioner"
+      ]
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Correct and wrong statements",
+   "goal": "One changed word makes a statement wrong",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Statements",
+     "head": [
+      "Correct ✓",
+      "Wrong ✗ (the trap)"
+     ],
+     "rows": [
+      [
+       "India has 28 constituent States, but the number of Vidhan Sabhas is 31.",
+       "India has 28 constituent States and also only 28 Vidhan Sabhas."
+      ],
+      [
+       "The Vidhan Parishad of Maharashtra has 78 members.",
+       "The Vidhan Parishad of Maharashtra has 288 members."
+      ],
+      [
+       "The winter session of the Maharashtra Legislature is held at Nagpur.",
+       "All the sessions of the Maharashtra Legislature are held only in Mumbai."
+      ],
+      [
+       "The constituent States were formed on the basis of language.",
+       "The constituent States were formed on the basis of religion."
+      ],
+      [
+       "Members of the State Legislature are called MLAs or MLCs.",
+       "Members of the State Legislature are called MPs."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "In every statement look closely at who, what and when."
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Types of questions and how to solve them",
+   "goal": "Know the type, then use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Type",
+      "How to know it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Number",
+       "States, Vidhan Sabhas, members",
+       "28, 31, 288, 78"
+      ],
+      [
+       "Place",
+       "Where is the session held",
+       "Only winter in Nagpur, the rest in Mumbai"
+      ],
+      [
+       "Which power is not there",
+       "Four powers of the Governor",
+       "Deciding ministers is the work of the Chief Minister"
+      ],
+      [
+       "Exception",
+       "State with a different nature",
+       "Jammu and Kashmir"
+      ],
+      [
+       "Centre : State relation",
+       "A pair like President : Governor",
+       "Recall the figure of pairs"
+      ],
+      [
+       "Who elects",
+       "Members of the Vidhan Parishad",
+       "Four groups + appointed by the Governor"
+      ]
+     ]
+    }
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "Follow every step",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "How many seats at least are needed for a majority in a Vidhan Sabha of 288 members?",
+       "288 ÷ 2 = 144. More than half → **145**."
+      ],
+      [
+       "28 States and 3 Union Territories of India have Vidhan Sabhas. How many are there in all?",
+       "28 + 3 → **31**."
+      ],
+      [
+       "How many members are there in the two Houses of Maharashtra together?",
+       "288 + 78 → **366**."
+      ],
+      [
+       "The Legislature is not in session. A law is needed urgently. What can be done?",
+       "A law is needed when there is no session → **the Governor issues an ordinance**."
+      ],
+      [
+       "Ramesh was elected from a teacher constituency. Of which House is he a member?",
+       "Teacher and graduate constituencies belong to the Vidhan Parishad → **Vidhan Parishad**."
+      ],
+      [
+       "The Prime Minister signed a bill passed by the Vidhan Sabha. Did it become a law?",
+       "A bill of the State needs the signature of the Governor → **no**."
+      ],
+      [
+       "Parliament : MP, so Vidhan Sabha : ?",
+       "Name of a member of the Vidhan Sabha → **MLA**."
+      ],
+      [
+       "Which power does the Governor not have: calling a session, ordinance, deciding ministers?",
+       "The Chief Minister decides the ministers → **deciding ministers**."
+      ],
+      [
+       "Where will the session of the Legislature be held in December?",
+       "December is winter → **Nagpur**."
+      ]
+     ]
+    }
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Try it yourself",
+   "goal": "Cover the answer and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "13 questions, answer in brackets",
+     "items": [
+      "How many members does the Vidhan Sabha have? [288]",
+      "How many members does the Vidhan Parishad have? [78]",
+      "Who appoints the Governor? [President]",
+      "On what basis were the States formed? [Language]",
+      "Where is the Budget session held? [Mumbai]",
+      "Where is the Vidhan Bhavan? [Mumbai]",
+      "Who is the executive head of the State? [Chief Minister]",
+      "Who is the head of the Vidhan Parishad? [Chairman]",
+      "What is the minimum age for a Vidhan Sabha candidate? [25]",
+      "What is the tenure of the Vidhan Sabha? [5 years]",
+      "To whom is the Chief Minister responsible? [Vidhan Sabha]",
+      "Whose is the last signature on a bill of the State? [Governor]",
+      "Who is the administrative head of a Municipal Corporation? [Municipal Commissioner]"
+     ]
+    }
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "Revision: the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is ready",
+     "items": [
+      "28 States, 31 Vidhan Sabhas: the extra ones are Delhi, Puducherry, Jammu and Kashmir.",
+      "Vidhan Sabha 288, direct, 5 years. Vidhan Parishad 78, indirect, permanent.",
+      "Winter session in Nagpur, the rest in Mumbai.",
+      "Governor: appointed by the President; signature, session, ordinance.",
+      "Chief Minister: Council of Ministers, portfolios, coordination, leadership.",
+      "Pairs: President and Governor, Prime Minister and Chief Minister."
+     ]
+    }
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "288 and 78",
+       "The big number belongs to the directly elected Vidhan Sabha."
+      ],
+      [
+       "Winter",
+       "Winter is the season of Nagpur oranges: winter session at Nagpur."
+      ],
+      [
+       "31",
+       "28 States + Delhi, Puducherry, Jammu and Kashmir = 31."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 20
+  },
+  {
+   "t": "trap",
+   "title": "Common mistakes",
+   "items": [
+    "The Vidhan Parishad has 78 members. 288 is the number of the Vidhan Sabha. An old answer key mixes them up.",
+    "The Governor appoints the ministers, but the Chief Minister decides who they will be.",
+    "The Vidhan Sabha has a Speaker. The Vidhan Parishad has a Chairman.",
+    "Every State does not have a Vidhan Parishad.",
+    "The winter session is in Nagpur. This was a condition of the Nagpur Pact (link it with History lesson 14)."
+   ]
+  }
+ ]
+}

@@ -2,9 +2,9 @@
  "id": "n8i_an",
  "lesson": "सहसंबंध (अक्षर, अंक, शब्द)",
  "title": "सहसंबंध (अक्षर, अंक, शब्द)",
- "sub": "बुद्धिमत्ता",
- "read_min": 16,
- "paper_q": "पेपरमध्ये सुमारे 7 प्रश्न",
+ "sub": "शब्द, संख्या व अक्षर सहसंबंध: नाते ओळखा, तेच नाते दुसऱ्या जोडीला लावा",
+ "read_min": 45,
+ "paper_q": "सुमारे 7 प्रश्न",
  "src": "बालभारती 7वी–8वी (स्वतःचे शब्द); NMMS जुने पेपर 2020–2026",
  "blocks": [
   {
@@ -77,230 +77,977 @@
    "say": [
     "या धड्यावर NMMS च्या जुन्या पेपरमध्ये 28 प्रश्न आले आहेत. शेवटी ते सर्व प्रश्न उकलीसह दिले आहेत."
    ],
-   "blocks": []
+   "blocks": [],
+   "n": 1
   },
   {
    "t": "step",
-   "title": "शब्द सहसंबंध",
-   "goal": "नियम समजून घ्या",
-   "min": 2,
-   "say": [
-    "सहसंबंध म्हणजे दोन जोड्यांत एकच नातं: \"गाय गोठ्यात राहते\" तसं \"सिंह गुहेत राहतो\". पहिल्या जोडीचं नातं"
-   ],
+   "title": "धड्याचा नकाशा",
+   "goal": "संपूर्ण धडा एका नजरेत",
+   "min": 1,
    "blocks": [
     {
-     "t": "trick",
+     "t": "tree",
+     "title": "सहसंबंध (अक्षर, अंक, शब्द)",
+     "root": "हा धडा",
+     "kids": [
+      {
+       "h": "सहसंबंध म्हणजे काय व चार पायऱ्या"
+      },
+      {
+       "h": "शब्दांतील नाती: 12 प्रकार"
+      },
+      {
+       "h": "राशी व एकक"
+      },
+      {
+       "h": "पाठ करण्याचे तक्ते: दिन, महोत्सव, रत्ने, आवाज, समूह"
+      },
+      {
+       "h": "संख्यांतील नियम: वर्ग, घन, गुणाकार, अंक"
+      },
+      {
+       "h": "अक्षरांतील नियम: उडी, विरुद्ध, उलटा क्रम"
+      },
+      {
+       "h": "नियम कोणत्या क्रमाने तपासायचे"
+      }
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "हे आधी समजून घ्या",
+   "goal": "शब्द व संकल्पना",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "व्याख्या",
      "items": [
+      "**सहसंबंध:** दोन पदांमधील नाते. पहिल्या जोडीत जे नाते, तेच दुसऱ्या जोडीत शोधायचे असते.",
+      "**चिन्हे:** A : B : : C : ? याचे वाचन \"A चा B शी जसा संबंध, तसाच C चा कशाशी?\" असे करतात.",
+      "**पद:** जोडीतील प्रत्येक शब्द, संख्या किंवा अक्षरगट.",
+      "**क्रमांक:** अक्षरमालेतील अक्षराची जागा. A = 1, B = 2 असे Z = 26 पर्यंत.",
+      "**विरुद्ध अक्षर:** दुसऱ्या टोकाकडून तेवढ्याच जागी असलेले अक्षर. A चे Z, B चे Y. दोघांच्या क्रमांकांची बेरीज 27.",
+      "**उडी:** एका अक्षरापासून दुसऱ्या अक्षरापर्यंतचे अंतर. C ते F ही +3 उडी."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "सहसंबंध सोडवण्याच्या चार पायऱ्या",
+   "goal": "प्रत्येक प्रश्नाला हीच पद्धत",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"10\" y=\"20\" width=\"100\" height=\"36\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"60\" y=\"44\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">सिंह</text><line x1=\"60\" y1=\"58\" x2=\"60.0\" y2=\"85.0\" stroke=\"#1e7d32\" stroke-width=\"3\"/><polygon points=\"60,92 56.1,83.9 63.9,83.9\" fill=\"#1e7d32\"/><rect x=\"10\" y=\"94\" width=\"100\" height=\"36\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"60\" y=\"118\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">गर्जना</text><text x=\"70\" y=\"80\" fill=\"#1e7d32\" font-size=\"13\">त्याचा आवाज</text><rect x=\"220\" y=\"20\" width=\"100\" height=\"36\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"270\" y=\"44\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">हत्ती</text><line x1=\"270\" y1=\"58\" x2=\"270.0\" y2=\"85.0\" stroke=\"#1e7d32\" stroke-width=\"3\"/><polygon points=\"270,92 266.1,83.9 273.9,83.9\" fill=\"#1e7d32\"/><rect x=\"220\" y=\"94\" width=\"100\" height=\"36\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"270\" y=\"118\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">?</text><text x=\"280\" y=\"80\" fill=\"#1e7d32\" font-size=\"13\">त्याचा आवाज</text><text x=\"165\" y=\"82\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"26\">: :</text><text x=\"395\" y=\"118\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"14\">चीत्कार</text></svg>",
+       "say": "सिंह व गर्जना यांत प्राणी व त्याचा आवाज असे नाते आहे. हत्तीचा आवाज चीत्कार, म्हणून उत्तर चीत्कार."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "सहसंबंध सोडवण्याच्या चार पायऱ्या",
+     "items": [
+      "पायरी 1: पहिल्या जोडीचे नाते **एका वाक्यात** सांगा. उदा. \"गर्जना हा सिंहाचा आवाज आहे\".",
+      "पायरी 2: नाते शक्य तितके नेमके करा. \"दोन्ही प्राण्यांशी संबंधित\" हे फार ढोबळ आहे.",
+      "पायरी 3: तेच वाक्य तिसऱ्या पदाला लावा. चौथे पद मिळते.",
+      "पायरी 4: **क्रम** तपासा. आधी प्राणी व मग आवाज असेल, तर दुसऱ्या जोडीतही तोच क्रम हवा."
+     ]
+    },
+    {
+     "t": "points",
+     "title": "लक्षात घ्या",
+     "items": [
+      "प्रश्नचिन्ह कधी **तिसऱ्या** जागी असते. उदा. 47 : 19 : : ? : 26. तेव्हा प्रत्येक पर्यायाला नियम लावून 26 येते का ते पाहा.",
+      "दोन नियम सुचले तर दोन्ही लावा. ज्याचे उत्तर पर्यायांत आहे तोच नियम घ्या."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "शब्दांतील नाती: 12 प्रकार",
+   "goal": "नाते ओळखण्याची यादी",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "नात्यांचे प्रकार",
+     "head": [
+      "नाते",
+      "पहिली जोडी",
+      "तशीच दुसरी जोडी"
+     ],
+     "rows": [
       [
-       "सोपी पद्धत",
-       "प्रत्येक पर्याय वाक्यात घालून पाहा: \"कान पर्याय\" — ज्या पर्यायाने वाक्य पहिल्या जोडीसारखं होतं तोच."
+       "अवयव व कार्य",
+       "डोळे : पाहणे",
+       "कान : ऐकणे"
+      ],
+      [
+       "प्राणी व पिल्लू",
+       "गाय : वासरू",
+       "घोडा : शिंगरू"
+      ],
+      [
+       "प्राणी व निवारा",
+       "सिंह : गुहा",
+       "घोडा : तबेला"
+      ],
+      [
+       "व्यक्ती व कामाची जागा",
+       "शिक्षक : शाळा",
+       "डॉक्टर : रुग्णालय"
+      ],
+      [
+       "व्यक्ती व साधन",
+       "सुतार : करवत",
+       "शेतकरी : नांगर"
+      ],
+      [
+       "कच्चा माल व वस्तू",
+       "कापूस : कापड",
+       "ऊस : साखर"
+      ],
+      [
+       "भाग व पूर्ण",
+       "पान : पुस्तक",
+       "खोली : इमारत"
+      ],
+      [
+       "विरुद्धार्थी",
+       "उंच : ठेंगणा",
+       "जड : हलका"
+      ],
+      [
+       "समानार्थी",
+       "सूर्य : रवी",
+       "चंद्र : शशी"
+      ],
+      [
+       "राज्य व राजधानी",
+       "महाराष्ट्र : मुंबई",
+       "गुजरात : गांधीनगर"
+      ],
+      [
+       "मोजण्याचे साधन",
+       "तापमान : तापमापी",
+       "वजन : तराजू"
+      ],
+      [
+       "प्रमुख व संस्था",
+       "सरपंच : ग्रामपंचायत",
+       "महापौर : महानगरपालिका"
       ]
      ]
     },
     {
      "t": "points",
-     "title": "परीक्षेत",
+     "title": "लक्षात घ्या",
      "items": [
-      "नात्याचं एक छोटं वाक्य बनवा — मग 5 सेकंदांत निवड."
+      "पर्यायांत बहुधा एक **ओळखीचा पण चुकीचा** शब्द असतो. \"कान : चालणे\" यात कान व त्याचे कार्य हे नाते नाही.",
+      "नाते दोन्ही जोड्यांत **एकच** हवे. फक्त विषय सारखा असून चालत नाही."
      ]
     }
    ],
+   "n": 5,
    "keys": [
     "wordAnalogy"
    ]
   },
   {
    "t": "step",
-   "title": "संख्या सहसंबंध",
-   "goal": "नियम समजून घ्या",
-   "min": 2,
-   "say": [
-    "संख्या सहसंबंध म्हणजे एक यंत्र: पहिली संख्या आत गेली की दुसरी बाहेर येते. तेच यंत्र तिसऱ्या"
-   ],
+   "title": "राशी व एकक",
+   "goal": "विज्ञानाशी जोडलेले नाते",
+   "min": 3,
    "blocks": [
     {
-     "t": "trick",
-     "items": [
+     "t": "table",
+     "title": "राशी व तिचे एकक",
+     "head": [
+      "राशी",
+      "एकक",
+      "राशी",
+      "एकक"
+     ],
+     "rows": [
       [
-       "सोपी पद्धत",
-       "वर्ग (4. 9. 16. 25 ) आणि घन (8. 27. 64. 125 ) तोंडपाठ असतील तर बहुतेक नियम पाहताच ओळखता येतात."
+       "लांबी",
+       "मीटर",
+       "विद्युतधारा",
+       "अँपिअर"
+      ],
+      [
+       "वस्तुमान",
+       "किलोग्रॅम",
+       "विभवांतर",
+       "व्होल्ट"
+      ],
+      [
+       "वेळ",
+       "सेकंद",
+       "रोध",
+       "ओहम"
+      ],
+      [
+       "बल",
+       "न्यूटन",
+       "विद्युतप्रभार",
+       "कूलोम"
+      ],
+      [
+       "कार्य व ऊर्जा",
+       "ज्यूल",
+       "वारंवारता",
+       "हर्ट्झ"
+      ],
+      [
+       "शक्ती",
+       "वॅट",
+       "आवाजाची पातळी",
+       "डेसिबल"
+      ],
+      [
+       "दाब",
+       "पास्कल",
+       "तापमान",
+       "केल्विन"
       ]
      ]
     },
     {
      "t": "points",
-     "title": "परीक्षेत",
+     "title": "लक्षात घ्या",
      "items": [
-      "नियम पहिल्या जोडीवर तपासा, मग लावा."
+      "उदा. कार्य : ज्यूल : : बल : ? → **न्यूटन**.",
+      "शक्ती व बल हे वेगळे आहेत. शक्तीचे एकक वॅट, बलाचे एकक न्यूटन.",
+      "कधी नाते राशी व **मोजण्याचे साधन** असे असते. उदा. विद्युतधारा : अँमीटर."
      ]
     }
    ],
-   "keys": [
-    "analogy"
-   ]
-  },
-  {
-   "t": "step",
-   "title": "अक्षर सहसंबंध",
-   "goal": "नियम समजून घ्या",
-   "min": 2,
-   "say": [
-    "प्रत्येक अक्षर वर्णमालेच्या शिडीवर तेवढीच पावलं पुढे जातं. पहिल्या जोडीत किती पावलं ते मोजा आणि तिसऱ्या"
-   ],
-   "blocks": [
-    {
-     "t": "trick",
-     "items": [
-      [
-       "सोपी पद्धत",
-       "T → W = +3. म्हणून N +3 = Q — फक्त या अक्षराने सुरू होणारे पर्याय पाहा."
-      ]
-     ]
-    },
-    {
-     "t": "points",
-     "title": "परीक्षेत",
-     "items": [
-      "फक्त पहिलं अक्षर काढा आणि पर्याय गाळा; मग दुसरं तपासा."
-     ]
-    }
-   ],
-   "keys": [
-    "letterAnalogy"
-   ]
-  },
-  {
-   "t": "step",
-   "title": "सहसंबंध: राशी व एकक (कार्य : ज्यूल)",
-   "goal": "नियम समजून घ्या",
-   "min": 2,
-   "say": [
-    "प्रत्येक राशीचे एक SI एकक असते: कार्य — ज्यूल, बल — न्यूटन, शक्ती — वॅट, दाब"
-   ],
-   "blocks": [
-    {
-     "t": "trick",
-     "items": [
-      [
-       "सोपी पद्धत",
-       "लांबी — मीटर."
-      ]
-     ]
-    },
-    {
-     "t": "points",
-     "title": "परीक्षेत",
-     "items": [
-      "राशी — एकक यांची एक तक्ता-यादी पाठ करा."
-     ]
-    }
-   ],
+   "n": 6,
    "keys": [
     "r7unitAnalogy"
    ]
   },
   {
    "t": "step",
-   "title": "संख्या सहसंबंध — n(n−1), वर्ग+1, घन, पुढची मूळ संख्या, (अंकबेरीज)³, वर्गमूळ",
-   "goal": "नियम समजून घ्या",
-   "min": 2,
-   "say": [
-    "पहिल्या दोन जोड्यांना एकच नियम लागू पडतो — बेरीज/गुणाकार नव्हे तर n(n − 1), वर्ग +"
-   ],
+   "title": "पाठ करण्याचे तक्ते",
+   "goal": "माहिती असेल तरच नाते दिसते",
+   "min": 5,
    "blocks": [
     {
-     "t": "trick",
-     "items": [
+     "t": "table",
+     "title": "महोत्सव व वर्षे, रत्न व रंग",
+     "head": [
+      "महोत्सव",
+      "वर्षे",
+      "रत्न",
+      "रंग"
+     ],
+     "rows": [
       [
-       "सोपी पद्धत",
-       "नियम \"वर्गमूळ\": √484 = 22, √625 = 25 ✔ → √400 = 20."
+       "रौप्य",
+       "25",
+       "माणिक",
+       "लाल"
+      ],
+      [
+       "सुवर्ण",
+       "50",
+       "पाचू",
+       "हिरवा"
+      ],
+      [
+       "हीरक",
+       "60",
+       "नीलम",
+       "निळा"
+      ],
+      [
+       "अमृत",
+       "75",
+       "पुष्कराज",
+       "पिवळा"
+      ],
+      [
+       "शताब्दी",
+       "100",
+       "मोती",
+       "पांढरा"
+      ]
+     ]
+    },
+    {
+     "t": "table",
+     "title": "दिन व दिनांक",
+     "head": [
+      "दिन",
+      "दिनांक",
+      "दिन",
+      "दिनांक"
+     ],
+     "rows": [
+      [
+       "मराठी भाषा गौरव",
+       "27 फेब्रुवारी",
+       "शिक्षक",
+       "5 सप्टेंबर"
+      ],
+      [
+       "राष्ट्रीय विज्ञान",
+       "28 फेब्रुवारी",
+       "बालदिन",
+       "14 नोव्हेंबर"
+      ],
+      [
+       "महिला",
+       "8 मार्च",
+       "संविधान",
+       "26 नोव्हेंबर"
+      ],
+      [
+       "महाराष्ट्र",
+       "1 मे",
+       "जागतिक एड्स",
+       "1 डिसेंबर"
+      ],
+      [
+       "जागतिक पर्यावरण",
+       "5 जून",
+       "मानवी हक्क",
+       "10 डिसेंबर"
+      ]
+     ]
+    },
+    {
+     "t": "table",
+     "title": "प्राणी व आवाज, समूह",
+     "head": [
+      "प्राणी",
+      "आवाज",
+      "वस्तू",
+      "समूह"
+     ],
+     "rows": [
+      [
+       "सिंह",
+       "गर्जना",
+       "केळी",
+       "घड"
+      ],
+      [
+       "वाघ",
+       "डरकाळी",
+       "पक्षी",
+       "थवा"
+      ],
+      [
+       "हत्ती",
+       "चीत्कार",
+       "गुरे",
+       "कळप"
+      ],
+      [
+       "घोडा",
+       "खिंकाळणे",
+       "किल्ल्या",
+       "जुडगा"
+      ],
+      [
+       "गाय",
+       "हंबरणे",
+       "लाकडे",
+       "मोळी"
+      ],
+      [
+       "मोर",
+       "केकारव",
+       "फुले",
+       "गुच्छ"
+      ],
+      [
+       "कोल्हा",
+       "कोल्हेकुई",
+       "सैनिक",
+       "तुकडी"
       ]
      ]
     },
     {
      "t": "points",
-     "title": "परीक्षेत",
+     "title": "लक्षात घ्या",
      "items": [
-      "वर्ग (1–25) व घन (1–12) तोंडपाठ असले की हे प्रश्न 20 सेकंदांचे."
+      "रोज एक तक्ता झाकून आठवा. सात दिवसांत सर्व पाठ होतात."
      ]
     }
    ],
+   "n": 7,
+   "keys": [
+    "r7wordAnalogy2"
+   ]
+  },
+  {
+   "t": "step",
+   "title": "संख्या सहसंबंध: एका पायरीचे नियम",
+   "goal": "आधी सोपे नियम तपासा",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "संख्या सहसंबंध: एका पायरीचे नियम",
+     "items": [
+      "**मिळवणे:** 17 : 41 : : 21 : ? येथे +24. उत्तर 45.",
+      "**पट:** 18 : 45 येथे 45 ÷ 18 = 2.5 पट. म्हणून 28 चे 70.",
+      "**वर्ग:** 7 : 49 : : 9 : 81. **घन:** 4 : 64 : : 6 : 216.",
+      "**वर्ग किंवा घन व एक कमी-जास्त:** 13 : 2196 म्हणजे 13³ − 1. म्हणून 21 चे 21³ − 1 = 9260.",
+      "**मोठे घात:** 2 : 128 म्हणजे 2⁷. म्हणून 3 चे 3⁷ = 2187."
+     ]
+    },
+    {
+     "t": "points",
+     "title": "लक्षात घ्या",
+     "items": [
+      "दुसरी संख्या पहिलीच्या किती मोठी आहे ते पाहा. थोडी मोठी → बेरीज. बरीच मोठी → वर्ग. खूपच मोठी → घन."
+     ]
+    }
+   ],
+   "n": 8,
+   "keys": [
+    "analogy"
+   ]
+  },
+  {
+   "t": "step",
+   "title": "संख्या सहसंबंध: दोन पायऱ्यांचे नियम",
+   "goal": "पेपरमधील अवघड प्रश्न",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "जुन्या पेपरमध्ये आलेले नियम",
+     "head": [
+      "जोडी",
+      "नियम",
+      "तेच दुसऱ्या जोडीला"
+     ],
+     "rows": [
+      [
+       "5 : 100",
+       "घन − वर्ग: 125 − 25",
+       "8 : 448"
+      ],
+      [
+       "3 : 39",
+       "घन + वर्ग + संख्या: 27 + 9 + 3",
+       "9 : 819"
+      ],
+      [
+       "156 : 13",
+       "12 × 13, मोठा अवयव",
+       "132 : 12"
+      ],
+      [
+       "306 : 17",
+       "17 × 18, लहान अवयव",
+       "552 : 23"
+      ],
+      [
+       "16 : 63",
+       "निमपट 8, मग 8² − 1",
+       "12 : 35"
+      ],
+      [
+       "36 : 17",
+       "निमपट 18, मग − 1",
+       "48 : 23"
+      ],
+      [
+       "47 : 19",
+       "47 − (4 × 7)",
+       "56 : 26"
+      ],
+      [
+       "459 : 18",
+       "अंकांचा गुणाकार 180, मग ÷ 10",
+       "675 : 21"
+      ],
+      [
+       "234 : 99",
+       "अंकांच्या घनांची बेरीज 8 + 27 + 64",
+       "123 : 36"
+      ],
+      [
+       "3 : 328",
+       "3 लिहून पुढे 3³ + 1 = 28",
+       "4 : 465"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "लक्षात घ्या",
+     "items": [
+      "459 : 18 यात अंकांची बेरीजही 18 येते. पण 675 ची बेरीज 18 असून तो पर्याय नाही. म्हणून दुसरा नियम शोधावा लागतो.",
+      "156, 132, 306, 552 अशा संख्या दिसल्या की **लगतच्या दोन संख्यांचा गुणाकार** आठवा.",
+      "दोन किंवा तीन अंकी संख्यांत नियम **अंकांवर** असू शकतो. बेरीज, गुणाकार, घन तपासा."
+     ]
+    }
+   ],
+   "n": 9,
    "keys": [
     "r7numAnalogy2"
    ]
   },
   {
    "t": "step",
-   "title": "अक्षर सहसंबंध — विरुद्ध अक्षर (A↔Z), प्रत्येक अक्षराला वेगळी उडी, उलटा क्रम, स्थानांची बेरीज",
-   "goal": "नियम समजून घ्या",
-   "min": 2,
-   "say": [
-    "अक्षरांना A = 1 Z = 26 क्रमांक द्या आणि पहिल्या जोडीत प्रत्येक जागी किती उडी"
-   ],
+   "title": "अक्षरमाला: क्रमांक व विरुद्ध अक्षरे",
+   "goal": "अक्षर सहसंबंधाचा पाया",
+   "min": 4,
    "blocks": [
     {
-     "t": "trick",
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 432 88\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"10\" y1=\"45\" x2=\"425\" y2=\"45\" stroke=\"#888\" stroke-width=\"2\"/><circle cx=\"17.95\" cy=\"45\" r=\"2\" fill=\"#888\" stroke=\"#888\" stroke-width=\"2\"/><circle cx=\"33.85\" cy=\"45\" r=\"2\" fill=\"#888\" stroke=\"#888\" stroke-width=\"2\"/><circle cx=\"49.75\" cy=\"45\" r=\"2\" fill=\"#888\" stroke=\"#888\" stroke-width=\"2\"/><circle cx=\"65.65\" cy=\"45\" r=\"2\" fill=\"#888\" stroke=\"#888\" stroke-width=\"2\"/><circle cx=\"81.55\" cy=\"45\" r=\"12\" fill=\"#fdebd0\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"81.55\" y=\"50\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"15\">E</text><text x=\"81.55\" y=\"76\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"14\">5</text><circle cx=\"97.45\" cy=\"45\" r=\"2\" fill=\"#888\" stroke=\"#888\" stroke-width=\"2\"/><circle cx=\"113.35000000000001\" cy=\"45\" r=\"2\" fill=\"#888\" stroke=\"#888\" stroke-width=\"2\"/><circle cx=\"129.25\" cy=\"45\" r=\"2\" fill=\"#888\" stroke=\"#888\" stroke-width=\"2\"/><circle cx=\"145.15\" cy=\"45\" r=\"2\" fill=\"#888\" stroke=\"#888\" stroke-width=\"2\"/><circle cx=\"161.05\" cy=\"45\" r=\"12\" fill=\"#fdebd0\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"161.05\" y=\"50\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"15\">J</text><text x=\"161.05\" y=\"76\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"14\">10</text><circle cx=\"176.95000000000002\" cy=\"45\" r=\"2\" fill=\"#888\" stroke=\"#888\" stroke-width=\"2\"/><circle cx=\"192.85\" cy=\"45\" r=\"2\" fill=\"#888\" stroke=\"#888\" stroke-width=\"2\"/><circle cx=\"208.75\" cy=\"45\" r=\"2\" fill=\"#888\" stroke=\"#888\" stroke-width=\"2\"/><circle cx=\"224.65\" cy=\"45\" r=\"2\" fill=\"#888\" stroke=\"#888\" stroke-width=\"2\"/><circle cx=\"240.55\" cy=\"45\" r=\"12\" fill=\"#fdebd0\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"240.55\" y=\"50\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"15\">O</text><text x=\"240.55\" y=\"76\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"14\">15</text><circle cx=\"256.45000000000005\" cy=\"45\" r=\"2\" fill=\"#888\" stroke=\"#888\" stroke-width=\"2\"/><circle cx=\"272.35\" cy=\"45\" r=\"2\" fill=\"#888\" stroke=\"#888\" stroke-width=\"2\"/><circle cx=\"288.25\" cy=\"45\" r=\"2\" fill=\"#888\" stroke=\"#888\" stroke-width=\"2\"/><circle cx=\"304.15000000000003\" cy=\"45\" r=\"2\" fill=\"#888\" stroke=\"#888\" stroke-width=\"2\"/><circle cx=\"320.05\" cy=\"45\" r=\"12\" fill=\"#fdebd0\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"320.05\" y=\"50\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"15\">T</text><text x=\"320.05\" y=\"76\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"14\">20</text><circle cx=\"335.95\" cy=\"45\" r=\"2\" fill=\"#888\" stroke=\"#888\" stroke-width=\"2\"/><circle cx=\"351.85\" cy=\"45\" r=\"2\" fill=\"#888\" stroke=\"#888\" stroke-width=\"2\"/><circle cx=\"367.75\" cy=\"45\" r=\"2\" fill=\"#888\" stroke=\"#888\" stroke-width=\"2\"/><circle cx=\"383.65000000000003\" cy=\"45\" r=\"2\" fill=\"#888\" stroke=\"#888\" stroke-width=\"2\"/><circle cx=\"399.55\" cy=\"45\" r=\"12\" fill=\"#fdebd0\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"399.55\" y=\"50\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"15\">Y</text><text x=\"399.55\" y=\"76\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"14\">25</text><circle cx=\"415.45\" cy=\"45\" r=\"2\" fill=\"#888\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"216\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"14\">EJOTY: पाचच्या पाढ्यातील अक्षरे</text></svg>",
+       "say": "ई, जे, ओ, टी, वाय ही अक्षरे पाच, दहा, पंधरा, वीस व पंचवीस क्रमांकावर आहेत. यांपासून मोजले की कोणत्याही अक्षराचा क्रमांक लगेच मिळतो."
+      },
+      {
+       "svg": "<svg viewBox=\"0 0 432 132\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"8\" y=\"24\" width=\"32\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"24\" y=\"45\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">A</text><text x=\"24\" y=\"17\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">1</text><rect x=\"8\" y=\"62\" width=\"32\" height=\"30\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"24\" y=\"83\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">Z</text><text x=\"24\" y=\"108\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">26</text><rect x=\"40\" y=\"24\" width=\"32\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"56\" y=\"45\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">B</text><text x=\"56\" y=\"17\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">2</text><rect x=\"40\" y=\"62\" width=\"32\" height=\"30\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"56\" y=\"83\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">Y</text><text x=\"56\" y=\"108\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">25</text><rect x=\"72\" y=\"24\" width=\"32\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"88\" y=\"45\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">C</text><text x=\"88\" y=\"17\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">3</text><rect x=\"72\" y=\"62\" width=\"32\" height=\"30\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"88\" y=\"83\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">X</text><text x=\"88\" y=\"108\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">24</text><rect x=\"104\" y=\"24\" width=\"32\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"120\" y=\"45\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">D</text><text x=\"120\" y=\"17\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">4</text><rect x=\"104\" y=\"62\" width=\"32\" height=\"30\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"120\" y=\"83\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">W</text><text x=\"120\" y=\"108\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">23</text><rect x=\"136\" y=\"24\" width=\"32\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"152\" y=\"45\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">E</text><text x=\"152\" y=\"17\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">5</text><rect x=\"136\" y=\"62\" width=\"32\" height=\"30\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"152\" y=\"83\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">V</text><text x=\"152\" y=\"108\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">22</text><rect x=\"168\" y=\"24\" width=\"32\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"184\" y=\"45\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">F</text><text x=\"184\" y=\"17\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">6</text><rect x=\"168\" y=\"62\" width=\"32\" height=\"30\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"184\" y=\"83\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">U</text><text x=\"184\" y=\"108\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">21</text><rect x=\"200\" y=\"24\" width=\"32\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"216\" y=\"45\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">G</text><text x=\"216\" y=\"17\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">7</text><rect x=\"200\" y=\"62\" width=\"32\" height=\"30\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"216\" y=\"83\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">T</text><text x=\"216\" y=\"108\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">20</text><rect x=\"232\" y=\"24\" width=\"32\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"248\" y=\"45\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">H</text><text x=\"248\" y=\"17\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">8</text><rect x=\"232\" y=\"62\" width=\"32\" height=\"30\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"248\" y=\"83\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">S</text><text x=\"248\" y=\"108\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">19</text><rect x=\"264\" y=\"24\" width=\"32\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"280\" y=\"45\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">I</text><text x=\"280\" y=\"17\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">9</text><rect x=\"264\" y=\"62\" width=\"32\" height=\"30\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"280\" y=\"83\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">R</text><text x=\"280\" y=\"108\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">18</text><rect x=\"296\" y=\"24\" width=\"32\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"312\" y=\"45\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">J</text><text x=\"312\" y=\"17\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">10</text><rect x=\"296\" y=\"62\" width=\"32\" height=\"30\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"312\" y=\"83\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">Q</text><text x=\"312\" y=\"108\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">17</text><rect x=\"328\" y=\"24\" width=\"32\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"344\" y=\"45\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">K</text><text x=\"344\" y=\"17\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">11</text><rect x=\"328\" y=\"62\" width=\"32\" height=\"30\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"344\" y=\"83\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">P</text><text x=\"344\" y=\"108\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">16</text><rect x=\"360\" y=\"24\" width=\"32\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"376\" y=\"45\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">L</text><text x=\"376\" y=\"17\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">12</text><rect x=\"360\" y=\"62\" width=\"32\" height=\"30\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"376\" y=\"83\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">O</text><text x=\"376\" y=\"108\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">15</text><rect x=\"392\" y=\"24\" width=\"32\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"408\" y=\"45\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">M</text><text x=\"408\" y=\"17\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">13</text><rect x=\"392\" y=\"62\" width=\"32\" height=\"30\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"408\" y=\"83\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">N</text><text x=\"408\" y=\"108\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">14</text><text x=\"216\" y=\"127\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"13\">वर-खाली = विरुद्ध अक्षरे, बेरीज 27</text></svg>",
+       "say": "वरच्या ओळीतील अक्षर व त्याखालील अक्षर ही विरुद्ध अक्षरे आहेत. त्यांच्या क्रमांकांची बेरीज सत्तावीस असते."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "अक्षरमाला: क्रमांक व विरुद्ध अक्षरे",
      "items": [
+      "**EJOTY** पाठ करा: 5, 10, 15, 20, 25.",
+      "R चा क्रमांक: T = 20, त्याआधी दोन → 18.",
+      "विरुद्ध अक्षराचा क्रमांक = 27 − क्रमांक. K = 11 → 16 = P.",
+      "Z च्या पुढे पुन्हा A येते. Y + 3 = B. A च्या मागे Z. B − 3 = Y."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "अक्षर सहसंबंध: सारखी व वेगळी उडी",
+   "goal": "प्रत्येक अक्षराखाली उडी लिहा",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 432 134\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"129\" y=\"8\" width=\"34\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"146\" y=\"29\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">K</text><line x1=\"146\" y1=\"40\" x2=\"146.0\" y2=\"65.0\" stroke=\"#1e7d32\" stroke-width=\"2\"/><polygon points=\"146,72 142.1,63.9 149.9,63.9\" fill=\"#1e7d32\"/><text x=\"151\" y=\"60\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"12\">+7</text><rect x=\"129\" y=\"74\" width=\"34\" height=\"30\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"146\" y=\"95\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">R</text><rect x=\"199\" y=\"8\" width=\"34\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"216\" y=\"29\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">N</text><line x1=\"216\" y1=\"40\" x2=\"216.0\" y2=\"65.0\" stroke=\"#1e7d32\" stroke-width=\"2\"/><polygon points=\"216,72 212.1,63.9 219.9,63.9\" fill=\"#1e7d32\"/><text x=\"221\" y=\"60\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"12\">−8</text><rect x=\"199\" y=\"74\" width=\"34\" height=\"30\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"216\" y=\"95\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">F</text><rect x=\"269\" y=\"8\" width=\"34\" height=\"30\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"286\" y=\"29\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">M</text><line x1=\"286\" y1=\"40\" x2=\"286.0\" y2=\"65.0\" stroke=\"#1e7d32\" stroke-width=\"2\"/><polygon points=\"286,72 282.1,63.9 289.9,63.9\" fill=\"#1e7d32\"/><text x=\"291\" y=\"60\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"12\">+9</text><rect x=\"269\" y=\"74\" width=\"34\" height=\"30\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"286\" y=\"95\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"17\">V</text><text x=\"216\" y=\"126\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"13\">SVC ला हीच उडी लावा: ZNL</text></svg>",
+       "say": "पहिल्या अक्षराला सात पुढे, दुसऱ्याला आठ मागे, तिसऱ्याला नऊ पुढे अशी उडी आहे. तीच उडी एस व्ही सी ला लावली की झेड एन एल मिळते."
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "title": "उडीचे प्रकार",
+     "head": [
+      "जोडी",
+      "उडी",
+      "दुसरी जोडी"
+     ],
+     "rows": [
       [
-       "सोपी पद्धत",
-       "FSL उलटे = LSF → NUH (प्रत्येक अक्षर +2). IXO → OXI → QZK."
+       "DRAC : JXGI",
+       "सर्वांना +6",
+       "TSOP : ZYUV"
+      ],
+      [
+       "MLIF : HGDA",
+       "सर्वांना −5",
+       "KLIM : FGDH"
+      ],
+      [
+       "EPKT : JSPW",
+       "+5, +3 आलटून-पालटून",
+       "QBHE : VEMH"
+      ],
+      [
+       "NOT : MLO",
+       "−1, −3, −5",
+       "CUP : BRK"
+      ],
+      [
+       "G : O",
+       "क्रमांक × 2 + 1",
+       "K : W"
+      ],
+      [
+       "AD : FL",
+       "पहिले +5, दुसरे × 3",
+       "KH : PX"
       ]
      ]
     },
     {
      "t": "points",
-     "title": "परीक्षेत",
+     "title": "लक्षात घ्या",
      "items": [
-      "विरुद्ध जोड्या: A–Z, B–Y, C–X, D–W, E–V (बेरीज 27)."
+      "पहिल्या अक्षराची उडी काढा व तेवढ्यावरच पर्याय गाळा. बहुधा एक-दोनच पर्याय उरतात.",
+      "उडी सारखी नसेल तर ती **क्रमांकांवरचा गुणाकार** आहे का ते पाहा."
      ]
     }
    ],
+   "n": 11,
+   "keys": [
+    "letterAnalogy"
+   ]
+  },
+  {
+   "t": "step",
+   "title": "अक्षर सहसंबंध: विरुद्ध अक्षरे व उलटा क्रम",
+   "goal": "उडी वेडीवाकडी दिसली की हे तपासा",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "अक्षर सहसंबंध: विरुद्ध अक्षरे व उलटा क्रम",
+     "items": [
+      "**विरुद्ध अक्षरे:** PUNE : KFMV. P-K, U-F, N-M, E-V या विरुद्ध जोड्या आहेत. म्हणून NIRA चे MRIZ.",
+      "**उलटा क्रम व उडी:** CUP चे उलटे PUC, प्रत्येकाला +1 → QVD. म्हणून MAP चे QBN.",
+      "**विरुद्ध व मग उडी:** AZXC चे विरुद्ध ZACX. प्रत्येकाला +13 → MNPK. याच नियमाने DWUF चे JQSH.",
+      "हाच नियम एका पायरीत: नवा क्रमांक = 40 − जुना क्रमांक. उत्तर 26 पेक्षा मोठे आले तर 26 वजा करा.",
+      "**क्रमांकांची बेरीज:** CAT : 24, कारण 3 + 1 + 20 = 24. म्हणून DOG : 26."
+     ]
+    },
+    {
+     "t": "points",
+     "title": "लक्षात घ्या",
+     "items": [
+      "दुसऱ्या गटातील अक्षरांच्या जोड्या करून बेरीज 27 येते का ते पाहा. येत असेल तर विरुद्ध अक्षरांचाच नियम.",
+      "पहिल्या जोडीचे शेवटचे अक्षर व दुसऱ्या पदाचे पहिले अक्षर जवळ असतील, तर क्रम **उलटा** आहे."
+     ]
+    }
+   ],
+   "n": 12,
    "keys": [
     "r7letterAnalogy2"
    ]
   },
   {
    "t": "step",
-   "title": "शब्द सहसंबंध — रत्न-रंग, महोत्सव-वर्षे, दिन-दिनांक, प्रमुख-संस्था, व्यक्ती-साधन, प्राणी-आवाज, समूह, समानार्थी",
-   "goal": "नियम समजून घ्या",
+   "title": "नियम कोणत्या क्रमाने तपासायचे",
+   "goal": "वेळ वाया घालवू नका",
    "min": 2,
-   "say": [
-    "पहिल्या जोडीचे नाते एका वाक्यात सांगा (\"पाचूचा रंग हिरवा असतो\"), आणि तेच वाक्य दुसऱ्या जोडीला लावा."
-   ],
    "blocks": [
     {
-     "t": "trick",
-     "items": [
+     "t": "table",
+     "title": "तपासण्याचा क्रम",
+     "head": [
+      "प्रकार",
+      "पहिले",
+      "मग",
+      "शेवटी"
+     ],
+     "rows": [
       [
-       "सोपी पद्धत",
-       "सिंह : गर्जना — प्राणी व त्याचा आवाज. हत्ती : चीत्कार — हेच नाते, त्याच क्रमाने."
+       "संख्या",
+       "बेरीज, पट",
+       "वर्ग, घन, ± 1",
+       "अंकांची बेरीज, गुणाकार"
+      ],
+      [
+       "अक्षरे",
+       "सारखी उडी",
+       "वेगळी उडी",
+       "विरुद्ध, उलटा क्रम"
+      ],
+      [
+       "शब्द",
+       "कार्य, प्रकार",
+       "भाग व पूर्ण",
+       "माहितीचे नाते"
       ]
      ]
     },
     {
      "t": "points",
-     "title": "परीक्षेत",
+     "title": "लक्षात घ्या",
      "items": [
-      "नाते: रंग, वर्षे, दिनांक, प्रमुख, साधन, आवाज, समूह, समानार्थी — यादी लक्षात ठेवा."
+      "एका प्रश्नाला 40 सेकंदांपेक्षा जास्त वेळ देऊ नका. खूण करून पुढे जा व शेवटी परत या."
      ]
     }
    ],
-   "keys": [
-    "r7wordAnalogy2"
-   ]
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "सूत्रे",
+   "goal": "सर्व सूत्रे एका तक्त्यात",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "सूत्रे",
+     "head": [
+      "काय",
+      "सूत्र",
+      "चिन्हे / एकक"
+     ],
+     "rows": [
+      [
+       "विरुद्ध अक्षर",
+       "27 − क्रमांक",
+       "A = 1, Z = 26"
+      ],
+      [
+       "लगतचा गुणाकार",
+       "n × (n + 1)",
+       "12 × 13 = 156"
+      ],
+      [
+       "वर्गाजवळच्या संख्या",
+       "n² + 1, n² − 1",
+       "63 = 8² − 1"
+      ],
+      [
+       "घनाजवळच्या संख्या",
+       "n³ + 1, n³ − 1",
+       "28 = 3³ + 1"
+      ],
+      [
+       "घन व वर्ग",
+       "n³ − n², n³ + n² + n",
+       "448 = 8³ − 8²"
+      ],
+      [
+       "Z ओलांडल्यावर",
+       "क्रमांक − 26",
+       "Y + 3 = 28 → 2 = B"
+      ]
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "परीक्षेतील प्रश्नप्रकार व पद्धत",
+   "goal": "प्रश्न ओळखा, मग पद्धत वापरा",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "प्रश्नप्रकार",
+     "head": [
+      "प्रश्नप्रकार",
+      "कसा ओळखायचा",
+      "पद्धत"
+     ],
+     "rows": [
+      [
+       "शब्द सहसंबंध",
+       "दोन ओळखीचे शब्द",
+       "नात्याचे वाक्य करा"
+      ],
+      [
+       "राशी व एकक",
+       "विज्ञानातील शब्द",
+       "एककांचा तक्ता आठवा"
+      ],
+      [
+       "संख्या जोडी",
+       "दुसरी संख्या मोठी",
+       "बेरीज → पट → वर्ग → घन"
+      ],
+      [
+       "अंकांवर नियम",
+       "दुसरी संख्या लहान",
+       "अंकांची बेरीज, गुणाकार, घन"
+      ],
+      [
+       "अक्षरगट",
+       "तीन-चार अक्षरे",
+       "प्रत्येक अक्षराची उडी लिहा"
+      ],
+      [
+       "विरुद्ध अक्षरे",
+       "उडी वेडीवाकडी",
+       "बेरीज 27 तपासा"
+      ],
+      [
+       "तिसरे पद शोधा",
+       "? तिसऱ्या जागी",
+       "पर्यायांना नियम लावा"
+      ]
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "सोडवलेली उदाहरणे",
+   "goal": "प्रत्येक पायरी पाहा",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "सोडवलेली उदाहरणे",
+     "head": [
+      "प्रश्न",
+      "पायऱ्या → उत्तर"
+     ],
+     "rows": [
+      [
+       "BAT : FEX : : PEN : ?",
+       "B → F, A → E, T → X. प्रत्येक उडी +4. P → T, E → I, N → R. उत्तर → **TIR**."
+      ],
+      [
+       "11 : 1332 : : 9 : ?",
+       "11³ = 1331, म्हणून नियम n³ + 1. 9³ + 1 = 729 + 1 → **730**."
+      ],
+      [
+       "LION : ORLM : : GOAT : ?",
+       "L-O, I-R, O-L, N-M विरुद्ध अक्षरे. G-T, O-L, A-Z, T-G. उत्तर → **TLZG**."
+      ],
+      [
+       "58 : 18 : : 73 : ?",
+       "5 × 8 = 40 व 58 − 40 = 18. 7 × 3 = 21 व 73 − 21 → **52**."
+      ],
+      [
+       "240 : 15 : : 182 : ?",
+       "240 = 15 × 16, म्हणजे लहान अवयव. 182 = 13 × 14. उत्तर → **13**."
+      ],
+      [
+       "ROSE : TNUD : : LAMP : ?",
+       "उडी +2, −1, +2, −1. L → N, A → Z, M → O, P → O. उत्तर → **NZOO**."
+      ],
+      [
+       "7 : 294 : : 12 : ?",
+       "343 − 49 = 294, म्हणजे घन − वर्ग. 1728 − 144 → **1584**."
+      ],
+      [
+       "CUP : QVD : : MAP : ?",
+       "CUP उलटे PUC, प्रत्येकाला +1 → QVD. MAP उलटे PAM, +1 → **QBN**."
+      ],
+      [
+       "सरपंच : ग्रामपंचायत : : महापौर : ?",
+       "सरपंच हा ग्रामपंचायतीचा प्रमुख. महापौर ज्या संस्थेचा प्रमुख ती → **महानगरपालिका**."
+      ],
+      [
+       "? : 58 : : 73 : 52",
+       "नियम: संख्या − अंकांचा गुणाकार. 94 − 36 = 58. उत्तर → **94**."
+      ]
+     ]
+    }
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "स्वतः सोडवा",
+   "goal": "उत्तर झाकून सोडवा",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "14 प्रश्न, उत्तर कंसात",
+     "items": [
+      "15 : 225 : : 18 : ? (324)",
+      "9 : 80 : : 14 : ? (195)",
+      "6 : 222 : : 5 : ?  नियम घन + संख्या (130)",
+      "342 : 18 : : 210 : ?  लहान अवयव (14)",
+      "TIGER : RGECP : : HORSE : ? (FMPQC)",
+      "NMMS या शब्दाचे विरुद्ध अक्षरांत रूप कोणते? (MNNH)",
+      "867 : 21 : : 594 : ?  अंकांची बेरीज (18)",
+      "दाब : पास्कल : : वारंवारता : ? (हर्ट्झ)",
+      "रौप्यमहोत्सव : 25 : : अमृतमहोत्सव : ? (75)",
+      "पक्षी : थवा : : किल्ल्या : ? (जुडगा)",
+      "H : S : : D : ? (W)",
+      "C : 9 : : F : ?  क्रमांकाचा वर्ग (36)",
+      "पाचू : हिरवा : : पुष्कराज : ? (पिवळा)",
+      "14 : 35 : : 22 : ?  2.5 पट (55)"
+     ]
+    }
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "उजळणी: एका पानात संपूर्ण धडा",
+   "goal": "परीक्षेआधी 2 मिनिटे",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "हे आठवले तर धडा पक्का",
+     "items": [
+      "नाते एका नेमक्या वाक्यात सांगा.",
+      "क्रम तोच ठेवा: आधी प्राणी असेल तर दुसऱ्या जोडीतही आधी प्राणी.",
+      "संख्या: बेरीज → पट → वर्ग → घन → अंक.",
+      "1 ते 25 चे वर्ग व 1 ते 12 चे घन पाठ हवेत.",
+      "EJOTY = 5, 10, 15, 20, 25.",
+      "विरुद्ध अक्षरांची बेरीज 27.",
+      "नियम पहिल्या जोडीवर तपासा, मगच दुसरीला लावा."
+     ]
+    }
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "झटपट युक्त्या",
+   "goal": "पेपरमध्ये वेळ वाचवा",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "एका अक्षरावर उत्तर",
+       "फक्त पहिल्या अक्षराची उडी काढा. जुळणारे पर्यायच ठेवा."
+      ],
+      [
+       "लगतचा गुणाकार ओळखा",
+       "संख्येचे वर्गमूळ अंदाजे काढा. 552 चे सुमारे 23.5, म्हणून 23 × 24."
+      ],
+      [
+       "विरुद्ध जोड्या शब्दांत",
+       "AZ, BY, CX, DW, EV, FU, GT, HS, IR, JQ, KP, LO, MN."
+      ],
+      [
+       "शेवटचा अंक",
+       "9³ + 1 चा शेवटचा अंक 0. फक्त शेवटचा अंक पाहून पर्याय गाळा."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 19
   },
   {
    "t": "trap",
    "title": "इथे चूक होते",
    "items": [
-    "पर्याय B (चालणे) ओळखीचा शब्द आहे, पण \"कान → चालणे\" हे नातं \"अवयव → त्याचे काम\" नाही. दोन्ही जोड्यांत नातं एकच हवं.",
-    "पर्याय A (26) \"x² + 1\" या नियमाने येतो. पण तो नियम 6 ला लावला तर 37 येतं, 216 नाही — म्हणून तो चुकीचा.",
-    "पर्याय D (RQ): अक्षरं बरोबर, क्रम उलटा. पहिल्या जोडीत क्रम उलटत नाही.",
-    "पर्याय B (न्यूटन) मोहात पाडतो: न्यूटन हे बल चे एकक, लांबी चे नव्हे.",
-    "पर्याय B (159600) मोहात पाडतो. \"संख्या × (संख्या − 1)\" हा नियम (400 × 399). पण पहिल्या जोडीत 484 × 483 = 233772. 22 नव्हे.",
-    "पर्याय D (RCL) मोहात पाडतो: प्रत्येक अक्षराचे विरुद्ध अक्षर घेतले — पण पहिल्या जोडीत FSL चे विरुद्ध UHO, NUH नव्हे.",
-    "पर्याय C (चीत्कार : हत्ती) मोहात पाडतो: नाते बरोबर पण क्रम उलटा — पहिल्या जोडीत आधी \"सिंह\" (मग \"गर्जना\")."
+    "नाते बरोबर पण क्रम उलटा असलेला पर्याय मुद्दाम दिलेला असतो.",
+    "नियम पहिल्या जोडीला पूर्ण बसतो का ते न पाहता लावू नका.",
+    "अंकांची बेरीज जुळली म्हणून थांबू नका. त्या नियमाचे उत्तर पर्यायांत हवे.",
+    "Z नंतर पुन्हा A येते हे विसरू नका.",
+    "विरुद्ध अक्षर काढताना 26 मधून नव्हे, 27 मधून वजा करा."
    ]
   }
- ]
+ ],
+ "full": 1
 }

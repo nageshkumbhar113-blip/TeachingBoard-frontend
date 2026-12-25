@@ -1,0 +1,927 @@
+{
+ "id": "n8h_equal",
+ "lesson": "समतेचा लढा",
+ "full": 1,
+ "title": "Struggle for Equality",
+ "sub": "Movements of farmers, workers, socialists, communists, women and Dalits; work of Shahu Maharaj, Dr. Ambedkar and V. R. Shinde",
+ "read_min": 50,
+ "paper_q": "About 1 questions",
+ "src": "Balbharati Std 7-8 (own words); past NMMS papers 2020-2026",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Person → Work",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_h_equal_what",
+      "n8f_h_equal_who",
+      "n8f_h_equal_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Event / institution → Year",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_h_equal_what",
+      "n8f_h_equal_who",
+      "n8f_h_equal_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Correct / wrong statement",
+     "form": "Statements",
+     "keys": [
+      "n8f_h_equal_ok",
+      "n8f_h_equal_bad",
+      "n8f_h_equal_two",
+      "n8f_h_equal_all"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Correct order",
+     "form": "Put in order",
+     "keys": [
+      "n8f_h_equal_order"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Mixed questions of this topic",
+     "form": "Extra practice",
+     "keys": [
+      "tc_hi_mod_who",
+      "tc_hi_mod_what",
+      "tc_hi_mod_match",
+      "tc_hi_mod_stmt",
+      "tc_hi_mod_order",
+      "tc_hi_mod_ok",
+      "tc_hi_mod_bad",
+      "tc_hi_mod_tf",
+      "tc_hi_mod_two",
+      "tc_hi_mah_who",
+      "tc_hi_mah_what",
+      "tc_hi_mah_match",
+      "tc_hi_mah_stmt",
+      "tc_hi_mah_order",
+      "tc_hi_mah_ok",
+      "tc_hi_mah_bad",
+      "tc_hi_mah_tf",
+      "tc_hi_mah_two"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "How the paper asks it",
+   "goal": "6 past questions, 2020-21, 2021-22, 2022-23, 2023-24, 2024-25",
+   "min": 2,
+   "blocks": [],
+   "say": [
+    "Past NMMS papers have asked 6 questions on this lesson. All of them are given at the end with solutions."
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Struggle for Equality",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Peasant movement and Sane Guruji"
+      },
+      {
+       "h": "Workers: from Lokhande to AITUC"
+      },
+      {
+       "h": "Socialist and communist movements"
+      },
+      {
+       "h": "Women's movement and the first women doctors"
+      },
+      {
+       "h": "Dalit movement: Walangkar, Kamble, Shinde"
+      },
+      {
+       "h": "Rajarshi Shahu Maharaj"
+      },
+      {
+       "h": "Dr. Babasaheb Ambedkar"
+      }
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Definitions",
+     "items": [
+      "**Equality:** the same rights and the same chances for all people.",
+      "**Feudalism:** a system in which big landlords have power over common people.",
+      "**Socialism:** the thought of building society on economic and social equality.",
+      "**Communism:** the thought of Karl Marx. In it the means of production belong to the whole society.",
+      "**Untouchability:** the unjust custom of keeping people away as impure because of their birth.",
+      "**Balutedari:** the system in which the caste decided the occupation of a person in the village.",
+      "**Public water place:** a well or a lake from where people take water.",
+      "**Reservation:** seats kept aside for the sections of society that were left behind."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "What is the struggle for equality?",
+   "goal": "Equality along with freedom",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 200\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><text x=\"215\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Five streams of the struggle for equality</text><rect x=\"105\" y=\"32\" width=\"220\" height=\"30\" rx=\"7\" fill=\"#f9e79f\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"51\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Struggle for equality</text><line x1=\"215\" y1=\"62\" x2=\"215\" y2=\"74\" stroke=\"#666\" stroke-width=\"2\"/><rect x=\"6\" y=\"88\" width=\"134\" height=\"46\" rx=\"7\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"73\" y=\"107\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Farmers</text><text x=\"73\" y=\"123\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">movement</text><line x1=\"215\" y1=\"74\" x2=\"73\" y2=\"74\" stroke=\"#666\" stroke-width=\"2\"/><line x1=\"73\" y1=\"74\" x2=\"73.0\" y2=\"80.0\" stroke=\"#666\" stroke-width=\"2\"/><polygon points=\"73,87 69.1,78.9 76.9,78.9\" fill=\"#666\"/><rect x=\"148\" y=\"88\" width=\"134\" height=\"46\" rx=\"7\" fill=\"#fdebd0\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"107\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Workers</text><text x=\"215\" y=\"123\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">movement</text><line x1=\"215\" y1=\"74\" x2=\"215\" y2=\"74\" stroke=\"#666\" stroke-width=\"2\"/><line x1=\"215\" y1=\"74\" x2=\"215.0\" y2=\"80.0\" stroke=\"#666\" stroke-width=\"2\"/><polygon points=\"215,87 211.1,78.9 218.9,78.9\" fill=\"#666\"/><rect x=\"290\" y=\"88\" width=\"134\" height=\"46\" rx=\"7\" fill=\"#d5f5e3\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"357\" y=\"107\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Socialist and</text><text x=\"357\" y=\"123\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Communist</text><line x1=\"215\" y1=\"74\" x2=\"357\" y2=\"74\" stroke=\"#666\" stroke-width=\"2\"/><line x1=\"357\" y1=\"74\" x2=\"357.0\" y2=\"80.0\" stroke=\"#666\" stroke-width=\"2\"/><polygon points=\"357,87 353.1,78.9 360.9,78.9\" fill=\"#666\"/><rect x=\"77\" y=\"143\" width=\"134\" height=\"46\" rx=\"7\" fill=\"#f4ecf7\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"144\" y=\"162\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Women</text><text x=\"144\" y=\"178\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">movement</text><rect x=\"219\" y=\"143\" width=\"134\" height=\"46\" rx=\"7\" fill=\"#fadbd8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"286\" y=\"162\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Dalit</text><text x=\"286\" y=\"178\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">movement</text></svg>",
+       "say": "The struggle for equality had five streams: farmers, workers, socialists and communists, women, and Dalits."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "What is the struggle for equality?",
+     "items": [
+      "The freedom struggle stood on the broad idea of the **emancipation of man**.",
+      "So along with foreign rule, people also opposed **feudalism, social inequality and economic exploitation**."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Peasant movement",
+   "goal": "From indigo to the Kisan Sabha",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Peasant movement",
+     "items": [
+      "The Government protected landlords and money lenders. They were unjust to the farmers.",
+      "**Bengal:** revolt against the forced growing of indigo. **Deenbandhu Mitra** showed the misery of the farmers in the play **\"Neel Darpan\"**.",
+      "**1875:** farmers of Maharashtra revolted against landlords and money lenders.",
+      "**1918, Uttar Pradesh:** Kisan Sabha led by **Baba Ramchandra**.",
+      "**Kerala:** revolt of the Mopla farmers. The Government crushed it.",
+      "**1936:** Akhil Bharatiya Kisan Sabha, by the initiative of Prof. **N. G. Ranga**. President: **Swami Sahajananda Saraswati**.",
+      "**1936, Faizpur:** session of the Congress in a rural area. Thousands of farmers came."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Sane Guruji",
+   "goal": "Friend of farmers, workers and Dalits",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Sane Guruji",
+     "items": [
+      "**1938:** heavy rain destroyed the crops in eastern Khandesh. He held meetings, processions and marches to get the land revenue waived.",
+      "President of the Mill Workers Union at **Amalner**.",
+      "He went on a **fast unto death** to open the **Vitthal temple** at Pandharpur to the Dalits."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Workers' movement",
+   "goal": "From Lokhande to AITUC",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Workers' movement",
+     "items": [
+      "Textile mills and railways began in the second half of the 19th century. **Sashipada Banerjee** and **Lokhande** organised workers at the local level.",
+      "**Narayan Meghaji Lokhande:** **Father** of the Indian Workers Movement. Native place: Kanhesar near Saswad.",
+      "**1890:** Bombay Mill Hands Association. From **10 June 1890** a **weekly holiday on Sunday**.",
+      "**1899:** strike of the GIP Railway workers.",
+      "**1920:** **AITUC**, the All India Trade Union Congress. **N. M. Joshi** had a major role. First President: **Lala Lajpat Rai**.",
+      "**1928:** the mill workers of Mumbai were on strike for **six months**."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Socialist movement",
+   "goal": "Young members of the Congress",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Socialist movement",
+     "items": [
+      "The young men decided to form a party while they were in the **Nashik jail**.",
+      "**1934:** Congress Socialist Party.",
+      "Leaders: Acharya **Narendra Dev**, **Jayprakash Narayan**, **Minoo Masani**, Dr. **Ram Manohar Lohia**.",
+      "The young socialists were in the front in the movement of 1942."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Communist movement",
+   "goal": "The thought of Marx in India",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Communist movement",
+     "items": [
+      "**1881:** Lokmanya Tilak wrote an article on Marx.",
+      "**Manvendra Nath Roy** was active in the international communist movement.",
+      "**1925:** the Communist Party was formed in India.",
+      "**Meerut Conspiracy Case:** Shripad Amrut Dange, Muzaffar Ahmed, Keshav Neelkanth Joglekar. Charge: a plot to overthrow British rule.",
+      "Even after the case, communism kept its influence on the workers' movement."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Women's movement",
+   "goal": "From reformers to women leaders",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Women's movement",
+     "items": [
+      "First, male reformers took the initiative. In the course of time **women leaders** came forward.",
+      "Pandita Ramabai: **Arya Mahila Samaj** and Sharda Sadan. Ramabai Ranade: Seva Sadan.",
+      "**1904:** Bharat Mahila Parishad. **1927:** All India Women's Conference.",
+      "Demands: **right to inheritance** and **right to vote**.",
+      "After the Act of 1935 women came into the provincial ministries. The Constitution states the **equality of men and women**."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Two first women doctors",
+     "head": [
+      "Doctor",
+      "Known as",
+      "More"
+     ],
+     "rows": [
+      [
+       "Dr. Anandibai Joshi",
+       "First Indian woman doctor",
+       "M.D. in March 1886; died in Pune on 16 February 1887"
+      ],
+      [
+       "Dr. Rakhmabai Save",
+       "First to practise as a doctor in India",
+       "Red Cross branch at Rajkot; lectures on health"
+      ]
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Early leaders of the Dalit movement",
+   "goal": "In the footsteps of Phule",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Early leaders of the Dalit movement",
+     "items": [
+      "The awakening began with Mahatma Phule and **Narayan Guru**.",
+      "**Gopal Baba Walangkar:** condemned untouchability in his book \"Vitaal Vidhwansan\" in 1888.",
+      "**Shivram Janba Kamble:** magazine **\"Somavanshiya Mitra\"** from 1 July 1908. He raised his voice for the Muralis, Jogtins and Devadasis.",
+      "**Periyar Ramaswamy:** Tamil Nadu.",
+      "**Justice Party:** South India.",
+      "**Mahatma Gandhi:** said that the religious texts do not support untouchability. He inspired the Harijan Sevak Sangh. Workers: Thakkar Bappa, Appasaheb Patwardhan."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Maharshi Vitthal Ramji Shinde",
+   "goal": "Depressed Classes Mission, 1906",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Maharshi Vitthal Ramji Shinde",
+     "items": [
+      "**Aim 1:** to make the Dalits self-respectful, educated and engaged in work.",
+      "**Aim 2:** to remove the wrong ideas in the minds of the upper castes.",
+      "Marathi schools and work schools at **Parel and Deonar** in Mumbai.",
+      "Satyagraha for entry into the **Parvati temple** at Pune. Farmers' conference of the Dalits. Part in the plan of joint electorates."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Rajarshi Shahu Maharaj",
+   "goal": "The king of equality at Kolhapur",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 158\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><text x=\"215\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Three restrictions broken by Shahu Maharaj</text><rect x=\"6\" y=\"32\" width=\"134\" height=\"28\" rx=\"7\" fill=\"#fadbd8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"73\" y=\"50\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Rotibandi</text><rect x=\"6\" y=\"62\" width=\"134\" height=\"88\" rx=\"7\" fill=\"#fff\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"73\" y=\"80\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">No dining</text><text x=\"73\" y=\"98\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">together</text><text x=\"73\" y=\"116\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">→ Ate food given</text><text x=\"73\" y=\"134\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">by Dalits</text><rect x=\"148\" y=\"32\" width=\"134\" height=\"28\" rx=\"7\" fill=\"#fcf3cf\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"50\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Betibandi</text><rect x=\"148\" y=\"62\" width=\"134\" height=\"88\" rx=\"7\" fill=\"#fff\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"80\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">No inter-caste</text><text x=\"215\" y=\"98\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">marriage</text><text x=\"215\" y=\"116\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">→ Law to</text><text x=\"215\" y=\"134\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">accept it</text><rect x=\"290\" y=\"32\" width=\"134\" height=\"28\" rx=\"7\" fill=\"#d5f5e3\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"357\" y=\"50\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Vyavasaybandi</text><rect x=\"290\" y=\"62\" width=\"134\" height=\"88\" rx=\"7\" fill=\"#fff\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"357\" y=\"80\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Only the work</text><text x=\"357\" y=\"98\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">of the caste</text><text x=\"357\" y=\"116\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">→ Balutedari</text><text x=\"357\" y=\"134\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">ended, 1918</text></svg>",
+       "say": "The caste system had three restrictions: on dining, on marriage and on occupation. Shahu Maharaj broke all three."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Rajarshi Shahu Maharaj",
+     "items": [
+      "He led the Non-Brahmin movement. He supported Dr. Ambedkar.",
+      "He made a revolutionary declaration of **reservation**.",
+      "He made a law for **free and compulsory** primary education.",
+      "**22 February 1918:** a declaration in the Gazette abolished the Balutedari. Now anyone could follow any occupation.",
+      "His view: till the **Betibandi** stays, caste distinction will not be uprooted."
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Dr. Ambedkar: Satyagraha",
+   "goal": "Water, temple and self-respect",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 177\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><text x=\"215\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Work of Dr. Ambedkar</text><rect x=\"105\" y=\"32\" width=\"220\" height=\"46\" rx=\"7\" fill=\"#f9e79f\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"51\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Be educated,</text><text x=\"215\" y=\"67\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">organised, agitated</text><line x1=\"215\" y1=\"78\" x2=\"215\" y2=\"90\" stroke=\"#666\" stroke-width=\"2\"/><rect x=\"6\" y=\"104\" width=\"98.5\" height=\"62\" rx=\"7\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"55.25\" y=\"123\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Satyagraha</text><text x=\"55.25\" y=\"139\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Chavdar Lake,</text><text x=\"55.25\" y=\"155\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Kalaram temple</text><line x1=\"215\" y1=\"90\" x2=\"55.25\" y2=\"90\" stroke=\"#666\" stroke-width=\"2\"/><line x1=\"55.25\" y1=\"90\" x2=\"55.3\" y2=\"96.0\" stroke=\"#666\" stroke-width=\"2\"/><polygon points=\"55.25,103 51.3,94.9 59.2,94.9\" fill=\"#666\"/><rect x=\"112.5\" y=\"104\" width=\"98.5\" height=\"62\" rx=\"7\" fill=\"#fdebd0\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"161.75\" y=\"123\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Newspapers</text><text x=\"161.75\" y=\"139\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Muknayak,</text><text x=\"161.75\" y=\"155\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Janata, Samata</text><line x1=\"215\" y1=\"90\" x2=\"161.75\" y2=\"90\" stroke=\"#666\" stroke-width=\"2\"/><line x1=\"161.75\" y1=\"90\" x2=\"161.8\" y2=\"96.0\" stroke=\"#666\" stroke-width=\"2\"/><polygon points=\"161.75,103 157.8,94.9 165.7,94.9\" fill=\"#666\"/><rect x=\"219\" y=\"104\" width=\"98.5\" height=\"62\" rx=\"7\" fill=\"#d5f5e3\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"268.25\" y=\"123\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Parties</text><text x=\"268.25\" y=\"139\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Ind. Labour Party,</text><text x=\"268.25\" y=\"155\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Federation</text><line x1=\"215\" y1=\"90\" x2=\"268.25\" y2=\"90\" stroke=\"#666\" stroke-width=\"2\"/><line x1=\"268.25\" y1=\"90\" x2=\"268.3\" y2=\"96.0\" stroke=\"#666\" stroke-width=\"2\"/><polygon points=\"268.25,103 264.3,94.9 272.2,94.9\" fill=\"#666\"/><rect x=\"325.5\" y=\"104\" width=\"98.5\" height=\"62\" rx=\"7\" fill=\"#f4ecf7\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"374.75\" y=\"131\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Constitution</text><text x=\"374.75\" y=\"147\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Equality</text><line x1=\"215\" y1=\"90\" x2=\"374.75\" y2=\"90\" stroke=\"#666\" stroke-width=\"2\"/><line x1=\"374.75\" y1=\"90\" x2=\"374.8\" y2=\"96.0\" stroke=\"#666\" stroke-width=\"2\"/><polygon points=\"374.75,103 370.8,94.9 378.7,94.9\" fill=\"#666\"/></svg>",
+       "say": "Dr. Ambedkar worked for equality in four ways: Satyagraha, newspapers, parties and the Constitution."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Dr. Ambedkar: Satyagraha",
+     "items": [
+      "Aim: a society based on **liberty, equality and fraternity**. His view: the caste system must be completely uprooted.",
+      "**July 1924:** Bahishkrut Hitkarini Sabha.",
+      "**Babasaheb Bole** got a bill passed to open the public water places. In reality they were not opened.",
+      "So the Satyagraha at the **Chavdar Lake** took place in **Mahad**. The **Manusmriti**, which supported inequality, was burned.",
+      "**1930:** Satyagraha for entry into the **Kalaram temple** at Nashik. Led by **Karmaveer Dadasaheb Gaikwad**."
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Dr. Ambedkar: parties and Constitution",
+   "goal": "Pen, party and law",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 454\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><text x=\"215\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Timeline</text><line x1=\"102\" y1=\"46\" x2=\"102\" y2=\"430\" stroke=\"#999\" stroke-width=\"3\"/><circle cx=\"102\" cy=\"46\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"102\" cy=\"78\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"102\" cy=\"110\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"102\" cy=\"142\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"102\" cy=\"174\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"102\" cy=\"206\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"102\" cy=\"238\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"102\" cy=\"270\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"102\" cy=\"302\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"102\" cy=\"334\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"102\" cy=\"366\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"102\" cy=\"398\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"102\" cy=\"430\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><rect x=\"8\" y=\"34\" width=\"74\" height=\"24\" rx=\"7\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"45\" y=\"50\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1875</text><text x=\"120\" y=\"50\" fill=\"#222\" font-size=\"13\">Revolt of farmers in Maharashtra</text><rect x=\"8\" y=\"66\" width=\"74\" height=\"24\" rx=\"7\" fill=\"#fdebd0\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"45\" y=\"82\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1888</text><text x=\"120\" y=\"82\" fill=\"#222\" font-size=\"13\">\"Vitaal Vidhwansan\"</text><rect x=\"8\" y=\"98\" width=\"74\" height=\"24\" rx=\"7\" fill=\"#d5f5e3\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"45\" y=\"114\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1890</text><text x=\"120\" y=\"114\" fill=\"#222\" font-size=\"13\">Bombay Mill Hands Association</text><rect x=\"8\" y=\"130\" width=\"74\" height=\"24\" rx=\"7\" fill=\"#f4ecf7\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"45\" y=\"146\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1906</text><text x=\"120\" y=\"146\" fill=\"#222\" font-size=\"13\">Depressed Classes Mission</text><rect x=\"8\" y=\"162\" width=\"74\" height=\"24\" rx=\"7\" fill=\"#fadbd8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"45\" y=\"178\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1918</text><text x=\"120\" y=\"178\" fill=\"#222\" font-size=\"13\">Kisan Sabha; Balutedari ended</text><rect x=\"8\" y=\"194\" width=\"74\" height=\"24\" rx=\"7\" fill=\"#fcf3cf\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"45\" y=\"210\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1920</text><text x=\"120\" y=\"210\" fill=\"#222\" font-size=\"13\">AITUC</text><rect x=\"8\" y=\"226\" width=\"74\" height=\"24\" rx=\"7\" fill=\"#d1f2eb\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"45\" y=\"242\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1924</text><text x=\"120\" y=\"242\" fill=\"#222\" font-size=\"13\">Bahishkrut Hitkarini Sabha</text><rect x=\"8\" y=\"258\" width=\"74\" height=\"24\" rx=\"7\" fill=\"#eaecee\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"45\" y=\"274\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1925</text><text x=\"120\" y=\"274\" fill=\"#222\" font-size=\"13\">Communist Party</text><rect x=\"8\" y=\"290\" width=\"74\" height=\"24\" rx=\"7\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"45\" y=\"306\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1930</text><text x=\"120\" y=\"306\" fill=\"#222\" font-size=\"13\">Kalaram temple Satyagraha</text><rect x=\"8\" y=\"322\" width=\"74\" height=\"24\" rx=\"7\" fill=\"#fdebd0\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"45\" y=\"338\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1934</text><text x=\"120\" y=\"338\" fill=\"#222\" font-size=\"13\">Congress Socialist Party</text><rect x=\"8\" y=\"354\" width=\"74\" height=\"24\" rx=\"7\" fill=\"#d5f5e3\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"45\" y=\"370\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1936</text><text x=\"120\" y=\"370\" fill=\"#222\" font-size=\"13\">Akhil Bharatiya Kisan Sabha</text><rect x=\"8\" y=\"386\" width=\"74\" height=\"24\" rx=\"7\" fill=\"#f4ecf7\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"45\" y=\"402\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1942</text><text x=\"120\" y=\"402\" fill=\"#222\" font-size=\"13\">Scheduled Castes Federation</text><rect x=\"8\" y=\"418\" width=\"74\" height=\"24\" rx=\"7\" fill=\"#fadbd8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"45\" y=\"434\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1956</text><text x=\"120\" y=\"434\" fill=\"#222\" font-size=\"13\">Nagpur: embraces Buddhism</text></svg>",
+       "say": "Follow the events in order, from 1875 up to 1956."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Dr. Ambedkar: parties and Constitution",
+     "items": [
+      "Newspapers: **Muknayak, Bahishkrut Bharat, Janata, Samata**.",
+      "**Independent Labour Party:** opposed the laws that were against the workers.",
+      "**1942:** All India Scheduled Castes Federation.",
+      "Through the **Constitution** he did a great deal for a society based on equality.",
+      "**1956:** at Nagpur he embraced **Buddhism** with countless followers."
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Person → Work",
+   "goal": "12 rows, from the book",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Person → Work",
+     "head": [
+      "Person",
+      "Work",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Deenbandhu Mitra",
+       "Showed the misery of the indigo farmers in the play \"Neel Darpan\"",
+       "Bengal"
+      ],
+      [
+       "Baba Ramchandra",
+       "Kisan Sabha in Uttar Pradesh in 1918",
+       "Organisation of farmers"
+      ],
+      [
+       "Prof. N. G. Ranga",
+       "Akhil Bharatiya Kisan Sabha in 1936",
+       "President: Swami Sahajananda Saraswati"
+      ],
+      [
+       "Sane Guruji",
+       "President of the Mill Workers Union at Amalner; fast to open the Vitthal temple to the Dalits",
+       "Meetings in Khandesh to get the land revenue waived"
+      ],
+      [
+       "Narayan Meghaji Lokhande",
+       "Bombay Mill Hands Association in 1890; weekly holiday on Sunday",
+       "Father of the Indian Workers Movement"
+      ],
+      [
+       "Manvendra Nath Roy",
+       "Active part in the international communist movement",
+       "Communism"
+      ],
+      [
+       "Dr. Rakhmabai Save",
+       "First practising woman doctor in India; branch of the Red Cross at Rajkot",
+       "Lectures on health for women"
+      ],
+      [
+       "Dr. Anandibai Joshi",
+       "First Indian woman doctor (M.D. 1886)",
+       "Died in Pune in 1887"
+      ],
+      [
+       "Gopal Baba Walangkar",
+       "Condemned untouchability in the book \"Vitaal Vidhwansan\" (1888)",
+       "Followed the teachings of Phule"
+      ],
+      [
+       "Shivram Janba Kamble",
+       "Magazine \"Somavanshiya Mitra\" on 1 July 1908",
+       "Issues of the Muralis and Jogtins"
+      ],
+      [
+       "Periyar Ramaswamy",
+       "Movement in Tamil Nadu to remove untouchability",
+       "South India"
+      ],
+      [
+       "Thakkar Bappa",
+       "Worked for equality, inspired by Gandhiji",
+       "Harijan Sevak Sangh"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "Lokhande = \"Father of the Indian Workers Movement\": Bombay Mill Hands Association (1890), Sunday holiday from 10 June 1890, chairman of the Mumbai branch of the Satyashodhak Samaj."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Lokhande = \"Father of the Indian Workers Movement\": Bombay Mill Hands Association (1890), Sunday holiday from"
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Event / institution → Year",
+   "goal": "9 rows, from the book",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Event / institution → Year",
+     "head": [
+      "Event / institution",
+      "Year",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Revolt of the farmers of Maharashtra against landlords and money lenders",
+       "1875",
+       "The Deccan revolt"
+      ],
+      [
+       "Bombay Mill Hands Association",
+       "1890",
+       "Lokhande"
+      ],
+      [
+       "Depressed Classes Mission",
+       "1906",
+       "Maharshi Vitthal Ramji Shinde"
+      ],
+      [
+       "All India Trade Union Congress (AITUC)",
+       "1920",
+       "Nationwide union of workers"
+      ],
+      [
+       "Bahishkrut Hitkarini Sabha",
+       "1924",
+       "Dr. Ambedkar"
+      ],
+      [
+       "Communist Party formed in India",
+       "1925",
+       "The Meerut Conspiracy Case came later"
+      ],
+      [
+       "Six-month strike of the mill workers in Mumbai",
+       "1928",
+       "Mumbai Mill Workers Union"
+      ],
+      [
+       "Congress Socialist Party formed",
+       "1934",
+       "Decided in the Nashik jail"
+      ],
+      [
+       "Session of the Congress at Faizpur (in a rural area)",
+       "1936",
+       "Thousands of farmers attended"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "Shahu Maharaj broke three restrictions: Rotibandi (ate food from the hands of Dalits), Betibandi (law on inter-caste marriage), Vyavasaybandi (Balutedari abolished on 22 February 1918). He also gave reservation and free, compulsory primary education."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Shahu Maharaj broke three restrictions: Rotibandi (ate food from the hands of Dalits), Betibandi (law on"
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Correct and wrong statements",
+   "goal": "One changed word makes a statement wrong",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Statements",
+     "head": [
+      "Correct ✓",
+      "Wrong ✗ (the trap)"
+     ],
+     "rows": [
+      [
+       "Shahu Maharaj gave legal acceptance to inter-caste marriage in the State of Kolhapur.",
+       "Shahu Maharaj banned inter-caste marriages."
+      ],
+      [
+       "Shahu Maharaj made a law for free and compulsory primary education.",
+       "Shahu Maharaj made a law only for higher education."
+      ],
+      [
+       "Dr. Ambedkar held a Satyagraha at the Chavdar Lake in Mahad.",
+       "Dr. Ambedkar held a Satyagraha at the Chavdar Lake in Nashik."
+      ],
+      [
+       "Dr. Ambedkar gave the message \"Be educated, be organised and be agitated\".",
+       "Dr. Ambedkar gave the message \"Do or die\"."
+      ],
+      [
+       "Dange, Muzaffar Ahmed and Joglekar were punished in the Meerut Conspiracy Case.",
+       "The Meerut Conspiracy Case was about a bomb attack by revolutionaries."
+      ],
+      [
+       "Tilak had written an article on Marx as early as 1881.",
+       "The first article on Marx was written after 1947."
+      ],
+      [
+       "Pandita Ramabai founded the Arya Mahila Samaj and the Sharda Sadan.",
+       "Pandita Ramabai founded the Seva Sadan."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "In every statement look closely at who, what and when."
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "Correct order",
+   "goal": "What comes first, what comes next",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Order",
+     "items": [
+      "**Order of the farmers' and workers' organisations:** Bombay Mill Hands Association → Kisan Sabha (Uttar Pradesh) → AITUC → Congress Socialist Party → Akhil Bharatiya Kisan Sabha"
+     ]
+    }
+   ],
+   "say": [
+    "Order of the farmers' and workers' organisations: Bombay Mill Hands Association, Kisan Sabha (Uttar Pradesh), AITUC,"
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "Assertion and reason",
+   "goal": "Is the reason right, and is it the real reason?",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Examples",
+     "head": [
+      "Assertion (A)",
+      "Reason (R)",
+      "Verdict"
+     ],
+     "rows": [
+      [
+       "Shahu Maharaj abolished the Balutedari system.",
+       "He wanted to give everyone the freedom to follow any occupation.",
+       "Both correct, R explains A. He broke the Vyavasaybandi"
+      ],
+      [
+       "Dr. Anandibai Joshi turned to the study of medicine.",
+       "Her son had died when he was only ten days old.",
+       "Both correct, R explains A. This sorrow inspired her"
+      ],
+      [
+       "Dr. Ambedkar burned the Manusmriti.",
+       "The Manusmriti was a book that supported equality.",
+       "A correct, R wrong. In his opinion it supported inequality"
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "First see whether the assertion is right, then the reason, and last whether that reason explains it."
+   ],
+   "n": 20
+  },
+  {
+   "t": "step",
+   "title": "Types of questions and how to solve them",
+   "goal": "Know the type, then use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Type",
+      "How to know it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Periodical and editor",
+       "Somavanshiya Mitra, Bahishkrut Bharat",
+       "Kamble, Dr. Ambedkar"
+      ],
+      [
+       "Whose view?",
+       "The sentence on Betibandi",
+       "Shahu Maharaj"
+      ],
+      [
+       "Temple and leader",
+       "Vitthal, Parvati, Kalaram",
+       "Sane Guruji, Shinde, Gaikwad"
+      ],
+      [
+       "The first",
+       "President, doctor",
+       "AITUC = Lajpat Rai, doctor = Anandibai"
+      ],
+      [
+       "Assertion and reason",
+       "Balutedari, Manusmriti",
+       "See if the reason speaks of equality or inequality"
+      ]
+     ]
+    }
+   ],
+   "n": 21
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "Follow every step",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "Who started the magazine \"Somavanshiya Mitra\"?",
+       "1 July 1908, removal of untouchability → **Shivram Janba Kamble**."
+      ],
+      [
+       "Who went on a fast unto death for the Vitthal temple?",
+       "Pandharpur → **Sane Guruji**."
+      ],
+      [
+       "Who was the President of the first session of AITUC?",
+       "N. M. Joshi had a major role, but the President was → **Lala Lajpat Rai**."
+      ],
+      [
+       "Which paper did Dr. Ambedkar start in April 1927?",
+       "Muknayak was in 1920. April 1927 → **Bahishkrut Bharat**."
+      ],
+      [
+       "Match: Parvati, Kalaram, Vitthal with Sane Guruji, Gaikwad, Shinde.",
+       "Parvati = **Shinde**, Kalaram = **Gaikwad**, Vitthal = **Sane Guruji**."
+      ],
+      [
+       "How many years after Lokhande's union did AITUC come?",
+       "1920 − 1890 → **30 years**."
+      ],
+      [
+       "About how many Sunday holidays did the workers get in a year?",
+       "A year has 52 weeks → **about 52 days**."
+      ],
+      [
+       "Manusmriti was burned because it supports equality. Is the reason right?",
+       "In Dr. Ambedkar's view it supports inequality → **the reason is wrong**."
+      ],
+      [
+       "The water bill was passed. Why was a Satyagraha still needed?",
+       "The law was on paper. The water places were not opened in reality → **it was not put into practice**."
+      ],
+      [
+       "What changed when the Balutedari was abolished?",
+       "Caste no longer decided the work of a person → **freedom of occupation**."
+      ]
+     ]
+    }
+   ],
+   "n": 22
+  },
+  {
+   "t": "step",
+   "title": "Try it yourself",
+   "goal": "Cover the answer and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "15 questions, answer in brackets",
+     "items": [
+      "Who wrote \"Neel Darpan\"? [Deenbandhu Mitra]",
+      "Who led the Kisan Sabha in Uttar Pradesh? [Baba Ramchandra]",
+      "Who was the President of the Akhil Bharatiya Kisan Sabha? [Swami Sahajananda Saraswati]",
+      "Who is the Father of the Indian Workers Movement? [Narayan Meghaji Lokhande]",
+      "How long was the mill strike of 1928? [Six months]",
+      "Where was it decided to form the Socialist Party? [Nashik jail]",
+      "When was the Communist Party formed in India? [1925]",
+      "In which case was Dange tried? [Meerut Conspiracy Case]",
+      "Who was the first Indian woman doctor? [Dr. Anandibai Joshi]",
+      "Who opened a Red Cross branch at Rajkot? [Dr. Rakhmabai Save]",
+      "Who wrote \"Vitaal Vidhwansan\"? [Gopal Baba Walangkar]",
+      "When did the Depressed Classes Mission begin? [1906]",
+      "Where is the Chavdar Lake? [Mahad]",
+      "Where is the Kalaram temple? [Nashik]",
+      "Where did Dr. Ambedkar embrace Buddhism? [Nagpur]"
+     ]
+    }
+   ],
+   "n": 23
+  },
+  {
+   "t": "step",
+   "title": "Revision: the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is ready",
+     "items": [
+      "Farmers: 1875 revolt, 1918 Kisan Sabha, 1936 Akhil Bharatiya Kisan Sabha.",
+      "Workers: 1890 Lokhande, 1920 AITUC, 1928 strike.",
+      "1925 Communist Party, 1934 Congress Socialist Party.",
+      "Anandibai was the first doctor. Rakhmabai was the first to practise.",
+      "Walangkar 1888, Shinde 1906, Kamble 1908.",
+      "Shahu Maharaj: reservation, free education, Balutedari ended in 1918.",
+      "Dr. Ambedkar: Sabha 1924, Mahad, Kalaram 1930, Federation 1942, Buddhism 1956."
+     ]
+    }
+   ],
+   "n": 24
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Three temples",
+       "Parvati, Pune: Shinde. Kalaram, Nashik: Gaikwad. Vitthal, Pandharpur: Sane Guruji."
+      ],
+      [
+       "Three restrictions",
+       "Roti, Beti, Vyavasay: food, marriage, work."
+      ],
+      [
+       "1936",
+       "Two events: Akhil Bharatiya Kisan Sabha and the Faizpur session."
+      ],
+      [
+       "1918",
+       "Two events: Kisan Sabha (Uttar Pradesh) and Balutedari ended (Kolhapur)."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 25
+  },
+  {
+   "t": "trap",
+   "title": "Common mistakes",
+   "items": [
+    "Lala Lajpat Rai was the first President of AITUC. He is not the Father of the Workers Movement.",
+    "Babasaheb Bole and Babasaheb Ambedkar are two different men.",
+    "The Kalaram Satyagraha was led on the spot by Dadasaheb Gaikwad.",
+    "Do not mix up the institutions of Pandita Ramabai and Ramabai Ranade.",
+    "The Sunday holiday came from the efforts of Lokhande, not of Phule.",
+    "The declaration that abolished the Balutedari is of 1918; the declaration of reservation is a different one.",
+    "The President of the first session of AITUC was Lala Lajpat Rai. N. M. Joshi had a major role in its work."
+   ]
+  }
+ ]
+}

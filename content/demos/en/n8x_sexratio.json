@@ -1,0 +1,35 @@
+{
+ "kind": "n8x_sexratio",
+ "items": [
+  {
+   "title": "Sex ratio",
+   "goal": "Females for every 1000 males",
+   "demo": {
+    "title": "Sex ratio",
+    "q": "A town has 4,000 males and 3,800 females. What is the sex ratio?",
+    "opts": {
+     "A": "950",
+     "B": "1053",
+     "C": "3800",
+     "D": "200"
+    },
+    "steps": [
+     {
+      "h": "Step 1: formula",
+      "board": [
+       "Females ÷ males × 1000"
+      ]
+     },
+     {
+      "h": "Step 2: put the numbers",
+      "board": [
+       "3800 ÷ 4000 × 1000 = 950"
+      ]
+     }
+    ],
+    "answer": "So the correct answer is A, 950.",
+    "trap": "1053 means males ÷ females was taken; females always go on top."
+   }
+  }
+ ]
+}

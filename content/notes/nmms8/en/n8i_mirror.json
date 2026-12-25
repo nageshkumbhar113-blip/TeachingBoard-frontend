@@ -1,0 +1,729 @@
+{
+ "id": "n8i_mirror",
+ "lesson": "आरसा, पाणी, घडी व कापणी",
+ "full": 1,
+ "title": "Mirror, water image and paper folding",
+ "sub": "Mirror and water images, letters and clock, transparent sheet, folds and holes",
+ "read_min": 45,
+ "paper_q": "About 7 questions",
+ "src": "Balbharati Std 7-8 (own words); past NMMS papers 2020-2026",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 2,
+     "topic": "Folding a transparent sheet",
+     "form": "Solve the example",
+     "keys": [
+      "r7foldOver"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Words and letters that look the same in a mirror / in water",
+     "form": "Solve the example",
+     "keys": [
+      "r7symLetters"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Mirror, water image and paper folding",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Difference between a mirror and water"
+      },
+      {
+       "h": "Mirror image of a figure"
+      },
+      {
+       "h": "Image of letters and digits"
+      },
+      {
+       "h": "Letters that look the same"
+      },
+      {
+       "h": "Image of a clock"
+      },
+      {
+       "h": "Folding a transparent sheet"
+      },
+      {
+       "h": "Punching holes in folded paper"
+      },
+      {
+       "h": "How to strike out options"
+      }
+     ]
+    }
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Definitions",
+     "items": [
+      "**Image:** the form seen in a mirror or in water.",
+      "**Upright mirror:** kept at the side of the figure. Left and right change. Top and bottom stay.",
+      "**Water image:** a level line below the figure. Top and bottom change. Left and right stay.",
+      "**Symmetric letter:** a letter whose two parts match when folded on the middle line.",
+      "**Transparent sheet:** a sheet through which the figure behind is also seen. After folding, both parts are seen together.",
+      "**Punching a hole:** making a hole in a folded paper. When opened, it is seen in every layer."
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Difference between a mirror and water",
+   "goal": "What changes and what stays",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 432 190\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><g transform=\"translate(70 60) \"><g stroke=\"#222\" stroke-width=\"2.5\" fill=\"none\"><path d=\"M-26 28 L-26 -28 L20 -28\"/><circle cx=\"8\" cy=\"8\" r=\"12\" fill=\"#f9e79f\"/><path d=\"M-26 0 L-8 0\"/></g><polygon points=\"20,-28 8,-35 8,-21\" fill=\"#c0392b\"/></g><line x1=\"130\" y1=\"10\" x2=\"130\" y2=\"112\" stroke=\"#1e7d32\" stroke-width=\"4\"/><g transform=\"translate(190 60) scale(-1 1)\"><g stroke=\"#222\" stroke-width=\"2.5\" fill=\"none\"><path d=\"M-26 28 L-26 -28 L20 -28\"/><circle cx=\"8\" cy=\"8\" r=\"12\" fill=\"#f9e79f\"/><path d=\"M-26 0 L-8 0\"/></g><polygon points=\"20,-28 8,-35 8,-21\" fill=\"#c0392b\"/></g><text x=\"130\" y=\"134\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"14\">Upright mirror</text><text x=\"130\" y=\"158\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"15\">left ↔ right</text><g transform=\"translate(330 44) \"><g stroke=\"#222\" stroke-width=\"2.5\" fill=\"none\"><path d=\"M-26 28 L-26 -28 L20 -28\"/><circle cx=\"8\" cy=\"8\" r=\"12\" fill=\"#f9e79f\"/><path d=\"M-26 0 L-8 0\"/></g><polygon points=\"20,-28 8,-35 8,-21\" fill=\"#c0392b\"/></g><line x1=\"285\" y1=\"86\" x2=\"375\" y2=\"86\" stroke=\"#1e6bd6\" stroke-width=\"4\"/><g transform=\"translate(330 128) scale(1 -1)\"><g stroke=\"#222\" stroke-width=\"2.5\" fill=\"none\"><path d=\"M-26 28 L-26 -28 L20 -28\"/><circle cx=\"8\" cy=\"8\" r=\"12\" fill=\"#f9e79f\"/><path d=\"M-26 0 L-8 0\"/></g><polygon points=\"20,-28 8,-35 8,-21\" fill=\"#c0392b\"/></g><text x=\"400\" y=\"92\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"14\">Water</text><text x=\"330\" y=\"184\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"15\">top ↔ bottom</text></svg>",
+       "say": "In an upright mirror the red tip goes from the right to the left. In water the top line goes down, but the red tip stays on the right."
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Comparison",
+     "head": [
+      "Point",
+      "Upright mirror",
+      "Water"
+     ],
+     "rows": [
+      [
+       "left and right",
+       "exchanged",
+       "same"
+      ],
+      [
+       "top and bottom",
+       "same",
+       "exchanged"
+      ],
+      [
+       "order of letters in a word",
+       "reversed",
+       "same"
+      ],
+      [
+       "size of the figure",
+       "same",
+       "same"
+      ],
+      [
+       "part near the mirror",
+       "stays near the mirror",
+       "stays near the water"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "Whether the mirror is on the left or on the right, the image is the **same**.",
+      "If a level mirror is kept above or below the figure, the image is like the one in water."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Finding the image of a figure",
+   "goal": "Hold on to one clear mark",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Finding the image of a figure",
+     "items": [
+      "Step 1: choose one **clear mark** in the figure. It may be an arrow, a dot or a black part.",
+      "Step 2: see how far the mark is from the mirror. In the image it is at the **same** distance.",
+      "Step 3: in an upright mirror an arrow to the right goes to the left. An arrow at the top stays at the top.",
+      "Step 4: check the slanting lines. The line \"/\" slants the other way both in a mirror and in water.",
+      "Step 5: strike out the options that do not match. Test the rest with a second mark."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Direction of an arrow",
+     "head": [
+      "Original arrow",
+      "In an upright mirror",
+      "In water"
+     ],
+     "rows": [
+      [
+       "right",
+       "left",
+       "right"
+      ],
+      [
+       "up",
+       "up",
+       "down"
+      ],
+      [
+       "up and right",
+       "up and left",
+       "down and right"
+      ],
+      [
+       "turning clockwise",
+       "anticlockwise",
+       "anticlockwise"
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Image of letters and digits",
+   "goal": "See both order and shape",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 432 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><text transform=\"translate(88 60) \" font-size=\"38\" font-weight=\"bold\" text-anchor=\"middle\">PEN 5</text><line x1=\"172\" y1=\"14\" x2=\"172\" y2=\"84\" stroke=\"#1e7d32\" stroke-width=\"4\"/><text transform=\"translate(256 60) scale(-1 1)\" font-size=\"38\" font-weight=\"bold\" text-anchor=\"middle\">PEN 5</text><text x=\"172\" y=\"108\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"13\">Mirror: order and letters reversed</text><text transform=\"translate(382 46) \" font-size=\"38\" font-weight=\"bold\" text-anchor=\"middle\">BOX</text><line x1=\"336\" y1=\"56\" x2=\"428\" y2=\"56\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><text transform=\"translate(382 66) scale(1 -1)\" font-size=\"38\" font-weight=\"bold\" text-anchor=\"middle\">BOX</text><text x=\"370\" y=\"124\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"13\">BOX in water too</text></svg>",
+       "say": "In a mirror the last letter of the word comes first and each letter is reversed. In water the order stays the same and each letter turns upside down."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Image of letters and digits",
+     "items": [
+      "**In a mirror:** the order is reversed. The last letter is read first in the image.",
+      "Image of PEN 5: reversed 5, reversed N, reversed E, reversed P, in this order.",
+      "**In water:** the order is still P, E, N. Each letter is upside down.",
+      "b, d, p, q are images of one another. b becomes d in a mirror. b becomes p in water.",
+      "**Letters with a line on top, as in Hindi:** the line stays on top in a mirror. In water it goes to the bottom."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Letters that look the same",
+   "goal": "Learn two lists by heart",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Letters that look the same",
+     "items": [
+      "**Same word in a mirror:** all letters must be from the first list **and** the word must read the same backwards. MOM, TOOT, WOW, MAAM.",
+      "The letters of TOM are in the list. But read backwards it is MOT. So TOM is not the same.",
+      "NOON is NOON backwards too. But N is reversed in a mirror. So NOON is not the same.",
+      "**Same word in water:** all letters must only be from the second list. CODE, BOX, KID, CHOICE, DECIDE.",
+      "Out of P O B U V T D C, those that look the same in a mirror are O, U, V, T → 4."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "English capital letters and digits",
+     "head": [
+      "Where they look the same",
+      "Letters",
+      "Digits"
+     ],
+     "rows": [
+      [
+       "upright mirror",
+       "A H I M O T U V W X Y",
+       "0, 8"
+      ],
+      [
+       "water",
+       "B C D E H I K O X",
+       "0, 3, 8"
+      ],
+      [
+       "both",
+       "H I O X",
+       "0, 8"
+      ],
+      [
+       "after a 180° turn",
+       "H I N O S X Z",
+       "0, 8"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "The image of 1 depends on how it is written. If it is a plain upright line, it looks the same."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Image of a clock",
+   "goal": "The subtraction trick",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Image of a clock",
+     "items": [
+      "**Clock in a mirror:** real time = 11:60 − time seen.",
+      "8:35 is seen → 11:60 − 8:35 = **3:25**.",
+      "For a time after 12, subtract from 23:60. 12:40 → 11:20.",
+      "**Clock in water:** subtract from 18:30. If the answer is more than 12, subtract 12 more.",
+      "Water image of 4:20: 18:30 − 4:20 = 14:10 → **2:10**."
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "Check: the real time and the time in the mirror always add up to 12 hours or 24 hours.",
+      "The water formula is for the rough position of the hands. Draw the picture once and check."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Folding a transparent sheet",
+   "goal": "The folded part is reversed as in a mirror",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 432 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><g transform=\"translate(90 62)\"><rect x=\"-70\" y=\"-50\" width=\"140\" height=\"100\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M-60 -30 L-20 -30 L-60 10\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"4\"/><path d=\"M10 25 L50 25 L50 -10\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"4\"/><line x1=\"0\" y1=\"-50\" x2=\"0\" y2=\"50\" stroke=\"#888\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/></g><line x1=\"178\" y1=\"62\" x2=\"219.0\" y2=\"62.0\" stroke=\"#1e7d32\" stroke-width=\"3\"/><polygon points=\"226,62 217.9,65.9 217.9,58.1\" fill=\"#1e7d32\"/><g transform=\"translate(250 62)\"><rect x=\"0\" y=\"-50\" width=\"70\" height=\"100\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"2\"/><g transform=\"scale(-1 1)\"><path d=\"M-60 -30 L-20 -30 L-60 10\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"4\"/></g><path d=\"M10 25 L50 25 L50 -10\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"4\"/></g><text x=\"90\" y=\"136\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Open sheet</text><text x=\"285\" y=\"136\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">After folding</text><text x=\"378\" y=\"50\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">The left part</text><text x=\"378\" y=\"70\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">is reversed</text></svg>",
+       "say": "The sheet is folded on the dotted line in the middle. The red lines of the left part are reversed and come on the right part. The blue lines stay as they are."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Folding a transparent sheet",
+     "items": [
+      "Step 1: find the dotted line. It is the **mirror**.",
+      "Step 2: draw the mirror image of the part that is folded.",
+      "Step 3: put it on the part that does not move. Lines of both are seen, because the sheet is transparent.",
+      "A line near the fold stays near the fold even after folding.",
+      "If the fold is level, the folded part turns **upside down**, like an image in water."
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "Wrong options mostly leave out some lines of one part. Count the lines in both parts."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Punching holes in folded paper",
+   "goal": "Open in the reverse order",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 432 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"16\" y=\"14\" width=\"88\" height=\"88\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"60\" y1=\"14\" x2=\"60\" y2=\"102\" stroke=\"#888\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"60\" y=\"124\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1. Upright fold</text><line x1=\"108\" y1=\"58\" x2=\"123.0\" y2=\"58.0\" stroke=\"#1e7d32\" stroke-width=\"3\"/><polygon points=\"130,58 121.9,61.9 121.9,54.1\" fill=\"#1e7d32\"/><rect x=\"136\" y=\"14\" width=\"44\" height=\"88\" fill=\"#f5cba7\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"136\" y1=\"58\" x2=\"180\" y2=\"58\" stroke=\"#888\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"158\" y=\"124\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">2. Level fold</text><line x1=\"186\" y1=\"58\" x2=\"201.0\" y2=\"58.0\" stroke=\"#1e7d32\" stroke-width=\"3\"/><polygon points=\"208,58 199.9,61.9 199.9,54.1\" fill=\"#1e7d32\"/><rect x=\"216\" y=\"14\" width=\"44\" height=\"44\" fill=\"#eb984e\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"246\" cy=\"28\" r=\"6\" fill=\"#ffffff\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"238\" y=\"124\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">3. One hole</text><line x1=\"268\" y1=\"58\" x2=\"289.0\" y2=\"58.0\" stroke=\"#1e7d32\" stroke-width=\"3\"/><polygon points=\"296,58 287.9,61.9 287.9,54.1\" fill=\"#1e7d32\"/><rect x=\"316\" y=\"14\" width=\"88\" height=\"88\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"360\" y1=\"14\" x2=\"360\" y2=\"102\" stroke=\"#aaa\" stroke-width=\"1\" stroke-dasharray=\"5 4\"/><line x1=\"316\" y1=\"58\" x2=\"404\" y2=\"58\" stroke=\"#aaa\" stroke-width=\"1\" stroke-dasharray=\"5 4\"/><circle cx=\"330\" cy=\"28\" r=\"6\" fill=\"#ffffff\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"390\" cy=\"28\" r=\"6\" fill=\"#ffffff\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"330\" cy=\"88\" r=\"6\" fill=\"#ffffff\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"390\" cy=\"88\" r=\"6\" fill=\"#ffffff\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"360\" y=\"124\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">4. Opened: 4</text></svg>",
+       "say": "A square paper was folded twice and one hole was made. When it is opened, four holes are seen, at equal distances on both sides of both folds."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Punching holes in folded paper",
+     "items": [
+      "**Number of holes:** 1 fold → 2 times, 2 folds → 4 times, 3 folds → 8 times.",
+      "**Place:** open the last fold **first**. Each time draw the image of the hole across the fold.",
+      "If half a hole is cut on the fold itself, **one full** hole is seen after opening.",
+      "If the corner at the centre point of the folded paper is cut, a hole is seen in the **middle** after opening.",
+      "If the outer corner is cut, all four corners are seen cut after opening."
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "If the cut is a triangle, the **direction** of its tip is reversed in each layer, as in a mirror.",
+      "If the fold is not at the half, all parts do not have two layers. There the hole comes only once."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "How to strike out options",
+   "goal": "Picture questions in 30 seconds",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "How to strike out options",
+     "items": [
+      "Check only **one** mark at a time. Look at the same mark in all four options.",
+      "The options mostly have the original figure, a turned figure, the water image and the mirror image.",
+      "A turned figure is not an image. Left and right are not exchanged in it.",
+      "Hold the paper to the light and look from behind. You see the mirror image. It is a good trick for practice.",
+      "Turn the paper upside down and look from behind. You see the water image."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Formulae",
+   "goal": "all formulae in one table",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulae",
+     "head": [
+      "What",
+      "Formula",
+      "Signs / unit"
+     ],
+     "rows": [
+      [
+       "Time in a mirror",
+       "11:60 − time",
+       "23:60 after 12"
+      ],
+      [
+       "Time in water",
+       "18:30 − time",
+       "if more than 12, − 12"
+      ],
+      [
+       "Number of holes",
+       "2 multiplied once for each fold × holes",
+       "3 folds, 2 holes → 16"
+      ],
+      [
+       "Distance of the image",
+       "as far from the mirror",
+       "equal on both sides"
+      ]
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Folding a transparent sheet",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "Measure each left-half line from the fold; after folding it lies the same distance to the right."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "Slanting lines slant the other way after folding — check those first."
+     ]
+    }
+   ],
+   "say": [
+    "When a transparent sheet is folded on the line, the left half's lines flip like a"
+   ],
+   "keys": [
+    "r7foldOver"
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Words and letters that look the same in a mirror / in water",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "Y V U I W E A T → unchanged in water: I, E → 2."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "Remember both lists: mirror AHIMOTUVWXY, water BCDEHIKOX."
+     ]
+    }
+   ],
+   "say": [
+    "An upright mirror turns the order of the letters round and flips each letter left-right —"
+   ],
+   "keys": [
+    "r7symLetters"
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Types of questions and how to solve them",
+   "goal": "Know the type, then use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Type",
+      "How to know it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Figure in a mirror",
+       "Upright line",
+       "Exchange left and right"
+      ],
+      [
+       "Figure in water",
+       "Level line",
+       "Exchange top and bottom"
+      ],
+      [
+       "Image of a word",
+       "Letters and digits",
+       "Order and shape"
+      ],
+      [
+       "Word that looks the same",
+       "English words",
+       "Use the lists"
+      ],
+      [
+       "Clock",
+       "A time is given",
+       "11:60 or 18:30"
+      ],
+      [
+       "Transparent sheet",
+       "Dotted line",
+       "Reverse the part and place it"
+      ],
+      [
+       "Fold and cut",
+       "Two or three folds",
+       "Open in reverse order"
+      ]
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "Follow every step",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "Which of MAAM, TOM, NOON, BOB looks the same in an upright mirror?",
+       "TOM is different backwards. N and B are reversed in a mirror. M and A are symmetric → **MAAM**."
+      ],
+      [
+       "Which of BOAT, CART, HIDE, MOM looks the same in water?",
+       "H, I, D, E are all in the second list → **HIDE**."
+      ],
+      [
+       "A mirror shows 8:35. What is the real time?",
+       "11:60 − 8:35 → **3:25**."
+      ],
+      [
+       "What is the water image of 8:10?",
+       "18:30 − 8:10 → **10:20**."
+      ],
+      [
+       "A paper was folded 3 times and 2 holes were made. How many after opening?",
+       "3 folds → 8 layers. 8 × 2 → **16**."
+      ],
+      [
+       "An arrow points up and right. What is it in an upright mirror?",
+       "Up stays, right and left change → **up and left**."
+      ],
+      [
+       "A figure is seen in a mirror, and then that image is seen in water. What is the total change?",
+       "Both left-right and top-bottom changed → **like a 180° turn**."
+      ],
+      [
+       "A dot at the right end is 2 cm from the fold line. Where is it after folding to the left?",
+       "The distance is the same → **2 cm to the left of the line**."
+      ],
+      [
+       "What is b in a mirror, and then that image in water?",
+       "b → d → **q**."
+      ],
+      [
+       "Which of H, S, X, Z, O look the same both in a mirror and in water?",
+       "S and Z are reversed in both → **H, X, O**."
+      ]
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Try it yourself",
+   "goal": "Cover the answer and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "14 questions, answer in brackets",
+     "items": [
+      "What changes in an upright mirror? [left and right]",
+      "What changes in water? [top and bottom]",
+      "5:15 in a mirror. Real time? [6:45]",
+      "Does WOW look the same in a mirror? [yes]",
+      "Does DICE look the same in water? [yes]",
+      "How many capital letters look the same in a mirror? [11]",
+      "How many look the same in water? [9]",
+      "2 folds, 3 holes. After opening? [12]",
+      "An arrow to the left, in water? [still left]",
+      "Water image of 7:20? [11:10]",
+      "Mirror image of p? [q]",
+      "What does the water image of M look like? [W]",
+      "A figure seen twice in a mirror? [the original figure]",
+      "An arrow turns clockwise. In a mirror? [anticlockwise]"
+     ]
+    }
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Revision: the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is ready",
+     "items": [
+      "Mirror: left and right change, the order is reversed.",
+      "Water: top and bottom change, the order stays.",
+      "Mirror list: A H I M O T U V W X Y.",
+      "Water list: B C D E H I K O X.",
+      "Time in a mirror 11:60, time in water 18:30.",
+      "The fold line is a mirror.",
+      "Each fold doubles the holes.",
+      "Open the last fold first."
+     ]
+    }
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "One mark, four options",
+       "Look only at the tip of the arrow. Two options go out at once."
+      ],
+      [
+       "Four that look the same",
+       "H, I, O, X look the same in both."
+      ],
+      [
+       "Sum is 12",
+       "Real time + time in mirror = 12:00. Add the options and see."
+      ],
+      [
+       "First the number of holes",
+       "Find the number without the picture. Options with a wrong number go out."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 18
+  },
+  {
+   "t": "trap",
+   "title": "Common mistakes",
+   "items": [
+    "For a word in a mirror, do not stop after reversing the letters. The order is reversed too.",
+    "Do not reverse the order in a water image.",
+    "A figure turned by 180° is not a mirror image.",
+    "A word may read the same backwards, but each letter must also be symmetric. NOON is a trap word."
+   ]
+  }
+ ]
+}

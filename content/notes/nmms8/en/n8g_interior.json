@@ -1,0 +1,1006 @@
+{
+ "id": "n8g_interior",
+ "lesson": "पृथ्वीचे अंतरंग",
+ "full": 1,
+ "title": "Interior of the Earth",
+ "sub": "Formation of the earth, crust, mantle, core, three discontinuities, seismic waves, density, temperature and magnetosphere",
+ "read_min": 45,
+ "paper_q": "About 1.2 questions",
+ "src": "Balbharati Std 7-8 (own words); past NMMS papers 2020-2026",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 2,
+     "topic": "Layer / boundary → Description",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_g_interior_what",
+      "n8f_g_interior_who",
+      "n8f_g_interior_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Correct / wrong statement",
+     "form": "Statements",
+     "keys": [
+      "n8f_g_interior_ok",
+      "n8f_g_interior_bad",
+      "n8f_g_interior_two",
+      "n8f_g_interior_all"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Correct order",
+     "form": "Put in order",
+     "keys": [
+      "n8f_g_interior_order"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Mixed questions of this topic",
+     "form": "Extra practice",
+     "keys": [
+      "tc_bh_land_who",
+      "tc_bh_land_what",
+      "tc_bh_land_not",
+      "tc_bh_land_match",
+      "tc_bh_land_stmt",
+      "tc_bh_land_order",
+      "tc_bh_land_ok",
+      "tc_bh_land_bad",
+      "tc_bh_land_tf",
+      "tc_bh_land_two",
+      "tc_bh_land_all"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "How the paper asks it",
+   "goal": "10 past questions, 2020-21, 2021-22, 2022-23, 2023-24, 2024-25, 2025-26",
+   "min": 2,
+   "blocks": [],
+   "say": [
+    "Past NMMS papers have asked 10 questions on this lesson. All of them are given at the end with solutions."
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Interior of the Earth",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "How the earth formed and cooled"
+      },
+      {
+       "h": "How the interior was studied"
+      },
+      {
+       "h": "Crust: continental and oceanic"
+      },
+      {
+       "h": "Mantle: upper and lower"
+      },
+      {
+       "h": "Core: outer and inner"
+      },
+      {
+       "h": "Three discontinuities"
+      },
+      {
+       "h": "Evidence of seismic waves"
+      },
+      {
+       "h": "Geo-magnetism and magnetosphere"
+      }
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Definitions",
+     "items": [
+      "**Crust:** the uppermost solid layer of the earth. We live on it.",
+      "**Mantle:** the layer between the crust and the core.",
+      "**Core:** the part below the mantle, up to the centre of the earth.",
+      "**Discontinuity:** a boundary where the density of two layers changes suddenly.",
+      "**Lithosphere:** the crust and the solid top part of the upper mantle. It is about 100 km thick.",
+      "**Asthenosphere:** the more fluid part of the upper mantle. It has magma chambers.",
+      "**Seismic waves:** waves that spread out during an earthquake. They are primary (P) and secondary (S).",
+      "**Magnetosphere:** the cover of the magnetic field around the earth. It is the fifth sphere of the earth."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Formation of the earth",
+   "goal": "Like the cream on milk",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Formation of the earth",
+     "items": [
+      "The earth was formed about **460 crore years ago** (4.6 billion years), along with the solar system.",
+      "Its states: **gaseous → liquid → solid from outside**.",
+      "It cooled **from the surface towards the centre**. So there is a solid crust outside and a hot part inside.",
+      "**Experiment:** cream forms on boiled milk. The cream cools first; the milk below stays hot and liquid. The crust of the earth cooled first in the same way.",
+      "The outer planets of the solar system are still gaseous."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "How was the interior studied?",
+   "goal": "Knowing without seeing",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "How was the interior studied?",
+     "items": [
+      "We still cannot see the interior directly. So scientists have made **estimates**.",
+      "Two main bases: **materials thrown out by volcanoes** and **seismic waves**.",
+      "Hot lava, gases and steam come out of a volcano. Lava cools and forms **igneous rocks**.",
+      "In a deep **mine** the temperature rises. This shows that the interior is hot.",
+      "Scientists also studied temperature, density, pressure and gravity. They dug **bore holes** in the crust."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Layers of the interior in one figure",
+   "goal": "Order, depth and state",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 262\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><path d=\"M15 214 A200 200 0 0 1 415 214z\" fill=\"#a0522d\" stroke=\"#555\" stroke-width=\"1.5\"/><path d=\"M23 214 A192 192 0 0 1 407 214z\" fill=\"#e59866\" stroke=\"#555\" stroke-width=\"1.5\"/><path d=\"M43 214 A172 172 0 0 1 387 214z\" fill=\"#f0b27a\" stroke=\"#555\" stroke-width=\"1.5\"/><path d=\"M106 214 A109 109 0 0 1 324 214z\" fill=\"#f7dc6f\" stroke=\"#555\" stroke-width=\"1.5\"/><path d=\"M175 214 A40 40 0 0 1 255 214z\" fill=\"#e74c3c\" stroke=\"#555\" stroke-width=\"1.5\"/>\n<text x=\"424\" y=\"24\" text-anchor=\"end\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Upper mantle</text><text x=\"424\" y=\"40\" text-anchor=\"end\" fill=\"#222\" font-size=\"11\">Magma chambers</text><line x1=\"372\" y1=\"44\" x2=\"332\" y2=\"72\" stroke=\"#555\" stroke-width=\"1.5\"/><text x=\"215\" y=\"90\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Lower mantle</text><text x=\"215\" y=\"140\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Outer core</text><text x=\"215\" y=\"157\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">Liquid</text><text x=\"215\" y=\"200\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#fff\" font-size=\"12\">Inner core</text>\n<text x=\"8\" y=\"24\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Crust</text><line x1=\"58\" y1=\"28\" x2=\"108\" y2=\"50\" stroke=\"#555\" stroke-width=\"1.5\"/><text x=\"8\" y=\"40\" fill=\"#222\" font-size=\"11\">30 km</text>\n<line x1=\"215\" y1=\"214\" x2=\"415\" y2=\"214\" stroke=\"#333\" stroke-width=\"1.5\"/><line x1=\"415\" y1=\"210\" x2=\"415\" y2=\"220\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"415\" y=\"234\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">0</text><line x1=\"324\" y1=\"210\" x2=\"324\" y2=\"220\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"324\" y=\"234\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">2900</text><line x1=\"255\" y1=\"210\" x2=\"255\" y2=\"220\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"255\" y=\"234\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">5150</text><line x1=\"215\" y1=\"210\" x2=\"215\" y2=\"220\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"215\" y=\"234\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">6371</text><text x=\"422\" y=\"254\" text-anchor=\"end\" fill=\"#555\" font-size=\"11\">Depth from the surface (km)</text></svg>",
+       "say": "From the top downwards the layers are the crust, the mantle, the outer core and the inner core. The outer core is liquid. The other layers are solid."
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Four layers",
+     "head": [
+      "Layer",
+      "Depth / thickness",
+      "State",
+      "Density (gm/cm³)"
+     ],
+     "rows": [
+      [
+       "Crust",
+       "30–35 km on an average",
+       "Solid",
+       "2.65 to 3.3"
+      ],
+      [
+       "Mantle",
+       "About 2870 km thick",
+       "Solid; the upper part is fluid",
+       "Average 4.5; lower 5.7"
+      ],
+      [
+       "Outer core",
+       "2900 to 5100 km",
+       "**Liquid**",
+       "9.8"
+      ],
+      [
+       "Inner core",
+       "5150 to 6371 km",
+       "**Solid**",
+       "13.3"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "Radius of the earth: **6371 km**. Thickness of the core: **3471 km**.",
+      "**Temperature, pressure and density** increase with depth."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Crust: continental and oceanic",
+   "goal": "Thick or thin, light or heavy",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 182\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><polygon points=\"0,44 150,44 165,20 190,44 235,48 262,78 430,78 430,100 262,100 235,128 190,150 165,158 120,140 0,128\" fill=\"#e0b080\" stroke=\"#555\" stroke-width=\"1.5\"/><polygon points=\"262,78 430,78 430,100 262,100 250,90\" fill=\"#7f8c8d\" stroke=\"#555\" stroke-width=\"1.5\"/><rect x=\"262\" y=\"50\" width=\"168\" height=\"28\" fill=\"#aed6f1\" stroke=\"#5dade2\" stroke-width=\"1.5\"/><text x=\"346\" y=\"68\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Ocean</text><text x=\"100\" y=\"88\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Continental crust</text><text x=\"100\" y=\"106\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">16–45 km, granite</text><text x=\"346\" y=\"94\" text-anchor=\"middle\" fill=\"#fff\" font-size=\"11\">Oceanic crust 7–10 km</text><text x=\"170\" y=\"14\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">Mountain</text><text x=\"230\" y=\"152\" fill=\"#555\" font-size=\"11\">Over 40 km under mountains</text><text x=\"300\" y=\"124\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#a04000\" font-size=\"13\">Mantle</text><text x=\"215\" y=\"176\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Thick under mountains, thin under oceans</text></svg>",
+       "say": "The crust is thick under the continents. It is thickest under the mountains and thin under the oceans."
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "title": "The two crusts compared",
+     "head": [
+      "Point",
+      "Continental crust",
+      "Oceanic crust"
+     ],
+     "rows": [
+      [
+       "Elements",
+       "Silica + aluminium",
+       "Silica + magnesium"
+      ],
+      [
+       "Earlier name",
+       "Sial",
+       "Sima"
+      ],
+      [
+       "Density",
+       "2.65–2.90",
+       "2.9–3.3"
+      ],
+      [
+       "Average thickness",
+       "30 km",
+       "7–10 km"
+      ],
+      [
+       "Rocks",
+       "Granite",
+       "Basalt, gabbro"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "The crust is 16 to 45 km thick under the continents, over 40 km under mountain ranges and less than 10 km under the oceans.",
+      "**Silica** is found in both the crust and the mantle."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Mantle",
+   "goal": "The home of volcanoes and earthquakes",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Mantle",
+     "items": [
+      "The mantle begins at a depth of about **42 km**, below the crust. It goes down to about **2870 km**.",
+      "Two parts: **upper mantle** and **lower mantle**.",
+      "The **upper mantle** is more fluid. It has **magma chambers**. So it is called the **asthenosphere**.",
+      "The **centres of deep earthquakes** are usually found here.",
+      "Movements in the mantle form **mountains, rifts, volcanoes and earthquakes**.",
+      "Average density is 4.5; that of the lower mantle is **5.7**. Density rises because the pressure rises.",
+      "At a depth of 2400 to 2900 km the temperature is about **2200° to 2500° C**."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Core: outer and inner",
+   "goal": "One liquid, one solid",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Two parts of the core",
+     "head": [
+      "Point",
+      "Outer core",
+      "Inner core"
+     ],
+     "rows": [
+      [
+       "Depth",
+       "2900–5100 km",
+       "5150–6371 km"
+      ],
+      [
+       "State",
+       "Liquid",
+       "Solid"
+      ],
+      [
+       "Density",
+       "9.8",
+       "13.3"
+      ],
+      [
+       "Temperature",
+       "About 5000° C",
+       "5500°–6000° C"
+      ],
+      [
+       "Contents",
+       "More iron",
+       "Iron and nickel (**Nife**)"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "The inner core is about as hot as the **surface of the sun**. Still it is solid because of **extreme pressure**.",
+      "Nife = **Ni**ckel + **Fe**rrum (iron).",
+      "Heavy elements lie near the centre, light ones above. Order: **silica → magnesium → nickel → iron** (as in the answer of the past paper)."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Three discontinuities",
+   "goal": "Boundaries and scientists",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Discontinuities",
+     "head": [
+      "Discontinuity",
+      "Between which two layers",
+      "Scientist"
+     ],
+     "rows": [
+      [
+       "Conrad",
+       "Continental crust and oceanic crust",
+       "Conrad"
+      ],
+      [
+       "Moho",
+       "Crust and mantle",
+       "Mohorovicic"
+      ],
+      [
+       "Gutenberg",
+       "Mantle and core (about 2900 km)",
+       "Gutenberg"
+      ]
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "What do seismic waves tell us?",
+   "goal": "How we know that the outer core is liquid",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 224\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><g transform=\"translate(0 10)\"><circle cx=\"150\" cy=\"105\" r=\"95\" fill=\"#f5cba7\" stroke=\"#555\" stroke-width=\"2\"/><circle cx=\"150\" cy=\"105\" r=\"52\" fill=\"#f7dc6f\" stroke=\"#555\" stroke-width=\"2\"/><circle cx=\"150\" cy=\"105\" r=\"19\" fill=\"#e74c3c\" stroke=\"#555\" stroke-width=\"2\"/><circle cx=\"150\" cy=\"10\" r=\"6\" fill=\"#c0392b\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"162\" y=\"9\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">Earthquake</text>\n<line x1=\"144\" y1=\"14\" x2=\"78.7\" y2=\"84.9\" stroke=\"#1e6bd6\" stroke-width=\"2.5\"/><polygon points=\"74,90 76.6,81.4 82.4,86.7\" fill=\"#1e6bd6\"/><line x1=\"146\" y1=\"16\" x2=\"121.5\" y2=\"58.0\" stroke=\"#1e6bd6\" stroke-width=\"2.5\"/><polygon points=\"118,64 118.7,55.0 125.5,59.0\" fill=\"#1e6bd6\"/><line x1=\"152\" y1=\"18\" x2=\"152.0\" y2=\"189.0\" stroke=\"#1e7d32\" stroke-width=\"3\"/><polygon points=\"152,196 148.1,187.9 155.9,187.9\" fill=\"#1e7d32\"/><line x1=\"156\" y1=\"16\" x2=\"194.3\" y2=\"171.2\" stroke=\"#1e7d32\" stroke-width=\"2.5\"/><polygon points=\"196,178 190.3,171.1 197.9,169.2\" fill=\"#1e7d32\"/><line x1=\"112\" y1=\"58\" x2=\"124\" y2=\"70\" stroke=\"#c0392b\" stroke-width=\"3\"/><line x1=\"124\" y1=\"58\" x2=\"112\" y2=\"70\" stroke=\"#c0392b\" stroke-width=\"3\"/>\n<line x1=\"262\" y1=\"40\" x2=\"285\" y2=\"40\" stroke=\"#1e7d32\" stroke-width=\"4\"/><text x=\"292\" y=\"44\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Primary (P) waves</text><text x=\"292\" y=\"61\" fill=\"#222\" font-size=\"12\">pass through the core</text><text x=\"292\" y=\"78\" fill=\"#222\" font-size=\"12\">12 → 8 km/sec</text><line x1=\"262\" y1=\"118\" x2=\"285\" y2=\"118\" stroke=\"#1e6bd6\" stroke-width=\"4\"/><text x=\"292\" y=\"122\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Secondary (S) waves</text><text x=\"292\" y=\"139\" fill=\"#222\" font-size=\"12\">stop at the</text><text x=\"292\" y=\"156\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">liquid outer core</text></g></svg>",
+       "say": "Primary waves pass through the core, but their speed drops. Secondary waves stop at the outer core. So the outer core is liquid."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "What do seismic waves tell us?",
+     "items": [
+      "**Secondary (S) waves** cannot pass through a liquid. They stop at a depth of 2900 km. So scientists inferred that the **outer core is liquid**.",
+      "**Primary (P) waves** pass through solids, liquids and gases.",
+      "The speed of P waves rises up to a depth of 2900 km and reaches **12 km/sec**. On entering the outer core it drops to **8 km/sec**.",
+      "The speed of S waves is 6 to 8 km/sec near the boundary of the outer core."
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "**Gravity** increases up to some depth, then decreases, and becomes **zero at the centre**."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "The earth is a magnet",
+   "goal": "Geo-dynamo and magnetosphere",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 230\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><g transform=\"translate(-20 0)\"><ellipse cx=\"98\" cy=\"115\" rx=\"38\" ry=\"52\" fill=\"none\" stroke=\"#a569bd\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\" transform=\"rotate(11 150 115)\"/><ellipse cx=\"80\" cy=\"115\" rx=\"56\" ry=\"78\" fill=\"none\" stroke=\"#a569bd\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\" transform=\"rotate(11 150 115)\"/><ellipse cx=\"202\" cy=\"115\" rx=\"38\" ry=\"52\" fill=\"none\" stroke=\"#a569bd\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\" transform=\"rotate(11 150 115)\"/><ellipse cx=\"220\" cy=\"115\" rx=\"56\" ry=\"78\" fill=\"none\" stroke=\"#a569bd\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\" transform=\"rotate(11 150 115)\"/><circle cx=\"150\" cy=\"115\" r=\"58\" fill=\"#d6eaf8\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><line x1=\"150\" y1=\"40\" x2=\"150\" y2=\"190\" stroke=\"#1e7d32\" stroke-width=\"2\"/><line x1=\"92\" y1=\"115\" x2=\"208\" y2=\"115\" stroke=\"#1e7d32\" stroke-width=\"2\"/><g transform=\"rotate(11 150 115)\"><line x1=\"150\" y1=\"40\" x2=\"150\" y2=\"190\" stroke=\"#c0392b\" stroke-width=\"2\"/><line x1=\"92\" y1=\"115\" x2=\"208\" y2=\"115\" stroke=\"#c0392b\" stroke-width=\"2\"/></g>\n</g><line x1=\"268\" y1=\"40\" x2=\"292\" y2=\"40\" stroke=\"#1e7d32\" stroke-width=\"3\"/><text x=\"298\" y=\"44\" fill=\"#222\" font-size=\"12\">Geographical axis</text><text x=\"298\" y=\"60\" fill=\"#222\" font-size=\"12\">and equator</text><line x1=\"268\" y1=\"92\" x2=\"292\" y2=\"92\" stroke=\"#c0392b\" stroke-width=\"3\"/><text x=\"298\" y=\"96\" fill=\"#222\" font-size=\"12\">Magnetic axis</text><text x=\"298\" y=\"112\" fill=\"#222\" font-size=\"12\">and equator</text><line x1=\"268\" y1=\"144\" x2=\"292\" y2=\"144\" stroke=\"#a569bd\" stroke-width=\"2\"/><text x=\"298\" y=\"148\" fill=\"#222\" font-size=\"12\">Magnetosphere</text><text x=\"298\" y=\"180\" fill=\"#555\" font-size=\"12\">The two axes are</text><text x=\"298\" y=\"196\" fill=\"#555\" font-size=\"12\">slightly different</text></svg>",
+       "say": "The geographical axis and the magnetic axis of the earth are slightly different. So the geographical and magnetic equators are different too."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "The earth is a magnet",
+     "items": [
+      "The outer and inner core have **different temperatures**. This gives rise to **vertical currents** in the liquid part.",
+      "The **rotation** of the earth makes them whirl like eddies. Electric currents develop in them and form a **magnetic field**. This is called the **geo-dynamo**.",
+      "The field spreads outside the earth too. That is the **magnetosphere**.",
+      "The magnetosphere protects the atmosphere from the **solar winds** coming from the sun."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Link: earthquakes",
+   "goal": "Words that come in practice of this lesson",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Earthquake words",
+     "head": [
+      "Word",
+      "Meaning"
+     ],
+     "rows": [
+      [
+       "Focus",
+       "The place below the surface where energy is released"
+      ],
+      [
+       "Epicentre",
+       "The place on the surface exactly above the focus"
+      ],
+      [
+       "Primary waves",
+       "They arrive first"
+      ],
+      [
+       "Surface waves",
+       "The most destructive"
+      ],
+      [
+       "Richter scale",
+       "Measures the energy released"
+      ]
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Link: rocks, mountains and volcanoes",
+   "goal": "Effects of internal movements",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Types of rocks",
+     "head": [
+      "Type",
+      "How it forms",
+      "Example"
+     ],
+     "rows": [
+      [
+       "Igneous",
+       "Magma cools",
+       "Basalt, granite"
+      ],
+      [
+       "Sedimentary",
+       "Layers of sediment are pressed",
+       "Sandstone, limestone"
+      ],
+      [
+       "Metamorphic",
+       "Changed by heat and pressure",
+       "Marble"
+      ]
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Movements and landforms",
+     "head": [
+      "Cause",
+      "Landform",
+      "Example"
+     ],
+     "rows": [
+      [
+       "Folding",
+       "Fold mountain",
+       "Himalayas, Alps"
+      ],
+      [
+       "Faulting",
+       "Block mountain, rift valley",
+       "Black Forest, Narmada valley"
+      ],
+      [
+       "Fissure volcano",
+       "Lava plateau",
+       "Deccan plateau"
+      ],
+      [
+       "Central volcano",
+       "Conical mountain",
+       "Fujiyama, Kilimanjaro"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "Active volcano in India: **Barren Island**, Andaman."
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Link: external agents and landforms",
+   "goal": "Who made what",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Landforms",
+     "head": [
+      "Agent",
+      "Landforms"
+     ],
+     "rows": [
+      [
+       "River",
+       "V-shaped valley, waterfall, pothole, delta"
+      ],
+      [
+       "Glacier",
+       "U-shaped valley, cirque, moraine"
+      ],
+      [
+       "Wind",
+       "Barchan, mushroom rock, loess plain"
+      ],
+      [
+       "Sea waves",
+       "Sea cave, arch, beach"
+      ],
+      [
+       "Groundwater",
+       "Stalactite and stalagmite, limestone caves"
+      ]
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Layer / boundary → Description",
+   "goal": "8 rows, from the book",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Layer / boundary → Description",
+     "head": [
+      "Layer / boundary",
+      "Description",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Continental crust",
+       "Earlier called \"Sial\": silicon and aluminium; density 2.65–2.90",
+       "Average thickness about 30 km"
+      ],
+      [
+       "Oceanic crust",
+       "Earlier called \"Sima\": silicon and magnesium; thickness 7–10 km",
+       "Density 2.9–3.3"
+      ],
+      [
+       "Upper mantle",
+       "The part which is more liquid; magma chambers are found here",
+       "The magma of volcanoes comes from here"
+      ],
+      [
+       "Outer core",
+       "The liquid part at a depth of 2900 to 5100 km; density 9.8",
+       "Temperature about 5000 °C"
+      ],
+      [
+       "Inner core",
+       "About 5150 to 6371 km; nickel and iron (Nife); density about 13.3",
+       "It is solid because of extreme pressure"
+      ],
+      [
+       "Conrad discontinuity",
+       "The boundary of density between the continental and oceanic crust",
+       "Found by Conrad"
+      ],
+      [
+       "Moho discontinuity",
+       "The boundary between the crust and the mantle",
+       "Found by Mohorovicic"
+      ],
+      [
+       "Gutenberg discontinuity",
+       "The boundary between the mantle and the core",
+       "Depth of about 2900 km"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "The four rooms inside: crust → mantle (up to about 2900 km) → outer core (2900–5100, liquid) → inner core (about 5150–6371, solid). Three boundaries: Conrad (between the two crusts), Moho (crust–mantle), Gutenberg (mantle–core)."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "The four rooms inside: crust → mantle (up to about 2900 km) → outer core (2900–5100,"
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Correct and wrong statements",
+   "goal": "One changed word makes a statement wrong",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Statements",
+     "head": [
+      "Correct ✓",
+      "Wrong ✗ (the trap)"
+     ],
+     "rows": [
+      [
+       "The earth was formed about 460 crore years ago.",
+       "The earth was formed about 46 lakh years ago."
+      ],
+      [
+       "The earth cooled from its surface towards its centre.",
+       "The earth cooled from its centre towards its surface."
+      ],
+      [
+       "The crust is more than 40 km thick under mountains, but less than 10 km under the ocean floor.",
+       "The crust is thickest under the ocean floor."
+      ],
+      [
+       "The temperature is found to rise as we go deep into a mine.",
+       "The temperature is found to fall as we go deep into a mine."
+      ],
+      [
+       "The curve of the secondary waves ends suddenly near a depth of 2900 km.",
+       "The primary waves stop completely near a depth of 2900 km."
+      ],
+      [
+       "The interior was studied from the materials thrown out by volcanoes and from seismic waves.",
+       "The interior was studied by digging up to the core and seeing it directly."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "In every statement look closely at who, what and when."
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Correct order",
+   "goal": "What comes first, what comes next",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Order",
+     "items": [
+      "**Layers from the surface of the earth to its centre:** Crust → Mantle → Outer core → Inner core",
+      "**Density from low to high:** Continental crust → Oceanic crust → Mantle → Outer core → Inner core"
+     ]
+    }
+   ],
+   "say": [
+    "Layers from the surface of the earth to its centre: Crust, Mantle, Outer core, Inner core."
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "Assertion and reason",
+   "goal": "Is the reason right, and is it the real reason?",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Examples",
+     "head": [
+      "Assertion (A)",
+      "Reason (R)",
+      "Verdict"
+     ],
+     "rows": [
+      [
+       "The outer part of the earth is solid.",
+       "The earth cooled from its surface towards its centre.",
+       "Both correct, R explains A. The top layer cooled first"
+      ],
+      [
+       "Secondary waves do not go further than a depth of 2900 km.",
+       "The outer core is liquid.",
+       "Both correct, R explains A. Secondary waves cannot pass through a liquid"
+      ],
+      [
+       "The inner core is solid.",
+       "The temperature of the inner core is very low.",
+       "A correct, R wrong. It is as hot as the surface of the sun; the reason is extreme pressure"
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "First see whether the assertion is right, then the reason, and last whether that reason explains it."
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "Types of questions and how to solve them",
+   "goal": "Know the type, then use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Type",
+      "How to know it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Asking a number",
+       "Density, temperature, depth",
+       "Table of four layers: 4.5, 5.7, 9.8, 13.3"
+      ],
+      [
+       "Pairs",
+       "Layer with density or elements",
+       "Sial = aluminium; Sima = magnesium"
+      ],
+      [
+       "Order",
+       "Density from low to high",
+       "Going down = from light to heavy"
+      ],
+      [
+       "Discontinuity",
+       "Two layers are given",
+       "Conrad, Moho, Gutenberg from the top down"
+      ],
+      [
+       "Reason",
+       "Why is the inner core solid?",
+       "Great heat, but extreme pressure"
+      ],
+      [
+       "Waves",
+       "Which waves pass through a liquid?",
+       "P waves pass, S waves stop"
+      ]
+     ]
+    }
+   ],
+   "n": 20
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "Follow every step",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "Crust 30 km, mantle 2870 km, core 3471 km. What is the radius of the earth?",
+       "30 + 2870 + 3471 → **6371 km**."
+      ],
+      [
+       "The core starts at a depth of 2900 km. The centre is at 6371 km. How thick is the core?",
+       "6371 − 2900 → **3471 km**."
+      ],
+      [
+       "The outer core is from 2900 to 5100 km. What is its thickness?",
+       "5100 − 2900 → **2200 km**."
+      ],
+      [
+       "The density of a sample is 2.7 gm/cm³. From which crust is it?",
+       "The density of the continental crust is 2.65 to 2.90 → **continental crust**."
+      ],
+      [
+       "A rock has mass 62 g and volume 20 cm³. From which crust can it be?",
+       "Density = 62 ÷ 20 = 3.1. It is between 2.9 and 3.3 → **oceanic crust**."
+      ],
+      [
+       "A P wave entered the outer core. Its speed fell from 12 to 8 km/sec. How much is the drop?",
+       "12 − 8 = 4 km/sec. 4 out of 12 → **a drop of one third**."
+      ],
+      [
+       "How long will a P wave take to travel 600 km at 12 km/sec?",
+       "600 ÷ 12 → **50 seconds**."
+      ],
+      [
+       "Why is the inner core solid though it is hotter than the outer core?",
+       "At that depth the pressure is extreme. Pressure does not let the particles move apart and melt → **extreme pressure**."
+      ],
+      [
+       "Find the wrong pair: Sial and aluminium; Sima and magnesium; Nife and silicon.",
+       "Nife = nickel + iron → **the third pair is wrong**."
+      ]
+     ]
+    }
+   ],
+   "n": 21
+  },
+  {
+   "t": "step",
+   "title": "Try it yourself",
+   "goal": "Cover the answer and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "14 questions, answer in brackets",
+     "items": [
+      "How long ago was the earth formed? [460 crore years]",
+      "Uppermost layer of the earth? [Crust]",
+      "Main rock of the continental crust? [Granite]",
+      "Earlier name of the oceanic crust? [Sima]",
+      "Density of the lower mantle? [5.7]",
+      "Temperature of the outer core? [About 5000° C]",
+      "Temperature at the centre? [5500°–6000° C]",
+      "What is Nife? [Nickel and iron]",
+      "Between which layers is the Moho discontinuity? [Crust and mantle]",
+      "Which waves do not pass through a liquid? [Secondary]",
+      "Where are the magma chambers? [Upper mantle]",
+      "How much is gravity at the centre? [Zero]",
+      "Fifth sphere of the earth? [Magnetosphere]",
+      "Average density of the mantle? [4.5]"
+     ]
+    }
+   ],
+   "n": 22
+  },
+  {
+   "t": "step",
+   "title": "Revision: the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is ready",
+     "items": [
+      "From the top: crust, mantle, outer core (liquid), inner core (solid).",
+      "Sial 2.65–2.90, granite. Sima 2.9–3.3, basalt.",
+      "Density: mantle 4.5, lower mantle 5.7, outer core 9.8, inner core 13.3.",
+      "Discontinuities: Conrad, Moho, Gutenberg.",
+      "S waves stop in a liquid; P waves pass.",
+      "Centre 5500°–6000° C; the inner core is solid because of pressure.",
+      "The magnetosphere protects us from solar winds."
+     ]
+    }
+   ],
+   "n": 23
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Four numbers of density",
+       "4.5, 5.7, 9.8, 13.3: they rise as you go deeper."
+      ],
+      [
+       "Sial / Sima",
+       "Si-al = silica + aluminium. Si-ma = silica + magnesium."
+      ],
+      [
+       "Order of discontinuities",
+       "C, M, G: Conrad, Moho, Gutenberg from the top down."
+      ],
+      [
+       "S stops",
+       "S means Stop: it stops in a liquid."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 24
+  },
+  {
+   "t": "trap",
+   "title": "Common mistakes",
+   "items": [
+    "The core is not made of hard rock; it is made of iron and nickel.",
+    "Gravity does not go on increasing with depth; it becomes zero at the centre.",
+    "The crust is not equally thick everywhere: thick under mountains, thin under oceans.",
+    "Outer core liquid, inner core solid. The paper turns this pair around to trap you.",
+    "The inner core is the hottest but still solid because of extreme pressure; the outer core is liquid."
+   ]
+  }
+ ]
+}

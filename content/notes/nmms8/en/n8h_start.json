@@ -1,0 +1,886 @@
+{
+ "id": "n8h_start",
+ "lesson": "स्वातंत्र्य चळवळीच्या युगास प्रारंभ",
+ "full": 1,
+ "title": "Beginning of Freedom Movement",
+ "sub": "Indian National Congress, Moderates and Extremists, partition of Bengal, four point programme, Muslim League, Lucknow Pact, Home Rule, Acts of 1909 and 1919",
+ "read_min": 50,
+ "paper_q": "About 1.2 questions",
+ "src": "Balbharati Std 7-8 (own words); past NMMS papers 2020-2026",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 2,
+     "topic": "Event → Year",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_h_start_what",
+      "n8f_h_start_who",
+      "n8f_h_start_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Person → Known for / work",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_h_start_what",
+      "n8f_h_start_who",
+      "n8f_h_start_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Correct / wrong statement",
+     "form": "Statements",
+     "keys": [
+      "n8f_h_start_ok",
+      "n8f_h_start_bad",
+      "n8f_h_start_two",
+      "n8f_h_start_all"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Correct order",
+     "form": "Put in order",
+     "keys": [
+      "n8f_h_start_order"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Mixed questions of this topic",
+     "form": "Extra practice",
+     "keys": [
+      "tc_hi_mod_who",
+      "tc_hi_mod_what",
+      "tc_hi_mod_match",
+      "tc_hi_mod_stmt",
+      "tc_hi_mod_order",
+      "tc_hi_mod_ok",
+      "tc_hi_mod_bad",
+      "tc_hi_mod_tf",
+      "tc_hi_mod_two"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "How the paper asks it",
+   "goal": "3 past questions, 2023-24, 2024-25, 2025-26",
+   "min": 2,
+   "blocks": [],
+   "say": [
+    "Past NMMS papers have asked 3 questions on this lesson. All of them are given at the end with solutions."
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Beginning of Freedom Movement",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Five causes that awakened nationalism"
+      },
+      {
+       "h": "Indian National Congress: establishment and objectives"
+      },
+      {
+       "h": "Moderate Phase and Extremist Phase"
+      },
+      {
+       "h": "Partition of Bengal and the movement against it"
+      },
+      {
+       "h": "Four point programme and the Surat split"
+      },
+      {
+       "h": "Muslim League, Morley-Minto, Lucknow Pact"
+      },
+      {
+       "h": "Home Rule and the Montague-Chelmsford Act"
+      }
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Definitions",
+     "items": [
+      "**Constitutional methods:** making demands through requests and resolutions, while obeying the law.",
+      "**Moderates:** leaders who believed in peaceful constitutional methods.",
+      "**Extremists:** leaders who believed that a more severe struggle was needed for freedom.",
+      "**Vangabhanga:** the partition of Bengal. Vanga means Bengal.",
+      "**Four point programme:** Swaraj, Swadeshi, National Education, Boycott.",
+      "**Separate electorates:** a system in which only voters of a community elect the representatives of that community.",
+      "**Home Rule:** running our own government, that is, self government.",
+      "**Responsive Cooperation:** the policy of Tilak. The people will co-operate as much as the government does."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "How did nationalism grow?",
+   "goal": "Five causes",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 200\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><text x=\"215\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">How did nationalism awaken?</text><rect x=\"105\" y=\"32\" width=\"220\" height=\"30\" rx=\"7\" fill=\"#f9e79f\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"51\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Background of Congress</text><line x1=\"215\" y1=\"62\" x2=\"215\" y2=\"74\" stroke=\"#666\" stroke-width=\"2\"/><rect x=\"6\" y=\"88\" width=\"134\" height=\"46\" rx=\"7\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"73\" y=\"107\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Central</text><text x=\"73\" y=\"123\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">administration</text><line x1=\"215\" y1=\"74\" x2=\"73\" y2=\"74\" stroke=\"#666\" stroke-width=\"2\"/><line x1=\"73\" y1=\"74\" x2=\"73.0\" y2=\"80.0\" stroke=\"#666\" stroke-width=\"2\"/><polygon points=\"73,87 69.1,78.9 76.9,78.9\" fill=\"#666\"/><rect x=\"148\" y=\"88\" width=\"134\" height=\"46\" rx=\"7\" fill=\"#fdebd0\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"107\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Economic</text><text x=\"215\" y=\"123\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">exploitation</text><line x1=\"215\" y1=\"74\" x2=\"215\" y2=\"74\" stroke=\"#666\" stroke-width=\"2\"/><line x1=\"215\" y1=\"74\" x2=\"215.0\" y2=\"80.0\" stroke=\"#666\" stroke-width=\"2\"/><polygon points=\"215,87 211.1,78.9 218.9,78.9\" fill=\"#666\"/><rect x=\"290\" y=\"88\" width=\"134\" height=\"46\" rx=\"7\" fill=\"#d5f5e3\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"357\" y=\"107\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Western</text><text x=\"357\" y=\"123\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">education</text><line x1=\"215\" y1=\"74\" x2=\"357\" y2=\"74\" stroke=\"#666\" stroke-width=\"2\"/><line x1=\"357\" y1=\"74\" x2=\"357.0\" y2=\"80.0\" stroke=\"#666\" stroke-width=\"2\"/><polygon points=\"357,87 353.1,78.9 360.9,78.9\" fill=\"#666\"/><rect x=\"77\" y=\"143\" width=\"134\" height=\"46\" rx=\"7\" fill=\"#f4ecf7\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"144\" y=\"162\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Study of</text><text x=\"144\" y=\"178\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">ancient history</text><rect x=\"219\" y=\"143\" width=\"134\" height=\"46\" rx=\"7\" fill=\"#fadbd8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"286\" y=\"162\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Work of</text><text x=\"286\" y=\"178\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">newspapers</text></svg>",
+       "say": "Centralised administration, economic exploitation, western education, the study of ancient history and newspapers. These five made the feeling of nationalism grow."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "How did nationalism grow?",
+     "items": [
+      "**Centralisation:** one policy and one law for the whole country. Railways and roads brought people close.",
+      "**Economic exploitation:** wealth went to England. Forced cash crops, land tax and famines broke farming. Unemployment grew. Workers were exploited, and the middle class had to pay new taxes.",
+      "**Education:** people learnt the ideas of justice, liberty, equality and democracy. English became a **medium of communication**.",
+      "**Study of history:** the Asiatic Society, Dr. Bhau Daji Lad and Dr. R. G. Bhandarkar showed our rich heritage. A **sense of identity** awakened.",
+      "**Newspapers:** Darpan, Prabhakar, Hindu, Amrit Bazaar Patrika, Kesari and Maratha criticised the government."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Indian National Congress is established",
+   "goal": "28 December 1885",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Indian National Congress is established",
+     "items": [
+      "Place: **Gokuldas Tejpal Sanskrit School** in Mumbai.",
+      "**72 delegates** came from different provinces.",
+      "President: **Wyomesh Chandra Banerjee**, a lawyer from Kolkata.",
+      "The British officer who took the lead: **Allan Octavian Hume**.",
+      "Demands: more Indians in the administration, less military expenses."
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Objectives of the Indian National Congress",
+     "items": [
+      "**Objective 1:** forget the differences of religion, race, caste, language and region, and come on one platform.",
+      "**Objective 2:** discuss one another's problems.",
+      "**Objective 3:** increase the feeling of oneness.",
+      "**Objective 4:** make efforts for the development of the country."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Moderates and Extremists",
+   "goal": "One aim, two ways",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 176\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><text x=\"215\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Moderates and Extremists</text><rect x=\"6\" y=\"32\" width=\"205\" height=\"28\" rx=\"7\" fill=\"#d5f5e3\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"108.5\" y=\"50\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Moderates (1885–1905)</text><rect x=\"6\" y=\"62\" width=\"205\" height=\"106\" rx=\"7\" fill=\"#fff\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"108.5\" y=\"80\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">constitutional methods</text><text x=\"108.5\" y=\"98\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">requests, resolutions</text><text x=\"108.5\" y=\"116\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Gopal Krishna Gokhale</text><text x=\"108.5\" y=\"134\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Ferozshah Mehta</text><text x=\"108.5\" y=\"152\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Surendranath Banerjee</text><rect x=\"219\" y=\"32\" width=\"205\" height=\"28\" rx=\"7\" fill=\"#fadbd8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"321.5\" y=\"50\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Extremists (1905–1920)</text><rect x=\"219\" y=\"62\" width=\"205\" height=\"106\" rx=\"7\" fill=\"#fff\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"321.5\" y=\"80\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">strong public agitation</text><text x=\"321.5\" y=\"98\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">papers, festivals, schools</text><text x=\"321.5\" y=\"116\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Lala Lajpat Rai</text><text x=\"321.5\" y=\"134\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Bal Gangadhar Tilak</text><text x=\"321.5\" y=\"152\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Bipin Chandra Pal</text></svg>",
+       "say": "The Moderates made demands by constitutional methods. The Extremists wanted a wide public agitation. Lal, Bal, Pal were the Extremist leaders."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Moderates and Extremists",
+     "items": [
+      "The Moderate leaders were realistic and highly educated. They hoped that the British would give justice.",
+      "**Resolutions of the Moderates:** representatives in the provincial legislatures, jobs for educated Indians, less military expenses, and separation of the executive and the judiciary.",
+      "The Extremists did not ask for an **armed revolution**. They asked for a **wide public agitation**.",
+      "They opened **educational institutions**. They wanted a generation that loves its own language and culture.",
+      "The Moderates **laid the foundation** of the movement. The Extremists **carried it forward**."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Work of Lokmanya Tilak",
+   "goal": "A leader who brought people together",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Work of Lokmanya Tilak",
+     "items": [
+      "Newspapers: **Kesari** and **Maratha**. In them he criticised the suppressive policy.",
+      "He started **Shiv Jayanti and Ganesh Utsav**. A political meeting could be banned. It was difficult to ban a religious festival.",
+      "In the prison at **Mandalay** he wrote **\"Geetarahasya\"**. Its core is **Karmayoga**.",
+      "**1897:** plague in Pune. The searches ordered by the officer **Rand** were cruel to the people. The **Chapekar brothers** killed him. Tilak was imprisoned without proof.",
+      "Slogan: **\"Swaraj is my birthright and I shall have it!\"**"
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Partition of Bengal",
+   "goal": "The reason given and the real aim",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Partition of Bengal",
+     "items": [
+      "Viceroy **Lord Curzon** declared the partition in **1905**.",
+      "**The reason given:** the province is large and the administration is difficult.",
+      "**The hidden aim:** divide Hindus and Muslims and weaken the movement.",
+      "East Bengal had a Muslim majority. West Bengal had a Hindu majority."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Anti partition movement",
+   "goal": "They wanted a split, but unity grew",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Anti partition movement",
+     "items": [
+      "**16 October** was observed as a National Mourning Day.",
+      "**\"Vande Mataram\"** was sung everywhere. **Raksha Bandhan** was held as a symbol of unity.",
+      "Students boycotted government schools and colleges.",
+      "Leaders: Surendranath Banerjee, Anand Mohan Bose, Rabindranath Tagore.",
+      "The Congress became a real **national movement**.",
+      "In **1911** the partition had to be annulled."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Four point programme, 1906",
+   "goal": "The word Swaraj is heard",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 145\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><text x=\"215\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Four point programme, 1906</text><rect x=\"105\" y=\"32\" width=\"220\" height=\"30\" rx=\"7\" fill=\"#f9e79f\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"51\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">President: D. Nowrojee</text><line x1=\"215\" y1=\"62\" x2=\"215\" y2=\"74\" stroke=\"#666\" stroke-width=\"2\"/><rect x=\"6\" y=\"88\" width=\"98.5\" height=\"46\" rx=\"7\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"55.25\" y=\"115\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Swaraj</text><line x1=\"215\" y1=\"74\" x2=\"55.25\" y2=\"74\" stroke=\"#666\" stroke-width=\"2\"/><line x1=\"55.25\" y1=\"74\" x2=\"55.3\" y2=\"80.0\" stroke=\"#666\" stroke-width=\"2\"/><polygon points=\"55.25,87 51.3,78.9 59.2,78.9\" fill=\"#666\"/><rect x=\"112.5\" y=\"88\" width=\"98.5\" height=\"46\" rx=\"7\" fill=\"#fdebd0\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"161.75\" y=\"115\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Swadeshi</text><line x1=\"215\" y1=\"74\" x2=\"161.75\" y2=\"74\" stroke=\"#666\" stroke-width=\"2\"/><line x1=\"161.75\" y1=\"74\" x2=\"161.8\" y2=\"80.0\" stroke=\"#666\" stroke-width=\"2\"/><polygon points=\"161.75,87 157.8,78.9 165.7,78.9\" fill=\"#666\"/><rect x=\"219\" y=\"88\" width=\"98.5\" height=\"46\" rx=\"7\" fill=\"#d5f5e3\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"268.25\" y=\"107\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">National</text><text x=\"268.25\" y=\"123\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Education</text><line x1=\"215\" y1=\"74\" x2=\"268.25\" y2=\"74\" stroke=\"#666\" stroke-width=\"2\"/><line x1=\"268.25\" y1=\"74\" x2=\"268.3\" y2=\"80.0\" stroke=\"#666\" stroke-width=\"2\"/><polygon points=\"268.25,87 264.3,78.9 272.2,78.9\" fill=\"#666\"/><rect x=\"325.5\" y=\"88\" width=\"98.5\" height=\"46\" rx=\"7\" fill=\"#f4ecf7\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"374.75\" y=\"115\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Boycott</text><line x1=\"215\" y1=\"74\" x2=\"374.75\" y2=\"74\" stroke=\"#666\" stroke-width=\"2\"/><line x1=\"374.75\" y1=\"74\" x2=\"374.8\" y2=\"80.0\" stroke=\"#666\" stroke-width=\"2\"/><polygon points=\"374.75,87 370.8,78.9 378.7,78.9\" fill=\"#666\"/></svg>",
+       "say": "Swaraj, Swadeshi, National Education and Boycott. This four point programme was accepted in the session of nineteen hundred and six."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Four point programme, 1906",
+     "items": [
+      "President in 1905: **Gopal Krishna Gokhale**. He supported the anti partition movement.",
+      "President in 1906: **Dadabhai Nowrojee**. He was the first to pronounce the word **\"Swaraj\"** from the stage.",
+      "**Swadeshi:** becoming self-sufficient by using the capital, resources and manpower of our own country.",
+      "**Boycott:** foreign goods are the first step, foreign rule is the next step.",
+      "**Gokhale** founded the **Servants of India Society** in 1905. Its aims were love for the country, giving up selfish interests, social harmony and education."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Surat split and suppression",
+   "goal": "1907 and after",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Surat split and suppression",
+     "items": [
+      "**1907, Surat:** the Moderates wanted to keep aside the resolutions of Swadeshi and Boycott. The Extremists opposed this.",
+      "Lala Lajpat Rai tried to mediate. There was no compromise. The Congress **split**.",
+      "**Suppression:** meetings banned, restrictions on newspapers, printing presses confiscated, editors in prison."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Punishment given to Extremist leaders",
+     "head": [
+      "Leader",
+      "Punishment"
+     ],
+     "rows": [
+      [
+       "Lokmanya Tilak",
+       "Sedition; six years at Mandalay, Myanmar"
+      ],
+      [
+       "Bipin Chandra Pal",
+       "Jail"
+      ],
+      [
+       "Lala Lajpat Rai",
+       "Deported from Punjab"
+      ]
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Muslim League and Morley-Minto",
+   "goal": "Divide and rule",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Muslim League and Morley-Minto",
+     "items": [
+      "A committee of upper class Muslims under **Aga Khan** met Lord **Minto**.",
+      "With his encouragement the **Muslim League** was established in **1906**.",
+      "**1909, Morley-Minto Act:** more Indian members came into the Legislative Assembly. Some representatives were **elected**.",
+      "The same Act gave **separate electorates** to Muslims. The seeds of division were sown."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Lucknow Pact, 1916",
+   "goal": "Two agreements in one year",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Lucknow Pact, 1916",
+     "items": [
+      "**First agreement:** in the Lucknow session Tilak took the lead. An attempt was made to end the differences within the Congress.",
+      "**Second agreement:** between the Congress and the Muslim League. This is called the **Lucknow Pact**.",
+      "The Congress accepted separate electorates. The League agreed to support the work for political rights."
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Home Rule movement",
+   "goal": "Our own government",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Home Rule movement",
+     "items": [
+      "Tilak was released in 1914. At that time the **First World War** began. Prices rose and restrictions came.",
+      "Leaders: **Dr. Annie Besant** and **Lokmanya Tilak**.",
+      "Inspiration: the movement in **Ireland**.",
+      "They toured the country and took the demand for self government to the people.",
+      "**1917:** **Montague**, the Secretary of State for India, declared that self government would be given step by step.",
+      "The reply of Tilak: **Responsive Cooperation**."
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Montague-Chelmsford Act, 1919",
+   "goal": "Reforms that disappointed",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 390\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><text x=\"215\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">1885 to 1919: line of years</text><line x1=\"102\" y1=\"46\" x2=\"102\" y2=\"366\" stroke=\"#999\" stroke-width=\"3\"/><circle cx=\"102\" cy=\"46\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"102\" cy=\"78\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"102\" cy=\"110\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"102\" cy=\"142\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"102\" cy=\"174\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"102\" cy=\"206\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"102\" cy=\"238\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"102\" cy=\"270\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"102\" cy=\"302\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"102\" cy=\"334\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"102\" cy=\"366\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><rect x=\"8\" y=\"34\" width=\"74\" height=\"24\" rx=\"7\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"45\" y=\"50\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1885</text><text x=\"120\" y=\"50\" fill=\"#222\" font-size=\"13\">National Congress established</text><rect x=\"8\" y=\"66\" width=\"74\" height=\"24\" rx=\"7\" fill=\"#fdebd0\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"45\" y=\"82\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1897</text><text x=\"120\" y=\"82\" fill=\"#222\" font-size=\"13\">Plague in Pune, Rand killed</text><rect x=\"8\" y=\"98\" width=\"74\" height=\"24\" rx=\"7\" fill=\"#d5f5e3\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"45\" y=\"114\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1905</text><text x=\"120\" y=\"114\" fill=\"#222\" font-size=\"13\">Partition; Servants of India Society</text><rect x=\"8\" y=\"130\" width=\"74\" height=\"24\" rx=\"7\" fill=\"#f4ecf7\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"45\" y=\"146\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1906</text><text x=\"120\" y=\"146\" fill=\"#222\" font-size=\"13\">Four points; Muslim League</text><rect x=\"8\" y=\"162\" width=\"74\" height=\"24\" rx=\"7\" fill=\"#fadbd8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"45\" y=\"178\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1907</text><text x=\"120\" y=\"178\" fill=\"#222\" font-size=\"13\">Surat session: split</text><rect x=\"8\" y=\"194\" width=\"74\" height=\"24\" rx=\"7\" fill=\"#fcf3cf\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"45\" y=\"210\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1909</text><text x=\"120\" y=\"210\" fill=\"#222\" font-size=\"13\">Morley-Minto Act</text><rect x=\"8\" y=\"226\" width=\"74\" height=\"24\" rx=\"7\" fill=\"#d1f2eb\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"45\" y=\"242\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1911</text><text x=\"120\" y=\"242\" fill=\"#222\" font-size=\"13\">Partition of Bengal annulled</text><rect x=\"8\" y=\"258\" width=\"74\" height=\"24\" rx=\"7\" fill=\"#eaecee\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"45\" y=\"274\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1914</text><text x=\"120\" y=\"274\" fill=\"#222\" font-size=\"13\">Tilak released</text><rect x=\"8\" y=\"290\" width=\"74\" height=\"24\" rx=\"7\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"45\" y=\"306\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1916</text><text x=\"120\" y=\"306\" fill=\"#222\" font-size=\"13\">Lucknow Pact</text><rect x=\"8\" y=\"322\" width=\"74\" height=\"24\" rx=\"7\" fill=\"#fdebd0\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"45\" y=\"338\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1917</text><text x=\"120\" y=\"338\" fill=\"#222\" font-size=\"13\">Declaration by Montague</text><rect x=\"8\" y=\"354\" width=\"74\" height=\"24\" rx=\"7\" fill=\"#d5f5e3\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"45\" y=\"370\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1919</text><text x=\"120\" y=\"370\" fill=\"#222\" font-size=\"13\">Montague-Chelmsford Act</text></svg>",
+       "say": "See the events from eighteen eighty-five to nineteen nineteen in order."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Montague-Chelmsford Act, 1919",
+     "items": [
+      "**Less important departments** were given to Indian ministers.",
+      "The important departments of **finance, revenue and home affairs** stayed with the Governor.",
+      "Criticism by Tilak: **\"This is neither Swaraj nor its foundation.\"**",
+      "Everybody felt that the agitation must become stronger."
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Event → Year",
+   "goal": "6 rows, from the book",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Event → Year",
+     "head": [
+      "Event",
+      "Year",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "First session of the Indian National Congress",
+       "1885",
+       "Mumbai, 72 delegates"
+      ],
+      [
+       "Plague in Pune and the killing of Rand",
+       "1897",
+       "The Chapekar brothers took revenge"
+      ],
+      [
+       "Lord Curzon declared the partition of Bengal",
+       "1905",
+       "Divide and rule"
+      ],
+      [
+       "Four point programme accepted; the word \"Swaraj\" pronounced for the first time",
+       "1906",
+       "President: Dadabhai Nowrojee"
+      ],
+      [
+       "Split in the Indian National Congress at the Surat session",
+       "1907",
+       "Differences between Extremists and Moderates went too far"
+      ],
+      [
+       "Partition of Bengal annulled",
+       "1911",
+       "Result of the anti partition movement"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "Year and event. 1897 plague and killing of Rand (Chapekar) → 1905 partition of Bengal (Curzon) and Servants of India Society (Gokhale). 1906 Kolkata session, four point programme, \"Swaraj\" (Dadabhai) → 1907 Surat split → 1911 partition annulled."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Year and event. 1897 plague and killing of Rand (Chapekar) → 1905 partition of Bengal (Curzon)"
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Person → Known for / work",
+   "goal": "7 rows, from the book",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Person → Known for / work",
+     "head": [
+      "Person",
+      "Known for / work",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Wyomesh Chandra Banerjee",
+       "President of the first session of the Indian National Congress",
+       "A renowned lawyer from Kolkata"
+      ],
+      [
+       "Allan Octavian Hume",
+       "British officer who took the lead in establishing the Indian National Congress",
+       "1885"
+      ],
+      [
+       "Dadabhai Nowrojee",
+       "First pronounced the word \"Swaraj\" in the session of 1906",
+       "President of the Kolkata session"
+      ],
+      [
+       "Gopal Krishna Gokhale",
+       "Founded the Servants of India Society in 1905",
+       "Moderate leader; President of the session of 1905"
+      ],
+      [
+       "Lokmanya Tilak",
+       "Kesari and Maratha; Shiv Jayanti and Ganesh Utsav; \"Geetarahasya\" at Mandalay",
+       "Extremist leader"
+      ],
+      [
+       "Lord Curzon",
+       "Partition of Bengal in 1905",
+       "Viceroy"
+      ],
+      [
+       "Dr. Bhau Daji Lad",
+       "Intensive study of ancient Indian culture",
+       "Along with Bhandarkar"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "Moderates = Gokhale, Ferozshah Mehta, Surendranath Banerjee (constitutional methods, requests). Extremists = Lal-Bal-Pal: Lala Lajpat Rai, Bal Gangadhar Tilak, Bipin Chandra Pal (public agitation, newspapers, festivals)."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Moderates = Gokhale, Ferozshah Mehta, Surendranath Banerjee (constitutional methods, requests). Extremists = Lal-Bal-Pal: Lala Lajpat Rai,"
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Correct and wrong statements",
+   "goal": "One changed word makes a statement wrong",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Statements",
+     "head": [
+      "Correct ✓",
+      "Wrong ✗ (the trap)"
+     ],
+     "rows": [
+      [
+       "The Asiatic Society was established at Kolkata.",
+       "The Asiatic Society was established at Pune."
+      ],
+      [
+       "The Bhandarkar Oriental Research Institute in Pune has been working for a hundred years.",
+       "The Bhandarkar institute is in Mumbai."
+      ],
+      [
+       "16 October, the day of partition, was observed as a National Mourning Day.",
+       "16 October, the day of partition, was observed as a day of joy."
+      ],
+      [
+       "Tilak was sent to the Mandalay jail for six years.",
+       "Tilak was sent to the Andaman."
+      ],
+      [
+       "Lala Lajpat Rai was deported from Punjab.",
+       "Lala Lajpat Rai was sent to Mandalay."
+      ],
+      [
+       "Amrit Bazaar Patrika was a mouthpiece of extremist ideology in Bengal.",
+       "Amrit Bazaar Patrika was a mouthpiece of the Moderates."
+      ],
+      [
+       "Surendranath Banerjee, Anand Mohan Bose and Rabindranath Tagore led the anti partition movement.",
+       "Mahatma Gandhi led the anti partition movement."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "In every statement look closely at who, what and when."
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "Correct order",
+   "goal": "What comes first, what comes next",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Order",
+     "items": [
+      "**Early events of the freedom movement:** Indian National Congress established → Partition of Bengal → Four point programme accepted → Split at the Surat session → Partition of Bengal annulled"
+     ]
+    }
+   ],
+   "say": [
+    "Early events of the freedom movement: Indian National Congress established, Partition of Bengal, Four point programme"
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "Assertion and reason",
+   "goal": "Is the reason right, and is it the real reason?",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Examples",
+     "head": [
+      "Assertion (A)",
+      "Reason (R)",
+      "Verdict"
+     ],
+     "rows": [
+      [
+       "Tilak started Shiv Jayanti and Ganesh Utsav.",
+       "The government could not ban people who came together for religious reasons.",
+       "Both correct, R explains A. A way of bringing people together"
+      ],
+      [
+       "Curzon partitioned Bengal.",
+       "His hidden aim was to divide Hindus and Muslims and weaken the movement.",
+       "Both correct, R explains A. Convenience of administration was only the reason shown"
+      ],
+      [
+       "The British built railways and roads.",
+       "They wanted to increase the feeling of nationalism among Indians.",
+       "A correct, R wrong. The aim was the convenience of administration and the army; nationalism was an unexpected result"
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "First see whether the assertion is right, then the reason, and last whether that reason explains it."
+   ],
+   "n": 20
+  },
+  {
+   "t": "step",
+   "title": "Types of questions and how to solve them",
+   "goal": "Know the type, then use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Type",
+      "How to know it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Session and President",
+       "1885, 1905, 1906",
+       "Banerjee, Gokhale, Nowrojee"
+      ],
+      [
+       "Moderate or Extremist",
+       "Name of a leader",
+       "Lal-Bal-Pal = Extremist, the others Moderate"
+      ],
+      [
+       "Act and provision",
+       "1909 or 1919",
+       "Separate electorates 1909, sharing of departments 1919"
+      ],
+      [
+       "Wrong statement",
+       "Gokhale or Nowrojee",
+       "The word Swaraj belongs to Nowrojee"
+      ],
+      [
+       "Order in time",
+       "1905 to 1916",
+       "05 partition, 06 League, 07 Surat, 09 Act, 11 annulled, 16 Lucknow"
+      ]
+     ]
+    }
+   ],
+   "n": 21
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "Follow every step",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "Which paper was the mouthpiece of extremist ideology in Bengal?",
+       "Kesari and Maratha were from Maharashtra. From Bengal → **Amrit Bazaar Patrika**."
+      ],
+      [
+       "What did the Extremists do to create a generation that cares for its own language and culture?",
+       "A generation is formed by education → **they established educational institutions**."
+      ],
+      [
+       "Find the wrong statement about Gokhale: Moderate leader; Servants of India Society; first to say \"Swaraj\".",
+       "Dadabhai Nowrojee pronounced the word \"Swaraj\" in 1906 → **the third statement is wrong**."
+      ],
+      [
+       "How many years passed from the declaration of the partition to its end?",
+       "1911 − 1905 → **6 years**."
+      ],
+      [
+       "Put in order: Surat split, Lucknow Pact, Muslim League, Morley-Minto Act.",
+       "1907, 1916, 1906, 1909 → **League, Surat, Morley-Minto, Lucknow**."
+      ],
+      [
+       "With whom did the finance and home departments stay under the Act of 1919?",
+       "Important departments were not given to Indians → **the Governor**."
+      ],
+      [
+       "Why did Tilak make Ganesh Utsav a public festival?",
+       "Political meetings could be banned. A religious festival was difficult to ban → **to bring people together**."
+      ],
+      [
+       "Find the odd one out: Lajpat Rai, Tilak, Pal, Mehta.",
+       "The first three are Lal-Bal-Pal, Extremists. Ferozshah Mehta was a Moderate → **Mehta**."
+      ],
+      [
+       "How many years are there between the start of the Congress and the first use of the word Swaraj?",
+       "1906 − 1885 → **21 years**."
+      ],
+      [
+       "Railways increased nationalism. Was this the aim of the British?",
+       "Their aim was administration and swift movement of the army → **no, it was an unexpected result**."
+      ]
+     ]
+    }
+   ],
+   "n": 22
+  },
+  {
+   "t": "step",
+   "title": "Try it yourself",
+   "goal": "Cover the answer and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "14 questions, answer in brackets",
+     "items": [
+      "Where was the first session of the Indian National Congress? [Mumbai]",
+      "How many delegates came to it? [72]",
+      "Who was its first President? [Wyomesh Chandra Banerjee]",
+      "Up to which year was the Moderate Phase? [1905]",
+      "What is the core of Geetarahasya? [Karmayoga]",
+      "Who partitioned Bengal? [Lord Curzon]",
+      "Which day was the National Mourning Day? [16 October]",
+      "What is the fourth point: Swaraj, Swadeshi, National Education and? [Boycott]",
+      "Who founded the Servants of India Society? [Gopal Krishna Gokhale]",
+      "When was the Muslim League established? [1906]",
+      "Which Act gave separate electorates? [Morley-Minto Act]",
+      "Which country inspired the Home Rule movement? [Ireland]",
+      "Which woman led the Home Rule movement? [Dr. Annie Besant]",
+      "Who made the declaration of 1917? [Montague]"
+     ]
+    }
+   ],
+   "n": 23
+  },
+  {
+   "t": "step",
+   "title": "Revision: the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is ready",
+     "items": [
+      "28 December 1885, Mumbai, 72 delegates, Wyomesh Chandra Banerjee, Hume.",
+      "Moderates: Gokhale, Mehta, Surendranath Banerjee. Extremists: Lal-Bal-Pal.",
+      "1905 partition (Curzon), 1911 annulled.",
+      "1906: Nowrojee, Swaraj, four point programme; the Muslim League in the same year.",
+      "1907 Surat split, 1916 Lucknow agreement.",
+      "1909 separate electorates, 1919 less important departments.",
+      "Home Rule: Besant and Tilak. Responsive Cooperation: Tilak."
+     ]
+    }
+   ],
+   "n": 24
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Three Extremist leaders",
+       "Lal = Lajpat Rai, Bal = Tilak, Pal = Bipin Chandra."
+      ],
+      [
+       "Surat and Lucknow",
+       "S for Surat and split. L for Lucknow and link."
+      ],
+      [
+       "Two Acts",
+       "Electorates in 09, departments in 19."
+      ],
+      [
+       "Four point programme",
+       "S-S-N-B: Swaraj, Swadeshi, National Education, Boycott."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 25
+  },
+  {
+   "t": "trap",
+   "title": "Common mistakes",
+   "items": [
+    "Wyomesh Chandra Banerjee was the first President. Surendranath Banerjee was a Moderate leader of the anti partition movement.",
+    "Extremists were not armed revolutionaries.",
+    "There are two events in 1906: the four point programme and the Muslim League.",
+    "Montague was the Secretary of State for India, not the Viceroy.",
+    "Four point programme = Swaraj, Swadeshi, National Education, Boycott. \"Non-co-operation\" is not in it.",
+    "Surendranath Banerjee was a Moderate, though he led the anti partition movement. Do not take him for an Extremist.",
+    "The President of the first session was not Hume but Wyomesh Chandra Banerjee. Hume took the lead in establishing it."
+   ]
+  }
+ ]
+}

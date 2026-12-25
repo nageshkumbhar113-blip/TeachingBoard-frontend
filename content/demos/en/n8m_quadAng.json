@@ -1,0 +1,36 @@
+{
+ "kind": "n8m_quadAng",
+ "items": [
+  {
+   "title": "Angles of a parallelogram",
+   "goal": "Adjacent angles are supplementary, opposite angles are equal",
+   "demo": {
+    "title": "Find x",
+    "q": "In a parallelogram two adjacent angles are (2x)° and (x + 30)°. x = ?",
+    "opts": {
+     "A": "50",
+     "B": "30",
+     "C": "60",
+     "D": "40"
+    },
+    "steps": [
+     {
+      "h": "Step 1: the relation",
+      "board": [
+       "Adjacent angles: sum 180"
+      ]
+     },
+     {
+      "h": "Step 2: solve",
+      "board": [
+       "2x + x + 30 = 180",
+       "3x = 150, x = 50"
+      ]
+     }
+    ],
+    "answer": "So the correct answer is A, 50.",
+    "trap": "Opposite angles would be equal. First see whether they are adjacent or opposite."
+   }
+  }
+ ]
+}

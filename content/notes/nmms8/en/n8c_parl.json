@@ -1,0 +1,856 @@
+{
+ "id": "n8c_parl",
+ "lesson": "भारताची संसद",
+ "full": 1,
+ "title": "The Indian Parliament",
+ "sub": "Parts of the Parliament, Lok Sabha, Rajya Sabha, functions of the Parliament, amendment of the Constitution, Speaker and Chairman, process of making a law",
+ "read_min": 45,
+ "paper_q": "About 0.9 questions",
+ "src": "Balbharati Std 7-8 (own words); past NMMS papers 2020-2026",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 2,
+     "topic": "Information → Figure",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_c_parl_what",
+      "n8f_c_parl_who",
+      "n8f_c_parl_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Correct / wrong statement",
+     "form": "Statements",
+     "keys": [
+      "n8f_c_parl_ok",
+      "n8f_c_parl_bad",
+      "n8f_c_parl_two",
+      "n8f_c_parl_all"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Mixed questions of this topic",
+     "form": "Extra practice",
+     "keys": [
+      "tc_na_gov_who",
+      "tc_na_gov_what",
+      "tc_na_gov_match",
+      "tc_na_gov_stmt",
+      "tc_na_gov_order",
+      "tc_na_gov_ok",
+      "tc_na_gov_bad",
+      "tc_na_gov_tf",
+      "tc_na_gov_two",
+      "tc_na_gov_all",
+      "tc_na_const_who",
+      "tc_na_const_what",
+      "tc_na_const_match",
+      "tc_na_const_stmt",
+      "tc_na_const_ok",
+      "tc_na_const_bad",
+      "tc_na_const_tf",
+      "tc_na_const_two",
+      "tc_na_const_split"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "How the paper asks it",
+   "goal": "6 past questions, 2021-22, 2022-23, 2023-24, 2024-25, 2025-26",
+   "min": 2,
+   "blocks": [],
+   "say": [
+    "Past NMMS papers have asked 6 questions on this lesson. All of them are given at the end with solutions."
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "The Indian Parliament",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Parliament: President, Lok Sabha, Rajya Sabha"
+      },
+      {
+       "h": "Lok Sabha: tenure, members, constituencies"
+      },
+      {
+       "h": "Rajya Sabha: 250 members, a permanent House"
+      },
+      {
+       "h": "Functions of the Parliament and amendment"
+      },
+      {
+       "h": "Speaker of the Lok Sabha and Chairman of the Rajya Sabha"
+      },
+      {
+       "h": "Special rights of the two Houses"
+      },
+      {
+       "h": "From a bill to a law"
+      }
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Definitions",
+     "items": [
+      "**Parliament:** the Legislature of the Union Government. It is created by the Constitution.",
+      "**Constituency:** a territorial division made for elections. One representative is elected from each division.",
+      "**General elections:** elections to the Lok Sabha held every five years.",
+      "**Mid-term elections:** elections held when the Lok Sabha is dissolved before its tenure is over.",
+      "**Bill:** a rough draft or proposal of a law.",
+      "**Money Bill:** a bill related to money, such as taxes and expenditure.",
+      "**Ex-officio Chairman:** a person who becomes Chairman automatically because of another post. For example, the Vice President is the Chairman of the Rajya Sabha.",
+      "**Special majority:** the support of two thirds (2/3) of the members."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Three parts of the Parliament",
+   "goal": "The Parliament is not only the two Houses",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 200\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"145\" y=\"6\" width=\"140\" height=\"29\" rx=\"6\" fill=\"#fdebd0\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"25\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"15\">Parliament</text><line x1=\"170\" y1=\"38\" x2=\"86.6\" y2=\"65.8\" stroke=\"#555\" stroke-width=\"2\"/><polygon points=\"80,68 86.5,61.7 88.9,69.2\" fill=\"#555\"/><line x1=\"215\" y1=\"38\" x2=\"215.0\" y2=\"61.0\" stroke=\"#555\" stroke-width=\"2\"/><polygon points=\"215,68 211.1,59.9 218.9,59.9\" fill=\"#555\"/><line x1=\"260\" y1=\"38\" x2=\"343.4\" y2=\"65.8\" stroke=\"#555\" stroke-width=\"2\"/><polygon points=\"350,68 341.1,69.2 343.5,61.7\" fill=\"#555\"/>\n<rect x=\"10\" y=\"70\" width=\"130\" height=\"27\" rx=\"6\" fill=\"#f9e79f\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"75\" y=\"87\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">President</text><rect x=\"150\" y=\"70\" width=\"130\" height=\"27\" rx=\"6\" fill=\"#d5f5e3\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"87\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Lok Sabha</text><rect x=\"290\" y=\"70\" width=\"130\" height=\"27\" rx=\"6\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"355\" y=\"87\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Rajya Sabha</text>\n<text x=\"75\" y=\"120\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">inseparable part</text><text x=\"75\" y=\"138\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">not in discussions</text>\n<text x=\"215\" y=\"120\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">lower, first House</text><text x=\"215\" y=\"138\" text-anchor=\"middle\" fill=\"#1e7d32\" font-size=\"12\">direct election</text><text x=\"215\" y=\"156\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">tenure 5 years</text>\n<text x=\"355\" y=\"120\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">upper, second House</text><text x=\"355\" y=\"138\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">indirect election</text><text x=\"355\" y=\"156\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">permanent</text><text x=\"215\" y=\"190\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#555\" font-size=\"12\">Members: MPs</text></svg>",
+       "say": "The Parliament has the President, the Lok Sabha and the Rajya Sabha. The Lok Sabha is elected directly. The Rajya Sabha is elected indirectly."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Three parts of the Parliament",
+     "items": [
+      "The Legislature at the national level is the **Parliament**. The Parliament House is in **New Delhi**.",
+      "The **President** is an inseparable part of the Parliament, but does not take part in the discussions of the Houses.",
+      "Members of both the Houses are called **Members of Parliament (MPs)**.",
+      "MPs raise the questions of their constituencies in the Parliament. The government gives them **funds** for development work."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Lok Sabha",
+   "goal": "The first House",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Lok Sabha",
+     "items": [
+      "The Lok Sabha is the **lower and the first** House of the Parliament.",
+      "The people elect its members directly. So it is called the **first House**.",
+      "Tenure: **5 years**. **General elections** are held every five years.",
+      "If the Lok Sabha is dissolved before its tenure ends, **mid-term elections** are held.",
+      "According to the Constitution it can have at most **552** members.",
+      "Some seats are reserved for the **Scheduled Castes and Scheduled Tribes**."
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "The textbook says that the President can appoint two members of the Anglo-Indian community. This provision was **stopped from January 2020**.",
+      "If the paper asks for the maximum number, write 552 as in the book. The members actually elected are 543."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Constituencies and seats",
+   "goal": "How many seats for which State",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Constituencies and seats",
+     "items": [
+      "States get Lok Sabha seats **in proportion to their population**.",
+      "Each State is divided into territorial constituencies. Their population is nearly equal."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Seats in the Lok Sabha",
+     "head": [
+      "State",
+      "Seats"
+     ],
+     "rows": [
+      [
+       "Uttar Pradesh",
+       "80"
+      ],
+      [
+       "**Maharashtra**",
+       "**48**"
+      ],
+      [
+       "Madhya Pradesh",
+       "29"
+      ],
+      [
+       "Gujarat",
+       "26"
+      ],
+      [
+       "Goa",
+       "2"
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Who can contest an election?",
+   "goal": "Learn the ages well",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Minimum age",
+     "head": [
+      "What for",
+      "Minimum age"
+     ],
+     "rows": [
+      [
+       "Voting",
+       "18"
+      ],
+      [
+       "Lok Sabha election",
+       "25"
+      ],
+      [
+       "Rajya Sabha election",
+       "30"
+      ],
+      [
+       "Post of President",
+       "35"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "A candidate must be an **Indian citizen**. A citizen of a neighbouring country cannot contest.",
+      "For the Lok Sabha a person can contest from a constituency of **any State**. A person from Maharashtra can contest from Kerala."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Rajya Sabha",
+   "goal": "The House that is never fully dissolved",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 190\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><text x=\"215\" y=\"16\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Rajya Sabha: 250 members</text><rect x=\"20\" y=\"26\" width=\"370\" height=\"34\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"1.5\"/><rect x=\"390\" y=\"26\" width=\"20\" height=\"34\" fill=\"#f9e79f\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"205\" y=\"48\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">238 elected from States and Union Territories</text><text x=\"410\" y=\"78\" text-anchor=\"end\" fill=\"#8a6d00\" font-size=\"12\">12 appointed by the President</text>\n<text x=\"20\" y=\"104\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">One third change every two years:</text>\n<rect x=\"25\" y=\"116\" width=\"34\" height=\"30\" fill=\"#f5b7b1\" stroke=\"#888\" stroke-width=\"1.5\"/><rect x=\"59\" y=\"116\" width=\"34\" height=\"30\" fill=\"#d5f5e3\" stroke=\"#888\" stroke-width=\"1.5\"/><rect x=\"93\" y=\"116\" width=\"34\" height=\"30\" fill=\"#d5f5e3\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"76\" y=\"165\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">2 years</text><rect x=\"160\" y=\"116\" width=\"34\" height=\"30\" fill=\"#d5f5e3\" stroke=\"#888\" stroke-width=\"1.5\"/><rect x=\"194\" y=\"116\" width=\"34\" height=\"30\" fill=\"#f5b7b1\" stroke=\"#888\" stroke-width=\"1.5\"/><rect x=\"228\" y=\"116\" width=\"34\" height=\"30\" fill=\"#d5f5e3\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"211\" y=\"165\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">4 years</text><rect x=\"295\" y=\"116\" width=\"34\" height=\"30\" fill=\"#d5f5e3\" stroke=\"#888\" stroke-width=\"1.5\"/><rect x=\"329\" y=\"116\" width=\"34\" height=\"30\" fill=\"#d5f5e3\" stroke=\"#888\" stroke-width=\"1.5\"/><rect x=\"363\" y=\"116\" width=\"34\" height=\"30\" fill=\"#f5b7b1\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"346\" y=\"165\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">6 years</text><text x=\"215\" y=\"184\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">Red = the group that retires</text></svg>",
+       "say": "The Rajya Sabha has two hundred and fifty members. Two hundred and thirty-eight are elected and the President appoints twelve. One third of the members retire every two years."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Rajya Sabha",
+     "items": [
+      "The Rajya Sabha is the **upper and the second** House. It is elected **indirectly**.",
+      "It represents the constituent States and the Union Territories.",
+      "Total members **250** = **238** elected + **12** appointed by the President.",
+      "The appointed members are experienced persons or experts in **literature, science, arts, sports and social work**.",
+      "All States do not have equal seats. The seats are in proportion to the population.",
+      "Members are elected by the system of **proportional representation**.",
+      "The tenure of a member is **6 years**. **Every 2 years 1/3** of the members retire and as many new members come. So it is a **permanent House**."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Lok Sabha and Rajya Sabha: comparison",
+   "goal": "Catch the wrong statement at once",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "The two Houses",
+     "head": [
+      "Point",
+      "Lok Sabha",
+      "Rajya Sabha"
+     ],
+     "rows": [
+      [
+       "Rank",
+       "Lower, first",
+       "Upper, second"
+      ],
+      [
+       "Election",
+       "Directly by the people",
+       "Indirect"
+      ],
+      [
+       "Method",
+       "Territorial constituencies",
+       "Proportional representation"
+      ],
+      [
+       "Members",
+       "At most 552",
+       "250"
+      ],
+      [
+       "Tenure",
+       "5 years",
+       "6 years for a member"
+      ],
+      [
+       "Dissolving",
+       "Possible",
+       "Never fully"
+      ],
+      [
+       "Minimum age",
+       "25",
+       "30"
+      ],
+      [
+       "Head",
+       "Speaker",
+       "Chairman (Vice President)"
+      ]
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Functions of the Parliament",
+   "goal": "Three main functions",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Functions of the Parliament",
+     "items": [
+      "**1. Making laws:** it makes new laws for public welfare, repeals outdated laws and changes old ones. This is its main responsibility.",
+      "An example of a legal provision that was abolished: the privy purses of the princes.",
+      "**2. Control over the Council of Ministers:** the Council is formed from the Parliament. The Parliament sees that it does not work by ignoring the Parliament.",
+      "**3. Amendment of the Constitution:** the Parliament discusses a proposal of amendment and decides whether to accept it."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Three ways of amending the Constitution",
+     "head": [
+      "Way",
+      "What is needed"
+     ],
+     "rows": [
+      [
+       "1",
+       "Simple majority of the Parliament"
+      ],
+      [
+       "2",
+       "Special majority of the Parliament (2/3)"
+      ],
+      [
+       "3",
+       "Special majority + **consent of more than half of the States**"
+      ]
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Speaker of the Lok Sabha",
+   "goal": "An unbiased umpire",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Speaker of the Lok Sabha",
+     "items": [
+      "In the **first meeting** after the election, the members elect a Speaker and a Deputy Speaker from among themselves.",
+      "The Lok Sabha represents the people. The Speaker represents the Lok Sabha.",
+      "The Speaker has to conduct the work in an **unbiased** way."
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Work of the Speaker",
+     "items": [
+      "Running the work of the House smoothly.",
+      "Maintaining the dignity of the House.",
+      "Interpreting the rules of work.",
+      "Protecting the rights and privileges of the members."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Chairman of the Rajya Sabha",
+   "goal": "The Rajya Sabha does not elect its Chairman",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Chairman of the Rajya Sabha",
+     "items": [
+      "The **Vice President** of India is the **ex-officio Chairman** of the Rajya Sabha.",
+      "All the work of the Rajya Sabha is under the Chairman's control.",
+      "The Chairman maintains discipline, allows discussion and gives members a chance to speak."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Special rights of the two Houses",
+   "goal": "Which right belongs to one House only",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Special rights of the two Houses",
+     "items": [
+      "Most of the rights of the two Houses are the same. Remember the difference in only two places."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Difference",
+     "head": [
+      "Right",
+      "Which House",
+      "Example"
+     ],
+     "rows": [
+      [
+       "Introducing and passing money proposals",
+       "Only Lok Sabha",
+       "Taxes, Budget"
+      ],
+      [
+       "Resolution that the Parliament should make a law on a State List subject",
+       "Only Rajya Sabha",
+       "A matter of national interest"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "The Rajya Sabha has very limited powers in money matters.",
+      "Every **February the Finance Minister** presents the Budget of the country in the **Lok Sabha**."
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "How is a law made?",
+   "goal": "Three readings, two Houses, one signature",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 420\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"20\" y=\"6\" width=\"235\" height=\"26\" rx=\"6\" fill=\"#fdebd0\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"137.5\" y=\"22\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Rough draft = bill</text><line x1=\"137.5\" y1=\"32\" x2=\"137.5\" y2=\"45.0\" stroke=\"#555\" stroke-width=\"2\"/><polygon points=\"137.5,52 133.6,43.9 141.4,43.9\" fill=\"#555\"/><rect x=\"20\" y=\"53\" width=\"235\" height=\"26\" rx=\"6\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"137.5\" y=\"69\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">First reading</text><line x1=\"137.5\" y1=\"79\" x2=\"137.5\" y2=\"92.0\" stroke=\"#555\" stroke-width=\"2\"/><polygon points=\"137.5,99 133.6,90.9 141.4,90.9\" fill=\"#555\"/><rect x=\"20\" y=\"100\" width=\"235\" height=\"26\" rx=\"6\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"137.5\" y=\"116\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Second reading: stage 1</text><line x1=\"137.5\" y1=\"126\" x2=\"137.5\" y2=\"139.0\" stroke=\"#555\" stroke-width=\"2\"/><polygon points=\"137.5,146 133.6,137.9 141.4,137.9\" fill=\"#555\"/><rect x=\"20\" y=\"147\" width=\"235\" height=\"26\" rx=\"6\" fill=\"#eaf2f8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"137.5\" y=\"163\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Committee (if needed)</text><line x1=\"137.5\" y1=\"173\" x2=\"137.5\" y2=\"186.0\" stroke=\"#555\" stroke-width=\"2\"/><polygon points=\"137.5,193 133.6,184.9 141.4,184.9\" fill=\"#555\"/><rect x=\"20\" y=\"194\" width=\"235\" height=\"26\" rx=\"6\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"137.5\" y=\"210\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Second reading: stage 2</text><line x1=\"137.5\" y1=\"220\" x2=\"137.5\" y2=\"233.0\" stroke=\"#555\" stroke-width=\"2\"/><polygon points=\"137.5,240 133.6,231.9 141.4,231.9\" fill=\"#555\"/><rect x=\"20\" y=\"241\" width=\"235\" height=\"26\" rx=\"6\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"137.5\" y=\"257\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Third reading</text><line x1=\"137.5\" y1=\"267\" x2=\"137.5\" y2=\"280.0\" stroke=\"#555\" stroke-width=\"2\"/><polygon points=\"137.5,287 133.6,278.9 141.4,278.9\" fill=\"#555\"/><rect x=\"20\" y=\"288\" width=\"235\" height=\"26\" rx=\"6\" fill=\"#d5f5e3\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"137.5\" y=\"304\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Other House: all again</text><line x1=\"137.5\" y1=\"314\" x2=\"137.5\" y2=\"327.0\" stroke=\"#555\" stroke-width=\"2\"/><polygon points=\"137.5,334 133.6,325.9 141.4,325.9\" fill=\"#555\"/><rect x=\"20\" y=\"335\" width=\"235\" height=\"26\" rx=\"6\" fill=\"#f9e79f\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"137.5\" y=\"351\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">President signs</text><line x1=\"137.5\" y1=\"361\" x2=\"137.5\" y2=\"374.0\" stroke=\"#555\" stroke-width=\"2\"/><polygon points=\"137.5,381 133.6,372.9 141.4,372.9\" fill=\"#555\"/><rect x=\"20\" y=\"382\" width=\"235\" height=\"26\" rx=\"6\" fill=\"#abebc6\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"137.5\" y=\"398\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Law is made</text>\n<text x=\"264\" y=\"70\" fill=\"#555\" font-size=\"12\">introduced, explained</text><text x=\"264\" y=\"117\" fill=\"#555\" font-size=\"12\">aims are discussed</text><text x=\"264\" y=\"164\" fill=\"#555\" font-size=\"12\">suggestions, changes</text><text x=\"264\" y=\"211\" fill=\"#555\" font-size=\"12\">clause by clause, vote</text><text x=\"264\" y=\"258\" fill=\"#555\" font-size=\"12\">vote to approve the bill</text><text x=\"264\" y=\"305\" fill=\"#555\" font-size=\"12\">no agreement: joint session</text></svg>",
+       "say": "First the bill is prepared. Then there are three readings. The same process takes place in the other House. At the end the President signs and the law is made."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "How is a law made?",
+     "items": [
+      "There are two types of bills: **Money Bill** and **Ordinary Bill**.",
+      "**First reading:** the minister concerned or a member of the Parliament introduces the bill and explains it in short.",
+      "**Second reading, stage 1:** the aims are discussed. Supporters speak for it and opponents point out faults.",
+      "If needed, the bill goes to a **committee**. The committee sends a report with suggestions and changes.",
+      "**Second reading, stage 2:** the bill is discussed **clause by clause**. Changes are suggested and votes are taken.",
+      "**Third reading:** after a short discussion, there is a vote to approve the bill.",
+      "The same process takes place in the other House."
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "If the two Houses do not agree, the decision is taken in a **joint session**.",
+      "A bill becomes a law **only after the President signs it**.",
+      "The States follow the same process. There the signature of the **Governor** is needed."
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Information → Figure",
+   "goal": "8 rows, from the book",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Information → Figure",
+     "head": [
+      "Information",
+      "Figure",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Maximum number of members of the Lok Sabha",
+       "552",
+       "House elected directly"
+      ],
+      [
+       "Total number of members of the Rajya Sabha",
+       "250",
+       "238 elected, 12 appointed by the President"
+      ],
+      [
+       "Members appointed to the Rajya Sabha by the President",
+       "12",
+       "Literature, science, arts, sports, social work"
+      ],
+      [
+       "Minimum age to contest the Lok Sabha election (years)",
+       "25",
+       "Voting age is 18"
+      ],
+      [
+       "Minimum age to contest the Rajya Sabha election (years)",
+       "30",
+       "Must be an Indian citizen"
+      ],
+      [
+       "Minimum age for the post of President (years)",
+       "35",
+       "Tenure is 5 years"
+      ],
+      [
+       "Lok Sabha seats of Maharashtra",
+       "48",
+       "In proportion to the population"
+      ],
+      [
+       "Anglo-Indian members whom the President could appoint to the Lok Sabha",
+       "2",
+       "If the community had no representative"
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Maximum number of members of the Lok Sabha: 552."
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Correct and wrong statements",
+   "goal": "One changed word makes a statement wrong",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Statements",
+     "head": [
+      "Correct ✓",
+      "Wrong ✗ (the trap)"
+     ],
+     "rows": [
+      [
+       "The Lok Sabha is the lower and the first House of the Parliament.",
+       "The Lok Sabha is the upper House of the Parliament."
+      ],
+      [
+       "Members of the Rajya Sabha are elected by the system of proportional representation.",
+       "Members of the Rajya Sabha are elected directly by the people."
+      ],
+      [
+       "The President is an inseparable part of the Parliament but does not take part in the discussions in the Houses.",
+       "The President takes part in the discussions of the Lok Sabha every day."
+      ],
+      [
+       "The Lok Sabha works under the guidance and control of the Speaker.",
+       "The Lok Sabha works under the control of the President."
+      ],
+      [
+       "Some amendments of the Constitution need a special majority and the consent of more than half of the States.",
+       "All provisions of the Constitution can be changed by a simple majority."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "In every statement look closely at who, what and when."
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Types of questions and how to solve them",
+   "goal": "Know the type, then use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Type",
+      "How to know it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Asking a number",
+       "Members, age, tenure",
+       "Recall the comparison table"
+      ],
+      [
+       "Wrong statement",
+       "Four statements about one House",
+       "Check 5 or 6 years, direct or indirect"
+      ],
+      [
+       "Meaning",
+       "Mid-term, general, bill",
+       "See if it is before or after the full tenure"
+      ],
+      [
+       "In which House",
+       "A proposal about money",
+       "Money means the Lok Sabha"
+      ],
+      [
+       "Put in order",
+       "Stages of making a law",
+       "Introduce, discuss, clause by clause, vote, signature"
+      ],
+      [
+       "Ex-officio post",
+       "Chairman of the Rajya Sabha",
+       "Vice President"
+      ]
+     ]
+    }
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "Follow every step",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "The Rajya Sabha has 250 members. 12 are appointed. How many are elected?",
+       "250 − 12 → **238**."
+      ],
+      [
+       "A member was elected to the Rajya Sabha in 2024. When will the tenure end?",
+       "The tenure is 6 years. 2024 + 6 → **2030**."
+      ],
+      [
+       "Sakshi is 22 years old. For how many years at least must she wait to contest the Lok Sabha election?",
+       "The minimum age is 25. 25 − 22 → **3 years**."
+      ],
+      [
+       "A person is 27 years old. Which can this person do: vote, contest for the Lok Sabha, contest for the Rajya Sabha?",
+       "Voting needs 18 and the Lok Sabha needs 25. The Rajya Sabha needs 30 → **vote and contest for the Lok Sabha**."
+      ],
+      [
+       "The Lok Sabha was dissolved after only 2 years. What are the elections held now called?",
+       "The tenure of 5 years was not complete → **mid-term elections**."
+      ],
+      [
+       "Where will a proposal to raise income tax be introduced first?",
+       "A tax is a money proposal → **in the Lok Sabha**."
+      ],
+      [
+       "Statement: the people elect the members of the Rajya Sabha directly. Right or wrong?",
+       "The Rajya Sabha is elected indirectly → **wrong**."
+      ],
+      [
+       "An amendment needs a 2/3 majority and more than half of the 28 States. How many States at least?",
+       "28 ÷ 2 = 14. More than that → **15 States**."
+      ],
+      [
+       "450 members vote. How many votes make a 2/3 majority?",
+       "450 ÷ 3 = 150. 150 × 2 → **300 votes**."
+      ],
+      [
+       "Put in order: signature, discussion clause by clause, introducing the bill, vote for approval.",
+       "Introducing is in the first reading, clause by clause in the second, approval in the third → **introducing, clause by clause, vote, signature**."
+      ]
+     ]
+    }
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "Try it yourself",
+   "goal": "Cover the answer and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "14 questions, answer in brackets",
+     "items": [
+      "Which is the lower House of the Parliament? [Lok Sabha]",
+      "What is the tenure of the Lok Sabha? [5 years]",
+      "What is the tenure of a Rajya Sabha member? [6 years]",
+      "How many members of the Rajya Sabha retire every two years? [1/3]",
+      "What is the minimum age for the Rajya Sabha election? [30 years]",
+      "How many Lok Sabha seats does Maharashtra have? [48]",
+      "What are the members of both the Houses called? [MPs]",
+      "Who is the ex-officio Chairman of the Rajya Sabha? [Vice President]",
+      "What is the rough draft of a law called? [Bill]",
+      "In which reading is the discussion clause by clause? [Second, stage 2]",
+      "Where is the decision taken if the Houses do not agree? [In a joint session]",
+      "Who presents the Budget? [Finance Minister]",
+      "When is the Speaker of the Lok Sabha elected? [In the first meeting]",
+      "Which House passes a resolution to make a law on a State List subject? [Rajya Sabha]"
+     ]
+    }
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "Revision: the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is ready",
+     "items": [
+      "Parliament = President + Lok Sabha + Rajya Sabha.",
+      "Lok Sabha: direct, 5 years, 552, age 25. Rajya Sabha: indirect, 6 years, 250, age 30.",
+      "250 = 238 + 12.",
+      "The Rajya Sabha is permanent. 1/3 retire every 2 years.",
+      "Money proposals come only in the Lok Sabha.",
+      "Amendment: simple majority, 2/3 majority, or 2/3 + more than half of the States.",
+      "Three readings → other House → signature of the President → law."
+     ]
+    }
+   ],
+   "n": 20
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Order of ages",
+       "18, 25, 30, 35: voting, Lok Sabha, Rajya Sabha, President."
+      ],
+      [
+       "Where does money go",
+       "It is the money of the people, so the House of the people: Lok Sabha."
+      ],
+      [
+       "Know the reading",
+       "1 introduce, 2 discuss, 3 approve."
+      ],
+      [
+       "Tenure",
+       "1/3 of the members × 3 times, every 2 years = 6 years."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 21
+  },
+  {
+   "t": "trap",
+   "title": "Common mistakes",
+   "items": [
+    "The lower House and the first House are the same: the Lok Sabha. Lower does not mean less important.",
+    "The Lok Sabha has a Speaker. The Rajya Sabha has a Chairman. Papers exchange these words.",
+    "The President appoints 12 members to the Rajya Sabha, not to the Lok Sabha.",
+    "Both 238 and 250 can be in the options. Elected members are 238 and the total is 250.",
+    "The Rajya Sabha is never dissolved completely (permanent). The Lok Sabha can be dissolved before its tenure ends, and then there is a mid-term election."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1067 @@
+{
+ "id": "n8m_ind",
+ "lesson": "घातांक व घनमूळ",
+ "full": 1,
+ "title": "Indices and Cube Root",
+ "sub": "Laws of indices, rational indices, square root, cube and cube root, roots of decimals, fast working with identities",
+ "read_min": 50,
+ "paper_q": "About 1.4 questions",
+ "src": "Balbharati Std 7-8 (own words); past NMMS papers 2020-2026",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Exponents",
+     "form": "Solve the example",
+     "keys": [
+      "m7index"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Square root of the product of four consecutive numbers + 1",
+     "form": "Solve the example",
+     "keys": [
+      "m7nested"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Laws of exponents",
+     "form": "Solve the example",
+     "keys": [
+      "g2_expo"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "a³ ± b³ formula (decimals)",
+     "form": "Solve the example",
+     "keys": [
+      "g2_cubeFrac"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Remainder of a big power",
+     "form": "Solve the example",
+     "keys": [
+      "g2_powRem"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Square root-decimal simplification",
+     "form": "Solve the example",
+     "keys": [
+      "ga_sqrt"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Rational index: value of a^(m/n)",
+     "form": "Solve the example",
+     "keys": [
+      "n8m_fracIdx"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Cube root of a decimal",
+     "form": "Solve the example",
+     "keys": [
+      "n8m_cbrtDec"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "How the paper asks it",
+   "goal": "11 past questions, 2020-21, 2021-22, 2022-23, 2023-24, 2024-25, 2025-26",
+   "min": 2,
+   "blocks": [],
+   "say": [
+    "Past NMMS papers have asked 11 questions on this lesson. All of them are given at the end with solutions."
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Indices and Cube Root",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Base, index and the eight laws of indices"
+      },
+      {
+       "h": "Index 1/n: the nth root"
+      },
+      {
+       "h": "Index m/n: root and power together"
+      },
+      {
+       "h": "Square root: positive and negative"
+      },
+      {
+       "h": "Cube: sign and decimal places"
+      },
+      {
+       "h": "Cube root: factor method and last digit"
+      },
+      {
+       "h": "Roots of decimals and fractions"
+      },
+      {
+       "h": "Fast working with formulae"
+      }
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Definitions",
+     "items": [
+      "**Index form:** a short way to write the same number multiplied again and again. 2 × 2 × 2 × 2 × 2 = 2⁵.",
+      "**Base:** the number that is multiplied again and again. In 2⁵ the base is 2.",
+      "**Index:** the number that tells how many times the base is multiplied. In 2⁵ the index is 5.",
+      "**Square root:** the number whose square is the given number. √25 = 5.",
+      "**Cube:** the product when a number is taken three times. 6³ = 216.",
+      "**Cube root:** the number whose cube is the given number. ∛216 = 6.",
+      "**nth root of a:** the number whose nth power is a. It is written a^(1/n)."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Eight laws of indices",
+   "goal": "The base of all questions",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Laws (m, n integers)",
+     "head": [
+      "Law",
+      "Example"
+     ],
+     "rows": [
+      [
+       "aᵐ × aⁿ = aᵐ⁺ⁿ",
+       "3⁵ × 3² = 3⁷"
+      ],
+      [
+       "aᵐ ÷ aⁿ = aᵐ⁻ⁿ",
+       "3⁷ ÷ 3⁹ = 3⁻²"
+      ],
+      [
+       "(a × b)ᵐ = aᵐ × bᵐ",
+       "(5 × 7)² = 5² × 7²"
+      ],
+      [
+       "a⁰ = 1",
+       "9⁰ = 1"
+      ],
+      [
+       "a⁻ᵐ = 1/aᵐ",
+       "5⁻³ = 1/125"
+      ],
+      [
+       "(aᵐ)ⁿ = aᵐⁿ",
+       "(3⁴)⁵ = 3²⁰"
+      ],
+      [
+       "(a/b)ᵐ = aᵐ/bᵐ",
+       "(5/7)³ = 125/343"
+      ],
+      [
+       "(a/b)⁻ᵐ = (b/a)ᵐ",
+       "(5/7)⁻³ = (7/5)³"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "For a⁰ and for a negative index the base must not be zero.",
+      "The laws are only for multiplication and division. 2³ + 2² is **not** 2⁵. It is 8 + 4 = 12.",
+      "(−2)⁴ = 16, but −2⁴ = −16. Look at the bracket.",
+      "Negative base and even index → positive answer. Negative base and odd index → negative answer.",
+      "If the bases are the same and the values are equal, the indices are equal. 2ˣ = 32 = 2⁵, so x = 5."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Index 1/n means the nth root",
+   "goal": "A new way to write a root",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Index 1/n means the nth root",
+     "items": [
+      "Square root of 25 = √25 = 25^(1/2) = 5.",
+      "Cube root of 64 = ∛64 = 64^(1/3) = 4, because 4³ = 64.",
+      "5th root of 243 = 243^(1/5) = 3, because 3⁵ = 243.",
+      "In general, **nth root of a = a^(1/n)**.",
+      "If 10^(1/5) = x, then x⁵ = 10."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Read these",
+     "head": [
+      "Number",
+      "Meaning"
+     ],
+     "rows": [
+      [
+       "81^(1/4)",
+       "4th root of 81 = 3"
+      ],
+      [
+       "49^(1/2)",
+       "Square root of 49 = 7"
+      ],
+      [
+       "512^(1/9)",
+       "9th root of 512 = 2"
+      ],
+      [
+       "128^(1/7)",
+       "7th root of 128 = 2"
+      ],
+      [
+       "15^(1/5)",
+       "5th root of 15"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Index m/n: two meanings",
+   "goal": "Denominator = root, numerator = power",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><text x=\"95\" y=\"95\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"52\">a</text><text x=\"128\" y=\"58\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"24\">m/n</text><line x1=\"158\" y1=\"48\" x2=\"215\" y2=\"34\" stroke=\"#888\" stroke-width=\"1\"/><text x=\"220\" y=\"30\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"14\">m = power (numerator)</text><line x1=\"158\" y1=\"60\" x2=\"215\" y2=\"62\" stroke=\"#888\" stroke-width=\"1\"/><text x=\"220\" y=\"66\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"14\">n = root (denominator)</text><line x1=\"112\" y1=\"92\" x2=\"215\" y2=\"98\" stroke=\"#888\" stroke-width=\"1\"/><text x=\"220\" y=\"102\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"14\">a = base</text><text x=\"215\" y=\"138\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"13\">First take the nth root, then raise it to the power m</text></svg>",
+       "say": "The denominator of the index tells the root. The numerator tells the power. First take the root, then the power."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Index m/n: two meanings",
+     "items": [
+      "First meaning of 8^(2/3): cube root of the square of 8. ∛64 = 4.",
+      "Second meaning of 8^(2/3): square of the cube root of 8. 2² = 4.",
+      "Both meanings give the same answer. So **take the root first**; the numbers stay small.",
+      "225^(3/2) = cube of the square root of 225 = 15³ = 3375.",
+      "All the laws of integer indices also hold for rational indices."
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "**Example:** 81^(3/4) = (3⁴)^(3/4) = 3³ = 27.",
+      "**Example:** 32^(2/5) = (2⁵)^(2/5) = 2² = 4.",
+      "**Example:** 27^(−2/3) = 1 ÷ 27^(2/3) = 1/9.",
+      "**Example:** square root of the 5th power of 121 = 121^(5/2) = 11⁵."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Square root: positive and negative",
+   "goal": "Understand the sign",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Square root: positive and negative",
+     "items": [
+      "4 × 4 = 16 and (−4) × (−4) = 16. So 16 has **two square roots**: 4 and −4.",
+      "The sign √16 means only the **positive** square root. √16 = 4 and −√16 = −4.",
+      "Every positive number has two square roots. The square root of zero is zero.",
+      "A negative number has no real square root, because the square of a real number is never negative.",
+      "A perfect square never ends in 2, 3, 7 or 8.",
+      "√(a × b) = √a × √b. But √(a + b) = √a + √b is **wrong**. √(9 + 16) = 5, not 7."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Cube",
+   "goal": "Multiply three times",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 170\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"30\" y=\"85\" width=\"35\" height=\"35\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M30 85 l14 -14 h35 l-14 14z\" fill=\"#eaf2f8\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M65 85 l14 -14 v35 l-14 14z\" fill=\"#aed6f1\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"130\" y=\"65\" width=\"60\" height=\"60\" fill=\"#d5f5e3\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M130 65 l24 -24 h60 l-24 24z\" fill=\"#eafaf1\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M190 65 l24 -24 v60 l-24 24z\" fill=\"#a9dfbf\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"160\" y1=\"65\" x2=\"160\" y2=\"125\" stroke=\"#222\" stroke-width=\"1\"/><line x1=\"130\" y1=\"95\" x2=\"190\" y2=\"95\" stroke=\"#222\" stroke-width=\"1\"/><line x1=\"160\" y1=\"65\" x2=\"184\" y2=\"41\" stroke=\"#222\" stroke-width=\"1\"/><line x1=\"142\" y1=\"53\" x2=\"202\" y2=\"53\" stroke=\"#222\" stroke-width=\"1\"/><line x1=\"190\" y1=\"95\" x2=\"214\" y2=\"71\" stroke=\"#222\" stroke-width=\"1\"/><line x1=\"202\" y1=\"53\" x2=\"202\" y2=\"113\" stroke=\"#222\" stroke-width=\"1\"/><rect x=\"275\" y=\"50\" width=\"78\" height=\"78\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M275 50 l31.200000000000003 -31.200000000000003 h78 l-31.200000000000003 31.200000000000003z\" fill=\"#fef5e7\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M353 50 l31.200000000000003 -31.200000000000003 v78 l-31.200000000000003 31.200000000000003z\" fill=\"#f8c471\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"301\" y1=\"50\" x2=\"301\" y2=\"128\" stroke=\"#222\" stroke-width=\"1\"/><line x1=\"275\" y1=\"76\" x2=\"353\" y2=\"76\" stroke=\"#222\" stroke-width=\"1\"/><line x1=\"301\" y1=\"50\" x2=\"332.2\" y2=\"18.799999999999997\" stroke=\"#222\" stroke-width=\"1\"/><line x1=\"285.4\" y1=\"39.6\" x2=\"363.4\" y2=\"39.6\" stroke=\"#222\" stroke-width=\"1\"/><line x1=\"353\" y1=\"76\" x2=\"384.2\" y2=\"44.8\" stroke=\"#222\" stroke-width=\"1\"/><line x1=\"363.4\" y1=\"39.6\" x2=\"363.4\" y2=\"117.6\" stroke=\"#222\" stroke-width=\"1\"/><line x1=\"327\" y1=\"50\" x2=\"327\" y2=\"128\" stroke=\"#222\" stroke-width=\"1\"/><line x1=\"275\" y1=\"102\" x2=\"353\" y2=\"102\" stroke=\"#222\" stroke-width=\"1\"/><line x1=\"327\" y1=\"50\" x2=\"358.2\" y2=\"18.799999999999997\" stroke=\"#222\" stroke-width=\"1\"/><line x1=\"295.8\" y1=\"29.2\" x2=\"373.8\" y2=\"29.2\" stroke=\"#222\" stroke-width=\"1\"/><line x1=\"353\" y1=\"102\" x2=\"384.2\" y2=\"70.8\" stroke=\"#222\" stroke-width=\"1\"/><line x1=\"373.8\" y1=\"29.2\" x2=\"373.8\" y2=\"107.2\" stroke=\"#222\" stroke-width=\"1\"/><text x=\"50\" y=\"150\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">1³ = 1</text><text x=\"172\" y=\"150\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">2³ = 8</text><text x=\"330\" y=\"150\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">3³ = 27</text></svg>",
+       "say": "A cube of side 2 has eight small cubes. A cube of side 3 has twenty seven small cubes."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Cube",
+     "items": [
+      "17³ = 17 × 17 × 17 = 4913.",
+      "**Sign:** the cube of a positive number is positive, of a negative number negative. (−6)³ = −216.",
+      "**Fraction:** take the cube of the numerator and of the denominator. (−2/5)³ = −8/125.",
+      "**Decimal:** the decimal places become three times. (1.2)³ = 1.728 and (0.02)³ = 0.000008."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Cubes of 1 to 20 (learn by heart)",
+     "head": [
+      "Number = cube",
+      "Number = cube",
+      "Number = cube",
+      "Number = cube"
+     ],
+     "rows": [
+      [
+       "1 = 1",
+       "6 = 216",
+       "11 = 1331",
+       "16 = 4096"
+      ],
+      [
+       "2 = 8",
+       "7 = 343",
+       "12 = 1728",
+       "17 = 4913"
+      ],
+      [
+       "3 = 27",
+       "8 = 512",
+       "13 = 2197",
+       "18 = 5832"
+      ],
+      [
+       "4 = 64",
+       "9 = 729",
+       "14 = 2744",
+       "19 = 6859"
+      ],
+      [
+       "5 = 125",
+       "10 = 1000",
+       "15 = 3375",
+       "20 = 8000"
+      ]
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Cube root: prime factor method",
+   "goal": "Make groups of three",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Cube root: prime factor method",
+     "items": [
+      "Step 1: find the prime factors of the number.",
+      "Step 2: make groups of three equal factors.",
+      "Step 3: take one factor from each group and multiply them.",
+      "216 = 2 × 2 × 2 × 3 × 3 × 3. So ∛216 = 2 × 3 = 6.",
+      "1728 = 2³ × 6³ = 12³. So ∛1728 = 12.",
+      "−1331 = (−11)³. So ∛−1331 = −11. **The cube root of a negative number is negative.**",
+      "∛(a × b) = ∛a × ∛b. For example ∛(8 × 343) = 2 × 7 = 14."
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "If a group is not complete, the number is not a perfect cube.",
+      "72 = 2³ × 3². One 3 is missing. So 72 multiplied by 3 gives the perfect cube 216.",
+      "72 divided by 9 gives the perfect cube 8."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Cube root: the last digit trick",
+   "goal": "Root of a perfect cube in a moment",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Last digit of the cube → last digit of the root",
+     "head": [
+      "Cube ends in",
+      "Root ends in",
+      "Remember"
+     ],
+     "rows": [
+      [
+       "0, 1, 4, 5, 6, 9",
+       "0, 1, 4, 5, 6, 9",
+       "Same digit"
+      ],
+      [
+       "2",
+       "8",
+       "Exchange"
+      ],
+      [
+       "8",
+       "2",
+       "Exchange"
+      ],
+      [
+       "3",
+       "7",
+       "Exchange"
+      ],
+      [
+       "7",
+       "3",
+       "Exchange"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "**Method:** leave the last three digits. Find the tens digit from the part that is left.",
+      "24389: the last digit is 9, so the units digit is 9. Leave 389 and 24 remains. 2³ = 8 and 3³ = 27, so the tens digit is 2. Answer **29**.",
+      "32768: it ends in 8, so the units digit is 2. 32 remains. 3³ = 27, so the tens digit is 3. Answer **32**.",
+      "This trick works only for **perfect cubes**."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Roots of decimals and fractions",
+   "goal": "Count the decimal places",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Roots of decimals and fractions",
+     "items": [
+      "In a fraction take the roots of the numerator and the denominator separately. ∛(27/125) = 3/5.",
+      "First reduce the fraction. ∛(16/54) = ∛(8/27) = 2/3.",
+      "**Square root:** the decimal places become half. √0.0049 = 0.07.",
+      "**Cube root:** the decimal places become one third. ∛0.125 = 0.5 and ∛0.000729 = 0.09.",
+      "Forget the decimal point and find the root of the whole number. Then count and put the point.",
+      "0.021952 has six decimal places. ∛21952 = 28. So the answer is 0.28.",
+      "**Root of a root:** ∛(√a) = a^(1/6). 0.117649 = (0.7)⁶, so ∛(√0.117649) = 0.7."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Fast working with formulae",
+   "goal": "Avoid long multiplication",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Fast working with formulae",
+     "items": [
+      "(100.1)² = (100 + 0.1)² = 10000 + 20 + 0.01 = 10020.01.",
+      "(0.2 + 0.02 + 0.002)² = (0.222)² = 0.049284.",
+      "(998)² = (1000 − 2)² = 1000000 − 4000 + 4 = 996004.",
+      "(a³ + b³) ÷ (a² − ab + b²) = a + b. (a³ − b³) ÷ (a² + ab + b²) = a − b.",
+      "The product of four consecutive numbers + 1 is always a perfect square. 2 × 3 × 4 × 5 + 1 = 121 = 11².",
+      "**Last digit of a big power:** the powers of 2 end in 2, 4, 8, 6 again and again. For 2³⁰, 30 ÷ 4 leaves the remainder 2, so it ends in 4."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Useful powers",
+     "head": [
+      "Base",
+      "Powers"
+     ],
+     "rows": [
+      [
+       "2",
+       "2⁵ = 32. 2⁶ = 64. 2⁷ = 128. 2⁸ = 256. 2⁹ = 512. 2¹⁰ = 1024"
+      ],
+      [
+       "3",
+       "3⁴ = 81. 3⁵ = 243. 3⁶ = 729. 3⁹ = 19683"
+      ],
+      [
+       "5",
+       "5³ = 125. 5⁴ = 625. 5⁵ = 3125"
+      ],
+      [
+       "7",
+       "7³ = 343. 7⁴ = 2401. 7⁶ = 117649"
+      ]
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Formulae",
+   "goal": "all formulae in one table",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulae",
+     "head": [
+      "What",
+      "Formula",
+      "Signs / unit"
+     ],
+     "rows": [
+      [
+       "Multiplication",
+       "aᵐ × aⁿ = aᵐ⁺ⁿ",
+       "Same base"
+      ],
+      [
+       "Division",
+       "aᵐ ÷ aⁿ = aᵐ⁻ⁿ",
+       "Same base, not zero"
+      ],
+      [
+       "Power of a power",
+       "(aᵐ)ⁿ = aᵐⁿ",
+       "Multiply the indices"
+      ],
+      [
+       "Zero index",
+       "a⁰ = 1",
+       "a not zero"
+      ],
+      [
+       "Negative index",
+       "a⁻ᵐ = 1/aᵐ",
+       "Turn it over"
+      ],
+      [
+       "nth root",
+       "a^(1/n)",
+       "n = root"
+      ],
+      [
+       "Rational index",
+       "a^(m/n) = (nth root)ᵐ",
+       "Denominator root, numerator power"
+      ],
+      [
+       "Product of roots",
+       "∛a × ∛b = ∛(ab)",
+       "True for square roots too"
+      ],
+      [
+       "Four consecutive numbers",
+       "√(n(n + 1)(n + 2)(n + 3) + 1) = n² + 3n + 1",
+       "n = first number"
+      ]
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Exponents",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "5^x + 5^(x+1) = 5^x × (1 + 5) → 5^x = 750 ÷ 6 = 125 = 5^3. Check: 125 + 625 = 750 ✔."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "Put an option back and check — the safest way with powers."
+     ]
+    }
+   ],
+   "say": [
+    "A power is repeated multiplication: 2⁵ = 2 × 2 × 2 × 2 × 2."
+   ],
+   "keys": [
+    "m7index"
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Square root of the product of four consecutive numbers + 1",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "Outer pair 19 × 22 = 418, inner pair 20 × 21 = 420. The answer sits exactly between: 419."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "Do not multiply it all out — n² + 3n + 1 directly."
+     ]
+    }
+   ],
+   "say": [
+    "1 × 2 × 3 × 4 + 1 = 25 = 5², 2 × 3"
+   ],
+   "keys": [
+    "m7nested"
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Laws of exponents",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "The rule",
+     "items": [
+      "Bring everything to one base"
+     ]
+    }
+   ],
+   "say": [
+    "Bring everything to one base"
+   ],
+   "keys": [
+    "g2_expo"
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "a³ ± b³ formula (decimals)",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "The rule",
+     "items": [
+      "Spot which identity fits"
+     ]
+    }
+   ],
+   "say": [
+    "Spot which identity fits"
+   ],
+   "keys": [
+    "g2_cubeFrac"
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Remainder of a big power",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "The rule",
+     "items": [
+      "First find a power that leaves the remainder 1"
+     ]
+    }
+   ],
+   "say": [
+    "First find a power that leaves the remainder 1"
+   ],
+   "keys": [
+    "g2_powRem"
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "Square root-decimal simplification",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "The rule",
+     "items": [
+      "The decimal places halve"
+     ]
+    }
+   ],
+   "say": [
+    "The decimal places halve"
+   ],
+   "keys": [
+    "ga_sqrt"
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "Rational index: value of a^(m/n)",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "First take the root, then the power. The numbers stay small: 27^(2/3) = (∛27)² = 3² = 9."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "Write the base as a power: 81 = 3⁴, 32 = 2⁵. Then multiply the indices."
+     ]
+    }
+   ],
+   "say": [
+    "a^(m/n) = (nth root of a)^m. The denominator n tells the root, the numerator m tells"
+   ],
+   "keys": [
+    "n8m_fracIdx"
+   ],
+   "n": 20
+  },
+  {
+   "t": "step",
+   "title": "Cube root of a decimal",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "Forget the decimal point and take the cube root of the digits (343 → 7). Then keep (decimal places ÷ 3) places."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "Check by taking the cube of the answer."
+     ]
+    }
+   ],
+   "say": [
+    "In a cube the decimal places become three times (0.7³ = 0.343: 1 place → 3"
+   ],
+   "keys": [
+    "n8m_cbrtDec"
+   ],
+   "n": 21
+  },
+  {
+   "t": "step",
+   "title": "Types of questions and how to solve them",
+   "goal": "Know the type, then use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Type",
+      "How to know it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Cube root of a perfect cube",
+       "∛6859, ∛24389",
+       "Last digit + the part that is left"
+      ],
+      [
+       "Cube root of a decimal",
+       "∛0.021952",
+       "Root of the whole number, decimal places ÷ 3"
+      ],
+      [
+       "Rational index",
+       "81^(3/4)",
+       "Base as a power, multiply the indices"
+      ],
+      [
+       "Unknown index",
+       "2ˣ = 64",
+       "Make the bases on both sides the same"
+      ],
+      [
+       "Root of a root",
+       "∛(√a)",
+       "Multiply the indices 1/2 × 1/3"
+      ],
+      [
+       "Direct square",
+       "(100.1)²",
+       "Formula of (a + b)²"
+      ],
+      [
+       "Make a perfect cube",
+       "By which number to multiply",
+       "Complete the groups of factors"
+      ]
+     ]
+    }
+   ],
+   "n": 22
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "Follow every step",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "What is the value of 3⁷ ÷ 3⁹?",
+       "3⁷⁻⁹ = 3⁻² = 1/3² → **1/9**."
+      ],
+      [
+       "∛6859 = ?",
+       "Ends in 9 → units 9. 6 is left, 1³ = 1 and 2³ = 8 → tens 1. Answer → **19**."
+      ],
+      [
+       "∛(1728 × 4913) = ?",
+       "∛1728 = 12, ∛4913 = 17. 12 × 17 → **204**."
+      ],
+      [
+       "64^(2/3) + 81^(3/4) = ?",
+       "64^(2/3) = 4² = 16. 81^(3/4) = 3³ = 27. Sum → **43**."
+      ],
+      [
+       "16^(−3/4) = ?",
+       "4th root of 16 is 2. 2³ = 8. The index is negative, so turn it over → **1/8**."
+      ],
+      [
+       "∛0.001331 = ?",
+       "∛1331 = 11. Six decimal places ÷ 3 = 2 → **0.11**."
+      ],
+      [
+       "∛729 = 9. Then ∛0.000729 = ?",
+       "Six decimal places → two decimal places → **0.09**."
+      ],
+      [
+       "2ˣ⁺¹ = 64. Then x = ?",
+       "64 = 2⁶. x + 1 = 6 → **x = 5**."
+      ],
+      [
+       "What is the 6th root of the square of 19683?",
+       "19683 = 3⁹. Its square is 3¹⁸. 18 ÷ 6 = 3. 3³ → **27**."
+      ],
+      [
+       "[(2^(1/3))³ + (5⁷)⁰] ÷ (3²)^(1/2) = ?",
+       "(2^(1/3))³ = 2. (5⁷)⁰ = 1. (3²)^(1/2) = 3. (2 + 1) ÷ 3 → **1**."
+      ],
+      [
+       "By which smallest number should 500 be multiplied to get a perfect cube?",
+       "500 = 2² × 5³. The group of 2 is not complete. One more 2 is needed → **2** (1000 = 10³)."
+      ],
+      [
+       "√(5 × 6 × 7 × 8 + 1) = ?",
+       "n = 5. n² + 3n + 1 = 25 + 15 + 1 → **41**. Check: 1680 + 1 = 1681 = 41²."
+      ],
+      [
+       "What is the units digit of 3²⁵?",
+       "The powers of 3 end in 3, 9, 7, 1 again and again. 25 ÷ 4 leaves the remainder 1 → **3**."
+      ],
+      [
+       "What is the remainder when 43⁵⁰ is divided by 7?",
+       "43 = 7 × 6 + 1, so 43 leaves the remainder 1. Any power of 1 is 1 → **1**."
+      ],
+      [
+       "What is the remainder when 41⁵¹ is divided by 7?",
+       "41 = 7 × 6 − 1, so 41 works like −1. The index 51 is odd, so we get −1. Then 7 − 1 → **6**."
+      ]
+     ]
+    }
+   ],
+   "n": 23
+  },
+  {
+   "t": "step",
+   "title": "Try it yourself",
+   "goal": "Cover the answer and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "17 questions, answer in brackets",
+     "items": [
+      "5⁰ + 5¹ = ? [6]",
+      "(2³)² = ? [64]",
+      "(5/7)⁻¹ = ? [7/5]",
+      "625^(1/4) = ? [5]",
+      "125^(2/3) = ? [25]",
+      "32^(3/5) = ? [8]",
+      "(−7)³ = ? [−343]",
+      "(0.3)³ = ? [0.027]",
+      "∛−2744 = ? [−14]",
+      "∛(27/125) = ? [3/5]",
+      "∛0.125 = ? [0.5]",
+      "∛8000 = ? [20]",
+      "√0.0144 = ? [0.12]",
+      "∛12167 = ? [23]",
+      "3ˣ = 243. x = ? [5]",
+      "Square of 100.2? [10040.04]",
+      "Remainder when 19²⁰ is divided by 10? [1]"
+     ]
+    }
+   ],
+   "n": 24
+  },
+  {
+   "t": "step",
+   "title": "Revision: the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is ready",
+     "items": [
+      "Multiplication: add the indices. Division: subtract them. Power of a power: multiply them.",
+      "a⁰ = 1. A negative index means the fraction turned over.",
+      "m/n: denominator is the root, numerator is the power. Take the root first.",
+      "A positive number has two square roots. The √ sign means only the positive one.",
+      "The cube root of a negative number is negative.",
+      "In a cube the decimal places are three times, in a cube root one third.",
+      "Last digit: 2 ↔ 8 and 3 ↔ 7. The others stay the same.",
+      "Learn the cubes of 1 to 20 by heart."
+     ]
+    }
+   ],
+   "n": 25
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Remainder of a big power",
+       "Write the base as a multiple of the divisor + 1 or − 1. With + 1 the remainder is 1. With − 1 an even index gives 1 and an odd index gives divisor − 1."
+      ],
+      [
+       "Cube root in 5 seconds",
+       "Write the units digit from the last digit. Leave the last three digits. Write the tens digit from the part that is left."
+      ],
+      [
+       "Decimal point",
+       "Square root: places ÷ 2. Cube root: places ÷ 3."
+      ],
+      [
+       "Make the bases the same",
+       "4, 8, 16, 32, 64 are powers of 2. 9, 27, 81, 243 are powers of 3."
+      ],
+      [
+       "Check the options backwards",
+       "Take the cube of an option and see whether the given number comes."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 26
+  },
+  {
+   "t": "trap",
+   "title": "Common mistakes",
+   "items": [
+    "2³ × 2² = 2⁵, but 2³ + 2² = 12. There is no law of indices for a sum.",
+    "3² × 2² = 6². But in 3² × 2³ both the bases and the indices are different, so no law works directly.",
+    "∛0.027 = 0.3, not 0.03. Divide the decimal places by three.",
+    "9^(1/2) is not 4.5. It is the square root of 9, that is 3.",
+    "Do not do 27^(2/3) = 27 × 2 ÷ 3 = 18. A negative index does not make the answer negative; it makes a fraction.",
+    "The cube root of 0.000343 is not 0.7. 6 places ÷ 3 = 2 places, so it is 0.07. Do not use the square root rule (÷ 2)."
+   ]
+  }
+ ]
+}

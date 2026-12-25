@@ -1,0 +1,1259 @@
+{
+ "id": "n8g_humid",
+ "lesson": "आर्द्रता व ढग",
+ "full": 1,
+ "title": "Humidity and Clouds",
+ "sub": "Evaporation, vapour holding capacity, absolute and relative humidity, condensation, how clouds form, ten types of clouds, lightning, hail and cloudburst",
+ "read_min": 45,
+ "paper_q": "About 1.4 questions",
+ "src": "Balbharati Std 7-8 (own words); past NMMS papers 2020-2026",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 2,
+     "topic": "Cloud → Height group",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_g_humid_what",
+      "n8f_g_humid_who",
+      "n8f_g_humid_not",
+      "n8f_g_humid_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Cloud → Description",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_g_humid_what",
+      "n8f_g_humid_who",
+      "n8f_g_humid_not",
+      "n8f_g_humid_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Term → Meaning",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_g_humid_what",
+      "n8f_g_humid_who",
+      "n8f_g_humid_not",
+      "n8f_g_humid_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Correct / wrong statement",
+     "form": "Statements",
+     "keys": [
+      "n8f_g_humid_ok",
+      "n8f_g_humid_bad",
+      "n8f_g_humid_two",
+      "n8f_g_humid_all"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Sums",
+     "form": "Solve the example",
+     "keys": [
+      "n8x_humid"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Mixed questions of this topic",
+     "form": "Extra practice",
+     "keys": [
+      "tc_bh_atm_who",
+      "tc_bh_atm_what",
+      "tc_bh_atm_match",
+      "tc_bh_atm_stmt",
+      "tc_bh_atm_order",
+      "tc_bh_atm_ok",
+      "tc_bh_atm_bad",
+      "tc_bh_atm_tf",
+      "tc_bh_atm_two"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "How the paper asks it",
+   "goal": "9 past questions, 2020-21, 2021-22, 2022-23, 2023-24, 2024-25, 2025-26",
+   "min": 2,
+   "blocks": [],
+   "say": [
+    "Past NMMS papers have asked 9 questions on this lesson. All of them are given at the end with solutions."
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Humidity and Clouds",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Evaporation and the factors that affect it"
+      },
+      {
+       "h": "Humidity and vapour holding capacity"
+      },
+      {
+       "h": "Absolute and relative humidity: formula"
+      },
+      {
+       "h": "Condensation and dewpoint"
+      },
+      {
+       "h": "Formation of clouds"
+      },
+      {
+       "h": "Ten types of clouds by height"
+      },
+      {
+       "h": "Cumulonimbus: lightning and hail"
+      },
+      {
+       "h": "Cloudburst, fog, smog"
+      }
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Definitions",
+     "items": [
+      "**Humidity:** the proportion of water vapour in the air.",
+      "**Vapour holding capacity:** the most vapour that one cubic metre of air can hold at a certain temperature.",
+      "**Saturated air:** air that holds the full vapour of its capacity. Its relative humidity is 100%.",
+      "**Absolute humidity:** the vapour actually present in one cubic metre of air, in grams.",
+      "**Relative humidity:** the ratio of absolute humidity to vapour holding capacity, in percentage.",
+      "**Condensation:** the change of vapour into water. **Sublimation:** the change of vapour directly into the solid state (ice).",
+      "**Dewpoint temperature:** the temperature at which air becomes saturated and condensation begins.",
+      "**Cloud:** a collection of fine water and ice particles around dust, high up in the air."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Condition of the air and vapour",
+   "goal": "Rajasthan, Kashmir, Mumbai",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Condition of the air and vapour",
+     "items": [
+      "Vapour in the air is **invisible**. It decides whether the air is damp or dry.",
+      "There must be vapour in the air for rain to fall."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Air of three places",
+     "head": [
+      "Place",
+      "Air",
+      "Vapour",
+      "Clothes / effect"
+     ],
+     "rows": [
+      [
+       "Rajasthan",
+       "Hot and dry",
+       "Very little",
+       "Loose cotton clothes"
+      ],
+      [
+       "Kashmir valley",
+       "Cold and dry",
+       "Little",
+       "Warm clothes that cover the body"
+      ],
+      [
+       "Mumbai",
+       "Hot and humid",
+       "A lot",
+       "People sweat"
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Evaporation",
+   "goal": "When do clothes dry fast?",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Evaporation",
+     "items": [
+      "The heat of the sun changes water into **vapour**. This is **evaporation**.",
+      "It depends on three things: the **dryness** of the air, its **temperature** and the **speed of the wind**."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "When does the rate rise?",
+     "head": [
+      "Condition",
+      "Evaporation"
+     ],
+     "rows": [
+      [
+       "Dry, hot air and fast wind",
+       "Fast"
+      ],
+      [
+       "Dry and cold air",
+       "It continues"
+      ],
+      [
+       "Cool air and slow wind",
+       "Less"
+      ],
+      [
+       "Very moist air",
+       "Slow"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "So clothes dry fast in summer and take longer in the rainy season."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Vapour holding capacity",
+   "goal": "Air is like a sponge",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 200\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"40\" y1=\"165\" x2=\"420\" y2=\"165\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"40\" y1=\"165\" x2=\"40\" y2=\"15\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"50\" y=\"156.85\" width=\"32\" height=\"8.149999999999999\" fill=\"#85c1e9\" stroke=\"#555\" stroke-width=\"1.5\"/><text x=\"66\" y=\"151.85\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">3.26</text><text x=\"66\" y=\"181\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">-5°</text><rect x=\"96\" y=\"152.875\" width=\"32\" height=\"12.125\" fill=\"#85c1e9\" stroke=\"#555\" stroke-width=\"1.5\"/><text x=\"112\" y=\"147.875\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">4.85</text><text x=\"112\" y=\"181\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">0°</text><rect x=\"142\" y=\"148\" width=\"32\" height=\"17\" fill=\"#85c1e9\" stroke=\"#555\" stroke-width=\"1.5\"/><text x=\"158\" y=\"143\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">6.8</text><text x=\"158\" y=\"181\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">5°</text><rect x=\"188\" y=\"141.5\" width=\"32\" height=\"23.5\" fill=\"#85c1e9\" stroke=\"#555\" stroke-width=\"1.5\"/><text x=\"204\" y=\"136.5\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">9.4</text><text x=\"204\" y=\"181\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">10°</text><rect x=\"234\" y=\"132.925\" width=\"32\" height=\"32.075\" fill=\"#85c1e9\" stroke=\"#555\" stroke-width=\"1.5\"/><text x=\"250\" y=\"127.925\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">12.83</text><text x=\"250\" y=\"181\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">15°</text><rect x=\"280\" y=\"121.75\" width=\"32\" height=\"43.25\" fill=\"#85c1e9\" stroke=\"#555\" stroke-width=\"1.5\"/><text x=\"296\" y=\"116.75\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">17.3</text><text x=\"296\" y=\"181\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">20°</text><rect x=\"326\" y=\"89.075\" width=\"32\" height=\"75.925\" fill=\"#e59866\" stroke=\"#555\" stroke-width=\"1.5\"/><text x=\"342\" y=\"84.075\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">30.37</text><text x=\"342\" y=\"181\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">30°</text><rect x=\"372\" y=\"37.2\" width=\"32\" height=\"127.8\" fill=\"#e59866\" stroke=\"#555\" stroke-width=\"1.5\"/><text x=\"388\" y=\"32.2\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">51.12</text><text x=\"388\" y=\"181\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">40°</text><text x=\"230\" y=\"197\" text-anchor=\"middle\" fill=\"#555\" font-size=\"12\">Temperature of the air (° C)</text><text x=\"50\" y=\"24\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Vapour holding capacity (gm/m³)</text><text x=\"50\" y=\"42\" fill=\"#a04000\" font-size=\"12\">Warm air holds more vapour</text></svg>",
+       "say": "The vapour holding capacity of air rises with temperature. At 10 degrees it is 9.4 grams. At 30 degrees it is about 30 grams."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Vapour holding capacity",
+     "items": [
+      "**Sponge experiment:** a sponge soaks up a fixed amount of water. When it is full, water drips from it. Air also holds a fixed amount of vapour.",
+      "**Warm air holds more** vapour and **cold air holds less**.",
+      "Air becomes cooler as we go up. So its capacity becomes less there.",
+      "Vapour above the capacity comes down as **rain or snow**."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Temperature and capacity (gm/m³)",
+     "head": [
+      "Temperature (° C)",
+      "Capacity",
+      "Rise over the last one"
+     ],
+     "rows": [
+      [
+       "−5",
+       "3.26",
+       "—"
+      ],
+      [
+       "0",
+       "4.85",
+       "1.59"
+      ],
+      [
+       "5",
+       "6.80",
+       "1.95"
+      ],
+      [
+       "10",
+       "9.40",
+       "2.60"
+      ],
+      [
+       "15",
+       "12.83",
+       "3.43"
+      ],
+      [
+       "20",
+       "17.30",
+       "4.47"
+      ],
+      [
+       "30",
+       "30.37",
+       "13.07"
+      ],
+      [
+       "40",
+       "51.12",
+       "20.75"
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Absolute humidity",
+   "goal": "How many grams are there",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Absolute humidity",
+     "items": [
+      "Unit: **grams per cubic metre** (gm/m³).",
+      "If the vapour is 0, the air is completely **dry**.",
+      "It is higher **over the sea** than over land.",
+      "It is high in the **equatorial** region and becomes less **towards the poles**.",
+      "It also changes with the distribution of land and water and with the seasons."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Relative humidity",
+   "goal": "What per cent of the capacity is filled",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Relative humidity",
+     "items": [
+      "**Relative humidity (%) = absolute humidity ÷ vapour holding capacity × 100**.",
+      "Both numbers must be for the **same temperature**.",
+      "If the answer is 100%, the air is **saturated**."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "When is it high, when is it low?",
+     "head": [
+      "High",
+      "Low"
+     ],
+     "rows": [
+      [
+       "Morning and night",
+       "Afternoon"
+      ],
+      [
+       "Sea coast (moist air)",
+       "Desert (dry air)"
+      ],
+      [
+       "When the temperature falls",
+       "When the temperature rises"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "In the afternoon the vapour is the same, but the capacity increases. So the percentage falls."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Condensation and sublimation",
+   "goal": "Drops on a cold glass",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Condensation and sublimation",
+     "items": [
+      "**Experiment 1:** when steam from a cooker touches a cool lid, drops of water form on it.",
+      "**Experiment 2:** drops collect on the outside of a glass with ice. They are not water from the glass; they are vapour from the air.",
+      "Condensation needs two things: the **temperature must fall** and the **relative humidity must rise (100%)**.",
+      "In free air it takes place around **fine particles** such as dust and salt."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Forms of condensation",
+     "head": [
+      "Form",
+      "Where",
+      "How to know it"
+     ],
+     "rows": [
+      [
+       "Dew",
+       "Near the ground",
+       "Water drops on cold things"
+      ],
+      [
+       "Frost",
+       "Near the ground",
+       "Frozen dew"
+      ],
+      [
+       "Fog",
+       "Near the ground",
+       "Fine water particles floating in the air"
+      ],
+      [
+       "Cloud",
+       "High up",
+       "Collection of water and ice particles"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "**Fog** is made of vapour only. **Smog** = smoke + fog; it forms in polluted air."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "How do clouds form?",
+   "goal": "Six steps",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 250\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"20\" y=\"6\" width=\"250\" height=\"26\" rx=\"6\" fill=\"#fdebd0\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"145\" y=\"22\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">The sun heats land and water</text><line x1=\"145\" y1=\"32\" x2=\"145.0\" y2=\"40.0\" stroke=\"#555\" stroke-width=\"2\"/><polygon points=\"145,47 141.1,38.9 148.9,38.9\" fill=\"#555\"/><rect x=\"20\" y=\"48\" width=\"250\" height=\"26\" rx=\"6\" fill=\"#fdebd0\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"145\" y=\"64\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Warm, light air rises</text><line x1=\"145\" y1=\"74\" x2=\"145.0\" y2=\"82.0\" stroke=\"#555\" stroke-width=\"2\"/><polygon points=\"145,89 141.1,80.9 148.9,80.9\" fill=\"#555\"/><rect x=\"20\" y=\"90\" width=\"250\" height=\"26\" rx=\"6\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"145\" y=\"106\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">The air cools as it goes up</text><line x1=\"145\" y1=\"116\" x2=\"145.0\" y2=\"124.0\" stroke=\"#555\" stroke-width=\"2\"/><polygon points=\"145,131 141.1,122.9 148.9,122.9\" fill=\"#555\"/><rect x=\"20\" y=\"132\" width=\"250\" height=\"26\" rx=\"6\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"145\" y=\"148\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Capacity falls, relative humidity rises</text><line x1=\"145\" y1=\"158\" x2=\"145.0\" y2=\"166.0\" stroke=\"#555\" stroke-width=\"2\"/><polygon points=\"145,173 141.1,164.9 148.9,164.9\" fill=\"#555\"/><rect x=\"20\" y=\"174\" width=\"250\" height=\"26\" rx=\"6\" fill=\"#aed6f1\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"145\" y=\"190\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">100%: dewpoint, condensation</text><line x1=\"145\" y1=\"200\" x2=\"145.0\" y2=\"208.0\" stroke=\"#555\" stroke-width=\"2\"/><polygon points=\"145,215 141.1,206.9 148.9,206.9\" fill=\"#555\"/><rect x=\"20\" y=\"216\" width=\"250\" height=\"26\" rx=\"6\" fill=\"#d5d8dc\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"145\" y=\"232\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Water on dust particles = cloud</text><path d=\"M317 60 q-13.200000000000001 -15.400000000000002 6.6000000000000005 -19.8 q4.4 -19.8 24.200000000000003 -13.200000000000001 q15.400000000000002 -15.400000000000002 28.6 2.2 q22 0 15.400000000000002 17.6 q11 11 -6.6000000000000005 13.200000000000001 z\" fill=\"#ecf0f1\" stroke=\"#7f8c8d\" stroke-width=\"1.5\"/><line x1=\"320\" y1=\"220\" x2=\"320.0\" y2=\"87.0\" stroke=\"#e67e22\" stroke-width=\"2.5\"/><polygon points=\"320,80 323.9,88.1 316.1,88.1\" fill=\"#e67e22\"/><line x1=\"350\" y1=\"220\" x2=\"350.0\" y2=\"87.0\" stroke=\"#e67e22\" stroke-width=\"2.5\"/><polygon points=\"350,80 353.9,88.1 346.1,88.1\" fill=\"#e67e22\"/><line x1=\"380\" y1=\"220\" x2=\"380.0\" y2=\"87.0\" stroke=\"#e67e22\" stroke-width=\"2.5\"/><polygon points=\"380,80 383.9,88.1 376.1,88.1\" fill=\"#e67e22\"/><text x=\"350\" y=\"240\" text-anchor=\"middle\" fill=\"#a04000\" font-size=\"12\">Rising air</text></svg>",
+       "say": "Heated air rises and cools. Its capacity becomes less. When relative humidity reaches one hundred per cent, condensation makes a cloud."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "How do clouds form?",
+     "items": [
+      "Water and ice particles in a cloud are **very fine**, almost weightless.",
+      "**Strong rising currents** of air hold them up. So clouds float like a kite.",
+      "Clouds at a very great height are mostly made of **ice particles**.",
+      "There is more vapour near the ground. So **low clouds are large** and high clouds are small.",
+      "The largest raindrop is about **5 mm** across."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Ten types of clouds",
+   "goal": "Three groups by height",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 330\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"430\" height=\"105\" fill=\"#eaf2f8\" stroke=\"none\" stroke-width=\"1.5\"/><rect x=\"0\" y=\"105\" width=\"430\" height=\"95\" fill=\"#d6eaf8\" stroke=\"none\" stroke-width=\"1.5\"/><rect x=\"0\" y=\"200\" width=\"430\" height=\"115\" fill=\"#c5dff0\" stroke=\"none\" stroke-width=\"1.5\"/><rect x=\"0\" y=\"312\" width=\"430\" height=\"18\" fill=\"#a9cf8f\" stroke=\"none\" stroke-width=\"1.5\"/><text x=\"8\" y=\"18\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">High: 7000–14000 m</text><text x=\"8\" y=\"123\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">Medium: 2000–7000 m</text><text x=\"8\" y=\"218\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">Low: less than 2000 m</text>\n<path d=\"M20 48 q20 -12 40 -4 t42 -8\" fill=\"none\" stroke=\"#7f8c8d\" stroke-width=\"1.5\"/><path d=\"M20 56 q20 -12 40 -4 t42 -8\" fill=\"none\" stroke=\"#7f8c8d\" stroke-width=\"1.5\"/><path d=\"M20 64 q20 -12 40 -4 t42 -8\" fill=\"none\" stroke=\"#7f8c8d\" stroke-width=\"1.5\"/><text x=\"62\" y=\"92\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Cirrus</text><ellipse cx=\"150\" cy=\"52\" rx=\"9\" ry=\"6\" fill=\"#fff\" stroke=\"#7f8c8d\" stroke-width=\"1.5\"/><ellipse cx=\"168\" cy=\"62\" rx=\"9\" ry=\"6\" fill=\"#fff\" stroke=\"#7f8c8d\" stroke-width=\"1.5\"/><ellipse cx=\"186\" cy=\"52\" rx=\"9\" ry=\"6\" fill=\"#fff\" stroke=\"#7f8c8d\" stroke-width=\"1.5\"/><ellipse cx=\"204\" cy=\"62\" rx=\"9\" ry=\"6\" fill=\"#fff\" stroke=\"#7f8c8d\" stroke-width=\"1.5\"/><text x=\"177\" y=\"92\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Cirrocumulus</text><path d=\"M245 52 q12 -10 24 0 t24 0 t24 0 t24 0\" fill=\"none\" stroke=\"#7f8c8d\" stroke-width=\"5\"/><text x=\"290\" y=\"92\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Cirrostratus</text>\n<ellipse cx=\"40\" cy=\"152\" rx=\"14\" ry=\"9\" fill=\"#fff\" stroke=\"#7f8c8d\" stroke-width=\"1.5\"/><ellipse cx=\"64\" cy=\"160\" rx=\"14\" ry=\"9\" fill=\"#fff\" stroke=\"#7f8c8d\" stroke-width=\"1.5\"/><ellipse cx=\"88\" cy=\"152\" rx=\"14\" ry=\"9\" fill=\"#fff\" stroke=\"#7f8c8d\" stroke-width=\"1.5\"/><ellipse cx=\"112\" cy=\"160\" rx=\"14\" ry=\"9\" fill=\"#fff\" stroke=\"#7f8c8d\" stroke-width=\"1.5\"/><text x=\"76\" y=\"190\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Altocumulus</text><rect x=\"170\" y=\"146\" width=\"120\" height=\"9\" fill=\"#fff\" stroke=\"#7f8c8d\" stroke-width=\"1.5\"/><text x=\"230\" y=\"190\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Altostratus</text>\n<ellipse cx=\"28\" cy=\"250\" rx=\"13\" ry=\"10\" fill=\"#ecf0f1\" stroke=\"#7f8c8d\" stroke-width=\"1.5\"/><ellipse cx=\"48\" cy=\"250\" rx=\"13\" ry=\"10\" fill=\"#ecf0f1\" stroke=\"#7f8c8d\" stroke-width=\"1.5\"/><ellipse cx=\"68\" cy=\"250\" rx=\"13\" ry=\"10\" fill=\"#ecf0f1\" stroke=\"#7f8c8d\" stroke-width=\"1.5\"/><text x=\"48\" y=\"284\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">Stratocumulus</text><rect x=\"108\" y=\"246\" width=\"62\" height=\"10\" fill=\"#bdc3c7\" stroke=\"#7f8c8d\" stroke-width=\"1.5\"/><text x=\"139\" y=\"284\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">Stratus</text><rect x=\"190\" y=\"238\" width=\"72\" height=\"20\" fill=\"#85929e\" stroke=\"#566573\" stroke-width=\"1.5\"/><line x1=\"200\" y1=\"262\" x2=\"197\" y2=\"270\" stroke=\"#1e6bd6\" stroke-width=\"1.5\"/><line x1=\"215\" y1=\"262\" x2=\"212\" y2=\"270\" stroke=\"#1e6bd6\" stroke-width=\"1.5\"/><line x1=\"230\" y1=\"262\" x2=\"227\" y2=\"270\" stroke=\"#1e6bd6\" stroke-width=\"1.5\"/><line x1=\"245\" y1=\"262\" x2=\"242\" y2=\"270\" stroke=\"#1e6bd6\" stroke-width=\"1.5\"/><text x=\"226\" y=\"284\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">Nimbostratus</text><path d=\"M289.5 262 q-9 -10.5 4.5 -13.5 q3 -13.5 16.5 -9 q10.5 -10.5 19.5 1.5 q15 0 10.5 12 q7.5 7.5 -4.5 9 z\" fill=\"#fff\" stroke=\"#7f8c8d\" stroke-width=\"1.5\"/><text x=\"306\" y=\"284\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">Cumulus</text>\n<polygon points=\"352,112 428,112 418,128 414,180 422,225 412,268 366,268 356,225 364,180 360,128\" fill=\"#566573\" stroke=\"#2c3e50\" stroke-width=\"1.5\"/><text x=\"390\" y=\"150\" text-anchor=\"middle\" fill=\"#fff\" font-size=\"11\">Stormy</text><line x1=\"372\" y1=\"270\" x2=\"368\" y2=\"284\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><line x1=\"388\" y1=\"270\" x2=\"384\" y2=\"284\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><line x1=\"404\" y1=\"270\" x2=\"400\" y2=\"284\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"424\" y=\"302\" text-anchor=\"end\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">Cumulonimbus</text><text x=\"8\" y=\"325\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">Ground</text></svg>",
+       "say": "At a high altitude there are three clouds of the cirrus group. At a medium altitude there are two alto clouds. At a low altitude there are five types."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Ten types of clouds",
+     "items": [
+      "The group is decided by the **height of the base** of the cloud. The international classification has **ten** types: **3 + 2 + 5**."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Clouds and how they look",
+     "head": [
+      "Group",
+      "Cloud",
+      "How it looks"
+     ],
+     "rows": [
+      [
+       "High",
+       "Cirrus",
+       "Wispy"
+      ],
+      [
+       "High",
+       "Cirrocumulus",
+       "Groups of small waves"
+      ],
+      [
+       "High",
+       "Cirrostratus",
+       "Bedsheet with wrinkles, with a halo"
+      ],
+      [
+       "Medium",
+       "Altocumulus",
+       "White wave-like layers with a grey shade"
+      ],
+      [
+       "Medium",
+       "Altostratus",
+       "Thin layers; the sun looks as if seen through milky glass"
+      ],
+      [
+       "Low",
+       "Stratocumulus",
+       "Round clusters, white to dusty grey"
+      ],
+      [
+       "Low",
+       "Stratus",
+       "Ash coloured, uniform base"
+      ],
+      [
+       "Low",
+       "Nimbostratus",
+       "Thick, dark grey; continuous light rain"
+      ],
+      [
+       "Low",
+       "Cumulus",
+       "Dome-shaped, huge"
+      ],
+      [
+       "Low",
+       "Cumulonimbus",
+       "Black, like a mountain; storm"
+      ]
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Cumulus and cumulonimbus",
+   "goal": "From pleasant to stormy",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 236\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><polygon points=\"90,16 250,16 232,38 220,90 240,150 225,176 115,176 100,150 120,90 108,38\" fill=\"#85929e\" stroke=\"#2c3e50\" stroke-width=\"1.5\"/><text x=\"120\" y=\"34\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#f9e79f\" font-size=\"17\">+</text><text x=\"145\" y=\"34\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#f9e79f\" font-size=\"17\">+</text><text x=\"170\" y=\"34\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#f9e79f\" font-size=\"17\">+</text><text x=\"195\" y=\"34\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#f9e79f\" font-size=\"17\">+</text><text x=\"220\" y=\"34\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#f9e79f\" font-size=\"17\">+</text><text x=\"125\" y=\"170\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#fff\" font-size=\"17\">−</text><text x=\"150\" y=\"170\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#fff\" font-size=\"17\">−</text><text x=\"175\" y=\"170\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#fff\" font-size=\"17\">−</text><text x=\"200\" y=\"170\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#fff\" font-size=\"17\">−</text><text x=\"215\" y=\"170\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#fff\" font-size=\"17\">−</text><polygon points=\"170,176 158,200 168,200 160,222 184,194 173,194 182,176\" fill=\"#f4d03f\" stroke=\"#b7950b\" stroke-width=\"1.5\"/><rect x=\"0\" y=\"222\" width=\"430\" height=\"14\" fill=\"#a9cf8f\" stroke=\"none\" stroke-width=\"1.5\"/><text x=\"60\" y=\"220\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"15\">+</text><text x=\"110\" y=\"220\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"15\">+</text><text x=\"220\" y=\"220\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"15\">+</text><text x=\"270\" y=\"220\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"15\">+</text><line x1=\"170\" y1=\"140\" x2=\"170.0\" y2=\"63.0\" stroke=\"#fff\" stroke-width=\"2.5\"/><polygon points=\"170,56 173.9,64.1 166.1,64.1\" fill=\"#fff\"/>\n<text x=\"268\" y=\"30\" fill=\"#222\" font-size=\"12\">Flat top like an anvil</text><text x=\"268\" y=\"60\" fill=\"#9a7d0a\" font-size=\"12\">Positive (+) charge above</text><text x=\"268\" y=\"100\" fill=\"#222\" font-size=\"12\">Strong rising air</text><text x=\"268\" y=\"165\" fill=\"#222\" font-size=\"12\">Negative (−) charge below</text><text x=\"268\" y=\"200\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">Lightning, thunder, hail</text></svg>",
+       "say": "A cumulonimbus cloud has a positive charge in its upper part and a negative charge in its lower part. The ground has a positive charge. So lightning strikes."
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "title": "The two clouds compared",
+     "head": [
+      "Point",
+      "Cumulus",
+      "Cumulonimbus"
+     ],
+     "rows": [
+      [
+       "Colour",
+       "Grey",
+       "Black, dense"
+      ],
+      [
+       "Shape",
+       "Dome",
+       "Mountain with a flat top like an anvil"
+      ],
+      [
+       "Indicator of",
+       "Pleasant weather",
+       "Storm"
+      ],
+      [
+       "Rain",
+       "Generally none",
+       "Heavy rain, thunder, hail"
+      ],
+      [
+       "Vertical extent",
+       "500 to 6000 m",
+       "Even greater"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "When the vertical extent of a cumulus cloud grows very much, it becomes a **cumulonimbus**.",
+      "**Lightning:** the top of the cloud is positive, the bottom negative and the ground positive. The difference in charge causes lightning.",
+      "**Thunder:** the heat of the lightning makes the air expand suddenly.",
+      "**Large drops and hail:** drops move up and down in the cloud and grow. If the air is very cold, they freeze and become hailstones."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Cloudburst",
+   "goal": "A type of precipitation, not of cloud",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Cloudburst",
+     "items": [
+      "A cloudburst is a type of **precipitation**.",
+      "Strong rising winds hold the drops inside the cloud. The drops change into hail. When the cloud becomes heavy, all the water falls at once.",
+      "A small area gets about **100 mm of rain or more**.",
+      "It takes place mainly in **mountainous** regions. In India it is seen in the Himalayan states."
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Link: rainfall and the atmosphere",
+   "goal": "For mixed questions in practice",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Three types of rainfall",
+     "head": [
+      "Type",
+      "Cause",
+      "Place"
+     ],
+     "rows": [
+      [
+       "Convectional",
+       "Land heats up and the air rises",
+       "Equatorial region"
+      ],
+      [
+       "Orographic (relief)",
+       "A mountain blocks the wind",
+       "Western Ghats"
+      ],
+      [
+       "Cyclonic",
+       "Warm and cold air meet",
+       "Temperate region"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "Clouds, rain and storms take place in the **troposphere**. Its average height is about 13 km.",
+      "The **ozone layer** is in the lower part of the stratosphere. It absorbs ultraviolet rays."
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Formulae",
+   "goal": "all formulae in one table",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulae",
+     "head": [
+      "What",
+      "Formula",
+      "Signs / unit"
+     ],
+     "rows": [
+      [
+       "Relative humidity",
+       "Absolute humidity ÷ capacity × 100",
+       "Per cent"
+      ],
+      [
+       "Absolute humidity",
+       "Relative humidity × capacity ÷ 100",
+       "gm/m³"
+      ],
+      [
+       "Vapour holding capacity",
+       "Absolute humidity × 100 ÷ relative humidity",
+       "gm/m³"
+      ],
+      [
+       "Vapour needed for saturation",
+       "Capacity − absolute humidity",
+       "gm/m³"
+      ]
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Cloud → Height group",
+   "goal": "10 rows, from the book",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Cloud → Height group",
+     "head": [
+      "Cloud",
+      "Height group",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Cirrus",
+       "High clouds (7000–14000 m)",
+       "More ice crystals"
+      ],
+      [
+       "Cirrocumulus",
+       "High clouds (7000–14000 m)",
+       "Like small waves"
+      ],
+      [
+       "Cirrostratus",
+       "High clouds (7000–14000 m)",
+       "Like a sheet"
+      ],
+      [
+       "Altocumulus",
+       "Medium clouds (2000–7000 m)",
+       "Medium height"
+      ],
+      [
+       "Altostratus",
+       "Medium clouds (2000–7000 m)",
+       "Layers that are not very thick"
+      ],
+      [
+       "Stratocumulus",
+       "Low clouds (less than 2000 m)",
+       "Layers and round clusters"
+      ],
+      [
+       "Stratus",
+       "Low clouds (less than 2000 m)",
+       "Layers"
+      ],
+      [
+       "Nimbostratus",
+       "Low clouds (less than 2000 m)",
+       "Thick layers, drizzle"
+      ],
+      [
+       "Cumulus",
+       "Low clouds (less than 2000 m)",
+       "Base at low height, vertical extent"
+      ],
+      [
+       "Cumulonimbus",
+       "Low clouds (less than 2000 m)",
+       "Base at low height, stormy"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "The height ladder of clouds: less than 2000 m = low clouds (stratus-cumulus family), 2000–7000 m = \"alto\" clouds, 7000–14000 m = \"cirro/cirrus\" clouds. The name tells the height: alto = medium, cirro = high."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "The height ladder of clouds: less than 2000 m = low clouds (stratus-cumulus family), 2000–7000 m"
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Cloud → Description",
+   "goal": "8 rows, from the book",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Cloud → Description",
+     "head": [
+      "Cloud",
+      "Description",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Cirrus",
+       "Mainly wispy, made of ice crystals",
+       "High altitude"
+      ],
+      [
+       "Cirrocumulus",
+       "Like groups of small waves",
+       "High altitude"
+      ],
+      [
+       "Cirrostratus",
+       "Like a bedsheet with wrinkles",
+       "High altitude"
+      ],
+      [
+       "Altostratus",
+       "Layers that are not very thick",
+       "Medium height"
+      ],
+      [
+       "Nimbostratus",
+       "Thick, dark grey layers; continuous light rain or snowfall",
+       "Low altitude"
+      ],
+      [
+       "Cumulus",
+       "Dome-shaped and huge; an indicator of pleasant weather",
+       "Vertical extent 500–6000 m"
+      ],
+      [
+       "Cumulonimbus",
+       "An indicator of a thunderstorm; heavy rain and hailstones",
+       "Strong rising currents of air"
+      ],
+      [
+       "Stratocumulus",
+       "In layers, with many round clusters",
+       "Low altitude"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "Know the name from the look: wispy = cirrus, small waves = cirrocumulus, sheet with wrinkles = cirrostratus, thick dark grey layers with light rain = nimbostratus, dome-shaped = cumulus, storm and hail = cumulonimbus."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Know the name from the look: wispy = cirrus, small waves = cirrocumulus, sheet with wrinkles"
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Term → Meaning",
+   "goal": "7 rows, from the book",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Term → Meaning",
+     "head": [
+      "Term",
+      "Meaning",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Humidity",
+       "The proportion of water vapour in the air",
+       "Grams per cubic metre"
+      ],
+      [
+       "Absolute humidity",
+       "How many grams of vapour are actually present in one cubic metre of air",
+       "gm/m³"
+      ],
+      [
+       "Relative humidity",
+       "The ratio of absolute humidity to vapour holding capacity, in percentage",
+       "In per cent"
+      ],
+      [
+       "Saturated air",
+       "Air holding the full vapour of its capacity",
+       "Relative humidity 100 %"
+      ],
+      [
+       "Condensation",
+       "Changing of gaseous vapour into water",
+       "Around fine particles"
+      ],
+      [
+       "Smog",
+       "Fog and smoke mixed together in polluted air",
+       "Fog is made of vapour only"
+      ],
+      [
+       "Hailstorm",
+       "Drops in a cloud freeze and fall to the ground as hailstones",
+       "Cumulonimbus"
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Humidity: The proportion of water vapour in the air."
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "Correct and wrong statements",
+   "goal": "One changed word makes a statement wrong",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Statements",
+     "head": [
+      "Correct ✓",
+      "Wrong ✗ (the trap)"
+     ],
+     "rows": [
+      [
+       "Humidity is generally measured in grams per cubic metre.",
+       "Humidity is measured in millibars."
+      ],
+      [
+       "Absolute humidity is higher over the sea than over land.",
+       "Absolute humidity is lower over the sea than over land."
+      ],
+      [
+       "Absolute humidity is high in the equatorial region and decreases towards the poles.",
+       "Absolute humidity is the highest in the polar region."
+      ],
+      [
+       "Relative humidity is high in the morning and at night.",
+       "Relative humidity is the highest in the afternoon."
+      ],
+      [
+       "Relative humidity is low in desert areas.",
+       "Relative humidity is high in desert areas."
+      ],
+      [
+       "There are ten types of clouds in the international classification.",
+       "There are five types of clouds in the international classification."
+      ],
+      [
+       "Clouds at a low altitude are large in size.",
+       "Clouds at a high altitude are large in size."
+      ],
+      [
+       "A cloudburst is a type of precipitation.",
+       "A cloudburst is a type of cloud."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "In every statement look closely at who, what and when."
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "Assertion and reason",
+   "goal": "Is the reason right, and is it the real reason?",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Examples",
+     "head": [
+      "Assertion (A)",
+      "Reason (R)",
+      "Verdict"
+     ],
+     "rows": [
+      [
+       "Clouds float in the air.",
+       "The water and ice particles in clouds are very fine and rising currents of air hold them up.",
+       "Both correct, R explains A. They are almost weightless"
+      ],
+      [
+       "Relative humidity decreases in the afternoon.",
+       "The vapour holding capacity of air increases as the temperature rises in the day.",
+       "Both correct, R explains A. The vapour is the same but the capacity has increased"
+      ],
+      [
+       "The air is moist near the sea coast.",
+       "The relative humidity there is high.",
+       "Both correct, R explains A. There is plenty of vapour"
+      ],
+      [
+       "Cumulonimbus clouds are indicators of a thunderstorm.",
+       "These clouds form only above a height of 7000 metres.",
+       "A correct, R wrong. The base is low and the vertical extent is huge"
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "First see whether the assertion is right, then the reason, and last whether that reason explains it."
+   ],
+   "n": 20
+  },
+  {
+   "t": "step",
+   "title": "Types of questions and how to solve them",
+   "goal": "Know the type, then use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Type",
+      "How to know it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Find relative humidity",
+       "Two numbers, both in gm/m³",
+       "Smaller ÷ bigger × 100"
+      ],
+      [
+       "Pairs",
+       "Cloud and its feature",
+       "Wispy = cirrus; sheet = cirrostratus; storm = cumulonimbus"
+      ],
+      [
+       "Height group",
+       "Name of the cloud",
+       "Cirro = high, alto = medium, the rest low"
+      ],
+      [
+       "Identify the process",
+       "Water to vapour, vapour to water",
+       "Evaporation, condensation"
+      ],
+      [
+       "Give the reason",
+       "Why is relative humidity low in the afternoon?",
+       "Capacity rises, vapour stays the same"
+      ],
+      [
+       "Saturated air",
+       "Capacity = vapour",
+       "Relative humidity 100%"
+      ]
+     ]
+    }
+   ],
+   "n": 21
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "Follow every step",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "Absolute humidity 20, capacity 30 gm/m³. Relative humidity?",
+       "20 ÷ 30 × 100 → **66.67%** (66.66% in the paper)."
+      ],
+      [
+       "Absolute humidity 15, capacity 15. Relative humidity?",
+       "15 ÷ 15 × 100 → **100%**. The air is saturated."
+      ],
+      [
+       "At 30° C the capacity is 30.37 and absolute humidity is 18. Relative humidity?",
+       "18 ÷ 30.37 × 100 → **about 59.27%**."
+      ],
+      [
+       "At 0° C one cubic metre of air has 4.08 gm of vapour. Absolute and relative humidity?",
+       "Absolute = **4.08 gm/m³**. Capacity 4.85. 4.08 ÷ 4.85 × 100 → **about 84%**."
+      ],
+      [
+       "Saturated air at 20° C cools to 10° C. How much vapour will come out?",
+       "17.30 at 20°, 9.40 at 10°. 17.30 − 9.40 → **7.90 gm/m³** of vapour will turn into water."
+      ],
+      [
+       "Relative humidity is 50% and capacity is 17.30. Absolute humidity?",
+       "50 × 17.30 ÷ 100 → **8.65 gm/m³**."
+      ],
+      [
+       "Air at 15° C has 9 gm of vapour. How much more does it need to be saturated?",
+       "Capacity 12.83. 12.83 − 9 → **3.83 gm/m³**."
+      ],
+      [
+       "Air has 9.40 gm/m³ of vapour. It cools from 20° to 10° C. How does its relative humidity change?",
+       "At 20°: 9.40 ÷ 17.30 × 100 = 54.3%. At 10°: 9.40 ÷ 9.40 × 100 → **100%**. The dewpoint is 10° C."
+      ],
+      [
+       "A black cloud like a mountain with a flat top like an anvil is seen. What does it warn of?",
+       "This describes cumulonimbus → **storm, lightning and hail**."
+      ],
+      [
+       "The base of a cloud is at 5000 m and it is a thin layer. Name it.",
+       "2000–7000 m = medium, so alto. A layer means stratus → **altostratus**."
+      ]
+     ]
+    }
+   ],
+   "n": 22
+  },
+  {
+   "t": "step",
+   "title": "Try it yourself",
+   "goal": "Cover the answer and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "15 questions, answer in brackets",
+     "items": [
+      "In which unit is humidity measured? [gm/m³]",
+      "Relative humidity of saturated air? [100%]",
+      "Vapour 10 gm, capacity 40. Relative humidity? [25%]",
+      "Capacity at 30° C? [30.37 gm/m³]",
+      "Water changing into vapour is? [Evaporation]",
+      "Vapour changing directly into ice is? [Sublimation]",
+      "Which cloud is wispy? [Cirrus]",
+      "Which cloud gives continuous light rain? [Nimbostratus]",
+      "Indicator of pleasant weather? [Cumulus]",
+      "How many types of clouds? [10]",
+      "Which are the medium clouds? [Altocumulus, altostratus]",
+      "Fog + smoke = ? [Smog]",
+      "About how much rain in a cloudburst? [100 mm or more]",
+      "Around what does condensation take place? [Dust, salt particles]",
+      "How is relative humidity in the afternoon? [Low]"
+     ]
+    }
+   ],
+   "n": 23
+  },
+  {
+   "t": "step",
+   "title": "Revision: the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is ready",
+     "items": [
+      "Warm air holds more vapour.",
+      "Relative humidity = absolute ÷ capacity × 100.",
+      "100% = saturated = dewpoint = condensation begins.",
+      "Dew, frost and fog near the ground; clouds high up.",
+      "Clouds 10: high 3 (cirrus group), medium 2 (alto), low 5.",
+      "Cirrus wispy; nimbostratus light rain; cumulonimbus storm.",
+      "Cloudburst: 100 mm, mountainous region."
+     ]
+    }
+   ],
+   "n": 24
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Smaller ÷ bigger",
+       "If relative humidity comes to more than 100, the division is upside down."
+      ],
+      [
+       "Meaning in the name",
+       "Stratus = layer, cumulus = heap, nimbo = rain."
+      ],
+      [
+       "Word for the height",
+       "Cirro = at the top, alto = in the middle."
+      ],
+      [
+       "3-2-5",
+       "High 3, medium 2, low 5: 10 in all."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 25
+  },
+  {
+   "t": "trap",
+   "title": "Common mistakes",
+   "items": [
+    "The unit of absolute humidity is gm/m³; that of relative humidity is per cent.",
+    "Drops outside a cold glass do not leak from the glass. They are vapour from the air.",
+    "A cloudburst is not an eleventh type of cloud.",
+    "Condensation = vapour into water; sublimation = vapour into ice.",
+    "In the book cumulus and cumulonimbus are in the low group, though they grow very tall.",
+    "Clouds with the word \"nimbo\" give rain; cumulus is an indicator of pleasant weather.",
+    "Relative humidity falls in the day (when the temperature rises); it is high in the morning and at night."
+   ]
+  }
+ ]
+}

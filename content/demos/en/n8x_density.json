@@ -1,0 +1,30 @@
+{
+ "kind": "n8x_density",
+ "items": [
+  {
+   "title": "Density of population",
+   "goal": "Density = population ÷ area",
+   "demo": {
+    "title": "In every sq km",
+    "q": "The population of a district is 30,00,000 and its area is 6,000 sq km. What is the density?",
+    "opts": {
+     "A": "500",
+     "B": "5000",
+     "C": "50",
+     "D": "180"
+    },
+    "steps": [
+     {
+      "h": "Step 1: divide",
+      "board": [
+       "30,00,000 ÷ 6,000",
+       "Cancel the zeros: 3000 ÷ 6 = 500"
+      ]
+     }
+    ],
+    "answer": "So the correct answer is A, 500 persons per square kilometre.",
+    "trap": "A mistake in counting zeros gives 5000 or 50. Cancel three zeros from both numbers."
+   }
+  }
+ ]
+}

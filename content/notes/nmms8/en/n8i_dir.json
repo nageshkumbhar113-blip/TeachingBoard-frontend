@@ -1,0 +1,1088 @@
+{
+ "id": "n8i_dir",
+ "lesson": "दिशा, घड्याळ व सावली",
+ "full": 1,
+ "title": "Directions, shadow and clock",
+ "sub": "Eight directions, turns, distance, changed directions, shadow, headstand, poles and clock",
+ "read_min": 60,
+ "paper_q": "About 5 questions",
+ "src": "Balbharati Std 7-8 (own words); past NMMS papers 2020-2026",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 3,
+     "topic": "Directions: turns",
+     "form": "Solve the example",
+     "keys": [
+      "direction"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Directions: distance",
+     "form": "Solve the example",
+     "keys": [
+      "distance"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Shadow and sun",
+     "form": "Solve the example",
+     "keys": [
+      "r7sunDir"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Directions: turns, hands and headstand",
+     "form": "Solve the example",
+     "keys": [
+      "r7headstand"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Distance between poles",
+     "form": "Solve the example",
+     "keys": [
+      "poles"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Clock",
+     "form": "Solve the example",
+     "keys": [
+      "clockPair"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Clock: angle between the hands",
+     "form": "Solve the example",
+     "keys": [
+      "r7clock"
+     ]
+    },
+    {
+     "stars": 3,
+     "topic": "Clock, more kinds",
+     "form": "Solve the example",
+     "keys": [
+      "r7clock2"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "How the paper asks it",
+   "goal": "10 past questions, 2022-23, 2023-24, 2024-25, 2025-26",
+   "min": 2,
+   "blocks": [],
+   "say": [
+    "Past NMMS papers have asked 10 questions on this lesson. All of them are given at the end with solutions."
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Directions, shadow and clock",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "Eight directions and the 45° rule"
+      },
+      {
+       "h": "Turns: left and right"
+      },
+      {
+       "h": "Distance walked and the starting place"
+      },
+      {
+       "h": "When the names of directions change"
+      },
+      {
+       "h": "Sun and shadow"
+      },
+      {
+       "h": "Headstand"
+      },
+      {
+       "h": "Distance between poles"
+      },
+      {
+       "h": "Clock and directions"
+      },
+      {
+       "h": "Angle between the hands"
+      },
+      {
+       "h": "Time in a mirror and a faulty clock"
+      }
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Definitions",
+     "items": [
+      "**Main directions:** north, east, south, west. On a map north is at the top.",
+      "**Sub-directions:** north-east, south-east, south-west, north-west.",
+      "**Turning right:** 90° in the direction of the clock hands (clockwise).",
+      "**Turning left:** 90° against the clock hands (anticlockwise).",
+      "**Turning back:** 180°. The direction is reversed.",
+      "**Straight distance:** the shortest distance from start to end. It is different from the total distance walked.",
+      "**Hour hand:** turns 30° in 1 hour. **Minute hand:** turns 6° in 1 minute."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Eight directions",
+   "goal": "Keep the map before your eyes",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 432 200\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"150\" y1=\"100\" x2=\"150.0\" y2=\"45.0\" stroke=\"#c0392b\" stroke-width=\"3\"/><polygon points=\"150,38 153.9,46.1 146.1,46.1\" fill=\"#c0392b\"/><text x=\"150\" y=\"31\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"14\">North</text><line x1=\"150\" y1=\"100\" x2=\"181.8\" y2=\"68.2\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><polygon points=\"186.76955262170048,63.23044737829952 183.8,71.7 178.3,66.2\" fill=\"#1e6bd6\"/><text x=\"200.91168824543144\" y=\"59.745166004060955\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"14\">North-east</text><line x1=\"150\" y1=\"100\" x2=\"205.0\" y2=\"100.0\" stroke=\"#c0392b\" stroke-width=\"3\"/><polygon points=\"212,100 203.9,103.9 203.9,96.1\" fill=\"#c0392b\"/><text x=\"234\" y=\"105\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"14\">East</text><line x1=\"150\" y1=\"100\" x2=\"181.8\" y2=\"131.8\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><polygon points=\"186.76955262170048,136.76955262170048 178.3,133.8 183.8,128.3\" fill=\"#1e6bd6\"/><text x=\"200.91168824543144\" y=\"150.25483399593904\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"14\">South-east</text><line x1=\"150\" y1=\"100\" x2=\"150.0\" y2=\"155.0\" stroke=\"#c0392b\" stroke-width=\"3\"/><polygon points=\"150,162 146.1,153.9 153.9,153.9\" fill=\"#c0392b\"/><text x=\"150\" y=\"179\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"14\">South</text><line x1=\"150\" y1=\"100\" x2=\"118.2\" y2=\"131.8\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><polygon points=\"113.23044737829953,136.76955262170048 116.2,128.3 121.7,133.8\" fill=\"#1e6bd6\"/><text x=\"99.08831175456858\" y=\"150.25483399593907\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"14\">South-west</text><line x1=\"150\" y1=\"100\" x2=\"95.0\" y2=\"100.0\" stroke=\"#c0392b\" stroke-width=\"3\"/><polygon points=\"88,100.00000000000001 96.1,96.1 96.1,103.9\" fill=\"#c0392b\"/><text x=\"66\" y=\"105.00000000000001\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"14\">West</text><line x1=\"150\" y1=\"100\" x2=\"118.2\" y2=\"68.2\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><polygon points=\"113.23044737829952,63.23044737829954 121.7,66.2 116.2,71.7\" fill=\"#1e6bd6\"/><text x=\"99.08831175456856\" y=\"59.74516600406097\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"14\">North-west</text><path d=\"M330 60 A40 40 0 1 1 300 100\" fill=\"none\" stroke=\"#1e7d32\" stroke-width=\"3\"/><path d=\"M292 104 L300 88 L309 103z\" fill=\"#1e7d32\" stroke=\"#1e7d32\" stroke-width=\"2\"/><text x=\"340\" y=\"104\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"12\">Right turn</text><text x=\"335\" y=\"160\" text-anchor=\"middle\" fill=\"#1e7d32\" font-size=\"13\">= clockwise</text><text x=\"335\" y=\"180\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Next direction: 45°</text></svg>",
+       "say": "North is up, east is on the right, south is down and west is on the left. Two directions next to each other make an angle of forty five degrees."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Eight directions",
+     "items": [
+      "Clockwise order: north, north-east, east, south-east, south, south-west, west, north-west.",
+      "Opposite pairs: north and south, east and west, north-east and south-west, south-east and north-west.",
+      "90° means **two** directions ahead in the order. 45° means one. 180° means four."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Turns",
+   "goal": "Write the new direction after each turn",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Right and left",
+     "head": [
+      "Facing",
+      "After a right turn",
+      "After a left turn"
+     ],
+     "rows": [
+      [
+       "North",
+       "East",
+       "West"
+      ],
+      [
+       "East",
+       "South",
+       "North"
+      ],
+      [
+       "South",
+       "West",
+       "East"
+      ],
+      [
+       "West",
+       "North",
+       "South"
+      ],
+      [
+       "South-east",
+       "South-west",
+       "North-east"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "The direction you get after a right turn is also the direction of your **right hand**.",
+      "A left turn and a right turn cancel each other. 2 right and 1 left = 1 right.",
+      "Example: Rafiq left towards the south-east. His right hand is to the south-west. Peter went that way.",
+      "Sandeep went opposite to Peter, that is, to the north-east."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Distance walked and the starting place",
+   "goal": "Two separate counts",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 432 200\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"90\" y1=\"40\" x2=\"211.0\" y2=\"40.0\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><polygon points=\"218,40 209.9,43.9 209.9,36.1\" fill=\"#1e6bd6\"/><line x1=\"218\" y1=\"40\" x2=\"218.0\" y2=\"31.0\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><polygon points=\"218,24 221.9,32.1 214.1,32.1\" fill=\"#1e6bd6\"/><line x1=\"218\" y1=\"24\" x2=\"275.0\" y2=\"24.0\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><polygon points=\"282,24 273.9,27.9 273.9,20.1\" fill=\"#1e6bd6\"/><line x1=\"282\" y1=\"24\" x2=\"282.0\" y2=\"161.0\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><polygon points=\"282,168 278.1,159.9 285.9,159.9\" fill=\"#1e6bd6\"/><line x1=\"90\" y1=\"40\" x2=\"282\" y2=\"168\" stroke=\"#c0392b\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"90\" y1=\"40\" x2=\"90\" y2=\"168\" stroke=\"#888\" stroke-width=\"1\" stroke-dasharray=\"5 4\"/><line x1=\"90\" y1=\"168\" x2=\"282\" y2=\"168\" stroke=\"#888\" stroke-width=\"1\" stroke-dasharray=\"5 4\"/><circle cx=\"90\" cy=\"40\" r=\"5\" fill=\"#1e7d32\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"282\" cy=\"168\" r=\"5\" fill=\"#c0392b\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"60\" y=\"45\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"13\">Start</text><text x=\"150\" y=\"58\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">4 km</text><text x=\"204\" y=\"36\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">1</text><text x=\"250\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">2</text><text x=\"292\" y=\"100\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">9 km</text><text x=\"196\" y=\"92\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"17\">10</text><text x=\"68\" y=\"108\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"15\">8</text><text x=\"186\" y=\"186\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"15\">6</text><text x=\"330\" y=\"172\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">End</text></svg>",
+       "say": "Vijay went six kilometres east in all and eight kilometres south. The straight distance is ten kilometres."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Distance walked and the starting place",
+     "items": [
+      "Vijay walked 4 km east, left 1 km, right 2 km and again right 9 km.",
+      "**East-west count:** 4 + 2 = 6 east.",
+      "**North-south count:** 1 north, 9 south. In all 8 south.",
+      "**Straight distance:** 6² + 8² = 100. The square root is 10 km.",
+      "He is to the **south-east** of the starting place. The starting place is to the **north-west** of him."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Pythagorean triples",
+     "head": [
+      "Sides",
+      "Straight distance",
+      "Sides",
+      "Straight distance"
+     ],
+     "rows": [
+      [
+       "3, 4",
+       "5",
+       "8, 15",
+       "17"
+      ],
+      [
+       "6, 8",
+       "10",
+       "12, 16",
+       "20"
+      ],
+      [
+       "5, 12",
+       "13",
+       "7, 24",
+       "25"
+      ],
+      [
+       "9, 12",
+       "15",
+       "10, 24",
+       "26"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "Read the question with care. There are **three different** questions.",
+      "\"In which direction is he?\", \"In which direction is the starting place?\" and \"Which way is he facing?\""
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "When the names of directions change",
+   "goal": "All directions turn by the same amount",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "When the names of directions change",
+     "items": [
+      "South-east is called north and north-east is called west. Then what is west called?",
+      "South-east → north means three steps **anticlockwise** (135°).",
+      "Check: north-east → north → north-west → west. Three steps. The rule is right.",
+      "West → south-west → south → **south-east**. This is the answer."
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "**Eight people around a round table:** P, Q, R, S, T, U, V, M clockwise. U is at the north-west.",
+      "Q and U are four places apart. So Q is opposite, that is, at the **south-east**."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Sun and shadow",
+   "goal": "The shadow is on the side away from the sun",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 432 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"0\" y1=\"80\" x2=\"432\" y2=\"80\" stroke=\"#888\" stroke-width=\"2\"/><circle cx=\"400\" cy=\"28\" r=\"14\" fill=\"#f9d71c\" stroke=\"#e67e22\" stroke-width=\"2\"/><circle cx=\"300\" cy=\"46\" r=\"8\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"300\" y1=\"54\" x2=\"300\" y2=\"70\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"291\" y1=\"60\" x2=\"309\" y2=\"60\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"300\" y1=\"70\" x2=\"293\" y2=\"80\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"300\" y1=\"70\" x2=\"307\" y2=\"80\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"292\" y1=\"80\" x2=\"236\" y2=\"80\" stroke=\"#555\" stroke-width=\"6\"/><text x=\"262\" y=\"100\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">shadow</text><text x=\"330\" y=\"125\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"13\">Morning: shadow to the west</text><circle cx=\"28\" cy=\"28\" r=\"14\" fill=\"#f39c12\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"120\" cy=\"46\" r=\"8\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"120\" y1=\"54\" x2=\"120\" y2=\"70\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"111\" y1=\"60\" x2=\"129\" y2=\"60\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"120\" y1=\"70\" x2=\"113\" y2=\"80\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"120\" y1=\"70\" x2=\"127\" y2=\"80\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"128\" y1=\"80\" x2=\"186\" y2=\"80\" stroke=\"#555\" stroke-width=\"6\"/><text x=\"160\" y=\"100\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">shadow</text><text x=\"110\" y=\"125\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">Evening: shadow to the east</text><text x=\"216\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">← West | East →</text><line x1=\"216\" y1=\"28\" x2=\"216\" y2=\"140\" stroke=\"#ccc\" stroke-width=\"1\" stroke-dasharray=\"5 4\"/></svg>",
+       "say": "In the morning the sun is in the east, so the shadow is to the west. In the evening the sun is in the west, so the shadow is to the east."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Sun and shadow",
+     "items": [
+      "**Example:** in the morning the shadow of a pole fell to the right of Pratiksha. The shadow is to the west, so her right hand is to the west.",
+      "When the right hand is to the west, the face is to the **south**.",
+      "In the morning, a shadow in front means facing west. A shadow behind means facing east.",
+      "If two people stand **back to back**, the second one faces the opposite direction.",
+      "In most places in India the shadow is shortest at about 12 noon."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Facing and side of the shadow",
+     "head": [
+      "Facing",
+      "Morning shadow",
+      "Evening shadow"
+     ],
+     "rows": [
+      [
+       "North",
+       "Left",
+       "Right"
+      ],
+      [
+       "South",
+       "Right",
+       "Left"
+      ],
+      [
+       "East",
+       "Behind",
+       "In front"
+      ],
+      [
+       "West",
+       "In front",
+       "Behind"
+      ]
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Headstand (Shirshasana)",
+   "goal": "The face is reversed, the hands are not",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 432 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><circle cx=\"80\" cy=\"61\" r=\"8\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"80\" y1=\"69\" x2=\"80\" y2=\"85\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"71\" y1=\"75\" x2=\"89\" y2=\"75\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"80\" y1=\"85\" x2=\"73\" y2=\"95\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"80\" y1=\"85\" x2=\"87\" y2=\"95\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"80\" y=\"24\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"13\">Face: north</text><line x1=\"92\" y1=\"72\" x2=\"121.0\" y2=\"72.0\" stroke=\"#c0392b\" stroke-width=\"3\"/><polygon points=\"128,72 119.9,75.9 119.9,68.1\" fill=\"#c0392b\"/><text x=\"120\" y=\"94\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">Right: E</text><text x=\"100\" y=\"125\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Standing</text><line x1=\"178\" y1=\"70\" x2=\"225.0\" y2=\"70.0\" stroke=\"#888\" stroke-width=\"3\"/><polygon points=\"232,70 223.9,73.9 223.9,66.1\" fill=\"#888\"/><circle cx=\"300\" cy=\"94\" r=\"8\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"300\" y1=\"86\" x2=\"300\" y2=\"70\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"291\" y1=\"80\" x2=\"309\" y2=\"80\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"300\" y1=\"70\" x2=\"293\" y2=\"58\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"300\" y1=\"70\" x2=\"307\" y2=\"58\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"300\" y=\"40\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"13\">Face: south</text><line x1=\"312\" y1=\"80\" x2=\"341.0\" y2=\"80.0\" stroke=\"#c0392b\" stroke-width=\"3\"/><polygon points=\"348,80 339.9,83.9 339.9,76.1\" fill=\"#c0392b\"/><text x=\"384\" y=\"100\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">Right: E</text><text x=\"300\" y=\"125\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Headstand</text></svg>",
+       "say": "A boy facing north does a headstand. His face now points south. But his right hand stays to the east."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Headstand (Shirshasana)",
+     "items": [
+      "When you bend forward and put your head on the ground, the **face points the opposite way**. The hands stay on the same sides.",
+      "**Question 1:** facing north, then a headstand. Where is the right hand? Answer: still to the east.",
+      "**Question 2:** in a headstand the right hand is to the west. Where is the face?",
+      "Standing with the right hand to the west means facing south. In a headstand it is reversed, that is, **north**."
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "Rule: face in a headstand = opposite of the direction you get for the standing position."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Distance between poles",
+   "goal": "Count the gaps, not the poles",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Distance between poles",
+     "items": [
+      "If a row has n poles, there are **n − 1** gaps between them.",
+      "9 poles, 5 metres apart. First to last = 8 × 5 = 40 metres.",
+      "**Middle pole:** of 21 poles it is (21 + 1) ÷ 2 = 11th. From the 11th to the 15th = 4 gaps. At 3 metres each → 12 metres.",
+      "**In a circle:** poles and gaps are equal in number. 12 poles → 12 gaps.",
+      "To cut a rope into 6 pieces you need 5 cuts. This is the same rule."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Clock: time passed and directions",
+   "goal": "Count the time, turn the direction",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Clock: time passed and directions",
+     "items": [
+      "**How much time passed:** first count full hours, then minutes. 9:40 to 1:15 → 9:40 to 12:40 is three hours, then 35 minutes.",
+      "If 12 noon is crossed, add 12 and subtract. 13:15 − 9:40 = 3 hours 35 minutes.",
+      "**Clock and directions:** at 4:30 the minute hand points east. Then where is the hour hand?",
+      "At 4:30 the minute hand is on 6. The hour hand is **45° behind** it.",
+      "45° anticlockwise from east is **north-east**."
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "In such questions the clock has been turned. But the angle between the two hands stays the same."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Angle between the hands",
+   "goal": "Formula 30H − 5.5M",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 432 160\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><circle cx=\"72\" cy=\"66\" r=\"56\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"94.5\" y=\"31.02885682970026\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">1</text><text x=\"110.97114317029974\" y=\"47.5\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">2</text><text x=\"117\" y=\"70\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">3</text><text x=\"110.97114317029974\" y=\"92.49999999999999\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">4</text><text x=\"94.5\" y=\"108.97114317029974\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">5</text><text x=\"72\" y=\"115\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">6</text><text x=\"49.500000000000014\" y=\"108.97114317029974\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">7</text><text x=\"33.02885682970027\" y=\"92.50000000000003\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">8</text><text x=\"27\" y=\"70.00000000000001\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">9</text><text x=\"33.02885682970026\" y=\"47.5\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">10</text><text x=\"49.49999999999998\" y=\"31.028856829700274\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">11</text><text x=\"71.99999999999999\" y=\"25\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">12</text><line x1=\"72\" y1=\"66\" x2=\"96.81715537590765\" y2=\"70.37593407720664\" stroke=\"#c0392b\" stroke-width=\"5\"/><line x1=\"72\" y1=\"66\" x2=\"104.00829892387286\" y2=\"84.47999999999999\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><circle cx=\"72\" cy=\"66\" r=\"3\" fill=\"#222\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"72\" y=\"140\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">3:20 → 20°</text><circle cx=\"216\" cy=\"66\" r=\"56\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"238.5\" y=\"31.02885682970026\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">1</text><text x=\"254.97114317029974\" y=\"47.5\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">2</text><text x=\"261\" y=\"70\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">3</text><text x=\"254.97114317029974\" y=\"92.49999999999999\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">4</text><text x=\"238.5\" y=\"108.97114317029974\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">5</text><text x=\"216\" y=\"115\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">6</text><text x=\"193.5\" y=\"108.97114317029974\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">7</text><text x=\"177.02885682970026\" y=\"92.50000000000003\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">8</text><text x=\"171\" y=\"70.00000000000001\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">9</text><text x=\"177.02885682970026\" y=\"47.5\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">10</text><text x=\"193.49999999999997\" y=\"31.028856829700274\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">11</text><text x=\"216\" y=\"25\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">12</text><line x1=\"216\" y1=\"66\" x2=\"192.3197459561951\" y2=\"74.61890761180685\" stroke=\"#c0392b\" stroke-width=\"5\"/><line x1=\"216\" y1=\"66\" x2=\"248.00829892387287\" y2=\"84.47999999999999\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><circle cx=\"216\" cy=\"66\" r=\"3\" fill=\"#222\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"216\" y=\"140\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">8:20 → 130°</text><circle cx=\"360\" cy=\"66\" r=\"56\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"382.5\" y=\"31.02885682970026\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">1</text><text x=\"398.97114317029974\" y=\"47.5\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">2</text><text x=\"405\" y=\"70\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">3</text><text x=\"398.97114317029974\" y=\"92.49999999999999\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">4</text><text x=\"382.5\" y=\"108.97114317029974\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">5</text><text x=\"360\" y=\"115\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">6</text><text x=\"337.5\" y=\"108.97114317029974\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">7</text><text x=\"321.02885682970026\" y=\"92.50000000000003\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">8</text><text x=\"315\" y=\"70.00000000000001\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">9</text><text x=\"321.02885682970026\" y=\"47.5\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">10</text><text x=\"337.5\" y=\"31.028856829700274\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">11</text><text x=\"360\" y=\"25\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">12</text><line x1=\"360\" y1=\"66\" x2=\"377.819090885901\" y2=\"83.81909088590099\" stroke=\"#c0392b\" stroke-width=\"5\"/><line x1=\"360\" y1=\"66\" x2=\"360\" y2=\"102.96000000000001\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><circle cx=\"360\" cy=\"66\" r=\"3\" fill=\"#222\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"360\" y=\"140\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">4:30 → 45°</text></svg>",
+       "say": "At three twenty the angle is twenty degrees. At eight twenty it is one hundred and thirty degrees. At half past four it is forty five degrees."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Angle between the hands",
+     "items": [
+      "Minute hand: 6° in 1 minute. Hour hand: 30° in 1 hour, 0.5° in 1 minute.",
+      "Angle = the **difference** between 30 × hours and 5.5 × minutes.",
+      "3:20 → 90 and 110. Difference 20°.",
+      "8:20 → 240 and 110. Difference 130°.",
+      "If the answer is more than 180°, subtract it from 360°. 1:40 → 30 and 220, difference 190. So 170°."
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "At 3:20 the hour hand is not on 3. It has moved a little ahead. So the answer 30° is wrong."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Time in a mirror and a faulty clock",
+   "goal": "Four special kinds",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 432 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><circle cx=\"100\" cy=\"62\" r=\"52\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"120.5\" y=\"30.49295844483801\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">1</text><text x=\"135.50704155516198\" y=\"45.5\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">2</text><text x=\"141\" y=\"66\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">3</text><text x=\"135.507041555162\" y=\"86.49999999999999\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">4</text><text x=\"120.5\" y=\"101.50704155516199\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">5</text><text x=\"100\" y=\"107\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">6</text><text x=\"79.50000000000001\" y=\"101.50704155516199\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">7</text><text x=\"64.49295844483802\" y=\"86.50000000000001\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">8</text><text x=\"59\" y=\"66.00000000000001\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">9</text><text x=\"64.49295844483802\" y=\"45.5\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">10</text><text x=\"79.49999999999999\" y=\"30.492958444838024\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">11</text><text x=\"99.99999999999999\" y=\"25\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">12</text><line x1=\"100\" y1=\"62\" x2=\"117.9254399689841\" y2=\"77.04123006666501\" stroke=\"#c0392b\" stroke-width=\"5\"/><line x1=\"100\" y1=\"62\" x2=\"129.72199185788193\" y2=\"79.16\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><circle cx=\"100\" cy=\"62\" r=\"3\" fill=\"#222\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"100\" y=\"132\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Real time 4:20</text><line x1=\"216\" y1=\"6\" x2=\"216\" y2=\"120\" stroke=\"#1e7d32\" stroke-width=\"3\" stroke-dasharray=\"5 4\"/><text x=\"216\" y=\"140\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"14\">Mirror</text><circle cx=\"330\" cy=\"62\" r=\"52\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"350.5\" y=\"30.49295844483801\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">1</text><text x=\"365.507041555162\" y=\"45.5\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">2</text><text x=\"371\" y=\"66\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">3</text><text x=\"365.507041555162\" y=\"86.49999999999999\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">4</text><text x=\"350.5\" y=\"101.50704155516199\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">5</text><text x=\"330\" y=\"107\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">6</text><text x=\"309.5\" y=\"101.50704155516199\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">7</text><text x=\"294.492958444838\" y=\"86.50000000000001\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">8</text><text x=\"289\" y=\"66.00000000000001\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">9</text><text x=\"294.492958444838\" y=\"45.5\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">10</text><text x=\"309.5\" y=\"30.492958444838024\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">11</text><text x=\"330\" y=\"25\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">12</text><line x1=\"330\" y1=\"62\" x2=\"312.0745600310159\" y2=\"77.04123006666502\" stroke=\"#c0392b\" stroke-width=\"5\"/><line x1=\"330\" y1=\"62\" x2=\"300.2780081421181\" y2=\"79.16000000000001\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><circle cx=\"330\" cy=\"62\" r=\"3\" fill=\"#222\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"330\" y=\"132\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">In mirror 7:40</text></svg>",
+       "say": "The mirror shows seven forty. The real time is four twenty."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Time in a mirror and a faulty clock",
+     "items": [
+      "**Time in a mirror:** subtract from 11:60. 7:40 → 11:60 − 7:40 = 4:20.",
+      "If the mirror shows 9:12, the real time is 2:48.",
+      "**Clock that gains:** it gains 3 minutes every hour. In 9 hours it gains 27 minutes. At a real time of 5:00 it shows 5:27.",
+      "**Hands together:** between 4 and 5. 120 = 5.5 × m. m = 21 9/11 minutes.",
+      "**A given angle:** first time after 5 with 120°: 150 − 5.5m = 120. m = 30 ÷ 5.5 = 5 5/11 minutes."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "How many times in 12 hours?",
+     "head": [
+      "Position",
+      "In 12 hours",
+      "In 24 hours"
+     ],
+     "rows": [
+      [
+       "hands together (0°)",
+       "11",
+       "22"
+      ],
+      [
+       "opposite in a straight line (180°)",
+       "11",
+       "22"
+      ],
+      [
+       "at a right angle (90°)",
+       "22",
+       "44"
+      ]
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Formulae",
+   "goal": "all formulae in one table",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Formulae",
+     "head": [
+      "What",
+      "Formula",
+      "Signs / unit"
+     ],
+     "rows": [
+      [
+       "Angle between the hands",
+       "difference of 30H and 5.5M",
+       "H = hours, M = minutes"
+      ],
+      [
+       "Hands together",
+       "M = 60H ÷ 11",
+       "after 4: 240/11"
+      ],
+      [
+       "Time in a mirror",
+       "11:60 − time seen",
+       "23:60 for a time after 12"
+      ],
+      [
+       "Straight distance",
+       "√(east-west² + north-south²)",
+       "Pythagoras"
+      ],
+      [
+       "Poles in a row",
+       "(n − 1) × gap",
+       "n = poles"
+      ],
+      [
+       "Poles in a circle",
+       "n × gap",
+       "gaps = poles"
+      ],
+      [
+       "Middle pole",
+       "(n + 1) ÷ 2",
+       "n odd"
+      ]
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Directions: turns",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "Draw a + on paper, N on top. Turn your pencil tip for each turn — on paper there are no slips, unlike in the head."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "Write the new direction after each turn — at the end read the question again (face or hand?)."
+     ]
+    }
+   ],
+   "say": [
+    "Try it standing in class: if you face the board = North, your right hand is"
+   ],
+   "keys": [
+    "direction"
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Directions: distance",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "Two separate sums: North-South one, East-West the other. In each, take the smaller from the bigger."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "Draw a small map: one arrow for each walk."
+     ]
+    }
+   ],
+   "say": [
+    "Four steps forward and four back — you are where you started! Distances in opposite directions"
+   ],
+   "keys": [
+    "distance"
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Shadow and sun",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "morning sun in the east → shadow to the west. Then use the side of the shadow (front / behind / right / left) to work back to the facing → North."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "Morning = shadow west, evening = shadow east — remember just that."
+     ]
+    }
+   ],
+   "say": [
+    "A shadow always falls away from the sun. In the morning the sun is in the"
+   ],
+   "keys": [
+    "r7sunDir"
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Directions: turns, hands and headstand",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "Facing: East → North → East. Facing East, the right hand is 90° to the right → South. In Shirshasana the hand stays there."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "Draw a + with N, E, S, W and make the turns with your finger."
+     ]
+    }
+   ],
+   "say": [
+    "For turns keep a direction wheel in mind: a right turn = 90° clockwise, a left"
+   ],
+   "keys": [
+    "r7headstand"
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "Distance between poles",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "Draw a tiny picture: 3 poles / — / — / means 2 gaps. Then just multiply."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "Always ask first: \"how many gaps?\""
+     ]
+    }
+   ],
+   "say": [
+    "Look at your 5 fingers: 5 fingers but 4 gaps between them. Poles are the fingers,"
+   ],
+   "keys": [
+    "poles"
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "Clock",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "The rule",
+     "items": [
+      "Add hours and minutes separately"
+     ]
+    }
+   ],
+   "say": [
+    "Add hours and minutes separately"
+   ],
+   "keys": [
+    "clockPair"
+   ],
+   "n": 20
+  },
+  {
+   "t": "step",
+   "title": "Clock: angle between the hands",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "The hour hand at 7 = 210°, the minute hand 50 × 6 = 300°, and the hour hand has moved 50 ÷ 2 = 25° more. Gap /210 + 25 − 300/ = 65°."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "Formula: /30H − 5.5M/ — an answer in 20 seconds."
+     ]
+    }
+   ],
+   "say": [
+    "A clock's 12 parts = 360°, so one number = 30°. The minute hand turns 6°"
+   ],
+   "keys": [
+    "r7clock"
+   ],
+   "n": 21
+  },
+  {
+   "t": "step",
+   "title": "Clock, more kinds",
+   "goal": "Understand the rule",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Easy way",
+       "After m minutes the angle = /270 − 5.5m/ = 120 → 5.5m = 150 → m = 150 × 2/11 = 300/11 = 27 3/11 minutes."
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "In the exam",
+     "items": [
+      "In 12 hours the hands meet 11 times, are at right angles 22 times and opposite 11 times."
+     ]
+    }
+   ],
+   "say": [
+    "Mirror time + real time = 12:00 (11:60). A fast clock gains fixed minutes every hour."
+   ],
+   "keys": [
+    "r7clock2"
+   ],
+   "n": 22
+  },
+  {
+   "t": "step",
+   "title": "Types of questions and how to solve them",
+   "goal": "Know the type, then use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Type",
+      "How to know it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Turns",
+       "\"turned right\"",
+       "Write each direction"
+      ],
+      [
+       "Straight distance",
+       "\"how far\"",
+       "Two counts, then Pythagoras"
+      ],
+      [
+       "Changed directions",
+       "\"if … is called …\"",
+       "Count how many steps it turned"
+      ],
+      [
+       "Shadow",
+       "Morning or evening",
+       "Morning = west"
+      ],
+      [
+       "Headstand",
+       "Hand or face?",
+       "The face is reversed, not the hand"
+      ],
+      [
+       "Poles",
+       "\"middle to 15th\"",
+       "Count the gaps"
+      ],
+      [
+       "Clock",
+       "Angle, mirror, clock that gains",
+       "The right formula"
+      ]
+     ]
+    }
+   ],
+   "n": 23
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "Follow every step",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "Seema walked 12 m to the west, then 5 m to the left. How far is she from the starting place?",
+       "Left of west is south. 12² + 5² = 169 → **13 m**."
+      ],
+      [
+       "Raju is facing north. He turned right, again right, then left. Which way does he face?",
+       "North → east → south → **east**."
+      ],
+      [
+       "North is called east and east is called south. What is south-west called?",
+       "All directions move 90° clockwise. South-west → west → **north-west**."
+      ],
+      [
+       "In the evening the shadow of Ramesh fell to his left. Which way was he facing?",
+       "In the evening the shadow is to the east. Left hand to the east means facing → **south**."
+      ],
+      [
+       "What is the angle between the hands at 10:10?",
+       "30 × 10 = 300, 5.5 × 10 = 55. Difference 245. 360 − 245 → **115°**."
+      ],
+      [
+       "A mirror shows 8:25. What is the real time?",
+       "11:60 − 8:25 → **3:35**."
+      ],
+      [
+       "25 poles, 4 metres apart. How far is the last pole from the middle one?",
+       "The middle one is the 13th. 25 − 13 = 12 gaps. 12 × 4 → **48 m**."
+      ],
+      [
+       "Amar went 10 km east, 6 km north and 10 km west. Where is he from the starting place?",
+       "East and west cancel. 6 km north → **to the north, 6 km**."
+      ],
+      [
+       "A clock was set right at 7 in the morning. It loses 4 minutes every hour. What will it show at a real time of 2 in the afternoon?",
+       "7 hours × 4 = 28 minutes behind → **1:32**."
+      ],
+      [
+       "In a headstand the left hand of Meena is to the east. Where is her face?",
+       "Standing with the left hand to the east means facing south. In a headstand it is opposite → **north**."
+      ],
+      [
+       "When are the hands together between 7 and 8?",
+       "60 × 7 ÷ 11 = 420/11 → **38 2/11 minutes past 7**."
+      ]
+     ]
+    }
+   ],
+   "n": 24
+  },
+  {
+   "t": "step",
+   "title": "Try it yourself",
+   "goal": "Cover the answer and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "14 questions, answer in brackets",
+     "items": [
+      "Opposite of north-east? [south-west]",
+      "Facing east. After a 45° turn to the left? [north-east]",
+      "9 km north, 12 km east. Straight distance? [15 km]",
+      "Angle at 9:00? [90°]",
+      "Angle at 2:30? [105°]",
+      "Angle at 5:20? [40°]",
+      "1:50 in a mirror. Real time? [10:10]",
+      "Facing north in the morning. On which side is the shadow? [left]",
+      "16 poles, 5 metres apart. First to last? [75 m]",
+      "20 trees around a circular garden, 3 metres apart. Distance around it? [60 m]",
+      "Facing south, turned back, then right. Facing? [east]",
+      "How many times in 24 hours are the hands at a right angle? [44]",
+      "Right hand to the east in a headstand. Face? [south]",
+      "From 10:50 in the morning to 2:20 in the afternoon? [3 hours 30 minutes]"
+     ]
+    }
+   ],
+   "n": 25
+  },
+  {
+   "t": "step",
+   "title": "Revision: the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is ready",
+     "items": [
+      "Draw a plus sign on paper and write north at the top.",
+      "Right = clockwise.",
+      "Two counts: east-west and north-south.",
+      "The morning shadow is to the west, the evening shadow to the east.",
+      "In a headstand the face is reversed and the hands stay.",
+      "In a row, gaps = poles − 1.",
+      "Angle = difference of 30H and 5.5M.",
+      "Time in a mirror = 11:60 − time seen."
+     ]
+    }
+   ],
+   "n": 26
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Cancel the turns",
+       "If right and left turns are equal in number, the direction stays the same."
+      ],
+      [
+       "Learn the triples",
+       "3-4-5, 6-8-10, 5-12-13, 8-15-17."
+      ],
+      [
+       "Angle at half past",
+       "Angle at H:30 = difference of 30 × H and 165. At 8:30 it is 240 − 165 = 75°."
+      ],
+      [
+       "Shadow line",
+       "Remember only this: \"morning west, evening east\"."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 27
+  },
+  {
+   "t": "trap",
+   "title": "Common mistakes",
+   "items": [
+    "The sum of all distances is not the distance from the starting place.",
+    "\"Where is he?\" and \"Where is the starting place?\" have opposite answers.",
+    "Do not forget that the hour hand moves ahead with the minutes.",
+    "If the angle is more than 180°, subtract it from 360°.",
+    "Do not mix up south-east and south-west. South-east is on the right side of the map."
+   ]
+  }
+ ]
+}

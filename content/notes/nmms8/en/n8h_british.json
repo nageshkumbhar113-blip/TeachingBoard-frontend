@@ -1,0 +1,947 @@
+{
+ "id": "n8h_british",
+ "lesson": "ब्रिटिश सत्तेचे परिणाम",
+ "full": 1,
+ "title": "Effects of British Rule",
+ "sub": "Anglo-Maratha wars, Subsidiary Alliance, Chhatrapati Pratapsingh, Acts of Parliament, administration, land revenue, industries and social effects",
+ "read_min": 45,
+ "paper_q": "About 1 questions",
+ "src": "Balbharati Std 7-8 (own words); past NMMS papers 2020-2026",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 2,
+     "topic": "Event → Year",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_h_british_what",
+      "n8f_h_british_who",
+      "n8f_h_british_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Person → Work",
+     "form": "Recall (direct / reverse), pairs",
+     "keys": [
+      "n8f_h_british_what",
+      "n8f_h_british_who",
+      "n8f_h_british_match"
+     ]
+    },
+    {
+     "stars": 2,
+     "topic": "Correct / wrong statement",
+     "form": "Statements",
+     "keys": [
+      "n8f_h_british_ok",
+      "n8f_h_british_bad",
+      "n8f_h_british_two",
+      "n8f_h_british_all"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Correct order",
+     "form": "Put in order",
+     "keys": [
+      "n8f_h_british_order"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Mixed questions of this topic",
+     "form": "Extra practice",
+     "keys": [
+      "tc_hi_mod_who",
+      "tc_hi_mod_what",
+      "tc_hi_mod_match",
+      "tc_hi_mod_stmt",
+      "tc_hi_mod_order",
+      "tc_hi_mod_ok",
+      "tc_hi_mod_bad",
+      "tc_hi_mod_tf",
+      "tc_hi_mod_two"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "How the paper asks it",
+   "goal": "3 past questions, 2020-21, 2021-22, 2022-23",
+   "min": 2,
+   "blocks": [],
+   "say": [
+    "Past NMMS papers have asked 3 questions on this lesson. All of them are given at the end with solutions."
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Effects of British Rule",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "The British and the Marathas: three wars"
+      },
+      {
+       "h": "Subsidiary Alliance and the Treaty of Vasai"
+      },
+      {
+       "h": "Chhatrapati Pratapsingh"
+      },
+      {
+       "h": "Dual Government and Acts of Parliament"
+      },
+      {
+       "h": "Civil services, military, police and judicial system"
+      },
+      {
+       "h": "Land revenue and commercialisation of agriculture"
+      },
+      {
+       "h": "Transport, industries, education and social reform"
+      }
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Definitions",
+     "items": [
+      "**Subsidiary Alliance:** an agreement by which an Indian ruler kept a British army in his state at his own cost.",
+      "**Resident:** a representative of the British who stayed at the court of an Indian ruler.",
+      "**Dual Government:** the Company collected the revenue, and the Nawab maintained law and order.",
+      "**Civil services (bureaucracy):** the group of paid officers who run the administration.",
+      "**Land revenue:** the tax on land.",
+      "**Commercialisation of agriculture:** giving stress on crops that bring profit instead of food grains.",
+      "**Equality before law:** the same law for everyone.",
+      "**Annexation:** ending a state and joining it to one's own territory."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "The British and the Marathas",
+   "goal": "Three wars, 1774 to 1818",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "The British and the Marathas",
+     "items": [
+      "When the British came to India, the **Portuguese** first gave them bitter resistance. Later their relations became friendly.",
+      "**Mumbai** was the main centre of the British in western India. The Marathas had a strong hold over the area around it.",
+      "After the death of Peshwa Madhavrao, his uncle **Raghunathrao** wanted to be the Peshwa. He asked the British for help. In this way the British entered Maratha politics."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Three Anglo-Maratha wars",
+     "head": [
+      "War",
+      "Reason",
+      "End"
+     ],
+     "rows": [
+      [
+       "First",
+       "Demand of Raghunathrao",
+       "The Marathas fought unitedly and proved superior; Treaty of Salbai 1782"
+      ],
+      [
+       "Second",
+       "Maratha sardars did not accept the Treaty of Vasai",
+       "The British won; their interference increased"
+      ],
+      [
+       "Third",
+       "Interference became intolerable",
+       "Bajirao II surrendered in 1818"
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Subsidiary Alliance",
+   "goal": "Slavery in the name of help",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Subsidiary Alliance",
+     "items": [
+      "**Lord Wellesley** came as Governor General in 1798. His aim was British power all over India.",
+      "**Term 1:** keep a British army in the state.",
+      "**Term 2:** give cash for its expenses, or territory with an equal income.",
+      "**Term 3:** keep relations with other rulers only through the British.",
+      "**Term 4:** keep a British Resident at the court.",
+      "**1802:** Bajirao II signed this agreement. It is known as the **Treaty of Vasai**.",
+      "General Lake defeated the troops of **Daulatrao Shinde**. The Mughal emperor at Delhi came under British control."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Chhatrapati Pratapsingh",
+   "goal": "The able ruler of Satara",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Chhatrapati Pratapsingh",
+     "items": [
+      "The rule of the Peshwas ended, but Chhatrapati Pratapsingh was on the throne of Satara. The British appointed **Grant Duff** to assist him.",
+      "Later the British dethroned him and sent him to **Kashi**. He died there in **1847**.",
+      "His loyal officer **Rango Bapuji Gupte** went up to England to seek justice. He was not successful.",
+      "**Dalhousie** rejected the adoption and annexed Satara in **1848**.",
+      "Work for the people: a tank for the water supply of the city, and roads with trees on both sides. Schools for boys and girls taught Sanskrit, Marathi and English.",
+      "He set up a printing press and printed useful books. **\"Sabhaniti\"** (1827) is his book on polity. He also wrote a daily diary.",
+      "He built a road from Satara to Mahabaleshwar and Pratapgad. It was later taken up to Mahad."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Dual Government and the Acts",
+   "goal": "A rein on the Company",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 422\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><text x=\"215\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Marathas to Parliament: line of years</text><line x1=\"102\" y1=\"46\" x2=\"102\" y2=\"398\" stroke=\"#999\" stroke-width=\"3\"/><circle cx=\"102\" cy=\"46\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"102\" cy=\"78\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"102\" cy=\"110\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"102\" cy=\"142\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"102\" cy=\"174\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"102\" cy=\"206\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"102\" cy=\"238\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"102\" cy=\"270\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"102\" cy=\"302\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"102\" cy=\"334\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"102\" cy=\"366\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><circle cx=\"102\" cy=\"398\" r=\"5\" fill=\"#c0392b\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><rect x=\"8\" y=\"34\" width=\"74\" height=\"24\" rx=\"7\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"45\" y=\"50\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1765</text><text x=\"120\" y=\"50\" fill=\"#222\" font-size=\"13\">Dual Government</text><rect x=\"8\" y=\"66\" width=\"74\" height=\"24\" rx=\"7\" fill=\"#fdebd0\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"45\" y=\"82\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1773</text><text x=\"120\" y=\"82\" fill=\"#222\" font-size=\"13\">Regulating Act</text><rect x=\"8\" y=\"98\" width=\"74\" height=\"24\" rx=\"7\" fill=\"#d5f5e3\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"45\" y=\"114\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1782</text><text x=\"120\" y=\"114\" fill=\"#222\" font-size=\"13\">Treaty of Salbai</text><rect x=\"8\" y=\"130\" width=\"74\" height=\"24\" rx=\"7\" fill=\"#f4ecf7\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"45\" y=\"146\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1784</text><text x=\"120\" y=\"146\" fill=\"#222\" font-size=\"13\">Pitt's India Act</text><rect x=\"8\" y=\"162\" width=\"74\" height=\"24\" rx=\"7\" fill=\"#fadbd8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"45\" y=\"178\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1802</text><text x=\"120\" y=\"178\" fill=\"#222\" font-size=\"13\">Vasai: Subsidiary Alliance</text><rect x=\"8\" y=\"194\" width=\"74\" height=\"24\" rx=\"7\" fill=\"#fcf3cf\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"45\" y=\"210\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1818</text><text x=\"120\" y=\"210\" fill=\"#222\" font-size=\"13\">Bajirao II surrendered</text><rect x=\"8\" y=\"226\" width=\"74\" height=\"24\" rx=\"7\" fill=\"#d1f2eb\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"45\" y=\"242\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1829</text><text x=\"120\" y=\"242\" fill=\"#222\" font-size=\"13\">Sati Prohibition Act</text><rect x=\"8\" y=\"258\" width=\"74\" height=\"24\" rx=\"7\" fill=\"#eaecee\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"45\" y=\"274\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1835</text><text x=\"120\" y=\"274\" fill=\"#222\" font-size=\"13\">English education began</text><rect x=\"8\" y=\"290\" width=\"74\" height=\"24\" rx=\"7\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"45\" y=\"306\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1848</text><text x=\"120\" y=\"306\" fill=\"#222\" font-size=\"13\">Satara annexed</text><rect x=\"8\" y=\"322\" width=\"74\" height=\"24\" rx=\"7\" fill=\"#fdebd0\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"45\" y=\"338\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1853</text><text x=\"120\" y=\"338\" fill=\"#222\" font-size=\"13\">Railway and telegraph</text><rect x=\"8\" y=\"354\" width=\"74\" height=\"24\" rx=\"7\" fill=\"#d5f5e3\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"45\" y=\"370\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1856</text><text x=\"120\" y=\"370\" fill=\"#222\" font-size=\"13\">Widow Remarriage Act</text><rect x=\"8\" y=\"386\" width=\"74\" height=\"24\" rx=\"7\" fill=\"#f4ecf7\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"45\" y=\"402\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1857</text><text x=\"120\" y=\"402\" fill=\"#222\" font-size=\"13\">Three universities</text></svg>",
+       "say": "This line shows the important events from seventeen sixty-five to eighteen fifty-seven. Learn the order from top to bottom."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Dual Government and the Acts",
+     "items": [
+      "Officers of the Company put the tax money into their own pockets.",
+      "Only the Company had the monopoly of trade. So other traders in England began to criticise it."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Acts of Parliament",
+     "head": [
+      "Act",
+      "Main change"
+     ],
+     "rows": [
+      [
+       "Regulating Act, 1773",
+       "Governor of Bengal = Governor General; a committee of four members; control over Mumbai and Madras"
+      ],
+      [
+       "Pitt's India Act, 1784",
+       "A permanent Board of Control to give orders to the Company"
+      ],
+      [
+       "1813, 1833, 1853",
+       "Changes in the working of the Company; indirect control of the government"
+      ]
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Four pillars of administration",
+   "goal": "Civil services, military, police, justice",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 145\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><text x=\"215\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Four pillars of British administration</text><rect x=\"105\" y=\"32\" width=\"220\" height=\"30\" rx=\"7\" fill=\"#f9e79f\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"51\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">British rule</text><line x1=\"215\" y1=\"62\" x2=\"215\" y2=\"74\" stroke=\"#666\" stroke-width=\"2\"/><rect x=\"6\" y=\"88\" width=\"98.5\" height=\"46\" rx=\"7\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"55.25\" y=\"107\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Civil</text><text x=\"55.25\" y=\"123\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">services</text><line x1=\"215\" y1=\"74\" x2=\"55.25\" y2=\"74\" stroke=\"#666\" stroke-width=\"2\"/><line x1=\"55.25\" y1=\"74\" x2=\"55.3\" y2=\"80.0\" stroke=\"#666\" stroke-width=\"2\"/><polygon points=\"55.25,87 51.3,78.9 59.2,78.9\" fill=\"#666\"/><rect x=\"112.5\" y=\"88\" width=\"98.5\" height=\"46\" rx=\"7\" fill=\"#fdebd0\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"161.75\" y=\"115\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Military</text><line x1=\"215\" y1=\"74\" x2=\"161.75\" y2=\"74\" stroke=\"#666\" stroke-width=\"2\"/><line x1=\"161.75\" y1=\"74\" x2=\"161.8\" y2=\"80.0\" stroke=\"#666\" stroke-width=\"2\"/><polygon points=\"161.75,87 157.8,78.9 165.7,78.9\" fill=\"#666\"/><rect x=\"219\" y=\"88\" width=\"98.5\" height=\"46\" rx=\"7\" fill=\"#d5f5e3\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"268.25\" y=\"107\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Police</text><text x=\"268.25\" y=\"123\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">force</text><line x1=\"215\" y1=\"74\" x2=\"268.25\" y2=\"74\" stroke=\"#666\" stroke-width=\"2\"/><line x1=\"268.25\" y1=\"74\" x2=\"268.3\" y2=\"80.0\" stroke=\"#666\" stroke-width=\"2\"/><polygon points=\"268.25,87 264.3,78.9 272.2,78.9\" fill=\"#666\"/><rect x=\"325.5\" y=\"88\" width=\"98.5\" height=\"46\" rx=\"7\" fill=\"#f4ecf7\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"374.75\" y=\"107\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Judicial</text><text x=\"374.75\" y=\"123\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">system</text><line x1=\"215\" y1=\"74\" x2=\"374.75\" y2=\"74\" stroke=\"#666\" stroke-width=\"2\"/><line x1=\"374.75\" y1=\"74\" x2=\"374.8\" y2=\"80.0\" stroke=\"#666\" stroke-width=\"2\"/><polygon points=\"374.75,87 370.8,78.9 378.7,78.9\" fill=\"#666\"/></svg>",
+       "say": "The civil services, the military, the police force and the judicial system were the four pillars of British rule."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Four pillars of administration",
+     "items": [
+      "**Civil services:** introduced by Lord Cornwallis. He banned private trade by the officers and increased their salary.",
+      "The territory was divided into **districts**. The **District Collector** was the chief. His work: revenue, justice, law and order.",
+      "Officers were selected through the competitive examination called **ICS**, the Indian Civil Services.",
+      "**Military:** to guard the territory, win new territories and put down revolts.",
+      "**Police force:** to maintain law and order."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Judicial system",
+   "goal": "New principle and its defects",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Judicial system",
+     "items": [
+      "Every district got a **Civil Court** for civil cases and a **Criminal Court** for crimes.",
+      "**High Courts** were set up to reconsider the judgements.",
+      "Before this the laws differed from place to place. There was discrimination by caste.",
+      "The law committee of **Lord Macaulay** prepared a code of law. One law came into force all over India."
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "**Defect 1:** Europeans had separate courts and different laws.",
+      "**Defect 2:** common people could not understand the new laws.",
+      "**Defect 3:** justice was costly. Cases went on for years."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Land revenue policy",
+   "goal": "Before the British and after",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 274\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><text x=\"215\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">How did the farmer fall into debt?</text><rect x=\"65\" y=\"32\" width=\"300\" height=\"30\" rx=\"7\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"51\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Land revenue in cash and on time</text><line x1=\"215\" y1=\"63\" x2=\"215.0\" y2=\"75.0\" stroke=\"#444\" stroke-width=\"2.5\"/><polygon points=\"215,82 211.1,73.9 218.9,73.9\" fill=\"#444\"/><rect x=\"65\" y=\"83\" width=\"300\" height=\"30\" rx=\"7\" fill=\"#fdebd0\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"102\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Crop sold at whatever price it got</text><line x1=\"215\" y1=\"114\" x2=\"215.0\" y2=\"126.0\" stroke=\"#444\" stroke-width=\"2.5\"/><polygon points=\"215,133 211.1,124.9 218.9,124.9\" fill=\"#444\"/><rect x=\"65\" y=\"134\" width=\"300\" height=\"30\" rx=\"7\" fill=\"#d5f5e3\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"153\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Merchants and brokers paid less</text><line x1=\"215\" y1=\"165\" x2=\"215.0\" y2=\"177.0\" stroke=\"#444\" stroke-width=\"2.5\"/><polygon points=\"215,184 211.1,175.9 218.9,175.9\" fill=\"#444\"/><rect x=\"65\" y=\"185\" width=\"300\" height=\"30\" rx=\"7\" fill=\"#f4ecf7\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"204\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Loan taken by mortgaging the land</text><line x1=\"215\" y1=\"216\" x2=\"215.0\" y2=\"228.0\" stroke=\"#444\" stroke-width=\"2.5\"/><polygon points=\"215,235 211.1,226.9 218.9,226.9\" fill=\"#444\"/><rect x=\"65\" y=\"236\" width=\"300\" height=\"30\" rx=\"7\" fill=\"#fadbd8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"215\" y=\"255\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Loan not repaid → land lost</text></svg>",
+       "say": "The land revenue had to be paid in cash and on time. So the crop was sold at any price. Then came the loan of the moneylender, and at last the land was lost."
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Changes in the revenue system",
+     "head": [
+      "Point",
+      "Before the British",
+      "British period"
+     ],
+     "rows": [
+      [
+       "Basis",
+       "According to the crop",
+       "According to the measured area of the land"
+      ],
+      [
+       "Form",
+       "Mainly grains",
+       "Cash"
+      ],
+      [
+       "If the crop failed",
+       "Exemption was given",
+       "No exemption, payment compulsory"
+      ],
+      [
+       "If payment was late",
+       "Land was not taken away",
+       "Land was confiscated"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "Before the British the village economy was **self-sufficient**.",
+      "The government, zamindars, moneylenders and merchants all exploited the farmer."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Commercialisation of agriculture and famines",
+   "goal": "Grains behind, cash crops in front",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Commercialisation of agriculture and famines",
+     "items": [
+      "Earlier the farmers grew **food grains** for the home and the village.",
+      "The British encouraged the cash crops **cotton, indigo, tobacco and tea**.",
+      "There were great famines from **1860 to 1900**.",
+      "The government did not make enough efforts for relief. It spent little on water supply."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Transport and communication",
+   "goal": "Aim was trade, the gain was unity",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Transport and communication",
+     "items": [
+      "Aim: **increase in trade and convenience of administration**.",
+      "A **highway** joining Kolkata and Delhi was built.",
+      "**1853:** the Mumbai-Thane railway. The **telegraph** came in the same year. It connected the main cities and military stations.",
+      "The **postal system** was started.",
+      "An unexpected result: people came in contact with one another, and the **feeling of unity** grew."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Old industries decline, new ones rise",
+   "goal": "Taxes and the race with machines",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 158\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><text x=\"215\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Tax on goods: a double injustice</text><rect x=\"6\" y=\"32\" width=\"205\" height=\"28\" rx=\"7\" fill=\"#fadbd8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"108.5\" y=\"50\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">India → England</text><rect x=\"6\" y=\"62\" width=\"205\" height=\"88\" rx=\"7\" fill=\"#fff\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"108.5\" y=\"80\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">huge tax</text><text x=\"108.5\" y=\"98\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">hand-made</text><text x=\"108.5\" y=\"116\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">costly</text><text x=\"108.5\" y=\"134\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">sales fell</text><rect x=\"219\" y=\"32\" width=\"205\" height=\"28\" rx=\"7\" fill=\"#d5f5e3\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"321.5\" y=\"50\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">England → India</text><rect x=\"219\" y=\"62\" width=\"205\" height=\"88\" rx=\"7\" fill=\"#fff\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"321.5\" y=\"80\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">very little tax</text><text x=\"321.5\" y=\"98\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">machine-made</text><text x=\"321.5\" y=\"116\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">cheap</text><text x=\"321.5\" y=\"134\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">filled the market</text></svg>",
+       "say": "There was a huge tax on goods going out of India. There was very little tax on goods coming from England. So the Indian artisans became unemployed."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Old industries decline, new ones rise",
+     "items": [
+      "Traditional industries closed down. Artisans became unemployed.",
+      "Indian businessmen were few. They had no government support, no experience and little capital.",
+      "**1854:** Kawasjee Nanabhoy Davar, Mumbai, first textile mill.",
+      "**1855:** Rishra, Bengal, first jute mill.",
+      "**1907:** Jamshedji Tata, Jamshedpur, iron and steel factory.",
+      "Coal, metal, sugar, cement and chemical industries were also started."
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Social and cultural effects",
+   "goal": "Education, laws and research",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Social and cultural effects",
+     "items": [
+      "Ideas such as humanism, rationalism, democracy, nationalism and liberalism came from Europe. They had an effect on India too.",
+      "**1784:** William Jones established the **Asiatic Society of Bengal** at Kolkata.",
+      "**Max Mueller**, a German thinker, was a scholar of Indian religion, language and history.",
+      "**1829:** Lord Bentinck, Sati Prohibition Act.",
+      "**1856:** Lord Dalhousie, Widow Remarriage Act.",
+      "**1835:** English education began on the recommendation of Macaulay.",
+      "**1857:** universities at Kolkata, Mumbai and Madras.",
+      "The educated **middle class** led the work of social awakening."
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Change after 1858",
+   "goal": "Asked again and again in the paper",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Change after 1858",
+     "items": [
+      "The Act of 1858 ended the rule of the Company.",
+      "The post of **Governor General** went and the post of **Viceroy** came.",
+      "**Lord Canning** was the last Governor General and the first Viceroy.",
+      "The post of **Secretary of State for India** was created in the government of England."
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Event → Year",
+   "goal": "11 rows, from the book",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Event → Year",
+     "head": [
+      "Event",
+      "Year",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Dual Government in Bengal",
+       "1765",
+       "Revenue with the Company, law and order with the Nawab"
+      ],
+      [
+       "Regulating Act",
+       "1773",
+       "The Governor of Bengal became the Governor General"
+      ],
+      [
+       "Treaty of Salbai (first Anglo-Maratha war ended)",
+       "1782",
+       "The Maratha sardars were united and proved superior"
+      ],
+      [
+       "Pitt's India Act",
+       "1784",
+       "A permanent Board of Control"
+      ],
+      [
+       "Treaty of Vasai (Subsidiary Alliance)",
+       "1802",
+       "Bajirao II"
+      ],
+      [
+       "Surrender of Bajirao II",
+       "1818",
+       "Third Anglo-Maratha war"
+      ],
+      [
+       "Dalhousie annexed the state of Satara",
+       "1848",
+       "He rejected the adoption"
+      ],
+      [
+       "Mumbai-Thane railway and the telegraph",
+       "1853",
+       "Both in the same year"
+      ],
+      [
+       "First textile mill in Mumbai, by Kawasjee Davar",
+       "1854",
+       "An Indian businessman"
+      ],
+      [
+       "First jute mill at Rishra (Bengal)",
+       "1855",
+       "Jute industry"
+      ],
+      [
+       "Tata Iron and Steel Company at Jamshedpur",
+       "1907",
+       "Jamshedji Tata"
+      ]
+     ]
+    },
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Trick",
+       "Subsidiary Alliance = Wellesley (from 1798). Remember the terms: British army in the state, cash or territory for its expenses, foreign relations through the British, a Resident at the court. 1802 Treaty of Vasai = Bajirao II accepted it."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Subsidiary Alliance = Wellesley (from 1798). Remember the terms: British army in the state, cash or"
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Person → Work",
+   "goal": "7 rows, from the book",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Person → Work",
+     "head": [
+      "Person",
+      "Work",
+      "Clue"
+     ],
+     "rows": [
+      [
+       "Lord Wellesley",
+       "Subsidiary Alliance treaties",
+       "Governor General in 1798"
+      ],
+      [
+       "Lord Cornwallis",
+       "Introduced the civil services and divided the territory into districts",
+       "He stopped private trade by officers and increased their salary"
+      ],
+      [
+       "Lord Macaulay",
+       "One code of law for the whole of India through a law committee",
+       "Equality before law"
+      ],
+      [
+       "Warren Hastings",
+       "First Governor General under the Regulating Act",
+       "Control over Mumbai and Madras"
+      ],
+      [
+       "Rango Bapuji Gupte",
+       "Went up to England to seek justice for Pratapsingh",
+       "A loyal officer of Chhatrapati Pratapsingh"
+      ],
+      [
+       "Chhatrapati Pratapsingh",
+       "Water tank, roads, schools and a printing press in Satara; the book 'Sabhaniti' (1827)",
+       "Later dethroned; died at Kashi (1847)"
+      ],
+      [
+       "General Lake",
+       "Defeated the troops of Shinde and captured the Mughal emperor",
+       "Delhi"
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "Lord Wellesley: Subsidiary Alliance treaties."
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Correct and wrong statements",
+   "goal": "One changed word makes a statement wrong",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Statements",
+     "head": [
+      "Correct ✓",
+      "Wrong ✗ (the trap)"
+     ],
+     "rows": [
+      [
+       "The British made it compulsory to pay land revenue in cash and on time.",
+       "The British continued to collect land revenue in the form of grains."
+      ],
+      [
+       "Giving stress on cash crops like cotton, indigo and tea is the commercialisation of agriculture.",
+       "Growing more food grains is the commercialisation of agriculture."
+      ],
+      [
+       "Cheap machine-made goods from England left the Indian artisans unemployed.",
+       "Goods from England made the Indian handicrafts prosper."
+      ],
+      [
+       "A Civil Court and a Criminal Court were set up in every district.",
+       "The British did not set up any courts in the districts."
+      ],
+      [
+       "There were separate courts and laws for cases against Europeans.",
+       "The British judicial system treated Indians and Europeans in exactly the same way."
+      ],
+      [
+       "India faced great famines from 1860 to 1900.",
+       "India did not face a single famine from 1860 to 1900."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "In every statement look closely at who, what and when."
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "Correct order",
+   "goal": "What comes first, what comes next",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Order",
+     "items": [
+      "**The British and the Marathas:** Raghunathrao asked the British for help → Treaty of Salbai → Treaty of Vasai → Surrender of Bajirao II",
+      "**Acts of Parliament on the Company:** Regulating Act → Pitt's Act → Act of 1813 → Act of 1833 → Act of 1853"
+     ]
+    }
+   ],
+   "say": [
+    "The British and the Marathas: Raghunathrao asked the British for help, Treaty of Salbai, Treaty of"
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "Assertion and reason",
+   "goal": "Is the reason right, and is it the real reason?",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Examples",
+     "head": [
+      "Assertion (A)",
+      "Reason (R)",
+      "Verdict"
+     ],
+     "rows": [
+      [
+       "The farmers fell into debt.",
+       "To pay the land revenue in cash and on time they had to mortgage their land to the moneylender.",
+       "Both correct, R explains A. If the loan was not repaid, the land had to be sold"
+      ],
+      [
+       "Rulers who accepted the Subsidiary Alliance lost their freedom.",
+       "They could keep relations with other powers only through the British.",
+       "Both correct, R explains A. The army and the foreign policy were in British hands"
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "First see whether the assertion is right, then the reason, and last whether that reason explains it."
+   ],
+   "n": 20
+  },
+  {
+   "t": "step",
+   "title": "Types of questions and how to solve them",
+   "goal": "Know the type, then use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Type",
+      "How to know it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Officer and work",
+       "Wellesley, Cornwallis, Macaulay, Bentinck",
+       "Pairs: alliance, civil services, law, sati ban"
+      ],
+      [
+       "Order in time",
+       "Treaties and Acts mixed",
+       "Write the year next to each, then go from small to big"
+      ],
+      [
+       "Wrong statement",
+       "Statements on the Act of 1858",
+       "The new post is Viceroy; if it is written the other way, it is wrong"
+      ],
+      [
+       "First factory",
+       "A town or a businessman",
+       "Mumbai textile, Rishra jute, Jamshedpur steel"
+      ],
+      [
+       "Cause and effect",
+       "Farmers, artisans",
+       "Remember the chain: revenue → loan → land"
+      ]
+     ]
+    }
+   ],
+   "n": 21
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "Follow every step",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "Put in order: Sati Prohibition Act, Regulating Act, Pitt's Act, Widow Remarriage Act.",
+       "1829, 1773, 1784, 1856 → **Regulating, Pitt, Sati Prohibition, Widow Remarriage**."
+      ],
+      [
+       "\"The Act of 1858 created the post of Governor General in place of the Viceroy.\" Right or wrong?",
+       "In fact the Governor General went and the Viceroy came → **wrong**."
+      ],
+      [
+       "Who was the last Governor General and the first Viceroy of India?",
+       "The change of 1858 → **Lord Canning**."
+      ],
+      [
+       "Why did a state that accepted the Subsidiary Alliance lose its freedom?",
+       "The army was British, foreign relations went through them, a Resident sat at the court → **all decisions were in British hands**."
+      ],
+      [
+       "What happened before the British if the crop failed?",
+       "The tax depended on the crop → **the farmer was given an exemption**."
+      ],
+      [
+       "How many years are there between the ends of the first and the third Anglo-Maratha war?",
+       "1818 − 1782 → **36 years**."
+      ],
+      [
+       "Find the odd one out: cotton, indigo, tea, jowar.",
+       "Cotton, indigo, tea = cash crops. Jowar = food grain → **jowar**."
+      ],
+      [
+       "Which two things started in India in 1853?",
+       "Both are for transport and communication → **Mumbai-Thane railway and the telegraph**."
+      ],
+      [
+       "How did the railway help national feeling to grow?",
+       "People travelled more → they met one another → they saw that their problems were the same → **feeling of unity**."
+      ]
+     ]
+    }
+   ],
+   "n": 22
+  },
+  {
+   "t": "step",
+   "title": "Try it yourself",
+   "goal": "Cover the answer and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "14 questions, answer in brackets",
+     "items": [
+      "Which treaty ended the first Anglo-Maratha war? [Treaty of Salbai]",
+      "Who signed the Treaty of Vasai? [Bajirao II]",
+      "Whose plan was the Subsidiary Alliance? [Lord Wellesley]",
+      "Which book did Pratapsingh write? [Sabhaniti]",
+      "Which British officer was appointed at Satara? [Grant Duff]",
+      "Who was the first Governor General? [Warren Hastings]",
+      "Which Act brought the Board of Control? [Pitt's India Act]",
+      "Who introduced the civil services? [Lord Cornwallis]",
+      "Whose committee prepared the code of law? [Lord Macaulay]",
+      "Where was the first jute mill? [Rishra]",
+      "Who passed the Sati Prohibition Act? [Lord Bentinck]",
+      "Who established the Asiatic Society of Bengal? [William Jones]",
+      "Which were the three universities of 1857? [Kolkata, Mumbai, Madras]",
+      "Who was the chief of district administration? [District Collector]"
+     ]
+    }
+   ],
+   "n": 23
+  },
+  {
+   "t": "step",
+   "title": "Revision: the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is ready",
+     "items": [
+      "Three Anglo-Maratha wars: 1774 to 1818.",
+      "Wellesley = Subsidiary Alliance. Treaty of Vasai 1802.",
+      "1773 Regulating, 1784 Pitt, then 1813, 1833, 1853.",
+      "Cornwallis civil services, Macaulay code of law, Bentinck sati ban, Dalhousie annexation and widow remarriage.",
+      "Land revenue: cash, by area, compulsory. Result: debt and loss of land.",
+      "1853 railway and telegraph, 1854 textile, 1855 jute, 1907 steel.",
+      "1857 three universities. 1858 Viceroy."
+     ]
+    }
+   ],
+   "n": 24
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Years of the Acts",
+       "1813, 1833, 1853: the third digit goes 1, 3, 5."
+      ],
+      [
+       "Two mills",
+       "54 textile, 55 jute. Cloth first, then jute."
+      ],
+      [
+       "Know the officer",
+       "Wellesley alliance, Cornwallis civil services, Macaulay law."
+      ],
+      [
+       "1858",
+       "The General went, the Viceroy came."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 25
+  },
+  {
+   "t": "trap",
+   "title": "Common mistakes",
+   "items": [
+    "The Treaty of Salbai ended the first war. The Treaty of Vasai was the reason of the second war.",
+    "In the Dual Government the revenue was with the Company, not with the Nawab.",
+    "The Widow Remarriage Act is from the time of Dalhousie, not of Bentinck.",
+    "A Civil Court is for civil disputes. A Criminal Court is for crimes.",
+    "The Treaty of Salbai (1782) ended the first war. The Treaty of Vasai (1802) was a Subsidiary Alliance.",
+    "Cornwallis introduced the civil services; the single code of law came from the law committee of Macaulay. These two are often mixed up."
+   ]
+  }
+ ]
+}

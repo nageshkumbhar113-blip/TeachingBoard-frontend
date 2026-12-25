@@ -1,0 +1,568 @@
+{
+ "id": "n8g_field",
+ "lesson": "क्षेत्रभेट",
+ "full": 1,
+ "title": "Field Trip",
+ "sub": "Importance of field trips, preparation, questionnaire, visit to the election office, report writing",
+ "read_min": 25,
+ "paper_q": "About 0.6 questions",
+ "src": "Balbharati Std 7-8 (own words); past NMMS papers 2020-2026",
+ "blocks": [
+  {
+   "t": "focus",
+   "title": "Asked most in the exam",
+   "items": [
+    {
+     "stars": 2,
+     "topic": "Correct / wrong statement",
+     "form": "Statements",
+     "keys": [
+      "n8f_g_field_ok",
+      "n8f_g_field_bad",
+      "n8f_g_field_two",
+      "n8f_g_field_all"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Correct order",
+     "form": "Put in order",
+     "keys": [
+      "n8f_g_field_order"
+     ]
+    },
+    {
+     "stars": 1,
+     "topic": "Mixed questions of this topic",
+     "form": "Extra practice",
+     "keys": [
+      "tc_bh_map_who",
+      "tc_bh_map_what",
+      "tc_bh_map_match",
+      "tc_bh_map_stmt",
+      "tc_bh_map_ok",
+      "tc_bh_map_bad",
+      "tc_bh_map_tf",
+      "tc_bh_map_two"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "step",
+   "title": "How the paper asks it",
+   "goal": "2 past questions, 2022-23, 2025-26",
+   "min": 2,
+   "blocks": [],
+   "say": [
+    "Past NMMS papers have asked 2 questions on this lesson. All of them are given at the end with solutions."
+   ],
+   "n": 1
+  },
+  {
+   "t": "step",
+   "title": "Lesson map",
+   "goal": "the whole lesson at a glance",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "tree",
+     "title": "Field Trip",
+     "root": "This lesson",
+     "kids": [
+      {
+       "h": "What is a field trip?"
+      },
+      {
+       "h": "Stages: planning to report"
+      },
+      {
+       "h": "Things to carry"
+      },
+      {
+       "h": "How to prepare a questionnaire"
+      },
+      {
+       "h": "Visit to the election office"
+      },
+      {
+       "h": "Six points of a report"
+      }
+     ]
+    }
+   ],
+   "n": 2
+  },
+  {
+   "t": "step",
+   "title": "Understand these first",
+   "goal": "words and ideas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Definitions",
+     "items": [
+      "**Field trip:** going to a place, observing it and getting information first-hand. It is a method of study in Geography.",
+      "**Questionnaire:** a list of questions prepared beforehand to get information.",
+      "**Prior permission:** the consent of the concerned office taken before the visit.",
+      "**Report:** the information collected, written point by point.",
+      "**Code of Conduct:** the rules everyone must follow during elections.",
+      "**By-election:** an election held for a seat that has become vacant in between."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Importance of field trips",
+   "goal": "Geography outside the book",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Importance of field trips",
+     "items": [
+      "We get a **first-hand experience** of geographical factors and processes.",
+      "We understand geographical **concepts**.",
+      "We understand the relationship between **man and environment**.",
+      "We can see for ourselves how an office works.",
+      "\"We get an experience of increase in literacy\" is **not** the importance of a field trip. In the past paper it is the statement that does not fit."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Stages of a field trip",
+   "goal": "Put them in order",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 306\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"12\" y=\"6\" width=\"220\" height=\"26\" rx=\"6\" fill=\"#fdebd0\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"122\" y=\"22\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">1. Decide the topic</text><line x1=\"122\" y1=\"32\" x2=\"122.0\" y2=\"41.0\" stroke=\"#555\" stroke-width=\"2\"/><polygon points=\"122,48 118.1,39.9 125.9,39.9\" fill=\"#555\"/><rect x=\"12\" y=\"49\" width=\"220\" height=\"26\" rx=\"6\" fill=\"#fdebd0\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"122\" y=\"65\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">2. Decide place, duration</text><line x1=\"122\" y1=\"75\" x2=\"122.0\" y2=\"84.0\" stroke=\"#555\" stroke-width=\"2\"/><polygon points=\"122,91 118.1,82.9 125.9,82.9\" fill=\"#555\"/><rect x=\"12\" y=\"92\" width=\"220\" height=\"26\" rx=\"6\" fill=\"#fadbd8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"122\" y=\"108\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">3. Take prior permission</text><line x1=\"122\" y1=\"118\" x2=\"122.0\" y2=\"127.0\" stroke=\"#555\" stroke-width=\"2\"/><polygon points=\"122,134 118.1,125.9 125.9,125.9\" fill=\"#555\"/><rect x=\"12\" y=\"135\" width=\"220\" height=\"26\" rx=\"6\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"122\" y=\"151\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">4. Get questionnaire ready</text><line x1=\"122\" y1=\"161\" x2=\"122.0\" y2=\"170.0\" stroke=\"#555\" stroke-width=\"2\"/><polygon points=\"122,177 118.1,168.9 125.9,168.9\" fill=\"#555\"/><rect x=\"12\" y=\"178\" width=\"220\" height=\"26\" rx=\"6\" fill=\"#d6eaf8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"122\" y=\"194\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">5. Visit: observe and ask</text><line x1=\"122\" y1=\"204\" x2=\"122.0\" y2=\"213.0\" stroke=\"#555\" stroke-width=\"2\"/><polygon points=\"122,220 118.1,211.9 125.9,211.9\" fill=\"#555\"/><rect x=\"12\" y=\"221\" width=\"220\" height=\"26\" rx=\"6\" fill=\"#d5f5e3\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"122\" y=\"237\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">6. Compile information</text><line x1=\"122\" y1=\"247\" x2=\"122.0\" y2=\"256.0\" stroke=\"#555\" stroke-width=\"2\"/><polygon points=\"122,263 118.1,254.9 125.9,254.9\" fill=\"#555\"/><rect x=\"12\" y=\"264\" width=\"220\" height=\"26\" rx=\"6\" fill=\"#d5f5e3\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"122\" y=\"280\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">7. Report, presentation</text><text x=\"250\" y=\"40\" font-weight=\"bold\" fill=\"#a04000\" font-size=\"14\">Preparation</text><text x=\"250\" y=\"60\" fill=\"#222\" font-size=\"12\">Fix day and time</text><text x=\"250\" y=\"160\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"14\">Actual visit</text><text x=\"250\" y=\"180\" fill=\"#222\" font-size=\"12\">Notes, photographs</text><text x=\"250\" y=\"198\" fill=\"#222\" font-size=\"12\">Do not damage things</text><text x=\"250\" y=\"244\" font-weight=\"bold\" fill=\"#1e8449\" font-size=\"14\">After the visit</text><text x=\"250\" y=\"264\" fill=\"#222\" font-size=\"12\">Maps, tables, graphs</text></svg>",
+       "say": "Decide the topic, place and duration. Take permission. Prepare a questionnaire. Make the visit. Compile the information. At the end, write a report."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Stages of a field trip",
+     "items": [
+      "Planning is done as per the **topic, place and duration**.",
+      "Permission comes **first**; the day and time are fixed **after** that.",
+      "During the visit we should not **damage** anything."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "What should we carry?",
+   "goal": "Necessary and unnecessary",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Material",
+     "head": [
+      "Thing",
+      "Use"
+     ],
+     "rows": [
+      [
+       "Questionnaire",
+       "To ask questions"
+      ],
+      [
+       "Notebook, pen, pencil",
+       "To write down information"
+      ],
+      [
+       "Camera",
+       "To take photographs"
+      ],
+      [
+       "Water, cap, identity card",
+       "Safety and comfort"
+      ]
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Note",
+     "items": [
+      "Costly things, e.g. a **gold ring**, are not necessary."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "A good questionnaire",
+   "goal": "Short and clear questions",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "A good questionnaire",
+     "items": [
+      "Questions should be on the topic, short and clear.",
+      "Start with the name of the office and the post of its chief. Then ask about the work, problems and solutions.",
+      "Do not ask for information that you already know or that is private."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Questions as per the place",
+     "head": [
+      "Place",
+      "Sample question"
+     ],
+     "rows": [
+      [
+       "Talathi's office",
+       "How does one get a 7/12 extract?"
+      ],
+      [
+       "Small industry",
+       "From where does the raw material come?"
+      ],
+      [
+       "Post office",
+       "How many letters come every day?"
+      ],
+      [
+       "Election office",
+       "How is the voters' list updated?"
+      ]
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Visit to the election office",
+   "goal": "The sample in the lesson",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Visit to the election office",
+     "items": [
+      "Visit: the **election office at the taluka and district level**. The students interviewed the **Chief Electoral Officer** at the tahsil office.",
+      "They used the information for the **election in their school**."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Useful information",
+     "head": [
+      "Point",
+      "Information"
+     ],
+     "rows": [
+      [
+       "Under whose directions",
+       "Election Commission of India; State Election Commission for local bodies"
+      ],
+      [
+       "Age for voting",
+       "18 years completed"
+      ],
+      [
+       "Voting machine",
+       "EVM: Electronic Voting Machine"
+      ],
+      [
+       "Before the EVM",
+       "Ballot paper and ballot box"
+      ],
+      [
+       "If the votes are equal",
+       "Decided by drawing lots"
+      ],
+      [
+       "If a voting machine becomes faulty",
+       "A reserve machine is used"
+      ]
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Report writing",
+   "goal": "Six points",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 178\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"20\" y=\"6\" width=\"210\" height=\"166\" fill=\"#fffef5\" stroke=\"#777\" stroke-width=\"1.5\"/><circle cx=\"40\" cy=\"28\" r=\"10\" fill=\"#fdebd0\" stroke=\"#a04000\" stroke-width=\"2\"/><text x=\"40\" y=\"32\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1</text><text x=\"58\" y=\"33\" fill=\"#222\" font-size=\"13\">Introduction</text><circle cx=\"40\" cy=\"53\" r=\"10\" fill=\"#fdebd0\" stroke=\"#a04000\" stroke-width=\"2\"/><text x=\"40\" y=\"57\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">2</text><text x=\"58\" y=\"58\" fill=\"#222\" font-size=\"13\">Personnel</text><circle cx=\"40\" cy=\"78\" r=\"10\" fill=\"#fdebd0\" stroke=\"#a04000\" stroke-width=\"2\"/><text x=\"40\" y=\"82\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">3</text><text x=\"58\" y=\"83\" fill=\"#222\" font-size=\"13\">Work of the office</text><circle cx=\"40\" cy=\"103\" r=\"10\" fill=\"#fdebd0\" stroke=\"#a04000\" stroke-width=\"2\"/><text x=\"40\" y=\"107\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">4</text><text x=\"58\" y=\"108\" fill=\"#222\" font-size=\"13\">Problems, solutions</text><circle cx=\"40\" cy=\"128\" r=\"10\" fill=\"#fdebd0\" stroke=\"#a04000\" stroke-width=\"2\"/><text x=\"40\" y=\"132\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">5</text><text x=\"58\" y=\"133\" fill=\"#222\" font-size=\"13\">Acknowledgement</text><circle cx=\"40\" cy=\"153\" r=\"10\" fill=\"#fdebd0\" stroke=\"#a04000\" stroke-width=\"2\"/><text x=\"40\" y=\"157\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">6</text><text x=\"58\" y=\"158\" fill=\"#222\" font-size=\"13\">List of references</text><text x=\"250\" y=\"40\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Order of the report</text><text x=\"250\" y=\"66\" fill=\"#222\" font-size=\"12\">Start: introduction</text><text x=\"250\" y=\"88\" fill=\"#222\" font-size=\"12\">End: references</text><text x=\"250\" y=\"118\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Attach:</text><text x=\"250\" y=\"138\" fill=\"#222\" font-size=\"12\">map, graph, photo</text></svg>",
+       "say": "A report has six points: introduction, personnel, work of the office, problems and solutions, acknowledgement, and the list of references."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Report writing",
+     "items": [
+      "Order: **introduction → personnel → work → problems and solutions → acknowledgement → list of references**.",
+      "Maps, tables, graphs, pictures and photographs are used in a report.",
+      "At the end, the report is **presented** in class by a group or by one student."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Correct and wrong statements",
+   "goal": "One changed word makes a statement wrong",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Statements",
+     "head": [
+      "Correct ✓",
+      "Wrong ✗ (the trap)"
+     ],
+     "rows": [
+      [
+       "On a field trip we get a first-hand experience of geographical factors and processes.",
+       "On a field trip we only read information from books."
+      ],
+      [
+       "A field trip should be planned as per the topic, place and duration.",
+       "A field trip does not need any planning."
+      ],
+      [
+       "A report is prepared from the information collected on a field trip.",
+       "There is no need to prepare a report after a field trip."
+      ],
+      [
+       "We should take prior permission from the concerned office and then fix the day of the visit.",
+       "We should visit an office at any time without informing it."
+      ],
+      [
+       "A questionnaire is prepared to get information.",
+       "A questionnaire is not used on a field trip."
+      ]
+     ]
+    }
+   ],
+   "say": [
+    "In every statement look closely at who, what and when."
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Correct order",
+   "goal": "What comes first, what comes next",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Order",
+     "items": [
+      "**Stages of a field trip:** Deciding the topic, place and duration → Taking prior permission from the office → Collecting information with a questionnaire → Compiling the information and writing a report"
+     ]
+    }
+   ],
+   "say": [
+    "Stages of a field trip: Deciding the topic, place and duration, Taking prior permission from the"
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Types of questions and how to solve them",
+   "goal": "Know the type, then use the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Question types",
+     "head": [
+      "Type",
+      "How to know it",
+      "Method"
+     ],
+     "rows": [
+      [
+       "Statement that does not fit",
+       "Importance of field trips",
+       "The statement not related to Geography"
+      ],
+      [
+       "Not necessary",
+       "Things to carry",
+       "A costly or useless thing"
+      ],
+      [
+       "Put in order",
+       "Stages of the visit",
+       "Permission, visit, compilation, report"
+      ],
+      [
+       "Point of the report",
+       "First and last",
+       "Introduction, list of references"
+      ],
+      [
+       "Suitable place",
+       "Where to get the information",
+       "7/12 extract = talathi; voters' list = election office"
+      ]
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Solved examples",
+   "goal": "Follow every step",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Solved examples",
+     "head": [
+      "Question",
+      "Steps → answer"
+     ],
+     "rows": [
+      [
+       "Put in order: report, permission, asking questions, deciding the topic.",
+       "**Deciding the topic → permission → asking questions → report**."
+      ],
+      [
+       "Which thing is unnecessary for a field trip: notebook, camera, gold ring, pen?",
+       "It does not help in getting information → **gold ring**."
+      ],
+      [
+       "You want information about grain production. Which place will you visit?",
+       "Crops are recorded in Village Form 12 → **talathi's office** or a farm."
+      ],
+      [
+       "In which point of the report do \"difficulties faced\" come?",
+       "**Problems and solutions**, the fourth point."
+      ],
+      [
+       "40 students were put in groups of 5 each. The groups shared 27 questions equally. How many did each get, and how many were left?",
+       "40 ÷ 5 = 8 groups. 27 ÷ 8 = 3, remainder 3 → **3 questions each, 3 left**."
+      ],
+      [
+       "The visit is at 11 o'clock, the journey takes 45 minutes, and you must reach 15 minutes early. When will you start?",
+       "45 + 15 = 60 minutes before → **10 o'clock**."
+      ],
+      [
+       "Find the wrong statement: (A) Take permission (B) Go without informing (C) Take notes.",
+       "**(B)**. Permission is needed first."
+      ],
+      [
+       "A constituency has 1,200 voters and 900 of them voted. What is the percentage?",
+       "900 ÷ 1,200 × 100 → **75%**."
+      ]
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Try it yourself",
+   "goal": "Cover the answer and solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "13 questions, answer in brackets",
+     "items": [
+      "Of which subject is a field trip a method of study? [Geography]",
+      "What should be taken before the visit? [Prior permission]",
+      "Tool to get information? [Questionnaire]",
+      "What is written after the visit? [Report]",
+      "First point of the report? [Introduction]",
+      "Last point of the report? [List of references]",
+      "Planning is done as per what? [Topic, place, duration]",
+      "Which office has a questionnaire in the lesson? [Election office]",
+      "Where will you go for information on the 7/12 extract? [Talathi's office]",
+      "What is EVM? [Electronic Voting Machine]",
+      "How was voting done before the EVM? [By ballot paper]",
+      "What will you carry for photographs? [Camera]",
+      "Who was interviewed? [Chief Electoral Officer]"
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Revision: the whole lesson on one page",
+   "goal": "2 minutes before the exam",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "imp",
+     "title": "Remember these and the lesson is ready",
+     "items": [
+      "Field trip = first-hand experience.",
+      "Topic → place → permission → questionnaire → visit → compilation → report.",
+      "Carry: questionnaire, notebook, pen, pencil, camera.",
+      "Report: introduction, personnel, work, problems-solutions, acknowledgement, list of references.",
+      "Do not damage things in the office."
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Quick tricks",
+   "goal": "Save time in the paper",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "trick",
+     "items": [
+      [
+       "Question on order",
+       "Find \"topic\" first and \"report\" last. Most often two options go out at once."
+      ],
+      [
+       "Statement that does not fit",
+       "Choose the statement that does not match Geography, nature or information."
+      ]
+     ]
+    }
+   ],
+   "quick": 1,
+   "n": 16
+  },
+  {
+   "t": "trap",
+   "title": "Common mistakes",
+   "items": [
+    "The questionnaire is prepared before the visit, not after it.",
+    "Acknowledgement is not the last point; the list of references comes after it.",
+    "Do not go to an office without informing it; first the permission, then the day and time."
+   ]
+  }
+ ]
+}
