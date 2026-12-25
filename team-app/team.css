@@ -168,3 +168,12 @@ details.more > summary { cursor: pointer; font-weight: 700; color: var(--brand);
 /* 👩‍🏫 teachers to call (Teacher Guide) */
 .dk-alert.t { border-color: #b45309; background: #fff7ed; }
 .dk-alert.t b { color: #b45309; }
+
+/* 🏠 one row per course under "एकूण बाकी काम" */
+.cw { width: 100%; border: 0; text-align: left; background: var(--card); border-radius: 14px; padding: 12px 14px; box-shadow: 0 1px 0 var(--line); display: grid; grid-template-columns: minmax(0, 1fr) auto auto; column-gap: 10px; align-items: center; }
+.cw.na { background: #fff7ed; }
+.cw .c { font-weight: 800; font-size: 1.08rem; overflow-wrap: anywhere; }
+.cw .n { font-weight: 800; font-size: 1.6rem; line-height: 1.1; color: #0f3b4c; font-variant-numeric: tabular-nums; }
+.cw .go { color: var(--muted); font-size: 1.3rem; }
+.cw .s { font-size: .88rem; color: var(--muted); }
+.cw .s b { color: var(--bad); }

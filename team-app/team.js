@@ -123,7 +123,7 @@ const _ORD = { 1: '1ली', 2: '2री', 3: '3री', 4: '4थी' };
       <nav class="nav" aria-label="मेनू">
         ${[['home', '🏠', 'आज'], ['all', '👥', 'सगळे'], ['search', '🔍', 'शोध'], ['q', '❓', 'प्रश्न'], ['my', '📊', 'माझं']].map(([k, i, t]) => `<button type="button" data-tab="${k}" class="${tab === k ? 'on' : ''}"><b>${i}</b>${t}${k === 'q' && qCount ? `<span class="dot">${qCount}</span>` : ''}</button>`).join('')}
       </nav>`;
-    app.querySelectorAll('.nav [data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; queue = null; route(); });
+    app.querySelectorAll('.nav [data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; queue = null; allC = null; route(); });
     $('fab').onclick = addSheet;
     $('tb-refresh').onclick = () => route();
   }
@@ -154,11 +154,22 @@ const _ORD = { 1: '1ली', 2: '2री', 3: '3री', 4: '4थी' };
     if (Array.isArray(tp) && tp.length) tpls = tp;
     if (Array.isArray(one)) d.one = one;
     desk = d; ls.set('nks_team_desk', JSON.stringify(d));
+    await packet().catch(() => null);   // the course rows (once a day; kept on the phone)
     if (tab === 'home' && !queue) drawHome(d, false);
     setTimeout(setupPush, 2000);   // after the screen settles (asking at once crashes some Android phones)
     // owner 2026-12-04: no refresh every minute — the day's list is made at night (🔄 on top reads it again)
   }
+  // 📚 the total, then one row per course under it (owner 2026-12-25) — counted on the phone from the night's packet;
+  // a tap opens the same 👥 list with only that course's families. A new course gets its row by itself.
+  function courseRows(pool) {
+    const m = new Map();
+    for (const x of pool) { const k = x.c || '', c = m.get(k) || { c: k, n: 0, due: 0, none: 0 }; c.n++; if (x.k) c.due++; if (!x.l) c.none++; m.set(k, c); }
+    return [...m.values()].sort((a, b) => (!a.c - !b.c) || b.n - a.n).map(x => `<button type="button" class="cw${x.c ? '' : ' na'}" data-course="${esc(x.c)}">
+      <span class="c">${esc(x.c || NO_COURSE)}</span><span class="n">${x.n}</span><span class="go" aria-hidden="true">›</span>
+      <span class="s">${x.due ? `<b>आज काम ${x.due}</b> · ` : ''}संपर्क नाही ${x.none}</span></button>`).join('');
+  }
   function drawHome(d, stale) {
+    const pk = keptPacket();
     qCount = d.q || 0;
     const day = d.day || { items: [], total: 0, done: 0 }, nx = day.next, t = d.today || {}, tot = d.totals || {};
     const sat = [0, 6].includes(new Date().getDay());
@@ -184,14 +195,15 @@ const _ORD = { 1: '1ली', 2: '2री', 3: '3री', 4: '4थी' };
       </div>
       <div class="h2">माझं आज</div>
       <div class="dk-kpi"><span><b>${t.calls || 0}</b>📞 call</span><span><b>${t.talk || 0}</b>✅ बोलणं</span><span><b>${t.paying || 0}</b>💳 करणार</span><span><b>${t.paid || 0}</b>✅ pay</span></div>
-      ${tot.packetAt ? `<button type="button" class="dk-today" data-go="all"><span class="dk-top"><span>📋 एकूण बाकी काम</span><b>${tot.left || 0}</b></span><span class="dk-next">${tot.prev != null ? `काल ${tot.prev} · ` : ''}रात्री ${hm(tot.packetAt)} ची यादी · 👥 सगळे पाहा</span></button>`
+      ${tot.packetAt ? `<button type="button" class="dk-today" data-go="all"><span class="dk-top"><span>📋 एकूण बाकी काम</span><b>${pk ? pk.pool.length : tot.left || 0}</b></span><span class="dk-next">${tot.prev != null ? `काल ${tot.prev} · ` : ''}रात्री ${hm(tot.packetAt)} ची यादी · 👥 सगळे पाहा</span></button>${pk ? courseRows(pk.pool) : ''}`
         : `<p class="mt" style="margin:8px 2px">एकूण कुटुंबं <b>${tot.all || 0}</b> · संपर्क झाले <b>${tot.touched || 0}</b> · बाकी <b>${tot.left || 0}</b> · paid <b>${tot.paid || 0}</b></p>`}
     </div>`, 'आजचं काम', stale ? '⏳ ताजे आकडे येत आहेत…' : (me ? '👤 ' + me.name : ''));
     app.querySelectorAll('.dk-home [data-gid]').forEach(b => b.onclick = () => { queue = null; openCard(b.dataset.gid); });
+    app.querySelectorAll('.dk-home [data-course]').forEach(b => b.onclick = () => { allC = b.dataset.course; allF = 'all'; allN = 60; tab = 'all'; route(); });
     app.querySelectorAll('.dk-home [data-go]').forEach(b => b.onclick = async () => {
       const g = b.dataset.go;
       if (g === 'list') return dayList();
-      if (g === 'all') { tab = 'all'; return route(); }
+      if (g === 'all') { allC = null; tab = 'all'; return route(); }
       if (g === 'q') { tab = 'q'; return route(); }
       if (g === 'mt') return mtQueue();
       if (g === 'teacher') return teacherList();
@@ -645,9 +657,12 @@ const _ORD = { 1: '1ली', 2: '2री', 3: '3री', 4: '4थी' };
   // ═══════════ 👥 सगळे (owner 2026-12-04): the team's whole work, from the night's packet, kept on the phone ═══════════
   // One call a day (GET /crm/desk/packet); ✅ संपर्क झाला removes a family here at once. Paid / नको never come.
   const istDay = () => new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 10);
+  function keptPacket() {   // today's packet if it is on the phone, else null
+    try { const k = JSON.parse(ls.get('nks_team_packet') || 'null'); return k && k.day === istDay() ? k : null; } catch { return null; }
+  }
   async function packet(force) {
-    let k = null; try { k = JSON.parse(ls.get('nks_team_packet') || 'null'); } catch { /* none */ }
-    if (!force && k && k.day === istDay()) return k;
+    const k = keptPacket();
+    if (!force && k) return k;
     const p = await crm('/crm/desk/packet');
     try { ls.set('nks_team_packet', JSON.stringify(p)); } catch { /* full: kept for this session only */ }
     return p;
@@ -676,22 +691,25 @@ const _ORD = { 1: '1ली', 2: '2री', 3: '3री', 4: '4थी' };
       } catch (e) { b.disabled = false; toast(e.message, true); }
     });
   }
-  let allF = 'all', allN = 60;
+  let allF = 'all', allN = 60, allC = null;   // allC: one course's list, opened from its row on 🏠 ('' = no course; null = everyone)
+  const NO_COURSE = '❔ Course निवडलेला नाही';
   async function allList(force) {
-    shell('<p class="empty">⏳</p>', '👥 सगळे');
-    let p; try { p = await packet(force); } catch (e) { return shell(`<p class="empty">⚠️ ${esc(e.message)}</p>`, '👥 सगळे'); }
+    const title = allC == null ? '👥 सगळे' : allC || NO_COURSE;
+    shell('<p class="empty">⏳</p>', title);
+    let p; try { p = await packet(force); } catch (e) { return shell(`<p class="empty">⚠️ ${esc(e.message)}</p>`, title); }
+    const mine = allC == null ? p.pool : p.pool.filter(x => (x.c || '') === allC);
     const t0 = new Date(istDay() + 'T00:00:00+05:30').getTime() - 864e5;
     const F = { all: ['सगळे', () => true], new: ['कालपासून आलेले', x => x.a >= t0], none: ['संपर्क नाही', x => !x.l], due: ['आज काम', x => !!x.k] };
     const draw = () => {
       const q = ($('a-q')?.value || '').trim();
-      let rows = (q.length >= 2 ? poolFind(p.pool, q) : p.pool).filter(F[allF][1]);
+      let rows = (q.length >= 2 ? poolFind(mine, q) : mine).filter(F[allF][1]);
       $('a-rows').innerHTML = rows.slice(0, allN).map(poolCard).join('') + (rows.length > allN ? `<button type="button" class="btn" id="a-more" style="width:100%">आणखी ${Math.min(60, rows.length - allN)} दाखवा (एकूण ${rows.length})</button>` : rows.length ? '' : '<p class="empty">कोणी नाही</p>');
       wirePool($('a-rows'));
       $('a-more')?.addEventListener('click', () => { allN += 60; draw(); });
     };
     shell(`<input class="in" id="a-q" type="search" placeholder="🔍 नाव किंवा नंबर">
       <div style="display:flex;gap:6px;flex-wrap:wrap;margin:8px 0">${Object.entries(F).map(([k, v]) => `<button type="button" class="btn${allF === k ? ' pri' : ''}" data-f="${k}">${v[0]}</button>`).join('')}</div>
-      <div id="a-rows"></div>`, '👥 सगळे', `एकूण बाकी ${p.pool.length}${p.prev != null ? ' · काल ' + p.prev : ''} · रात्री ${hm(p.at)}`);
+      <div id="a-rows"></div>`, title, `${allC == null ? 'एकूण ' : ''}बाकी ${mine.length}${allC == null && p.prev != null ? ' · काल ' + p.prev : ''} · रात्री ${hm(p.at)}`);
     app.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { allF = b.dataset.f; allN = 60; allList(); });
     let tm; $('a-q').oninput = () => { clearTimeout(tm); tm = setTimeout(() => { allN = 60; draw(); }, 250); };
     draw();
